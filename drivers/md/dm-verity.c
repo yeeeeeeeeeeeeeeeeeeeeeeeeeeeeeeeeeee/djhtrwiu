@@ -210,7 +210,7 @@ void verity_stats_verify_queue_inc(struct verity_config *vc)
 
 void verity_stats_io_queue_dec(struct verity_config *vc)
 {
-	vc->stats.io_queue--;
+        vc->stats.io_queue--;
 }
 
 void verity_stats_verify_queue_dec(struct verity_config *vc)
