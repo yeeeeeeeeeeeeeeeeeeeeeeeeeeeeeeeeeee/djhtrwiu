@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADH///o8\u003d",
+        "filename": "chromeos/config/config.common.chromeos",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-17T22:13:50Z",
+      "side": 1,
+      "message": "There\u0027s a feature request to enable HFSPLUS for media reading, but let\u0027s do that in an explicit separate change",
+      "revId": "2e1f66baf61544f8b90f4e20ed7b13b51071c1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH///o4\u003d",
+        "filename": "chromeos/config/config.common.chromeos",
+        "patchSetId": 1
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-05-17T22:13:50Z",
+      "side": 1,
+      "message": "Same for FAT",
+      "revId": "2e1f66baf61544f8b90f4e20ed7b13b51071c1a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
