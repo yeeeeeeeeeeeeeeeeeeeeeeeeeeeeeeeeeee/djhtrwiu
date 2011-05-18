@@ -16,6 +16,24 @@
       "revId": "31e41e9f6b86cf2f964ffe276dc75a60898a4f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADH///Fo\u003d",
+        "filename": "drivers/pci/pci-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000100
+      },
+      "writtenOn": "2011-05-18T20:15:01Z",
+      "side": 1,
+      "message": "The change makes it behave like previous kernels, but that is a good point that maybe we don\u0027t want it setting \"aspm_disabled\u003d1\" when it calls this function...",
+      "parentUuid": "AAAADH///F0\u003d",
+      "revId": "31e41e9f6b86cf2f964ffe276dc75a60898a4f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
