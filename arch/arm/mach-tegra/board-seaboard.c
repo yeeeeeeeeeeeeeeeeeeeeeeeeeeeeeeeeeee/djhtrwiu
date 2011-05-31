@@ -35,6 +35,7 @@
 #include <linux/leds.h>
 #include <linux/leds_pwm.h>
 
+#include <sound/max98095.h>
 #include <sound/wm8903.h>
 
 #include <mach/iomap.h>
@@ -84,83 +85,83 @@ static struct platform_device debug_uart = {
 
 static __initdata struct tegra_clk_init_table seaboard_clk_init_table[] = {
 	/* name		parent		rate		enabled */
-	{ "clk_m",      NULL,           12000000,       true},
-	{ "pll_c",      "clk_m",        600000000,      true},
-	{ "pll_c_out1", "pll_c",        108000000,      true},
-	{ "3d",         "pll_c",        300000000,      false},
-	{ "2d",         "pll_c",        300000000,      false},
-	{ "vi",         "pll_c",        150000000,       true},
-	{ "vi_sensor",  "pll_c",        24000000,       false},
-	{ "epp",        "pll_c",        300000000,      false},
-	{ "mpe",        "pll_c",        100000000,      false},
-	{ "vde",        "pll_c",        240000000,      false},
-	{ "pll_p",      "clk_m",        216000000,      true},
-	{ "pll_p_out1", "pll_p",        28800000,       true},
-	{ "pll_a",      "pll_p_out1",   56448000,       true},
-	{ "pll_a_out0", "pll_a",        11289600,       true},
-	{ "cdev1",      "pll_a_out0",   11289600,       true},
-	{ "i2s1",       "pll_a_out0",   11289600,       false},
-	{ "audio",      "pll_a_out0",   11289600,       false},
-	{ "audio_2x",   "audio",        22579200,       false},
-	{ "pll_p_out2", "pll_p",        48000000,       true},
-	{ "pll_p_out3", "pll_p",        72000000,       true},
-	{ "i2c1_i2c",   "pll_p_out3",   72000000,       true},
-	{ "i2c2_i2c",   "pll_p_out3",   72000000,       true},
-	{ "i2c3_i2c",   "pll_p_out3",   72000000,       true},
-	{ "dvc_i2c",    "pll_p_out3",   72000000,       true},
-	{ "csi",        "pll_p_out3",   72000000,       false},
-	{ "pll_p_out4", "pll_p",        24000000,       true},
-	{ "hclk",       "sclk",         108000000,      true},
-	{ "pclk",       "hclk",         54000000,       true},
-	{ "spdif_in",   "pll_p",        36000000,       false},
-	{ "csite",      "pll_p",        144000000,      true},
-	{ "host1x",     "pll_p",        144000000,      false},
-	{ "pll_d",      "clk_m",        1000000,        false},
-	{ "pll_d_out0", "pll_d",        500000,         false},
-	{ "dsi",        "pll_d",        1000000,        false},
-	{ "pll_u",      "clk_m",        480000000,      true},
-	{ "clk_d",      "clk_m",        24000000,       true},
-	{ "timer",      "clk_m",        12000000,       true},
-	{ "i2s2",       "clk_m",        12000000,       false},
-	{ "spdif_out",  "pll_a_out0",   11289600,       false},
-	{ "spi",        "clk_m",        12000000,       false},
-	{ "xio",        "clk_m",        12000000,       false},
-	{ "twc",        "clk_m",        12000000,       false},
-	{ "sbc1",       "clk_m",        12000000,       false},
-	{ "sbc2",       "clk_m",        12000000,       false},
-	{ "sbc3",       "clk_m",        12000000,       false},
-	{ "sbc4",       "clk_m",        12000000,       false},
-	{ "ide",        "clk_m",        12000000,       false},
-	{ "ndflash",    "clk_m",        12000000,       false},
-	{ "vfir",       "clk_m",        12000000,       false},
-	{ "la",         "clk_m",        12000000,       false},
-	{ "owr",        "clk_m",        12000000,       false},
-	{ "nor",        "clk_m",        12000000,       false},
-	{ "mipi",       "clk_m",        12000000,       false},
-	{ "i2c1",       "clk_m",        3000000,        false},
-	{ "i2c2",       "clk_m",        3000000,        false},
-	{ "i2c3",       "clk_m",        3000000,        false},
-	{ "dvc",        "clk_m",        3000000,        false},
-	{ "uarta",      "clk_m",        12000000,       false},
-        { "uartb",      "pll_p",        216000000,      true},
-	{ "uartc",      "pll_c",        600000000,      true},
-        { "uartd",      "pll_p",        216000000,      true},
-	{ "uarte",      "clk_m",        12000000,       false},
-	{ "cve",        "clk_m",        12000000,       false},
-	{ "tvo",        "clk_m",        12000000,       false},
-	{ "hdmi",       "clk_m",        12000000,       false},
-	{ "tvdac",      "clk_m",        12000000,       false},
-	{ "usbd",       "clk_m",        12000000,       true},
-	{ "usb2",       "clk_m",        12000000,       false},
-	{ "usb3",       "clk_m",        12000000,       true},
-	{ "isp",        "clk_m",        12000000,       false},
-	{ "csus",       "clk_m",        12000000,       false},
-	{ "pwm",        "clk_m",        12000000,       false},
-	{ "clk_32k",    NULL,           32768,          true},
-	{ "pll_s",      "clk_32k",      32768,          false},
-	{ "rtc",        "clk_32k",      32768,          true},
-	{ "kbc",        "clk_32k",      32768,          true},
-	{ "blink",      "clk_32k",      32768,          true},
+	{ "clk_m",	NULL,		12000000,	true},
+	{ "pll_c",	"clk_m",	600000000,	true},
+	{ "pll_c_out1", "pll_c",	108000000,	true},
+	{ "3d",		"pll_c",	300000000,	false},
+	{ "2d",		"pll_c",	300000000,	false},
+	{ "vi",		"pll_c",	150000000,	 true},
+	{ "vi_sensor",	"pll_c",	24000000,	false},
+	{ "epp",	"pll_c",	300000000,	false},
+	{ "mpe",	"pll_c",	100000000,	false},
+	{ "vde",	"pll_c",	240000000,	false},
+	{ "pll_p",	"clk_m",	216000000,	true},
+	{ "pll_p_out1", "pll_p",	28800000,	true},
+	{ "pll_a",	"pll_p_out1",	56448000,	true},
+	{ "pll_a_out0", "pll_a",	11289600,	true},
+	{ "cdev1",	"pll_a_out0",	11289600,	true},
+	{ "i2s1",	"pll_a_out0",	11289600,	false},
+	{ "audio",	"pll_a_out0",	11289600,	false},
+	{ "audio_2x",	"audio",	22579200,	false},
+	{ "pll_p_out2", "pll_p",	48000000,	true},
+	{ "pll_p_out3", "pll_p",	72000000,	true},
+	{ "i2c1_i2c",	"pll_p_out3",	72000000,	true},
+	{ "i2c2_i2c",	"pll_p_out3",	72000000,	true},
+	{ "i2c3_i2c",	"pll_p_out3",	72000000,	true},
+	{ "dvc_i2c",	"pll_p_out3",	72000000,	true},
+	{ "csi",	"pll_p_out3",	72000000,	false},
+	{ "pll_p_out4", "pll_p",	24000000,	true},
+	{ "hclk",	"sclk",		108000000,	true},
+	{ "pclk",	"hclk",		54000000,	true},
+	{ "spdif_in",	"pll_p",	36000000,	false},
+	{ "csite",	"pll_p",	144000000,	true},
+	{ "host1x",	"pll_p",	144000000,	false},
+	{ "pll_d",	"clk_m",	1000000,	false},
+	{ "pll_d_out0", "pll_d",	500000,		false},
+	{ "dsi",	"pll_d",	1000000,	false},
+	{ "pll_u",	"clk_m",	480000000,	true},
+	{ "clk_d",	"clk_m",	24000000,	true},
+	{ "timer",	"clk_m",	12000000,	true},
+	{ "i2s2",	"clk_m",	12000000,	false},
+	{ "spdif_out",	"pll_a_out0",	11289600,	false},
+	{ "spi",	"clk_m",	12000000,	false},
+	{ "xio",	"clk_m",	12000000,	false},
+	{ "twc",	"clk_m",	12000000,	false},
+	{ "sbc1",	"clk_m",	12000000,	false},
+	{ "sbc2",	"clk_m",	12000000,	false},
+	{ "sbc3",	"clk_m",	12000000,	false},
+	{ "sbc4",	"clk_m",	12000000,	false},
+	{ "ide",	"clk_m",	12000000,	false},
+	{ "ndflash",	"clk_m",	12000000,	false},
+	{ "vfir",	"clk_m",	12000000,	false},
+	{ "la",		"clk_m",	12000000,	false},
+	{ "owr",	"clk_m",	12000000,	false},
+	{ "nor",	"clk_m",	12000000,	false},
+	{ "mipi",	"clk_m",	12000000,	false},
+	{ "i2c1",	"clk_m",	3000000,	false},
+	{ "i2c2",	"clk_m",	3000000,	false},
+	{ "i2c3",	"clk_m",	3000000,	false},
+	{ "dvc",	"clk_m",	3000000,	false},
+	{ "uarta",	"clk_m",	12000000,	false},
+	{ "uartb",	"pll_p",	216000000,	true},
+	{ "uartc",	"pll_c",	600000000,	true},
+	{ "uartd",	"pll_p",	216000000,	true},
+	{ "uarte",	"clk_m",	12000000,	false},
+	{ "cve",	"clk_m",	12000000,	false},
+	{ "tvo",	"clk_m",	12000000,	false},
+	{ "hdmi",	"clk_m",	12000000,	false},
+	{ "tvdac",	"clk_m",	12000000,	false},
+	{ "usbd",	"clk_m",	12000000,	true},
+	{ "usb2",	"clk_m",	12000000,	false},
+	{ "usb3",	"clk_m",	12000000,	true},
+	{ "isp",	"clk_m",	12000000,	false},
+	{ "csus",	"clk_m",	12000000,	false},
+	{ "pwm",	"clk_m",	12000000,	false},
+	{ "clk_32k",	NULL,		32768,		true},
+	{ "pll_s",	"clk_32k",	32768,		false},
+	{ "rtc",	"clk_32k",	32768,		true},
+	{ "kbc",	"clk_32k",	32768,		true},
+	{ "blink",	"clk_32k",	32768,		true},
 	{ NULL,		NULL,		0,		0},
 };
 
@@ -221,43 +222,43 @@ static struct cyapa_platform_data cyapa_i2c_platform_data = {
 };
 
 static struct tegra_i2c_platform_data seaboard_i2c1_platform_data = {
-        .adapter_nr     = 0,
-        .bus_count      = 1,
-        .bus_clk_rate   = { 400000, 0 },
+	.adapter_nr	= 0,
+	.bus_count	= 1,
+	.bus_clk_rate	= { 400000, 0 },
 	.slave_addr	= 0xfc,
 };
 
 static const struct tegra_pingroup_config i2c2_ddc = {
-        .pingroup       = TEGRA_PINGROUP_DDC,
-        .func           = TEGRA_MUX_I2C2,
+	.pingroup	= TEGRA_PINGROUP_DDC,
+	.func		= TEGRA_MUX_I2C2,
 };
 
 static const struct tegra_pingroup_config i2c2_gen2 = {
-        .pingroup       = TEGRA_PINGROUP_PTA,
-        .func           = TEGRA_MUX_I2C2,
+	.pingroup	= TEGRA_PINGROUP_PTA,
+	.func		= TEGRA_MUX_I2C2,
 };
 
 static struct tegra_i2c_platform_data seaboard_i2c2_platform_data = {
-        .adapter_nr     = 1,
-        .bus_count      = 2,
-        .bus_clk_rate   = { 100000, 100000 },
-        .bus_mux        = { &i2c2_ddc, &i2c2_gen2 },
-        .bus_mux_len    = { 1, 1 },
+	.adapter_nr	= 1,
+	.bus_count	= 2,
+	.bus_clk_rate	= { 100000, 100000 },
+	.bus_mux	= { &i2c2_ddc, &i2c2_gen2 },
+	.bus_mux_len	= { 1, 1 },
 	.slave_addr	= 0xfc,
 };
 
 static struct tegra_i2c_platform_data seaboard_i2c3_platform_data = {
-        .adapter_nr     = 3,
-        .bus_count      = 1,
-        .bus_clk_rate   = { 400000, 0 },
+	.adapter_nr	= 3,
+	.bus_count	= 1,
+	.bus_clk_rate	= { 400000, 0 },
 	.slave_addr	= 0xfc,
 };
 
 static struct tegra_i2c_platform_data seaboard_dvc_platform_data = {
-        .adapter_nr     = 4,
-        .bus_count      = 1,
-        .bus_clk_rate   = { 400000, 0 },
-        .is_dvc         = true,
+	.adapter_nr	= 4,
+	.bus_count	= 1,
+	.bus_clk_rate	= { 400000, 0 },
+	.is_dvc		= true,
 };
 
 static struct gpio_keys_button seaboard_gpio_keys_buttons[] = {
@@ -382,8 +383,8 @@ static const u32 cros_kbd_keymap[] = {
 };
 
 static const struct matrix_keymap_data cros_keymap_data = {
-        .keymap         = cros_kbd_keymap,
-        .keymap_size    = ARRAY_SIZE(cros_kbd_keymap),
+	.keymap		= cros_kbd_keymap,
+	.keymap_size	= ARRAY_SIZE(cros_kbd_keymap),
 };
 
 static struct tegra_kbc_platform_data seaboard_kbc_platform_data = {
@@ -395,26 +396,26 @@ static struct tegra_kbc_platform_data seaboard_kbc_platform_data = {
 
 static void seaboard_kbc_init(void)
 {
-       struct tegra_kbc_platform_data *data = &seaboard_kbc_platform_data;
-       int i, j;
+	struct tegra_kbc_platform_data *data = &seaboard_kbc_platform_data;
+	int i, j;
 
-       BUG_ON((KBC_MAX_ROW + KBC_MAX_COL) > KBC_MAX_GPIO);
-       /*
-        * Setup the pin configuration information.
-        */
-       for (i = 0; i < KBC_MAX_ROW; i++) {
-               data->pin_cfg[i].num = i;
-               data->pin_cfg[i].is_row = true;
-       }
+	BUG_ON((KBC_MAX_ROW + KBC_MAX_COL) > KBC_MAX_GPIO);
+	/*
+	 * Setup the pin configuration information.
+	 */
+	for (i = 0; i < KBC_MAX_ROW; i++) {
+		data->pin_cfg[i].num = i;
+		data->pin_cfg[i].is_row = true;
+	}
 
-       for (j = 0; j < KBC_MAX_COL; j++) {
-               data->pin_cfg[i + j].num = j;
-               data->pin_cfg[i + j].is_row = false;
-       }
+	for (j = 0; j < KBC_MAX_COL; j++) {
+		data->pin_cfg[i + j].num = j;
+		data->pin_cfg[i + j].is_row = false;
+	}
 
-       tegra_kbc_device.dev.platform_data = data;
+	tegra_kbc_device.dev.platform_data = data;
 
-       platform_device_register(&tegra_kbc_device);
+	platform_device_register(&tegra_kbc_device);
 }
 
 static struct rfkill_gpio_platform_data bt_rfkill_platform_data = {
@@ -456,10 +457,11 @@ static struct seaboard_audio_platform_data audio_pdata = {
 	.gpio_spkr_en = TEGRA_GPIO_SPKR_EN,
 	.gpio_hp_det = TEGRA_GPIO_HP_DET,
 	.gpio_hp_mute = -1,
+	.gpio_camera_pmu = TEGRA_CAMERA_GPIO_PMU,
 };
 
 static struct platform_device audio_device = {
-	.name = "tegra-snd-seaboard",
+	.name = "tegra-snd-seaboard", /* must match DRV_NAME in seaboard.c */
 	.id   = 0,
 	.dev  = {
 		.platform_data = &audio_pdata,
@@ -467,8 +469,30 @@ static struct platform_device audio_device = {
 };
 
 static struct platform_device spdif_dit_device = {
-	.name   = "spdif-dit",
-	.id     = -1,
+	.name	= "spdif-dit",
+	.id	= -1,
+};
+
+static struct led_pwm arthur_pwm_leds[] = {
+	{
+		.name		= "tegra::kbd_backlight",
+		.pwm_id		= 1,
+		.max_brightness	= 255,
+		.pwm_period_ns	= 1000000,
+	},
+};
+
+static struct led_pwm_platform_data arthur_pwm_data = {
+	.leds		= arthur_pwm_leds,
+	.num_leds	= ARRAY_SIZE(arthur_pwm_leds),
+};
+
+static struct platform_device arthur_leds_pwm = {
+	.name	= "leds_pwm",
+	.id	= -1,
+	.dev	= {
+		.platform_data = &arthur_pwm_data,
+	},
 };
 
 static struct platform_device *seaboard_devices[] __initdata = {
@@ -488,7 +512,28 @@ static struct platform_device *seaboard_devices[] __initdata = {
 	&tegra_pcm_device,
 	&tegra_spdif_device,
 	&spdif_dit_device,
+};
+
+static struct platform_device *arthur_devices[] __initdata = {
+	&debug_uart,
+	&tegra_uartc_device,
+	&tegra_pmu_device,
+	&tegra_rtc_device,
+	&tegra_gart_device,
+	&tegra_sdhci_device4,
+	&tegra_sdhci_device3,
+	&tegra_sdhci_device1,
+	&seaboard_gpio_keys_device,
+	&audio_device,
+	&tegra_avp_device,
+	&tegra_i2s_device1,
+	&tegra_das_device,
+	&tegra_pcm_device,
+	&tegra_spdif_device,
+	&spdif_dit_device,
 	&bt_rfkill_device,
+	&tegra_pwfm1_device,
+	&arthur_leds_pwm,
 };
 
 static struct nct1008_platform_data nct1008_pdata = {
@@ -518,6 +563,110 @@ static struct wm8903_platform_data wm8903_pdata = {
 	},
 };
 
+static struct max98095_eq_cfg max98095_eq_cfg[] = {
+	{ /* Flat response */
+		.name = "FLAT",
+		.rate = 44100,
+		.band1 = { 0x2000, 0xC002, 0x4000, 0x00E9, 0x0000 },
+		.band2 = { 0x2000, 0xC00F, 0x4000, 0x02BC, 0x0000 },
+		.band3 = { 0x2000, 0xC0A7, 0x4000, 0x0916, 0x0000 },
+		.band4 = { 0x2000, 0xC5C2, 0x4000, 0x1A87, 0x0000 },
+		.band5 = { 0x2000, 0xF6B0, 0x4000, 0x3F51, 0x0000 },
+	},
+	{ /* Low pass Fc=1KHz */
+		.name = "LOWPASS1K",
+		.rate = 44100,
+		.band1 = { 0x205D, 0xC001, 0x3FEF, 0x002E, 0x02E0 },
+		.band2 = { 0x5B9A, 0xC093, 0x3AB2, 0x088B, 0x1981 },
+		.band3 = { 0x0D22, 0xC170, 0x26EA, 0x0D79, 0x32CF },
+		.band4 = { 0x0894, 0xC612, 0x01B3, 0x1B34, 0x3FFA },
+		.band5 = { 0x0815, 0x3FFF, 0xCF78, 0x0000, 0x29B7 },
+	},
+	{ /* BASS=-12dB, TREBLE=+9dB, Fc=5KHz */
+		.name = "HIBOOST",
+		.rate = 44100,
+		.band1 = { 0x0815, 0xC001, 0x3AA4, 0x0003, 0x19A2 },
+		.band2 = { 0x0815, 0xC103, 0x092F, 0x0B55, 0x3F56 },
+		.band3 = { 0x0E0A, 0xC306, 0x1E5C, 0x136E, 0x3856 },
+		.band4 = { 0x2459, 0xF665, 0x0CAA, 0x3F46, 0x3EBB },
+		.band5 = { 0x5BBB, 0x3FFF, 0xCEB0, 0x0000, 0x28CA },
+	},
+	{ /* BASS=12dB, TREBLE=+12dB */
+		.name = "LOUD12DB",
+		.rate = 44100,
+		.band1 = { 0x7FC1, 0xC001, 0x3EE8, 0x0020, 0x0BC7 },
+		.band2 = { 0x51E9, 0xC016, 0x3C7C, 0x033F, 0x14E9 },
+		.band3 = { 0x1745, 0xC12C, 0x1680, 0x0C2F, 0x3BE9 },
+		.band4 = { 0x4536, 0xD7E2, 0x0ED4, 0x31DD, 0x3E42 },
+		.band5 = { 0x7FEF, 0x3FFF, 0x0BAB, 0x0000, 0x3EED },
+	},
+	{
+		.name = "FLAT",
+		.rate = 16000,
+		.band1 = { 0x2000, 0xC004, 0x4000, 0x0141, 0x0000 },
+		.band2 = { 0x2000, 0xC033, 0x4000, 0x0505, 0x0000 },
+		.band3 = { 0x2000, 0xC268, 0x4000, 0x115F, 0x0000 },
+		.band4 = { 0x2000, 0xDA62, 0x4000, 0x33C6, 0x0000 },
+		.band5 = { 0x2000, 0x4000, 0x4000, 0x0000, 0x0000 },
+	},
+	{
+		.name = "LOWPASS1K",
+		.rate = 16000,
+		.band1 = { 0x2000, 0xC004, 0x4000, 0x0141, 0x0000 },
+		.band2 = { 0x5BE8, 0xC3E0, 0x3307, 0x15ED, 0x26A0 },
+		.band3 = { 0x0F71, 0xD15A, 0x08B3, 0x2BD0, 0x3F67 },
+		.band4 = { 0x0815, 0x3FFF, 0xCF78, 0x0000, 0x29B7 },
+		.band5 = { 0x0815, 0x3FFF, 0xCF78, 0x0000, 0x29B7 },
+	},
+	{ /* BASS=-12dB, TREBLE=+9dB, Fc=2KHz */
+		.name = "HIBOOST",
+		.rate = 16000,
+		.band1 = { 0x0815, 0xC001, 0x3BD2, 0x0009, 0x16BF },
+		.band2 = { 0x080E, 0xC17E, 0xF653, 0x0DBD, 0x3F43 },
+		.band3 = { 0x0F80, 0xDF45, 0xEE33, 0x36FE, 0x3D79 },
+		.band4 = { 0x590B, 0x3FF0, 0xE882, 0x02BD, 0x3B87 },
+		.band5 = { 0x4C87, 0xF3D0, 0x063F, 0x3ED4, 0x3FB1 },
+	},
+	{ /* BASS=12dB, TREBLE=+12dB */
+		.name = "LOUD12DB",
+		.rate = 16000,
+		.band1 = { 0x7FC1, 0xC001, 0x3D07, 0x0058, 0x1344 },
+		.band2 = { 0x2DA6, 0xC013, 0x3CF1, 0x02FF, 0x138B },
+		.band3 = { 0x18F1, 0xC08E, 0x244D, 0x0863, 0x34B5 },
+		.band4 = { 0x2BE0, 0xF385, 0x04FD, 0x3EC5, 0x3FCE },
+		.band5 = { 0x7FEF, 0x4000, 0x0BAB, 0x0000, 0x3EED },
+	},
+};
+
+static struct max98095_biquad_cfg max98095_bq_cfg[] = {
+	{
+		.name = "LP4K",
+		.rate = 44100,
+		.band1 = { 0x5019, 0xe0de, 0x03c2, 0x0784, 0x03c2 },
+		.band2 = { 0x5013, 0xe0e5, 0x03c1, 0x0783, 0x03c1 },
+	},
+	{
+		.name = "HP4K",
+		.rate = 44100,
+		.band1 = { 0x5019, 0xe0de, 0x2e4b, 0xa36a, 0x2e4b },
+		.band2 = { 0x5013, 0xe0e5, 0x2e47, 0xa371, 0x2e47 },
+	},
+};
+
+static struct max98095_pdata max98095_pdata = {
+	.eq_cfg		   = max98095_eq_cfg,
+	.eq_cfgcnt	   = ARRAY_SIZE(max98095_eq_cfg),
+	.bq_cfg		   = max98095_bq_cfg,
+	.bq_cfgcnt	   = ARRAY_SIZE(max98095_bq_cfg),
+	.digmic_left_mode  = 0, /* 0 -> analog, 1 -> digital mic */
+	.digmic_right_mode = 0, /* 0 -> analog, 1 -> digital mic */
+};
+
+static struct i2c_board_info __initdata max98095_device = {
+	I2C_BOARD_INFO("max98095", 0x10),
+	.platform_data = &max98095_pdata,
+	.irq = TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_MAX98095_IRQ),
+};
 
 static struct i2c_board_info __initdata wm8903_device = {
 	I2C_BOARD_INFO("wm8903", 0x1a),
@@ -560,7 +709,7 @@ static struct i2c_board_info __initdata cyapa_device = {
 
 static struct i2c_board_info __initdata mpu3050_device = {
 	I2C_BOARD_INFO("mpu3050", 0x68),
-	.irq            = TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_MPU3050_IRQ),
+	.irq		= TEGRA_GPIO_TO_IRQ(TEGRA_GPIO_MPU3050_IRQ),
 };
 
 static const u8 mxt_config_data[] = {
@@ -620,7 +769,12 @@ static struct i2c_board_info __initdata mxt_device = {
 };
 
 static __initdata struct tegra_pingroup_config mxt_pinmux_config[] = {
-	{TEGRA_PINGROUP_LVP0,  TEGRA_MUX_RSVD4,         TEGRA_PUPD_NORMAL,    TEGRA_TRI_NORMAL},
+	{
+	  TEGRA_PINGROUP_LVP0,
+	  TEGRA_MUX_RSVD4,
+	  TEGRA_PUPD_NORMAL,
+	  TEGRA_TRI_NORMAL
+	},
 };
 
 static void register_ehci_device(struct platform_device *pdev)
@@ -657,8 +811,9 @@ static int seaboard_ehci_init(void)
 	return 0;
 }
 
-static void __init seaboard_i2c_init(void)
+static void __init seaboard_i2c_init(void (*register_callback)(void))
 {
+	register_callback();	/* Register machine-specific devices. */
 	tegra_i2c_device1.dev.platform_data = &seaboard_i2c1_platform_data;
 	tegra_i2c_device2.dev.platform_data = &seaboard_i2c2_platform_data;
 	tegra_i2c_device3.dev.platform_data = &seaboard_i2c3_platform_data;
@@ -790,16 +945,17 @@ static void __init arthur_i2c_register_devices(void)
 	gpio_direction_input(TEGRA_GPIO_CYTP_INT);
 
 	i2c_register_board_info(0, &cyapa_device, 1);
-
 	i2c_register_board_info(2, &bq20z75_device, 1);
-
 	i2c_register_board_info(3, &isl29018_device, 1);
-
+	i2c_register_board_info(0, &max98095_device, 1);
 	i2c_register_board_info(4, &nct1008_device, 1);
 }
 
-static void __init __seaboard_common_init(void)
+static void __init seaboard_common_init(void (*pinmux_init)(void),
+					struct platform_device **devices,
+					int num_devices)
 {
+	pinmux_init();
 	tegra_clk_init_from_table(seaboard_clk_init_table);
 
 	/* Power up WLAN */
@@ -810,7 +966,7 @@ static void __init __seaboard_common_init(void)
 	tegra_sdhci_device3.dev.platform_data = &sdhci_pdata3;
 	tegra_sdhci_device4.dev.platform_data = &sdhci_pdata4;
 
-	platform_add_devices(seaboard_devices, ARRAY_SIZE(seaboard_devices));
+	platform_add_devices(devices, num_devices);
 
 	seaboard_power_init();
 	seaboard_ehci_init();
@@ -837,24 +993,6 @@ static void __init tegra_set_clock_readskew(const char *clk_name, int skew)
 
 	tegra_sdmmc_tap_delay(c, skew);
 	clk_put(c);
-}
-
-static void __init seaboard_common_init(void)
-{
-	seaboard_pinmux_init();
-	__seaboard_common_init();
-}
-
-static void __init kaen_common_init(void)
-{
-	kaen_pinmux_init();
-	__seaboard_common_init();
-}
-
-static void __init aebl_common_init(void)
-{
-	aebl_pinmux_init();
-	__seaboard_common_init();
 }
 
 static struct tegra_suspend_platform_data seaboard_suspend = {
@@ -891,14 +1029,11 @@ static void __init tegra_seaboard_init(void)
 	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
 	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
 	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
-
-	seaboard_common_init();
+	seaboard_common_init(seaboard_pinmux_init,
+			     seaboard_devices, ARRAY_SIZE(seaboard_devices));
 	seaboard_panel_init();
 	seaboard_emc_init();
-
-	seaboard_i2c_register_devices();
-	seaboard_i2c_init();
-
+	seaboard_i2c_init(seaboard_i2c_register_devices);
 	seaboard_sensors_init();
 }
 
@@ -960,14 +1095,11 @@ static void __init tegra_kaen_init(void)
 	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
 	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
 	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
-
-	kaen_common_init();
+	seaboard_common_init(kaen_pinmux_init,
+			     seaboard_devices, ARRAY_SIZE(seaboard_devices));
 	seaboard_panel_init();
 	kaen_emc_init();
-
-	kaen_i2c_register_devices();
-	seaboard_i2c_init();
-
+	seaboard_i2c_init(kaen_i2c_register_devices);
 	kaen_sensors_init();
 	legacy_arm_pm_restart = arm_pm_restart;
 	arm_pm_restart = kaen_machine_restart;
@@ -997,14 +1129,11 @@ static void __init tegra_aebl_init(void)
 	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
 	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
 	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
-
-	aebl_common_init();
+	seaboard_common_init(aebl_pinmux_init,
+			     seaboard_devices, ARRAY_SIZE(seaboard_devices));
 	seaboard_panel_init();
 	aebl_emc_init();
-
-	aebl_i2c_register_devices();
-	seaboard_i2c_init();
-
+	seaboard_i2c_init(aebl_i2c_register_devices);
 	aebl_sensors_init();
 }
 
@@ -1021,8 +1150,8 @@ static void __init tegra_wario_init(void)
 	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
 	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
 	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
-
-	seaboard_common_init();
+	seaboard_common_init(seaboard_pinmux_init,
+			     seaboard_devices, ARRAY_SIZE(seaboard_devices));
 	wario_panel_init();
 	/* wario has same memory config as seaboard */
 	seaboard_emc_init();
@@ -1035,37 +1164,8 @@ static void __init tegra_wario_init(void)
 		clk_set_rate(c, 24000000);
 		clk_enable(c);
 	}
-
-	wario_i2c_register_devices();
-	seaboard_i2c_init();
+	seaboard_i2c_init(wario_i2c_register_devices);
 }
-
-static struct led_pwm arthur_pwm_leds[] = {
-	{
-		.name		= "tegra::kbd_backlight",
-		.pwm_id		= 1,
-		.max_brightness	= 255,
-		.pwm_period_ns	= 1000000,
-	},
-};
-
-static struct led_pwm_platform_data arthur_pwm_data = {
-	.leds		= arthur_pwm_leds,
-	.num_leds	= ARRAY_SIZE(arthur_pwm_leds),
-};
-
-static struct platform_device arthur_leds_pwm = {
-	.name	= "leds_pwm",
-	.id	= -1,
-	.dev	= {
-		.platform_data = &arthur_pwm_data,
-	},
-};
-
-static struct platform_device *arthur_devices[] __initdata = {
-	&tegra_pwfm1_device,
-	&arthur_leds_pwm,
-};
 
 static void __init tegra_arthur_init(void)
 {
@@ -1095,8 +1195,8 @@ static void __init tegra_arthur_init(void)
 
 	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
 	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
-
-	seaboard_common_init();
+	seaboard_common_init(seaboard_pinmux_init,
+			     arthur_devices, ARRAY_SIZE(arthur_devices));
 	arthur_panel_init();
 	arthur_emc_init();
 
@@ -1110,9 +1210,7 @@ static void __init tegra_arthur_init(void)
 		clk_set_rate(c, 43200000);
 		clk_enable(c);
 	}
-
-	arthur_i2c_register_devices();
-	seaboard_i2c_init();
+	seaboard_i2c_init(arthur_i2c_register_devices);
 }
 
 static const char *seaboard_dt_board_compat[] = {
@@ -1121,12 +1219,12 @@ static const char *seaboard_dt_board_compat[] = {
 };
 
 MACHINE_START(SEABOARD, "seaboard")
-	.boot_params    = 0x00000100,
-	.map_io         = tegra_map_common_io,
-	.init_early     = tegra_init_early,
-	.init_irq       = tegra_init_irq,
-	.timer          = &tegra_timer,
-	.init_machine   = tegra_seaboard_init,
+	.boot_params	= 0x00000100,
+	.map_io		= tegra_map_common_io,
+	.init_early	= tegra_init_early,
+	.init_irq	= tegra_init_irq,
+	.timer		= &tegra_timer,
+	.init_machine	= tegra_seaboard_init,
 	.dt_compat	= seaboard_dt_board_compat,
 MACHINE_END
 
@@ -1136,12 +1234,12 @@ static const char *kaen_dt_board_compat[] = {
 };
 
 MACHINE_START(KAEN, "kaen")
-	.boot_params    = 0x00000100,
-	.map_io         = tegra_map_common_io,
-	.init_early     = tegra_init_early,
-	.init_irq       = tegra_init_irq,
-	.timer          = &tegra_timer,
-	.init_machine   = tegra_kaen_init,
+	.boot_params	= 0x00000100,
+	.map_io		= tegra_map_common_io,
+	.init_early	= tegra_init_early,
+	.init_irq	= tegra_init_irq,
+	.timer		= &tegra_timer,
+	.init_machine	= tegra_kaen_init,
 	.dt_compat	= kaen_dt_board_compat,
 MACHINE_END
 
@@ -1151,12 +1249,12 @@ static const char *aebl_dt_board_compat[] = {
 };
 
 MACHINE_START(AEBL, "aebl")
-	.boot_params    = 0x00000100,
-	.map_io         = tegra_map_common_io,
-	.init_early     = tegra_init_early,
-	.init_irq       = tegra_init_irq,
-	.timer          = &tegra_timer,
-	.init_machine   = tegra_aebl_init,
+	.boot_params	= 0x00000100,
+	.map_io		= tegra_map_common_io,
+	.init_early	= tegra_init_early,
+	.init_irq	= tegra_init_irq,
+	.timer		= &tegra_timer,
+	.init_machine	= tegra_aebl_init,
 	.dt_compat	= aebl_dt_board_compat,
 MACHINE_END
 
@@ -1166,12 +1264,12 @@ static const char *wario_dt_board_compat[] = {
 };
 
 MACHINE_START(WARIO, "wario")
-	.boot_params    = 0x00000100,
-	.map_io         = tegra_map_common_io,
-	.init_early     = tegra_init_early,
-	.init_irq       = tegra_init_irq,
-	.timer          = &tegra_timer,
-	.init_machine   = tegra_wario_init,
+	.boot_params	= 0x00000100,
+	.map_io		= tegra_map_common_io,
+	.init_early	= tegra_init_early,
+	.init_irq	= tegra_init_irq,
+	.timer		= &tegra_timer,
+	.init_machine	= tegra_wario_init,
 	.dt_compat	= wario_dt_board_compat,
 MACHINE_END
 
@@ -1181,11 +1279,11 @@ static const char *arthur_dt_board_compat[] = {
 };
 
 MACHINE_START(ARTHUR, "arthur")
-	.boot_params    = 0x00000100,
-	.map_io         = tegra_map_common_io,
-	.init_early     = tegra_init_early,
-	.init_irq       = tegra_init_irq,
-	.timer          = &tegra_timer,
-	.init_machine   = tegra_arthur_init,
+	.boot_params	= 0x00000100,
+	.map_io		= tegra_map_common_io,
+	.init_early	= tegra_init_early,
+	.init_irq	= tegra_init_irq,
+	.timer		= &tegra_timer,
+	.init_machine	= tegra_arthur_init,
 	.dt_compat	= arthur_dt_board_compat,
 MACHINE_END

@@ -2,6 +2,7 @@
  * arch/arm/mach-tegra/include/mach/seaboard_audio.h
  *
  * Copyright 2011 NVIDIA, Inc.
+ * Copyright (C) 2010, 2011 Google, Inc.
  *
  * This software is licensed under the terms of the GNU General Public
  * License version 2, as published by the Free Software Foundation, and
@@ -18,4 +19,5 @@ struct seaboard_audio_platform_data {
 	int gpio_spkr_en;
 	int gpio_hp_det;
 	int gpio_hp_mute;
+	int gpio_camera_pmu;
 };

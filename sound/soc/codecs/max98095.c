@@ -1298,7 +1298,7 @@ static const struct {
 	u32 rate;
 	u8  sr;
 } rate_table[] = {
-	{8000,  0x01},
+	{8000,	0x01},
 	{11025, 0x02},
 	{16000, 0x03},
 	{22050, 0x04},
@@ -1521,8 +1521,8 @@ static int max98095_dai_set_sysclk(struct snd_soc_dai *dai,
 
 	/* Setup clocks for slave mode, and using the PLL
 	 * PSCLK = 0x01 (when master clk is 10MHz to 20MHz)
-	 *         0x02 (when master clk is 20MHz to 40MHz)..
-	 *         0x03 (when master clk is 40MHz to 60MHz)..
+	 *	   0x02 (when master clk is 20MHz to 40MHz)..
+	 *	   0x03 (when master clk is 40MHz to 60MHz)..
 	 */
 	if ((freq >= 10000000) && (freq < 20000000)) {
 		snd_soc_write(codec, M98095_026_SYS_CLK, 0x10);
@@ -2311,10 +2311,10 @@ static int max98095_remove(struct snd_soc_codec *codec)
 }
 
 static struct snd_soc_codec_driver soc_codec_dev_max98095 = {
-	.probe   = max98095_probe,
-	.remove  = max98095_remove,
+	.probe	 = max98095_probe,
+	.remove	 = max98095_remove,
 	.suspend = max98095_suspend,
-	.resume  = max98095_resume,
+	.resume	 = max98095_resume,
 	.set_bias_level = max98095_set_bias_level,
 	.reg_cache_size = ARRAY_SIZE(max98095_reg_def),
 	.reg_word_size = sizeof(u8),
@@ -2323,7 +2323,7 @@ static struct snd_soc_codec_driver soc_codec_dev_max98095 = {
 	.volatile_register = max98095_volatile,
 	.dapm_widgets	  = max98095_dapm_widgets,
 	.num_dapm_widgets = ARRAY_SIZE(max98095_dapm_widgets),
-	.dapm_routes     = max98095_audio_map,
+	.dapm_routes	 = max98095_audio_map,
 	.num_dapm_routes = ARRAY_SIZE(max98095_audio_map),
 };
 
@@ -2368,7 +2368,7 @@ static struct i2c_driver max98095_i2c_driver = {
 		.name = "max98095",
 		.owner = THIS_MODULE,
 	},
-	.probe  = max98095_i2c_probe,
+	.probe	= max98095_i2c_probe,
 	.remove = __devexit_p(max98095_i2c_remove),
 	.id_table = max98095_i2c_id,
 };

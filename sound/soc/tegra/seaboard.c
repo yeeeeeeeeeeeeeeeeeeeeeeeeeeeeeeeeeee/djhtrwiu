@@ -10,7 +10,7 @@
  *
  * Copyright 2007 Wolfson Microelectronics PLC.
  * Author: Graeme Gregory
- *         graeme.gregory@wolfsonmicro.com or linux@wolfsonmicro.com
+ *	   graeme.gregory@wolfsonmicro.com or linux@wolfsonmicro.com
  *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -53,8 +53,9 @@
 
 #define DRV_NAME "tegra-snd-seaboard"
 
-#define GPIO_SPKR_EN    BIT(0)
-#define GPIO_HP_MUTE    BIT(1)
+#define GPIO_SPKR_EN	  BIT(0)
+#define GPIO_HP_MUTE	  BIT(1)
+#define GPIO_MAX98095_PWR BIT(2)
 
 struct tegra_seaboard {
 	struct tegra_asoc_utils_data util_data;
@@ -64,55 +65,42 @@ struct tegra_seaboard {
 	bool vdd_dmic_enabled;
 };
 
-static int seaboard_asoc_hw_params(struct snd_pcm_substream *substream,
-					struct snd_pcm_hw_params *params)
+static int seaboard_get_mclk(int srate)
 {
-	struct snd_soc_pcm_runtime *rtd = substream->private_data;
-	struct snd_soc_dai *codec_dai = rtd->codec_dai;
-	struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
-	struct snd_soc_codec *codec = rtd->codec;
-	struct snd_soc_card *card = codec->card;
-	struct tegra_seaboard *seaboard = snd_soc_card_get_drvdata(card);
-	int srate, mclk, mclk_change;
-	int err;
-
-	srate = params_rate(params);
 	switch (srate) {
 	case 64000:
 	case 88200:
 	case 96000:
-		mclk = 128 * srate;
-		break;
+		return 128 * srate;
 	default:
-		mclk = 256 * srate;
-		break;
+		return 256 * srate;
 	}
+}
+
+static int seaboard_set_rate(struct snd_pcm_substream *substream,
+			     struct snd_pcm_hw_params *params)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_dai *codec_dai = rtd->codec_dai;
+	struct snd_soc_codec *codec = rtd->codec;
+	struct snd_soc_card *card = codec->card;
+	struct tegra_seaboard *seaboard = snd_soc_card_get_drvdata(card);
+	int srate, mclk, mclk_change, err;
+
+	BUG_ON(!machine_is_seaboard() && /* WM8903 clock setting. */
+	       !machine_is_aebl()     &&
+	       !machine_is_kaen());
+
+	mclk = seaboard_get_mclk(srate);
 	/* FIXME: Codec only requires >= 3MHz if OSR==0 */
 	while (mclk < 6000000)
 		mclk *= 2;
 
 	err = tegra_asoc_utils_set_rate(&seaboard->util_data, srate, mclk,
 					&mclk_change);
-	if (err < 0) {
-		dev_err(card->dev, "Can't configure clocks\n");
-		return err;
-	}
-
-	err = snd_soc_dai_set_fmt(codec_dai,
-					SND_SOC_DAIFMT_I2S |
-					SND_SOC_DAIFMT_NB_NF |
-					SND_SOC_DAIFMT_CBS_CFS);
-	if (err < 0) {
-		dev_err(card->dev, "codec_dai fmt not set\n");
-		return err;
-	}
-
-	err = snd_soc_dai_set_fmt(cpu_dai,
-					SND_SOC_DAIFMT_I2S |
-					SND_SOC_DAIFMT_NB_NF |
-					SND_SOC_DAIFMT_CBS_CFS);
-	if (err < 0) {
-		dev_err(card->dev, "cpu_dai fmt not set\n");
+	if (err == 0) {
+		dev_err(card->dev, "Unable to set rate (%d, %d)\n",
+			srate, mclk);
 		return err;
 	}
 
@@ -123,6 +111,77 @@ static int seaboard_asoc_hw_params(struct snd_pcm_substream *substream,
 			dev_err(card->dev, "codec_dai clock not set\n");
 			return err;
 		}
+	}
+	return 0;
+}
+
+static int arthur_set_rate(struct snd_pcm_substream *substream,
+			   struct snd_pcm_hw_params *params)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_dai *codec_dai = rtd->codec_dai;
+	struct snd_soc_codec *codec = rtd->codec;
+	struct snd_soc_card *card = codec->card;
+	struct tegra_seaboard *seaboard = snd_soc_card_get_drvdata(card);
+	const int srate = params_rate(params);
+	int mclk = seaboard_get_mclk(srate);
+	int mclk_change = 0;
+	int err = 0;
+
+	BUG_ON(!machine_is_arthur()); /* MAX98095 clock setting. */
+
+	/* Set board PLLs */
+	err = tegra_asoc_utils_set_rate(&seaboard->util_data, srate, mclk,
+					&mclk_change);
+	if (err) {
+		dev_err(card->dev, "Unable to set rate (%d, %d)\n",
+			srate, mclk);
+		return err;
+	}
+
+	if (mclk_change) {
+		err = snd_soc_dai_set_sysclk(codec_dai, 0, mclk,
+					     SND_SOC_CLOCK_IN);
+		if (err) {
+			dev_err(card->dev, "codec_dai clock not set\n");
+			return err;
+		}
+	}
+	return 0;
+}
+
+static int seaboard_asoc_hw_params(struct snd_pcm_substream *substream,
+					struct snd_pcm_hw_params *params)
+{
+	const int dai_format = (SND_SOC_DAIFMT_I2S    |
+				SND_SOC_DAIFMT_NB_NF  |
+				SND_SOC_DAIFMT_CBS_CFS);
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_dai *codec_dai = rtd->codec_dai;
+	struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
+	struct snd_soc_codec *codec = rtd->codec;
+	struct snd_soc_card *card = codec->card;
+	int err;
+
+	err = snd_soc_dai_set_fmt(codec_dai, dai_format);
+	if (err < 0) {
+		dev_err(card->dev, "codec_dai fmt not set\n");
+		return err;
+	}
+
+	err = snd_soc_dai_set_fmt(cpu_dai, dai_format);
+	if (err < 0) {
+		dev_err(card->dev, "cpu_dai fmt not set\n");
+		return err;
+	}
+
+	if (machine_is_arthur())
+		err = arthur_set_rate(substream, params);
+	else
+		err = seaboard_set_rate(substream, params);
+	if (err < 0) {
+		dev_err(card->dev, "Can't configure sound clocks\n");
+		return err;
 	}
 
 	return 0;
@@ -175,33 +234,6 @@ static struct snd_soc_ops seaboard_spdif_ops = {
 	.hw_params = seaboard_spdif_hw_params,
 };
 
-static struct snd_soc_jack seaboard_hp_jack;
-
-static struct snd_soc_jack_pin seaboard_hp_jack_pins[] = {
-	{
-		.pin = "Headphone Jack",
-		.mask = SND_JACK_HEADPHONE,
-	},
-};
-
-static struct snd_soc_jack_gpio seaboard_hp_jack_gpios[] = {
-	{
-		.name = "headphone detect",
-		.report = SND_JACK_HEADPHONE,
-		.debounce_time = 150,
-		.invert = 1,
-	}
-};
-
-static struct snd_soc_jack seaboard_mic_jack;
-
-static struct snd_soc_jack_pin seaboard_mic_jack_pins[] = {
-	{
-		.pin = "Mic Jack",
-		.mask = SND_JACK_MICROPHONE,
-	},
-};
-
 static int seaboard_event_int_spk(struct snd_soc_dapm_widget *w,
 					struct snd_kcontrol *k, int event)
 {
@@ -224,11 +256,10 @@ static int seaboard_event_hp(struct snd_soc_dapm_widget *w,
 	struct tegra_seaboard *seaboard = snd_soc_card_get_drvdata(card);
 	struct seaboard_audio_platform_data *pdata = seaboard->pdata;
 
-	if (!(seaboard->gpio_requested & GPIO_HP_MUTE))
-		return 0;
-
-	gpio_set_value_cansleep(pdata->gpio_hp_mute,
-				!SND_SOC_DAPM_EVENT_ON(event));
+	if (seaboard->gpio_requested & GPIO_HP_MUTE) {
+		gpio_set_value_cansleep(pdata->gpio_hp_mute,
+					!SND_SOC_DAPM_EVENT_ON(event));
+	}
 
 	return 0;
 }
@@ -259,6 +290,13 @@ static int seaboard_event_dmic(struct snd_soc_dapm_widget *w,
 
 	return ret;
 }
+
+static const struct snd_soc_dapm_widget arthur_dapm_widgets[] = {
+	SND_SOC_DAPM_SPK("Int Spk", seaboard_event_int_spk),
+	SND_SOC_DAPM_HP("Headphone Jack", seaboard_event_hp),
+	SND_SOC_DAPM_MIC("Mic Jack", NULL),
+	SND_SOC_DAPM_MIC("Digital Mic", seaboard_event_dmic),
+};
 
 static const struct snd_soc_dapm_widget seaboard_dapm_widgets[] = {
 	SND_SOC_DAPM_SPK("Int Spk", seaboard_event_int_spk),
@@ -305,148 +343,340 @@ static const struct snd_kcontrol_new seaboard_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Int Spk"),
 };
 
-static int seaboard_asoc_init(struct snd_soc_pcm_runtime *rtd)
+static int seaboard_request_gpio_hp_mute(const struct snd_soc_card *card,
+					 struct tegra_seaboard *seaboard)
 {
-	struct snd_soc_codec *codec = rtd->codec;
-	struct snd_soc_dapm_context *dapm = &codec->dapm;
-	struct snd_soc_card *card = codec->card;
-	struct tegra_seaboard *seaboard = snd_soc_card_get_drvdata(card);
-	struct seaboard_audio_platform_data *pdata = seaboard->pdata;
-	int ret;
-
-	ret = gpio_request(pdata->gpio_spkr_en, "spkr_en");
-	if (ret) {
-		dev_err(card->dev, "cannot get spkr_en gpio\n");
-		return ret;
-	}
-	seaboard->gpio_requested |= GPIO_SPKR_EN;
-
-	gpio_direction_output(pdata->gpio_spkr_en, 0);
-
-	if (pdata->gpio_hp_mute != -1) {
+	int ret = 0;
+	const struct seaboard_audio_platform_data *pdata = seaboard->pdata;
+	if (pdata->gpio_hp_mute != -1) { /* XXX Are any set to '-1'? */
 		ret = gpio_request(pdata->gpio_hp_mute, "hp_mute");
 		if (ret) {
 			dev_err(card->dev, "cannot get hp_mute gpio\n");
 			return ret;
 		}
 		seaboard->gpio_requested |= GPIO_HP_MUTE;
-
 		gpio_direction_output(pdata->gpio_hp_mute, 1);
 	}
+	return ret;
+}
+
+static int seaboard_init_jacks(struct snd_soc_codec *codec)
+{
+	static struct snd_soc_jack hp;
+	static struct snd_soc_jack mic;
+
+	static struct snd_soc_jack_pin hp_pins[] = {
+		{
+			.pin = "Headphone Jack",
+			.mask = SND_JACK_HEADPHONE,
+		},
+	};
+
+	static struct snd_soc_jack_gpio hp_gpios[] = {
+		{
+			.name = "Headphone Detect",
+			.report = SND_JACK_HEADPHONE,
+			.debounce_time = 150,
+			.invert = 1,
+		}
+	};
+
+	static struct snd_soc_jack_pin mic_pins[] = {
+		{
+			.pin = "Mic Jack",
+			.mask = SND_JACK_MICROPHONE,
+		},
+	};
+	struct snd_soc_dapm_context *dapm  = &codec->dapm;
+	struct snd_soc_card *card  = codec->card;
+	struct tegra_seaboard *board = snd_soc_card_get_drvdata(card);
+	struct seaboard_audio_platform_data *pdata = board->pdata;
+	int ret = 0;
+
+	hp_gpios[0].gpio = pdata->gpio_hp_det;
+
+	snd_soc_jack_new(codec, "Headphone Jack", SND_JACK_HEADPHONE,  &hp);
+	snd_soc_jack_new(codec, "Mic Jack",	  SND_JACK_MICROPHONE, &mic);
+	snd_soc_jack_add_pins(&hp,  ARRAY_SIZE(hp_pins),  hp_pins);
+	snd_soc_jack_add_pins(&mic, ARRAY_SIZE(mic_pins), mic_pins);
+
+	ret = snd_soc_jack_add_gpios(&hp, ARRAY_SIZE(hp_gpios), hp_gpios);
+	if (ret)
+		return ret;
+
+	if (machine_is_arthur()) {
+		snd_soc_dapm_force_enable_pin(dapm, "MICBIAS1");
+		snd_soc_dapm_force_enable_pin(dapm, "MICBIAS2");
+	} else {
+		BUG_ON(!machine_is_seaboard() && /* Only systems w/ WM8903. */
+		       !machine_is_aebl()     &&
+		       !machine_is_kaen());
+		wm8903_mic_detect(codec, &mic, SND_JACK_MICROPHONE, 0);
+		snd_soc_dapm_force_enable_pin(dapm, "Mic Bias");
+	}
+	return 0;
+}
+
+static int seaboard_init_spkr_en(struct snd_soc_card *card)
+{
+	struct tegra_seaboard *seaboard = snd_soc_card_get_drvdata(card);
+	struct seaboard_audio_platform_data *pdata = seaboard->pdata;
+	int ret;
+
+	BUG_ON(!machine_is_seaboard() && /* Only WM8903 has Speaker Enable. */
+	       !machine_is_aebl()     && /* Pin 38; see schematics.	    */
+	       !machine_is_kaen());
+	ret = gpio_request(pdata->gpio_spkr_en, "spkr_en");
+	if (ret) {
+		dev_err(card->dev, "SPKR_EN gpio (%d) not found.\n",
+			pdata->gpio_spkr_en);
+		return ret;
+	}
+	seaboard->gpio_requested |= GPIO_SPKR_EN;
+	gpio_direction_output(pdata->gpio_spkr_en, 0);
+	return 0;
+}
+
+
+#define ARTHUR_ENABLE_MAX98095_POWER
+
+static int arthur_enable_max98095_power(int gpio_camera_pmu)
+{
+	/* See chromium-os:3577. */
+	int ret;
+	ret = gpio_request(gpio_camera_pmu, "tegra_camera");
+	if (ret == 0)
+		gpio_direction_output(gpio_camera_pmu, 1);
+	return ret;
+}
+
+static int seaboard_asoc_max98095_enable_power(struct snd_soc_card *card)
+{
+#if !defined(ARTHUR_ENABLE_MAX98095_POWER)
+	/* XXX this does not work.  Must be powered on much earlier. */
+	struct tegra_seaboard *arthur = snd_soc_card_get_drvdata(card);
+	struct seaboard_audio_platform_data *pdata = arthur->pdata;
+	int ret;
+	ret = arthur_enable_max98095_power(pdata->gpio_camera_pmu);
+	if (ret) {
+		dev_err(card->dev, "cannot get camera gpio\n");
+		return ret;
+	}
+	arthur->gpio_requested |= GPIO_MAX98095_PWR;
+#endif
+	return 0;
+}
+
+
+static int seaboard_asoc_init_arthur(struct snd_soc_pcm_runtime *rtd)
+{
+	struct snd_soc_codec *codec = rtd->codec;
+	struct snd_soc_dapm_context *dapm = &codec->dapm;
+	struct snd_soc_card *card = codec->card;
+	struct tegra_seaboard *arthur = snd_soc_card_get_drvdata(card);
+	int ret;
+
+	ret = seaboard_asoc_max98095_enable_power(card);
+	if (ret < 0)
+		return ret;
+
+	ret = seaboard_request_gpio_hp_mute(card, arthur);
+	if (ret < 0)
+		return ret;
 
 	ret = snd_soc_add_controls(codec, seaboard_controls,
 				   ARRAY_SIZE(seaboard_controls));
 	if (ret < 0)
 		return ret;
 
-	snd_soc_dapm_new_controls(dapm, seaboard_dapm_widgets,
+	ret = snd_soc_dapm_new_controls(dapm, arthur_dapm_widgets,
+					ARRAY_SIZE(arthur_dapm_widgets));
+	if (ret < 0)
+		return ret;
+
+	/* The following pins are not connected; this information
+	 * determined by looking at the schematic.
+	 */
+	snd_soc_dapm_nc_pin(dapm, "MIC2");
+	snd_soc_dapm_nc_pin(dapm, "INA1");
+	snd_soc_dapm_nc_pin(dapm, "INA2");
+	snd_soc_dapm_nc_pin(dapm, "INB1");
+	snd_soc_dapm_nc_pin(dapm, "INB2");
+	snd_soc_dapm_nc_pin(dapm, "OUT1");
+	snd_soc_dapm_nc_pin(dapm, "OUT2");
+	snd_soc_dapm_nc_pin(dapm, "OUT3");
+	snd_soc_dapm_nc_pin(dapm, "OUT4");
+	snd_soc_dapm_nc_pin(dapm, "RCV");
+
+	ret = seaboard_init_jacks(codec);
+	if (ret)
+		return ret;
+
+	snd_soc_dapm_sync(dapm);
+	return ret;
+}
+
+static int seaboard_asoc_init_seaboard(struct snd_soc_pcm_runtime *rtd)
+{
+	struct snd_soc_codec *codec = rtd->codec;
+	struct snd_soc_dapm_context *dapm = &codec->dapm;
+	struct snd_soc_card *card = codec->card;
+	struct tegra_seaboard *seaboard = snd_soc_card_get_drvdata(card);
+	int ret;
+
+	ret = seaboard_init_spkr_en(card);
+	if (ret < 0)
+		return ret;
+
+	ret = seaboard_request_gpio_hp_mute(card, seaboard);
+	if (ret < 0)
+		return ret;
+
+	ret = snd_soc_add_controls(codec, seaboard_controls,
+				   ARRAY_SIZE(seaboard_controls));
+	if (ret < 0)
+		return ret;
+
+	ret = snd_soc_dapm_new_controls(dapm, seaboard_dapm_widgets,
 					ARRAY_SIZE(seaboard_dapm_widgets));
+	if (ret < 0)
+		return ret;
 
 	if (machine_is_seaboard()) {
-		snd_soc_dapm_add_routes(dapm, seaboard_audio_map,
-					ARRAY_SIZE(seaboard_audio_map));
-	} else if (machine_is_kaen()) {
-		snd_soc_dapm_add_routes(dapm, kaen_audio_map,
-					ARRAY_SIZE(kaen_audio_map));
-	} else {
-		snd_soc_dapm_add_routes(dapm, aebl_audio_map,
-					ARRAY_SIZE(aebl_audio_map));
-	}
-
-	seaboard_hp_jack_gpios[0].gpio = pdata->gpio_hp_det;
-	snd_soc_jack_new(codec, "Headphone Jack", SND_JACK_HEADPHONE,
-			 &seaboard_hp_jack);
-	snd_soc_jack_add_pins(&seaboard_hp_jack,
-			      ARRAY_SIZE(seaboard_hp_jack_pins),
-			      seaboard_hp_jack_pins);
-	snd_soc_jack_add_gpios(&seaboard_hp_jack,
-			       ARRAY_SIZE(seaboard_hp_jack_gpios),
-			       seaboard_hp_jack_gpios);
-
-	snd_soc_jack_new(codec, "Mic Jack", SND_JACK_MICROPHONE,
-			 &seaboard_mic_jack);
-	snd_soc_jack_add_pins(&seaboard_mic_jack,
-			      ARRAY_SIZE(seaboard_mic_jack_pins),
-			      seaboard_mic_jack_pins);
-	wm8903_mic_detect(codec, &seaboard_mic_jack, SND_JACK_MICROPHONE, 0);
-
-	snd_soc_dapm_force_enable_pin(dapm, "Mic Bias");
-
-	snd_soc_dapm_nc_pin(dapm, "IN1L");
-	if (machine_is_kaen())
-		snd_soc_dapm_nc_pin(dapm, "IN1R");
-	snd_soc_dapm_nc_pin(dapm, "IN2L");
-	if (!machine_is_kaen())
+		ret = snd_soc_dapm_add_routes(dapm, seaboard_audio_map,
+					      ARRAY_SIZE(seaboard_audio_map));
+		if (ret)
+			return ret;
 		snd_soc_dapm_nc_pin(dapm, "IN2R");
-	snd_soc_dapm_nc_pin(dapm, "IN2L");
-	snd_soc_dapm_nc_pin(dapm, "IN3R");
-	snd_soc_dapm_nc_pin(dapm, "IN3L");
-
-	if (machine_is_aebl()) {
+		snd_soc_dapm_nc_pin(dapm, "LINEOUTR");
+		snd_soc_dapm_nc_pin(dapm, "LINEOUTL");
+	} else if (machine_is_kaen()) {
+		ret = snd_soc_dapm_add_routes(dapm, kaen_audio_map,
+					      ARRAY_SIZE(kaen_audio_map));
+		if (ret)
+			return ret;
+		snd_soc_dapm_nc_pin(dapm, "IN1R");
+		snd_soc_dapm_nc_pin(dapm, "LINEOUTR");
+		snd_soc_dapm_nc_pin(dapm, "LINEOUTL");
+	} else {
+		BUG_ON(!machine_is_aebl());
+		ret = snd_soc_dapm_add_routes(dapm, aebl_audio_map,
+					      ARRAY_SIZE(aebl_audio_map));
+		if (ret)
+			return ret;
+		snd_soc_dapm_nc_pin(dapm, "IN2R");
 		snd_soc_dapm_nc_pin(dapm, "LON");
 		snd_soc_dapm_nc_pin(dapm, "RON");
 		snd_soc_dapm_nc_pin(dapm, "ROP");
 		snd_soc_dapm_nc_pin(dapm, "LOP");
-	} else {
-		snd_soc_dapm_nc_pin(dapm, "LINEOUTR");
-		snd_soc_dapm_nc_pin(dapm, "LINEOUTL");
 	}
+	snd_soc_dapm_nc_pin(dapm, "IN1L");
+	snd_soc_dapm_nc_pin(dapm, "IN2L");
+	snd_soc_dapm_nc_pin(dapm, "IN3R");
+	snd_soc_dapm_nc_pin(dapm, "IN3L");
 
+	seaboard_init_jacks(codec);
 	snd_soc_dapm_sync(dapm);
-
 	return 0;
 }
 
-static struct snd_soc_dai_link seaboard_links[] = {
+static int seaboard_asoc_init(struct snd_soc_pcm_runtime *rtd)
+{
+	int ret;
+
+	if (machine_is_arthur())
+		ret = seaboard_asoc_init_arthur(rtd);
+	else
+		ret = seaboard_asoc_init_seaboard(rtd);
+
+	return ret;
+}
+
+static struct snd_soc_dai_link arthur_links[] = {
 	{
-		.name = "WM8903",
-		.stream_name = "WM8903 PCM",
-		.codec_name = "wm8903.0-001a",
-		.platform_name = "tegra-pcm-audio",
-		.cpu_dai_name = "tegra-i2s.0",
-		.codec_dai_name = "wm8903-hifi",
-		.init = seaboard_asoc_init,
-		.ops = &seaboard_asoc_ops,
+		.name		= "MAX98095",
+		.stream_name	= "MAX98095 PCM",
+		.codec_name	= "max98095.0-0010",
+		.platform_name	= "tegra-pcm-audio",
+		.cpu_dai_name	= "tegra-i2s.0",
+		.codec_dai_name = "HiFi",
+		.init		= seaboard_asoc_init,
+		.ops		= &seaboard_asoc_ops,
 	},
 	{
-		.name = "SPDIF",
-		.stream_name = "spdif",
-		.codec_name = "spdif-dit",
-		.platform_name = "tegra-pcm-audio",
-		.cpu_dai_name = "tegra-spdif",
+		.name		= "SPDIF",
+		.stream_name	= "spdif",
+		.codec_name	= "spdif-dit",
+		.platform_name	= "tegra-pcm-audio",
+		.cpu_dai_name	= "tegra-spdif",
 		.codec_dai_name = "dit-hifi",
-		.ops = &seaboard_spdif_ops,
+		.ops		= &seaboard_spdif_ops,
+	},
+};
+
+static struct snd_soc_card snd_soc_arthur = {
+	.name	   = "tegra-arthur",
+	.dai_link  = arthur_links,
+	.num_links = ARRAY_SIZE(arthur_links),
+};
+
+static struct snd_soc_dai_link seaboard_links[] = {
+	{
+		.name		= "WM8903",
+		.stream_name	= "WM8903 PCM",
+		.codec_name	= "wm8903.0-001a",
+		.platform_name	= "tegra-pcm-audio",
+		.cpu_dai_name	= "tegra-i2s.0",
+		.codec_dai_name = "wm8903-hifi",
+		.init		= seaboard_asoc_init,
+		.ops		= &seaboard_asoc_ops,
+	},
+	{
+		.name		= "SPDIF",
+		.stream_name	= "spdif",
+		.codec_name	= "spdif-dit",
+		.platform_name	= "tegra-pcm-audio",
+		.cpu_dai_name	= "tegra-spdif",
+		.codec_dai_name = "dit-hifi",
+		.ops		= &seaboard_spdif_ops,
 	},
 };
 
 static struct snd_soc_card snd_soc_seaboard = {
-	.name = "tegra-seaboard",
-	.dai_link = seaboard_links,
+	.name	   = "tegra-seaboard",
+	.dai_link  = seaboard_links,
 	.num_links = ARRAY_SIZE(seaboard_links),
 };
 
 static __devinit int tegra_snd_seaboard_probe(struct platform_device *pdev)
 {
-	struct snd_soc_card *card = &snd_soc_seaboard;
+	struct snd_soc_card *card;
 	struct tegra_seaboard *seaboard;
 	struct seaboard_audio_platform_data *pdata;
 	int ret;
 
-	if (!machine_is_seaboard() && !machine_is_kaen() &&
-	    !machine_is_aebl()) {
-		dev_err(&pdev->dev, "Not running on a supported board!\n");
+	if (machine_is_seaboard() ||
+	    machine_is_kaen()	  ||
+	    machine_is_aebl()) {
+		card = &snd_soc_seaboard;
+	} else if (machine_is_arthur()) {
+		card = &snd_soc_arthur;
+	} else {
+		dev_err(&pdev->dev,
+			"Not running on a supported board "
+			"(neither seaboard, kaen, aebl, nor arthur).\n");
 		return -ENODEV;
 	}
 
 	pdata = pdev->dev.platform_data;
 	if (!pdata) {
-		dev_err(&pdev->dev, "no platform data supplied\n");
+		dev_err(&pdev->dev, "No platform data supplied.\n");
 		return -EINVAL;
 	}
 
 	seaboard = kzalloc(sizeof(struct tegra_seaboard), GFP_KERNEL);
 	if (!seaboard) {
-		dev_err(&pdev->dev, "Can't allocate tegra_seaboard\n");
+		dev_err(&pdev->dev, "Can't allocate tegra_seaboard.\n");
 		return -ENOMEM;
 	}
 
@@ -455,7 +685,6 @@ static __devinit int tegra_snd_seaboard_probe(struct platform_device *pdev)
 	ret = tegra_asoc_utils_init(&seaboard->util_data, &pdev->dev);
 	if (ret)
 		goto err_free_seaboard;
-
 	seaboard->vdd_dmic = regulator_get(&pdev->dev, "vdd_dmic");
 	if (IS_ERR(seaboard->vdd_dmic)) {
 		dev_info(&pdev->dev, "regulator_get() returned error %ld\n",
@@ -467,10 +696,9 @@ static __devinit int tegra_snd_seaboard_probe(struct platform_device *pdev)
 	card->dev = &pdev->dev;
 	platform_set_drvdata(pdev, card);
 	snd_soc_card_set_drvdata(card, seaboard);
-
 	ret = snd_soc_register_card(card);
 	if (ret) {
-		dev_err(&pdev->dev, "snd_soc_register_card failed (%d)\n",
+		dev_err(&pdev->dev, "snd_soc_register_card failed (result: %d).\n",
 			ret);
 		goto err_clear_drvdata;
 	}
@@ -509,6 +737,8 @@ static int __devexit tegra_snd_seaboard_remove(struct platform_device *pdev)
 		gpio_free(pdata->gpio_hp_mute);
 	if (seaboard->gpio_requested & GPIO_SPKR_EN)
 		gpio_free(pdata->gpio_spkr_en);
+	if (seaboard->gpio_requested & GPIO_MAX98095_PWR)
+		gpio_free(pdata->gpio_camera_pmu);
 
 	kfree(seaboard);
 
@@ -527,7 +757,12 @@ static struct platform_driver tegra_snd_seaboard_driver = {
 
 static int __init snd_tegra_seaboard_init(void)
 {
-	return platform_driver_register(&tegra_snd_seaboard_driver);
+	int res;
+#if defined(ARTHUR_ENABLE_MAX98095_POWER)
+	res = arthur_enable_max98095_power(225);
+#endif
+	res = platform_driver_register(&tegra_snd_seaboard_driver);
+	return res;
 }
 module_init(snd_tegra_seaboard_init);
 
@@ -540,4 +775,5 @@ module_exit(snd_tegra_seaboard_exit);
 MODULE_AUTHOR("Stephen Warren <swarren@nvidia.com>");
 MODULE_DESCRIPTION("Seaboard machine ASoC driver");
 MODULE_LICENSE("GPL");
+
 MODULE_ALIAS("platform:" DRV_NAME);

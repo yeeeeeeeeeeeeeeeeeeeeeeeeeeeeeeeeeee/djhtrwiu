@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2010 NVIDIA Corporation
+ * Copyright (C) 2010, 2011 NVIDIA Corporation
  *
  * This software is licensed under the terms of the GNU General Public
  * License version 2, as published by the Free Software Foundation, and
@@ -21,6 +21,7 @@
 #include <mach/pinmux.h>
 #include <mach/pinmux-t2.h>
 
+#include <asm/mach-types.h>
 #include "gpio-names.h"
 #include "board-seaboard.h"
 
@@ -228,6 +229,7 @@ void __init seaboard_pinmux_init(void)
 	 * PINGROUP_SPIC contains two pins:
 	 * + PX2, DISABLE_CHRGR (output)
 	 * + PX3, WM8903 codec IRQ (input)
+	 *	  MAX98095 code IRQ (input)
 	 *
 	 * The pinmux module can only configure TRISTATE vs. NORMAL on a
 	 * per-group rather than per-pin basis. The group must be NORMAL
@@ -238,8 +240,16 @@ void __init seaboard_pinmux_init(void)
 	 * is written, which is when the pins will be un-tristated.
 	 */
 	tegra_gpio_enable(TEGRA_GPIO_WM8903_IRQ);
-	gpio_request(TEGRA_GPIO_WM8903_IRQ, "wm8903");
-	gpio_direction_input(TEGRA_GPIO_WM8903_IRQ);
+	if (machine_is_arthur()) {
+		gpio_request(TEGRA_GPIO_MAX98095_IRQ, "max98095");
+		gpio_direction_input(TEGRA_GPIO_MAX98095_IRQ);
+	} else {
+		BUG_ON(!machine_is_seaboard() &&
+		       !machine_is_kaen()     &&
+		       !machine_is_aebl());
+		gpio_request(TEGRA_GPIO_WM8903_IRQ, "wm8903");
+		gpio_direction_input(TEGRA_GPIO_WM8903_IRQ);
+	}
 
 	/* Ensure the reset line stays high. */
 	gpio_request(TEGRA_GPIO_RESET, "reset");
