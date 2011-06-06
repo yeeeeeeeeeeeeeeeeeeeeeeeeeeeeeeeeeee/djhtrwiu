@@ -334,7 +334,7 @@ static int qcnet_worker(void *arg)
 
 		if (kthread_should_stop())
 			break;
-		atomic_dec(&worker->work_count);
+		atomic_add_unless(&worker->work_count, -1, 0);
 
 		spin_lock_irqsave(&worker->urbs_lock, listflags);
 		if (worker->active || list_empty(&worker->urbs)) {
