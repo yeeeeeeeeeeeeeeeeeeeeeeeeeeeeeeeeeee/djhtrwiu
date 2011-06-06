@@ -249,8 +249,9 @@ static void qcnet_urbhook(struct urb *urb)
 	}
 
 	spin_lock_irqsave(&worker->urbs_lock, flags);
-	worker->active = ERR_PTR(-EAGAIN);
+	worker->active = NULL;
 	spin_unlock_irqrestore(&worker->urbs_lock, flags);
+	usb_autopm_put_interface_async(worker->iface);
 	/* XXX-fix race against qcnet_stop()? */
 	wake_worker(worker);
 	usb_free_urb(urb);
@@ -290,10 +291,8 @@ static void qcnet_txtimeout(struct net_device *netdev)
 		list_del(&req->node);
 		kfree(req);
 	}
-	if (worker->active) {
-		urb = worker->active;
-		worker->active = NULL;
-	}
+
+	urb = worker->active;
 	spin_unlock_irqrestore(&worker->urbs_lock, listflags);
 
 	if (urb)
@@ -338,13 +337,6 @@ static int qcnet_worker(void *arg)
 		atomic_dec(&worker->work_count);
 
 		spin_lock_irqsave(&worker->urbs_lock, listflags);
-		if (IS_ERR(worker->active) && PTR_ERR(worker->active) == -EAGAIN) {
-			worker->active = NULL;
-			spin_unlock_irqrestore(&worker->urbs_lock, listflags);
-			usb_autopm_put_interface(worker->iface);
-			spin_lock_irqsave(&worker->urbs_lock, listflags);
-		}
-
 		if (worker->active || list_empty(&worker->urbs)) {
 			spin_unlock_irqrestore(&worker->urbs_lock, listflags);
 			continue;
