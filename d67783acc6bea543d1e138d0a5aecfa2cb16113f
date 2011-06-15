@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//+4k\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-15T20:06:14Z",
+      "side": 1,
+      "message": "Please prefix with:\n\nCHROMIUM: config: ...",
+      "revId": "d67783acc6bea543d1e138d0a5aecfa2cb16113f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//+4A\u003d",
+        "filename": "chromeos/config/i386/config.common.i386",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-15T20:06:14Z",
+      "side": 1,
+      "message": "I don\u0027t think we want this enabled in the generic configs, since we don\u0027t want it on ChromeOS. Can you please enable in the chromium-specific i386 config instead?  Also, enabling on x86_64 at the same time is a good idea.",
+      "revId": "d67783acc6bea543d1e138d0a5aecfa2cb16113f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
