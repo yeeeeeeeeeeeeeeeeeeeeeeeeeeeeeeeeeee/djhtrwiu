@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADX//+Dc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-16T23:54:12Z",
+      "side": 1,
+      "message": "CHROMIUM: arm: tegra: ...",
+      "revId": "a69cd6daee1daa755deee3734f1d33a9b8b7cec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADX//+Dg\u003d",
+        "filename": "arch/arm/boot/dts/tegra-kaen.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-06-16T23:54:12Z",
+      "side": 1,
+      "message": "The board file has nvidia,kaen, but we should change to match this -- it makes more sense to call them google,*",
+      "revId": "a69cd6daee1daa755deee3734f1d33a9b8b7cec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
