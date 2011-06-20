@@ -1382,3 +1382,8 @@ config PADATA
 	bool
 
 source "kernel/Kconfig.locks"
+
+config BOOTSTAGE
+	bool "Enable microsecond timer for boot"
+	help
+	  Enable microsecond timer for boot
