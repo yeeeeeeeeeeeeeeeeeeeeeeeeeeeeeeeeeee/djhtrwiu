@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn///Mo\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-06-21T22:21:46Z",
+      "side": 1,
+      "message": "this looks like an open-coded version of strncpy.\nPlease use the kernel version of strlcpy instead.",
+      "revId": "50648dc66d118755d38739cdebb6078de1c3d032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn///MY\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-06-21T22:21:46Z",
+      "side": 1,
+      "message": "why don\u0027t you put the __bootstage code directly inside that function ?",
+      "revId": "50648dc66d118755d38739cdebb6078de1c3d032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn///MI\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-06-21T22:21:46Z",
+      "side": 1,
+      "message": "the kernel slab allocator (ie kmem_cache) is already managing the allocation of a pool of objects in an efficient way. You can use it directly and avoid duplicating the logic.",
+      "revId": "50648dc66d118755d38739cdebb6078de1c3d032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn///Lg\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-06-21T22:21:46Z",
+      "side": 1,
+      "message": "please implement this callback using seq_read / seq_file.\nThis will avoid most of this somewhat complex and error prone code.",
+      "revId": "50648dc66d118755d38739cdebb6078de1c3d032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn///MA\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-06-21T22:21:46Z",
+      "side": 1,
+      "message": "Probably true if you test it with \"echo\" and the default flags,\nbut this is not an invariant.",
+      "revId": "50648dc66d118755d38739cdebb6078de1c3d032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn///L8\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-06-21T22:21:46Z",
+      "side": 1,
+      "message": "You should not do that, either return a proper error code or implement it (so userland tool might loop forever on such a return)",
+      "revId": "50648dc66d118755d38739cdebb6078de1c3d032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn///Lo\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-06-21T22:21:46Z",
+      "side": 1,
+      "message": "the \"mark\" file looks write only, you don\u0027t need the read permissions",
+      "revId": "50648dc66d118755d38739cdebb6078de1c3d032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
