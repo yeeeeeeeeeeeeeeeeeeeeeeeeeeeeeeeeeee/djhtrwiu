@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//+Qw\u003d",
+        "filename": "arch/arm/mach-tegra/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-22T23:46:50Z",
+      "side": 1,
+      "message": "I think you only have the timer_get_us in here, which can go in timer.c",
+      "revId": "3f4d38eb5e594341c823977ff063b122a12ca691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+Ow\u003d",
+        "filename": "arch/arm/mach-tegra/bootstage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-22T23:46:50Z",
+      "side": 1,
+      "message": "Put this into timer.c I think",
+      "revId": "3f4d38eb5e594341c823977ff063b122a12ca691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+Os\u003d",
+        "filename": "arch/arm/mach-tegra/include/mach/bootstage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-22T23:46:50Z",
+      "side": 1,
+      "message": "This should just be a function prototype in timex.h or similar",
+      "revId": "3f4d38eb5e594341c823977ff063b122a12ca691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+Oo\u003d",
+        "filename": "include/linux/bootstage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-22T23:46:50Z",
+      "side": 1,
+      "message": "Careful not to go over 80 columns",
+      "revId": "3f4d38eb5e594341c823977ff063b122a12ca691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+Ok\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-22T23:46:50Z",
+      "side": 1,
+      "message": "Comment style\n\n/*\n * blah blah\n * more blah\n */",
+      "revId": "3f4d38eb5e594341c823977ff063b122a12ca691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+Og\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-22T23:46:50Z",
+      "side": 1,
+      "message": "blank line here?",
+      "revId": "3f4d38eb5e594341c823977ff063b122a12ca691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+OY\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-22T23:46:50Z",
+      "side": 1,
+      "message": "You can remove the inline since the compiler does this anyway",
+      "revId": "3f4d38eb5e594341c823977ff063b122a12ca691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+OU\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-22T23:46:50Z",
+      "side": 1,
+      "message": "comment style",
+      "revId": "3f4d38eb5e594341c823977ff063b122a12ca691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//+OQ\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-22T23:46:50Z",
+      "side": 1,
+      "message": "yes I think it would be better",
+      "revId": "3f4d38eb5e594341c823977ff063b122a12ca691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
