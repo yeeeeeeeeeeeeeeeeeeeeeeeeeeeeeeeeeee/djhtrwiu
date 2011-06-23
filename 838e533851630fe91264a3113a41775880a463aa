@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//99c\u003d",
+        "filename": "include/linux/bootstage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-23T16:51:33Z",
+      "side": 1,
+      "message": "Yes this would need sorted out, but it\u0027s ok for now",
+      "revId": "838e533851630fe91264a3113a41775880a463aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//99o\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-23T16:51:33Z",
+      "side": 1,
+      "message": "space at end of line",
+      "revId": "838e533851630fe91264a3113a41775880a463aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//99k\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-23T16:51:33Z",
+      "side": 1,
+      "message": "and here",
+      "revId": "838e533851630fe91264a3113a41775880a463aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//99g\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2011-06-23T16:51:33Z",
+      "side": 1,
+      "message": "space at EOL",
+      "revId": "838e533851630fe91264a3113a41775880a463aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
