@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//9MA\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-06-24T15:44:51Z",
+      "side": 1,
+      "message": "len is no longer used since you have switched to strlcpy.",
+      "revId": "910f7481bedaad886ec157f001eda5cb6d741464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//9L8\u003d",
+        "filename": "init/bootstage.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-06-24T15:44:51Z",
+      "side": 1,
+      "message": "nit: trailing space",
+      "revId": "910f7481bedaad886ec157f001eda5cb6d741464",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
