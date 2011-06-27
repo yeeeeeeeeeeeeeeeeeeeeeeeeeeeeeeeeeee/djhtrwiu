@@ -142,9 +142,10 @@ static ssize_t bootstage_read(struct file *file, char __user *buf,
 	if (!lbuf)
 		return -ENOMEM;
 
+	written = write_bootstage_dt(lbuf, size);
 	mutex_lock(&bootstage_mutex);
 	err = -EFAULT;
-	written = get_bootstage_text(lbuf, size);
+	written += get_bootstage_text(lbuf + written, size);
 	if (count > written)
 		count = written;
 	if (!copy_to_user(buf, lbuf, count)) {
