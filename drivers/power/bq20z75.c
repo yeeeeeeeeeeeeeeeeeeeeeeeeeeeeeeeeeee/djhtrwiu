@@ -301,12 +301,12 @@ static int bq20z75_get_battery_property(struct i2c_client *client,
 		if (psp != POWER_SUPPLY_PROP_STATUS)
 			return 0;
 
-		if (ret & BATTERY_FULL_CHARGED)
-			val->intval = POWER_SUPPLY_STATUS_FULL;
-		else if (ret & BATTERY_FULL_DISCHARGED)
+		if (ret & BATTERY_FULL_DISCHARGED)
 			val->intval = POWER_SUPPLY_STATUS_NOT_CHARGING;
 		else if (ret & BATTERY_DISCHARGING)
 			val->intval = POWER_SUPPLY_STATUS_DISCHARGING;
+		else if (ret & BATTERY_FULL_CHARGED)
+			val->intval = POWER_SUPPLY_STATUS_FULL;
 		else
 			val->intval = POWER_SUPPLY_STATUS_CHARGING;
 
@@ -592,12 +592,12 @@ static void bq20z75_delayed_work(struct work_struct *work)
 		return;
 	}
 
-	if (ret & BATTERY_FULL_CHARGED)
-		ret = POWER_SUPPLY_STATUS_FULL;
-	else if (ret & BATTERY_FULL_DISCHARGED)
+	if (ret & BATTERY_FULL_DISCHARGED)
 		ret = POWER_SUPPLY_STATUS_NOT_CHARGING;
 	else if (ret & BATTERY_DISCHARGING)
 		ret = POWER_SUPPLY_STATUS_DISCHARGING;
+	else if (ret & BATTERY_FULL_CHARGED)
+		ret = POWER_SUPPLY_STATUS_FULL;
 	else
 		ret = POWER_SUPPLY_STATUS_CHARGING;
 
