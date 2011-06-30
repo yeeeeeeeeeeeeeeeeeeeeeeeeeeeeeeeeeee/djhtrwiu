@@ -789,8 +789,9 @@ static int seaboard_ehci_init(void)
 	return 0;
 }
 
-static void __init seaboard_i2c_init(void)
+static void __init seaboard_i2c_init(void (*register_i2c_devices)(void))
 {
+	register_i2c_devices();	/* Register machine-specific devices. */
 	tegra_i2c_device1.dev.platform_data = &seaboard_i2c1_platform_data;
 	tegra_i2c_device2.dev.platform_data = &seaboard_i2c2_platform_data;
 	tegra_i2c_device3.dev.platform_data = &seaboard_i2c3_platform_data;
@@ -926,12 +927,19 @@ static void __init arthur_i2c_register_devices(void)
 	i2c_register_board_info(2, &bq20z75_device, 1);
 
 	i2c_register_board_info(3, &isl29018_device, 1);
-
+	i2c_register_board_info(0, &max98095_device, 1);
 	i2c_register_board_info(4, &nct1008_device, 1);
 }
 
-static void __init __seaboard_common_init(void)
+static void __init seaboard_common_init(void (*pinmux_init)(void),
+					void (*panel_init)(void),
+					void (*emc_init)(void),
+					void (*i2c_register)(void),
+					void (*sensors_init)(void),
+					struct platform_device **devices,
+					int num_devices)
 {
+	pinmux_init();
 	tegra_clk_init_from_table(seaboard_clk_init_table);
 
 	/* Power up WLAN */
@@ -942,7 +950,7 @@ static void __init __seaboard_common_init(void)
 	tegra_sdhci_device3.dev.platform_data = &sdhci_pdata3;
 	tegra_sdhci_device4.dev.platform_data = &sdhci_pdata4;
 
-	platform_add_devices(seaboard_devices, ARRAY_SIZE(seaboard_devices));
+	platform_add_devices(devices, num_devices);
 
 	seaboard_power_init();
 	seaboard_ehci_init();
@@ -959,6 +967,25 @@ static void __init __seaboard_common_init(void)
 	gpio_request(TEGRA_GPIO_WP_STATUS, "wp_status");
 	gpio_direction_input(TEGRA_GPIO_WP_STATUS);
 	gpio_export(TEGRA_GPIO_WP_STATUS, false);
+
+	panel_init();
+	emc_init();
+	seaboard_i2c_init(i2c_register);
+	if (sensors_init)
+		sensors_init();
+}
+
+static void __init tegra_clock_initializer(const char *c_name,
+					   const char *p_name,
+					   const int   rate)
+{
+	struct clk *c = tegra_get_clock_by_name(c_name);
+	struct clk *p = tegra_get_clock_by_name(p_name);
+	if (c && p) {
+		clk_set_parent(c, p);
+		clk_set_rate(c, rate);
+		clk_enable(c);
+	}
 }
 
 static void __init tegra_set_clock_readskew(const char *clk_name, int skew)
@@ -969,30 +996,6 @@ static void __init tegra_set_clock_readskew(const char *clk_name, int skew)
 
 	tegra_sdmmc_tap_delay(c, skew);
 	clk_put(c);
-}
-
-static void __init seaboard_common_init(void)
-{
-	seaboard_pinmux_init();
-	__seaboard_common_init();
-}
-
-static void __init kaen_common_init(void)
-{
-	kaen_pinmux_init();
-	__seaboard_common_init();
-}
-
-static void __init aebl_common_init(void)
-{
-	aebl_pinmux_init();
-	__seaboard_common_init();
-}
-
-static void __init arthur_common_init(void)
-{
-	arthur_pinmux_init();
-	__seaboard_common_init();
 }
 
 static struct tegra_suspend_platform_data seaboard_suspend = {
@@ -1029,15 +1032,12 @@ static void __init tegra_seaboard_init(void)
 	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
 	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
 	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
-
-	seaboard_common_init();
-	seaboard_panel_init();
-	seaboard_emc_init();
-
-	seaboard_i2c_register_devices();
-	seaboard_i2c_init();
-
-	seaboard_sensors_init();
+	seaboard_common_init(seaboard_pinmux_init,
+			     seaboard_panel_init,
+			     seaboard_emc_init,
+			     seaboard_i2c_register_devices,
+			     seaboard_sensors_init,
+			     seaboard_devices, ARRAY_SIZE(seaboard_devices));
 }
 
 /* Architecture-specific restart for Kaen and other boards, where a GPIO line
@@ -1098,15 +1098,12 @@ static void __init tegra_kaen_init(void)
 	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
 	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
 	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
-
-	kaen_common_init();
-	seaboard_panel_init();
-	kaen_emc_init();
-
-	kaen_i2c_register_devices();
-	seaboard_i2c_init();
-
-	kaen_sensors_init();
+	seaboard_common_init(kaen_pinmux_init,
+			     seaboard_panel_init,
+			     kaen_emc_init,
+			     kaen_i2c_register_devices,
+			     kaen_sensors_init,
+			     seaboard_devices, ARRAY_SIZE(seaboard_devices));
 	legacy_arm_pm_restart = arm_pm_restart;
 	arm_pm_restart = kaen_machine_restart;
 }
@@ -1135,21 +1132,16 @@ static void __init tegra_aebl_init(void)
 	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
 	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
 	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
-
-	aebl_common_init();
-	seaboard_panel_init();
-	aebl_emc_init();
-
-	aebl_i2c_register_devices();
-	seaboard_i2c_init();
-
-	aebl_sensors_init();
+	seaboard_common_init(aebl_pinmux_init,
+			     seaboard_panel_init,
+			     aebl_emc_init,
+			     aebl_i2c_register_devices,
+			     aebl_sensors_init,
+			     seaboard_devices, ARRAY_SIZE(seaboard_devices));
 }
 
 static void __init tegra_wario_init(void)
 {
-	struct clk *c, *p;
-
 	tegra_init_suspend(&seaboard_suspend);
 
 	__init_debug_uart_B();
@@ -1159,23 +1151,15 @@ static void __init tegra_wario_init(void)
 	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
 	tegra_ehci2_device.dev.platform_data = &tegra_ehci_pdata[1];
 	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
+	seaboard_common_init(seaboard_pinmux_init,
+			     wario_panel_init,
+			     seaboard_emc_init,
+			     wario_i2c_register_devices,
+			     NULL,
+			     seaboard_devices, ARRAY_SIZE(seaboard_devices));
 
-	seaboard_common_init();
-	wario_panel_init();
-	/* wario has same memory config as seaboard */
-	seaboard_emc_init();
-
-	/* Temporary hack to keep eMMC controller at 24MHz */
-	c = tegra_get_clock_by_name("sdmmc4");
-	p = tegra_get_clock_by_name("pll_p");
-	if (c && p) {
-		clk_set_parent(c, p);
-		clk_set_rate(c, 24000000);
-		clk_enable(c);
-	}
-
-	wario_i2c_register_devices();
-	seaboard_i2c_init();
+	/* XXX Temporary hack to keep eMMC controller at 24MHz */
+	tegra_clock_initializer("sdmmc4", "pll_p", 24000000);
 }
 
 static void __init tegra_arthur_init(void)
@@ -1186,10 +1170,6 @@ static void __init tegra_arthur_init(void)
 	tegra_init_suspend(&seaboard_suspend);
 
 	__init_debug_uart_B();
-
-	/* Register arthur specific platform devices. */
-	err = platform_add_devices(arthur_devices, ARRAY_SIZE(arthur_devices));
-	WARN_ON(err);
 
 	/* Set up the GPIO and pingroup controlling the camera's power. */
 	tegra_gpio_enable(TEGRA_GPIO_PV4);
@@ -1206,23 +1186,17 @@ static void __init tegra_arthur_init(void)
 
 	tegra_ehci1_device.dev.platform_data = &tegra_ehci_pdata[0];
 	tegra_ehci3_device.dev.platform_data = &tegra_ehci_pdata[2];
-	arthur_common_init();
-	arthur_panel_init();
-	arthur_emc_init();
+	seaboard_common_init(arthur_pinmux_init,
+			     arthur_panel_init,
+			     arthur_emc_init,
+			     arthur_i2c_register_devices,
+			     NULL,
+			     arthur_devices, ARRAY_SIZE(arthur_devices));
 
-	/* Temporary hack to keep SDIO for wifi capped at 43.2MHz due to
-	 * stability issues with brcmfmac at 48MHz.
+	/* XXX Temporary hack to keep SDIO for wifi capped at 43.2MHz
+	 *     due to stability issues with brcmfmac at 48MHz.
 	 */
-	c = tegra_get_clock_by_name("sdmmc1");
-	p = tegra_get_clock_by_name("pll_p");
-	if (c && p) {
-		clk_set_parent(c, p);
-		clk_set_rate(c, 43200000);
-		clk_enable(c);
-	}
-
-	arthur_i2c_register_devices();
-	seaboard_i2c_init();
+	tegra_clock_initializer("sdmmc1", "pll_p", 43200000);
 }
 
 static const char *seaboard_dt_board_compat[] = {
