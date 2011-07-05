@@ -155,6 +155,10 @@ static int tegra_ehci_hub_control(
 			/* Resume completed, re-enable disconnect detection */
 			tegra->port_resuming = 0;
 			tegra_usb_phy_postresume(tegra->phy);
+
+			spin_unlock_irqrestore(&ehci->lock, flags);
+			msleep(20);
+			spin_lock_irqsave(&ehci->lock, flags);
 		}
 	}
 
