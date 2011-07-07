@@ -41,6 +41,7 @@
 #include <linux/debugfs.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
+#include <linux/async.h>
 
 #include <asm/byteorder.h>
 #include <asm/io.h>
@@ -1290,7 +1291,7 @@ MODULE_LICENSE ("GPL");
 #error "missing bus glue for ehci-hcd"
 #endif
 
-static int __init ehci_hcd_init(void)
+static int __init ehci_hcd_init_async(void)
 {
 	int retval = 0;
 
@@ -1376,6 +1377,13 @@ err_debug:
 	clear_bit(USB_EHCI_LOADED, &usb_hcds_loaded);
 	return retval;
 }
+
+static int __init ehci_hcd_init(void)
+{
+	async_schedule(ehci_hcd_init_async, NULL);
+	return 0;
+}
+
 module_init(ehci_hcd_init);
 
 static void __exit ehci_hcd_cleanup(void)

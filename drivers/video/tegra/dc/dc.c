@@ -31,6 +31,7 @@
 #include <linux/debugfs.h>
 #include <linux/seq_file.h>
 #include <drm/drm_fixed.h>
+#include <linux/async.h>
 
 #include <mach/clk.h>
 #include <mach/dc.h>
@@ -1857,7 +1858,7 @@ struct nvhost_driver tegra_dc_driver = {
 #endif
 };
 
-static int __init tegra_dc_module_init(void)
+static int __init tegra_dc_module_init_async(void)
 {
 	int ret = tegra_dc_ext_module_init();
 	if (ret)
@@ -1869,6 +1870,12 @@ static void __exit tegra_dc_module_exit(void)
 {
 	nvhost_driver_unregister(&tegra_dc_driver);
 	tegra_dc_ext_module_exit();
+}
+
+static int __init tegra_dc_module_init(void)
+{
+	async_schedule(tegra_dc_module_init_async, NULL);
+	return 0;
 }
 
 module_exit(tegra_dc_module_exit);

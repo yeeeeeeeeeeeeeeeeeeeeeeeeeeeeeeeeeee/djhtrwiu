@@ -43,6 +43,7 @@
 #include <linux/workqueue.h>
 #include <mach/dma.h>
 #include <mach/clk.h>
+#include <linux/async.h>
 
 #define TX_EMPTY_STATUS (UART_LSR_TEMT | UART_LSR_THRE)
 
@@ -1338,7 +1339,7 @@ fail:
 	return ret;
 }
 
-static int __init tegra_uart_init(void)
+static int __init tegra_uart_init_async(void)
 {
 	int ret;
 
@@ -1366,6 +1367,12 @@ static void __exit tegra_uart_exit(void)
 	pr_info("Unloading tegra uart driver\n");
 	platform_driver_unregister(&tegra_uart_platform_driver);
 	uart_unregister_driver(&tegra_uart_driver);
+}
+
+static int __init tegra_uart_init(void)
+{
+	async_schedule(tegra_uart_init_async, NULL);
+	return 0;
 }
 
 module_init(tegra_uart_init);

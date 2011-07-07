@@ -29,6 +29,7 @@
 #include <linux/module.h>
 #include <linux/moduleparam.h>
 #include <linux/wait.h>
+#include <linux/async.h>
 #include "tpm.h"
 
 /* max. buffer size supported by our tpm */
@@ -682,7 +683,7 @@ static int bus_id = 2;
 module_param(bus_id, int, S_IRUGO);
 MODULE_PARM_DESC(bus_id, "TPM I2C Bus Id (default: 2)");
 
-static int __init init_tis_i2c(void)
+static int __init init_tis_i2c_async(void)
 {
 
 	int rc = 0;
@@ -741,6 +742,12 @@ static void __exit cleanup_tis_i2c(void)
 	pr_debug("device: '%s': %s\n",
 		dev_name(&(tpm_dev.client->dev)), __func__);
 	device_del(&(tpm_dev.client->dev));
+}
+
+static int __init init_tis_i2c(void)
+{
+	async_schedule(init_tis_i2c_async, NULL);
+	return 0;
 }
 
 module_init(init_tis_i2c);
