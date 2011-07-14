@@ -2225,6 +2225,16 @@ static int cyapa_i2c_resume(struct device *dev)
 		}
 	}
 
+	/*
+	 * avoid potential trackpad device not work issue because
+	 * trackpad device may run into bootloader mode when system sleeped,
+	 * so when system waked up, the trackpad device cannot be used.
+	 */
+	ret = cyapa_check_exit_bootloader(touch);
+	if (ret < 0)
+		pr_warning("cyapa exit bootloader mode failed, %d,"
+			"continue.\n", ret);
+
 	ret = cyapa_i2c_reset_config(touch);
 	if (ret) {
 		pr_err("reset and config trackpad device failed: %d\n", ret);
