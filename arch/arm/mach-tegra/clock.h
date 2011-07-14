@@ -157,6 +157,7 @@ struct tegra_clk_init_table {
 void tegra2_init_clocks(void);
 void tegra2_periph_reset_deassert(struct clk *c);
 void tegra2_periph_reset_assert(struct clk *c);
+long tegra2_periph_clk_round_rate(struct clk *c, unsigned long rate);
 void clk_init(struct clk *clk);
 struct clk *tegra_get_clock_by_name(const char *name);
 unsigned long clk_measure_input_freq(void);

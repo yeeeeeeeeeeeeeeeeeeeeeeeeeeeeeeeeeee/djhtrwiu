@@ -1108,7 +1108,7 @@ static int tegra2_periph_clk_set_rate(struct clk *c, unsigned long rate)
 	return -EINVAL;
 }
 
-static long tegra2_periph_clk_round_rate(struct clk *c,
+long tegra2_periph_clk_round_rate(struct clk *c,
 	unsigned long rate)
 {
 	int divider;
