@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//zcM\u003d",
+        "filename": "drivers/input/mouse/synaptics.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-19T04:12:18Z",
+      "side": 1,
+      "message": "This function is pretty big. Given that most of it is a couple of cases in a switch statement, I would recommend refactoring out the cases to separate functions, if possible (I didn\u0027t look closely at similarities, etc).",
+      "revId": "ed574117cdd21095178d3159f5bd0be14bd874e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
