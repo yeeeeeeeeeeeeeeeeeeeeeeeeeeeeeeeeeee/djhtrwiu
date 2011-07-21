@@ -34,6 +34,24 @@
       "revId": "b3738afeee1c58f4ebcf331c061e086fb6bb6813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//xFg\u003d",
+        "filename": "arch/arm/mach-tegra/tegra2_emc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-07-21T23:41:21Z",
+      "side": 1,
+      "message": "\u003e I wouldn\u0027t be opposed to just changing the BUG() to a WARN() + returning 0, and using that here.\n\nI like that idea.",
+      "parentUuid": "AAAADn//xGA\u003d",
+      "revId": "b3738afeee1c58f4ebcf331c061e086fb6bb6813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
