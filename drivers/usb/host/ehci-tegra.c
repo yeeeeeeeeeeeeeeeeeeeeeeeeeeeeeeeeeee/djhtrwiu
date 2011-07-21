@@ -25,6 +25,9 @@
 
 #define TEGRA_USB_DMA_ALIGN 32
 
+#define PORT_SPEED_MASK		(3 << 26)
+#define PORT_SPEED_RESERVED	(3 << 26)
+
 struct tegra_ehci_hcd {
 	struct ehci_hcd *ehci;
 	struct tegra_usb_phy *phy;
@@ -135,7 +138,7 @@ static int tegra_ehci_hub_control(
 	u32 __iomem	*status_reg;
 	u32		temp;
 	unsigned long	flags;
-	int		retval = 0;
+	int		i, retval = 0;
 
 	status_reg = &ehci->regs->port_status[(wIndex & 0xff) - 1];
 
@@ -158,6 +161,37 @@ static int tegra_ehci_hub_control(
 			/* Resume completed, re-enable disconnect detection */
 			tegra->port_resuming = 0;
 			tegra_usb_phy_postresume(tegra->phy);
+			/*
+			 * After tegra_usb_phy_postresume is called, host
+			 * may "disconnect" within 1 sec and causes
+			 * bit 1 of PORTSC to be set if device is connected.
+			 * This disconnection will let driver hub.c think
+			 * device is removed from USB bus. So device will
+			 * be "logically disconnected".
+			 * This "logically disconnected" will make Bootable
+			 * USB disk to be enumerated with new device address.
+			 * Therefore causing Bootable USB disk unable to be
+			 * accessed normally.
+			 * If device is possibly connected, we wait until
+			 * bit 0 of PORTSC to be set for signal to be stable
+			 * in 1 sec. This is for PORTSC to report real
+			 * connection state in the future.
+			 */
+			if ((tegra->port_speed ==
+				TEGRA_USB_PHY_PORT_SPEED_HIGH) &&
+				((temp & PORT_SPEED_MASK) !=
+				 PORT_SPEED_RESERVED ||
+				(temp & PORT_CSC))) {
+				for (i = 0; i < 50; i++) {
+					spin_unlock_irqrestore(&ehci->lock,
+						flags);
+					msleep(20);
+					spin_lock_irqsave(&ehci->lock, flags);
+					temp = ehci_readl(ehci, status_reg);
+					if (temp & PORT_CONNECT)
+						break;
+				}
+			}
 		}
 	}
 
