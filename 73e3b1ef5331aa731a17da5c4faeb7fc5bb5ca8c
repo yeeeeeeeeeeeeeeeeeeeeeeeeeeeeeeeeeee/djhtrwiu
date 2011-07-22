@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//w6A\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T03:15:10Z",
+      "side": 1,
+      "message": "/* I2C bus I/O interrupt enabled */",
+      "parentUuid": "AAAADn//w74\u003d",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//w70\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-07-22T02:49:36Z",
       "side": 1,
       "message": "/* True when interrupt is enabled in bootloader mode. */",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//w6k\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T03:15:10Z",
+      "side": 1,
+      "message": "/* Interrupt enabled during firmware bootloader mode */",
+      "parentUuid": "AAAADn//w70\u003d",
       "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//w6M\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T03:15:10Z",
+      "side": 1,
+      "message": "if (touch-\u003edown_to_polling_mode || !touch-\u003ebl_irq_enable)",
+      "parentUuid": "AAAADn//w7s\u003d",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//w7o\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 2
@@ -87,6 +141,23 @@
     },
     {
       "key": {
+        "uuid": "AAAADn//w6U\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T03:15:10Z",
+      "side": 1,
+      "message": "Check not needed, just do:\n touch-\u003ebl_irq_enable \u003d true;",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAADn//w7k\u003d",
         "filename": "drivers/input/mouse/cypress_i2c.c",
         "patchSetId": 2
@@ -98,6 +169,40 @@
       "writtenOn": "2011-07-22T02:49:36Z",
       "side": 1,
       "message": "no \u0027\u003d\u003d true\u0027",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//w6g\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T03:15:10Z",
+      "side": 1,
+      "message": "Wrong logic, should be (touch-\u003ebl_irq_enable).  But the check is actually not needed.  Just do:\n\n  touch-\u003ebl_irq_enable \u003d false;",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//w6c\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T03:15:10Z",
+      "side": 1,
+      "message": "Wrong logic:\n\nif (touch-\u003eirq_enabled) {\n  ...\n}",
       "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
