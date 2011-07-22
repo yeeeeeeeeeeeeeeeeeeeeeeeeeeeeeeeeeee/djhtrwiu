@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//w74\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T02:49:36Z",
+      "side": 1,
+      "message": "/* Enables I2C bus I/O interrupt */",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//w70\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T02:49:36Z",
+      "side": 1,
+      "message": "/* True when interrupt is enabled in bootloader mode. */",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//w7w\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T02:49:36Z",
+      "side": 1,
+      "message": "For this patch:\nno \u0027\u003d\u003d true\u0027\n\nFor a future patch, you could consider:\n{\n  spin_...\n  if (!touch-\u003edown_to_polling_mode \u0026\u0026 touch-\u003ebl_irq_enable \u0026\u0026 touch-\u003eirq_enabled) {\n     touch-\u003e...\n     enab...\n  }\n  spin_...\n}",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//w7s\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T02:49:36Z",
+      "side": 1,
+      "message": "same as enable case",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//w7o\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T02:49:36Z",
+      "side": 1,
+      "message": "no \u0027\u003d\u003d true\u0027",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//w7k\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T02:49:36Z",
+      "side": 1,
+      "message": "no \u0027\u003d\u003d true\u0027",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//w7c\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T02:49:36Z",
+      "side": 1,
+      "message": "Remove \u0027\u003d\u003d true\u0027",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//w7Y\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1870,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-22T02:49:36Z",
+      "side": 1,
+      "message": "no \u003d\u003d true",
+      "revId": "73e3b1ef5331aa731a17da5c4faeb7fc5bb5ca8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
