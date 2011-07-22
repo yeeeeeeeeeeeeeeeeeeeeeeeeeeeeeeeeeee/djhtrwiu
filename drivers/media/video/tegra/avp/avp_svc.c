@@ -690,6 +690,10 @@ struct avp_svc_info *avp_svc_init(struct platform_device *pdev,
 		avp_svc->clks[mod->clk_req].clk = clk;
 		avp_svc->clks[mod->clk_req].mod = mod;
 		avp_svc->clks[mod->clk_req].refcnt = 0;
+
+		/* set the VDE rate to max rate */
+		if (i == AVP_MODULE_ID_VDE)
+			clk_set_rate(clk, ULONG_MAX);
 	}
 
 	avp_svc->sclk = clk_get(&pdev->dev, "sclk");
