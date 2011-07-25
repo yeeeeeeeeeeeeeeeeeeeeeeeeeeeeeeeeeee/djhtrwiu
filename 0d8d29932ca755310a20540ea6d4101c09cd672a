@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//wL0\u003d",
+        "filename": "drivers/input/mouse/cypress_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-25T04:50:32Z",
+      "side": 1,
+      "message": "For a new patch:\n\nPerhaps just rename this to:\n\"polling_mode_enabled\"\n\nAdd a comment explaining when polling mode is used instead of irq.",
+      "revId": "0d8d29932ca755310a20540ea6d4101c09cd672a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
