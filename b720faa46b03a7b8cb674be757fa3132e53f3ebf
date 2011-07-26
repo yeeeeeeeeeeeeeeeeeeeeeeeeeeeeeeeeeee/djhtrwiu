@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//vVc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-07-26T16:30:19Z",
+      "side": 1,
+      "message": "I assume that should be \"not\" rather than \"now\"?",
+      "revId": "b720faa46b03a7b8cb674be757fa3132e53f3ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vVU\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-07-26T16:30:19Z",
+      "side": 1,
+      "message": "Rather than defining a whole new platform data and device structure/variable, why not just put the following code in the arthur init function:\n\nseaboard_audio_pdata.gpio_spkr_en \u003d -1\n\n(or alternatively, modify seaboard_audio_pdata to set that to -1 always, and modify the Seaboard path to set it to TEGRA_GPIO_SPKR_EN).\n\nDoing it this way would be consistent with how Kaen sets up .gpio_hp_mute, remove a couple of variables, and keep seaboard_audio_device as a common device across all boards.",
+      "revId": "b720faa46b03a7b8cb674be757fa3132e53f3ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vVM\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-07-26T16:30:19Z",
+      "side": 1,
+      "message": "When was this made a separate function? I didn\u0027t get to review that...",
+      "revId": "b720faa46b03a7b8cb674be757fa3132e53f3ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vVQ\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-07-26T16:30:19Z",
+      "side": 1,
+      "message": "There doesn\u0027t seem to be a need to rename this",
+      "revId": "b720faa46b03a7b8cb674be757fa3132e53f3ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vVI\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-07-26T16:30:19Z",
+      "side": 1,
+      "message": "This while loop should be part of seaboard_get_mclk already, before this change. That was a mistake in whatever change factored out seaboard_get_mclk, which I didn\u0027t get tor review.",
+      "revId": "b720faa46b03a7b8cb674be757fa3132e53f3ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vVE\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-07-26T16:30:19Z",
+      "side": 1,
+      "message": "Why the separate function? It\u0027d be simpler to just modify seaboard_get_mclk() to skip the while (mclk \u003c 6000000) loop if machine_is_arthur(), then the whole set_rate function could be shared.",
+      "revId": "b720faa46b03a7b8cb674be757fa3132e53f3ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vVA\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-07-26T16:30:19Z",
+      "side": 1,
+      "message": "This removes support for asymptote.",
+      "revId": "b720faa46b03a7b8cb674be757fa3132e53f3ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vU4\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-07-26T16:30:19Z",
+      "side": 1,
+      "message": "This is identical to seaboard_asoc_init, except for the set of snd_soc_dapm_nc_pin calls. It\u0027d be better to merge the two functions so that all the identical code doesn\u0027t get out of sync, and just have an if (machine_is_arthur()) for the pin calls.",
+      "revId": "b720faa46b03a7b8cb674be757fa3132e53f3ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//vUw\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-07-26T16:30:19Z",
+      "side": 1,
+      "message": "This removes support for asymptote",
+      "revId": "b720faa46b03a7b8cb674be757fa3132e53f3ebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
