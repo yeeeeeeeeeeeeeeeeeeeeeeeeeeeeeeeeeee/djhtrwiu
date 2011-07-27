@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//uyk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-07-27T07:17:09Z",
+      "side": 1,
+      "message": "Input: cyapa: Convert some variables to bool type and tune some logic",
+      "revId": "c889f711873f0a71560c10bd1b8d910b116c4fd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
