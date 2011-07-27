@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAADn//u50\u003d",
+        "filename": "arch/arm/mach-tegra/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-27T02:07:13Z",
+      "side": 1,
+      "message": "The errata is necessary for all T20 and T25 ?",
+      "revId": "d50741580f4f04aadbfe0cc252f44412ee6b4ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//u54\u003d",
+        "filename": "arch/arm/mach-tegra/common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-27T02:07:13Z",
+      "side": 1,
+      "message": "you should use #ifndef here",
+      "revId": "d50741580f4f04aadbfe0cc252f44412ee6b4ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//u58\u003d",
+        "filename": "drivers/video/tegra/host/nvhost_acm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-27T02:07:13Z",
+      "side": 1,
+      "message": "Are you going to do the same thing for MPE power gating ?",
+      "revId": "d50741580f4f04aadbfe0cc252f44412ee6b4ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAADn//u6A\u003d",
+        "filename": "drivers/video/tegra/host/nvhost_acm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2011-07-27T02:07:13Z",
+      "side": 1,
+      "message": "you are supposed to use a #ifdef with CONFIG_XYZ variables.",
+      "revId": "d50741580f4f04aadbfe0cc252f44412ee6b4ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
