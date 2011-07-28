@@ -36,6 +36,13 @@
 #include "gpio-names.h"
 #include "board-seaboard.h"
 
+static void _enable_backlight(struct work_struct *);
+static void _disable_backlight_vdd(struct work_struct *);
+static DECLARE_DELAYED_WORK(enable_backlight, _enable_backlight);
+static DECLARE_DELAYED_WORK(disable_backlight_vdd, _disable_backlight_vdd);
+
+int	panel_is_enabled;
+
 static int seaboard_backlight_init(struct device *dev) {
 	int ret;
 
@@ -55,11 +62,62 @@ static void seaboard_backlight_exit(struct device *dev) {
 	gpio_free(TEGRA_GPIO_BACKLIGHT);
 }
 
+static void tegra_msleep(int ms)
+{
+	if (ms<20)
+		usleep_range(ms*1000, 20000);
+	else
+		msleep(ms);
+}
+
+static void _enable_backlight(struct work_struct *ws)
+{
+	gpio_set_value(TEGRA_GPIO_BACKLIGHT, 1);
+}
+
+static void _disable_backlight_vdd(struct work_struct *ws)
+{
+	gpio_set_value(SEABOARD_GPIO_BACKLIGHT_VDD, 0);
+}
+
 static int seaboard_backlight_notify(struct device *unused, int brightness)
 {
-	gpio_set_value(TEGRA_GPIO_EN_VDD_PNL, !!brightness);
-	gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, !!brightness);
-	gpio_set_value(TEGRA_GPIO_BACKLIGHT, !!brightness);
+	if (machine_is_aebl() || machine_is_kaen()) {
+		if (panel_is_enabled && !brightness) {
+			gpio_set_value(TEGRA_GPIO_BACKLIGHT, 0);
+			tegra_msleep(203);
+
+			gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, 0);
+			tegra_msleep(4);
+
+			gpio_set_value(TEGRA_GPIO_EN_VDD_PNL, 0);
+
+			schedule_delayed_work(&disable_backlight_vdd, msecs_to_jiffies(20));
+
+			panel_is_enabled = 0;
+		} else if (!panel_is_enabled && brightness) {
+			/*
+			 * Delay 100ms to aviod unnormal display when we
+			 * switch the panel_vdd from OFF to ON quickly
+			 */
+			tegra_msleep(100);
+
+			gpio_set_value(TEGRA_GPIO_EN_VDD_PNL, 1);
+			tegra_msleep(4);
+
+		 	gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, 1);
+			gpio_set_value(SEABOARD_GPIO_BACKLIGHT_VDD, 1);
+			tegra_msleep(203);
+
+			schedule_delayed_work(&enable_backlight, msecs_to_jiffies(20));
+
+			panel_is_enabled = 1;
+		}
+	} else {	
+		gpio_set_value(TEGRA_GPIO_EN_VDD_PNL, !!brightness);
+		gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, !!brightness);
+		gpio_set_value(TEGRA_GPIO_BACKLIGHT, !!brightness);
+	}
 	return brightness;
 }
 
@@ -87,13 +145,15 @@ static struct platform_device seaboard_backlight_device = {
 
 static int seaboard_panel_enable(void)
 {
-	gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, 1);
+	if (!machine_is_aebl() && !machine_is_kaen())
+		gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, 1);
 	return 0;
 }
 
 static int seaboard_panel_disable(void)
 {
-	gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, 0);
+	if (!machine_is_aebl() && !machine_is_kaen())	
+		gpio_set_value(TEGRA_GPIO_LVDS_SHUTDOWN, 0);
 	return 0;
 }
 
@@ -447,6 +507,8 @@ static int __init seaboard_panel_register_devices(void)
 
 int __init seaboard_panel_init(void)
 {
+	if (machine_is_aebl() || machine_is_kaen())
+		panel_is_enabled = 1;
 	seaboard_panel_gpio_init();
 	return seaboard_panel_register_devices();
 }
