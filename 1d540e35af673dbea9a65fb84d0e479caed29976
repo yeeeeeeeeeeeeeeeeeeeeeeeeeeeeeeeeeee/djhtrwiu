@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3///HM\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-01T22:44:40Z",
+      "side": 1,
+      "message": "Did you mean \"The camera is not powered\"?",
+      "revId": "1d540e35af673dbea9a65fb84d0e479caed29976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///HA\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-01T22:44:40Z",
+      "side": 1,
+      "message": "optional nit: use the word \"is\" or \"has\" in the name so we know these are predicate functions.  ...like has_wm8903_codec()",
+      "revId": "1d540e35af673dbea9a65fb84d0e479caed29976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///TA\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-01T22:44:40Z",
+      "side": 1,
+      "message": "nit: You removed the FIXME comment but didn\u0027t fix it.  Can you put it back?",
+      "revId": "1d540e35af673dbea9a65fb84d0e479caed29976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///G8\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-01T22:44:40Z",
+      "side": 1,
+      "message": "predicate function and global don\u0027t match now, which is weird.  Weird that \"wm8903\" implies the seaboard data and \"max98095\" imples the arthur data...",
+      "revId": "1d540e35af673dbea9a65fb84d0e479caed29976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3///HI\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-01T22:44:40Z",
+      "side": 1,
+      "message": "nit: prefer no list of boards here, since it\u0027s hard to keep up to date (for instance, you forgot asymptote).",
+      "revId": "1d540e35af673dbea9a65fb84d0e479caed29976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
