@@ -1017,7 +1017,6 @@ static bool client_notify(struct qcusbnet *dev, u16 cid, u16 tid)
 static bool client_addurb(struct qcusbnet *dev, u16 cid, struct urb *urb)
 {
 	struct client *client;
-	struct urbreq *req;
 
 	assert_locked(dev);
 
@@ -1027,14 +1026,7 @@ static bool client_addurb(struct qcusbnet *dev, u16 cid, struct urb *urb)
 		return false;
 	}
 
-	req = kmalloc(sizeof(*req), GFP_ATOMIC);
-	if (!req) {
-		GOBI_ERROR("failed to allocate req (cid=0x%04x)", cid);
-		return false;
-	}
-
-	req->urb = urb;
-	list_add(&req->node, &client->urbs);
+	list_add(&urb->urb_list, &client->urbs);
 
 	return true;
 }
@@ -1042,7 +1034,7 @@ static bool client_addurb(struct qcusbnet *dev, u16 cid, struct urb *urb)
 static struct urb *client_delurb(struct qcusbnet *dev, u16 cid, struct urb *urb)
 {
 	struct client *client;
-	struct urbreq *req;
+	struct urb *urb_iter;
 	struct list_head *node;
 
 	assert_locked(dev);
@@ -1054,14 +1046,13 @@ static struct urb *client_delurb(struct qcusbnet *dev, u16 cid, struct urb *urb)
 	}
 
 	list_for_each(node, &client->urbs) {
-		req = list_entry(node, struct urbreq, node);
-		if (urb == NULL || req->urb == urb) {
-			list_del(&req->node);
-			urb = req->urb;
-			kfree(req);
-			return urb;
+		urb_iter = list_entry(node, struct urb, urb_list);
+		if (urb == NULL || urb_iter == urb) {
+			list_del(&urb_iter->urb_list);
+			return urb_iter;
 		}
 	}
+
 	if (urb) {
 		/* Only warn if we didn't find a specific URB we were looking
 		   for. */

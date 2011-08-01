@@ -47,11 +47,6 @@ do { \
 
 struct qcusbnet;
 
-struct urbreq {
-	struct list_head node;
-	struct urb *urb;
-};
-
 #define DEFAULT_READ_URB_LENGTH 0x1000
 
 struct qmidev {
