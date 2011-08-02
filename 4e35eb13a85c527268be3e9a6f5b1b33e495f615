@@ -51,6 +51,24 @@
       "revId": "4e35eb13a85c527268be3e9a6f5b1b33e495f615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//+5M\u003d",
+        "filename": "drivers/video/tegra/dc/hdmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2011-08-02T04:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAD3///t8\u003d",
+      "revId": "4e35eb13a85c527268be3e9a6f5b1b33e495f615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
