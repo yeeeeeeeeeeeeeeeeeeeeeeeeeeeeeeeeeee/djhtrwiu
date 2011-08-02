@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3//+xo\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-08-02T16:43:05Z",
+      "side": 1,
+      "message": "Yeah, I\u0027d prefer is/has in the name too.",
+      "parentUuid": "AAAAD3///HA\u003d",
+      "revId": "1d540e35af673dbea9a65fb84d0e479caed29976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3///TA\u003d",
         "filename": "sound/soc/tegra/seaboard.c",
         "patchSetId": 3
@@ -47,6 +65,41 @@
       "writtenOn": "2011-08-01T22:44:40Z",
       "side": 1,
       "message": "nit: You removed the FIXME comment but didn\u0027t fix it.  Can you put it back?",
+      "revId": "1d540e35af673dbea9a65fb84d0e479caed29976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//+xg\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-08-02T16:43:05Z",
+      "side": 1,
+      "message": "Actually, Mark Brown (ASoC maintainer) explaned that FIXME can\u0027t be fixed anyway. The reason being that the OSR codec register can be changed at any time by user-control, so the clocks need to be set up with the strictest requirements at all times, which is what this code does.\n\nSo, removing the comment is fine by me.",
+      "parentUuid": "AAAAD3///TA\u003d",
+      "revId": "1d540e35af673dbea9a65fb84d0e479caed29976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAD3//+xI\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-08-02T16:43:05Z",
+      "side": 1,
+      "message": "I\u0027d prefer the call to seaboard_request_gpio_spkr_en() to be part of seaboard_asoc_init. Even though not current non-WM8903 solution has a spkr_en GPIO, there\u0027s nothing about the codec selection that implies whether a board can/must/does/doesn\u0027t have a spkr_en GPIO, and seaboard_request_gpio_spkr_en() already correctly checks whether the board actually has one before requesting it. This keeps the codec-specific *_board_asoc_init functions directly targetted at codec-specific functionality.",
       "revId": "1d540e35af673dbea9a65fb84d0e479caed29976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
