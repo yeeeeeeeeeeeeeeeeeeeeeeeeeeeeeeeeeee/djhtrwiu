@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAD3//+h4\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000257
+      },
+      "writtenOn": "2011-08-02T21:27:30Z",
+      "side": 1,
+      "message": "\u003e I would prefer to see this code move in the direction of being totally data driver,\n\u003e or totally runtime driven\n\nTotally data-driven is the way I\u0027d like to see it go, and getting the data from Device Tree.\n\nIn order to support that, seaboard_request_gpio_spkr_en() must be called in all cases, hence my request to move it to a place where it is always called.",
+      "parentUuid": "AAAAD3//+kQ\u003d",
+      "revId": "1d540e35af673dbea9a65fb84d0e479caed29976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAD3///G8\u003d",
         "filename": "sound/soc/tegra/seaboard.c",
         "patchSetId": 3
