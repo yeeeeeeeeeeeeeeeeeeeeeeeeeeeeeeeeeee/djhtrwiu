@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAD3//+hk\u003d",
+        "filename": "sound/soc/tegra/seaboard.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2011-08-02T21:32:20Z",
+      "side": 1,
+      "message": "(In regards to patch set #3 comments)\n\nI agree with Stephen that spkr_en code should be in seaboard_asoc_init().  I am assuming that there might be some reasonable max98095 boards that might still use spkr_en, or that in the future we might have other sound cards that use it.  The spkr_en code is generally part of the seaboard audio data (not any wm8903 structure) so should be honored.\n\nFWIW, I also agree with Taylor that I find the mutating of statically initted data at runtime confusing.  I, too, would prefer things to either be dictated entirely statically or entirely at runtime.  However, since that\u0027s more of a judgement call, I will defer to Stephen\u0027s judgement here since he\u0027s the primary author of this file.",
+      "revId": "c930561716ed62e121172c0d17c0aba126063c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
