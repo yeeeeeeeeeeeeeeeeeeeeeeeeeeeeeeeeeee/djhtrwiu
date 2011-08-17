@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEH//+FI\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2011-08-17T18:41:49Z",
+      "side": 1,
+      "message": "Q: To address the race condition described in the CL description, it seems like you could just stick an nvmap_mru_unlock() right here and then not need to change nvmap_handle_iovmm(). Does that not work for some reason? Are there additional races that need to be fixed?\n\nA: From reviewing the code, I think you could minimize the lock to just wrap around the atomic_inc_return, and then you would need several unlocks similar to this just after both of the preceeding if\u0027s in their else sections. This is the only code that calls nvmap_handle_iovmm, and that logic was mostly locked already (except for the call into iovmm). That said, I think this is the cleaner approach of the 2.",
+      "revId": "9e034d22819641bdc5b20a35ebaf9714456b165a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEH//+Eg\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_mru.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000314
+      },
+      "writtenOn": "2011-08-17T18:41:49Z",
+      "side": 1,
+      "message": "Q: This block of code used to have an unlock around it. Do you know why? Was it for correctness, or just because this could be a slow operation and we didn\u0027t want to starve other tasks? ...or was the unlock actually a bug?\n\nHave you validated that this bit of code gets exercised in your test cases?\n\nIf I had to guess the answer to my own questions based on my understanding of the code:\n* The initial unlock and lock was added for theoretical performance reasons (so we don\u0027t hold the lock too long).\n* The evect-\u003epgalloc.area \u003d NULL should probably have happened _before_ the unlock, since otherwise there could be a race. ...that would have necessitated a temp variable so we could have passed to free.\n\nAssuming that you\u0027ve got a test that targets this bit of code, I\u0027m OK with the new implementation.\n\nA: The test I am running does exercise this code path a lot. As for the original reasoning about the unlock around the iovmm code, I can\u0027t say. It seems that is the way the code was written many moons ago by an engineer no longer Nvidia. I looked at the iovmm code called from here and it seems fine with this implementation, though if you still have concerns, I can dig further into this.",
+      "revId": "9e034d22819641bdc5b20a35ebaf9714456b165a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
