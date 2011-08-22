@@ -486,17 +486,14 @@ static void set_range(struct psmouse *psmouse, unsigned int *x_min,
 		if (etd->fw_version == 0x020800 ||
 		    etd->fw_version == 0x020b00 ||
 		    etd->fw_version == 0x020030) {
-			*x_min = ETP_XMIN_V2;
-			*y_min = ETP_YMIN_V2;
 			*x_max = ETP_XMAX_V2;
 			*y_max = ETP_YMAX_V2;
-			break;
+		} else {
+			i = (etd->fw_version > 0x020800 &&
+			     etd->fw_version < 0x020900) ? 1 : 2;
+			*x_max = (etd->capabilities[1] - i) * 64;
+			*y_max = (etd->capabilities[2] - i) * 64;
 		}
-
-		i = (etd->fw_version > 0x020800 &&
-		     etd->fw_version < 0x020900) ? 1 : 2;
-		*x_max = (etd->capabilities[1] - i) * 64;
-		*y_max = (etd->capabilities[2] - i) * 64;
 		break;
 	}
 }
