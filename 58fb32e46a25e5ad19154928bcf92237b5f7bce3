@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEX///uw\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2011-08-29T19:59:51Z",
+      "side": 1,
+      "message": "Can you make this its own define?  It feels like it just happens to share one with a similar model but probably better to be on its own.\n\nAnd will make changes much less error prone in the future if it does shift.",
+      "revId": "58fb32e46a25e5ad19154928bcf92237b5f7bce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
