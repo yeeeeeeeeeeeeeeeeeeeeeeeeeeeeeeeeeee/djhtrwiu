@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAEX//9Ls\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-09-02T16:11:42Z",
+      "side": 1,
+      "message": "probably 30 now :) (or remove this field and let the compiler pad as needed)",
+      "revId": "7357af61bf4bc4056757563313a53bfe3949cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//9Lg\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-09-02T16:11:42Z",
+      "side": 1,
+      "message": "the lack of subject/verb agreement here hurts me.",
+      "revId": "7357af61bf4bc4056757563313a53bfe3949cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//9LY\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-09-02T16:11:42Z",
+      "side": 1,
+      "message": "Can\u0027t this race against a modification (not deletion) of the parent\u0027s filter set?",
+      "revId": "7357af61bf4bc4056757563313a53bfe3949cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//9Lc\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2011-09-02T16:11:42Z",
+      "side": 1,
+      "message": "We don\u0027t really need to track ret at all, or have the out label - we can just return filters ? -EACCES : 0;",
+      "revId": "7357af61bf4bc4056757563313a53bfe3949cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
