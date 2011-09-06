@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEX//8Uc\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-09-06T20:27:48Z",
+      "side": 1,
+      "message": "Done!\n\nFollowing other style I\u0027ve seen in the kernel otherwise I\u0027d boot it.",
+      "parentUuid": "AAAAEX//9Ls\u003d",
+      "revId": "7357af61bf4bc4056757563313a53bfe3949cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEX//9Lg\u003d",
         "filename": "kernel/seccomp_filter.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2011-09-02T16:11:42Z",
       "side": 1,
       "message": "the lack of subject/verb agreement here hurts me.",
+      "revId": "7357af61bf4bc4056757563313a53bfe3949cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//8UM\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-09-06T20:27:48Z",
+      "side": 1,
+      "message": "kinda fixed.  I think it depends on how you look at the terms -- raw english or naming. How about\n\"filters_created_by_parent\"\n:)\n\nI also changed from \"owner\" to \"creator\" since ownership is not the right idea.",
+      "parentUuid": "AAAAEX//9Lg\u003d",
       "revId": "7357af61bf4bc4056757563313a53bfe3949cab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAEX//8UY\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-09-06T20:27:48Z",
+      "side": 1,
+      "message": "As per the comment in the seccomp_filter definition. they are only modified before they are attached to a task. Once attached, they become copy-on-write only.  Painful but avoids some of the locking pain when doing lookups.",
+      "parentUuid": "AAAAEX//9LY\u003d",
+      "revId": "7357af61bf4bc4056757563313a53bfe3949cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAEX//9Lc\u003d",
         "filename": "kernel/seccomp_filter.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2011-09-02T16:11:42Z",
       "side": 1,
       "message": "We don\u0027t really need to track ret at all, or have the out label - we can just return filters ? -EACCES : 0;",
+      "revId": "7357af61bf4bc4056757563313a53bfe3949cab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAEX//8UU\u003d",
+        "filename": "kernel/seccomp_filter.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2011-09-06T20:27:48Z",
+      "side": 1,
+      "message": "Well we need to release the mutex in the early error case and  faking that would be setting filters to non-NULL which seems hacky.",
+      "parentUuid": "AAAAEX//9Lc\u003d",
       "revId": "7357af61bf4bc4056757563313a53bfe3949cab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
