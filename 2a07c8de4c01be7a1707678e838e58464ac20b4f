@@ -1,0 +1,259 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//+7k\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "I don\u0027t understand this locking here. Why is it needed?",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+7s\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "*_get is the normal kernel naming for a function that just increases use count (and *_put for the opposite)",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+7o\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "Why only in this leg of the if statement? A comment would be useful for other readers of the code.",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+7g\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "What\u0027s the difference between this and ref?",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+7c\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "This BUG_ON should be in usecount_dec instead.",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+7Y\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "This switches comment format, keep it common please.",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+7Q\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "Drop braces.",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+7M\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "#else  // CONFIG_NVMAP_CARVEOUT_COMPACTOR",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+68\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "Not very informative when someone just sees this on their console.",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+7I\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "Why not pass up PTR_ERR(pte_src)?",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+6k\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "All call sites for nvmap_alloc_pte() is using set_pte_at() right after to set the pte protection. Just change the alloc_pte function to take the desired prot as input instead.",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+6c\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "Same here, useless error in a console log.",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+6Q\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "Comment on _why_ you do something. It\u0027s obvious _what_ it\u0027s doing here.",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+54\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "Some comments as to why there\u0027s two paths here would be useful",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+50\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-09-21T17:30:44Z",
+      "side": 1,
+      "message": "Especially since there\u0027s no locks here...",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
