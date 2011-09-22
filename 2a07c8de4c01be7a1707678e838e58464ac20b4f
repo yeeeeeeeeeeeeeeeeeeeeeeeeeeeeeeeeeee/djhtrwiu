@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//+BE\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1000795
+      },
+      "writtenOn": "2011-09-22T18:40:34Z",
+      "side": 1,
+      "message": "I guess my intention was to protect handle from relocation when we acquire physical address or don\u0027t get invalid address while chunk is being relocated by compactor. \n\nBut this function is only called when handle is pinned and already protected from relocation.\n\nSo, you are correct, we don\u0027t need locking here.",
+      "parentUuid": "AAAAFn//+7k\u003d",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//+7s\u003d",
         "filename": "drivers/video/tegra/nvmap/nvmap.c",
         "patchSetId": 1
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//+Gc\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1000795
+      },
+      "writtenOn": "2011-09-22T18:40:34Z",
+      "side": 1,
+      "message": "if h-\u003eheap_pgalloc is 0, allocation is in carveout. we only need to track usecount for carveout allocations to avoid relocation of mapped and pinned memory chunks.",
+      "parentUuid": "AAAAFn//+7o\u003d",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//+7g\u003d",
         "filename": "drivers/video/tegra/nvmap/nvmap.h",
         "patchSetId": 1
@@ -64,6 +100,24 @@
       "writtenOn": "2011-09-21T17:30:44Z",
       "side": 1,
       "message": "What\u0027s the difference between this and ref?",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+GA\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000795
+      },
+      "writtenOn": "2011-09-22T18:40:34Z",
+      "side": 1,
+      "message": "\"usecount\" is used to mark pinned or mapped carveout chunk to protect it from  relocation it during carveout compaction.\n\n\"ref\" counter protects handle from deletion when it is used in more than one process (each process increments it by one)  or used by nvmap function.",
+      "parentUuid": "AAAAFn//+7g\u003d",
       "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//+E0\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1000795
+      },
+      "writtenOn": "2011-09-22T18:40:34Z",
+      "side": 1,
+      "message": "good point",
+      "parentUuid": "AAAAFn//+7c\u003d",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//+7Y\u003d",
         "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
         "patchSetId": 1
@@ -98,6 +170,24 @@
       "writtenOn": "2011-09-21T17:30:44Z",
       "side": 1,
       "message": "This switches comment format, keep it common please.",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+Ag\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000795
+      },
+      "writtenOn": "2011-09-22T18:40:34Z",
+      "side": 1,
+      "message": "agree",
+      "parentUuid": "AAAAFn//+7Y\u003d",
       "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -172,6 +262,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//+Ac\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1000795
+      },
+      "writtenOn": "2011-09-22T18:40:34Z",
+      "side": 1,
+      "message": "agree",
+      "parentUuid": "AAAAFn//+7I\u003d",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//+6k\u003d",
         "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
         "patchSetId": 1
@@ -223,6 +331,40 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//+C8\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1000795
+      },
+      "writtenOn": "2011-09-22T18:40:34Z",
+      "side": 1,
+      "message": "usecount can be zero at this point and this compactor chunk can be relocated and protected by h-\u003elock).",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+C4\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1000795
+      },
+      "writtenOn": "2011-09-22T18:40:34Z",
+      "side": 1,
+      "message": "this is not a compactor chunk, no need to worry about relocation.",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//+54\u003d",
         "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
         "patchSetId": 1
@@ -251,6 +393,24 @@
       "writtenOn": "2011-09-21T17:30:44Z",
       "side": 1,
       "message": "Especially since there\u0027s no locks here...",
+      "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//+Cc\u003d",
+        "filename": "drivers/video/tegra/nvmap/nvmap_heap.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1000795
+      },
+      "writtenOn": "2011-09-22T18:40:34Z",
+      "side": 1,
+      "message": "usecount wasn\u0027t zero, so this handle could not be involved into compaction. no need to check that it is used by compactor.",
+      "parentUuid": "AAAAFn//+50\u003d",
       "revId": "2a07c8de4c01be7a1707678e838e58464ac20b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
