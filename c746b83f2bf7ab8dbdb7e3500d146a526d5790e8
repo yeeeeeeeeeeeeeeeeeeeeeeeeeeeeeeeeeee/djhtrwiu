@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//40M\u003d",
+        "filename": "arch/arm/mach-tegra/pwm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2011-10-04T07:04:31Z",
+      "side": 1,
+      "message": "What if period_ns \u003d 5 and remainder \u003d 2?  This wouldn\u0027t round correctly.  You\u0027d have to use \"remainder \u003e\u003d\" for even period_ns and \"remainder \u003e\" for odd period_ns, I think.  This is why I switched to the current formula from what I had in patch set 1.",
+      "parentUuid": "AAAAFn//45I\u003d",
+      "revId": "c746b83f2bf7ab8dbdb7e3500d146a526d5790e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//5Ac\u003d",
         "filename": "arch/arm/mach-tegra/pwm.c",
         "patchSetId": 2
