@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAFn//4cc\u003d",
+        "filename": "arch/arm/mach-tegra/pwm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-10-04T20:19:32Z",
+      "side": 1,
+      "message": "do_div() used to be connected with the comment above.  Now it is not.\n\nI believe this one line change does not warrant its own separate comment block, and it should not separate the comment above from the code it describes below.\n\nI believe you should add a single line to the above comment: \"Round to the nearest integer [optional: by adding divisor/2].\"\nThis way, the code remains connected with the comment that describes it.",
+      "revId": "8b5bba07c3ba1e5659b4bb9a15190bd332a6bbb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
