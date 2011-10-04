@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAFn//4n8\u003d",
+        "filename": "arch/arm/mach-tegra/pwm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-10-04T17:41:12Z",
+      "side": 1,
+      "message": "I had not considered that.  I see this is what DIV_ROUND_CLOSEST() does, however.\nStill, I think your other solution (below) is better.",
+      "parentUuid": "AAAAFn//40M\u003d",
+      "revId": "c746b83f2bf7ab8dbdb7e3500d146a526d5790e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAFn//5Ac\u003d",
         "filename": "arch/arm/mach-tegra/pwm.c",
         "patchSetId": 2
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Actually I think do_div() is used here cuz it\u0027s optimized for Tegra.  So I could just do:\n  do_div(c + (period_ns \u003e\u003e 1), period_ns);",
       "parentUuid": "AAAAFn//5AE\u003d",
+      "revId": "c746b83f2bf7ab8dbdb7e3500d146a526d5790e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//4oI\u003d",
+        "filename": "arch/arm/mach-tegra/pwm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2011-10-04T17:41:12Z",
+      "side": 1,
+      "message": "Actually, I like this solution better.\nBut since the first parameter must be a variable rather than an expression, we have to split it into two lines:\nc +\u003d (period_ns \u003e\u003e 1);\ndo_div(c, period_ns);",
+      "parentUuid": "AAAAFn//4/w\u003d",
       "revId": "c746b83f2bf7ab8dbdb7e3500d146a526d5790e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
