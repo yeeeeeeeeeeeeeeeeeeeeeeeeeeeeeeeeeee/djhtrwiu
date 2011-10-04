@@ -34,6 +34,24 @@
       "revId": "c746b83f2bf7ab8dbdb7e3500d146a526d5790e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//4/w\u003d",
+        "filename": "arch/arm/mach-tegra/pwm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000329
+      },
+      "writtenOn": "2011-10-04T01:04:58Z",
+      "side": 1,
+      "message": "Actually I think do_div() is used here cuz it\u0027s optimized for Tegra.  So I could just do:\n  do_div(c + (period_ns \u003e\u003e 1), period_ns);",
+      "parentUuid": "AAAAFn//5AE\u003d",
+      "revId": "c746b83f2bf7ab8dbdb7e3500d146a526d5790e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
