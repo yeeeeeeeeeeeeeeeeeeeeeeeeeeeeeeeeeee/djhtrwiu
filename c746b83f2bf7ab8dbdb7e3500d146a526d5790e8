@@ -123,6 +123,24 @@
       "revId": "c746b83f2bf7ab8dbdb7e3500d146a526d5790e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAFn//4nE\u003d",
+        "filename": "arch/arm/mach-tegra/pwm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-10-04T17:47:14Z",
+      "side": 1,
+      "message": "Please just use DIV_ROUND_UP_ULL() instead of reinventing your own implementation. That way there\u0027s no use to add a 4-line comment why you use it, and the code is easier to read.\n\nIf you look at DIV_ROUND_UP_ULL(), you\u0027ll see that it already uses do_div() to do the math.",
+      "parentUuid": "AAAAFn//4oI\u003d",
+      "revId": "c746b83f2bf7ab8dbdb7e3500d146a526d5790e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
