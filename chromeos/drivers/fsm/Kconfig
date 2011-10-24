@@ -1,0 +1,4 @@
+config CHROMEOS_FSM
+	tristate "Chrome OS File system Securiey Module"
+	help
+	This module adds the File Security Module for Chrome OS.
