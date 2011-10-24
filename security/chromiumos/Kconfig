@@ -1,0 +1,5 @@
+config SECURITY_CHROMIUMOS
+	tristate "Chromium OS policy Module"
+	depends on SECURITY
+	help
+	This module adds policy hooks for Chromum OS.
