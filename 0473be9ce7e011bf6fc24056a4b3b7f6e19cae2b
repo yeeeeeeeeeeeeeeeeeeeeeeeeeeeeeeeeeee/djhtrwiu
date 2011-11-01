@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGH//91I\u003d",
+        "filename": "drivers/hid/usbhid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000054
+      },
+      "writtenOn": "2011-11-01T22:35:26Z",
+      "side": 1,
+      "message": "Are we guaranteed that we won\u0027t race down with a queued URB that\u0027s then processed asynchronously out of order with trying to turn the LEDs back on?\n\nI\u0027m also concerned that if they are not processed in their entirety on the way down that a keyboard powered for wakeup might take more power than otherwise?",
+      "revId": "0473be9ce7e011bf6fc24056a4b3b7f6e19cae2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
