@@ -16,6 +16,24 @@
       "revId": "0473be9ce7e011bf6fc24056a4b3b7f6e19cae2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGH//81Y\u003d",
+        "filename": "drivers/hid/usbhid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2011-11-03T12:07:19Z",
+      "side": 1,
+      "message": "There won\u0027t be any urbs \u0027out of order\u0027.  The get added to the queue in order.  If the queue is idle, they are submitted.  Otherwise submission is defered until all previously enqueued udbs have been submitted.\n\nIn this patch, we are guaranteed to submit all \u0027LED off\u0027 urbs before we enter suspend.  Thus, there will not be a race between the \u0027LED off\u0027 and \u0027LED on\u0027 urbs at resume.\n\nIf by some chance there were some other kind of usb-hid device that were to have an empty urb queue, and still get a batch of asynchronous ctrl or out urbs after this driver\u0027s suspend() sets HID_REPORTED_IDLE, but before it actually suspends, they will get queued and stay in the queue throughout suspend.  On resume, the flush function will start submitting these queued urbs.  There still isn\u0027t a race with new incoming urbs, though, since the resume flush action is protected by HID_OUT_RUNNING, thus ensuring that the newly arriving urbs are safely queued behind the old ones.\n\nThis happens, for example with usbhid devices that use \u0027auto suspend\u0027.  In this case the suspend/resume happens often, even while lots of other activities may be trying to submit ctrl/out urbs.",
+      "parentUuid": "AAAAGH//91I\u003d",
+      "revId": "0473be9ce7e011bf6fc24056a4b3b7f6e19cae2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
