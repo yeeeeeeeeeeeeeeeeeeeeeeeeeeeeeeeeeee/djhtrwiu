@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAGX//7iI\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2011-11-15T02:02:24Z",
+      "side": 1,
+      "message": "Oh, nevermind -- I forgot that one of the earlier patches in this series changed this behavior.",
+      "parentUuid": "AAAAGX//7i8\u003d",
+      "revId": "da1f1d712b3b1a26aa80584f7a319f1f3b240cc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAGX//7kc\u003d",
         "filename": "drivers/char/ramoops.c",
         "patchSetId": 2
