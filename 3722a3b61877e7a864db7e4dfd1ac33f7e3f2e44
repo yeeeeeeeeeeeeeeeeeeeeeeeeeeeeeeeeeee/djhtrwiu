@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//7cc\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2011-11-15T09:13:27Z",
+      "side": 1,
+      "message": "What about on the resume? We would still do detect_work here and that would do a check_is_operational, and wouldn\u0027t that in turn would try to exit the bootloader mode, though we might want it to stay in bootloader mode?\n\nIf the trackpad was not in operational going into suspend, then resume shouldn\u0027t mess with the state, don\u0027t you think?",
+      "revId": "3722a3b61877e7a864db7e4dfd1ac33f7e3f2e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
