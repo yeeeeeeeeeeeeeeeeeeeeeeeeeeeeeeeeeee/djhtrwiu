@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAGX//4UE\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1000102
+      },
+      "writtenOn": "2011-11-21T22:44:09Z",
+      "side": 0,
+      "message": "It looks like it is correct to remove the call to kaen_sensors_init() here, but I notice that there is no other corresponding call to it within the body of tegra_kaen_init().  \n\nMaybe the right thing to do is to move this call up to somehwere around line 1003, rather than just removing it.",
+      "revId": "45d6303982bb7b7bc4d53eeab4dfa87d61e1901c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
