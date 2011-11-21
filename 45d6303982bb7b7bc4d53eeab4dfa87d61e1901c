@@ -16,6 +16,24 @@
       "revId": "45d6303982bb7b7bc4d53eeab4dfa87d61e1901c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAGX//4Tk\u003d",
+        "filename": "arch/arm/mach-tegra/board-seaboard.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2011-11-21T22:47:47Z",
+      "side": 0,
+      "message": "This is addressed in the second patch I submitted (https://gerrit.chromium.org/gerrit/#change,11985)",
+      "parentUuid": "AAAAGX//4UE\u003d",
+      "revId": "45d6303982bb7b7bc4d53eeab4dfa87d61e1901c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
