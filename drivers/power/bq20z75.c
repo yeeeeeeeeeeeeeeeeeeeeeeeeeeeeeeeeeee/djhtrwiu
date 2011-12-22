@@ -780,7 +780,7 @@ static int __init bq20z75_battery_init(void)
 {
 	return i2c_add_driver(&bq20z75_battery_driver);
 }
-module_init(bq20z75_battery_init);
+deferred_module_init(bq20z75_battery_init);
 
 static void __exit bq20z75_battery_exit(void)
 {
