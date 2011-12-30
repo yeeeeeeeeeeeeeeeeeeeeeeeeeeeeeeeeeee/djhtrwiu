@@ -16,6 +16,24 @@
       "revId": "8d20ff8ecea327a071c5894f9b503af1e32cf4b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAG3///8M\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2011-12-30T02:53:37Z",
+      "side": 1,
+      "message": "That\u0027s a good question, indeed the 10ms is not required if the command has been sent successfully.\nBut the if want to read back the power mode state immediately after sent the command or the command sent failed and want to retry again, then it\u0027s beterr to add the 10ms delay for safty.\nBecause for trackpad, the capacity sensers scan time is about 10ms, trackpad can only start to execute next command after the capacity sensers scan.",
+      "parentUuid": "AAAAGn///+g\u003d",
+      "revId": "8d20ff8ecea327a071c5894f9b503af1e32cf4b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
