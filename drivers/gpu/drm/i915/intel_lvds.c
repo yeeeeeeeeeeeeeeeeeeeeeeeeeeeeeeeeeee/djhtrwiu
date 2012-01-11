@@ -719,6 +719,59 @@ static const struct dmi_system_id intel_no_lvds[] = {
 	{ }	/* terminating entry */
 };
 
+/*
+ * Some panels support a lower clockrate, but don't expose it in the EDID. This
+ * table is used to augment the EDID with the lower clockrate.
+ */
+struct intel_lvds_downclock_rate {
+	u8 mfg_id[2];
+	u8 prod_code[2];
+	int clock;
+};
+static const struct intel_lvds_downclock_rate intel_downclock_rates[] = {
+	{ /* Samsung LTN121AT10-301 */
+		.mfg_id = { 0x4c, 0xa3 },
+		.prod_code = { 0x42, 0x31 },
+		.clock = 56428
+	},
+};
+
+/**
+ * intel_add_downclock_to_edid - augment the edid with a downclocked mode
+ * @dev: drm device
+ * @preferred_scan: the preferred scan mode of the panel
+ * @edid: the device's edid
+ * @connector: LVDS connector
+ *
+ * Try to find this panel in the downclock rates table and add a new downclocked
+ * mode to the edid structure.
+ */
+static void intel_add_downclock_to_edid(struct drm_device *dev,
+					struct drm_display_mode *preferred_scan,
+					struct edid *edid,
+					struct drm_connector *connector)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(intel_downclock_rates); ++i) {
+		if (!memcmp(edid->mfg_id, intel_downclock_rates[i].mfg_id,
+			    sizeof(intel_downclock_rates[i].mfg_id)) &&
+		    !memcmp(edid->prod_code, intel_downclock_rates[i].prod_code,
+			    sizeof(intel_downclock_rates[i].prod_code))) {
+			struct drm_display_mode *downclock_scan;
+
+			downclock_scan = drm_mode_duplicate(dev,
+							    preferred_scan);
+			downclock_scan->type &=
+				~DRM_MODE_TYPE_PREFERRED;
+			downclock_scan->clock =
+				intel_downclock_rates[i].clock;
+			drm_mode_probed_add(connector, downclock_scan);
+			return;
+		}
+	}
+}
+
 /**
  * intel_find_lvds_downclock - find the reduced downclock for LVDS in EDID
  * @dev: drm device
@@ -950,6 +1003,10 @@ bool intel_lvds_init(struct drm_device *dev)
 		if (scan->type & DRM_MODE_TYPE_PREFERRED) {
 			intel_lvds->fixed_mode =
 				drm_mode_duplicate(dev, scan);
+			intel_add_downclock_to_edid(dev,
+						    scan,
+						    intel_lvds->edid,
+						    connector);
 			intel_find_lvds_downclock(dev,
 						  intel_lvds->fixed_mode,
 						  connector);
