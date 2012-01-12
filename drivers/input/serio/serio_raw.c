@@ -37,7 +37,7 @@ struct queue {
 };
 
 struct serio_raw {
-	struct queue queue;
+	struct queue queue, debug_user, debug_device;
 
 	char name[16];
 	struct kref kref;
@@ -67,6 +67,11 @@ static LIST_HEAD(serio_raw_list);
 static void queue_init(struct queue *queue)
 {
 	init_waitqueue_head(&queue->wait);
+}
+
+static void queue_clear(struct queue *queue)
+{
+	queue->head = queue->tail = 0;
 }
 
 static bool queue_available(struct queue *queue)
@@ -330,10 +335,48 @@ static const struct file_operations serio_raw_fops = {
  *             Interface with debugfs (file operations)              *
  *********************************************************************/
 
+static int debug_open(struct serio_raw *serio_raw, struct file *file,
+		struct queue *queue)
+{
+	queue_clear(queue);
+	file->private_data = serio_raw;
+	kref_get(&serio_raw->kref);
+
+	return 0;
+}
+
+static int debug_user_open(struct inode *inode, struct file *file)
+{
+	struct serio_raw *serio_raw = inode->i_private;
+	return debug_open(serio_raw, file, &serio_raw->debug_user);
+}
+
+static int debug_device_open(struct inode *inode, struct file *file)
+{
+	struct serio_raw *serio_raw = inode->i_private;
+	return debug_open(serio_raw, file, &serio_raw->debug_device);
+}
+
+static int debug_release(struct inode *inode, struct file *file)
+{
+	struct serio_raw *serio_raw = file->private_data;
+
+	file->private_data = NULL;
+	kref_put(&serio_raw->kref, serio_raw_free);
+
+	return 0;
+}
+
 static const struct file_operations debug_user_fops = {
+	.owner		= THIS_MODULE,
+	.open		= debug_user_open,
+	.release	= debug_release,
 };
 
 static const struct file_operations debug_device_fops = {
+	.owner		= THIS_MODULE,
+	.open		= debug_device_open,
+	.release	= debug_release,
 };
 
 
@@ -372,6 +415,9 @@ static int serio_raw_debug_init(struct serio_raw *serio_raw)
 	if (!debugfs_create_file("device", 0600, serio_raw->dentry, serio_raw,
 				&debug_device_fops))
 		goto err;
+
+	queue_init(&serio_raw->debug_user);
+	queue_init(&serio_raw->debug_device);
 
 	return 0;
 
