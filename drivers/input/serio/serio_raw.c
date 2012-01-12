@@ -272,11 +272,12 @@ static ssize_t serio_raw_read(struct file *file, char __user *buffer,
 			serio_raw_fetch_byte);
 }
 
-static ssize_t serio_raw_write(struct file *file, const char __user *buffer,
-			       size_t count, loff_t *ppos)
+static ssize_t serio_raw_write_mainloop(struct serio_raw *serio_raw,
+		const char __user *buffer, size_t count,
+		int (*step)(struct serio_raw *, void *, unsigned char),
+		void (*atexit)(struct serio_raw *, void *),
+		void *cxt)
 {
-	struct serio_raw_client *client = file->private_data;
-	struct serio_raw *serio_raw = client->serio_raw;
 	ssize_t written = 0;
 	int retval;
 	unsigned char c;
@@ -296,18 +297,42 @@ static ssize_t serio_raw_write(struct file *file, const char __user *buffer,
 	while (count--) {
 		if (get_user(c, buffer++)) {
 			retval = -EFAULT;
-			goto out;
+			goto out_atexit;
 		}
-		if (serio_write(serio_raw->serio, c)) {
-			retval = -EIO;
-			goto out;
-		}
+		retval = step(serio_raw, cxt, c);
+		if (retval)
+			goto out_atexit;
 		written++;
 	}
 
+out_atexit:
+	atexit(serio_raw, cxt);
 out:
 	mutex_unlock(&serio_raw_mutex);
 	return written ?: retval;
+}
+
+static int serio_raw_write_step(struct serio_raw *serio_raw,
+		void *wakeup, unsigned char data)
+{
+	if (serio_write(serio_raw->serio, data))
+		return -EIO;
+	return 0;
+}
+
+static void serio_raw_write_atexit(struct serio_raw *serio_raw, void *wakeup)
+{
+}
+
+static ssize_t serio_raw_write(struct file *file, const char __user *buffer,
+			       size_t count, loff_t *ppos)
+{
+	struct serio_raw_client *client = file->private_data;
+	struct serio_raw *serio_raw = client->serio_raw;
+
+	return serio_raw_write_mainloop(serio_raw, buffer, count,
+			serio_raw_write_step, serio_raw_write_atexit,
+			NULL);
 }
 
 static unsigned int serio_raw_poll(struct file *file, poll_table *wait)
