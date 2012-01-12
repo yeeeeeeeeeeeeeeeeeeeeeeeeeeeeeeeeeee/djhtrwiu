@@ -21,6 +21,7 @@
 #include <linux/miscdevice.h>
 #include <linux/wait.h>
 #include <linux/mutex.h>
+#include <linux/debugfs.h>
 
 #define DRIVER_DESC	"Raw serio driver"
 
@@ -45,6 +46,9 @@ struct serio_raw {
 	struct list_head client_list;
 	struct list_head node;
 	bool dead;
+	u32 replay;  /* not bool because debugfs_create_bool() takes u32 */
+
+	struct dentry *dentry;
 };
 
 struct serio_raw_client {
@@ -323,6 +327,17 @@ static const struct file_operations serio_raw_fops = {
 
 
 /*********************************************************************
+ *             Interface with debugfs (file operations)              *
+ *********************************************************************/
+
+static const struct file_operations debug_user_fops = {
+};
+
+static const struct file_operations debug_device_fops = {
+};
+
+
+/*********************************************************************
  *                   Interface with serio port                       *
  *********************************************************************/
 
@@ -340,6 +355,34 @@ static irqreturn_t serio_raw_interrupt(struct serio *serio, unsigned char data,
 	}
 
 	return IRQ_HANDLED;
+}
+
+static int serio_raw_debug_init(struct serio_raw *serio_raw)
+{
+	serio_raw->dentry = debugfs_create_dir(serio_raw->name, NULL);
+	if (!serio_raw->dentry)
+		return -ENOENT;
+
+	if (!debugfs_create_bool("replay", 0600, serio_raw->dentry,
+				&serio_raw->replay))
+		goto err;
+	if (!debugfs_create_file("user", 0600, serio_raw->dentry, serio_raw,
+				&debug_user_fops))
+		goto err;
+	if (!debugfs_create_file("device", 0600, serio_raw->dentry, serio_raw,
+				&debug_device_fops))
+		goto err;
+
+	return 0;
+
+err:
+	debugfs_remove_recursive(serio_raw->dentry);
+	return -ENOENT;
+}
+
+static void serio_raw_debug_cleanup(struct serio_raw *serio_raw)
+{
+	debugfs_remove_recursive(serio_raw->dentry);
 }
 
 static int serio_raw_connect(struct serio *serio, struct serio_driver *drv)
@@ -393,6 +436,10 @@ static int serio_raw_connect(struct serio *serio, struct serio_driver *drv)
 			serio->phys);
 		goto err_unlink;
 	}
+
+	if (serio_raw_debug_init(serio_raw))
+		dev_warn(&serio->dev, "failed to register debugfs for %s\n",
+				serio->phys);
 
 	dev_info(&serio->dev, "raw access enabled on %s (%s, minor %d)\n",
 		 serio->phys, serio_raw->name, serio_raw->dev.minor);
@@ -455,6 +502,8 @@ static void serio_raw_disconnect(struct serio *serio)
 	mutex_unlock(&serio_raw_mutex);
 
 	serio_raw_hangup(serio_raw);
+
+	serio_raw_debug_cleanup(serio_raw);
 
 	serio_close(serio);
 	kref_put(&serio_raw->kref, serio_raw_free);
