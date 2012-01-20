@@ -133,13 +133,33 @@
 #define CYAPA_OFFSET_SOFT_RESET  REG_OFFSET_COMMAND_BASE
 
 #define REG_OFFSET_POWER_MODE (REG_OFFSET_COMMAND_BASE + 1)
-#define OP_POWER_MODE_MASK     0xC0
-#define OP_POWER_MODE_SHIFT    6
-#define PWR_MODE_FULL_ACTIVE   3
-#define PWR_MODE_LIGHT_SLEEP   2
-#define PWR_MODE_MEDIUM_SLEEP  1
-#define PWR_MODE_DEEP_SLEEP    0
 #define SET_POWER_MODE_DELAY   10000  /* unit: us */
+
+#define POWER_MODE_NEW_IDLE 1
+
+#if POWER_MODE_NEW_IDLE
+#define PWR_MODE_MASK   0xFC
+#define PWR_FULL_ACTIVE (0x3F << 2)
+#define PWR_IDLE        (0x05 << 2)  // defalut sleep time is 50 ms.
+#define PWR_IDLE2       PWR_IDLE  // for compatible.
+#define PWR_IDLE3       PWR_IDLE
+#define PWR_BTN_ONLY    (0x01 << 2)
+#define PWR_OFF         (0x00 << 2)
+#else
+#define PWR_MODE_MASK   0xF0
+#define PWR_FULL_ACTIVE 0xC0
+#define PWR_IDLE        0x80
+#define PWR_IDLE2       0x40
+#define PWR_IDLE3       0x00
+#define PWR_BTN_ONLY    0x20
+#define PWR_OFF         0x30
+#endif
+
+#define PWR_STATUS_MASK      0x0C
+#define PWR_STATUS_ACTIVE    0x03
+#define PWR_STATUS_IDLE      0x02
+#define PWR_STATUS_BTN_ONLY  0x01
+#define PWR_STATUS_OFF       0x00
 
 /*
  * CYAPA trackpad device states.
@@ -738,7 +758,8 @@ static int cyapa_bl_exit(struct cyapa *cyapa)
  *
  * Device power mode can only be set when device is in operational mode.
  */
-static int cyapa_set_power_mode(struct cyapa *cyapa, u8 power_mode)
+
+static int cyapa_set_multi_power_mode(struct cyapa *cyapa, u8 power_mode)
 {
 	int ret;
 	u8 power;
@@ -746,13 +767,14 @@ static int cyapa_set_power_mode(struct cyapa *cyapa, u8 power_mode)
 	if (cyapa->state != CYAPA_STATE_OP)
 		return 0;
 
+	pr_info("set multi power mode. power_mode = 0x%x\n", power_mode);
 	ret = cyapa_read_byte(cyapa, CYAPA_CMD_POWER_MODE);
 	if (ret < 0)
 		return ret;
 
 	power = ret;
-	power &= ~OP_POWER_MODE_MASK;
-	power |= ((power_mode << OP_POWER_MODE_SHIFT) & OP_POWER_MODE_MASK);
+	power &= ~PWR_MODE_MASK;
+	power |= (power_mode & PWR_MODE_MASK);
 	return cyapa_write_byte(cyapa, CYAPA_CMD_POWER_MODE, power);
 }
 
@@ -1711,6 +1733,10 @@ static void cyapa_detect(struct cyapa *cyapa)
 		if (ret)
 			dev_err(dev, "create input_dev instance failed, %d\n",
 				ret);
+	} else {
+		ret = cyapa_set_multi_power_mode(cyapa, PWR_FULL_ACTIVE);
+		if (ret)
+			dev_warn(dev, "resume active power failed, %d\n", ret);
 	}
 }
 
@@ -1807,9 +1833,9 @@ static int cyapa_suspend(struct device *dev)
 
 	/* set trackpad device to light sleep mode if wakeup is allowed
 	 * otherwise turn off. */
-	power_mode = device_may_wakeup(dev) ? PWR_MODE_LIGHT_SLEEP
-					    : PWR_MODE_DEEP_SLEEP;
-	ret = cyapa_set_power_mode(cyapa, power_mode);
+	power_mode = device_may_wakeup(dev) ? PWR_IDLE : PWR_OFF;
+	dev_info(dev, "setting power mode to 0x%x\n", power_mode);
+	ret = cyapa_set_multi_power_mode(cyapa, power_mode);
 	if (ret < 0)
 		dev_err(dev, "set power mode failed, %d\n", ret);
 	disable_irq(cyapa->irq);
@@ -1825,7 +1851,7 @@ static int cyapa_resume(struct device *dev)
 	enable_irq(cyapa->irq);
 	cyapa_detect(cyapa);
 
-	ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
+	ret = cyapa_set_multi_power_mode(cyapa, PWR_FULL_ACTIVE);
 	if (ret)
 		dev_warn(dev, "resume active power failed, %d\n", ret);
 
