@@ -57,6 +57,7 @@
 #include <linux/ftrace_event.h>
 #include <linux/memcontrol.h>
 #include <linux/prefetch.h>
+#include <linux/low-mem-notify.h>
 
 #include <asm/tlbflush.h>
 #include <asm/div64.h>
@@ -2259,6 +2260,48 @@ got_pg:
 
 }
 
+#ifdef CONFIG_LOW_MEM_NOTIFY
+/*
+ * Return TRUE if we are in a low memory state.
+ */
+static inline bool __is_low_mem_situation(void)
+{
+	bool is_low_mem;
+	const int lru_base = NR_LRU_BASE - LRU_BASE;
+	/* This is just an estimate for various reasons, among which:
+	 * - There may be reclaimable anonymous pages
+	 * - We don't know what pressure file pages are under.
+	 */
+	unsigned long in_use =
+			global_page_state(lru_base + LRU_ACTIVE_ANON) +
+			global_page_state(lru_base + LRU_INACTIVE_ANON) +
+			global_page_state(NR_SLAB_RECLAIMABLE) +
+			global_page_state(NR_SLAB_UNRECLAIMABLE) +
+			(min_filelist_kbytes >> (PAGE_SHIFT - 10));
+	is_low_mem = in_use > low_mem_threshold;
+
+#ifdef CONFIG_LOW_MEM_NOTIFY_DEBUG
+	{
+		static bool was_low_mem;
+		if (is_low_mem && !was_low_mem)
+			printk(KERN_INFO "entering low_mem: %lu\n", in_use);
+		else if (!is_low_mem && was_low_mem)
+			printk(KERN_INFO "exiting low_mem: %lu\n", in_use);
+		was_low_mem = is_low_mem;
+	}
+#endif
+
+	return is_low_mem;
+}
+
+bool is_low_mem_situation(void)
+{
+	return __is_low_mem_situation();
+}
+EXPORT_SYMBOL(is_low_mem_situation);
+
+#endif
+
 /*
  * This is the 'heart' of the zoned buddy allocator.
  */
@@ -2297,6 +2340,11 @@ __alloc_pages_nodemask(gfp_t gfp_mask, unsigned int order,
 		put_mems_allowed();
 		return NULL;
 	}
+
+#ifdef CONFIG_LOW_MEM_NOTIFY
+	if (__is_low_mem_situation())
+		low_mem_notify();
+#endif
 
 	/* First allocation attempt */
 	page = get_page_from_freelist(gfp_mask|__GFP_HARDWALL, nodemask, order,
