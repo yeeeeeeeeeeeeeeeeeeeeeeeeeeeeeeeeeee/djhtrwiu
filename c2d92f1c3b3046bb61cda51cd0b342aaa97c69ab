@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAHn//7Kk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-01-24T22:54:06Z",
+      "side": 1,
+      "message": "CHROMIUM: kvm: \u003c...\u003e",
+      "revId": "c2d92f1c3b3046bb61cda51cd0b342aaa97c69ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
