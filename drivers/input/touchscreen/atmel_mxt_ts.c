@@ -588,11 +588,11 @@ static void mxt_input_button(struct mxt_data *data, struct mxt_message *message)
 	struct device *dev = &data->client->dev;
 
 	/* Active-low switch */
-	if ((message->message[0] & MXT_GPIO1_MASK) == 0) {
+	if ((message->message[0] & MXT_GPIO3_MASK) == 0) {
 		input_report_key(input_dev, BTN_LEFT, 1);
 		dev_dbg(dev, "Button state: 1\n");
 	}
-	if ((message->message[0] & MXT_GPIO1_MASK) == MXT_GPIO1_MASK) {
+	if ((message->message[0] & MXT_GPIO3_MASK) == MXT_GPIO3_MASK) {
 		input_report_key(input_dev, BTN_LEFT, 0);
 		dev_dbg(dev, "Button state: 0\n");
 	}
