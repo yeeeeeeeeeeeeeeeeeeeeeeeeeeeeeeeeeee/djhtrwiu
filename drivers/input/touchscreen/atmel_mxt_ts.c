@@ -884,6 +884,7 @@ static void mxt_handle_pdata(struct mxt_data *data)
 	const struct mxt_platform_data *pdata = data->pdata;
 	u8 voltage;
 
+
 	/* Set touchscreen lines */
 	pr_info("x_line = %d\n", pdata->x_line);
 	pr_info("y_line = %d\n", pdata->y_line);
@@ -892,6 +893,7 @@ static void mxt_handle_pdata(struct mxt_data *data)
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_YSIZE,
 			pdata->y_line);
 
+#if 0
 	/* Set touchscreen orient */
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_ORIENT,
 			pdata->orient);
@@ -904,6 +906,7 @@ static void mxt_handle_pdata(struct mxt_data *data)
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
 			MXT_TOUCH_TCHTHR, pdata->threshold);
 
+#endif
 	/* Set touchscreen resolution */
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
 			MXT_TOUCH_XRANGE_LSB, (pdata->x_size - 1) & 0xff);
