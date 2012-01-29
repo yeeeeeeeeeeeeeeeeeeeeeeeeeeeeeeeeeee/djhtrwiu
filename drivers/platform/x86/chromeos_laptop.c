@@ -107,7 +107,7 @@ static struct mxt_platform_data arthur_mxt_platform_data = {
 };
 
 static struct i2c_board_info __initdata arthur_mxt_device = {
-	I2C_BOARD_INFO("atmel_mxt_ts", 0x4a),
+	I2C_BOARD_INFO("atmel_mxt_ts", 0x4b),
 	.platform_data = &arthur_mxt_platform_data,
 	.irq = -1,
 };
@@ -166,7 +166,7 @@ static int lumpy_add_devices(void)
 	lumpy_tp = add_smbus_device(adapter, "trackpad", &arthur_mxt_device);
 	if (!lumpy_tp)
 		pr_err("%s failed to register device %d-%02x\n",
-		       __func__, bus, 0x4a);
+		       __func__, bus, 0x4b);
 	i2c_put_adapter(adapter);
 
 	return 0;
