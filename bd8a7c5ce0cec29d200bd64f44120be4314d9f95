@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAHn//1/k\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-02-01T09:18:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//2kQ\u003d",
+      "revId": "bd8a7c5ce0cec29d200bd64f44120be4314d9f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAHn//2kM\u003d",
         "filename": "drivers/input/serio/serio_raw.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-01-31T17:27:16Z",
       "side": 1,
       "message": "...\n    if (write_byte) {\n      retval \u003d serio_write(serio_raw-\u003eserio, c);\n      if (retval)\n        break;\n    }\n    /* Note: only queue if successfully written... */\n    if (queue)\n      wakeup |\u003d queue_write_byte(queue, data);\n    written++;\n  }\n  if (queue \u0026 wakeup)\n    queue_wakeup(queue);",
+      "revId": "bd8a7c5ce0cec29d200bd64f44120be4314d9f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//1/g\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-02-01T09:18:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//2kM\u003d",
       "revId": "bd8a7c5ce0cec29d200bd64f44120be4314d9f95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +101,24 @@
       "side": 1,
       "message": "This will become something like:\n\n  return serio_raw_write_mainloop(serio_raw, buffer, count,\n        !serio-\u003ereplay,\n        (serio-\u003edebug_device_open) ? \u0026serio-\u003edebug_device : NULL);",
       "parentUuid": "AAAAHn//2mU\u003d",
+      "revId": "bd8a7c5ce0cec29d200bd64f44120be4314d9f95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAHn//1/c\u003d",
+        "filename": "drivers/input/serio/serio_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000146
+      },
+      "writtenOn": "2012-02-01T09:18:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAHn//2kI\u003d",
       "revId": "bd8a7c5ce0cec29d200bd64f44120be4314d9f95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
