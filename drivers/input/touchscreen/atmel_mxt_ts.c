@@ -10,7 +10,7 @@
  * option) any later version.
  *
  */
-
+#define DEBUG
 #include <linux/module.h>
 #include <linux/init.h>
 #include <linux/delay.h>
@@ -180,6 +180,12 @@
 
 #define MXT_FWRESET_TIME	175	/* msec */
 
+/* MXT_SPT_GPIOPWM_T19 field */
+#define MXT_GPIO0_MASK		0x04
+#define MXT_GPIO1_MASK		0x08
+#define MXT_GPIO2_MASK		0x10
+#define MXT_GPIO3_MASK		0x20
+
 /* Command to unlock bootloader */
 #define MXT_UNLOCK_CMD_MSB	0xaa
 #define MXT_UNLOCK_CMD_LSB	0xdc
@@ -194,6 +200,7 @@
 #define MXT_BOOT_STATUS_MASK	0x3f
 
 /* Touch status */
+#define MXT_UNGRIP		(1 << 0)
 #define MXT_SUPPRESS		(1 << 1)
 #define MXT_AMP			(1 << 2)
 #define MXT_VECTOR		(1 << 3)
@@ -211,6 +218,9 @@
 #define MXT_MAX_AREA		0xff
 
 #define MXT_MAX_FINGER		10
+
+/* For CMT (must match XRANGE/YRANGE as defined in board config */
+#define MXT_PIXELS_PER_MM	20
 
 struct mxt_info {
 	u8 family_id;
@@ -238,13 +248,42 @@ struct mxt_message {
 	u8 message[7];
 };
 
-struct mxt_finger {
-	int status;
-	int x;
-	int y;
-	int area;
-	int pressure;
+struct mxt_T9_object {
+	u8 ctrl;
+	u8 xorigin;
+	u8 yorigin;
+	u8 xsize;
+	u8 ysize;
+	u8 akscfg;
+	u8 blen;
+	u8 tchthr;
+	u8 tchdi;
+	u8 orient;
+	u8 mrgtimeout;
+	u8 movhysti;
+	u8 movhystn;
+	u8 movfilter;
+	u8 numtouch;
+	u8 mrghyst;
+	u8 mrgthr;
+	u8 amphyst;
+	u8 xrange[2];
+	u8 yrange[2];
+	u8 xloclip;
+	u8 xhiclip;
+	u8 yloclip;
+	u8 yhiclip;
+	u8 xedgectrl;
+	u8 xedgedist;
+	u8 yedgectrl;
+	u8 yedgedist;
+	u8 jumplimit;
+	u8 tchhyst;
+	u8 xpitch;
+	u8 ypitch;
+	u8 nexttchdi;
 };
+
 
 /* Each client has this additional data */
 struct mxt_data {
@@ -253,12 +292,23 @@ struct mxt_data {
 	const struct mxt_platform_data *pdata;
 	struct mxt_object *object_table;
 	struct mxt_info info;
-	struct mxt_finger finger[MXT_MAX_FINGER];
-	unsigned int irq;
-	unsigned int max_x;
-	unsigned int max_y;
-};
+	bool is_tp;
 
+	unsigned int irq;
+
+	/* Cached parameters from object table */
+	u16 T5_address;
+	u8 T6_reportid;
+	u8 T9_reportid_min;
+	u8 T9_reportid_max;
+	int T9_numtouch;
+	int T9_max_x;
+	int T9_max_y;
+	int T9_res_x;
+	int T9_res_y;
+	u8 T19_reportid;
+	u16 T44_address;
+};
 
 static bool mxt_object_writable(unsigned int type)
 {
@@ -435,14 +485,7 @@ static int mxt_write_reg(struct i2c_client *client, u16 reg, u16 len,
 	return 0;
 }
 
-static int mxt_read_object_table(struct i2c_client *client,
-				      u16 reg, u8 *object_buf)
-{
-	return mxt_read_reg(client, reg, MXT_OBJECT_SIZE, object_buf);
-}
-
-static struct mxt_object *
-mxt_get_object(struct mxt_data *data, u8 type)
+static struct mxt_object *mxt_get_object(struct mxt_data *data, u8 type)
 {
 	struct mxt_object *object;
 	int i;
@@ -464,23 +507,7 @@ static int mxt_read_object(struct mxt_data *data, struct mxt_object *object,
 			    val);
 }
 
-static int mxt_read_message(struct mxt_data *data,
-				 struct mxt_message *message)
-{
-	struct mxt_object *object;
-	u16 reg;
-
-	object = mxt_get_object(data, MXT_GEN_MESSAGE_T5);
-	if (!object)
-		return -EINVAL;
-
-	reg = object->start_address;
-	return mxt_read_reg(data->client, reg, sizeof(struct mxt_message),
-			    message);
-}
-
-static int mxt_write_object(struct mxt_data *data,
-				 u8 type, u8 offset, u8 val)
+static int mxt_write_object(struct mxt_data *data, u8 type, u8 offset, u8 val)
 {
 	struct mxt_object *object;
 	u16 reg;
@@ -493,189 +520,177 @@ static int mxt_write_object(struct mxt_data *data,
 	return mxt_write_reg(data->client, reg + offset, 1, &val);
 }
 
-static void mxt_input_report(struct mxt_data *data, int single_id)
+static int mxt_read_num_messages(struct mxt_data *data, u8 *count)
 {
-	struct mxt_finger *finger = data->finger;
-	struct input_dev *input_dev = data->input_dev;
-	int status = finger[single_id].status;
-	int finger_num = 0;
-	int id;
-
-	for (id = 0; id < MXT_MAX_FINGER; id++) {
-		if (!finger[id].status)
-			continue;
-
-		input_mt_slot(input_dev, id);
-		input_mt_report_slot_state(input_dev, MT_TOOL_FINGER,
-				finger[id].status != MXT_RELEASE);
-
-		if (finger[id].status != MXT_RELEASE) {
-			finger_num++;
-			input_report_abs(input_dev, ABS_MT_TOUCH_MAJOR,
-					finger[id].area);
-			input_report_abs(input_dev, ABS_MT_POSITION_X,
-					finger[id].x);
-			input_report_abs(input_dev, ABS_MT_POSITION_Y,
-					finger[id].y);
-			input_report_abs(input_dev, ABS_MT_PRESSURE,
-					finger[id].pressure);
-		} else {
-			finger[id].status = 0;
-		}
-	}
-
-	input_report_key(input_dev, BTN_TOUCH, finger_num > 0);
-
-	if (status != MXT_RELEASE) {
-		input_report_abs(input_dev, ABS_X, finger[single_id].x);
-		input_report_abs(input_dev, ABS_Y, finger[single_id].y);
-		input_report_abs(input_dev,
-				 ABS_PRESSURE, finger[single_id].pressure);
-	}
-
-	input_sync(input_dev);
+	return mxt_read_reg(data->client, data->T44_address, 1, count);
 }
 
-static void mxt_input_touchevent(struct mxt_data *data,
-				      struct mxt_message *message, int id)
+static int mxt_read_messages(struct mxt_data *data, u8 count,
+			     struct mxt_message *messages)
 {
-	struct mxt_finger *finger = data->finger;
+	dev_dbg(&data->client->dev, "Reading %d messages\n", count);
+	return mxt_read_reg(data->client, data->T5_address,
+			    sizeof(struct mxt_message) * count, messages);
+}
+
+static void mxt_input_button(struct mxt_data *data, struct mxt_message *message)
+{
 	struct device *dev = &data->client->dev;
-	u8 status = message->message[0];
+	struct input_dev *input = data->input_dev;
+	bool button;
+
+	/* Active-low switch */
+	button = !(message->message[0] & MXT_GPIO3_MASK);
+	input_report_key(input, BTN_LEFT, button);
+	dev_dbg(dev, "Button state: %d\n", button);
+}
+
+static void mxt_input_touch(struct mxt_data *data,
+			    struct mxt_message *message, int id)
+{
+	struct input_dev *input = data->input_dev;
+	struct device *dev = &data->client->dev;
+	u8 status;
 	int x;
 	int y;
 	int area;
-	int pressure;
+	int amplitude;
+	int vector1, vector2;
 
-	/* Check the touch is present on the screen */
-	if (!(status & MXT_DETECT)) {
-		if (status & MXT_RELEASE) {
-			dev_dbg(dev, "[%d] released\n", id);
-
-			finger[id].status = MXT_RELEASE;
-			mxt_input_report(data, id);
-		}
-		return;
-	}
-
-	/* Check only AMP detection */
-	if (!(status & (MXT_PRESS | MXT_MOVE)))
-		return;
-
+	status = message->message[0];
 	x = (message->message[1] << 4) | ((message->message[3] >> 4) & 0xf);
 	y = (message->message[2] << 4) | ((message->message[3] & 0xf));
-	if (data->max_x < 1024)
+	if (data->T9_max_x < 1024)
 		x = x >> 2;
-	if (data->max_y < 1024)
+	if (data->T9_max_y < 1024)
 		y = y >> 2;
 
 	area = message->message[4];
-	pressure = message->message[5];
+	amplitude = message->message[5];
+	/* The two vector components are 4-bit signed ints (2s complement) */
+	vector1 = (signed)((signed char)message->message[6]) >> 4;
+	vector2 = (signed)((signed char)(message->message[6] << 4)) >> 4;
 
-	dev_dbg(dev, "[%d] %s x: %d, y: %d, area: %d\n", id,
-		status & MXT_MOVE ? "moved" : "pressed",
-		x, y, area);
+	dev_dbg(dev,
+		"[%d] %c%c%c%c%c%c%c%c x: %d y: %d area: %d amp: %d vector: [%d,%d]\n",
+		id,
+		(status & MXT_DETECT) ? 'D' : '.',
+		(status & MXT_PRESS) ? 'P' : '.',
+		(status & MXT_RELEASE) ? 'R' : '.',
+		(status & MXT_MOVE) ? 'M' : '.',
+		(status & MXT_VECTOR) ? 'V' : '.',
+		(status & MXT_AMP) ? 'A' : '.',
+		(status & MXT_SUPPRESS) ? 'S' : '.',
+		(status & MXT_UNGRIP) ? 'U' : '.',
+		x, y, area, amplitude, vector1, vector2);
 
-	finger[id].status = status & MXT_MOVE ?
-				MXT_MOVE : MXT_PRESS;
-	finger[id].x = x;
-	finger[id].y = y;
-	finger[id].area = area;
-	finger[id].pressure = pressure;
+	input_mt_slot(input, id);
+	input_mt_report_slot_state(input, MT_TOOL_FINGER, status & MXT_DETECT);
+	if (status & MXT_DETECT) {
+		input_report_abs(input, ABS_MT_POSITION_X, x);
+		input_report_abs(input, ABS_MT_POSITION_Y, y);
+		input_report_abs(input, ABS_MT_PRESSURE, amplitude);
+		/* This should really be sqrt(area) */
+		input_report_abs(input, ABS_MT_TOUCH_MAJOR, area);
+		/* TODO: compute orientation & TOUCH_MINOR from vector */
+	}
+}
 
-	mxt_input_report(data, id);
+static int mxt_handle_messages(struct mxt_data *data)
+{
+	struct device *dev = &data->client->dev;
+	struct input_dev *input = data->input_dev;
+
+	int ret;
+	u8 count;
+	struct mxt_message *messages, *msg;
+	bool update_input;
+
+	ret = mxt_read_num_messages(data, &count);
+	if (ret)
+		return ret;
+
+	if (count == 0)
+		return 0;
+
+	messages = kcalloc(count, sizeof(struct mxt_message), GFP_KERNEL);
+	if (!messages) {
+		dev_err(dev, "could not allocate memory for %d messages\n",
+			count);
+		return -ENOMEM;
+	}
+
+	ret = mxt_read_messages(data, count, messages);
+	if (ret)
+		goto done;
+
+	update_input = false;
+	for (msg = messages; msg < &messages[count]; msg++) {
+		mxt_dump_message(dev, msg);
+
+		/* reportid will always be > 0 */
+		if (msg->reportid >= data->T9_reportid_min &&
+		    msg->reportid <= data->T9_reportid_max) {
+			mxt_input_touch(data, msg,
+					msg->reportid - data->T9_reportid_min);
+			update_input = true;
+		} else if (msg->reportid == data->T19_reportid) {
+			mxt_input_button(data, msg);
+			update_input = true;
+		} else if (msg->reportid == data->T6_reportid) {
+			unsigned csum = msg->message[1] |
+					(msg->message[2] << 8) |
+					(msg->message[3] << 16);
+			dev_info(dev, "Status: %02x Config Checksum: %06x\n",
+				 msg->message[0], csum);
+		}
+	}
+
+	if (update_input) {
+		input_mt_report_pointer_emulation(input, true);
+		input_sync(input);
+	}
+
+done:
+	kfree(messages);
+	return ret;
 }
 
 static irqreturn_t mxt_interrupt(int irq, void *dev_id)
 {
-	struct mxt_data *data = dev_id;
-	struct mxt_message message;
-	struct mxt_object *object;
-	struct device *dev = &data->client->dev;
-	int id;
-	u8 reportid;
-	u8 max_reportid;
-	u8 min_reportid;
-
-	do {
-		if (mxt_read_message(data, &message)) {
-			dev_err(dev, "Failed to read message\n");
-			goto end;
-		}
-
-		reportid = message.reportid;
-
-		/* whether reportid is thing of MXT_TOUCH_MULTI_T9 */
-		object = mxt_get_object(data, MXT_TOUCH_MULTI_T9);
-		if (!object)
-			goto end;
-
-		max_reportid = object->max_reportid;
-		min_reportid = max_reportid - object->num_report_ids + 1;
-		id = reportid - min_reportid;
-
-		if (reportid >= min_reportid && reportid <= max_reportid)
-			mxt_input_touchevent(data, &message, id);
-		else
-			mxt_dump_message(dev, &message);
-	} while (reportid != 0xff);
-
-end:
+	mxt_handle_messages(dev_id);
 	return IRQ_HANDLED;
 }
 
 static int mxt_check_reg_init(struct mxt_data *data)
 {
 	const struct mxt_platform_data *pdata = data->pdata;
-	struct mxt_object *object;
 	struct device *dev = &data->client->dev;
-	int index = 0;
-	int i, j, config_offset, config_size;
+	int i, offset;
+	int ret;
 
 	if (!pdata->config) {
 		dev_dbg(dev, "No cfg data defined, skipping reg init\n");
 		return 0;
 	}
 
-	for (i = 0; i < data->info.object_num; i++) {
-		object = data->object_table + i;
+	for (offset = 0, i = 0; i < data->info.object_num; i++) {
+		struct mxt_object *object = &data->object_table[i];
+		size_t config_size = object->size * object->instances;
 
 		if (!mxt_object_writable(object->type))
 			continue;
 
-		config_size = object->size * object->instances;
-		for (j = 0; j < config_size; j++) {
-			config_offset = index + j;
-			if (config_offset > pdata->config_length) {
-				dev_err(dev, "Not enough config data!\n");
-				return -EINVAL;
-			}
-			mxt_write_object(data, object->type, j,
-					 pdata->config[config_offset]);
+		if (offset + config_size > pdata->config_length) {
+			dev_err(dev, "Not enough config data!\n");
+			return -EINVAL;
 		}
-		index += config_size;
-	}
 
-	return 0;
-}
-
-static int mxt_make_highchg(struct mxt_data *data)
-{
-	struct device *dev = &data->client->dev;
-	struct mxt_message message;
-	int count = 10;
-	int error;
-
-	/* Read dummy message to make high CHG pin */
-	do {
-		error = mxt_read_message(data, &message);
-		if (error)
-			return error;
-	} while (message.reportid != 0xff && --count);
-
-	if (!count) {
-		dev_err(dev, "CHG pin isn't cleared\n");
-		return -EBUSY;
+		ret = mxt_write_reg(data->client, object->start_address,
+				    config_size, &pdata->config[offset]);
+		if (ret)
+			return ret;
+		offset += config_size;
 	}
 
 	return 0;
@@ -685,34 +700,6 @@ static void mxt_handle_pdata(struct mxt_data *data)
 {
 	const struct mxt_platform_data *pdata = data->pdata;
 	u8 voltage;
-
-	/* Set touchscreen lines */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_XSIZE,
-			pdata->x_line);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_YSIZE,
-			pdata->y_line);
-
-	/* Set touchscreen orient */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, MXT_TOUCH_ORIENT,
-			pdata->orient);
-
-	/* Set touchscreen burst length */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_BLEN, pdata->blen);
-
-	/* Set touchscreen threshold */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_TCHTHR, pdata->threshold);
-
-	/* Set touchscreen resolution */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_XRANGE_LSB, (pdata->x_size - 1) & 0xff);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_XRANGE_MSB, (pdata->x_size - 1) >> 8);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_YRANGE_LSB, (pdata->y_size - 1) & 0xff);
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9,
-			MXT_TOUCH_YRANGE_MSB, (pdata->y_size - 1) >> 8);
 
 	/* Set touchscreen voltage */
 	if (pdata->voltage) {
@@ -729,96 +716,180 @@ static void mxt_handle_pdata(struct mxt_data *data)
 	}
 }
 
-static int mxt_get_info(struct mxt_data *data)
+static void mxt_dump_T9(struct mxt_data *data, struct mxt_T9_object *T9)
 {
-	struct i2c_client *client = data->client;
-	struct mxt_info *info = &data->info;
-	int error;
-	u8 val;
+	struct device *dev = &data->client->dev;
 
-	error = mxt_read_reg(client, MXT_FAMILY_ID, 1, &val);
-	if (error)
-		return error;
-	info->family_id = val;
+	dev_dbg(dev, "\tControl = 0x%02x\n", T9->ctrl);
+	dev_dbg(dev, "\tX / Y origin: %u / %u\n", T9->xorigin, T9->yorigin);
+	dev_dbg(dev, "\tX / Y size: %u / %u\n", T9->xsize, T9->ysize);
+	dev_dbg(dev, "\tAKS Config: 0x%02x\n", T9->akscfg);
+	dev_dbg(dev, "\tGain: %u\n", T9->blen >> 4);
+	dev_dbg(dev, "\tTouch Threshold: %u\n", T9->tchthr);
+	dev_dbg(dev, "\tTouch DI: %u\n", T9->tchdi);
+	dev_dbg(dev, "\tInvert X / Y: %d / %d Switch : %d\n",
+		(T9->orient >> 2) & 0x01, (T9->orient >> 1) & 0x01,
+		T9->orient & 0x01);
+	dev_dbg(dev, "\tMerge Timeout: %u\n", T9->mrgtimeout);
+	dev_dbg(dev, "\tMove Hysteresis: Initial / Next: %u / %u\n",
+		T9->movhysti, T9->movhystn);
+	dev_dbg(dev, "\tMove Filter: %u\n", T9->movfilter);
+	dev_dbg(dev, "\tNumber of Touches: %u\n", T9->numtouch);
+	dev_dbg(dev, "\tMerge Hysteresis / Threshold: %u / %u\n",
+		T9->mrghyst, T9->mrgthr);
+	dev_dbg(dev, "\tAmplitude Hysteresis: %u\n", T9->amphyst);
+	dev_dbg(dev, "\tX / Y Range: %d / %d\n",
+		T9->xrange[0] + (T9->xrange[1] << 8),
+		T9->yrange[0] + (T9->yrange[1] << 8));
+	dev_dbg(dev, "\tX LO / HI Clip: %d / %d\n", T9->xloclip, T9->xhiclip);
+	dev_dbg(dev, "\tY LO / HI Clip: %d / %d\n", T9->yloclip, T9->yhiclip);
+	dev_dbg(dev, "\tX Edge Control / Distance: 0x%02x / %u\n",
+		T9->xedgectrl, T9->xedgedist);
+	dev_dbg(dev, "\tY Edge Control / Distance: 0x%02x / %u\n",
+		T9->yedgectrl, T9->yedgedist);
+	dev_dbg(dev, "\tJump Limit: %u\n", T9->jumplimit);
+	dev_dbg(dev, "\tTouch Hysteresis: %u\n", T9->tchhyst);
+	dev_dbg(dev, "\tX / Y Pitch: %u / %u\n", T9->xpitch, T9->ypitch);
+	dev_dbg(dev, "\tNext Touch DI: %u\n", T9->nexttchdi);
+}
 
-	error = mxt_read_reg(client, MXT_VARIANT_ID, 1, &val);
-	if (error)
-		return error;
-	info->variant_id = val;
+static int mxt_parse_T9(struct mxt_data *data, struct mxt_object *object)
+{
+	struct device *dev = &data->client->dev;
+	struct mxt_T9_object T9;
+	int ret;
+	int xlen, ylen;
 
-	error = mxt_read_reg(client, MXT_VERSION, 1, &val);
-	if (error)
-		return error;
-	info->version = val;
+	if (object->size != sizeof(T9)) {
+		dev_err(dev, "T9 object size = %d, expected = %d\n",
+			object->size, sizeof(T9));
+		return -EINVAL;
+	}
 
-	error = mxt_read_reg(client, MXT_BUILD, 1, &val);
-	if (error)
-		return error;
-	info->build = val;
+	ret = mxt_read_object(data, object, &T9);
+	if (ret)
+		return ret;
 
-	error = mxt_read_reg(client, MXT_OBJECT_NUM, 1, &val);
-	if (error)
-		return error;
-	info->object_num = val;
+	mxt_dump_T9(data, &T9);
+
+	/* TODO: use origin and clip to compute effective resolution */
+	data->T9_numtouch = T9.numtouch;
+	data->T9_max_x = T9.xrange[0] + (T9.xrange[1] << 8);
+	data->T9_max_y = T9.yrange[0] + (T9.yrange[1] << 8);
+	/* pitch is in 0.1 mm, except 0 means 5 mm */
+	xlen = T9.xsize * ((T9.xpitch) ?: 50);		/* in 0.1 mm */
+	ylen = T9.ysize * ((T9.ypitch) ?: 50);		/* in 0.1 mm */
+	/* Resolution in 1/mm */
+	data->T9_res_x = DIV_ROUND_CLOSEST(data->T9_max_x * 10, xlen);
+	data->T9_res_y = DIV_ROUND_CLOSEST(data->T9_max_y * 10, ylen);
 
 	return 0;
 }
 
 static int mxt_get_object_table(struct mxt_data *data)
 {
+	struct device *dev = &data->client->dev;
 	int error;
 	int i;
-	u16 reg;
 	u8 reportid = 0;
-	u8 buf[MXT_OBJECT_SIZE];
+	u8 buf[data->info.object_num][MXT_OBJECT_SIZE];
+
+	kfree(data->object_table);
+	data->object_table = kcalloc(data->info.object_num,
+				     sizeof(struct mxt_object), GFP_KERNEL);
+	if (!data->object_table) {
+		dev_err(dev, "Failed to allocate object table\n");
+		return -ENOMEM;
+	}
+
+	error = mxt_read_reg(data->client, MXT_OBJECT_START, sizeof(buf), buf);
+	if (error)
+		return error;
 
 	for (i = 0; i < data->info.object_num; i++) {
-		struct mxt_object *object = data->object_table + i;
+		struct mxt_object *object = &data->object_table[i];
+		u8 *obj_buf = buf[i];
 
-		reg = MXT_OBJECT_START + MXT_OBJECT_SIZE * i;
-		error = mxt_read_object_table(data->client, reg, buf);
-		if (error)
-			return error;
-
-		object->type = buf[0];
-		object->start_address = (buf[2] << 8) | buf[1];
-		object->size = buf[3] + 1;
-		object->instances = buf[4] + 1;
-		object->num_report_ids = buf[5];
+		object->type = obj_buf[0];
+		object->start_address = (obj_buf[2] << 8) | obj_buf[1];
+		object->size = obj_buf[3] + 1;
+		object->instances = obj_buf[4] + 1;
+		object->num_report_ids = obj_buf[5];
 
 		if (object->num_report_ids) {
 			reportid += object->num_report_ids * object->instances;
 			object->max_reportid = reportid;
+		}
+
+		dev_info(dev,
+			 "Type %2d Start %3d Size %3d Max ReportID %3d Instances %2d\n",
+			 object->type, object->start_address, object->size,
+			 object->max_reportid, object->instances);
+
+		/* Save data for objects used when processing interrupts */
+		switch (object->type) {
+		case MXT_GEN_MESSAGE_T5:
+			data->T5_address = object->start_address;
+			break;
+		case MXT_GEN_COMMAND_T6:
+			data->T6_reportid = object->max_reportid;
+			break;
+		case MXT_TOUCH_MULTI_T9:
+			data->T9_reportid_max = object->max_reportid;
+			data->T9_reportid_min = data->T9_reportid_max -
+						object->num_report_ids + 1;
+			error = mxt_parse_T9(data, object);
+			if (error)
+				return error;
+			break;
+		case MXT_SPT_GPIOPWM_T19:
+			data->T19_reportid = object->max_reportid;
+			break;
+		case MXT_SPT_MESSAGECOUNT_T44:
+			data->T44_address = object->start_address;
+			break;
 		}
 	}
 
 	return 0;
 }
 
-static int mxt_initialize(struct mxt_data *data)
+static int mxt_get_info(struct mxt_data *data)
 {
 	struct i2c_client *client = data->client;
 	struct mxt_info *info = &data->info;
+	struct device *dev = &data->client->dev;
 	int error;
-	u8 val;
+
+	error = mxt_read_reg(client, MXT_FAMILY_ID, sizeof(struct mxt_info),
+			     info);
+	if (error)
+		return error;
+
+	dev_info(dev, "\tFamily ID: %d\n", info->family_id);
+	dev_info(dev, "\tVariant ID: %d\n", info->variant_id);
+	dev_info(dev, "\tVersion.Build: %d.%d\n", info->version, info->build);
+	dev_info(dev, "\tMatrix X,Y Sizes: %d, %d\n", info->matrix_xsize,
+		 info->matrix_ysize);
+	dev_info(dev, "\tObject Table Size: %d\n", info->object_num);
+
+	return 0;
+}
+
+static int mxt_initialize(struct mxt_data *data)
+{
+	int error;
 
 	error = mxt_get_info(data);
 	if (error)
 		return error;
-
-	data->object_table = kcalloc(info->object_num,
-				     sizeof(struct mxt_object),
-				     GFP_KERNEL);
-	if (!data->object_table) {
-		dev_err(&client->dev, "Failed to allocate memory\n");
-		return -ENOMEM;
-	}
 
 	/* Get object table information */
 	error = mxt_get_object_table(data);
 	if (error)
 		return error;
 
+#if 0
 	/* Check register init values */
 	error = mxt_check_reg_init(data);
 	if (error)
@@ -827,52 +898,15 @@ static int mxt_initialize(struct mxt_data *data)
 	mxt_handle_pdata(data);
 
 	/* Backup to memory */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6,
-			MXT_COMMAND_BACKUPNV,
-			MXT_BACKUP_VALUE);
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, MXT_COMMAND_BACKUPNV,
+			 MXT_BACKUP_VALUE);
 	msleep(MXT_BACKUP_TIME);
 
 	/* Soft reset */
-	mxt_write_object(data, MXT_GEN_COMMAND_T6,
-			MXT_COMMAND_RESET, 1);
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, MXT_COMMAND_RESET, 1);
 	msleep(MXT_RESET_TIME);
-
-	/* Update matrix size at info struct */
-	error = mxt_read_reg(client, MXT_MATRIX_X_SIZE, 1, &val);
-	if (error)
-		return error;
-	info->matrix_xsize = val;
-
-	error = mxt_read_reg(client, MXT_MATRIX_Y_SIZE, 1, &val);
-	if (error)
-		return error;
-	info->matrix_ysize = val;
-
-	dev_info(&client->dev,
-			"Family ID: %d Variant ID: %d Version: %d Build: %d\n",
-			info->family_id, info->variant_id, info->version,
-			info->build);
-
-	dev_info(&client->dev,
-			"Matrix X Size: %d Matrix Y Size: %d Object Num: %d\n",
-			info->matrix_xsize, info->matrix_ysize,
-			info->object_num);
-
+#endif
 	return 0;
-}
-
-static void mxt_calc_resolution(struct mxt_data *data)
-{
-	unsigned int max_x = data->pdata->x_size - 1;
-	unsigned int max_y = data->pdata->y_size - 1;
-
-	if (data->pdata->orient & MXT_XY_SWITCH) {
-		data->max_x = max_y;
-		data->max_y = max_x;
-	} else {
-		data->max_x = max_x;
-		data->max_y = max_y;
-	}
 }
 
 static ssize_t mxt_object_show(struct device *dev,
@@ -1054,7 +1088,7 @@ static ssize_t mxt_update_fw_store(struct device *dev,
 
 	enable_irq(data->irq);
 
-	error = mxt_make_highchg(data);
+	error = mxt_handle_messages(data);
 	if (error)
 		return error;
 
@@ -1126,7 +1160,11 @@ static int __devinit mxt_probe(struct i2c_client *client,
 		goto err_free_mem;
 	}
 
-	input_dev->name = "Atmel maXTouch Touchscreen";
+	i2c_set_clientdata(client, data);
+
+	data->is_tp = !strcmp(id->name, "atmel_mxt_tp");
+	input_dev->name = (data->is_tp) ? "Atmel maXTouch Touchpad" :
+					  "Atmel maXTouch Touchscreen";
 	input_dev->id.bustype = BUS_I2C;
 	input_dev->dev.parent = &client->dev;
 	input_dev->open = mxt_input_open;
@@ -1137,37 +1175,39 @@ static int __devinit mxt_probe(struct i2c_client *client,
 	data->pdata = pdata;
 	data->irq = client->irq;
 
-	mxt_calc_resolution(data);
+	error = mxt_initialize(data);
+	if (error)
+		goto err_free_object;
 
 	__set_bit(EV_ABS, input_dev->evbit);
 	__set_bit(EV_KEY, input_dev->evbit);
 	__set_bit(BTN_TOUCH, input_dev->keybit);
 
+	if (data->is_tp) {
+		__set_bit(BTN_LEFT, input_dev->keybit);
+		__set_bit(BTN_TOOL_FINGER, input_dev->keybit);
+	}
+
 	/* For single touch */
-	input_set_abs_params(input_dev, ABS_X,
-			     0, data->max_x, 0, 0);
-	input_set_abs_params(input_dev, ABS_Y,
-			     0, data->max_y, 0, 0);
-	input_set_abs_params(input_dev, ABS_PRESSURE,
-			     0, 255, 0, 0);
+	input_set_abs_params(input_dev, ABS_X, 0, data->T9_max_x, 0, 0);
+	input_set_abs_params(input_dev, ABS_Y, 0, data->T9_max_y, 0, 0);
+	input_set_abs_params(input_dev, ABS_PRESSURE, 0, 255, 0, 0);
+	input_dev->absinfo[ABS_X].resolution = data->T9_res_x;
+	input_dev->absinfo[ABS_Y].resolution = data->T9_res_y;
 
 	/* For multi touch */
-	input_mt_init_slots(input_dev, MXT_MAX_FINGER);
+	input_mt_init_slots(input_dev, data->T9_numtouch);
 	input_set_abs_params(input_dev, ABS_MT_TOUCH_MAJOR,
 			     0, MXT_MAX_AREA, 0, 0);
 	input_set_abs_params(input_dev, ABS_MT_POSITION_X,
-			     0, data->max_x, 0, 0);
+			     0, data->T9_max_x, 0, 0);
 	input_set_abs_params(input_dev, ABS_MT_POSITION_Y,
-			     0, data->max_y, 0, 0);
-	input_set_abs_params(input_dev, ABS_MT_PRESSURE,
-			     0, 255, 0, 0);
+			     0, data->T9_max_y, 0, 0);
+	input_set_abs_params(input_dev, ABS_MT_PRESSURE, 0, 255, 0, 0);
+	input_dev->absinfo[ABS_MT_POSITION_X].resolution = data->T9_res_x;
+	input_dev->absinfo[ABS_MT_POSITION_Y].resolution = data->T9_res_y;
 
 	input_set_drvdata(input_dev, data);
-	i2c_set_clientdata(client, data);
-
-	error = mxt_initialize(data);
-	if (error)
-		goto err_free_object;
 
 	error = request_threaded_irq(client->irq, NULL, mxt_interrupt,
 			pdata->irqflags, client->dev.driver->name, data);
@@ -1176,7 +1216,7 @@ static int __devinit mxt_probe(struct i2c_client *client,
 		goto err_free_object;
 	}
 
-	error = mxt_make_highchg(data);
+	error = mxt_handle_messages(data);
 	if (error)
 		goto err_free_irq;
 
@@ -1261,6 +1301,7 @@ static SIMPLE_DEV_PM_OPS(mxt_pm_ops, mxt_suspend, mxt_resume);
 static const struct i2c_device_id mxt_id[] = {
 	{ "qt602240_ts", 0 },
 	{ "atmel_mxt_ts", 0 },
+	{ "atmel_mxt_tp", 0 },
 	{ "mXT224", 0 },
 	{ }
 };
