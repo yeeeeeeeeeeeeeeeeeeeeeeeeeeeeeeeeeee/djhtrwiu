@@ -1,0 +1,4 @@
+config GCT_GDM
+	tristate "GCT WiMAX support"
+	help
+	  Support for the GCT WiMAX chip
