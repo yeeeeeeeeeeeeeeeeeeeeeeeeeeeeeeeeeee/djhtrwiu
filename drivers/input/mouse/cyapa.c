@@ -52,6 +52,8 @@ enum cyapa_gen {
 #define CYAPA_CMD_BL_ALL           0x0B
 #define CYAPA_CMD_BLK_PRODUCT_ID   0x0C
 #define CYAPA_CMD_BLK_HEAD         0x0D
+#define CYAPA_CMD_MAX_BASELINE     0x0E
+#define CYAPA_CMD_MIN_BASELINE     0x0F
 
 /* report data start reg offset address. */
 #define DATA_REG_START_OFFSET  0x0000
@@ -137,6 +139,10 @@ enum cyapa_gen {
 #define REG_OFFSET_QUERY_BASE    0x002A
 
 #define CYAPA_OFFSET_SOFT_RESET  REG_OFFSET_COMMAND_BASE
+#define RECALIBRATION_MASK       0x80
+#define REPORT_BASELINE_MASK     0x40
+#define REG_MAX_BASELINE         (REG_OFFSET_COMMAND_BASE - 2)
+#define REG_MIN_BASELINE         (REG_OFFSET_COMMAND_BASE - 1)
 
 #define REG_OFFSET_POWER_MODE (REG_OFFSET_COMMAND_BASE + 1)
 #define SET_POWER_MODE_DELAY   10000  /* unit: us */
@@ -1236,6 +1242,109 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
 	return ret ? ret : count;
 }
 
+
+static ssize_t cyapa_show_recalibration(struct device *dev,
+				        struct device_attribute *attr,
+					char *buf)
+{
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+	unsigned char dev_state;
+	unsigned char recalibration;
+	int tries = 3;  // max recalibration timeout 2s.
+	int ret;
+
+	dev_state = cyapa_read_byte(cyapa, CYAPA_CMD_DEV_STATUS);
+	if ((dev_state & CYAPA_DEV_NORMAL) != CYAPA_DEV_NORMAL) {
+		dev_err(dev, "Trackpad device is busing.\n");
+		return sprintf(buf, "%s\n",
+			"Error: trackpad device is busing, "
+			"please try later.");
+	}
+
+	recalibration = cyapa_read_byte(cyapa, CYAPA_CMD_SOFT_RESET);
+	recalibration |= RECALIBRATION_MASK;
+	ret = cyapa_write_byte(cyapa, CYAPA_CMD_SOFT_RESET, recalibration);
+	if (ret < 0) {
+		dev_err(dev, "Failed to send do recalibration command.\n");
+		return sprintf(buf, "%s\n",
+			"Error: failed to send recalibration command.");
+	}
+
+	do {
+		/*
+		 * for this recalibration, the max time is not exceed 2s.
+		 * the average time is approximate to 500 - 700 ms.
+		 */
+		msleep(700);
+
+		dev_state = cyapa_read_byte(cyapa, CYAPA_CMD_DEV_STATUS);
+		if ((dev_state & CYAPA_DEV_NORMAL) == CYAPA_DEV_NORMAL)
+			break;
+	} while (--tries);
+
+	if (tries == 0) {
+		dev_err(dev, "Failed to do recalibration.\n");
+		return sprintf(buf, "%s\n", "Error: do recalibration timeout.");
+	}
+
+	return sprintf(buf, "%s\n",
+			"Success: recalibration is done successfully.\n");
+}
+
+static ssize_t cyapa_show_baseline(struct device *dev,
+				   struct device_attribute *attr,
+				   char *buf)
+{
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+	unsigned char dev_state;
+	unsigned char report_baseline;
+	int max_baseline, min_baseline;
+	int tries = 3;
+	int ret;
+
+	dev_state = cyapa_read_byte(cyapa, CYAPA_CMD_DEV_STATUS);
+	if ((dev_state & CYAPA_DEV_NORMAL) != CYAPA_DEV_NORMAL) {
+		dev_err(dev, "Trackpad device is busing.\n");
+		return sprintf(buf, "%s\n",
+			"Error: trackpad device is busing, "
+			"please try later.\n");
+	}
+
+	report_baseline = cyapa_read_byte(cyapa, CYAPA_CMD_SOFT_RESET);
+	report_baseline |= REPORT_BASELINE_MASK;
+	ret = cyapa_write_byte(cyapa, CYAPA_CMD_SOFT_RESET, report_baseline);
+	if (ret < 0) {
+		dev_err(dev, "Failed to send report baseline command.\n");
+		return sprintf(buf, "%s\n",
+			"Error: failed to send report baseline command.\n");
+	}
+
+	do {
+		usleep_range(10000, 20000);
+
+		dev_state = cyapa_read_byte(cyapa, CYAPA_CMD_DEV_STATUS);
+		if ((dev_state & CYAPA_DEV_NORMAL) == CYAPA_DEV_NORMAL)
+			break;
+	} while (--tries);
+
+	if (tries == 0) {
+		dev_err(dev, "Failed to report baseline.\n");
+		return sprintf(buf, "%s\n",
+			"Error: read max/min baseline timeout.");
+	}
+
+	max_baseline = cyapa_read_byte(cyapa, CYAPA_CMD_MAX_BASELINE);
+	min_baseline = cyapa_read_byte(cyapa, CYAPA_CMD_MIN_BASELINE);
+	if (max_baseline < 0 || min_baseline < 0) {
+		dev_err(dev, "Failed to read baseline.\n");
+		return sprintf(buf, "%s\n",
+			"Error: failed to read baseline.");
+	}
+
+	return sprintf(buf, "Max Baseline: %d\nMin Baseline: %d\n",
+			max_baseline, min_baseline);
+}
+
 static u8 cyapa_sleep_time_to_pwr_cmd(u16 sleep_time)
 {
 	if (sleep_time < 20)
@@ -1308,6 +1417,8 @@ static DEVICE_ATTR(hardware_version, S_IRUGO, cyapa_show_hw_ver, NULL);
 static DEVICE_ATTR(product_id, S_IRUGO, cyapa_show_product_id, NULL);
 static DEVICE_ATTR(protocol_version, S_IRUGO, cyapa_show_protocol_version, NULL);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, cyapa_update_fw_store);
+static DEVICE_ATTR(recalibration, S_IRUGO, cyapa_show_recalibration, NULL);
+static DEVICE_ATTR(baseline, S_IRUGO, cyapa_show_baseline, NULL);
 static DEVICE_ATTR(suspend_scanrate_ms, S_IRUGO|S_IWUSR,
 		   cyapa_show_suspend_scanrate,
 		   cyapa_update_suspend_scanrate);
@@ -1318,6 +1429,8 @@ static struct attribute *cyapa_sysfs_entries[] = {
 	&dev_attr_product_id.attr,
 	&dev_attr_protocol_version.attr,
 	&dev_attr_update_fw.attr,
+	&dev_attr_recalibration.attr,
+	&dev_attr_baseline.attr,
 	NULL,
 };
 
