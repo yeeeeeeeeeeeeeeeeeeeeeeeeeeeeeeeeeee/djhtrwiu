@@ -26,6 +26,7 @@
 #include <linux/irq.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/pm_runtime.h>
 #include <linux/semaphore.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
@@ -156,6 +157,8 @@ enum cyapa_gen {
 #define PWR_STATUS_BTN_ONLY  (0x01 << 2)
 #define PWR_STATUS_OFF       (0x00 << 2)
 
+#define AUTOSUSPEND_DELAY   10000 /* unit : ms */
+
 /*
  * CYAPA trackpad device states.
  * Used in register 0x00, bit1-0, DeviceStatus field.
@@ -225,6 +228,7 @@ struct cyapa {
 
 	/* power mode settings */
 	u8 suspend_power_mode;
+	u8 runtime_suspend_power_mode;
 
 	/* read from query data region. */
 	char product_id[16];
@@ -1471,18 +1475,20 @@ static irqreturn_t cyapa_irq(int irq, void *dev_id)
 	if (!input)
 		return IRQ_HANDLED;
 
+	pm_runtime_get_sync(dev);
+	pm_runtime_mark_last_busy(dev);
+
 	if (device_may_wakeup(dev))
 		pm_wakeup_event(dev, 0);
 
 	ret = cyapa_read_block(cyapa, CYAPA_CMD_GROUP_DATA, (u8 *)&data);
 	if (ret != sizeof(data))
-		return IRQ_HANDLED;
+		goto irqhandled;
 
 	if ((data.device_status & OP_STATUS_SRC) != OP_STATUS_SRC ||
 	    (data.device_status & OP_STATUS_DEV) != CYAPA_DEV_NORMAL ||
-	    (data.finger_btn & OP_DATA_VALID) != OP_DATA_VALID) {
-		return IRQ_HANDLED;
-	}
+	    (data.finger_btn & OP_DATA_VALID) != OP_DATA_VALID)
+		goto irqhandled;
 
 	mask = 0;
 	num_fingers = (data.finger_btn >> 4) & 0x0F;
@@ -1513,6 +1519,8 @@ static irqreturn_t cyapa_irq(int irq, void *dev_id)
 	input_report_key(input, BTN_LEFT, data.finger_btn & OP_DATA_BTN_MASK);
 	input_sync(input);
 
+irqhandled:
+	pm_runtime_put_sync_autosuspend(dev);
 	return IRQ_HANDLED;
 }
 
@@ -1689,6 +1697,7 @@ static int __devinit cyapa_probe(struct i2c_client *client,
 		cyapa->smbus = true;
 	cyapa->state = CYAPA_STATE_NO_DEVICE;
 	cyapa->suspend_power_mode = PWR_MODE_IDLE;
+	cyapa->runtime_suspend_power_mode = PWR_MODE_IDLE;
 
 	mutex_init(&cyapa->debugfs_mutex);
 
@@ -1723,6 +1732,11 @@ static int __devinit cyapa_probe(struct i2c_client *client,
 
 	cyapa_detect(cyapa);
 
+	pm_runtime_enable(dev);
+	pm_runtime_set_active(dev);
+	pm_runtime_use_autosuspend(dev);
+	pm_runtime_set_autosuspend_delay(&client->dev, AUTOSUSPEND_DELAY);
+
 	return 0;
 
 err_mem_free:
@@ -1735,6 +1749,7 @@ static int __devexit cyapa_remove(struct i2c_client *client)
 {
 	struct cyapa *cyapa = i2c_get_clientdata(client);
 
+	pm_runtime_disable(&client->dev);
 	sysfs_remove_group(&client->dev.kobj, &cyapa_sysfs_group);
 
 	free_irq(cyapa->irq, cyapa);
@@ -1794,7 +1809,36 @@ static int cyapa_resume(struct device *dev)
 }
 #endif
 
-static SIMPLE_DEV_PM_OPS(cyapa_pm_ops, cyapa_suspend, cyapa_resume);
+#ifdef CONFIG_PM_RUNTIME
+static int cyapa_runtime_suspend(struct device *dev)
+{
+	int ret;
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+
+	/* set trackpad device to idle mode */
+	ret = cyapa_set_power_mode(cyapa, cyapa->runtime_suspend_power_mode);
+	if (ret < 0)
+		dev_err(dev, "runtime suspend failed, %d\n", ret);
+	return ret;
+}
+
+static int cyapa_runtime_resume(struct device *dev)
+{
+	int ret;
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+
+	/* resume to full active mode */
+	ret = cyapa_set_power_mode(cyapa, PWR_MODE_FULL_ACTIVE);
+	if (ret)
+		dev_err(dev, "runtime resume failed, %d\n", ret);
+	return ret;
+}
+#endif
+
+static const struct dev_pm_ops cyapa_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(cyapa_suspend, cyapa_resume)
+	SET_RUNTIME_PM_OPS(cyapa_runtime_suspend, cyapa_runtime_resume, NULL)
+};
 
 static const struct i2c_device_id cyapa_id_table[] = {
 	{ "cyapa", 0 },
