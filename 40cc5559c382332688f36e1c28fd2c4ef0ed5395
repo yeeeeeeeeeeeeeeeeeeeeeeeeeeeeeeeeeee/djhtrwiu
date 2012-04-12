@@ -16,6 +16,24 @@
       "revId": "40cc5559c382332688f36e1c28fd2c4ef0ed5395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAIH//8oI\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-04-12T19:36:15Z",
+      "side": 1,
+      "message": "Good catch Todd, done.",
+      "parentUuid": "AAAAIH//8pU\u003d",
+      "revId": "40cc5559c382332688f36e1c28fd2c4ef0ed5395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
