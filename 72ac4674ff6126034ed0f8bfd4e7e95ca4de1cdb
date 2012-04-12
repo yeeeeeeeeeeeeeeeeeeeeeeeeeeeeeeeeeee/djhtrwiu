@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAIH//8uQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-04-12T18:26:01Z",
+      "side": 1,
+      "message": "nit: the board revision is Proto-1",
+      "revId": "72ac4674ff6126034ed0f8bfd4e7e95ca4de1cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAIH//8t4\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-04-12T18:26:01Z",
+      "side": 1,
+      "message": "the mute issue is : chrome-os-partner:8911",
+      "revId": "72ac4674ff6126034ed0f8bfd4e7e95ca4de1cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
