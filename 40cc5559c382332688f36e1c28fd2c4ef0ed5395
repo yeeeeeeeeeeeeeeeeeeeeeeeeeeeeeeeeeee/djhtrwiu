@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAIH//8pU\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-04-12T19:24:02Z",
+      "side": 1,
+      "message": "This won\u0027t go upstream then?\n\nShould have CHROMIUM: prefix",
+      "revId": "40cc5559c382332688f36e1c28fd2c4ef0ed5395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
