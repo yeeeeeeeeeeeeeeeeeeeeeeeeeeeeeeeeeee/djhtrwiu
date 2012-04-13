@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAJX///Z8\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-04-13T20:40:46Z",
+      "side": 1,
+      "message": "At first thought I would combine the  chromeos_laptop_add_i2c_device  and chromeos_laptop_add_probed_i2c_device into one function, and within that function do switch on using address from i2c_board_info  or  from provided list, that seems cleaner.  But\nthat might be minor and I am not against the current way of having 2 functions. \n\nAlso do we need to expose chromeos_laptop_add_i2c_device ?",
+      "revId": "a9ca86305b4aea53d1b8aa65ba719545a85bb144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAJX///Zo\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-04-13T20:40:46Z",
+      "side": 1,
+      "message": "can we have a comment saying that add_i2c_device will use  addr from i2c_board_info  while add_probed_i2c_device will try the addrs list ?",
+      "revId": "a9ca86305b4aea53d1b8aa65ba719545a85bb144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
