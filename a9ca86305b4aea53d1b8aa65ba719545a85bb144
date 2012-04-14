@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAJ3///7c\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-04-14T00:49:03Z",
+      "side": 1,
+      "message": "We don\u0027t need to expose it for the one case where we are using now, but another device that doesn\u0027t have this multi-address mode but still needs to exist outside of chromeos_laptop.c would need chromeos_laptop_add_i2c_device.",
+      "parentUuid": "AAAAJX///Z8\u003d",
+      "revId": "a9ca86305b4aea53d1b8aa65ba719545a85bb144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAJX///Zo\u003d",
         "filename": "drivers/platform/x86/chromeos_laptop.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-04-13T20:40:46Z",
       "side": 1,
       "message": "can we have a comment saying that add_i2c_device will use  addr from i2c_board_info  while add_probed_i2c_device will try the addrs list ?",
+      "revId": "a9ca86305b4aea53d1b8aa65ba719545a85bb144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAJ3///7Y\u003d",
+        "filename": "drivers/platform/x86/chromeos_laptop.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2012-04-14T00:49:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAJX///Zo\u003d",
       "revId": "a9ca86305b4aea53d1b8aa65ba719545a85bb144",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
