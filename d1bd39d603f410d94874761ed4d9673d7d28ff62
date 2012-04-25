@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//3VE\u003d",
+        "filename": "arch/arm/kernel/entry-common.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2012-04-25T22:16:16Z",
+      "side": 1,
+      "message": "Ooops, sorry, I\u0027m confused about \"BL\" that does the branch-and-link, which is actually used in __sys_trace. Nevermind!",
+      "parentUuid": "AAAAKn//3WU\u003d",
+      "revId": "d1bd39d603f410d94874761ed4d9673d7d28ff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//3gI\u003d",
         "filename": "arch/arm/kernel/ptrace.c",
         "patchSetId": 1
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Maybe -- I specify -1 in the arch documentation, but perhaps \u003c 0 would be a better move?",
       "parentUuid": "AAAAKn//3gI\u003d",
+      "revId": "d1bd39d603f410d94874761ed4d9673d7d28ff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//3UY\u003d",
+        "filename": "arch/arm/kernel/ptrace.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2012-04-25T22:16:16Z",
+      "side": 1,
+      "message": "I love being overly cautious for these things, so this is really just a nit.",
+      "parentUuid": "AAAAKn//3WQ\u003d",
       "revId": "d1bd39d603f410d94874761ed4d9673d7d28ff62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
