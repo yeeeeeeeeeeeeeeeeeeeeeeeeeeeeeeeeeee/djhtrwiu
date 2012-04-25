@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAKn//3WU\u003d",
+        "filename": "arch/arm/kernel/entry-common.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-04-25T22:07:42Z",
+      "side": 1,
+      "message": "Why? If TIF_SECCOMP matches, it jumps to __sys_trace and if it doesn\u0027t then the next one jumps to __sys_trace.  I don\u0027t think it ever returns to the callsite, so I don\u0027t think it dupes.\n\nUnfortunately, it\u0027s non-trivial to merge these tests because there isn\u0027t enough space in the argument field for tst to have _TIF_SYSCALL_TRACE|_TIF_SECCOMP.  I\u0027d have to ld it somewhere and test that :(\n\nAm I way off with the branch behavior?",
+      "parentUuid": "AAAAKn//3gA\u003d",
+      "revId": "d1bd39d603f410d94874761ed4d9673d7d28ff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAKn//3gI\u003d",
         "filename": "arch/arm/kernel/ptrace.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2012-04-25T20:14:27Z",
       "side": 1,
       "message": "should this be \u003c 0 rather than specifically -1?",
+      "revId": "d1bd39d603f410d94874761ed4d9673d7d28ff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//3WQ\u003d",
+        "filename": "arch/arm/kernel/ptrace.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2012-04-25T22:07:42Z",
+      "side": 1,
+      "message": "Maybe -- I specify -1 in the arch documentation, but perhaps \u003c 0 would be a better move?",
+      "parentUuid": "AAAAKn//3gI\u003d",
       "revId": "d1bd39d603f410d94874761ed4d9673d7d28ff62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
