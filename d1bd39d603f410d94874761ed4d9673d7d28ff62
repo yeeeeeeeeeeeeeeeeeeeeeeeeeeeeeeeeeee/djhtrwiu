@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAKn//3gA\u003d",
+        "filename": "arch/arm/kernel/entry-common.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2012-04-25T20:14:27Z",
+      "side": 1,
+      "message": "I think you need to merge these r10 tests, otherwise we end up calling __sys_trace twice in a row.",
+      "revId": "d1bd39d603f410d94874761ed4d9673d7d28ff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAKn//3gI\u003d",
+        "filename": "arch/arm/kernel/ptrace.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2012-04-25T20:14:27Z",
+      "side": 1,
+      "message": "should this be \u003c 0 rather than specifically -1?",
+      "revId": "d1bd39d603f410d94874761ed4d9673d7d28ff62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
