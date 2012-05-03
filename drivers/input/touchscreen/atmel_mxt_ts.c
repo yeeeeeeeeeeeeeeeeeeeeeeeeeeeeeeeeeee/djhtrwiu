@@ -283,6 +283,11 @@ struct mxt_data {
 
 	/* per-instance debugfs root */
 	struct dentry *dentry_dev;
+	struct dentry *dentry_object;
+
+	struct mutex object_buf_mutex;
+	u8 *object_buf;
+	size_t object_buf_size;
 };
 
 /* global root node of the atmel_mxt_ts debugfs directory. */
@@ -1099,80 +1104,6 @@ static ssize_t mxt_matrix_size_show(struct device *dev,
 			 info->matrix_xsize, info->matrix_ysize);
 }
 
-static ssize_t mxt_object_show(struct device *dev,
-			       struct device_attribute *attr, char *buf)
-{
-	struct mxt_data *data = dev_get_drvdata(dev);
-	int count = 0;
-	size_t i, j, k;
-	int error = 0;
-	u8 *obuf = NULL;
-
-	for (i = 0; i < data->info.object_num && count < PAGE_SIZE - 1; i++) {
-		struct mxt_object *object = &data->object_table[i];
-
-		if (!mxt_object_readable(object->type))
-			continue;
-
-		count += scnprintf(&buf[count], PAGE_SIZE - count,
-				   "\nType: %u\n", object->type);
-
-		obuf = krealloc(obuf, object->size, GFP_KERNEL);
-		if (!obuf)
-			return -ENOMEM;
-
-		for (j = 0; j < object->instances; j++) {
-			if (object->instances > 1)
-				count += scnprintf(&buf[count],
-						   PAGE_SIZE - count,
-						   "Instance: %zu\n", j);
-
-			error = mxt_read_object(data, object, j, obuf);
-			if (error)
-				goto free_obuf;
-
-			for (k = 0; k < object->size; k++)
-				count += scnprintf(&buf[count],
-						   PAGE_SIZE - count,
-						   "\t[%2zu]: %02x (%d)\n",
-						   k, obuf[k], obuf[k]);
-		}
-	}
-
-free_obuf:
-	kfree(obuf);
-	return error ?: count;
-}
-
-static ssize_t mxt_object_store(struct device *dev,
-				struct device_attribute *attr,
-				const char *buf, size_t count)
-{
-	struct mxt_data *data = dev_get_drvdata(dev);
-	int ret;
-	u32 param;
-	u8 type, instance, offset, val;
-
-	ret = kstrtou32(buf, 16, &param);
-	if (ret < 0)
-		return -EINVAL;
-
-	/*
-	 * Byte Write Command is encoded in 32-bit word: TTIIOOVV:
-	 * <Type> <Instance> <Offset> <Value>
-	 */
-	type = (param & 0xff000000) >> 24;
-	instance = (param & 0x00ff0000) >> 16;
-	offset = (param & 0x0000ff00) >> 8;
-	val = param & 0x000000ff;
-
-	ret = mxt_write_object(data, type, instance, offset, val);
-	if (ret)
-		return ret;
-
-	return count;
-}
-
 static ssize_t mxt_update_fw_store(struct device *dev,
 					struct device_attribute *attr,
 					const char *buf, size_t count)
@@ -1214,8 +1145,6 @@ static DEVICE_ATTR(fw_version, S_IRUGO, mxt_fw_version_show, NULL);
 static DEVICE_ATTR(hw_version, S_IRUGO, mxt_hw_version_show, NULL);
 static DEVICE_ATTR(info_csum, S_IRUGO, mxt_info_csum_show, NULL);
 static DEVICE_ATTR(matrix_size, S_IRUGO, mxt_matrix_size_show, NULL);
-static DEVICE_ATTR(object, S_IRUGO | S_IWUSR, mxt_object_show,
-		   mxt_object_store);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, mxt_update_fw_store);
 
 static struct attribute *mxt_attrs[] = {
@@ -1226,7 +1155,6 @@ static struct attribute *mxt_attrs[] = {
 	&dev_attr_hw_version.attr,
 	&dev_attr_info_csum.attr,
 	&dev_attr_matrix_size.attr,
-	&dev_attr_object.attr,
 	&dev_attr_update_fw.attr,
 	NULL
 };
@@ -1237,9 +1165,179 @@ static const struct attribute_group mxt_attr_group = {
 
 /*
  **************************************************************
+ * debugfs helper functions
+ **************************************************************
+*/
+
+static int mxt_object_fetch(struct mxt_data *data)
+{
+	int count = 0;
+	size_t i, j, k;
+	int error = 0;
+	u8 *obuf = NULL;
+	const int buf_size = 4096 * 2;
+
+	data->object_buf = kmalloc(buf_size, GFP_KERNEL);
+	if (!data->object_buf)
+		return -ENOMEM;
+
+	for (i = 0; i < data->info.object_num; i++) {
+		struct mxt_object *object = &data->object_table[i];
+
+		if (!mxt_object_readable(object->type))
+			continue;
+
+		count += scnprintf(&data->object_buf[count], buf_size - count,
+				   "\nType: %u\n", object->type);
+
+		obuf = krealloc(obuf, object->size, GFP_KERNEL);
+		if (!obuf)
+			goto err_object_buf;
+
+		for (j = 0; j < object->instances; j++) {
+			if (object->instances > 1)
+				count += scnprintf(&data->object_buf[count],
+						   buf_size - count,
+						   "Instance: %zu\n", j);
+
+			error = mxt_read_object(data, object, j, obuf);
+			if (error)
+				goto err_object_obuf;
+
+			for (k = 0; k < object->size; k++)
+				count += scnprintf(&data->object_buf[count],
+						   buf_size - count,
+						   "\t[%2zu]: %02x (%d)\n",
+						   k, obuf[k], obuf[k]);
+		}
+	}
+
+	data->object_buf_size = count;
+	kfree(obuf);
+	return 0;
+
+err_object_obuf:
+	kfree(obuf);
+err_object_buf:
+	kfree(data->object_buf);
+	data->object_buf = NULL;
+	return error;
+}
+
+/*
+ **************************************************************
  * debugfs interface
  **************************************************************
 */
+
+static int mxt_debugfs_object_open(struct inode *inode, struct file *file)
+{
+	struct mxt_data *mxt = inode->i_private;
+	int ret;
+
+	/* Only allow one object debugfs file to be opened at a time */
+	ret = mutex_lock_interruptible(&mxt->object_buf_mutex);
+	if (ret)
+		return ret;
+
+	if (!i2c_use_client(mxt->client)) {
+		ret = -ENODEV;
+		goto err_object_unlock;
+	}
+
+	ret = mxt_object_fetch(mxt);
+	if (ret)
+		goto err_object_i2c_release;
+	file->private_data = mxt;
+
+	return 0;
+
+err_object_i2c_release:
+	i2c_release_client(mxt->client);
+err_object_unlock:
+	mutex_unlock(&mxt->object_buf_mutex);
+	return ret;
+}
+
+static int mxt_debugfs_object_release(struct inode *inode, struct file *file)
+{
+	struct mxt_data *mxt = file->private_data;
+	file->private_data = NULL;
+
+	kfree(mxt->object_buf);
+	mxt->object_buf = NULL;
+	mxt->object_buf_size = 0;
+
+	i2c_release_client(mxt->client);
+	mutex_unlock(&mxt->object_buf_mutex);
+
+	return 0;
+}
+
+static ssize_t mxt_debugfs_object_read(struct file *file, char __user* buffer,
+				   size_t count, loff_t *ppos)
+{
+	struct mxt_data *mxt = file->private_data;
+	if (!mxt->object_buf)
+		return -ENODEV;
+
+	if (*ppos >= mxt->object_buf_size)
+		return 0;
+
+	if (count + *ppos > mxt->object_buf_size)
+		count = mxt->object_buf_size - *ppos;
+
+	if (copy_to_user(buffer, &mxt->object_buf[*ppos], count))
+		return -EFAULT;
+
+	*ppos += count;
+
+	return count;
+}
+
+static ssize_t mxt_debugfs_object_write(struct file *file,
+					const char __user *buffer,
+					size_t count, loff_t *ppos)
+{
+	struct mxt_data *mxt = file->private_data;
+	int ret;
+	u32 param;
+	u8 type, instance, offset, val;
+	char buf[9];
+
+	if (count < 8)
+		return -EINVAL;
+
+	memcpy(buf, buffer, 8);
+	buf[8] = '\0';
+
+	ret = kstrtou32(buf, 16, &param);
+	if (ret < 0)
+		return -EINVAL;
+	/*
+	 * Byte Write Command is encoded in 32-bit word: TTIIOOVV:
+	 * <Type> <Instance> <Offset> <Value>
+	 */
+	type = (param & 0xff000000) >> 24;
+	instance = (param & 0x00ff0000) >> 16;
+	offset = (param & 0x0000ff00) >> 8;
+	val = param & 0x000000ff;
+
+	ret = mxt_write_object(mxt, type, instance, offset, val);
+	if (ret)
+		return ret;
+
+	return count;
+}
+
+static const struct file_operations mxt_debugfs_object_fops = {
+	.owner = THIS_MODULE,
+	.open = mxt_debugfs_object_open,
+	.release = mxt_debugfs_object_release,
+	.read = mxt_debugfs_object_read,
+	.write = mxt_debugfs_object_write,
+};
+
 static int mxt_debugfs_init(struct mxt_data *mxt)
 {
 	struct device *dev = &mxt->client->dev;
@@ -1252,6 +1350,14 @@ static int mxt_debugfs_init(struct mxt_data *mxt)
 
 	if (!mxt->dentry_dev)
 		return -ENODEV;
+
+	mutex_init(&mxt->object_buf_mutex);
+	mxt->object_buf = NULL;
+	mxt->object_buf_size = 0;
+
+	mxt->dentry_object = debugfs_create_file("object", S_IRUSR | S_IWUSR,
+						 mxt->dentry_dev, mxt,
+						 &mxt_debugfs_object_fops);
 
 	return 0;
 }
@@ -1478,8 +1584,11 @@ static int __devexit mxt_remove(struct i2c_client *client)
 {
 	struct mxt_data *data = i2c_get_clientdata(client);
 
-	if (data->dentry_dev)
+	if (data->dentry_dev) {
 		debugfs_remove_recursive(data->dentry_dev);
+		mutex_destroy(&data->object_buf_mutex);
+		kfree(data->object_buf);
+	}
 	sysfs_remove_group(&client->dev.kobj, &mxt_attr_group);
 	free_irq(data->irq, data);
 	input_unregister_device(data->input_dev);
