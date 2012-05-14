@@ -906,6 +906,31 @@ static int mxt_apply_pdata_config(struct mxt_data *data)
 	return 0;
 }
 
+static int mxt_reset_device(struct mxt_data *data, bool backup_nvram,
+			    bool reset)
+{
+	int error;
+
+	if (backup_nvram) {
+		error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+					 MXT_COMMAND_BACKUPNV,
+					 MXT_BACKUP_VALUE);
+		if (error)
+			return error;
+		msleep(MXT_BACKUP_TIME);
+	}
+
+	if (reset) {
+		error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+				 MXT_COMMAND_RESET, 1);
+		if (error)
+			return error;
+		msleep(MXT_RESET_TIME);
+	}
+
+	return 0;
+}
+
 static int mxt_handle_pdata(struct mxt_data *data)
 {
 	const struct mxt_platform_data *pdata = data->pdata;
@@ -1969,19 +1994,14 @@ static int mxt_initialize(struct mxt_data *data)
 	if (error)
 		return error;
 
-	/* Backup to memory */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_BACKUPNV, MXT_BACKUP_VALUE);
-	if (error)
-		return error;
-	msleep(MXT_BACKUP_TIME);
-
-	/* Soft reset */
-	error = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
-				 MXT_COMMAND_RESET, 1);
-	if (error)
-		return error;
-	msleep(MXT_RESET_TIME);
+	/* Only backup to NVRAM and reset if platform data is provided */
+	if (data->pdata) {
+		error = mxt_reset_device(data, true, true);
+		if (error) {
+			dev_err(dev, "Error in device reset after pdata config\n");
+			return error;
+		}
+	}
 
 	dev_info(dev, "Family ID: %d Variant ID: %d Major.Minor.Build: %d.%d.%d\n",
 		 info->family_id, info->variant_id, info->version >> 4,
