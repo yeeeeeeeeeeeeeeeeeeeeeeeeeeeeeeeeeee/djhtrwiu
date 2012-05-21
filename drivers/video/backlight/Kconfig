@@ -342,6 +342,13 @@ config BACKLIGHT_AAT2870
 	  If you have a AnalogicTech AAT2870 say Y to enable the
 	  backlight driver.
 
+config BACKLIGHT_CHROMEOS_KEYBOARD
+	tristate "EC-based Keyboard Backlight for Chrome OS"
+	depends on BACKLIGHT_CLASS_DEVICE
+	help
+	  If you have a EC-based keyboard backlight say Y to enable the
+	  backlight driver.
+
 endif # BACKLIGHT_CLASS_DEVICE
 
 endif # BACKLIGHT_LCD_SUPPORT
