@@ -251,6 +251,8 @@ static void intel_panel_actually_set_backlight(struct drm_device *dev, u32 level
 	struct drm_i915_private *dev_priv = dev->dev_private;
 	u32 tmp;
 
+	level = level * dev_priv->backlight_correction_level >> 8;
+
 	DRM_DEBUG_DRIVER("set backlight PWM = %d\n", level);
 
 	if (HAS_PCH_SPLIT(dev))
@@ -306,6 +308,10 @@ static void intel_panel_init_backlight(struct drm_device *dev)
 
 	dev_priv->backlight_level = intel_panel_get_backlight(dev);
 	dev_priv->backlight_enabled = dev_priv->backlight_level != 0;
+	dev_priv->adaptive_backlight_enabled = 1; /* XXX */
+	dev_priv->backlight_correction_level = 255; /* XXX */
+	dev_priv->backlight_correction_count = 0; /* XXX */
+	dev_priv->backlight_correction_direction = 0; /* XXX */
 }
 
 enum drm_connector_status
