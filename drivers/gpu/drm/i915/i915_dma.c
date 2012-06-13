@@ -828,6 +828,22 @@ static int i915_setparam(struct drm_device *dev, void *data,
 		/* Userspace can use first N regs */
 		dev_priv->fence_reg_start = param->value;
 		break;
+	case I915_SETPARAM_ADAPTIVE_BACKLIGHT_ENABLE:
+		if (INTEL_INFO(dev)->gen >= 6) {
+			dev_priv->adaptive_backlight_enabled = param->value;
+		} else {
+			DRM_ERROR("Adaptive backlight not supported < GEN6\n");
+			return -EINVAL;
+		}
+		break;
+	case I915_SETPARAM_PANEL_GAMMA:
+		if (INTEL_INFO(dev)->gen >= 6) {
+			dev_priv->adaptive_backlight_panel_gamma = param->value;
+		} else {
+			DRM_ERROR("Adaptive backlight not supported < GEN6\n");
+			return -EINVAL;
+		}
+		break;
 	default:
 		DRM_DEBUG_DRIVER("unknown parameter %d\n",
 					param->param);

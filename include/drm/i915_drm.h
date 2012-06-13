@@ -309,6 +309,8 @@ typedef struct drm_i915_getparam {
 #define I915_SETPARAM_TEX_LRU_LOG_GRANULARITY             2
 #define I915_SETPARAM_ALLOW_BATCHBUFFER                   3
 #define I915_SETPARAM_NUM_USED_FENCES                     4
+#define I915_SETPARAM_ADAPTIVE_BACKLIGHT_ENABLE           5
+#define I915_SETPARAM_PANEL_GAMMA                         6
 
 typedef struct drm_i915_setparam {
 	int param;
