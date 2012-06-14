@@ -4333,24 +4333,10 @@ void snd_hda_update_power_acct(struct hda_codec *codec)
 	codec->power_jiffies += delta;
 }
 
-/**
- * snd_hda_power_up - Power-up the codec
- * @codec: HD-audio codec
- *
- * Increment the power-up counter and power up the hardware really when
- * not turned on yet.
- */
-void snd_hda_power_up(struct hda_codec *codec)
+/* transition to powered up. */
+static void hda_power_up(struct hda_codec *codec)
 {
 	struct hda_bus *bus = codec->bus;
-
-	spin_lock(&codec->power_lock);
-	codec->power_count++;
-	if (codec->power_on || codec->power_transition > 0) {
-		spin_unlock(&codec->power_lock);
-		return;
-	}
-	spin_unlock(&codec->power_lock);
 
 	cancel_delayed_work_sync(&codec->power_work);
 
@@ -4370,7 +4356,58 @@ void snd_hda_power_up(struct hda_codec *codec)
 	codec->power_transition = 0;
 	spin_unlock(&codec->power_lock);
 }
+
+/**
+ * snd_hda_power_up - Power-up the codec
+ * @codec: HD-audio codec
+ *
+ * Increment the power-up counter and power up the hardware really when
+ * not turned on yet.
+ */
+void snd_hda_power_up(struct hda_codec *codec)
+{
+	struct hda_bus *bus = codec->bus;
+
+	spin_lock(&codec->power_lock);
+	codec->power_count++;
+	if (codec->power_on || codec->power_transition > 0) {
+		spin_unlock(&codec->power_lock);
+		return;
+	}
+	spin_unlock(&codec->power_lock);
+
+	hda_power_up(codec);
+}
 EXPORT_SYMBOL_HDA(snd_hda_power_up);
+
+/**
+ * snd_hda_power_up_open - Power-up the codec after waiting for any pending
+ *   D3 transition to complete.  This differs from snd_hda_power_up() when
+ *   power_transition == -1.  snd_hda_power_up sees this case as a nop,
+ *   snd_hda_power_up_open waits for the D3 transition to complete then powers
+ *   back up.
+ * @codec: HD-audio codec
+ *
+ * Cancel any power down operation hapenning on the work queue, then power up.
+ */
+void snd_hda_power_up_open(struct hda_codec *codec)
+{
+	struct hda_bus *bus = codec->bus;
+
+	spin_lock(&codec->power_lock);
+	codec->power_count++;
+	/* Return if power_on and not powering down, or already powering up. */
+	if ((codec->power_on && codec->power_transition == 0) ||
+	    codec->power_transition > 0) {
+		spin_unlock(&codec->power_lock);
+		return;
+	}
+	spin_unlock(&codec->power_lock);
+
+	/* This will cancel and wait for pending power_work to complete. */
+	hda_power_up(codec);
+}
+EXPORT_SYMBOL_HDA(snd_hda_power_up_open);
 
 #define power_save(codec)	\
 	((codec)->bus->power_save ? *(codec)->bus->power_save : 0)
