@@ -13,6 +13,7 @@
 #include <linux/of_gpio.h>
 #include <linux/of_platform.h>
 #include <linux/platform_data/dwc3-exynos.h>
+#include <linux/power/charger-manager.h>
 #include <linux/regulator/fixed.h>
 #include <linux/regulator/machine.h>
 #include <linux/serial_core.h>
@@ -62,6 +63,7 @@
 
 #include "drm/exynos_drm.h"
 #include "common.h"
+#include "setup-charger.h"
 
 static void __init smsc911x_init(int ncs)
 {
@@ -1193,6 +1195,8 @@ static void __init exynos5250_dt_machine_init(void)
 	ppmu_init(&exynos_ppmu[PPMU_DDR_L], &exynos5_busfreq.dev);
 	ppmu_init(&exynos_ppmu[PPMU_RIGHT0_BUS], &exynos5_busfreq.dev);
 #endif
+	setup_charger_manager(&exynos_charger_g_desc);
+
 	platform_add_devices(smdk5250_devices, ARRAY_SIZE(smdk5250_devices));
 out:
 	of_node_put(srom_np);

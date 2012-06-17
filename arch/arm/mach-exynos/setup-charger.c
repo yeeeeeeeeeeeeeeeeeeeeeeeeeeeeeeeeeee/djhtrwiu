@@ -3,7 +3,7 @@
  * COPYRIGHT(C) 2011
  * MyungJoo Ham <myungjoo.ham@samsung.com>
  *
- * SLP7(NURI) Board Charger Support with Charger-Manager Framework
+ * Exynos Board Charger Support with Charger-Manager Framework
  *
  */
 
@@ -12,11 +12,8 @@
 #include <linux/err.h>
 #include <linux/gpio.h>
 #include <linux/platform_device.h>
-#include <linux/platform_data/ntc_thermistor.h>
 #include <linux/regulator/consumer.h>
 #include <linux/power/charger-manager.h>
-#include <linux/mfd/max8997.h>
-#include <linux/mfd/max8997-private.h>
 
 #include <mach/regs-pmu.h>
 #include <mach/irqs.h>
@@ -97,41 +94,6 @@ static bool charger_check_wake_irq(int wake_irq)
 	return false;
 }
 
-static char *exynos_charger_stats[] = { "tps65090-charger", NULL };
-static struct regulator_bulk_data exynos_chargers[] = {
-	{ .supply = "vinchg", },
-};
-
-static struct charger_desc nuri_charger_desc = {
-	.psy_name		= "battery",
-	.polling_interval_ms	= 30000,
-	.polling_mode		= CM_POLL_CHARGING_ONLY,
-	.fullbatt_vchkdrop_ms	= 30000,
-	.fullbatt_vchkdrop_uV	= 100000,
-	.fullbatt_uV		= 4200000,
-	.battery_present	= CM_FUEL_GAUGE,
-	.psy_charger_stat	= nuri_charger_stats,
-	.charger_regulators	= nuri_chargers,
-	.num_charger_regulators	= ARRAY_SIZE(nuri_chargers),
-	.psy_fuel_gauge		= "max17042_battery",
-
-	.measure_battery_temp	= false,
-
-	.temperature_high	= 60 * 1000,
-	.temperature_high_recovery = 40 * 1000,
-	.temperature_low	= 0 * 1000,
-	.temperature_low_recovery = 5 * 1000,
-};
-
-struct charger_global_desc nuri_charger_g_desc = {
-	.rtc_name = "rtc0",
+struct charger_global_desc exynos_charger_g_desc = {
 	.rtc_only_wakeup = charger_check_wake_irq,
-	.assume_timer_stops_in_suspend	= true,
-};
-
-struct platform_device nuri_charger_manager = {
-	.name			= "charger-manager",
-	.dev			= {
-		.platform_data = &nuri_charger_desc,
-	},
 };
