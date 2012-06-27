@@ -1289,9 +1289,10 @@ static u8 cyapa_sleep_time_to_pwr_cmd(u16 sleep_time)
 		sleep_time = 1000;   /* maximal sleep time. */
 
 	if (sleep_time < 100)
-		return ((sleep_time / 10) << 2) & PWR_MODE_MASK;
+		return (DIV_ROUND_CLOSEST(sleep_time, 10) << 2) & PWR_MODE_MASK;
 	else
-		return ((sleep_time / 20 + 5) << 2) & PWR_MODE_MASK;
+		return (DIV_ROUND_CLOSEST(sleep_time, 20) + 5 << 2) &
+		       PWR_MODE_MASK;
 }
 
 static u16 cyapa_pwr_cmd_to_sleep_time(u8 pwr_mode)
