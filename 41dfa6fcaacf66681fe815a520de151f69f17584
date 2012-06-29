@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//zcI\u003d",
+        "filename": "Documentation/ramoops.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T22:55:29Z",
+      "side": 1,
+      "message": "So I had asked that this be made just a property and not a flag (see my public email on Jun 7). I think it makes sense to just convert it to a boolean property instead (i.e. either it is there or it is not, no integer value). See comment on the C code for that side of it.",
+      "revId": "41dfa6fcaacf66681fe815a520de151f69f17584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH//zaE\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T22:55:29Z",
+      "side": 1,
+      "message": "You should do implicit include of \u003clinux/of.h\u003e before here too",
+      "revId": "41dfa6fcaacf66681fe815a520de151f69f17584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH//zag\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T22:55:29Z",
+      "side": 1,
+      "message": "of_property_read_u32() will do the endianness conversion for you.",
+      "revId": "41dfa6fcaacf66681fe815a520de151f69f17584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH//zbI\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T22:55:29Z",
+      "side": 1,
+      "message": "Ah, yeah, ok, so maybe we can\u0027t remove the property. Just do:\n\nif (of_get_property(node, \"dump-oops\"))\n    pdata-\u003edump_oops \u003d 1;",
+      "revId": "41dfa6fcaacf66681fe815a520de151f69f17584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH//zcE\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T22:55:29Z",
+      "side": 1,
+      "message": "It\u0027s normally better to have the of_* function return the platform data. That way it\u0027s easy to provide an empty function returning NULL in an #else case to the #ifdef above and get rid of the ifdef below.",
+      "revId": "41dfa6fcaacf66681fe815a520de151f69f17584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAALH//zbw\u003d",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T22:55:29Z",
+      "side": 1,
+      "message": "Usually this is done as:\n\n  if (!pdata \u0026\u0026 pdev-\u003edev.of_node) {\n        pdata \u003d ramoops_of_platform_data(pdev);\n        if (!pdata) {\n            ... error ...\n        }\n  }\n\nIf the ramoops_of_platform_data() function allocates with devm_kzalloc() then there\u0027s no cleanup to worry about, it\u0027ll be done automatically when the device disappears.\n\nThat way there is no need for any #ifdef either (with an empty skeleton ramoops_of_platform_data() in the #else case of where it is defined).",
+      "revId": "41dfa6fcaacf66681fe815a520de151f69f17584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
