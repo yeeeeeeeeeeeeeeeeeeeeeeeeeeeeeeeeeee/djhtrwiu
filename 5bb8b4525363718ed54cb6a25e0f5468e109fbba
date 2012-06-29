@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALH//zYw\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-06-29T23:04:08Z",
+      "side": 1,
+      "message": "CHROMIUM:\n\nAlso, no need to enumerate the patches in the subject here. I would name this something like:\n\nCHROMIUM: ARM: exynos: add sata clock",
+      "revId": "5bb8b4525363718ed54cb6a25e0f5468e109fbba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
