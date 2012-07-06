@@ -32,4 +32,6 @@ extern struct s3c_adc_client *
 
 extern void s3c_adc_release(struct s3c_adc_client *client);
 
+int s3c_adc_ntc_init(int id, int bus);
+
 #endif /* __ASM_PLAT_ADC_H */

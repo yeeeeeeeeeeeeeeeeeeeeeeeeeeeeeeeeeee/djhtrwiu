@@ -114,16 +114,33 @@ struct platform_device s3c_device_adc_ntc_thermistor;
 static int ntc_adc_num = -EINVAL; /* Uninitialized */
 static struct s3c_adc_client *ntc_adc;
 
-int __init s3c_adc_ntc_init(int port)
+int __init s3c_adc_ntc_init(int id, int port)
 {
 	int err = 0;
+	struct platform_device *pdev;
 
 	if (port < 0 || port > 9)
 		return -EINVAL;
 	ntc_adc_num = port;
 
-	ntc_adc = s3c_adc_register(&s3c_device_adc_ntc_thermistor, NULL, NULL,
-				   0);
+	switch (id) {
+	case 0:
+		pdev = &s3c_device_adc_ntc_thermistor0;
+		break;
+	case 1:
+		pdev = &s3c_device_adc_ntc_thermistor1;
+		break;
+	case 2:
+		pdev = &s3c_device_adc_ntc_thermistor2;
+		break;
+	case 3:
+		pdev = &s3c_device_adc_ntc_thermistor3;
+		break;
+	default:
+		printk(KERN_ERR "ADC-NTC not in device list.\n");
+	}
+
+	ntc_adc = s3c_adc_register(pdev, NULL, NULL, 0);
 	if (IS_ERR(ntc_adc)) {
 		err = PTR_ERR(ntc_adc);
 		ntc_adc = NULL;
@@ -157,8 +174,33 @@ static struct ntc_thermistor_platform_data ntc_adc_pdata = {
 	.connect	= NTC_CONNECTED_GROUND,
 };
 
-struct platform_device s3c_device_adc_ntc_thermistor = {
+struct platform_device s3c_device_adc_ntc_thermistor0 = {
 	.name			= "ncp15wb473",
+	.id			= 0,
+	.dev			= {
+		.platform_data = &ntc_adc_pdata,
+	},
+};
+
+struct platform_device s3c_device_adc_ntc_thermistor1 = {
+	.name			= "ncp15wb473",
+	.id			= 1,
+	.dev			= {
+		.platform_data = &ntc_adc_pdata,
+	},
+};
+
+struct platform_device s3c_device_adc_ntc_thermistor2 = {
+	.name			= "ncp15wb473",
+	.id			= 2,
+	.dev			= {
+		.platform_data = &ntc_adc_pdata,
+	},
+};
+
+struct platform_device s3c_device_adc_ntc_thermistor3 = {
+	.name			= "ncp15wb473",
+	.id			= 3,
 	.dev			= {
 		.platform_data = &ntc_adc_pdata,
 	},
