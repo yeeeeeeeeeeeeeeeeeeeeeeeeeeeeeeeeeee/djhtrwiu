@@ -59,6 +59,11 @@ struct exynos_drm_crtc {
 	struct exynos_drm_overlay	overlay;
 	unsigned int			pipe;
 	unsigned int			dpms;
+#ifdef CONFIG_KDS
+	struct kds_callback		kds_cb;
+	struct kds_resource_set		*old_kds_res_set;
+	struct kds_resource_set		*kds_res_set;
+#endif
 };
 
 static void exynos_drm_crtc_apply(struct drm_crtc *crtc)
@@ -302,6 +307,36 @@ static struct drm_crtc_helper_funcs exynos_crtc_helper_funcs = {
 	.load_lut	= exynos_drm_crtc_load_lut,
 };
 
+#ifdef CONFIG_KDS
+extern void fimd_finish_pageflip(struct drm_device *, int);
+
+#define to_exynos_fb(x)	container_of(x, struct exynos_drm_fb, fb)
+/*
+ * exynos specific framebuffer structure.
+ *
+ * @fb: drm framebuffer obejct.
+ * @exynos_gem_obj: array of exynos specific gem object containing a gem object.
+*/
+struct exynos_drm_fb {
+	struct drm_framebuffer		fb;
+	struct exynos_drm_gem_obj	*exynos_gem_obj[MAX_FB_BUFFER];
+};
+
+void exynos_drm_kds_callback(void *callback_parameter, void *callback_extra_parameter)
+{
+	struct drm_crtc *crtc = (struct drm_crtc *)callback_parameter;
+	struct drm_device *dev = crtc->dev;
+	struct exynos_drm_crtc *exynos_crtc = to_exynos_crtc(crtc);
+
+	fimd_finish_pageflip(dev, exynos_crtc->pipe);
+
+	if (exynos_crtc->old_kds_res_set != NULL) {
+		kds_resource_set_release(&exynos_crtc->old_kds_res_set);
+		exynos_crtc->old_kds_res_set = NULL;
+	}
+}
+#endif
+
 static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 				      struct drm_framebuffer *fb,
 				      struct drm_pending_vblank_event *event)
@@ -325,6 +360,28 @@ static int exynos_drm_crtc_page_flip(struct drm_crtc *crtc,
 		 * the pipe from user always is 0 so we can set pipe number
 		 * of current owner to event.
 		 */
+#ifdef CONFIG_KDS
+		struct exynos_drm_fb *exynos_fb = to_exynos_fb(fb);
+		struct exynos_drm_gem_obj *gem_ob = (struct exynos_drm_gem_obj *)exynos_fb->exynos_gem_obj[0];
+
+		if (exynos_crtc->old_kds_res_set != NULL)
+			kds_resource_set_release(&exynos_crtc->old_kds_res_set);
+
+		exynos_crtc->old_kds_res_set = exynos_crtc->kds_res_set;
+
+		if (gem_ob->base.export_dma_buf) {
+			struct dma_buf *buf = gem_ob->base.export_dma_buf;
+			unsigned long shared[1] = {0};
+			struct kds_resource *resource_list[1] = get_dma_buf_kds_resource(buf);
+
+			/* Waiting for the KDS resource*/
+			kds_async_waitall(&exynos_crtc->kds_res_set, KDS_FLAG_LOCKED_WAIT,
+				&exynos_crtc->kds_cb, crtc, fb, 1, shared, resource_list);
+		} else {
+			exynos_drm_kds_callback(crtc, fb);
+			exynos_crtc->kds_res_set = NULL;
+		}
+#endif
 		event->pipe = exynos_crtc->pipe;
 
 		ret = drm_vblank_get(dev, exynos_crtc->pipe);
@@ -373,6 +430,13 @@ static void exynos_drm_crtc_destroy(struct drm_crtc *crtc)
 	private->crtc[exynos_crtc->pipe] = NULL;
 
 	drm_crtc_cleanup(crtc);
+#ifdef CONFIG_KDS
+	kds_callback_term(&exynos_crtc->kds_cb);
+	if (exynos_crtc->old_kds_res_set != NULL) {
+		kds_resource_set_release(&exynos_crtc->old_kds_res_set);
+		exynos_crtc->old_kds_res_set = NULL;
+	}
+#endif
 	kfree(exynos_crtc);
 }
 
@@ -395,6 +459,9 @@ int exynos_drm_crtc_create(struct drm_device *dev, unsigned int nr)
 	struct exynos_drm_crtc *exynos_crtc;
 	struct exynos_drm_private *private = dev->dev_private;
 	struct drm_crtc *crtc;
+#ifdef CONFIG_KDS
+	int direct;
+#endif
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
@@ -404,6 +471,17 @@ int exynos_drm_crtc_create(struct drm_device *dev, unsigned int nr)
 		return -ENOMEM;
 	}
 
+#ifdef CONFIG_KDS
+	exynos_crtc->old_kds_res_set = NULL;
+	exynos_crtc->kds_res_set = NULL;
+	direct = 1;
+
+	ret = kds_callback_init(exynos_crtc->kds_cb, direct, exynos_drm_kds_callback);
+	if (ret < 0) {
+		dev_err(dev, "kds alloc queue failed.\n");
+		return -ENOMEM;
+	}
+#endif
 	exynos_crtc->pipe = nr;
 	exynos_crtc->dpms = DRM_MODE_DPMS_OFF;
 	exynos_crtc->overlay.zpos = DEFAULT_ZPOS;
