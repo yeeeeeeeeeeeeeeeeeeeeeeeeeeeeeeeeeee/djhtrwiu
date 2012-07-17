@@ -295,13 +295,13 @@ static void lcd_set_power(struct plat_lcd_data *pd,
 
 	if (!of_machine_is_compatible("google,snow")) {
 		/* reset */
-		gpio_request_one(EXYNOS5_GPX1(5), GPIOF_OUT_INIT_HIGH, "GPX1");
+		gpio_request_one(EXYNOS5_GPX3(0), GPIOF_OUT_INIT_HIGH, "GPX1");
 		mdelay(20);
-		gpio_set_value(EXYNOS5_GPX1(5), 0);
+		gpio_set_value(EXYNOS5_GPX3(0), 0);
 		mdelay(20);
-		gpio_set_value(EXYNOS5_GPX1(5), 1);
+		gpio_set_value(EXYNOS5_GPX3(0), 1);
 		mdelay(20);
-		gpio_free(EXYNOS5_GPX1(5));
+		gpio_free(EXYNOS5_GPX3(0));
 		mdelay(20);
 	}
 
@@ -344,6 +344,7 @@ static struct platform_device smdk5250_lcd = {
 static int smdk5250_bl_notify(struct device *unused, int brightness)
 {
 	/* manage lcd_bl_en signal */
+	return brightness;
 	if (brightness)
 		gpio_set_value(EXYNOS5_GPX3(0), 1);
 	else
@@ -801,15 +802,10 @@ static void __init exynos5250_dt_machine_init(void)
 		smdk5250_lcd1_pdata.clock_rate = 267 * 1000 * 1000;
 		smdk5250_lcd1_pdata.vidcon1 = 0;
 #endif
-		if (of_machine_is_compatible("google,snow")) {
-			ret = gpio_request_one(EXYNOS5_GPX1(5), GPIOF_OUT_INIT_HIGH,
-						"DP_RST_N");
-			ret = gpio_request_one(EXYNOS5_GPY2(5), GPIOF_OUT_INIT_HIGH,
-						"DP_PD_N");
-			}
-		else
-			ret = gpio_request_one(EXYNOS5_GPX1(5), GPIOF_OUT_INIT_HIGH,
-						"DP_PD_N");
+		ret = gpio_request_one(EXYNOS5_GPX1(5), GPIOF_OUT_INIT_HIGH,
+					"DP_RST_N");
+		ret = gpio_request_one(EXYNOS5_GPY2(5), GPIOF_OUT_INIT_HIGH,
+					"DP_PD_N");
 
 		WARN_ON(ret);
 	}
