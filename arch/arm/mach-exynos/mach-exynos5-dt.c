@@ -21,6 +21,7 @@
 #include <linux/i2c.h>
 #include <linux/pwm_backlight.h>
 #include <linux/mfd/wm8994/pdata.h>
+#include <linux/mmc/dw_mmc.h>
 #include <linux/regulator/machine.h>
 #include <linux/spi/spi.h>
 #include <linux/memblock.h>
@@ -648,6 +649,53 @@ static struct s3c_audio_pdata i2sv5_pdata = {
 };
 
 /*
+ * Hack to do power-on sequence after the 32khz SLP_CLK is
+ * running as doing this entirely in the DT is problematic.
+ * We attach an auxdata record to dw_mmc2 with a set_power
+ * method that frobs the regulators.  This work is not board
+ * specific but must be done before the device is recognized
+ * so cannot go in the driver.
+ */
+static bool enable_mwi87xx(void)
+{
+	struct regulator *wifi_en, *wifi_rst;
+	bool ok;
+
+	wifi_en = regulator_get(NULL, "wifi-en");
+	wifi_rst = regulator_get(NULL, "wifi-rst-l");
+	ok = !IS_ERR(wifi_en) && !IS_ERR(wifi_rst);
+	if (ok) {
+		/*
+		 * This assumes SLP_CLK is enabled and stable by the
+		 * time we get here.  Also any delay required between
+		 * RESETn and PDn should be set in startup-delay-us
+		 * in the DT.
+		 */
+		regulator_enable(wifi_rst);
+		regulator_enable(wifi_en);
+	}
+
+	if (!IS_ERR(wifi_rst))
+		regulator_put(wifi_rst);
+	if (!IS_ERR(wifi_en))
+		regulator_put(wifi_en);
+	return ok;
+}
+
+static void exynos_wifi_bt_set_power(u32 slot_id, u32 volt)
+{
+	if (volt == 0 || !of_machine_is_compatible("google,snow"))
+		return;
+	if (!enable_mwi87xx())
+		pr_err("%s: problem enabling WiFi+BT\n", __func__);
+	/* NB: bt-reset-l is tied to wifi-rst-l so BT should be ready too */
+}
+
+static struct dw_mci_board mmc_wifi_pdata = {
+	.setpower	= exynos_wifi_bt_set_power,
+};
+
+/*
  * The following lookup table is used to override device names when devices
  * are registered from device tree. This is temporarily added to enable
  * device tree support addition for the EXYNOS5 architecture.
@@ -698,7 +746,7 @@ static const struct of_dev_auxdata exynos5250_auxdata_lookup[] __initconst = {
 	OF_DEV_AUXDATA("synopsis,dw-mshc-exynos5250", 0x12210000,
 				"dw_mmc.1", NULL),
 	OF_DEV_AUXDATA("synopsis,dw-mshc-exynos5250", 0x12220000,
-				"dw_mmc.2", NULL),
+				"dw_mmc.2", &mmc_wifi_pdata),
 	OF_DEV_AUXDATA("synopsis,dw-mshc-exynos5250", 0x12230000,
 				"dw_mmc.3", NULL),
 	OF_DEV_AUXDATA("arm,pl330", EXYNOS5_PA_PDMA0, "dma-pl330.0", NULL),
