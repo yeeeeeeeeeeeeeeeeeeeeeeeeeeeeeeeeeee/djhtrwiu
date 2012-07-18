@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAALn//0Ik\u003d",
+        "filename": "arch/arm/boot/dts/cros5250-common.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2012-07-18T05:18:35Z",
+      "side": 1,
+      "message": "we probably want some kind of binding to be specified for this.  Is there an existing one for the tpm ?",
+      "revId": "1950ce7a9cb2c8191b8f3cd217f59e3ba1fae8b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
