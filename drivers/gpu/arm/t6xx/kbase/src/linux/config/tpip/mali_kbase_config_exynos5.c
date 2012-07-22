@@ -86,9 +86,7 @@ void kbase_platform_dvfs_set_clock(kbase_device *kbdev, int freq);
 #ifdef CONFIG_T6XX_DVFS
 int kbase_platform_dvfs_init(kbase_device *kbdev);
 void kbase_platform_dvfs_term(void);
-int kbase_platform_dvfs_event(kbase_device *kbdev, u32 utilisation);
 int kbase_platform_dvfs_get_control_status(void);
-int kbase_pm_get_dvfs_utilisation(kbase_device *kbdev);
 #ifdef CONFIG_T6XX_DVFS_FREQ_LOCK
 static int mali_get_dvfs_upper_locked_freq(void);
 static int mali_get_dvfs_under_locked_freq(void);

@@ -37,6 +37,9 @@ static void dvfs_callback(void *data)
 	OSK_ASSERT(data != NULL);
 
 	kbdev = (kbase_device*)data;
+#ifdef CONFIG_T6XX_DVFS
+	kbase_platform_dvfs_event(kbdev, kbase_pm_get_dvfs_utilisation(kbdev));
+#endif
 	action = kbase_pm_get_dvfs_action(kbdev);
 
 	switch(action) {
