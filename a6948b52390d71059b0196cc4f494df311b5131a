@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH///tA\u003d",
+        "filename": "arch/arm/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000001
+      },
+      "writtenOn": "2012-08-01T00:09:26Z",
+      "side": 1,
+      "message": "do we need to specify -mfpu\u003dvfp (we already set it to -mfpu\u003dneon) on daisy",
+      "revId": "a6948b52390d71059b0196cc4f494df311b5131a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
