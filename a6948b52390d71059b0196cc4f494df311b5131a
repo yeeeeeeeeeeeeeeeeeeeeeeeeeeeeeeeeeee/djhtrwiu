@@ -16,6 +16,24 @@
       "revId": "a6948b52390d71059b0196cc4f494df311b5131a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH///q4\u003d",
+        "filename": "arch/arm/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000627
+      },
+      "writtenOn": "2012-08-01T00:36:36Z",
+      "side": 1,
+      "message": "It\u0027s not needed for KBUILD_CFLAGS, but KBUILD_AFLAGS needs this flag.\n\nI will remove it for CFLAGS, and change the AFLAGS to -mfpu\u003dneon (the same as the compiler default)",
+      "parentUuid": "AAAAPH///tA\u003d",
+      "revId": "a6948b52390d71059b0196cc4f494df311b5131a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
