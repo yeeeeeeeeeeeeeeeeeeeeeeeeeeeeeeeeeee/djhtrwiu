@@ -111,6 +111,7 @@ int pwm_enable(struct pwm_device *pwm)
 	local_irq_save(flags);
 
 	tcon = __raw_readl(S3C2410_TCON);
+	tcon |= pwm_tcon_autoreload(pwm);
 	tcon |= pwm_tcon_start(pwm);
 	__raw_writel(tcon, S3C2410_TCON);
 
@@ -130,6 +131,7 @@ void pwm_disable(struct pwm_device *pwm)
 	local_irq_save(flags);
 
 	tcon = __raw_readl(S3C2410_TCON);
+	tcon &= ~pwm_tcon_autoreload(pwm);
 	tcon &= ~pwm_tcon_start(pwm);
 	__raw_writel(tcon, S3C2410_TCON);
 
@@ -167,7 +169,7 @@ int pwm_config(struct pwm_device *pwm, int duty_ns, int period_ns)
 	unsigned long tcon;
 	unsigned long tcnt;
 	long tcmp;
-	int pwm_was_enabled;
+	int do_manual_update = 0;
 
 	/* We currently avoid using 64bit arithmetic by using the
 	 * fact that anything faster than 1Hz is easily representable
@@ -203,12 +205,16 @@ int pwm_config(struct pwm_device *pwm, int duty_ns, int period_ns)
 		} else
 			tin_rate = clk_get_rate(pwm->clk);
 
+		/* Do a manual update if the period is initalized. */
+		if (pwm->period_ns <= 0)
+			do_manual_update = 1;
 		pwm->period_ns = period_ns;
 
 		pwm_dbg(pwm, "tin_rate=%lu\n", tin_rate);
 
 		tin_ns = NS_IN_SEC / tin_rate;
 		tcnt = period_ns / tin_ns;
+		__raw_writel(tcnt, S3C2410_TCNTB(pwm->pwm_id));
 	} else
 		tin_ns = NS_IN_SEC / clk_get_rate(pwm->clk);
 
@@ -231,25 +237,20 @@ int pwm_config(struct pwm_device *pwm, int duty_ns, int period_ns)
 	local_irq_save(flags);
 
 	__raw_writel(tcmp, S3C2410_TCMPB(pwm->pwm_id));
-	__raw_writel(tcnt, S3C2410_TCNTB(pwm->pwm_id));
 
 	tcon = __raw_readl(S3C2410_TCON);
-	pwm_was_enabled = (tcon & pwm_tcon_start(pwm)) != 0;
+	if (!(tcon & pwm_tcon_autoreload(pwm)) || !(tcon & pwm_tcon_start(pwm)))
+		do_manual_update = 1;
 
-	/* Ensure manual update is off before turning it on. */
-	tcon &= ~pwm_tcon_manulupdate(pwm);
-	tcon &= ~pwm_tcon_start(pwm);
-	__raw_writel(tcon, S3C2410_TCON);
-
-	tcon |= pwm_tcon_manulupdate(pwm);
-	tcon |= pwm_tcon_autoreload(pwm);
-	__raw_writel(tcon, S3C2410_TCON);
-
-	tcon &= ~pwm_tcon_manulupdate(pwm);
-	__raw_writel(tcon, S3C2410_TCON);
-
-	if (pwm_was_enabled) {
-		tcon |= pwm_tcon_start(pwm);
+	if (do_manual_update) {
+		/* Ensure manual update is off before turning it on. */
+		if (tcon & pwm_tcon_manulupdate(pwm)) {
+			tcon &= ~pwm_tcon_manulupdate(pwm);
+			__raw_writel(tcon, S3C2410_TCON);
+		}
+		tcon |= pwm_tcon_manulupdate(pwm);
+		__raw_writel(tcon, S3C2410_TCON);
+		tcon &= ~pwm_tcon_manulupdate(pwm);
 		__raw_writel(tcon, S3C2410_TCON);
 	}
 
