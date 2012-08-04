@@ -18,6 +18,7 @@
 #include <linux/delay.h>
 #include <linux/serial_core.h>
 #include <linux/io.h>
+#include <linux/console.h>
 
 #include <asm/cacheflush.h>
 #include <asm/suspend.h>
@@ -47,6 +48,9 @@ extern void printascii(const char *);
 
 void s3c_pm_dbg(const char *fmt, ...)
 {
+	if (console_suspend_enabled)
+		return;
+
 	va_list va;
 	char buff[256];
 
@@ -89,6 +93,10 @@ static void s3c_pm_save_uart(unsigned int uart, struct pm_uart_save *save)
 	if (pm_uart_udivslot)
 		save->udivslot = __raw_readl(regs + S3C2443_DIVSLOT);
 
+	if (soc_is_exynos5250()) {
+		save->uintp = __raw_readl(regs + S3C64XX_UINTP);
+		save->uintm = __raw_readl(regs + S3C64XX_UINTM);
+	}
 	S3C_PMDBG("UART[%d]: ULCON=%04x, UCON=%04x, UFCON=%04x, UBRDIV=%04x\n",
 		  uart, save->ulcon, save->ucon, save->ufcon, save->ubrdiv);
 }
@@ -116,6 +124,11 @@ static void s3c_pm_restore_uart(unsigned int uart, struct pm_uart_save *save)
 
 	if (pm_uart_udivslot)
 		__raw_writel(save->udivslot, regs + S3C2443_DIVSLOT);
+
+	if (soc_is_exynos5250()) {
+		__raw_writel(save->uintp, regs + S3C64XX_UINTP);
+		__raw_writel(save->uintm, regs + S3C64XX_UINTM);
+	}
 }
 
 static void s3c_pm_restore_uarts(void)

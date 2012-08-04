@@ -98,6 +98,8 @@ struct pm_uart_save {
 	u32	umcon;
 	u32	ubrdiv;
 	u32	udivslot;
+	u32	uintp;
+	u32	uintm;
 };
 
 /* helper functions to save/restore lists of registers. */
