@@ -65,7 +65,7 @@
 
 #define MALI_DVFS_DEBUG 0
 #define MALI_DVFS_START_MAX_STEP 1
-#define MALI_DVFS_STEP 6
+#define MALI_DVFS_STEP 7
 #define MALI_DVFS_KEEP_STAY_CNT 10
 
 #define HZ_IN_MHZ            (1000000)
@@ -321,6 +321,7 @@ static int kbase_platform_power_clock_init(kbase_device *kbdev)
 	/* Turn on G3D clock */
 	clk_g3d = clk_get(dev, "g3d");
 	if(IS_ERR(clk_g3d)) {
+		clk_g3d = NULL;
 		OSK_PRINT_ERROR(OSK_BASE_PM, "failed to clk_get [clk_g3d]\n");
 		/* chrome linux does not have this clock */
 	}
@@ -580,7 +581,7 @@ static ssize_t mali_sysfs_show_clock(struct device *dev,
 	ret += snprintf(buf+ret, PAGE_SIZE-ret, "Current sclk_g3d[G3D_BLK] = %dMhz", clkrate/1000000);
 
 	/* To be revised  */
-	ret += snprintf(buf+ret, PAGE_SIZE-ret, "\nPossible settings : 533, 450, 400, 266, 160, 100Mhz");
+	ret += snprintf(buf+ret, PAGE_SIZE-ret, "\nPossible settings : 533, 450, 400, 350, 266, 160, 100Mhz");
 	if (ret < PAGE_SIZE - 1)
 		ret += snprintf(buf+ret, PAGE_SIZE-ret, "\n");
 	else
@@ -624,6 +625,9 @@ static ssize_t mali_sysfs_set_clock(struct device *dev,
 	} else if (sysfs_streq("400", buf)) {
 		kbase_platform_set_voltage( dev, 1100000 );
 		kbase_platform_dvfs_set_clock(kbdev, 400);
+	} else if (sysfs_streq("350", buf)) {
+		kbase_platform_set_voltage(dev, 1075000);
+		kbase_platform_dvfs_set_clock(kbdev, 350);
 	} else if (sysfs_streq("266", buf)) {
 		kbase_platform_set_voltage( dev, 937500);
 		kbase_platform_dvfs_set_clock(kbdev, 266);
@@ -1120,12 +1124,13 @@ static ssize_t mali_sysfs_set_lock_dvfs(struct device *dev,
 	if (!kbdev)
 		return -ENODEV;
 
-#if (MALI_DVFS_STEP == 6)
 	if (sysfs_streq("533", buf)) {
 		mali_dvfs_freq_unlock();
 	} else if (sysfs_streq("450", buf)) {
-		mali_dvfs_freq_lock(4);
+		mali_dvfs_freq_lock(5);
 	} else if (sysfs_streq("400", buf)) {
+		mali_dvfs_freq_lock(4);
+	} else if (sysfs_streq("350", buf)) {
 		mali_dvfs_freq_lock(3);
 	} else if (sysfs_streq("266", buf)) {
 		mali_dvfs_freq_lock(2);
@@ -1135,21 +1140,9 @@ static ssize_t mali_sysfs_set_lock_dvfs(struct device *dev,
 		mali_dvfs_freq_lock(0);
 	} else {
 		dev_err(dev, "set_clock: invalid value\n");
-		dev_err(dev, "Possible settings : 450, 400, 266, 160, 100, If you want to unlock : 533\n");
+		dev_err(dev, "Possible settings : 450, 400, 350, 266, 160, 100, If you want to unlock : 533\n");
 		return -ENOENT;
 	}
-#elif (MALI_DVFS_STEP == 2)
-	if (sysfs_streq("533", buf)) {
-		mali_dvfs_freq_unlock();
-	} else if (sysfs_streq("266", buf)) {
-		mali_dvfs_freq_lock(0);
-	} else {
-		dev_err(dev, "set_clock: invalid value\n");
-		dev_err(dev, "Possible settings : 450, 400, 266, 160, 100, If you want to unlock : 533\n");
-		return -ENOENT;
-	}
-#endif /* MALI_DVFS_STEP */
-
 	return count;
 }
 DEVICE_ATTR(dvfs_lock, S_IRUGO|S_IWUSR, mali_sysfs_show_lock_dvfs,
@@ -1330,7 +1323,8 @@ typedef struct _mali_dvfs_status_type{
 	kbase_device *kbdev;
 	int step;
 	int utilisation;
-	int keepcnt;
+	int up_keepcnt;
+	int down_keepcnt;
 	uint noutilcnt;
 #ifdef CONFIG_T6XX_DVFS_FREQ_LOCK
 	int upper_lock;
@@ -1345,21 +1339,18 @@ osk_spinlock mali_dvfs_spinlock;
 
 /*dvfs status*/
 static mali_dvfs_status mali_dvfs_status_current;
-static const mali_dvfs_info mali_dvfs_infotbl[MALI_DVFS_STEP]=
-{
-#if (MALI_DVFS_STEP == 6)
-	{937500/*750000*/, 100, 0, 40},
-	{937500/*81250*/, 160, 30, 60},
-	{937500, 266, 50, 70},
-	{1100000, 400, 60, 80},
-	{1150000, 450, 70, 90},
-	{1250000, 533, 80, 100}
-#elif (MALI_DVFS_STEP == 2)
-	{937500, 266, 0, 55},
-	{1250000, 533, 45, 100}
-#else /* MALI_DVFS_STEP */
+static mali_dvfs_info mali_dvfs_infotbl[MALI_DVFS_STEP] = {
+#if (MALI_DVFS_STEP == 7)
+	{912500, 100, 0, 89},
+	{925000, 160, 48, 89},
+	{1025000, 266, 51, 89},
+	{1075000, 350, 70, 94},
+	{1125000, 400, 94, 99},
+	{1150000, 450, 94, 99},
+	{1250000, 533, 99, 100}
+#else
 #error no table
-#endif /* MALI_DVFS_STEP */
+#endif
 };
 
 static void kbase_platform_dvfs_set_vol(unsigned int vol)
@@ -1472,42 +1463,63 @@ void kbase_platform_dvfs_set_level(int level)
 static void mali_dvfs_event_proc(struct work_struct *w)
 {
 	mali_dvfs_status dvfs_status;
+	int allow_up_cnt = 2;
+	int allow_down_cnt = 10;
 
 	osk_spinlock_lock(&mali_dvfs_spinlock);
 	dvfs_status = mali_dvfs_status_current;
 	osk_spinlock_unlock(&mali_dvfs_spinlock);
 
 #if MALI_DVFS_START_MAX_STEP
-	/*If no input is for longtime, first step will be max step. */
-	if (dvfs_status.utilisation > 10 && dvfs_status.noutilcnt > 20) {
+	 /*If no input is keeping for longtime, first step will be max step. */
+	 if (dvfs_status.noutilcnt > 20 && dvfs_status.utilisation > 0)
 		dvfs_status.step=MALI_DVFS_STEP-2;
-		dvfs_status.utilisation = 100;
-	}
+
 #endif /* MALI_DVFS_START_MAX_STEP */
+
+	if (dvfs_status.utilisation == 100) {
+		allow_up_cnt = 1;
+	} else if (mali_dvfs_infotbl[dvfs_status.step].clock < 266) {
+		allow_up_cnt = 2;
+	} else if (mali_dvfs_infotbl[dvfs_status.step].clock == 266) {
+		allow_up_cnt = 5;
+	} else {
+		allow_up_cnt = 3;
+		allow_down_cnt = 2;
+	}
+
 
 	if (dvfs_status.utilisation > mali_dvfs_infotbl[dvfs_status.step].max_threshold)
 	{
-		OSK_ASSERT(dvfs_status.step < MALI_DVFS_STEP);
-		dvfs_status.step++;
-		dvfs_status.keepcnt=0;
-	}else if ((dvfs_status.step>0) &&
-	          (dvfs_status.utilisation < mali_dvfs_infotbl[dvfs_status.step].min_threshold)) {
-		dvfs_status.keepcnt++;
-		if (dvfs_status.keepcnt > MALI_DVFS_KEEP_STAY_CNT)
+			dvfs_status.up_keepcnt++;
+			dvfs_status.down_keepcnt = 0;
+			if (dvfs_status.up_keepcnt > allow_up_cnt) {
+				dvfs_status.step++;
+				dvfs_status.up_keepcnt = 0;
+				OSK_ASSERT(dvfs_status.step < MALI_DVFS_STEP);
+			}
+	} else if ((dvfs_status.step > 0) && (dvfs_status.utilisation <
+			mali_dvfs_infotbl[dvfs_status.step].min_threshold)) {
+		dvfs_status.down_keepcnt++;
+		dvfs_status.up_keepcnt = 0;
+		if (dvfs_status.down_keepcnt > allow_down_cnt)
 		{
 			OSK_ASSERT(dvfs_status.step > 0);
 			dvfs_status.step--;
-			dvfs_status.keepcnt=0;
+			dvfs_status.down_keepcnt = 0;
 		}
 	}else{
-		dvfs_status.keepcnt=0;
+		dvfs_status.up_keepcnt = 0;
+		dvfs_status.down_keepcnt = 0;
 	}
 
 #ifdef CONFIG_T6XX_DVFS_FREQ_LOCK
-	if ((dvfs_status.upper_lock > 0)&&(dvfs_status.step > dvfs_status.upper_lock)) {
+	if ((dvfs_status.upper_lock >= 0) &&
+		(dvfs_status.step > dvfs_status.upper_lock)) {
 		dvfs_status.step = dvfs_status.upper_lock;
-		if ((dvfs_status.under_lock > 0)&&(dvfs_status.under_lock > dvfs_status.upper_lock)) {
-			dvfs_status.under_lock = dvfs_status.upper_lock;
+		if ((dvfs_status.under_lock > 0) &&
+			(dvfs_status.under_lock > dvfs_status.upper_lock)) {
+				dvfs_status.under_lock = dvfs_status.upper_lock;
 		}
 	}
 	if (dvfs_status.under_lock > 0) {
@@ -1516,7 +1528,8 @@ static void mali_dvfs_event_proc(struct work_struct *w)
 	}
 #endif /* CONFIG_T6XX_DVFS_FREQ_LOCK */
 
-	kbase_platform_dvfs_set_level(dvfs_status.step);
+	if (kbasep_pm_metrics_isactive(dvfs_status.kbdev))
+		kbase_platform_dvfs_set_level(dvfs_status.step);
 
 #if MALI_DVFS_START_MAX_STEP
 	if (dvfs_status.utilisation == 0) {
@@ -1527,10 +1540,13 @@ static void mali_dvfs_event_proc(struct work_struct *w)
 #endif /* MALI_DVFS_START_MAX_STEP */
 
 #if MALI_DVFS_DEBUG
-	printk("[mali_dvfs] utilisation: %d  step: %d[%d,%d] cnt: %d\n",
+	 printk(KERN_DEBUG "[mali_dvfs] utilisation: %d step: %d[%d,%d] cnt: %d/%d vsync %d\n",
 	       dvfs_status.utilisation, dvfs_status.step,
 	       mali_dvfs_infotbl[dvfs_status.step].min_threshold,
-	       mali_dvfs_infotbl[dvfs_status.step].max_threshold, dvfs_status.keepcnt);
+	       mali_dvfs_infotbl[dvfs_status.step].max_threshold,
+	       dvfs_status.up_keepcnt, dvfs_status.down_keepcnt,
+	       dvfs_status.kbdev->pm.metrics.vsync_hit);
+
 #endif /* MALI_DVFS_DEBUG */
 
 	osk_spinlock_lock(&mali_dvfs_spinlock);
@@ -1750,6 +1766,10 @@ void kbase_platform_dvfs_set_clock(kbase_device *kbdev, int freq)
 		case 400:
 			gpll_rate = 800000000;
 			aclk_400_rate = 400000000;
+			break;
+		case 350:
+			gpll_rate = 1400000000;
+			aclk_400_rate = 350000000;
 			break;
 		case 266:
 			gpll_rate = 800000000;
