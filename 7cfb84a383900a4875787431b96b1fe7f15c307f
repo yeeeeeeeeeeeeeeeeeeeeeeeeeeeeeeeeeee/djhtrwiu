@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//5lc\u003d",
+        "filename": "sound/pci/hda/hda_codec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5544,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-08T00:40:34Z",
+      "side": 1,
+      "message": "I wonder why this is even a config option in general, it seems like there\u0027s really little use in ever turning it off.\n\nI suggest moving power_count (or all members of that section) outside of the ifdef in the struct definition instead, and thus avoid an ifdef here in the code.",
+      "revId": "7cfb84a383900a4875787431b96b1fe7f15c307f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
