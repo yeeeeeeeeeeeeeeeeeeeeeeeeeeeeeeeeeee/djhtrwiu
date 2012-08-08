@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//4lc\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000356
+      },
+      "writtenOn": "2012-08-08T23:40:10Z",
+      "side": 1,
+      "message": "270ms",
+      "revId": "6d7962d82fa11eab640c4d241a1a3e0613796933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
