@@ -16,6 +16,24 @@
       "revId": "7cfb84a383900a4875787431b96b1fe7f15c307f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//5jI\u003d",
+        "filename": "sound/pci/hda/hda_codec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5544,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-08T02:41:10Z",
+      "side": 1,
+      "message": "I think this option remains for codecs that make too many nasty noises when suspended/resumed.\n\nIf I pull out power_count then I\u0027ll end up having to do something like this in init:\n\n#ifndef CONFIG_SND_HDA_POWER_SAVE\npower_count \u003d 1;\n#endif\n\nwhich feels more gross than this ifdef does.",
+      "parentUuid": "AAAAPH//5lc\u003d",
+      "revId": "7cfb84a383900a4875787431b96b1fe7f15c307f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
