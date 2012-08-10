@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//2ew\u003d",
+        "filename": "drivers/base/kds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-08-10T18:18:43Z",
+      "side": 1,
+      "message": "can we avoid duplication that code ?\nand always use wait_event_interruptible_timeout (with MAX_SCHEDULE_TIMEOUT when we have no timeout)",
+      "revId": "3ecf1605013d2435a03c7ba492101779ae0ba070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
