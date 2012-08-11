@@ -2276,14 +2276,18 @@ static int mxt_set_regs(struct mxt_data *data, u8 type, u8 instance,
 
 static void mxt_start(struct mxt_data *data)
 {
-	/* Touch enable */
+	/* Perform touch surface recalibration */
+	mxt_write_object(data, MXT_GEN_COMMAND_T6, 0, MXT_COMMAND_CALIBRATE, 1);
+	msleep(MXT_CAL_TIME);
+
+	/* Enable touch reporting */
 	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL, 0x83);
 }
 
 static void mxt_stop(struct mxt_data *data)
 {
-	/* Touch disable */
-	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL, 0);
+	/* Disable touch reporting */
+	mxt_write_object(data, MXT_TOUCH_MULTI_T9, 0, MXT_TOUCH_CTRL, 0x81);
 }
 
 static int mxt_input_open(struct input_dev *dev)
