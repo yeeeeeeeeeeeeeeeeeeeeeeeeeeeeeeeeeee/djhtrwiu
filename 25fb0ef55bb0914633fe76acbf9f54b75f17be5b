@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//10w\u003d",
+        "filename": "drivers/i2c/busses/i2c-s3c2410.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-13T16:18:49Z",
+      "side": 1,
+      "message": "i2c_lock_adapter might sleep, I\u0027m not sure that\u0027s ok to do here?\n\nAlso, this no longer disables interrupts. I didn\u0027t see motivation in the commit message that it\u0027s ok to no longer do.",
+      "revId": "25fb0ef55bb0914633fe76acbf9f54b75f17be5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
