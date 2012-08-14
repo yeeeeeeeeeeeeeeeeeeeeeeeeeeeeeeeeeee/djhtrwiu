@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPH//0hw\u003d",
+        "filename": "drivers/base/kds.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2012-08-14T15:55:11Z",
+      "side": 1,
+      "message": "At the moment we prioritize the functional correctness of the code. We will rework the whole kernel part to comply with the Linux coding standards in the future. For efficiency reasons we will rework all in once both the GPU specific part and the driver/base part. So at the moment please accept it as it is.",
+      "parentUuid": "AAAAPH//0vc\u003d",
+      "revId": "ef24e296994061a9c269c1f57e3d219490c0e298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//0vY\u003d",
         "filename": "drivers/base/kds.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2012-08-14T07:55:39Z",
       "side": 1,
       "message": "\u003e 80 chars",
+      "revId": "ef24e296994061a9c269c1f57e3d219490c0e298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//0hs\u003d",
+        "filename": "drivers/base/kds.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1001783
+      },
+      "writtenOn": "2012-08-14T15:55:11Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "AAAAPH//0vY\u003d",
       "revId": "ef24e296994061a9c269c1f57e3d219490c0e298",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
