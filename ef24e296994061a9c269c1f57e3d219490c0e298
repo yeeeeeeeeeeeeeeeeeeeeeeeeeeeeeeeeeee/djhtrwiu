@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPH//0vc\u003d",
+        "filename": "drivers/base/kds.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-08-14T07:55:39Z",
+      "side": 1,
+      "message": "\u003e 80 chars",
+      "revId": "ef24e296994061a9c269c1f57e3d219490c0e298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPH//0vY\u003d",
+        "filename": "drivers/base/kds.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-08-14T07:55:39Z",
+      "side": 1,
+      "message": "\u003e 80 chars",
+      "revId": "ef24e296994061a9c269c1f57e3d219490c0e298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
