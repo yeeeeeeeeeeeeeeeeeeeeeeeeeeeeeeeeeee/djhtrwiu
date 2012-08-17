@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//+2w\u003d",
+        "filename": "drivers/base/kds.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-08-17T16:47:12Z",
+      "side": 1,
+      "message": "the problem with this is pre-commit checks generate complaints that have to be bypassed; this in turn shuts off checks that are worth enforcing",
+      "parentUuid": "AAAAPH//0hw\u003d",
+      "revId": "ef24e296994061a9c269c1f57e3d219490c0e298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//0vY\u003d",
         "filename": "drivers/base/kds.c",
         "patchSetId": 2
@@ -66,6 +84,23 @@
       "side": 1,
       "message": "same as above",
       "parentUuid": "AAAAPH//0vY\u003d",
+      "revId": "ef24e296994061a9c269c1f57e3d219490c0e298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+2g\u003d",
+        "filename": "include/linux/kds.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-08-17T16:47:12Z",
+      "side": 1,
+      "message": "s/with/without//",
       "revId": "ef24e296994061a9c269c1f57e3d219490c0e298",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
