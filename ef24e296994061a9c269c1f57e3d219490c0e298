@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAPX//+2M\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-08-17T16:48:43Z",
+      "side": 1,
+      "message": "this is insufficient; please describe your testing and add the issue #",
+      "revId": "ef24e296994061a9c269c1f57e3d219490c0e298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPH//0vc\u003d",
         "filename": "drivers/base/kds.c",
         "patchSetId": 2
