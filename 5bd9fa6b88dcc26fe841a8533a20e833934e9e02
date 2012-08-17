@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX//+sQ\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T19:00:59Z",
+      "side": 1,
+      "message": "You\u0027ll get a compile fail here--these functions aren\u0027t defined until the next CL.\n\nI\u0027m just going to squash this and the next CL together.  I don\u0027t think they need to be logically separate for any reason.",
+      "revId": "5bd9fa6b88dcc26fe841a8533a20e833934e9e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//+sM\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-17T19:00:59Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right way to do it.  See my next patch.",
+      "revId": "5bd9fa6b88dcc26fe841a8533a20e833934e9e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
