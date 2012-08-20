@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAPX//8yo\u003d",
+        "filename": "drivers/mmc/host/sdhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "General quirks for the Broadcom part.  I thought the various *_32BIT_* ones were enforced by the OS, but they\u0027re being set just in case.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8yg\u003d",
+        "filename": "drivers/mmc/host/sdhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "This set is used for the part number in most machines.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8yc\u003d",
+        "filename": "drivers/mmc/host/sdhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "And this set is specific to this design.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//81M\u003d",
         "filename": "drivers/mmc/host/sdhci-pci.c",
         "patchSetId": 1
@@ -13,6 +64,108 @@
       "writtenOn": "2012-08-20T22:00:08Z",
       "side": 1,
       "message": "This looks fine to me. Subsystem vendor/device id is intended to be specific to the board/circuit/add-on card the device is being used in.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8xk\u003d",
+        "filename": "drivers/mmc/host/sdhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "This block may need to be duplicated if the same design has different subvendor/subdevice IDs somewhere.  Also, the prevailing style seems to be to define a macro at the top rather than include magic numbers here.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8xg\u003d",
+        "filename": "drivers/mmc/host/sdhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "\"Fully working\" designs would fall through to this one.  This case is not well supported at this time as development is concentrating on the Parrot case.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8z4\u003d",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "This isn\u0027t actually needed for lines 1100-1103, so a mimimum change would use the return value of sdhci_readw() directly.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8zU\u003d",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "Crazy magic numbers here - these are nonstandard undocumented Broadcom specific registers.  It\u0027s also likely that this does not need to be done for Parrot.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8z0\u003d",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "Refer to comment on line 1075",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8zc\u003d",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "This (and the next) is a new change which assumes that outside of the UHS disable quirk that there can be a SDHCI \u003e\u003d 3.0 implementation that does not support any UHS mode.  This may be a requirement of SDHCI 3.0.",
       "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +206,58 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//8xE\u003d",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "This is mostly a \"poke it this way and it works\" block originating elsewhere.  This code is actually not encountered in the current tests as it\u0027s specific to 1.8V UHS code.  We should discuss if these should be removed on the call tomorrow.",
+      "parentUuid": "AAAAPX//80k\u003d",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8z8\u003d",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "There should be a \"correct\" macro to use for this value.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8zI\u003d",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "The changes here are also not required by Parrot.  These \"fix\" the tuning command to actually perform the transfer of the tuning block.  This requirement appears to be Broadcom-specific quirk AND only used in the fastest of the UHS modes.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//80U\u003d",
         "filename": "drivers/mmc/host/sdhci.c",
         "patchSetId": 1
@@ -70,6 +275,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAPX//8zA\u003d",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2679,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "1.8v support for SD is UHS specific.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPX//80A\u003d",
         "filename": "include/linux/mmc/sdhci.h",
         "patchSetId": 1
@@ -81,6 +303,24 @@
       "writtenOn": "2012-08-20T22:00:08Z",
       "side": 1,
       "message": "Already commented on this name not being acceptable for upstream inclusion. Understand this is \"temporary\" - good enough to test with but not commit to any production code base.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8xA\u003d",
+        "filename": "include/linux/mmc/sdhci.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002008
+      },
+      "writtenOn": "2012-08-20T22:20:30Z",
+      "side": 1,
+      "message": "Yeah, this is a topic for the call tommow as well.",
+      "parentUuid": "AAAAPX//80A\u003d",
       "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
