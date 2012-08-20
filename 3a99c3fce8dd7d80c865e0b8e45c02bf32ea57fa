@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX//81M\u003d",
+        "filename": "drivers/mmc/host/sdhci-pci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 922,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-08-20T22:00:08Z",
+      "side": 1,
+      "message": "This looks fine to me. Subsystem vendor/device id is intended to be specific to the board/circuit/add-on card the device is being used in.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//80s\u003d",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-08-20T22:00:08Z",
+      "side": 1,
+      "message": "Can we have a better name than \"EXPERIMENTAL\" please?\nMaybe something with \"NO_UHS\" or \"MAX_SDR12\".",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//80k\u003d",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1651,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-08-20T22:00:08Z",
+      "side": 1,
+      "message": "Does this really work *instantly*? It\u0027s not just causing brown-outs to the part?\nNormally expect some udelay or mdelay after off and on commands so power rails stabilize.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//80U\u003d",
+        "filename": "drivers/mmc/host/sdhci.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2526,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-08-20T22:00:08Z",
+      "side": 1,
+      "message": "Whlie I prefer the white space here, upstream will not like having this in the same patch. plan on submitting a separate \"white space clean up\" patch as part of this series.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//80A\u003d",
+        "filename": "include/linux/mmc/sdhci.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-08-20T22:00:08Z",
+      "side": 1,
+      "message": "Already commented on this name not being acceptable for upstream inclusion. Understand this is \"temporary\" - good enough to test with but not commit to any production code base.",
+      "revId": "3a99c3fce8dd7d80c865e0b8e45c02bf32ea57fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
