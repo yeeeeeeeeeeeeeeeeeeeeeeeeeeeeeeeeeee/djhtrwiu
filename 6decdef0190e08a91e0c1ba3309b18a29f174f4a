@@ -69,6 +69,24 @@
       "revId": "6decdef0190e08a91e0c1ba3309b18a29f174f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8Fc\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-08-21T16:54:29Z",
+      "side": 1,
+      "message": "There is no passing-back-up-the-chain. Other platforms just return 0. To be honest, I don\u0027t think there\u0027s much point in having a return type at all -- if you come back you come back.\n\nSo, return 0 is as good as any other option. It\u0027s what OMAP does, for example.",
+      "parentUuid": "AAAAPX//8Kw\u003d",
+      "revId": "6decdef0190e08a91e0c1ba3309b18a29f174f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
