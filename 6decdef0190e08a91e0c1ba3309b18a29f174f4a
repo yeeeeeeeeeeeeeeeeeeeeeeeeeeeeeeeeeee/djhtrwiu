@@ -87,6 +87,24 @@
       "revId": "6decdef0190e08a91e0c1ba3309b18a29f174f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8Dg\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-21T17:08:53Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned about the case where something might be stuck and this condition isn\u0027t resolved by a retry - if we return success on suspend then powerm\u0027s retry loop will never shutdown the system so we could end up in an always powered state with the lid closed or while idle.  \n\nRight now we\u0027re assuming that the reason suspend failed was a race condition but its possible something else is going on.\n\ncpu_suspend does have a return value although I haven\u0027t looked to see how other boards handle it.  \n\nEither way can you add a log message here?  If we do end up in this situation it\u0027d be good to be able to detect it if a user files a bug report indicating their system failed to suspend.",
+      "parentUuid": "AAAAPX//8Fc\u003d",
+      "revId": "6decdef0190e08a91e0c1ba3309b18a29f174f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
