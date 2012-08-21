@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPX//8Ps\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-21T14:12:43Z",
+      "side": 1,
+      "message": "Are you using a machine with a 3g module?  I\u0027ve been told those have a higher failure rate.  Also if you have serial debugging turned off its more likely to fail.\n\nTo test this you can comment out cpu_do_idle and see if the system resume in a stable manner.  And then make sure that /sys/kernel/debug/suspend_stats shows the correct values.",
+      "revId": "6decdef0190e08a91e0c1ba3309b18a29f174f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPX//8Pw\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-21T14:12:43Z",
+      "side": 1,
+      "message": "arch/arm/plat-samsung/pm.c:s3c_pm_enter ignores the results of cpu_suspend(0, pm_cpu_sleep) so this return value won\u0027t be processed.\n\nAn actual error code of -EFOO would be a better return here too (-EINTR?) as it can be passed back up the chain.\n\nAnd based on discussion on the bug, is the only way for cpu_do_idle to fail a race condition with an interrupt coming in?",
+      "revId": "6decdef0190e08a91e0c1ba3309b18a29f174f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
