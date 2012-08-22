@@ -105,6 +105,24 @@
       "revId": "6decdef0190e08a91e0c1ba3309b18a29f174f4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn///l0\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001223
+      },
+      "writtenOn": "2012-08-22T08:46:04Z",
+      "side": 1,
+      "message": "I tested as suggested and it resumes stably. However, the suspend shows as a success in sysfs. That is not the expected behavior for powerm to function properly right ?",
+      "parentUuid": "AAAAPX//8Dg\u003d",
+      "revId": "6decdef0190e08a91e0c1ba3309b18a29f174f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
