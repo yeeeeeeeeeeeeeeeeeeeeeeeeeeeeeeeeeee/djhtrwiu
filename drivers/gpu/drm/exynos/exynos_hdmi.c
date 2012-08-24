@@ -130,10 +130,13 @@ struct hdmi_context {
 	unsigned int			default_bpp;
 	bool				hpd_handle;
 	bool				enabled;
+	bool				powered;
 
 	struct resource			*regs_res;
 	void __iomem			*regs;
-	unsigned int			irq;
+	unsigned int			external_irq;
+	unsigned int			internal_irq;
+	unsigned int			curr_irq;
 	struct workqueue_struct		*wq;
 	struct work_struct		hotplug_work;
 
@@ -145,6 +148,9 @@ struct hdmi_context {
 
 	struct hdmi_resources		res;
 	void				*parent_ctx;
+
+	void				(*cfg_hpd)(bool external);
+	int					(*get_hpd)(void);
 };
 
 /* HDMI Version 1.3 */
@@ -773,7 +779,14 @@ static int hdmi_v13_conf_index(struct drm_display_mode *mode)
 static bool hdmi_is_connected(void *ctx)
 {
 	struct hdmi_context *hdata = ctx;
-	u32 val = hdmi_reg_read(hdata, HDMI_HPD_STATUS);
+	u32 val = 0;
+
+	if (hdata->powered) {
+		val = hdmi_reg_read(hdata, HDMI_HPD_STATUS);
+	} else {
+		if (hdata->get_hpd)
+			val = hdata->get_hpd();
+	}
 
 	if (val)
 		return true;
@@ -874,11 +887,15 @@ static int hdmi_check_timing(void *ctx, void *timing)
 
 static int hdmi_display_power_on(void *ctx, int mode)
 {
+	struct hdmi_context *hdata = (struct hdmi_context *)ctx;
+
 	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
 
 	switch (mode) {
 	case DRM_MODE_DPMS_ON:
 		DRM_DEBUG_KMS("hdmi [on]\n");
+		if (!hdata->powered)
+			pm_runtime_get_sync(hdata->dev);
 		break;
 	case DRM_MODE_DPMS_STANDBY:
 		break;
@@ -886,6 +903,8 @@ static int hdmi_display_power_on(void *ctx, int mode)
 		break;
 	case DRM_MODE_DPMS_OFF:
 		DRM_DEBUG_KMS("hdmi [off]\n");
+		if (hdata->powered)
+			pm_runtime_put_sync(hdata->dev);
 		break;
 	default:
 		break;
@@ -1640,6 +1659,9 @@ static void hdmi_commit(void *ctx)
 {
 	struct hdmi_context *hdata = ctx;
 
+	if (!hdata->powered)
+		return;
+
 	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
 	hdmi_conf_apply(hdata);
 
@@ -1651,6 +1673,10 @@ static void hdmi_disable(void *ctx)
 	struct hdmi_context *hdata = ctx;
 
 	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
+
+	if (!hdata->powered) {
+		return;
+	}
 
 	if (hdata->enabled) {
 		hdmi_audio_control(hdata, false);
@@ -1676,6 +1702,7 @@ static struct exynos_hdmi_ops hdmi_ops = {
 /*
  * Handle hotplug events outside the interrupt handler proper.
  */
+
 static void hdmi_hotplug_func(struct work_struct *work)
 {
 	struct hdmi_context *hdata =
@@ -1692,23 +1719,84 @@ static irqreturn_t hdmi_irq_handler(int irq, void *arg)
 	struct hdmi_context *hdata = ctx->ctx;
 	u32 intc_flag;
 
-	intc_flag = hdmi_reg_read(hdata, HDMI_INTC_FLAG);
-	/* clearing flags for HPD plug/unplug */
-	if (intc_flag & HDMI_INTC_FLAG_HPD_UNPLUG) {
-		DRM_DEBUG_KMS("unplugged, handling:%d\n", hdata->hpd_handle);
-		hdmi_reg_writemask(hdata, HDMI_INTC_FLAG, ~0,
-			HDMI_INTC_FLAG_HPD_UNPLUG);
-	}
-	if (intc_flag & HDMI_INTC_FLAG_HPD_PLUG) {
-		DRM_DEBUG_KMS("plugged, handling:%d\n", hdata->hpd_handle);
-		hdmi_reg_writemask(hdata, HDMI_INTC_FLAG, ~0,
-			HDMI_INTC_FLAG_HPD_PLUG);
+	if (hdata->powered) {
+		intc_flag = hdmi_reg_read(hdata, HDMI_INTC_FLAG);
+		/* clearing flags for HPD plug/unplug */
+		if (intc_flag & HDMI_INTC_FLAG_HPD_UNPLUG) {
+			DRM_DEBUG_KMS("int unplugged, handling:%d\n",
+				hdata->hpd_handle);
+			hdmi_reg_writemask(hdata, HDMI_INTC_FLAG, ~0,
+				HDMI_INTC_FLAG_HPD_UNPLUG);
+		}
+		if (intc_flag & HDMI_INTC_FLAG_HPD_PLUG) {
+			DRM_DEBUG_KMS("int plugged, handling:%d\n",
+				hdata->hpd_handle);
+			hdmi_reg_writemask(hdata, HDMI_INTC_FLAG, ~0,
+				HDMI_INTC_FLAG_HPD_PLUG);
+		}
+	} else {
+		if (hdata->get_hpd())
+			DRM_DEBUG_KMS("ext plugged, handling:%d\n",
+				hdata->hpd_handle);
+		else
+			DRM_DEBUG_KMS("ext unplugged, handling:%d\n",
+				hdata->hpd_handle);
 	}
 
 	if (ctx->drm_dev && hdata->hpd_handle)
 		queue_work(hdata->wq, &hdata->hotplug_work);
 
 	return IRQ_HANDLED;
+}
+static int set_external_hpd_int(struct hdmi_context *hdata)
+{
+	int ret = 0;
+
+	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
+
+	if (hdata->cfg_hpd)
+		hdata->cfg_hpd(true);
+
+	/* irq change by TV power status */
+	if (hdata->curr_irq != hdata->external_irq) {
+		disable_irq(hdata->curr_irq);
+		free_irq(hdata->curr_irq, hdata->parent_ctx);
+	} else {
+		return ret;
+	}
+
+	hdata->curr_irq = hdata->external_irq;
+	ret = request_irq(hdata->curr_irq, hdmi_irq_handler,
+			IRQ_TYPE_EDGE_BOTH, "ext_hdmi", hdata->parent_ctx);
+
+	if (ret)
+		DRM_ERROR("external int request change failed %d.\n", ret);
+	return ret;
+}
+
+static int set_internal_hpd_int(struct hdmi_context *hdata)
+{
+	int ret = 0;
+
+	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
+
+	if (hdata->cfg_hpd)
+		hdata->cfg_hpd(false);
+
+	/* irq change by TV power status */
+	if (hdata->curr_irq != hdata->internal_irq) {
+		disable_irq(hdata->curr_irq);
+		free_irq(hdata->curr_irq, hdata->parent_ctx);
+	} else {
+		return ret;
+	}
+
+	hdata->curr_irq = hdata->internal_irq;
+	ret = request_irq(hdata->curr_irq, hdmi_irq_handler,
+			0, "int_hdmi", hdata->parent_ctx);
+	if (ret)
+		DRM_ERROR("internal int request change failed %d.\n", ret);
+	return ret;
 }
 
 static int __devinit hdmi_resources_init(struct hdmi_context *hdata)
@@ -1811,6 +1899,9 @@ static void hdmi_resource_poweron(struct hdmi_context *hdata)
 
 	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
 
+	set_internal_hpd_int(hdata);
+	hdata->powered = true;
+
 	/* turn HDMI power on */
 	regulator_bulk_enable(res->regul_count, res->regul_bulk);
 	/* power-on hdmi physical interface */
@@ -1823,6 +1914,7 @@ static void hdmi_resource_poweron(struct hdmi_context *hdata)
 	hdmi_conf_reset(hdata);
 	hdmi_conf_init(hdata);
 	hdmi_audio_init(hdata);
+
 }
 
 static void hdmi_resource_poweroff(struct hdmi_context *hdata)
@@ -1830,6 +1922,9 @@ static void hdmi_resource_poweroff(struct hdmi_context *hdata)
 	struct hdmi_resources *res = &hdata->res;
 
 	DRM_DEBUG_KMS("[%d] %s\n", __LINE__, __func__);
+
+	set_external_hpd_int(hdata);
+	hdata->powered = false;
 
 	/* turn clocks off */
 	clk_disable(res->sclk_hdmi);
@@ -1888,7 +1983,7 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	struct hdmi_context *hdata;
 	struct exynos_drm_hdmi_pdata *pdata;
 	struct resource *res;
-	int ret;
+	int ret, gpio_state;
 
 	DRM_DEBUG_KMS("[%d]\n", __LINE__);
 
@@ -1920,7 +2015,10 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	hdata->default_win = pdata->default_win;
 	hdata->default_timing = &pdata->timing;
 	hdata->default_bpp = pdata->bpp;
+	hdata->cfg_hpd = pdata->cfg_hpd;
+	hdata->get_hpd = pdata->get_hpd;
 	hdata->dev = dev;
+	hdata->powered = true;
 
 	ret = hdmi_resources_init(hdata);
 	if (ret) {
@@ -1973,6 +2071,17 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 		DRM_ERROR("get interrupt resource failed.\n");
 		ret = -ENXIO;
 		goto err_hdmiphy;
+	} else {
+		hdata->internal_irq = res->start;
+	}
+
+	res = platform_get_resource(pdev, IORESOURCE_IRQ, 1);
+	if (res == NULL) {
+		DRM_ERROR("get external interrupt resource failed.");
+		ret = -ENXIO;
+		goto err_hdmiphy;
+	} else {
+		hdata->external_irq = res->start;
 	}
 
 	/* create workqueue and hotplug work */
@@ -1985,27 +2094,25 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	}
 	INIT_WORK(&hdata->hotplug_work, hdmi_hotplug_func);
 
-	/* register hpd interrupt */
-	ret = request_irq(res->start, hdmi_irq_handler, 0, "drm_hdmi",
-				drm_hdmi_ctx);
-	if (ret) {
-		DRM_ERROR("request interrupt failed.\n");
-		goto err_workqueue;
-	}
-	hdata->irq = res->start;
-
 	/* Attach HDMI Driver to common hdmi. */
 	exynos_hdmi_drv_attach(drm_hdmi_ctx);
 
 	/* register specific callbacks to common hdmi. */
 	exynos_hdmi_ops_register(&hdmi_ops);
 
-	hdmi_resource_poweron(hdata);
+	pm_runtime_enable(dev);
+	pm_runtime_get_sync(dev);
+
+	if (hdata->get_hpd)
+		gpio_state = hdata->get_hpd();
+
+	if (!gpio_state) {
+		pm_runtime_put_sync(dev);
+		DRM_DEBUG_KMS("gpio state is low. powering off!\n");
+	}
 
 	return 0;
 
-err_workqueue:
-	destroy_workqueue(hdata->wq);
 err_hdmiphy:
 	i2c_del_driver(&hdmiphy_driver);
 err_ddc:
@@ -2032,8 +2139,8 @@ static int __devexit hdmi_remove(struct platform_device *pdev)
 
 	hdmi_resource_poweroff(hdata);
 
-	disable_irq(hdata->irq);
-	free_irq(hdata->irq, hdata);
+	disable_irq(hdata->curr_irq);
+	free_irq(hdata->curr_irq, hdata);
 
 	cancel_work_sync(&hdata->hotplug_work);
 	destroy_workqueue(hdata->wq);
