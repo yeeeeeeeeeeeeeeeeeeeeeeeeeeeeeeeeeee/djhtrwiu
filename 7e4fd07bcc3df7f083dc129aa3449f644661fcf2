@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//8io\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-24T22:20:56Z",
+      "side": 1,
+      "message": "would be cleaner to use a list, or you could just have one and print an error if \u003e 1 is found now since the owner of the pointer is setting it in this patchset.",
+      "revId": "7e4fd07bcc3df7f083dc129aa3449f644661fcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//8iE\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-24T22:20:56Z",
+      "side": 1,
+      "message": "I think you wanted plugin index \u003e\u003d 0 here.  But you can avoid this if you use a list or just have one.",
+      "revId": "7e4fd07bcc3df7f083dc129aa3449f644661fcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//8hg\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-24T22:20:56Z",
+      "side": 1,
+      "message": "return plugin_index instead of having ENOMEM in two places?",
+      "revId": "7e4fd07bcc3df7f083dc129aa3449f644661fcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//8hU\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-24T22:20:56Z",
+      "side": 1,
+      "message": "The combined return code is confusing to me.  what are you going to do with this value?  Seems like it is ignored by the caller, not sure it should be, if a format doesn\u0027t work an error should be reported.",
+      "revId": "7e4fd07bcc3df7f083dc129aa3449f644661fcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//8hQ\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2012-08-24T22:20:56Z",
+      "side": 1,
+      "message": "same comment as above for return value.",
+      "revId": "7e4fd07bcc3df7f083dc129aa3449f644661fcf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
