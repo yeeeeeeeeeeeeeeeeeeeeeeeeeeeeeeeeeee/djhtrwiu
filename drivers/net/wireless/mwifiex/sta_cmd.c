@@ -1182,7 +1182,11 @@ int mwifiex_sta_prepare_cmd(struct mwifiex_private *priv, uint16_t cmd_no,
 		ret = mwifiex_cmd_pcie_host_spec(priv, cmd_ptr, cmd_action);
 		break;
 	case HostCmd_CMD_802_11_SUBSCRIBE_EVENT:
+		BUG_ON(data_buf != &priv->async_subsc_evt_storage);
 		ret = mwifiex_cmd_802_11_subsc_evt(priv, cmd_ptr, data_buf);
+		memset(&priv->async_subsc_evt_storage,
+			0x00,
+			sizeof(struct mwifiex_ds_misc_subsc_evt));
 		break;
 	default:
 		dev_err(priv->adapter->dev,

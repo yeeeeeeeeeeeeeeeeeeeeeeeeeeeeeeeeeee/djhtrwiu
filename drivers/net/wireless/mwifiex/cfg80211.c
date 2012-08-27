@@ -776,29 +776,31 @@ static int mwifiex_cfg80211_set_cqm_rssi_config(struct wiphy *wiphy,
 						s32 rssi_thold, u32 rssi_hyst)
 {
 	struct mwifiex_private *priv = mwifiex_netdev_get_priv(dev);
-	struct mwifiex_ds_misc_subsc_evt subsc_evt;
+	struct mwifiex_ds_misc_subsc_evt *subsc_evt =
+						 &priv->async_subsc_evt_storage;
 
 	priv->cqm_rssi_thold = rssi_thold;
 	priv->cqm_rssi_hyst = rssi_hyst;
 
-	memset(&subsc_evt, 0x00, sizeof(struct mwifiex_ds_misc_subsc_evt));
-	subsc_evt.events = BITMASK_BCN_RSSI_LOW | BITMASK_BCN_RSSI_HIGH;
+	/* Ensure that we don't already have one of these messages in flight */
+	BUG_ON(0 != subsc_evt->action);
+	subsc_evt->events = BITMASK_BCN_RSSI_LOW | BITMASK_BCN_RSSI_HIGH;
 
 	/* Subscribe/unsubscribe low and high rssi events */
 	if (rssi_thold && rssi_hyst) {
-		subsc_evt.action = HostCmd_ACT_BITWISE_SET;
-		subsc_evt.bcn_l_rssi_cfg.abs_value = abs(rssi_thold);
-		subsc_evt.bcn_h_rssi_cfg.abs_value = abs(rssi_thold);
-		subsc_evt.bcn_l_rssi_cfg.evt_freq = 1;
-		subsc_evt.bcn_h_rssi_cfg.evt_freq = 1;
+		subsc_evt->action = HostCmd_ACT_BITWISE_SET;
+		subsc_evt->bcn_l_rssi_cfg.abs_value = abs(rssi_thold);
+		subsc_evt->bcn_h_rssi_cfg.abs_value = abs(rssi_thold);
+		subsc_evt->bcn_l_rssi_cfg.evt_freq = 1;
+		subsc_evt->bcn_h_rssi_cfg.evt_freq = 1;
 		return mwifiex_send_cmd_sync(priv,
 					     HostCmd_CMD_802_11_SUBSCRIBE_EVENT,
-					     0, 0, &subsc_evt);
+					     0, 0, subsc_evt);
 	} else {
-		subsc_evt.action = HostCmd_ACT_BITWISE_CLR;
+		subsc_evt->action = HostCmd_ACT_BITWISE_CLR;
 		return mwifiex_send_cmd_sync(priv,
 					     HostCmd_CMD_802_11_SUBSCRIBE_EVENT,
-					     0, 0, &subsc_evt);
+					     0, 0, subsc_evt);
 	}
 
 	return 0;
