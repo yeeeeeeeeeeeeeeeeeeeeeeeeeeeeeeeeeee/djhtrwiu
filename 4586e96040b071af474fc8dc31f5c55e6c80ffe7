@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//7ps\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-27T18:20:31Z",
+      "side": 1,
+      "message": "Great, thanks.",
+      "parentUuid": "AAAAPn//7uA\u003d",
+      "revId": "4586e96040b071af474fc8dc31f5c55e6c80ffe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//75c\u003d",
         "filename": "arch/arm/plat-samsung/pm.c",
         "patchSetId": 3
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//7po\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-27T18:20:31Z",
+      "side": 1,
+      "message": "True, was just hoping to see it explicitly be the same.",
+      "parentUuid": "AAAAPn//7uE\u003d",
+      "revId": "4586e96040b071af474fc8dc31f5c55e6c80ffe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//75Q\u003d",
         "filename": "arch/arm/plat-samsung/pm.c",
         "patchSetId": 3
@@ -101,6 +137,24 @@
       "side": 1,
       "message": "This one is a noop too unless CONFIG_SAMSUNG_PM_CHECK is enabled.",
       "parentUuid": "AAAAPn//75Q\u003d",
+      "revId": "4586e96040b071af474fc8dc31f5c55e6c80ffe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//7pk\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-27T18:20:31Z",
+      "side": 1,
+      "message": "Ok thanks.  I think the comment might still be wrong but it doesn\u0027t look relevant to this CL so no need to address here.",
+      "parentUuid": "AAAAPn//7uM\u003d",
       "revId": "4586e96040b071af474fc8dc31f5c55e6c80ffe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
