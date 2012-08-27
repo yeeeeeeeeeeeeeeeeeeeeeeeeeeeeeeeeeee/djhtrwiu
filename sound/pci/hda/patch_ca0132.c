@@ -735,6 +735,10 @@ struct ca0132_spec {
 	unsigned int scp_resp_data[4];
 	unsigned int scp_resp_count;
 
+	/* We use an extra substream for downloading dsp images. This is because
+	the real substream may be occupied by a user process during resume. */
+	struct snd_pcm_substream *dma_substream;
+
 	/* mixer and effects related */
 	unsigned char dmic_ctl;
 	int cur_out_type;
@@ -1991,6 +1995,156 @@ static int dma_convert_to_hda_format(
 	return 0;
 }
 
+/* This is modified from snd_pcm_attach_substream() */
+static int attach_substream(struct snd_pcm *pcm,
+			    int stream, int prefer_subdevice,
+			    struct snd_pcm_substream **rsubstream)
+{
+	struct snd_pcm_str * pstr;
+	struct snd_pcm_substream *substream;
+	struct snd_pcm_runtime *runtime;
+	size_t size;
+
+	if (snd_BUG_ON(!pcm || !rsubstream))
+		return -ENXIO;
+	*rsubstream = NULL;
+	pstr = &pcm->streams[stream];
+	if (pstr->substream == NULL || pstr->substream_count == 0)
+		return -ENODEV;
+
+	switch (stream) {
+	case SNDRV_PCM_STREAM_PLAYBACK:
+		if (pcm->info_flags & SNDRV_PCM_INFO_HALF_DUPLEX) {
+			for (substream = pcm->streams[SNDRV_PCM_STREAM_CAPTURE].substream; substream; substream = substream->next) {
+				if (SUBSTREAM_BUSY(substream))
+					return -EAGAIN;
+			}
+		}
+		break;
+	case SNDRV_PCM_STREAM_CAPTURE:
+		if (pcm->info_flags & SNDRV_PCM_INFO_HALF_DUPLEX) {
+			for (substream = pcm->streams[SNDRV_PCM_STREAM_PLAYBACK].substream; substream; substream = substream->next) {
+				if (SUBSTREAM_BUSY(substream))
+					return -EAGAIN;
+			}
+		}
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	if (prefer_subdevice >= 0) {
+		for (substream = pstr->substream; substream; substream = substream->next)
+			if (!SUBSTREAM_BUSY(substream) && substream->number == prefer_subdevice)
+				goto __ok;
+	}
+	for (substream = pstr->substream; substream; substream = substream->next)
+		if (!SUBSTREAM_BUSY(substream))
+			break;
+      __ok:
+	if (substream == NULL)
+		return -EAGAIN;
+
+	runtime = kzalloc(sizeof(*runtime), GFP_KERNEL);
+	if (runtime == NULL)
+		return -ENOMEM;
+
+	size = PAGE_ALIGN(sizeof(struct snd_pcm_mmap_status));
+	runtime->status = snd_malloc_pages(size, GFP_KERNEL);
+	if (runtime->status == NULL) {
+		kfree(runtime);
+		return -ENOMEM;
+	}
+	memset((void*)runtime->status, 0, size);
+
+	size = PAGE_ALIGN(sizeof(struct snd_pcm_mmap_control));
+	runtime->control = snd_malloc_pages(size, GFP_KERNEL);
+	if (runtime->control == NULL) {
+		snd_free_pages((void*)runtime->status,
+			       PAGE_ALIGN(sizeof(struct snd_pcm_mmap_status)));
+		kfree(runtime);
+		return -ENOMEM;
+	}
+	memset((void*)runtime->control, 0, size);
+
+	init_waitqueue_head(&runtime->sleep);
+	init_waitqueue_head(&runtime->tsleep);
+
+	runtime->status->state = SNDRV_PCM_STATE_OPEN;
+
+	substream->runtime = runtime;
+	substream->private_data = pcm->private_data;
+	substream->ref_count = 1;
+	pstr->substream_opened++;
+	*rsubstream = substream;
+	return 0;
+}
+
+/* This is modified from snd_pcm_detach_substream() */
+static void detach_substream(struct snd_pcm_substream *substream)
+{
+	struct snd_pcm_runtime *runtime;
+
+	if (PCM_RUNTIME_CHECK(substream))
+		return;
+	runtime = substream->runtime;
+	if (runtime->private_free != NULL)
+		runtime->private_free(runtime);
+	snd_free_pages((void*)runtime->status,
+		       PAGE_ALIGN(sizeof(struct snd_pcm_mmap_status)));
+	snd_free_pages((void*)runtime->control,
+		       PAGE_ALIGN(sizeof(struct snd_pcm_mmap_control)));
+	kfree(runtime->hw_constraints.rules);
+#ifdef CONFIG_SND_PCM_XRUN_DEBUG
+	if (runtime->hwptr_log)
+		kfree(runtime->hwptr_log);
+#endif
+	kfree(runtime);
+	substream->runtime = NULL;
+	substream->pstr->substream_opened--;
+}
+
+static int open_dma_substream(struct hda_codec *codec)
+{
+	struct snd_pcm *pcm = codec->pcm_info->pcm;
+	struct ca0132_spec *spec = codec->spec;
+	int err;
+
+	if (spec->dma_substream)
+		return 0;
+
+	/* We want to use the second substream, leaving the first one
+	   to user */
+	err = attach_substream(pcm, SNDRV_PCM_STREAM_PLAYBACK, 1,
+			       &spec->dma_substream);
+	if (err < 0) {
+		pr_err("attach_substream failed: %d\n", err);
+		return err;
+	}
+
+	err = azx_pcm_open(spec->dma_substream);
+	if (err < 0) {
+		pr_err("azx_pcm_open failed: %d\n", err);
+		detach_substream(spec->dma_substream);
+		spec->dma_substream = NULL;
+		return err;
+	}
+
+	return 0;
+}
+
+static void close_dma_substream(struct hda_codec *codec)
+{
+	struct ca0132_spec *spec = codec->spec;
+
+	if (!spec->dma_substream)
+		return;
+
+	azx_pcm_close(spec->dma_substream);
+	detach_substream(spec->dma_substream);
+	spec->dma_substream = NULL;
+}
+
 static int dma_init(
 		struct hda_codec *codec,
 		struct dma_engine **pp_dma,
@@ -1999,43 +2153,24 @@ static int dma_init(
 		unsigned int req_size)
 {
 	struct dma_engine *dma;
-	struct snd_pcm_substream *substream;
-	struct snd_pcm *pcm;
 	struct snd_pcm_runtime *runtime;
 	unsigned int bits;
 	snd_pcm_uframes_t frames;
+	struct ca0132_spec *spec = codec->spec;
+	int err = 0;
 
 	*pp_dma = NULL;
-	dma = kzalloc(sizeof(*dma), GFP_KERNEL);
-	memset((void *)dma, 0, sizeof(*dma));
 
+	err = open_dma_substream(codec);
+	if (err < 0)
+		return err;
+
+	dma = kzalloc(sizeof(*dma), GFP_KERNEL);
 	dma_convert_to_hda_format(stream_format, format);
 	dma->m_converter_format = *format;
+	dma->substream = spec->dma_substream;
 
-	dma->substream = NULL;
-	pcm = codec->pcm_info->pcm;
-	for (substream = pcm->streams[SNDRV_PCM_STREAM_PLAYBACK].substream;
-				substream; substream = substream->next) {
-		if (codec->pcm_info->pcm_type == HDA_PCM_TYPE_SPDIF)
-			continue;
-
-		if (!SUBSTREAM_BUSY(substream)) {
-			dma->substream = substream;
-			break;
-		}
-	}
-
-	if (NULL == dma->substream) {
-		kfree(dma);
-		return -1;
-	}
-
-	runtime = kzalloc(sizeof(*runtime), GFP_KERNEL);
-	memset((void *)runtime, 0, sizeof(*runtime));
-	dma->substream->runtime = runtime;
-	dma->substream->private_data = pcm->private_data;
-
-	azx_pcm_open(dma->substream);
+	runtime = dma->substream->runtime;
 	req_size = req_size * 2;
 	snd_pcm_lib_malloc_pages(dma->substream, req_size);
 
@@ -2136,9 +2271,6 @@ static unsigned int *dma_get_buffer_addr(struct dma_engine *dma)
 static int dma_free_buffer(struct dma_engine *dma)
 {
 	azx_pcm_hw_free(dma->substream);
-	azx_pcm_close(dma->substream);
-	kfree(dma->substream->runtime);
-	dma->substream->runtime = NULL;
 	return 0;
 }
 
@@ -3969,7 +4101,7 @@ static int ca0132_build_controls(struct hda_codec *codec)
  * PCM
  */
 static struct hda_pcm_stream ca0132_pcm_analog_playback = {
-	.substreams = 1,
+	.substreams = 2,
 	.channels_min = 2,
 	.channels_max = 6,
 	.ops = {
@@ -4512,6 +4644,7 @@ static void ca0132_free(struct hda_codec *codec)
 	snd_hda_sequence_write(codec, spec->base_exit_verbs);
 	ca0132_exit_chip(codec);
 	snd_hda_power_down(codec);
+	close_dma_substream(codec);
 	kfree(codec->spec);
 }
 
