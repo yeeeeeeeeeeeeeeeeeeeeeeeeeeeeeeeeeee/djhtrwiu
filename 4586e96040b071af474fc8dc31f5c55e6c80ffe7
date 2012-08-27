@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//75g\u003d",
+        "filename": "arch/arm/mach-exynos/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-27T14:47:56Z",
+      "side": 1,
+      "message": "Does this error work ok with no_console_suspend set?  When I was doing some testing with your patches for no_console_suspend and added printk\u0027s early on the resume path I\u0027d lock.",
+      "revId": "4586e96040b071af474fc8dc31f5c55e6c80ffe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//75c\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-27T14:47:56Z",
+      "side": 1,
+      "message": "Would it make more sense to just pass back the specific error from cpu_suspend?  Not a huge deal and can be changed later of we need to but makes more sense to me.",
+      "revId": "4586e96040b071af474fc8dc31f5c55e6c80ffe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//75Q\u003d",
+        "filename": "arch/arm/plat-samsung/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-27T14:47:56Z",
+      "side": 1,
+      "message": "The comment for this says \"check the CRCs after the restore event and free the memory used to hold them\".  From that it would seem like we\u0027re leaking memory but tracing the function I don\u0027t see anywhere that we actual free memory so it might be a stale comment or a bug elsewhere.   It looks like the actual free is in s3c_pm_check_cleanup which is called from s3c_pm_ops.finish\n\nI\u0027ve done some testing and verified that s3c_pm_finish is called in both success and failure cases so the crc\u0027s are being cleaned so I think this is just a comment bug that should be fixed.  The other functions that get skipped on the failure pass look like they\u0027re not needed (either noop functions or restore data that didn\u0027t get wiped).",
+      "revId": "4586e96040b071af474fc8dc31f5c55e6c80ffe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
