@@ -366,6 +366,9 @@ struct mxt_data {
 
 	/* config file name */
 	char *config_file;
+
+	ktime_t time_noise;
+	int current_id[32];
 };
 
 /* global root node of the atmel_mxt_ts debugfs directory. */
@@ -772,6 +775,11 @@ static void mxt_input_touch(struct mxt_data *data, struct mxt_message *message)
 	input_mt_report_slot_state(input_dev, MT_TOOL_FINGER,
 				   status & MXT_DETECT);
 
+	if (status & MXT_DETECT)
+		data->current_id[id] = 1;
+	else 
+		data->current_id[id] = 0;
+
 	if (status & MXT_DETECT) {
 		input_report_abs(input_dev, ABS_MT_POSITION_X, x);
 		input_report_abs(input_dev, ABS_MT_POSITION_Y, y);
@@ -781,11 +789,74 @@ static void mxt_input_touch(struct mxt_data *data, struct mxt_message *message)
 	}
 }
 
+
+static void mxt_release_all(struct mxt_data *data)
+{
+	struct device *dev = &data->client->dev;
+	struct input_dev *input_dev = data->input_dev;
+	int id = 0;
+	int update = 0;
+	dev_err(dev, "Release ALL");
+	for (id = 0; id < 10; id++) {
+		if (data->current_id[id]) {
+			input_mt_slot(input_dev, id);
+			input_mt_report_slot_state(input_dev, MT_TOOL_FINGER, false);
+			data->current_id[id] = 0;
+			update = 1;
+		}
+	}
+	if (update)
+		input_sync(data->input_dev);
+}
+
+static int mxt_check_noise(struct mxt_data *data,
+                           struct mxt_message* messages,
+                           int count)
+{
+	struct device *dev = &data->client->dev;
+
+	struct mxt_message *msg;
+	int ret;
+	int num = 0;
+	int invalid = 0;
+	
+	for (msg = messages; msg < &messages[count]; msg++) {
+		if (msg->reportid >= data->T9_reportid_min && msg->reportid <= data->T9_reportid_max) {
+			num++;
+		}
+		if (msg->reportid >= data->T9_reportid_min + 2 && msg->reportid <= data->T9_reportid_max) {
+			invalid = 1;
+		}
+	}
+
+	if (invalid) {
+		dev_err(dev, "Noise detected (%d)\n", num);
+//		disable_irq(data->irq);
+
+		/* Perform touch surface recalibration */
+		ret = mxt_write_object(data, MXT_GEN_COMMAND_T6, 0,
+				       MXT_COMMAND_CALIBRATE, 1);
+		if (ret)
+			dev_err(dev, "Can't re-calibrate\n");
+		else
+			dev_err(dev, "Re-calibrate\n");
+		msleep(MXT_CAL_TIME);
+//		enable_irq(data->irq);
+		data->time_noise = ktime_get();
+		mxt_release_all(data);
+		return 1;
+	}
+
+	return 0;
+}
+
 static int mxt_proc_messages(struct mxt_data *data, u8 count, bool report)
 {
 	struct device *dev = &data->client->dev;
 	struct mxt_message messages[count], *msg;
+	ktime_t time_now;
 	int ret;
+	long delta;
 	bool update_input;
 
 	ret = mxt_read_messages(data, count, messages);
@@ -795,6 +866,17 @@ static int mxt_proc_messages(struct mxt_data *data, u8 count, bool report)
 	}
 	if (!report)
 		return 0;
+
+	time_now = ktime_get();	
+	delta = ktime_to_ns(time_now) - ktime_to_ns(data->time_noise);
+	if (delta / 1000 < 2000000) {
+		dev_err(dev, "Noise detected within 2 seconds %ld, skip.\n", delta);
+		mxt_release_all(data);
+		return 0;
+	}
+
+        if (mxt_check_noise(data, messages, count))
+          return 0;
 
 	update_input = false;
 	for (msg = messages; msg < &messages[count]; msg++) {
