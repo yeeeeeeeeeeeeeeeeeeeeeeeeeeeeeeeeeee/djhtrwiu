@@ -37,6 +37,42 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//3JE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-08-31T16:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//72M\u003d",
+      "revId": "47cb43364612cecd81a5a6d7bc332f426d0a1390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//3JA\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-08-31T16:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//6tc\u003d",
+      "revId": "47cb43364612cecd81a5a6d7bc332f426d0a1390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//6tY\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2012-08-28T14:54:06Z",
       "side": 1,
       "message": "I\u0027m assuming you mean this was tested with the other CL\u0027s in the series?",
+      "revId": "47cb43364612cecd81a5a6d7bc332f426d0a1390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//3I0\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-08-31T16:33:07Z",
+      "side": 1,
+      "message": "Jon, its been tested on TOT but not with inflight patches. Shirish\u0027s patch for dpms addition for hdmi and miser, (under review) will affect this implementation and we are working closely to ensure no side effect.",
+      "parentUuid": "AAAAPn//6tY\u003d",
       "revId": "47cb43364612cecd81a5a6d7bc332f426d0a1390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//5iA\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-08-31T16:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//6t8\u003d",
+      "revId": "47cb43364612cecd81a5a6d7bc332f426d0a1390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//6t4\u003d",
         "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
         "patchSetId": 1
@@ -82,6 +154,24 @@
       "writtenOn": "2012-08-28T14:54:06Z",
       "side": 1,
       "message": "I believe this should be \u0027static int ...\u0027",
+      "revId": "47cb43364612cecd81a5a6d7bc332f426d0a1390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5h8\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-08-31T16:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//6t4\u003d",
       "revId": "47cb43364612cecd81a5a6d7bc332f426d0a1390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//5h4\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-08-31T16:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//7xk\u003d",
+      "revId": "47cb43364612cecd81a5a6d7bc332f426d0a1390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//6tg\u003d",
         "filename": "include/drm/exynos_drm.h",
         "patchSetId": 1
@@ -116,6 +224,24 @@
       "writtenOn": "2012-08-28T14:54:06Z",
       "side": 1,
       "message": "Is this intended to be a bool?  The function you define double-negates an int return which implies you\u0027re looking for a boolean value.",
+      "revId": "47cb43364612cecd81a5a6d7bc332f426d0a1390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//5hw\u003d",
+        "filename": "include/drm/exynos_drm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-08-31T16:33:07Z",
+      "side": 1,
+      "message": "I retained it to int, handling accordingly in driver.",
+      "parentUuid": "AAAAPn//6tg\u003d",
       "revId": "47cb43364612cecd81a5a6d7bc332f426d0a1390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
