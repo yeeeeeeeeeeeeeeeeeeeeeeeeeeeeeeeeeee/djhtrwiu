@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//3S8\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-08-31T04:15:53Z",
+      "side": 1,
+      "message": "Could you fix this to?\n\n BUG\u003dchrome-os-partner:12565\n\nThen feel free to mark verified / +2 and commit ready since Dylan already approved (thanks for reviewing Dylan!)",
+      "revId": "ad23ccf9df04f828419568f192ccb130eb5543cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
