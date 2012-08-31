@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//3DA\u003d",
+        "filename": "arch/arm/mach-exynos/mach-exynos5-dt.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000214
+      },
+      "writtenOn": "2012-08-31T17:32:19Z",
+      "side": 1,
+      "message": "If this isn\u0027t coming in a later version of the patch, please create a bug and link to it.",
+      "revId": "ded67964e966382e980f7321ddb3a263a62e0e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
