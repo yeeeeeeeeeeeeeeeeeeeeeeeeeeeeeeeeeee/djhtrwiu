@@ -47,6 +47,9 @@
 #define MIXER_WIN_NR		3
 #define MIXER_DEFAULT_WIN	0
 
+#define MXR_QUIRK_CFG		(1 << 1)
+#define MXR_QUIRK_TVOUT_CFG	(1 << 2)
+
 #define get_mixer_context(dev)	platform_get_drvdata(to_platform_device(dev))
 
 struct hdmi_win_data {
@@ -97,6 +100,17 @@ struct mixer_context {
 /* event flags used  */
 enum mixer_status_flags {
 	MXR_EVENT_VSYNC = 1,
+};
+
+static struct mixer_quirk {
+	int width;
+	int height;
+	u32 quirks;
+} mixer_quirk_list[] = {
+	{ 640, 480, MXR_QUIRK_CFG },
+	{ 800, 600, MXR_QUIRK_TVOUT_CFG },
+	{ 1440, 900, MXR_QUIRK_TVOUT_CFG },
+	{ 1680, 1050, MXR_QUIRK_CFG },
 };
 
 static const u8 filter_y_horiz_tap8[] = {
@@ -270,6 +284,52 @@ static void mixer_vsync_set_update(struct mixer_context *ctx, bool enable)
 	if (!(res->is_soc_exynos5))
 		vp_reg_write(res, VP_SHADOW_UPDATE, enable ?
 				VP_SHADOW_UPDATE_ENABLE : 0);
+}
+
+static void mixer_apply_quirks(struct mixer_context *ctx,
+		unsigned int width, unsigned int height)
+{
+	struct mixer_resources *res = &ctx->mixer_res;
+	int i;
+	u32 quirks, cfg_mask, cfg_val, tvout_val;
+
+	quirks = 0;
+	for (i = 0; i < ARRAY_SIZE(mixer_quirk_list); i++) {
+		if (width == mixer_quirk_list[i].width &&
+		    height == mixer_quirk_list[i].height) {
+			quirks = mixer_quirk_list[i].quirks;
+			break;
+		}
+	}
+
+	tvout_val = 0;
+	cfg_mask = 0;
+	if (quirks & MXR_QUIRK_TVOUT_CFG) {
+		tvout_val = 0x13;
+		cfg_val = MXR_CFG_SCAN_HD | MXR_CFG_SCAN_HD_1080;
+		cfg_mask = MXR_CFG_SCAN_QUIRK_HD_MASK;
+	}
+
+	if (quirks & MXR_QUIRK_CFG) {
+		if (width >= 464 && width <= 720 && height <= 480) {
+			cfg_val = MXR_CFG_SCAN_SD | MXR_CFG_SCAN_NTSC;
+			cfg_mask = MXR_CFG_SCAN_QUIRK_SD_MASK;
+		} else if (width >= 464 && width <= 720 && height <= 576) {
+			cfg_val = MXR_CFG_SCAN_SD | MXR_CFG_SCAN_PAL;
+			cfg_mask = MXR_CFG_SCAN_QUIRK_SD_MASK;
+		} else if (width >= 1024 && width <= 1280 && height <= 720) {
+			cfg_val = MXR_CFG_SCAN_HD | MXR_CFG_SCAN_HD_720;
+			cfg_mask = MXR_CFG_SCAN_QUIRK_HD_MASK;
+		} else if (width >= 1664 && width <= 1920 && height <= 1920) {
+			cfg_val = MXR_CFG_SCAN_HD | MXR_CFG_SCAN_HD_1080;
+			cfg_mask = MXR_CFG_SCAN_QUIRK_HD_MASK;
+		}
+	}
+
+	if (cfg_mask)
+		mixer_reg_writemask(res, MXR_CFG, cfg_val, cfg_mask);
+
+	mixer_reg_write(res, MXR_TVOUT_CFG, tvout_val);
 }
 
 static void mixer_cfg_scan(struct mixer_context *ctx, unsigned int height)
@@ -603,6 +663,7 @@ static void mixer_graph_buffer(struct mixer_context *ctx, int win)
 	mixer_cfg_rgb_fmt(ctx, mode_height);
 	mixer_cfg_layer(ctx, win, true);
 	mixer_cfg_layer(ctx, MIXER_DEFAULT_WIN, true);
+	mixer_apply_quirks(ctx, mode_width, mode_height);
 	mixer_run(ctx);
 
 	mixer_vsync_set_update(ctx, true);

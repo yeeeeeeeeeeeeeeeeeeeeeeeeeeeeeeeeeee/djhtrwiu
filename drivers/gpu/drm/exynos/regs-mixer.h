@@ -44,6 +44,7 @@
 #define MXR_CM_COEFF_Y			0x0080
 #define MXR_CM_COEFF_CB			0x0084
 #define MXR_CM_COEFF_CR			0x0088
+#define MXR_TVOUT_CFG			0x0100
 #define MXR_GRAPHIC0_BASE_S		0x2024
 #define MXR_GRAPHIC1_BASE_S		0x2044
 
@@ -100,6 +101,8 @@
 #define MXR_CFG_SCAN_SD			(0 << 0)
 #define MXR_CFG_SCAN_HD			(1 << 0)
 #define MXR_CFG_SCAN_MASK		0x47
+#define MXR_CFG_SCAN_QUIRK_SD_MASK	((1 << 1) | (1 << 0))
+#define MXR_CFG_SCAN_QUIRK_HD_MASK	((1 << 6) | (1 << 0))
 
 /* bits for MXR_GRAPHICn_CFG */
 #define MXR_GRP_CFG_COLOR_KEY_DISABLE	(1 << 21)
