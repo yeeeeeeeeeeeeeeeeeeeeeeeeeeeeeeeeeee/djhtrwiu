@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//zrE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1850,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-06T18:39:39Z",
+      "side": 1,
+      "message": "This else block is unnecessary",
+      "revId": "5264cae811865f2633d64fdae8d0adc74790ea61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//zrA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1963,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-06T18:39:39Z",
+      "side": 1,
+      "message": "Change this to\n\n  if (hdata-\u003ecurr_irq \u003d\u003d hdata-\u003einternal_irq)\n    return;\n  \n  disable_irq(hdata-\u003ecurr_irq);",
+      "revId": "5264cae811865f2633d64fdae8d0adc74790ea61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//zq8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1992,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-06T18:39:39Z",
+      "side": 1,
+      "message": "Same comment as line 1963",
+      "revId": "5264cae811865f2633d64fdae8d0adc74790ea61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//zrQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2032,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-06T18:39:39Z",
+      "side": 1,
+      "message": "Why set this here instead of in resource_poweron?",
+      "revId": "5264cae811865f2633d64fdae8d0adc74790ea61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//zsg\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-06T18:39:39Z",
+      "side": 1,
+      "message": "You have to free both irqs here.",
+      "revId": "5264cae811865f2633d64fdae8d0adc74790ea61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
