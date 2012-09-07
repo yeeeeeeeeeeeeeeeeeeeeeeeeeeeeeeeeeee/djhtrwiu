@@ -209,6 +209,24 @@
       "revId": "5264cae811865f2633d64fdae8d0adc74790ea61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//yu8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-09-07T17:22:36Z",
+      "side": 1,
+      "message": "How can that happen though? The DPMS call comes from the set_parameter ioctl, which is DRM_MASTER only. So only one owner can call it at a time. That\u0027s why I don\u0027t think what you describe is possible.",
+      "parentUuid": "AAAAPn//zMI\u003d",
+      "revId": "5264cae811865f2633d64fdae8d0adc74790ea61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
