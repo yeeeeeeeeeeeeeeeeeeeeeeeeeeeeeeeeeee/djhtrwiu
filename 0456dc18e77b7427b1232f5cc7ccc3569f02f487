@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//yBo\u003d",
+        "filename": "arch/arm/include/asm/delay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-09-08T19:12:18Z",
+      "side": 1,
+      "message": "Should you have space around operators?",
+      "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//yBk\u003d",
+        "filename": "arch/arm/include/asm/delay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-09-08T19:12:18Z",
+      "side": 1,
+      "message": "Can you please explain the reason for the __const_ndelay() call? What does it do?",
+      "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//yBw\u003d",
+        "filename": "arch/arm/lib/delay.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-09-08T19:12:18Z",
+      "side": 1,
+      "message": "http://infocenter.arm.com/help/index.jsp?topic\u003d/com.arm.doc.ddi0388e/CIHBGDAF.html\n\n(if you want it, but as I said in the bug you may find that you need a different implementation for different ARM SOCs, since I don\u0027 think this existed before ARM11)",
+      "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//yBs\u003d",
+        "filename": "arch/arm/lib/delay.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-09-08T19:12:18Z",
+      "side": 1,
+      "message": "Do you need this?\n\nWould just \u0027b __delay\u0027 be good enough?",
+      "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
