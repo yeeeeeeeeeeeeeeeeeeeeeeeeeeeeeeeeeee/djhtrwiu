@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//x7Q\u003d",
+        "filename": "arch/arm/include/asm/delay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-09-09T18:30:47Z",
+      "side": 1,
+      "message": "OK I see, I missed the second ? so was confused about why it was called twice. Gosh.",
+      "parentUuid": "AAAAPn//x/U\u003d",
+      "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//yBw\u003d",
         "filename": "arch/arm/lib/delay.S",
         "patchSetId": 1
@@ -89,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//x7I\u003d",
+        "filename": "arch/arm/lib/delay.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-09-09T18:30:47Z",
+      "side": 1,
+      "message": "OK, but perhaps you should remove the comment, or add a TODO",
+      "parentUuid": "AAAAPn//x/M\u003d",
+      "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//yBs\u003d",
         "filename": "arch/arm/lib/delay.S",
         "patchSetId": 1
@@ -118,6 +154,24 @@
       "side": 1,
       "message": "when would it stop?",
       "parentUuid": "AAAAPn//yBs\u003d",
+      "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//x7M\u003d",
+        "filename": "arch/arm/lib/delay.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-09-09T18:30:47Z",
+      "side": 1,
+      "message": "Well __delay consists of:\n\n subs r0, r0, #1\n bhi __delay\n\nwhich is exactly the code you have here, right?",
+      "parentUuid": "AAAAPn//x/Q\u003d",
       "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
