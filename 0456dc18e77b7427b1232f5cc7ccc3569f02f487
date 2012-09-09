@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//x/U\u003d",
+        "filename": "arch/arm/include/asm/delay.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-09T01:15:46Z",
+      "side": 1,
+      "message": "Same as __const_udelay() call above.  If the argument \u0027n\u0027 is a constant, we do the conversion from nsec to (jiffies\u003c\u003c32) here, and call directly to the part of ndelay that converts from (jiffies\u003c\u003c32) to number_of_loops.",
+      "parentUuid": "AAAAPn//yBk\u003d",
+      "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//yBw\u003d",
         "filename": "arch/arm/lib/delay.S",
         "patchSetId": 1
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//x/M\u003d",
+        "filename": "arch/arm/lib/delay.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-09T01:15:46Z",
+      "side": 1,
+      "message": "nice!  Maybe someone smarter than me can figure out how to use it :)",
+      "parentUuid": "AAAAPn//yBw\u003d",
+      "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//yBs\u003d",
         "filename": "arch/arm/lib/delay.S",
         "patchSetId": 1
@@ -64,6 +100,24 @@
       "writtenOn": "2012-09-08T19:12:18Z",
       "side": 1,
       "message": "Do you need this?\n\nWould just \u0027b __delay\u0027 be good enough?",
+      "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//x/Q\u003d",
+        "filename": "arch/arm/lib/delay.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2012-09-09T01:15:46Z",
+      "side": 1,
+      "message": "when would it stop?",
+      "parentUuid": "AAAAPn//yBs\u003d",
       "revId": "0456dc18e77b7427b1232f5cc7ccc3569f02f487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
