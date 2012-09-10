@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//xcU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:51Z",
+      "side": 1,
+      "message": "Just do\n\n  return gpio_get_value(hdata-\u003ehpd_gpio)",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xcM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:51Z",
+      "side": 1,
+      "message": "Just move hdmi_power_on below hdmi_commit and remove this forward declaration.",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xcA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:51Z",
+      "side": 1,
+      "message": "Nothing is done in this else, just remove it",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xb8\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:51Z",
+      "side": 1,
+      "message": "Please explain why.",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xbY\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2030,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:51Z",
+      "side": 1,
+      "message": "This debug message is incorrect, it says \"not done\" for all paths.\n\nI think you should switch it to \"- end\" and then change the message in the if block.",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xbU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:51Z",
+      "side": 1,
+      "message": "nit: remove blank line",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//xbE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-10T19:17:51Z",
+      "side": 1,
+      "message": "Why not use hdmi_is_connected here?",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
