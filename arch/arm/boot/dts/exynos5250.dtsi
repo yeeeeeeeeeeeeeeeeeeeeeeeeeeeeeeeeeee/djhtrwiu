@@ -28,7 +28,6 @@
 		mshc1 = &mshc_1;
 		mshc2 = &mshc_2;
 		mshc3 = &mshc_3;
-		sysmmu2 = &sysmmu_2;
 		sysmmu3 = &sysmmu_3;
 		sysmmu4 = &sysmmu_4;
 		sysmmu27 = &sysmmu_27;
@@ -281,13 +280,6 @@
 		compatible = "samsung,exynos5-adc";
 		reg = <0x12D10000 0x100>;
 		interrupts = <0 106 0>;
-	};
-
-	sysmmu_2: sysmmu@0x10A60000 {
-		compatible = "samsung,s5p-sysmmu";
-		reg = <0x10A60000 0x100>;
-		interrupts = <24 5>;
-                interrupt-parent = <&combiner>;
 	};
 
 	sysmmu_3: sysmmu@0x11210000 {
@@ -862,12 +854,6 @@
 		interrupts = <0 88 0>;
 		sysmmu = <&sysmmu_26>;
 		samsung,pd = <&gsc_pd>;
-	};
-
-	g2d {
-		compatible = "samsung,s5p-g2d";
-		reg = <0x10850000 0x400>;
-		interrupts = <0 91 0>;
 	};
 
 	hdmi {

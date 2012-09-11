@@ -24,7 +24,6 @@
 	};
 
 	aliases {
-		sysmmu2 = &sysmmu_2;
 		sysmmu3 = &sysmmu_3;
 		sysmmu4 = &sysmmu_4;
 		sysmmu27 = &sysmmu_27;

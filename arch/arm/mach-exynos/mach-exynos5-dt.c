@@ -55,6 +55,7 @@
 #include <plat/usb-phy.h>
 #include <plat/ehci.h>
 #include <plat/dp.h>
+#include <plat/fimg2d.h>
 #include <plat/s3c64xx-spi.h>
 
 #include <video/platform_lcd.h>
@@ -531,12 +532,10 @@ struct sysmmu_platform_data platdata_sysmmu_tv = {
 	.clockname = "sysmmu",
 };
 
-#ifdef CONFIG_VIDEO_FIMG2D4X
 static struct fimg2d_platdata fimg2d_data __initdata = {
 	.hw_ver		= 0x42,
 	.gate_clkname	= "fimg2d",
 };
-#endif
 
 static struct exynos4_ohci_platdata smdk5250_ohci_pdata = {
 	.phy_init = s5p_usb_phy_init,
@@ -855,10 +854,8 @@ static const struct of_dev_auxdata exynos5250_auxdata_lookup[] __initconst = {
 				"exynos-gsc.2", NULL),
 	OF_DEV_AUXDATA("samsung,exynos-gsc", 0x13E30000,
 				"exynos-gsc.3", NULL),
-#ifdef CONFIG_VIDEO_FIMG2D4X
 	OF_DEV_AUXDATA("samsung,s5p-g2d", 0x10850000,
 				"s5p-g2d", &fimg2d_data),
-#endif
 	OF_DEV_AUXDATA("samsung,exynos-ohci", 0x12120000,
 				"exynos-ohci", &smdk5250_ohci_pdata),
 	OF_DEV_AUXDATA("samsung,exynos-ehci", 0x12110000,
