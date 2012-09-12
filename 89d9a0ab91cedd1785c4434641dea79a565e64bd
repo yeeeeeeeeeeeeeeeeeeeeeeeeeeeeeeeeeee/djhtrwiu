@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//uqk\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T19:54:42Z",
+      "side": 1,
+      "message": "Nit: other functions in this file use \"pdev\" (no prefix).",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//utM\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T19:54:42Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the point of this error message is. I mean, this could just as well be \"WARN_ON(i2s-\u003eplugin)\" and then clobber the value with \"plugin\".\n\nchecking for non-null value is not confirming the object is valid. Clobbering the value guarantees the pointer is valid.",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//usY\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T19:54:42Z",
+      "side": 1,
+      "message": "plugin_hw_params() can be declared to return void. The one and only caller is ignoring the return value.  That would simplify the code below too.",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//usU\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T19:54:42Z",
+      "side": 1,
+      "message": "Same story as for plugin_hw_params(). Please either make use of the return value or declare the function with void.",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//urU\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T19:54:42Z",
+      "side": 1,
+      "message": "while setting fields to NULL is good coding practice, it\u0027s not necessary since devm_kzalloc() ensures *i2s starts out with zeros. I would drop this line from the patch.",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//upM\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2012-09-12T19:54:42Z",
+      "side": 1,
+      "message": "Please add MODULE_VERSION(). This makes tracking backports to other distro\u0027s easier.",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
