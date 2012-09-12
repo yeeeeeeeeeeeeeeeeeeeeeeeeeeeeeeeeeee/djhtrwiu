@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//vBU\u003d",
+        "filename": "drivers/media/video/videobuf2-dma-contig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-12T15:05:25Z",
+      "side": 1,
+      "message": "The mmap in \u0027struct file_operations\u0027 appears to return an error code, so 0 means success.  I base this by looking at a sample mmap in \"fs/sysfs/bin.c\".  \n\nThe return code of this function goes straight as the return code to dma_buf_mmap_internal(), which is placed as the mmap element in \u0027struct file_operations\u0027.\n\nThat implies that by returning 0 you\u0027re returning \u0027success\u0027 here.  ...but you didn\u0027t do anything.\n\nI don\u0027t know anything about the code here, but wonder if it\u0027s really OK to return success here without actually performing any actions.",
+      "revId": "1744f5e4a4f8ac0d0b53db73f4dc2faeade05ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
