@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//tfA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-13T19:46:03Z",
+      "side": 1,
+      "message": "I know this is really nit picking, but we use the names \"ctx\" and \"mixer_ctx\" in this file for mixer_context. Can you please choose one or the other instead of introducing yet another name? It just makes the code a little more messy.\n\nThis goes for the rest of the file as well.",
+      "revId": "e90a10d2aaee1f4f7d3f1363d7864b6dac563c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//teU\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-13T19:46:03Z",
+      "side": 1,
+      "message": "If you move the is_mixer_powered_on updates inside the resource_poweron/resource_poweroff function you can get rid of all the is_mixer_powered_on updates in mixer_[runtime_]suspend/resume",
+      "revId": "e90a10d2aaee1f4f7d3f1363d7864b6dac563c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//teE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-13T19:46:03Z",
+      "side": 1,
+      "message": "The INT_EN register is just going to get set in mixer_win_reset. \n\nEither you shouldn\u0027t save the INT_EN register at all, or you should make sure you don\u0027t just throw away that state in the next function call.",
+      "revId": "e90a10d2aaee1f4f7d3f1363d7864b6dac563c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//tcE\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-09-13T19:46:03Z",
+      "side": 1,
+      "message": "Why is this needed? The last thing win_reset does is disable all layers, so this shouldn\u0027t be shown on screen anyways. Furthermore, we don\u0027t know if win 0 is being used or not. And lastly, you implemented apply() to run commit on all enabled windows anyways, so the shadow registers should be up-to-date.",
+      "revId": "e90a10d2aaee1f4f7d3f1363d7864b6dac563c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
