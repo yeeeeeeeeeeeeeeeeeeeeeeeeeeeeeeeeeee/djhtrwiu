@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//t6w\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-13T09:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//xcU\u003d",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//xcM\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 12
@@ -30,6 +48,24 @@
       "writtenOn": "2012-09-10T19:17:51Z",
       "side": 1,
       "message": "Just move hdmi_power_on below hdmi_commit and remove this forward declaration.",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//t6s\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-13T09:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//xcM\u003d",
       "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//t6o\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-13T09:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//xcA\u003d",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//xb8\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 12
@@ -64,6 +118,24 @@
       "writtenOn": "2012-09-10T19:17:51Z",
       "side": 1,
       "message": "Please explain why.",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//t6Q\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-13T09:48:46Z",
+      "side": 1,
+      "message": "There are overall roughly some 16 scenarios to verify S2R in hdmi,\nof these while testing we figured out that if the above two clocks are included in runtime suspend and resume the system never resumes and also some times reboots or crashes after suspending.\nI have added a todo, and also working on the same.\nThe solution would be simple and small, we are planning to push it as another patch.",
+      "parentUuid": "AAAAPn//xb8\u003d",
       "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//t6k\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2030,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-13T09:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//xbY\u003d",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//xbU\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 12
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//t6g\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-13T09:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//xbU\u003d",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//xbE\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
         "patchSetId": 12
@@ -115,6 +223,24 @@
       "writtenOn": "2012-09-10T19:17:51Z",
       "side": 1,
       "message": "Why not use hdmi_is_connected here?",
+      "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//t6c\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 2220,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-13T09:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//xbE\u003d",
       "revId": "e85d6d34764cdc7ed2df563e887592918d3e4562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
