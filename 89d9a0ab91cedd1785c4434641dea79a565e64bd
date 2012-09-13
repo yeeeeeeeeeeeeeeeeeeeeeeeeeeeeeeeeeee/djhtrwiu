@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//t3w\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-09-13T13:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//uqk\u003d",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//utM\u003d",
         "filename": "sound/soc/samsung/i2s.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2012-09-12T19:54:42Z",
       "side": 1,
       "message": "I\u0027m not sure what the point of this error message is. I mean, this could just as well be \"WARN_ON(i2s-\u003eplugin)\" and then clobber the value with \"plugin\".\n\nchecking for non-null value is not confirming the object is valid. Clobbering the value guarantees the pointer is valid.",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//t3k\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-09-13T13:46:43Z",
+      "side": 1,
+      "message": "I did like this:\r\nif (i2s-\u003eplugin)\r\ndev_err(\u0026i2s-\u003epdev-\u003edev, \"plugin already intialised.\\n\");\r\n\r\ni2s-\u003eplugin \u003d plugin;\r\n\r\nDid I get you properly here?",
+      "parentUuid": "AAAAPn//utM\u003d",
       "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//t3I\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-09-13T13:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//usY\u003d",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//usU\u003d",
         "filename": "sound/soc/samsung/i2s.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2012-09-12T19:54:42Z",
       "side": 1,
       "message": "Same story as for plugin_hw_params(). Please either make use of the return value or declare the function with void.",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//t3E\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-09-13T13:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//usU\u003d",
       "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//t3o\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-09-13T13:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//urU\u003d",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//upM\u003d",
         "filename": "sound/soc/samsung/i2s.c",
         "patchSetId": 4
@@ -98,6 +188,24 @@
       "writtenOn": "2012-09-12T19:54:42Z",
       "side": 1,
       "message": "Please add MODULE_VERSION(). This makes tracking backports to other distro\u0027s easier.",
+      "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//t24\u003d",
+        "filename": "sound/soc/samsung/i2s.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1001703
+      },
+      "writtenOn": "2012-09-13T13:46:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//upM\u003d",
       "revId": "89d9a0ab91cedd1785c4434641dea79a565e64bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
