@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//s/0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-14T06:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//tfA\u003d",
+      "revId": "e90a10d2aaee1f4f7d3f1363d7864b6dac563c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//teU\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 13
@@ -30,6 +48,24 @@
       "writtenOn": "2012-09-13T19:46:03Z",
       "side": 1,
       "message": "If you move the is_mixer_powered_on updates inside the resource_poweron/resource_poweroff function you can get rid of all the is_mixer_powered_on updates in mixer_[runtime_]suspend/resume",
+      "revId": "e90a10d2aaee1f4f7d3f1363d7864b6dac563c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//s/U\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-14T06:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//teU\u003d",
       "revId": "e90a10d2aaee1f4f7d3f1363d7864b6dac563c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//s84\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-14T06:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//teE\u003d",
+      "revId": "e90a10d2aaee1f4f7d3f1363d7864b6dac563c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//tcE\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 13
@@ -64,6 +118,24 @@
       "writtenOn": "2012-09-13T19:46:03Z",
       "side": 1,
       "message": "Why is this needed? The last thing win_reset does is disable all layers, so this shouldn\u0027t be shown on screen anyways. Furthermore, we don\u0027t know if win 0 is being used or not. And lastly, you implemented apply() to run commit on all enabled windows anyways, so the shadow registers should be up-to-date.",
+      "revId": "e90a10d2aaee1f4f7d3f1363d7864b6dac563c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//s9M\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-14T06:51:19Z",
+      "side": 1,
+      "message": "removed commit \u0026 reset call, howerv i observe that by removing commit call, the HDMI is not refreshed unless the cursor is moved into HDMi or any window is moved in, that was the reasons i had aded commit,also the same is being put in FIMD also. Anyways even i am not conviced with it, hence removing it.",
+      "parentUuid": "AAAAPn//tcE\u003d",
       "revId": "e90a10d2aaee1f4f7d3f1363d7864b6dac563c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
