@@ -70,6 +70,24 @@
       "revId": "1744f5e4a4f8ac0d0b53db73f4dc2faeade05ec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//r3A\u003d",
+        "filename": "drivers/media/video/videobuf2-dma-contig.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-09-16T04:03:11Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s critical which error is returned.  -EINVAL seems fine to me.",
+      "parentUuid": "AAAAPn//t5Y\u003d",
+      "revId": "1744f5e4a4f8ac0d0b53db73f4dc2faeade05ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
