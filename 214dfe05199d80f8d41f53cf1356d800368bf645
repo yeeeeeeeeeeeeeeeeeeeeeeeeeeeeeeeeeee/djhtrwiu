@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//rv4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-17T11:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//sXs\u003d",
+      "revId": "214dfe05199d80f8d41f53cf1356d800368bf645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//sXU\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 14
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAPn//rvI\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 942,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-17T11:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//sXU\u003d",
+      "revId": "214dfe05199d80f8d41f53cf1356d800368bf645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAPn//sXo\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
         "patchSetId": 14
@@ -47,6 +83,24 @@
       "writtenOn": "2012-09-14T19:18:11Z",
       "side": 1,
       "message": "(In response to Shirish\u0027s comment in patchset 13 on line 1017)\n\nI think this is Ok, we should investigate why nothing is updated on the screen before the first flip. It might be that we need to poke the REG_RUN bit.\n\nHowever all the shadow register values should be up-to-date from the commit calls that are in the apply() callback.\n\nCan you please file a new bug to track this?",
+      "revId": "214dfe05199d80f8d41f53cf1356d800368bf645",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//rvA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1001577
+      },
+      "writtenOn": "2012-09-17T11:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAPn//sXo\u003d",
       "revId": "214dfe05199d80f8d41f53cf1356d800368bf645",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
