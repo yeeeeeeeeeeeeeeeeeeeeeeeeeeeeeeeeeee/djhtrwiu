@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//oXU\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-09-21T06:10:10Z",
+      "side": 1,
+      "message": "use gpio_is_valid(s5p_ehci-\u003ehsichub_reset_gpio)",
+      "revId": "688a4cd9429025473a7d7e01c98ef7fb5ed377a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAPn//oW4\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2012-09-21T06:10:10Z",
+      "side": 1,
+      "message": "use gpio_is_valid(s5p_ehci-\u003ehsichub_reset_gpio)",
+      "revId": "688a4cd9429025473a7d7e01c98ef7fb5ed377a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
