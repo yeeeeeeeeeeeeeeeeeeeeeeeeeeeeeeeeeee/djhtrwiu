@@ -18,7 +18,7 @@
  * @rq: request to complete
  * @error: end I/O status of the request
  */
-static void blk_end_sync_rq(struct request *rq, int error)
+void blk_end_sync_rq(struct request *rq, int error)
 {
 	struct completion *waiting = rq->end_io_data;
 
@@ -31,6 +31,7 @@ static void blk_end_sync_rq(struct request *rq, int error)
 	 */
 	complete(waiting);
 }
+EXPORT_SYMBOL_GPL(blk_end_sync_rq);
 
 /**
  * blk_execute_rq_nowait - insert a request into queue for execution
