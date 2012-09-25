@@ -28,6 +28,7 @@
  *      Chris Wilson <chris@chris-wilson.co.uk>
  */
 
+#include <linux/dmi.h>
 #include "intel_drv.h"
 
 #define PCI_LBPC 0xf4 /* legacy/combination backlight modes */
@@ -185,6 +186,49 @@ static u32 i915_read_blc_pwm_ctl(struct drm_i915_private *dev_priv)
 	return val;
 }
 
+static double virtual_to_raw_scale_factor = 1;
+static double virtual_to_raw_scale_offset;
+static int virtual_to_raw_zero_to_zero;
+
+static int setup_link_virtual_backlight(const struct dmi_system_id *id)
+{
+	virtual_to_raw_scale_factor = 4;
+	virtual_to_raw_scale_offset = 6;
+	virtual_to_raw_zero_to_zero = 1;
+
+	return 0;
+}
+
+static const struct __initdata dmi_system_id intel_panel_dmi_table[] = {
+	{
+		.ident = "Link - Virtual backlight scale",
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Link"),
+		},
+		.callback = setup_link_virtual_backlight,
+	},
+	{},
+};
+
+static int virtual_to_raw_value(int value)
+{
+	if (value != 0 || !virtual_to_raw_zero_to_zero) {
+		value = value * virtual_to_raw_scale_factor +
+			virtual_to_raw_scale_offset;
+	}
+	return value;
+}
+
+static int raw_to_virtual_value(int value)
+{
+	if (value != 0 || !virtual_to_raw_zero_to_zero) {
+		value = ((value - virtual_to_raw_scale_offset) +
+			 virtual_to_raw_scale_factor / 2) /
+			virtual_to_raw_scale_factor;
+	}
+	return value;
+}
+
 u32 intel_panel_get_max_backlight(struct drm_device *dev)
 {
 	struct drm_i915_private *dev_priv = dev->dev_private;
@@ -211,6 +255,7 @@ u32 intel_panel_get_max_backlight(struct drm_device *dev)
 			max *= 0xff;
 	}
 
+	max = raw_to_virtual_value(max);
 	DRM_DEBUG_DRIVER("max backlight PWM = %d\n", max);
 	return max;
 }
@@ -235,6 +280,7 @@ u32 intel_panel_get_backlight(struct drm_device *dev)
 		}
 	}
 
+	val = raw_to_virtual_value(val);
 	DRM_DEBUG_DRIVER("get backlight PWM = %d\n", val);
 	return val;
 }
@@ -250,6 +296,8 @@ static void intel_panel_actually_set_backlight(struct drm_device *dev, u32 level
 {
 	struct drm_i915_private *dev_priv = dev->dev_private;
 	u32 tmp;
+
+	level = virtual_to_raw_value(level);
 
 	if (dev_priv->adaptive_backlight_enabled)
 		level = level * dev_priv->backlight_correction_level >> 8;
@@ -363,6 +411,8 @@ int intel_panel_setup_backlight(struct drm_device *dev)
 	struct drm_connector *connector;
 
 	intel_panel_init_backlight(dev);
+
+	dmi_check_system(intel_panel_dmi_table);
 
 	if (dev_priv->int_lvds_connector)
 		connector = dev_priv->int_lvds_connector;
