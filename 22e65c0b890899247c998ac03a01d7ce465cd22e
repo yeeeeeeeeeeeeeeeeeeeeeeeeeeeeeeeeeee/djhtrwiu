@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAPn//kZ0\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2012-09-26T21:03:41Z",
+      "side": 1,
+      "message": "Can you add the \"samsung,exynos-hsichub\" and \"reset-l-gpio\" properties to Documentation/devicetree/bindings/usb/exynos-usbphy.txt?",
+      "revId": "22e65c0b890899247c998ac03a01d7ce465cd22e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
