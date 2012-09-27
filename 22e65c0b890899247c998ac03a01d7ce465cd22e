@@ -16,6 +16,24 @@
       "revId": "22e65c0b890899247c998ac03a01d7ce465cd22e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAP3///74\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-09-27T08:45:09Z",
+      "side": 1,
+      "message": "Done + changed the file name \"Documentation/devicetree/bindings/usb/exynos-usbphy.txt\" to \"Documentation/devicetree/bindings/usb/exynos-usb.txt\" since it contain more infomation now than mere usb-phy.",
+      "parentUuid": "AAAAPn//kZ0\u003d",
+      "revId": "22e65c0b890899247c998ac03a01d7ce465cd22e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
