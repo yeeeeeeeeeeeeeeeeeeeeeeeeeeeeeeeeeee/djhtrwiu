@@ -960,21 +960,46 @@ static inline void exynos_irq_eint_mask(struct irq_data *data)
 	spin_unlock(&eint_lock);
 }
 
-static void exynos_irq_eint_unmask(struct irq_data *data)
-{
-	u32 mask;
-
-	spin_lock(&eint_lock);
-	mask = __raw_readl(EINT_MASK(exynos_eint_base, data->hwirq));
-	mask &= ~(EINT_OFFSET_BIT(data->hwirq));
-	__raw_writel(mask, EINT_MASK(exynos_eint_base, data->hwirq));
-	spin_unlock(&eint_lock);
-}
-
 static inline void exynos_irq_eint_ack(struct irq_data *data)
 {
 	__raw_writel(EINT_OFFSET_BIT(data->hwirq),
 		     EINT_PEND(exynos_eint_base, data->hwirq));
+}
+
+static void exynos_irq_eint_unmask(struct irq_data *data)
+{
+	u32 mask;
+	u32 ctrl;
+	int offs;
+	int shift;
+
+	spin_lock(&eint_lock);
+
+	/*
+	 * Ack level interrupts right before unmask
+	 *
+	 * If we don't do this we'll get a double-interrupt.  For level
+	 * triggered interrupts it's totally valid (and correct) to not fire
+	 * an interrupt if the level is not _currently_ active, even if it was
+	 * active while the interrupt was masked.
+	 */
+	offs = data->hwirq;
+	shift = (offs & 0x7) * 4;
+	mask = 0x7 << shift;
+	ctrl = __raw_readl(EINT_CON(exynos_eint_base, data->hwirq));
+
+	switch ((ctrl & mask) >> shift) {
+	case S5P_IRQ_TYPE_LEVEL_LOW:
+	case S5P_IRQ_TYPE_LEVEL_HIGH:
+		exynos_irq_eint_ack(data);
+		break;
+	}
+
+
+	mask = __raw_readl(EINT_MASK(exynos_eint_base, data->hwirq));
+	mask &= ~(EINT_OFFSET_BIT(data->hwirq));
+	__raw_writel(mask, EINT_MASK(exynos_eint_base, data->hwirq));
+	spin_unlock(&eint_lock);
 }
 
 static void exynos_irq_eint_maskack(struct irq_data *data)
