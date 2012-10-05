@@ -144,14 +144,23 @@ static struct s3c_fb_pd_win smdk5250_fb_win2 = {
 };
 #endif
 
+/*
+ * LCD settings below give 60.138 Hz refresh rate:
+ * - 70250000. / ((1366 + 12 + 50 + 34) * (768 + 18 + 5 + 8))
+ * - 60.138442547027836
+ *
+ * All values are bumped up by 2 from what the EDID specifies to give
+ * us a slightly slower refresh rate given our pixel clock and also to give
+ * extra margin
+ */
 static struct fb_videomode snow_fb_window[] = {
 	{
-		.left_margin    = 40,
-		.right_margin   = 40,
-		.upper_margin   = 10,
-		.lower_margin   = 10,
-		.hsync_len      = 32,
-		.vsync_len      = 5,
+		.left_margin    = 12,
+		.right_margin   = 50,
+		.upper_margin   = 18,
+		.lower_margin   = 5,
+		.hsync_len      = 34,
+		.vsync_len      = 8,
 		.xres           = 1366,
 		.yres           = 768,
 	}, {
