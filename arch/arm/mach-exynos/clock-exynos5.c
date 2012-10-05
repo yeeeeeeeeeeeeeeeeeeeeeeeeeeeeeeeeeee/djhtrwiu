@@ -1798,7 +1798,7 @@ static struct clk_ops exynos5_fout_apll_ops = {
 };
 
 static u32 exynos5_vpll_div[][5] = {
-	{281000000, 3, 281, 3, 0},
+	{70250000, 6, 281, 4, 0},
 };
 
 static unsigned long exynos5_vpll_get_rate(struct clk *clk)
