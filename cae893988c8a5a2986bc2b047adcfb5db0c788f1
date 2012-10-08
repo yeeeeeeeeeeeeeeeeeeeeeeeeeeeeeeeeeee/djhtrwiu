@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//5zM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1879,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-10-08T13:01:30Z",
+      "side": 1,
+      "message": "Why is this necessary?",
+      "revId": "cae893988c8a5a2986bc2b047adcfb5db0c788f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
