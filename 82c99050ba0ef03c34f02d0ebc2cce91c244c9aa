@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQH//5Kw\u003d",
+        "filename": "Documentation/devicetree/bindings/usb/exynos-usb.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-08T23:40:44Z",
+      "side": 1,
+      "message": "No longer just for phys?",
+      "revId": "82c99050ba0ef03c34f02d0ebc2cce91c244c9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQH//5K8\u003d",
+        "filename": "Documentation/devicetree/bindings/usb/exynos-usb.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-08T23:40:44Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be \"reset-l-gpio\".  Should use active low feature of GPIO and just be \"reset-gpio\".\n\nSee \u003chttps://gerrit.chromium.org/gerrit/#/c/30694/6\u003e, specifically first comment by Olof.",
+      "revId": "82c99050ba0ef03c34f02d0ebc2cce91c244c9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
