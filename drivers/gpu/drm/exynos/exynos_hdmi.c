@@ -142,15 +142,12 @@ struct hdmi_context {
 
 	struct resource			*regs_res;
 	void __iomem			*regs;
-	unsigned int			external_irq;
-	unsigned int			internal_irq;
-	unsigned int			curr_irq;
+	unsigned int			irq;
 	struct workqueue_struct		*wq;
 	struct work_struct		hotplug_work;
 
 	struct i2c_client		*ddc_port;
 	struct i2c_client		*hdmiphy_port;
-	int				hpd_gpio;
 	/* current hdmiphy conf index */
 	int cur_conf;
 
@@ -581,22 +578,6 @@ static inline void hdmi_reg_writemask(struct hdmi_context *hdata,
 	writel(value, hdata->regs + reg_id);
 }
 
-static void hdmi_cfg_hpd(struct hdmi_context *hdata, bool external)
-{
-	if (external) {
-		s3c_gpio_cfgpin(hdata->hpd_gpio, S3C_GPIO_SFN(0xf));
-		s3c_gpio_setpull(hdata->hpd_gpio, S3C_GPIO_PULL_DOWN);
-	} else {
-		s3c_gpio_cfgpin(hdata->hpd_gpio, S3C_GPIO_SFN(3));
-		s3c_gpio_setpull(hdata->hpd_gpio, S3C_GPIO_PULL_NONE);
-	}
-}
-
-static int hdmi_get_hpd(struct hdmi_context *hdata)
-{
-	return gpio_get_value(hdata->hpd_gpio);
-}
-
 static void hdmi_v13_regs_dump(struct hdmi_context *hdata, char *prefix)
 {
 #define DUMPREG(reg_id) \
@@ -878,14 +859,9 @@ static int hdmi_v13_conf_index(struct drm_display_mode *mode)
 static bool hdmi_is_connected(void *ctx)
 {
 	struct hdmi_context *hdata = ctx;
-	if (hdata->is_hdmi_powered_on) {
-		if (!hdmi_reg_read(hdata, HDMI_HPD_STATUS)) {
-			DRM_DEBUG_KMS("hdmi is not connected\n");
-			return false;
-		}
-	} else if (!hdmi_get_hpd(hdata)) {
-			DRM_DEBUG_KMS("hdmi is not connected\n");
-			return false;
+	if (!hdmi_reg_read(hdata, HDMI_HPD_STATUS)) {
+		DRM_DEBUG_KMS("hdmi is not connected\n");
+		return false;
 	}
 
 	return true;
@@ -1902,21 +1878,20 @@ static irqreturn_t hdmi_irq_handler(int irq, void *arg)
 	struct exynos_drm_hdmi_context *ctx = arg;
 	struct hdmi_context *hdata = ctx->ctx;
 	u32 intc_flag;
-	if (hdata->is_hdmi_powered_on) {
-		intc_flag = hdmi_reg_read(hdata, HDMI_INTC_FLAG);
-		/* clearing flags for HPD plug/unplug */
-		if (intc_flag & HDMI_INTC_FLAG_HPD_UNPLUG) {
-			DRM_DEBUG_KMS("int unplugged, handling:%d\n",
-				hdata->hpd_handle);
-			hdmi_reg_writemask(hdata, HDMI_INTC_FLAG, ~0,
-				HDMI_INTC_FLAG_HPD_UNPLUG);
-		}
-		if (intc_flag & HDMI_INTC_FLAG_HPD_PLUG) {
-			DRM_DEBUG_KMS("int plugged, handling:%d\n",
-				hdata->hpd_handle);
-			hdmi_reg_writemask(hdata, HDMI_INTC_FLAG, ~0,
-				HDMI_INTC_FLAG_HPD_PLUG);
-		}
+
+	intc_flag = hdmi_reg_read(hdata, HDMI_INTC_FLAG);
+	/* clearing flags for HPD plug/unplug */
+	if (intc_flag & HDMI_INTC_FLAG_HPD_UNPLUG) {
+		DRM_DEBUG_KMS("int unplugged, handling:%d\n",
+			hdata->hpd_handle);
+		hdmi_reg_writemask(hdata, HDMI_INTC_FLAG, ~0,
+			HDMI_INTC_FLAG_HPD_UNPLUG);
+	}
+	if (intc_flag & HDMI_INTC_FLAG_HPD_PLUG) {
+		DRM_DEBUG_KMS("int plugged, handling:%d\n",
+			hdata->hpd_handle);
+		hdmi_reg_writemask(hdata, HDMI_INTC_FLAG, ~0,
+			HDMI_INTC_FLAG_HPD_PLUG);
 	}
 
 	if (ctx->drm_dev && hdata->hpd_handle)
@@ -2109,17 +2084,6 @@ static void hdmi_resource_poweron(struct hdmi_context *hdata)
 	struct hdmi_resources *res = &hdata->res;
 
 	hdata->is_hdmi_powered_on = true;
-	hdmi_cfg_hpd(hdata, false);
-
-	/* irq change by TV power status */
-	if (hdata->curr_irq == hdata->internal_irq)
-		return;
-
-	disable_irq(hdata->curr_irq);
-
-	hdata->curr_irq = hdata->internal_irq;
-
-	enable_irq(hdata->curr_irq);
 
 	/* turn HDMI power on */
 	regulator_bulk_enable(res->regul_count, res->regul_bulk);
@@ -2139,15 +2103,6 @@ static void hdmi_resource_poweroff(struct hdmi_context *hdata)
 {
 	struct hdmi_resources *res = &hdata->res;
 
-	hdmi_cfg_hpd(hdata, true);
-
-	if (hdata->curr_irq == hdata->external_irq)
-		return;
-
-	disable_irq(hdata->curr_irq);
-	hdata->curr_irq = hdata->external_irq;
-
-	enable_irq(hdata->curr_irq);
 	hdata->is_hdmi_powered_on = false;
 
 	hdmiphy_s_power(hdata->hdmiphy_port, 0);
@@ -2248,7 +2203,6 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	struct exynos_drm_hdmi_pdata *pdata;
 	struct resource *res;
 	int ret;
-	enum of_gpio_flags flags;
 
 	DRM_DEBUG_KMS("[%d]\n", __LINE__);
 
@@ -2362,18 +2316,7 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 		goto err_hdmiphy;
 	}
 
-	hdata->internal_irq = res->start;
-
-	hdata->hpd_gpio = of_get_named_gpio_flags(dev->of_node,
-				"hpd-gpio", 0, &flags);
-
-	if (!gpio_is_valid(hdata->hpd_gpio)) {
-		DRM_ERROR("failed to get hpd gpio.");
-		ret = -EINVAL;
-		goto err_hdmiphy;
-	}
-
-	hdata->external_irq = gpio_to_irq(hdata->hpd_gpio);
+	hdata->irq = res->start;
 
 	/* create workqueue and hotplug work */
 	hdata->wq = alloc_workqueue("exynos-drm-hdmi",
@@ -2385,22 +2328,12 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	}
 	INIT_WORK(&hdata->hotplug_work, hdmi_hotplug_func);
 
-	ret = request_irq(hdata->internal_irq, hdmi_irq_handler,
-			IRQF_SHARED, "int_hdmi", hdata->parent_ctx);
+	ret = request_irq(hdata->irq, hdmi_irq_handler, 0, "drm_hdmi",
+				drm_hdmi_ctx);
 	if (ret) {
 		DRM_ERROR("request interrupt failed.\n");
 		goto err_workqueue;
 	}
-	disable_irq(hdata->internal_irq);
-
-	ret = request_irq(hdata->external_irq, hdmi_irq_handler,
-		IRQ_TYPE_EDGE_BOTH | IRQF_SHARED, "ext_hdmi",
-		hdata->parent_ctx);
-	if (ret) {
-		DRM_ERROR("request interrupt failed.\n");
-		goto err_workqueue;
-	}
-	disable_irq(hdata->external_irq);
 
 	/* Attach HDMI Driver to common hdmi. */
 	exynos_hdmi_drv_attach(drm_hdmi_ctx);
@@ -2447,9 +2380,8 @@ static int __devexit hdmi_remove(struct platform_device *pdev)
 
 	hdmi_resource_poweroff(hdata);
 
-	disable_irq(hdata->curr_irq);
-	free_irq(hdata->internal_irq, hdata);
-	free_irq(hdata->external_irq, hdata);
+	disable_irq(hdata->irq);
+	free_irq(hdata->irq, hdata);
 
 	cancel_work_sync(&hdata->hotplug_work);
 	destroy_workqueue(hdata->wq);
