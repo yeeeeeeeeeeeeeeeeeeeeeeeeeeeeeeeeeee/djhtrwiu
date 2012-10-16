@@ -21,16 +21,66 @@
 #include <linux/gpio.h>
 #include <linux/delay.h>
 
+#define PTN3460_SPREAD_ADDR	0x82
+#define PTN3460_SPREAD_NONE	0
+#define PTN3460_SPREAD_0_5	1	/* 0.5% */
+#define PTN3460_SPREAD_1_0	2	/* 1.0% */
+#define PTN3460_SPREAD_1_5	3	/* 1.5% */
+#define PTN3460_SPREAD_2_0	4	/* 2.0% */
+#define PTN3460_SPREAD_2_5	5	/* 2.5% */
+
 struct ptn3460_platform_data {
+	struct device *dev;
+	struct i2c_client *client;
 	u8 addr;
 	int gpio_pd_n;
 	int gpio_rst_n;
 	int free_me;
+	struct delayed_work ptn_work;
 };
 
-static int ptn3460_init_platform_data_from_dt(struct device *dev)
+static int ptn3460_read_byte(struct ptn3460_platform_data *pd, char addr,
+		char *val)
+{
+	int ret;
+
+	ret = i2c_master_send(pd->client, &addr, 1);
+	if (ret <= 0) {
+		dev_err(pd->dev, "Failed to send address, ret=%d\n", ret);
+		return ret;
+	}
+
+	ret = i2c_master_recv(pd->client, val, 1);
+	if (ret <= 0) {
+		dev_err(pd->dev, "Failed to read value, ret=%d\n", ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+static int ptn3460_write_byte(struct ptn3460_platform_data *pd, char addr,
+		char val)
+{
+	int ret;
+	char buf[2];
+
+	buf[0] = addr;
+	buf[1] = val;
+
+	ret = i2c_master_send(pd->client, buf, ARRAY_SIZE(buf));
+	if (ret <= 0) {
+		dev_err(pd->dev, "Failed to send ssc command, ret=%d\n", ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+static int ptn3460_init_platform_data_from_dt(struct i2c_client *client)
 {
 	struct ptn3460_platform_data *pd;
+	struct device *dev = &client->dev;
 
 	dev->platform_data = devm_kzalloc(dev,
 				sizeof(struct ptn3460_platform_data),
@@ -40,6 +90,8 @@ static int ptn3460_init_platform_data_from_dt(struct device *dev)
 		return -ENOMEM;
 	}
 	pd = dev->platform_data;
+	pd->dev = dev;
+	pd->client = client;
 
 	/* Fill platform data with device tree data */
 	pd->gpio_pd_n = of_get_named_gpio(dev->of_node, "powerdown-gpio", 0);
@@ -50,8 +102,49 @@ static int ptn3460_init_platform_data_from_dt(struct device *dev)
 
 }
 
+static int ptn3460_set_ssc(struct ptn3460_platform_data *pd, int spread)
+{
+	int ret;
+	char val;
+
+	ret = ptn3460_read_byte(pd, PTN3460_SPREAD_ADDR, &val);
+	if (ret) {
+		dev_err(pd->dev, "Failed to read ssc value, ret=%d\n", ret);
+		return ret;
+	}
+
+	val &= ~(1 << 5 | 1 << 4 | 1 << 3);
+	val |= spread << 3;
+
+	ret = ptn3460_write_byte(pd, PTN3460_SPREAD_ADDR, val);
+	if (ret) {
+		dev_err(pd->dev, "Failed to writr ssc value, ret=%d\n", ret);
+		return ret;
+	}
+
+	return 0;
+}
+
+static void ptn3460_work(struct work_struct *work)
+{
+	struct ptn3460_platform_data *pd =
+		container_of(work, struct ptn3460_platform_data, ptn_work.work);
+	int ret;
+
+	if (!pd) {
+		printk(KERN_ERR "pd is null\n");
+		return;
+	}
+
+	ret = ptn3460_set_ssc(pd, PTN3460_SPREAD_2_5);
+	if (ret)
+		dev_err(pd->dev, "Set SSC failed ret=%d\n", ret);
+}
+
 static int ptn3460_power_up(struct ptn3460_platform_data *pd)
 {
+	int ret;
+
 	if (pd->gpio_pd_n > 0)
 		gpio_set_value(pd->gpio_pd_n, 1);
 
@@ -60,6 +153,11 @@ static int ptn3460_power_up(struct ptn3460_platform_data *pd)
 		udelay(10);
 		gpio_set_value(pd->gpio_rst_n, 1);
 	}
+
+	ret = schedule_delayed_work(&pd->ptn_work, msecs_to_jiffies(90));
+	if (ret < 0)
+		dev_err(pd->dev, "Could not schedule work ret=%d\n", ret);
+
 	return 0;
 }
 
@@ -91,7 +189,7 @@ int ptn3460_probe(struct i2c_client *client, const struct i2c_device_id *device)
 	int ret;
 
 	if (!dev->platform_data) {
-		ret = ptn3460_init_platform_data_from_dt(dev);
+		ret = ptn3460_init_platform_data_from_dt(client);
 		if (ret)
 			return ret;
 	}
@@ -113,6 +211,8 @@ int ptn3460_probe(struct i2c_client *client, const struct i2c_device_id *device)
 		if (ret)
 			goto err_pd;
 	}
+
+	INIT_DELAYED_WORK(&pd->ptn_work, ptn3460_work);
 
 	ret = ptn3460_power_up(pd);
 	if (ret)
