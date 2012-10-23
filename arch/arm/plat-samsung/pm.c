@@ -12,6 +12,7 @@
  * published by the Free Software Foundation.
 */
 
+#include <linux/slab.h>
 #include <linux/init.h>
 #include <linux/suspend.h>
 #include <linux/errno.h>
@@ -236,6 +237,65 @@ int (*pm_cpu_sleep)(unsigned long);
 
 #define any_allowed(mask, allow) (((mask) & (allow)) != (allow))
 
+#define VALIDATE_CHUNKSIZE	0x00100000
+#define VALIDATE_CHUNKS		1024
+u32** chunks_to_validate;
+
+static void fill_mem(void)
+{
+	int chunk_num;
+
+	if (chunks_to_validate == NULL) {
+		printk("DOUG: skipping fill_mem; no memory\n");
+		return;
+	} else {
+		printk("DOUG: filling memory\n");
+	}
+
+	for (chunk_num = 0; chunk_num < VALIDATE_CHUNKS; chunk_num++) {
+		int i;
+
+		for (i = 0; i < VALIDATE_CHUNKSIZE/4; i++) {
+			chunks_to_validate[chunk_num][i] = 0x55555555;
+		}
+	}
+}
+
+static bool check_mem(void)
+{
+	int chunk_num;
+	bool did_fail = false;
+
+	if (chunks_to_validate == NULL) {
+		printk("DOUG: skipping check_mem; no memory\n");
+		return did_fail;
+	} else {
+		printk("DOUG: checking memory\n");
+	}
+
+	for (chunk_num = 0; chunk_num < VALIDATE_CHUNKS; chunk_num++) {
+		int i;
+
+		if (chunks_to_validate[chunk_num] == NULL) {
+			printk("DOUG: skipping NULL %d\n", chunk_num);
+			continue;
+		}
+
+		for (i = 0; i < VALIDATE_CHUNKSIZE/4; i++) {
+			u32* addr = chunks_to_validate[chunk_num] + i;
+			if (*addr != 0x55555555) {
+				printk("DOUG: va=%p, pa=%p; 0x%08x != 0x%08x\n",
+				       addr, (void*)virt_to_phys(addr),
+				       *addr, 0x55555555);
+				did_fail = true;
+			}
+		}
+	}
+
+	return did_fail;
+}
+
+
 /* s3c_pm_enter
  *
  * central control for sleep/resume process
@@ -290,7 +350,6 @@ static int s3c_pm_enter(suspend_state_t state)
 	/* flush cache back to ram */
 
 	flush_cache_all();
-
 	s3c_pm_check_store();
 
 	/* send the cpu to sleep... */
@@ -334,13 +393,22 @@ static int s3c_pm_enter(suspend_state_t state)
 static int s3c_pm_prepare(void)
 {
 	/* prepare check area if configured */
-
+	fill_mem();
 	s3c_pm_check_prepare();
 	return 0;
 }
 
 static void s3c_pm_finish(void)
 {
+	bool did_fail;
+	did_fail = check_mem();
+	if (did_fail) {
+		printk("DOUG: checking again, just to be sure\n");
+		did_fail = check_mem();
+		if (did_fail) {
+			printk("DOUG: yup, it still failed\n");
+		}
+	}
 	s3c_pm_check_cleanup();
 }
 
@@ -365,3 +433,26 @@ int __init s3c_pm_init(void)
 	suspend_set_ops(&s3c_pm_ops);
 	return 0;
 }
+
+static int __init init_mem_to_validate(void)
+{
+	int i;
+
+	chunks_to_validate = kzalloc(VALIDATE_CHUNKS *
+				     sizeof(*chunks_to_validate),
+				     GFP_KERNEL);
+	if (chunks_to_validate == NULL) {
+		printk("DOUG: failed to allocate chunks_to_validate\n");
+		return;
+	}
+
+	for (i = 0; i < VALIDATE_CHUNKS; i++) {
+		chunks_to_validate[i] = kzalloc(VALIDATE_CHUNKSIZE, GFP_KERNEL);
+		WARN_ON(chunks_to_validate[i] == NULL);
+	}
+	printk("DOUG: allocated 0x%08x bytes of memory\n",
+	       VALIDATE_CHUNKS * VALIDATE_CHUNKSIZE);
+	return 0;
+
+}
+early_initcall(init_mem_to_validate);
