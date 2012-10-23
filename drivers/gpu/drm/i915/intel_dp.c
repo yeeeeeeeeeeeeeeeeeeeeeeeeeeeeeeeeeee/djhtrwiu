@@ -1311,7 +1311,12 @@ intel_dp_dpms(struct drm_encoder *encoder, int mode)
 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
 	struct drm_device *dev = encoder->dev;
 	struct drm_i915_private *dev_priv = dev->dev_private;
+	struct drm_connector *connector;
 	uint32_t dp_reg = I915_READ(intel_dp->output_reg);
+
+	list_for_each_entry(connector, &dev->mode_config.connector_list, head)
+		if (connector->encoder == encoder && connector->dpms == mode)
+			return;
 
 	if (mode != DRM_MODE_DPMS_ON) {
 		ironlake_edp_backlight_off(intel_dp);
