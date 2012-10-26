@@ -49,7 +49,7 @@
 		 * disables it in cros5250-common.dtsi.
 		 */
 		status = "okay";
-		supports-highspeed;
+		//supports-highspeed;
 		card-detection-broken;
 		no-write-protect;
 		keep-power-in-suspend;
