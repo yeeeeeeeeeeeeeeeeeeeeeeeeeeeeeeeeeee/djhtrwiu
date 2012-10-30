@@ -30,6 +30,7 @@
 
 #include <asm/mach/arch.h>
 #include <asm/hardware/gic.h>
+#include <mach/bitfix-snow.h>
 #include <mach/map.h>
 #include <mach/ppmu.h>
 #include <mach/dev.h>
@@ -1019,6 +1020,7 @@ static void __init exynos5_reserve(void)
 	init_consistent_dma_size(SZ_64M);
 
 	exynos5_ramoops_reserve();
+	bitfix_reserve();
 }
 
 static void s5p_tv_setup(void)
