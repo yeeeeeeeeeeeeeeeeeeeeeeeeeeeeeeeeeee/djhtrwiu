@@ -1088,7 +1088,7 @@ static void __init exynos5250_dt_machine_init(void)
 		smdk5250_lcd1_pdata.panel[1].timing.yres = 720;
 		smdk5250_lcd1_pdata.panel[2].timing.xres = -1;
 		smdk5250_lcd1_pdata.panel[2].timing.yres = -1;
-		smdk5250_lcd1_pdata.panel_type = MIPI_LCD;
+		smdk5250_lcd1_pdata.panel_type = DP_LCD;
 #else
 		smdk5250_fb_win0.win_mode.xres = 1366;
 		smdk5250_fb_win0.win_mode.yres = 768;
