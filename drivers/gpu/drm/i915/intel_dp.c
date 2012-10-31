@@ -1283,7 +1283,12 @@ static void intel_dp_prepare(struct drm_encoder *encoder)
 	ironlake_edp_panel_vdd_on(intel_dp);
 	intel_dp_sink_dpms(intel_dp, DRM_MODE_DPMS_ON);
 	intel_dp_link_down(intel_dp);
-	ironlake_edp_panel_vdd_off(intel_dp, false);
+
+	/*
+	 * We keep the vdd on accross prepare/commit;
+	 * this speeds up modesetting.
+	 * ironlake_edp_panel_vdd_off(intel_dp, false);
+	 */
 
 	/* Make sure the panel is off before trying to
 	 * change the mode
@@ -1300,7 +1305,10 @@ static void intel_dp_commit(struct drm_encoder *encoder)
 	intel_dp_sink_dpms(intel_dp, DRM_MODE_DPMS_ON);
 	intel_dp_start_link_train(intel_dp);
 	ironlake_edp_panel_on(intel_dp);
-	ironlake_edp_panel_vdd_off(intel_dp, true);
+	/*
+	 * The vdd is already on since we left it on in prepare()
+	 * ironlake_edp_panel_vdd_off(intel_dp, true);
+	 */
 	intel_dp_complete_link_train(intel_dp);
 	ironlake_edp_backlight_on(intel_dp);
 
