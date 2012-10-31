@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//7mg\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/bitfix-snow.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-10-31T23:20:28Z",
+      "side": 1,
+      "message": "Actually, probably need no-ops of these if no config.",
+      "revId": "4409a4b491b9b0b1fe8f922186358a75152de0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
