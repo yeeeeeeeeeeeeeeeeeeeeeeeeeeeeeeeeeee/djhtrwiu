@@ -69,6 +69,24 @@
       "revId": "82c99050ba0ef03c34f02d0ebc2cce91c244c9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//8ZI\u003d",
+        "filename": "Documentation/devicetree/bindings/usb/exynos-usb.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001408
+      },
+      "writtenOn": "2012-10-31T14:47:33Z",
+      "side": 1,
+      "message": "Hi Doug,\n\nApologies for not updating in this regard.\nWent back to SMSC\u0027s USB 2.0 HSIC specifications and also to snow\u0027s schemeta.\nThe gpio HSICHUB_RESET_L controls RESET_N pin of HSIC hub. As mentioned in HSIC spec, RESET_N is an active low signal which resets the chip and holds it in low power Standby Mode.\nSo, input \u00270\u0027 to RESET_N puts the HSIC hub in STANDBY MODE; and input \u00271\u0027 to RESET_N pull sit again to Full Feature Mode. Isn\u0027t this a kind of switch then ?\nMoreover, fixed regulator actually used to handle this gpio till now as stated in crosbug.com/p/9351. Here, we just want to pull this low and high in runtime_suspend/resume to facilitate power savings. So am i doing fine here getting another handle for that gpio to use it in ehci driver ?\nPlease suggest, i shall change the name and amend accordingly.\n-\nThanks :)",
+      "parentUuid": "AAAAQH//4w0\u003d",
+      "revId": "82c99050ba0ef03c34f02d0ebc2cce91c244c9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
