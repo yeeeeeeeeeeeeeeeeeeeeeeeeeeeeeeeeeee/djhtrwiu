@@ -1001,6 +1001,9 @@ static int ehci_hub_control (
 			set_bit(wIndex, &ehci->suspended_ports);
 			break;
 		case USB_PORT_FEAT_POWER:
+			pr_warn("USB POWER port/%d\n", wIndex);
+			if (wIndex == 0)
+				break;
 			if (HCS_PPC (ehci->hcs_params))
 				ehci_writel(ehci, temp | PORT_POWER,
 						status_reg);
