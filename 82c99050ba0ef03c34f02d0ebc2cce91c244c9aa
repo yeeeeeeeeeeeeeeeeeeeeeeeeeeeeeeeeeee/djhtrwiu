@@ -87,6 +87,23 @@
       "revId": "82c99050ba0ef03c34f02d0ebc2cce91c244c9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//634\u003d",
+        "filename": "drivers/usb/host/ehci-s5p.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2012-11-01T18:31:13Z",
+      "side": 1,
+      "message": "According to the SMSC3503 datasheet, you need to wait 4ms before the hub.init stage is completed and you can start sending command (as done in phy_resume)",
+      "revId": "82c99050ba0ef03c34f02d0ebc2cce91c244c9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
