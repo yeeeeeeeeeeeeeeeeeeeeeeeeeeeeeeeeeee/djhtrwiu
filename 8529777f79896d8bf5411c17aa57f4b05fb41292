@@ -33,6 +33,159 @@
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//55M\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T19:59:04Z",
+      "side": 1,
+      "message": "The name skip_fn makes me think it\u0027s a function to call when a chunk is skipped, not to check if it should be skipped. I think a better name would help readability.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//550\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T19:59:04Z",
+      "side": 1,
+      "message": "This is no longer dest_chunk, and threw me in a loop because of it. Well, it\u0027s the eventual destination, but not the target of the recovery in this function.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//55Y\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T19:59:04Z",
+      "side": 1,
+      "message": "Using something like \"cu\" to refer to a corruption unit though the file might make sections like this a bit easier to follow, variable names get pretty long",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//55U\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T19:59:04Z",
+      "side": 1,
+      "message": "Not following the language here -- \"was skipped\"? You mean that skip_fn() will return true on the xor chunk and we still want to process it, right?",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//55I\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T19:59:04Z",
+      "side": 1,
+      "message": "If you +\u003d PAGE_SIZE here and compare accordingly, you could get rid of a lot of * PAGE_SIZE below. Otherwise you can use PAGES_PER_CHUNK Here. But I prefer the former.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//540\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T19:59:04Z",
+      "side": 1,
+      "message": "you can do:\n\n   if (WARN_ON_ONCE(recover_chunk \u003d\u003d NULL))\n      return;\n\nhere, if you wawnt.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//54o\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T19:59:04Z",
+      "side": 1,
+      "message": "Is it worth it to always allocate this instead of keeping it allocated? The chance of getting an order-2 allocation fulfilled will decrease with uptime of the system. If not, also consider GFP_ATOMIC.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//54s\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T19:59:04Z",
+      "side": 1,
+      "message": "/* can be a single line comment like this */",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//56U\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T19:59:04Z",
+      "side": 1,
+      "message": "This still makes it hard to enable this for testing purposes, since it would require a rebuild.\n\nI think we\u0027d be better off always reserving the memory (since it\u0027s only .1% of RAM), and have a module_parameter() to force it, since that could also be changed at runtime through /sys. That would mean we could force it on for non-affected hardware to check for regressions in the lab as part of regular test suites.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
