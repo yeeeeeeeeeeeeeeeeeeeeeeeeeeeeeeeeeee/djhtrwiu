@@ -2,6 +2,57 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAQ3//57E\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "assume you tested the new bios and see 0 impact",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//56w\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "\"has to do with byte\" \u003cwhat?\u003e; also 3 is 2 bits :)",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//56s\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "I would s/unit/set/ (or maybe bucket) but not important.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//5/I\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -19,6 +70,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//56k\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "where does this \"out-of-band signal\" come from?",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//5/E\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -30,6 +98,227 @@
       "writtenOn": "2012-11-02T18:22:43Z",
       "side": 1,
       "message": "typo: corruption",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//56o\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "\"recompute it\", recompute \u003cwhat\u003e?  the memory contents?",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//54g\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "in bytes",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//54c\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "in bytes",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//54Q\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "I assume there\u0027s no need to worry about wrap-around",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//53w\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "I prefer an assert to a comment",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//54M\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "const src?",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//53o\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "storing \u003cwhat\u003e?",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//53g\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "equivalent",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//53c\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "s/comparisons of //",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//53Y\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "\"processed\"? you mean only a page that has an xor recorded in the xor block? (or whatever you call it)",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//53U\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "got confused by this comment being separated from _bitfix_recover_chunk where skip_fn is used",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//53Q\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "s/a // or add \" basis\"",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//53I\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "should you assert the address is the _start_ of a chunk?",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +410,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//53E\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "s/recovery/recover/",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//540\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -132,6 +438,74 @@
       "writtenOn": "2012-11-02T19:59:04Z",
       "side": 1,
       "message": "you can do:\n\n   if (WARN_ON_ONCE(recover_chunk \u003d\u003d NULL))\n      return;\n\nhere, if you wawnt.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//53A\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "why does this happen?  do you want a pr_err or similar?",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//52k\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "Maybe: \"We recover to the recover chunk and then copy instead of directly to the destination.  This allows us to ignore bit errors in the memory used for the recover chunk.\"",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//524\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "s/super//",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//52g\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "how expensive is this?  do you want to make it optional? (sounds like no since you say there is negligible impact on resume time)",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -172,6 +546,23 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//52Y\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "s/out all of//",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//56U\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -183,6 +574,23 @@
       "writtenOn": "2012-11-02T19:59:04Z",
       "side": 1,
       "message": "This still makes it hard to enable this for testing purposes, since it would require a rebuild.\n\nI think we\u0027d be better off always reserving the memory (since it\u0027s only .1% of RAM), and have a module_parameter() to force it, since that could also be changed at runtime through /sys. That would mean we could force it on for non-affected hardware to check for regressions in the lab as part of regular test suites.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//518\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-02T20:29:59Z",
+      "side": 1,
+      "message": "thought bitfix knew when it could recover a chunk; why do you need to re-crc the data?  paranoia?",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
