@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5wE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "With Olof\u0027s feedback we\u0027re actually going to allocate memory always.\n\n...but yes, new bios shouldn\u0027t be getting automatically enabled.",
+      "parentUuid": "AAAAQ3//57E\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//56w\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5vo\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//56w\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//56s\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -47,6 +83,23 @@
       "writtenOn": "2012-11-02T20:29:59Z",
       "side": 1,
       "message": "I would s/unit/set/ (or maybe bucket) but not important.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5qE\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Not going to change terminology now...\n\nFrom Bryan: s/rate/rare\n\nDone",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +140,42 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//52M\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//5/I\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5vg\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "pm-check",
+      "parentUuid": "AAAAQ3//56k\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//5/E\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -121,6 +210,59 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5vU\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//56o\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//52E\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//5/E\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5qA\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "From Bryan: should be based on SUPERCHUNK_BITS for clarity.\n\nDone.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//54g\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -132,6 +274,24 @@
       "writtenOn": "2012-11-02T20:29:59Z",
       "side": 1,
       "message": "in bytes",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5vM\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//54g\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +315,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5vQ\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//54c\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//54Q\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -166,6 +344,24 @@
       "writtenOn": "2012-11-02T20:29:59Z",
       "side": 1,
       "message": "I assume there\u0027s no need to worry about wrap-around",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5vI\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "No, there shouldn\u0027t be.  We are comparing if two chunks of memory overlap and those chunks must fit fully within phys_addr_t.",
+      "parentUuid": "AAAAQ3//54Q\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +385,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5u0\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "I\u0027ll put a BUG_ON() for the count but not for the dest/src.  In fact, I\u0027ll remove the comment for dest/src.  The fact that they are \"u32 *\" means that they must be aligned.  Validating at that level doesn\u0027t make sense to me.",
+      "parentUuid": "AAAAQ3//53w\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//54M\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -200,6 +414,24 @@
       "writtenOn": "2012-11-02T20:29:59Z",
       "side": 1,
       "message": "const src?",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5uw\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//54M\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +455,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5uQ\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Hopefully I\u0027ve clarified this now.",
+      "parentUuid": "AAAAQ3//53o\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//53g\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -234,6 +484,24 @@
       "writtenOn": "2012-11-02T20:29:59Z",
       "side": 1,
       "message": "equivalent",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5ug\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//53g\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +525,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5uI\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//53c\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//53Y\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -268,6 +554,24 @@
       "writtenOn": "2012-11-02T20:29:59Z",
       "side": 1,
       "message": "\"processed\"? you mean only a page that has an xor recorded in the xor block? (or whatever you call it)",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5uE\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//53Y\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +595,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5ps\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//53U\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//53Q\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -302,6 +624,24 @@
       "writtenOn": "2012-11-02T20:29:59Z",
       "side": 1,
       "message": "s/a // or add \" basis\"",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5t4\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//53Q\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +665,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5to\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Could, but this an internal function called in one place.",
+      "parentUuid": "AAAAQ3//53I\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//55M\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -336,6 +694,24 @@
       "writtenOn": "2012-11-02T19:59:04Z",
       "side": 1,
       "message": "The name skip_fn makes me think it\u0027s a function to call when a chunk is skipped, not to check if it should be skipped. I think a better name would help readability.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//514\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//55M\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -359,6 +735,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//510\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//550\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//55Y\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -370,6 +764,24 @@
       "writtenOn": "2012-11-02T19:59:04Z",
       "side": 1,
       "message": "Using something like \"cu\" to refer to a corruption unit though the file might make sections like this a bit easier to follow, variable names get pretty long",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//51w\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Happy with that.  Done.",
+      "parentUuid": "AAAAQ3//55Y\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -393,6 +805,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//504\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//55U\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//55I\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -410,6 +840,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//50o\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//55I\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//53E\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -421,6 +869,24 @@
       "writtenOn": "2012-11-02T20:29:59Z",
       "side": 1,
       "message": "s/recovery/recover/",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5tc\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//53E\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -461,6 +927,42 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5tY\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Code is gone.  Memory is allocated in globals now.",
+      "parentUuid": "AAAAQ3//53A\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//50g\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//540\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//52k\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -472,6 +974,24 @@
       "writtenOn": "2012-11-02T20:29:59Z",
       "side": 1,
       "message": "Maybe: \"We recover to the recover chunk and then copy instead of directly to the destination.  This allows us to ignore bit errors in the memory used for the recover chunk.\"",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5tI\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Reworded.  See what you think.",
+      "parentUuid": "AAAAQ3//52k\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -495,6 +1015,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5po\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Reworded whole section.",
+      "parentUuid": "AAAAQ3//524\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//52g\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -512,6 +1050,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5s8\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "We don\u0027t get bit errors often (3.5% of the time?).  When we do we don\u0027t seem to get more than 100 in an extreme case.  The extra speed impact here doesn\u0027t seem huge compared to processing all 2 gigs of memory.",
+      "parentUuid": "AAAAQ3//52g\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//54o\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -523,6 +1079,24 @@
       "writtenOn": "2012-11-02T19:59:04Z",
       "side": 1,
       "message": "Is it worth it to always allocate this instead of keeping it allocated? The chance of getting an order-2 allocation fulfilled will decrease with uptime of the system. If not, also consider GFP_ATOMIC.",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//50Q\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Sure.  It does make things simpler, and it\u0027s only 8K.  The nice thing is that it can now go in the special suspend_volatile section.",
+      "parentUuid": "AAAAQ3//54o\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -563,6 +1137,42 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5zs\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//54s\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5s4\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//52Y\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//56U\u003d",
         "filename": "arch/arm/mach-exynos/bitfix-snow.c",
         "patchSetId": 14
@@ -580,6 +1190,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAQ3//5s0\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAQ3//56U\u003d",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//518\u003d",
         "filename": "arch/arm/plat-samsung/pm-check.c",
         "patchSetId": 14
@@ -591,6 +1219,24 @@
       "writtenOn": "2012-11-02T20:29:59Z",
       "side": 1,
       "message": "thought bitfix knew when it could recover a chunk; why do you need to re-crc the data?  paranoia?",
+      "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//5vs\u003d",
+        "filename": "arch/arm/plat-samsung/pm-check.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T22:20:38Z",
+      "side": 1,
+      "message": "Not completely paranoia:\n* In the case of the failure of 2 chips at the same time bitfix will actually do the wrong thing.  ...but it has no way of knowing--it just xors stuff together with no real checksum.\n* There is a possibility that something more drastic could go wrong also.  We can get bit flips in the code that runs bitfix or in other places.  I\u0027d rather be sure that we really fixed things.",
+      "parentUuid": "AAAAQ3//518\u003d",
       "revId": "8529777f79896d8bf5411c17aa57f4b05fb41292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
