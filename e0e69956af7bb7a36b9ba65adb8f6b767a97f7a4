@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//6Dc\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T17:51:51Z",
+      "side": 1,
+      "message": "Missing desc.\n\nFixed in later revision.",
+      "revId": "e0e69956af7bb7a36b9ba65adb8f6b767a97f7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//6Dg\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T17:51:51Z",
+      "side": 1,
+      "message": "missing unmap.\n\nFixed in later revision.",
+      "revId": "e0e69956af7bb7a36b9ba65adb8f6b767a97f7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
