@@ -69,6 +69,24 @@
       "revId": "061bb12125a49a5208838559ae51cc8a474a860b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//56I\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/bitfix-snow.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T19:30:11Z",
+      "side": 1,
+      "message": "Ok, let\u0027s deal with it when it breaks then instead.",
+      "parentUuid": "AAAAQ3//6Os\u003d",
+      "revId": "061bb12125a49a5208838559ae51cc8a474a860b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
