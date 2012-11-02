@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//7Ps\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/bitfix-snow.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2012-11-02T09:38:05Z",
+      "side": 1,
+      "message": "This should just go as a local header in arch/arm/mach-exynos/  and be included as \"header.h\". It\u0027s only needed in include/mach if it\u0027s used outside of the mach directory (there\u0027s been lots of cleanups and removal of these kind of headers in upstream recently).",
+      "revId": "061bb12125a49a5208838559ae51cc8a474a860b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
