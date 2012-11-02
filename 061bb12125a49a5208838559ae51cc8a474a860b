@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAQ3//7FA\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T15:15:54Z",
+      "side": 1,
+      "message": "Actually, should probably recover to compare_chunk and then copy.  That should make us more robust to bitflips in kernel globals.  \n\nSaid another way: if there\u0027s a bitflip in kernel globals it may be in something unimportant and that\u0027s why we\u0027re still running code.  We should still recover the problem but we shouldn\u0027t zero the memory while we\u0027re doing recovery.",
+      "revId": "061bb12125a49a5208838559ae51cc8a474a860b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//7Ps\u003d",
         "filename": "arch/arm/mach-exynos/include/mach/bitfix-snow.h",
         "patchSetId": 10
@@ -13,6 +30,24 @@
       "writtenOn": "2012-11-02T09:38:05Z",
       "side": 1,
       "message": "This should just go as a local header in arch/arm/mach-exynos/  and be included as \"header.h\". It\u0027s only needed in include/mach if it\u0027s used outside of the mach directory (there\u0027s been lots of cleanups and removal of these kind of headers in upstream recently).",
+      "revId": "061bb12125a49a5208838559ae51cc8a474a860b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//6Os\u003d",
+        "filename": "arch/arm/mach-exynos/include/mach/bitfix-snow.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-02T15:15:54Z",
+      "side": 1,
+      "message": "Yeah, I had it local until I needed it included by \u003carch/arm/plat-samsung/pm-check.c\u003e\n\nI tried to keep the changes to pm-check minimal but needed to hook in somewhere.  I could try to architect some sort of generic hook there but it seemed overkill?",
+      "parentUuid": "AAAAQ3//7Ps\u003d",
       "revId": "061bb12125a49a5208838559ae51cc8a474a860b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
