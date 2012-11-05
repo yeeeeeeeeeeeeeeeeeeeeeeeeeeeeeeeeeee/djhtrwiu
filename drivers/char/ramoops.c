@@ -196,10 +196,12 @@ static int ramoops_pstore_write(enum pstore_type_id type,
 	buf += res;
 	available -= res;
 
-	do_gettimeofday(&timestamp);
-	res = sprintf(buf, "%lu.%lu\n", (long)timestamp.tv_sec, (long)timestamp.tv_usec);
-	buf += res;
-	available -= res;
+	if (!timekeeping_suspended) {
+		do_gettimeofday(&timestamp);
+		res = sprintf(buf, "%lu.%lu\n", (long)timestamp.tv_sec, (long)timestamp.tv_usec);
+		buf += res;
+		available -= res;
+	}
 
 	if (size > available)
 		size = available;
