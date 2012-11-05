@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//40A\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1000291
+      },
+      "writtenOn": "2012-11-05T23:28:37Z",
+      "side": 1,
+      "message": "recovering",
+      "revId": "29616390aca473757fa35f17c7e78e3df9ec1e44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
