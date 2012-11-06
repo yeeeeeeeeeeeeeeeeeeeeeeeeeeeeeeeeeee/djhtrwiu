@@ -16,6 +16,24 @@
       "revId": "4a280d86f72c264a59c4f88204e02e8d54f16fcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//34Y\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-06T23:50:48Z",
+      "side": 1,
+      "message": "Sorry--this CL the last in a big chain.  addr_overlap is the first.\n\nhttps://gerrit.chromium.org/gerrit/#/c/37467/",
+      "parentUuid": "AAAAQ3//34o\u003d",
+      "revId": "4a280d86f72c264a59c4f88204e02e8d54f16fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
