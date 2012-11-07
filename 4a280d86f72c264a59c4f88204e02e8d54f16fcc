@@ -34,6 +34,23 @@
       "revId": "4a280d86f72c264a59c4f88204e02e8d54f16fcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//3y4\u003d",
+        "filename": "arch/arm/mach-exynos/bitfix-snow.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-11-07T00:46:31Z",
+      "side": 1,
+      "message": "Needs to be in a different order.",
+      "revId": "4a280d86f72c264a59c4f88204e02e8d54f16fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
