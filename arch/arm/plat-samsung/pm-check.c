@@ -129,15 +129,25 @@ static bool s3c_pm_should_skip(phys_addr_t addr, u32 size)
  *
  */
 
-static u32 s3c_pm_xor_mem(u32 val, unsigned char const *ptr, size_t len)
+static u32 s3c_pm_xor_mem(u32 ival, unsigned char const *ptr, size_t len)
 {
-	const u32 *word_ptr = (const u32 *)ptr;
-	int i;
+	/* using 64-bit quantities are much more efficient on cortex a-15 */
+	const u64 *wptr = (const u64 *)ptr;
+	u64 *end_ptr = (u64 *)(ptr + len);
+	u64 val = ival;
 
-	len >>= 2; /* get words, not bytes */
-	for (i = 0; i < len; i++, word_ptr++)
-		val ^= *word_ptr;
-	return val;
+	while (wptr < end_ptr) {
+		prefetch(wptr + 128); /* 16 cachelines ahead */
+		val ^= *wptr++;
+		val ^= *wptr++;
+		val ^= *wptr++;
+		val ^= *wptr++;
+		val ^= *wptr++;
+		val ^= *wptr++;
+		val ^= *wptr++;
+		val ^= *wptr++;
+	}
+	return (u32)((val >> 32) ^ (val & 0xffffffff));
 }
 
 /**
@@ -147,15 +157,25 @@ static u32 s3c_pm_xor_mem(u32 val, unsigned char const *ptr, size_t len)
  * @len: Length (in bytes) of the memory range
  *
  */
-static u32 s3c_pm_sum_mem(u32 val, unsigned char const *ptr, size_t len)
+static u32 s3c_pm_sum_mem(u32 ival, unsigned char const *ptr, size_t len)
 {
-	const u32 *word_ptr = (const u32 *)ptr;
-	int i;
+	/* using 64-bit quantities are much more efficient on cortex a-15 */
+	const u64 *wptr = (const u64 *)ptr;
+	u64 *end_ptr = (u64 *)(ptr + len);
+	u64 val = ival;
 
-	len >>= 2; /* get words, not bytes */
-	for (i = 0; i < len; i++, word_ptr++)
-		val += *word_ptr;
-	return val;
+	while (wptr < end_ptr) {
+		prefetch(wptr + 128); /* 16 cachelines ahead */
+		val += *wptr++;
+		val += *wptr++;
+		val += *wptr++;
+		val += *wptr++;
+		val += *wptr++;
+		val += *wptr++;
+		val += *wptr++;
+		val += *wptr++;
+	}
+	return (u32)((val >> 32) + (val & 0xffffffff));
 }
 
 /**
