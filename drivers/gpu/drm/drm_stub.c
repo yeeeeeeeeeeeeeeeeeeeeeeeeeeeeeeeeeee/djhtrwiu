@@ -46,16 +46,33 @@ EXPORT_SYMBOL(drm_vblank_offdelay);
 unsigned int drm_timestamp_precision = 20;  /* Default to 20 usecs. */
 EXPORT_SYMBOL(drm_timestamp_precision);
 
+bool drm_fast_boot;  /* Default to false (disabled). */
+EXPORT_SYMBOL(drm_fast_boot);
+
+unsigned int drm_present_outputs = ~0U; /* Default to all types available. */
+EXPORT_SYMBOL(drm_present_outputs);
+
+unsigned int drm_internal_outputs =  /* Default to LVDS and eDP. */
+	(1 << DRM_MODE_CONNECTOR_LVDS) | (1 << DRM_MODE_CONNECTOR_eDP);
+EXPORT_SYMBOL(drm_internal_outputs);
+
 MODULE_AUTHOR(CORE_AUTHOR);
 MODULE_DESCRIPTION(CORE_DESC);
 MODULE_LICENSE("GPL and additional rights");
 MODULE_PARM_DESC(debug, "Enable debug output");
 MODULE_PARM_DESC(vblankoffdelay, "Delay until vblank irq auto-disable [msecs]");
 MODULE_PARM_DESC(timestamp_precision_usec, "Max. error on timestamps [usecs]");
+MODULE_PARM_DESC(fastboot, "Enable fast boot path");
+MODULE_PARM_DESC(present_outputs, "Available display output types");
+MODULE_PARM_DESC(internal_outputs, "Internal display output types");
+MODULE_PARM_DESC(modeline, "Primary display modeline");
 
 module_param_named(debug, drm_debug, int, 0600);
 module_param_named(vblankoffdelay, drm_vblank_offdelay, int, 0600);
 module_param_named(timestamp_precision_usec, drm_timestamp_precision, int, 0600);
+module_param_named(fastboot, drm_fast_boot, bool, 0600);
+module_param_named(present_outputs, drm_present_outputs, uint, 0600);
+module_param_named(internal_outputs, drm_internal_outputs, uint, 0600);
 
 struct idr drm_minors_idr;
 

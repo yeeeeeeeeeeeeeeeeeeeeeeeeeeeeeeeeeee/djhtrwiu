@@ -1208,6 +1208,8 @@ struct drm_device {
 	int switch_power_state;
 
 	atomic_t unplugged; /* device has been unplugged or gone away */
+
+	bool driver_initialized;
 };
 
 #define DRM_SWITCH_POWER_ON 0
@@ -1511,6 +1513,9 @@ extern unsigned int drm_debug;
 
 extern unsigned int drm_vblank_offdelay;
 extern unsigned int drm_timestamp_precision;
+extern bool drm_fast_boot;
+extern unsigned int drm_present_outputs;
+extern unsigned int drm_internal_outputs;
 
 extern struct class *drm_class;
 extern struct proc_dir_entry *drm_proc_root;

@@ -355,6 +355,7 @@ int drm_get_pci_dev(struct pci_dev *pdev, const struct pci_device_id *ent,
 		ret = dev->driver->load(dev, ent->driver_data);
 		if (ret)
 			goto err_g4;
+		dev->driver_initialized = 1;
 	}
 
 	/* setup the grouping for the legacy output */
