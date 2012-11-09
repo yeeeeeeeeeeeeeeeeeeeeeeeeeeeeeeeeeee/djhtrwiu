@@ -7918,7 +7918,8 @@ static void intel_setup_outputs(struct drm_device *dev)
 	}
 
 	/* disable all the possible outputs/crtcs before entering KMS mode */
-	drm_helper_disable_unused_functions(dev);
+	if (!(drm_fast_boot_options & DRM_FAST_BOOT_BASIC))
+		drm_helper_disable_unused_functions(dev);
 
 	if (HAS_PCH_SPLIT(dev))
 		ironlake_init_pch_refclk(dev);

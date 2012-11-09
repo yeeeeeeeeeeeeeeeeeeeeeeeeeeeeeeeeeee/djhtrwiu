@@ -2116,6 +2116,7 @@ int i915_driver_load(struct drm_device *dev, unsigned long flags)
 			goto out_gem_unload;
 		}
 	}
+	dev->driver_initialized = 1;
 
 	/* Must be done after probing outputs */
 	intel_opregion_init(dev);

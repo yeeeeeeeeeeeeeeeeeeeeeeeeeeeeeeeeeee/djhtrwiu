@@ -1320,7 +1320,8 @@ bool drm_fb_helper_initial_config(struct drm_fb_helper *fb_helper, int bpp_sel)
 	int count = 0;
 
 	/* disable all the possible outputs/crtcs before entering KMS mode */
-	drm_helper_disable_unused_functions(fb_helper->dev);
+	if (!(drm_fast_boot_options & DRM_FAST_BOOT_BASIC))
+		drm_helper_disable_unused_functions(fb_helper->dev);
 
 	drm_fb_helper_parse_command_line(fb_helper);
 

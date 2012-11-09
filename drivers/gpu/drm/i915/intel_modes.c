@@ -60,6 +60,23 @@ bool intel_ddc_probe(struct intel_encoder *intel_encoder, int ddc_bus)
 			    msgs, 2) == 2;
 }
 
+static struct edid *fast_boot_get_edid(void)
+{
+	struct edid *edid = kzalloc(sizeof(struct edid), GFP_KERNEL);
+	const u32 link_edid_data[] = {
+		0xffffff00, 0x00ffffff, 0x0379e430, 0x00000000,
+		0x04011500, 0x96121ba5, 0xa2d54f02, 0x26935259,
+		0x00545017, 0x01010000, 0x01010101, 0x01010101,
+		0x01010101, 0x6f6d0101, 0xa4a0a000, 0x20306031,
+		0xb510003a, 0x19000010, 0x00000000, 0x00000000,
+		0x00000000, 0x00000000, 0x00000000, 0x4c00fe00,
+		0x69442047, 0x616c7073, 0x20200a79, 0xfe000000,
+		0x31504c00, 0x45513932, 0x50532d31, 0x24003141,
+	};
+	memcpy(edid, link_edid_data, sizeof(struct edid));
+	return edid;
+}
+
 /**
  * intel_ddc_get_modes - get modelist from monitor
  * @connector: DRM connector device to use
@@ -73,7 +90,12 @@ int intel_ddc_get_modes(struct drm_connector *connector,
 	struct edid *edid;
 	int ret = 0;
 
-	edid = drm_get_edid(connector, adapter);
+	if ((drm_fast_boot_options & DRM_FAST_BOOT_ENABLE_FB) &&
+	    connector->connector_type == DRM_MODE_CONNECTOR_eDP)
+		edid = fast_boot_get_edid();
+	else
+		edid = drm_get_edid(connector, adapter);
+
 	if (edid) {
 		drm_mode_connector_update_edid_property(connector, edid);
 		ret = drm_add_edid_modes(connector, edid);

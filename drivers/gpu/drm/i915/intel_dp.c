@@ -1281,6 +1281,10 @@ static void intel_dp_prepare(struct drm_encoder *encoder)
 {
 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
 
+	if ((drm_fast_boot_options & DRM_FAST_BOOT_BASIC) &&
+	    !encoder->dev->driver_initialized)
+		return;
+
 	/*
 	 * We don't call edp_backlight off and edp_panel off
 	 * since it's only cosmetic, and we know that dp_commit
@@ -1306,6 +1310,12 @@ static void intel_dp_commit(struct drm_encoder *encoder)
 	struct drm_device *dev = encoder->dev;
 	struct intel_crtc *intel_crtc = to_intel_crtc(intel_dp->base.base.crtc);
 
+	if ((drm_fast_boot_options & DRM_FAST_BOOT_BASIC) &&
+	    !dev->driver_initialized) {
+		intel_dp->dpms_mode = DRM_MODE_DPMS_ON;
+		return;
+	}
+
 	ironlake_edp_panel_vdd_on(intel_dp);
 	intel_dp_sink_dpms(intel_dp, DRM_MODE_DPMS_ON);
 	intel_dp_start_link_train(intel_dp);
@@ -1314,7 +1324,8 @@ static void intel_dp_commit(struct drm_encoder *encoder)
 	intel_dp_complete_link_train(intel_dp);
 	ironlake_edp_backlight_on(intel_dp);
 
-	intel_dp->dpms_mode = DRM_MODE_DPMS_ON;
+	if (!(drm_fast_boot_options & DRM_FAST_BOOT_BASIC))
+		intel_dp->dpms_mode = DRM_MODE_DPMS_ON;
 
 	if (HAS_PCH_CPT(dev))
 		intel_cpt_verify_modeset(dev, intel_crtc->pipe);
@@ -1324,12 +1335,16 @@ static void
 intel_dp_dpms(struct drm_encoder *encoder, int mode)
 {
 	struct intel_dp *intel_dp = enc_to_intel_dp(encoder);
-	struct drm_device *dev = encoder->dev;
-	struct drm_i915_private *dev_priv = dev->dev_private;
+	struct drm_i915_private *dev_priv = encoder->dev->dev_private;
 	uint32_t dp_reg = I915_READ(intel_dp->output_reg);
 
 	if (intel_dp->dpms_mode == mode)
 		return;
+	if ((drm_fast_boot_options & DRM_FAST_BOOT_BASIC) &&
+	    !encoder->dev->driver_initialized) {
+		intel_dp->dpms_mode = mode;
+		return;
+	}
 
 	if (mode != DRM_MODE_DPMS_ON) {
 		ironlake_edp_backlight_off(intel_dp);
@@ -2167,10 +2182,11 @@ intel_dp_detect(struct drm_connector *connector, bool force)
 	if (status != connector_status_connected)
 		return status;
 
-	if (intel_dp->force_audio != HDMI_AUDIO_AUTO) {
+	if (drm_fast_boot_options & DRM_FAST_BOOT_NO_AUDIO) {
+		intel_dp->has_audio = false;
+	} else if (intel_dp->force_audio != HDMI_AUDIO_AUTO) {
 		intel_dp->has_audio = (intel_dp->force_audio == HDMI_AUDIO_ON);
 	} else {
-		edid = intel_dp_get_edid(connector, &intel_dp->adapter);
 		if (edid) {
 			intel_dp->has_audio = drm_detect_monitor_audio(edid);
 			connector->display_info.raw_edid = NULL;

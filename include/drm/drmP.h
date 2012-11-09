@@ -176,6 +176,19 @@ int drm_err(const char *func, const char *format, ...);
 #define DRM_MAX_CTXBITMAP (PAGE_SIZE * 8)
 #define DRM_MAP_HASH_OFFSET 0x10000000
 
+/*
+ * These bitmasks are used for the drm.fastboot flag to turn on fast boot
+ * features.
+ *
+ * e.g. pass "drm.fastboot=3" to the kernel command line to enable the basic
+ * fast boot bits as well as detecting external displays.
+ */
+#define DRM_FAST_BOOT_BASIC		0x01	/* Basic support */
+#define DRM_FAST_BOOT_DETECT		0x02	/* Detect external displays */
+#define DRM_FAST_BOOT_ENABLE_FB		0x04	/* Register framebuffer */
+#define DRM_FAST_BOOT_NO_AUDIO		0x08	/* Don't use audio in DP, etc */
+#define DRM_FAST_BOOT_NO_CRT		0x10	/* Don't detect CRTs */
+
 /*@}*/
 
 /***********************************************************************/
@@ -1208,6 +1221,8 @@ struct drm_device {
 	int switch_power_state;
 
 	atomic_t unplugged; /* device has been unplugged or gone away */
+
+	bool driver_initialized;
 };
 
 #define DRM_SWITCH_POWER_ON 0
@@ -1511,6 +1526,7 @@ extern unsigned int drm_debug;
 
 extern unsigned int drm_vblank_offdelay;
 extern unsigned int drm_timestamp_precision;
+extern unsigned int drm_fast_boot_options;
 
 extern struct class *drm_class;
 extern struct proc_dir_entry *drm_proc_root;
