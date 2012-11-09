@@ -24,6 +24,11 @@ static inline void s3c_pm_debug_init_uart(void)
 	udelay(10);
 }
 
+static inline void s3c_pm_arch_restore_uarts(void)
+{
+	/* nothing here yet */
+}
+
 static inline void s3c_pm_arch_prepare_irqs(void)
 {
 	__raw_writel(s3c_irqwake_intmask, S3C2410_INTMSK);

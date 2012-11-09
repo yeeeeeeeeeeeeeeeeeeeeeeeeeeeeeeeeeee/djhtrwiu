@@ -309,6 +309,7 @@ static int s3c_pm_enter(suspend_state_t state)
 
 	s3c_pm_restore_core();
 	s3c_pm_restore_uarts();
+	s3c_pm_arch_restore_uarts();
 	samsung_pm_restore_gpios();
 	s3c_pm_restored_gpios();
 
