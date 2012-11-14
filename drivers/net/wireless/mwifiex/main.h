@@ -116,8 +116,6 @@ enum {
 
 #define MWIFIEX_EVENT_HEADER_LEN           4
 
-#define MWIFIEX_QUEUE_TIMEOUT_MSEC		5000
-
 struct mwifiex_dbg {
 	u32 num_cmd_host_to_card_failure;
 	u32 num_cmd_sleep_cfm_host_to_card_failure;
@@ -558,6 +556,7 @@ struct mwifiex_if_ops {
 	void (*cleanup_mpa_buf) (struct mwifiex_adapter *);
 	int (*cmdrsp_complete) (struct mwifiex_adapter *, struct sk_buff *);
 	int (*event_complete) (struct mwifiex_adapter *, struct sk_buff *);
+	void (*reg_dbg) (struct mwifiex_adapter *);
 };
 
 struct mwifiex_adapter {
