@@ -177,9 +177,11 @@
  * Other values indicate device is in an abnormal state and must be reset.
  */
 #define CYAPA_DEV_NORMAL  0x03
+#define CYAPA_DEV_BUSY    0x01
 
 enum cyapa_state {
 	CYAPA_STATE_OP,
+	CYAPA_STATE_OP_BUSY,
 	CYAPA_STATE_BL_IDLE,
 	CYAPA_STATE_BL_ACTIVE,
 	CYAPA_STATE_BL_BUSY,
@@ -578,32 +580,56 @@ static int cyapa_get_state(struct cyapa *cyapa)
 	}
 
 	if (ret != BL_STATUS_SIZE)
-		return (ret < 0) ? ret : -EAGAIN;
+		goto error;
 
 	cyapa->status[REG_OP_STATUS] = status[REG_OP_STATUS];
 	cyapa->status[REG_BL_STATUS] = status[REG_BL_STATUS];
 	cyapa->status[REG_BL_ERROR] = status[REG_BL_ERROR];
-	if ((status[REG_OP_STATUS] & OP_STATUS_DEV) == CYAPA_DEV_NORMAL) {
-		cyapa_dbg(cyapa, "device state: operational mode\n");
-		cyapa->state = CYAPA_STATE_OP;
-	} else if (status[REG_BL_STATUS] & BL_STATUS_BUSY) {
-		cyapa_dbg(cyapa, "device state: bootloader busy\n");
-		cyapa->state = CYAPA_STATE_BL_BUSY;
-	} else if (status[REG_BL_ERROR] & BL_ERROR_BOOTLOADING) {
-		cyapa_dbg(cyapa, "device state: bootloader active\n");
-		cyapa->state = CYAPA_STATE_BL_ACTIVE;
+	if ((status[REG_OP_STATUS] & OP_STATUS_SRC) == OP_STATUS_SRC) {
+		switch (status[REG_OP_STATUS] & OP_STATUS_DEV) {
+		case CYAPA_DEV_NORMAL:
+			cyapa_dbg(cyapa, "device state: operational mode\n");
+			cyapa->state = CYAPA_STATE_OP;
+			break;
+		case CYAPA_DEV_BUSY:
+			cyapa_dbg(cyapa, "device state: operational busy\n");
+			cyapa->state = CYAPA_STATE_OP_BUSY;
+			break;
+		default:
+			cyapa->debug = true;
+			cyapa_dbg(cyapa, "device state: unknown\n");
+			cyapa_dbg(cyapa, "status[REG_OP_STATUS] = 0x%02x\n",
+				  status[REG_OP_STATUS]);
+			cyapa_dbg(cyapa, "status[REG_BL_STATUS] = 0x%02x\n",
+				  status[REG_BL_STATUS]);
+			cyapa_dbg(cyapa, "status[REG_BL_ERROR] = 0x%02x\n",
+				  status[REG_BL_ERROR]);
+			cyapa->state = CYAPA_STATE_NO_DEVICE;
+			ret = -EAGAIN;
+			goto error;
+		}
 	} else {
-		cyapa_dbg(cyapa, "device state: bootloader idle\n");
-		cyapa_dbg(cyapa, "status[REG_OP_STATUS] = 0x%02x\n",
-			  status[REG_OP_STATUS]);
-		cyapa_dbg(cyapa, "status[REG_BL_STATUS] = 0x%02x\n",
-			  status[REG_BL_STATUS]);
-		cyapa_dbg(cyapa, "status[REG_BL_ERROR] = 0x%02x\n",
-			  status[REG_BL_ERROR]);
-		cyapa->state = CYAPA_STATE_BL_IDLE;
+		if (status[REG_BL_STATUS] & BL_STATUS_BUSY) {
+			cyapa_dbg(cyapa, "device state: bootloader busy\n");
+			cyapa->state = CYAPA_STATE_BL_BUSY;
+		} else if (status[REG_BL_ERROR] & BL_ERROR_BOOTLOADING) {
+			cyapa_dbg(cyapa, "device state: bootloader active\n");
+			cyapa->state = CYAPA_STATE_BL_ACTIVE;
+		} else {
+			cyapa_dbg(cyapa, "device state: bootloader idle\n");
+			cyapa_dbg(cyapa, "status[REG_OP_STATUS] = 0x%02x\n",
+				  status[REG_OP_STATUS]);
+			cyapa_dbg(cyapa, "status[REG_BL_STATUS] = 0x%02x\n",
+				  status[REG_BL_STATUS]);
+			cyapa_dbg(cyapa, "status[REG_BL_ERROR] = 0x%02x\n",
+				  status[REG_BL_ERROR]);
+			cyapa->state = CYAPA_STATE_BL_IDLE;
+		}
 	}
 
 	return 0;
+error:
+	return (ret < 0) ? ret : -EAGAIN;
 }
 
 /*
@@ -649,6 +675,7 @@ static const char *cyapa_state_to_string(struct cyapa *cyapa)
 	case CYAPA_STATE_BL_IDLE: return "BL_IDLE";
 	case CYAPA_STATE_BL_BUSY: return "BL_BUSY";
 	case CYAPA_STATE_OP: return "OPERATIONAL";
+	case CYAPA_STATE_OP_BUSY: return "OPERATIONAL BUSY";
 	default: return "UNKNOWN";
 	}
 }
@@ -686,7 +713,8 @@ static int cyapa_bl_enter(struct cyapa *cyapa)
 		return 0;
 	}
 
-	if (cyapa->state != CYAPA_STATE_OP) {
+	if (cyapa->state != CYAPA_STATE_OP &&
+	    cyapa->state != CYAPA_STATE_OP_BUSY) {
 		cyapa->debug = true;
 		cyapa_dbg(cyapa, "Not in OP state. state = %s\n",
 			  cyapa_state_to_string(cyapa));
@@ -808,7 +836,8 @@ static int cyapa_bl_exit(struct cyapa *cyapa)
 	ret = cyapa_poll_state(cyapa, 2000);
 	if (ret < 0)
 		return ret;
-	if (cyapa->state != CYAPA_STATE_OP) {
+	if (cyapa->state != CYAPA_STATE_OP &&
+	    cyapa->state != CYAPA_STATE_OP_BUSY) {
 		cyapa->debug = true;
 		cyapa_dbg(cyapa, "bl_exit failed. Now in state %s.\n",
 			  cyapa_state_to_string(cyapa));
@@ -851,7 +880,8 @@ static int cyapa_set_power_mode(struct cyapa *cyapa, u8 power_mode)
 	u8 power;
 	int tries = SET_POWER_MODE_TRIES;
 
-	if (cyapa->state != CYAPA_STATE_OP)
+	if (cyapa->state != CYAPA_STATE_OP &&
+	    cyapa->state != CYAPA_STATE_OP_BUSY)
 		return 0;
 
 	while (true) {
@@ -892,7 +922,8 @@ static int cyapa_get_query_data(struct cyapa *cyapa)
 	u8 query_data[QUERY_DATA_SIZE];
 	int ret;
 
-	if (cyapa->state != CYAPA_STATE_OP)
+	if (cyapa->state != CYAPA_STATE_OP &&
+	    cyapa->state != CYAPA_STATE_OP_BUSY)
 		return -EBUSY;
 
 	ret = cyapa_read_block(cyapa, CYAPA_CMD_GROUP_QUERY, query_data);
@@ -969,6 +1000,7 @@ static int cyapa_check_is_operational(struct cyapa *cyapa)
 
 	/* Fallthrough state */
 	case CYAPA_STATE_OP:
+	case CYAPA_STATE_OP_BUSY:
 		ret = cyapa_get_query_data(cyapa);
 		if (ret < 0)
 			return ret;
