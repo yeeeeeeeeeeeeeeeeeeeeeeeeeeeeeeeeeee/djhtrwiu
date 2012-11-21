@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAQ3//t+s\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-11-21T02:23:59Z",
+      "side": 1,
+      "message": "/*\n * Wait for...\n\ns/affect/effect/",
+      "revId": "20470c74856fa83f04c3dacf82793173f7e98324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//t+o\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-11-21T02:23:59Z",
+      "side": 1,
+      "message": "space before */\n\nI suppose 17ms is 60 frames per second - might be worth adding a comment here",
+      "revId": "20470c74856fa83f04c3dacf82793173f7e98324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//t+U\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-11-21T02:23:59Z",
+      "side": 1,
+      "message": "I suppose this is fine, but perhaps you could use jiffies in case the cpu_relax takes a while?\n\nunsigned long deadline;\n\ndeadline \u003d jiffies + msecs_to_jiffies(EC_MSG_DEADLINE_MS);\n\nwhile (...) {\n   if (time_after(jiffies, deadline)) {\n       dev_warn(...)  perhaps?\n       break;\n    }",
+      "revId": "20470c74856fa83f04c3dacf82793173f7e98324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAQ3//t+Q\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-11-21T02:23:59Z",
+      "side": 1,
+      "message": "I think you need to adjust your return/goto/labels here and below, since you have adjusted the ordering.",
+      "revId": "20470c74856fa83f04c3dacf82793173f7e98324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
