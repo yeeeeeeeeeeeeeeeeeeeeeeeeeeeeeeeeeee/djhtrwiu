@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAARX///5k\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-11-29T21:54:43Z",
+      "side": 1,
+      "message": "I think you mean \"make exynos_drm_fb_release callable...\"",
+      "revId": "73eaafc9c5c699257a7973e8b5006a68fd79225d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAARX///6U\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-11-29T21:54:43Z",
+      "side": 1,
+      "message": "@release_work: work_struct for the worker destroying the fb after it\u0027s done being used",
+      "revId": "73eaafc9c5c699257a7973e8b5006a68fd79225d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
