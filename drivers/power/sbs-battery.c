@@ -63,7 +63,6 @@ enum sbs_battery_mode {
 
 /* manufacturer access defines */
 #define MANUFACTURER_ACCESS_STATUS	0x0006
-#define MANUFACTURER_ACCESS_SLEEP	0x0011
 
 /* battery status value bits */
 #define BATTERY_DISCHARGING		0x40
@@ -784,6 +783,9 @@ static struct sbs_platform_data *sbs_of_populate_pdata(
 	else
 		pdata->battery_detect_present = 1;
 
+	rc = of_property_read_u32(of_node, "sbs,manuf-access-sleep", &prop);
+	pdata->manuf_access_sleep = rc ? -1 : prop;
+
 of_out:
 	return pdata;
 }
@@ -946,16 +948,20 @@ static int sbs_suspend(struct i2c_client *client,
 	pm_message_t state)
 {
 	struct sbs_info *chip = i2c_get_clientdata(client);
+	struct sbs_platform_data *pdata = chip->pdata;
 	s32 ret;
 
 	if (chip->poll_time > 0)
 		cancel_delayed_work_sync(&chip->work);
 
-	/* write to manufacturer access with sleep command */
-	ret = sbs_write_word_data(client, sbs_data[REG_MANUFACTURER_DATA].addr,
-		MANUFACTURER_ACCESS_SLEEP);
-	if (chip->is_present && ret < 0)
-		return ret;
+	if (pdata->manuf_access_sleep != -1) {
+		/* write to manufacturer access with sleep command */
+		ret = sbs_write_word_data(client,
+				sbs_data[REG_MANUFACTURER_DATA].addr,
+				pdata->manuf_access_sleep);
+		if (chip->is_present && ret < 0)
+			return ret;
+	}
 
 	return 0;
 }
