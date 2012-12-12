@@ -40,8 +40,9 @@
 		 * TODO)sjg@chromium.org): Reduce to 50ms when EC I2C host
 		 * driver bugs are fixed.
 		 */
-		samsung,wait-free-us = <500000>;
-		samsung,arbitration-gpios = <&gpf0 3 1 0 0>,
+		bus-needs-gpio-arbitration;
+		bus-arbitration-wait-free-us = <500000>;
+		bus-arbitration-gpios = <&gpf0 3 1 0 0>,
 			<&gpe0 4 0 3 0>;
 	};
 	i2c@12CD0000 {
