@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAASH///VM\u003d",
+        "filename": "arch/arm/mach-exynos/asv-5250.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2012-12-14T16:00:55Z",
+      "side": 1,
+      "message": "Don\u0027t you want to disable / regate the clock here?",
+      "revId": "9627c999b7d0c1ceb6de953e6ca28e081d823342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
