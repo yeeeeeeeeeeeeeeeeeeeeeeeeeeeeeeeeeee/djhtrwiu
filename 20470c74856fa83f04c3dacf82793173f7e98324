@@ -36,6 +36,41 @@
     },
     {
       "key": {
+        "uuid": "AAAATH///bA\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-12-17T23:59:13Z",
+      "side": 1,
+      "message": "This is incorrect. At worst, the loop is 170*80us \u003d 13.6ms.\n\nYou\u0027re also assuming a 60Hz refresh rate, which is an equally bad idea.",
+      "parentUuid": "AAAAQ3//t+o\u003d",
+      "revId": "20470c74856fa83f04c3dacf82793173f7e98324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAATH///a0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-12-17T23:59:13Z",
+      "side": 1,
+      "message": "I think this is useless, because usleep_range is preemptible, by design.",
+      "revId": "20470c74856fa83f04c3dacf82793173f7e98324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAQ3//t+U\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 1
