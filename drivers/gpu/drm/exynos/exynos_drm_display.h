@@ -28,6 +28,7 @@ struct exynos_drm_overlay;
  * @mode_set: Sets the panel to output mode
  * @commit: Commits changes to the panel from mode_set
  * @get_max_res: Returns the maximum resolution in width/height
+ * @set_property: Sets a connector property on the panel
  */
 struct exynos_panel_ops {
 	int (*subdrv_probe)(void *ctx, struct drm_device *drm_dev);
@@ -42,6 +43,7 @@ struct exynos_panel_ops {
 	void (*commit)(void *ctx);
 	void (*get_max_res)(void *ctx, unsigned int *width,
 				unsigned int *height);
+	int (*set_property)(void *ctx, struct drm_property *prop, uint64_t val);
 };
 
 /*

@@ -22,7 +22,6 @@
 #include "regs-hdmi.h"
 
 #include <linux/kernel.h>
-#include <linux/spinlock.h>
 #include <linux/wait.h>
 #include <linux/i2c.h>
 #include <linux/module.h>
@@ -46,6 +45,45 @@
 #include "exynos_hdmi.h"
 
 #define get_hdmi_context(dev)	platform_get_drvdata(to_platform_device(dev))
+
+#define HDCP_MAX_TRIES			10
+#define LOAD_KEY_TIMEOUT_MSECS		2000
+#define AUTH_ACK_TIMEOUT_MSECS		5000
+#define RI_VERIFY_TIMEOUT_MSECS		1000
+#define KSV_READY_TIMEOUT_MSECS		5000
+#define KSV_READ_KEY_TIMEOUT_MSECS	500
+#define SHA_COMPARE_TIMEOUT_MSECS	250
+
+#define HDCP_I2C_ADDR_BKSV		0x00
+#define HDCP_I2C_ADDR_RI		0x08
+#define HDCP_I2C_ADDR_AKSV		0x10
+#define HDCP_I2C_ADDR_AN		0x18
+#define HDCP_I2C_ADDR_V_PRIME		0x20
+#define HDCP_I2C_ADDR_BCAPS		0x40
+#define HDCP_I2C_ADDR_BSTATUS		0x41
+#define HDCP_I2C_ADDR_KSV_FIFO		0x43
+
+#define HDCP_I2C_LEN_BKSV		5
+#define HDCP_I2C_LEN_RI			2
+#define HDCP_I2C_LEN_AKSV		5
+#define HDCP_I2C_LEN_AN			8
+#define HDCP_I2C_LEN_V_PRIME		20
+#define HDCP_I2C_LEN_BCAPS		1
+#define HDCP_I2C_LEN_BSTATUS		2
+
+#define HDCP_I2C_MASK_BCAPS_REPEATER		(1 << 6)
+#define HDCP_I2C_MASK_BCAPS_READY		(1 << 5)
+#define HDCP_I2C_MASK_BSTATUS_0_MAX_DEVS	(1 << 7)
+#define HDCP_I2C_MASK_BSTATUS_1_MAX_CASCADE	(1 << 3)
+
+enum exynos_hdcp_state {
+	HDCP_STATE_OFF,
+	HDCP_STATE_WAIT_ACTIVE_RX,
+	HDCP_STATE_EXCHANGE_KSV,
+	HDCP_STATE_COMPUTATIONS,
+	HDCP_STATE_AUTHENTICATED,
+	HDCP_STATE_READ_KSV_LIST,
+};
 
 struct hdmi_resources {
 	struct clk			*hdmi;
@@ -127,6 +165,7 @@ struct hdmi_mode_conf {
 struct hdmi_context {
 	struct device			*dev;
 	struct drm_device		*drm_dev;
+	struct drm_connector		*drm_connector;
 	struct fb_videomode		*default_timing;
 	struct hdmi_mode_conf		mode_conf;
 	unsigned int			is_v13:1;
@@ -139,6 +178,13 @@ struct hdmi_context {
 	bool				is_hdmi_powered_on;
 	bool				video_enabled;
 
+	bool				hdcp_desired;
+	struct work_struct		hdcp_work;
+	u32				hdcp_irq;
+	enum exynos_hdcp_state		hdcp_state;
+	bool				hdcp_repeater;
+	int				hdcp_tries;
+
 	struct resource			*regs_res;
 	void __iomem			*regs;
 	unsigned int			external_irq;
@@ -149,6 +195,7 @@ struct hdmi_context {
 
 	struct i2c_client		*ddc_port;
 	struct i2c_client		*hdmiphy_port;
+	struct i2c_client		*hdcp_port;
 	int				hpd_gpio;
 	/* current hdmiphy conf index */
 	int cur_conf;
@@ -566,13 +613,13 @@ static inline u32 hdmi_reg_read(struct hdmi_context *hdata, u32 reg_id)
 }
 
 static inline void hdmi_reg_writeb(struct hdmi_context *hdata,
-				 u32 reg_id, u8 value)
+				u32 reg_id, u8 value)
 {
 	writeb(value, hdata->regs + reg_id);
 }
 
 static inline void hdmi_reg_writemask(struct hdmi_context *hdata,
-				 u32 reg_id, u32 value, u32 mask)
+				u32 reg_id, u32 value, u32 mask)
 {
 	u32 old = readl(hdata->regs + reg_id);
 	value = (value & mask) | (old & ~mask);
@@ -1118,6 +1165,516 @@ static void hdmi_reg_acr(struct hdmi_context *hdata, u8 *acr)
 		hdmi_reg_writeb(hdata, HDMI_V13_ACR_CON, 4);
 	else
 		hdmi_reg_writeb(hdata, HDMI_ACR_CON, 4);
+}
+
+static int hdcp_exchange_ksvs(struct hdmi_context *hdata)
+{
+	u8 bksv[HDCP_I2C_LEN_BKSV], bcaps[HDCP_I2C_LEN_BCAPS];
+	int ret, i, ones = 0;
+
+	if (hdata->hdcp_state != HDCP_STATE_WAIT_ACTIVE_RX)
+		return -EINVAL;
+
+	ret = i2c_smbus_read_i2c_block_data(hdata->hdcp_port,
+			HDCP_I2C_ADDR_BCAPS, HDCP_I2C_LEN_BCAPS, bcaps);
+	if (ret != HDCP_I2C_LEN_BCAPS) {
+		DRM_ERROR("Could not read bcaps (%d)\n", ret);
+		return -EIO;
+	}
+	hdmi_reg_writeb(hdata, HDMI_HDCP_BCAPS, bcaps[0]);
+	hdata->hdcp_repeater = bcaps[0] & HDCP_I2C_MASK_BCAPS_REPEATER;
+
+	ret = i2c_smbus_read_i2c_block_data(hdata->hdcp_port,
+			HDCP_I2C_ADDR_BKSV, HDCP_I2C_LEN_BKSV, bksv);
+	if (ret != HDCP_I2C_LEN_BKSV) {
+		DRM_ERROR("Could not read bksv (%d)\n", ret);
+		return -EIO;
+	}
+
+	/* Validate bksv by ensuring there are 20 1's */
+	for (i = 0; i < HDCP_I2C_LEN_BKSV; i++) {
+		u8 tmp = bksv[i];
+		while (tmp) {
+			ones++;
+			tmp &= tmp - 1;
+		}
+	}
+	if (ones != 20) {
+		DRM_ERROR("Invalid bksv, ones=%d\n", ones);
+		return -ENODEV;
+	}
+
+	for (i = 0; i < HDCP_I2C_LEN_BKSV; i++)
+		hdmi_reg_writeb(hdata, HDMI_HDCP_BKSV(i), bksv[i]);
+
+	hdata->hdcp_state = HDCP_STATE_EXCHANGE_KSV;
+	return 0;
+}
+
+static int hdcp_an_write(struct hdmi_context *hdata)
+{
+	int ret, i;
+	u8 an[HDCP_I2C_LEN_AN], aksv[HDCP_I2C_LEN_AKSV];
+	u32 value;
+
+	if (hdata->hdcp_state != HDCP_STATE_EXCHANGE_KSV)
+		return -EINVAL;
+
+	for (i = 0; i < HDCP_I2C_LEN_AN; i++) {
+		value = hdmi_reg_read(hdata, HDMI_HDCP_AN(i));
+		an[i] = value & 0xff;
+	}
+
+	ret = i2c_smbus_write_i2c_block_data(hdata->hdcp_port, HDCP_I2C_ADDR_AN,
+			HDCP_I2C_LEN_AN, an);
+	if (ret) {
+		DRM_ERROR("Failed to send An value to receiver (%d)\n", ret);
+		return ret;
+	}
+
+	for (i = 0; i < HDCP_I2C_LEN_AKSV; i++) {
+		value = hdmi_reg_read(hdata, HDMI_HDCP_AKSV(i));
+		aksv[i] = value & 0xff;
+	}
+
+	ret = i2c_smbus_write_i2c_block_data(hdata->hdcp_port,
+			HDCP_I2C_ADDR_AKSV, HDCP_I2C_LEN_AKSV, aksv);
+	if (ret) {
+		DRM_ERROR("Failed to send Aksv value to receiver (%d)\n", ret);
+		return ret;
+	}
+
+	hdata->hdcp_state = HDCP_STATE_COMPUTATIONS;
+	return 0;
+}
+
+static int hdcp_enable_encryption(struct hdmi_context *hdata)
+{
+	unsigned long timeout;
+
+	if (hdata->hdcp_state == HDCP_STATE_AUTHENTICATED)
+		return 0;
+
+	timeout = jiffies + msecs_to_jiffies(AUTH_ACK_TIMEOUT_MSECS);
+	while (time_before(jiffies, timeout)) {
+		u32 value;
+
+		value = hdmi_reg_read(hdata, HDMI_SYS_STATUS);
+		if (value & HDMI_SYS_STATUS_MASK_AUTH_ACK) {
+			hdmi_reg_writemask(hdata, HDMI_ENC_EN, ~0,
+					HDMI_ENC_EN_MASK_ENABLE);
+			hdata->hdcp_state = HDCP_STATE_AUTHENTICATED;
+			return 0;
+		}
+		usleep_range(1000, 2000);
+	}
+
+	DRM_ERROR("Timeout waiting for auth ack\n");
+	return -ETIMEDOUT;
+}
+
+static int hdcp_update_ri(struct hdmi_context *hdata)
+{
+	unsigned long timeout;
+	int ret, i;
+	u8 ari[HDCP_I2C_LEN_RI], bri[HDCP_I2C_LEN_RI];
+	u32 value;
+
+	if (hdata->hdcp_state != HDCP_STATE_COMPUTATIONS &&
+	    hdata->hdcp_state != HDCP_STATE_AUTHENTICATED)
+		return -EINVAL;
+
+	timeout = jiffies + msecs_to_jiffies(RI_VERIFY_TIMEOUT_MSECS);
+	while (time_before(jiffies, timeout)) {
+		for (i = 0; i < HDCP_I2C_LEN_RI; i++) {
+			value = hdmi_reg_read(hdata, HDMI_HDCP_RI(i));
+			ari[i] = value & 0xff;
+		}
+
+		ret = i2c_smbus_read_i2c_block_data(hdata->hdcp_port,
+				HDCP_I2C_ADDR_RI, HDCP_I2C_LEN_RI, bri);
+		if (ret != HDCP_I2C_LEN_RI) {
+			DRM_ERROR("Failed to read Ri from i2c (%d)\n", ret);
+			return ret;
+		}
+
+		if (!memcmp(ari, bri, HDCP_I2C_LEN_RI))
+			goto success;
+
+		usleep_range(5000, 20000);
+	}
+	DRM_ERROR("Transmitter and receiver Ri differ\n");
+	hdmi_reg_writemask(hdata, HDMI_HDCP_CHECK_RESULT, ~0,
+			HDMI_HDCP_CHECK_RESULT_MASK_DIFFER);
+	return -EINVAL;
+
+success:
+	hdmi_reg_writemask(hdata, HDMI_HDCP_CHECK_RESULT, ~0,
+			HDMI_HDCP_CHECK_RESULT_MASK_EQUAL);
+
+	if (!hdata->hdcp_repeater &&
+	    hdata->hdcp_state != HDCP_STATE_AUTHENTICATED)
+		return hdcp_enable_encryption(hdata);
+	else if (hdata->hdcp_state == HDCP_STATE_COMPUTATIONS)
+		hdata->hdcp_state = HDCP_STATE_READ_KSV_LIST;
+
+	return 0;
+}
+
+static int hdcp_add_repeater_ksv(struct hdmi_context *hdata, u8 *ksv, bool last)
+{
+	unsigned long timeout;
+	int i;
+	u8 val = HDMI_HDCP_KSV_LIST_CON_MASK_DONE;
+	u32 status;
+
+	for (i = 0; i < HDCP_I2C_LEN_BKSV; i++)
+		hdmi_reg_writeb(hdata, HDMI_HDCP_KSV_LIST(i), ksv[i]);
+
+	if (last)
+		val |= HDMI_HDCP_KSV_LIST_CON_MASK_END;
+
+	hdmi_reg_writeb(hdata, HDMI_HDCP_KSV_LIST_CON, val);
+
+	/* Don't wait for the last key */
+	if (last)
+		return 0;
+
+	/* Wait for the key to be read from KSV registers before continuing */
+	timeout = jiffies + msecs_to_jiffies(KSV_READ_KEY_TIMEOUT_MSECS);
+	while (time_before(jiffies, timeout)) {
+		status = hdmi_reg_read(hdata, HDMI_HDCP_KSV_LIST_CON);
+		if (status & HDMI_HDCP_KSV_LIST_CON_MASK_READ)
+			return 0;
+	}
+
+	DRM_ERROR("Timed out waiting for KSV key read\n");
+	return -ETIMEDOUT;
+}
+
+static int hdcp_repeater_auth(struct hdmi_context *hdata)
+{
+	unsigned long timeout;
+	int ret, ksv_len, i;
+	bool ksv_ready;
+	u8 bcaps[HDCP_I2C_LEN_BCAPS], bstatus[HDCP_I2C_LEN_BSTATUS],
+		vprime[HDCP_I2C_LEN_V_PRIME], *ksv_list;
+
+	if (hdata->hdcp_state != HDCP_STATE_READ_KSV_LIST)
+		return -EINVAL;
+
+	/* Wait for the repeater to compile a list of KSVs from downstream */
+	ksv_ready = false;
+	timeout = jiffies + msecs_to_jiffies(KSV_READY_TIMEOUT_MSECS);
+	while (time_before(jiffies, timeout)) {
+		ret = i2c_smbus_read_i2c_block_data(hdata->hdcp_port,
+				HDCP_I2C_ADDR_BCAPS, HDCP_I2C_LEN_BCAPS, bcaps);
+		if (ret != HDCP_I2C_LEN_BCAPS) {
+			DRM_ERROR("Failed to read BCAPS (%d)\n", ret);
+			return ret;
+		}
+
+		if (bcaps[0] & HDCP_I2C_MASK_BCAPS_READY) {
+			ksv_ready = true;
+			break;
+		}
+
+		usleep_range(5000, 20000);
+	}
+	if (!ksv_ready) {
+		DRM_ERROR("KSV list from repeater timed out, not ready\n");
+		return -EIO;
+	}
+	hdmi_reg_writeb(hdata, HDMI_HDCP_BCAPS, bcaps[0]);
+
+	/* Make sure the repeater hasn't encountered an error */
+	ret = i2c_smbus_read_i2c_block_data(hdata->hdcp_port,
+			HDCP_I2C_ADDR_BSTATUS, HDCP_I2C_LEN_BSTATUS, bstatus);
+	if (ret != HDCP_I2C_LEN_BSTATUS) {
+		DRM_ERROR("Failed to read status from repeater (%d)\n", ret);
+		return ret;
+	}
+	if (bstatus[0] & HDCP_I2C_MASK_BSTATUS_0_MAX_DEVS) {
+		DRM_ERROR("Connected repeater has exceeded the max devices!\n");
+		return -ENODEV;
+	}
+	if (bstatus[1] & HDCP_I2C_MASK_BSTATUS_1_MAX_CASCADE) {
+		DRM_ERROR("Connected repeater has exceeded the max depth!\n");
+		return -ENODEV;
+	}
+	hdmi_reg_writeb(hdata, HDMI_HDCP_BSTATUS_0, bstatus[0]);
+	hdmi_reg_writeb(hdata, HDMI_HDCP_BSTATUS_1, bstatus[1]);
+
+	/* No receivers downstream of repeater */
+	if (!bstatus[0]) {
+		hdmi_reg_writemask(hdata, HDMI_HDCP_KSV_LIST_CON, ~0,
+				HDMI_HDCP_KSV_LIST_CON_MASK_EMPTY);
+		return 0;
+	}
+
+	ksv_len = bstatus[0] * HDCP_I2C_LEN_BKSV;
+	ksv_list = kzalloc(ksv_len, GFP_KERNEL);
+	if (!ksv_list) {
+		DRM_ERROR("Could not allocate ksv_list\n");
+		return -ENOMEM;
+	}
+
+	/* Read the repeater's KSV list */
+	ret = i2c_smbus_read_i2c_block_data(hdata->hdcp_port,
+			HDCP_I2C_ADDR_KSV_FIFO, ksv_len, ksv_list);
+	if (ret != ksv_len) {
+		DRM_ERROR("Failed to read ksv list from repeater (%d)\n", ret);
+		goto out;
+	}
+	for (i = 0; i < bstatus[0]; i++) {
+		u8 *ksv = ksv_list + i * HDCP_I2C_LEN_BKSV;
+
+		ret = hdcp_add_repeater_ksv(hdata, ksv, i == (bstatus[0] - 1));
+		if (ret) {
+			DRM_ERROR("Add repeater key %d failed (%d)\n", i, ret);
+			goto out;
+		}
+	}
+
+	/* Read the repeater's SHA-1 hash of KSV/BStatus/M0 */
+	ret = i2c_smbus_read_i2c_block_data(hdata->hdcp_port,
+			HDCP_I2C_ADDR_V_PRIME, HDCP_I2C_LEN_V_PRIME, vprime);
+	if (ret != HDCP_I2C_LEN_V_PRIME) {
+		DRM_ERROR("Failed to read V' from i2c (%d)\n", ret);
+		goto out;
+	}
+
+	/* Write the SHA-1 hash back to the AP */
+	hdmi_reg_writeb(hdata, HDMI_HDCP_SHA_RESULT, 0);
+	for (i = 0; i < HDCP_I2C_LEN_V_PRIME; i++)
+		hdmi_reg_writeb(hdata, HDMI_HDCP_SHA1(i), vprime[i]);
+
+	timeout = jiffies + msecs_to_jiffies(SHA_COMPARE_TIMEOUT_MSECS);
+	while (time_before(jiffies, timeout)) {
+		u8 val;
+
+		val = hdmi_reg_read(hdata, HDMI_HDCP_SHA_RESULT);
+		if (val & HDMI_HDCP_SHA_RESULT_MASK_READY) {
+			if (val & HDMI_HDCP_SHA_RESULT_MASK_VALID) {
+				ret = hdcp_enable_encryption(hdata);
+			} else {
+				DRM_ERROR("SHA-1 result is not valid\n");
+				ret = -ENODEV;
+			}
+			hdmi_reg_writeb(hdata, HDMI_HDCP_SHA_RESULT, 0);
+			goto out;
+		}
+		usleep_range(5000, 10000);
+	}
+	DRM_ERROR("Timed out waiting for SHA-1 result\n");
+	ret = -ETIMEDOUT;
+
+out:
+	kfree(ksv_list);
+	return ret;
+}
+
+static int hdcp_update_drm_property(struct hdmi_context *hdata, int value)
+{
+	struct drm_mode_config *mode_config = &hdata->drm_dev->mode_config;
+	struct drm_connector *connector;
+
+	list_for_each_entry(connector, &mode_config->connector_list, head) {
+		if (connector->connector_type == DRM_MODE_CONNECTOR_HDMIA)
+			return drm_connector_property_set_value(connector,
+					mode_config->content_protection, value);
+	}
+	return -ENODEV;
+}
+
+static void hdcp_disable(struct hdmi_context *hdata)
+{
+	hdmi_reg_writemask(hdata, HDMI_INTC_CON, 0, HDMI_INTC_EN_HDCP);
+	hdmi_reg_writemask(hdata, HDMI_HDCP_CTRL1, 0,
+			HDMI_HDCP_CTRL1_MASK_CP_DESIRED);
+	hdmi_reg_writemask(hdata, HDMI_STATUS_EN, 0,
+			HDMI_STATUS_EN_MASK_ACTIVE_RX |
+			HDMI_STATUS_EN_MASK_WATCHDOG |
+			HDMI_STATUS_EN_MASK_AN_WRITE |
+			HDMI_STATUS_EN_MASK_UPDATE_RI);
+	hdmi_reg_writemask(hdata, HDMI_SYS_STATUS, ~0,
+			HDMI_SYS_STATUS_MASK_ACTIVE_RX |
+			HDMI_SYS_STATUS_MASK_WATCHDOG |
+			HDMI_SYS_STATUS_MASK_AN_WRITE |
+			HDMI_SYS_STATUS_MASK_UPDATE_RI);
+	hdmi_reg_writemask(hdata, HDMI_ENC_EN, 0, HDMI_ENC_EN_MASK_ENABLE);
+	hdmi_reg_writemask(hdata, HDMI_HDCP_CHECK_RESULT, 0,
+			HDMI_HDCP_CHECK_RESULT_MASK_CLEAR);
+
+	/*
+	 * Avert your eyes! We simulate a hotplug here, without this we can't
+	 * restart HDCP, reason unknown.
+	 */
+	hdmi_reg_writemask(hdata, HDMI_INTC_CON, 0, HDMI_INTC_EN_GLOBAL |
+			HDMI_INTC_EN_HPD_PLUG | HDMI_INTC_EN_HPD_UNPLUG);
+	hdmi_reg_writemask(hdata, HDMI_HPD, ~0, HDMI_HPD_MASK_HPD_SEL);
+	hdmi_reg_writemask(hdata, HDMI_HPD, 0, HDMI_HPD_MASK_SW_HPD);
+	hdmi_reg_writemask(hdata, HDMI_HPD, ~0, HDMI_HPD_MASK_SW_HPD);
+	hdmi_reg_writemask(hdata, HDMI_HPD, 0, HDMI_HPD_MASK_HPD_SEL);
+	hdmi_reg_writemask(hdata, HDMI_INTC_CON, ~0, HDMI_INTC_EN_GLOBAL |
+			HDMI_INTC_EN_HPD_PLUG | HDMI_INTC_EN_HPD_UNPLUG);
+
+	hdata->hdcp_state = HDCP_STATE_OFF;
+
+	/*
+	 * It's possible we're stopping because of hotplug, so make sure we
+	 * maintain the hdcp desiredness
+	 */
+	if (hdata->hdcp_desired)
+		hdcp_update_drm_property(hdata,
+				DRM_MODE_CONTENT_PROTECTION_DESIRED);
+}
+
+static void hdcp_enable(struct hdmi_context *hdata)
+{
+	hdata->hdcp_state = HDCP_STATE_WAIT_ACTIVE_RX;
+
+	/* Enable hdcp interrupts and activate content protection */
+	hdmi_reg_writemask(hdata, HDMI_INTC_CON, ~0, HDMI_INTC_EN_HDCP);
+	hdmi_reg_writemask(hdata, HDMI_STATUS_EN, ~0,
+			HDMI_STATUS_EN_MASK_ACTIVE_RX |
+			HDMI_STATUS_EN_MASK_WATCHDOG |
+			HDMI_STATUS_EN_MASK_AN_WRITE |
+			HDMI_STATUS_EN_MASK_UPDATE_RI);
+	hdmi_reg_writemask(hdata, HDMI_HDCP_CTRL1, ~0,
+			HDMI_HDCP_CTRL1_MASK_CP_DESIRED);
+
+	hdcp_update_drm_property(hdata, DRM_MODE_CONTENT_PROTECTION_DESIRED);
+}
+
+static void hdcp_work_func(struct work_struct *work)
+{
+	struct hdmi_context *hdata;
+	int ret;
+	u32 irq;
+
+	hdata = container_of(work, struct hdmi_context, hdcp_work);
+
+	irq = hdata->hdcp_irq;
+	hdmi_reg_writemask(hdata, HDMI_INTC_FLAG, ~0, HDMI_INTC_FLAG_HDCP);
+
+	if (irq & HDMI_SYS_STATUS_MASK_ACTIVE_RX) {
+		ret = hdcp_exchange_ksvs(hdata);
+		hdmi_reg_writeb(hdata, HDMI_HDCP_I2C_INT, 0);
+		if (ret)
+			goto reset;
+	}
+
+	if (irq & HDMI_SYS_STATUS_MASK_AN_WRITE) {
+		ret = hdcp_an_write(hdata);
+		hdmi_reg_writeb(hdata, HDMI_HDCP_AN_INT, 0);
+		if (ret)
+			goto reset;
+	}
+
+	if (irq & HDMI_SYS_STATUS_MASK_UPDATE_RI) {
+		ret = hdcp_update_ri(hdata);
+		hdmi_reg_writeb(hdata, HDMI_HDCP_RI_INT, 0);
+		if (ret)
+			goto reset;
+	}
+
+	if (irq & HDMI_SYS_STATUS_MASK_WATCHDOG) {
+		ret = hdcp_repeater_auth(hdata);
+		hdmi_reg_writeb(hdata, HDMI_HDCP_WDT_INT, 0);
+		if (ret)
+			goto reset;
+	}
+
+	if (hdata->hdcp_state == HDCP_STATE_AUTHENTICATED)
+		hdcp_update_drm_property(hdata,
+				DRM_MODE_CONTENT_PROTECTION_ENABLED);
+
+	hdata->hdcp_tries = 0;
+	return;
+
+reset:
+	hdcp_disable(hdata);
+
+	if (hdata->hdcp_tries > HDCP_MAX_TRIES) {
+		DRM_ERROR("Maximum HDCP tries exceeded, giving up\n");
+		return;
+	}
+
+	msleep(20);
+	hdcp_enable(hdata);
+	hdata->hdcp_tries++;
+}
+
+static int hdcp_load_efuse_key(struct hdmi_context *hdata)
+{
+	u32 status;
+	unsigned long timeout;
+
+	hdmi_reg_writemask(hdata, HDCP_E_FUSE_CTRL, ~0,
+			HDCP_E_FUSE_CTRL_MASK_READ_KEY);
+
+	timeout = jiffies + msecs_to_jiffies(LOAD_KEY_TIMEOUT_MSECS);
+	while (time_before(jiffies, timeout)) {
+		status = hdmi_reg_read(hdata, HDCP_E_FUSE_STATUS);
+
+		if (status & HDCP_E_FUSE_STATUS_MASK_FAIL) {
+			DRM_ERROR("Failed to load hdcp key from efuse\n");
+			return -ENODEV;
+		}
+
+		if (status & HDCP_E_FUSE_STATUS_MASK_DONE)
+			return 0;
+
+		if (!(status & HDCP_E_FUSE_STATUS_MASK_BUSY)) {
+			DRM_ERROR("hdcp efuse register is in unknown state\n");
+			return -ENODEV;
+		}
+		usleep_range(1000, 2000);
+	}
+
+	DRM_ERROR("Load hdcp key from efuse timed out\n");
+	return -ETIMEDOUT;
+}
+
+static void hdcp_stop(struct hdmi_context *hdata)
+{
+	if (hdata->hdcp_state == HDCP_STATE_OFF)
+		return;
+
+	hdmi_reg_writemask(hdata, HDMI_INTC_CON, 0, HDMI_INTC_EN_HDCP);
+	if (work_pending(&hdata->hdcp_work))
+		cancel_work_sync(&hdata->hdcp_work);
+
+	hdcp_disable(hdata);
+}
+
+static int hdcp_start(struct hdmi_context *hdata)
+{
+	int ret = 0;
+
+	if (!hdata->hdcp_desired || hdata->hdcp_state != HDCP_STATE_OFF)
+		return 0;
+
+	ret = hdcp_load_efuse_key(hdata);
+	if (ret) {
+		DRM_ERROR("Could not load hdcp key from efuse! %d\n", ret);
+		return ret;
+	}
+
+	hdata->hdcp_tries = 0;
+
+	hdcp_enable(hdata);
+
+	return 0;
+}
+
+static int hdcp_initialize(struct hdmi_context *hdata)
+{
+	hdata->hdcp_state = HDCP_STATE_OFF;
+	INIT_WORK(&hdata->hdcp_work, hdcp_work_func);
+
+	return hdcp_load_efuse_key(hdata);
 }
 
 static void hdmi_audio_init(struct hdmi_context *hdata)
@@ -1689,6 +2246,8 @@ static void hdmi_conf_apply(struct hdmi_context *hdata)
 	if (!hdata->is_soc_exynos5)
 		hdmi_audio_control(hdata, true);
 
+	hdcp_start(hdata);
+
 	hdmi_regs_dump(hdata, "start");
 }
 
@@ -1904,6 +2463,23 @@ static void hdmi_commit(void *ctx)
 	hdmi_conf_apply(hdata);
 }
 
+static int hdmi_set_property(void *ctx, struct drm_property *prop, uint64_t val)
+{
+	struct hdmi_context *hdata = ctx;
+	struct drm_mode_config *mode_config = &hdata->drm_dev->mode_config;
+
+	if (prop != mode_config->content_protection)
+		return 0;
+
+	hdata->hdcp_desired = val;
+	if (hdata->hdcp_desired)
+		return hdcp_start(hdata);
+	else
+		hdcp_stop(hdata);
+
+	return 0;
+}
+
 static int hdmiphy_update_bits(struct i2c_client *client, u8 *reg_cache,
 			       u8 reg, u8 mask, u8 val)
 {
@@ -2019,6 +2595,8 @@ static void hdmi_resource_poweroff(struct hdmi_context *hdata)
 {
 	struct hdmi_resources *res = &hdata->res;
 
+	hdcp_stop(hdata);
+
 	hdmi_cfg_hpd(hdata, true);
 
 	if (hdata->curr_irq == hdata->external_irq)
@@ -2080,17 +2658,15 @@ static int hdmi_subdrv_probe(void *ctx, struct drm_device *drm_dev)
 }
 
 static struct exynos_panel_ops hdmi_ops = {
-	/* display */
 	.subdrv_probe	= hdmi_subdrv_probe,
 	.is_connected	= hdmi_is_connected,
 	.get_edid	= hdmi_get_edid,
 	.check_timing	= hdmi_check_timing,
 	.dpms		= hdmi_dpms,
-
-	/* manager */
 	.mode_fixup	= hdmi_mode_fixup,
 	.mode_set	= hdmi_mode_set,
 	.commit		= hdmi_commit,
+	.set_property	= hdmi_set_property,
 };
 
 /*
@@ -2101,6 +2677,9 @@ static void hdmi_hotplug_func(struct work_struct *work)
 	struct hdmi_context *hdata =
 		container_of(work, struct hdmi_context, hotplug_work);
 
+	if (!hdmi_is_connected(hdata))
+		hdcp_stop(hdata);
+
 	drm_helper_hpd_irq_event(hdata->drm_dev);
 }
 
@@ -2108,24 +2687,37 @@ static irqreturn_t hdmi_irq_handler(int irq, void *arg)
 {
 	struct hdmi_context *hdata = arg;
 	u32 intc_flag;
+	bool hotplug_event = false;
+
 	if (hdata->is_hdmi_powered_on) {
 		intc_flag = hdmi_reg_read(hdata, HDMI_INTC_FLAG);
+
 		/* clearing flags for HPD plug/unplug */
 		if (intc_flag & HDMI_INTC_FLAG_HPD_UNPLUG) {
 			DRM_DEBUG_KMS("int unplugged, handling:%d\n",
 				hdata->hpd_handle);
 			hdmi_reg_writemask(hdata, HDMI_INTC_FLAG, ~0,
 				HDMI_INTC_FLAG_HPD_UNPLUG);
+			hotplug_event = true;
 		}
 		if (intc_flag & HDMI_INTC_FLAG_HPD_PLUG) {
 			DRM_DEBUG_KMS("int plugged, handling:%d\n",
 				hdata->hpd_handle);
 			hdmi_reg_writemask(hdata, HDMI_INTC_FLAG, ~0,
 				HDMI_INTC_FLAG_HPD_PLUG);
+			hotplug_event = true;
 		}
+		if (intc_flag & HDMI_INTC_FLAG_HDCP) {
+			hdata->hdcp_irq = hdmi_reg_read(hdata, HDMI_SYS_STATUS);
+			queue_work(hdata->wq, &hdata->hdcp_work);
+			hdmi_reg_writemask(hdata, HDMI_SYS_STATUS, ~0,
+					hdata->hdcp_irq);
+		}
+	} else {
+		hotplug_event = true;
 	}
 
-	if (hdata->drm_dev && hdata->hpd_handle)
+	if (hotplug_event && hdata->drm_dev && hdata->hpd_handle)
 		queue_work(hdata->wq, &hdata->hotplug_work);
 
 	return IRQ_HANDLED;
@@ -2280,13 +2872,30 @@ void hdmi_unregister_audio_device(void)
 	platform_device_unregister(hdmi_audio_device);
 }
 
+static struct i2c_client *hdmi_i2c_client_from_name(const char *name)
+{
+	struct device_node *node;
+	struct i2c_client *client;
+
+	node = of_find_node_by_name(NULL, name);
+	if (!node) {
+		DRM_ERROR("Could not find device node %s\n", name);
+		return NULL;
+	}
+
+	client = of_find_i2c_device_by_node(node);
+	if (!client)
+		DRM_ERROR("Could not find i2c client from name %s\n", name);
+
+	return client;
+}
+
 static int __devinit hdmi_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct hdmi_context *hdata;
 	struct exynos_drm_hdmi_pdata *pdata;
 	struct resource *res;
-	struct device_node *ddc_node, *phy_node;
 	int ret;
 	enum of_gpio_flags flags;
 
@@ -2342,39 +2951,27 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 		goto err_req_region;
 	}
 
-	/* DDC i2c driver */
-	ddc_node = of_find_node_by_name(NULL, "exynos_ddc");
-	if (!ddc_node) {
-		DRM_ERROR("Failed to find ddc node in device tree\n");
-		ret = -ENODEV;
+	hdata->ddc_port = hdmi_i2c_client_from_name("exynos_ddc");
+	if (!hdata->ddc_port)
 		goto err_iomap;
-	}
-	hdata->ddc_port = of_find_i2c_device_by_node(ddc_node);
-	if (!hdata->ddc_port) {
-		DRM_ERROR("Failed to get ddc i2c client by node\n");
-		ret = -ENODEV;
-		goto err_iomap;
-	}
 
-	/* hdmiphy i2c driver */
-	phy_node = of_find_node_by_name(NULL, "exynos_hdmiphy");
-	if (!phy_node) {
-		DRM_ERROR("Failed to find hdmiphy node in device tree\n");
-		ret = -ENODEV;
+	hdata->hdmiphy_port = hdmi_i2c_client_from_name("exynos_hdmiphy");
+	if (!hdata->hdmiphy_port)
 		goto err_ddc;
-	}
-	hdata->hdmiphy_port = of_find_i2c_device_by_node(phy_node);
-	if (!hdata->hdmiphy_port) {
-		DRM_ERROR("Failed to get hdmi phy i2c client from node\n");
-		ret = -ENODEV;
-		goto err_ddc;
-	}
+
+	hdata->hdcp_port = hdmi_i2c_client_from_name("exynos_hdcp");
+	if (!hdata->hdcp_port)
+		goto err_hdmiphy;
+
+	hdata->hdcp_desired = false;
+
+	hdcp_initialize(hdata);
 
 	res = platform_get_resource(pdev, IORESOURCE_IRQ, 0);
 	if (res == NULL) {
 		DRM_ERROR("get interrupt resource failed.\n");
 		ret = -ENXIO;
-		goto err_hdmiphy;
+		goto err_hdcp;
 	}
 
 	hdata->internal_irq = res->start;
@@ -2385,7 +2982,7 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	if (!gpio_is_valid(hdata->hpd_gpio)) {
 		DRM_ERROR("failed to get hpd gpio.");
 		ret = -EINVAL;
-		goto err_hdmiphy;
+		goto err_hdcp;
 	}
 
 	hdata->external_irq = gpio_to_irq(hdata->hpd_gpio);
@@ -2396,7 +2993,7 @@ static int __devinit hdmi_probe(struct platform_device *pdev)
 	if (hdata->wq == NULL) {
 		DRM_ERROR("Failed to create workqueue.\n");
 		ret = -ENOMEM;
-		goto err_hdmiphy;
+		goto err_hdcp;
 	}
 	INIT_WORK(&hdata->hotplug_work, hdmi_hotplug_func);
 
@@ -2444,6 +3041,8 @@ err_int_irq:
 	free_irq(hdata->internal_irq, hdata);
  err_workqueue:
 	destroy_workqueue(hdata->wq);
+err_hdcp:
+	/* put_device(&hdata->hdcp_port->dev); */
 err_hdmiphy:
 	put_device(&hdata->hdmiphy_port->dev);
 err_ddc:
@@ -2487,6 +3086,7 @@ static int __devexit hdmi_remove(struct platform_device *pdev)
 	release_mem_region(hdata->regs_res->start,
 			resource_size(hdata->regs_res));
 
+/*	put_device(&hdata->hdcp_port->dev); */
 	put_device(&hdata->hdmiphy_port->dev);
 	put_device(&hdata->ddc_port->dev);
 

@@ -322,11 +322,24 @@ static void exynos_drm_connector_destroy(struct drm_connector *connector)
 	kfree(exynos_connector);
 }
 
+static int exynos_drm_connector_set_property(struct drm_connector *connector,
+		struct drm_property *prop, uint64_t val)
+{
+	struct exynos_drm_display *display = display_from_connector(connector);
+	int ret = 0;
+
+	if (display->panel_ops->set_property)
+		ret = display->panel_ops->set_property(display->panel_ctx,
+				prop, val);
+	return ret;
+}
+
 static struct drm_connector_funcs exynos_connector_funcs = {
 	.dpms		= drm_helper_connector_dpms,
 	.fill_modes	= exynos_drm_connector_fill_modes,
 	.detect		= exynos_drm_connector_detect,
 	.destroy	= exynos_drm_connector_destroy,
+	.set_property	= exynos_drm_connector_set_property,
 };
 
 struct drm_connector *exynos_drm_connector_create(struct drm_device *dev,
@@ -371,6 +384,11 @@ struct drm_connector *exynos_drm_connector_create(struct drm_device *dev,
 
 	drm_connector_init(dev, connector, &exynos_connector_funcs, type);
 	drm_connector_helper_add(connector, &exynos_connector_helper_funcs);
+
+	/* Attach any properties that we might use here */
+	drm_connector_attach_property(connector,
+			dev->mode_config.content_protection,
+			DRM_MODE_CONTENT_PROTECTION_OFF);
 
 	err = drm_sysfs_connector_add(connector);
 	if (err)
