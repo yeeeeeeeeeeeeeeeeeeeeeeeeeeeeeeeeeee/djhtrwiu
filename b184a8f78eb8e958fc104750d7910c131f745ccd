@@ -16,6 +16,24 @@
       "revId": "b184a8f78eb8e958fc104750d7910c131f745ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAT3///ZM\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1000072
+      },
+      "writtenOn": "2012-12-20T22:57:43Z",
+      "side": 1,
+      "message": "OK. I\u0027ll do that. I had started out doing that but thought there might be an issue. Thinking about further, I think it should work just fine.",
+      "parentUuid": "AAAAT3///m0\u003d",
+      "revId": "b184a8f78eb8e958fc104750d7910c131f745ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
