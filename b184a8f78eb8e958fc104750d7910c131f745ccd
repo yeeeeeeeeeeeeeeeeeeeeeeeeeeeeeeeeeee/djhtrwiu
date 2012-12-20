@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAT3///m0\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2012-12-20T20:01:34Z",
+      "side": 1,
+      "message": "I think it makes more sense to treat the head of the queue as the current. This would involve keeping 3 flips in the queue, but would reduce all of this code to a simple pop from the top of the queue.",
+      "revId": "b184a8f78eb8e958fc104750d7910c131f745ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
