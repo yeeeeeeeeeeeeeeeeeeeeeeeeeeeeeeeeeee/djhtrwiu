@@ -52,6 +52,24 @@
       "revId": "9d241e6fdb2f41bf8a1993327a957560f28d73ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAT3////4\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1001571
+      },
+      "writtenOn": "2012-12-21T07:26:47Z",
+      "side": 1,
+      "message": "As you have said iommu mapping can be done by other device (eg hdmi) though we are maintaining the order where fimd get initialized first.\nAlso, even if other device creates the mapping, the sysmmu of fimd will be active only through the call of iommu_init from fimd driver and we ensure that there is no dma when the sysmmu is switched on by clearing the channel. Therefore there would be no issue.",
+      "parentUuid": "AAAATn///j4\u003d",
+      "revId": "9d241e6fdb2f41bf8a1993327a957560f28d73ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
