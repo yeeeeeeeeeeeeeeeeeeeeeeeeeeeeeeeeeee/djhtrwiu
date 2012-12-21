@@ -34,6 +34,24 @@
       "revId": "9d241e6fdb2f41bf8a1993327a957560f28d73ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAT3///NQ\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2012-12-21T02:32:36Z",
+      "side": 1,
+      "message": "The point of this patch is to avoid a problem where the pages backing the iommu are gone. This happens as follows:\n- FIMD is setup to scanout by uboot\n- the iommu is initialized by the kernel here.\n- fimd scans out from pages which are gone, the iommu can\u0027t find the pages and the kernel panics.\n\nThis code was moved because we want to make sure that the fimd is not going to scan from those pages and trigger an iommu fault. To do that, we disable all the fimd channels first and then turn the iommu on.\n\nNow the issue is that the iommu is shared among all drivers, and can potentially be initialized by any of them (it\u0027s a design issue with exynos that there is a ton of tiny submodules). So if another driver turns on the iommu before the FIMD channels are cleared, we have the same problem.\n\nI just checked, and this is not an issue for our kernel because we enforce sequential startup of fimd-\u003edp-\u003ehdmi-\u003emixer-\u003evidi so if fimd does the job, then we\u0027re in the clear. However we definitely need to put a comment about this and this definitely needs to be fixed upstream.",
+      "parentUuid": "AAAAT3///XI\u003d",
+      "revId": "9d241e6fdb2f41bf8a1993327a957560f28d73ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
