@@ -2,6 +2,108 @@
   "comments": [
     {
       "key": {
+        "uuid": "AAAAUn///6U\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-12-26T18:31:29Z",
+      "side": 1,
+      "message": "comment style\n\n\u0027refresh\u0027",
+      "revId": "9d241e6fdb2f41bf8a1993327a957560f28d73ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAUn///6Q\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-12-26T18:31:29Z",
+      "side": 1,
+      "message": "{} around this for\n\nPlease make sure you are running checkpatch or \u0027repo upload\u0027 hook",
+      "revId": "9d241e6fdb2f41bf8a1993327a957560f28d73ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAUn///6Y\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-12-26T18:31:29Z",
+      "side": 1,
+      "message": "80cols?",
+      "revId": "9d241e6fdb2f41bf8a1993327a957560f28d73ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAUn///6M\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-12-26T18:31:29Z",
+      "side": 1,
+      "message": "spaces around /",
+      "revId": "9d241e6fdb2f41bf8a1993327a957560f28d73ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAUn///6c\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-12-26T18:31:29Z",
+      "side": 1,
+      "message": "comment style\n/*\n * Wait for ...\n *...\n */",
+      "revId": "9d241e6fdb2f41bf8a1993327a957560f28d73ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAUn///6I\u003d",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2012-12-26T18:31:29Z",
+      "side": 1,
+      "message": "Instead of a counting timeout, could you use jiffies to set an end time and check against it? I feel that this sort of timeout is prone to uncertainty if usleep_range() fails to honour its max-time argument.",
+      "revId": "9d241e6fdb2f41bf8a1993327a957560f28d73ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAATn///j4\u003d",
         "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
         "patchSetId": 2
