@@ -356,7 +356,6 @@ static void fimd_win_set_pixfmt(struct fimd_context *fimd_ctx, unsigned int win)
 {
 	struct fimd_win_data *win_data = &fimd_ctx->win_data[win];
 	unsigned long val;
-	unsigned long bytes;
 
 	DRM_DEBUG_KMS("%s\n", __FILE__);
 
@@ -366,42 +365,34 @@ static void fimd_win_set_pixfmt(struct fimd_context *fimd_ctx, unsigned int win)
 	case 1:
 		val |= WINCON0_BPPMODE_1BPP;
 		val |= WINCONx_BITSWP;
-		bytes = win_data->fb_width >> 3;
 		break;
 	case 2:
 		val |= WINCON0_BPPMODE_2BPP;
 		val |= WINCONx_BITSWP;
-		bytes = win_data->fb_width >> 2;
 		break;
 	case 4:
 		val |= WINCON0_BPPMODE_4BPP;
 		val |= WINCONx_BITSWP;
-		bytes = win_data->fb_width >> 1;
 		break;
 	case 8:
 		val |= WINCON0_BPPMODE_8BPP_PALETTE;
 		val |= WINCONx_BYTSWP;
-		bytes = win_data->fb_width;
 		break;
 	case 16:
 		val |= WINCON0_BPPMODE_16BPP_565;
 		val |= WINCONx_HAWSWP;
-		bytes = win_data->fb_width << 1;
 		break;
 	case 24:
 		val |= WINCON0_BPPMODE_24BPP_888;
 		val |= WINCONx_WSWP;
-		bytes = win_data->fb_width * 3;
 		break;
 	case 32:
 		val |= WINCON1_BPPMODE_28BPP_A4888
 			| WINCON1_BLD_PIX | WINCON1_ALPHA_SEL;
 		val |= WINCONx_WSWP;
-		bytes = win_data->fb_width << 2;
 		break;
 	default:
 		DRM_DEBUG_KMS("invalid pixel size so using unpacked 24bpp.\n");
-		bytes = win_data->fb_width * 3;
 		val |= WINCON0_BPPMODE_24BPP_888;
 		val |= WINCONx_WSWP;
 		break;
@@ -415,7 +406,7 @@ static void fimd_win_set_pixfmt(struct fimd_context *fimd_ctx, unsigned int win)
 	 * WINCONx_BURSTLEN_8WORD = 64 bytes
 	 * WINCONx_BURSTLEN_16WORD = 128 bytes
 	 */
-	if (win_data->fb_width <= 64)
+	if (win_data->fb_width <= 96)
 		val |= WINCONx_BURSTLEN_4WORD;
 	else
 		val |= WINCONx_BURSTLEN_16WORD;
