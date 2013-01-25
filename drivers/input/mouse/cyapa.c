@@ -150,6 +150,7 @@
 			      CAPABILITY_MIDDLE_BTN_MASK)
 
 #define CYAPA_OFFSET_SOFT_RESET  REG_OFFSET_COMMAND_BASE
+#define OP_RECALIBRATION_MASK    0x80
 #define OP_REPORT_BASELINE_MASK  0x40
 #define REG_OFFSET_MAX_BASELINE  0x0026
 #define REG_OFFSET_MIN_BASELINE  0x0027
@@ -1378,6 +1379,55 @@ static ssize_t cyapa_update_fw_store(struct device *dev,
 	return ret ? ret : count;
 }
 
+static ssize_t cyapa_calibrate_store(struct device *dev,
+				     struct device_attribute *attr,
+				     const char *buf, size_t count)
+{
+	struct cyapa *cyapa = dev_get_drvdata(dev);
+	unsigned char dev_state;
+	int tries = 3;  /* max recalibration timeout 2s. */
+	int ret;
+
+	disable_irq(cyapa->irq);
+	dev_state = cyapa_read_byte(cyapa, CYAPA_CMD_DEV_STATUS);
+	if ((dev_state & CYAPA_DEV_NORMAL) != CYAPA_DEV_NORMAL) {
+		dev_err(dev, "Trackpad device is busy.\n");
+		ret = -EAGAIN;
+		goto out;
+	}
+
+	ret = cyapa_write_byte(cyapa, CYAPA_CMD_SOFT_RESET,
+			       OP_RECALIBRATION_MASK);
+	if (ret < 0) {
+		dev_err(dev, "Failed to send calibrate command. ret = %d\n",
+			ret);
+		goto out;
+	}
+
+	do {
+		/*
+		 * for this recalibration, the max time is not exceed 2s.
+		 * the average time is approximate to 500 - 700 ms.
+		 */
+		usleep_range(500000, 700000);
+
+		dev_state = cyapa_read_byte(cyapa, CYAPA_CMD_DEV_STATUS);
+		if ((dev_state & CYAPA_DEV_NORMAL) == CYAPA_DEV_NORMAL)
+			break;
+	} while (--tries);
+
+	if (tries == 0) {
+		dev_err(dev, "Failed to calibrate. Timeout.\n");
+		ret = -ETIMEDOUT;
+		goto out;
+	}
+	dev_dbg(dev, "Calibration successful.\n");
+
+out:
+	enable_irq(cyapa->irq);
+	return ret < 0 ? ret : count;
+}
+
 static ssize_t cyapa_report_baseline_store(struct device *dev,
 					   struct device_attribute *attr,
 					   const char *buf, size_t count)
@@ -1602,6 +1652,7 @@ static DEVICE_ATTR(protocol_version, S_IRUGO, cyapa_show_protocol_version,
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, cyapa_update_fw_store);
 static DEVICE_ATTR(report_baseline, S_IWUSR, NULL, cyapa_report_baseline_store);
 static DEVICE_ATTR(baseline, S_IRUGO, cyapa_show_baseline, NULL);
+static DEVICE_ATTR(calibrate, S_IWUSR, NULL, cyapa_calibrate_store);
 
 static struct attribute *cyapa_sysfs_entries[] = {
 	&dev_attr_firmware_version.attr,
@@ -1611,6 +1662,7 @@ static struct attribute *cyapa_sysfs_entries[] = {
 	&dev_attr_update_fw.attr,
 	&dev_attr_report_baseline.attr,
 	&dev_attr_baseline.attr,
+	&dev_attr_calibrate.attr,
 	NULL,
 };
 
