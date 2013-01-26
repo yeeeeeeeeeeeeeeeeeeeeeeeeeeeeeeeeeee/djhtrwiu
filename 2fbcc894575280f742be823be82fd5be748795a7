@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//xOY\u003d",
+        "filename": "drivers/input/touchscreen/atmel_mxt_ts.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2858,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-01-26T04:08:48Z",
+      "side": 1,
+      "message": "nit: the condition is somewhat complex to test just : ret \u003d\u003d 0",
+      "revId": "2fbcc894575280f742be823be82fd5be748795a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
