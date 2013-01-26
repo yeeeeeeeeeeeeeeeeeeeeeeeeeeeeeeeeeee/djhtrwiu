@@ -1437,3 +1437,6 @@ config PADATA
 	bool
 
 source "kernel/Kconfig.locks"
+
+config ERROR_ON_WARNING
+	bool
