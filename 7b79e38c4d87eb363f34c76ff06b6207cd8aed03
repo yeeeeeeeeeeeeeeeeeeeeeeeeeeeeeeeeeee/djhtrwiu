@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//wSY\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-01-29T02:51:28Z",
+      "side": 1,
+      "message": "I think this check is required.\nThrough this check to avoid sending this command to trackpad device when it\u0027s busying with other command.\ne.g.: such as previous calibrate command is still running, we can aovid to send this command again in other terminal.",
+      "parentUuid": "AAAAVH//xBQ\u003d",
+      "revId": "7b79e38c4d87eb363f34c76ff06b6207cd8aed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//xBM\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2013-01-28T06:32:27Z",
       "side": 1,
       "message": "3 * 0.5 \u003d 1.5 s.  If the expected calibration range is really  up to 2 seconds, tries should be \u003e\u003d 4.",
+      "revId": "7b79e38c4d87eb363f34c76ff06b6207cd8aed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//wSc\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1409,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2013-01-29T02:51:28Z",
+      "side": 1,
+      "message": "The max calibration time is 2 seconds.",
+      "parentUuid": "AAAAVH//xBM\u003d",
       "revId": "7b79e38c4d87eb363f34c76ff06b6207cd8aed03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
