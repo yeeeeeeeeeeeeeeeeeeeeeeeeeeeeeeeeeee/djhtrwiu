@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//wOo\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-29T04:05:36Z",
+      "side": 1,
+      "message": "0.5 seconds actually seems like a huge polling rate for something which is expected to finish in ~0.5 seconds.  Probably 100ms would be a bit better tradeoff between responsiveness and system load (don\u0027t forget to bump up tries if you change this).\n\nusleep_range(100000, 200000);",
+      "revId": "be79feca359ce228b5b7e921b1a6e4810cf5e139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
