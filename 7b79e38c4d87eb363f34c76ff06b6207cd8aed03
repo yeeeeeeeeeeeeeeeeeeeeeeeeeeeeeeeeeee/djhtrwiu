@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAVH//wR8\u003d",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2013-01-29T03:09:58Z",
+      "side": 1,
+      "message": "If the purpose of this is to only allow one calibrate at a time, perhaps use a mutex?",
+      "parentUuid": "AAAAVH//wSY\u003d",
+      "revId": "7b79e38c4d87eb363f34c76ff06b6207cd8aed03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVH//xBM\u003d",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 3
