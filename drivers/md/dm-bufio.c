@@ -1358,18 +1358,16 @@ static void drop_buffers(struct dm_bufio_client *c)
  * dm_bufio_clients_lock and we would risk deadlock if the I/O gets rerouted to
  * different bufio client.
  */
-static int __cleanup_old_buffer(struct dm_buffer *b, gfp_t gfp,
+static int __cleanup_old_buffer(struct dm_buffer *b,
 				unsigned long max_jiffies)
 {
 	if (jiffies - b->last_accessed < max_jiffies)
 		return 1;
 
-	if (!(gfp & __GFP_IO)) {
-		if (test_bit(B_READING, &b->state) ||
-		    test_bit(B_WRITING, &b->state) ||
-		    test_bit(B_DIRTY, &b->state))
-			return 1;
-	}
+	if (test_bit(B_READING, &b->state) ||
+	    test_bit(B_WRITING, &b->state) ||
+	    test_bit(B_DIRTY, &b->state))
+		return 1;
 
 	if (b->hold_count)
 		return 1;
@@ -1389,7 +1387,7 @@ static void __scan(struct dm_bufio_client *c, unsigned long nr_to_scan,
 
 	for (l = 0; l < LIST_SIZE; l++) {
 		list_for_each_entry_safe_reverse(b, tmp, &c->lru[l], lru_list)
-			if (!__cleanup_old_buffer(b, sc->gfp_mask, 0) &&
+			if (!__cleanup_old_buffer(b, 0) &&
 			    !--nr_to_scan)
 				return;
 		dm_bufio_cond_resched();
@@ -1608,7 +1606,7 @@ static void cleanup_old_buffers(void)
 			struct dm_buffer *b;
 			b = list_entry(c->lru[LIST_CLEAN].prev,
 				       struct dm_buffer, lru_list);
-			if (__cleanup_old_buffer(b, 0, max_age * HZ))
+			if (__cleanup_old_buffer(b, max_age * HZ))
 				break;
 			dm_bufio_cond_resched();
 		}
