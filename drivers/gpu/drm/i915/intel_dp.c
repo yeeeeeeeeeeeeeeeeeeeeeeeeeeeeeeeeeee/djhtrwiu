@@ -2063,9 +2063,22 @@ intel_dp_check_link_status(struct intel_dp *intel_dp)
 static enum drm_connector_status
 intel_dp_detect_dpcd(struct intel_dp *intel_dp)
 {
+	enum drm_connector_status status;
+
+	/* Ensure the sink is awake for the DPCD read. */
+	if (intel_dp->dpms_mode != DRM_MODE_DPMS_ON)
+		intel_dp_sink_dpms(intel_dp, DRM_MODE_DPMS_ON);
+
 	if (intel_dp_get_dpcd(intel_dp))
-		return connector_status_connected;
-	return connector_status_disconnected;
+		status = connector_status_connected;
+	else
+		status = connector_status_disconnected;
+
+	/* If we woke up the sink, put it back to sleep. */
+	if (intel_dp->dpms_mode != DRM_MODE_DPMS_ON)
+		intel_dp_sink_dpms(intel_dp, intel_dp->dpms_mode);
+
+	return status;
 }
 
 static enum drm_connector_status
