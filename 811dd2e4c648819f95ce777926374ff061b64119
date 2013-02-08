@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//okY\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-02-08T18:31:52Z",
+      "side": 1,
+      "message": "CHROMIUM: config: ...",
+      "revId": "811dd2e4c648819f95ce777926374ff061b64119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//okQ\u003d",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-02-08T18:31:52Z",
+      "side": 1,
+      "message": "Update this in the 32-bit config too, no need to keep them divergent.",
+      "revId": "811dd2e4c648819f95ce777926374ff061b64119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
