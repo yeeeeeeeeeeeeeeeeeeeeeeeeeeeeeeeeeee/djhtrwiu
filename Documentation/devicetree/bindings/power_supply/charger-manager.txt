@@ -1,0 +1,72 @@
+Charger-Manager
+===============
+
+See Documentation/power/charger-manager.txt for full details about
+charger-manager. This file only documents the binding.
+
+The charger-manager requires the following properties:
+
+  - compatible : "charger-manager"
+  - cm,rtc : phandle of the rtc to use for waking from suspend
+  - cm,timer-stops-in-suspend : If present then charger-manager assumes that
+      the jiffies timer stops when in suspend
+
+Each charger-manager instance has a sub-node with a unit address, such as
+cm@0, cm@1, etc. The required properties for this sub-node are:
+
+  - cm,name : Name of the power supply created to respresent charger-manager
+  - cm,polling-interval-ms : Polling period in milliseconds, whether in
+      suspend or not
+  - cm,polling-mode : Polling mode: options are "disable", "always",
+      "external-power-only", "charging-only"
+  - cm,voltage-drop-ms : Voltage drop time in ms (see full documentation)
+  - cm,voltage-drop-uv : Voltage drop time in uV (see full documentation)
+  - cm,fullbattery-uv : Full capacity of battery
+  - cm,battery-present : How to determine if battery is present:
+       "always"         : assume battery is always present
+       "never"          : assume battery is never present
+       "fuel-gauge"     : ask the fuel gauge
+       "charger-status" : ask the chargers
+  - cm,charger-stats : Regulators used to determine charging status (e.g.
+       AC power presence)
+  - cm,regulators : Charger (regulators used to enable/disable charging)
+  - cm,fuel-gauge : phandle of battery
+  - cm,temperature-high : Maximum battery temperature at which charging is
+      permitted (note all temperatures are in mC, 1/1000th of a degree
+      Celsius)
+  - cm,temperature-high-recovery : Temperature that the battery must fall to
+      after hitting its maximum, before charging can resume
+  - cm,temperature-low : Minimum battery temperature at which charging is
+      permitted
+  - cm,temperature-low-recovery : Temperature that the battery must rise to
+      after hitting its minimum, before charging can resume
+  - cm,battery-knows-temperature : If present, indicates that the temperature
+      should be read from the fuel gauge
+
+Example:
+
+charger-manager {
+	compatible = "charger-manager";
+	cm,rtc = <&maxim_rtc>;
+	cm,timer-stops-in-suspend;
+	#address-cells = <1>;
+	#size-cells = <0>;
+	cm@0 {
+		reg = <0>;
+		cm,name = "battery";
+		cm,polling-interval-ms = <10000>;
+		cm,polling-mode = "always";
+		cm,voltage-drop-ms = <30000>;
+		cm,voltage-drop-uv = <100000>;
+		cm,fullbattery-uv = <42000000>;
+		cm,battery-present = "fuel-guage";
+		cm,charger-stats = <&CHARGER>;
+		cm,regulators = "vinchg";
+		cm,fuel-gauge = <&battery>;
+		cm,temperature-high = <60000>;
+		cm,temperature-high-recovery = <40000>;
+		cm,temperature-low = <0>;
+		cm,temperature-low-recovery = <5000>;
+		cm,battery-knows-temperature;
+	};
+};

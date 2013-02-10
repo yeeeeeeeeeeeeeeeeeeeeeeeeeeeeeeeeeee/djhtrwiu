@@ -1181,6 +1181,197 @@ bool is_charger_manager_active(void)
 }
 EXPORT_SYMBOL_GPL(is_charger_manager_active);
 
+/**
+ * cm_get_power_supplies() - Get a list of power supplies from a device node
+ * @dev:	Device which will use the power supplies
+ * @dn:		Device node containing information
+ * @prop_name:	Property to look up
+ * @return:	Pointer to a allocated NULL-terminated list of power_supply
+ * pointers, or ERR_PTR on error
+ */
+static struct power_supply **cm_get_power_supplies(struct device *dev,
+		struct device_node *dn, const char *prop_name)
+{
+	struct power_supply **ps_list;
+	const char *prop;
+	int len, i;
+	int count;
+
+	prop = of_get_property(dn, prop_name, &len);
+	if (!prop) {
+		dev_err(dev, "No %s connected", prop_name);
+		return ERR_PTR(-EINVAL);
+	}
+	count = len / sizeof(u32);
+
+	ps_list = devm_kzalloc(dev,
+				sizeof(struct power_supply *) * (count + 1),
+				GFP_KERNEL);
+	if (!ps_list) {
+		dev_err(dev, "Cannot allocate memory\n");
+		return ERR_PTR(-ENOMEM);
+	}
+
+	for (i = 0; i < count; i++) {
+		struct device_node *np;
+
+		np = of_parse_phandle(dn, prop_name, i);
+		dev_info(dev, "np=%p\n", np);
+		if (!np)
+			return ERR_PTR(-EINVAL);
+		of_node_put(np);
+		ps_list[i] = power_supply_get_by_of_node(np);
+		if (!ps_list[i])
+			return ERR_PTR(-ENXIO);
+	}
+
+	return ps_list;
+}
+
+/**
+ * cm_get_regulators() - Get a list of regulators from a device node
+ * @dev:	Device which will use the power supplies
+ * @dn:		Device node containing information
+ * @prop_name:	Property to look up
+ * @reg_countp:	On success, this is set to the number of regulators found
+ * @return:	Returns pointer to a list of regulators, or ERR_PTR
+ */
+static struct regulator_bulk_data *cm_get_regulators(struct device *dev,
+		struct device_node *dn, const char *prop_name, int *reg_countp)
+{
+	struct regulator_bulk_data *reg_list;
+	int count;
+	int i;
+
+	count = of_property_count_strings(dn, prop_name);
+	if (count < 0) {
+		dev_err(dev, "No %s connected", prop_name);
+		return ERR_PTR(-EINVAL);
+	}
+
+	reg_list = devm_kzalloc(dev,
+				sizeof(struct regulator_bulk_data) * count,
+				GFP_KERNEL);
+	if (!reg_list) {
+		dev_err(dev, "Cannot allocate memory\n");
+		return ERR_PTR(-ENOMEM);
+	}
+
+	for (i = 0; i < count; i++) {
+		if (of_property_read_string_index(dn,
+					prop_name, i, &reg_list[i].supply))
+			return ERR_PTR(-ENXIO);
+	}
+	*reg_countp = count;
+
+	return reg_list;
+}
+
+static int cm_decode_of_node(struct device *dev, struct charger_desc *desc,
+		struct charger_manager *cm, struct device_node *dn)
+{
+	struct device_node *np;
+	const char *prop;
+	int ret = -EINVAL;
+	u32 val;
+
+	if (of_property_read_u32(dn, "cm,polling-interval-ms", &val))
+		goto err;
+	desc->polling_interval_ms = val;
+
+	/* There doesn't seem to be an OF helper for decoding enums */
+	prop = of_get_property(dn, "cm,polling-mode", NULL);
+	if (!prop)
+		goto err;
+	if (!strcmp(prop, "disable"))
+		desc->polling_mode = CM_POLL_DISABLE;
+	else if (!strcmp(prop, "always"))
+		desc->polling_mode = CM_POLL_ALWAYS;
+	else if (!strcmp(prop, "external-power-only"))
+		desc->polling_mode = CM_POLL_EXTERNAL_POWER_ONLY;
+	else if (!strcmp(prop, "charging-only"))
+		desc->polling_mode = CM_POLL_CHARGING_ONLY;
+
+	if (of_property_read_u32(dn, "cm,voltage-drop-ms", &val))
+		goto err;
+	desc->fullbatt_vchkdrop_ms = val;
+
+	if (of_property_read_u32(dn, "cm,voltage-drop-uv", &val))
+		goto err;
+	desc->fullbatt_vchkdrop_uV = val;
+
+	if (of_property_read_u32(dn, "cm,fullbattery-uv", &val))
+		goto err;
+	desc->fullbatt_uV = val;
+
+	prop = of_get_property(dn, "cm,battery-present", NULL);
+	if (!prop)
+		goto err;
+	if (!strcmp(prop, "always"))
+		desc->polling_mode = CM_BATTERY_PRESENT;
+	else if (!strcmp(prop, "never"))
+		desc->polling_mode = CM_NO_BATTERY;
+	else if (!strcmp(prop, "fuel-gauge"))
+		desc->polling_mode = CM_FUEL_GAUGE;
+	else if (!strcmp(prop, "charger-status"))
+		desc->polling_mode = CM_CHARGER_STAT;
+
+	if (of_property_read_u32(dn, "cm,temperature-high", &val))
+		goto err;
+	desc->temperature_high = val;
+	if (of_property_read_u32(dn, "cm,temperature-high-recovery", &val))
+		goto err;
+	desc->temperature_high_recovery = val;
+	if (of_property_read_u32(dn, "cm,temperature-low", &val))
+		goto err;
+	desc->temperature_low = val;
+	if (of_property_read_u32(dn, "cm,temperature-low-recovery", &val))
+		goto err;
+	desc->temperature_low_recovery = val;
+
+	desc->battery_knows_temp = of_property_read_bool(dn,
+					"cm,battery-knows-temperature");
+
+	if (of_property_read_string(dn, "cm,name", &cm->psy_name))
+		goto err;
+
+	np = of_parse_phandle(dn, "cm,fuel-gauge", 0);
+	if (!np)
+		goto no_fuel_gauge;
+	cm->fuel_gauge = power_supply_get_by_of_node(np);
+	of_node_put(np);
+	if (!cm->fuel_gauge) {
+		dev_err(dev, "No fuel gauge connected");
+		ret = -ENXIO;
+		goto no_fuel_gauge;
+	}
+
+	/* Get the list of charger-stats; each is a power_supply */
+	cm->charger_stat = cm_get_power_supplies(dev, dn, "cm,charger-stats");
+	if (IS_ERR(cm->charger_stat)) {
+		ret = PTR_ERR(cm->charger_stat);
+		goto no_charger_stat;
+	}
+
+	desc->charger_regulators = cm_get_regulators(dev, dn,
+			"cm,regulators", &desc->num_charger_regulators);
+	if (IS_ERR(desc->charger_regulators)) {
+		ret = PTR_ERR(desc->charger_regulators);
+		goto no_charger_regulators;
+	}
+
+	return 0;
+
+no_charger_regulators:
+no_charger_stat:
+	/* No way to put cm->charger_stat[] */
+no_fuel_gauge:
+err:
+	dev_err(dev, "Failed to decode device node");
+
+	return ret;
+}
+
 static int cm_decode_pdata(struct device *dev, struct charger_manager *cm,
 			  struct charger_desc *desc)
 {
@@ -1243,6 +1434,7 @@ static int cm_of_populate_pdata(struct platform_device *pdev,
 				struct charger_manager *cm)
 {
 	struct charger_desc *desc, *pdata = dev_get_platdata(&pdev->dev);
+	struct device_node *dn;
 	int ret = 0;
 
 	desc = devm_kzalloc(&pdev->dev, sizeof(struct charger_desc),
@@ -1259,7 +1451,17 @@ static int cm_of_populate_pdata(struct platform_device *pdev,
 			return ret;
 
 	} else {
-		return 0;
+		/* Use the first subnode */
+		dn = pdev->dev.of_node;
+		dev_dbg(&pdev->dev, "Device node=%p\n", dn);
+		dn = of_get_next_child(dn, NULL);
+		dev_dbg(&pdev->dev, "Device child=%p\n", dn);
+		if (!dn || !of_device_is_available(dn))
+			return 0;
+
+		ret = cm_decode_of_node(&pdev->dev, desc, cm, dn);
+		if (ret)
+			return ret;
 	}
 	cm->desc = desc;
 	dev_dbg(&pdev->dev, "Device data populated\n");
@@ -1269,20 +1471,30 @@ static int cm_of_populate_pdata(struct platform_device *pdev,
 
 static int cm_probe_rtc(struct platform_device *pdev)
 {
+	struct device_node *dn = pdev->dev.of_node, *np;
 	int skip_rtc = 1;
 	int ret = 0;
 
 	if (rtc_dev)
 		return 0;
-	if (g_desc->rtc_name)
+	if (g_desc->rtc_name) {
 		rtc_dev = rtc_class_open(g_desc->rtc_name);
-	else
+	} else if (dn) {
+		np = of_parse_phandle(dn, "cm,rtc", 0);
+		if (np)
+			rtc_dev = rtc_class_open_of_node(np);
+		else
+			dev_warn(&pdev->dev, "Cannot find rtc\n");
+		g_desc->assume_timer_stops_in_suspend = of_property_read_bool(
+				dn, "cm,timer-stops-in-suspend");
+	} else {
 		skip_rtc = 1;
+	}
 
 	if (!skip_rtc && IS_ERR_OR_NULL(rtc_dev)) {
 		rtc_dev = NULL;
 		dev_err(&pdev->dev, "Cannot get RTC %s\n",
-			g_desc->rtc_name ? g_desc->rtc_name : "none");
+			g_desc->rtc_name ? g_desc->rtc_name : "device node");
 		ret = -ENODEV;
 	}
 
@@ -1592,11 +1804,18 @@ static const struct dev_pm_ops charger_manager_pm = {
 	.complete	= cm_suspend_complete,
 };
 
+static const struct of_device_id charger_manager_data_match[] = {
+	{ .compatible = "charger-manager" },
+	{ }
+};
+MODULE_DEVICE_TABLE(of, charger_manager_data_match);
+
 static struct platform_driver charger_manager_driver = {
 	.driver = {
 		.name = "charger-manager",
 		.owner = THIS_MODULE,
 		.pm = &charger_manager_pm,
+		.of_match_table = of_match_ptr(charger_manager_data_match),
 	},
 	.probe = charger_manager_probe,
 	.remove = __devexit_p(charger_manager_remove),
