@@ -889,10 +889,8 @@ static void mixer_win_disable(void *ctx, int zpos)
 
 	spin_unlock_irqrestore(&res->reg_slock, flags);
 
-	if (win == MIXER_DEFAULT_WIN) {
+	if (win == MIXER_DEFAULT_WIN)
 		mixer_win_reset(mctx);
-		mixer_enable_vblank(mctx, mctx->pipe);
-	}
 }
 
 /* for pageflip event */
