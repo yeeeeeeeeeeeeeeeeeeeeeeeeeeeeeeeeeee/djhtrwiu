@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//i48\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-02-19T17:05:30Z",
+      "side": 1,
+      "message": "It is?  I don\u0027t see it.  Can you tell me the line number in that commit?",
+      "revId": "d0c7f01c332ce563d16fda7f1e63632b6227bc03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//i44\u003d",
+        "filename": "drivers/iommu/exynos-iommu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-02-19T17:05:30Z",
+      "side": 1,
+      "message": "This strikes me as a bad idea.  While I don\u0027t have a lot of context for this code...\n\nYou are using pr_err() which indicates an error case.  To me that means that if this printout happens then there is definitely a bug and something needs to be fixed.  However, right below is a bunch of code that tries to call a fault handler to do something reasonable to handle the fault.  That implies that this is not really an error case.\n\nThe more proper fix seems like it would be to change the \"dev_dbg(...not handled\" call below to a dev_err or dev_warn.  ...but the person who wrote the code originally didn\u0027t deem that to be a serious error so we\u0027d need to be extra certain that it should be.",
+      "revId": "d0c7f01c332ce563d16fda7f1e63632b6227bc03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
