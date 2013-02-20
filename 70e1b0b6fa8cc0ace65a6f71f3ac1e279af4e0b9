@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAVH//iJQ\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-02-20T02:02:29Z",
+      "side": 1,
+      "message": "Technically it\u0027s more of a BACKPORT, but I don\u0027t think we\u0027re too firm on that.",
+      "revId": "70e1b0b6fa8cc0ace65a6f71f3ac1e279af4e0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAVH//iMw\u003d",
+        "filename": "drivers/iommu/exynos-iommu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2013-02-20T02:02:29Z",
+      "side": 1,
+      "message": "Verbally you said that this is OK since in our code we only every use the default_fault_handler() which does a BUG_ON anyway.  ...but that the default_fault_handler doesn\u0027t have access to the dev, which is why you have this printout.\n\nWould it be worth it to actually only do the printout of fault_handler \u003d\u003d default_fault_handler and put a comment in saying that this error message will go away when upstream?",
+      "revId": "70e1b0b6fa8cc0ace65a6f71f3ac1e279af4e0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
