@@ -173,12 +173,6 @@ static void ps8622_power_up(struct ps8622_bridge *bridge)
 	if (gpio_is_valid(bridge->gpio_slp_n))
 		gpio_set_value(bridge->gpio_slp_n, 1);
 
-	if (gpio_is_valid(bridge->gpio_rst_n)) {
-		gpio_set_value(bridge->gpio_rst_n, 0);
-		udelay(10);
-		gpio_set_value(bridge->gpio_rst_n, 1);
-	}
-
 	ret = ps8622_send_config(bridge);
 	if (ret)
 		DRM_ERROR("Failed to send config to bridge (%d)\n", ret);
@@ -282,7 +276,11 @@ int ps8622_init(struct drm_device *dev, struct i2c_client *client)
 	bridge->gpio_slp_n = of_get_named_gpio(client->dev.of_node,
 				"sleep-gpio", 0);
 	if (gpio_is_valid(bridge->gpio_slp_n)) {
-		ret = gpio_request_one(bridge->gpio_slp_n, GPIOF_OUT_INIT_HIGH,
+		/*
+		 * Request the sleep pin low to avoid the bridge being
+		 * initialized prematurely
+		 */
+		ret = gpio_request_one(bridge->gpio_slp_n, GPIOF_OUT_INIT_LOW,
 					"PS8622_SLP_N");
 		if (ret)
 			goto err;
@@ -292,10 +290,10 @@ int ps8622_init(struct drm_device *dev, struct i2c_client *client)
 				"reset-gpio", 0);
 	if (gpio_is_valid(bridge->gpio_rst_n)) {
 		/*
-		 * Request the reset pin low to avoid the bridge being
-		 * initialized prematurely
+		 * Do not set the reset pin low or the chip will drive the
+		 * hotplug detection signal.
 		 */
-		ret = gpio_request_one(bridge->gpio_rst_n, GPIOF_OUT_INIT_LOW,
+		ret = gpio_request_one(bridge->gpio_rst_n, GPIOF_OUT_INIT_HIGH,
 					"PS8622_RST_N");
 		if (ret)
 			goto err;
