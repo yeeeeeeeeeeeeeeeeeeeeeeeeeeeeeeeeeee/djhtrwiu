@@ -19,11 +19,11 @@
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
-#include <linux/platform_data/slimport_device.h>
+#include <linux/of_gpio.h>
+#include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/types.h>
 #include <linux/workqueue.h>
-#include <linux/wakelock.h>
 #include <linux/slimport.h>
 
 #include "slimport_tx_drv.h"
@@ -31,20 +31,23 @@
 struct i2c_client *anx7808_client;
 
 struct anx7808_data {
-	struct anx7808_platform_data    *pdata;
 	struct delayed_work    work;
 	struct workqueue_struct    *workqueue;
 	struct mutex    lock;
-	struct wake_lock slimport_lock;
+
+	int gpio_cbl_det;
+	int gpio_int;
+	int gpio_reset;
+	int gpio_p_dwn;
+
+	struct i2c_client *client;
+	struct regulator *dvdd;
 };
 
-#ifdef HDCP_EN
-static bool hdcp_enable = 1;
-#else
-static bool hdcp_enable = 0;
-#endif
+static bool hdcp_enable;
+module_param(hdcp_enable, bool, 0);
 
-static unchar slimport_link_bw = 0;
+static unchar slimport_link_bw;
 
 int sp_read_reg(uint8_t slave_addr, uint8_t offset, uint8_t *buf)
 {
@@ -77,28 +80,28 @@ int sp_write_reg(uint8_t slave_addr, uint8_t offset, uint8_t value)
 
 void sp_tx_hardware_poweron(void)
 {
-	struct anx7808_platform_data *pdata = anx7808_client->dev.platform_data;
+	struct anx7808_data *anx7808 = i2c_get_clientdata(anx7808_client);
 
-	gpio_set_value(pdata->gpio_reset, 0);
+	gpio_set_value(anx7808->gpio_reset, 0);
 	msleep(1);
-	gpio_set_value(pdata->gpio_p_dwn, 0);
+	gpio_set_value(anx7808->gpio_p_dwn, 0);
 	msleep(2);
-	pdata->dvdd_power(1);
+	regulator_enable(anx7808->dvdd);
 	msleep(20);
-	gpio_set_value(pdata->gpio_reset, 1);
+	gpio_set_value(anx7808->gpio_reset, 1);
 
 	pr_info("%s: anx7808 power on\n", __func__);
 }
 
 void sp_tx_hardware_powerdown(void)
 {
-	struct anx7808_platform_data *pdata = anx7808_client->dev.platform_data;
+	struct anx7808_data *anx7808 = i2c_get_clientdata(anx7808_client);
 
-	gpio_set_value(pdata->gpio_reset, 0);
+	gpio_set_value(anx7808->gpio_reset, 0);
 	msleep(1);
-	pdata->dvdd_power(0);
+	regulator_disable(anx7808->dvdd);
 	msleep(5);
-	gpio_set_value(pdata->gpio_p_dwn, 1);
+	gpio_set_value(anx7808->gpio_p_dwn, 1);
 	msleep(1);
 
 	pr_info("%s: anx7808 power down\n", __func__);
@@ -119,13 +122,13 @@ int slimport_read_edid_block(int block, uint8_t *edid_buf)
 }
 EXPORT_SYMBOL(slimport_read_edid_block);
 
-static void slimport_cable_plug_proc(struct anx7808_data *anx7808)
+static void slimport_cable_plug_proc(void)
 {
-	struct anx7808_platform_data *pdata = anx7808->pdata;
+	struct anx7808_data *anx7808 = i2c_get_clientdata(anx7808_client);
 
-	if (gpio_get_value_cansleep(pdata->gpio_cbl_det)) {
+	if (gpio_get_value_cansleep(anx7808->gpio_cbl_det)) {
 		msleep(50);
-		if (gpio_get_value_cansleep(pdata->gpio_cbl_det)) {
+		if (gpio_get_value_cansleep(anx7808->gpio_cbl_det)) {
 			if (sp_tx_pd_mode) {
 				sp_tx_pd_mode = 0;
 				sp_tx_hardware_poweron();
@@ -216,7 +219,7 @@ static void slimport_main_proc(struct anx7808_data *anx7808)
 	}
 
 	if (sp_tx_system_state == STATE_CABLE_PLUG)
-		slimport_cable_plug_proc(anx7808);
+		slimport_cable_plug_proc();
 
 	if (sp_tx_system_state == STATE_PARSE_EDID)
 		slimport_edid_proc();
@@ -265,10 +268,10 @@ static void anx7808_chip_initial(void)
 
 static void anx7808_free_gpio(struct anx7808_data *anx7808)
 {
-	gpio_free(anx7808->pdata->gpio_cbl_det);
-	gpio_free(anx7808->pdata->gpio_int);
-	gpio_free(anx7808->pdata->gpio_reset);
-	gpio_free(anx7808->pdata->gpio_p_dwn);
+	gpio_free(anx7808->gpio_cbl_det);
+	gpio_free(anx7808->gpio_int);
+	gpio_free(anx7808->gpio_reset);
+	gpio_free(anx7808->gpio_p_dwn);
 }
 
 static int anx7808_init_gpio(struct anx7808_data *anx7808)
@@ -277,55 +280,54 @@ static int anx7808_init_gpio(struct anx7808_data *anx7808)
 
 	pr_info("anx7808 init gpio\n");
 
-	ret = gpio_request_one(anx7808->pdata->gpio_p_dwn,
+	ret = gpio_request_one(anx7808->gpio_p_dwn,
 				GPIOF_OUT_INIT_HIGH, "anx_p_dwn_ctl");
 	if (ret) {
-		pr_err("%s : failed to request gpio %d \n", __func__,
-				anx7808->pdata->gpio_p_dwn);
+		pr_err("%s: failed to request gpio %d\n", __func__,
+				anx7808->gpio_p_dwn);
 		goto out;
 	}
 
-	ret = gpio_request_one(anx7808->pdata->gpio_reset,
+	ret = gpio_request_one(anx7808->gpio_reset,
 				GPIOF_OUT_INIT_LOW, "anx7808_reset_n");
 	if (ret) {
-		pr_err("%s : failed to request gpio %d \n", __func__,
-				anx7808->pdata->gpio_reset);
+		pr_err("%s: failed to request gpio %d\n", __func__,
+				anx7808->gpio_reset);
 		goto err0;
 	}
 
-	ret = gpio_request_one(anx7808->pdata->gpio_int,
+	ret = gpio_request_one(anx7808->gpio_int,
 				GPIOF_IN, "anx7808_int_n");
-
 	if (ret) {
-		pr_err("%s : failed to request gpio %d \n", __func__,
-				anx7808->pdata->gpio_int);
+		pr_err("%s: failed to request gpio %d\n", __func__,
+				anx7808->gpio_int);
 		goto err1;
 	}
 
-	ret = gpio_request_one(anx7808->pdata->gpio_cbl_det,
+	ret = gpio_request_one(anx7808->gpio_cbl_det,
 				GPIOF_IN, "anx7808_cbl_det");
 	if (ret) {
-		pr_err("%s : failed to request gpio %d \n", __func__,
-				anx7808->pdata->gpio_cbl_det);
+		pr_err("%s: failed to request gpio %d\n", __func__,
+				anx7808->gpio_cbl_det);
 		goto err2;
 	}
 
-	gpio_set_value(anx7808->pdata->gpio_reset, 0);
-	gpio_set_value(anx7808->pdata->gpio_p_dwn, 1);
+	gpio_set_value(anx7808->gpio_reset, 0);
+	gpio_set_value(anx7808->gpio_p_dwn, 1);
 
 	goto out;
 
 err2:
-	gpio_free(anx7808->pdata->gpio_int);
+	gpio_free(anx7808->gpio_int);
 err1:
-	gpio_free(anx7808->pdata->gpio_reset);
+	gpio_free(anx7808->gpio_reset);
 err0:
-	gpio_free(anx7808->pdata->gpio_p_dwn);
+	gpio_free(anx7808->gpio_p_dwn);
 out:
 	return ret;
 }
 
-static int  anx7808_system_init(void)
+static int anx7808_system_init(void)
 {
 	int ret = 0;
 
@@ -344,15 +346,12 @@ static irqreturn_t anx7808_cbl_det_isr(int irq, void *data)
 	struct anx7808_data *anx7808 = data;
 
 
-	if (gpio_get_value(anx7808->pdata->gpio_cbl_det)) {
-		wake_lock(&anx7808->slimport_lock);
+	if (gpio_get_value(anx7808->gpio_cbl_det)) {
 		pr_info("%s : detect cable insertion\n", __func__);
 		queue_delayed_work(anx7808->workqueue, &anx7808->work, 0);
 	} else {
 		pr_info("%s : detect cable removal\n", __func__);
 		cancel_delayed_work_sync(&anx7808->work);
-		wake_unlock(&anx7808->slimport_lock);
-		wake_lock_timeout(&anx7808->slimport_lock, 2*HZ);
 	}
 	return IRQ_HANDLED;
 }
@@ -373,15 +372,15 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 			const struct i2c_device_id *id)
 {
 
+	struct device *dev = &client->dev;
+	struct device_node *node = dev->of_node;
 	struct anx7808_data *anx7808;
 	int ret = 0;
 
-	if (!i2c_check_functionality(client->adapter,
-			I2C_FUNC_SMBUS_I2C_BLOCK)) {
-		pr_err("%s: i2c bus does not support the anx7808\n", __func__);
-		ret = -ENODEV;
-		goto exit;
-	}
+	i2c_new_dummy(client->adapter, 0x39);
+	i2c_new_dummy(client->adapter, 0x3d);
+	i2c_new_dummy(client->adapter, 0x3f);
+	i2c_new_dummy(client->adapter, 0x40);
 
 	anx7808 = kzalloc(sizeof(struct anx7808_data), GFP_KERNEL);
 	if (!anx7808) {
@@ -390,16 +389,17 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 		goto exit;
 	}
 
-	anx7808->pdata = client->dev.platform_data;
 	i2c_set_clientdata(client, anx7808);
 	anx7808_client = client;
 
 	mutex_init(&anx7808->lock);
 
-	if (!anx7808->pdata) {
-		ret = -EINVAL;
-		goto err0;
-	}
+	/* Fill platform data with device tree data */
+	anx7808->dvdd = regulator_get(dev, "dvdd_mydp");
+	anx7808->gpio_p_dwn = of_get_named_gpio(node, "pd-gpio", 0);
+	anx7808->gpio_int = of_get_named_gpio(node, "intp-gpio", 0);
+	anx7808->gpio_reset = of_get_named_gpio(node, "reset-gpio", 0);
+	anx7808->gpio_cbl_det = of_get_named_gpio(node, "cable-det-gpio", 0);
 
 	ret = anx7808_init_gpio(anx7808);
 	if (ret) {
@@ -416,8 +416,7 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 		goto err2;
 	}
 
-	anx7808->pdata->avdd_power(1);
-	anx7808->pdata->dvdd_power(1);
+	sp_tx_hardware_poweron();
 
 	ret = anx7808_system_init();
 	if (ret) {
@@ -425,9 +424,10 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 		goto err2;
 	}
 
-	client->irq = gpio_to_irq(anx7808->pdata->gpio_cbl_det);
+	client->irq = gpio_to_irq(anx7808->gpio_cbl_det);
 	if (client->irq < 0) {
 		pr_err("%s : failed to get gpio irq\n", __func__);
+		ret = -EINVAL;
 		goto err3;
 	}
 
@@ -435,7 +435,7 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 					IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING,
 					"anx7808", anx7808);
 	if (ret  < 0) {
-		pr_err("%s : failed to request irq \n", __func__);
+		pr_err("%s : failed to request irq\n", __func__);
 		goto err3;
 	}
 
@@ -452,7 +452,7 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 			"interrupt wake enable fail\n", __func__);
 		goto err3;
 	}
-	wake_lock_init(&anx7808->slimport_lock, WAKE_LOCK_SUSPEND, "slimport_wake_lock");
+
 	goto exit;
 
 err3:
@@ -461,7 +461,6 @@ err2:
 	destroy_workqueue(anx7808->workqueue);
 err1:
 	anx7808_free_gpio(anx7808);
-err0:
 	anx7808_client = NULL;
 	kfree(anx7808);
 exit:
@@ -470,27 +469,28 @@ exit:
 
 bool slimport_is_connected(void)
 {
-	struct anx7808_platform_data *pdata = NULL;
+	struct anx7808_data *anx7808;
 	bool result = false;
 
 	if (!anx7808_client)
 		return false;
 
-	pdata = anx7808_client->dev.platform_data;
-	if (!pdata)
+	anx7808 = i2c_get_clientdata(anx7808_client);
+
+	if (!anx7808)
 		return false;
 
-	spin_lock(&pdata->lock);
+	mutex_lock(&anx7808->lock);
 
-	if (gpio_get_value_cansleep(pdata->gpio_cbl_det)) {
+	if (gpio_get_value_cansleep(anx7808->gpio_cbl_det)) {
 		mdelay(10);
-		if (gpio_get_value_cansleep(pdata->gpio_cbl_det)) {
+		if (gpio_get_value_cansleep(anx7808->gpio_cbl_det)) {
 			pr_info("%s : Slimport Dongle is detected\n", __func__);
 			result = true;
 		}
 	}
 
-	spin_unlock(&pdata->lock);
+	mutex_unlock(&anx7808->lock);
 
 	return result;
 }
@@ -515,7 +515,6 @@ static int anx7808_i2c_remove(struct i2c_client *client)
 	free_irq(client->irq, anx7808);
 	anx7808_free_gpio(anx7808);
 	destroy_workqueue(anx7808->workqueue);
-	wake_lock_destroy(&anx7808->slimport_lock);
 	kfree(anx7808);
 	return 0;
 }
@@ -537,23 +536,7 @@ static struct i2c_driver anx7808_driver = {
 	.id_table  = anx7808_id,
 };
 
-static int __init anx7808_init(void)
-{
-	int ret = 0;
-
-	ret = i2c_add_driver(&anx7808_driver);
-	if (ret < 0)
-		pr_err("%s: failed to register anx7808 i2c drivern", __func__);
-	return ret;
-}
-
-static void __exit anx7808_exit(void)
-{
-	i2c_del_driver(&anx7808_driver);
-}
-
-module_init(anx7808_init);
-module_exit(anx7808_exit);
+module_i2c_driver(anx7808_driver);
 
 MODULE_DESCRIPTION("Slimport  transmitter ANX7808 driver");
 MODULE_AUTHOR("ChoongRyeol Lee <choongryeol.lee@lge.com>");
