@@ -15,6 +15,17 @@ menuconfig AUXDISPLAY
 
 if AUXDISPLAY
 
+config SLIMPORT_ANX7808
+	bool "Analogix HDMI/myDP bridge"
+	default n
+	---help---
+	  Say Y to add the driver for the Analogix ANX7808 HDMI/myDP bridge chip.
+
+	  To compile this as a module, choose M here:
+	  the module will be called anx7808.
+
+	  If unsure, say N.
+
 config KS0108
 	tristate "KS0108 LCD Controller"
 	depends on PARPORT_PC

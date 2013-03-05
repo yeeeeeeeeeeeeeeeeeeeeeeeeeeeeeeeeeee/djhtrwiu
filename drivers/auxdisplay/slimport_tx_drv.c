@@ -1877,7 +1877,7 @@ unchar sp_tx_lt_pre_config(void)
 		c |= PLL_RST;
 		sp_write_reg(TX_P0, SP_TX_PLL_CTRL_REG, c);
 		msleep(1);
-		c &=~PLL_RST;
+		c &= ~PLL_RST;
 		sp_write_reg(TX_P0, SP_TX_PLL_CTRL_REG, c);
 
 		sp_tx_link_config_done = 1;
@@ -1931,7 +1931,7 @@ unchar sp_tx_get_cable_type(void)
 	unchar SINK_OUI[8] = { 0 };
 	unchar ds_port_preset = 0;
 	unchar ds_port_recoginze = 0;
-	int i,j;
+	int i, j;
 
 	for (i = 0; i < 5; i++) {
 		if (AUX_ERR == sp_tx_aux_dpcdread_bytes(0x00, 0x00,
@@ -2126,9 +2126,9 @@ void sp_tx_edid_read(void)
 	sp_tx_enhancemode_set();
 	sp_write_reg(TX_P0, SP_TX_LT_CTRL_REG, SP_TX_LT_EN);
 	/*Release the HPD after the EEPROM loaddown*/
-	for(i=0; i < 10; i++) {
+	for (i = 0; i < 10; i++) {
 		sp_read_reg(TX_P0, SP_TX_HDCP_KEY_STATUS, &c);
-		if((c&0x07) == 0x05)
+		if ((c&0x07) == 0x05)
 			return;
 		else
 			msleep(10);
@@ -2599,9 +2599,9 @@ void sp_tx_hdcp_process(void)
 
 	if (!sp_tx_hw_hdcp_en) {
 		/*Issue HDCP after the HDMI Rx key loaddown*/
-		for(i=0; i < 10; i++) {
+		for (i = 0; i < 10; i++) {
 			sp_read_reg(RX_P1, HDMI_RX_HDCP_STATUS_REG, &c);
-			if(c&LOAD_KEY_DONE)
+			if (c&LOAD_KEY_DONE)
 				break;
 			else
 				msleep(10);
@@ -3373,10 +3373,10 @@ static void hdmi_rx_new_gcp_int(void)
 
 	} else if (c&CLEAR_AVMUTE) {
 		if ((g_video_muted) &&
-			(hdmi_system_state >HDMI_VIDEO_CONFIG))
+			(hdmi_system_state > HDMI_VIDEO_CONFIG))
 			hdmi_rx_unmute_video();
 		if ((g_audio_muted) &&
-			(hdmi_system_state >HDMI_AUDIO_CONFIG))
+			(hdmi_system_state > HDMI_AUDIO_CONFIG))
 			hdmi_rx_unmute_audio();
 	}
 }
