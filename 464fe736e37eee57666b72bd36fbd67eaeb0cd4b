@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAWH//9nE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-03-10T17:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAVX//7xU\u003d",
+      "revId": "464fe736e37eee57666b72bd36fbd67eaeb0cd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAVX//7iE\u003d",
         "filename": "drivers/power/charger-manager.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2013-03-06T21:59:25Z",
       "side": 1,
       "message": "Should this be initialized to 0, otherwise the IS_ERR_OR_NULL check is never done below?",
+      "revId": "464fe736e37eee57666b72bd36fbd67eaeb0cd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAWH//9nM\u003d",
+        "filename": "drivers/power/charger-manager.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-03-10T17:49:27Z",
+      "side": 1,
+      "message": "Yes, thanks.",
+      "parentUuid": "AAAAVX//7iE\u003d",
       "revId": "464fe736e37eee57666b72bd36fbd67eaeb0cd4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
