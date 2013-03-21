@@ -53,6 +53,8 @@ static struct bus_type serio_bus;
 
 static void serio_add_port(struct serio *serio);
 static int serio_reconnect_port(struct serio *serio);
+static void serio_rescan_port(struct serio *serio);
+static void serio_rescan_unattached_port(struct serio *serio);
 static void serio_disconnect_port(struct serio *serio);
 static void serio_reconnect_subtree(struct serio *serio);
 static void serio_attach_driver(struct serio_driver *drv);
@@ -149,6 +151,7 @@ static void serio_find_driver(struct serio *serio)
 
 enum serio_event_type {
 	SERIO_RESCAN_PORT,
+	SERIO_RESCAN_UNATTACHED_PORT,
 	SERIO_RECONNECT_PORT,
 	SERIO_RECONNECT_SUBTREE,
 	SERIO_REGISTER_PORT,
@@ -233,8 +236,11 @@ static void serio_handle_event(struct work_struct *work)
 			break;
 
 		case SERIO_RESCAN_PORT:
-			serio_disconnect_port(event->object);
-			serio_find_driver(event->object);
+			serio_rescan_port(event->object);
+			break;
+
+		case SERIO_RESCAN_UNATTACHED_PORT:
+			serio_rescan_unattached_port(event->object);
 			break;
 
 		case SERIO_RECONNECT_SUBTREE:
@@ -435,8 +441,7 @@ static ssize_t serio_rebind_driver(struct device *dev, struct device_attribute *
 	} else if (!strncmp(buf, "reconnect", count)) {
 		serio_reconnect_subtree(serio);
 	} else if (!strncmp(buf, "rescan", count)) {
-		serio_disconnect_port(serio);
-		serio_find_driver(serio);
+		serio_rescan_port(serio);
 		serio_remove_duplicate_events(serio, SERIO_RESCAN_PORT);
 	} else if ((drv = driver_find(buf, &serio_bus)) != NULL) {
 		serio_disconnect_port(serio);
@@ -588,12 +593,31 @@ static int serio_reconnect_port(struct serio *serio)
 	int error = serio_reconnect_driver(serio);
 
 	if (error) {
-		serio_disconnect_port(serio);
-		serio_find_driver(serio);
+		serio_rescan_port(serio);
 	}
 
 	return error;
 }
+
+/*
+ * Do full rescan of serio port.
+ */
+static void serio_rescan_port(struct serio *serio)
+{
+	serio_disconnect_port(serio);
+	serio_find_driver(serio);
+}
+
+/*
+ * Do full rescan of serio port, if no driver is currently attached
+ * to the port.
+ */
+static void serio_rescan_unattached_port(struct serio *serio)
+{
+	if (!serio->drv)
+		serio_rescan_port(serio);
+}
+
 
 /*
  * Reconnect serio port and all its children (re-initialize attached
@@ -681,6 +705,12 @@ void serio_rescan(struct serio *serio)
 	serio_queue_event(serio, NULL, SERIO_RESCAN_PORT);
 }
 EXPORT_SYMBOL(serio_rescan);
+
+void serio_rescan_unattached(struct serio *serio)
+{
+	serio_queue_event(serio, NULL, SERIO_RESCAN_UNATTACHED_PORT);
+}
+EXPORT_SYMBOL(serio_rescan_unattached);
 
 void serio_reconnect(struct serio *serio)
 {
@@ -861,8 +891,7 @@ void serio_unregister_driver(struct serio_driver *drv)
 start_over:
 	list_for_each_entry(serio, &serio_list, node) {
 		if (serio->drv == drv) {
-			serio_disconnect_port(serio);
-			serio_find_driver(serio);
+			serio_rescan_port(serio);
 			/* we could've deleted some ports, restart */
 			goto start_over;
 		}
@@ -994,7 +1023,7 @@ irqreturn_t serio_interrupt(struct serio *serio,
         if (likely(serio->drv)) {
                 ret = serio->drv->interrupt(serio, data, dfl);
 	} else if (!dfl && device_is_registered(&serio->dev)) {
-		serio_rescan(serio);
+		serio_rescan_unattached(serio);
 		ret = IRQ_HANDLED;
 	}
 
