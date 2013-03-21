@@ -19,12 +19,14 @@
 #define DEBUG
 #endif
 
+#include <asm/syscall.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/bio.h>
 #include <linux/bitops.h>
 #include <linux/blkdev.h>
 #include <linux/buffer_head.h>
+#include <linux/compat.h>
 #include <linux/device.h>
 #include <linux/genhd.h>
 #include <linux/highmem.h>
@@ -696,7 +698,96 @@ static void zram_slot_free_notify(struct block_device *bdev,
 	zram_stat64_inc(zram, &zram->stats.notify_free);
 }
 
+
+/* .open and .release callbacks are provided for security:  Once the zram
+ * device has been configured for swapping (by swapon()), we don't want any
+ * user process to be able to open it for reading/writing.  Also, we don't let
+ * swapon() succeed if other processes are holding the device open.  However,
+ * the swapon() call is permitted to open the device more than once.
+ */
+
+static bool zram_doing_syscall(int syscall_nr)
+{
+	struct pt_regs *regs = task_pt_regs(current);
+	return syscall_get_nr(current, regs) == syscall_nr;
+}
+
+static bool zram_doing_swapon(void)
+{
+#ifdef CONFIG_COMPAT
+	if (is_compat_task())
+		return zram_doing_syscall(__NR_ia32_swapon);
+#endif
+	return zram_doing_syscall(__NR_swapon);
+}
+
+static bool zram_doing_swapoff(void)
+{
+#ifdef CONFIG_COMPAT
+	if (is_compat_task())
+		return zram_doing_syscall(__NR_ia32_swapoff);
+#endif
+	return zram_doing_syscall(__NR_swapoff);
+}
+
+/* Zram open and close callbaks.  The protection relies on these assumptions:
+ *
+ * 1. The number of calls to zram_open() and zram_release() is balanced
+ *    across swapon()/swapoff().
+ * 2. It is safe to release the device when the counts of opens and
+ *    the count of closes reaches 0 inside swapoff().
+ */
+static int zram_open(struct block_device *bdev, fmode_t mode)
+{
+	struct zram *zram = bdev->bd_disk->private_data;
+	int error = 0;
+
+	mutex_lock(&zram->open_lock);
+	if (zram_doing_swapon()) {
+		/* We are called from swapon().  Check if anybody else has this
+		 * device opened for non-swap purposes.
+		 */
+		if (zram->n_opens > zram->n_swap_opens) {
+			pr_err("denying insecure swapon\n");
+			error = -EBUSY;
+			goto done;
+		}
+		zram->n_swap_opens++;
+		/* The first open from swapon() protects the device */
+		zram->is_swap_device = true;
+	} else if (zram_doing_swapoff()) {
+		zram->n_swap_opens++;
+	} else if (zram->is_swap_device) {
+		/* Deny opens from callers (except swapon() and swapoff()
+		 * above) if this is already used for swap.
+		 */
+		error = -EBUSY;
+		goto done;
+	}
+	zram->n_opens++;
+done:
+	mutex_unlock(&zram->open_lock);
+	return error;
+}
+
+static int zram_release(struct gendisk *disk, fmode_t mode)
+{
+	struct zram *zram = disk->private_data;
+
+	mutex_lock(&zram->open_lock);
+	if (zram_doing_swapon() || zram_doing_swapoff())
+		zram->n_swap_opens--;
+	/* The final close from swapoff releases the device protection */
+	if (zram->n_swap_opens == 0 && zram_doing_swapoff())
+		zram->is_swap_device = false;
+	zram->n_opens--;
+	mutex_unlock(&zram->open_lock);
+	return 0;
+}
+
 static const struct block_device_operations zram_devops = {
+	.open = zram_open,
+	.release = zram_release,
 	.swap_slot_free_notify = zram_slot_free_notify,
 	.owner = THIS_MODULE
 };
@@ -708,6 +799,7 @@ static int create_device(struct zram *zram, int device_id)
 	init_rwsem(&zram->lock);
 	init_rwsem(&zram->init_lock);
 	spin_lock_init(&zram->stat64_lock);
+	mutex_init(&zram->open_lock);
 
 	zram->queue = blk_alloc_queue(GFP_KERNEL);
 	if (!zram->queue) {

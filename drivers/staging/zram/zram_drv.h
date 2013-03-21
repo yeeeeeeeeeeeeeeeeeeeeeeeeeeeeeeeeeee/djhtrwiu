@@ -120,6 +120,12 @@ struct zram {
 	 */
 	u64 disksize;	/* bytes */
 
+	/* Security: keep track of opens from swapon()/swapoff() */
+	struct mutex open_lock;
+	bool is_swap_device;
+	int n_opens;
+	int n_swap_opens;
+
 	struct zram_stats stats;
 };
 
