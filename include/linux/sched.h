@@ -1563,6 +1563,12 @@ struct task_struct {
 	struct rcu_head rcu;
 
 	/*
+	 * swap security (zram)
+	 */
+	int doing_swapon:1;
+	int doing_swapoff:1;
+
+	/*
 	 * cache last used pipe for splice
 	 */
 	struct pipe_inode_info *splice_pipe;

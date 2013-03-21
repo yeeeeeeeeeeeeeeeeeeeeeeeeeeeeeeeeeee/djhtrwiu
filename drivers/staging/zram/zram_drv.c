@@ -31,6 +31,7 @@
 #include <linux/slab.h>
 #include <linux/lzo.h>
 #include <linux/string.h>
+#include <asm/syscall.h>
 #include <linux/vmalloc.h>
 
 #include "zram_drv.h"
@@ -696,7 +697,71 @@ static void zram_slot_free_notify(struct block_device *bdev,
 	zram_stat64_inc(zram, &zram->stats.notify_free);
 }
 
+
+/* .open and .release callbacks are provided for security:  Once the zram
+ * device has been configured for swapping (by swapon()), we don't want any
+ * user process to be able to open it for reading/writing.  Also, we don't let
+ * swapon() succeed if other processes are holding the device open.  However,
+ * the swapon() call is permitted to open the device more than once.
+ */
+
+static bool zram_doing_swapon(void)
+{
+	return current->doing_swapon;
+}
+
+static bool zram_doing_swapoff(void)
+{
+	return current->doing_swapoff;
+}
+
+static int zram_open(struct block_device *bdev, fmode_t mode)
+{
+	struct zram *zram = bdev->bd_disk->private_data;
+	int error = 0;
+
+	mutex_lock(&zram->open_lock);
+	if (zram_doing_swapon()) {
+		/* We are called from swapon().  Check if anybody else has this
+		 * device opened for non-swap purposes.
+		 */
+		if (zram->n_opens > zram->n_swapon_opens) {
+			pr_err("denying insecure swapon\n");
+			error = -EBUSY;
+			goto done;
+		}
+		zram->n_swapon_opens++;
+		zram->is_swap_device = true;
+	} else if (zram->is_swap_device && !zram_doing_swapoff()) {
+		/* Deny opens from callers except swapoff() (and swapon()
+		 * above) if this is already used for swap.
+		 */
+		error = -EBUSY;
+		goto done;
+	}
+	zram->n_opens++;
+done:
+	mutex_unlock(&zram->open_lock);
+	return error;
+}
+
+static int zram_release(struct gendisk *disk, fmode_t mode)
+{
+	struct zram *zram = disk->private_data;
+
+	mutex_lock(&zram->open_lock);
+	if (zram_doing_swapoff())
+		zram->is_swap_device = false;
+	if (zram_doing_swapon())
+		zram->n_swapon_opens--;
+	zram->n_opens--;
+	mutex_unlock(&zram->open_lock);
+	return 0;
+}
+
 static const struct block_device_operations zram_devops = {
+	.open = zram_open,
+	.release = zram_release,
 	.swap_slot_free_notify = zram_slot_free_notify,
 	.owner = THIS_MODULE
 };
@@ -708,6 +773,7 @@ static int create_device(struct zram *zram, int device_id)
 	init_rwsem(&zram->lock);
 	init_rwsem(&zram->init_lock);
 	spin_lock_init(&zram->stat64_lock);
+	mutex_init(&zram->open_lock);
 
 	zram->queue = blk_alloc_queue(GFP_KERNEL);
 	if (!zram->queue) {
