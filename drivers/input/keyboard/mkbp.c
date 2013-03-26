@@ -38,15 +38,6 @@
 #include <linux/power_supply.h>
 #include <linux/slab.h>
 
-struct mkbp_device {
-	struct device *dev;
-	struct input_dev *idev;
-	struct chromeos_ec_device *ec;
-	struct notifier_block notifier;
-	struct notifier_block wake_notifier;
-};
-
-
 /*
  * The standard MKBP keyboard matrix table.
  *
@@ -55,6 +46,15 @@ struct mkbp_device {
  */
 #define MKBP_NUM_ROWS 8
 #define MKBP_NUM_COLS 13
+
+struct mkbp_device {
+	struct device *dev;
+	struct input_dev *idev;
+	struct chromeos_ec_device *ec;
+	struct notifier_block notifier;
+	struct notifier_block wake_notifier;
+	uint8_t valid_keys[MKBP_NUM_COLS];
+};
 
 /* We will read this table from the Device Tree when we have one. */
 static uint16_t mkbp_keycodes[MKBP_NUM_ROWS][MKBP_NUM_COLS] = {
@@ -92,6 +92,8 @@ static uint16_t mkbp_keycodes[MKBP_NUM_ROWS][MKBP_NUM_COLS] = {
 	  KEY_LEFT }
 };
 
+#define IS_VALID_KEY(code) (code && (code != KEY_BATTERY))
+
 static uint8_t identity_keycodes[256];
 
 /*
@@ -117,12 +119,14 @@ static inline void mkbp_send_key_event(struct mkbp_device *mkbp_dev,
  * Returns true when there is at least one combination of pressed keys that
  * results in ghosting.
  */
-static bool mkbp_has_ghosting(struct device *dev, uint8_t *buf)
+static bool mkbp_has_ghosting(struct mkbp_device *mkbp_dev, uint8_t *buf)
 {
 	int col, row;
 	int mask;
 	int pressed_in_row[MKBP_NUM_ROWS];
 	int row_has_teeth[MKBP_NUM_ROWS];
+	struct device *dev = mkbp_dev->dev;
+	uint8_t *valid_keys = mkbp_dev->valid_keys;
 
 	memset(pressed_in_row, 0, sizeof(pressed_in_row));
 	memset(row_has_teeth, 0, sizeof(row_has_teeth));
@@ -153,9 +157,9 @@ static bool mkbp_has_ghosting(struct device *dev, uint8_t *buf)
 	 * cheat because the number of rows is small.
 	 */
 	for (row = 0; row < MKBP_NUM_ROWS; row++) {
-		mask = 1 << row;
+		mask = (1 << row);
 		for (col = 0; col < MKBP_NUM_COLS; col++) {
-			if (buf[col] & mask) {
+			if (buf[col] & (valid_keys[col] & mask)) {
 				pressed_in_row[row] += 1;
 				row_has_teeth[row] |= buf[col] & ~mask;
 				if (pressed_in_row[row] > 1 &&
@@ -194,7 +198,7 @@ static void mkbp_process(struct mkbp_device *mkbp_dev,
 
 	num_cols = len;
 
-	if (mkbp_has_ghosting(mkbp_dev->dev, kb_state)) {
+	if (mkbp_has_ghosting(mkbp_dev, kb_state)) {
 		/*
 		 * Simple-minded solution: ignore this state. The obvious
 		 * improvement is to only ignore changes to keys involved in
@@ -311,6 +315,26 @@ static int mkbp_clear_keyboard(struct notifier_block *nb,
 	return 0;
 }
 
+/*
+ * Walks keycodes flipping bit in buffer COLUMNS deep where bit is ROW.  Used by
+ * ghosting logic to ignore NULL or virtual keys.
+ */
+static void __devinit mkbp_compute_valid_keys(struct mkbp_device *mkbp_dev)
+{
+	int row, col;
+	uint16_t code;
+
+	for (col = 0; col < MKBP_NUM_COLS; col++) {
+		for (row = 0; row < MKBP_NUM_ROWS; row++) {
+			code = mkbp_keycodes[row][col];
+			if (IS_VALID_KEY(code))
+				mkbp_dev->valid_keys[col] |= 1 << row;
+		}
+		dev_dbg(mkbp_dev->dev, "valid_keys[%02d] = 0x%02x\n",
+			col, mkbp_dev->valid_keys[col]);
+	}
+}
+
 static int __devinit mkbp_probe(struct platform_device *pdev)
 {
 	struct chromeos_ec_device *ec = dev_get_drvdata(pdev->dev.parent);
@@ -334,6 +358,7 @@ static int __devinit mkbp_probe(struct platform_device *pdev)
 	mkbp_dev->notifier.notifier_call = mkbp_work;
 	mkbp_dev->wake_notifier.notifier_call = mkbp_clear_keyboard;
 	mkbp_dev->dev = dev;
+	mkbp_compute_valid_keys(mkbp_dev);
 
 	idev->name = ec->get_name(ec);
 	idev->phys = ec->get_phys_name(ec);
