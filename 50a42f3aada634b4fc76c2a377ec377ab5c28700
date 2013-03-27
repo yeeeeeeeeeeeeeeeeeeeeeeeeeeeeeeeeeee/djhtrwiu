@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3//9Hs\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001558
+      },
+      "writtenOn": "2013-03-27T20:33:45Z",
+      "side": 1,
+      "message": "Nit: it\u0027s ports 1 to 1023",
+      "revId": "50a42f3aada634b4fc76c2a377ec377ab5c28700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//9Hw\u003d",
+        "filename": "include/net/sock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1001558
+      },
+      "writtenOn": "2013-03-27T20:33:45Z",
+      "side": 1,
+      "message": "PROT_SOCK, weirdly, is the first non protected port.\n\nUsing 1 here would have the same effect and would result in less compile warnings for code doing \"unsigned_blah \u003c PROT_SOCK\"",
+      "revId": "50a42f3aada634b4fc76c2a377ec377ab5c28700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
