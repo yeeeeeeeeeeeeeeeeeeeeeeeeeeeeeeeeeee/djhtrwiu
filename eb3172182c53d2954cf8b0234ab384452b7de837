@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//5Ig\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2013-04-02T14:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAW3//7jM\u003d",
+      "revId": "eb3172182c53d2954cf8b0234ab384452b7de837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAW3//7jU\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAW3//5Ik\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2013-04-02T14:08:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAW3//7jU\u003d",
+      "revId": "eb3172182c53d2954cf8b0234ab384452b7de837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAW3//7jQ\u003d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2013-03-28T22:53:31Z",
       "side": 1,
       "message": "This has to have a testcase before it goes in, since it\u0027s something that\u0027s at high likelihood of going undetected in BVT, etc, if it regresses.",
+      "revId": "eb3172182c53d2954cf8b0234ab384452b7de837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAW3//5Io\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000022
+      },
+      "writtenOn": "2013-04-02T14:08:50Z",
+      "side": 1,
+      "message": "https://gerrit.chromium.org/gerrit/#/c/47118/",
+      "parentUuid": "AAAAW3//7jQ\u003d",
       "revId": "eb3172182c53d2954cf8b0234ab384452b7de837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
