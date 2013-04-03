@@ -50,6 +50,24 @@
       "revId": "cb79be1a617ec313cd0c7802760d9376ebf10e1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH///Qc\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-03T22:28:18Z",
+      "side": 1,
+      "message": "well even better, you can use :\n\"row_has_teeth[row] \u0026 (buf[col] \u0026 valid_keys[col])) {\"\nthen you are no longer detecting \"impossible\" ghosting situation (e.g LAlt+o+9)",
+      "parentUuid": "AAAAXH///T4\u003d",
+      "revId": "cb79be1a617ec313cd0c7802760d9376ebf10e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
