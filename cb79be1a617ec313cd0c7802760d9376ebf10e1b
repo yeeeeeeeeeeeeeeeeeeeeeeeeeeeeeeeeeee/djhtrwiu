@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAW3//8cM\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-03T22:12:13Z",
+      "side": 1,
+      "message": "future proofness: you need to add a build-time assert to check that we have no more than 8 rows.\ne.g.\nBUILD_BUG_ON(MKBP_NUM_ROWS \u003e sizeof(uint8_t));\nsomewhere inside a function body",
+      "revId": "cb79be1a617ec313cd0c7802760d9376ebf10e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH///T0\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-03T22:12:13Z",
+      "side": 1,
+      "message": "I hate this KEY_BATTERY special case,\nsee my remark below how to fix the ghosting detection condition to get it to work without that condition",
+      "revId": "cb79be1a617ec313cd0c7802760d9376ebf10e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH///T4\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-03T22:12:13Z",
+      "side": 1,
+      "message": "replace this line of the condition by :\nrow_has_teeth[row] \u0026 buf[col]) {\n\nThen, you no longer detect when you have 3 keys pressed and no ghost detected (eg Ctrl+U+FakeBat)",
+      "revId": "cb79be1a617ec313cd0c7802760d9376ebf10e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
