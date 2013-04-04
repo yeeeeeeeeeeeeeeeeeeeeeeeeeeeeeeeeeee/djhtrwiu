@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXH//+Kg\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-04T23:59:06Z",
+      "side": 1,
+      "message": "I would prefer :\n(row_has_teeth[row] \u0026 buf[col] \u0026 valid_keys[col])) {\n\nand for the style, you can create a local variable containing buf[col] \u0026 valid_keys[col] for the above  test and that one",
+      "revId": "79cb1efd3b7699930d39bf126aae0e2a5d0c54c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
