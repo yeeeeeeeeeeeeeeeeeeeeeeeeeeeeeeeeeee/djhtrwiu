@@ -122,6 +122,24 @@
       "revId": "cb79be1a617ec313cd0c7802760d9376ebf10e1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//+KU\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2013-04-04T23:59:11Z",
+      "side": 1,
+      "message": "No it\u0027s not : try to press LAlt+o+9 (where the ghost is a non exisiting key), the last key will be discarded without that additional condition",
+      "parentUuid": "AAAAXH//+yc\u003d",
+      "revId": "cb79be1a617ec313cd0c7802760d9376ebf10e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
