@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXH//94A\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-04-05T05:45:27Z",
+      "side": 1,
+      "message": "I think this may be clearer if you just use col_active here instead of buf[col], and remove the \u0026 col_active below.  Basically you want to ignore virtual keys, so you do it only once when computing col_active.\n\nIn fact, I meant for row_has_teeth to be treated as a boolean---zero or non-zero.  We should not care which particular bits of row_has_teeth are 1s, only if there is any 1 in it.",
+      "revId": "b2e1401d97f056edf004968b76af41475adc0fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//938\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-04-05T05:45:27Z",
+      "side": 1,
+      "message": "I think this may even be wrong.  The way row_has_teeth is computed, it accumulates \"teeths\" from all columns seen so far, even those due to virtual keys.  So a later pass in the loop could expose ghosting due to an earlier virtual key (which is not masked in this pass).  It may be better to just eliminate the virtual keys right away (which you do by computing col_active) and never use buf[col] in the inner loop body again.",
+      "revId": "b2e1401d97f056edf004968b76af41475adc0fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
