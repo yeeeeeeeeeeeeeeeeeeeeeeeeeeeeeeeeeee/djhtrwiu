@@ -81,6 +81,19 @@ static unsigned char exynos_dp_calc_edid_check_sum(unsigned char *edid_data)
 	return sum;
 }
 
+static void exynos_dp_dump_edid(struct exynos_dp_device *dp,
+				const unsigned char *edid,
+				int length)
+{
+	int i;
+	for (i = 0; i < length; ++i) {
+		if (i & 0xf == 0xf)
+			dev_info(dp->dev, "\n");
+		dev_info(dp->dev, "%02x ", edid[i]);
+	}
+	dev_info(dp->dev, "\n");
+}
+
 static int exynos_dp_read_edid(struct exynos_dp_device *dp)
 {
 	unsigned char edid[EDID_BLOCK_LENGTH * 2];
@@ -114,6 +127,8 @@ static int exynos_dp_read_edid(struct exynos_dp_device *dp)
 			dev_err(dp->dev, "EDID Read failed!\n");
 			return -EIO;
 		}
+		dev_info(dp->dev, "EDID:\n");
+		exynos_dp_dump_edid(dp, edid, EDID_BLOCK_LENGTH);
 		sum = exynos_dp_calc_edid_check_sum(edid);
 		if (sum != 0) {
 			dev_err(dp->dev, "EDID bad checksum!\n");
@@ -130,6 +145,10 @@ static int exynos_dp_read_edid(struct exynos_dp_device *dp)
 			dev_err(dp->dev, "EDID Read failed!\n");
 			return -EIO;
 		}
+		dev_info(dp->dev, "Additional EDID:\n");
+		exynos_dp_dump_edid(dp,
+				    &edid[EDID_BLOCK_LENGTH],
+				    EDID_BLOCK_LENGTH);
 		sum = exynos_dp_calc_edid_check_sum(&edid[EDID_BLOCK_LENGTH]);
 		if (sum != 0) {
 			dev_err(dp->dev, "EDID bad checksum!\n");
@@ -159,6 +178,8 @@ static int exynos_dp_read_edid(struct exynos_dp_device *dp)
 			dev_err(dp->dev, "EDID Read failed!\n");
 			return -EIO;
 		}
+		dev_info(dp->dev, "EDID:\n");
+		exynos_dp_dump_edid(dp, edid, EDID_BLOCK_LENGTH);
 		sum = exynos_dp_calc_edid_check_sum(edid);
 		if (sum != 0) {
 			dev_err(dp->dev, "EDID bad checksum!\n");
