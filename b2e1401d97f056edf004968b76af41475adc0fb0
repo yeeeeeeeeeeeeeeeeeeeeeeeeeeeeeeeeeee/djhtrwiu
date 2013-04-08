@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXH//8C4\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-04-08T22:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXH//94A\u003d",
+      "revId": "b2e1401d97f056edf004968b76af41475adc0fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXH//938\u003d",
         "filename": "drivers/input/keyboard/mkbp.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2013-04-05T05:45:27Z",
       "side": 1,
       "message": "I think this may even be wrong.  The way row_has_teeth is computed, it accumulates \"teeths\" from all columns seen so far, even those due to virtual keys.  So a later pass in the loop could expose ghosting due to an earlier virtual key (which is not masked in this pass).  It may be better to just eliminate the virtual keys right away (which you do by computing col_active) and never use buf[col] in the inner loop body again.",
+      "revId": "b2e1401d97f056edf004968b76af41475adc0fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//78U\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2013-04-08T22:22:19Z",
+      "side": 1,
+      "message": "WFM now ... as Vincent points out in the case where I\u0027ve seen two keys that share a row (Lalt \u0026 9) and one of the teeth is false its ok to \u0027press\u0027 the 2nd \u0026 3rd key.\n\nI believe this logic correctly captures rooting out the false teeth now.",
+      "parentUuid": "AAAAXH//938\u003d",
       "revId": "b2e1401d97f056edf004968b76af41475adc0fb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
