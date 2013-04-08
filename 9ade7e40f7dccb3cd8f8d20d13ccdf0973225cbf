@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXH//7uo\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-04-08T23:34:16Z",
+      "side": 1,
+      "message": "OK, I think this is converging, but I think it\u0027s still wrong to compute row_has_teeth[row] \u0026 valid_keys[col].  For one thing, we\u0027re oring together an int and a byte.  row_has_teeth should really be treated as a boolean.\n\nNote that row_has_teeth can change from FALSE to TRUE only when a valid key has been pressed---either at this pass or in a previous pass.  So at this point whether this row has teeth or not is already summarized in row_has_teeth.  It makes no sense to correct it.",
+      "revId": "9ade7e40f7dccb3cd8f8d20d13ccdf0973225cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
