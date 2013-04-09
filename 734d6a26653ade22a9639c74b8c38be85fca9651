@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXH//6/Q\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-04-09T18:32:08Z",
+      "side": 1,
+      "message": "Actually you might want to check here if pressed_in_row \u003e 1, and skip the row if not.",
+      "revId": "734d6a26653ade22a9639c74b8c38be85fca9651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
