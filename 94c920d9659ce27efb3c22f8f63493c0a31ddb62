@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXH//6cc\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-04-09T23:36:39Z",
+      "side": 1,
+      "message": "Maybe easier to read and faster (since mostly true):\n\nif pressed_in_col[col] \u003c\u003d 1 continue;\n\nif (buf[col] etc. etc.",
+      "revId": "94c920d9659ce27efb3c22f8f63493c0a31ddb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//6cY\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-04-09T23:36:39Z",
+      "side": 1,
+      "message": "I was wondering if we should consider a MAX_PRESSED_KEYS definition.  But it\u0027s fine either way.",
+      "revId": "94c920d9659ce27efb3c22f8f63493c0a31ddb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//6cQ\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-04-09T23:36:39Z",
+      "side": 1,
+      "message": "Mmm.  Maybe we also have to OR with valid_keys here.",
+      "revId": "94c920d9659ce27efb3c22f8f63493c0a31ddb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXH//6cg\u003d",
+        "filename": "drivers/input/keyboard/mkbp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000028
+      },
+      "writtenOn": "2013-04-09T23:36:39Z",
+      "side": 1,
+      "message": "Maybe dev_dbg this?",
+      "revId": "94c920d9659ce27efb3c22f8f63493c0a31ddb62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
