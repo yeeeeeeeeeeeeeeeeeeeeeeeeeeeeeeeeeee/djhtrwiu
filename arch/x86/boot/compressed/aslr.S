@@ -171,6 +171,10 @@ select_aslr_address:
 1:	movl	%ebp, %ebx
 	addl	%eax, %ebx
 	movl	BP_kernel_alignment(%esi), %edi
+	cmpl	$0, %edi
+	jne	2f
+	movl	$CONFIG_PHYSICAL_ALIGN, %edi
+2:
 	decl	%edi
 	addl	%edi, %ebx
 	notl	%edi

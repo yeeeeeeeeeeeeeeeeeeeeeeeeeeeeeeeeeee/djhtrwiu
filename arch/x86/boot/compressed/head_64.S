@@ -72,7 +72,7 @@ ENTRY(startup_32)
 
 	call	verify_cpu
 	testl	%eax, %eax
-	jnz	no_longmode
+	jnz	bad_relocations
 
 /*
  * Compute the delta between where we were linked to load at
@@ -95,6 +95,10 @@ ENTRY(startup_32)
 #else /* CONFIG_RANDOMIZE_BASE */
 	movl	%ebp, %ebx
 	movl	BP_kernel_alignment(%esi), %eax
+	cmpl	$0, %eax
+	jne	align_ok32
+	movl	$CONFIG_PHYSICAL_ALIGN, %eax
+align_ok32:
 	decl	%eax
 	addl	%eax, %ebx
 	notl	%eax
@@ -193,14 +197,6 @@ ENTRY(startup_32)
 	lret
 ENDPROC(startup_32)
 
-no_longmode:
-	/* This isn't an x86-64 CPU so hang */
-1:
-	hlt
-	jmp     1b
-
-#include "../../kernel/verify_cpu.S"
-
 	/*
 	 * Be careful here startup_64 needs to be at a predictable
 	 * address so I can export it in an ELF header.  Bootloaders
@@ -291,6 +287,10 @@ preferred_addr:
 2:
 #endif	/* CONFIG_RANDOMIZE_BASE */
 	movl	BP_kernel_alignment(%rsi), %eax
+	cmpl	$0, %eax
+	jne	align_ok64
+	movl	$CONFIG_PHYSICAL_ALIGN, %eax
+align_ok64:
 	decl	%eax
 	addq	%rax, %rbp
 	notq	%rax
@@ -445,9 +445,12 @@ relocated:
  */
 	jmp	*%rbp
 
+	.code32
 bad_relocations:
 	hlt
 	jmp     bad_relocations
+
+#include "../../kernel/verify_cpu.S"
 
 	.data
 gdt:
