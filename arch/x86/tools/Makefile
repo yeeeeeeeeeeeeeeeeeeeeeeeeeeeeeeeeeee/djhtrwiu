@@ -39,4 +39,8 @@ $(obj)/insn_sanity.o: $(srctree)/arch/x86/lib/insn.c $(srctree)/arch/x86/lib/ina
 
 HOST_EXTRACFLAGS += -I$(srctree)/tools/include
 hostprogs-y	+= relocs
+ifeq ($(CONFIG_64BIT),y)
+  HOST_EXTRACFLAGS += -DCONFIG_X86_64
+else
+endif
 relocs: $(obj)/relocs
