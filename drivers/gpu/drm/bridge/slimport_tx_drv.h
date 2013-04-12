@@ -15,7 +15,6 @@
 #ifndef _SP_TX_DRV_H
 #define _SP_TX_DRV_H
 
-
 #define FALSE 0
 #define TRUE 1
 
@@ -33,8 +32,6 @@ extern unchar bedid_extblock[128];
 extern unchar bedid_firstblock[128];
 extern unchar slimport_link_bw;
 extern int hdcp_en;
-
-
 
 enum SP_TX_System_State {
 	STATE_INIT = 1,
@@ -113,6 +110,7 @@ enum INTStatus {
 };
 
 enum SP_LINK_BW {
+	BW_OVER = 0xFF,
 	BW_54G = 0x14,
 	BW_27G = 0x0A,
 	BW_162G = 0x06,
@@ -155,7 +153,6 @@ void sp_tx_eye_diagram_test(void);
 void sp_tx_phy_auto_test(void);
 void sp_tx_enable_video_input(unchar enable);
 void sp_tx_disable_slimport_hdcp(void);
-
 
 /* ***************************************************************** */
 

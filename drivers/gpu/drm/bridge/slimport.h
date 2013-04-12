@@ -33,7 +33,6 @@ extern bool sp_tx_hw_lt_enable;
 extern bool	sp_tx_link_config_done ;
 extern enum SP_TX_System_State sp_tx_system_state;
 extern enum RX_CBL_TYPE sp_tx_rx_type;
-extern enum RX_CBL_TYPE sp_tx_rx_type_backup;
 extern unchar sp_tx_pd_mode;
 
 extern unchar bedid_break;

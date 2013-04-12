@@ -29,31 +29,14 @@ static unchar bedid_checksum;
 unchar bedid_extblock[128] = {0};
 unchar bedid_firstblock[128] = {0};
 
-
 static ulong pclk;
-static ulong m_val, n_val;
 enum SP_LINK_BW sp_tx_bw;
 bool sp_tx_link_config_done;	/*link config done flag*/
 bool sp_tx_hw_lt_done;	/*hardware linktraining done indicator*/
 bool sp_tx_hw_lt_enable;	/*hardware linktraining enable*/
-bool sp_tx_test_lt;
-static unchar sp_tx_test_bw;
-static bool sp_tx_test_edid;
-static unchar sp_tx_ds_vid_stb_cntr;
-unchar slimport_link_bw;
 
-/* for HDCP */
-static unchar sp_tx_hdcp_auth_pass;
-static unchar sp_tx_hdcp_auth_fail_counter;
-static unchar sp_tx_hdcp_capable_chk;
-unchar sp_tx_hw_hdcp_en;
-static unchar sp_tx_hdcp_auth_done;
-
-bool sp_tx_ds_hdcp_capable;
 enum RX_CBL_TYPE sp_tx_rx_type;
-enum RX_CBL_TYPE sp_tx_rx_type_backup;
 unchar sp_tx_pd_mode;
-
 
 static struct AudiInfoframe sp_tx_audioinfoframe;
 static struct Packet_AVI sp_tx_packet_avi;
@@ -76,8 +59,6 @@ static unchar g_hdcp_err_cnt;
 
 static ulong g_cur_h_res;
 static ulong g_cur_v_res;
-static unchar g_video_muted;
-static unchar g_audio_muted;
 static unchar g_cts_got;
 static unchar g_audio_got;
 
@@ -91,29 +72,15 @@ static enum HDMI_RX_System_State hdmi_system_state;
 
 void sp_tx_variable_init(void)
 {
-
-	sp_tx_hdcp_auth_fail_counter = 0;
-	sp_tx_hdcp_auth_pass = 0;
-	sp_tx_hw_hdcp_en = 0;
-	sp_tx_hdcp_capable_chk = 0;
-	sp_tx_hdcp_auth_done = 0;
 	sp_tx_pd_mode = 1;
 	sp_tx_rx_type = RX_NULL;
-	sp_tx_rx_type_backup = RX_NULL;
 	sp_tx_hw_lt_done = 0;
 	sp_tx_hw_lt_enable = 0;
 	sp_tx_link_config_done = 0;
-	sp_tx_ds_vid_stb_cntr = 0;
 
 	bedid_break = 0;
 	bedid_checksum = 0;
-	sp_tx_test_edid = 0;
-	sp_tx_test_bw = 0;
-	sp_tx_test_lt = 0;
 	sp_tx_bw = BW_54G;
-	sp_tx_ds_hdcp_capable = 0;
-	slimport_link_bw = 0;
-
 }
 
 static void sp_tx_api_m_gen_clk_select(unchar bspreading)
@@ -220,7 +187,6 @@ void sp_tx_initialization(void)
 	sp_write_reg(TX_P0, 0x1f, 0x04);
 	sp_tx_link_phy_initialization();
 	sp_tx_api_m_gen_clk_select(1);
-
 }
 
 void sp_tx_power_down(enum SP_TX_POWER_BLOCK sp_tx_pd_block)
@@ -243,8 +209,7 @@ void sp_tx_power_down(enum SP_TX_POWER_BLOCK sp_tx_pd_block)
 
 	sp_write_reg(TX_P2, SP_POWERD_CTRL_REG, c);
 
-	 DRM_DEBUG("sp_tx_power_down");
-
+	 DRM_DEBUG("sp_tx_power_down\n");
 }
 
 void sp_tx_power_on(enum SP_TX_POWER_BLOCK sp_tx_pd_block)
@@ -266,8 +231,7 @@ void sp_tx_power_on(enum SP_TX_POWER_BLOCK sp_tx_pd_block)
 		c &= ~TOTAL_PD;
 
 	sp_write_reg(TX_P2, SP_POWERD_CTRL_REG, c);
-	DRM_DEBUG("sp_tx_power_on");
-
+	DRM_DEBUG("sp_tx_power_on\n");
 }
 
 void sp_tx_rst_aux(void)
@@ -303,13 +267,13 @@ static unchar sp_tx_wait_aux_finished(void)
 		cCnt++;
 		sp_read_reg(TX_P0, SP_TX_AUX_STATUS, &c);
 		if (cCnt > 100) {
-			DRM_ERROR("AUX Operaton timed out.\n");
+			DRM_ERROR("Aux Operaton timed out\n");
 			break;
 		}
 	}
 
 	if (c & 0x0F) {
-		DRM_ERROR("aux operation failed %.2x\n", (uint)c);
+		DRM_ERROR("Aux operation failed %.2x", (uint)c);
 		return 0;
 	} else
 		return 1;
@@ -341,7 +305,7 @@ static unchar sp_tx_aux_dpcdread_bytes(unchar addrh, unchar addrm,
 	bOK = sp_tx_wait_aux_finished();
 
 	if (!bOK) {
-		DRM_ERROR("aux read failed\n");
+		DRM_ERROR("Aux read failed\n");
 		/*add by span 20130217.*/
 		sp_read_reg(TX_P2, SP_TX_INT_STATUS1, &c);
 		sp_read_reg(TX_P0, SP_TX_DEBUG_REG1, &c1);
@@ -353,7 +317,6 @@ static unchar sp_tx_aux_dpcdread_bytes(unchar addrh, unchar addrm,
 			sp_tx_rst_aux();
 		return AUX_ERR;
 	}
-
 
 	for (i = 0; i < cCount; i++) {
 		sp_read_reg(TX_P0, SP_TX_BUF_DATA_0_REG + i, &c);
@@ -409,25 +372,20 @@ static unchar sp_tx_aux_dpcdwrite_bytes(unchar addrh, unchar addrm,
 static void sp_tx_aux_dpcdwrite_byte(unchar addrh, unchar addrm,
 	unchar addrl, unchar data1)
 {
-
 	unchar c;
 
 	sp_write_reg(TX_P0, SP_TX_BUF_DATA_COUNT_REG, 0x80);
-	c = (0 << 4) | 0x08;
+	c = 0x08;
 	sp_write_reg(TX_P0, SP_TX_AUX_CTRL_REG, c);
-
 
 	sp_write_reg(TX_P0, SP_TX_AUX_ADDR_7_0_REG, addrl);
 	sp_write_reg(TX_P0, SP_TX_AUX_ADDR_15_8_REG, addrm);
-
 
 	sp_read_reg(TX_P0, SP_TX_AUX_ADDR_19_16_REG, &c);
 	c = (c & 0xf0) | addrh;
 	sp_write_reg(TX_P0, SP_TX_AUX_ADDR_19_16_REG, c);
 
-
 	sp_write_reg(TX_P0, SP_TX_BUF_DATA_0_REG, data1);
-
 
 	sp_read_reg(TX_P0, SP_TX_AUX_CTRL_REG2, &c);
 	c |= AUX_OP_EN;
@@ -437,7 +395,6 @@ static void sp_tx_aux_dpcdwrite_byte(unchar addrh, unchar addrm,
 
 	return;
 }
-
 
 void sp_tx_set_colorspace(void)
 {
@@ -519,32 +476,6 @@ void sp_tx_set_colorspace(void)
 	}
 }
 
-static void sp_tx_vsi_setup(void)
-{
-	unchar c;
-	int i;
-
-	for (i = 0; i < 10; i++) {
-		sp_read_reg(RX_P1, (HDMI_RX_MPEG_DATA00_REG + i), &c);
-		sp_tx_packet_mpeg.MPEG_data[i] = c;
-	}
-}
-
-
-static void sp_tx_mpeg_setup(void)
-{
-	unchar c;
-	int i;
-
-	for (i = 0; i < 10; i++) {
-		sp_read_reg(RX_P1, (HDMI_RX_MPEG_DATA00_REG + i), &c);
-		sp_tx_packet_mpeg.MPEG_data[i] = c;
-	}
-}
-
-
-
-
 static void sp_tx_get_int_status(enum INTStatus IntIndex, unchar *cStatus)
 {
 	unchar c;
@@ -564,14 +495,10 @@ static unchar sp_tx_get_pll_lock_status(void)
 		return 1;
 	else
 		return 0;
-
 }
-
-
 
 static void sp_tx_lvttl_bit_mapping(void)
 {
-
 	enum HDMI_color_depth hdmi_input_color_depth = Hdmi_legacy;
 	unchar c, c1;
 	unchar vid_bit, value;
@@ -587,7 +514,7 @@ static void sp_tx_lvttl_bit_mapping(void)
 	else if (c1 == 0x60)
 		hdmi_input_color_depth = Hdmi_36bit;
 	else
-		DRM_ERROR("HDMI input color depth is not supported .\n");
+		DRM_ERROR("HDMI input color depth is not supported\n");
 
 	switch (hdmi_input_color_depth) {
 	case Hdmi_legacy:
@@ -605,7 +532,6 @@ static void sp_tx_lvttl_bit_mapping(void)
 			value = c;
 			sp_write_reg(TX_P2, vid_bit, value);
 		}
-
 
 		break;
 	case Hdmi_30bit:
@@ -655,23 +581,13 @@ static void sp_tx_lvttl_bit_mapping(void)
 		break;
 	}
 
-	if (sp_tx_test_edid) {
-		/*set color depth to 18-bit for link cts*/
-		sp_read_reg(TX_P2, SP_TX_VID_CTRL2_REG, &c);
-		c = (c & 0x8f);
-		sp_write_reg(TX_P2, SP_TX_VID_CTRL2_REG, c);
-		sp_tx_test_edid = 0;
-		DRM_DEBUG("***color space is set to 18bit***");
-	}
 	sp_read_reg(RX_P1, HDMI_RX_AVI_DATA00_REG, &c);
 	if (c & 0x60) {
 		sp_write_reg(TX_P0, SP_TX_VID_BLANK_SET1, 0x80);
 		sp_write_reg(TX_P0, SP_TX_VID_BLANK_SET1, 0x00);
 		sp_write_reg(TX_P0, SP_TX_VID_BLANK_SET1, 0x80);
 	}
-
 }
-
 
 void sp_tx_enable_video_input(unchar enable)
 {
@@ -681,14 +597,12 @@ void sp_tx_enable_video_input(unchar enable)
 		sp_read_reg(TX_P2, SP_TX_VID_CTRL1_REG, &c);
 		c = (c & 0xf7) | VIDEO_EN;
 		sp_write_reg(TX_P2, SP_TX_VID_CTRL1_REG, c);
-		DRM_DEBUG("Slimport Video is enabled!\n");
-
+		DRM_DEBUG("Slimport video is enabled!");
 	} else {
 		sp_read_reg(TX_P2, SP_TX_VID_CTRL1_REG, &c);
 		c &= ~VIDEO_EN;
 		sp_write_reg(TX_P2, SP_TX_VID_CTRL1_REG, c);
-		DRM_DEBUG("Slimport Video is disabled!\n");
-
+		DRM_DEBUG("Slimport video is disabled!");
 	}
 }
 
@@ -698,7 +612,6 @@ static void sp_tx_enhancemode_set(void)
 	sp_tx_aux_dpcdread_bytes(0x00, 0x00, DPCD_MAX_LANE_COUNT, 1, &c);
 
 	if (c & ENHANCED_FRAME_CAP) {
-
 		sp_read_reg(TX_P0, SP_TX_SYS_CTRL4_REG, &c);
 		c |= ENHANCED_MODE;
 		sp_write_reg(TX_P0, SP_TX_SYS_CTRL4_REG, c);
@@ -709,9 +622,8 @@ static void sp_tx_enhancemode_set(void)
 		sp_tx_aux_dpcdwrite_byte(0x00, 0x01,
 			DPCD_LANE_COUNT_SET, c);
 
-		DRM_DEBUG("Enhance mode enabled\n");
+		DRM_DEBUG("Enhanced mode enabled\n");
 	} else {
-
 		sp_read_reg(TX_P0, SP_TX_SYS_CTRL4_REG, &c);
 		c &= ~ENHANCED_MODE;
 		sp_write_reg(TX_P0, SP_TX_SYS_CTRL4_REG, c);
@@ -722,85 +634,17 @@ static void sp_tx_enhancemode_set(void)
 		sp_tx_aux_dpcdwrite_byte(0x00, 0x01,
 			DPCD_LANE_COUNT_SET, c);
 
-		DRM_DEBUG("Enhance mode disabled\n");
+		DRM_DEBUG("Enhanced mode disabled\n");
 	}
-}
-
-static void sp_tx_hdcp_reauth(void)
-{
-	unchar c;
-	sp_read_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, &c);
-	c |= RE_AUTH;
-	sp_write_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, c);
-	c &= ~RE_AUTH;
-	sp_write_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, c);
-}
-
-static void sp_tx_clean_hdcp_status(void)
-{
-
-	sp_write_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, 0x00);
-	sp_tx_hdcp_reauth();
-}
-
-static void sp_tx_hdcp_encryption_disable(void)
-{
-	unchar c;
-	sp_read_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, &c);
-	c &= ~ENC_EN;
-	sp_write_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, c);
-}
-
-static void sp_tx_hdcp_encryption_enable(void)
-{
-	unchar c;
-	sp_read_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, &c);
-	c |= ENC_EN;
-	sp_write_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, c);
-}
-
-static void sp_tx_hw_hdcp_enable(void)
-{
-	unchar c;
-	sp_read_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, &c);
-	c &= ~ENC_EN;
-	c &= ~HARD_AUTH_EN;
-	sp_write_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, c);
-	sp_read_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, &c);
-	c |= HARD_AUTH_EN;
-	c |= BKSV_SRM_PASS;
-	c |= KSVLIST_VLD;
-	c |= ENC_EN;
-	sp_write_reg(TX_P0, SP_TX_HDCP_CTRL0_REG, c);
-	sp_write_reg(TX_P0, SP_TX_WAIT_R0_TIME, 0xb0);
-	sp_write_reg(TX_P0, SP_TX_WAIT_KSVR_TIME, 0xc8);
-
-	/*sp_write_reg(TX_P2, SP_COMMON_INT_MASK2, 0xfc);*/
-	DRM_DEBUG("Hardware HDCP is enabled.\n");
-
-}
-
-void sp_tx_clean_hdcp(void)
-{
-
-	sp_tx_hdcp_auth_fail_counter = 0;
-	sp_tx_hdcp_auth_pass = 0;
-	sp_tx_hw_hdcp_en = 0;
-	sp_tx_hdcp_capable_chk = 0;
-	sp_tx_hdcp_auth_done = 0;
-	sp_tx_clean_hdcp_status();
-	DRM_DEBUG("HDCP Clean!\n");
 }
 
 static void sp_tx_pclk_calc(unchar *hbr_rbr)
 {
 	ulong str_clk = 0;
 	unchar c;
-	unchar link_bw_current = *hbr_rbr;
+	ulong m_val, n_val;
 
-
-	switch (link_bw_current) {
-
+	switch (*hbr_rbr) {
 	case 0x14:
 		str_clk = 540;
 		break;
@@ -812,7 +656,6 @@ static void sp_tx_pclk_calc(unchar *hbr_rbr)
 		break;
 	default:
 		break;
-
 	}
 
 	sp_read_reg(TX_P0, M_VID_2, &c);
@@ -829,9 +672,9 @@ static void sp_tx_pclk_calc(unchar *hbr_rbr)
 	sp_read_reg(TX_P0, N_VID_0, &c);
 	n_val = n_val + c;
 
-	str_clk = str_clk * m_val;
-	pclk = str_clk;
-	pclk = pclk / n_val;
+	pclk = (str_clk * m_val) / n_val;
+
+	DRM_DEBUG("M = %lu, N = %lu, PCLK = %ld MHz\n", m_val, n_val, pclk);
 }
 
 void sp_tx_show_information(void)
@@ -841,7 +684,7 @@ void sp_tx_show_information(void)
 	uint h_fp, h_sw, h_bp, v_fp, v_sw, v_bp;
 	ulong fresh_rate;
 
-	DRM_DEBUG("\n*******SP Video Information*******\n");
+	DRM_DEBUG("*******SP video information*******");
 
 	sp_read_reg(TX_P0, SP_TX_LINK_BW_SET_REG, &c);
 	if (c == 0x06) {
@@ -854,13 +697,6 @@ void sp_tx_show_information(void)
 		DRM_DEBUG("BW = 5.4G\n");
 		sp_tx_pclk_calc(&c);
 	}
-#ifdef SSC_EN
-	DRM_DEBUG("   SSC On");
-#else
-	DRM_DEBUG("   SSC Off");
-#endif
-
-	DRM_DEBUG("   M = %lu, N = %lu, PCLK = %ld MHz\n", m_val, n_val, pclk);
 
 	sp_read_reg(TX_P2, SP_TX_TOTAL_LINE_STA_L, &c);
 	sp_read_reg(TX_P2, SP_TX_TOTAL_LINE_STA_H, &c1);
@@ -952,7 +788,7 @@ void sp_tx_show_information(void)
 
 	if (sp_tx_rx_type == RX_HDMI) {
 		sp_tx_aux_dpcdread_bytes(0x00, 0x05, 0x23, 1, bytebuf);
-		DRM_DEBUG("ANX7730 BC current FW Ver %.2x\n",
+		DRM_DEBUG("ANX7730 BC firmware version %.2x\n",
 		    (uint)(bytebuf[0] & 0x7f));
 	}
 
@@ -1017,11 +853,11 @@ unchar sp_tx_chip_located(void)
 	sp_read_reg(TX_P2, SP_TX_DEV_IDL_REG, &c1);
 	sp_read_reg(TX_P2, SP_TX_DEV_IDH_REG, &c2);
 	if ((c1 == 0x08) && (c2 == 0x78)) {
-		DRM_DEBUG("ANX7808 is found.\n");
+		DRM_DEBUG("ANX7808 is found\n");
 		return 1;
 	} else {
 		sp_tx_hardware_powerdown();
-		DRM_DEBUG("ANX7808 is not found.\n");
+		DRM_DEBUG("ANX7808 is not found\n");
 		return 0;
 	}
 }
@@ -1045,10 +881,10 @@ void sp_tx_vbus_poweron(void)
 
 		sp_read_reg(TX_P2, SP_TX_PLL_FILTER_CTRL6, &c);
 		if (!(c & 0xc0)) {
-			DRM_ERROR("3.3V output enabled\n");
+			DRM_ERROR("Enabled VBUS");
 			return;
 		} else {
-			DRM_ERROR("VBUS power can not be supplied\n");
+			DRM_ERROR("Failed to enable VBUS");
 		}
 	}
 }
@@ -1064,7 +900,7 @@ void sp_tx_vbus_powerdown(void)
 	sp_read_reg(TX_P2, SP_TX_PLL_FILTER_CTRL6, &c);
 	c |= P5V_PROTECT_PD | SHORT_PROTECT_PD;
 	sp_write_reg(TX_P2, SP_TX_PLL_FILTER_CTRL6, c);
-	DRM_DEBUG("3.3V output disabled\n");
+	DRM_DEBUG("Disabled VBUS");
 }
 
 static void sp_tx_spread_enable(unchar benable)
@@ -1087,9 +923,7 @@ static void sp_tx_spread_enable(unchar benable)
 			DPCD_DOWNSPREAD_CTRL, 1, &c);
 		c |= SPREAD_AMPLITUDE;
 		sp_tx_aux_dpcdwrite_byte(0x00, 0x01, DPCD_DOWNSPREAD_CTRL, c);
-
 	} else {
-
 		c &= ~SPREAD_AMP;
 		sp_write_reg(TX_P0, SSC_CTRL_REG1, c);
 
@@ -1108,13 +942,10 @@ static void sp_tx_config_ssc(enum SP_LINK_BW linkbw)
 	sp_tx_aux_dpcdread_bytes(0x00, 0x00, DPCD_MAX_DOWNSPREAD, 1, &c);
 
 #ifndef SSC_1
-/*	DRM_DEBUG("*** Config SSC 0.4% ***");*/
-
 	if (linkbw == BW_54G) {
 		sp_write_reg(TX_P0, SP_TX_DOWN_SPREADING_CTRL1, 0xc0);
 		sp_write_reg(TX_P0, SP_TX_DOWN_SPREADING_CTRL2, 0x00);
 		sp_write_reg(TX_P0, SP_TX_DOWN_SPREADING_CTRL3, 0x75);
-
 	} else if (linkbw == BW_27G) {
 		sp_write_reg(TX_P0, SP_TX_DOWN_SPREADING_CTRL1, 0x5f);
 		sp_write_reg(TX_P0, SP_TX_DOWN_SPREADING_CTRL2, 0x00);
@@ -1126,8 +957,6 @@ static void sp_tx_config_ssc(enum SP_LINK_BW linkbw)
 	}
 
 #else
-/*	DRM_DEBUG("*** Config SSC 1% ***");*/
-
 	if (linkbw == BW_54G) {
 		sp_write_reg(TX_P0, SP_TX_DOWN_SPREADING_CTRL1, 0xdd);
 		sp_write_reg(TX_P0, SP_TX_DOWN_SPREADING_CTRL2, 0x01);
@@ -1141,7 +970,6 @@ static void sp_tx_config_ssc(enum SP_LINK_BW linkbw)
 		sp_write_reg(TX_P0, SP_TX_DOWN_SPREADING_CTRL2, 0x01);
 		sp_write_reg(TX_P0, SP_TX_DOWN_SPREADING_CTRL3, 0x6d);
 	}
-
 #endif
 
 	sp_tx_spread_enable(1);
@@ -1194,108 +1022,14 @@ static void sp_tx_get_link_bw(unchar *bwtype)
 	*bwtype = c;
 }
 
-static void sp_tx_config_audio(void)
+static void sp_tx_get_rx_bw(unchar b_max, unchar *c_bw)
 {
-	unchar c, g_BW;
-	int i;
-	ulong M_AUD, LS_Clk = 0;
-	ulong AUD_Freq = 0;
-	DRM_DEBUG("##Config audio ##");
-	sp_tx_power_on(SP_TX_PWR_AUDIO);
-	sp_read_reg(RX_P0, 0xCA, &c);
-
-	switch (c & 0x0f) {
-	case 0x00:
-		AUD_Freq = 44.1;
-		break;
-	case 0x02:
-		AUD_Freq = 48;
-		break;
-	case 0x03:
-		AUD_Freq = 32;
-		break;
-	case 0x08:
-		AUD_Freq = 88.2;
-		break;
-	case 0x0a:
-		AUD_Freq = 96;
-		break;
-	case 0x0c:
-		AUD_Freq = 176.4;
-		break;
-	case 0x0e:
-		AUD_Freq = 192;
-		break;
-	default:
-		break;
-	}
-
-	sp_tx_get_link_bw(&g_BW);
-
-	switch (g_BW) {
-	case BW_162G:
-		LS_Clk = 162000;
-		break;
-	case BW_27G:
-		LS_Clk = 270000;
-		break;
-	case BW_54G:
-		LS_Clk = 540000;
-		break;
-	default:
-		break;
-	}
-
-	DRM_DEBUG("AUD_Freq = %ld , LS_CLK = %ld\n", AUD_Freq, LS_Clk);
-
-	M_AUD = ((512 * AUD_Freq) / LS_Clk) * 32768;
-	M_AUD = M_AUD + 0x05;
-	sp_write_reg(TX_P1, SP_TX_AUD_INTERFACE_CTRL4, (M_AUD & 0xff));
-	M_AUD = M_AUD >> 8;
-	sp_write_reg(TX_P1, SP_TX_AUD_INTERFACE_CTRL5, (M_AUD & 0xff));
-	sp_write_reg(TX_P1, SP_TX_AUD_INTERFACE_CTRL6, 0x00);
-
-	sp_read_reg(TX_P1, SP_TX_AUD_INTERFACE_CTRL0, &c);
-	c &= ~AUD_INTERFACE_DISABLE;
-	sp_write_reg(TX_P1, SP_TX_AUD_INTERFACE_CTRL0, c);
-
-	sp_read_reg(TX_P1, SP_TX_AUD_INTERFACE_CTRL2, &c);
-	c |= M_AUD_ADJUST_ST;
-	sp_write_reg(TX_P1, SP_TX_AUD_INTERFACE_CTRL2, c);
-
-	/* configure layout and channel number */
-	sp_read_reg(RX_P0, HDMI_RX_HDMI_STATUS_REG, &c);
-
-	if (c & HDMI_AUD_LAYOUT) {
-		sp_read_reg(TX_P2, SP_TX_AUD_CH_NUM_REG5, &c);
-		c |= CH_NUM_8 | AUD_LAYOUT;
-		sp_write_reg(TX_P2, SP_TX_AUD_CH_NUM_REG5, c);
-	} else {
-		sp_read_reg(TX_P2, SP_TX_AUD_CH_NUM_REG5, &c);
-		c &= ~CH_NUM_8;
-		c &= ~AUD_LAYOUT;
-		sp_write_reg(TX_P2, SP_TX_AUD_CH_NUM_REG5, c);
-	}
-
-	/* transfer audio chaneel status from HDMI Rx to Slinmport Tx */
-	for (i = 0; i < 5; i++) {
-		sp_read_reg(RX_P0, (HDMI_RX_AUD_IN_CH_STATUS1_REG + i), &c);
-		sp_write_reg(TX_P2, (SP_TX_AUD_CH_STATUS_REG1 + i), c);
-	}
-
-	/* enable audio */
-	sp_tx_enable_audio_output(1);
-}
-
-
-static void sp_tx_get_rx_bw(unchar bMax, unchar *cBw)
-{
-	if (bMax)
+	if (b_max)
 		sp_tx_aux_dpcdread_bytes(0x00, 0x00,
-		DPCD_MAX_LINK_RATE, 1, cBw);
+		DPCD_MAX_LINK_RATE, 1, c_bw);
 	else
 		sp_tx_aux_dpcdread_bytes(0x00, 0x01,
-		DPCD_LINK_BW_SET, 1, cBw);
+		DPCD_LINK_BW_SET, 1, c_bw);
 }
 
 static void sp_tx_edid_read_initial(void)
@@ -1311,10 +1045,8 @@ static void sp_tx_edid_read_initial(void)
 
 static unchar sp_tx_aux_edidread_byte(unchar offset)
 {
-
 	unchar c, i, edid[16], data_cnt, cnt;
-	unchar bReturn = 0;
-
+	unchar b_return = 0;
 
 	cnt = 0;
 
@@ -1349,14 +1081,14 @@ static unchar sp_tx_aux_edidread_byte(unchar offset)
 					DRM_ERROR("read break");
 					sp_tx_rst_aux();
 					bedid_break = 1;
-					bReturn = 0x01;
+					b_return = 0x01;
 				}
 
 				sp_read_reg(TX_P0, SP_TX_AUX_CTRL_REG2, &c);
 			}
 
-			bReturn = 0x02;
-			return bReturn;
+			b_return = 0x02;
+			return b_return;
 		}
 
 		data_cnt = data_cnt + c;
@@ -1377,11 +1109,9 @@ static unchar sp_tx_aux_edidread_byte(unchar offset)
 		sp_read_reg(TX_P0, SP_TX_AUX_CTRL_REG2, &c);
 
 	if (offset < 0x80) {
-
 		for (i = 0; i < 16; i++)
 			bedid_firstblock[offset + i] = edid[i];
 	} else if (offset >= 0x80) {
-
 		for (i = 0; i < 16; i++)
 			bedid_extblock[offset - 0x80 + i] = edid[i];
 	}
@@ -1408,7 +1138,7 @@ static unchar sp_tx_aux_edidread_byte(unchar offset)
 
 #endif
 
-	return bReturn;
+	return b_return;
 }
 
 static void sp_tx_parse_segments_edid(unchar segment, unchar offset)
@@ -1436,7 +1166,7 @@ static void sp_tx_parse_segments_edid(unchar segment, unchar offset)
 		msleep(1);
 		cnt++;
 		if (cnt == 10) {
-			DRM_ERROR("write break");
+			DRM_ERROR("write break\n");
 			sp_tx_rst_aux();
 			cnt = 0;
 			bedid_break = 1;
@@ -1444,7 +1174,6 @@ static void sp_tx_parse_segments_edid(unchar segment, unchar offset)
 		}
 
 		sp_read_reg(TX_P0, SP_TX_AUX_CTRL_REG2, &c);
-
 	}
 
 	sp_write_reg(TX_P0, SP_TX_AUX_ADDR_7_0_REG, 0x50);
@@ -1464,7 +1193,7 @@ static void sp_tx_parse_segments_edid(unchar segment, unchar offset)
 					SP_TX_BUF_DATA_COUNT_REG, &c);
 
 			if (cnt == 10) {
-				DRM_ERROR("read break");
+				DRM_ERROR("read break\n");
 				sp_tx_rst_aux();
 				bedid_break = 1;
 				return;
@@ -1584,14 +1313,12 @@ static void sp_tx_load_packet(enum PACKETS_TYPE type)
 	}
 }
 
-
 void sp_tx_config_packets(enum PACKETS_TYPE bType)
 {
 	unchar c;
 
 	switch (bType) {
 	case AVI_PACKETS:
-
 		sp_read_reg(TX_P0, SP_TX_PKT_EN_REG, &c);
 		c &= ~AVI_IF_EN;
 		sp_write_reg(TX_P0, SP_TX_PKT_EN_REG, c);
@@ -1644,7 +1371,6 @@ void sp_tx_config_packets(enum PACKETS_TYPE bType)
 		c &= ~MPEG_IF_EN;
 		sp_write_reg(TX_P0, SP_TX_PKT_EN_REG, c);
 
-
 		sp_tx_load_packet(MPEG_PACKETS);
 
 		sp_read_reg(TX_P0, SP_TX_PKT_EN_REG, &c);
@@ -1659,7 +1385,6 @@ void sp_tx_config_packets(enum PACKETS_TYPE bType)
 		sp_read_reg(TX_P0, SP_TX_PKT_EN_REG, &c);
 		c &= ~AUD_IF_EN;
 		sp_write_reg(TX_P0, SP_TX_PKT_EN_REG, c);
-
 
 		sp_tx_load_packet(AUDIF_PACKETS);
 
@@ -1677,7 +1402,6 @@ void sp_tx_config_packets(enum PACKETS_TYPE bType)
 		break;
 	}
 }
-
 
 void sp_tx_avi_setup(void)
 {
@@ -1699,15 +1423,14 @@ void sp_tx_avi_setup(void)
 	}
 }
 
-
 static unchar sp_tx_bw_lc_sel(void)
 {
-	unchar over_bw = 0;
 	uint pixel_clk = 0;
+	enum SP_LINK_BW req_bw;
 	enum HDMI_color_depth hdmi_input_color_depth = Hdmi_legacy;
 	unchar c;
 
-	DRM_DEBUG("input pclk = %d\n", (unsigned int)pclk);
+	DRM_DEBUG("Pixel clock = %d\n", (unsigned int)pclk);
 
 	sp_read_reg(RX_P0, HDMI_RX_VIDEO_STATUS_REG1, &c);
 	c &= COLOR_DEPTH;
@@ -1721,7 +1444,7 @@ static unchar sp_tx_bw_lc_sel(void)
 	else if (c == 0x60)
 		hdmi_input_color_depth = Hdmi_36bit;
 	else
-		DRM_ERROR("HDMI input color depth is not supported .\n");
+		DRM_ERROR("HDMI input color depth is not supported\n");
 
 	switch (hdmi_input_color_depth) {
 	case Hdmi_legacy:
@@ -1739,41 +1462,35 @@ static unchar sp_tx_bw_lc_sel(void)
 	}
 
 	if (pixel_clk <= 54) {
-		sp_tx_bw = BW_162G;
-		over_bw = 0;
-	} else if ((54 < pixel_clk) && (pixel_clk <= 90)) {
-		if (sp_tx_bw >= BW_27G) {
-			sp_tx_bw = BW_27G;
-			over_bw = 0;
-		} else
-			over_bw = 1;
-	} else if ((90 < pixel_clk) && (pixel_clk <= 180)) {
-		if (sp_tx_bw >= BW_54G) {
-			sp_tx_bw = BW_54G;
-			over_bw = 0;
-		} else
-			over_bw = 1;
-	} else
-		over_bw = 1;
+		req_bw = BW_162G;
+	} else if (pixel_clk <= 90) {
+		req_bw = BW_27G;
+	} else if (pixel_clk <= 180) {
+		req_bw = BW_54G;
+	} else {
+		req_bw = BW_OVER;
+	}
 
-	if (over_bw)
-		DRM_ERROR("over bw!\n");
-	else
-		DRM_DEBUG("The optimized BW =%.2x\n", sp_tx_bw);
+	DRM_DEBUG("Bandwidth available %02x, required %02x", sp_tx_bw, req_bw);
 
-	return over_bw;
+	if (sp_tx_bw >= req_bw) {
+		DRM_ERROR("Should call sp_tx_bw = req_bw;");
+	} else {
+		DRM_ERROR("DP link has insufficient bandwidth\n");
+		return 1;
+	}
+
+	return 0;
 }
 
 unchar sp_tx_hw_link_training(void)
 {
-
 	unchar c;
 
 	if (!sp_tx_hw_lt_enable) {
-
-		DRM_DEBUG("Hardware link training");
+		DRM_DEBUG("Hardware link training\n");
 		if (!sp_tx_get_pll_lock_status()) {
-			DRM_ERROR("PLL not lock!");
+			DRM_ERROR("PLL not locked\n");
 			return 1;
 		}
 		sp_write_reg(TX_P0, SP_TX_LINK_BW_SET_REG, sp_tx_bw);
@@ -1789,12 +1506,10 @@ unchar sp_tx_hw_link_training(void)
 
 		sp_tx_hw_lt_enable = 1;
 		return 1;
-
 	}
 
 	if (sp_tx_hw_lt_done) {
 		sp_tx_aux_dpcdread_bytes(0x00, 0x02, 0x02, 1, bytebuf);
-
 
 		if ((bytebuf[0] & 0x07) != 0x07) {
 			sp_tx_hw_lt_enable = 0;
@@ -1803,28 +1518,11 @@ unchar sp_tx_hw_link_training(void)
 		} else {
 			sp_tx_hw_lt_done = 1;
 
-			if (!sp_tx_test_lt) {
-				/*In link cts4.3.1.9, need to link training
-				from the lowest swing, so swing adjust
-				needs to be moved here*/
-				sp_write_reg(TX_P0, SP_TX_LT_SET_REG, 0x0a);
-				if (sp_tx_link_err_check()) {
-					c = PRE_EMP_LEVEL1
-						| DRVIE_CURRENT_LEVEL1;
-					sp_write_reg(TX_P0,
-						SP_TX_LT_SET_REG, c);
-
-					if (sp_tx_link_err_check())
-						sp_write_reg(TX_P0,
-						SP_TX_LT_SET_REG, 0x0a);
-				}
-
 			sp_read_reg(TX_P0, SP_TX_LINK_BW_SET_REG, &c);
 			if (c != sp_tx_bw) {
 				sp_tx_hw_lt_done = 0;
 				sp_tx_hw_lt_enable = 0;
 				return 1;
-			}
 			}
 			sp_tx_set_sys_state(STATE_CONFIG_OUTPUT);
 			return 0;
@@ -1858,7 +1556,6 @@ unchar sp_tx_lt_pre_config(void)
 	unchar c;
 	unchar link_bw = 0;
 
-
 	if (!sp_tx_link_config_done) {
 		sp_tx_get_rx_bw(1, &c);
 		switch (c) {
@@ -1876,7 +1573,6 @@ unchar sp_tx_lt_pre_config(void)
 			break;
 		}
 
-
 		if ((sp_tx_bw != BW_27G) && (sp_tx_bw != BW_162G)
 			&& (sp_tx_bw != BW_54G))
 			return 1;
@@ -1890,7 +1586,7 @@ unchar sp_tx_lt_pre_config(void)
 		sp_read_reg(TX_P0, SP_TX_SYS_CTRL2_REG, &c);
 
 		if (c & CHA_STA) {
-			DRM_ERROR("Stream clock not stable!\n");
+			DRM_ERROR("Stream clock not stable\n");
 			return 1;
 		}
 
@@ -1899,7 +1595,7 @@ unchar sp_tx_lt_pre_config(void)
 		sp_read_reg(TX_P0, SP_TX_SYS_CTRL3_REG, &c);
 
 		if (!(c & STRM_VALID)) {
-			DRM_ERROR("video stream not valid!\n");
+			DRM_ERROR("video stream not valid\n");
 			return 1;
 		}
 
@@ -1907,35 +1603,9 @@ unchar sp_tx_lt_pre_config(void)
 		sp_tx_get_link_bw(&link_bw);
 		sp_tx_pclk_calc(&link_bw);
 
-		if (sp_tx_test_lt) {
-			sp_tx_test_lt = 0;
-			switch (sp_tx_test_bw) {
-			case 0x06:
-				sp_tx_bw = BW_162G;
-				break;
-			case 0x0a:
-				sp_tx_bw = BW_27G;
-				break;
-			case 0x14:
-				sp_tx_bw = BW_54G;
-				break;
-			default:
-				sp_tx_bw = BW_NULL;
-				break;
-			}
-
-			/*Link CTS 4.3.3.1, need to send the video timing
-			640x480p@60Hz, 18-bit*/
-			sp_read_reg(TX_P2, SP_TX_VID_CTRL2_REG, &c);
-			c = (c & 0x8f);
-			sp_write_reg(TX_P2, SP_TX_VID_CTRL2_REG, c);
-		} else {
-			/* Optimize the LT to get minimum power consumption */
-			if (sp_tx_bw_lc_sel()) {
-				DRM_ERROR("****Over bandwidth****\n");
-				return 1;
-			}
-		}
+		/* Optimize the LT to get minimum power consumption */
+		if (sp_tx_bw_lc_sel())
+			return 1;
 
 		/*Diable video before link training to enable idle pattern*/
 		sp_tx_enable_video_input(0);
@@ -1944,8 +1614,6 @@ unchar sp_tx_lt_pre_config(void)
 #else
 		sp_tx_spread_enable(0);
 #endif
-
-
 
 		sp_read_reg(TX_P0, SP_TX_ANALOG_PD_REG, &c);
 		c |= CH0_PD;
@@ -1979,7 +1647,6 @@ void sp_tx_video_mute(unchar enable)
 		c &= ~VIDEO_MUTE;
 		sp_write_reg(TX_P2, SP_TX_VID_CTRL1_REG, c);
 	}
-
 }
 
 void sp_tx_send_message(enum SP_TX_SEND_MSG message)
@@ -2005,17 +1672,6 @@ void sp_tx_send_message(enum SP_TX_SEND_MSG message)
 		sp_tx_aux_dpcdwrite_byte(0x00, 0x04, 0x10, c);
 		break;
 	}
-
-}
-
-
-void sp_tx_disable_slimport_hdcp(void)
-{
-	sp_tx_hdcp_encryption_disable();
-	msleep(100);
-	sp_tx_clean_hdcp();
-	sp_tx_video_mute(0);
-	DRM_DEBUG("*****slimport HDCP is disabled********\n");
 }
 
 unchar sp_tx_get_cable_type(void)
@@ -2028,7 +1684,7 @@ unchar sp_tx_get_cable_type(void)
 	for (i = 0; i < 5; i++) {
 		if (AUX_ERR == sp_tx_aux_dpcdread_bytes(0x00, 0x00,
 			DPCD_DSPORT_PRESENT, 1, &ds_port_preset)) {
-			DRM_ERROR(" AUX access error");
+			DRM_ERROR(" AUX access error\n");
 			/*Add time delay for VGA dongle bootup*/
 			msleep(250);
 			continue;
@@ -2041,7 +1697,7 @@ unchar sp_tx_get_cable_type(void)
 		case 0x00:
 			sp_tx_rx_type = RX_DP;
 			ds_port_recoginze = 1;
-			DRM_DEBUG("Downstream is DP dongle.");
+			DRM_DEBUG("Downstream is DP dongle\n");
 			break;
 		case 0x03:
 			sp_tx_aux_dpcdread_bytes(0x00, 0x04, 0x00, 8,
@@ -2061,11 +1717,11 @@ unchar sp_tx_get_cable_type(void)
 					(SINK_OUI[4] == 0x69) &&
 					(SINK_OUI[5] == 0x76) &&
 					(SINK_OUI[6] == 0x61))) {
-				DRM_DEBUG("Downstream is VGA dongle.");
+				DRM_DEBUG("Downstream is VGA dongle\n");
 				sp_tx_rx_type = RX_VGA;
 			} else {
 				sp_tx_rx_type = RX_DP;
-				DRM_DEBUG("Downstream is DP2VGA converter.");
+				DRM_DEBUG("Downstream is DP2VGA converter\n");
 			}
 			ds_port_recoginze = 1;
 			break;
@@ -2079,17 +1735,17 @@ unchar sp_tx_get_cable_type(void)
 					&& (SINK_OUI[4] == 0x00)
 					&& (SINK_OUI[5] == 0x00)
 					&& (SINK_OUI[6] == 0x00)) {
-				DRM_DEBUG("Downstream is HDMI dongle.");
+				DRM_DEBUG("Downstream is HDMI dongle\n");
 				sp_tx_send_message(MSG_OCM_EN);
 				sp_tx_rx_type = RX_HDMI;
 			} else {
 				sp_tx_rx_type = RX_DP;
-				DRM_DEBUG("Downstream is DP2HDMI converter.");
+				DRM_DEBUG("Downstream is DP2HDMI converter\n");
 			}
 			ds_port_recoginze = 1;
 			break;
 		default:
-			DRM_ERROR("Downstream can not recognized.");
+			DRM_ERROR("Downstream can not recognized\n");
 			sp_tx_rx_type = RX_NULL;
 			ds_port_recoginze = 0;
 			break;
@@ -2125,16 +1781,6 @@ bool sp_tx_get_vga_connection(void)
 		return FALSE;
 }
 
-static bool sp_tx_get_ds_video_status(void)
-{
-	unchar c;
-	sp_tx_aux_dpcdread_bytes(0x00, 0x05, 0x27, 1, &c);
-	if (c & 0x01)
-		return TRUE;
-	else
-		return FALSE;
-}
-
 bool sp_tx_get_dp_connection(void)
 {
 	unchar c;
@@ -2157,7 +1803,6 @@ void sp_tx_edid_read(void)
 	/*Add bandwidth check to support low
 	resolution for VGA and myDP monitor*/
 	sp_tx_get_rx_bw(1, &c);
-	slimport_link_bw = c;
 
 	sp_tx_edid_read_initial();
 
@@ -2179,9 +1824,7 @@ void sp_tx_edid_read(void)
 		}
 
 		sp_tx_addronly_set(0);
-
 	} else {
-
 		for (i = 0; i < 16; i++) {
 			if (!bedid_break)
 				sp_tx_aux_edidread_byte(i * 16);
@@ -2193,7 +1836,7 @@ void sp_tx_edid_read(void)
 			edid_block = (edid_block + 1);
 
 			for (i = 0; i < ((edid_block - 1) / 2); i++) {
-				DRM_DEBUG("EXT 256 EDID block");
+				DRM_DEBUG("EXT 256 EDID block\n");
 				segment = i + 1;
 
 				for (j = 0; j < 16; j++) {
@@ -2204,7 +1847,7 @@ void sp_tx_edid_read(void)
 			}
 
 			if (edid_block % 2) {
-				DRM_DEBUG("Last block");
+				DRM_DEBUG("Last block\n");
 				segment = segment + 1;
 
 				for (j = 0; j < 8; j++) {
@@ -2221,7 +1864,6 @@ void sp_tx_edid_read(void)
 
 	sp_tx_aux_dpcdread_bytes(0x00, 0x02, 0x18, 1, bytebuf);
 	if (bytebuf[0] & 0x04) {
-
 		DRM_DEBUG("check sum = %.2x\n", (uint)bedid_checksum);
 		bytebuf[0] = bedid_checksum;
 		sp_tx_aux_dpcdwrite_bytes(0x00, 0x02, 0x61, 1, bytebuf);
@@ -2229,8 +1871,8 @@ void sp_tx_edid_read(void)
 		bytebuf[0] = 0x04;
 		sp_tx_aux_dpcdwrite_bytes(0x00, 0x02, 0x60, 1, bytebuf);
 		DRM_DEBUG("Test EDID done\n");
-
 	}
+
 	/*Link CTS4.3.1.1, link training needs to be
 	fast right after EDID reading*/
 	sp_tx_get_rx_bw(1, &c);
@@ -2249,11 +1891,9 @@ void sp_tx_edid_read(void)
 
 static void sp_tx_pll_changed_int_handler(void)
 {
-
 	if (sp_tx_system_state > STATE_PARSE_EDID) {
 		if (!sp_tx_get_pll_lock_status()) {
-			DRM_ERROR("PLL:_______________PLL not lock!");
-			sp_tx_clean_hdcp();
+			DRM_ERROR("PLL not locked\n");
 			sp_tx_set_sys_state(STATE_LINK_TRAINING);
 			sp_tx_link_config_done = 0;
 			sp_tx_hw_lt_done = 0;
@@ -2261,62 +1901,6 @@ static void sp_tx_pll_changed_int_handler(void)
 		}
 	}
 }
-
-
-static void sp_tx_auth_done_int_handler(void)
-{
-	unchar c;
-
-	sp_read_reg(TX_P0, SP_TX_HDCP_STATUS, &c);
-
-	if (c & SP_TX_HDCP_AUTH_PASS) {
-		sp_tx_aux_dpcdread_bytes(0x06, 0x80, 0x2A, 2, bytebuf);
-		if (bytebuf[1] & 0x08) {
-			/* max cascade read, fail */
-			sp_tx_video_mute(1);
-			sp_tx_clean_hdcp();
-			DRM_ERROR("Re-authentication!");
-		} else {
-			DRM_DEBUG("Authentication pass in Auth_Done");
-			sp_tx_hdcp_auth_pass = 1;
-			sp_tx_hdcp_auth_fail_counter = 0;
-		}
-
-	} else {
-		DRM_ERROR("Authentication failed in AUTH_done");
-		sp_tx_hdcp_auth_pass = 0;
-		sp_tx_hdcp_auth_fail_counter++;
-
-		if (sp_tx_hdcp_auth_fail_counter >= SP_TX_HDCP_FAIL_TH) {
-			sp_tx_video_mute(1);
-			sp_tx_clean_hdcp();
-		} else {
-			sp_tx_video_mute(1);
-			sp_tx_clean_hdcp();
-			DRM_ERROR("Re-authentication!\n");
-
-			if (sp_tx_system_state > STATE_CONFIG_OUTPUT) {
-				sp_tx_set_sys_state
-					(STATE_HDCP_AUTH);
-				return;
-			}
-
-		}
-	}
-
-	sp_tx_hdcp_auth_done = 1;
-}
-
-static void sp_tx_link_chk_fail_int_handler(void)
-{
-	if (sp_tx_system_state >= STATE_HDCP_AUTH) {
-		sp_tx_set_sys_state(STATE_HDCP_AUTH);
-		sp_tx_clean_hdcp();
-		DRM_ERROR("IRQ:____________HDCP Sync lost!");
-	}
-}
-
-
 
 static void sp_tx_lt_done_int_handler(void)
 {
@@ -2327,31 +1911,23 @@ static void sp_tx_lt_done_int_handler(void)
 
 	sp_read_reg(TX_P0, SP_TX_LT_CTRL_REG, &c);
 	if (c & 0x70) {
-		c = (c & 0x70) >> 4;
-		DRM_ERROR("HW LT failed in interrupt,");
-		DRM_ERROR("ERR code = %.2x\n", (uint) c);
-
+		DRM_ERROR("Failed in hardware link training, error %.2x", c);
 		sp_tx_link_config_done = 0;
 		sp_tx_hw_lt_enable = 0;
 		sp_tx_hw_lt_done = 0;
 		sp_tx_set_sys_state(STATE_LINK_TRAINING);
 		msleep(50);
-
 	} else {
-
 		sp_tx_hw_lt_done = 1;
 		sp_read_reg(TX_P0, SP_TX_LT_SET_REG, &c);
 		sp_read_reg(TX_P0, SP_TX_LINK_BW_SET_REG, &c1);
-		DRM_DEBUG("HW LT succeed,LANE0_SET = %.2x,", (uint) c);
-		DRM_DEBUG("link_bw = %.2x\n", (uint) c1);
+		DRM_DEBUG("Hardware link training succeed\n");
+		DRM_DEBUG("Link bandwidth = %.2x\n", (uint) c1);
 	}
-
-
 }
 
 static void sp_tx_link_change_int_handler(void)
 {
-
 	unchar lane0_1_status, sl_cr, al;
 
 	if (sp_tx_system_state < STATE_CONFIG_OUTPUT)
@@ -2365,39 +1941,23 @@ static void sp_tx_link_change_int_handler(void)
 	sp_tx_aux_dpcdread_bytes(0x00, 0x02, DPCD_LANE0_1_STATUS, 1, bytebuf);
 	lane0_1_status = bytebuf[0];
 
-
 	if (((lane0_1_status & 0x01) == 0) || ((lane0_1_status & 0x04) == 0))
 		sl_cr = 0;
 	else
 		sl_cr = 1;
 	if (((al & 0x01) == 0) || (sl_cr == 0)) {
 		if ((al & 0x01) == 0)
-			DRM_ERROR("Lane align not done\n");
-
+			DRM_ERROR("Failed in lane alignment\n");
 		if (sl_cr == 0)
-			DRM_ERROR("Lane clock recovery not done\n");
+			DRM_ERROR("Failed in lane clock recovery\n");
 		sp_tx_get_cable_type();
-		if (sp_tx_rx_type_backup != sp_tx_rx_type) {
-			sp_tx_vbus_powerdown();
-			sp_tx_power_down(SP_TX_PWR_REG);
-			sp_tx_power_down(SP_TX_PWR_TOTAL);
-			sp_tx_hardware_powerdown();
-			sp_tx_pd_mode = 1;
-			sp_tx_link_config_done = 0;
-			sp_tx_hw_lt_enable = 0;
-			sp_tx_hw_lt_done = 0;
-			sp_tx_rx_type = RX_NULL;
-			sp_tx_rx_type_backup = RX_NULL;
-			sp_tx_ds_hdcp_capable = 0;
-			sp_tx_set_sys_state(STATE_CABLE_PLUG);
-		} else if ((sp_tx_system_state > STATE_LINK_TRAINING)
+		if ((sp_tx_system_state > STATE_LINK_TRAINING)
 				&& sp_tx_link_config_done) {
 			sp_tx_link_config_done = 0;
 			sp_tx_set_sys_state(STATE_LINK_TRAINING);
-			DRM_ERROR("IRQ:_______re-LT request!");
+			DRM_ERROR("Link retraining requested\n");
 		}
 	}
-
 }
 
 static void sp_tx_polling_err_int_handler(void)
@@ -2417,8 +1977,7 @@ static void sp_tx_polling_err_int_handler(void)
 	}
 
 	if (sp_tx_pd_mode == 0) {
-		DRM_ERROR("Cwire polling is corrupted,power down ANX7808.\n");
-		sp_tx_clean_hdcp();
+		DRM_ERROR("Cwire polling is corrupted, power down ANX7808\n");
 		sp_tx_vbus_powerdown();
 		sp_tx_power_down(SP_TX_PWR_TOTAL);
 		sp_tx_power_down(SP_TX_PWR_REG);
@@ -2429,447 +1988,13 @@ static void sp_tx_polling_err_int_handler(void)
 		sp_tx_hw_lt_enable = 0;
 		sp_tx_hw_lt_done = 0;
 		sp_tx_rx_type = RX_NULL;
-		sp_tx_rx_type_backup = RX_NULL;
-		sp_tx_ds_hdcp_capable = 0;
 	}
-}
-
-static void sp_tx_irq_isr(void)
-{
-	unchar c, c1, lane0_1_status, sl_cr, al;
-	unchar IRQ_Vector, Int_vector1, Int_vector2;
-	unchar test_vector;
-
-	sp_tx_aux_dpcdread_bytes(0x00, 0x02, DPCD_SERVICE_IRQ_VECTOR, 1,
-			bytebuf);
-	IRQ_Vector = bytebuf[0];
-	sp_tx_aux_dpcdwrite_bytes(0x00, 0x02, DPCD_SERVICE_IRQ_VECTOR, 1,
-			bytebuf);
-
-	/* HDCP IRQ */
-	if (IRQ_Vector & CP_IRQ) {
-		if (sp_tx_hdcp_auth_pass) {
-			sp_tx_aux_dpcdread_bytes(0x06, 0x80, 0x29, 1, &c1);
-			if (c1 & 0x04) {
-				if (sp_tx_system_state >=
-						STATE_HDCP_AUTH) {
-					sp_tx_clean_hdcp();
-					sp_tx_set_sys_state
-						(STATE_HDCP_AUTH);
-					DRM_ERROR("IRQ:____HDCP Sync lost!\n");
-				}
-			}
-		}
-	}
-
-	/* specific int */
-	if ((IRQ_Vector & SINK_SPECIFIC_IRQ) && (sp_tx_rx_type == RX_HDMI)) {
-
-		sp_tx_aux_dpcdread_bytes(0x00, 0x05, DPCD_SPECIFIC_INTERRUPT1,
-				1, &Int_vector1);
-		sp_tx_aux_dpcdwrite_byte(0x00, 0x05, DPCD_SPECIFIC_INTERRUPT1,
-				Int_vector1);
-
-		sp_tx_aux_dpcdread_bytes(0x00, 0x05, DPCD_SPECIFIC_INTERRUPT2,
-				1, &Int_vector2);
-		sp_tx_aux_dpcdwrite_byte(0x00, 0x05, DPCD_SPECIFIC_INTERRUPT2,
-				Int_vector2);
-
-		if ((Int_vector1 & 0x01) == 0x01) {
-			sp_tx_aux_dpcdread_bytes(0x00, 0x05, 0x18, 1, &c);
-			if (c & 0x01)
-				DRM_DEBUG("Downstream HDMI is pluged!\n");
-		}
-
-		if ((Int_vector1 & 0x02) == 0x02) {
-			sp_tx_aux_dpcdread_bytes(0x00, 0x05, 0x18, 1, &c);
-			if ((c & 0x01) != 0x01) {
-				DRM_DEBUG("Downstream HDMI is unpluged!\n");
-
-				if ((sp_tx_system_state >
-							STATE_CABLE_PLUG)
-						&& (!sp_tx_pd_mode)) {
-					sp_tx_clean_hdcp();
-					sp_tx_power_down(SP_TX_PWR_REG);
-					sp_tx_power_down(SP_TX_PWR_TOTAL);
-					sp_tx_hardware_powerdown();
-					sp_tx_set_sys_state(STATE_CABLE_PLUG);
-					sp_tx_pd_mode = 1;
-					sp_tx_link_config_done = 0;
-					sp_tx_hw_lt_done = 0;
-					sp_tx_hw_lt_enable = 0;
-					sp_tx_ds_hdcp_capable = 0;
-				}
-			}
-		}
-
-		if (((Int_vector1 & 0x04) == 0x04) &&
-				(sp_tx_system_state > STATE_CONFIG_OUTPUT)) {
-
-			DRM_ERROR("Rx specific  IRQ: Link is down!\n");
-
-			sp_tx_aux_dpcdread_bytes(0x00, 0x02,
-					DPCD_LANE_ALIGN_UD,
-					1, bytebuf);
-			al = bytebuf[0];
-
-			sp_tx_aux_dpcdread_bytes(0x00, 0x02,
-					DPCD_LANE0_1_STATUS, 1,
-					bytebuf);
-			lane0_1_status = bytebuf[0];
-
-			if (((lane0_1_status & 0x01) == 0)
-					|| ((lane0_1_status & 0x04) == 0))
-				sl_cr = 0;
-			else
-				sl_cr = 1;
-
-			if (((al & 0x01) == 0) || (sl_cr == 0)) {
-				if ((al & 0x01) == 0)
-					DRM_ERROR("Lane align not done\n");
-
-				if (sl_cr == 0)
-					DRM_ERROR("Lane clock not recovered\n");
-
-				sp_tx_get_cable_type();
-				if (sp_tx_rx_type_backup != sp_tx_rx_type) {
-					sp_tx_vbus_powerdown();
-					sp_tx_power_down(SP_TX_PWR_REG);
-					sp_tx_power_down(SP_TX_PWR_TOTAL);
-					sp_tx_hardware_powerdown();
-					sp_tx_pd_mode = 1;
-					sp_tx_link_config_done = 0;
-					sp_tx_hw_lt_enable = 0;
-					sp_tx_hw_lt_done = 0;
-					sp_tx_rx_type = RX_NULL;
-					sp_tx_rx_type_backup = RX_NULL;
-					sp_tx_ds_hdcp_capable = 0;
-					sp_tx_set_sys_state(STATE_CABLE_PLUG);
-				} else if ((sp_tx_system_state >
-							STATE_LINK_TRAINING)
-						&& sp_tx_link_config_done) {
-					sp_tx_link_config_done = 0;
-					sp_tx_hw_lt_enable = 0;
-					sp_tx_hw_lt_done = 0;
-					sp_tx_set_sys_state
-						(STATE_LINK_TRAINING);
-					DRM_ERROR("IRQ:_____re-LT request!\n");
-				}
-			}
-
-			sp_tx_aux_dpcdread_bytes(0x00, 0x05, 0x18, 1, &c);
-			if (!(c & 0x40)) {
-				if ((sp_tx_system_state > STATE_CABLE_PLUG)
-						&& (!sp_tx_pd_mode)) {
-					sp_tx_clean_hdcp();
-					sp_tx_power_down(SP_TX_PWR_REG);
-					sp_tx_power_down(SP_TX_PWR_TOTAL);
-					sp_tx_hardware_powerdown();
-					sp_tx_set_sys_state(STATE_CABLE_PLUG);
-					sp_tx_pd_mode = 1;
-					sp_tx_link_config_done = 0;
-					sp_tx_hw_lt_done = 0;
-					sp_tx_hw_lt_enable = 0;
-					sp_tx_ds_hdcp_capable = 0;
-					return;
-				}
-			}
-
-		}
-
-		if ((Int_vector1 & 0x08) == 0x08) {
-			DRM_DEBUG("Downstream HDCP is done!\n");
-
-			if ((Int_vector1 & 0x10) != 0x10)
-				DRM_DEBUG("Downstream HDCP is passed!\n");
-			else {
-				if (sp_tx_system_state > STATE_CONFIG_OUTPUT) {
-					sp_tx_video_mute(1);
-					sp_tx_clean_hdcp();
-					sp_tx_set_sys_state(STATE_HDCP_AUTH);
-					DRM_ERROR("Downstream HDCP failure!");
-				}
-			}
-		}
-
-		if ((Int_vector1 & 0x20) == 0x20) {
-			DRM_ERROR("Downstream HDCP link integrity check fail");
-
-			if (sp_tx_system_state > STATE_HDCP_AUTH) {
-				sp_tx_set_sys_state(STATE_HDCP_AUTH);
-				sp_tx_clean_hdcp();
-				DRM_ERROR("IRQ:____________HDCP Sync lost!");
-			}
-		}
-
-		if ((Int_vector1 & 0x40) == 0x40)
-			DRM_DEBUG("Receive CEC command from upstream done!");
-
-
-		if ((Int_vector1 & 0x80) == 0x80)
-			DRM_DEBUG("CEC command transfer to downstream done!");
-
-
-		if ((Int_vector2 & 0x04) == 0x04) {
-			sp_tx_aux_dpcdread_bytes(0x00, 0x05, 0x18, 1, &c);
-
-			if ((c & 0x40) == 0x40)
-				DRM_DEBUG("Downstream HDMI detected!\n");
-		}
-
-		/* specific int */
-	} else if ((IRQ_Vector & SINK_SPECIFIC_IRQ) &&
-			(sp_tx_rx_type != RX_HDMI)) {
-
-		sp_tx_send_message(MSG_CLEAR_IRQ);
-		sp_tx_aux_dpcdread_bytes(0x00, 0x02, 0x00, 1, &c);
-		if (!(c & 0x01)) {
-			if ((sp_tx_system_state > STATE_CABLE_PLUG)
-					&& (!sp_tx_pd_mode)) {
-				sp_tx_vbus_powerdown();
-				sp_tx_power_down(SP_TX_PWR_TOTAL);
-				sp_tx_power_down(SP_TX_PWR_REG);
-				sp_tx_hardware_powerdown();
-				sp_tx_clean_hdcp();
-				sp_tx_pd_mode = 1;
-				sp_tx_link_config_done = 0;
-				sp_tx_hw_lt_enable = 0;
-				sp_tx_hw_lt_done = 0;
-				sp_tx_ds_hdcp_capable = 0;
-				sp_tx_set_sys_state(STATE_CABLE_PLUG);
-				return;
-			}
-		}
-
-		sp_tx_aux_dpcdread_bytes(0x00, 0x02,
-				DPCD_LANE_ALIGN_UD, 1, bytebuf);
-		al = bytebuf[0];
-		sp_tx_aux_dpcdread_bytes(0x00, 0x02,
-				DPCD_LANE0_1_STATUS, 1, bytebuf);
-		lane0_1_status = bytebuf[0];
-
-		if (((lane0_1_status & 0x01) == 0)
-				|| ((lane0_1_status & 0x04) == 0))
-			sl_cr = 0;
-		else
-			sl_cr = 1;
-		if (((al & 0x01) == 0) || (sl_cr == 0)) {
-			if ((al & 0x01) == 0)
-				DRM_ERROR("Lane align not done\n");
-
-			if (sl_cr == 0)
-				DRM_ERROR("Lane clock recovery not done\n");
-
-			sp_tx_get_cable_type();
-			if (sp_tx_rx_type_backup != sp_tx_rx_type) {
-				sp_tx_vbus_powerdown();
-				sp_tx_power_down(SP_TX_PWR_REG);
-				sp_tx_power_down(SP_TX_PWR_TOTAL);
-				sp_tx_hardware_powerdown();
-				sp_tx_pd_mode = 1;
-				sp_tx_link_config_done = 0;
-				sp_tx_hw_lt_enable = 0;
-				sp_tx_hw_lt_done = 0;
-				sp_tx_rx_type = RX_NULL;
-				sp_tx_rx_type_backup = RX_NULL;
-				sp_tx_ds_hdcp_capable = 0;
-				sp_tx_set_sys_state(STATE_CABLE_PLUG);
-			} else if ((sp_tx_system_state > STATE_LINK_TRAINING)
-					&& sp_tx_link_config_done) {
-				sp_tx_link_config_done = 0;
-				sp_tx_hw_lt_enable = 0;
-				sp_tx_hw_lt_done = 0;
-				sp_tx_set_sys_state(STATE_LINK_TRAINING);
-				DRM_ERROR("IRQ:_______re-LT request!");
-			}
-		}
-	}
-
-	/* AUTOMATED TEST IRQ */
-	if (IRQ_Vector & TEST_IRQ) {
-		sp_tx_aux_dpcdread_bytes(0x00, 0x02, 0x18, 1, bytebuf);
-		test_vector = bytebuf[0];
-		if (test_vector & 0x01) {
-			sp_tx_test_lt = 1;
-
-			sp_tx_aux_dpcdread_bytes(0x00, 0x02, 0x19, 1, bytebuf);
-			sp_tx_test_bw = bytebuf[0];
-			DRM_DEBUG(" test_bw = %.2x\n", (uint)sp_tx_test_bw);
-
-			sp_tx_aux_dpcdread_bytes(0x00, 0x02, 0x60, 1, bytebuf);
-			bytebuf[0] = bytebuf[0] | TEST_ACK;
-			sp_tx_aux_dpcdwrite_bytes(0x00, 0x02, 0x60, 1,
-					bytebuf);
-
-			DRM_DEBUG("Set TEST_ACK!\n");
-			sp_tx_set_sys_state(STATE_LINK_TRAINING);
-			DRM_DEBUG("IRQ:test-LT request!\n");
-		}
-
-		if (test_vector & 0x04) {
-			sp_tx_set_sys_state(STATE_PARSE_EDID);
-			sp_tx_test_edid = 1;
-			DRM_DEBUG("Test EDID Requested!\n");
-		}
-		/*phy test pattern*/
-		if (test_vector & 0x08) {
-			sp_tx_phy_auto_test();
-
-			sp_tx_aux_dpcdread_bytes(0x00, 0x02, 0x60, 1, bytebuf);
-			bytebuf[0] = bytebuf[0] | 0x01;
-			sp_tx_aux_dpcdwrite_bytes(0x00, 0x02, 0x60, 1,
-					bytebuf);
-		}
-	}
-}
-
-static void sp_tx_sink_irq_int_handler(void)
-{
-	sp_tx_irq_isr();
-}
-
-void sp_tx_hdcp_process(void)
-{
-	unchar c;
-	int i;
-
-
-	if ((hdcp_en == 0) && (sp_tx_rx_type == RX_VGA)) {
-		sp_tx_power_down(SP_TX_PWR_HDCP);
-		sp_tx_video_mute(0);
-		sp_tx_set_sys_state(STATE_PLAY_BACK);
-		return;
-	}
-
-/*
-	if (!sp_tx_hdcp_capable_chk) {
-		sp_tx_hdcp_capable_chk = 1;
-		sp_tx_aux_dpcdread_bytes(0x06, 0x80, 0x28, 1, &c);
-		if (!(c & 0x01)) {
-			DRM_ERROR("Sink is not capable HDCP\n");
-			sp_tx_power_down(SP_TX_PWR_HDCP);
-			sp_tx_video_mute(1);
-			sp_tx_set_sys_state(STATE_PLAY_BACK);
-			return;
-		}
-	}
-*/
-
-	/*In case ANX730 video can not get ready*/
-	if (sp_tx_rx_type == RX_HDMI) {
-		if (!sp_tx_get_ds_video_status()) {
-			if (sp_tx_ds_vid_stb_cntr ==
-				SP_TX_DS_VID_STB_TH) {
-				sp_tx_vbus_powerdown();
-				sp_tx_power_down(SP_TX_PWR_REG);
-				sp_tx_power_down(SP_TX_PWR_TOTAL);
-				sp_tx_hardware_powerdown();
-				sp_tx_pd_mode = 1;
-				sp_tx_link_config_done = 0;
-				sp_tx_hw_lt_enable = 0;
-				sp_tx_hw_lt_done = 0;
-				sp_tx_rx_type = RX_NULL;
-				sp_tx_rx_type_backup = RX_NULL;
-				sp_tx_ds_vid_stb_cntr = 0;
-				sp_tx_ds_hdcp_capable = 0;
-				sp_tx_set_sys_state(STATE_CABLE_PLUG);
-			} else {
-				sp_tx_ds_vid_stb_cntr++;
-				msleep(100);
-			}
-			return;
-
-		} else {
-			sp_tx_ds_vid_stb_cntr = 0;
-		}
-	}
-
-	if (!sp_tx_hw_hdcp_en) {
-		/*Issue HDCP after the HDMI Rx key loaddown*/
-		sp_read_reg(RX_P1, HDMI_RX_HDCP_STATUS_REG, &c);
-		if (c & AUTH_EN) {
-			for (i = 0; i < 10; i++) {
-				sp_read_reg(RX_P1, HDMI_RX_HDCP_STATUS_REG,
-						&c);
-			if (c & LOAD_KEY_DONE)
-				break;
-			else
-				msleep(10);
-			}
-		}
-		sp_tx_power_on(SP_TX_PWR_HDCP);
-		sp_write_reg(TX_P2, SP_COMMON_INT_MASK2, 0X01);
-		msleep(50);
-		sp_tx_hw_hdcp_enable();
-		sp_tx_hw_hdcp_en = 1;
-	}
-
-	if (sp_tx_hdcp_auth_done) {
-		sp_tx_hdcp_auth_done = 0;
-
-		if (sp_tx_hdcp_auth_pass) {
-
-			sp_tx_hdcp_encryption_enable();
-			sp_tx_video_mute(0);
-			DRM_DEBUG("@@@@@@@hdcp_auth_pass@@@@@@\n");
-
-		} else {
-			sp_tx_hdcp_encryption_disable();
-			sp_tx_video_mute(1);
-			DRM_DEBUG("*********hdcp_auth_failed*********\n");
-			return;
-		}
-
-		sp_tx_set_sys_state(STATE_PLAY_BACK);
-		sp_tx_show_information();
-	}
-
 }
 
 void sp_tx_set_sys_state(enum SP_TX_System_State ss)
 {
-
-	DRM_DEBUG("SP_TX To System State: ");
-
-	switch (ss) {
-	case STATE_INIT:
-		sp_tx_system_state = STATE_INIT;
-		DRM_DEBUG("STATE_INIT");
-		break;
-	case STATE_CABLE_PLUG:
-		sp_tx_system_state = STATE_CABLE_PLUG;
-		DRM_DEBUG("STATE_CABLE_PLUG");
-		break;
-	case STATE_PARSE_EDID:
-		sp_tx_system_state = STATE_PARSE_EDID;
-		DRM_DEBUG("SP_TX_READ_PARSE_EDID");
-		break;
-	case STATE_CONFIG_HDMI:
-		sp_tx_system_state = STATE_CONFIG_HDMI;
-		DRM_DEBUG("STATE_CONFIG_HDMI");
-		break;
-	case STATE_CONFIG_OUTPUT:
-		sp_tx_system_state = STATE_CONFIG_OUTPUT;
-		DRM_DEBUG("STATE_CONFIG_OUTPUT");
-		break;
-	case STATE_LINK_TRAINING:
-		sp_tx_system_state = STATE_LINK_TRAINING;
-		sp_tx_link_config_done = 0;
-		sp_tx_hw_lt_enable = 0;
-		sp_tx_hw_lt_done = 0;
-		DRM_DEBUG("STATE_LINK_TRAINING");
-		break;
-	case STATE_HDCP_AUTH:
-		sp_tx_system_state = STATE_HDCP_AUTH;
-		DRM_DEBUG("STATE_HDCP_AUTH");
-		break;
-	case STATE_PLAY_BACK:
-		sp_tx_system_state = STATE_PLAY_BACK;
-		DRM_DEBUG("STATE_PLAY_BACK");
-		break;
-	default:
-		break;
-	}
+	DRM_DEBUG("System state change: %d %d", sp_tx_system_state, ss);
+	sp_tx_system_state = ss;
 }
 
 void sp_tx_int_irq_handler(void)
@@ -2882,31 +2007,30 @@ void sp_tx_int_irq_handler(void)
 	sp_tx_get_int_status(COMMON_INT_4, &c4);
 	sp_tx_get_int_status(SP_INT_STATUS, &c5);
 
-
 	if (c1 & PLL_LOCK_CHG)
 		sp_tx_pll_changed_int_handler();
 
 	if (c2 & HDCP_AUTH_DONE)
-		sp_tx_auth_done_int_handler();
+		DRM_DEBUG("Should call: sp_tx_auth_done_int_handler();");
 
 	if (c3 & HDCP_LINK_CHK_FAIL)
-		sp_tx_link_chk_fail_int_handler();
+		DRM_DEBUG("Should call: sp_tx_link_chk_fail_int_handler();");
 
+	/*
 	if (c5 & DPCD_IRQ_REQUEST)
-		sp_tx_sink_irq_int_handler();
+		DRM_DEBUG("Should call: sp_tx_sink_irq_int_handler();");
+	*/
 
 	if (c5 & POLLING_ERR)
 		sp_tx_polling_err_int_handler();
 
-	if (c5 & TRAINING_Finish)
+	if (c5 & TRAINING_FINISH)
 		sp_tx_lt_done_int_handler();
 
 	if (c5 & LINK_CHANGE)
 		sp_tx_link_change_int_handler();
-
 }
 
-#ifdef EYE_TEST
 void sp_tx_eye_diagram_test(void)
 {
 	unchar c;
@@ -2950,7 +2074,6 @@ void sp_tx_eye_diagram_test(void)
 	sp_write_reg(TX_P0, I2C_GEN_10US_TIMER0, 0x0E);
 	sp_write_reg(TX_P0, I2C_GEN_10US_TIMER1, 0x01);
 
-
 	for (i = 0; i < 256; i++) {
 		sp_read_reg(0x72, i, &c);
 
@@ -2966,8 +2089,6 @@ void sp_tx_eye_diagram_test(void)
 
 	printk(KERN_INFO "\n");
 
-
-
 	for (i = 0; i < 256; i++) {
 		sp_read_reg(0x70, i, &c);
 
@@ -2982,15 +2103,12 @@ void sp_tx_eye_diagram_test(void)
 			printk(KERN_INFO "\n--------------------------------");
 	}
 
-	printk(KERN_INFO "*******Eye Diagram Test Pattern is sent********\n");
+	printk(KERN_INFO "*******Eye diagram test pattern is sent********\n");
 }
-
-#endif
-
 
 /* ***************************************************************** */
 
-/* Functions defination for HDMI Input */
+/* Function definitions for HDMI input */
 
 /* ***************************************************************** */
 
@@ -3005,16 +2123,15 @@ void hdmi_rx_set_hpd(unchar enable)
 		c |= HPD_OUT;
 		sp_write_reg(TX_P2, SP_TX_VID_CTRL3_REG, c);
 
-		DRM_DEBUG("HPD high is issued\n");
+		DRM_DEBUG("Issuing HPD high\n");
 	} else {
-
 		/* set HPD low */
 
 		sp_read_reg(TX_P2, SP_TX_VID_CTRL3_REG, &c);
 		c &= ~HPD_OUT;
 		sp_write_reg(TX_P2, SP_TX_VID_CTRL3_REG, c);
 
-		DRM_DEBUG("HPD low is issued\n");
+		DRM_DEBUG("Issuing HPD low\n");
 	}
 }
 
@@ -3028,22 +2145,21 @@ void hdmi_rx_set_termination(unchar enable)
 		sp_read_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG6, &c);
 		c &= ~TERM_PD;
 		sp_write_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG6, c);
-		DRM_DEBUG("Termination high is issued\n");
+		DRM_DEBUG("Issuing termination high\n");
 	} else {
-
 		/* set termination low */
 
 		sp_read_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG6, &c);
 		c |= TERM_PD;
 		sp_write_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG6, c);
-		DRM_DEBUG("Termination low is issued\n");
+		DRM_DEBUG("Issuing termination low\n");
 	}
 }
 
 static void hdmi_rx_restart_audio_chk(void)
 {
 	if (hdmi_system_state == HDMI_AUDIO_CONFIG) {
-		DRM_DEBUG("WAIT_AUDIO: hdmi_rx_restart_audio_chk.\n");
+		DRM_DEBUG("WAIT_AUDIO: hdmi_rx_restart_audio_chk\n");
 		g_cts_got = 0;
 		g_audio_got = 0;
 	}
@@ -3051,74 +2167,48 @@ static void hdmi_rx_restart_audio_chk(void)
 
 static void hdmi_rx_set_sys_state(enum HDMI_RX_System_State ss)
 {
-	if (hdmi_system_state != ss) {
-		hdmi_system_state = ss;
-
-		switch (ss) {
-		case HDMI_CLOCK_DET:
-			DRM_DEBUG("HDMI_RX:  HDMI_CLOCK_DET");
-			break;
-		case HDMI_SYNC_DET:
-			DRM_DEBUG("HDMI_RX:  HDMI_SYNC_DET");
-			break;
-		case HDMI_VIDEO_CONFIG:
-			DRM_DEBUG("HDMI_RX:  HDMI_VIDEO_CONFIG");
-			break;
-		case HDMI_AUDIO_CONFIG:
-			DRM_DEBUG("HDMI_RX:  HDMI_AUDIO_CONFIG");
-			hdmi_rx_restart_audio_chk();
-			break;
-		case HDMI_PLAYBACK:
-			DRM_DEBUG("HDMI_RX:  HDMI_PLAYBACK");
-			break;
-		default:
-			break;
-		}
-	}
+	DRM_DEBUG("HDMI system state set to %d", ss);
+	hdmi_system_state = ss;
 }
 
 static void hdmi_rx_mute_video(void)
 {
 	unchar c;
 
-	DRM_DEBUG("Mute Video.");
+	DRM_DEBUG("Mute video\n");
 	sp_read_reg(RX_P0, HDMI_RX_HDMI_MUTE_CTRL_REG, &c);
 	c |= VID_MUTE;
 	sp_write_reg(RX_P0, HDMI_RX_HDMI_MUTE_CTRL_REG, c);
-	g_video_muted = 1;
 }
 
 static void hdmi_rx_unmute_video(void)
 {
 	unchar c;
 
-	DRM_DEBUG("Unmute Video.");
+	DRM_DEBUG("Unmute video\n");
 	sp_read_reg(RX_P0, HDMI_RX_HDMI_MUTE_CTRL_REG, &c);
 	c &= ~VID_MUTE;
 	sp_write_reg(RX_P0, HDMI_RX_HDMI_MUTE_CTRL_REG, c);
-	g_video_muted = 0;
 }
 
 static void hdmi_rx_mute_audio(void)
 {
 	unchar c;
 
-	DRM_DEBUG("Mute Audio.");
+	DRM_DEBUG("Mute audio\n");
 	sp_read_reg(RX_P0, HDMI_RX_HDMI_MUTE_CTRL_REG, &c);
 	c |= AUD_MUTE;
 	sp_write_reg(RX_P0, HDMI_RX_HDMI_MUTE_CTRL_REG, c);
-	g_audio_muted = 1;
 }
 
 static void hdmi_rx_unmute_audio(void)
 {
 	unchar c;
 
-	DRM_DEBUG("Unmute Audio.");
+	DRM_DEBUG("Unmute audio\n");
 	sp_read_reg(RX_P0, HDMI_RX_HDMI_MUTE_CTRL_REG, &c);
 	c &= ~AUD_MUTE;
 	sp_write_reg(RX_P0, HDMI_RX_HDMI_MUTE_CTRL_REG, c);
-	g_audio_muted = 0;
 }
 
 static unchar hdmi_rx_is_video_change(void)
@@ -3131,8 +2221,7 @@ static unchar hdmi_rx_is_video_change(void)
 	n = (n << 8) + (ulong)cl;
 
 	if ((g_cur_h_res < (n - 10)) || (g_cur_h_res > (n + 10))) {
-		DRM_ERROR("H_Res changed.");
-		DRM_ERROR("Current H_Res = %ld\n", n);
+		DRM_ERROR("H_Res changed to %ld\n", n);
 		return 1;
 	}
 
@@ -3142,8 +2231,7 @@ static unchar hdmi_rx_is_video_change(void)
 	n = (n << 8) + (ulong)cl;
 
 	if ((g_cur_v_res < (n - 10)) || (g_cur_v_res > (n + 10))) {
-		DRM_ERROR("V_Res changed.\n");
-		DRM_ERROR("Current V_Res = %ld\n", n);
+		DRM_ERROR("V_Res changed to %ld\n", n);
 		return 1;
 	}
 
@@ -3152,7 +2240,7 @@ static unchar hdmi_rx_is_video_change(void)
 	cl &= HDMI_MODE;
 
 	if (g_hdmi_dvi_status != cl) {
-		DRM_ERROR("DVI to HDMI or HDMI to DVI Change.");
+		DRM_ERROR("DVI to HDMI or HDMI to DVI change\n");
 		return 1;
 	}
 
@@ -3200,83 +2288,82 @@ static void hdmi_rx_show_video_info(void)
 	n = (n << 8) + cl;
 	v_res = n;
 
-	DRM_DEBUG("*****************HDMI_RX Info*******************");
-	DRM_DEBUG("HDMI_RX Is Normally Play Back.\n");
+	DRM_DEBUG("*****************HDMI_RX info*******************");
+	DRM_DEBUG("HDMI_RX play back.\n");
 	sp_read_reg(RX_P0, HDMI_RX_HDMI_STATUS_REG, &c);
 
 	if (c & HDMI_MODE)
-		DRM_DEBUG("HDMI_RX Mode = HDMI Mode.\n");
+		DRM_DEBUG("HDMI_RX mode = HDMI\n");
 	else
-		DRM_DEBUG("HDMI_RX Mode = DVI Mode.\n");
+		DRM_DEBUG("HDMI_RX mode = DVI\n");
 
 	sp_read_reg(RX_P0, HDMI_RX_VIDEO_STATUS_REG1, &c);
 	if (c & VIDEO_TYPE)
 		v_res += v_res;
 
-
-	DRM_DEBUG("HDMI_RX Video Resolution = %ld * %ld ", h_res, v_res);
+	DRM_DEBUG("HDMI_RX video resolution = %ld * %ld ", h_res, v_res);
 	sp_read_reg(RX_P0, HDMI_RX_VIDEO_STATUS_REG1, &c);
 
 	if (c & VIDEO_TYPE)
-		DRM_DEBUG("    Interlace Video.");
+		DRM_DEBUG("Interlace video\n");
 	else
-		DRM_DEBUG("    Progressive Video.");
+		DRM_DEBUG("Progressive video\n");
 
 	sp_read_reg(RX_P0, HDMI_RX_SYS_CTRL1_REG, &c);
 
 	if ((c & 0x30) == 0x00)
-		DRM_DEBUG("Input Pixel Clock = Not Repeated.\n");
+		DRM_DEBUG("Input pixel clock = not repeated\n");
 	else if ((c & 0x30) == 0x10)
-		DRM_DEBUG("Input Pixel Clock = 2x Video Clock. Repeated.\n");
+		DRM_DEBUG("Input pixel clock = 2x video clock. repeated\n");
 	else if ((c & 0x30) == 0x30)
-		DRM_DEBUG("Input Pixel Clock = 4x Vvideo Clock. Repeated.\n");
+		DRM_DEBUG("Input pixel clock = 4x video clock. repeated\n");
 
 	if ((c & 0xc0) == 0x00)
-		DRM_DEBUG("Output Video Clock = Not Divided.\n");
+		DRM_DEBUG("Output video clock = not divided\n");
 	else if ((c & 0xc0) == 0x40)
-		DRM_DEBUG("Output Video Clock = Divided By 2.\n");
+		DRM_DEBUG("Output video clock = divided by 2n");
 	else if ((c & 0xc0) == 0xc0)
-		DRM_DEBUG("Output Video Clock = Divided By 4.\n");
+		DRM_DEBUG("Output video clock = divided by 4\n");
 
 	if (c & 0x02)
-		DRM_DEBUG("Output Video Using Rising Edge To Latch Data.\n");
+		DRM_DEBUG("Output video using rising edge to latch data\n");
 	else
-		DRM_DEBUG("Output Video Using Falling Edge To Latch Data.\n");
+		DRM_DEBUG("Output video using falling edge to latch data\n");
 
-	DRM_DEBUG("Input Video Color Depth = ");
+	DRM_DEBUG("Input video color depth = ");
 	sp_read_reg(RX_P0, 0x70, &c1);
 	c1 &= 0xf0;
 
 	if (c1 == 0x00)
-		DRM_DEBUG("Legacy Mode.\n");
+		DRM_DEBUG("Legacy mode\n");
 	else if (c1 == 0x40)
-		DRM_DEBUG("24 Bit Mode.\n");
+		DRM_DEBUG("24 Bit mode\n");
 	else if (c1 == 0x50)
-		DRM_DEBUG("30 Bit Mode.\n");
+		DRM_DEBUG("30 Bit mode\n");
 	else if (c1 == 0x60)
-		DRM_DEBUG("36 Bit Mode.\n");
+		DRM_DEBUG("36 Bit mode\n");
 	else if (c1 == 0x70)
-		DRM_DEBUG("48 Bit Mode.\n");
+		DRM_DEBUG("48 Bit mode\n");
 
-	DRM_DEBUG("Input Video Color Space = ");
+	DRM_DEBUG("Input video color space = ");
 	sp_read_reg(RX_P1, HDMI_RX_AVI_DATA00_REG, &c);
 	c &= 0x60;
 
 	if (c == 0x20)
-		DRM_DEBUG("YCbCr4:2:2 .\n");
+		DRM_DEBUG("YCbCr4:2:2\n");
 	else if (c == 0x40)
-		DRM_DEBUG("YCbCr4:4:4 .\n");
+		DRM_DEBUG("YCbCr4:4:4\n");
 	else if (c == 0x00)
-		DRM_DEBUG("RGB.\n");
+		DRM_DEBUG("RGB\n");
 	else
 		DRM_DEBUG("Unknow 0x44 = 0x%.2x\n", (int)c);
 
 	sp_read_reg(RX_P1, HDMI_RX_HDCP_STATUS_REG, &c);
 
 	if (c & AUTH_EN)
-		DRM_DEBUG("Authentication is attempted.");
+		DRM_DEBUG("Authentication is attempted\n");
 	else
-		DRM_DEBUG("Authentication is not attempted.");
+		DRM_DEBUG("Authentication is not attempted\n");
 
 	for (cl = 0; cl < 20; cl++) {
 		sp_read_reg(RX_P1, HDMI_RX_HDCP_STATUS_REG, &c);
@@ -3288,46 +2375,12 @@ static void hdmi_rx_show_video_info(void)
 	}
 
 	if (cl < 20)
-		DRM_DEBUG("Decryption is active.");
+		DRM_DEBUG("Decryption is active\n");
 	else
-		DRM_DEBUG("Decryption is not active.");
-
+		DRM_DEBUG("Decryption is not active\n");
 
 	DRM_DEBUG("********************************************************");
 }
-
-static void hdmi_rx_show_audio_info(void)
-{
-	unchar c;
-
-	DRM_DEBUG("Audio Fs = ");
-	sp_read_reg(RX_P0, HDMI_RX_AUD_IN_CH_STATUS4_REG, &c);
-	c &= 0x0f;
-
-	switch (c) {
-	case 0x00:
-		DRM_DEBUG("44.1 KHz.");
-		break;
-	case 0x02:
-		DRM_DEBUG("48 KHz.");
-		break;
-	case 0x03:
-		DRM_DEBUG("32 KHz.");
-		break;
-	case 0x08:
-		DRM_DEBUG("88.2 KHz.");
-		break;
-	case 0x0a:
-		DRM_DEBUG("96 KHz.");
-		break;
-	case 0x0e:
-		DRM_DEBUG("192 KHz.");
-		break;
-	default:
-		break;
-	}
-}
-
 
 static void hdmi_rx_init_var(void)
 {
@@ -3335,8 +2388,6 @@ static void hdmi_rx_init_var(void)
 	g_cur_h_res = 0;
 	g_cur_v_res = 0;
 	g_cur_pix_clk = 0;
-	g_video_muted = 1;
-	g_audio_muted = 1;
 	g_audio_stable_cntr = 0;
 	g_video_stable_cntr = 0;
 	g_sync_expire_cntr = 0;
@@ -3344,7 +2395,6 @@ static void hdmi_rx_init_var(void)
 	g_hdmi_dvi_status = VID_DVI_MODE;
 	g_cts_got = 0;
 	g_audio_got = 0;
-
 }
 
 static void hdmi_rx_tmds_phy_initialization(void)
@@ -3356,7 +2406,6 @@ static void hdmi_rx_tmds_phy_initialization(void)
 	sp_write_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG19, 0x00);
 	sp_write_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG21, 0x04);
 	sp_write_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG22, 0x38);
-
 }
 
 void hdmi_rx_initialization(void)
@@ -3424,7 +2473,6 @@ void hdmi_rx_initialization(void)
 	sp_write_reg(RX_P0, HDMI_RX_INT_MASK6_REG, 0x00);
 	sp_write_reg(RX_P0, HDMI_RX_INT_MASK7_REG, 0x00);
 
-
 	/* Range limitation for RGB input */
 	sp_read_reg(RX_P0, HDMI_RX_VID_DATA_RNG_CTRL_REG, &c);
 	c |= R2Y_INPUT_LIMIT;
@@ -3439,14 +2487,14 @@ void hdmi_rx_initialization(void)
 	hdmi_rx_tmds_phy_initialization();
 	hdmi_rx_set_hpd(0);
 	hdmi_rx_set_termination(0);
-	DRM_DEBUG("HDMI Rx is initialized...\n");
+	DRM_DEBUG("HDMI Rx is initialized\n");
 }
 
 static void hdmi_rx_clk_det_int(void)
 {
 	unchar c;
 
-	DRM_DEBUG("*HDMI_RX Interrupt: Pixel Clock Change.\n");
+	DRM_DEBUG("*HDMI_RX interrupt: pixel clock change\n");
 	if (sp_tx_system_state > STATE_CONFIG_HDMI) {
 		hdmi_rx_mute_audio();
 		hdmi_rx_mute_video();
@@ -3462,14 +2510,14 @@ static void hdmi_rx_clk_det_int(void)
 	sp_read_reg(RX_P0, HDMI_RX_SYS_STATUS_REG, &c);
 
 	if (c & TMDS_CLOCK_DET) {
-		DRM_ERROR("Pixel clock existed.\n");
+		DRM_DEBUG("Pixel clock detected\n");
 
 		if (hdmi_system_state == HDMI_CLOCK_DET)
 			hdmi_rx_set_sys_state(HDMI_SYNC_DET);
 	} else {
 		if (hdmi_system_state > HDMI_CLOCK_DET)
 			hdmi_rx_set_sys_state(HDMI_CLOCK_DET);
-		DRM_ERROR("Pixel clock lost.\n");
+		DRM_ERROR("Pixel clock lost\n");
 		g_sync_expire_cntr = 0;
 	}
 }
@@ -3478,7 +2526,7 @@ static void hdmi_rx_sync_det_int(void)
 {
 	unchar c;
 
-	DRM_DEBUG("*HDMI_RX Interrupt: Sync Detect.");
+	DRM_DEBUG("*HDMI_RX Interrupt: sync detect\n");
 
 	if (sp_tx_system_state > STATE_CONFIG_HDMI) {
 		hdmi_rx_mute_audio();
@@ -3494,7 +2542,7 @@ static void hdmi_rx_sync_det_int(void)
 
 	sp_read_reg(RX_P0, HDMI_RX_SYS_STATUS_REG, &c);
 	if (c & TMDS_DE_DET) {
-		DRM_DEBUG("Sync found.");
+		DRM_DEBUG("Sync found\n");
 
 		if (hdmi_system_state == HDMI_SYNC_DET)
 			hdmi_rx_set_sys_state(HDMI_VIDEO_CONFIG);
@@ -3502,7 +2550,7 @@ static void hdmi_rx_sync_det_int(void)
 		g_video_stable_cntr = 0;
 		hdmi_rx_get_video_info();
 	} else {
-		DRM_ERROR("Sync lost.");
+		DRM_ERROR("Sync lost\n");
 
 		if ((c & TMDS_CLOCK_DET) &&
 			(hdmi_system_state > HDMI_SYNC_DET))
@@ -3516,12 +2564,12 @@ static void hdmi_rx_hdmi_dvi_int(void)
 {
 	unchar c;
 
-	DRM_DEBUG("*HDMI_RX Interrupt: HDMI-DVI Mode Change.");
+	DRM_DEBUG("*HDMI_RX Interrupt: HDMI-DVI mode change\n");
 	sp_read_reg(RX_P0, HDMI_RX_HDMI_STATUS_REG, &c);
 	hdmi_rx_get_video_info();
 
 	if ((c & HDMI_MODE) == HDMI_MODE) {
-		DRM_DEBUG("hdmi_rx_hdmi_dvi_int: HDMI MODE.");
+		DRM_DEBUG("hdmi_rx_hdmi_dvi_int: HDMI MODE\n");
 
 		if (hdmi_system_state == HDMI_PLAYBACK)
 			hdmi_rx_set_sys_state(HDMI_AUDIO_CONFIG);
@@ -3530,207 +2578,11 @@ static void hdmi_rx_hdmi_dvi_int(void)
 	}
 }
 
-static void hdmi_rx_avmute_int(void)
-{
-	unchar avmute_status, c;
-
-	sp_read_reg(RX_P0, HDMI_RX_HDMI_STATUS_REG,
-			&avmute_status);
-	if (avmute_status & MUTE_STAT) {
-		DRM_DEBUG("HDMI_RX AV mute packet received.");
-
-		if (!g_video_muted)
-			hdmi_rx_mute_video();
-
-		if (!g_audio_muted)
-			hdmi_rx_mute_audio();
-
-		c = avmute_status & (~MUTE_STAT);
-		sp_write_reg(RX_P0, HDMI_RX_HDMI_STATUS_REG, c);
-	}
-}
-
-static void hdmi_rx_cts_rcv_int(void)
-{
-	unchar c;
-	g_cts_got = 1;
-	sp_read_reg(RX_P0, HDMI_RX_SYS_STATUS_REG, &c);
-
-	if ((hdmi_system_state == HDMI_AUDIO_CONFIG)
-		&& (c & TMDS_DE_DET)) {
-		if (g_cts_got && g_audio_got) {
-			if (g_audio_stable_cntr >= AUDIO_STABLE_TH) {
-				hdmi_rx_unmute_audio();
-				hdmi_rx_unmute_video();
-				g_audio_stable_cntr = 0;
-				hdmi_rx_show_audio_info();
-				hdmi_rx_set_sys_state(HDMI_PLAYBACK);
-				sp_tx_config_audio();
-			} else {
-				g_audio_stable_cntr++;
-			}
-		} else {
-			g_audio_stable_cntr = 0;
-		}
-	}
-}
-
-static void hdmi_rx_audio_rcv_int(void)
-{
-	unchar c;
-	g_audio_got = 1;
-
-	sp_read_reg(RX_P0, HDMI_RX_SYS_STATUS_REG, &c);
-
-	if ((hdmi_system_state == HDMI_AUDIO_CONFIG)
-		&& (c & TMDS_DE_DET)) {
-		if (g_cts_got && g_audio_got) {
-			if (g_audio_stable_cntr >= AUDIO_STABLE_TH) {
-				hdmi_rx_unmute_audio();
-				hdmi_rx_unmute_video();
-				g_audio_stable_cntr = 0;
-				hdmi_rx_show_audio_info();
-				hdmi_rx_set_sys_state(HDMI_PLAYBACK);
-				sp_tx_config_audio();
-			} else {
-				g_audio_stable_cntr++;
-			}
-		} else {
-			g_audio_stable_cntr = 0;
-		}
-	}
-}
-
-static void hdmi_rx_hdcp_error_int(void)
-{
-	g_audio_got = 0;
-	g_cts_got = 0;
-
-	if (g_hdcp_err_cnt >= 40) {
-		g_hdcp_err_cnt = 0;
-		DRM_ERROR("Lots of hdcp error occured ...");
-		hdmi_rx_mute_audio();
-		hdmi_rx_mute_video();
-
-		/* issue hotplug */
-		hdmi_rx_set_hpd(0);
-		msleep(10);
-		hdmi_rx_set_hpd(1);
-
-	} else if ((hdmi_system_state == HDMI_CLOCK_DET)
-			|| (hdmi_system_state == HDMI_SYNC_DET)) {
-		g_hdcp_err_cnt = 0;
-	} else {
-		g_hdcp_err_cnt++;
-	}
-
-}
-
-
-static void hdmi_rx_hdcp_done_int(void)
-{
-	DRM_DEBUG("*HDMI_RX Interrupt: HDCP is done\n");
-	/*if ((!sp_tx_hw_hdcp_en) && (sp_tx_system_state > STATE_HDCP_AUTH))
-		sp_tx_set_sys_state(STATE_HDCP_AUTH);*/
-}
-
-
 static void hdmi_rx_new_avi_int(void)
 {
-
-	DRM_DEBUG("*HDMI_RX Interrupt: New AVI Packet.");
+	DRM_DEBUG("*HDMI_RX Interrupt: new AVI packet\n");
 	sp_tx_avi_setup();
 	sp_tx_config_packets(AVI_PACKETS);
-}
-
-static void hdmi_rx_new_gcp_int(void)
-{
-	unchar c;
-	sp_read_reg(RX_P1, HDMI_RX_GENERAL_CTRL, &c);
-	if (c & SET_AVMUTE) {
-		if (!g_video_muted)
-			hdmi_rx_mute_video();
-		if (!g_audio_muted)
-			hdmi_rx_mute_audio();
-
-	} else if (c & CLEAR_AVMUTE) {
-		if ((g_video_muted) &&
-			(hdmi_system_state > HDMI_VIDEO_CONFIG))
-			hdmi_rx_unmute_video();
-		if ((g_audio_muted) &&
-			(hdmi_system_state > HDMI_AUDIO_CONFIG))
-			hdmi_rx_unmute_audio();
-	}
-}
-
-static void hdmi_rx_new_vsi_int(void)
-{
-	unchar c;
-	unchar hdmi_video_format, vsi_header, v3d_structure;
-	DRM_ERROR("*HDMI_RX Interrupt: NEW VSI packet.\n");
-	sp_read_reg(TX_P0, SP_TX_3D_VSC_CTRL, &c);
-		if (!(c & INFO_FRAME_VSC_EN)) {
-			sp_read_reg(RX_P1, HDMI_RX_MPEG_TYPE_REG, &vsi_header);
-			sp_read_reg(RX_P1, HDMI_RX_MPEG_DATA03_REG,
-				&hdmi_video_format);
-			if ((vsi_header == 0x81) &&
-				((hdmi_video_format & 0xe0) == 0x40)) {
-				DRM_DEBUG("3D VSI packet is detected.\n");
-				/*use mpeg packet as mail box
-				to send vsi packet*/
-				sp_tx_vsi_setup();
-				sp_tx_config_packets(VSI_PACKETS);
-
-				sp_read_reg(RX_P1, HDMI_RX_MPEG_DATA05_REG,
-					&v3d_structure);
-			switch (v3d_structure & 0xf0) {
-			case 0x00:/*frame packing*/
-				v3d_structure = 0x02;
-				break;
-			case 0x20:/*Line alternative*/
-				v3d_structure = 0x03;
-				break;
-			case 0x30:/*Side-by-side(full)*/
-				v3d_structure = 0x04;
-				break;
-			default:
-				v3d_structure = 0x00;
-				DRM_ERROR("3D structure is not supported\n");
-				break;
-			}
-
-				sp_write_reg(TX_P0, SP_TX_VSC_DB1,
-					v3d_structure);
-			sp_read_reg(TX_P0, SP_TX_3D_VSC_CTRL, &c);
-			c |= INFO_FRAME_VSC_EN;
-			sp_write_reg(TX_P0, SP_TX_3D_VSC_CTRL, c);
-
-			sp_read_reg(TX_P0, SP_TX_PKT_EN_REG, &c);
-			c &= ~SPD_IF_EN;
-			sp_write_reg(TX_P0, SP_TX_PKT_EN_REG, c);
-
-			sp_read_reg(TX_P0, SP_TX_PKT_EN_REG, &c);
-			c |= SPD_IF_UD;
-			sp_write_reg(TX_P0, SP_TX_PKT_EN_REG, c);
-
-			sp_read_reg(TX_P0, SP_TX_PKT_EN_REG, &c);
-			c |= SPD_IF_EN;
-			sp_write_reg(TX_P0, SP_TX_PKT_EN_REG, c);
-		}
-	}
-}
-
-static void hdmi_rx_no_vsi_int(void)
-{
-	unchar c;
-	sp_read_reg(TX_P0, SP_TX_3D_VSC_CTRL, &c);
-		if (c & INFO_FRAME_VSC_EN) {
-			DRM_ERROR("No new VSI is received.\n");
-			c &= ~INFO_FRAME_VSC_EN;
-			sp_write_reg(TX_P0, SP_TX_3D_VSC_CTRL, c);
-			sp_tx_mpeg_setup();
-			sp_tx_config_packets(MPEG_PACKETS);
-		}
 }
 
 void sp_tx_config_hdmi_input(void)
@@ -3748,7 +2600,7 @@ void sp_tx_config_hdmi_input(void)
 
 		if (!(c & TMDS_DE_DET)) {
 			if (g_sync_expire_cntr >= SCDT_EXPIRE_TH) {
-				DRM_ERROR("No sync for long time.");
+				DRM_ERROR("No sync for long time\n");
 				/* misc reset */
 				sp_read_reg(RX_P0, HDMI_RX_TMDS_CTRL_REG18,
 				    &c);
@@ -3777,18 +2629,13 @@ void sp_tx_config_hdmi_input(void)
 		return;
 
 	if (hdmi_rx_is_video_change()) {
-		DRM_ERROR("Video Changed , mute video and mute audio");
+		DRM_ERROR("video changed, mute video and mute audio\n");
 		g_video_stable_cntr = 0;
-
-		if (!g_video_muted)
-			hdmi_rx_mute_video();
-
-		if (!g_audio_muted)
-			hdmi_rx_mute_audio();
-
+		hdmi_rx_mute_video();
+		hdmi_rx_mute_audio();
 	} else if (g_video_stable_cntr < VIDEO_STABLE_TH) {
 		g_video_stable_cntr++;
-		DRM_DEBUG("WAIT_VIDEO: Wait for video stable cntr.");
+		DRM_DEBUG("WAIT_VIDEO: Wait for video stable cntr\n");
 	} else if (hdmi_system_state == HDMI_VIDEO_CONFIG) {
 		sp_read_reg(RX_P0, HDMI_RX_HDMI_STATUS_REG, &avmute_status);
 		if (!(avmute_status & MUTE_STAT)) {
@@ -3800,11 +2647,11 @@ void sp_tx_config_hdmi_input(void)
 			sp_tx_power_down(SP_TX_PWR_AUDIO);
 
 			if (g_hdmi_dvi_status) {
-				DRM_DEBUG("HDMI mode: Video is stable.");
+				DRM_DEBUG("HDMI mode: video is stable\n");
 				sp_tx_send_message(MSG_INPUT_HDMI);
 				hdmi_rx_set_sys_state(HDMI_AUDIO_CONFIG);
 			} else {
-				DRM_DEBUG("DVI mode: Video is stable.");
+				DRM_DEBUG("DVI mode: video is stable\n");
 				sp_tx_send_message(MSG_INPUT_DVI);
 				hdmi_rx_unmute_audio();
 				hdmi_rx_set_sys_state(HDMI_PLAYBACK);
@@ -3854,181 +2701,33 @@ void hdmi_rx_int_irq_handler(void)
 		hdmi_rx_hdmi_dvi_int();
 
 	if (c1 & SET_MUTE)
-		hdmi_rx_avmute_int();
+		DRM_DEBUG("Should call: hdmi_rx_avmute_int();");
 
 	if (c6 & NEW_AVI)
 		hdmi_rx_new_avi_int();
 
 	if (c7 & NEW_VS)
-		hdmi_rx_new_vsi_int();
+		DRM_DEBUG("Should call: hdmi_rx_new_vsi_int();");
 
 	if (c7 & NO_VSI)
-		hdmi_rx_no_vsi_int();
-
+		DRM_DEBUG("Should call: hdmi_rx_no_vsi_int();");
 
 	if ((c6 & NEW_AUD) || (c3 & AUD_MODE_CHANGE))
 		hdmi_rx_restart_audio_chk();
 
-
 	if (c6 & CTS_RCV)
-		hdmi_rx_cts_rcv_int();
-
+		DRM_DEBUG("Should call: hdmi_rx_cts_rcv_int();");
 
 	if (c5 & AUDIO_RCV)
-		hdmi_rx_audio_rcv_int();
-
+		DRM_DEBUG("Should call: hdmi_rx_audio_rcv_int();");
 
 	if (c2 & HDCP_ERR)
-		hdmi_rx_hdcp_error_int();
-
+		DRM_DEBUG("Should call: hdmi_rx_hdcp_error_int();");
 
 	if (c2 & AUTH_DONE)
-		hdmi_rx_hdcp_done_int();
-
+		DRM_DEBUG("Should call: hdmi_rx_hdcp_done_int();");
 
 	if (c6 & NEW_CP)
-		hdmi_rx_new_gcp_int();
+		DRM_DEBUG("Should call: hdmi_rx_new_gcp_int();");
 }
 
-void sp_tx_phy_auto_test(void)
-{
-
-	unchar bSwing, bEmp;
-	unchar c1;
-	enum SP_LINK_BW link_bw;
-	sp_tx_aux_dpcdread_bytes(0x0, 0x02, 0x19, 1, bytebuf);
-	DRM_DEBUG("DPCD:0x00219 = %.2x\n", (uint)bytebuf[0]);
-	switch (bytebuf[0]) {
-	case 0x06:
-		sp_write_reg(TX_P0, SP_TX_LINK_BW_SET_REG, 0x06);
-		DRM_DEBUG("test BW= 1.62Gbps\n");
-		break;
-	case 0x0a:
-		sp_write_reg(TX_P0, SP_TX_LINK_BW_SET_REG, 0x0a);
-		DRM_DEBUG("test BW= 2.7Gbps\n");
-		break;
-	case 0x14:
-		sp_write_reg(TX_P0, SP_TX_LINK_BW_SET_REG, 0x14);
-		DRM_DEBUG("test BW= 5.4Gbps\n");
-		break;
-	}
-	/*DPCD 0x248 PHY_TEST_PATTERN*/
-	sp_tx_aux_dpcdread_bytes(0x0, 0x02, 0x48, 1, bytebuf);
-	DRM_DEBUG("DPCD:0x00248 = %.2x\n", (uint)bytebuf[0]);
-	switch (bytebuf[0]) {
-	case 0:
-		DRM_DEBUG("No test pattern selected\n");
-		break;
-	case 1:
-		sp_write_reg(TX_P0, SP_TX_TRAINING_PTN_SET_REG, 0x04);
-		DRM_DEBUG("D10.2 Pattern\n");
-		break;
-	case 2:
-		sp_write_reg(TX_P0, SP_TX_TRAINING_PTN_SET_REG, 0x08);
-		DRM_DEBUG("Symbol Error Measurement Count\n");
-		break;
-	case 3:
-		sp_write_reg(TX_P0, SP_TX_TRAINING_PTN_SET_REG, 0x0c);
-		DRM_DEBUG("PRBS7 Pattern\n");
-		break;
-	case 4:
-		sp_tx_aux_dpcdread_bytes(0x00, 0x02, 0x50, 0xa, bytebuf);
-		sp_write_reg(TX_P1, 0x80, bytebuf[0]);
-		sp_write_reg(TX_P1, 0x81, bytebuf[1]);
-		sp_write_reg(TX_P1, 0x82, bytebuf[2]);
-		sp_write_reg(TX_P1, 0x83, bytebuf[3]);
-		sp_write_reg(TX_P1, 0x84, bytebuf[4]);
-		sp_write_reg(TX_P1, 0x85, bytebuf[5]);
-		sp_write_reg(TX_P1, 0x86, bytebuf[6]);
-		sp_write_reg(TX_P1, 0x87, bytebuf[7]);
-		sp_write_reg(TX_P1, 0x88, bytebuf[8]);
-		sp_write_reg(TX_P1, 0x89, bytebuf[9]);
-		sp_write_reg(TX_P0, SP_TX_TRAINING_PTN_SET_REG, 0x30);
-		DRM_DEBUG("80bit custom pattern transmitted\n");
-		break;
-	case 5:
-		sp_write_reg(TX_P0, 0xA9, 0x00);
-		sp_write_reg(TX_P0, 0xAA, 0x01);
-		sp_write_reg(TX_P0, SP_TX_TRAINING_PTN_SET_REG, 0x14);
-		DRM_DEBUG("HBR2 Compliance Eye Pattern\n");
-		break;
-	}
-	sp_tx_aux_dpcdread_bytes(0x00, 0x00, 0x03, 1, bytebuf);
-	DRM_DEBUG("DPCD:0x00003 = %.2x\n", (uint)bytebuf[0]);
-	switch (bytebuf[0] & 0x01) {
-	case 0:
-		sp_tx_spread_enable(0);
-		DRM_DEBUG("SSC OFF\n");
-		break;
-	case 1:
-		sp_read_reg(TX_P0, SP_TX_LINK_BW_SET_REG, &c1);
-				switch (c1) {
-				case 0x06:
-					link_bw = BW_162G;
-					break;
-				case 0x0a:
-					link_bw = BW_27G;
-					break;
-				case 0x14:
-					link_bw = BW_54G;
-					break;
-				default:
-					link_bw = BW_NULL;
-					break;
-				}
-				sp_tx_config_ssc(link_bw);
-		DRM_DEBUG("SSC ON\n");
-		break;
-	}
-	/*get swing adjust request*/
-	sp_tx_aux_dpcdread_bytes(0x00, 0x02, 0x06, 1, bytebuf);
-	DRM_DEBUG("DPCD:0x00206 = %.2x\n", (uint)bytebuf[0]);
-	c1 = bytebuf[0] & 0x03;
-	switch (c1) {
-	case 0x00:
-		sp_read_reg(TX_P0, 0xA3, &bSwing);
-		sp_write_reg(TX_P0, 0xA3, (bSwing&~0x03)|0x00);
-		DRM_DEBUG("lane0,Swing200mv\n");
-		break;
-	case 0x01:
-		sp_read_reg(TX_P0, 0xA3, &bSwing);
-		sp_write_reg(TX_P0, 0xA3, (bSwing&~0x03)|0x01);
-		DRM_DEBUG("lane0,Swing400mv\n");
-		break;
-	case 0x02:
-		sp_read_reg(TX_P0, 0xA3, &bSwing);
-		sp_write_reg(TX_P0, 0xA3, (bSwing&~0x03)|0x02);
-		DRM_DEBUG("lane0,Swing600mv\n");
-		break;
-	case 0x03:
-		sp_read_reg(TX_P0, 0xA3, &bSwing);
-		sp_write_reg(TX_P0, 0xA3, (bSwing&~0x03)|0x03);
-		DRM_DEBUG("lane0,Swing800mv\n");
-		break;
-	default:
-		break;
-	}
-	/*get emphasis adjust request*/
-	c1 = (bytebuf[0] & 0x0c);
-	c1 = c1 >> 2;
-	switch (c1) {
-	case 0x00:
-		sp_read_reg(TX_P0, 0xA3, &bEmp);
-		sp_write_reg(TX_P0, 0xA3, (bEmp&~0x18)|0x00);
-		DRM_DEBUG("lane0,emp 0db\n");
-		break;
-	case 0x01:
-		sp_read_reg(TX_P0, 0xA3, &bEmp);
-		sp_write_reg(TX_P0, 0xA3, (bEmp&~0x18)|0x08);
-		DRM_DEBUG("lane0,emp 3.5db\n");
-		break;
-	case 0x02:
-		sp_read_reg(TX_P0, 0xA3, &bEmp);
-		sp_write_reg(TX_P0, 0xA3, (bEmp&~0x18)|0x10);
-		DRM_DEBUG("lane0,emp 6db\n");
-		break;
-
-	default:
-		break;
-	}
-}

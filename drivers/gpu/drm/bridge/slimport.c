@@ -47,7 +47,7 @@ struct anx7808_data {
 	struct i2c_client *rx_p1;
 };
 
-static bool hdcp_enable = 1;
+static bool eye_test;
 
 /*sysfs read interface*/
 static ssize_t hdcp_ctrl_show(
@@ -80,7 +80,7 @@ int sp_read_reg(uint8_t slave_addr, uint8_t offset, uint8_t *buf)
 	anx7808_client->addr = (slave_addr >> 1);
 	ret = i2c_smbus_read_byte_data(anx7808_client, offset);
 	if (ret < 0) {
-		DRM_ERROR("failed to read i2c addr=%x\n", slave_addr);
+		DRM_ERROR("Failed to read i2c addr=%x\n", slave_addr);
 		return ret;
 	}
 	*buf = (uint8_t) ret;
@@ -95,7 +95,7 @@ int sp_write_reg(uint8_t slave_addr, uint8_t offset, uint8_t value)
 	anx7808_client->addr = (slave_addr >> 1);
 	ret = i2c_smbus_write_byte_data(anx7808_client, offset, value);
 	if (ret < 0) {
-		DRM_ERROR("failed to write i2c addr=%x\n", slave_addr);
+		DRM_ERROR("Failed to write i2c addr=%x\n", slave_addr);
 	}
 	return ret;
 }
@@ -112,8 +112,7 @@ void sp_tx_hardware_poweron(void)
 	regulator_enable(pdata->vdd_mydp);
 	msleep(20);
 	gpio_set_value(pdata->gpio_reset, 1);
-
-	DRM_DEBUG("anx7808 power on\n");
+	DRM_DEBUG("Powering on anx7808");
 }
 
 void sp_tx_hardware_powerdown(void)
@@ -128,7 +127,7 @@ void sp_tx_hardware_powerdown(void)
 	gpio_set_value(pdata->gpio_p_dwn, 1);
 	msleep(1);
 
-	DRM_DEBUG("anx7808 power down\n");
+	DRM_DEBUG("Powering down anx7808");
 }
 
 static void slimport_cable_plug_proc(struct anx7808_data *anx7808)
@@ -146,7 +145,7 @@ static void slimport_cable_plug_proc(struct anx7808_data *anx7808)
 				sp_tx_vbus_poweron();
 				msleep(200);
 				if (!sp_tx_get_cable_type()) {
-					DRM_ERROR("AUX ERR\n");
+					DRM_ERROR("Aux error");
 					sp_tx_vbus_powerdown();
 					sp_tx_power_down(SP_TX_PWR_REG);
 					sp_tx_power_down(SP_TX_PWR_TOTAL);
@@ -156,11 +155,9 @@ static void slimport_cable_plug_proc(struct anx7808_data *anx7808)
 					sp_tx_hw_lt_enable = 0;
 					sp_tx_hw_lt_done = 0;
 					sp_tx_rx_type = RX_NULL;
-					sp_tx_rx_type_backup = RX_NULL;
 					sp_tx_set_sys_state(STATE_CABLE_PLUG);
 					return;
 				}
-				sp_tx_rx_type_backup = sp_tx_rx_type;
 			}
 			switch (sp_tx_rx_type) {
 			case RX_HDMI:
@@ -192,7 +189,6 @@ static void slimport_cable_plug_proc(struct anx7808_data *anx7808)
 		sp_tx_hw_lt_enable = 0;
 		sp_tx_hw_lt_done = 0;
 		sp_tx_rx_type = RX_NULL;
-		sp_tx_rx_type_backup = RX_NULL;
 		sp_tx_set_sys_state(STATE_CABLE_PLUG);
 	}
 }
@@ -202,7 +198,7 @@ static void slimport_edid_proc(void)
 	sp_tx_edid_read();
 
 	if (bedid_break)
-		DRM_ERROR("EDID corruption!\n");
+		DRM_ERROR("EDID corruption");
 	hdmi_rx_set_hpd(1);
 	hdmi_rx_set_termination(1);
 	sp_tx_set_sys_state(STATE_CONFIG_HDMI);
@@ -215,19 +211,13 @@ int slimport_read_edid_block(int block, uint8_t *edid_buf)
 	} else if (block == 1) {
 		memcpy(edid_buf, bedid_extblock, sizeof(bedid_extblock));
 	} else {
-		DRM_ERROR("block number %d is invalid\n", block);
+		DRM_ERROR("Invalid block number: %d", block);
 		return -EINVAL;
 	}
 
 	return 0;
 }
 EXPORT_SYMBOL(slimport_read_edid_block);
-
-unchar slimport_get_link_bw(void)
-{
-	return slimport_link_bw;
-}
-EXPORT_SYMBOL(slimport_get_link_bw);
 
 unchar sp_get_ds_cable_type(void)
 {
@@ -236,23 +226,11 @@ unchar sp_get_ds_cable_type(void)
 
 static void slimport_config_output(void)
 {
-	sp_tx_clean_hdcp();
 	sp_tx_set_colorspace();
 	sp_tx_avi_setup();
 	sp_tx_config_packets(AVI_PACKETS);
 	sp_tx_enable_video_input(1);
 	sp_tx_set_sys_state(STATE_HDCP_AUTH);
-}
-
-static void slimport_playback_proc(void)
-{
-	if (sp_tx_rx_type == RX_VGA) {
-		if ((sp_tx_hw_hdcp_en == 0) && (hdcp_en == 1)) {
-			sp_tx_video_mute(1);
-			sp_tx_set_sys_state(STATE_HDCP_AUTH);
-		} else if ((sp_tx_hw_hdcp_en == 1) && (hdcp_en == 0))
-			sp_tx_disable_slimport_hdcp();
-	}
 }
 
 static void slimport_main_proc(struct anx7808_data *anx7808)
@@ -282,18 +260,11 @@ static void slimport_main_proc(struct anx7808_data *anx7808)
 		slimport_config_output();
 
 	if (sp_tx_system_state == STATE_HDCP_AUTH) {
-		if (hdcp_enable) {
-			sp_tx_hdcp_process();
-		} else {
-			sp_tx_power_down(SP_TX_PWR_HDCP);
-			sp_tx_video_mute(0);
-			sp_tx_show_information();
-			sp_tx_set_sys_state(STATE_PLAY_BACK);
-		}
+		sp_tx_power_down(SP_TX_PWR_HDCP);
+		sp_tx_video_mute(0);
+		sp_tx_show_information();
+		sp_tx_set_sys_state(STATE_PLAY_BACK);
 	}
-
-	if (sp_tx_system_state == STATE_PLAY_BACK)
-		slimport_playback_proc();
 
 	mutex_unlock(&anx7808->lock);
 }
@@ -305,14 +276,14 @@ static uint8_t anx7808_chip_detect(void)
 
 static void anx7808_chip_initial(void)
 {
-#ifdef EYE_TEST
-	sp_tx_eye_diagram_test();
-#else
-	sp_tx_variable_init();
-	sp_tx_vbus_powerdown();
-	sp_tx_hardware_powerdown();
-	sp_tx_set_sys_state(STATE_CABLE_PLUG);
-#endif
+	if (eye_test) {
+		sp_tx_eye_diagram_test();
+	} else {
+		sp_tx_variable_init();
+		sp_tx_vbus_powerdown();
+		sp_tx_hardware_powerdown();
+		sp_tx_set_sys_state(STATE_CABLE_PLUG);
+	}
 }
 
 static void anx7808_free_gpio(struct anx7808_data *anx7808)
@@ -328,32 +299,32 @@ static int anx7808_init_gpio(struct anx7808_data *anx7808)
 	int ret = 0;
 	struct anx7808_platform_data *pdata = anx7808->pdata;
 
-	DRM_DEBUG("anx7808 init gpio\n");
+	DRM_DEBUG("Initializing gpios in anx7808");
 
 	ret = gpio_request(pdata->gpio_p_dwn, "anx_p_dwn_ctl");
 	if (ret) {
-		DRM_ERROR("failed to request gpio %d\n", pdata->gpio_p_dwn);
+		DRM_ERROR("Failed to request gpio %d\n", pdata->gpio_p_dwn);
 		goto err0;
 	}
 	gpio_direction_output(pdata->gpio_p_dwn, 1);
 
 	ret = gpio_request(pdata->gpio_reset, "anx7808_reset_n");
 	if (ret) {
-		DRM_ERROR("failed to request gpio %d\n", pdata->gpio_reset);
+		DRM_ERROR("Failed to request gpio %d\n", pdata->gpio_reset);
 		goto err1;
 	}
 	gpio_direction_output(pdata->gpio_reset, 0);
 
 	ret = gpio_request(pdata->gpio_int, "anx7808_int_n");
 	if (ret) {
-		DRM_ERROR("failed to request gpio %d\n", pdata->gpio_int);
+		DRM_ERROR("Failed to request gpio %d\n", pdata->gpio_int);
 		goto err2;
 	}
 	gpio_direction_input(pdata->gpio_int);
 
 	ret = gpio_request(pdata->gpio_cbl_det, "anx7808_cbl_det");
 	if (ret) {
-		DRM_ERROR("failed to request gpio %d\n", pdata->gpio_cbl_det);
+		DRM_ERROR("Failed to request gpio %d\n", pdata->gpio_cbl_det);
 		goto err3;
 	}
 	gpio_direction_input(pdata->gpio_cbl_det);
@@ -380,7 +351,7 @@ static int anx7808_system_init(void)
 
 	ret = anx7808_chip_detect();
 	if (ret == 0) {
-		DRM_ERROR("failed to detect anx7808\n");
+		DRM_ERROR("Failed to detect anx7808\n");
 		return -ENODEV;
 	}
 
@@ -393,12 +364,11 @@ static irqreturn_t anx7808_cbl_det_isr(int irq, void *data)
 	struct anx7808_data *anx7808 = (struct anx7808_data *)data;
 	int status;
 
-
 	if (gpio_get_value(anx7808->pdata->gpio_cbl_det)) {
-		DRM_DEBUG("detect cable insertion\n");
+		DRM_DEBUG("Detected cable insertion\n");
 		queue_delayed_work(anx7808->workqueue, &anx7808->work, 0);
 	} else {
-		DRM_DEBUG("detect cable removal\n");
+		DRM_DEBUG("Detected cable removal\n");
 		status = cancel_delayed_work_sync(&anx7808->work);
 		if (status == 0)
 			flush_workqueue(anx7808->workqueue);
@@ -409,14 +379,14 @@ static irqreturn_t anx7808_cbl_det_isr(int irq, void *data)
 
 static void anx7808_work_func(struct work_struct *work)
 {
-#ifndef EYE_TEST
-	struct anx7808_data *td = container_of(work, struct anx7808_data,
-								work.work);
+	struct anx7808_data *td;
+	if (eye_test == 0) {
+		td = container_of(work, struct anx7808_data, work.work);
 
-	slimport_main_proc(td);
-	queue_delayed_work(td->workqueue, &td->work,
-			msecs_to_jiffies(300));
-#endif
+		slimport_main_proc(td);
+		queue_delayed_work(td->workqueue, &td->work,
+				msecs_to_jiffies(300));
+	}
 }
 
 static int anx7808_i2c_probe(struct i2c_client *client,
@@ -428,32 +398,32 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 
 	anx7808 = kzalloc(sizeof(struct anx7808_data), GFP_KERNEL);
 	if (!anx7808) {
-		DRM_ERROR("failed to allocate driver data\n");
+		DRM_ERROR("Failed to allocate driver data\n");
 		ret = -ENOMEM;
 		goto exit;
 	}
 
 	anx7808->tx_p1 = i2c_new_dummy(client->adapter, TX_P1 >> 1);
 	if (IS_ERR(anx7808->tx_p1)) {
-		DRM_ERROR("failed to reserve i2c bus %02x\n", TX_P1 >> 1);
+		DRM_ERROR("Failed to reserve i2c bus %02x\n", TX_P1 >> 1);
 		ret = -EINVAL;
 		goto i2c_err0;
 	}
 	anx7808->tx_p2 = i2c_new_dummy(client->adapter, TX_P2 >> 1);
 	if (IS_ERR(anx7808->tx_p2)) {
-		DRM_ERROR("failed to reserve i2c bus %02x\n", TX_P2 >> 1);
+		DRM_ERROR("Failed to reserve i2c bus %02x\n", TX_P2 >> 1);
 		ret = -EINVAL;
 		goto i2c_err1;
 	}
 	anx7808->rx_p0 = i2c_new_dummy(client->adapter, RX_P0 >> 1);
 	if (IS_ERR(anx7808->rx_p0)) {
-		DRM_ERROR("failed to reserve i2c bus %02x\n", RX_P0 >> 1);
+		DRM_ERROR("Failed to reserve i2c bus %02x\n", RX_P0 >> 1);
 		ret = -EINVAL;
 		goto i2c_err2;
 	}
 	anx7808->rx_p1 = i2c_new_dummy(client->adapter, RX_P1 >> 1);
 	if (IS_ERR(anx7808->rx_p1)) {
-		DRM_ERROR("failed to reserve i2c bus %02x\n", RX_P1 >> 1);
+		DRM_ERROR("Failed to reserve i2c bus %02x\n", RX_P1 >> 1);
 		ret = -EINVAL;
 		goto i2c_err3;
 	}
@@ -471,7 +441,7 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 
 	ret = anx7808_init_gpio(anx7808);
 	if (ret) {
-		DRM_ERROR("failed to initialize gpio\n");
+		DRM_ERROR("Failed to initialize gpio\n");
 		goto err1;
 	}
 
@@ -479,21 +449,20 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 
 	anx7808->workqueue = create_singlethread_workqueue("anx7808_work");
 	if (anx7808->workqueue == NULL) {
-		DRM_ERROR("failed to create work queue\n");
+		DRM_ERROR("Failed to create work queue\n");
 		ret = -ENOMEM;
 		goto err2;
 	}
 
-
 	ret = anx7808_system_init();
 	if (ret) {
-		DRM_ERROR("failed to initialize anx7808\n");
+		DRM_ERROR("Failed to initialize anx7808\n");
 		goto err2;
 	}
 
 	anx7808->cab_irq = gpio_to_irq(anx7808->pdata->gpio_cbl_det);
 	if (anx7808->cab_irq < 0) {
-		DRM_ERROR("failed to get gpio irq\n");
+		DRM_ERROR("Failed to get gpio irq\n");
 		goto err3;
 	}
 
@@ -502,14 +471,13 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 					| IRQF_TRIGGER_FALLING,
 					"anx7808_cabel_det", anx7808);
 	if (ret < 0) {
-		DRM_ERROR("failed to request irq\n");
+		DRM_ERROR("Failed to request irq\n");
 		goto err3;
 	}
 
 	ret = enable_irq_wake(anx7808->cab_irq);
 	if (ret < 0) {
-		DRM_ERROR("Enable irq for cable detect");
-		DRM_ERROR("interrupt wake enable fail\n");
+		DRM_ERROR("Failed to enable wake interrupt");
 		goto err3;
 	}
 
@@ -517,7 +485,7 @@ static int anx7808_i2c_probe(struct i2c_client *client,
 		ret = device_create_file(
 			&client->dev, &slimport_device_attrs[i]);
 		if (ret) {
-			DRM_ERROR("anx7808 sysfs register failed\n");
+			DRM_ERROR("Failed to register sysfs entries");
 			goto err4;
 		}
 	}
@@ -556,14 +524,14 @@ static int anx7808_dt_probe(struct i2c_client *client,
 
 	pdata = kzalloc(sizeof(struct anx7808_platform_data), GFP_KERNEL);
 	if (pdata == NULL) {
-		DRM_ERROR("Failed to allocate platform_data.\n");
+		DRM_ERROR("Failed to allocate platform_data");
 		return -ENOMEM;
 	}
 	client->dev.platform_data = pdata;
 
 	pdata->vdd_mydp = regulator_get(&client->dev, "vdd_mydp");
 	if (IS_ERR(pdata->vdd_mydp)) {
-		DRM_ERROR("no regulator vdd_mydp found.\n");
+		DRM_ERROR("Failed to find regulator vdd_mydp");
 		pdata->vdd_mydp = NULL;
 		ret = -EINVAL;
 	}
@@ -643,7 +611,7 @@ static int __init anx7808_init(void)
 
 	ret = i2c_add_driver(&anx7808_driver);
 	if (ret < 0)
-		DRM_ERROR("failed to register anx7808 i2c driver");
+		DRM_ERROR("Failed to register anx7808 i2c driver");
 	return ret;
 }
 

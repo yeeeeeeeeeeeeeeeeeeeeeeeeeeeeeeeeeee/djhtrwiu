@@ -611,7 +611,7 @@
 #define SP_TX_INT_STATUS1 0xF7
 #define DPCD_IRQ_REQUEST 0x80
 #define HPD 0x40
-#define TRAINING_Finish 0x20
+#define TRAINING_FINISH 0x20
 #define POLLING_ERR 0x10
 #define LINK_CHANGE 0x04
 #define SINK_CHG 0x08
