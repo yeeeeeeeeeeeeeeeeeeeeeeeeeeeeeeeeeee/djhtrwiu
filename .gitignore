@@ -32,6 +32,7 @@ modules.builtin
 *.lzo
 *.patch
 *.gcno
+seanpaul/out/
 
 #
 # Top-level generic files
