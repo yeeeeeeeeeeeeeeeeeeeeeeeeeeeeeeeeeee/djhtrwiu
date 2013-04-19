@@ -17,6 +17,7 @@ struct anx7808_data {
 	int reset_gpio;
 	int intp_gpio;
 	int cable_det_gpio;
+	int cable_det_irq;
 	struct regulator *vdd_mydp;
 	struct i2c_client *tx_p0;
 	struct i2c_client *tx_p1;
@@ -60,6 +61,11 @@ uint8_t sp_read_reg(uint16_t addr)
 	int ret = 0;
 	struct i2c_client *client = get_i2c_client(addr);
 
+	if (client == NULL) {
+		DRM_ERROR("Invalid address: %04x.\n", addr);
+		return 0;
+	}
+
 	ret = i2c_smbus_read_byte_data(client, addr & 0xff);
 	if (ret < 0) {
 		DRM_ERROR("Failed to read i2c addr=%04x.\n", addr);
@@ -77,6 +83,18 @@ void sp_write_reg(uint16_t addr, uint8_t value)
 	i2c_smbus_write_byte_data(client, addr & 0xff, value);
 	if (ret < 0)
 		DRM_ERROR("Failed to write i2c addr=%04x.\n", addr);
+}
+
+void anx7808_set_bits(uint16_t addr, uint8_t bits)
+{
+	uint8_t c = sp_read_reg(addr);
+	sp_write_reg(addr, c | bits);
+}
+
+void anx7808_clear_bits(uint16_t addr, uint8_t bits)
+{
+	uint8_t c = sp_read_reg(addr);
+	sp_write_reg(addr, c & (~bits));
 }
 
 void sp_tx_hardware_poweron(void)
@@ -97,6 +115,7 @@ int sp_tx_chip_located(void)
 	uint16_t id;
 
 	sp_tx_hardware_poweron();
+
 	id = sp_read_reg(SP_TX_DEV_IDL_REG) +
 	     (sp_read_reg(SP_TX_DEV_IDH_REG) << 8);
 	if (id == 0x7808) {
@@ -106,6 +125,45 @@ int sp_tx_chip_located(void)
 		DRM_ERROR("ANX7808 not found.\n");
 		return -ENODEV;
 	}
+}
+
+void sp_tx_hardware_powerdown(void)
+{
+	DRM_DEBUG("Powering down anx7808.\n");
+
+	gpio_set_value(anx7808->reset_gpio, 0);
+	usleep_range(1000, 2000);
+	regulator_disable(anx7808->vdd_mydp);
+	usleep_range(5000, 10000);
+	gpio_set_value(anx7808->pd_gpio, 1);
+	usleep_range(1000, 2000);
+}
+
+void sp_tx_vbus_powerdown(void)
+{
+	DRM_DEBUG("Powering down VBUS.\n");
+
+	anx7808_clear_bits(SP_TX_PLL_FILTER_CTRL11, V33_SWITCH_ON);
+	anx7808_set_bits(SP_TX_PLL_FILTER_CTRL6,
+			 P5V_PROTECT_PD | SHORT_PROTECT_PD);
+}
+
+static void anx7808_chip_initial(void)
+{
+	DRM_DEBUG("Initializing ANX7808.\n");
+
+	sp_tx_vbus_powerdown();
+	sp_tx_hardware_powerdown();
+}
+
+static irqreturn_t anx7808_cable_det_isr(int irq, void *data)
+{
+	if (gpio_get_value(anx7808->cable_det_gpio))
+		DRM_DEBUG("Detected cable insertion.\n");
+	else
+		DRM_DEBUG("Detected cable removal.\n");
+
+	return IRQ_HANDLED;
 }
 
 static void anx7808_free_gpios(void)
@@ -258,6 +316,25 @@ static int anx7808_probe(struct i2c_client *client,
 	ret = sp_tx_chip_located();
 	if (ret)
 		goto err2;
+
+	anx7808_chip_initial();
+
+	anx7808->cable_det_irq = gpio_to_irq(anx7808->cable_det_gpio);
+	if (anx7808->cable_det_irq < 0) {
+		DRM_ERROR("Failed to get gpio irq.\n");
+		goto err2;
+	}
+
+	ret = request_threaded_irq(anx7808->cable_det_irq,
+				   NULL,
+				   anx7808_cable_det_isr,
+				   IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING,
+				   "anx7808_cable_det",
+				   anx7808);
+	if (ret < 0) {
+		DRM_ERROR("Failed to request irq.\n");
+		goto err2;
+	}
 
 	DRM_INFO("ANX7808 initialization successful.\n");
 
