@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//2Go\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-04-25T18:34:51Z",
+      "side": 1,
+      "message": "The reads are already very large (up to 256 pages at a time), so there is not much to be gained by going asynchronous and it would make things more complicated.",
+      "parentUuid": "AAAAXX//2Ro\u003d",
+      "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//2PQ\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//2GI\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-04-25T18:34:51Z",
+      "side": 1,
+      "message": "If you look above at line 668, you\u0027ll see that the pages are explicitly allocated. The user of the bio structure is responsible for allocation/freeing of memory. The bio code just manages the vector.",
+      "parentUuid": "AAAAXX//2PQ\u003d",
+      "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//2PM\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2013-04-25T17:32:15Z",
       "side": 1,
       "message": "Ditto?",
+      "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//2GE\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-04-25T18:34:51Z",
+      "side": 1,
+      "message": "see above.",
+      "parentUuid": "AAAAXX//2PM\u003d",
       "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
