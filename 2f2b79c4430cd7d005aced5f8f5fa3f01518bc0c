@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAXX//2Ro\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-04-25T17:32:15Z",
+      "side": 1,
+      "message": "Unrelated to the current CL, but is there a reason this is made synchronous? Doing it this way means that we can\u0027t rely on the underlying scheduling algorithms in the block core or the drive? Is it to save memory?",
+      "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//2PQ\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-04-25T17:32:15Z",
+      "side": 1,
+      "message": "Uh, doesn\u0027t bio_free() do this?\n\nbio_put(bio) -\u003e bootcache_bio_destructor() -\u003e bio_free() -\u003e  bvec_free_bs(bs, bio-\u003ebi_io_vec, BIO_POOL_IDX(bio));\n\n\nThese pages were allocated from the bioset mempool, so it seems like a bug to explicitly free them here.  Am I misunderstanding? I may be missing some piece of the bio flow here, but this alloc/free seems mismatched.",
+      "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//2PM\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-04-25T17:32:15Z",
+      "side": 1,
+      "message": "Ditto?",
+      "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
