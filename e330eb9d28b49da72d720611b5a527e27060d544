@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//2ZE\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1001502
+      },
+      "writtenOn": "2013-04-25T14:54:13Z",
+      "side": 1,
+      "message": "I wonder if the added overhead in the free and realloc case, albeit small, would cause booting in an SSD system to be slower than without boot cache. It would be nicer for us if we could just have boot cache universally turned on.",
+      "parentUuid": "AAAAXX//2p8\u003d",
+      "revId": "e330eb9d28b49da72d720611b5a527e27060d544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//2pw\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 1
