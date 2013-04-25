@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//2Zo\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-04-25T14:47:22Z",
+      "side": 1,
+      "message": "I looked at both options. Freeing and allocing in the loop feels wrong. I could go with bio_init and save over the critical fields.\n\nAnother solution would be to add reinit_bio to bio.c",
+      "parentUuid": "AAAAXX//2p8\u003d",
+      "revId": "e330eb9d28b49da72d720611b5a527e27060d544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//2pw\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2013-04-25T02:48:01Z",
       "side": 1,
       "message": "Why are we doing this right before the put? Or is that put not final? (Unrelated to this change, mostly)",
+      "revId": "e330eb9d28b49da72d720611b5a527e27060d544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//2aI\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-04-25T14:47:22Z",
+      "side": 1,
+      "message": "This is needed by the bootcache_bio_destructor. The private field is being used in the main body of the function to handle synchronization and then reset here for cleanup. It might be better to allocate a single structure that can handle both functions. Either way, the code will be obscure.",
+      "parentUuid": "AAAAXX//2pw\u003d",
       "revId": "e330eb9d28b49da72d720611b5a527e27060d544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
