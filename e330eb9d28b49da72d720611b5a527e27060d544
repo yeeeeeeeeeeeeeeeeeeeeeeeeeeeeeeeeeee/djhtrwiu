@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//2ZA\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-04-25T15:09:24Z",
+      "side": 1,
+      "message": "\u003e  Freeing and allocing in the loop feels wrong.\n\nI\u0027m super confused.  |bio| comes from |cache-\u003ebio_set|.  A bioset is a memory pool.  bio_alloc_bioset() just does some bookkeeping across a pre-allocated memory pool.  Why would using bio_put and bio_alloc_bioset be problematic here?  Isn\u0027t that exactly why memory pools exist?\n\nIn theory, it should even reuse the same memory if you bio_put() at the end, then bio_alloc_bioset() at the top. It also means that the bio \u003d ... code could all be in-loop (or off in a helper like alloc_read_bio()).  Out of memory should only be possible if you are expecting parallel access that exceed the memory pool minimums.\n\nWhat am I missing?\n\n\u003e Another solution would be to add reinit_bio to bio.c\n\nSee bio_reset() in 3.8.  We\u0027d need to backport that plus the __bio_free() split to get it up and going.",
+      "parentUuid": "AAAAXX//2Zo\u003d",
+      "revId": "e330eb9d28b49da72d720611b5a527e27060d544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//2pw\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 1
