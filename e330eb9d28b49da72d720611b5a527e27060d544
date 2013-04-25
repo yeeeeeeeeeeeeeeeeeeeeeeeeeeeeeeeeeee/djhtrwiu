@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//2Xg\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2013-04-25T15:44:35Z",
+      "side": 1,
+      "message": "Alloc in the loop seem to be the way to go here, indeed. The free+re-alloc should take fastpaths so I don\u0027t expect significant overhead from it, and it\u0027s by far the most future-proof approach.",
+      "parentUuid": "AAAAXX//2Ys\u003d",
+      "revId": "e330eb9d28b49da72d720611b5a527e27060d544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//2pw\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 1
