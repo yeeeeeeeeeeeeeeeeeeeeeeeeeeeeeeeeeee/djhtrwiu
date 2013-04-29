@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//zSY\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-04-29T16:42:59Z",
+      "side": 1,
+      "message": "Normally, you are right, I\u0027d write this completely asynchronous but I had some reasons for making it synchronous:\n1. Error handling is simpler.\n2. Synchronizing with subsequent reads.\n3. Knowing when we are done and can clean up",
+      "parentUuid": "AAAAXX//0vQ\u003d",
+      "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//0tw\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "writtenOn": "2013-04-29T15:09:29Z",
       "side": 1,
       "message": "nit for later: min(len, PAGE_SIZE)",
+      "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//zPw\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000165
+      },
+      "writtenOn": "2013-04-29T16:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "AAAAXX//0tw\u003d",
       "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
