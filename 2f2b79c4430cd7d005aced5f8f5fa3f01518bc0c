@@ -37,6 +37,41 @@
     },
     {
       "key": {
+        "uuid": "AAAAXX//0vQ\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-04-29T15:09:29Z",
+      "side": 1,
+      "message": "Making the async block layer act sync to me seems more complicated and rife with unintended consequences, but I know it makes tracking things down during early development easier. I just didn\u0027t expect it to still be in place.",
+      "parentUuid": "AAAAXX//2Go\u003d",
+      "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//0tw\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-04-29T15:09:29Z",
+      "side": 1,
+      "message": "nit for later: min(len, PAGE_SIZE)",
+      "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAAXX//2PQ\u003d",
         "filename": "drivers/md/dm-bootcache.c",
         "patchSetId": 2
@@ -102,6 +137,24 @@
       "side": 1,
       "message": "Normally, only one iteration of this loop is executed, so a pool is not worth it.",
       "parentUuid": "AAAAXX//2Co\u003d",
+      "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAXX//zW8\u003d",
+        "filename": "drivers/md/dm-bootcache.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2013-04-29T15:09:29Z",
+      "side": 1,
+      "message": "i guess that makes other optimizations relatively fruitless too. cool",
+      "parentUuid": "AAAAXX//2AQ\u003d",
       "revId": "2f2b79c4430cd7d005aced5f8f5fa3f01518bc0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
