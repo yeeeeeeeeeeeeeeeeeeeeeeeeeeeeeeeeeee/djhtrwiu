@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAX3//70U\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000233
+      },
+      "writtenOn": "2013-05-13T20:02:18Z",
+      "side": 1,
+      "message": "derefenced -\u003e dereferenced",
+      "revId": "5b92a63eea3fd434d28f2f63973e5ce58b5200d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
