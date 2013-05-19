@@ -15,7 +15,7 @@
 
 	ramoops {
 		compatible = "ramoops";
-		reg = <0x41f00000 0x00100000>;
+		reg = <0x41f00000 0x000ff000>;
 		record-size = <0x00020000>;
 		dump-oops;
 	};
