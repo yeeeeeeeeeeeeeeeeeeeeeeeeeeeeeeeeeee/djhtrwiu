@@ -295,6 +295,10 @@ static void exynos_pm_resume(void)
 	if (!(tmp & S5P_CENTRAL_LOWPWR_CFG)) {
 		tmp |= S5P_CENTRAL_LOWPWR_CFG;
 		__raw_writel(tmp, S5P_CENTRAL_SEQ_CONFIGURATION);
+		/* print the wakeup state register */
+		tmp = __raw_readl(S5P_WAKEUP_STAT);
+		printk(KERN_INFO "PM: %s:%d WAKEUP_STAT: 0x%08lx\n",
+		       __func__, __LINE__, tmp);
 		/* clear the wakeup state register */
 		__raw_writel(0x0, S5P_WAKEUP_STAT);
 		/* No need to perform below restore code */
