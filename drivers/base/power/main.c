@@ -1033,6 +1033,7 @@ static int __device_suspend(struct device *dev, pm_message_t state, bool async)
 	if (pm_wakeup_pending()) {
 		pm_runtime_put_sync(dev);
 		async_error = -EBUSY;
+		printk(KERN_INFO "PM: Wakeup pending, aborting suspend\n");
 		goto Complete;
 	}
 
