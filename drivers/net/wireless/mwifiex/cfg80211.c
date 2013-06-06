@@ -20,6 +20,9 @@
 #include "cfg80211.h"
 #include "main.h"
 
+static char *reg_alpha2;
+module_param(reg_alpha2, charp, 0);
+
 static const struct ieee80211_regdomain mwifiex_world_regdom_custom = {
 	.n_reg_rules = 7,
 	.alpha2 =  "99",
@@ -1651,6 +1654,17 @@ static struct cfg80211_ops mwifiex_cfg80211_ops = {
 	.set_antenna = mwifiex_cfg80211_set_antenna,
 };
 
+static bool mwifiex_is_valid_alpha2(const char *alpha2)
+{
+	if (!alpha2 || strlen(alpha2) != 2)
+		return false;
+
+	if (isalpha(alpha2[0]) && isalpha(alpha2[1]))
+		return true;
+
+	return false;
+}
+
 /*
  * This function registers the device with CFG802.11 subsystem.
  *
@@ -1744,10 +1758,18 @@ int mwifiex_register_cfg80211(struct mwifiex_private *priv)
 			"info: successfully registered wiphy device\n");
 	}
 
-	country_code = mwifiex_11d_code_2_region(priv->adapter->region_code);
-	if (country_code)
-		dev_info(priv->adapter->dev,
-			 "ignoring F/W country code %2.2s\n", country_code);
+	if (reg_alpha2 && mwifiex_is_valid_alpha2(reg_alpha2)) {
+		wiphy_info(wdev->wiphy, "driver hint alpha2: %2.2s\n",
+			   reg_alpha2);
+		regulatory_hint(wdev->wiphy, reg_alpha2);
+	} else {
+		country_code =
+			mwifiex_11d_code_2_region(priv->adapter->region_code);
+		if (country_code)
+			wiphy_info(wdev->wiphy,
+				   "ignoring F/W country code %2.2s\n",
+				   country_code);
+	}
 
 	priv->wdev = wdev;
 
