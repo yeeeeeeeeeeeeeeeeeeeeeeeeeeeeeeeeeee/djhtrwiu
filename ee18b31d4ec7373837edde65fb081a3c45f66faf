@@ -34,6 +34,24 @@
       "revId": "ee18b31d4ec7373837edde65fb081a3c45f66faf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAZ3//v20\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000294
+      },
+      "writtenOn": "2013-06-13T22:12:21Z",
+      "side": 1,
+      "message": "OK thanks, will wait to hear.",
+      "parentUuid": "AAAAZ3//xOY\u003d",
+      "revId": "ee18b31d4ec7373837edde65fb081a3c45f66faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
