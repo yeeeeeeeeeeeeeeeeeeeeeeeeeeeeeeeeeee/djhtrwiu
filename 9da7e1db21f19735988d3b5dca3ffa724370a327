@@ -16,6 +16,24 @@
       "revId": "9da7e1db21f19735988d3b5dca3ffa724370a327",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAcn//zlk\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2013-08-08T14:55:43Z",
+      "side": 1,
+      "message": "do we file bugs for upstream patches?",
+      "parentUuid": "AAAAcn//znE\u003d",
+      "revId": "9da7e1db21f19735988d3b5dca3ffa724370a327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
