@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAcn//znE\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002363
+      },
+      "writtenOn": "2013-08-08T14:32:39Z",
+      "side": 1,
+      "message": "BUG\u003d/TEST\u003d",
+      "revId": "9da7e1db21f19735988d3b5dca3ffa724370a327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
