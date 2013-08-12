@@ -17,6 +17,7 @@
  * this warranty disclaimer.
  */
 
+#include <linux/bug.h>
 #include <linux/firmware.h>
 
 #include "decl.h"
@@ -1883,6 +1884,7 @@ static DECLARE_WORK(sdio_work, sdio_work_worker);
 /* This function resets the card */
 static void mwifiex_sdio_card_reset(struct mwifiex_adapter *adapter)
 {
+	WARN_ON(1);
 	if (test_bit(MWIFIEX_SDIO_WORK_RESET, &sdio_work_flags))
 		return;
 
