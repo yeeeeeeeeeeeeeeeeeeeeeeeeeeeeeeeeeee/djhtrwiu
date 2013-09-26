@@ -69,6 +69,7 @@ struct anx7808_data {
 	struct i2c_client *tx_p2;
 	struct i2c_client *rx_p0;
 	struct i2c_client *rx_p1;
+	struct i2c_client *ddc_client;
 	struct delayed_work play_video;
 	struct workqueue_struct *wq;
 	enum dp_link_bw dp_manual_bw;
@@ -383,18 +384,6 @@ static int anx7808_aux_dpcd_write(struct anx7808_data *anx7808, uint32_t addr,
 	return anx7808_aux_write(anx7808, addr, AUX_DPCD, count, buf);
 }
 
-static int anx7808_aux_ddc_read(struct anx7808_data *anx7808, uint32_t addr,
-				uint8_t count, uint8_t *buf)
-{
-	return anx7808_aux_read(anx7808, addr, AUX_DDC, count, buf);
-}
-
-static int anx7808_aux_ddc_write(struct anx7808_data *anx7808, uint32_t addr,
-				 uint8_t count, uint8_t *buf)
-{
-	return anx7808_aux_write(anx7808, addr, AUX_DDC, count, buf);
-}
-
 static void anx7808_set_hpd(struct anx7808_data *anx7808, bool enable)
 {
 	if (!enable) {
@@ -460,7 +449,8 @@ static void anx7808_tx_initialization(struct anx7808_data *anx7808)
 {
 	DRM_DEBUG_KMS("Initializing ANX7808 transmitter.\n");
 
-	anx7808_write_reg(anx7808, SP_TX_EXTRA_ADDR_REG, I2C_EXTRA_ADDR);
+	anx7808_write_reg(anx7808, SP_TX_EXTRA_ADDR_REG,
+			anx7808->ddc_client->addr);
 	anx7808_set_bits(anx7808, SP_TX_HDCP_CTRL, LINK_POLLING);
 	anx7808_clear_bits(anx7808, SP_TX_HDCP_CTRL, AUTO_START | AUTO_EN);
 	anx7808_set_bits(anx7808, SP_TX_LINK_DEBUG_REG, M_VID_DEBUG);
@@ -919,23 +909,15 @@ static uint32_t anx7808_functionality(struct i2c_adapter *adap)
 static int anx7808_master_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
 			       int num)
 {
-	int err;
-	int i;
-	struct i2c_msg *msg;
+
+	int ret;
 	struct anx7808_data *anx7808 = adap->dev.platform_data;
 
-	for (i = 0; i < num; i++) {
-		msg = &msgs[i];
-		if (msg->flags & I2C_M_RD)
-			err = anx7808_aux_ddc_read(anx7808, msg->addr,
-						   msg->len, msg->buf);
-		else
-			err = anx7808_aux_ddc_write(anx7808, msg->addr,
-						    msg->len, msg->buf);
-		if (err)
-			return i;
-	}
-	return num;
+	mutex_lock(&anx7808->aux_mutex);
+	ret = i2c_transfer(anx7808->ddc_client->adapter, msgs, num);
+	mutex_unlock(&anx7808->aux_mutex);
+
+	return ret;
 }
 
 static int anx7808_init_ddc_adapter(struct anx7808_data *anx7808,
@@ -970,6 +952,7 @@ static int anx7808_probe(struct i2c_client *client,
 	int i, ret = 0;
 	struct device_node *node = client->dev.of_node;
 	struct anx7808_data *anx7808;
+	struct device_node *ddc_node;
 
 	anx7808 = devm_kzalloc(&client->dev, sizeof(struct anx7808_data),
 			       GFP_KERNEL);
@@ -1076,24 +1059,37 @@ static int anx7808_probe(struct i2c_client *client,
 		ret = -EINVAL;
 		goto err_i2c;
 	}
+	ddc_node = of_find_node_by_name(NULL, "anx7808-ddc");
+	if (!ddc_node) {
+		DRM_ERROR("Failed to find ddc node in device tree\n");
+		ret = -EINVAL;
+		goto err_i2c;
+	}
+	anx7808->ddc_client = of_find_i2c_device_by_node(ddc_node);
+	of_node_put(ddc_node);
+	if (!anx7808->ddc_client) {
+		DRM_ERROR("Failed to find ddc i2c device by node\n");
+		ret = -EINVAL;
+		goto err_i2c;
+	}
 
 	anx7808_power_on(anx7808);
 	ret = anx7808_chip_located(anx7808);
 	anx7808_power_off(anx7808);
 	if (ret)
-		goto err_i2c;
+		goto err_ddc_client;
 
 	anx7808->cable_det_irq = gpio_to_irq(anx7808->cable_det_gpio);
 	if (anx7808->cable_det_irq < 0) {
 		DRM_ERROR("Failed to get irq: %d\n", anx7808->cable_det_irq);
-		goto err_i2c;
+		goto err_ddc_client;
 	}
 
 	anx7808->wq = create_singlethread_workqueue("anx7808_work");
 	if (anx7808->wq == NULL) {
 		DRM_ERROR("Failed to create work queue.\n");
 		ret = -ENOMEM;
-		goto err_i2c;
+		goto err_ddc_client;
 	}
 
 	ret = devm_request_irq(&client->dev,
@@ -1129,6 +1125,8 @@ err_sysfs:
 		device_remove_file(&client->dev, &anx7808_device_attrs[i]);
 err_wq:
 	destroy_workqueue(anx7808->wq);
+err_ddc_client:
+	put_device(&anx7808->ddc_client->dev);
 err_i2c:
 	unregister_i2c_clients(anx7808);
 err_gpio:
@@ -1146,6 +1144,7 @@ static int anx7808_remove(struct i2c_client *client)
 	for (i = 0; i < ARRAY_SIZE(anx7808_device_attrs); i++)
 		device_remove_file(&client->dev, &anx7808_device_attrs[i]);
 	destroy_workqueue(anx7808->wq);
+	put_device(&anx7808->ddc_client->dev);
 	unregister_i2c_clients(anx7808);
 	anx7808_free_gpios(anx7808);
 	regulator_put(anx7808->vdd_mydp);

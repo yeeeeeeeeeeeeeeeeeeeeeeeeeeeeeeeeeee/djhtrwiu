@@ -23,3 +23,21 @@ anx7808-bridge@38 {
 	cable-det-gpio = <&gpx0 7 0 0 0>;
 	intp-gpio = <&gpf0 0 0 0 0>;
 };
+
+
+
+anx7808-ddc bindings
+-----------------------
+
+This node describes the "extra i2c address" feature of the anx bridge chip
+that can be used to translate i2c into AUX for DDC access.
+
+Required properties:
+	-compatible: "analogix,anx7808-ddc"
+	-reg: the i2c address which the anx7808 will respond to
+
+Example:
+anx7808-ddc@52 {
+	compatible = "analogix,anx7808-ddc";
+	reg = <0x52>;
+};
