@@ -485,6 +485,8 @@ int mmc_of_parse(struct mmc_host *host)
 		host->caps2 |= MMC_CAP2_HS200_1_8V_SDR;
 	if (of_find_property(np, "mmc-hs200-1_2v", &len))
 		host->caps2 |= MMC_CAP2_HS200_1_2V_SDR;
+	if (of_find_property(np, "edge-triggered-interrupts", &len))
+		host->caps2 |= MMC_CAP2_EDGE_TRIG_IRQ;
 
 	return 0;
 

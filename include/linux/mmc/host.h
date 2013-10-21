@@ -283,6 +283,7 @@ struct mmc_host {
 				 MMC_CAP2_PACKED_WR)
 #define MMC_CAP2_NO_PRESCAN_POWERUP (1 << 14)	/* Don't power up before scan */
 #define MMC_CAP2_SANITIZE	(1 << 15)		/* Support Sanitize */
+#define MMC_CAP2_EDGE_TRIG_IRQ	(1 << 16)	/* Poll for back-to-back IRQs */
 
 	mmc_pm_flag_t		pm_caps;	/* supported pm features */
 

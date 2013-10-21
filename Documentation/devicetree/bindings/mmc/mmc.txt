@@ -40,6 +40,8 @@ Optional properties:
 - mmc-ddr-1_2v: eMMC high-speed DDR mode(1.2V I/O) is supported
 - mmc-hs200-1_8v: eMMC HS200 mode(1.8V I/O) is supported
 - mmc-hs200-1_2v: eMMC HS200 mode(1.2V I/O) is supported
+- edge-triggered-interrupts: SD interrupt may trigger only once for
+  back-to-back interrupts
 
 Card power and reset control:
 The following properties can be specified for cases where the MMC
