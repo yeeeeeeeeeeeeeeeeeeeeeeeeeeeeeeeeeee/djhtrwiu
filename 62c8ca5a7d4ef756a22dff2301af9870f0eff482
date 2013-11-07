@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e570543_d748dc45",
+        "filename": "include/linux/usb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2013-11-07T01:01:32Z",
+      "side": 1,
+      "message": "I think this doesn\u0027t belong here.",
+      "revId": "62c8ca5a7d4ef756a22dff2301af9870f0eff482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de65092b_54616ce5",
+        "filename": "include/linux/usb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2013-11-07T01:01:32Z",
+      "side": 1,
+      "message": "Ditto for all of the above.",
+      "revId": "62c8ca5a7d4ef756a22dff2301af9870f0eff482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
