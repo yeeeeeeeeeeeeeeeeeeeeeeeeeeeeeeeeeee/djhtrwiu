@@ -1206,6 +1206,12 @@ static int mxt_proc_messages(struct mxt_data *data, u8 count, bool report)
 	if (!report)
 		goto out;
 
+	/* There could be a race condition for entering BL mode,
+	 * it is a sanity check.
+	 */
+	if (!data->input_dev)
+		return 0;
+
 	for (i = 0; i < count; i++) {
 		u8 *msg = &message_buffer[i * data->message_length];
 		u8 reportid = msg[0];
@@ -1279,12 +1285,14 @@ static int mxt_enter_bl(struct mxt_data *data)
 	if (mxt_in_bootloader(data))
 		return 0;
 
-	disable_irq(data->irq);
-
 	if (data->input_dev) {
 		input_unregister_device(data->input_dev);
+		/* Clean up message queue in device */
+		mxt_handle_messages(data, false);
 		data->input_dev = NULL;
 	}
+
+	disable_irq(data->irq);
 
 	/* Change to the bootloader mode */
 	ret = mxt_write_object(data, MXT_GEN_COMMAND_T6,
@@ -1326,6 +1334,7 @@ static void mxt_exit_bl(struct mxt_data *data)
 
 	if (!mxt_in_bootloader(data))
 		return;
+	init_completion(&data->bl_completion);
 
 	/* Wait for reset */
 	mxt_wait_for_chg(data, MXT_FWRESET_TIME);
