@@ -33,3 +33,4 @@ obj-$(CONFIG_X86_PKG_TEMP_THERMAL)	+= x86_pkg_temp_thermal.o
 obj-$(CONFIG_TI_SOC_THERMAL)	+= ti-soc-thermal/
 obj-$(CONFIG_ACPI_INT3403_THERMAL)	+= int3403_thermal.o
 obj-$(CONFIG_TEGRA_THERM_EST)		+= tegra_therm_est.o
+obj-$(CONFIG_AS3722_THERMAL)		+= as3722_thermal.o

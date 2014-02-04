@@ -240,6 +240,16 @@ config TEGRA_THERM_EST
 	  other sensors. The weights customized on a per-platform
 	  basis.
 
+config AS3722_THERMAL
+	bool "AMS AS3722 thermal driver"
+	depends on THERMAL_OF && MFD_AS3722
+	default n
+	help
+	  AS3722 thermal driver which detects temperature trips
+	  on regulators due to high current drainage.It then provides
+	  current temp on the regulators using ADC and uses platform
+	  cooling hooks to throttle CPU/GPU speeds.
+
 menu "Texas Instruments thermal drivers"
 source "drivers/thermal/ti-soc-thermal/Kconfig"
 endmenu
