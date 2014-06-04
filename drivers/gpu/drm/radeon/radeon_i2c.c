@@ -1014,6 +1014,10 @@ void radeon_i2c_destroy(struct radeon_i2c_chan *i2c)
 	if (!i2c)
 		return;
 	i2c_del_adapter(&i2c->adapter);
+
+	if (i2c->has_aux)
+		drm_dp_aux_unregister(&i2c->aux);
+
 	kfree(i2c);
 }
 
