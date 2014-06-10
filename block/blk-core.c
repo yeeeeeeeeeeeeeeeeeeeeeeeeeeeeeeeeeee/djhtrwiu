@@ -111,7 +111,6 @@ void blk_rq_init(struct request_queue *q, struct request *rq)
 	rq->cmd = rq->__cmd;
 	rq->cmd_len = BLK_MAX_CDB;
 	rq->tag = -1;
-	rq->start_time = jiffies;
 	set_start_time_ns(rq);
 	rq->part = NULL;
 }
@@ -1229,12 +1228,12 @@ static void add_acct_request(struct request_queue *q, struct request *rq,
 }
 
 static void part_round_stats_single(int cpu, struct hd_struct *part,
-				    unsigned long now)
+				    unsigned long long now)
 {
 	if (now == part->stamp)
 		return;
 
-	if (part_in_flight(part)) {
+	if (part_in_flight(part) && time_after64(now, part->stamp)) {
 		__part_stat_add(cpu, part, time_in_queue,
 				part_in_flight(part) * (now - part->stamp));
 		__part_stat_add(cpu, part, io_ticks, (now - part->stamp));
@@ -1256,11 +1255,11 @@ static void part_round_stats_single(int cpu, struct hd_struct *part,
  * second, leading to >100% utilisation.  To deal with that, we call this
  * function to do a round-off before returning the results when reading
  * /proc/diskstats.  This accounts immediately for all queue usage up to
- * the current jiffies and restarts the counters again.
+ * the current ns and restarts the counters again.
  */
 void part_round_stats(int cpu, struct hd_struct *part)
 {
-	unsigned long now = jiffies;
+	unsigned long long now = sched_clock();
 
 	if (part->partno)
 		part_round_stats_single(cpu, &part_to_disk(part)->part0, now);
@@ -1380,6 +1379,7 @@ bool bio_attempt_back_merge(struct request_queue *q, struct request *req,
 	req->biotail->bi_next = bio;
 	req->biotail = bio;
 	req->__data_len += bio->bi_iter.bi_size;
+	req->__nr_sectors += bio_sectors(bio);
 	req->ioprio = ioprio_best(req->ioprio, bio_prio(bio));
 
 	blk_account_io_start(req, false);
@@ -1410,6 +1410,7 @@ bool bio_attempt_front_merge(struct request_queue *q, struct request *req,
 	req->buffer = bio_data(bio);
 	req->__sector = bio->bi_iter.bi_sector;
 	req->__data_len += bio->bi_iter.bi_size;
+	req->__nr_sectors += bio_sectors(bio);
 	req->ioprio = ioprio_best(req->ioprio, bio_prio(bio));
 
 	blk_account_io_start(req, false);
@@ -2066,7 +2067,7 @@ void blk_account_io_done(struct request *req)
 	 * containing request is enough.
 	 */
 	if (blk_do_io_stat(req) && !(req->cmd_flags & REQ_FLUSH_SEQ)) {
-		unsigned long duration = jiffies - req->start_time;
+		unsigned long long now = sched_clock();
 		const int rw = rq_data_dir(req);
 		struct hd_struct *part;
 		int cpu;
@@ -2075,12 +2076,24 @@ void blk_account_io_done(struct request *req)
 		part = req->part;
 
 		part_stat_inc(cpu, part, ios[rw]);
-		part_stat_add(cpu, part, ticks[rw], duration);
+		if (time_after64(now, req->start_time_ns))
+			part_stat_add(cpu, part, ticks[rw],
+					now - req->start_time_ns);
 		part_round_stats(cpu, part);
+		block_histogram_completion(cpu, part, req, now, 0);
 		part_dec_in_flight(part, rw);
 
 		hd_struct_put(part);
 		part_stat_unlock();
+	} else if (req->cmd_type == REQ_TYPE_BLOCK_PC && req->rq_disk) {
+#ifdef CONFIG_BLOCK_HISTOGRAMS
+		unsigned long long now = sched_clock();
+		struct hd_struct *part;
+		int cpu = part_stat_lock();
+		part = &req->rq_disk->part0;
+		block_histogram_completion(cpu, part, req, now, 1);
+		part_stat_unlock();
+#endif
 	}
 }
 
@@ -2264,7 +2277,8 @@ void blk_dequeue_request(struct request *rq)
 	if (blk_account_rq(rq)) {
 		q->in_flight[rq_is_sync(rq)]++;
 		set_io_start_time_ns(rq);
-	}
+	} else if (rq->cmd_type == REQ_TYPE_BLOCK_PC && rq->rq_disk)
+		set_io_start_time_ns(rq);
 }
 
 /**
@@ -2758,6 +2772,7 @@ void blk_rq_bio_prep(struct request_queue *q, struct request *rq,
 	}
 	rq->__data_len = bio->bi_iter.bi_size;
 	rq->bio = rq->biotail = bio;
+	rq->__nr_sectors = bio_sectors(bio);
 
 	if (bio->bi_bdev)
 		rq->rq_disk = bio->bi_bdev->bd_disk;
