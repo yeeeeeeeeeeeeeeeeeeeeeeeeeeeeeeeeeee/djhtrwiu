@@ -1513,7 +1513,7 @@ void dm_dispatch_request(struct request *rq)
 	if (blk_queue_io_stat(rq->q))
 		rq->cmd_flags |= REQ_IO_STAT;
 
-	rq->start_time = jiffies;
+	set_start_time_ns(rq);
 	r = blk_insert_cloned_request(rq->q, rq);
 	if (r)
 		dm_complete_request(rq, r);
