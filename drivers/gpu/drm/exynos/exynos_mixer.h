@@ -16,4 +16,13 @@
 
 /* This function returns the horizontal offset for a mode */
 unsigned mixer_get_horizontal_offset(unsigned width, unsigned height);
+
+void mixer_adjust_mode(struct drm_connector *connector,
+		struct drm_display_mode *mode);
+
+int mixer_get_crtc_id(struct drm_device *dev);
+
+int mixer_enable_vblank(struct drm_crtc *crtc);
+void mixer_disable_vblank(struct drm_crtc *crtc);
+
 #endif
