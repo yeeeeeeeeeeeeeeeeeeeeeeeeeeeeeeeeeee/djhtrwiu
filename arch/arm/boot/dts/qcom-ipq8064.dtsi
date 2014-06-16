@@ -473,9 +473,16 @@
 				<&gcc ADM0_C2_RESET>;
 			reset-names = "clk", "pbus", "c0", "c1", "c2";
 			qcom,ee = <0>;
+		};
 
-			status = "disabled";
+		nand@0x1ac00000 {
+			compatible = "qcom,qcom_nand";
+			reg = <0x1ac00000 0x800>;
+			#address-cells = <1>;
+			#size-cells = <1>;
 
+			clocks = <&gcc EBI2_CLK>;
+			clock-names = "core_clk";
 		};
 
 		tcsr: tcsr@1a400000 {
@@ -519,6 +526,8 @@
 
 			clocks = <&gcc USB30_0_MASTER_CLK>;
 			clock-names = "ref";
+
+			reset-names = "adm", "pbus", "c0", "c1", "c2";
 
 			status = "disabled";
 		};
