@@ -35,7 +35,11 @@ static inline void touch_nmi_watchdog(void)
 #ifdef arch_trigger_all_cpu_backtrace
 static inline bool trigger_all_cpu_backtrace(void)
 {
+	#if defined(CONFIG_ARM)
 	arch_trigger_all_cpu_backtrace();
+	#else
+	arch_trigger_all_cpu_backtrace(true);
+	#endif
 
 	return true;
 }
