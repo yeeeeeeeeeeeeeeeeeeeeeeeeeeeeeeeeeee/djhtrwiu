@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4c6c9d8_4e116272",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done, Thanks.",
+      "parentUuid": "a4a77122_3184484c",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c6c9d8_2511ae73",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 1
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "04cafddd_9b2a7f9e",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04f3dd1b_25c7cd24",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04f3dd1b_451019de",
         "filename": "drivers/input/mouse/cyapa.c",
         "patchSetId": 1
@@ -64,6 +100,24 @@
       "writtenOn": "2014-07-02T18:28:24Z",
       "side": 1,
       "message": "This is really messy. Can we just allocate this after we know which model it is? It would probably be cleaner to just allocate this in the gen5 driver, instead of appending it to the struct cyapa.",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "445315fd_364b8095",
+        "filename": "drivers/input/mouse/cyapa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Before we know the model, this memory must be allocated for the command communication. And corresponding data must be initialized for detecting. So cannot allocate this after we know which model it is.",
+      "parentUuid": "04f3dd1b_451019de",
       "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "445315fd_164e7ca4",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04cafddd_066ababb",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24d54179_4785cef4",
         "filename": "drivers/input/mouse/cyapa_gen3.c",
         "patchSetId": 1
@@ -98,6 +170,24 @@
       "writtenOn": "2014-07-02T22:15:52Z",
       "side": 1,
       "message": "Add comment: maps generic CYAPA_CMD_* code to the I2C equivalent",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "445315fd_d0915cce",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d54179_4785cef4",
       "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "445315fd_b08cd8b7",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "In bootloader mode, limited to resource, the registers used to send command and parameters to trackpad device and used to receive command response data from trackpad device are re-used, there are located in same register map. That is the command response data will overwrite its command data when it is ready. So there are same.",
+      "parentUuid": "24d54179_e7ffa242",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24d54179_27b89ab1",
         "filename": "drivers/input/mouse/cyapa_gen3.c",
         "patchSetId": 1
@@ -132,6 +240,24 @@
       "writtenOn": "2014-07-02T22:15:52Z",
       "side": 1,
       "message": "To improve readability, you could add the corresponding CYAPA_CMD_ as a comment to each of the items.",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "445315fd_f66818ff",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d54179_27b89ab1",
       "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "04cafddd_500bc1f4",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c6c9d8_25b6ce17",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c6c9d8_c5437a25",
         "filename": "drivers/input/mouse/cyapa_gen3.c",
         "patchSetId": 1
@@ -166,6 +310,24 @@
       "writtenOn": "2014-07-02T22:15:52Z",
       "side": 1,
       "message": "Since this is used in cyapa.c, it should be there (or cyapa.c shouldn\u0027t be using it)",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "445315fd_d6631422",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c6c9d8_c5437a25",
       "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +351,24 @@
     },
     {
       "key": {
+        "uuid": "04cafddd_f0158d10",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24d54179_67f45265",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04cafddd_4fe965cc",
         "filename": "drivers/input/mouse/cyapa_gen3.c",
         "patchSetId": 1
@@ -200,6 +380,24 @@
       "writtenOn": "2014-07-02T22:15:52Z",
       "side": 1,
       "message": "\"number of bytes written\"? should probably be \"read\"",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04cafddd_70e99dcc",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04cafddd_4fe965cc",
       "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +421,24 @@
     },
     {
       "key": {
+        "uuid": "e4c6c9d8_8e67daf2",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "The smbus command is made based on the I2C_SMBUS_BLOCK_MAX, so cannot use the actual return value for next i2c_smbus_read_block_data.\nBut your saied is correct, we need to check the ret \u003d\u003d I2C_SMBUS_BLOCK_MAX if read len \u003e I2C_SMBUS_BLOCK_MAX, it not match, we should return an error.",
+      "parentUuid": "e4c6c9d8_0e100fdd",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04cafddd_6fec21de",
         "filename": "drivers/input/mouse/cyapa_gen3.c",
         "patchSetId": 1
@@ -234,6 +450,24 @@
       "writtenOn": "2014-07-02T22:15:52Z",
       "side": 1,
       "message": "If we return len here, we should at least check that we actually read len bytes somewhere.",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04cafddd_1b816f3c",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Callers to this function will check this.",
+      "parentUuid": "04cafddd_6fec21de",
       "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +491,24 @@
     },
     {
       "key": {
+        "uuid": "445315fd_b075b8df",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c6c9d8_851b4245",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04cafddd_26b896b1",
         "filename": "drivers/input/mouse/cyapa_gen3.c",
         "patchSetId": 1
@@ -268,6 +520,24 @@
       "writtenOn": "2014-07-02T22:15:52Z",
       "side": 1,
       "message": "All of these ifs should use symbolic constants for the register indices and values. To keep things readable, maybe introduce helper variables or make reg_data a packed struct so we can get rid of the indices altogether.",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04cafddd_1b404f47",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Thanks for the highlight, I will use symblic constants for the register indices and values.",
+      "parentUuid": "04cafddd_26b896b1",
       "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +561,24 @@
     },
     {
       "key": {
+        "uuid": "e4c6c9d8_6e3a5ee1",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "The cyapa_gen3_state_parse() function is just to detect the what state the trackpad running, it doesn\u0027t care if the previous state is same or not as the corrent detected state.\nIf the state is not reqired, then the caller will wait/retry/command the trackpad device to the reqired state.\nSo when this function has determined one of a exact state, then we think is done successfully, so return success.",
+      "parentUuid": "84498d4f_b2c220cb",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04cafddd_4f0a05af",
         "filename": "drivers/input/mouse/cyapa_gen3.c",
         "patchSetId": 1
@@ -302,6 +590,24 @@
       "writtenOn": "2014-07-02T22:15:52Z",
       "side": 1,
       "message": "u16 reserved __always_unused",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c6c9d8_2e17c65f",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04cafddd_4f0a05af",
       "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -325,6 +631,24 @@
     },
     {
       "key": {
+        "uuid": "445315fd_9070b4f0",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c6c9d8_ae429b73",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c6c9d8_85afc2b6",
         "filename": "drivers/input/mouse/cyapa_gen3.c",
         "patchSetId": 1
@@ -336,6 +660,24 @@
       "writtenOn": "2014-07-02T22:15:52Z",
       "side": 1,
       "message": "use member names (like in default_ops)",
+      "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "445315fd_70a35027",
+        "filename": "drivers/input/mouse/cyapa_gen3.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1000425
+      },
+      "writtenOn": "2014-07-04T01:44:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4c6c9d8_85afc2b6",
       "revId": "94a5934bbd75ee4d5af8a4f0bcfb393125c98a38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
