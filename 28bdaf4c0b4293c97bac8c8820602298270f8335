@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "643739c4_7e8dd5db",
+        "filename": "arch/arm64/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2014-07-08T00:36:38Z",
+      "side": 1,
+      "message": "This should define _132_ SOC instead and the clk driver should get another line in the makefile to build the t124 clock driver for 132.",
+      "revId": "28bdaf4c0b4293c97bac8c8820602298270f8335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
