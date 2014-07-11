@@ -28,6 +28,11 @@ Optional properties:
   Boolean. Indicate MIC1/2 input and LOUT1/2/3 outputs are differential,
   rather than single-ended.
 
+- realtek,dmic2-clk-pin
+  Select which pin to use as DMIC2 clock
+    0 - Use DMIC1 clock pin for DMIC2
+    1 - Use GPIO5 pin for DMIC2
+
 - realtek,gpio-config
   Array of six 8bit elements that configures GPIO.
     0 - floating (reset value)
@@ -42,6 +47,20 @@ Optional properties:
 - realtek,jd3-gpio
   Configures GPIO Mic Jack detection 2 and 3.
   Select 0 ~ 3 as OFF, GPIO4, GPIO5 and GPIO6 respectively.
+
+- realtek,micbias1-vdd-3v3
+  Boolean. Use 3.3V MICBIAS1 VDD instead of the default 1.8V.
+
+- realtek,internal-dacref-en
+  Boolean. Select codec internal 1.8V as DACREF source optionally.
+
+- realtek,pdm-clk-div
+  Select 0/1/2/3 as PDM clock divider 1/2/4/3 respectively.
+  PDM clock = system clock / PDM clock divider
+
+- realtek,asrc-en
+  Boolean. Indicate the Asynchronous Sample Rate Converter
+  function should be enabled for I2S1 with 48K sample rate and 24M MCLK.
 
 Pins on the device (for linking into audio routes):
 
@@ -75,4 +94,7 @@ rt5677 {
 	realtek,in1-differential = "true";
 	realtek,gpio-config = /bits/ 8  <0 0 0 0 0 2>;   /* pull up GPIO6 */
 	realtek,jd2-gpio = <3>;  /* Enables Jack detection for GPIO6 */
+	realtek,micbias1-vdd-3v3 = "true";  /* Use 3.3V MICBIAS1 VDD */
+	realtek,pdm_clk_div = <1>;  /* PDM clock = system clock / 2 */
+	realtek,asrc-en = "true";
 };
