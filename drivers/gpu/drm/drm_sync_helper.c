@@ -134,8 +134,8 @@ static void reservation_cb_work(struct work_struct *pwork)
 	 * calling the callback, because the callback may free
 	 * structure containing rcb and work_struct
 	 */
-	complete(&rcb->compl);
 	reservation_cb_cleanup(rcb);
+	complete(&rcb->compl);
 	if (rcb->func)
 		rcb->func(rcb, rcb->context);
 }
