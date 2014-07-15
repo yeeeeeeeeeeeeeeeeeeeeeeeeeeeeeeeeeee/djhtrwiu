@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9e8d0cd_5c709de9",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-07-15T01:54:50Z",
+      "side": 1,
+      "message": "I\u0027m guessing this will get deleted",
+      "revId": "b88330e5cb219011c7f0d39d161293696c5a137f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99cbb865_c57dac39",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-07-15T01:54:50Z",
+      "side": 1,
+      "message": "why do we call these a15s ?",
+      "revId": "b88330e5cb219011c7f0d39d161293696c5a137f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99cbb865_0588740e",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-07-15T01:54:50Z",
+      "side": 1,
+      "message": "maybe a12 gic is compatible with a15 gic?",
+      "revId": "b88330e5cb219011c7f0d39d161293696c5a137f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
