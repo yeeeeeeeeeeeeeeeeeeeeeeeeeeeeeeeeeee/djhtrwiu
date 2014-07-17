@@ -3359,6 +3359,9 @@ static int rt5677_probe(struct snd_soc_codec *codec)
 	/* ASRC Clock Source for Stereo1 ADC = clk_i2s1_asrc */
 	regmap_write(rt5677->regmap, RT5677_ASRC_5, 0x1000);
 
+	/* HP_AMP_SHDN_L: drive GPIO2 high */
+	regmap_write(rt5677->regmap, RT5677_GPIO_CTRL2, (1<<4) | (1<<5));
+
 	return 0;
 }
 
