@@ -23,6 +23,7 @@
 #include <drm/drm_sync_helper.h>
 #endif
 
+#include "exynos_drm_cursor.h"
 #include "exynos_drm_debugfs.h"
 #include "exynos_drm_drv.h"
 #include "exynos_drm_fbdev.h"
@@ -124,6 +125,13 @@ static int exynos_drm_load(struct drm_device *dev, unsigned long flags)
 			1 << exynos_drm_pipe_from_crtc(private->vidi_crtc);
 
 	/*
+	 * initialize cursor.
+	 */
+	ret = exynos_drm_cursor_init(dev);
+	if (ret)
+		goto err_cursor_init_cleanup;
+
+	/*
 	 * enable drm irq mode.
 	 * - with irq_enabled = 1, we can use the vblank feature.
 	 *
@@ -155,6 +163,8 @@ err_vblank:
 	drm_vblank_cleanup(dev);
 err_drm_device:
 	exynos_drm_device_unregister(dev);
+err_cursor_init_cleanup:
+	exynos_drm_cursor_fini(dev);
 err_mode_config_cleanup:
 	drm_mode_config_cleanup(dev);
 	drm_release_iommu_mapping(dev);
@@ -172,6 +182,7 @@ static int exynos_drm_unload(struct drm_device *dev)
 
 	exynos_drm_fbdev_fini(dev);
 	exynos_drm_device_unregister(dev);
+	exynos_drm_cursor_fini(dev);
 	drm_vblank_cleanup(dev);
 	drm_kms_helper_poll_fini(dev);
 	drm_mode_config_cleanup(dev);

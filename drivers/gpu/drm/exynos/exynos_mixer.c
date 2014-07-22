@@ -35,6 +35,7 @@
 
 #include <drm/exynos_drm.h>
 
+#include "exynos_drm_cursor.h"
 #include "exynos_drm_drv.h"
 #include "exynos_drm_fb.h"
 #include "exynos_drm_gem.h"
@@ -47,6 +48,7 @@
 
 #define MIXER_WIN_NR		3
 #define MIXER_DEFAULT_WIN	0
+#define MIXER_CURSOR_WIN	1
 
 static const uint32_t plane_formats[] = {
 	DRM_FORMAT_XRGB8888,
@@ -1385,10 +1387,28 @@ static void mixer_crtc_destroy(struct drm_crtc *crtc)
 {
 }
 
+static int mixer_crtc_cursor_set(struct drm_crtc *crtc, struct drm_file *file,
+		uint32_t handle, uint32_t width, uint32_t height)
+{
+	struct mixer_context *ctx = to_mixer_ctx(crtc);
+	struct exynos_drm_plane *plane = &ctx->planes[MIXER_CURSOR_WIN];
+	return exynos_crtc_cursor_set(crtc, file, handle, width, height,
+			&plane->base);
+}
+
+static int mixer_crtc_cursor_move(struct drm_crtc *crtc, int x, int y)
+{
+	struct mixer_context *ctx = to_mixer_ctx(crtc);
+	struct exynos_drm_plane *plane = &ctx->planes[MIXER_CURSOR_WIN];
+	return exynos_crtc_cursor_move(crtc, x, y, &plane->base);
+}
+
 static const struct drm_crtc_funcs mixer_crtc_funcs = {
 	.set_config	= mixer_crtc_set_config,
 	.page_flip	= mixer_crtc_page_flip,
 	.destroy	= mixer_crtc_destroy,
+	.cursor_set	= mixer_crtc_cursor_set,
+	.cursor_move	= mixer_crtc_cursor_move,
 };
 
 struct drm_crtc *mixer_get_crtc_from_dev(struct drm_device *dev)
@@ -1441,12 +1461,16 @@ static int mixer_subdrv_probe(struct drm_device *drm_dev, struct device *dev)
 	for (i = 0; i < MIXER_WIN_NR; i++) {
 		struct exynos_drm_plane *exynos_plane = &mixer_ctx->planes[i];
 		struct drm_plane *plane = &exynos_plane->base;
-
+		enum drm_plane_type plane_type;
+		if (i == MIXER_DEFAULT_WIN)
+			plane_type = DRM_PLANE_TYPE_PRIMARY;
+		else if (i == MIXER_CURSOR_WIN)
+			plane_type = DRM_PLANE_TYPE_CURSOR;
+		else
+			plane_type = DRM_PLANE_TYPE_OVERLAY;
 		ret = drm_universal_plane_init(drm_dev, plane,
 			1 << mixer_ctx->pipe, &mixer_plane_funcs, plane_formats,
-			ARRAY_SIZE(plane_formats),
-			i == MIXER_DEFAULT_WIN ? DRM_PLANE_TYPE_PRIMARY
-				: DRM_PLANE_TYPE_OVERLAY);
+			ARRAY_SIZE(plane_formats), plane_type);
 		if (ret) {
 			DRM_ERROR("Init plane %d failed (ret=%d)\n", i, ret);
 			goto err;

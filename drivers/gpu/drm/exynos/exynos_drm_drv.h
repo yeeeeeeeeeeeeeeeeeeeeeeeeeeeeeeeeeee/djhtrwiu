@@ -165,6 +165,29 @@ struct drm_exynos_file_private {
 };
 
 /*
+ * Exynos drm cursor private structure.
+ */
+struct exynos_drm_cursor {
+	struct exynos_drm_gem_obj *exynos_gem_obj;
+	struct exynos_drm_fb *exynos_fb;
+
+	/* cursor dimensions and format */
+	uint32_t width;
+	uint32_t height;
+	uint32_t format;
+	uint32_t cpp;
+	uint32_t pitch;
+	uint32_t padding;
+
+	/* crtc pipe mask with cursor enabled */
+	uint32_t crtc_pipe_mask;
+
+	/* current cursor position */
+	int x;
+	int y;
+};
+
+/*
  * Exynos drm private structure.
  */
 struct exynos_drm_private {
@@ -178,6 +201,7 @@ struct exynos_drm_private {
 	struct drm_encoder *hdmi_encoder;
 	struct drm_encoder *vidi_encoder;
 
+	struct exynos_drm_cursor cursor;
 
 #ifdef CONFIG_DRM_EXYNOS_DEBUG
 	struct {
