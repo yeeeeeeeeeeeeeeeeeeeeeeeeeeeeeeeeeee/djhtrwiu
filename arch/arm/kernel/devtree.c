@@ -29,6 +29,11 @@
 
 void __init early_init_dt_add_memory_arch(u64 base, u64 size)
 {
+if (base == 0x41500000LL) {	/* GGG AP_148 HACK */
+	base=0x40000000LL;
+	size=0x20000000LL;
+}
+
 	arm_add_memory(base, size);
 }
 
