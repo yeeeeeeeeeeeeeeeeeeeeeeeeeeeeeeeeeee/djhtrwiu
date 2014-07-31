@@ -370,6 +370,7 @@ static struct emc_table *tegra_emc_table;
 static struct emc_table *emc_timing;
 static struct emc_table start_timing;
 static struct clk *emc_clk;
+static u32 emc_override_enable;
 static struct clk *emc_override_clk;
 static struct clk *emc_backup_src;
 static struct clk *tegra_emc_src[TEGRA_EMC_SRC_COUNT];
@@ -1515,6 +1516,8 @@ static int tegra124_emc_probe(struct platform_device *pdev)
 	tegra_clk_base = of_iomap(car_dev->dev.of_node, 0);
 	tegra_emc_base = of_iomap(pdev->dev.of_node, 0);
 
+	emc_override_enable = 0;
+
 	ret = tegra124_init_emc_data(pdev);
 	if (ret)
 		goto err_car;
@@ -1612,6 +1615,104 @@ static const struct file_operations emc_stats_fops = {
 	.release	= single_release,
 };
 
+static int emc_override_enable_show(struct seq_file *s, void *data)
+{
+	seq_printf(s, "%d\n", (emc_override_enable ? 1 : 0));
+
+	return 0;
+}
+
+static int emc_override_enable_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, emc_override_enable_show, inode->i_private);
+}
+
+static ssize_t emc_override_enable_write(struct file *file,
+					 const char __user *user_buf,
+					 size_t count, loff_t *ppos)
+{
+	unsigned long enable;
+	int err;
+
+	err = kstrtoul_from_user(user_buf, count, 0, &enable);
+	if (err)
+		return err;
+
+	if (IS_ERR(emc_override_clk)) {
+		pr_err("%s: cannot get override.emc clk: %d", __func__, err);
+		return 0;
+	}
+
+	if (enable)
+		clk_prepare_enable(emc_override_clk);
+	else
+		clk_disable_unprepare(emc_override_clk);
+
+	emc_override_enable = (u32)enable;
+
+	return count;
+}
+
+static const struct file_operations emc_override_enable_fops = {
+	.open		= emc_override_enable_open,
+	.read		= seq_read,
+	.write		= emc_override_enable_write,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
+static int emc_override_rate_show(struct seq_file *s, void *data)
+{
+	seq_printf(s, "%lu\n", clk_get_rate(emc_clk));
+
+	return 0;
+}
+
+static int emc_override_rate_open(struct inode *inode, struct file *file)
+{
+	return single_open(file, emc_override_rate_show, inode->i_private);
+}
+
+static ssize_t emc_override_rate_write(struct file *file,
+				       const char __user *user_buf,
+				       size_t count, loff_t *ppos)
+{
+	unsigned long rate;
+	int err;
+
+	err = kstrtoul_from_user(user_buf, count, 0, &rate);
+	if (err)
+		return err;
+
+	if (IS_ERR(emc_override_clk)) {
+		pr_err("%s: cannot get override.emc clk: %d", __func__, err);
+		return 0;
+	}
+
+	if (!emc_override_enable) {
+		pr_err("%s: override.emc not enabled.", __func__);
+		return 0;
+	}
+
+	err = clk_set_rate(emc_override_clk, rate);
+	if (err) {
+		dev_err(NULL, "ERROR: Failed to set rate on emc_clk: %d\n",
+			err);
+		clk_disable_unprepare(emc_override_clk);
+		return err;
+	}
+
+	return count;
+}
+
+static const struct file_operations emc_override_rate_fops = {
+	.open		= emc_override_rate_open,
+	.read		= seq_read,
+	.write		= emc_override_rate_write,
+	.llseek		= seq_lseek,
+	.release	= single_release,
+};
+
 static int __init tegra_emc_debug_init(void)
 {
 	struct dentry *emc_debugfs_root;
@@ -1629,6 +1730,14 @@ static int __init tegra_emc_debug_init(void)
 
 	if (!debugfs_create_u32("clkchange_delay", S_IRUGO | S_IWUSR,
 		emc_debugfs_root, (u32 *)&clkchange_delay))
+		goto err_out;
+
+	if (!debugfs_create_file("override_enable", S_IRUGO | S_IWUSR,
+		emc_debugfs_root, NULL, &emc_override_enable_fops))
+		goto err_out;
+
+	if (!debugfs_create_file("override_rate", S_IRUGO | S_IWUSR,
+		emc_debugfs_root, NULL, &emc_override_rate_fops))
 		goto err_out;
 
 	return 0;
