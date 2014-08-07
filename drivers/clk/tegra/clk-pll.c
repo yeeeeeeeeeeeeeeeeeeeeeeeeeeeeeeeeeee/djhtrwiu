@@ -266,19 +266,24 @@ static void _clk_pll_enable(struct clk_hw *hw)
 	struct tegra_clk_pll *pll = to_clk_pll(hw);
 	u32 val;
 
+	SPCLK(hw, "\n");
 	clk_pll_enable_lock(pll);
 
 	val = pll_readl_base(pll);
+	SPCLK(hw, "val=%x\n", val);
 	if (pll->params->flags & TEGRA_PLL_BYPASS)
 		val &= ~PLL_BASE_BYPASS;
 	val |= PLL_BASE_ENABLE;
+	SPCLK(hw, "val=%x\n", val);
 	pll_writel_base(val, pll);
 
 	if (pll->params->flags & TEGRA_PLLM) {
 		val = readl_relaxed(pll->pmc + PMC_PLLP_WB0_OVERRIDE);
 		val |= PMC_PLLP_WB0_OVERRIDE_PLLM_ENABLE;
+		SPCLK(hw, "val=%x\n", val);
 		writel_relaxed(val, pll->pmc + PMC_PLLP_WB0_OVERRIDE);
 	}
+	SPCLK(hw, "\n");
 }
 
 static void _clk_pll_disable(struct clk_hw *hw)
@@ -305,6 +310,7 @@ static int clk_pll_enable(struct clk_hw *hw)
 	unsigned long flags = 0;
 	int ret;
 
+	SPCLK(hw, "\n");
 	if (pll->lock)
 		spin_lock_irqsave(pll->lock, flags);
 
@@ -323,6 +329,7 @@ static void clk_pll_disable(struct clk_hw *hw)
 	struct tegra_clk_pll *pll = to_clk_pll(hw);
 	unsigned long flags = 0;
 
+	SPCLK(hw, "\n");
 	if (pll->lock)
 		spin_lock_irqsave(pll->lock, flags);
 
@@ -569,6 +576,7 @@ static int clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
 	unsigned long flags = 0;
 	int ret = 0;
 
+	SPCLK(hw, "\n");
 	if (pll->params->flags & TEGRA_PLL_FIXED) {
 		if (rate != pll->params->fixed_rate) {
 			pr_err("%s: Can not change %s fixed rate %lu to %lu\n",
@@ -606,6 +614,7 @@ static long clk_pll_round_rate(struct clk_hw *hw, unsigned long rate,
 	struct tegra_clk_pll *pll = to_clk_pll(hw);
 	struct tegra_clk_pll_freq_table cfg;
 
+	SPCLK(hw, "\n");
 	if (pll->params->flags & TEGRA_PLL_FIXED)
 		return pll->params->fixed_rate;
 
@@ -629,36 +638,49 @@ static unsigned long clk_pll_recalc_rate(struct clk_hw *hw,
 	u64 rate = parent_rate;
 	int pdiv;
 
+	SPCLK(hw, "\n");
 	val = pll_readl_base(pll);
 
-	if ((pll->params->flags & TEGRA_PLL_BYPASS) && (val & PLL_BASE_BYPASS))
-		return parent_rate;
+	if ((pll->params->flags & TEGRA_PLL_BYPASS) && (val & PLL_BASE_BYPASS)) {
 
+		SPCLK(hw, "parent_rate=%lx\n", parent_rate);
+		return parent_rate;
+	}
+
+	SPCLK(hw, "\n");
 	if ((pll->params->flags & TEGRA_PLL_FIXED) &&
 			!(val & PLL_BASE_OVERRIDE)) {
 		struct tegra_clk_pll_freq_table sel;
+		SPCLK(hw, "\n");
 		if (_get_table_rate(hw, &sel, pll->params->fixed_rate,
 					parent_rate)) {
 			pr_err("Clock %s has unknown fixed frequency\n",
 			       __clk_get_name(hw->clk));
 			BUG();
 		}
+		SPCLK(hw, "fixed_rate=%ld\n", pll->params->fixed_rate);
 		return pll->params->fixed_rate;
 	}
 
+	SPCLK(hw, "\n");
 	_get_pll_mnp(pll, &cfg);
 
 	pdiv = _hw_to_p_div(hw, cfg.p);
 	if (pdiv < 0) {
+		SPCLK(hw, "pdiv=%d\n", pdiv);
 		WARN_ON(1);
 		pdiv = 1;
 	}
 
+	SPCLK(hw, "pdiv=%d\n", pdiv);
 	cfg.m *= pdiv;
 
 	rate *= cfg.n;
+
+	SPCLK(hw, "rate=%lld m=%d\n", rate, cfg.m);
 	do_div(rate, cfg.m);
 
+	SPCLK(hw, "rate=%lld\n", rate);
 	return rate;
 }
 

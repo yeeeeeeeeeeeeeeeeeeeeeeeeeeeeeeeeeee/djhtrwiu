@@ -65,26 +65,36 @@ static int clk_periph_enable(struct clk_hw *hw)
 	struct tegra_clk_periph_gate *gate = to_clk_periph_gate(hw);
 	unsigned long flags = 0;
 
+	SPCLK(hw, "\n");
 	spin_lock_irqsave(&periph_ref_lock, flags);
 
+	SPCLK(hw, "num=%d refcnt=%d\n", gate->clk_num, gate->enable_refcnt[gate->clk_num]);
 	gate->enable_refcnt[gate->clk_num]++;
 	if (gate->enable_refcnt[gate->clk_num] > 1) {
+	SPCLK(hw, "\n");
 		spin_unlock_irqrestore(&periph_ref_lock, flags);
 		return 0;
 	}
 
+	SPCLK(hw, "bit=%x base=%p reg=%x addr=%p\n", periph_clk_to_bit(gate),
+		gate->clk_base, gate->regs->enb_set_reg,
+		gate->clk_base + (gate->regs->enb_set_reg));
 	write_enb_set(periph_clk_to_bit(gate), gate);
 	udelay(2);
 
 	if (!(gate->flags & TEGRA_PERIPH_NO_RESET) &&
 	    !(gate->flags & TEGRA_PERIPH_MANUAL_RESET)) {
+		SPCLK(hw, "rst=%x rst_reg=%x bit=%x\n", read_rst(gate),
+			gate->regs->rst_reg, periph_clk_to_bit(gate));
 		if (read_rst(gate) & periph_clk_to_bit(gate)) {
+			SPCLK(hw, "\n");
 			udelay(5); /* reset propogation delay */
 			write_rst_clr(periph_clk_to_bit(gate), gate);
 		}
 	}
 
 	if (gate->flags & TEGRA_PERIPH_WAR_1005168) {
+		SPCLK(hw, "\n");
 		writel_relaxed(0, gate->clk_base + LVL2_CLK_GATE_OVRE);
 		writel_relaxed(BIT(22), gate->clk_base + LVL2_CLK_GATE_OVRE);
 		udelay(1);
@@ -92,6 +102,7 @@ static int clk_periph_enable(struct clk_hw *hw)
 	}
 
 	spin_unlock_irqrestore(&periph_ref_lock, flags);
+	SPCLK(hw, "\n");
 
 	return 0;
 }
@@ -101,6 +112,7 @@ static void clk_periph_disable(struct clk_hw *hw)
 	struct tegra_clk_periph_gate *gate = to_clk_periph_gate(hw);
 	unsigned long flags = 0;
 
+	SPCLK(hw, "\n");
 	spin_lock_irqsave(&periph_ref_lock, flags);
 
 	gate->enable_refcnt[gate->clk_num]--;

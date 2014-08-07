@@ -48,9 +48,12 @@ static int clk_pll_out_enable(struct clk_hw *hw)
 	if (pll_out->lock)
 		spin_lock_irqsave(pll_out->lock, flags);
 
+	SPCLK(hw, "reg=%p enb=%d rst=%d\n", pll_out->reg, pll_out->enb_bit_idx, pll_out->rst_bit_idx);
 	val = readl_relaxed(pll_out->reg);
 
+	SPCLK(hw, "val=%x\n", val);
 	val |= (pll_out_enb(pll_out) | pll_out_rst(pll_out));
+	SPCLK(hw, "new_val=%x\n", val);
 
 	writel_relaxed(val, pll_out->reg);
 	udelay(2);

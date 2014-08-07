@@ -112,7 +112,9 @@ static int clk_frac_div_set_rate(struct clk_hw *hw, unsigned long rate,
 	unsigned long flags = 0;
 	u32 val;
 
+	SPCLK(hw, "rate=%ld parent_rate=%ld\n", rate, parent_rate);
 	div = get_div(divider, rate, parent_rate);
+	SPCLK(hw, "div=%d\n", div);
 	if (div < 0)
 		return div;
 
@@ -120,6 +122,7 @@ static int clk_frac_div_set_rate(struct clk_hw *hw, unsigned long rate,
 		spin_lock_irqsave(divider->lock, flags);
 
 	val = readl_relaxed(divider->reg);
+	SPCLK(hw, "val=%x\n", val);
 	val &= ~(div_mask(divider) << divider->shift);
 	val |= div << divider->shift;
 
@@ -133,6 +136,7 @@ static int clk_frac_div_set_rate(struct clk_hw *hw, unsigned long rate,
 	if (divider->flags & TEGRA_DIVIDER_FIXED)
 		val |= pll_out_override(divider);
 
+	SPCLK(hw, "new_val=%x\n", val);
 	writel_relaxed(val, divider->reg);
 
 	if (divider->lock)

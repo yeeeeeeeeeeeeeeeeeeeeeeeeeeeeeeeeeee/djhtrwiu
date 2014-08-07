@@ -97,6 +97,7 @@ static int clk_periph_enable(struct clk_hw *hw)
 	const struct clk_ops *gate_ops = periph->gate_ops;
 	struct clk_hw *gate_hw = &periph->gate.hw;
 
+	SPCLK(hw, "\n");
 	gate_hw->clk = hw->clk;
 
 	return gate_ops->enable(gate_hw);
@@ -108,6 +109,7 @@ static void clk_periph_disable(struct clk_hw *hw)
 	const struct clk_ops *gate_ops = periph->gate_ops;
 	struct clk_hw *gate_hw = &periph->gate.hw;
 
+	SPCLK(hw, "\n");
 	gate_ops->disable(gate_hw);
 }
 

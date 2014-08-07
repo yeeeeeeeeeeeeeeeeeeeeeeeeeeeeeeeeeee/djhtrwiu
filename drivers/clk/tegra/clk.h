@@ -20,6 +20,15 @@
 #include <linux/clk-provider.h>
 #include <linux/clkdev.h>
 
+#define SPCLK_ENABLE 0
+
+#if SPCLK_ENABLE
+#define SPCLK(h,f,...) pr_err("spclk: %s: %d: %s: " f, __func__, __LINE__, \
+				__clk_get_name(h->clk), ##__VA_ARGS__)
+#else
+#define SPCLK(h,f,...)
+#endif
+
 /**
  * struct tegra_clk_sync_source - external clock source from codec
  *
