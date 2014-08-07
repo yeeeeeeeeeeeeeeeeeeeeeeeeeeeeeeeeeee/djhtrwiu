@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6dbe336_dd890b15",
+        "filename": "arch/arm/boot/dts/rk3288-pinky.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-07T18:26:50Z",
+      "side": 1,
+      "message": "nit: why is this in a separate clause?  Combine below",
+      "revId": "d5d634bf37fdb98876e1136ab1cc4453e48f6f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56202fde_ced8372b",
+        "filename": "arch/arm/boot/dts/rk3288-pinky.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-07T18:26:50Z",
+      "side": 1,
+      "message": "nit: remove blank line?",
+      "revId": "d5d634bf37fdb98876e1136ab1cc4453e48f6f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6dbe336_7d555785",
+        "filename": "arch/arm/boot/dts/rk3288-pinky.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-07T18:26:50Z",
+      "side": 1,
+      "message": "My schematics show this pin as SD_EN.  Am I confused?  GPIO7_C5, right?\n\nI\u0027d guess that the camera is VCC33_CCD.  That comes straight from rk808.  VSWOUT1.",
+      "revId": "d5d634bf37fdb98876e1136ab1cc4453e48f6f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56202fde_2ea2b383",
+        "filename": "arch/arm/boot/dts/rk3288-pinky.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-07T18:26:50Z",
+      "side": 1,
+      "message": "On EVB Heiko wanted to match the schematics in terms of supply names.  Maybe we should do the same here?  On EVB we had the pinctrl name match the pin name.  \n\nOf course, that trusts the HW guys not to change things on us.\n\nThat would make the node reference:\n\n vcc5_host1: vcc5-host1-regulator {\n   ...\n   pinctrl-0 \u003d \u003c\u0026usb1_pwr_en\u003e;\n   ...\n   regulator-name \u003d \"vcc5_host1\";\n };",
+      "revId": "d5d634bf37fdb98876e1136ab1cc4453e48f6f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6dbe336_dd63cb67",
+        "filename": "arch/arm/boot/dts/rk3288-pinky.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-07T18:26:50Z",
+      "side": 1,
+      "message": "Same comments as with host1.",
+      "revId": "d5d634bf37fdb98876e1136ab1cc4453e48f6f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56202fde_6e778b14",
+        "filename": "arch/arm/boot/dts/rk3288-pinky.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-07T18:26:50Z",
+      "side": 1,
+      "message": "Not what my schematic show.  Mine shows as gpio 7_10.  Pin GPIO7_B2, right?",
+      "revId": "d5d634bf37fdb98876e1136ab1cc4453e48f6f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56202fde_ae706319",
+        "filename": "arch/arm/boot/dts/rk3288-pinky.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-07T18:26:50Z",
+      "side": 1,
+      "message": "Adjust this section to match changes requested above.",
+      "revId": "d5d634bf37fdb98876e1136ab1cc4453e48f6f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
