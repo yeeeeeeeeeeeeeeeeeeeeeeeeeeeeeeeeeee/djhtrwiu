@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6e89fcd_0bbfa9e6",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "nit: blank line before \"memory\"",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96b467df_0efc1b80",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "Technically cd-gpios isn\u0027t needed (since we\u0027re on the real CD line), but I actually like it better since it matches what\u0027s we\u0027ll be doing on rev1.\n\nnit: I tried to keep this sorted alphabetically.  Can you insert cd-gpios in the right place?",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6e5ebf4_4fac5d8d",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "I _think_ you need a different pinctrl here.  You meed sdmmc_cd to be defined as a GPIO.  I believe you\u0027d want to create a new pinmux entry called sdmmc_cd_gpio.",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_4bb2911d",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "I think you still want disable-wp here",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_6b966d3d",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "Do we need a copyright by Google here?  Maybe steal from peach-pit?\n\nNote: we don\u0027t want the \"(c)\" part of the copyright notice these days...",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_ab7f952f",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "nit: blank line.",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_ebfefd79",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "I could\u0027ve sworn that these were active low.  I notice that both have external pullups, so active low sounds right there too.",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_6bc82d5c",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "nit: keep sorted alphabetically?",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_6b0bcdf8",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "Need pinmux for your two GPIOs.  Take out sdmmc_cd and add in sdmmc_cd_gpio and sdmmc_wp_gpio entries (that you define yourself).",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96b467df_ce65c397",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "I\u0027m about 99% certain that you don\u0027t need the slot node at all if there are no attributes.  It\u0027s going away upstream anyway.  Let\u0027s just take it out.",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96b467df_0ebdfb9c",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "Should we make \"status \u003d \"okay\"\" for other i2c busses we have, so we can at least try talking to devices?",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6e5ebf4_efbfe994",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "We really only need uart2 to be enabled on our board, unless there\u0027s a reason to have the others.",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6e5ebf4_4fd0dddf",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "nit: I think were supposed to have a blank line between these.  At least that matches rk3288.dtsi",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6e5ebf4_6fc5991c",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-08T17:44:06Z",
+      "side": 1,
+      "message": "I\u0027ve marked the dwc2 stuff for landing.  Do you think we should add dwc2 here?  Could even add dr_mode for the OTG port if you\u0027ve tested it.",
+      "revId": "5109190ac3b3b422860a57bd86f238688ace96a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
