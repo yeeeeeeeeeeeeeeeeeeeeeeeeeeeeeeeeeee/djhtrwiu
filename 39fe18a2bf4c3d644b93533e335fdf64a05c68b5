@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6e5ebf4_c16f66c4",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4587,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T03:16:28Z",
+      "side": 1,
+      "message": "comment not part of the original commit",
+      "range": {
+        "startLine": 4570,
+        "startChar": 0,
+        "endLine": 4587,
+        "endChar": 3
+      },
+      "revId": "39fe18a2bf4c3d644b93533e335fdf64a05c68b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96b467df_a0897e67",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T03:16:28Z",
+      "side": 1,
+      "message": "I think you can just use drm_atomic_plane_set_property directly here and avoid the new function.",
+      "range": {
+        "startLine": 481,
+        "startChar": 17,
+        "endLine": 481,
+        "endChar": 47
+      },
+      "revId": "39fe18a2bf4c3d644b93533e335fdf64a05c68b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_82ff1e41",
+        "filename": "drivers/gpu/drm/exynos/exynos_drm_fimd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T03:16:28Z",
+      "side": 1,
+      "message": "I think you can just use drm_atomic_crtc_set_property directly here and avoid the new function.",
+      "range": {
+        "startLine": 1021,
+        "startChar": 19,
+        "endLine": 1021,
+        "endChar": 41
+      },
+      "revId": "39fe18a2bf4c3d644b93533e335fdf64a05c68b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_a2e33aaa",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T03:16:28Z",
+      "side": 1,
+      "message": "drm_atomic_plane_set_property",
+      "range": {
+        "startLine": 1058,
+        "startChar": 17,
+        "endLine": 1058,
+        "endChar": 41
+      },
+      "revId": "39fe18a2bf4c3d644b93533e335fdf64a05c68b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96b467df_c0867256",
+        "filename": "drivers/gpu/drm/exynos/exynos_mixer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T03:16:28Z",
+      "side": 1,
+      "message": "drm_atomic_crtc_set_property",
+      "range": {
+        "startLine": 1417,
+        "startChar": 19,
+        "endLine": 1417,
+        "endChar": 42
+      },
+      "revId": "39fe18a2bf4c3d644b93533e335fdf64a05c68b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96b467df_a0725eaf",
+        "filename": "drivers/gpu/drm/gma500/cdv_intel_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1777,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T03:16:28Z",
+      "side": 1,
+      "message": "This struct is not part of the original commit",
+      "range": {
+        "startLine": 1772,
+        "startChar": 0,
+        "endLine": 1777,
+        "endChar": 2
+      },
+      "revId": "39fe18a2bf4c3d644b93533e335fdf64a05c68b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96b467df_006a2ab3",
+        "filename": "include/drm/drm_crtc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T03:16:28Z",
+      "side": 1,
+      "message": "These cursor coords are not part of the original commit",
+      "range": {
+        "startLine": 481,
+        "startChar": 1,
+        "endLine": 483,
+        "endChar": 14
+      },
+      "revId": "39fe18a2bf4c3d644b93533e335fdf64a05c68b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6e89fcd_a20c1acf",
+        "filename": "include/drm/drm_crtc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T03:16:28Z",
+      "side": 1,
+      "message": "These 2 functions are not part of the original commit",
+      "range": {
+        "startLine": 1137,
+        "startChar": 0,
+        "endLine": 1138,
+        "endChar": 44
+      },
+      "revId": "39fe18a2bf4c3d644b93533e335fdf64a05c68b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6e5ebf4_a1a09abf",
+        "filename": "include/drm/drm_crtc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1198,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2014-08-08T03:16:28Z",
+      "side": 1,
+      "message": "These 2 functions are not part of the original commit",
+      "range": {
+        "startLine": 1197,
+        "startChar": 0,
+        "endLine": 1198,
+        "endChar": 66
+      },
+      "revId": "39fe18a2bf4c3d644b93533e335fdf64a05c68b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
