@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "966aa764_ad0f6902",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-13T04:34:04Z",
+      "side": 1,
+      "message": "Comment about why bus width 1?",
+      "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b67b2b36_b45d6626",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-13T04:34:04Z",
+      "side": 1,
+      "message": "Technically if we let \u003chttps://chromium-review.googlesource.com/#/c/210388/3\u003e land first we could remove the \"slot@0\" bit here and skip an extra CL...",
+      "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b64deb11_b0c7be4c",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-13T04:34:04Z",
+      "side": 1,
+      "message": "nit: why an extra blank line here?",
+      "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b64deb11_b0a01e92",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-13T04:34:04Z",
+      "side": 1,
+      "message": "Crossing fingers that we can use width 4 here, but I guess starting with 1 is a good idea...",
+      "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b67b2b36_346ad6b4",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-13T04:34:04Z",
+      "side": 1,
+      "message": "A comment about why both cd and cd_gpio are here might be warranted.",
+      "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b67b2b36_74705ea8",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-13T04:34:04Z",
+      "side": 1,
+      "message": "Want to add USB host here?",
+      "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
