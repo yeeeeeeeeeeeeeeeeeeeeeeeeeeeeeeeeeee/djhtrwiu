@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b64deb11_700db6c8",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-08-13T05:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966aa764_ad0f6902",
+      "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b67b2b36_b45d6626",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "b67b2b36_7454dedf",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-08-13T05:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b67b2b36_b45d6626",
+      "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b64deb11_b0c7be4c",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2014-08-13T04:34:04Z",
       "side": 1,
       "message": "nit: why an extra blank line here?",
+      "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b67b2b36_542e827b",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-08-13T05:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b64deb11_b0c7be4c",
       "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "b64deb11_10a79293",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-08-13T05:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b67b2b36_346ad6b4",
+      "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b67b2b36_74705ea8",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
         "patchSetId": 5
@@ -98,6 +170,24 @@
       "writtenOn": "2014-08-13T04:34:04Z",
       "side": 1,
       "message": "Want to add USB host here?",
+      "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b64deb11_b0ab3e5c",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-08-13T05:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b67b2b36_74705ea8",
       "revId": "4903b25cc6f5520399ab7e7da719e97dc5921f3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
