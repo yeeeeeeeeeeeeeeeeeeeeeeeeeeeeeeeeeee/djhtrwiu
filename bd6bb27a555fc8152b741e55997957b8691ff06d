@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b64deb11_6afe2716",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-08-13T00:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d0433d_496b5129",
+      "revId": "bd6bb27a555fc8152b741e55997957b8691ff06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76ea93f0_2057143c",
         "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2014-08-11T23:29:15Z",
       "side": 1,
       "message": "Include _both_ sdmmc_cd_gpio and sdmmc_cd here.  I don\u0027t think things will work otherwise.",
+      "revId": "bd6bb27a555fc8152b741e55997957b8691ff06d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56166fdd_520434a3",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-08-13T00:39:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76ea93f0_2057143c",
       "revId": "bd6bb27a555fc8152b741e55997957b8691ff06d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
