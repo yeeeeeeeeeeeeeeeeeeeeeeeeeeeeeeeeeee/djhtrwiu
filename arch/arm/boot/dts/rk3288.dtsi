@@ -130,6 +130,8 @@
 	spi0: spi@ff110000 {
 		compatible = "rockchip,rk3066-spi";
 		reg = <0xff110000 0x1000>;
+		dmas = <&dmac2 11>, <&dmac2 12>;
+		dma-names = "tx", "rx";
 		#address-cells = <1>;
 		#size-cells = <0>;
 		interrupts = <GIC_SPI 44 IRQ_TYPE_LEVEL_HIGH>;
@@ -143,6 +145,8 @@
 	spi1: spi@ff120000 {
 		compatible = "rockchip,rk3066-spi";
 		reg = <0xff120000 0x1000>;
+		dmas = <&dmac2 13>, <&dmac2 14>;
+		dma-names = "tx", "rx";
 		#address-cells = <1>;
 		#size-cells = <0>;
 		interrupts = <GIC_SPI 45 IRQ_TYPE_LEVEL_HIGH>;
@@ -156,6 +160,8 @@
 	spi2: spi@ff130000 {
 		compatible = "rockchip,rk3066-spi";
 		reg = <0xff130000 0x1000>;
+		dmas = <&dmac2 15>, <&dmac2 16>;
+		dma-names = "tx", "rx";
 		#address-cells = <1>;
 		#size-cells = <0>;
 		interrupts = <GIC_SPI 46 IRQ_TYPE_LEVEL_HIGH>;
