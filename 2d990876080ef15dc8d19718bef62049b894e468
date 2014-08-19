@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13296985_97d20ede",
+        "filename": "drivers/spi/spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-08-19T19:52:07Z",
+      "side": 1,
+      "message": "It seems like you are trying to double the ms here.\n\nWould this be better as \"ms \u003d 2 * ms + 100;\" ?",
+      "revId": "2d990876080ef15dc8d19718bef62049b894e468",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
