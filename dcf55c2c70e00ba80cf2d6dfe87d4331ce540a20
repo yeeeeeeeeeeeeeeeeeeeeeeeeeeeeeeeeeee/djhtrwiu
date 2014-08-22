@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93b479df_bacd316e",
+        "filename": "drivers/i2c/busses/i2c-rk3x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-22T15:52:53Z",
+      "side": 1,
+      "message": "I do not think we should be using \u0027unlikely\u0027 here. If a box has a device using larger transfers that we\u0027l be hitting this branch quite often.",
+      "revId": "dcf55c2c70e00ba80cf2d6dfe87d4331ce540a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
