@@ -51,6 +51,24 @@
       "revId": "dcf55c2c70e00ba80cf2d6dfe87d4331ce540a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ae8194_58c25d17",
+        "filename": "drivers/i2c/busses/i2c-rk3x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-08-22T16:08:25Z",
+      "side": 1,
+      "message": "I\u0027d rather drop unlikelys TBH.",
+      "parentUuid": "13f169a2_42bd42c2",
+      "revId": "dcf55c2c70e00ba80cf2d6dfe87d4331ce540a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
