@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "73d0e50f_84280873",
+        "filename": "drivers/i2c/busses/i2c-rk3x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-22T16:02:29Z",
+      "side": 1,
+      "message": "Also here",
+      "revId": "dcf55c2c70e00ba80cf2d6dfe87d4331ce540a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93b479df_bacd316e",
         "filename": "drivers/i2c/busses/i2c-rk3x.c",
         "patchSetId": 1
@@ -13,6 +30,24 @@
       "writtenOn": "2014-08-22T15:52:53Z",
       "side": 1,
       "message": "I do not think we should be using \u0027unlikely\u0027 here. If a box has a device using larger transfers that we\u0027l be hitting this branch quite often.",
+      "revId": "dcf55c2c70e00ba80cf2d6dfe87d4331ce540a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13f169a2_42bd42c2",
+        "filename": "drivers/i2c/busses/i2c-rk3x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-08-22T16:02:29Z",
+      "side": 1,
+      "message": "I wondered about that too.  In general I was always told that \"unlikely\" meant that it was massively unlikely and only really used when someone has done profiling and proved that \"unlikely\" was actually helpful.\n\n...but this matches what\u0027s already in the driver, so I didn\u0027t insist...",
+      "parentUuid": "93b479df_bacd316e",
       "revId": "dcf55c2c70e00ba80cf2d6dfe87d4331ce540a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
