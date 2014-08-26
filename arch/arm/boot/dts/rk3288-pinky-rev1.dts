@@ -169,6 +169,16 @@
 	};
 };
 
+&spi2 {
+	status = "okay";
+
+	spiflash@0 {
+		compatible = "spidev";
+		spi-max-frequency = <50000000>;
+		reg = <0>;
+	};
+};
+
 &i2c0 {
 	status = "okay";
 
@@ -350,6 +360,11 @@
 };
 
 &pinctrl {
+	pcfg_pull_up_drv_12ma: pcfg-pull-up-drv-12ma {
+		bias-pull-up;
+		drive-strength = <12>;
+	};
+
 	backlight {
 		bl_en: bl-en {
 			rockchip,pins = <7 2 RK_FUNC_GPIO &pcfg_pull_none>;
@@ -381,6 +396,21 @@
 
 		sdmmc_wp_gpio: sdmmc-wp-gpio {
 			rockchip,pins = <7 10 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
+
+	spi2 {
+		spi2_clk: spi2-clk {
+			rockchip,pins = <8 6 RK_FUNC_1 &pcfg_pull_up_drv_12ma>;
+		};
+		spi2_tx: spi2-tx {
+			rockchip,pins = <8 9 RK_FUNC_1 &pcfg_pull_up_drv_12ma>;
+		};
+		spi2_rx: spi2-rx {
+			rockchip,pins = <8 8 RK_FUNC_1 &pcfg_pull_up_drv_12ma>;
+		};
+		spi2_cs0: spi2-cs0 {
+			rockchip,pins = <8 7 RK_FUNC_1 &pcfg_pull_up_drv_12ma>;
 		};
 	};
 
