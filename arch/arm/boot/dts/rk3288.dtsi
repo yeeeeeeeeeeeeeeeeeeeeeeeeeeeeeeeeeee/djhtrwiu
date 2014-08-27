@@ -41,11 +41,31 @@
 	cpus {
 		#address-cells = <1>;
 		#size-cells = <0>;
-
-		cpu@500 {
+		enable-method = "rockchip,rk3288-smp";
+		cpu0: cpu@500 {
 			device_type = "cpu";
 			compatible = "arm,cortex-a12";
 			reg = <0x500>;
+			operating-points = <
+				/* kHz uV */
+				126000  850000
+				216000  850000
+				312000  850000
+				408000  850000
+				504000  875000
+				600000  900000
+				696000  950000
+				816000  1000000
+				1008000 1050000
+				1200000 1100000
+				1416000 1150000
+				1512000 1200000
+				1608000 1225000
+				1704000 1250000
+				1800000 1300000
+				>;
+			clock-latency = <40000>;
+			clocks = <&cru SCLK_ARM>;
 		};
 		cpu@501 {
 			device_type = "cpu";
@@ -830,6 +850,40 @@
 				rockchip,pins = <7 23 RK_FUNC_3 &pcfg_pull_none>;
 			};
 		};
+	};
+
+	edp: edp@ff970000 {
+		compatible = "rockchip,rk3288-edp";
+		reg = <0xff970000 0x4000>;
+		interrupts = <GIC_SPI 98 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&cru SCLK_EDP>, <&cru SCLK_EDP_24M>, <&cru PCLK_EDP_CTRL>;
+		rockchip,grf = <&grf>;
+		clock-names = "clk_edp", "clk_edp_24m", "pclk_edp";
+		resets = <&cru 111>;
+		reset-names = "edp";
+		status = "disabled";
+	};
+
+	vopb: vopb@ff930000 {
+		compatible = "rockchip,rk3288-vopb";
+		reg = <0xff930000 0x19c>;
+		interrupts = <GIC_SPI 15 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&cru ACLK_VOP0>, <&cru DCLK_VOP0>, <&cru HCLK_VOP0>;
+		clock-names = "aclk_vop", "dclk_vop", "hclk_vop";
+
+		rockchip,iommu = <&vopb_mmu>;
+		status = "disabled";
+	};
+
+	vopl: vopl@ff940000 {
+		compatible = "rockchip,rk3288-vopl";
+		reg = <0xff940000 0x19c>;
+		interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&cru ACLK_VOP1>, <&cru DCLK_VOP1>, <&cru HCLK_VOP1>;
+		clock-names = "aclk_vop", "dclk_vop", "hclk_vop";
+
+		rockchip,iommu = <&vopl_mmu>;
+		status = "disabled";
 	};
 
 	vopb_mmu: vopb_mmu {
