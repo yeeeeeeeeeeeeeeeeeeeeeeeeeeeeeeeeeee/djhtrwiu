@@ -19,7 +19,7 @@
 		reg = <0x0 0x80000000>;
 	};
 
-	backlight {
+	backlight: backlight {
 		compatible = "pwm-backlight";
 		brightness-levels = <
 			  0   1   2   3   4   5   6   7
@@ -102,6 +102,14 @@
 		regulator-name = "vcc5_host2";
 		regulator-always-on;
 		regulator-boot-on;
+	};
+
+	panel: panel {
+		/* compatible ="cnm,n116bgeea2","simple-panel"; */
+		compatible ="panel,n116bge","simple-panel";
+		status = "okay";
+		enable-gpios = <&gpio7 15 GPIO_ACTIVE_HIGH>;
+		backlight = <&backlight>;
 	};
 };
 
@@ -374,4 +382,21 @@
 &usb_otg {
 	dr_mode = "host";
 	status = "okay";
+};
+
+&edp {
+	status = "okay";
+	rockchip,panel = <&panel>;
+};
+
+&vopb {
+	status = "okay";
+};
+
+&vopl {
+	status = "okay";
+};
+
+&cpu0 {
+	cpu0-supply = <&vdd_cpu>;
 };
