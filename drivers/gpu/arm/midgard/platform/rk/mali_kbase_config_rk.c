@@ -21,6 +21,7 @@
 #include <linux/ump-common.h>
 #endif				/* CONFIG_UMP */
 #include <platform/rk/mali_kbase_platform.h>
+#include <platform/rk/mali_kbase_dvfs.h>
 #include <linux/pm_runtime.h>
 #include <linux/suspend.h>
 
@@ -97,7 +98,11 @@
  * r0p0-15dev0 and KBASE_CONFIG_ATTR_ earlier
  */
 #define KBASE_VE_CPU_SPEED_FUNC                 (NULL)
-
+static int mali_pm_notifier(struct notifier_block *nb,
+						unsigned long event, void *cmd);
+static struct notifier_block mali_pm_nb = {
+	.notifier_call = mali_pm_notifier
+};
 #ifndef CONFIG_OF
 static kbase_io_resources io_resources = {
 	.job_irq_number = 38,
@@ -109,14 +114,43 @@ static kbase_io_resources io_resources = {
 };
 #endif
 
+static int mali_pm_notifier(struct notifier_block *nb,
+						unsigned long event, void *cmd)
+{
+	int err = NOTIFY_OK;
+
+	switch (event) {
+	case PM_SUSPEND_PREPARE:
+#ifdef CONFIG_MALI_MIDGARD_DVFS
+			/*pr_info("%s,PM_SUSPEND_PREPARE\n", __func__);*/
+			if (kbase_platform_dvfs_enable(false,
+				p_mali_dvfs_infotbl[0].clock) != MALI_TRUE)
+				err = NOTIFY_BAD;
+#endif
+			break;
+	case PM_POST_SUSPEND:
+#ifdef CONFIG_MALI_MIDGARD_DVFS
+			/*pr_info("%s,PM_POST_SUSPEND\n", __func__);*/
+			if (kbase_platform_dvfs_enable(true,
+				p_mali_dvfs_infotbl[0].clock) != MALI_TRUE)
+				err = NOTIFY_BAD;
+#endif
+			break;
+	default:
+			break;
+	}
+	return err;
+}
 /*
  * rk3288 hardware specific initialization
  */
 mali_bool kbase_platform_rk_init(kbase_device *kbdev)
 {
-	if (MALI_ERROR_NONE == kbase_platform_init(kbdev))
+	if (MALI_ERROR_NONE == kbase_platform_init(kbdev)) {
+		if (register_pm_notifier(&mali_pm_nb))
+			return MALI_FALSE;
 		return MALI_TRUE;
-
+	}
 	return MALI_FALSE;
 }
 
@@ -125,6 +159,10 @@ mali_bool kbase_platform_rk_init(kbase_device *kbdev)
 */
 void kbase_platform_rk_term(kbase_device *kbdev)
 {
+	unregister_pm_notifier(&mali_pm_nb);
+#ifdef CONFIG_MALI_MIDGARD_DEBUG_SYS
+	kbase_platform_remove_sysfs_file(kbdev->dev);
+#endif				/* CONFIG_MALI_MIDGARD_DEBUG_SYS */
 	kbase_platform_term(kbdev);
 }
 
@@ -172,7 +210,10 @@ mali_error kbase_device_runtime_init(struct kbase_device *kbdev)
 {
 	pm_suspend_ignore_children(kbdev->dev, true);
 	pm_runtime_enable(kbdev->dev);
-
+#ifdef CONFIG_MALI_MIDGARD_DEBUG_SYS
+	if (kbase_platform_create_sysfs_file(kbdev->dev))
+		return MALI_ERROR_FUNCTION_FAILED;
+#endif				/* CONFIG_MALI_MIDGARD_DEBUG_SYS */
 	return MALI_ERROR_NONE;
 }
 
@@ -183,18 +224,44 @@ void kbase_device_runtime_disable(struct kbase_device *kbdev)
 
 static int pm_callback_runtime_on(kbase_device *kbdev)
 {
+#ifdef CONFIG_MALI_MIDGARD_DVFS
+	struct rk_context *platform =
+			(struct rk_context *)kbdev->platform_context;
+#endif
 	kbase_platform_power_on(kbdev);
 
 	kbase_platform_clock_on(kbdev);
-
+#ifdef CONFIG_MALI_MIDGARD_DVFS
+	if (platform->dvfs_enabled) {
+		if (kbase_platform_dvfs_enable(true,
+			p_mali_dvfs_infotbl[MALI_DVFS_STEP-1].clock)
+			!= MALI_TRUE)
+			return -EPERM;
+	} else {
+		if (kbase_platform_dvfs_enable(false,
+					MALI_DVFS_CURRENT_FREQ) != MALI_TRUE)
+			return -EPERM;
+	}
+#endif
 	return 0;
 }
 
 static void pm_callback_runtime_off(kbase_device *kbdev)
 {
+#ifdef CONFIG_MALI_MIDGARD_DVFS
+	struct rk_context *platform =
+			(struct rk_context *)kbdev->platform_context;
+#endif
 
 	kbase_platform_clock_off(kbdev);
 	kbase_platform_power_off(kbdev);
+#ifdef CONFIG_MALI_MIDGARD_DVFS
+	if (platform->dvfs_enabled) {
+		if (kbase_platform_dvfs_enable(false,
+				p_mali_dvfs_infotbl[0].clock) != MALI_TRUE)
+			dev_dbg(kbdev->dev, "[err] disabling dvfs is faled\n");
+	}
+#endif
 }
 
 static kbase_pm_callback_conf pm_callbacks = {

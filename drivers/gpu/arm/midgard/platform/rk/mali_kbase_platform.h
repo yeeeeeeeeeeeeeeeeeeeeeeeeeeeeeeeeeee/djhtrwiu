@@ -24,11 +24,21 @@ struct rk_context {
 #if 0
 	struct clk *mali_pd;
 #endif
+#ifdef CONFIG_MALI_MIDGARD_DVFS
+	/*To calculate utilization for x sec */
+	int time_tick;
+	int utilisation;
+	u32 time_busy;
+	u32 time_idle;
+	bool dvfs_enabled;
+#endif
 };
 int mali_dvfs_clk_set(struct clk *node, unsigned long rate);
 
 /* All things that are needed for the Linux port. */
 int kbase_platform_cmu_pmu_control(struct kbase_device *kbdev, int control);
+int kbase_platform_create_sysfs_file(struct device *dev);
+void kbase_platform_remove_sysfs_file(struct device *dev);
 int kbase_platform_is_power_on(void);
 mali_error kbase_platform_init(struct kbase_device *kbdev);
 void kbase_platform_term(kbase_device *kbdev);
