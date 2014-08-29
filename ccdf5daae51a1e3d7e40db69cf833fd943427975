@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f35a15dc_5321a6b8",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-29T01:05:33Z",
+      "side": 1,
+      "message": "I don\u0027t think this if statement cover all case that we need to defer probing.\n\nI suggest we do something like this. What do you think?\n\nif (run protoinfo command and result is v3) {\n  ec is proto v3 \n} else if(run hello command in v2 and succeed) {\n  ec is proto v2\n} else {\n  ec is proto unknown\n}",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 25
+      },
+      "revId": "ccdf5daae51a1e3d7e40db69cf833fd943427975",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
