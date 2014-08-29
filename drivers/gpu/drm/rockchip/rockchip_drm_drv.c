@@ -378,6 +378,12 @@ static int rockchip_drm_init(void)
 	if (ret < 0)
 		goto out_vop;
 
+#ifdef CONFIG_ROCKCHIP_EDP
+	ret = platform_driver_register(&rockchip_edp_driver);
+	if (ret)
+		goto out_edp;
+#endif
+
 	rockchip_drm_pdev = platform_device_register_simple("rockchip-drm", -1,
 							    NULL, 0);
 	if (IS_ERR(rockchip_drm_pdev)) {
@@ -394,6 +400,10 @@ static int rockchip_drm_init(void)
 out_drm_driver:
 	platform_device_unregister(rockchip_drm_pdev);
 out_drm_pdev:
+#ifdef CONFIG_ROCKCHIP_EDP
+	platform_driver_unregister(&rockchip_edp_driver);
+out_edp:
+#endif
 	platform_driver_unregister(&rockchip_vop_platform_driver);
 out_vop:
 
@@ -404,6 +414,9 @@ static void rockchip_drm_exit(void)
 {
 	platform_device_unregister(rockchip_drm_pdev);
 	platform_driver_unregister(&rockchip_drm_platform_driver);
+#ifdef CONFIG_ROCKCHIP_EDP
+	platform_driver_unregister(&rockchip_edp_driver);
+#endif
 	platform_driver_unregister(&rockchip_vop_platform_driver);
 }
 
