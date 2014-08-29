@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d37ef124_ac68b8fb",
+        "filename": "Documentation/devicetree/bindings/arm/rockchip/power_domain.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114314
+      },
+      "writtenOn": "2014-08-29T07:28:24Z",
+      "side": 1,
+      "message": "use tabs instead of space",
+      "revId": "052a68438419de3ab956f251a277be3a81c1907d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
