@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "53e9212a_29d33597",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-29T17:05:16Z",
+      "side": 1,
+      "message": "From ectool code\nhello_params.in_data \u003d 0xa0b0c0d0;\n\nand we need to confirm that\nhello_response.out_data \u003d 0xa1b2c3d4;",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 26
+      },
+      "revId": "86d99efbe3e3f37a6d94c47b85bed4591339af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d357d1b2_adc9a5f3",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-29T17:05:16Z",
+      "side": 1,
+      "message": "Did we allocate enough memory for v2 parameter?",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 12
+      },
+      "revId": "86d99efbe3e3f37a6d94c47b85bed4591339af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93df197f_a849fff5",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2014-08-29T17:05:16Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 11
+      },
+      "revId": "86d99efbe3e3f37a6d94c47b85bed4591339af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93df197f_28e4cfb1",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
