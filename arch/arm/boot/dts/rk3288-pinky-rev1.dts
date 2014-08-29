@@ -404,6 +404,10 @@
 	rockchip,panel = <&panel>;
 };
 
+&hdmi {
+	status = "okay";
+};
+
 &vopb {
 	status = "okay";
 };

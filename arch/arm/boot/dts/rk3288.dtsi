@@ -903,6 +903,16 @@
 		status = "disabled";
 	};
 
+	hdmi: hdmi@ff980000 {
+		compatible = "rockchip,rk32-hdmi";
+		reg = <0xff980000 0x20000>;
+		rockchip,grf = <&grf>;
+		interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&cru  PCLK_HDMI_CTRL>, <&cru SCLK_HDMI_HDCP>;
+		clock-names = "pclk_hdmi", "hdcp_clk_hdmi";
+		status = "disabled";
+	};
+
 	vopb: vopb@ff930000 {
 		compatible = "rockchip,rk3288-vopb";
 		reg = <0xff930000 0x19c>;
