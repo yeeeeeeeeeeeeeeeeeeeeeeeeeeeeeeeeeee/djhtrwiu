@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53b7614c_f60bd8f9",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-29T23:45:11Z",
+      "side": 1,
+      "message": "tegra124-cpufreq.c searches for a regulator \"vdd-cpu\".",
+      "revId": "fbf418710d78d6747963d39b1db61bd55517a9c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53b7614c_d6f9749d",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-08-29T23:45:11Z",
+      "side": 1,
+      "message": "Laurent Dahan previously gave us a value of 750000 for this particular PMIC.  Which value is actually correct here?",
+      "revId": "fbf418710d78d6747963d39b1db61bd55517a9c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
