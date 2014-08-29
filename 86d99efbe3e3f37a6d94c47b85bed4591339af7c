@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d37ef124_426c7b42",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-29T21:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53e9212a_29d33597",
+      "range": {
+        "startLine": 159,
+        "startChar": 1,
+        "endLine": 159,
+        "endChar": 26
+      },
+      "revId": "86d99efbe3e3f37a6d94c47b85bed4591339af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d357d1b2_adc9a5f3",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2014-08-29T17:05:16Z",
       "side": 1,
       "message": "Did we allocate enough memory for v2 parameter?",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 12
+      },
+      "revId": "86d99efbe3e3f37a6d94c47b85bed4591339af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f35a15dc_c2d05a36",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-29T21:46:10Z",
+      "side": 1,
+      "message": "Only SPI uses din/dout for v2. I2C and LPC should be using their v2 codepaths which didn\u0027t use din/dout.\n\ndout needs to be 8 bytes (3 byte header, 4 bytes payload, 1 byte trailing checksum), and it\u0027s initialized to 8 (size of v3 header). Perfect fit!",
+      "parentUuid": "d357d1b2_adc9a5f3",
       "range": {
         "startLine": 163,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f35a15dc_e210f624",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-29T21:46:10Z",
+      "side": 1,
+      "message": "din needs to be 7 bytes (result code, data length, 4 byte response, checksum) + SPI overhead (32 byte preamble) \u003d 39 bytes, and for SPI the initial value is SPI overhead (32) + size of response header (8) + size of proto info (12) \u003d 52 bytes.",
+      "parentUuid": "93df197f_a849fff5",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 11
+      },
+      "revId": "86d99efbe3e3f37a6d94c47b85bed4591339af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93df197f_28e4cfb1",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -82,6 +154,24 @@
       "writtenOn": "2014-08-29T17:02:23Z",
       "side": 1,
       "message": "nit: if (ret \u003d\u003d 0)",
+      "revId": "86d99efbe3e3f37a6d94c47b85bed4591339af7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d37ef124_62fdf77a",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2014-08-29T21:46:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93df197f_28e4cfb1",
       "revId": "86d99efbe3e3f37a6d94c47b85bed4591339af7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
