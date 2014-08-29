@@ -3322,6 +3322,19 @@ static int rt5677_probe(struct snd_soc_codec *codec)
 	regmap_write(rt5677->regmap, RT5677_DIG_MISC, 0x0020);
 	regmap_write(rt5677->regmap, RT5677_PWR_DSP2, 0x0c00);
 
+	/* Enable I2S1 ASRC Function */
+	regmap_write(rt5677->regmap, RT5677_ASRC_1, 0x0001);
+	/*
+	 * Enable DAC ASRC for Stereo DAC
+	 * Enable DMIC ASRC for Stereo1 ADC
+	 * Enable ADC ASRC for Stereo1
+	 */
+	regmap_write(rt5677->regmap, RT5677_ASRC_2, 0x4820);
+	/* ASRC Clock Source for Stereo DAC = clk_i2s1_asrc */
+	regmap_write(rt5677->regmap, RT5677_ASRC_3, 0x1000);
+	/* ASRC Clock Source for Stereo1 ADC = clk_i2s1_asrc */
+	regmap_write(rt5677->regmap, RT5677_ASRC_5, 0x1000);
+
 	return 0;
 }
 
