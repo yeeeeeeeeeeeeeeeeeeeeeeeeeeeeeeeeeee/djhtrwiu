@@ -339,7 +339,7 @@
 		interrupt-parent = <&gpio0>;
 		interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&pmic_int_l>;
+		pinctrl-0 = <&pmic_int_l &global_pwroff>;
 		reg = <0x1b>;
 		rockchip,system-power-controller;
 		wakeup-source;
@@ -367,6 +367,7 @@
 				regulator-max-microvolt = <1350000>;
 				regulator-name = "vdd_arm";
 				regulator-ramp-delay = <2000>;
+				regulator-suspend-mem-disabled;
 			};
 
 			vdd_gpu: DCDC_REG2 {
@@ -376,12 +377,14 @@
 				regulator-max-microvolt = <1250000>;
 				regulator-name = "vdd_gpu";
 				regulator-ramp-delay = <2000>;
+				regulator-suspend-mem-microvolt = <1000000>;
 			};
 
 			vcc135_ddr: DCDC_REG3 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-name = "vcc135_ddr";
+				regulator-suspend-mem-enabled;
 			};
 
 			/*
@@ -397,6 +400,7 @@
 				regulator-min-microvolt = <1800000>;
 				regulator-max-microvolt = <1800000>;
 				regulator-name = "vcc_18";
+				regulator-suspend-mem-microvolt = <1800000>;
 			};
 
 			vcc33_pmuio: LDO_REG1 {
@@ -405,6 +409,7 @@
 				regulator-min-microvolt = <3300000>;
 				regulator-max-microvolt = <3300000>;
 				regulator-name = "vcc33_pmuio";
+				regulator-suspend-mem-microvolt = <3300000>;
 			};
 
 			vdd_10: LDO_REG3 {
@@ -413,6 +418,7 @@
 				regulator-min-microvolt = <1000000>;
 				regulator-max-microvolt = <1000000>;
 				regulator-name = "vdd_10";
+				regulator-suspend-mem-microvolt = <1000000>;
 			};
 
 			vccio_sd: LDO_REG4 {
@@ -421,6 +427,7 @@
 				regulator-min-microvolt = <1800000>;
 				regulator-max-microvolt = <3300000>;
 				regulator-name = "vccio_sd";
+				regulator-suspend-mem-disabled;
 			};
 
 			vcc33_sd: LDO_REG5 {
@@ -429,6 +436,7 @@
 				regulator-min-microvolt = <3300000>;
 				regulator-max-microvolt = <3300000>;
 				regulator-name = "vcc33_sd";
+				regulator-suspend-mem-disabled;
 			};
 
 			vcc18_codec: LDO_REG6 {
@@ -437,6 +445,7 @@
 				regulator-min-microvolt = <1800000>;
 				regulator-max-microvolt = <1800000>;
 				regulator-name = "vcc18_codec";
+				regulator-suspend-mem-disabled;
 			};
 
 			vdd10_lcd_pwren_h: LDO_REG7 {
@@ -445,6 +454,7 @@
 				regulator-min-microvolt = <2500000>;
 				regulator-max-microvolt = <2500000>;
 				regulator-name = "vdd10_lcd_pwren_h";
+				regulator-suspend-mem-disabled;
 			};
 
 			vcc33_ccd: LDO_REG8 {
@@ -453,18 +463,21 @@
 				regulator-min-microvolt = <3300000>;
 				regulator-max-microvolt = <3300000>;
 				regulator-name = "vcc33_ccd";
+				regulator-suspend-mem-disabled;
 			};
 
 			vcc33_lcd: SWITCH_REG1 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-name = "vcc33_lcd";
+				regulator-suspend-mem-disabled;
 			};
 
 			vcc18_lcd: SWITCH_REG2 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-name = "vcc18_lcd";
+				regulator-suspend-mem-disabled;
 			};
 		};
 	};

@@ -18,6 +18,9 @@
 #include <linux/of_address.h>
 #include <dt-bindings/clock/rk3288-cru.h>
 #include "clk.h"
+#include <linux/syscore_ops.h>
+
+static void __iomem *rk3288_cru_base;
 
 #define RK3288_GRF_SOC_CON(x)	(0x244 + x * 4)
 #define RK3288_GRF_SOC_STATUS1	0x284
@@ -761,6 +764,62 @@ static const char *rk3288_critical_clocks[] __initconst = {
 	"aclk_peri",
 };
 
+#ifdef CONFIG_PM_SLEEP
+
+#define RK3288_CLKSEL_NUM	43
+static u32 rk3288_saved_cru_regs[RK3288_CLKSEL_NUM + 1];
+
+/*
+ * cru will be set in maskrom when system wake up from fastboot
+ * mode in suspend,
+ * so the operation is saving the changed regs.
+ * The apll/cpll/gpll will be set into slow mode in maskrom.
+ * It is mean that resume code run in 24m quit slowly!
+ * so we must resume these plls as soon as possible.
+ */
+static int rk3288_clk_suspend(void)
+{
+	int i;
+
+	for (i = 0; i < RK3288_CLKSEL_NUM; i++) {
+		int reg_id = RK3288_CLKSEL_CON(i);
+		rk3288_saved_cru_regs[i] =
+				readl_relaxed(rk3288_cru_base + reg_id);
+	}
+
+	rk3288_saved_cru_regs[RK3288_CLKSEL_NUM] =
+			readl_relaxed(rk3288_cru_base + RK3288_MODE_CON);
+	return 0;
+}
+
+static void rk3288_clk_resume(void)
+{
+	int i;
+
+	for (i = RK3288_CLKSEL_NUM - 1; i >= 0; i--) {
+		int reg_id = RK3288_CLKSEL_CON(i);
+
+		writel_relaxed(rk3288_saved_cru_regs[i] | 0xffff0000,
+			       rk3288_cru_base + reg_id);
+	}
+
+	writel_relaxed(rk3288_saved_cru_regs[RK3288_CLKSEL_NUM] | 0xffff0000,
+		       rk3288_cru_base + RK3288_MODE_CON);
+}
+
+static struct syscore_ops rk3288_clk_syscore_ops = {
+	.suspend = rk3288_clk_suspend,
+	.resume = rk3288_clk_resume,
+};
+
+static void rk3288_clk_sleep_init(void)
+{
+	register_syscore_ops(&rk3288_clk_syscore_ops);
+}
+
+#else /* CONFIG_PM_SLEEP */
+static void rk3288_clk_sleep_init(void) {}
+#endif
 static void __init rk3288_clk_init(struct device_node *np)
 {
 	void __iomem *reg_base;
@@ -771,6 +830,7 @@ static void __init rk3288_clk_init(struct device_node *np)
 		pr_err("%s: could not map cru region\n", __func__);
 		return;
 	}
+	rk3288_cru_base = reg_base;
 
 	rockchip_clk_init(np, reg_base, CLK_NR_CLKS);
 
@@ -809,5 +869,7 @@ static void __init rk3288_clk_init(struct device_node *np)
 				  ROCKCHIP_SOFTRST_HIWORD_MASK);
 
 	rockchip_register_restart_notifier(RK3288_GLB_SRST_FST);
+
+	rk3288_clk_sleep_init();
 }
 CLK_OF_DECLARE(rk3288_cru, "rockchip,rk3288-cru", rk3288_clk_init);
