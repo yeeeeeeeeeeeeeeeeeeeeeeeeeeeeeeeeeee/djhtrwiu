@@ -35,7 +35,7 @@ struct iommu_drvdata {
 	const char *dbgname;
 	void __iomem **res_bases;
 	int activations;
-	rwlock_t lock;
+	spinlock_t lock;
 	struct iommu_domain *domain; /* domain given to iommu_attach_device() */
 	rockchip_iommu_fault_handler_t fault_handler;
 	unsigned long pgtable;

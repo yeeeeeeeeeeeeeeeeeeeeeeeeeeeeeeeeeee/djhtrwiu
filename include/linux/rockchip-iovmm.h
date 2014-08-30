@@ -11,14 +11,14 @@
 #include <linux/atomic.h>
 #include <linux/spinlock.h>
 
-#define IEP_IOMMU_COMPATIBLE_NAME	"rockchip,iep_mmu"
-#define VIP_IOMMU_COMPATIBLE_NAME	"rockchip,vip_mmu"
-#define ISP_IOMMU_COMPATIBLE_NAME	"rockchip,isp_mmu"
-#define VOPB_IOMMU_COMPATIBLE_NAME	"rockchip,vopb_mmu"
-#define VOPL_IOMMU_COMPATIBLE_NAME	"rockchip,vopl_mmu"
+#define IEP_IOMMU_COMPATIBLE_NAME "rockchip,iep_mmu"
+#define VIP_IOMMU_COMPATIBLE_NAME "rockchip,vip_mmu"
+#define ISP_IOMMU_COMPATIBLE_NAME "rockchip,isp_mmu"
+#define VOPB_IOMMU_COMPATIBLE_NAME "rockchip,vopb_mmu"
+#define VOPL_IOMMU_COMPATIBLE_NAME "rockchip,vopl_mmu"
 #define VOP_IOMMU_COMPATIBLE_NAME	"rockchip,vop_mmu"
-#define HEVC_IOMMU_COMPATIBLE_NAME	"rockchip,hevc_mmu"
-#define VPU_IOMMU_COMPATIBLE_NAME	"rockchip,vpu_mmu"
+#define HEVC_IOMMU_COMPATIBLE_NAME "rockchip,hevc_mmu"
+#define VPU_IOMMU_COMPATIBLE_NAME "rockchip,vpu_mmu"
 
 enum rk_iommu_inttype {
 	IOMMU_PAGEFAULT,
@@ -37,10 +37,12 @@ struct iommu_drvdata;
  *			   translated. This is 0 if @itype is IOMMU_BUSERROR.
  */
 typedef int (*rockchip_iommu_fault_handler_t)(struct device *dev,
-					      enum rk_iommu_inttype itype,
-					      unsigned long pgtable_base,
-					      unsigned long fault_addr,
-					      unsigned int status);
+					  enum rk_iommu_inttype itype,
+					  unsigned long pgtable_base,
+					  unsigned long fault_addr,
+					  unsigned int statu
+					  );
+
 
 struct scatterlist;
 struct device;
@@ -67,7 +69,7 @@ void rockchip_iovmm_deactivate(struct device *dev);
  *
  */
 dma_addr_t rockchip_iovmm_map(struct device *dev, struct scatterlist *sg,
-			      off_t offset, size_t size);
+		     off_t offset, size_t size);
 
 /* rockchip_iovmm_unmap() - unmaps the given IO address
  * @dev: the owner of the IO address space where @iova belongs
@@ -78,8 +80,8 @@ dma_addr_t rockchip_iovmm_map(struct device *dev, struct scatterlist *sg,
  */
 void rockchip_iovmm_unmap(struct device *dev, dma_addr_t iova);
 
-/* rockchip_iovmm_map_oto - create one to one mapping for the given physical
- * address.
+/* rockchip_iovmm_map_oto -
+ * create one to one mapping for the given physical address
  * @dev: the owner of the IO address space to map
  * @phys: physical address to map
  * @size: size of the mapping to create
@@ -96,7 +98,7 @@ int rockchip_iovmm_map_oto(struct device *dev, phys_addr_t phys, size_t size);
 void rockchip_iovmm_unmap_oto(struct device *dev, phys_addr_t phys);
 
 void rockchip_iovmm_set_fault_handler(struct device *dev,
-				      rockchip_iommu_fault_handler_t handler);
+				       rockchip_iommu_fault_handler_t handler);
 /** rockchip_iovmm_set_fault_handler() - Fault handler for IOMMUs
  * Called when interrupt occurred by the IOMMUs
  * The device drivers of peripheral devices that has a IOMMU can implement
@@ -134,7 +136,7 @@ static inline int rockchip_iovmm_map_oto(struct device *dev, phys_addr_t phys,
 }
 
 static inline void rockchip_iovmm_unmap_oto(struct device *dev,
-					    phys_addr_t phys)
+					phys_addr_t phys)
 {
 }
 

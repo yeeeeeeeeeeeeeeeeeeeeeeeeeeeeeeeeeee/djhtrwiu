@@ -18,6 +18,7 @@
 #include <linux/memblock.h>
 #include <linux/export.h>
 #include <linux/module.h>
+#include <linux/spinlock.h>
 
 #include <asm/cacheflush.h>
 #include <asm/pgtable.h>
@@ -43,6 +44,9 @@ enum iommu_entry_flags {
 	IOMMU_FLAGS_READ_ALLOCATE = 0x100,
 	IOMMU_FLAGS_MASK = 0x1FF,
 };
+
+#define DTE_ADDR_RAW_RESET 0xCAFEBABE
+#define DET_ADDR_RAW_RESET_RET 0xCAFEB000
 
 #define lv1ent_fault(sent) ((*(sent) & IOMMU_FLAGS_PRESENT) == 0)
 #define lv1ent_page(sent) ((*(sent) & IOMMU_FLAGS_PRESENT) == 1)
@@ -138,35 +142,6 @@ enum iommu_status_bits {
 	IOMMU_STATUS_BIT_STALL_NOT_ACTIVE    = 1 << 31,
 };
 
-/**
- * Size of an MMU page in bytes
- */
-#define IOMMU_PAGE_SIZE 0x1000
-
-/*
- * Size of the address space referenced by a page table page
- */
-#define IOMMU_VIRTUAL_PAGE_SIZE 0x400000 /* 4 MiB */
-
-/**
- * Page directory index from address
- * Calculates the page directory index from the given address
- */
-#define IOMMU_PDE_ENTRY(address) (((address)>>22) & 0x03FF)
-
-/**
- * Page table index from address
- * Calculates the page table index from the given address
- */
-#define IOMMU_PTE_ENTRY(address) (((address)>>12) & 0x03FF)
-
-/**
- * Extract the memory address from an PDE/PTE entry
- */
-#define IOMMU_ENTRY_ADDRESS(value) ((value) & 0xFFFFFC00)
-
-#define INVALID_PAGE ((u32)(~0))
-
 static struct kmem_cache *lv2table_kmem_cache;
 
 static unsigned long *section_entry(unsigned long *pgtable, unsigned long iova)
@@ -179,7 +154,7 @@ static unsigned long *page_entry(unsigned long *sent, unsigned long iova)
 	return (unsigned long *)__va(lv2table_base(sent)) + lv2ent_offset(iova);
 }
 
-static char *iommu_fault_name[IOMMU_FAULTS_NUM] = {
+static const char *iommu_fault_name[IOMMU_FAULTS_NUM] = {
 	"PAGE FAULT",
 	"BUS ERROR",
 	"UNKNOWN FAULT"
@@ -212,7 +187,7 @@ static bool is_iommu_active(struct iommu_drvdata *data)
 	return data->activations > 0;
 }
 
-static void iommu_disable_stall(void __iomem *base)
+static void iommu_disable_stall(struct device *dev, void __iomem *base)
 {
 	int i;
 	u32 mmu_status = __raw_readl(base + IOMMU_REGISTER_STATUS);
@@ -220,7 +195,7 @@ static void iommu_disable_stall(void __iomem *base)
 	if (0 == (mmu_status & IOMMU_STATUS_BIT_PAGING_ENABLED))
 		return;
 	if (mmu_status & IOMMU_STATUS_BIT_PAGE_FAULT_ACTIVE) {
-		pr_err("Aborting MMU disable stall request since it is in pagefault state.\n");
+		dev_err(dev, "Aborting MMU disable stall request since it is in pagefault state.\n");
 		return;
 	}
 	__raw_writel(IOMMU_COMMAND_DISABLE_STALL,
@@ -237,11 +212,11 @@ static void iommu_disable_stall(void __iomem *base)
 			break;
 	}
 	if (IOMMU_REG_POLL_COUNT_FAST == i)
-		pr_err("Disable stall request failed, MMU status is 0x%08X\n",
+		dev_err(dev, "Disable stall request failed, MMU status is 0x%08X\n",
 		       __raw_readl(base + IOMMU_REGISTER_STATUS));
 }
 
-static bool iommu_enable_stall(void __iomem *base)
+static bool iommu_enable_stall(struct device *dev, void __iomem *base)
 {
 	int i;
 
@@ -250,7 +225,7 @@ static bool iommu_enable_stall(void __iomem *base)
 	if (0 == (mmu_status & IOMMU_STATUS_BIT_PAGING_ENABLED))
 		return true;
 	if (mmu_status & IOMMU_STATUS_BIT_PAGE_FAULT_ACTIVE) {
-		pr_err("Aborting MMU stall request since it is in pagefault state.\n");
+		dev_err(dev, "Aborting MMU stall request since it is in pagefault state.\n");
 		return false;
 	}
 	__raw_writel(IOMMU_COMMAND_ENABLE_STALL,
@@ -267,18 +242,18 @@ static bool iommu_enable_stall(void __iomem *base)
 			break;
 	}
 	if (IOMMU_REG_POLL_COUNT_FAST == i) {
-		pr_err("Enable stall request failed, MMU status is 0x%08X\n",
+		dev_err(dev, "Enable stall request failed, MMU status is 0x%08X\n",
 		       __raw_readl(base + IOMMU_REGISTER_STATUS));
 		return false;
 	}
 	if (mmu_status & IOMMU_STATUS_BIT_PAGE_FAULT_ACTIVE) {
-		pr_err("Aborting MMU stall request since it has a pagefault.\n");
+		dev_err(dev, "Aborting MMU stall request since it has a pagefault.\n");
 		return false;
 	}
 	return true;
 }
 
-static bool iommu_enable_paging(void __iomem *base)
+static bool iommu_enable_paging(struct device *dev, void __iomem *base)
 {
 	int i;
 
@@ -291,14 +266,14 @@ static bool iommu_enable_paging(void __iomem *base)
 			break;
 	}
 	if (IOMMU_REG_POLL_COUNT_FAST == i) {
-		pr_err("Enable paging request failed, MMU status is 0x%08X\n",
+		dev_err(dev, "Enable paging request failed, MMU status is 0x%08X\n",
 		       __raw_readl(base + IOMMU_REGISTER_STATUS));
 		return false;
 	}
 	return true;
 }
 
-static bool iommu_disable_paging(void __iomem *base)
+static bool iommu_disable_paging(struct device *dev, void __iomem *base)
 {
 	int i;
 
@@ -311,41 +286,48 @@ static bool iommu_disable_paging(void __iomem *base)
 			break;
 	}
 	if (IOMMU_REG_POLL_COUNT_FAST == i) {
-		pr_err("Disable paging request failed, MMU status is 0x%08X\n",
+		dev_err(dev, "Disable paging request failed, MMU status is 0x%08X\n",
 		       __raw_readl(base + IOMMU_REGISTER_STATUS));
 		return false;
 	}
 	return true;
 }
 
-static void iommu_page_fault_done(void __iomem *base, const char *dbgname)
+static void iommu_page_fault_done(struct device *dev,
+				void __iomem *base, const char *dbgname)
 {
-	pr_info("MMU: %s: Leaving page fault mode\n",
+	dev_dbg(dev, "%s: Leaving page fault mode\n",
 		dbgname);
 	__raw_writel(IOMMU_COMMAND_PAGE_FAULT_DONE,
 		     base + IOMMU_REGISTER_COMMAND);
 }
 
-static bool iommu_zap_tlb(void __iomem *base)
+static bool iommu_zap_tlb(struct device *dev, void __iomem *base)
 {
-	bool stall_success = iommu_enable_stall(base);
+	bool stall_success = iommu_enable_stall(dev, base);
 
 	__raw_writel(IOMMU_COMMAND_ZAP_CACHE,
 		     base + IOMMU_REGISTER_COMMAND);
 	if (!stall_success)
 		return false;
-	iommu_disable_stall(base);
+	iommu_disable_stall(dev, base);
 	return true;
 }
 
-static inline bool iommu_raw_reset(void __iomem *base)
+static inline bool iommu_raw_reset(struct device *dev, void __iomem *base)
 {
 	int i;
+/*
+ * When raw_reset ,we write DTE_ADDR_RAW_RESET to
+ * check if register IOMMU_REGISTER_DTE_ADDR
+ * work well,and the value must DET_ADDR_RAW_RESET_RET
+ * when read from IOMMU_REGISTER_DTE_ADDR after write
+ */
+	__raw_writel(DTE_ADDR_RAW_RESET, base + IOMMU_REGISTER_DTE_ADDR);
 
-	__raw_writel(0xCAFEBABE, base + IOMMU_REGISTER_DTE_ADDR);
-
-	if (!(0xCAFEB000 == __raw_readl(base + IOMMU_REGISTER_DTE_ADDR))) {
-		pr_err("error when %s.\n", __func__);
+	if (!(DET_ADDR_RAW_RESET_RET == __raw_readl(base +
+						IOMMU_REGISTER_DTE_ADDR))) {
+		dev_err(dev, "Error when raw reset\n");
 		return false;
 	}
 	__raw_writel(IOMMU_COMMAND_HARD_RESET,
@@ -356,8 +338,8 @@ static inline bool iommu_raw_reset(void __iomem *base)
 			break;
 	}
 	if (IOMMU_REG_POLL_COUNT_FAST == i) {
-		pr_err("%s,Reset request failed, MMU status is 0x%08X\n",
-		       __func__, __raw_readl(base + IOMMU_REGISTER_DTE_ADDR));
+		dev_err(dev, "Reset request failed, MMU status is 0x%08X\n",
+		       __raw_readl(base + IOMMU_REGISTER_DTE_ADDR));
 		return false;
 	}
 	return true;
@@ -368,23 +350,23 @@ static void __iommu_set_ptbase(void __iomem *base, unsigned long pgd)
 	__raw_writel(pgd, base + IOMMU_REGISTER_DTE_ADDR);
 }
 
-static bool iommu_reset(void __iomem *base, const char *dbgname)
+static bool iommu_reset(struct iommu_drvdata *data, void __iomem *base,
+							const char *dbgname)
 {
 	bool err = true;
 
-	err = iommu_enable_stall(base);
-	if (!err) {
-		pr_err("%s:stall failed: %s\n", __func__, dbgname);
+	err = iommu_enable_stall(data->iommu, base);
+	if (!err)
 		return err;
-	}
-	err = iommu_raw_reset(base);
+
+	err = iommu_raw_reset(data->iommu, base);
 	if (err)
 		__raw_writel(IOMMU_INTERRUPT_PAGE_FAULT |
 			     IOMMU_INTERRUPT_READ_BUS_ERROR,
 			     base+IOMMU_REGISTER_INT_MASK);
-	iommu_disable_stall(base);
+	iommu_disable_stall(data->iommu, base);
 	if (!err)
-		pr_err("%s: failed: %s\n", __func__, dbgname);
+		dev_err(data->iommu, "IOMMU reset failed: %s\n", dbgname);
 	return err;
 }
 
@@ -399,9 +381,9 @@ static void set_fault_handler(struct iommu_drvdata *data,
 {
 	unsigned long flags;
 
-	write_lock_irqsave(&data->lock, flags);
+	spin_lock_irqsave(&data->lock, flags);
 	data->fault_handler = handler;
-	write_unlock_irqrestore(&data->lock, flags);
+	spin_unlock_irqrestore(&data->lock, flags);
 }
 
 static int default_fault_handler(struct device *dev,
@@ -413,24 +395,25 @@ static int default_fault_handler(struct device *dev,
 	struct iommu_drvdata *data = dev_get_drvdata(dev->archdata.iommu);
 
 	if (!data) {
-		pr_err("%s,iommu device not assigned yet\n", __func__);
+		dev_dbg(data->iommu, "IOMMU device not assigned yet\n");
 		return 0;
 	}
 	if ((itype >= IOMMU_FAULTS_NUM) || (itype < IOMMU_PAGEFAULT))
 		itype = IOMMU_FAULT_UNKNOWN;
 
 	if (itype == IOMMU_BUSERROR)
-		pr_err("%s occured at 0x%lx(Page table base: 0x%lx)\n",
+		dev_err(data->iommu, "%s occured at 0x%lx(Page table base: 0x%lx)\n",
 		       iommu_fault_name[itype], fault_addr, pgtable_base);
 
 	if (itype == IOMMU_PAGEFAULT)
-		pr_err("IOMMU:Page fault detected at 0x%lx from bus id %d of type %s on %s\n",
+		dev_err(data->iommu,
+			"IOMMU:Page fault detected at 0x%lx from bus id %d of type %s on %s\n",
 		       fault_addr,
 		       (status >> 6) & 0x1F,
 		       (status & 32) ? "write" : "read",
 		       data->dbgname);
 
-	pr_err("Generating Kernel OOPS... because it is unrecoverable.\n");
+	dev_err(data->iommu, "Generating Kernel OOPS... because it is unrecoverable.\n");
 
 	BUG();
 
@@ -488,11 +471,12 @@ static irqreturn_t rockchip_iommu_irq(int irq, void *dev_id)
 	u32 int_status;
 	u32 fault_address;
 	int i, ret = 0;
+	unsigned long flags;
 
-	read_lock(&data->lock);
+	spin_lock_irqsave(&data->lock, flags);
 
 	if (!is_iommu_active(data)) {
-		read_unlock(&data->lock);
+		spin_unlock_irqrestore(&data->lock, flags);
 		return IRQ_HANDLED;
 	}
 	pdev = to_platform_device(data->iommu);
@@ -506,60 +490,66 @@ static irqreturn_t rockchip_iommu_irq(int irq, void *dev_id)
 	if (i == data->num_res_irq) {
 		itype = IOMMU_FAULT_UNKNOWN;
 	} else {
-		int_status = __raw_readl(data->res_bases[i] +
+		for (i = 0; i < data->num_res_mem; i++) {
+			int_status = __raw_readl(data->res_bases[i] +
 					 IOMMU_REGISTER_INT_STATUS);
 
-		if (int_status != 0) {
-			/*mask status*/
-			__raw_writel(0x00, data->res_bases[i] +
+			if (int_status != 0) {
+				/*mask status*/
+				__raw_writel(0x00, data->res_bases[i] +
 				     IOMMU_REGISTER_INT_MASK);
 
-			rawstat = __raw_readl(data->res_bases[i] +
+				rawstat = __raw_readl(data->res_bases[i] +
 					      IOMMU_REGISTER_INT_RAWSTAT);
 
-			if (rawstat & IOMMU_INTERRUPT_PAGE_FAULT) {
-				fault_address = __raw_readl(data->res_bases[i] +
-				IOMMU_REGISTER_PAGE_FAULT_ADDR);
-				itype = IOMMU_PAGEFAULT;
-			} else if (rawstat & IOMMU_INTERRUPT_READ_BUS_ERROR) {
-				itype = IOMMU_BUSERROR;
-			} else {
-				goto out;
-			}
-			dump_pagetbl(fault_address,
+				if (rawstat & IOMMU_INTERRUPT_PAGE_FAULT) {
+					fault_address =
+					__raw_readl(data->res_bases[i] +
+					IOMMU_REGISTER_PAGE_FAULT_ADDR);
+					itype = IOMMU_PAGEFAULT;
+				} else if (rawstat &
+					IOMMU_INTERRUPT_READ_BUS_ERROR) {
+					itype = IOMMU_BUSERROR;
+				} else {
+					continue;
+				}
+				dump_pagetbl(fault_address,
 				     __raw_readl(data->res_bases[i] +
 				     IOMMU_REGISTER_DTE_ADDR));
-		} else {
-			goto out;
-		}
-	}
+			} else {
+				continue;
+			}
 
-	if (data->fault_handler) {
-		unsigned long base = __raw_readl(data->res_bases[i] +
+			if (data->fault_handler) {
+				unsigned long base =
+					__raw_readl(data->res_bases[i] +
 						 IOMMU_REGISTER_DTE_ADDR);
-		status = __raw_readl(data->res_bases[i] +
+				status = __raw_readl(data->res_bases[i] +
 				     IOMMU_REGISTER_STATUS);
-		ret = data->fault_handler(data->dev, itype, base,
-					  fault_address, status);
-	}
+				ret = data->fault_handler(data->dev,
+					itype, base, fault_address, status);
+			}
 
-	if (!ret && (itype != IOMMU_FAULT_UNKNOWN)) {
-		if (IOMMU_PAGEFAULT == itype) {
-			iommu_zap_tlb(data->res_bases[i]);
-			iommu_page_fault_done(data->res_bases[i],
-					      data->dbgname);
-			__raw_writel(IOMMU_INTERRUPT_PAGE_FAULT |
+			if (!ret && (itype != IOMMU_FAULT_UNKNOWN)) {
+				if (IOMMU_PAGEFAULT == itype) {
+					iommu_zap_tlb(data->iommu,
+						data->res_bases[i]);
+					iommu_page_fault_done(data->iommu,
+					data->res_bases[i], data->dbgname);
+					__raw_writel(
+						IOMMU_INTERRUPT_PAGE_FAULT |
 				     IOMMU_INTERRUPT_READ_BUS_ERROR,
 				     data->res_bases[i] +
 				     IOMMU_REGISTER_INT_MASK);
-		}
-	} else {
-		pr_err("(%s) %s is not handled.\n",
+				}
+			} else {
+			dev_err(data->iommu, "(%s) %s is not handled.\n",
 		       data->dbgname, iommu_fault_name[itype]);
+			}
+		}
 	}
 
-out:
-	read_unlock(&data->lock);
+	spin_unlock_irqrestore(&data->lock, flags);
 
 	return IRQ_HANDLED;
 }
@@ -570,25 +560,41 @@ static bool __rockchip_iommu_disable(struct iommu_drvdata *data)
 	int i;
 	bool disabled = false;
 
-	write_lock_irqsave(&data->lock, flags);
+	spin_lock_irqsave(&data->lock, flags);
 
 	if (!set_iommu_inactive(data))
 		goto finish;
 
-	for (i = 0; i < data->num_res_mem; i++)
-		iommu_disable_paging(data->res_bases[i]);
+	for (i = 0; i < data->num_res_mem; i++) {
+		bool status;
+		status = iommu_enable_stall(data->iommu, data->res_bases[i]);
+		if (status) {
+			status = iommu_disable_paging(data->iommu,
+						data->res_bases[i]);
+			if (!status) {
+				iommu_disable_stall(data->iommu,
+						data->res_bases[i]);
+				goto finish;
+			}
+		} else {
+			dev_err(data->iommu, "Enable stall failed\n");
+			goto finish;
+		}
+		iommu_disable_stall(data->iommu, data->res_bases[i]);
+	}
 
 	disabled = true;
 	data->pgtable = 0;
 	data->domain = NULL;
 finish:
-	write_unlock_irqrestore(&data->lock, flags);
+	spin_unlock_irqrestore(&data->lock, flags);
 
-	if (disabled)
-		pr_info("(%s) Disabled\n", data->dbgname);
-	else
-		pr_info("(%s) %d times left to be disabled\n",
+	if (disabled) {
+		dev_info(data->iommu, "(%s) Disabled\n", data->dbgname);
+	} else {
+		dev_info(data->iommu, "(%s) %d times left to be disabled\n",
 			data->dbgname, data->activations);
+	}
 
 	return disabled;
 }
@@ -605,8 +611,9 @@ static int __rockchip_iommu_enable(struct iommu_drvdata *data,
 {
 	int i, ret = 0;
 	unsigned long flags;
+	bool enabled = false;
 
-	write_lock_irqsave(&data->lock, flags);
+	spin_lock_irqsave(&data->lock, flags);
 
 	if (!set_iommu_active(data)) {
 		if (WARN_ON(pgtable != data->pgtable)) {
@@ -616,7 +623,7 @@ static int __rockchip_iommu_enable(struct iommu_drvdata *data,
 			ret = 1;
 		}
 
-		pr_info("(%s) Already enabled\n", data->dbgname);
+		dev_info(data->iommu, "(%s) Already enabled\n", data->dbgname);
 		goto finish;
 	}
 
@@ -625,25 +632,33 @@ static int __rockchip_iommu_enable(struct iommu_drvdata *data,
 	for (i = 0; i < data->num_res_mem; i++) {
 		bool status;
 
-		status = iommu_enable_stall(data->res_bases[i]);
+		status = iommu_enable_stall(data->iommu, data->res_bases[i]);
 		if (status) {
 			__iommu_set_ptbase(data->res_bases[i], pgtable);
 			__raw_writel(IOMMU_COMMAND_ZAP_CACHE,
 				     data->res_bases[i] +
 				     IOMMU_REGISTER_COMMAND);
-		}
-		__raw_writel(IOMMU_INTERRUPT_PAGE_FAULT |
+			__raw_writel(IOMMU_INTERRUPT_PAGE_FAULT |
 			     IOMMU_INTERRUPT_READ_BUS_ERROR,
 			     data->res_bases[i]+IOMMU_REGISTER_INT_MASK);
-		iommu_enable_paging(data->res_bases[i]);
-		iommu_disable_stall(data->res_bases[i]);
+			status = iommu_enable_paging(data->iommu,
+						data->res_bases[i]);
+			if (!status)
+				goto finish;
+			iommu_disable_stall(data->iommu, data->res_bases[i]);
+		}
+		goto finish;
 	}
 
+	enabled = true;
 	data->domain = domain;
 
-	pr_info("(%s) Enabled\n", data->dbgname);
 finish:
-	write_unlock_irqrestore(&data->lock, flags);
+	spin_unlock_irqrestore(&data->lock, flags);
+	if (enabled)
+		dev_info(data->iommu, "(%s) Enabled\n", data->dbgname);
+	else
+		dev_info(data->iommu, "(%s) Not enabled\n", data->dbgname);
 
 	return ret;
 }
@@ -663,21 +678,21 @@ void rockchip_iommu_tlb_invalidate(struct device *dev)
 	unsigned long flags;
 	struct iommu_drvdata *data = dev_get_drvdata(dev->archdata.iommu);
 
-	read_lock_irqsave(&data->lock, flags);
+	spin_lock_irqsave(&data->lock, flags);
 	if (is_iommu_active(data)) {
 		int i;
 
 		for (i = 0; i < data->num_res_mem; i++) {
-			if (!iommu_zap_tlb(data->res_bases[i]))
-				pr_err("%s,invalidating TLB failed\n",
+			if (!iommu_zap_tlb(data->iommu, data->res_bases[i]))
+				dev_err(data->iommu, "%s,invalidating TLB failed\n",
 				       data->dbgname);
 		}
 	} else {
-		pr_info("(%s) Disabled. Skipping invalidating TLB.\n",
+		dev_info(data->iommu, "(%s) Disabled. Skipping invalidating TLB.\n",
 			data->dbgname);
 	}
 
-	read_unlock_irqrestore(&data->lock, flags);
+	spin_unlock_irqrestore(&data->lock, flags);
 }
 
 static phys_addr_t rockchip_iommu_iova_to_phys(struct iommu_domain *domain,
@@ -762,12 +777,11 @@ static size_t rockchip_iommu_unmap(struct iommu_domain *domain,
 	*ent = 0;
 	size = SPAGE_SIZE;
 	priv->lv2entcnt[lv1ent_offset(iova)] += 1;
-	goto done;
 
 done:
 	/*pr_info("%s:unmap iova 0x%lx/0x%x bytes\n",
-		  __func__, iova,size);
-	*/
+	 *	  __func__, iova,size);
+	 */
 	spin_unlock_irqrestore(&priv->pgtablelock, flags);
 
 	return size;
@@ -797,7 +811,7 @@ static int rockchip_iommu_map(struct iommu_domain *domain, unsigned long iova,
 				  &priv->lv2entcnt[lv1ent_offset(iova)]);
 
 	if (ret) {
-		pr_err("%s: Failed to map iova 0x%lx/0x%x bytes\n", __func__,
+		pr_err("Failed to map iova 0x%lx/0x%x bytes\n",
 		       iova, size);
 	}
 	spin_unlock_irqrestore(&priv->pgtablelock, flags);
@@ -812,9 +826,12 @@ static void rockchip_iommu_detach_device(struct iommu_domain *domain,
 	struct rk_iommu_domain *priv = domain->priv;
 	struct list_head *pos;
 	unsigned long flags;
+	phys_addr_t pa;
 	bool found = false;
 
 	spin_lock_irqsave(&priv->lock, flags);
+
+	pa = __pa(priv->pgtable);
 
 	list_for_each(pos, &priv->clients)
 	{
@@ -826,14 +843,14 @@ static void rockchip_iommu_detach_device(struct iommu_domain *domain,
 	if (!found)
 		goto finish;
 	if (__rockchip_iommu_disable(data)) {
-		pr_info("%s: Detached IOMMU with pgtable %#lx\n",
-			__func__, __pa(priv->pgtable));
+		dev_info(data->iommu, "Detached IOMMU with pgtable %pa\n",
+			&pa);
 		list_del(&data->node);
 		INIT_LIST_HEAD(&data->node);
 
 	} else
-		pr_info("%s: Detaching IOMMU with pgtable %#lx delayed",
-			__func__, __pa(priv->pgtable));
+		dev_info(data->iommu, "Detaching IOMMU with pgtable %pa delayed\n",
+			&pa);
 
 finish:
 	spin_unlock_irqrestore(&priv->lock, flags);
@@ -846,8 +863,12 @@ static int rockchip_iommu_attach_device(struct iommu_domain *domain,
 	struct rk_iommu_domain *priv = domain->priv;
 	unsigned long flags;
 	int ret;
+	phys_addr_t pa;
 
 	spin_lock_irqsave(&priv->lock, flags);
+
+	pa = __pa(priv->pgtable);
+
 	ret = __rockchip_iommu_enable(data, __pa(priv->pgtable), domain);
 
 	if (ret == 0) {
@@ -860,14 +881,14 @@ static int rockchip_iommu_attach_device(struct iommu_domain *domain,
 	spin_unlock_irqrestore(&priv->lock, flags);
 
 	if (ret < 0) {
-		pr_err("%s: Failed to attach IOMMU with pgtable %#lx\n",
-		       __func__, __pa(priv->pgtable));
+		dev_err(data->iommu, "Failed to attach IOMMU with pgtable %pa\n",
+		       &pa);
 	} else if (ret > 0) {
-		pr_info("%s: IOMMU with pgtable 0x%lx already attached\n",
-			__func__, __pa(priv->pgtable));
+		dev_info(data->iommu, "IOMMU with pgtable %pa already attached\n",
+			&pa);
 	} else {
-		pr_info("%s: Attached new IOMMU with pgtable 0x%lx\n",
-			__func__, __pa(priv->pgtable));
+		dev_info(data->iommu, "Attached new IOMMU with pgtable %pa\n",
+			&pa);
 	}
 
 	return ret;
@@ -909,10 +930,10 @@ static int rockchip_iommu_domain_init(struct iommu_domain *domain)
 	if (!priv)
 		return -ENOMEM;
 
-/*rk32xx iommu use 2 level pagetable,
-   level1 and leve2 both have 1024 entries,each entry  occupy 4 bytes,
-   so alloc a page size for each page table
-*/
+/* rk32xx iommu use 2 level pagetable,
+  * level1 and leve2 both have 1024 entries,each entry  occupy 4 bytes,
+  * so alloc a page size for each page table
+  */
 	priv->pgtable = (unsigned long *)__get_free_pages(GFP_KERNEL |
 							  __GFP_ZERO, 0);
 	if (!priv->pgtable)
@@ -963,14 +984,14 @@ static int rockchip_iommu_prepare(void)
 						LV2TABLE_SIZE,
 						0, NULL);
 	if (!lv2table_kmem_cache) {
-		pr_err("%s: failed to create kmem cache\n", __func__);
+		pr_err("Failed to create kmem cache\n");
 		return -ENOMEM;
 	}
 	ret = bus_set_iommu(&platform_bus_type, &rk_iommu_ops);
 	if (!ret)
 		registed = 1;
 	else
-		pr_err("%s:failed to set iommu to bus\r\n", __func__);
+		pr_err("Failed to set iommu to bus\r\n");
 	return ret;
 }
 
@@ -1002,8 +1023,10 @@ static int dump_mmu_pagetbl(struct device *dev, struct device_attribute *attr,
 	u32 ret;
 
 	ret = kstrtouint(buf, 0, &mmu_base);
-	if (ret)
-		pr_info("%s is not in hexdecimal form.\n", buf);
+	if (ret) {
+		pr_err("%s is not in hexdecimal form.\n", buf);
+		return count;
+	}
 	base = ioremap(mmu_base, 0x100);
 	iommu_dte = __raw_readl(base + IOMMU_REGISTER_DTE_ADDR);
 	fault_address = __raw_readl(base + IOMMU_REGISTER_PAGE_FAULT_ADDR);
@@ -1034,50 +1057,45 @@ static int rockchip_iommu_probe(struct platform_device *pdev)
 
 	ret = rockchip_iommu_prepare();
 	if (ret) {
-		pr_err("%s,failed\r\n", __func__);
-		goto err_alloc;
+		dev_err(dev, "IOMMU prepare failed\n");
+		goto err_init;
 	}
 
 	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
 	if (!data) {
 		dev_dbg(dev, "Not enough memory\n");
 		ret = -ENOMEM;
-		goto err_alloc;
-	}
-	dev_set_drvdata(dev, data);
-/*
-	ret = dev_set_drvdata(dev, data);
-	if (ret)
-	{
-		dev_dbg(dev, "Unabled to initialize driver data\n");
 		goto err_init;
 	}
-*/
+	dev_set_drvdata(dev, data);
+
 	if (pdev->dev.of_node) {
 		of_property_read_string(pdev->dev.of_node,
 					"dbgname", &(data->dbgname));
 	} else {
-		pr_info("dbgname not assigned in device tree or device node not exist\r\n");
+		dev_info(dev,
+			"dbgname not assigned in device tree or device node not exist\r\n");
 	}
 
-	pr_info("(%s) Enter\n", data->dbgname);
+	dev_info(dev, "(%s) Enter\n", data->dbgname);
 
 	data->num_res_mem = rockchip_get_iommu_resource_num(pdev,
 				IORESOURCE_MEM);
 	if (0 == data->num_res_mem) {
-		pr_err("can't find iommu memory resource \r\n");
+		dev_err(dev, "Can't find iommu memory resource \r\n");
 		goto err_init;
 	}
-	pr_info("data->num_res_mem=%d\n", data->num_res_mem);
+	dev_dbg(dev, "data->num_res_mem=%d\n", data->num_res_mem);
 	data->num_res_irq = rockchip_get_iommu_resource_num(pdev,
 				IORESOURCE_IRQ);
 	if (0 == data->num_res_irq) {
-		pr_err("can't find iommu irq resource \r\n");
+		dev_err(dev, "Can't find iommu irq resource \r\n");
 		goto err_init;
 	}
 
-	data->res_bases = kmalloc_array(data->num_res_mem,
+	data->res_bases = devm_kmalloc_array(dev, data->num_res_mem,
 				sizeof(*data->res_bases), GFP_KERNEL);
+
 	if (data->res_bases == NULL) {
 		dev_dbg(dev, "Not enough memory\n");
 		ret = -ENOMEM;
@@ -1089,22 +1107,29 @@ static int rockchip_iommu_probe(struct platform_device *pdev)
 
 		res = platform_get_resource(pdev, IORESOURCE_MEM, i);
 		if (!res) {
-			pr_err("Unable to find IOMEM region\n");
+			dev_err(dev, "Unable to find IOMEM region\n");
 			ret = -ENOENT;
-			goto err_res;
+			goto err_init;
 		}
-		data->res_bases[i] = ioremap(res->start, resource_size(res));
-		pr_info("res->start = 0x%08x  ioremap to  data->res_bases[%d] = 0x%08x\n",
+		data->res_bases[i] = devm_ioremap(dev, res->start,
+							resource_size(res));
+		dev_dbg(dev,
+			"res->start = 0x%08x  ioremap to  data->res_bases[%d] = 0x%08x\n",
 			res->start, i, (unsigned int)data->res_bases[i]);
 		if (!data->res_bases[i]) {
-			pr_err("Unable to map IOMEM @ PA:%#x\n", res->start);
+			dev_err(dev, "Unable to map IOMEM @ PA:%#x\n",
+					res->start);
 			ret = -ENOENT;
-			goto err_res;
+			goto err_init;
 		}
+		/*
+		 *	isp inside of rk3288 can not be reset,so skip it
+		 */
 		if (!strstr(data->dbgname, "isp")) {
-			if (!iommu_reset(data->res_bases[i], data->dbgname)) {
+			if (!iommu_reset(data, data->res_bases[i],
+					data->dbgname)) {
 				ret = -ENOENT;
-				goto err_res;
+				goto err_init;
 			}
 		}
 	}
@@ -1112,57 +1137,53 @@ static int rockchip_iommu_probe(struct platform_device *pdev)
 	for (i = 0; i < data->num_res_irq; i++) {
 		ret = platform_get_irq(pdev, i);
 		if (ret <= 0) {
-			pr_err("Unable to find IRQ resource\n");
-			goto err_irq;
+			dev_err(dev, "Unable to find IRQ resource\n");
+			goto err_init;
 		}
-		ret = request_irq(ret, rockchip_iommu_irq,
+		ret = devm_request_irq(dev, ret, rockchip_iommu_irq,
 				  IRQF_SHARED, dev_name(dev), data);
 		if (ret) {
-			pr_err("Unabled to register interrupt handler\n");
-			goto err_irq;
+			dev_err(dev, "Unabled to register interrupt handler\n");
+			goto err_init;
 		}
 	}
 	ret = rockchip_init_iovmm(dev, &data->vmm);
 	if (ret)
-		goto err_irq;
+		goto err_init;
 
 	data->iommu = dev;
-	rwlock_init(&data->lock);
+	spin_lock_init(&data->lock);
 	INIT_LIST_HEAD(&data->node);
 
 	set_fault_handler(data, &default_fault_handler);
 
-	pr_info("(%s) Initialized\n", data->dbgname);
+	dev_info(dev, "(%s) Initialized\n", data->dbgname);
 	return 0;
 
-err_irq:
-	while (i-- > 0) {
-		int irq;
-
-		irq = platform_get_irq(pdev, i);
-		free_irq(irq, data);
-	}
-err_res:
-	while (data->num_res_mem-- > 0)
-		iounmap(data->res_bases[data->num_res_mem]);
-	kfree(data->res_bases);
 err_init:
-	kfree(data);
-err_alloc:
 	dev_err(dev, "Failed to initialize\n");
 	return ret;
 }
 
+static int rockchip_iommu_remove(struct platform_device *pdev)
+{
+	sysfs_remove_file(dump_mmu_object,
+				&dev_attr_dump_mmu_pgtable.attr);
+
+	return 0;
+}
+
+
 #ifdef CONFIG_OF
 static const struct of_device_id iommu_dt_ids[] = {
-	{ .compatible = IEP_IOMMU_COMPATIBLE_NAME},
-	{ .compatible = VIP_IOMMU_COMPATIBLE_NAME},
-	{ .compatible = VOPB_IOMMU_COMPATIBLE_NAME},
-	{ .compatible = VOPL_IOMMU_COMPATIBLE_NAME},
-	{ .compatible = HEVC_IOMMU_COMPATIBLE_NAME},
-	{ .compatible = VPU_IOMMU_COMPATIBLE_NAME},
-	{ .compatible = ISP_IOMMU_COMPATIBLE_NAME},
-	{ .compatible = VOP_IOMMU_COMPATIBLE_NAME},
+	{ .compatible = IEP_IOMMU_COMPATIBLE_NAME },
+	{ .compatible = VIP_IOMMU_COMPATIBLE_NAME },
+	{ .compatible = VOPB_IOMMU_COMPATIBLE_NAME },
+	{ .compatible = VOPL_IOMMU_COMPATIBLE_NAME },
+	{ .compatible = HEVC_IOMMU_COMPATIBLE_NAME },
+	{ .compatible = VPU_IOMMU_COMPATIBLE_NAME },
+	{ .compatible = ISP_IOMMU_COMPATIBLE_NAME },
+	{ .compatible = VOP_IOMMU_COMPATIBLE_NAME },
 	{ /* end */ }
 };
 
@@ -1171,7 +1192,7 @@ MODULE_DEVICE_TABLE(of, iommu_dt_ids);
 
 static struct platform_driver rk_iommu_driver = {
 	.probe = rockchip_iommu_probe,
-	.remove = NULL,
+	.remove = rockchip_iommu_remove,
 	.driver = {
 		   .name = "rk_iommu",
 		   .owner = THIS_MODULE,
@@ -1185,5 +1206,10 @@ static int __init rockchip_iommu_init_driver(void)
 
 	return platform_driver_register(&rk_iommu_driver);
 }
+static void __exit rockchip_iommu_driver_exit(void)
+{
+	platform_driver_unregister(&rk_iommu_driver);
+}
 
 core_initcall(rockchip_iommu_init_driver);
+module_exit(rockchip_iommu_driver_exit);
