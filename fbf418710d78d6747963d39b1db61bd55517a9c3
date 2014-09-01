@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5353e1fc_73e6fafa",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-01T09:21:06Z",
+      "side": 1,
+      "message": "tegra124-cpufreq.c searches for a regulator \"vdd-cpu\" with \"dev\" structure given so it will end up calling into of_get_regulator() which matches string \"vdd-cpu-supph ly\" in the device node in DT (although currently it will always fail to get the regulator since cpufreq driver doesn\u0027t need to take care of the voltage of this rail, it is DFLL instead). While DVFS driver searches regulator with NULL device handle which will match the regulator name directly.",
+      "parentUuid": "53b7614c_f60bd8f9",
+      "revId": "fbf418710d78d6747963d39b1db61bd55517a9c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53b7614c_d6f9749d",
         "filename": "arch/arm64/boot/dts/tegra132-ryu.dts",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2014-08-29T23:45:11Z",
       "side": 1,
       "message": "Laurent Dahan previously gave us a value of 750000 for this particular PMIC.  Which value is actually correct here?",
+      "revId": "fbf418710d78d6747963d39b1db61bd55517a9c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_53dbb625",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-01T09:21:06Z",
+      "side": 1,
+      "message": "I was thinking that \"regulator-min-microvolt\" is property of this regulator and according to the spec it can be much lower than 700mV, here I was just letting it to be lower than what we defined in DFLL driver, DFLL driver should be the one who really does the voltage scaling and hence the ceil/floor voltage should be defined/controlled exactly in it instead of in the regulator property.\n\nAccording to the latest characterization data, the floor voltage of vdd_cpu should be 800mV instead of 730mV (that means DFLL driver should change min_millivolts to 800) so I\u0027ll the \"regulator-min-microvolt\" as it was (since now min_millivolts in DFLL driver will be higher than regulator min volt).",
+      "parentUuid": "53b7614c_d6f9749d",
       "revId": "fbf418710d78d6747963d39b1db61bd55517a9c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
