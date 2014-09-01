@@ -372,7 +372,7 @@
 			400000 1000000
 			600000 1150000
 			>;
-	}
+	};
 
 	pmu: power-management@ff730000 {
 		compatible = "rockchip,rk3288-pmu", "syscon";
