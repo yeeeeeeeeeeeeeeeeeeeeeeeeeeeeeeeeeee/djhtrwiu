@@ -2609,7 +2609,6 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 	kbase_platform_config *config;
 	int attribute_count;
 
-#ifdef CONFIG_MALI_PLATFORM_FAKE
 	config = kbase_get_platform_config();
 	attribute_count = kbasep_get_config_attribute_count(config->attributes);
 
@@ -2617,7 +2616,6 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 			attribute_count * sizeof(config->attributes[0]));
 	if (err)
 		return err;
-#endif /* CONFIG_MALI_PLATFORM_FAKE */
 #endif /* CONFIG_OF */
 
 	kbdev = kbase_device_alloc();
@@ -2958,10 +2956,17 @@ static struct platform_driver kbase_platform_driver = {
  * anymore when using Device Tree.
  */
 #ifdef CONFIG_OF
+#if 0
 module_platform_driver(kbase_platform_driver);
-#else /* CONFIG_MALI_PLATFORM_FAKE */
+#else
+static int __init rockchip_gpu_init_driver(void)
+{
+	return platform_driver_register(&kbase_platform_driver);
+}
 
-extern int kbase_platform_early_init(void);
+late_initcall(rockchip_gpu_init_driver);
+#endif
+#else
 #ifdef CONFIG_MALI_PLATFORM_FAKE
 extern int kbase_platform_fake_register(void);
 extern void kbase_platform_fake_unregister(void);
