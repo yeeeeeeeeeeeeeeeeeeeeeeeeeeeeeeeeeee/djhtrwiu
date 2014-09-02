@@ -482,11 +482,23 @@
 	rockchip,panel = <&panel>;
 };
 
+&vopb {
+	status = "okay";
+};
+
+&vopb_mmu {
+	status = "okay";
+};
+
 &vopl {
 	status = "okay";
 };
 
 &vopl_mmu {
+	status = "okay";
+};
+
+&hdmi {
 	status = "okay";
 };
 
