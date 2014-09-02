@@ -69,6 +69,24 @@
       "revId": "fbf418710d78d6747963d39b1db61bd55517a9c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b395fdbe_559e2cdf",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-02T17:25:33Z",
+      "side": 1,
+      "message": "Were you going to make this change then?",
+      "parentUuid": "5353e1fc_53dbb625",
+      "revId": "fbf418710d78d6747963d39b1db61bd55517a9c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
