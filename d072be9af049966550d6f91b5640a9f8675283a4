@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "532cc17a_b2ea1dc4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-02T23:42:55Z",
+      "side": 1,
+      "message": "OK.  ARCH_EXYNOS doesn\u0027t exist in our tree.",
+      "revId": "d072be9af049966550d6f91b5640a9f8675283a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b395fdbe_5370ffa5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-02T23:42:55Z",
+      "side": 1,
+      "message": "OK.  ARCH_MXC doesn\u0027t have ARCH_HAS_CPUFREQ in our tree.",
+      "revId": "d072be9af049966550d6f91b5640a9f8675283a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b395fdbe_736dfbce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-02T23:42:55Z",
+      "side": 1,
+      "message": "OK, no MACH_KIRKWOOD in our tree.",
+      "revId": "d072be9af049966550d6f91b5640a9f8675283a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "532cc17a_b2bcddc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-02T23:42:55Z",
+      "side": 1,
+      "message": "OK, ARCH_ZYNQ doesn\u0027t have ARCH_HAS_CPUFREQ in our tree.",
+      "revId": "d072be9af049966550d6f91b5640a9f8675283a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
