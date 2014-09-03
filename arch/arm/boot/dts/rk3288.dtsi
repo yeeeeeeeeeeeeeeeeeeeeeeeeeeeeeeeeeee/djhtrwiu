@@ -503,6 +503,20 @@
 		resets = <&cru 111>;
 		reset-names = "edp";
 		status = "disabled";
+		ports {
+			edp_in: port {
+				#address-cells = <1>;
+				#size-cells = <0>;
+				edp_in_vopb: endpoint@0 {
+					reg = <0>;
+					remote-endpoint = <&vopb_out_edp>;
+				};
+				edp_in_vopl: endpoint@1 {
+					reg = <1>;
+					remote-endpoint = <&vopl_out_edp>;
+				};
+			};
+		};
 	};
 
 	vopb: vop@ff930000 {
@@ -515,6 +529,16 @@
 		reset-names = "axi", "ahb", "dclk";
 		iommus = <&vopb_mmu>;
 		status = "disabled";
+		vopb_out: port {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			vopb_out_edp: endpoint@0 {
+				remote-endpoint = <&edp_in_vopb>;
+			};
+			vopb_out_hdmi: endpoint@1 {
+				remote-endpoint = <&hdmi_in_vopb>;
+			};
+		};
 	};
 
 	vopb_mmu: iommu@0xff930300 {
@@ -536,6 +560,16 @@
 		reset-names = "axi", "ahb", "dclk";
 		iommus = <&vopl_mmu>;
 		status = "disabled";
+		vopl_out: port {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			vopl_out_edp: endpoint@0 {
+				remote-endpoint = <&edp_in_vopl>;
+			};
+			vopl_out_hdmi: endpoint@1 {
+				remote-endpoint = <&hdmi_in_vopl>;
+			};
+		};
 	};
 
 	vopl_mmu: iommu@0xff940300 {
@@ -555,6 +589,20 @@
 		clocks = <&cru  PCLK_HDMI_CTRL>, <&cru SCLK_HDMI_HDCP>;
 		clock-names = "pclk_hdmi", "hdcp_clk_hdmi";
 		status = "disabled";
+		ports {
+			hdmi_in: port {
+				#address-cells = <1>;
+				#size-cells = <0>;
+				hdmi_in_vopb: endpoint@0 {
+					reg = <0>;
+					remote-endpoint = <&vopb_out_hdmi>;
+				};
+				hdmi_in_vopl: endpoint@1 {
+					reg = <1>;
+					remote-endpoint = <&vopl_out_hdmi>;
+				};
+			};
+		};
 	};
 
 	gpu: gpu@0xffa30000 {
@@ -1048,5 +1096,10 @@
 				rockchip,pins = <7 23 RK_FUNC_3 &pcfg_pull_none>;
 			};
 		};
+	};
+
+	display-subsystem {
+		compatible = "rockchip,display-subsystem";
+		ports = <&vopl_out>,<&vopb_out>;
 	};
 };
