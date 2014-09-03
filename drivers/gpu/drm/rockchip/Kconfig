@@ -26,3 +26,12 @@ config ROCKCHIP_EDP
 	  Rockchip rk3288 SoC has eDP TX Controller can be used.
 	  If you have an Embedded DisplayPort Panel, say Y to enable its
 	  driver.
+
+config ROCKCHIP_HDMI
+	bool "Rockchip hdmi support"
+	depends on DRM_ROCKCHIP
+	help
+	  Choose this option if you have a Rockchip HDMI.
+	  Rockchip rk3288 SoC has HDMI TX Controller can be used.
+	  If you have an High Definition Multimedia, say Y to enable its
+	  driver.
