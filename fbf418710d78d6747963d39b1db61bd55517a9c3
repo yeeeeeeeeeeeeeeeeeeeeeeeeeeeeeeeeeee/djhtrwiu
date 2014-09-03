@@ -87,6 +87,24 @@
       "revId": "fbf418710d78d6747963d39b1db61bd55517a9c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5353e1fc_043f26a1",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T01:50:37Z",
+      "side": 1,
+      "message": "If the question is who will do the change in DFLL driver, I believe Vince Hsu has done that in his DFLL patch series.",
+      "parentUuid": "b395fdbe_559e2cdf",
+      "revId": "fbf418710d78d6747963d39b1db61bd55517a9c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
