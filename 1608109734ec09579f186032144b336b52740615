@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "10fb1f35_7ef9b1e4",
+        "filename": "drivers/soc/tegra/tegra132-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-03T06:13:52Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll remove this in my next version though since this is only needed for SoC earlier than A03 (we won\u0027t use A01/A02).",
+      "parentUuid": "b31c1d53_bd910fd3",
+      "revId": "1608109734ec09579f186032144b336b52740615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b395fdbe_936a87b6",
         "filename": "drivers/soc/tegra/tegra132-dvfs.c",
         "patchSetId": 1
