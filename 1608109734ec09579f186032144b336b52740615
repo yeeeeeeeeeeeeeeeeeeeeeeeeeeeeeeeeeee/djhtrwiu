@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b31c1d53_bd910fd3",
+        "filename": "drivers/soc/tegra/tegra132-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-03T06:06:34Z",
+      "side": 1,
+      "message": "I don\u0027t think you\u0027ll need to map to an index.  Use a table like fv_table with values like {799, 800}, {900, 830} .. {INT_MAX, 970}.  Iterate each compare if (cpu_mv \u003c table[i].cpu) { return table[i].core; }.\n\nOr something like that.  It just felt like it\u0027d be cleaner in the end to me.",
+      "parentUuid": "5353e1fc_040f2697",
+      "revId": "1608109734ec09579f186032144b336b52740615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b395fdbe_936a87b6",
         "filename": "drivers/soc/tegra/tegra132-dvfs.c",
         "patchSetId": 1
