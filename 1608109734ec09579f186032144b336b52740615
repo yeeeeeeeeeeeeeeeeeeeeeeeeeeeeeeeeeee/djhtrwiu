@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7088dbe2_811d1a57",
+        "filename": "drivers/soc/tegra/tegra132-dvfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-04T01:45:41Z",
+      "side": 1,
+      "message": "1300 is the result from characterization when cpu is parented to pllx, max_mv \u003d 1260 is used for cpu being parented to dfll, for t132 we\u0027ll always parent cpu to dfll. I tend to leave it as it was, that way we\u0027ll easily find something wrong here.",
+      "parentUuid": "f04e8b81_2401e7a1",
+      "revId": "1608109734ec09579f186032144b336b52740615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b395fdbe_132d97b2",
         "filename": "drivers/soc/tegra/tegra132-dvfs.c",
         "patchSetId": 1
