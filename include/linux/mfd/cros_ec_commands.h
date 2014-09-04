@@ -25,6 +25,9 @@
 #ifndef __CROS_EC_COMMANDS_H
 #define __CROS_EC_COMMANDS_H
 
+/* Needed for definition of SHA1_DIGEST_SIZE */
+#include <crypto/sha.h>
+
 /*
  * Current version of this protocol
  *
@@ -2513,8 +2516,9 @@ struct ec_params_pd_status {
 } __packed;
 
 /* Status of PD being sent back to EC */
+#define PD_STATUS_HOST_EVENT (1 << 0)
 struct ec_response_pd_status {
-	int8_t status;        /* PD MCU status */
+	uint32_t status;      /* PD MCU status */
 	uint32_t curr_lim_ma; /* input current limit */
 } __packed;
 
@@ -2542,6 +2546,43 @@ struct ec_params_usb_pd_control {
 	uint8_t port;
 	uint8_t role;
 	uint8_t mux;
+} __packed;
+
+/* Write USB-PD device FW */
+#define EC_CMD_USB_PD_FW_UPDATE 0x110
+
+enum usb_pd_fw_update_cmds {
+	USB_PD_FW_REBOOT,
+	USB_PD_FW_FLASH_ERASE,
+	USB_PD_FW_FLASH_WRITE,
+	USB_PD_FW_FLASH_HASH,
+};
+
+struct ec_params_usb_pd_fw_update {
+	uint8_t cmd;
+	uint8_t dev_id;
+	uint8_t port;
+	uint8_t reserved;  /* reserved */
+	uint32_t size;     /* Size to write in bytes */
+	/* Followed by data to write */
+} __packed;
+
+/* Write USB-PD Accessory RW_HASH table entry */
+#define EC_CMD_USB_PD_RW_HASH_ENTRY 0x111
+
+struct ec_params_usb_pd_rw_hash_entry {
+	uint8_t dev_id;
+	union {
+		uint8_t b[SHA1_DIGEST_SIZE];
+		uint32_t w[DIV_ROUND_UP(SHA1_DIGEST_SIZE, sizeof(uint32_t))];
+	} dev_rw_hash;
+} __packed;
+
+/* Read USB-PD Accessory info */
+#define EC_CMD_USB_PD_DEV_INFO 0x112
+
+struct ec_params_usb_pd_info_request {
+	uint8_t port;
 } __packed;
 
 /*****************************************************************************/
