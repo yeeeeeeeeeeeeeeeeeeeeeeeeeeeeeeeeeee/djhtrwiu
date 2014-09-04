@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50583741_a3f951e7",
+        "filename": "drivers/soc/tegra/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-04T07:29:46Z",
+      "side": 1,
+      "message": "I think there should just be one config option which enables support for the driver.  The driver can be used for bother t124 or t132.",
+      "revId": "f2e8a2de2ede7a25b7f062de4eb409eac0e5138e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10807fc3_c567a4ed",
+        "filename": "drivers/soc/tegra/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-04T07:29:46Z",
+      "side": 1,
+      "message": "This is cleaned up by having a single config variable.",
+      "revId": "f2e8a2de2ede7a25b7f062de4eb409eac0e5138e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50583741_030a5d43",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-04T07:29:46Z",
+      "side": 1,
+      "message": "I think this would be more clear to have like clk-tegra124-dfll-fcpu.c with separate tables instead of reusing the same table.  You\u0027ll probably get away with less #ifdef\u0027s as well.",
+      "revId": "f2e8a2de2ede7a25b7f062de4eb409eac0e5138e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50583741_e306293f",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-04T07:29:46Z",
+      "side": 1,
+      "message": "Isn\u0027t this too low again?",
+      "revId": "f2e8a2de2ede7a25b7f062de4eb409eac0e5138e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10807fc3_45ae34b7",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-04T07:29:46Z",
+      "side": 1,
+      "message": "I think it\u0027s probably reasonable to just log the driver name instead of trying to log differently when you\u0027re just logging the module name.",
+      "revId": "f2e8a2de2ede7a25b7f062de4eb409eac0e5138e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10807fc3_05a03cbe",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-04T07:29:46Z",
+      "side": 1,
+      "message": "You have \"tegra-dvfs\" and then \"tegra dvfs\" without a dash.  Make it consistent?",
+      "revId": "f2e8a2de2ede7a25b7f062de4eb409eac0e5138e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
