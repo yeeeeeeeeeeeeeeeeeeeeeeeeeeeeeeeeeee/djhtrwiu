@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10807fc3_b32744d4",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-05T18:16:38Z",
+      "side": 1,
+      "message": "Sorry, what I was trying to say before when I wanted it like clk-tegra124-dfll-fcpu.c is to have two different structures, one for tegra124 and one for tegra132.  The selection between the two of them should entirely be done at run time.",
+      "revId": "1579658c303144704be27b3035276e4a44cdfa38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30b903ab_5b414323",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-05T18:16:38Z",
+      "side": 1,
+      "message": "This is still inconsistent with the other logs in this same file.",
+      "revId": "1579658c303144704be27b3035276e4a44cdfa38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
