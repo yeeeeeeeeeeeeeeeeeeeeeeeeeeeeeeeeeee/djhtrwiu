@@ -80,7 +80,7 @@ static int broadwell_rt286_codec_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct snd_soc_codec *codec = rtd->codec;
 	int ret = 0;
-	ret = snd_soc_jack_new(codec, "Headset",
+	ret = snd_soc_jack_new(codec, "Headphone Jack",
 		SND_JACK_HEADSET | SND_JACK_BTN_0, &broadwell_headset);
 
 	if (ret)
