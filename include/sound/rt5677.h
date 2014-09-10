@@ -19,9 +19,12 @@ enum rt5677_dmic2_clk {
 
 
 struct rt5677_platform_data {
-	/* IN1 IN2 can optionally be differential */
+	/* Input/output can optionally be differential */
 	bool in1_diff;
 	bool in2_diff;
+	bool out1_diff;
+	bool out2_diff;
+	bool out3_diff;
 	/* DMIC2 clock source selection */
 	enum rt5677_dmic2_clk dmic2_clk_pin;
 };
