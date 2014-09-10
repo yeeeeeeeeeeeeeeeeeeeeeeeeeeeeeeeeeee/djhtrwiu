@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "101a3fb4_40e8925b",
+        "filename": "drivers/soc/tegra/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-10T17:44:39Z",
+      "side": 1,
+      "message": "This can still depend on ARCH_TEGRA right?",
+      "revId": "0a511969307b43b8a18c931a9b4e32f25473aa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101a3fb4_407532da",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-10T17:44:39Z",
+      "side": 1,
+      "message": "I think it would be cleaner to just have all the chip_id based decisions selected at one time up top and just have a cpu_max_freq point to the correct structure.",
+      "revId": "0a511969307b43b8a18c931a9b4e32f25473aa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101a3fb4_c088029e",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2014-09-10T17:44:39Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "0a511969307b43b8a18c931a9b4e32f25473aa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
