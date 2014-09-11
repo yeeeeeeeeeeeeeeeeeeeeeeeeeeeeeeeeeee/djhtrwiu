@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90b46fdf_fd316320",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-11T21:26:59Z",
+      "side": 1,
+      "message": "Please follow other changes to these files.  Should be more like:\n\n CHROMIUM: config: Select CONFIG_SND_SOC_ROCKCHIP_MAX98090 for rockchip.",
+      "revId": "f270df740574f3869da3374698b1aaefe65426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b46fdf_20d00e66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-11T21:26:59Z",
+      "side": 1,
+      "message": "No bug?",
+      "revId": "f270df740574f3869da3374698b1aaefe65426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b46fdf_40d50255",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-11T21:26:59Z",
+      "side": 1,
+      "message": "No test?",
+      "revId": "f270df740574f3869da3374698b1aaefe65426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
