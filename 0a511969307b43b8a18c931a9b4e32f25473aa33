@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5052f751_d215845c",
+        "filename": "drivers/soc/tegra/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-11T01:55:19Z",
+      "side": 1,
+      "message": "This will only be shown when TEGRA_DVFS is enabled where TEGRA_DVFS depends on ARCH_TEGRA, so do we still need to add a depend on ARCH_TEGRA?",
+      "parentUuid": "101a3fb4_40e8925b",
+      "revId": "0a511969307b43b8a18c931a9b4e32f25473aa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "101a3fb4_407532da",
         "filename": "drivers/soc/tegra/tegra124-dvfs.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5052f751_3227a0d6",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-11T01:55:19Z",
+      "side": 1,
+      "message": "OK will do, thanks.",
+      "parentUuid": "101a3fb4_407532da",
+      "revId": "0a511969307b43b8a18c931a9b4e32f25473aa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "101a3fb4_c088029e",
         "filename": "drivers/soc/tegra/tegra124-dvfs.c",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2014-09-10T17:44:39Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "0a511969307b43b8a18c931a9b4e32f25473aa33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7088dbe2_f93292db",
+        "filename": "drivers/soc/tegra/tegra124-dvfs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1000395
+      },
+      "writtenOn": "2014-09-11T01:55:19Z",
+      "side": 1,
+      "message": "OK will do.",
+      "parentUuid": "101a3fb4_c088029e",
       "revId": "0a511969307b43b8a18c931a9b4e32f25473aa33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
