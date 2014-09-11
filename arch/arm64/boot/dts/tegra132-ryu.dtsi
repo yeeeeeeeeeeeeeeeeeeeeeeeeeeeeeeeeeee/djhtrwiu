@@ -346,6 +346,22 @@
 
 			#thermal-sensor-cells = <1>;
 		};
+
+		rt5677: audio-codec@2d {
+			compatible = "realtek,rt5677";
+			interrupt-parent = <&gpio>;
+			interrupts = <&gpio TEGRA_GPIO(K, 3) GPIO_ACTIVE_HIGH>;
+			realtek,pow-ldo2-gpio = <&gpio TEGRA_GPIO(R, 2) GPIO_ACTIVE_HIGH>;
+
+			gpio-controller;
+			#gpio-cells = <2>;
+		};
+	};
+
+	ahub@70300000 {
+		i2s@70301100 {
+			status = "okay";
+		};
 	};
 
 	dfll@70040084 {
@@ -554,5 +570,35 @@
 		compatible = "gpio-restart";
 		gpios = <&gpio TEGRA_GPIO(I, 5) GPIO_ACTIVE_LOW>;
 		priority = /bits/ 8 <200>;
+	};
+
+	sound {
+		compatible = "nvidia,tegra-audio-rt5677-ryu",
+		        "nvidia,tegra-audio-rt5677";
+		nvidia,model = "NVIDIA Tegra Ryu";
+
+		nvidia,audio-routing =
+			"Headphones", "LOUT2",
+			"Headphones", "LOUT1",
+			"Mic Jack", "MICBIAS1",
+			"IN1P", "Mic Jack",
+			"IN1N", "Mic Jack",
+			"DMIC L1", "Internal Mic 1",
+			"DMIC R1", "Internal Mic 1",
+			"DMIC L2", "Internal Mic 2",
+			"DMIC R2", "Internal Mic 2",
+			"Speakers", "AIF2 Capture";
+
+		nvidia,audio-codec = <&rt5677>;
+		nvidia,i2s-controller = <&tegra_i2s1>;
+		nvidia,hp-det-gpios = <&gpio TEGRA_GPIO(R, 7) GPIO_ACTIVE_HIGH>;
+
+		nvidia,hp-en-gpios = <&rt5677 1 GPIO_ACTIVE_HIGH>;
+		nvidia,dmic-clk-en-gpios = <&rt5677 2 GPIO_ACTIVE_HIGH>;
+
+		clocks = <&tegra_car TEGRA124_CLK_PLL_A>,
+		         <&tegra_car TEGRA124_CLK_PLL_A_OUT0>,
+		         <&tegra_car TEGRA124_CLK_EXTERN1>;
+		clock-names = "pll_a", "pll_a_out0", "mclk";
 	};
 };

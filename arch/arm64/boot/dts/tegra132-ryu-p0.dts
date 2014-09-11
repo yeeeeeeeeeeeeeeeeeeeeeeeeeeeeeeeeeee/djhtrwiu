@@ -12,5 +12,11 @@
 			gpio = <&palmas_gpio 6 0>;
 		};
 	};
+
+	i2c@7000d100 {
+		audio-codec@2d {
+			reg = <0x2c>;
+		};
+	};
 };
 
