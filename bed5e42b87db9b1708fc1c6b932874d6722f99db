@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30b3c3fb_cb03f5de",
+        "filename": "Documentation/devicetree/bindings/arm/rockchip/power_domain.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-09-12T20:35:43Z",
+      "side": 1,
+      "message": "Are clocks really required, or should this be under optional?",
+      "revId": "bed5e42b87db9b1708fc1c6b932874d6722f99db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
