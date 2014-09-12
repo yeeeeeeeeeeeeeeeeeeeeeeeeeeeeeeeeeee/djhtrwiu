@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0933369_cb0855bc",
+        "filename": "drivers/dma/qcom_adm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-09-12T23:13:49Z",
+      "side": 1,
+      "message": "After the successful clk_prepare_enable(core_clk), the error path here should clk_disable_unprepare() it.  I see similar early returns below.",
+      "revId": "e111b33e3efd1244199a7375222a9364a16d9caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0933369_ab86a9c6",
+        "filename": "drivers/dma/qcom_adm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-09-12T23:13:49Z",
+      "side": 1,
+      "message": "We still have one clock enabled.",
+      "revId": "e111b33e3efd1244199a7375222a9364a16d9caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0c4cb62_d2571c8a",
+        "filename": "drivers/dma/qcom_adm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-09-12T23:13:49Z",
+      "side": 1,
+      "message": "An error at this point should goto err_disable_clk to disable both enabled clocks.  More below.",
+      "revId": "e111b33e3efd1244199a7375222a9364a16d9caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "709e1b6e_802c601e",
+        "filename": "drivers/dma/qcom_adm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-09-12T23:13:49Z",
+      "side": 1,
+      "message": "Here we properly goto err_disable_clk.  Plenty of error cases above do not.",
+      "revId": "e111b33e3efd1244199a7375222a9364a16d9caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0c4cb62_92c68452",
+        "filename": "drivers/dma/qcom_adm.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-09-12T23:13:49Z",
+      "side": 1,
+      "message": "Seems unnecessary since allocated with devm_request_irq(), but I see this mirrors qcom_bam_dma.c and other accepted upstream.  Even the probe code error path does not make this call.",
+      "revId": "e111b33e3efd1244199a7375222a9364a16d9caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
