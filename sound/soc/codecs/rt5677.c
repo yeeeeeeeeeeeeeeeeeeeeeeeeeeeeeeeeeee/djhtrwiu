@@ -3532,6 +3532,13 @@ static int rt5677_parse_dt(struct rt5677_priv *rt5677, struct device_node *np)
 	return 0;
 }
 
+static struct rt5677_platform_data chromeos_laptop_samus_pdata = {
+		.in1_diff = true,
+		.out1_diff = true,
+		.out2_diff = true,
+		.dmic2_clk_pin = RT5677_DMIC_CLK1,
+};
+
 static int rt5677_i2c_probe(struct i2c_client *i2c,
 		    const struct i2c_device_id *id)
 {
@@ -3546,6 +3553,8 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 		return -ENOMEM;
 
 	i2c_set_clientdata(i2c, rt5677);
+
+	rt5677->pdata = chromeos_laptop_samus_pdata;
 
 	if (pdata)
 		rt5677->pdata = *pdata;
