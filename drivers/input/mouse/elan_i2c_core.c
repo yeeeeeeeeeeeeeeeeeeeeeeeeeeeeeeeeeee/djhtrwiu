@@ -55,12 +55,6 @@
 #define ETP_FINGER_DATA_OFFSET	4
 #define ETP_MAX_REPORT_LEN	34
 
-enum lid_state {
-	LID_UNKNOWN,
-	LID_OPEN,
-	LID_CLOSED
-};
-
 /* The main device structure */
 struct elan_tp_data {
 	struct i2c_client	*client;
@@ -95,14 +89,6 @@ struct elan_tp_data {
 	u8			min_baseline;
 	u8			max_baseline;
 	bool			baseline_ready;
-
-	bool			lid_handler_registered;
-	struct input_handler	lid_handler;
-	/* lid state */
-	enum lid_state		lid_status;
-	/* touchpad is active or off based on irq */
-	bool			active;
-	bool			suspended;
 };
 
 static int elan_enable_power(struct elan_tp_data *data)
@@ -371,7 +357,6 @@ static int elan_update_firmware(struct elan_tp_data *data,
 	dev_dbg(&client->dev, "Starting firmware update....\n");
 
 	disable_irq(client->irq);
-	data->active = false;
 	data->in_fw_update = true;
 
 	retval = __elan_update_firmware(data, fw);
@@ -386,7 +371,6 @@ static int elan_update_firmware(struct elan_tp_data *data,
 
 	data->in_fw_update = false;
 	enable_irq(client->irq);
-	data->active = true;
 
 	return retval;
 }
@@ -494,7 +478,6 @@ static ssize_t calibrate_store(struct device *dev,
 		return retval;
 
 	disable_irq(client->irq);
-	data->active = false;
 
 	data->mode |= ETP_ENABLE_CALIBRATE;
 	retval = data->ops->set_mode(client, data->mode);
@@ -541,7 +524,6 @@ out_disable_calibrate:
 	}
 out:
 	enable_irq(client->irq);
-	data->active = true;
 	mutex_unlock(&data->sysfs_mutex);
 	return retval ?: count;
 }
@@ -607,7 +589,6 @@ static ssize_t acquire_store(struct device *dev, struct device_attribute *attr,
 		return retval;
 
 	disable_irq(client->irq);
-	data->active = false;
 
 	data->baseline_ready = false;
 
@@ -649,7 +630,6 @@ out_disable_calibrate:
 			retval = error;
 	}
 out:
-	data->active = true;
 	enable_irq(client->irq);
 	mutex_unlock(&data->sysfs_mutex);
 	return retval ?: count;
@@ -721,145 +701,6 @@ static const struct attribute_group *elan_sysfs_groups[] = {
 	&elan_baseline_sysfs_group,
 	NULL
 };
-
-/*
- ******************************************************************
- * lid event functions
- ******************************************************************
- */
-/*
- * We rely on EV_SW and SW_LID bits to identify a LID device, and hook
- * up our filter to listen for SW_LID events to enable/disable touchpad when
- * LID is open/closed.
- */
-static const struct input_device_id lid_device_ids[] = {
-	{
-		.flags = INPUT_DEVICE_ID_MATCH_EVBIT |
-			 INPUT_DEVICE_ID_MATCH_SWBIT,
-		.evbit = { BIT_MASK(EV_SW) },
-		.swbit = { BIT_MASK(SW_LID) },
-	},
-	{ },
-};
-
-static int lid_device_connect(struct input_handler *handler,
-			      struct input_dev *input_dev,
-			      const struct input_device_id *id)
-{
-	struct input_handle *lid_handle;
-	struct elan_tp_data *data = handler->private;
-	struct device *dev = &data->client->dev;
-	int error;
-
-	dev_dbg(dev, "elan: LID device: %s connected", input_dev->name);
-	lid_handle = kzalloc(sizeof(struct input_handle), GFP_KERNEL);
-	if (!lid_handle)
-		return -ENOMEM;
-
-	lid_handle->dev = input_dev;
-	lid_handle->handler = handler;
-	lid_handle->name = "lid_event_handler";
-	lid_handle->private = handler->private;
-
-	error = input_register_handle(lid_handle);
-	if (error) {
-		dev_err(dev, "Failed to register lid_event_handler, error %d\n",
-		       error);
-		goto err_free;
-	}
-
-	error = input_open_device(lid_handle);
-	if (error) {
-		dev_err(dev, "Failed to open input device, error %d\n", error);
-		goto err_unregister;
-	}
-
-	return 0;
-err_unregister:
-	input_unregister_handle(lid_handle);
-err_free:
-	kfree(lid_handle);
-	return error;
-}
-
-static void lid_device_disconnect(struct input_handle *handle)
-{
-	input_close_device(handle);
-	input_unregister_handle(handle);
-	kfree(handle);
-}
-
-static int elan_resume(struct device *dev);
-
-static bool lid_event_filter(struct input_handle *handle,
-			     unsigned int type, unsigned int code, int value)
-{
-	struct elan_tp_data *data = handle->private;
-	struct device *dev = &data->client->dev;
-	struct input_dev *input = data->input;
-
-	might_sleep();
-
-	if (type == EV_SW && code == SW_LID) {
-		dev_dbg(dev, "elan %s: %s touch device\n",
-			dev_name(&data->client->dev),
-			(value ? "disable" : "enable"));
-
-		mutex_lock(&input->mutex);
-		data->lid_status = (value ? LID_CLOSED : LID_OPEN);
-		if (data->suspended) {
-			mutex_unlock(&input->mutex);
-			return false;
-		}
-
-		if (value == 0)	{
-			/* activate touchpad if it was resumed before. */
-			if (!data->active)
-				elan_resume(dev);
-			else
-				elan_enable_power(data);
-		} else {
-			elan_disable_power(data);
-		}
-		mutex_unlock(&input->mutex);
-	}
-
-	return false;
-}
-
-static void lid_event_register_handler(struct elan_tp_data *data)
-{
-	int error;
-	struct input_handler *lid_handler = &data->lid_handler;
-	struct device *dev = &data->client->dev;
-
-	if (data->lid_handler_registered) {
-		dev_err(dev, "lid handler is registered already\n");
-		return;
-	}
-
-	lid_handler->filter	= lid_event_filter;
-	lid_handler->connect	= lid_device_connect;
-	lid_handler->disconnect	= lid_device_disconnect;
-	lid_handler->name	= "elan_lid_event_handler";
-	lid_handler->id_table	= lid_device_ids;
-	lid_handler->private	= data;
-
-	error = input_register_handler(lid_handler);
-	if (error) {
-		dev_err(dev, "Failed to register lid handler(%d)\n", error);
-		return;
-	}
-	data->lid_handler_registered = true;
-}
-
-static void lid_event_unregister_handler(struct elan_tp_data *data)
-{
-	if (data->lid_handler_registered) {
-		input_unregister_handler(&data->lid_handler);
-		data->lid_handler_registered = false;
-	}
-}
 
 /*
  ******************************************************************
@@ -1077,7 +918,6 @@ static int elan_probe(struct i2c_client *client,
 
 	data->ops = transport_ops;
 	data->client = client;
-	data->lid_status = LID_UNKNOWN;
 	init_completion(&data->fw_completion);
 	mutex_init(&data->sysfs_mutex);
 
@@ -1158,8 +998,6 @@ static int elan_probe(struct i2c_client *client,
 		return error;
 	}
 
-	data->active = true;
-
 	error = sysfs_create_groups(&client->dev.kobj, elan_sysfs_groups);
 	if (error) {
 		dev_err(&client->dev, "failed to create sysfs attributes: %d\n",
@@ -1184,8 +1022,6 @@ static int elan_probe(struct i2c_client *client,
 		return error;
 	}
 
-	lid_event_register_handler(data);
-
 	/*
 	 * Systems using device tree should set up wakeup via DTS,
 	 * the rest will configure device as wakeup source by default.
@@ -1198,78 +1034,51 @@ static int elan_probe(struct i2c_client *client,
 	return 0;
 }
 
-static int elan_remove(struct i2c_client *client)
-{
-	struct elan_tp_data *data = i2c_get_clientdata(client);
-
-	lid_event_unregister_handler(data);
-
-	/* The rest of resources are managed ones. */
-	return 0;
-}
-
 #ifdef CONFIG_PM_SLEEP
 static int elan_suspend(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 	struct elan_tp_data *data = i2c_get_clientdata(client);
-	int ret = 0;
-
-	/* Set suspended flag true as system suspends. */
-	data->suspended = true;
-
-	/* Skip the step if it was turned off before. */
-	if (!data->active)
-		return 0;
+	int retval;
 
 	disable_irq(client->irq);
-	data->active = false;
 
 	if (device_may_wakeup(dev)) {
-		if (data->lid_status == LID_CLOSED) {
-			ret = elan_disable_power(data);
-		} else {
-			ret = elan_sleep(data);
-			/* Enable wake from IRQ */
-			data->irq_wake = (enable_irq_wake(client->irq) == 0);
-		}
-	} else
-		ret = elan_disable_power(data);
+		retval = elan_sleep(data);
+		/* Enable wake from IRQ */
+		data->irq_wake = (enable_irq_wake(client->irq) == 0);
+	} else {
+		retval = elan_disable_power(data);
+	}
 
-	if (ret < 0)
-		dev_err(dev, "suspend mode failed, %d\n", ret);
-	return ret;
+	if (retval)
+		dev_err(dev, "suspend mode failed: %d\n", retval);
+
+	return retval;
 }
 
 static int elan_resume(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 	struct elan_tp_data *data = i2c_get_clientdata(client);
-	int ret = 0;
-
-	/* set suspended flag false as system resumes. */
-	data->suspended = false;
-	/*
-	 * Do not activate touchpad if lid is closed, defer the activation
-	 * until lid is open
-	 */
-	if (data->lid_status == LID_CLOSED)
-		return 0;
+	int error;
 
 	if (device_may_wakeup(dev) && data->irq_wake)
 		disable_irq_wake(client->irq);
 
-	ret = elan_enable_power(data);
-	if (ret < 0)
-		dev_err(dev, "resume active power failed, %d\n", ret);
+	error = elan_enable_power(data);
+	if (error)
+		dev_err(dev, "failed to power up when resuming: %d\n", error);
 
-	ret = elan_initialize(data);
-	if (ret < 0)
-		dev_err(dev, "resume initialize tp failed, %d\n", ret);
+	error = elan_initialize(data);
+	if (error)
+		dev_err(dev, "failed to re-initialize when resuming: %d\n",
+			error);
 
 	enable_irq(client->irq);
-	data->active = true;
-	return ret;
+
+	/* Always report success, do not stop resume because of touchpad */
+	return 0;
 }
 #endif
 
@@ -1307,7 +1116,6 @@ static struct i2c_driver elan_driver = {
 		.async_probe = true,
 	},
 	.probe		= elan_probe,
-	.remove		= elan_remove,
 	.id_table	= elan_id,
 };
 
