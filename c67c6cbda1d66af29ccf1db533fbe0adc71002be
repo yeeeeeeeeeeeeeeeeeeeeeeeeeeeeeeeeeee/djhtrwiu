@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0c4cb62_f84eb7a6",
+        "filename": "drivers/dma/qcom_adm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-09-12T23:23:48Z",
+      "side": 1,
+      "message": "Patch set 7 more clearly specifies where the early returns fail to disable clock appropriately.  They start here.",
+      "revId": "c67c6cbda1d66af29ccf1db533fbe0adc71002be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
