@@ -647,6 +647,8 @@ static int set_dmic_clk(struct snd_soc_dapm_widget *w,
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 	int idx = rl6231_calc_dmic_clk(rt5677->sysclk);
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]event=%d\x1b[0m\n", current->pid, current->comm, __func__,event);
+
 	if (idx < 0)
 		dev_err(codec->dev, "Failed to set DMIC clock\n");
 	else
@@ -1574,6 +1576,8 @@ static int rt5677_bst1_event(struct snd_soc_dapm_widget *w,
 	struct snd_soc_codec *codec = w->codec;
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]event=%d\x1b[0m\n", current->pid, current->comm, __func__,event);
+
 	switch (event) {
 	case SND_SOC_DAPM_POST_PMU:
 		regmap_update_bits(rt5677->regmap, RT5677_PWR_ANLG2,
@@ -1597,6 +1601,8 @@ static int rt5677_bst2_event(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_codec *codec = w->codec;
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]event=%d\x1b[0m\n", current->pid, current->comm, __func__,event);
 
 	switch (event) {
 	case SND_SOC_DAPM_POST_PMU:
@@ -1622,6 +1628,8 @@ static int rt5677_set_pll1_event(struct snd_soc_dapm_widget *w,
 	struct snd_soc_codec *codec = w->codec;
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]event=%d\x1b[0m\n", current->pid, current->comm, __func__,event);
+
 	switch (event) {
 	case SND_SOC_DAPM_POST_PMU:
 		regmap_update_bits(rt5677->regmap, RT5677_PLL1_CTRL2, 0x2, 0x2);
@@ -1640,6 +1648,8 @@ static int rt5677_set_pll2_event(struct snd_soc_dapm_widget *w,
 	struct snd_soc_codec *codec = w->codec;
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]event=%d\x1b[0m\n", current->pid, current->comm, __func__,event);
+
 	switch (event) {
 	case SND_SOC_DAPM_POST_PMU:
 		regmap_update_bits(rt5677->regmap, RT5677_PLL2_CTRL2, 0x2, 0x2);
@@ -1657,6 +1667,8 @@ static int rt5677_set_micbias1_event(struct snd_soc_dapm_widget *w,
 {
 	struct snd_soc_codec *codec = w->codec;
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]event=%d\x1b[0m\n", current->pid, current->comm, __func__,event);
 
 	switch (event) {
 	case SND_SOC_DAPM_POST_PMU:
@@ -2835,6 +2847,8 @@ static int rt5677_hw_params(struct snd_pcm_substream *substream,
 	unsigned int val_len = 0, val_clk, mask_clk;
 	int pre_div, bclk_ms, frame_size;
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+
 	rt5677->lrck[dai->id] = params_rate(params);
 	pre_div = rl6231_get_clk_info(rt5677->sysclk, rt5677->lrck[dai->id]);
 	if (pre_div < 0) {
@@ -2918,6 +2932,8 @@ static int rt5677_set_dai_fmt(struct snd_soc_dai *dai, unsigned int fmt)
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 	unsigned int reg_val = 0;
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+
 	switch (fmt & SND_SOC_DAIFMT_MASTER_MASK) {
 	case SND_SOC_DAIFMT_CBM_CFM:
 		rt5677->master[dai->id] = 1;
@@ -2992,6 +3008,8 @@ static int rt5677_set_dai_sysclk(struct snd_soc_dai *dai,
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 	unsigned int reg_val = 0;
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+
 	if (freq == rt5677->sysclk && clk_id == rt5677->sysclk_src)
 		return 0;
 
@@ -3045,6 +3063,8 @@ static int rt5677_set_dai_pll(struct snd_soc_dai *dai, int pll_id, int source,
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 	struct rl6231_pll_code pll_code;
 	int ret;
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 
 	if (source == rt5677->pll_src && freq_in == rt5677->pll_in &&
 	    freq_out == rt5677->pll_out)
@@ -3122,6 +3142,8 @@ static int rt5677_set_bias_level(struct snd_soc_codec *codec,
 			enum snd_soc_bias_level level)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]level=%d\x1b[0m\n", current->pid, current->comm, __func__,level);
 
 	switch (level) {
 	case SND_SOC_BIAS_ON:
@@ -3305,6 +3327,8 @@ static int rt5677_probe(struct snd_soc_codec *codec)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+
 	rt5677->codec = codec;
 
 	if (rt5677->pdata.dmic2_clk_pin == RT5677_DMIC_CLK2) {
@@ -3342,6 +3366,8 @@ static int rt5677_remove(struct snd_soc_codec *codec)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+
 	regmap_write(rt5677->regmap, RT5677_RESET, 0x10ec);
 	if (gpio_is_valid(rt5677->pow_ldo2))
 		gpio_set_value_cansleep(rt5677->pow_ldo2, 0);
@@ -3354,6 +3380,8 @@ static int rt5677_suspend(struct snd_soc_codec *codec)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+
 	regcache_cache_only(rt5677->regmap, true);
 	regcache_mark_dirty(rt5677->regmap);
 	if (gpio_is_valid(rt5677->pow_ldo2))
@@ -3365,6 +3393,8 @@ static int rt5677_suspend(struct snd_soc_codec *codec)
 static int rt5677_resume(struct snd_soc_codec *codec)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
 
 	if (gpio_is_valid(rt5677->pow_ldo2)) {
 		gpio_set_value_cansleep(rt5677->pow_ldo2, 1);
@@ -3560,6 +3590,8 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 	int ret;
 	unsigned int val;
 
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+
 	rt5677 = devm_kzalloc(&i2c->dev, sizeof(struct rt5677_priv),
 				GFP_KERNEL);
 	if (rt5677 == NULL)
@@ -3658,6 +3690,8 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 
 static int rt5677_i2c_remove(struct i2c_client *i2c)
 {
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+
 	snd_soc_unregister_codec(&i2c->dev);
 	rt5677_free_gpio(i2c);
 
