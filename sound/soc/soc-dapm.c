@@ -1405,6 +1405,9 @@ static void dapm_seq_run(struct snd_soc_card *card,
 	list_for_each_entry_safe(w, n, list, power_list) {
 		ret = 0;
 
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]%s: %d->%d\x1b[0m\n", current->pid, current->comm, __func__,
+				w->name,w->power,w->new_power);
+
 		/* Do we need to apply any queued changes? */
 		if (sort[w->id] != cur_sort || w->reg != cur_reg ||
 		    w->dapm != cur_dapm || w->subseq != cur_subseq) {
@@ -1512,6 +1515,9 @@ static void dapm_widget_update(struct snd_soc_card *card)
 
 	if (!w)
 		return;
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]%s: %04X(%04X)=%d\x1b[0m\n", current->pid, current->comm, __func__,
+			w->name,update->reg,update->mask,update->val);
 
 	ret = soc_dapm_update_bits(w->dapm, update->reg, update->mask,
 		update->val);
