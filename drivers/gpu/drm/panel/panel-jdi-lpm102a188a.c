@@ -427,6 +427,14 @@ static int panel_jdi_prepare(struct drm_panel *panel)
 	if (ret < 0)
 		DRM_ERROR("failed to configure touchscreen: %d\n", ret);
 
+	ret = mipi_dsi_dcs_get_diagnostic_result(jdi->dsi, &data);
+	if (ret < 0)
+		DRM_ERROR("failed to get diagnostic result: %d\n", ret);
+
+	ret = mipi_dsi_dcs_get_diagnostic_result(jdi->dsi->slave, &data);
+	if (ret < 0)
+		DRM_ERROR("failed to get diagnostic result: %d\n", ret);
+
 	return ret;
 }
 
