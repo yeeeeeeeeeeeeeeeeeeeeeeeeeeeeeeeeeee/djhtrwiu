@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d057c7b2_84a92668",
+        "filename": "Documentation/devicetree/bindings/arm/rockchip/power_domain.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-19T07:46:02Z",
+      "side": 1,
+      "message": "Please answer Doug\u0027s question whether clocks should be required or optional property. It seems to me that the code is prepared to handle case where clocks are not specified, so it seems they could be an optional property.",
+      "revId": "fb0c6bcef2ef57392a509f198485b3fcf6fa85c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
