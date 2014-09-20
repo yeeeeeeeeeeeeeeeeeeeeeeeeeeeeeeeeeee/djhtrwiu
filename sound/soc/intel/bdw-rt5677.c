@@ -139,6 +139,47 @@ static int bdw_rt5677_rtd_init(struct snd_soc_pcm_runtime *rtd)
 	return 0;
 }
 
+ssize_t bdw_rt5677_debug_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+	sprintf(buf, "test test, this is a no-op\n");
+	return strlen(buf);
+
+}
+
+ssize_t bdw_rt5677_debug_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
+{
+	int num_arguments;
+	char cmd[64];
+	int val;
+
+	num_arguments = sscanf(buf, "%s %i", cmd, &val);
+	if(2 == num_arguments)
+	{
+		if(strcmp(cmd, "hp") == 0)
+		{
+			snd_soc_jack_report(&bdw_rt5677_headset_jack,
+				(val ? SND_JACK_HEADPHONE : 0),
+				SND_JACK_HEADPHONE);
+			printk(KERN_INFO "\x1b[32m[%d:%s:%s]SND_JACK_HEADPHONE=%d\x1b[0m\n", current->pid, current->comm, __func__,val);
+		} else if (strcmp(cmd, "mic") == 0)
+		{
+			snd_soc_jack_report(&bdw_rt5677_headset_jack,
+				(val ? SND_JACK_MICROPHONE : 0),
+				SND_JACK_MICROPHONE);
+			printk(KERN_INFO "\x1b[32m[%d:%s:%s]SND_JACK_MICROPHONE=%d\x1b[0m\n", current->pid, current->comm, __func__,val);
+		} else
+		{
+			printk(KERN_INFO "\x1b[32m[%d:%s:%s]wrong cmd\x1b[0m\n", current->pid, current->comm, __func__);
+		}
+	}else
+	{
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]wrong cmd\x1b[0m\n", current->pid, current->comm, __func__);
+	}
+	return count;
+}
+DEVICE_ATTR_RW(bdw_rt5677_debug);
+
 static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct snd_soc_codec *codec = rtd->codec;
@@ -163,11 +204,9 @@ static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 	if (ret)
 		return ret;
 
-	// HACK: always report that the headphone and mic exist.
-	// Need to add jack detection code the the codec driver later.
-	snd_soc_jack_report(&bdw_rt5677_headset_jack,
-		SND_JACK_MICROPHONE | SND_JACK_HEADPHONE,
-		SND_JACK_MICROPHONE | SND_JACK_HEADPHONE);
+	/* add debug sysfs attribute */
+	device_create_file(codec->dev, &dev_attr_bdw_rt5677_debug);
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]Added debug sysfs attribute bdw_rt5677_debug\x1b[0m\n", current->pid, current->comm, __func__);
 
 	return 0;
 }
