@@ -4,6 +4,7 @@
 
 #include <linux/module.h>
 #include <linux/platform_device.h>
+#include <linux/gpio/consumer.h>
 #include <sound/core.h>
 #include <sound/pcm.h>
 #include <sound/soc.h>
@@ -18,47 +19,53 @@
 static struct snd_soc_jack bdw_rt5677_headset_jack;
 
 static const struct snd_soc_dapm_widget bdw_rt5677_widgets[] = {
-	SND_SOC_DAPM_HP("Headphones", NULL),
+	SND_SOC_DAPM_HP("Headphone", NULL),
 	SND_SOC_DAPM_SPK("Speaker", NULL),
-	SND_SOC_DAPM_MIC("Mic Jack", NULL),
-	SND_SOC_DAPM_MIC("Local DMIC L", NULL),
-	SND_SOC_DAPM_MIC("Local DMIC R", NULL),
-	SND_SOC_DAPM_MIC("Remote DMIC L", NULL),
-	SND_SOC_DAPM_MIC("Remote DMIC R", NULL),
+	SND_SOC_DAPM_MIC("Headset Mic", NULL),
+	SND_SOC_DAPM_MIC("Local DMICs", NULL),
+	SND_SOC_DAPM_MIC("Remote DMICs", NULL),
 };
 
 static const struct snd_soc_dapm_route bdw_rt5677_map[] = {
-
-	/* speaker */
+	/* Speakers */
 	{"Speaker", NULL, "PDM1L"},
 	{"Speaker", NULL, "PDM1R"},
 
-	/* HP jack connectors */
-	{"Headphones", NULL, "LOUT1"},
-	{"Headphones", NULL, "LOUT2"},
+	/* Headset jack connectors */
+	{"Headphone", NULL, "LOUT1"},
+	{"Headphone", NULL, "LOUT2"},
+	{"IN1P", NULL, "Headset Mic"},
+	{"IN1N", NULL, "Headset Mic"},
 
-	/* other jacks */
-	{"IN1P", NULL, "Mic Jack"},
-	{"IN1N", NULL, "Mic Jack"},
-
-	/* digital mics */
-	{"DMIC L1", NULL, "Remote DMIC L"},
-	{"DMIC R1", NULL, "Remote DMIC R"},
-	{"DMIC L2", NULL, "Local DMIC L"},
-	{"DMIC R2", NULL, "Local DMIC R"},
+	/* Digital MICs
+	 * Local DMICs: the two DMICs on the mainboard
+	 * Remote DMICs: the two DMICs on the camera module
+	 */
+	{"DMIC L1", NULL, "Remote DMICs"},
+	{"DMIC R1", NULL, "Remote DMICs"},
+	{"DMIC L2", NULL, "Local DMICs"},
+	{"DMIC R2", NULL, "Local DMICs"},
 
 	/* CODEC BE connections */
 	{"SSP0 CODEC IN", NULL, "AIF1 Capture"},
 	{"AIF1 Playback", NULL, "SSP0 CODEC OUT"},
 };
 
+static const struct snd_kcontrol_new bdw_rt5677_controls[] = {
+	SOC_DAPM_PIN_SWITCH("Speaker"),
+	SOC_DAPM_PIN_SWITCH("Headphone"),
+	SOC_DAPM_PIN_SWITCH("Headset Mic"),
+	SOC_DAPM_PIN_SWITCH("Local DMICs"),
+	SOC_DAPM_PIN_SWITCH("Remote DMICs"),
+};
+
 static struct snd_soc_jack_pin hs_jack_pins[] = {
 	{
-		.pin	= "Headphones",
+		.pin	= "Headphone",
 		.mask	= SND_JACK_HEADPHONE,
 	},
 	{
-		.pin	= "Mic Jack",
+		.pin	= "Headset Mic",
 		.mask	= SND_JACK_MICROPHONE,
 	},
 };
@@ -115,7 +122,6 @@ static struct snd_soc_ops bdw_rt5677_ops = {
 static int bdw_rt5677_rtd_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct snd_soc_codec *codec = rtd->codec;
-	struct snd_soc_dapm_context *dapm = &codec->dapm;
 	struct sst_pdata *pdata = dev_get_platdata(rtd->platform->dev);
 	struct sst_hsw *broadwell = pdata->dsp;
 	int ret;
@@ -130,15 +136,6 @@ static int bdw_rt5677_rtd_init(struct snd_soc_pcm_runtime *rtd)
 		return ret;
 	}
 
-	/* always connected - check HP for jack detect */
-	snd_soc_dapm_enable_pin(dapm, "Headphones");
-	snd_soc_dapm_enable_pin(dapm, "Speaker");
-	snd_soc_dapm_enable_pin(dapm, "Mic Jack");
-	snd_soc_dapm_enable_pin(dapm, "Remote DMIC L");
-	snd_soc_dapm_enable_pin(dapm, "Remote DMIC R");
-	snd_soc_dapm_enable_pin(dapm, "Local DMIC L");
-	snd_soc_dapm_enable_pin(dapm, "Local DMIC R");
-
 	return 0;
 }
 
@@ -147,7 +144,16 @@ static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 	struct snd_soc_codec *codec = rtd->codec;
 	int ret;
 
-	ret = snd_soc_jack_new(codec, "Headphone Jack", SND_JACK_HEADSET,
+	/* always connected - check HP for jack detect
+	struct snd_soc_dapm_context *dapm = &codec->dapm;
+	snd_soc_dapm_enable_pin(dapm, "Speaker");
+	snd_soc_dapm_enable_pin(dapm, "Headphone");
+	snd_soc_dapm_enable_pin(dapm, "Headset Mic");
+	snd_soc_dapm_enable_pin(dapm, "Remote DMICs");
+	snd_soc_dapm_enable_pin(dapm, "Local DMICs");
+	 */
+
+	ret = snd_soc_jack_new(codec, "Headset Jack", SND_JACK_HEADSET,
 				&bdw_rt5677_headset_jack);
 	if (ret)
 		return ret;
@@ -258,6 +264,8 @@ static struct snd_soc_card bdw_rt5677 = {
 	.num_dapm_widgets = ARRAY_SIZE(bdw_rt5677_widgets),
 	.dapm_routes = bdw_rt5677_map,
 	.num_dapm_routes = ARRAY_SIZE(bdw_rt5677_map),
+	.controls = bdw_rt5677_controls,
+	.num_controls = ARRAY_SIZE(bdw_rt5677_controls),
 	.fully_routed = true,
 };
 
