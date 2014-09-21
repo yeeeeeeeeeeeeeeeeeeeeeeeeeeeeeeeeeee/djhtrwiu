@@ -456,7 +456,7 @@
 		clocks = <&cru PCLK_PWM>;
 		clock-names = "pwm";
 		rockchip,grf = <&grf>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	pwm2: pwm@ff680020 {
@@ -521,6 +521,42 @@
 	grf: syscon@ff770000 {
 		compatible = "rockchip,rk3288-grf", "syscon";
 		reg = <0xff770000 0x1000>;
+	};
+
+	noc: syscon@ffac0000 {
+		compatible = "syscon";
+		reg = <0xffac0000 0x2000>;
+	};
+
+	sram: noc@fffe0000 {
+		reg = <0xfffe0000 0x18000>;
+	};
+
+
+	dmc: dmc@ff610000 {
+		compatible = "rockchip,rk3288-dmc";
+		rockchip,cru = <&cru>;
+		rockchip,grf = <&grf>;
+		rockchip,pmu = <&pmu>;
+		rockchip,sgrf = <&sgrf>;
+		rockchip,noc = <&noc>;
+		rockchip,sram = <&sram>;
+		rockchip,vop = <&vopb>;
+		reg = <0xff610000 0x3fc
+		       0xff620000 0x294
+		       0xff630000 0x3fc
+		       0xff640000 0x294>;
+	};
+
+	dmcscaling {
+		compatible = "rockchip,rk3288-dmc-scal";
+		rockchip,cru = <&cru>;
+		rockchip,grf = <&grf>;
+		rockchip,pmu = <&pmu>;
+		rockchip,noc = <&noc>;
+		rockchip,dmc = <&dmc>;
+		clocks = <&cru ARMCLK>, <&cru ACLK_GPU>;
+		clock-names = "arm_clk", "aclk_gpu";
 	};
 
 	wdt: watchdog@ff800000 {

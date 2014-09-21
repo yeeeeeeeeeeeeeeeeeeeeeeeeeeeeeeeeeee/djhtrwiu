@@ -25,6 +25,8 @@
 #include <linux/slab.h>
 #include <linux/thermal.h>
 
+#include <linux/platform_data/rk3288_dmcs.h>
+
 static unsigned int transition_latency;
 static unsigned int voltage_tolerance; /* in percentage */
 
@@ -93,6 +95,16 @@ static int cpu0_set_target(struct cpufreq_policy *policy, unsigned int index)
 			clk_set_rate(cpu_clk, old_freq * 1000);
 		}
 	}
+	
+	//static struct cpufreq_freqs freqs;
+	//freqs.old = policy->cur;
+	//freqs.new = new_freq;
+	//cpufreq_notify_transition(policy, &freqs, CPUFREQ_POSTCHANGE);
+
+	if(clk_get_rate(cpu_clk) > 1600000000)
+		rk3288_dmcs_set_floor(528000000,1);
+	else
+		rk3288_dmcs_set_floor(200000000,1);
 
 	return ret;
 }

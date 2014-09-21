@@ -174,8 +174,36 @@ static int pwm_regulator_probe(struct platform_device *pdev)
 	return 0;
 }
 
+static struct pwm_voltages rk3288_duty_cycle_table[] = {
+       { .uV = 1386000, .dutycycle = 0,  },
+       { .uV = 1350000, .dutycycle = 7, },
+       { .uV = 1300000, .dutycycle = 16, },
+       { .uV = 1250000, .dutycycle = 26, },
+       { .uV = 1200000, .dutycycle = 35, },
+       { .uV = 1150000, .dutycycle = 45, },
+       { .uV = 1100000, .dutycycle = 54, },
+       { .uV = 1050000, .dutycycle = 64, },
+       { .uV = 1000000, .dutycycle = 73, },
+       { .uV =  950000, .dutycycle = 82, },
+};
+
+static const struct regulator_desc rk3288_desc = {
+       .name           = "rk3288-pwm-regulator",
+       .ops            = &pwm_regulator_voltage_ops,
+       .type           = REGULATOR_VOLTAGE,
+       .owner          = THIS_MODULE,
+       .n_voltages     = ARRAY_SIZE(rk3288_duty_cycle_table),
+       .supply_name    = "vdd_log",
+};
+
+static const struct pwm_regulator_data rk3288_info = {
+       .desc             = &rk3288_desc,
+       .duty_cycle_table = rk3288_duty_cycle_table,
+};
+
 static const struct of_device_id pwm_of_match[] = {
 	{ .compatible = "pwm-regulator" },
+	{ .compatible = "rockchip,rk3288-pwm-regulator", .data = &rk3288_info, },
 	{ },
 };
 MODULE_DEVICE_TABLE(of, pwm_of_match);
