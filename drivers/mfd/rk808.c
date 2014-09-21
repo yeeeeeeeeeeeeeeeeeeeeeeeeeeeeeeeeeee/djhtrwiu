@@ -267,7 +267,19 @@ static struct i2c_driver rk808_i2c_driver = {
 	.id_table = rk808_ids,
 };
 
-module_i2c_driver(rk808_i2c_driver);
+//module_i2c_driver(rk808_i2c_driver);
+
+static int __init rk808_i2c_init(void)
+{
+       return i2c_add_driver(&rk808_i2c_driver);
+}
+subsys_initcall(rk808_i2c_init);
+
+static void __exit rk808_i2c_exit(void)
+{
+       i2c_del_driver(&rk808_i2c_driver);
+}
+module_exit(rk808_i2c_exit);
 
 MODULE_LICENSE("GPL");
 MODULE_AUTHOR("Chris Zhong <zyw@rock-chips.com>");
