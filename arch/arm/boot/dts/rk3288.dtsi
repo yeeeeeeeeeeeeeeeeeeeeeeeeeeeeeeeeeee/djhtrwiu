@@ -694,6 +694,22 @@
 		interrupt-names = "JOB", "MMU", "GPU";
 		clocks = <&cru SCLK_GPU>, <&cru ACLK_GPU>;
 		clock-names = "sclk_gpu", "aclk_gpu";
+		operating-points = <
+			/* kHz uV */
+			100000 800000
+			200000 850000
+			300000 950000
+			400000 1000000
+			600000 1150000
+			>;
+		frequency-load = <
+			/* Khz  min     max */
+			100000  0       50
+			200000  20      40
+			300000  20      40
+			400000  20      40
+			600000  40      100
+			>;
 		status = "disabled";
 	};
 

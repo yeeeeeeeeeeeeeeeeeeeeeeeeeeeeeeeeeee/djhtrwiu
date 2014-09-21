@@ -216,6 +216,52 @@ int kbase_platform_dvfs_enable(bool enable, int freq)
 #define fix_float(a) ((((a)*dividend)%10) ? \
 					((((a)*dividend)/10)+1) : \
 					(((a)*dividend)/10))
+
+static int get_freq_load_pair_from_dts(struct kbase_device *kbdev, int dvfs_step)
+{
+	struct device *dev = kbdev->dev;
+	struct device_node *node = dev->of_node;
+	u32 length;
+	int i,j;
+	int ret;
+	u32 out_values[20];
+
+	if (!of_find_property(node, "frequency-load", &length)) {
+			dev_err(kbdev->dev, "can't find kbase frequency-load pair\n");
+			return -1;
+	}
+	length = length / sizeof(u32);
+	dev_info(kbdev->dev, "find %d frequency-load pair\n",length);
+
+	if (length != dvfs_step * 3) {
+		dev_err(kbdev->dev, "freq_load_pair not balance with operete-points\n");
+		return -1;
+	}
+
+	ret = of_property_read_u32_array(node,"frequency-load",out_values,length);
+	if (ret) {
+		dev_err(kbdev->dev, "read frequency-load pair values error\n");
+		return ret;
+	}
+
+	for (i = 0; i < length; i++)
+		dev_info(kbdev->dev, "%d\n",out_values[i]);
+
+	j = 0;
+
+	for (i = 0; i < dvfs_step; i++) {
+		mali_dvfs_infotbl[i].min_threshold = out_values[j+1];
+		mali_dvfs_infotbl[i].max_threshold = out_values[j+2];
+		j+=3;
+		pr_info("mali_dvfs_infotbl[%d].clock=%d,min_threshold=%d,max_threshold=%d\n",
+				i,
+				mali_dvfs_infotbl[i].clock,
+				mali_dvfs_infotbl[i].min_threshold,
+				mali_dvfs_infotbl[i].max_threshold);
+	}
+	return 0;
+}
+#if 0
 static bool calculate_dvfs_max_min_threshold(u32 level)
 {
 	u32 pre_level;
@@ -255,6 +301,7 @@ static bool calculate_dvfs_max_min_threshold(u32 level)
 
 	return MALI_TRUE;
 }
+#endif
 int kbase_dvfs_regulator_disable(struct kbase_device *kbdev)
 {
 	if (regulator_disable(midgard_regulator) != 0) {
@@ -330,7 +377,10 @@ int kbase_platform_dvfs_init(struct kbase_device *kbdev)
 
 			MALI_DVFS_STEP++;
 		}
-
+		ret = get_freq_load_pair_from_dts(kbdev, MALI_DVFS_STEP);
+		if (ret)
+			return MALI_FALSE;
+#if 0
 		if (MALI_DVFS_STEP > 1)
 			div_dvfs = round_up(((levelf_max -
 							level0_max) /
@@ -340,6 +390,7 @@ int kbase_platform_dvfs_init(struct kbase_device *kbdev)
 
 		for (i = 0; i < MALI_DVFS_STEP; i++)
 			calculate_dvfs_max_min_threshold(i);
+#endif
 	}
 not_assigned:
 	ret = kbase_dvfs_regulator_init(kbdev);
