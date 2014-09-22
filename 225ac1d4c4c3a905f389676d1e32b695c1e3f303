@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0ef6b30_f19ad0ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T09:15:53Z",
+      "side": 1,
+      "message": "Please summarize how you resolved these conflicts:",
+      "revId": "225ac1d4c4c3a905f389676d1e32b695c1e3f303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "700d3be9_b9c83f39",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11341,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T09:15:53Z",
+      "side": 1,
+      "message": "Please restore the \"Force-cycle the cursor\" chunk.",
+      "revId": "225ac1d4c4c3a905f389676d1e32b695c1e3f303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0ef6b30_51a0e418",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T09:15:53Z",
+      "side": 1,
+      "message": "crtc-\u003eprimary-\u003efb",
+      "range": {
+        "startLine": 919,
+        "startChar": 33,
+        "endLine": 919,
+        "endChar": 41
+      },
+      "revId": "225ac1d4c4c3a905f389676d1e32b695c1e3f303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "700d3be9_b9767f55",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-09-22T09:15:53Z",
+      "side": 1,
+      "message": "crtc-\u003eprimary-\u003efb",
+      "range": {
+        "startLine": 921,
+        "startChar": 25,
+        "endLine": 921,
+        "endChar": 40
+      },
+      "revId": "225ac1d4c4c3a905f389676d1e32b695c1e3f303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
