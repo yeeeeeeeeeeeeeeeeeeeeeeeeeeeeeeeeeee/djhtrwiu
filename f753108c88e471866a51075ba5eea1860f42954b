@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0f97300_9e31d978",
+        "filename": "arch/arm/boot/dts/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-09-22T17:01:31Z",
+      "side": 1,
+      "message": "Should be in alphabetical order.",
+      "revId": "f753108c88e471866a51075ba5eea1860f42954b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
