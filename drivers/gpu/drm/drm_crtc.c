@@ -4097,10 +4097,13 @@ int drm_mode_obj_set_property_ioctl(struct drm_device *dev, void *data,
 	if (!drm_core_check_feature(dev, DRIVER_MODESET))
 		return -EINVAL;
 
+	mutex_lock(&dev->mode_config.mutex);
 retry:
 	state = dev->driver->atomic_begin(dev, 0);
-	if (IS_ERR(state))
+	if (IS_ERR(state)) {
+		mutex_unlock(&dev->mode_config.mutex);
 		return PTR_ERR(state);
+	}
 
 	ret = drm_modeset_lock(&config->connection_mutex, &state->acquire_ctx);
 	if (ret)
@@ -4125,6 +4128,7 @@ out:
 	dev->driver->atomic_end(dev, state);
 	if (ret == -EDEADLK)
 		goto retry;
+	mutex_unlock(&dev->mode_config.mutex);
 	return ret;
 }
 
