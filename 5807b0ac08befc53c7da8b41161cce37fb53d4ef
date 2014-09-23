@@ -16,6 +16,24 @@
       "revId": "5807b0ac08befc53c7da8b41161cce37fb53d4ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d01507f5_4ee4b744",
+        "filename": "drivers/gpu/drm/cirrus/cirrus_mode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2014-09-23T16:46:59Z",
+      "side": 1,
+      "message": "This was the reason I was getting screen corruption when doing 1280x1024@32bpp. There was an out of memory error that was dropped here. I suppose it is a separate bug, but it is related to using 32bpp.",
+      "parentUuid": "d01507f5_ddc87fef",
+      "revId": "5807b0ac08befc53c7da8b41161cce37fb53d4ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
