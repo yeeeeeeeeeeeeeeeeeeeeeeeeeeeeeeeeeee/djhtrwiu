@@ -16,8 +16,6 @@
 
 #include "../codecs/rt5677.h"
 
-static struct snd_soc_jack bdw_rt5677_headset_jack;
-
 static const struct snd_soc_dapm_widget bdw_rt5677_widgets[] = {
 	SND_SOC_DAPM_HP("Headphone", NULL),
 	SND_SOC_DAPM_SPK("Speaker", NULL),
@@ -59,15 +57,18 @@ static const struct snd_kcontrol_new bdw_rt5677_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Remote DMICs"),
 };
 
-static struct snd_soc_jack_pin hs_jack_pins[] = {
-	{
-		.pin	= "Headphone",
-		.mask	= SND_JACK_HEADPHONE,
-	},
-	{
-		.pin	= "Headset Mic",
-		.mask	= SND_JACK_MICROPHONE,
-	},
+
+static struct snd_soc_jack headphone_jack;
+static struct snd_soc_jack mic_jack;
+
+static struct snd_soc_jack_pin headphone_jack_pin = {
+	.pin	= "Headphone",
+	.mask	= SND_JACK_HEADPHONE,
+};
+
+static struct snd_soc_jack_pin mic_jack_pin = {
+	.pin	= "Headset Mic",
+	.mask	= SND_JACK_MICROPHONE,
 };
 
 static int broadwell_ssp0_fixup(struct snd_soc_pcm_runtime *rtd,
@@ -158,13 +159,13 @@ ssize_t bdw_rt5677_debug_store(struct device *dev, struct device_attribute *attr
 	{
 		if(strcmp(cmd, "hp") == 0)
 		{
-			snd_soc_jack_report(&bdw_rt5677_headset_jack,
+			snd_soc_jack_report(&headphone_jack,
 				(val ? SND_JACK_HEADPHONE : 0),
 				SND_JACK_HEADPHONE);
 			printk(KERN_INFO "\x1b[32m[%d:%s:%s]SND_JACK_HEADPHONE=%d\x1b[0m\n", current->pid, current->comm, __func__,val);
 		} else if (strcmp(cmd, "mic") == 0)
 		{
-			snd_soc_jack_report(&bdw_rt5677_headset_jack,
+			snd_soc_jack_report(&mic_jack,
 				(val ? SND_JACK_MICROPHONE : 0),
 				SND_JACK_MICROPHONE);
 			printk(KERN_INFO "\x1b[32m[%d:%s:%s]SND_JACK_MICROPHONE=%d\x1b[0m\n", current->pid, current->comm, __func__,val);
@@ -194,13 +195,19 @@ static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 	snd_soc_dapm_enable_pin(dapm, "Local DMICs");
 	 */
 
-	ret = snd_soc_jack_new(codec, "Headset Jack", SND_JACK_HEADSET,
-				&bdw_rt5677_headset_jack);
+	ret = snd_soc_jack_new(codec, "Headphone Jack", SND_JACK_HEADPHONE,
+				&headphone_jack);
+	if (ret)
+		return ret;
+	ret = snd_soc_jack_add_pins(&headphone_jack, 1, &headphone_jack_pin);
 	if (ret)
 		return ret;
 
-	ret = snd_soc_jack_add_pins(&bdw_rt5677_headset_jack,
-		ARRAY_SIZE(hs_jack_pins), hs_jack_pins);
+	ret = snd_soc_jack_new(codec, "Mic Jack", SND_JACK_MICROPHONE,
+				&mic_jack);
+	if (ret)
+		return ret;
+	ret = snd_soc_jack_add_pins(&mic_jack, 1, &mic_jack_pin);
 	if (ret)
 		return ret;
 
