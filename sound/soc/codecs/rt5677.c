@@ -3323,6 +3323,77 @@ static void rt5677_free_gpio(struct i2c_client *i2c)
 }
 #endif
 
+static irqreturn_t rt5677_irq(int irq, void *data)
+{
+	struct rt5677_priv *rt5677 = data;
+	int status = 0;
+	int ret, value;
+
+
+
+	ret = regmap_read(rt5677->regmap, RT5677_IRQ_CTRL1, &value);
+	if (ret < 0) {
+		printk(KERN_INFO "\x1b[31m[%d:%s:%s]regmap_read failed\x1b[0m\n", current->pid, current->comm, __func__);
+		return IRQ_HANDLED;
+	}
+
+	printk(KERN_INFO "\x1b[31m[%d:%s:%s]JD2=%d\x1b[0m\n", current->pid, current->comm, __func__,
+		(value & RT5677_JD1_STATUS_MASK) ? 1:0);
+
+	/* Clear IRQ */
+	//regmap_update_bits(rt286->regmap, RT286_IRQ_CTRL, 0x1, 0x1);
+
+	//if (hp == true)
+	//	status |= SND_JACK_HEADPHONE;
+
+	//if (mic == true)
+	//	status |= SND_JACK_MICROPHONE;
+
+	//snd_soc_jack_report(rt286->jack, status,
+	//	SND_JACK_MICROPHONE | SND_JACK_HEADPHONE);
+
+	//pm_wakeup_event(&rt286->i2c->dev, 300);
+
+	return IRQ_HANDLED;
+}
+
+static void rt5677_setup_jack_detection(struct rt5677_priv *rt5677)
+{
+	/*
+	 * Select RC as the debounce clock so that GPIO works even when
+	 * MCLK is gated which happens when there is no audio stream
+	 * (SND_SOC_BIAS_OFF).
+	 */
+	regmap_update_bits(rt5677->regmap, RT5677_DIG_MISC,
+			RT5677_IRQ_DEBOUNCE_SEL_MASK,
+			RT5677_IRQ_DEBOUNCE_SEL_RC);
+	/* Enable auto power on RC when GPIO5/GPIO6 states are changed */
+	regmap_update_bits(rt5677->regmap, RT5677_GEN_CTRL1,
+			RT5677_AUTO_RC_ON_GPIO_CHANGE_MASK |
+			RT5677_AUTO_RC_ON_GPIO6_MASK |
+			RT5677_AUTO_RC_ON_GPIO5_MASK,
+			RT5677_AUTO_RC_ON_GPIO_CHANGE_MASK |
+			RT5677_AUTO_RC_ON_GPIO6_MASK |
+			RT5677_AUTO_RC_ON_GPIO5_MASK);
+	/*
+	 * Select jack detection source
+	 * JD2: PLUG_DET(GPIO5)
+	 * JD3: MIC_PRESENT_L(GPIO6)
+	 */
+	regmap_update_bits(rt5677->regmap, RT5677_JD_CTRL1,
+			RT5677_JD2_SRC_SEL_MASK,
+			RT5677_JD2_SRC_GPIO5);
+	/* Enable JD2 as IRQ source */
+	regmap_update_bits(rt5677->regmap, RT5677_IRQ_CTRL1,
+			RT5677_JD2_IRQ_EN_MASK,
+			RT5677_JD2_IRQ_EN_MASK);
+
+	/* Set GPIO1 to be IRQ */
+	regmap_update_bits(rt5677->regmap, RT5677_GPIO_CTRL1,
+			RT5677_GPIO1_PIN_MASK, RT5677_GPIO1_PIN_IRQ);
+
+}
+
 struct rt5677_priv *rt5677s;
 
 ssize_t dddd_show(struct device *dev, struct device_attribute *attr, char *buf)
@@ -3438,6 +3509,8 @@ static int rt5677_probe(struct snd_soc_codec *codec)
 
 	/* HP_AMP_SHDN_L: drive GPIO2 high */
 	regmap_write(rt5677->regmap, RT5677_GPIO_CTRL2, (1<<4) | (1<<5));
+
+	rt5677_setup_jack_detection(rt5677);
 
 	return 0;
 }
@@ -3763,6 +3836,21 @@ static int rt5677_i2c_probe(struct i2c_client *i2c,
 	}
 
 	rt5677_init_gpio(i2c);
+
+	if (i2c->irq) {
+		//ret = request_threaded_irq(i2c->irq, NULL, rt5677_irq,
+		//	IRQF_TRIGGER_HIGH | IRQF_ONESHOT, "rt5677", rt5677);
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]i2c->irq=%d\x1b[0m\n", current->pid, current->comm, __func__,i2c->irq);
+
+		ret = request_threaded_irq(i2c->irq, NULL, rt5677_irq,
+			IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+			"rt5677", rt5677);
+
+		if (ret) {
+			dev_err(&i2c->dev, "Failed to request IRQ: %d\n", ret);
+			return ret;
+		}
+	}
 
 	return snd_soc_register_codec(&i2c->dev, &soc_codec_dev_rt5677,
 				      rt5677_dai, ARRAY_SIZE(rt5677_dai));
