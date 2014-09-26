@@ -16,6 +16,24 @@
       "revId": "bed5e42b87db9b1708fc1c6b932874d6722f99db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0a7b322_34ab910d",
+        "filename": "Documentation/devicetree/bindings/arm/rockchip/power_domain.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1116559
+      },
+      "writtenOn": "2014-09-26T08:03:00Z",
+      "side": 1,
+      "message": "Clocks are really required for the power domains we have added now.",
+      "parentUuid": "30b3c3fb_cb03f5de",
+      "revId": "bed5e42b87db9b1708fc1c6b932874d6722f99db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
