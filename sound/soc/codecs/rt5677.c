@@ -3323,6 +3323,79 @@ static void rt5677_free_gpio(struct i2c_client *i2c)
 }
 #endif
 
+struct rt5677_priv *rt5677s;
+
+ssize_t dddd_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+	sprintf(buf, "test test\n");
+	return strlen(buf);
+
+}
+
+void dump_reg(unsigned int reg, const char *color)
+{
+	unsigned int val;
+	if(regmap_read(rt5677s->regmap, reg, &val))
+	{
+		printk(KERN_INFO "\x1b[31mi2c read 0x%02X fail\x1b[0m\n",reg);
+	}else
+	{
+		printk(KERN_INFO "\x1b[%sm0x%02X: 0x%04X %d%d%d%d %d%d%d%d %d%d%d%d %d%d%d%d\x1b[0m\n",
+				color,reg,val,
+				(val>>15)&1,(val>>14)&1,(val>>13)&1,(val>>12)&1,
+				(val>>11)&1,(val>>10)&1,(val>> 9)&1,(val>> 8)&1,
+				(val>> 7)&1,(val>> 6)&1,(val>> 5)&1,(val>> 4)&1,
+				(val>> 3)&1,(val>> 2)&1,(val>> 1)&1,(val>> 0)&1);
+	}
+}
+
+ssize_t dddd_store(struct device *dev, struct device_attribute *attr, const char *buf, size_t count)
+{
+	int op, i, b;
+	unsigned int reg, val;
+	char bits[64];
+
+	op = sscanf(buf, "%x %s", &reg, bits);
+	if(2 == op)
+	{
+		dump_reg(reg,"33");
+		if(regmap_read(rt5677s->regmap, reg, &val))
+			printk(KERN_INFO "\x1b[31mi2c read 0x%02X fail\x1b[0m\n",reg);
+		for (i = 0, b = 15; bits[i] && i < 64 && b >=0; i++) {
+			if ('0' == bits[i]) {
+				val = val & ~(1 << b);
+				b--;
+			} else if ('1' == bits[i]) {
+				val = val | (1 << b);
+				b--;
+			} else if ('-' == bits[i]) {
+				b--;
+			}
+		}
+		if(regmap_write(rt5677s->regmap, reg, val))
+			printk(KERN_INFO "\x1b[31mi2c write 0x%02X fail\x1b[0m\n",reg);
+		dump_reg(reg,"33");
+	}else if(1 == op)
+	{
+		if(reg == 0x12345)
+		{
+			for (i=0; i < 0x200; i++)
+			{
+				dump_reg(i,"32");
+			}
+		}else
+		{
+			dump_reg(reg,"32");
+		}
+	}else
+	{
+		printk(KERN_INFO "\x1b[32m[%d:%s:%s]wrong cmd\x1b[0m\n", current->pid, current->comm, __func__);
+	}
+	return count;
+}
+DEVICE_ATTR_RW(dddd);
+
 static int rt5677_probe(struct snd_soc_codec *codec)
 {
 	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
@@ -3345,6 +3418,10 @@ static int rt5677_probe(struct snd_soc_codec *codec)
 
 	regmap_write(rt5677->regmap, RT5677_DIG_MISC, 0x0020);
 	regmap_write(rt5677->regmap, RT5677_PWR_DSP2, 0x0c00);
+
+	/* add debug sysfs attribute */
+	device_create_file(codec->dev, &dev_attr_dddd);
+	rt5677s = rt5677;
 
 	/* Enable I2S1 ASRC Function */
 	regmap_write(rt5677->regmap, RT5677_ASRC_1, 0x0001);
