@@ -525,6 +525,14 @@
 		assigned-clocks = <&cru ACLK_GPU>;
 		assigned-clock-rates = <100000000>;
 		status = "disabled";
+		operating-points = <
+			/* KHz uV */
+			100000 800000
+			200000 850000
+			300000 950000
+			400000 1000000
+			600000 1150000
+		>;
 	};
 
 	gic: interrupt-controller@ffc01000 {
