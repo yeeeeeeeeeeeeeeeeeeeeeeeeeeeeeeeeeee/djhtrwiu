@@ -52,6 +52,24 @@
       "revId": "bed5e42b87db9b1708fc1c6b932874d6722f99db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7037fbc3_d2dcfaa9",
+        "filename": "Documentation/devicetree/bindings/arm/rockchip/power_domain.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1113484
+      },
+      "writtenOn": "2014-09-28T07:21:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5053d7fc_2ae4f343",
+      "revId": "bed5e42b87db9b1708fc1c6b932874d6722f99db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
