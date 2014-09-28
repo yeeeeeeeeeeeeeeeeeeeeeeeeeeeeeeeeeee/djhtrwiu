@@ -2368,8 +2368,6 @@ static int kbase_common_device_init(kbase_device *kbdev)
 
 	int inited = 0;
 
-	dev_set_drvdata(kbdev->dev, kbdev);
-
 	kbdev->mdev.minor = MISC_DYNAMIC_MINOR;
 	kbdev->mdev.name = kbdev->devname;
 	kbdev->mdev.fops = &kbase_fops;
@@ -2705,6 +2703,12 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 		goto out_reg_unmap;
 	}
 #endif /* CONFIG_DEBUG_FS */
+
+	err = dev_set_drvdata(kbdev->dev, kbdev);
+	if (err) {
+		dev_err(kbdev->dev, "kbdev set drvdata error, %d\n", err);
+		goto out_reg_unmap;
+	}
 
 	if (MALI_ERROR_NONE != kbase_device_init(kbdev)) {
 		dev_err(kbdev->dev, "Can't initialize device\n");
