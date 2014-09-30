@@ -536,6 +536,18 @@
 	status = "okay";
 };
 
+&hdmi {
+	status = "okay";
+};
+
+&vopb {
+	status = "okay";
+};
+
+&vopb_mmu {
+	status = "okay";
+};
+
 &gpu {
 	status = "okay";
 };
