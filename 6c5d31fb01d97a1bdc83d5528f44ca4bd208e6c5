@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "101b206c_87bf9689",
+        "filename": "Documentation/devicetree/bindings/arm/rockchip/power_domain.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2014-09-30T18:38:27Z",
+      "side": 1,
+      "message": "This is confusing. You should break the clocks description off, like this:\n\nOptional properties for power domain sub-nodes:\n- clocks: phandles to ...",
+      "revId": "6c5d31fb01d97a1bdc83d5528f44ca4bd208e6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
