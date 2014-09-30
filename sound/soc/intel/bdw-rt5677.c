@@ -211,6 +211,8 @@ static int bdw_rt5677_init(struct snd_soc_pcm_runtime *rtd)
 	if (ret)
 		return ret;
 
+	rt5677_jack_detect(codec, &headphone_jack, &mic_jack);
+
 	/* add debug sysfs attribute */
 	device_create_file(codec->dev, &dev_attr_bdw_rt5677_debug);
 	printk(KERN_INFO "\x1b[32m[%d:%s:%s]Added debug sysfs attribute bdw_rt5677_debug\x1b[0m\n", current->pid, current->comm, __func__);

@@ -1607,6 +1607,8 @@ struct rt5677_priv {
 	struct snd_soc_codec *codec;
 	struct rt5677_platform_data pdata;
 	struct regmap *regmap;
+	struct snd_soc_jack *headphone_jack;
+	struct snd_soc_jack *mic_jack;
 
 	int sysclk;
 	int sysclk_src;
@@ -1621,5 +1623,8 @@ struct rt5677_priv {
 	struct gpio_chip gpio_chip;
 #endif
 };
+
+int rt5677_jack_detect(struct snd_soc_codec *codec,
+	struct snd_soc_jack *headphone_jack, struct snd_soc_jack *mic_jack);
 
 #endif /* __RT5677_H__ */

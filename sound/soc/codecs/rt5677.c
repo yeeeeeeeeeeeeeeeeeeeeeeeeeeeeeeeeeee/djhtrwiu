@@ -29,6 +29,7 @@
 #include <sound/soc-dapm.h>
 #include <sound/initval.h>
 #include <sound/tlv.h>
+#include <sound/jack.h>
 
 #include "rl6231.h"
 #include "rt5677.h"
@@ -3326,19 +3327,55 @@ static void rt5677_free_gpio(struct i2c_client *i2c)
 static irqreturn_t rt5677_irq(int irq, void *data)
 {
 	struct rt5677_priv *rt5677 = data;
-	int status = 0;
-	int ret, value;
+	int status = 0, ret = 0;
+	int reg_irq, reg_gpio, polarity;
 
 
 
-	ret = regmap_read(rt5677->regmap, RT5677_IRQ_CTRL1, &value);
-	if (ret < 0) {
+	ret |= regmap_read(rt5677->regmap, RT5677_IRQ_CTRL1, &reg_irq);
+	ret |= regmap_read(rt5677->regmap, RT5677_GPIO_ST, &reg_gpio);
+	if (ret) {
 		printk(KERN_INFO "\x1b[31m[%d:%s:%s]regmap_read failed\x1b[0m\n", current->pid, current->comm, __func__);
 		return IRQ_HANDLED;
 	}
+	if (reg_irq & RT5677_JD2_STATUS_MASK) {
+		polarity = reg_irq & RT5677_JD2_POLARITY_MASK;
+		if (rt5677->headphone_jack) {
+			snd_soc_jack_report(rt5677->headphone_jack,
+				polarity ? 0 : SND_JACK_HEADPHONE,
+				SND_JACK_HEADPHONE);
+		}
+		/* flip detection polarity */
+		reg_irq ^= RT5677_JD2_POLARITY_MASK;
+	}
 
-	printk(KERN_INFO "\x1b[31m[%d:%s:%s]JD2=%d\x1b[0m\n", current->pid, current->comm, __func__,
-		(value & RT5677_JD1_STATUS_MASK) ? 1:0);
+	if (reg_irq & RT5677_JD3_STATUS_MASK) {
+		polarity = reg_irq & RT5677_JD3_POLARITY_MASK;
+		if (rt5677->mic_jack) {
+			snd_soc_jack_report(rt5677->mic_jack,
+				polarity ? SND_JACK_MICROPHONE : 0,
+				SND_JACK_MICROPHONE);
+		}
+		/* flip detection polarity */
+		reg_irq ^= RT5677_JD3_POLARITY_MASK;
+	}
+
+	ret |= regmap_write(rt5677->regmap, RT5677_IRQ_CTRL1, reg_irq);
+	if (ret) {
+		printk(KERN_INFO "\x1b[31m[%d:%s:%s]regmap_write failed\x1b[0m\n", current->pid, current->comm, __func__);
+		return IRQ_HANDLED;
+	}
+
+	printk(KERN_INFO "\x1b[31m[%d:%s:%s]JD2=%d, JD3=%d, GPIO[1~6]=%d%d%d%d%d%d\x1b[0m\n", current->pid, current->comm, __func__,
+		!!(reg_irq & RT5677_JD2_STATUS_MASK),
+		!!(reg_irq & RT5677_JD3_STATUS_MASK),
+		!!(reg_gpio & (1 << 0)),
+		!!(reg_gpio & (1 << 1)),
+		!!(reg_gpio & (1 << 2)),
+		!!(reg_gpio & (1 << 3)),
+		!!(reg_gpio & (1 << 4)),
+		!!(reg_gpio & (1 << 5))
+		);
 
 	/* Clear IRQ */
 	//regmap_update_bits(rt286->regmap, RT286_IRQ_CTRL, 0x1, 0x1);
@@ -3357,7 +3394,23 @@ static irqreturn_t rt5677_irq(int irq, void *data)
 	return IRQ_HANDLED;
 }
 
-static void rt5677_setup_jack_detection(struct rt5677_priv *rt5677)
+int rt5677_jack_detect(struct snd_soc_codec *codec,
+	struct snd_soc_jack *headphone_jack, struct snd_soc_jack *mic_jack)
+{
+	struct rt5677_priv *rt5677 = snd_soc_codec_get_drvdata(codec);
+
+	printk(KERN_INFO "\x1b[32m[%d:%s:%s]\x1b[0m\n", current->pid, current->comm, __func__);
+
+	rt5677->headphone_jack = headphone_jack;
+	rt5677->mic_jack = mic_jack;
+
+	// TODO report initial jack state
+
+	return 0;
+}
+EXPORT_SYMBOL_GPL(rt5677_jack_detect);
+
+static void rt5677_setup_jack_detect(struct rt5677_priv *rt5677)
 {
 	/*
 	 * Select RC as the debounce clock so that GPIO works even when
@@ -3381,17 +3434,18 @@ static void rt5677_setup_jack_detection(struct rt5677_priv *rt5677)
 	 * JD3: MIC_PRESENT_L(GPIO6)
 	 */
 	regmap_update_bits(rt5677->regmap, RT5677_JD_CTRL1,
-			RT5677_JD2_SRC_SEL_MASK,
-			RT5677_JD2_SRC_GPIO5);
-	/* Enable JD2 as IRQ source */
+			RT5677_JD2_SRC_SEL_MASK | RT5677_JD3_SRC_SEL_MASK,
+			RT5677_JD2_SRC_GPIO5 | RT5677_JD3_SRC_GPIO6);
+	/* Enable JD2 and !JD3 as IRQ source */
 	regmap_update_bits(rt5677->regmap, RT5677_IRQ_CTRL1,
-			RT5677_JD2_IRQ_EN_MASK,
-			RT5677_JD2_IRQ_EN_MASK);
+			RT5677_JD2_IRQ_EN_MASK | RT5677_JD3_IRQ_EN_MASK |
+			RT5677_JD3_POLARITY_MASK,
+			RT5677_JD2_IRQ_EN_MASK | RT5677_JD3_IRQ_EN_MASK |
+			RT5677_JD3_POLARITY_INV);
 
 	/* Set GPIO1 to be IRQ */
 	regmap_update_bits(rt5677->regmap, RT5677_GPIO_CTRL1,
 			RT5677_GPIO1_PIN_MASK, RT5677_GPIO1_PIN_IRQ);
-
 }
 
 struct rt5677_priv *rt5677s;
@@ -3510,7 +3564,7 @@ static int rt5677_probe(struct snd_soc_codec *codec)
 	/* HP_AMP_SHDN_L: drive GPIO2 high */
 	regmap_write(rt5677->regmap, RT5677_GPIO_CTRL2, (1<<4) | (1<<5));
 
-	rt5677_setup_jack_detection(rt5677);
+	rt5677_setup_jack_detect(rt5677);
 
 	return 0;
 }
