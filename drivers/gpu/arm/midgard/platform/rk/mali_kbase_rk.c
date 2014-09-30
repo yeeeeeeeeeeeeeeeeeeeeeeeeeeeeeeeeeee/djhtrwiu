@@ -7,6 +7,7 @@
  */
 
 #include <linux/of.h>
+#include <linux/pm_runtime.h>
 #include <linux/regulator/driver.h>
 
 #include "mali_kbase_rk.h"
@@ -33,10 +34,17 @@ static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 		return ret;
 	}
 
+	ret = pm_runtime_resume(kbdev->dev);
+	if (ret < 0) {
+		clk_disable(kbase_rk->clk);
+		dev_err(kbdev->dev, "pm_runtime_resume failed (%d)\n", ret);
+		return ret;
+	}
+
 	kbase_rk->is_powered = true;
 	KBASE_TIMELINE_GPU_POWER(kbdev, 1);
 
-	return 0;
+	return (ret == 1) ? 0 : 1;
 }
 
 static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
@@ -46,6 +54,7 @@ static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
 	if (!kbase_rk->is_powered)
 		return;
 
+	pm_runtime_suspend(kbdev->dev);
 	clk_disable(kbase_rk->clk);
 	regulator_disable(kbase_rk->regulator);
 	kbase_rk->is_powered = false;
@@ -448,6 +457,8 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 	if (ret)
 		goto remove_sysfs;
 
+	pm_runtime_enable(kbdev->dev);
+
 	return MALI_TRUE;
 remove_sysfs:
 	kbase_rk_remove_sysfs(kbdev);
@@ -464,6 +475,7 @@ static void kbase_rk_platform_term(struct kbase_device *kbdev)
 	kbase_rk_remove_sysfs(kbdev);
 	kbase_rk_clk_term(kbdev);
 	kbase_rk_dvfs_term(kbdev);
+	pm_runtime_disable(kbdev->dev);
 	kbdev->platform_context = NULL;
 }
 
