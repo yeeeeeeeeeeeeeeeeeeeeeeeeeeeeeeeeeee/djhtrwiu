@@ -312,11 +312,12 @@
 		fifo-depth = <0x40>;
 		card-detect-delay = <200>;
 		clock-frequency = <400000000>;
-		samsung,dw-mshc-ciu-div = <3>;
-		samsung,dw-mshc-sdr-timing = <0 4>;
-		samsung,dw-mshc-ddr-timing = <0 2>;
+		samsung,dw-mshc-sdr-timing = <0 4 3>;
+		samsung,dw-mshc-ddr-timing = <0 2 3>;
+		samsung,dw-mshc-hs200-timing = <0 2 3>;
+		samsung,dw-mshc-hs400-timing = <0 2 1>;
 		pinctrl-names = "default";
-		pinctrl-0 = <&sd0_clk &sd0_cmd &sd0_bus4 &sd0_bus8>;
+		pinctrl-0 = <&sd0_clk &sd0_cmd &sd0_bus4 &sd0_bus8 &sd0_rclk>;
 		slot@0 {
 			reg = <0>;
 			bus-width = <8>;
@@ -344,9 +345,8 @@
 		fifo-depth = <0x40>;
 		card-detect-delay = <200>;
 		clock-frequency = <400000000>;
-		samsung,dw-mshc-ciu-div = <1>;
-		samsung,dw-mshc-sdr-timing = <0 1>;
-		samsung,dw-mshc-ddr-timing = <0 2>;
+		samsung,dw-mshc-sdr-timing = <0 1 1>;
+		samsung,dw-mshc-ddr-timing = <0 2 1>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&sd1_clk &sd1_cmd &sd1_int &sd1_bus4 &sd1_bus8>;
 		slot@0 {
@@ -363,9 +363,8 @@
 		fifo-depth = <0x40>;
 		card-detect-delay = <200>;
 		clock-frequency = <400000000>;
-		samsung,dw-mshc-ciu-div = <3>;
-		samsung,dw-mshc-sdr-timing = <2 3>;
-		samsung,dw-mshc-ddr-timing = <1 2>;
+		samsung,dw-mshc-sdr-timing = <2 3 3>;
+		samsung,dw-mshc-ddr-timing = <1 2 3>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&sd2_clk &sd2_cmd &sd2_cd &sd2_bus4>;
 		slot@0 {
