@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d07188c8_b31438b3",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-10-01T19:25:03Z",
+      "side": 1,
+      "message": "should be \"hp-det\"",
+      "range": {
+        "startLine": 531,
+        "startChar": 10,
+        "endLine": 531,
+        "endChar": 16
+      },
+      "revId": "b26bc6d0f9c24784c734cdbbeda2063c9fbc8a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d07188c8_93233419",
+        "filename": "arch/arm/boot/dts/rk3288-pinky-rev1.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2014-10-01T19:25:03Z",
+      "side": 1,
+      "message": "should be \"mic-det\"",
+      "range": {
+        "startLine": 534,
+        "startChar": 11,
+        "endLine": 534,
+        "endChar": 18
+      },
+      "revId": "b26bc6d0f9c24784c734cdbbeda2063c9fbc8a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
