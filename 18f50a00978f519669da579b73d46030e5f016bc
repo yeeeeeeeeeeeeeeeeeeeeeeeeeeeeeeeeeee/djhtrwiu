@@ -16,6 +16,24 @@
       "revId": "18f50a00978f519669da579b73d46030e5f016bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70f1bca1_02f4da64",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1002531
+      },
+      "writtenOn": "2014-10-03T22:21:01Z",
+      "side": 0,
+      "message": "That could also be a problem. The actual problem comes from the DP_PSR_MAIN_LINK_ACTIVE bit. I mistakenly uploaded a bad patch set here and that is why you see ~DP_PSR_MAIN_LINK_ACTIVE on the right. The \u0027~\u0027 should not be there for the Parade tech panel. Parade tech thinks that for it to display from sink memory, that bit has to be set. The standard is not clear on whether this should be set or not in standby mode.",
+      "parentUuid": "30a8245b_4eb2e4de",
+      "revId": "18f50a00978f519669da579b73d46030e5f016bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
