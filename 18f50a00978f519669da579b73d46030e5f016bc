@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30a8245b_4eb2e4de",
+        "filename": "drivers/gpu/drm/i915/intel_dp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1634,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-10-03T19:33:22Z",
+      "side": 0,
+      "message": "here it seems like the tcon is exposing DP_PSR_NO_TRAIN_ON_EXIT when it shouldn\u0027t. Is that simply the case? If so, it sounds like maybe this panel needs a quirk (or needs fixing).",
+      "revId": "18f50a00978f519669da579b73d46030e5f016bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
