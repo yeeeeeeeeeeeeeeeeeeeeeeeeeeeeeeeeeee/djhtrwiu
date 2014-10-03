@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "706c5c15_ffb05353",
+        "filename": "drivers/gpu/drm/cirrus/cirrus_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2014-10-03T17:45:22Z",
+      "side": 1,
+      "message": "that is creating a buffer but not a framebuffer. It\u0027s legal to allocate a buffer which isn\u0027t a valid framebuffer. Since the flow is to create a buffer, and then turn it into a framebuffer, you can catch it later.",
+      "revId": "dfd7c621309b2296d491bca21184ffa730824921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
