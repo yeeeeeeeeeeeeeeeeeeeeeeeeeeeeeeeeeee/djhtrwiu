@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0342809_e7bf3631",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-10-06T04:32:25Z",
+      "side": 1,
+      "message": "crtc-\u003eprimary-\u003efb-\u003ebits_per_pixel",
+      "range": {
+        "startLine": 921,
+        "startChar": 25,
+        "endLine": 921,
+        "endChar": 54
+      },
+      "revId": "2864ebfe549e85a67d2f9fa0b0090ecf6c9fd08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
