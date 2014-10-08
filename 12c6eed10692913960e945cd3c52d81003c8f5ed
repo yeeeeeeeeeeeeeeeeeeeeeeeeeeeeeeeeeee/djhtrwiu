@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "10e6c0ff_a4318861",
+        "filename": "drivers/mfd/cros_ec_lightbar.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2014-10-08T00:36:16Z",
+      "side": 1,
+      "message": "It will be eventually. Not everything we do right now can be encoded as a program, so I\u0027d like to add all the necessary functionality to do so before dropping this completely.",
+      "parentUuid": "10116099_e041bb32",
+      "revId": "12c6eed10692913960e945cd3c52d81003c8f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fbc487_364dd5ba",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "10116099_a0f6a3a0",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2014-10-08T00:36:16Z",
+      "side": 1,
+      "message": "This batch of stuff was copied from platform/ec/include/ec_commands.h... should I also change these names there?",
+      "parentUuid": "30fbc487_364dd5ba",
+      "revId": "12c6eed10692913960e945cd3c52d81003c8f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fbc487_76475d98",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2014-10-08T00:30:09Z",
       "side": 1,
       "message": "Used?",
+      "revId": "12c6eed10692913960e945cd3c52d81003c8f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10116099_80fba789",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2014-10-08T00:36:16Z",
+      "side": 1,
+      "message": "This can go, sure.",
+      "parentUuid": "30fbc487_76475d98",
       "revId": "12c6eed10692913960e945cd3c52d81003c8f5ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
