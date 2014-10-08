@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d0b988d9_4c07f20a",
+        "filename": "drivers/mfd/cros_ec_lightbar.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000058
+      },
+      "writtenOn": "2014-10-08T05:13:58Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/#/c/220711/\n\nWe might consider adding an EC command to obtain the names of the supported sequences. Or define them with an X-macro. Or just dropping the symbolic names entirely.",
+      "revId": "12c6eed10692913960e945cd3c52d81003c8f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10116099_e041bb32",
         "filename": "drivers/mfd/cros_ec_lightbar.c",
         "patchSetId": 2
