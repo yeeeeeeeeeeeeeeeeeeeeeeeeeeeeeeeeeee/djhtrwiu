@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10116099_e041bb32",
+        "filename": "drivers/mfd/cros_ec_lightbar.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-10-08T00:30:09Z",
+      "side": 1,
+      "message": "Does it make sense to retire this command and translate it into a a program? The systcl program would both send the program and execute the sequence.",
+      "revId": "12c6eed10692913960e945cd3c52d81003c8f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fbc487_364dd5ba",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-10-08T00:30:09Z",
+      "side": 1,
+      "message": "Use command EC prefix.",
+      "revId": "12c6eed10692913960e945cd3c52d81003c8f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fbc487_76475d98",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-10-08T00:30:09Z",
+      "side": 1,
+      "message": "Used?",
+      "revId": "12c6eed10692913960e945cd3c52d81003c8f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30fbc487_9642c986",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2014-10-08T00:30:09Z",
+      "side": 1,
+      "message": "lightbar_program",
+      "revId": "12c6eed10692913960e945cd3c52d81003c8f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
