@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "30e904d0_1c08cac2",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1000058
+      },
+      "writtenOn": "2014-10-08T04:40:38Z",
+      "side": 1,
+      "message": "Yes. The EC repo is the upstream source of truth for this file (see lines 19 \u0026 20). There should be NO local changes here. If this constant is important, it should be #defined in that file first, and that copied to the kernel source. Same for any name prefixes.",
+      "parentUuid": "10116099_a0f6a3a0",
+      "revId": "12c6eed10692913960e945cd3c52d81003c8f5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30fbc487_76475d98",
         "filename": "include/linux/mfd/cros_ec_commands.h",
         "patchSetId": 2
