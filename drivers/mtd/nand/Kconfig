@@ -512,14 +512,14 @@ config MTD_NAND_XWAY
 
 config MTD_QCOM_DMA
 	tristate "QCOM NAND DMA Support"
-	depends on !QCOM_ADM && ARCH_QCOM && MTD_QCOM_NAND
+	depends on ARCH_QCOM && MTD_QCOM_NAND
 	default n
 	help
 	  DMA support for QCOM NAND
 
 config MTD_QCOM_NAND
 	tristate "QCOM NAND Device Support"
-	depends on MTD && ARCH_QCOM && !QCOM_ADM
+	depends on MTD && ARCH_QCOM 
 	select CRC16
 	select BITREVERSE
 	select MTD_NAND_IDS

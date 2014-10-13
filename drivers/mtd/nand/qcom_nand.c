@@ -880,7 +880,8 @@ uint32_t flash_onfi_probe(struct msm_nand_chip *chip)
 			if (onfi_param_page_ptr->parameter_page_signature !=
 					ONFI_PARAMETER_PAGE_SIGNATURE) {
 				pr_info("ONFI probe : Found a non"
-						"ONFI Compliant device \n");
+						"ONFI Compliant device, sig %x\n",
+						onfi_param_page_ptr->parameter_page_signature);
 				err = -EIO;
 				break;
 			}

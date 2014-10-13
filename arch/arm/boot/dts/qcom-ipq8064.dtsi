@@ -482,7 +482,9 @@
 			#size-cells = <1>;
 
 			clocks = <&gcc EBI2_CLK>;
-			clock-names = "core_clk";
+			clock-names = "core";
+
+			status = "disabled";
 		};
 
 		tcsr: tcsr@1a400000 {
