@@ -11,6 +11,7 @@
 
 #include <linux/clk.h>
 #include <mali_kbase.h>
+#include "mali_kbase_rk_dvfs.h"
 
 #define KBASE_RK_GPU_FREQ_KHZ_MAX               600000
 #define KBASE_RK_GPU_FREQ_KHZ_MIN               100000
@@ -34,17 +35,23 @@
 #define KBASE_RK_JS_RESET_TIMEOUT_MS            500
 /* 3s before cancelling stuck jobs */
 
+int kbase_rk_set_level(struct kbase_device *kbdev, int level);
+int kbase_rk_get_level(struct kbase_device *kbdev);
+
 struct kbase_rk_fv {
 	unsigned long freq;
 	unsigned long volt;
 };
 
 struct kbase_rk {
+	struct kbase_device *kbdev;
 	struct clk *clk;
 	struct regulator *regulator;
 	struct kbase_rk_fv *fv_table;
 	unsigned int fv_table_length;
 	unsigned int current_level;
+	struct kbase_rk_dvfs dvfs;
+	struct mutex set_level_lock;
 	bool is_powered;
 };
 

@@ -63,7 +63,14 @@ int kbase_platform_early_init(void)
 	return 0;
 }
 
-static int kbase_rk_set_level(struct kbase_device *kbdev, int level)
+int kbase_rk_get_level(struct kbase_device *kbdev)
+{
+	struct kbase_rk *kbase_rk = kbdev->platform_context;
+
+	return kbase_rk->current_level;
+}
+
+int kbase_rk_set_level(struct kbase_device *kbdev, int level)
 {
 	struct kbase_rk *kbase_rk = kbdev->platform_context;
 	unsigned long volt;
@@ -139,9 +146,13 @@ static ssize_t set_clock(struct device *dev, struct device_attribute *attr,
 	if (i == kbase_rk->fv_table_length)
 		return -EINVAL;
 
+	mutex_lock(&kbase_rk->set_level_lock);
 	ret = kbase_rk_set_level(kbdev, i);
-	if (ret)
+	if (ret) {
+		mutex_unlock(&kbase_rk->set_level_lock);
 		return ret;
+	}
+	mutex_unlock(&kbase_rk->set_level_lock);
 
 	return count;
 }
@@ -171,9 +182,25 @@ static ssize_t show_memory(struct device *dev,
 			 atomic_read(&kbdev->memdev.used_pages) * PAGE_SIZE);
 }
 
+static ssize_t set_dvfs(struct device *dev, struct device_attribute *attr,
+			 const char *buf, size_t count)
+{
+	struct kbase_device *kbdev = dev_get_drvdata(dev);
+
+	if (sysfs_streq("off", buf))
+		kbase_rk_set_dvfs(kbdev, MALI_FALSE);
+	else if (sysfs_streq("on", buf))
+		kbase_rk_set_dvfs(kbdev, MALI_TRUE);
+	else
+		return -EINVAL;
+
+	return count;
+}
+
 DEVICE_ATTR(memory, S_IRUGO, show_memory, NULL);
 DEVICE_ATTR(clock, S_IRUGO | S_IWUSR, show_clock, set_clock);
 DEVICE_ATTR(available_frequencies, S_IRUGO, show_available_frequencies, NULL);
+DEVICE_ATTR(dvfs, S_IWUSR, NULL, set_dvfs);
 
 static int kbase_rk_create_sysfs_file(struct kbase_device *kbdev)
 {
@@ -200,8 +227,16 @@ static int kbase_rk_create_sysfs_file(struct kbase_device *kbdev)
 		goto err_remove_available_frequencies;
 	}
 
-	return 0;
+	ret = device_create_file(kbdev->dev, &dev_attr_dvfs);
+	if (ret) {
+		dev_err(kbdev->dev, "Couldn't create sysfs file [dvfs], %d\n",
+			ret);
+		goto err_remove_memory;
+	}
 
+	return 0;
+err_remove_memory:
+	device_remove_file(kbdev->dev, &dev_attr_memory);
 err_remove_available_frequencies:
 	device_remove_file(kbdev->dev, &dev_attr_available_frequencies);
 err_remove_clock:
@@ -352,6 +387,7 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 		return MALI_FALSE;
 
 	kbdev->platform_context = kbase_rk;
+	kbase_rk->kbdev = kbdev;
 
 	ret = kbase_rk_get_opp_table(kbdev);
 	if (ret)
@@ -369,7 +405,13 @@ static mali_bool kbase_rk_platform_init(struct kbase_device *kbdev)
 	if (ret)
 		goto term_clk;
 
+	ret = kbase_rk_dvfs_init(kbdev);
+	if (ret)
+		goto remove_sysfs_file;
+
 	return MALI_TRUE;
+remove_sysfs_file:
+	kbase_rk_remove_sysfs_file(kbdev);
 term_clk:
 	kbase_rk_clk_term(kbdev);
 err_init:
@@ -382,6 +424,7 @@ static void kbase_rk_platform_term(struct kbase_device *kbdev)
 {
 	kbase_rk_remove_sysfs_file(kbdev);
 	kbase_rk_clk_term(kbdev);
+	kbase_rk_dvfs_term(kbdev);
 	kbdev->platform_context = NULL;
 }
 
