@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "153072e8_65a6cacc",
+        "filename": "arch/arm/mach-rockchip/pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-23T17:09:45Z",
+      "side": 1,
+      "message": "This is all setting IO muxing.  Can\u0027t this just be done in DTS and be done all the time?",
+      "revId": "d01dd5aedd938800b3fdc26d67dd450ff1ed648b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
