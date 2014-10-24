@@ -35,6 +35,7 @@
 #include <linux/debugfs.h>
 #include <linux/clkdev.h>
 
+#include <linux/platform_data/memory.h>
 #include "rk3288-dmc-sram.h"
 
 #include <dt-bindings/clock/rk3288-cru.h>
@@ -2271,6 +2272,7 @@ static int rk3288_dmc_probe(struct platform_device *pdev)
 	struct device_node *node;
 	struct resource res;
 	struct clk *clk;
+	void __iomem *sram_phy;
 	dmc_pdev = pdev;
 
 	dev_info(&pdev->dev, "rk3288_dmc_probe entry\n");
@@ -2367,14 +2369,27 @@ static int rk3288_dmc_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	#if 0
 	dmc->sram = of_iomap(node, 0);
 	if (!dmc->sram) {
 		dev_err(&pdev->dev, "%s: could not map pmu registers\n",
 			__func__);
 		return -ENOMEM;
 	}
+	#else
+	dev_info(&pdev->dev, "sram ioremap\n");
+	/*dmc->sram = __arm_ioremap_exec(RK3288_SRAM_PHYS,RK3288_SRAM_SIZE,0);*/
+	dmc->sram = RK3288_SRAM_BASE;
+	/*dmc->sram = SRAM_CODE_OFFSET;*/
+	sram_phy = ioremap_nocache(0xff700000, RK3288_SRAM_SIZE);
+	#endif
+	sram_stack = SRAM_DATA_END;
 
-	sram_stack = dmc->sram + resource_size(&res) - 64;
+	if (RK3288_SRAM_BASE != dmc->sram) {
+		dev_err(&pdev->dev, "IORAMP:ioremap address != SRAM_BASE\n");
+		while (1)
+			;
+	}
 
 	ret = rk3288_sram_init(dmc->sram);
 	if (ret) {
