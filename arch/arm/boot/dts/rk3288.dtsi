@@ -544,6 +544,17 @@
 		       0xff640000 0x294>;
 	};
 
+	dmcscaling {
+		compatible = "rockchip,rk3288-dmc-scal";
+		rockchip,cru = <&cru>;
+		rockchip,grf = <&grf>;
+		rockchip,pmu = <&pmu>;
+		rockchip,noc = <&noc>;
+		rockchip,dmc = <&dmc>;
+		clocks = <&cru ARMCLK>, <&cru ACLK_GPU>;
+		clock-names = "arm_clk", "aclk_gpu";
+	};
+
 	wdt: watchdog@ff800000 {
 		compatible = "rockchip,rk3288-wdt", "snps,dw-wdt";
 		reg = <0xff800000 0x100>;

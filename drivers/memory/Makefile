@@ -10,3 +10,4 @@ obj-$(CONFIG_MVEBU_DEVBUS)	+= mvebu-devbus.o
 obj-$(CONFIG_TEGRA20_MC)	+= tegra20-mc.o
 obj-$(CONFIG_TEGRA124_EMC)	+= tegra124-emc.o
 obj-$(CONFIG_ARCH_TEGRA)	+= tegra/
+obj-y		+= rk3288-dmc-scal.o

@@ -82,6 +82,14 @@
 		};
 	};
 
+	dmcscaling {
+
+		rockchip,low-frequency = <324000000>;
+		rockchip,high-frequency = <648000000>;
+		rockchip,low-voltage = <1000000>;
+		rockchip,high-voltage = <1100000>;
+	};
+
 	panel: panel {
 		compatible ="cnm,n116bgeea2","simple-panel";
 		status = "okay";
