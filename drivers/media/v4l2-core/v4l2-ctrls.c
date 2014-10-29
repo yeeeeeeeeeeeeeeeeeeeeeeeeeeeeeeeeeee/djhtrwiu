@@ -1062,6 +1062,9 @@ void v4l2_ctrl_fill(u32 id, const char **name, enum v4l2_ctrl_type *type,
 	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
 		*type = V4L2_CTRL_TYPE_H264_DECODE_PARAM;
 		break;
+	case V4L2_CID_MPEG_VIDEO_VPX_FRAME_HEADER:
+		*type = V4L2_CTRL_TYPE_PRIVATE;
+		break;
 	default:
 		*type = V4L2_CTRL_TYPE_INTEGER;
 		break;
@@ -1350,6 +1353,7 @@ static int std_validate(const struct v4l2_ctrl *ctrl, u32 idx,
 	case V4L2_CTRL_TYPE_H264_SCALING_MATRIX:
 	case V4L2_CTRL_TYPE_H264_SLICE_PARAM:
 	case V4L2_CTRL_TYPE_H264_DECODE_PARAM:
+	case V4L2_CTRL_TYPE_PRIVATE:
 		return 0;
 
 	default:
@@ -1919,6 +1923,9 @@ static struct v4l2_ctrl *v4l2_ctrl_new(struct v4l2_ctrl_handler *hdl,
 		break;
 	case V4L2_CTRL_TYPE_H264_DECODE_PARAM:
 		elem_size = sizeof(struct v4l2_ctrl_h264_decode_param);
+		break;
+	case V4L2_CTRL_TYPE_PRIVATE:
+		elem_size = 1024;
 		break;
 	default:
 		if (type < V4L2_CTRL_COMPOUND_TYPES)
