@@ -16,6 +16,23 @@
       "revId": "d01dd5aedd938800b3fdc26d67dd450ff1ed648b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d55dfa60_d809249b",
+        "filename": "arch/arm/mach-rockchip/pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-29T04:13:37Z",
+      "side": 1,
+      "message": "BIT(6) isn\u0027t what we want in our board.  We don\u0027t use that for retention.",
+      "revId": "d01dd5aedd938800b3fdc26d67dd450ff1ed648b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
