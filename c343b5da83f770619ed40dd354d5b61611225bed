@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5d09a11_aaab1395",
+        "filename": "arch/arm/mach-rockchip/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-10-30T15:08:50Z",
+      "side": 1,
+      "message": "Chris: I notice you removed the bit setting the muxing here.  Did you find a good place to put it?",
+      "revId": "c343b5da83f770619ed40dd354d5b61611225bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
