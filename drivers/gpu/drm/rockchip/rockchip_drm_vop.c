@@ -68,6 +68,11 @@
 #define to_vop_ctx(x) container_of(x, struct vop_context, crtc)
 #define to_rockchip_plane(x) container_of(x, struct rockchip_plane, base)
 
+struct fb_list {
+	struct list_head base;
+	struct drm_framebuffer *fb;
+};
+
 struct rockchip_plane {
 	int id;
 	struct drm_plane base;
@@ -75,7 +80,7 @@ struct rockchip_plane {
 
 	uint32_t pending_yrgb_mst;
 	struct drm_framebuffer *front_fb;
-	struct drm_framebuffer *pending_fb;
+	struct list_head pending_fb_list;
 	bool enabled;
 };
 
@@ -649,10 +654,18 @@ static int rockchip_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 	 * reference the framebuffer, and unference it when it swap out of vop.
 	 */
 	if (fb != rockchip_plane->front_fb) {
+		struct fb_list *fb_list;
+
 		drm_framebuffer_reference(fb);
-		if (rockchip_plane->pending_fb)
-			drm_framebuffer_unreference(rockchip_plane->pending_fb);
-		rockchip_plane->pending_fb = fb;
+
+		fb_list = kmalloc(sizeof(*fb_list), GFP_KERNEL);
+		if (!fb_list) {
+			mutex_unlock(&ctx->vsync_mutex);
+			return -ENOMEM;
+		}
+
+		fb_list->fb = fb;
+		list_add_tail(&fb_list->base, &rockchip_plane->pending_fb_list);
 		rockchip_plane->pending_yrgb_mst = yrgb_mst;
 		ctx->vsync_work_pending = true;
 	}
@@ -699,16 +712,12 @@ static int rockchip_disable_plane(struct drm_plane *plane)
 	mutex_lock(&ctx->vsync_mutex);
 
 	/*
-	* clear the pending framebuffer and set vsync_work_pending true,
+	* set vsync_work_pending true,
 	* so that the framebuffer will unref at the next vblank.
 	*/
-	if (rockchip_plane->pending_fb) {
-		drm_framebuffer_unreference(rockchip_plane->pending_fb);
-		rockchip_plane->pending_fb = NULL;
-	}
+	ctx->vsync_work_pending = true;
 
 	rockchip_plane->enabled = false;
-	ctx->vsync_work_pending = true;
 
 	mutex_unlock(&ctx->vsync_mutex);
 
@@ -751,6 +760,7 @@ static struct drm_plane *rockchip_plane_init(struct vop_context *ctx,
 	win = vop_data->win[index];
 	rockchip_plane->id = index;
 	rockchip_plane->win = win;
+	INIT_LIST_HEAD(&rockchip_plane->pending_fb_list);
 
 	err = drm_universal_plane_init(ctx->drm_dev, &rockchip_plane->base,
 				       possible_crtcs, &rockchip_plane_funcs,
@@ -1061,7 +1071,7 @@ static void rockchip_vsync_worker(struct work_struct *work)
 					       vsync_work);
 	struct drm_device *drm = ctx->drm_dev;
 	struct drm_crtc *crtc = &ctx->crtc;
-	struct rockchip_plane *rockchip_plane;
+	struct rockchip_plane *rk_plane;
 	struct drm_plane *plane;
 	uint32_t yrgb_mst;
 
@@ -1070,20 +1080,24 @@ static void rockchip_vsync_worker(struct work_struct *work)
 	ctx->vsync_work_pending = false;
 
 	list_for_each_entry(plane, &drm->mode_config.plane_list, head) {
-		rockchip_plane = to_rockchip_plane(plane);
+		struct drm_framebuffer *pending_fb = NULL;
+
+		rk_plane = to_rockchip_plane(plane);
 
 		if (plane->crtc != crtc)
 			continue;
-		if (rockchip_plane->enabled && !rockchip_plane->pending_fb)
+
+		if (!rk_plane->enabled && !rk_plane->front_fb)
 			continue;
-		if (!rockchip_plane->enabled && !rockchip_plane->front_fb)
+		if (rk_plane->enabled &&
+		    list_empty(&rk_plane->pending_fb_list))
 			continue;
 		/*
 		 * make sure the yrgb_mst take effect, so that
 		 * we can unreference the old framebuffer.
 		 */
-		yrgb_mst = VOP_WIN_GET_YRGBADDR(ctx, rockchip_plane->win);
-		if (rockchip_plane->pending_yrgb_mst != yrgb_mst) {
+		yrgb_mst = VOP_WIN_GET_YRGBADDR(ctx, rk_plane->win);
+		if (rk_plane->pending_yrgb_mst != yrgb_mst) {
 			/*
 			 * some plane no complete, unref at next vblank
 			 */
@@ -1096,17 +1110,38 @@ static void rockchip_vsync_worker(struct work_struct *work)
 		 * and iommu not allow unmap buffer at irq context,
 		 * so we do drm_framebuffer_unreference at queue_work.
 		 */
-		if (rockchip_plane->front_fb)
-			drm_framebuffer_unreference(rockchip_plane->front_fb);
+		if (rk_plane->front_fb)
+			drm_framebuffer_unreference(rk_plane->front_fb);
 
-		rockchip_plane->front_fb = rockchip_plane->pending_fb;
-		rockchip_plane->pending_fb = NULL;
+		if (!list_empty(&rk_plane->pending_fb_list)) {
+			struct fb_list *l, *t;
+
+			l = list_last_entry(&rk_plane->pending_fb_list,
+					    struct fb_list, base);
+			list_del(&l->base);
+			pending_fb = l->fb;
+			kfree(l);
+			list_for_each_entry_safe(l, t,
+					&rk_plane->pending_fb_list, base) {
+				drm_framebuffer_unreference(l->fb);
+				list_del(&l->base);
+				kfree(l);
+			}
+		}
+
+		if (!rk_plane->enabled) {
+			if (pending_fb)
+				drm_framebuffer_unreference(pending_fb);
+			rk_plane->front_fb = NULL;
+		} else {
+			rk_plane->front_fb = pending_fb;
+		}
 
 		/*
 		 * if primary plane flip complete, sending the event to
 		 * userspace
 		 */
-		if (&rockchip_plane->base == crtc->primary)
+		if (&rk_plane->base == crtc->primary)
 			rockchip_drm_crtc_finish_pageflip(crtc);
 	}
 
