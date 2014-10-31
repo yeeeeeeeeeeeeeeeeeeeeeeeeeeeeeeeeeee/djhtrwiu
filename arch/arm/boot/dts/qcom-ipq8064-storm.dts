@@ -17,6 +17,12 @@
 		mdio-gpio0 = &mdio0;
 	};
 
+	firmware {
+		chromeos {
+			write-protect-gpio = <&qcom_pinmux 17 0>;
+		};
+	};
+
 	soc {
 		pinmux@800000 {
 			pinctrl-0 = <&rgmii0_pinmux>;
