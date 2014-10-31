@@ -211,6 +211,16 @@
 		sdcard-supply = <&vccio_sd>;
 		wifi-supply = <&vcc18_wl>;
 	};
+
+	hdmi_codec: hdmi_codec{
+		compatible = "rockchip,rk3288-hdmi-codec";
+	};
+
+	hdmi_sound {
+		compatible = "rockchip,rk3288-hdmi-audio";
+		audio-cpu = <&i2s>;
+		audio-codec = <&hdmi_codec>;
+	};
 };
 
 &cpu0 {
@@ -494,6 +504,10 @@
 };
 
 &i2c5 {
+	status = "okay";
+};
+
+&i2s {
 	status = "okay";
 };
 
