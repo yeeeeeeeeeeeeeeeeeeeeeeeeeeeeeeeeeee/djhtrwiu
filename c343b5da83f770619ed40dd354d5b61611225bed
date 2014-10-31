@@ -16,6 +16,24 @@
       "revId": "c343b5da83f770619ed40dd354d5b61611225bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b57c06f2_c8320f13",
+        "filename": "arch/arm/mach-rockchip/pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-10-31T01:15:38Z",
+      "side": 1,
+      "message": "Yes, hog can do it. but I have not find a good patch to add it, so I have not upload it. \n\tsleep {\n\t\t\tglobal_pwroff: global-pwroff {\n\t\t\t\trockchip,pins \u003d \u003c0 0 RK_FUNC_1 \u0026pcfg_pull_none\u003e;\n\t\t\t};\n\n\t\t\tddrio_pwroff: ddrio-pwroff {\n\t\t\t\trockchip,pins \u003d \u003c0 1 RK_FUNC_1 \u0026pcfg_pull_none\u003e;\n\t\t\t};\n\n\t\t\tddr0_retention: ddr0-retention {\n\t\t\t\trockchip,pins \u003d \u003c0 2 RK_FUNC_1 \u0026pcfg_pull_up\u003e;\n\t\t\t};\n\n\t\t\tddr1_retention: ddr1-retention {\n\t\t\t\trockchip,pins \u003d \u003c0 3 RK_FUNC_1 \u0026pcfg_pull_up\u003e;\n\t\t\t};\n/* it must pull up for default value, since the func1 is in input mode until retention enable by pmu */\n\t\t};\n\nand reference in rk3288-veyron.dtsi",
+      "parentUuid": "d5d09a11_aaab1395",
+      "revId": "c343b5da83f770619ed40dd354d5b61611225bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
