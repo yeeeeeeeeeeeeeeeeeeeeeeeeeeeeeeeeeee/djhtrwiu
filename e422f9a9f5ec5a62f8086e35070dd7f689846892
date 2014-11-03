@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d59c1a86_2a5ec331",
+        "filename": "Documentation/devicetree/bindings/dma/img-mdc-dma.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2014-11-03T16:09:03Z",
+      "side": 1,
+      "message": "Minor typo here, s/:/;",
+      "revId": "e422f9a9f5ec5a62f8086e35070dd7f689846892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
