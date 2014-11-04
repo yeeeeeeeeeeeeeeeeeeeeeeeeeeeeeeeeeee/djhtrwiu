@@ -13,6 +13,8 @@
  * GNU General Public License for more details.
  */
 
+#define DEBUG 1
+
 #include <linux/slab.h>
 #include <linux/clk-provider.h>
 #include "clk.h"

@@ -7,17 +7,68 @@
  * (at your option) any later version.
  */
 
+#define DEBUG 1
+
 #include <linux/module.h>
 #include <linux/platform_device.h>
 #include <linux/clk.h>
 #include <linux/mmc/host.h>
 #include <linux/mmc/dw_mmc.h>
+#include <linux/mmc/mmc.h>
 #include <linux/of_address.h>
+#include <linux/slab.h>
 
 #include "dw_mmc.h"
 #include "dw_mmc-pltfm.h"
 
 #define RK3288_CLKGEN_DIV       2
+
+struct dw_mci_rk3288_priv_data {
+	struct clk *drv_clk;
+	struct clk *sample_clk;
+
+	int default_drv_phase;
+	int default_sample_phase;
+};
+
+static int dw_mci_rk3288_parse_dt(struct dw_mci *host)
+{
+	struct dw_mci_rk3288_priv_data *priv;
+	struct device_node *np = host->dev->of_node;
+
+	priv = devm_kzalloc(host->dev, sizeof(*priv), GFP_KERNEL);
+	if (!priv) {
+		dev_err(host->dev, "mem alloc failed for private data\n");
+		return -ENOMEM;
+	}
+
+	priv->drv_clk = devm_clk_get(host->dev, "ciu_drv");
+	if (IS_ERR(priv->drv_clk)) {
+		dev_dbg(host->dev, "ciu_drv not available\n");
+	} else {
+		if (of_property_read_u32(np, "default_drv_phase",
+						&priv->default_drv_phase)) {
+			/* use startup setting */
+			priv->default_drv_phase = clk_get_phase(priv->drv_clk);
+		};
+	}
+
+	priv->sample_clk = devm_clk_get(host->dev, "ciu_sample");
+	if (IS_ERR(priv->sample_clk)) {
+		dev_dbg(host->dev, "ciu_sample not available\n");
+	} else {
+		if (of_property_read_u32(np, "default_sample_phase",
+						&priv->default_sample_phase)) {
+			/* use startup setting */
+			priv->default_sample_phase =
+				clk_get_phase(priv->sample_clk);
+		};
+	}
+
+	host->priv = priv;
+
+	return 0;
+}
 
 static void dw_mci_rockchip_prepare_command(struct dw_mci *host, u32 *cmdr)
 {
@@ -33,6 +84,8 @@ static int dw_mci_rk3288_setup_clock(struct dw_mci *host)
 
 static void dw_mci_rk3288_set_ios(struct dw_mci *host, struct mmc_ios *ios)
 {
+	struct dw_mci_rk3288_priv_data *priv = host->priv;
+
 	int ret;
 	unsigned int cclkin;
 	u32 bus_hz;
@@ -66,6 +119,14 @@ static void dw_mci_rk3288_set_ios(struct dw_mci *host, struct mmc_ios *ios)
 		/* force dw_mci_setup_bus() */
 		host->current_speed = 0;
 	}
+
+	if (!IS_ERR(priv->drv_clk)) {
+		clk_set_phase(priv->drv_clk, priv->default_drv_phase);
+	}
+
+	if (!IS_ERR(priv->sample_clk)) {
+		clk_set_phase(priv->sample_clk, priv->default_sample_phase);
+	}
 }
 
 static int dw_mci_rockchip_init(struct dw_mci *host)
@@ -76,15 +137,165 @@ static int dw_mci_rockchip_init(struct dw_mci *host)
 	return 0;
 }
 
+static int dw_mci_rk3288_select_candidate(struct dw_mci *host, u8 candidates)
+{
+	int i;
+	bool v, pv = 0;
+	int middle;
+
+	struct {
+		int start;
+		int end; /* inclusive */
+	} s[8];
+	unsigned char s_len = 0;
+
+	int max_length = -1;
+	int max_i = -1;
+
+	printk("candidates=0x%02x ranges:", candidates);
+	/* Extract good ranges */
+	for (i = 0; i < 8; i++) {
+		v = candidates & (1<<i);
+
+		if ((!pv) && v) {
+			s_len++;
+			s[s_len-1].start = i;
+		}
+		if (v) {
+			s[s_len-1].end = i;
+		}
+
+		printk(" %d", i * 45);
+		if (v)
+			printk("*");
+
+		pv = v;
+	}
+
+	if (s_len == 0)
+		return -1;
+
+	if ((s_len > 1) && ((candidates & 0x81) == 0x81)) {
+		/* wrap around case, merge the end points */
+		s[0].start = s[s_len-1].start;
+		s_len--;
+	}
+
+	printk("\t %d good ranges found:", s_len);
+	/* Find the longest range */
+	for (i = 0; i < s_len; i++) {
+		int len = (s[i].end - s[i].start + 1);
+		if (len<0) len += 8;
+
+		printk("%d-%d(%d) ", s[i].start*45, s[i].end*45, len);
+		if (max_length < len) {
+			max_length = len;
+			max_i = i;
+		}
+	}
+
+	printk("\tbest:%d-%d(%d)", s[max_i].start*45, s[max_i].end*45, max_length);
+
+	middle = (s[max_i].start + max_length/2) % 8;
+	printk("\tmiddle=%d\n", middle*45);
+
+	if (s_len > 1)
+		dev_warn(host->dev,
+			 "More than one valid range for the clock phase.");
+
+	return middle;
+}
+
+static int dw_mci_rk3288_execute_tuning(struct dw_mci_slot *slot, u32 opcode,
+					struct dw_mci_tuning_data *tuning_data)
+{
+	struct dw_mci *host = slot->host;
+	struct clk *tuning_clk = ((struct dw_mci_rk3288_priv_data *)host->priv)
+					->sample_clk;
+	struct mmc_host *mmc = slot->mmc;
+	const u8 *blk_pattern = tuning_data->blk_pattern;
+	u8 *blk_test;
+	unsigned int blksz = tuning_data->blksz;
+	u8 candidate, candidates = 0;
+	int degrees;
+	s8 found = -1;
+	int ret = 0;
+
+	if(IS_ERR(tuning_clk)) {
+		dev_err(host->dev, "Tuning clock (sample_clk) not defined.\n");
+		return -EIO;
+	}
+
+	blk_test = kmalloc(blksz, GFP_KERNEL);
+	if (!blk_test)
+		return -ENOMEM;
+
+	for (candidate = 0; candidate < 8; candidate++) {
+		struct mmc_request mrq = {NULL};
+		struct mmc_command cmd = {0};
+		struct mmc_command stop = {0};
+		struct mmc_data data = {0};
+		struct scatterlist sg;
+
+		cmd.opcode = opcode;
+		cmd.arg = 0;
+		cmd.flags = MMC_RSP_R1 | MMC_CMD_ADTC;
+
+		stop.opcode = MMC_STOP_TRANSMISSION;
+		stop.arg = 0;
+		stop.flags = MMC_RSP_R1B | MMC_CMD_AC;
+
+		data.blksz = blksz;
+		data.blocks = 1;
+		data.flags = MMC_DATA_READ;
+		data.sg = &sg;
+		data.sg_len = 1;
+
+		sg_init_one(&sg, blk_test, blksz);
+		mrq.cmd = &cmd;
+		mrq.stop = &stop;
+		mrq.data = &data;
+		host->mrq = &mrq;
+
+		mci_writel(host, TMOUT, ~0);
+
+		degrees = candidate * 45;
+		clk_set_phase(tuning_clk, degrees);
+
+		mmc_wait_for_req(mmc, &mrq);
+
+		if (!cmd.error && !data.error) {
+			if (!memcmp(blk_pattern, blk_test, blksz))
+				candidates |= (1 << candidate);
+		} else {
+			dev_dbg(host->dev,
+				"Tuning error: cmd.error:%d, data.error:%d\n",
+				cmd.error, data.error);
+		}
+	}
+
+	found = dw_mci_rk3288_select_candidate(host, candidates);
+
+	if (found >= 0) {
+		clk_set_phase(tuning_clk, found * 45);
+	} else
+		ret = -EIO;
+
+	kfree(blk_test);
+	return ret;
+}
+
 static const struct dw_mci_drv_data rk2928_drv_data = {
 	.prepare_command        = dw_mci_rockchip_prepare_command,
 	.init			= dw_mci_rockchip_init,
 };
 
 static const struct dw_mci_drv_data rk3288_drv_data = {
+	.execute_tuning		= dw_mci_rk3288_execute_tuning,
+	.parse_dt		= dw_mci_rk3288_parse_dt,
 	.prepare_command        = dw_mci_rockchip_prepare_command,
 	.set_ios		= dw_mci_rk3288_set_ios,
-	.setup_clock    = dw_mci_rk3288_setup_clock,
+	.setup_clock		= dw_mci_rk3288_setup_clock,
 	.init			= dw_mci_rockchip_init,
 };
 
