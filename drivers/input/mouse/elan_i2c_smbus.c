@@ -4,7 +4,7 @@
  * Copyright (c) 2013 ELAN Microelectronics Corp.
  *
  * Author: 林政維 (Duson Lin) <dusonlin@emc.com.tw>
- * Version: 1.5.5
+ * Version: 1.5.6
  *
  * Based on cyapa driver:
  * copyright (c) 2011-2012 Cypress Semiconductor, Inc.
@@ -54,7 +54,24 @@
 #define ETP_SMBUS_IAP_PASSWORD		0x1234
 #define ETP_SMBUS_IAP_MODE_ON		(1 << 6)
 
-static int elan_smbus_initialize(struct i2c_client *client)
+static int elan_smbus_access_debug_cmd(struct i2c_client *client,
+				       bool read, u16 cmd, u8 *val, u16 len)
+{
+	int ret;
+
+	if (read) {
+		if (i2c_smbus_read_block_data(client, cmd, val) == len)
+			ret = 0;
+		else
+			ret = -EIO;
+	} else
+		ret = i2c_smbus_write_block_data(client, cmd, len, val);
+
+	return ret;
+}
+
+static int elan_smbus_initialize(struct i2c_client *client,
+				 u16 *max_db_report_len)
 {
 	u8 check[ETP_SMBUS_HELLOPACKET_LEN] = { 0x55, 0x55, 0x55, 0x55, 0x55 };
 	u8 values[ETP_SMBUS_HELLOPACKET_LEN] = { 0, 0, 0, 0, 0 };
@@ -83,6 +100,7 @@ static int elan_smbus_initialize(struct i2c_client *client)
 		return error;
 	}
 
+	*max_db_report_len = ETP_DEBUG_MAX_REPORT_LEN;
 	return 0;
 }
 
@@ -511,4 +529,5 @@ const struct elan_transport_ops elan_smbus_ops = {
 	.finish_fw_update	= elan_smbus_finish_fw_update,
 
 	.get_report		= elan_smbus_get_report,
+	.access_debug_cmd	= elan_smbus_access_debug_cmd,
 };

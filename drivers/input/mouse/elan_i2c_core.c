@@ -4,7 +4,7 @@
  * Copyright (c) 2013 ELAN Microelectronics Corp.
  *
  * Author: 林政維 (Duson Lin) <dusonlin@emc.com.tw>
- * Version: 1.5.5
+ * Version: 1.5.6
  *
  * Based on cyapa driver:
  * copyright (c) 2011-2012 Cypress Semiconductor, Inc.
@@ -36,11 +36,12 @@
 #include <linux/of.h>
 #include <linux/regulator/consumer.h>
 #include <asm/unaligned.h>
+#include <linux/debugfs.h>
 
 #include "elan_i2c.h"
 
 #define DRIVER_NAME		"elan_i2c"
-#define ELAN_DRIVER_VERSION	"1.5.5"
+#define ELAN_DRIVER_VERSION	"1.5.6"
 #define ETP_PRESSURE_OFFSET	25
 #define ETP_MAX_PRESSURE	255
 #define ETP_FWIDTH_REDUCE	90
@@ -54,6 +55,26 @@
 #define ETP_TOUCH_INFO_OFFSET	3
 #define ETP_FINGER_DATA_OFFSET	4
 #define ETP_MAX_REPORT_LEN	34
+
+/* The debug data structure */
+struct dbfs_data {
+	u16	cmd;
+	u16	fetch;
+	u16	max_report_len;
+	u16	sed_count;
+	u16	rec_count;
+	u8	sed_data[ETP_DEBUG_MAX_BUFFER_LEN];
+	u8	rec_data[ETP_DEBUG_MAX_REPORT_LEN];
+};
+
+/* debug ioctrl interface */
+#define	ETP_IOCTL_MAGIC 'e'
+#define	ETP_DEBUG_IOCTL_SET_MODE	_IOW(ETP_IOCTL_MAGIC, 1, int *)
+#define	ETP_DEBUG_IOCTL_RW_PROPERTY \
+	_IOWR(ETP_IOCTL_MAGIC, 2, struct dbfs_data *)
+#define	ETP_DEBUG_IOCTL_GET_MAX_LEN	_IOR(ETP_IOCTL_MAGIC, 3, int *)
+#define	ETP_DEBUG_IOCTL_GET_RAW_DATA \
+	_IOR(ETP_IOCTL_MAGIC, 4, struct dbfs_data *)
 
 /* The main device structure */
 struct elan_tp_data {
@@ -89,6 +110,13 @@ struct elan_tp_data {
 	u8			min_baseline;
 	u8			max_baseline;
 	bool			baseline_ready;
+
+	/* fields required for debug */
+	enum debug_mode		debug;
+	struct mutex		dbfs_mutex;
+	struct dentry		*dbfs_root;
+	struct dbfs_data	dbfs_buffer;
+
 };
 
 static int elan_enable_power(struct elan_tp_data *data)
@@ -162,7 +190,8 @@ static int __elan_initialize(struct elan_tp_data *data)
 	struct i2c_client *client = data->client;
 	int error;
 
-	error = data->ops->initialize(client);
+	error = data->ops->initialize(client,
+				      &data->dbfs_buffer.max_report_len);
 	if (error) {
 		dev_err(&client->dev, "device initialize failed: %d\n", error);
 		return error;
@@ -369,7 +398,7 @@ static int __elan_update_firmware(struct elan_tp_data *data,
 	int i, j;
 	int error;
 	u16 iap_start_addr;
-	u16 boot_page_count;
+	u16 boot_start_page;
 	u16 sw_checksum = 0, fw_checksum = 0;
 
 	error = data->ops->prepare_fw_update(client);
@@ -378,8 +407,8 @@ static int __elan_update_firmware(struct elan_tp_data *data,
 
 	iap_start_addr = get_unaligned_le16(&fw->data[ETP_IAP_START_ADDR * 2]);
 
-	boot_page_count = (iap_start_addr * 2) / ETP_FW_PAGE_SIZE;
-	for (i = boot_page_count; i < ETP_FW_PAGE_COUNT; i++) {
+	boot_start_page = (iap_start_addr * 2) / ETP_FW_PAGE_SIZE;
+	for (i = boot_start_page; i < ETP_FW_PAGE_COUNT; i++) {
 		u16 checksum = 0;
 		const u8 *page = &fw->data[i * ETP_FW_PAGE_SIZE];
 
@@ -440,6 +469,207 @@ static int elan_update_firmware(struct elan_tp_data *data,
 	enable_irq(client->irq);
 
 	return retval;
+}
+
+/*
+ **************************************************************
+ * debug interface
+ **************************************************************
+ */
+static int elan_buffer_rawdata(struct elan_tp_data *data, u8 *packet)
+{
+	data->dbfs_buffer.rec_count = ETP_DEBUG_MAX_BUFFER_LEN;
+	memcpy(data->dbfs_buffer.rec_data, packet + ETP_REPORT_ID_OFFSET,
+	       ETP_DEBUG_MAX_BUFFER_LEN);
+	data->dbfs_buffer.fetch = 0;
+	return 0;
+}
+
+static void elan_dump_rawdata(struct elan_tp_data *data, u8 *packet, u16 len)
+{
+	/*
+	we want dump raw data in one line, so we need
+	use printk() not dev_info() or pr_info()
+	*/
+	int i;
+	for (i = 1; i <= len; i++) {
+		printk("0x%02x, ", packet[i-1]);
+		if ((i % 16) == 0)
+			printk("\n");
+	}
+	if (len % 16)
+		printk("\n\n");
+}
+
+static int elan_dbfs_get_rawdata(struct elan_tp_data *data, unsigned long arg)
+{
+	int retval = 0;
+	struct dbfs_data __user *argp = (struct dbfs_data __user *)arg;
+
+	if (!data->dbfs_buffer.fetch) {
+		retval = copy_to_user(argp,
+				      &data->dbfs_buffer,
+				      sizeof(struct dbfs_data));
+		if (!retval) {
+			retval = data->dbfs_buffer.rec_count;
+			data->dbfs_buffer.fetch = 1;
+		}
+	}
+
+	return retval;
+}
+
+static int elan_dbfs_rw_property(struct elan_tp_data *data, unsigned long arg)
+{
+	int error;
+	struct dbfs_data __user *argp = (struct dbfs_data __user *)arg;
+	struct dbfs_data db_cmd;
+
+	error = copy_from_user(&db_cmd, argp, sizeof(db_cmd));
+	if (error) {
+		dev_err(&data->client->dev, "copy from user fail\n");
+		goto set_property_end;
+	}
+
+	error = data->ops->access_debug_cmd(data->client,
+					    false,
+					    db_cmd.cmd,
+					    db_cmd.sed_data,
+					    db_cmd.sed_count);
+	if (error) {
+		dev_err(&data->client->dev, "write cmd fail\n");
+		goto set_property_end;
+	}
+
+	if (db_cmd.rec_count > 0) {
+		error = data->ops->access_debug_cmd(data->client,
+						    true,
+						    db_cmd.cmd,
+						    db_cmd.rec_data,
+						    db_cmd.rec_count);
+
+		if (error)
+			dev_err(&data->client->dev, "receive data fail\n");
+		else
+			error = copy_to_user(argp,
+					     &db_cmd,
+					     sizeof(struct dbfs_data));
+	}
+
+set_property_end:
+	return error;
+}
+
+static int elan_dbfs_open(struct inode *inode, struct file *file)
+{
+	int retval;
+	struct elan_tp_data *data = inode->i_private;
+
+	if (!data)
+		return -ENODEV;
+
+	retval = mutex_lock_interruptible(&data->dbfs_mutex);
+	if (retval)
+		return -EFAULT;
+
+	if (!kobject_get(&data->client->dev.kobj)) {
+		retval = -ENODEV;
+		goto dbfs_out;
+	}
+
+	file->private_data = data;
+dbfs_out:
+	mutex_unlock(&data->dbfs_mutex);
+	return 0;
+}
+
+static int elan_dbfs_release(struct inode *inode, struct file *file)
+{
+	struct elan_tp_data *data = file->private_data;
+	int retval;
+
+	if (!data)
+		return -ENODEV;
+
+	retval = mutex_lock_interruptible(&data->dbfs_mutex);
+	if (retval)
+		return -EFAULT;
+	file->private_data = NULL;
+	kobject_put(&data->client->dev.kobj);
+	mutex_unlock(&data->dbfs_mutex);
+	return 0;
+}
+
+static long elan_dbfs_ioctrl(struct file *file,
+			     unsigned int cmd, unsigned long arg)
+{
+	int retval, tmp_data;
+	struct elan_tp_data *data = file->private_data;
+	void __user *argp = (void __user *)arg;
+	struct device *dev = &data->client->dev;
+
+	retval = mutex_lock_interruptible(&data->dbfs_mutex);
+	if (retval)
+		return -EFAULT;
+
+	switch (cmd) {
+
+	case ETP_DEBUG_IOCTL_SET_MODE:
+		retval = copy_from_user(&tmp_data, argp, sizeof(tmp_data));
+		if (retval < 0) {
+			dev_err(dev, "copy from user fail\n");
+			goto debug_ioctl_end;
+		}
+		data->debug = tmp_data;
+		break;
+	case ETP_DEBUG_IOCTL_GET_MAX_LEN:
+		tmp_data = data->dbfs_buffer.max_report_len;
+		retval = copy_to_user(argp, &tmp_data, sizeof(tmp_data));
+		if (retval < 0)
+			dev_err(dev, "copy to user fail\n");
+		break;
+	case ETP_DEBUG_IOCTL_RW_PROPERTY:
+		retval = elan_dbfs_rw_property(data, arg);
+		if (retval < 0)
+			dev_err(dev, "set property fail\n");
+		break;
+	case ETP_DEBUG_IOCTL_GET_RAW_DATA:
+		retval = elan_dbfs_get_rawdata(data, arg);
+		if (retval < 0)
+			dev_err(dev, "get raw data fail\n");
+		break;
+	default:
+		dev_err(&data->client->dev, "unknown command\n");
+		retval = -EIO;
+		break;
+	}
+debug_ioctl_end:
+	mutex_unlock(&data->dbfs_mutex);
+	return retval;
+}
+
+static const struct file_operations elan_debug_fops = {
+	.open = elan_dbfs_open,
+	.release = elan_dbfs_release,
+	.unlocked_ioctl = elan_dbfs_ioctrl
+};
+
+static int elan_dbfs_init(struct elan_tp_data *data)
+{
+	/* Create a global debugfs root for all elan devices */
+	/* sys/kernel/debug/elan */
+	data->dbfs_root = debugfs_create_dir("elan", NULL);
+	if (!data->dbfs_root) {
+		dev_err(&data->client->dev, "cannot create dbfs_root.\n");
+		return -ENODEV;
+	}
+	mutex_init(&data->dbfs_mutex);
+
+	debugfs_create_file(DRIVER_NAME, 0777,
+			    data->dbfs_root, data, &elan_debug_fops);
+
+	data->dbfs_buffer.fetch = 1;
+	return 0;
 }
 
 
@@ -526,7 +756,7 @@ static ssize_t elan_sysfs_update_fw(struct device *dev,
 
 out_release_fw:
 	release_firmware(fw);
-	return error?: count;
+	return error ?: count;
 }
 
 static ssize_t calibrate_store(struct device *dev,
@@ -617,6 +847,30 @@ static ssize_t elan_sysfs_read_mode(struct device *dev,
 	return sprintf(buf, "%d\n", (int)mode);
 }
 
+static ssize_t elan_sysfs_debug_show(struct device *dev,
+				    struct device_attribute *attr,
+				    char *buf)
+{
+	struct elan_tp_data *data = dev_get_drvdata(dev);
+
+	return sprintf(buf, "%d\n", data->debug);
+}
+
+static ssize_t elan_sysfs_debug_store(struct device *dev,
+				    struct device_attribute *attr,
+				    const char *buf, size_t count)
+{
+	struct elan_tp_data *data = dev_get_drvdata(dev);
+	unsigned long val;
+	if (count) {
+		if (kstrtoul(buf, 10, &val))
+			dev_err(dev, "change mode fail");
+		else
+			data->debug = (enum debug_mode)val;
+	}
+	return count;
+}
+
 static DEVICE_ATTR(product_id, S_IRUGO, elan_sysfs_read_product_id, NULL);
 static DEVICE_ATTR(firmware_version, S_IRUGO, elan_sysfs_read_fw_ver, NULL);
 static DEVICE_ATTR(sample_version, S_IRUGO, elan_sysfs_read_sm_ver, NULL);
@@ -624,10 +878,11 @@ static DEVICE_ATTR(iap_version, S_IRUGO, elan_sysfs_read_iap_ver, NULL);
 static DEVICE_ATTR(fw_checksum, S_IRUGO, elan_sysfs_read_fw_checksum, NULL);
 static DEVICE_ATTR(mode, S_IRUGO, elan_sysfs_read_mode, NULL);
 static DEVICE_ATTR(update_fw, S_IWUSR, NULL, elan_sysfs_update_fw);
-
+static DEVICE_ATTR(debug, S_IWUSR | S_IRUGO,
+		   elan_sysfs_debug_show, elan_sysfs_debug_store);
 static DEVICE_ATTR_WO(calibrate);
 
-static struct attribute *elan_sysfs_entries[] = {
+static struct attribute *elan_basic_sysfs_entries[] = {
 	&dev_attr_product_id.attr,
 	&dev_attr_firmware_version.attr,
 	&dev_attr_sample_version.attr,
@@ -636,11 +891,12 @@ static struct attribute *elan_sysfs_entries[] = {
 	&dev_attr_calibrate.attr,
 	&dev_attr_mode.attr,
 	&dev_attr_update_fw.attr,
+	&dev_attr_debug.attr,
 	NULL,
 };
 
-static const struct attribute_group elan_sysfs_group = {
-	.attrs = elan_sysfs_entries,
+static const struct attribute_group elan_basic_sysfs_group = {
+	.attrs = elan_basic_sysfs_entries,
 };
 
 static ssize_t acquire_store(struct device *dev, struct device_attribute *attr,
@@ -764,7 +1020,7 @@ static const struct attribute_group elan_baseline_sysfs_group = {
 };
 
 static const struct attribute_group *elan_sysfs_groups[] = {
-	&elan_sysfs_group,
+	&elan_basic_sysfs_group,
 	&elan_baseline_sysfs_group,
 	NULL
 };
@@ -874,8 +1130,18 @@ static irqreturn_t elan_isr(int irq, void *dev_id)
 	if (report[ETP_REPORT_ID_OFFSET] != ETP_REPORT_ID)
 		dev_err(dev, "invalid report id data (%x)\n",
 			report[ETP_REPORT_ID_OFFSET]);
-	else
+	else {
+		/*
+		 * we want to record or output raw data before check data,
+		 * this will help us to analysis some bugs form client side.
+		*/
+		if (data->debug == FETCH_MODE)
+			elan_buffer_rawdata(data, report);
+		else if (data->debug == DUMP_MODE)
+			elan_dump_rawdata(data, report, ETP_MAX_REPORT_LEN);
+
 		elan_report_absolute(data, report);
+	}
 
 out:
 	return IRQ_HANDLED;
@@ -989,6 +1255,7 @@ static int elan_probe(struct i2c_client *client,
 
 	data->ops = transport_ops;
 	data->client = client;
+	data->debug = 0;
 	init_completion(&data->fw_completion);
 	mutex_init(&data->sysfs_mutex);
 
@@ -1089,6 +1356,14 @@ static int elan_probe(struct i2c_client *client,
 	error = input_register_device(data->input);
 	if (error) {
 		dev_err(&client->dev, "failed to register input device: %d\n",
+			error);
+		return error;
+	}
+
+	/* create debug fs */
+	error = elan_dbfs_init(data);
+	if (error) {
+		dev_err(&client->dev, "error create debugfs: %d\n",
 			error);
 		return error;
 	}

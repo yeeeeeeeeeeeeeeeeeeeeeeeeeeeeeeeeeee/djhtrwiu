@@ -4,7 +4,7 @@
  * Copyright (c) 2013 ELAN Microelectronics Corp.
  *
  * Author: 林政維 (Duson Lin) <dusonlin@emc.com.tw>
- * Version: 1.5.5
+ * Version: 1.5.6
  *
  * Based on cyapa driver:
  * copyright (c) 2011-2012 Cypress Semiconductor, Inc.
@@ -64,6 +64,21 @@
 #define ETP_I2C_IAP_REG_L		0x01
 #define ETP_I2C_IAP_REG_H		0x06
 
+static int elan_i2c_write_block(struct i2c_client *client,
+				u8 *val, u16 len)
+{
+	struct i2c_msg msg = {
+		.addr = client->addr,
+		.flags = client->flags & I2C_M_TEN,
+		.len = len,
+		.buf = val,
+	};
+	int ret;
+
+	ret = i2c_transfer(client->adapter, &msg, 1);
+	return ret == 1 ? 0 : (ret < 0 ? ret : -EIO);
+}
+
 static int elan_i2c_read_block(struct i2c_client *client,
 			       u16 reg, u8 *val, u16 len)
 {
@@ -121,11 +136,29 @@ static int elan_i2c_write_cmd(struct i2c_client *client, u16 reg, u16 cmd)
 	return ret == 1 ? 0 : (ret < 0 ? ret : -EIO);
 }
 
-static int elan_i2c_initialize(struct i2c_client *client)
+static int elan_i2c_access_debug_cmd(struct i2c_client *client,
+				     bool read, u16 cmd, u8 *val, u16 len)
+{
+	int ret;
+
+	if (read) {
+		if (i2c_master_recv(client, val, len) == len)
+			ret = 0;
+		else
+			ret = -EIO;
+	} else
+		ret = elan_i2c_write_block(client, val, len);
+
+	return ret;
+}
+
+static int elan_i2c_initialize(struct i2c_client *client,
+			       u16 *max_db_report_len)
 {
 	struct device *dev = &client->dev;
 	int error;
 	u8 val[256];
+	int max_report_length;
 
 	error = elan_i2c_write_cmd(client, ETP_I2C_STAND_CMD, ETP_I2C_RESET);
 	if (error) {
@@ -156,6 +189,15 @@ static int elan_i2c_initialize(struct i2c_client *client)
 		dev_err(dev, "fetching report descriptor failed.: %d\n", error);
 		return error;
 	}
+
+	/* get debug mode max report length */
+	max_report_length = val[ETP_DEBUG_MAX_REPORT_LEN_ADDR + 1];
+	max_report_length = max_report_length << 8;
+	max_report_length += val[ETP_DEBUG_MAX_REPORT_LEN_ADDR];
+	if (max_report_length > ETP_DEBUG_MAX_REPORT_LEN)
+		*max_db_report_len = ETP_DEBUG_MAX_REPORT_LEN;
+	else
+		*max_db_report_len = max_report_length;
 
 	return 0;
 }
@@ -613,4 +655,5 @@ const struct elan_transport_ops elan_i2c_ops = {
 	.finish_fw_update	= elan_i2c_finish_fw_update,
 
 	.get_report		= elan_i2c_get_report,
+	.access_debug_cmd	= elan_i2c_access_debug_cmd,
 };

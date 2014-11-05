@@ -4,7 +4,6 @@
  * Copyright (c) 2013 ELAN Microelectronics Corp.
  *
  * Author: 林政維 (Duson Lin) <dusonlin@emc.com.tw>
- * Version: 1.5.5
  *
  * Based on cyapa driver:
  * copyright (c) 2011-2012 Cypress Semiconductor, Inc.
@@ -36,6 +35,11 @@
 #define ETP_FW_PAGE_COUNT	768
 #define ETP_FW_SIZE		(ETP_FW_PAGE_SIZE * ETP_FW_PAGE_COUNT)
 
+/* Debug mode */
+#define	ETP_DEBUG_MAX_REPORT_LEN	700
+#define ETP_DEBUG_MAX_BUFFER_LEN	32
+#define ETP_DEBUG_MAX_REPORT_LEN_ADDR	92
+
 struct i2c_client;
 struct completion;
 
@@ -44,8 +48,14 @@ enum tp_mode {
 	MAIN_MODE
 };
 
+enum debug_mode {
+	TEST_MODE = 1,
+	FETCH_MODE,
+	DUMP_MODE
+};
+
 struct elan_transport_ops {
-	int (*initialize)(struct i2c_client *client);
+	int (*initialize)(struct i2c_client *client, u16 *max_db_report_len);
 	int (*sleep_control)(struct i2c_client *, bool sleep);
 	int (*power_control)(struct i2c_client *, bool enable);
 	int (*set_mode)(struct i2c_client *client, u8 mode);
@@ -79,6 +89,8 @@ struct elan_transport_ops {
 				struct completion *reset_done);
 
 	int (*get_report)(struct i2c_client *client, u8 *report);
+	int (*access_debug_cmd)(struct i2c_client *client,
+				bool read, u16 cmd, u8 *val, u16 len);
 };
 
 extern const struct elan_transport_ops elan_smbus_ops, elan_i2c_ops;
