@@ -12,6 +12,7 @@
 
 #include <linux/completion.h>
 #include <linux/cpu.h>
+#include <linux/cpufreq.h>
 
 #include <linux/delay.h>
 #include <linux/err.h>
@@ -33,6 +34,55 @@
 #include <dt-bindings/clock/rk3288-cru.h>
 #include <linux/platform_data/rk3288-dmc-sram.h>
 #include "clk.h"
+
+static int dmc_cpufreq_policy_notifier(struct notifier_block *nb,
+				       unsigned long event, void *data)
+{
+	struct rk3288_dmc *dmc =
+		container_of(nb, struct rk3288_dmc,
+			     cpufreq_policy_notifier_block);
+	struct cpufreq_policy *policy = data;
+	unsigned long min_freq = 0;
+
+	if ((event != CPUFREQ_ADJUST) ||
+	    (dmc->cpufreq_notify_device->flag == false))
+		return 0;
+
+	min_freq = dmc->cpufreq_notify_device->cpufreq_val;
+
+	/* Never exceed user_policy.max */
+	if (min_freq < policy->user_policy.min)
+		min_freq = policy->user_policy.min;
+
+	if (policy->min != min_freq)
+		cpufreq_verify_within_limits(policy, min_freq, policy->max);
+
+	return 0;
+}
+
+static int dmc_cpufreq_apply_set_min(struct rk3288_dmc *dmc)
+{
+	struct cpufreq_policy policy;
+
+	dmc->cpufreq_notify_device->flag = true;
+	if (!cpufreq_get_policy(&policy, 0))
+		cpufreq_update_policy(0);
+
+	dmc->cpufreq_notify_device->flag = false;
+	return 0;
+}
+
+static int dmc_cpufreq_apply_get_limit(unsigned long *cpufreq_min,
+				   unsigned long *cpufreq_max)
+{
+	struct cpufreq_policy policy;
+
+	cpufreq_get_policy(&policy, 0);
+	*cpufreq_min = policy.min;
+	*cpufreq_max = policy.max;
+
+	return 0;
+}
 
 /*mr0 for ddr3*/
 #define DDR3_BL8	(0)
@@ -1177,6 +1227,7 @@ static u32 dmc_set_rate_single_cpu(struct rk3288_dmc *dmc)
 static int ddr_change_freq(struct rk3288_dmc *dmc)
 {
 	int ret;
+	unsigned long cpufreq_min_val, cpufreq_max_val;
 
 	/*ddr get parameter*/
 	if (dmc->ddr_type == DDR3) {
@@ -1190,7 +1241,16 @@ static int ddr_change_freq(struct rk3288_dmc *dmc)
 		goto out;
 	}
 
+	/*set cpu frequency to maximum*/
+	dmc_cpufreq_apply_get_limit(&cpufreq_min_val, &cpufreq_max_val);
+	dmc->cpufreq_notify_device->cpufreq_val = cpufreq_max_val;
+	dmc_cpufreq_apply_set_min(dmc);
+
 	ret = dmc_set_rate_single_cpu(dmc);
+
+	/*retore cpu frequency apply minimum*/
+	dmc->cpufreq_notify_device->cpufreq_val = cpufreq_min_val;
+	dmc_cpufreq_apply_set_min(dmc);
 
 out:
 	return ret;
@@ -1777,6 +1837,17 @@ static int rk3288_dmc_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	dmc->cpufreq_notify_device =
+		kzalloc(sizeof(struct cpufreq_dmc_device), GFP_KERNEL);
+
+	if (!dmc->cpufreq_notify_device)
+		return -ENOMEM;
+
+	/* Register the notifier for first cpufreq cooling device */
+	dmc->cpufreq_policy_notifier_block.notifier_call =
+		dmc_cpufreq_policy_notifier;
+	cpufreq_register_notifier(&dmc->cpufreq_policy_notifier_block,
+				  CPUFREQ_POLICY_NOTIFIER);
 
 	spin_lock_init(&dmc->set_rate_lock);
 	dmc->vblank_notifier_block.notifier_call = rk3288_dmc_vblank_notifier;
@@ -1792,6 +1863,8 @@ static int rk3288_dmc_remove(struct platform_device *pdev)
 	struct rk3288_dmc *dmc = platform_get_drvdata(pdev);
 
 	drm_vblank_unregister_notifier(&dmc->vblank_notifier_block);
+	cpufreq_unregister_notifier(&dmc->cpufreq_policy_notifier_block,
+				    CPUFREQ_POLICY_NOTIFIER);
 	clk_notifier_unregister(dmc->dpllddr_clk, &dmc->dpllddr_nb);
 
 	clk_unregister(dmc->dpllddr_clk);

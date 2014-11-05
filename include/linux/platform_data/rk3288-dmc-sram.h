@@ -171,6 +171,8 @@ struct rk3288_dmc {
 	spinlock_t set_rate_lock;
 	struct notifier_block vblank_notifier_block;
 	struct notifier_block cpufreq_policy_notifier_block;
+	/* notify_table passes value to the CPUFREQ_ADJUST callback function. */
+	struct cpufreq_dmc_device *cpufreq_notify_device;
 
 	u32 cur_freq;
 	u32 target_freq;
