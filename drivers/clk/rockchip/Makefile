@@ -10,3 +10,5 @@ obj-$(CONFIG_RESET_CONTROLLER)	+= softrst.o
 
 obj-y	+= clk-rk3188.o
 obj-y	+= clk-rk3288.o
+obj-y	+= clk-rk3288-dmc.o
+obj-y	+= rk3288-dmc-sram.o
