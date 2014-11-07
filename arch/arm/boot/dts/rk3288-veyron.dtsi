@@ -283,12 +283,18 @@
 };
 
 &sdio0 {
+	clock-frequency = <150000000>;
+	clock-freq-min-max = <400000 150000000>;
 	broken-cd;
 	bus-width = <4>;
 	cap-sd-highspeed;
+	sd-uhs-sdr12;
+	sd-uhs-sdr25;
+	sd-uhs-sdr50;
+	sd-uhs-sdr104;
 	card-external-vcc-supply = <&wifi_regulator>;
-	clocks = <&cru HCLK_SDIO0>, <&cru SCLK_SDIO0>, <&rk808 RK808_CLKOUT1>;
-	clock-names = "biu", "ciu", "card_ext_clock";
+	clocks = <&cru HCLK_SDIO0>, <&cru SCLK_SDIO0>, <&rk808 RK808_CLKOUT1>, <&cru SCLK_SDMMC_DRV_PHASE>, <&cru SCLK_SDMMC_SAMPLE_PHASE>;
+	clock-names = "biu", "ciu", "card_ext_clock", "ciu_drv_phase", "ciu_sample_phase";
 	keep-power-in-suspend;
 	non-removable;
 	num-slots = <1>;
