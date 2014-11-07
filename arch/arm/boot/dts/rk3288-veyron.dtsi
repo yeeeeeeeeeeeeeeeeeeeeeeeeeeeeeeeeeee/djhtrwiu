@@ -268,9 +268,12 @@
 };
 
 &emmc {
+	clock-frequency = <150000000>;
+	clock-freq-min-max = <400000 150000000>;
 	broken-cd;
 	bus-width = <8>;
 	cap-mmc-highspeed;
+	mmc-hs200-1_8v;
 	disable-wp;
 	non-removable;
 	num-slots = <1>;
