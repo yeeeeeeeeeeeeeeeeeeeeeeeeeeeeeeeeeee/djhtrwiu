@@ -16,6 +16,7 @@
 
 #include <linux/scatterlist.h>
 #include <linux/mmc/core.h>
+#include <linux/timer.h>
 
 #define MAX_MCI_SLOTS	2
 
@@ -191,6 +192,8 @@ struct dw_mci {
 	bool			vqmmc_enabled;
 	unsigned long		irq_flags; /* IRQ flags */
 	int			irq;
+
+	struct timer_list       timer;
 };
 
 /* DMA ops for Internal/External DMAC interface */
