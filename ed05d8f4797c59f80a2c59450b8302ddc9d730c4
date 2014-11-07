@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9af64f48_7fcd2fc4",
+        "filename": "drivers/net/wireless-3.16/ath/ath10k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-11-07T23:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15c152c3_acf627f3",
+      "revId": "ed05d8f4797c59f80a2c59450b8302ddc9d730c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15c152c3_8c6ecbef",
         "filename": "drivers/net/wireless-3.16/ath/ath10k/core.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7afb5b34_7ecd31c4",
+        "filename": "drivers/net/wireless-3.16/ath/ath10k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-11-07T23:07:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15c152c3_8c6ecbef",
+      "revId": "ed05d8f4797c59f80a2c59450b8302ddc9d730c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15c152c3_6c3d4fb1",
         "filename": "drivers/net/wireless-3.16/ath/ath10k/core.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2014-11-06T20:14:46Z",
       "side": 1,
       "message": "not necessary",
+      "revId": "ed05d8f4797c59f80a2c59450b8302ddc9d730c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7afb5b34_5ed27562",
+        "filename": "drivers/net/wireless-3.16/ath/ath10k/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-11-07T23:07:54Z",
+      "side": 1,
+      "message": "I\u0027d like to keep this to state the return value explicitly.",
+      "parentUuid": "15c152c3_6c3d4fb1",
       "revId": "ed05d8f4797c59f80a2c59450b8302ddc9d730c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
