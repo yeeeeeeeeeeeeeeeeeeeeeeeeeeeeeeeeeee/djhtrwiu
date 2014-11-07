@@ -1097,7 +1097,7 @@ static int dw_mci_switch_voltage(struct mmc_host *mmc, struct mmc_ios *ios)
 	 */
 	uhs = mci_readl(host, UHS_REG);
 	if (ios->signal_voltage == MMC_SIGNAL_VOLTAGE_330) {
-		min_uv = 2700000;
+		min_uv = 2800000;
 		max_uv = 3600000;
 		uhs &= ~v18;
 	} else {
