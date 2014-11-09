@@ -43,12 +43,11 @@ static int rk3288_vpu_open(struct file *filp)
 	int ret = 0;
 
 	vpu_debug_enter();
-	if (mutex_lock_interruptible(&dev->vpu_mutex))
-		return -ERESTARTSYS;
+	mutex_lock(&dev->vpu_mutex);
+
 	/* Allocate memory for context */
 	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
 	if (!ctx) {
-		vpu_err("Not enough memory\n");
 		ret = -ENOMEM;
 		goto err_alloc;
 	}
@@ -87,7 +86,7 @@ static int rk3288_vpu_open(struct file *filp)
 		ret = -ENOENT;
 		goto err_queue_init;
 	}
-	q->mem_ops = (struct vb2_mem_ops *)&vb2_dma_contig_memops;
+	q->mem_ops = &vb2_dma_contig_memops;
 	q->timestamp_type = V4L2_BUF_FLAG_TIMESTAMP_COPY;
 	ret = vb2_queue_init(q);
 	if (ret) {
@@ -118,7 +117,7 @@ static int rk3288_vpu_open(struct file *filp)
 	}
 
 	/*ctx->vpu_ctx = NULL;*/
-	ctx->vpu_ctx.init = false;
+	/*ctx->vpu_ctx.init = false;*/
 	/*ctx->pool = open_vpu_memory_pool();*/
 
 	mutex_unlock(&dev->vpu_mutex);
@@ -256,14 +255,9 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 {
 	struct rk3288_vpu_dev *dev = NULL;
 	struct video_device *vfd;
-	int ret;
+	int ret = 0;
 
 	vpu_debug_enter();
-
-	if (!pdev) {
-		dev_err(NULL, "No platform data specified\n");
-		return -ENODEV;
-	}
 
 	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
 	if (!dev) {
@@ -273,9 +267,8 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 
 	dev->plat_dev = pdev;
 	mutex_init(&dev->vpu_mutex);
-	mutex_lock(&dev->vpu_mutex);
 
-	ret = vcodec_hw_probe(pdev);
+	//ret = vcodec_hw_probe(pdev);
 	if (ret) {
 		dev_err(&pdev->dev, "vcodec_hw_probe failed\n");
 		goto err_hw_probe;
@@ -309,6 +302,12 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 	vfd->vfl_dir = VFL_DIR_M2M;
 	snprintf(vfd->name, sizeof(vfd->name), "%s", RK3288_VPU_ENC_NAME);
 	dev->vfd_enc = vfd;
+
+	v4l2_info(&dev->v4l2_dev,
+		  "encoder registered as /dev/video%d\n", vfd->num);
+	video_set_drvdata(vfd, dev);
+	platform_set_drvdata(pdev, dev);
+
 	ret = video_register_device(vfd, VFL_TYPE_GRABBER, 0);
 	if (ret) {
 		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
@@ -316,12 +315,6 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 		goto err_enc_reg;
 	}
 
-	v4l2_info(&dev->v4l2_dev,
-		  "encoder registered as /dev/video%d\n", vfd->num);
-	video_set_drvdata(vfd, dev);
-	platform_set_drvdata(pdev, dev);
-
-	mutex_unlock(&dev->vpu_mutex);
 	v4l2_info(&dev->v4l2_dev, "Rockchip v4l2 devices register success\n");
 
 	return 0;
@@ -335,7 +328,6 @@ err_v4l2_dev_reg:
 err_dma_contig:
 	vcodec_hw_remove(pdev);
 err_hw_probe:
-	mutex_unlock(&dev->vpu_mutex);
 	devm_kfree(&pdev->dev, dev);
 	pr_debug("%s-- with error\n", __func__);
 	return ret;
@@ -348,35 +340,31 @@ static int rk3288_vpu_remove(struct platform_device *pdev)
 	vpu_debug_enter();
 	v4l2_info(&dev->v4l2_dev, "Removing %s\n", pdev->name);
 
-	mutex_lock(&dev->vpu_mutex);
+	//vcodec_hw_remove(pdev);
+	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
 
 	video_unregister_device(dev->vfd_enc);
-	video_device_release(dev->vfd_enc);
 	v4l2_device_unregister(&dev->v4l2_dev);
 
-	vb2_dma_contig_cleanup_ctx(dev->alloc_ctx);
-	vcodec_hw_remove(pdev);
-
-	mutex_unlock(&dev->vpu_mutex);
-	devm_kfree(&pdev->dev, dev);
+	vpu_debug_leave();
 
 	return 0;
 }
 
 static struct platform_device_id vpu_driver_ids[] = {
-	{.name = "rk3288-vpu",},
-	{0,}
+	{ .name = "rk3288-vpu", },
+	{ 0, }
 };
 
 MODULE_DEVICE_TABLE(platform, vpu_driver_ids);
 
 #ifdef CONFIG_OF
 static const struct of_device_id of_rk3288_vpu_match[] = {
-	{.compatible = "rockchip,vpu-v4l2",},
-	{0,}
+	{ .compatible = "rockchip,rk3288-vpu", },
+	{ 0, }
 };
-#endif
 MODULE_DEVICE_TABLE(of, of_rk3288_vpu_match);
+#endif
 
 static struct platform_driver rk3288_vpu_driver = {
 	.probe = rk3288_vpu_probe,
@@ -388,7 +376,7 @@ static struct platform_driver rk3288_vpu_driver = {
 #ifdef CONFIG_OF
 		   .of_match_table = of_rk3288_vpu_match,
 #endif
-		   },
+	},
 };
 
 module_platform_driver(rk3288_vpu_driver);
