@@ -464,7 +464,7 @@
 				regulator-min-microvolt = <1800000>;
 				regulator-max-microvolt = <1800000>;
 				regulator-name = "vcc18_codec";
-				regulator-suspend-mem-disabled;
+				regulator-suspend-mem-enabled;
 			};
 
 			vdd10_lcd_pwren_h: LDO_REG7 {
