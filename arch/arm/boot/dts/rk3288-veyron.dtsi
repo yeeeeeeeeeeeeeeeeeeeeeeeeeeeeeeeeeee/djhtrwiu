@@ -687,6 +687,13 @@
 		};
 	};
 
+	pwm1 {
+		/* Pull down to get a little higher voltage during suspend */
+		pwm1_pin: pwm1-pin {
+			rockchip,pins = <7 1 RK_FUNC_1 &pcfg_pull_down>;
+		};
+	};
+
 	reboot {
 		ap_warm_reset_h: ap-warm-reset-h {
 			rockchip,pins = <RK_GPIO0 13 RK_FUNC_GPIO &pcfg_pull_none>;
