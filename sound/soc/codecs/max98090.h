@@ -1549,6 +1549,9 @@ struct max98090_priv {
 	unsigned int extmic_mux;
 	unsigned int sidetone;
 	bool master;
+	bool sysclk_changed;
+	bool lrclk_changed;
+	snd_pcm_format_t pcm_format;
 };
 
 int max98090_mic_detect(struct snd_soc_codec *codec,

@@ -847,23 +847,37 @@ static int max98090_micinput_event(struct snd_soc_dapm_widget *w,
 struct max98090_shdn_state {
 	int old_shdn;
 	int old_level_control;
+	bool saved;
 };
 
+/* Save state and shutdown codec. */
 static void max98090_shdn_save(struct snd_soc_codec *codec,
 			       struct max98090_shdn_state *state)
 {
-	regmap_read(codec->control_data, M98090_REG_DEVICE_SHUTDOWN,
-			&state->old_shdn);
-	if (state->old_shdn & M98090_SHDNN_MASK) {
-		regmap_read(codec->control_data,
-			M98090_REG_LEVEL_CONTROL, &state->old_level_control);
+	unsigned int shutdown_reg;
+	struct max98090_priv *max98090 = snd_soc_codec_get_drvdata(codec);
+
+	regmap_read(max98090->regmap, M98090_REG_DEVICE_SHUTDOWN,
+			&shutdown_reg);
+	/* Shutdown only if needed. */
+	if (shutdown_reg & M98090_SHDNN_MASK) {
+		/* Only save state if state is not saved before. */
+		if (!state->saved) {
+			regmap_read(max98090->regmap,
+				M98090_REG_LEVEL_CONTROL,
+				&state->old_level_control);
+			state->old_shdn = shutdown_reg;
+			state->saved = 1;
+		}
+
 		/* Enable volume smoothing, disable zero cross.  This will cause
 		 * a quick 40ms ramp to mute on shutdown.
 		 */
-		regmap_write(codec->control_data,
+		regmap_write(max98090->regmap,
 			M98090_REG_LEVEL_CONTROL, M98090_VSENN_MASK);
-		regmap_write(codec->control_data,
+		regmap_write(max98090->regmap,
 			M98090_REG_DEVICE_SHUTDOWN, 0x00);
+		regcache_mark_dirty(max98090->regmap);
 		msleep(40);
 	}
 }
@@ -871,13 +885,47 @@ static void max98090_shdn_save(struct snd_soc_codec *codec,
 static void max98090_shdn_restore(struct snd_soc_codec *codec,
 				  struct max98090_shdn_state *state)
 {
+	struct max98090_priv *max98090 = snd_soc_codec_get_drvdata(codec);
+
+	if (!state->saved)
+		return;
+
+	/* Turn on codec and restore level control if it was on. */
 	if (state->old_shdn & M98090_SHDNN_MASK) {
-		regmap_write(codec->control_data,
+		regmap_write(max98090->regmap,
 			M98090_REG_LEVEL_CONTROL, state->old_level_control);
 		mdelay(1); /* Let input path stablize before releasing shdn. */
-		regmap_write(codec->control_data,
+		regmap_write(max98090->regmap,
 			M98090_REG_DEVICE_SHUTDOWN, state->old_shdn);
+		regcache_sync(max98090->regmap);
+		/* Clear saved state. */
+		state->saved = 0;
 	}
+}
+
+/*
+ * On max98090, DMIC can only be enabled when shutdown bit is 0. Max98091 is
+ * not subjected to this issue.
+ */
+static int dmic_event(struct snd_soc_dapm_widget *w,
+			 struct snd_kcontrol *kcontrol, int event)
+{
+	struct snd_soc_codec *codec = w->codec;
+	struct max98090_priv *max98090 = snd_soc_codec_get_drvdata(codec);
+	static struct max98090_shdn_state state;
+
+	if (max98090->devtype == MAX98091)
+		return 0;
+
+	switch (event) {
+	case SND_SOC_DAPM_PRE_PMU:
+		max98090_shdn_save(codec, &state);
+		break;
+	case SND_SOC_DAPM_POST_PMU:
+		max98090_shdn_restore(codec, &state);
+	}
+
+	return 0;
 }
 
 static const char *mic1_mux_text[] = { "IN12", "IN56" };
@@ -911,6 +959,7 @@ static int put_dmic_mux_shdn(struct snd_kcontrol *kcontrol,
 	struct snd_soc_codec *codec = widget->codec;
 	int ret = 0;
 	struct max98090_shdn_state state;
+	state.saved = 0;
 
 	max98090_shdn_save(codec, &state);
 	ret = snd_soc_dapm_put_enum_virt(kcontrol, ucontrol);
@@ -1201,9 +1250,11 @@ static const struct snd_soc_dapm_widget max98090_dapm_widgets[] = {
 	SND_SOC_DAPM_SUPPLY("SDOEN", M98090_REG_IO_CONFIGURATION,
 		M98090_SDOEN_SHIFT, 0, NULL, 0),
 	SND_SOC_DAPM_SUPPLY("DMICL_ENA", M98090_REG_DIGITAL_MIC_ENABLE,
-		 M98090_DIGMICL_SHIFT, 0, NULL, 0),
+		 M98090_DIGMICL_SHIFT, 0, dmic_event,
+		 SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU),
 	SND_SOC_DAPM_SUPPLY("DMICR_ENA", M98090_REG_DIGITAL_MIC_ENABLE,
-		 M98090_DIGMICR_SHIFT, 0, NULL, 0),
+		 M98090_DIGMICR_SHIFT, 0, dmic_event,
+		 SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMU),
 	SND_SOC_DAPM_SUPPLY("AHPF", M98090_REG_FILTER_CONFIG,
 		M98090_AHPF_SHIFT, 0, NULL, 0),
 
@@ -1593,7 +1644,14 @@ static const unsigned long long mi_value[] = {
 	8125, 1625
 };
 
-static void max98090_configure_bclk(struct snd_soc_codec *codec)
+
+/* This method configs clock control registers. These registers can only be
+ * set when codec is shutdown. If a shutdown is needed, the state will be saved.
+ * The state will be restored in the caller of this method, that is,
+ * max98090_dai_hw_params.
+ */
+static void max98090_configure_bclk(struct snd_soc_codec *codec,
+			struct max98090_shdn_state *state)
 {
 	struct max98090_priv *max98090 = snd_soc_codec_get_drvdata(codec);
 	unsigned long long ni;
@@ -1614,6 +1672,12 @@ static void max98090_configure_bclk(struct snd_soc_codec *codec)
 		M98090_MAS_MASK)) {
 		return;
 	}
+
+	/* Skip configuration when sysclk and lrclk are not changed. */
+	if (!max98090->sysclk_changed && !max98090->lrclk_changed)
+		return;
+
+	max98090_shdn_save(codec, state);
 
 	/* Check for supported PCLK to LRCLK ratios */
 	for (i = 0; i < ARRAY_SIZE(pclk_rates); i++) {
@@ -1690,11 +1754,16 @@ static int max98090_dai_set_fmt(struct snd_soc_dai *codec_dai,
 	struct max98090_priv *max98090 = snd_soc_codec_get_drvdata(codec);
 	struct max98090_cdata *cdata;
 	u8 regval;
+	struct max98090_shdn_state state;
+	int ret = 0;
+	state.saved = 0;
 
 	max98090->dai_fmt = fmt;
 	cdata = &max98090->dai[0];
 
 	if (fmt != cdata->fmt) {
+		/* Shutdown to config clock mode. */
+		max98090_shdn_save(codec, &state);
 		cdata->fmt = fmt;
 
 		regval = 0;
@@ -1730,7 +1799,8 @@ static int max98090_dai_set_fmt(struct snd_soc_dai *codec_dai,
 		case SND_SOC_DAIFMT_CBM_CFS:
 		default:
 			dev_err(codec->dev, "DAI clock mode unsupported");
-			return -EINVAL;
+			ret = -EINVAL;
+			goto exit_reset_shdn;
 		}
 		snd_soc_write(codec, M98090_REG_MASTER_MODE, regval);
 
@@ -1748,7 +1818,8 @@ static int max98090_dai_set_fmt(struct snd_soc_dai *codec_dai,
 			/* Not supported mode */
 		default:
 			dev_err(codec->dev, "DAI format unsupported");
-			return -EINVAL;
+			ret = -EINVAL;
+			goto exit_reset_shdn;
 		}
 
 		switch (fmt & SND_SOC_DAIFMT_INV_MASK) {
@@ -1765,7 +1836,8 @@ static int max98090_dai_set_fmt(struct snd_soc_dai *codec_dai,
 			break;
 		default:
 			dev_err(codec->dev, "DAI invert mode unsupported");
-			return -EINVAL;
+			ret = -EINVAL;
+			goto exit_reset_shdn;
 		}
 
 		/*
@@ -1781,7 +1853,9 @@ static int max98090_dai_set_fmt(struct snd_soc_dai *codec_dai,
 			M98090_REG_INTERFACE_FORMAT, regval);
 	}
 
-	return 0;
+exit_reset_shdn:
+	max98090_shdn_restore(codec, &state);
+	return ret;
 }
 
 static int max98090_set_tdm_slot(struct snd_soc_dai *codec_dai,
@@ -1973,6 +2047,26 @@ static const int comp_lrclk_rates[] = {
 	8000, 16000, 32000, 44100, 48000, 96000
 };
 
+static void max98090_update_filter_config(struct snd_soc_codec *codec)
+{
+	struct max98090_priv *max98090 = snd_soc_codec_get_drvdata(codec);
+	/* Update filter mode */
+	if (max98090->lrclk < 24000)
+		snd_soc_update_bits(codec, M98090_REG_FILTER_CONFIG,
+			M98090_MODE_MASK, 0);
+	else
+		snd_soc_update_bits(codec, M98090_REG_FILTER_CONFIG,
+			M98090_MODE_MASK, M98090_MODE_MASK);
+
+	/* Update sample rate mode */
+	if (max98090->lrclk < 50000)
+		snd_soc_update_bits(codec, M98090_REG_FILTER_CONFIG,
+			M98090_DHF_MASK, 0);
+	else
+		snd_soc_update_bits(codec, M98090_REG_FILTER_CONFIG,
+			M98090_DHF_MASK, M98090_DHF_MASK);
+};
+
 static int max98090_configure_dmic(struct max98090_priv *max98090,
 		int target_dmic_clk, int pclk, int fs)
 {
@@ -2016,47 +2110,45 @@ static int max98090_dai_hw_params(struct snd_pcm_substream *substream,
 	struct max98090_priv *max98090 = snd_soc_codec_get_drvdata(codec);
 	struct max98090_cdata *cdata;
 	struct max98090_shdn_state state;
+	unsigned int new_lrclk = params_rate(params);
+	snd_pcm_format_t new_pcm_format = params_format(params);
 	int ret = 0;
-
-	max98090_shdn_save(codec, &state);
+	state.saved = 0;
 
 	cdata = &max98090->dai[0];
 	max98090->bclk = snd_soc_params_to_bclk(params);
 	if (params_channels(params) == 1)
 		max98090->bclk *= 2;
 
-	max98090->lrclk = params_rate(params);
+	if (new_lrclk != max98090->lrclk) {
+		max98090_shdn_save(codec, &state);
+		max98090->lrclk = new_lrclk;
+		max98090->lrclk_changed = true;
+	}
 
-	switch (params_format(params)) {
-	case SNDRV_PCM_FORMAT_S16_LE:
-		snd_soc_update_bits(codec, M98090_REG_INTERFACE_FORMAT,
-			M98090_WS_MASK, 0);
-		break;
-	default:
-		ret = -EINVAL;
-		goto exit_reset_shdn;
+	if (new_pcm_format != max98090->pcm_format) {
+		max98090_shdn_save(codec, &state);
+		max98090->pcm_format = new_pcm_format;
+
+		switch (max98090->pcm_format) {
+		case SNDRV_PCM_FORMAT_S16_LE:
+			snd_soc_update_bits(codec, M98090_REG_INTERFACE_FORMAT,
+				M98090_WS_MASK, 0);
+			break;
+		default:
+			ret = -EINVAL;
+			goto exit_reset_shdn;
+		}
+
 	}
 
 	if (max98090->master)
-		max98090_configure_bclk(codec);
+		max98090_configure_bclk(codec, &state);
 
 	cdata->rate = max98090->lrclk;
 
-	/* Update filter mode */
-	if (max98090->lrclk < 24000)
-		snd_soc_update_bits(codec, M98090_REG_FILTER_CONFIG,
-			M98090_MODE_MASK, 0);
-	else
-		snd_soc_update_bits(codec, M98090_REG_FILTER_CONFIG,
-			M98090_MODE_MASK, M98090_MODE_MASK);
-
-	/* Update sample rate mode */
-	if (max98090->lrclk < 50000)
-		snd_soc_update_bits(codec, M98090_REG_FILTER_CONFIG,
-			M98090_DHF_MASK, 0);
-	else
-		snd_soc_update_bits(codec, M98090_REG_FILTER_CONFIG,
-			M98090_DHF_MASK, M98090_DHF_MASK);
+	if (max98090->lrclk_changed)
+		max98090_update_filter_config(codec);
 
 	max98090_configure_dmic(max98090, FS_DMIC_TARGET, max98090->pclk,
 		max98090->lrclk);
@@ -2075,10 +2167,19 @@ static int max98090_dai_set_sysclk(struct snd_soc_dai *dai,
 {
 	struct snd_soc_codec *codec = dai->codec;
 	struct max98090_priv *max98090 = snd_soc_codec_get_drvdata(codec);
+	struct max98090_shdn_state state;
+	int ret = 0;
+	state.saved = 0;
 
 	/* Requested clock frequency is already setup */
 	if (freq == max98090->sysclk)
 		return 0;
+
+	/*
+	 * sysclk is not set before. Shutdown codec and set system clock
+	 * registers.
+	 */
+	max98090_shdn_save(codec, &state);
 
 	/* Setup clocks for slave mode, and using the PLL
 	 * PSCLK = 0x01 (when master clk is 10MHz to 20MHz)
@@ -2099,15 +2200,19 @@ static int max98090_dai_set_sysclk(struct snd_soc_dai *dai,
 		max98090->pclk = freq >> 2;
 	} else {
 		dev_err(codec->dev, "Invalid master clock frequency\n");
-		return -EINVAL;
+		ret = -EINVAL;
+		goto exit_reset_shdn;
 	}
 
 	max98090->sysclk = freq;
+	max98090->sysclk_changed = true;
 
 	dev_info(codec->dev, "mclk %d, pclk %d\n", max98090->sysclk,
 			max98090->pclk);
 
-	return 0;
+exit_reset_shdn:
+	max98090_shdn_restore(codec, &state);
+	return ret;
 }
 
 static int max98090_dai_digital_mute(struct snd_soc_dai *codec_dai, int mute)
@@ -2435,6 +2540,9 @@ static int max98090_probe(struct snd_soc_codec *codec)
 	max98090->sysclk = (unsigned)-1;
 	max98090->pclk = (unsigned)-1;
 	max98090->master = false;
+	max98090->sysclk_changed = false;
+	max98090->lrclk_changed = false;
+	max98090->pcm_format = (unsigned)-1;
 
 	cdata = &max98090->dai[0];
 	cdata->rate = (unsigned)-1;
