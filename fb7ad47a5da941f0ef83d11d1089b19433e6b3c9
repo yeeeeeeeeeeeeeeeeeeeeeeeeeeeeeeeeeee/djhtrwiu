@@ -16,6 +16,24 @@
       "revId": "fb7ad47a5da941f0ef83d11d1089b19433e6b3c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a4f777e_fdeec2c7",
+        "filename": "drivers/net/wireless-3.16/ath/ath10k/core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2014-11-11T18:57:37Z",
+      "side": 1,
+      "message": "My understanding is that the checksum is embedded in the calibration data, and will be checked by the chip.",
+      "parentUuid": "5a4f777e_3d2e9abb",
+      "revId": "fb7ad47a5da941f0ef83d11d1089b19433e6b3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
