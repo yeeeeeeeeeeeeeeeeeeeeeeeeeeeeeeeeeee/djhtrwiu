@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a4f777e_3d2e9abb",
+        "filename": "drivers/net/wireless-3.16/ath/ath10k/core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2014-11-11T18:44:20Z",
+      "side": 1,
+      "message": "Checking the length is not a sufficient validation. Can you add a chksum or something \"easy\" to confirm the data is valid?\n\nI\u0027m assuming it\u0027s important this data not be used if it\u0027s corrupted in any way. Ie Bad Things(tm) will happen if it\u0027s used.\n\nOver time, this sort of thing will very likely need to be versioned. Either in the property name or in some field.",
+      "revId": "fb7ad47a5da941f0ef83d11d1089b19433e6b3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
