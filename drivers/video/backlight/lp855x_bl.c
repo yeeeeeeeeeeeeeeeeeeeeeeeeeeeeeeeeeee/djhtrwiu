@@ -469,6 +469,8 @@ static int lp855x_probe(struct i2c_client *cl, const struct i2c_device_id *id)
 		return ret;
 	}
 
+	lp->bl->props.resume_brightness = lp->pdata->initial_brightness;
+
 	ret = sysfs_create_group(&lp->dev->kobj, &lp855x_attr_group);
 	if (ret) {
 		dev_err(lp->dev, "failed to register sysfs. err: %d\n", ret);
@@ -489,6 +491,69 @@ static int lp855x_remove(struct i2c_client *cl)
 	sysfs_remove_group(&lp->dev->kobj, &lp855x_attr_group);
 
 	return 0;
+}
+
+int lp855x_suspend(struct i2c_client *cl, pm_message_t mesg)
+{
+	struct lp855x *lp = i2c_get_clientdata(cl);
+
+	regulator_disable(lp->pdata->supply);
+	return 0;
+}
+
+int lp855x_resume(struct i2c_client *cl)
+{
+	struct lp855x *lp = i2c_get_clientdata(cl);
+	struct lp855x_platform_data *pd = lp->pdata;
+	int ret;
+	int i;
+	u8 val, addr;
+
+	ret = regulator_enable(pd->supply);
+	if (ret < 0) {
+		dev_err(&cl->dev, "failed to enable supply: %d\n", ret);
+		return ret;
+	}
+
+	if (lp->cfg->pre_init_device) {
+		ret = lp->cfg->pre_init_device(lp);
+		if (ret) {
+			dev_err(lp->dev, "pre init device err: %d\n", ret);
+			goto err;
+		}
+	}
+
+	ret = lp855x_write_byte(lp, lp->cfg->reg_devicectrl,
+				pd->device_control);
+	if (ret)
+		goto err;
+
+	if (pd->size_program > 0) {
+		for (i = 0; i < pd->size_program; i++) {
+			addr = pd->rom_data[i].addr;
+			val = pd->rom_data[i].val;
+			if (!lp855x_is_valid_rom_area(lp, addr))
+				continue;
+
+			ret = lp855x_write_byte(lp, addr, val);
+			if (ret)
+				goto err;
+		}
+	}
+
+	if (lp->cfg->post_init_device) {
+		ret = lp->cfg->post_init_device(lp);
+		if (ret) {
+			dev_err(lp->dev, "post init device err: %d\n", ret);
+			goto err;
+		}
+	}
+
+	return 0;
+
+err:
+	regulator_disable(pd->supply);
+	return ret;
 }
 
 static const struct of_device_id lp855x_dt_ids[] = {
@@ -521,6 +586,8 @@ static struct i2c_driver lp855x_driver = {
 		   .of_match_table = of_match_ptr(lp855x_dt_ids),
 		   },
 	.probe = lp855x_probe,
+	.suspend = lp855x_suspend,
+	.resume = lp855x_resume,
 	.remove = lp855x_remove,
 	.id_table = lp855x_ids,
 };
