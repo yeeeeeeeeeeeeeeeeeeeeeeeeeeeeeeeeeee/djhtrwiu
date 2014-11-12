@@ -1878,6 +1878,14 @@ int clk_get_phase(struct clk *clk)
 	if (!clk)
 		goto out;
 
+	//Always refresh it, temporarly
+	if (clk->ops->get_phase)
+		clk->phase = clk->ops->get_phase(clk->hw);
+
+	//Always set it, and increment by 1 every time
+//	clk_set_phase(clk,clk->phase);
+//	clk->phase+=1;
+
 	clk_prepare_lock();
 	ret = clk->phase;
 	clk_prepare_unlock();
