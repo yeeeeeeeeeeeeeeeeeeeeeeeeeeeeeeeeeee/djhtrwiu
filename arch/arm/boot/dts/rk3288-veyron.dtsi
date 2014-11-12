@@ -327,11 +327,16 @@
 	bus-width = <4>;
 	cap-mmc-highspeed;
 	cap-sd-highspeed;
+	sd-uhs-sdr12;
+	sd-uhs-sdr25;
+	sd-uhs-sdr50;
+	sd-uhs-sdr104;
 	card-detect-delay = <200>;
 	cd-gpios = <&gpio7 5 GPIO_ACTIVE_LOW>;
 	num-slots = <1>;
 	status = "okay";
 	vmmc-supply = <&vcc33_sd>;
+	vqmmc-supply = <&vccio_sd>;
 };
 
 &spi0 {
