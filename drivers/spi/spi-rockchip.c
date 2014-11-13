@@ -27,6 +27,7 @@
 #include <linux/pm_runtime.h>
 #include <linux/io.h>
 #include <linux/dmaengine.h>
+#include <linux/dma-mapping.h>
 
 #define DRIVER_NAME "rockchip-spi"
 
@@ -147,6 +148,7 @@
 
 /* sclk_out: spi master internal logic in rk3x can support 50Mhz */
 #define MAX_SCLK_OUT		50000000
+#define MAX_PL330_BURST		16
 
 enum rockchip_ssi_type {
 	SSI_MOTO_SPI = 0,
@@ -181,6 +183,8 @@ struct rockchip_spi {
 	u8 n_bytes;
 	unsigned len;
 	u32 speed;
+
+	int burst;
 
 	const void *tx;
 	const void *tx_end;
@@ -441,7 +445,7 @@ static void rockchip_spi_prepare_dma(struct rockchip_spi *rs)
 		rxconf.direction = rs->dma_rx.direction;
 		rxconf.src_addr = rs->dma_rx.addr;
 		rxconf.src_addr_width = rs->n_bytes;
-		rxconf.src_maxburst = rs->n_bytes;
+		rxconf.src_maxburst = rs->burst;
 		dmaengine_slave_config(rs->dma_rx.ch, &rxconf);
 
 		rxdesc = dmaengine_prep_slave_sg(
@@ -457,7 +461,7 @@ static void rockchip_spi_prepare_dma(struct rockchip_spi *rs)
 		txconf.direction = rs->dma_tx.direction;
 		txconf.dst_addr = rs->dma_tx.addr;
 		txconf.dst_addr_width = rs->n_bytes;
-		txconf.dst_maxburst = rs->n_bytes;
+		txconf.dst_maxburst = rs->burst;
 		dmaengine_slave_config(rs->dma_tx.ch, &txconf);
 
 		txdesc = dmaengine_prep_slave_sg(
@@ -523,16 +527,16 @@ static void rockchip_spi_config(struct rockchip_spi *rs)
 	writel_relaxed(cr0, rs->regs + ROCKCHIP_SPI_CTRLR0);
 
 	writel_relaxed(rs->len - 1, rs->regs + ROCKCHIP_SPI_CTRLR1);
-	writel_relaxed(rs->fifo_len / 2 - 1, rs->regs + ROCKCHIP_SPI_TXFTLR);
+	writel_relaxed(rs->fifo_len / 2, rs->regs + ROCKCHIP_SPI_TXFTLR);
 	writel_relaxed(rs->fifo_len / 2 - 1, rs->regs + ROCKCHIP_SPI_RXFTLR);
 
-	writel_relaxed(0, rs->regs + ROCKCHIP_SPI_DMATDLR);
-	writel_relaxed(0, rs->regs + ROCKCHIP_SPI_DMARDLR);
+	writel_relaxed(rs->burst, rs->regs + ROCKCHIP_SPI_DMATDLR);
+	writel_relaxed(rs->burst - 1, rs->regs + ROCKCHIP_SPI_DMARDLR);
 	writel_relaxed(dmacr, rs->regs + ROCKCHIP_SPI_DMACR);
 
 	spi_set_clk(rs, div);
 
-	dev_dbg(rs->dev, "cr0 0x%x, div %d\n", cr0, div);
+	dev_dbg(rs->dev, "cr0 0x%x, div %d, len %d, burst %d\n", cr0, div, rs->len, rs->burst);
 }
 
 static int rockchip_spi_transfer_one(
@@ -541,6 +545,7 @@ static int rockchip_spi_transfer_one(
 		struct spi_transfer *xfer)
 {
 	int ret = 1;
+	int burst;
 	struct rockchip_spi *rs = spi_master_get_devdata(master);
 
 	WARN_ON(readl_relaxed(rs->regs + ROCKCHIP_SPI_SSIENR) &&
@@ -577,6 +582,13 @@ static int rockchip_spi_transfer_one(
 	else
 		rs->use_dma = 0;
 
+	for (burst = MAX_PL330_BURST; burst >= 1; burst--) {
+		if (rs->len % burst == 0) {
+			rs->burst = burst;
+			break;
+		}
+	}
+
 	rockchip_spi_config(rs);
 
 	if (rs->use_dma) {
@@ -596,7 +608,6 @@ static int rockchip_spi_transfer_one(
 
 	return ret;
 }
-
 static bool rockchip_spi_can_dma(struct spi_master *master,
 				 struct spi_device *spi,
 				 struct spi_transfer *xfer)
