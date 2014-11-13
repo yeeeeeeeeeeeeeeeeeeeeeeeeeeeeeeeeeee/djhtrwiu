@@ -228,14 +228,17 @@ int drm_setmaster_ioctl(struct drm_device *dev, void *data,
 	if (file_priv->is_master)
 		return 0;
 
-	if (file_priv->minor->master && file_priv->minor->master != file_priv->master)
-		return -EINVAL;
+	if (!drm_master_relax || !capable(CAP_SYS_ADMIN)) {
+		if (file_priv->minor->master &&
+				file_priv->minor->master != file_priv->master)
+			return -EINVAL;
 
-	if (!file_priv->master)
-		return -EINVAL;
+		if (!file_priv->master)
+			return -EINVAL;
 
-	if (file_priv->minor->master)
-		return -EINVAL;
+		if (file_priv->minor->master)
+			return -EINVAL;
+	}
 
 	mutex_lock(&dev->struct_mutex);
 	file_priv->minor->master = drm_master_get(file_priv->master);
