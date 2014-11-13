@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ac2c357_f4ab38e4",
+        "filename": "arch/arm64/boot/dts/tegra132-ryu-p3.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2014-11-13T18:03:14Z",
+      "side": 1,
+      "message": "rev3 -\u003e rev2",
+      "revId": "a23777c7773e6eb32c9ed7c2dd58e93e7dd8bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
