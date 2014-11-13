@@ -26,17 +26,17 @@ enum VPU_CLIENT_TYPE {
 	VPU_TYPE_BUTT,
 };
 
-struct vpu_req {
-	u32 *req;
-	u32  size;
+struct memory_area {
+	void *data;
+	size_t size;
 };
 
 /* interface for kernel */
 int vcodec_create_session(void);
 int vcodec_reclaim_session(int work_session);
 void vcodec_set_client_type(int type, int work_session);
-int vcodec_set_reg(struct vpu_req *req, int work_session);
-int vcodec_get_reg(struct vpu_req *req, int work_session);
+int vcodec_set_reg(struct memory_area *regs, int work_session);
+int vcodec_get_reg(struct memory_area *regs, int work_session);
 
 /* interface for hardware register and unregister */
 int vcodec_hw_probe(struct platform_device *pdev);

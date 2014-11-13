@@ -2,7 +2,7 @@
  * Rockchip RK3288 VPU codec driver
  *
  * Copyright (c) 2014 Rockchip Electronics Co., Ltd.
- *	Alpha Lin <Alpha.Lin@rock-chips.com>
+ * 	Alpha Lin <Alpha.Lin@rock-chips.com>
  *
  * Copyright (C) 2014 Google, Inc.
  * 	Tomasz Figa <tfiga@chromium.org>
@@ -17,12 +17,13 @@
  * GNU General Public License for more details.
  */
 
-#ifndef _VPU_GLOBAL_
-#define _VPU_GLOBAL_
+#ifndef _RK3288_VPU_HW_
+#define _RK3288_VPU_HW_
 
 #include <linux/types.h>
-#include <linux/time.h>
 #include <linux/kernel.h>
+#include "rk3288_vpu_common.h"
+#include "vpu/vcodec_service.h"
 
 #define DEBUG
 
@@ -56,92 +57,6 @@ extern int debug;
 #define vpu_err(fmt, args...)				\
 		pr_err("%s:%d: " fmt, __func__, __LINE__, ##args)
 
-enum VPU_API_CMD {
-	VPU_API_ENC_SETCFG,
-	VPU_API_ENC_GETCFG,
-	VPU_API_ENC_SETFORMAT,
-	VPU_API_ENC_SETIDRFRAME,
-	VPU_API_ENABLE_DEINTERLACE,
-	VPU_API_SET_VPUMEM_CONTEXT,
-	VPU_API_STORE_CODEC_PARAM,
-	VPU_API_GEN_REGS,
-	VPU_API_GET_REGS_LEN
-};
-
-enum VPU_WORK_DONE_TYPE {
-	VPU_WORK_DONE_TYPE_FRM_OUT,
-	VPU_WORK_DONE_TYPE_PIC_OUT,
-	VPU_WORK_DONE_TYPE_INPUT_EX,
-	VPU_WORK_DONE_TYPE_HDR_RDY,
-	VPU_WORK_DONE_TYPE_STRM_OUT,
-	VPU_WORK_DONE_TYPE_REGS
-};
-
-enum VPU_WORK_TYPE {
-	VIDEO_WORK_TYPE_INVAL = -1,
-
-	VIDEO_WORK_TYPE_H264_DEC,
-	VIDEO_WORK_TYPE_VP8_DEC,
-
-	VIDEO_WORK_TYPE_H264_ENC = 20,
-	VIDEO_WORK_TYPE_VP8_ENC
-};
-
-enum RK_VIDEO_IO_TYPE {
-	RK_VIDEO_IO_TYPE_VIRT,
-	RK_VIDEO_IO_TYPE_PHYS,
-	RK_VIDEO_IO_TYPE_TRAN,
-};
-
-struct rk_vpu_addr_pair {
-	u32 phy_addr;
-	u32 vir_addr;
-};
-
-struct rk_video_io {
-	union {
-		uint32_t phy_addr;
-		uint8_t *strm;
-	} cookie;
-
-	void *priv_trans;
-
-	uint32_t len;
-	uint32_t time_id;
-};
-
-struct vpu_init_work_param_decoder {
-	void *priv;
-	int src_bufs_cnt;
-	struct rk_vcodec_ctx *vpu_ctx;	/* out */
-};
-
-/** prototype for init_work  */
-struct vpu_init_work_param_encoder {
-	struct vpu_enc_param *enc_parms;
-	uint8_t *a_out_buffer;
-	uint32_t *a_output_length;
-	void *priv;
-	struct rk_vcodec_ctx *vpu_ctx;	/* out */
-};
-
-/** prototype for operation send_cmd */
-struct vpu_api_dec_parse_hdr_in {
-	uint8_t *hdr;
-	uint32_t len;
-};
-
-struct vpu_api_dec_parse_hdr_out {
-	int width;
-	int height;
-	int dpb_size;
-};
-
-struct vpu_api_gen_regs {
-	void **hnd;
-	struct rk_vdpu_hw_ctx_hdr *hdr;
-};
-
 enum vpu_codec_mode {
 	RK_VPU_CODEC_NONE = -1,
 	RK_VPU_CODEC_H264D,
@@ -150,98 +65,106 @@ enum vpu_codec_mode {
 	RK_VPU_CODEC_VP8E
 };
 
+typedef struct memory_area rk3288_vpu_parameters;
+
 /**
- * enum vpu_fmt_type - type of the pixelformat
+ * struct rk3288_vpu_run - Information about scheduled decoder/encoder run
+ * for code programming the hardware.
+ *
+ * @priv_src_buf:	DMA address of buffer with private per-run
+ *			information for the hardware
+ * @priv_dst_buf:	DMA address of buffer with private per-run
+ * 			information from the hardware
+ * @src_buf:		DMA address of source data
+ * @dst_buf:		DMA address of destination data
+ * @src_size:		Size of source buffer
+ * @dst_size:		Size of destination buffer
+ * @cpu_parameters:	Parameters for hardware-part to program the registers
  */
-enum vpu_fmt_type {
-	VPU_FMT_DEC,
-	VPU_FMT_ENC,
-	VPU_FMT_RAW,
+struct rk3288_vpu_run_data {
+	dma_addr_t priv_src_buf;
+	dma_addr_t priv_dst_buf;
+
+	dma_addr_t src_buf;
+	dma_addr_t dst_buf; // header is being copied here before running
+
+	size_t src_size;
+	size_t dst_size;
+
+	rk3288_vpu_parameters *cpu_parameters;
 };
 
-struct vpu_api_store_param {
-	enum vpu_codec_mode mode;
-	int data_type;
-	void *param;
+enum rk3288_dst_header_type {
+	RK3288_KEYFRAME_HDR,
+	RK3288_PFRAME_HDR,
 };
 
-/** prototype for operation work_done */
-struct vpu_work_done_input_ex {
-	void *priv;
+struct v4l2_priv_ctrl_rk3288_dst_hdr {
+	u32 type; // enum rk3288_dst_header_type
+	union {
+		struct rk3288_keyframe_hdr *keyfrm_hdr;
+		struct rk3288_pframe_hdr *pframe_hdr;
+		u8 data[255];
+	};
 };
 
-struct vpu_work_done_strm_out {
-	uint8_t *strm;
-	uint32_t len;
-	bool key_frame;
-	void *priv;
+#define CTRL_BUF_SIZE		1024
+
+struct dma_addr {
+	dma_addr_t dma_addr;
+	void *vir_addr;
 };
 
-struct vpu_work_done_regs {
-	struct timeval time_id;
-	uint32_t inbuf_index;
-	uint32_t outbuf_index;
-	void *priv;
-};
+struct rk3288_vpu_hw_context {
+	struct rk3288_vpu_dev *dev;
 
-/** prototype for operation send_work */
-struct vpu_work_decode {
-	/*struct rk_video_io input;*/
-	struct vpu_work_done_regs extra_info;
-	void *hnd;
-};
+	/* maybe replace it with a gloable work_queue in rk3288_vpu_dev*/
+	struct workqueue_struct *work_queue;
 
-#if 0
-struct vpu_work_encode {
-	struct rk_video_io planes[3];
-	enum RK_VIDEO_IO_TYPE type;
-	void *priv_in;
-};
-#endif
-
-enum vdpu_h264_dec_priv_data_type {
-	vdpu_h264_dec_priv_data_type_sps,
-	vdpu_h264_dec_priv_data_type_pps,
-	vdpu_h264_dec_priv_data_type_scaling_matrix,
-	vdpu_h264_dec_priv_data_type_wt_factors,
-	vdpu_h264_dec_priv_data_type_pred_wt_tbl,
-	vdpu_h264_dec_priv_data_type_slice_param,
-	vdpu_h264_dec_priv_data_type_dec_param,
-	vdpu_h264_dec_priv_data_type_ref_queue,
-	vdpu_h264_dec_priv_data_type_strm,
-	vdpu_h254_dec_priv_data_type_strm_len,
-	vdpu_h264_dec_priv_data_type_recon_pic
-};
-
-struct rk_vcodec_ctx {
-	bool init;
-	struct workqueue_struct *vpu_wq;
-	int32_t (*work_done)(enum VPU_WORK_DONE_TYPE done_type, void *output);
-	uint32_t session_id;
-	void *codec_priv;
 	enum vpu_codec_mode type;
+	int session_id;
+
+	size_t width;
+	size_t height;
+
+	size_t hdr_size;
+
+	struct dma_addr ctrl_buf;
+	struct dma_addr *ext_ctrl_bufs;
 };
 
-struct vpu_ops {
-	/** @work_done callback when the work complete */
-	int (*init)(enum vpu_codec_mode mode,
-			struct rk_vcodec_ctx *vpu_ctx, void *param);
+/* copy header to dst buf */
+void rk3288_vpu_prepare_destination(struct rk3288_vpu_hw_context *ctx,
+				    void *dst, size_t dst_size,
+				    struct v4l2_priv_ctrl_rk3288_dst_hdr *header);
 
-	/** @param_in @param_out prototype can be looked up according to
-	 *    @cmd */
-	int (*send_cmd)(struct rk_vcodec_ctx *ctx, enum VPU_API_CMD cmd,
-			   void *param_in, void *param_out);
+/* called when stream on? */
+int rk3288_vpu_init(struct rk3288_vpu_dev *dev,
+		    struct rk3288_vpu_hw_context *ctx,
+		    enum vpu_codec_mode type,
+		    size_t width, size_t height);
 
-	/** @param prototype can be looked up according to @ctx->mode
-	 */
-	int (*send_work)(struct rk_vcodec_ctx *ctx, void *param);
+/* called when stream off? */
+void rk3288_vpu_deinit(struct rk3288_vpu_hw_context *ctx);
 
-	int (*finish_work)(struct rk_vcodec_ctx *ctx);
+void rk3288_vpu_run(struct rk3288_vpu_hw_context *ctx,
+		    struct rk3288_vpu_run_data *data);
 
-	int (*deinit)(struct rk_vcodec_ctx *ctx);
+/**
+ * struct rk3288_vpu_run - Private data for scheduled decoder/encoder run
+ *
+ * @data:	Low level data for code programming the hardware.
+ * @src:	Source videobuf2 buffer.
+ * @dst:	Destination videobuf2 buffer.
+ */
+struct rk3288_vpu_run {
+	struct rk3288_vpu_run_data data;
+
+	struct vb2_buffer *src;
+	struct vb2_buffer *dst;
 };
 
-int vpu_client_get_hw_cfg(int socket, uint32_t *cfg, uint32_t cfg_size);
-struct vpu_ops *rk_vpu_get_ops(void);
+void rk3288_vpu_run_done(struct rk3288_vpu_hw_context *ctx,
+			 struct rk3288_vpu_run_data *data, int result);
 
-#endif /*_VPU_GLOBAL_*/
+#endif /*_RK3288_VPU_HW_*/

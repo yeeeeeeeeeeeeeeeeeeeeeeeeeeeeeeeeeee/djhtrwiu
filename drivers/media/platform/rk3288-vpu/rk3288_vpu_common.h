@@ -124,8 +124,15 @@ struct rk3288_vpu_ctx {
 	struct v4l2_ctrl_handler ctrl_handler;
 	struct v4l2_ctrl_handler h264_ctrl_handler;
 	struct v4l2_ctrl_handler vp8e_ctrl_handler;
+};
 
-	struct rk_vcodec_ctx vpu_ctx;
+/**
+ * enum vpu_fmt_type - type of the pixelformat
+ */
+enum vpu_fmt_type {
+       VPU_FMT_DEC,
+       VPU_FMT_ENC,
+       VPU_FMT_RAW,
 };
 
 /*
@@ -158,82 +165,6 @@ struct rk3288_vpu_control {
 	__u32 reserved[2];
 	__u8 is_volatile;
 };
-
-struct rk3288_vpu_parameters {
-	/* TODO */
-};
-
-/**
- * struct rk3288_vpu_run - Information about scheduled decoder/encoder run
- * for code programming the hardware.
- *
- * @priv_src_buf:	DMA address of buffer with private per-run
- *			information for the hardware
- * @priv_dst_buf:	DMA address of buffer with private per-run
- * 			information from the hardware
- * @src_buf:		DMA address of source data
- * @dst_buf:		DMA address of destination data
- * @src_size:		Size of source buffer
- * @dst_size:		Size of destination buffer
- * @hdr_size:		Size of header
- * @cpu_parameters:	Parameters for hardware-part to program the registers
- */
-struct rk3288_vpu_run_data {
-	dma_addr_t priv_src_buf;
-	dma_addr_t priv_dst_buf;
-
-	dma_addr_t src_buf;
-	dma_addr_t dst_buf; // header is being copied here before running
-
-	size_t src_size;
-	size_t dst_size;
-
-	size_t hdr_size;
-
-	struct rk3288_vpu_parameters *cpu_parameters;
-};
-
-enum rk3288_dst_header_type {
-	RK3288_KEYFRAME_HDR,
-	RK3288_PFRAME_HDR,
-};
-
-struct v4l2_priv_ctrl_rk3288_dst_hdr {
-	u32 type; // enum rk3288_dst_header_type
-	union {
-		struct rk3288_keyframe_hdr *keyfrm_hdr;
-		struct rk3288_pframe_hdr *pframe_hdr;
-		u8 reserved[255];
-	};
-};
-
-void rk3288_vpu_prepare_destination(struct rk3288_vpu_dev *dev,
-				void *dst, size_t dst_size,
-				struct v4l2_priv_ctrl_rk3288_dst_hdr *header);
-
-void rk3288_vpu_run(struct rk3288_vpu_dev *dev,
-		    struct rk3288_vpu_run_data *data);
-
-/**
- * struct rk3288_vpu_run - Private data for scheduled decoder/encoder run
- *
- * @data:	Low level data for code programming the hardware.
- * @src:	Source videobuf2 buffer.
- * @dst:	Destination videobuf2 buffer.
- */
-struct rk3288_vpu_run {
-	struct rk3288_vpu_run_data data;
-
-	struct vb2_buffer *src;
-	struct vb2_buffer *dst;
-};
-
-void rk3288_vpu_run_done(struct rk3288_vpu_dev *dev,
-			 struct rk3288_vpu_run_data *data, int result);
-
-/* Macro for making hardware specific calls */
-#define rk3288_vpu_srv_call(f, op, args...) \
-	((f && f->op) ? f->op(args) : -ENODEV)
 
 #define fh_to_ctx(__fh) container_of(__fh, struct rk3288_vpu_ctx, fh)
 #define ctrl_to_ctx(__ctrl) \
