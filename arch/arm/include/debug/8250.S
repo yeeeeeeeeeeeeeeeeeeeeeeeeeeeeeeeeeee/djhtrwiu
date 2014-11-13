@@ -38,11 +38,21 @@
 		store	\rd, [\rx, #UART_TX << UART_SHIFT]
 		.endm
 
+10008250:
+		.word	0x100000
+
 		.macro	busyuart,rd,rx
-1002:		load	\rd, [\rx, #UART_LSR << UART_SHIFT]
+1002:		ldr	\rd, 10008250b
+		subs	\rd, \rd, #1
+		bmi	1004f
+		str	\rd, 10008250b
+		load	\rd, [\rx, #UART_LSR << UART_SHIFT]
 		and	\rd, \rd, #UART_LSR_TEMT | UART_LSR_THRE
 		teq	\rd, #UART_LSR_TEMT | UART_LSR_THRE
 		bne	1002b
+		mov	\rd, #0x100000
+		str	\rd, 10008250b
+1004:
 		.endm
 
 		.macro	waituart,rd,rx
