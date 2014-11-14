@@ -25,6 +25,7 @@
 #include <linux/bitops.h>
 #include <linux/blkdev.h>
 #include <linux/buffer_head.h>
+#include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/genhd.h>
 #include <linux/highmem.h>
@@ -38,6 +39,24 @@
 /* Globals */
 static int zram_major;
 struct zram *zram_devices;
+const int csize_distribution[] = {1676, 3782, 811, 1046, 783, 4073, 1843, 1011,
+587, 292, 655, 198, 2387, 4055, 66, 1216, 17, 1530, 1221, 1412, 779, 1304,
+2329, 88, 1739, 1211, 1122, 1858, 1076, 1327, 311, 870, 2770, 2192, 1112,
+1815, 1367, 1276, 393, 1036, 2564, 1136, 176, 1467, 918, 335, 679, 979, 1562,
+569, 1009, 1241, 4067, 829, 4047, 2063, 2848, 1926, 390, 3927, 350, 1903,
+167, 32, 4050, 969, 1040, 732, 675, 4072, 235, 465, 1132, 2924, 1594, 839,
+4053, 4034, 1956, 67, 907, 1119, 719, 956, 727, 1774, 1009, 1495, 1014, 829,
+1555, 1630, 252, 481, 1212, 4034, 2736, 1185, 599, 1582, 621, 1658, 1106,
+4095, 1710, 1546, 2255, 1490, 690, 424, 80, 1782, 242, 1335, 1128, 2018, 880,
+904, 996, 4009, 1395, 184, 940, 1813, 135, 1183, 949, 1074, 867, 4070, 85,
+767, 798, 1058, 2149, 656, 977, 799, 1237, 2048, 128, 2260, 1434, 895, 452,
+962, 4092, 57, 799, 883, 585, 2545, 310, 2478, 4043, 2672, 270, 1053, 1366,
+897, 2075, 114, 848, 1333, 494, 600, 1117, 1036, 1350, 777, 469, 521, 2134,
+1623, 1451, 26, 1313, 4058, 1957, 349, 1306, 929, 720, 190, 53, 602, 1656,
+1795, 1179, 59, 1731, 1688, 1159, 4047, 1527, 1530, 1461, 1203, 4052, 991,
+879, 876, 1642, 2346, 1366, 199, 188, 1605, 1898, 834, 8, 534, 684, 953,
+1263, 379, 952, 4058, 534, 1252, 516, 1588, 1060, 740, 1551, 429, 568, 244,
+774, 109, 1717, 745, 1560, 1133, 2198};
 
 /* Module params (documentation at end) */
 static unsigned int num_devices;
@@ -202,9 +221,17 @@ static int zram_decompress_page(struct zram *zram, char *mem, u32 index)
 	cmem = zs_map_object(zram->mem_pool, handle, ZS_MM_RO);
 	if (zram->table[index].size == PAGE_SIZE)
 		memcpy(mem, cmem, PAGE_SIZE);
-	else
+	else {
+#if 0
 		ret = lzo1x_decompress_safe(cmem, zram->table[index].size,
 						mem, &clen);
+#else
+		if (zram->decompression_latency)
+			ndelay(zram->decompression_latency);
+		memcpy(mem, (void *)(zram->table[index].page), clen);
+		ret = LZO_E_OK;
+#endif
+	}
 	zs_unmap_object(zram->mem_pool, handle);
 
 	/* Should NEVER happen. Return bio error if it does. */
@@ -325,8 +352,18 @@ static int zram_bvec_write(struct zram *zram, struct bio_vec *bvec, u32 index,
 		goto out;
 	}
 
+#if 0
 	ret = lzo1x_1_compress(uncmem, PAGE_SIZE, src, &clen,
 			       zram->compress_workmem);
+#else
+	if (zram->compression_latency)
+		ndelay(zram->compression_latency);
+	memcpy((void *)(zram->table[index].page), uncmem, PAGE_SIZE);
+	clen = csize_distribution[zram->next_size_idx++];
+	if (zram->next_size_idx == ARRAY_SIZE(csize_distribution))
+		zram->next_size_idx = 0;
+	ret = LZO_E_OK;
+#endif
 
 	if (!is_partial_io(bvec)) {
 		kunmap_atomic(user_mem);
@@ -527,7 +564,13 @@ void __zram_reset_device(struct zram *zram)
 
 	/* Free all pages that are still in this zram device */
 	for (index = 0; index < zram->disksize >> PAGE_SHIFT; index++) {
-		unsigned long handle = zram->table[index].handle;
+		unsigned long page, handle;
+
+		page = zram->table[index].page;
+		if (page)
+			free_page(page);
+
+		handle = zram->table[index].handle;
 		if (!handle)
 			continue;
 
@@ -556,7 +599,7 @@ void zram_reset_device(struct zram *zram)
 int zram_init_device(struct zram *zram)
 {
 	int ret;
-	size_t num_pages;
+	size_t num_pages, i;
 
 	down_write(&zram->init_lock);
 
@@ -592,6 +635,13 @@ int zram_init_device(struct zram *zram)
 
 	set_capacity(zram->disk, zram->disksize >> SECTOR_SHIFT);
 
+	for (i = 0; i < num_pages; i++) {
+		unsigned long page = __get_free_page(GFP_KERNEL);
+		if (!page)
+			goto free_pages;
+		zram->table[i].page = page;
+	}
+
 	/* zram devices sort of resembles non-rotational disks */
 	queue_flag_set_unlocked(QUEUE_FLAG_NONROT, zram->disk->queue);
 
@@ -599,7 +649,7 @@ int zram_init_device(struct zram *zram)
 	if (!zram->mem_pool) {
 		pr_err("Error creating memory pool\n");
 		ret = -ENOMEM;
-		goto fail;
+		goto free_pages;
 	}
 
 	zram->init_done = 1;
@@ -608,10 +658,16 @@ int zram_init_device(struct zram *zram)
 	pr_debug("Initialization done!\n");
 	return 0;
 
+free_pages:
+	for (i = 0; i < num_pages; i++) {
+		unsigned long page = zram->table[i].page;
+		if (page)
+			free_page(page);
+	}
+
 fail_no_table:
 	/* To prevent accessing table entries during cleanup */
 	zram->disksize = 0;
-fail:
 	__zram_reset_device(zram);
 	up_write(&zram->init_lock);
 	pr_err("Initialization failed: err=%d\n", ret);

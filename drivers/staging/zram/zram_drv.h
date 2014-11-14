@@ -68,6 +68,7 @@ enum zram_pageflags {
 
 /* Allocated for each disk page */
 struct table {
+	unsigned long page;
 	unsigned long handle;
 	u16 size;	/* object size (excluding header) */
 	u8 count;	/* object ref count (not yet used) */
@@ -111,6 +112,9 @@ struct zram {
 
 	atomic_t nr_opens;	/* number of active file handles */
 	struct zram_stats stats;
+	u32 next_size_idx;
+	u32 compression_latency;
+	u32 decompression_latency;
 };
 
 extern struct zram *zram_devices;

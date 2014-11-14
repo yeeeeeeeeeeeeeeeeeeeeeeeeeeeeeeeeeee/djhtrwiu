@@ -76,10 +76,47 @@ static ssize_t disksize_store(struct device *dev,
 		return -EBUSY;
 	}
 
-	zram->disksize = PAGE_ALIGN(disksize);
+       /* HACK: 2.3G */
+	zram->disksize = PAGE_ALIGN(1024*1024*1024*23LL/10/*disksize*/);
 	set_capacity(zram->disk, zram->disksize >> SECTOR_SHIFT);
 	up_write(&zram->init_lock);
 
+	return len;
+}
+
+static ssize_t compression_latency_show(struct device *dev,
+	     struct device_attribute *attr, char *buf) {
+	struct zram *zram = dev_to_zram(dev);
+	return sprintf(buf, "%u\n", zram->compression_latency);
+}
+
+static ssize_t compression_latency_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t len)
+{
+	struct zram *zram = dev_to_zram(dev);
+	u32 latency = 0;
+	if (kstrtou32(buf, 10, &latency) < 0)
+		return len;
+	latency = min(latency, 10000000U);  /* 10ms max */
+	zram->compression_latency = latency;
+	return len;
+}
+
+static ssize_t decompression_latency_show(struct device *dev,
+	     struct device_attribute *attr, char *buf) {
+	struct zram *zram = dev_to_zram(dev);
+	return sprintf(buf, "%u\n", zram->decompression_latency);
+}
+
+static ssize_t decompression_latency_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t len)
+{
+	struct zram *zram = dev_to_zram(dev);
+	u32 latency = 0;
+	if (kstrtou32(buf, 10, &latency) < 0)
+		return len;
+	latency = min(latency, 10000000U);  /* 10ms max */
+	zram->decompression_latency = latency;
 	return len;
 }
 
@@ -240,6 +277,10 @@ static DEVICE_ATTR(compr_data_size, S_IRUGO, compr_data_size_show, NULL);
 static DEVICE_ATTR(mem_used_total, S_IRUGO, mem_used_total_show, NULL);
 static DEVICE_ATTR(cpage_size_count, S_IRUGO | S_IWUSR,
 		   cpage_size_count_show, cpage_size_count_store);
+static DEVICE_ATTR(compression_latency, S_IRUGO | S_IWUSR,
+		   compression_latency_show, compression_latency_store);
+static DEVICE_ATTR(decompression_latency, S_IRUGO | S_IWUSR,
+		   decompression_latency_show, decompression_latency_store);
 
 static struct attribute *zram_disk_attrs[] = {
 	&dev_attr_disksize.attr,
@@ -254,6 +295,8 @@ static struct attribute *zram_disk_attrs[] = {
 	&dev_attr_compr_data_size.attr,
 	&dev_attr_mem_used_total.attr,
 	&dev_attr_cpage_size_count.attr,
+	&dev_attr_compression_latency.attr,
+	&dev_attr_decompression_latency.attr,
 	NULL,
 };
 
