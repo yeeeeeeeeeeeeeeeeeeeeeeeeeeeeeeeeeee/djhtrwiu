@@ -55,6 +55,7 @@ Following shows a typical sequence of steps for using zram.
 		orig_data_size
 		compr_data_size
 		mem_used_total
+		cpage_size_count
 
 5) Deactivate:
 	swapoff /dev/zram0

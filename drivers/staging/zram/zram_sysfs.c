@@ -30,6 +30,13 @@ static u64 zram_stat64_read(struct zram *zram, u64 *v)
 	return val;
 }
 
+static void zram_stat64_clear(struct zram *zram, u64 *v)
+{
+	spin_lock(&zram->stat64_lock);
+	*v = 0;
+	spin_unlock(&zram->stat64_lock);
+}
+
 static struct zram *dev_to_zram(struct device *dev)
 {
 	int i;
@@ -73,6 +80,33 @@ static ssize_t disksize_store(struct device *dev,
 	set_capacity(zram->disk, zram->disksize >> SECTOR_SHIFT);
 	up_write(&zram->init_lock);
 
+	return len;
+}
+
+static ssize_t cpage_size_count_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	int i;
+	size_t used = 0;
+	struct zram *zram = dev_to_zram(dev);
+
+	for (i = 0; i < CPAGE_SIZE_BUCKETS; i++) {
+		u64 v = zram_stat64_read(zram,
+					 &zram->stats.cpage_size_count[i]);
+		used += scnprintf(buf + used, PAGE_SIZE - used, "%llu\n", v);
+	}
+
+	return used;
+}
+
+static ssize_t cpage_size_count_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t len)
+{
+	int i;
+	struct zram *zram = dev_to_zram(dev);
+
+	for (i = 0; i < CPAGE_SIZE_BUCKETS; i++)
+		zram_stat64_clear(zram, &zram->stats.cpage_size_count[i]);
 	return len;
 }
 
@@ -204,6 +238,8 @@ static DEVICE_ATTR(zero_pages, S_IRUGO, zero_pages_show, NULL);
 static DEVICE_ATTR(orig_data_size, S_IRUGO, orig_data_size_show, NULL);
 static DEVICE_ATTR(compr_data_size, S_IRUGO, compr_data_size_show, NULL);
 static DEVICE_ATTR(mem_used_total, S_IRUGO, mem_used_total_show, NULL);
+static DEVICE_ATTR(cpage_size_count, S_IRUGO | S_IWUSR,
+		   cpage_size_count_show, cpage_size_count_store);
 
 static struct attribute *zram_disk_attrs[] = {
 	&dev_attr_disksize.attr,
@@ -217,6 +253,7 @@ static struct attribute *zram_disk_attrs[] = {
 	&dev_attr_orig_data_size.attr,
 	&dev_attr_compr_data_size.attr,
 	&dev_attr_mem_used_total.attr,
+	&dev_attr_cpage_size_count.attr,
 	NULL,
 };
 

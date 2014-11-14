@@ -272,6 +272,7 @@ static int zram_bvec_write(struct zram *zram, struct bio_vec *bvec, u32 index,
 {
 	int ret = 0;
 	size_t clen;
+	size_t bucket;
 	unsigned long handle;
 	struct page *page;
 	unsigned char *user_mem, *cmem, *src, *uncmem = NULL;
@@ -317,6 +318,7 @@ static int zram_bvec_write(struct zram *zram, struct bio_vec *bvec, u32 index,
 	if (page_zero_filled(uncmem)) {
 		if (!is_partial_io(bvec))
 			kunmap_atomic(user_mem);
+		zram_stat64_inc(zram, &zram->stats.cpage_size_count[0]);
 		zram_stat_inc(&zram->stats.pages_zero);
 		zram_set_flag(zram, index, ZRAM_ZERO);
 		ret = 0;
@@ -336,6 +338,9 @@ static int zram_bvec_write(struct zram *zram, struct bio_vec *bvec, u32 index,
 		pr_err("Compression failed! err=%d\n", ret);
 		goto out;
 	}
+
+	bucket = min((clen + 63) / 64, (size_t)CPAGE_SIZE_BUCKETS - 1);
+	zram_stat64_inc(zram, &zram->stats.cpage_size_count[bucket]);
 
 	if (unlikely(clen > max_zpage_size)) {
 		zram_stat_inc(&zram->stats.bad_compress);
