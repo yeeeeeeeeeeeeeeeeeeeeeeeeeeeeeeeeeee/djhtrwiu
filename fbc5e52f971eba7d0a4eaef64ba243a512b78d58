@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a5efbd0_e6a6deca",
+        "filename": "include/linux/mmc/mmc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-11-18T19:17:28Z",
+      "side": 1,
+      "message": "It looks like you pulled in this line as a conflict resolution.\n\nUpon closer inspection, this line came from this commit : \n0a5b643 mmc: add support for HS400 mode of eMMC5.0\n\n\nWould it make sense to cherry-pick that one in before this one?",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 47
+      },
+      "revId": "fbc5e52f971eba7d0a4eaef64ba243a512b78d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
