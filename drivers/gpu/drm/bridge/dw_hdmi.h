@@ -897,6 +897,9 @@ enum {
 	   from our part. Can't set it, will read as 0. */
 	HDMI_AUD_CTS3_CTS_MANUAL = 0x10,
 	HDMI_AUD_CTS3_AUDCTS19_16_MASK = 0x0f,
+/* AUD_N3 field values */
+	HDMI_AUD_N3_NCTS_ATOMIC_WRITE_MSK = 0x80,
+	HDMI_AUD_N3_AUDN19_16_MASK = 0x0f,
 
 /* AHB_DMA_CONF0 field values */
 	HDMI_AHB_DMA_CONF0_SW_FIFO_RST_OFFSET = 7,
