@@ -1396,7 +1396,8 @@ static void rk3288_vpu_buf_finish(struct vb2_buffer *vb)
 
 	vpu_debug_enter();
 
-	if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
+	if (vq->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE &&
+			vb->state == VB2_BUF_STATE_DONE)
 		rk3288_vpu_process_destination(ctx, vb2_plane_vaddr(vb, 0),
 						vb2_plane_size(vb, 0));
 
