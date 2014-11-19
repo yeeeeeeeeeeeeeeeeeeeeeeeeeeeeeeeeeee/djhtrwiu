@@ -19,8 +19,6 @@
 #include <hdrs/mac80211.h>
 
 /* artifacts of backports - never in upstream */
-#define compat_pci_suspend(fn)
-#define compat_pci_resume(fn)
 #define genl_info_snd_portid(__genl_info) (__genl_info->snd_portid)
 #define NETLINK_CB_PORTID(__skb) NETLINK_CB(cb->skb).portid
 

@@ -218,6 +218,11 @@ static int iwl_tm_validate_sram_write_req(struct iwl_tm_gnl_dev *dev,
 	struct iwl_tm_sram_write_request *cmd_in;
 	u32 data_buf_size;
 
+	if (!dev->trans->op_mode) {
+		IWL_ERR(dev->trans, "No op_mode!\n");
+		return -ENODEV;
+	}
+
 	if (!data_in->data ||
 	    data_in->len < sizeof(struct iwl_tm_sram_write_request))
 		return -EINVAL;
@@ -248,6 +253,11 @@ static int iwl_tm_validate_sram_read_req(struct iwl_tm_gnl_dev *dev,
 					 struct iwl_tm_data *data_in)
 {
 	struct iwl_tm_sram_read_request *cmd_in;
+
+	if (!dev->trans->op_mode) {
+		IWL_ERR(dev->trans, "No op_mode!\n");
+		return -ENODEV;
+	}
 
 	if (!data_in->data ||
 	    data_in->len < sizeof(struct iwl_tm_sram_read_request))
@@ -324,6 +334,28 @@ static int iwl_tm_validate_rx_hdrs_mode_req(struct iwl_tm_data *data_in)
 {
 	if (!data_in->data ||
 	    (data_in->len < sizeof(struct iwl_xvt_rx_hdrs_mode_request)))
+		return -EINVAL;
+
+	return 0;
+}
+
+static int iwl_tm_validate_get_chip_id(struct iwl_trans *trans)
+{
+	if (strcmp(trans->dev->bus->name, BUS_TYPE_IDI))
+		return -EINVAL;
+	return 0;
+
+}
+
+/**
+ * iwl_tm_validate_apmg_pd_mode_req() - Validates apmg rx mode request
+ * @data_in:	Input to be validated
+ *
+ */
+static int iwl_tm_validate_apmg_pd_mode_req(struct iwl_tm_data *data_in)
+{
+	if (!data_in->data ||
+	    (data_in->len != sizeof(struct iwl_xvt_apmg_pd_mode_request)))
 		return -EINVAL;
 
 	return 0;
@@ -413,16 +445,6 @@ enum iwl_tm_gnl_cmd_attr_t {
 	IWL_TM_GNL_MSG_ATTR_CMD,
 	IWL_TM_GNL_MSG_ATTR_DATA,
 	IWL_TM_GNL_MSG_ATTR_MAX
-};
-
-/*
- * Testmode GNL family command.
- * There is only one NL command, not to be
- * confused with testmode commands
- */
-enum iwl_tm_gnl_cmd_t {
-	IWL_TM_GNL_CMD_EXECUTE = 0,
-	IWL_TM_GNL_CMD_MAX
 };
 
 /* TM GNL family definition */
@@ -596,6 +618,11 @@ static int iwl_op_mode_tm_execute_cmd(struct iwl_tm_gnl_dev *dev,
 {
 	const struct iwl_test_ops *test_ops;
 
+	if (!dev->trans->op_mode) {
+		IWL_ERR(dev->trans, "No op_mode!\n");
+		return -ENODEV;
+	}
+
 	test_ops = &dev->trans->op_mode->ops->test_ops;
 
 	if (test_ops->cmd_execute)
@@ -655,6 +682,10 @@ static int iwl_tm_gnl_cmd_execute(struct iwl_tm_gnl_cmd *cmd_data)
 		ret =  iwl_tm_validate_rx_hdrs_mode_req(&cmd_data->data_in);
 		break;
 
+	case IWL_XVT_CMD_APMG_PD_MODE:
+		ret =  iwl_tm_validate_apmg_pd_mode_req(&cmd_data->data_in);
+		break;
+
 	case IWL_TM_USER_CMD_NOTIFICATIONS:
 		ret = iwl_tm_notifications_en(&dev->tst, &cmd_data->data_in);
 		common_op = true;
@@ -665,11 +696,14 @@ static int iwl_tm_gnl_cmd_execute(struct iwl_tm_gnl_cmd *cmd_data)
 					       &cmd_data->data_out);
 		break;
 #if IS_ENABLED(CPTCFG_IWLXVT)
-	case IWL_TM_USER_CMD_SWICTH_OP_MODE:
+	case IWL_TM_USER_CMD_SWITCH_OP_MODE:
 		ret = iwl_tm_switch_op_mode(dev, &cmd_data->data_in);
 		common_op = true;
 		break;
 #endif
+	case IWL_XVT_CMD_GET_CHIP_ID:
+		ret = iwl_tm_validate_get_chip_id(dev->trans);
+		break;
 	}
 	if (ret) {
 		IWL_ERR(dev->trans, "%s Error=%d\n", __func__, ret);
@@ -719,12 +753,17 @@ static int iwl_tm_trace_dump(struct iwl_tm_gnl_dev *dev,
 	int ret;
 	u32 buf_size;
 
-	if ((dev->dnt->iwl_dnt_status & IWL_DNT_STATUS_MON_CONFIGURED) &&
-	    dev->dnt->mon_buf_size == 0)
-		buf_size = DEFAULT_BUF_SIZE;
-	else
-		buf_size = dev->dnt->mon_buf_size;
+	if (!(dev->dnt->iwl_dnt_status & IWL_DNT_STATUS_MON_CONFIGURED)) {
+		IWL_ERR(dev->trans, "Invalid monitor status\n");
+		return -EINVAL;
+	}
 
+	if (dev->dnt->mon_buf_size == 0) {
+		IWL_ERR(dev->trans, "No available monitor buffer\n");
+		return -ENOMEM;
+	}
+
+	buf_size = dev->dnt->mon_buf_size;
 	data_out->data =  kmalloc(buf_size, GFP_KERNEL);
 	if (!data_out->data)
 		return -ENOMEM;
