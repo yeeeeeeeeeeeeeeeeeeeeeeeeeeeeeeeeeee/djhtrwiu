@@ -826,6 +826,34 @@ static int rk3288_vpu_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 		/* FIXME: Ignore these controls for now. */
 		break;
 
+	case V4L2_CID_PRIVATE_RK3288_HEADER:
+		if (!ctrl->store)
+			return -EINVAL;
+
+		memcpy(ctx->header, ctrl->p_new.p, sizeof(ctx->header));
+		break;
+
+	case V4L2_CID_PRIVATE_RK3288_REG_PARAMS:
+		if (!ctrl->store)
+			return -EINVAL;
+
+		memcpy(ctx->reg_params, ctrl->p_new.p, sizeof(ctx->reg_params));
+		break;
+
+	case V4L2_CID_PRIVATE_RK3288_HW_PARAMS:
+		if (!ctrl->store)
+			return -EINVAL;
+
+		memcpy(ctx->priv_src, ctrl->p_new.p, RK3288_HW_PARAMS_SIZE);
+		break;
+
+	case V4L2_CID_PRIVATE_RK3288_RET_PARAMS:
+		if (!ctrl->store)
+			return -EINVAL;
+
+		memcpy(ctrl->p_new.p, ctx->priv_dst, RK3288_RET_PARAMS_SIZE);
+		break;
+
 	default:
 		v4l2_err(&dev->v4l2_dev, "Invalid control, id=%d, val=%d\n",
 			 ctrl->id, ctrl->val);
@@ -969,24 +997,6 @@ static int vidioc_s_ext_ctrls(struct file *file, void *priv,
 		case V4L2_CID_MPEG_VIDEO_B_FRAMES:
 		case V4L2_CID_MPEG_VIDEO_H264_B_FRAME_QP:
 			/* FIXME: Ignore these controls for now. */
-			break;
-
-		case V4L2_CID_PRIVATE_RK3288_HEADER:
-			memcpy(ctx->header, ctrl->ptr, sizeof(ctx->header));
-			break;
-
-		case V4L2_CID_PRIVATE_RK3288_REG_PARAMS:
-			memcpy(ctx->reg_params, ctrl->ptr,
-				sizeof(ctx->reg_params));
-			break;
-
-		case V4L2_CID_PRIVATE_RK3288_HW_PARAMS:
-			memcpy(ctx->priv_src, ctrl->ptr, RK3288_HW_PARAMS_SIZE);
-			break;
-
-		case V4L2_CID_PRIVATE_RK3288_RET_PARAMS:
-			memcpy(ctrl->ptr, ctx->priv_dst,
-				RK3288_RET_PARAMS_SIZE);
 			break;
 
 		default:
