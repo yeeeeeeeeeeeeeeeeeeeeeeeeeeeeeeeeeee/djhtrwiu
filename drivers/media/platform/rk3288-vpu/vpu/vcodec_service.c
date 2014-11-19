@@ -310,7 +310,8 @@ static void vcodec_service_power_off(struct vcodec_srv_inf *psrv)
 {
 	int total_running;
 
-	BUG_ON(!psrv->enabled);
+	if (!psrv->enabled)
+		return;
 	psrv->enabled = false;
 
 	total_running = atomic_read(&psrv->total_running);
@@ -358,7 +359,8 @@ static void vcodec_power_off_work(struct work_struct *work_s)
 
 static void vcodec_service_power_on(struct vcodec_srv_inf *pservice)
 {
-	BUG_ON(pservice->enabled);
+	if (pservice->enabled)
+		return;
 	pservice->enabled = true;
 
 	pr_info("%s: power on\n", dev_name(pservice->dev));
