@@ -10,6 +10,7 @@
 
 #include <dt-bindings/clock/rockchip,rk808.h>
 #include <dt-bindings/input/input.h>
+#include <dt-bindings/soc/rockchip-pmu.h>
 #include "rk3288.dtsi"
 
 / {
@@ -597,6 +598,26 @@
 
 &gpu {
 	status = "okay";
+};
+
+&pmu {
+	pre-ram-cmds {
+		step0 {
+		      /* PWM1 PERIOD */
+		      action = <ROCKCHIP_PMU_CMD_RESTORE>;
+		      address = <0xff680014>;
+		};
+		step1 {
+		      /* PWM1 DUTY */
+		      action = <ROCKCHIP_PMU_CMD_RESTORE>;
+		      address = <0xff680018>;
+		};
+		step2 {
+		      /* PWM1 CTRL */
+		      action = <ROCKCHIP_PMU_CMD_RESTORE>;
+		      address = <0xff68001c>;
+		};
+	};
 };
 
 &tsadc {

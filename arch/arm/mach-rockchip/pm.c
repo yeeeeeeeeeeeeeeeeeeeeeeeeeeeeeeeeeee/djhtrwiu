@@ -28,6 +28,8 @@
 #include <asm/tlbflush.h>
 #include <asm/suspend.h>
 
+#include <dt-bindings/soc/rockchip-pmu.h>
+
 #include "pm.h"
 #include "embedded/rk3288_resume.h"
 
@@ -77,17 +79,98 @@ static inline u32 rk3288_l2_config(void)
 	return l2ctlr;
 }
 
-static void rk3288_config_bootdata(void)
+static int rk3288_config_bootdata(struct device_node *np)
 {
 	struct rk3288_resume_params *params =
 		(struct rk3288_resume_params *)rk3288_bootram_base;
+	struct device_node *cmds_np;
+	struct device_node *cmd_np;
+	int ret;
 
-	params->cpu_resume = (void *)virt_to_phys(cpu_resume);
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	params->cpu_resume = (void *) virt_to_phys(cpu_resume);
 
 	params->l2ctlr_f = 1;
 	params->l2ctlr = rk3288_l2_config();
 
 	ddr_save((u32)params);
+
+	/* Having pre-ram-cmds is optional */
+	cmds_np = of_get_child_by_name(np, "pre-ram-cmds");
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+	if (!cmds_np)
+		return 0;
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
+	/* Walk through and fill in steps */
+	for_each_child_of_node(cmds_np, cmd_np) {
+		struct rockchip_pre_ram_cmd *cmd;
+		int step_num;
+
+		if (strncmp("step", cmd_np->name, 4)) {
+			pr_err("Unexpected child node: %s\n", cmd_np->name);
+			ret = -EINVAL;
+			goto exit_got_cmds_np;
+		}
+		ret = kstrtoint(cmd_np->name + 4, 10, &step_num);
+		if (ret < 0) {
+			pr_err("Couldn't parse step num: %s\n", cmd_np->name);
+			goto exit_got_cmds_np;
+		}
+		if (step_num >= MAX_PRE_RAM_CMDS) {
+			pr_err("Too many pre-RAM steps (%d > %d)\n",
+				step_num, MAX_PRE_RAM_CMDS - 1);
+			ret = -ENOMEM;
+			goto exit_got_cmds_np;
+		}
+
+		cmd = &params->cmds[step_num];
+
+		if (of_property_read_u32(cmd_np, "action", &cmd->action)) {
+			pr_err("Couldn't read action: %s\n", cmd_np->name);
+			ret = -EINVAL;
+			goto exit_got_cmds_np;
+		}
+
+		if (of_property_read_u32(cmd_np, "address", &cmd->address)) {
+			pr_err("Couldn't read address: %s\n", cmd_np->name);
+			ret = -EINVAL;
+			goto exit_got_cmds_np;
+		}
+
+		if (cmd->action == ROCKCHIP_PMU_CMD_RESTORE) {
+			void *virt_addr = ioremap(cmd->address, 0x4);
+
+			/* From embedded code POV this is a SET */
+			if (!virt_addr) {
+				pr_err("Couldn't map address %#010x",
+				       cmd->address);
+				return -EINVAL;
+			}
+
+			cmd->action = ROCKCHIP_PMU_CMD_SET;
+
+			cmd->param = readl(virt_addr);
+			cmd->mask = 0xffffffff;
+
+			iounmap(virt_addr);
+		} else {
+			pr_err("Unknown action %d\n", cmd->action);
+			ret = -EINVAL;
+			goto exit_got_cmds_np;
+		}
+
+		pr_info("DOUG: cmd=%d, val=%d\n", cmd->action, cmd->param);
+	}
+	of_node_put(cmds_np);
+
+	return 0;
+
+exit_got_cmds_np:
+	of_node_put(cmds_np);
+
+	return ret;
 }
 
 static void rk3288_slp_mode_set(int level)
@@ -236,9 +319,7 @@ static int rk3288_suspend_init(struct device_node *np)
 
 	ddr_save_init();
 	rk3288_copy_data_to_sram();
-	rk3288_config_bootdata();
-
-	return 0;
+	return rk3288_config_bootdata(np);
 }
 
 static const struct platform_suspend_ops rk3288_suspend_ops = {

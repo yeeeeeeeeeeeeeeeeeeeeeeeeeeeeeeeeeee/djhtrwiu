@@ -13,6 +13,15 @@
 
 #include "../ddr.h"
 
+#define MAX_PRE_RAM_CMDS	10
+
+struct rockchip_pre_ram_cmd {
+	u32 action;
+	u32 address;
+	u32 param;
+	u32 mask;
+};
+
 /**
  * rk3288_resume_params - Parameter space for the resume code
  *
@@ -43,6 +52,9 @@ struct rk3288_resume_params {
 	u32 l2ctlr;
 
 	u32 ddr_resume_f;	/* u32 not bool to avoid 8-bit SRAM access */
+
+	struct rockchip_pre_ram_cmd cmds[MAX_PRE_RAM_CMDS];
+
 	struct ddr_save ddr_save;
 	__noreturn void (*cpu_resume)(void);
 };
