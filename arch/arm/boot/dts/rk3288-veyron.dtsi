@@ -465,11 +465,20 @@
 				regulator-suspend-mem-microvolt = <1000000>;
 			};
 
+			/*
+			 * NOTE: max set to 2.8 on vccio_sd and vcc33_sd to
+			 * fool Linux, which doesn't understand that we need to
+			 * keep vccio_sd and vcc33_sd very close in voltage.
+			 *
+			 * By setting a max to 2.8V then the most out of sync
+			 * the two can be (when Linux tries to set voltages
+			 * to ~3.3V) is 2.8V vs. 2.7V.
+			 */
 			vccio_sd: LDO_REG4 {
 				regulator-always-on;
 				regulator-boot-on;
 				regulator-min-microvolt = <1800000>;
-				regulator-max-microvolt = <3300000>;
+				regulator-max-microvolt = <2800000>; /* 3.3 */
 				regulator-name = "vccio_sd";
 				regulator-suspend-mem-disabled;
 			};
@@ -477,8 +486,8 @@
 			vcc33_sd: LDO_REG5 {
 				regulator-always-on;
 				regulator-boot-on;
-				regulator-min-microvolt = <3300000>;
-				regulator-max-microvolt = <3300000>;
+				regulator-min-microvolt = <2700000>;
+				regulator-max-microvolt = <2800000>; /* 3.3 */
 				regulator-name = "vcc33_sd";
 				regulator-suspend-mem-disabled;
 			};
