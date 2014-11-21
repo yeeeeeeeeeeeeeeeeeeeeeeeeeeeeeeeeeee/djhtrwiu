@@ -169,6 +169,7 @@
 		interrupts = <GIC_SPI 32 IRQ_TYPE_LEVEL_HIGH>;
 		reg = <0xff0c0000 0x4000>;
 		status = "disabled";
+		broken-dto;
 	};
 
 	sdio0: dwmmc@ff0d0000 {
@@ -179,6 +180,7 @@
 		interrupts = <GIC_SPI 33 IRQ_TYPE_LEVEL_HIGH>;
 		reg = <0xff0d0000 0x4000>;
 		status = "disabled";
+		broken-dto;
 	};
 
 	sdio1: dwmmc@ff0e0000 {
@@ -189,6 +191,7 @@
 		interrupts = <GIC_SPI 34 IRQ_TYPE_LEVEL_HIGH>;
 		reg = <0xff0e0000 0x4000>;
 		status = "disabled";
+		broken-dto;
 	};
 
 	emmc: dwmmc@ff0f0000 {
@@ -199,6 +202,7 @@
 		interrupts = <GIC_SPI 35 IRQ_TYPE_LEVEL_HIGH>;
 		reg = <0xff0f0000 0x4000>;
 		status = "disabled";
+		broken-dto;
 	};
 
 	saradc: saradc@ff100000 {
