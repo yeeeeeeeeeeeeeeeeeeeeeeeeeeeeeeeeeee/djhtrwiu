@@ -449,6 +449,15 @@
 			      "arm_clk";
 	};
 
+	dmcfreq: dmcfreq {
+		compatible = "rockchip,rk3288-dmc-freq";
+		rockchip,cru = <&cru>;
+		rockchip,grf = <&grf>;
+		rockchip,pmu = <&pmu>;
+		rockchip,noc = <&noc>;
+		rockchip,dmc = <&dmc>;
+	};
+
 	i2c0: i2c@ff650000 {
 		compatible = "rockchip,rk3288-i2c";
 		reg = <0xff650000 0x1000>;
