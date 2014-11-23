@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df7199c8_19274ba9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-11-23T02:43:07Z",
+      "side": 1,
+      "message": "Will just calling drm_vblank_wait work here? We need low latency between the vblank irq and waking up here.",
+      "revId": "4a481aaed108590158012dfb59b74b574a896a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
