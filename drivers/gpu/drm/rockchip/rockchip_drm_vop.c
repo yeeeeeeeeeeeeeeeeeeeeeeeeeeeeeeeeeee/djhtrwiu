@@ -34,6 +34,8 @@
 #include "rockchip_drm_fb.h"
 #include "rockchip_drm_vop.h"
 
+#include <soc/rockchip/dmc-sync.h>
+
 #define VOP_REG(off, _mask, s) \
 		{.offset = off, \
 		 .mask = _mask, \
@@ -88,6 +90,11 @@ struct vop {
 	struct mutex vsync_mutex;
 
 	const struct vop_data *data;
+
+	struct notifier_block dmc_nb;
+	struct completion *dmc_completion;
+	spinlock_t dmc_lock;
+	bool dmc_wait;
 
 	uint32_t *regsbak;
 	void __iomem *regs;
@@ -422,7 +429,9 @@ static void vop_enable(struct drm_crtc *crtc)
 
 	enable_irq(vop->irq);
 
+	vop->dmc_wait = true;
 	drm_vblank_on(vop->drm_dev, vop->pipe);
+	rockchip_dmc_inc_wait();
 
 	return;
 
@@ -438,7 +447,9 @@ static void vop_disable(struct drm_crtc *crtc)
 {
 	struct vop *vop = to_vop(crtc);
 
+	vop->dmc_wait = false;
 	drm_vblank_off(crtc->dev, vop->pipe);
+	rockchip_dmc_dec_wait();
 
 	disable_irq(vop->irq);
 
@@ -992,6 +1003,35 @@ static bool vop_win_pending_is_complete_disable(struct vop_win *vop_win)
 	return VOP_WIN_GET(vop_win->vop, vop_win->data, enable) == 0;
 }
 
+static int dmc_notify(struct notifier_block *nb,
+		      unsigned long action,
+		      void *data)
+{
+	struct vop *vop = container_of(nb, struct vop, dmc_nb);
+
+	if (action == SYNC_LOCK)
+		drm_modeset_lock(&vop->crtc.mutex, NULL);
+	else if (action == SYNC_WAIT) {
+		DECLARE_COMPLETION_ONSTACK(done);
+		if (!vop->dmc_wait)
+			return NOTIFY_OK;
+
+		drm_vblank_get(vop->drm_dev, vop->pipe);
+		spin_lock_irq(&vop->dmc_lock);
+		vop->dmc_completion = &done;
+		spin_unlock_irq(&vop->dmc_lock);
+		wait_for_completion_timeout(&done, msecs_to_jiffies(50));
+
+		drm_vblank_put(vop->drm_dev, vop->pipe);
+		spin_lock_irq(&vop->dmc_lock);
+		vop->dmc_completion = NULL;
+		spin_unlock_irq(&vop->dmc_lock);
+	} else if (action == SYNC_UNLOCK)
+		drm_modeset_unlock(&vop->crtc.mutex);
+
+	return NOTIFY_OK;
+}
+
 static bool vop_win_pending_is_complete(struct vop_win *vop_win)
 {
 	if (vop_win->pending_fb)
@@ -1080,6 +1120,10 @@ static irqreturn_t vop_isr(int irq, void *data)
 	}
 
 	drm_handle_vblank(vop->drm_dev, vop->pipe);
+	spin_lock(&vop->dmc_lock);
+	if (vop->dmc_completion)
+		complete(vop->dmc_completion);
+	spin_unlock(&vop->dmc_lock);
 
 	return IRQ_WAKE_THREAD;
 }
@@ -1163,6 +1207,12 @@ static int vop_create_crtc(struct vop *vop)
 		goto err_cleanup_crtc;
 	}
 
+	vop->dmc_nb.notifier_call = dmc_notify;
+	vop->dmc_completion = NULL;
+	spin_lock_init(&vop->dmc_lock);
+	vop->dmc_wait = false;
+	rockchip_dmc_register_sync_notifier(&vop->dmc_nb);
+
 	crtc->port = port;
 	vop->pipe = crtc->index;
 
@@ -1180,6 +1230,7 @@ static void vop_destroy_crtc(struct vop *vop)
 {
 	struct drm_crtc *crtc = &vop->crtc;
 
+	rockchip_dmc_unregister_sync_notifier(&vop->dmc_nb);
 	of_node_put(crtc->port);
 	drm_crtc_cleanup(crtc);
 }
