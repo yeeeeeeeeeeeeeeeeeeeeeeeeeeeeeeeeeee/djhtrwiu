@@ -1550,6 +1550,21 @@ static const struct snd_soc_dapm_route max98090_dapm_routes[] = {
 	{"RCVL", NULL, "RCV Left Out"},
 	{"RCVR", NULL, "RCV Right Out"},
 
+	/*
+	 * DMIC enable register can not be savely toggled when shutdown bit
+	 * is 1. This causes a short audio drop in playback whenever a capture
+	 * stream starts. To overcome this problem, turn on DMIC enable bit
+	 * during all audio playback cases.
+	 * Captured audio is not sent outside of codec because SDOEN is not
+	 * enabled.
+	 */
+	{"HPL", NULL, "DMICL_ENA"},
+	{"HPR", NULL, "DMICR_ENA"},
+	{"SPKL", NULL, "DMICL_ENA"},
+	{"SPKR", NULL, "DMICR_ENA"},
+	{"RCVL", NULL, "DMICL_ENA"},
+	{"RCVR", NULL, "DMICR_ENA"},
+
 };
 
 static const struct snd_soc_dapm_route max98091_dapm_routes[] = {
