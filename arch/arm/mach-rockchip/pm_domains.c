@@ -21,6 +21,12 @@
 #include <linux/mfd/syscon.h>
 #include <dt-bindings/power-domain/rk3288.h>
 
+/* Define domains power down/up wait counter */
+#define PMU_CORE_PWRDWN_CNT	0X0034
+#define PMU_CORE_PWRUP_CNT	0X0038
+#define PMU_GPU_PWRDWN_CNT	0X003C
+#define PMU_GPU_PWRUP_CNT	0X0040
+
 struct rockchip_domain_info {
 	int pwr_mask;
 	int status_mask;
@@ -361,6 +367,19 @@ static void rockchip_pm_domain_cleanup(struct rockchip_pmu *pmu)
 	/* devm will free our memory */
 }
 
+/**
+ * when the gpu/core power domain power up or power down,
+ * it will delay the time defined in the gpu(core)_pwrdn_cnt
+ * and gpu(core)_pwrup_cnt register,now we define 24,delay 24/24M = 1us
+ */
+static void rockchip_configure_pd_cnt(struct rockchip_pmu *pmu)
+{
+	regmap_write(pmu->regmap, PMU_CORE_PWRDWN_CNT, 24);
+	regmap_write(pmu->regmap, PMU_CORE_PWRUP_CNT, 24);
+	regmap_write(pmu->regmap, PMU_GPU_PWRDWN_CNT, 24);
+	regmap_write(pmu->regmap, PMU_GPU_PWRUP_CNT, 24);
+}
+
 static int rockchip_pm_domain_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -392,6 +411,7 @@ static int rockchip_pm_domain_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	pmu->dev = &pdev->dev;
+
 	mutex_init(&pmu->mutex);
 
 	pmu->info = pmu_info;
@@ -409,6 +429,8 @@ static int rockchip_pm_domain_probe(struct platform_device *pdev)
 	}
 
 	error = -ENXIO;
+
+	rockchip_configure_pd_cnt(pmu);
 
 	for_each_available_child_of_node(np, node) {
 		error = rockchip_pm_add_one_domain(pmu, node);
