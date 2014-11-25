@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "bf0a2512_24baf742",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-11-25T19:49:50Z",
+      "side": 1,
+      "message": "Ah-ha! That explains it. :) Well, you can do minimal repo checkouts. The \"repo upload\" workflow includes a number of additional checks. Unless Olof has said otherwise, I\u0027d recommend it. See \"minilayout\" in https://sites.google.com/a/chromium.org/dev/chromium-os/developer-guide",
+      "parentUuid": "df7199c8_1f62cb87",
+      "revId": "ba19511d0d4d32ea4d8d27cb6ee4be1ae12eb6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0a2512_7832d6e7",
         "filename": "drivers/base/devcoredump.c",
         "patchSetId": 2
