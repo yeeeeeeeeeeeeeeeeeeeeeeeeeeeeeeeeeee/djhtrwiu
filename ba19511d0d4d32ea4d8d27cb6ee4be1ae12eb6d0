@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf0a2512_382c5e88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-11-25T00:04:08Z",
+      "side": 1,
+      "message": "I would expect both a BUG and TEST line in this commit.",
+      "revId": "ba19511d0d4d32ea4d8d27cb6ee4be1ae12eb6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0a2512_7832d6e7",
+        "filename": "drivers/base/devcoredump.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-11-25T00:04:08Z",
+      "side": 1,
+      "message": "This produces an attr literally named\n\n    \"disabled\"\n\ninstead of just\n\n    disabled",
+      "revId": "ba19511d0d4d32ea4d8d27cb6ee4be1ae12eb6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
