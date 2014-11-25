@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9fb9e1ac_47588ed1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2014-11-25T19:23:55Z",
+      "side": 1,
+      "message": "Yeah, not sure why. :) Normally \"repo upload\" would warn you about missing these. But let\u0027s just pretend it\u0027s not required for this series. :)",
+      "parentUuid": "bf0a2512_2e8d3890",
+      "revId": "ba19511d0d4d32ea4d8d27cb6ee4be1ae12eb6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0a2512_7832d6e7",
         "filename": "drivers/base/devcoredump.c",
         "patchSetId": 2
