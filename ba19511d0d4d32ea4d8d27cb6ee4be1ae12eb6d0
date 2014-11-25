@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "df7199c8_1f62cb87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2014-11-25T19:28:12Z",
+      "side": 1,
+      "message": "OK...\n\nwhat\u0027s \"repo upload\"? ;-)\n\nI actually usually just use git directly, since I\u0027m not all that interested in having the whole thing checked out.",
+      "parentUuid": "9fb9e1ac_47588ed1",
+      "revId": "ba19511d0d4d32ea4d8d27cb6ee4be1ae12eb6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0a2512_7832d6e7",
         "filename": "drivers/base/devcoredump.c",
         "patchSetId": 2
