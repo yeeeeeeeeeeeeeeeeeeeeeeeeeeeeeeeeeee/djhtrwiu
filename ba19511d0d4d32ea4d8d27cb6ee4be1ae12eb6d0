@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bf0a2512_2e8d3890",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2014-11-25T08:37:09Z",
+      "side": 1,
+      "message": "hrm. Olof just merged the ones for 3.10 without that - do you prefer the same or different commit messages now?",
+      "parentUuid": "bf0a2512_382c5e88",
+      "revId": "ba19511d0d4d32ea4d8d27cb6ee4be1ae12eb6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf0a2512_7832d6e7",
         "filename": "drivers/base/devcoredump.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-11-25T00:04:08Z",
       "side": 1,
       "message": "This produces an attr literally named\n\n    \"disabled\"\n\ninstead of just\n\n    disabled",
+      "revId": "ba19511d0d4d32ea4d8d27cb6ee4be1ae12eb6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf0a2512_6e733012",
+        "filename": "drivers/base/devcoredump.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002970
+      },
+      "writtenOn": "2014-11-25T08:37:09Z",
+      "side": 1,
+      "message": "ahrg, stupid backport mistake... will fix",
+      "parentUuid": "bf0a2512_7832d6e7",
       "revId": "ba19511d0d4d32ea4d8d27cb6ee4be1ae12eb6d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
