@@ -466,6 +466,9 @@ static int rockchip_drm_platform_probe(struct platform_device *pdev)
 		of_node_put(port);
 	}
 
+	if (!match)
+		return -ENODEV;
+
 	return component_master_add_with_match(dev, &rockchip_drm_ops, match);
 }
 
