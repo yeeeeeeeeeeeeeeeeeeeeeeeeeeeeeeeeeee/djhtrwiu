@@ -325,7 +325,12 @@ static int ehci_platform_resume(struct device *dev)
 			return err;
 	}
 
+#ifdef CONFIG_ARCH_ROCKCHIP
+	ehci_resume(hcd, true);
+#else
 	ehci_resume(hcd, false);
+#endif
+
 	return 0;
 }
 
