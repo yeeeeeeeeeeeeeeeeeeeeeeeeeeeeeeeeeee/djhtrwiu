@@ -280,6 +280,14 @@ struct rk3288_vpu_vp8e_run {
 	const struct rk3288_vp8e_reg_params *reg_params;
 };
 
+struct rk3288_vpu_h264d_run {
+	const struct v4l2_ctrl_h264_sps *sps;
+	const struct v4l2_ctrl_h264_pps *pps;
+	const struct v4l2_ctrl_h264_scaling_matrix *scaling_matrix;
+	const struct v4l2_ctrl_h264_slice_param *slice_param;
+	const struct v4l2_ctrl_h264_decode_param *decode_param;
+};
+
 /**
  * struct rk3288_vpu_run - per-run data for hardware code.
  * @src:		Source buffer to be processed.
@@ -302,6 +310,7 @@ struct rk3288_vpu_run {
 	/* Specific for particular operating modes. */
 	union {
 		struct rk3288_vpu_vp8e_run vp8e;
+		struct rk3288_vpu_h264d_run h264d;
 		/* Other modes will need different data. */
 	};
 };
