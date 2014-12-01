@@ -444,8 +444,8 @@ static int rockchip_drm_platform_probe(struct platform_device *pdev)
 		of_node_put(port);
 	}
 
-	if (i == 0) {
-		dev_err(dev, "missing 'ports' property\n");
+	if (match == NULL) {
+		dev_err(dev, "can't find crtc device\n");
 		return -ENODEV;
 	}
 	/*
