@@ -281,6 +281,22 @@ struct rk3288_vpu_vp8e_run {
 };
 
 /**
+ * struct rk3288_vpu_h264d_run - per-run data specific to H264 decoding.
+ * @sps:		Pointer to a buffer containing H264 SPS.
+ * @pps:		Pointer to a buffer containing H264 PPS.
+ * @scaling_matrix:	Pointer to a buffer containing scaling matrix.
+ * @slice_param:	Pointer to a buffer containing slice parameters array.
+ * @decode_param:	Pointer to a buffer containing decode parameters.
+ */
+struct rk3288_vpu_h264d_run {
+	const struct v4l2_ctrl_h264_sps *sps;
+	const struct v4l2_ctrl_h264_pps *pps;
+	const struct v4l2_ctrl_h264_scaling_matrix *scaling_matrix;
+	const struct v4l2_ctrl_h264_slice_param *slice_param;
+	const struct v4l2_ctrl_h264_decode_param *decode_param;
+};
+
+/**
  * struct rk3288_vpu_run - per-run data for hardware code.
  * @src:		Source buffer to be processed.
  * @dst:		Destination buffer to be processed.
@@ -302,6 +318,7 @@ struct rk3288_vpu_run {
 	/* Specific for particular operating modes. */
 	union {
 		struct rk3288_vpu_vp8e_run vp8e;
+		struct rk3288_vpu_h264d_run h264d;
 		/* Other modes will need different data. */
 	};
 };
