@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffc01d6a_4eed93c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-12-02T18:50:30Z",
+      "side": 1,
+      "message": "How did you test this?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "e5e98ffc4ad8ea4041e50105164e5c7c8c6742fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fd1293e_353bd0be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2014-12-02T18:50:30Z",
+      "side": 1,
+      "message": "(am from https://patchwork.kernel.org/patch/5239931/)",
+      "revId": "e5e98ffc4ad8ea4041e50105164e5c7c8c6742fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
