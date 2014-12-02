@@ -65,6 +65,183 @@
 #define VPU_PARAM_ENC_BASE_PARTITION_1		(0x0e8 / 4)
 #define VPU_PARAM_ENC_BASE_VP8_SEGMENT_MAP	(0x11c / 4)
 
+/* vp8 dec vpu params */
+#define VPU_PARAM_DEC_SEGMENT_BASE        (0x00a / 4)
+#define VPU_PARAM_DEC_OUT_BASE            (0x00d / 4)
+#define VPU_PARAM_DEC_REFER0_BASE         (0x00e / 4)
+#define VPU_PARAM_DEC_REFER4_BASE         (0x012 / 4)
+#define VPU_PARAM_DEC_REFER5_BASE         (0x013 / 4)
+/* same as REFER13 */
+#define VPU_PARAM_DEC_VP6HWPART1_BASE     (0x01b / 4)
+
+#define VPU_PARAM_DEC_PIC_MB_WIDTH        (0x04 / 4)
+#define VPU_PIC_MB_WIDTH_MASK             0x000001FF
+#define VPU_PIC_MB_WIDTH_SHIFT            23
+
+#define VPU_PARAM_DEC_PIC_MB_HEIGHT       (0x04 / 4)
+#define VPU_PIC_MB_HEIGHT_MASK            0x000000FF
+#define VPU_PIC_MB_HEIGHT_SHIFT           11
+
+#define VPU_PARAM_DEC_PIC_MB_W_EXT        (0x04 / 4)
+#define VPU_PIC_MB_W_EXT_MASK             0x00000007
+#define VPU_PIC_MB_W_EXT_SHIFT            3
+
+#define VPU_PARAM_DEC_PIC_MB_H_EXT        (0x04 / 4)
+#define VPU_PIC_MB_H_EXT_MASK             0x00000007
+#define VPU_PIC_MB_H_EXT_SHIFT            0
+
+#define VPU_PARAM_DEC_OUT_DIS             (0x03 / 4)
+#define VPU_OUT_DIS_MASK                  0x00000001
+#define VPU_OUT_DIS_SHIFT                 15
+
+#define VPU_PARAM_DEC_GREF_SIGN_BIAS      (0x012 / 4)
+#define VPU_GREF_SIGN_BIAS_MASK           0x00000001
+#define VPU_GREF_SIGN_BIAS_SHIFT          0
+
+#define VPU_PARAM_DEC_PIC_INTER_E         (0x03 / 4)
+#define VPU_PIC_INTER_E_MASK              0x00000001
+#define VPU_PIC_INTER_E_SHIFT             20
+
+#define VPU_PARAM_DEC_SKIP_MODE           (0x03 / 4)
+#define VPU_SKIP_MODE_MASK                0x00000001
+#define VPU_SKIP_MODE_SHIFT               26
+
+#define VPU_PARAM_DEC_FILT_TYPE           (0x01e / 4)
+#define VPU_FILT_TYPE_MASK                0x00000001
+#define VPU_FILT_TYPE_SHIFT               31
+
+#define VPU_PARAM_DEC_FILT_SHARPNESS      (0x01e / 4)
+#define VPU_FILT_SHARPNESS_MASK           0x00000007
+#define VPU_FILT_SHARPNESS_SHIFT          28
+
+#define VPU_PARAM_DEC_FILT_LEVEL_0        (0x020 / 4)
+#define VPU_FILT_LEVEL_0_MASK             0x0000003F
+#define VPU_FILT_LEVEL_0_SHIFT            18
+
+#define VPU_PARAM_DEC_FILT_LEVEL_1        (0x020 / 4)
+#define VPU_FILT_LEVEL_1_MASK             0x0000003F
+#define VPU_FILT_LEVEL_1_SHIFT            12
+
+#define VPU_PARAM_DEC_FILT_LEVEL_2        (0x020 / 4)
+#define VPU_FILT_LEVEL_2_MASK             0x0000003F
+#define VPU_FILT_LEVEL_2_SHIFT            6
+
+#define VPU_PARAM_DEC_FILT_LEVEL_3        (0x020 / 4)
+#define VPU_FILT_LEVEL_3_MASK             0x0000003F
+#define VPU_FILT_LEVEL_3_SHIFT            0
+
+#define VPU_PARAM_DEC_SEGMENT_E           (0x00a / 4)
+#define VPU_SEGMENT_E_MASK                0x00000001
+#define VPU_SEGMENT_E_SHIFT               0
+
+#define VPU_PARAM_DEC_SEGMENT_UPD_E       (0x00a / 4)
+#define VPU_SEGMENT_UPD_E_MASK            0x00000001
+#define VPU_SEGMENT_UPD_E_SHIFT           1
+
+#define VPU_PARAM_DEC_FILTERING_DIS       (0x003 / 4)
+#define VPU_FILTERING_DIS_MASK            0x00000001
+#define VPU_FILTERING_DIS_SHIFT           14
+
+#define VPU_PARAM_DEC_CH_MV_RES           (0x007 / 4)
+#define VPU_CH_MV_RES_MASK                0x00000001
+#define VPU_CH_MV_RES_SHIFT               13
+
+#define VPU_PARAM_DEC_BILIN_MC_E          (0x007 / 4)
+#define VPU_BILIN_MC_E_MASK               0x00000001
+#define VPU_BILIN_MC_E_SHIFT              12
+
+#define VPU_PARAM_DEC_BOOLEAN_VALUE       (0x005 / 4)
+#define VPU_BOOLEAN_VALUE_MASK            0x000000ff
+#define VPU_BOOLEAN_VALUE_SHIFT           8
+
+#define VPU_PARAM_DEC_BOOLEAN_RANGE       (0x005 / 4)
+#define VPU_BOOLEAN_RANGE_MASK            0x000000ff
+#define VPU_BOOLEAN_RANGE_SHIFT           0
+
+#define VPU_PARAM_DEC_QUANT_0             (0x021 / 4)
+#define VPU_QUANT_0_MASK                  0x000007ff
+#define VPU_QUANT_0_SHIFT                 11
+
+#define VPU_PARAM_DEC_QUANT_1             (0x021 / 4)
+#define VPU_QUANT_1_MASK                  0x000007ff
+#define VPU_QUANT_1_SHIFT                 0
+
+#define VPU_PARAM_DEC_QUANT_2             (0x02e / 4)
+#define VPU_QUANT_2_MASK                  0x000007ff
+#define VPU_QUANT_2_SHIFT                 11
+
+#define VPU_PARAM_DEC_QUANT_3             (0x02e / 4)
+#define VPU_QUANT_3_MASK                  0x000007ff
+#define VPU_QUANT_3_SHIFT                 0
+
+#define VPU_PARAM_DEC_QUANT_DELTA_0       (0x021 / 4)
+#define VPU_QUANT_DELTA_0_MASK            0x0000001f
+#define VPU_QUANT_DELTA_0_SHIFT           27
+
+#define VPU_PARAM_DEC_QUANT_DELTA_1       (0x021 / 4)
+#define VPU_QUANT_DELTA_1_MASK            0x0000001f
+#define VPU_QUANT_DELTA_1_SHIFT           22
+
+#define VPU_PARAM_DEC_QUANT_DELTA_2       (0x02e / 4)
+#define VPU_QUANT_DELTA_2_MASK            0x0000001f
+#define VPU_QUANT_DELTA_2_SHIFT           27
+
+#define VPU_PARAM_DEC_QUANT_DELTA_3       (0x02e / 4)
+#define VPU_QUANT_DELTA_3_MASK            0x0000001f
+#define VPU_QUANT_DELTA_3_SHIFT           22
+
+#define VPU_PARAM_DEC_QUANT_DELTA_4       (0x02f / 4)
+#define VPU_QUANT_DELTA_4_MASK            0x0000001f
+#define VPU_QUANT_DELTA_4_SHIFT           27
+
+#define VPU_PARAM_DEC_FILT_REF_ADJ_0      (0x01f / 4)
+#define VPU_FILT_REF_ADJ_0_MASK           0x0000007f
+#define VPU_FILT_REF_ADJ_0_SHIFT          21
+
+#define VPU_PARAM_DEC_FILT_REF_ADJ_1      (0x01f / 4)
+#define VPU_FILT_REF_ADJ_1_MASK           0x0000007f
+#define VPU_FILT_REF_ADJ_1_SHIFT          14
+
+#define VPU_PARAM_DEC_FILT_REF_ADJ_2      (0x01f / 4)
+#define VPU_FILT_REF_ADJ_2_MASK           0x0000007f
+#define VPU_FILT_REF_ADJ_2_SHIFT          7
+
+#define VPU_PARAM_DEC_FILT_REF_ADJ_3      (0x01f / 4)
+#define VPU_FILT_REF_ADJ_3_MASK           0x0000007f
+#define VPU_FILT_REF_ADJ_3_SHIFT          0
+
+#define VPU_PARAM_DEC_FILT_MB_ADJ_0       (0x01e / 4)
+#define VPU_FILT_MB_ADJ_0_MASK            0x0000007f
+#define VPU_FILT_MB_ADJ_0_SHIFT           21
+
+#define VPU_PARAM_DEC_FILT_MB_ADJ_1       (0x01e / 4)
+#define VPU_FILT_MB_ADJ_1_MASK            0x0000007f
+#define VPU_FILT_MB_ADJ_1_SHIFT           14
+
+#define VPU_PARAM_DEC_FILT_MB_ADJ_2       (0x01e / 4)
+#define VPU_FILT_MB_ADJ_2_MASK            0x0000007f
+#define VPU_FILT_MB_ADJ_2_SHIFT           7
+
+#define VPU_PARAM_DEC_FILT_MB_ADJ_3       (0x01e / 4)
+#define VPU_FILT_MB_ADJ_3_MASK            0x0000007f
+#define VPU_FILT_MB_ADJ_3_SHIFT           0
+
+#define VPU_PARAM_DEC_STRM1_START_BIT     (0x005 / 4)
+#define VPU_STRM1_START_BIT_MASK          0x0000003f
+#define VPU_STRM1_START_BIT_SHIFT         18
+
+#define VPU_PARAM_DEC_STREAM_LEN          (0x006 / 4)
+#define VPU_STREAM_LEN_MASK               0x00ffffff
+#define VPU_STREAM_LEN_SHIFT              0
+
+#define VPU_PARAM_DEC_STREAM1_LEN         (0x009 / 4)
+#define VPU_STREAM1_LEN_MASK              0x00ffffff
+#define VPU_STREAM1_LEN_SHIFT             0
+
+#define VPU_PARAM_DEC_COEFFS_PART_AM      (0x009 / 4)
+#define VPU_COEFFS_PART_AM_MASK           0x0000000f
+#define VPU_COEFFS_PART_AM_SHIFT          24
+
 #define VPU_REG_ENC_GATE_BIT		BIT(4)
 #define VPU_REG_ENC_INTERRUPT_BIT	BIT(0)
 
@@ -84,6 +261,9 @@
 
 #define VP8_KEY_FRAME_HDR_SIZE		10
 #define VP8_INTER_FRAME_HDR_SIZE	3
+
+#define DEC_8190_ALIGN_MASK         0x07U
+#define CLIP3(l, h, v)		((v) < (l) ? (l) : ((v) > (h) ? (h) : (v)))
 
 /* FIXME: Do not use bitfields. */
 struct vp8_frame_tag {
@@ -610,12 +790,328 @@ static void rk3288_vpu_vp8e_run(struct rk3288_vpu_ctx *ctx)
 	rk3288_vpu_encode(vpu, regs);
 }
 
+static int rk3288_vpu_vp8d_init(struct rk3288_vpu_ctx *ctx)
+{
+	return 0;
+}
+
+static void rk3288_vpu_vp8d_exit(struct rk3288_vpu_ctx *ctx)
+{
+
+}
+
+static inline void rk3288_vpu_set_reg(u32 *reg, u32 idx, u32 mask, u32 lsb, u32 value)
+{
+	u32 new_val;
+
+	new_val = ((value << lsb) & mask) | (reg[idx] & ~mask);
+	reg[idx] = new_val;
+}
+
+static void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
+{
+	u32 regs[RK3288_REG_PARAMS_SIZE / 4];
+	size_t width = ctx->src_fmt.width;
+	size_t height = ctx->src_fmt.height;
+	struct rk3288_vpu_dev *vpu = ctx->dev;
+	u32 mb_width, mb_height;
+
+	/* init register file */
+	memcpy(regs, ctx->reg_params, sizeof(regs));
+
+	/* set segment map address */
+	regs[VPU_PARAM_DEC_SEGMENT_BASE] = ctx->hw.vp8d.segment_map_dma;
+
+	/* set frame dimensions */
+	mb_width = (width + 15) >> 4;
+	mb_height = (height + 15) >> 4;
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_PIC_MB_WIDTH, VPU_PIC_MB_WIDTH_MASK,
+		VPU_PIC_MB_WIDTH_SHIFT, mb_width & 0x1FF);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_PIC_MB_HEIGHT, VPU_PIC_MB_HEIGHT_MASK,
+		VPU_PIC_MB_HEIGHT_SHIFT, mb_height & 0xFF);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_PIC_MB_W_EXT, VPU_PIC_MB_W_EXT_MASK,
+		VPU_PIC_MB_W_EXT_SHIFT, mb_width >> 9);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_PIC_MB_H_EXT, VPU_PIC_MB_H_EXT_MASK,
+		VPU_PIC_MB_H_EXT_SHIFT, mb_height >> 8);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_OUT_DIS, VPU_OUT_DIS_MASK,
+		VPU_OUT_DIS_SHIFT, 0);
+
+	/* set output frame buffer address */
+	regs[VPU_PARAM_DEC_OUT_BASE] = ctx->dst_buf;
+
+	/* set reference frame address */
+	if (ctx->keyframe) {
+		u32 uv_base = ctx->dst_buf + ((mb_width * mb_height) << 8);
+		regs[VPU_PARAM_DEC_REFER0_BASE] = uv_base;
+	} else if (ctx->hw.vp8d.ref_buf_dma){
+		/* TODO: use (ctx->hw.vp8d.ref_buf_dma != null)
+		   to judge ref buf is enough? */
+		regs[VPU_PARAM_DEC_REFER0_BASE] = ctx->hw.vp8d.ref_buf_dma;
+	} else {
+		regs[VPU_PARAM_DEC_REFER0_BASE] = ctx->dst_buf;
+	}
+
+	/*
+	 * set golden reference frame buffer address
+	 * TODO: use (data->golden_buf != null) to judge golden buf is enough?
+	 */
+	if (ctx->hw.vp8d.golden_buf_dma) {
+		regs[VPU_PARAM_DEC_REFER4_BASE] = ctx->hw.vp8d.golden_buf_dma;
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_GREF_SIGN_BIAS, VPU_GREF_SIGN_BIAS_MASK,
+			VPU_GREF_SIGN_BIAS_SHIFT, ctx->hw.vp8d.ref_sign_bias[0]);
+	} else {
+		regs[VPU_PARAM_DEC_REFER4_BASE] = ctx->dst_buf;
+	}
+
+	/*
+	 * set alternate reference frame buffer address
+	 * TODO: use (data->alternate_buf != null) to judge alternate buf is enough?
+	 */
+	if (ctx->hw.vp8d.alternate_buf_dma) {
+		regs[VPU_PARAM_DEC_REFER5_BASE] = ctx->hw.vp8d.alternate_buf_dma;
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_GREF_SIGN_BIAS, VPU_GREF_SIGN_BIAS_MASK,
+			VPU_GREF_SIGN_BIAS_SHIFT, ctx->hw.vp8d.ref_sign_bias[1]);
+	} else {
+		regs[VPU_PARAM_DEC_REFER5_BASE] = ctx->dst_buf;
+	}
+
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_PIC_INTER_E, VPU_PIC_INTER_E_MASK,
+		VPU_PIC_INTER_E_SHIFT, !ctx->keyframe);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_SKIP_MODE, VPU_SKIP_MODE_MASK,
+		VPU_SKIP_MODE_SHIFT, !ctx->hw.vp8d.coeff_skip_mode);
+
+	/* set loop filter */
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_TYPE, VPU_FILT_TYPE_MASK,
+		VPU_FILT_TYPE_SHIFT, ctx->hw.vp8d.loop_filter_type);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_SHARPNESS, VPU_FILT_SHARPNESS_MASK,
+		VPU_FILT_SHARPNESS_SHIFT, ctx->hw.vp8d.loop_filter_sharpness);
+	if (!ctx->hw.vp8d.segmentation_enabled) {
+		regs[VPU_PARAM_DEC_FILT_LEVEL_0] = ctx->hw.vp8d.loop_filter_level;
+	} else if (ctx->hw.vp8d.segment_filter_mode) {
+		/* absolute mode */
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_LEVEL_0, VPU_FILT_LEVEL_0_MASK,
+			VPU_FILT_LEVEL_0_SHIFT, ctx->hw.vp8d.segment_filter[0]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_LEVEL_1, VPU_FILT_LEVEL_1_MASK,
+			VPU_FILT_LEVEL_1_SHIFT, ctx->hw.vp8d.segment_filter[1]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_LEVEL_2, VPU_FILT_LEVEL_2_MASK,
+			VPU_FILT_LEVEL_2_SHIFT, ctx->hw.vp8d.segment_filter[2]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_LEVEL_3, VPU_FILT_LEVEL_3_MASK,
+			VPU_FILT_LEVEL_3_SHIFT, ctx->hw.vp8d.segment_filter[3]);
+	} else {
+		/* delta mode */
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_LEVEL_0, VPU_FILT_LEVEL_0_MASK,
+			VPU_FILT_LEVEL_0_SHIFT, CLIP3(0, 63,
+			ctx->hw.vp8d.loop_filter_level + ctx->hw.vp8d.segment_filter[0]));
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_LEVEL_1, VPU_FILT_LEVEL_1_MASK,
+			VPU_FILT_LEVEL_1_SHIFT, CLIP3(0, 63,
+			ctx->hw.vp8d.loop_filter_level + ctx->hw.vp8d.segment_filter[1]));
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_LEVEL_2, VPU_FILT_LEVEL_2_MASK,
+			VPU_FILT_LEVEL_2_SHIFT, CLIP3(0, 63,
+			ctx->hw.vp8d.loop_filter_level + ctx->hw.vp8d.segment_filter[2]));
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_LEVEL_3, VPU_FILT_LEVEL_3_MASK,
+			VPU_FILT_LEVEL_3_SHIFT, CLIP3(0, 63,
+			ctx->hw.vp8d.loop_filter_level + ctx->hw.vp8d.segment_filter[3]));
+	}
+
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_SEGMENT_E, VPU_SEGMENT_E_MASK,
+		VPU_SEGMENT_E_SHIFT, ctx->hw.vp8d.segmentation_enabled);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_SEGMENT_UPD_E, VPU_SEGMENT_UPD_E_MASK,
+		VPU_SEGMENT_UPD_E_SHIFT, ctx->hw.vp8d.segmentation_map_update);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILTERING_DIS, VPU_FILTERING_DIS_MASK,
+		VPU_FILTERING_DIS_SHIFT, ctx->hw.vp8d.segmentation_map_update);
+
+	/* full pell chroma mvs for VP8 version 3 */
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_CH_MV_RES, VPU_CH_MV_RES_MASK,
+		VPU_CH_MV_RES_SHIFT, (ctx->hw.vp8d.vp_version != 3));
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_BILIN_MC_E, VPU_BILIN_MC_E_MASK,
+		VPU_BILIN_MC_E_SHIFT, (ctx->hw.vp8d.decode_mode == VP8HWD_VP8 &&
+		(ctx->hw.vp8d.vp_version & 0x3)));
+
+	/* first bool decoder status */
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_BOOLEAN_VALUE, VPU_BOOLEAN_VALUE_MASK,
+		VPU_BOOLEAN_VALUE_SHIFT, (ctx->hw.vp8d.bool_value >> 24) & (0xFFU));
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_BOOLEAN_RANGE, VPU_BOOLEAN_RANGE_MASK,
+		VPU_BOOLEAN_RANGE_SHIFT, (ctx->hw.vp8d.bool_range & (0xFFU)));
+
+	/* set quantization parameters */
+	if (!ctx->hw.vp8d.segmentation_enabled) {
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_0, VPU_QUANT_0_MASK,
+			VPU_QUANT_0_SHIFT, ctx->hw.vp8d.qp_y_ac);
+	} else if (ctx->hw.vp8d.segment_filter_mode){
+		/* absolute mode */
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_0, VPU_QUANT_0_MASK,
+			VPU_QUANT_0_SHIFT, ctx->hw.vp8d.segment_qp[0]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_1, VPU_QUANT_1_MASK,
+			VPU_QUANT_1_SHIFT, ctx->hw.vp8d.segment_qp[1]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_2, VPU_QUANT_2_MASK,
+			VPU_QUANT_2_SHIFT, ctx->hw.vp8d.segment_qp[2]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_3, VPU_QUANT_3_MASK,
+			VPU_QUANT_3_SHIFT, ctx->hw.vp8d.segment_qp[3]);
+	} else {
+		/* delta mode */
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_0, VPU_QUANT_0_MASK,
+			VPU_QUANT_0_SHIFT, CLIP3(0, 127,
+			ctx->hw.vp8d.qp_y_ac + ctx->hw.vp8d.segment_qp[0]));
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_1, VPU_QUANT_1_MASK,
+			VPU_QUANT_1_SHIFT, CLIP3(0, 127,
+			ctx->hw.vp8d.qp_y_ac + ctx->hw.vp8d.segment_qp[1]));
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_2, VPU_QUANT_2_MASK,
+			VPU_QUANT_2_SHIFT, CLIP3(0, 127,
+			ctx->hw.vp8d.qp_y_ac + ctx->hw.vp8d.segment_qp[2]));
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_3, VPU_QUANT_0_MASK,
+			VPU_QUANT_3_SHIFT, CLIP3(0, 127,
+			ctx->hw.vp8d.qp_y_ac + ctx->hw.vp8d.segment_qp[3]));
+	}
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_DELTA_0, VPU_QUANT_DELTA_0_MASK,
+			VPU_QUANT_DELTA_0_SHIFT, ctx->hw.vp8d.qp_y_dc);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_DELTA_1, VPU_QUANT_DELTA_1_MASK,
+			VPU_QUANT_DELTA_1_SHIFT, ctx->hw.vp8d.qp_y2_dc);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_DELTA_2, VPU_QUANT_DELTA_2_MASK,
+			VPU_QUANT_DELTA_2_SHIFT, ctx->hw.vp8d.qp_y2_ac);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_DELTA_3, VPU_QUANT_DELTA_3_MASK,
+			VPU_QUANT_DELTA_3_SHIFT, ctx->hw.vp8d.qp_ch_dc);
+	rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_QUANT_DELTA_4, VPU_QUANT_DELTA_4_MASK,
+			VPU_QUANT_DELTA_4_SHIFT, ctx->hw.vp8d.qp_ch_ac);
+
+	if (ctx->hw.vp8d.mode_ref_lf_enabled) {
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_REF_ADJ_0, VPU_FILT_REF_ADJ_0_MASK,
+			VPU_FILT_REF_ADJ_0_SHIFT, ctx->hw.vp8d.mb_ref_lf_delta[0]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_REF_ADJ_1, VPU_FILT_REF_ADJ_1_MASK,
+			VPU_FILT_REF_ADJ_1_SHIFT, ctx->hw.vp8d.mb_ref_lf_delta[1]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_REF_ADJ_2, VPU_FILT_REF_ADJ_2_MASK,
+			VPU_FILT_REF_ADJ_2_SHIFT, ctx->hw.vp8d.mb_ref_lf_delta[2]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_REF_ADJ_3, VPU_FILT_REF_ADJ_3_MASK,
+			VPU_FILT_REF_ADJ_3_SHIFT, ctx->hw.vp8d.mb_ref_lf_delta[3]);
+
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_MB_ADJ_0, VPU_FILT_MB_ADJ_0_MASK,
+			VPU_FILT_MB_ADJ_0_SHIFT, ctx->hw.vp8d.mb_mode_lf_delta[0]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_MB_ADJ_1, VPU_FILT_MB_ADJ_1_MASK,
+			VPU_FILT_MB_ADJ_1_SHIFT, ctx->hw.vp8d.mb_mode_lf_delta[1]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_MB_ADJ_2, VPU_FILT_MB_ADJ_2_MASK,
+			VPU_FILT_MB_ADJ_2_SHIFT, ctx->hw.vp8d.mb_mode_lf_delta[2]);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_MB_ADJ_3, VPU_FILT_MB_ADJ_3_MASK,
+			VPU_FILT_MB_ADJ_3_SHIFT, ctx->hw.vp8d.mb_mode_lf_delta[3]);
+	} else {
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_REF_ADJ_0, VPU_FILT_REF_ADJ_0_MASK,
+			VPU_FILT_REF_ADJ_0_SHIFT, 0);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_REF_ADJ_1, VPU_FILT_REF_ADJ_1_MASK,
+			VPU_FILT_REF_ADJ_1_SHIFT, 0);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_REF_ADJ_2, VPU_FILT_REF_ADJ_2_MASK,
+			VPU_FILT_REF_ADJ_2_SHIFT, 0);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_REF_ADJ_3, VPU_FILT_REF_ADJ_3_MASK,
+			VPU_FILT_REF_ADJ_3_SHIFT, 0);
+
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_MB_ADJ_0, VPU_FILT_MB_ADJ_0_MASK,
+			VPU_FILT_MB_ADJ_0_SHIFT, 0);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_MB_ADJ_1, VPU_FILT_MB_ADJ_1_MASK,
+			VPU_FILT_MB_ADJ_1_SHIFT, 0);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_MB_ADJ_2, VPU_FILT_MB_ADJ_2_MASK,
+			VPU_FILT_MB_ADJ_2_SHIFT, 0);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_FILT_MB_ADJ_3, VPU_FILT_MB_ADJ_3_MASK,
+			VPU_FILT_MB_ADJ_3_SHIFT, 0);
+
+	}
+
+	/*
+	 * TODO: prediction filter taps
+	 * normal 6-tap filters
+	 */
+	if ((ctx->hw.vp8d.vp_version & 0x03) == 0) {
+		int i, j;
+
+		for (i = 0; i < 8; i++) {
+			for (j = 0; i < 4; j++)
+				//rk3288_vpu_set_reg(regs, _tap_reg_id[i][j], mc_filter[i][j + 1]);
+			if (i == 2) {
+				//rk3288_vpu_set_reg(regs, HWIF_PRED_TAP_2_M1, mc_filter[i][0]);
+				//rk3288_vpu_set_reg(regs, HWIF_PRED_TAP_2_4, mc_filter[i][5]);
+			} else if (i == 4) {
+				//rk3288_vpu_set_reg(regs, HWIF_PRED_TAP_4_M1, mc_filter[i][0]);
+				//rk3288_vpu_set_reg(regs, HWIF_PRED_TAP_4_4, mc_filter[i][5]);
+			} else if (i == 6) {
+				//rk3288_vpu_set_reg(regs, HWIF_PRED_TAP_6_M1, mc_filter[i][0]);
+				//rk3288_vpu_set_reg(regs, HWIF_PRED_TAP_6_4, mc_filter[i][5]);
+			}
+		}
+	}
+
+	/* set control partition */
+	{
+		u32 i, tmp;
+		u32 hw_bit_pos;
+		u32 tmp_addr;
+		u32 tmp2;
+		u32 byte_offset;
+		u32 extra_bytes_packed = 0;
+		u32 strm_bus_address = ctx->hw.vp8d.stream_buf_dma;
+		u32 frame_tag_size = ctx->hw.vp8d.vp_version >= 1 ? 3 : 4;
+
+		tmp = (ctx->hw.vp8d.stream_start_bit_pos) * 8 + (8 - ctx->hw.vp8d.stream_count);
+
+		if (frame_tag_size == 4)
+			tmp += 8;
+
+		if (ctx->hw.vp8d.decode_mode == VP8HWD_VP8 && ctx->keyframe)
+			extra_bytes_packed += 7;
+
+		tmp += extra_bytes_packed * 8;
+		tmp_addr = tmp / 8;
+		hw_bit_pos = (tmp_addr & DEC_8190_ALIGN_MASK) * 8;
+		tmp_addr &= (~DEC_8190_ALIGN_MASK);    /* align the base */
+
+		hw_bit_pos += tmp & 0x7;
+
+		byte_offset = tmp_addr;
+		tmp_addr += strm_bus_address;
+
+		/* control partition */
+		regs[VPU_PARAM_DEC_VP6HWPART1_BASE] = tmp_addr;
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_STRM1_START_BIT, VPU_STRM1_START_BIT_MASK,
+			VPU_STRM1_START_BIT_SHIFT, hw_bit_pos);
+
+		/* calculate dct partition length here instead */
+		tmp = ctx->hw.vp8d.stream_end_pos + frame_tag_size - ctx->hw.vp8d.dct_partition_offsets[0];
+		tmp += (ctx->hw.vp8d.nbr_dct_partitions - 1) * 3;
+		tmp2 = extra_bytes_packed + ctx->hw.vp8d.dct_partition_offsets[0];
+		tmp += (tmp2 & 0x7);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_STREAM_LEN, VPU_STREAM_LEN_MASK,
+			VPU_STREAM_LEN_SHIFT, tmp);
+
+		/* control partition length */
+		tmp = ctx->hw.vp8d.offset_to_dct_parts + frame_tag_size - (byte_offset - extra_bytes_packed);
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_STREAM1_LEN, VPU_STREAM1_LEN_MASK,
+			VPU_STREAM1_LEN_SHIFT, tmp);
+
+		/* number of dct partitions */
+		rk3288_vpu_set_reg(regs, VPU_PARAM_DEC_COEFFS_PART_AM, VPU_COEFFS_PART_AM_MASK,
+			VPU_COEFFS_PART_AM_SHIFT, (ctx->hw.vp8d.nbr_dct_partitions - 1));
+
+		/* base addresses and bit offsets of dct partitions */
+		for (i = 0; i < ctx->hw.vp8d.nbr_dct_partitions; i++) {
+			tmp_addr = strm_bus_address + extra_bytes_packed + ctx->hw.vp8d.dct_partition_offsets[i];
+			byte_offset = tmp_addr & 0x7;
+			/* TODO: set dct base and dct start bit */
+			//rk_vdpu_regs_write(regs, _dct_base_id[i], tmp_addr & 0xFFFFFFF8);
+			//rk_vdpu_regs_write(regs, _dct_start_bit[i], byte_offset * 8);
+		}
+	}
+
+	/* start the hardware */
+	rk3288_vpu_encode(vpu, regs);
+}
+
 static const struct rk3288_vpu_codec_ops mode_ops[] = {
 	[RK_VPU_CODEC_VP8E] = {
 		.init = rk3288_vpu_vp8e_init,
 		.exit = rk3288_vpu_vp8e_exit,
 		.run = rk3288_vpu_vp8e_run,
 	},
+
+	[RK_VPU_CODEC_VP8D] = {
+		.init = rk3288_vpu_vp8d_init,
+		.exit = rk3288_vpu_vp8d_exit,
+		.run = rk3288_vpu_vp8d_run,
+	}
 };
 
 void rk3288_vpu_run(struct rk3288_vpu_ctx *ctx)

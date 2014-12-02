@@ -53,6 +53,9 @@
 #define MB_DIM				16
 #define MB_SIZE				(MB_DIM*MB_DIM)
 
+#define MAX_NBR_OF_SEGMENTS             (4)
+#define MAX_NBR_OF_DCT_PARTITIONS       (8)
+
 #define MB_WIDTH(x_size)		DIV_ROUND_UP(x_size, MB_DIM)
 #define MB_HEIGHT(y_size)		DIV_ROUND_UP(y_size, MB_DIM)
 
@@ -106,6 +109,12 @@ enum vpu_codec_mode {
 	RK_VPU_CODEC_VP8D,
 	RK_VPU_CODEC_H264E,
 	RK_VPU_CODEC_VP8E
+};
+
+enum vp8_decode_mode {
+	VP8HWD_VP7  = 1,
+	VP8HWD_VP8  = 2,
+	VP8HWD_WEBP = 3
 };
 
 /**
@@ -253,7 +262,73 @@ struct rk3288_vpu_ctx {
 			dma_addr_t mv_buf_dma;
 		} vp8e;
 		struct {
-			/* TODO */
+			/* segment map buffer */
+			dma_addr_t segment_map_dma;
+
+			/* stream buffer */
+			dma_addr_t stream_buf_dma;
+			size_t stream_length;
+			u32 stream_count;
+
+			/* reference frame buffer */
+			dma_addr_t ref_buf_dma;
+			/* golden frame buffer */
+			dma_addr_t golden_buf_dma;
+			/* alternate frame buffer */
+			dma_addr_t alternate_buf_dma;
+
+			/* general information */
+			u8  vp_version;
+			u8  coeff_skip_mode;
+			/* three mode: VP7, VP8, WEBP */
+			u16 decode_mode;
+
+			/* loop filter */
+			u32 loop_filter_type;
+			u32 loop_filter_level;
+			u32 loop_filter_sharpness;
+
+			/* segment loop filter */
+			u32 segment_filter_mode;
+			s32 segment_filter[MAX_NBR_OF_SEGMENTS];
+
+			/* segment and macroblock specific values */
+			u32 segmentation_enabled;
+			u32 segmentation_map_update;
+
+			/* bool decoder status */
+			u32 bool_value;
+			u32 bool_range;
+
+			/* quantization parameters */
+			u32 qp_y_ac;
+			u32 qp_y_dc;
+			u32 qp_y2_ac;
+			u32 qp_y2_dc;
+			u32 qp_ch_ac;
+			u32 qp_ch_dc;
+			s32 segment_qp[MAX_NBR_OF_SEGMENTS];
+
+			/* mode ref loop filter */
+			u32 mode_ref_lf_enabled;
+			s32 mb_ref_lf_delta[4];
+			s32 mb_mode_lf_delta[4];
+
+			/* stream buffer related position information */
+			u32 stream_start_bit_pos;
+			u32 stream_end_pos;
+
+			/* DCT coefficient partitions */
+			u32 offset_to_dct_parts;
+			u32 nbr_dct_partitions;
+			u32 dct_partition_offsets[MAX_NBR_OF_DCT_PARTITIONS];
+
+			/* control partition */
+			u32 control_partition_offset;
+			u32 control_partition_start_bits;
+			size_t control_partition_len;
+
+			u32 ref_sign_bias[2];
 		} vp8d;
 		struct {
 			/* TODO */
