@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9fb3a1f9_0bc16db9",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-03T15:24:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fc8ad75_05e79c43",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 1
+      },
+      "revId": "7322c318418a0ba0054008ff7035cf7ed1b2e9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fbf21de_bd5467c5",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2014-12-03T14:01:50Z",
       "side": 1,
       "message": "dma_addr_t?",
+      "range": {
+        "startLine": 261,
+        "startChar": 1,
+        "endLine": 261,
+        "endChar": 4
+      },
+      "revId": "7322c318418a0ba0054008ff7035cf7ed1b2e9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_e502a02e",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-03T15:24:55Z",
+      "side": 1,
+      "message": "It\u0027s OK for addr calculation",
+      "parentUuid": "9fbf21de_bd5467c5",
       "range": {
         "startLine": 261,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9fb3a1f9_2bef114a",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/rk_vdpu_regs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-03T15:24:55Z",
+      "side": 1,
+      "message": "Just leave it alone",
+      "parentUuid": "9fb3a1f9_4bcb65df",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 34
+      },
+      "revId": "7322c318418a0ba0054008ff7035cf7ed1b2e9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb3a1f9_2bc631da",
         "filename": "drivers/media/platform/rk3288-vpu/vpu/rk_vdpu_regs.c",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2014-12-03T14:01:50Z",
       "side": 1,
       "message": "i think we don\u0027t need this",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "7322c318418a0ba0054008ff7035cf7ed1b2e9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_bdc5871c",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/rk_vdpu_regs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-03T15:24:55Z",
+      "side": 1,
+      "message": "Just leave it alone",
+      "parentUuid": "9fb3a1f9_2bc631da",
       "range": {
         "startLine": 32,
         "startChar": 0,
