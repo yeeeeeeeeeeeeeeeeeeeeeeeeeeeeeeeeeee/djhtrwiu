@@ -53,6 +53,10 @@
 #define MB_DIM				16
 #define MB_SIZE				(MB_DIM*MB_DIM)
 
+#define MAX_NBR_OF_SEGMENTS             (4)
+#define MAX_NBR_OF_DCT_PARTITIONS       (8)
+#define VP8_PROB_TABLE_SIZE             (1208)
+
 #define MB_WIDTH(x_size)		DIV_ROUND_UP(x_size, MB_DIM)
 #define MB_HEIGHT(y_size)		DIV_ROUND_UP(y_size, MB_DIM)
 
@@ -253,7 +257,112 @@ struct rk3288_vpu_ctx {
 			dma_addr_t mv_buf_dma;
 		} vp8e;
 		struct {
-			/* TODO */
+			/*
+			 * vp8 frame stream layout:
+			 * +-----------+------------+---------------------------------------------+
+			 * | frame tag | frame head |                  mb data                    |
+			 * +-----------+------------+---------------------------------------------+
+			 */
+			 
+			/* segment map buffer */
+			dma_addr_t segment_map_dma;
+			void *segment_map_vir;
+			size_t segment_map_size;
+
+			/* 
+			 * probability table
+			 * 
+			 * probability table struct is like this:
+			 * struct v4l2_vp8_prob_table {
+			 *	prob_mb_skip_false;
+			 *	prob_intra;
+			 *	prob_ref_last;
+			 *	prob_ref_golden;
+			 *	prob_segment[3];
+			 *	0;  // unused, u8
+
+			 *	prob_luma_16x16_pred_mode[4];
+			 *	prob_chroma_pred_mode[3];
+			 *	0;  // unused, u8
+
+			 *	prob_mv_context[40];  // mv prob
+
+			 *	prob_coeffs[1152];    // coeff probs
+			 * }
+			 */
+			dma_addr_t prob_table_dma;
+			void *prob_table_vir;
+			/* total 1208 bytes, 4K page is far enough */
+			size_t prob_table_size;
+
+			/* stream buffer */
+			/*
+			 * TODO: stream_buf_dma address will be defined as src_buf.
+			 * The length and count are not clear on its meaning.
+			 * The src_size will be the total stream length
+			 * and the count must be set to the offset for hardware decoding.
+			 */
+			dma_addr_t stream_buf_dma;
+			size_t stream_length;
+			u32 stream_count;
+
+			/* stream buffer related position information */
+			u32 stream_start_bit_pos;
+			u32 stream_end_pos;
+
+			/* reference frame buffer */
+			dma_addr_t ref_buf_dma;
+			/* golden frame buffer */
+			dma_addr_t golden_buf_dma;
+			/* alternate frame buffer */
+			dma_addr_t alternate_buf_dma;
+
+			/* general information */
+			u8  vp_version;
+			u8  coeff_skip_mode;
+
+			/* loop filter */
+			u32 loop_filter_type;
+			u32 loop_filter_level;
+			u32 loop_filter_sharpness;
+
+			/* segment loop filter */
+			u32 segment_filter_mode;
+			s32 segment_filter[MAX_NBR_OF_SEGMENTS];
+
+			/* segment and macroblock specific values */
+			u32 segmentation_enabled;
+			u32 segmentation_map_update;
+
+			/* bool decoder status */
+			u32 bool_value;
+			u32 bool_range;
+
+			/* quantization parameters */
+			u32 qp_y_ac;
+			u32 qp_y_dc;
+			u32 qp_y2_ac;
+			u32 qp_y2_dc;
+			u32 qp_ch_ac;
+			u32 qp_ch_dc;
+			s32 segment_qp[MAX_NBR_OF_SEGMENTS];
+
+			/* mode ref loop filter */
+			u32 mode_ref_lf_enabled;
+			s32 mb_ref_lf_delta[4];
+			s32 mb_mode_lf_delta[4];
+
+			/* DCT coefficient partitions */
+			u32 offset_to_dct_parts;
+			u32 nbr_dct_partitions;
+			u32 dct_partition_offsets[MAX_NBR_OF_DCT_PARTITIONS];
+
+			/* mb control partition */
+			u32 control_partition_offset;
+			u32 control_partition_start_bits;
+			size_t control_partition_len;
+
+			u8 ref_sign_bias[2];
 		} vp8d;
 		struct {
 			/* TODO */

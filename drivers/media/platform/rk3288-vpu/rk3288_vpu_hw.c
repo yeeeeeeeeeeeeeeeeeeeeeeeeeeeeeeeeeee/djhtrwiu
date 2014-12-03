@@ -32,6 +32,7 @@
 #include <asm/dma-iommu.h>
 
 #include "rk3288_vpu_common.h"
+#include "rk3288_vpu_hw_vp8d.h"
 
 #define REG_NUM_9190_DEC		60
 #define REG_NUM_9190_PP			41
@@ -616,6 +617,12 @@ static const struct rk3288_vpu_codec_ops mode_ops[] = {
 		.exit = rk3288_vpu_vp8e_exit,
 		.run = rk3288_vpu_vp8e_run,
 	},
+
+	[RK_VPU_CODEC_VP8D] = {
+		.init = rk3288_vpu_vp8d_init,
+		.exit = rk3288_vpu_vp8d_exit,
+		.run = rk3288_vpu_vp8d_run,
+	}
 };
 
 void rk3288_vpu_run(struct rk3288_vpu_ctx *ctx)
