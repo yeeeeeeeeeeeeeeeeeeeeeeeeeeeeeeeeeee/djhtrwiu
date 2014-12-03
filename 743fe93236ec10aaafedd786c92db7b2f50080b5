@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9fb3a1f9_6b1749b2",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-03T13:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fbf21de_5d9aeb46",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 4
+      },
+      "revId": "743fe93236ec10aaafedd786c92db7b2f50080b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc8ad75_2a79c7f1",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
         "patchSetId": 3
@@ -271,6 +295,30 @@
       "writtenOn": "2014-12-03T13:26:40Z",
       "side": 1,
       "message": "only need 32xx",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "743fe93236ec10aaafedd786c92db7b2f50080b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbf21de_7d66cfca",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/rk_vdpu_regs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-03T13:32:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fbf21de_bd7b4760",
       "range": {
         "startLine": 6,
         "startChar": 0,
