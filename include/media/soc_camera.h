@@ -128,6 +128,8 @@ struct soc_camera_host_ops {
 	int (*set_parm)(struct soc_camera_device *, struct v4l2_streamparm *);
 	int (*enum_framesizes)(struct soc_camera_device *, struct v4l2_frmsizeenum *);
 	unsigned int (*poll)(struct file *, poll_table *);
+	long (*vidioc_default)(struct file *file, void *fh, bool valid_prio,
+			       unsigned int cmd, void *arg);
 };
 
 #define SOCAM_SENSOR_INVERT_PCLK	(1 << 0)

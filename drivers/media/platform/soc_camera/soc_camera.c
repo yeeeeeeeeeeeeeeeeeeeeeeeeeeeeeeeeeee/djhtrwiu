@@ -827,6 +827,28 @@ static unsigned int soc_camera_poll(struct file *file, poll_table *pt)
 	return res;
 }
 
+static long soc_camera_compat_ioctl32(struct file *file, unsigned int cmd,
+				      unsigned long arg)
+{
+	struct video_device *vfd = video_devdata(file);
+	const struct v4l2_ioctl_ops *ops = vfd->ioctl_ops;
+	void *fh = file->private_data;
+	struct v4l2_fh *vfh = NULL;
+	int use_fh_prio = 0;
+	long ret;
+
+	if (test_bit(V4L2_FL_USES_V4L2_FH, &vfd->flags)) {
+		vfh = file->private_data;
+		use_fh_prio = test_bit(V4L2_FL_USE_FH_PRIO, &vfd->flags);
+	}
+
+	ret = ops->vidioc_default(file, fh,
+		use_fh_prio ? v4l2_prio_check(vfd->prio, vfh->prio) >= 0 : 0,
+		cmd, (void*)arg);
+
+	return ret;
+}
+
 void soc_camera_lock(struct vb2_queue *vq)
 {
 	struct soc_camera_device *icd = vb2_get_drv_priv(vq);
@@ -848,6 +870,9 @@ static struct v4l2_file_operations soc_camera_fops = {
 	.open		= soc_camera_open,
 	.release	= soc_camera_close,
 	.unlocked_ioctl	= video_ioctl2,
+#ifdef CONFIG_COMPAT
+	.compat_ioctl32	= soc_camera_compat_ioctl32,
+#endif
 	.read		= soc_camera_read,
 	.mmap		= soc_camera_mmap,
 	.poll		= soc_camera_poll,
@@ -1138,6 +1163,18 @@ static int soc_camera_s_parm(struct file *file, void *fh,
 
 	if (ici->ops->set_parm)
 		return ici->ops->set_parm(icd, a);
+
+	return -ENOIOCTLCMD;
+}
+
+static long soc_camera_default(struct file *file, void *fh, bool valid_prio,
+			       unsigned int cmd, void *arg)
+{
+	struct soc_camera_device *icd = file->private_data;
+	struct soc_camera_host *ici = to_soc_camera_host(icd->parent);
+
+	if (ici->ops->vidioc_default)
+		return ici->ops->vidioc_default(file, fh, valid_prio, cmd, arg);
 
 	return -ENOIOCTLCMD;
 }
@@ -2081,6 +2118,7 @@ static const struct v4l2_ioctl_ops soc_camera_ioctl_ops = {
 	.vidioc_s_selection	 = soc_camera_s_selection,
 	.vidioc_g_parm		 = soc_camera_g_parm,
 	.vidioc_s_parm		 = soc_camera_s_parm,
+	.vidioc_default		 = soc_camera_default,
 };
 
 static int video_dev_create(struct soc_camera_device *icd)
