@@ -92,6 +92,8 @@ struct tegra_camera_ops {
 			  struct v4l2_mbus_framefmt *mf);
 	int (*capture_frame)(struct tegra_camera *cam,
 			     struct tegra_camera_buffer *buf);
+	long (*private_ioctl)(struct file *file, void *fh, bool valid_prio,
+			      unsigned int cmd, void *arg);
 };
 
 struct tegra_camera {

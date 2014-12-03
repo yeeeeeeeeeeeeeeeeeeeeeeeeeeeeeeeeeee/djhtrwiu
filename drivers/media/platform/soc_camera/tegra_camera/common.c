@@ -926,6 +926,16 @@ static unsigned int tegra_camera_poll(struct file *file, poll_table *pt)
 	return vb2_poll(&icd->vb2_vidq, file, pt);
 }
 
+static long tegra_camera_vidioc_default(struct file *file, void *fh,
+					bool valid_prio, unsigned int cmd,
+					void *arg)
+{
+	if (cam_ops->private_ioctl)
+		return cam_ops->private_ioctl(file, fh, valid_prio, cmd, arg);
+
+	return -ENOIOCTLCMD;
+}
+
 static struct soc_camera_host_ops tegra_soc_camera_host_ops = {
 	.owner		= THIS_MODULE,
 	.add		= tegra_camera_add_device,
@@ -941,6 +951,7 @@ static struct soc_camera_host_ops tegra_soc_camera_host_ops = {
 	.querycap	= tegra_camera_querycap,
 	.set_bus_param	= tegra_camera_set_bus_param,
 	.poll		= tegra_camera_poll,
+	.vidioc_default	= tegra_camera_vidioc_default,
 };
 
 static int tegra_camera_host1x_init(struct host1x_client *client)
