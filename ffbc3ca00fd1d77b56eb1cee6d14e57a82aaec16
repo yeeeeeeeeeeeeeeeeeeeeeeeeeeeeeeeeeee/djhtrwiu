@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9f1ba106_b7ca6828",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-04T11:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1ba106_574f4c30",
+      "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f1ba106_376df8a0",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
         "patchSetId": 8
@@ -30,6 +48,24 @@
       "writtenOn": "2014-12-04T09:42:29Z",
       "side": 1,
       "message": "#define MAX_NBR_OF_SEGMENTS   4 is better",
+      "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f30ad7e_f6da2029",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-04T11:33:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f1ba106_376df8a0",
       "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7f30ad7e_b6e4a8f2",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-04T11:33:29Z",
+      "side": 1,
+      "message": "Currently, it is required, because Tomasz needs to know the\nprobability table layout. After unittest passes, I\u0027ll remove this.",
+      "parentUuid": "7f30ad7e_763e10af",
+      "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fc8ad75_106d1ca1",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
         "patchSetId": 8
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "7f30ad7e_56caf459",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-04T11:33:29Z",
+      "side": 1,
+      "message": "Can you give me an example?",
+      "parentUuid": "7fc8ad75_106d1ca1",
+      "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f1ba106_b75908fd",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
         "patchSetId": 8
@@ -81,6 +153,24 @@
       "writtenOn": "2014-12-04T09:42:29Z",
       "side": 1,
       "message": "there are some similar write, so I think you can define a table which contain these data, and then use a for()...",
+      "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f30ad7e_76c7f050",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-04T11:33:29Z",
+      "side": 1,
+      "message": "wait for your example",
+      "parentUuid": "9f1ba106_b75908fd",
       "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
