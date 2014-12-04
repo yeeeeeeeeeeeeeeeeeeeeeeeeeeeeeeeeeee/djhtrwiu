@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f1ba106_574f4c30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T09:42:29Z",
+      "side": 1,
+      "message": "don\u0027t use TESTONLY or TEST-ONLY",
+      "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f1ba106_376df8a0",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T09:42:29Z",
+      "side": 1,
+      "message": "#define MAX_NBR_OF_SEGMENTS   4 is better",
+      "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f30ad7e_763e10af",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_common.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T09:42:29Z",
+      "side": 1,
+      "message": "is it needed?",
+      "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_106d1ca1",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T09:42:29Z",
+      "side": 1,
+      "message": "use table, and for(),",
+      "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f1ba106_b75908fd",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2014-12-04T09:42:29Z",
+      "side": 1,
+      "message": "there are some similar write, so I think you can define a table which contain these data, and then use a for()...",
+      "revId": "ffbc3ca00fd1d77b56eb1cee6d14e57a82aaec16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
