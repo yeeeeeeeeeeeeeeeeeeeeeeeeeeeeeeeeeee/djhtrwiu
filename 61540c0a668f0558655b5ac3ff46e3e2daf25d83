@@ -37,6 +37,42 @@
     },
     {
       "key": {
+        "uuid": "9f1ba106_97408464",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-04T07:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb3a1f9_a62a781a",
+      "revId": "61540c0a668f0558655b5ac3ff46e3e2daf25d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_c583e492",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-04T07:38:57Z",
+      "side": 1,
+      "message": "no, it\u0027s parallel logic.",
+      "parentUuid": "7fc8ad75_c59a04fd",
+      "revId": "61540c0a668f0558655b5ac3ff46e3e2daf25d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fbf21de_809dbc3f",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.h",
         "patchSetId": 7
@@ -48,6 +84,24 @@
       "writtenOn": "2014-12-04T03:15:23Z",
       "side": 1,
       "message": "\\r?\nI think you should use linux instead of window",
+      "revId": "61540c0a668f0558655b5ac3ff46e3e2daf25d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fb3a1f9_060964c8",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-04T07:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fbf21de_809dbc3f",
       "revId": "61540c0a668f0558655b5ac3ff46e3e2daf25d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "df219932_22ea940b",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/rk_vdpu_regs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-04T07:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fc8ad75_057ebc03",
+      "revId": "61540c0a668f0558655b5ac3ff46e3e2daf25d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fb3a1f9_66622089",
         "filename": "drivers/media/platform/rk3288-vpu/vpu/rk_vdpu_regs.c",
         "patchSetId": 7
@@ -82,6 +154,24 @@
       "writtenOn": "2014-12-04T03:49:50Z",
       "side": 1,
       "message": "Ditto",
+      "revId": "61540c0a668f0558655b5ac3ff46e3e2daf25d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fc8ad75_30f5b8e7",
+        "filename": "drivers/media/platform/rk3288-vpu/vpu/rk_vdpu_regs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1120025
+      },
+      "writtenOn": "2014-12-04T07:38:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb3a1f9_66622089",
       "revId": "61540c0a668f0558655b5ac3ff46e3e2daf25d83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
