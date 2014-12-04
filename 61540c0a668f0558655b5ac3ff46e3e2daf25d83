@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fc8ad75_c59a04fd",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1114744
+      },
+      "writtenOn": "2014-12-04T03:10:44Z",
+      "side": 1,
+      "message": "Can we use  as follows?\nif \n...\nelse if \n...\nelse if \n....\nelse\nwarn(....)",
+      "revId": "61540c0a668f0558655b5ac3ff46e3e2daf25d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
