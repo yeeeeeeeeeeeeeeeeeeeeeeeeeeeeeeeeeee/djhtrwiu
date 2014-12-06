@@ -225,6 +225,8 @@ static irqreturn_t vdpu_irq(int irq, void *dev_id)
 	struct rk3288_vpu_ctx *ctx = vpu->current_ctx;
 	u32 status = readl(vpu->dec_base + VPU_REG_DEC_INTERRUPT);
 
+	vpu_debug(1, "vdpu_irq, res=0x%x\n", status);
+
 	writel(0, vpu->dec_base + VPU_REG_DEC_INTERRUPT);
 
 	if (status & VPU_REG_DEC_INTERRUPT_BIT) {
@@ -288,6 +290,13 @@ void rk3288_vpu_decode(struct rk3288_vpu_dev *vpu, const u32 *regs)
 
 	rk3288_vpu_power_on(vpu);
 
+	/* dump decode regs */
+	vpu_debug(1, "rk3288_vpu_decode, these regs will be set to hw:\n");
+	for (p = 0; p < REG_NUM_9190_DEC; p++) {
+		vpu_debug(1, "reg[%03d]: %08x\n", p, regs[p]);
+	}
+	vpu_debug(1, "\n");
+
 	/* sizeof(u32) = 0x4 */
 	for (p = REG_NUM_9190_DEC - 1, r = (REG_NUM_9190_DEC - 1)*0x4;
 	     p > VPU_REG_DEC_GATE; --p, r -= 0x4)
@@ -299,7 +308,7 @@ void rk3288_vpu_decode(struct rk3288_vpu_dev *vpu, const u32 *regs)
 
 	writel_relaxed(regs[VPU_REG_DEC_GATE] | VPU_REG_DEC_GATE_BIT,
 			vpu->dec_base + VPU_REG_DEC_GATE*0x4);
-	writel(regs[VPU_REG_EN_DEC], vpu->dec_base + VPU_REG_EN_DEC*0x4);
+	writel(regs[VPU_REG_EN_DEC] | 0x1, vpu->dec_base + VPU_REG_EN_DEC*0x4);
 }
 
 /*

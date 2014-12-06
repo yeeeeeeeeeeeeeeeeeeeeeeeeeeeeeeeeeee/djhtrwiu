@@ -67,6 +67,8 @@ extern void rk3288_vpu_decode(struct rk3288_vpu_dev *vpu, const u32 *regs);
 static void rk3288_vp8_reg_init(struct rk_vdpu_regs *regs,
 			struct rk3288_vpu_ctx *ctx)
 {
+	memset(regs->regs_base, 0, regs->regs_size * 4);
+
 	rk_vdpu_regs_write(regs, HWIF_DEC_AXI_RD_ID, 0);
 	rk_vdpu_regs_write(regs, HWIF_DEC_TIMEOUT_E, 1);
 	rk_vdpu_regs_write(regs, HWIF_DEC_STRSWAP32_E, 1);
@@ -134,20 +136,19 @@ int rk3288_vpu_vp8d_init(struct rk3288_vpu_ctx *ctx)
 	 * Allocate probability table buffer,
 	 * total 1208 bytes, 4K page is far enough.
 	 */
-	ctx->hw.vp8d.prob_table_size = VP8_PROB_TABLE_SIZE;
 	ctx->hw.vp8d.prob_table_vir = dma_alloc_coherent(vpu->dev,
-			ctx->hw.vp8d.prob_table_size, &ctx->hw.vp8d.prob_table_dma, GFP_KERNEL);
+			sizeof(struct vp8d_prob_table), &ctx->hw.vp8d.prob_table_dma, GFP_KERNEL);
 	if (!ctx->hw.vp8d.prob_table_vir) {
 		vpu_err("allocate prob table mem failed\n");
 		ret = -ENOMEM;
 		goto prob_table_failed;
 	}
 
-	/* set probability table buffer address */
-	rk_vdpu_regs_write(regs, HWIF_VP6HWPROBTBL_BASE, ctx->hw.vp8d.prob_table_dma);
-
 	/* init vpu register */
 	rk3288_vp8_reg_init(regs, ctx);
+
+	/* set probability table buffer address */
+	rk_vdpu_regs_write(regs, HWIF_VP6HWPROBTBL_BASE, ctx->hw.vp8d.prob_table_dma);
 	return ret;
 
 prob_table_failed:
@@ -164,7 +165,7 @@ void rk3288_vpu_vp8d_exit(struct rk3288_vpu_ctx *ctx)
 	dma_free_coherent(vpu->dev, ctx->hw.vp8d.segment_map_size,
 			ctx->hw.vp8d.segment_map_vir, ctx->hw.vp8d.segment_map_dma);
 
-	dma_free_coherent(vpu->dev, ctx->hw.vp8d.prob_table_size,
+	dma_free_coherent(vpu->dev, sizeof(struct vp8d_prob_table),
 			ctx->hw.vp8d.prob_table_vir, ctx->hw.vp8d.prob_table_dma);
 }
 
@@ -174,39 +175,41 @@ void rk3288_vpu_vp8d_exit(struct rk3288_vpu_ctx *ctx)
 static void rk3288_vp8d_cfg_lf(struct rk_vdpu_regs *regs,
 			struct rk3288_vpu_ctx *ctx)
 {
+	struct vp8d_hw_params *hw_params = &ctx->hw.vp8d.hw_params;
+
 	/* set loop filter */
-	rk_vdpu_regs_write(regs, HWIF_FILT_TYPE, ctx->hw.vp8d.loop_filter_type);
-	rk_vdpu_regs_write(regs, HWIF_FILT_SHARPNESS, ctx->hw.vp8d.loop_filter_sharpness);
-	if (!ctx->hw.vp8d.segmentation_enabled) {
-		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_0, ctx->hw.vp8d.loop_filter_level);
-	} else if (ctx->hw.vp8d.segment_filter_mode) {
+	rk_vdpu_regs_write(regs, HWIF_FILT_TYPE, hw_params->loop_filter_type);
+	rk_vdpu_regs_write(regs, HWIF_FILT_SHARPNESS, hw_params->loop_filter_sharpness);
+	if (!hw_params->segmentation_enabled) {
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_0, hw_params->loop_filter_level);
+	} else if (hw_params->segment_filter_mode) {
 		/* absolute mode */
-		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_0, ctx->hw.vp8d.segment_filter[0]);
-		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_1, ctx->hw.vp8d.segment_filter[1]);
-		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_2, ctx->hw.vp8d.segment_filter[2]);
-		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_3, ctx->hw.vp8d.segment_filter[3]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_0, hw_params->segment_filter[0]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_1, hw_params->segment_filter[1]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_2, hw_params->segment_filter[2]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_3, hw_params->segment_filter[3]);
 	} else {
 		/* delta mode */
 		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_0, CLIP3(0, 63,
-				ctx->hw.vp8d.loop_filter_level + ctx->hw.vp8d.segment_filter[0]));
+				hw_params->loop_filter_level + hw_params->segment_filter[0]));
 		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_1, CLIP3(0, 63,
-				ctx->hw.vp8d.loop_filter_level + ctx->hw.vp8d.segment_filter[1]));
+				hw_params->loop_filter_level + hw_params->segment_filter[1]));
 		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_2, CLIP3(0, 63,
-				ctx->hw.vp8d.loop_filter_level + ctx->hw.vp8d.segment_filter[2]));
+				hw_params->loop_filter_level + hw_params->segment_filter[2]));
 		rk_vdpu_regs_write(regs, HWIF_FILT_LEVEL_3, CLIP3(0, 63,
-				ctx->hw.vp8d.loop_filter_level + ctx->hw.vp8d.segment_filter[3]));
+				hw_params->loop_filter_level + hw_params->segment_filter[3]));
 	}
 
-	if (ctx->hw.vp8d.mode_ref_lf_enabled) {
-		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_0, ctx->hw.vp8d.mb_ref_lf_delta[0]);
-		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_1, ctx->hw.vp8d.mb_ref_lf_delta[1]);
-		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_2, ctx->hw.vp8d.mb_ref_lf_delta[2]);
-		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_3, ctx->hw.vp8d.mb_ref_lf_delta[3]);
+	if (hw_params->mode_ref_lf_enabled) {
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_0, hw_params->mb_ref_lf_delta[0]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_1, hw_params->mb_ref_lf_delta[1]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_2, hw_params->mb_ref_lf_delta[2]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_3, hw_params->mb_ref_lf_delta[3]);
 
-		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_0, ctx->hw.vp8d.mb_mode_lf_delta[0]);
-		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_1, ctx->hw.vp8d.mb_mode_lf_delta[1]);
-		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_2, ctx->hw.vp8d.mb_mode_lf_delta[2]);
-		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_3, ctx->hw.vp8d.mb_mode_lf_delta[3]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_0, hw_params->mb_mode_lf_delta[0]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_1, hw_params->mb_mode_lf_delta[1]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_2, hw_params->mb_mode_lf_delta[2]);
+		rk_vdpu_regs_write(regs, HWIF_FILT_MB_ADJ_3, hw_params->mb_mode_lf_delta[3]);
 	} else {
 		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_0, 0);
 		rk_vdpu_regs_write(regs, HWIF_FILT_REF_ADJ_1, 0);
@@ -226,30 +229,32 @@ static void rk3288_vp8d_cfg_lf(struct rk_vdpu_regs *regs,
 static void rk3288_vp8d_cfg_qp(struct rk_vdpu_regs *regs,
 			struct rk3288_vpu_ctx *ctx)
 {
-	if (!ctx->hw.vp8d.segmentation_enabled) {
-		rk_vdpu_regs_write(regs, HWIF_QUANT_0, ctx->hw.vp8d.qp_y_ac);
-	} else if (ctx->hw.vp8d.segment_filter_mode){
+	struct vp8d_hw_params *hw_params = &ctx->hw.vp8d.hw_params;
+
+	if (!hw_params->segmentation_enabled) {
+		rk_vdpu_regs_write(regs, HWIF_QUANT_0, hw_params->qp_y_ac);
+	} else if (hw_params->segment_filter_mode){
 		/* absolute mode */
-		rk_vdpu_regs_write(regs, HWIF_QUANT_0, ctx->hw.vp8d.segment_qp[0]);
-		rk_vdpu_regs_write(regs, HWIF_QUANT_1, ctx->hw.vp8d.segment_qp[1]);
-		rk_vdpu_regs_write(regs, HWIF_QUANT_2, ctx->hw.vp8d.segment_qp[2]);
-		rk_vdpu_regs_write(regs, HWIF_QUANT_3, ctx->hw.vp8d.segment_qp[3]);
+		rk_vdpu_regs_write(regs, HWIF_QUANT_0, hw_params->segment_qp[0]);
+		rk_vdpu_regs_write(regs, HWIF_QUANT_1, hw_params->segment_qp[1]);
+		rk_vdpu_regs_write(regs, HWIF_QUANT_2, hw_params->segment_qp[2]);
+		rk_vdpu_regs_write(regs, HWIF_QUANT_3, hw_params->segment_qp[3]);
 	} else {
 		/* delta mode */
 		rk_vdpu_regs_write(regs, HWIF_QUANT_0, CLIP3(0, 127,
-				ctx->hw.vp8d.qp_y_ac + ctx->hw.vp8d.segment_qp[0]));
+				hw_params->qp_y_ac + hw_params->segment_qp[0]));
 		rk_vdpu_regs_write(regs, HWIF_QUANT_1, CLIP3(0, 127,
-				ctx->hw.vp8d.qp_y_ac + ctx->hw.vp8d.segment_qp[1]));
+				hw_params->qp_y_ac + hw_params->segment_qp[1]));
 		rk_vdpu_regs_write(regs, HWIF_QUANT_2, CLIP3(0, 127,
-				ctx->hw.vp8d.qp_y_ac + ctx->hw.vp8d.segment_qp[2]));
+				hw_params->qp_y_ac + hw_params->segment_qp[2]));
 		rk_vdpu_regs_write(regs, HWIF_QUANT_3, CLIP3(0, 127,
-				ctx->hw.vp8d.qp_y_ac + ctx->hw.vp8d.segment_qp[3]));
+				hw_params->qp_y_ac + hw_params->segment_qp[3]));
 	}
-	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_0, ctx->hw.vp8d.qp_y_dc);
-	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_1, ctx->hw.vp8d.qp_y2_dc);
-	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_2, ctx->hw.vp8d.qp_y2_ac);
-	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_3, ctx->hw.vp8d.qp_ch_dc);
-	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_4, ctx->hw.vp8d.qp_ch_ac);
+	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_0, hw_params->qp_y_dc);
+	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_1, hw_params->qp_y2_dc);
+	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_2, hw_params->qp_y2_ac);
+	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_3, hw_params->qp_ch_dc);
+	rk_vdpu_regs_write(regs, HWIF_QUANT_DELTA_4, hw_params->qp_ch_ac);
 }
 
 /*
@@ -258,59 +263,39 @@ static void rk3288_vp8d_cfg_qp(struct rk_vdpu_regs *regs,
 static void rk3288_vp8d_cfg_partitions(struct rk_vdpu_regs *regs,
 			struct rk3288_vpu_ctx *ctx)
 {
-	u32 i, tmp;
-	u32 hw_bit_pos;
-	u32 tmp_addr;
-	u32 tmp2;
-	u32 byte_offset;
+	u32 i;
 	u32 extra_bytes_packed = 0;
 	u32 stream_buf_addr = ctx->src_buf[0];
-	u32 frame_tag_size = ctx->hw.vp8d.vp_version >= 1 ? 3 : 4;
+	struct vp8d_hw_params *hw_params = &ctx->hw.vp8d.hw_params;
 
-	vpu_debug(2, "stream_start_bit_pos=%d\n", ctx->hw.vp8d.stream_start_bit_pos);
-
-	if (ctx->keyframe)
+	/* key frame has extra 7 bytes after frame tag */
+	if (hw_params->keyframe)
 		extra_bytes_packed += 7;
 
-	/* align the base */
-	tmp_addr = ctx->hw.vp8d.stream_start_bit_pos / 8;
-	hw_bit_pos = (tmp_addr & DEC_8190_ALIGN_MASK) * 8;
-	tmp_addr &= (~DEC_8190_ALIGN_MASK);
-	hw_bit_pos += ctx->hw.vp8d.stream_start_bit_pos & 0x7;
-	byte_offset = tmp_addr;
-	tmp_addr += stream_buf_addr;
+	/* set control partition info */
+	rk_vdpu_regs_write(regs, HWIF_VP6HWPART1_BASE,
+				hw_params->control_partition_offset + stream_buf_addr);
+	rk_vdpu_regs_write(regs, HWIF_STRM1_START_BIT,
+				hw_params->control_partition_start_bits);
+	rk_vdpu_regs_write(regs, HWIF_STREAM1_LEN,
+				hw_params->control_partition_len);
 
-	/* control partition */
-	rk_vdpu_regs_write(regs, HWIF_VP6HWPART1_BASE, tmp_addr);
-	rk_vdpu_regs_write(regs, HWIF_STRM1_START_BIT, hw_bit_pos);
-
-	/* calculate dct partition length here instead */
-	tmp = ctx->hw.vp8d.stream_end_pos +
-			frame_tag_size - ctx->hw.vp8d.dct_partition_offsets[0];
-	tmp += (ctx->hw.vp8d.nbr_dct_partitions - 1) * 3;
-	tmp2 = extra_bytes_packed + ctx->hw.vp8d.dct_partition_offsets[0];
-	tmp += (tmp2 & 0x7);
-	rk_vdpu_regs_write(regs, HWIF_STREAM_LEN, tmp);
-	vpu_debug(2, "dct partition length=%d\n", tmp);
-
-	/* control partition length */
-	tmp = ctx->hw.vp8d.offset_to_dct_parts +
-			frame_tag_size - (byte_offset - extra_bytes_packed);
-	rk_vdpu_regs_write(regs, HWIF_STREAM1_LEN, tmp);
-	vpu_debug(2, "control partition length=%d\n", tmp);
-
+	/* set dtc partition info */
+	/* dct partition length */
+	rk_vdpu_regs_write(regs, HWIF_STREAM_LEN, hw_params->dct_parts_len);
 	/* number of dct partitions */
 	rk_vdpu_regs_write(regs, HWIF_COEFFS_PART_AM,
-				(ctx->hw.vp8d.nbr_dct_partitions - 1));
-	vpu_debug(2, "number of dct partitions=%d\n",
-			(ctx->hw.vp8d.nbr_dct_partitions - 1));
+				(hw_params->nbr_dct_partitions - 1));
 
 	/* base addresses and bit offsets of dct partitions */
-	for (i = 0; i < ctx->hw.vp8d.nbr_dct_partitions; i++) {
-		tmp_addr = stream_buf_addr + extra_bytes_packed +
-				ctx->hw.vp8d.dct_partition_offsets[i];
-		byte_offset = tmp_addr & 0x7;
-		rk_vdpu_regs_write(regs, _dct_base_id[i], tmp_addr & 0xFFFFFFF8);
+	for (i = 0; i < hw_params->nbr_dct_partitions; i++) {
+		u32 tmp;
+		u32 byte_offset;
+
+		tmp = stream_buf_addr + extra_bytes_packed +
+					hw_params->dct_partition_offsets[i];
+		byte_offset = tmp & 0x7;
+		rk_vdpu_regs_write(regs, _dct_base_id[i], tmp & 0xFFFFFFF8);
 		rk_vdpu_regs_write(regs, _dct_start_bit[i], byte_offset * 8);
 	}
 }
@@ -320,6 +305,7 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	struct rk_vdpu_regs  regs_st;
 	struct rk_vdpu_regs *regs = &regs_st;
 	struct rk3288_vpu_dev *vpu = ctx->dev;
+	struct vp8d_hw_params *hw_params = &ctx->hw.vp8d.hw_params;
 	size_t width = ctx->src_fmt.width;
 	size_t height = ctx->src_fmt.height;
 	u32 mb_width, mb_height;
@@ -328,6 +314,10 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	regs->regs_base = ctx->reg_params;
 	regs->regs_size = (RK3288_REG_PARAMS_SIZE / 4);
 	regs->regs_log  = 0;
+
+	/* reset segment_map buffer */
+	if (ctx->hw.vp8d.segment_map_vir)
+		memset(ctx->hw.vp8d.segment_map_vir, 0, ctx->hw.vp8d.segment_map_size);
 
 	/* set segment map address */
 	rk_vdpu_regs_write(regs, HWIF_SEGMENT_BASE, ctx->hw.vp8d.segment_map_dma);
@@ -347,7 +337,7 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	rk_vdpu_regs_write(regs, HWIF_DEC_OUT_BASE, ctx->dst_buf);
 
 	/* set reference frame address */
-	if (ctx->keyframe) {
+	if (hw_params->keyframe) {
 		u32 uv_base = ctx->dst_buf + ((mb_width * mb_height) << 8);
 		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, uv_base);
 	} else {
@@ -356,29 +346,31 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 
 	/* set golden reference frame buffer address */
 	rk_vdpu_regs_write(regs, HWIF_REFER4_BASE, ctx->hw.vp8d.golden_buf_dma);
-	rk_vdpu_regs_write(regs, HWIF_GREF_SIGN_BIAS, ctx->hw.vp8d.ref_sign_bias[0]);
+	rk_vdpu_regs_write(regs, HWIF_GREF_SIGN_BIAS, hw_params->ref_sign_bias[0]);
 
 	/* set alternate reference frame buffer address */
 	rk_vdpu_regs_write(regs, HWIF_REFER5_BASE, ctx->hw.vp8d.alternate_buf_dma);
-	rk_vdpu_regs_write(regs, HWIF_GREF_SIGN_BIAS, ctx->hw.vp8d.ref_sign_bias[1]);
+	rk_vdpu_regs_write(regs, HWIF_GREF_SIGN_BIAS, hw_params->ref_sign_bias[1]);
 
-	rk_vdpu_regs_write(regs, HWIF_PIC_INTER_E, !ctx->keyframe);
-	rk_vdpu_regs_write(regs, HWIF_SKIP_MODE, !ctx->hw.vp8d.coeff_skip_mode);
+	rk_vdpu_regs_write(regs, HWIF_PIC_INTER_E, !hw_params->keyframe);
+	rk_vdpu_regs_write(regs, HWIF_SKIP_MODE, !hw_params->coeff_skip_mode);
 
 	/* config loop filters */
 	rk3288_vp8d_cfg_lf(regs, ctx);
 
-	rk_vdpu_regs_write(regs, HWIF_SEGMENT_E, ctx->hw.vp8d.segmentation_enabled);
-	rk_vdpu_regs_write(regs, HWIF_SEGMENT_UPD_E, ctx->hw.vp8d.segmentation_map_update);
-	rk_vdpu_regs_write(regs, HWIF_FILTERING_DIS, ctx->hw.vp8d.segmentation_map_update);
+	rk_vdpu_regs_write(regs, HWIF_SEGMENT_E, hw_params->segmentation_enabled);
+	rk_vdpu_regs_write(regs, HWIF_SEGMENT_UPD_E, hw_params->segmentation_map_update);
+	rk_vdpu_regs_write(regs, HWIF_FILTERING_DIS, (hw_params->loop_filter_level == 0));
 
 	/* full pell chroma mvs for VP8 version 3 */
-	rk_vdpu_regs_write(regs, HWIF_CH_MV_RES, (ctx->hw.vp8d.vp_version != 3));
-	rk_vdpu_regs_write(regs, HWIF_BILIN_MC_E, (ctx->hw.vp8d.vp_version & 0x3));
+	rk_vdpu_regs_write(regs, HWIF_CH_MV_RES, (hw_params->vp_version != 3));
+	rk_vdpu_regs_write(regs, HWIF_BILIN_MC_E, (hw_params->vp_version & 0x3));
 
 	/* first bool decoder status */
-	rk_vdpu_regs_write(regs, HWIF_BOOLEAN_VALUE, (ctx->hw.vp8d.bool_value >> 24) & (0xFFU));
-	rk_vdpu_regs_write(regs, HWIF_BOOLEAN_RANGE, (ctx->hw.vp8d.bool_range & (0xFFU)));
+	rk_vdpu_regs_write(regs, HWIF_BOOLEAN_VALUE,
+				(hw_params->bool_value >> 24) & (0xFFU));
+	rk_vdpu_regs_write(regs, HWIF_BOOLEAN_RANGE,
+				(hw_params->bool_range & (0xFFU)));
 
 	/* set quantization parameters */
 	rk3288_vp8d_cfg_qp(regs, ctx);
@@ -387,7 +379,7 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	 * prediction filter taps
 	 * normal 6-tap filters
 	 */
-	if ((ctx->hw.vp8d.vp_version & 0x03) == 0) {
+	if ((hw_params->vp_version & 0x03) == 0) {
 		int i, j;
 
 		for (i = 0; i < 8; i++) {
@@ -411,47 +403,4 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 
 	/* start the hardware */
 	rk3288_vpu_decode(vpu, ctx->reg_params);
-
-	/*
-	 * Codes below must run after vpu hw decode
-	 * TODO: rollback entropy probabilities if refresh is not set
-	 */
-
-	/* copy buffer to alternate */
-	switch (ctx->hw.vp8d.copy_buffer_to_alternate) {
-	case 1:
-		ctx->hw.vp8d.alternate_buf_dma = ctx->hw.vp8d.ref_buf_dma;
-		break;
-
-	case 2:
-		ctx->hw.vp8d.alternate_buf_dma = ctx->hw.vp8d.golden_buf_dma;
-		break;
-
-	default:
-		vpu_debug(2, "maybe keyframe, not need to copy buffer\n");
-	}
-
-	/* copy buffer to golden */
-	switch (ctx->hw.vp8d.copy_buffer_to_golden) {
-	case 1:
-		ctx->hw.vp8d.golden_buf_dma = ctx->hw.vp8d.ref_buf_dma;
-		break;
-
-	case 2:
-		ctx->hw.vp8d.golden_buf_dma = ctx->hw.vp8d.alternate_buf_dma;
-		break;
-
-	default:
-		vpu_debug(2, "maybe keyframe, not need to copy buffer\n");
-	}
-
-	/* refresh golden frame if needed */
-	if (ctx->hw.vp8d.refresh_golden)
-		ctx->hw.vp8d.golden_buf_dma = ctx->dst_buf;
-	/* refresh alternate frame if needed */
-	if (ctx->hw.vp8d.refresh_alternate)
-		ctx->hw.vp8d.alternate_buf_dma = ctx->dst_buf;
-	/* refresh referance frame if needed */
-	if (ctx->hw.vp8d.refresh_ref)
-		ctx->hw.vp8d.ref_buf_dma = ctx->dst_buf;
 }
