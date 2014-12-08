@@ -420,7 +420,8 @@ static int msm_set_baud_rate(struct uart_port *port, unsigned int baud)
 	msm_reset(port);
 
 	/* Enable RX and TX */
-	msm_write(port, UART_CR_TX_ENABLE | UART_CR_RX_ENABLE, UART_CR);
+/* http://crosbug.com/p/33949 Do NOT enable RX until this is resolved */
+	msm_write(port, UART_CR_TX_ENABLE /* | UART_CR_RX_ENABLE */, UART_CR);
 
 	/* turn on RX and CTS interrupts */
 	msm_port->imr = UART_IMR_RXLEV | UART_IMR_RXSTALE |
