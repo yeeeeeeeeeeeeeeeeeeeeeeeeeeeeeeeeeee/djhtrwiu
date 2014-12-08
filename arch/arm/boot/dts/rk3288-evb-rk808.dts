@@ -18,6 +18,7 @@
 };
 
 &cpu0 {
+	rockchip,grf = <&grf>;
 	cpu0-supply = <&vdd_cpu>;
 };
 
@@ -43,6 +44,16 @@
 };
 
 &gpu {
+	status = "okay";
+};
+
+&efuse {
+	status = "okay";
+};
+
+&tsadc {
+	tsadc-tshut-mode = <1>; /* tshut mode 0:CRU 1:GPIO */
+	tsadc-tshut-polarity = <1>; /* tshut polarity 0:LOW 1:HIGH */
 	status = "okay";
 };
 

@@ -55,6 +55,7 @@
 #define CORE_MAX_MV		1400000
 #define CORE_VDD_MARGIN		25000
 
+#define DEBUG_GET_PVTM		1
 struct cpufreq_pvtm_table {
 	unsigned int	frequency; /* KHz */
 	unsigned int	pvtm_value;
@@ -105,15 +106,15 @@ static struct cpufreq_pvtm_table core_pvtm_table_v1[] = {
 };
 
 static struct cpufreq_pvtm_table core_pvtm_table_v2[] = {
-	{.frequency = 1800000,  .pvtm_value = 26278},
-	{.frequency = 1608000,  .pvtm_value = 24864},
-	{.frequency = 1416000,  .pvtm_value = 23327},
-	{.frequency = 1200000,  .pvtm_value = 16836},
-	{.frequency = 1008000,  .pvtm_value = 14226},
-	{.frequency = 816000,  .pvtm_value = 11476},
-	{.frequency = 600000,  .pvtm_value = 8780},
-	{.frequency = 408000,  .pvtm_value = 7013},
-	{.frequency = 216000,  .pvtm_value = 5377},
+	{.frequency = 1800000,  .pvtm_value = 26556},
+	{.frequency = 1608000,  .pvtm_value = 23549},
+	{.frequency = 1416000,  .pvtm_value = 20403},
+	{.frequency = 1200000,  .pvtm_value = 16954},
+	{.frequency = 1008000,  .pvtm_value = 14370},
+	{.frequency = 816000,  .pvtm_value = 11620},
+	{.frequency = 600000,  .pvtm_value = 9786},
+	{.frequency = 408000,  .pvtm_value = 7049},
+	{.frequency = 216000,  .pvtm_value = 5329},
 	{.frequency = CPUFREQ_TABLE_END, .pvtm_value = 1},
 };
 
@@ -151,6 +152,7 @@ static int cpu0_set_target(struct cpufreq_policy *policy, unsigned int index)
 		volt = dev_pm_opp_get_voltage(opp);
 		rcu_read_unlock();
 
+		#ifndef DEBUG_GET_PVTM
 		count = pvtm_table_count - 1;
 		while (count >= 0) {
 			if (freq_Hz <= traing_table[count].frequency * 1000) {
@@ -160,6 +162,7 @@ static int cpu0_set_target(struct cpufreq_policy *policy, unsigned int index)
 			}
 			count--;
 		}
+		#endif
 
 		tol = volt * voltage_tolerance / 100;
 		volt_old = regulator_get_voltage(cpu_reg);
@@ -263,6 +266,19 @@ static int get_pvtm_value(int *value)
 	return ret;
 }
 
+static int get_pvtm_training_value(int *value)
+{
+	int pvtm_value[5];
+	int i;
+
+	for (i = 0; i < 5; i++) {
+		get_pvtm_value(&pvtm_value[i]);
+		mdelay(1);
+		*value += pvtm_value[i];
+	}
+	*value = *value / 5;
+}
+
 static int pvtm_training(void)
 {
 	int ret;
@@ -272,6 +288,10 @@ static int pvtm_training(void)
 	int pvtm_value;
 	int chip_version;
 	struct cpufreq_pvtm_table *pvtm_info;
+
+	#ifdef DEBUG_GET_PVTM
+		return -1;
+	#endif
 
 	ret = clk_set_rate(cpu_clk, TRANING_KHZ * 1000);
 	if (ret) {
@@ -289,8 +309,8 @@ static int pvtm_training(void)
 
 	for (volt = CORE_MAX_MV; volt >= CORE_MIN_MV; ) {
 		regulator_set_voltage_tol(cpu_reg, volt, volt);
-		udelay(50); /* wait for voltage stable */
-		ret = get_pvtm_value(&traing_table[i].pvtm_value);
+		udelay(100); /* wait for voltage stable */
+		ret = get_pvtm_training_value(&traing_table[i].pvtm_value);
 		if (ret) {
 			pr_err("failed to get pvtm value: %d\n", ret);
 			return ret;
@@ -333,8 +353,38 @@ static int pvtm_training(void)
 				(int)traing_table[i].frequency);
 	}
 
+	for (i = 0; i < pvtm_table_count; i++) {
+
+		if(traing_table[i].frequency) {
+			printk("traing_table[%d].voltage = %d "
+				"traing_table[%d].frequency=%d\n",
+					i, (int)traing_table[i].voltage +
+					(int)traing_table[i].voltage_margin, i,
+					(int)traing_table[i].frequency);
+		}
+	}
+
 	return ret;
 }
+
+static ssize_t pvtm_value_show(struct device *dev,
+				    struct device_attribute *attr, char *buf)
+{
+	int value[20];
+	int pvtm_value = 0;
+	int i;
+
+	for (i = 0; i < 20; i++) {
+		get_pvtm_value(&value[i]);
+		mdelay(5);
+		pvtm_value += value[i];
+	}
+	pvtm_value = pvtm_value / 20;
+
+	return sprintf(buf, "%d\n", pvtm_value);
+}
+
+static DEVICE_ATTR(pvtm_value_show, 0444, pvtm_value_show, NULL);
 
 static int rk3288_cpufreq_probe(struct platform_device *pdev)
 {
@@ -434,6 +484,12 @@ static int rk3288_cpufreq_probe(struct platform_device *pdev)
 	ret = cpufreq_register_driver(&cpu0_cpufreq_driver);
 	if (ret) {
 		pr_err("failed register driver: %d\n", ret);
+		goto out_free_table;
+	}
+
+	ret = device_create_file(cpu_dev, &dev_attr_pvtm_value_show);
+	if (ret < 0) {
+		pr_err("=====failed creat dev_attr_pvtm_value_show: %d\n", ret);
 		goto out_free_table;
 	}
 
