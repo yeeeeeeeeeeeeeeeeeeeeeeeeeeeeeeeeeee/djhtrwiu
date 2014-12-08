@@ -296,6 +296,10 @@
 	status = "okay";
 };
 
+&pvtm {
+	status = "okay";
+};
+
 &emmc {
 	broken-cd;
 	bus-width = <8>;
