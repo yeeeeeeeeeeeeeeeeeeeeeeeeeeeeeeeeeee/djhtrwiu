@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44c23e1f_6d2fb57b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-09T03:01:07Z",
+      "side": 1,
+      "message": "It seems like you are implementing a refcnt.  Can you use _get() and _put() instead?\n\nAnd, make the get() blocking, such that it does not return if there is currently a dmc operation in progress.",
+      "range": {
+        "startLine": 427,
+        "startChar": 14,
+        "endLine": 427,
+        "endChar": 22
+      },
+      "revId": "2e49df67b6a99461d917fc33290d51125e7509b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c488eee4_5e7924b5",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-09T03:01:07Z",
+      "side": 1,
+      "message": "This is a race; do the dec_wait() first.",
+      "range": {
+        "startLine": 444,
+        "startChar": 1,
+        "endLine": 445,
+        "endChar": 25
+      },
+      "revId": "2e49df67b6a99461d917fc33290d51125e7509b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24cf0a49_acb7e3f4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-09T03:01:07Z",
+      "side": 1,
+      "message": "If you make _get() blocking, then you should not need separate SYNC_LOCK / SYNC_UNLOCK ops, nor dmc_wait.  Just only call this vop\u0027s notifier between its _get() and _put(), if the global refcnt \u003d\u003d 1.",
+      "range": {
+        "startLine": 976,
+        "startChar": 15,
+        "endLine": 976,
+        "endChar": 24
+      },
+      "revId": "2e49df67b6a99461d917fc33290d51125e7509b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24cf0a49_ccb02f02",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-09T03:01:07Z",
+      "side": 1,
+      "message": "This can fail; check return value and print a message and abort if non-zero.",
+      "range": {
+        "startLine": 983,
+        "startChar": 2,
+        "endLine": 983,
+        "endChar": 16
+      },
+      "revId": "2e49df67b6a99461d917fc33290d51125e7509b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c488eee4_fe1d985a",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-09T03:01:07Z",
+      "side": 1,
+      "message": "The completion already has a spinlock; you shouldn\u0027t need a separate one.  Instead, just statically define a completion in vop, and do init_completion() here before wait_for_completion().\n\nSo, does something like the following work?\n\n  drm_modeset_lock(\u0026vop-\u003ecrtc.mutex, NULL);\n  ret \u003d drm_vblank_get(vop-\u003edrm_dev, vop-\u003epipe);\n  if (ret) {\n    ret \u003d notifier_from_errno(ret);\n    goto out;\n  }\n  init_completion(\u0026vop-\u003edmc_vblank_completion);\n  ret \u003d wait_for_completion_timeout(\u0026vop-\u003edmc_vblank_completion, time);\n  if (ret \u003d 0) {\n    DRM_WARN(\"DMC timed out waiting for vblank\\n\");\n    ret \u003d NOTIFY_STOP;\n  }\n\n  drm_vblank_put(vop-\u003edrm_dev, vop-\u003epipe);\n out:\n  drm_modeset_unlock(\u0026vop-\u003ecrtc.mutex);\n  return ret;\n\nAnd in the irq:\n\n  complete(\u0026vop-\u003edmc_vblank_completion);",
+      "range": {
+        "startLine": 984,
+        "startChar": 21,
+        "endLine": 984,
+        "endChar": 30
+      },
+      "revId": "2e49df67b6a99461d917fc33290d51125e7509b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c488eee4_5e9e0475",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-09T03:01:07Z",
+      "side": 1,
+      "message": "check return value and print a warning and abort if there is a timeout.",
+      "range": {
+        "startLine": 987,
+        "startChar": 2,
+        "endLine": 987,
+        "endChar": 29
+      },
+      "revId": "2e49df67b6a99461d917fc33290d51125e7509b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
