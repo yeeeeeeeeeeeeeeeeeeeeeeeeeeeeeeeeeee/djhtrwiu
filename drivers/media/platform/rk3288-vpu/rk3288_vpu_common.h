@@ -350,7 +350,7 @@ struct rk3288_vpu_ctx {
 	dma_addr_t priv_dst_buf;
 	dma_addr_t src_buf[VPU_MAX_PLANES];
 	size_t src_size[VPU_MAX_PLANES];
-	void *src_vir_buf[VPU_MAX_PLANES];
+	void *src_vir_buf[VPU_MAX_PLANES]; /* just for debug */
 	dma_addr_t dst_buf;
 	size_t dst_size;
 	size_t bitstream_size; /* Only for only for decoding. */

@@ -67,9 +67,9 @@ void compare_regs(u32 *regs, u32 *v_regs, int num){
 	int i = 0;
 	for(;i<num;i++) {
 		if(regs[i]==v_regs[i]) {
-			printk("- -same, set reg[0%d]: %08x\n", i, regs[i]);
+			vpu_debug(4, "- -same, set reg[0%d]: %08x\n", i, regs[i]);
 		} else {
-			printk("-V- different, set reg[0%d]: %08x,"
+			vpu_debug(4, "-V- different, set reg[0%d]: %08x,"
 				"however verify reg[0%d]: %08x\n",
 				i, regs[i], i, v_regs[i]);
 		}

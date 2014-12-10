@@ -16,7 +16,7 @@
 
 #define RK3288_REGS_WRITE(regs, index, val) \
 	RK3288_REGS_WR(regs, index##_BASE, index##_MASK, index##_LSB, val);	\
-	printk("write "#index"[%d] with mask(%d) lsb(%d): val(%x)\n",	\
+	vpu_debug(3, "write "#index"[%d] with mask(%d) lsb(%d): val(%x)\n",	\
 		index##_BASE, index##_MASK, index##_LSB, val);
 
 #define HWIF_DEC_PIC_INF_BASE	1
