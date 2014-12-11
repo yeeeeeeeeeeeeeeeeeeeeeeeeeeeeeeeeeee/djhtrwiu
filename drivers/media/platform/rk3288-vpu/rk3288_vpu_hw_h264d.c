@@ -10,69 +10,17 @@
 #include "rk3288_vpu_regs.h"
 
 #include "rk3288_vpu_common.h"
-
+#include "vpu/rk_vdpu_regs.h"
 #define REG_NUM_9190_DEC                        (60)
 #define REG_NUM_9190_PP                         (41)
 #define REG_NUM_9190_DEC_PP                     (REG_NUM_9190_DEC \
                                                 +REG_NUM_9190_PP)
 
-#define PIC_IS_VALID(p, type)	_check_status_ne((p), \
-				(enum DPB_PIC_TYPE)(type), PIC_EMPTY)
-#define PIC_IS_EXIST(p, type)	(_check_status_ne((p), \
-				(enum DPB_PIC_TYPE)(type), PIC_EMPTY) && \
-				 _check_status_ne((p), \
-				(enum DPB_PIC_TYPE)(type), PIC_NON_EXISTING))
-#define PIC_IS_REF(p, type)	(_check_status_eq((p), \
-				(enum DPB_PIC_TYPE)(type), PIC_SHORT_TERM) || \
-				 _check_status_eq((p), \
-				(enum DPB_PIC_TYPE)(type), PIC_LONG_TERM))
-#define PIC_IS_ST_TERM(p, type) _check_status_eq((p), \
-				(enum DPB_PIC_TYPE)(type), PIC_SHORT_TERM)
-#define PIC_IS_LT_TERM(p, type) _check_status_eq((p), \
-				(enum DPB_PIC_TYPE)(type), PIC_LONG_TERM)
 
-static u32 _check_status_eq(struct rk_v4l2_h264_dpb_entry *p,
-			enum DPB_PIC_TYPE type, enum DPB_PIC_STATUS status)
-{
-	u32 ret = 0;
-	switch (type) {
-	case PIC_TOP : {
-		ret = (p->status[0] == status);
-	} break;
-	case PIC_BOT : {
-		ret = (p->status[1] == status);
-	} break;
-	case PIC_FRAME : {
-		ret = ((p->status[0] == status) && (p->status[1] == status));
-	} break;
-	default : {
-	} break;
-	}
-	return ret;
-}
-
-static u32 _check_status_ne(struct rk_v4l2_h264_dpb_entry *p,
-			enum DPB_PIC_TYPE type, enum DPB_PIC_STATUS status)
-{
-	u32 ret = 0;
-	switch (type) {
-	case PIC_TOP : {
-		ret = (p->status[0] != status);
-	} break;
-	case PIC_BOT : {
-		ret = (p->status[1] != status);
-	} break;
-	case PIC_FRAME : {
-		ret = ((p->status[0] != status) && (p->status[1] != status));
-	} break;
-	default : {
-	} break;
-	}
-	return ret;
-}
 
 #define REGS_VALUES(pre, post) \
 	{pre##post##_BASE, pre##post##_MASK, pre##post##_LSB}
+
 
 #define REGS_ARRAY16_DEFINITION(name) \
 	REGS_##name##_VALUES(0), REGS_##name##_VALUES(1),	\
@@ -92,6 +40,8 @@ static u32 _check_status_ne(struct rk_v4l2_h264_dpb_entry *p,
 
 #define REGS_LISTP_VALUES(index) \
 	REGS_VALUES(HWIF_PINIT_RLIST_F, index)
+
+
 
 static const u32 regs_list0[16][3] = {
 	REGS_ARRAY16_DEFINITION(LIST0)
@@ -156,24 +106,22 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 {
 	u32 need_mvs	= 0;
 	u32 mono_chrome	= 0;
-	u32 lt_flags	= 0;
-	u32 vld_flags	= 0;
 	u32 i;
 
 	struct rk_v4l2_ctrl_h264_sps *sps = ctx->run.h264d.sps;
 	struct rk_v4l2_ctrl_h264_pps *pps = ctx->run.h264d.pps;
 	struct rk_v4l2_ctrl_h264_slice_param *slice = ctx->run.h264d.slice_param;
 	struct rk_v4l2_ctrl_h264_decode_param *dec_param = ctx->run.h264d.decode_param;
-	struct rk_v4l2_h264_dpb_entry *pics = dec_param->dpb;
+	struct rk_v4l2_h264_dpb_entry *dpb = dec_param->dpb;
 
 	u32 regs[REG_NUM_9190_DEC_PP];
-	u8 delta_pic_order_always_zero_flag = (sps->flags >> 2) & 1;
-	u8 gaps_in_frame_num_value_allowed_flag = (sps->flags >> 3) & 1;
+//	u8 delta_pic_order_always_zero_flag = (sps->flags >> 2) & 1;
+//	u8 gaps_in_frame_num_value_allowed_flag = (sps->flags >> 3) & 1;
 	u8 frame_mbs_only_flag = (sps->flags >> 4) & 1;
 	u8 mb_adaptive_frame_field_flag = (sps->flags >> 5) & 1;
 	u8 direct_8x8_inference_flag = (sps->flags >> 6) & 1;
 	u8 entropyCodingModeFlag = (pps->pps_flags >> 0) & 1;
-	u8 picOrderPresentFlag = (pps->pps_flags >> 1) & 1;
+//	u8 picOrderPresentFlag = (pps->pps_flags >> 1) & 1;
 	u8 weightedPredFlag = (pps->pps_flags >> 3) & 1;
 	u8 deblockingFilterControlPresentFlag = (pps->pps_flags >> 4) & 1;
 	u8 constrainedIntraPredFlag = (pps->pps_flags >> 5) & 1;
@@ -182,27 +130,30 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	u8 scalingMatrixPresentFlag = (pps->pps_flags >> 8) & 1;
 	u8 field_pic_flag = (slice->flags & V4L2_SLICE_FLAG_FIELD_PIC);
 	u8 bottom_field_flag = (slice->flags & V4L2_SLICE_FLAG_BOTTOM_FIELD)>>1;
-	u8 direct_spatial_mv_pred_flag = (slice->flags & V4L2_SLICE_FLAG_DIRECT_SPATIAL_MV_PRED)>>2;
-	u8 sp_for_switch = (slice->flags & V4L2_SLICE_FLAG_SP_FOR_SWITCH)>>3;
+//	u8 direct_spatial_mv_pred_flag = (slice->flags & V4L2_SLICE_FLAG_DIRECT_SPATIAL_MV_PRED)>>2;
+//	u8 sp_for_switch = (slice->flags & V4L2_SLICE_FLAG_SP_FOR_SWITCH)>>3;
 	memset(regs, 0, sizeof(regs));
 	dumpSps(ctx);
 	dumpPps(ctx);
 	/* hardware basic info init */
 	RK3288_REGS_WRITE(regs, HWIF_DEC_OUT_ENDIAN, 		1);
 	RK3288_REGS_WRITE(regs, HWIF_DEC_STRENDIAN_E,		1);
-	RK3288_REGS_WRITE(regs, HWIF_DEC_MAX_BURST,		16);
-	RK3288_REGS_WRITE(regs, HWIF_APF_THRESHOLD,		8);
+	RK3288_REGS_WRITE(regs, HWIF_DEC_MAX_BURST,			16);
+
 
 	RK3288_REGS_WRITE(regs, HWIF_DEC_OUTSWAP32_E,		1);
 	RK3288_REGS_WRITE(regs, HWIF_DEC_INSWAP32_E,		1);
 	RK3288_REGS_WRITE(regs, HWIF_DEC_STRSWAP32_E,		1);
-	RK3288_REGS_WRITE(regs, HWIF_DEC_TIMEOUT_E,		1);
-	RK3288_REGS_WRITE(regs, HWIF_DEC_CLK_GATE_E,		1);
-	RK3288_REGS_WRITE(regs, HWIF_DEC_E,			1);
+	RK3288_REGS_WRITE(regs, HWIF_DEC_TIMEOUT_E,			1);
+
+
+	RK3288_REGS_WRITE(regs, HWIF_DEC_CLK_GATE_E,		0);
+
+	RK3288_REGS_WRITE(regs, HWIF_DEC_E,					1);
 
 	/* set AXI RW IDs */
-	RK3288_REGS_WRITE(regs, HWIF_DEC_AXI_RD_ID,		0xff);
-	RK3288_REGS_WRITE(regs, HWIF_DEC_AXI_WR_ID,		0xff);
+	RK3288_REGS_WRITE(regs, HWIF_DEC_AXI_RD_ID,			0xff);
+	RK3288_REGS_WRITE(regs, HWIF_DEC_AXI_WR_ID,			0x0);
 
 	/* global define */
 	RK3288_REGS_WRITE(regs, HWIF_PRED_BC_TAP_0_0,		1);
@@ -210,7 +161,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_PRED_BC_TAP_0_2,		20);
 
 	/* sps info */
-	need_mvs	= (sps->profile_idc > 66)?(1):(0);
+	need_mvs	= (sps->profile_idc > 66 && sps->constraint_set_flags)?(1):(0);
 	mono_chrome	= (sps->chroma_format_idc == 0);
 	RK3288_REGS_WRITE(regs, HWIF_BLACKWHITE_E,
 		sps->profile_idc >= 100 && sps->chroma_format_idc == 0);
@@ -265,51 +216,35 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	/* init list for both P slice and B slice */
 	regs_write_lists(regs, dec_param->ref_pic_listP,
 		dec_param->ref_pic_list0, dec_param->ref_pic_list1);
-
-	/* valid flag and long term flag generation */
-	if (field_pic_flag) {
-		for(i = 0; i < 32; i++) {
-			lt_flags <<= 1;
-			if (PIC_IS_LT_TERM(&pics[i/2], i&1)) {
-				lt_flags |= 1;
-			}
-			vld_flags <<= 1;
-			if (PIC_IS_EXIST(&pics[i/2], i&1)) {
-				vld_flags	|= 1;
-			}
-		}
-	} else {
-		for(i = 0; i < 16; i++) {
-			lt_flags <<= 1;
-			if (PIC_IS_LT_TERM(&pics[i], PIC_FRAME)) {
-				lt_flags |= 1;
-			}
-			if (PIC_IS_REF(&pics[i], PIC_FRAME)) {
-				vld_flags = (vld_flags << 1) | 1;
-			} else {
-				vld_flags <<= 1;
-			}
-		}
-		lt_flags <<= 16;
-		vld_flags <<= 16;
-	}
-	RK3288_REGS_WRITE(regs, HWIF_REFER_LTERM_E, lt_flags);
-	RK3288_REGS_WRITE(regs, HWIF_REFER_VALID_E, vld_flags);
+	RK3288_REGS_WRITE(regs, HWIF_REFER_LTERM_E, dec_param->longTermflags);
+	RK3288_REGS_WRITE(regs, HWIF_REFER_VALID_E, dec_param->valid_flags);
 
 	/* setup pic_num for st and lt_idx for lt */
 	for(i = 0; i < 16; i++) {
-		if (PIC_IS_EXIST(&pics[i], PIC_FRAME)) {
-			RK3288_REGS_WR(regs,
-				regs_pic_num[i][0],
-				regs_pic_num[i][1],
-				regs_pic_num[i][2],
-				pics[i].frame_num);
+		if(((dpb[i].status[0] > PIC_NON_EXISTING &&
+		  dpb[i].status[0] != PIC_EMPTY) &&
+		  !(dpb[i].status[1] > PIC_NON_EXISTING &&
+		  dpb[i].status[1] != PIC_EMPTY)))
+		{
+			if (dpb[i].status[0] == PIC_LONG_TERM || dpb[i].status[1] == PIC_LONG_TERM) {
+	      	  RK3288_REGS_WR(regs,
+	      	    regs_pic_num[i][0],
+	      	    regs_pic_num[i][1],
+	      	    regs_pic_num[i][2],
+	      	    dpb[i].pic_num);
+	      	}
+	      	else
+	      	{
+	      	  RK3288_REGS_WR(regs,
+	      	    regs_pic_num[i][0],
+	      	    regs_pic_num[i][1],
+	      	    regs_pic_num[i][2],
+	      	    dpb[i].frame_num);
+	      	}
 		}
 	}
 
 	/* slice header info */
-	RK3288_REGS_WRITE(regs, HWIF_WRITE_MVS_E,
-		need_mvs && (dec_param->nal_ref_idc != 0));
 	RK3288_REGS_WRITE(regs, HWIF_PPS_ID,
 		slice->pic_parameter_set_id);
 	RK3288_REGS_WRITE(regs, HWIF_FRAMENUM,
@@ -338,7 +273,7 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_START_CODE_E,
 		slice->dec_have_start_code_flag);/*jmj*/
 
-	RK3288_REGS_WRITE(regs, HWIF_CH_8PIX_ILEAV_E, 0);
+    RK3288_REGS_WRITE(regs, HWIF_CH_8PIX_ILEAV_E, 0);
 	RK3288_REGS_WRITE(regs, HWIF_STRM_START_BIT,
 		slice->slice_data_offset);
 	RK3288_REGS_WRITE(regs, HWIF_RLC_VLC_BASE,
@@ -346,16 +281,23 @@ void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx)
 	RK3288_REGS_WRITE(regs, HWIF_DEC_OUT_BASE,
 		ctx->dst_buf);
 	if (need_mvs) {
-		u32 mv_offset = sps->pic_width_in_mbs * 16 *
-				sps->pic_height_in_map_units * 16 * 3 / 2;
+		int pic_size_in_mbs = sps->pic_width_in_mbs 
+			* sps->pic_height_in_map_units;
+		u32 mv_offset = pic_size_in_mbs * 16 * 3 / 2
+			+(bottom_field_flag ? (pic_size_in_mbs * 32) : 0);
 		RK3288_REGS_WRITE(regs, HWIF_DIR_MV_BASE,
 			ctx->dst_buf + mv_offset);
+		RK3288_REGS_WRITE(regs, HWIF_WRITE_MVS_E, 
+			(dec_param->nal_ref_idc != 0));
 	}
 
 	/* fill dpb buffer address */
 	for (i = 0; i < 16; i++) {
 		uint32_t phy_addr = 0;
-		if (PIC_IS_EXIST(&pics[i], PIC_FRAME)) {
+		if (((dpb[i].status[0] > PIC_NON_EXISTING &&
+		  dpb[i].status[0] != PIC_EMPTY) &&
+		  !(dpb[i].status[1] > PIC_NON_EXISTING &&
+		  dpb[i].status[1] != PIC_EMPTY))) {/*<dpb size jmj*/
 			phy_addr = ctx->run.h264d.dpb_buf[i];
 		} else {
 			phy_addr = ctx->dst_buf;

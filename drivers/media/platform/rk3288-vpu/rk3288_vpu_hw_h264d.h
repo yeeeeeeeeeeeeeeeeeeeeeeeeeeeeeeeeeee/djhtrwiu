@@ -151,16 +151,17 @@ enum DPB_PIC_TYPE {
 
 /* picture status */
 enum DPB_PIC_STATUS {
-	/* invalid or undecoded status */
-	PIC_EMPTY		= 0x0,
 	/* valid but unreferenced status */
-	PIC_UNUSED		= 0x1,
+	PIC_UNUSED		= 0x0,
+	/* valid but in frame gap, can not display */
+	PIC_NON_EXISTING	= 0x1,
 	/* valid and used as short term referenced */
 	PIC_SHORT_TERM		= 0x2,
 	/* valid and used as long  term referenced */
 	PIC_LONG_TERM		= 0x3,
-	/* valid but in frame gap, can not display */
-	PIC_NON_EXISTING	= 0x4,
+	/* invalid or undecoded status */
+	PIC_EMPTY		= 0x0,
+
 };
 /* in one dpb entry it may contains two fields */
 struct rk_v4l2_h264_dpb_entry {
@@ -175,6 +176,8 @@ struct rk_v4l2_h264_dpb_entry {
 	 */
 	u32 timestamp;
 	u32 buf_index; /* v4l2_buffer index */
+	u8  bottom_field_flag;
+	u8  field_pic_flag;
 	u16 frame_num;
 	u16 pic_num;
 	u32 top_field_order_cnt;
@@ -215,7 +218,8 @@ struct rk_v4l2_ctrl_h264_decode_param {
 	uint8_t ref_pic_list1[16];
 
 	struct rk_v4l2_h264_dpb_entry dpb[16];
-
+	uint32_t longTermflags;
+	uint32_t valid_flags;
 	/* all tables are provided by userspace */
 	struct rk3288_vpu_h264d_priv_tbl pri_tbls;
 #ifdef VPU_VERIFY_REGS
