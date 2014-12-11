@@ -1,0 +1,25 @@
+Rockchip Process-Voltage-Temperature Monitor (PVTM):
+----------------------------------------------------
+
+The Process-Voltage-Temperature Monitor (PVTM) is used to monitor the chip
+performance variance caused by chip process, voltage and temperature.
+
+
+Required properties for PTVM:
+- compatible: should be "rockchip,rk3288-ptvm";
+- clocks: must contain one entry, for the PTVM core clock;
+- clock-names: should be "pvtmcore_clk";
+- rockchip,efuse: phandle to eFuse device that contains chip version;
+- rockchip,grf: phandle to the syscon managing the "general register files".
+
+Example:
+
+	pvtm: pvtm {
+		compatible = "rockchip,rk3288-pvtm";
+		clocks = <&cru SCLK_PVTM_CORE>;
+		clock-names = "pvtmcore_clk";
+		rockchip,efuse = <&efuse>;
+		rockchip,grf = <&grf>;
+	};
+
+
