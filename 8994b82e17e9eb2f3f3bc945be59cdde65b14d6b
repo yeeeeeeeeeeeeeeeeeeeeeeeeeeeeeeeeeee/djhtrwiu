@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c46f0e75_29e60d40",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-12-12T18:40:12Z",
+      "side": 1,
+      "message": "This doesn\u0027t really describe what it\u0027s doing. The parameter is called \"hibernated\" in ehci_resume because that\u0027s the use case it was originally invented for (ACPI S4), but we aren\u0027t hibernating anything here. I\u0027d suggest just calling it \"reset-resume\" that\u0027s a common name for this sort of thing in the USB core.",
+      "revId": "8994b82e17e9eb2f3f3bc945be59cdde65b14d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
