@@ -343,6 +343,18 @@ struct rk3288_vpu_vp8e_hw_ctx {
 	u8 ref_rec_ptr:1;
 };
 
+struct rk3288_vpu_h264d_priv_tbl;
+
+/**
+ * struct rk3288_vpu_h264d_hw_ctx - Per context data specific to H264 decoding.
+ * @priv_tbl_buf:	CPU pointer to private auxiliary buffer for hardware.
+ * @priv_tbl_buf_dma:	DMA address of private auxiliary buffer.
+ */
+struct rk3288_vpu_h264d_hw_ctx {
+	struct rk3288_vpu_h264d_priv_tbl *priv_tbl_buf;
+	dma_addr_t priv_tbl_buf_dma;
+};
+
 /**
  * struct rk3288_vpu_hw_ctx - Context private data of hardware code.
  * @codec_ops:		Set of operations associated with current codec mode.
@@ -353,6 +365,7 @@ struct rk3288_vpu_hw_ctx {
 	/* Specific for particular codec modes. */
 	union {
 		struct rk3288_vpu_vp8e_hw_ctx vp8e;
+		struct rk3288_vpu_h264d_hw_ctx h264d;
 		/* Other modes will need different data. */
 	};
 };
@@ -575,6 +588,27 @@ static inline void vepu_write(struct rk3288_vpu_dev *vpu, u32 val, u32 reg)
 static inline u32 vepu_read(struct rk3288_vpu_dev *vpu, u32 reg)
 {
 	u32 val = readl(vpu->enc_base + reg);
+
+	vpu_debug(6, "MARK: get reg[%03d]: %08x\n", reg / 4, val);
+	return val;
+}
+
+static inline void vdpu_write_relaxed(struct rk3288_vpu_dev *vpu,
+				       u32 val, u32 reg)
+{
+	vpu_debug(6, "MARK: set reg[%03d]: %08x\n", reg / 4, val);
+	writel_relaxed(val, vpu->dec_base + reg);
+}
+
+static inline void vdpu_write(struct rk3288_vpu_dev *vpu, u32 val, u32 reg)
+{
+	vpu_debug(6, "MARK: set reg[%03d]: %08x\n", reg / 4, val);
+	writel(val, vpu->dec_base + reg);
+}
+
+static inline u32 vdpu_read(struct rk3288_vpu_dev *vpu, u32 reg)
+{
+	u32 val = readl(vpu->dec_base + reg);
 
 	vpu_debug(6, "MARK: get reg[%03d]: %08x\n", reg / 4, val);
 	return val;
