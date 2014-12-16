@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "041da64d_c3ca76dd",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T05:02:10Z",
+      "side": 1,
+      "message": "Yes, it would be good to have some documentation here.  Instead it looks like we\u0027re just stuffing magic values into random registers.",
+      "revId": "25fb3da84649bcee104a0eb424338a39ef9e114f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "041da64d_a3c57ace",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T05:02:10Z",
+      "side": 1,
+      "message": "very tiny nit: usually _suspend() goes before _resume() in the file.",
+      "revId": "25fb3da84649bcee104a0eb424338a39ef9e114f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1ec607c_c1546299",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T05:02:10Z",
+      "side": 1,
+      "message": "More magic numbers here...",
+      "revId": "25fb3da84649bcee104a0eb424338a39ef9e114f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1ec607c_e157669b",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T05:02:10Z",
+      "side": 1,
+      "message": "nit: this comment isn\u0027t really necessary.",
+      "revId": "25fb3da84649bcee104a0eb424338a39ef9e114f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1e7a492_68aa178b",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T05:02:10Z",
+      "side": 1,
+      "message": "devfreq isn\u0027t a physical device - it shouldn\u0027t be bound to a node in the device-tree.  Instead, like cpufreq, the devfreq \"device\" should be registered in rockchip platform code.",
+      "revId": "25fb3da84649bcee104a0eb424338a39ef9e114f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1e7a492_489f536f",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T05:02:10Z",
+      "side": 1,
+      "message": "No need for .owner.",
+      "revId": "25fb3da84649bcee104a0eb424338a39ef9e114f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
