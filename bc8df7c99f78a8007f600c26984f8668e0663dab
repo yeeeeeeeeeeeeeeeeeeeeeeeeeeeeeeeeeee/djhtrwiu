@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "c1ec607c_614c7611",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-16T04:53:02Z",
+      "side": 1,
+      "message": "It seems impossible for that to happen, but I\u0027d agree that lock_irqsave/unlock_irqrestore are the better option regardless.",
+      "parentUuid": "e449724e_15abd6e4",
+      "revId": "bc8df7c99f78a8007f600c26984f8668e0663dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c44e2e56_17983c84",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 13
