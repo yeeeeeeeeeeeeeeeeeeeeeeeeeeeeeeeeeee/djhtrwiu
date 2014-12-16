@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e449724e_15abd6e4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-16T01:29:34Z",
+      "side": 1,
+      "message": "Are you sure this always gets called with interrupts enabled?\n\nIf not, the spin_unlock_irq() will turn irqs back on too early.",
+      "range": {
+        "startLine": 1020,
+        "startChar": 2,
+        "endLine": 1020,
+        "endChar": 32
+      },
+      "revId": "bc8df7c99f78a8007f600c26984f8668e0663dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c44e2e56_17983c84",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2014-12-16T01:29:34Z",
+      "side": 1,
+      "message": "The completion already has its own spinlock.  Instead of using a completion on the stack and your own dmc_lock, perhaps you can just do this instead:\n\n  dmc_notify()\n  {\n   \n     case SYNC_WAIT:\n       ...\n       reinit_completion(\u0026vop-\u003edmc_completion);\n       wait_for_completion(\u0026vop-\u003edmc_completion);\n       ...\n  \n\n  _irq()\n  {\n\n     if (!done_completion(\u0026vop-\u003edmc_completion))\n        complete(\u0026vop-\u003edmc_completion);\n     ...",
+      "range": {
+        "startLine": 1021,
+        "startChar": 2,
+        "endLine": 1021,
+        "endChar": 21
+      },
+      "revId": "bc8df7c99f78a8007f600c26984f8668e0663dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
