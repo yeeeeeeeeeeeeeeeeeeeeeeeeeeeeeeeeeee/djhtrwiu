@@ -34,6 +34,24 @@
       "revId": "64b1d88a46d2617e82d4c68f42496466480ba6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21a8dc5a_6a79d365",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-12-17T03:07:16Z",
+      "side": 1,
+      "message": "Yeah, persist should make it work even if the rootfs is on USB. It reenumerates all devices synchronously in the resume functions and ties them back to their old device structures before resuming further, so higher layers never notice they were gone. Most Linux distros have it on anyway, we\u0027re kinda the odd one out there.\n\nI don\u0027t wanna say we have to do it this way, it\u0027s not a clear cut issue and I don\u0027t think there\u0027s any precedent in the kernel. I just think the reset-resume option is preferable because it makes the behavior obvious/consistent and prevents unexpected bugs (e.g. close lid, put laptop and mouse in bag, take them back out, mouse will work or not based on how fast you can jam it into the port while opening the lid).",
+      "parentUuid": "81e0a8b0_afba793b",
+      "revId": "64b1d88a46d2617e82d4c68f42496466480ba6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
