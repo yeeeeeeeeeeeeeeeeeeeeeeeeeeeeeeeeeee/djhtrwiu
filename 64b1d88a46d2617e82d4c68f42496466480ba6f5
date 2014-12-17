@@ -52,6 +52,24 @@
       "revId": "64b1d88a46d2617e82d4c68f42496466480ba6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01f83889_ab9fa9f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-17T14:25:33Z",
+      "side": 1,
+      "message": "I\u0027d agree with Doug on putting this in veyron dts, because it\u0027s easier to add a property in dts for all affected boards than remove it from unaffected boards, such as the ones which do not expose EHCI ports directly, but rather have all external ports behind a hub. (Technically there is /remove-property/ or something along these lines in dtc, but it looks more like a hack and isn\u0027t widely used.)",
+      "parentUuid": "21a8dc5a_6a79d365",
+      "revId": "64b1d88a46d2617e82d4c68f42496466480ba6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
