@@ -16,6 +16,24 @@
       "revId": "64b1d88a46d2617e82d4c68f42496466480ba6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81e0a8b0_afba793b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-17T01:23:12Z",
+      "side": 1,
+      "message": "I was imagining a system structured like:\n\n* EHCI port -\u003e on-board Hub\n* On board hub -\u003e external ports\n\nI think it\u0027s important for external ports to not to be forced to reset on resume.  If they get reset on resume then you can\u0027t use USB as a boot source, right?  ...or are you saying that the persist feature will solve this?\n\nIn the above: you could control the hub and decide you\u0027re not going to power it down at suspend time.  It may take up very little power.\n\n---\n\nAnyway, you understand this stuff better than me, so if you say it should be in rk3288 then we should put it there and also post this as part of the upstream series.",
+      "parentUuid": "01a59882_46573422",
+      "revId": "64b1d88a46d2617e82d4c68f42496466480ba6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
