@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01a59882_46573422",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2014-12-17T01:17:05Z",
+      "side": 1,
+      "message": "I disagree here, I\u0027d put this in rk3288. I think the kernel default assumption should be that this is an external port, and there connects/disconnects can happen at any time. There\u0027s not really that much to be gained by not resetting, and it\u0027s probably more important to prevent the bug and make the behavior reliable. (The one point where this makes a difference is when you have a mass storage device attached and want it to stay mounted over suspend... but for that case people can still use the persist feature. Really the only reason the kernel cares if power was maintained is reliable disconnect detection, and that is exactly what this controller cannot guarantee either way.)",
+      "revId": "64b1d88a46d2617e82d4c68f42496466480ba6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
