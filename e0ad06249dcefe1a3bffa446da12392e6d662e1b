@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c19c6086_07d09a0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2014-12-18T19:44:47Z",
+      "side": 1,
+      "message": "Can you please explain the conflicts in this cherry-pick?\n\nIt looks like the upstream patch has a struct hda_intel *hda. Is that introduced in some other patch that isn\u0027t included in our tree?",
+      "revId": "e0ad06249dcefe1a3bffa446da12392e6d662e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
