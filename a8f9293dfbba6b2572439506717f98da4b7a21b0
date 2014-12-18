@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0194b84f_4bed4517",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2014-12-18T04:45:29Z",
+      "side": 1,
+      "message": "What\u0027s the reason? Why couldn\u0027t you do without this export? Commit message should include this.",
+      "revId": "a8f9293dfbba6b2572439506717f98da4b7a21b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
