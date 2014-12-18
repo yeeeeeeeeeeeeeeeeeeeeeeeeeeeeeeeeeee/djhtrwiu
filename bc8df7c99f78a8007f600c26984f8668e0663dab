@@ -43,6 +43,24 @@
     },
     {
       "key": {
+        "uuid": "21c29c57_74df281e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-18T06:25:58Z",
+      "side": 1,
+      "message": "I\u0027ll change it. Since we\u0027re calling wait_for_completion, though, we already have a sleep while atomic if interrupts are enabled when entering this function.",
+      "parentUuid": "c1ec607c_614c7611",
+      "revId": "bc8df7c99f78a8007f600c26984f8668e0663dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c44e2e56_17983c84",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 13
@@ -60,6 +78,24 @@
         "endLine": 1021,
         "endChar": 21
       },
+      "revId": "bc8df7c99f78a8007f600c26984f8668e0663dab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21c29c57_d4cd5c71",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-18T06:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c44e2e56_17983c84",
       "revId": "bc8df7c99f78a8007f600c26984f8668e0663dab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
