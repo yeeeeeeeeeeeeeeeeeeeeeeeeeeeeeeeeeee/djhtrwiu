@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8190a89a_2fb7e9f7",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-19T17:57:00Z",
+      "side": 1,
+      "message": "Do we really want to return NOTIFY_OK in this case?",
+      "revId": "4cd89446f13ad37543dfeefb6c16148c6b54d8b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c138e05e_c4a3b0b3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2014-12-19T17:57:00Z",
+      "side": 1,
+      "message": "Same as above.  Also, do we need to still do drm_vblank_put()?",
+      "revId": "4cd89446f13ad37543dfeefb6c16148c6b54d8b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
