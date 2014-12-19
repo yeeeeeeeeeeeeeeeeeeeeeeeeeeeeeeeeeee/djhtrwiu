@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a1a3ecb1_797d7ba0",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-19T00:07:31Z",
+      "side": 1,
+      "message": "Currently waiting on Rockchip for these.",
+      "parentUuid": "041da64d_c3ca76dd",
+      "revId": "25fb3da84649bcee104a0eb424338a39ef9e114f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "041da64d_a3c57ace",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 13
@@ -135,6 +153,24 @@
       "writtenOn": "2014-12-16T05:02:10Z",
       "side": 1,
       "message": "devfreq isn\u0027t a physical device - it shouldn\u0027t be bound to a node in the device-tree.  Instead, like cpufreq, the devfreq \"device\" should be registered in rockchip platform code.",
+      "revId": "25fb3da84649bcee104a0eb424338a39ef9e114f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01cbd895_3cf17573",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2014-12-19T00:07:31Z",
+      "side": 1,
+      "message": "Registering in the dmc clk driver so we can set the clk device as it\u0027s parent. Otherwise Done.",
+      "parentUuid": "e1e7a492_68aa178b",
       "revId": "25fb3da84649bcee104a0eb424338a39ef9e114f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
