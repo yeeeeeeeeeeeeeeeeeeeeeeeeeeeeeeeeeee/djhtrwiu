@@ -51,6 +51,24 @@
       "revId": "4cd89446f13ad37543dfeefb6c16148c6b54d8b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01f918d6_72b04601",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2014-12-19T21:30:22Z",
+      "side": 1,
+      "message": "Missed the drm_vblank_put issue. Fixed.",
+      "parentUuid": "a18bec6e_5989d7b4",
+      "revId": "4cd89446f13ad37543dfeefb6c16148c6b54d8b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
