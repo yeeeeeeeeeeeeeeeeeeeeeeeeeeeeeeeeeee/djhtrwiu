@@ -33,6 +33,24 @@
       "revId": "4cd89446f13ad37543dfeefb6c16148c6b54d8b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a18bec6e_5989d7b4",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2014-12-19T20:57:08Z",
+      "side": 1,
+      "message": "I looked at each of the return types and returning an error causes the call chain to stop. I guess that isn\u0027t bad since we should only be calling one notifier for the sync call chain though. I\u0027ll change to NOTIFY_STOP for the default and NOTIFY_BAD when errors happen.",
+      "parentUuid": "c138e05e_c4a3b0b3",
+      "revId": "4cd89446f13ad37543dfeefb6c16148c6b54d8b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
