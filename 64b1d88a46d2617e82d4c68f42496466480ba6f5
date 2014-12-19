@@ -70,6 +70,24 @@
       "revId": "64b1d88a46d2617e82d4c68f42496466480ba6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "014e780c_3b6f1795",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2014-12-19T05:55:49Z",
+      "side": 1,
+      "message": "Yes, that was part of my rationale.",
+      "parentUuid": "01f83889_ab9fa9f3",
+      "revId": "64b1d88a46d2617e82d4c68f42496466480ba6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
