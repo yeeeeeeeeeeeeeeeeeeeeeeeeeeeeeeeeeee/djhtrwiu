@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "01f918d6_b2dc7ef2",
+        "filename": "drivers/clk/rockchip/clk-rk3288-dmc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2014-12-19T21:56:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c138e05e_84136850",
+      "revId": "b24841e20c1808b79bd8927acc290942d0e3ec71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c138e05e_0430b8da",
         "filename": "drivers/devfreq/Makefile",
         "patchSetId": 17
@@ -30,6 +48,24 @@
       "writtenOn": "2014-12-19T18:15:19Z",
       "side": 1,
       "message": "I know this is how exynos does it, but this is a strange way to structure the kconfig/makefile.  I would expect this to be:\n\nobj-$(CONFIG_ARCH_ROCKCHIP) +\u003d rockchip/\n\n... and then rockchip/Kconfig would have the ARM_RK3288_DMC_DEVFREQ config option.",
+      "revId": "b24841e20c1808b79bd8927acc290942d0e3ec71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6175743d_cef2e3fd",
+        "filename": "drivers/devfreq/Makefile",
+        "patchSetId": 17
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2014-12-19T21:56:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c138e05e_0430b8da",
       "revId": "b24841e20c1808b79bd8927acc290942d0e3ec71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6102d48e_3b062bbe",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2014-12-19T21:56:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41ff90b8_88ba7760",
+      "revId": "b24841e20c1808b79bd8927acc290942d0e3ec71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8190a89a_8f0b7518",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 17
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "01f918d6_d2e7fab8",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2014-12-19T21:56:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8190a89a_8f0b7518",
+      "revId": "b24841e20c1808b79bd8927acc290942d0e3ec71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41ff90b8_489d9ff9",
         "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
         "patchSetId": 17
@@ -81,6 +153,24 @@
       "writtenOn": "2014-12-19T18:15:19Z",
       "side": 1,
       "message": "your header says GPL v2",
+      "revId": "b24841e20c1808b79bd8927acc290942d0e3ec71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6102d48e_1b036fae",
+        "filename": "drivers/devfreq/rockchip/rk3288_dmc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1001903
+      },
+      "writtenOn": "2014-12-19T21:56:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41ff90b8_489d9ff9",
       "revId": "b24841e20c1808b79bd8927acc290942d0e3ec71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
