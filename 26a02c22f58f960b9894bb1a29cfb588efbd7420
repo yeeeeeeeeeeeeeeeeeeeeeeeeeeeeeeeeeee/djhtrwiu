@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a18bec6e_c4b4fec7",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-20T00:48:45Z",
+      "side": 1,
+      "message": "There should be indented two tabs here, not space.",
+      "revId": "26a02c22f58f960b9894bb1a29cfb588efbd7420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6175743d_77a06276",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1000066
+      },
+      "writtenOn": "2014-12-20T00:48:45Z",
+      "side": 1,
+      "message": "I see the 0x900000 registers documented in the clock controller spec.  Do you have documentation for the 0x700000 registers, specifically 0x400, 0x410 and 0xbc?",
+      "revId": "26a02c22f58f960b9894bb1a29cfb588efbd7420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
