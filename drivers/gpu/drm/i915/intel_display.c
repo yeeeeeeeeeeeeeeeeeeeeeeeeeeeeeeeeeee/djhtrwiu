@@ -7968,6 +7968,9 @@ int intel_set_mode(struct drm_crtc *crtc,
 	unsigned disable_pipes, prepare_pipes, modeset_pipes;
 	int ret = 0;
 
+	if (!fb)
+		return -EINVAL;
+
 	saved_mode = kmalloc(2 * sizeof(*saved_mode), GFP_KERNEL);
 	if (!saved_mode)
 		return -ENOMEM;
