@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "811b4806_3d907759",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2014-12-21T08:57:08Z",
+      "side": 1,
+      "message": "I\u0027d agree with Doug and Tomasz to put thsi in veyron dts.\nBecause on all boards need to reset EHCI after resume.",
+      "revId": "7289f795056b09cdd5af279947c278ff2fd14fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
