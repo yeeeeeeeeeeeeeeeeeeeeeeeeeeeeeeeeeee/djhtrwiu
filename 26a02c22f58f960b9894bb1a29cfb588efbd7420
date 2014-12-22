@@ -33,6 +33,24 @@
       "revId": "26a02c22f58f960b9894bb1a29cfb588efbd7420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "611c941f_56c1f42a",
+        "filename": "arch/arm/boot/dts/qcom-ipq8064.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1116969
+      },
+      "writtenOn": "2014-12-22T18:29:23Z",
+      "side": 1,
+      "message": "This is IMEM again, and the offsets are locations of calibration data for the thermal sensors.",
+      "parentUuid": "6175743d_77a06276",
+      "revId": "26a02c22f58f960b9894bb1a29cfb588efbd7420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
