@@ -374,9 +374,7 @@ static int vidioc_s_fmt(struct file *file, void *priv, struct v4l2_format *f)
 	if (ret)
 		goto out;
 
-	if (ctx->vq_src.streaming || ctx->vq_dst.streaming
-	    || test_bit(VPU_CTX_CAP_REQBUFS, &ctx->state)
-	    || test_bit(VPU_CTX_OUT_REQBUFS, &ctx->state)) {
+	if (ctx->vq_src.streaming || ctx->vq_dst.streaming) {
 		v4l2_err(&dev->v4l2_dev, "%s queue busy\n", __func__);
 		ret = -EBUSY;
 		goto out;
