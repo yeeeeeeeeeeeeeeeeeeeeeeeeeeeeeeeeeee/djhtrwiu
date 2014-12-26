@@ -586,12 +586,11 @@ static phys_addr_t rk_iommu_iova_to_phys(struct iommu_domain *domain,
 					 dma_addr_t iova)
 {
 	struct rk_iommu_domain *rk_domain = domain->priv;
-	unsigned long flags;
 	phys_addr_t pt_phys, phys = 0;
 	u32 dte, pte;
 	u32 *page_table;
 
-	spin_lock_irqsave(&rk_domain->dt_lock, flags);
+	spin_lock(&rk_domain->dt_lock);
 
 	dte = rk_domain->dt[rk_iova_dte_index(iova)];
 	if (!rk_dte_is_pt_valid(dte))
@@ -605,7 +604,7 @@ static phys_addr_t rk_iommu_iova_to_phys(struct iommu_domain *domain,
 
 	phys = rk_pte_page_address(pte) + rk_iova_page_offset(iova);
 out:
-	spin_unlock_irqrestore(&rk_domain->dt_lock, flags);
+	spin_unlock(&rk_domain->dt_lock);
 
 	return phys;
 }
@@ -614,22 +613,22 @@ static void rk_iommu_zap_iova(struct rk_iommu_domain *rk_domain,
 			      dma_addr_t iova, size_t size)
 {
 	struct list_head *pos;
-	unsigned long flags;
 
 	/* shootdown these iova from all iommus using this domain */
-	spin_lock_irqsave(&rk_domain->iommus_lock, flags);
+	spin_lock(&rk_domain->iommus_lock);
 	list_for_each(pos, &rk_domain->iommus) {
 		struct rk_iommu *iommu = list_entry(pos, struct rk_iommu, node);
+		unsigned long flags;
 
-		spin_lock(&iommu->hw_lock);
+		spin_lock_irqsave(&iommu->hw_lock, flags);
 
 		/* Only zap TLBs of IOMMUs that are powered on. */
 		if (iommu->is_powered)
 			rk_iommu_zap_lines(iommu, iova, size);
 
-		spin_unlock(&iommu->hw_lock);
+		spin_unlock_irqrestore(&iommu->hw_lock, flags);
 	}
-	spin_unlock_irqrestore(&rk_domain->iommus_lock, flags);
+	spin_unlock(&rk_domain->iommus_lock);
 }
 
 static u32 *rk_dte_get_page_table(struct rk_iommu_domain *rk_domain,
@@ -733,12 +732,11 @@ static int rk_iommu_map(struct iommu_domain *domain, unsigned long _iova,
 			phys_addr_t paddr, size_t size, int prot)
 {
 	struct rk_iommu_domain *rk_domain = domain->priv;
-	unsigned long flags;
 	dma_addr_t iova = (dma_addr_t)_iova;
 	u32 *page_table, *pte_addr;
 	int ret;
 
-	spin_lock_irqsave(&rk_domain->dt_lock, flags);
+	spin_lock(&rk_domain->dt_lock);
 
 	/*
 	 * pgsize_bitmap specifies iova sizes that fit in one page table
@@ -749,13 +747,13 @@ static int rk_iommu_map(struct iommu_domain *domain, unsigned long _iova,
 	 */
 	page_table = rk_dte_get_page_table(rk_domain, iova);
 	if (IS_ERR(page_table)) {
-		spin_unlock_irqrestore(&rk_domain->dt_lock, flags);
+		spin_unlock(&rk_domain->dt_lock);
 		return PTR_ERR(page_table);
 	}
 
 	pte_addr = &page_table[rk_iova_pte_index(iova)];
 	ret = rk_iommu_map_iova(rk_domain, pte_addr, iova, paddr, size, prot);
-	spin_unlock_irqrestore(&rk_domain->dt_lock, flags);
+	spin_unlock(&rk_domain->dt_lock);
 
 	return ret;
 }
@@ -764,14 +762,13 @@ static size_t rk_iommu_unmap(struct iommu_domain *domain, unsigned long _iova,
 			     size_t size)
 {
 	struct rk_iommu_domain *rk_domain = domain->priv;
-	unsigned long flags;
 	dma_addr_t iova = (dma_addr_t)_iova;
 	phys_addr_t pt_phys;
 	u32 dte;
 	u32 *pte_addr;
 	size_t unmap_size;
 
-	spin_lock_irqsave(&rk_domain->dt_lock, flags);
+	spin_lock(&rk_domain->dt_lock);
 
 	/*
 	 * pgsize_bitmap specifies iova sizes that fit in one page table
@@ -783,7 +780,7 @@ static size_t rk_iommu_unmap(struct iommu_domain *domain, unsigned long _iova,
 	dte = rk_domain->dt[rk_iova_dte_index(iova)];
 	/* Just return 0 if iova is unmapped */
 	if (!rk_dte_is_pt_valid(dte)) {
-		spin_unlock_irqrestore(&rk_domain->dt_lock, flags);
+		spin_unlock(&rk_domain->dt_lock);
 		return 0;
 	}
 
@@ -791,7 +788,7 @@ static size_t rk_iommu_unmap(struct iommu_domain *domain, unsigned long _iova,
 	pte_addr = (u32 *)phys_to_virt(pt_phys) + rk_iova_pte_index(iova);
 	unmap_size = rk_iommu_unmap_iova(rk_domain, pte_addr, iova, size);
 
-	spin_unlock_irqrestore(&rk_domain->dt_lock, flags);
+	spin_unlock(&rk_domain->dt_lock);
 
 	/* Shootdown iotlb entries for iova range that was just unmapped */
 	rk_iommu_zap_iova(rk_domain, iova, unmap_size);
@@ -836,9 +833,9 @@ static int rk_iommu_attach_device(struct iommu_domain *domain,
 	if (ret)
 		return ret;
 
-	spin_lock_irqsave(&rk_domain->iommus_lock, flags);
+	spin_lock(&rk_domain->iommus_lock);
 	list_add_tail(&iommu->node, &rk_domain->iommus);
-	spin_unlock_irqrestore(&rk_domain->iommus_lock, flags);
+	spin_unlock(&rk_domain->iommus_lock);
 
 	spin_lock_irqsave(&iommu->hw_lock, flags);
 	iommu->domain = domain;
@@ -863,9 +860,9 @@ static void rk_iommu_detach_device(struct iommu_domain *domain,
 	if (!iommu)
 		return;
 
-	spin_lock_irqsave(&rk_domain->iommus_lock, flags);
+	spin_lock(&rk_domain->iommus_lock);
 	list_del_init(&iommu->node);
-	spin_unlock_irqrestore(&rk_domain->iommus_lock, flags);
+	spin_unlock(&rk_domain->iommus_lock);
 
 	spin_lock_irqsave(&iommu->hw_lock, flags);
 	if (iommu->is_powered)
