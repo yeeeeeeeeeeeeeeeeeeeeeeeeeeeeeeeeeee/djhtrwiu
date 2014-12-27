@@ -318,6 +318,8 @@ static void rk3288_vp8d_cfg_partitions(struct rk_vdpu_regs *regs,
 	u32 i;
 	u32 mb_size;
 	u32 mb_offset_byte = 0;
+	u32 mb_offset_bits = 0;
+	u32 mb_start_bits = 0;
 	u32 count = 0;
 	u32 extra_bytes_packed = 0;
 	u32 dct_part_total_len = 0;
@@ -333,15 +335,15 @@ static void rk3288_vp8d_cfg_partitions(struct rk_vdpu_regs *regs,
 		extra_bytes_packed += 7;
 
 	/* set control partition info */
-	mb_offset_byte = hdr->first_part_offset + hdr->macroblock_offset / 8;
-	mb_size = hdr->first_part_size - (mb_offset_byte - hdr->first_part_offset);
+	mb_offset_bits = hdr->first_part_offset * 8 + hdr->macroblock_offset + 8;
+	mb_offset_byte = mb_offset_bits / 8;
+	mb_start_bits = mb_offset_bits - (mb_offset_byte & (~DEC_8190_ALIGN_MASK)) * 8;
+	mb_size = hdr->first_part_size - (mb_offset_byte - hdr->first_part_offset)
+				+ (mb_offset_byte & DEC_8190_ALIGN_MASK);
 	rk_vdpu_regs_write(regs, HWIF_BITPL_CTRL_BASE,
 				(mb_offset_byte & (~DEC_8190_ALIGN_MASK)) + src_dma);
-	rk_vdpu_regs_write(regs, HWIF_STRM1_START_BIT,
-				(mb_offset_byte & DEC_8190_ALIGN_MASK) * 8
-				+ (8 - hdr->bool_dec_count));
-	rk_vdpu_regs_write(regs, HWIF_STREAM1_LEN,
-				mb_size + (mb_offset_byte & DEC_8190_ALIGN_MASK));
+	rk_vdpu_regs_write(regs, HWIF_STRM1_START_BIT, mb_start_bits);
+	rk_vdpu_regs_write(regs, HWIF_STREAM1_LEN, mb_size);
 
 	/* set dct partitions info */
 	dct_size_part_size = (hdr->num_dct_parts - 1) * 3;
@@ -369,12 +371,27 @@ static void rk3288_vp8d_cfg_partitions(struct rk_vdpu_regs *regs,
 	}
 }
 
+static void rk3288_dump_probs(struct rk3288_vpu_ctx *ctx)
+{
+	int i;
+	u8 *probs_base = ctx->hw.vp8d.prob_tbl_vir;
+
+	printk("Probs:\n");
+	for (i = 0; i < sizeof(struct vp8_prob_tbl_packed); i++) {
+		printk("0x%x ", probs_base[i]);
+		if (i % 5 == 0)
+			printk("\n");
+	}
+	printk("\n");
+}
+
 /* dump hw params for debug */
 static void rk3288_vp8d_dump_hdr(struct rk3288_vpu_ctx *ctx)
 {
-	const struct v4l2_ctrl_vp8_frame_hdr *hdr = ctx->run.vp8d.frame_hdr;
-	int dct_total_len = 0;
+#ifdef DEBUG
 	int i;
+	int dct_total_len = 0;
+	const struct v4l2_ctrl_vp8_frame_hdr *hdr = ctx->run.vp8d.frame_hdr;
 
 	vpu_debug(2, "Frame tag: key_frame=0x%02x, version=0x%02x\n",
 				!hdr->key_frame, hdr->version);
@@ -388,9 +405,7 @@ static void rk3288_vp8d_dump_hdr(struct rk3288_vpu_ctx *ctx)
 	/* control partition info */
 	vpu_debug(2, "Control Part: offset=0x%x, size=0x%x\n",
 				hdr->first_part_offset, hdr->first_part_size);
-	vpu_debug(2, "Macroblock Data: offset=0x%x, size=0x%x\n",
-			hdr->macroblock_offset / 8 + hdr->first_part_offset,
-			hdr->first_part_size - hdr->macroblock_offset / 8);
+	vpu_debug(2, "Macroblock Data: bits_offset=0x%x\n", hdr->macroblock_offset);
 
 	/* dct partition info */
 	for (i = 0; i < hdr->num_dct_parts; i++) {
@@ -399,6 +414,9 @@ static void rk3288_vp8d_dump_hdr(struct rk3288_vpu_ctx *ctx)
 	}
 	dct_total_len += (hdr->num_dct_parts - 1) * 3;
 	vpu_debug(2, "Dct Part Total Length: 0x%x\n", dct_total_len);
+
+	//rk3288_dump_probs(ctx);
+#endif
 }
 
 int rk3288_vpu_vp8d_init(struct rk3288_vpu_ctx *ctx)
@@ -524,19 +542,28 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	rk_vdpu_regs_write(regs, HWIF_DEC_OUT_BASE, dst_dma);
 
 	/* set reference frame address */
-	buf = ctx->dst_bufs[hdr->last_frame].b;
+	if (hdr->last_frame == VIDEO_MAX_FRAME)
+		buf = ctx->run.dst->b;
+	else
+		buf = ctx->dst_bufs[hdr->last_frame].b;
 	if (!hdr->key_frame)
 		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, dst_dma);
 	else
 		rk_vdpu_regs_write(regs, HWIF_REFER0_BASE, vb2_dma_contig_plane_dma_addr(buf, 0));
 
 	/* set golden reference frame buffer address */
-	buf = ctx->dst_bufs[hdr->golden_frame].b;
+	if (hdr->golden_frame == VIDEO_MAX_FRAME)
+		buf = ctx->run.dst->b;
+	else
+		buf = ctx->dst_bufs[hdr->golden_frame].b;
 	rk_vdpu_regs_write(regs, HWIF_REFER4_BASE, vb2_dma_contig_plane_dma_addr(buf, 0));
 	rk_vdpu_regs_write(regs, HWIF_GREF_SIGN_BIAS, hdr->sign_bias_golden);
 
 	/* set alternate reference frame buffer address */
-	buf = ctx->dst_bufs[hdr->alt_frame].b;
+	if (hdr->alt_frame == VIDEO_MAX_FRAME)
+		buf = ctx->run.dst->b;
+	else
+		buf = ctx->dst_bufs[hdr->alt_frame].b;
 	rk_vdpu_regs_write(regs, HWIF_REFER5_BASE, vb2_dma_contig_plane_dma_addr(buf, 0));
 	rk_vdpu_regs_write(regs, HWIF_AREF_SIGN_BIAS, hdr->sign_bias_alternate);
 
