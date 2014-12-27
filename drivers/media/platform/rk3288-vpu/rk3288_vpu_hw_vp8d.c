@@ -317,6 +317,7 @@ static void rk3288_vp8d_cfg_partitions(struct rk_vdpu_regs *regs,
 {
 	u32 i;
 	u32 mb_size;
+	u32 mb_offset_byte = 0;
 	u32 count = 0;
 	u32 extra_bytes_packed = 0;
 	u32 dct_part_total_len = 0;
@@ -332,13 +333,14 @@ static void rk3288_vp8d_cfg_partitions(struct rk_vdpu_regs *regs,
 		extra_bytes_packed += 7;
 
 	/* set control partition info */
-	mb_size = hdr->first_part_size - (hdr->macroblock_offset - hdr->first_part_offset);
+	mb_offset_byte = hdr->first_part_offset + hdr->macroblock_offset / 8;
+	mb_size = hdr->first_part_size - (mb_offset_byte - hdr->first_part_offset);
 	rk_vdpu_regs_write(regs, HWIF_BITPL_CTRL_BASE,
-				(hdr->macroblock_offset & (~DEC_8190_ALIGN_MASK)) + src_dma);
+				(mb_offset_byte & (~DEC_8190_ALIGN_MASK)) + src_dma);
 	rk_vdpu_regs_write(regs, HWIF_STRM1_START_BIT,
-				(hdr->macroblock_offset & DEC_8190_ALIGN_MASK) * 8 + (8 - hdr->bool_dec_count));
+				hdr->macroblock_offset - mb_offset_byte * 8);
 	rk_vdpu_regs_write(regs, HWIF_STREAM1_LEN,
-				mb_size + (hdr->macroblock_offset & DEC_8190_ALIGN_MASK));
+				mb_size + (mb_offset_byte & DEC_8190_ALIGN_MASK));
 
 	/* set dct partitions info */
 	dct_size_part_size = (hdr->num_dct_parts - 1) * 3;
@@ -385,10 +387,9 @@ static void rk3288_vp8d_dump_hdr(struct rk3288_vpu_ctx *ctx)
 	/* control partition info */
 	vpu_debug(2, "Control Part: offset=0x%x, size=0x%x\n",
 				hdr->first_part_offset, hdr->first_part_size);
-	vpu_debug(2, "Macroblock Data: offset=0x%x, size=0x%x, start_bit=0x%x\n",
-			hdr->macroblock_offset,
-			hdr->first_part_size - (hdr->macroblock_offset - hdr->first_part_offset),
-			(hdr->macroblock_offset & DEC_8190_ALIGN_MASK) * 8 + (8 - hdr->bool_dec_count));
+	vpu_debug(2, "Macroblock Data: offset=0x%x, size=0x%x\n",
+			hdr->macroblock_offset / 8 + hdr->first_part_offset,
+			hdr->first_part_size - hdr->macroblock_offset / 8);
 
 	/* dct partition info */
 	for (i = 0; i < hdr->num_dct_parts; i++) {
