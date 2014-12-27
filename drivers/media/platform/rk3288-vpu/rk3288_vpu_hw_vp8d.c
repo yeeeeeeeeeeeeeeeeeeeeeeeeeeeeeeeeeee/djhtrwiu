@@ -338,7 +338,8 @@ static void rk3288_vp8d_cfg_partitions(struct rk_vdpu_regs *regs,
 	rk_vdpu_regs_write(regs, HWIF_BITPL_CTRL_BASE,
 				(mb_offset_byte & (~DEC_8190_ALIGN_MASK)) + src_dma);
 	rk_vdpu_regs_write(regs, HWIF_STRM1_START_BIT,
-				hdr->macroblock_offset - mb_offset_byte * 8);
+				(mb_offset_byte & DEC_8190_ALIGN_MASK) * 8
+				+ (8 - hdr->bool_dec_count));
 	rk_vdpu_regs_write(regs, HWIF_STREAM1_LEN,
 				mb_size + (mb_offset_byte & DEC_8190_ALIGN_MASK));
 
