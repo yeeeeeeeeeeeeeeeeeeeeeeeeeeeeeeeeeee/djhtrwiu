@@ -612,7 +612,6 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 		writel_relaxed(debug_regs[VPU_REG_DEC_GATE] | VPU_REG_DEC_GATE_BIT,
 				vpu->dec_base + VPU_REG_DEC_GATE*0x4);
 
-		memset(debug_regs, 0, REG_NUM_9190_DEC * 4);
 #endif
 	}
 
