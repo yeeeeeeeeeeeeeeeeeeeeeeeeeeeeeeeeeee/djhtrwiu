@@ -485,6 +485,8 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 	u32 mb_width, mb_height;
 	dma_addr_t dst_dma;
 
+	rk3288_vpu_power_on(vpu);
+
 	u8 segment_enabled = (hdr->sgmnt_hdr.flags & V4L2_VP8_SEGMNT_HDR_FLAG_ENABLED) ? 1 : 0;
 	u8 segment_map_update = (hdr->sgmnt_hdr.flags & V4L2_VP8_SEGMNT_HDR_FLAG_UPDATE_MAP) ? 1 : 0;
 	u8 skip_coeff_mode = (hdr->flags & V4L2_VP8_FRAME_HDR_FLAG_MB_NO_SKIP_COEFF) ? 1 : 0;
@@ -581,6 +583,8 @@ void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx)
 
 	/* config mb control and dct partition regs */
 	rk3288_vp8d_cfg_partitions(regs, ctx);
+
+	schedule_delayed_work(&vpu->watchdog_work, msecs_to_jiffies(2000));
 
 #ifdef DEBUG_REGS
 #define VPU_REG_EN_DEC                 1
