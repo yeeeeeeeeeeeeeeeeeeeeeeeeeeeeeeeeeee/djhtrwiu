@@ -35,6 +35,11 @@ void rk3288_vpu_h264d_exit(struct rk3288_vpu_ctx *ctx);
 void rk3288_vpu_h264d_run(struct rk3288_vpu_ctx *ctx);
 void rk3288_vpu_power_on(struct rk3288_vpu_dev *vpu);
 
+/* Run ops for VP8 decoder */
+int rk3288_vpu_vp8d_init(struct rk3288_vpu_ctx *ctx);
+void rk3288_vpu_vp8d_exit(struct rk3288_vpu_ctx *ctx);
+void rk3288_vpu_vp8d_run(struct rk3288_vpu_ctx *ctx);
+
 /* Run ops for VP8 encoder */
 int rk3288_vpu_vp8e_init(struct rk3288_vpu_ctx *ctx);
 void rk3288_vpu_vp8e_exit(struct rk3288_vpu_ctx *ctx);

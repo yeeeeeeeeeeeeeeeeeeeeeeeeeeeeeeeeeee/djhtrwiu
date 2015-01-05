@@ -40,7 +40,7 @@
 #include "rk3288_vpu_dec.h"
 #include "rk3288_vpu_hw.h"
 
-#define DEF_SRC_FMT_DEC				V4L2_PIX_FMT_H264
+#define DEF_SRC_FMT_DEC				V4L2_PIX_FMT_H264_SLICE
 #define DEF_DST_FMT_DEC				V4L2_PIX_FMT_NV12
 
 #define RK3288_H264_MAX_SLICES_PER_FRAME	16
@@ -54,14 +54,14 @@ static struct rk3288_vpu_fmt formats[] = {
 		.depth = { 12 },
 	},
 	{
-		.name = "H264 Encoded Stream",
-		.fourcc = V4L2_PIX_FMT_H264,
+		.name = "Slices of H264 Encoded Stream",
+		.fourcc = V4L2_PIX_FMT_H264_SLICE,
 		.codec_mode = RK_VPU_CODEC_H264D,
 		.num_planes = 1,
 	},
 	{
-		.name = "VP8 Encoded Stream",
-		.fourcc = V4L2_PIX_FMT_VP8,
+		.name = "Frames of VP8 Encoded Stream",
+		.fourcc = V4L2_PIX_FMT_VP8_FRAME,
 		.codec_mode = RK_VPU_CODEC_VP8D,
 		.num_planes = 1,
 	},
@@ -91,6 +91,7 @@ enum {
 	RK3288_VPU_DEC_CTRL_H264_SCALING_MATRIX,
 	RK3288_VPU_DEC_CTRL_H264_SLICE_PARAM,
 	RK3288_VPU_DEC_CTRL_H264_DECODE_PARAM,
+	RK3288_VPU_DEC_CTRL_VP8_FRAME_HDR,
 };
 
 static struct rk3288_vpu_control controls[] = {
@@ -134,6 +135,14 @@ static struct rk3288_vpu_control controls[] = {
 		.name = "H264 Decode Parameters",
 		.max_stores = VIDEO_MAX_FRAME,
 		.elem_size = sizeof(struct v4l2_ctrl_h264_decode_param),
+		.can_store = true,
+	},
+	[RK3288_VPU_DEC_CTRL_VP8_FRAME_HDR] = {
+		.id = V4L2_CID_MPEG_VIDEO_VP8_FRAME_HDR,
+		.type = V4L2_CTRL_TYPE_PRIVATE,
+		.name = "VP8 Frame Header Parameters",
+		.max_stores = VIDEO_MAX_FRAME,
+		.elem_size = sizeof(struct v4l2_ctrl_vp8_frame_hdr),
 		.can_store = true,
 	},
 	/* Generic H264 controls. */
@@ -694,6 +703,7 @@ static int rk3288_vpu_dec_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MPEG_VIDEO_H264_SCALING_MATRIX:
 	case V4L2_CID_MPEG_VIDEO_H264_SLICE_PARAM:
 	case V4L2_CID_MPEG_VIDEO_H264_DECODE_PARAM:
+	case V4L2_CID_MPEG_VIDEO_VP8_FRAME_HDR:
 		/* These controls are used directly. */
 		break;
 
@@ -931,7 +941,7 @@ static int rk3288_vpu_queue_setup(struct vb2_queue *vq,
 		psize[0] = ALIGN(ctx->dst_fmt.plane_fmt[0].sizeimage, 8);
 		allocators[0] = ctx->dev->alloc_ctx;
 
-		if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264)
+		if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264_SLICE)
 			/* Add space for appended motion vectors. */
 			psize[0] += 64 * MB_WIDTH(ctx->dst_fmt.width)
 					* MB_HEIGHT(ctx->dst_fmt.height);
@@ -1207,14 +1217,19 @@ static void rk3288_vpu_dec_prepare_run(struct rk3288_vpu_ctx *ctx)
 
 	v4l2_ctrl_apply_store(&ctx->ctrl_handler, src->config_store);
 
-	ctx->run.h264d.sps = get_ctrl_ptr(ctx, RK3288_VPU_DEC_CTRL_H264_SPS);
-	ctx->run.h264d.pps = get_ctrl_ptr(ctx, RK3288_VPU_DEC_CTRL_H264_PPS);
-	ctx->run.h264d.scaling_matrix = get_ctrl_ptr(ctx,
+	if (ctx->vpu_src_fmt->fourcc == V4L2_PIX_FMT_H264_SLICE) {
+		ctx->run.h264d.sps = get_ctrl_ptr(ctx, RK3288_VPU_DEC_CTRL_H264_SPS);
+		ctx->run.h264d.pps = get_ctrl_ptr(ctx, RK3288_VPU_DEC_CTRL_H264_PPS);
+		ctx->run.h264d.scaling_matrix = get_ctrl_ptr(ctx,
 				RK3288_VPU_DEC_CTRL_H264_SCALING_MATRIX);
-	ctx->run.h264d.slice_param = get_ctrl_ptr(ctx,
+		ctx->run.h264d.slice_param = get_ctrl_ptr(ctx,
 				RK3288_VPU_DEC_CTRL_H264_SLICE_PARAM);
-	ctx->run.h264d.decode_param = get_ctrl_ptr(ctx,
+		ctx->run.h264d.decode_param = get_ctrl_ptr(ctx,
 				RK3288_VPU_DEC_CTRL_H264_DECODE_PARAM);
+	} else { /* TODO: case vp8 dec */
+		ctx->run.vp8d.frame_hdr = get_ctrl_ptr(ctx,
+				RK3288_VPU_DEC_CTRL_VP8_FRAME_HDR);
+	}
 }
 
 static void rk3288_vpu_dec_run_done(struct rk3288_vpu_ctx *ctx, int result)
