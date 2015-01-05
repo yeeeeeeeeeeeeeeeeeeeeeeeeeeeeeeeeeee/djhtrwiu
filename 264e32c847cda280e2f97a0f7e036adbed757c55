@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae0af911_181ac514",
+        "filename": "arch/arm/boot/dts/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-05T16:17:38Z",
+      "side": 1,
+      "message": "note that n sorta after g.",
+      "revId": "264e32c847cda280e2f97a0f7e036adbed757c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ef89d38_c0890088",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-05T16:17:38Z",
+      "side": 1,
+      "message": "Do we need to remove the SBS battery from veyron?",
+      "revId": "264e32c847cda280e2f97a0f7e036adbed757c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae0af911_f8fef13a",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-05T16:17:38Z",
+      "side": 1,
+      "message": "Seems unlikely it is 100kHz.",
+      "revId": "264e32c847cda280e2f97a0f7e036adbed757c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae0af911_d8fb2d49",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-05T16:17:38Z",
+      "side": 1,
+      "message": "Did you really measure, or did you copy/paste?",
+      "revId": "264e32c847cda280e2f97a0f7e036adbed757c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
