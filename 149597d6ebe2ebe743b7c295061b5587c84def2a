@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0ebf85c3_33c4e872",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-01-08T07:39:51Z",
+      "side": 1,
+      "message": "Actually the comments are correct in the source code I pulled. This seems to be a glitch in the gerrit system.",
+      "parentUuid": "8e2535f1_967db2a0",
+      "revId": "149597d6ebe2ebe743b7c295061b5587c84def2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e17bd8b_4eef2713",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-01-08T02:27:39Z",
       "side": 1,
       "message": "You lost original comments here, too.",
+      "revId": "149597d6ebe2ebe743b7c295061b5587c84def2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ebf85c3_53c96489",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115074
+      },
+      "writtenOn": "2015-01-08T07:39:51Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "4e17bd8b_4eef2713",
       "revId": "149597d6ebe2ebe743b7c295061b5587c84def2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
