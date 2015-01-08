@@ -16,6 +16,24 @@
       "revId": "4ae0c1629ab6a4e502c9a4106fa25ee3d100936b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ec28957_f715fa5f",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-01-08T14:39:22Z",
+      "side": 1,
+      "message": "There is no guarantee that it won\u0027t fire in there, but, we are guaranteed that that won\u0027t cause any problem.  The only time the irq would cause a problem is if the iommu was not powered or clocked; but we track that separately with \"is_powered\", which is still valid here during remove.... right up until we remove the notifier, at least.  Perhaps we should set iommu-\u003eis_powered \u003d false in a spin-locked critical section after the unregistering the notifier:\n\n spin_lock_irqsave(\u0026iommu-\u003ehw_lock, flags);\n pm_genpd_unregister_notifier(iommu-\u003edev, \u0026iommu-\u003egenpd_nb);\n iommu-\u003eis_powered \u003d false;\n spin_unlock_irqrestore(\u0026iommu-\u003ehw_lock, flags);",
+      "parentUuid": "6e2481a4_b60888cb",
+      "revId": "4ae0c1629ab6a4e502c9a4106fa25ee3d100936b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
