@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e58c9e4_c4ef1e14",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-10T06:48:44Z",
+      "side": 1,
+      "message": "And packed is? This is aligned to some special hw register structure? The comment is not very helpful...",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ef3a11b_ded7e551",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-10T06:48:44Z",
+      "side": 1,
+      "message": "This has to be fixed. Please submit a bug for this.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ef3a11b_7ee7b13e",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-10T06:48:44Z",
+      "side": 1,
+      "message": "We should do this in userspace. Need to submit a bug.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ef3a11b_3edd2973",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-10T06:48:44Z",
+      "side": 1,
+      "message": "Multi-line loops require braces.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce0d6deb_b9c83fba",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-10T06:48:44Z",
+      "side": 1,
+      "message": "I think we should be checking that all values fit in the buffers.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae02f9b8_b8c839ba",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-01-10T06:48:44Z",
+      "side": 1,
+      "message": "Formats should already be aligned.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
