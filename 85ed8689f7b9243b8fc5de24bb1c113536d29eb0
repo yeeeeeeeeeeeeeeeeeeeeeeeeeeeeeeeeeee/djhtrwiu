@@ -19,6 +19,92 @@
     },
     {
       "key": {
+        "uuid": "ce0d6deb_d9d7f351",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T09:28:55Z",
+      "side": 1,
+      "message": "This structure doesn\u0027t even seem to be used otherwise than for getting sizeof() of it...",
+      "parentUuid": "2e58c9e4_c4ef1e14",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce0d6deb_39dd4f73",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T09:28:55Z",
+      "side": 1,
+      "message": "All the shifts and masks in this array are constant. Do we need to use array for them?\n\nMoreover, the shift is always 0 and mask is full 32-bit. Couldn\u0027t it be just an array of register offsets and then just a loop with vdpu_write_relaxed() used to write them?\n\nAlso, please define proper register offsets for VP8-specific registers at these locations, instead of using their H264-specific aliases, with meaningless names in this case.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae02f9b8_b8ef9914",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T09:28:55Z",
+      "side": 1,
+      "message": "All registers and masks are the same. Moreover, the shift is a multiple of 6, i.e.\n\nshift(x) \u003d (3 - i) * 6\n\nor\n\n#define NUM_LF_LEVELS 4\n(NUM_LF_LEVELS - 1 - i) * 6",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce0d6deb_79e7c73e",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T09:28:55Z",
+      "side": 1,
+      "message": "Just like above, but shifts are multiples of 7.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae02f9b8_f8e91110",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T09:28:55Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ef3a11b_ded7e551",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
         "patchSetId": 18
@@ -70,6 +156,40 @@
     },
     {
       "key": {
+        "uuid": "ae02f9b8_1801652f",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T09:28:55Z",
+      "side": 1,
+      "message": "vp8d_reg_write() is useful only to have arrays configuring non-consistently distributed registers. Here you can just define proper masks and shifts in register file and use normal accessors and end up with exactly the same amount of code, but clearly showing what it\u0027s doing.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ef3a11b_9ef43de6",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T09:28:55Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce0d6deb_b9c83fba",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
         "patchSetId": 18
@@ -87,6 +207,40 @@
     },
     {
       "key": {
+        "uuid": "ce0d6deb_f9e91710",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T09:28:55Z",
+      "side": 1,
+      "message": "I believe you could replace this with a normal accessors as well. Also maybe doing this in separate loop iterating only over even indices starting from 2 would be more readable?\n\nAlso this is strange that you write columns 0 and 5 only for rows 2, 4 and 6. Is this actually how the hardware works?",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ef3a11b_fee90110",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T09:28:55Z",
+      "side": 1,
+      "message": "This assignment is redundant, because the value is overwritten on next line with a non-zero value.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae02f9b8_b8c839ba",
         "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
         "patchSetId": 18
@@ -98,6 +252,41 @@
       "writtenOn": "2015-01-10T06:48:44Z",
       "side": 1,
       "message": "Formats should already be aligned.",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce0d6deb_f9d2b763",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T09:28:55Z",
+      "side": 1,
+      "message": "Then MB_WIDTH() is effectively a division by 16. I don\u0027t think we want to add just another macro, which doesn\u0027t round up, for this.",
+      "parentUuid": "ae02f9b8_b8c839ba",
+      "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ef3a11b_deeec515",
+        "filename": "drivers/media/platform/rk3288-vpu/rk3288_vpu_hw_vp8d.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T09:28:55Z",
+      "side": 1,
+      "message": "10 should be defined as a macro in regs header, next to the macro defining the bitfield.",
       "revId": "85ed8689f7b9243b8fc5de24bb1c113536d29eb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
