@@ -52,6 +52,24 @@
       "revId": "4ae0c1629ab6a4e502c9a4106fa25ee3d100936b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aeef59fe_36308003",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-01-10T03:27:36Z",
+      "side": 1,
+      "message": "Just note that this is exactly the same as current behavior anyway, because now even though the driver requests the IRQ when a device is being attached, it does so using devm_request_irq(), which means that it still might fire anywhere here, if the device is still attached, because it will be freed only after device\u0027s .remove() returns.\n\nAnyway, we can\u0027t really do too much here to prevent problems like this, because of the design of device removal in the kernel (the return value of .remove() is not even checked) and the IOMMU API (shouldn\u0027t iommu_del() clean up things fully?).\n\nAs for setting is_powered to false, maybe instead we could just drop the devm_ from request_irq() and simply free it manually before calling iommu_del()?",
+      "parentUuid": "0ef945d6_43334612",
+      "revId": "4ae0c1629ab6a4e502c9a4106fa25ee3d100936b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
