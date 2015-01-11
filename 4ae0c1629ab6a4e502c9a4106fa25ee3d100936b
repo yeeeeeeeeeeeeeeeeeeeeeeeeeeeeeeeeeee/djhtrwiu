@@ -70,6 +70,24 @@
       "revId": "4ae0c1629ab6a4e502c9a4106fa25ee3d100936b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eee1533_fffa9f18",
+        "filename": "drivers/iommu/rockchip-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-11T23:56:22Z",
+      "side": 1,
+      "message": "Yes, it does not look like we can clean up properly given current API... Maybe we should simply disallow unbinding/module removal by omitting remove(), module exit routine and setting driver.suppress_bind_attrs \u003d true.",
+      "parentUuid": "aeef59fe_36308003",
+      "revId": "4ae0c1629ab6a4e502c9a4106fa25ee3d100936b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
