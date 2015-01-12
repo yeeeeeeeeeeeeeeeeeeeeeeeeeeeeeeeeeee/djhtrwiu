@@ -1804,6 +1804,13 @@ struct rt5677_priv {
 	int irq;
 
 	int (*set_dsp_vad)(struct snd_soc_codec *codec, bool on);
+
+	/* Firmware debug ring buffer */
+	struct delayed_work debug_work;
+	u32 debug_print_num_read;
+	u32 debug_buffer_wp_off;
+	u32 debug_buffer_off;
+	u32 debug_buffer_size;
 };
 
 int rt5677_sel_asrc_clk_src(struct snd_soc_codec *codec,
