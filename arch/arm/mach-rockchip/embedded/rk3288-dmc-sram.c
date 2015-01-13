@@ -412,7 +412,7 @@ static void ddr_move_to_access_state(u32 ch)
 		}
 	}
 	/* de_hw_wakeup :enable auto sr if sr_idle != 0 */
-	__raw_writel(UPCTL_C_ACTIVE_IN(0, ch), p_grf_reg + GRF_SOC_CON0);
+	__raw_writel(UPCTL_C_ACTIVE_IN(1, ch), p_grf_reg + GRF_SOC_CON0);
 }
 
 static void ddr_move_to_config_state(u32 ch)
@@ -896,7 +896,7 @@ static void ddr_adjust_config(u32 ch)
 	/* CKDV=00 */
 	dmc_io_and(~(0x3 << 12), p_phy_reg + DDR_PUBL_PGCR);
 	/* enable the hardware low-power interface */
-	dmc_io_or(HW_LOW_POWER_EN(1), p_ddr_reg + DDR_PCTL_SCFG);
+	dmc_io_or(HW_LOW_POWER_EN(0), p_ddr_reg + DDR_PCTL_SCFG);
 
 	if (__raw_readl(p_ddr_reg + DDR_PCTL_PPCFG) & 1) {
 		dmc_io_and(~(1), p_phy_reg + DDR_PUBL_DX2GCR);
@@ -964,17 +964,16 @@ static void dmc_set_rate_in_sram(void *arg)
 
 	dmc_sram_init(dmc);
 	/*
-	 * Turn off instruction/data prefetch so we don't load junk when the
-	 * memory controller is being reset
+	 * Turn off branch prediction and prefetch so we don't load junk when
+	 * the memory controller is being reset
 	 */
+	dsb();
 	cr = get_cr();
 	set_cr(cr & ~CR_Z);
 	auxcr = get_auxcr();
 	set_auxcr(auxcr & ~AUXCR_PREFETCH_MASK);
-	dsb();
-	isb();
-	/* read the need register to confirm TLB cached */
-	for (n = 0; n < (64 * 1024) / 4096; n++) {
+	/* read the need register and sram to confirm TLB cached */
+	for (n = 0; n < 4; n++) {
 		n = readl(g_dmc_sram.sram + n * 4096);
 		barrier();
 	}
@@ -1018,12 +1017,11 @@ static void dmc_set_rate_in_sram(void *arg)
 		}
 	}
 
+	deidle_port(clk_gate, deidle_req);
 	/* Restore cr and auxcr registers to previous values. */
 	set_cr(cr);
 	set_auxcr(auxcr);
-	isb();
 	dmc->cur_freq = g_dmc_sram.cur_freq;
-	deidle_port(clk_gate, deidle_req);
 }
 
 static struct dmc_regtiming *dmc_get_regtiming_addr(void)

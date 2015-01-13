@@ -343,8 +343,8 @@ static int rk3288_dmcfreq_probe(struct platform_device *pdev)
 	dmcfreq.ondemand_data.downdifferential = DMC_DOWNDIFFERENTIAL;
 	dmcfreq.devfreq = devfreq_add_device(dmcfreq.clk_dev,
 					     &rk3288_devfreq_dmc_profile,
-					     "simple_ondemand",
-					     &dmcfreq.ondemand_data);
+					     "userspace",
+					     NULL);
 	if (IS_ERR(dmcfreq.devfreq))
 		return PTR_ERR(dmcfreq.devfreq);
 

@@ -247,6 +247,7 @@ void __init rockchip_clk_register_branches(
 					list->div_flags, &clk_lock);
 			break;
 		case branch_fraction_divider:
+			flags |= CLK_IGNORE_UNUSED;
 			clk = rockchip_clk_register_frac_branch(list->name,
 				list->parent_names, list->num_parents,
 				reg_base, list->muxdiv_offset, list->div_flags,
@@ -255,6 +256,7 @@ void __init rockchip_clk_register_branches(
 			break;
 		case branch_gate:
 			flags |= CLK_SET_RATE_PARENT;
+			flags |= CLK_IGNORE_UNUSED;
 
 			clk = clk_register_gate(NULL, list->name,
 				list->parent_names[0], flags,
@@ -262,6 +264,7 @@ void __init rockchip_clk_register_branches(
 				list->gate_shift, list->gate_flags, &clk_lock);
 			break;
 		case branch_composite:
+			flags |= CLK_IGNORE_UNUSED;
 			clk = rockchip_clk_register_branch(list->name,
 				list->parent_names, list->num_parents,
 				reg_base, list->muxdiv_offset, list->mux_shift,

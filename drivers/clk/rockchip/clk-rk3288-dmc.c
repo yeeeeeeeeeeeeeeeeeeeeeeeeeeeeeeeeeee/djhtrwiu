@@ -8,12 +8,14 @@
 */
 
 #include <asm/cacheflush.h>
+#include <asm/tlbflush.h>
 
 #include <linux/clk.h>
 #include <linux/clk-provider.h>
 #include <linux/clkdev.h>
 #include <linux/cpu.h>
 #include <linux/cpufreq.h>
+#include <linux/delay.h>
 #include <linux/err.h>
 #include <linux/hrtimer.h>
 #include <linux/io.h>
@@ -277,8 +279,8 @@ static const u16 ddr3_trc_tfaw[] = {
 #define DDR3_TRFC_512MBIT	90	/* ns */
 #define DDR3_TRFC_1GBIT		110	/* ns */
 #define DDR3_TRFC_2GBIT		160	/* ns */
-#define DDR3_TRFC_4GBIT		300	/* ns */
-#define DDR3_TRFC_8GBIT		350	/* ns */
+#define DDR3_TRFC_4GBIT		234	/* ns */
+#define DDR3_TRFC_8GBIT		234	/* ns */
 #define DDR3_TRTW		2	/* register min valid value */
 #define DDR3_TRAS		37	/* tRAS,37.5ns(400MHz) 37.5ns(533MHz) */
 #define DDR3_TRRD		10	/* tRRD = max(4nCK, 10ns) */
@@ -987,10 +989,14 @@ static int dmc_cpufreq_policy_notifier(struct notifier_block *nb,
 static int dmc_cpufreq_apply_set_min(struct rk3288_dmcclk *dmc)
 {
 	struct cpufreq_policy policy;
+	int ret;
 
 	dmc->cpufreq_notify_device.updating = true;
-	if (!cpufreq_get_policy(&policy, 0))
-		cpufreq_update_policy(0);
+	if (!cpufreq_get_policy(&policy, 0)) {
+		ret = cpufreq_update_policy(0);
+		if (ret)
+			printk("Hello %s %d\n", __func__, ret);
+	}
 
 	dmc->cpufreq_notify_device.updating = false;
 	return 0;
@@ -1013,7 +1019,7 @@ static int dmc_cpufreq_apply_get_limit(unsigned long *cpufreq_min,
 static const u32 cpu_stack_idx[4][4] = {
 	{3, 0, 1, 2},
 	{2, 3, 0, 1},
-	{2, 1, 3, 0},
+	{1, 2, 3, 0},
 	{0, 1, 2, 3},
 };
 
@@ -1022,18 +1028,23 @@ static void pause_cpu(void *info)
 	struct rk3288_dmcclk *dmc = (struct rk3288_dmcclk *)info;
 	unsigned int cpu = raw_smp_processor_id();
 	struct rockchip_dmc_sram_params *params = dmc->sram_params;
+	unsigned long flags;
 
+	local_irq_save(flags);
 	call_with_stack(params->pause_cpu_in_sram,
 			(void *)cpu,
 			(void *)(dmc->sram_stack -
 				 cpu_stack_idx[params->get_major_cpu()][cpu] *
 				 PAUSE_CPU_STACK_SIZE));
+	local_irq_restore(flags);
 }
 
 static void dmc_set_rate(struct rk3288_dmcclk *dmc)
 {
 	struct rockchip_dmc_sram_params *params = dmc->sram_params;
 
+	flush_tlb_all();
+	isb();
 	call_with_stack(params->dmc_set_rate_in_sram,
 			(void *)dmc,
 			(void *)(dmc->sram_stack - (3 * PAUSE_CPU_STACK_SIZE)));
@@ -1156,9 +1167,9 @@ static int ddr_change_freq(struct rk3288_dmcclk *dmc)
 	int ret;
 	unsigned long cpufreq_min_val, cpufreq_max_val;
 
-	ret = dmc_pclk_ptcl_publ_enable(dmc);
+	/*ret = dmc_pclk_ptcl_publ_enable(dmc);
 	if (ret < 0)
-		return ret;
+		return ret;*/
 
 	/* ddr get parameter */
 	switch (dmc->ddr_type) {
@@ -1181,13 +1192,14 @@ static int ddr_change_freq(struct rk3288_dmcclk *dmc)
 	dmc_cpufreq_apply_get_limit(&cpufreq_min_val, &cpufreq_max_val);
 	dmc->cpufreq_notify_device.min_freq = cpufreq_max_val;
 	dmc_cpufreq_apply_set_min(dmc);
+	mdelay(1);
 
 	ret = dmc_set_rate_single_cpu(dmc);
 
 	/* restore cpu frequency apply minimum */
 	dmc->cpufreq_notify_device.min_freq = cpufreq_min_val;
 	dmc_cpufreq_apply_set_min(dmc);
-	dmc_pclk_ptcl_publ_disable(dmc);
+	/*dmc_pclk_ptcl_publ_disable(dmc);*/
 	return ret;
 }
 
