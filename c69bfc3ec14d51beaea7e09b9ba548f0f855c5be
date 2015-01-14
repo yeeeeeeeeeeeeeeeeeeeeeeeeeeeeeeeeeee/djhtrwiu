@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee64f1c9_80fb1ad0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-14T23:21:54Z",
+      "side": 1,
+      "message": "no longer dw_mmc, actually.\n\nI\u0027ll fix it, though.",
+      "revId": "c69bfc3ec14d51beaea7e09b9ba548f0f855c5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
