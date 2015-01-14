@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e26419e_6c81af8c",
+        "filename": "drivers/mmc/core/sdio_irq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-14T19:06:27Z",
+      "side": 1,
+      "message": "Should probably squash https://chromium-review.googlesource.com/177501 in here, just to be safe.",
+      "revId": "b1c9b620f0c7036a6fe79b3ed1d0379f82cb28c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e1dc54d_a3c3ba6a",
+        "filename": "drivers/mmc/host/dw_mmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2727,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-14T19:06:27Z",
+      "side": 1,
+      "message": "In 3.14 dw_mmc actually uses mmc_of_parse().  Can we move this there so all controllers can take advantage of it?\n\nIdeally Documentation/devicetree/bindings/mmc/mmc.txt could be updated, too.",
+      "revId": "b1c9b620f0c7036a6fe79b3ed1d0379f82cb28c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
