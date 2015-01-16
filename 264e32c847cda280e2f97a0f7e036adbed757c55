@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cb71dfc8_7ce675c2",
+        "filename": "arch/arm/boot/dts/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-16T07:24:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae0af911_181ac514",
+      "revId": "264e32c847cda280e2f97a0f7e036adbed757c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ef89d38_c0890088",
         "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-01-05T16:17:38Z",
       "side": 1,
       "message": "Do we need to remove the SBS battery from veyron?",
+      "revId": "264e32c847cda280e2f97a0f7e036adbed757c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b940fff_9d790332",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-16T07:24:45Z",
+      "side": 1,
+      "message": "here \u003chttps://chromium-review.googlesource.com/#/c/241390/\u003e",
+      "parentUuid": "4ef89d38_c0890088",
       "revId": "264e32c847cda280e2f97a0f7e036adbed757c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "cbbf1f8b_49c2e1ca",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-16T07:24:45Z",
+      "side": 1,
+      "message": "just copy from ../v3.8/arch/arm/boot/dts/tegra124-venice2.dts",
+      "parentUuid": "ae0af911_f8fef13a",
+      "revId": "264e32c847cda280e2f97a0f7e036adbed757c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae0af911_d8fb2d49",
         "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2015-01-05T16:17:38Z",
       "side": 1,
       "message": "Did you really measure, or did you copy/paste?",
+      "revId": "264e32c847cda280e2f97a0f7e036adbed757c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cbbf1f8b_c92c9106",
+        "filename": "arch/arm/boot/dts/rk3288-minnie-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-01-16T07:24:45Z",
+      "side": 1,
+      "message": "I just copy from somewhere, so remove it",
+      "parentUuid": "ae0af911_d8fb2d49",
       "revId": "264e32c847cda280e2f97a0f7e036adbed757c55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
