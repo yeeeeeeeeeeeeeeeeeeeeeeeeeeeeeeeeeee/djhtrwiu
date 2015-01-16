@@ -44,3 +44,5 @@
 			&sdmmc_bus4>;
 	disable-wp;
 };
+
+#include "cros-ec-sbs.dtsi"

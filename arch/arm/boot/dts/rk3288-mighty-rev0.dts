@@ -104,3 +104,5 @@
 		};
 	};
 };
+
+#include "cros-ec-sbs.dtsi"

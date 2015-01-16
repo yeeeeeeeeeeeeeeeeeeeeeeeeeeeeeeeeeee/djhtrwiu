@@ -191,3 +191,5 @@
 		wakeup-source;
 	};
 };
+
+#include "cros-ec-sbs.dtsi"

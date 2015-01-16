@@ -13,10 +13,6 @@
 #include "rk3288.dtsi"
 
 / {
-	aliases {
-		i2c20 = &i2c20;
-	};
-
 	memory {
 		reg = <0x0 0x80000000>;
 	};
@@ -369,20 +365,6 @@
 		pinctrl-0 = <&ec_int>;
 		reg = <0>;
 		google,cros-ec-spi-pre-delay = <30>;
-
-		i2c20: i2c-tunnel {
-			compatible = "google,cros-ec-i2c-tunnel";
-			google,remote-bus = <0>;
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			battery: sbs-battery@b {
-				compatible = "sbs,sbs-battery";
-				reg = <0xb>;
-				sbs,i2c-retry-count = <2>;
-				sbs,poll-retry-count = <1>;
-			};
-		};
 	};
 };
 
