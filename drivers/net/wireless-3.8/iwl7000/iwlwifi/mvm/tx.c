@@ -69,6 +69,8 @@
 #include "iwl-eeprom-parse.h"
 #include "mvm.h"
 #include "sta.h"
+#include "iwl-io.h"
+#include "iwl-prph.h"
 
 /*
  * Sets most of the Tx cmd's fields
@@ -143,6 +145,11 @@ static void iwl_mvm_set_tx_cmd(struct iwl_mvm *mvm, struct sk_buff *skb,
 	tx_cmd->len = cpu_to_le16((u16)skb->len);
 	tx_cmd->next_frame_len = 0;
 	tx_cmd->life_time = cpu_to_le32(TX_CMD_LIFE_TIME_INFINITE);
+	if (ieee80211_is_mgmt(fc))
+		tx_cmd->life_time =
+			cpu_to_le32(iwl_read_prph(mvm->trans,
+						  DEVICE_SYSTEM_TIME_REG) +
+				    300000);
 	tx_cmd->sta_id = sta_id;
 }
 
