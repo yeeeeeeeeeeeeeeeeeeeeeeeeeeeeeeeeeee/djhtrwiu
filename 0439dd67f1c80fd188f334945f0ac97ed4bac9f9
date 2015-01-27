@@ -34,6 +34,24 @@
       "revId": "0439dd67f1c80fd188f334945f0ac97ed4bac9f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97f1cf52_e0f52254",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-01-27T01:40:21Z",
+      "side": 1,
+      "message": "ah ok! Awesome -- thanks!",
+      "parentUuid": "b7ec137b_b51998f3",
+      "revId": "0439dd67f1c80fd188f334945f0ac97ed4bac9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
