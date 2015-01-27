@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37f82338_40e85004",
+        "filename": "arch/arm/mach-rockchip/cpuidle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-27T18:32:38Z",
+      "side": 1,
+      "message": "If you implement remove() call (which you should be able to do since cpuidle provides cpuidle_unregister() call) then you can simply unbind the device from the driver and CPU won\u0027t idle anymore. This way you do not need to recompile kernel.\n\nAlso, why are we overriding ARM_CPUIDLE_WFI_STATE? None of the other cpuidle drivers do that. Instead they have the default settings for the first state and define second deeper state that is custom, with proper exit latency, residency, etc.",
+      "revId": "016ba01842cd41e6d9942dcab0aa5241fdfe216e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d710a740_5a65d5ab",
+        "filename": "arch/arm/mach-rockchip/cpuidle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-01-27T18:32:38Z",
+      "side": 1,
+      "message": "Why not make it module? As far as I can tell it is possible to unregister cpuidle driver.",
+      "revId": "016ba01842cd41e6d9942dcab0aa5241fdfe216e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
