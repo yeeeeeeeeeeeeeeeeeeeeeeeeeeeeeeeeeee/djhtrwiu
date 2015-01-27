@@ -16,6 +16,24 @@
       "revId": "0439dd67f1c80fd188f334945f0ac97ed4bac9f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7ec137b_b51998f3",
+        "filename": "drivers/char/ramoops.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-01-27T01:38:46Z",
+      "side": 1,
+      "message": "oh, %n is a special sscanf directive that consumes nothing from the input stream. It just saves the number of characters read so far to a int*",
+      "parentUuid": "4b232f8e_083d87ad",
+      "revId": "0439dd67f1c80fd188f334945f0ac97ed4bac9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
