@@ -75,7 +75,7 @@ static int udl_trim_hline(const u8 *bback, const u8 **bfront, int *width_bytes)
 }
 #endif
 
-static inline u16 pixel32_to_be16p(const uint8_t *pixel)
+static inline u16 pixel32_to_pixel16(const uint8_t *pixel)
 {
 	uint32_t pix = *(uint32_t *)pixel;
 	u16 retval;
@@ -84,6 +84,16 @@ static inline u16 pixel32_to_be16p(const uint8_t *pixel)
 		   ((pix >> 5) & 0x07e0) |
 		   ((pix >> 8) & 0xf800));
 	return retval;
+}
+
+static inline u16 get_pixel16(const uint8_t *pixel, int bpp)
+{
+	u16 pixel16 = 0;
+	if (bpp == 2)
+		pixel16 = *(uint16_t *)pixel;
+	else if (bpp == 4)
+		pixel16 = pixel32_to_pixel16(pixel);
+	return pixel16;
 }
 
 /*
@@ -130,6 +140,7 @@ static void udl_compress_hline16(
 		uint8_t *cmd_pixels_count_byte = NULL;
 		const u8 *raw_pixel_start = NULL;
 		const u8 *cmd_pixel_start, *cmd_pixel_end = NULL;
+		uint16_t pixel16;
 
 		prefetchw((void *) cmd); /* pull in one cache line at least */
 
@@ -149,29 +160,29 @@ static void udl_compress_hline16(
 			min((int)(pixel_end - pixel) / bpp,
 			    (int)(cmd_buffer_end - cmd) / 2))) * bpp;
 
-		prefetch_range((void *) pixel, (cmd_pixel_end - pixel) * bpp);
+		prefetch_range((void *) pixel, cmd_pixel_end - pixel);
+		pixel16 = get_pixel16(pixel, bpp);
 
 		while (pixel < cmd_pixel_end) {
 			const u8 * const repeating_pixel = pixel;
+			const uint16_t repeating_pixel16 = pixel16;
 
-			if (bpp == 2)
-				*(uint16_t *)cmd = cpu_to_be16p((uint16_t *)pixel);
-			else if (bpp == 4)
-				*(uint16_t *)cmd = cpu_to_be16(pixel32_to_be16p(pixel));
+			*(uint16_t *)cmd = cpu_to_be16(pixel16);
 
 			cmd += 2;
 			pixel += bpp;
 
-			if (unlikely((pixel < cmd_pixel_end) &&
-				     (!memcmp(pixel, repeating_pixel, bpp)))) {
+			while (pixel < cmd_pixel_end) {
+				pixel16 = get_pixel16(pixel, bpp);
+				if (pixel16 != repeating_pixel16)
+					break;
+				pixel += bpp;
+			}
+
+			if (unlikely(pixel > repeating_pixel + bpp)) {
 				/* go back and fill in raw pixel count */
 				*raw_pixels_count_byte = (((repeating_pixel -
 						raw_pixel_start) / bpp) + 1) & 0xFF;
-
-				while ((pixel < cmd_pixel_end)
-				       && (!memcmp(pixel, repeating_pixel, bpp))) {
-					pixel += bpp;
-				}
 
 				/* immediately after raw data is repeat byte */
 				*cmd++ = (((pixel - repeating_pixel) / bpp) - 1) & 0xFF;
