@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "37c2e31e_701a2e9e",
+        "filename": "arch/arm/mach-rockchip/cpuidle.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-01-28T23:48:10Z",
+      "side": 1,
+      "message": "I think that Rockchip is effectively working around the fact that the individual core clocks are not gated when the cores are in WFI.  If I understand the email thread I was on properly, that ought to have been done.\n\n...other than adding an extra clock divider their state is effectively the same as WFI, so it really has no extra latency.\n\nEventually we need to get a proper CPUIdle driver, but apparently we get a little bit of power savings with this one, so maybe worth doing?",
+      "parentUuid": "17a15f5e_1ce735ee",
+      "revId": "016ba01842cd41e6d9942dcab0aa5241fdfe216e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d710a740_5a65d5ab",
         "filename": "arch/arm/mach-rockchip/cpuidle.c",
         "patchSetId": 1
