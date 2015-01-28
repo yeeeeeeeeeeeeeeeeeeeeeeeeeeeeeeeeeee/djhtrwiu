@@ -844,7 +844,9 @@ void pm_genpd_poweroff_unused(void)
 
 static int __init genpd_poweroff_unused(void)
 {
+#if 0
 	pm_genpd_poweroff_unused();
+#endif
 	return 0;
 }
 late_initcall(genpd_poweroff_unused);
