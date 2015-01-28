@@ -159,18 +159,6 @@ static irqreturn_t axd_irq(int irq, void *data)
 	unsigned long flags;
 	int i, ret;
 
-	/*
-	 * int_status is ioremapped() which means it could page fault. When axd
-	 * is running on the same core as the host, holding lock2 would disable
-	 * exception handling in that core which means a page fault would stuff
-	 * host thread executing the driver. We do a double read here to ensure
-	 * that we stall until the memory access is done before lock2 is
-	 * acquired, hence ensuring that any page fault is handled outside lock2
-	 * region.
-	*/
-	int_status = ioread32(&cmd->message->int_status);
-	int_status = ioread32(&cmd->message->int_status);
-
 	axd_platform_irq_ack();
 	flags = axd_platform_lock();
 	int_status = ioread32(&cmd->message->int_status);
