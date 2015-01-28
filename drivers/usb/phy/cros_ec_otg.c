@@ -23,6 +23,9 @@
 #include <linux/of.h>
 #include <linux/platform_device.h>
 #include <linux/usb/otg.h>
+#include <linux/workqueue.h>
+
+#define CROS_EC_OTG_POLLING_DELAY msecs_to_jiffies(1000)
 
 enum cros_ec_otg_data_role {
 	DATA_ROLE_UFP = 0,
@@ -30,8 +33,13 @@ enum cros_ec_otg_data_role {
 };
 
 struct cros_ec_otg {
+	struct device *dev;
 	struct cros_ec_device *ec;
 	struct usb_phy phy;
+	struct delayed_work poll_work;
+	struct workqueue_struct *poll_workqueue;
+
+	int role;
 };
 
 /**
@@ -155,6 +163,31 @@ static int cros_ec_otg_set_host(struct usb_otg *otg, struct usb_bus *host)
 	return 0;
 }
 
+static void cros_ec_otg_check(struct work_struct *work)
+{
+	struct cros_ec_otg *cros_otg = container_of(to_delayed_work(work),
+						    struct cros_ec_otg,
+						    poll_work);
+	struct device *dev = cros_otg->dev;
+	struct cros_ec_device *ec = cros_otg->ec;
+	int err;
+	int role;
+
+	err = cros_ec_otg_get_role(dev, ec, 0, &role);
+	if (err)
+		dev_err(dev, "failed getting role err = %d\n", err);
+
+	if (cros_otg->role != role) {
+		dev_info(dev, "role switch! role = %s\n",
+			 role == DATA_ROLE_UFP ? "UFP" : "DFP");
+		cros_otg->role = role;
+	}
+
+	/* requeue */
+	queue_delayed_work(cros_otg->poll_workqueue,
+			   &cros_otg->poll_work,
+			   CROS_EC_OTG_POLLING_DELAY);
+}
 
 static ssize_t cros_ec_otg_show_role(struct device *dev,
 				     struct device_attribute *attr,
@@ -193,6 +226,7 @@ static int cros_ec_otg_probe(struct platform_device *pdev)
 	struct usb_otg *otg;
 	int numports = 0;
 	int ret = 0;
+	int role;
 
 	ret = cros_ec_pd_get_num_ports(dev, ec, &numports);
 	if (ret) {
@@ -214,6 +248,7 @@ static int cros_ec_otg_probe(struct platform_device *pdev)
 	if (!otg)
 		return -ENOMEM;
 
+	cros_otg->dev = dev;
 	cros_otg->ec = ec;
 
 	cros_otg->phy.dev = &pdev->dev;
@@ -235,6 +270,20 @@ static int cros_ec_otg_probe(struct platform_device *pdev)
 	/* create sysfs group for development */
 	if (sysfs_create_group(&pdev->dev.kobj, &cros_ec_otg_sysfs_group))
 		dev_err(dev, "error creating sysfs entries.\n");
+
+	ret = cros_ec_otg_get_role(dev, ec, 0, &role);
+	if (ret) {
+		dev_err(dev, "failed getting role ret = %d\n", ret);
+		return ret;
+	}
+	cros_otg->role = role;
+
+	/* Poll for data role state periodically */
+	INIT_DELAYED_WORK(&cros_otg->poll_work, cros_ec_otg_check);
+	cros_otg->poll_workqueue = create_singlethread_workqueue("cros_otg");
+	queue_delayed_work(cros_otg->poll_workqueue,
+			   &cros_otg->poll_work,
+			   CROS_EC_OTG_POLLING_DELAY);
 
 	return 0;
 }
