@@ -169,6 +169,7 @@ static void resource_dep_clear(void *callback_parameter, void *callback_extra_pa
 #ifdef CONFIG_DRM_DMA_SYNC
 static void resv_resource_dep_clear(struct drm_reservation_cb *rcb, void *callback_parameter)
 {
+	printk("DDD Mali dep clear\n");
 	resource_dep_clear(callback_parameter, NULL);
 }
 #endif
@@ -284,6 +285,7 @@ static void kbase_atom_release_sync(struct kbase_jd_atom *katom)
 #elif defined(CONFIG_DRM_DMA_SYNC)
 	/* clean up rcb in case context was zapped and callback wasn't called */
 	drm_reservation_cb_fini(&katom->rcb);
+	printk("DDD mali signaling fence:%p\n", katom->rendered_fence);
 	drm_fence_signal_and_put(&katom->rendered_fence);
 #endif
 }
@@ -427,6 +429,12 @@ static int reservation_sync(struct kbase_jd_atom *katom,
 			return ret;
 		}
 	}
+	{
+		int i;
+		for (i = 0; i < katom->rcb.num_fence_cbs; i++) {
+			printk("DDD mali waiting for %d fence:%p\n", i, katom->rcb.fence_cbs[i]->fence);
+		}
+	}
 	drm_reservation_cb_done(&katom->rcb);
 
 	for (r = 0; r < num_resvs; r++) {
@@ -436,6 +444,7 @@ static int reservation_sync(struct kbase_jd_atom *katom,
 		else
 			reservation_object_add_shared_fence(resvs[r],
 							katom->rendered_fence);
+		printk("DDD mali adding fence:%p to resv:%p\n", katom->rendered_fence, resvs[r]);
 	}
 	drm_unlock_reservations(resvs, num_resvs, &ww_ctx);
 	kbase_jd_kds_waiters_add(katom);
@@ -577,6 +586,7 @@ static mali_error kbase_jd_pre_external_resources(struct kbase_jd_atom *katom, c
 						resvs, excl_resvs_bitmap,
 						&num_resvs,
 						!!(res->ext_resource & BASE_EXT_RES_ACCESS_EXCLUSIVE));
+					printk("DDD Mali waiting for %u: extres:%llX FB:%d %s resv:%p\n", res_no, (res->ext_resource & ~BASE_EXT_RES_ACCESS_EXCLUSIVE), reg->alloc->imported.umm.dma_buf->fb_id, (res->ext_resource & BASE_EXT_RES_ACCESS_EXCLUSIVE)?"RW":"RO",resv);
 				}
 #endif
 				reg->alloc->imported.umm.current_mapping_usage_count++;

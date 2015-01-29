@@ -129,6 +129,7 @@ struct dma_buf {
 	const char *exp_name;
 	struct list_head list_node;
 	void *priv;
+	int fb_id;
 	struct reservation_object *resv;
 };
 

@@ -602,6 +602,7 @@ static bool vop_win_update_needs_vblank(struct vop_win *vop_win,
 					struct drm_framebuffer *fb,
 					struct drm_pending_vblank_event *event)
 {
+	WARN_ON(vop_win->pending_fb);
 	return event || (vop_win->front_fb && vop_win->front_fb != fb);
 }
 
@@ -642,6 +643,14 @@ static void vop_win_update(struct vop_win *vop_win)
 #ifdef CONFIG_DRM_DMA_SYNC
 	if (vop_win->pending_fence ||
 	    vop_win->front_fb != vop_win->pending_fb) {
+		if (vop_win->base.type == DRM_PLANE_TYPE_PRIMARY
+		    || vop_win->base.type == DRM_PLANE_TYPE_OVERLAY)
+			printk("DDD display %s signal fence:%p curr FB:%d pend FB:%d pend fence:%p\n",
+				vop_win->base.type == DRM_PLANE_TYPE_OVERLAY?"OVERLAY":"PRIMARY",
+				vop_win->fence,
+				vop_win->front_fb ? vop_win->front_fb->base.id : -1,
+				vop_win->pending_fb ? vop_win->pending_fb->base.id : -1,
+				vop_win->pending_fence);
 		drm_fence_signal_and_put(&vop_win->fence);
 		vop_win->fence = vop_win->pending_fence;
 		vop_win->pending_fence = NULL;
@@ -676,6 +685,11 @@ static void vop_win_update_commit(struct vop_win *vop_win, bool needs_vblank)
 	VOP_WIN_SET(vop, win, format, format);
 	VOP_WIN_SET(vop, win, yrgb_vir, y_vir_stride);
 	VOP_WIN_SET(vop, win, yrgb_mst, vop_win->pending_yrgb_mst);
+	if (vop_win->base.type == DRM_PLANE_TYPE_PRIMARY
+	    || vop_win->base.type == DRM_PLANE_TYPE_OVERLAY)
+		printk("DDD displaying %s PLANE:%p FB:%d %llX %s\n",
+			vop_win->base.type == DRM_PLANE_TYPE_OVERLAY?"OVERLAY":"PRIMARY",
+			vop_win, fb?fb->base.id:-1, (u64)vop_win->pending_yrgb_mst, needs_vblank?"NEEDS VBLANK":"NO VBLANK");
 	VOP_WIN_SET(vop, win, act_info, vop_win->pending_dsp_info);
 	VOP_WIN_SET(vop, win, dsp_info, vop_win->pending_dsp_info);
 	VOP_WIN_SET(vop, win, dsp_st, vop_win->pending_dsp_st);
@@ -744,8 +758,15 @@ static int vop_win_update_sync(struct vop_win *vop_win,
 		DRM_ERROR("Adding reservation to callback failed: %d.\n", ret);
 		goto err_fence;
 	}
+	{
+		int i;
+		for (i = 0; i < vop_win->rcb.num_fence_cbs; i++) {
+			printk("DDD display waiting for %d fence:%p\n", i, vop_win->rcb.fence_cbs[i]->fence);
+		}
+	}
 	drm_reservation_cb_done(&vop_win->rcb);
 	reservation_object_add_shared_fence(resv, vop_win->pending_fence);
+	printk("DDD display adding fence:%p to resv:%p FB:%d\n", vop_win->pending_fence, resv, vop_win->pending_fb?vop_win->pending_fb->base.id:-1);
 	ww_mutex_unlock(&resv->lock);
 	return 0;
 err_fence:
@@ -870,6 +891,8 @@ static int vop_update_plane_event(struct drm_plane *plane,
 	vop_win->pending_dsp_info = dsp_info;
 
 	if (vop_win_update_needs_sync(vop_win, fb, obj->dma_buf)) {
+		obj->dma_buf->fb_id = fb?fb->base.id:-1;
+		printk("DDD display waiting for %llX FB:%d resv:%p\n", (u64)rk_obj->dma_addr, fb?fb->base.id:-1, obj->dma_buf->resv);
 		ret = vop_win_update_sync(vop_win, obj->dma_buf->resv,
 					  needs_vblank);
 		if (ret) {
@@ -880,6 +903,11 @@ static int vop_update_plane_event(struct drm_plane *plane,
 			complete(&vop_win->completion);
 		}
 	} else {
+		if (plane->type == DRM_PLANE_TYPE_PRIMARY
+		    || plane->type == DRM_PLANE_TYPE_OVERLAY) {
+			printk("DDD calling win update %s without vblank\n",
+			       plane->type == DRM_PLANE_TYPE_OVERLAY?"OVERLAY":"PRIMARY");
+		}
 		vop_win_update_commit(vop_win, needs_vblank);
 		ret = 0;
 	}
@@ -1060,6 +1088,9 @@ static int vop_crtc_mode_set_base(struct drm_crtc *crtc, int x, int y,
 
 	crtc->x = x;
 	crtc->y = y;
+	printk("DDD set_base CRTC:%d FB:%d\n",
+		crtc->base.id,
+		crtc->primary->fb?crtc->primary->fb->base.id:-1);
 
 	ret = vop_update_primary_plane(crtc, NULL);
 	if (ret < 0) {
@@ -1091,6 +1122,7 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 	struct vop_win *vop_win = to_vop_win(crtc->primary);
 	u64 vblank_time;
 
+	printk("DDD crtc_mode_set CRTC:%d FB:%d\n", crtc->base.id, fb?fb->base.id:-1);
 	/*
 	 * Wait for any pending updates to complete before full mode set.
 	 *
@@ -1226,6 +1258,7 @@ static int vop_crtc_page_flip(struct drm_crtc *crtc,
 		return 0;
 	}
 
+	printk("DDD crtc_page_flip CRTC:%d FB:%d\n", crtc->base.id, fb?fb->base.id:-1);
 	crtc->primary->fb = fb;
 
 	ret = vop_update_primary_plane(crtc, event);

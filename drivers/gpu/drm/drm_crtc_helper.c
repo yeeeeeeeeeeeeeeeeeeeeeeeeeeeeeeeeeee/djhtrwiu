@@ -647,6 +647,8 @@ int drm_crtc_helper_set_config(struct drm_mode_set *set)
 		set->crtc->x = set->x;
 		set->crtc->y = set->y;
 		set->crtc->primary->fb = set->fb;
+		printk("DDD set_config calling set_base for FB:%d\n", set->fb?set->fb->base.id:-1);
+		dump_stack();
 		ret = crtc_funcs->mode_set_base(set->crtc,
 						set->x, set->y, save_set.fb);
 		if (ret != 0) {

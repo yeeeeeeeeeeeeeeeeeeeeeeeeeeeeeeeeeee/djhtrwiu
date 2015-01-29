@@ -2775,6 +2775,7 @@ int drm_mode_setplane(struct drm_device *dev, void *data,
 		return -ENOENT;
 	}
 
+	printk("DDD drm_mode_setplane CRTC:%d FB:%d plane:%p\n", plane_req->crtc_id, plane_req->fb_id, plane);
 	return setplane_internal(plane, plane_req->crtc_id, plane_req->fb_id,
 			plane_req->crtc_x, plane_req->crtc_y,
 			plane_req->crtc_w, plane_req->crtc_h,
