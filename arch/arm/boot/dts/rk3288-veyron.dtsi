@@ -233,6 +233,14 @@
 		regulator-boot-on;
 	};
 
+	bcm_lpm: bcm-lpm {
+		compatible = "bcm,lpm";
+		bt_dev_wake-gpios = <&gpio4 30 0>;
+		bt_host_wake-gpios = <&gpio4 31 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&bt_dev_wake &bt_host_wake>;
+	};
+
 	bt_regulator: bt-regulator {
 		/*
 		 * On the module itself this is one of these (depending
@@ -849,6 +857,15 @@
 
 		sdio0_clk: sdio0-clk {
 			rockchip,pins = <4 25 RK_FUNC_1 &pcfg_pull_none_drv_8ma>;
+		};
+		bcm-lpm {
+			bt_dev_wake: bt-dev-wake {
+				rockchip,pins = <4 30 RK_FUNC_GPIO &pcfg_output_low>;
+			};
+
+			bt_host_wake: bt-host-wake {
+				rockchip,pins = <4 31 RK_FUNC_GPIO &pcfg_pull_none>;
+			};
 		};
 	};
 
