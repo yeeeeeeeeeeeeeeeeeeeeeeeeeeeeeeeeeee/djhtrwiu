@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77d53b78_ad97495b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-02-02T23:09:54Z",
+      "side": 1,
+      "message": "Not a valid reference. I expect BUG\u003dchrome-os-partner:36182 was meant here.",
+      "revId": "e9c1c1f8872077b9a8ea21c44b5d7a125c710ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
