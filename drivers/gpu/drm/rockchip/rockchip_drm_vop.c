@@ -105,6 +105,7 @@ struct vop {
 	struct notifier_block dmc_nb;
 	struct completion dmc_completion;
 	struct completion dsp_hold_completion;
+	struct mutex enable_lock;
 
 	uint32_t *regsbak;
 	void __iomem *regs;
@@ -460,13 +461,16 @@ static void vop_enable(struct drm_crtc *crtc)
 	struct vop *vop = to_vop(crtc);
 	int ret;
 
-	if (vop->is_enabled)
+	mutex_lock(&vop->enable_lock);
+	if (vop->is_enabled) {
+		mutex_unlock(&vop->enable_lock);
 		return;
+	}
 
 	ret = clk_enable(vop->hclk);
 	if (ret < 0) {
 		dev_err(vop->dev, "failed to enable hclk - %d\n", ret);
-		return;
+		goto err_unlock;
 	}
 
 	ret = clk_enable(vop->dclk);
@@ -517,6 +521,8 @@ err_disable_dclk:
 	clk_disable(vop->dclk);
 err_disable_hclk:
 	clk_disable(vop->hclk);
+err_unlock:
+	mutex_unlock(&vop->enable_lock);
 }
 
 static void vop_disable(struct drm_crtc *crtc)
@@ -524,8 +530,11 @@ static void vop_disable(struct drm_crtc *crtc)
 	struct vop *vop = to_vop(crtc);
 	int i;
 
-	if (!vop->is_enabled)
+	mutex_lock(&vop->enable_lock);
+	if (!vop->is_enabled) {
+		mutex_unlock(&vop->enable_lock);
 		return;
+	}
 
 	/* Wait for any pending page_flip/mode_set/disable to complete */
 	for (i = 0; i < vop->data->win_size; i++) {
@@ -579,6 +588,8 @@ static void vop_disable(struct drm_crtc *crtc)
 	clk_disable(vop->dclk);
 	clk_disable(vop->aclk);
 	clk_disable(vop->hclk);
+
+	mutex_unlock(&vop->enable_lock);
 }
 
 /*
@@ -1237,15 +1248,25 @@ static int dmc_notify(struct notifier_block *nb,
 {
 	struct vop *vop = container_of(nb, struct vop, dmc_nb);
 
-	reinit_completion(&vop->dmc_completion);
+	/*
+	 * In case racing with dpms, lock to protect this context.
+	 */
+	mutex_lock(&vop->enable_lock);
 
-	WARN_ON(!vop->is_enabled);
+	if (!vop->is_enabled) {
+		mutex_unlock(&vop->enable_lock);
+		return NOTIFY_STOP;
+	}
+
+	reinit_completion(&vop->dmc_completion);
 
 	vop_line_flag_irq_enable(vop);
 
 	wait_for_completion(&vop->dmc_completion);
 
 	vop_line_flag_irq_disable(vop);
+
+	mutex_unlock(&vop->enable_lock);
 
 	return NOTIFY_STOP;
 }
@@ -1631,6 +1652,8 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 
 	spin_lock_init(&vop->reg_lock);
 	spin_lock_init(&vop->irq_lock);
+
+	mutex_init(&vop->enable_lock);
 
 	ret = devm_request_threaded_irq(dev, vop->irq, vop_isr, vop_isr_thread,
 					IRQF_SHARED, dev_name(dev), vop);
