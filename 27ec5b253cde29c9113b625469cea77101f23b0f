@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3772e358_306e6665",
+        "filename": "chromeos/config/armel/chromiumos-rockchip.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2015-02-02T08:33:26Z",
+      "side": 1,
+      "message": "I think all the \u0027y\u0027 in \u003chttps://chromium-review.googlesource.com/#/c/238681/\u003e can change to \u0027m\u0027. and\nchromiumos-arm.flavour.config need change too.",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 21
+      },
+      "revId": "27ec5b253cde29c9113b625469cea77101f23b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
