@@ -17,6 +17,7 @@
 #include <linux/device.h>
 #include <linux/io.h>
 #include <linux/irqchip/mips-gic.h>
+#include <linux/spinlock.h>
 
 #include <asm/cpu-features.h>
 #include <asm/hazards.h>
@@ -27,17 +28,32 @@
 #include "axd_module.h"
 #include "axd_platform.h"
 
+static unsigned int axd_irqnum;
 static unsigned int axd_irq;
 static unsigned int axd_vpe;
+static spinlock_t lock;
+static unsigned long smpirqflags;
 
 void axd_platform_init(struct axd_dev *axd)
 {
 	unsigned int val;
 	unsigned long irqflags;
 	unsigned long mtflags;
+	struct cpumask cpumask;
 
+	axd_irqnum = axd->irqnum;
 	axd_irq = axd->axd_irq;
 	axd_vpe = axd->vpe;
+	spin_lock_init(&lock);
+
+	/*
+	 * ensure axd irq runs on cpu 0 only as it's the only one that can use
+	 * MT to communicate with AXD
+	 */
+	cpumask_clear(&cpumask);
+	cpumask_set_cpu(0, &cpumask);
+	irq_set_affinity(axd_irqnum, &cpumask);
+
 
 #ifdef CONFIG_HOTPLUG_CPU
 	/*
@@ -211,14 +227,65 @@ void axd_platform_kick(void)
 	local_irq_restore(irqflags);
 }
 
+static void axd_smp_platform_lock(void *info)
+{
+	unsigned long *flags = info;
+
+	/*
+	 * prevent AXD irq handler from accessing the lock while another
+	 * processor holds it
+	 */
+	disable_irq(axd_irqnum);
+	*flags = dvpe();
+}
+
 inline unsigned long axd_platform_lock(void)
 {
+	unsigned long irqflags;
+
+	if (smp_processor_id() != 0) {
+		/* only cpu 0 can lock AXD out, so send it a message to do so */
+		unsigned long flags;
+
+		spin_lock(&lock); /* serialise other smp cpus to access the lock */
+		smp_call_function_single(0, &axd_smp_platform_lock, &flags, 1);
+		return flags;
+	}
+
+	/*
+	 * When not servicing AXD irq then another task is trying to acquire the
+	 * lock, in this case we need to acquire the spinlock without spinning
+	 * because cpu0 must keep on running to service other cpus requests..
+	 */
+	if (!in_interrupt())
+		while (!spin_trylock(&lock))
+			cpu_relax();
+
+	/* prevent other cpus from acquiring the lock while we hold it */
+	local_irq_save(irqflags);
+	smpirqflags = irqflags;
 	return dvpe();
+}
+
+static void axd_smp_platform_unlock(void *info)
+{
+	unsigned long *flags = info;
+
+	evpe(*flags);
+	enable_irq(axd_irqnum);
 }
 
 inline void axd_platform_unlock(unsigned long flags)
 {
+	if (smp_processor_id() != 0) {
+		smp_call_function_single(0, &axd_smp_platform_unlock, &flags, 1);
+		spin_unlock(&lock);
+		return;
+	}
 	evpe(flags);
+	local_irq_restore(smpirqflags);
+	if (!in_interrupt())
+		spin_unlock(&lock);
 }
 
 inline void axd_platform_irq_ack(void)
