@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c24dca3_56fa5400",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-02-03T22:02:40Z",
+      "side": 1,
+      "message": "Add MANUFACTURER and MODEL_NAME here too.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 38
+      },
+      "revId": "dc8a8c67037484caacb6349a54f311086c6ce9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc10cc40_60f466e4",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-02-03T22:02:40Z",
+      "side": 1,
+      "message": "Same with above",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 25
+      },
+      "revId": "dc8a8c67037484caacb6349a54f311086c6ce9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c24dca3_76cc30ee",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-02-03T22:02:40Z",
+      "side": 1,
+      "message": "Should be \"Texas Instruments\"",
+      "range": {
+        "startLine": 184,
+        "startChar": 35,
+        "endLine": 184,
+        "endChar": 44
+      },
+      "revId": "dc8a8c67037484caacb6349a54f311086c6ce9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c0fe024_d70e5ca9",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-02-03T22:02:40Z",
+      "side": 1,
+      "message": "We should check value of di-\u003echip and then return one of\n{ BQ27000, BQ27500, BQ27425, BQ27742 }",
+      "range": {
+        "startLine": 723,
+        "startChar": 16,
+        "endLine": 723,
+        "endChar": 26
+      },
+      "revId": "dc8a8c67037484caacb6349a54f311086c6ce9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
