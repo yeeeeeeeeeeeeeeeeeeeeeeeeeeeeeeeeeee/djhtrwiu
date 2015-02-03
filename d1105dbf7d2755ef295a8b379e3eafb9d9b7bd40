@@ -16,6 +16,24 @@
       "revId": "d1105dbf7d2755ef295a8b379e3eafb9d9b7bd40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc352cd3_326c90ef",
+        "filename": "net/netfilter/nf_conntrack_proto_tcp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1123875
+      },
+      "writtenOn": "2015-02-03T22:39:40Z",
+      "side": 1,
+      "message": "Yes, will update and change it to 0 by default",
+      "parentUuid": "f74dab10_d5ecbc19",
+      "revId": "d1105dbf7d2755ef295a8b379e3eafb9d9b7bd40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
