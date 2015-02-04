@@ -8,12 +8,14 @@
 */
 
 #include <asm/cacheflush.h>
+#include <asm/tlbflush.h>
 
 #include <linux/clk.h>
 #include <linux/clk-provider.h>
 #include <linux/clkdev.h>
 #include <linux/cpu.h>
 #include <linux/cpufreq.h>
+#include <linux/delay.h>
 #include <linux/err.h>
 #include <linux/hrtimer.h>
 #include <linux/io.h>
@@ -277,8 +279,8 @@ static const u16 ddr3_trc_tfaw[] = {
 #define DDR3_TRFC_512MBIT	90	/* ns */
 #define DDR3_TRFC_1GBIT		110	/* ns */
 #define DDR3_TRFC_2GBIT		160	/* ns */
-#define DDR3_TRFC_4GBIT		300	/* ns */
-#define DDR3_TRFC_8GBIT		350	/* ns */
+#define DDR3_TRFC_4GBIT		234	/* ns */
+#define DDR3_TRFC_8GBIT		234	/* ns */
 #define DDR3_TRTW		2	/* register min valid value */
 #define DDR3_TRAS		37	/* tRAS,37.5ns(400MHz) 37.5ns(533MHz) */
 #define DDR3_TRRD		10	/* tRRD = max(4nCK, 10ns) */
@@ -987,10 +989,14 @@ static int dmc_cpufreq_policy_notifier(struct notifier_block *nb,
 static int dmc_cpufreq_apply_set_min(struct rk3288_dmcclk *dmc)
 {
 	struct cpufreq_policy policy;
+	int ret;
 
 	dmc->cpufreq_notify_device.updating = true;
-	if (!cpufreq_get_policy(&policy, 0))
-		cpufreq_update_policy(0);
+	if (!cpufreq_get_policy(&policy, 0)) {
+		ret = cpufreq_update_policy(0);
+		if (ret)
+			printk("Hello %s %d\n", __func__, ret);
+	}
 
 	dmc->cpufreq_notify_device.updating = false;
 	return 0;
@@ -1037,6 +1043,9 @@ static void dmc_set_rate(struct rk3288_dmcclk *dmc)
 {
 	struct rockchip_dmc_sram_params *params = dmc->sram_params;
 
+	dmc->sram_params->dmc_sram_init(dmc);
+	flush_tlb_all();
+	isb();
 	call_with_stack(params->dmc_set_rate_in_sram,
 			(void *)dmc,
 			(void *)(dmc->sram_stack - (3 * PAUSE_CPU_STACK_SIZE)));
@@ -1058,7 +1067,6 @@ static int dmc_set_rate_single_cpu(struct rk3288_dmcclk *dmc)
 	int ret = 0;
 
 	cpu_maps_update_begin();
-	rockchip_dmc_lock();
 	rockchip_dmc_wait();
 	/*
 	 * We need to disable softirqs when pausing the other cpus. We deadlock
@@ -1073,7 +1081,6 @@ static int dmc_set_rate_single_cpu(struct rk3288_dmcclk *dmc)
 	 */
 	preempt_disable();
 	local_bh_disable();
-	timeout_ns = ktime_to_ns(ktime_add_ns(ktime_get(), TIMEOUT_NS));
 	this_cpu = smp_processor_id();
 	params->set_major_cpu(this_cpu);
 	params->set_major_cpu_paused(this_cpu, true);
@@ -1082,17 +1089,22 @@ static int dmc_set_rate_single_cpu(struct rk3288_dmcclk *dmc)
 	for_each_online_cpu(cpu) {
 		if (cpu == this_cpu)
 			continue;
+		timeout_ns = ktime_to_ns(ktime_add_ns(ktime_get(), TIMEOUT_NS));
 		now_ns = ktime_to_ns(ktime_get());
-		while (!params->is_cpux_paused(cpu) && (now_ns < timeout_ns)) {
+		//while (!params->is_cpux_paused(cpu) && (now_ns < timeout_ns)) {
+		while (!params->is_cpux_paused(cpu)/* && (now_ns < timeout_ns)*/) {
 			now_ns = ktime_to_ns(ktime_get());
-			cpu_relax();
+			//cpu_relax();
+			smp_mb();
 		}
+#if 0
 		if (now_ns >= timeout_ns) {
 			dev_err(dmc->dev, "pause cpu %d timeout\n", cpu);
 			params->set_major_cpu_paused(this_cpu, false);
 			ret = -EPERM;
 			goto out;
 		}
+#endif
 	}
 
 	local_irq_disable();
@@ -1103,11 +1115,28 @@ static int dmc_set_rate_single_cpu(struct rk3288_dmcclk *dmc)
 	 * longer.
 	 */
 	params->set_major_cpu_paused(this_cpu, false);
+	for_each_online_cpu(cpu) {
+		if (cpu == this_cpu)
+			continue;
+		timeout_ns = ktime_to_ns(ktime_add_ns(ktime_get(), TIMEOUT_NS));
+		now_ns = ktime_to_ns(ktime_get());
+		while (params->is_cpux_paused(cpu)/* && (now_ns < timeout_ns)*/) {
+			now_ns = ktime_to_ns(ktime_get());
+			//cpu_relax();
+			smp_mb();
+		}
+#if 0
+		if (now_ns >= timeout_ns) {
+			dev_err(dmc->dev, "resume cpu %d timeout\n", cpu);
+			ret = -EPERM;
+			goto out;
+		}
+#endif
+	}
 	local_irq_enable();
 out:
-	preempt_enable();
 	local_bh_enable();
-	rockchip_dmc_unlock();
+	preempt_enable();
 	cpu_maps_update_done();
 
 	return ret;
@@ -1161,9 +1190,9 @@ static int ddr_change_freq(struct rk3288_dmcclk *dmc)
 	int ret;
 	unsigned long cpufreq_min_val, cpufreq_max_val;
 
-	ret = dmc_pclk_ptcl_publ_enable(dmc);
+	/*ret = dmc_pclk_ptcl_publ_enable(dmc);
 	if (ret < 0)
-		return ret;
+		return ret;*/
 
 	/* ddr get parameter */
 	switch (dmc->ddr_type) {
@@ -1186,13 +1215,14 @@ static int ddr_change_freq(struct rk3288_dmcclk *dmc)
 	dmc_cpufreq_apply_get_limit(&cpufreq_min_val, &cpufreq_max_val);
 	dmc->cpufreq_notify_device.min_freq = cpufreq_max_val;
 	dmc_cpufreq_apply_set_min(dmc);
+	mdelay(1);
 
 	ret = dmc_set_rate_single_cpu(dmc);
 
 	/* restore cpu frequency apply minimum */
 	dmc->cpufreq_notify_device.min_freq = cpufreq_min_val;
 	dmc_cpufreq_apply_set_min(dmc);
-	dmc_pclk_ptcl_publ_disable(dmc);
+	/*dmc_pclk_ptcl_publ_disable(dmc);*/
 	return ret;
 }
 
@@ -1258,7 +1288,6 @@ static unsigned long rk3288_dmcclk_recalc_rate(struct clk_hw *hw,
 static long rk3288_dmcclk_round_rate(struct clk_hw *hw, unsigned long rate,
 				     unsigned long *parent_rate)
 {
-	struct rk3288_dmcclk *dmc = to_rk3288_dmcclk(hw);
 	const struct rockchip_pll_rate_table *prate;
 	unsigned long pll_rate;
 	int i;
@@ -1270,12 +1299,9 @@ static long rk3288_dmcclk_round_rate(struct clk_hw *hw, unsigned long rate,
 			break;
 	}
 
-	dmc->clkf = prate->nf;
-	dmc->clkod = prate->no;
-	dmc->clkr = prate->nr;
-	pll_rate = (24 * 1000000 / dmc->clkr) * dmc->clkf;
+	pll_rate = (24 * 1000000 / prate->nr) * prate->nf;
 	BUG_ON(pll_rate < VCO_MIN_HZ || pll_rate > VCO_MAX_HZ);
-	pll_rate = pll_rate / dmc->clkod;
+	pll_rate = pll_rate / prate->no;
 
 	return pll_rate;
 }
@@ -1284,9 +1310,22 @@ static int rk3288_dmcclk_set_rate(struct clk_hw *hw, unsigned long rate,
 				  unsigned long parent_rate)
 {
 	struct rk3288_dmcclk *dmc = to_rk3288_dmcclk(hw);
+	const struct rockchip_pll_rate_table *prate;
 	struct clk *parent;
 	u32 ret;
+	int i;
 
+	rockchip_dmc_lock();
+	/* Assuming rates are in decreasing order */
+	for (i = 0; i < ARRAY_SIZE(rk3288_dpll_rates); i++) {
+		prate = &rk3288_dpll_rates[i];
+		if (rate >= prate->rate)
+			break;
+	}
+
+	dmc->clkf = prate->nf;
+	dmc->clkod = prate->no;
+	dmc->clkr = prate->nr;
 	dmc->target_freq = rate / 1000000;
 
 	ret = ddr_change_freq(dmc);
@@ -1301,7 +1340,7 @@ static int rk3288_dmcclk_set_rate(struct clk_hw *hw, unsigned long rate,
 	 */
 	parent = clk_get_parent(hw->clk);
 	clk_get_rate(parent);
-
+	rockchip_dmc_unlock();
 	return 0;
 }
 
@@ -1328,18 +1367,19 @@ static const char *parent_clk_names[] = {
 	"pll_gpll",
 };
 
+
+struct clk_init_data dmcclk_init = {
+	.name = "dmc_clk",
+	.parent_names = parent_clk_names,
+	.num_parents = ARRAY_SIZE(parent_clk_names),
+	.ops = &rk3288_dmcclk_ops,
+	.flags = 0,
+};
 static int rk3288_register_dmcclk(struct rk3288_dmcclk *dmc)
 {
-	struct clk_init_data init;
 	struct clk *clk;
 
-	init.name = "dmc_clk";
-	init.parent_names = parent_clk_names;
-	init.num_parents = ARRAY_SIZE(parent_clk_names);
-	init.ops = &rk3288_dmcclk_ops;
-	init.flags = 0;
-	dmc->hw.init = &init;
-
+	dmc->hw.init = &dmcclk_init;
 	clk = devm_clk_register(dmc->dev, &dmc->hw);
 	if (IS_ERR(clk)) {
 		dev_err(dmc->dev, "could not register cpuclk dmc_clk\n");
@@ -1433,6 +1473,7 @@ static void dmc_get_buf_channel_addr(struct rk3288_dmcclk *dmc, u32 *p_ch_addr)
 
 	/* Caculate 64 byte aligned physical address */
 	addr = __pa((unsigned long)dmc_data_training_buf);
+	printk("VA=%x, PA=%x\n", (u32)dmc_data_training_buf, addr);
 	if (addr & 0x3f)
 		addr += (64 - (addr & 0x3f));
 
@@ -1445,7 +1486,7 @@ static void dmc_get_buf_channel_addr(struct rk3288_dmcclk *dmc, u32 *p_ch_addr)
 	stride = readl_relaxed(dmc->sgrf + 0x8) & 0x1f;
 	stride_size = stride_info[stride].size;
 	stride_half_cap = stride_info[stride].half_cap;
-	dev_dbg(dmc->dev, "stride=%d, size=%d, stride_half_cap=%x\n",
+	dev_err(dmc->dev, "stride=%d, size=%d, stride_half_cap=%x\n",
 		stride, stride_size, stride_half_cap);
 	if (addr & stride_size) {
 		/* Odd stride size */
@@ -1455,7 +1496,7 @@ static void dmc_get_buf_channel_addr(struct rk3288_dmcclk *dmc, u32 *p_ch_addr)
 		soc_addr[0] = addr;
 		soc_addr[1] = addr + stride_size;
 	}
-	dev_dbg(dmc->dev, "socAddr[0]=0x%x, soc_addr[1]=0x%x\n",
+	dev_err(dmc->dev, "socAddr[0]=0x%x, soc_addr[1]=0x%x\n",
 		soc_addr[0], soc_addr[1]);
 	/* 3GB stride */
 	if ((stride >= 0x10) && (stride <= 0x13)) {
@@ -1484,6 +1525,8 @@ static void dmc_get_buf_channel_addr(struct rk3288_dmcclk *dmc, u32 *p_ch_addr)
 			p_ch_addr[1] = soc_addr[1] - stride_half_cap;
 		}
 	}
+	dev_err(dmc->dev, "ch_addr[0]=0x%x, ch_addr[1]=0x%x\n",
+		p_ch_addr[0], p_ch_addr[1]);
 }
 
 #define GET_MEMORY_ROW(reg, ch)		(13+(((reg)>>(6+16*(ch)))&0x3))
@@ -1600,9 +1643,25 @@ static int rk3288_sram_init(struct rk3288_dmcclk *dmc)
 	void *end =
 		&_binary_arch_arm_mach_rockchip_embedded_rk3288_sram_bin_end;
 	u32 size = end - start;
+	u32 i;
 
 	flush_cache_all();
 
+	printk("start=0x%x, end=0x%x, memset size=0x%x\n", 
+			(u32)(dmc->sram + size), 
+			(u32)dmc->sram_stack, 
+			dmc->sram_stack - dmc->sram - size);
+	memset(dmc->sram + size,0x5a, (dmc->sram_stack - dmc->sram - size));
+#if 0
+	for (i = 0; i < (dmc->sram_stack - dmc->sram - size)/4; i++) {
+		printk("0x%x: 0x%x 0x%x 0x%x 0x%x\n", 
+				((u32)dmc->sram + size) + 4*i, 
+				readl(dmc->sram + size +4*i),
+				readl(dmc->sram + size +4*i+4),
+				readl(dmc->sram + size +4*i+8),
+				readl(dmc->sram + size +4*i+0xc));
+	}
+#endif
 	memset(dmc->sram, 0x0, size);
 	/* Load the ddr freq sram code and data into the Bus Int Mem. */
 	memcpy(dmc->sram, start, size);
@@ -1742,6 +1801,7 @@ static int rk3288_dmcclk_probe(struct platform_device *pdev)
 		dev_err(dmc->dev, "error parsing param rockchip,sram\n");
 		return ret;
 	}
+	printk("res.start=0x%x, end=0x%x\n", res.start, res.end);
 	/* We need to map the sram as executable for running code. */
 	dmc->sram = __arm_ioremap_exec(res.start, res.end - res.start + 1,
 				       false);
@@ -1751,6 +1811,9 @@ static int rk3288_dmcclk_probe(struct platform_device *pdev)
 	}
 	dmc->sram_stack = dmc->sram + res.end - res.start + 1 -
 			  SRAM_STACK_OFFSET;
+	printk("cru=0x%x, grf=0x%x, pmu=0x%x, sgrf=0x%x, noc=0x%x\n", 
+			dmc->cru, dmc->grf, dmc->pmu, dmc->sgrf, dmc->noc);
+	printk("sram=0x%x, sram_stack=0x%x\n", dmc->sram, dmc->sram_stack);
 	ret = rk3288_sram_init(dmc);
 	if (ret) {
 		dev_err(dmc->dev, "%s: fail to init sram\n", __func__);
@@ -1776,6 +1839,8 @@ static int rk3288_dmcclk_probe(struct platform_device *pdev)
 			return PTR_ERR(dmc->phy_regs[i]);
 
 		dmc_init_ddr_info(dmc, i);
+	        printk("ctrl%d=0x%x, phy%d=0x%x\n",
+				i, dmc->ddr_regs[i], i,dmc->phy_regs[i]);
 	}
 
 	/* load timings from dts */
@@ -1803,6 +1868,14 @@ static int rk3288_dmcclk_probe(struct platform_device *pdev)
 		dev_err(dmc->dev, "load timings from dts failed %d\n", ret);
 		return ret;
 	}
+	printk("odt-disable-freq=%d, dll-disable-freq=%d,\n"
+		"sr-enable-freq=%d, pd-enable-freq=%d,\n"
+		"auto-sr-cnt=0x%x, auto-pd-cnt=0x%x, ddr-spped-bin=%d, trcd=%d, trp=%d\n",
+		dmc->oftimings.odt_disable_freq, dmc->oftimings.dll_disable_freq,
+		dmc->oftimings.sr_enable_freq, dmc->oftimings.pd_enable_freq,
+		dmc->oftimings.sr_cnt, dmc->oftimings.pd_cnt,
+		dmc->oftimings.ddr_speed_bin, dmc->oftimings.trcd,
+		dmc->oftimings.trp);
 
 	/* transform data training buf to DTAR register */
 	dmc_init_dtar(dmc);

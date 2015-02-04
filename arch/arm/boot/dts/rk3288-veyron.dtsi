@@ -292,18 +292,18 @@
 	logic-supply = <&vdd_logic>;
 	rockchip,odt-disable-freq = <333000000>;
 	rockchip,dll-disable-freq = <333000000>;
-	rockchip,sr-enable-freq = <333000000>;
-	rockchip,pd-enable-freq = <666000000>;
+	rockchip,sr-enable-freq = <000000>;
+	rockchip,pd-enable-freq = <000000>;
 	rockchip,auto-self-refresh-cnt = <0>;
-	rockchip,auto-power-down-cnt = <64>;
+	rockchip,auto-power-down-cnt = <0>;
 	rockchip,ddr-speed-bin = <21>;
 	rockchip,trcd = <10>;
 	rockchip,trp = <10>;
 	operating-points = <
 		/* KHz    uV */
-		200000 1050000
-		333000 1100000
-		533000 1150000
+		200000 1200000
+		333000 1200000
+		533000 1200000
 		666000 1200000
 	>;
 };
@@ -348,6 +348,7 @@
 	vqmmc-supply = <&vcc18_wl>;
 };
 
+#if 0
 &sdmmc {
 	bus-width = <4>;
 	cap-mmc-highspeed;
@@ -363,6 +364,7 @@
 	vmmc-supply = <&vcc33_sd>;
 	vqmmc-supply = <&vccio_sd>;
 };
+#endif
 
 &spi0 {
 	status = "okay";

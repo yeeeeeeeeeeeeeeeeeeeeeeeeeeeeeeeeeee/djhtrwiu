@@ -338,6 +338,16 @@ __v7_setup:
 1:
 #endif
 
+	mrc   p15, 0, r10, c15, c0, 1         @ read diagnostic register
+	orr   r10, r10, #1 << 12              @ set bit #12
+	mcr   p15, 0, r10, c15, c0, 1         @ write diagnostic register
+	isb
+
+	mrc   p15, 0, r10, c15, c0, 2
+	orr   r10, r10, #1 << 1
+	mcr   p15, 0, r10, c15, c0, 2
+	isb
+
 	/* Cortex-A15 Errata */
 3:	ldr	r10, =0x00000c0f		@ Cortex-A15 primary part number
 	teq	r0, r10

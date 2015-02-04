@@ -55,7 +55,7 @@
 
 /* CRU Registers Define */
 #define CRU_PLL_CON(x, y)	((x) * 0x10 + (y) * 0x4)
-#define CRU_MODE_CON		0x0040
+#define CRU_MODE_CON		0x0050
 #define CRU_CLKSEL_CON(x)	((x) * 0x4 + 0x60)
 #define CRU_CLKGATE_CON(x)	((x) * 0x4 + 0x160)
 #define CLKGATE_MAX_NUM		19
@@ -71,7 +71,7 @@
 /* REG FILE Registers Define */
 #define GRF_SOC_CON0	0x0244
 #define GRF_SOC_STATUS1	0x0284
-#define DPLL_LOCK      (1 << 5)
+#define DPLL_LOCK       (1<<5)
 
 /* GRF_SOC_CON0 */
 #define UPCTL_C_ACTIVE_IN(en, ch)	\
@@ -157,7 +157,7 @@ struct channel_info_tag {
 };
 
 struct dmc_sram {
-	u32 cur_freq;
+	u32 tag;
 	u32 target_freq;
 	u32 freq_slew;
 	u32 dqstr_value;
@@ -176,6 +176,12 @@ struct dmc_sram {
 	u32 pd_cnt;
 
 	struct dmc_regtiming *regtiming;
+	struct channel_info_tag *pch;
+        void *pause;
+	u32 *pcur_cpu;
+	u32 *nr;
+	u32 *nf;
+	u32 *od;
 };
 
 static void __iomem *p_cru_reg;
@@ -188,11 +194,11 @@ static u32 clkr;
 static u32 clkf;
 static u32 clkod;
 
-static void ddr_copy(u64 *p_dest, u64 *p_src, u32 w_word)
+static void ddr_copy(u32 *p_dest, u32 *p_src, u32 w_word)
 {
 	u32 i;
 
-	for (i = 0; i < w_word; i++)
+	for (i = 0; i < (w_word*2); i++)
 		p_dest[i] = p_src[i];
 }
 
@@ -214,7 +220,7 @@ static void rk3288_dmc_set_dpll(u32 nmhz)
 		     p_cru_reg + CRU_PLL_CON(1, 0));
 	__raw_writel(NF(clkf), p_cru_reg + CRU_PLL_CON(1, 1));
 	__raw_writel(NB(clkf >> 1), p_cru_reg + CRU_PLL_CON(1, 2));
-	sram_udelay(5);
+	sram_udelay(1);
 	__raw_writel(PLL_DE_RESET, p_cru_reg + CRU_PLL_CON(1, 3));
 
 	delay = 1000;
@@ -225,8 +231,6 @@ static void rk3288_dmc_set_dpll(u32 nmhz)
 		sram_udelay(1);
 		delay--;
 	}
-	dsb();
-	isb();
 
 	/* clk_ddr_src = DDR PLL,clk_ddr_src:clk_ddrphy = 1:1 */
 	val = ((0x3 | (0x1 << 2)) << 16) | (0 << 2) | 0;
@@ -235,13 +239,11 @@ static void rk3288_dmc_set_dpll(u32 nmhz)
 	/* PLL normal */
 	val = DPLL_MODE_MSK | DPLL_MODE_NORM;
 	__raw_writel(val, p_cru_reg + CRU_MODE_CON);
-	dsb();
-	isb();
 }
 
 static u32 idle_port(u32 clk_gate[])
 {
-	u32 i, deidle_req, idle_req;
+	u32 i, val, deidle_req, idle_req;
 
 	/* save clock gate status and enable all clock gate for request idle */
 	for (i = 0; i < CLKGATE_MAX_NUM; i++) {
@@ -259,10 +261,15 @@ static u32 idle_port(u32 clk_gate[])
 		   IDLE_REQ_VIDEO_CFG | IDLE_REQ_GPU_CFG |
 		   IDLE_REQ_PERI_CFG;
 	dmc_io_or(idle_req, p_pmu_reg + PMU_IDLE_REQ);
-
+	isb();
 	while ((__raw_readl(p_pmu_reg + PMU_IDLE_ST) & idle_req) != idle_req)
 		continue;
 
+	/* restore clock gate status */
+	for (i = 0; i < CLKGATE_MAX_NUM; i++) {
+		val = clk_gate[i] | 0xffff0000;
+		__raw_writel(val, p_cru_reg + CRU_CLKGATE_CON(i));
+	}
 	return deidle_req;
 }
 
@@ -270,8 +277,12 @@ static void deidle_port(const u32 clk_gate[], u32 deidle_req)
 {
 	u32 i, val;
 
+	/* save clock gate status and enable all clock gate for request idle */
+	for (i = 0; i < CLKGATE_MAX_NUM; i++) {
+		__raw_writel(0xffff0000, p_cru_reg + CRU_CLKGATE_CON(i));
+	}
 	__raw_writel(deidle_req, p_pmu_reg + PMU_IDLE_REQ);
-
+	isb();
 	while ((__raw_readl(p_pmu_reg + PMU_IDLE_ST) & deidle_req) !=
 	       deidle_req)
 		continue;
@@ -295,7 +306,7 @@ static void ddr_reset_dll(u32 ch)
 		dmc_io_and(~0x40000000, p_phy_reg + DDR_PUBL_DX2DLLCR);
 		dmc_io_and(~0x40000000, p_phy_reg + DDR_PUBL_DX3DLLCR);
 	}
-	sram_udelay(5);
+	sram_udelay(1);
 	dmc_io_or(0x40000000, p_phy_reg + DDR_PUBL_ACDLLCR);
 	dmc_io_or(0x40000000, p_phy_reg + DDR_PUBL_DX0DLLCR);
 	dmc_io_or(0x40000000, p_phy_reg + DDR_PUBL_DX1DLLCR);
@@ -303,7 +314,7 @@ static void ddr_reset_dll(u32 ch)
 		dmc_io_or(0x40000000, p_phy_reg + DDR_PUBL_DX2DLLCR);
 		dmc_io_or(0x40000000, p_phy_reg + DDR_PUBL_DX3DLLCR);
 	}
-	sram_udelay(5);
+	sram_udelay(10);
 }
 
 static void ddr_move_to_lowpower_state(u32 ch)
@@ -417,10 +428,7 @@ static void ddr_move_to_access_state(u32 ch)
 		}
 	}
 	/* de_hw_wakeup :enable auto sr if sr_idle != 0 */
-	value = g_dmc_sram.sr_cnt == 0 ? UPCTL_C_ACTIVE_IN(1, ch) :
-		UPCTL_C_ACTIVE_IN(0, ch);
-	__raw_writel(value, p_grf_reg + GRF_SOC_CON0);
-	dsb();
+	__raw_writel(UPCTL_C_ACTIVE_IN(0, ch), p_grf_reg + GRF_SOC_CON0);
 }
 
 static void ddr_move_to_config_state(u32 ch)
@@ -503,7 +511,7 @@ static u32 ddr_data_training_trigger(u32 ch)
 	val = (val & (~(0xf << 18))) | (1 << 18);
 	__raw_writel(val, p_phy_reg + DDR_PUBL_PGCR);
 	/* trigger DTT */
-	val = PIR_INIT | PIR_QSTRN | PIR_LOCKBYP | PIR_ZCALBYP | PIR_CLRSR |
+	val = PIR_INIT | PIR_QSTRN | PIR_CLRSR |
 	      PIR_ICPC;
 	dmc_io_or(val, p_phy_reg + DDR_PUBL_PIR);
 	return cs;
@@ -511,7 +519,7 @@ static u32 ddr_data_training_trigger(u32 ch)
 
 static bool ddr_data_training(u32 ch, u32 cs)
 {
-	u32 val, i, byte;
+	u32 val, i, byte=2;
 	void __iomem *p_ddr_reg = ddr_ch[ch].p_ddr_reg;
 	void __iomem *p_phy_reg = ddr_ch[ch].p_phy_reg;
 
@@ -616,8 +624,8 @@ static u32 ddr_update_timing(u32 ch)
 	void __iomem *p_phy_reg = ddr_ch[ch].p_phy_reg;
 	void __iomem *p_msch_reg = ddr_ch[ch].p_msch_reg;
 
-	ddr_copy((u64 *)(p_ddr_reg + DDR_PCTL_TOGCNT1U),
-		 (u64 *)&(p_ctl_timing->togcnt1u), 17);
+	ddr_copy((u32 *)(p_ddr_reg + DDR_PCTL_TOGCNT1U),
+		 (u32 *)&(p_ctl_timing->togcnt1u), 17);
 	__raw_writel(p_phy_timing->dtpr0.d32, p_phy_reg + DDR_PUBL_DTPR0);
 	__raw_writel(p_phy_timing->dtpr1.d32, p_phy_reg + DDR_PUBL_DTPR1);
 	__raw_writel(p_phy_timing->dtpr2.d32, p_phy_reg + DDR_PUBL_DTPR2);
@@ -696,8 +704,8 @@ static u32 ddr_update_mr(u32 ch)
 	cs = ((val >> 18) & 0xf);
 	val = __raw_readl(p_phy_reg + DDR_PUBL_MR1);
 	dll_off = (val & DDR3_DLL_DISABLE) ? 1 : 0;
-	ddr_copy((u64 *)(p_phy_reg + DDR_PUBL_MR0),
-		 (u64 *)&(p_phy_timing->mr[0]), 2);
+	ddr_copy((u32 *)(p_phy_reg + DDR_PUBL_MR0),
+		 (u32 *)&(p_phy_timing->mr[0]), 2);
 	if (ddr_ch[ch].mem_type == DDR3) {
 		ddr_send_command(ch, cs, MRS_CMD,
 				 bank_addr(0x2) |
@@ -807,7 +815,7 @@ static void ddr_update_odt(u32 ch)
 		}
 	}
 
-	/*if (ddr_ch[ch].mem_type == LPDDR2)
+	if (ddr_ch[ch].mem_type == LPDDR2)
 		tmp = GET_LPDDR2_DS_ODT();
 	else if (ddr_ch[ch].mem_type == LPDDR3)
 		tmp = GET_LPDDR3_DS_ODT();
@@ -818,7 +826,7 @@ static void ddr_update_odt(u32 ch)
 	if (cs > 1)
 		__raw_writel(tmp, p_phy_reg + DDR_PUBL_ZQ1CR0);
 
-	__raw_writel(tmp, p_phy_reg + DDR_PUBL_ZQ0CR0);*/
+	__raw_writel(tmp, p_phy_reg + DDR_PUBL_ZQ0CR0);
 }
 
 static void ddr_selfrefresh_enter(u32 nmhz)
@@ -834,8 +842,6 @@ static void ddr_selfrefresh_enter(u32 nmhz)
 			__raw_writel(0x0, p_ddr_reg + DDR_PCTL_TZQCSI);
 		}
 	}
-	dsb();
-	isb();
 }
 
 static bool cpu_pause[NR_CPUS];
@@ -843,6 +849,8 @@ static u32 major_cpu;
 
 static bool is_cpu0_paused(unsigned int cpu)
 {
+	dsb();
+	isb();
 	/* make sure cpu_pause[major_cpu] */
 	smp_rmb();
 	return cpu_pause[major_cpu];
@@ -850,6 +858,9 @@ static bool is_cpu0_paused(unsigned int cpu)
 
 static void set_cpux_paused(unsigned int cpu, bool pause)
 {
+	dsb();
+	isb();
+
 	cpu_pause[cpu] = pause;
 	/* Make sure cpu_pause[cpu] is written before next time use. */
 	smp_wmb();
@@ -857,6 +868,8 @@ static void set_cpux_paused(unsigned int cpu, bool pause)
 
 static bool is_cpux_paused(unsigned int cpu)
 {
+	dsb();
+	isb();
 	/* make sure cpu_pause[cpu] */
 	smp_rmb();
 	return cpu_pause[cpu];
@@ -871,11 +884,15 @@ static void set_major_cpu(unsigned int cpu)
 
 static u32 get_major_cpu(void)
 {
+	dsb();
+	isb();
 	return major_cpu;
 }
 
 static void set_major_cpu_paused(unsigned int cpu, bool pause)
 {
+	dsb();
+	isb();
 	cpu_pause[cpu] = pause;
 	/* Make sure cpu_pause[cpu] is written before next time use. */
 	smp_wmb();
@@ -885,6 +902,8 @@ static void pause_cpu_in_sram(void *arg)
 {
 	unsigned int cpu = (unsigned int)arg;
 
+	dsb();
+	isb();
 	set_cpux_paused(cpu, true);
 	while (is_cpu0_paused(cpu))
 		continue;
@@ -906,7 +925,7 @@ static void ddr_adjust_config(u32 ch)
 	/* CKDV=00 */
 	dmc_io_and(~(0x3 << 12), p_phy_reg + DDR_PUBL_PGCR);
 	/* enable the hardware low-power interface */
-	dmc_io_or(HW_LOW_POWER_EN(1), p_ddr_reg + DDR_PCTL_SCFG);
+	dmc_io_or(HW_LOW_POWER_EN(0), p_ddr_reg + DDR_PCTL_SCFG);
 
 	if (__raw_readl(p_ddr_reg + DDR_PCTL_PPCFG) & 1) {
 		dmc_io_and(~(1), p_phy_reg + DDR_PUBL_DX2GCR);
@@ -918,7 +937,6 @@ static void ddr_adjust_config(u32 ch)
 
 static void dmc_sram_init(struct rk3288_dmcclk *dmc)
 {
-	g_dmc_sram.cur_freq = dmc->cur_freq;
 	g_dmc_sram.target_freq = dmc->target_freq;
 	g_dmc_sram.freq_slew = dmc->freq_slew;
 	g_dmc_sram.dqstr_value = dmc->dqstr_value;
@@ -963,31 +981,40 @@ static void dmc_sram_init(struct rk3288_dmcclk *dmc)
 	clkod = dmc->clkod;
 	clkr = dmc->clkr;
 	clkf = dmc->clkf;
+
+	g_dmc_sram.tag = 0xdeadbeef;
+	g_dmc_sram.pch = ddr_ch;
+	g_dmc_sram.pause = (void*)cpu_pause;
+	g_dmc_sram.pcur_cpu = &major_cpu;
+	g_dmc_sram.nr = &clkr;
+	g_dmc_sram.nf = &clkf;
+	g_dmc_sram.od = &clkod;
 }
 
 static void dmc_set_rate_in_sram(void *arg)
 {
 	struct rk3288_dmcclk *dmc = (struct rk3288_dmcclk *)arg;
-	u32 tmp, n, cs[CH_MAX], ch, deidle_req;
-	u32 clk_gate[CLKGATE_MAX_NUM];
+	u32 tmp, n, cs[CH_MAX], ch, deidle_req, clk_gate[CLKGATE_MAX_NUM];
 	unsigned long cr, auxcr;
 	bool success;
 
-	dmc_sram_init(dmc);
-	asm volatile ("mcr      p15, 0, r0, c8, c7, 0\n");
-	isb();
+	//dmc_sram_init(dmc);
+	//asm volatile ("mcr      p15, 0, r0, c8, c7, 0\n");
+	//isb();
+	//dsb();
 	/*
-	 * Turn off instruction/data prefetch so we don't load junk when the
-	 * memory controller is being reset
+	 * Turn off branch prediction and prefetch so we don't load junk when
+	 * the memory controller is being reset
 	 */
+	dsb();
+	isb();
 	cr = get_cr();
 	set_cr(cr & ~CR_Z);
 	auxcr = get_auxcr();
 	set_auxcr(auxcr & ~AUXCR_PREFETCH_MASK);
-	dsb();
-	/* read the need register to confirm TLB cached */
+	/* read the need register and sram to confirm TLB cached */
 	for (n = 0; n < 4; n++) {
-		n = readl(g_dmc_sram.sram + n * 4096);
+		tmp = readl(g_dmc_sram.sram + n * 4096);
 		barrier();
 	}
 	for (n = 0; n < g_dmc_sram.channel_num; n++) {
@@ -995,10 +1022,9 @@ static void dmc_set_rate_in_sram(void *arg)
 		tmp = __raw_readl(ddr_ch[n].p_phy_reg + DDR_PUBL_RIDR);
 		tmp = __raw_readl(ddr_ch[n].p_msch_reg + MSCH_DDRCONFIG);
 	}
-	n = __raw_readl(p_cru_reg + CRU_PLL_CON(0, 0));
-	n = __raw_readl(p_pmu_reg + PMU_WAKEUP_CFG0);
-	n = __raw_readl(p_grf_reg + GRF_SOC_CON0);
-	dsb();
+	tmp = __raw_readl(p_cru_reg + CRU_PLL_CON(0, 0));
+	tmp = __raw_readl(p_pmu_reg + PMU_WAKEUP_CFG0);
+	tmp = __raw_readl(p_grf_reg + GRF_SOC_CON0);
 	isb();
 
 	/* ddr enter self-refresh mode or precharge power-down mode */
@@ -1007,9 +1033,7 @@ static void dmc_set_rate_in_sram(void *arg)
 
 	/* change frequence */
 	rk3288_dmc_set_dpll(g_dmc_sram.target_freq);
-	g_dmc_sram.cur_freq = g_dmc_sram.target_freq;
-
-retry:
+	
 	/* Issues a Mode Exit command */
 	for (ch = 0; ch < CH_MAX; ch++) {
 		if (ddr_ch[ch].mem_type != DRAM_MAX) {
@@ -1029,22 +1053,16 @@ retry:
 			success = ddr_data_training(ch, cs[ch]);
 			ddr_move_to_access_state(ch);
 			if (!success)
-				goto retry;
+				return;
 		}
 	}
 
-	/*
-	 * We just turned on access to dram, don't let any instruction prefetch
-	 * or anything else happen until that has flushed through the cpu
-	 * pipeline.
-	 */
-	dsb();
-	isb();
 	deidle_port(clk_gate, deidle_req);
 	/* Restore cr and auxcr registers to previous values. */
 	set_cr(cr);
 	set_auxcr(auxcr);
-	dmc->cur_freq = g_dmc_sram.cur_freq;
+	isb();
+	dmc->cur_freq = g_dmc_sram.target_freq;
 }
 
 static struct dmc_regtiming *dmc_get_regtiming_addr(void)
@@ -1062,6 +1080,7 @@ struct rockchip_dmc_sram_params *__attribute__((section(".init")))init(void)
 	dmc_sram_params.set_major_cpu_paused = set_major_cpu_paused;
 	dmc_sram_params.is_cpux_paused = is_cpux_paused;
 	dmc_sram_params.dmc_set_rate_in_sram = dmc_set_rate_in_sram;
+	dmc_sram_params.dmc_sram_init = dmc_sram_init;
 	dmc_sram_params.dmc_get_regtiming_addr = dmc_get_regtiming_addr;
 
 	return &dmc_sram_params;

@@ -223,6 +223,7 @@ struct rockchip_dmc_sram_params {
 	void (*set_major_cpu_paused)(unsigned int cpu, bool pause);
 	bool (*is_cpux_paused)(unsigned int cpu);
 	void (*dmc_set_rate_in_sram)(void *arg);
+	void (*dmc_sram_init)(struct rk3288_dmcclk *dmc);
 	struct dmc_regtiming *(*dmc_get_regtiming_addr)(void);
 };
 #endif
