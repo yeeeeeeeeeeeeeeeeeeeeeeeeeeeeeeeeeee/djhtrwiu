@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1c7a64aa_942b247c",
+        "filename": "drivers/power/bq27x00_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1104794
+      },
+      "writtenOn": "2015-02-04T18:33:17Z",
+      "side": 1,
+      "message": "For consistency, please add model name here too.\n\nI think it is better to have \"unknown\" model name, compare to missing model name prop.",
+      "parentUuid": "7c5d2031_100d0aaf",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 38
+      },
+      "revId": "dc8a8c67037484caacb6349a54f311086c6ce9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc10cc40_60f466e4",
         "filename": "drivers/power/bq27x00_battery.c",
         "patchSetId": 1
