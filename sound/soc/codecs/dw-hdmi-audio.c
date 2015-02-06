@@ -50,6 +50,10 @@ int snd_dw_hdmi_jack_detect(struct snd_dw_hdmi *hdmi)
 	if (!hdmi->is_jack_ready)
 		return -EINVAL;
 
+	/* The HDMI_PHY_HPD bit of HDMI_PHY_STAT0 will not set immediately,
+	 * so we need an delay after hotplug interrupt detected */
+	usleep_range(50, 100);
+
 	jack_status = !!(hdmi->data.read(hdmi->data.dw, HDMI_PHY_STAT0)&
 		      HDMI_PHY_HPD) ? SND_JACK_LINEOUT : 0;
 
