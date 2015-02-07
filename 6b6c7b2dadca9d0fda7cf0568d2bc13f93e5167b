@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc4eb854_91db5c28",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-07T00:00:26Z",
+      "side": 1,
+      "message": "PM ops should go below probe/remove.",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6958a4_19214b47",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-07T00:00:26Z",
+      "side": 1,
+      "message": "Can we disable the sys clock too?",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc328cd2_aa562f9e",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-07T00:00:26Z",
+      "side": 1,
+      "message": "Same comment as before about parameter ordering.",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc43d031_0b12ddd1",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-07T00:00:26Z",
+      "side": 1,
+      "message": "!!(reg \u0026 IMG_PRL_OUT_CTL_EDGE_MASK)",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 44
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc3798c2_0903c93c",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-07T00:00:26Z",
+      "side": 1,
+      "message": "If one branch of an if/else has braces, all branches must have braces.",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc328cd2_6a46f7e1",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-07T00:00:26Z",
+      "side": 1,
+      "message": "Maybe use goto to bail out here?",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 15
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc43d031_8bf40d16",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-07T00:00:26Z",
+      "side": 1,
+      "message": "!!(reg \u0026 IMG_PRL_OUT_CTL_CH_MASK)",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 42
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc328cd2_4a1cd3e1",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-07T00:00:26Z",
+      "side": 1,
+      "message": "Same comments as in set_edge()",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 153,
+        "endChar": 2
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc6958a4_f92bb725",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-07T00:00:26Z",
+      "side": 1,
+      "message": "Why not check the return value and bail out on failure above?",
+      "range": {
+        "startLine": 243,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 12
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc4eb854_114bec4b",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-07T00:00:26Z",
+      "side": 1,
+      "message": "%#x",
+      "range": {
+        "startLine": 270,
+        "startChar": 31,
+        "endLine": 270,
+        "endChar": 37
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc4eb854_51457433",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-07T00:00:26Z",
+      "side": 1,
+      "message": "No need for caps.",
+      "range": {
+        "startLine": 430,
+        "startChar": 24,
+        "endLine": 430,
+        "endChar": 36
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
