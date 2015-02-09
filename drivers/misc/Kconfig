@@ -532,4 +532,5 @@ source "drivers/misc/vmw_vmci/Kconfig"
 source "drivers/misc/mic/Kconfig"
 source "drivers/misc/genwqe/Kconfig"
 source "drivers/misc/axd/Kconfig"
+source "drivers/misc/atu/Kconfig"
 endmenu
