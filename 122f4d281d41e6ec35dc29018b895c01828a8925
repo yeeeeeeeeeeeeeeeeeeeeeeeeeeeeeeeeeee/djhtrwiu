@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31d67340_6dfab57d",
+        "filename": "sound/soc/intel/bdw-rt5677.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2015-02-10T03:08:19Z",
+      "side": 1,
+      "message": "Don\u0027t let DPCM manage the hotwording DAI link.\n\nThe issue we had before was that recording on the front end \"Capture PCM\" DAI (with DMIC enabled) causes both the \"Codec\" and \"Codec DSP Dummy\" backend DAIs to be enabled, so we see pcm operations from haswell-pcm and rt5677-spi at the same time. This is because both backend DAI has \".dpcm_capture \u003d 1\" so there are two active DAPM paths going from the \"DMIC L1\" to \"Capture PCM\".",
+      "revId": "122f4d281d41e6ec35dc29018b895c01828a8925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
