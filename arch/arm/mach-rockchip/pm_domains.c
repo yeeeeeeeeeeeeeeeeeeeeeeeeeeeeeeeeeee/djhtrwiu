@@ -8,6 +8,7 @@
  * published by the Free Software Foundation.
  */
 
+#include <linux/delay.h>
 #include <linux/module.h>
 #include <linux/io.h>
 #include <linux/err.h>
@@ -93,6 +94,8 @@ static int rockchip_pmu_set_idle_request(struct rockchip_pm_domain *pd,
 	const struct rockchip_domain_info *pd_info = pd->info;
 	struct rockchip_pmu *pmu = pd->pmu;
 	unsigned int val;
+	unsigned long timeout;
+	int ret;
 
 	regmap_update_bits(pmu->regmap, pmu->info->req_offset,
 			   pd_info->req_mask, idle ? -1U : 0);
@@ -103,10 +106,33 @@ static int rockchip_pmu_set_idle_request(struct rockchip_pm_domain *pd,
 		regmap_read(pmu->regmap, pmu->info->ack_offset, &val);
 	} while ((val & pd_info->ack_mask) != (idle ? pd_info->ack_mask : 0));
 
-	while (rockchip_pmu_domain_is_idle(pd) != idle)
-		cpu_relax();
+	timeout = jiffies + msecs_to_jiffies(50);
+	ret = 0;
+	while (rockchip_pmu_domain_is_idle(pd) != idle) {
+		if (time_after(jiffies, timeout)) {
+			/* Undo IDLE request that fails to complete */
+			if (rockchip_pmu_domain_is_idle(pd) != idle) {
+				regmap_update_bits(pmu->regmap,
+						   pmu->info->req_offset,
+						   pd_info->req_mask,
+						   !idle ? -1U : 0);
 
-	return 0;
+				/*
+				 * In theory we should wait for ACK to reset
+				 * However, if an IDLE request is wedged,
+				 * de-asserting the IDLE_REQ will not be ACK'ed
+				 * either.  See crosbug.com/p/35654
+				 */
+
+				ret = -ETIMEDOUT;
+			}
+			break;
+		}
+
+		usleep_range(10, 20);
+	}
+
+	return ret;
 }
 
 static bool rockchip_pmu_domain_is_on(struct rockchip_pm_domain *pd)
@@ -145,10 +171,19 @@ static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_on)
 			clk_enable(pd->clks[i]);
 
 		if (!power_on) {
+			int ret;
 			/* FIXME: add code to save AXI_QOS */
 
 			/* if powering down, idle request to NIU first */
-			rockchip_pmu_set_idle_request(pd, true);
+			ret = rockchip_pmu_set_idle_request(pd, true);
+			if (ret)
+				pr_warn("NIU idle timed out for %s, aborting power off\n",
+					pd->genpd.name);
+			/*
+			 * If NIU idle times out, there is not much we can do
+			 * to recover, so just continue to disable the power
+			 * domain.
+			 */
 		}
 
 		rockchip_do_pmu_set_power_domain(pd, power_on);
