@@ -3471,6 +3471,7 @@ static int proc_init(void)
 	wifi->params.extra_scan_ies = 0;
 #endif
 	wifi->params.hw_scan_status = HW_SCAN_STATUS_NONE;
+	wifi->params.fw_loading = 1;
 
 	return err;
 
