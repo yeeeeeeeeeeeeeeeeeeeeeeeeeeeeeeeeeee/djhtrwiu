@@ -36,7 +36,7 @@
 #include <drm/i915_drm.h>
 #include "i915_drv.h"
 
-static void
+static int
 ivb_update_plane(struct drm_plane *plane, struct drm_framebuffer *fb,
 		 struct drm_i915_gem_object *obj, int crtc_x, int crtc_y,
 		 unsigned int crtc_w, unsigned int crtc_h,
@@ -80,7 +80,7 @@ ivb_update_plane(struct drm_plane *plane, struct drm_framebuffer *fb,
 		sprctl |= SPRITE_FORMAT_YUV422 | SPRITE_YUV_ORDER_VYUY;
 		break;
 	default:
-		BUG();
+		return -EINVAL;
 	}
 
 	if (obj->tiling_mode != I915_TILING_NONE)
@@ -145,6 +145,8 @@ ivb_update_plane(struct drm_plane *plane, struct drm_framebuffer *fb,
 	/* potentially re-enable LP watermarks */
 	if (scaling_was_enabled && !dev_priv->sprite_scaling_enabled)
 		intel_update_watermarks(dev);
+
+	return 0;
 }
 
 static void
@@ -227,7 +229,7 @@ ivb_get_colorkey(struct drm_plane *plane, struct drm_intel_sprite_colorkey *key)
 		key->flags = I915_SET_COLORKEY_NONE;
 }
 
-static void
+static int
 ilk_update_plane(struct drm_plane *plane, struct drm_framebuffer *fb,
 		 struct drm_i915_gem_object *obj, int crtc_x, int crtc_y,
 		 unsigned int crtc_w, unsigned int crtc_h,
@@ -270,7 +272,7 @@ ilk_update_plane(struct drm_plane *plane, struct drm_framebuffer *fb,
 		dvscntr |= DVS_FORMAT_YUV422 | DVS_YUV_ORDER_VYUY;
 		break;
 	default:
-		BUG();
+		return -EINVAL;
 	}
 
 	if (obj->tiling_mode != I915_TILING_NONE)
@@ -311,6 +313,8 @@ ilk_update_plane(struct drm_plane *plane, struct drm_framebuffer *fb,
 	I915_WRITE(DVSCNTR(pipe), dvscntr);
 	I915_MODIFY_DISPBASE(DVSSURF(pipe), obj->gtt_offset + dvssurf_offset);
 	POSTING_READ(DVSSURF(pipe));
+
+	return 0;
 }
 
 static void
@@ -528,8 +532,8 @@ intel_update_plane(struct drm_plane *plane, struct drm_crtc *crtc,
 	if (!disable_primary)
 		intel_enable_primary(crtc);
 
-	intel_plane->update_plane(plane, fb, obj, crtc_x, crtc_y,
-				  crtc_w, crtc_h, x, y, src_w, src_h);
+	ret = intel_plane->update_plane(plane, fb, obj, crtc_x, crtc_y,
+					crtc_w, crtc_h, x, y, src_w, src_h);
 
 	if (disable_primary)
 		intel_disable_primary(crtc);
