@@ -106,6 +106,9 @@ struct vop {
 	struct completion dmc_completion;
 	struct completion dsp_hold_completion;
 
+	ktime_t vop_isr_ktime;
+	u64 vblank_time;
+
 	uint32_t *regsbak;
 	void __iomem *regs;
 
@@ -509,6 +512,7 @@ static void vop_enable(struct drm_crtc *crtc)
 	enable_irq(vop->irq);
 
 	drm_vblank_on(vop->drm_dev, vop->pipe);
+
 	rockchip_dmc_get(&vop->dmc_nb);
 
 	return;
@@ -1096,6 +1100,14 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 	 */
 	wait_for_completion(&vop_win->completion);
 	complete(&vop_win->completion);
+
+	/*
+	 * Prevent dmc clk rate change from racing with mode set. Since the
+	 * vblank time can change here, prevent any rate change from happening
+	 * until we're done (and wait until dmc clk rate change is done).
+	 */
+	rockchip_dmc_lock();
+
 	/*
 	 * disable dclk to stop frame scan, so that we can safe config mode and
 	 * enable iommu.
@@ -1115,7 +1127,8 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 	default:
 		DRM_ERROR("unsupport connector_type[%d]\n",
 			  vop->connector_type);
-		return -EINVAL;
+		ret = -EINVAL;
+		goto out;
 	};
 	VOP_CTRL_SET(vop, out_mode, vop->connector_out_mode);
 
@@ -1138,7 +1151,7 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 
 	ret = vop_crtc_mode_set_base(crtc, x, y, fb);
 	if (ret)
-		return ret;
+		goto out;
 
 	/*
 	 * reset dclk, take all mode config affect, so the clk would run in
@@ -1151,11 +1164,18 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 	ret = clk_enable(vop->dclk);
 	if (ret < 0) {
 		dev_err(vop->dev, "failed to enable dclk - %d\n", ret);
-		return ret;
+		goto out;
 	}
 	clk_set_rate(vop->dclk, adjusted_mode->clock * 1000);
 
-	return 0;
+	vop->vblank_time = (adjusted_mode->vtotal - adjusted_mode->vdisplay);
+	vop->vblank_time *= (u64)NSEC_PER_SEC * adjusted_mode->htotal;
+	do_div(vop->vblank_time, clk_get_rate(vop->dclk));
+
+out:
+	rockchip_dmc_unlock();
+
+	return ret;
 }
 
 static void vop_crtc_commit(struct drm_crtc *crtc)
@@ -1230,6 +1250,7 @@ static int dmc_notify(struct notifier_block *nb,
 		      void *data)
 {
 	struct vop *vop = container_of(nb, struct vop, dmc_nb);
+	ktime_t *timeout = data;
 
 	if (WARN_ON(!vop->is_enabled))
 		return NOTIFY_BAD;
@@ -1241,6 +1262,8 @@ static int dmc_notify(struct notifier_block *nb,
 	wait_for_completion(&vop->dmc_completion);
 
 	vop_line_flag_irq_disable(vop);
+
+	*timeout = ktime_add_ns(vop->vop_isr_ktime, vop->vblank_time);
 
 	return NOTIFY_STOP;
 }
@@ -1322,8 +1345,10 @@ static irqreturn_t vop_isr(int irq, void *data)
 	}
 
 	if (active_irqs & LINE_FLAG_INTR) {
-		if (!completion_done(&vop->dmc_completion))
+		if (!completion_done(&vop->dmc_completion)) {
+			vop->vop_isr_ktime = ktime_get();
 			complete(&vop->dmc_completion);
+		}
 		active_irqs &= ~LINE_FLAG_INTR;
 		ret = IRQ_HANDLED;
 	}
@@ -1420,6 +1445,11 @@ static int vop_create_crtc(struct vop *vop)
 		goto err_cleanup_crtc;
 	}
 
+	/*
+	 * Any dmc clk rate change will timeout until vblank_time has been
+	 * calculated in a mode_set for the first time.
+	 */
+	vop->vblank_time = 0;
 	vop->dmc_nb.notifier_call = dmc_notify;
 	init_completion(&vop->dmc_completion);
 	init_completion(&vop->dsp_hold_completion);
