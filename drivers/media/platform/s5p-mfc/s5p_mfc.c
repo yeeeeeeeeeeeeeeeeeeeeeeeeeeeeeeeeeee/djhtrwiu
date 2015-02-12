@@ -546,6 +546,10 @@ static void s5p_mfc_handle_seq_done(struct s5p_mfc_ctx *ctx,
 				dev);
 		ctx->img_height = s5p_mfc_hw_call(dev->mfc_ops, get_img_height,
 				dev);
+		ctx->crop_info_h = s5p_mfc_hw_call(dev->mfc_ops,
+				get_crop_info_h, ctx);
+		ctx->crop_info_v = s5p_mfc_hw_call(dev->mfc_ops,
+				get_crop_info_v, ctx);
 
 		s5p_mfc_hw_call(dev->mfc_ops, dec_calc_dpb_size, ctx);
 

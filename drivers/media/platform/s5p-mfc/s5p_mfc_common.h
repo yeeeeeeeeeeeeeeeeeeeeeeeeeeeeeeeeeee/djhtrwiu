@@ -552,6 +552,8 @@ struct s5p_mfc_codec_ops {
  * @img_height:		height of the image that is decoded or encoded
  * @buf_width:		width of the buffer for processed image
  * @buf_height:		height of the buffer for processed image
+ * @crop_info_h:	horizontal crop info
+ * @crop_info_v:	vertical crop info
  * @luma_size:		size of a luma plane
  * @chroma_size:	size of a chroma plane
  * @mv_size:		size of a motion vectors buffer
@@ -633,6 +635,8 @@ struct s5p_mfc_ctx {
 	int img_height;
 	int buf_width;
 	int buf_height;
+	int crop_info_h;
+	int crop_info_v;
 
 	int luma_size;
 	int chroma_size;
