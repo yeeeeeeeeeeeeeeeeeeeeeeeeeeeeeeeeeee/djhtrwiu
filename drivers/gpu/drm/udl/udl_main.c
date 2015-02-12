@@ -12,6 +12,7 @@
  */
 #include <drm/drmP.h>
 #include "udl_drv.h"
+#include "udl_cursor.h"
 
 /* -BULK_SIZE as per usb-skeleton. Can we get full page and avoid overhead? */
 #define BULK_SIZE 512
@@ -305,6 +306,10 @@ int udl_driver_load(struct drm_device *dev, unsigned long flags)
 	}
 
 	DRM_DEBUG("\n");
+	ret = udl_cursor_init(dev, &udl->cursor);
+	if (ret)
+		goto err;
+
 	ret = udl_modeset_init(dev);
 	if (ret)
 		goto err;
@@ -342,6 +347,9 @@ int udl_driver_unload(struct drm_device *dev)
 
 	if (udl->urbs.count)
 		udl_free_urb_list(dev);
+
+	if (udl->cursor)
+		udl_cursor_fini(udl->cursor);
 
 	udl_fbdev_cleanup(dev);
 	udl_modeset_cleanup(dev);
