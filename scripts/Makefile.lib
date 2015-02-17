@@ -267,6 +267,8 @@ cmd_dtc = $(CPP) $(dtc_cpp_flags) -x assembler-with-cpp -o $(dtc-tmp) $< ; \
 	$(objtree)/scripts/dtc/dtc -O dtb -o $@ -b 0 \
 		-i $(dir $<) $(DTC_FLAGS) \
 		-d $(depfile).dtc.tmp $(dtc-tmp) ; \
+	cp $@ /tmp/active/$(notdir $@); \
+	$(objtree)/scripts/dtc/dtc -I dtb -O dts -s -o /tmp/active/$(notdir $@).dts /tmp/active/$(notdir $@); \
 	cat $(depfile).pre.tmp $(depfile).dtc.tmp > $(depfile)
 
 $(obj)/%.dtb: $(src)/%.dts FORCE
