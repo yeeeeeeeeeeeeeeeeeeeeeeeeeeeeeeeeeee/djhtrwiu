@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "85f19d52_80dbf62a",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc328cd2_aa562f9e",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 20
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc43d031_0b12ddd1",
         "filename": "sound/soc/img/img-parallel-out.c",
         "patchSetId": 1
@@ -82,6 +106,30 @@
       "writtenOn": "2015-02-07T00:00:26Z",
       "side": 1,
       "message": "!!(reg \u0026 IMG_PRL_OUT_CTL_EDGE_MASK)",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 44
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5ece17a_61511620",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc43d031_0b12ddd1",
       "range": {
         "startLine": 90,
         "startChar": 2,
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "a5ece17a_4146126c",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3798c2_0903c93c",
+      "range": {
+        "startLine": 105,
+        "startChar": 1,
+        "endLine": 105,
+        "endChar": 17
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc328cd2_6a46f7e1",
         "filename": "sound/soc/img/img-parallel-out.c",
         "patchSetId": 1
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "85f19d52_60e0f2d2",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:15:40Z",
+      "side": 1,
+      "message": "The else block is too small to warrant this",
+      "parentUuid": "dc328cd2_6a46f7e1",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 15
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc43d031_8bf40d16",
         "filename": "sound/soc/img/img-parallel-out.c",
         "patchSetId": 1
@@ -151,6 +247,30 @@
       "writtenOn": "2015-02-07T00:00:26Z",
       "side": 1,
       "message": "!!(reg \u0026 IMG_PRL_OUT_CTL_CH_MASK)",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 42
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5e71593_82309ae2",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc43d031_8bf40d16",
       "range": {
         "startLine": 129,
         "startChar": 2,
@@ -232,6 +352,30 @@
     },
     {
       "key": {
+        "uuid": "a5ece17a_214b0e74",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4eb854_114bec4b",
+      "range": {
+        "startLine": 270,
+        "startChar": 31,
+        "endLine": 270,
+        "endChar": 37
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc4eb854_51457433",
         "filename": "sound/soc/img/img-parallel-out.c",
         "patchSetId": 1
@@ -243,6 +387,30 @@
       "writtenOn": "2015-02-07T00:00:26Z",
       "side": 1,
       "message": "No need for caps.",
+      "range": {
+        "startLine": 430,
+        "startChar": 24,
+        "endLine": 430,
+        "endChar": 36
+      },
+      "revId": "6b6c7b2dadca9d0fda7cf0568d2bc13f93e5167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85f19d52_40e5eee0",
+        "filename": "sound/soc/img/img-parallel-out.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1117670
+      },
+      "writtenOn": "2015-02-23T23:15:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4eb854_51457433",
       "range": {
         "startLine": 430,
         "startChar": 24,
