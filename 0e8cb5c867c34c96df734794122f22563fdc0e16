@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05e92dcf_1cdb752c",
+        "filename": "drivers/iio/adc/cc10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T17:27:20Z",
+      "side": 1,
+      "message": "nit: Combine these two declarations on a single line?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 23
+      },
+      "revId": "0e8cb5c867c34c96df734794122f22563fdc0e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05e92dcf_3c075101",
+        "filename": "drivers/iio/adc/cc10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-02-24T17:27:20Z",
+      "side": 1,
+      "message": "This expression is used several times - maybe it\u0027s worth putting it in a local variable?",
+      "range": {
+        "startLine": 158,
+        "startChar": 29,
+        "endLine": 158,
+        "endChar": 62
+      },
+      "revId": "0e8cb5c867c34c96df734794122f22563fdc0e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
