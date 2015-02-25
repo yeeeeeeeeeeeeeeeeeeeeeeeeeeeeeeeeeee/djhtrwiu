@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d9656e_ce83e3ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1117688
+      },
+      "writtenOn": "2015-02-25T11:39:46Z",
+      "side": 1,
+      "message": "Typo channle.\n\nAnd same about \"Fixed the issue...\". The commit subject must be written like this \"Make this\", \"Fix that\", etc.",
+      "revId": "ad39f7d5349faad0878b0b1b994077e4e95d34d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
