@@ -797,6 +797,20 @@
 		clock-names = "sys", "hash";
 	};
 
+	sniffer@1814a000 {
+		compatible = "linn,eth-packet-sniffer";
+		reg = <0x1814a000 0x100>, <0x1814a400 0x400>,
+		      <0x1814a800 0x400>;
+		reg-names = "regs", "tx-ram", "rx-ram";
+		interrupts = <GIC_SHARED 58 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&cr_periph SYS_CLK_ENET>,
+			 <&clk_core CLK_ENET>,
+			 <&clk_core CLK_EVENT_TIMER>;
+		clock-names = "sys", "rmii", "tstamp";
+		fifo-block-words = <4>;
+		tstamp-bits = <30>;
+	};
+
 	gic: interrupt-controller@1bdc0000 {
 		compatible = "mti,gic";
 		reg = <0x1bdc0000 0x20000>;
