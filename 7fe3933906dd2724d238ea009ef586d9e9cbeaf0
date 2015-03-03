@@ -22,6 +22,30 @@
       "revId": "7fe3933906dd2724d238ea009ef586d9e9cbeaf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2d42a2f_36d3d884",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-03-03T17:54:41Z",
+      "side": 1,
+      "message": "Don\u0027t we hot-unplug all but the first CPU during suspend?",
+      "parentUuid": "1286d62d_a9fdddb5",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "7fe3933906dd2724d238ea009ef586d9e9cbeaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
