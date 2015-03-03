@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "129b368e_01bf6afa",
+        "filename": "drivers/iio/adc/cc10001_adc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1118965
+      },
+      "writtenOn": "2015-03-03T05:49:07Z",
+      "side": 1,
+      "message": "Phani, Do you think +1 to num_channels is required while allocating memory to chan_array here? You have already added 1 to num_channels in the above step. Please check.",
+      "range": {
+        "startLine": 292,
+        "startChar": 44,
+        "endLine": 292,
+        "endChar": 53
+      },
+      "revId": "9650a142fdbb04bc3cb15d67be9255d1915c8c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
