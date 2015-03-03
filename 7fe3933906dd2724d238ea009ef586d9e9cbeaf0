@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1286d62d_a9fdddb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2015-03-03T03:35:22Z",
+      "side": 1,
+      "message": "is this the correct bug?  When would we do a CPU hotplug, during shutdown?  Shouldn\u0027t we just disable ddrfreq using a reboot notifier?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "7fe3933906dd2724d238ea009ef586d9e9cbeaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
