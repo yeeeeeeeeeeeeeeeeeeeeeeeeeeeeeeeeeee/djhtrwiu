@@ -70,6 +70,30 @@
       "revId": "7fe3933906dd2724d238ea009ef586d9e9cbeaf0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f23dc24d_e05a625d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2015-03-03T19:56:20Z",
+      "side": 1,
+      "message": "It doesn\u0027t affect that bug it seems. It was just a guess that this might be the problem when I wrote the CL.",
+      "parentUuid": "92d48638_6de3d5a7",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "7fe3933906dd2724d238ea009ef586d9e9cbeaf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
