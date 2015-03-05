@@ -138,6 +138,7 @@
 			 <&cr_periph SYS_CLK_PWM>;
 		clock-names = "pwm", "sys";
 		img,cr-periph = <&cr_periph>;
+		img,max_timebase_steps = <255>;
 		status = "disabled";
 	};
 
