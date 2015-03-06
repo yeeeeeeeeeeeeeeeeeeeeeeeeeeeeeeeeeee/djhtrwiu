@@ -144,7 +144,6 @@ enum s5p_mfc_inst_state {
 	MFCINST_FINISHED,
 	MFCINST_RETURN_INST,
 	MFCINST_ERROR,
-	MFCINST_ABORT,
 	MFCINST_FLUSH,
 	MFCINST_RES_CHANGE_INIT,
 	MFCINST_RES_CHANGE_FLUSH,
@@ -701,6 +700,7 @@ struct s5p_mfc_ctx {
 	struct v4l2_ctrl_handler ctrl_handler;
 	unsigned int frame_tag;
 	size_t scratch_buf_size;
+	bool stopping:1;
 };
 
 /*
