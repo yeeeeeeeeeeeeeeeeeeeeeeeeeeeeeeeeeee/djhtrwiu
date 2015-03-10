@@ -25,6 +25,24 @@
     },
     {
       "key": {
+        "uuid": "377cac56_086f2bac",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-10T18:05:00Z",
+      "side": 1,
+      "message": "Hmm, I should\u0027ve split this into two patches actually. It was not OK to not call try_run, because even if one context failed, there is no reason why another one shouldn\u0027t be run.",
+      "parentUuid": "3c59f173_c3e13cc9",
+      "revId": "0ecb0732f6ba4b2d35d6043750b3373d1ecce6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c59f173_03dcd407",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
         "patchSetId": 1
@@ -42,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "377cac56_2854efdb",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-10T18:05:00Z",
+      "side": 1,
+      "message": "Should\u0027ve split into two patches. See above.",
+      "parentUuid": "3c59f173_03dcd407",
+      "revId": "0ecb0732f6ba4b2d35d6043750b3373d1ecce6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc583943_cef477d7",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
         "patchSetId": 1
@@ -53,6 +89,24 @@
       "writtenOn": "2015-03-10T13:29:33Z",
       "side": 1,
       "message": "test_and_clear_bit returns the original value. So hw_lock is still cleared. The error message is not exactly accurate. Change to WARN_ON?",
+      "revId": "0ecb0732f6ba4b2d35d6043750b3373d1ecce6f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c59f173_434a4c36",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-10T18:05:00Z",
+      "side": 1,
+      "message": "I\u0027ve tried to minimize the changes, but I agree. I have several further clean-up patches in my queue, including this.",
+      "parentUuid": "fc583943_cef477d7",
       "revId": "0ecb0732f6ba4b2d35d6043750b3373d1ecce6f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
