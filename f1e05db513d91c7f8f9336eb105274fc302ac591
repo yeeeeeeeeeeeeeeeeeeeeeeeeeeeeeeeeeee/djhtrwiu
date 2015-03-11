@@ -22,6 +22,24 @@
       "revId": "f1e05db513d91c7f8f9336eb105274fc302ac591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c4ad142_52bf3411",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-03-11T06:28:21Z",
+      "side": 1,
+      "message": "The commands handled here are global commands, which don\u0027t work on any context, but directly on the hardware, so we won\u0027t receive this interrupt as a result of scheduling some context. The original code was wrong. I guess I could have split this into two patches, though.",
+      "parentUuid": "3c4ad142_b23a20fd",
+      "revId": "f1e05db513d91c7f8f9336eb105274fc302ac591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
