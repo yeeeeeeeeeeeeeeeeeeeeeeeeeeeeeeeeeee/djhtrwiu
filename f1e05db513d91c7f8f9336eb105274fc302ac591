@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c4ad142_b23a20fd",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-03-11T02:08:23Z",
+      "side": 1,
+      "message": "No need to call clear_work_bit(ctx);?",
+      "range": {
+        "startLine": 662,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 1
+      },
+      "revId": "f1e05db513d91c7f8f9336eb105274fc302ac591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
