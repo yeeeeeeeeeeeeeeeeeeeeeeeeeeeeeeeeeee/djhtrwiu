@@ -191,15 +191,19 @@ static void print_error_buffers(struct drm_i915_error_state_buf *m,
 				struct drm_i915_error_buffer *err,
 				int count)
 {
+	int i;
+
 	err_printf(m, "%s [%d]:\n", name, count);
 
 	while (count--) {
-		err_printf(m, "  %08x %8u %02x %02x %x %x",
+		err_printf(m, "  %08x %8u %02x %02x [ ",
 			   err->gtt_offset,
 			   err->size,
 			   err->read_domains,
-			   err->write_domain,
-			   err->rseqno, err->wseqno);
+			   err->write_domain);
+		for (i = 0; i < I915_NUM_RINGS; i++)
+			err_printf(m, "%02x ", err->rseqno[i]);
+		err_printf(m, "] %02x", err->wseqno);
 		err_puts(m, pin_flag(err->pinned));
 		err_puts(m, tiling_flag(err->tiling));
 		err_puts(m, dirty_flag(err->dirty));
@@ -567,9 +571,11 @@ unwind:
 static void capture_bo(struct drm_i915_error_buffer *err,
 		       struct drm_i915_gem_object *obj)
 {
+	int i;
 	err->size = obj->base.size;
 	err->name = obj->base.name;
-	err->rseqno = obj->last_read_seqno;
+	for (i = 0; i < I915_NUM_RINGS; i++)
+		err->rseqno[i] = obj->last_read_seqno[i];
 	err->wseqno = obj->last_write_seqno;
 	err->gtt_offset = i915_gem_obj_ggtt_offset(obj);
 	err->read_domains = obj->base.read_domains;
@@ -583,7 +589,7 @@ static void capture_bo(struct drm_i915_error_buffer *err,
 	err->tiling = obj->tiling_mode;
 	err->dirty = obj->dirty;
 	err->purgeable = obj->madv != I915_MADV_WILLNEED;
-	err->ring = obj->ring ? obj->ring->id : -1;
+	err->ring = obj->write_ring ? obj->write_ring->id : -1;
 	err->cache_level = obj->cache_level;
 }
 
@@ -682,17 +688,20 @@ i915_error_first_batchbuffer(struct drm_i915_private *dev_priv,
 	list_for_each_entry(vm, &dev_priv->vm_list, global_link) {
 		list_for_each_entry(vma, &vm->active_list, mm_list) {
 			obj = vma->obj;
-			if (obj->ring != ring)
+			if (!obj->last_read_seqno[ring->id])
 				continue;
 
-			if (i915_seqno_passed(seqno, obj->last_read_seqno))
+			if (i915_seqno_passed(seqno,
+					      obj->last_read_seqno[ring->id]))
 				continue;
 
-			if ((obj->base.read_domains & I915_GEM_DOMAIN_COMMAND) == 0)
+			if ((obj->base.read_domains &
+			     I915_GEM_DOMAIN_COMMAND) == 0)
 				continue;
 
-			/* We need to copy these to an anonymous buffer as the simplest
-			 * method to avoid being overwritten by userspace.
+			/* We need to copy these to an anonymous
+			 * buffer as the simplest method to avoid
+			 * being overwritten by userspace.
 			 */
 			return i915_error_object_create(dev_priv, obj);
 		}

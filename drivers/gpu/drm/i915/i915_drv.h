@@ -348,7 +348,7 @@ struct drm_i915_error_state {
 	struct drm_i915_error_buffer {
 		u32 size;
 		u32 name;
-		u32 rseqno, wseqno;
+		u32 rseqno[I915_NUM_RINGS], wseqno;
 		u32 gtt_offset;
 		u32 read_domains;
 		u32 write_domain;
@@ -1646,16 +1646,16 @@ struct drm_i915_gem_object {
 	struct drm_mm_node *stolen;
 	struct list_head global_list;
 
-	struct list_head ring_list;
+	struct list_head ring_list[I915_NUM_RINGS];
 	/** Used in execbuf to temporarily hold a ref */
 	struct list_head obj_exec_link;
 
 	/**
-	 * This is set if the object is on the active lists (has pending
-	 * rendering and so a non-zero seqno), and is not set if it i s on
-	 * inactive (ready to be unbound) list.
+	 * This is a count of active lists (has pending rendering and
+	 * so a non-zero seqno) which the object is part of, and is 0
+	 * if it is on inactive (ready to be unbound) list.
 	 */
-	unsigned int active:1;
+	unsigned int active:I915_MAX_RING_BIT;
 
 	/**
 	 * This is set if the object has been written to since last bound
@@ -1734,12 +1734,13 @@ struct drm_i915_gem_object {
 	void *dma_buf_vmapping;
 	int vmapping_count;
 
-	struct intel_ring_buffer *ring;
-
 	/** Breadcrumb of last rendering to the buffer. */
-	uint32_t last_read_seqno;
+	uint32_t last_read_seqno[I915_NUM_RINGS];
 	uint32_t last_write_seqno;
+	struct intel_ring_buffer *write_ring;
+
 	/** Breadcrumb of last fenced GPU access to the buffer. */
+	struct intel_ring_buffer *fence_ring;
 	uint32_t last_fenced_seqno;
 
 	/** Current tiling stride for the object, if it's tiled. */
@@ -2119,8 +2120,10 @@ static inline void i915_gem_object_unpin_pages(struct drm_i915_gem_object *obj)
 int __must_check i915_mutex_lock_interruptible(struct drm_device *dev);
 int i915_gem_object_sync(struct drm_i915_gem_object *obj,
 			 struct intel_ring_buffer *to);
-void i915_vma_move_to_active(struct i915_vma *vma,
-			     struct intel_ring_buffer *ring);
+
+void i915_vma_attach_to_ring(struct i915_vma *vma,
+			     struct intel_ring_buffer *ring,
+			     bool readonly);
 int i915_gem_dumb_create(struct drm_file *file_priv,
 			 struct drm_device *dev,
 			 struct drm_mode_create_dumb *args);

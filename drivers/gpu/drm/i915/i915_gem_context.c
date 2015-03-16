@@ -473,7 +473,8 @@ static int do_switch(struct i915_hw_context *to)
 	 */
 	if (from != NULL) {
 		from->obj->base.read_domains = I915_GEM_DOMAIN_INSTRUCTION;
-		i915_vma_move_to_active(i915_gem_obj_to_ggtt(from->obj), ring);
+		i915_vma_attach_to_ring(i915_gem_obj_to_ggtt(from->obj),
+					ring, true);
 		/* As long as MI_SET_CONTEXT is serializing, ie. it flushes the
 		 * whole damn pipeline, we don't need to explicitly mark the
 		 * object dirty. The only exception is that the context must be
@@ -482,7 +483,6 @@ static int do_switch(struct i915_hw_context *to)
 		 * swapped, but there is no way to do that yet.
 		 */
 		from->obj->dirty = 1;
-		BUG_ON(from->obj->ring != ring);
 
 		/* obj is kept alive until the next request by its active ref */
 		i915_gem_object_unpin(from->obj);

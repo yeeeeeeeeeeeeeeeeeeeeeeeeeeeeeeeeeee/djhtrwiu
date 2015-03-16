@@ -743,7 +743,7 @@ i915_gem_shmem_pwrite(struct drm_device *dev,
 
 	obj_do_bit17_swizzling = i915_gem_object_needs_bit17_swizzle(obj);
 
-	if (obj->base.write_domain != I915_GEM_DOMAIN_CPU) {
+	if ((obj->base.write_domain & I915_GEM_DOMAIN_CPU) == 0) {
 		/* If we're not in the cpu write domain, set ourself into the gtt
 		 * write domain and manually flush cachelines (if required). This
 		 * optimizes for the case when the gpu will use the data
@@ -835,7 +835,7 @@ out:
 		 * out of the cpu write domain while we've dropped the lock.
 		 */
 		if (!needs_clflush_after &&
-		    obj->base.write_domain != I915_GEM_DOMAIN_CPU) {
+		    (obj->base.write_domain & I915_GEM_DOMAIN_CPU) == 0) {
 			if (i915_gem_clflush_object(obj, obj->pin_display))
 				i915_gem_chipset_flush(dev);
 		}
@@ -915,7 +915,7 @@ i915_gem_pwrite_ioctl(struct drm_device *dev, void *data,
 	}
 
 	if (obj->tiling_mode == I915_TILING_NONE &&
-	    obj->base.write_domain != I915_GEM_DOMAIN_CPU &&
+	    (obj->base.write_domain & I915_GEM_DOMAIN_CPU) == 0 &&
 	    cpu_write_needs_clflush(obj)) {
 		ret = i915_gem_gtt_pwrite_fast(dev, obj, args, file);
 		/* Note that the gtt paths might fail with non-page-backed user
@@ -1138,25 +1138,6 @@ i915_wait_seqno(struct intel_ring_buffer *ring, uint32_t seqno)
 			    interruptible, NULL, NULL);
 }
 
-static int
-i915_gem_object_wait_rendering__tail(struct drm_i915_gem_object *obj,
-				     struct intel_ring_buffer *ring)
-{
-	i915_gem_retire_requests_ring(ring);
-
-	/* Manually manage the write flush as we may have not yet
-	 * retired the buffer.
-	 *
-	 * Note that the last_write_seqno is always the earlier of
-	 * the two (read/write) seqno, so if we haved successfully waited,
-	 * we know we have passed the last write.
-	 */
-	obj->last_write_seqno = 0;
-	obj->base.write_domain &= ~I915_GEM_GPU_DOMAINS;
-
-	return 0;
-}
-
 /**
  * Ensures that all rendering to the object has completed and the object is
  * safe to unbind from the GTT or access from the CPU.
@@ -1165,19 +1146,41 @@ static __must_check int
 i915_gem_object_wait_rendering(struct drm_i915_gem_object *obj,
 			       bool readonly)
 {
-	struct intel_ring_buffer *ring = obj->ring;
+	struct drm_i915_private *dev_priv = obj->base.dev->dev_private;
+	struct intel_ring_buffer *ring;
 	u32 seqno;
-	int ret;
+	int i, ret = 0;
 
-	seqno = readonly ? obj->last_write_seqno : obj->last_read_seqno;
-	if (seqno == 0)
+	if (!obj->active)
 		return 0;
 
-	ret = i915_wait_seqno(ring, seqno);
-	if (ret)
-		return ret;
+	if (readonly) {
+		seqno = obj->last_write_seqno;
+		if (seqno == 0)
+			return 0;
 
-	return i915_gem_object_wait_rendering__tail(obj, ring);
+		ret = i915_wait_seqno(obj->write_ring, seqno);
+		if (ret)
+			return ret;
+
+		i915_gem_retire_requests_ring(obj->write_ring);
+		return 0;
+	}
+
+	for_each_ring(ring, dev_priv, i) {
+		seqno = obj->last_read_seqno[ring->id];
+		if (seqno == 0)
+			continue;
+
+		ret = i915_wait_seqno(ring, seqno);
+		if (ret)
+			return ret;
+
+		i915_gem_retire_requests_ring(ring);
+	}
+
+
+	return ret;
 }
 
 /* A nonblocking variant of the above wait. This is a highly dangerous routine
@@ -1190,34 +1193,42 @@ i915_gem_object_wait_rendering__nonblocking(struct drm_i915_gem_object *obj,
 {
 	struct drm_device *dev = obj->base.dev;
 	struct drm_i915_private *dev_priv = dev->dev_private;
-	struct intel_ring_buffer *ring = obj->ring;
+	struct intel_ring_buffer *ring;
 	unsigned reset_counter;
-	u32 seqno;
-	int ret;
+	u32 seqnos[I915_NUM_RINGS];
+	int i, ret = 0;
 
 	BUG_ON(!mutex_is_locked(&dev->struct_mutex));
 	BUG_ON(!dev_priv->mm.interruptible);
 
-	seqno = readonly ? obj->last_write_seqno : obj->last_read_seqno;
-	if (seqno == 0)
-		return 0;
+	if (readonly) {
+		for_each_ring(ring, dev_priv, i)
+			seqnos[ring->id] = (ring == obj->write_ring ?
+						    obj->last_write_seqno : 0);
+	} else {
+		for_each_ring(ring, dev_priv, i)
+			seqnos[ring->id] = obj->last_read_seqno[ring->id];
+	}
 
 	ret = i915_gem_check_wedge(&dev_priv->gpu_error, true);
 	if (ret)
 		return ret;
 
-	ret = i915_gem_check_olr(ring, seqno);
-	if (ret)
-		return ret;
-
 	reset_counter = atomic_read(&dev_priv->gpu_error.reset_counter);
-	mutex_unlock(&dev->struct_mutex);
-	ret = __wait_seqno(ring, seqno, reset_counter, true, NULL, file->driver_priv);
-	mutex_lock(&dev->struct_mutex);
-	if (ret)
-		return ret;
 
-	return i915_gem_object_wait_rendering__tail(obj, ring);
+	mutex_unlock(&dev->struct_mutex);
+	for_each_ring(ring, dev_priv, i) {
+		if (seqnos[ring->id] == 0)
+			continue;
+		ret = __wait_seqno(ring, seqnos[ring->id], reset_counter, true,
+				   NULL, file->driver_priv);
+	}
+	mutex_lock(&dev->struct_mutex);
+
+	for_each_ring(ring, dev_priv, i)
+		i915_gem_retire_requests_ring(ring);
+
+	return ret;
 }
 
 /**
@@ -1988,32 +1999,25 @@ i915_gem_object_get_pages(struct drm_i915_gem_object *obj)
 }
 
 static void
-i915_gem_object_move_to_active(struct drm_i915_gem_object *obj,
+i915_gem_object_move_to_active(struct i915_vma *vma,
 			       struct intel_ring_buffer *ring)
 {
+	struct drm_i915_gem_object *obj = vma->obj;
 	struct drm_device *dev = obj->base.dev;
 	struct drm_i915_private *dev_priv = dev->dev_private;
 	u32 seqno = intel_ring_get_seqno(ring);
 
 	BUG_ON(ring == NULL);
-	if (obj->ring != ring && obj->last_write_seqno) {
-		/* Keep the seqno relative to the current ring */
-		obj->last_write_seqno = seqno;
-	}
-	obj->ring = ring;
+	BUG_ON(obj->active);
+
+	list_move_tail(&vma->mm_list, &vma->vm->active_list);
 
 	/* Add a reference if we're newly entering the active list. */
-	if (!obj->active) {
-		drm_gem_object_reference(&obj->base);
-		obj->active = 1;
-	}
-
-	list_move_tail(&obj->ring_list, &ring->active_list);
-
-	obj->last_read_seqno = seqno;
+	drm_gem_object_reference(&obj->base);
 
 	if (obj->fenced_gpu_access) {
 		obj->last_fenced_seqno = seqno;
+		obj->fence_ring = ring;
 
 		/* Bump MRU to take account of the delayed flush */
 		if (obj->fence_reg != I915_FENCE_REG_NONE) {
@@ -2026,11 +2030,29 @@ i915_gem_object_move_to_active(struct drm_i915_gem_object *obj,
 	}
 }
 
-void i915_vma_move_to_active(struct i915_vma *vma,
-			     struct intel_ring_buffer *ring)
+void
+i915_vma_attach_to_ring(struct i915_vma *vma,
+			struct intel_ring_buffer *ring,
+			bool readonly)
 {
-	list_move_tail(&vma->mm_list, &vma->vm->active_list);
-	return i915_gem_object_move_to_active(vma->obj, ring);
+	struct drm_i915_gem_object *obj = vma->obj;
+	u32 seqno = intel_ring_get_seqno(ring);
+
+	BUG_ON(ring == NULL);
+
+	if (!obj->active)
+		i915_gem_object_move_to_active(vma, ring);
+
+	if (!readonly) {
+		/* Keep the seqno relative to the current ring */
+		obj->last_write_seqno = seqno;
+		obj->write_ring = ring;
+	}
+
+	list_move_tail(&obj->ring_list[ring->id], &ring->active_list);
+	obj->last_read_seqno[ring->id] = seqno;
+
+	obj->active |= intel_ring_flag(ring);
 }
 
 static void
@@ -2041,24 +2063,41 @@ i915_gem_object_move_to_inactive(struct drm_i915_gem_object *obj)
 	struct i915_vma *vma = i915_gem_obj_to_vma(obj, ggtt_vm);
 
 	BUG_ON(obj->base.write_domain & ~I915_GEM_GPU_DOMAINS);
-	BUG_ON(!obj->active);
+	BUG_ON(obj->active);
 
 	list_move_tail(&vma->mm_list, &ggtt_vm->inactive_list);
 
-	list_del_init(&obj->ring_list);
-	obj->ring = NULL;
-
-	obj->last_read_seqno = 0;
-	obj->last_write_seqno = 0;
-	obj->base.write_domain = 0;
+	obj->base.read_domains &= ~I915_GEM_GPU_DOMAINS;
 
 	obj->last_fenced_seqno = 0;
+	obj->fence_ring = NULL;
 	obj->fenced_gpu_access = false;
 
-	obj->active = 0;
 	drm_gem_object_unreference(&obj->base);
 
 	WARN_ON(i915_verify_lists(dev));
+}
+
+static void
+i915_gem_object_detach_from_ring(struct drm_i915_gem_object *obj,
+				 struct intel_ring_buffer *ring)
+{
+	BUG_ON(obj->base.write_domain & ~I915_GEM_GPU_DOMAINS);
+	BUG_ON(!obj->active);
+
+	list_del_init(&obj->ring_list[ring->id]);
+
+	obj->last_read_seqno[ring->id] = 0;
+
+	if (obj->write_ring == ring) {
+		obj->last_write_seqno = 0;
+		obj->write_ring = NULL;
+		obj->base.write_domain &= ~I915_GEM_GPU_DOMAINS;
+	}
+
+	obj->active &= ~intel_ring_flag(ring);
+	if (obj->active == 0)
+		i915_gem_object_move_to_inactive(obj);
 }
 
 static int
@@ -2395,9 +2434,9 @@ static void i915_gem_reset_ring_cleanup(struct drm_i915_private *dev_priv,
 
 		obj = list_first_entry(&ring->active_list,
 				       struct drm_i915_gem_object,
-				       ring_list);
+				       ring_list[ring->id]);
 
-		i915_gem_object_move_to_inactive(obj);
+		i915_gem_object_detach_from_ring(obj, ring);
 	}
 
 	/*
@@ -2505,12 +2544,12 @@ i915_gem_retire_requests_ring(struct intel_ring_buffer *ring)
 
 		obj = list_first_entry(&ring->active_list,
 				      struct drm_i915_gem_object,
-				      ring_list);
+				      ring_list[ring->id]);
 
-		if (!i915_seqno_passed(seqno, obj->last_read_seqno))
+		if (!i915_seqno_passed(seqno, obj->last_read_seqno[ring->id]))
 			break;
 
-		i915_gem_object_move_to_inactive(obj);
+		i915_gem_object_detach_from_ring(obj, ring);
 	}
 
 	if (unlikely(ring->trace_irq_seqno &&
@@ -2579,14 +2618,24 @@ i915_gem_idle_work_handler(struct work_struct *work)
 static int
 i915_gem_object_flush_active(struct drm_i915_gem_object *obj)
 {
-	int ret;
+	drm_i915_private_t *dev_priv = obj->base.dev->dev_private;
+	int i, ret, seqno;
+	struct intel_ring_buffer *ring;
 
-	if (obj->active) {
-		ret = i915_gem_check_olr(obj->ring, obj->last_read_seqno);
+
+	if (!obj->active)
+		return 0;
+
+	for_each_ring(ring, dev_priv, i) {
+		seqno = obj->last_read_seqno[ring->id];
+		if (seqno == 0)
+			continue;
+
+		ret = i915_gem_check_olr(ring, seqno);
 		if (ret)
 			return ret;
 
-		i915_gem_retire_requests_ring(obj->ring);
+		i915_gem_retire_requests_ring(ring);
 	}
 
 	return 0;
@@ -2620,11 +2669,11 @@ i915_gem_wait_ioctl(struct drm_device *dev, void *data, struct drm_file *file)
 	drm_i915_private_t *dev_priv = dev->dev_private;
 	struct drm_i915_gem_wait *args = data;
 	struct drm_i915_gem_object *obj;
-	struct intel_ring_buffer *ring = NULL;
+	struct intel_ring_buffer *ring;
 	struct timespec timeout_stack, *timeout = NULL;
 	unsigned reset_counter;
-	u32 seqno = 0;
-	int ret = 0;
+	u32 seqnos[I915_NUM_RINGS];
+	int ret = 0, i;
 
 	if (args->timeout_ns >= 0) {
 		timeout_stack = ns_to_timespec(args->timeout_ns);
@@ -2646,30 +2695,40 @@ i915_gem_wait_ioctl(struct drm_device *dev, void *data, struct drm_file *file)
 	if (ret)
 		goto out;
 
-	if (obj->active) {
-		seqno = obj->last_read_seqno;
-		ring = obj->ring;
-	}
+	if (!obj->active)
+		goto out;
 
-	if (seqno == 0)
-		 goto out;
-
-	/* Do this after OLR check to make sure we make forward progress polling
-	 * on this IOCTL with a 0 timeout (like busy ioctl)
-	 */
 	if (!args->timeout_ns) {
 		ret = -ETIME;
 		goto out;
 	}
 
-	drm_gem_object_unreference(&obj->base);
-	reset_counter = atomic_read(&dev_priv->gpu_error.reset_counter);
-	mutex_unlock(&dev->struct_mutex);
+	for_each_ring(ring, dev_priv, i)
+		seqnos[ring->id] = obj->last_read_seqno[ring->id];
 
-	ret = __wait_seqno(ring, seqno, reset_counter, true, timeout, file->driver_priv);
-	if (timeout)
-		args->timeout_ns = timespec_to_ns(timeout);
-	return ret;
+	for_each_ring(ring, dev_priv, i) {
+		if (seqnos[ring->id] == 0)
+			continue;
+
+		/* Do this after OLR check to make sure we make
+		 * forward progress polling on this IOCTL with a 0
+		 * timeout (like busy ioctl)
+		 */
+
+		reset_counter = atomic_read(&dev_priv->gpu_error.reset_counter);
+		mutex_unlock(&dev->struct_mutex);
+
+		ret = __wait_seqno(ring, seqnos[ring->id], reset_counter, true,
+				   timeout, file->driver_priv);
+		if (timeout)
+			args->timeout_ns = timespec_to_ns(timeout);
+		if (ret)
+			goto out;
+
+		ret = i915_mutex_lock_interruptible(dev);
+		if (ret)
+			goto out;
+	}
 
 out:
 	drm_gem_object_unreference(&obj->base);
@@ -2693,34 +2752,49 @@ int
 i915_gem_object_sync(struct drm_i915_gem_object *obj,
 		     struct intel_ring_buffer *to)
 {
-	struct intel_ring_buffer *from = obj->ring;
+	drm_i915_private_t *dev_priv = obj->base.dev->dev_private;
+	struct intel_ring_buffer *ring;
 	u32 seqno;
-	int ret, idx;
+	int i, ret = 0, idx;
 
-	if (from == NULL || to == from)
-		return 0;
 
-	if (to == NULL || !i915_semaphore_is_enabled(obj->base.dev))
+	if (to == NULL)
 		return i915_gem_object_wait_rendering(obj, false);
 
-	idx = intel_ring_sync_index(from, to);
+	if (!i915_semaphore_is_enabled(obj->base.dev)) {
+		/* No synchronization needed if we dispatch on the
+		 * same engine. */
+		if ((obj->active & ~intel_ring_flag(to)) == 0)
+			return 0;
+		return i915_gem_object_wait_rendering(obj,
+						      obj->base.pending_write_domain == 0);
+	}
 
-	seqno = obj->last_read_seqno;
-	if (seqno <= from->sync_seqno[idx])
-		return 0;
+	for_each_ring(ring, dev_priv, i) {
+		seqno = obj->last_read_seqno[ring->id];
+		if (seqno == 0 ||
+		    i915_seqno_passed(ring->get_seqno(ring, true), seqno))
+			continue;
 
-	ret = i915_gem_check_olr(obj->ring, seqno);
-	if (ret)
-		return ret;
+		idx = intel_ring_sync_index(ring, to);
+		if (seqno <= ring->sync_seqno[idx])
+			continue;
 
-	trace_i915_gem_ring_sync_to(from, to, seqno);
-	ret = to->sync_to(to, from, seqno);
-	if (!ret)
-		/* We use last_read_seqno because sync_to()
-		 * might have just caused seqno wrap under
-		 * the radar.
-		 */
-		from->sync_seqno[idx] = obj->last_read_seqno;
+		ret = i915_gem_check_olr(ring, seqno);
+		if (ret)
+			return ret;
+
+		trace_i915_gem_ring_sync_to(ring, to, seqno);
+		ret = to->sync_to(to, ring, seqno);
+		if (!ret)
+			/* We use last_read_seqno because sync_to()
+			 * might have just caused seqno wrap under
+			 * the radar.
+			 */
+			ring->sync_seqno[idx] = obj->last_read_seqno[ring->id];
+		else
+			return ret;
+	}
 
 	return ret;
 }
@@ -3056,11 +3130,13 @@ static int
 i915_gem_object_wait_fence(struct drm_i915_gem_object *obj)
 {
 	if (obj->last_fenced_seqno) {
-		int ret = i915_wait_seqno(obj->ring, obj->last_fenced_seqno);
+		int ret = i915_wait_seqno(obj->fence_ring,
+					  obj->last_fenced_seqno);
 		if (ret)
 			return ret;
 
 		obj->last_fenced_seqno = 0;
+		obj->fence_ring = NULL;
 	}
 
 	obj->fenced_gpu_access = false;
@@ -3284,8 +3360,8 @@ i915_gem_object_bind_to_vm(struct drm_i915_gem_object *obj,
 						     obj->tiling_mode, true);
 	unfenced_alignment =
 		i915_gem_get_gtt_alignment(dev,
-						    obj->base.size,
-						    obj->tiling_mode, false);
+					   obj->base.size,
+					   obj->tiling_mode, false);
 
 	if (alignment == 0)
 		alignment = map_and_fenceable ? fence_alignment :
@@ -3435,7 +3511,7 @@ i915_gem_object_flush_gtt_write_domain(struct drm_i915_gem_object *obj)
 	wmb();
 
 	old_write_domain = obj->base.write_domain;
-	obj->base.write_domain = 0;
+	obj->base.write_domain &= ~I915_GEM_DOMAIN_GTT;
 
 	trace_i915_gem_object_change_domain(obj,
 					    obj->base.read_domains,
@@ -3449,14 +3525,14 @@ i915_gem_object_flush_cpu_write_domain(struct drm_i915_gem_object *obj,
 {
 	uint32_t old_write_domain;
 
-	if (obj->base.write_domain != I915_GEM_DOMAIN_CPU)
+	if ((obj->base.write_domain & I915_GEM_DOMAIN_CPU) == 0)
 		return;
 
 	if (i915_gem_clflush_object(obj, force))
 		i915_gem_chipset_flush(obj->base.dev);
 
 	old_write_domain = obj->base.write_domain;
-	obj->base.write_domain = 0;
+	obj->base.write_domain &= ~I915_GEM_DOMAIN_CPU;
 
 	trace_i915_gem_object_change_domain(obj,
 					    obj->base.read_domains,
@@ -3505,8 +3581,7 @@ i915_gem_object_set_to_gtt_domain(struct drm_i915_gem_object *obj, bool write)
 	BUG_ON((obj->base.write_domain & ~I915_GEM_DOMAIN_GTT) != 0);
 	obj->base.read_domains |= I915_GEM_DOMAIN_GTT;
 	if (write) {
-		obj->base.read_domains = I915_GEM_DOMAIN_GTT;
-		obj->base.write_domain = I915_GEM_DOMAIN_GTT;
+		obj->base.write_domain |= I915_GEM_DOMAIN_GTT;
 		obj->dirty = 1;
 	}
 
@@ -3713,11 +3788,9 @@ i915_gem_object_pin_to_display_plane(struct drm_i915_gem_object *obj,
 	u32 old_read_domains, old_write_domain;
 	int ret;
 
-	if (pipelined != obj->ring) {
-		ret = i915_gem_object_sync(obj, pipelined);
-		if (ret)
-			return ret;
-	}
+	ret = i915_gem_object_sync(obj, pipelined);
+	if (ret)
+		return ret;
 
 	/* Mark the pin_display early so that we account for the
 	 * display coherency whilst setting up the cache domains.
@@ -3804,7 +3877,7 @@ i915_gem_object_set_to_cpu_domain(struct drm_i915_gem_object *obj, bool write)
 	uint32_t old_write_domain, old_read_domains;
 	int ret;
 
-	if (obj->base.write_domain == I915_GEM_DOMAIN_CPU)
+	if (obj->base.write_domain & I915_GEM_DOMAIN_CPU)
 		return 0;
 
 	ret = i915_gem_object_wait_rendering(obj, !write);
@@ -3831,9 +3904,9 @@ i915_gem_object_set_to_cpu_domain(struct drm_i915_gem_object *obj, bool write)
 	/* If we're writing through the CPU, then the GPU read domains will
 	 * need to be invalidated at next use.
 	 */
+	obj->base.read_domains |= I915_GEM_DOMAIN_CPU;
 	if (write) {
-		obj->base.read_domains = I915_GEM_DOMAIN_CPU;
-		obj->base.write_domain = I915_GEM_DOMAIN_CPU;
+		obj->base.write_domain |= I915_GEM_DOMAIN_CPU;
 	}
 
 	trace_i915_gem_object_change_domain(obj,
@@ -4054,9 +4127,11 @@ int
 i915_gem_busy_ioctl(struct drm_device *dev, void *data,
 		    struct drm_file *file)
 {
+	drm_i915_private_t *dev_priv = dev->dev_private;
 	struct drm_i915_gem_busy *args = data;
 	struct drm_i915_gem_object *obj;
-	int ret;
+	struct intel_ring_buffer *ring;
+	int ret, i;
 
 	ret = i915_mutex_lock_interruptible(dev);
 	if (ret)
@@ -4075,10 +4150,17 @@ i915_gem_busy_ioctl(struct drm_device *dev, void *data,
 	 */
 	ret = i915_gem_object_flush_active(obj);
 
-	args->busy = obj->active;
-	if (obj->ring) {
+	args->busy = obj->active != 0;
+
+	if (obj->active) {
 		BUILD_BUG_ON(I915_NUM_RINGS > 16);
-		args->busy |= intel_ring_flag(obj->ring) << 16;
+
+		for_each_ring(ring, dev_priv, i) {
+			if (!obj->last_read_seqno[ring->id])
+				continue;
+
+			args->busy |= 1 << (16 + i) | 1;
+		}
 	}
 
 	drm_gem_object_unreference(&obj->base);
@@ -4144,8 +4226,11 @@ unlock:
 void i915_gem_object_init(struct drm_i915_gem_object *obj,
 			  const struct drm_i915_gem_object_ops *ops)
 {
+	int i;
+
 	INIT_LIST_HEAD(&obj->global_list);
-	INIT_LIST_HEAD(&obj->ring_list);
+	for (i = 0; i < I915_NUM_RINGS; i++)
+		INIT_LIST_HEAD(&(obj->ring_list[i]));
 	INIT_LIST_HEAD(&obj->obj_exec_link);
 	INIT_LIST_HEAD(&obj->vma_list);
 

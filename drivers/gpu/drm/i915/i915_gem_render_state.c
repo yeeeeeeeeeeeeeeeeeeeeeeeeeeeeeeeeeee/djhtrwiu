@@ -188,7 +188,7 @@ int i915_gem_render_state_init(struct intel_ring_buffer *ring)
 	if (ret)
 		goto out;
 
-	i915_vma_move_to_active(i915_gem_obj_to_ggtt(so->obj), ring);
+	i915_vma_attach_to_ring(i915_gem_obj_to_ggtt(so->obj), ring, true);
 
 	ret = __i915_add_request(ring, NULL, so->obj, NULL);
 	/* __i915_add_request moves object to inactive if it fails */

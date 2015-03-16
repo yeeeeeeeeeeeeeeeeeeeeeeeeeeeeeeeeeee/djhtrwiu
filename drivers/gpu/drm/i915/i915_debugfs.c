@@ -123,15 +123,19 @@ static void
 describe_obj(struct seq_file *m, struct drm_i915_gem_object *obj)
 {
 	struct i915_vma *vma;
-	seq_printf(m, "%pK: %s%s%s %8zdKiB %02x %02x %u %u %u%s%s%s",
+	int i;
+
+	seq_printf(m, "%pK: %s%s%s %8zdKiB %02x %02x [",
 		   &obj->base,
 		   get_pin_flag(obj),
 		   get_tiling_flag(obj),
 		   get_global_flag(obj),
 		   obj->base.size / 1024,
 		   obj->base.read_domains,
-		   obj->base.write_domain,
-		   obj->last_read_seqno,
+		   obj->base.write_domain);
+	for (i = 0; i < I915_NUM_RINGS; i++)
+		seq_printf(m, "%u ", obj->last_read_seqno[i]);
+	seq_printf(m, "] %u %u%s%s%s",
 		   obj->last_write_seqno,
 		   obj->last_fenced_seqno,
 		   i915_cache_level_str(obj->cache_level),
@@ -164,8 +168,8 @@ describe_obj(struct seq_file *m, struct drm_i915_gem_object *obj)
 		*t = '\0';
 		seq_printf(m, " (%s mappable)", s);
 	}
-	if (obj->ring != NULL)
-		seq_printf(m, " (%s)", obj->ring->name);
+	if (obj->write_ring != NULL)
+		seq_printf(m, " (%s)", obj->write_ring->name);
 }
 
 static void describe_ctx(struct seq_file *m, struct i915_hw_context *ctx)
@@ -308,7 +312,7 @@ static int per_file_stats(int id, void *ptr, void *data)
 	stats->total += obj->base.size;
 
 	if (i915_gem_obj_ggtt_bound(obj)) {
-		if (!list_empty(&obj->ring_list))
+		if (obj->active)
 			stats->active += obj->base.size;
 		else
 			stats->inactive += obj->base.size;
