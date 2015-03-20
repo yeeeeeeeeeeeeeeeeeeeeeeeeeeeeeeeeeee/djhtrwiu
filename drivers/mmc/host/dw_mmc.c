@@ -385,6 +385,8 @@ static void dw_mci_start_command(struct dw_mci *host,
 		 "start command: ARGR=0x%08x CMDR=0x%08x\n",
 		 cmd->arg, cmd_flags);
 
+	host->tmo_flags = FLAG_NO_TIMEOUT;
+
 	mci_writel(host, CMDARG, cmd->arg);
 	wmb();
 	dw_mci_wait_while_busy(host, cmd_flags);
@@ -1636,6 +1638,20 @@ static int dw_mci_data_complete(struct dw_mci *host, struct mmc_data *data)
 	return data->error;
 }
 
+static unsigned int dw_mci_get_cto_ms(struct dw_mci *host)
+{
+	unsigned int cto_clks;
+	unsigned int cto_ms;
+
+	cto_clks = mci_readl(host, TMOUT) & 0xff;
+	cto_ms = DIV_ROUND_UP(cto_clks, host->bus_hz / 1000);
+
+	/* add a buffer */
+	cto_ms += 10;
+
+	return cto_ms;
+}
+
 static unsigned int dw_mci_get_drto_ms(struct dw_mci *host)
 {
 	unsigned int drto_clks;
@@ -1659,7 +1675,7 @@ static void dw_mci_tasklet_func(unsigned long priv)
 	enum dw_mci_state state;
 	enum dw_mci_state prev_state;
 	unsigned int err;
-	unsigned int drto_ms;
+	unsigned int cto_ms, drto_ms;
 
 	spin_lock(&host->lock);
 
@@ -1678,8 +1694,19 @@ static void dw_mci_tasklet_func(unsigned long priv)
 		case STATE_SENDING_CMD11:
 		case STATE_SENDING_CMD:
 			if (!test_and_clear_bit(EVENT_CMD_COMPLETE,
-						&host->pending_events))
+						&host->pending_events)) {
+				/*
+				 * If all command-related interrupts don't come
+				 * within the given time in sending command
+				 * state.
+				 */
+				if (host->quirks & DW_MCI_QUIRK_BROKEN_CTO) {
+					cto_ms = dw_mci_get_cto_ms(host);
+					mod_timer(&host->cto_timer, jiffies +
+						  msecs_to_jiffies(cto_ms));
+				}
 				break;
+			}
 
 			cmd = host->cmd;
 			host->cmd = NULL;
@@ -1696,6 +1723,16 @@ static void dw_mci_tasklet_func(unsigned long priv)
 				dw_mci_stop_dma(host);
 				send_stop_abort(host, data);
 				state = STATE_SENDING_STOP;
+				/*
+				 * EVENT_CMD_COMPLETE was cleared by
+				 * test_and_clear_bit(), we need set it
+				 * again before switch to STATE_SENDING_STOP.
+				 */
+				if (host->quirks & DW_MCI_QUIRK_BROKEN_CTO) {
+					if (host->tmo_flags == FLAG_CMD_TIMEOUT)
+						set_bit(EVENT_CMD_COMPLETE,
+							&host->pending_events);
+				}
 				break;
 			}
 
@@ -2377,6 +2414,9 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 		}
 
 		if (pending & SDMMC_INT_CMD_DONE) {
+			if (host->quirks & DW_MCI_QUIRK_BROKEN_CTO)
+				del_timer(&host->cto_timer);
+
 			mci_writel(host, RINTSTS, SDMMC_INT_CMD_DONE);
 			dw_mci_cmd_interrupt(host, pending);
 		}
@@ -2727,6 +2767,28 @@ static void dw_mci_cmd11_timer(unsigned long arg)
 	tasklet_schedule(&host->tasklet);
 }
 
+static void dw_mci_cto_timer(unsigned long arg)
+{
+	struct dw_mci *host = (struct dw_mci *)arg;
+
+	switch (host->state) {
+	case STATE_SENDING_CMD:
+		/*
+		 * If CMD_DONE interrupt does NOT come in sending command
+		 * state, we should notify the driver to terminate current
+		 * transfer and report a command timeout to the core.
+		 */
+		host->tmo_flags = FLAG_CMD_TIMEOUT;
+
+		host->cmd_status = SDMMC_INT_RTO;
+		set_bit(EVENT_CMD_COMPLETE, &host->pending_events);
+		tasklet_schedule(&host->tasklet);
+		break;
+	default:
+		break;
+	}
+}
+
 static void dw_mci_dto_timer(unsigned long arg)
 {
 	struct dw_mci *host = (struct dw_mci *)arg;
@@ -2944,6 +3006,10 @@ int dw_mci_probe(struct dw_mci *host)
 		    dw_mci_cmd11_timer, (unsigned long)host);
 
 	host->quirks = host->pdata->quirks;
+
+	if (host->quirks & DW_MCI_QUIRK_BROKEN_CTO)
+		setup_timer(&host->cto_timer,
+			    dw_mci_cto_timer, (unsigned long)host);
 
 	if (host->quirks & DW_MCI_QUIRK_BROKEN_DTO)
 		setup_timer(&host->dto_timer,
