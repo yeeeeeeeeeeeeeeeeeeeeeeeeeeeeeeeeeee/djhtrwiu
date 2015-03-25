@@ -355,7 +355,7 @@ static int cc10001_adc_probe(struct platform_device *pdev)
 		adc_dev->channel_map &= ~ret;
 	}
 
-	adc_dev->reg = devm_regulator_get(&pdev->dev, "vref");
+	adc_dev->reg = devm_regulator_get(&pdev->dev, "aux_adc_vref");
 	if (IS_ERR(adc_dev->reg))
 		return PTR_ERR(adc_dev->reg);
 
