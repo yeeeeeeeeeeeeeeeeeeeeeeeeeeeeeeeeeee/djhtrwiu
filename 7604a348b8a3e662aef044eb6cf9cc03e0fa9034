@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63a3ca80_b26e5e26",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-27T20:04:41Z",
+      "side": 1,
+      "message": "It would be nice to sort out this interrupt handling mess before merging this driver.",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 55
+      },
+      "revId": "7604a348b8a3e662aef044eb6cf9cc03e0fa9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43d246e8_b7f43c06",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-27T20:04:41Z",
+      "side": 1,
+      "message": "Maybe use a threaded IRQ handler instead of having to schedule work?",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 38
+      },
+      "revId": "7604a348b8a3e662aef044eb6cf9cc03e0fa9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63758ab8_46b07742",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-27T20:04:41Z",
+      "side": 1,
+      "message": "Since we don\u0027t do anything with the unsolicited messages, we should probably just report them via dev_dbg() or something and not deal with putting them on a list.",
+      "range": {
+        "startLine": 343,
+        "startChar": 12,
+        "endLine": 343,
+        "endChar": 26
+      },
+      "revId": "7604a348b8a3e662aef044eb6cf9cc03e0fa9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43d246e8_77c1f4ab",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-27T20:04:41Z",
+      "side": 1,
+      "message": "IMO it would be nice to pull this write to DSP, wait for interrupt, read back from DSP procedure into a single function.  The writing part could be optional for this and slave_boot_uld()",
+      "range": {
+        "startLine": 422,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 48
+      },
+      "revId": "7604a348b8a3e662aef044eb6cf9cc03e0fa9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63758ab8_06a35ff4",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-27T20:04:41Z",
+      "side": 1,
+      "message": "Not exactly sure what the purpose of these two is.",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 49
+      },
+      "revId": "7604a348b8a3e662aef044eb6cf9cc03e0fa9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
