@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63a3ca80_eff62cdd",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-03-27T23:25:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63a3ca80_b26e5e26",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 55
+      },
+      "revId": "7604a348b8a3e662aef044eb6cf9cc03e0fa9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43d246e8_b7f43c06",
         "filename": "sound/soc/codecs/cs48l10.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-03-27T20:04:41Z",
       "side": 1,
       "message": "Maybe use a threaded IRQ handler instead of having to schedule work?",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 38
+      },
+      "revId": "7604a348b8a3e662aef044eb6cf9cc03e0fa9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63a3ca80_0ff4e8d2",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-03-27T23:25:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43d246e8_b7f43c06",
       "range": {
         "startLine": 332,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "63758ab8_9947c97f",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-03-27T23:25:17Z",
+      "side": 1,
+      "message": "I left the original unsol code in place for now, but it isn\u0027t being used.  We\u0027ll just print the messages with dev_info().\n\nI\u0027m not sure if unsol messages will be read from userland or should be processed from the driver.  In the latter case we might want to handle them right inside the ISR.",
+      "parentUuid": "63758ab8_46b07742",
+      "range": {
+        "startLine": 343,
+        "startChar": 12,
+        "endLine": 343,
+        "endChar": 26
+      },
+      "revId": "7604a348b8a3e662aef044eb6cf9cc03e0fa9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43d246e8_77c1f4ab",
         "filename": "sound/soc/codecs/cs48l10.c",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "43d246e8_c8559a57",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-03-27T23:25:17Z",
+      "side": 1,
+      "message": "Mostly done.  The \"write\" part varies by caller, so it\u0027s a two step operation.",
+      "parentUuid": "43d246e8_77c1f4ab",
+      "range": {
+        "startLine": 422,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 48
+      },
+      "revId": "7604a348b8a3e662aef044eb6cf9cc03e0fa9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63758ab8_06a35ff4",
         "filename": "sound/soc/codecs/cs48l10.c",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2015-03-27T20:04:41Z",
       "side": 1,
       "message": "Not exactly sure what the purpose of these two is.",
+      "range": {
+        "startLine": 925,
+        "startChar": 0,
+        "endLine": 930,
+        "endChar": 49
+      },
+      "revId": "7604a348b8a3e662aef044eb6cf9cc03e0fa9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63a3ca80_8f369817",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-03-27T23:25:17Z",
+      "side": 1,
+      "message": "Me either.  Will wait until we have a non-passthrough firmware before I mess with the widgets and audio controls.",
+      "parentUuid": "63758ab8_06a35ff4",
       "range": {
         "startLine": 925,
         "startChar": 0,
