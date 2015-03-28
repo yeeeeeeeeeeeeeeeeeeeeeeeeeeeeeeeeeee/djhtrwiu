@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63758ab8_bf84e5e2",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-28T00:58:01Z",
+      "side": 1,
+      "message": "Ah, so this identifies an unsolicited message?",
+      "range": {
+        "startLine": 311,
+        "startChar": 10,
+        "endLine": 311,
+        "endChar": 17
+      },
+      "revId": "02fbce4e79869befbe642d86b51cdbc647abe1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
