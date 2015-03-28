@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "63a3ca80_e29f2363",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-28T01:00:08Z",
+      "side": 1,
+      "message": "Yeah, they were exported to userspace via sysfs before, but I\u0027m not sure what exposing the unsolicited messages would be useful for other than debugging.  Just handling them in the IRQ handler (like you\u0027ve done in v3) seems sensible.",
+      "parentUuid": "63758ab8_9947c97f",
+      "range": {
+        "startLine": 343,
+        "startChar": 12,
+        "endLine": 343,
+        "endChar": 26
+      },
+      "revId": "7604a348b8a3e662aef044eb6cf9cc03e0fa9034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43d246e8_77c1f4ab",
         "filename": "sound/soc/codecs/cs48l10.c",
         "patchSetId": 2
