@@ -22,6 +22,30 @@
       "revId": "02fbce4e79869befbe642d86b51cdbc647abe1e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63a3ca80_c20c673d",
+        "filename": "sound/soc/codecs/cs48l10.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-03-28T01:04:10Z",
+      "side": 1,
+      "message": "Allegedly.\n\nPages 7-8 of the CS48L10 firmware user\u0027s manual claim that an unsol message has bit 31 of word 0 set, and that 1-32 data words will follow.  The original driver code assumed unsol messages were always 2 words long.\n\nThe same manual section also claims that other responses have message type information encoded in bits 23:21 and lengths in bits 20:16, but I didn\u0027t find that to be the case for the messages we\u0027re currently handling.\n\nI suspect we\u0027ll need to tweak some of this later on, if we start handling more complex exchanges with the DSP.",
+      "parentUuid": "63758ab8_bf84e5e2",
+      "range": {
+        "startLine": 311,
+        "startChar": 10,
+        "endLine": 311,
+        "endChar": 17
+      },
+      "revId": "02fbce4e79869befbe642d86b51cdbc647abe1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
