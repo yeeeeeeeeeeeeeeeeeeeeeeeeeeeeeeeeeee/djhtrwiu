@@ -1,0 +1,573 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03dccefb_97bf83f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "MII",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "837a7ea8_6ef9d3fe",
+        "filename": "drivers/net/ethernet/linn/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "Inconsistent indentation/formatting.  Please match the sylte of NET_VENDOR_LINN above.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "837a7ea8_0eb7ff39",
+        "filename": "drivers/net/ethernet/linn/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "I don\u0027t think the extra levels of directories (core/ and backends/) add anything.  Why not just put it all in pkt-sniffer/ ?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 62
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "837a7ea8_a9d7e542",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "#includes should be sorted alphabetically.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_d70c2b3d",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "Same comment as in header file - put as many parameters on the same line as the function type/name before the newline.",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_77c0df2e",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "Most of these, other than ts and complete I think, should be unsigned.",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_f7b36fdb",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "Just use writel().",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 11
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_37a01770",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "Should both be unsigned.",
+      "range": {
+        "startLine": 173,
+        "startChar": 1,
+        "endLine": 173,
+        "endChar": 17
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_77969f27",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "nit: extra space",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 6
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_f7dccf11",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "dev_dbg()",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 9
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_b7b3a7ca",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "IMO it\u0027s cleaner if ptr and shift are initialized outside the loop.",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 42
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_97fc9687",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "Same typing comments as above.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 33
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_d7057e14",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "readl()",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 247,
+        "endChar": 16
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_57303b19",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "Normally void * is used for IO memory.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_77645fcf",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "For fields/variables which represent counts it\u0027s better to use unsigned.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_577efb66",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "bool?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_3741f768",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "Should be declared \"extern\"",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_3c0771a0",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "nit: Don\u0027t split the line at the open paren - put as many parameters as possible on the same line before splitting it.",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_d7dc5e12",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "No need for this check.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 18
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_77d912f8",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "Obvious functions like probe/remove/suspend/resume do not need comments like this.",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 68
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_7773d296",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "Since DT is the only supported method of probing, this shouldn\u0027t be possible.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 17
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43308612_1701a6bc",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "Should the clocks be disabled during suspend as well?",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 50
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_57cb5bef",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "This does not need to be #ifdef\u0027ed out by CONFIG_PM, that\u0027s the point of SIMPLE_DEV_PM_OPS.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 79
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03dccefb_17add314",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "No need for this #ifdef, see above.",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 16
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "837a7ea8_e9063dd7",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-03-30T17:22:14Z",
+      "side": 1,
+      "message": "No newline before module_platform_driver().",
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
