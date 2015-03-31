@@ -643,10 +643,12 @@
 
 	balanced_cpu: balanced_cpu {
 		compatible = "nvidia,balanced-throttle";
+/* HACK: shared clocks are not ready.
 		clocks = <&tegra_car TEGRA124_CLK_CAP_THROTTLE_C3BUS>,
 			 <&tegra_car TEGRA124_CLK_CAP_THROTTLE_SCLK>,
 			 <&tegra_car TEGRA124_CLK_CAP_THROTTLE_EMC>;
 		clock-names = "cap.throttle.c3bus", "cap.throttle.sclk", "cap.throttle.emc";
+*/
 
 		balanced-states = <&t210_cpu_throttling_state>;
 
@@ -655,10 +657,12 @@
 
 	balanced_gpu: balanced_gpu {
 		compatible = "nvidia,balanced-throttle";
+/* HACK: shared clocks are not ready.
 		clocks = <&tegra_car TEGRA124_CLK_CAP_THROTTLE_C3BUS>,
 			 <&tegra_car TEGRA124_CLK_CAP_THROTTLE_SCLK>,
 			 <&tegra_car TEGRA124_CLK_CAP_THROTTLE_EMC>;
 		clock-names = "cap.throttle.c3bus", "cap.throttle.sclk", "cap.throttle.emc";
+*/
 
 		balanced-states = <&t210_gpu_throttling_state>;
 
