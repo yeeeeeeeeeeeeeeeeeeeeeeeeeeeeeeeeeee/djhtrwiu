@@ -313,8 +313,13 @@
 #define DEFER_COUNT(x)				(((x) & 0x7f) << 0)
 
 /* ROCKCHIP_EDP_AUX_RX_COMM */
+#define AUX_RX_TYPE_MASK			(0xf)
 #define AUX_RX_COMM_I2C_DEFER			(0x2 << 2)
+#define AUX_RX_COMM_I2C_NACK			(0x1 << 2)
+#define AUX_RX_COMM_I2C_ACK			(0x0 << 2)
 #define AUX_RX_COMM_AUX_DEFER			(0x2 << 0)
+#define AUX_RX_COMM_AUX_NACK			(0x1 << 0)
+#define AUX_RX_COMM_AUX_ACK			(0x0 << 0)
 
 /* ROCKCHIP_EDP_BUFFER_DATA_CTL */
 #define BUF_CLR					(0x1 << 7)
