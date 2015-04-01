@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83cefea1_d44b7c88",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-edp.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-01T23:44:39Z",
+      "side": 1,
+      "message": "The definition bl_en pin go in this file, too.  You\u0027re already hardcoding it above to gpio 7 / 2, so putting the pinctrl here keeps things together.",
+      "range": {
+        "startLine": 55,
+        "startChar": 16,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "3a470eb1c5fa9d492f084068694654bfb24199f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83cefea1_94450476",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-edp.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-04-01T23:44:39Z",
+      "side": 1,
+      "message": "Probably the enabling of the pwm (status \u003d okay) should go in this file?",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 15
+      },
+      "revId": "3a470eb1c5fa9d492f084068694654bfb24199f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
