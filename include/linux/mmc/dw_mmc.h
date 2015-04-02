@@ -207,6 +207,7 @@ struct dw_mci {
 	int			sdio_id0;
 
 	struct timer_list       cmd11_timer;
+	ktime_t cmd11_ktime;
 	struct timer_list       dto_timer;
 };
 

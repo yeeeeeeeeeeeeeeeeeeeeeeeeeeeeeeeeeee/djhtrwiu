@@ -945,10 +945,17 @@ static void __dw_mci_start_request(struct dw_mci *host,
 		wmb();
 	}
 
+	if (cmd->opcode == SD_SWITCH_VOLTAGE) {
+		dev_info(host->dev, "DOUG: about to start CMD11\n");
+	}
 	dw_mci_start_command(host, cmd, cmdflags);
 
+// 	if (cmd->opcode == SD_SWITCH_VOLTAGE) {
+// 		dev_info(host->dev, "DOUG: started CMD11\n");
+// 	}
 	if (cmd->opcode == SD_SWITCH_VOLTAGE) {
 		unsigned long irqflags;
+		bool started = 0;
 
 		/*
 		 * Databook says to fail after 2ms w/ no response, but evidence
@@ -961,10 +968,21 @@ static void __dw_mci_start_request(struct dw_mci *host,
 		 * already ran so we don't want the timeout).
 		 */
 		spin_lock_irqsave(&host->irq_lock, irqflags);
-		if (!test_bit(EVENT_CMD_COMPLETE, &host->pending_events))
+		if (!test_bit(EVENT_CMD_COMPLETE, &host->pending_events)) {
+			started = 1;
+			host->cmd11_ktime = ktime_get();
 			mod_timer(&host->cmd11_timer,
 				jiffies + msecs_to_jiffies(500) + 1);
+		}
 		spin_unlock_irqrestore(&host->irq_lock, irqflags);
+
+		/* NOTE: not printing while irqs disabled ! */
+		if (started) {
+			dev_info(host->dev, "DOUG: timer was started\n");
+		} else {
+			//kgdb_breakpoint();
+			dev_info(host->dev, "DOUG: timer was NOT started\n");
+		}
 	}
 
 	if (mrq->stop)
@@ -2339,6 +2357,8 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 			 */
 			spin_lock_irqsave(&host->irq_lock, irqflags);
 			dw_mci_cmd_interrupt(host, pending);
+			dev_info(host->dev, "DOUG: deleted the cmd11 timer; %d ns elapsed\n",
+				 (int) ktime_to_ns(ktime_sub(ktime_get(), host->cmd11_ktime)));
 			spin_unlock_irqrestore(&host->irq_lock, irqflags);
 
 			del_timer(&host->cmd11_timer);
@@ -2733,8 +2753,12 @@ static void dw_mci_cmd11_timer(unsigned long arg)
 
 	if (host->state != STATE_SENDING_CMD11) {
 		dev_warn(host->dev, "Unexpected CMD11 timeout\n");
+		kgdb_breakpoint();
 		return;
 	}
+
+	dev_info(host->dev, "DOUG: CMD11 timeout (!)\n");
+	kgdb_breakpoint();
 
 	host->cmd_status = SDMMC_INT_RTO;
 	set_bit(EVENT_CMD_COMPLETE, &host->pending_events);
