@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a3ece2ce_13e8b4f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_97bf83f3",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "837a7ea8_6ef9d3fe",
         "filename": "drivers/net/ethernet/linn/Kconfig",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "Inconsistent indentation/formatting.  Please match the sylte of NET_VENDOR_LINN above.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83fb5e85_92f81cc0",
+        "filename": "drivers/net/ethernet/linn/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "837a7ea8_6ef9d3fe",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c3f1d6a3_7125b228",
+        "filename": "drivers/net/ethernet/linn/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "I merely wanted to separate the user-space interface from the H/W backend. Maybe allowing other backends to be added in the future (WiFi, software-only sniffer?)\nIf you have strong objections I can merge it in one module.",
+      "parentUuid": "837a7ea8_0eb7ff39",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 62
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "837a7ea8_a9d7e542",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "#includes should be sorted alphabetically.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3ece2ce_93f304ec",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "837a7ea8_a9d7e542",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a3ece2ce_f3f088e0",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_d70c2b3d",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03dccefb_77c0df2e",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "Most of these, other than ts and complete I think, should be unsigned.",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83fb5e85_f2052042",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_77c0df2e",
       "range": {
         "startLine": 42,
         "startChar": 1,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "83fb5e85_32316821",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_f7b36fdb",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 11
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03dccefb_37a01770",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "Should both be unsigned.",
+      "range": {
+        "startLine": 173,
+        "startChar": 1,
+        "endLine": 173,
+        "endChar": 17
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83fb5e85_722bf0ac",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_37a01770",
       "range": {
         "startLine": 173,
         "startChar": 1,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "c3f1d6a3_54c984a5",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_77969f27",
+      "range": {
+        "startLine": 174,
+        "startChar": 5,
+        "endLine": 174,
+        "endChar": 6
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03dccefb_f7dccf11",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
         "patchSetId": 1
@@ -220,6 +436,30 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "dev_dbg()",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 9
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3ece2ce_7312d890",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_f7dccf11",
       "range": {
         "startLine": 176,
         "startChar": 1,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "83fb5e85_52307419",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_b7b3a7ca",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 42
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43308612_97fc9687",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
         "patchSetId": 1
@@ -266,6 +530,30 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "Same typing comments as above.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 33
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3f1d6a3_94cacc97",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43308612_97fc9687",
       "range": {
         "startLine": 238,
         "startChar": 0,
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "c3f1d6a3_f4d7d041",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43308612_d7057e14",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 247,
+        "endChar": 16
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03dccefb_57303b19",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
         "patchSetId": 1
@@ -312,6 +624,30 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "Normally void * is used for IO memory.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3ece2ce_13bf14f5",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_57303b19",
       "range": {
         "startLine": 34,
         "startChar": 1,
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "a3ece2ce_73c49891",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_77645fcf",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03dccefb_577efb66",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
         "patchSetId": 1
@@ -358,6 +718,30 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "bool?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3ece2ce_93cae497",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_577efb66",
       "range": {
         "startLine": 53,
         "startChar": 0,
@@ -416,6 +800,54 @@
     },
     {
       "key": {
+        "uuid": "a3ece2ce_73ddb85d",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_3741f768",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3ece2ce_d3d46c40",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43308612_3c0771a0",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43308612_d7dc5e12",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
         "patchSetId": 1
@@ -427,6 +859,30 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "No need for this check.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 18
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03af6e90_785641b4",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43308612_d7dc5e12",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -462,6 +918,30 @@
     },
     {
       "key": {
+        "uuid": "23b8f2d3_399a0f70",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43308612_77d912f8",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 68
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43308612_7773d296",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
         "patchSetId": 1
@@ -473,6 +953,30 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "Since DT is the only supported method of probing, this shouldn\u0027t be possible.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 17
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03af6e90_986a355d",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43308612_7773d296",
       "range": {
         "startLine": 136,
         "startChar": 0,
@@ -508,6 +1012,30 @@
     },
     {
       "key": {
+        "uuid": "03af6e90_18bc654f",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43308612_1701a6bc",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 50
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03dccefb_57cb5bef",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
         "patchSetId": 1
@@ -519,6 +1047,30 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "This does not need to be #ifdef\u0027ed out by CONFIG_PM, that\u0027s the point of SIMPLE_DEV_PM_OPS.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 79
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43b5e6d8_3af761a6",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_57cb5bef",
       "range": {
         "startLine": 292,
         "startChar": 0,
@@ -554,6 +1106,30 @@
     },
     {
       "key": {
+        "uuid": "43b5e6d8_9a05cd15",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03dccefb_17add314",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 16
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "837a7ea8_e9063dd7",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
         "patchSetId": 1
@@ -565,6 +1141,24 @@
       "writtenOn": "2015-03-30T17:22:14Z",
       "side": 1,
       "message": "No newline before module_platform_driver().",
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23b8f2d3_79948742",
+        "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-02T10:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "837a7ea8_e9063dd7",
       "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
