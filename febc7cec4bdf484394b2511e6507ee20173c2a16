@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "2337126d_c1de4291",
+        "filename": "drivers/net/ethernet/linn/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-07T10:02:43Z",
+      "side": 1,
+      "message": "But there are Makefiles in both the \u0027core\u0027 and \u0027ether\u0027 directories.\nHowever, it is OK, I will move all the sources under the \u0027pke-sniffer\u0027 directory.",
+      "parentUuid": "23c4727c_4579edbf",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 62
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "837a7ea8_a9d7e542",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
         "patchSetId": 1
