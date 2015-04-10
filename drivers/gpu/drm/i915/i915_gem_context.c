@@ -247,17 +247,29 @@ err_destroy:
 	return ret;
 }
 
+static inline int
+mi_set_context(struct intel_ring_buffer *ring,
+	       struct i915_hw_context *new_context,
+	       u32 hw_flags);
+
 int i915_gem_context_init(struct drm_device *dev)
 {
 	struct drm_i915_private *dev_priv = dev->dev_private;
+	struct intel_ring_buffer *ring = &dev_priv->ring[RCS];
 	int ret;
 
 	if (!HAS_HW_CONTEXTS(dev))
 		return 0;
 
 	/* If called from reset, or thaw... we've been here already */
-	if (dev_priv->ring[RCS].default_context)
+	if (ring->default_context) {
+		struct i915_hw_context *ctx =
+			ring->last_context ? ring->last_context
+					   : ring->default_context;
+		mi_set_context(ring, ctx,
+			       MI_FORCE_RESTORE | MI_SAVE_EXT_STATE_EN);
 		return 0;
+	}
 
 	dev_priv->hw_context_size = round_up(get_context_size(dev), 4096);
 
