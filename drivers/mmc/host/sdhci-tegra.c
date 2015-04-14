@@ -26,6 +26,7 @@
 #include <linux/mmc/card.h>
 #include <linux/mmc/host.h>
 #include <linux/mmc/slot-gpio.h>
+#include <linux/pm_runtime.h>
 
 #include "sdhci-pltfm.h"
 
@@ -33,6 +34,7 @@
 #define SDHCI_TEGRA_VENDOR_CLK_CTRL		0x100
 #define SDHCI_CLK_CTRL_BASE_CLK_FREQ_SHIFT	8
 #define SDHCI_CLK_CTRL_BASE_CLK_FREQ_MASK	0xFF
+#define SDHCI_CLK_CTRL_SDMMC_CLK		0x1
 #define SDHCI_CLK_CTRL_INPUT_IO_CLK		0x2
 #define SDHCI_CLK_CTRL_SPI_MODE_CLKEN_OVERRIDE	0x4
 #define SDHCI_CLK_CTRL_PADPIPE_CLKEN_OVERRIDE	0x8
@@ -99,6 +101,8 @@
 #define NVQUIRK_UPDATE_PAD_CNTRL_REG	BIT(15)
 #define NVQUIRK_INFINITE_ERASE_TIMEOUT	BIT(16)
 #define NVQUIRK_DISABLE_HS200		BIT(17)
+
+#define TEGRA_SDHCI_AUTOSUSPEND_DELAY	1500
 
 struct sdhci_tegra_soc_data {
 	const struct sdhci_pltfm_data *pdata;
@@ -181,6 +185,29 @@ static unsigned int sdhci_tegra_get_ro(struct sdhci_host *host)
 {
 	return mmc_gpio_get_ro(host->mmc);
 }
+
+static void sdhci_tegra_clock_enable(struct sdhci_host *sdhci)
+{
+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(sdhci);
+	u8 ctrl;
+
+	clk_prepare_enable(pltfm_host->clk);
+	ctrl = sdhci_readb(sdhci, SDHCI_TEGRA_VENDOR_CLK_CTRL);
+	ctrl |= SDHCI_CLK_CTRL_SDMMC_CLK;
+	sdhci_writeb(sdhci, ctrl, SDHCI_TEGRA_VENDOR_CLK_CTRL);
+}
+
+static void sdhci_tegra_clock_disable(struct sdhci_host *sdhci)
+{
+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(sdhci);
+	u8 ctrl;
+
+	ctrl = sdhci_readb(sdhci, SDHCI_TEGRA_VENDOR_CLK_CTRL);
+	ctrl &= ~SDHCI_CLK_CTRL_SDMMC_CLK;
+	sdhci_writeb(sdhci, ctrl, SDHCI_TEGRA_VENDOR_CLK_CTRL);
+	clk_disable_unprepare(pltfm_host->clk);
+}
+
 
 static void sdhci_tegra_set_trim_sel_vreg(struct sdhci_host *host, bool enable)
 {
@@ -601,13 +628,26 @@ static int sdhci_tegra_probe(struct platform_device *pdev)
 	if (!(soc_data->nvquirks & NVQUIRK_DISABLE_SDR104))
 		host->mmc->caps |= MMC_CAP_UHS_SDR104;
 
+	pm_runtime_set_active(&pdev->dev);
+	pm_runtime_enable(&pdev->dev);
+	pm_runtime_get_sync(&pdev->dev);
+	pm_runtime_set_autosuspend_delay(&pdev->dev,
+					 TEGRA_SDHCI_AUTOSUSPEND_DELAY);
+	pm_runtime_use_autosuspend(&pdev->dev);
+	pm_suspend_ignore_children(&pdev->dev, true);
+
 	rc = sdhci_add_host(host);
 	if (rc)
 		goto err_add_host;
 
+	pm_runtime_put_autosuspend(&pdev->dev);
+	device_enable_async_suspend(&pdev->dev);
+
 	return 0;
 
 err_add_host:
+	pm_runtime_put_sync(&pdev->dev);
+	pm_runtime_disable(&pdev->dev);
 	clk_disable_unprepare(pltfm_host->clk);
 	clk_put(pltfm_host->clk);
 err_clk_get:
@@ -640,11 +680,90 @@ static int sdhci_tegra_remove(struct platform_device *pdev)
 	return 0;
 }
 
+#ifdef CONFIG_PM_SLEEP
+static int sdhci_tegra_suspend(struct device *dev)
+{
+	struct sdhci_host *host = dev_get_drvdata(dev);
+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+	struct sdhci_tegra *tegra_host = pltfm_host->priv;
+	int ret;
+
+	pm_runtime_get_sync(dev);
+
+	ret = sdhci_suspend_host(host);
+	if (!mmc_card_keep_power(host->mmc))
+		if (gpio_is_valid(tegra_host->power_gpio))
+			gpio_direction_output(tegra_host->power_gpio, 0);
+
+	/*
+	 * We should be able to gate the controller clock here, but the
+	 * Marvell SD8897 is generating SDIO interrupts after it ought to
+	 * have been suspended, causing a hard hang if the SDIO IRQ thread
+	 * runs after the clock is gated.
+	 */
+
+	pm_runtime_mark_last_busy(dev);
+	pm_runtime_put_autosuspend(dev);
+
+	return ret;
+}
+
+static int sdhci_tegra_resume(struct device *dev)
+{
+	struct sdhci_host *host = dev_get_drvdata(dev);
+	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
+	struct sdhci_tegra *tegra_host = pltfm_host->priv;
+	int ret;
+
+	pm_runtime_get_sync(dev);
+
+	if (!mmc_card_keep_power(host->mmc))
+		if (gpio_is_valid(tegra_host->power_gpio))
+			gpio_direction_output(tegra_host->power_gpio, 1);
+	ret = sdhci_resume_host(host);
+
+	pm_runtime_mark_last_busy(dev);
+	pm_runtime_put_autosuspend(dev);
+
+	return ret;
+}
+#endif
+
+#ifdef CONFIG_PM_RUNTIME
+static int sdhci_tegra_runtime_suspend(struct device *dev)
+{
+	struct sdhci_host *host = dev_get_drvdata(dev);
+	int ret;
+
+	ret = sdhci_runtime_suspend_host(host);
+	sdhci_tegra_clock_disable(host);
+
+	return ret;
+}
+
+static int sdhci_tegra_runtime_resume(struct device *dev)
+{
+	struct sdhci_host *host = dev_get_drvdata(dev);
+	int ret;
+
+	sdhci_tegra_clock_enable(host);
+	ret = sdhci_runtime_resume_host(host);
+
+	return ret;
+}
+#endif
+
+static const struct dev_pm_ops sdhci_tegra_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(sdhci_tegra_suspend, sdhci_tegra_resume)
+	SET_RUNTIME_PM_OPS(sdhci_tegra_runtime_suspend,
+			   sdhci_tegra_runtime_resume, NULL)
+};
+
 static struct platform_driver sdhci_tegra_driver = {
 	.driver		= {
 		.name	= "sdhci-tegra",
 		.of_match_table = sdhci_tegra_dt_match,
-		.pm	= SDHCI_PLTFM_PMOPS,
+		.pm	= &sdhci_tegra_pm_ops,
 	},
 	.probe		= sdhci_tegra_probe,
 	.remove		= sdhci_tegra_remove,
