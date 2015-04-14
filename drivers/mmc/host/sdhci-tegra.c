@@ -98,6 +98,7 @@
 #define NVQUIRK_DISABLE_EXT_LOOPBACK	BIT(14)
 #define NVQUIRK_UPDATE_PAD_CNTRL_REG	BIT(15)
 #define NVQUIRK_INFINITE_ERASE_TIMEOUT	BIT(16)
+#define NVQUIRK_DISABLE_HS200		BIT(17)
 
 struct sdhci_tegra_soc_data {
 	const struct sdhci_pltfm_data *pdata;
@@ -429,7 +430,8 @@ static struct sdhci_tegra_soc_data soc_data_tegra30 = {
 	.pdata = &sdhci_tegra30_pdata,
 	.nvquirks = NVQUIRK_ENABLE_SDHCI_SPEC_300 |
 		    NVQUIRK_DISABLE_SDR50 |
-		    NVQUIRK_DISABLE_SDR104,
+		    NVQUIRK_DISABLE_SDR104 |
+		    NVQUIRK_DISABLE_HS200,
 };
 
 static const struct sdhci_ops sdhci_tegra114_ops = {
@@ -458,7 +460,8 @@ static struct sdhci_tegra_soc_data soc_data_tegra114 = {
 	.pdata = &sdhci_tegra114_pdata,
 	.nvquirks = NVQUIRK_DISABLE_SDR50 |
 		    NVQUIRK_DISABLE_DDR50 |
-		    NVQUIRK_DISABLE_SDR104,
+		    NVQUIRK_DISABLE_SDR104 |
+		    NVQUIRK_DISABLE_HS200,
 };
 
 static const struct sdhci_pltfm_data sdhci_tegra132_pdata = {
@@ -476,7 +479,8 @@ static struct sdhci_tegra_soc_data soc_data_tegra132 = {
 	.pdata = &sdhci_tegra132_pdata,
 	.nvquirks = NVQUIRK_DISABLE_SDR50 |
 		    NVQUIRK_DISABLE_DDR50 |
-		    NVQUIRK_DISABLE_SDR104,
+		    NVQUIRK_DISABLE_SDR104 |
+		    NVQUIRK_DISABLE_HS200,
 };
 
 static const struct sdhci_pltfm_data sdhci_tegra210_pdata = {
@@ -587,6 +591,15 @@ static int sdhci_tegra_probe(struct platform_device *pdev)
 
 	if (tegra_host->max_frequency)
 		sdhci_tegra_set_clock(host, tegra_host->max_frequency);
+
+	if (!(soc_data->nvquirks & NVQUIRK_DISABLE_HS200))
+		host->mmc->caps2 |= MMC_CAP2_HS200;
+
+	if (!(soc_data->nvquirks & NVQUIRK_DISABLE_SDR50))
+		host->mmc->caps |= MMC_CAP_UHS_SDR50;
+
+	if (!(soc_data->nvquirks & NVQUIRK_DISABLE_SDR104))
+		host->mmc->caps |= MMC_CAP_UHS_SDR104;
 
 	rc = sdhci_add_host(host);
 	if (rc)
