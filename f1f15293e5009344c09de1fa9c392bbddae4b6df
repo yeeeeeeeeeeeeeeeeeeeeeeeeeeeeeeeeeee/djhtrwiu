@@ -16,6 +16,24 @@
       "revId": "f1f15293e5009344c09de1fa9c392bbddae4b6df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10597645_32cecd03",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4654,
+      "author": {
+        "id": 1119409
+      },
+      "writtenOn": "2015-04-14T23:24:54Z",
+      "side": 1,
+      "message": "Yes. we are using only 1 clock rate for both. No half rate clock for 2.4G is used.",
+      "parentUuid": "b0242aae_1a8180fc",
+      "revId": "f1f15293e5009344c09de1fa9c392bbddae4b6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
