@@ -380,12 +380,19 @@
 
 	sdhci@700b0000 { /* SDMMC1 for sdcard on foster */
 		bus-width = <4>;
+		cd-gpios = <&gpio TEGRA_GPIO(Z, 1) GPIO_ACTIVE_LOW>;
+		max-frequency = <204000000>;
+		vqmmc-supply = <&max77620_ldo2>;
+		nvidia,calib-3v3-offsets = <0x7d00>;
+		nvidia,calib-1v8-offsets = <0x7b7b>;
 		status = "okay";
 	};
 
 	sdhci@700b0600 { /* SDMMC4 for EMMC on loki */
 		bus-width = <8>;
 		non-removable;
+		max-frequency = <200000000>;
+		nvidia,calib-1v8-offsets = <0x0505>;
 		status = "okay";
 	};
 
