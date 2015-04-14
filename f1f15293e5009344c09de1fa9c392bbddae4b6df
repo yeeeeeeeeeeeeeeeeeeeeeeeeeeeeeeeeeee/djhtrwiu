@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0242aae_1a8180fc",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/wmi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4654,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-04-14T23:14:28Z",
+      "side": 1,
+      "message": "is the clock value (88MHZ) same for both 2.4G and 5G bands ?",
+      "revId": "f1f15293e5009344c09de1fa9c392bbddae4b6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
