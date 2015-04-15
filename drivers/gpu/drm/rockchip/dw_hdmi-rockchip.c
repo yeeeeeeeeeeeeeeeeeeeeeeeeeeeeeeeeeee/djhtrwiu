@@ -46,6 +46,10 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x40f3, 0x0000}
 		},
 	}, {
+		31500000, {
+			{ 0x00b3, 0x0000}
+		},
+	}, {
 		36000000, {
 			{ 0x00b3, 0x0000},
 			{ 0x2153, 0x0000},
@@ -56,6 +60,10 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x00b3, 0x0000},
 			{ 0x2153, 0x0000},
 			{ 0x40f3, 0x0000}
+		},
+	}, {
+		49500000, {
+			{ 0x0072, 0x0001}
 		},
 	}, {
 		54000000, {
@@ -76,13 +84,37 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x4061, 0x0002}
 		},
 	}, {
+		71000000, {
+			{ 0x0072, 0x0001}
+		},
+	}, {
+		73250000, {
+			{ 0x0072, 0x0001}
+		},
+	}, {
 		74250000, {
 			{ 0x0072, 0x0001},
 			{ 0x2145, 0x0002},
 			{ 0x4061, 0x0002}
 		},
 	}, {
+		75000000, {
+			{ 0x0072, 0x0001}
+		},
+	}, {
+		78750000, {
+			{ 0x0072, 0x0001}
+		},
+	}, {
 		83500000, {
+			{ 0x0072, 0x0001},
+		},
+	}, {
+		85500000, {
+			{ 0x0072, 0x0001},
+		},
+	}, {
+		88750000, {
 			{ 0x0072, 0x0001},
 		},
 	}, {
@@ -98,6 +130,22 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x4061, 0x0002}
 		},
 	}, {
+		115500000, {
+			{ 0x0051, 0x0002}
+		},
+	}, {
+		119000000, {
+			{ 0x0051, 0x0002}
+		},
+	}, {
+		135000000, {
+			{ 0x0051, 0x0002}
+		},
+	}, {
+		136750000, {
+			{ 0x0051, 0x0002}
+		},
+	}, {
 		146250000, {
 			{ 0x0051, 0x0002},
 			{ 0x2145, 0x0002},
@@ -108,6 +156,14 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x0051, 0x0003},
 			{ 0x214c, 0x0003},
 			{ 0x4064, 0x0003}
+		},
+	}, {
+		154000000, {
+			{ 0x0051, 0x0002},
+		},
+	}, {
+		162000000, {
+			{ 0x0051, 0x0002},
 		},
 	}, {
 		~0UL, {
@@ -129,11 +185,13 @@ static const struct dw_hdmi_curr_ctrl rockchip_cur_ctr[] = {
 	}, {
 		74250000,  { 0x0028, 0x0038, 0x0038 },
 	}, {
-		83500000,  { 0x0028, 0x0038, 0x0038 },
+		88750000,  { 0x0028, 0x0038, 0x0038 },
 	}, {
 		146250000, { 0x0038, 0x0038, 0x0038 },
 	}, {
 		148500000, { 0x0000, 0x0038, 0x0038 },
+	}, {
+		162000000, { 0x0034, 0x0034, 0x0034 },
 	}, {
 		~0UL,      { 0x0000, 0x0000, 0x0000},
 	}
@@ -172,6 +230,22 @@ dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
 	for (i = 0; mpll_cfg[i].mpixelclock != (~0UL); i++) {
 		if (pclk == mpll_cfg[i].mpixelclock) {
 			valid = true;
+
+			/* 
+			 * HACK: Cause we can not find an NPLL rate which have
+			 * generate accurate 136.75MHz and good jitter performance
+			 * both, so after disscuss with doug and stephane, we plan
+			 * to range dclk_vop0 to 136.80MHz, so dclk_vop0 could good
+			 * jitter performance(118.790ps). In order the make clk
+			 * driver could chose the 1368MHz when we set dclk_vop0 to
+			 * 136.75MHz, we have to force dclk_vop0 to 136.80MHz
+			 * (same reason for 146.25MHz).
+			 */
+			if (pclk == 136750000)
+				mode->clock = 136800;
+			if (pclk == 146250000)
+				mode->clock = 148200;
+
 			break;
 		}
 	}
