@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "7048f2a0_3ba5b704",
+        "filename": "drivers/net/ethernet/linn/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1123564
+      },
+      "writtenOn": "2015-04-20T12:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23c4727c_4579edbf",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 62
+      },
+      "revId": "febc7cec4bdf484394b2511e6507ee20173c2a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "837a7ea8_a9d7e542",
         "filename": "drivers/net/ethernet/linn/pkt-sniffer/backends/ether/channel.c",
         "patchSetId": 1
