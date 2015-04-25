@@ -157,6 +157,16 @@ struct dmc_oftiming {
 	u32 trp;
 };
 
+struct dmc_dt_cache {
+	unsigned long freq;
+	u32 dxngcr[NUM_MC_CHANNEL_MAX][4];
+	u32 dxngsr1[NUM_MC_CHANNEL_MAX][4];
+	u32 dxndllcr[NUM_MC_CHANNEL_MAX][4];
+	u32 dxndqtr[NUM_MC_CHANNEL_MAX][4];
+	u32 dxndqstr[NUM_MC_CHANNEL_MAX][4];
+	bool cached;
+};
+
 struct rk3288_dmcclk {
 	struct device *dev;
 	struct clk_hw hw;
@@ -175,7 +185,11 @@ struct rk3288_dmcclk {
 	int training_retries;
 
 	u32 channel_num;
-	u32 dtar[NUM_MC_CHANNEL_MAX];
+	u32 stride;
+	u32 rank_steps[NUM_MC_CHANNEL_MAX];
+	u32 ranks[NUM_MC_CHANNEL_MAX];
+	struct dmc_dt_cache *dt_cache;
+
 	void __iomem *ddr_regs[NUM_MC_CHANNEL_MAX];
 	void __iomem *phy_regs[NUM_MC_CHANNEL_MAX];
 	void __iomem *ddr_regs_phys[NUM_MC_CHANNEL_MAX];

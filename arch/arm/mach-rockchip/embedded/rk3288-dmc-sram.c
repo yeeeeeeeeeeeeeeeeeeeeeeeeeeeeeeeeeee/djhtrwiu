@@ -19,7 +19,9 @@
 #define dmc_io_or(or_data, addr)	\
 	__raw_writel(__raw_readl(addr) | (or_data), addr)
 
-#define CH_MAX	2
+#define CH_MAX		2
+#define RANK_MAX	2
+#define DT_WORDS	8
 
 /* PMU Registers Define */
 #define PMU_WAKEUP_CFG0	0x0000
@@ -155,7 +157,10 @@ struct dmc_sram {
 	u32 dqstr_value;
 
 	u32 channel_num;
-	u32 dtar[NUM_MC_CHANNEL_MAX];
+	u32 stride;
+	u32 rank_steps[CH_MAX];
+	u32 ranks[CH_MAX];
+	struct dmc_dt_cache dt_cache;
 
 	u32 ddr_type;
 	u32 odt_disable_freq;
@@ -172,11 +177,16 @@ static void __iomem *p_cru_reg;
 static void __iomem *p_grf_reg;
 static void __iomem *p_pmu_reg;
 static struct channel_info_tag ddr_ch[CH_MAX];
+static void __iomem *p_cru_reg_virt;
+static void __iomem *p_pmu_reg_virt;
+static struct channel_info_tag ddr_ch_virt[CH_MAX];
 
 static struct dmc_sram g_dmc_sram;
+static u64 ddr_dt_save[CH_MAX][RANK_MAX][DT_WORDS];
 static u32 clkr;
 static u32 clkf;
 static u32 clkod;
+static u32 deidle_req;
 
 static void ddr_copy(u64 *p_dest, u64 *p_src, u32 w_word)
 {
@@ -225,38 +235,58 @@ static void rk3288_dmc_set_dpll(u32 nmhz)
 	__raw_writel(val, p_cru_reg + CRU_MODE_CON);
 }
 
-static u32 idle_port(u32 clk_gate[])
+/* Idles domains, excluding the Core domain. */
+static void idle_noncore_domains(void)
 {
-	u32 i, deidle_req, idle_req;
+	u32 i, idle_req, val;
+	u32 clk_gate[CLKGATE_MAX_NUM];
 
-	/* Allow core to idle. */
-	__raw_writel(CORE_IDLE_REQ_MODE(0, 0), p_grf_reg + GRF_SOC_CON0);
-	__raw_writel(CORE_IDLE_REQ_MODE(0, 1), p_grf_reg + GRF_SOC_CON0);
-
-	/* save clock gate status and enable all clock gate for request idle */
 	for (i = 0; i < CLKGATE_MAX_NUM; i++) {
-		clk_gate[i] = __raw_readl(p_cru_reg + CRU_CLKGATE_CON(i));
-		__raw_writel(0xffff0000, p_cru_reg + CRU_CLKGATE_CON(i));
+		clk_gate[i] = __raw_readl(p_cru_reg_virt + CRU_CLKGATE_CON(i));
+		__raw_writel(0xffff0000, p_cru_reg_virt + CRU_CLKGATE_CON(i));
 	}
 
 	/*
 	 * Save current idle_req.  In deidle_port we deidle all
 	 * nius that were either active or transitioning to active.
 	 */
-	deidle_req = __raw_readl(p_pmu_reg + PMU_IDLE_REQ);
+	deidle_req = __raw_readl(p_pmu_reg_virt + PMU_IDLE_REQ);
 	idle_req = IDLE_REQ_HEVC_CFG | IDLE_REQ_DMA_CFG |
-		   IDLE_REQ_CORE_CFG | IDLE_REQ_VIO_CFG |
-		   IDLE_REQ_GPU_CFG | IDLE_REQ_PERI_CFG |
-		   IDLE_REQ_VIDEO_CFG;
+		   IDLE_REQ_VIO_CFG | IDLE_REQ_GPU_CFG |
+		   IDLE_REQ_PERI_CFG | IDLE_REQ_VIDEO_CFG;
+	dmc_io_or(idle_req, p_pmu_reg_virt + PMU_IDLE_REQ);
+
+	while ((__raw_readl(p_pmu_reg_virt + PMU_IDLE_ST) & idle_req) != idle_req)
+		continue;
+
+	for (i = 0; i < CLKGATE_MAX_NUM; i++) {
+		val = clk_gate[i] | 0xffff0000;
+		__raw_writel(val, p_cru_reg_virt + CRU_CLKGATE_CON(i));
+	}
+}
+
+static void idle_core_domain(u32 clk_gate[])
+{
+	u32 i, idle_req;
+
+	/* Allow core to idle. */
+	__raw_writel(CORE_IDLE_REQ_MODE(0, 0), p_grf_reg + GRF_SOC_CON0);
+	__raw_writel(CORE_IDLE_REQ_MODE(0, 1), p_grf_reg + GRF_SOC_CON0);
+
+	for (i = 0; i < CLKGATE_MAX_NUM; i++) {
+		clk_gate[i] = __raw_readl(p_cru_reg + CRU_CLKGATE_CON(i));
+		__raw_writel(0xffff0000, p_cru_reg + CRU_CLKGATE_CON(i));
+	}
+
+	idle_req = IDLE_REQ_CORE_CFG;
 	dmc_io_or(idle_req, p_pmu_reg + PMU_IDLE_REQ);
 
 	while ((__raw_readl(p_pmu_reg + PMU_IDLE_ST) & idle_req) != idle_req)
 		continue;
-
-	return deidle_req;
 }
 
-static void deidle_port(const u32 clk_gate[], u32 deidle_req)
+/* Deidles domains, including the Core domain. */
+static void deidle_noncore_domains(const u32 clk_gate[])
 {
 	u32 i, val;
 
@@ -266,14 +296,49 @@ static void deidle_port(const u32 clk_gate[], u32 deidle_req)
 	       deidle_req)
 		continue;
 
-	/* restore clock gate status */
 	for (i = 0; i < CLKGATE_MAX_NUM; i++) {
 		val = clk_gate[i] | 0xffff0000;
 		__raw_writel(val, p_cru_reg + CRU_CLKGATE_CON(i));
 	}
+}
+
+static void deidle_core_domain(void)
+{
+	dmc_io_and(~IDLE_REQ_CORE_CFG, p_pmu_reg + PMU_IDLE_REQ);
+
+	while (__raw_readl(p_pmu_reg + PMU_IDLE_ST) & IDLE_CORE_ST)
+		continue;
 
 	__raw_writel(CORE_IDLE_REQ_MODE(1, 0), p_grf_reg + GRF_SOC_CON0);
 	__raw_writel(CORE_IDLE_REQ_MODE(1, 1), p_grf_reg + GRF_SOC_CON0);
+}
+
+static void save_dt_ddr(void)
+{
+	u32 ch, rank, stride, rank_step;
+
+	for (ch = 0; ch < g_dmc_sram.channel_num; ch++) {
+		stride = ch * g_dmc_sram.stride;
+		for (rank = 0; rank < g_dmc_sram.ranks[ch]; rank++) {
+			rank_step = rank * g_dmc_sram.rank_steps[ch];
+			ddr_copy(&ddr_dt_save[ch][rank][0],
+				 (u64 *)(stride + rank_step), DT_WORDS);
+		}
+	}
+}
+
+static void restore_dt_ddr(void)
+{
+	u32 ch, rank, stride, rank_step;
+
+	for (ch = 0; ch < g_dmc_sram.channel_num; ch++) {
+		stride = ch * g_dmc_sram.stride;
+		for (rank = 0; rank < g_dmc_sram.ranks[ch]; rank++) {
+			rank_step = rank * g_dmc_sram.rank_steps[ch];
+			ddr_copy((u64 *)(stride + rank_step),
+				 &ddr_dt_save[ch][rank][0], DT_WORDS);
+		}
+	}
 }
 
 static void ddr_reset_dll(u32 ch)
@@ -469,7 +534,7 @@ static void ddr_send_command(u32 ch, u32 rank, u32 cmd, u32 arg)
 
 static u32 ddr_data_training_prepare(u32 ch)
 {
-	u32 val, cs;
+	u32 cs, len, i;
 	void __iomem *p_ddr_reg = ddr_ch[ch].p_ddr_reg;
 	void __iomem *p_phy_reg = ddr_ch[ch].p_phy_reg;
 
@@ -481,10 +546,10 @@ static u32 ddr_data_training_prepare(u32 ch)
 		dmc_io_or((1 << 1), p_phy_reg + DDR_PUBL_PGCR);
 	}
 	cs = ((__raw_readl(p_phy_reg + DDR_PUBL_PGCR) >> 18) & 0xf);
-	/* use cs0 dtt */
-	val = __raw_readl(p_phy_reg + DDR_PUBL_PGCR);
-	val = (val & (~(0xf << 18))) | (1 << 18);
-	__raw_writel(val, p_phy_reg + DDR_PUBL_PGCR);
+
+	len = cs > 1 ? 8 : 4;
+	for (i = 0; i < len; i++)
+		ddr_send_command(ch, cs, REF_CMD, 0);
 
 	return cs;
 }
@@ -502,20 +567,20 @@ static void ddr_data_training_trigger(u32 ch, u32 step)
 	dmc_io_or(val, p_phy_reg + DDR_PUBL_PIR);
 }
 
-static bool ddr_data_training(u32 ch)
+static bool ddr_data_training(u32 ch, u32 cs)
 {
 	void __iomem *p_ddr_reg = ddr_ch[ch].p_ddr_reg;
 	void __iomem *p_phy_reg = ddr_ch[ch].p_phy_reg;
 
 	/* wait echo byte DTDONE */
-	while ((__raw_readl(p_phy_reg + DDR_PUBL_DX0GSR0) & 1) != 1)
+	while ((__raw_readl(p_phy_reg + DDR_PUBL_DX0GSR0) & cs) != cs)
 		continue;
-	while ((__raw_readl(p_phy_reg + DDR_PUBL_DX1GSR0) & 1) != 1)
+	while ((__raw_readl(p_phy_reg + DDR_PUBL_DX1GSR0) & cs) != cs)
 		continue;
 	if (!(__raw_readl(p_ddr_reg + DDR_PCTL_PPCFG) & 1)) {
-		while ((__raw_readl(p_phy_reg + DDR_PUBL_DX2GSR0) & 1) != 1)
+		while ((__raw_readl(p_phy_reg + DDR_PUBL_DX2GSR0) & cs) != cs)
 			continue;
-		while ((__raw_readl(p_phy_reg + DDR_PUBL_DX3GSR0) & 1) != 1)
+		while ((__raw_readl(p_phy_reg + DDR_PUBL_DX3GSR0) & cs) != cs)
 			continue;
 	}
 
@@ -528,28 +593,9 @@ static bool ddr_data_training(u32 ch)
 
 static void ddr_data_training_finish(u32 ch, u32 cs)
 {
-	u32 val, i, len;
+	u32 i, len;
 	void __iomem *p_ddr_reg = ddr_ch[ch].p_ddr_reg;
 	void __iomem *p_phy_reg = ddr_ch[ch].p_phy_reg;
-
-	/* restore cs */
-	val = __raw_readl(p_phy_reg + DDR_PUBL_PGCR);
-	val = (val & (~(0xf << 18))) | (cs << 18);
-	__raw_writel(val, p_phy_reg + DDR_PUBL_PGCR);
-
-	/* copy the trained values from rank0 to rank1 */
-	len = __raw_readl(p_ddr_reg + DDR_PCTL_PPCFG) & 1 ? 2 : 4;
-	for (i = 0; i < len; i++) {
-		/* copy DQS training values */
-		val = __raw_readl(p_phy_reg + DDR_PUBL_DX0DQSTR + i * 0x40);
-		val = (val & (~((0x7 << 3) | (0x3 << 14)))) |
-			((val & 0x7) << 3) | (((val >> 12) & 0x3) << 14);
-		__raw_writel(val, p_phy_reg + DDR_PUBL_DX0DQSTR + i * 0x40);
-		/* copy Read Valid training values */
-		val = __raw_readl(p_phy_reg + DDR_PUBL_DX0GCR + i * 0x40);
-		val = (val & (~(0x7 << 17))) | (((val >> 14) & 0x7) << 17);
-		__raw_writel(val, p_phy_reg + DDR_PUBL_DX0GCR + i * 0x40);
-	}
 
 	/* send some auto refresh to complement the lost while DTT */
 	len = cs > 1 ? 8 : 4;
@@ -829,6 +875,30 @@ static void ddr_selfrefresh_enter(u32 nmhz)
 	}
 }
 
+static void ddr_set_cached_values(u32 ch)
+{
+	void __iomem *p_ddr_reg = ddr_ch[ch].p_ddr_reg;
+	void __iomem *p_phy_reg = ddr_ch[ch].p_phy_reg;
+	struct dmc_dt_cache *dt_cache = &g_dmc_sram.dt_cache;
+	int dxn, dxn_len = (__raw_readl(p_ddr_reg + DDR_PCTL_PPCFG) & 1) ? 2 : 4;
+	u32 val;
+
+	for (dxn = 0; dxn < dxn_len; dxn++) {
+		val = __raw_readl(p_phy_reg + DDR_PUBL_DX0GCR + dxn * 0x40);
+		val = val & 0xfff03fff;
+		val |= dt_cache->dxngcr[ch][dxn] & 0x000fc000;
+		__raw_writel(val, p_phy_reg + DDR_PUBL_DX0GCR + dxn * 0x40);
+		//__raw_writel(dt_cache->dxngsr1[ch][dxn], p_phy_reg + DDR_PUBL_DX0GSR1 + dxn * 0x40);
+		//__raw_writel(dt_cache->dxndllcr[ch][dxn], p_phy_reg + DDR_PUBL_DX0DLLCR + dxn * 0x40);
+		//__raw_writel(dt_cache->dxndqtr[ch][dxn], p_phy_reg + DDR_PUBL_DX0DQTR + dxn * 0x40);
+		val = __raw_readl(p_phy_reg + DDR_PUBL_DX0DQSTR + dxn * 0x40);
+		val = val & 0xffff0fc0;
+		val |= dt_cache->dxndqstr[ch][dxn] & 0x0000f03f;
+		__raw_writel(val, p_phy_reg + DDR_PUBL_DX0DQSTR + dxn * 0x40);
+	}
+
+}
+
 static bool cpu_pause[NR_CPUS];
 static u32 major_cpu;
 
@@ -889,7 +959,7 @@ static void ddr_adjust_config(u32 ch)
 	u32 val;
 
 	/* set data training address */
-	__raw_writel(g_dmc_sram.dtar[ch], p_phy_reg + DDR_PUBL_DTAR);
+	__raw_writel(0x0, p_phy_reg + DDR_PUBL_DTAR);
 	/* set auto power down idle */
 	val = __raw_readl(p_ddr_reg + DDR_PCTL_MCFG);
 	val = (val & 0xffff00ff) | (g_dmc_sram.pd_cnt << 8);
@@ -910,8 +980,11 @@ static void ddr_adjust_config(u32 ch)
 static void dmc_sram_init(struct rk3288_dmcclk *dmc)
 {
 	g_dmc_sram.channel_num = dmc->channel_num;
-	g_dmc_sram.dtar[0] = dmc->dtar[0];
-	g_dmc_sram.dtar[1] = dmc->dtar[1];
+	g_dmc_sram.stride = dmc->stride;
+	g_dmc_sram.rank_steps[0] = dmc->rank_steps[0];
+	g_dmc_sram.rank_steps[1] = dmc->rank_steps[1];
+	g_dmc_sram.ranks[0] = dmc->ranks[0];
+	g_dmc_sram.ranks[1] = dmc->ranks[1];
 	g_dmc_sram.ddr_type = dmc->ddr_type;
 	g_dmc_sram.odt_disable_freq = dmc->oftimings.odt_disable_freq;
 	g_dmc_sram.dll_disable_freq = dmc->oftimings.dll_disable_freq;
@@ -919,12 +992,22 @@ static void dmc_sram_init(struct rk3288_dmcclk *dmc)
 	p_cru_reg = dmc->cru_phys;
 	p_grf_reg = dmc->grf_phys;
 	p_pmu_reg = dmc->pmu_phys;
+	p_cru_reg_virt = dmc->cru;
+	p_pmu_reg_virt = dmc->pmu;
 	ddr_ch[0].p_ddr_reg = dmc->ddr_regs_phys[0];
 	ddr_ch[1].p_ddr_reg = dmc->ddr_regs_phys[1];
 	ddr_ch[0].p_phy_reg = dmc->phy_regs_phys[0];
 	ddr_ch[1].p_phy_reg = dmc->phy_regs_phys[1];
 	ddr_ch[0].p_msch_reg = dmc->noc_phys;
 	ddr_ch[1].p_msch_reg = dmc->noc_phys + 0x80;
+
+	ddr_ch_virt[0].p_ddr_reg = dmc->ddr_regs[0];
+	ddr_ch_virt[1].p_ddr_reg = dmc->ddr_regs[1];
+	ddr_ch_virt[0].p_phy_reg = dmc->phy_regs[0];
+	ddr_ch_virt[1].p_phy_reg = dmc->phy_regs[1];
+	ddr_ch_virt[0].p_msch_reg = dmc->noc;
+	ddr_ch_virt[1].p_msch_reg = dmc->noc + 0x80;
+
 	if (dmc->channel_num > 1) {
 		ddr_ch[0].mem_type = dmc->ddr_type;
 		ddr_ch[1].mem_type = dmc->ddr_type;
@@ -934,8 +1017,12 @@ static void dmc_sram_init(struct rk3288_dmcclk *dmc)
 	}
 }
 
+/* This is run with virtual addressing on. */
 static void dmc_pre_set_rate(struct rk3288_dmcclk *dmc)
 {
+	void __iomem *p_ddr_reg;
+	int ch, dxn, dxn_len;
+
 	g_dmc_sram.cur_freq = dmc->cur_freq;
 	g_dmc_sram.target_freq = dmc->target_freq;
 	g_dmc_sram.freq_slew = dmc->freq_slew;
@@ -954,21 +1041,79 @@ static void dmc_pre_set_rate(struct rk3288_dmcclk *dmc)
 	clkod = dmc->clkod;
 	clkr = dmc->clkr;
 	clkf = dmc->clkf;
+
+	if (dmc->dt_cache && dmc->dt_cache->cached) {
+		for (ch = 0; ch < g_dmc_sram.channel_num; ch++) {
+			p_ddr_reg = ddr_ch_virt[ch].p_ddr_reg;
+			dxn_len = (__raw_readl(p_ddr_reg + DDR_PCTL_PPCFG) & 1) ? 2 : 4;
+			for (dxn = 0; dxn < dxn_len; dxn++) {
+				g_dmc_sram.dt_cache.dxngcr[ch][dxn] =
+					dmc->dt_cache->dxngcr[ch][dxn];
+				g_dmc_sram.dt_cache.dxngsr1[ch][dxn] =
+					dmc->dt_cache->dxngsr1[ch][dxn];
+				g_dmc_sram.dt_cache.dxndllcr[ch][dxn] =
+					dmc->dt_cache->dxndllcr[ch][dxn];
+				g_dmc_sram.dt_cache.dxndqtr[ch][dxn] =
+					dmc->dt_cache->dxndqtr[ch][dxn];
+				g_dmc_sram.dt_cache.dxndqstr[ch][dxn] =
+					dmc->dt_cache->dxndqstr[ch][dxn];
+			}
+		}
+		g_dmc_sram.dt_cache.freq = dmc->dt_cache->freq;
+		g_dmc_sram.dt_cache.cached = true;
+	} else
+		g_dmc_sram.dt_cache.cached = false;
+
+	idle_noncore_domains();
 }
 
+/* This is run with virtual addressing on. */
 static void dmc_post_set_rate(struct rk3288_dmcclk *dmc)
 {
+	void __iomem *p_ddr_reg;
+	void __iomem *p_phy_reg;
+	int ch, dxn, dxn_len;
+
 	dmc->cur_freq = g_dmc_sram.cur_freq;
 	dmc->training_retries = g_dmc_sram.retries;
+
+	if (dmc->dt_cache && !dmc->dt_cache->cached) {
+		for (ch = 0; ch < g_dmc_sram.channel_num; ch++) {
+			p_ddr_reg = ddr_ch_virt[ch].p_ddr_reg;
+			p_phy_reg = ddr_ch_virt[ch].p_phy_reg;
+			dxn_len = (__raw_readl(p_ddr_reg + DDR_PCTL_PPCFG) & 1) ? 2 : 4;
+			for (dxn = 0; dxn < dxn_len; dxn++) {
+				g_dmc_sram.dt_cache.dxngcr[ch][dxn] =
+					__raw_readl(p_phy_reg + DDR_PUBL_DX0GCR
+							+ dxn * 0x40);
+				g_dmc_sram.dt_cache.dxngsr1[ch][dxn] =
+					__raw_readl(p_phy_reg + DDR_PUBL_DX0GSR1
+							+ dxn * 0x40);
+				g_dmc_sram.dt_cache.dxndllcr[ch][dxn] =
+					__raw_readl(p_phy_reg + DDR_PUBL_DX0DLLCR
+							+ dxn * 0x40);
+				g_dmc_sram.dt_cache.dxndqtr[ch][dxn] =
+					__raw_readl(p_phy_reg + DDR_PUBL_DX0DQTR
+							+ dxn * 0x40);
+				g_dmc_sram.dt_cache.dxndqstr[ch][dxn] =
+					__raw_readl(p_phy_reg + DDR_PUBL_DX0DQSTR
+							+ dxn * 0x40);
+			}
+		}
+		dmc->dt_cache->cached = true;
+	}
 }
 
+/* This is run with virtual addressing off. */
 void dmc_set_rate_in_sram(void *arg)
 {
-	u32 cs[CH_MAX], ch, deidle_req, clk_gate[CLKGATE_MAX_NUM];
+	u32 cs[CH_MAX], ch, clk_gate[CLKGATE_MAX_NUM];
 	int retries = 0;
 	bool success = false;
 
-	deidle_req = idle_port(clk_gate);
+	if (!g_dmc_sram.dt_cache.cached)
+		save_dt_ddr();
+	idle_core_domain(clk_gate);
 	/* ddr enter self-refresh mode or precharge power-down mode */
 	ddr_selfrefresh_enter(g_dmc_sram.target_freq);
 
@@ -987,44 +1132,42 @@ void dmc_set_rate_in_sram(void *arg)
 				ddr_update_mr(ch);
 				ddr_update_odt(ch);
 				ddr_adjust_config(ch);
+				if (g_dmc_sram.dt_cache.cached) {
+					ddr_set_cached_values(ch);
+					success = true;
+					continue;
+				}
 				cs[ch] = ddr_data_training_prepare(ch);
 				ddr_data_training_trigger(ch, PIR_QSTRN);
-			}
-		}
-
-		for (ch = 0; ch < CH_MAX; ch++) {
-			if (ddr_ch[ch].mem_type != DRAM_MAX) {
-				success = ddr_data_training(ch);
+				success = ddr_data_training(ch, cs[ch]);
 				if (!success) {
 					retries++;
 					break;
 				}
 				ddr_data_training_trigger(ch, PIR_RVTRN);
-			}
-		}
-		if (!success)
-			continue;
-
-		for (ch = 0; ch < CH_MAX; ch++) {
-			if (ddr_ch[ch].mem_type != DRAM_MAX) {
-				success = ddr_data_training(ch);
+				success = ddr_data_training(ch, cs[ch]);
 				if (!success) {
 					retries++;
 					break;
 				}
 			}
 		}
+
 		if (!success)
 			continue;
 
 		for (ch = 0; ch < CH_MAX; ch++) {
 			if (ddr_ch[ch].mem_type != DRAM_MAX) {
-				ddr_data_training_finish(ch, cs[ch]);
+				if (!g_dmc_sram.dt_cache.cached)
+					ddr_data_training_finish(ch, cs[ch]);
 				ddr_move_to_access_state(ch);
 			}
 		}
 	}
-	deidle_port(clk_gate, deidle_req);
+	deidle_core_domain();
+	if (!g_dmc_sram.dt_cache.cached)
+		restore_dt_ddr();
+	deidle_noncore_domains(clk_gate);
 	/*
 	 * Make sure instruction pipeline is flushed before moving back to DRAM.
 	 */
