@@ -49,6 +49,13 @@ config SUN5I_HSTIMER
 config TEGRA_TIMER
 	bool
 
+config TEGRA210_TIMER
+	bool
+	depends on ARCH_TEGRA_210_SOC
+	def_bool y
+	help
+	  Support for Tegra 210 SoC clocksource driver
+
 config VT8500_TIMER
 	bool
 
