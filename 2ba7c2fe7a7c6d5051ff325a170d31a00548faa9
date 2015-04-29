@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0027e8c_a10425d0",
+        "filename": "drivers/net/ethernet/atheros/nss-drv/nss_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-04-29T01:58:10Z",
+      "side": 1,
+      "message": "Is there a measurable performance benefit of doing this prefetch?",
+      "revId": "2ba7c2fe7a7c6d5051ff325a170d31a00548faa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
