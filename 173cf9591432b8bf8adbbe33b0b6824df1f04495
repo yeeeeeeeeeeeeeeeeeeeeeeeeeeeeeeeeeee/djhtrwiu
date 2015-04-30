@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90fd66eb_928701e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-04-30T21:40:01Z",
+      "side": 1,
+      "message": "Why is this desirable? What kind of speed up and on what tests did you observe by activating this quirk?\n\nPlease imagine you are submitting a change to LKML or netdev and write the same kind of changelog as you would for submissions there.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "173cf9591432b8bf8adbbe33b0b6824df1f04495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
