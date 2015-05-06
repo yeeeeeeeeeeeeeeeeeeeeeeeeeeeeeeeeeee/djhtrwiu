@@ -515,6 +515,7 @@
 		regulator-max-microvolt = <1150000>;
 		maxim,externally-enable;
 		maxim,external-enable-gpio = <&max77620 6 0>;
+		regulator-always-on;
 	};
 };
 
