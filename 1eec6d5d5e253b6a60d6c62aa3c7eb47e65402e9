@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed42494b_78331528",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-07T08:06:36Z",
+      "side": 1,
+      "message": "You don\u0027t need this if.",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 15
+      },
+      "revId": "1eec6d5d5e253b6a60d6c62aa3c7eb47e65402e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
