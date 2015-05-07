@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d2e5992_94332a70",
+        "filename": "arch/arm64/boot/dts/mt8173-oak-rev1.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-07T16:10:16Z",
+      "side": 1,
+      "message": "Is this correct? All other values are I2S1.",
+      "range": {
+        "startLine": 493,
+        "startChar": 38,
+        "endLine": 493,
+        "endChar": 42
+      },
+      "revId": "3b3fe83fdb61df697d3c9f1d12247caa678feafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
