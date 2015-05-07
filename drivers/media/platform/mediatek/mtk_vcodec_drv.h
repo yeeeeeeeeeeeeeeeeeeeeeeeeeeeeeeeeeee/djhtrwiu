@@ -1,0 +1,414 @@
+/*
+* Copyright (c) 2014 MediaTek Inc.
+* Author: PC Chen <pc.chen@mediatek.com>
+*         Tiffany Lin <tiffany.lin@mediatek.com>
+*
+* This program is free software; you can redistribute it and/or modify
+* it under the terms of the GNU General Public License version 2 as
+* published by the Free Software Foundation.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*/
+
+#ifndef MTK_VCODEC_DRV_H_
+#define MTK_VCODEC_DRV_H_
+
+#include <linux/platform_device.h>
+#include <linux/videodev2.h>
+#include <media/v4l2-ctrls.h>
+#include <media/v4l2-device.h>
+#include <media/v4l2-ioctl.h>
+#include <media/videobuf2-core.h>
+
+#include "vdec_drv_if.h"
+
+#define MTK_VCODEC_MAX_INSTANCES		10
+#define MTK_VCODEC_MAX_FRAME_SIZE	0x100000
+#define MTK_VCODEC_MAX_BUFFERS		32
+#define MTK_VCODEC_MAX_EXTRA_DPB	8 /* for VP9 MAX_FRAMES = 9 case */
+
+#define MTK_VCODEC_MAX_WIDTH  4096
+#define MTK_VCODEC_MAX_HEIGHT 2176
+
+#define MTK_VCODEC_DEF_CPB_SIZE		(256 * SZ_1K)	/* 256KB */
+
+#define MTK_VCODEC_DRV_NAME			"mtk_vcodec_drv"
+#define MTK_VCODEC_DEC_NAME			"mtk_vcodec_dec"
+#define MTK_VCODEC_ENC_NAME			"mtk_vcodec_enc"
+
+#define MTK_VENC_IRQ_STATUS_SPS          0x1
+#define MTK_VENC_IRQ_STATUS_PPS          0x2
+#define MTK_VENC_IRQ_STATUS_FRM          0x4
+#define MTK_VENC_IRQ_STATUS_DRAM         0x8
+#define MTK_VENC_IRQ_STATUS_PAUSE        0x10
+#define MTK_VENC_IRQ_STATUS_SWITCH       0x20
+
+#define MTK_VENC_IRQ_STATUS_OFFSET       0x05C
+#define MTK_VENC_IRQ_ACK_OFFSET          0x060
+
+#define MTK_VCODEC_MAX_PLANES			3
+
+#define VDEC_HW_ACTIVE	0x10
+#define VDEC_IRQ_CFG    0x11
+#define VDEC_IRQ_CLR    0x10
+
+#define VDEC_IRQ_CFG_REG			0xa4
+#define NUM_MAX_VDEC_REG_BASE		12
+#define NUM_MAX_VCODEC_REG_BASE		14
+#define NUM_MAX_ALLOC_CTX  4
+
+/**
+ * enum mtk_instance_type - The type of an MTK Vcodec instance.
+ */
+enum mtk_instance_type {
+	MTK_INST_DECODER		= 0,
+	MTK_INST_ENCODER		= 1,
+};
+
+/**
+ * enum mtk_instance_state - The state of an MTK Vcodec instance.
+ */
+enum mtk_instance_state {
+	MTK_STATE_FREE		= 0,
+	MTK_STATE_CREATE	= (1 << 0),
+	MTK_STATE_INIT		= (1 << 1),
+	MTK_STATE_CONFIG	= (1 << 2),
+	MTK_STATE_HEADER	= (1 << 3),
+	MTK_STATE_RUNNING	= (1 << 4),
+	MTK_STATE_FLUSH		= (1 << 5),
+	MTK_STATE_RES_CHANGE= (1 << 6),
+	MTK_STATE_DEINIT	= (1 << 7),
+	MTK_STATE_ERROR		= (1 << 8),
+	MTK_STATE_ABORT		= (1 << 9),
+};
+
+/**
+ * struct mtk_param_change - General encoding parameters type
+ */
+enum mtk_param_change {
+	MTK_ENCODE_PARAM_NONE = 0,
+	MTK_ENCODE_PARAM_BITRATE = (1 << 0),
+	MTK_ENCODE_PARAM_FRAMERATE = (1 << 1),
+	MTK_ENCODE_PARAM_INTRA_PERIOD = (1 << 2),
+	MTK_ENCODE_PARAM_FRAME_TYPE = (1 << 3),
+	MTK_ENCODE_PARAM_SKIP_FRAME = (1 << 4),
+};
+
+/**
+ * enum mtk_fmt_type - Type of the pixelformat
+ */
+enum mtk_fmt_type {
+	MTK_FMT_DEC		= 0,
+	MTK_FMT_ENC		= 1,
+	MTK_FMT_FRAME		= 2,
+};
+
+/**
+ * struct mtk_video_fmt - Structure used to store information about pixelformats
+ */
+struct mtk_video_fmt {
+	char *name;
+	u32 fourcc;
+	union {
+		enum vdec_video_fmt dec;
+	} video_fmt;
+	enum mtk_fmt_type type;
+	u32 num_planes;
+};
+
+/**
+ * struct mtk_q_type - Type of queue
+ */
+enum mtk_q_type {
+	MTK_Q_DATA_SRC		= 0,
+	MTK_Q_DATA_DST		= 1,
+};
+
+/**
+ * struct mtk_q_data - Structure used to store information about queue
+ */
+struct mtk_q_data {
+	unsigned int		width;
+	unsigned int		height;
+	unsigned int		flags;
+	enum v4l2_field		field;
+	enum v4l2_colorspace	colorspace;
+	unsigned int		bytesperline[MTK_VCODEC_MAX_PLANES];
+	unsigned int		sizeimage[MTK_VCODEC_MAX_PLANES];
+	int			exportfd[MTK_VCODEC_MAX_PLANES];
+	struct mtk_video_fmt	*fmt;
+};
+
+/**
+ * struct mtk_enc_params - General encoding parameters
+ */
+struct mtk_enc_params {
+	unsigned int		bitrate;
+	unsigned int		num_b_frame;
+	unsigned int		rc_frame;
+	unsigned int		rc_mb;
+	unsigned int		seq_hdr_mode;
+	unsigned int		gop_size;
+	unsigned int            framerate_num;
+	unsigned int		framerate_denom;
+	unsigned int		h264_max_qp;
+	unsigned int		h264_profile;
+	unsigned int		h264_level;
+	unsigned int            force_intra;
+	unsigned int		skip_frame;
+};
+
+/**
+ * struct mtk_seq_info - Structure used to store info got after codec init
+ * @w:		buffer width
+ * @h:		buffer height
+ * @pic_w:	picture width
+ * @pic_h:	picture height
+ * @ref_f_num:	reference frame number
+ */
+struct mtk_seq_info {
+	unsigned int		w;
+	unsigned int		h;
+	unsigned int		pic_w;
+	unsigned int		pic_h;
+	unsigned int		ref_f_num;
+};
+
+/**
+ * struct mtk_vcodec_pm - Power management data structure
+ */
+struct mtk_vcodec_pm {
+	struct clk	*syspll_d3;
+	struct clk	*vdecpll;
+	struct clk	*vdec_sel;
+	struct device	*larbvdec;
+	struct device	*larbvenc;
+	struct device	*larbvenclt;
+	struct device	*dev;
+	struct mtk_vcodec_dev *mtkdev;
+};
+
+/**
+ * struct mtk_vcodec_buf - Private data related to each VB2 buffer.
+ * @bused:		Output buffer contain decoded frame data
+ * @bdisplay:		Output buffer not display yet
+ * @bnonrealdisplay:	Output buffer is not display frame
+ * @bqueued:		Output buffer is queue in vb2
+ * @bqinv4l2:		Output buffer is in v4l2
+ * @blastframe:		Intput buffer is last buffer - EOS
+ * @b:			Pointer to related VB2 buffer.
+ * @frame_buffer:	Decode status of output buffer
+ */
+struct mtk_vcodec_buf {
+	bool bused;
+	bool bdisplay;
+	bool bnonrealdisplay;
+	bool bqueued;
+	bool bqinv4l2;
+	bool blastframe;
+	struct vb2_buffer *b;
+	struct vdec_fb frame_buffer;
+};
+
+/**
+ * struct display_time - Power management data structure
+ */
+struct mtk_vcodec_display_time {
+	struct timeval		timestamp;
+	struct v4l2_timecode	timecode;
+};
+
+/**
+ * struct mtk_vcodec_ctx - Context (instance) private data.
+ *
+ * @type:		type of the instance - decoder or encoder
+ * @dev:		pointer to the mtk_vcodec_dev of the device
+ * @fh:			struct v4l2_fh
+ * @m2m_ctx:		pointer to the v4l2_m2m_ctx of the context
+ * @q_data:		store information of input and output queue
+ *			of the context
+ * @idx:		index of the context that this structure describes
+ * @state:		state of the context
+ * @aborting:
+ * @param_change:
+ * @param_change_mutex:
+ * @enc_params:		encoding parameters
+ * @colorspace:
+ *
+ * @h_dec:		decoder handler
+ * @h_enc:		encoder handler
+ * @seq:		store width/height of image and buffer for decoder
+ *			and encoder
+ * @pb_count:		count of the DPB buffers required by MTK Vcodec hw
+ * @hdr:
+ *
+ * @int_cond:		variable used by the waitqueue
+ * @int_type:		type of the last interrupt
+ * @queue:		waitqueue that can be used to wait for this context to
+ *			finish
+ * @irq_status:
+ *
+ * @src_bufs:		information on allocated source buffers
+ * @src_bufs_cnt:	number of allocated source buffers
+ * @dst_bufs:		information on allocated destination buffers
+ * @dst_bufs_cnt:	number of allocated destination buffers
+ * @dst_buf_mutexes:	mutex for protect destination buffers
+ * @display_time_info:	display time for destination buffers
+ * @in_time_idx:	latest insert display time index
+ * @out_time_idx:	first remove display time index
+ *
+ * @ctrl_hdl:		handler for v4l2 framework
+ * @ctrls:		array of controls, used when adding controls to the
+ *			v4l2 control framework
+ *
+ * @decode_work:	worker for the decoding
+ * @encode_work:	worker for the encoding
+ */
+struct mtk_vcodec_ctx {
+	enum mtk_instance_type type;
+	struct mtk_vcodec_dev *dev;
+	struct v4l2_fh fh;
+	struct v4l2_m2m_ctx *m2m_ctx;
+	struct mtk_q_data q_data[2];
+	int idx;
+	enum mtk_instance_state state;
+	int aborting;
+	enum mtk_param_change param_change;
+	struct mutex param_change_mutex; /* parameter change mutex */
+	struct mtk_enc_params enc_params;
+	enum v4l2_colorspace colorspace;
+
+	unsigned long h_dec;
+	unsigned long h_enc;
+	struct mtk_seq_info seq;
+	int pb_count;
+	int hdr;
+
+	int int_cond;
+	int int_type;
+	wait_queue_head_t queue;
+	unsigned int irq_status;
+
+	struct mtk_vcodec_buf src_bufs[MTK_VCODEC_MAX_BUFFERS];
+	int src_bufs_cnt;
+	struct mtk_vcodec_buf dst_bufs[MTK_VCODEC_MAX_BUFFERS];
+	int dst_bufs_cnt;
+	/* mutex for protect destination buffers */
+	struct mutex dst_buf_mutexes[MTK_VCODEC_MAX_BUFFERS];
+	struct mtk_vcodec_display_time
+			display_time_info[MTK_VCODEC_MAX_BUFFERS];
+	int in_time_idx;
+	int out_time_idx;
+
+	struct v4l2_ctrl_handler ctrl_hdl;
+	struct v4l2_ctrl *ctrls;
+
+	struct work_struct decode_work;
+	struct work_struct encode_work;
+};
+
+/**
+ * struct mtk_vcodec_dev - driver data
+ * @v4l2_dev:		V4L2 device to register video devices for.
+ * @vfd_dec:		Video device for decoder.
+ * @vfd_enc:		Video device for encoder.
+ *
+ * @m2m_dev_dec:	m2m device for decoder.
+ * @m2m_dev_enc:	m2m device for encoder.
+ * @plat_dev:		platform device
+ * @alloc_ctx:		VB2 allocator context
+ *			(for allocations without kernel mapping).
+ * @ctx:		array of driver contexts
+ *
+ * @curr_dec_ctx:	The context that is waiting for decoder hardware
+ * @curr_enc_ctx:	The context that is waiting for encoder hardware
+ *
+ * @reg_base:		Mapped address of MTK Vcodec registers.
+ *
+ * @instance_mask:	used to mark which contexts are opened
+ * @num_instances:	counter of active MTK Vcodec instances
+ *
+ * @decode_workqueue:	decode work queue
+ * @encode_workqueue:	encode work queue
+ *
+ * @int_cond:		variable used by the waitqueue
+ * @dev_mutex:		video_device lock
+ * @queue:		waitqueue for waiting for completion of device commands
+ *
+ * @dec_irq:		decoder irq resource.
+ * @enc_irq:		encoder irq resource.
+ * @enc_lt_irq:		encoder lt irq resource.
+ *
+ * @dec_mutex:		decoder hardware lock.
+ * @dec_mutex:		encoder hardware lock.
+ *
+ * @pm:			power management control
+ */
+struct mtk_vcodec_dev {
+	struct v4l2_device	v4l2_dev;
+	struct video_device	*vfd_dec;
+	struct video_device	*vfd_enc;
+
+	struct v4l2_m2m_dev	*m2m_dev_dec;
+	struct v4l2_m2m_dev	*m2m_dev_enc;
+	struct platform_device	*plat_dev;
+	struct vb2_alloc_ctx	*alloc_ctx[NUM_MAX_ALLOC_CTX];
+	struct mtk_vcodec_ctx	*ctx[MTK_VCODEC_MAX_INSTANCES];
+	int curr_dec_ctx;
+	int curr_enc_ctx;
+	void __iomem		*reg_base[NUM_MAX_VCODEC_REG_BASE];
+
+	unsigned long		instance_mask;
+	int			num_instances;
+
+	struct workqueue_struct *decode_workqueue;
+	struct workqueue_struct *encode_workqueue;
+
+	int			int_cond;
+	struct mutex		dev_mutex; /* video_device lock */
+	wait_queue_head_t	queue;
+
+	int			dec_irq;
+	int			enc_irq;
+	int			enc_lt_irq;
+
+	struct mutex		dec_mutex; /* decoder hardware loc */
+	struct mutex		enc_mutex;
+
+	struct mtk_vcodec_pm	pm;
+};
+
+/**
+ * struct mtk_vcodec_ctrl - information about controls to be registered.
+ * @id:			Control ID.
+ * @type:		Type of the control.
+ * @name:		Human readable name of the control.
+ * @minimum:		Minimum value of the control.
+ * @maximum:		Maximum value of the control.
+ * @step:		Control value increase step.
+ * @menu_skip_mask:	Mask of invalid menu positions.
+ * @default_value:	Initial value of the control.
+ * @is_volatile:	Control is volatile.
+ *
+ * See also struct v4l2_ctrl_config.
+ */
+struct mtk_vcodec_ctrl {
+	u32			id;
+	enum v4l2_ctrl_type	type;
+	u8			name[32];
+	s32			minimum;
+	s32			maximum;
+	s32			step;
+	u32			menu_skip_mask;
+	s32			default_value;
+	u8			is_volatile;
+};
+
+#define fh_to_ctx(__fh)	container_of(__fh, struct mtk_vcodec_ctx, fh)
+#define ctrl_to_ctx(__ctrl) \
+	container_of((__ctrl)->handler, struct mtk_vcodec_ctx, ctrl_hdl)
+
+#endif
