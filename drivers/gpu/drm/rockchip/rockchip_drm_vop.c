@@ -40,6 +40,8 @@
 
 #include <soc/rockchip/dmc-sync.h>
 
+#define MIN_HFP 4
+
 #define VOP_GAMMA_LUT_SIZE 1024
 
 #define VOP_REG(off, _mask, s) \
@@ -1216,9 +1218,76 @@ static bool vop_crtc_mode_fixup(struct drm_crtc *crtc,
 				const struct drm_display_mode *mode,
 				struct drm_display_mode *adjusted_mode)
 {
+	u64 dmc_cycles;
+	u32 vblank_cycles;
+	u32 new_htotal;
+	u32 new_vtotal;
+	int org_hsync_start = adjusted_mode->hsync_start;
+	int old_hsync_end = adjusted_mode->hsync_end;
+	int old_htotal = adjusted_mode->htotal;
+	int hsync;
+	u32 frame_cycles = adjusted_mode->htotal * adjusted_mode->vtotal;
+	int delta;
+
 	if (adjusted_mode->htotal == 0 || adjusted_mode->vtotal == 0 ||
 	    (adjusted_mode->flags & DRM_MODE_FLAG_INTERLACE))
 		return false;
+
+	/* required DMC time in pixel clock cycles */
+	dmc_cycles = (u64)(DMC_SET_RATE_TIME_NS + DMC_PAUSE_CPU_TIME_NS) *
+		     (u64)adjusted_mode->clock;
+	if (do_div(dmc_cycles, NSEC_PER_MSEC))
+		dmc_cycles++;
+
+	/* current usable blank time in cycles */
+	vblank_cycles = adjusted_mode->htotal *
+			(adjusted_mode->vtotal - adjusted_mode->vdisplay);
+
+	if (dmc_cycles <= vblank_cycles)
+		return true;
+
+	/* Compute maximum htotal that provides at least dmc_cycles of vblank
+	 * given current clock and vdisplay
+	 */
+	new_htotal = frame_cycles - (u32)dmc_cycles;
+	new_htotal /= adjusted_mode->vdisplay;
+
+	new_vtotal = DIV_ROUND_UP(frame_cycles, new_htotal);
+
+	delta = (int)new_htotal - adjusted_mode->htotal;
+
+	/* From experiments we found that when shrinking horizontal blank:
+	 *  - we must ensure at least 4 cycles of front porch
+	 *  - we must not change hsync to avoid image distortion
+	 * So, reduce hfp first, but leave at least 4 cycles.
+	 * Apply the rest of the htotal adjustment to back porch.
+	 */
+	hsync = adjusted_mode->hsync_end - adjusted_mode->hsync_start;
+	adjusted_mode->hsync_start = max(adjusted_mode->hsync_start + delta,
+					 adjusted_mode->hdisplay + MIN_HFP);
+
+	adjusted_mode->hsync_end = adjusted_mode->hsync_start + hsync;
+	adjusted_mode->htotal += delta;
+	if (adjusted_mode->hsync_end > adjusted_mode->htotal) {
+		DRM_ERROR("Failed to fixup mode for DMC\n");
+		adjusted_mode->hsync_start = org_hsync_start;
+		adjusted_mode->hsync_end = old_hsync_end;
+		adjusted_mode->htotal = old_htotal;
+		return false;
+	}
+
+	delta = (int)new_vtotal - adjusted_mode->vtotal;
+	adjusted_mode->vsync_end += delta;
+	adjusted_mode->vtotal += delta;
+
+	adjusted_mode->hsync = 0;
+	adjusted_mode->hsync = drm_mode_hsync(adjusted_mode);
+	adjusted_mode->vrefresh = 0;
+	adjusted_mode->vrefresh = drm_mode_vrefresh(adjusted_mode);
+	drm_mode_set_crtcinfo(adjusted_mode, 0);
+	vblank_cycles = adjusted_mode->htotal * (adjusted_mode->vtotal -
+			adjusted_mode->vdisplay);
+	WARN_ON(dmc_cycles > vblank_cycles);
 
 	return true;
 }
