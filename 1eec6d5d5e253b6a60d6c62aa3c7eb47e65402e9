@@ -22,6 +22,30 @@
       "revId": "1eec6d5d5e253b6a60d6c62aa3c7eb47e65402e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2e5992_54e6e231",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_edp_reg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2015-05-07T08:12:03Z",
+      "side": 1,
+      "message": "we #define AUX_LENGTH(x) (((x - 1) \u0026 0xf) \u003c\u003c 4),\nso if the msg-\u003esize \u003d 0, we will get the value 0xff, so we need that",
+      "parentUuid": "ed42494b_78331528",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 15
+      },
+      "revId": "1eec6d5d5e253b6a60d6c62aa3c7eb47e65402e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
