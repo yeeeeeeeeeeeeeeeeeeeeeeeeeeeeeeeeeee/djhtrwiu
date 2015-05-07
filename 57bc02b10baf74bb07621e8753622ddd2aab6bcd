@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed42494b_582e1111",
+        "filename": "arch/arm64/boot/dts/mt8173.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-07T15:04:09Z",
+      "side": 1,
+      "message": "I\u0027m not yet sure why the HDMI node needs GPIOS ... but anyway, if it really needs them, you need to add this to the top of this file:\n\n#include \u003cdt-bindings/gpio/gpio.h\u003e",
+      "range": {
+        "startLine": 299,
+        "startChar": 20,
+        "endLine": 299,
+        "endChar": 36
+      },
+      "revId": "57bc02b10baf74bb07621e8753622ddd2aab6bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
