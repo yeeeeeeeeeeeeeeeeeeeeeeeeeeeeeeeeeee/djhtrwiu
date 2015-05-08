@@ -535,3 +535,5 @@ CONFIG_AVERAGE=y
 # CONFIG_USB_EHCI_TEGRA is not set
 CONFIG_USB_TEGRA=y
 # CONFIG_USB_PHY is not set
+CONFIG_EXTRA_FIRMWARE="nvidia/tegra210/nv12b_sw_ctx nvidia/tegra210/nv12b_sw_nonctx nvidia/tegra210/nv12b_bundle nvidia/tegra210/nv12b_method nvidia/tegra210/nv12b_fuc409c nvidia/tegra210/nv12b_fuc409d nvidia/tegra210/nv12b_fuc41ac nvidia/tegra210/nv12b_fuc41ad nvidia/tegra210/gpmu_ucode_image.bin nvidia/tegra210/gpmu_ucode_desc.bin nvidia/tegra210/pmu_sig.bin nvidia/tegra210/fecs_sig.bin nvidia/tegra210/fecs.bin nvidia/tegra210/acr_ucode.bin nvidia/tegra210/pmu_bl.bin"
+CONFIG_EXTRA_FIRMWARE_DIR="firmware"
