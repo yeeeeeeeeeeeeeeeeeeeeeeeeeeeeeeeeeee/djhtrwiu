@@ -1,0 +1,182 @@
+/*
+ * Copyright (c) 2015 MediaTek Inc.
+ * Author: PC Chen <pc.chen@mediatek.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#include <linux/interrupt.h>
+#include <linux/kernel.h>
+#include <linux/slab.h>
+
+#include "mtk_vcodec_drv.h"
+#include "mtk_vcodec_dec.h"
+#include "mtk_vcodec_pm.h"
+#include "mtk_vcodec_util.h"
+
+#include "vdec_drv_base.h"
+#include "vdec_drv_if.h"
+#include "vdec_h264_decode.h"
+#include "vdec_drv_vp8_if.h"
+
+int vdec_if_create(void *ctx, unsigned int fourcc, unsigned long *handle)
+{
+	struct vdec_handle *h_vdec;
+	char str[10];
+
+	mtk_vcodec_fmt2str(fourcc, str);
+	mtk_vcodec_debug(7, "%s()->fmt=%s", __func__, str);
+
+	h_vdec = kzalloc(sizeof(*h_vdec), GFP_KERNEL);
+	if (!h_vdec)
+		return -ENOMEM;
+
+	mtk_vcodec_debug(7, "vdec_handle = 0x%lx", (unsigned long)h_vdec);
+
+	switch (fourcc) {
+	case V4L2_PIX_FMT_H264:
+		h_vdec->dec_if = get_h264_dec_comm_if();
+		break;
+	case V4L2_PIX_FMT_VP8:
+		h_vdec->dec_if = get_vp8_dec_comm_if();
+		break;
+	default:
+		mtk_vcodec_err("invalid format %s", str);
+		goto err_out;
+	}
+
+	h_vdec->fourcc = fourcc;
+	h_vdec->drv_init_flag = false;
+	h_vdec->ctx = ctx;
+	*handle = (unsigned long)h_vdec;
+	return 0;
+
+err_out:
+	kfree(h_vdec);
+	return -EINVAL;
+}
+
+int vdec_if_init(unsigned long handle, struct vdec_mem_info *bs,
+		 struct vdec_pic_info *pic_info)
+{
+	struct vdec_handle *h = ((struct vdec_handle *)handle);
+	char str[10];
+	int err = 0;
+
+	mtk_vcodec_debug(7, "->%s()", __func__);
+
+	if (h->fourcc != V4L2_PIX_FMT_H264 &&
+	    h->fourcc != V4L2_PIX_FMT_VP8) {
+		mtk_vcodec_fmt2str(h->fourcc, str);
+		mtk_vcodec_err("invalid format %s", str);
+		return -EINVAL;
+	}
+
+	mtk_vdec_lock(h->ctx);
+	mtk_vcodec_dec_pw_on();
+	err = h->dec_if->init(h->ctx, bs, &h->drv_handle, pic_info);
+	mtk_vcodec_dec_pw_off();
+	mtk_vdec_unlock(h->ctx);
+
+	if (err != 0)
+		h->drv_init_flag = false;
+	else
+		h->drv_init_flag = true;
+
+	return err;
+}
+
+int vdec_if_decode(unsigned long handle, struct vdec_mem_info *bs,
+		   struct vdec_fb *fb, unsigned *status)
+{
+	int ret = 0;
+	struct vdec_handle *h = (struct vdec_handle *)handle;
+	char str[10];
+
+	mtk_vcodec_fmt2str(h->fourcc, str);
+	mtk_vcodec_debug(7, "decode fmt = %s", str);
+
+	if (bs) {
+		if ((bs->va & 63) != 0 || (bs->pa & 63) != 0) {
+			mtk_vcodec_err("in buf not 64 align, 0x%lx, 0x%lx",
+				       bs->va, bs->pa);
+			return -EINVAL;
+		}
+
+		if ((fb->base.va & 511) != 0 || (fb->base.pa & 511) != 0) {
+			mtk_vcodec_err("out buf not 512 align, 0x%lx, 0x%lx",
+				       fb->base.va, fb->base.pa);
+			return -EINVAL;
+		}
+	}
+
+	if (!h->ctx) {
+		mtk_vcodec_err("h->ctx == 0 !");
+		return -EINVAL;
+	}
+	mtk_vcodec_debug(7, "ctx_id=%d", h->ctx->idx);
+
+	mtk_vdec_lock(h->ctx);
+	mtk_vcodec_dec_pw_on();
+	mtk_vcodec_debug(7, "enable dec irq");
+	enable_irq(h->ctx->dev->dec_irq);
+	ret = h->dec_if->decode(h->drv_handle, bs, fb, status);
+	mtk_vcodec_debug(7, "disable dec irq");
+	disable_irq(h->ctx->dev->dec_irq);
+	mtk_vcodec_dec_pw_off();
+	mtk_vdec_unlock(h->ctx);
+
+	mtk_vcodec_debug(7, "ret = %d", ret);
+
+	return ret;
+}
+
+int vdec_if_get_param(unsigned long handle, enum vdec_get_param_type type,
+		      void *out)
+{
+	int ret = 0;
+	struct vdec_handle *h = (struct vdec_handle *)handle;
+
+	mtk_vcodec_debug(7, "h=0x%lx++ type=%d", handle, type);
+
+	mtk_vdec_lock(h->ctx);
+	mtk_vcodec_dec_pw_on();
+	ret = h->dec_if->get_param(h->drv_handle, type, out);
+	mtk_vcodec_dec_pw_off();
+	mtk_vdec_unlock(h->ctx);
+
+	mtk_vcodec_debug(7, "ret = %d", ret);
+	return ret;
+}
+
+int vdec_if_deinit(unsigned long handle)
+{
+	int ret = 0;
+	struct vdec_handle *h = (struct vdec_handle *)handle;
+
+	mtk_vcodec_debug_enter();
+
+	mtk_vdec_lock(h->ctx);
+	mtk_vcodec_dec_pw_on();
+	if (h->drv_init_flag) {
+		ret = h->dec_if->deinit(h->drv_handle);
+		h->drv_init_flag = false;
+	}
+	mtk_vcodec_dec_pw_off();
+	mtk_vdec_unlock(h->ctx);
+
+	return ret;
+}
+
+void vdec_if_release(unsigned long handle)
+{
+	mtk_vcodec_debug_enter();
+	kfree((struct vdec_handle *)handle);
+}
