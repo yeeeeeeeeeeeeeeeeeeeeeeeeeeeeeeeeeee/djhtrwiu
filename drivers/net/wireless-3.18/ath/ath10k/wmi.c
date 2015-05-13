@@ -1324,7 +1324,6 @@ int ath10k_wmi_event_scan(struct ath10k *ar, struct sk_buff *skb)
 	vdev_id = __le32_to_cpu(arg.vdev_id);
 
 	spin_lock_bh(&ar->data_lock);
-
 	ath10k_dbg(ar, ATH10K_DBG_WMI,
 		   "scan event %s type %d reason %d freq %d req_id %d scan_id %d vdev_id %d state %s (%d)\n",
 		   ath10k_wmi_event_scan_type_str(event_type, reason),
@@ -1691,7 +1690,6 @@ void ath10k_wmi_event_chan_info(struct ath10k *ar, struct sk_buff *skb)
 	noise_floor = __le32_to_cpu(arg.noise_floor);
 	rx_clear_count = __le32_to_cpu(arg.rx_clear_count);
 	cycle_count = __le32_to_cpu(arg.cycle_count);
-
 	ath10k_dbg(ar, ATH10K_DBG_WMI,
 		   "chan info err_code %d freq %d cmd_flags %d noise_floor %d rx_clear_count %d cycle_count %d\n",
 		   err_code, freq, cmd_flags, noise_floor, rx_clear_count,
@@ -1721,16 +1719,41 @@ void ath10k_wmi_event_chan_info(struct ath10k *ar, struct sk_buff *skb)
 		 * visited channel. The reported cycle count is global
 		 * and per-channel cycle count must be calculated */
 
-		cycle_count -= ar->survey_last_cycle_count;
-		rx_clear_count -= ar->survey_last_rx_clear_count;
-
 		survey = &ar->survey[idx];
-		survey->channel_time = WMI_CHAN_INFO_MSEC(cycle_count);
-		survey->channel_time_rx = WMI_CHAN_INFO_MSEC(rx_clear_count);
+
+		if (cycle_count < ar->survey_last_cycle_count) {
+			/* 
+			 * Ignore the wrapped around cycle data. When the total cycle 
+			 * count  wraps around, FW/HW will right shift all the counts 
+			 * (including total cycle counts) by 1.The cycle counts wrap 
+			 * around every 24 seconds. To handle this wrap around 
+			 * behavior,  we need the value of each counter at the time 
+			 * of wrap around which FW does not provide. 
+			 * For now ignore the data.
+			 */ 
+			survey->filled &= ~(SURVEY_INFO_CHANNEL_TIME |
+					    SURVEY_INFO_CHANNEL_TIME_BUSY); 
+			printk(KERN_INFO "DSKR: chan info Wrapped aroundi \n");
+		} else if (ar->ch_info_can_process) {
+			/*
+			 * FW sends back to back events with WMI_CHAN_INFO_FLAG_COMPLETE set.
+			 * One event at the end of the scan and other ath the beginning of next 
+			 * scan. Ignore such events.
+			 */
+			cycle_count -= ar->survey_last_cycle_count;
+			rx_clear_count -= ar->survey_last_rx_clear_count;
+
+			survey->channel_time = WMI_CHAN_INFO_MSEC(cycle_count);
+			/* the rx_clear_count count indicates the busy time */
+			survey->channel_time_busy = WMI_CHAN_INFO_MSEC(rx_clear_count);
+			survey->filled = SURVEY_INFO_CHANNEL_TIME |
+				SURVEY_INFO_CHANNEL_TIME_BUSY; 
+		}
 		survey->noise = noise_floor;
-		survey->filled = SURVEY_INFO_CHANNEL_TIME |
-				 SURVEY_INFO_CHANNEL_TIME_RX |
-				 SURVEY_INFO_NOISE_DBM;
+		survey->filled |= SURVEY_INFO_NOISE_DBM;
+		ar->ch_info_can_process = false;
+	} else { 
+		ar->ch_info_can_process = true;
 	}
 
 	ar->survey_last_rx_clear_count = rx_clear_count;
