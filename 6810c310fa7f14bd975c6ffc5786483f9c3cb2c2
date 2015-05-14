@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dc2ad55_5a133559",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-14T07:53:08Z",
+      "side": 0,
+      "message": "This didn\u0027t go into s5p_mfc_handle_sys_init(). This is because there should be no context used for these, right?",
+      "revId": "6810c310fa7f14bd975c6ffc5786483f9c3cb2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
