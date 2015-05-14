@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dc2ad55_f7233aa0",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-14T04:35:46Z",
+      "side": 1,
+      "message": "I think previously we were doing this only on error, but now we do this every frame?",
+      "revId": "ad0126b060c744f2817c6c43b9443af8bb7370ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbd79c9_76e00e12",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-05-14T04:35:46Z",
+      "side": 1,
+      "message": "Would it be ok to move clear_int_flags from l.726 to l.343 and then have out_no_try_run: at l.343 above?",
+      "revId": "ad0126b060c744f2817c6c43b9443af8bb7370ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
