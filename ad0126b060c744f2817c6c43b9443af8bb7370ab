@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8dc2ad55_377bf2ee",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-05-14T07:01:35Z",
+      "side": 1,
+      "message": "It shouldn\u0027t really matter, because s5p_mfc_try_run() would do the same if there is no new context to run and it will enable it back if there is one. Unifying this simplifies the code.\n\nIn fact we might even get a bit of power saving from stopping the clock for a while, although I wouldn\u0027t be really surprised if that wouldn\u0027t be measurable.",
+      "parentUuid": "8dc2ad55_f7233aa0",
+      "revId": "ad0126b060c744f2817c6c43b9443af8bb7370ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6dbd79c9_76e00e12",
         "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-05-14T04:35:46Z",
       "side": 1,
       "message": "Would it be ok to move clear_int_flags from l.726 to l.343 and then have out_no_try_run: at l.343 above?",
+      "revId": "ad0126b060c744f2817c6c43b9443af8bb7370ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d9a7579_d83ca592",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-05-14T07:01:35Z",
+      "side": 1,
+      "message": "I guess you mean making this common for both paths. SGTM.",
+      "parentUuid": "6dbd79c9_76e00e12",
       "revId": "ad0126b060c744f2817c6c43b9443af8bb7370ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
