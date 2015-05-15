@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d9a7579_b9a0c0e9",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-15T15:50:52Z",
+      "side": 1,
+      "message": "tab, not spaces",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "aacc8d1fa1eb299cb821b7a147fe2c39a3b38a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d9a7579_d99d84b2",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-15T15:50:52Z",
+      "side": 1,
+      "message": "I think you want these:\n  depends on ARCH_MEDIATEK || COMPILE_TEST",
+      "revId": "aacc8d1fa1eb299cb821b7a147fe2c39a3b38a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dbd79c9_62912850",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-15T15:50:52Z",
+      "side": 1,
+      "message": "Then shouldn\u0027t it be selected by MTK_IOMMU?",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "aacc8d1fa1eb299cb821b7a147fe2c39a3b38a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
