@@ -16,6 +16,24 @@
       "revId": "6810c310fa7f14bd975c6ffc5786483f9c3cb2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ada691d3_e30ec66a",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-05-18T10:41:42Z",
+      "side": 0,
+      "message": "Right.\n\n+ Even if somehow we ended up with a context here (which is impossible with current code), I don\u0027t see any sense in clearing its work bit unconditionally.",
+      "parentUuid": "8dc2ad55_5a133559",
+      "revId": "6810c310fa7f14bd975c6ffc5786483f9c3cb2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
