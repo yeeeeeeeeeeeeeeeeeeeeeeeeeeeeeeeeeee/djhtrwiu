@@ -125,6 +125,10 @@ static struct s5p_mfc_ctx *s5p_mfc_get_new_ctx(struct s5p_mfc_dev *dev)
 		mfc_debug(1, "Entering suspend so do not schedule any jobs\n");
 		return NULL;
 	}
+	if (test_bit(0, &dev->hw_error)) {
+		mfc_debug(1, "Hardware error recovery in progress, not scheduling\n");
+		return NULL;
+	}
 	spin_lock_irqsave(&dev->irqlock, flags);
 	if (list_empty(&dev->ready_ctx_list)) {
 		mfc_debug(1, "No ctx is scheduled to be run\n");

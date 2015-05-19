@@ -78,46 +78,73 @@ static void s5p_mfc_watchdog_worker(struct work_struct *work)
 	struct s5p_mfc_dev *dev;
 	struct s5p_mfc_ctx *ctx;
 	unsigned long flags;
-	int mutex_locked;
 	int ret;
 
 	dev = container_of(work, struct s5p_mfc_dev, watchdog_work);
 
 	mfc_err("Driver timeout error handling\n");
-	/* Lock the mutex that protects open and release.
-	 * This is necessary as they may load and unload firmware. */
-	mutex_locked = mutex_trylock(&dev->mfc_mutex);
-	if (!mutex_locked)
-		mfc_err("Error: some instance may be closing/opening\n");
-	spin_lock_irqsave(&dev->irqlock, flags);
 
+	/* No need for the clock running. */
 	if (test_and_clear_bit(0, &dev->clk_flag))
 		s5p_mfc_clock_off(dev);
 
+	/*
+	 * No further commands allowed in error state, so we can freely
+	 * unlock hw_lock after setting the flag. Moreover, setting hw_error
+	 * flag will prevent release from unloading and open from loading
+	 * the firmware.
+	 */
+	set_bit(0, &dev->hw_error);
+	clear_bit(0, &dev->hw_lock);
+
+	/*
+	 * Clean up all existing contexts and put them into error state.
+	 * Relevant code will not perform any further operations on them
+	 * after waking up potentially waiting threads.
+	 */
+	spin_lock_irqsave(&dev->irqlock, flags);
+
 	list_for_each_entry(ctx, &dev->ctx_list, ctx_list) {
-		ctx->state = MFCINST_ERROR;
-		s5p_mfc_hw_call(dev->mfc_ops, cleanup_queue, &ctx->dst_queue,
-				&ctx->vq_dst);
-		s5p_mfc_hw_call(dev->mfc_ops, cleanup_queue, &ctx->src_queue,
-				&ctx->vq_src);
-		s5p_mfc_ctx_done_locked(ctx);
+		s5p_mfc_fatal_error(dev, ctx);
+		ctx->inst_no = MFC_NO_INSTANCE_SET;
+		s5p_mfc_close_mfc_inst(dev, ctx);
 		s5p_mfc_wake_up_ctx(ctx, S5P_MFC_R2H_CMD_ERR_RET, 0);
 	}
-	clear_bit(0, &dev->hw_lock);
-	spin_unlock_irqrestore(&dev->irqlock, flags);
 
-	/* De-init MFC */
+	spin_unlock_irqrestore(&dev->irqlock, flags);
+	/*
+	 * At this point all open instances might have been released,
+	 * dropping the instance count to 0 and then new instances opened
+	 * increasing it again. However no open or release will trigger
+	 * hardware init or deinit due to hw_error flag set.
+	 */
+
+	/*
+	 * Lock the mutex that protects open and release.
+	 * This is necessary to prevent dev->num_inst from changing.
+	 */
+	mutex_lock(&dev->mfc_mutex);
+
+	/* De-init MFC. Will clear hw_error flag. */
 	s5p_mfc_ctrl_ops_call(dev, deinit_hw, dev);
 
-	/* Double check if there is at least one instance running.
-	 * If no instance is in memory than no firmware should be present */
+	/*
+	 * Check if there are still some instances open, because some of them
+	 * might have been already released. If no instances are present,
+	 * hardware will be initialized on next instance open.
+	 */
 	if (dev->num_inst > 0) {
 		ret = s5p_mfc_ctrl_ops_call(dev, init_hw, dev);
 		if (ret)
 			mfc_err("Failed to reinit FW\n");
+	} else {
+		del_timer_sync(&dev->watchdog_timer);
+		if (s5p_mfc_power_off() < 0)
+			mfc_err("Power off failed\n");
 	}
-	if (mutex_locked)
-		mutex_unlock(&dev->mfc_mutex);
+
+	/* Let them go... */
+	mutex_unlock(&dev->mfc_mutex);
 }
 
 static enum s5p_mfc_node_type s5p_mfc_get_node_type(struct file *file)
@@ -480,8 +507,15 @@ static int s5p_mfc_open(struct file *file)
 
 	ctx->fh.ctrl_handler = &ctx->ctrl_handler;
 	ctx->inst_no = MFC_NO_INSTANCE_SET;
-	/* Load firmware if this is the first instance */
-	if (dev->num_inst == 1) {
+	/*
+	 * Load firmware if this is the first instance.
+	 *
+	 * Note that at this point we might have watchdog handler
+	 * running in parallel and doing clean-up, so we need to
+	 * skip the initialization if hw_error flag is set, as
+	 * watchdog code will do it for us.
+	 */
+	if (dev->num_inst == 1 && !test_bit(0, &dev->hw_error)) {
 		dev->watchdog_timer.expires = jiffies +
 					msecs_to_jiffies(MFC_WATCHDOG_INTERVAL);
 		add_timer(&dev->watchdog_timer);
@@ -570,7 +604,13 @@ static int s5p_mfc_release(struct file *file)
 	spin_unlock_irqrestore(&dev->irqlock, flags);
 
 	dev->num_inst--;
-	if (dev->num_inst == 0) {
+	/*
+	 * At this point we might have watchdog handler running in parallel
+	 * and doing clean-up, so we need to skip deinitialization when
+	 * we see hw_error flag set, because all the hardware state is
+	 * invalid anyway and watchdog code will clean up all the rest.
+	 */
+	if (dev->num_inst == 0 && !test_bit(0, &dev->hw_error)) {
 		mfc_debug(2, "Last instance\n");
 		s5p_mfc_ctrl_ops_call(dev, deinit_hw, dev);
 		del_timer_sync(&dev->watchdog_timer);

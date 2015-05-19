@@ -77,6 +77,9 @@ static int s5p_mfc_init_hw_v5(struct s5p_mfc_dev *dev)
 	unsigned int ver;
 	int ret;
 
+	/* We are starting clean, so no error yet. */
+	clear_bit(0, &dev->hw_error);
+
 	mfc_debug_enter();
 	ret = s5p_mfc_load_firmware(dev);
 	if (ret) {

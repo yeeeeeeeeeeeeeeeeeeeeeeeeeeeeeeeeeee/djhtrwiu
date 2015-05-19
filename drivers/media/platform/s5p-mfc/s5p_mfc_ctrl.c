@@ -266,12 +266,18 @@ err:
 
 void s5p_mfc_close_mfc_inst(struct s5p_mfc_dev *dev, struct s5p_mfc_ctx *ctx)
 {
-	ctx->state = MFCINST_RETURN_INST;
-	s5p_mfc_try_ctx(ctx);
-	/* Wait until instance is returned or timeout occurred */
-	if (s5p_mfc_wait_for_done_ctx(ctx,
-				S5P_MFC_R2H_CMD_CLOSE_INSTANCE_RET, 0))
-		mfc_err("Err returning instance\n");
+	bool error = ctx->state == MFCINST_ERROR;
+
+	if (ctx->inst_no != MFC_NO_INSTANCE_SET) {
+		ctx->state = MFCINST_RETURN_INST;
+		s5p_mfc_try_ctx(ctx);
+		/* Wait until instance is returned or timeout occurred */
+		if (s5p_mfc_wait_for_done_ctx(ctx,
+				S5P_MFC_R2H_CMD_CLOSE_INSTANCE_RET, 0)) {
+			mfc_err("Err returning instance\n");
+			error = true;
+		}
+	}
 
 	/* Free resources */
 	s5p_mfc_hw_call(dev->mfc_ops, release_codec_buffers, ctx);
@@ -280,5 +286,5 @@ void s5p_mfc_close_mfc_inst(struct s5p_mfc_dev *dev, struct s5p_mfc_ctx *ctx)
 		s5p_mfc_hw_call(dev->mfc_ops, release_dec_desc_buffer, ctx);
 
 	ctx->inst_no = MFC_NO_INSTANCE_SET;
-	ctx->state = MFCINST_FREE;
+	ctx->state = error ? MFCINST_ERROR : MFCINST_FREE;
 }
