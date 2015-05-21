@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d3ebd49_8a692c6e",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4942,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-05-21T11:05:02Z",
+      "side": 1,
+      "message": "The mutex should be in a per-device structure. Probably \"struct rt5677_priv\".",
+      "revId": "1084f68af64d37415e90221f1c90aa822f593ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
