@@ -582,6 +582,11 @@ bool mtk_hdmi_audio_set_param(struct mediatek_hdmi_context *hctx,
 	return mtk_hdmi_aud_output_config(hctx, &hctx->display_node->mode);
 }
 
+bool mtk_hdmi_detect_dvi_monitor(struct mediatek_hdmi_context *hctx)
+{
+	return hctx->dvi_mode;
+}
+
 bool mtk_hdmi_output_set_display_mode(struct drm_display_mode *display_mode,
 				      void *private_data)
 {

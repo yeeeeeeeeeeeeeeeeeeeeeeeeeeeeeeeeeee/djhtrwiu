@@ -85,6 +85,7 @@ void mtk_hdmi_audio_enable(struct mediatek_hdmi_context *hctx);
 void mtk_hdmi_audio_disabe(struct mediatek_hdmi_context *hctx);
 bool mtk_hdmi_audio_set_param(struct mediatek_hdmi_context *hctx,
 			      struct hdmi_audio_param *param);
+bool mtk_hdmi_detect_dvi_monitor(struct mediatek_hdmi_context *hctx);
 int mtk_drm_hdmi_debugfs_init(struct mediatek_hdmi_context *hdmi_context);
 void mtk_drm_hdmi_debugfs_exit(struct mediatek_hdmi_context *hdmi_context);
 #endif /*  */

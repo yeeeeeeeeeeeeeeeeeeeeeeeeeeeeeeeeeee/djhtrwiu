@@ -139,6 +139,7 @@ struct mediatek_hdmi_context;
 struct mediatek_hdmi_audio_data {
 	int irq;
 	struct mediatek_hdmi_context *mediatek_hdmi;
+	bool (*detect_dvi_monitor)(struct mediatek_hdmi_context *hctx);
 	bool (*hpd_detect)(struct mediatek_hdmi_context *hctx);
 	void (*enable)(struct mediatek_hdmi_context *hctx);
 	void (*disable)(struct mediatek_hdmi_context *hctx);
