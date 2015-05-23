@@ -5,11 +5,6 @@
 #include <linux/types.h>
 #include <linux/hdmi.h>
 #include "mediatek_hdmi_ctrl.h"
-enum mtk_hdmi_hw_ref_clk {
-	HDMI_REF_CLK_27MHZ,
-	HDMI_REF_CLK_74MHZ,
-	HDMI_REF_CLK_148MHZ,
-};
 
 void mtk_hdmi_hw_vid_black(struct mediatek_hdmi_context *hdmi_context,
 			   bool black);
@@ -21,11 +16,11 @@ void mtk_hdmi_hw_send_info_frame(struct mediatek_hdmi_context *hdmi_context,
 				 u8 *buffer, u8 len);
 void mtk_hdmi_hw_send_aud_packet(struct mediatek_hdmi_context *hdmi_context,
 				 bool enable);
+bool mtk_hdmi_hw_set_clock(struct mediatek_hdmi_context *hctx, u32 clock);
 void mtk_hdmi_hw_set_pll(struct mediatek_hdmi_context *hdmi_context,
-			 enum mtk_hdmi_hw_ref_clk ref_clk,
+			 u32 clock,
 			 enum HDMI_DISPLAY_COLOR_DEPTH depth);
-bool mtk_hdmi_hw_config_sys(struct mediatek_hdmi_context *hdmi_context,
-			    enum mtk_hdmi_hw_ref_clk ref_clk);
+void mtk_hdmi_hw_config_sys(struct mediatek_hdmi_context *hdmi_context);
 void mtk_hdmi_hw_set_deep_color_mode(struct mediatek_hdmi_context
 				     *hdmi_context,
 				     enum HDMI_DISPLAY_COLOR_DEPTH depth);

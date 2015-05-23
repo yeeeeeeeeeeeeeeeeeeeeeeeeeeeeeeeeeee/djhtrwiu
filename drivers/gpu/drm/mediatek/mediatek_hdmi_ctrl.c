@@ -170,41 +170,14 @@ static bool mtk_hdmi_video_change_vpll(struct mediatek_hdmi_context
 				       *hdmi_context, u32 clock,
 				       enum HDMI_DISPLAY_COLOR_DEPTH depth)
 {
-	enum mtk_hdmi_hw_ref_clk ref_clk;
-	bool ret;
+	int ret;
 
-	if (clk_prepare_enable(hdmi_context->tvd_clk)) {
-		mtk_hdmi_err("enable tvd clk failed!\n");
-		return false;
-	}
-
-	if (clock <= 27000000) {
-		if (clk_set_rate(hdmi_context->tvd_clk, clock * 8 * 3)) {
-			mtk_hdmi_err("set tvd clk failed!\n");
-			return false;
-		}
-
-		ref_clk = HDMI_REF_CLK_27MHZ;
-	} else if (clock <= 74000000) {
-		if (clk_set_rate(hdmi_context->tvd_clk, clock * 4 * 3)) {
-			mtk_hdmi_err("set tvd clk failed!\n");
-			return false;
-		}
-		ref_clk = HDMI_REF_CLK_74MHZ;
-
-	} else {
-		if (clk_set_rate(hdmi_context->tvd_clk, clock * 4 * 3)) {
-			mtk_hdmi_err("set tvd clk failed!\n");
-			return false;
-		}
-		ref_clk = HDMI_REF_CLK_148MHZ;
-	}
-
-	mtk_hdmi_hw_set_pll(hdmi_context, ref_clk, depth);
-	ret = mtk_hdmi_hw_config_sys(hdmi_context, ref_clk);
+	ret = mtk_hdmi_hw_set_clock(hdmi_context, clock);
+	mtk_hdmi_hw_set_pll(hdmi_context, clock, depth);
+	mtk_hdmi_hw_config_sys(hdmi_context);
 	mtk_hdmi_hw_set_deep_color_mode(hdmi_context, depth);
 
-	return ret;
+	return true;
 }
 
 static bool mtk_hdmi_video_set_display_mode(struct mediatek_hdmi_context
