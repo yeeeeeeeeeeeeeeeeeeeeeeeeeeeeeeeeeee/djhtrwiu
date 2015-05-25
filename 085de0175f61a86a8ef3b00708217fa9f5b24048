@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad1771fa_a9abc5fe",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T09:26:36Z",
+      "side": 1,
+      "message": "static const char *",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "085de0175f61a86a8ef3b00708217fa9f5b24048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_059e1838",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T09:26:36Z",
+      "side": 1,
+      "message": "Do not initialize static variables to 0 or NULL.",
+      "range": {
+        "startLine": 46,
+        "startChar": 42,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "085de0175f61a86a8ef3b00708217fa9f5b24048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad1771fa_499b11ef",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T09:26:36Z",
+      "side": 1,
+      "message": "These macros don\u0027t add any value.  Just use writel() and readl() directly.\n\nFix later...",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 13
+      },
+      "revId": "085de0175f61a86a8ef3b00708217fa9f5b24048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_c5ea70a4",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T09:26:36Z",
+      "side": 1,
+      "message": "Use the \"BIT(0)\" macro",
+      "range": {
+        "startLine": 57,
+        "startChar": 20,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "085de0175f61a86a8ef3b00708217fa9f5b24048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed05e9c3_0013ac5a",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T09:26:36Z",
+      "side": 1,
+      "message": "space, not tab",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 8
+      },
+      "revId": "085de0175f61a86a8ef3b00708217fa9f5b24048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_45df8002",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T09:26:36Z",
+      "side": 1,
+      "message": "Check for errors, and disable any clocks that were enabled.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "085de0175f61a86a8ef3b00708217fa9f5b24048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_a598044e",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T09:26:36Z",
+      "side": 1,
+      "message": "I think you are missing a corresponding \"MTKMFGPutClocks()\", which disables pm_runtime \u0026 the regulator.\n\nIn fact, calling this function \"MTKMFGGetClocks\" is misleading, since it also iomaps registers and gets and enables a regulator.  This looks more like a \"probe\".\n\n\nBut ... let\u0027s fix that later.",
+      "range": {
+        "startLine": 153,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 19
+      },
+      "revId": "085de0175f61a86a8ef3b00708217fa9f5b24048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_25dcf40b",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T09:26:36Z",
+      "side": 1,
+      "message": "Where is this regulator disabled?\n\n\nFix later...",
+      "range": {
+        "startLine": 186,
+        "startChar": 10,
+        "endLine": 186,
+        "endChar": 35
+      },
+      "revId": "085de0175f61a86a8ef3b00708217fa9f5b24048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed05e9c3_402da48e",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T09:26:36Z",
+      "side": 1,
+      "message": "If this fails, shouldn\u0027t we return the error?\n\nFix later...",
+      "revId": "085de0175f61a86a8ef3b00708217fa9f5b24048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
