@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed05e9c3_c0325423",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T07:27:43Z",
+      "side": 1,
+      "message": "#define MAX_TOP_MFG_CLK ARRAY_SIZE(top_mfg_clk_name)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "3739f61e10bfbedd21d8dd1885eee05ea8396642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed05e9c3_60054841",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T07:27:43Z",
+      "side": 1,
+      "message": "These clocks should not be in a global variable like this.  They should be a context structure, with the other clock and regulator.\n\nBut, for now they should at least be static:\n\nstatic struct clk *g_top_clk[MAX_TOP_MFG_CLK];",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 6
+      },
+      "revId": "3739f61e10bfbedd21d8dd1885eee05ea8396642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad1771fa_e94dbd4d",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T07:27:43Z",
+      "side": 1,
+      "message": "Use #define, not enum",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 71
+      },
+      "revId": "3739f61e10bfbedd21d8dd1885eee05ea8396642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad1771fa_29405513",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T07:27:43Z",
+      "side": 1,
+      "message": "No need to add \u0027inline\u0027 here.  Just let the compiler decide.\n\nIn fact, these \"helper\" functions don\u0027t really help.\n\nJust do the DRV_WriteReg32() directly in MtkEnableMfgClock / MtkDisableMfgClock",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 13
+      },
+      "revId": "3739f61e10bfbedd21d8dd1885eee05ea8396642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad1771fa_893d298e",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T07:27:43Z",
+      "side": 1,
+      "message": "clk_prepare_enable() \n\nAlthough, really, this could be split into two pieces:\n\nclk_prepare/_unprepare() should just be called once, at driver init and de-init.\n\nclk_enable/_disable() should be called at runtime to enable/disable clocks.",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 27
+      },
+      "revId": "3739f61e10bfbedd21d8dd1885eee05ea8396642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad1771fa_c9c72118",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T07:27:43Z",
+      "side": 1,
+      "message": "Not much point of saying \"Begin\" without an \"End\"",
+      "range": {
+        "startLine": 103,
+        "startChar": 35,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "3739f61e10bfbedd21d8dd1885eee05ea8396642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad1771fa_693a4d95",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T07:27:43Z",
+      "side": 1,
+      "message": "Same thing here:\n\n clk_disable_unprepare() \n\n... but this could be separated.",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "3739f61e10bfbedd21d8dd1885eee05ea8396642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_a5e5a425",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T07:27:43Z",
+      "side": 1,
+      "message": "space after ;",
+      "revId": "3739f61e10bfbedd21d8dd1885eee05ea8396642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dfd4deb_45f5c0cd",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T07:27:43Z",
+      "side": 1,
+      "message": "space after if",
+      "revId": "3739f61e10bfbedd21d8dd1885eee05ea8396642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad1771fa_89e6c9b1",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T07:27:43Z",
+      "side": 1,
+      "message": "One advantage of using devm_ is that you do not need to clean up like this.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 35
+      },
+      "revId": "3739f61e10bfbedd21d8dd1885eee05ea8396642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
