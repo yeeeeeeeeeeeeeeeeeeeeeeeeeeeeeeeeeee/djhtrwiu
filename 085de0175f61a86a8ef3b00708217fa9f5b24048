@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "adc5b1ce_51c627ca",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-05-25T10:59:11Z",
+      "side": 1,
+      "message": "space after \u003d\n\nPlease run src/repohooks/checkpatch.pl on your patches to catch these kinds of formatting issues.\n\nThe output is a bit noisy now, though b/c we have so many patches. :-(",
+      "parentUuid": "ad1771fa_a9abc5fe",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "085de0175f61a86a8ef3b00708217fa9f5b24048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8dfd4deb_059e1838",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
         "patchSetId": 3
