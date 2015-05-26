@@ -153,10 +153,15 @@ static u32 hdmi_ddc_read(struct mediatek_hdmi_i2c_context *i2c, u32 addr)
 
 #define DDCM_TRIGMODE(mode) \
 	do {\
+		int timeout = 20 * 1000;\
 		DDCM_SIF_MODE_WRITE(mode);\
 		SIF_SET_BIT(DDC_DDCMCTL1, DDCM_TRI);\
-		while (IS_SIF_BIT(DDC_DDCMCTL1, DDCM_TRI))\
+		while (IS_SIF_BIT(DDC_DDCMCTL1, DDCM_TRI)) {\
+			timeout -= 2;\
 			udelay(2);\
+			if (timeout <= 0)\
+				break;\
+		} \
 	} while (0)
 
 static int mtk_hdmi_i2c_xfer(struct i2c_adapter *i2c,
