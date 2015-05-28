@@ -25,14 +25,29 @@
 
 #define MCLK_FOR_CODECS		12288000
 
-#define GPIO_RT5650_MCLK_EN	(135 + 16)
-#define GPIO_RT5676_MCLK_EN	(135 + 17)
+struct mt8173_rt5650_rt5676 {
+	int gpio_rt5650_mlck_en;
+	int gpio_rt5676_mlck_en;
+};
 
 static int mt8173_rt5650_rt5676_event(struct snd_soc_dapm_widget *w,
 				      struct snd_kcontrol *kcontrol, int event)
 {
-	gpio_set_value(GPIO_RT5650_MCLK_EN, SND_SOC_DAPM_EVENT_ON(event));
-	gpio_set_value(GPIO_RT5676_MCLK_EN, SND_SOC_DAPM_EVENT_ON(event));
+        struct snd_soc_dapm_context *dapm = w->dapm;
+        struct snd_soc_card *card = dapm->card;
+        struct mt8173_rt5650_rt5676 *machine = snd_soc_card_get_drvdata(card);
+        if (!gpio_is_valid(machine->gpio_rt5650_mlck_en) ||
+            !gpio_is_valid(machine->gpio_rt5676_mlck_en))
+                return 0;
+
+	printk("mt8173_rt5650_rt5676_event gpios %p %p %d %d\n",
+			w, kcontrol, event,
+			SND_SOC_DAPM_EVENT_ON(event));
+	gpio_set_value_cansleep(machine->gpio_rt5650_mlck_en,
+			SND_SOC_DAPM_EVENT_ON(event));
+	/* FIXME: If RT5676 clock is disabled, then audio is distorted */
+	/*gpio_set_value_cansleep(machine->gpio_rt5676_mlck_en,
+			SND_SOC_DAPM_EVENT_ON(event));*/
 	return 0;
 }
 
@@ -203,11 +218,20 @@ static struct snd_soc_card mt8173_rt5650_rt5676_card = {
 	.num_dapm_routes = ARRAY_SIZE(mt8173_rt5650_rt5676_routes),
 };
 
-static int mt8173_rt5650_rt5676_dev_probe(struct platform_device *pdev)
+static int mt8173_rt5650_rt5676_driver_probe(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = &mt8173_rt5650_rt5676_card;
 	struct regulator *reg_vgp1;
+	struct mt8173_rt5650_rt5676 *machine;
 	int ret;
+
+	machine = devm_kzalloc(&pdev->dev, sizeof(struct mt8173_rt5650_rt5676),
+			       GFP_KERNEL);
+	if (!machine) {
+		dev_err(&pdev->dev,
+			"Can't allocate mt8173_rt5650_rt5676 struct\n");
+		return -ENOMEM;
+	}
 
 	mt8173_rt5650_rt5676_codecs[0].of_node =
 		of_parse_phandle(pdev->dev.of_node, "mediatek,audio-codec", 0);
@@ -229,22 +253,33 @@ static int mt8173_rt5650_rt5676_dev_probe(struct platform_device *pdev)
 	mt8173_rt5650_rt5676_dais[1].codec_of_node =
 		mt8173_rt5650_rt5676_codecs[1].of_node;
 
+	machine->gpio_rt5650_mlck_en =
+		of_get_named_gpio(pdev->dev.of_node, "rt5650-clk-en-gpios", 0);
+
 	ret = devm_gpio_request_one(&pdev->dev,
-				    GPIO_RT5650_MCLK_EN,
+				    machine->gpio_rt5650_mlck_en,
 				    GPIOF_OUT_INIT_LOW, "mclk_en_5650");
 	if (ret) {
 		dev_err(&pdev->dev, "%s mclk_en_5650 req fail %d\n",
 			__func__, ret);
 		return ret;
 	}
+
+	machine->gpio_rt5676_mlck_en =
+		of_get_named_gpio(pdev->dev.of_node, "rt5676-clk-en-gpios", 0);
+
 	ret = devm_gpio_request_one(&pdev->dev,
-				    GPIO_RT5676_MCLK_EN,
+				    machine->gpio_rt5676_mlck_en,
 				    GPIOF_OUT_INIT_LOW, "mclk_en_5676");
 	if (ret) {
 		dev_err(&pdev->dev, "%s mclk_en_5676 req fail %d\n",
 			__func__, ret);
 		return ret;
 	}
+
+	//gpio_set_value_cansleep(machine->gpio_rt5650_mlck_en, 1);
+	/* Force RT5676 on */
+	gpio_set_value_cansleep(machine->gpio_rt5676_mlck_en, 1);
 
 	/* set 5650 codec AVDD/DACREF/CPVDD/DBVDD voltage */
 	reg_vgp1 = devm_regulator_get(&pdev->dev, "reg-vgp1");
@@ -268,6 +303,7 @@ static int mt8173_rt5650_rt5676_dev_probe(struct platform_device *pdev)
 
 	card->dev = &pdev->dev;
 	platform_set_drvdata(pdev, card);
+	snd_soc_card_set_drvdata(card, machine);
 
 	ret = snd_soc_register_card(card);
 	if (ret)
@@ -276,7 +312,7 @@ static int mt8173_rt5650_rt5676_dev_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mt8173_rt5650_rt5676_dev_remove(struct platform_device *pdev)
+static int mt8173_rt5650_rt5676_driver_remove(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = platform_get_drvdata(pdev);
 
@@ -298,8 +334,8 @@ static struct platform_driver mt8173_rt5650_rt5676_driver = {
 		   .pm = &snd_soc_pm_ops,
 #endif
 	},
-	.probe = mt8173_rt5650_rt5676_dev_probe,
-	.remove = mt8173_rt5650_rt5676_dev_remove,
+	.probe = mt8173_rt5650_rt5676_driver_probe,
+	.remove = mt8173_rt5650_rt5676_driver_remove,
 };
 
 module_platform_driver(mt8173_rt5650_rt5676_driver);
