@@ -25,22 +25,16 @@
 
 #define MCLK_FOR_CODECS		12288000
 
-#define GPIO_RT5650_MCLK_EN	(135 + 16)
-#define GPIO_RT5676_MCLK_EN	(135 + 17)
-
-static int mt8173_rt5650_rt5676_event(struct snd_soc_dapm_widget *w,
-				      struct snd_kcontrol *kcontrol, int event)
-{
-	gpio_set_value(GPIO_RT5650_MCLK_EN, SND_SOC_DAPM_EVENT_ON(event));
-	gpio_set_value(GPIO_RT5676_MCLK_EN, SND_SOC_DAPM_EVENT_ON(event));
-	return 0;
-}
+struct mt8173_rt5650_rt5676 {
+	int gpio_rt5650_mclk_en;
+	int gpio_rt5676_mclk_en;
+};
 
 static const struct snd_soc_dapm_widget mt8173_rt5650_rt5676_widgets[] = {
-	SND_SOC_DAPM_SPK("Speaker", mt8173_rt5650_rt5676_event),
-	SND_SOC_DAPM_MIC("Int Mic", mt8173_rt5650_rt5676_event),
-	SND_SOC_DAPM_HP("Headphone", mt8173_rt5650_rt5676_event),
-	SND_SOC_DAPM_MIC("Headset Mic", mt8173_rt5650_rt5676_event),
+	SND_SOC_DAPM_SPK("Speaker", NULL),
+	SND_SOC_DAPM_MIC("Int Mic", NULL),
+	SND_SOC_DAPM_HP("Headphone", NULL),
+	SND_SOC_DAPM_MIC("Headset Mic", NULL),
 };
 
 static const struct snd_soc_dapm_route mt8173_rt5650_rt5676_routes[] = {
@@ -65,6 +59,35 @@ static const struct snd_kcontrol_new mt8173_rt5650_rt5676_controls[] = {
 	SOC_DAPM_PIN_SWITCH("Headphone"),
 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
 };
+
+static int mt8173_rt5650_rt5676_startup(struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_card *card = rtd->card;
+	struct mt8173_rt5650_rt5676 *machine = snd_soc_card_get_drvdata(card);
+
+	if (!gpio_is_valid(machine->gpio_rt5650_mclk_en) ||
+	    !gpio_is_valid(machine->gpio_rt5676_mclk_en))
+		return 0;
+
+	gpio_set_value_cansleep(machine->gpio_rt5650_mclk_en, 1);
+	gpio_set_value_cansleep(machine->gpio_rt5676_mclk_en, 1);
+	return 0;
+}
+
+static void mt8173_rt5650_rt5676_shutdown(struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = substream->private_data;
+	struct snd_soc_card *card = rtd->card;
+	struct mt8173_rt5650_rt5676 *machine = snd_soc_card_get_drvdata(card);
+
+	if (!gpio_is_valid(machine->gpio_rt5650_mclk_en) ||
+	    !gpio_is_valid(machine->gpio_rt5676_mclk_en))
+		return;
+
+	gpio_set_value_cansleep(machine->gpio_rt5650_mclk_en, 0);
+	gpio_set_value_cansleep(machine->gpio_rt5676_mclk_en, 0);
+}
 
 static int mt8173_rt5650_rt5676_hw_params(struct snd_pcm_substream *substream,
 					  struct snd_pcm_hw_params *params)
@@ -92,6 +115,8 @@ static int mt8173_rt5650_rt5676_hw_params(struct snd_pcm_substream *substream,
 }
 
 static struct snd_soc_ops mt8173_rt5650_rt5676_ops = {
+	.startup = mt8173_rt5650_rt5676_startup,
+	.shutdown = mt8173_rt5650_rt5676_shutdown,
 	.hw_params = mt8173_rt5650_rt5676_hw_params,
 };
 
@@ -119,10 +144,10 @@ static int mt8173_rt5650_rt5676_init(struct snd_soc_pcm_runtime *runtime)
 
 	/* enable jack detection */
 	ret = snd_soc_card_jack_new(card, "Headset Jack",
-			SND_JACK_HEADPHONE | SND_JACK_MICROPHONE |
-			SND_JACK_BTN_0 | SND_JACK_BTN_1 |
-			SND_JACK_BTN_2 | SND_JACK_BTN_3,
-			       &mt8173_rt5650_rt5676_jack, NULL, 0);
+				    SND_JACK_HEADPHONE | SND_JACK_MICROPHONE |
+				    SND_JACK_BTN_0 | SND_JACK_BTN_1 |
+				    SND_JACK_BTN_2 | SND_JACK_BTN_3,
+				    &mt8173_rt5650_rt5676_jack, NULL, 0);
 	if (ret) {
 		dev_err(card->dev, "Can't new Headset Jack %d\n", ret);
 		return ret;
@@ -198,11 +223,17 @@ static struct snd_soc_card mt8173_rt5650_rt5676_card = {
 	.num_dapm_routes = ARRAY_SIZE(mt8173_rt5650_rt5676_routes),
 };
 
-static int mt8173_rt5650_rt5676_dev_probe(struct platform_device *pdev)
+static int mt8173_rt5650_rt5676_driver_probe(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = &mt8173_rt5650_rt5676_card;
 	struct regulator *reg_vgp1;
+	struct mt8173_rt5650_rt5676 *machine;
 	int ret;
+
+	machine = devm_kzalloc(&pdev->dev, sizeof(struct mt8173_rt5650_rt5676),
+			       GFP_KERNEL);
+	if (!machine)
+		return -ENOMEM;
 
 	mt8173_rt5650_rt5676_codecs[0].of_node =
 		of_parse_phandle(pdev->dev.of_node, "mediatek,audio-codec", 0);
@@ -224,16 +255,23 @@ static int mt8173_rt5650_rt5676_dev_probe(struct platform_device *pdev)
 	mt8173_rt5650_rt5676_dais[1].codec_of_node =
 		mt8173_rt5650_rt5676_codecs[1].of_node;
 
+	machine->gpio_rt5650_mclk_en =
+		of_get_named_gpio(pdev->dev.of_node, "rt5650-clk-en-gpios", 0);
+
 	ret = devm_gpio_request_one(&pdev->dev,
-				    GPIO_RT5650_MCLK_EN,
+				    machine->gpio_rt5650_mclk_en,
 				    GPIOF_OUT_INIT_LOW, "mclk_en_5650");
 	if (ret) {
 		dev_err(&pdev->dev, "%s mclk_en_5650 req fail %d\n",
 			__func__, ret);
 		return ret;
 	}
+
+	machine->gpio_rt5676_mclk_en =
+		of_get_named_gpio(pdev->dev.of_node, "rt5676-clk-en-gpios", 0);
+
 	ret = devm_gpio_request_one(&pdev->dev,
-				    GPIO_RT5676_MCLK_EN,
+				    machine->gpio_rt5676_mclk_en,
 				    GPIOF_OUT_INIT_LOW, "mclk_en_5676");
 	if (ret) {
 		dev_err(&pdev->dev, "%s mclk_en_5676 req fail %d\n",
@@ -263,6 +301,7 @@ static int mt8173_rt5650_rt5676_dev_probe(struct platform_device *pdev)
 
 	card->dev = &pdev->dev;
 	platform_set_drvdata(pdev, card);
+	snd_soc_card_set_drvdata(card, machine);
 
 	ret = snd_soc_register_card(card);
 	if (ret)
@@ -271,7 +310,7 @@ static int mt8173_rt5650_rt5676_dev_probe(struct platform_device *pdev)
 	return ret;
 }
 
-static int mt8173_rt5650_rt5676_dev_remove(struct platform_device *pdev)
+static int mt8173_rt5650_rt5676_driver_remove(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = platform_get_drvdata(pdev);
 
@@ -293,8 +332,8 @@ static struct platform_driver mt8173_rt5650_rt5676_driver = {
 		   .pm = &snd_soc_pm_ops,
 #endif
 	},
-	.probe = mt8173_rt5650_rt5676_dev_probe,
-	.remove = mt8173_rt5650_rt5676_dev_remove,
+	.probe = mt8173_rt5650_rt5676_driver_probe,
+	.remove = mt8173_rt5650_rt5676_driver_remove,
 };
 
 module_platform_driver(mt8173_rt5650_rt5676_driver);
