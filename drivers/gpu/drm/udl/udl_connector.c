@@ -54,6 +54,18 @@ error:
 	return NULL;
 }
 
+/* checks if edid is empty */
+static bool edid_is_empty(struct edid *edid)
+{
+	u8 *data = (u8 *)edid;
+	int i;
+	for (i = 0; i < EDID_LENGTH; i++) {
+		if (data[i])
+			return false;
+	}
+	return true;
+}
+
 static int udl_get_modes(struct drm_connector *connector)
 {
 	struct udl_device *udl = connector->dev->dev_private;
@@ -61,8 +73,9 @@ static int udl_get_modes(struct drm_connector *connector)
 	int ret;
 
 	edid = (struct edid *)udl_get_edid(udl);
-	if (!edid) {
+	if (!edid || edid_is_empty(edid)) {
 		drm_mode_connector_update_edid_property(connector, NULL);
+		connector->status = connector_status_disconnected;
 		return 0;
 	}
 
