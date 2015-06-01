@@ -98,8 +98,7 @@ static struct snd_soc_ops mt8173_rt5650_rt5676_ops = {
 	.hw_params = mt8173_rt5650_rt5676_hw_params,
 };
 
-static struct snd_soc_jack mt8173_rt5650_rt5676_hp_jack;
-static struct snd_soc_jack mt8173_rt5650_rt5676_mic_jack;
+static struct snd_soc_jack mt8173_rt5650_rt5676_jack;
 
 static int mt8173_rt5650_rt5676_init(struct snd_soc_pcm_runtime *runtime)
 {
@@ -122,21 +121,20 @@ static int mt8173_rt5650_rt5676_init(struct snd_soc_pcm_runtime *runtime)
 				RT5677_CLK_SEL_I2S2_ASRC);
 
 	/* enable jack detection */
-	ret = snd_soc_card_jack_new(card, "Headphone Jack", SND_JACK_HEADPHONE,
-			       &mt8173_rt5650_rt5676_hp_jack, NULL, 0);
+	ret = snd_soc_card_jack_new(card, "Headset Jack",
+			SND_JACK_HEADPHONE | SND_JACK_MICROPHONE |
+			SND_JACK_BTN_0 | SND_JACK_BTN_1 |
+			SND_JACK_BTN_2 | SND_JACK_BTN_3,
+			       &mt8173_rt5650_rt5676_jack, NULL, 0);
 	if (ret) {
-		dev_err(card->dev, "Can't new HP Jack %d\n", ret);
-		return ret;
-	}
-	ret = snd_soc_card_jack_new(card, "Mic Jack", SND_JACK_MICROPHONE,
-			       &mt8173_rt5650_rt5676_mic_jack, NULL, 0);
-	if (ret) {
-		dev_err(card->dev, "Can't new Mic Jack %d\n", ret);
+		dev_err(card->dev, "Can't new Headset Jack %d\n", ret);
 		return ret;
 	}
 
-	return rt5645_set_jack_detect(codec, &mt8173_rt5650_rt5676_hp_jack,
-				      &mt8173_rt5650_rt5676_mic_jack, NULL);
+	return rt5645_set_jack_detect(codec,
+				      &mt8173_rt5650_rt5676_jack,
+				      &mt8173_rt5650_rt5676_jack,
+				      &mt8173_rt5650_rt5676_jack);
 }
 
 static struct snd_soc_dai_link_component mt8173_rt5650_rt5676_codecs[] = {
