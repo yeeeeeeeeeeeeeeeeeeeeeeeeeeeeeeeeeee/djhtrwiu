@@ -40,6 +40,7 @@
 		pinctrl-names = "default";
 		pinctrl-0 = <&rt5650_irq>;
 		status = "okay";
+		realtek,jd-mode = <3>;
 	};
 
 	rt5676: audio-codec@2c {
