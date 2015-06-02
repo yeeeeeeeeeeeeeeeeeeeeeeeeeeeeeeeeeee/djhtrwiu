@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9ae2c65_4c043386",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T17:41:32Z",
+      "side": 1,
+      "message": "WARNING: Avoid CamelCase: \u003cdata_Rate\u003e",
+      "range": {
+        "startLine": 376,
+        "startChar": 14,
+        "endLine": 376,
+        "endChar": 23
+      },
+      "revId": "a396364f69e5a8c2a0cce2d719b1afa46b663819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_ed915d5b",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 717,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T17:41:32Z",
+      "side": 1,
+      "message": "WARNING: Avoid CamelCase: \u003cdsiTmpBufBpp\u003e",
+      "range": {
+        "startLine": 717,
+        "startChar": 5,
+        "endLine": 717,
+        "endChar": 17
+      },
+      "revId": "a396364f69e5a8c2a0cce2d719b1afa46b663819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
