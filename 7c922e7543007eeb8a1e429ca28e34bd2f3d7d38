@@ -1,0 +1,354 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9a97860_796e8fac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "Please add more details to your commit message.  You\u0027ll need it when you upstream this patch.",
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_6fb0014f",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "You need to update the binding doc, too.",
+      "range": {
+        "startLine": 647,
+        "startChar": 28,
+        "endLine": 647,
+        "endChar": 48
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_4fabc5e3",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fbdev.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "hmm. I believe these should belong in rockchip_drm_vop.h",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_3978176d",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "nit:  lut_regs \u0026 lut_len",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 22
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_595073db",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "Please move up with the other read/write accessors.\n\nMight be easier to read with another _:\n\n vop_read_lut() / vop_write_lut()",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 1
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_79552fca",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "Can you use standard readx_poll_timeout from the iopoll helpers:\n\nhttp://lxr.free-electrons.com/source/include/linux/iopoll.h",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 2
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_332b52ba",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "add a new VOP_CTRL_GET() macro, like VOP_WIN_GET() and friends.",
+      "range": {
+        "startLine": 575,
+        "startChar": 11,
+        "endLine": 575,
+        "endChar": 62
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_3387d219",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "I assume you have discovered that there is no way around this extra 1-frame-with-no-gamma :-(.\n\nWhat happens if we write to the lut table while the dsp_lut_en \u003d\u003d 1 ? (eg, before waiting for dsp_lut_en \u003d\u003e 0 to complete?",
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_d31f5e90",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "no { }",
+      "range": {
+        "startLine": 578,
+        "startChar": 42,
+        "endLine": 578,
+        "endChar": 43
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_8f9f7daf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "min_t(u32, start + size, VOP_GAMMA_LUT_SIZE);",
+      "range": {
+        "startLine": 1416,
+        "startChar": 11,
+        "endLine": 1417,
+        "endChar": 39
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_0f838d55",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1422,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "nit: operator at end-of-line",
+      "range": {
+        "startLine": 1422,
+        "startChar": 7,
+        "endLine": 1422,
+        "endChar": 8
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_b3442268",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "range check regno?",
+      "range": {
+        "startLine": 1433,
+        "startChar": 10,
+        "endLine": 1433,
+        "endChar": 15
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_b9f88742",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "range check regno?",
+      "range": {
+        "startLine": 1443,
+        "startChar": 24,
+        "endLine": 1443,
+        "endChar": 29
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99a8345d_130f366b",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "these two are only for FBDEV, so, is there an FBDEV CONFIG option you can hide these behind?",
+      "range": {
+        "startLine": 1428,
+        "startChar": 0,
+        "endLine": 1446,
+        "endChar": 1
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a97860_f9927f26",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "no { }",
+      "range": {
+        "startLine": 1683,
+        "startChar": 42,
+        "endLine": 1683,
+        "endChar": 43
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9ae2c65_eff4f100",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "Initialize by reading current values from registers is more seamless.",
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
