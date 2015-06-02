@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9a97860_6e5563ca",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fbdev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-02T21:20:31Z",
+      "side": 1,
+      "message": "Scope these with rockchip_vop_",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "0f72e3534c6f38db15f35d2bd688b08ea919e9de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
