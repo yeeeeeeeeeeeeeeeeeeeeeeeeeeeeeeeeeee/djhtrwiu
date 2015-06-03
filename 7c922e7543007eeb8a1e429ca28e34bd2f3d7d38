@@ -134,6 +134,30 @@
     },
     {
       "key": {
+        "uuid": "b97b38ac_432625f2",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-06-03T06:52:02Z",
+      "side": 1,
+      "message": "well we do not have them in 3.14",
+      "parentUuid": "b9a97860_79552fca",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 562,
+        "endChar": 2
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99a8345d_332b52ba",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 3
