@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b967b830_b5956012",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-06-03T18:16:04Z",
+      "side": 1,
+      "message": "Not necessarily. Somebody can try to set gamma table when CRTC is off and it will trigger load_lut. Also upper DRM layer can call load_lut when CRTC is off.\nThe lut will be automatically uploaded when CRTC is turned on anyway.",
+      "parentUuid": "b9a97860_ae1916ac",
+      "range": {
+        "startLine": 598,
+        "startChar": 1,
+        "endLine": 599,
+        "endChar": 9
+      },
+      "revId": "1358815f9742ded972ddb3f73d77614c08541af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99a8345d_4b78966d",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-03T11:23:48Z",
       "side": 1,
       "message": "Do you really need this flush_work()?  I think schedule_work should be enough to ensure that the lut is eventually updated?",
+      "range": {
+        "startLine": 601,
+        "startChar": 1,
+        "endLine": 601,
+        "endChar": 33
+      },
+      "revId": "1358815f9742ded972ddb3f73d77614c08541af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b967b830_d5c73c32",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-06-03T18:16:04Z",
+      "side": 1,
+      "message": "This is to finish previous work. I can\u0027t have multiple outstanding works queued here. I could actually consider cancel_work here as well, since it is pointless to wait for old gamma table to be uploaded if we have a new one.",
+      "parentUuid": "99a8345d_4b78966d",
       "range": {
         "startLine": 601,
         "startChar": 1,
