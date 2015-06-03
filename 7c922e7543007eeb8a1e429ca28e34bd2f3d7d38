@@ -174,6 +174,24 @@
     },
     {
       "key": {
+        "uuid": "b97b38ac_e8b5ceb9",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-06-03T03:09:16Z",
+      "side": 1,
+      "message": "Nothing :-(",
+      "parentUuid": "99a8345d_3387d219",
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99a8345d_d31f5e90",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 3
