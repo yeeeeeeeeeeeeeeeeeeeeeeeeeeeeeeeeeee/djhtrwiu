@@ -330,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "39d588cf_6b6a2a14",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-06-03T06:15:15Z",
+      "side": 1,
+      "message": "I don\u0027t see any other driver checj for CONFIG_FBDEV. I am not sure it is a good idea.",
+      "parentUuid": "99a8345d_130f366b",
+      "range": {
+        "startLine": 1428,
+        "startChar": 0,
+        "endLine": 1446,
+        "endChar": 1
+      },
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a97860_f9927f26",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 3
@@ -364,6 +388,24 @@
       "writtenOn": "2015-06-02T21:20:31Z",
       "side": 1,
       "message": "Initialize by reading current values from registers is more seamless.",
+      "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39d588cf_0b77defb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1686,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-06-03T06:15:15Z",
+      "side": 1,
+      "message": "The default gamma table in Linux is linear.",
+      "parentUuid": "d9ae2c65_eff4f100",
       "revId": "7c922e7543007eeb8a1e429ca28e34bd2f3d7d38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
