@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b967b830_ef825d82",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-06-03T21:28:51Z",
+      "side": 1,
+      "message": "This is futile, I should call the sensors \u0027cros-ec-sensor\u0027.\nFrom user space, I won\u0027t be able to find the type of sensor with \u0027cat name\u0027, but I still can get it by looking at the content of the directory.",
+      "revId": "242c04e88170e1da5854aa877f12e4f722629c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d96c6c17_e5828082",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-06-03T21:28:51Z",
+      "side": 1,
+      "message": "BTW, should I call this module \u0027ros-ec-sensors\u0027 or \u0027ros-ec-sensor\u0027. There will most likely be several sensors, but drivers are usually singular.",
+      "revId": "242c04e88170e1da5854aa877f12e4f722629c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
