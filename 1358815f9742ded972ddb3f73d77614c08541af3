@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "f955b039_8388e170",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-06-04T03:22:36Z",
+      "side": 1,
+      "message": "there is no point of scheduling this work if vop is disabled. and we should not write registers if vop is disabled.\nwhen vop is being enabled we upload the gamma table without waiting for dsp_lut_en\u003d0.",
+      "parentUuid": "b9a97860_24fea7e4",
+      "range": {
+        "startLine": 598,
+        "startChar": 1,
+        "endLine": 599,
+        "endChar": 9
+      },
+      "revId": "1358815f9742ded972ddb3f73d77614c08541af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99a8345d_4b78966d",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 4
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Right, so you don\u0027t need the flush_work() at all.  Just schedule_work() will do the right thing - ensure that the work will eventually get scheduled.  It won\u0027t schedule twice, it will just do nothing if the previous work hasn\u0027t completed yet:\n\nhttp://lxr.free-electrons.com/source/include/linux/workqueue.h#L516\n\n516 /**\n517  * schedule_work - put work task in global workqueue\n518  * @work: job to be done\n519  *\n520  * Returns %false if @work was already on the kernel-global workqueue and\n521  * %true otherwise.\n522  *\n523  * This puts a job in the kernel-global workqueue if it was not already\n524  * queued and leaves it in the same position on the kernel-global\n525  * workqueue otherwise.\n526  */",
       "parentUuid": "b967b830_d5c73c32",
+      "range": {
+        "startLine": 601,
+        "startChar": 1,
+        "endLine": 601,
+        "endChar": 33
+      },
+      "revId": "1358815f9742ded972ddb3f73d77614c08541af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f923f0e9_7be8e774",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-06-04T03:22:36Z",
+      "side": 1,
+      "message": "Well, you got me thinking about it and indeed this flush_work is in a wrong place.",
+      "parentUuid": "d9ae2c65_ad2cbe25",
       "range": {
         "startLine": 601,
         "startChar": 1,
