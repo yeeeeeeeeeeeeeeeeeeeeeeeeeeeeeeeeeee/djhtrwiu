@@ -19,6 +19,7 @@
 #include <linux/mutex.h>
 #include <linux/gfp.h>
 #include <linux/suspend.h>
+#include <linux/io.h>
 
 #include "smpboot.h"
 
@@ -385,6 +386,19 @@ out_release:
 int __ref cpu_down(unsigned int cpu)
 {
 	int err;
+
+	void *grf = ioremap(0xff760000, 0x10000);
+	if (!grf) {
+		pr_warn("%s: Couldn't map GRF\n", __func__);
+		return err;
+	}
+
+#if 0
+	writel(0x77777777, grf + 0xf0); /* core frequency devided by 8 */
+#else
+	writel(0xf3030000, grf + 0x50); /* set slow mode */
+#endif
+	iounmap(grf);
 
 	cpu_maps_update_begin();
 
