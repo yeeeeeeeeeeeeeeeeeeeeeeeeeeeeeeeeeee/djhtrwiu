@@ -953,7 +953,7 @@ static int tegra_xhci_resume(struct device *dev)
 #endif
 
 static const struct dev_pm_ops tegra_xhci_pm_ops = {
-	SET_SYSTEM_SLEEP_PM_OPS(tegra_xhci_suspend, tegra_xhci_resume)
+//	SET_SYSTEM_SLEEP_PM_OPS(tegra_xhci_suspend, tegra_xhci_resume)
 };
 
 static struct platform_driver tegra_xhci_driver = {
