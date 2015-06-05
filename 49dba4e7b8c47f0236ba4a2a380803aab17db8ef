@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9b130f2_faf88543",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-vop.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-05T09:58:37Z",
+      "side": 1,
+      "message": "hah, we never actually mention the reg anyway :-)",
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_1a1539fc",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fbdev.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-05T09:58:37Z",
+      "side": 1,
+      "message": "I still think this should be in the vop.h, since it is vop.c that is exporting these functions.\n\nBut perhaps that is personal preference.",
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_9a2f8943",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-05T09:58:37Z",
+      "side": 1,
+      "message": "Isn\u0027t this racy?\n\nIf vop_disable() is between the is_enabled check and schedule_work(), I think the cancel_work_sync() won\u0027t protect us.\n\nPerhaps it is better to do the is_enabled check in vop_crtc_load_lut_worker(), and call vop_crtc_load_lut() from vop_enable() to ensure we only update the lut once (by consolidating any pending work with the one we start in vop_enable()).",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 36
+      },
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b130f2_1a4a99fb",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-05T09:58:37Z",
+      "side": 1,
+      "message": "I think we want cancel_work_sync() here - Since we are about to change the whole table, we don\u0027t care about any pending lut update.  However, if there is a lut update currently in progress, we will wait for it to complete to avoid touching the lut in the middle of the lut update.",
+      "range": {
+        "startLine": 1396,
+        "startChar": 1,
+        "endLine": 1396,
+        "endChar": 33
+      },
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b828d4_bc5a8dc6",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-05T09:58:37Z",
+      "side": 1,
+      "message": "I\u0027m not so sure this flush_work matters...  \n\nThere is no lock around the entire lut[], so this flush_work just protects against a \"partial update\" of a single lut entry ... \n\nand a single lut entry is probably atomic since it is just a u32.",
+      "range": {
+        "startLine": 1412,
+        "startChar": 1,
+        "endLine": 1412,
+        "endChar": 33
+      },
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
