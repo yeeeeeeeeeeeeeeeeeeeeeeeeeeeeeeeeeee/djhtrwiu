@@ -70,6 +70,8 @@ static int mt8173_rt5650_rt5676_startup(struct snd_pcm_substream *substream)
 	    !gpio_is_valid(machine->gpio_rt5676_mclk_en))
 		return 0;
 
+	dev_info(card->dev, "startup %p\n", substream);
+
 	gpio_set_value_cansleep(machine->gpio_rt5650_mclk_en, 1);
 	gpio_set_value_cansleep(machine->gpio_rt5676_mclk_en, 1);
 	return 0;
@@ -84,6 +86,8 @@ static void mt8173_rt5650_rt5676_shutdown(struct snd_pcm_substream *substream)
 	if (!gpio_is_valid(machine->gpio_rt5650_mclk_en) ||
 	    !gpio_is_valid(machine->gpio_rt5676_mclk_en))
 		return;
+
+	dev_info(card->dev, "shutdown %p\n", substream);
 
 	gpio_set_value_cansleep(machine->gpio_rt5650_mclk_en, 0);
 	gpio_set_value_cansleep(machine->gpio_rt5676_mclk_en, 0);
@@ -209,6 +213,32 @@ static struct snd_soc_codec_conf mt8173_rt5650_rt5676_codec_conf[] = {
 	},
 };
 
+static int mt8173_rt5650_rt5676_set_bias_level(struct snd_soc_card *card,
+					struct snd_soc_dapm_context *dapm,
+					enum snd_soc_bias_level level)
+{
+	static int mclk_on;
+	int ret = 0;
+
+	switch (level) {
+	case SND_SOC_BIAS_ON:
+		dev_info(card->dev, "BIAS ON %p", dapm);
+		break;
+	case SND_SOC_BIAS_PREPARE:
+		dev_info(card->dev, "BIAS PREPARE %p", dapm);
+		break;
+
+	case SND_SOC_BIAS_OFF:
+		dev_info(card->dev, "BIAS OFF %p", dapm);
+		break;
+	case SND_SOC_BIAS_STANDBY:
+		dev_info(card->dev, "BIAS STANDBY %p", dapm);
+		break;
+	}
+
+	return ret;
+}
+
 static struct snd_soc_card mt8173_rt5650_rt5676_card = {
 	.name = "mtk-rt5650-rt5676",
 	.dai_link = mt8173_rt5650_rt5676_dais,
@@ -221,6 +251,7 @@ static struct snd_soc_card mt8173_rt5650_rt5676_card = {
 	.num_dapm_widgets = ARRAY_SIZE(mt8173_rt5650_rt5676_widgets),
 	.dapm_routes = mt8173_rt5650_rt5676_routes,
 	.num_dapm_routes = ARRAY_SIZE(mt8173_rt5650_rt5676_routes),
+	.set_bias_level = mt8173_rt5650_rt5676_set_bias_level,
 };
 
 static int mt8173_rt5650_rt5676_driver_probe(struct platform_device *pdev)

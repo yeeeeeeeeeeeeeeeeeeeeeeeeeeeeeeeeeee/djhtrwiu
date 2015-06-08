@@ -4380,9 +4380,11 @@ static int rt5677_set_bias_level(struct snd_soc_codec *codec,
 
 	switch (level) {
 	case SND_SOC_BIAS_ON:
+		dev_info(codec->dev, "BIAS ON");
 		break;
 
 	case SND_SOC_BIAS_PREPARE:
+		dev_info(codec->dev, "BIAS PREPARE");
 		if (codec->dapm.bias_level == SND_SOC_BIAS_STANDBY) {
 			rt5677_set_dsp_vad(codec, false);
 
@@ -4407,9 +4409,11 @@ static int rt5677_set_bias_level(struct snd_soc_codec *codec,
 		break;
 
 	case SND_SOC_BIAS_STANDBY:
+		dev_info(codec->dev, "BIAS STANDBY");
 		break;
 
 	case SND_SOC_BIAS_OFF:
+		dev_info(codec->dev, "BIAS OFF");
 		regmap_update_bits(rt5677->regmap, RT5677_DIG_MISC, 0x1, 0x0);
 		regmap_write(rt5677->regmap, RT5677_PWR_DIG1, 0x0000);
 		regmap_write(rt5677->regmap, RT5677_PWR_DIG2, 0x0000);

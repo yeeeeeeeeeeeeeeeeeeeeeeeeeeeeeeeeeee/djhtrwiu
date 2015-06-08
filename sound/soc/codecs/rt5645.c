@@ -2373,7 +2373,11 @@ static int rt5645_set_bias_level(struct snd_soc_codec *codec,
 	struct rt5645_priv *rt5645 = snd_soc_codec_get_drvdata(codec);
 
 	switch (level) {
+	case SND_SOC_BIAS_ON:
+		dev_info(codec->dev, "BIAS ON");
+		break;
 	case SND_SOC_BIAS_PREPARE:
+		dev_info(codec->dev, "BIAS PREPARE");
 		if (SND_SOC_BIAS_STANDBY == codec->dapm.bias_level) {
 			snd_soc_update_bits(codec, RT5645_PWR_ANLG1,
 				RT5645_PWR_VREF1 | RT5645_PWR_MB |
@@ -2390,6 +2394,7 @@ static int rt5645_set_bias_level(struct snd_soc_codec *codec,
 		break;
 
 	case SND_SOC_BIAS_STANDBY:
+		dev_info(codec->dev, "BIAS STANDBY");
 		snd_soc_update_bits(codec, RT5645_PWR_ANLG1,
 			RT5645_PWR_VREF1 | RT5645_PWR_MB |
 			RT5645_PWR_BG | RT5645_PWR_VREF2,
@@ -2401,6 +2406,7 @@ static int rt5645_set_bias_level(struct snd_soc_codec *codec,
 		break;
 
 	case SND_SOC_BIAS_OFF:
+		dev_info(codec->dev, "BIAS OFF");
 		snd_soc_write(codec, RT5645_DEPOP_M2, 0x1100);
 		if (!rt5645->en_button_func)
 			snd_soc_update_bits(codec, RT5645_GEN_CTRL1,
