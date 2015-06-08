@@ -62,6 +62,12 @@
 	};
 };
 
+&hdmi0 {
+	gpios = <&pio 42 GPIO_ACTIVE_HIGH>, /* flt_n_5v */
+		<&pio 127 GPIO_ACTIVE_HIGH>;/* 5v enable */
+	status = "okay";
+};
+
 &pmic {
 	interrupts = <5 IRQ_TYPE_LEVEL_HIGH>;
 };

@@ -19,3 +19,9 @@
 	model = "Mediatek Oak rev2 board";
 	compatible = "google,oak-rev2", "google,oak", "mediatek,mt8173";
 };
+
+&hdmi0 {
+	gpios = <&pio 42 GPIO_ACTIVE_HIGH>, /* flt_n_5v */
+		<&pio 127 GPIO_ACTIVE_HIGH>;/* 5v enable */
+	status = "okay";
+};

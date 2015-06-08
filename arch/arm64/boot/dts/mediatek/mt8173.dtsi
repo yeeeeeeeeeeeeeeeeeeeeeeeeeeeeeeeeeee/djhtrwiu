@@ -331,48 +331,50 @@
 			#clock-cells = <1>;
 		};
 
-		hdmi0: hdmi@10209100 {
+		hdmi0:hdmi@10209100{
 			compatible = "mediatek,mt8173-drm-hdmi";
-			clocks = <&apmixedsys CLK_APMIXED_TVDPLL>,
-				 <&topckgen CLK_TOP_DPI0_SEL>,
-				 <&topckgen CLK_TOP_TVDPLL_D2>,
-				 <&topckgen CLK_TOP_TVDPLL_D4>,
-				 <&topckgen CLK_TOP_TVDPLL_D8>,
-				 <&topckgen CLK_TOP_HDMI_SEL>,
-				 <&topckgen CLK_TOP_HDMITX_DIG_CTS>,
-				 <&topckgen CLK_TOP_HDMITXPLL_D2>,
-				 <&topckgen CLK_TOP_HDMITXPLL_D3>,
-				 <&mmsys CLK_MM_HDMI_PIXEL>,
-				 <&mmsys CLK_MM_HDMI_PLLCK>,
-				 <&mmsys CLK_MM_DPI_PIXEL>,
-				 <&mmsys CLK_MM_DPI_ENGINE>,
-				 <&mmsys CLK_MM_HDMI_AUDIO>,
-				 <&mmsys CLK_MM_HDMI_SPDIF>;
-			clock-names = "tvdpll-clk",
-				      "dpi-clk-mux",
-				      "dpi-clk-div2",
-				      "dpi-clk-div4",
-				      "dpi-clk-div8",
-				      "hdmitx-clk-mux",
-				      "hdmitx-clk-div1",
-				      "hdmitx-clk-div2",
-				      "hdmitx-clk-div3",
-				      "hdmi-id-clk-gate",
-				      "hdmi-pll-clk-gate",
-				      "dpi-clk-gate",
-				      "dpi-eng-clk-gate",
-				      "aud-bclk-gate",
-				      "aud-spdif-gate";
+			interrupts = <GIC_SPI 167 IRQ_TYPE_LEVEL_LOW>;
+			clocks = <&infracfg INFRA_CEC>,
+				 <&apmixedsys APMIXED_TVDPLL>,
+				 <&topckgen TOP_DPI0_SEL>,
+				 <&topckgen TOP_TVDPLL_D2>,
+				 <&topckgen TOP_TVDPLL_D4>,
+				 <&topckgen TOP_TVDPLL_D8>,
+				 <&topckgen TOP_HDMI_SEL>,
+				 <&topckgen TOP_HDMITX_DIG_CTS>,
+				 <&topckgen TOP_HDMITXPLL_D2>,
+				 <&topckgen TOP_HDMITXPLL_D3>,
+				 <&mmsys MM_HDMI_PIXEL>,
+				 <&mmsys MM_HDMI_PLLCK>,
+				 <&mmsys MM_DPI_PIXEL>,
+				 <&mmsys MM_DPI_ENGINE>,
+				 <&mmsys MM_HDMI_AUDIO>,
+				 <&mmsys MM_HDMI_SPDIF>;
+			clock-names = "cec",
+				      "tvdpll",
+				      "dpi_sel",
+				      "dpi_div2",
+				      "dpi_div4",
+				      "dpi_div8",
+				      "hdmi_sel",
+				      "hdmi_div1",
+				      "hdmi_div2",
+				      "hdmi_div3",
+				      "hdmi_pixel",
+				      "hdmi_pll",
+				      "dpi_pixel",
+				      "dpi_enging",
+				      "aud_bclk",
+				      "aud_spdif";
 			prenode = <&hdmidpi0>;
 			i2cnode = <&hdmiddc0>;
-			gpios = <&pio 42 GPIO_ACTIVE_HIGH>, /* flt_n_5v */
-				<&pio 127 GPIO_ACTIVE_HIGH>,/* 5v enable */
-				<&pio 21 GPIO_ACTIVE_HIGH>; /* htplg */
 			reg = <0 0x14000900 0 0x8>,
-			      <0 0x10209100 0 0x20>,
-			      <0 0x14025000 0 0x400>;
+				<0 0x10209100 0 0x20>,
+				<0 0x14025000 0 0x400>,
+				<0 0x10013000 0 0xBC>;
 			pinctrl-names = "default";
 			pinctrl-0 = <&hdmi_pin>;
+			status = "disabled";
 		};
 
 		dsi: dsi@10215000 {
