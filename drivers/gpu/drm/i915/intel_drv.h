@@ -511,6 +511,8 @@ struct intel_dp {
 	bool use_tps3;
 	bool is_apple_vga;
 	bool is_ps8617;
+	bool is_hdmi;
+	bool is_dvi;
 	bool has_dpcd_blc;
 	struct intel_connector *attached_connector;
 };
