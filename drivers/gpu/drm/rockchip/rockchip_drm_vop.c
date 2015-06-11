@@ -1497,7 +1497,7 @@ static int vop_create_crtc(struct vop *vop)
 					       win_data->type);
 		if (ret) {
 			DRM_ERROR("failed to initialize plane\n");
-			goto err_cleanup_planes;
+			return ret;	/* vop_destroy_crtc() will cleanup */
 		}
 
 		plane = &vop_win->base;
@@ -1510,7 +1510,7 @@ static int vop_create_crtc(struct vop *vop)
 	ret = drm_crtc_init_with_planes(drm_dev, crtc, primary, cursor,
 					&vop_crtc_funcs);
 	if (ret)
-		return ret;
+		return ret;	/* vop_destroy_crtc() will cleanup */
 
 	drm_crtc_helper_add(crtc, &vop_crtc_helper_funcs);
 
@@ -1534,7 +1534,7 @@ static int vop_create_crtc(struct vop *vop)
 					       win_data->type);
 		if (ret) {
 			DRM_ERROR("failed to initialize overlay plane\n");
-			goto err_cleanup_crtc;
+			return ret;	/* vop_destroy_crtc() will cleanup */
 		}
 	}
 
@@ -1542,7 +1542,7 @@ static int vop_create_crtc(struct vop *vop)
 	if (!port) {
 		DRM_ERROR("no port node found in %s\n",
 			  dev->of_node->full_name);
-		goto err_cleanup_crtc;
+		return -ENOENT;	/* vop_destroy_crtc() will cleanup */
 	}
 
 	vop->dmc_nb.notifier_call = dmc_notify;
@@ -1553,21 +1553,20 @@ static int vop_create_crtc(struct vop *vop)
 	vop->pipe = crtc->index;
 
 	return 0;
-
-err_cleanup_crtc:
-	drm_crtc_cleanup(crtc);
-err_cleanup_planes:
-	list_for_each_entry(plane, &drm_dev->mode_config.plane_list, head)
-		drm_plane_cleanup(plane);
-	return ret;
 }
 
 static void vop_destroy_crtc(struct vop *vop)
 {
 	struct drm_crtc *crtc = &vop->crtc;
+	struct drm_device *drm_dev = vop->drm_dev;
+	struct drm_plane *plane, *tmp;
 
 	of_node_put(crtc->port);
 	drm_crtc_cleanup(crtc);
+
+	list_for_each_entry_safe(plane, tmp, &drm_dev->mode_config.plane_list,
+				 head)
+		drm_plane_cleanup(plane);
 }
 
 static int vop_initial(struct vop *vop)
