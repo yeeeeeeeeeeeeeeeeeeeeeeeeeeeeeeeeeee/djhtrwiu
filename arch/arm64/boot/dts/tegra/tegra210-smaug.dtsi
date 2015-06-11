@@ -776,7 +776,7 @@
 		dvddio-pex-supply = <&avddio_1v05>;
 		hvddio-pex-supply = <&pp1800>;
 		avdd-usb-supply = <&pp3300>;
-		avdd-pll-utmip-supply = <&pp1050_avdd>;
+		avdd-pll-utmip-supply = <&pp1800>;
 		avdd-pll-uerefe-supply = <&pp1050_avdd>;
 		dvdd-usb-ss-pll-supply = <&avddio_1v05>;
 		hvdd-usb-ss-pll-e-supply = <&pp1800>;
@@ -796,7 +796,7 @@
 	avdd-usb-supply = <&pp3300>;
 	dvddio-pex-supply = <&avddio_1v05>;
 	hvddio-pex-supply = <&pp1800>;
-	avdd-pll-utmip-supply = <&pp1050_avdd>;
+	avdd-pll-utmip-supply = <&pp1800>;
 	hvdd-pex-pll-e-supply = <&pp1800>;
 };
 
