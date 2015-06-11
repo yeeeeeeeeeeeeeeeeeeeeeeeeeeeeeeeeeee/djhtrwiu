@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b971781d_b4460ed0",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-vop.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-11T04:08:00Z",
+      "side": 1,
+      "message": "Yes, we should.\n\nEspecially since there are two reg fields required now.",
+      "parentUuid": "b9d41838_13d23446",
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_1a1539fc",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_fbdev.h",
         "patchSetId": 6
@@ -119,6 +137,30 @@
     },
     {
       "key": {
+        "uuid": "d9762c12_55d87662",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-11T04:08:00Z",
+      "side": 1,
+      "message": "Such a race is possible unless there is some means to ensure we can\u0027t do vop_disable() between here and whenever the worker gets around to calling vop_crtc_do_load_lut().  Using the worker code makes vop_crtc_load_lut() asynchronous, which means that some other DRM/CRTC ioctl could get processed that disables vop before the worker calls vop_crtc_do_load_lut().\n\nWhy do we even need a worker again?  Can\u0027t we just do the gamma/lut update synchronously?  AFAICT, this .load_lut is only called by FBDEV code - fb_set_cmap() -\u003e drm_fb_helper_setcmap().",
+      "parentUuid": "b9d41838_73e858a3",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 36
+      },
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_1a4a99fb",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 6
@@ -159,6 +201,52 @@
         "startChar": 1,
         "endLine": 1396,
         "endChar": 33
+      },
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f967709d_e72a6286",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-11T04:08:00Z",
+      "side": 1,
+      "message": "Why not just load the gamma table synchronously during the ioctl?",
+      "range": {
+        "startLine": 1402,
+        "startChar": 1,
+        "endLine": 1402,
+        "endChar": 25
+      },
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d95e2ccf_862fea14",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1405,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-11T04:08:00Z",
+      "side": 1,
+      "message": "I would move these two fb_gamma_set/_get functions after  struct drm_crtc_funcs vop_crtc_funcs, since they are FBDEV functions and not members of drm_crtc_funcs.",
+      "range": {
+        "startLine": 1405,
+        "startChar": 5,
+        "endLine": 1405,
+        "endChar": 35
       },
       "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
