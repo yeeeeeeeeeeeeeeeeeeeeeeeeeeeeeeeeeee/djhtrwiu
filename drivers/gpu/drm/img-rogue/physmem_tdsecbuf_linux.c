@@ -122,7 +122,7 @@ _FreeTDSecureBufPageContainer(void *pvPagecontainer)
 
 	PhysHeapRelease(psPageContainer->psTDSecureBufPhysHeap);
 
-    PDumpPMRFree(psPageContainer->hPDumpAllocInfo);
+    PDumpFree(psPageContainer->hPDumpAllocInfo);
 
 	OSFreeMem(psPageContainer);
 }

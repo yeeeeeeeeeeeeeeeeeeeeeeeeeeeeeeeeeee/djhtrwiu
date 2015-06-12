@@ -1,9 +1,9 @@
 /*************************************************************************/ /*!
-@File
-@Title          Services external DRM interface header
+@File           pvr_dvfs.c
+@Title          System level interface for DVFS
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
-@Description    Services DRM declarations and definitions that are visible
-                internally and externally
+@Description    This file defined the API between services and system layer
+                required for Ion integration.
 @License        Dual MIT/GPLv2
 
 The contents of this file are subject to the MIT license as set out below.
@@ -42,16 +42,18 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
-#if !defined(_PVR_DRM_EXTERNAL_)
-#define _PVR_DRM_EXTERNAL_
+#ifndef _PVR_DVFS_DEVICE_H_
+#define _PVR_DVFS_DEVICE_H_
 
-typedef enum _PVRSRV_GEM_SYNC_TYPE_
-{
-	PVRSRV_GEM_SYNC_TYPE_WRITE = 0,
-	PVRSRV_GEM_SYNC_TYPE_READ_HW,
-	PVRSRV_GEM_SYNC_TYPE_READ_SW,
-	PVRSRV_GEM_SYNC_TYPE_READ_DISPLAY,
-	PVRSRV_GEM_SYNC_TYPE_COUNT
-} PVRSRV_GEM_SYNC_TYPE;
+#include "pvrsrv_error.h"
+#include "img_types.h"
 
-#endif /* !defined(_PVR_DRM_EXTERNAL_) */
+PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void * hDevice);
+
+PVRSRV_ERROR DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void * hDevice);
+
+PVRSRV_ERROR SuspendDVFS(void);
+
+PVRSRV_ERROR ResumeDVFS(void);
+
+#endif /* _PVR_DVFS_DEVICE_H_ */

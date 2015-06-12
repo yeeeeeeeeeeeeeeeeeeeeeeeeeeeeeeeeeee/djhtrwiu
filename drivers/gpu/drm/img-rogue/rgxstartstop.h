@@ -1,9 +1,8 @@
 /*************************************************************************/ /*!
 @File
-@Title          Device Memory History shared definitions
+@Title          RGX start/stop header file
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
-@Description    Shared (client/server) definitions related to the Devicemem History
-                functionality.
+@Description    Header for the RGX start/stop functions
 @License        Dual MIT/GPLv2
 
 The contents of this file are subject to the MIT license as set out below.
@@ -42,15 +41,41 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
-#ifndef DEVICEMEM_HISTORY_SHARED_H
-#define DEVICEMEM_HISTORY_SHARED_H
+#if !defined(__RGXSTARTSTOP_H__)
+#define __RGXSTARTSTOP_H__
 
-/* structure used inside MEMDESC to hold the allocation name until
- * the allocation is unmapped
- */
-typedef struct _DEVICEMEM_HISTORY_MEMDESC_DATA_
-{
-	IMG_CHAR szText[DEVICEMEM_HISTORY_TEXT_BUFSZ];
-} DEVICEMEM_HISTORY_MEMDESC_DATA;
+#include "pvrsrv_error.h"
+#include "img_types.h"
+#include "rgxdevice.h"
 
-#endif
+/*!
+*******************************************************************************
+
+ @Function      RGXStart
+
+ @Description   Perform GPU reset and initialisation
+
+ @Input         psDevInfo   : Device info structure
+ @Input         psDevConfig : Device config structure
+
+ @Return        PVRSRV_ERROR
+
+******************************************************************************/
+PVRSRV_ERROR RGXStart(PVRSRV_RGXDEV_INFO *psDevInfo,
+                      PVRSRV_DEVICE_CONFIG *psDevConfig);
+
+/*!
+*******************************************************************************
+
+ @Function      RGXStop
+
+ @Description   Stop Rogue in preparation for power down
+
+ @Input         psDevInfo : RGX device info
+
+ @Return        PVRSRV_ERROR
+
+******************************************************************************/
+PVRSRV_ERROR RGXStop(PVRSRV_RGXDEV_INFO *psDevInfo);
+
+#endif /* __RGXSTARTSTOP_H__ */

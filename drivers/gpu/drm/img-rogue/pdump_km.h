@@ -49,7 +49,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 /* include/ */
 #include "pvrsrv_error.h"
-#include "services.h"
 
 
 #if defined(__KERNEL__) && defined(ANDROID) && !defined(__GENKSYMS__)
@@ -107,8 +106,7 @@ typedef PVRSRV_ERROR (*PFN_PDUMP_TRANSITION)(void **pvData, IMG_BOOL bInto, IMG_
 
 	void PDumpConnectionNotify(void);
 
-	PVRSRV_ERROR PDumpStartInitPhaseKM(void);
-	PVRSRV_ERROR PDumpStopInitPhaseKM(IMG_MODULE_ID eModuleID);
+    PVRSRV_ERROR PDumpStopInitPhase(IMG_UINT32 ui32ModuleID);
 PVRSRV_ERROR PDumpSetFrameKM(CONNECTION_DATA *psConnection,
                              PVRSRV_DEVICE_NODE * psDeviceNode,
                              IMG_UINT32 ui32Frame);
@@ -453,7 +451,7 @@ PVRSRV_ERROR PdumpInvalidateMipsTLB(PMR *psPMRDest,
 	#define PDUMPPDREG				PDumpPDReg
 	#define PDUMPPDREGWITHFLAGS		PDumpPDRegWithFlags
 	#define PDUMPREGBASEDCBP		PDumpRegBasedCBP
-	#define PDUMPENDINITPHASE		PDumpStopInitPhaseKM
+	#define PDUMPENDINITPHASE		PDumpStopInitPhase
 	#define PDUMPIDLWITHFLAGS		PDumpIDLWithFlags
 	#define PDUMPIDL				PDumpIDL
 	#define PDUMPPOWCMDSTART		PDumpPowerTransitionStart
@@ -530,22 +528,14 @@ PDumpAddPersistantProcess(void)
 	return PVRSRV_OK;
 }
 
-#ifdef INLINE_IS_PRAGMA
-#pragma inline(PDumpStartInitPhaseKM)
-#endif
-static INLINE PVRSRV_ERROR
-PDumpStartInitPhaseKM(void)
-{
-	return PVRSRV_OK;
-}
 
 #ifdef INLINE_IS_PRAGMA
-#pragma inline(PDumpStopInitPhaseKM)
+#pragma inline(PDumpStopInitPhase)
 #endif
 static INLINE PVRSRV_ERROR
-PDumpStopInitPhaseKM(IMG_MODULE_ID eModuleID)
+PDumpStopInitPhase(IMG_UINT32 ui32ModuleID)
 {
-	PVR_UNREFERENCED_PARAMETER(eModuleID);
+	PVR_UNREFERENCED_PARAMETER(ui32ModuleID);
 	return PVRSRV_OK;
 }
 

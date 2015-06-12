@@ -320,7 +320,6 @@ static PVRSRV_PROCESS_STATS*  psDeadList = NULL;
 
 POS_LOCK  psLinkedListLock = NULL;
 
-
 /*
  * Pointer to OS folder to hold PID folders.
  */
@@ -359,7 +358,10 @@ static IMG_CHAR* const pszDriverStatFilename = "driver_stats";
 static GLOBAL_STATS gsGlobalStats;
 
 #define HASH_INITIAL_SIZE 5
-static HASH_TABLE* gpsTrackingTable;
+/* A hash table used to store the size of any vmalloc'd allocation
+ * against its address (not needed for kmallocs as we can use ksize()) */
+static HASH_TABLE* gpsVmallocSizeHashTable;
+static POS_LOCK	 gpsVmallocSizeHashTableLock;
 
 /*Power Statistics List */
 
@@ -887,42 +889,55 @@ PVRSRVStatsInitialise(void)
 	PVR_ASSERT(psLiveList == NULL);
 	PVR_ASSERT(psDeadList == NULL);
 	PVR_ASSERT(psLinkedListLock == NULL);
-	PVR_ASSERT(gpsTrackingTable == NULL);
+	PVR_ASSERT(gpsVmallocSizeHashTable == NULL);
 	PVR_ASSERT(bProcessStatsInitialised == IMG_FALSE);
 
 	/* We need a lock to protect the linked lists... */
 	error = OSLockCreate(&psLinkedListLock, LOCK_TYPE_NONE);
+	if (error == PVRSRV_OK)
+	{
+		/* We also need a lock to protect the hash table used for vmalloc size tracking.. */
+		error = OSLockCreate(&gpsVmallocSizeHashTableLock, LOCK_TYPE_NONE);
 
-	/* Create a pid folders for putting the PID files in... */
-	pvOSLivePidFolder = OSCreateStatisticFolder(pszOSLivePidFolderName, NULL);
-	pvOSDeadPidFolder = OSCreateStatisticFolder(pszOSDeadPidFolderName, NULL);
+		if (error != PVRSRV_OK)
+		{
+			goto e0;
+		}
+		/* Create a pid folders for putting the PID files in... */
+		pvOSLivePidFolder = OSCreateStatisticFolder(pszOSLivePidFolderName, NULL);
+		pvOSDeadPidFolder = OSCreateStatisticFolder(pszOSDeadPidFolderName, NULL);
 
-	/* Create power stats entry... */
-	pvOSPowerStatsEntryData = OSCreateStatisticEntry("power_timing_stats",
-													 NULL,
-													 PowerStatsPrintElements,
-													 NULL,
-													 NULL,
-													 NULL);
+		/* Create power stats entry... */
+		pvOSPowerStatsEntryData = OSCreateStatisticEntry("power_timing_stats",
+														 NULL,
+														 PowerStatsPrintElements,
+														 NULL,
+														 NULL,
+														 NULL);
 
-	pvOSGlobalMemEntryRef = OSCreateStatisticEntry(pszDriverStatFilename,
-												   NULL,
-												   GlobalStatsPrintElements,
-												   NULL,
-												   NULL,
-												   NULL);
+		pvOSGlobalMemEntryRef = OSCreateStatisticEntry(pszDriverStatFilename,
+													   NULL,
+													   GlobalStatsPrintElements,
+													   NULL,
+													   NULL,
+													   NULL);
 
-	/* Flag that we are ready to start monitoring memory allocations. */
+		/* Flag that we are ready to start monitoring memory allocations. */
 
-	gpsTrackingTable = HASH_Create(HASH_INITIAL_SIZE);
+		gpsVmallocSizeHashTable = HASH_Create(HASH_INITIAL_SIZE);
 
-	OSMemSet(&gsGlobalStats, 0, sizeof(gsGlobalStats));
+		OSMemSet(&gsGlobalStats, 0, sizeof(gsGlobalStats));
 
-	OSMemSet(asClockSpeedChanges, 0, sizeof(asClockSpeedChanges));
-	
-	bProcessStatsInitialised = IMG_TRUE;
+		OSMemSet(asClockSpeedChanges, 0, sizeof(asClockSpeedChanges));
 
+		bProcessStatsInitialised = IMG_TRUE;
+	}
 	return error;
+e0:
+	OSLockDestroy(psLinkedListLock);
+	psLinkedListLock = NULL;
+	return error;
+
 } /* PVRSRVStatsInitialise */
 
 
@@ -952,7 +967,7 @@ PVRSRVStatsDestroy(void)
 		pvOSGlobalMemEntryRef=NULL;
 	}
 	
-	/* Destroy the lock... */
+	/* Destroy the locks... */
 	if (psLinkedListLock != NULL)
 	{
 		OSLockDestroy(psLinkedListLock);
@@ -982,9 +997,14 @@ PVRSRVStatsDestroy(void)
 	OSRemoveStatisticFolder(pvOSDeadPidFolder);
 	pvOSDeadPidFolder = NULL;
 
-	if (gpsTrackingTable != NULL)
+	if (gpsVmallocSizeHashTable != NULL)
 	{
-		HASH_Delete(gpsTrackingTable);
+		HASH_Delete(gpsVmallocSizeHashTable);
+	}
+	if (gpsVmallocSizeHashTableLock != NULL)
+	{
+		OSLockDestroy(gpsVmallocSizeHashTableLock);
+		gpsVmallocSizeHashTableLock = NULL;
 	}
 
 } /* PVRSRVStatsDestroy */
@@ -1847,13 +1867,18 @@ PVRSRVStatsIncrMemAllocStatAndTrack(PVRSRV_MEM_ALLOC_TYPE eAllocType,
 									size_t uiBytes,
 									IMG_UINT64 uiCpuVAddr)
 {
+	IMG_BOOL bRes;
 
-	if (!bProcessStatsInitialised || (gpsTrackingTable == NULL) )
+	if (!bProcessStatsInitialised || (gpsVmallocSizeHashTable == NULL) )
 	{
 		return;
 	}
 
-	if (HASH_Insert(gpsTrackingTable, uiCpuVAddr, uiBytes))
+	OSLockAcquire(gpsVmallocSizeHashTableLock);
+	bRes = HASH_Insert(gpsVmallocSizeHashTable, uiCpuVAddr, uiBytes);
+	OSLockRelease(gpsVmallocSizeHashTableLock);
+
+	if (bRes)
 	{
 		PVRSRVStatsIncrMemAllocStat(eAllocType, uiBytes);
 	}
@@ -1880,7 +1905,9 @@ PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE eAllocType,
 	}
 
 	_increase_global_stat(eAllocType, uiBytes);
-	
+
+	OSLockAcquire(psLinkedListLock);
+
 	if (psPVRSRVData)
 	{
 		if ( (currentPid == psPVRSRVData->cleanupThreadPid) &&
@@ -1985,9 +2012,7 @@ PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE eAllocType,
 		if (bResurrectProcess)
 		{
 			/* Move process from dead list to live list */
-			OSLockAcquire(psLinkedListLock);
 			_MoveProcessToLiveList(psProcessStats);
-			OSLockRelease(psLinkedListLock);
 			_MoveProcessToLiveListDebugFS(psProcessStats);
 		}
     }
@@ -2039,9 +2064,7 @@ PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE eAllocType,
 			psProcessStats->psRIMemoryStats->pid            = currentPid;
 #endif
 			/* Add it to the live list... */
-			OSLockAcquire(psLinkedListLock);
 			_AddProcessStatsToFrontOfLiveList(psProcessStats);
-			OSLockRelease(psLinkedListLock);
 
 			/* Create the process stat in the OS... */
 			OSSNPrintf(psProcessStats->szFolderName, sizeof(psProcessStats->szFolderName),
@@ -2053,6 +2076,8 @@ PVRSRVStatsIncrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE eAllocType,
 		}
 	}
 #endif /* defined(PVRSRV_DEBUG_LINUX_MEMORY_STATS) */
+
+	OSLockRelease(psLinkedListLock);
 }
 
 void
@@ -2061,12 +2086,14 @@ PVRSRVStatsDecrMemAllocStatAndUntrack(PVRSRV_MEM_ALLOC_TYPE eAllocType,
 {
 	size_t uiBytes;
 
-	if (!bProcessStatsInitialised || (gpsTrackingTable == NULL) )
+	if (!bProcessStatsInitialised || (gpsVmallocSizeHashTable == NULL) )
 	{
 		return;
 	}
 
-	uiBytes = HASH_Remove(gpsTrackingTable, uiCpuVAddr);
+	OSLockAcquire(gpsVmallocSizeHashTableLock);
+	uiBytes = HASH_Remove(gpsVmallocSizeHashTable, uiCpuVAddr);
+	OSLockRelease(gpsVmallocSizeHashTableLock);
 
 	PVRSRVStatsDecrMemAllocStat(eAllocType, uiBytes);
 }
@@ -2087,7 +2114,9 @@ PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE eAllocType,
 	}
 
 	_decrease_global_stat(eAllocType, uiBytes);
-	
+
+	OSLockAcquire(psLinkedListLock);
+
 	if (psPVRSRVData)
 	{
 		if ( (currentPid == psPVRSRVData->cleanupThreadPid) &&
@@ -2210,9 +2239,7 @@ PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE eAllocType,
 		/* If all stats are now zero, remove the entry for this thread */
 		if (psProcessStats->ui32StatAllocFlags == 0)
 		{
-			OSLockAcquire(psLinkedListLock);
 			_MoveProcessToDeadList(psProcessStats);
-			OSLockRelease(psLinkedListLock);
 			_MoveProcessToDeadListDebugFS(psProcessStats);
 
 			/* Check if the dead list needs to be reduced */
@@ -2220,6 +2247,8 @@ PVRSRVStatsDecrMemAllocStat(PVRSRV_MEM_ALLOC_TYPE eAllocType,
 		}
 #endif
 	}
+
+	OSLockRelease(psLinkedListLock);
 }
 
 /* For now we do not want to expose the global stats API

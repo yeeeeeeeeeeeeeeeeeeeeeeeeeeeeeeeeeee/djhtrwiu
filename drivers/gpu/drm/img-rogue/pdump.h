@@ -42,6 +42,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define _SERVICES_PDUMP_H_
 
 #include "img_types.h"
+#include "services_km.h"
 
 typedef IMG_UINT32 PDUMP_FLAGS_T;
 
@@ -50,8 +51,8 @@ typedef IMG_UINT32 PDUMP_FLAGS_T;
 
 #define PDUMP_FLAGS_POWER		0x08000000UL /*<! Output this entry even when a power transition is ongoing */
 
-#define PDUMP_FLAGS_CONTINUOUS		0x40000000UL /*<! Output this entry always regardless of framed capture range,
-                                                      used by client applications being dumped. */
+#define PDUMP_FLAGS_CONTINUOUS		PVRSRV_PDUMP_FLAGS_CONTINUOUS /*<! Defined in services_km.h */
+
 #define PDUMP_FLAGS_PERSISTENT		0x80000000UL /*<! Output this entry always regardless of app and range,
                                                       used by persistent processes e.g. compositor, window mgr etc/ */
 
