@@ -1687,6 +1687,14 @@ dw_hdmi_connector_detect(struct drm_connector *connector, bool force)
 		connector_status_connected : connector_status_disconnected;
 }
 
+#include <linux/moduleparam.h>
+static bool clk_step;
+module_param(clk_step, bool, S_IRUGO | S_IWUSR);
+MODULE_PARM_DESC(clk_step, "Step through clocks one at a time");
+
+static int step_num;
+static int steps_left;
+
 static int dw_hdmi_connector_get_modes(struct drm_connector *connector)
 {
 	struct dw_hdmi *hdmi = container_of(connector, struct dw_hdmi,
@@ -1694,6 +1702,16 @@ static int dw_hdmi_connector_get_modes(struct drm_connector *connector)
 	struct hdmi_vmode *vmode = &hdmi->hdmi_data.video_mode;
 	struct edid *edid;
 	int ret = 0;
+
+	/* Last time never got a valid step; start over */
+	if (clk_step && steps_left >= 0) {
+		if (step_num != 0)
+			pr_info("DOUG: dw_hdmi: *********** starting clk_step over! **********\n");
+		step_num = 0;
+	}
+
+	steps_left = step_num;
+	step_num++;
 
 	if (!hdmi->ddc)
 		return 0;
@@ -1734,6 +1752,20 @@ dw_hdmi_connector_mode_valid(struct drm_connector *connector,
 
 	if (hdmi->plat_data->mode_valid)
 		mode_status = hdmi->plat_data->mode_valid(connector, mode);
+
+	/* If stepping, we can make this mode bad */
+	if (clk_step && mode_status == MODE_OK) {
+		if (steps_left != 0)
+			mode_status = MODE_BAD;
+
+		/* Subtract even past 0 so we don't get later modes too */
+		steps_left--;
+	}
+
+	if (!clk_step || mode_status == MODE_OK)
+		pr_info("DOUG: dw_hdmi %10s@%3dHz, clk=%6d, valid=%d\n",
+			mode->name, drm_mode_vrefresh(mode), mode->clock,
+			mode_status == MODE_OK);
 
 	return mode_status;
 }
