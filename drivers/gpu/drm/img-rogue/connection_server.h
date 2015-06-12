@@ -62,9 +62,10 @@ typedef struct _CONNECTION_DATA_
 	struct _SYNC_CONNECTION_DATA_	*psSyncConnectionData;
 	struct _PDUMP_CONNECTION_DATA_	*psPDumpConnectionData;
 
+#if !defined(SUPPORT_KERNEL_SRVINIT)
 	/* True if the process is the initialisation server. */
 	IMG_BOOL			bInitProcess;
-
+#endif
 	/*
 	 * OS specific data can be stored via this handle.
 	 * See osconnection_server.h for a generic mechanism

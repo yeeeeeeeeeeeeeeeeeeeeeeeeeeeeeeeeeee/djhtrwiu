@@ -62,6 +62,7 @@ typedef enum
 {
 	PVRSRV_DEVICE_PHYS_HEAP_GPU_LOCAL = 0,
 	PVRSRV_DEVICE_PHYS_HEAP_CPU_LOCAL = 1,
+	PVRSRV_DEVICE_PHYS_HEAP_FW_LOCAL = 2,
 	PVRSRV_DEVICE_PHYS_HEAP_LAST
 }PVRSRV_DEVICE_PHYS_HEAP;
 
@@ -129,8 +130,10 @@ struct _PVRSRV_DEVICE_CONFIG_
 	 *! The second entry (aui32PhysHeapID[PVRSRV_DEVICE_PHYS_HEAP_CPU_LOCAL]) will be used for allocations
 	 *!  where the PVRSRV_MEMALLOCFLAG_CPU_LOCAL flag is set. Normally this will be the PhysHeapID
 	 *!  of a UMA heap (but the configuration could specify an LMA heap here, if desired)
+	 *! The third entry (aui32PhysHeapID[PVRSRV_DEVICE_PHYS_HEAP_FW_LOCAL]) will be used for allocations
+	 *!  where the PVRSRV_MEMALLOCFLAG_FW_LOCAL flag is set.
 	 *! In the event of there being only one Physical Heap, the configuration should specify the
-	 *!  same heap details in both entries */
+	 *!  same heap details in all entries */
 	IMG_UINT32			aui32PhysHeapID[PVRSRV_DEVICE_PHYS_HEAP_LAST];
 
 	/*! Callback to inform the device we about to change power state */

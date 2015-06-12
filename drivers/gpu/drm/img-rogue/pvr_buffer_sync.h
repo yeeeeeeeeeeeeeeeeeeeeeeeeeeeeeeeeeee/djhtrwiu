@@ -1,8 +1,9 @@
+/* -*- mode: c; indent-tabs-mode: t; c-basic-offset: 8; tab-width: 8 -*- */
+/* vi: set ts=8 sw=8 sts=8: */
 /*************************************************************************/ /*!
 @File
-@Title          PowerVR Linux fence interface
+@Title          PowerVR Linux buffer sync interface
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
-@Description    drm module
 @License        Dual MIT/GPLv2
 
 The contents of this file are subject to the MIT license as set out below.
@@ -41,23 +42,38 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
-#if !defined(__PVR_LINUX_FENCE_H__)
-#define __PVR_LINUX_FENCE_H__
+#if !defined(__PVR_BUFFER_SYNC_H__)
+#define __PVR_BUFFER_SYNC_H__
 
-#include <linux/reservation.h>
+#include "pmr.h"
+#include "rgx_fwif_shared.h"
 
-#include "img_types.h"
+struct pvr_buffer_sync_append_data;
 
-typedef	struct _LINUX_FENCE_CONTEXT_	LINUX_FENCE_CONTEXT;	
-typedef struct _SERVER_SYNC_PRIMITIVE_	SERVER_SYNC_PRIMITIVE;
+int pvr_buffer_sync_append_start(u32 nr_pmrs,
+				 PMR **pmrs,
+				 u32 *pmr_flags,
+				 u32 nr_checks,
+				 PRGXFWIF_UFO_ADDR *check_ufo_addresses,
+				 u32 *check_values,
+				 u32 nr_updates,
+				 PRGXFWIF_UFO_ADDR *update_ufo_addresses,
+				 u32 *update_values,
+				 struct pvr_buffer_sync_append_data **data_out);
+void pvr_buffer_sync_append_finish(struct pvr_buffer_sync_append_data *data);
+void pvr_buffer_sync_append_abort(struct pvr_buffer_sync_append_data *data);
+void pvr_buffer_sync_append_checks_get(struct pvr_buffer_sync_append_data *data,
+				       u32 *nr_checks_out,
+				       PRGXFWIF_UFO_ADDR **check_ufo_addresses_out,
+				       u32 **check_values_out);
+void pvr_buffer_sync_append_updates_get(struct pvr_buffer_sync_append_data *data,
+					u32 *nr_updates_out,
+					PRGXFWIF_UFO_ADDR **update_ufo_addresses_out,
+					u32 **update_values_out);
 
-int pvr_linux_create_fence_context(LINUX_FENCE_CONTEXT **psContext, bool shared);
-void pvr_linux_destroy_fence_context(LINUX_FENCE_CONTEXT *psContext);
+int pvr_buffer_sync_wait(PMR *pmr, bool intr, unsigned long timeout);
 
-int pvr_linux_fence_attach(LINUX_FENCE_CONTEXT *psContext, SERVER_SYNC_PRIMITIVE *psSync, struct reservation_object *resv);
-int pvr_linux_fence_create(LINUX_FENCE_CONTEXT *psContext, SERVER_SYNC_PRIMITIVE *psSync);
+int pvr_buffer_sync_init(void);
+void pvr_buffer_sync_deinit(void);
 
-int pvr_linux_fence_init(void);
-void pvr_linux_fence_deinit(void);
-
-#endif /* !defined(__PVR_LINUX_FENCE_H__) */
+#endif /* !defined(__PVR_BUFFER_SYNC_H__) */

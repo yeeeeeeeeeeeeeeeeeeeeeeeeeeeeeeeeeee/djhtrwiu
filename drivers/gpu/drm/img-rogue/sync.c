@@ -471,7 +471,7 @@ static SYNC_BLOCK_LIST *_SyncPrimBlockListCreate(void)
 		return NULL;
 	}
 
-	OSMemSet(psBlockList->papsSyncPrimBlock,
+	OSCachedMemSet(psBlockList->papsSyncPrimBlock,
 			 0,
 			 sizeof(SYNC_PRIM_BLOCK *) * psBlockList->ui32BlockListSize);
 
@@ -505,7 +505,7 @@ static PVRSRV_ERROR _SyncPrimBlockListAdd(SYNC_BLOCK_LIST *psBlockList,
 			return PVRSRV_ERROR_OUT_OF_MEMORY;
 		}
 
-		OSMemCopy(papsNewSyncPrimBlock,
+		OSCachedMemCopy(papsNewSyncPrimBlock,
 				  psBlockList->papsSyncPrimBlock,
 				  sizeof(SYNC_PRIM_CONTEXT *) *
 				  psBlockList->ui32BlockListSize);
@@ -917,6 +917,28 @@ SyncPrimSet(PVRSRV_CLIENT_SYNC_PRIM *psSync, IMG_UINT32 ui32Value)
 	SyncPrimPDump(psSync);
 #endif
 
+}
+
+IMG_INTERNAL PVRSRV_ERROR SyncPrimLocalGetHandleAndOffset(PVRSRV_CLIENT_SYNC_PRIM *psSync,
+							IMG_HANDLE *phBlock,
+							IMG_UINT32 *pui32Offset)
+{
+	SYNC_PRIM *psSyncInt;
+
+	if(!psSync || !phBlock || !pui32Offset)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "SyncPrimGetHandleAndOffset: invalid input pointer"));
+		return PVRSRV_ERROR_INVALID_PARAMS;
+	}
+
+	psSyncInt = IMG_CONTAINER_OF(psSync, SYNC_PRIM, sCommon);
+
+	PVR_ASSERT(psSyncInt->eType == SYNC_PRIM_TYPE_LOCAL);
+
+	*phBlock = psSyncInt->u.sLocal.psSyncBlock->hServerSyncPrimBlock;
+	*pui32Offset = psSyncInt->u.sLocal.uiSpanAddr - psSyncInt->u.sLocal.psSyncBlock->uiSpanBase;
+
+	return PVRSRV_OK;
 }
 
 IMG_INTERNAL IMG_UINT32 SyncPrimGetFirmwareAddr(PVRSRV_CLIENT_SYNC_PRIM *psSync)
@@ -1496,7 +1518,7 @@ PVRSRV_ERROR SyncPrimServerAlloc(SYNC_BRIDGE_HANDLE hBridge,
 		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
 		goto e0;
 	}
-	OSMemSet(psNewSync, 0, sizeof(SYNC_PRIM));
+	OSCachedMemSet(psNewSync, 0, sizeof(SYNC_PRIM));
 
 	if(pszClassName)
 	{

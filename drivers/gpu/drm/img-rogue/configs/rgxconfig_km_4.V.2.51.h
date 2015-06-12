@@ -42,8 +42,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #ifndef _RGXCONFIG_KM_4_V_2_51_H_
 #define _RGXCONFIG_KM_4_V_2_51_H_
 
-/***** Automatically generated file (4/27/2015 2:03:29 PM): Do not edit manually ********************/
-/***** Timestamp:  (4/27/2015 2:03:29 PM)************************************************************/
+/***** Automatically generated file (5/18/2015 8:04:13 AM): Do not edit manually ********************/
+/***** Timestamp:  (5/18/2015 8:04:13 AM)************************************************************/
 
 #define RGX_BNC_KM_B 4
 #define RGX_BNC_KM_N 2

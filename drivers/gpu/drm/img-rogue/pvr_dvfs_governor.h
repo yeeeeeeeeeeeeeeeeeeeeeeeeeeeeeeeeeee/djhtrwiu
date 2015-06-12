@@ -1,6 +1,8 @@
 /*************************************************************************/ /*!
-@Title          Direct client bridge for devicememhistory
+@File
+@Title          PowerVR devfreq governor implementation
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
+@Description    Linux module setup
 @License        Dual MIT/GPLv2
 
 The contents of this file are subject to the MIT license as set out below.
@@ -39,50 +41,60 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
-#include "client_devicememhistory_bridge.h"
-#include "img_defs.h"
-#include "pvr_debug.h"
+#ifndef _PVR_DVFS_GOVERNOR_H_
+#define _PVR_DVFS_GOVERNOR_H_
 
-/* Module specific includes */
-#include "img_types.h"
-#include "mm_common.h"
+#include "syscommon.h"
+#include <linux/devfreq.h>
 
-#include "devicemem_history_server.h"
+PVRSRV_ERROR InitGovernor(PVRSRV_DATA *psPVRSRVData);
 
+PVRSRV_ERROR DeinitGovernor(void);
 
-IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgeDevicememHistoryMap(IMG_HANDLE hBridge,
-								 IMG_DEV_VIRTADDR sDevVAddr,
-								 IMG_DEVMEM_SIZE_T uiSize,
-								 const IMG_CHAR *puiText)
-{
-	PVRSRV_ERROR eError;
-	PVR_UNREFERENCED_PARAMETER(hBridge);
+#if defined(PVR_POWER_ACTOR)
+PVRSRV_ERROR InitPowerActor(void);
 
+PVRSRV_ERROR DeinitPowerActor(void);
+#endif
 
-	eError =
-		DevicememHistoryMapKM(
-					sDevVAddr,
-					uiSize,
-					puiText);
+/* Devfreq events */
+#define DEVFREQ_GOV_START			0x1
+#define DEVFREQ_GOV_STOP			0x2
+#define DEVFREQ_GOV_INTERVAL			0x3
+#define DEVFREQ_GOV_SUSPEND			0x4
+#define DEVFREQ_GOV_RESUME			0x5
 
-	return eError;
-}
+/**
+ * struct devfreq_simple_ondemand_data - void *data fed to struct devfreq
+ *	and devfreq_add_device
+ * @upthreshold:	If the load is over this value, the frequency jumps.
+ *			Specify 0 to use the default. Valid value = 0 to 100.
+ * @downdifferential:	If the load is under upthreshold - downdifferential,
+ *			the governor may consider slowing the frequency down.
+ *			Specify 0 to use the default. Valid value = 0 to 100.
+ *			downdifferential < upthreshold must hold.
+ *
+ * If the fed devfreq_simple_ondemand_data pointer is NULL to the governor,
+ * the governor uses the default values.
+ */
+struct devfreq_img_governor_data {
+	unsigned int upthreshold;
+	unsigned int downdifferential;
+};
 
-IMG_INTERNAL PVRSRV_ERROR IMG_CALLCONV BridgeDevicememHistoryUnmap(IMG_HANDLE hBridge,
-								   IMG_DEV_VIRTADDR sDevVAddr,
-								   IMG_DEVMEM_SIZE_T uiSize,
-								   const IMG_CHAR *puiText)
-{
-	PVRSRV_ERROR eError;
-	PVR_UNREFERENCED_PARAMETER(hBridge);
+extern struct devfreq_governor devfreq_img_governor;
 
+/* Caution: devfreq->lock must be locked before calling update_devfreq */
+extern int update_devfreq(struct devfreq *devfreq);
 
-	eError =
-		DevicememHistoryUnmapKM(
-					sDevVAddr,
-					uiSize,
-					puiText);
+extern void devfreq_monitor_start(struct devfreq *devfreq);
+extern void devfreq_monitor_stop(struct devfreq *devfreq);
+extern void devfreq_monitor_suspend(struct devfreq *devfreq);
+extern void devfreq_monitor_resume(struct devfreq *devfreq);
+extern void devfreq_interval_update(struct devfreq *devfreq,
+					unsigned int *delay);
 
-	return eError;
-}
+extern int devfreq_add_governor(struct devfreq_governor *governor);
+extern int devfreq_remove_governor(struct devfreq_governor *governor);
 
+#endif /* _PVR_DVFS_GOVERNOR_H_ */

@@ -354,13 +354,44 @@ MMU_Free (MMU_CONTEXT *psMMUContext,
           IMG_DEVMEM_SIZE_T uiSize,
           IMG_UINT8 uiLog2PageSize);
 
+
+/*************************************************************************/ /*!
+@Function       MMU_MapPages
+
+@Description    Map pages to the MMU.
+                Two modes of operation: One requires a list of physical page
+                indices that are going to be mapped, the other just takes
+                the PMR and a possible offset to map parts of it.
+
+@Input          psMMUContext            MMU context to operate on
+
+@Input          uiMappingFlags          Memalloc flags for the mapping
+
+@Input          sDevVAddrBase           Device virtual address of the 1st page
+
+@Input          psPMR                   PMR to map
+
+@Input          ui32PhysPgOffset        Physical offset into the PMR
+
+@Input          ui32MapPageCount        Number of pages to map
+
+@Input          paui32MapIndices        List of page indices to map,
+                                         can be NULL
+
+@Input          uiLog2PageSize          Log2 page size of the pages to map
+
+@Return         PVRSRV_OK if the mapping was successful
+*/
+/*****************************************************************************/
 extern PVRSRV_ERROR
 MMU_MapPages(MMU_CONTEXT *psMMUContext,
-				IMG_DEV_VIRTADDR sDevVAddrBase,
-				PMR *psPMR,
-				IMG_UINT32 ui32MapPageCount,
-				IMG_UINT32 *pai32MapIndices,
-				IMG_UINT8 uiLog2PageSize);
+             PVRSRV_MEMALLOCFLAGS_T uiMappingFlags,
+             IMG_DEV_VIRTADDR sDevVAddrBase,
+             PMR *psPMR,
+             IMG_UINT32 ui32PhysPgOffset,
+             IMG_UINT32 ui32MapPageCount,
+             IMG_UINT32 *paui32MapIndices,
+             IMG_UINT8 uiLog2PageSize);
 
 /*************************************************************************/ /*!
 @Function       MMU_UnmapPages
@@ -369,19 +400,32 @@ MMU_MapPages(MMU_CONTEXT *psMMUContext,
 
 @Input          psMMUContext            MMU context to operate on
 
+@Input          uiMappingFlags          Memalloc flags for the mapping
+
 @Input          psDevVAddr              Device virtual address of the 1st page
 
 @Input          ui32PageCount           Number of pages to unmap
+
+@Input          pai32UnmapIndicies      Array of page indices to be unmapped
+
+@Input          uiLog2PageSize          log2 size of the page
+
+
+@Input          bDummyBacking           Bool that indicates if the unmapped
+										regions need to be backed by dummy
+										page
 
 @Return         None
 */
 /*****************************************************************************/
 extern void
 MMU_UnmapPages (MMU_CONTEXT *psMMUContext,
+				PVRSRV_MEMALLOCFLAGS_T uiMappingFlags,
                 IMG_DEV_VIRTADDR sDevVAddr,
                 IMG_UINT32 ui32PageCount,
                 IMG_UINT32 *pai32UnmapIndicies,
-                IMG_UINT8 uiLog2PageSize);
+                IMG_UINT8 uiLog2PageSize,
+                IMG_BOOL bDummyBacking);
 
 /*************************************************************************/ /*!
 @Function       MMU_MapPMR
@@ -409,7 +453,6 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
             IMG_DEVMEM_SIZE_T uiSizeBytes,
             PVRSRV_MEMALLOCFLAGS_T uiMappingFlags,
             IMG_UINT8 uiLog2PageSize);
-
 
 /*************************************************************************/ /*!
 @Function       MMU_ChangeValidity

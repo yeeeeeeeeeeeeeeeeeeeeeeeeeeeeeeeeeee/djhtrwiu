@@ -71,12 +71,14 @@ Let's keep this graph up-to-date:
 #include "allocmem.h"
 #if defined(PDUMP)
 #include "pdump_km.h"
+#include "pdump_physmem.h"
 #endif
 #include "pmr.h"
 /* include/ */
 #include "pvr_debug.h"
 #include "pvrsrv_error.h"
 #include "pvrsrv.h"
+#include "htbuffer.h"
 
 #if defined(SUPPORT_GPUVIRT_VALIDATION)
 #include "physmem_lma.h"
@@ -98,16 +100,6 @@ typedef enum _MMU_MOD_
 	MMU_MOD_UNMAP,
 } MMU_MOD;
 
-#if defined(SUPPORT_MMU_MODIFICATION_LOGGING)
-#define MMU_MODIFICATION_HISTORY 10
-#define MMU_MODIFICATION_MAX_ENTRIES 1024
-typedef struct _MMU_MOD_INFO_
-{
-	IMG_UINT32 ui32NextEntry;
-	MMU_MOD eModificationHistory[MMU_MODIFICATION_HISTORY];
-	IMG_UINT64 ui64Value[MMU_MODIFICATION_HISTORY];
-} MMU_MOD_INFO;
-#endif
 /*!
 	All physical allocations and frees are relative to this context, so
 	we would get all the allocations of PCs, PDs, and PTs from the same
@@ -141,7 +133,7 @@ typedef struct _MMU_MEMORY_MAPPING_
 	/*! Physmem context to allocate from */
 	MMU_PHYSMEM_CONTEXT		*psContext;
 	/*! OS/system Handle for this allocation */
-	Px_HANDLE				sMemHandle;
+	PG_HANDLE				sMemHandle;
 	/*! CPU virtual address of this allocation */
 	void					*pvCpuVAddr;
 	/*! Device physical address of this allocation */
@@ -188,10 +180,6 @@ typedef struct _MMU_Levelx_INFO_
 	/*! MemDesc for this level */
 	MMU_MEMORY_DESC sMemDesc;
 
-#if defined(SUPPORT_MMU_MODIFICATION_LOGGING)
-	MMU_MOD_INFO asModifications[MMU_MODIFICATION_MAX_ENTRIES];
-#endif
-
 	/*! Array of infos for the next level. Must be last member in structure */
 	struct _MMU_Levelx_INFO_ *apsNextLevel[1];
 } MMU_Levelx_INFO;
@@ -228,15 +216,20 @@ struct _MMU_CONTEXT_
 
 	/*! Base level info structure. Must be last member in structure */
 	MMU_Levelx_INFO sBaseLevelInfo;
+
+	/*! Lock to ensure exclusive access when manipulating the MMU context or
+	 * reading and using its content
+	 */
+	POS_LOCK hLock;
 };
 
 
-#define MMU_BAD_PHYS_ADDR 0xbadbad00badULL
 static const IMG_DEV_PHYADDR gsBadDevPhyAddr = {MMU_BAD_PHYS_ADDR};
 
 #if defined(DEBUG)
 #include "log2.h"
 #endif
+
 
 /*****************************************************************************
  *                          Utility functions                                *
@@ -405,7 +398,7 @@ static IMG_BOOL _MMU_PhysMem_RAImportAlloc(RA_PERARENA_HANDLE hArenaHandle,
 		goto e0;
 	}
 
-	eError = psDevNode->pfnMMUPxAlloc(psDevNode, TRUNCATE_64BITS_TO_SIZE_T(uiSize), &psMapping->sMemHandle,
+	eError = psDevNode->pfnDevPxAlloc(psDevNode, TRUNCATE_64BITS_TO_SIZE_T(uiSize), &psMapping->sMemHandle,
 										&psMapping->sDevPAddr);
 	if (eError != PVRSRV_OK)
 	{
@@ -460,7 +453,7 @@ static void _MMU_PhysMem_RAImportFree(RA_PERARENA_HANDLE hArenaHandle,
 	/* Check we have dropped all CPU mappings */
 	PVR_ASSERT(psMapping->uiCpuVAddrRefCount == 0);
 
-	psDevNode->pfnMMUPxFree(psDevNode, &psMapping->sMemHandle);
+	psDevNode->pfnDevPxFree(psDevNode, &psMapping->sMemHandle);
 	OSFreeMem(psMapping);
 }
 
@@ -517,7 +510,7 @@ static PVRSRV_ERROR _MMU_PhysMemAlloc(MMU_PHYSMEM_CONTEXT *psCtx,
 		{
 			PVRSRV_ERROR eError;
 	
-			eError = psCtx->psDevNode->pfnMMUPxMap(psCtx->psDevNode,
+			eError = psCtx->psDevNode->pfnDevPxMap(psCtx->psDevNode,
 											&psMemDesc->psMapping->sMemHandle,
 											psMemDesc->psMapping->uiSize,
 											&psMemDesc->psMapping->sDevPAddr,
@@ -560,7 +553,7 @@ static void _MMU_PhysMemFree(MMU_PHYSMEM_CONTEXT *psCtx,
 #if !defined(SUPPORT_MMU_PxE_MAP_ON_DEMAND)
 	if (--psMemDesc->psMapping->uiCpuVAddrRefCount == 0)
 	{
-		psCtx->psDevNode->pfnMMUPxUnmap(psCtx->psDevNode, &psMemDesc->psMapping->sMemHandle,
+		psCtx->psDevNode->pfnDevPxUnMap(psCtx->psDevNode, &psMemDesc->psMapping->sMemHandle,
 								psMemDesc->pvCpuVAddr);
 	}
 
@@ -598,7 +591,7 @@ static PVRSRV_ERROR _MMU_MapCPUVAddr(MMU_MEMORY_DESC *psMMUMemDesc)
 	if (psMapping->uiCpuVAddrRefCount == 0)
 	{
 		
-		eError = psDevNode->pfnMMUPxMap(psDevNode,
+		eError = psDevNode->pfnDevPxMap(psDevNode,
 										&psMapping->sMemHandle,
 										psMapping->uiSize,
 										&psMapping->sDevPAddr,
@@ -639,7 +632,7 @@ static PVRSRV_ERROR _MMU_UnmapCPUVAddr(MMU_MEMORY_DESC *psMMUMemDesc)
 
 	if (--psMapping->uiCpuVAddrRefCount == 0)
 	{
-		psDevNode->pfnMMUPxUnmap(psDevNode, &psMapping->sMemHandle,
+		psDevNode->pfnDevPxUnMap(psDevNode, &psMapping->sMemHandle,
 									psMMUMemDesc->pvCpuVAddr);
 	}
 
@@ -652,70 +645,6 @@ static PVRSRV_ERROR _MMU_UnmapCPUVAddr(MMU_MEMORY_DESC *psMMUMemDesc)
 /*****************************************************************************
  *              MMU object allocation/management functions                   *
  *****************************************************************************/
-
-#if defined(SUPPORT_MMU_MODIFICATION_LOGGING)
-static IMG_CHAR *_MMU_LogPxEModificationToString(MMU_MOD eMMUMod)
-{
-	switch(eMMUMod)
-	{
-		case MMU_MOD_UNKNOWN:
-			return "Unknown";
-		case MMU_MOD_MAP:
-			return "Map";
-		case MMU_MOD_UNMAP:
-			return "Unmap";
-		default:
-			break;
-	}
-	return "Bad enum";
-}
-
-static INLINE void _MMU_LogPxEModification(MMU_Levelx_INFO *psLevel, IMG_UINT32 ui32Index, MMU_MOD eMMUMod, IMG_UINT64 ui64Value)
-{
-	IMG_UINT32 ui32NextEntry = psLevel->asModifications[ui32Index].ui32NextEntry;
-
-	PVR_ASSERT(ui32Index < MMU_MODIFICATION_MAX_ENTRIES);
-	if (ui32Index < MMU_MODIFICATION_MAX_ENTRIES)
-	{
-		psLevel->asModifications[ui32Index].eModificationHistory[ui32NextEntry] = eMMUMod;
-		psLevel->asModifications[ui32Index].ui64Value[ui32NextEntry] = ui64Value;
-		psLevel->asModifications[ui32Index].ui32NextEntry = (ui32NextEntry + 1) % MMU_MODIFICATION_HISTORY;
-	}
-}
-
-static INLINE void _MMU_LogPxEDump(MMU_Levelx_INFO *psLevel, IMG_UINT32 ui32Index)
-{
-	IMG_UINT32 i;
-
-	PVR_ASSERT(ui32Index < MMU_MODIFICATION_MAX_ENTRIES);
-	if (ui32Index < MMU_MODIFICATION_MAX_ENTRIES)
-	{
-		for (i=0;i<MMU_MODIFICATION_HISTORY;i++)
-		{
-			IMG_UINT32 ui32Tmp = (psLevel->asModifications[ui32Index].ui32NextEntry-1-i+MMU_MODIFICATION_HISTORY)%MMU_MODIFICATION_HISTORY;
-			PVR_LOG(("Mod last - %d (index %d): Op = %s, Value = 0x%016llx", 
-					i,
-					ui32Tmp,
-					_MMU_LogPxEModificationToString(psLevel->asModifications[ui32Index].eModificationHistory[ui32Tmp]),
-					psLevel->asModifications[ui32Index].ui64Value[ui32Tmp]));
-					
-		}
-	}
-}
-#else	// defined(SUPPORT_MMU_MODIFICATION_LOGGING)
-static INLINE void _MMU_LogPxEModification(MMU_Levelx_INFO *psLevel, IMG_UINT32 ui32Index, MMU_MOD eMMUMod, IMG_UINT64 ui64Value)
-{
-	PVR_UNREFERENCED_PARAMETER(psLevel);
-	PVR_UNREFERENCED_PARAMETER(ui32Index);
-	PVR_UNREFERENCED_PARAMETER(eMMUMod);
-}
-
-static INLINE void _MMU_LogPxEDump(MMU_Levelx_INFO *psLevel, IMG_UINT32 ui32Index)
-{
-	PVR_UNREFERENCED_PARAMETER(psLevel);
-}
-#endif	// defined(SUPPORT_MMU_MODIFICATION_LOGGING)
-
 
 static INLINE void _MMU_ConvertDevMemFlags(IMG_BOOL bInvalidate,
                                            PVRSRV_MEMALLOCFLAGS_T uiMappingFlags,
@@ -997,10 +926,11 @@ static PVRSRV_ERROR _SetupPTE(MMU_CONTEXT *psMMUContext,
 
 
 	/* Log modification */
-	_MMU_LogPxEModification(psLevel,
-	                        uiIndex,
-	                        (bUnmap == IMG_TRUE)?MMU_MOD_UNMAP:MMU_MOD_MAP,
-	                        ui64PxE64);
+	HTBLOGK(HTB_SF_MMU_PAGE_OP_TABLE,
+		HTBLOG_PTR_BITS_HIGH(psLevel), HTBLOG_PTR_BITS_LOW(psLevel),
+		uiIndex, MMU_LEVEL_1,
+		HTBLOG_U64_BITS_HIGH(ui64PxE64), HTBLOG_U64_BITS_LOW(ui64PxE64),
+		!bUnmap);
 
 #if defined (PDUMP)
 	PDumpMMUDumpPxEntries(MMU_LEVEL_1,
@@ -1151,10 +1081,11 @@ static PVRSRV_ERROR _SetupPxE(MMU_CONTEXT *psMMUContext,
 				PVR_ASSERT(pui32Px[uiIndex] != ui64PxE64);
 			}
 			pui32Px[uiIndex] = (IMG_UINT32) ui64PxE64;
-			_MMU_LogPxEModification(psLevel,
-									uiIndex,
-									(uiProtFlags & MMU_PROTFLAGS_INVALID)?MMU_MOD_UNMAP:MMU_MOD_MAP,
-									ui64PxE64);
+			HTBLOGK(HTB_SF_MMU_PAGE_OP_TABLE,
+				HTBLOG_PTR_BITS_HIGH(psLevel), HTBLOG_PTR_BITS_LOW(psLevel),
+				uiIndex, eMMULevel,
+				HTBLOG_U64_BITS_HIGH(ui64PxE64), HTBLOG_U64_BITS_LOW(ui64PxE64),
+				(uiProtFlags & MMU_PROTFLAGS_INVALID)? 0: 1);
 			break;	
 		}
 		case 8:
@@ -1167,10 +1098,11 @@ static PVRSRV_ERROR _SetupPxE(MMU_CONTEXT *psMMUContext,
 								& psConfig->uiAddrMask;
 			pui64Px[uiIndex] |= pfnDerivePxEProt8(uiProtFlags, uiLog2PageSize);
 
-			_MMU_LogPxEModification(psLevel,
-									uiIndex,
-									(uiProtFlags & MMU_PROTFLAGS_INVALID)?MMU_MOD_UNMAP:MMU_MOD_MAP,
-									pui64Px[uiIndex]);
+			HTBLOGK(HTB_SF_MMU_PAGE_OP_TABLE,
+				HTBLOG_PTR_BITS_HIGH(psLevel), HTBLOG_PTR_BITS_LOW(psLevel),
+				uiIndex, eMMULevel,
+				HTBLOG_U64_BITS_HIGH(pui64Px[uiIndex]), HTBLOG_U64_BITS_LOW(pui64Px[uiIndex]),
+				(uiProtFlags & MMU_PROTFLAGS_INVALID)? 0: 1);
 			break;	
 		}
 		default:
@@ -1310,7 +1242,7 @@ static IMG_BOOL _MMU_FreeLevel(MMU_CONTEXT *psMMUContext,
 			IMG_BOOL bNextLast;
 
 			/* If we're crossing a Px then the start index changes */
-			if (bFirst & (i == uiStartIndex))
+			if (bFirst && (i == uiStartIndex))
 			{
 				uiNextStartIndex = auiStartArray[uiThisLevel + 1];
 				bNextFirst = IMG_TRUE;
@@ -1322,7 +1254,7 @@ static IMG_BOOL _MMU_FreeLevel(MMU_CONTEXT *psMMUContext,
 			}
 
 			/* If we're crossing a Px then the end index changes */
-			if (bLast & (i == (uiEndIndex - 1)))
+			if (bLast && (i == (uiEndIndex - 1)))
 			{
 				uiNextEndIndex = auiEndArray[uiThisLevel + 1];
 				bNextLast = IMG_TRUE;
@@ -1349,9 +1281,8 @@ static IMG_BOOL _MMU_FreeLevel(MMU_CONTEXT *psMMUContext,
 				if (aeMMULevel[uiThisLevel] != MMU_LEVEL_1)
 				{
 					PVRSRV_ERROR eError;
-					/* Take the page size from the page table configs.
-					   Calculate array entry for PT config dependent on max MMU level */
-					uiLog2PageSize = apsConfig[MMU_MAX_LEVEL-1]->uiLog2Align;
+
+					uiLog2PageSize = apsConfig[MMU_LEVEL_1]->uiLog2Align;
 					/* Un-wire the entry */
 					eError = _SetupPxE(psMMUContext,
 									psLevel,
@@ -1552,7 +1483,7 @@ static PVRSRV_ERROR _MMU_AllocLevel(MMU_CONTEXT *psMMUContext,
 			}
 
 			/* If we're crossing a Px then the start index changes */
-			if (bFirst & (i == uiStartIndex))
+			if (bFirst && (i == uiStartIndex))
 			{
 				uiNextStartIndex = auiStartArray[uiThisLevel + 1];
 				bNextFirst = IMG_TRUE;
@@ -1564,7 +1495,7 @@ static PVRSRV_ERROR _MMU_AllocLevel(MMU_CONTEXT *psMMUContext,
 			}
 
 			/* If we're crossing a Px then the end index changes */
-			if (bLast & (i == (uiEndIndex - 1)))
+			if (bLast && (i == (uiEndIndex - 1)))
 			{
 				uiNextEndIndex = auiEndArray[uiThisLevel + 1];
 				bNextLast = IMG_TRUE;
@@ -1627,7 +1558,7 @@ e0:
 
 			case 3:
 					/* If we're crossing a Px then the start index changes */
-					if (bFirst & (i == uiStartIndex))
+					if (bFirst && (i == uiStartIndex))
 					{
 						uiNextStartIndex = auiStartArray[uiThisLevel + 1];
 						bNextFirst = IMG_TRUE;
@@ -1639,7 +1570,7 @@ e0:
 					}
 
 					/* If we're crossing a Px then the end index changes */
-					if (bLast & (i == (uiEndIndex - 1)))
+					if (bLast && (i == (uiEndIndex - 1)))
 					{
 						uiNextEndIndex = auiEndArray[uiThisLevel + 1];
 						bNextLast = IMG_TRUE;
@@ -1889,6 +1820,10 @@ _AllocPageTables(MMU_CONTEXT *psMMUContext,
 						auiEntriesPerPx, apsConfig, aeMMULevel,
 						&psDevVAddrConfig, &hPriv);
 
+	HTBLOGK(HTB_SF_MMU_PAGE_OP_ALLOC,
+		HTBLOG_U64_BITS_HIGH(sDevVAddrStart.uiAddr), HTBLOG_U64_BITS_LOW(sDevVAddrStart.uiAddr),
+		HTBLOG_U64_BITS_HIGH(sDevVAddrEnd.uiAddr), HTBLOG_U64_BITS_LOW(sDevVAddrEnd.uiAddr));
+
 	eError = _MMU_AllocLevel(psMMUContext, &psMMUContext->sBaseLevelInfo,
 								auiStartArray, auiEndArray, auiEntriesPerPx,
 								apsConfig, aeMMULevel, &ui32CurrentLevel,
@@ -1940,6 +1875,10 @@ static void _FreePageTables(MMU_CONTEXT *psMMUContext,
 						uiLog2PageSize, auiStartArray, auiEndArray,
 						auiEntriesPerPx, apsConfig, aeMMULevel,
 						&psDevVAddrConfig, &hPriv);
+
+	HTBLOGK(HTB_SF_MMU_PAGE_OP_FREE,
+		HTBLOG_U64_BITS_HIGH(sDevVAddrStart.uiAddr), HTBLOG_U64_BITS_LOW(sDevVAddrStart.uiAddr),
+		HTBLOG_U64_BITS_HIGH(sDevVAddrEnd.uiAddr), HTBLOG_U64_BITS_LOW(sDevVAddrEnd.uiAddr));
 
 	_MMU_FreeLevel(psMMUContext, &psMMUContext->sBaseLevelInfo,
 					auiStartArray, auiEndArray, auiEntriesPerPx,
@@ -2223,7 +2162,7 @@ MMU_ContextCreate(PVRSRV_DEVICE_NODE *psDevNode,
 							psConfig,
 							psDevAttrs->eTopLevel,
 							&psMMUContext->sBaseLevelInfo.sMemDesc,
-							psConfig->uiLog2Align))
+							psDevAttrs->ui32BaseAlign))
 	{
 		PVR_DPF((PVR_DBG_ERROR, "MMU_ContextCreate: Failed to alloc level 1 object"));
 		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
@@ -2233,11 +2172,21 @@ MMU_ContextCreate(PVRSRV_DEVICE_NODE *psDevNode,
 	psMMUContext->sBaseLevelInfo.ui32NumOfEntries = ui32BaseObjects;
 	psMMUContext->sBaseLevelInfo.ui32RefCount = 0;
 
+	eError = OSLockCreate(&psMMUContext->hLock, LOCK_TYPE_PASSIVE);
+
+	if(eError != PVRSRV_OK)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "MMU_ContextCreate: Failed to create lock for MMU_CONTEXT"));
+		goto e5;
+	}
+
 	/* return context */
 	*ppsMMUContext = psMMUContext;
 
 	return PVRSRV_OK;
 
+e5:
+	_PxMemFree(psMMUContext, &psMMUContext->sBaseLevelInfo.sMemDesc, psDevAttrs->eTopLevel);
 e4:
 	RA_Delete(psCtx->psPhysMemRA);
 e3:
@@ -2283,6 +2232,8 @@ MMU_ContextDestroy (MMU_CONTEXT *psMMUContext)
 #if defined(SUPPORT_GPUVIRT_VALIDATION)
 	RemovePidOSidCoupling(OSGetCurrentClientProcessIDKM());
 #endif
+
+	OSLockDestroy(psMMUContext->hLock);
 
 	/* free the context itself. */
 	OSFreeMem(psMMUContext);
@@ -2350,7 +2301,10 @@ MMU_Alloc (MMU_CONTEXT *psMMUContext,
 
 	sDevVAddrEnd = *psDevVAddr;
 	sDevVAddrEnd.uiAddr += uSize;
+
+	OSLockAcquire(psMMUContext->hLock);
 	eError = _AllocPageTables(psMMUContext, *psDevVAddr, sDevVAddrEnd, uiProtFlags, uiLog2PageSize);
+	OSLockRelease(psMMUContext->hLock);
 
 	if (eError != PVRSRV_OK)
 	{
@@ -2387,51 +2341,118 @@ MMU_Free (MMU_CONTEXT *psMMUContext,
 	sDevVAddrEnd = sDevVAddr;
 	sDevVAddrEnd.uiAddr += uiSize;
 
+	OSLockAcquire(psMMUContext->hLock);
+
 	_FreePageTables(psMMUContext, sDevVAddr, sDevVAddrEnd, uiLog2PageSize);
+
+	OSLockRelease(psMMUContext->hLock);
 }
 
 PVRSRV_ERROR
 MMU_MapPages(MMU_CONTEXT *psMMUContext,
-				IMG_DEV_VIRTADDR sDevVAddrBase,
-				PMR *psPMR,
-				IMG_UINT32 ui32MapPageCount,
-				IMG_UINT32 *paui32MapIndices,
-				IMG_UINT8 uiLog2PageSize)
+             PVRSRV_MEMALLOCFLAGS_T uiMappingFlags,
+             IMG_DEV_VIRTADDR sDevVAddrBase,
+             PMR *psPMR,
+             IMG_UINT32 ui32PhysPgOffset,
+             IMG_UINT32 ui32MapPageCount,
+             IMG_UINT32 *paui32MapIndices,
+             IMG_UINT8 uiLog2PageSize)
 {
 	PVRSRV_ERROR eError = ~PVRSRV_OK;
-	MMU_Levelx_INFO *psLevel = NULL, *psPrevLevel = NULL;
-	IMG_UINT64 uiProtFlags = 0;
-	IMG_UINT32 uiPTEIndex = 0,uiPageSize = (1 << uiLog2PageSize);
-	IMG_UINT32	uiLoop = 0,ui32MappedCount=0;
 	IMG_HANDLE hPriv;
+
+	MMU_Levelx_INFO *psLevel = NULL;
+	MMU_Levelx_INFO *psPrevLevel = NULL;
+
+	IMG_UINT32 uiPTEIndex = 0;
+	IMG_UINT32 uiPageSize = (1 << uiLog2PageSize);
+	IMG_UINT32 uiLoop = 0;
+	IMG_UINT32 ui32MappedCount = 0;
+	IMG_UINT32 uiPgOffset = 0;
+
+	IMG_UINT64 uiProtFlags = 0;
 	MMU_PROTFLAGS_T uiMMUProtFlags = 0;
+
 	const MMU_PxE_CONFIG *psConfig;
 	const MMU_DEVVADDR_CONFIG *psDevVAddrConfig;
-	IMG_DEV_VIRTADDR sDevVAddr;
+
+	IMG_DEV_VIRTADDR sDevVAddr = sDevVAddrBase;
+
+	IMG_DEV_PHYADDR asDevPAddr[PMR_MAX_TRANSLATION_STACK_ALLOC];
+	IMG_BOOL abValid[PMR_MAX_TRANSLATION_STACK_ALLOC];
+	IMG_DEV_PHYADDR *psDevPAddr;
 	IMG_DEV_PHYADDR sDevPAddr;
-	PMR_FLAGS_T uiMappingFlags;
+	IMG_BOOL *pbValid;
+	IMG_BOOL bValid, bNeedBacking=IMG_FALSE;
 
 #if defined(PDUMP)
 	IMG_CHAR aszMemspaceName[PMR_MAX_MEMSPACE_NAME_LENGTH_DEFAULT];
 	IMG_CHAR aszSymbolicAddress[PMR_MAX_SYMBOLIC_ADDRESS_LENGTH_DEFAULT];
 	IMG_DEVMEM_OFFSET_T uiSymbolicAddrOffset;
 
-	PDUMPCOMMENT("Wire up Page Table entries to point to the Data Pages (%lld bytes)", (IMG_UINT64)(ui32MapPageCount * uiPageSize));
+	PDUMPCOMMENT("Wire up Page Table entries to point to the Data Pages (%lld bytes)",
+	              (IMG_UINT64)(ui32MapPageCount * uiPageSize));
 #endif /*PDUMP*/
 
 
 	/* Validate the most essential parameters */
 	if((NULL == psMMUContext) || (0 == sDevVAddrBase.uiAddr) || (NULL == psPMR))
 	{
-		PVR_DPF((PVR_DBG_ERROR,"Invalid PxE issued"));
-		return eError;
+		PVR_DPF((PVR_DBG_ERROR,"%s: Invalid mapping parameter issued", __func__));
+		eError = PVRSRV_ERROR_INVALID_PARAMS;
+		goto e0;
 	}
 
-	/*Get the PMR flags */
-	PMR_Flags(psPMR, &uiMappingFlags);
+	/* Allocate memory for page-frame-numbers and validity states,
+	   N.B. assert could be triggered by an illegal uiSizeBytes */
+	if (ui32MapPageCount > PMR_MAX_TRANSLATION_STACK_ALLOC)
+	{
+		psDevPAddr = OSAllocMem(ui32MapPageCount * sizeof(IMG_DEV_PHYADDR));
+		if (psDevPAddr == NULL)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "Failed to allocate PMR device PFN list"));
+			eError = PVRSRV_ERROR_OUT_OF_MEMORY;
+			goto e0;
+		}
+
+		pbValid = OSAllocMem(ui32MapPageCount * sizeof(IMG_BOOL));
+		if (pbValid == NULL)
+		{
+			/* Should allocation fail, clean-up here before exit */
+			PVR_DPF((PVR_DBG_ERROR, "Failed to allocate PMR device PFN state"));
+			eError = PVRSRV_ERROR_OUT_OF_MEMORY;
+			OSFreeMem(psDevPAddr);
+			goto e0;
+		}
+	}
+	else
+	{
+		psDevPAddr = asDevPAddr;
+		pbValid	= abValid;
+	}
+
+	/* Get the Device physical addresses of the pages we are trying to map
+	 * In the case of non indexed mapping we can get all addresses at once */
+	if(NULL == paui32MapIndices)
+	{
+		eError = PMR_DevPhysAddr(psPMR,
+		                         uiLog2PageSize,
+		                         ui32MapPageCount,
+		                         (ui32PhysPgOffset << uiLog2PageSize),
+		                         psDevPAddr,
+		                         pbValid);
+		if (eError != PVRSRV_OK)
+		{
+			goto e1;
+		}
+	}
+
 	/*Get the Page table level configuration */
-	_MMU_GetPTConfig(psMMUContext, (IMG_UINT32) uiLog2PageSize,
-                         &psConfig, &hPriv, &psDevVAddrConfig);
+	_MMU_GetPTConfig(psMMUContext,
+	                 (IMG_UINT32) uiLog2PageSize,
+	                 &psConfig,
+	                 &hPriv,
+	                 &psDevVAddrConfig);
 
 	_MMU_ConvertDevMemFlags(IMG_FALSE,
                                 uiMappingFlags,
@@ -2450,128 +2471,174 @@ MMU_MapPages(MMU_CONTEXT *psMMUContext,
 	{
 		PVR_DPF((PVR_DBG_ERROR,"MMU_MapPMR: The page table entry byte length is not supported"));
 		eError = PVRSRV_ERROR_INVALID_PARAMS;
-		goto MapFailedRetrunErr;
+		goto e2;
 	}
 
 	for(uiLoop = 0; uiLoop < ui32MapPageCount; uiLoop++)
 	{
 
-		IMG_BOOL bValid;
 #if defined(PDUMP)
 		IMG_DEVMEM_OFFSET_T uiNextSymName;
 #endif /*PDUMP*/
 
-		/*Calculate the Device Virtual Address of the page */
-		sDevVAddr.uiAddr = sDevVAddrBase.uiAddr +
-				(paui32MapIndices[uiLoop] * uiPageSize);
+		if(NULL != paui32MapIndices)
+		{
+			uiPgOffset = paui32MapIndices[uiLoop];
 
-		/*Get the Device physical address of the page we are trying to map */
-		eError = PMR_DevPhysAddr(psPMR,uiLog2PageSize,1,(paui32MapIndices[uiLoop] * uiPageSize), &sDevPAddr, &bValid);
-
-		PVR_ASSERT(eError == PVRSRV_OK);
-
-		/* check the physical alignment of the memory to map */
-		PVR_ASSERT((sDevPAddr.uiAddr & (uiPageSize-1)) == 0);
-
-			/*
-				The default value of the entry is invalid so we don't need to mark
-				it as such if the page wasn't valid, we just advance pass that address
-			*/
-			if (bValid)
+			/*Calculate the Device Virtual Address of the page */
+			sDevVAddr.uiAddr = sDevVAddrBase.uiAddr + (uiPgOffset * uiPageSize);
+			/* Get the physical address to map */
+			eError = PMR_DevPhysAddr(psPMR,
+			                         uiLog2PageSize,
+			                         1,
+			                         uiPgOffset * uiPageSize,
+			                         &sDevPAddr,
+			                         &bValid);
+			if (eError != PVRSRV_OK)
 			{
+				goto e3;
+			}
+		}
+		else
+		{
+			uiPgOffset = uiLoop + ui32PhysPgOffset;
+			sDevPAddr = psDevPAddr[uiLoop];
+			bValid = pbValid[uiLoop];
+		}
+
+		/*
+			The default value of the entry is invalid so we don't need to mark
+			it as such if the page wasn't valid, we just advance pass that address
+		*/
+		if (bValid)
+		{
+
+			/* check the physical alignment of the memory to map */
+			PVR_ASSERT((sDevPAddr.uiAddr & (uiPageSize-1)) == 0);
 
 #if defined(DEBUG)
 {
-				IMG_UINT32 ui32BitLength = FloorLog2(sDevPAddr.uiAddr);
-				if (ui32BitLength > RGX_FEATURE_PHYS_BUS_WIDTH )
-				{
-					PVR_DPF((PVR_DBG_ERROR,"_MMU_MapPage Failed. The physical address bitlength (%d) "
-					         "is greater than what the chip can handle (%d).",
-					         ui32BitLength, RGX_FEATURE_PHYS_BUS_WIDTH));
+			IMG_UINT32 ui32BitLength = FloorLog2(sDevPAddr.uiAddr);
+			if (ui32BitLength > RGX_FEATURE_PHYS_BUS_WIDTH )
+			{
+				PVR_DPF((PVR_DBG_ERROR,"_MMU_MapPage Failed. The physical address bitlength (%d) "
+				         "is greater than what the chip can handle (%d).",
+				         ui32BitLength, RGX_FEATURE_PHYS_BUS_WIDTH));
 
-					PVR_ASSERT(ui32BitLength <= RGX_FEATURE_PHYS_BUS_WIDTH );
-					eError = PVRSRV_ERROR_INVALID_PARAMS;
-					goto MapFailedRetrunErr;
-				}
+				PVR_ASSERT(ui32BitLength <= RGX_FEATURE_PHYS_BUS_WIDTH );
+				eError = PVRSRV_ERROR_INVALID_PARAMS;
+				goto e1;
+			}
 }
 #endif /*DEBUG*/
 
 #if defined(PDUMP)
-				eError = PMR_PDumpSymbolicAddr(psPMR, (paui32MapIndices[uiLoop]*uiPageSize),
-				                               sizeof(aszMemspaceName), &aszMemspaceName[0],
-				                               sizeof(aszSymbolicAddress), &aszSymbolicAddress[0],
-				                               &uiSymbolicAddrOffset,
-				                               &uiNextSymName);
-				PVR_ASSERT(eError == PVRSRV_OK);
+			eError = PMR_PDumpSymbolicAddr(psPMR, uiPgOffset * uiPageSize,
+			                               sizeof(aszMemspaceName), &aszMemspaceName[0],
+			                               sizeof(aszSymbolicAddress), &aszSymbolicAddress[0],
+			                               &uiSymbolicAddrOffset,
+			                               &uiNextSymName);
+			PVR_ASSERT(eError == PVRSRV_OK);
 #endif /*PDUMP*/
 
-				psPrevLevel = psLevel;
+			psPrevLevel = psLevel;
 
-				/* Calculate PT index and get table descriptor */
-				_MMU_GetPTInfo(psMMUContext, sDevVAddr, psDevVAddrConfig,
-				                &psLevel, &uiPTEIndex);
+			/* Calculate PT index and get table descriptor */
+			_MMU_GetPTInfo(psMMUContext, sDevVAddr, psDevVAddrConfig,
+			                &psLevel, &uiPTEIndex);
 
-				/* Map table if not done in previous loop*/
-				if ( psLevel != psPrevLevel ) {
+			/* Map table if not done in previous loop*/
+			if ( psLevel != psPrevLevel ) {
 
-					eError = _MMU_MapCPUVAddr( &(psLevel->sMemDesc) );
-					PVR_ASSERT(eError == PVRSRV_OK);
+				eError = _MMU_MapCPUVAddr( &(psLevel->sMemDesc) );
+				PVR_ASSERT(eError == PVRSRV_OK);
 
-					if ( psPrevLevel != NULL )
-					{
-						eError = _MMU_UnmapCPUVAddr( &(psPrevLevel->sMemDesc) );
-						PVR_ASSERT(eError == PVRSRV_OK);
-					}
-				}
-
-				/* Set the PT entry with the specified address and protection flags */
-				eError = _SetupPTE(psMMUContext, psLevel, uiPTEIndex,
-				                   psConfig, &sDevPAddr, IMG_FALSE,
-	#if defined(PDUMP)
-				                   aszMemspaceName,
-				                   aszSymbolicAddress,
-				                   uiSymbolicAddrOffset,
-	#endif /*PDUMP*/
-				                   uiProtFlags);
-
-
-				if(eError != PVRSRV_OK)
+				if ( psPrevLevel != NULL )
 				{
-					PVR_DPF((PVR_DBG_ERROR, "MMU_MapPMR: Mapping failed"));
-					goto MapFailedRetrunErr;
+					eError = _MMU_UnmapCPUVAddr( &(psPrevLevel->sMemDesc) );
+					PVR_ASSERT(eError == PVRSRV_OK);
 				}
-
-				PVR_ASSERT(psLevel->ui32RefCount <= psLevel->ui32NumOfEntries);
-				PVR_DPF ((PVR_DBG_MESSAGE,
-				          "MMU_MapPMR: devVAddr=%10llX, size=0x%x",
-				          sDevVAddr.uiAddr,
-				          paui32MapIndices[uiLoop] * uiPageSize));
-
-				ui32MappedCount++;
 			}
 
+			HTBLOGK(HTB_SF_MMU_PAGE_OP_MAP,
+				HTBLOG_U64_BITS_HIGH(sDevVAddr.uiAddr), HTBLOG_U64_BITS_LOW(sDevVAddr.uiAddr),
+				HTBLOG_U64_BITS_HIGH(sDevPAddr.uiAddr), HTBLOG_U64_BITS_LOW(sDevPAddr.uiAddr));
+
+				/* Set the PT entry with the specified address and protection flags */
+			eError = _SetupPTE(psMMUContext,
+			                   psLevel,
+			                   uiPTEIndex,
+			                   psConfig,
+			                   &sDevPAddr,
+			                   IMG_FALSE,
+#if defined(PDUMP)
+			                   aszMemspaceName,
+			                   aszSymbolicAddress,
+			                   uiSymbolicAddrOffset,
+#endif /*PDUMP*/
+			                   uiProtFlags);
+
+
+			if(eError != PVRSRV_OK)
+			{
+				PVR_DPF((PVR_DBG_ERROR, "MMU_MapPMR: Mapping failed"));
+				goto e3;
+			}
+
+			PVR_ASSERT(psLevel->ui32RefCount <= psLevel->ui32NumOfEntries);
+			PVR_DPF ((PVR_DBG_MESSAGE,
+			          "MMU_MapPMR: devVAddr=%10llX, size=0x%x",
+			          sDevVAddr.uiAddr,
+			          uiPgOffset * uiPageSize));
+
+			ui32MappedCount++;
 		}
 
-		if (psLevel != NULL)
-		{
-			eError = _MMU_UnmapCPUVAddr( &(psLevel->sMemDesc) );
-			PVR_ASSERT(eError == PVRSRV_OK);
-		}
+		sDevVAddr.uiAddr += uiPageSize;
+	}
 
-		_MMU_PutPTConfig(psMMUContext, hPriv);
+	if (psLevel != NULL)
+	{
+		eError = _MMU_UnmapCPUVAddr( &(psLevel->sMemDesc) );
+		PVR_ASSERT(eError == PVRSRV_OK);
+	}
 
-		/* Flush TLB for PTs*/
-		psMMUContext->psDevNode->pfnMMUCacheInvalidate(psMMUContext->psDevNode,
-		                                               psMMUContext->hDevData,
-		                                               MMU_LEVEL_1,
-		                                               IMG_FALSE);
+	_MMU_PutPTConfig(psMMUContext, hPriv);
 
-	#if defined(PDUMP)
-		PDUMPCOMMENT("Wired up %d Page Table entries (out of %d)", ui32MappedCount, ui32MapPageCount);
-	#endif /*PDUMP*/
+	if (psDevPAddr != asDevPAddr)
+	{
+		OSFreeMem(pbValid);
+		OSFreeMem(psDevPAddr);
+	}
 
-	eError = PVRSRV_OK;
-MapFailedRetrunErr:
+	/* Flush TLB for PTs*/
+	psMMUContext->psDevNode->pfnMMUCacheInvalidate(psMMUContext->psDevNode,
+	                                               psMMUContext->hDevData,
+	                                               MMU_LEVEL_1,
+	                                               IMG_FALSE);
+
+#if defined(PDUMP)
+	PDUMPCOMMENT("Wired up %d Page Table entries (out of %d)", ui32MappedCount, ui32MapPageCount);
+#endif /*PDUMP*/
+
+	return PVRSRV_OK;
+
+e3:
+	if(PMR_IsSparse(psPMR) && PVRSRV_IS_SPARSE_DUMMY_BACKING_REQUIRED(uiMappingFlags))
+	{
+		bNeedBacking = IMG_TRUE;
+	}
+
+	MMU_UnmapPages(psMMUContext,(bNeedBacking)?uiMappingFlags:0, sDevVAddrBase, uiLoop, paui32MapIndices, uiLog2PageSize, bNeedBacking);
+e2:
+	_MMU_PutPTConfig(psMMUContext, hPriv);
+e1:
+	if (psDevPAddr != asDevPAddr)
+	{
+		OSFreeMem(pbValid);
+		OSFreeMem(psDevPAddr);
+	}
+e0:
 	return eError;
 }
 
@@ -2580,10 +2647,12 @@ MapFailedRetrunErr:
 */
 void
 MMU_UnmapPages (MMU_CONTEXT *psMMUContext,
+				PVRSRV_MEMALLOCFLAGS_T uiMappingFlags,
                 IMG_DEV_VIRTADDR sDevVAddrBase,
                 IMG_UINT32 ui32PageCount,
                 IMG_UINT32 *pai32FreeIndices,
-                IMG_UINT8 uiLog2PageSize)
+                IMG_UINT8 uiLog2PageSize,
+                IMG_BOOL bDummyBacking)
 {
 	IMG_UINT32 uiPTEIndex = 0, ui32Loop=0;
 	IMG_UINT32 uiPageSize = 1 << uiLog2PageSize;
@@ -2595,20 +2664,23 @@ MMU_UnmapPages (MMU_CONTEXT *psMMUContext,
 	IMG_UINT64 uiProtFlags = 0;
 	MMU_PROTFLAGS_T uiMMUProtFlags = 0;
 	IMG_DEV_VIRTADDR sDevVAddr = sDevVAddrBase;
+	IMG_DEV_PHYADDR sDummyPgDevPhysAddr;
+	IMG_BOOL bUnmap = IMG_TRUE;
 
-#if defined PDUMP
+	sDummyPgDevPhysAddr.uiAddr = psMMUContext->psDevNode->sDummyPage.ui64DummyPgPhysAddr;
+#if defined(PDUMP)
 	PDUMPCOMMENT("Invalidate %d entries in page tables for virtual range: 0x%010llX to 0x%010llX",
 	             ui32PageCount,
 	             (IMG_UINT64)sDevVAddr.uiAddr,
 	             ((IMG_UINT64)sDevVAddr.uiAddr) + (uiPageSize*ui32PageCount)-1);
 #endif
-
+	bUnmap = (bDummyBacking)?IMG_FALSE:IMG_TRUE;
 	/* Get PT and address configs */
 	_MMU_GetPTConfig(psMMUContext, (IMG_UINT32) uiLog2PageSize,
 	                 &psConfig, &hPriv, &psDevVAddrConfig);
 
-	_MMU_ConvertDevMemFlags(IMG_TRUE,
-	                        0,
+	_MMU_ConvertDevMemFlags(bUnmap,
+								uiMappingFlags,
                                 &uiMMUProtFlags,
                                 psMMUContext);
 
@@ -2622,6 +2694,8 @@ MMU_UnmapPages (MMU_CONTEXT *psMMUContext,
 		uiProtFlags = psMMUContext->psDevAttrs->pfnDerivePTEProt8(uiMMUProtFlags , uiLog2PageSize);
 	}
 
+
+	OSLockAcquire(psMMUContext->hLock);
 
 	/* Unmap page by page */
 	while (ui32Loop < ui32PageCount)
@@ -2655,15 +2729,20 @@ MMU_UnmapPages (MMU_CONTEXT *psMMUContext,
 			}
 		}
 
+		HTBLOGK(HTB_SF_MMU_PAGE_OP_UNMAP,
+			HTBLOG_U64_BITS_HIGH(sDevVAddr.uiAddr), HTBLOG_U64_BITS_LOW(sDevVAddr.uiAddr));
+
 		/* Set the PT entry to invalid and poison it with a bad address */
 		if (_SetupPTE(psMMUContext,
 		              psLevel,
 		              uiPTEIndex,
 		              psConfig,
-		              &gsBadDevPhyAddr,
-		              IMG_TRUE,
+		              (bDummyBacking)?&sDummyPgDevPhysAddr:&gsBadDevPhyAddr,
+		              bUnmap,
 #if defined(PDUMP)
-		              NULL, NULL, 0U,
+		              (bDummyBacking)?(psMMUContext->psDevNode->pszMMUPxPDumpMemSpaceName):NULL,
+		              (bDummyBacking)?DUMMY_PAGE:NULL,
+		              0U,
 #endif
 		              uiProtFlags) != PVRSRV_OK )
 		{
@@ -2685,6 +2764,8 @@ MMU_UnmapPages (MMU_CONTEXT *psMMUContext,
 		}
 	}
 
+	OSLockRelease(psMMUContext->hLock);
+
 	_MMU_PutPTConfig(psMMUContext, hPriv);
 
 	/* Flush TLB for PTs*/
@@ -2700,11 +2781,13 @@ e1:
 	_MMU_PutPTConfig(psMMUContext, hPriv);
 	PVR_DPF((PVR_DBG_ERROR, "MMU_UnmapPages: _SetupPTE failed"));
 	PVR_ASSERT(0);
+	OSLockRelease(psMMUContext->hLock);
 	return;
 e0:
 	_MMU_PutPTConfig(psMMUContext, hPriv);
 	PVR_DPF((PVR_DBG_ERROR, "MMU_UnmapPages: Failed to map/unmap page table"));
 	PVR_ASSERT(0);
+	OSLockRelease(psMMUContext->hLock);
 	return;
 }
 
@@ -2727,7 +2810,7 @@ e0:
 */
 PVRSRV_ERROR
 MMU_MapPMR (MMU_CONTEXT *psMMUContext,
-            IMG_DEV_VIRTADDR sDevVAddr,
+            IMG_DEV_VIRTADDR sDevVAddrBase,
             const PMR *psPMR,
             IMG_DEVMEM_SIZE_T uiSizeBytes,
             PVRSRV_MEMALLOCFLAGS_T uiMappingFlags,
@@ -2745,10 +2828,11 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
 	IMG_HANDLE hPriv;
 	const MMU_PxE_CONFIG *psConfig;
 	const MMU_DEVVADDR_CONFIG *psDevVAddrConfig;
+	IMG_DEV_VIRTADDR sDevVAddr = sDevVAddrBase;
 	IMG_DEV_PHYADDR asDevPAddr[PMR_MAX_TRANSLATION_STACK_ALLOC];
 	IMG_BOOL abValid[PMR_MAX_TRANSLATION_STACK_ALLOC];
 	IMG_DEV_PHYADDR *psDevPAddr;
-	IMG_BOOL *pbValid;
+	IMG_BOOL *pbValid, bIsSparse = IMG_FALSE, bDummyBacking = IMG_FALSE;
 
 #if defined(PDUMP)
 	IMG_CHAR aszMemspaceName[PMR_MAX_MEMSPACE_NAME_LENGTH_DEFAULT];
@@ -2763,31 +2847,6 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
 	PVR_ASSERT (psMMUContext != NULL);
 	PVR_ASSERT (psPMR != NULL);
 
-	/* Get general PT and address configs */
-	_MMU_GetPTConfig(psMMUContext, (IMG_UINT32) uiLog2PageSize,
-	                 &psConfig, &hPriv, &psDevVAddrConfig);
-
-	_MMU_ConvertDevMemFlags(IMG_FALSE,
-	                        uiMappingFlags,
-                                &uiMMUProtFlags,
-                                psMMUContext);
-
-	/* Callback to get device specific protection flags */
-
-	if (psConfig->uiBytesPerEntry == 8)
-	{
-		uiProtFlags = psMMUContext->psDevAttrs->pfnDerivePTEProt8(uiMMUProtFlags , uiLog2PageSize);
-	}
-	else if (psConfig->uiBytesPerEntry == 4)
-	{
-		uiProtFlags = psMMUContext->psDevAttrs->pfnDerivePTEProt4(uiMMUProtFlags);
-	}
-	else
-	{
-		PVR_DPF((PVR_DBG_ERROR,"MMU_MapPMR: The page table entry byte length is not supported"));
-		eError = PVRSRV_ERROR_MMU_CONFIG_IS_WRONG;
-		goto e0;
-	}
 
 	/* Allocate memory for page-frame-numbers and validity states,
 	   N.B. assert could be triggered by an illegal uiSizeBytes */
@@ -2819,6 +2878,33 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
 		pbValid	= abValid;
 	}
 
+	/* Get general PT and address configs */
+	_MMU_GetPTConfig(psMMUContext, (IMG_UINT32) uiLog2PageSize,
+	                 &psConfig, &hPriv, &psDevVAddrConfig);
+
+	_MMU_ConvertDevMemFlags(IMG_FALSE,
+	                        uiMappingFlags,
+	                        &uiMMUProtFlags,
+	                        psMMUContext);
+
+	/* Callback to get device specific protection flags */
+
+	if (psConfig->uiBytesPerEntry == 8)
+	{
+		uiProtFlags = psMMUContext->psDevAttrs->pfnDerivePTEProt8(uiMMUProtFlags , uiLog2PageSize);
+	}
+	else if (psConfig->uiBytesPerEntry == 4)
+	{
+		uiProtFlags = psMMUContext->psDevAttrs->pfnDerivePTEProt4(uiMMUProtFlags);
+	}
+	else
+	{
+		PVR_DPF((PVR_DBG_ERROR,"MMU_MapPMR: The page table entry byte length is not supported"));
+		eError = PVRSRV_ERROR_MMU_CONFIG_IS_WRONG;
+		goto e1;
+	}
+
+
 	/* "uiSize" is the amount of contiguity in the underlying
 	   page.  Normally this would be constant for the system, but,
 	   that constant needs to be communicated, in case it's ever
@@ -2830,8 +2916,20 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
 							 0,
 							 psDevPAddr,
 							 pbValid);
-	PVR_ASSERT(eError == PVRSRV_OK);
+	if (eError != PVRSRV_OK)
+	{
+		goto e1;
+	}
 
+	bIsSparse = PMR_IsSparse(psPMR);
+
+	if(bIsSparse)
+	{
+		/* We know there will not be 4G number of PMR's */
+		bDummyBacking = PVRSRV_IS_SPARSE_DUMMY_BACKING_REQUIRED(uiMappingFlags);
+	}
+
+	OSLockAcquire(psMMUContext->hLock);
 
 	/* Map in all pages of that PMR page by page*/
 	for (i=0, uiCount=0; uiCount < uiSizeBytes; i++, uiCount += uiPageSize)
@@ -2844,8 +2942,14 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
 			The default value of the entry is invalid so we don't need to mark
 			it as such if the page wasn't valid, we just advance pass that address
 		*/
-		if (pbValid[i])
+		if (pbValid[i] || bDummyBacking)
 		{
+
+			if(!pbValid[i])
+			{
+				psDevPAddr[i].uiAddr = psMMUContext->psDevNode->sDummyPage.ui64DummyPgPhysAddr;
+			}
+
 			/* check the physical alignment of the memory to map */
 			PVR_ASSERT((psDevPAddr[i].uiAddr & (uiPageSize-1)) == 0);
 
@@ -2860,18 +2964,22 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
 
 				PVR_ASSERT(ui32BitLength <= RGX_FEATURE_PHYS_BUS_WIDTH );
 				eError = PVRSRV_ERROR_INVALID_PARAMS;
-				goto e1;
+				OSLockRelease(psMMUContext->hLock);
+				goto e2;
 			}
 }
 #endif /*DEBUG*/
 
 #if defined(PDUMP)
-			eError = PMR_PDumpSymbolicAddr(psPMR, uiCount,
-			                               sizeof(aszMemspaceName), &aszMemspaceName[0],
-			                               sizeof(aszSymbolicAddress), &aszSymbolicAddress[0],
-			                               &uiSymbolicAddrOffset,
-			                               &uiNextSymName);
-			PVR_ASSERT(eError == PVRSRV_OK);
+			if(pbValid[i])
+			{
+				eError = PMR_PDumpSymbolicAddr(psPMR, uiCount,
+											   sizeof(aszMemspaceName), &aszMemspaceName[0],
+											   sizeof(aszSymbolicAddress), &aszSymbolicAddress[0],
+											   &uiSymbolicAddrOffset,
+											   &uiNextSymName);
+				PVR_ASSERT(eError == PVRSRV_OK);
+			}
 #endif /*PDUMP*/
 
 			psPrevLevel = psLevel;
@@ -2893,13 +3001,17 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
 				}
 			}
 
+			HTBLOGK(HTB_SF_MMU_PAGE_OP_PMRMAP,
+				HTBLOG_U64_BITS_HIGH(sDevVAddr.uiAddr), HTBLOG_U64_BITS_LOW(sDevVAddr.uiAddr),
+				HTBLOG_U64_BITS_HIGH(psDevPAddr[i].uiAddr), HTBLOG_U64_BITS_LOW(psDevPAddr[i].uiAddr));
+
 			/* Set the PT entry with the specified address and protection flags */
 			eError = _SetupPTE(psMMUContext, psLevel, uiPTEIndex,
 			                   psConfig, &psDevPAddr[i], IMG_FALSE,
 #if defined(PDUMP)
-			                   aszMemspaceName,
-			                   aszSymbolicAddress,
-			                   uiSymbolicAddrOffset,
+			                   (pbValid[i])?aszMemspaceName:(psMMUContext->psDevNode->pszMMUPxPDumpMemSpaceName),
+			                   (pbValid[i])?aszSymbolicAddress:DUMMY_PAGE,
+			                	(pbValid[i])?uiSymbolicAddrOffset:0,
 #endif /*PDUMP*/
 			                   uiProtFlags);
 
@@ -2907,21 +3019,26 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
 			if(eError != PVRSRV_OK)
 			{
 				PVR_DPF((PVR_DBG_ERROR, "MMU_MapPMR: Mapping failed"));
-				goto e1;
+				OSLockRelease(psMMUContext->hLock);
+				goto e3;
 			}
 
-			PVR_ASSERT(psLevel->ui32RefCount <= psLevel->ui32NumOfEntries);
-			PVR_DPF ((PVR_DBG_MESSAGE,
-			          "MMU_MapPMR: devVAddr=%10llX, size=0x%x/0x%010llx",
-			          sDevVAddr.uiAddr,
-			          uiCount,
-			          uiSizeBytes));
+			if(pbValid[i]){
+				PVR_ASSERT(psLevel->ui32RefCount <= psLevel->ui32NumOfEntries);
+				PVR_DPF ((PVR_DBG_MESSAGE,
+						  "MMU_MapPMR: devVAddr=%10llX, size=0x%x/0x%010llx",
+						  sDevVAddr.uiAddr,
+						  uiCount,
+						  uiSizeBytes));
 
-			ui32MappedCount++;
+				ui32MappedCount++;
+			}
 		}
 
 		sDevVAddr.uiAddr += uiPageSize;
 	}
+
+	OSLockRelease(psMMUContext->hLock);
 
 	if (psLevel != NULL)
 	{
@@ -2930,6 +3047,12 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
 	}
 
 	_MMU_PutPTConfig(psMMUContext, hPriv);
+
+	if (psDevPAddr != asDevPAddr)
+	{
+		OSFreeMem(pbValid);
+		OSFreeMem(psDevPAddr);
+	}
 
 	/* Flush TLB for PTs*/
 	psMMUContext->psDevNode->pfnMMUCacheInvalidate(psMMUContext->psDevNode,
@@ -2941,10 +3064,23 @@ MMU_MapPMR (MMU_CONTEXT *psMMUContext,
 	PDUMPCOMMENT("Wired up %d Page Table entries (out of %d)", ui32MappedCount, i);
 #endif /*PDUMP*/
 
+	return PVRSRV_OK;
+
+e3:
+	if (psLevel != NULL)
+	{
+		_MMU_UnmapCPUVAddr( &(psLevel->sMemDesc) );
+	}
+
+#if defined(DEBUG)
+e2:
+#endif
+	MMU_UnmapPages(psMMUContext, 0, sDevVAddrBase, i, NULL, uiLog2PageSize, IMG_FALSE);
 e1:
+	_MMU_PutPTConfig(psMMUContext, hPriv);
+
 	if (psDevPAddr != asDevPAddr)
 	{
-		/* uiCount modified, check against stack address */
 		OSFreeMem(pbValid);
 		OSFreeMem(psDevPAddr);
 	}
@@ -3188,6 +3324,8 @@ void MMU_CheckFaultAddress(MMU_CONTEXT *psMMUContext, IMG_DEV_VIRTADDR *psDevVAd
 	IMG_UINT32 ui32Log2PageSize;
 	DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf = g_pfnDumpDebugPrintf;
 
+	OSLockAcquire(psMMUContext->hLock);
+
 	/*
 		At this point we don't know the page size so assume it's 4K.
 		When we get the the PD level (MMU_LEVEL_2) we can check to see
@@ -3246,7 +3384,6 @@ void MMU_CheckFaultAddress(MMU_CONTEXT *psMMUContext, IMG_DEV_VIRTADDR *psDevVAd
 			}
 
 			_MMU_UnmapCPUVAddr(&psLevel->sMemDesc);
-			_MMU_LogPxEDump(psLevel, ui32PCIndex);
 
 			psLevel = psLevel->apsNextLevel[ui32PCIndex];
 			if (!psLevel)
@@ -3304,7 +3441,6 @@ void MMU_CheckFaultAddress(MMU_CONTEXT *psMMUContext, IMG_DEV_VIRTADDR *psDevVAd
 			}
 
 			_MMU_UnmapCPUVAddr(&psLevel->sMemDesc);
-			_MMU_LogPxEDump(psLevel, ui32PDIndex);
 
 			/*
 				We assumed the page size was 4K, now we have the actual size
@@ -3373,13 +3509,14 @@ void MMU_CheckFaultAddress(MMU_CONTEXT *psMMUContext, IMG_DEV_VIRTADDR *psDevVAd
 			}
 
 			_MMU_UnmapCPUVAddr(&psLevel->sMemDesc);
-			_MMU_LogPxEDump(psLevel, ui32PTIndex);
-			
+
 			break;
 			default:
 				PVR_LOG(("Unsupported MMU setup"));
 				break;
 	}
+
+	OSLockRelease(psMMUContext->hLock);
 }
 
 IMG_BOOL MMU_IsVDevAddrValid(MMU_CONTEXT *psMMUContext,
@@ -3394,6 +3531,8 @@ IMG_BOOL MMU_IsVDevAddrValid(MMU_CONTEXT *psMMUContext,
     IMG_BOOL bStatus = IMG_FALSE;
 
     _MMU_GetPTConfig(psMMUContext, uiLog2PageSize, &psConfig, &hPriv, &psDevVAddrConfig);
+
+    OSLockAcquire(psMMUContext->hLock);
 
     switch(psMMUContext->psDevAttrs->eTopLevel)
     {
@@ -3434,6 +3573,8 @@ IMG_BOOL MMU_IsVDevAddrValid(MMU_CONTEXT *psMMUContext,
             PVR_LOG(("MMU_IsVDevAddrValid: Unsupported MMU setup"));
             break;
     }
+
+    OSLockRelease(psMMUContext->hLock);
 
     _MMU_PutPTConfig(psMMUContext, hPriv);
 

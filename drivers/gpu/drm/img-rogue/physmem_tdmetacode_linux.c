@@ -122,7 +122,7 @@ _FreeTDMetaCodePageContainer(void *pvPagecontainer)
 
 	PhysHeapRelease(psPageContainer->psTDMetaCodePhysHeap);
 
-    PDumpPMRFree(psPageContainer->hPDumpAllocInfo);
+    PDumpFree(psPageContainer->hPDumpAllocInfo);
 
     OSFreeMem(psPageContainer);
 }

@@ -66,7 +66,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 #include "srvcore.h"
 #include "common_srvcore_bridge.h"
-#include "cache_defines.h"
 
 #if defined(MODULE_TEST)
 /************************************************************************/
@@ -154,11 +153,11 @@ PVRSRV_ERROR InitREGCONFIGBridge(void);
 PVRSRV_ERROR DeinitREGCONFIGBridge(void);
 PVRSRV_ERROR InitTIMERQUERYBridge(void);
 PVRSRV_ERROR DeinitTIMERQUERYBridge(void);
+PVRSRV_ERROR InitRGXKICKSYNCBridge(void);
+PVRSRV_ERROR DeinitRGXKICKSYNCBridge(void);
 #endif /* SUPPORT_RGX */
-#if (CACHEFLUSH_TYPE == CACHEFLUSH_GENERIC)
 PVRSRV_ERROR InitCACHEGENERICBridge(void);
 PVRSRV_ERROR DeinitCACHEGENERICBridge(void);
-#endif
 #if defined(SUPPORT_SECURE_EXPORT)
 PVRSRV_ERROR InitSMMBridge(void);
 PVRSRV_ERROR DeinitSMMBridge(void);
@@ -285,13 +284,11 @@ LinuxBridgeInit(void)
 	}
 #endif
 
-#if (CACHEFLUSH_TYPE == CACHEFLUSH_GENERIC)
 	eError = InitCACHEGENERICBridge();
 	if (eError != PVRSRV_OK)
 	{
 		return eError;
 	}
-#endif
 
 #if defined(SUPPORT_SECURE_EXPORT)
 	eError = InitSMMBridge();
@@ -418,6 +415,13 @@ LinuxBridgeInit(void)
 		return eError;
 	}
 
+	eError = InitRGXKICKSYNCBridge();
+	if (eError != PVRSRV_OK)
+	{
+		return eError;
+	}
+
+
 #endif /* SUPPORT_RGX */
 
 	return eError;
@@ -520,13 +524,11 @@ LinuxBridgeDeInit(void)
 	}
 #endif
 
-#if (CACHEFLUSH_TYPE == CACHEFLUSH_GENERIC)
 	eError = DeinitCACHEGENERICBridge();
 	if (eError != PVRSRV_OK)
 	{
 		return eError;
 	}
-#endif
 
 #if defined(SUPPORT_SECURE_EXPORT)
 	eError = DeinitSMMBridge();
@@ -636,6 +638,13 @@ LinuxBridgeDeInit(void)
 	{
 		return eError;
 	}
+
+	eError = DeinitRGXKICKSYNCBridge();
+	if (eError != PVRSRV_OK)
+	{
+		return eError;
+	}
+
 
 #endif /* SUPPORT_RGX */
 
@@ -876,6 +885,7 @@ int
 PVRSRV_MMap(struct file *pFile, struct vm_area_struct *ps_vma)
 {
 	CONNECTION_DATA *psConnection = LinuxConnectionFromFile(pFile);
+	IMG_HANDLE hSecurePMRHandle = (IMG_HANDLE)((uintptr_t)ps_vma->vm_pgoff);
 	PMR *psPMR;
 	PVRSRV_ERROR eError;
 
@@ -894,21 +904,13 @@ PVRSRV_MMap(struct file *pFile, struct vm_area_struct *ps_vma)
 	mutex_lock(&g_sMMapMutex);
 	PMRLock();
 
-#if defined(SUPPORT_DRM_DC_MODULE)
-	psPMR = PVRSRVGEMMMapLookupPMR(pFile, ps_vma);
-	if (!psPMR)
-#endif
+	eError = PVRSRVLookupHandle(psConnection->psHandleBase,
+								(void **)&psPMR,
+								hSecurePMRHandle,
+								PVRSRV_HANDLE_TYPE_PHYSMEM_PMR);
+	if (eError != PVRSRV_OK)
 	{
-		IMG_HANDLE hSecurePMRHandle = (IMG_HANDLE)((uintptr_t)ps_vma->vm_pgoff);
-
-		eError = PVRSRVLookupHandle(psConnection->psHandleBase,
-									(void **)&psPMR,
-									hSecurePMRHandle,
-									PVRSRV_HANDLE_TYPE_PHYSMEM_PMR);
-		if (eError != PVRSRV_OK)
-		{
-			goto e0;
-		}
+		goto e0;
 	}
 
 	/*

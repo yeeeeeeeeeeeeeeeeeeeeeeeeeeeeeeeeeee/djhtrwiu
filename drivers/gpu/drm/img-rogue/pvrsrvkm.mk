@@ -15,6 +15,7 @@ pvrsrvkm-y += \
  server_rgxcmp_bridge.o \
  server_rgxhwperf_bridge.o \
  server_rgxinit_bridge.o \
+ server_rgxkicksync_bridge.o \
  server_rgxta3d_bridge.o \
  server_rgxtq_bridge.o \
  server_smm_bridge.o \
@@ -22,6 +23,8 @@ pvrsrvkm-y += \
  server_sync_bridge.o \
  server_syncsexport_bridge.o \
  server_timerquery_bridge.o \
+ pvr_buffer_sync.o \
+ pvr_fence.o \
  cache_generic.o \
  connection_server.o \
  devicemem_heapcfg.o \
@@ -50,10 +53,12 @@ pvrsrvkm-y += \
  rgxfwutils.o \
  rgxhwperf.o \
  rgxinit.o \
+ rgxkicksync.o \
  rgxmem.o \
  rgxmmuinit.o \
  rgxpower.o \
  rgxregconfig.o \
+ rgxstartstop.o \
  rgxsync.o \
  rgxta3d.o \
  rgxtimecorr.o \
@@ -80,12 +85,8 @@ pvrsrvkm-y += \
  pvr_debug.o \
  pvr_debugfs.o \
  pvr_drm.o \
- pvr_drm_gem.o \
- pvr_drm_prime.o \
- pvr_linux_fence.o \
  devicemem.o \
  devicemem_utils.o \
- dllist.o \
  hash.o \
  htbuffer.o \
  ra.o \
@@ -96,16 +97,9 @@ pvrsrvkm-y += \
  mt8173/mt8173_mfgdvfs.o \
  mt8173/mt8173_mfgsys.o \
  mt8173/mt8173_sysconfig.o
-ifeq ($(CONFIG_POWERVR_ROGUE_DEBUG),y)
-pvrsrvkm-y += \
- client_devicememhistory_bridge.o \
- server_devicememhistory_bridge.o \
- client_ri_bridge.o \
- server_ri_bridge.o \
- devicemem_history_server.o \
- ri_server.o
-endif
+pvrsrvkm-$(CONFIG_DRM_POWERVR_ROGUE_DVFS) += \
+ pvr_dvfs_device.o \
+ pvr_dvfs_governor.o
 pvrsrvkm-$(CONFIG_X86) += osfunc_x86.o
-pvrsrvkm-$(CONFIG_ARM) += osfunc_arm.o
 pvrsrvkm-$(CONFIG_ARM64) += osfunc_arm64.o
 pvrsrvkm-$(CONFIG_EVENT_TRACING) += trace_events.o

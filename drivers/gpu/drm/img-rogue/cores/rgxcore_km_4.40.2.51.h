@@ -42,8 +42,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #ifndef _RGXCORE_KM_4_40_2_51_H_
 #define _RGXCORE_KM_4_40_2_51_H_
 
-/***** Automatically generated file (4/27/2015 2:03:35 PM): Do not edit manually ********************/
-/***** Timestamp:  (4/27/2015 2:03:35 PM)************************************************************/
+/***** Automatically generated file (5/18/2015 5:42:05 AM): Do not edit manually ********************/
+/***** Timestamp:  (5/18/2015 5:42:05 AM)************************************************************/
 /***** CS: @3254374 ******************************************************************/
 
 

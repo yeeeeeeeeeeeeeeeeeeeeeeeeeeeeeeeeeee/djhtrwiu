@@ -79,10 +79,6 @@ PVRSRV_ERROR SysInstallDeviceLISR(IMG_UINT32 ui32IRQ,
 				  IMG_HANDLE *phLISRData);
 
 PVRSRV_ERROR SysUninstallDeviceLISR(IMG_HANDLE hLISRData);
-
-#if defined(SUPPORT_DRM)
-IMG_BOOL SystemISRHandler(void *pvData);
-#endif
 #endif /* defined(SUPPORT_SYSTEM_INTERRUPT_HANDLING) */
 
 

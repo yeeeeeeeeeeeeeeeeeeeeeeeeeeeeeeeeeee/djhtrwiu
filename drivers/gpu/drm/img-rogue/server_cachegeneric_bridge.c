@@ -74,21 +74,39 @@ PVRSRVBridgeCacheOpQueue(IMG_UINT32 ui32DispatchTableEntry,
 					  PVRSRV_BRIDGE_OUT_CACHEOPQUEUE *psCacheOpQueueOUT,
 					 CONNECTION_DATA *psConnection)
 {
-
-	PVR_UNREFERENCED_PARAMETER(psConnection);
-
+	PMR * psPMRInt = NULL;
 
 
 
+
+
+
+
+				{
+					/* Look up the address from the handle */
+					psCacheOpQueueOUT->eError =
+						PVRSRVLookupHandle(psConnection->psHandleBase,
+											(void **) &psPMRInt,
+											psCacheOpQueueIN->hPMR,
+											PVRSRV_HANDLE_TYPE_PHYSMEM_PMR);
+					if(psCacheOpQueueOUT->eError != PVRSRV_OK)
+					{
+						goto CacheOpQueue_exit;
+					}
+				}
 
 
 	psCacheOpQueueOUT->eError =
 		CacheOpQueue(
+					psPMRInt,
+					psCacheOpQueueIN->uiOffset,
+					psCacheOpQueueIN->uiSize,
 					psCacheOpQueueIN->iuCacheOp);
 
 
 
 
+CacheOpQueue_exit:
 
 	return 0;
 }

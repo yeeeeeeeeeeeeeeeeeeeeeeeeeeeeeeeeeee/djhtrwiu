@@ -539,6 +539,13 @@ PMRRefPMR(PMR *psPMR);
 extern PVRSRV_ERROR
 PMRUnrefPMR(PMR *psPMR);
 
+/*
+ * PMRUnrefUnlockPMR()
+ *
+ * Same as above but also unlocks the PMR.
+ */
+extern PVRSRV_ERROR
+PMRUnrefUnlockPMR(PMR *psPMR);
 
 /*
  * PMR_Flags()
@@ -550,9 +557,12 @@ PMRUnrefPMR(PMR *psPMR);
  * Returns the flags as specified on the PMR.  The flags are to be
  * interpreted as mapping permissions
  */
-extern PVRSRV_ERROR
-PMR_Flags(const PMR *psPMR,
-          PMR_FLAGS_T *puiMappingFlags);
+extern PMR_FLAGS_T
+PMR_Flags(const PMR *psPMR);
+
+extern IMG_BOOL
+PMR_IsSparse(const PMR *psPMR);
+
 
 
 extern PVRSRV_ERROR

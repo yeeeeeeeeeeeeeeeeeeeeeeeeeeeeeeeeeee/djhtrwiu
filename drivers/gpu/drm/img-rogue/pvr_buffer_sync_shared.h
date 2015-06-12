@@ -1,6 +1,8 @@
 /*************************************************************************/ /*!
 @File
+@Title          PVR buffer sync shared
 @Copyright      Copyright (c) Imagination Technologies Ltd. All Rights Reserved
+@Description    Shared definitions between client and server
 @License        Dual MIT/GPLv2
 
 The contents of this file are subject to the MIT license as set out below.
@@ -39,14 +41,12 @@ IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
 CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
-#ifndef _CACHE_DEFINES_H_
+#ifndef __PVR_BUFFER_SYNC_SHARED_H__
+#define __PVR_BUFFER_SYNC_SHARED_H__
 
-#define CACHEFLUSH_GENERIC	1
-#define CACHEFLUSH_X86		2
+#define PVR_BUFFER_FLAG_READ		(1 << 0)
+#define PVR_BUFFER_FLAG_WRITE		(1 << 1)
+#define PVR_BUFFER_FLAG_MASK		(PVR_BUFFER_FLAG_READ | \
+									 PVR_BUFFER_FLAG_WRITE)
 
-#if CACHEFLUSH_TYPE == 0
-#error Unknown cache flush type, please addd to cache_defines.h
-#endif
-
-#endif	/* _CACHE_DEFINES_H_ */
-
+#endif /* __PVR_BUFFER_SYNC_SHARED_H__ */

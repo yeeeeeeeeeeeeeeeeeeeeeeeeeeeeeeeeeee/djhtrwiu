@@ -73,8 +73,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define PVRSRV_BRIDGE_RGXTA3D_RGXSETRENDERCONTEXTPRIORITY			PVRSRV_BRIDGE_RGXTA3D_CMD_FIRST+15
 #define PVRSRV_BRIDGE_RGXTA3D_RGXGETLASTRENDERCONTEXTRESETREASON			PVRSRV_BRIDGE_RGXTA3D_CMD_FIRST+16
 #define PVRSRV_BRIDGE_RGXTA3D_RGXGETPARTIALRENDERCOUNT			PVRSRV_BRIDGE_RGXTA3D_CMD_FIRST+17
-#define PVRSRV_BRIDGE_RGXTA3D_RGXKICKSYNCTA			PVRSRV_BRIDGE_RGXTA3D_CMD_FIRST+18
-#define PVRSRV_BRIDGE_RGXTA3D_CMD_LAST			(PVRSRV_BRIDGE_RGXTA3D_CMD_FIRST+18)
+#define PVRSRV_BRIDGE_RGXTA3D_CMD_LAST			(PVRSRV_BRIDGE_RGXTA3D_CMD_FIRST+17)
 
 
 /*******************************************
@@ -398,27 +397,31 @@ typedef struct PVRSRV_BRIDGE_IN_RGXKICKTA3D_TAG
 {
 	IMG_HANDLE hRenderContext;
 	IMG_UINT32 ui32ClientTAFenceCount;
-	PRGXFWIF_UFO_ADDR * psClientTAFenceUFOAddress;
+	IMG_HANDLE * phClientTAFenceSyncPrimBlock;
+	IMG_UINT32 * pui32ClientTAFenceSyncOffset;
 	IMG_UINT32 * pui32ClientTAFenceValue;
 	IMG_UINT32 ui32ClientTAUpdateCount;
-	PRGXFWIF_UFO_ADDR * psClientTAUpdateUFOAddress;
+	IMG_HANDLE * phClientTAUpdateSyncPrimBlock;
+	IMG_UINT32 * pui32ClientTAUpdateSyncOffset;
 	IMG_UINT32 * pui32ClientTAUpdateValue;
 	IMG_UINT32 ui32ServerTASyncPrims;
 	IMG_UINT32 * pui32ServerTASyncFlags;
 	IMG_HANDLE * phServerTASyncs;
 	IMG_UINT32 ui32Client3DFenceCount;
-	PRGXFWIF_UFO_ADDR * psClient3DFenceUFOAddress;
+	IMG_HANDLE * phClient3DFenceSyncPrimBlock;
+	IMG_UINT32 * pui32Client3DFenceSyncOffset;
 	IMG_UINT32 * pui32Client3DFenceValue;
 	IMG_UINT32 ui32Client3DUpdateCount;
-	PRGXFWIF_UFO_ADDR * psClient3DUpdateUFOAddress;
+	IMG_HANDLE * phClient3DUpdateSyncPrimBlock;
+	IMG_UINT32 * pui32Client3DUpdateSyncOffset;
 	IMG_UINT32 * pui32Client3DUpdateValue;
 	IMG_UINT32 ui32Server3DSyncPrims;
 	IMG_UINT32 * pui32Server3DSyncFlags;
 	IMG_HANDLE * phServer3DSyncs;
-	PRGXFWIF_UFO_ADDR sPRFenceUFOAddress;
+	IMG_HANDLE hPRFenceUFOSyncPrimBlock;
+	IMG_UINT32 ui32FRFenceUFOSyncOffset;
 	IMG_UINT32 ui32FRFenceValue;
-	IMG_UINT32 ui32NumCheckFenceFDs;
-	IMG_INT32 * pi32CheckFenceFDs;
+	IMG_INT32 i32CheckFenceFD;
 	IMG_INT32 i32UpdateTimelineFD;
 	IMG_CHAR * puiUpdateFenceName;
 	IMG_UINT32 ui32TACmdSize;
@@ -440,6 +443,9 @@ typedef struct PVRSRV_BRIDGE_IN_RGXKICKTA3D_TAG
 	IMG_HANDLE hSBuffer;
 	IMG_BOOL bbCommitRefCountsTA;
 	IMG_BOOL bbCommitRefCounts3D;
+	IMG_UINT32 ui32SyncPMRCount;
+	IMG_UINT32 * pui32SyncPMRFlags;
+	IMG_HANDLE * phSyncPMRs;
 } __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXKICKTA3D;
 
 
@@ -489,6 +495,7 @@ typedef struct PVRSRV_BRIDGE_IN_RGXGETLASTRENDERCONTEXTRESETREASON_TAG
 typedef struct PVRSRV_BRIDGE_OUT_RGXGETLASTRENDERCONTEXTRESETREASON_TAG
 {
 	IMG_UINT32 ui32LastResetReason;
+	IMG_UINT32 ui32LastResetJobRef;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXGETLASTRENDERCONTEXTRESETREASON;
 
@@ -511,49 +518,6 @@ typedef struct PVRSRV_BRIDGE_OUT_RGXGETPARTIALRENDERCOUNT_TAG
 	IMG_UINT32 ui32NumPartialRenders;
 	PVRSRV_ERROR eError;
 } __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXGETPARTIALRENDERCOUNT;
-
-
-
-/*******************************************
-            RGXKickSyncTA          
- *******************************************/
-
-/* Bridge in structure for RGXKickSyncTA */
-typedef struct PVRSRV_BRIDGE_IN_RGXKICKSYNCTA_TAG
-{
-	IMG_HANDLE hRenderContext;
-	IMG_UINT32 ui32ClientTAFenceCount;
-	PRGXFWIF_UFO_ADDR * psClientTAFenceUFOAddress;
-	IMG_UINT32 * pui32ClientTAFenceValue;
-	IMG_UINT32 ui32ClientTAUpdateCount;
-	PRGXFWIF_UFO_ADDR * psClientTAUpdateUFOAddress;
-	IMG_UINT32 * pui32ClientTAUpdateValue;
-	IMG_UINT32 ui32ServerTASyncPrims;
-	IMG_UINT32 * pui32ServerTASyncFlags;
-	IMG_HANDLE * phServerTASyncs;
-	IMG_UINT32 ui32Client3DFenceCount;
-	PRGXFWIF_UFO_ADDR * psClient3DFenceUFOAddress;
-	IMG_UINT32 * pui32Client3DFenceValue;
-	IMG_UINT32 ui32Client3DUpdateCount;
-	PRGXFWIF_UFO_ADDR * psClient3DUpdateUFOAddress;
-	IMG_UINT32 * pui32Client3DUpdateValue;
-	IMG_UINT32 ui32Server3DSyncPrims;
-	IMG_UINT32 * pui32Server3DSyncFlags;
-	IMG_HANDLE * phServer3DSyncs;
-	IMG_UINT32 ui32NumCheckFenceFDs;
-	IMG_INT32 * pi32CheckFenceFDs;
-	IMG_INT32 i32UpdateTimelineFD;
-	IMG_CHAR * puiUpdateFenceName;
-	IMG_BOOL bbPDumpContinuous;
-} __attribute__((packed)) PVRSRV_BRIDGE_IN_RGXKICKSYNCTA;
-
-
-/* Bridge out structure for RGXKickSyncTA */
-typedef struct PVRSRV_BRIDGE_OUT_RGXKICKSYNCTA_TAG
-{
-	IMG_INT32 i32UpdateFenceFD;
-	PVRSRV_ERROR eError;
-} __attribute__((packed)) PVRSRV_BRIDGE_OUT_RGXKICKSYNCTA;
 
 
 

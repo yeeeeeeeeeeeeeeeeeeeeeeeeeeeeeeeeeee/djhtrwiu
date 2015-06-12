@@ -577,7 +577,8 @@ _UnrefAndMaybeDestroy(PMR *psPMR)
 
 static IMG_BOOL _PMRIsSparse(const PMR *psPMR)
 {
-	if (psPMR->psMappingTable->ui32NumVirtChunks == psPMR->psMappingTable->ui32NumPhysChunks)
+	if ((psPMR->psMappingTable->ui32NumVirtChunks == psPMR->psMappingTable->ui32NumPhysChunks) && \
+			(psPMR->psMappingTable->ui32NumVirtChunks == 1))
 	{
 		return IMG_FALSE;
 	}
@@ -1125,7 +1126,7 @@ _PMRAcquireKernelMappingData(PMR *psPMR,
     }
     PVR_ASSERT (psPMR->psFuncTab->pfnReleaseKernelMappingData != NULL);
 
-    PMR_Flags(psPMR, &ulFlags);
+    ulFlags = PMR_Flags(psPMR);
 
     eError = psPMR->psFuncTab->pfnAcquireKernelMappingData(psPMR->pvFlavourData,
                                                            uiLogicalOffset,
@@ -1344,9 +1345,7 @@ _PMR_ReadBytesPhysical(PMR *psPMR,
 
         IMG_HANDLE hKernelMappingHandle;
         IMG_UINT8 *pcKernelAddress;
-        PMR_FLAGS_T ulFlags;
-
-        PMR_Flags(psPMR, &ulFlags);
+        PMR_FLAGS_T ulFlags = PMR_Flags(psPMR);
 
         eError = psPMR->psFuncTab->pfnAcquireKernelMappingData(psPMR->pvFlavourData,
                                                                (size_t) uiPhysicalOffset,
@@ -1501,9 +1500,7 @@ _PMR_WriteBytesPhysical(PMR *psPMR,
 
         IMG_HANDLE hKernelMappingHandle;
         IMG_UINT8 *pcKernelAddress;
-        PMR_FLAGS_T ulFlags;
-
-        PMR_Flags(psPMR, &ulFlags);
+        PMR_FLAGS_T ulFlags = PMR_Flags(psPMR);
 
         eError = psPMR->psFuncTab->pfnAcquireKernelMappingData(psPMR->pvFlavourData,
                                                                (size_t) uiPhysicalOffset,
@@ -1562,7 +1559,7 @@ PMR_WriteBytes(PMR *psPMR,
 	/* FIXME: When we honour CPU mapping flags remove the #if 0*/
 	#if 0
 	/* Check that writes are allowed */
-	PMR_Flags(psPMR, &uiFlags);
+    uiFlags = PMR_Flags(psPMR);
 	if (!(uiFlags & PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE))
 	{
 		return PVRSRV_ERROR_PMR_NOT_PERMITTED;
@@ -1663,14 +1660,31 @@ PMRUnrefPMR(PMR *psPMR)
     return PVRSRV_OK;
 }
 
-PVRSRV_ERROR
-PMR_Flags(const PMR *psPMR,
-          PMR_FLAGS_T *puiPMRFlags)
+extern PVRSRV_ERROR
+PMRUnrefUnlockPMR(PMR *psPMR)
+{
+	PMRUnlockSysPhysAddresses(psPMR);
+
+	PMRUnrefPMR(psPMR);
+
+	return PVRSRV_OK;
+}
+
+PMR_FLAGS_T
+PMR_Flags(const PMR *psPMR)
 {
     PVR_ASSERT(psPMR != NULL);
 
-    *puiPMRFlags = psPMR->uiFlags;
-    return PVRSRV_OK;
+    return psPMR->uiFlags;
+}
+
+IMG_BOOL
+PMR_IsSparse(const PMR *psPMR)
+{
+    PVR_ASSERT(psPMR != NULL);
+
+    return _PMRIsSparse(psPMR);
+
 }
 
 PVRSRV_ERROR
@@ -2302,9 +2316,7 @@ PMRPDumpSaveToFile(const PMR *psPMR,
 void *PMRGetPrivateDataHack(const PMR *psPMR,
                                 const PMR_IMPL_FUNCTAB *psFuncTab)
 {
-    PVR_ASSERT(psFuncTab == psPMR->psFuncTab);
-
-    return psPMR->pvFlavourData;
+    return (psFuncTab == psPMR->psFuncTab) ? psPMR->pvFlavourData : NULL;
 }
 
 PVRSRV_ERROR
@@ -2377,11 +2389,9 @@ PMRWritePMPageList(/* Target PMR, offset, and length */
     }
 
     /* the PMR into which we are writing must not be user CPU mappable: */
-    eError = PMR_Flags(psPageListPMR, &uiFlags);
-    if ((eError != PVRSRV_OK) ||
-		((uiFlags & (PVRSRV_MEMALLOCFLAG_CPU_READABLE | PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE)) != 0))
+    uiFlags = PMR_Flags(psPageListPMR);
+    if ((uiFlags & (PVRSRV_MEMALLOCFLAG_CPU_READABLE | PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE)) != 0)
     {
-		PVR_DPF((PVR_DBG_ERROR, "eError = %d", eError));
 		PVR_DPF((PVR_DBG_ERROR, "masked flags = 0x%08x", (uiFlags & (PVRSRV_MEMALLOCFLAG_CPU_READABLE | PVRSRV_MEMALLOCFLAG_CPU_WRITEABLE))));
 		PVR_DPF((PVR_DBG_ERROR, "Page list PMR allows CPU mapping (0x%08x)", uiFlags));
 		eError = PVRSRV_ERROR_DEVICEMEM_INVALID_PMR_FLAGS;
@@ -2406,6 +2416,7 @@ PMRWritePMPageList(/* Target PMR, offset, and length */
 	if (psPageList == NULL)
 	{
 		PVR_DPF((PVR_DBG_ERROR, "Failed to allocate PMR page list"));
+		eError = PVRSRV_ERROR_OUT_OF_MEMORY;
 		goto e0;
 	}
 	psPageList->psReferencePMR = psReferencePMR;
