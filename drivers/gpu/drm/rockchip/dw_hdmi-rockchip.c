@@ -150,6 +150,10 @@ static const struct dw_hdmi_mpll_config rockchip_mpll_cfg[] = {
 			{ 0x0051, 0x0002}
 		},
 	}, {
+		118963000, {
+			{ 0x0051, 0x0002}
+		},
+	}, {
 		119000000, {
 			{ 0x0051, 0x0002}
 		},
@@ -280,6 +284,8 @@ dw_hdmi_rockchip_encoder_mode_fixup(struct drm_encoder *encoder,
 		adj_mode->clock = 136800;
 	if (adj_mode->clock == 146250)
 		adj_mode->clock = 146200;
+	if (adj_mode->clock == 118963)
+		adj_mode->clock = 119000;
 
 	return true;
 }
