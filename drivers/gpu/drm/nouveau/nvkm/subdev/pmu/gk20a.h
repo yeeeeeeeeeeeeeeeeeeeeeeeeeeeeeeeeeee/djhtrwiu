@@ -25,6 +25,7 @@
 #define GK20A_PMU_UCODE_NB_MAX_DATE_LENGTH  64
 #define GK20A_PMU_TRACE_BUFSIZE             0x4000
 #define GK20A_PMU_DMEM_BLKSIZE2		    8
+#define PMU_QUEUE_COUNT  5
 
 #define PMU_UNIT_REWIND		(0x00)
 #define PMU_UNIT_PG		(0x03)
@@ -34,14 +35,207 @@
 #define PMU_UNIT_RC		(0x1F)
 #define PMU_UNIT_NULL		(0x20)
 #define PMU_UNIT_END		(0x23)
+
 #define PMU_UNIT_TEST_START	(0xFE)
 #define PMU_UNIT_END_SIM	(0xFF)
 #define PMU_UNIT_TEST_END	(0xFF)
 
 #define PMU_UNIT_ID_IS_VALID(id)		\
 		(((id) < PMU_UNIT_END) || ((id) >= PMU_UNIT_TEST_START))
+
+#define PMU_DMEM_ALLOC_ALIGNMENT	(32)
 #define PMU_DMEM_ALIGNMENT		(4)
 #define PMU_QUEUE_COUNT  5
+
+#define PMU_CMD_FLAGS_PMU_MASK		(0xF0)
+
+#define PMU_CMD_FLAGS_STATUS		BIT(0)
+#define PMU_CMD_FLAGS_INTR		BIT(1)
+#define PMU_CMD_FLAGS_EVENT		BIT(2)
+#define PMU_CMD_FLAGS_WATERMARK		BIT(3)
+
+/*header structure for pmu cmd that we send or pmu msg that we receive*/
+struct pmu_hdr {
+/*component in PMU to which cmd is sent or msg is received*/
+	u8 unit_id;
+/*total size of pmu cmd or pmu msg*/
+	u8 size;
+/*flag to indicate type of msg/cmd*/
+	u8 ctrl_flags;
+/*sequence id to match a pmu msg to pmu cmd*/
+	u8 seq_id;
+};
+
+struct pmu_mem_gk20a {
+	u32 dma_base;
+	u8  dma_offset;
+	u8  dma_idx;
+	u16 fb_size;
+};
+
+/*struct defining a chunk of PMU dmem*/
+struct pmu_dmem {
+	u16 size;
+	u32 offset;
+};
+
+#define PMU_MSG_HDR_SIZE	sizeof(struct pmu_hdr)
+#define PMU_CMD_HDR_SIZE	sizeof(struct pmu_hdr)
+
+
+struct pmu_allocation_gk20a {
+	struct {
+		struct pmu_dmem dmem;
+		struct pmu_mem_gk20a fb;
+	} alloc;
+};
+
+#define PMU_INIT_MSG_TYPE_PMU_INIT 0
+
+/*struct to contain PMU init msg format*/
+struct pmu_init_msg_pmu_gk20a {
+	u8 msg_type;
+	u8 pad;
+	u16  os_debug_entry_point;
+
+	struct {
+		u16 size;
+		u16 offset;
+		u8  index;
+		u8  pad;
+	} queue_info[PMU_QUEUE_COUNT];
+
+	u16 sw_managed_area_offset;
+	u16 sw_managed_area_size;
+};
+
+struct pmu_init_msg {
+	union {
+		u8 msg_type;
+		struct pmu_init_msg_pmu_gk20a pmu_init_gk20a;
+	};
+};
+
+#define PMU_RC_MSG_TYPE_UNHANDLED_CMD	0
+
+
+struct pmu_rc_msg_unhandled_cmd {
+	u8 msg_type;
+	u8 unit_id;
+};
+
+struct pmu_rc_msg {
+	u8 msg_type;
+	struct pmu_rc_msg_unhandled_cmd unhandled_cmd;
+};
+
+struct pmu_perfmon_cmd {
+	union {
+		u8 cmd_type;
+	};
+};
+
+/*Struct to contain PMU cmd format*/
+struct pmu_cmd {
+	struct pmu_hdr hdr;
+	union {
+		struct pmu_perfmon_cmd perfmon;
+	} cmd;
+};
+
+/*Struct to contain PMU generic msg format*/
+struct pmu_msg {
+	struct pmu_hdr hdr;
+	union {
+		struct pmu_init_msg init;
+		struct pmu_rc_msg rc;
+	} msg;
+};
+
+/* write by sw, read by pmu, protected by sw mutex lock High Prio Q*/
+#define PMU_COMMAND_QUEUE_HPQ		0
+/* write by sw, read by pmu, protected by sw mutex lock Low Prio Q*/
+#define PMU_COMMAND_QUEUE_LPQ		1
+/* write by pmu, read by sw, accessed by interrupt handler, no lock */
+#define PMU_MESSAGE_QUEUE		4
+
+
+#define PMU_IS_COMMAND_QUEUE(id)	\
+		((id)  < PMU_MESSAGE_QUEUE)
+
+#define PMU_IS_SW_COMMAND_QUEUE(id)	\
+		(((id) == PMU_COMMAND_QUEUE_HPQ) || \
+		 ((id) == PMU_COMMAND_QUEUE_LPQ))
+
+#define  PMU_IS_MESSAGE_QUEUE(id)	\
+		((id) == PMU_MESSAGE_QUEUE)
+
+#define QUEUE_SET		(true)
+	/*todo find how to get cpu_pa*/
+#define QUEUE_GET		(false)
+
+#define QUEUE_ALIGNMENT		(4)
+
+#define PMU_PGENG_GR_BUFFER_IDX_INIT	(0)
+#define PMU_PGENG_GR_BUFFER_IDX_ZBC	(1)
+#define PMU_PGENG_GR_BUFFER_IDX_FECS	(2)
+
+enum {
+	PMU_DMAIDX_UCODE         = 0,
+	PMU_DMAIDX_VIRT          = 1,
+	PMU_DMAIDX_PHYS_VID      = 2,
+	PMU_DMAIDX_PHYS_SYS_COH  = 3,
+	PMU_DMAIDX_PHYS_SYS_NCOH = 4,
+	PMU_DMAIDX_RSVD          = 5,
+	PMU_DMAIDX_PELPG         = 6,
+	PMU_DMAIDX_END           = 7
+};
+
+#define PMU_INVALID_MUTEX_OWNER_ID	(0)
+
+struct pmu_mutex {
+	u32 id;
+	u32 index;
+	u32 ref_cnt;
+};
+
+
+#define PMU_INVALID_SEQ_DESC		(~0)
+
+#define PMU_MAX_NUM_SEQUENCES		(256)
+#define PMU_SEQ_BIT_SHIFT		(5)
+#define PMU_SEQ_TBL_SIZE	\
+		(PMU_MAX_NUM_SEQUENCES >> PMU_SEQ_BIT_SHIFT)
+
+enum {
+	PMU_SEQ_STATE_FREE = 0,
+	PMU_SEQ_STATE_PENDING,
+	PMU_SEQ_STATE_USED,
+	PMU_SEQ_STATE_CANCELLED
+};
+
+struct pmu_payload {
+	struct {
+		void *buf;
+		u32 offset;
+		u32 size;
+	} in, out;
+};
+
+typedef void (*pmu_callback)(struct nvkm_pmu *, struct pmu_msg *, void *,
+u32, u32);
+
+struct pmu_sequence {
+	u8 id;
+	u32 state;
+	u32 desc;
+	struct pmu_msg *msg;
+	struct pmu_allocation_gk20a in_gk20a;
+	struct pmu_allocation_gk20a out_gk20a;
+	u8 *out_payload;
+	pmu_callback callback;
+	void *cb_params;
+};
 
 struct pmu_buf_desc {
 	struct nvkm_gpuobj *obj;
@@ -53,13 +247,6 @@ struct nvkm_pmu_priv_vm {
 	struct nvkm_gpuobj *mem;
 	struct nvkm_gpuobj *pgd;
 	struct nvkm_vm *vm;
-};
-
-struct pmu_mem_gk20a {
-	u32 dma_base;
-	u8  dma_offset;
-	u8  dma_idx;
-	u16 fb_size;
 };
 
 struct gm20b_ctxsw_ucode_segment {
@@ -122,6 +309,16 @@ enum {
 	GK20A_PMU_DMAIDX_PHYS_SYS_COH	= 3,
 	GK20A_PMU_DMAIDX_PHYS_SYS_NCOH	= 4,
 };
+#define GK20A_IDLE_CHECK_DEFAULT		100 /* usec */
+#define GK20A_IDLE_CHECK_MAX		5000 /* usec */
+
+/*main struct allocator*/
+struct nvkm_pmu_allocator {
+	u32 base;			/* min value of this linear space */
+	u32 limit;			/* max value = limit - 1 */
+	unsigned long *bitmap;		/* bitmap */
+};
+
 /*
  * bl_code_off        - Offset of code section in the image
  * bl_code_size          - Size of code section in the image
@@ -218,93 +415,74 @@ struct gm20b_acr {
 	const struct firmware *pmu_desc;
 };
 
+struct pmu_queue {
+
+	/* used by hw, for BIOS/SMI queue */
+	u32 mutex_id;
+	u32 mutex_lock;
+	/* used by sw, for LPQ/HPQ queue */
+	struct mutex mutex;
+
+	/* current write position */
+	u32 position;
+	/* physical dmem offset where this queue begins */
+	u32 offset;
+	/* logical queue identifier */
+	u32 id;
+	/* physical queue index */
+	u32 index;
+	/* in bytes */
+	u32 size;
+
+	/* open-flag */
+	u32 oflag;
+	bool opened; /* opened implies locked */
+};
+
 struct gk20a_pmu_priv {
 	struct nvkm_pmu base;
 	struct nvkm_alarm alarm;
 	struct gm20b_acr acr;
+	int size_pmu;
 	struct gk20a_pmu_dvfs_data *data;
 	struct pmu_ucode_desc *desc;
 	struct pmu_buf_desc ucode;
 	u32 *ucode_image;
 	struct pmu_buf_desc trace_buf;
 	struct mutex pmu_copy_lock;
+	struct mutex pmu_seq_lock;
 	bool pmu_ready;
 	int pmu_state;
 	struct nvkm_pmu_priv_vm pmuvm;
 	struct gm20b_ctxsw_ucode_info ucode_info;
 	struct mutex isr_mutex;
 	bool isr_enabled;
+	u32 stat_dmem_offset;
+	struct nvkm_pmu_allocator dmem;
 	u8 pmu_mode;
 	u32 falcon_id;
+	struct pmu_queue queue[PMU_QUEUE_COUNT];
+	u32 next_seq_desc;
+	struct pmu_sequence *seq;
+	unsigned long pmu_seq_tbl[PMU_SEQ_TBL_SIZE];
+	struct pmu_mutex *mutex;
+	u32 mutex_cnt;
+	bool sw_ready;
+	bool initialized;
+	u32 sample_buffer;
+	bool buf_loaded;
+	void *pmu_chip_data;
 };
+
 /*Choices for pmu_state*/
 enum {
 	PMU_STATE_OFF,             /*0  PMU is off */
 	PMU_STATE_STARTING,        /*1  PMU is on, but not booted */
-	PMU_STATE_INIT_RECEIVED    /*2  PMU init message received */
+	PMU_STATE_INIT_RECEIVED,    /*2  PMU init message received */
 };
 
-/*pmu msg header*/
-struct pmu_hdr {
-	u8 unit_id;
-	u8 size;
-	u8 ctrl_flags;
-	u8 seq_id;
-};
-
-#define PMU_MSG_HDR_SIZE	sizeof(struct pmu_hdr)
-
-enum {
-	PMU_INIT_MSG_TYPE_PMU_INIT = 0,
-};
-
-/*pmu init msg format*/
-struct pmu_init_msg_pmu_gk20a {
-	u8 msg_type;
-	u8 pad;
-	u16  os_debug_entry_point;
-
-	struct {
-		u16 size;
-		u16 offset;
-		u8  index;
-		u8  pad;
-	} queue_info[PMU_QUEUE_COUNT];
-
-	u16 sw_managed_area_offset;
-	u16 sw_managed_area_size;
-};
-
-/*pmu init msg format*/
-struct pmu_init_msg {
-	union {
-		u8 msg_type;
-		struct pmu_init_msg_pmu_gk20a pmu_init_gk20a;
-	};
-};
-
-enum {
-	PMU_RC_MSG_TYPE_UNHANDLED_CMD = 0,
-};
-
-struct pmu_rc_msg_unhandled_cmd {
-	u8 msg_type;
-	u8 unit_id;
-};
-
-struct pmu_rc_msg {
-	u8 msg_type;
-	struct pmu_rc_msg_unhandled_cmd unhandled_cmd;
-};
-
-/*pmu generic msg format*/
-struct pmu_msg {
-	struct pmu_hdr hdr;
-	union {
-		struct pmu_init_msg init;
-		struct pmu_rc_msg rc;
-	} msg;
-};
+void
+pmu_seq_init(struct gk20a_pmu_priv *pmu);
 
 void
 gpu_obj_memwr(struct nvkm_gpuobj *ucodeobj, int offset, void *src, int size);
@@ -349,6 +527,8 @@ gk20a_pmu_intr(struct nvkm_subdev *subdev);
 void
 gk20a_pmu_process_message(struct work_struct *work);
 
+void
+nvkm_pmu_allocator_destroy(struct nvkm_pmu_allocator *allocator);
 
 #define to_gk20a_priv(ptr) container_of(ptr, struct gk20a_pmu_priv, base)
 

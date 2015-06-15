@@ -1514,7 +1514,7 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	struct nvkm_mc *pmc = nvkm_mc(ppmu);
 	struct gk20a_pmu_priv *pmu = to_gk20a_priv(ppmu);
 	struct gm20b_acr *acr = &pmu->acr;
-	int err;
+	int err, i;
 	struct pmu_cmdline_args_v1 args;
 
 	mutex_lock(&pmu->isr_mutex);
@@ -1557,7 +1557,28 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	args.falc_trace_dma_idx = GK20A_PMU_DMAIDX_VIRT;
 	gk20a_pmu_copy_to_dmem(pmu, acr->pmu_args,
 			(u8 *)(&args), sizeof(args), 0);
-	/*disable irqs for hs falcon booting as we will poll for halt*/
+
+	pmu->mutex_cnt = 0x00000010;
+	pmu->mutex = kzalloc(pmu->mutex_cnt *
+		sizeof(struct pmu_mutex), GFP_KERNEL);
+	if (!pmu->mutex) {
+		err = -ENOMEM;
+		nv_error(ppmu, "not enough space ENOMEM\n");
+	}
+
+	for (i = 0; i < pmu->mutex_cnt; i++) {
+		pmu->mutex[i].id    = i;
+		pmu->mutex[i].index = i;
+	}
+
+	pmu->seq = kzalloc(PMU_MAX_NUM_SEQUENCES *
+		sizeof(struct pmu_sequence), GFP_KERNEL);
+	if (!pmu->seq) {
+		err = -ENOMEM;
+		nv_error(ppmu, "not enough space ENOMEM\n");
+	}
+
+	pmu_seq_init(pmu);
 	mutex_lock(&pmu->isr_mutex);
 	gk20a_pmu_enable_irq(pmu, pmc, false);
 	pmu->isr_enabled = false;
@@ -1664,6 +1685,7 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 		0x00100ce4));
 	nv_debug(pmu, "sctl reg %x\n", nv_rd32(pmu, 0x0010a240));
 	priv->pmu_state = PMU_STATE_STARTING;
+
 	start_gm20b_pmu(pmu);
 
 	return 0;
@@ -1869,6 +1891,7 @@ gm20b_pmu_dtor(struct nvkm_object *object)
 	nvkm_gpuobj_ref(NULL, &pmu->acr.acr_ucode.obj);
 	nvkm_gpuobj_unmap(&pmu->acr.hsbl_ucode.vma);
 	nvkm_gpuobj_ref(NULL, &pmu->acr.hsbl_ucode.obj);
+	nvkm_pmu_allocator_destroy(&pmu->dmem);
 }
 
 static int
@@ -1885,6 +1908,7 @@ gm20b_pmu_init(struct nvkm_object *object) {
 
 	mutex_init(&priv->isr_mutex);
 	mutex_init(&priv->pmu_copy_lock);
+	mutex_init(&priv->pmu_seq_lock);
 	ppmu->secure_bootstrap = gm20b_boot_secure;
 	ppmu->fecs_secure_boot = true;
 	ppmu->gpccs_secure_boot = false;
