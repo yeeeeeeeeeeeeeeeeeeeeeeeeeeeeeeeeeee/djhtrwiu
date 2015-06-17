@@ -869,6 +869,7 @@
 	bus-width = <4>;
 	no-1-8-v;
 	keep-power-in-suspend;
+	ignore-pm-notify;
 	non-removable;
 	status = "okay";
 };
