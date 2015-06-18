@@ -120,16 +120,101 @@ struct pmu_rc_msg_unhandled_cmd {
 	u8 unit_id;
 };
 
-struct pmu_perfmon_cmd {
-	union {
-		u8 cmd_type;
-	};
-};
-
 struct pmu_rc_msg {
 	u8 msg_type;
 	struct pmu_rc_msg_unhandled_cmd unhandled_cmd;
 };
+
+/* PERFMON */
+#define PMU_DOMAIN_GROUP_PSTATE		0
+#define PMU_DOMAIN_GROUP_GPC2CLK	1
+#define PMU_DOMAIN_GROUP_NUM		2
+
+enum pmu_perfmon_cmd_start_fields {
+	COUNTER_ALLOC
+};
+
+#define PMU_PERFMON_PCT_TO_INC		58
+#define PMU_PERFMON_PCT_TO_DEC		23
+
+struct pmu_perfmon_counter_gk20a {
+	u8 index;
+	u8 flags;
+	u8 group_id;
+	u8 valid;
+	u16 upper_threshold; /* units of 0.01% */
+	u16 lower_threshold; /* units of 0.01% */
+};
+struct pmu_gk20a_data {
+	struct pmu_perfmon_counter_gk20a perfmon_counter_gk20a;
+	u32 perfmon_state_id[PMU_DOMAIN_GROUP_NUM];
+};
+
+#define PMU_PERFMON_FLAG_ENABLE_INCREASE	(0x00000001)
+#define PMU_PERFMON_FLAG_ENABLE_DECREASE	(0x00000002)
+#define PMU_PERFMON_FLAG_CLEAR_PREV		(0x00000004)
+
+/* PERFMON CMD */
+enum {
+	PMU_PERFMON_CMD_ID_START = 0,
+	PMU_PERFMON_CMD_ID_STOP  = 1,
+	PMU_PERFMON_CMD_ID_INIT  = 2
+};
+
+struct pmu_perfmon_cmd_start_gk20a {
+	u8 cmd_type;
+	u8 group_id;
+	u8 state_id;
+	u8 flags;
+	struct pmu_allocation_gk20a counter_alloc;
+};
+
+struct pmu_perfmon_cmd_stop {
+	u8 cmd_type;
+};
+
+struct pmu_perfmon_cmd_init_gk20a {
+	u8 cmd_type;
+	u8 to_decrease_count;
+	u8 base_counter_id;
+	u32 sample_period_us;
+	struct pmu_allocation_gk20a counter_alloc;
+	u8 num_counters;
+	u8 samples_in_moving_avg;
+	u16 sample_buffer;
+};
+
+struct pmu_perfmon_cmd {
+	union {
+		u8 cmd_type;
+		struct pmu_perfmon_cmd_start_gk20a start_gk20a;
+		struct pmu_perfmon_cmd_stop stop;
+		struct pmu_perfmon_cmd_init_gk20a init_gk20a;
+	};
+};
+
+/* PERFMON MSG */
+enum {
+	PMU_PERFMON_MSG_ID_INCREASE_EVENT = 0,
+	PMU_PERFMON_MSG_ID_DECREASE_EVENT = 1,
+	PMU_PERFMON_MSG_ID_INIT_EVENT     = 2,
+	PMU_PERFMON_MSG_ID_ACK            = 3
+};
+
+struct pmu_perfmon_msg_generic {
+	u8 msg_type;
+	u8 state_id;
+	u8 group_id;
+	u8 data;
+};
+
+struct pmu_perfmon_msg {
+	union {
+		u8 msg_type;
+		struct pmu_perfmon_msg_generic gen;
+	};
+};
+
 
 struct pmu_cmd {
 	struct pmu_hdr hdr;
@@ -142,6 +227,7 @@ struct pmu_msg {
 	struct pmu_hdr hdr;
 	union {
 		struct pmu_init_msg init;
+		struct pmu_perfmon_msg perfmon;
 		struct pmu_rc_msg rc;
 	} msg;
 };
@@ -470,7 +556,10 @@ struct gk20a_pmu_priv {
 	unsigned long pmu_seq_tbl[PMU_SEQ_TBL_SIZE];
 	struct pmu_mutex *mutex;
 	u32 mutex_cnt;
+	unsigned long perfmon_events_cnt;
+	bool perfmon_sampling_enabled;
 	bool sw_ready;
+	bool perfmon_ready;
 	bool initialized;
 	u32 sample_buffer;
 	bool buf_loaded;

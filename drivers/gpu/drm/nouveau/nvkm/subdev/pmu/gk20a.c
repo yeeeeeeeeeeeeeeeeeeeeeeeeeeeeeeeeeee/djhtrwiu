@@ -1332,38 +1332,138 @@ clean_up:
 	return false;
 }
 
-static int pmu_response_handle(struct gk20a_pmu_priv *pmu,
+static int
+pmu_perfmon_start_sampling(struct gk20a_pmu_priv *priv)
+{
+	struct nvkm_pmu *pmu = &priv->base;
+	struct pmu_cmd cmd;
+	struct pmu_payload payload;
+	u32 seq;
+	struct pmu_gk20a_data *pmugk20adata =
+				(struct pmu_gk20a_data *)priv->pmu_chip_data;
+	struct pmu_perfmon_counter_gk20a *perfcntrgk20a;
+
+	perfcntrgk20a = (struct pmu_perfmon_counter_gk20a *)&pmugk20adata->
+			perfmon_counter_gk20a;
+	/* PERFMON Start */
+	memset(&cmd, 0, sizeof(struct pmu_cmd));
+	cmd.hdr.unit_id = PMU_UNIT_PERFMON;
+	cmd.hdr.size = PMU_CMD_HDR_SIZE +
+		sizeof(struct pmu_perfmon_cmd_start_gk20a);
+	cmd.cmd.perfmon.start_gk20a.cmd_type = PMU_PERFMON_CMD_ID_START;
+	cmd.cmd.perfmon.start_gk20a.group_id = PMU_DOMAIN_GROUP_PSTATE;
+	cmd.cmd.perfmon.start_gk20a.state_id =
+		pmugk20adata->perfmon_state_id[PMU_DOMAIN_GROUP_PSTATE];
+	cmd.cmd.perfmon.start_gk20a.flags =
+		PMU_PERFMON_FLAG_ENABLE_INCREASE |
+		PMU_PERFMON_FLAG_ENABLE_DECREASE |
+		PMU_PERFMON_FLAG_CLEAR_PREV;
+
+	memset(&payload, 0, sizeof(struct pmu_payload));
+
+	perfcntrgk20a->lower_threshold = 1000;
+	perfcntrgk20a->lower_threshold = 1000;
+
+	perfcntrgk20a->valid = TRUE;
+
+	payload.in.buf = perfcntrgk20a;
+	payload.in.size = sizeof(struct pmu_perfmon_counter_gk20a);
+	payload.in.offset = offsetof(struct pmu_perfmon_cmd_start_gk20a,
+		counter_alloc);
+
+	nv_debug(pmu, "cmd post PMU_PERFMON_CMD_ID_START\n");
+	gk20a_pmu_cmd_post(pmu, &cmd, NULL, &payload, PMU_COMMAND_QUEUE_LPQ,
+			NULL, NULL, &seq, ~0);
+
+	return 0;
+}
+
+static int
+pmu_handle_perfmon_event(struct gk20a_pmu_priv *priv,
+			struct pmu_perfmon_msg *msg)
+{
+
+	struct nvkm_pmu *pmu = &priv->base;
+
+	switch (msg->msg_type) {
+	case PMU_PERFMON_MSG_ID_INCREASE_EVENT:
+		nv_debug(pmu, "perfmon increase event:\n"
+			"state_id %d, ground_id %d, pct %d\n",
+			msg->gen.state_id, msg->gen.group_id, msg->gen.data);
+		(priv->perfmon_events_cnt)++;
+		break;
+	case PMU_PERFMON_MSG_ID_DECREASE_EVENT:
+		nv_debug(pmu, "perfmon decrease event:\n"
+			"state_id %d, ground_id %d, pct %d\n",
+			msg->gen.state_id, msg->gen.group_id, msg->gen.data);
+		(priv->perfmon_events_cnt)++;
+		break;
+	case PMU_PERFMON_MSG_ID_INIT_EVENT:
+		priv->perfmon_ready = 1;
+		nv_debug(pmu, "perfmon init event\n");
+		break;
+	default:
+		break;
+	}
+
+	/* restart sampling */
+	if (priv->perfmon_sampling_enabled)
+		return pmu_perfmon_start_sampling(priv);
+	return 0;
+}
+
+static int
+pmu_handle_event(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
+{
+	int err = 0;
+	struct nvkm_pmu *pmu = &priv->base;
+
+	switch (msg->hdr.unit_id) {
+	case PMU_UNIT_PERFMON:
+		err = pmu_handle_perfmon_event(priv, &msg->msg.perfmon);
+		nv_debug(pmu, "init perfmon event generated\n");
+		break;
+	default:
+		nv_debug(pmu, "default event generated\n");
+		break;
+	}
+
+	return err;
+}
+
+static int
+pmu_response_handle(struct gk20a_pmu_priv *priv,
 			struct pmu_msg *msg)
 {
-	struct nvkm_pmu *ppmu = &pmu->base;
+	struct nvkm_pmu *pmu = &priv->base;
 	struct pmu_sequence *seq;
 	int ret = 0;
 
-	nv_debug(ppmu, "handling pmu response\n");
-	seq = &pmu->seq[msg->hdr.seq_id];
+	nv_debug(pmu, "handling pmu response\n");
+	seq = &priv->seq[msg->hdr.seq_id];
 	if (seq->state != PMU_SEQ_STATE_USED &&
 	    seq->state != PMU_SEQ_STATE_CANCELLED) {
-		nv_error(ppmu,
+		nv_error(pmu,
 			"msg for an unknown sequence %d", seq->id);
 		return -EINVAL;
 	}
 
 	if (msg->hdr.unit_id == PMU_UNIT_RC &&
 	    msg->msg.rc.msg_type == PMU_RC_MSG_TYPE_UNHANDLED_CMD) {
-		nv_error(ppmu,
+		nv_error(pmu,
 			"unhandled cmd: seq %d", seq->id);
 	} else if (seq->state != PMU_SEQ_STATE_CANCELLED) {
 		if (seq->msg) {
 			if (seq->msg->hdr.size >= msg->hdr.size) {
 				memcpy(seq->msg, msg, msg->hdr.size);
 				if (seq->out_gk20a.alloc.dmem.size != 0) {
-					gk20a_pmu_copy_from_dmem(pmu,
+					gk20a_pmu_copy_from_dmem(priv,
 					seq->out_gk20a.alloc.dmem.offset,
 					seq->out_payload,
 					seq->out_gk20a.alloc.dmem.size, 0);
 				}
 			} else {
-				nv_error(ppmu,
+				nv_error(pmu,
 					"sequence %d msg buffer too small",
 					seq->id);
 			}
@@ -1371,23 +1471,22 @@ static int pmu_response_handle(struct gk20a_pmu_priv *pmu,
 	} else
 		seq->callback = NULL;
 	if (seq->in_gk20a.alloc.dmem.size != 0)
-		pmu->dmem.free(&pmu->dmem,
+		priv->dmem.free(&priv->dmem,
 			seq->in_gk20a.alloc.dmem.offset,
 			seq->in_gk20a.alloc.dmem.size,
 			PMU_DMEM_ALLOC_ALIGNMENT);
 	if (seq->out_gk20a.alloc.dmem.size != 0)
-		pmu->dmem.free(&pmu->dmem,
+		priv->dmem.free(&priv->dmem,
 			seq->out_gk20a.alloc.dmem.offset,
 			seq->out_gk20a.alloc.dmem.size,
 			PMU_DMEM_ALLOC_ALIGNMENT);
 
 	if (seq->callback)
-		seq->callback(ppmu, msg, seq->cb_params, seq->desc, ret);
+		seq->callback(pmu, msg, seq->cb_params, seq->desc, ret);
 
-	pmu_seq_release(pmu, seq);
+	pmu_seq_release(priv, seq);
 
-	/* TBD: notify client waiting for available dmem */
-	nv_debug(ppmu, "pmu response processed\n");
+	nv_debug(pmu, "pmu response processed\n");
 
 	return 0;
 }
@@ -1396,7 +1495,8 @@ static int
 gk20a_pmu_process_init_msg(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
 {
 	struct pmu_init_msg_pmu_gk20a *init;
-	u32 tail, i;
+	u32 tail = 0, i;
+	struct pmu_gk20a_data *gk20adata;
 
 	tail = nv_rd32(priv, 0x0010a4cc);
 
@@ -1429,6 +1529,98 @@ gk20a_pmu_process_init_msg(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
 
 	priv->pmu_state = PMU_STATE_INIT_RECEIVED;
 	nv_debug(priv, "init msg processed\n");
+	gk20adata = kzalloc(sizeof(*gk20adata), GFP_KERNEL);
+	if (!gk20adata)
+		return -ENOMEM;
+
+	gk20adata->perfmon_counter_gk20a.index = 3;
+	gk20adata->perfmon_counter_gk20a.group_id = PMU_DOMAIN_GROUP_PSTATE;
+	priv->pmu_chip_data = (void *)gk20adata;
+
+	return 0;
+}
+
+static int
+pmu_init_perfmon(struct gk20a_pmu_priv *priv)
+{
+	struct nvkm_pmu *pmu = &priv->base;
+	struct pmu_cmd cmd;
+	struct pmu_payload payload;
+	u32 seq;
+	int err = 0;
+	struct pmu_gk20a_data *pmugk20adata = (struct pmu_gk20a_data *)
+			priv->pmu_chip_data;
+	struct pmu_perfmon_counter_gk20a *perfcntrgk20a;
+
+	perfcntrgk20a = (struct pmu_perfmon_counter_gk20a *)&pmugk20adata->
+			perfmon_counter_gk20a;
+	priv->perfmon_ready = 0;
+	/* use counter #3 for GR && CE2 busy cycles */
+	nv_wr32(pmu, 0x0010a504 + 3*16, 0x200001);
+
+	/* disable idle filtering for counters 3 and 6 */
+	nv_mask(pmu, 0x0010a50c + 3*16, 0x07, 0x02);
+
+	/* use counter #6 for total cycles */
+	nv_mask(pmu, 0x0010a50c + 6*16, 0x07, 0x03);
+
+	/*
+	 * We don't want to disturb counters #3 and #6, which are used by
+	 * perfmon task running in PMU, so we add wiring also
+	 * to counters #1 and #2 for exposing raw counter readings.
+	 */
+	nv_wr32(pmu, 0x0010a504 + 1*16, 0x200001);
+
+	nv_mask(pmu, 0x0010a50c + 1*16, 0x07, 0x02);
+
+	nv_mask(pmu, 0x0010a50c + 2*16, 0x07, 0x03);
+
+	if (!priv->sample_buffer)
+		err = priv->dmem.alloc(&priv->dmem,
+				      &priv->sample_buffer, 2 * sizeof(u16),
+				      PMU_DMEM_ALLOC_ALIGNMENT);
+	if (err) {
+		nv_error(pmu,
+			"failed to allocate perfmon sample buffer");
+		return -ENOMEM;
+	}
+
+	/* init PERFMON */
+	memset(&cmd, 0, sizeof(struct pmu_cmd));
+	cmd.hdr.unit_id = PMU_UNIT_PERFMON;
+	cmd.hdr.size = PMU_CMD_HDR_SIZE +
+		sizeof(struct pmu_perfmon_cmd_init_gk20a);
+	cmd.cmd.perfmon.cmd_type = PMU_PERFMON_CMD_ID_INIT;
+	/* buffer to save counter values for pmu perfmon */
+	cmd.cmd.perfmon.init_gk20a.sample_buffer = (u16)priv->sample_buffer;
+	/* number of sample periods below lower threshold
+	   before pmu triggers perfmon decrease event */
+	cmd.cmd.perfmon.init_gk20a.to_decrease_count = 15;
+	/* index of base counter, aka. always ticking counter */
+	cmd.cmd.perfmon.init_gk20a.base_counter_id = 6;
+	/* microseconds interval between pmu polls perf counters */
+	cmd.cmd.perfmon.init_gk20a.sample_period_us = 16700;
+	/* number of perfmon counters
+	   counter #3 (GR and CE2) for gk20a */
+	cmd.cmd.perfmon.init_gk20a.num_counters = 1;
+	/* moving average window for sample periods
+	   sample_period_us = 17 */
+	cmd.cmd.perfmon.init_gk20a.samples_in_moving_avg = 17;
+
+	memset(&payload, 0, sizeof(struct pmu_payload));
+	payload.in.buf = perfcntrgk20a;
+	payload.in.size = sizeof(struct pmu_perfmon_counter_gk20a);
+	payload.in.offset = offsetof(struct pmu_perfmon_cmd_start_gk20a,
+		counter_alloc);
+
+	nv_debug(pmu,
+		"payload in=%p, in_size=%d, in_offset=%d,\n"
+		"payload out=%p, out_size=%d, out_offset=%d",
+		&payload.in, payload.in.size, payload.in.offset,
+		&payload.out, payload.out.size, payload.out.offset);
+	nv_error(pmu, "cmd post PMU_PERFMON_CMD_ID_INIT\n");
+	gk20a_pmu_cmd_post(pmu, &cmd, NULL, &payload, PMU_COMMAND_QUEUE_LPQ,
+			NULL, NULL, &seq, ~0);
 
 	return 0;
 }
@@ -1446,6 +1638,7 @@ gk20a_pmu_process_message(struct work_struct *work)
 	if (unlikely(!priv->pmu_ready)) {
 		nv_debug(pmu, "processing init msg\n");
 		gk20a_pmu_process_init_msg(priv, &msg);
+		pmu_init_perfmon(priv);
 		mutex_unlock(&priv->isr_mutex);
 		gk20a_pmu_enable_irq(priv, pmc, true);
 		goto out;
@@ -1460,7 +1653,11 @@ gk20a_pmu_process_message(struct work_struct *work)
 				msg.hdr.ctrl_flags, msg.hdr.seq_id);
 
 		msg.hdr.ctrl_flags &= ~PMU_CMD_FLAGS_PMU_MASK;
-		pmu_response_handle(priv, &msg);
+
+		if (msg.hdr.ctrl_flags == PMU_CMD_FLAGS_EVENT)
+			pmu_handle_event(priv, &msg);
+		else
+			pmu_response_handle(priv, &msg);
 	}
 	mutex_unlock(&priv->isr_mutex);
 	gk20a_pmu_enable_irq(priv, pmc, true);
@@ -1534,6 +1731,8 @@ gk20a_init_pmu_setup_sw(struct gk20a_pmu_priv *priv)
 
 	INIT_WORK(&priv->base.recv.work, gk20a_pmu_process_message);
 	pmu_seq_init(priv);
+	if (IS_ENABLED(CONFIG_TEGRA_GK20A_PERFMON))
+		priv->perfmon_sampling_enabled = true;
 
 	ret = nvkm_gpuobj_new(nv_object(priv), NULL, GK20A_PMU_TRACE_BUFSIZE,
 					    0, 0, &priv->trace_buf.obj);
@@ -1564,7 +1763,6 @@ gk20a_pmu_bootstrap(struct gk20a_pmu_priv *priv)
 		0x1 << 30 |
 		0x20000000);
 
-	/* TBD: load all other surfaces */
 	cmdline_args.falc_trace_size = GK20A_PMU_TRACE_BUFSIZE;
 	cmdline_args.falc_trace_dma_base =
 			    lower_32_bits(priv->trace_buf.vma.offset >> 8);
@@ -1657,7 +1855,6 @@ gk20a_init_pmu_setup_hw1(struct gk20a_pmu_priv *priv, struct nvkm_mc *pmc)
 	nv_wr32(priv, 0x10a600 + 3 * 4, 0x4 | 0x1);
 	nv_wr32(priv, 0x10a600 + 4 * 4, 0x4 | 0x2);
 
-	/* TBD: load pmu ucode */
 	err = gk20a_pmu_bootstrap(priv);
 	if (err)
 		return err;

@@ -1559,6 +1559,9 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	gk20a_pmu_copy_to_dmem(pmu, acr->pmu_args,
 			(u8 *)(&args), sizeof(args), 0);
 
+	if (IS_ENABLED(CONFIG_TEGRA_GK20A_PERFMON))
+		pmu->perfmon_sampling_enabled = true;
+
 	pmu->mutex_cnt = 0x00000010;
 	pmu->mutex = kzalloc(pmu->mutex_cnt *
 		sizeof(struct pmu_mutex), GFP_KERNEL);
