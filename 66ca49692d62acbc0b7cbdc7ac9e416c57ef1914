@@ -22,6 +22,23 @@
       "revId": "66ca49692d62acbc0b7cbdc7ac9e416c57ef1914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e700ec3_ee5ba302",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-18T23:44:03Z",
+      "side": 1,
+      "message": "I think you may want to put the:\n\n device_set_wakeup_capable(\u0026dev-\u003edev, true);\n\ncall here.  In usb_add_hcd() (which is called by dwc2_hcd_init()) it checks \"device_can_wakeup(hcd-\u003eself.controller)\".  It only uses it for a debug printout, but nice to have that right...",
+      "revId": "66ca49692d62acbc0b7cbdc7ac9e416c57ef1914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
