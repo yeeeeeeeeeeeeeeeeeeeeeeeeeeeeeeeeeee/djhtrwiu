@@ -19,6 +19,7 @@
 
 #include <linux/kernel.h>
 #include <linux/clk.h>
+#include <linux/clk-provider.h>
 #include <linux/clk/tegra.h>
 #include <linux/debugfs.h>
 #include <linux/delay.h>
@@ -458,6 +459,9 @@ static struct pmc_lp0_wakeup tegra_lp0_wakeup;
 static u32 io_dpd_reg, io_dpd2_reg;
 #endif
 
+static struct clk **pmc_clk_cache;
+static struct reset_control **pmc_rst_cache;
+
 static struct tegra_pmc *pmc = &(struct tegra_pmc) {
 	.base = NULL,
 	.suspend_mode = TEGRA_SUSPEND_NONE,
@@ -669,6 +673,9 @@ static int tegra_powergate_sequence_power_up(int id)
 			clk_disable_unprepare(pg_clk->clk);
 	}
 	mutex_unlock(&pmc->powergates_lock);
+
+	pmc_clk_cache[id] = clk;
+	pmc_rst_cache[id] = rst;
 
 	return ret;
 
@@ -930,15 +937,16 @@ static int powergate_show(struct seq_file *s, void *data)
 {
 	unsigned int i;
 
-	seq_printf(s, " powergate powered count\n");
-	seq_printf(s, "------------------------\n");
+	seq_printf(s, "id powergate powered count\n");
+	seq_printf(s, "--------------------------\n");
+	seq_printf(s, "--------------------\n");
 
 	mutex_lock(&pmc->powergates_lock);
 	for (i = 0; i < pmc->soc->num_powergates; i++) {
 		if (!pmc->soc->powergates[i])
 			continue;
 
-		seq_printf(s, " %9s %7s %5u\n", pmc->soc->powergates[i],
+		seq_printf(s, "%2d %9s %7s %5u\n", i, pmc->soc->powergates[i],
 			   tegra_powergate_is_powered(i) ? "yes" : "no",
 			   pmc->powergate_count[i]);
 	}
@@ -959,6 +967,33 @@ static const struct file_operations powergate_fops = {
 	.release = single_release,
 };
 
+static int powergate_toggle_op(void *data, u64 id)
+{
+	int status = tegra_powergate_is_powered(id);
+	if (status < 0)
+		return status;
+
+
+	if (pmc_clk_cache[id]) {
+		if (status)
+			tegra_powergate_sequence_power_down(id,
+					pmc_clk_cache[id], pmc_rst_cache[id]);
+		else
+			tegra_powergate_sequence_power_up(id,
+					pmc_clk_cache[id], pmc_rst_cache[id]);
+	} else {
+		if (status)
+			return tegra_powergate_power_off(id);
+		else
+			return tegra_powergate_power_on(id);
+	}
+	return 0;
+}
+
+
+DEFINE_SIMPLE_ATTRIBUTE(powergate_toggle_fops, NULL, powergate_toggle_op,
+			"%llu\n");
+
 static int tegra_powergate_debugfs_init(void)
 {
 	struct dentry *d;
@@ -967,6 +1002,10 @@ static int tegra_powergate_debugfs_init(void)
 				&powergate_fops);
 	if (!d)
 		return -ENOMEM;
+
+
+	d = debugfs_create_file("powergate_toggle", S_IWUGO, NULL, NULL,
+				&powergate_toggle_fops);
 
 	return 0;
 }
@@ -2831,7 +2870,7 @@ static int tegra_pmc_probe(struct platform_device *pdev)
 {
 	void __iomem *base = pmc->base;
 	struct resource *res;
-	int err;
+	int err, size;
 
 	err = tegra_pmc_parse_dt(pmc, pdev->dev.of_node);
 	if (err < 0)
@@ -2876,6 +2915,11 @@ static int tegra_pmc_probe(struct platform_device *pdev)
 			err);
 		return err;
 	}
+
+	size = pmc->soc->num_powergates * sizeof(struct clk *);
+	pmc_clk_cache = kzalloc(size, GFP_KERNEL);
+	size = pmc->soc->num_powergates * sizeof(struct reset_control *);
+	pmc_rst_cache = kzalloc(size, GFP_KERNEL);
 
 #ifdef CONFIG_PM_SLEEP
 	pmc->suspend_notifier.notifier_call = tegra_pmc_suspend_notifier;
