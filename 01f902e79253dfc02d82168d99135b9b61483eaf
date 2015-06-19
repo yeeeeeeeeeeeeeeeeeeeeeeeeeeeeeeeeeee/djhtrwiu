@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e7adaa8_0a0844dc",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-19T22:48:18Z",
+      "side": 1,
+      "message": "As per verbal with abrestic@ and jwerner@, we should change this so that we only set it based on a device tree setting.",
+      "range": {
+        "startLine": 276,
+        "startChar": 1,
+        "endLine": 276,
+        "endChar": 44
+      },
+      "revId": "01f902e79253dfc02d82168d99135b9b61483eaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
