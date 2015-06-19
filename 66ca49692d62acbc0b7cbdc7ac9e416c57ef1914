@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "9e7adaa8_2f943213",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-19T21:15:58Z",
+      "side": 1,
+      "message": "Whoops, didn\u0027t do this one.  Let me re-spin.",
+      "parentUuid": "3e700ec3_02d02b6f",
+      "revId": "66ca49692d62acbc0b7cbdc7ac9e416c57ef1914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e700ec3_4ef40f82",
         "filename": "drivers/usb/dwc2/platform.c",
         "patchSetId": 2
@@ -71,6 +89,24 @@
       "writtenOn": "2015-06-19T00:04:39Z",
       "side": 1,
       "message": "nit: Maybe add a comment about the power implications and why you don\u0027t enable wakeup by default?",
+      "revId": "66ca49692d62acbc0b7cbdc7ac9e416c57ef1914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5efea270_d2aaa406",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-19T21:15:58Z",
+      "side": 1,
+      "message": "When I move this to above dwc2_hcd_init() then wakeup seems to be enabled by default (?).  I didn\u0027t track down exactly why, but seems OK, right?",
+      "parentUuid": "3e700ec3_4ef40f82",
       "revId": "66ca49692d62acbc0b7cbdc7ac9e416c57ef1914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -111,6 +147,30 @@
       "writtenOn": "2015-06-19T00:04:39Z",
       "side": 1,
       "message": "I think you could also test for usb_port_may_wakeup(dwc2_hsotg_to_hcd(dwc2)-\u003eself.root_hub, 1) here, which should make sure we only keep the PHY going if there\u0027s actually a device plugged in.\n\n(This would only make a difference if we don\u0027t enable wake on connect/disconnect. I actually don\u0027t know what the policy for that is on Chrome OS right now... I don\u0027t think we enable it by default, but maybe that\u0027s actually a bad idea on devices like Mickey. Still, it doesn\u0027t hurt to add the support in the driver for now and decide the policy later.)",
+      "range": {
+        "startLine": 301,
+        "startChar": 35,
+        "endLine": 301,
+        "endChar": 57
+      },
+      "revId": "66ca49692d62acbc0b7cbdc7ac9e416c57ef1914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e700ec3_1655cd48",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-19T21:15:58Z",
+      "side": 1,
+      "message": "See next patch in the series now.  I wanted to split that out because it uses non-upstream stuff.",
+      "parentUuid": "7e9c462a_2742150f",
       "range": {
         "startLine": 301,
         "startChar": 35,
