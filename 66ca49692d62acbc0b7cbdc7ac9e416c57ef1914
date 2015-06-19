@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "3e700ec3_02d02b6f",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-06-19T06:53:04Z",
+      "side": 1,
+      "message": "+1.  And it should probably only set it if the PHY is wakeup-capable since, as Julius mentioned, the ability to wakeup is likely not possible for all DWC2 hosts.",
+      "parentUuid": "3e700ec3_ee5ba302",
+      "revId": "66ca49692d62acbc0b7cbdc7ac9e416c57ef1914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e700ec3_4ef40f82",
         "filename": "drivers/usb/dwc2/platform.c",
         "patchSetId": 2
