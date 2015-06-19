@@ -30,6 +30,7 @@
 #define PMU_UNIT_REWIND		(0x00)
 #define PMU_UNIT_PG		(0x03)
 #define PMU_UNIT_INIT		(0x07)
+#define PMU_UNIT_ACR            (0x0A)
 #define PMU_UNIT_PERFMON	(0x12)
 #define PMU_UNIT_THERM		(0x1B)
 #define PMU_UNIT_RC		(0x1F)
@@ -214,12 +215,84 @@ struct pmu_perfmon_msg {
 		struct pmu_perfmon_msg_generic gen;
 	};
 };
+/*
+ * PMU notifies about bootstrap status of falcon
+ */
+struct pmu_acr_msg_bootstrap_falcon {
+	u8 msg_type;
+	union {
+		u32 errorcode;
+		u32 falconid;
+	};
+};
+
+struct pmu_acr_msg {
+	union {
+		u8 msg_type;
+		struct pmu_acr_msg_bootstrap_falcon acrmsg;
+	};
+};
+/* ACR Commands/Message structures */
+
+enum {
+	PMU_ACR_CMD_ID_INIT_WPR_REGION = 0x0          ,
+	PMU_ACR_CMD_ID_BOOTSTRAP_FALCON,
+};
+
+/*
+ * Initializes the WPR region details
+ */
+struct pmu_acr_cmd_init_wpr_details {
+	u8  cmd_type;
+	u32 regionid;
+	u32 wproffset;
+
+};
+
+/*
+ * falcon ID to bootstrap
+ */
+struct pmu_acr_cmd_bootstrap_falcon {
+	u8 cmd_type;
+	u32 flags;
+	u32 falconid;
+};
+
+#define PMU_ACR_CMD_BOOTSTRAP_FALCON_FLAGS_RESET_NO  1
+#define PMU_ACR_CMD_BOOTSTRAP_FALCON_FLAGS_RESET_YES 0
+
+struct pmu_acr_cmd {
+	union {
+		u8 cmd_type;
+		struct pmu_acr_cmd_bootstrap_falcon bootstrap_falcon;
+		struct pmu_acr_cmd_init_wpr_details init_wpr;
+	};
+};
+
+/* acr messages */
+
+/*
+ * returns the WPR region init information
+ */
+#define PMU_ACR_MSG_ID_INIT_WPR_REGION   0
+
+/*
+ * Returns the Bootstrapped falcon ID to RM
+ */
+#define PMU_ACR_MSG_ID_BOOTSTRAP_FALCON  1
+
+/*
+ * Returns the WPR init status
+ */
+#define PMU_ACR_SUCCESS                  0
+#define PMU_ACR_ERROR                    1
 
 
 struct pmu_cmd {
 	struct pmu_hdr hdr;
 	union {
 		struct pmu_perfmon_cmd perfmon;
+		struct pmu_acr_cmd acr;
 	} cmd;
 };
 
@@ -229,6 +302,7 @@ struct pmu_msg {
 		struct pmu_init_msg init;
 		struct pmu_perfmon_msg perfmon;
 		struct pmu_rc_msg rc;
+		struct pmu_acr_msg acr;
 	} msg;
 };
 
@@ -541,6 +615,8 @@ struct gk20a_pmu_priv {
 	struct mutex pmu_copy_lock;
 	struct mutex pmu_seq_lock;
 	bool pmu_ready;
+	bool lspmuwprinitdone;
+	bool recovery_in_progress;
 	int pmu_state;
 	struct nvkm_pmu_priv_vm pmuvm;
 	struct gm20b_ctxsw_ucode_info ucode_info;
@@ -621,6 +697,15 @@ gk20a_pmu_process_message(struct work_struct *work);
 
 void
 nvkm_pmu_allocator_destroy(struct nvkm_pmu_allocator *allocator);
+
+int
+gk20a_pmu_cmd_post(struct nvkm_pmu *ppmu, struct pmu_cmd *cmd,
+		struct pmu_msg *msg, struct pmu_payload *payload,
+		u32 queue_id, pmu_callback callback, void *cb_param,
+		u32 *seq_desc, unsigned long timeout);
+
+int
+gm20b_pmu_init_acr(struct nvkm_pmu *pmu);
 
 #define to_gk20a_priv(ptr) container_of(ptr, struct gk20a_pmu_priv, base)
 

@@ -1145,7 +1145,7 @@ clean_up:
 	return err;
 }
 
-static int
+int
 gk20a_pmu_cmd_post(struct nvkm_pmu *ppmu, struct pmu_cmd *cmd,
 		struct pmu_msg *msg, struct pmu_payload *payload,
 		u32 queue_id, pmu_callback callback, void *cb_param,
@@ -1494,6 +1494,7 @@ pmu_response_handle(struct gk20a_pmu_priv *priv,
 static int
 gk20a_pmu_process_init_msg(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
 {
+	struct nvkm_pmu *pmu = &priv->base;
 	struct pmu_init_msg_pmu_gk20a *init;
 	u32 tail = 0, i;
 	struct pmu_gk20a_data *gk20adata;
@@ -1536,6 +1537,8 @@ gk20a_pmu_process_init_msg(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
 	gk20adata->perfmon_counter_gk20a.index = 3;
 	gk20adata->perfmon_counter_gk20a.group_id = PMU_DOMAIN_GROUP_PSTATE;
 	priv->pmu_chip_data = (void *)gk20adata;
+	if (pmu->fecs_secure_boot)
+		gm20b_pmu_init_acr(pmu);
 
 	return 0;
 }
@@ -1914,6 +1917,7 @@ gk20a_pmu_init(struct nvkm_object *object)
 	struct gk20a_pmu_priv *priv = (void *)object;
 	struct nvkm_mc *pmc = nvkm_mc(object);
 	int ret;
+	struct nvkm_pmu *pmu = &priv->base;
 
 	ret = nvkm_subdev_init(&priv->base.base);
 	if (ret)
@@ -1925,6 +1929,7 @@ gk20a_pmu_init(struct nvkm_object *object)
 		return ret;
 
 	gk20a_pmu_dvfs_init(priv);
+	pmu->fecs_secure_boot = false;
 
 	nvkm_timer_alarm(priv, 2000000000, &priv->alarm);
 
