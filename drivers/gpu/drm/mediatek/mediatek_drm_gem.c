@@ -262,6 +262,11 @@ int mtk_drm_gem_mmap(struct file *filp, struct vm_area_struct *vma)
 		struct mtk_drm_gem_buf *buffer = mtk_gem->buffer;
 
 		vma->vm_flags |= VM_MIXEDMAP;
+		/*
+		 * Set vm_pgoff (used as a fake buffer offset by DRM) to 0 and map the
+		 * whole buffer from the start.
+		 */
+		vma->vm_pgoff = 0;
 
 		ret = dma_mmap_attrs(dev->dev, vma, buffer->kvaddr,
 			buffer->mva_addr, buffer->size, &buffer->dma_attrs);

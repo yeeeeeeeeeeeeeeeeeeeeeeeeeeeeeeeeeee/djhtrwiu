@@ -79,20 +79,6 @@ static int mtk_drm_kms_init(struct drm_device *dev)
 
 	drm_kms_helper_poll_init(dev);
 
-	node = of_parse_phandle(dev->dev->of_node, "iommus", 0);
-	if (!node)
-		return 0;
-
-	pdev = of_find_device_by_node(node);
-	if (WARN_ON(!pdev)) {
-		of_node_put(node);
-		return -EINVAL;
-	}
-	err = iommu_dma_attach_device(dev->dev,
-			arch_get_dma_domain(&pdev->dev));
-	if (err)
-		DRM_ERROR("iommu_dma_attach_device fail %d\n", err);
-
 	node = of_parse_phandle(dev->dev->of_node, "larb", 0);
 	if (!node)
 		return 0;
