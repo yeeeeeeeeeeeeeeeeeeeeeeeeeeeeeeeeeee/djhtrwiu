@@ -157,10 +157,10 @@
 		drm0: drm {
 			compatible = "mediatek,mt8173-drm";
 			larb = <&larb0>, <&larb4>;
-			iommus = <&iommu M4U_PORT_DISP_OVL0>,
-				 <&iommu M4U_PORT_DISP_RDMA0>,
-				 <&iommu M4U_PORT_DISP_OVL1>,
-				 <&iommu M4U_PORT_DISP_RDMA1>;
+			iommus = <&iommu M4U_LARB0_ID M4U_PORT_DISP_OVL0>,
+				 <&iommu M4U_LARB0_ID M4U_PORT_DISP_RDMA0>,
+				 <&iommu M4U_LARB4_ID M4U_PORT_DISP_OVL1>,
+				 <&iommu M4U_LARB4_ID M4U_PORT_DISP_RDMA1>;
 			connectors = <&dsi>, <&hdmi0>;
 			crtcs = <&crtc_main>, <&crtc_ext>;
 		};
