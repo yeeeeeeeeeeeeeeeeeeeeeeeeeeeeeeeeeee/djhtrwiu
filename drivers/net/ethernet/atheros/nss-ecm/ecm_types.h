@@ -60,6 +60,10 @@ typedef uint32_t ip_addr_t[4];
 static inline void ecm_nss_type_check_ecm_ip_addr(ip_addr_t ipaddr){}
 static inline void ecm_nss_type_check_linux_ipv4(__be32 ipaddr){}
 static inline void ecm_nss_type_check_nss_ipv4(uint32_t addr){}
+#ifdef ECM_IPV6_ENABLE
+static inline void ecm_nss_type_check_linux_ipv6(struct in6_addr in6){}
+static inline void ecm_nss_type_check_nss_ipv6(uint32_t ip6[4]){}
+#endif
 
 /*
  * This macro copies ip_addr_t's
@@ -135,6 +139,106 @@ static inline void ecm_nss_type_check_nss_ipv4(uint32_t addr){}
 		hin4 = ipaddrt[0]; \
 	}
 
+#ifdef ECM_IPV6_ENABLE
+#define ECM_LINUX6_TO_IP_ADDR(d,s) \
+	{ \
+		ecm_nss_type_check_ecm_ip_addr(d); \
+		ecm_nss_type_check_nss_ipv6(&s); \
+		__ECM_IP_ADDR_COPY_NO_CHECK(d,s); \
+	}
+
+#define ECM_IP_ADDR_TO_LINUX6(d,s) \
+	{ \
+		ecm_nss_type_check_nss_ipv6(&d); \
+		ecm_nss_type_check_ecm_ip_addr(s); \
+		__ECM_IP_ADDR_COPY_NO_CHECK(d,s); \
+	}
+
+#define ECM_LINUX6_TO_IP_ADDR(d,s) \
+	{ \
+		ecm_nss_type_check_ecm_ip_addr(d); \
+		ecm_nss_type_check_nss_ipv6(&s); \
+		__ECM_IP_ADDR_COPY_NO_CHECK(d,s); \
+	}
+
+/*
+ * This macro converts from Linux IPv6 address (network order) to ECM ip_addr_t
+ */
+#define ECM_NIN6_ADDR_TO_IP_ADDR(ipaddrt, nin6) \
+	{ \
+		ecm_nss_type_check_ecm_ip_addr(ipaddrt); \
+		ecm_nss_type_check_linux_ipv6(nin6); \
+		ipaddrt[0] = ntohl(nin6.in6_u.u6_addr32[3]); \
+		ipaddrt[1] = ntohl(nin6.in6_u.u6_addr32[2]); \
+		ipaddrt[2] = ntohl(nin6.in6_u.u6_addr32[1]); \
+		ipaddrt[3] = ntohl(nin6.in6_u.u6_addr32[0]); \
+	}
+
+/*
+ * This macro converts from ECM ip_addr_t to Linux IPv6 address (network order)
+ */
+#define ECM_IP_ADDR_TO_NIN6_ADDR(nin6, ipaddrt) \
+	{ \
+		ecm_nss_type_check_linux_ipv6(nin6); \
+		ecm_nss_type_check_ecm_ip_addr(ipaddrt); \
+		nin6.in6_u.u6_addr32[3] = htonl(ipaddrt[0]); \
+		nin6.in6_u.u6_addr32[2] = htonl(ipaddrt[1]); \
+		nin6.in6_u.u6_addr32[1] = htonl(ipaddrt[2]); \
+		nin6.in6_u.u6_addr32[0] = htonl(ipaddrt[3]); \
+	}
+
+/*
+ * This macro converts from Linux IPv6 address (host order) to ECM ip_addr_t
+ */
+#define ECM_HIN6_ADDR_TO_IP_ADDR(ipaddrt, hin6) \
+	{ \
+		ecm_nss_type_check_ecm_ip_addr(ipaddrt); \
+		ecm_nss_type_check_linux_ipv6(hin6); \
+		ipaddrt[0] = in6.in6_u.u6_addr32[0]; \
+		ipaddrt[1] = in6.in6_u.u6_addr32[1]; \
+		ipaddrt[2] = in6.in6_u.u6_addr32[2]; \
+		ipaddrt[3] = in6.in6_u.u6_addr32[3]; \
+	}
+
+/*
+ * This macro converts from ECM ip_addr_t to Linux IPv6 address (host order)
+ */
+#define ECM_IP_ADDR_TO_HIN6_ADDR(hin6, ipaddrt) \
+	{ \
+		ecm_nss_type_check_linux_ipv6(hin6); \
+		ecm_nss_type_check_ecm_ip_addr(ipaddrt); \
+		in6.in6_u.u6_addr32[3] = ipaddrt[3]; \
+		in6.in6_u.u6_addr32[2] = ipaddrt[2]; \
+		in6.in6_u.u6_addr32[1] = ipaddrt[1]; \
+		in6.in6_u.u6_addr32[0] = ipaddrt[0]; \
+	}
+
+/*
+ * This macro converts ECM ip_addr_t to NSS IPv6 address
+ */
+#define ECM_IP_ADDR_TO_NSS_IPV6_ADDR(nss6, ipaddrt) \
+	{ \
+		ecm_nss_type_check_nss_ipv6(nss6); \
+		ecm_nss_type_check_ecm_ip_addr(ipaddrt); \
+		nss6[0] = ipaddrt[3]; \
+		nss6[1] = ipaddrt[2]; \
+		nss6[2] = ipaddrt[1]; \
+		nss6[3] = ipaddrt[0]; \
+	}
+
+/*
+ * This macro converts NSS IPv6 address to ECM ip_addr_t
+ */
+#define ECM_NSS_IPV6_ADDR_TO_IP_ADDR(ipaddrt, nss6) \
+	{ \
+		ecm_nss_type_check_ecm_ip_addr(ipaddrt); \
+		ecm_nss_type_check_nss_ipv6(nss6); \
+		ipaddrt[0] = nss6[3]; \
+		ipaddrt[1] = nss6[2]; \
+		ipaddrt[2] = nss6[1]; \
+		ipaddrt[3] = nss6[0]; \
+	}
+#endif
 
 /*
  * ecm_mac_addr_equal()
@@ -153,6 +257,18 @@ static inline bool ecm_ip_addr_is_non_unicast(ip_addr_t addr)
 {
 	uint32_t v4_addr = addr[0];
 
+#ifdef ECM_IPV6_ENABLE
+	if (!ECM_IP_ADDR_IS_V4(addr)) {
+		/*
+		 * IPv6
+		 * ff00::0/8 are multicast
+		 */
+		if (ECM_IP_ADDR_IS_NULL(addr) || ((addr[3] & 0xff000000) == 0xff000000)) {
+			return true;
+		}
+		return false;
+	}
+#endif
 
 	if (ECM_IP_ADDR_IS_NULL(addr) || ((v4_addr & 0xe0000000) == 0xe0000000)) {
 		return true;
@@ -203,6 +319,12 @@ test_end:
  */
 static inline void ecm_ip_addr_to_string(char *str, ip_addr_t a)
 {
+#ifdef ECM_IPV6_ENABLE
+	if (!ECM_IP_ADDR_IS_V4(a)) {
+		sprintf(str, ECM_IP_ADDR_OCTAL_FMT, ECM_IP_ADDR_TO_OCTAL(a));
+		return;
+	}
+#endif
 
 	sprintf(str, ECM_IP_ADDR_DOT_FMT, ECM_IP_ADDR_TO_DOT(a));
 }
@@ -223,6 +345,15 @@ static inline bool ecm_string_to_ip_addr(ip_addr_t addr, char *ip_str)
 		ECM_NIN4_ADDR_TO_IP_ADDR(addr, dbuf.s6_addr[0]);
 		return true;
 	}
+#ifdef ECM_IPV6_ENABLE
+	if (in6_pton(ip_str, -1, dptr, '\0', NULL) > 0) {
+		/*
+		 * IPv6
+		 */
+		ECM_NIN6_ADDR_TO_IP_ADDR(addr, dbuf);
+		return true;
+	}
+#endif
 	return false;
 }
 

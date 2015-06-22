@@ -31,6 +31,7 @@
 #include <net/ip_fib.h>
 #include <net/ip.h>
 #include <net/tcp.h>
+#include <net/ndisc.h>
 #include <asm/unaligned.h>
 #include <asm/uaccess.h>	/* for put_user */
 #include <linux/inet.h>
@@ -83,6 +84,12 @@
 #include "ecm_db.h"
 #include "ecm_interface.h"
 
+#ifdef ECM_IPV6_ENABLE
+/*
+ * TODO: Remove once the Linux image and headers get propogated.
+ */
+struct net_device *ipv6_dev_find(struct net *net, struct in6_addr *addr, int strict);
+#endif
 
 /*
  * Locking - concurrency control
@@ -127,6 +134,21 @@ static struct net_device *ecm_interface_dev_find_by_local_addr_ipv4(ip_addr_t ad
 	return dev;
 }
 
+#ifdef ECM_IPV6_ENABLE
+/*
+ * ecm_interface_dev_find_by_local_addr_ipv6()
+ *	Return a hold to the device for the given local IP address.  Returns NULL on failure.
+ */
+static struct net_device *ecm_interface_dev_find_by_local_addr_ipv6(ip_addr_t addr)
+{
+	struct in6_addr addr6;
+	struct net_device *dev;
+
+	ECM_IP_ADDR_TO_NIN6_ADDR(addr6, addr);
+	dev = (struct net_device *)ipv6_dev_find(&init_net, &addr6, 1);
+	return dev;
+}
+#endif
 
 /*
  * ecm_interface_dev_find_by_local_addr()
@@ -145,7 +167,11 @@ struct net_device *ecm_interface_dev_find_by_local_addr(ip_addr_t addr)
 		return ecm_interface_dev_find_by_local_addr_ipv4(addr);
 	}
 
+#ifdef ECM_IPV6_ENABLE
+	return ecm_interface_dev_find_by_local_addr_ipv6(addr);
+#else
 	return NULL;
+#endif
 }
 EXPORT_SYMBOL(ecm_interface_dev_find_by_local_addr);
 
@@ -197,6 +223,90 @@ struct net_device *ecm_interface_dev_find_by_addr(ip_addr_t addr, bool *from_loc
 }
 EXPORT_SYMBOL(ecm_interface_dev_find_by_addr);
 
+#ifdef ECM_IPV6_ENABLE
+/*
+ * ecm_interface_mac_addr_get_ipv6()
+ *	Return mac for an IPv6 address
+ *
+ * GGG TODO Need to make sure this also works for local IP addresses too.
+ */
+static bool ecm_interface_mac_addr_get_ipv6(ip_addr_t addr, uint8_t *mac_addr, bool *on_link, ip_addr_t gw_addr)
+{
+	struct in6_addr daddr;
+	struct ecm_interface_route ecm_rt;
+	struct neighbour *neigh;
+	struct rt6_info *rt;
+	struct dst_entry *dst;
+
+	/*
+	 * Get the MAC address that corresponds to IP address given.
+	 * We look up the rt6_info entries and, from its neighbour structure, obtain the hardware address.
+	 * This means we will also work if the neighbours are routers too.
+	 */
+	ECM_IP_ADDR_TO_NIN6_ADDR(daddr, addr);
+	if (!ecm_interface_find_route_by_addr(addr, &ecm_rt)) {
+		*on_link = false;
+		return false;
+	}
+	DEBUG_ASSERT(!ecm_rt.v4_route, "Did not locate a v6 route!\n");
+
+	/*
+	 * Is this destination on link or off-link via a gateway?
+	 */
+	rt = ecm_rt.rt.rtv6;
+	if (!ECM_IP_ADDR_MATCH(rt->rt6i_dst.addr.in6_u.u6_addr32, rt->rt6i_gateway.in6_u.u6_addr32) || (rt->rt6i_flags & RTF_GATEWAY)) {
+		*on_link = false;
+		ECM_NIN6_ADDR_TO_IP_ADDR(gw_addr, rt->rt6i_gateway)
+	} else {
+		*on_link = true;
+	}
+
+	rcu_read_lock();
+	dst = ecm_rt.dst;
+	neigh = dst_neigh_lookup(dst, &daddr);
+	if (!neigh) {
+		neigh = neigh_lookup(&nd_tbl, &daddr, dst->dev);
+	}
+
+	if (!neigh) {
+		rcu_read_unlock();
+		ecm_interface_route_release(&ecm_rt);
+		DEBUG_WARN("No neigh reference\n");
+		return false;
+	}
+	if (!(neigh->nud_state & NUD_VALID)) {
+		rcu_read_unlock();
+		neigh_release(neigh);
+		ecm_interface_route_release(&ecm_rt);
+		DEBUG_WARN("NUD invalid\n");
+		return false;
+	}
+	if (!neigh->dev) {
+		rcu_read_unlock();
+		neigh_release(neigh);
+		ecm_interface_route_release(&ecm_rt);
+		DEBUG_WARN("Neigh dev invalid\n");
+		return false;
+	}
+
+	/*
+	 * If neigh->dev is a loopback then addr is a local address in which case we take the MAC from given device
+	 */
+	if (neigh->dev->flags & IFF_LOOPBACK) {
+		// GGG TODO Create an equivalent logic to that for ipv4, maybe need to create an ip6_dev_find()?
+		DEBUG_TRACE("local address " ECM_IP_ADDR_OCTAL_FMT " (found loopback)\n", ECM_IP_ADDR_TO_OCTAL(addr));
+		memset(mac_addr, 0, 6);
+	} else {
+		memcpy(mac_addr, neigh->ha, 6);
+	}
+	rcu_read_unlock();
+	neigh_release(neigh);
+	ecm_interface_route_release(&ecm_rt);
+
+	DEBUG_TRACE(ECM_IP_ADDR_OCTAL_FMT " maps to %pM\n", ECM_IP_ADDR_TO_OCTAL(addr), mac_addr);
+	return true;
+}
+#endif
 
 /*
  * ecm_interface_mac_addr_get_ipv4()
@@ -321,7 +431,11 @@ bool ecm_interface_mac_addr_get(ip_addr_t addr, uint8_t *mac_addr, bool *on_link
 		return ecm_interface_mac_addr_get_ipv4(addr, mac_addr, on_link, gw_addr);
 	}
 
+#ifdef ECM_IPV6_ENABLE
+	return ecm_interface_mac_addr_get_ipv6(addr, mac_addr, on_link, gw_addr);
+#else
 	return false;
+#endif
 }
 EXPORT_SYMBOL(ecm_interface_mac_addr_get);
 
@@ -349,6 +463,32 @@ static bool ecm_interface_find_route_by_addr_ipv4(ip_addr_t addr, struct ecm_int
 	return true;
 }
 
+#ifdef ECM_IPV6_ENABLE
+/*
+ * ecm_interface_addr_find_route_by_addr_ipv6()
+ *	Return the route for the given IP address.  Returns NULL on failure.
+ */
+static bool ecm_interface_find_route_by_addr_ipv6(ip_addr_t addr, struct ecm_interface_route *ecm_rt)
+{
+	struct in6_addr naddr;
+
+	ECM_IP_ADDR_TO_NIN6_ADDR(naddr, addr);
+
+	/*
+	 * Get a route to the given IP address, this will allow us to also find the interface
+	 * it is using to communicate with that IP address.
+	 */
+	ecm_rt->rt.rtv6 = rt6_lookup(&init_net, &naddr, NULL, 0, 0);
+	if (!ecm_rt->rt.rtv6) {
+		DEBUG_TRACE("No output route to: " ECM_IP_ADDR_OCTAL_FMT "\n", ECM_IP_ADDR_TO_OCTAL(addr));
+		return NULL;
+	}
+	DEBUG_TRACE("Output route to: " ECM_IP_ADDR_OCTAL_FMT " is: %p\n", ECM_IP_ADDR_TO_OCTAL(addr), ecm_rt->rt.rtv6);
+	ecm_rt->dst = (struct dst_entry *)ecm_rt->rt.rtv6;
+	ecm_rt->v4_route = false;
+	return true;
+}
+#endif
 
 /*
  * ecm_interface_addr_find_route_by_addr()
@@ -369,7 +509,11 @@ bool ecm_interface_find_route_by_addr(ip_addr_t addr, struct ecm_interface_route
 		return ecm_interface_find_route_by_addr_ipv4(addr, ecm_rt);
 	}
 
+#ifdef ECM_IPV6_ENABLE
+	return ecm_interface_find_route_by_addr_ipv6(addr, ecm_rt);
+#else
 	return false;
+#endif
 }
 EXPORT_SYMBOL(ecm_interface_find_route_by_addr);
 

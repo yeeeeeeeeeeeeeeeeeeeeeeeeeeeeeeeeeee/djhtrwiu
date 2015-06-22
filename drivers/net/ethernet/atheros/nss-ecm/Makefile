@@ -31,6 +31,13 @@ ecm-y := \
 	 ecm_interface.o \
 	 ecm_init.o
 
+# #############################################################################
+# Define ECM_IPV6_ENABLE=y in order to enable IPv6 support in the ECM.
+# #############################################################################
+ECM_IPV6_ENABLE=y
+ecm-$(ECM_IPV6_ENABLE) += frontends/nss/ecm_front_end_ipv6.o
+ccflags-$(ECM_IPV6_ENABLE) += -DECM_IPV6_ENABLE
+
 ##############################################################################
 # Define ECM_STATE_OUTPUT_ENABLE=y to support XML state output
 #############################################################################
@@ -41,6 +48,7 @@ ccflags-$(ECM_STATE_OUTPUT_ENABLE) += -DECM_STATE_OUTPUT_ENABLE
 ccflags-y += -DECM_CLASSIFIER_DEFAULT_DEBUG_LEVEL=1
 ccflags-y += -DECM_DB_DEBUG_LEVEL=1
 ccflags-y += -DECM_FRONT_END_IPV4_DEBUG_LEVEL=1
+ccflags-y += -DECM_FRONT_END_IPV6_DEBUG_LEVEL=1
 ccflags-y += -DECM_CONNTRACK_NOTIFIER_DEBUG_LEVEL=1
 ccflags-y += -DECM_TRACKER_DEBUG_LEVEL=1
 ccflags-y += -DECM_TRACKER_DATAGRAM_DEBUG_LEVEL=1

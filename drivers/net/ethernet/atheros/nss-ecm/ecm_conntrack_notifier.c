@@ -82,6 +82,9 @@
 #include "ecm_classifier_default.h"
 #include "ecm_nss_ipv4.h"
 #include "ecm_front_end_ipv4.h"
+#ifdef ECM_IPV6_ENABLE
+#include "ecm_front_end_ipv6.h"
+#endif
 
 /*
  * Locking of the classifier - concurrency control
@@ -144,6 +147,11 @@ static int ecm_conntrack_event(unsigned int events, struct nf_ct_event *item)
 	if (nf_ct_l3num(ct) == AF_INET) {
 		return ecm_nss_ipv4_conntrack_event(events, ct);
 	}
+#ifdef ECM_IPV6_ENABLE
+	if (nf_ct_l3num(ct) == AF_INET6) {
+		return ecm_front_end_ipv6_conntrack_event(events, ct);
+	}
+#endif
 	return NOTIFY_DONE;
 }
 
