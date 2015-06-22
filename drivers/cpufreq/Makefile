@@ -81,6 +81,7 @@ obj-$(CONFIG_ARM_TEGRA20_CPUFREQ)	+= tegra20-cpufreq.o
 obj-$(CONFIG_ARM_TEGRA124_CPUFREQ)	+= tegra124-cpufreq.o
 obj-$(CONFIG_ARM_TEGRA210_CPUFREQ)	+= tegra210-cpufreq.o
 obj-$(CONFIG_ARM_VEXPRESS_SPC_CPUFREQ)	+= vexpress-spc-cpufreq.o
+obj-$(CONFIG_QCA_IPQ40XX_CPUFREQ)	+= qca-ipq40xx-cpufreq.o
 
 ##################################################################################
 # PowerPC platform drivers
