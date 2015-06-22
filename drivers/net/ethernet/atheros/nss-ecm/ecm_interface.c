@@ -58,6 +58,9 @@
 #include <net/netfilter/nf_conntrack_core.h>
 #include <net/netfilter/ipv4/nf_conntrack_ipv4.h>
 #include <net/netfilter/ipv4/nf_defrag_ipv4.h>
+#ifdef ECM_INTERFACE_PPP_ENABLE
+#include <linux/if_pppox.h>
+#endif
 
 /*
  * Debug output levels
@@ -526,6 +529,48 @@ void ecm_interface_route_release(struct ecm_interface_route *rt)
 }
 EXPORT_SYMBOL(ecm_interface_route_release);
 
+#ifdef ECM_INTERFACE_PPP_ENABLE
+/*
+ * ecm_interface_skip_l2tp_pptp()
+ *	skip l2tp/pptp tunnel encapsulated traffic
+ *
+ * ECM does not handle L2TP or PPTP encapsulated packets,
+ * this function detects packets of that type so they can be skipped over to improve their throughput.
+ */
+bool ecm_interface_skip_l2tp_pptp(struct sk_buff *skb, const struct net_device *out)
+{
+	struct ppp_channel *ppp_chan[1];
+	int px_proto;
+
+	/*
+	 * skip first pass of l2tp/pptp tunnel encapsulated traffic
+	 */
+	if (out->type == ARPHRD_PPP) {
+		if (ppp_hold_channels((struct net_device *)out, ppp_chan, 1) == 1) {
+			px_proto = ppp_channel_get_protocol(ppp_chan[0]);
+			ppp_release_channels(ppp_chan, 1);
+			return ((px_proto == PX_PROTO_OL2TP) || (px_proto == PX_PROTO_PPTP));
+		}
+	}
+
+	/*
+	 * skip second pass of l2tp tunnel encapsulated traffic
+	 */
+	if (!skb->sk) {
+		return false;
+	}
+
+	if (skb->sk->sk_protocol != IPPROTO_UDP) {
+		return false;
+	}
+
+	if (unlikely(udp_sk(skb->sk)->encap_type == UDP_ENCAP_L2TPINUDP)) {
+		return true;
+	}
+
+	return false;
+}
+#endif
 
 
 /*
@@ -630,6 +675,57 @@ static struct ecm_db_iface_instance *ecm_interface_ethernet_interface_establish(
 	return nii;
 }
 
+#ifdef ECM_INTERFACE_PPP_ENABLE
+/*
+ * ecm_interface_pppoe_interface_establish()
+ *	Returns a reference to a iface of the PPPoE type, possibly creating one if necessary.
+ * Returns NULL on failure or a reference to interface.
+ */
+static struct ecm_db_iface_instance *ecm_interface_pppoe_interface_establish(struct ecm_db_interface_info_pppoe *type_info,
+							char *dev_name, int32_t dev_interface_num, int32_t nss_interface_num, int32_t mtu)
+{
+	struct ecm_db_iface_instance *nii;
+	struct ecm_db_iface_instance *ii;
+
+	DEBUG_INFO("Establish PPPoE iface: %s with session id: %u, remote mac: %pM, MTU: %d, if num: %d, nss if id: %d\n",
+			dev_name, type_info->pppoe_session_id, type_info->remote_mac, mtu, dev_interface_num, nss_interface_num);
+
+	/*
+	 * Locate the iface
+	 */
+	ii = ecm_db_iface_find_and_ref_pppoe(type_info->pppoe_session_id, type_info->remote_mac);
+	if (ii) {
+		DEBUG_TRACE("%p: iface established\n", ii);
+		return ii;
+	}
+
+	/*
+	 * No iface - create one
+	 */
+	nii = ecm_db_iface_alloc();
+	if (!nii) {
+		DEBUG_WARN("Failed to establish iface\n");
+		return NULL;
+	}
+
+	/*
+	 * Add iface into the database, atomically to avoid races creating the same thing
+	 */
+	spin_lock_bh(&ecm_interface_lock);
+	ii = ecm_db_iface_find_and_ref_pppoe(type_info->pppoe_session_id, type_info->remote_mac);
+	if (ii) {
+		spin_unlock_bh(&ecm_interface_lock);
+		ecm_db_iface_deref(nii);
+		return ii;
+	}
+	ecm_db_iface_add_pppoe(nii, type_info->pppoe_session_id, type_info->remote_mac, dev_name,
+			mtu, dev_interface_num, nss_interface_num, NULL, nii);
+	spin_unlock_bh(&ecm_interface_lock);
+
+	DEBUG_TRACE("%p: pppoe iface established\n", nii);
+	return nii;
+}
+#endif
 
 /*
  * ecm_interface_unknown_interface_establish()
@@ -749,10 +845,19 @@ struct ecm_db_iface_instance *ecm_interface_establish_and_ref(struct net_device 
 	union {
 		struct ecm_db_interface_info_ethernet ethernet;		/* type == ECM_DB_IFACE_TYPE_ETHERNET */
 		struct ecm_db_interface_info_bridge bridge;		/* type == ECM_DB_IFACE_TYPE_BRIDGE */
+#ifdef ECM_INTERFACE_PPP_ENABLE
+		struct ecm_db_interface_info_pppoe pppoe;		/* type == ECM_DB_IFACE_TYPE_PPPOE */
+#endif
 		struct ecm_db_interface_info_unknown unknown;		/* type == ECM_DB_IFACE_TYPE_UNKNOWN */
 		struct ecm_db_interface_info_loopback loopback;		/* type == ECM_DB_IFACE_TYPE_LOOPBACK */
 	} type_info;
 
+#ifdef ECM_INTERFACE_PPP_ENABLE
+	int channel_count;
+	struct ppp_channel *ppp_chan[1];
+	int channel_protocol;
+	struct pppoe_opt addressing;
+#endif
 
 	/*
 	 * Get basic information about the given device
@@ -841,6 +946,7 @@ struct ecm_db_iface_instance *ecm_interface_establish_and_ref(struct net_device 
 		return ii;
 	}
 
+#ifndef ECM_INTERFACE_PPP_ENABLE
 	/*
 	 * PPP support is NOT provided for.
 	 * Interface is therefore unknown
@@ -853,6 +959,89 @@ struct ecm_db_iface_instance *ecm_interface_establish_and_ref(struct net_device 
 	 */
 	ii = ecm_interface_unknown_interface_establish(&type_info.unknown, dev_name, dev_interface_num, nss_interface_num, dev_mtu);
 	return ii;
+#else
+	/*
+	 * PPP - but what is the channel type?
+	 * First: If this is multi-link then we do not support it
+	 */
+	if (ppp_is_multilink(dev) > 0) {
+		DEBUG_TRACE("Net device: %p is MULTILINK PPP - Unknown to the ECM\n", dev);
+		type_info.unknown.os_specific_ident = dev_interface_num;
+
+		/*
+		 * Establish this type of interface
+		 */
+		ii = ecm_interface_unknown_interface_establish(&type_info.unknown, dev_name, dev_interface_num, nss_interface_num, dev_mtu);
+		return ii;
+	}
+
+	DEBUG_TRACE("Net device: %p is PPP\n", dev);
+
+	/*
+	 * Get the PPP channel and then enquire what kind of channel it is
+	 * NOTE: Not multilink so only one channel to get.
+	 */
+	channel_count = ppp_hold_channels(dev, ppp_chan, 1);
+	if (channel_count != 1) {
+		DEBUG_TRACE("Net device: %p PPP has %d channels - ECM cannot handle this (interface becomes Unknown type)\n",
+				dev, channel_count);
+		type_info.unknown.os_specific_ident = dev_interface_num;
+
+		/*
+		 * Establish this type of interface
+		 */
+		ii = ecm_interface_unknown_interface_establish(&type_info.unknown, dev_name, dev_interface_num, nss_interface_num, dev_mtu);
+		return ii;
+	}
+
+	/*
+	 * Get channel protocol type
+	 * NOTE: Not all PPP channels support channel specific methods.
+	 */
+	channel_protocol = ppp_channel_get_protocol(ppp_chan[0]);
+	if (channel_protocol != PX_PROTO_OE) {
+		DEBUG_TRACE("Net device: %p PPP channel protocol: %d - Unknown to the ECM\n", dev, channel_protocol);
+		type_info.unknown.os_specific_ident = dev_interface_num;
+
+		/*
+		 * Release the channel
+		 */
+		ppp_release_channels(ppp_chan, 1);
+
+		/*
+		 * Establish this type of interface
+		 */
+		ii = ecm_interface_unknown_interface_establish(&type_info.unknown, dev_name, dev_interface_num, nss_interface_num, dev_mtu);
+		return ii;
+	}
+
+	/*
+	 * PPPoE channel
+	 */
+	DEBUG_TRACE("Net device: %p PPP channel is PPPoE\n", dev);
+
+	/*
+	 * Get PPPoE session information and the underlying device it is using.
+	 */
+	pppoe_channel_addressing_get(ppp_chan[0], &addressing);
+	type_info.pppoe.pppoe_session_id = (uint16_t)ntohs((uint16_t)addressing.pa.sid);
+	memcpy(type_info.pppoe.remote_mac, addressing.pa.remote, ETH_ALEN);
+	dev_put(addressing.dev);
+
+	/*
+	 * Release the channel.  Note that next_dev is still (correctly) held.
+	 */
+	ppp_release_channels(ppp_chan, 1);
+
+	DEBUG_TRACE("Net device: %p PPPoE session: %x, remote mac: %pM\n",
+			dev, type_info.pppoe.pppoe_session_id, type_info.pppoe.remote_mac);
+
+	/*
+	 * Establish this type of interface
+	 */
+	ii = ecm_interface_pppoe_interface_establish(&type_info.pppoe, dev_name, dev_interface_num, nss_interface_num, dev_mtu);
+	return ii;
+#endif
 }
 EXPORT_SYMBOL(ecm_interface_establish_and_ref);
 
@@ -1070,6 +1259,12 @@ int32_t ecm_interface_heirarchy_construct(struct ecm_db_iface_instance *interfac
 		 * will use to emit to the destination address.
 		 */
 		do {
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			int channel_count;
+			struct ppp_channel *ppp_chan[1];
+			int channel_protocol;
+			struct pppoe_opt addressing;
+#endif
 
 			DEBUG_TRACE("Net device: %p is type: %d, name: %s\n", dest_dev, dest_dev_type, dest_dev_name);
 			next_dev = NULL;
@@ -1207,7 +1402,70 @@ int32_t ecm_interface_heirarchy_construct(struct ecm_db_iface_instance *interfac
 				break;
 			}
 
+#ifndef ECM_INTERFACE_PPP_ENABLE
 			DEBUG_TRACE("Net device: %p is UNKNOWN (PPP Unsupported) type: %d\n", dest_dev, dest_dev_type);
+#else
+			/*
+			 * PPP - but what is the channel type?
+			 * First: If this is multi-link then we do not support it
+			 */
+			if (ppp_is_multilink(dest_dev) > 0) {
+				DEBUG_TRACE("Net device: %p is MULTILINK PPP - Unknown to the ECM\n", dest_dev);
+				break;
+			}
+
+			DEBUG_TRACE("Net device: %p is PPP\n", dest_dev);
+
+			/*
+			 * Get the PPP channel and then enquire what kind of channel it is
+			 * NOTE: Not multilink so only one channel to get.
+			 */
+			channel_count = ppp_hold_channels(dest_dev, ppp_chan, 1);
+			if (channel_count != 1) {
+				DEBUG_TRACE("Net device: %p PPP has %d channels - Unknown to the ECM\n",
+						dest_dev, channel_count);
+				break;
+			}
+
+			/*
+			 * Get channel protocol type
+			 * NOTE: Not all PPP channels support channel specific methods.
+			 */
+			channel_protocol = ppp_channel_get_protocol(ppp_chan[0]);
+			if (channel_protocol != PX_PROTO_OE) {
+				DEBUG_TRACE("Net device: %p PPP channel protocol: %d - Unknown to the ECM\n",
+						dest_dev, channel_protocol);
+
+				/*
+				 * Release the channel
+				 */
+				ppp_release_channels(ppp_chan, 1);
+
+				break;
+			}
+
+			/*
+			 * PPPoE channel
+			 */
+			DEBUG_TRACE("Net device: %p PPP channel is PPPoE\n", dest_dev);
+
+			/*
+			 * Get PPPoE session information and the underlying device it is using.
+			 */
+			pppoe_channel_addressing_get(ppp_chan[0], &addressing);
+
+			/*
+			 * Copy the dev hold into this, we will release the hold later
+			 */
+			next_dev = addressing.dev;
+
+			DEBUG_TRACE("Net device: %p, next device: %p (%s)\n", dest_dev, next_dev, next_dev->name);
+
+			/*
+			 * Release the channel.  Note that next_dev is still (correctly) held.
+			 */
+			ppp_release_channels(ppp_chan, 1);
+#endif
 		} while (false);
 
 		/*
@@ -1309,6 +1567,12 @@ static void ecm_interface_list_stats_update(int iface_list_first, struct ecm_db_
 				br_dev_update_stats(dev, &stats);
 				break;
 
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			case ECM_DB_IFACE_TYPE_PPPOE:
+				DEBUG_INFO("PPPOE\n");
+				ppp_update_stats(dev, rx_packets, rx_bytes, tx_packets, tx_bytes);
+				break;
+#endif
 			default:
 				/*
 				 * TODO: Extend it accordingly

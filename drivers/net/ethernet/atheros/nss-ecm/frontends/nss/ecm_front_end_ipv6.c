@@ -451,6 +451,12 @@ int32_t ecm_front_end_ipv6_interface_heirarchy_construct(struct ecm_db_iface_ins
 		 * will use to emit to the destination address.
 		 */
 		do {
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			int channel_count;
+			struct ppp_channel *ppp_chan[1];
+			int channel_protocol;
+			struct pppoe_opt addressing;
+#endif
 
 			DEBUG_TRACE("Net device: %p is type: %d, name: %s\n", dest_dev, dest_dev_type, dest_dev_name);
 			next_dev = NULL;
@@ -554,7 +560,70 @@ int32_t ecm_front_end_ipv6_interface_heirarchy_construct(struct ecm_db_iface_ins
 				break;
 			}
 
+#ifndef ECM_INTERFACE_PPP_ENABLE
 			DEBUG_TRACE("Net device: %p is UNKNOWN (PPP Unsupported) type: %d\n", dest_dev, dest_dev_type);
+#else
+			/*
+			 * PPP - but what is the channel type?
+			 * First: If this is multi-link then we do not support it
+			 */
+			if (ppp_is_multilink(dest_dev) > 0) {
+				DEBUG_TRACE("Net device: %p is MULTILINK PPP - Unknown to the ECM\n", dest_dev);
+				break;
+			}
+
+			DEBUG_TRACE("Net device: %p is PPP\n", dest_dev);
+
+			/*
+			 * Get the PPP channel and then enquire what kind of channel it is
+			 * NOTE: Not multilink so only one channel to get.
+			 */
+			channel_count = ppp_hold_channels(dest_dev, ppp_chan, 1);
+			if (channel_count != 1) {
+				DEBUG_TRACE("Net device: %p PPP has %d channels - ECM cannot handle this (interface becomes Unknown type)\n",
+						dest_dev, channel_count);
+				break;
+			}
+
+			/*
+			 * Get channel protocol type
+			 * NOTE: Not all PPP channels support channel specific methods.
+			 */
+			channel_protocol = ppp_channel_get_protocol(ppp_chan[0]);
+			if (channel_protocol != PX_PROTO_OE) {
+				DEBUG_TRACE("Net device: %p PPP channel protocol: %d - Unknown to the ECM\n",
+						dest_dev, channel_protocol);
+
+				/*
+				 * Release the channel
+				 */
+				ppp_release_channels(ppp_chan, 1);
+
+				break;
+			}
+
+			/*
+			 * PPPoE channel
+			 */
+			DEBUG_TRACE("Net device: %p PPP channel is PPPoE\n", dest_dev);
+
+			/*
+			 * Get PPPoE session information and the underlying device it is using.
+			 */
+			pppoe_channel_addressing_get(ppp_chan[0], &addressing);
+
+			/*
+			 * Copy the dev hold into this, we will release the hold later
+			 */
+			next_dev = addressing.dev;
+
+			DEBUG_TRACE("Net device: %p, next device: %p (%s)\n", dest_dev, next_dev, next_dev->name);
+
+			/*
+			 * Release the channel.  Note that next_dev is still (correctly) held.
+			 */
+			ppp_release_channels(ppp_chan, 1);
+#endif
 		} while (false);
 
 		/*
@@ -644,14 +713,27 @@ static struct ecm_db_node_instance *ecm_front_end_ipv6_node_establish_and_ref(st
 		ecm_db_iface_type_t type;
 		ip_addr_t gw_addr = ECM_IP_ADDR_NULL;
 		bool on_link = false;
+#ifdef ECM_INTERFACE_PPP_ENABLE
+		struct ecm_db_interface_info_pppoe pppoe_info;
+#endif
 		type = ecm_db_connection_iface_type_get(interface_list[i]);
 		DEBUG_INFO("Lookup node address, interface @ %d is type: %d\n", i, type);
 
 		switch (type) {
 
 		case ECM_DB_IFACE_TYPE_PPPOE:
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			/*
+			 * Node address is the address of the remote PPPoE server
+			 */
+			ecm_db_iface_pppoe_session_info_get(interface_list[i], &pppoe_info);
+			memcpy(node_addr, pppoe_info.remote_mac, ETH_ALEN);
+			done = true;
+			break;
+#else
 			DEBUG_TRACE("PPPoE interface unsupported\n");
 			return NULL;
+#endif
 
 		case ECM_DB_IFACE_TYPE_SIT:
 		case ECM_DB_IFACE_TYPE_TUNIPIP6:
@@ -1350,6 +1432,9 @@ static void ecm_front_end_ipv6_connection_tcp_front_end_accelerate(struct ecm_fr
 		 * Conflicting information may cause accel to be unsupported.
 		 */
 		switch (ii_type) {
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			struct ecm_db_interface_info_pppoe pppoe_info;
+#endif
 
 		case ECM_DB_IFACE_TYPE_BRIDGE:
 			DEBUG_TRACE("%p: Bridge\n", fecti);
@@ -1382,7 +1467,31 @@ static void ecm_front_end_ipv6_connection_tcp_front_end_accelerate(struct ecm_fr
 			DEBUG_TRACE("%p: Ethernet - mac: %pM\n", fecti, from_nss_iface_address);
 			break;
 		case ECM_DB_IFACE_TYPE_PPPOE:
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			/*
+			 * More than one PPPoE in the list is not valid!
+			 */
+			if (interface_type_counts[ii_type] != 0) {
+				DEBUG_TRACE("%p: PPPoE - additional unsupported\n", fecti);
+				rule_invalid = true;
+				break;
+			}
+
+			/*
+			 * Copy pppoe session info to the creation structure.
+			 */
+			ecm_db_iface_pppoe_session_info_get(ii, &pppoe_info);
+
+			nircm->pppoe_rule.flow_pppoe_session_id = pppoe_info.pppoe_session_id;
+			memcpy(nircm->pppoe_rule.flow_pppoe_remote_mac, pppoe_info.remote_mac, ETH_ALEN);
+			nircm->valid_flags |= NSS_IPV6_RULE_CREATE_PPPOE_VALID;
+
+			DEBUG_TRACE("%p: PPPoE - session: %x, mac: %pM\n", fecti,
+					nircm->pppoe_rule.flow_pppoe_session_id,
+					nircm->pppoe_rule.flow_pppoe_remote_mac);
+#else
 			rule_invalid = true;
+#endif
 			break;
 		case ECM_DB_IFACE_TYPE_VLAN:
 			rule_invalid = true;
@@ -1429,6 +1538,9 @@ static void ecm_front_end_ipv6_connection_tcp_front_end_accelerate(struct ecm_fr
 		 * Conflicting information may cause accel to be unsupported.
 		 */
 		switch (ii_type) {
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			struct ecm_db_interface_info_pppoe pppoe_info;
+#endif
 
 		case ECM_DB_IFACE_TYPE_BRIDGE:
 			DEBUG_TRACE("%p: Bridge\n", fecti);
@@ -1461,7 +1573,30 @@ static void ecm_front_end_ipv6_connection_tcp_front_end_accelerate(struct ecm_fr
 			DEBUG_TRACE("%p: Ethernet - mac: %pM\n", fecti, to_nss_iface_address);
 			break;
 		case ECM_DB_IFACE_TYPE_PPPOE:
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			/*
+			 * More than one PPPoE in the list is not valid!
+			 */
+			if (interface_type_counts[ii_type] != 0) {
+				DEBUG_TRACE("%p: PPPoE - additional unsupported\n", fecti);
+				rule_invalid = true;
+				break;
+			}
+
+			/*
+			 * Copy pppoe session info to the creation structure.
+			 */
+			ecm_db_iface_pppoe_session_info_get(ii, &pppoe_info);
+			nircm->pppoe_rule.return_pppoe_session_id = pppoe_info.pppoe_session_id;
+			memcpy(nircm->pppoe_rule.return_pppoe_remote_mac, pppoe_info.remote_mac, ETH_ALEN);
+			nircm->valid_flags |= NSS_IPV6_RULE_CREATE_PPPOE_VALID;
+
+			DEBUG_TRACE("%p: PPPoE - session: %x, mac: %pM\n", fecti,
+				    nircm->pppoe_rule.return_pppoe_session_id,
+				    nircm->pppoe_rule.return_pppoe_remote_mac);
+#else
 			rule_invalid = true;
+#endif
 			break;
 		case ECM_DB_IFACE_TYPE_VLAN:
 			rule_invalid = true;
@@ -2644,6 +2779,9 @@ static void ecm_front_end_ipv6_connection_udp_front_end_accelerate(struct ecm_fr
 		 * Conflicting information may cause accel to be unsupported.
 		 */
 		switch (ii_type) {
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			struct ecm_db_interface_info_pppoe pppoe_info;
+#endif
 
 		case ECM_DB_IFACE_TYPE_BRIDGE:
 			DEBUG_TRACE("%p: Bridge\n", fecui);
@@ -2676,7 +2814,31 @@ static void ecm_front_end_ipv6_connection_udp_front_end_accelerate(struct ecm_fr
 			DEBUG_TRACE("%p: Ethernet - mac: %pM\n", fecui, from_nss_iface_address);
 			break;
 		case ECM_DB_IFACE_TYPE_PPPOE:
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			/*
+			 * More than one PPPoE in the list is not valid!
+			 */
+			if (interface_type_counts[ii_type] != 0) {
+				DEBUG_TRACE("%p: PPPoE - additional unsupported\n", fecui);
+				rule_invalid = true;
+				break;
+			}
+
+			/*
+			 * Copy pppoe session info to the creation structure.
+			 */
+			ecm_db_iface_pppoe_session_info_get(ii, &pppoe_info);
+
+			nircm->pppoe_rule.flow_pppoe_session_id = pppoe_info.pppoe_session_id;
+			memcpy(nircm->pppoe_rule.flow_pppoe_remote_mac, pppoe_info.remote_mac, ETH_ALEN);
+			nircm->valid_flags |= NSS_IPV6_RULE_CREATE_PPPOE_VALID;
+
+			DEBUG_TRACE("%p: PPPoE - session: %x, mac: %pM\n", fecui,
+					nircm->pppoe_rule.flow_pppoe_session_id,
+					nircm->pppoe_rule.flow_pppoe_remote_mac);
+#else
 			rule_invalid = true;
+#endif
 			break;
 		case ECM_DB_IFACE_TYPE_VLAN:
 			rule_invalid = true;
@@ -2723,6 +2885,9 @@ static void ecm_front_end_ipv6_connection_udp_front_end_accelerate(struct ecm_fr
 		 * Conflicting information may cause accel to be unsupported.
 		 */
 		switch (ii_type) {
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			struct ecm_db_interface_info_pppoe pppoe_info;
+#endif
 
 		case ECM_DB_IFACE_TYPE_BRIDGE:
 			DEBUG_TRACE("%p: Bridge\n", fecui);
@@ -2755,7 +2920,30 @@ static void ecm_front_end_ipv6_connection_udp_front_end_accelerate(struct ecm_fr
 			DEBUG_TRACE("%p: Ethernet - mac: %pM\n", fecui, to_nss_iface_address);
 			break;
 		case ECM_DB_IFACE_TYPE_PPPOE:
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			/*
+			 * More than one PPPoE in the list is not valid!
+			 */
+			if (interface_type_counts[ii_type] != 0) {
+				DEBUG_TRACE("%p: PPPoE - additional unsupported\n", fecui);
+				rule_invalid = true;
+				break;
+			}
+
+			/*
+			 * Copy pppoe session info to the creation structure.
+			 */
+			ecm_db_iface_pppoe_session_info_get(ii, &pppoe_info);
+			nircm->pppoe_rule.return_pppoe_session_id = pppoe_info.pppoe_session_id;
+			memcpy(nircm->pppoe_rule.return_pppoe_remote_mac, pppoe_info.remote_mac, ETH_ALEN);
+			nircm->valid_flags |= NSS_IPV6_RULE_CREATE_PPPOE_VALID;
+
+			DEBUG_TRACE("%p: PPPoE - session: %x, mac: %pM\n", fecui,
+				    nircm->pppoe_rule.return_pppoe_session_id,
+				    nircm->pppoe_rule.return_pppoe_remote_mac);
+#else
 			rule_invalid = true;
+#endif
 			break;
 		case ECM_DB_IFACE_TYPE_VLAN:
 			rule_invalid = true;
@@ -3912,6 +4100,9 @@ static void ecm_front_end_ipv6_connection_non_ported_front_end_accelerate(struct
 		 * Conflicting information may cause accel to be unsupported.
 		 */
 		switch (ii_type) {
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			struct ecm_db_interface_info_pppoe pppoe_info;
+#endif
 
 		case ECM_DB_IFACE_TYPE_BRIDGE:
 			DEBUG_TRACE("%p: Bridge\n", fecnpi);
@@ -3944,7 +4135,31 @@ static void ecm_front_end_ipv6_connection_non_ported_front_end_accelerate(struct
 			DEBUG_TRACE("%p: Ethernet - mac: %pM\n", fecnpi, from_nss_iface_address);
 			break;
 		case ECM_DB_IFACE_TYPE_PPPOE:
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			/*
+			 * More than one PPPoE in the list is not valid!
+			 */
+			if (interface_type_counts[ii_type] != 0) {
+				DEBUG_TRACE("%p: PPPoE - additional unsupported\n", fecnpi);
+				rule_invalid = true;
+				break;
+			}
+
+			/*
+			 * Copy pppoe session info to the creation structure.
+			 */
+			ecm_db_iface_pppoe_session_info_get(ii, &pppoe_info);
+
+			nircm->pppoe_rule.flow_pppoe_session_id = pppoe_info.pppoe_session_id;
+			memcpy(nircm->pppoe_rule.flow_pppoe_remote_mac, pppoe_info.remote_mac, ETH_ALEN);
+			nircm->valid_flags |= NSS_IPV6_RULE_CREATE_PPPOE_VALID;
+
+			DEBUG_TRACE("%p: PPPoE - session: %x, mac: %pM\n", fecnpi,
+					nircm->pppoe_rule.flow_pppoe_session_id,
+					nircm->pppoe_rule.flow_pppoe_remote_mac);
+#else
 			rule_invalid = true;
+#endif
 			break;
 		case ECM_DB_IFACE_TYPE_VLAN:
 			rule_invalid = true;
@@ -3991,6 +4206,9 @@ static void ecm_front_end_ipv6_connection_non_ported_front_end_accelerate(struct
 		 * Conflicting information may cause accel to be unsupported.
 		 */
 		switch (ii_type) {
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			struct ecm_db_interface_info_pppoe pppoe_info;
+#endif
 
 		case ECM_DB_IFACE_TYPE_BRIDGE:
 			DEBUG_TRACE("%p: Bridge\n", fecnpi);
@@ -4023,7 +4241,30 @@ static void ecm_front_end_ipv6_connection_non_ported_front_end_accelerate(struct
 			DEBUG_TRACE("%p: Ethernet - mac: %pM\n", fecnpi, to_nss_iface_address);
 			break;
 		case ECM_DB_IFACE_TYPE_PPPOE:
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			/*
+			 * More than one PPPoE in the list is not valid!
+			 */
+			if (interface_type_counts[ii_type] != 0) {
+				DEBUG_TRACE("%p: PPPoE - additional unsupported\n", fecnpi);
+				rule_invalid = true;
+				break;
+			}
+
+			/*
+			 * Copy pppoe session info to the creation structure.
+			 */
+			ecm_db_iface_pppoe_session_info_get(ii, &pppoe_info);
+			nircm->pppoe_rule.return_pppoe_session_id = pppoe_info.pppoe_session_id;
+			memcpy(nircm->pppoe_rule.return_pppoe_remote_mac, pppoe_info.remote_mac, ETH_ALEN);
+			nircm->valid_flags |= NSS_IPV6_RULE_CREATE_PPPOE_VALID;
+
+			DEBUG_TRACE("%p: PPPoE - session: %x, mac: %pM\n", fecnpi,
+				    nircm->pppoe_rule.return_pppoe_session_id,
+				    nircm->pppoe_rule.return_pppoe_remote_mac);
+#else
 			rule_invalid = true;
+#endif
 			break;
 		case ECM_DB_IFACE_TYPE_VLAN:
 			rule_invalid = true;
@@ -6536,8 +6777,7 @@ static unsigned int ecm_front_end_ipv6_non_ported_process(struct net_device *out
  */
 static unsigned int ecm_front_end_ipv6_ip_process(struct net_device *out_dev, struct net_device *in_dev,
 							uint8_t *src_node_addr, uint8_t *dest_node_addr,
-							bool can_accel, bool is_routed,
-							struct sk_buff *skb)
+							bool can_accel, bool is_routed, struct sk_buff *skb)
 {
 	struct ecm_tracker_ip_header ip_hdr;
         struct nf_conn *ct;
@@ -6747,6 +6987,14 @@ static unsigned int ecm_front_end_ipv6_post_routing_hook(const struct nf_hook_op
 		return NF_ACCEPT;
 	}
 
+#ifdef ECM_INTERFACE_PPP_ENABLE
+	/*
+	 * skip l2tp/pptp because we don't accelerate them
+	 */
+	if (ecm_interface_skip_l2tp_pptp(skb, out)) {
+		return NF_ACCEPT;
+	}
+#endif
 
 	/*
 	 * Identify interface from where this packet came
@@ -6811,6 +7059,14 @@ static unsigned int ecm_front_end_ipv6_bridge_post_routing_hook(const struct nf_
 		return NF_ACCEPT;
 	}
 
+#ifdef ECM_INTERFACE_PPP_ENABLE
+	/*
+	 * skip l2tp/pptp because we don't accelerate them
+	 */
+	if (ecm_interface_skip_l2tp_pptp(skb, out)) {
+		return NF_ACCEPT;
+	}
+#endif
 
 	/*
 	 * Check packet is an IP Ethernet packet

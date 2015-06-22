@@ -442,6 +442,9 @@ static void ecm_nss_ported_ipv4_connection_accelerate(struct ecm_front_end_conne
 		 * Conflicting information may cause accel to be unsupported.
 		 */
 		switch (ii_type) {
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			struct ecm_db_interface_info_pppoe pppoe_info;
+#endif
 		case ECM_DB_IFACE_TYPE_BRIDGE:
 			DEBUG_TRACE("%p: Bridge\n", npci);
 			if (interface_type_counts[ii_type] != 0) {
@@ -473,7 +476,31 @@ static void ecm_nss_ported_ipv4_connection_accelerate(struct ecm_front_end_conne
 			DEBUG_TRACE("%p: Ethernet - mac: %pM\n", npci, from_nss_iface_address);
 			break;
 		case ECM_DB_IFACE_TYPE_PPPOE:
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			/*
+			 * More than one PPPoE in the list is not valid!
+			 */
+			if (interface_type_counts[ii_type] != 0) {
+				DEBUG_TRACE("%p: PPPoE - additional unsupported\n", npci);
+				rule_invalid = true;
+				break;
+			}
+
+			/*
+			 * Copy pppoe session info to the creation structure.
+			 */
+			ecm_db_iface_pppoe_session_info_get(ii, &pppoe_info);
+
+			nircm->pppoe_rule.flow_pppoe_session_id = pppoe_info.pppoe_session_id;
+			memcpy(nircm->pppoe_rule.flow_pppoe_remote_mac, pppoe_info.remote_mac, ETH_ALEN);
+			nircm->valid_flags |= NSS_IPV4_RULE_CREATE_PPPOE_VALID;
+
+			DEBUG_TRACE("%p: PPPoE - session: %x, mac: %pM\n", npci,
+					nircm->pppoe_rule.flow_pppoe_session_id,
+					nircm->pppoe_rule.flow_pppoe_remote_mac);
+#else
 			rule_invalid = true;
+#endif
 			break;
 		case ECM_DB_IFACE_TYPE_VLAN:
 			rule_invalid = true;
@@ -520,6 +547,9 @@ static void ecm_nss_ported_ipv4_connection_accelerate(struct ecm_front_end_conne
 		 * Conflicting information may cause accel to be unsupported.
 		 */
 		switch (ii_type) {
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			struct ecm_db_interface_info_pppoe pppoe_info;
+#endif
 		case ECM_DB_IFACE_TYPE_BRIDGE:
 			DEBUG_TRACE("%p: Bridge\n", npci);
 			if (interface_type_counts[ii_type] != 0) {
@@ -551,7 +581,30 @@ static void ecm_nss_ported_ipv4_connection_accelerate(struct ecm_front_end_conne
 			DEBUG_TRACE("%p: Ethernet - mac: %pM\n", npci, to_nss_iface_address);
 			break;
 		case ECM_DB_IFACE_TYPE_PPPOE:
+#ifdef ECM_INTERFACE_PPP_ENABLE
+			/*
+			 * More than one PPPoE in the list is not valid!
+			 */
+			if (interface_type_counts[ii_type] != 0) {
+				DEBUG_TRACE("%p: PPPoE - additional unsupported\n", npci);
+				rule_invalid = true;
+				break;
+			}
+
+			/*
+			 * Copy pppoe session info to the creation structure.
+			 */
+			ecm_db_iface_pppoe_session_info_get(ii, &pppoe_info);
+			nircm->pppoe_rule.return_pppoe_session_id = pppoe_info.pppoe_session_id;
+			memcpy(nircm->pppoe_rule.return_pppoe_remote_mac, pppoe_info.remote_mac, ETH_ALEN);
+			nircm->valid_flags |= NSS_IPV4_RULE_CREATE_PPPOE_VALID;
+
+			DEBUG_TRACE("%p: PPPoE - session: %x, mac: %pM\n", npci,
+				    nircm->pppoe_rule.return_pppoe_session_id,
+				    nircm->pppoe_rule.return_pppoe_remote_mac);
+#else
 			rule_invalid = true;
+#endif
 			break;
 		case ECM_DB_IFACE_TYPE_VLAN:
 			rule_invalid = true;
