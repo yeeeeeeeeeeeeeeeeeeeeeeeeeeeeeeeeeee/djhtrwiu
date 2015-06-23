@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1eb50aac_ef7cf299",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-06-23T02:57:58Z",
+      "side": 1,
+      "message": "Oh, right, forgot the core/hcd.c thing. Okay, fair enough.",
+      "parentUuid": "3ebe4e91_3e823dd9",
+      "revId": "39c04f0058a1e9ee7f3c7ab5795d26d50e60b3f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e7adaa8_8050acda",
         "filename": "drivers/usb/dwc2/platform.c",
         "patchSetId": 4
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "OK, I\u0027ll address if there is other feedback and I have to spin the upstream patch.  Sound OK?  ...if you want, I\u0027ll spin even if there is no other feedback...",
       "parentUuid": "9e7adaa8_8050acda",
+      "revId": "39c04f0058a1e9ee7f3c7ab5795d26d50e60b3f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1eb50aac_0f7aa69b",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-06-23T02:57:58Z",
+      "side": 1,
+      "message": "Yeah, sure, it\u0027s just a comment.",
+      "parentUuid": "deae1265_ef2dd149",
       "revId": "39c04f0058a1e9ee7f3c7ab5795d26d50e60b3f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
