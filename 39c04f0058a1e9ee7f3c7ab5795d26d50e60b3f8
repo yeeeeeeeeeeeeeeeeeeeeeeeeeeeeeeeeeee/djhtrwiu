@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e2782f4_a5efd5ab",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-06-23T00:15:02Z",
+      "side": 1,
+      "message": "Sorry for not looking at this earlier.\n\nDid you intentionally chose to use both the DT entry and the sysfs node now? I would\u0027ve just left out the wakeup stuff (for this device) completely and directly checked hsotg-\u003eneed_phy_for_wake in dwc2_can_poweroff_phy().\n\nIf we do want to have the sysfs node in dwc2 as an additional option to enforce PHY power down, I\u0027d at least make it so wakeup is enabled by default (meaning device_init_wakeup(..., 1) here).",
+      "revId": "39c04f0058a1e9ee7f3c7ab5795d26d50e60b3f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e7adaa8_8050acda",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-06-23T00:15:02Z",
+      "side": 1,
+      "message": "nit: technically \"if the root hub or any device below it\"... the hub itself is checked as well",
+      "revId": "39c04f0058a1e9ee7f3c7ab5795d26d50e60b3f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
