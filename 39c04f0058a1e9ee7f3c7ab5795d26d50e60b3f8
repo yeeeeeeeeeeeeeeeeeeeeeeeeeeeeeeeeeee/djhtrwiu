@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ebe4e91_3e823dd9",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-23T02:26:33Z",
+      "side": 1,
+      "message": "It is enabled by default.  Putting it here means the USB subsystem does it by default.  See the commit message.\n\nYes, I think this is the right way to do it.",
+      "parentUuid": "5e2782f4_a5efd5ab",
+      "revId": "39c04f0058a1e9ee7f3c7ab5795d26d50e60b3f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e7adaa8_8050acda",
         "filename": "drivers/usb/dwc2/platform.c",
         "patchSetId": 4
@@ -30,6 +48,42 @@
       "writtenOn": "2015-06-23T00:15:02Z",
       "side": 1,
       "message": "nit: technically \"if the root hub or any device below it\"... the hub itself is checked as well",
+      "revId": "39c04f0058a1e9ee7f3c7ab5795d26d50e60b3f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "deae1265_ef2dd149",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-23T02:26:33Z",
+      "side": 1,
+      "message": "OK, I\u0027ll address if there is other feedback and I have to spin the upstream patch.  Sound OK?  ...if you want, I\u0027ll spin even if there is no other feedback...",
+      "parentUuid": "9e7adaa8_8050acda",
+      "revId": "39c04f0058a1e9ee7f3c7ab5795d26d50e60b3f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "deae1265_8f2a1d2f",
+        "filename": "drivers/usb/dwc2/platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-06-23T02:26:33Z",
+      "side": 1,
+      "message": "OK, I\u0027ll address if there is other feedback and I have to spin the upstream patch.  Sound OK?  ...if you want, I\u0027ll spin even if there is no other feedback...",
+      "parentUuid": "9e7adaa8_8050acda",
       "revId": "39c04f0058a1e9ee7f3c7ab5795d26d50e60b3f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
