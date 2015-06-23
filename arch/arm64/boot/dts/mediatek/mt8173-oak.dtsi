@@ -21,11 +21,6 @@
 		serial3 = &uart3;
 	};
 
-	memory@40000000 {
-		device_type = "memory";
-		reg = <0 0x40000000 0 0x80000000>;
-	};
-
 	chosen {
 		linux,stdout-path = &uart0;
 	};
