@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feb756b3_c131c6f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-06-23T15:05:07Z",
+      "side": 1,
+      "message": "FROMLIST:\n\nAnd specify upstream discussion url",
+      "revId": "78665925387a2e40639608508e7f24044a9b24df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7eca863a_d4651214",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-06-23T15:05:07Z",
+      "side": 1,
+      "message": "don\u0027t need this as you already specify BUG\u003d below",
+      "revId": "78665925387a2e40639608508e7f24044a9b24df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
