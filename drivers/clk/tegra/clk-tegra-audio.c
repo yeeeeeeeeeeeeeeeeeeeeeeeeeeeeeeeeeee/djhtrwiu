@@ -33,6 +33,10 @@
 #define AUDIO_SYNC_CLK_I2S4 0x4b0
 #define AUDIO_SYNC_CLK_SPDIF 0x4b4
 
+#define AUDIO_SYNC_CLK_DMIC1 0x560
+#define AUDIO_SYNC_CLK_DMIC2 0x564
+#define AUDIO_SYNC_CLK_DMIC3 0x6b8
+
 #define AUDIO_SYNC_DOUBLER 0x49c
 
 #define PLLA_OUT 0xb4
@@ -90,10 +94,53 @@ struct tegra_audio2x_clk_initdata {
 		.div_offset	= _offset,\
 	}
 
+struct tegra_audio_sync_dmic_initdata {
+	char			*name;
+	const char		**parent_names;
+	int			num_parents;
+	int			clk_id;
+	u32			offset;
+	struct tegra_clk_periph periph;
+};
+
+static const char *dmic1_sync_mux[] = {
+	"pll_a_out0", "dmic1_sync", "pll_p_out0", "clk_m",
+};
+
+static const char *dmic2_sync_mux[] = {
+	"pll_a_out0", "dmic2_sync", "pll_p_out0", "clk_m",
+};
+
+static const char *dmic3_sync_mux[] = {
+	"pll_a_out0", "dmic3_sync", "pll_p_out0", "clk_m",
+};
+
+#define AUDIO_SYNC_DMIC_CLK(_name, _reg)				\
+	{								\
+		.name		= #_name,				\
+		.parent_names	= _name##_sync_mux,			\
+		.num_parents	= ARRAY_SIZE(_name##_sync_mux),		\
+		.clk_id		= tegra_clk_##_name,			\
+		.offset		= _reg,					\
+		.periph	= TEGRA_CLK_PERIPH(29, 3, 0, 0, 8, 0,		\
+					   0, tegra_clk_##_name,	\
+					   NULL, NULL, NULL),		\
+	}
+
 static DEFINE_SPINLOCK(clk_doubler_lock);
 
 static const char *mux_audio_sync_clk[] = { "spdif_in_sync", "i2s0_sync",
 	"i2s1_sync", "i2s2_sync", "i2s3_sync", "i2s4_sync", "vimclk_sync",
+};
+static u32 mux_audio_sync_clk_idx[] = {
+	[0] = 0, [1] = 1, [2] = 2, [3] = 3, [4] = 4, [5] = 5, [6] = 7,
+};
+
+static const char *mux_audio_sync_clk_dmic[] = { "i2s0_sync", "i2s1_sync",
+	"i2s2_sync", "i2s3_sync", "i2s4_sync", "vimclk_sync",
+};
+static u32 mux_audio_sync_clk_dmic_idx[] = {
+	[0] = 1, [1] = 2, [2] = 3, [3] = 4, [4] = 5, [5] = 7,
 };
 
 static struct tegra_sync_source_initdata sync_source_clks[] __initdata = {
@@ -115,6 +162,12 @@ static struct tegra_audio_clk_initdata audio_clks[] = {
 	AUDIO(spdif, AUDIO_SYNC_CLK_SPDIF),
 };
 
+static struct tegra_audio_clk_initdata dmic_sync_clks[] = {
+	AUDIO(dmic1_sync, AUDIO_SYNC_CLK_DMIC1),
+	AUDIO(dmic2_sync, AUDIO_SYNC_CLK_DMIC2),
+	AUDIO(dmic3_sync, AUDIO_SYNC_CLK_DMIC3),
+};
+
 static struct tegra_audio2x_clk_initdata audio2x_clks[] = {
 	AUDIO2X(audio0, 113, 24),
 	AUDIO2X(audio1, 114, 25),
@@ -122,6 +175,12 @@ static struct tegra_audio2x_clk_initdata audio2x_clks[] = {
 	AUDIO2X(audio3, 116, 27),
 	AUDIO2X(audio4, 117, 28),
 	AUDIO2X(spdif, 118, 29),
+};
+
+static struct tegra_audio_sync_dmic_initdata tegra_audio_dmics[] = {
+	AUDIO_SYNC_DMIC_CLK(dmic1, 0x64c),
+	AUDIO_SYNC_DMIC_CLK(dmic2, 0x650),
+	AUDIO_SYNC_DMIC_CLK(dmic3, 0x6bc),
 };
 
 void __init tegra_audio_clk_init(void __iomem *clk_base,
@@ -185,11 +244,12 @@ void __init tegra_audio_clk_init(void __iomem *clk_base,
 
 		if (!dt_clk)
 			continue;
-		clk = clk_register_mux(NULL, data->mux_name, mux_audio_sync_clk,
+		clk = clk_register_mux_table(NULL, data->mux_name,
+					mux_audio_sync_clk,
 					ARRAY_SIZE(mux_audio_sync_clk),
 					CLK_SET_RATE_NO_REPARENT,
-					clk_base + data->offset, 0, 3, 0,
-					NULL);
+					clk_base + data->offset, 0, 7, 0,
+					mux_audio_sync_clk_idx, NULL);
 		*dt_clk = clk;
 
 		dt_clk = tegra_lookup_dt_id(data->gate_clk_id, tegra_clks);
@@ -220,6 +280,51 @@ void __init tegra_audio_clk_init(void __iomem *clk_base,
 				data->div_name, TEGRA_PERIPH_NO_RESET,
 				clk_base, CLK_SET_RATE_PARENT, data->clk_num,
 				periph_clk_enb_refcnt);
+		*dt_clk = clk;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(dmic_sync_clks); i++) {
+		struct tegra_audio_clk_initdata *data;
+
+		data = &dmic_sync_clks[i];
+		dt_clk = tegra_lookup_dt_id(data->mux_clk_id, tegra_clks);
+
+		if (!dt_clk)
+			continue;
+
+		clk = clk_register_mux_table(NULL, data->mux_name,
+					mux_audio_sync_clk_dmic,
+					ARRAY_SIZE(mux_audio_sync_clk_dmic),
+					CLK_SET_RATE_NO_REPARENT,
+					clk_base + data->offset, 0, 7, 0,
+					mux_audio_sync_clk_dmic_idx, NULL);
+		*dt_clk = clk;
+
+		dt_clk = tegra_lookup_dt_id(data->gate_clk_id, tegra_clks);
+		if (!dt_clk)
+			continue;
+
+		clk = clk_register_gate(NULL, data->gate_name, data->mux_name,
+					0, clk_base + data->offset, 4,
+					CLK_GATE_SET_TO_DISABLE, NULL);
+		*dt_clk = clk;
+	}
+
+	for (i = 0; i < ARRAY_SIZE(tegra_audio_dmics); i++) {
+		struct tegra_audio_sync_dmic_initdata *data;
+
+		data = &tegra_audio_dmics[i];
+		dt_clk = tegra_lookup_dt_id(data->clk_id, tegra_clks);
+		if (!dt_clk)
+			continue;
+
+		clk = tegra_clk_register_periph(data->name,
+					data->parent_names,
+					data->num_parents,
+					&data->periph,
+					clk_base,
+					data->offset,
+					0);
 		*dt_clk = clk;
 	}
 }
