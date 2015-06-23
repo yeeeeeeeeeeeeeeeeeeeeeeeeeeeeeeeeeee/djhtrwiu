@@ -157,10 +157,25 @@ static void mtk_gem_dmabuf_kunmap(struct dma_buf *dma_buf,
 	/* TODO */
 }
 
-static int mtk_gem_dmabuf_mmap(struct dma_buf *dma_buf,
+static int mtk_gem_dmabuf_mmap(struct dma_buf *buf,
 	struct vm_area_struct *vma)
 {
-	return -ENOTTY;
+	struct drm_gem_object *obj = buf->priv;
+	struct mtk_drm_gem_obj *mtk_gem = to_mtk_gem_obj(obj);
+	struct drm_device *drm = obj->dev;
+	int err;
+
+	mutex_lock(&obj->dev->struct_mutex);
+	err = drm_gem_mmap_obj(obj, obj->size, vma);
+	if (!err) {
+		vma->vm_flags &= ~VM_PFNMAP;
+		vma->vm_flags |= VM_MIXEDMAP;
+		err = dma_mmap_attrs(drm->dev, vma, mtk_gem->kvaddr,
+			mtk_gem->dma_addr, obj->size, &mtk_gem->dma_attrs);
+	}
+	mutex_unlock(&obj->dev->struct_mutex);
+
+	return err;
 }
 
 static void *mtk_gem_dmabuf_vmap(struct dma_buf *buf)
