@@ -32,6 +32,18 @@
 	};
 };
 
+&cpu_alert0 {
+	temperature = <85000>; /* millicelsius */
+};
+
+&cpu_alert1 {
+	temperature = <90000>; /* millicelsius */
+};
+
+&gpu_alert0 {
+	temperature = <87500>; /* millicelsius */
+};
+
 &i2c2 {
 	status = "disabled";
 };
