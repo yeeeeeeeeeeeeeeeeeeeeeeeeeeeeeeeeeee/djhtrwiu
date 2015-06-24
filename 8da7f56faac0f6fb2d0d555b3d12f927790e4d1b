@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ee3ba1e_2f7705b5",
+        "filename": "drivers/memory/tegra/tegra210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-06-24T14:38:50Z",
+      "side": 1,
+      "message": "Actually I made some mistake in this patch. The register offset is incorrect. Below has the fix.\n\nhttps://github.com/vincehsu/linux/commits/dev/vincehsu/gpd-rfc-v3-wip",
+      "range": {
+        "startLine": 1063,
+        "startChar": 44,
+        "endLine": 1063,
+        "endChar": 46
+      },
+      "revId": "8da7f56faac0f6fb2d0d555b3d12f927790e4d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
