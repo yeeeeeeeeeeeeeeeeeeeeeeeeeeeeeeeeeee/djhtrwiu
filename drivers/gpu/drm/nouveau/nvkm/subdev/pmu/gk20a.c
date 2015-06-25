@@ -40,9 +40,7 @@
 
 #define APP_VERSION_GK20A  17997577
 #define GK20A_PMU_UCODE_SIZE_MAX  (256 * 1024)
-#define PMU_QUEUE_COUNT  5
 
-#define GK20A_PMU_TRACE_BUFSIZE             0x4000   /* 4K */
 #define GK20A_PMU_DMEM_BLKSIZE2		    8
 
 #define PMU_UNIT_REWIND		(0x00)
@@ -63,75 +61,6 @@
 
 #define GK20A_PMU_UCODE_IMAGE	"gpmu_ucode.bin"
 
-/*Choices for pmu_state*/
-enum {
-	PMU_STATE_OFF,             /*0  PMU is off */
-	PMU_STATE_STARTING,        /*1  PMU is on, but not booted */
-	PMU_STATE_INIT_RECEIVED    /*2  PMU init message received */
-};
-
-/*pmu msg header*/
-struct pmu_hdr {
-	u8 unit_id;
-	u8 size;
-	u8 ctrl_flags;
-	u8 seq_id;
-};
-
-#define PMU_MSG_HDR_SIZE	sizeof(struct pmu_hdr)
-
-enum {
-	PMU_INIT_MSG_TYPE_PMU_INIT = 0,
-};
-
-/*pmu init msg format*/
-struct pmu_init_msg_pmu_gk20a {
-	u8 msg_type;
-	u8 pad;
-	u16  os_debug_entry_point;
-
-	struct {
-		u16 size;
-		u16 offset;
-		u8  index;
-		u8  pad;
-	} queue_info[PMU_QUEUE_COUNT];
-
-	u16 sw_managed_area_offset;
-	u16 sw_managed_area_size;
-};
-
-/*pmu init msg format*/
-struct pmu_init_msg {
-	union {
-		u8 msg_type;
-		struct pmu_init_msg_pmu_gk20a pmu_init_gk20a;
-	};
-};
-
-enum {
-	PMU_RC_MSG_TYPE_UNHANDLED_CMD = 0,
-};
-
-struct pmu_rc_msg_unhandled_cmd {
-	u8 msg_type;
-	u8 unit_id;
-};
-
-struct pmu_rc_msg {
-	u8 msg_type;
-	struct pmu_rc_msg_unhandled_cmd unhandled_cmd;
-};
-
-/*pmu generic msg format*/
-struct pmu_msg {
-	struct pmu_hdr hdr;
-	union {
-		struct pmu_init_msg init;
-		struct pmu_rc_msg rc;
-	} msg;
-};
-
 struct gk20a_pmu_dvfs_data {
 	int p_load_target;
 	int p_load_max;
@@ -145,23 +74,22 @@ struct gk20a_pmu_dvfs_dev_status {
 	int cur_state;
 };
 
-
 void
-gk20a_release_firmware(struct nvkm_pmu *ppmu, const struct firmware *pfw)
+gk20a_release_firmware(struct nvkm_pmu *pmu, const struct firmware *pfw)
 {
-	nv_debug(ppmu, "firmware released\n");
+	nv_debug(pmu, "firmware released\n");
 	release_firmware(pfw);
 }
 
 int
-gk20a_load_firmware(struct nvkm_pmu *ppmu, const struct firmware **pfw, const
+gk20a_load_firmware(struct nvkm_pmu *pmu, const struct firmware **pfw, const
 char *fw_name)
 {
 	struct nvkm_device *dev;
 	char name[72];
 	int ret;
 
-	dev = nv_device(ppmu);
+	dev = nv_device(pmu);
 	snprintf(name, sizeof(name), "nouveau/%s", fw_name);
 	ret = request_firmware(pfw, name, nv_device_base(dev));
 	return ret;
@@ -557,7 +485,7 @@ gk20a_pmu_process_init_msg(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
 	return 0;
 }
 
-static void
+void
 gk20a_pmu_process_message(struct work_struct *work)
 {
 	struct nvkm_pmu *pmu = container_of(work, struct nvkm_pmu, recv.work);
@@ -772,8 +700,7 @@ gk20a_init_pmu_setup_hw1(struct gk20a_pmu_priv *priv, struct nvkm_mc *pmc)
 	return 0;
 }
 
-
-static void
+void
 gk20a_pmu_intr(struct nvkm_subdev *subdev)
 {
 	struct gk20a_pmu_priv *priv = to_gk20a_priv(nvkm_pmu(subdev));

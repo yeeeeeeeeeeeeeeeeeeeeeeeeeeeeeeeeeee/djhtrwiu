@@ -83,7 +83,7 @@ struct gm20b_ctxsw_bootloader_desc {
 #define GK20A_PMU_UCODE_SIZE_MAX	(256 * 1024)
 #define GK20A_PMU_SEQ_BUF_SIZE		4096
 /* idle timeout */
-#define GK20A_IDLE_CHECK_DEFAULT	10000 /* usec */
+#define GM20B_IDLE_CHECK_DEFAULT	10000 /* usec */
 #define GK20A_IDLE_CHECK_MAX		5000 /* usec */
 
 #define GK20A_PMU_DMEM_BLKSIZE2		    8
@@ -103,7 +103,6 @@ struct gm20b_ctxsw_bootloader_desc {
 /*Bootstrap Owner Defines*/
 #define LSF_BOOTSTRAP_OWNER_DEFAULT (LSF_FALCON_ID_PMU)
 
-#define GK20A_PMU_TRACE_BUFSIZE     0x4000   /* 4K */
 /*Image Status Defines*/
 #define LSF_IMAGE_STATUS_NONE                           (0)
 #define LSF_IMAGE_STATUS_COPY                           (1)
@@ -633,7 +632,7 @@ gm20b_pmu_populate_loader_cfg(struct nvkm_pmu *ppmu,
 	struct pmu_ucode_desc *desc;
 	u64 addr_code, addr_data;
 	u32 addr_args;
-	struct pmu_cmdline_args_gk20a cmdline_args;
+	struct pmu_cmdline_args_v1 cmdline_args;
 
 	if (p_img->desc == NULL)
 		return -EINVAL;
@@ -1522,6 +1521,7 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	pmu_reset(ppmu, pmc);
 	pmu->isr_enabled = true;
 	mutex_unlock(&pmu->isr_mutex);
+	INIT_WORK(&pmu->base.recv.work, gk20a_pmu_process_message);
 
 	/* setup apertures - virtual */
 	nv_wr32(ppmu, 0x0010ae00 + 4 * (GK20A_PMU_DMAIDX_UCODE),
@@ -1535,12 +1535,26 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 			0x4 | 0x1);
 	nv_wr32(ppmu, 0x0010ae00 + 4 * (GK20A_PMU_DMAIDX_PHYS_SYS_NCOH),
 			0x4 | 0x2);
-
+	err = nvkm_gpuobj_new(nv_object(ppmu), NULL,
+					GK20A_PMU_TRACE_BUFSIZE, 0x1000, 0,
+					&pmu->trace_buf.obj);
+	if (err) {
+		nv_error(ppmu, "alloc for trace buf failed\n");
+		return err;
+	}
+	err = nvkm_gpuobj_map_vm(nv_gpuobj(pmu->trace_buf.obj),
+					pmu->pmuvm.vm,
+					NV_MEM_ACCESS_RW,
+					&pmu->trace_buf.vma);
+	if (err) {
+		nv_error(ppmu, "mapping of trace buf failed\n");
+		return err;
+	}
 	args.cpu_freq_hz = 0;
 	args.secure_mode = 1;
 	args.falc_trace_size = GK20A_PMU_TRACE_BUFSIZE;
-	args.falc_trace_dma_base = 0;
-	args.falc_trace_dma_idx = 0;
+	args.falc_trace_dma_base = ((u32)pmu->trace_buf.vma.offset)/0x100;
+	args.falc_trace_dma_idx = GK20A_PMU_DMAIDX_VIRT;
 	gk20a_pmu_copy_to_dmem(pmu, acr->pmu_args,
 			(u8 *)(&args), sizeof(args), 0);
 	/*disable irqs for hs falcon booting as we will poll for halt*/
@@ -1619,7 +1633,7 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 	 * to PMU halt
 	 */
 
-	if (clear_halt_interrupt_status(pmu, GK20A_IDLE_CHECK_DEFAULT))
+	if (clear_halt_interrupt_status(pmu, GM20B_IDLE_CHECK_DEFAULT))
 		goto err_unmap_bl;
 
 	nv_debug(pmu, "err reg :%x\n", ioread32_native(mc +
@@ -1630,11 +1644,11 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 	gm20b_init_pmu_setup_hw1(pmu, desc, acr->hsbl_ucode.size);
 	/* Poll for HALT */
 	if (b_wait_for_halt) {
-		err = pmu_wait_for_halt(pmu, GK20A_IDLE_CHECK_DEFAULT);
+		err = pmu_wait_for_halt(pmu, GM20B_IDLE_CHECK_DEFAULT);
 		if (err == 0) {
 			/* Clear the HALT interrupt */
 		  if (clear_halt_interrupt_status(pmu,
-						GK20A_IDLE_CHECK_DEFAULT))
+						GM20B_IDLE_CHECK_DEFAULT))
 			goto err_unmap_bl;
 		} else
 			goto err_unmap_bl;
@@ -1649,7 +1663,7 @@ int pmu_exec_gen_bl(struct nvkm_pmu *pmu, void *desc, u8 b_wait_for_halt)
 	nv_debug(pmu, "phys sec reg %x\n", nv_rd32(pmu,
 		0x00100ce4));
 	nv_debug(pmu, "sctl reg %x\n", nv_rd32(pmu, 0x0010a240));
-
+	priv->pmu_state = PMU_STATE_STARTING;
 	start_gm20b_pmu(pmu);
 
 	return 0;
@@ -1805,24 +1819,6 @@ int gm20b_boot_secure(struct nvkm_pmu *ppmu)
 	return ret;
 }
 
-static void
-gm20b_pmu_intr(struct nvkm_subdev *subdev)
-{
-	struct gk20a_pmu_priv *priv = to_gk20a_priv(nvkm_pmu(subdev));
-	struct nvkm_mc *pmc = nvkm_mc(priv);
-	u32 intr, mask;
-
-	if (!priv->isr_enabled)
-		return;
-
-	gk20a_pmu_enable_irq(priv, pmc, false);
-
-	mask = nv_rd32(priv, 0x0010a018) & nv_rd32(priv, 0x0010a01c);
-	intr = nv_rd32(priv, 0x0010a008) & mask;
-
-	nv_wr32(priv, 0x0010a004, intr);
-}
-
 extern struct gk20a_pmu_dvfs_data gk20a_dvfs_data;
 
 static int
@@ -1840,9 +1836,8 @@ gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 		return ret;
 
 	ppmu = &priv->base;
+	nv_subdev(ppmu)->intr = gk20a_pmu_intr;
 	mc = ioremap(TEGRA_MC_BASE, 0x00000d00);
-
-	nv_subdev(ppmu)->intr = gm20b_pmu_intr;
 
 	priv->data = &gk20a_dvfs_data;
 	nvkm_alarm_init(&priv->alarm, gk20a_pmu_dvfs_work);
