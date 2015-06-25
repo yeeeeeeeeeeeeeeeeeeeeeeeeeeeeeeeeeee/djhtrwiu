@@ -239,8 +239,6 @@ int mtk_fbdev_create(struct drm_device *dev)
 		goto fini;
 	}
 
-	drm_helper_disable_unused_functions(dev);
-
 	ret = drm_fb_helper_initial_config(fbdev, FBDEV_BPP);
 	if (ret) {
 		dev_err(dev->dev, "failed to set initial configuration\n");
