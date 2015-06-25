@@ -473,6 +473,12 @@
 				      "aud_spdif";
 			prenode = <&hdmidpi0>;
 			i2cnode = <&hdmiddc0>;
+			min_clock = <27000>;
+			max_clock = <297000>;
+			max_hdisplay = <0x1fff>;
+			max_vdisplay = <0x1fff>;
+			ibias = <0xa>;
+			ibias_up = <0x1c>;
 			reg = <0 0x14000900 0 0x8>,
 			      <0 0x10209100 0 0x20>,
 			      <0 0x14025000 0 0x400>,
