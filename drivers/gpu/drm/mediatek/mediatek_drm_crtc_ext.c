@@ -157,6 +157,13 @@ static void crtc_ext_disable_vblank(struct mtk_drm_crtc *crtc)
 	mediatek_ovl_disable_vblank(ctx->ovl1_regs);
 }
 
+static void crtc_ext_commit(struct mtk_drm_crtc *crtc)
+{
+	struct crtc_ext_context *ctx = (struct crtc_ext_context *)crtc->ctx;
+
+	ctx->pending_ovl_config = true;
+}
+
 static void crtc_ext_ovl_layer_addr(struct mtk_drm_crtc *crtc,
 	unsigned int addr)
 {
@@ -164,7 +171,6 @@ static void crtc_ext_ovl_layer_addr(struct mtk_drm_crtc *crtc,
 
 	ctx->pending_ovl_addr = addr;
 	ctx->pending_ovl_addr_field = true;
-	ctx->pending_ovl_config = true;
 }
 
 static void crtc_ext_ovl_layer_config(struct mtk_drm_crtc *crtc,
@@ -184,7 +190,6 @@ static void crtc_ext_ovl_layer_config(struct mtk_drm_crtc *crtc,
 	if (crtc->base.primary && crtc->base.primary->fb)
 		ctx->pending_ovl_format = crtc->base.primary->fb->pixel_format;
 	ctx->pending_ovl_all_fields = true;
-	ctx->pending_ovl_config = true;
 }
 
 static void crtc_ext_ovl_layer_config_cursor(struct mtk_drm_crtc *crtc,
@@ -205,6 +210,7 @@ static struct mediatek_drm_crtc_ops crtc_ext_crtc_ops = {
 	.disable_vblank = crtc_ext_disable_vblank,
 	.ovl_layer_config = crtc_ext_ovl_layer_config,
 	.ovl_layer_config_cursor = crtc_ext_ovl_layer_config_cursor,
+	.crtc_commit = crtc_ext_commit,
 };
 
 static void crtc_ext_irq(struct crtc_ext_context *ctx)

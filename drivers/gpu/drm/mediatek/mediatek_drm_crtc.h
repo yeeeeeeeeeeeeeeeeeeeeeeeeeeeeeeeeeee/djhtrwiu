@@ -31,6 +31,7 @@ struct mediatek_drm_crtc_ops {
 		bool enable, unsigned int addr);
 	void (*ovl_layer_config_cursor)(struct mtk_drm_crtc *crtc,
 		bool enable, unsigned int addr);
+	void (*crtc_commit)(struct mtk_drm_crtc *crtc);
 };
 
 /*
