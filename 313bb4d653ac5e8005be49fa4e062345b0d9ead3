@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe5676ec_f212e691",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-26T09:15:10Z",
+      "side": 1,
+      "message": "remove extra tab",
+      "range": {
+        "startLine": 322,
+        "startChar": 1,
+        "endLine": 322,
+        "endChar": 2
+      },
+      "revId": "313bb4d653ac5e8005be49fa4e062345b0d9ead3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
