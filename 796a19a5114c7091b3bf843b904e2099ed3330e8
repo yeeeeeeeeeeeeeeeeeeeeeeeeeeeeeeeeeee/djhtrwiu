@@ -255,6 +255,29 @@
     },
     {
       "key": {
+        "uuid": "1e542ae3_108da4b5",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-06-26T13:06:14Z",
+      "side": 1,
+      "message": "timcon0 is not initialized here.\n\nPlease pay attention to your compiler warnings.\nThey are pointing out real bugs:\n\n\ndrivers/gpu/drm/mediatek/mediatek_drm_dsi.c: In function \u0027dsi_phy_timconfig\u0027:\ndrivers/gpu/drm/mediatek/mediatek_drm_dsi.c:503:21: warning: \u0027timcon0\u0027 is used uninitialized in this function [-Wuninitialized]\n  timcon0 \u003d (timcon0 \u0026 (~HS_TRAIL)) | (8\u003c\u003c24);\n                     ^\ndrivers/gpu/drm/mediatek/mediatek_drm_dsi.c:515:21: warning: \u0027timcon1\u0027 is used uninitialized in this function [-Wuninitialized]\n  timcon1 \u003d (timcon1 \u0026 (~TA_GET)) | (5 * (timcon0 \u0026 LPX)\u003c\u003c16);\n                     ^\ndrivers/gpu/drm/mediatek/mediatek_drm_dsi.c:519:21: warning: \u0027timcon2\u0027 is used uninitialized in this function [-Wuninitialized]\n  timcon2 \u003d (timcon2 \u0026 (~CLK_TRAIL)) | ((NS_TO_CYCLE(0x64, cycle_time) +\n                     ^\ndrivers/gpu/drm/mediatek/mediatek_drm_dsi.c:526:21: warning: \u0027timcon3\u0027 is used uninitialized in this function [-Wuninitialized]\n  timcon3 \u003d  (timcon3 \u0026 (~CLK_HS_PRPR)) | NS_TO_CYCLE(0x40, cycle_time);\n                     ^",
+      "range": {
+        "startLine": 503,
+        "startChar": 1,
+        "endLine": 503,
+        "endChar": 45
+      },
+      "revId": "796a19a5114c7091b3bf843b904e2099ed3330e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e4a2243_35a45a05",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
         "patchSetId": 24
