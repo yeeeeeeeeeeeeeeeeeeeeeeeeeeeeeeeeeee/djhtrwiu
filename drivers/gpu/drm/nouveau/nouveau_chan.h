@@ -43,6 +43,12 @@ struct nouveau_channel {
 	struct list_head pushbuf_queue;
 	struct workqueue_struct *pushbuf_wq;
 	struct work_struct pushbuf_work;
+
+	struct {
+		struct nouveau_bo *buffer;
+		u32 offset;
+		struct nvif_notify notify;
+	} error_notifier;
 };
 
 
