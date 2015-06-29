@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53bbfd9f_2d51b9da",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-06-29T11:01:06Z",
+      "side": 1,
+      "message": "Maybe it\u0027s more balanced to move free_irq to here?\nCheck sound/soc/codecs/max98095.c",
+      "revId": "a62cbfb41d0fd6e42e3e04b4c2ecea89544e8968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
