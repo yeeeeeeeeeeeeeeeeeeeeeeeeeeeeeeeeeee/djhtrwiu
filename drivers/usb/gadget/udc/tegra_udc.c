@@ -45,6 +45,7 @@
 #include <linux/platform_data/tegra_usb.h>
 #include <linux/timer.h>
 #include <linux/pinctrl/consumer.h>
+#include <linux/phy/phy.h>
 #include <soc/tegra/fuse.h>
 
 #include <asm/byteorder.h>
@@ -3163,11 +3164,20 @@ static int __init tegra_udc_probe(struct platform_device *pdev)
 		goto err_irq;
 	}
 
+	udc->utmi_phy = devm_phy_optional_get(&pdev->dev, "utmi");
+	if (IS_ERR(udc->utmi_phy)) {
+		dev_err(&pdev->dev, "failed to get UTMI PHY\n");
+		err = PTR_ERR(udc->utmi_phy);
+		goto err_irq;
+	}
+	phy_init(udc->utmi_phy);
+	phy_power_on(udc->utmi_phy);
+
 	udc->phy = tegra_usb_phy_open(pdev);
 	if (IS_ERR(udc->phy)) {
 		dev_err(&pdev->dev, "failed to open USB phy\n");
 		err = -ENXIO;
-		goto err_irq;
+		goto err_utmi_phy;
 	}
 
 	err = tegra_usb_phy_power_on(udc->phy);
@@ -3348,6 +3358,10 @@ err_del_udc:
 err_phy:
 	usb_phy_shutdown(get_usb_phy(udc->phy));
 
+err_utmi_phy:
+	phy_power_off(udc->utmi_phy);
+	phy_exit(udc->utmi_phy);
+
 err_irq:
 	free_irq(udc->irq, udc);
 
@@ -3409,6 +3423,9 @@ static int __exit tegra_udc_remove(struct platform_device *pdev)
 				udc->status_req->req.dma);
 	kfree(udc->status_req);
 	kfree(udc->eps);
+
+	phy_power_off(udc->utmi_phy);
+	phy_exit(udc->utmi_phy);
 
 	dma_pool_destroy(udc->td_pool);
 	free_irq(udc->irq, udc);

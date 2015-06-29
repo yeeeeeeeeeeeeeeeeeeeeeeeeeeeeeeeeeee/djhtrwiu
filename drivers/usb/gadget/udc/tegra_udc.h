@@ -449,6 +449,7 @@ struct tegra_udc {
 	struct tegra_ep *eps;
 	struct platform_device *pdev;
 	struct tegra_usb_phy *phy;
+	struct phy *utmi_phy;
 	struct usb_ctrlrequest local_setup_buff;
 	struct usb_phy *transceiver;
 	struct ep_queue_head *ep_qh;	/* Endpoints Queue-Head */
