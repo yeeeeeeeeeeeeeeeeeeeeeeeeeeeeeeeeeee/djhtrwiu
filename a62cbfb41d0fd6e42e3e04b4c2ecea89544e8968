@@ -16,6 +16,24 @@
       "revId": "a62cbfb41d0fd6e42e3e04b4c2ecea89544e8968",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53bbfd9f_cd457d19",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-29T11:05:34Z",
+      "side": 1,
+      "message": "Yeah that\u0027s where it should be.\n\nI was not sure if I wanted to keep it as a separate patch... But you\u0027re right, it\u0027s better to include free_irq call in this patch.",
+      "parentUuid": "53bbfd9f_2d51b9da",
+      "revId": "a62cbfb41d0fd6e42e3e04b4c2ecea89544e8968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
