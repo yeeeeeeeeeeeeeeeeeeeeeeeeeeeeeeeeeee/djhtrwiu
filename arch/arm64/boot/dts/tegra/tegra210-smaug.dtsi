@@ -176,6 +176,8 @@
 		pinctrl-0 = <&padctl_default>;
 		pinctrl-1 = <&padctl_usb_device>;
 		pinctrl-names = "host", "device";
+		phys = <&padctl TEGRA_XUSB_PADCTL_UTMI_P0>;
+		phy-names = "utmi";
 	};
 
 	usb@7d000000 {
