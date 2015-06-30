@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "934d75b1_1f66e7a3",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-06-30T06:05:10Z",
+      "side": 1,
+      "message": "Need we more verisons? rev2, rev3 .....",
+      "range": {
+        "startLine": 17,
+        "startChar": 36,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "b83e7c09644e323b9582603f02959b84d97656de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "934d75b1_9f715757",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-06-30T06:05:10Z",
+      "side": 1,
+      "message": "pwm0 is used by the backlight.",
+      "range": {
+        "startLine": 184,
+        "startChar": 21,
+        "endLine": 184,
+        "endChar": 22
+      },
+      "revId": "b83e7c09644e323b9582603f02959b84d97656de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
