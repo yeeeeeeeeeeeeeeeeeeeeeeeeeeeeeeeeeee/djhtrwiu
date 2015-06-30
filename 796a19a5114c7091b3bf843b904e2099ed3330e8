@@ -347,6 +347,30 @@
     },
     {
       "key": {
+        "uuid": "53bbfd9f_701228e3",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-06-30T07:11:12Z",
+      "side": 1,
+      "message": "Another task is going that deal with this work around.\nOnce it is done, We will squash back.",
+      "parentUuid": "fe5676ec_3291ce5c",
+      "range": {
+        "startLine": 940,
+        "startChar": 0,
+        "endLine": 946,
+        "endChar": 34
+      },
+      "revId": "796a19a5114c7091b3bf843b904e2099ed3330e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e6d26b3_76ffaea1",
         "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
         "patchSetId": 24
@@ -358,6 +382,30 @@
       "writtenOn": "2015-06-26T09:15:10Z",
       "side": 1,
       "message": "where do you detach the bridge?",
+      "range": {
+        "startLine": 1041,
+        "startChar": 7,
+        "endLine": 1041,
+        "endChar": 24
+      },
+      "revId": "796a19a5114c7091b3bf843b904e2099ed3330e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b33ef9ea_00a168ad",
+        "filename": "drivers/gpu/drm/mediatek/mediatek_drm_dsi.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1130236
+      },
+      "writtenOn": "2015-06-30T07:11:12Z",
+      "side": 1,
+      "message": "drm_bridge framework doesn\u0027t provide detach function.",
+      "parentUuid": "7e6d26b3_76ffaea1",
       "range": {
         "startLine": 1041,
         "startChar": 7,
