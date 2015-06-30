@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "934d75b1_7f428be3",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3004,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-06-30T06:14:50Z",
+      "side": 1,
+      "message": "should be rt5645-\u003ei2c-\u003eirq",
+      "range": {
+        "startLine": 3004,
+        "startChar": 5,
+        "endLine": 3004,
+        "endChar": 13
+      },
+      "revId": "e3c5b4239f1676c3eae844669b1bf86fd707bd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b33ef9ea_2056242e",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3384,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-06-30T06:14:50Z",
+      "side": 1,
+      "message": "can be removed",
+      "range": {
+        "startLine": 3384,
+        "startChar": 21,
+        "endLine": 3384,
+        "endChar": 27
+      },
+      "revId": "e3c5b4239f1676c3eae844669b1bf86fd707bd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
