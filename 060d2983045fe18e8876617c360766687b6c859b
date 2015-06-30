@@ -16,6 +16,24 @@
       "revId": "060d2983045fe18e8876617c360766687b6c859b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3deb1f5_435166d9",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-30T06:00:39Z",
+      "side": 1,
+      "message": "Very good point. Yes. And the cancel_delayed_work as well.",
+      "parentUuid": "53bbfd9f_f093785f",
+      "revId": "060d2983045fe18e8876617c360766687b6c859b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
