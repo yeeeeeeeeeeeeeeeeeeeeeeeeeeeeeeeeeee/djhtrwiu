@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d3436d7f_2102a813",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3004,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-30T06:30:18Z",
+      "side": 1,
+      "message": "yeah... I should at least have tried to compile it...",
+      "parentUuid": "934d75b1_7f428be3",
+      "range": {
+        "startLine": 3004,
+        "startChar": 5,
+        "endLine": 3004,
+        "endChar": 13
+      },
+      "revId": "e3c5b4239f1676c3eae844669b1bf86fd707bd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b33ef9ea_2056242e",
         "filename": "sound/soc/codecs/rt5645.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2015-06-30T06:14:50Z",
       "side": 1,
       "message": "can be removed",
+      "range": {
+        "startLine": 3384,
+        "startChar": 21,
+        "endLine": 3384,
+        "endChar": 27
+      },
+      "revId": "e3c5b4239f1676c3eae844669b1bf86fd707bd81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53bbfd9f_10216c61",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3384,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-06-30T06:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b33ef9ea_2056242e",
       "range": {
         "startLine": 3384,
         "startChar": 21,
