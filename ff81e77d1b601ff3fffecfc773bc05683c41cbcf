@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "13f0a5db_d3014610",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121105
+      },
+      "writtenOn": "2015-07-01T11:12:14Z",
+      "side": 1,
+      "message": "Sometimes can\u0027t boot on rialto.That\u0027s ok if we remove it.\nI think the dmc driver don\u0027t has enough to support  one signal lpddr3.  \n\nCan you try it with reboot/restart?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "ff81e77d1b601ff3fffecfc773bc05683c41cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33c4c97c_b3793872",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
         "patchSetId": 3
