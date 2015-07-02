@@ -23,13 +23,11 @@
 int mtk_smi_config_port(struct device *larbdev,	unsigned int larbportid,
 			bool iommuen);
 /*
- * The multimedia module should call the two function below
- * which help open/close the clock of the larb.
- * so the client dtsi should add the larb like "larb = <&larb0>"
- * to get platform_device.
+ * The two function below help open/close the clock of the larb.
  *
- * mtk_smi_larb_get should be called before the multimedia h/w work.
- * mtk_smi_larb_put should be called after h/w done.
+ * mtk_smi_larb_get must be called before the multimedia h/w work.
+ * mtk_smi_larb_put must be called after h/w done.
+ * Both should be called in non-atomic context.
  *
  * Returns 0 if successfully, others if failed.
  */
