@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73f801fb_fe83bd0c",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288-dmc-sram.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-05T14:46:28Z",
+      "side": 1,
+      "message": "I assume it\u0027s OK to do this before ddr_move_to_config_state() and ddr_udate_mr().",
+      "range": {
+        "startLine": 1044,
+        "startChar": 4,
+        "endLine": 1045,
+        "endChar": 26
+      },
+      "revId": "bee787c5732c843f08b25ba8418d1efed813b37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
