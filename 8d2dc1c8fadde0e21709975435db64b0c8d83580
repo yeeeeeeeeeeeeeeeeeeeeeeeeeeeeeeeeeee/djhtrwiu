@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "130345c0_3b3263ab",
+        "filename": "drivers/usb/core/devio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-07-06T18:39:30Z",
+      "side": 1,
+      "message": "Perhaps use bool here?",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 4
+      },
+      "revId": "8d2dc1c8fadde0e21709975435db64b0c8d83580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53093ddc_20498e84",
+        "filename": "drivers/usb/core/devio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-07-06T18:39:30Z",
+      "side": 1,
+      "message": "I think this should switch to kzalloc, and then all the explicit \"\u003d 0\" and \"\u003d NULL\" lines can go away.",
+      "range": {
+        "startLine": 799,
+        "startChar": 6,
+        "endLine": 799,
+        "endChar": 13
+      },
+      "revId": "8d2dc1c8fadde0e21709975435db64b0c8d83580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3eef934_5d4d9bbc",
+        "filename": "include/uapi/linux/usbdevice_fs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-07-06T18:39:30Z",
+      "side": 1,
+      "message": "Why the skip from 27 to 30 here?",
+      "range": {
+        "startLine": 179,
+        "startChar": 44,
+        "endLine": 179,
+        "endChar": 46
+      },
+      "revId": "8d2dc1c8fadde0e21709975435db64b0c8d83580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
