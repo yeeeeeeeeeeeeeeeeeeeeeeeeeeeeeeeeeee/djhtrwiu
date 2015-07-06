@@ -228,6 +228,9 @@ static int rockchip_rk3066_pll_set_rate(struct clk_hw *hw, unsigned long drate,
 	if (rate_change_remuxed)
 		pll_mux_ops->set_parent(&pll_mux->hw, PLL_MODE_NORM);
 
+	if (strcmp(__clk_get_name(hw->clk), "pll_npll") == 0)
+		pr_info("DOUG: NPLL now %lu\n", drate);
+
 	return ret;
 }
 
