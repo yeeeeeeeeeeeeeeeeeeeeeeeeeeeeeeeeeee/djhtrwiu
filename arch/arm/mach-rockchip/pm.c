@@ -100,6 +100,8 @@ static bool rk3288_slp_disable_osc(void)
 					  GRF_UOC2_CON0 };
 	u32 reg, i;
 
+	return false;
+
 	/*
 	 * if any usb phy is still on(GRF_SIDDQ==0), that means we need the
 	 * function of usb wakeup, so do not switch to 32khz, since the usb phy

@@ -144,6 +144,12 @@ static int rockchip_pd_power(struct rockchip_pm_domain *pd, bool power_on)
 		for (i = 0; i < pd->num_clks; i++)
 			clk_enable(pd->clks[i]);
 
+		if (pd->info->pwr_mask == BIT(7)) {
+			printk("------- yakir,detect vop powerdomain..");
+			mutex_unlock(&pd->pmu->mutex);
+			return 0;
+		}
+
 		if (!power_on) {
 			/* FIXME: add code to save AXI_QOS */
 

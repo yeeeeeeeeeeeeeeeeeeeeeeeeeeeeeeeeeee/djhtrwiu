@@ -1781,6 +1781,7 @@ static irqreturn_t dw_hdmi_hardirq(int irq, void *dev_id)
 	struct dw_hdmi *hdmi = dev_id;
 	u8 intr_stat;
 
+	printk("--- yakir, %s:%d\n", __func__, __LINE__);
 	intr_stat = hdmi_readb(hdmi, HDMI_IH_PHY_STAT0);
 	if (intr_stat)
 		hdmi_writeb(hdmi, ~0, HDMI_IH_MUTE_PHY_STAT0);
@@ -1800,13 +1801,13 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 
 	if (intr_stat & HDMI_IH_PHY_STAT0_HPD) {
 		if (phy_int_pol & HDMI_PHY_HPD) {
-			dev_dbg(hdmi->dev, "EVENT=plugin\n");
+			dev_info(hdmi->dev, "-------- EVENT=plugin\n");
 
 			hdmi_modb(hdmi, 0, HDMI_PHY_HPD, HDMI_PHY_POL0);
 
 			dw_hdmi_poweron(hdmi);
 		} else {
-			dev_dbg(hdmi->dev, "EVENT=plugout\n");
+			dev_info(hdmi->dev, "--------- EVENT=plugout\n");
 
 			hdmi_modb(hdmi, HDMI_PHY_HPD, HDMI_PHY_HPD,
 				  HDMI_PHY_POL0);
@@ -2048,7 +2049,11 @@ int dw_hdmi_suspend(struct device *dev)
 	if (!hdmi)
 		return 0;
 
-	hdmi_mute_interrupts(hdmi);
+	hdmi_writeb(hdmi, 0xff, HDMI_FC_INVIDCONF);
+
+	printk("---- yakir, %s:%d, write reg: %x\n", __func__, __LINE__, hdmi_readb(hdmi, HDMI_FC_INVIDCONF));
+
+	//hdmi_mute_interrupts(hdmi);
 
 	return 0;
 }
@@ -2065,7 +2070,8 @@ int dw_hdmi_resume(struct device *dev)
 	if (!hdmi)
 		return 0;
 
-	hdmi_unmute_interrupts(hdmi);
+	//hdmi_unmute_interrupts(hdmi);
+	printk("---- yakir, %s:%d, read reg: %x\n", __func__, __LINE__, hdmi_readb(hdmi, HDMI_FC_INVIDCONF));
 
 	return 0;
 }

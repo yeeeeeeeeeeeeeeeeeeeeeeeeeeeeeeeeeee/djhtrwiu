@@ -39,7 +39,7 @@
 			regulator-always-on;
 			regulator-boot-on;
 			regulator-name = "vcc18_lcd";
-			regulator-suspend-mem-disabled;
+			regulator-suspend-mem-enabled;
 		};
 	};
 };
