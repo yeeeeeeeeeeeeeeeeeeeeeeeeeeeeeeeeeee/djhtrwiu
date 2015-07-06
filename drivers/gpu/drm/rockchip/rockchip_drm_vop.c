@@ -1261,6 +1261,11 @@ static int vop_crtc_mode_set(struct drm_crtc *crtc,
 		clk_set_rate(vop->dclk, adjusted_mode->clock * 1000 + slop);
 	}
 
+	pr_info("DOUG: %dx%d, requested=%d, actual=%d\n",
+		hdisplay, vdisplay, adjusted_mode->clock * 1000,
+		clk_get_rate(vop->dclk));
+
+
 
 	vblank_time = (adjusted_mode->vtotal - adjusted_mode->vdisplay);
 	vblank_time *= (u64)NSEC_PER_SEC * adjusted_mode->htotal;
