@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "53ae9dfa_5553beaf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000945
+      },
+      "writtenOn": "2015-07-06T18:40:00Z",
+      "side": 1,
+      "message": "Can we build an autotest for this feature?",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "8d2dc1c8fadde0e21709975435db64b0c8d83580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "130345c0_3b3263ab",
         "filename": "drivers/usb/core/devio.c",
         "patchSetId": 1
