@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "334da95a_312f1046",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1113896
+      },
+      "writtenOn": "2015-07-06T19:33:24Z",
+      "side": 1,
+      "message": "It would have to assume that a composite device is connected to the DUT. I have some code for such a device that I finished up last week: https://codereview.chromium.org/1225623003/\n\nI made some noise last year about getting these test devices set up in the lab but nobody seemed interested.",
+      "parentUuid": "53ae9dfa_5553beaf",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "8d2dc1c8fadde0e21709975435db64b0c8d83580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "130345c0_3b3263ab",
         "filename": "drivers/usb/core/devio.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2015-07-06T18:39:30Z",
       "side": 1,
       "message": "Perhaps use bool here?",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 4
+      },
+      "revId": "8d2dc1c8fadde0e21709975435db64b0c8d83580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "334da95a_9160bc89",
+        "filename": "drivers/usb/core/devio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1113896
+      },
+      "writtenOn": "2015-07-06T19:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "130345c0_3b3263ab",
       "range": {
         "startLine": 80,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "736d61b3_b6286691",
+        "filename": "drivers/usb/core/devio.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1113896
+      },
+      "writtenOn": "2015-07-06T19:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53093ddc_20498e84",
+      "range": {
+        "startLine": 799,
+        "startChar": 6,
+        "endLine": 799,
+        "endChar": 13
+      },
+      "revId": "8d2dc1c8fadde0e21709975435db64b0c8d83580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3eef934_5d4d9bbc",
         "filename": "include/uapi/linux/usbdevice_fs.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2015-07-06T18:39:30Z",
       "side": 1,
       "message": "Why the skip from 27 to 30 here?",
+      "range": {
+        "startLine": 179,
+        "startChar": 44,
+        "endLine": 179,
+        "endChar": 46
+      },
+      "revId": "8d2dc1c8fadde0e21709975435db64b0c8d83580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "534a1d43_521574f2",
+        "filename": "include/uapi/linux/usbdevice_fs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1113896
+      },
+      "writtenOn": "2015-07-06T19:33:24Z",
+      "side": 1,
+      "message": "The latest kernels have 28 and 29 defined. I\u0027m planning to get this upstreamed ASAP but am tempted to use a much higher value just in case to avoid possible conflicts with the upstream version.",
+      "parentUuid": "b3eef934_5d4d9bbc",
       "range": {
         "startLine": 179,
         "startChar": 44,
