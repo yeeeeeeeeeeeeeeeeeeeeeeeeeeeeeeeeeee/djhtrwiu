@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "33b12958_e504be86",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T16:05:26Z",
+      "side": 1,
+      "message": "To answer my own question: we were in INIT_MEM state, which makes total sense.\n\n...so in old code we used to go INIT \u003d\u003e CONFIG \u003d\u003e ACCESS\n\n...in new code we go INIT \u003d\u003e CONFIG \u003d\u003e ACCESS \u003d\u003e LOW_POWER \u003d\u003e ACCESS",
+      "parentUuid": "130345c0_7b8e9b04",
+      "revId": "17cd6e55f33272b950ddc729afbd486bd85551f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53ae9dfa_d5ea0e6e",
         "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
         "patchSetId": 3
@@ -35,6 +53,76 @@
         "startChar": 19,
         "endLine": 115,
         "endChar": 28
+      },
+      "revId": "17cd6e55f33272b950ddc729afbd486bd85551f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f305d1c3_128ad025",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T16:05:26Z",
+      "side": 1,
+      "message": "Should be harmless.  It would have been nice if this just matched everywhere else, but docs do say that we should be going to access.\n\n...also DDR FREQ does test against !\u003d ACCESS...",
+      "parentUuid": "53ae9dfa_d5ea0e6e",
+      "range": {
+        "startLine": 115,
+        "startChar": 19,
+        "endLine": 115,
+        "endChar": 28
+      },
+      "revId": "17cd6e55f33272b950ddc729afbd486bd85551f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33b12958_c5a89aeb",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T16:05:26Z",
+      "side": 1,
+      "message": "Previously this code wasn\u0027t used in this file and now it is.  Luckily it matches the firmware code so we can have some exta confidence in it (aside from all the testing you\u0027ve done).",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 159,
+        "endChar": 9
+      },
+      "revId": "17cd6e55f33272b950ddc729afbd486bd85551f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f305d1c3_32b27404",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T16:05:26Z",
+      "side": 1,
+      "message": "Not requesting any changes to the code right now, but just noting that these states are no longer used in this file.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 9
       },
       "revId": "17cd6e55f33272b950ddc729afbd486bd85551f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
