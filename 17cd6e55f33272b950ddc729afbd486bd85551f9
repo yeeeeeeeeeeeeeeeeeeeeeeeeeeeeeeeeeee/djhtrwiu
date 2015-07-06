@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "130345c0_7b8e9b04",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T15:39:49Z",
+      "side": 1,
+      "message": "Since we just initted SDRAM, I\u0027d imagine that the state is 100% predictable.  Which one of these states are we _actually_ in when we run this code?",
+      "revId": "17cd6e55f33272b950ddc729afbd486bd85551f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ae9dfa_d5ea0e6e",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_ddr_resume.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-07-06T15:39:49Z",
+      "side": 1,
+      "message": "In other instances when we write GO_STATE we loop while \"\u003d\u003d CONFIG\".  Without knowing the code terribly well, I assume you chose \"!\u003d ACCESS\" for a reason here?",
+      "range": {
+        "startLine": 115,
+        "startChar": 19,
+        "endLine": 115,
+        "endChar": 28
+      },
+      "revId": "17cd6e55f33272b950ddc729afbd486bd85551f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
