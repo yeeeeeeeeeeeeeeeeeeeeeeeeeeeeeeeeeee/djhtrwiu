@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8420e4b_d2e782d3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-08T07:15:04Z",
+      "side": 1,
+      "message": "I think we try to keep these in alphabetic order. So it should be just below.",
+      "revId": "5b177e43d1c31b8ddc4d27bda02f59a0b8f68694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
