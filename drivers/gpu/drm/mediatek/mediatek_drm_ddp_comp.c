@@ -409,21 +409,19 @@ void main_disp_path_power_on(unsigned int width, unsigned int height,
 	mediatek_color_start(color_base);
 }
 
-void ext_disp_path_power_on(void __iomem *ovl_base,
-	void __iomem *rdma_base,
-	void __iomem *color_base)
+void ext_disp_path_power_on(unsigned int width, unsigned int height,
+		void __iomem *ovl_base,
+		void __iomem *rdma_base,
+		void __iomem *color_base)
 {
-	unsigned int width, height;
-
 	width = 1920;
 	height = 1080;
-	DRM_INFO("DBG_YT ExtDispPathSetup %d %d\n", width, height);
-
-	mediatek_ovl_start(ovl_base);
-	mediatek_rdma_start(rdma_base);
 
 	mediatek_ovl_roi(ovl_base, width, height, 0x00000000);
 	mediatek_rdma_config_direct_link(rdma_base, width, height);
+
+	mediatek_ovl_start(ovl_base);
+	mediatek_rdma_start(rdma_base);
 	mediatek_color_start(color_base);
 }
 

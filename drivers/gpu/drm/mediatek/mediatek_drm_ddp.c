@@ -143,14 +143,11 @@ static void disp_config_ext_path_mutex(void __iomem *mutex_base)
 	writel(1, mutex_base + DISP_REG_CONFIG_MUTEX_EN(ID));
 }
 
-void ext_disp_path_setup(struct device *dev)
+void mediatek_ddp_ext_path_setup(struct device *dev)
 {
 	struct ddp_context *ddp = dev_get_drvdata(dev);
 
-	/* Setup main path connection */
 	disp_config_ext_path_connection(ddp->config_regs);
-
-	/* Setup main path mutex */
 	disp_config_ext_path_mutex(ddp->mutex_regs);
 }
 

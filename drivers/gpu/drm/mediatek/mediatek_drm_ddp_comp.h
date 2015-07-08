@@ -36,8 +36,9 @@ void main_disp_path_power_on(unsigned int width, unsigned int height,
 		void __iomem *ovl_base,	void __iomem *rdma_base,
 		void __iomem *color_base, void __iomem *ufoe_base,
 		void __iomem *od_base);
-void ext_disp_path_power_on(void __iomem *ovl_base,
-		void __iomem *rdma_base, void __iomem *color_base);
+void ext_disp_path_power_on(unsigned int width, unsigned int height,
+		void __iomem *ovl_base, void __iomem *rdma_base,
+		void __iomem *color_base);
 
 void mediatek_ovl_layer_switch(void __iomem *ovl_base,
 		unsigned layer, bool en);
