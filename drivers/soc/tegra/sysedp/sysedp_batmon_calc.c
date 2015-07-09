@@ -61,10 +61,22 @@ static int psy_ocv_from_chip(unsigned int capacity)
 	return val;
 }
 
+/* read battery present */
+static int psy_present(void)
+{
+	int val;
+	psy_get_property(POWER_SUPPLY_PROP_PRESENT, &val);
+	return val;
+}
+
 /* read battery's capacity in percents */
 static int psy_capacity(void)
 {
 	int val;
+
+	if (!psy_present())
+		return 100;
+
 	if (psy_get_property(POWER_SUPPLY_PROP_CAPACITY, &val))
 		return 0;
 	return val;
@@ -84,6 +96,9 @@ static int psy_temp(void)
 static int psy_imax(void)
 {
 	int val;
+
+	if (!psy_present())
+		return 9000000;
 
 	if (psy_get_property(POWER_SUPPLY_PROP_CURRENT_MAX, &val))
 		return 0;
