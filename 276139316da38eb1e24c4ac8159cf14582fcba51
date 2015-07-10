@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5836badf_db455fc9",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-10T08:00:36Z",
+      "side": 1,
+      "message": "Not used anywhere in this code.",
+      "revId": "276139316da38eb1e24c4ac8159cf14582fcba51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7819be71_c7290e17",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-10T08:00:36Z",
+      "side": 1,
+      "message": "Is there a reason why our firmware needs to use DRAM0 and IRAM?\n\nCould we reuse more of the existing code? Maybe adding fw3 and fw4? Or putting our code at 0x50000000 and 0x60000000?",
+      "revId": "276139316da38eb1e24c4ac8159cf14582fcba51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
