@@ -159,11 +159,12 @@ static inline u32 tegra_dc_readl(struct tegra_dc *dc, unsigned long offset)
 }
 
 struct tegra_dc_window {
+	/* Source values are 16.16 fixed point */
 	struct {
-		unsigned int x;
-		unsigned int y;
-		unsigned int w;
-		unsigned int h;
+		uint32_t x;
+		uint32_t y;
+		uint32_t w;
+		uint32_t h;
 	} src;
 	struct {
 		unsigned int x;
