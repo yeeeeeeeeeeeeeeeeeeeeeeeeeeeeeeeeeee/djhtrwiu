@@ -108,6 +108,9 @@ static const struct drm_mode_config_funcs mtk_drm_mode_config_funcs = {
 	.fb_create = mtk_drm_mode_fb_create,
 	.atomic_check = drm_atomic_helper_check,
 	.atomic_commit = mtk_atomic_commit,
+#ifdef CONFIG_DRM_FBDEV_EMULATION
+	.output_poll_changed = mtk_drm_mode_output_poll_changed,
+#endif
 };
 
 static const enum mtk_ddp_comp_id mtk_ddp_main[] = {
@@ -191,8 +194,18 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	drm_kms_helper_poll_init(drm);
 	drm_mode_config_reset(drm);
 
+#ifdef CONFIG_DRM_FBDEV_EMULATION
+	ret = mtk_fbdev_create(drm);
+	if (ret) {
+		drm_kms_helper_poll_fini(drm);
+		goto err_vblank_cleanup;
+	}
+#endif
+
 	return 0;
 
+err_vblank_cleanup:
+	drm_vblank_cleanup(drm);
 err_component_unbind:
 	component_unbind_all(drm->dev, drm);
 err_config_cleanup:
@@ -204,6 +217,10 @@ err_config_cleanup:
 static void mtk_drm_kms_deinit(struct drm_device *drm)
 {
 	drm_kms_helper_poll_fini(drm);
+
+#ifdef CONFIG_DRM_FBDEV_EMULATION
+	mtk_fbdev_destroy(drm);
+#endif
 
 	drm_vblank_cleanup(drm);
 	component_unbind_all(drm->dev, drm);

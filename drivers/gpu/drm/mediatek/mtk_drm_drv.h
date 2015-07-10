@@ -29,6 +29,7 @@ struct drm_property;
 struct regmap;
 
 struct mtk_drm_private {
+	struct drm_fb_helper *fb_helper;
 	struct drm_device *drm;
 
 	struct drm_crtc *crtc[MAX_CRTC];
