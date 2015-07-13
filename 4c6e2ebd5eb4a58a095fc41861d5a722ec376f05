@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98975254_c00cae45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-13T23:28:10Z",
+      "side": 1,
+      "message": "CHROMIUM (N vs M).",
+      "revId": "4c6e2ebd5eb4a58a095fc41861d5a722ec376f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58987a8f_826eda26",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-13T23:28:10Z",
+      "side": 1,
+      "message": "Looks like there are 2 extra spaces between structure name and variable name.",
+      "revId": "4c6e2ebd5eb4a58a095fc41861d5a722ec376f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58987a8f_25e838f0",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-13T23:28:10Z",
+      "side": 1,
+      "message": "No curly braces when body only has one line. Also I believe preferred kernel style is:\n\nif (!sensor_cells)\n        return -ENOMEM;",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 2
+      },
+      "revId": "4c6e2ebd5eb4a58a095fc41861d5a722ec376f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187d22ed_eb434d60",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-07-13T23:28:10Z",
+      "side": 1,
+      "message": "I wonder if it would not be better to have the standard name, like \"cros-ec-sensor\" and have each sensor iio device export \"type\" attribute instead of encofing type into the sensor device name.",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 9
+      },
+      "revId": "4c6e2ebd5eb4a58a095fc41861d5a722ec376f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
