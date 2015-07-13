@@ -92,6 +92,24 @@
       "revId": "4ff9131cd27ce3de99393718422590e527f2724f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58d23ae8_6c06d75b",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-07-13T19:24:30Z",
+      "side": 1,
+      "message": "Indeed,\nThierry, a while ago Stephane added support for RGB565 format, but it looks like Tegra2 does not support it. Could you check which SoC added this format? And similarly NV12/NV21? I only have Tegra2 and K1 and X1 doc so I do not have any knowledge of what is in between. When I will upload next version of this patch it will have per-SoC list of formats and you can advise us what chip supports what.",
+      "parentUuid": "3801063e_916adc11",
+      "revId": "4ff9131cd27ce3de99393718422590e527f2724f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
