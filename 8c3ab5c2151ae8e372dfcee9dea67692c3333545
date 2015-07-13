@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58987a8f_e2e24650",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-13T22:44:38Z",
+      "side": 1,
+      "message": "Done, dbasehore@ says we can just disable the \u0026dmc.",
+      "parentUuid": "187d22ed_681be3fb",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "8c3ab5c2151ae8e372dfcee9dea67692c3333545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98975254_afbeb5ab",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2015-07-13T22:07:20Z",
       "side": 1,
       "message": "Do you really need this?  I thought this was something that we took out long ago...\n\nhttps://chromium-review.googlesource.com/243455",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "8c3ab5c2151ae8e372dfcee9dea67692c3333545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187d22ed_08dee786",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-13T22:44:38Z",
+      "side": 1,
+      "message": "Done, but i wonder how it will interact with the \"F1\" key/button.",
+      "parentUuid": "98975254_afbeb5ab",
       "range": {
         "startLine": 33,
         "startChar": 2,
@@ -71,6 +119,53 @@
     },
     {
       "key": {
+        "uuid": "58987a8f_628cf6ba",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-13T22:44:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9870321a_a48b42a2",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "8c3ab5c2151ae8e372dfcee9dea67692c3333545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58987a8f_82d25a76",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-13T22:44:38Z",
+      "side": 1,
+      "message": "NEW! I guess this needs pinctrl too.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "8c3ab5c2151ae8e372dfcee9dea67692c3333545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78b0de09_bb59075e",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
         "patchSetId": 4
@@ -82,6 +177,30 @@
       "writtenOn": "2015-07-13T22:07:20Z",
       "side": 1,
       "message": "Then why use a different label here?",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 63
+      },
+      "revId": "8c3ab5c2151ae8e372dfcee9dea67692c3333545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187d22ed_a845dbc9",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-13T22:44:38Z",
+      "side": 1,
+      "message": "Alright, switching it back.",
+      "parentUuid": "78b0de09_bb59075e",
       "range": {
         "startLine": 122,
         "startChar": 29,
@@ -117,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "187d22ed_e83fd33d",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-13T22:44:38Z",
+      "side": 1,
+      "message": "This goes to the HDMI and eDP blocks of the SOC, even though the blocks have nothing else connected to them.",
+      "parentUuid": "187d22ed_281bab2e",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 34
+      },
+      "revId": "8c3ab5c2151ae8e372dfcee9dea67692c3333545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9870321a_240cb2ae",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
         "patchSetId": 4
@@ -134,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "58987a8f_a21afef5",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-13T22:44:38Z",
+      "side": 1,
+      "message": "I\u0027ll keep it, given https://chromium-review.googlesource.com/254963\nDone",
+      "parentUuid": "9870321a_240cb2ae",
+      "revId": "8c3ab5c2151ae8e372dfcee9dea67692c3333545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "187d22ed_8873b75e",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
         "patchSetId": 4
@@ -145,6 +306,30 @@
       "writtenOn": "2015-07-13T22:07:20Z",
       "side": 1,
       "message": "This _might_ cause problems with Bluetooth actually.  Right now we use this USB port\u0027s clock as our Bluetooth source clock.  \n\n...also: I think coreboot boots up with the PHY\u0027s analog part powered up.  If we don\u0027t have the USB port defined it might never go into low power suspend mode.\n\nAnyway, I guess both things would need to be tested to make sure there isn\u0027t a problem?",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 2
+      },
+      "revId": "8c3ab5c2151ae8e372dfcee9dea67692c3333545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9870321a_07f7b888",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-13T22:44:38Z",
+      "side": 1,
+      "message": "Done\nKept it enabled(as if it\u0027s any other usb port with nothing connected) and just left a comment.",
+      "parentUuid": "187d22ed_8873b75e",
       "range": {
         "startLine": 182,
         "startChar": 0,
