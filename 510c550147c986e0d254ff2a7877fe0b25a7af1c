@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78b0de09_db8f3332",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-07-13T22:11:20Z",
+      "side": 1,
+      "message": "for consistency, you should use u32, since the struct uses u32 below already, not uint32_t",
+      "revId": "510c550147c986e0d254ff2a7877fe0b25a7af1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
