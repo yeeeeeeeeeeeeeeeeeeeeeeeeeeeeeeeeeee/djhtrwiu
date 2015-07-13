@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "187d22ed_ab7b159c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-13T23:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98975254_c00cae45",
+      "revId": "4c6e2ebd5eb4a58a095fc41861d5a722ec376f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58987a8f_826eda26",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-13T23:28:10Z",
       "side": 1,
       "message": "Looks like there are 2 extra spaces between structure name and variable name.",
+      "revId": "4c6e2ebd5eb4a58a095fc41861d5a722ec376f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98975254_fbe79b20",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-13T23:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58987a8f_826eda26",
       "revId": "4c6e2ebd5eb4a58a095fc41861d5a722ec376f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "78b0de09_1b547b96",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-13T23:35:54Z",
+      "side": 1,
+      "message": "Right, let me rerun checkpatch again.",
+      "parentUuid": "58987a8f_25e838f0",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 2
+      },
+      "revId": "4c6e2ebd5eb4a58a095fc41861d5a722ec376f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "187d22ed_eb434d60",
         "filename": "drivers/mfd/cros_ec_dev.c",
         "patchSetId": 5
@@ -70,6 +130,30 @@
       "writtenOn": "2015-07-13T23:28:10Z",
       "side": 1,
       "message": "I wonder if it would not be better to have the standard name, like \"cros-ec-sensor\" and have each sensor iio device export \"type\" attribute instead of encofing type into the sensor device name.",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 9
+      },
+      "revId": "4c6e2ebd5eb4a58a095fc41861d5a722ec376f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78b0de09_5b5a03c7",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-07-13T23:35:54Z",
+      "side": 1,
+      "message": "I prefer this way, because sysfs is more readable; today I have:\niio:device0 -\u003e ...c400.i2c/i2c-1/1-001e/cros-ec-dev.0/cros-ec-accel.0/iio:device0\niio:device1 -\u003e ...c400.i2c/i2c-1/1-001e/cros-ec-dev.0/cros-ec-gyro.0/iio:device1\niio:device2 -\u003e ...c400.i2c/i2c-1/1-001e/cros-ec-dev.0/cros-ec-mag.0/iio:device2\niio:device3 -\u003e ...c400.i2c/i2c-1/1-001e/cros-ec-dev.0/cros-ec-ring.0/iio:device3\n...\nI know right away which device is which.\nMoreover I plan to (re)add the angle driver, which will be in a seperate file, cros_ec_angle.c.",
+      "parentUuid": "187d22ed_eb434d60",
       "range": {
         "startLine": 456,
         "startChar": 0,
