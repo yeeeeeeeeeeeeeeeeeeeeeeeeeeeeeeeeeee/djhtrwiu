@@ -19,6 +19,47 @@
     },
     {
       "key": {
+        "uuid": "58feba70_b2560052",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-13T09:37:45Z",
+      "side": 1,
+      "message": "The documentation unfortunately isn\u0027t very specific about this. The downstream driver seems to program the sets of buffer address registers for both planes, though I wasn\u0027t able to find out where in userspace these values get set.\n\nI suspect that only the U plane buffer address would be significant because the pixel format has effectively only two planes, but I\u0027ve filed an internal bug (1664474) to find out and get the TRM updated.",
+      "parentUuid": "1808c262_50c34c7e",
+      "revId": "4ff9131cd27ce3de99393718422590e527f2724f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f80a0e5c_cff15d0d",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-13T09:37:45Z",
+      "side": 1,
+      "message": "For Tegra114 this should be 60 according to the TRM.",
+      "range": {
+        "startLine": 1889,
+        "startChar": 1,
+        "endLine": 1889,
+        "endChar": 34
+      },
+      "revId": "4ff9131cd27ce3de99393718422590e527f2724f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3801063e_11e26c18",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
@@ -30,6 +71,24 @@
       "writtenOn": "2015-07-11T03:53:31Z",
       "side": 1,
       "message": "Hmm, maybe have a define for this 60 (and the other maximums) in dc.h?",
+      "revId": "4ff9131cd27ce3de99393718422590e527f2724f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3801063e_916adc11",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-13T09:37:45Z",
+      "side": 1,
+      "message": "Like I discussed with Dominik earlier, doing this using a max value is not going to work very well. There are two reasons for avoiding this: 1) there are wholes in the range of supported formats, values such as 0, 1, 2, 8-11, 14-15, and a couple more aren\u0027t defined in the documentation and 2) not all of the formats are really supported by the driver. My suggestion therefore was to have a per-SoC generation list of supported formats (both by the SoC and the driver) with a split between primary plane and overlay plane formats (which we need for pre-Tegra124 where window A was graphics only, so no YUV support).\n\nJudging by the commit message this is something that Dominik plans to address, so this .max_supported_color_format is a temporary solution that can be dropped once the per-SoC list of supported pixel formats is in place.",
+      "parentUuid": "3801063e_11e26c18",
       "revId": "4ff9131cd27ce3de99393718422590e527f2724f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
