@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "187d22ed_68620338",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-13T22:46:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a6f9d3_51dd4483",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 6
+      },
+      "revId": "ff81e77d1b601ff3fffecfc773bc05683c41cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5383fd1c_718ae774",
         "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
         "patchSetId": 3
@@ -105,6 +129,24 @@
       "writtenOn": "2015-07-01T01:48:03Z",
       "side": 1,
       "message": "karlt: there is no pwm0 anymore. This is not required for the led, right?",
+      "revId": "ff81e77d1b601ff3fffecfc773bc05683c41cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187d22ed_485d3f6f",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-13T22:46:35Z",
+      "side": 1,
+      "message": "Adding it back in.",
+      "parentUuid": "5383fd1c_718ae774",
       "revId": "ff81e77d1b601ff3fffecfc773bc05683c41cbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
