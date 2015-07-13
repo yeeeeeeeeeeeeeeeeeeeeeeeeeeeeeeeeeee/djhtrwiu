@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58ccfa7c_c5f68cce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-07-13T16:58:38Z",
+      "side": 1,
+      "message": "Please describe what was wrong and how it is fixed by this patch.",
+      "revId": "9321474717a0f702d8d592791abee8dd65888912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
