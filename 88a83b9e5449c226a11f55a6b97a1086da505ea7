@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8c33659_b5fd4033",
+        "filename": "drivers/firmware/google/vpd_decode.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T04:57:50Z",
+      "side": 1,
+      "message": "Probably need to fix this header (e.g. include Chromium OS license verbatim and maybe a comment where the file came from).",
+      "revId": "88a83b9e5449c226a11f55a6b97a1086da505ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "389d8670_14b43a22",
+        "filename": "drivers/firmware/google/vpd_decode.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T04:57:50Z",
+      "side": 1,
+      "message": "Doesn\u0027t the kernel have those types?",
+      "revId": "88a83b9e5449c226a11f55a6b97a1086da505ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "589a3a79_d242c4be",
+        "filename": "drivers/firmware/google/vpd_decode.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2015-07-14T04:57:50Z",
+      "side": 1,
+      "message": "I doubt kernel folks will be okay with a raw import like this... you probably at least need to conform to the coding style (e.g. lower_case_with_underscores function names).",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "88a83b9e5449c226a11f55a6b97a1086da505ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
