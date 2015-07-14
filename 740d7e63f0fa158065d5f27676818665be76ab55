@@ -16,6 +16,24 @@
       "revId": "740d7e63f0fa158065d5f27676818665be76ab55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58987a8f_0b81c5d8",
+        "filename": "drivers/media/platform/s5p-mfc/s5p_mfc_enc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1001537
+      },
+      "writtenOn": "2015-07-14T16:58:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10f25655_e3a52c80",
+      "revId": "740d7e63f0fa158065d5f27676818665be76ab55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
