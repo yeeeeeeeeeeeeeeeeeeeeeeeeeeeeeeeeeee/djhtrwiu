@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3886662e_698045d2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000239
+      },
+      "writtenOn": "2015-07-14T06:49:59Z",
+      "side": 1,
+      "message": "Technically you should be importing from Chromium OS VPD project ( https://chromium.googlesource.com/chromiumos/platform/vpd/+/master/ ).\n\nThe Chromium OS Coreboot imported these files from there.",
+      "range": {
+        "startLine": 9,
+        "startChar": 43,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "ec74b4ac24ee9feda601e8714441df0f3975ae25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
