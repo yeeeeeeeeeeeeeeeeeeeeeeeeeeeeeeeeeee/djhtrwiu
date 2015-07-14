@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "18a442b9_b3c46285",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T11:22:32Z",
+      "side": 1,
+      "message": "Just realized that this is wrong. tegra_dc_format() returns 0 on success or a negative error-code on failure. So you\u0027d want something like:\n\nuint32_t format;\nint err;\n\nerr \u003d tegra_dc_format(tegra_plane_formats[i], \u0026format, NULL);\nif (err \u003c 0 || format \u003e dc-\u003esoc-\u003emax_supported_color_format)\n    continue;",
+      "range": {
+        "startLine": 479,
+        "startChar": 2,
+        "endLine": 479,
+        "endChar": 67
+      },
+      "revId": "4ff9131cd27ce3de99393718422590e527f2724f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1808c262_50c34c7e",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
