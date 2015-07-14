@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58c15a6b_9adbed5b",
+        "filename": "drivers/iommu/Kconfig",
+        "patchSetId": 10
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1130087
+      },
+      "writtenOn": "2015-07-14T00:56:52Z",
+      "side": 1,
+      "message": "Should we also add this?:\ndepends on ARCH_MEDIATEK || COMPILE_TEST",
+      "revId": "de7baa34d5ca852531193cac9c5b60fe1cbcf07f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
