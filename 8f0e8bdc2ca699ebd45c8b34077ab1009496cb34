@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f8a4cecc_1f86a39a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T14:36:42Z",
+      "side": 1,
+      "message": "Are you saying that the currently computed values are wrong? Does this fix a bug? As far as I can tell there is no direct advantage to using the same format that the userspace IOCTL uses.",
+      "revId": "8f0e8bdc2ca699ebd45c8b34077ab1009496cb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78929e67_6e2e8fcb",
         "filename": "drivers/gpu/drm/tegra/drm.h",
         "patchSetId": 4
