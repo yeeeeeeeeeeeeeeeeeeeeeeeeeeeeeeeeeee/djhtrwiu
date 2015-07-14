@@ -133,6 +133,24 @@
       "revId": "4ff9131cd27ce3de99393718422590e527f2724f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "389d8670_f416d64f",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-14T12:41:34Z",
+      "side": 1,
+      "message": "RGB565 has been supported since Tegra20 as far as I can tell. It\u0027s odd because our documentation uses the reverse order of components in the names, so we call it B5G6R5.\n\nNV12/NV21 was introduced in Tegra114.\n\nAll of the 32-bit formats go back to Tegra20.",
+      "parentUuid": "58d23ae8_6c06d75b",
+      "revId": "4ff9131cd27ce3de99393718422590e527f2724f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
