@@ -22,6 +22,30 @@
       "revId": "8da7f56faac0f6fb2d0d555b3d12f927790e4d1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e0942dc_7aedf9fe",
+        "filename": "drivers/memory/tegra/tegra210.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-07-14T08:46:18Z",
+      "side": 1,
+      "message": "Thanks for comment. I will fix it in next update.",
+      "parentUuid": "9ee3ba1e_2f7705b5",
+      "range": {
+        "startLine": 1063,
+        "startChar": 44,
+        "endLine": 1063,
+        "endChar": 46
+      },
+      "revId": "8da7f56faac0f6fb2d0d555b3d12f927790e4d1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
