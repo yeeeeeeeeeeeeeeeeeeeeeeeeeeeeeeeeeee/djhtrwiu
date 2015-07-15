@@ -33,6 +33,24 @@
       "revId": "8f0e8bdc2ca699ebd45c8b34077ab1009496cb34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18a442b9_3396b29f",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-15T19:11:55Z",
+      "side": 1,
+      "message": "because u32 is more generic way for defining 32-bit numbers (16.16 here). Also, that\u0027s consistent with what we have exposed to userspace in drm_plane_state.",
+      "parentUuid": "78929e67_6e2e8fcb",
+      "revId": "8f0e8bdc2ca699ebd45c8b34077ab1009496cb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
