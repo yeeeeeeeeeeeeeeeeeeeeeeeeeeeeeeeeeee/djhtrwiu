@@ -22,6 +22,30 @@
       "revId": "cc956c5676b12f11b37a7d45caf92f548bbcdbdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8404ed5_620178c4",
+        "filename": "arch/arm/boot/dts/rk3288-rialto-rev0.dts",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2015-07-15T19:32:09Z",
+      "side": 1,
+      "message": "Good idea: https://code.google.com/p/chrome-os-partner/issues/detail?id\u003d42760",
+      "parentUuid": "187d22ed_bcfd1933",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "cc956c5676b12f11b37a7d45caf92f548bbcdbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
