@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b8c33659_983239aa",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1103874
+      },
+      "writtenOn": "2015-07-15T02:46:12Z",
+      "side": 1,
+      "message": "RT5677_MODEL_ADDR is for uploading different language model mmap files. The DSP firmware has a baked-in en_us language model. Other language model can be uploaded to RT5677_MODEL_ADDR to overwrite the baked-in one. The support for uploading language model from userspace hasen\u0027t landed yet, so it\u0027s not used.",
+      "parentUuid": "5836badf_db455fc9",
+      "revId": "276139316da38eb1e24c4ac8159cf14582fcba51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7819be71_c7290e17",
         "filename": "sound/soc/codecs/rt5677.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-10T08:00:36Z",
       "side": 1,
       "message": "Is there a reason why our firmware needs to use DRAM0 and IRAM?\n\nCould we reuse more of the existing code? Maybe adding fw3 and fw4? Or putting our code at 0x50000000 and 0x60000000?",
+      "revId": "276139316da38eb1e24c4ac8159cf14582fcba51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78b0de09_f53d58ed",
+        "filename": "sound/soc/codecs/rt5677.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1103874
+      },
+      "writtenOn": "2015-07-15T02:46:12Z",
+      "side": 1,
+      "message": "On samus, the DSP firmware is just a ELF binary. The codec driver uploads each section to the DSP according to the addresses specified in the ELF.",
+      "parentUuid": "7819be71_c7290e17",
       "revId": "276139316da38eb1e24c4ac8159cf14582fcba51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
