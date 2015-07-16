@@ -228,14 +228,17 @@ nouveau_gem_ioctl_set_tiling(struct drm_device *dev, void *data,
 	struct nouveau_cli *cli = nouveau_cli(file_priv);
 	struct nvkm_fb *pfb = nvxx_fb(&drm->device);
 	struct drm_nouveau_gem_set_tiling *req = data;
+	bool gpu_cacheable = !(req->tile_flags & NOUVEAU_GEM_FLAGS_COHERENT);
+	u32 tile_flags = req->tile_flags & NOUVEAU_GEM_TILE_MASK;
+	bool force_coherent = false;
 	struct drm_gem_object *gem;
 	struct nouveau_bo *nvbo;
 	struct nvkm_mem *mem;
 	struct nvkm_vma *vma;
 	int ret = 0;
 
-	if (!pfb->memtype_valid(pfb, req->tile_flags)) {
-		NV_PRINTK(error, cli, "bad memtype: 0x%08x\n", req->tile_flags);
+	if (!pfb->memtype_valid(pfb, tile_flags)) {
+		NV_PRINTK(error, cli, "bad memtype: 0x%08x\n", tile_flags);
 		return -EINVAL;
 	}
 
@@ -243,10 +246,15 @@ nouveau_gem_ioctl_set_tiling(struct drm_device *dev, void *data,
 	if (!gem)
 		return -ENOENT;
 
+	if (!nv_device_is_cpu_coherent(nvxx_device(&drm->device)))
+		force_coherent = !gpu_cacheable;
+
 	nvbo = nouveau_gem_object(gem);
 
 	if (nvbo->tile_mode != req->tile_mode ||
-	    nvbo->tile_flags != req->tile_flags) {
+	    nvbo->tile_flags != tile_flags ||
+	    nvbo->force_coherent != force_coherent ||
+	    nvbo->gpu_cacheable != gpu_cacheable) {
 
 		ret = ttm_bo_reserve(&nvbo->bo, false, false, false, NULL);
 		if (ret)
@@ -260,7 +268,9 @@ nouveau_gem_ioctl_set_tiling(struct drm_device *dev, void *data,
 
 		mem = nvbo->bo.mem.mm_node;
 		nvbo->tile_mode = req->tile_mode;
-		nvbo->tile_flags = req->tile_flags;
+		nvbo->tile_flags = tile_flags;
+		nvbo->force_coherent = force_coherent;
+		nvbo->gpu_cacheable = gpu_cacheable;
 
 		/* Need to rewrite page tables */
 		mem->memtype = (nvbo->tile_flags >> 8) & 0xff;
