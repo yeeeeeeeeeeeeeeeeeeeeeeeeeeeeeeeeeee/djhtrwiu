@@ -167,6 +167,14 @@
 
 	};
 
+	pmu {
+		compatible = "arm,armv8-pmuv3";
+		interrupts =    <0 8 8>,
+				<0 9 8>,
+				<0 12 8>,
+				<0 13 8>;
+	};
+
 	psci {
 		compatible = "arm,psci-0.2";
 		method = "smc";
