@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "3812e6d8_0cc3379c",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-07-16T03:49:40Z",
+      "side": 1,
+      "message": "This will lost 4 bits in fraction part, right? I guess it should be:\nreturn (((dda_inc \u003e\u003e 16) \u0026 0xf) \u003c\u003c 12 | dda_inc \u0026 0xfff).",
+      "revId": "8f0e8bdc2ca699ebd45c8b34077ab1009496cb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78929e67_6e2e8fcb",
         "filename": "drivers/gpu/drm/tegra/drm.h",
         "patchSetId": 4
