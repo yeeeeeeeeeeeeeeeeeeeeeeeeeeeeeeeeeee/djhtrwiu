@@ -465,6 +465,7 @@ static void *__iommu_alloc_attrs(struct device *dev, size_t size,
 				     __pgprot(PROT_NORMAL_NC);
 	int ioprot;
 	void *addr;
+	size = PAGE_ALIGN(size);
 
 	if (WARN(!dev, "cannot create IOMMU mapping for unknown device\n"))
 		return NULL;
@@ -503,6 +504,7 @@ static void *__iommu_alloc_attrs(struct device *dev, size_t size,
 static void __iommu_free_attrs(struct device *dev, size_t size, void *cpu_addr,
 			       dma_addr_t handle, struct dma_attrs *attrs)
 {
+        size = PAGE_ALIGN(size);
 	if (__free_from_pool(cpu_addr, size)) {
 		iommu_dma_unmap_page(dev, handle, size, 0, NULL);
 	} else {
