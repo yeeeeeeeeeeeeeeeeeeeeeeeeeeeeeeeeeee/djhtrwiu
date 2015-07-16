@@ -225,6 +225,9 @@ void mtk_hdmi_hw_vid_black(struct mediatek_hdmi *hdmi,
 void mtk_hdmi_hw_make_reg_writable(struct mediatek_hdmi *hdmi,
 				   bool enable)
 {
+	invoke_psci_fn = __invoke_psci_fn_smc;
+	invoke_psci_fn(MEDIATEK_SIP_TEST_CALL, 0x14000904, 0x80000000, 0);
+
 	if (enable) {
 		mtk_hdmi_mask_sys(hdmi, HDMI_SYS_CFG20, HDMI_PCLK_FREE_RUN,
 				  HDMI_PCLK_FREE_RUN);
