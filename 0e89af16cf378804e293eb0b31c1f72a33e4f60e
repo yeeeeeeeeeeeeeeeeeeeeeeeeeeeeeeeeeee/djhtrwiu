@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "787a9e34_94594a5e",
+        "filename": "drivers/soc/tegra/fuse/fuse-tegra.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000256
+      },
+      "writtenOn": "2015-07-17T14:41:24Z",
+      "side": 1,
+      "message": "num_present_cpus()?",
+      "parentUuid": "f88e8e7f_122a4a0b",
+      "revId": "0e89af16cf378804e293eb0b31c1f72a33e4f60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38858659_d4383200",
         "filename": "drivers/soc/tegra/fuse/fuse-tegra.c",
         "patchSetId": 1
