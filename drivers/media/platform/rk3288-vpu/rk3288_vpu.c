@@ -78,6 +78,7 @@ static void rk3288_vpu_prepare_run(struct rk3288_vpu_ctx *ctx)
 static void __rk3288_vpu_dequeue_run_locked(struct rk3288_vpu_ctx *ctx)
 {
 	struct rk3288_vpu_buf *src, *dst;
+	int i;
 
 	/*
 	 * Since ctx was dequeued from ready_ctxs list, we know that it has
@@ -91,6 +92,32 @@ static void __rk3288_vpu_dequeue_run_locked(struct rk3288_vpu_ctx *ctx)
 
 	ctx->run.src = src;
 	ctx->run.dst = dst;
+
+	for (i = 0; i < ctx->src_fmt.num_planes; ++i)
+		ctx->run.src_dma_addr[i] =
+				vb2_dma_contig_plane_dma_addr(&src->b, i);
+
+	ctx->run.dst_dma_addr = vb2_dma_contig_plane_dma_addr(&dst->b, 0);
+	ctx->run.dst_size = vb2_plane_size(&dst->b, 0);
+}
+
+static struct rk3288_vpu_ctx *
+rk3288_vpu_encode_after_decode_war(struct rk3288_vpu_ctx *ctx)
+{
+	struct rk3288_vpu_dev *dev = ctx->dev;
+
+	if (dev->last_mode == RK_VPU_MODE_DECODE
+	    && rk3288_vpu_ctx_mode(ctx) == RK_VPU_MODE_ENCODE)
+		return dev->dummy_encode_ctx;
+
+	return ctx;
+}
+
+static bool rk3288_vpu_ctx_is_dummy(struct rk3288_vpu_ctx *ctx)
+{
+	struct rk3288_vpu_dev *dev = ctx->dev;
+
+	return ctx == dev->dummy_encode_ctx;
 }
 
 static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)
@@ -115,10 +142,24 @@ static void rk3288_vpu_try_run(struct rk3288_vpu_dev *dev)
 		goto out;
 
 	ctx = list_entry(dev->ready_ctxs.next, struct rk3288_vpu_ctx, list);
-	list_del_init(&ctx->list);
+
+	/*
+	 * WAR for corrupted hardware state when encoding directly after
+	 * certain decoding runs.
+	 *
+	 * If previous context was decoding and currently picked one is
+	 * encoding then we need to execute a dummy encode with proper
+	 * settings to reinitialize certain internal hardware state.
+	 */
+	ctx = rk3288_vpu_encode_after_decode_war(ctx);
+
+	if (!rk3288_vpu_ctx_is_dummy(ctx)) {
+		list_del_init(&ctx->list);
+		__rk3288_vpu_dequeue_run_locked(ctx);
+	}
 
 	dev->current_ctx = ctx;
-	__rk3288_vpu_dequeue_run_locked(ctx);
+	dev->last_mode = rk3288_vpu_ctx_mode(ctx);
 
 out:
 	spin_unlock_irqrestore(&dev->irqlock, flags);
@@ -145,8 +186,6 @@ static void __rk3288_vpu_try_context_locked(struct rk3288_vpu_dev *dev,
 void rk3288_vpu_run_done(struct rk3288_vpu_ctx *ctx,
 			 enum vb2_buffer_state result)
 {
-	struct vb2_buffer *src = &ctx->run.src->b;
-	struct vb2_buffer *dst = &ctx->run.dst->b;
 	struct rk3288_vpu_dev *dev = ctx->dev;
 	unsigned long flags;
 
@@ -155,9 +194,14 @@ void rk3288_vpu_run_done(struct rk3288_vpu_ctx *ctx,
 	if (ctx->run_ops->run_done)
 		ctx->run_ops->run_done(ctx, result);
 
-	dst->v4l2_buf.timestamp = src->v4l2_buf.timestamp;
-	vb2_buffer_done(&ctx->run.src->b, result);
-	vb2_buffer_done(&ctx->run.dst->b, result);
+	if (!rk3288_vpu_ctx_is_dummy(ctx)) {
+		struct vb2_buffer *src = &ctx->run.src->b;
+		struct vb2_buffer *dst = &ctx->run.dst->b;
+
+		dst->v4l2_buf.timestamp = src->v4l2_buf.timestamp;
+		vb2_buffer_done(&ctx->run.src->b, result);
+		vb2_buffer_done(&ctx->run.dst->b, result);
+	}
 
 	dev->current_ctx = NULL;
 	wake_up_all(&dev->run_wq);
@@ -603,6 +647,12 @@ static int rk3288_vpu_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, vpu);
 
+	ret = rk3288_vpu_enc_init_dummy_ctx(vpu);
+	if (ret) {
+		dev_err(&pdev->dev, "Failed to create dummy encode context\n");
+		goto err_dummy_enc;
+	}
+
 	/* encoder */
 	vfd = video_device_alloc();
 	if (!vfd) {
@@ -674,6 +724,8 @@ err_dec_alloc:
 err_enc_reg:
 	video_device_release(vpu->vfd_enc);
 err_enc_alloc:
+	rk3288_vpu_enc_free_dummy_ctx(vpu);
+err_dummy_enc:
 	v4l2_device_unregister(&vpu->v4l2_dev);
 err_v4l2_dev_reg:
 	vb2_dma_contig_cleanup_ctx(vpu->alloc_ctx_vm);
@@ -751,8 +803,21 @@ static int rk3288_vpu_resume(struct device *dev)
 }
 #endif
 
+#ifdef CONFIG_PM_RUNTIME
+static int rk3288_vpu_runtime_suspend(struct device *dev)
+{
+	struct rk3288_vpu_dev *vpu = dev_get_drvdata(dev);
+
+	/* Hardware state is cleared on power down. */
+	vpu->last_mode = RK_VPU_MODE_NONE;
+
+	return 0;
+}
+#endif
+
 static const struct dev_pm_ops rk3288_vpu_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(rk3288_vpu_suspend, rk3288_vpu_resume)
+	SET_RUNTIME_PM_OPS(rk3288_vpu_runtime_suspend, NULL, NULL)
 };
 
 static struct platform_driver rk3288_vpu_driver = {

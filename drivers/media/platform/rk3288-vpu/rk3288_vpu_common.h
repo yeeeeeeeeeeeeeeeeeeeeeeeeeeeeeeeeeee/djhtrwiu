@@ -45,6 +45,7 @@
 #define DST_QUEUE_OFF_BASE		(TASK_SIZE / 2)
 
 #define RK3288_VPU_MAX_CTRLS		32
+#define RK3288_VPU_MAX_PLANES		3
 
 #define MB_DIM				16
 #define MB_WIDTH(x_size)		DIV_ROUND_UP(x_size, MB_DIM)
@@ -68,6 +69,12 @@ enum rk3288_vpu_codec_mode {
 	RK_VPU_CODEC_VP8D,
 	RK_VPU_CODEC_H264E,
 	RK_VPU_CODEC_VP8E
+};
+
+enum rk3288_vpu_ctx_mode {
+	RK_VPU_MODE_NONE,
+	RK_VPU_MODE_DECODE,
+	RK_VPU_MODE_ENCODE,
 };
 
 /**
@@ -180,6 +187,10 @@ struct rk3288_vpu_dev {
 	struct rk3288_vpu_ctx *current_ctx;
 	wait_queue_head_t run_wq;
 	struct delayed_work watchdog_work;
+	enum rk3288_vpu_ctx_mode last_mode;
+	struct rk3288_vpu_ctx *dummy_encode_ctx;
+	struct rk3288_vpu_aux_buf dummy_encode_src[RK3288_VPU_MAX_PLANES];
+	struct rk3288_vpu_aux_buf dummy_encode_dst;
 };
 
 /**
@@ -248,6 +259,11 @@ struct rk3288_vpu_run {
 
 	struct rk3288_vpu_aux_buf priv_src;
 	struct rk3288_vpu_aux_buf priv_dst;
+
+	dma_addr_t src_dma_addr[RK3288_VPU_MAX_PLANES];
+
+	size_t dst_size; /* Always one plane. */
+	dma_addr_t dst_dma_addr;
 
 	/* Specific for particular operating modes. */
 	union {
@@ -432,6 +448,15 @@ static inline struct rk3288_vpu_ctx *ctrl_to_ctx(struct v4l2_ctrl *ctrl)
 static inline struct rk3288_vpu_buf *vb_to_buf(struct vb2_buffer *vb)
 {
 	return container_of(vb, struct rk3288_vpu_buf, b);
+}
+
+static inline enum rk3288_vpu_ctx_mode
+rk3288_vpu_ctx_mode(struct rk3288_vpu_ctx *ctx)
+{
+	if (ctx->vpu_dst_fmt->codec_mode != RK_VPU_CODEC_NONE)
+		return RK_VPU_MODE_ENCODE;
+	else
+		return RK_VPU_MODE_DECODE;
 }
 
 int rk3288_vpu_ctrls_setup(struct rk3288_vpu_ctx *ctx,
