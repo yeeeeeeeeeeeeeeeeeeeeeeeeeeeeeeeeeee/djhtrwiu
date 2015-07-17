@@ -15,6 +15,7 @@
 #include <soc/tegra/pmc.h>
 #include <soc/tegra/tegra-dvfs.h>
 #include <soc/tegra/tegra_emc.h>
+#include <linux/of_platform.h>
 
 #include "dc.h"
 #include "drm.h"
@@ -2417,8 +2418,10 @@ MODULE_DEVICE_TABLE(of, tegra_dc_of_match);
 static int tegra_dc_parse_dt(struct tegra_dc *dc)
 {
 	struct device_node *np;
+	struct of_phandle_args args;
+	struct platform_device *pdev;
 	u32 value = 0;
-	int err;
+	int i, err;
 
 	err = of_property_read_u32(dc->dev->of_node, "nvidia,head", &value);
 	if (err < 0) {
@@ -2446,7 +2449,43 @@ static int tegra_dc_parse_dt(struct tegra_dc *dc)
 
 	dc->pipe = value;
 
+	err = of_parse_phandle_with_args(dc->dev->of_node, "lamc",
+				"#lamc-cells", 0, &args);
+	if (err) {
+		dev_err(dc->dev, "parse lamc failed: %d\n", err);
+		return err;
+	}
+
+	pdev = of_find_device_by_node(args.np);
+	if (!pdev) {
+		dev_err(dc->dev, "get mc device node failed: %d\n", err);
+		goto out;
+	}
+
+	dc->mc = platform_get_drvdata(pdev);
+	if (!(dc->mc)) {
+		dev_err(dc->dev, "get mc device drvdata failed: %d\n", err);
+		goto out;
+	}
+
+	BUG_ON(dc->soc->num_windows < args.args_count);
+
+	dc->mc_win_clients = devm_kcalloc(dc->dev, dc->soc->num_windows,
+					sizeof(uint32_t), GFP_KERNEL);
+	if (!dc->mc_win_clients) {
+		dev_err(dc->dev, "allocate dc mc win clients failed.\n");
+		err = -ENOMEM;
+		goto out;
+	}
+	for (i = 0; i < args.args_count; i++)
+		dc->mc_win_clients[i] = args.args[i];
+
+	of_node_put(args.np);
 	return 0;
+
+out:
+	of_node_put(args.np);
+	return err;
 }
 
 static int tegra_dc_probe(struct platform_device *pdev)
