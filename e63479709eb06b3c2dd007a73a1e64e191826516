@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18860297_e0ab0291",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 44
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-07-20T08:01:36Z",
+      "side": 1,
+      "message": "These 2 lines should not be there: there is no support for that in the machine driver, and they are going to be moved to the codecs.",
+      "revId": "e63479709eb06b3c2dd007a73a1e64e191826516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
