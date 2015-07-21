@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed97ae00_c44ed2bc",
+        "filename": "drivers/clk/tegra/clk-tegra210.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 3436,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-21T21:05:05Z",
+      "side": 1,
+      "message": "Move this outside of the #ifdef, then add an #else with #defines for tegra210_clk_suspend_suspend and tegra210_clk_resume NULL.",
+      "range": {
+        "startLine": 3433,
+        "startChar": 0,
+        "endLine": 3436,
+        "endChar": 2
+      },
+      "revId": "31826e0a74ec2130c2e47e9c2127c7d65ea7a0e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78429e31_e073e88f",
+        "filename": "drivers/clk/tegra/clk-tegra210.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 3590,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-21T21:05:05Z",
+      "side": 1,
+      "message": "You can get rid of this #ifdef here by moving the tegra_clk_syscore_ops struct outside of the #ifdef above, adding an #else clause that contains #define tegra210_clk_suspend NULL and #define tegra210_clk_resume NULL",
+      "range": {
+        "startLine": 3590,
+        "startChar": 0,
+        "endLine": 3590,
+        "endChar": 22
+      },
+      "revId": "31826e0a74ec2130c2e47e9c2127c7d65ea7a0e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d9c722b_db70f301",
+        "filename": "drivers/clk/tegra/clk-tegra210.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 3591,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-21T21:05:05Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to check for this. You can go ahead and call register_syscore_ops with NULL callbacks in the ops.",
+      "range": {
+        "startLine": 3591,
+        "startChar": 1,
+        "endLine": 3591,
+        "endChar": 33
+      },
+      "revId": "31826e0a74ec2130c2e47e9c2127c7d65ea7a0e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
