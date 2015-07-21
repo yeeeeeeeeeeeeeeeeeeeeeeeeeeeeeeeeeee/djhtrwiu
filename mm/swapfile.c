@@ -2155,11 +2155,13 @@ static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
 		char name[BDEVNAME_SIZE];
 		p->bdev = bdgrab(I_BDEV(inode));
 		bdevname(p->bdev, name);
+#if 0
 		if (strncmp(name, "zram", strlen("zram"))) {
 			bdput(p->bdev);
 			p->bdev = NULL;
 			return -EINVAL;
 		}
+#endif
 		error = blkdev_get(p->bdev,
 				   FMODE_READ | FMODE_WRITE | FMODE_EXCL,
 				   sys_swapon);
