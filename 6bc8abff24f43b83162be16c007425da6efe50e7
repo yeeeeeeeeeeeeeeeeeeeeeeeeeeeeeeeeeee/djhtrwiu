@@ -16,6 +16,24 @@
       "revId": "6bc8abff24f43b83162be16c007425da6efe50e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ddfa2f3_efc3a17b",
+        "filename": "drivers/acpi/processor_idle.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1129470
+      },
+      "writtenOn": "2015-07-21T22:24:49Z",
+      "side": 1,
+      "message": "No, will update that. Thanks",
+      "parentUuid": "b83896b1_1c5ea1f2",
+      "revId": "6bc8abff24f43b83162be16c007425da6efe50e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
