@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6d6d7eec_fdc923ce",
+        "filename": "drivers/clk/tegra/clk-tegra210.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 3114,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-21T22:11:06Z",
+      "side": 1,
+      "message": "pll_mb_rate is assigned below with clk_get_rate, which returns an unsigned long, so it should be of type unsigned long.",
+      "range": {
+        "startLine": 3114,
+        "startChar": 7,
+        "endLine": 3114,
+        "endChar": 22
+      },
+      "revId": "31826e0a74ec2130c2e47e9c2127c7d65ea7a0e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed97ae00_c44ed2bc",
         "filename": "drivers/clk/tegra/clk-tegra210.c",
         "patchSetId": 21
@@ -59,6 +82,30 @@
       "writtenOn": "2015-07-21T21:05:05Z",
       "side": 1,
       "message": "I don\u0027t think you need to check for this. You can go ahead and call register_syscore_ops with NULL callbacks in the ops.",
+      "range": {
+        "startLine": 3591,
+        "startChar": 1,
+        "endLine": 3591,
+        "endChar": 33
+      },
+      "revId": "31826e0a74ec2130c2e47e9c2127c7d65ea7a0e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "78429e31_d43dcded",
+        "filename": "drivers/clk/tegra/clk-tegra210.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 3591,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-21T22:11:06Z",
+      "side": 1,
+      "message": "Actually, i read that wrong. You could also have a trivial empty function in the #else case defined above for the tegra210_init_suspend_ctx().",
+      "parentUuid": "8d9c722b_db70f301",
       "range": {
         "startLine": 3591,
         "startChar": 1,
