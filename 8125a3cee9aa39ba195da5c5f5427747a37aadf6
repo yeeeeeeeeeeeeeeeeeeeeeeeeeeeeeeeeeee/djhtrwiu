@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d61d221_fcb21d7d",
+        "filename": "drivers/soc/tegra/pm.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-23T18:14:08Z",
+      "side": 1,
+      "message": "still missing a return true in case of CONFIG_ARM.",
+      "revId": "8125a3cee9aa39ba195da5c5f5427747a37aadf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
