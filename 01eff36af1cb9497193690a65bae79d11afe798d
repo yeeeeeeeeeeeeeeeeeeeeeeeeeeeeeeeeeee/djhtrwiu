@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad7a16a8_fbf4c0c5",
+        "filename": "drivers/soc/tegra/pm.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2015-07-23T02:46:00Z",
+      "side": 1,
+      "message": "Ah, good catch. This was needed before we have PSCIv1. But we don\u0027t need it now. Will remove.",
+      "parentUuid": "cd7bcaab_41d38502",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "01eff36af1cb9497193690a65bae79d11afe798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d7552bb_a8dd9f04",
         "filename": "drivers/soc/tegra/pm.c",
         "patchSetId": 19
@@ -36,6 +60,24 @@
       "writtenOn": "2015-07-23T00:14:46Z",
       "side": 1,
       "message": "With these ifdefs, there\u0027s no return true in the case that you don\u0027t return false. I think you meant to keep one in case of #ifdef CONFIG_ARM.",
+      "revId": "01eff36af1cb9497193690a65bae79d11afe798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_5c8b6c28",
+        "filename": "drivers/soc/tegra/pm.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2015-07-23T02:46:00Z",
+      "side": 1,
+      "message": "Good catch. Will move the endif to replace the else here.",
+      "parentUuid": "8d7552bb_a8dd9f04",
       "revId": "01eff36af1cb9497193690a65bae79d11afe798d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
