@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd7bcaab_41d38502",
+        "filename": "drivers/soc/tegra/pm.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-23T00:14:46Z",
+      "side": 1,
+      "message": "I  don\u0027t see any PSCI_* use in this file. Do you need it?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "01eff36af1cb9497193690a65bae79d11afe798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d7552bb_a8dd9f04",
+        "filename": "drivers/soc/tegra/pm.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-23T00:14:46Z",
+      "side": 1,
+      "message": "With these ifdefs, there\u0027s no return true in the case that you don\u0027t return false. I think you meant to keep one in case of #ifdef CONFIG_ARM.",
+      "revId": "01eff36af1cb9497193690a65bae79d11afe798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
