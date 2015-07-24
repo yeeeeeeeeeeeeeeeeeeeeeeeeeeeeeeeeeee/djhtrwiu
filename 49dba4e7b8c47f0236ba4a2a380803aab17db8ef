@@ -185,6 +185,30 @@
     },
     {
       "key": {
+        "uuid": "6d83be1d_6a8cb788",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-24T05:18:54Z",
+      "side": 1,
+      "message": "I\u0027m struggling to see why we want to add this complexity for a code path that we will never take.\n\nAFAICT, this is only for FBDEV which is disabled for Chrome OS.",
+      "parentUuid": "4d86fa2e_a9a6bd07",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 36
+      },
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_1a4a99fb",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 6
@@ -220,6 +244,30 @@
       "side": 1,
       "message": "I\u0027d rather wait here so it would be possible to implement some sort of gamma table animation. (Although there will always be an annoying flash to linear table for every update).",
       "parentUuid": "f9b130f2_1a4a99fb",
+      "range": {
+        "startLine": 1396,
+        "startChar": 1,
+        "endLine": 1396,
+        "endChar": 33
+      },
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b95978ea_85ba825e",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1396,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-07-24T05:18:54Z",
+      "side": 1,
+      "message": "Ok, I guess with async gamma updates (due to the worker), you have no feedback about when a gamma update finishes.  So, you are using this as a synchronization point.",
+      "parentUuid": "d9d9cc70_68f5fff9",
       "range": {
         "startLine": 1396,
         "startChar": 1,
