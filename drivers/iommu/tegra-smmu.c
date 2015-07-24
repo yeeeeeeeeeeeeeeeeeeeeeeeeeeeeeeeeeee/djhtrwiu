@@ -19,6 +19,9 @@
 #include <soc/tegra/ahb.h>
 #include <soc/tegra/mc.h>
 
+#define CREATE_TRACE_POINTS
+#include <trace/events/tegra_smmu.h>
+
 struct tegra_smmu_as;
 
 struct tegra_smmu {
@@ -654,6 +657,7 @@ static int tegra_smmu_map(struct iommu_domain *domain, unsigned long iova,
 	tegra_smmu_set_pte(as, iova, pte, pte_dma,
 			   __phys_to_pfn(paddr) | SMMU_PTE_ATTR);
 
+	trace_tegra_smmu_map(as->id, iova, iova + size - 1, paddr, prot);
 	return 0;
 }
 
@@ -670,6 +674,8 @@ static size_t tegra_smmu_unmap(struct iommu_domain *domain, unsigned long iova,
 
 	tegra_smmu_set_pte(as, iova, pte, pte_dma, 0);
 	tegra_smmu_pte_put_use(as, iova);
+
+	trace_tegra_smmu_unmap(as->id, iova, iova + size - 1);
 
 	return size;
 }
