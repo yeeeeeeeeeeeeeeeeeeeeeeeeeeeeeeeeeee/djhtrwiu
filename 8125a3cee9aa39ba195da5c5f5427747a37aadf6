@@ -16,6 +16,24 @@
       "revId": "8125a3cee9aa39ba195da5c5f5427747a37aadf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d83be1d_8a0e4b3e",
+        "filename": "drivers/soc/tegra/pm.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2015-07-24T01:32:53Z",
+      "side": 1,
+      "message": "Isn\u0027t the return true below?",
+      "parentUuid": "8d61d221_fcb21d7d",
+      "revId": "8125a3cee9aa39ba195da5c5f5427747a37aadf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
