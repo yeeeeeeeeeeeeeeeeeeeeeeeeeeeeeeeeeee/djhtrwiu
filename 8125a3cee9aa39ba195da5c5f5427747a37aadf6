@@ -34,6 +34,24 @@
       "revId": "8125a3cee9aa39ba195da5c5f5427747a37aadf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d86fa2e_2f3d6d7c",
+        "filename": "drivers/soc/tegra/pm.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-07-24T16:55:26Z",
+      "side": 1,
+      "message": "You\u0027re right. I read it wrong. Thanks!",
+      "parentUuid": "6d83be1d_8a0e4b3e",
+      "revId": "8125a3cee9aa39ba195da5c5f5427747a37aadf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
