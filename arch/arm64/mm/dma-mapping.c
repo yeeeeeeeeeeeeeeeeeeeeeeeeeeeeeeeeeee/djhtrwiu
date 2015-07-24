@@ -546,6 +546,7 @@ static void *__iommu_alloc_attrs(struct device *dev, size_t size,
 	bool coherent = is_device_dma_coherent(dev);
 	int ioprot = dma_direction_to_prot(DMA_BIDIRECTIONAL, coherent);
 	void *addr;
+	size = PAGE_ALIGN(size);
 
 	if (WARN(!dev, "cannot create IOMMU mapping for unknown device\n"))
 		return NULL;
@@ -609,6 +610,7 @@ static void __iommu_free_attrs(struct device *dev, size_t size, void *cpu_addr,
 	 *   coherent devices.
 	 * Hence how dodgy the below logic looks...
 	 */
+	size = PAGE_ALIGN(size);
 	if (__in_atomic_pool(cpu_addr, size)) {
 		iommu_dma_unmap_page(dev, handle, size, 0, NULL);
 		__free_from_pool(cpu_addr, size);
