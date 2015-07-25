@@ -209,6 +209,30 @@
     },
     {
       "key": {
+        "uuid": "6d9ade79_b999a052",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1003290
+      },
+      "writtenOn": "2015-07-25T00:00:17Z",
+      "side": 1,
+      "message": "vop_crtc_load_lut is also called from gamma_set function, so it is not only for FBDEV.",
+      "parentUuid": "6d83be1d_6a8cb788",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 577,
+        "endChar": 36
+      },
+      "revId": "49dba4e7b8c47f0236ba4a2a380803aab17db8ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b130f2_1a4a99fb",
         "filename": "drivers/gpu/drm/rockchip/rockchip_drm_vop.c",
         "patchSetId": 6
