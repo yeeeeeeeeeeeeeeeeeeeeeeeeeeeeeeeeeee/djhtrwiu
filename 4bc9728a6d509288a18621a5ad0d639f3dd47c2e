@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd710a1d_e8150b4a",
+        "filename": "drivers/media/i2c/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1002386
+      },
+      "writtenOn": "2015-07-25T11:08:49Z",
+      "side": 1,
+      "message": "Please rebase. IMX219 is moved to drivers/misc/tegra.",
+      "revId": "4bc9728a6d509288a18621a5ad0d639f3dd47c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
