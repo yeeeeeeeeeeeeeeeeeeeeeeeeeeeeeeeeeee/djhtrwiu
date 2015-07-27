@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d4c7215_5e99b187",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1117824
+      },
+      "writtenOn": "2015-07-27T21:31:26Z",
+      "side": 1,
+      "message": "Andrew, shouldn\u0027t this condition be like \u003d\u003d 0, so power on is done only once?",
+      "range": {
+        "startLine": 402,
+        "startChar": 5,
+        "endLine": 402,
+        "endChar": 35
+      },
+      "revId": "01c96350a07e16a47656b186af0baf8f351121c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
