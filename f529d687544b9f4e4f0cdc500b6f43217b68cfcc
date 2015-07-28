@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d11d20b_b3633836",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1128790
+      },
+      "writtenOn": "2015-07-28T08:16:07Z",
+      "side": 1,
+      "message": "I guess testing would be as easy as commenting this block out. If that still works, then we know that the hardware does not require the V-plane base/stride to be specified for semi- planar formats. It would make the code nicely simple.",
+      "revId": "f529d687544b9f4e4f0cdc500b6f43217b68cfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
