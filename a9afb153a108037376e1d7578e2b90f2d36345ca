@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdecaad0_ad997d52",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1126209
+      },
+      "writtenOn": "2015-07-29T16:04:21Z",
+      "side": 0,
+      "message": "moved to smart_ant_alg.h",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 32
+      },
+      "revId": "a9afb153a108037376e1d7578e2b90f2d36345ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed1a4eb3_4621d2a1",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1126209
+      },
+      "writtenOn": "2015-07-29T16:04:21Z",
+      "side": 0,
+      "message": "moved to smart_ant_alg.h",
+      "range": {
+        "startLine": 510,
+        "startChar": 7,
+        "endLine": 510,
+        "endChar": 28
+      },
+      "revId": "a9afb153a108037376e1d7578e2b90f2d36345ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
