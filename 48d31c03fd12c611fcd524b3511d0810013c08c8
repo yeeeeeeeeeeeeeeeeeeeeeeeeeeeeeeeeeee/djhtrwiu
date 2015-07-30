@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d4d1a59_b136a06d",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-30T08:54:29Z",
+      "side": 1,
+      "message": "Needs doc for powergate_count.",
+      "revId": "48d31c03fd12c611fcd524b3511d0810013c08c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d5466e3_70a190ee",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-07-30T08:54:29Z",
+      "side": 1,
+      "message": "s/tegra_powergate_set/__tegra_powergate_set/ ?",
+      "revId": "48d31c03fd12c611fcd524b3511d0810013c08c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
