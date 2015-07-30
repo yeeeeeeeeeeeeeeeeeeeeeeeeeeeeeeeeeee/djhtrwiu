@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0a430851_7265763a",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-30T18:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d4d1a59_b136a06d",
+      "revId": "48d31c03fd12c611fcd524b3511d0810013c08c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d5466e3_70a190ee",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2015-07-30T08:54:29Z",
       "side": 1,
       "message": "s/tegra_powergate_set/__tegra_powergate_set/ ?",
+      "revId": "48d31c03fd12c611fcd524b3511d0810013c08c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a40cc41_d9f0c7d1",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-07-30T18:30:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d5466e3_70a190ee",
       "revId": "48d31c03fd12c611fcd524b3511d0810013c08c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
