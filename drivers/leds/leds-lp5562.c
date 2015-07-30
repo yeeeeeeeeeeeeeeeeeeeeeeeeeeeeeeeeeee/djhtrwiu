@@ -582,6 +582,7 @@ static int lp5562_remove(struct i2c_client *client)
 	lp55xx_unregister_sysfs(chip);
 	lp55xx_unregister_leds(led, chip);
 	lp55xx_deinit_device(chip);
+	lp55xx_of_reset_pdata(&client->dev, client->dev.of_node);
 
 	return 0;
 }
