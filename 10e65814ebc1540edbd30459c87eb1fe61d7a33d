@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a61b821_73700053",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/smart_ant_alg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1126234
+      },
+      "writtenOn": "2015-08-03T06:56:45Z",
+      "side": 1,
+      "message": "Can smart_ant_alg.c also be added in this commit?. All these global smart antennal algorithm related functions can be defined as stubs in this commit, later it can be implemented in the separate commits. This would avoid any compilation issues with CONFIG_ATH10K_SMART_ANT_ALG\u003dy.",
+      "range": {
+        "startLine": 477,
+        "startChar": 35,
+        "endLine": 477,
+        "endChar": 37
+      },
+      "revId": "10e65814ebc1540edbd30459c87eb1fe61d7a33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
