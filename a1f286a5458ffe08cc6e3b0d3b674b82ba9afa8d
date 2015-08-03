@@ -16,6 +16,24 @@
       "revId": "a1f286a5458ffe08cc6e3b0d3b674b82ba9afa8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d7fda4c_6ae18b8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131899
+      },
+      "writtenOn": "2015-08-03T08:17:01Z",
+      "side": 1,
+      "message": "Wont the CQ respect the patch original dependency?",
+      "parentUuid": "ea295486_e8972f1b",
+      "revId": "a1f286a5458ffe08cc6e3b0d3b674b82ba9afa8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
