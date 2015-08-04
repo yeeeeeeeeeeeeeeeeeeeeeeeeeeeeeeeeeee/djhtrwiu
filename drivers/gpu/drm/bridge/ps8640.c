@@ -262,6 +262,7 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 		return;
 	}
 
+	gpiod_set_value(ps_bridge->gpio_pwr_1v2_n, 1);
 	gpiod_set_value(ps_bridge->gpio_pwr_n, 1);
 	gpiod_set_value(ps_bridge->gpio_rst_n, 0);
 	usleep_range(10, 20);
@@ -304,6 +305,7 @@ static void ps8640_disable(struct drm_bridge *bridge)
 	regulator_disable(ps_bridge->power_supplies);
 	gpiod_set_value(ps_bridge->gpio_rst_n, 0);
 	gpiod_set_value(ps_bridge->gpio_pwr_n, 0);
+	gpiod_set_value(ps_bridge->gpio_pwr_1v2_n, 0);
 }
 
 static void ps8640_post_disable(struct drm_bridge *bridge)
