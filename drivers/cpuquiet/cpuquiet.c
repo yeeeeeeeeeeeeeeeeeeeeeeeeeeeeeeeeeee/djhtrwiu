@@ -27,8 +27,7 @@
 
 #include "cpuquiet.h"
 
-#define DEFAULT_AVG_HOTPLUG_LATENCY_MS	2
-#define DEFAULT_HOTPLUG_DELAY_MS	100
+#define DEFAULT_HOTPLUG_TIMEOUT_MS	100
 
 static DEFINE_MUTEX(cpuquiet_cpu_lock);
 
@@ -48,8 +47,6 @@ static void cpuquiet_work_func(struct work_struct *work);
 
 static int update_core_config(unsigned int cpunumber, bool up)
 {
-	int ret = 0;
-
 	mutex_lock(&cpuquiet_cpu_lock);
 
 	if (up) {
@@ -64,7 +61,7 @@ static int update_core_config(unsigned int cpunumber, bool up)
 
 	mutex_unlock(&cpuquiet_cpu_lock);
 
-	return ret;
+	return 0;
 }
 
 static int cpu_in_wanted_state(unsigned int cpunumber, bool up)
@@ -289,16 +286,18 @@ static int cpuquiet_probe(struct platform_device *pdev)
 
 	INIT_WORK(&cpuquiet_work, cpuquiet_work_func);
 
-	hotplug_timeout = DEFAULT_HOTPLUG_DELAY_MS;
+	hotplug_timeout = DEFAULT_HOTPLUG_TIMEOUT_MS;
 	cpumask_clear(&cr_online_requests);
 	cpumask_clear(&cr_offline_requests);
 
-	err = pm_qos_add_notifier(PM_QOS_MIN_ONLINE_CPUS, &minmax_cpus_notifier);
+	err = pm_qos_add_notifier(PM_QOS_MIN_ONLINE_CPUS,
+						&minmax_cpus_notifier);
 	if (err) {
 		pr_err("Failed to register min cpus PM QoS notifier\n");
 		goto destroy_wq;
 	}
-	err = pm_qos_add_notifier(PM_QOS_MAX_ONLINE_CPUS, &minmax_cpus_notifier);
+	err = pm_qos_add_notifier(PM_QOS_MAX_ONLINE_CPUS,
+						&minmax_cpus_notifier);
 	if (err) {
 		pr_err("Failed to register max cpus PM QoS notifier\n");
 		goto remove_min;
@@ -311,13 +310,13 @@ static int cpuquiet_probe(struct platform_device *pdev)
 #ifdef CONFIG_QPU_QUIET_STATS
 	err = cpuquiet_register_attrs(&cpuquiet_attrs_group);
 	if (err)
-		goto unreg_driver;
+		goto unreg_devices;
 #endif
 
 	return 0;
 
 #ifdef CONFIG_QPU_QUIET_STATS
-unreg_driver:
+unreg_devices:
 	cpuquiet_unregister_devices();
 #endif
 remove_max:
