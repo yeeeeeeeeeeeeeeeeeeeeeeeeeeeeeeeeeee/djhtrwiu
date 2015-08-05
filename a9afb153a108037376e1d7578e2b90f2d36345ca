@@ -62,6 +62,24 @@
       "revId": "a9afb153a108037376e1d7578e2b90f2d36345ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cadad034_06df9bfb",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/smart_ant.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1126209
+      },
+      "writtenOn": "2015-08-05T01:51:16Z",
+      "side": 0,
+      "message": "Srini, \n\nThe smart_ant.h is now a pure interface file which keeps the other files including it unchanged, while all smart antenna related definitions are regrouped in smart_ant_alg.h.\n\nOliver",
+      "parentUuid": "ca4d7087_a8bb73a9",
+      "revId": "a9afb153a108037376e1d7578e2b90f2d36345ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
