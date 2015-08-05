@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ac1e46b_1a2ebd8f",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T19:27:03Z",
+      "side": 1,
+      "message": "Why not include this in the vpr change?",
+      "revId": "f88788cdca1f58f8e29ba759941283e743cac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ac4207d_f9c7973d",
+        "filename": "security/tlk_driver/ote_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2015-08-05T19:27:03Z",
+      "side": 1,
+      "message": "enum/#define for this magic value and the 60 \u003c\u003c 24?",
+      "revId": "f88788cdca1f58f8e29ba759941283e743cac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
