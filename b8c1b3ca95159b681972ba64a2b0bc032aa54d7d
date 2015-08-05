@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0aa5c8c6_df14bb05",
+        "filename": "arch/arm/boot/dts/armada-38x.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-08-05T19:54:05Z",
+      "side": 1,
+      "message": "I see you add uart0 above, but you do not add uart1 here.\nI see that in a different upstream checkin:\n8a48dccb8 ARM: mvebu: add missing UART labels on Armada 38x",
+      "revId": "b8c1b3ca95159b681972ba64a2b0bc032aa54d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
