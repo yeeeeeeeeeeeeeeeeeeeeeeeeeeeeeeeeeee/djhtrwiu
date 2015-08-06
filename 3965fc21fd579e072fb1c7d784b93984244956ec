@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a06a8cf_60d3887f",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-08-06T20:39:22Z",
+      "side": 1,
+      "message": "It would be good to move this  to the second CL (Change 291097)",
+      "revId": "3965fc21fd579e072fb1c7d784b93984244956ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0abea8e2_6b2a892f",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-08-06T20:39:22Z",
+      "side": 1,
+      "message": "It would be good to move this  to the second CL (Change 291097)",
+      "revId": "3965fc21fd579e072fb1c7d784b93984244956ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2abb6cf3_8d63b183",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/debug.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-08-06T20:39:22Z",
+      "side": 1,
+      "message": "Since this is an isolated change, It would be good to move this in to a separate CL.",
+      "revId": "3965fc21fd579e072fb1c7d784b93984244956ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea1cf420_ff5f3344",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/smart_ant.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-08-06T20:39:22Z",
+      "side": 1,
+      "message": "with this change the smart_ant.h has nothing useful.\nDo you still want to keep it ?\nother option is to keep smart_ant.h containing definitions and add smart_ant.c containing implementation in which case you do not need to add smart_ant_alg.h. All you need to do is to move the implementation from smart_ant.h to smart_ant.c.",
+      "revId": "3965fc21fd579e072fb1c7d784b93984244956ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
