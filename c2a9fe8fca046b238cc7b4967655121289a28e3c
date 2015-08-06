@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ac9b89e_398bc7a6",
+        "filename": "drivers/net/wireless-3.18/ath/ath10k/smart_ant_alg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-08-06T01:51:43Z",
+      "side": 1,
+      "message": "Looks like the ath10k_smart_ant_alg_disable and ath10k_smart_ant_alg_enable are new functional addition. Not part of the CL.\nIt would be clean if you make this CL just a code refactoring and no functional addition/change and move the enable/disable functionality to a new CL.\n\nDoes the other functions exact copy of what was there in smart_ant.h ?",
+      "revId": "c2a9fe8fca046b238cc7b4967655121289a28e3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
