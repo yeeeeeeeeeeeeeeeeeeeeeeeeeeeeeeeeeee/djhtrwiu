@@ -793,8 +793,17 @@ static int max77620_regulator_probe(struct platform_device *pdev)
 	return 0;
 }
 
+static void max77620_regulator_shutdown(struct platform_device *pdev)
+{
+	struct max77620_regulator *pmic = platform_get_drvdata(pdev);
+
+	dev_info(pmic->dev, "%s\n", __func__);
+	/* add shutdown stuff here */
+}
+
 static struct platform_driver max77620_regulator_driver = {
 	.probe = max77620_regulator_probe,
+	.shutdown = max77620_regulator_shutdown,
 	.driver = {
 		.name = "max77620-pmic",
 		.owner = THIS_MODULE,
