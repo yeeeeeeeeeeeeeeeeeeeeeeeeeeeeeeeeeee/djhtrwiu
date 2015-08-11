@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "075783ea_cfe1bd8f",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-11T21:16:29Z",
+      "side": 1,
+      "message": "There is no window.stride[2]:\n\nstruct tegra_dc_window {\n        ...\n        unsigned int stride[2];\n        unsigned long base[3];\n        ...\n};\n\nYou are wracking window.base[0] here.",
+      "revId": "c880314d4e5babb1a4c361f86d1ee1c8319533ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
