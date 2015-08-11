@@ -57,6 +57,24 @@
       "revId": "bf19d7729bcfbfae3093591bc490e534e9d6b1f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47c41b7d_734de092",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-08-11T05:02:02Z",
+      "side": 1,
+      "message": "No, the kernel folks want them to be _separate_ changes...",
+      "parentUuid": "078f837d_cf641d9a",
+      "revId": "bf19d7729bcfbfae3093591bc490e534e9d6b1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
