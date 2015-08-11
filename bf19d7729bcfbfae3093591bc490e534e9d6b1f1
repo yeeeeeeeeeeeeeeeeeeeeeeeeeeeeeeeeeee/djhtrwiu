@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e7d98f70_aee1b78f",
+        "filename": "Documentation/devicetree/bindings/video/rockchip-vop.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-11T04:57:55Z",
+      "side": 1,
+      "message": "Hmm. I think the meaning of these two reg values should be documented too.",
+      "range": {
+        "startLine": 39,
+        "startChar": 28,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "bf19d7729bcfbfae3093591bc490e534e9d6b1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd882a39_81370a99",
         "filename": "arch/arm/boot/dts/rk3288.dtsi",
         "patchSetId": 7
@@ -13,6 +36,24 @@
       "writtenOn": "2015-08-11T04:42:20Z",
       "side": 1,
       "message": "DT+binding changes are supposed to go in another CL. I don\u0027t know why, but kernel folks want it this way",
+      "revId": "bf19d7729bcfbfae3093591bc490e534e9d6b1f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "078f837d_cf641d9a",
+        "filename": "arch/arm/boot/dts/rk3288.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-08-11T04:57:55Z",
+      "side": 1,
+      "message": "dt+binding changes are usually reviewed by/Acked-by a separate set of folks (dt folks).",
+      "parentUuid": "cd882a39_81370a99",
       "revId": "bf19d7729bcfbfae3093591bc490e534e9d6b1f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
