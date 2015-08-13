@@ -49,7 +49,6 @@ tegra210_core_therm_caps[MAX_THERMAL_LIMITS] = {
 static struct dvfs_rail tegra210_dvfs_rail_vdd_cpu = {
 	.reg_id = "vdd-cpu",
 	.max_millivolts = 1300,
-	.min_millivolts = 850,
 	.step = VDD_SAFE_STEP,
 	.step_up = 1300,
 	.jmp_to_zero = true,
@@ -651,6 +650,26 @@ static int set_cpu_lp_dvfs_data(unsigned long max_freq, struct cpu_dvfs *d,
 	return 0;
 }
 
+static int __init of_tegra_set_rail_vmin(struct device *dev,
+					 struct dvfs_rail *rail)
+{
+	struct device_node *np;
+	char prop[80];
+	int ret, uv;
+
+	snprintf(prop, 80, "%s-supply", rail->reg_id);
+	np = of_parse_phandle(dev->of_node, prop, 0);
+	if (!np)
+		return -ENODEV;
+
+	ret = of_property_read_u32(np, "regulator-min-microvolt", &uv);
+	if (!ret)
+		rail->min_millivolts = uv / 1000;
+
+	of_node_put(np);
+	return ret;
+}
+
 int __init of_tegra_dvfs_init(const struct of_device_id *matches)
 {
 	int ret;
@@ -808,7 +827,7 @@ static void adjust_emc_dvfs_table(struct dvfs *d)
 	}
 }
 
-int __init tegra210_init_dvfs(void)
+int __init tegra210_init_dvfs(struct platform_device *pdev)
 {
 	int soc_speedo_id = tegra_sku_info.soc_speedo_id;
 	int core_process_id = tegra_sku_info.core_process_id;
@@ -835,6 +854,13 @@ int __init tegra210_init_dvfs(void)
 	tegra210_dvfs_rail_vdd_core.min_millivolts =
 		max(tegra210_dvfs_rail_vdd_core.min_millivolts,
 		    core_millivolts[0]);
+
+	ret = of_tegra_set_rail_vmin(&pdev->dev, &tegra210_dvfs_rail_vdd_cpu);
+	if (ret < 0) {
+		pr_err("tegra210-dvfs: failed to get rail %s vmin from DT\n",
+			tegra210_dvfs_rail_vdd_cpu.reg_id);
+		goto out;
+	}
 
 	/*
 	 * Construct fast and slow CPU DVFS tables from FV data; find maximum

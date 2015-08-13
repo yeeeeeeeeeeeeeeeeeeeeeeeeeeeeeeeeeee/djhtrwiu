@@ -391,7 +391,7 @@ static int get_core_nominal_mv_index(int speedo_id)
 	return i - 1;
 }
 
-int tegra124_init_dvfs(void)
+int tegra124_init_dvfs(struct platform_device *pdev)
 {
 	int cpu_speedo_id = tegra_sku_info.cpu_speedo_id;
 	int cpu_process_id = tegra_sku_info.cpu_process_id;

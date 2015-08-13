@@ -248,16 +248,16 @@ static inline int tegra_dvfs_core_update_thermal_index(
 #endif
 
 #ifdef CONFIG_TEGRA_124_DVFS
-int tegra124_init_dvfs(void);
+int tegra124_init_dvfs(struct platform_device *pdev);
 #else
-static inline int tegra124_init_dvfs(void)
+static inline int tegra124_init_dvfs(struct platform_device *pdev)
 { return -EINVAL; }
 #endif
 
 #ifdef CONFIG_TEGRA_210_DVFS
-int tegra210_init_dvfs(void);
+int tegra210_init_dvfs(struct platform_device *pdev);
 #else
-static inline int tegra210_init_dvfs(void)
+static inline int tegra210_init_dvfs(struct platform_device *pdev)
 { return -EINVAL; }
 #endif
 
