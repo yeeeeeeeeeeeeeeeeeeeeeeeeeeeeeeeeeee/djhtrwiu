@@ -35,6 +35,14 @@
 static void (*get_power)(void);
 static void (*put_power)(void);
 static int (*get_cdclk)(void);
+static bool hda_ready;
+
+/* export hda ready status to display driver */
+bool hda_probe(void)
+{
+	return hda_ready;
+}
+EXPORT_SYMBOL(hda_probe);
 
 void hda_display_power(bool enable)
 {
@@ -107,6 +115,7 @@ int hda_i915_init(void)
 	if (!get_cdclk)	/* may have abnormal BCLK and audio playback rate */
 		pr_warn("hda-i915: get_cdclk symbol get fail\n");
 
+	hda_ready = true;
 	pr_debug("HDA driver get symbol successfully from i915 module\n");
 
 	return err;
