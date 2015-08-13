@@ -103,6 +103,24 @@
       "revId": "9c5c235c3eea1000b213379dfcea6918ad143ca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a41eb557_f1ca7fc2",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-08-13T17:16:11Z",
+      "side": 1,
+      "message": "Hmmm. Now that I look at this, won\u0027t this potentially cause weird interactions across sysfs entries? If you change this bit in one place, it\u0027ll show up in all of the other EC entries. Do we want that?",
+      "parentUuid": "a41eb557_f1415fc0",
+      "revId": "9c5c235c3eea1000b213379dfcea6918ad143ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
