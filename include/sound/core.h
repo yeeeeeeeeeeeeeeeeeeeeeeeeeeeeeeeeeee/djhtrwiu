@@ -499,4 +499,6 @@ snd_pci_quirk_lookup_id(u16 vendor, u16 device,
 }
 #endif
 
+extern bool snd_hda_probe(void);
+
 #endif /* __SOUND_CORE_H */

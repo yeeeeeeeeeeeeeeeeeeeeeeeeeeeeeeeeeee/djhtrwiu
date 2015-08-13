@@ -78,6 +78,7 @@ static int probe_only[SNDRV_CARDS];
 static int jackpoll_ms[SNDRV_CARDS];
 static bool single_cmd;
 static int enable_msi = -1;
+static struct hda_status *hda_status_ptr;
 #ifdef CONFIG_SND_HDA_PATCH_LOADER
 static char *patch[SNDRV_CARDS];
 #endif
@@ -1195,6 +1196,31 @@ static void azx_probe_work(struct work_struct *work)
 	azx_probe_continue(container_of(work, struct azx, probe_work));
 }
 
+bool i915_hda_ready_contxt(struct azx *chip)
+{
+	struct hda_status *status = &chip->status;
+
+	if(chip->running)
+		status->ready = true;
+
+	return status->ready;
+}
+
+bool snd_hda_probe(void)
+{
+	struct  azx *chip;
+	bool ret = false;
+
+	if (WARN_ON(!hda_status_ptr))
+		return ret;
+
+	chip =  container_of(hda_status_ptr, struct azx, status);
+
+	ret = i915_hda_ready_contxt(chip);
+	return ret;
+}
+EXPORT_SYMBOL_GPL(snd_hda_probe);
+
 /*
  * constructor
  */
@@ -1235,6 +1261,9 @@ static int azx_create(struct snd_card *card, struct pci_dev *pci,
 	check_msi(chip);
 	chip->dev_index = dev;
 	chip->jackpoll_ms = jackpoll_ms;
+	chip->status.ready = false;
+
+	hda_status_ptr = &chip->status;
 	INIT_WORK(&chip->irq_pending_work, azx_irq_pending_work);
 	INIT_LIST_HEAD(&chip->pcm_list);
 	INIT_LIST_HEAD(&chip->list);
@@ -1754,6 +1783,7 @@ static int azx_probe_continue(struct azx *chip)
 	power_down_all_codecs(chip);
 	azx_notifier_register(chip);
 	azx_add_card_list(chip);
+	i915_hda_ready_contxt(chip);
 
 out_free:
 	if (err < 0)

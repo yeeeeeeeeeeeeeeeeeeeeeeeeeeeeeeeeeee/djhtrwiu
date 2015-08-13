@@ -323,6 +323,10 @@ struct azx_pcm {
 	struct list_head list;
 };
 
+struct hda_status {
+        bool ready;
+};
+
 struct azx {
 	struct snd_card *card;
 	struct pci_dev *pci;
@@ -416,6 +420,9 @@ struct azx {
 
 	/* secondary power domain for hdmi audio under vga device */
 	struct dev_pm_domain hdmi_pm_domain;
+
+	/* hda ready status to display driver */
+	struct hda_status status;
 };
 
 #ifdef CONFIG_SND_VERBOSE_PRINTK
