@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c4a9e95f_c8a9ef14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2015-08-13T22:32:58Z",
+      "side": 1,
+      "message": "You probably want to set up your @chromium.org account as user in git instead of your @google one.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 41
+      },
+      "revId": "3112d0d9cd0d9ea9c8d73099128deb91f27602e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04f5c13c_6bb68c47",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
