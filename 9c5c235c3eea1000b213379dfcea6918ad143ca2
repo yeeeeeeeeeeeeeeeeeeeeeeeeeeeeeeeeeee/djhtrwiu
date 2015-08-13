@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "645f5d28_079389e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-13T06:56:04Z",
+      "side": 1,
+      "message": "link to the CL that will use this sysfs entry.",
+      "revId": "9c5c235c3eea1000b213379dfcea6918ad143ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44141933_8e54472c",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-13T06:56:04Z",
+      "side": 1,
+      "message": "If moved in cros_ec_lightbar, do the test in lb_suspend().",
+      "revId": "9c5c235c3eea1000b213379dfcea6918ad143ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a41eb557_5e8f0287",
+        "filename": "drivers/mfd/cros_ec_lightbar.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-13T06:56:04Z",
+      "side": 1,
+      "message": "use strtobool()",
+      "revId": "9c5c235c3eea1000b213379dfcea6918ad143ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a41eb557_3e944697",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-13T06:56:04Z",
+      "side": 1,
+      "message": "make it a bool.\nI am not fan to add lightbar info here. There is a plan to move the light as its own led driver (crbug/471009)\nCan you put in in cros_ec_lightbar, like lb_interval_jiffies and other static variables?",
+      "revId": "9c5c235c3eea1000b213379dfcea6918ad143ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
