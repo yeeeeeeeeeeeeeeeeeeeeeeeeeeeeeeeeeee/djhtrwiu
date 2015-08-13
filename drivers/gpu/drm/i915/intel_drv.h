@@ -159,6 +159,7 @@ struct intel_encoder {
 			   struct intel_crtc_config *pipe_config);
 	int crtc_mask;
 	enum hpd_pin hpd_pin;
+	struct delayed_work eld_work;
 };
 
 struct intel_panel {

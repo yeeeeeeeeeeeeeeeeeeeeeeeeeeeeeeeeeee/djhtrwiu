@@ -29,6 +29,9 @@
 #include "intel_drv.h"
 #include "linux/dmi.h"
 #include "linux/mfd/cros_ec_pd_update.h"
+#include <drm/i915_powerwell.h>
+
+static bool (*hda_device)(void);
 
 /* HDMI/DVI modes ignore everything but the last 2 items. So we share
  * them for both DP and FDI transports, allowing those ports to
@@ -396,6 +399,38 @@ void hsw_fdi_link_train(struct drm_crtc *crtc)
 	DRM_ERROR("FDI link training failed!\n");
 }
 
+static bool hda_device_probe(void)
+{
+	bool ret;
+
+	hda_device = symbol_request(hda_probe);
+	if (!hda_device) {
+		DRM_DEBUG_DRIVER("hda_probe symbol get fail\n");
+		return -ENODEV;
+	}
+
+	ret  =  hda_device();
+	return ret;
+}
+
+static void intel_eld_work_func(struct work_struct *work)
+{
+	struct intel_encoder *intel_encoder = container_of(work, struct intel_encoder,
+						eld_work);
+	struct intel_crtc *crtc = to_intel_crtc(intel_encoder->base.crtc);
+	struct drm_display_mode *adjusted_mode = &crtc->config.adjusted_mode;
+
+	/* Checking for HDA device readiness before writing ELD
+	 * data otherwise audio is reading NULL ELD data , so defer
+	 * writing ELD data till audio device is ready
+	 */
+	if (hda_device_probe() == true) {
+		/* write eld */
+		DRM_DEBUG_DRIVER("write eld information\n");
+		intel_write_eld(&intel_encoder->base, adjusted_mode);
+	}
+}
+
 static void intel_ddi_mode_set(struct intel_encoder *encoder)
 {
 	struct intel_crtc *crtc = to_intel_crtc(encoder->base.crtc);
@@ -423,7 +458,7 @@ static void intel_ddi_mode_set(struct intel_encoder *encoder)
 
 			/* write eld */
 			DRM_DEBUG_DRIVER("DP audio: write eld information\n");
-			intel_write_eld(&encoder->base, adjusted_mode);
+			schedule_delayed_work(&encoder->eld_work,msecs_to_jiffies(50));
 		}
 	} else if (type == INTEL_OUTPUT_HDMI) {
 		struct intel_hdmi *intel_hdmi = enc_to_intel_hdmi(&encoder->base);
@@ -438,7 +473,7 @@ static void intel_ddi_mode_set(struct intel_encoder *encoder)
 
 			/* write eld */
 			DRM_DEBUG_DRIVER("HDMI audio: write eld information\n");
-			intel_write_eld(&encoder->base, adjusted_mode);
+			schedule_delayed_work(&encoder->eld_work,msecs_to_jiffies(50));
 		}
 
 		intel_hdmi->set_infoframes(&encoder->base, adjusted_mode);
@@ -1581,6 +1616,15 @@ void intel_ddi_get_config(struct intel_encoder *encoder,
 
 static void intel_ddi_destroy(struct drm_encoder *encoder)
 {
+	struct drm_crtc *crtc = encoder->crtc;
+	struct intel_encoder *intel_encoder = intel_ddi_get_crtc_encoder(crtc);
+
+	if (hda_device) {
+		symbol_put(hda_probe);
+		hda_device = NULL;
+	}
+	cancel_delayed_work_sync(&intel_encoder->eld_work);
+
 	/* HDMI has nothing special to destroy, so we can go with this. */
 	intel_dp_encoder_destroy(encoder);
 }
@@ -1689,6 +1733,7 @@ void intel_ddi_init(struct drm_device *dev, enum port port)
 	intel_encoder->crtc_mask =  (1 << 0) | (1 << 1) | (1 << 2);
 	intel_encoder->cloneable = false;
 	intel_encoder->hot_plug = intel_ddi_hot_plug;
+	INIT_DELAYED_WORK(&intel_encoder->eld_work, intel_eld_work_func);
 
 	if (init_dp)
 		dp_connector = intel_ddi_init_dp_connector(intel_dig_port);
