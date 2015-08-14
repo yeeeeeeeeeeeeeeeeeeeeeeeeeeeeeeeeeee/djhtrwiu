@@ -236,6 +236,7 @@ static int vic_open_channel(struct tegra_drm_client *client,
 
 	pm_runtime_get_sync(vic->dev);
 
+	printk("VVP : calling VIC falcon boot\n");
 	err = falcon_boot(&vic->falcon, vic->config->ucode_name);
 	if (err)
 		return err;

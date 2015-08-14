@@ -14,6 +14,13 @@ config DRM_TEGRA
 	  To compile this driver as a module, choose M here: the module
 	  will be called tegra-drm.
 
+config NVDEC_BOOTLOADER
+	bool "Enable use of nvdec bootloader"
+	default n
+	help
+	  Say Y here if you want to enable nvdec bootloader
+	  If unsure, say N
+
 if DRM_TEGRA
 
 config DRM_TEGRA_FBDEV
