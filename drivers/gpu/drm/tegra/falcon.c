@@ -17,7 +17,7 @@
 #include "drm.h"
 #include "falcon.h"
 
-#define FALCON_IDLE_TIMEOUT_DEFAULT_MS		10
+#define FALCON_IDLE_TIMEOUT_DEFAULT_MS		1000
 
 /**
  * This is a number (actually the NVIDIA PCI vendor ID) that is implanted in
@@ -25,6 +25,31 @@
  * binary or endianness issues.
  */
 #define FALCON_FW_MAGIC				0x10de
+
+/**
+ * _wait_for - magic (register) wait macro
+ *
+ * Does the right thing for modeset paths when run under kdgb or similar atomic
+ * contexts. Note that it's important that we check the condition again after
+ * having timed out, since the timeout could be due to preemption or similar and
+ * we've never had a chance to check the condition before the timeout.
+ */
+#define wait_for(COND, MS) ({ \
+	unsigned long timeout__ = jiffies + msecs_to_jiffies(MS) + 1;	\
+	int ret__ = 0;			\
+	while (!(COND)) {						\
+		if (time_after(jiffies, timeout__)) {			\
+			if (!(COND))					\
+				ret__ = -ETIMEDOUT;			\
+			break;						\
+		}							\
+		if (drm_can_sleep())					\
+			usleep_range(1000, 2000);			\
+		else							\
+			cpu_relax();					\
+	}								\
+	ret__;								\
+})
 
 enum falcon_memory {
 	FALCON_MEMORY_IMEM,
@@ -50,18 +75,48 @@ static int falcon_wait_idle(struct falcon *falcon)
 
 static int falcon_dma_wait_idle(struct falcon *falcon)
 {
+	int retry = 100;
+	do {
+	    int condition = falcon_readl(falcon, FALCON_DMATRFCMD) & FALCON_DMATRFCMD_IDLE;
+	    if(condition)
+	    {
+		printk("VVP : dma Wait Done\n");
+		return;
+	    }
+	    udelay(10);
+	}while(--retry);
+	printk("VVP : dma wait failed\n");
+
+#if 0
 	return wait_for(
 		falcon_readl(falcon, FALCON_DMATRFCMD) & FALCON_DMATRFCMD_IDLE,
 		FALCON_IDLE_TIMEOUT_DEFAULT_MS);
+#endif
 }
 
 static int falcon_wait_mem_scrubbing(struct falcon *falcon)
 {
+    int retry = 100;
+
+	do{
+	    int condition = !(falcon_readl(falcon, FALCON_DMACTL) &
+		  (FALCON_DMACTL_DMEM_SCRUBBING |
+		   FALCON_DMACTL_IMEM_SCRUBBING));
+	    if(!condition)
+	    {
+		printk("VVP : Wait Done\n");
+		return;
+	    }
+	    udelay(10);
+	}while(--retry);
+	printk("VVP : Wait failed\n");
+#if 0
 	return wait_for(
 		!(falcon_readl(falcon, FALCON_DMACTL) &
 		  (FALCON_DMACTL_DMEM_SCRUBBING |
 		   FALCON_DMACTL_IMEM_SCRUBBING)),
 		FALCON_IDLE_TIMEOUT_DEFAULT_MS);
+#endif
 }
 
 /**
@@ -127,7 +182,7 @@ static int falcon_setup_ucode_image(struct falcon *falcon,
 	return 0;
 }
 
-static void falcon_free_ucode(struct falcon *falcon)
+void falcon_free_ucode(struct falcon *falcon)
 {
 	if (falcon->ucode_vaddr) {
 		falcon->ops->free(falcon, falcon->ucode_size,
@@ -137,7 +192,7 @@ static void falcon_free_ucode(struct falcon *falcon)
 	}
 }
 
-static int falcon_read_ucode(struct falcon *falcon, const char *ucode_name)
+int falcon_read_ucode(struct falcon *falcon, const char *ucode_name)
 {
 	const struct firmware *ucode_fw;
 	int err;
@@ -198,7 +253,7 @@ void falcon_exit(struct falcon *falcon)
 int falcon_boot(struct falcon *falcon, const char *ucode_name)
 {
 	u32 offset;
-	int err = 0;
+	int err = 0,i;
 
 	if (falcon->booted)
 		return 0;
@@ -213,6 +268,8 @@ int falcon_boot(struct falcon *falcon, const char *ucode_name)
 	if (err)
 		return err;
 
+	printk("VVP : Writing Falcon Registers\n");
+
 	falcon_writel(falcon, 0, FALCON_DMACTL);
 
 	falcon_writel(falcon, (falcon->ucode_paddr +
@@ -224,10 +281,20 @@ int falcon_boot(struct falcon *falcon, const char *ucode_name)
 				  falcon->os.data_offset + offset, offset,
 				  FALCON_MEMORY_DATA);
 
+
 	for (offset = 0; offset < falcon->os.code_size; offset += 256)
 		falcon_copy_chunk(falcon,
 				  falcon->os.code_offset + offset, offset,
 				  FALCON_MEMORY_IMEM);
+
+#if 0
+	printk("VVP : IMEM is\n");
+	for(i=0; i<10; i++)
+	{
+	    printk("%x", *((int *)(falcon->os.code_offset + offset + i)));
+	}
+	printk("\n");
+#endif
 
 	/* setup falcon interrupts and enable interface */
 	falcon_writel(falcon, FALCON_IRQMSET_EXT(0xff) |
@@ -252,14 +319,17 @@ int falcon_boot(struct falcon *falcon, const char *ucode_name)
 	falcon_writel(falcon, 0x00000000, FALCON_BOOTVEC);
 	falcon_writel(falcon, FALCON_CPUCTL_STARTCPU, FALCON_CPUCTL);
 
+	printk("VVP : Now calling falcon_wait_idle done writing all the registers\n");
 	err = falcon_wait_idle(falcon);
 	if (err) {
+		printk("VVP : falcon boot is failing data at falcon->nvdec_debug_addr = %x\n", *falcon->nvdec_debug_addr);
 		dev_err(falcon->dev, "boot failed due to timeout");
 		return err;
 	}
 
 	falcon->booted = true;
 
+	//printk("VVP : boot succeed falcon->nvdec_debug_addr = %x\n", *falcon->nvdec_debug_addr);
 	dev_info(falcon->dev, "booted");
 
 	return 0;
