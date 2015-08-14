@@ -188,6 +188,7 @@ static int tegra210_admaif_runtime_suspend(struct device *dev)
 	struct tegra210_admaif *admaif = dev_get_drvdata(dev);
 
 	regcache_cache_only(admaif->regmap, true);
+	regcache_mark_dirty(admaif->regmap);
 	pm_runtime_put_sync(dev->parent);
 
 	return 0;
@@ -201,7 +202,7 @@ static int tegra210_admaif_runtime_resume(struct device *dev)
 	ret = pm_runtime_get_sync(dev->parent);
 	if (ret < 0) {
 		dev_err(dev, "parent get_sync failed: %d\n", ret);
-		return ret;
+		//return ret;
 	}
 
 	regcache_cache_only(admaif->regmap, false);
@@ -210,7 +211,7 @@ static int tegra210_admaif_runtime_resume(struct device *dev)
 	return 0;
 }
 
-#ifdef CONFIG_PM_SLEEP
+#if (0) //def CONFIG_PM_SLEEP
 static int tegra210_admaif_suspend(struct device *dev)
 {
 	struct tegra210_admaif *admaif = dev_get_drvdata(dev);
@@ -802,7 +803,7 @@ static int tegra210_admaif_remove(struct platform_device *pdev)
 static const struct dev_pm_ops tegra210_admaif_pm_ops = {
 	SET_RUNTIME_PM_OPS(tegra210_admaif_runtime_suspend,
 			   tegra210_admaif_runtime_resume, NULL)
-	SET_SYSTEM_SLEEP_PM_OPS(tegra210_admaif_suspend, NULL)
+	SET_SYSTEM_SLEEP_PM_OPS(tegra210_admaif_runtime_suspend, tegra210_admaif_runtime_resume)
 };
 
 static struct platform_driver tegra210_admaif_driver = {
