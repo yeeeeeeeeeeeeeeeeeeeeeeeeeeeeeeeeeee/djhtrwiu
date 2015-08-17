@@ -121,6 +121,24 @@
       "revId": "9c5c235c3eea1000b213379dfcea6918ad143ca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "243ac5f6_47cffd57",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-08-17T22:01:33Z",
+      "side": 1,
+      "message": "There is an assumption of only one lightbar. \nWe only enable lightbar sysfs entries for a given EC if the lightbar is present. See .is_visible attribute in cros_ec_lightbar.c.",
+      "parentUuid": "a41eb557_f1ca7fc2",
+      "revId": "9c5c235c3eea1000b213379dfcea6918ad143ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
