@@ -139,6 +139,24 @@
       "revId": "9c5c235c3eea1000b213379dfcea6918ad143ca2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fb1585_b6ba65b3",
+        "filename": "include/linux/mfd/cros_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2015-08-17T22:45:18Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right. Sounds fine to me.",
+      "parentUuid": "243ac5f6_47cffd57",
+      "revId": "9c5c235c3eea1000b213379dfcea6918ad143ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
