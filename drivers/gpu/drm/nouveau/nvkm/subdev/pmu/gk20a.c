@@ -22,6 +22,7 @@
 
 #include "priv.h"
 #include "gk20a.h"
+#include "gk20a_gating_reglist.h"
 #include <core/client.h>
 #include <core/gpuobj.h>
 #include <subdev/bar.h>
@@ -96,6 +97,12 @@ enum {
 	ENGINE_GR_GK20A	    = 0,
 	ENGINE_CE2_GK20A    = 1,
 	ENGINE_INVAL_GK20A
+};
+
+enum {
+	ELCG_RUN,  /* clk always run, i.e. disable elcg */
+	ELCG_STOP, /* clk is stopped */
+	ELCG_AUTO  /* clk will run when non-idle, standard elcg mode */
 };
 
 /* PERFMON */
@@ -1583,6 +1590,54 @@ gk20a_pmu_response_handle(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
 }
 
 static void
+gk20a_load_gating_prod(struct nvkm_pmu *ppmu)
+{
+	/* slcg prod values */
+	gk20a_slcg_gr_load_gating_prod(ppmu, true);
+	gk20a_slcg_perf_load_gating_prod(ppmu, true);
+
+	gk20a_blcg_gr_load_gating_prod(ppmu, true);
+	gk20a_pg_gr_load_gating_prod(ppmu, true);
+}
+
+static void
+gk20a_init_elcg_mode(struct nvkm_pmu *ppmu, u32 mode, u32 engine)
+{
+	u32 gate_ctrl, idle_filter;
+
+	gate_ctrl = nv_rd32(ppmu, 0x00020200 + engine*4);
+
+	switch (mode) {
+	case ELCG_RUN:
+		gate_ctrl = (gate_ctrl & ~0x3);
+		/* set elpg to auto to meet hw expectation */
+		gate_ctrl = ((gate_ctrl & ~(0x3 << 4)) | 0x10);
+		break;
+	case ELCG_STOP:
+		gate_ctrl = ((gate_ctrl & ~(0x3)) | 0x2);
+		break;
+	case ELCG_AUTO:
+		gate_ctrl = ((gate_ctrl & ~(0x3)) | 0x1);
+		break;
+	default:
+		nv_error(ppmu, "invalid elcg mode %d", mode);
+	}
+
+	gate_ctrl = ((gate_ctrl & ~(0x1f << 8)) | ((9 & 0x1f) << 8));
+	gate_ctrl = ((gate_ctrl & ~(0x7 << 13)) | ((2 & 0x7) << 13));
+	nv_wr32(ppmu, 0x00020200 + engine*4, gate_ctrl);
+
+	/* default fecs_idle_filter to 0 */
+	idle_filter = nv_rd32(ppmu, 0x00020288);
+	idle_filter &= ~(0xffffffff);
+	nv_wr32(ppmu, 0x00020288, idle_filter);
+	/* default hubmmu_idle_filter to 0 */
+	idle_filter = nv_rd32(ppmu, 0x0002028c);
+	idle_filter &= ~(0xffffffff);
+	nv_wr32(ppmu, 0x0002028c, idle_filter);
+}
+
+static void
 pmu_handle_pg_stat_msg(struct nvkm_pmu *pmu, struct pmu_msg *msg,
 					void *param, u32 handle, u32 status)
 {
@@ -1737,6 +1792,11 @@ pmu_init_powergating(struct nvkm_pmu *pmu)
 	nv_error(pmu, "waiting for gr_init completion\n");
 	wait_for_completion(&pmu->gr_init);
 	nv_debug(pmu, "gr_init completed---init powergating continued\n");
+	/* Clock Gating enable/disable */
+	gk20a_init_elcg_mode(pmu, ELCG_RUN, ENGINE_GR_GK20A);
+	gk20a_init_elcg_mode(pmu, ELCG_RUN, ENGINE_CE2_GK20A);
+	gk20a_load_gating_prod(pmu);
+
 	/* init ELPG */
 	memset(&cmd, 0, sizeof(struct pmu_cmd));
 	cmd.hdr.unit_id = PMU_UNIT_PG;
