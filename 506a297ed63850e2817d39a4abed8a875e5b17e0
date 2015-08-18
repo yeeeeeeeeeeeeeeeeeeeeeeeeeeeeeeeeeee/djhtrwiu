@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4a8755c_d5789be4",
+        "filename": "drivers/cpuquiet/cpuquiet.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-18T00:26:19Z",
+      "side": 0,
+      "message": "Ah, I think there\u0027s a misunderstanding here.  \"sync\" specifies whether or not the hotplug is done synchronously or not.  The comment below is stating that the stats gathered are useless if !sync since we won\u0027t actually wait for the CPU hotplug operation to complete in that case.",
+      "range": {
+        "startLine": 111,
+        "startChar": 54,
+        "endLine": 111,
+        "endChar": 63
+      },
+      "revId": "506a297ed63850e2817d39a4abed8a875e5b17e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
