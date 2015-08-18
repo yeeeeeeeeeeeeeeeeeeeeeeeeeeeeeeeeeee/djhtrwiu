@@ -1254,6 +1254,28 @@ static void tegra_dsi_writesl(struct tegra_dsi *dsi, unsigned long offset,
 	}
 }
 
+static int tegra_dsi_timedout_retry(struct tegra_dsi *dsi)
+{
+	struct tegra_dsi_state *state;
+	struct drm_crtc *crtc;
+
+	if (dsi->master)
+		state = tegra_dsi_get_state(dsi->master);
+	else
+		state = tegra_dsi_get_state(dsi);
+
+	if (state)
+		crtc = state->base.crtc;
+
+	if (crtc) {
+		tegra_dc_send_a_frame(crtc);
+		return wait_for(!(tegra_dsi_readl(dsi, DSI_TRIGGER)
+					& DSI_TRIGGER_HOST), 50);
+	}
+
+	return -ETIMEDOUT;
+}
+
 static ssize_t tegra_dsi_host_transfer_packet(struct mipi_dsi_host *host,
 			const struct mipi_dsi_msg *msg,
 			const struct mipi_dsi_packet *packet)
@@ -1290,11 +1312,17 @@ static ssize_t tegra_dsi_host_transfer_packet(struct mipi_dsi_host *host,
 		}
 
 		err = tegra_dsi_transmit(dsi, 150);
-		if (err < 0)
+		if (err == -ETIMEDOUT) {
+			err = tegra_dsi_timedout_retry(dsi);
+			if (err < 0)
+				continue;
+		} else if (err < 0)
 			continue;
 
 		tegra_dsi_writel(dsi, 1, DSI_INCR_SYNCPT_CONTROL);
 		tegra_dsi_writel(dsi, 0, DSI_INCR_SYNCPT_CONTROL);
+
+		break;
 	}
 	if (err)
 		return err;

@@ -238,6 +238,7 @@ void tegra_dc_update_emc_pre_commit(struct drm_crtc *crtc,
 				    struct drm_crtc_state *old_crtc_state);
 void tegra_dc_update_emc_post_commit(struct drm_crtc *crtc);
 void tegra_dc_enable_clk(struct drm_crtc *crtc);
+void tegra_dc_send_a_frame(struct drm_crtc *crtc);
 
 struct tegra_output {
 	struct device_node *of_node;
