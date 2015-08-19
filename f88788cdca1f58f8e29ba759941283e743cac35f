@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "243ac5f6_76646d99",
+        "filename": "security/tlk_driver/ote_comms.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-19T05:54:48Z",
+      "side": 1,
+      "message": "Actually, it is changed to uintptr_t in HEAD version such that it is applicable for both 32 and 64 bit kernels.",
+      "parentUuid": "6ac1e46b_1a2ebd8f",
+      "revId": "f88788cdca1f58f8e29ba759941283e743cac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ac4207d_f9c7973d",
         "filename": "security/tlk_driver/ote_protocol.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-05T19:27:03Z",
       "side": 1,
       "message": "enum/#define for this magic value and the 60 \u003c\u003c 24?",
+      "revId": "f88788cdca1f58f8e29ba759941283e743cac35f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4a8755c_c53ea640",
+        "filename": "security/tlk_driver/ote_protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1130017
+      },
+      "writtenOn": "2015-08-19T05:54:48Z",
+      "side": 1,
+      "message": "this function is nolonger present in HEAD version.",
+      "parentUuid": "4ac4207d_f9c7973d",
       "revId": "f88788cdca1f58f8e29ba759941283e743cac35f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
