@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c471e91c_e4f0cf06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-19T22:52:21Z",
+      "side": 1,
+      "message": "Needs BUG and TEST fields.",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4aeed64_5d0cd179",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-19T22:52:21Z",
+      "side": 1,
+      "message": "Should be indented (same goes for the comments below)",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 57
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04b861a5_aeb58d1b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-19T22:52:21Z",
+      "side": 1,
+      "message": "static?",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 42
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4434d7f_aca696c7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-19T22:52:21Z",
+      "side": 1,
+      "message": "50ms is a long time to be spinning - do we really need this?",
+      "range": {
+        "startLine": 1627,
+        "startChar": 0,
+        "endLine": 1627,
+        "endChar": 13
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591d73_85f8d371",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-19T22:52:21Z",
+      "side": 1,
+      "message": "Not sure this temporary variable is necessary.",
+      "range": {
+        "startLine": 1649,
+        "startChar": 0,
+        "endLine": 1649,
+        "endChar": 17
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04b861a5_8e2be9b7",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-19T22:52:21Z",
+      "side": 1,
+      "message": "Unnecessary variable.",
+      "range": {
+        "startLine": 1672,
+        "startChar": 0,
+        "endLine": 1672,
+        "endChar": 13
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591d73_25be27ab",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-19T22:52:21Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64591d73_05bb23ba",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-19T22:52:21Z",
+      "side": 1,
+      "message": "nit: space around binary operators",
+      "range": {
+        "startLine": 1733,
+        "startChar": 27,
+        "endLine": 1733,
+        "endChar": 44
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "243ac5f6_5200523a",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-19T22:52:21Z",
+      "side": 1,
+      "message": "Maybe use wait_for_completion_timeout() just to be safe?\n\nAlso, why do we need this?  Does the gr get uninitialized and re-initialized at runtime (and does it happen in parallel to this)?",
+      "range": {
+        "startLine": 1738,
+        "startChar": 0,
+        "endLine": 1738,
+        "endChar": 36
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fb1585_78c0dff8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-08-19T22:52:21Z",
+      "side": 1,
+      "message": "For consistency, maybe this should be called gk20a_init_pmu_setup_hw()",
+      "range": {
+        "startLine": 1788,
+        "startChar": 0,
+        "endLine": 1788,
+        "endChar": 12
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
