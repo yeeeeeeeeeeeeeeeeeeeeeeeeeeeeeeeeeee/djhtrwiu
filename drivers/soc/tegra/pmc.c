@@ -586,28 +586,31 @@ int tegra_powergate_sequence_power_up(int id, struct clk *clk,
 		return -EINVAL;
 
 	mutex_lock(&pmc->powergates_lock);
-	if (pmc->powergate_count[id]++ > 0) {
-		ret = clk_prepare_enable(clk);
-	} else {
-		reset_control_assert(rst);
 
+	reset_control_assert(rst);
+
+	if (!pmc->powergate_count[id]) {
 		ret = __tegra_powergate_set(id, true);
 		if (ret)
 			goto err_power;
+	}
 
-		ret = clk_prepare_enable(clk);
-		if (ret)
-			goto err_clk;
+	ret = clk_prepare_enable(clk);
+	if (ret)
+		goto err_clk;
 
-		usleep_range(10, 20);
+	usleep_range(10, 20);
 
+	if (!pmc->powergate_count[id]) {
 		ret = __tegra_powergate_remove_clamping(id);
 		if (ret)
 			goto err_clamp;
-
-		usleep_range(10, 20);
-		reset_control_deassert(rst);
 	}
+
+	usleep_range(10, 20);
+	reset_control_deassert(rst);
+	++pmc->powergate_count[id];
+
 	mutex_unlock(&pmc->powergates_lock);
 
 	return ret;
@@ -615,8 +618,10 @@ int tegra_powergate_sequence_power_up(int id, struct clk *clk,
 err_clamp:
 	clk_disable_unprepare(clk);
 err_clk:
-	tegra_powergate_power_off(id);
+	if (!pmc->powergate_count[id])
+		tegra_powergate_power_off(id);
 err_power:
+	reset_control_deassert(rst);
 	mutex_unlock(&pmc->powergates_lock);
 	return ret;
 }
@@ -641,23 +646,30 @@ int tegra_powergate_sequence_power_down(int id, struct clk *clk,
 	mutex_lock(&pmc->powergates_lock);
 	if (WARN_ON(pmc->powergate_count[id] == 0)) {
 		ret = -EINVAL;
-	} else if (--pmc->powergate_count[id] > 0) {
-		clk_disable_unprepare(clk);
-	} else {
-		ret = reset_control_assert(rst);
-		if (ret)
-			goto out;
-		usleep_range(10, 20);
+		goto out;
+	}
 
-		clk_disable_unprepare(clk);
+	ret = reset_control_assert(rst);
+	if (ret)
+		goto out;
+
+	usleep_range(10, 20);
+
+	clk_disable_unprepare(clk);
+
+	if (pmc->powergate_count[id] == 1) {
 		usleep_range(10, 20);
 
 		ret = __tegra_powergate_set(id, false);
 		if (ret) {
 			clk_prepare_enable(clk);
 			reset_control_deassert(rst);
+			goto out;
 		}
 	}
+
+	--pmc->powergate_count[id];
+
 out:
 	mutex_unlock(&pmc->powergates_lock);
 
