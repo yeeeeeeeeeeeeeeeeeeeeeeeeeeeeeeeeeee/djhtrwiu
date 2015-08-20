@@ -116,6 +116,23 @@
     },
     {
       "key": {
+        "uuid": "c4dac934_11defcfb",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T08:23:31Z",
+      "side": 1,
+      "message": "Invaldi comment style. Also duplicate space before 4.",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04b861a5_aeb58d1b",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -127,6 +144,30 @@
       "writtenOn": "2015-08-19T22:52:21Z",
       "side": 1,
       "message": "static?",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 42
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24af2591_3e42f168",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T08:23:31Z",
+      "side": 1,
+      "message": "Well, actually you should avoid forward declarations by moving code, if possible.",
+      "parentUuid": "04b861a5_aeb58d1b",
       "range": {
         "startLine": 225,
         "startChar": 0,
@@ -505,6 +546,24 @@
     },
     {
       "key": {
+        "uuid": "84929164_4e12b3e6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2400,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T08:23:31Z",
+      "side": 1,
+      "message": "Looks like reinit_completion() is called from gk20a_init_pmu_setup_sw(), which is called from ctor. I\u0027d just change the reinit into init and remove this one.",
+      "parentUuid": "44b899d4_3cc59d08",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4dfcd21_419a74c6",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
         "patchSetId": 3
@@ -584,6 +643,23 @@
       "writtenOn": "2015-08-20T06:39:51Z",
       "side": 1,
       "message": "Same",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "649afd79_b518ca01",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-20T08:23:31Z",
+      "side": 1,
+      "message": "nit: Blank line after the struct above.",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
