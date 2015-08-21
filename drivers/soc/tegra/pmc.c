@@ -344,6 +344,22 @@ struct tegra_pmc_soc {
 	void (*utmi_sleep_exit)(unsigned int);
 };
 
+struct tegra_powergate_clk {
+	struct clk *clk;
+	struct list_head list;
+};
+
+struct tegra_powergate_rst {
+	struct reset_control *rst;
+	struct list_head list;
+};
+
+struct tegra_powergate {
+	const char *name;
+	struct list_head clk_list;
+	struct list_head rst_list;
+};
+
 /**
  * struct tegra_pmc - NVIDIA Tegra PMC
  * @dev: pointer to struct device
@@ -390,6 +406,7 @@ struct tegra_pmc {
 
 	struct mutex powergates_lock;
 	unsigned int *powergate_count;
+	struct tegra_powergate *powergates;
 
 	struct notifier_block suspend_notifier;
 };
@@ -569,6 +586,73 @@ int tegra_powergate_gpu_set_clamping(bool assert)
 }
 EXPORT_SYMBOL(tegra_powergate_gpu_set_clamping);
 
+static int tegra_powergate_sequence_power_up_all(int id,
+						 struct tegra_powergate *pg,
+						 struct clk *priv_clk,
+						 struct reset_control *priv_rst)
+{
+	struct tegra_powergate_rst *rst;
+	struct tegra_powergate_clk *clk;
+	int ret;
+
+	mutex_lock(&pmc->powergates_lock);
+
+	if (pmc->powergate_count[id]++)
+		goto up;
+
+	list_for_each_entry(rst, &pg->rst_list, list)
+		reset_control_assert(rst->rst);
+	reset_control_assert(priv_rst);
+
+	ret = __tegra_powergate_set(id, true);
+	if (ret)
+		goto err_rst;
+
+	list_for_each_entry(clk, &pg->clk_list, list) {
+		ret = clk_prepare_enable(clk->clk);
+		if (ret)
+			goto err_clk;
+	}
+	ret = clk_prepare_enable(priv_clk);
+	if (ret)
+		goto err_clk;
+
+	usleep_range(10, 20);
+
+	ret = __tegra_powergate_remove_clamping(id);
+	if (ret)
+		goto err_priv_clk;
+
+	usleep_range(10, 20);
+
+	reset_control_deassert(priv_rst);
+	list_for_each_entry(rst, &pg->rst_list, list)
+		reset_control_deassert(rst->rst);
+
+	list_for_each_entry(clk, &pg->clk_list, list)
+		clk_disable_unprepare(clk->clk);
+
+up:
+	mutex_unlock(&pmc->powergates_lock);
+
+	return 0;
+
+err_priv_clk:
+	clk_disable_unprepare(priv_clk);
+err_clk:
+	list_for_each_entry_continue_reverse(clk, &pg->clk_list, list)
+		clk_disable_unprepare(clk->clk);
+err_rst:
+	reset_control_deassert(priv_rst);
+	list_for_each_entry(rst, &pg->rst_list, list)
+		reset_control_deassert(rst->rst);
+
+	--pmc->powergate_count[id];
+
+	mutex_unlock(&pmc->powergates_lock);
+	return ret;
+}
+
 /**
  * tegra_powergate_sequence_power_up() - power up partition
  * @id: partition ID
@@ -580,10 +664,15 @@ EXPORT_SYMBOL(tegra_powergate_gpu_set_clamping);
 int tegra_powergate_sequence_power_up(int id, struct clk *clk,
 				      struct reset_control *rst)
 {
+	struct tegra_powergate *pg;
 	int ret;
 
 	if (!pmc->soc || id < 0 || id >= pmc->soc->num_powergates)
 		return -EINVAL;
+
+	pg = &pmc->powergates[id];
+	if (!list_empty(&pg->clk_list) || !list_empty(&pg->rst_list))
+		return tegra_powergate_sequence_power_up_all(id, pg, clk, rst);
 
 	mutex_lock(&pmc->powergates_lock);
 
@@ -2653,6 +2742,78 @@ static struct platform_driver tegra_pmc_driver = {
 };
 module_platform_driver(tegra_pmc_driver);
 
+static struct tegra_powergate *
+tegra_powergate_get_by_name(struct tegra_pmc *pmc, const char *name)
+{
+	int i;
+
+	for (i = 0; i < pmc->soc->num_powergates; ++i)
+		if (!strcmp(pmc->powergates[i].name, name))
+			return &pmc->powergates[i];
+
+	return NULL;
+}
+
+#include <linux/clk-provider.h>
+
+static int tegra_powergate_add_clock(struct tegra_powergate *pg,
+				     struct clk *clk)
+{
+	struct tegra_powergate_clk *pg_clk;
+
+	pg_clk = kmalloc(sizeof(*pg_clk), GFP_KERNEL);
+	if (!pg_clk)
+		return -ENOMEM;
+
+	pg_clk->clk = clk;
+	list_add_tail(&pg_clk->list, &pg->clk_list);
+
+	pr_info("%s: Added clock %s to powergate %s\n",
+		__func__, __clk_get_name(clk), pg->name);
+
+	return 0;
+}
+
+static int tegra_powergate_add_reset(struct tegra_powergate *pg,
+				     struct reset_control *rst,
+				     const char *rst_name)
+{
+	struct tegra_powergate_rst *pg_rst;
+
+	pg_rst = kmalloc(sizeof(*pg_rst), GFP_KERNEL);
+	if (!pg_rst)
+		return -ENOMEM;
+
+	pg_rst->rst = rst;
+	list_add_tail(&pg_rst->list, &pg->rst_list);
+
+	pr_info("%s: Added reset %s to powergate %s\n",
+		__func__, rst_name, pg->name);
+
+	return 0;
+}
+
+static int tegra_powergate_init(struct tegra_pmc *pmc)
+{
+	int i;
+
+	pmc->powergates = kcalloc(pmc->soc->num_powergates,
+				  sizeof(*pmc->powergates),
+				  GFP_KERNEL);
+	if (!pmc->powergates)
+		return -ENOMEM;
+
+	for (i = 0; i < pmc->soc->num_powergates; ++i) {
+		struct tegra_powergate *pg = &pmc->powergates[i];
+
+		pg->name = pmc->soc->powergates[i];
+		INIT_LIST_HEAD(&pg->clk_list);
+		INIT_LIST_HEAD(&pg->rst_list);
+	}
+
+	return 0;
+}
+
 /*
  * Early initialization to allow access to registers in the very early boot
  * process.
@@ -2661,9 +2822,11 @@ static int __init tegra_pmc_early_init(void)
 {
 	const struct of_device_id *match;
 	struct device_node *np;
+	struct device_node *pgs_np, *pg_np;
 	struct resource regs;
 	bool invert;
 	u32 value;
+	int ret;
 
 	if (!soc_is_tegra())
 		return 0;
@@ -2701,6 +2864,10 @@ static int __init tegra_pmc_early_init(void)
 			iounmap(pmc->base);
 			return -ENOMEM;
 		}
+
+		ret = tegra_powergate_init(pmc);
+		if (ret)
+			return ret;
 	}
 
 	invert = of_property_read_bool(np, "nvidia,invert-interrupt");
@@ -2718,6 +2885,43 @@ static int __init tegra_pmc_early_init(void)
 	tegra_lp0_wakeup.of_node = np;
 	INIT_LIST_HEAD(&tegra_lp0_wakeup.wake_list);
 #endif
+
+	pgs_np = of_get_child_by_name(np, "powergates");
+
+	for_each_child_of_node(pgs_np, pg_np) {
+		struct property *reset_names;
+		struct tegra_powergate *pg;
+		const char *rst_id = NULL;
+		int i;
+
+		pg = tegra_powergate_get_by_name(pmc, pg_np->name);
+		if (WARN_ON(!pg))
+			continue;
+
+		for (i = 0;; ++i) {
+			struct clk *clk;
+
+			clk = of_clk_get(pg_np, i);
+			if (IS_ERR(clk))
+				break;
+
+			tegra_powergate_add_clock(pg, clk);
+		}
+
+		reset_names = of_find_property(pg_np, "reset-names", NULL);
+		if (!reset_names)
+			continue;
+
+		while ((rst_id = of_prop_next_string(reset_names, rst_id))) {
+			struct reset_control *rst;
+
+			rst = of_reset_control_get(pg_np, rst_id);
+			if (IS_ERR(rst))
+				break;
+
+			tegra_powergate_add_reset(pg, rst, rst_id);
+		}
+	}
 
 	return 0;
 }
