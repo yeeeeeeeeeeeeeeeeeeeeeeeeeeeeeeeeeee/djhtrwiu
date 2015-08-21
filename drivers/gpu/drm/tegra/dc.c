@@ -333,7 +333,7 @@ static struct tegra_output *tegra_dc_get_output(struct tegra_dc *dc)
 		}
 	}
 
-	WARN(1, "dc has not any output\n");
+	WARN(1, "DC has no output !!!\n");
 	return NULL;
 }
 
@@ -343,6 +343,34 @@ static void tegra_dc_setup_window(struct tegra_dc *dc, unsigned int index,
 	unsigned h_offset, v_offset, h_size, v_size, h_dda, v_dda, bpp;
 	unsigned long value, flags;
 	bool yuv, planar;
+	struct tegra_output *output = tegra_dc_get_output(dc);
+
+	if (unlikely(!output))
+		return;
+
+	if (output->panel_flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT) {
+		struct drm_crtc *crtc = &dc->base;
+		struct drm_encoder *encoder = &output->encoder;
+		struct drm_encoder_helper_funcs *encoder_funcs;
+		struct drm_crtc_helper_funcs *crtc_funcs;
+
+		if (delayed_work_pending(&dc->one_shot_work)) {
+			/* Cancel pending idle request */
+			cancel_delayed_work_sync(&dc->one_shot_work);
+		}
+		if (dc->one_shot_idle) {
+			dc->panel_self_refresh = true;
+
+			crtc_funcs = crtc->helper_private;
+			crtc_funcs->enable(crtc);
+
+			encoder_funcs = encoder->helper_private;
+			encoder_funcs->enable(encoder);
+
+			dc->panel_self_refresh = false;
+			dc->one_shot_idle = false;
+		}
+	}
 
 	/*
 	 * For YUV planar modes, the number of bytes per pixel takes into
@@ -1390,8 +1418,12 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 
 	clk_disable_unprepare(dc->clk);
 
-	if (!dc->panel_self_refresh)
+	if (!dc->panel_self_refresh) {
 		dc->reg_initialized = false;
+		if (delayed_work_pending(&dc->one_shot_work))
+			cancel_delayed_work_sync(&dc->one_shot_work);
+		dc->one_shot_idle = true;
+	}
 
 	dc->ready = false;
 }
@@ -1590,6 +1622,7 @@ static void tegra_crtc_mode_set_nofb(struct drm_crtc *crtc)
 
 	dc->panel_is_off = false;
 	dc->ready = true;
+	dc->one_shot_idle = false;
 }
 
 static void tegra_crtc_prepare(struct drm_crtc *crtc)
@@ -1706,6 +1739,19 @@ void tegra_dc_update_emc_post_commit(struct drm_crtc *crtc)
 		DRM_ERROR("Failed to program emc bandwidth %d\n", ret);
 	else
 		state->update_emc = false;
+}
+
+void tegra_dc_oneshot_handle(struct drm_crtc *crtc)
+{
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+	struct tegra_output *output = tegra_dc_get_output(dc);
+
+	if (unlikely(!output))
+		return;
+
+	if (output->panel_flags & DRM_PANEL_FLAG_PREFER_ONE_SHOT)
+		schedule_delayed_work(&dc->one_shot_work,
+			msecs_to_jiffies(dc->one_shot_delay_ms));
 }
 
 static void tegra_crtc_atomic_flush(struct drm_crtc *crtc)
@@ -2472,6 +2518,51 @@ static int tegra_dc_parse_dt(struct tegra_dc *dc)
 	return 0;
 }
 
+static void tegra_dc_one_shot_work(struct work_struct *work)
+{
+	struct tegra_dc *dc;
+	struct tegra_output *output;
+	struct drm_encoder *encoder;
+	struct drm_crtc *crtc;
+	struct drm_device *dev;
+	struct drm_encoder_helper_funcs *encoder_funcs;
+	struct drm_crtc_helper_funcs *crtc_funcs;
+	struct tegra_drm *tegra;
+	int timeout = 30;
+
+	dc = container_of(to_delayed_work(work), struct tegra_dc,
+				one_shot_work);
+
+	output = tegra_dc_get_output(dc);
+	if (unlikely(!output))
+		return;
+
+	encoder = &output->encoder;
+	crtc = &dc->base;
+	dev = crtc->dev;
+	tegra = dev->dev_private;
+
+	while (timeout > 0 && !mutex_trylock(&tegra->commit.lock)) {
+		usleep_range(10000, 10050);
+		timeout -= 10;
+	}
+
+	if (timeout <= 0)
+		return;
+
+	if (!dc->one_shot_idle) {
+		dc->panel_self_refresh = true;
+		encoder_funcs = encoder->helper_private;
+		encoder_funcs->disable(encoder);
+		crtc_funcs = crtc->helper_private;
+		crtc_funcs->disable(crtc);
+		dc->panel_self_refresh = false;
+		dc->one_shot_idle = true;
+	}
+	mutex_unlock(&tegra->commit.lock);
+}
+
+
 static int tegra_dc_probe(struct platform_device *pdev)
 {
 	unsigned long flags = HOST1X_SYNCPT_CLIENT_MANAGED;
@@ -2575,6 +2666,10 @@ static int tegra_dc_probe(struct platform_device *pdev)
 	if (!dc->syncpt)
 		dev_warn(&pdev->dev, "failed to allocate syncpoint\n");
 
+	/* For one-shot mode*/
+	INIT_DELAYED_WORK(&dc->one_shot_work, tegra_dc_one_shot_work);
+	dc->one_shot_delay_ms = 100;
+	dc->one_shot_idle = false;
 	dc->ready = false;
 	dc->panel_self_refresh = false;
 	dc->panel_is_off = true;

@@ -171,6 +171,10 @@ struct tegra_dc {
 
 	bool reg_initialized;
 
+	/* one-shot mode */
+	struct delayed_work one_shot_work;
+	u32 one_shot_delay_ms;
+	bool one_shot_idle;
 	bool ready;
 	bool panel_self_refresh;
 	bool panel_is_off;
@@ -239,6 +243,7 @@ void tegra_dc_update_emc_pre_commit(struct drm_crtc *crtc,
 void tegra_dc_update_emc_post_commit(struct drm_crtc *crtc);
 void tegra_dc_enable_clk(struct drm_crtc *crtc);
 void tegra_dc_send_a_frame(struct drm_crtc *crtc);
+void tegra_dc_oneshot_handle(struct drm_crtc *crtc);
 
 struct tegra_output {
 	struct device_node *of_node;

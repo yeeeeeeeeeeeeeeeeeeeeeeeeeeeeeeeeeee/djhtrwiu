@@ -111,6 +111,8 @@ static void tegra_atomic_wait_for_flip_complete(struct drm_device *dev,
 		}
 
 		drm_crtc_vblank_put(crtc);
+
+		tegra_dc_oneshot_handle(crtc);
 	}
 }
 
