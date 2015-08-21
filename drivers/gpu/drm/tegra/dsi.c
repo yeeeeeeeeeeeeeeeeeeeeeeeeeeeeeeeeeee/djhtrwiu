@@ -793,6 +793,68 @@ static void tegra_dsi_encoder_dpms(struct drm_encoder *encoder, int mode)
 {
 }
 
+static void tegra_dsi_encoder_set_display(struct drm_encoder *encoder,
+						struct drm_display_mode *mode)
+{
+	struct tegra_output *output = encoder_to_output(encoder);
+	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
+	struct tegra_dsi *dsi = to_dsi(output);
+	struct tegra_dsi_state *state;
+	u32 value;
+
+	state = tegra_dsi_get_state(dsi);
+
+	tegra_dsi_set_timeout(dsi, state->bclk, state->vrefresh);
+
+	/*
+	 * The D-PHY timing fields are expressed in byte-clock cycles,
+	 * so multiply the period by 8.
+	 */
+	tegra_dsi_set_phy_timing(dsi, state->period * 8,
+						&state->timing);
+
+	if (!dc->panel_self_refresh && output->panel)
+		drm_panel_prepare(output->panel);
+
+	mutex_lock(&dsi->dcs_lock);
+
+	tegra_dsi_configure(dsi, dc->pipe, mode);
+
+	/* enable display controller */
+	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
+	value |= DSI_ENABLE;
+	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
+
+	tegra_dc_commit(dc);
+
+	dsi->dc_active = true;
+	if (dsi->slave)
+		dsi->slave->dc_active = true;
+
+	/* enable DSI controller */
+	tegra_dsi_enable(dsi);
+
+	mutex_unlock(&dsi->dcs_lock);
+
+	if (!dc->panel_self_refresh && output->panel)
+		drm_panel_enable(output->panel);
+
+	return;
+}
+
+static void tegra_dsi_encoder_enable(struct drm_encoder *encoder)
+{
+	struct drm_crtc *crtc = encoder->crtc;
+	struct tegra_dc *dc = to_tegra_dc(crtc);
+
+	if (!dc->panel_self_refresh)
+		return;
+
+	tegra_dsi_encoder_set_display(encoder, &crtc->mode);
+
+	return;
+}
+
 static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
 {
 	struct tegra_output *output = encoder_to_output(encoder);
@@ -801,8 +863,12 @@ static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
 	u32 value;
 	int err;
 
-	if (output->panel)
+	if (dc && !dc->panel_self_refresh && output->panel)
 		drm_panel_disable(output->panel);
+
+	err = tegra_dsi_wait_idle(dsi, 100);
+	if (err < 0)
+		dev_dbg(dsi->dev, "failed to idle DSI: %d\n", err);
 
 	tegra_dsi_video_disable(dsi);
 
@@ -824,7 +890,7 @@ static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
 
 	tegra_dsi_soft_reset(dsi);
 
-	if (output->panel)
+	if (dc && !dc->panel_self_refresh && output->panel)
 		drm_panel_unprepare(output->panel);
 
 	tegra_dsi_disable(dsi);
@@ -880,10 +946,7 @@ static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 				       struct drm_display_mode *adjusted)
 {
 	struct tegra_output *output = encoder_to_output(encoder);
-	struct tegra_dc *dc = to_tegra_dc(encoder->crtc);
 	struct tegra_dsi *dsi = to_dsi(output);
-	struct tegra_dsi_state *state;
-	u32 value;
 	int err;
 
 	err = tegra_dsi_pad_calibrate(dsi);
@@ -892,40 +955,7 @@ static void tegra_dsi_encoder_mode_set(struct drm_encoder *encoder,
 		return;
 	}
 
-	state = tegra_dsi_get_state(dsi);
-
-	tegra_dsi_set_timeout(dsi, state->bclk, state->vrefresh);
-
-	/*
-	 * The D-PHY timing fields are expressed in byte-clock cycles, so
-	 * multiply the period by 8.
-	 */
-	tegra_dsi_set_phy_timing(dsi, state->period * 8, &state->timing);
-
-	if (output->panel)
-		drm_panel_prepare(output->panel);
-
-	mutex_lock(&dsi->dcs_lock);
-
-	tegra_dsi_configure(dsi, dc->pipe, mode);
-
-	/* enable display controller */
-	value = tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
-	value |= DSI_ENABLE;
-	tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
-
-	tegra_dc_commit(dc);
-	dsi->dc_active = true;
-	if (dsi->slave)
-		dsi->slave->dc_active = true;
-
-	/* enable DSI controller */
-	tegra_dsi_enable(dsi);
-
-	mutex_unlock(&dsi->dcs_lock);
-
-	if (output->panel)
-		drm_panel_enable(output->panel);
+	tegra_dsi_encoder_set_display(encoder, mode);
 
 	return;
 }
@@ -1014,6 +1044,7 @@ tegra_dsi_encoder_atomic_check(struct drm_encoder *encoder,
 static const struct drm_encoder_helper_funcs tegra_dsi_encoder_helper_funcs = {
 	.dpms = tegra_dsi_encoder_dpms,
 	.disable = tegra_dsi_encoder_disable,
+	.enable = tegra_dsi_encoder_enable,
 	.prepare = tegra_dsi_encoder_prepare,
 	.commit = tegra_dsi_encoder_commit,
 	.mode_set = tegra_dsi_encoder_mode_set,
