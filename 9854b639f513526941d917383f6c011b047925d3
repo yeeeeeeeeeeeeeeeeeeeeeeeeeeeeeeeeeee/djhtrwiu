@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e41c2d21_76d87098",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T12:46:51Z",
+      "side": 1,
+      "message": "Maybe \"drm/nouveau: pmu: add powergating support\"?",
+      "revId": "9854b639f513526941d917383f6c011b047925d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_bc94a19b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T12:46:51Z",
+      "side": 1,
+      "message": "How about?\n\nThis patch introduces the ELPG(Engine Level Power Gating) suport for GK20A/GM20B. With ELPG, the GR engine can be power gated by PMU firmware when it\u0027s idle for a predefined period. ...more...",
+      "revId": "9854b639f513526941d917383f6c011b047925d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_1dcb13c9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T12:46:51Z",
+      "side": 1,
+      "message": "I meant you should change the line for the whole lower_32_bits(). The pg_buf and its member should be the same line. Same to below.",
+      "revId": "9854b639f513526941d917383f6c011b047925d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64091ddd_60138665",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T12:46:51Z",
+      "side": 1,
+      "message": "The pg_buf and it member should be the same line.",
+      "revId": "9854b639f513526941d917383f6c011b047925d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e41c2d21_16cbfcc8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T12:46:51Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "9854b639f513526941d917383f6c011b047925d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4ee4936_5dd59b5e",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T12:46:51Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "9854b639f513526941d917383f6c011b047925d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "440c19ee_5952c361",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-24T12:46:51Z",
+      "side": 1,
+      "message": "You checked trace_buf\u0027s vma_node above, but checked seq_buf\u0027s size here? Can we have the same syntax?",
+      "revId": "9854b639f513526941d917383f6c011b047925d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
