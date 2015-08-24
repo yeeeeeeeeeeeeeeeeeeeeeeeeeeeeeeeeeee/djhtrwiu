@@ -21,6 +21,8 @@
 
 #include <linux/device.h>
 
+extern unsigned int cpuquiet_nr_min_cpus;
+extern unsigned int cpuquiet_nr_max_cpus;
 extern struct mutex cpuquiet_lock;
 extern struct cpuquiet_governor *cpuquiet_curr_governor;
 extern struct list_head cpuquiet_governors;
@@ -29,6 +31,7 @@ extern int cpuquiet_switch_governor(struct cpuquiet_governor *gov);
 extern struct cpuquiet_governor *cpuquiet_get_first_governor(void);
 extern struct cpuquiet_driver *cpuquiet_get_driver(void);
 extern unsigned int cpuquiet_get_avg_hotplug_latency(void);
+extern void cpuquiet_queue_work(void);
 
 #ifdef CONFIG_CPU_QUIET_STATS
 extern int cpuquiet_sysfs_init(void);
