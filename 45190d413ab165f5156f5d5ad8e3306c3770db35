@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e4f34d19_1e582d80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d9413e_e2b9c8b0",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e48d0d46_78c00ec7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-08-20T06:39:51Z",
       "side": 1,
       "message": "s/ELPG./ELPG/ Also could you have some brief introduction for ELPG in commit message?",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_5cee3d2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48d0d46_78c00ec7",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "e4f34d19_7e55f147",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24af2591_5e5ec549",
+      "range": {
+        "startLine": 11,
+        "startChar": 39,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04d9413e_02b78cbd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "84f8d1fb_c4e8b476",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "added more info.",
+      "parentUuid": "04d9413e_02b78cbd",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c471e91c_e4f0cf06",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -87,6 +165,24 @@
       "writtenOn": "2015-08-19T22:52:21Z",
       "side": 1,
       "message": "Needs BUG and TEST fields.",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_bcab01e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "c471e91c_e4f0cf06",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "84f8d1fb_84e18cbd",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4aeed64_5d0cd179",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 57
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4dac934_11defcfb",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -127,6 +247,24 @@
       "writtenOn": "2015-08-20T08:23:31Z",
       "side": 1,
       "message": "Invaldi comment style. Also duplicate space before 4.",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64091ddd_a058fe5d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4dac934_11defcfb",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -180,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "440c19ee_99de1b88",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04b861a5_aeb58d1b",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 42
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "449df96e_f4f3365e",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -191,6 +353,24 @@
       "writtenOn": "2015-08-20T06:39:51Z",
       "side": 1,
       "message": "Please prefix this function and below.",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e41c2d21_f6bf6046",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1587,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "449df96e_f4f3365e",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -214,6 +394,24 @@
     },
     {
       "key": {
+        "uuid": "e41c2d21_d6c4e4db",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Downgraded\nnv_debug -\u003e nv_trace.\n\nThey are much necessary for a quick debug.",
+      "parentUuid": "e4ab4d9c_1e422d13",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4434d7f_aca696c7",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -225,6 +423,30 @@
       "writtenOn": "2015-08-19T22:52:21Z",
       "side": 1,
       "message": "50ms is a long time to be spinning - do we really need this?",
+      "range": {
+        "startLine": 1627,
+        "startChar": 0,
+        "endLine": 1627,
+        "endChar": 13
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_5c3c7d46",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "OOps, introduced it for debug purpose.\n\nRemoved.",
+      "parentUuid": "e4434d7f_aca696c7",
       "range": {
         "startLine": 1627,
         "startChar": 0,
@@ -260,6 +482,30 @@
     },
     {
       "key": {
+        "uuid": "2403a5c0_3bb0a3c6",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1649,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64591d73_85f8d371",
+      "range": {
+        "startLine": 1649,
+        "startChar": 0,
+        "endLine": 1649,
+        "endChar": 17
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04b861a5_8e2be9b7",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -271,6 +517,30 @@
       "writtenOn": "2015-08-19T22:52:21Z",
       "side": 1,
       "message": "Unnecessary variable.",
+      "range": {
+        "startLine": 1672,
+        "startChar": 0,
+        "endLine": 1672,
+        "endChar": 13
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_bcd941a4",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "04b861a5_8e2be9b7",
       "range": {
         "startLine": 1672,
         "startChar": 0,
@@ -300,6 +570,24 @@
     },
     {
       "key": {
+        "uuid": "0406a1cf_57260c6b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04d9413e_62785868",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4dac934_f115104a",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -311,6 +599,24 @@
       "writtenOn": "2015-08-20T06:39:51Z",
       "side": 1,
       "message": "s/0xFF/0xff/",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e41c2d21_36aa7809",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4dac934_f115104a",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -334,6 +640,24 @@
     },
     {
       "key": {
+        "uuid": "c4ee4936_7d8df7b8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1712,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48d0d46_984cda1a",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "649afd79_35a4da37",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -345,6 +669,24 @@
       "writtenOn": "2015-08-20T06:39:51Z",
       "side": 1,
       "message": "s/0xFF/0xff/",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_351c30f5",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "649afd79_35a4da37",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -368,6 +710,24 @@
     },
     {
       "key": {
+        "uuid": "84f8d1fb_6469e098",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24af2591_deff359b",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64591d73_25be27ab",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -379,6 +739,24 @@
       "writtenOn": "2015-08-19T22:52:21Z",
       "side": 1,
       "message": "nit: extra newline",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64091ddd_606f06ee",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "64591d73_25be27ab",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -408,6 +786,30 @@
     },
     {
       "key": {
+        "uuid": "64091ddd_c03c12f0",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1733,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64591d73_05bb23ba",
+      "range": {
+        "startLine": 1733,
+        "startChar": 27,
+        "endLine": 1733,
+        "endChar": 44
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4dac934_117a7c93",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -419,6 +821,24 @@
       "writtenOn": "2015-08-20T06:39:51Z",
       "side": 1,
       "message": "This message should be put into trace level or removed.",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "440c19ee_f9e3d74d",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "c4dac934_117a7c93",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -448,6 +868,30 @@
     },
     {
       "key": {
+        "uuid": "440c19ee_39ceefd8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Yes, Gr engine init is called again \u0026 again after for runtime suspend/resume feature.",
+      "parentUuid": "243ac5f6_5200523a",
+      "range": {
+        "startLine": 1738,
+        "startChar": 0,
+        "endLine": 1738,
+        "endChar": 36
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4ab4d9c_5ed1d5c4",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -465,6 +909,24 @@
     },
     {
       "key": {
+        "uuid": "c4ee4936_dde88b2b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Not able to figure out the concrete reason but i think this timeout value was introduced to give",
+      "parentUuid": "e4ab4d9c_5ed1d5c4",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4ab4d9c_7ed491b6",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -476,6 +938,24 @@
       "writtenOn": "2015-08-20T06:39:51Z",
       "side": 1,
       "message": "Fix comment style.",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e41c2d21_5623b432",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "e4ab4d9c_7ed491b6",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -529,6 +1009,54 @@
     },
     {
       "key": {
+        "uuid": "c41729fa_f52ab801",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "replaced with this gk20a_pmu_setup_hw().",
+      "parentUuid": "a4fb1585_78c0dff8",
+      "range": {
+        "startLine": 1788,
+        "startChar": 0,
+        "endLine": 1788,
+        "endChar": 12
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_95354464",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24af2591_5e25e5e1",
+      "range": {
+        "startLine": 1788,
+        "startChar": 0,
+        "endLine": 1788,
+        "endChar": 12
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_3cc59d08",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
@@ -564,6 +1092,42 @@
     },
     {
       "key": {
+        "uuid": "440c19ee_99073b90",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2400,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Ctor will be called only once.\nSo i have moved init_completion there.\n\nBut init can be called multiple times (i.e runtime suspend/resume). so we need to re-init this completion everytime we resume i.e(init is called).",
+      "parentUuid": "84929164_4e12b3e6",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64091ddd_204eae8f",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2400,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Moved to ctor().",
+      "parentUuid": "44b899d4_3cc59d08",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4dfcd21_419a74c6",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
         "patchSetId": 3
@@ -575,6 +1139,24 @@
       "writtenOn": "2015-08-20T06:39:51Z",
       "side": 1,
       "message": "Maybe use hex as trace bufsize?",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84f8d1fb_44e784d1",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4dfcd21_419a74c6",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -598,6 +1180,24 @@
     },
     {
       "key": {
+        "uuid": "e4f34d19_1ef4adf8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "449df96e_547fa258",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_9c4a292b",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
         "patchSetId": 3
@@ -609,6 +1209,24 @@
       "writtenOn": "2015-08-20T06:39:51Z",
       "side": 1,
       "message": "Why the \"pmu\" is lowercase?",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64091ddd_401f6292",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b899d4_9c4a292b",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -632,6 +1250,24 @@
     },
     {
       "key": {
+        "uuid": "e4f34d19_7ef17108",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "449df96e_34177e08",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44b899d4_bcba8db3",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
         "patchSetId": 3
@@ -643,6 +1279,24 @@
       "writtenOn": "2015-08-20T06:39:51Z",
       "side": 1,
       "message": "Same",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_758d08b9",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b899d4_bcba8db3",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -666,6 +1320,24 @@
     },
     {
       "key": {
+        "uuid": "64091ddd_201cee9b",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "649afd79_b518ca01",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4dac934_71890031",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
         "patchSetId": 3
@@ -677,6 +1349,24 @@
       "writtenOn": "2015-08-20T06:39:51Z",
       "side": 1,
       "message": "Maybe you need another if condition for seq_buf instead of putting the seq_buf init inside the trace_buf section.",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2403a5c0_5bde37fc",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-24T12:08:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4dac934_71890031",
       "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
