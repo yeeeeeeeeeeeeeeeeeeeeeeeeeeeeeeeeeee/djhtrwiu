@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84f8d1fb_64f44048",
+        "filename": "drivers/gpu/drm/tegra/camera/Kconfig",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-24T10:45:29Z",
+      "side": 1,
+      "message": "DRM_TEGRA_CAMERA_IMX208",
+      "revId": "64c44ed3915ae0470c564272a6cf10b6965d764b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_dcba4d27",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-24T10:45:29Z",
+      "side": 1,
+      "message": "Please protect for multiple power on operations in a row. See my comments for imx219.",
+      "revId": "64c44ed3915ae0470c564272a6cf10b6965d764b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_95070490",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-24T10:45:29Z",
+      "side": 1,
+      "message": "See my comments for imx219 for regulator_is_enabled().",
+      "revId": "64c44ed3915ae0470c564272a6cf10b6965d764b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e41c2d21_f6e3e04d",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-24T10:45:29Z",
+      "side": 1,
+      "message": "This should be moved to the beginning of the function.",
+      "range": {
+        "startLine": 639,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 2
+      },
+      "revId": "64c44ed3915ae0470c564272a6cf10b6965d764b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0406a1cf_f74640fa",
+        "filename": "drivers/gpu/drm/tegra/camera/imx208.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-08-24T10:45:29Z",
+      "side": 1,
+      "message": "misc_register() should be the last thing in probe().",
+      "revId": "64c44ed3915ae0470c564272a6cf10b6965d764b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
