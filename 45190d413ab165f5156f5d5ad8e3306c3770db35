@@ -916,6 +916,30 @@
     },
     {
       "key": {
+        "uuid": "2403a5c0_fb60eb2c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1127814
+      },
+      "writtenOn": "2015-08-25T11:28:11Z",
+      "side": 1,
+      "message": "Done.\n\nWas not sure about the exact timeout value.",
+      "parentUuid": "84f8d1fb_4f1cbdf5",
+      "range": {
+        "startLine": 1738,
+        "startChar": 0,
+        "endLine": 1738,
+        "endChar": 36
+      },
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4ab4d9c_5ed1d5c4",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
