@@ -244,6 +244,24 @@
       "revId": "9854b639f513526941d917383f6c011b047925d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2403a5c0_fb462bfa",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-25T00:29:16Z",
+      "side": 1,
+      "message": "OK. Then we should fix the case above in another CL.",
+      "parentUuid": "84f8d1fb_e41690d7",
+      "revId": "9854b639f513526941d917383f6c011b047925d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
