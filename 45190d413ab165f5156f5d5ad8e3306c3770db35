@@ -963,6 +963,24 @@
     },
     {
       "key": {
+        "uuid": "a4fdd5ea_fc60e92c",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1750,
+      "author": {
+        "id": 1128402
+      },
+      "writtenOn": "2015-08-25T00:29:16Z",
+      "side": 1,
+      "message": "I don\u0027t mind keeping the same API as nvgpu, although this case looks weird.",
+      "parentUuid": "e4f34d19_c101c446",
+      "revId": "45190d413ab165f5156f5d5ad8e3306c3770db35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4ab4d9c_7ed491b6",
         "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
         "patchSetId": 3
