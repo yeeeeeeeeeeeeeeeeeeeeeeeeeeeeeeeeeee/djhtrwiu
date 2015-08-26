@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "0406a1cf_da06c129",
+        "filename": "chromeos/config/arm64/chromiumos-tegra64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-26T09:31:08Z",
+      "side": 1,
+      "message": "abrestic/bleung: Please double-check if it makes sense on Tegra64",
+      "revId": "0adf2c3482d7d21e3057fd965ca0714af2b0944c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fdd5ea_3f61a37d",
+        "filename": "chromeos/config/arm64/chromiumos-tegra64.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-26T09:31:08Z",
+      "side": 1,
+      "message": "abrestic/bleung: Added by CL:276965, but disabled by default. Intentional?",
+      "revId": "0adf2c3482d7d21e3057fd965ca0714af2b0944c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24864597_2399744e",
         "filename": "chromeos/config/base.config",
         "patchSetId": 2
