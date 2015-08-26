@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24864597_2399744e",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1420,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-26T09:21:34Z",
+      "side": 1,
+      "message": "Used to be the default, now configurable. We still want it.",
+      "revId": "0adf2c3482d7d21e3057fd965ca0714af2b0944c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64091ddd_eebae726",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-26T09:21:34Z",
+      "side": 0,
+      "message": "benzh: Can you check if this is ok?",
+      "revId": "7c9788f4f801392311825aeb3b787ac45e87ad52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64091ddd_8eca4bb1",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-08-26T09:21:34Z",
+      "side": 0,
+      "message": "benzh: Can you double-check those CONFIG_SND changes?",
+      "revId": "7c9788f4f801392311825aeb3b787ac45e87ad52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
