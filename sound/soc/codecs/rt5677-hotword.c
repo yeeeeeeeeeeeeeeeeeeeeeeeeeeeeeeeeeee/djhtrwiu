@@ -9,6 +9,7 @@
  * published by the Free Software Foundation.
  */
 
+#define DEBUG
 #include <linux/device.h>
 #include <linux/firmware.h>
 #include <linux/regmap.h>
@@ -213,12 +214,18 @@ static void rt5677_hotword_start(struct rt5677_dsp *dsp)
 	regmap_write(rt5677->regmap, RT5677_PWR_DSP1, 0x07ff);
 	rt5677->is_dsp_mode = true;
 
+	PK(2, "spi write");
+
 	/* Boot the firmware from IRAM instead of SRAM0. */
 	rt5677_spi_write(RT5677_DSP_BOOT_VECTOR, boot_vector, sizeof(u32));
 	rt5677_spi_write(RT5677_DSP_BOOT_VECTOR, boot_vector + 1, sizeof(u32));
 	rt5677_spi_write(RT5677_DSP_BOOT_VECTOR, boot_vector, sizeof(u32));
 
+	PK(2, "hotword load");
+
 	rt5677_hotword_load_fw_from_file(dsp);
+
+	PK(2, "done");
 
 	/* Set DSP CPU to Run */
 	regmap_update_bits(rt5677->regmap, RT5677_PWR_DSP1, 0x1, 0x0);
