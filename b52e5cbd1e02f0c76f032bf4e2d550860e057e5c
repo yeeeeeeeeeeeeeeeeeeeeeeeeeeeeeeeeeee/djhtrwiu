@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "048f817d_2d3a7a80",
+        "filename": "drivers/staging/iio/Documentation/iio_event_monitor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-08-27T17:23:35Z",
+      "side": 1,
+      "message": "These look like entries that weren\u0027t introduced in 282a5663930ba79af9ec38884580c140fedf8aaa.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 62
+      },
+      "revId": "b52e5cbd1e02f0c76f032bf4e2d550860e057e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84253145_a4c779a9",
+        "filename": "drivers/staging/iio/Documentation/iio_event_monitor.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2015-08-27T17:23:35Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 35
+      },
+      "revId": "b52e5cbd1e02f0c76f032bf4e2d550860e057e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
