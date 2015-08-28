@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "046221c0_86b1747a",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210-smaug.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2015-08-28T20:53:44Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be 0xb? Bit 3 is reserved and set to 1.",
+      "range": {
+        "startLine": 1014,
+        "startChar": 30,
+        "endLine": 1014,
+        "endChar": 34
+      },
+      "revId": "e38a77776c6dd0be07bb2c3a1f411a4b015169ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
