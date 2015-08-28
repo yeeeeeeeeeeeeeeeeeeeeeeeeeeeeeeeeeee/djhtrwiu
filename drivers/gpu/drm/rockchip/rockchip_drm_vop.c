@@ -18,6 +18,7 @@
 #include <drm/drm_crtc.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_plane_helper.h>
+#include <drm/drm_flip_work.h>
 
 #include <linux/clk.h>
 #include <linux/component.h>
@@ -84,6 +85,8 @@ struct vop {
 	ktime_t vop_isr_ktime;
 	u64 vblank_time;
 	struct drm_pending_vblank_event *event;
+	struct drm_flip_work cursor_unref_work;
+	struct workqueue_struct *wq;
 
 	uint32_t *regsbak;
 	void __iomem *regs;
@@ -815,6 +818,20 @@ static int vop_plane_atomic_check(struct drm_plane *plane,
 	return 0;
 }
 
+static void vop_cursor_unref_worker(struct drm_flip_work *work, void *val)
+{
+	struct drm_framebuffer *fb = val;
+
+	drm_framebuffer_unreference(fb);
+}
+
+static void vop_win_defer_cursor_unref(struct vop *vop,
+				       struct drm_framebuffer *old_fb)
+{
+	drm_framebuffer_reference(old_fb);
+	drm_flip_work_queue(&vop->cursor_unref_work, old_fb);
+}
+
 static void vop_plane_atomic_update(struct drm_plane *plane,
 				    struct drm_plane_state *old_state)
 {
@@ -824,6 +841,9 @@ static void vop_plane_atomic_update(struct drm_plane *plane,
 	/* CRTC enable will push everything to the hardware in one go. */
 	if (!vop->is_enabled)
 		return;
+
+	if (plane->type == DRM_PLANE_TYPE_CURSOR && old_state->fb)
+		vop_win_defer_cursor_unref(vop, old_state->fb);
 
 	vop_win_update_commit(vop_win);
 }
@@ -1191,6 +1211,8 @@ static void vop_handle_vblank(struct vop *vop)
 	vop->event = NULL;
 
 	spin_unlock_irqrestore(&drm->event_lock, flags);
+
+	drm_flip_work_commit(&vop->cursor_unref_work, vop->wq);
 }
 
 static irqreturn_t vop_isr(int irq, void *data)
@@ -1326,6 +1348,9 @@ static int vop_create_crtc(struct vop *vop)
 		goto err_cleanup_crtc;
 	}
 
+	drm_flip_work_init(&vop->cursor_unref_work, "unref cursor",
+			   vop_cursor_unref_worker);
+
 	vop->dmc_nb.notifier_call = dmc_notify;
 	init_completion(&vop->dmc_completion);
 	init_completion(&vop->dsp_hold_completion);
@@ -1369,6 +1394,7 @@ static void vop_destroy_crtc(struct vop *vop)
 	 * references the CRTC.
 	 */
 	drm_crtc_cleanup(crtc);
+	drm_flip_work_cleanup(&vop->cursor_unref_work);
 }
 
 static int vop_initial(struct vop *vop)
@@ -1595,9 +1621,15 @@ static int vop_bind(struct device *dev, struct device *master, void *data)
 		return ret;
 	}
 
+	vop->wq = alloc_ordered_workqueue("vop_flip_wq", 0);
+	if (!vop->wq)
+		return -ENOMEM;
+
 	ret = vop_create_crtc(vop);
-	if (ret)
+	if (ret) {
+		destroy_workqueue(vop->wq);
 		return ret;
+	}
 
 	return 0;
 }
@@ -1607,6 +1639,7 @@ static void vop_unbind(struct device *dev, struct device *master, void *data)
 	struct vop *vop = dev_get_drvdata(dev);
 
 	pm_runtime_disable(dev);
+	destroy_workqueue(vop->wq);
 	vop_destroy_crtc(vop);
 }
 
