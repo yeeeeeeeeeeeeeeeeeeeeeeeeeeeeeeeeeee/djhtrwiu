@@ -15,12 +15,20 @@ if CHROME_PLATFORMS
 
 config CHROMEOS
 	bool
-	depends on CHROMEOS_OF_FIRMWARE || (NVRAM && ACPI_CHROMEOS)
+	depends on CHROMEOS_OF_FIRMWARE || (NVRAM && CHROMEOS_ACPI)
 
 	---help---
 	  Provides abstracted interfaces to the firmware features provided on
 	  ChromeOS devices. It depends on a lowlevel driver to implement the
 	  firmware interface on the platform.
+
+config CHROMEOS_ACPI
+	bool "ChromeOS specific ACPI extensions"
+	depends on ACPI
+	select CHROMEOS
+	---help---
+	  This driver provides the firmware interface for the services exported
+	  through the CHROMEOS interfaces when using ChromeOS ACPI firmware.
 
 config CHROMEOS_OF_FIRMWARE
 	bool "ChromeOS firmware interface driver"

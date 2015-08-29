@@ -20,7 +20,7 @@
 
 #define MAX_VBOOT_CONTEXT_BUFFER_SIZE 64  /* Should be enough for anything. */
 
-#ifdef CONFIG_ACPI_CHROMEOS
+#ifdef CONFIG_CHROMEOS_ACPI
 extern int chromeos_legacy_set_need_recovery(void);
 #else
 static inline int chromeos_legacy_set_need_recovery(void) { return -ENODEV; }
