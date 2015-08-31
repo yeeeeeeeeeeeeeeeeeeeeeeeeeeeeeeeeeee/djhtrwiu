@@ -49,8 +49,11 @@ nouveau_gem_object_del(struct drm_gem_object *gem)
 	if (WARN_ON(ret < 0 && ret != -EACCES))
 		return;
 
-	if (gem->import_attach)
+	if (gem->import_attach) {
 		drm_prime_gem_destroy(gem, nvbo->bo.sg);
+		bo->resv = &bo->ttm_resv;
+		reservation_object_init(&bo->ttm_resv);
+	}
 
 	drm_gem_object_release(gem);
 
