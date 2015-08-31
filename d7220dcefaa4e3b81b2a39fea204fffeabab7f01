@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "644afd43_9230bc74",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-31T06:31:50Z",
+      "side": 1,
+      "message": "Hmm..., the story may be:\n1. \"tegra_dsi_transmit\" set the \"DSI_TRIGGER_HOST\" to 1, and then start transmission\n2. The DSI transmission is timedout because of not seeing frame end, and the \"DSI_TRIGGER_HOST\" is kept to 1\n3. \"tegra_dc_send_a_frame\" sends a frame, and starts waiting for that the \"DSI_TRIGGER_HOST\" is reset to 0 after transmission is finished.",
+      "parentUuid": "c4ee4936_43613a7c",
+      "revId": "d7220dcefaa4e3b81b2a39fea204fffeabab7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447fb94c_e4d31400",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 1
