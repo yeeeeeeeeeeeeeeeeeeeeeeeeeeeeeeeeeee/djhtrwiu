@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c4f1ea51_80dc1602",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-31T09:19:31Z",
+      "side": 1,
+      "message": "Yeah, I may need to directly return -ETIMEDOUT",
+      "parentUuid": "c421e986_0583b212",
+      "revId": "d7220dcefaa4e3b81b2a39fea204fffeabab7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c41729fa_fbfc67e5",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 1
