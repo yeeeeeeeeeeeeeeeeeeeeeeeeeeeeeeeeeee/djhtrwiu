@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c421e986_0583b212",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-08-31T06:03:10Z",
+      "side": 1,
+      "message": "This \"err\" is useless.",
+      "revId": "d7220dcefaa4e3b81b2a39fea204fffeabab7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c41729fa_fbfc67e5",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-08-31T06:03:10Z",
+      "side": 1,
+      "message": "Hm... this doesn\u0027t make much sense here. DSI_TRIGGER_HOST is written by driver to start a transmission, then will be reset to zero after transmission is done. But \"tegra_dc_send_a_frame\" will not do that(setting DSI_TRIGGER_HOST), so who will do that?\nIf the answer is, the first \"wait_for\" fails, then \"tegra_dsi_host_transfer_packet\" continues sending the second time then succeeds, that is OK but obviously it\u0027s not the cleanest way.",
+      "revId": "d7220dcefaa4e3b81b2a39fea204fffeabab7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "447fb94c_e4d31400",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-08-31T06:03:10Z",
+      "side": 1,
+      "message": "Maybe add a print here.",
+      "revId": "d7220dcefaa4e3b81b2a39fea204fffeabab7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
