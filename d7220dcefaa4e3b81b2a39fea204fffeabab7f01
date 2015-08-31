@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "64091ddd_018d6984",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-31T07:02:00Z",
+      "side": 1,
+      "message": "Yeah. The \"wait_for\" is waiting that the \"DSI_TRIGGER_HOST\" is changed from 1 to 0.",
+      "parentUuid": "447fb94c_64c8e44a",
+      "revId": "d7220dcefaa4e3b81b2a39fea204fffeabab7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447fb94c_e4d31400",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 1
