@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "447fb94c_64c8e44a",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-08-31T06:43:52Z",
+      "side": 1,
+      "message": "Oh, Okay, if you\u0027re sure that DSI_TRIGGER_HOST is still 1 when timeout happens, then I\u0027m fine with this change.",
+      "parentUuid": "644afd43_9230bc74",
+      "revId": "d7220dcefaa4e3b81b2a39fea204fffeabab7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447fb94c_e4d31400",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 1
