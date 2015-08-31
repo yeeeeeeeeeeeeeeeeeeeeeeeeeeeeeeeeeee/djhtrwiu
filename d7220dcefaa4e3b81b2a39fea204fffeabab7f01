@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "644afd43_d21164e2",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-31T06:20:00Z",
+      "side": 1,
+      "message": "Sean told me that the dsi block will not send a command until a frame end occurs. So calling \"tegra_dc_send_a_frame\" here is not to set \"DSI_TRIGGER_HOST\", but to let the dsi see a frame end and then it can send the command.",
+      "parentUuid": "c41729fa_fbfc67e5",
+      "revId": "d7220dcefaa4e3b81b2a39fea204fffeabab7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447fb94c_e4d31400",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2015-08-31T06:03:10Z",
       "side": 1,
       "message": "Maybe add a print here.",
+      "revId": "d7220dcefaa4e3b81b2a39fea204fffeabab7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4436d9c8_094bc931",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1114056
+      },
+      "writtenOn": "2015-08-31T06:20:00Z",
+      "side": 1,
+      "message": "You mean adding a print, such as \"dsi transmission is timed out\" , before continue? In fact, the \"err\" can be returned to the caller.",
+      "parentUuid": "447fb94c_e4d31400",
       "revId": "d7220dcefaa4e3b81b2a39fea204fffeabab7f01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
