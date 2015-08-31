@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c4ee4936_43613a7c",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-08-31T06:22:03Z",
+      "side": 1,
+      "message": "Yeah, what I mean is, somebody needs to set \"DSI_TRIGGER_HOST\" to 1, then DSI starts transmission and HW resets it to 0 after finsihed. So if \"tegra_dc_send_a_frame\" doesn\u0027t set DSI_TRIGGER_HOST, then it doesn\u0027t make sense to wait it here.",
+      "parentUuid": "644afd43_d21164e2",
+      "revId": "d7220dcefaa4e3b81b2a39fea204fffeabab7f01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447fb94c_e4d31400",
         "filename": "drivers/gpu/drm/tegra/dsi.c",
         "patchSetId": 1
