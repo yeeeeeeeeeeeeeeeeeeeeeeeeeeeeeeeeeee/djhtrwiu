@@ -48,6 +48,8 @@ struct nvdec {
 	struct clk *cbus_clk;
 	struct clk *nvjpg_clk;
 	struct clk *emc_clk;
+	struct clk *fuse_clk;
+	struct clk *kfuse_clk;
 	struct reset_control *rst;
 	struct reset_control *nvjpg_rst;
 
@@ -82,6 +84,8 @@ static int nvdec_power_off(struct device *dev)
 		return err;
 
 	clk_disable_unprepare(nvdec->emc_clk);
+	clk_disable_unprepare(nvdec->fuse_clk);
+	clk_disable_unprepare(nvdec->kfuse_clk);
 
 	err = reset_control_assert(nvdec->nvjpg_rst);
 	if (err)
@@ -105,6 +109,14 @@ static int nvdec_power_on(struct device *dev)
 	if (err)
 		goto err_emc_clk;
 
+	err = clk_prepare_enable(nvdec->fuse_clk);
+	if (err)
+		goto err_fuse_clk;
+
+	err = clk_prepare_enable(nvdec->kfuse_clk);
+	if (err)
+		goto err_kfuse_clk;
+
 	/* NVDEC needs NVJPG to be powered up first */
 	err = tegra_powergate_sequence_power_up(TEGRA_POWERGATE_NVJPG,
 					 nvdec->nvjpg_clk, nvdec->nvjpg_rst);
@@ -126,6 +138,10 @@ err_nvdec_cbus_clk:
 err_powergate_nvdec:
 	tegra_powergate_power_off(TEGRA_POWERGATE_NVJPG);
 err_powergate_nvjpg:
+	clk_disable_unprepare(nvdec->kfuse_clk);
+err_kfuse_clk:
+	clk_disable_unprepare(nvdec->fuse_clk);
+err_fuse_clk:
 	clk_disable_unprepare(nvdec->emc_clk);
 err_emc_clk:
 	falcon_power_off(&nvdec->falcon);
@@ -407,6 +423,16 @@ static int nvdec_probe(struct platform_device *pdev)
 	if (IS_ERR(nvdec->emc_clk)) {
 		dev_err(dev, "cannot get emc clock\n");
 		return PTR_ERR(nvdec->emc_clk);
+	}
+	nvdec->fuse_clk = devm_clk_get(dev, "fuse");
+	if (IS_ERR(nvdec->fuse_clk)) {
+		dev_err(dev, "cannot get fuse clock\n");
+		return PTR_ERR(nvdec->fuse_clk);
+	}
+	nvdec->kfuse_clk = devm_clk_get(dev, "kfuse");
+	if (IS_ERR(nvdec->kfuse_clk)) {
+		dev_err(dev, "cannot get kfuse clock\n");
+		return PTR_ERR(nvdec->kfuse_clk);
 	}
 	nvdec->rst = devm_reset_control_get(&pdev->dev, "nvdec");
 	if (IS_ERR(nvdec->rst)) {
