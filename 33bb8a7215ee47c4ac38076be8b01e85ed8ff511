@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "643e7eee_5d607bca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001704
+      },
+      "writtenOn": "2015-09-02T12:45:26Z",
+      "side": 1,
+      "message": "Missing bug number and other",
+      "revId": "33bb8a7215ee47c4ac38076be8b01e85ed8ff511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
