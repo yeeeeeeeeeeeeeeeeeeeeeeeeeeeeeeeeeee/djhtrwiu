@@ -16,6 +16,24 @@
       "revId": "458a37aee2d396252ab80295fae2d226d5e36f23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6492fe15_12ab9abf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1126336
+      },
+      "writtenOn": "2015-09-02T20:59:24Z",
+      "side": 1,
+      "message": "Done, including a reference to the commit that replaces it.\n\nPTAL.",
+      "parentUuid": "644d9e85_7a9addae",
+      "revId": "458a37aee2d396252ab80295fae2d226d5e36f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
