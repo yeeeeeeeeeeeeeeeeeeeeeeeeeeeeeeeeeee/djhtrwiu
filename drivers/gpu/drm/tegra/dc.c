@@ -753,6 +753,9 @@ static void tegra_plane_atomic_update(struct drm_plane *plane,
 	if (!plane->state->crtc || !plane->state->fb)
 		return;
 
+	if (dc->panel_is_off)
+		return;
+
 	memset(&window, 0, sizeof(window));
 	window.src.x = plane->state->src_x;
 	window.src.y = plane->state->src_y;
@@ -946,6 +949,9 @@ static void tegra_cursor_atomic_update(struct drm_plane *plane,
 
 	bo = tegra_fb_get_plane(plane->state->fb, 0);
 	dc = to_tegra_dc(plane->state->crtc);
+
+	if (dc->panel_is_off)
+		return;
 
 	/* rien ne va plus */
 	if (!plane->state->crtc || !plane->state->fb)
@@ -1651,6 +1657,9 @@ static void tegra_crtc_atomic_begin(struct drm_crtc *crtc)
 	struct drm_device *drm = dc->base.dev;
 	unsigned long flags;
 
+	if (dc->panel_is_off)
+		return;
+
 	spin_lock_irqsave(&drm->event_lock, flags);
 	if (crtc->state->event) {
 		crtc->state->event->pipe = drm_crtc_index(crtc);
@@ -1758,8 +1767,12 @@ static void tegra_crtc_atomic_flush(struct drm_crtc *crtc)
 {
 	struct tegra_dc_state *state = to_dc_state(crtc->state);
 	struct tegra_dc *dc = to_tegra_dc(crtc);
-	struct tegra_output *output = tegra_dc_get_output(dc);
+	struct tegra_output *output;
 
+	if (dc->panel_is_off)
+		return;
+
+	output = tegra_dc_get_output(dc);
 	if (unlikely(!output))
 		return;
 
