@@ -1585,6 +1585,7 @@ static int gm20b_init_pmu_setup_hw1(struct nvkm_pmu *ppmu,
 	memset(&args, 0x00, sizeof(struct pmu_cmdline_args_v1));
 
 	gk20a_pmu_seq_init(pmu);
+	INIT_WORK(&pmu->pg_init, gk20a_pmu_setup_hw);
 	reinit_completion(&pmu->lspmu_completion);
 	reinit_completion(&ppmu->gr_init);
 	mutex_lock(&pmu->isr_mutex);
@@ -2041,7 +2042,9 @@ gm20b_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	nvkm_alarm_init(&priv->alarm, gk20a_pmu_dvfs_work);
 	mutex_init(&priv->isr_mutex);
 	init_completion(&priv->lspmu_completion);
+	init_completion(&priv->elpg_off_completion);
 	init_completion(&ppmu->gr_init);
+	priv->elpg_refcnt = 0;
 
 	ret = gm20b_prepare_ucode_blob(ppmu);
 	if (ret)
@@ -2114,8 +2117,10 @@ gm20b_pmu_init(struct nvkm_object *object) {
 
 	mutex_init(&priv->pmu_copy_lock);
 	mutex_init(&priv->pmu_seq_lock);
+	mutex_init(&priv->elpg_mutex);
 	ppmu->secure_bootstrap = gm20b_boot_secure;
 	ppmu->boot_fecs = gm20b_boot_fecs;
+	ppmu->enable_elpg = gk20a_pmu_enable_elpg;
 	ppmu->fecs_secure_boot = true;
 	ppmu->gpccs_secure_boot = false;
 

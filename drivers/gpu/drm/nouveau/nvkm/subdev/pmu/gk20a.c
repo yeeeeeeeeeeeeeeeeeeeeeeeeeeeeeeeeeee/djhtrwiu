@@ -39,6 +39,7 @@
 #include <subdev/volt.h>
 #include <engine/gr/gf100.h>
 
+unsigned int post_jiffies;
 #define APP_VERSION_GK20A  17997577
 #define GK20A_PMU_UCODE_SIZE_MAX  (256 * 1024)
 
@@ -227,8 +228,6 @@ char *fw_name)
 	return ret;
 }
 
-static void
-gk20a_pmu_setup_hw(struct gk20a_pmu_priv *priv);
 /*reads memory allocated to nvgpu object*/
 void
 gpu_obj_memwr(struct nvkm_gpuobj *ucodeobj, int offset, void *src, int size)
@@ -1633,9 +1632,10 @@ gk20a_pmu_handle_pg_elpg_msg(struct nvkm_pmu *pmu, struct pmu_msg *msg,
 	case PMU_PG_ELPG_MSG_DISALLOW_ACK:
 		nv_trace(pmu, "ELPG_DISALLOW cmd ACK\n");
 		priv->elpg_stat = PMU_ELPG_STAT_OFF;
+		complete(&priv->elpg_off_completion);
 		if (priv->pmu_state == PMU_STATE_ELPG_BOOTING) {
 			priv->pmu_state = PMU_STATE_ELPG_BOOTED;
-			gk20a_pmu_setup_hw(priv);
+			schedule_work(&priv->pg_init);
 		}
 		break;
 	default:
@@ -1663,7 +1663,7 @@ gk20a_pmu_handle_pg_buf_config_msg(struct nvkm_pmu *pmu,
 				  (priv->pmu_state == PMU_STATE_LOADING_PG_BUF))
 		nv_error(pmu, "failed to load PGENG buffer\n");
 	else
-		gk20a_pmu_setup_hw(priv);
+		schedule_work(&priv->pg_init);
 }
 
 static void
@@ -1756,6 +1756,138 @@ gk20a_pmu_setup_hw_load_zbc(struct nvkm_pmu *pmu)
 			gk20a_pmu_handle_pg_buf_config_msg, priv, &desc, ~0);
 	priv->pmu_state = PMU_STATE_LOADING_ZBC;
 }
+static int
+gk20a_pmu_enable_elpg_locked(struct nvkm_pmu *pmu, bool enable)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	struct pmu_cmd cmd;
+	u32 seq;
+
+	memset(&cmd, 0, sizeof(struct pmu_cmd));
+	cmd.hdr.unit_id = PMU_UNIT_PG;
+	cmd.hdr.size = PMU_CMD_HDR_SIZE + sizeof(struct pmu_pg_cmd_elpg_cmd);
+	cmd.cmd.pg.elpg_cmd.cmd_type = PMU_PG_CMD_ID_ELPG_CMD;
+	cmd.cmd.pg.elpg_cmd.engine_id = ENGINE_GR_GK20A;
+
+	if (enable) {
+		cmd.cmd.pg.elpg_cmd.cmd = PMU_PG_ELPG_CMD_ALLOW;
+		priv->elpg_stat = PMU_ELPG_STAT_ON_PENDING;
+	} else {
+		reinit_completion(&priv->elpg_off_completion);
+		cmd.cmd.pg.elpg_cmd.cmd = PMU_PG_ELPG_CMD_DISALLOW;
+		priv->elpg_stat = PMU_ELPG_STAT_OFF_PENDING;
+	}
+
+	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_HPQ,
+			gk20a_pmu_handle_pg_elpg_msg, pmu, &seq, ~0);
+
+	return 0;
+}
+
+int
+pmu_enable_elpg(struct nvkm_pmu *pmu)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	int ret;
+
+	mutex_lock(&priv->elpg_mutex);
+
+	priv->elpg_refcnt++;
+	if (priv->elpg_refcnt <= 0)
+		goto exit_unlock;
+
+	/* something is not right if we end up in following code path */
+	if (unlikely(priv->elpg_refcnt > 1)) {
+		nv_warn(pmu, "refcnt mismatch. elpg refcnt = %d",
+							     priv->elpg_refcnt);
+		WARN_ON(1);
+	}
+
+	/*
+	 * Do NOT enable elpg until golden ctx is created,
+	 * which is related with the ctx that ELPG save and restore
+	 */
+
+	/* return if ELPG is already on or on_pending or off_on_pending */
+	if (priv->elpg_stat != PMU_ELPG_STAT_OFF)
+		goto exit_unlock;
+
+	ret = gk20a_pmu_enable_elpg_locked(pmu, true);
+
+exit_unlock:
+	mutex_unlock(&priv->elpg_mutex);
+	return ret;
+}
+
+int
+pmu_disable_elpg(struct nvkm_pmu *pmu)
+{
+	struct gk20a_pmu_priv *priv = to_gk20a_priv(pmu);
+	int ret;
+
+	mutex_lock(&priv->elpg_mutex);
+	priv->elpg_refcnt--;
+
+	if (priv->elpg_refcnt > 0) {
+		nv_warn(pmu, "refcnt mismatch %d\n", priv->elpg_refcnt);
+		WARN_ON(1);
+		ret = 0;
+		goto exit_unlock;
+	}
+
+	/* cancel off_on_pending and return */
+	if (priv->elpg_stat == PMU_ELPG_STAT_OFF_ON_PENDING) {
+		priv->elpg_stat = PMU_ELPG_STAT_OFF;
+		ret = 0;
+		goto exit_reschedule;
+	}
+	/* wait if on_pending */
+	else if (priv->elpg_stat == PMU_ELPG_STAT_ON_PENDING) {
+		mdelay(100);
+		if (priv->elpg_stat != PMU_ELPG_STAT_ON) {
+			nv_error(pmu, "ELPG_ALLOW failed, elpg_stat = %d\n",
+							       priv->elpg_stat);
+			ret = -EBUSY;
+			goto exit_unlock;
+		}
+	}
+	/* return if ELPG is already off */
+	else if (priv->elpg_stat != PMU_ELPG_STAT_ON) {
+		ret = 0;
+		goto exit_reschedule;
+	}
+
+	ret = gk20a_pmu_enable_elpg_locked(pmu, false);
+
+	wait_for_completion_timeout(&priv->elpg_off_completion,
+							msecs_to_jiffies(2000));
+	if (priv->elpg_stat != PMU_ELPG_STAT_OFF) {
+		nv_error(pmu, "ELPG_DISALLOW failed\n");
+		ret = -EBUSY;
+		goto exit_unlock;
+	}
+
+exit_reschedule:
+exit_unlock:
+	mutex_unlock(&priv->elpg_mutex);
+	return ret;
+}
+
+int
+gk20a_pmu_enable_elpg(struct nvkm_pmu *pmu, bool enable)
+{
+	int ret;
+
+	if (enable) {
+		nv_debug(pmu, "enabling ELPG\n");
+		ret = pmu_disable_elpg(pmu);
+	} else {
+		nv_debug(pmu, "disabling ELPG\n");
+		ret = pmu_enable_elpg(pmu);
+	}
+
+	return ret;
+}
 
 static void
 gk20a_pmu_setup_hw_enable_elpg(struct nvkm_pmu *pmu)
@@ -1827,6 +1959,9 @@ gk20a_pmu_init_powergating(struct nvkm_pmu *pmu)
 	cmd.cmd.pg.stat.sub_cmd_id = PMU_PG_STAT_CMD_ALLOC_DMEM;
 	cmd.cmd.pg.stat.data = 0;
 
+	if (priv->pmu_state == PMU_STATE_INIT_RECEIVED)
+		priv->pmu_state = PMU_STATE_ELPG_BOOTING;
+
 	nv_debug(pmu, "cmd post PMU_PG_STAT_CMD_ALLOC_DMEM\n");
 	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_LPQ,
 			gk20a_pmu_handle_pg_stat_msg, priv, &seq, ~0);
@@ -1835,28 +1970,25 @@ gk20a_pmu_init_powergating(struct nvkm_pmu *pmu)
 	 * Disallow ELPG initially
 	 * PMU ucode requires a disallow cmd before allow cmd.
 	 */
-	priv->elpg_stat = PMU_ELPG_STAT_OFF;
+	gk20a_pmu_enable_elpg_locked(pmu, false);
+
 	/* set for wait_event PMU_ELPG_STAT_OFF */
-	memset(&cmd, 0, sizeof(struct pmu_cmd));
-	cmd.hdr.unit_id = PMU_UNIT_PG;
-	cmd.hdr.size = PMU_CMD_HDR_SIZE + sizeof(struct pmu_pg_cmd_elpg_cmd);
-	cmd.cmd.pg.elpg_cmd.cmd_type = PMU_PG_CMD_ID_ELPG_CMD;
-	cmd.cmd.pg.elpg_cmd.engine_id = ENGINE_GR_GK20A;
-	cmd.cmd.pg.elpg_cmd.cmd = PMU_PG_ELPG_CMD_DISALLOW;
+	ret = wait_for_completion_timeout(&priv->elpg_off_completion,
+							msecs_to_jiffies(2000));
+	if (!ret)
+		nv_error(pmu, "timeout\n");
 
-	nv_debug(pmu, "cmd post PMU_PG_ELPG_CMD_DISALLOW\n");
-	gk20a_pmu_cmd_post(pmu, &cmd, NULL, NULL, PMU_COMMAND_QUEUE_HPQ,
-			gk20a_pmu_handle_pg_elpg_msg, priv, &seq, ~0);
-
-	if (priv->pmu_state == PMU_STATE_INIT_RECEIVED)
-		priv->pmu_state = PMU_STATE_ELPG_BOOTING;
+	if (priv->elpg_stat != PMU_ELPG_STAT_OFF)
+		nv_error(pmu, "ELPG_DISALLOW  failed\n");
 
 	return 0;
 }
 
-static void
-gk20a_pmu_setup_hw(struct gk20a_pmu_priv *priv)
+void
+gk20a_pmu_setup_hw(struct work_struct *work)
 {
+	struct gk20a_pmu_priv *priv = container_of(work,
+						struct gk20a_pmu_priv, pg_init);
 	struct nvkm_pmu *pmu = &priv->base;
 	int err;
 
@@ -2038,7 +2170,7 @@ gk20a_pmu_process_init_msg(struct gk20a_pmu_priv *priv, struct pmu_msg *msg)
 	gk20adata->perfmon_counter_gk20a.index = 3;
 	gk20adata->perfmon_counter_gk20a.group_id = PMU_DOMAIN_GROUP_PSTATE;
 	priv->pmu_chip_data = (void *)gk20adata;
-	gk20a_pmu_setup_hw(priv);
+	schedule_work(&priv->pg_init);
 
 	return 0;
 }
@@ -2265,6 +2397,7 @@ gk20a_init_pmu_setup_sw(struct gk20a_pmu_priv *priv)
 	}
 
 	gk20a_pmu_seq_init(priv);
+	INIT_WORK(&priv->pg_init, gk20a_pmu_setup_hw);
 
 	/* TODO remove this when perfmon is used for pstate/dvfs scaling */
 	priv->perfmon_sampling_enabled = false;
@@ -2551,11 +2684,14 @@ gk20a_pmu_ctor(struct nvkm_object *parent, struct nvkm_object *engine,
 	mutex_init(&priv->isr_mutex);
 	mutex_init(&priv->pmu_copy_lock);
 	mutex_init(&priv->pmu_seq_lock);
+	mutex_init(&priv->elpg_mutex);
 	init_completion(&pmu->gr_init);
 	priv->data = &gk20a_dvfs_data;
+	priv->elpg_refcnt = 0;
 	pmu = &priv->base;
 	pmc = nvkm_mc(pmu);
 	nv_subdev(pmu)->intr = gk20a_pmu_intr;
+	pmu->enable_elpg = gk20a_pmu_enable_elpg;
 
 	ret = gk20a_load_firmware(pmu, &pmufw, GK20A_PMU_UCODE_IMAGE);
 	if (ret < 0) {
