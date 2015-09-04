@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e45b4e6b_fc04e521",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-04T04:13:51Z",
+      "side": 1,
+      "message": "Can you explain how exactly it differs from normal device mapping and why we can\u0027t use it instead?",
+      "revId": "c8f443308b5d3aaa8d0d4534d3ff6aa366d18e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
