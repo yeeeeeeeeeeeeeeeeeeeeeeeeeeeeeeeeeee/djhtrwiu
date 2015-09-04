@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "647bdead_fe7035d4",
+        "filename": "drivers/gpu/drm/tegra/drm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-04T16:23:58Z",
+      "side": 1,
+      "message": "I\u0027d prefer tegra_dc_force_update() as the name",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 50
+      },
+      "revId": "b0eaa800257f81c1f723700b9f831d0890feb52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c48d6af4_49ee5982",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-04T16:23:58Z",
+      "side": 1,
+      "message": "Returning ETIMEDOUT below isn\u0027t accurate, I\u0027d prefer:\n\nif (!state)\n  return -ENOENT;\n\ncrtc \u003d state-\u003ebase.crtc\nif (!crtc)\n  return -ENODEV;\n\ntegra_dc_force_update(crtc);\nreturn wait_for(...)",
+      "range": {
+        "startLine": 1267,
+        "startChar": 1,
+        "endLine": 1268,
+        "endChar": 26
+      },
+      "revId": "b0eaa800257f81c1f723700b9f831d0890feb52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4580a44_fc201163",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-04T16:23:58Z",
+      "side": 1,
+      "message": "I still really dislike how much latency this introduces. Especially when we start plumbing brightness adjustment through dcs.\n\nWhy can\u0027t we call tegra_dc_force_update() always?",
+      "range": {
+        "startLine": 1315,
+        "startChar": 2,
+        "endLine": 1319,
+        "endChar": 21
+      },
+      "revId": "b0eaa800257f81c1f723700b9f831d0890feb52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "647bdead_be6abdde",
+        "filename": "drivers/gpu/drm/tegra/dsi.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-04T16:23:58Z",
+      "side": 1,
+      "message": "whoops, this was sloppy on my part. I\u0027ll submit a separate patch to fix it, since I\u0027d prefer to handle it a little differently.",
+      "range": {
+        "startLine": 1324,
+        "startChar": 0,
+        "endLine": 1325,
+        "endChar": 8
+      },
+      "revId": "b0eaa800257f81c1f723700b9f831d0890feb52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
