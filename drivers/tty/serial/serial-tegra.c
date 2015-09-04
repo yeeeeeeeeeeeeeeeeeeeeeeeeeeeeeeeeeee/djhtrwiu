@@ -116,6 +116,7 @@ struct tegra_uart_port {
 	unsigned int				tx_bytes;
 
 	bool					enable_modem_interrupt;
+	bool					two_stop_bits;
 
 	bool					rx_timeout;
 	int					rx_in_progress;
@@ -313,6 +314,10 @@ static int tegra_set_baudrate(struct tegra_uart_port *tup, unsigned int baud)
 
 	lcr = tup->lcr_shadow;
 	lcr |= UART_LCR_DLAB;
+
+	if (tup->two_stop_bits)
+		lcr |= UART_LCR_STOP;
+
 	tegra_uart_write(tup, lcr, UART_LCR);
 
 	tegra_uart_write(tup, divisor & 0xFF, UART_TX);
@@ -1186,7 +1191,7 @@ static void tegra_uart_set_termios(struct uart_port *u,
 	}
 
 	/* Stop bits */
-	if (termios->c_cflag & CSTOPB) {
+	if (termios->c_cflag & CSTOPB || tup->two_stop_bits) {
 		lcr |= UART_LCR_STOP;
 		symb_bit += 2;
 	} else {
@@ -1282,6 +1287,9 @@ static int tegra_uart_parse_dt(struct platform_device *pdev,
 
 	tup->enable_modem_interrupt = of_property_read_bool(np,
 					"nvidia,enable-modem-interrupt");
+
+	tup->two_stop_bits = of_property_read_bool(np,
+				"nvidia,two-stop-bits");
 	return 0;
 }
 
