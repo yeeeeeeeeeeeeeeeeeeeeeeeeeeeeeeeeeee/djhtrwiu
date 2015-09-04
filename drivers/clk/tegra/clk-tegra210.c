@@ -2264,7 +2264,7 @@ static struct tegra_clk tegra210_clks[tegra_clk_max] __initdata = {
 	[tegra_clk_cap_vcore_emc] = { .dt_id = TEGRA210_CLK_CAP_VCORE_EMC, .present = true },
 	[tegra_clk_cap_throttle_emc] = { .dt_id = TEGRA210_CLK_CAP_THROTTLE_EMC, .present = true },
 	[tegra_clk_gpu_emc] = { .dt_id = TEGRA210_CLK_GPU_EMC, .present = true },
-	[tegra_clk_msenc_emc] = { .dt_id = TEGRA210_CLK_MSENC_EMC, .present = true },
+	[tegra_clk_nvenc_emc] = { .dt_id = TEGRA210_CLK_NVENC_EMC, .present = true },
 	[tegra_clk_nvjpg_emc] = { .dt_id = TEGRA210_CLK_NVJPG_EMC, .present = true },
 	[tegra_clk_nvdec_emc] = { .dt_id = TEGRA210_CLK_NVDEC_EMC, .present = true },
 	[tegra_clk_tsec_emc] = { .dt_id = TEGRA210_CLK_TSEC_EMC, .present = true },
@@ -2762,9 +2762,9 @@ static __init void tegra210_shared_clk_init(void)
 					0, "vic03");
 	clks[TEGRA210_CLK_VIC_FLOOR_CBUS] = clk;
 
-	clk = tegra_clk_register_shared("msenc.cbus", &cbus_parents[1], 1, 0, 0,
-					0, "msenc");
-	clks[TEGRA210_CLK_MSENC_CBUS] = clk;
+	clk = tegra_clk_register_shared("nvenc.cbus", &cbus_parents[1], 1, 0, 0,
+					0, "nvenc");
+	clks[TEGRA210_CLK_NVENC_CBUS] = clk;
 
 	clk = tegra_clk_register_shared("nvdec.cbus", &cbus_parents[1], 1, 0, 0,
 					0, "nvdec");
