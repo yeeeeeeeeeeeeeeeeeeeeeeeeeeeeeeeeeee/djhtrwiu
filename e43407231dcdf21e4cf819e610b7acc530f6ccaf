@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44141a88_6b05b2d6",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T21:51:06Z",
+      "side": 1,
+      "message": "Unrelated whitespace change?",
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6492fe15_0b74bcc6",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T21:51:06Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be deasserting resets here?\n\nI guess since reset assertion isn\u0027t reference counted it\u0027s not a huge deal, but it would be nice to properly revert any action we\u0027ve taken.",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 10
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0484e2ca_3fabf5bf",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T21:51:06Z",
+      "side": 1,
+      "message": "Not an issue with your patch, but this will deadlock...",
+      "range": {
+        "startLine": 675,
+        "startChar": 1,
+        "endLine": 675,
+        "endChar": 31
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6492fe15_4bbf2498",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T21:51:06Z",
+      "side": 1,
+      "message": "This clock should already be on.",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 716,
+        "endChar": 26
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e486eed4_697a27b9",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T21:51:06Z",
+      "side": 1,
+      "message": "Need to also undo the mc_flush here too.",
+      "range": {
+        "startLine": 752,
+        "startChar": 0,
+        "endLine": 752,
+        "endChar": 13
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64159e82_2eeaa61e",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T21:51:06Z",
+      "side": 1,
+      "message": "Why? Shouldn\u0027t we be falling through here?",
+      "range": {
+        "startLine": 755,
+        "startChar": 1,
+        "endLine": 755,
+        "endChar": 10
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0484e2ca_9f9a41ac",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2553,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T21:51:06Z",
+      "side": 1,
+      "message": "Maybe break the core of this loop out into a separate function, e.g. tegra_powergate_init_one()?",
+      "range": {
+        "startLine": 2553,
+        "startChar": 1,
+        "endLine": 2553,
+        "endChar": 47
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04cce27b_ccd87093",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T21:51:06Z",
+      "side": 1,
+      "message": "Relying on probe ordering is not so great.  Can we EPROBE_DEFER in this case?",
+      "range": {
+        "startLine": 2629,
+        "startChar": 0,
+        "endLine": 2636,
+        "endChar": 4
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0484e2ca_fff6edfc",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-04T21:51:06Z",
+      "side": 1,
+      "message": "Do we really need this bit?",
+      "range": {
+        "startLine": 2650,
+        "startChar": 0,
+        "endLine": 2657,
+        "endChar": 40
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
