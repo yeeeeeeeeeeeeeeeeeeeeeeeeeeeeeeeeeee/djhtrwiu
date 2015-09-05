@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "444dfaad_bf51b3a5",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T05:08:05Z",
+      "side": 1,
+      "message": "I will remove it.",
+      "parentUuid": "44141a88_6b05b2d6",
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6492fe15_0b74bcc6",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2015-09-04T21:51:06Z",
       "side": 1,
       "message": "Shouldn\u0027t we be deasserting resets here?\n\nI guess since reset assertion isn\u0027t reference counted it\u0027s not a huge deal, but it would be nice to properly revert any action we\u0027ve taken.",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 10
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ae1264_da21b5ae",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T05:08:05Z",
+      "side": 1,
+      "message": "Yes, we should revert any action we\u0027ve taken.",
+      "parentUuid": "6492fe15_0b74bcc6",
       "range": {
         "startLine": 670,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "e4bd0e95_8c4ea758",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T05:08:05Z",
+      "side": 1,
+      "message": "Yes, we should change this to call \"__tegra_powergate_set(id, false)\"",
+      "parentUuid": "0484e2ca_3fabf5bf",
+      "range": {
+        "startLine": 675,
+        "startChar": 1,
+        "endLine": 675,
+        "endChar": 31
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6492fe15_4bbf2498",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2015-09-04T21:51:06Z",
       "side": 1,
       "message": "This clock should already be on.",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 716,
+        "endChar": 26
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "643e7eee_60314c20",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T05:08:05Z",
+      "side": 1,
+      "message": "Yes, it is expected the clock is enabled before calling this function. I will remove it.",
+      "parentUuid": "6492fe15_4bbf2498",
       "range": {
         "startLine": 716,
         "startChar": 0,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "244806a0_be5b7594",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T05:08:05Z",
+      "side": 1,
+      "message": "I will add this.",
+      "parentUuid": "e486eed4_697a27b9",
+      "range": {
+        "startLine": 752,
+        "startChar": 0,
+        "endLine": 752,
+        "endChar": 13
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64159e82_2eeaa61e",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 2
@@ -122,6 +236,30 @@
       "writtenOn": "2015-09-04T21:51:06Z",
       "side": 1,
       "message": "Why? Shouldn\u0027t we be falling through here?",
+      "range": {
+        "startLine": 755,
+        "startChar": 1,
+        "endLine": 755,
+        "endChar": 10
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84ae1264_5ab5c5b6",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T05:08:05Z",
+      "side": 1,
+      "message": "Oh yes, we should continue to disable the enabled previously clocks. I will remove it.",
+      "parentUuid": "64159e82_2eeaa61e",
       "range": {
         "startLine": 755,
         "startChar": 1,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "643e7eee_c045c07f",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2553,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T05:08:05Z",
+      "side": 1,
+      "message": "Yes, move the core of this loop into a separate function for each power partition is better. I will do this.",
+      "parentUuid": "0484e2ca_9f9a41ac",
+      "range": {
+        "startLine": 2553,
+        "startChar": 1,
+        "endLine": 2553,
+        "endChar": 47
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04cce27b_ccd87093",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 2
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "44a89a5b_47e730e7",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2636,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T05:08:05Z",
+      "side": 1,
+      "message": "OK, I will return defer probe for this case.",
+      "parentUuid": "04cce27b_ccd87093",
+      "range": {
+        "startLine": 2629,
+        "startChar": 0,
+        "endLine": 2636,
+        "endChar": 4
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0484e2ca_fff6edfc",
         "filename": "drivers/soc/tegra/pmc.c",
         "patchSetId": 2
@@ -191,6 +377,30 @@
       "writtenOn": "2015-09-04T21:51:06Z",
       "side": 1,
       "message": "Do we really need this bit?",
+      "range": {
+        "startLine": 2650,
+        "startChar": 0,
+        "endLine": 2657,
+        "endChar": 40
+      },
+      "revId": "e43407231dcdf21e4cf819e610b7acc530f6ccaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846c5216_f99d13d0",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2657,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-05T05:08:05Z",
+      "side": 1,
+      "message": "OK, I can simplify this.",
+      "parentUuid": "0484e2ca_fff6edfc",
       "range": {
         "startLine": 2650,
         "startChar": 0,
