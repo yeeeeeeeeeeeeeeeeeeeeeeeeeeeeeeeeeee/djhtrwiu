@@ -24,6 +24,7 @@
 #include <linux/slab.h>
 #include <linux/spinlock.h>
 #include <linux/string.h>
+#include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/v4l2-ioctl.h>
 #include <media/videobuf2-core.h>
@@ -1091,8 +1092,16 @@ static int s5p_jpeg_g_fmt(struct file *file, void *priv, struct v4l2_format *f)
 	q_data = get_q_data(ct, f->type);
 	BUG_ON(q_data == NULL);
 
-	pix->width = q_data->w;
-	pix->height = q_data->h;
+	if ((f->type == V4L2_BUF_TYPE_VIDEO_CAPTURE &&
+			ct->mode == S5P_JPEG_ENCODE) ||
+			(f->type == V4L2_BUF_TYPE_VIDEO_OUTPUT &&
+			ct->mode == S5P_JPEG_DECODE)) {
+		pix->width = 0;
+		pix->height = 0;
+	} else {
+		pix->width = q_data->w;
+		pix->height = q_data->h;
+	}
 	pix->field = V4L2_FIELD_NONE;
 	pix->pixelformat = q_data->fmt->fourcc;
 	pix->bytesperline = 0;
@@ -1345,8 +1354,6 @@ static int s5p_jpeg_s_fmt(struct s5p_jpeg_ctx *ct, struct v4l2_format *f)
 			FMT_TYPE_OUTPUT : FMT_TYPE_CAPTURE;
 
 	q_data->fmt = s5p_jpeg_find_format(ct, pix->pixelformat, f_type);
-	q_data->w = pix->width;
-	q_data->h = pix->height;
 	if (q_data->fmt->fourcc != V4L2_PIX_FMT_JPEG) {
 		/*
 		 * During encoding Exynos4x12 SoCs access wider memory area
@@ -1354,6 +1361,8 @@ static int s5p_jpeg_s_fmt(struct s5p_jpeg_ctx *ct, struct v4l2_format *f)
 		 * the JPEG_IMAGE_SIZE register. In order to avoid sysmmu
 		 * page fault calculate proper buffer size in such a case.
 		 */
+		q_data->w = pix->width;
+		q_data->h = pix->height;
 		if (ct->jpeg->variant->version == SJPEG_EXYNOS4 &&
 		    f_type == FMT_TYPE_OUTPUT && ct->mode == S5P_JPEG_ENCODE)
 			q_data->size = exynos4_jpeg_get_output_buffer_size(ct,
@@ -1427,6 +1436,17 @@ static int s5p_jpeg_s_fmt_vid_out(struct file *file, void *priv,
 		return ret;
 
 	return s5p_jpeg_s_fmt(fh_to_ctx(priv), f);
+}
+
+static int s5p_jpeg_subscribe_event(struct v4l2_fh *fh,
+				const struct  v4l2_event_subscription *sub)
+{
+	switch (sub->type) {
+	case V4L2_EVENT_SOURCE_CHANGE:
+		return v4l2_src_change_event_subscribe(fh, sub);
+	default:
+		return -EINVAL;
+	}
 }
 
 static int exynos3250_jpeg_try_downscale(struct s5p_jpeg_ctx *ctx,
@@ -1753,6 +1773,9 @@ static const struct v4l2_ioctl_ops s5p_jpeg_ioctl_ops = {
 
 	.vidioc_g_selection		= s5p_jpeg_g_selection,
 	.vidioc_s_selection		= s5p_jpeg_s_selection,
+
+	.vidioc_subscribe_event		= s5p_jpeg_subscribe_event,
+	.vidioc_unsubscribe_event	= v4l2_event_unsubscribe,
 };
 
 /*
@@ -2076,8 +2099,11 @@ static int s5p_jpeg_job_ready(void *priv)
 {
 	struct s5p_jpeg_ctx *ctx = priv;
 
-	if (ctx->mode == S5P_JPEG_DECODE)
+	if (ctx->mode == S5P_JPEG_DECODE) {
+		if (ctx->state == JPEGCTX_RESOLUTION_CHANGE)
+			return 0;
 		return ctx->hdr_parsed;
+	}
 	return 1;
 }
 
@@ -2164,7 +2190,13 @@ static void s5p_jpeg_buf_queue(struct vb2_buffer *vb)
 
 	if (ctx->mode == S5P_JPEG_DECODE &&
 	    vb->vb2_queue->type == V4L2_BUF_TYPE_VIDEO_OUTPUT) {
+		static const struct v4l2_event ev_src_ch = {
+			.type = V4L2_EVENT_SOURCE_CHANGE,
+			.u.src_change.changes =
+				V4L2_EVENT_SRC_CH_RESOLUTION,
+		};
 		struct s5p_jpeg_q_data tmp, *q_data;
+		bool resolution_change = false;
 		ctx->hdr_parsed = s5p_jpeg_parse_hdr(&tmp,
 		     (unsigned long)vb2_plane_vaddr(vb, 0),
 		     min((unsigned long)ctx->out_q.size,
@@ -2175,10 +2207,19 @@ static void s5p_jpeg_buf_queue(struct vb2_buffer *vb)
 		}
 
 		q_data = &ctx->out_q;
+		if (q_data->w != tmp.w || q_data->h != tmp.h) {
+			resolution_change = true;
+			v4l2_event_queue_fh(&ctx->fh, &ev_src_ch);
+		}
 		q_data->w = tmp.w;
 		q_data->h = tmp.h;
 
 		q_data = &ctx->cap_q;
+		if (resolution_change && q_data->streamon) {
+			ctx->state = JPEGCTX_RESOLUTION_CHANGE;
+			q_data = &ctx->cap_q_res_change;
+			q_data->fmt = ctx->cap_q.fmt;
+		}
 		q_data->w = tmp.w;
 		q_data->h = tmp.h;
 
@@ -2199,13 +2240,25 @@ static int s5p_jpeg_start_streaming(struct vb2_queue *q, unsigned int count)
 	int ret;
 
 	ret = pm_runtime_get_sync(ctx->jpeg->dev);
-
-	return ret > 0 ? 0 : ret;
+	if (ret > 0) {
+		struct s5p_jpeg_q_data *q_data = get_q_data(ctx, q->type);
+		q_data->streamon = true;
+		return 0;
+	}
+	return ret;
 }
 
 static int s5p_jpeg_stop_streaming(struct vb2_queue *q)
 {
 	struct s5p_jpeg_ctx *ctx = vb2_get_drv_priv(q);
+	struct s5p_jpeg_q_data *q_data = get_q_data(ctx, q->type);
+
+	/* Update queue information of resolution change after streamoff */
+	if (ctx->state == JPEGCTX_RESOLUTION_CHANGE)
+		memcpy(q_data, &ctx->cap_q_res_change,
+				sizeof(struct s5p_jpeg_q_data));
+	ctx->state = JPEGCTX_RUNNING;
+	q_data->streamon = false;
 
 	pm_runtime_put(ctx->jpeg->dev);
 
