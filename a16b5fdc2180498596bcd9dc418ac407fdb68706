@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44a89a5b_8798c8f7",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2607,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-07T09:01:56Z",
+      "side": 1,
+      "message": "Do we need to check this?",
+      "revId": "a16b5fdc2180498596bcd9dc418ac407fdb68706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
