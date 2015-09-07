@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24cac639_ae74b795",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-07T03:54:46Z",
+      "side": 1,
+      "message": "pixelformat change event is only sent when output pixelformat changes. Not for input subsampling changes.\nI\u0027ll update it in next patch.",
+      "range": {
+        "startLine": 2207,
+        "startChar": 26,
+        "endLine": 2207,
+        "endChar": 41
+      },
+      "revId": "bb3ff21b67bf2370fba4c5f506df757e9b9b432b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
