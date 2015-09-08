@@ -52,6 +52,24 @@
       "revId": "a16b5fdc2180498596bcd9dc418ac407fdb68706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44c25a58_d4555c5f",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2607,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-08T05:43:19Z",
+      "side": 1,
+      "message": "To be clear, I didn\u0027t mean that we should not check for DT format correctness, but I believe all necessary checks are already done by of_parse_phandle_with_fixed_args().",
+      "parentUuid": "44c25a58_b458e098",
+      "revId": "a16b5fdc2180498596bcd9dc418ac407fdb68706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
