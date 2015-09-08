@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04c1426c_1db0f7bf",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2490,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-08T21:54:56Z",
+      "side": 1,
+      "message": "Maybe we should be using the devm_* functions here?\n\nNot necessarily an issue with this patch though.",
+      "range": {
+        "startLine": 2490,
+        "startChar": 10,
+        "endLine": 2490,
+        "endChar": 17
+      },
+      "revId": "c3b273517a141eea818cfcd02e290207afa2627e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
