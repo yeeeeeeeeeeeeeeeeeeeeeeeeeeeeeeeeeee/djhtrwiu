@@ -22,6 +22,30 @@
       "revId": "c3b273517a141eea818cfcd02e290207afa2627e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "643e7eee_e39a86d5",
+        "filename": "drivers/soc/tegra/pmc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2490,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2015-09-09T09:04:50Z",
+      "side": 1,
+      "message": "Yes, using devm_kmalloc here is better. I will modify it.",
+      "parentUuid": "04c1426c_1db0f7bf",
+      "range": {
+        "startLine": 2490,
+        "startChar": 10,
+        "endLine": 2490,
+        "endChar": 17
+      },
+      "revId": "c3b273517a141eea818cfcd02e290207afa2627e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
