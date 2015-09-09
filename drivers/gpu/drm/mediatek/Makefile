@@ -1,3 +1,5 @@
+ccflags-$(CONFIG_SLIMPORT_COLORADO3) := -Idrivers/gpu/drm/bridge
+
 mediatek-drm-y := mtk_drm_drv.o \
                   mtk_drm_crtc.o \
                   mtk_drm_ddp.o \

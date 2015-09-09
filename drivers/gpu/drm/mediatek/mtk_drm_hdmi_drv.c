@@ -31,6 +31,9 @@
 #include "mtk_hdmi_display_core.h"
 #include "mtk_hdmi.h"
 #include "mtk_hdmi_regs.h"
+#ifdef CONFIG_SLIMPORT_COLORADO3
+#include "anx7814/slimport.h"
+#endif
 
 static const char * const mtk_hdmi_clk_names[] = {
 	"cec",
@@ -209,6 +212,12 @@ static int mtk_hdmi_conn_mode_valid(struct drm_connector *conn,
 		      mode->hdisplay, mode->vdisplay, mode->vrefresh,
 		      !!(mode->flags & DRM_MODE_FLAG_INTERLACE),
 		      mode->clock * 1000);
+
+#ifdef CONFIG_SLIMPORT_COLORADO3
+	if ((sp_get_link_bw() < 0x14 && mode->clock > 74250) ||
+	    (mode->flags & DRM_MODE_FLAG_INTERLACE))
+		return MODE_BAD;
+#endif
 
 	if (mode->clock >= hdmi->min_clock &&
 	    mode->clock <= hdmi->max_clock &&
