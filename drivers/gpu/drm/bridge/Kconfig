@@ -12,3 +12,6 @@ config DRM_PTN3460
 	depends on DRM
 	select DRM_KMS_HELPER
 	---help---
+
+source "drivers/gpu/drm/bridge/anx7814/Kconfig"
+
