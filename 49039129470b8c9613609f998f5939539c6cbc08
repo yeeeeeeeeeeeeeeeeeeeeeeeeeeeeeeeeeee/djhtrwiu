@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e46d0e7f_c96971c4",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T08:51:47Z",
+      "side": 1,
+      "message": "Is this change related?",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46d0e7f_299e0d23",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T08:51:47Z",
+      "side": 1,
+      "message": "Is this extra check necessary if s5p_jpeg_job_ready() already checks this?",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "046b026b_4aa9f35d",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-10T08:51:47Z",
+      "side": 1,
+      "message": "I\u0027m not sure how the ioctls are synchronized in s5p-jpeg driver, so this might be fine, but otherwise shouldn\u0027t the event be queued only after updating queue data?",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
