@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "44ab3af0_cc0c4f46",
+        "filename": "sound/soc/codecs/rt5677-hotword.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-09-11T16:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44cedaa4_4870ef61",
+      "revId": "bd970af3332f03766d4292fe640f26ed83b17fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4ecf63c_0521f637",
         "filename": "sound/soc/codecs/rt5677-hotword.h",
         "patchSetId": 7
@@ -47,6 +65,24 @@
       "writtenOn": "2015-09-09T23:25:41Z",
       "side": 1,
       "message": "typically we use empty inline function in such case:\n\n\n\nstatic inline int rt5677_hotword_init(struct device *dev) { return 0; }",
+      "revId": "bd970af3332f03766d4292fe640f26ed83b17fe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a405d6c4_b72328ea",
+        "filename": "sound/soc/codecs/rt5677-hotword.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2015-09-11T16:15:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4ecf63c_0521f637",
       "revId": "bd970af3332f03766d4292fe640f26ed83b17fe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
