@@ -1457,17 +1457,12 @@ static int mxt_enter_bl(struct mxt_data *data)
 	/* Wait for bootloader mode ready */
 	msleep(MXT_RESET_TIME);
 
-	/* Change to slave address of bootloader */
-	client->addr = mxt_lookup_bootloader_address(data);
-
-	ret = mxt_check_device_present(data, false);
-	if (ret) {
-		dev_err(dev, "Failed to check device in BL mode %d.\n", ret);
-		goto err_enter_bl;
-	}
 
 	init_completion(&data->bl_completion);
 	enable_irq(data->irq);
+
+	/* Change to slave address of bootloader */
+	client->addr = mxt_lookup_bootloader_address(data);
 
 	/* Wait for CHG assert to indicate successful reset into bootloader */
 	ret = mxt_wait_for_chg(data, MXT_RESET_TIME);
@@ -1476,6 +1471,13 @@ static int mxt_enter_bl(struct mxt_data *data)
 			ret);
 		goto err_enter_bl;
 	}
+
+	ret = mxt_check_device_present(data, false);
+	if (ret) {
+		dev_err(dev, "Failed to check device in BL mode %d.\n", ret);
+		goto err_enter_bl;
+	}
+
 	return 0;
 
 err_enter_bl:
@@ -3831,7 +3833,7 @@ static int mxt_probe(struct i2c_client *client,
 		dev_warn(&client->dev, "error making device report status.\n");
 
 	/* Default to falling edge if no platform data provided */
-	irqflags = data->pdata ? data->pdata->irqflags : IRQF_TRIGGER_FALLING;
+	irqflags = data->pdata ? data->pdata->irqflags : IRQF_TRIGGER_LOW ;
 	error = devm_request_threaded_irq(&client->dev, client->irq,
 					  NULL, mxt_interrupt,
 					  irqflags | IRQF_ONESHOT,
