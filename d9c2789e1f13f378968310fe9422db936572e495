@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c45e4afd_0ebf3498",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-15T16:53:25Z",
+      "side": 1,
+      "message": "But isn\u0027t the copy \"harmless\" even if it\u0027s just copying garbage? (I\u0027m assuming zeros)\n\nI\u0027m wondering now if the FFU support should return more information in the event of a failure too.",
+      "parentUuid": "8478d270_8026b792",
+      "revId": "d9c2789e1f13f378968310fe9422db936572e495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "648afea0_894fbc54",
         "filename": "drivers/mmc/card/block.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "44725a92_2a8a20a1",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-15T16:53:25Z",
+      "side": 1,
+      "message": "Agreed. Maybe I should \"re-add\" FFU as a separate CL then?",
+      "parentUuid": "648afea0_894fbc54",
+      "revId": "d9c2789e1f13f378968310fe9422db936572e495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44725a92_0ae9e478",
         "filename": "drivers/mmc/card/block.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2015-09-15T16:43:54Z",
       "side": 1,
       "message": "do you want to copy the results for the first i successful commands?\nhow will the user know which command failed?",
+      "revId": "d9c2789e1f13f378968310fe9422db936572e495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8478d270_60451b0c",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-15T16:53:25Z",
+      "side": 1,
+      "message": "That\u0027s a good idea. Let me add that...I think that\u0027s also worth commenting on in linux-mmc. Since it\u0027s your idea, you want to make the comment?",
+      "parentUuid": "44725a92_0ae9e478",
       "revId": "d9c2789e1f13f378968310fe9422db936572e495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
