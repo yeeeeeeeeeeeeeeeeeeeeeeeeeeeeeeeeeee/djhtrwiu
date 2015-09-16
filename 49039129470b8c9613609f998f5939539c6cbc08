@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "845e12ce_c998956f",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1357,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-16T10:25:42Z",
+      "side": 1,
+      "message": "We want to send a resolution change in the first frame. Without this, q_data-\u003ew and h will be updated by s_fmt. Then we won\u0027t know the resolution is changed from (0, 0) to (w, h) in qbuf function.",
+      "parentUuid": "e46d0e7f_c96971c4",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46d0e7f_299e0d23",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e913274a_9caec962",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-16T10:25:42Z",
+      "side": 1,
+      "message": "It is required. Because s5p_jpeg will check buffer size in buf_prepare() and buf_prepare is before job_ready(). We should stop qbuf at beginning when there is a pending event.",
+      "parentUuid": "e46d0e7f_299e0d23",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "046b026b_4aa9f35d",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2015-09-10T08:51:47Z",
       "side": 1,
       "message": "I\u0027m not sure how the ioctls are synchronized in s5p-jpeg driver, so this might be fine, but otherwise shouldn\u0027t the event be queued only after updating queue data?",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69f6574d_20254444",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-16T10:25:42Z",
+      "side": 1,
+      "message": "I think it is fine since buf_queue parses jpeg header directly.",
+      "parentUuid": "046b026b_4aa9f35d",
       "revId": "49039129470b8c9613609f998f5939539c6cbc08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
