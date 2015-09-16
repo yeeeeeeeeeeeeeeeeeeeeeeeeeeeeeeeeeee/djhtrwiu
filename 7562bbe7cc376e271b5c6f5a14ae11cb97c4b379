@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a46156bd_74cde144",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-09-16T16:39:20Z",
+      "side": 1,
+      "message": "More like BUG().",
+      "revId": "7562bbe7cc376e271b5c6f5a14ae11cb97c4b379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c45e4afd_1343d4de",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-09-16T16:39:20Z",
+      "side": 1,
+      "message": "Should be removed.",
+      "revId": "7562bbe7cc376e271b5c6f5a14ae11cb97c4b379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e467cecb_38f1a0d0",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-09-16T16:39:20Z",
+      "side": 1,
+      "message": "duplicate code.",
+      "revId": "7562bbe7cc376e271b5c6f5a14ae11cb97c4b379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
