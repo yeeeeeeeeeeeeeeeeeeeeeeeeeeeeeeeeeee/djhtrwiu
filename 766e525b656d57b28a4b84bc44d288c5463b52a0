@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8478d270_026467e6",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2015-09-16T17:48:52Z",
+      "side": 1,
+      "message": "should be in the previous CL.",
+      "revId": "766e525b656d57b28a4b84bc44d288c5463b52a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
