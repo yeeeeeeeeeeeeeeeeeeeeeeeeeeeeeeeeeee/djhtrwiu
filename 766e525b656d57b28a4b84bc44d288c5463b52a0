@@ -16,6 +16,24 @@
       "revId": "766e525b656d57b28a4b84bc44d288c5463b52a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a456b6eb_52b3b2ce",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-16T20:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8478d270_026467e6",
+      "revId": "766e525b656d57b28a4b84bc44d288c5463b52a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
