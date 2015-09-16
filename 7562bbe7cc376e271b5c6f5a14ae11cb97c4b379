@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6473de94_b7505bfd",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-16T16:53:53Z",
+      "side": 1,
+      "message": "yes and no. You are correct (yes) that it could be a \"WARN_ON_ONCE()\". But wrong (no) in that we should never crash the kernel if we can avoid it.",
+      "parentUuid": "a46156bd_74cde144",
+      "revId": "7562bbe7cc376e271b5c6f5a14ae11cb97c4b379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c45e4afd_1343d4de",
         "filename": "drivers/mmc/card/block.c",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "44725a92_03af03b8",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-16T16:53:53Z",
+      "side": 1,
+      "message": "Doh. yes - will do in next upload - thanks.",
+      "parentUuid": "c45e4afd_1343d4de",
+      "revId": "7562bbe7cc376e271b5c6f5a14ae11cb97c4b379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e467cecb_38f1a0d0",
         "filename": "drivers/mmc/card/block.c",
         "patchSetId": 3
@@ -47,6 +83,24 @@
       "writtenOn": "2015-09-16T16:39:20Z",
       "side": 1,
       "message": "duplicate code.",
+      "revId": "7562bbe7cc376e271b5c6f5a14ae11cb97c4b379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "648afea0_f01bc106",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2015-09-16T16:53:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e467cecb_38f1a0d0",
       "revId": "7562bbe7cc376e271b5c6f5a14ae11cb97c4b379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
