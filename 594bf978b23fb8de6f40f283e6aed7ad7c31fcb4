@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "49a1935d_228c4afb",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-17T17:35:07Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "a9de8ff4_ef5ac166",
+      "revId": "594bf978b23fb8de6f40f283e6aed7ad7c31fcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9dbc304_101f249c",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a9692fe6_ba75ed93",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-17T17:35:07Z",
+      "side": 1,
+      "message": "Yes, since vblank_enable/disable could be called asynchronously from the other dpms paths.",
+      "parentUuid": "c9dbc304_101f249c",
+      "revId": "594bf978b23fb8de6f40f283e6aed7ad7c31fcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "096ddbec_7d4433e6",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2015-09-17T05:51:22Z",
       "side": 1,
       "message": "you probably should have done that line in the previous patch -- you were initializing dc-\u003edpms to OFF there and it made more sense to compare against that.",
+      "revId": "594bf978b23fb8de6f40f283e6aed7ad7c31fcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9692fe6_1a5ad91a",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2015-09-17T17:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "096ddbec_7d4433e6",
       "revId": "594bf978b23fb8de6f40f283e6aed7ad7c31fcb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
