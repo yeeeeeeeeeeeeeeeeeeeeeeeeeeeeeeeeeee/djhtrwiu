@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "c9dbc304_101f249c",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1529,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-09-17T06:58:17Z",
+      "side": 1,
+      "message": "Now we don\u0027t have a workqueue to disable dc/dsi when one-shot is enabled. So do we still need this lock? Any other threads may change dc-\u003edpms in parallel?",
+      "revId": "594bf978b23fb8de6f40f283e6aed7ad7c31fcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "096ddbec_7d4433e6",
         "filename": "drivers/gpu/drm/tegra/dc.c",
         "patchSetId": 1
