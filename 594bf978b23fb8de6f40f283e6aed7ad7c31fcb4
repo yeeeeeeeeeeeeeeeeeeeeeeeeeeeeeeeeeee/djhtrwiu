@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "096ddbec_7d4433e6",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-09-17T05:51:22Z",
+      "side": 1,
+      "message": "you probably should have done that line in the previous patch -- you were initializing dc-\u003edpms to OFF there and it made more sense to compare against that.",
+      "revId": "594bf978b23fb8de6f40f283e6aed7ad7c31fcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
