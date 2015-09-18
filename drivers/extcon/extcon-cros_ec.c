@@ -25,6 +25,7 @@
 #include <linux/platform_device.h>
 #include <linux/usb/class-dual-role.h>
 #include <linux/wakelock.h>
+#include <linux/sched.h>
 
 #define CROS_EC_USB_POLLING_DELAY msecs_to_jiffies(1000)
 
