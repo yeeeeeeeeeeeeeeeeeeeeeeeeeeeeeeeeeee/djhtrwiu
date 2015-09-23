@@ -37,6 +37,23 @@
     },
     {
       "key": {
+        "uuid": "69c577cc_85b2221f",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-23T04:08:05Z",
+      "side": 1,
+      "message": "static",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46d0e7f_299e0d23",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 2
@@ -72,6 +89,58 @@
     },
     {
       "key": {
+        "uuid": "69cf379f_18afe960",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-23T04:08:05Z",
+      "side": 1,
+      "message": "As discussed with Pawel, the driver should allow queuing the buffer of the old size before streamoff and streamon.",
+      "parentUuid": "e913274a_9caec962",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09d79b7f_aad60f2f",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-23T04:08:05Z",
+      "side": 1,
+      "message": "Why there are two tabs after vidioc_subscribe_event and one tab after vidioc_unsubscribe_event? Better to be the same.",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09d79b7f_4ac9538e",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-23T04:08:05Z",
+      "side": 1,
+      "message": "As discussed with Pawel, we have to use streamoff/streamon to decide whether the driver can continue to decode. The driver needs a variable to maintain the state. It cannot use the pending event to decide this.",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "046b026b_4aa9f35d",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 2
@@ -101,6 +170,24 @@
       "side": 1,
       "message": "I think it is fine since buf_queue parses jpeg header directly.",
       "parentUuid": "046b026b_4aa9f35d",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9d967b5_29c22d70",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-23T04:08:05Z",
+      "side": 1,
+      "message": "Tomasz is talking about the lock in s5p-jpeg driver. Please check if ioctls are serialized and protected by a lock in the driver. I see |lock| and |slock| in the driver. What do they protect?",
+      "parentUuid": "69f6574d_20254444",
       "revId": "49039129470b8c9613609f998f5939539c6cbc08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
