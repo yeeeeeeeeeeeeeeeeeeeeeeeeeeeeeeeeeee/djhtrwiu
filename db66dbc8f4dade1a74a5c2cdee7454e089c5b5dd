@@ -22,6 +22,30 @@
       "revId": "db66dbc8f4dade1a74a5c2cdee7454e089c5b5dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9b08755_97840c47",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-23T17:02:47Z",
+      "side": 1,
+      "message": "Actually, shouldn\u0027t be the number of iterations we programmed into SDHCI_VNDR_TUN_CTRL0?  i.e. 256 for SDR50 and 128 otherwise?",
+      "parentUuid": "a905afc4_3a01bd7b",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 12
+      },
+      "revId": "db66dbc8f4dade1a74a5c2cdee7454e089c5b5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
