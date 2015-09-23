@@ -52,6 +52,24 @@
       "revId": "93a6e76efa8b635f28c1101580ee6122d49bf310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09d79b7f_0a72bbdc",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1000239
+      },
+      "writtenOn": "2015-09-23T14:22:22Z",
+      "side": 1,
+      "message": "ok. local build is provided. let\u0027s see zoro\u0027s results.",
+      "parentUuid": "69c577cc_c50d3a40",
+      "revId": "93a6e76efa8b635f28c1101580ee6122d49bf310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
