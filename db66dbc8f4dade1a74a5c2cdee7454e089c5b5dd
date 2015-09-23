@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a905afc4_3a01bd7b",
+        "filename": "drivers/mmc/host/sdhci-tegra.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-09-23T16:44:52Z",
+      "side": 1,
+      "message": "According to the TRM, shouldn\u0027t this be 256?",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 12
+      },
+      "revId": "db66dbc8f4dade1a74a5c2cdee7454e089c5b5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
