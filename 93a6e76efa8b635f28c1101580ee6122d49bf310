@@ -16,6 +16,24 @@
       "revId": "93a6e76efa8b635f28c1101580ee6122d49bf310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9d0238b_88b6b732",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1000239
+      },
+      "writtenOn": "2015-09-23T14:17:08Z",
+      "side": 1,
+      "message": "Done. Should I change commit message 0x90 to 0xf?",
+      "parentUuid": "e9d967b5_898519fc",
+      "revId": "93a6e76efa8b635f28c1101580ee6122d49bf310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
