@@ -34,6 +34,24 @@
       "revId": "93a6e76efa8b635f28c1101580ee6122d49bf310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69c577cc_c50d3a40",
+        "filename": "sound/soc/codecs/nau8825.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1114964
+      },
+      "writtenOn": "2015-09-23T14:21:11Z",
+      "side": 1,
+      "message": "I want to check that setting in the last 4 bits of register is enough. I want Zoro to confirm this fixes the issue.\n\n\nThe commit message should be\n\n\"Setting  Regx13[4:0] to 0x0 can fix...\"",
+      "parentUuid": "c9d0238b_88b6b732",
+      "revId": "93a6e76efa8b635f28c1101580ee6122d49bf310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
