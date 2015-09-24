@@ -302,16 +302,16 @@ int tegra_la_set_disp_la(struct tegra_mc *mc,
 }
 EXPORT_SYMBOL(tegra_la_set_disp_la);
 
-int tegra_la_set_camera_ptsa(struct tegra_mc *mc,
-			     int id,
-			     unsigned int bw_kbps,
-			     int is_hiso)
+int tegra_la_set_camera_la(struct tegra_mc *mc,
+			   int id,
+			   unsigned int bw_kbps,
+			   int is_hiso)
 {
 	struct tegra_la_soc *la_soc = mc->soc->la_soc;
 
-	return la_soc->update_camera_ptsa_rate(mc, id, bw_kbps, is_hiso);
+	return la_soc->set_camera_la(mc, id, bw_kbps, is_hiso);
 }
-EXPORT_SYMBOL(tegra_la_set_camera_ptsa);
+EXPORT_SYMBOL(tegra_la_set_camera_la);
 
 struct tegra_disp_client *tegra_la_get_disp_client_info(struct tegra_mc *mc,
 							int id)

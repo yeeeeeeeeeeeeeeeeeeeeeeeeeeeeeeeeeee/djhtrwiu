@@ -283,9 +283,8 @@ struct tegra_la_soc {
 	bool disable_bbc_ptsa;
 	int (*init_la)(struct tegra_mc *mc);
 	void (*init_ptsa)(struct tegra_mc *mc);
-	int (*update_camera_ptsa_rate)(struct tegra_mc *mc, int id,
-				       unsigned int bw_kbps,
-				       int is_hiso);
+	int (*set_camera_la)(struct tegra_mc *mc, int id, unsigned int bw_kbps,
+			     int is_hiso);
 	int (*set_disp_la)(struct tegra_mc *mc, int id,
 			   unsigned long emc_freq_hz,
 			   unsigned int bw_kbps,
@@ -349,7 +348,7 @@ int tegra_la_set_disp_la(struct tegra_mc *mc, int id,
 			 unsigned long emc_freq_hz,
 			 unsigned int bw_kbps,
 			 struct tegra_dc_to_la_params disp_params);
-int tegra_la_set_camera_ptsa(struct tegra_mc *mc, int id, unsigned int bw_kbps,
+int tegra_la_set_camera_la(struct tegra_mc *mc, int id, unsigned int bw_kbps,
 			     int is_hiso);
 struct tegra_disp_client *tegra_la_get_disp_client_info(struct tegra_mc *mc,
 							int id);

@@ -1595,7 +1595,7 @@ static void tegra210_update_display_ptsa_rate(struct tegra_mc *mc,
 	mutex_unlock(&mc->soc->la_soc->la_ptsa_lock);
 }
 
-static int tegra210_update_camera_ptsa_rate(struct tegra_mc *mc,
+static void tegra210_update_camera_ptsa_rate(struct tegra_mc *mc,
 					    int id,
 					    unsigned int bw_kbps,
 					    int is_hiso)
@@ -1603,12 +1603,6 @@ static int tegra210_update_camera_ptsa_rate(struct tegra_mc *mc,
 	struct tegra_la_soc *la_soc = mc->soc->la_soc;
 	struct tegra_ptsa_info *p = la_soc->ptsa_info;
 	int index = id_lookup(mc, id);
-
-	if (la_soc->clients[index].la.type != TEGRA_LA_CLIENT_TYPE_CAMERA) {
-		pr_err("%s: Ignoring request from a non-camera client.\n",
-			__func__);
-		return -EINVAL;
-	}
 
 	mutex_lock(&la_soc->la_ptsa_lock);
 	if (id == TEGRA_CLIENT_VIW) {
@@ -1645,7 +1639,6 @@ static int tegra210_update_camera_ptsa_rate(struct tegra_mc *mc,
 	mc_writel(mc, p->isp_ptsa_rate, MC_ISP_PTSA_RATE);
 
 	mutex_unlock(&la_soc->la_ptsa_lock);
-	return 0;
 }
 
 static void tegra210_program_la(struct tegra_mc *mc, int la_client_idx,
@@ -1809,6 +1802,46 @@ static int tegra210_set_disp_la(struct tegra_mc *mc,
 		return ret;
 
 	tegra210_program_la(mc, idx, value);
+
+	return 0;
+}
+
+static int tegra210_set_camera_la(struct tegra_mc *mc,
+				  int id,
+				  unsigned int bw_kbps,
+				  int is_hiso)
+{
+
+	struct tegra_la_soc *la_soc = mc->soc->la_soc;
+	int index = id_lookup(mc, id);
+	struct tegra_mc_client *cli = &la_soc->clients[index];
+	unsigned int value;
+	unsigned long emc_freq_mhz;
+
+	if (cli->la.type != TEGRA_LA_CLIENT_TYPE_CAMERA) {
+		pr_err("%s: Ignoring request from a non-camera client.\n",
+			__func__);
+		return -EINVAL;
+	}
+
+	tegra210_update_camera_ptsa_rate(mc, id, bw_kbps, is_hiso);
+
+	if (cli->la.la_ref_clk_mhz) {
+		emc_freq_mhz = clk_get_rate(mc->emc_clk) /
+			       (unsigned long)LA_HZ_TO_MHZ_FACTOR;
+		if (cli->la.la_ref_clk_mhz <= emc_freq_mhz)
+			value = min_t(unsigned int, cli->la.def,
+				      MC_LA_MAX_VALUE);
+		else
+			value = min_t(unsigned long,
+				      cli->la.def * cli->la.la_ref_clk_mhz /
+				      emc_freq_mhz,
+				      MC_LA_MAX_VALUE);
+	} else {
+		value = cli->la.def;
+	}
+
+	tegra210_program_la(mc, index, value);
 
 	return 0;
 }
@@ -2035,7 +2068,7 @@ static struct tegra_la_soc tegra210_la_soc = {
 	.ptsa_info = &tegra210_ptsa_info,
 	.init_la = &tegra210_init_la,
 	.init_ptsa = &tegra210_init_ptsa,
-	.update_camera_ptsa_rate = tegra210_update_camera_ptsa_rate,
+	.set_camera_la = tegra210_set_camera_la,
 	.set_disp_la = tegra210_set_disp_la,
 	.la_suspend = tegra210_la_suspend,
 	.la_resume = tegra210_la_resume,
