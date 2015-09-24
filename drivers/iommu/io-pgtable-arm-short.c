@@ -428,7 +428,7 @@ static phys_addr_t arm_short_iova_to_phys(struct io_pgtable_ops *ops,
 	return pa;
 }
 
-static bool _arm_short_whether_free_pgtable(arm_short_iopte *pgd)
+static bool __arm_short_pgtable_empty(arm_short_iopte *pgd)
 {
 	arm_short_iopte *pte;
 	int i;
@@ -534,70 +534,82 @@ static int arm_short_unmap(struct io_pgtable_ops *ops,
 {
 	struct arm_short_io_pgtable *data = io_pgtable_ops_to_data(ops);
 	struct io_pgtable_cfg *cfg = &data->iop.cfg;
-	arm_short_iopte *pgd, *pte = NULL;
-	arm_short_iopte curpgd, curpte = 0;
-	phys_addr_t paddr;
-	unsigned int iova_base, blk_size = 0;
 	void *cookie = data->iop.cookie;
-	bool pgtablefree = false;
+	arm_short_iopte *pgd_base = data->pgd;
+	arm_short_iopte *pgd, *pte = NULL;
+	arm_short_iopte pgd_tmp, pte_tmp = 0;
+	phys_addr_t paddr;
+	unsigned int blk_base, blk_size;
+	int unmap_size = 0;
+	bool pgtempty;
 
-	pgd = (arm_short_iopte *)data->pgd + ARM_SHORT_PGD_IDX(iova);
+	do {
+		pgd = pgd_base + ARM_SHORT_PGD_IDX(iova);
+		blk_size = 0;
+		pgtempty = false;
 
-	/* Get block size */
-	if (ARM_SHORT_PGD_TYPE_IS_PGTABLE(*pgd)) {
-		pte = arm_short_get_pte_in_pgd(*pgd, iova);
+		/* Get block size */
+		if (ARM_SHORT_PGD_TYPE_IS_PGTABLE(*pgd)) {
+			pte = arm_short_get_pte_in_pgd(*pgd, iova);
 
-		if (ARM_SHORT_PTE_TYPE_IS_SMALLPAGE(*pte))
-			blk_size = SZ_4K;
-		else if (ARM_SHORT_PTE_TYPE_IS_LARGEPAGE(*pte))
-			blk_size = SZ_64K;
-		else
-			WARN_ON(1);
-	} else if (ARM_SHORT_PGD_TYPE_IS_SECTION(*pgd)) {
-		blk_size = SZ_1M;
-	} else if (ARM_SHORT_PGD_TYPE_IS_SUPERSECTION(*pgd)) {
-		blk_size = SZ_16M;
-	} else {
-		WARN_ON(1);
-	}
+			if (ARM_SHORT_PTE_TYPE_IS_SMALLPAGE(*pte))
+				blk_size = SZ_4K;
+			else if (ARM_SHORT_PTE_TYPE_IS_LARGEPAGE(*pte))
+				blk_size = SZ_64K;
+		} else if (ARM_SHORT_PGD_TYPE_IS_SECTION(*pgd)) {
+			blk_size = SZ_1M;
+		} else if (ARM_SHORT_PGD_TYPE_IS_SUPERSECTION(*pgd)) {
+			blk_size = SZ_16M;
+		}
 
-	iova_base = iova & ~(blk_size - 1);
-	pgd = (arm_short_iopte *)data->pgd + ARM_SHORT_PGD_IDX(iova_base);
-	paddr = arm_short_iova_to_phys(ops, iova_base);
-	curpgd = *pgd;
+		if (WARN_ON(!blk_size))
+			return 0;
 
-	if (blk_size == SZ_4K || blk_size == SZ_64K) {
-		pte = arm_short_get_pte_in_pgd(*pgd, iova_base);
-		curpte = *pte;
-		__arm_short_set_pte(pte, 0, blk_size / SZ_4K, cfg);
+		/* Unmap the pgd/pte of the block base */
+		blk_base = iova & ~(blk_size - 1);
+		pgd = pgd_base + ARM_SHORT_PGD_IDX(blk_base);
+		paddr = arm_short_iova_to_phys(ops, blk_base);
+		pgd_tmp = *pgd;
 
-		pgtablefree = _arm_short_whether_free_pgtable(pgd);
-		if (pgtablefree)
-			__arm_short_set_pte(pgd, 0, 1, cfg);
-	} else if (blk_size == SZ_1M || blk_size == SZ_16M) {
-		__arm_short_set_pte(pgd, 0, blk_size / SZ_1M, cfg);
-	}
+		if (blk_size == SZ_4K || blk_size == SZ_64K) {
+			pte = arm_short_get_pte_in_pgd(*pgd, blk_base);
+			pte_tmp = *pte;
+			__arm_short_set_pte(pte, 0, blk_size / SZ_4K, cfg);
 
-	cfg->tlb->tlb_add_flush(iova_base, blk_size, true, cookie);
-	cfg->tlb->tlb_sync(cookie);
+			pgtempty = __arm_short_pgtable_empty(pgd);
+			if (pgtempty)
+				__arm_short_set_pte(pgd, 0, 1, cfg);
+		} else if (blk_size == SZ_1M || blk_size == SZ_16M) {
+			__arm_short_set_pte(pgd, 0, blk_size / SZ_1M, cfg);
+		}
 
-	if (pgtablefree)/* Free pgtable after tlb-flush */
-		__arm_short_free_pgtable(ARM_SHORT_GET_PGTABLE_VA(curpgd),
-					 ARM_SHORT_BYTES_PER_PTE, false, cfg);
+		cfg->tlb->tlb_add_flush(blk_base, blk_size, true, cookie);
+		cfg->tlb->tlb_sync(cookie);
 
-	if (blk_size > size) { /* Split the block */
-		return arm_short_split_blk_unmap(
-				ops, iova, paddr, size,
-				ARM_SHORT_PGD_GET_PROT(curpgd),
-				ARM_SHORT_PTE_LARGE_GET_PROT(curpte),
-				blk_size);
-	} else if (blk_size < size) {
-		/* Unmap the block while remap partial again after split */
-		return blk_size +
-			arm_short_unmap(ops, iova + blk_size, size - blk_size);
-	}
+		if (pgtempty)/* Free lvl2 pgtable after tlb-flush */
+			__arm_short_free_pgtable(
+					ARM_SHORT_GET_PGTABLE_VA(pgd_tmp),
+					ARM_SHORT_BYTES_PER_PTE, false, cfg);
 
-	return size;
+		/*
+		 * If the unmap size which is from the pgsize_bitmap is more
+		 * than the current blk_size, unmap it continuously.
+		 */
+		if (blk_size <= size) {
+			iova += blk_size;
+			size -= blk_size;
+			unmap_size += blk_size;
+			continue;
+		} else { /* Split this block */
+			return arm_short_split_blk_unmap(
+					ops, iova, paddr, size,
+					ARM_SHORT_PGD_GET_PROT(pgd_tmp),
+					ARM_SHORT_PTE_LARGE_GET_PROT(pte_tmp),
+					blk_size);
+		}
+	} while (size);
+
+	return unmap_size;
 }
 
 static struct io_pgtable *
