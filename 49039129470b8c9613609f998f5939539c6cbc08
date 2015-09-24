@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "2ea38581_6386e2e1",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-24T09:57:03Z",
+      "side": 1,
+      "message": "This function is not used anymore.",
+      "parentUuid": "69c577cc_85b2221f",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e46d0e7f_299e0d23",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 2
@@ -107,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "6e7bbdad_d5aafc54",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-24T09:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69cf379f_18afe960",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09d79b7f_aad60f2f",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 2
@@ -124,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "aede95f4_4f818dc6",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-24T09:57:03Z",
+      "side": 1,
+      "message": "This is used to align \"\u003d\". So there are three tabs after vidioc_qbuf.",
+      "parentUuid": "09d79b7f_aad60f2f",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09d79b7f_4ac9538e",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 2
@@ -135,6 +189,24 @@
       "writtenOn": "2015-09-23T04:08:05Z",
       "side": 1,
       "message": "As discussed with Pawel, we have to use streamoff/streamon to decide whether the driver can continue to decode. The driver needs a variable to maintain the state. It cannot use the pending event to decide this.",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e80f1c5_16087ca1",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-24T09:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09d79b7f_4ac9538e",
       "revId": "49039129470b8c9613609f998f5939539c6cbc08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
