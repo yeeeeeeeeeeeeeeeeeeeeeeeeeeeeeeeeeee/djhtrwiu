@@ -191,6 +191,24 @@
       "revId": "49039129470b8c9613609f998f5939539c6cbc08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ec55126_ee72bfd8",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-24T08:12:06Z",
+      "side": 1,
+      "message": "ioctl and the queues are protected by the same lock in s5p-jpeg. It is the similar to s5p-mfc and rk3288-vpu. This is fine.\n\nSee s5p_jpeg_probe at line 2566. queue_init at line 2270 and 2282.",
+      "parentUuid": "e9d967b5_29c22d70",
+      "revId": "49039129470b8c9613609f998f5939539c6cbc08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
