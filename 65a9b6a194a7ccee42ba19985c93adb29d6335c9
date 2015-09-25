@@ -50,6 +50,24 @@
       "revId": "65a9b6a194a7ccee42ba19985c93adb29d6335c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e7bbdad_95a564ec",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-25T10:38:51Z",
+      "side": 1,
+      "message": "So this part should be moved to stream off. Right? If yes, line 2211 doesn\u0027t need to set decode_state to JPEGCTX_RESOLUTION_CHANGE if CAPTURE is streamed off.",
+      "parentUuid": "0e6de1ec_1aac1d0a",
+      "revId": "65a9b6a194a7ccee42ba19985c93adb29d6335c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
