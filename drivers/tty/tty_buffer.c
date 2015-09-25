@@ -133,6 +133,7 @@ void tty_buffer_free_all(struct tty_port *port)
 	buf->tail = &buf->sentinel;
 
 	atomic_set(&buf->mem_used, 0);
+	buf->current_data_count = 0;
 }
 
 /**
@@ -294,6 +295,7 @@ EXPORT_SYMBOL_GPL(tty_buffer_request_room);
 int tty_insert_flip_string_fixed_flag(struct tty_port *port,
 		const unsigned char *chars, char flag, size_t size)
 {
+	struct tty_bufhead *buf = &port->buf;
 	int copied = 0;
 	do {
 		int goal = min_t(size_t, size - copied, TTY_BUFFER_PAGE);
@@ -308,6 +310,7 @@ int tty_insert_flip_string_fixed_flag(struct tty_port *port,
 		tb->used += space;
 		copied += space;
 		chars += space;
+		buf->current_data_count += space;
 		/* There is a small chance that we need to split the data over
 		   several buffers. If this is the case we must loop */
 	} while (unlikely(size > copied));
@@ -349,6 +352,18 @@ int tty_insert_flip_string_flags(struct tty_port *port,
 	return copied;
 }
 EXPORT_SYMBOL(tty_insert_flip_string_flags);
+
+int tty_buffer_get_level(struct tty_port *port)
+{
+	struct tty_bufhead *buf = &port->buf;
+	int level_percent = 0;
+	int maximum_size = 65536;
+
+	level_percent = (buf->current_data_count * 100) / maximum_size;
+
+	return level_percent;
+}
+EXPORT_SYMBOL(tty_buffer_get_level);
 
 /**
  *	tty_schedule_flip	-	push characters to ldisc
@@ -473,6 +488,10 @@ static void flush_to_ldisc(struct work_struct *work)
 		}
 
 		count = receive_buf(tty, head, count);
+		if (buf->current_data_count >= count)
+			buf->current_data_count -= count;
+		else
+			buf->current_data_count = 0;
 		if (!count)
 			break;
 	}
@@ -531,6 +550,7 @@ void tty_buffer_init(struct tty_port *port)
 	init_llist_head(&buf->free);
 	atomic_set(&buf->mem_used, 0);
 	atomic_set(&buf->priority, 0);
+	buf->current_data_count = 0;
 	INIT_WORK(&buf->work, flush_to_ldisc);
 	buf->mem_limit = TTYB_DEFAULT_MEM_LIMIT;
 }

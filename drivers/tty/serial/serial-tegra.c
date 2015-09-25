@@ -587,6 +587,7 @@ static void tegra_uart_rx_dma_complete(void *args)
 	unsigned long flags;
 	struct dma_tx_state state;
 	enum dma_status status;
+	int rx_level = 0;
 
 	spin_lock_irqsave(&u->lock, flags);
 
@@ -607,6 +608,11 @@ static void tegra_uart_rx_dma_complete(void *args)
 	tegra_uart_copy_rx_to_tty(tup, port, count);
 
 	tegra_uart_handle_rx_pio(tup, port);
+
+	rx_level = tty_buffer_get_level(port);
+	if (rx_level >= 70)
+		dev_err(tup->uport.dev, "RX level high: %d\n", rx_level);
+
 	if (tty) {
 		spin_unlock_irqrestore(&u->lock, flags);
 		tty_flip_buffer_push(port);
@@ -632,6 +638,7 @@ static void tegra_uart_handle_rx_dma(struct tegra_uart_port *tup,
 	struct uart_port *u = &tup->uport;
 	unsigned int count;
 	enum dma_status status;
+	int rx_level = 0;
 
 	/* Deactivate flow control to stop sender */
 	if (tup->rts_active)
@@ -654,6 +661,11 @@ static void tegra_uart_handle_rx_dma(struct tegra_uart_port *tup,
 	tegra_uart_copy_rx_to_tty(tup, port, count);
 
 	tegra_uart_handle_rx_pio(tup, port);
+
+	rx_level = tty_buffer_get_level(port);
+	if (rx_level >= 70)
+		dev_err(tup->uport.dev, "RX level high: %d\n", rx_level);
+
 	if (tty) {
 		spin_unlock_irqrestore(&u->lock, *flags);
 		tty_flip_buffer_push(port);
