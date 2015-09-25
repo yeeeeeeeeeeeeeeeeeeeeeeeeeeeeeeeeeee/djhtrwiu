@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e971102_2120c8dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-25T10:35:14Z",
+      "side": 1,
+      "message": "s/correctly/correct/",
+      "revId": "65a9b6a194a7ccee42ba19985c93adb29d6335c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce666912_f846111b",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-25T10:35:14Z",
+      "side": 1,
+      "message": "As discussed, the driver should return the old format of CAPTURE queue before STREAMOFF. This change is not needed.",
+      "revId": "65a9b6a194a7ccee42ba19985c93adb29d6335c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e6de1ec_1aac1d0a",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-25T10:35:14Z",
+      "side": 1,
+      "message": "s/decode_state/state/. Then we don\u0027t need the if check.",
+      "revId": "65a9b6a194a7ccee42ba19985c93adb29d6335c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

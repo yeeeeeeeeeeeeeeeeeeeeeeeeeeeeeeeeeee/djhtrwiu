@@ -34,6 +34,23 @@
       "revId": "bf3bf24b3e27390bb299143087d6ac8fa68dd20e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce666912_9843550a",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-09-25T10:35:14Z",
+      "side": 0,
+      "message": "As discussed, the driver should return the old format of CAPTURE queue before STREAMOFF. Do line 2217-2226 if resolution change is detected and CAPTURE queue is streamed off.\n\nAlso do line 2217-2226 when CAPTURE streams off and decode_state is JPEGCTX_RESOLUTION_CHANGE.",
+      "revId": "bf3bf24b3e27390bb299143087d6ac8fa68dd20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
