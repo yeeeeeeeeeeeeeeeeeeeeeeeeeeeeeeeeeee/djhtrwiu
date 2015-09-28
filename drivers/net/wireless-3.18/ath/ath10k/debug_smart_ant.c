@@ -53,10 +53,17 @@ static ssize_t ath10k_write_sa_enable_ops(struct file *file,
 			goto exit;
 		ar->debug.pktlog_filter |= ATH10K_PKTLOG_SMART_ANT;
 	} else {
-		ret = ath10k_wmi_pdev_disable_smart_ant(ar,
-				WMI_SMART_ANT_MODE_PARALLEL,
-				ATH10K_SMART_ANT_DEFAULT_ANT,
-				ATH10K_SMART_ANT_DEFAULT_ANT);
+		u32 default_antenna_config = ATH10K_DEFAULT_ANTENNA_5G;
+		/*
+		 * use different smart antenna defaults for 2G and 5G
+		 * radio.  use 2G confiuration for dual band radio.
+		 */
+		if (ar->phy_capability & WHAL_WLAN_11G_CAPABILITY)
+			default_antenna_config = ATH10K_DEFAULT_ANTENNA_2G;
+
+		ret = ath10k_wmi_pdev_sa_disabled_ant_sel(ar,
+				WMI_SMART_ANT_DISABLED_MODE_PARALLEL,
+				default_antenna_config, default_antenna_config);
 		if (ret)
 			goto exit;
 
