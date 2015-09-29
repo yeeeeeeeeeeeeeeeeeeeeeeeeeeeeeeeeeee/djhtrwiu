@@ -249,6 +249,26 @@ static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {
 	.atomic_disable = mtk_plane_atomic_disable,
 };
 
+static void mtk_plane_attach_zpos_property(struct drm_plane *plane,
+		unsigned int zpos, unsigned int max_plane)
+{
+	struct drm_device *dev = plane->dev;
+	struct mtk_drm_private *dev_priv = dev->dev_private;
+	struct drm_property *prop;
+
+	prop = dev_priv->plane_zpos_property;
+	if (!prop) {
+		prop = drm_property_create_range(dev, DRM_MODE_PROP_IMMUTABLE,
+						 "zpos", 0, max_plane - 1);
+		if (!prop)
+			return;
+
+		dev_priv->plane_zpos_property = prop;
+	}
+
+	drm_object_attach_property(&plane->base, prop, zpos);
+}
+
 int mtk_plane_init(struct drm_device *dev, struct mtk_drm_plane *mtk_plane,
 		   unsigned long possible_crtcs, enum drm_plane_type type,
 		   unsigned int zpos, unsigned int max_plane)
@@ -267,6 +287,10 @@ int mtk_plane_init(struct drm_device *dev, struct mtk_drm_plane *mtk_plane,
 	mtk_plane->idx = zpos;
 	mtk_plane->fence_context = fence_context_alloc(1);
 	atomic_set(&mtk_plane->fence_seqno, 0);
+
+	if (type == DRM_PLANE_TYPE_OVERLAY)
+		mtk_plane_attach_zpos_property(&mtk_plane->base,
+				zpos, max_plane);
 
 	return 0;
 }
