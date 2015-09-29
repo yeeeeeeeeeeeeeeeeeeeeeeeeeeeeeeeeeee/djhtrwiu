@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ee6fade4_6849cba7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-29T09:40:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e971102_2120c8dc",
+      "revId": "65a9b6a194a7ccee42ba19985c93adb29d6335c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce666912_f846111b",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2015-09-25T10:35:14Z",
       "side": 1,
       "message": "As discussed, the driver should return the old format of CAPTURE queue before STREAMOFF. This change is not needed.",
+      "revId": "65a9b6a194a7ccee42ba19985c93adb29d6335c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee6fade4_ed8c0dbf",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-29T09:40:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce666912_f846111b",
       "revId": "65a9b6a194a7ccee42ba19985c93adb29d6335c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -65,6 +101,42 @@
       "side": 1,
       "message": "So this part should be moved to stream off. Right? If yes, line 2211 doesn\u0027t need to set decode_state to JPEGCTX_RESOLUTION_CHANGE if CAPTURE is streamed off.",
       "parentUuid": "0e6de1ec_1aac1d0a",
+      "revId": "65a9b6a194a7ccee42ba19985c93adb29d6335c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ed241e7_95cb0633",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-29T09:40:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6de1ec_1aac1d0a",
+      "revId": "65a9b6a194a7ccee42ba19985c93adb29d6335c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e7bbdad_18fe692a",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-09-29T09:40:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e7bbdad_95a564ec",
       "revId": "65a9b6a194a7ccee42ba19985c93adb29d6335c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
