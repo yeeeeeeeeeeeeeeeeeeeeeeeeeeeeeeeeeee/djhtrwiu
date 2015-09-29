@@ -244,14 +244,25 @@ static struct phy_ops mtk_hdmi_phy_ops = {
 	.owner = THIS_MODULE,
 };
 
+static inline int drv_imp_div(u8 drv_imp)
+{
+	int sum = drv_imp & 0x1f;
+
+	if (drv_imp & 0x20)
+		sum += 20;
+	return sum;
+}
+
 static int mtk_hdmi_phy_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mtk_hdmi_phy *hdmi_phy;
 	struct resource *mem;
+	struct regmap *efusec;
 	struct phy *phy;
 	struct phy_provider *phy_provider;
 	int ret;
+	u32 tmp;
 
 	hdmi_phy = devm_kzalloc(dev, sizeof(*hdmi_phy), GFP_KERNEL);
 	if (!hdmi_phy)
@@ -278,11 +289,42 @@ static int mtk_hdmi_phy_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	dev_info(dev, "Using default TX DRV impedance: 4.2k/36\n");
-	hdmi_phy->drv_imp_clk = 0x30;
-	hdmi_phy->drv_imp_d2 = 0x30;
-	hdmi_phy->drv_imp_d1 = 0x30;
-	hdmi_phy->drv_imp_d0 = 0x30;
+	/* TODO: Fuses should be handled via the NVMEM framework */
+	efusec = syscon_regmap_lookup_by_phandle(dev->of_node, "efusec");
+	if (IS_ERR(efusec)) {
+		ret = PTR_ERR(efusec);
+		dev_warn(dev, "Failed to read fuses: %d\n", ret);
+	} else {
+		ret = regmap_read(efusec, 0x4c8, &tmp);
+		printk("regmap_read(4c8) = %x\n", tmp);
+		if (!ret) {
+			hdmi_phy->drv_imp_clk = tmp >> 24;
+			hdmi_phy->drv_imp_d2 = (tmp & 0x00ff0000) >> 16;
+		}
+
+		ret = regmap_read(efusec, 0x530, &tmp);
+		printk("regmap_read(530) = %x (50a90bad)\n", tmp);
+		if (!ret) {
+			hdmi_phy->drv_imp_d1 = (tmp & 0x00000fc0) >> 6;
+			hdmi_phy->drv_imp_d0 = tmp & 0x3f;
+		}
+	}
+
+	if (hdmi_phy->drv_imp_clk == 0 || hdmi_phy->drv_imp_d2 == 0 ||
+	    hdmi_phy->drv_imp_d1 == 0 || hdmi_phy->drv_imp_d0 == 0) {
+		dev_info(dev, "Using default TX DRV impedance: 4.2k/36\n");
+		hdmi_phy->drv_imp_clk = 0x30;
+		hdmi_phy->drv_imp_d2 = 0x30;
+		hdmi_phy->drv_imp_d1 = 0x30;
+		hdmi_phy->drv_imp_d0 = 0x30;
+	} else {
+		dev_info(dev,
+			 "Using TX DRV impedance: CLK:4.2k/%d D2:4.2k/%d D1:4.2k/%d D0:4.2k/%d\n",
+			 drv_imp_div(hdmi_phy->drv_imp_clk),
+			 drv_imp_div(hdmi_phy->drv_imp_d2),
+			 drv_imp_div(hdmi_phy->drv_imp_d1),
+			 drv_imp_div(hdmi_phy->drv_imp_d0));
+	}
 
 	phy = devm_phy_create(dev, NULL, &mtk_hdmi_phy_ops);
 	if (IS_ERR(phy)) {
