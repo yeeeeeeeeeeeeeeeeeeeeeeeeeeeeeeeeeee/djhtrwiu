@@ -331,6 +331,7 @@ static int rk3288_dmc_enable_notify(struct notifier_block *nb,
 				    unsigned long action, void *data)
 {
 	unsigned long freq = ULONG_MAX;
+	unsigned int tmp;
 
 	if (action == DMC_ENABLE) {
 		dev_info(dmcfreq.clk_dev, "resuming DVFS\n");
@@ -341,6 +342,9 @@ static int rk3288_dmc_enable_notify(struct notifier_block *nb,
 		dev_info(dmcfreq.clk_dev, "suspending DVFS and going to max freq\n");
 		devfreq_suspend_device(dmcfreq.devfreq);
 		rk3288_dmc_stop_hardware_counter();
+		if (!of_property_read_u32(dmcfreq.clk_dev->of_node,
+			"rockchip,dmc-disable-freq", &tmp))
+			freq = tmp;
 		rk3288_dmcfreq_target(dmcfreq.clk_dev, &freq, 0);
 		return NOTIFY_OK;
 	}
