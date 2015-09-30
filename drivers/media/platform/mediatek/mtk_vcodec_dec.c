@@ -42,7 +42,13 @@ static struct mtk_video_fmt mtk_video_formats[] = {
 		.fourcc		= V4L2_PIX_FMT_VP8,
 		.type		= MTK_FMT_DEC,
 		.num_planes	= 1,
-	}
+	},
+	{
+		.name		= "VP9 Encoded Stream",
+		.fourcc 	= V4L2_PIX_FMT_VP9,
+		.type		= MTK_FMT_DEC,
+		.num_planes 	= 1,
+	},
 };
 
 static const struct mtk_codec_framesizes mtk_vdec_framesizes[] = {
@@ -409,14 +415,14 @@ void mtk_vdec_worker(struct work_struct *work)
 
 	if (src_buf_info->lastframe == true) {
 		ret = vdec_if_decode(ctx->h_dec, NULL, NULL, &res_chg);
-
-		mtk_v4l2_debug(1,
+		if (ret) {
+			mtk_v4l2_err(
 				" <===[%d] lastframe src_buf[%d] dst_buf[%d] vdec_if_decode() ret=%d res_chg=%d===>",
 				ctx->idx,
 				src_buf->v4l2_buf.index,
 				dst_buf->v4l2_buf.index,
 				ret, res_chg);
-
+		}
 		/* update src buf status */
 		src_buf = v4l2_m2m_src_buf_remove(ctx->m2m_ctx);
 		src_buf_info->lastframe = false;
@@ -448,8 +454,9 @@ void mtk_vdec_worker(struct work_struct *work)
 		ctx->state &= ~MTK_STATE_FLUSH;
 
 		ret = vdec_if_decode(ctx->h_dec, &buf, pfb, &res_chg);
-		mtk_v4l2_debug(1,
-				" <===[%d] src_buf[%d]%d sz=0x%lx pts=(%lu %lu) dst_buf[%d] vdec_if_decode() ret=%d res_chg=%d===>",
+		if (ret) {
+			mtk_v4l2_err(
+				" <===[%d] src_buf[%d]%d sz=0x%zx pts=(%lu %lu) dst_buf[%d] vdec_if_decode() ret=%d res_chg=%d===>",
 				ctx->idx,
 				src_buf->v4l2_buf.index,
 				src_buf_info->lastframe,
@@ -458,7 +465,7 @@ void mtk_vdec_worker(struct work_struct *work)
 				src_buf->v4l2_buf.timestamp.tv_usec,
 				dst_buf->v4l2_buf.index,
 				ret, res_chg);
-
+		}
 		if (res_chg == false) {
 			src_buf = v4l2_m2m_src_buf_remove(ctx->m2m_ctx);
 			v4l2_m2m_buf_done(&src_buf_info->b, VB2_BUF_STATE_DONE);
