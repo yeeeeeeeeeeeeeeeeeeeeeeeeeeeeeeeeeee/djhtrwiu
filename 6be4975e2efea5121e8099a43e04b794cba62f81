@@ -16,6 +16,24 @@
       "revId": "6be4975e2efea5121e8099a43e04b794cba62f81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15925666_6b2041d8",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/mmu/base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-09-30T07:39:06Z",
+      "side": 1,
+      "message": "If GPU does it - yes, but L2 cache is located after GMMU, so we might have some dirty cache lines for that buffer created before we unmapped. Maybe I should add some comments here...",
+      "parentUuid": "f5822218_6a2037d8",
+      "revId": "6be4975e2efea5121e8099a43e04b794cba62f81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
