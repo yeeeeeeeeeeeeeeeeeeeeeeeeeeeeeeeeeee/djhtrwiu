@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "758d5244_8e61fb1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-09-30T09:32:48Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "89caabdc_661d6e6d",
+      "revId": "3b79063383e2ae7f6d4b17d4ea6764d7054f17cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89caabdc_0620faa8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -30,6 +48,30 @@
       "writtenOn": "2015-09-23T11:40:35Z",
       "side": 1,
       "message": "You only need to specify the new unique config option that you are adding:\nNo need to include the ones that are directly or indirectly selected\n\n\nSo, probably just:\n\necho \"CONFIG_VIDEO_MEDIATEK_IMAGE_PROCESSOR\u003dy\" \\\n \u003e\u003e chromeos/config/arm64/chromiumos-mediatek.flavour.config\n\necho \"CONFIG_VIDEO_MEDIATEK_IMAGE_PROCESSOR\u003dy\" \\\n \u003e\u003e chromeos/config/arm64/chromiumos-arm64.flavour.config\n\nchromeos/scripts/kernelconfig oldconfig",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 59
+      },
+      "revId": "3b79063383e2ae7f6d4b17d4ea6764d7054f17cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5994284_b28e20b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1130085
+      },
+      "writtenOn": "2015-09-30T09:32:48Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "89caabdc_0620faa8",
       "range": {
         "startLine": 9,
         "startChar": 0,
