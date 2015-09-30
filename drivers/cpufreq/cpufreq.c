@@ -25,6 +25,7 @@
 #include <linux/kernel_stat.h>
 #include <linux/module.h>
 #include <linux/mutex.h>
+#include <linux/of.h>
 #include <linux/slab.h>
 #include <linux/suspend.h>
 #include <linux/syscore_ops.h>
@@ -1213,6 +1214,11 @@ static int __cpufreq_add_dev(struct device *dev, struct subsys_interface *sif,
 		policy->user_policy.policy = policy->policy;
 		policy->user_policy.governor = policy->governor;
 	}
+
+	 /* some usb device request cpu frequency larger than specific value */
+	of_property_read_u32(dev->of_node,
+		"complex-usb-min-frequency", &policy->complexusb_minfreq);
+
 	up_write(&policy->rwsem);
 
 	kobject_uevent(&policy->kobj, KOBJ_ADD);
@@ -1986,6 +1992,8 @@ EXPORT_SYMBOL_GPL(cpufreq_unregister_governor);
  *                          POLICY INTERFACE                         *
  *********************************************************************/
 
+static unsigned int complex_usb_minfreq;
+
 /**
  * cpufreq_get_policy - get the current cpufreq_policy
  * @policy: struct cpufreq_policy into which the current cpufreq_policy
@@ -2037,6 +2045,16 @@ static int cpufreq_set_policy(struct cpufreq_policy *policy,
 	/* adjust if necessary - all reasons */
 	blocking_notifier_call_chain(&cpufreq_policy_notifier_list,
 			CPUFREQ_ADJUST, new_policy);
+
+	/* ajust if plug complex usb device
+	 * note if thermal throttling and throttling frequency larger
+	 * than complex_usb_minfreq, us throttling frequency as minium
+	 * frequency
+	 */
+	if (complex_usb_minfreq > new_policy->min)
+		new_policy->min = complex_usb_minfreq;
+	if (new_policy->min > new_policy->max)
+		new_policy->min = new_policy->max;
 
 	/* adjust if necessary - hardware incompatibility*/
 	blocking_notifier_call_chain(&cpufreq_policy_notifier_list,
@@ -2169,6 +2187,80 @@ no_policy:
 	return ret;
 }
 EXPORT_SYMBOL(cpufreq_update_policy);
+
+/**
+ * cpufreq_start_complex_usb
+ * @cpu: CPU number
+ *
+ * set cpu min frequency to complex-usb-min-frequency
+ * which define in dts
+ */
+void cpufreq_start_complex_usb(void)
+{
+	struct cpufreq_policy *policy = cpufreq_cpu_get(0);
+	struct cpufreq_policy new_policy;
+
+	down_write(&policy->rwsem);
+
+	if (policy->complexusb_cnt) {
+		policy->complexusb_cnt++;
+		up_write(&policy->rwsem);
+		return;
+	}
+	policy->complexusb_cnt++;
+
+	memcpy(&new_policy, policy, sizeof(*policy));
+	new_policy.min = policy->user_policy.min;
+	new_policy.max = policy->user_policy.max;
+	new_policy.policy = policy->user_policy.policy;
+	new_policy.governor = policy->user_policy.governor;
+	complex_usb_minfreq = policy->complexusb_minfreq;
+
+	cpufreq_set_policy(policy, &new_policy);
+
+	up_write(&policy->rwsem);
+
+	cpufreq_cpu_put(policy);
+
+	return;
+}
+EXPORT_SYMBOL(cpufreq_start_complex_usb);
+
+/**
+ * cpufreq_end_complex_usb
+ * @cpu: CPU number
+ *
+ * revovery cpu min frequency
+ */
+void cpufreq_end_complex_usb(void)
+{
+	struct cpufreq_policy *policy = cpufreq_cpu_get(0);
+	struct cpufreq_policy new_policy;
+
+	down_write(&policy->rwsem);
+
+	policy->complexusb_cnt--;
+	if (policy->complexusb_cnt) {
+		up_write(&policy->rwsem);
+		return;
+	}
+
+	memcpy(&new_policy, policy, sizeof(*policy));
+	new_policy.min = policy->user_policy.min;
+	new_policy.max = policy->user_policy.max;
+	new_policy.policy = policy->user_policy.policy;
+	new_policy.governor = policy->user_policy.governor;
+	complex_usb_minfreq = 0;
+
+	cpufreq_set_policy(policy, &new_policy);
+
+	up_write(&policy->rwsem);
+
+	cpufreq_cpu_put(policy);
+
+	return;
+}
+EXPORT_SYMBOL(cpufreq_end_complex_usb);
 
 static int cpufreq_cpu_callback(struct notifier_block *nfb,
 					unsigned long action, void *hcpu)
