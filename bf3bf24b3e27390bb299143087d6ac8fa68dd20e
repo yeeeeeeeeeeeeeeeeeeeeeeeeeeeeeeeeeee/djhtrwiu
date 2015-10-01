@@ -69,6 +69,40 @@
       "revId": "bf3bf24b3e27390bb299143087d6ac8fa68dd20e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "758d5244_8e82dbc1",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2079,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-01T08:03:03Z",
+      "side": 0,
+      "message": "Add comment. We have only one input and one output. If there is a resolution change event, no need to continue decoding.",
+      "revId": "bf3bf24b3e27390bb299143087d6ac8fa68dd20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35c2fa57_340850f4",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2181,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-01T08:03:03Z",
+      "side": 0,
+      "message": "Need simple comment to explain why. Calling STREAMOFF is acknowledging the resolution change event. See s5p_jpeg_stop_streaming for detail.",
+      "revId": "bf3bf24b3e27390bb299143087d6ac8fa68dd20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

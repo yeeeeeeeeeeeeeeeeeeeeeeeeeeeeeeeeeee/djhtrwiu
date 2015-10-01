@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5822218_4a88d3ab",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-01T08:03:03Z",
+      "side": 1,
+      "message": "This part can be changed to \n\nTry getting the CAPTURE queue by v4l2_m2m_get_vq.\n\nif (ctx-\u003estate \u003d\u003d JPEGCTX_RESOLUTION_CHANGE \u0026\u0026 vb2_is_streaming(capture_queue)) {\n   new_function();\n}\n\nCall new_function() also in s5p_jpeg_stop_streaming().",
+      "revId": "da9090d32e71c90e8078b563912c11d984dd9980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35c2fa57_f427b88a",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-01T08:03:03Z",
+      "side": 1,
+      "message": "This information should be already in vb2_is_streaming().",
+      "revId": "da9090d32e71c90e8078b563912c11d984dd9980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15925666_4be4659d",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2256,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-01T08:03:03Z",
+      "side": 1,
+      "message": "Explain more. Calling STREAMOFF is acknowledging the resolution change event. If the stream is on, we still have to return the old resolution and subsampling.",
+      "revId": "da9090d32e71c90e8078b563912c11d984dd9980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
