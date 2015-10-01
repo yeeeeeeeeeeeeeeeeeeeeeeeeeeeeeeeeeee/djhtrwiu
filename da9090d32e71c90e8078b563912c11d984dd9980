@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "35975a56_cfc78180",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-10-01T10:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5822218_4a88d3ab",
+      "revId": "da9090d32e71c90e8078b563912c11d984dd9980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35c2fa57_f427b88a",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "15bdf6c9_931bfc37",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-10-01T10:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35c2fa57_f427b88a",
+      "revId": "da9090d32e71c90e8078b563912c11d984dd9980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15925666_4be4659d",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 4
@@ -47,6 +83,24 @@
       "writtenOn": "2015-10-01T08:03:03Z",
       "side": 1,
       "message": "Explain more. Calling STREAMOFF is acknowledging the resolution change event. If the stream is on, we still have to return the old resolution and subsampling.",
+      "revId": "da9090d32e71c90e8078b563912c11d984dd9980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "758d5244_ae2dd76e",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2256,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-10-01T10:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15925666_4be4659d",
       "revId": "da9090d32e71c90e8078b563912c11d984dd9980",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
