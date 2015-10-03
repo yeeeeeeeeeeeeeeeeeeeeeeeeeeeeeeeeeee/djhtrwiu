@@ -139,6 +139,23 @@
       "revId": "bf3bf24b3e27390bb299143087d6ac8fa68dd20e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15925666_6b6cc13b",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-03T13:53:39Z",
+      "side": 0,
+      "message": "if (notfound) return false;\n\nswitch (subsampling) {\n  ...\n}\nresult-\u003ew \u003d width;\nresult-\u003eh \u003d height;\nreturn true;\n\n\n\n\"result-\u003esize \u003d components;\" should be removed. First, the returned value was not used originally. Second, number of components is not related to the size.",
+      "revId": "bf3bf24b3e27390bb299143087d6ac8fa68dd20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

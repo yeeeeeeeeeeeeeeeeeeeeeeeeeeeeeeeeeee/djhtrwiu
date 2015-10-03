@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5851e22_4c02af4e",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-03T13:53:39Z",
+      "side": 1,
+      "message": "It\u0027s not clear \"input\" refers to queue or buffer or other things. s/input/input buffer/. s/output/output buffer/",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5822218_8d61051d",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2191,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-03T13:53:39Z",
+      "side": 1,
+      "message": "s/s5p_jpeg_set_capture_queue/s5p_jpeg_set_capture_queue_data/",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5822218_ad5ec95d",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-03T13:53:39Z",
+      "side": 1,
+      "message": "It\u0027s confusing |cap_q| here is type vb2_queue and |out_q| in line 2229 is type s5p_jpeg_q_data. s/cap_q/dst_vq/ to be consistent with queue_init() in line 2289.",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d59c3e76_719e78a3",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-03T13:53:39Z",
+      "side": 1,
+      "message": "See struct v4l2_m2m_ctx and v4l2_m2m_queue_ctx, v4l2_m2m_get_vq() and get_queue_ctx(). The returned vb2_queue won\u0027t be NULL. Remove the check.",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35975a56_52ec14c4",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-03T13:53:39Z",
+      "side": 1,
+      "message": "Jpeg driver sends a resolution change event for the first jpeg image. But v4l2_video_decode_acceleration.cc does not expect a resolution change event when CAPTURE queue is streamed off. Why? Please ask Pawel why V4L2VDA does not dequeue a resolution change event in the beginning of decoding. The resolution change event should behave the same in video decode and jpeg decode. Either V4L2VDA or the jpeg driver does not follow the spec.",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5851e22_6c07735d",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2239,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-03T13:53:39Z",
+      "side": 1,
+      "message": "This STREAMOFF means a state. But STREAMOFF in the next line means an event. The same word should not be used for two meanings in one paragraph. s/STREAMOFF/not streaming/ for this one because STREAMOFF is also used as an event in line 2266.",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5822218_6d5db164",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2245,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-03T13:53:39Z",
+      "side": 1,
+      "message": "No need to set the state back and forth when the code just checks resolution change in line 2230.\n\nu32 original_w \u003d ctx-\u003eout_q-\u003ew, original_h \u003d ctx-\u003eout_q-\u003eh;\nctx-\u003ehdr_parsed \u003d s5p_jpeg_parse_hdr(\u0026ctx-\u003eout_q, ...);\nif (!ctx-\u003ehdr_parsed) {\n  ...\n}\nif (ctx-\u003eout_q-\u003ew !\u003d original_w || ctx-\u003eout_q-\u003eh !\u003d original_h) {\n  v4l2_event_queue_fh(\u0026ctx-\u003efh, \u0026ev_src_ch);\n  if (vb2_is_streaming(cap_q)) {\n    ctx-\u003estate \u003d JPEGCTX_RESOLUTION_CHANGE;\n  } else {\n    s5p_jpeg_set_capture_queue(ctx);\n  }\n}\n\ns5p_jpeg_parse_hdr has to change to adapt to the code above. See my comments in s5p_jpeg_parse_hdr.",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35975a56_72f1109d",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-03T13:53:39Z",
+      "side": 1,
+      "message": "\"If the stream is on\" comment is strange here because the stream must be stopped here. \"If the stream is on\" comment only makes sense when the resolution change is detected in the s5p_jpeg_buf_queue.\n\ns/If the stream is on/Before STREAMOFF/",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d59c3e76_91b2fc2f",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2270,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-03T13:53:39Z",
+      "side": 1,
+      "message": "I think we also need to check if q-\u003etype \u003d\u003d V4L2_BUF_TYPE_VIDEO_CAPTURE.",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55884e36_5005f21b",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-03T13:53:39Z",
+      "side": 1,
+      "message": "if (ctx-\u003estate \u003d\u003d JPEGCTX_RESOLUTION_CHANGE) {\n  s5p_jpeg_set_capture_queue(ctx);\n  ctx-\u003estate \u003d JPEGCTX_RUNNING;\n}\n\nI think it\u0027s more clear -- showing the state only goes between JPEGCTX_RESOLUTION_CHANGE and JPEGCTX_RUNNING. That is, JPEGCTX_RUNNING is not used in all other cases (like encoder).",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
