@@ -5,6 +5,7 @@ config DRM_POWERVR_ROGUE
 	select DRM_KMS_HELPER
 	select PM_DEVFREQ
 	select PM_OPP
+	select DEVFREQ_THERMAL
 	help
 	  Driver for PowerVR Rogue graphics hardware.
 
