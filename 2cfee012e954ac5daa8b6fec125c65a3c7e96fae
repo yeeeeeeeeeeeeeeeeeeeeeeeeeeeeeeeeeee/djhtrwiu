@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "758d5244_b1e37a09",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-05T14:19:41Z",
+      "side": 1,
+      "message": "v4l2_m2m_get_vq has no function comments. Without it, one can only look at the implementation to know the behavior. I think v4l2_m2m_get_vq shouldn\u0027t check the return value of get_queue_ctx. Also, how can a jpeg driver work without CAPTURE queue? That is, in what state can you arrive here without having a CAPTURE queue?",
+      "parentUuid": "35975a56_52617493",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35975a56_52ec14c4",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 5
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "IIRC, nyan_series has a resolution change event for the first  frame. And V4L2VDA can handle this case. Exynos doesn\u0027t have a resolution change event for the first frame. Therefore V4L2VDA gets format and creates output buffer in DecodeBufferInitial function.",
       "parentUuid": "35975a56_52ec14c4",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5994284_2151f8dc",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-05T14:19:41Z",
+      "side": 1,
+      "message": "You are right. The driver should send a resolution change event for the first frame even when CAPTURE queue is not streaming. Exynos expects G_FMT to be blocking and it is incorrect.",
+      "parentUuid": "15bdf6c9_d6c72280",
       "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
