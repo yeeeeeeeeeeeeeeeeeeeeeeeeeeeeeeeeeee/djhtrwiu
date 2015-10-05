@@ -47,6 +47,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/of_irq.h>
 #include <linux/platform_device.h>
 #include <linux/pm_opp.h>
+#include <linux/thermal.h>
 
 #include "physheap.h"
 #include "pvrsrv_device.h"
@@ -185,6 +186,105 @@ done:
 	return ret;
 }
 
+#define FALLBACK_STATIC_TEMPERATURE 65000
+static const int t_range[] = {25, 45, 65, 85, 105};
+static const IMG_UINT32 static_power_0p_9v[] = {
+		14540, 35490, 60420, 120690, 230000};
+static const IMG_UINT32 static_power_1p_0v[] = {
+		21570, 41910, 82380, 159140, 298620};
+static const IMG_UINT32 static_power_1p_1v[] = {
+		32320, 72950,111320, 209290, 382700};
+
+/** Frequency and Power in Khz and mW respectively */
+static const int f_range[] = {253500, 299000, 396500, 455000};
+static const IMG_UINT32 max_dynamic_power[] = {612, 722, 957, 1100};
+
+static IMG_UINT32 GetStaticPower(IMG_UINT32 voltage, IMG_INT32 temperature)
+{
+	#define	NUM_RANGE ARRAY_SIZE(t_range)
+	const IMG_UINT32 *lookup;
+	IMG_UINT32 power;
+	int low_idx = 0, high_idx = NUM_RANGE - 1;
+	int i;
+
+	if (temperature == INT_MAX) {
+		struct mtk_mfg *mfg = gsDevice.hSysData;
+		int temper = FALLBACK_STATIC_TEMPERATURE;
+		struct thermal_zone_device *tz = mfg->tz;
+		if (tz->ops->get_temp(tz, &temper))
+			dev_warn(mfg->dev, "Failed to read temperature\n");
+		do_div(temper, 1000);
+		temperature = temper;
+	}
+
+	if (voltage < 1000)
+		lookup = static_power_0p_9v;
+	else if (voltage > 1100)
+		lookup = static_power_1p_1v;
+	else
+		lookup = static_power_1p_0v;
+
+	for (i = 0; i < NUM_RANGE; i++) {
+		if (temperature <= t_range[NUM_RANGE - 1 - i])
+			high_idx = NUM_RANGE - 1 - i;
+
+		 if (temperature >= t_range[i])
+			low_idx = i;
+	}
+
+	if (low_idx == high_idx) {
+		power = lookup[low_idx];
+	}
+	else {
+		IMG_UINT32 t_interval = t_range[high_idx] - t_range[low_idx];
+		IMG_UINT32 p_interval = lookup[high_idx] - lookup[low_idx];
+
+		power = p_interval * (temperature - t_range[low_idx]);
+		do_div(power, t_interval);
+		power += lookup[low_idx];
+	}
+
+	/* convert to mw */
+	do_div(power, 1000);
+
+	return power;
+	#undef NUM_RANGE
+}
+
+static IMG_UINT32 GetMaxDynamicPower(IMG_UINT32 freq, IMG_UINT32 voltage)
+{
+	#define NUM_RANGE  ARRAY_SIZE(f_range)
+	/** Frequency and Power in Khz and mW respectively */
+	IMG_INT32 i, low_idx = 0, high_idx = NUM_RANGE - 1;
+	IMG_UINT32 power;
+
+	for (i = 0; i < NUM_RANGE; i++) {
+		if (freq <= f_range[NUM_RANGE - 1 - i])
+			high_idx = NUM_RANGE - 1 - i;
+
+		if (freq >= f_range[i])
+			low_idx = i;
+	}
+
+	if (low_idx == high_idx) {
+		power = max_dynamic_power[low_idx];
+	}
+	else {
+		IMG_UINT32 f_interval = f_range[high_idx] - f_range[low_idx];
+		IMG_UINT32 p_interval = max_dynamic_power[high_idx]-
+		                          max_dynamic_power[low_idx];
+
+		power = p_interval * (freq - f_range[low_idx]);
+		do_div(power, f_interval);
+		power += max_dynamic_power[low_idx];
+	}
+
+	power = (IMG_UINT32)(((IMG_UINT64)power * voltage * voltage)/1000000);
+
+	return power;
+	#undef NUM_RANGE
+}
+
 static void SetFrequency(IMG_UINT32 freq)
 {
 	struct mtk_mfg *mfg = gsDevice.hSysData;
@@ -249,6 +349,8 @@ static int SetupDVFSInfo(struct device *dev, PVRSRV_DVFS *hDVFS)
 	img_dvfs_cfg->pfnSetFrequency = SetFrequency;
 	img_dvfs_cfg->pfnSetVoltage = SetVoltage;
 	img_dvfs_cfg->ui32PollMs = MTK_DVFS_SWITCH_INTERVAL;
+	img_dvfs_cfg->pfnGetStaticPower = GetStaticPower;
+	img_dvfs_cfg->pfnGetMaxDynamicPower = GetMaxDynamicPower;
 
 	hDVFS->sDVFSGovernorCfg.ui32UpThreshold = 90;
 	hDVFS->sDVFSGovernorCfg.ui32DownDifferential = 10;
