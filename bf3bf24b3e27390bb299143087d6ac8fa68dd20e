@@ -156,6 +156,24 @@
       "revId": "bf3bf24b3e27390bb299143087d6ac8fa68dd20e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5851e22_6c5db364",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-10-05T07:54:40Z",
+      "side": 0,
+      "message": "This function needs rebase due to yuv411 and huffman table check CL. I\u0027ll rebase first.",
+      "parentUuid": "15925666_6b6cc13b",
+      "revId": "bf3bf24b3e27390bb299143087d6ac8fa68dd20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
