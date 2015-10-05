@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15bdf6c9_765d6e64",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1001841
+      },
+      "writtenOn": "2015-10-05T14:19:41Z",
+      "side": 0,
+      "message": "line 982 and 983 have to move to the end of function in case |subsampling| is invalid and returns in line 1002.",
+      "revId": "32b54477aa0a25a95e4db862ad7b255bdec22b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
