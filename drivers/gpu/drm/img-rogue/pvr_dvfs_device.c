@@ -42,6 +42,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */ /**************************************************************************/
 
 #include <linux/devfreq.h>
+#if defined(CONFIG_DEVFREQ_THERMAL)
+#include <linux/devfreq_cooling.h>
+#endif
 #include <linux/version.h>
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,13,0))
@@ -61,7 +64,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #endif
 
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,8,0))
+#if defined(CONFIG_DEVFREQ_THERMAL)
+#define DEVFREQ_GOVERNOR "simple_ondemand"
+#else
 #define DEVFREQ_GOVERNOR "img_governor"
+#endif
 #else
 #define DEVFREQ_GOVERNOR &devfreq_img_governor
 #endif
@@ -230,6 +237,64 @@ static PVRSRV_ERROR InitializeOPPTable(struct device *psDev)
 	return PVRSRV_OK;
 }
 
+#if defined(CONFIG_DEVFREQ_THERMAL)
+/**************************************************************************//**
+ * Callback function registered with devfreq cooling device for calculating
+ * static power
+ *
+ * @param       voltage     voltage in mV
+ * @return      Static power in mW
+ *****************************************************************************/
+static unsigned long GetStaticPower(unsigned long voltage)
+{
+	IMG_DVFS_DEVICE_CFG *psDVFSDeviceCfg =
+	  &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDeviceCfg;
+	IMG_INT32 i32Temp;
+	IMG_UINT32 ui32Power;
+
+	/*
+	 * Device cooling interface does not provide interface to thermal zone to
+	 * retrieve the temperature.
+	 * Set to INT_MAX indicating system (platform) layer should retrieve
+	 * the temperature from the closest sensor to the device.
+	 */
+	i32Temp = INT_MAX;
+
+	/*
+	 * Pointer is already validated on DVFS initialization.
+	 */
+	ui32Power = psDVFSDeviceCfg->pfnGetStaticPower((IMG_UINT32) voltage, i32Temp);
+	return (unsigned long)ui32Power;
+}
+
+
+/**************************************************************************//**
+ * Callback function registered with devfreq cooling device for calculating
+ * maximum dynamic power (assuming 100% utilization).
+ *
+ * @param       freq        Specified in same unit as OPP table.
+ * @param       voltage     voltage in mV
+ * @return      Dynamic power in mW
+ *****************************************************************************/
+static unsigned long GetMaxDynamicPower(unsigned long freq, unsigned long voltage)
+{
+	IMG_UINT32 ui32Power;
+	IMG_DVFS_DEVICE_CFG *psDVFSDeviceCfg = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDeviceCfg;
+
+	/*
+	 * Pointer is already validated on DVFS initialization.
+	 */
+	ui32Power = psDVFSDeviceCfg->pfnGetMaxDynamicPower((IMG_UINT32)freq, (IMG_UINT32) voltage);
+	return (unsigned long)ui32Power;
+}
+
+static struct devfreq_cooling_power sPowerOps =
+{
+	.get_static_power = GetStaticPower,
+	.get_dynamic_power = GetMaxDynamicPower,
+};
+#endif
+
 PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 {
 	RGX_TIMING_INFORMATION	*psRGXTimingInfo = NULL;
@@ -325,6 +390,32 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 		return PVRSRV_ERROR_INIT_FAILURE;
 	}
 
+#if defined(CONFIG_DEVFREQ_THERMAL)
+	if (!psDVFSDeviceCfg->pfnGetStaticPower || !psDVFSDeviceCfg->pfnGetMaxDynamicPower)
+	{
+		PVR_DPF((PVR_DBG_ERROR,"power ops not registered"));
+		return PVRSRV_ERROR_INIT_FAILURE;
+	}
+
+	/*
+	 * Retrieve the device tree node from struct device.
+	 * If device tree is not supported, returned value will be NULL.
+	 * It is valid to pass NULL value on registering devfreq cooling device hence
+	 * no need to check for error.
+	 */
+	psDVFSDevice->psDeviceNode = of_node_get(psDev->of_node);
+
+	psDVFSDevice->psDevfreqCoolingDevice = of_devfreq_cooling_register_power(
+							psDVFSDevice->psDeviceNode,
+							psDVFSDevice->psDevFreq,
+							&sPowerOps);
+	if (IS_ERR(psDVFSDevice->psDevfreqCoolingDevice))
+	{
+		PVR_DPF((PVR_DBG_ERROR, "Failed to register as devfreq cooling device %p", psDVFSDevice->psDevfreqCoolingDevice));
+		return PVRSRV_ERROR_INIT_FAILURE;
+	}
+#endif
+
 	PVR_TRACE(("PVR DVFS activated: %u-%uMhz, Period: %ums", psDVFSDeviceCfg->ui32FreqMin, \
 			psDVFSDeviceCfg->ui32FreqMax, psDVFSDeviceCfg->ui32PollMs));
 
@@ -337,6 +428,21 @@ void DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	struct DEVICE_STRUCT	*psPlatDev = (struct DEVICE_STRUCT *) hDevice;
 	struct device		*psDev = &psPlatDev->dev;
 	IMG_INT32		i32Error;
+
+	if (!psDVFSDevice)
+		return;
+
+#if defined(CONFIG_DEVFREQ_THERMAL)
+	if (!IS_ERR_OR_NULL(psDVFSDevice->psDevfreqCoolingDevice))
+	{
+		devfreq_cooling_unregister(psDVFSDevice->psDevfreqCoolingDevice);
+	}
+
+	if (psDVFSDevice->psDeviceNode)
+	{
+		of_node_put(psDVFSDevice->psDeviceNode);
+	}
+#endif
 
 	if (psDVFSDevice->psDevFreq)
 	{
