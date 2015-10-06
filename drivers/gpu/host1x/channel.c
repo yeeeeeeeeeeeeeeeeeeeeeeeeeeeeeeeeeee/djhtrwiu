@@ -96,7 +96,8 @@ void host1x_channel_put(struct host1x_channel *channel)
 }
 EXPORT_SYMBOL(host1x_channel_put);
 
-struct host1x_channel *host1x_channel_request(struct device *dev)
+struct host1x_channel *host1x_channel_request(struct device *dev,
+					      struct host1x_client *client)
 {
 	struct host1x *host = dev_get_drvdata(dev->parent);
 	int max_channels = host->info->nb_channels;
@@ -119,6 +120,9 @@ struct host1x_channel *host1x_channel_request(struct device *dev)
 
 	/* Link device to host1x_channel */
 	channel->dev = dev;
+
+	/* Link host1x_client to host1x_channel */
+	channel->client = client;
 
 	/* Add to channel list */
 	list_add_tail(&channel->list, &host->chlist.list);
