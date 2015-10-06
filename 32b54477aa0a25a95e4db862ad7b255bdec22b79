@@ -16,6 +16,24 @@
       "revId": "32b54477aa0a25a95e4db862ad7b255bdec22b79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d59c3e76_b41b6e7e",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-10-06T04:19:42Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "15bdf6c9_765d6e64",
+      "revId": "32b54477aa0a25a95e4db862ad7b255bdec22b79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
