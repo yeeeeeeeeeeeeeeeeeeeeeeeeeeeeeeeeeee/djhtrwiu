@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "15925666_aea0776e",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-10-06T04:19:42Z",
+      "side": 1,
+      "message": "alright. Let\u0027s remove the check.",
+      "parentUuid": "758d5244_b1e37a09",
+      "revId": "2cfee012e954ac5daa8b6fec125c65a3c7e96fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35975a56_52ec14c4",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 5
