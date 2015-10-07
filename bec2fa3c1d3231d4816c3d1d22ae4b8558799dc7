@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "105c2963_ff2e9773",
+        "filename": "drivers/usb/gadget/configfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1000182
+      },
+      "writtenOn": "2015-10-07T08:25:56Z",
+      "side": 1,
+      "message": "did you mean mutex_unlock()?",
+      "range": {
+        "startLine": 1796,
+        "startChar": 1,
+        "endLine": 1796,
+        "endChar": 11
+      },
+      "revId": "bec2fa3c1d3231d4816c3d1d22ae4b8558799dc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
