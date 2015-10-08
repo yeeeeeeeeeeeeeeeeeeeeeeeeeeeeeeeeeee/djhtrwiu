@@ -380,11 +380,19 @@ static uint32_t *parse_csr_fw(struct drm_i915_private *dev_priv,
 
 static void csr_load_work_fn(struct work_struct *work)
 {
+	static const unsigned rootfs_timeout_s = 60;
 	struct drm_i915_private *dev_priv;
 	const struct firmware *fw;
 	int ret;
 
 	dev_priv = container_of(work, typeof(*dev_priv), csr.work);
+
+	/* Wait until root filesystem is loaded in case the firmware
+	 * is not built-in but in /lib/firmware */
+	WARN(_wait_for(system_state == SYSTEM_RUNNING,
+		       rootfs_timeout_s * 1000, 100),
+	     "Timing out after waiting %ds for SYSTEM_RUNNING",
+	     rootfs_timeout_s);
 
 	ret = request_firmware(&fw, dev_priv->csr.fw_path,
 			       &dev_priv->dev->pdev->dev);
@@ -398,7 +406,7 @@ static void csr_load_work_fn(struct work_struct *work)
 	/* load csr program during system boot, as needed for DC states */
 	intel_csr_load_program(dev_priv->dev);
 
-	DRM_DEBUG_KMS("Finished loading %s\n", dev_priv->csr.fw_path);
+	DRM_INFO("Finished loading %s\n", dev_priv->csr.fw_path);
 out:
 	if (dev_priv->csr.dmc_payload)
 		intel_runtime_pm_put(dev_priv);
