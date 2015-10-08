@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1001893d_7a990844",
+        "filename": "drivers/gpu/drm/panel/panel-jdi-lpm102a188a.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-08T20:14:01Z",
+      "side": 1,
+      "message": "Oh great, looks like I lost this usleep_range on accident.",
+      "revId": "e7ec61ebbe46a2bd6f580a8c4d11caeee2bb0015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
