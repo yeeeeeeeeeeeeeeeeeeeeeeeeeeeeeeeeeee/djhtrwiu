@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1001893d_86fe1899",
+        "filename": "drivers/gpu/drm/panel/panel-jdi-lpm102a188a.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1000073
+      },
+      "writtenOn": "2015-10-08T15:50:46Z",
+      "side": 1,
+      "message": "This should be 67ms after the exit_sleep_mode() call.",
+      "revId": "b162abbdf72de18f516c02500edd5f7873c0e826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
