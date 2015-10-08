@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "2ae8da64_221e6ea4",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-08T22:11:20Z",
+      "side": 1,
+      "message": "actually *pchan is initialized in either nouveau_channel_ind() or nouveau_channel_dma(). So can not move the assignment up.",
+      "parentUuid": "65b5a5f7_dc2ccdd5",
+      "range": {
+        "startLine": 528,
+        "startChar": 1,
+        "endLine": 528,
+        "endChar": 15
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50922167_4bf62505",
         "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
         "patchSetId": 1
