@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "90673931_f2dfe16e",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-08T21:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65b5a5f7_dc2ccdd5",
+      "range": {
+        "startLine": 528,
+        "startChar": 1,
+        "endLine": 528,
+        "endChar": 15
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50922167_4bf62505",
         "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
         "patchSetId": 1
@@ -53,6 +77,30 @@
       "writtenOn": "2015-10-08T10:26:35Z",
       "side": 1,
       "message": "That\u0027s a long name for a process. I\u0027d call it nouveau_pushbuf_%08x where %08x would be channel handle.",
+      "range": {
+        "startLine": 535,
+        "startChar": 4,
+        "endLine": 535,
+        "endChar": 47
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d00a915c_f11ebb28",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-08T21:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50922167_4bf62505",
       "range": {
         "startLine": 535,
         "startChar": 4,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "30592d74_2bbe063f",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-08T21:27:36Z",
+      "side": 1,
+      "message": "It was a conscious decision to handle loop exit condition inside loop because I would like the thread to clear all pending work before exit, with the synchronized fence wait in place we know it is guaranteed to be done in finite time.",
+      "parentUuid": "d0bd31e7_9a4be91b",
+      "range": {
+        "startLine": 1173,
+        "startChar": 1,
+        "endLine": 1173,
+        "endChar": 9
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0ef95fd_b0f8f836",
         "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
         "patchSetId": 1
@@ -99,6 +171,30 @@
       "writtenOn": "2015-10-08T10:26:35Z",
       "side": 1,
       "message": "Then this check could be removed.",
+      "range": {
+        "startLine": 1178,
+        "startChar": 3,
+        "endLine": 1179,
+        "endChar": 10
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90673931_72c0f1b2",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-08T21:27:36Z",
+      "side": 1,
+      "message": "Same reason as above.",
+      "parentUuid": "f0ef95fd_b0f8f836",
       "range": {
         "startLine": 1178,
         "startChar": 3,
@@ -128,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "1001893d_da9c74de",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-08T21:27:36Z",
+      "side": 1,
+      "message": "If kthread_should_stop() is added here, we then will have to check the conditions again to determine which one got us out of the wait.  As I would like to get all pending work flushed before exit, list_empty() would have higher priority, thus we would need to lock the same spinlock twice in a row to do the redundant check.\n\nSending the signal before calling kthread_stop() is, of course, also redundancy, but is only done once per thread instead of every wait.  So I preferred to use this method to avoid locking twice.",
+      "parentUuid": "65b5a5f7_5c843d0a",
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9071f91d_2504aee5",
         "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
         "patchSetId": 1
@@ -139,6 +253,30 @@
       "writtenOn": "2015-10-08T10:26:35Z",
       "side": 1,
       "message": "if (kthread_should_stop())\n    continue;",
+      "range": {
+        "startLine": 1184,
+        "startChar": 7,
+        "endLine": 1184,
+        "endChar": 20
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1001893d_1a971cb9",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-08T21:27:36Z",
+      "side": 1,
+      "message": "Same reason.",
+      "parentUuid": "9071f91d_2504aee5",
       "range": {
         "startLine": 1184,
         "startChar": 7,
@@ -174,6 +312,30 @@
     },
     {
       "key": {
+        "uuid": "30592d74_ab6b361f",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-08T21:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90a659d4_3d972fb9",
+      "range": {
+        "startLine": 1223,
+        "startChar": 1,
+        "endLine": 1223,
+        "endChar": 8
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90881938_56a32a21",
         "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
         "patchSetId": 1
@@ -185,6 +347,30 @@
       "writtenOn": "2015-10-08T10:26:35Z",
       "side": 1,
       "message": "Isn\u0027t just return 0 enough?",
+      "range": {
+        "startLine": 1227,
+        "startChar": 1,
+        "endLine": 1227,
+        "endChar": 12
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30592d74_abc4d695",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-10-08T21:27:36Z",
+      "side": 1,
+      "message": "You are right.  Fixed.",
+      "parentUuid": "90881938_56a32a21",
       "range": {
         "startLine": 1227,
         "startChar": 1,
