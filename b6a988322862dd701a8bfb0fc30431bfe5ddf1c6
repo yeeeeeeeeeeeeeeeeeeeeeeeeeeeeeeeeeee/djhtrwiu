@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50922167_2bf1d90b",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-08T10:26:35Z",
+      "side": 1,
+      "message": "Do we need to send a signal? I believe kthread_stop() already wakes up the thread and to handle stop request properly the thread should check for kthread_should_stop() in case of wake up from any sleeping function.",
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65b5a5f7_dc2ccdd5",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-08T10:26:35Z",
+      "side": 1,
+      "message": "nit: Could be assigned at declaration time.",
+      "range": {
+        "startLine": 528,
+        "startChar": 1,
+        "endLine": 528,
+        "endChar": 15
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50922167_4bf62505",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-08T10:26:35Z",
+      "side": 1,
+      "message": "That\u0027s a long name for a process. I\u0027d call it nouveau_pushbuf_%08x where %08x would be channel handle.",
+      "range": {
+        "startLine": 535,
+        "startChar": 4,
+        "endLine": 535,
+        "endChar": 47
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0bd31e7_9a4be91b",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-08T10:26:35Z",
+      "side": 1,
+      "message": "Maybe while (!kthread_should_stop()) {?",
+      "range": {
+        "startLine": 1173,
+        "startChar": 1,
+        "endLine": 1173,
+        "endChar": 9
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0ef95fd_b0f8f836",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-08T10:26:35Z",
+      "side": 1,
+      "message": "Then this check could be removed.",
+      "range": {
+        "startLine": 1178,
+        "startChar": 3,
+        "endLine": 1179,
+        "endChar": 10
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65b5a5f7_5c843d0a",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1182,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-08T10:26:35Z",
+      "side": 1,
+      "message": "And this should also have || kthread_should_stop() and then no need for it to be interruptible anymore.",
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9071f91d_2504aee5",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-08T10:26:35Z",
+      "side": 1,
+      "message": "if (kthread_should_stop())\n    continue;",
+      "range": {
+        "startLine": 1184,
+        "startChar": 7,
+        "endLine": 1184,
+        "endChar": 20
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90a659d4_3d972fb9",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-08T10:26:35Z",
+      "side": 1,
+      "message": "Should be debugging level.",
+      "range": {
+        "startLine": 1223,
+        "startChar": 1,
+        "endLine": 1223,
+        "endChar": 8
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90881938_56a32a21",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-08T10:26:35Z",
+      "side": 1,
+      "message": "Isn\u0027t just return 0 enough?",
+      "range": {
+        "startLine": 1227,
+        "startChar": 1,
+        "endLine": 1227,
+        "endChar": 12
+      },
+      "revId": "b6a988322862dd701a8bfb0fc30431bfe5ddf1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
