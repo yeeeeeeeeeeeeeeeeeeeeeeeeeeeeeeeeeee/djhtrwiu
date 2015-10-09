@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "eab402b2_28a1aba1",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_chan.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-09T09:47:15Z",
+      "side": 1,
+      "message": "Doesn\u0027t make much sense, because the length is limited to 16 characters including the terminating 0. What about nvpb/%08x?",
+      "range": {
+        "startLine": 535,
+        "startChar": 3,
+        "endLine": 537,
+        "endChar": 23
+      },
+      "revId": "510d8444012a91cc7cd5f9c6d6a6275544d9d3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aac5aa25_ce85830a",
         "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
         "patchSetId": 3
