@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aac5aa25_ce85830a",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2015-10-09T06:47:39Z",
+      "side": 1,
+      "message": "Maybe nouveau_gem_pushbuf_queue_empty() could be actually replaced with nouveau_gem_pushbuf_queue_head(), which would return NULL if the list is empty?\n\nThen the wait_event above could be changed to:\n\n\t\twait_event(chan-\u003epushbuf_waitqueue,\n\t\t\t(pb_data \u003d nouveau_gem_pushbuf_queue_head(chan))\n\t\t\t|| kthread_should_stop());\n\n\t\tif (unlikely(!pb_data))\n\t\t\tbreak;",
+      "range": {
+        "startLine": 1176,
+        "startChar": 0,
+        "endLine": 1179,
+        "endChar": 35
+      },
+      "revId": "510d8444012a91cc7cd5f9c6d6a6275544d9d3df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
