@@ -398,6 +398,7 @@ int sync_fence_wait(struct sync_fence *fence, long timeout)
 		if (timeout) {
 			pr_info("fence timeout on [%p] after %dms\n", fence,
 				jiffies_to_msecs(timeout));
+			dump_stack();
 			sync_dump();
 		}
 		return -ETIME;
@@ -406,6 +407,7 @@ int sync_fence_wait(struct sync_fence *fence, long timeout)
 	ret = atomic_read(&fence->status);
 	if (ret) {
 		pr_info("fence error %ld on [%p]\n", ret, fence);
+		dump_stack();
 		sync_dump();
 	}
 	return ret;
