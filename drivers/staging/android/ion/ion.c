@@ -42,7 +42,7 @@
 #include "ion_priv.h"
 #include "compat_ion.h"
 
-#ifdef CONFIG_ARM64
+#if defined(CONFIG_ARM64) || defined(CONFIG_X86)
 static inline struct dma_iommu_mapping *to_dma_iommu_mapping(struct device *d)
 {
 	return NULL;
@@ -1519,7 +1519,9 @@ static int ion_cachemaint(struct ion_client *client,
 			case ION_CACHEMAINT_FOR_DEVICE | ION_CACHEMAINT_FOR_CPU:
 			{
 				unsigned long pfn_off;
+#ifndef CONFIG_X86
 				unsigned long sg_pfn = page_to_pfn(sg_page(sg));
+#endif
 
 				for (pfn_off = inbuf_ofs / PAGE_SIZE;
 				     pfn_off < (inbuf_end + PAGE_SIZE - 1) / PAGE_SIZE;
