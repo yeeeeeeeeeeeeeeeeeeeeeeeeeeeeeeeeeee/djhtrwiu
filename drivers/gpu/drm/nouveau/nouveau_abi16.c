@@ -21,6 +21,8 @@
  *
  */
 
+#include <linux/kthread.h>
+
 #include <nvif/client.h>
 #include <nvif/driver.h>
 #include <nvif/ioctl.h>
@@ -109,7 +111,15 @@ static void
 nouveau_abi16_chan_fini(struct nouveau_abi16 *abi16,
 			struct nouveau_abi16_chan *chan)
 {
+	struct nouveau_cli *cli = (void *)nvif_client(&abi16->device.base);
 	struct nouveau_abi16_ntfy *ntfy, *temp;
+
+	mutex_unlock(&cli->mutex);
+	if (chan->chan->pushbuf_thread) {
+		kthread_stop(chan->chan->pushbuf_thread);
+		chan->chan->pushbuf_thread = NULL;
+	}
+	mutex_lock(&cli->mutex);
 
 	/* wait for all activity to stop before releasing notify object, which
 	 * may be still in use */
@@ -147,9 +157,11 @@ nouveau_abi16_fini(struct nouveau_abi16 *abi16)
 	struct nouveau_abi16_chan *chan, *temp;
 
 	/* cleanup channels */
+	mutex_lock(&cli->mutex);
 	list_for_each_entry_safe(chan, temp, &abi16->channels, head) {
 		nouveau_abi16_chan_fini(abi16, chan);
 	}
+	mutex_unlock(&cli->mutex);
 
 	/* destroy the device object */
 	nvif_device_fini(&abi16->device);

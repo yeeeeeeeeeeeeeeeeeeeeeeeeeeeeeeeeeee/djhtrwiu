@@ -132,6 +132,24 @@ nouveau_channel_del(struct nouveau_channel **pchan)
 {
 	struct nouveau_channel *chan = *pchan;
 	if (chan) {
+		/*
+		 * TODO: A potential deadlock here need to be addressed.
+		 *
+		 * This function is called by nouveau_abi16_chan_fini()
+		 * with cli->mutex held. Yet, pushbuf_thread needs to
+		 * acquire that mutex to submit any pending pushbuf before
+		 * it exits, after which kthread_stop() could return.
+		 *
+		 * Currently this is worked-around by giving up the mutex
+		 * and doing an early redundant call to kthread_stop() thus
+		 * we never fall to the situation that needing that mutex
+		 * acquision down the path.
+		 *
+		 * However, a proper solution would be introduce a new
+		 * mutex in struct nouveau_channel to control per channel
+		 * coherency such as pushbuf submits to replace the abusive
+		 * usage of global cli->mutex.
+		 */
 		if (chan->pushbuf_thread) {
 			kthread_stop(chan->pushbuf_thread);
 			chan->pushbuf_thread = NULL;
@@ -526,6 +544,7 @@ nouveau_channel_new(struct nouveau_drm *drm, struct nvif_device *device,
 	}
 
 	chan = *pchan;
+	atomic_set(&chan->ref_enq, 1);
 	spin_lock_init(&chan->pushbuf_lock);
 	INIT_LIST_HEAD(&chan->pushbuf_queue);
 
