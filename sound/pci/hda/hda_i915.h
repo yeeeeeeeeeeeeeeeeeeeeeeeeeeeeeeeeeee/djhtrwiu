@@ -16,14 +16,23 @@
 #ifndef __SOUND_HDA_I915_H
 #define __SOUND_HDA_I915_H
 
+#include "hda_codec.h"
+
+struct azx;
+
 #ifdef CONFIG_SND_HDA_I915
 void hda_display_power(bool enable);
 void haswell_set_bclk(struct azx *chip);
+int hda_sync_audio_rate(hda_nid_t pin_nid, int rate);
 int hda_i915_init(void);
 int hda_i915_exit(void);
 #else
 static inline void hda_display_power(bool enable) {}
 static inline void haswell_set_bclk(struct azx *chip) { return; }
+static inline int hda_sync_audio_rate(hda_nid_t pin_nid, int rate)
+{
+	return -ENODEV;
+}
 static inline int hda_i915_init(void)
 {
 	return -ENODEV;

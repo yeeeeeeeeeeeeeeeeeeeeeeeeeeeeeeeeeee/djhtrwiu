@@ -35,6 +35,7 @@
 static void (*get_power)(void);
 static void (*put_power)(void);
 static int (*get_cdclk)(void);
+static int (*sync_audio_rate)(int port, int rate);
 
 void hda_display_power(bool enable)
 {
@@ -85,6 +86,26 @@ void haswell_set_bclk(struct azx *chip)
 	azx_writew(chip, EM5, bclk_n);
 }
 
+/* There is a fixed mapping between audio pin node and display port
+ * on current Intel platforms:
+ * Pin Widget 5 - PORT B (port = 1 in i915 driver)
+ * Pin Widget 6 - PORT C (port = 2 in i915 driver)
+ * Pin Widget 7 - PORT D (port = 3 in i915 driver)
+ */
+static int intel_pin2port(hda_nid_t pin_nid)
+{
+	return pin_nid - 4;
+}
+
+int hda_sync_audio_rate(hda_nid_t pin_nid, int rate)
+{
+	if (!sync_audio_rate)
+		return -ENODEV;
+
+	snd_printdd("HDA sync audio rate %d\n", rate);
+
+	return sync_audio_rate(intel_pin2port(pin_nid), rate);
+}
 
 int hda_i915_init(void)
 {
@@ -107,6 +128,10 @@ int hda_i915_init(void)
 	if (!get_cdclk)	/* may have abnormal BCLK and audio playback rate */
 		pr_warn("hda-i915: get_cdclk symbol get fail\n");
 
+	sync_audio_rate = symbol_request(i915_sync_audio_rate);
+	if (!sync_audio_rate)
+		pr_warn("hda-i915: sync_audio_rate symbol request failed\n");
+
 	pr_debug("HDA driver get symbol successfully from i915 module\n");
 
 	return err;
@@ -125,6 +150,10 @@ int hda_i915_exit(void)
 	if (get_cdclk) {
 		symbol_put(i915_get_cdclk_freq);
 		get_cdclk = NULL;
+	}
+	if (sync_audio_rate) {
+		symbol_put(i915_sync_audio_rate);
+		sync_audio_rate = NULL;
 	}
 
 	return 0;
