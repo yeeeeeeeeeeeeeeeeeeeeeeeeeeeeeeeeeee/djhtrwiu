@@ -20,14 +20,17 @@
 #include <linux/slab.h>
 #include <linux/workqueue.h>
 #include <linux/gpio/consumer.h>
+#include <drm/drm_crtc.h>
 
 struct anx78xx_platform_data {
 	struct gpio_desc *gpiod_pd;
 	struct gpio_desc *gpiod_reset;
+	struct gpio_desc *gpio_v10_ctrl;
 	spinlock_t lock;
 };
 
 struct anx78xx {
+	struct drm_bridge bridge;
 	struct i2c_client *client;
 	struct anx78xx_platform_data *pdata;
 	struct delayed_work work;

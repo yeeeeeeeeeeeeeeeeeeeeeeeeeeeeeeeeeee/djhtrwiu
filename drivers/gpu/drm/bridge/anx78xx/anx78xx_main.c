@@ -32,6 +32,9 @@ void anx78xx_poweron(struct anx78xx *anx78xx)
 	gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
 	usleep_range(1000, 2000);
 
+	gpiod_set_value_cansleep(pdata->gpio_v10_ctrl, 1);
+	usleep_range(1000, 2000);
+
 	gpiod_set_value_cansleep(pdata->gpiod_pd, 0);
 	usleep_range(1000, 2000);
 
@@ -43,6 +46,9 @@ void anx78xx_poweroff(struct anx78xx *anx78xx)
 	struct anx78xx_platform_data *pdata = anx78xx->pdata;
 
 	gpiod_set_value_cansleep(pdata->gpiod_reset, 0);
+	usleep_range(1000, 2000);
+
+	gpiod_set_value_cansleep(pdata->gpio_v10_ctrl, 0);
 	usleep_range(1000, 2000);
 
 	gpiod_set_value_cansleep(pdata->gpiod_pd, 1);
@@ -66,6 +72,12 @@ static int anx78xx_init_gpio(struct anx78xx *anx78xx)
 	if (IS_ERR(pdata->gpiod_reset)) {
 		dev_err(dev, "unable to claim reset gpio\n");
 		return PTR_ERR(pdata->gpiod_reset);
+	}
+
+	pdata->gpio_v10_ctrl = devm_gpiod_get(dev, "v10", GPIOD_OUT_LOW);
+	if (IS_ERR(pdata->gpio_v10_ctrl)) {
+		dev_err(dev, "unable to claim v10 gpio\n");
+		return PTR_ERR(pdata->gpio_v10_ctrl);
 	}
 
 	return 0;
@@ -101,6 +113,54 @@ static void anx78xx_work_func(struct work_struct *work)
 	queue_delayed_work(anx78xx->workqueue, &anx78xx->work,
 			   msecs_to_jiffies(workqueue_timer));
 }
+
+static int anx78xx_attach(struct drm_bridge *bridge)
+{
+	return 0;
+}
+
+static bool anx78xx_mode_fixup(struct drm_bridge *bridge,
+			       const struct drm_display_mode *mode,
+			       struct drm_display_mode *adjusted_mode)
+{
+	/* if ((sp_get_link_bw() == 0xa && mode->clock > 74250) ||
+	    (mode->flags & DRM_MODE_FLAG_INTERLACE))
+		return false; */
+
+	return true;
+}
+
+static void anx78xx_disable(struct drm_bridge *bridge)
+{
+}
+
+static void anx78xx_post_disable(struct drm_bridge *bridge)
+{
+}
+
+static void anx78xx_mode_set(struct drm_bridge *bridge,
+			     struct drm_display_mode *mode,
+			     struct drm_display_mode *adjusted_mode)
+{
+}
+
+static void anx78xx_pre_enable(struct drm_bridge *bridge)
+{
+}
+
+static void anx78xx_enable(struct drm_bridge *bridge)
+{
+}
+
+static const struct drm_bridge_funcs anx78xx_bridge_funcs = {
+	.attach = anx78xx_attach,
+	.mode_fixup = anx78xx_mode_fixup,
+	.disable = anx78xx_disable,
+	.post_disable = anx78xx_post_disable,
+	.mode_set = anx78xx_mode_set,
+	.pre_enable = anx78xx_pre_enable,
+	.enable = anx78xx_enable,
+};
 
 static int anx78xx_i2c_probe(struct i2c_client *client,
 			     const struct i2c_device_id *id)
@@ -147,6 +207,14 @@ static int anx78xx_i2c_probe(struct i2c_client *client,
 	ret = anx78xx_system_init(anx78xx);
 	if (ret) {
 		dev_err(&client->dev, "failed to initialize anx78xx\n");
+		goto cleanup;
+	}
+
+	anx78xx->bridge.of_node = client->dev.of_node;
+	anx78xx->bridge.funcs = &anx78xx_bridge_funcs;
+	ret = drm_bridge_add(&anx78xx->bridge);
+	if (ret < 0) {
+		dev_err(&client->dev, "drm_bridge_add failed\n");
 		goto cleanup;
 	}
 

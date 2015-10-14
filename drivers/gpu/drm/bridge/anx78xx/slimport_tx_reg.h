@@ -427,7 +427,7 @@
 #define LINK_POLLING			0x02
 
 #define SP_TX_LINK_BW_SET_REG		0xa0
-#define LINK_BW_SET_MASK		0x0f
+#define LINK_BW_SET_MASK		0xff
 #define LINK_6P75G			0x19
 #define LINK_5P4G			0x14
 #define LINK_2P7G			0x0a
