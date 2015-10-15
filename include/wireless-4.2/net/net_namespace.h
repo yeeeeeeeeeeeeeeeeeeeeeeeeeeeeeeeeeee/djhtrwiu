@@ -8,6 +8,7 @@
 #include <linux/workqueue.h>
 #include <linux/list.h>
 #include <linux/sysctl.h>
+#include <linux/version.h>
 
 #include <net/flow.h>
 #include <net/netns/core.h>
@@ -234,23 +235,36 @@ int net_eq(const struct net *net1, const struct net *net2)
 #endif
 
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(3,19,0)
+typedef struct net * possible_net_t;
+#else
 typedef struct {
 #ifdef CONFIG_NET_NS
 	struct net *net;
 #endif
 } possible_net_t;
+#endif
 
 static inline void write_pnet(possible_net_t *pnet, struct net *net)
 {
 #ifdef CONFIG_NET_NS
+
+#if LINUX_VERSION_CODE < KERNEL_VERSION(3,19,0)
+	*pnet = net;
+#else
 	pnet->net = net;
+#endif
 #endif
 }
 
 static inline struct net *read_pnet(const possible_net_t *pnet)
 {
 #ifdef CONFIG_NET_NS
+#if LINUX_VERSION_CODE < KERNEL_VERSION(3,19,0)
+	return *pnet;
+#else
 	return pnet->net;
+#endif
 #else
 	return &init_net;
 #endif
