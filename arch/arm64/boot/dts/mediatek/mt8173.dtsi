@@ -68,10 +68,21 @@
 				1183000	1028000
 				1404000	1083000
 			>;
+			static-power-points = <
+				859000  43
+				908000  52
+				983000  86
+				1009000 123
+				1028000 138
+				1083000 172
+				1110900 180
+				1125000 192
+			>;
 			#cooling-cells = <2>;
 			#cooling-min-level = <0>;
 			#cooling-max-level = <7>;
 			sched-energy-costs = <&CPU_COST_0 &CLUSTER_COST_0>;
+			dynamic-power-coefficient = <263>;
 		};
 
 		cpu1: cpu@1 {
@@ -91,10 +102,21 @@
 				1183000	1028000
 				1404000	1083000
 			>;
+			static-power-points = <
+				859000  43
+				908000  52
+				983000  86
+				1009000 123
+				1028000 138
+				1083000 172
+				1110900 180
+				1125000 192
+			>;
 			#cooling-cells = <2>;
 			#cooling-min-level = <0>;
 			#cooling-max-level = <7>;
 			sched-energy-costs = <&CPU_COST_0 &CLUSTER_COST_0>;
+			dynamic-power-coefficient = <263>;
 		};
 
 		cpu2: cpu@100 {
@@ -115,10 +137,21 @@
 				1612000	1049000
 				1807000	1089000
 			>;
+			static-power-points = <
+				828000  72
+				867000  90
+				927000  156
+				968000  181
+				1007000 298
+				1049000 435
+				1089900 533
+				1125000 533
+			>;
 			#cooling-cells = <2>;
 			#cooling-min-level = <0>;
 			#cooling-max-level = <7>;
 			sched-energy-costs = <&CPU_COST_1 &CLUSTER_COST_1>;
+			dynamic-power-coefficient = <530>;
 		};
 
 		cpu3: cpu@101 {
@@ -139,10 +172,21 @@
 				1612000	1049000
 				1807000	1089000
 			>;
+			static-power-points = <
+				828000  72
+				867000  90
+				927000  156
+				968000  181
+				1007000 298
+				1049000 435
+				1089900 533
+				1125000 533
+			>;
 			#cooling-cells = <2>;
 			#cooling-min-level = <0>;
 			#cooling-max-level = <7>;
 			sched-energy-costs = <&CPU_COST_1 &CLUSTER_COST_1>;
+			dynamic-power-coefficient = <530>;
 		};
 
 		idle-states {
