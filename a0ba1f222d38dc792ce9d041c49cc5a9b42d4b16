@@ -22,6 +22,30 @@
       "revId": "a0ba1f222d38dc792ce9d041c49cc5a9b42d4b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9d8ae3b_1fc8c387",
+        "filename": "drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gk20a.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3115,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2015-10-16T02:07:40Z",
+      "side": 1,
+      "message": "Right, it\u0027s not some codes in framework. We can call it directly since we know it\u0027s not NULL(in gk20a \u0026 gm20b). Will change.",
+      "parentUuid": "99976a02_c1ed64e7",
+      "range": {
+        "startLine": 3115,
+        "startChar": 4,
+        "endLine": 3115,
+        "endChar": 29
+      },
+      "revId": "a0ba1f222d38dc792ce9d041c49cc5a9b42d4b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
