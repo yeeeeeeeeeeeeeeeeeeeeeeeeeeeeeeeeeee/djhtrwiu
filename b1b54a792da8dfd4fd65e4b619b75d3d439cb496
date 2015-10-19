@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39de7e5b_65ce4aba",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "Same comment as previous patch: maybe track the position rather than frequency.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 1
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99f3ea1a_c7a394ef",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "No spaces at the beginning of lines.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d90802ae_32376d15",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "Might be easier to use u64 instead of unsigned long long everywhere.",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79fd56bf_ae441631",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "Use complete sentences in comments (here and below).",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 39
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9ec2e3d_6e909fd7",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "Multi-line comment style is:\n\n/*\n * blah blah blah\n */",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 53
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f26ee4_c4dbbc00",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "If it\u0027s obvious what the code is doing, there\u0027s no need for a comment.",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 27
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9ec2e3d_8eefe36e",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be possible.",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 9
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39de7e5b_a5cb12aa",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "IS_ERR_OR_NULL",
+      "range": {
+        "startLine": 220,
+        "startChar": 5,
+        "endLine": 220,
+        "endChar": 25
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d90802ae_32608d0c",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "IS_ERR_OR_NULL",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 15
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39de7e5b_05bd4612",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "Where does this get freed?",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 10
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b90b4ea8_1fc7ced1",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "Not necessary.",
+      "range": {
+        "startLine": 264,
+        "startChar": 12,
+        "endLine": 264,
+        "endChar": 20
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d90802ae_d2c13163",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "Just declare the local variables at the top so you don\u0027t have to use braces here.",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 2
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39de7e5b_45e90e1a",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-10-19T23:49:10Z",
+      "side": 1,
+      "message": "nit: extra newline",
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
