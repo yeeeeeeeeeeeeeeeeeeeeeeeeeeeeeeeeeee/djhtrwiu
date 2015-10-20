@@ -50,14 +50,28 @@ nvif_notify_put_(struct nvif_notify *notify)
 int
 nvif_notify_put(struct nvif_notify *notify)
 {
-	if (likely(notify->object) &&
-	    test_and_clear_bit(NVIF_NOTIFY_USER, &notify->flags)) {
-		int ret = nvif_notify_put_(notify);
-		if (test_bit(NVIF_NOTIFY_WORK, &notify->flags))
-			flush_work(&notify->work);
-		return ret;
+	int ret;
+
+	if (!likely(notify->object))
+		return 0;
+
+	if (test_bit(NVIF_NOTIFY_REFCNT, &notify->flags)) {
+		ret = atomic_dec_return(&notify->refcnt);
+
+		WARN_ON(ret < 0);
+
+		if (ret != 0)
+			return 0;
+	} else {
+		if (!test_and_clear_bit(NVIF_NOTIFY_USER, &notify->flags))
+			return 0;
 	}
-	return 0;
+
+	ret = nvif_notify_put_(notify);
+	if (test_bit(NVIF_NOTIFY_WORK, &notify->flags))
+		flush_work(&notify->work);
+
+	return ret;
 }
 
 static inline int
@@ -81,9 +95,21 @@ nvif_notify_get_(struct nvif_notify *notify)
 int
 nvif_notify_get(struct nvif_notify *notify)
 {
-	if (likely(notify->object) &&
-	    !test_and_set_bit(NVIF_NOTIFY_USER, &notify->flags))
-		return nvif_notify_get_(notify);
+	if (!likely(notify->object))
+		return 0;
+
+	if (test_bit(NVIF_NOTIFY_REFCNT, &notify->flags)) {
+		int ret = atomic_inc_return(&notify->refcnt);
+
+		WARN_ON(ret < 1);
+
+		if (ret == 1)
+			return nvif_notify_get_(notify);
+	} else {
+		if (!test_and_set_bit(NVIF_NOTIFY_USER, &notify->flags))
+			return nvif_notify_get_(notify);
+	}
+
 	return 0;
 }
 
@@ -91,13 +117,35 @@ static inline int
 nvif_notify_func(struct nvif_notify *notify, bool keep)
 {
 	int ret = notify->func(notify);
-	if (ret == NVIF_NOTIFY_KEEP ||
-	    !test_and_clear_bit(NVIF_NOTIFY_USER, &notify->flags)) {
-		if (!keep)
-			atomic_dec(&notify->putcnt);
-		else
-			nvif_notify_get_(notify);
+
+	if (test_bit(NVIF_NOTIFY_REFCNT, &notify->flags)) {
+		int drop = ret;
+		int count;
+
+		BUG_ON(unlikely(drop < 0));
+
+		count = atomic_sub_return(drop, &notify->refcnt);
+
+		WARN_ON(count < 0);
+
+		if (count != 0) {
+			ret = NVIF_NOTIFY_KEEP;
+		} else {
+			ret = NVIF_NOTIFY_DROP;
+			if (drop != 0)
+				return ret;
+		}
+	} else {
+		if (ret != NVIF_NOTIFY_KEEP &&
+		    test_and_clear_bit(NVIF_NOTIFY_USER, &notify->flags))
+			return ret;
 	}
+
+	if (!keep)
+		atomic_dec(&notify->putcnt);
+	else
+		nvif_notify_get_(notify);
+
 	return ret;
 }
 

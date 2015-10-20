@@ -65,12 +65,8 @@ nouveau_fence_signal(struct nouveau_fence *fence)
 	list_del(&fence->head);
 	rcu_assign_pointer(fence->channel, NULL);
 
-	if (test_bit(FENCE_FLAG_USER_BITS, &fence->base.flags)) {
-		struct nouveau_fence_chan *fctx = nouveau_fctx(fence);
-
-		if (!--fctx->notify_ref)
-			drop = 1;
-	}
+	if (test_bit(FENCE_FLAG_USER_BITS, &fence->base.flags))
+		drop = 1;
 
 	fence_put(&fence->base);
 	return drop;
@@ -148,7 +144,7 @@ nouveau_fence_update(struct nouveau_channel *chan, struct nouveau_fence_chan *fc
 		if ((int)(seq - fence->base.seqno) < 0)
 			break;
 
-		drop |= nouveau_fence_signal(fence);
+		drop += nouveau_fence_signal(fence);
 	}
 
 	return drop;
@@ -160,7 +156,7 @@ nouveau_fence_wait_uevent_handler(struct nvif_notify *notify)
 	struct nouveau_fence_chan *fctx =
 		container_of(notify, typeof(*fctx), notify);
 	unsigned long flags;
-	int ret = NVIF_NOTIFY_KEEP;
+	int ret = 0;
 
 	spin_lock_irqsave(&fctx->lock, flags);
 	if (!list_empty(&fctx->pending)) {
@@ -169,8 +165,7 @@ nouveau_fence_wait_uevent_handler(struct nvif_notify *notify)
 
 		fence = list_entry(fctx->pending.next, typeof(*fence), head);
 		chan = rcu_dereference_protected(fence->channel, lockdep_is_held(&fctx->lock));
-		if (nouveau_fence_update(fence->channel, fctx))
-			ret = NVIF_NOTIFY_DROP;
+		ret = nouveau_fence_update(fence->channel, fctx);
 	}
 	spin_unlock_irqrestore(&fctx->lock, flags);
 
@@ -207,6 +202,7 @@ nouveau_fence_context_new(struct nouveau_channel *chan, struct nouveau_fence_cha
 			 sizeof(struct nvif_notify_uevent_req),
 			 sizeof(struct nvif_notify_uevent_rep),
 			 &fctx->notify);
+	set_bit(NVIF_NOTIFY_REFCNT, &fctx->notify.flags);
 
 	WARN_ON(ret);
 }
@@ -553,13 +549,12 @@ static bool nouveau_fence_enable_signaling(struct fence *f)
 	struct nouveau_fence_chan *fctx = nouveau_fctx(fence);
 	bool ret;
 
-	if (!fctx->notify_ref++)
-		nvif_notify_get(&fctx->notify);
+	nvif_notify_get(&fctx->notify);
 
 	ret = nouveau_fence_no_signaling(f);
 	if (ret)
 		set_bit(FENCE_FLAG_USER_BITS, &fence->base.flags);
-	else if (!--fctx->notify_ref)
+	else
 		nvif_notify_put(&fctx->notify);
 
 	return ret;

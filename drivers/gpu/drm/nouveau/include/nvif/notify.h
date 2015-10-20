@@ -7,8 +7,10 @@ struct nvif_notify {
 
 #define NVIF_NOTIFY_USER 0
 #define NVIF_NOTIFY_WORK 1
+#define NVIF_NOTIFY_REFCNT 2
 	unsigned long flags;
 	atomic_t putcnt;
+	atomic_t refcnt;
 	void (*dtor)(struct nvif_notify *);
 #define NVIF_NOTIFY_DROP 0
 #define NVIF_NOTIFY_KEEP 1
