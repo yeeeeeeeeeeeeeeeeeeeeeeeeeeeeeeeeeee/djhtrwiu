@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b9f26ee4_7b0b8a69",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it applies here.  I confess I don\u0027t fully understand the formula used to estimate ideal frequency based on current load, but it seems that unlike the simple watermark governor, we may jump more than one step here.",
+      "parentUuid": "39de7e5b_65ce4aba",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 1
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99f3ea1a_c7a394ef",
         "filename": "drivers/devfreq/governor_wmark_active.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2015-10-19T23:49:10Z",
       "side": 1,
       "message": "No spaces at the beginning of lines.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b90b4ea8_1ad11cba",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f3ea1a_c7a394ef",
       "range": {
         "startLine": 91,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "39de7e5b_405d7c07",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90802ae_32376d15",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79fd56bf_ae441631",
         "filename": "drivers/devfreq/governor_wmark_active.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2015-10-19T23:49:10Z",
       "side": 1,
       "message": "Use complete sentences in comments (here and below).",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 39
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79d47637_b948da26",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79fd56bf_ae441631",
       "range": {
         "startLine": 154,
         "startChar": 1,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "79fd56bf_713ba393",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ec2e3d_6e909fd7",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 53
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9f26ee4_c4dbbc00",
         "filename": "drivers/devfreq/governor_wmark_active.c",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2015-10-19T23:49:10Z",
       "side": 1,
       "message": "If it\u0027s obvious what the code is doing, there\u0027s no need for a comment.",
+      "range": {
+        "startLine": 194,
+        "startChar": 1,
+        "endLine": 194,
+        "endChar": 27
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39de7e5b_a0df80c3",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9f26ee4_c4dbbc00",
       "range": {
         "startLine": 194,
         "startChar": 1,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "99f3ea1a_d2f7d440",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9ec2e3d_8eefe36e",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 9
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39de7e5b_a5cb12aa",
         "filename": "drivers/devfreq/governor_wmark_active.c",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2015-10-19T23:49:10Z",
       "side": 1,
       "message": "IS_ERR_OR_NULL",
+      "range": {
+        "startLine": 220,
+        "startChar": 5,
+        "endLine": 220,
+        "endChar": 25
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f91146d4_c60e134a",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39de7e5b_a5cb12aa",
       "range": {
         "startLine": 220,
         "startChar": 5,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "99f3ea1a_12f2dc50",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90802ae_32608d0c",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 15
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39de7e5b_05bd4612",
         "filename": "drivers/devfreq/governor_wmark_active.c",
         "patchSetId": 2
@@ -220,6 +436,30 @@
       "writtenOn": "2015-10-19T23:49:10Z",
       "side": 1,
       "message": "Where does this get freed?",
+      "range": {
+        "startLine": 260,
+        "startChar": 1,
+        "endLine": 260,
+        "endChar": 10
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39de7e5b_e04a2840",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39de7e5b_05bd4612",
       "range": {
         "startLine": 260,
         "startChar": 1,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "39de7e5b_c03f2ca0",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b90b4ea8_1fc7ced1",
+      "range": {
+        "startLine": 264,
+        "startChar": 12,
+        "endLine": 264,
+        "endChar": 20
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d90802ae_d2c13163",
         "filename": "drivers/devfreq/governor_wmark_active.c",
         "patchSetId": 2
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "d90802ae_722a851a",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d90802ae_d2c13163",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 2
+      },
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39de7e5b_45e90e1a",
         "filename": "drivers/devfreq/governor_wmark_active.c",
         "patchSetId": 2
@@ -289,6 +577,24 @@
       "writtenOn": "2015-10-19T23:49:10Z",
       "side": 1,
       "message": "nit: extra newline",
+      "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d90802ae_1240e9ce",
+        "filename": "drivers/devfreq/governor_wmark_active.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000315
+      },
+      "writtenOn": "2015-10-20T18:36:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39de7e5b_45e90e1a",
       "revId": "b1b54a792da8dfd4fd65e4b619b75d3d439cb496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
