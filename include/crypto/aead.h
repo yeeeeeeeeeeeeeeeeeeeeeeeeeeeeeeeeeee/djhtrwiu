@@ -16,6 +16,7 @@
 #include <linux/crypto.h>
 #include <linux/kernel.h>
 #include <linux/slab.h>
+#include <linux/version.h>
 
 /**
  *	struct aead_givcrypt_request - AEAD request with IV generation
@@ -29,6 +30,22 @@ struct aead_givcrypt_request {
 
 	struct aead_request areq;
 };
+
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 1, 0)
+/**
+ * aead_request_set_ad - set associated data information
+ * @req: request handle
+ * @assoclen: number of bytes in associated data
+ *
+ * Setting the AD information.  This function sets the length of
+ * the associated data.
+ */
+static inline void aead_request_set_ad(struct aead_request *req,
+					unsigned int assoclen)
+{
+	req->assoclen = assoclen;
+}
+#endif
 
 static inline struct crypto_aead *aead_givcrypt_reqtfm(
 	struct aead_givcrypt_request *req)
