@@ -24,10 +24,11 @@ tsadc: tsadc@ff280000 {
 	interrupts = <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>;
 	clocks = <&cru SCLK_TSADC>, <&cru PCLK_TSADC>;
 	clock-names = "tsadc", "apb_pclk";
-	pinctrl-names = "default";
-	pinctrl-0 = <&otp_out>;
 	resets = <&cru SRST_TSADC>;
 	reset-names = "tsadc-apb";
+	pinctrl-names = "init", "default";
+	pinctrl-0 = <&otp_gpio>;
+	pinctrl-1 = <&otp_out>;
 	#thermal-sensor-cells = <1>;
 	hw-shut-temp = <125000>;
 	tsadc-tshut-mode = <0>;
