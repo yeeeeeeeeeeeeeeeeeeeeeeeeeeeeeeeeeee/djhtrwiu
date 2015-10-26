@@ -76,6 +76,7 @@ void wakeup_source_prepare(struct wakeup_source *ws, const char *name)
 	if (ws) {
 		memset(ws, 0, sizeof(*ws));
 		ws->name = name;
+		ws->dev = NULL;
 	}
 }
 EXPORT_SYMBOL_GPL(wakeup_source_prepare);
