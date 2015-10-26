@@ -229,6 +229,7 @@ static IMG_UINT32 GetStaticPower(IMG_UINT32 voltage, IMG_INT32 temperature)
 	/* convert to mw */
 	do_div(power, 1000);
 
+	pr_info("GetStaticPower %d at Temperature %d\n", power, temperature);
 	return power;
 	#undef NUM_RANGE
 }

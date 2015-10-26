@@ -182,7 +182,9 @@ static IMG_INT32 devfreq_get_dev_status(struct device *dev, struct devfreq_dev_s
 
 	stat->busy_time = sGpuUtilStats.ui64GpuStatActiveHigh;
 	stat->total_time = sGpuUtilStats.ui64GpuStatCumulative;
-
+	pr_info("devfreq_get_dev_status: util %d, busy_time %lu, total_time %lu, frequenecy %lu\n",
+		(int)(stat->busy_time *100 / stat->total_time),
+		stat->busy_time, stat->total_time,stat->current_frequency);
 	return 0;
 }
 
@@ -232,6 +234,14 @@ static PVRSRV_ERROR InitializeOPPTable(struct device *psDev)
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 8, 0))
 		img_devfreq_dev_profile.freq_table[i] = ui32Freq;
 #endif
+	}
+
+	if (1) {
+		int count;
+		rcu_read_lock();
+		count = dev_pm_opp_get_opp_count(psDev);
+		dev_info(psDev, "Check OPP count, %d\n", count);
+		rcu_read_unlock();
 	}
 
 	return PVRSRV_OK;

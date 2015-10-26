@@ -300,6 +300,14 @@ static int devfreq_cooling_get_requested_power(struct thermal_cooling_device *cd
 
 	*power = dyn_power + static_power;
 
+	if(1) {
+		unsigned long load_gpu = status->busy_time * 100;
+
+		do_div(load_gpu, status->total_time);
+		pr_info("thermal: get_request_power: static_power= %d, dynamic_power=%d, power=%d load_gpu=%d\n",
+			static_power, dyn_power, *power, (int)load_gpu);
+	}
+
 	return 0;
 }
 
@@ -319,6 +327,9 @@ static int devfreq_cooling_state2power(struct thermal_cooling_device *cdev,
 	static_power = get_static_power(dfc, freq);
 
 	*power = dfc->power_table[state] + static_power;
+
+	pr_info("thermal: state2power: static_power= %d, dynamic_power=%d, power=%d\n",
+		static_power, dfc->power_table[state], *power);
 	return 0;
 }
 
@@ -354,6 +365,9 @@ static int devfreq_cooling_power2state(struct thermal_cooling_device *cdev,
 
 	*state = i;
 	trace_thermal_power_devfreq_limit(cdev, freq, *state, power);
+
+	pr_info("thermal: power2state: target_freq=%ld,  *state=%ld, power=%d\n",
+		freq, *state, power);
 	return 0;
 }
 
