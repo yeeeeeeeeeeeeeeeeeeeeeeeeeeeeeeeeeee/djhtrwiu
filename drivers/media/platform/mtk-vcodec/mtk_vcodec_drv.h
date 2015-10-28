@@ -23,14 +23,16 @@
 #include <media/v4l2-ioctl.h>
 #include <media/videobuf2-core.h>
 
+#include "vdec_drv_if.h"
 #include "venc_drv_if.h"
 
-#define MTK_VCODEC_MAX_INSTANCES	32
+#define MTK_VCODEC_MAX_INSTANCES	10
 #define MTK_VCODEC_MAX_FRAME_SIZE	0x800000
 #define MTK_VIDEO_MAX_FRAME		32
 #define MTK_MAX_CTRLS			10
 
 #define MTK_VCODEC_DRV_NAME		"mtk_vcodec_drv"
+#define MTK_VCODEC_DEC_NAME		"mtk-vcodec-dec"
 #define MTK_VCODEC_ENC_NAME		"mtk-vcodec-enc"
 
 #define MTK_VENC_IRQ_STATUS_SPS          0x1
@@ -230,6 +232,34 @@ struct mtk_vcodec_pm {
 };
 
 /**
+ * struct mtk_video_buf - Private data related to each VB2 buffer.
+ * @b:			VB2 buffer
+ * @list:			link list
+ * @used:		Output buffer contain decoded frame data
+ * @ready_to_display:	Output buffer not display yet
+ * @nonrealdisplay:	Output buffer is not display frame
+ * @queued_in_vb2:	Output buffer is queue in vb2
+ * @queued_in_v4l2:	Output buffer is in v4l2
+ * @lastframe:		Intput buffer is last buffer - EOS
+ * @frame_buffer:		Decode status of output buffer
+ * @lock:			V4L2 and decode thread should get mutex
+ *			before r/w info in mtk_video_buf
+ */
+struct mtk_video_buf {
+	struct vb2_buffer b;
+	struct list_head list;
+
+	bool used;
+	bool ready_to_display;
+	bool nonrealdisplay;
+	bool queued_in_vb2;
+	bool queued_in_v4l2;
+	bool lastframe;
+	struct vdec_fb frame_buffer;
+	struct mutex lock;
+};
+
+/**
  * struct mtk_video_enc_buf - Private data related to each VB2 buffer.
  * @b:			Pointer to related VB2 buffer.
  * @param_change:	Types of encode parameter change before encode this
@@ -261,6 +291,7 @@ struct mtk_video_enc_buf {
  * @enc_params:		encoding parameters
  * @colorspace:
  *
+ * @h_dec:		decoder handler
  * @h_enc:		encoder handler
  * @picinfo:		store width/height of image and buffer and planes' size for decoder
  *			and encoder
@@ -281,7 +312,9 @@ struct mtk_video_enc_buf {
  * @ctrls:		array of controls, used when adding controls to the
  *			v4l2 control framework
  *
+ * @decode_work:		worker for the decoding
  * @encode_work:	worker for the encoding
+ * @last_decoded_picinfo: 	pic information get from latest decode
  */
 struct mtk_vcodec_ctx {
 	enum mtk_instance_type type;
@@ -297,7 +330,10 @@ struct mtk_vcodec_ctx {
 	struct mutex vb2_mutex;
 	struct mtk_enc_params enc_params;
 
+	unsigned long h_dec;
 	unsigned long h_enc;
+	struct vdec_pic_info picinfo;
+	int dpb_count;
 	int hdr;
 
 	int int_cond;
@@ -308,7 +344,9 @@ struct mtk_vcodec_ctx {
 	struct v4l2_ctrl_handler ctrl_hdl;
 	struct v4l2_ctrl *ctrls[MTK_MAX_CTRLS];
 
+	struct work_struct decode_work;
 	struct work_struct encode_work;
+	struct vdec_pic_info last_decoded_picinfo;
 
 #if MTK_V4L2_BENCHMARK
 	unsigned int total_enc_dec_cnt;
@@ -333,8 +371,10 @@ struct mtk_vcodec_ctx {
 /**
  * struct mtk_vcodec_dev - driver data
  * @v4l2_dev:		V4L2 device to register video devices for.
+ * @vfd_dec:		Video device for decoder.
  * @vfd_enc:		Video device for encoder.
  *
+ * @m2m_dev_dec:	m2m device for decoder.
  * @m2m_dev_enc:	m2m device for encoder.
  * @plat_dev:		platform device
  * @alloc_ctx:		VB2 allocator context
@@ -348,6 +388,7 @@ struct mtk_vcodec_ctx {
  * @instance_mask:	used to mark which contexts are opened
  * @num_instances:	counter of active MTK Vcodec instances
  *
+ * @decode_workqueue:	decode work queue
  * @encode_workqueue:	encode work queue
  *
  * @int_cond:		used to identify interrupt condition happen
@@ -355,9 +396,11 @@ struct mtk_vcodec_ctx {
  * @dev_mutex:		video_device lock
  * @queue:		waitqueue for waiting for completion of device commands
  *
+ * @dec_irq:		decoder irq resource.
  * @enc_irq:		encoder irq resource.
  * @enc_lt_irq:		encoder lt irq resource.
  *
+ * @dec_mutex:		decoder hardware lock.
  * @enc_mutex:		encoder hardware lock.
  *
  * @pm:			power management control
@@ -365,8 +408,10 @@ struct mtk_vcodec_ctx {
  */
 struct mtk_vcodec_dev {
 	struct v4l2_device	v4l2_dev;
+	struct video_device	*vfd_dec;
 	struct video_device	*vfd_enc;
 
+	struct v4l2_m2m_dev	*m2m_dev_dec;
 	struct v4l2_m2m_dev	*m2m_dev_enc;
 	struct platform_device	*plat_dev;
 	struct vb2_alloc_ctx	*alloc_ctx;
@@ -377,6 +422,7 @@ struct mtk_vcodec_dev {
 	unsigned long	instance_mask[BITS_TO_LONGS(MTK_VCODEC_MAX_INSTANCES)];
 	int			num_instances;
 
+	struct workqueue_struct *decode_workqueue;
 	struct workqueue_struct *encode_workqueue;
 
 	int			int_cond;
@@ -384,15 +430,18 @@ struct mtk_vcodec_dev {
 	struct mutex		dev_mutex;
 	wait_queue_head_t	queue;
 
+	int			dec_irq;
 	int			enc_irq;
 	int			enc_lt_irq;
 
+	struct mutex		dec_mutex;
 	struct mutex		enc_mutex;
 	unsigned long		enter_suspend;
 
 	struct mtk_vcodec_pm	pm;
 	unsigned int		dec_capability;
 	unsigned int		enc_capability;
+	unsigned long		dec_conv;
 };
 
 /**

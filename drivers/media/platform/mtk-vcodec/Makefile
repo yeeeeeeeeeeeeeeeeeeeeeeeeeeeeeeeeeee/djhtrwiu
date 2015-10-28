@@ -2,7 +2,10 @@ obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += mtk_vcodec_intr.o \
 				       mtk_vcodec_util.o \
 				       mtk_vcodec_enc_drv.o \
 				       mtk_vcodec_enc.o \
-				       mtk_vcodec_enc_pm.o
+				       mtk_vcodec_enc_pm.o \
+				       mtk_vcodec_dec_drv.o \
+				       mtk_vcodec_dec.o \
+				       mtk_vcodec_dec_pm.o
 
 obj-$(CONFIG_VIDEO_MEDIATEK_VCODEC) += common/ vp8_enc/ h264_enc/
 

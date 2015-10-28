@@ -1,4 +1,5 @@
 obj-y += \
+    vdec_drv_if.o \
     venc_drv_if.o
 
 ccflags-y += \

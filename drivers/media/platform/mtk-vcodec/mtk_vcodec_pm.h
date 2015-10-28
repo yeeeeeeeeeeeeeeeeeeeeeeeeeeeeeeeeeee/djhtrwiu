@@ -17,9 +17,15 @@
 
 #include "mtk_vcodec_drv.h"
 
+int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *dev);
+void mtk_vcodec_release_dec_pm(struct mtk_vcodec_dev *dev);
 int mtk_vcodec_init_enc_pm(struct mtk_vcodec_dev *dev);
 void mtk_vcodec_release_enc_pm(struct mtk_vcodec_dev *dev);
 
+void mtk_vcodec_dec_pw_on(void);
+void mtk_vcodec_dec_pw_off(void);
+void mtk_vcodec_dec_clock_on(void);
+void mtk_vcodec_dec_clock_off(void);
 void mtk_vcodec_enc_clock_on(void);
 void mtk_vcodec_enc_clock_off(void);
 
