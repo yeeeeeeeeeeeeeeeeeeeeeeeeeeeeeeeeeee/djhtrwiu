@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "760e462a_20d2f051",
+        "filename": "drivers/net/wireless/bcmdhd/wl_cfg80211.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 10064,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2015-10-30T22:28:37Z",
+      "side": 1,
+      "message": "This is unrelated to the change but this function always returns a success code. I think if things fail we should eventually return an appropriate error code and make sure callers are checking it. Other wise, this function is as good as it is with a \"void\" return type.",
+      "revId": "9afb1a3afb76f88d549f0ec4dbc4a3e94f2b172f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
