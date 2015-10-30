@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5625c29e_ca4473fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1139124
+      },
+      "writtenOn": "2015-10-30T21:49:57Z",
+      "side": 1,
+      "message": "nice writeup, plagiarized.",
+      "parentUuid": "5625c29e_4a1ce3a6",
+      "revId": "ef8a7c6139609ef72993566b853d5a657625f2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "161fca56_23e8b432",
         "filename": "drivers/net/wireless/bcmdhd/wl_cfg80211.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2015-10-30T20:18:20Z",
       "side": 1,
       "message": "nit: extra space\n\nShould the caller just check cfg-\u003eiface_cnt twice instead of relying on the callee to return it?",
+      "revId": "ef8a7c6139609ef72993566b853d5a657625f2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760e462a_e0b0784c",
+        "filename": "drivers/net/wireless/bcmdhd/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10046,
+      "author": {
+        "id": 1139124
+      },
+      "writtenOn": "2015-10-30T21:49:57Z",
+      "side": 1,
+      "message": "good idea, done",
+      "parentUuid": "161fca56_23e8b432",
       "revId": "ef8a7c6139609ef72993566b853d5a657625f2e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
