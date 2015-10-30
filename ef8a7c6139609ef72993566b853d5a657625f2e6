@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5625c29e_4a1ce3a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-10-30T20:18:20Z",
+      "side": 1,
+      "message": "Nit: long lines (you probably want to wrap around 74 chars or so)\n\ns/Fixed/Fix/\n\nWe usually provide a slightly more detailed description, e.g.\n\nThe void * argument to wl_cfg80211_netdev_notifier_call() is a struct netdev_notifier_info, not a struct net_device.  This results in wl_dealloc_netinfo() being called with a pointer that cannot possibly exist in the net_device list (cfg-\u003enet_list).  wl_dealloc_netinfo() silently fails to delete the unregistered net_device from cfg-\u003enet_list; subsequently the stale pointer to the freed net_device is used, resulting in a kernel crash.\n\nFix this by passing the correct pointer to wl_dealloc_netinfo(), and print a warning if we call wl_dealloc_netinfo() but the unregistered interface is not found in the list.",
+      "revId": "ef8a7c6139609ef72993566b853d5a657625f2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_23e8b432",
+        "filename": "drivers/net/wireless/bcmdhd/wl_cfg80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10046,
+      "author": {
+        "id": 1123084
+      },
+      "writtenOn": "2015-10-30T20:18:20Z",
+      "side": 1,
+      "message": "nit: extra space\n\nShould the caller just check cfg-\u003eiface_cnt twice instead of relying on the callee to return it?",
+      "revId": "ef8a7c6139609ef72993566b853d5a657625f2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
