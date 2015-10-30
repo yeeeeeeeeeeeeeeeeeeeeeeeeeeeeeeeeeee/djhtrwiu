@@ -623,7 +623,7 @@ wl_alloc_netinfo(struct bcm_cfg80211 *cfg, struct net_device *ndev,
 	}
 	return err;
 }
-static inline void
+static inline u32
 wl_dealloc_netinfo(struct bcm_cfg80211 *cfg, struct net_device *ndev)
 {
 	struct net_info *_net_info, *next;
@@ -635,6 +635,7 @@ wl_dealloc_netinfo(struct bcm_cfg80211 *cfg, struct net_device *ndev)
 			kfree(_net_info);
 		}
 	}
+	return cfg->iface_cnt;
 
 }
 static inline void
