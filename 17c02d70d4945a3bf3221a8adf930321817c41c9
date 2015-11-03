@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36204e91_edd62072",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2015-11-03T08:19:54Z",
+      "side": 1,
+      "message": "This patch is months old, was it discussed more recently/ever somewhere? I only found this: http://thread.gmane.org/gmane.linux.kernel.mmc/31997 (and it was already painful to find - managing patches by email feels so outdated...)",
+      "revId": "17c02d70d4945a3bf3221a8adf930321817c41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
