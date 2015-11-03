@@ -110,13 +110,29 @@ static void tegra_dc_stats_reset(struct tegra_dc_stats *stats)
 static void tegra_dc_clk_enable(struct tegra_dc *dc, bool enable)
 {
 	int err;
+	unsigned long flags;
+	bool clk_enabled;
+
+	WARN_ON(spin_is_locked(&dc->lock));
+
+	if (dc->clk_enabled == enable)
+		return;
+
+	spin_lock_irqsave(&dc->lock, flags);
+	clk_enabled = dc->clk_enabled;
+	dc->clk_enabled = enable;
+	spin_unlock_irqrestore(&dc->lock, flags);
 
 	if (enable) {
-		err = clk_prepare_enable(dc->clk);
-		if (err < 0) {
-			dev_err(dc->dev,
-				"failed to enable dc clock: %d\n", err);
-			return;
+		if (dc->dpms == DRM_MODE_DPMS_STANDBY)
+			tegra_dvfs_set_rate(dc->clk, dc->clk_save);
+		else {
+			err = clk_prepare_enable(dc->clk);
+			if (err < 0) {
+				dev_err(dc->dev,
+					"failed to enable dc clock: %d\n", err);
+				return;
+			}
 		}
 
 		if (dc->emc_clk) {
@@ -139,7 +155,10 @@ static void tegra_dc_clk_enable(struct tegra_dc *dc, bool enable)
 			}
 		}
 	} else {
-		clk_disable_unprepare(dc->clk);
+		if (dc->dpms == DRM_MODE_DPMS_STANDBY)
+			tegra_dvfs_set_rate(dc->clk, 153600000);
+		else
+			clk_disable_unprepare(dc->clk);
 		if (dc->emc_clk)
 			clk_disable_unprepare(dc->emc_clk);
 		if (dc->emc_la_clk)
@@ -152,6 +171,35 @@ err_emc_la_clk:
 	clk_disable_unprepare(dc->emc_clk);
 err_emc_clk:
 	clk_disable_unprepare(dc->clk);
+
+	spin_lock_irqsave(&dc->lock, flags);
+	dc->clk_enabled = clk_enabled;
+	spin_unlock_irqrestore(&dc->lock, flags);
+}
+
+void tegra_dc_exit_standby(struct drm_atomic_state *state)
+{
+	struct drm_crtc *crtc;
+	struct drm_crtc_state *crtc_state;
+	struct tegra_dc *dc;
+	int i;
+	struct tegra_dc_state *dc_state;
+	int ret;
+
+	for_each_crtc_in_state(state, crtc, crtc_state, i) {
+		dc = to_tegra_dc(crtc);
+		dc_state = to_dc_state(dc->base.state);
+		if (!dc_state->nc_mode)
+			continue;
+
+		if (dc->dpms == DRM_MODE_DPMS_STANDBY) {
+			if (!dc->vblank_enabled)
+				tegra_dc_enable_vblank(dc);
+			ret = wait_event_interruptible(
+				dc->start_waitqueue,
+				dc->dpms != DRM_MODE_DPMS_STANDBY);
+		}
+	}
 }
 
 /*
@@ -1234,10 +1282,19 @@ void tegra_dc_enable_vblank(struct tegra_dc *dc)
 
 	spin_lock_irqsave(&dc->lock, flags);
 
-	dc->vblank_enabled = true;
+	if (!dc->vblank_enabled) {
+		dc->vblank_enabled = true;
+		if (!dc->clk_enabled &&
+			dc->dpms == DRM_MODE_DPMS_STANDBY) {
+			wake_up(&dc->standby_waitqueue);
+			goto out;
+		}
+	}
+
 	if (dc->soc->has_powergate && dc->dpms != DRM_MODE_DPMS_OFF)
 		tegra_dc_enable_vblank_impl(dc);
 
+out:
 	spin_unlock_irqrestore(&dc->lock, flags);
 }
 
@@ -1256,8 +1313,11 @@ void tegra_dc_disable_vblank(struct tegra_dc *dc)
 		value &= ~VBLANK_INT;
 	tegra_dc_writel(dc, value, DC_CMD_INT_MASK);
 
-	if (state->nc_mode && dc->dpms == DRM_MODE_DPMS_ON)
+	if (state->nc_mode && dc->dpms == DRM_MODE_DPMS_ON) {
 		tegra_dc_dpms(dc, DRM_MODE_DPMS_STANDBY);
+		dc->wait_timeout = 100;
+		schedule_work(&dc->standby_work);
+	}
 
 	spin_unlock_irqrestore(&dc->lock, flags);
 }
@@ -1538,6 +1598,8 @@ static void tegra_dc_commit_state(struct tegra_dc *dc,
 		 */
 		tegra_dvfs_set_rate(dc->clk, crtc_state->adjusted_mode.clock * 1000);
 	}
+
+	dc->clk_save = tegra_dvfs_get_rate(dc->clk);
 }
 
 static void tegra_dc_init_hw(struct tegra_dc *dc)
@@ -2384,6 +2446,49 @@ void tegra_dc_force_update(struct drm_crtc *crtc)
 			DC_CMD_STATE_CONTROL);
 	drm_crtc_wait_one_vblank(crtc);
 	drm_crtc_vblank_put(crtc);
+}
+
+static void tegra_dc_standby_work(struct work_struct *work)
+{
+	struct tegra_dc *dc =
+		container_of(work, struct tegra_dc, standby_work);
+	int ret;
+	unsigned long flags;
+	struct drm_device *drm = dc->base.dev;
+	struct tegra_drm *tegra = drm->dev_private;
+
+
+	ret = wait_event_interruptible_timeout(dc->standby_waitqueue,
+		dc->vblank_enabled && (dc->dpms == DRM_MODE_DPMS_STANDBY),
+			dc->wait_timeout);
+
+	if (ret == 0) {
+		/*
+		 * Timeout before vblank is enabled
+		 * It may occur during a tegra commit, so we should
+		 * get the commit.lock
+		 */
+		mutex_lock(&tegra->commit.lock);
+		if (!dc->vblank_enabled && dc->dpms == DRM_MODE_DPMS_STANDBY) {
+			dc->wait_timeout = INT_MAX;
+			schedule_work(&dc->standby_work);
+			tegra_dc_clk_enable(dc, false);
+		}
+		mutex_unlock(&tegra->commit.lock);
+	} else if (ret > 0) {
+		/*
+		 * vblank is enabled
+		 */
+		tegra_dc_clk_enable(dc, true);
+		spin_lock_irqsave(&dc->lock, flags);
+
+		if (dc->soc->has_powergate && dc->dpms != DRM_MODE_DPMS_OFF)
+			tegra_dc_enable_vblank_impl(dc);
+
+		wake_up(&dc->start_waitqueue);
+		spin_unlock_irqrestore(&dc->lock, flags);
+	} else
+		DRM_ERROR("failed to wait for exiting or entering standby\n");
 }
 
 static int tegra_dc_show_regs(struct seq_file *s, void *data)
@@ -3292,6 +3397,11 @@ static int tegra_dc_probe(struct platform_device *pdev)
 	dc->syncpt = host1x_syncpt_request(&pdev->dev, flags);
 	if (!dc->syncpt)
 		dev_warn(&pdev->dev, "failed to allocate syncpoint\n");
+
+	dc->clk_enabled = true;
+	init_waitqueue_head(&dc->standby_waitqueue);
+	init_waitqueue_head(&dc->start_waitqueue);
+	INIT_WORK(&dc->standby_work, tegra_dc_standby_work);
 
 	platform_set_drvdata(pdev, dc);
 
