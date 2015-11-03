@@ -16,6 +16,24 @@
       "revId": "17c02d70d4945a3bf3221a8adf930321817c41c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "161fca56_000da3bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-11-03T17:32:33Z",
+      "side": 1,
+      "message": "I can\u0027t find any discussion of it either...",
+      "parentUuid": "36204e91_edd62072",
+      "revId": "17c02d70d4945a3bf3221a8adf930321817c41c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
