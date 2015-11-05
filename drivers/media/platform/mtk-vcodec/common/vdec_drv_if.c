@@ -24,6 +24,7 @@
 
 #include "vdec_drv_base.h"
 #include "vdec_drv_if.h"
+#include "vdec_h264_if.h"
 
 int vdec_if_create(void *ctx, unsigned int fourcc, unsigned long *handle)
 {
@@ -44,6 +45,8 @@ int vdec_if_create(void *ctx, unsigned int fourcc, unsigned long *handle)
 
 	switch (fourcc) {
 	case V4L2_PIX_FMT_H264:
+		h_vdec->dec_if = get_h264_dec_comm_if();
+		break;
 	case V4L2_PIX_FMT_VP8:
 	case V4L2_PIX_FMT_VP9:
 	default:
