@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "b686fe2b_72a909a0",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T02:45:48Z",
+      "side": 1,
+      "message": "this is very confusing.  Is this a binding for a generic codec, or for the encoder?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "274da85365d2b97de8ed02223b117b6cd80108e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d69a9277_1cf0daf7",
         "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
         "patchSetId": 11
