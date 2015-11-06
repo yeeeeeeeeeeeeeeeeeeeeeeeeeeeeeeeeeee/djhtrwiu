@@ -71,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "76a726c0_58afccbe",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec-vpu.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T02:54:08Z",
+      "side": 1,
+      "message": "You should also give an example about how a vpu *user* would reference the vpu phandle.\n\nIn fact, I think \"vpu\" here is really not a device at all, but a communication interface that provides \u0027channels\u0027 to various codecs.\n\nAs such, you will probably want to publish a list of \"provided\" channels (one for each possible supported codec) as a list of defines (in a header file included with this binding).\n\nThen, for each codec device, in its dt binding, it would specify something like:\n\n mediatek,vpu \u003d \u003c\u0026vpu \u003cvpu-channel\u003e\u003e;",
+      "revId": "274da85365d2b97de8ed02223b117b6cd80108e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b686fe2b_72a909a0",
         "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
         "patchSetId": 11
@@ -82,6 +99,30 @@
       "writtenOn": "2015-11-06T02:45:48Z",
       "side": 1,
       "message": "this is very confusing.  Is this a binding for a generic codec, or for the encoder?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "274da85365d2b97de8ed02223b117b6cd80108e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d69a9277_4fa462c9",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T02:54:08Z",
+      "side": 1,
+      "message": "Thinking more, this should really be the binding for a generic codec, of which the MT8173 has several.",
+      "parentUuid": "b686fe2b_72a909a0",
       "range": {
         "startLine": 3,
         "startChar": 0,
@@ -110,6 +151,29 @@
         "startChar": 0,
         "endLine": 26,
         "endChar": 53
+      },
+      "revId": "274da85365d2b97de8ed02223b117b6cd80108e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36892e3b_82cb8823",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T02:54:08Z",
+      "side": 1,
+      "message": "No, the clock names should be from the perspective of the codec.  What do these clocks *do*.  They should not just be the names of the clock source.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 39
       },
       "revId": "274da85365d2b97de8ed02223b117b6cd80108e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
