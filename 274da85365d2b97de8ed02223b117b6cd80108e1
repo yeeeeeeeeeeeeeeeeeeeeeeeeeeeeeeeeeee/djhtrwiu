@@ -274,6 +274,30 @@
       "revId": "274da85365d2b97de8ed02223b117b6cd80108e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6923665_aab21a0a",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T06:52:50Z",
+      "side": 1,
+      "message": "Once you separate the codecs, then these clocks should be named something like axi or ahb and core, or something like that describing their function for codec.",
+      "parentUuid": "b620be2e_f98d371a",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "274da85365d2b97de8ed02223b117b6cd80108e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
