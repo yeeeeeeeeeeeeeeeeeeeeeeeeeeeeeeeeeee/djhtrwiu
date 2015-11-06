@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b686fe2b_2bef1871",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/wmi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 5875,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2015-11-06T23:06:00Z",
+      "side": 1,
+      "message": "this did not exist in original patch.\nis this needed ?",
+      "revId": "421cbf3e981befa59721dc6f0cc168afbe8c55b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
