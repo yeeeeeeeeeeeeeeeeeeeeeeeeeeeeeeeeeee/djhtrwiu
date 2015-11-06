@@ -24,7 +24,6 @@ struct mtk_crtc_state {
 	struct				drm_crtc_state base;
 	struct drm_pending_vblank_event	*event;
 
-	unsigned int			pending_update;
 	bool				pending_needs_vblank;
 
 	bool				pending_config;

@@ -92,16 +92,12 @@ static void mtk_drm_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct mtk_crtc_ddp_context *ctx = mtk_crtc->ctx;
 	struct mtk_crtc_state *state = to_mtk_crtc_state(mtk_crtc->base.state);
-	unsigned int i;
 
 	drm_handle_vblank(ctx->drm_dev, ctx->pipe);
 	if (state->pending_needs_vblank) {
 
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
 		state->pending_needs_vblank = false;
-
-		for (i = 0; i < OVL_LAYER_NR; i++)
-			mtk_plane_finish_page_flip(&ctx->planes[i]);
 	}
 }
 
@@ -324,7 +320,7 @@ void mtk_drm_crtc_check_flush(struct drm_crtc *crtc)
 	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	if (mtk_crtc->do_flush && !state->pending_update) {
+	if (mtk_crtc->do_flush) {
 		if (state->event)
 			state->pending_needs_vblank = true;
 		mtk_drm_crtc_commit(crtc);

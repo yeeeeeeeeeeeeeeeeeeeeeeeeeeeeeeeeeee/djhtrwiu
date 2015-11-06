@@ -23,15 +23,8 @@ struct mtk_drm_gem_obj;
 
 struct mtk_drm_plane {
 	struct drm_plane		base;
-	struct drm_crtc			*crtc;
 	unsigned int			idx;
 	unsigned int			disp_size;
-
-	struct mtk_drm_gem_obj		*flip_obj;
-	unsigned			fence_context;
-	atomic_t			fence_seqno;
-	struct drm_reservation_cb	rcb;
-	struct fence			*pending_fence;
 };
 
 static inline struct mtk_drm_plane *to_mtk_plane(struct drm_plane *plane)
@@ -39,7 +32,6 @@ static inline struct mtk_drm_plane *to_mtk_plane(struct drm_plane *plane)
 	return container_of(plane, struct mtk_drm_plane, base);
 }
 
-void mtk_plane_finish_page_flip(struct mtk_drm_plane *mtk_plane);
 int mtk_plane_init(struct drm_device *dev, struct mtk_drm_plane *mtk_plane,
 		   unsigned long possible_crtcs, enum drm_plane_type type,
 		   unsigned int zpos, unsigned int max_plane);
