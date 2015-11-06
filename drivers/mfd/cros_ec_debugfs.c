@@ -101,8 +101,10 @@ static void cros_ec_console_log_work(struct work_struct *__work)
 			debug_info->log_may_have_dropped = true;
 			break;
 		}
+		mutex_unlock(&debug_info->log_mutex);
 
 		memset(log_buffer, '\0', log_buffer_size);
+		msleep(10);
 		ret = cros_ec_cmd_xfer(ec->ec_dev, &read_msg);
 		if (ret < 0) {
 			dev_err(ec->dev, "EC communication failed\n");
@@ -118,6 +120,8 @@ static void cros_ec_console_log_work(struct work_struct *__work)
 		if (log_buffer[0] == '\0')
 			break;
 
+		mutex_lock(&debug_info->log_mutex);
+		buf_space = CIRC_SPACE(cb->head, cb->tail, LOG_SIZE);
 		idx = 0;
 		while (log_buffer[idx] != '\0' &&
 		       idx < log_buffer_size &&
@@ -145,40 +149,53 @@ static int cros_ec_console_log_show(struct seq_file *m, void *data)
 {
 	struct cros_ec_debugfs *debug_info = m->private;
 	struct circ_buf *cb = &debug_info->log_buffer;
-	int to_write;
-	int bytes_written;
-	int ret;
+	int to_write, new_tail, to_end;
+	int bytes_written = 0;
+	int ret = 0;
+	char err[80];
 
 	mutex_lock(&debug_info->log_mutex);
 	wait_event_cmd(debug_info->log_wq,
 		       CIRC_CNT(cb->head, cb->tail, LOG_SIZE),
 		       mutex_unlock(&debug_info->log_mutex),
 		       mutex_lock(&debug_info->log_mutex));
+	while (1) {
+		to_write = CIRC_CNT(cb->head, cb->tail, LOG_SIZE);
+		if (to_write == 0)
+			break;
+		to_end = CIRC_CNT_TO_END(cb->head, cb->tail, LOG_SIZE);
+		new_tail = cb->head;
+		mutex_unlock(&debug_info->log_mutex);
+		ret = seq_write(m, cb->buf + cb->tail, to_end);
+		if (ret < 0)
+			goto error;
+		bytes_written += ret;
+		to_write -= ret;
 
-	to_write = CIRC_CNT_TO_END(cb->head, cb->tail, LOG_SIZE);
-	ret = seq_write(m, cb->buf + cb->tail, to_write);
-	if (ret < 0)
-		goto error;
-	bytes_written = ret;
+		if (to_write == 0)
+			continue;
 
-	if (cb->head >= cb->tail)
-		goto out;
+		ret = seq_write(m, cb->buf, to_write);
+		if (ret < 0)
+			goto error;
+		bytes_written += ret;
+		mutex_lock(&debug_info->log_mutex);
+		cb->tail = new_tail;
+	}
 
-	ret = seq_write(m, cb->buf, cb->head);
-	if (ret < 0)
-		goto error;
-	ret += bytes_written;
-
-out:
 	if (debug_info->log_may_have_dropped) {
 		seq_puts(m, LOG_DROPPED_MESSAGE);
 		debug_info->log_may_have_dropped = false;
 	}
 
-	WARN_ON(ret != CIRC_CNT(cb->head, cb->tail, LOG_SIZE));
-	cb->tail = cb->head;
+	mutex_unlock(&debug_info->log_mutex);
+	return bytes_written;
 
 error:
+	mutex_lock(&debug_info->log_mutex);
+	sprintf(err, "Unable to read: %d - %d", cb->tail, cb->head);
+	seq_puts(m, err);
+	cb->tail = cb->head;
 	mutex_unlock(&debug_info->log_mutex);
 	return ret;
 }
