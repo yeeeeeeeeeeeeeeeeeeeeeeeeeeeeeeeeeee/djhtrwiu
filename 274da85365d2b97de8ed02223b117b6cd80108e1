@@ -206,6 +206,30 @@
     },
     {
       "key": {
+        "uuid": "b686fe2b_52c885a1",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-11-06T06:49:31Z",
+      "side": 1,
+      "message": "The devicetree defines hardware, not the software stack.  You have two separate codecs here, which should be described by two dt nodes.\n\nHow the platform devices are then exposed to userspace is a separate issue.  It sounds like this is a good use case for the component framework - the \"v4l2 device file\" would be created by the master v4l2 devices, which uses the component interface to bind its slave codec \"sub-devices\".\n\nIf you need help architecting this, I recommend talking to PTX.Phillip, who has done something similar for the MTK DRM driver.",
+      "parentUuid": "76a726c0_c76d99dc",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "revId": "274da85365d2b97de8ed02223b117b6cd80108e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36892e3b_82cb8823",
         "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
         "patchSetId": 11
