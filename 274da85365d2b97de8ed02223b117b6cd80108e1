@@ -135,6 +135,30 @@
     },
     {
       "key": {
+        "uuid": "d683721b_84fe3a21",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-06T06:03:00Z",
+      "side": 1,
+      "message": "Yes. This is generic codec for encoder and decoder",
+      "parentUuid": "d69a9277_4fa462c9",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "274da85365d2b97de8ed02223b117b6cd80108e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d69a9277_1cf0daf7",
         "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
         "patchSetId": 11
@@ -158,6 +182,30 @@
     },
     {
       "key": {
+        "uuid": "76a726c0_c76d99dc",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-06T06:03:00Z",
+      "side": 1,
+      "message": "venc \u0026 venc_lt, one is for h264, one is for vp8.\nUser space open device first before decide which format it want to encode.\nWe need to figure out how to make this work if we separate it to two device node.",
+      "parentUuid": "d69a9277_1cf0daf7",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 53
+      },
+      "revId": "274da85365d2b97de8ed02223b117b6cd80108e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36892e3b_82cb8823",
         "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
         "patchSetId": 11
@@ -169,6 +217,30 @@
       "writtenOn": "2015-11-06T02:54:08Z",
       "side": 1,
       "message": "No, the clock names should be from the perspective of the codec.  What do these clocks *do*.  They should not just be the names of the clock source.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 39
+      },
+      "revId": "274da85365d2b97de8ed02223b117b6cd80108e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b620be2e_f98d371a",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-vcodec.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1134114
+      },
+      "writtenOn": "2015-11-06T06:03:00Z",
+      "side": 1,
+      "message": "vcodecpll_370p5_ck is source of venc_lt_sel.\nIs it ok rename it to venc_lt_src?",
+      "parentUuid": "36892e3b_82cb8823",
       "range": {
         "startLine": 55,
         "startChar": 0,
