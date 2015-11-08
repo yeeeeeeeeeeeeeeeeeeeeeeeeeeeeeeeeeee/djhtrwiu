@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b66efe78_c96f3106",
+        "filename": "include/drm/panel/panel-jdi-lpm102a188a.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1124359
+      },
+      "writtenOn": "2015-11-08T01:45:12Z",
+      "side": 1,
+      "message": "This should be 0xB0",
+      "range": {
+        "startLine": 36,
+        "startChar": 49,
+        "endLine": 36,
+        "endChar": 53
+      },
+      "revId": "c20207adcac4a0ce0b5ff4146f22dd68d994e4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
