@@ -2587,7 +2587,8 @@ static irqreturn_t exynos3250_jpeg_irq(int irq, void *dev_id)
 				EXYNOS3250_RDMA_DONE |
 				EXYNOS3250_RESULT_STAT))
 		payload_size = exynos3250_jpeg_compressed_size(jpeg->regs);
-	else if (interrupt_timeout)
+	else if (interrupt_timeout ||
+			(jpeg->irq_status & EXYNOS3250_STREAM_STAT))
 		state = VB2_BUF_STATE_ERROR;
 	else
 		goto exit_unlock;
