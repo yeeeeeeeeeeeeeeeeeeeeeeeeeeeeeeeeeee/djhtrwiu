@@ -49,6 +49,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/pm_opp.h>
 #include <linux/thermal.h>
 
+#include "pvrversion.h"
 #include "physheap.h"
 #include "pvrsrv_device.h"
 #include "rgxdevice.h"
@@ -57,7 +58,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "mt8173_mfgsys.h"
 
 #define SYS_RGX_ACTIVE_POWER_LATENCY_MS 100
+#if PVRVERSION_MIN < 7
 #define RGX_HW_SYSTEM_NAME "RGX HW"
+#endif
 #define RGX_HW_CORE_CLOCK_SPEED 395000000
 
 /* Setup RGX specific timing data */
@@ -127,14 +130,27 @@ static PHYS_HEAP_FUNCTIONS gsPhysHeapFuncs = {
 	.pfnDevPAddrToCpuPAddr = UMAPhysHeapDevPAddrToCpuPAddr,
 };
 
+#if PVRVERSION_MIN >= 7
+static PHYS_HEAP_REGION gsPhysHeapRegion = {
+	.sStartAddr.uiAddr = 0,
+	.uiSize = 0,
+};
+#endif
+
 static PHYS_HEAP_CONFIG gsPhysHeapConfig = {
 	.ui32PhysHeapID = 0,
 	.pszPDumpMemspaceName = "SYSMEM",
 	.eType = PHYS_HEAP_TYPE_UMA,
 	.psMemFuncs = &gsPhysHeapFuncs,
+#if PVRVERSION_MIN >= 7
+	.pasRegions = &gsPhysHeapRegion,
+	.ui32NumOfRegions = 1,
+#else
 	.sStartAddr.uiAddr = 0,
 	.uiSize = 0,
+#endif
 };
+
 
 static PVRSRV_ERROR MTKSysDevPrePowerState(
 		PVRSRV_DEV_POWER_STATE eNewPowerState,
@@ -358,7 +374,9 @@ static int SetupDVFSInfo(struct device *dev, PVRSRV_DVFS *hDVFS)
 	return 0;
 }
 
+#if PVRVERSION_MIN < 7
 static
+#endif
 PVRSRV_ERROR SysDevInit(void *pvOSDevice, PVRSRV_DEVICE_CONFIG **ppsDevConfig)
 {
 	struct platform_device *pDevice = pvOSDevice;
@@ -371,9 +389,23 @@ PVRSRV_ERROR SysDevInit(void *pvOSDevice, PVRSRV_DEVICE_CONFIG **ppsDevConfig)
 		return PVRSRV_ERROR_INIT_FAILURE;
 	}
 
+	/* Make sure everything we don't care about is set to 0 */
+	memset(&gsDevice,0,sizeof(gsDevice));
+
 	/* Setup RGX device */
 	gsDevice.eDeviceType = PVRSRV_DEVICE_TYPE_RGX;
+#if PVRVERSION_MIN >= 7
+	gsDevice.pszName    = "mt8173";
+	gsDevice.pszVersion = NULL;
+#else
 	gsDevice.pszName = "RGX";
+#endif
+
+#if PVRVERSION_MIN >= 7
+	/* Device's physical heaps */
+	gsDevice.pasPhysHeaps       = &gsPhysHeapConfig;
+	gsDevice.ui32PhysHeapCount  = 1;
+#endif
 
 	gsDevice.ui32IRQ = mfg->rgx_irq;
 	gsDevice.bIRQIsShared = IMG_FALSE;
@@ -409,22 +441,42 @@ PVRSRV_ERROR SysDevInit(void *pvOSDevice, PVRSRV_DEVICE_CONFIG **ppsDevConfig)
 	return PVRSRV_OK;
 }
 
-PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDevice)
+#if PVRVERSION_MIN >= 7
+void SysDevDeInit(PVRSRV_DEVICE_CONFIG *psDevConfig)
 {
-	PVRSRV_ERROR ret;
+	PVR_UNREFERENCED_PARAMETER(psDevConfig);
+}
+#endif
 
+#if PVRVERSION_MIN < 7
+PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig, void *hDevice)
+#else
+PVRSRV_ERROR SysCreateConfigData(PVRSRV_SYSTEM_CONFIG **ppsSysConfig)
+#endif
+{
+#if PVRVERSION_MIN < 7
+	PVRSRV_ERROR ret;
+#endif
+
+	/* Make sure everything we don't care about is set to 0 */
+	memset(&gsSysConfig,0,sizeof(gsSysConfig));
+
+#if PVRVERSION_MIN < 7
 	gsSysConfig.pasPhysHeaps = &gsPhysHeapConfig;
 	gsSysConfig.ui32PhysHeapCount = 1;
 	gsSysConfig.pasPhysHeaps->hPrivData = &gsSysConfig;
+#endif
 
 	gsSysConfig.pui32BIFTilingHeapConfigs = gauiBIFTilingHeapXStrides;
 	gsSysConfig.ui32BIFTilingHeapCount = IMG_ARR_NUM_ELEMS(gauiBIFTilingHeapXStrides);
 
+#if PVRVERSION_MIN < 7
 	gsSysConfig.pszSystemName = RGX_HW_SYSTEM_NAME;
 	gsSysConfig.uiDeviceCount = 1;
 	ret = SysDevInit(hDevice, &gsSysConfig.pasDevices);
 	if (ret != PVRSRV_OK)
 		return ret;
+#endif
 
 	*ppsSysConfig = &gsSysConfig;
 
@@ -436,6 +488,7 @@ void SysDestroyConfigData(PVRSRV_SYSTEM_CONFIG *psSysConfig)
 	PVR_UNREFERENCED_PARAMETER(psSysConfig);
 }
 
+#if PVRVERSION_MIN < 7
 PVRSRV_ERROR SysDebugInfo(PVRSRV_SYSTEM_CONFIG *psSysConfig,
 			  DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf)
 {
@@ -444,6 +497,16 @@ PVRSRV_ERROR SysDebugInfo(PVRSRV_SYSTEM_CONFIG *psSysConfig,
 
 	return PVRSRV_OK;
 }
+#else
+PVRSRV_ERROR SysDebugInfo(PVRSRV_DEVICE_CONFIG *psDevConfig,
+						  DUMPDEBUG_PRINTF_FUNC *pfnDumpDebugPrintf)
+{
+	PVR_UNREFERENCED_PARAMETER(psDevConfig);
+	PVR_UNREFERENCED_PARAMETER(pfnDumpDebugPrintf);
+
+	return PVRSRV_OK;
+}
+#endif
 
 SYS_PHYS_ADDRESS_MASK SysDevicePhysAddressMask(void)
 {

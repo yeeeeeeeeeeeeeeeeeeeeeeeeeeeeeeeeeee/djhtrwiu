@@ -46,6 +46,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include <linux/module.h>
 #include <linux/version.h>
 
+#include "pvrversion.h"
 #include "module_common.h"
 #include "pvr_debug.h"
 #include "pvr_drm.h"
@@ -55,6 +56,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "syscommon.h"
 #include "sysinfo.h"
 #include "mt8173/mt8173_mfgsys.h"
+
+#if PVRVERSION_MIN < 7
+
+#define PVRSRVCommonDriverInit   PVRSRVDriverInit
+#define PVRSRVCommonDriverDeinit PVRSRVDriverDeinit
 
 /*
  * DRVNAME is the name we use to register our driver.
@@ -67,6 +73,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  * This is all module configuration stuff required by the linux kernel.
  */
 MODULE_SUPPORTED_DEVICE(DEVNAME);
+
+#endif
 
 static int PVRSRVDriverRemove(struct platform_device *device);
 static int PVRSRVDriverProbe(struct platform_device *device);
@@ -95,6 +103,7 @@ static struct platform_driver powervr_driver = {
 	.shutdown	= PVRSRVDriverShutdown,
 };
 
+#if PVRVERSION_MIN < 7
 /*!
 ******************************************************************************
 
@@ -147,6 +156,7 @@ void PVRSRVSystemDeInit(struct platform_device *pDevice)
 	PVR_TRACE(("%s (pDevice=%p)", __func__, pDevice));
 	PVRSRVDeInit(pDevice);
 }
+#endif
 
 /*!
 ******************************************************************************
@@ -176,8 +186,10 @@ static int PVRSRVDriverProbe(struct platform_device *pDevice)
 
 	result = drm_platform_init(&sPVRDRMDriver, pDevice);
 
+#if PVRVERSION_MIN < 7
 	if (result == 0)
 		PVRSRVDeviceInit();
+#endif
 
 	return result;
 }
@@ -202,7 +214,9 @@ static int PVRSRVDriverRemove(struct platform_device *pDevice)
 {
 	PVR_TRACE(("%s (pDevice=%p)", __func__, pDevice));
 
+#if PVRVERSION_MIN < 7
 	PVRSRVDeviceDeinit();
+#endif
 	MTKMFGBaseDeInit(&pDevice->dev);
 	drm_put_dev(platform_get_drvdata(pDevice));
 
@@ -303,7 +317,7 @@ static int __init PVRCore_Init(void)
 		return error;
 #endif
 
-	error = PVRSRVDriverInit();
+	error = PVRSRVCommonDriverInit();
 	if (error != 0)
 		return error;
 
@@ -344,7 +358,7 @@ static void __exit PVRCore_Cleanup(void)
 
 	platform_driver_unregister(&powervr_driver);
 
-	PVRSRVDriverDeinit();
+	PVRSRVCommonDriverDeinit();
 
 #if defined(PDUMP)
 	dbgdrv_cleanup();
