@@ -20,8 +20,9 @@
 #include <linux/of_address.h>
 #include <linux/of_irq.h>
 #include <linux/of_platform.h>
+#include <linux/sched.h>
+#include <linux/sizes.h>
 
-#include "mtk_vcodec_util.h"
 #include "mtk_vpu_core.h"
 
 /**

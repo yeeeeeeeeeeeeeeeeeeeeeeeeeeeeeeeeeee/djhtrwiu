@@ -176,7 +176,11 @@ config VIDEO_MEDIATEK_VCODEC
         ---help---
             Mediatek video codec driver for V4L2
 
-source "drivers/media/platform/mtk-vcodec/Kconfig"
+config MEDIATEK_VPU
+	bool "Mediatek Video Processor Unit"
+	---help---
+	    This driver provides downloading firmware vpu and
+	    communicating with vpu.
 
 config VIDEO_MEM2MEM_DEINTERLACE
 	tristate "Deinterlace support"
