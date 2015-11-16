@@ -54,3 +54,5 @@ ccflags-y += -I$(srctree)/drivers/media/i2c
 obj-$(CONFIG_ARCH_MEDIATEK)		+= mtk-vcodec/
 
 obj-$(CONFIG_VIDEO_MEDIATEK_MDP) += mtk-mdp/
+
+obj-$(CONFIG_MEDIATEK_VPU)		+= mtk-vpu/
