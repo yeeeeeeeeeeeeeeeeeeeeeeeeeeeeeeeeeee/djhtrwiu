@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6da7ea7_74dea32d",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_gem.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1133259
+      },
+      "writtenOn": "2015-11-16T21:44:15Z",
+      "side": 1,
+      "message": "The 3rd argument to nouveau_fence_sync() is a boolean stating if the wait should be interruptible.",
+      "range": {
+        "startLine": 1189,
+        "startChar": 39,
+        "endLine": 1189,
+        "endChar": 42
+      },
+      "revId": "6fec244ff7cd93a4ea9a7a64ee2d6075fc09fa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
