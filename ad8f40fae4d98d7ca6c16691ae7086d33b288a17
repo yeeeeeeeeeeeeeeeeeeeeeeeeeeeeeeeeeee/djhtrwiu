@@ -16,6 +16,24 @@
       "revId": "ad8f40fae4d98d7ca6c16691ae7086d33b288a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b2597a9_8f1ae3b9",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-11-18T01:13:25Z",
+      "side": 1,
+      "message": "Its the same value as we had before.  Though I\u0027ve seen boot animation needing more time, but that was another bug related to shader loading time.\nWe can possibly change it, but currently seem good enough.",
+      "parentUuid": "5b816bc7_8a60dbe6",
+      "revId": "ad8f40fae4d98d7ca6c16691ae7086d33b288a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
