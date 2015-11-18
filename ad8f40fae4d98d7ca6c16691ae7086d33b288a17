@@ -34,6 +34,24 @@
       "revId": "ad8f40fae4d98d7ca6c16691ae7086d33b288a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b25eb9e_983fe707",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2015-11-18T04:41:45Z",
+      "side": 1,
+      "message": "It is the same as before *for the pushbuf case* but this change adds a 500ms timeout to a lot of previously timeout-less fences. That\u0027s why I\u0027m asking :)",
+      "parentUuid": "3b2597a9_8f1ae3b9",
+      "revId": "ad8f40fae4d98d7ca6c16691ae7086d33b288a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
