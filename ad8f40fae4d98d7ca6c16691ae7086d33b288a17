@@ -52,6 +52,24 @@
       "revId": "ad8f40fae4d98d7ca6c16691ae7086d33b288a17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b2a4b7b_b68a9a90",
+        "filename": "drivers/gpu/drm/nouveau/nouveau_fence.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1002159
+      },
+      "writtenOn": "2015-11-18T19:08:22Z",
+      "side": 1,
+      "message": "I hasn\u0027t seen any new timeouts after this patch.  Though perhaps this will uncover timeouts that previously took \u003e500ms, in which case we might then choose to investigate why and if it should take \u003e500ms or pick a bigger timeout altogether.",
+      "parentUuid": "5b25eb9e_983fe707",
+      "revId": "ad8f40fae4d98d7ca6c16691ae7086d33b288a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
