@@ -1189,6 +1189,7 @@ nouveau_gem_pushbuf_queue_kthread_fn(void *data)
 					"fence %s [%p] timeout on channel %s\n",
 					fence->name, fence,
 					nvxx_client(chan)->name);
+			sync_fence_put(fence);
 		}
 
 		ret = pm_runtime_get_sync(dev);
@@ -1301,6 +1302,7 @@ nouveau_gem_ioctl_pushbuf_2(struct drm_device *dev, void *data,
 			ret = -EINVAL;
 			goto out_validate;
 		}
+		sync_fence_get(input_fence);
 	}
 
 	fence = kzalloc(sizeof(*fence), GFP_KERNEL);
