@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db847bce_3f2d3569",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-11-19T16:54:01Z",
+      "side": 1,
+      "message": "These messages are only present if you have his patch that adds them, right?  \u003chttps://github.com/mcgrof/fake-firmware-test/blob/next-20150505-fix-use-after-free/force-use-after-free.patch\u003e",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "86cab541bdf5c1514bcb02ba1e4c90190d2f29a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b816bc7_73ee9774",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-11-19T16:54:01Z",
+      "side": 1,
+      "message": "Does a loop of load/unload make it very likely to reproduce?  AKA if you do 1000 loads/unloads will it crash nearly every time?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "86cab541bdf5c1514bcb02ba1e4c90190d2f29a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
