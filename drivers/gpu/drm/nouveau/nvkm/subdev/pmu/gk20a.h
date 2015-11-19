@@ -60,7 +60,8 @@ enum {
 	PMU_STATE_ELPG_BOOTED,	   /* 4  ELPG is initialized */
 	PMU_STATE_LOADING_PG_BUF,  /* 5  Loading PG buf */
 	PMU_STATE_LOADING_ZBC,	   /* 6  Loading ZBC buf */
-	PMU_STATE_STARTED          /* 7  Fully unitialized */
+	PMU_STATE_LATE_INIT,       /* 7  Enabling ELPG */
+	PMU_STATE_STARTED          /* 8  Fully unitialized */
 };
 
 struct pmu_mutex {
