@@ -1970,7 +1970,10 @@ gk20a_pmu_handle_zbc_msg(struct nvkm_pmu *pmu, struct pmu_msg *msg,
 	struct gk20a_pmu_priv *priv = param;
 
 	nv_debug(pmu, "reply ZBC_TABLE_UPDATE\n");
-	schedule_work(&priv->pg_init);
+	if (priv->pmu_state == PMU_STATE_LATE_INIT) {
+		priv->pmu_state = PMU_STATE_STARTED;
+		schedule_work(&priv->pg_init);
+	}
 }
 
 void
@@ -2216,7 +2219,7 @@ gk20a_pmu_setup_hw_enable_elpg(struct nvkm_pmu *pmu)
 	int ret;
 
 	priv->initialized = true;
-	priv->pmu_state = PMU_STATE_STARTED;
+	priv->pmu_state = PMU_STATE_LATE_INIT;
 
 	if (gr->wait_idle) {
 		ret = gr->wait_idle(gr);
