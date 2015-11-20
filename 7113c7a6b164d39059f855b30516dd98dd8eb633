@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db30fb14_c2e78242",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-11-20T18:57:02Z",
+      "side": 1,
+      "message": "The GIC\u0027s interrupt parent is... itself?",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 28
+      },
+      "revId": "7113c7a6b164d39059f855b30516dd98dd8eb633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
