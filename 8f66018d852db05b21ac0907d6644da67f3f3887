@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b5c6f36_10e86510",
+        "filename": "drivers/gpu/drm/tegra/nvdec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2015-11-20T06:03:56Z",
+      "side": 1,
+      "message": "Could we perhaps run nvdec_reset() in a loop 3 times if unsuccessful, instead of creating this function (adding a return value if falcon_boot fails to nvdec_reset())?\n\nIf we need a void return to assign to drm client ops, we can instead wrap nvdec_reset() in a void-returning function, ignoring the return?",
+      "revId": "8f66018d852db05b21ac0907d6644da67f3f3887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
