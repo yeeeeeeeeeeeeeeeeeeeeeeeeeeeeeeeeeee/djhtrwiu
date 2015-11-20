@@ -22,6 +22,30 @@
       "revId": "7113c7a6b164d39059f855b30516dd98dd8eb633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b71b31c_049ed678",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2015-11-20T23:45:33Z",
+      "side": 1,
+      "message": "Yes, this means all the IRQ lines are routed here in finally and not to inherit the global interrupt-parent property. So after this change, all the devices\u0027s IRQ except the arch_timer which has \"interrupt-parent\u003d\u003c\u0026gic\u003e\" are routed to LIC and then GIC.\n\nAnd this makes the LIC driver working again. In the old hierarchy without this fix, all the IRQs are routed to GIC and the LIC was not involved.",
+      "parentUuid": "db30fb14_c2e78242",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 28
+      },
+      "revId": "7113c7a6b164d39059f855b30516dd98dd8eb633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
