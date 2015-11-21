@@ -46,6 +46,30 @@
       "revId": "7113c7a6b164d39059f855b30516dd98dd8eb633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbf69f9c_11a9cc50",
+        "filename": "arch/arm64/boot/dts/tegra/tegra210.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2015-11-21T00:11:55Z",
+      "side": 1,
+      "message": "Oh right... for the interrupts property below.",
+      "parentUuid": "1b71b31c_049ed678",
+      "range": {
+        "startLine": 270,
+        "startChar": 2,
+        "endLine": 270,
+        "endChar": 28
+      },
+      "revId": "7113c7a6b164d39059f855b30516dd98dd8eb633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
