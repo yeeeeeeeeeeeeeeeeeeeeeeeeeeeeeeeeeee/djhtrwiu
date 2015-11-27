@@ -647,11 +647,6 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			status = "disabled";
-
-			flash@0 {
-				compatible = "jedec,spi-nor";
-				reg = <0>;
-			};
 		};
 
 		i2c3: i2c@11010000 {
