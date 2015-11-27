@@ -2921,9 +2921,8 @@ static void sp_show_information(struct anx78xx *anx78xx)
 	if (h_res == 0 || v_res == 0) {
 		refresh = 0;
 	} else {
-		refresh = pclk * 1000;
+		refresh = pclk * 1000000;
 		refresh = refresh / h_res;
-		refresh = refresh * 1000;
 		refresh = refresh / v_res;
 	}
 
