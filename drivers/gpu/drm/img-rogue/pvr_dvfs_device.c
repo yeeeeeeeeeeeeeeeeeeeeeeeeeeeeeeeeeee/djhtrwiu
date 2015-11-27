@@ -192,6 +192,52 @@ static struct devfreq_dev_profile img_devfreq_dev_profile = {
 #endif
 };
 
+#if 1  /* TODO(rufus): merge with other IMG kernels */
+static PVRSRV_ERROR InitializeOPPTable(struct device *dev)
+{
+	int count;
+	unsigned long *freq_table;
+	unsigned long freq;
+	int i;
+
+	/* Start RCU read-side critical section to access device opp_list. */
+	rcu_read_lock();
+	count = dev_pm_opp_get_opp_count(dev);
+	if (count < 0) {
+		dev_err(dev, "Could not fetch OPP count, %d\n", count);
+		rcu_read_unlock();
+		return count;
+	}
+
+	freq_table = devm_kcalloc(dev, count, sizeof(*freq_table), GFP_ATOMIC);
+	if (!freq_table) {
+		rcu_read_unlock();
+		return -ENOMEM;
+	}
+
+	/*
+	 * Iterate over OPP table.
+	 * Iteration 0 finds "opp w/ freq >= 0 Hz".
+	 * Iteration n > 0 finds "opp w/ freq >= (opp[n-1].freq + 1)".
+	 */
+	for (i = 0, freq = 0; i < count; i++, freq++) {
+		struct dev_pm_opp *opp = dev_pm_opp_find_freq_ceil(dev, &freq);
+		unsigned long volt;
+
+		freq_table[i] = freq;
+		volt = dev_pm_opp_get_voltage(opp);
+
+		dev_info(dev, "opp[%d/%d]: (%lu Hz, %lu uV)\n", i + 1, count,
+			 freq, volt);
+	}
+	rcu_read_unlock();
+
+	img_devfreq_dev_profile.freq_table = freq_table;
+	img_devfreq_dev_profile.max_state = count;
+
+	return PVRSRV_OK;
+}
+#else
 static PVRSRV_ERROR InitializeOPPTable(struct device *psDev)
 {
 	IMG_DVFS_DEVICE_CFG	*psDVFSDeviceCfg = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDeviceCfg;
@@ -222,6 +268,7 @@ static PVRSRV_ERROR InitializeOPPTable(struct device *psDev)
 
 	return PVRSRV_OK;
 }
+#endif
 
 PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 {
@@ -234,6 +281,7 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	struct DEVICE_STRUCT	*psLDMDev = (struct DEVICE_STRUCT *) hDevice;
 	struct device		*psDev = &psLDMDev->dev;
 	unsigned long		freq;
+	int			ret;
 
 	for (i = 0; i < psPVRSRVData->ui32RegisteredDevices; i++)
 	{
@@ -247,7 +295,6 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 			psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
 			psDVFSDeviceCfg = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDeviceCfg;
 			psRGXTimingInfo = psRGXData->psRGXTimingInfo;
-			freq = psDVFSDeviceCfg->ui32FreqMin;
 		}
 	}
 	if (gpsDeviceNode == NULL)
@@ -263,6 +310,12 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 		return eError;
 	}
 
+	ret = of_init_opp_table(psDev);
+	if (ret) {
+		PVR_DPF((PVR_DBG_ERROR, "Failed to get opp table from devicetree, %d\n", ret));
+		return PVRSRV_ERROR_INIT_FAILURE;
+	}
+
 	eError = InitializeOPPTable(psDev);
 	if (eError != PVRSRV_OK)
 	{
@@ -270,6 +323,7 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 		return eError;
 	}
 
+	freq = img_devfreq_dev_profile.freq_table[0];
 	rcu_read_lock();
 	opp = OPP_FIND_FREQ_FLOOR(psDev, &freq);
 
@@ -310,8 +364,11 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 		return eError;
 	}
 
-	psDVFSDevice->psDevFreq->min_freq = psDVFSDeviceCfg->ui32FreqMin;
-	psDVFSDevice->psDevFreq->max_freq = psDVFSDeviceCfg->ui32FreqMax;
+	psDVFSDevice->psDevFreq->min_freq =
+			img_devfreq_dev_profile.freq_table[0];
+	psDVFSDevice->psDevFreq->max_freq = img_devfreq_dev_profile.freq_table[
+			img_devfreq_dev_profile.max_state - 1];
+
 
 	ui32Error = devfreq_register_opp_notifier(psDev, psDVFSDevice->psDevFreq);
 	if (ui32Error < 0) {
@@ -355,6 +412,8 @@ void DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	gpsDeviceNode = NULL;
 
 	DeinitGovernor();
+
+	of_free_opp_table(psDev);
 }
 
 PVRSRV_ERROR SuspendDVFS(void)
