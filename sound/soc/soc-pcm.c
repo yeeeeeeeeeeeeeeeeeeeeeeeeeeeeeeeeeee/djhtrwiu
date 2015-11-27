@@ -1413,6 +1413,10 @@ int dpcm_be_dai_startup(struct snd_soc_pcm_runtime *fe, int stream)
 		struct snd_soc_pcm_runtime *be = dpcm->be;
 		struct snd_pcm_substream *be_substream =
 			snd_soc_dpcm_get_substream(be, stream);
+		struct snd_pcm_runtime *runtime;
+		struct snd_soc_pcm_runtime *rtd = be_substream->private_data;
+		struct snd_soc_dai *cpu_dai = rtd->cpu_dai;
+		int i, ret = 0;
 
 		if (!be_substream) {
 			dev_err(be->dev, "ASoC: no backend %s stream\n",
@@ -1441,6 +1445,7 @@ int dpcm_be_dai_startup(struct snd_soc_pcm_runtime *fe, int stream)
 			stream ? "capture" : "playback", be->dai_link->name);
 
 		be_substream->runtime = be->dpcm[stream].runtime;
+		runtime = be_substream->runtime;
 		err = soc_pcm_open(be_substream);
 		if (err < 0) {
 			dev_err(be->dev, "ASoC: BE open failed %d\n", err);
@@ -1453,6 +1458,27 @@ int dpcm_be_dai_startup(struct snd_soc_pcm_runtime *fe, int stream)
 			be->dpcm[stream].state = SND_SOC_DPCM_STATE_CLOSE;
 			goto unwind;
 		}
+
+		/* Check that the codec and cpu DAIs are compatible for BE */
+		soc_pcm_init_runtime_hw(be_substream);
+
+		if (soc_pcm_has_symmetry(be_substream))
+			runtime->hw.info |= SNDRV_PCM_INFO_JOINT_DUPLEX;
+
+		/* Symmetry only applies if we've got an active stream. */
+		if (cpu_dai->active) {
+			ret = soc_pcm_apply_symmetry(be_substream, cpu_dai);
+			if (ret != 0)
+				return err;
+		}
+
+		for (i = 0; i < rtd->num_codecs; i++)
+			if (rtd->codec_dais[i]->active) {
+				ret = soc_pcm_apply_symmetry(be_substream,
+							     rtd->codec_dais[i]);
+				if (ret != 0)
+					return err;
+			}
 
 		be->dpcm[stream].state = SND_SOC_DPCM_STATE_OPEN;
 		count++;
