@@ -60,6 +60,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define OPP_STRUCT opp
 #endif
 
+#if 1  /* TODO(rufus): merge with other IMG kernels */
+#define DEVFREQ_GOVERNOR "simple_ondemand"
+#else
 #if (LINUX_VERSION_CODE >= KERNEL_VERSION(3,8,0))
 #define DEVFREQ_GOVERNOR "img_governor"
 #else
@@ -67,6 +70,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #endif
 
 #include "pvr_dvfs_governor.h"
+
+#endif
 
 #include "pvrsrv_device.h"
 #include "syscommon.h"
@@ -275,6 +280,7 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	RGX_TIMING_INFORMATION	*psRGXTimingInfo = NULL;
 	IMG_DVFS_DEVICE		*psDVFSDevice = NULL;
 	IMG_DVFS_DEVICE_CFG	*psDVFSDeviceCfg = NULL;
+	IMG_DVFS_GOVERNOR_CFG	*psDVFSGovernorCfg = NULL;
 	IMG_UINT32		ui32InitialFreq, ui32InitialVolt, ui32Error, i;
 	PVRSRV_ERROR		eError;
 	struct OPP_STRUCT	*opp;
@@ -294,6 +300,7 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 			gpsDeviceNode = psDeviceNode;
 			psDVFSDevice = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDevice;
 			psDVFSDeviceCfg = &gpsDeviceNode->psDevConfig->sDVFS.sDVFSDeviceCfg;
+			psDVFSGovernorCfg = &psDeviceNode->psDevConfig->sDVFS.sDVFSGovernorCfg;
 			psRGXTimingInfo = psRGXData->psRGXTimingInfo;
 		}
 	}
@@ -347,10 +354,11 @@ PVRSRV_ERROR InitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 
 	psDVFSDeviceCfg->pfnSetVoltage(ui32InitialVolt);
 
-	InitGovernor(psPVRSRVData);
-
+	psDVFSDevice->data.upthreshold = psDVFSGovernorCfg->ui32UpThreshold;
+	psDVFSDevice->data.downdifferential = psDVFSGovernorCfg->ui32DownDifferential;
 	psDVFSDevice->psDevFreq = devm_devfreq_add_device(psDev,
-			&img_devfreq_dev_profile, DEVFREQ_GOVERNOR, NULL);
+			&img_devfreq_dev_profile, DEVFREQ_GOVERNOR,
+			&psDVFSDevice->data);
 	if (IS_ERR(psDVFSDevice->psDevFreq))
 	{
 		PVR_DPF((PVR_DBG_ERROR, "Failed to add as devfreq device %p", psDVFSDevice->psDevFreq));
@@ -410,8 +418,6 @@ void DeinitDVFS(PVRSRV_DATA *psPVRSRVData, void *hDevice)
 	RGXUnregisterGpuUtilStats(psDVFSDevice->hGpuUtilUserDVFS);
 
 	gpsDeviceNode = NULL;
-
-	DeinitGovernor();
 
 	of_free_opp_table(psDev);
 }
