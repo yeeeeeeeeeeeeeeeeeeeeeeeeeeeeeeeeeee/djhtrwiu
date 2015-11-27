@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ba54fc6_53254487",
+        "filename": "include/trace/events/power.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2015-11-27T07:50:25Z",
+      "side": 1,
+      "message": "extra blank line",
+      "revId": "d7c10d1e0f3b611266ff425c2122ac320e6b318f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
