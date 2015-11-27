@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b72f720_5a0fc178",
+        "filename": "sound/soc/codecs/rt5645.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 3231,
+      "author": {
+        "id": 1124569
+      },
+      "writtenOn": "2015-11-27T03:58:52Z",
+      "side": 1,
+      "message": "why clk_disable/enable here, but clk_disable_unprepare/prepare_enable in rt5677?",
+      "range": {
+        "startLine": 3231,
+        "startChar": 2,
+        "endLine": 3231,
+        "endChar": 13
+      },
+      "revId": "f950d756aeaea240d2290069362afe402b710019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
