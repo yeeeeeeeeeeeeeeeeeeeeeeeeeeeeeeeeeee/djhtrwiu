@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b1deb19_ca78b312",
+        "filename": "chromeos/config/arm64/chromiumos-tegra64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2015-12-02T22:39:48Z",
+      "side": 1,
+      "message": "Hmm, are you sure you want this instead of the fmac driver that we use on other devices such as Mickey \u0026 Minnie?  Or is this a stopgap?  Anatol did get the fmac driver to work on Dragon.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "ba32694b68a89f95c5d6ca4ff7e736495bdf516f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
