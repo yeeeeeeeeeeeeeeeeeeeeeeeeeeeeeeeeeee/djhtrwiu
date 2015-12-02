@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b62afc1_573e2cb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2015-12-02T13:19:24Z",
+      "side": 1,
+      "message": "through",
+      "revId": "0f6a4c0bb4a2748b343cdd4a57bcdc0e6457aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb94dfc2_5b0d834a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2015-12-02T13:19:24Z",
+      "side": 1,
+      "message": "found",
+      "revId": "0f6a4c0bb4a2748b343cdd4a57bcdc0e6457aecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
