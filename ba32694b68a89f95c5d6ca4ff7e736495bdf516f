@@ -22,6 +22,30 @@
       "revId": "ba32694b68a89f95c5d6ca4ff7e736495bdf516f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbb18759_c69d407d",
+        "filename": "chromeos/config/arm64/chromiumos-tegra64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2015-12-02T22:46:22Z",
+      "side": 1,
+      "message": "I got the \u0027bad\u0027 driver to work properly.\nSo indeed, my plan was to use it for now and upgrade to the fmac when the other more urgent kernerl roadblocks are solved.\nMaybe it\u0027s not a great plan.",
+      "parentUuid": "5b1deb19_ca78b312",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "ba32694b68a89f95c5d6ca4ff7e736495bdf516f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
