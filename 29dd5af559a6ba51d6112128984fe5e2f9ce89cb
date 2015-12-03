@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b89cfa7_9f3ff3b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-03T10:55:01Z",
+      "side": 1,
+      "message": "Thks",
+      "parentUuid": "9b868395_835a40cc",
+      "revId": "29dd5af559a6ba51d6112128984fe5e2f9ce89cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b9a93ee_dc5eedf5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "bb68a79f_d9e19352",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-03T10:55:01Z",
+      "side": 1,
+      "message": "Thks",
+      "parentUuid": "1b9a93ee_dc5eedf5",
+      "revId": "29dd5af559a6ba51d6112128984fe5e2f9ce89cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b5f63f9_58257d87",
         "filename": "sound/soc/codecs/dw-hdmi-audio.c",
         "patchSetId": 2
@@ -47,6 +83,24 @@
       "writtenOn": "2015-12-03T10:15:06Z",
       "side": 1,
       "message": "It will be helpful to add a comment here and document the reason of using 64.",
+      "revId": "29dd5af559a6ba51d6112128984fe5e2f9ce89cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b8bd7a4_bd2aff23",
+        "filename": "sound/soc/codecs/dw-hdmi-audio.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2015-12-03T10:55:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5f63f9_58257d87",
       "revId": "29dd5af559a6ba51d6112128984fe5e2f9ce89cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
