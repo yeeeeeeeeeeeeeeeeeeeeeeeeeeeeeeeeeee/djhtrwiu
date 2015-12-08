@@ -23,11 +23,15 @@
 #include "mtk_vcodec_util.h"
 #include "mtk_vpu.h"
 
+#include "h264_dec/vdec_h264_if.h"
+
 int vdec_if_create(struct mtk_vcodec_ctx *ctx, unsigned int fourcc)
 {
 
 	switch (fourcc) {
 	case V4L2_PIX_FMT_H264:
+		ctx->dec_if = get_h264_dec_comm_if();
+		break;
 	case V4L2_PIX_FMT_VP8:
 	case V4L2_PIX_FMT_VP9:
 	default:
