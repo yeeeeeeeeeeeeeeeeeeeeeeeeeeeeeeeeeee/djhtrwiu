@@ -42,7 +42,13 @@ static struct mtk_video_fmt mtk_video_formats[] = {
 		.fourcc		= V4L2_PIX_FMT_VP8,
 		.type		= MTK_FMT_DEC,
 		.num_planes	= 1,
-	}
+	},
+	{
+		.name		= "VP9 Encoded Stream",
+		.fourcc 	= V4L2_PIX_FMT_VP9,
+		.type		= MTK_FMT_DEC,
+		.num_planes 	= 1,
+	},
 };
 
 static const struct mtk_codec_framesizes mtk_vdec_framesizes[] = {
