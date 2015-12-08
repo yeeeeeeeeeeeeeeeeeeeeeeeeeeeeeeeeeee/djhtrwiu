@@ -25,6 +25,7 @@
 
 #include "h264_dec/vdec_h264_if.h"
 #include "vp8_dec/vdec_vp8_if.h"
+#include "vp9_dec/vdec_vp9_if.h"
 
 
 int vdec_if_create(struct mtk_vcodec_ctx *ctx, unsigned int fourcc)
@@ -38,6 +39,8 @@ int vdec_if_create(struct mtk_vcodec_ctx *ctx, unsigned int fourcc)
 		ctx->dec_if = get_vp8_dec_comm_if();
 		break;
 	case V4L2_PIX_FMT_VP9:
+		ctx->dec_if = get_vp9_dec_comm_if();
+		break;
 	default:
 		goto err_out;
 	}
