@@ -200,7 +200,8 @@
 	};
 
 	jpeg_codec: jpeg_codec@11E00000 {
-		compatible = "samsung,exynos4210-jpeg";
+		compatible = "samsung,exynos5250-jpeg",
+			"samsung,exynos4210-jpeg";
 		reg = <0x11E00000 0x1000>;
 		interrupts = <0 89 0>;
 		clocks = <&clock 145>, <&clock 270>,
