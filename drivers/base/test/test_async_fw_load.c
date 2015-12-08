@@ -32,6 +32,10 @@ static struct platform_device *pdev;
 static DECLARE_COMPLETION(fw_done);
 static int fw_found;
 
+static char fw_name[40] = "test_module_stuff.bin";
+module_param_string(fw_name, fw_name, sizeof(fw_name), S_IRUGO);
+MODULE_PARM_DESC(dev, "MTD device number to use");
+
 struct test_stuff {
 	char name[1024];
 };
@@ -51,7 +55,7 @@ static void test_mod_cb(const struct firmware *fw, void *context)
 static int __init test_init(void)
 {
 	struct test_stuff *stuff;
-	const char *name = "test_module_stuff.bin";
+	const char *name = fw_name;
 	int ret;
 
 	pdev = platform_device_register_simple("fake-dev", 0, NULL, 0);
