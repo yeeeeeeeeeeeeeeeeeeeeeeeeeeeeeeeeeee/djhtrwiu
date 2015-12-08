@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20eac4c4_4bf451b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-08T16:22:21Z",
+      "side": 1,
+      "message": "Is it just exynos5250 or is it a whole class of exynos JPEG decoders?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "a1d50d4f6cfb88dc4d75f6f4c0bb73883bb25a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0b808d7_731ae0aa",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-08T16:22:21Z",
+      "side": 1,
+      "message": "This is now an expected \"error\" on 5250 and will certainly confuse people.  Should probably word it so that\u0027s more obvious.",
+      "range": {
+        "startLine": 2642,
+        "startChar": 1,
+        "endLine": 2645,
+        "endChar": 2
+      },
+      "revId": "a1d50d4f6cfb88dc4d75f6f4c0bb73883bb25a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60c91c79_8a4e5b4d",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2908,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-08T16:22:21Z",
+      "side": 1,
+      "message": "Some sort of comment needed, like:\n\n/*\n * This variant of the JPEG decoder can\u0027t properly signal\n * JPEG errors and the API currently assumes that JPEG errors\n * will be reported.  Until the API is extended to allow\n * caller to say that they\u0027re OK with errors going unreported\n * we\u0027ll effectively disable the driver on this hardware.\n */",
+      "range": {
+        "startLine": 2908,
+        "startChar": 2,
+        "endLine": 2908,
+        "endChar": 15
+      },
+      "revId": "a1d50d4f6cfb88dc4d75f6f4c0bb73883bb25a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
