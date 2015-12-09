@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "80bb703a_cfb55da4",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2645,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-12-09T03:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0b808d7_731ae0aa",
+      "range": {
+        "startLine": 2642,
+        "startChar": 1,
+        "endLine": 2645,
+        "endChar": 2
+      },
+      "revId": "a1d50d4f6cfb88dc4d75f6f4c0bb73883bb25a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60c91c79_8a4e5b4d",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 1
@@ -83,6 +107,30 @@
       "writtenOn": "2015-12-08T16:22:21Z",
       "side": 1,
       "message": "Some sort of comment needed, like:\n\n/*\n * This variant of the JPEG decoder can\u0027t properly signal\n * JPEG errors and the API currently assumes that JPEG errors\n * will be reported.  Until the API is extended to allow\n * caller to say that they\u0027re OK with errors going unreported\n * we\u0027ll effectively disable the driver on this hardware.\n */",
+      "range": {
+        "startLine": 2908,
+        "startChar": 2,
+        "endLine": 2908,
+        "endChar": 15
+      },
+      "revId": "a1d50d4f6cfb88dc4d75f6f4c0bb73883bb25a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0d7cc7c_cac26359",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2908,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-12-09T03:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c91c79_8a4e5b4d",
       "range": {
         "startLine": 2908,
         "startChar": 2,
