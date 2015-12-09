@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0d7cc7c_aac3af5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-12-09T03:09:07Z",
+      "side": 1,
+      "message": "Currently we only have daisy and peach series. daisy uses 5250 and peach uses 5420. 5420 doesn\u0027t have this issue.",
+      "parentUuid": "20eac4c4_4bf451b1",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "a1d50d4f6cfb88dc4d75f6f4c0bb73883bb25a54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0b808d7_731ae0aa",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 1
