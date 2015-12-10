@@ -81,6 +81,24 @@
       "revId": "049b54614ad60799747ea8e5f2e1aa466949dd9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "253496db_00613688",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2916,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2015-12-10T14:40:06Z",
+      "side": 1,
+      "message": "Oops, sorry for not noticing that.  Technically exynos4212 is also probably going to fail in the same way then, but I think we\u0027ve spun this enough.  If you happen to feel like it, you could leave the \".data\" setting to the exynos4_jpeg_drvdata and just fail the probe if data \u003d\u003d exynos4_jpeg_drvdata (since presumably they all have the same problem).",
+      "parentUuid": "00430035_cb429592",
+      "revId": "049b54614ad60799747ea8e5f2e1aa466949dd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
