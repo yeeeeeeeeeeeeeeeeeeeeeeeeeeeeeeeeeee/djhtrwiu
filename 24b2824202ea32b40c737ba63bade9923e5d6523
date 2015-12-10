@@ -22,6 +22,30 @@
       "revId": "24b2824202ea32b40c737ba63bade9923e5d6523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "856aa2d7_57210ce3",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2919,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-12-10T03:15:59Z",
+      "side": 1,
+      "message": "Yes, I uploaded a new patch set. Please take a look",
+      "parentUuid": "253496db_ac602313",
+      "range": {
+        "startLine": 2918,
+        "startChar": 2,
+        "endLine": 2919,
+        "endChar": 32
+      },
+      "revId": "24b2824202ea32b40c737ba63bade9923e5d6523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
