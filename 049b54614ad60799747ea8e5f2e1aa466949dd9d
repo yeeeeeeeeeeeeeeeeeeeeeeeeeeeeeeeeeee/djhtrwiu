@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e5e8be67_828ada02",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2644,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-12-10T06:10:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6553ee27_553016dd",
+      "range": {
+        "startLine": 2643,
+        "startChar": 22,
+        "endLine": 2644,
+        "endChar": 28
+      },
+      "revId": "049b54614ad60799747ea8e5f2e1aa466949dd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "254d7687_58fbade1",
         "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2015-12-10T05:39:15Z",
       "side": 1,
       "message": "You will probably get a compile time warning since exynos4_jpeg_drvdata is no longer used.  Do you?  If so we should do something to avoid the warning.",
+      "revId": "049b54614ad60799747ea8e5f2e1aa466949dd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00430035_cb429592",
+        "filename": "drivers/media/platform/s5p-jpeg/jpeg-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2916,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2015-12-10T06:10:04Z",
+      "side": 1,
+      "message": "exynos4212-jpeg still uses exynos4_jpeg_drvdata. So I didn\u0027t get warning about it.",
+      "parentUuid": "254d7687_58fbade1",
       "revId": "049b54614ad60799747ea8e5f2e1aa466949dd9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
