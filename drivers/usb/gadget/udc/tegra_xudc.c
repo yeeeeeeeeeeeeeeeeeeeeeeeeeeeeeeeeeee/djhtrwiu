@@ -3192,6 +3192,8 @@ static int tegra_xudc_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, xudc);
 
 	match = of_match_device(tegra_xudc_of_match, &pdev->dev);
+	if (!match)
+		return -ENODEV;
 	xudc->soc = match->data;
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
