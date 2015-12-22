@@ -20,6 +20,10 @@
 	compatible = "google,oak-rev2", "google,oak", "mediatek,mt8173";
 };
 
+&anx7814 {
+       reset-gpios = <&pio 98 GPIO_ACTIVE_HIGH>;
+};
+
 &backlight_lcd {
 	power-supply = <&mt6397_vio18_reg>;
 };
@@ -36,6 +40,20 @@
 	proc-supply = <&da9211_vcpu_reg>;
 };
 
+&gpio_keys {
+	tablet_mode {
+		status = "disabled";
+	};
+
+	volume_down {
+		status = "disabled";
+	};
+
+	volume_up {
+		status = "disabled";
+	};
+};
+
 &gpu {
 	mfgsys-power-supply = <&da9211_vgpu_reg>;
 	operating-points = <
@@ -47,40 +65,95 @@
 	>;
 };
 
-&i2c1 {
-	da9211: da9211@68 {
-		compatible = "dlg,da9211";
-		reg = <0x68>;
-
-		regulators {
-			da9211_vcpu_reg: BUCKA {
-				regulator-name = "VBUCKA";
-				regulator-min-microvolt = < 700000>;
-				regulator-max-microvolt = <1310000>;
-				regulator-min-microamp	= <2000000>;
-				regulator-max-microamp	= <4400000>;
-				regulator-ramp-delay = <10000>;
-				regulator-always-on;
-			};
-
-			da9211_vgpu_reg: BUCKB {
-				regulator-name = "VBUCKB";
-				regulator-min-microvolt = < 700000>;
-				regulator-max-microvolt = <1310000>;
-				regulator-min-microamp	= <2000000>;
-				regulator-max-microamp	= <3000000>;
-				regulator-ramp-delay = <10000>;
-			};
-		};
+&i2c0 {
+	rt5676: audio-codec@2c {
+		compatible = "realtek,rt5676";
+		reg = <0x2c>;
+		interrupt-parent = <&pio>;
+		interrupts = <2 IRQ_TYPE_EDGE_BOTH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&rt5676_irq>;
 	};
 };
 
-&mt6311 {
+&i2c4 {
+	trackpad: trackpad@15 {
+		compatible = "elan,ekth3000";
+		interrupt-parent = <&pio>;
+		interrupts = <124 IRQ_TYPE_LEVEL_LOW>;
+		reg = <0x15>;
+		vcc-supply = <&mt6397_vgp6_reg>;
+		wakeup-source;
+	};
+};
+
+&mmc1_pins_default {
+	pins_wp {
+		status = "disabled";
+	};
+};
+
+&panel {
+	compatible = "innolux,n116bge";
+};
+
+&pio {
+	anx7814_pins: anx7814_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_33_DAICLK__FUNC_GPIO33>,
+				 <MT8173_PIN_35_DAIPCMOUT__FUNC_GPIO35>,
+				 <MT8173_PIN_36_DAISYNC__FUNC_GPIO36>,
+				 <MT8173_PIN_98_URTS1__FUNC_GPIO98>;
+		};
+	};
+
+        aud_i2s2: aud_i2s2 {
+                pins1 {
+                        pinmux = <MT8173_PIN_128_I2S0_LRCK__FUNC_I2S1_WS>,
+                                 <MT8173_PIN_129_I2S0_BCK__FUNC_I2S1_BCK>,
+                                 <MT8173_PIN_130_I2S0_MCK__FUNC_I2S1_MCK>,
+                                 <MT8173_PIN_131_I2S0_DATA0__FUNC_I2S1_DO_1>,
+                                 <MT8173_PIN_132_I2S0_DATA1__FUNC_I2S2_DI_2>;
+                        bias-pull-down;
+                };
+        };
+
+	ps8640_pins: ps8640_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_92_PCM_CLK__FUNC_GPIO92>,
+				 <MT8173_PIN_115_URTS0__FUNC_GPIO115>,
+				 <MT8173_PIN_116_UCTS0__FUNC_GPIO116>;
+		};
+	};
+
+        rt5676_irq: rt5676_irq {
+                pins1 {
+                        pinmux = <MT8173_PIN_2_EINT2__FUNC_GPIO2>;
+                        bias-pull-down;
+                };
+        };
+};
+
+&ps8640 {
+	sleep-gpios = <&pio 116 GPIO_ACTIVE_HIGH>;
+};
+
+&rt5514 {
 	status = "disabled";
 };
 
-&ps8640_fixed_1v2 {
-	gpio = <&pio 30 GPIO_ACTIVE_HIGH>;
-	/* crosbug.com/p/48927: Leave on at boot to workaround HW issue */
-	regulator-boot-on;
+&rt5514_irq {
+	status = "disabled";
+};
+
+&sound {
+	compatible = "mediatek,mt8173-rt5650-rt5676";
+	mediatek,audio-codec = <&rt5650 &rt5676 &hdmi0>;
+	mediatek,platform = <&afe>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&aud_i2s2>;
+};
+
+&touchscreen {
+	status = "disabled";
 };
