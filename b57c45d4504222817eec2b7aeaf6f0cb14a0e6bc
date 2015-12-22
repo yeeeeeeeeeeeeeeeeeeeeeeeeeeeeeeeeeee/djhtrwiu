@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4adb5739_7db0f7b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2015-12-22T14:31:33Z",
+      "side": 1,
+      "message": "Well:\n\"\"\"\n          - Add the option -fno-inline-functions-called-once to gcc commands.\n            When inlining a function annotated with __init in a non-init\n            function, we would lose the section information and thus\n            the analysis would not catch the illegal reference.\n            This option tells gcc to inline less (but it does result in\n            a larger kernel).\n\"\"\"\n\nArguably fairly harmless though...",
+      "revId": "b57c45d4504222817eec2b7aeaf6f0cb14a0e6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
