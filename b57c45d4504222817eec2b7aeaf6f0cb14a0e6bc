@@ -16,6 +16,24 @@
       "revId": "b57c45d4504222817eec2b7aeaf6f0cb14a0e6bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ad9cf40_df9e5b27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2015-12-22T14:37:23Z",
+      "side": 1,
+      "message": "Ah, ok.\nSo I guess we should drop this patch and make it a debugging option?",
+      "parentUuid": "4adb5739_7db0f7b0",
+      "revId": "b57c45d4504222817eec2b7aeaf6f0cb14a0e6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
