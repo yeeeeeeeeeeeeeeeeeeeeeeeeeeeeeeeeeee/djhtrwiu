@@ -38,10 +38,8 @@
 		default-brightness-level = <9>;
 		power-supply = <&bl_fixed_reg>;
 		enable-gpios = <&pio 95 GPIO_ACTIVE_HIGH>;
-
 		pinctrl-names = "default";
 		pinctrl-0 = <&disp_pwm0_pins>;
-		status = "okay";
 	};
 
 	bl_fixed_reg: fixedregulator@2 {
@@ -51,7 +49,7 @@
 		regulator-max-microvolt = <1800000>;
 		startup-delay-us = <1000>;
 		enable-active-high;
-		gpio = <&pio 88 GPIO_ACTIVE_HIGH>;
+		gpio = <&pio 32 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&bl_fixed_pins>;
 	};
@@ -73,7 +71,7 @@
 		};
 	};
 
-	gpio-keys {
+	gpio_keys: gpio-keys {
 		compatible = "gpio-keys";
 
 		power {
@@ -428,7 +426,7 @@
 
 	bl_fixed_pins: bl_fixed_pins {
 		pins1 {
-			pinmux = <MT8173_PIN_88_SRCLKENAI__FUNC_GPIO88>;
+			pinmux = <MT8173_PIN_32_UTXD2__FUNC_GPIO32>;
 			output-low;
 		};
 	};
