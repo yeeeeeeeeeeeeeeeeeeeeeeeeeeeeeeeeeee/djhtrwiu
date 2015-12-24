@@ -18,6 +18,7 @@
 #include <drm/drm_plane_helper.h>
 #include <linux/clk.h>
 #include <linux/pm_runtime.h>
+#include <linux/timer.h>
 #include <soc/mediatek/smi.h>
 #include <soc/mediatek/cmdq.h>
 
@@ -70,6 +71,8 @@ struct mtk_drm_crtc {
 	struct mtk_disp_mutex		*mutex;
 	unsigned int			ddp_comp_nr;
 	struct mtk_ddp_comp		**ddp_comp;
+
+	struct timer_list		timer;
 };
 
 struct mtk_crtc_state {
@@ -552,6 +555,17 @@ void mtk_crtc_ddp_irq(struct drm_device *drm_dev, struct mtk_ddp_comp *ovl)
 	drm_handle_vblank(mtk_crtc->base.dev, mtk_crtc->pipe);
 }
 
+static void mtk_drm_crtc_timer_fn(unsigned long arg)
+{
+	struct mtk_drm_crtc *mtk_crtc = (struct mtk_drm_crtc *)arg;
+	struct mtk_ddp_comp *ovl = mtk_crtc->ddp_comp[0];
+
+	ovl->funcs->check_dead(ovl);
+
+	mtk_crtc->timer.expires = jiffies + HZ/2;
+	add_timer(&mtk_crtc->timer);
+}
+
 int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			const enum mtk_ddp_comp_id *path, unsigned int path_len)
 {
@@ -631,6 +645,12 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		mtk_crtc->cmdq_event = CMDQ_EVENT_MUTEX1_STREAM_EOF;
 	}
 	cmdq_rec_create(pdev, mtk_crtc->cmdq_scenario, &mtk_crtc->cmdq_handle);
+
+	init_timer(&mtk_crtc->timer);
+	mtk_crtc->timer.function = mtk_drm_crtc_timer_fn;
+	mtk_crtc->timer.data = (unsigned long)mtk_crtc;
+	mtk_crtc->timer.expires = jiffies + HZ/2;
+	add_timer(&mtk_crtc->timer);
 
 	return 0;
 

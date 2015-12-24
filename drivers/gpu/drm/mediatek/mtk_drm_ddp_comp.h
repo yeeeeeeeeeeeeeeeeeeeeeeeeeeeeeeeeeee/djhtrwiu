@@ -75,6 +75,7 @@ struct mtk_ddp_comp_funcs {
 	void (*layer_config)(void __iomem *base, unsigned int idx,
 			     struct mtk_plane_state *state,
 			     struct cmdq_rec *handle);
+	void (*check_dead)(struct mtk_ddp_comp *comp);
 };
 
 struct mtk_ddp_comp {
@@ -84,6 +85,7 @@ struct mtk_ddp_comp {
 	struct device *larb_dev;
 	enum mtk_ddp_comp_id id;
 	const struct mtk_ddp_comp_funcs *funcs;
+	int dead_cnt;
 };
 
 static inline void mtk_ddp_comp_config(struct mtk_ddp_comp *comp,

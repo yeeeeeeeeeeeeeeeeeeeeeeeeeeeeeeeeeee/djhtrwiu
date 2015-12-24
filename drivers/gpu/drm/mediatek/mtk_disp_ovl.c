@@ -35,6 +35,7 @@ static phys_addr_t addr_va2pa(void __iomem *va)
 		cmdq_rec_write((handle), (val), addr_va2pa(reg))
 #define cmdq_write_mask(handle, val, reg, mask) \
 		cmdq_rec_write_mask((handle), (val), addr_va2pa(reg), (mask))
+#define DISP_REG_OVL_STATUS			0x0000
 #define DISP_REG_OVL_INTEN			0x0004
 #define OVL_FME_CPL_INT					BIT(1)
 #define DISP_REG_OVL_INTSTA			0x0008
@@ -198,6 +199,26 @@ static void mtk_ovl_layer_config(void __iomem *ovl_base, unsigned int idx,
 	cmdq_write(handle, addr, ovl_base + DISP_REG_OVL_ADDR(idx));
 }
 
+static void mtk_ovl_check_dead(struct mtk_ddp_comp *comp)
+{
+	u32 layer0_en;
+	u32 layer0_idle;
+
+	layer0_en = readl(comp->regs + DISP_REG_OVL_SRC_CON) & BIT(0);
+	layer0_idle = readl(comp->regs + DISP_REG_OVL_STATUS) & BIT(1);
+
+	if (layer0_en && layer0_idle) {
+		comp->dead_cnt++;
+		if (comp->dead_cnt >= 3) {
+			DRM_ERROR("OVL is dead, reset it\n");
+			writel(1, comp->regs + DISP_REG_OVL_RST);
+			writel(0, comp->regs + DISP_REG_OVL_RST);
+			comp->dead_cnt = 0;
+		}
+	} else
+		comp->dead_cnt = 0;
+}
+
 static const struct mtk_ddp_comp_funcs mtk_disp_ovl_funcs = {
 	.config = mtk_ovl_config,
 	.start = mtk_ovl_start,
@@ -207,6 +228,7 @@ static const struct mtk_ddp_comp_funcs mtk_disp_ovl_funcs = {
 	.layer_on = mtk_ovl_layer_on,
 	.layer_off = mtk_ovl_layer_off,
 	.layer_config = mtk_ovl_layer_config,
+	.check_dead = mtk_ovl_check_dead,
 };
 
 static int mtk_disp_ovl_bind(struct device *dev, struct device *master,
