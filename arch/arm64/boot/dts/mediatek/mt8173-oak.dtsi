@@ -57,8 +57,15 @@
 	};
 
 	btmrvl {
-		compatible = "btmrvl,cfgdata";
+		compatible = "marvell,btmrvl";
 		btmrvl,gpio-gap = <0x0d64>;
+		host_wakeup {
+			interrupt-parent = <&pio>;
+			interrupts = <119 IRQ_TYPE_LEVEL_LOW>;
+			gpios = <&pio 119 GPIO_ACTIVE_HIGH>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&bt_wake_pins>;
+		};
 	};
 
 	chosen {
@@ -512,6 +519,13 @@
 			pinmux = <MT8173_PIN_101_MSDC2_DAT1__FUNC_GPIO101>;
 			output-high;
 			bias-disable;
+		};
+	};
+
+	bt_wake_pins: bt_wake_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_119_KPROW0__FUNC_GPIO119>;
+			bias-pull-up;
 		};
 	};
 };
