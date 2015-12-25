@@ -101,6 +101,19 @@
 		};
 	};
 
+	mwifiex {
+		compatible = "marvell,mwifiex";
+		mwifiex,chip-gpio = <0x3>;
+		host_wakeup {
+			interrupt-parent = <&pio>;
+			interrupts = <38 IRQ_TYPE_LEVEL_LOW>;
+			gpios = <&pio 38 GPIO_ACTIVE_HIGH>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&wifi_wake_pins>;
+		};
+
+	};
+
 	sdio_fixed_3v3: fixedregulator@0 {
 		compatible = "regulator-fixed";
 		regulator-name = "3V3";
@@ -525,6 +538,13 @@
 	bt_wake_pins: bt_wake_pins {
 		pins1 {
 			pinmux = <MT8173_PIN_119_KPROW0__FUNC_GPIO119>;
+			bias-pull-up;
+		};
+	};
+
+	wifi_wake_pins: wifi_wake_pins {
+		pins1 {
+			pinmux = <MT8173_PIN_38_CONN_RST__FUNC_GPIO38>;
 			bias-pull-up;
 		};
 	};
