@@ -35,6 +35,7 @@ struct mtk_drm_private {
 	struct drm_crtc *crtc[MAX_CRTC];
 	unsigned int num_pipes;
 
+	struct platform_device *gce_pdev;
 	struct device_node *mutex_node;
 	struct device *mutex_dev;
 	void __iomem *config_regs;
@@ -54,7 +55,6 @@ struct mtk_drm_private {
 
 extern struct platform_driver mtk_ddp_driver;
 extern struct platform_driver mtk_disp_ovl_driver;
-extern struct platform_driver mtk_disp_rdma_driver;
 extern struct platform_driver mtk_dpi_driver;
 extern struct platform_driver mtk_dsi_driver;
 extern struct platform_driver mtk_mipi_tx_driver;
