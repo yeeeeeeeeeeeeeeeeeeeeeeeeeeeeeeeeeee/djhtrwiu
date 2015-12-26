@@ -21,6 +21,7 @@
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <drm/drmP.h>
+#include <soc/mediatek/cmdq.h>
 #include "mtk_drm_drv.h"
 #include "mtk_drm_plane.h"
 #include "mtk_drm_ddp_comp.h"
@@ -83,121 +84,123 @@
 #define DITHERING_ADD_LSHIFT_G(bits)		((bits) << 4)
 #define DITHERING_INPUT_RSHIFT_G(bits)		(bits)
 
-#define RDMA_FIFO_PSEUDO_SIZE(bytes)		(((bytes) / 16) << 16)
-#define RDMA_OUTPUT_VALID_FIFO_THRESHOLD(bytes)	((bytes) / 16)
-
 static void mtk_color_config(struct mtk_ddp_comp *comp, unsigned int w,
 			     unsigned int h, unsigned int vrefresh,
-			     unsigned int bpc)
+			     unsigned int bpc, struct cmdq_rec *handle)
 {
-	writel(w, comp->regs + DISP_COLOR_WIDTH);
-	writel(h, comp->regs + DISP_COLOR_HEIGHT);
+	cmdq_rec_write(handle, w, comp->cmdq_base, DISP_COLOR_WIDTH);
+	cmdq_rec_write(handle, h, comp->cmdq_base, DISP_COLOR_HEIGHT);
 }
 
-static void mtk_color_start(struct mtk_ddp_comp *comp)
+static void mtk_color_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
-	writel(COLOR_BYPASS_ALL | COLOR_SEQ_SEL,
-	       comp->regs + DISP_COLOR_CFG_MAIN);
-	writel(0x1, comp->regs + DISP_COLOR_START);
+	cmdq_rec_write(handle, COLOR_BYPASS_ALL | COLOR_SEQ_SEL,
+		       comp->cmdq_base, DISP_COLOR_CFG_MAIN);
+	cmdq_rec_write(handle, 0x1, comp->cmdq_base, DISP_COLOR_START);
 }
 
 static void mtk_od_config(struct mtk_ddp_comp *comp, unsigned int w,
 			  unsigned int h, unsigned int vrefresh,
-			  unsigned int bpc)
+			  unsigned int bpc, struct cmdq_rec *handle)
 {
-	writel(w << 16 | h, comp->regs +  DISP_OD_SIZE);
+	cmdq_rec_write(handle, w << 16 | h, comp->cmdq_base, DISP_OD_SIZE);
 	if (bpc < 10) {
-		writel(0, comp->regs + DISP_DITHER_5);
-		writel(0, comp->regs + DISP_DITHER_7);
-		writel(DITHERING_LSB_ERR_SHIFT_R(10 - bpc) |
-		       DITHERING_ADD_LSHIFT_R(10 - bpc) |
-		       DITHERING_ALGORITHM_EN, comp->regs + DISP_DITHER_15);
-		writel(DITHERING_LSB_ERR_SHIFT_B(10 - bpc) |
-		       DITHERING_ADD_LSHIFT_B(10 - bpc) |
-		       DITHERING_LSB_ERR_SHIFT_G(10 - bpc) |
-		       DITHERnING_ADD_LSHIFT_G(10 - bpc),
-		       comp->regs + DISP_DITHER_16);
-		writel(OD_DITHERING, comp->regs + DISP_OD_CFG);
+		cmdq_rec_write(handle, 0, comp->cmdq_base, DISP_DITHER_5);
+		cmdq_rec_write(handle, 0, comp->cmdq_base, DISP_DITHER_7);
+		cmdq_rec_write(handle, DITHERING_LSB_ERR_SHIFT_R(10 - bpc) |
+			       DITHERING_ADD_LSHIFT_R(10 - bpc) |
+			       DITHERING_ALGORITHM_EN,
+			       comp->cmdq_base, DISP_DITHER_15);
+		cmdq_rec_write(handle, DITHERING_LSB_ERR_SHIFT_B(10 - bpc) |
+			       DITHERING_ADD_LSHIFT_B(10 - bpc) |
+			       DITHERING_LSB_ERR_SHIFT_G(10 - bpc) |
+			       DITHERING_ADD_LSHIFT_G(10 - bpc),
+			       comp->cmdq_base, DISP_DITHER_16);
+		cmdq_rec_write(handle, OD_DITHERING,
+			       comp->cmdq_base, DISP_OD_CFG);
 	} else
-		writel(OD_RELAYMODE, comp->regs + DISP_OD_CFG);
+		cmdq_rec_write(handle, OD_RELAYMODE,
+			       comp->cmdq_base, DISP_OD_CFG);
 }
 
-static void mtk_od_start(struct mtk_ddp_comp *comp)
+static void mtk_od_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
-	writel(1, comp->regs + DISP_OD_EN);
+	cmdq_rec_write(handle, 1, comp->cmdq_base, DISP_OD_EN);
 }
 
-static void mtk_ufoe_start(struct mtk_ddp_comp *comp)
+static void mtk_ufoe_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
-	writel(UFO_BYPASS, comp->regs + DISP_REG_UFO_START);
+	cmdq_rec_write(handle, UFO_BYPASS, comp->cmdq_base,
+		       DISP_REG_UFO_START);
 }
 
 static void mtk_aal_config(struct mtk_ddp_comp *comp, unsigned int w,
 			   unsigned int h, unsigned int vrefresh,
-			   unsigned int bpc)
+			   unsigned int bpc, struct cmdq_rec *handle)
 {
-	writel(h << 16 | w, comp->regs + DISP_AAL_SIZE);
+	cmdq_rec_write(handle, h << 16 | w, comp->cmdq_base, DISP_AAL_SIZE);
 }
 
-static void mtk_aal_start(struct mtk_ddp_comp *comp)
+static void mtk_aal_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
-	writel(AAL_EN, comp->regs  + DISP_AAL_EN);
+	cmdq_rec_write(handle, AAL_EN, comp->cmdq_base, DISP_AAL_EN);
 }
 
-static void mtk_aal_stop(struct mtk_ddp_comp *comp)
+static void mtk_aal_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
-	writel_relaxed(0x0, comp->regs  + DISP_AAL_EN);
+	cmdq_rec_write(handle, 0x0, comp->cmdq_base, DISP_AAL_EN);
 }
 
 static void mtk_gamma_config(struct mtk_ddp_comp *comp, unsigned int w,
 			     unsigned int h, unsigned int vrefresh,
-			     unsigned int bpc)
+			     unsigned int bpc, struct cmdq_rec *handle)
 {
-	unsigned int reg;
-	writel(h << 16 | w, comp->regs + DISP_GAMMA_SIZE);
+	cmdq_rec_write(handle, h << 16 | w, comp->cmdq_base, DISP_GAMMA_SIZE);
 	if (bpc < 10) {
-		writel(0, comp->regs + DISP_DITHER_5);
-		writel(0, comp->regs + DISP_DITHER_7);
-		writel(DITHERING_LSB_ERR_SHIFT_R(10 - bpc) |
+		cmdq_rec_write(handle, 0, comp->cmdq_base, DISP_DITHER_5);
+		cmdq_rec_write(handle, 0, comp->cmdq_base, DISP_DITHER_7);
+		cmdq_rec_write(handle, DITHERING_LSB_ERR_SHIFT_R(10 - bpc) |
 		       DITHERING_ADD_LSHIFT_R(10 - bpc) |
-		       DITHERING_ALGORITHM_EN, comp->regs + DISP_DITHER_15);
-		writel(DITHERING_LSB_ERR_SHIFT_B(10 - bpc) |
+		       DITHERING_ALGORITHM_EN,
+		       comp->cmdq_base, DISP_DITHER_15);
+		cmdq_rec_write(handle, DITHERING_LSB_ERR_SHIFT_B(10 - bpc) |
 		       DITHERING_ADD_LSHIFT_B(10 - bpc) |
 		       DITHERING_LSB_ERR_SHIFT_G(10 - bpc) |
 		       DITHERING_ADD_LSHIFT_G(10 - bpc),
-		       comp->regs + DISP_DITHER_16);
-		writel(GAMMA_DITHERING, comp->regs + DISP_GAMMA_CFG);
+		       comp->cmdq_base, DISP_DITHER_16);
+		cmdq_rec_write(handle, GAMMA_DITHERING,
+			       comp->cmdq_base, DISP_GAMMA_CFG);
 	}
 }
 
-static void mtk_gamma_start(struct mtk_ddp_comp *comp)
+static void mtk_gamma_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
-	writel(GAMMA_EN, comp->regs  + DISP_GAMMA_EN);
+	cmdq_rec_write(handle, GAMMA_EN, comp->cmdq_base, DISP_GAMMA_EN);
 }
 
-static void mtk_gamma_stop(struct mtk_ddp_comp *comp)
+static void mtk_gamma_stop(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
-	writel_relaxed(0x0, comp->regs  + DISP_GAMMA_EN);
+	cmdq_rec_write(handle, 0x0, comp->cmdq_base, DISP_GAMMA_EN);
 }
 
 static void mtk_gamma_set(struct mtk_ddp_comp *comp,
-			  struct drm_crtc_state *state)
+			  struct drm_crtc_state *state,
+			  struct cmdq_rec *handle)
 {
-       unsigned int i, reg;
+       unsigned int i;
        struct drm_color_lut *lut;
-       void __iomem *lut_base;
+
        uint32_t word;
        if (state->gamma_lut) {
-               reg = readl(comp->regs + DISP_GAMMA_CFG);
-               reg = reg | GAMMA_LUT_EN;
-               writel(reg, comp->regs + DISP_GAMMA_CFG);
-               lut_base = comp->regs + DISP_GAMMA_LUT;
+               cmdq_rec_write_mask(handle, GAMMA_LUT_EN, comp->cmdq_base,
+	       			   DISP_GAMMA_CFG, GAMMA_LUT_EN);
                lut = (struct drm_color_lut *) state->gamma_lut->data;
                for (i = 0; i < MTK_LUT_SIZE; i++) {
                        word = (((lut[i].red >> 6) & LUT_10BIT_MASK) << 20) +
                              (((lut[i].green >> 6) & LUT_10BIT_MASK) << 10) +
                              ((lut[i].blue >> 6) & LUT_10BIT_MASK);
-                       writel(word, (lut_base + i * 4));
+                       cmdq_rec_write(handle, word, comp->cmdq_base,
+		       		      (DISP_GAMMA_LUT + i * 4));
                }
        }
 }
@@ -293,6 +296,7 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 	enum mtk_ddp_comp_type type;
 	struct device_node *larb_node;
 	struct platform_device *larb_pdev;
+	struct platform_device *comp_pdev;
 
 	if (comp_id < 0 || comp_id >= DDP_COMPONENT_ID_MAX)
 		return -EINVAL;
@@ -312,6 +316,15 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 	comp->regs = of_iomap(node, 0);
 	comp->irq = of_irq_get(node, 0);
 	comp->clk = of_clk_get(node, 0);
+
+	comp_pdev = of_find_device_by_node(node);
+	if (!comp_pdev) {
+		dev_warn(dev, "Waiting for larb device %s\n",
+			 node->full_name);
+		return -EPROBE_DEFER;
+	}
+	comp->cmdq_base = cmdq_register_device(&comp_pdev->dev);
+
 	if (IS_ERR(comp->clk))
 		comp->clk = NULL;
 
