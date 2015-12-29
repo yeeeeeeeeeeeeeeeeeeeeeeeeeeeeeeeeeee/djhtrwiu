@@ -1520,7 +1520,7 @@ static bool sp_link_training(struct anx78xx *anx78xx)
 	/* fallthrough */
 	case LT_CHECK_LINK_BW:
 		val = sp_get_rx_bw(anx78xx);
-		if (val < sp.changed_bandwidth) {
+		if (val < sp.changed_bandwidth && (val == 0x06 || val == 0x0a || val == 0x14)) {
 			dev_dbg(dev, "over bandwidth!\n");
 			sp.changed_bandwidth = val;
 			break;
@@ -1818,8 +1818,7 @@ static bool sp_config_video_output(struct anx78xx *anx78xx)
 	case VO_WAIT_VIDEO_STABLE:
 		sp_reg_read(anx78xx, RX_P0, SP_SYSTEM_STATUS_REG, &val);
 		if ((val & SP_TMDS_DE_DET) && (val & SP_TMDS_CLOCK_DET)) {
-			if (sp_tx_bw_lc_sel(anx78xx))
-				return false;
+			sp_tx_bw_lc_sel(anx78xx);
 			sp_enable_video_input(anx78xx, false);
 			sp_packet_avi_init(anx78xx);
 			sp_config_packets(anx78xx, AVI_PACKETS);
