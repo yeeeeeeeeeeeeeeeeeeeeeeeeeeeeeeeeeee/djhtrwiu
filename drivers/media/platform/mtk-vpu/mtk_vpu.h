@@ -70,6 +70,21 @@ enum ipi_id {
 };
 
 /**
+ * enum rst_id - reset id to register reset function for VPU watchdog timeout
+ *
+ * @VPU_RST_DEC: decoder reset id
+ * @VPU_RST_ENC: encoder reset id
+ * @VPU_RST_MDP: MDP (Media Data Path) reset id
+ * @VPU_RST_MAX: maximum reset id
+ */
+enum rst_id {
+	VPU_RST_DEC = 0,
+	VPU_RST_ENC,
+	VPU_RST_MDP,
+	VPU_RST_MAX,
+};
+
+/**
  * vpu_ipi_register - register an ipi function
  *
  * @pdev:	VPU platform device
@@ -114,6 +129,24 @@ int vpu_ipi_send(struct platform_device *pdev,
  * otherwise it is VPU's platform device
  **/
 struct platform_device *vpu_get_plat_device(struct platform_device *pdev);
+
+/**
+ * vpu_wdt_reg_handler - register a VPU watchdog handler
+ *
+ * @pdev:               VPU platform device
+ * @vpu_wdt_reset_func:	the callback reset function
+ * @private_data:       the private data for reset function
+ * @rst_id:		reset id
+ *
+ * Register a handler performing own tasks when vpu reset by watchdog
+ *
+ * Return: Return 0 if the handler is added successfully,
+ * otherwise it is failed.
+ *
+ **/
+int vpu_wdt_reg_handler(struct platform_device *pdev,
+			void vpu_wdt_reset_func(void *),
+			void *priv, enum rst_id id);
 
 /**
  * vpu_get_vdec_hw_capa - get video decoder hardware capability
