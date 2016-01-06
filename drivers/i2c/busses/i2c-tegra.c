@@ -47,6 +47,7 @@
 #define I2C_CNFG_DEBOUNCE_CNT_SHIFT		12
 #define I2C_CNFG_PACKET_MODE_EN			(1<<10)
 #define I2C_CNFG_NEW_MASTER_FSM			(1<<11)
+#define I2C_CNFG_MULTI_MASTER_MODE		(1<<17)
 #define I2C_STATUS				0x01C
 #define I2C_SL_CNFG				0x020
 #define I2C_SL_CNFG_NACK			(1<<1)
@@ -193,6 +194,7 @@ struct tegra_i2c_hw_feature {
 	bool has_hw_arb_support;
 	bool is_vi;
 	bool is_dpaux;
+	bool multi_master_mode_en;
 	int powergate_id;
 	int clk_divisor_hs_mode;
 	int clk_divisor_std_fast_mode;
@@ -597,6 +599,10 @@ static int tegra_i2c_init(struct tegra_i2c_dev *i2c_dev)
 
 	val = I2C_CNFG_NEW_MASTER_FSM | I2C_CNFG_PACKET_MODE_EN |
 		(0x2 << I2C_CNFG_DEBOUNCE_CNT_SHIFT);
+
+	if (i2c_dev->hw->multi_master_mode_en)
+		val |= I2C_CNFG_MULTI_MASTER_MODE;
+
 	i2c_writel(i2c_dev, val, I2C_CNFG);
 	i2c_writel(i2c_dev, 0, I2C_INT_MASK);
 
@@ -977,6 +983,7 @@ static const struct tegra_i2c_hw_feature tegra20_i2c_hw = {
 	.clk_divisor_fast_plus_mode = 0,
 	.has_config_load_reg = false,
 	.has_hw_arb_support = false,
+	.multi_master_mode_en = false,
 };
 
 static const struct tegra_i2c_hw_feature tegra30_i2c_hw = {
@@ -988,6 +995,7 @@ static const struct tegra_i2c_hw_feature tegra30_i2c_hw = {
 	.clk_divisor_fast_plus_mode = 0,
 	.has_config_load_reg = false,
 	.has_hw_arb_support = false,
+	.multi_master_mode_en = false,
 };
 
 static const struct tegra_i2c_hw_feature tegra114_i2c_hw = {
@@ -999,6 +1007,7 @@ static const struct tegra_i2c_hw_feature tegra114_i2c_hw = {
 	.clk_divisor_fast_plus_mode = 0x10,
 	.has_config_load_reg = false,
 	.has_hw_arb_support = true,
+	.multi_master_mode_en = false,
 };
 
 static const struct tegra_i2c_hw_feature tegra124_i2c_hw = {
@@ -1010,6 +1019,19 @@ static const struct tegra_i2c_hw_feature tegra124_i2c_hw = {
 	.clk_divisor_fast_plus_mode = 0x10,
 	.has_config_load_reg = true,
 	.has_hw_arb_support = true,
+	.multi_master_mode_en = false,
+};
+
+static const struct tegra_i2c_hw_feature tegra210_i2c_hw = {
+	.has_continue_xfer_support = true,
+	.has_per_pkt_xfer_complete_irq = true,
+	.has_single_clk_source = true,
+	.clk_divisor_hs_mode = 1,
+	.clk_divisor_std_fast_mode = 0x19,
+	.clk_divisor_fast_plus_mode = 0x10,
+	.has_config_load_reg = true,
+	.has_hw_arb_support = true,
+	.multi_master_mode_en = true,
 };
 
 static const struct tegra_i2c_hw_feature tegra210_i2c_vi_hw = {
@@ -1025,6 +1047,7 @@ static const struct tegra_i2c_hw_feature tegra210_i2c_vi_hw = {
 	.powergate_id = TEGRA_POWERGATE_VENC,
 	.is_vi = true,
 	.has_hw_arb_support = true,
+	.multi_master_mode_en = true,
 };
 
 static const struct tegra_i2c_hw_feature tegra210_i2c_dpaux_hw = {
@@ -1038,10 +1061,12 @@ static const struct tegra_i2c_hw_feature tegra210_i2c_dpaux_hw = {
 	.has_powergate = true,
 	.powergate_id = TEGRA_POWERGATE_SOR,
 	.is_dpaux = true,
+	.multi_master_mode_en = true,
 };
 
 /* Match table for of_platform binding */
 static const struct of_device_id tegra_i2c_of_match[] = {
+	{ .compatible = "nvidia,tegra210-i2c", .data = &tegra210_i2c_hw, },
 	{ .compatible = "nvidia,tegra124-i2c", .data = &tegra124_i2c_hw, },
 	{ .compatible = "nvidia,tegra114-i2c", .data = &tegra114_i2c_hw, },
 	{ .compatible = "nvidia,tegra30-i2c", .data = &tegra30_i2c_hw, },
