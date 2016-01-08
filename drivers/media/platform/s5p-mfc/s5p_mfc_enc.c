@@ -267,13 +267,12 @@ static struct mfc_control controls[] = {
 		.default_value = 1,
 	},
 	{
-		.id = V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE,
+		.id = V4L2_CID_MPEG_VIDEO_FORCE_FRAME_TYPE,
 		.type = V4L2_CTRL_TYPE_MENU,
 		.name = "Force frame type",
-		.minimum = V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_DISABLED,
-		.maximum = V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_NOT_CODED,
-		.default_value = V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_DISABLED,
-		.menu_skip_mask = 0,
+		.minimum = V4L2_MPEG_VIDEO_FORCE_FRAME_TYPE_DISABLED,
+		.maximum = V4L2_MPEG_VIDEO_FORCE_FRAME_TYPE_I_FRAME,
+		.default_value = V4L2_MPEG_VIDEO_FORCE_FRAME_TYPE_DISABLED,
 	},
 	{
 		.id = V4L2_CID_MPEG_VIDEO_VBV_SIZE,
@@ -709,17 +708,9 @@ static const char * const *mfc51_get_menu(u32 id)
 		"VBV/CPB Limit",
 		NULL,
 	};
-	static const char * const mfc51_video_force_frame[] = {
-		"Disabled",
-		"I Frame",
-		"Not Coded",
-		NULL,
-	};
 	switch (id) {
 	case V4L2_CID_MPEG_MFC51_VIDEO_FRAME_SKIP_MODE:
 		return mfc51_video_frame_skip;
-	case V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE:
-		return mfc51_video_force_frame;
 	}
 	return NULL;
 }
@@ -1449,7 +1440,7 @@ static int s5p_mfc_enc_s_ctrl(struct v4l2_ctrl *ctrl)
 	case V4L2_CID_MPEG_MFC51_VIDEO_RC_REACTION_COEFF:
 		p->rc_reaction_coeff = ctrl->val;
 		break;
-	case V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE:
+	case V4L2_CID_MPEG_VIDEO_FORCE_FRAME_TYPE:
 		p->codec.runtime.params_changed |=
 			(1 << MFC_ENC_FRAME_INSERTION);
 		p->codec.runtime.force_frame_type = ctrl->val;
@@ -2158,8 +2149,8 @@ static void s5p_mfc_buf_queue(struct vb2_buffer *vb)
 		/* force_frame_type needs to revert to 0 after being sent. */
 		if (runtime_params->force_frame_type != 0) {
 			v4l2_ctrl_s_ctrl(v4l2_ctrl_find(&ctx->ctrl_handler,
-				V4L2_CID_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE),
-				V4L2_MPEG_MFC51_VIDEO_FORCE_FRAME_TYPE_DISABLED);
+				V4L2_CID_MPEG_VIDEO_FORCE_FRAME_TYPE),
+				V4L2_MPEG_VIDEO_FORCE_FRAME_TYPE_DISABLED);
 		}
 		mfc_buf->flags &= ~MFC_BUF_FLAG_USED;
 		spin_lock_irqsave(&dev->irqlock, flags);
