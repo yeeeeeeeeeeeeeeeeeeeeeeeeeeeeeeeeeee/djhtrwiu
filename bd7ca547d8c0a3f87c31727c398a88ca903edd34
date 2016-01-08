@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a7b1f38_ee431f98",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 12
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2016-01-08T05:48:52Z",
+      "side": 1,
+      "message": "looks like those settings are missing.\n\tclock-frequency \u003d \u003c400000\u003e;\n\tstatus \u003d \"okay\";",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 7
+      },
+      "revId": "bd7ca547d8c0a3f87c31727c398a88ca903edd34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
