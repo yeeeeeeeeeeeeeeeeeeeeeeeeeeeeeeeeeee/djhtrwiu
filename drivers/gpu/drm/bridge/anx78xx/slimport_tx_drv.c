@@ -829,14 +829,7 @@ static u8 sp_parse_edid_to_get_bandwidth(struct anx78xx *anx78xx)
 
 u8 sp_get_link_bandwidth(struct anx78xx *anx78xx)
 {
-	u8 bandwidth, max_bandwidth;
-
-	bandwidth = sp_get_rx_bw(anx78xx);
-	max_bandwidth = sp_parse_edid_to_get_bandwidth(anx78xx);
-	if (bandwidth > max_bandwidth)
-		return max_bandwidth;
-
-	return bandwidth;
+	return sp.changed_bandwidth;
 }
 
 static int sp_tx_aux_wr(struct anx78xx *anx78xx, u8 offset)
