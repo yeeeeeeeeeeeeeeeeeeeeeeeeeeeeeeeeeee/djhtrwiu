@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca85875a_146c7ad7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.dts",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1120027
+      },
+      "writtenOn": "2016-01-08T08:33:07Z",
+      "side": 1,
+      "message": "@Fan, do we need those settings for rev5 bringup ?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "02d2cae876c3b98a70c42b04df177003f7a11980",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
