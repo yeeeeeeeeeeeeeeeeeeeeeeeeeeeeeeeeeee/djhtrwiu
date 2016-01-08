@@ -614,7 +614,7 @@
 };
 
 &usb_host0_ehci {
-	status = "okay";
+	//status = "okay";
 	needs-reset-on-resume;
 };
 
