@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ac6f7da_455f8a52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-01-11T05:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cadae7a8_09b92994",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "d67819c70493683dd2f0bacaf87ea04f17575dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ac543ce_a45f62f8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "aa869394_c0fefe57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-01-11T05:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ac543ce_a45f62f8",
+      "revId": "d67819c70493683dd2f0bacaf87ea04f17575dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa869394_805a3679",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2016-01-11T02:50:06Z",
       "side": 1,
       "message": "Signed-off-by above BUG\u003d/TEST\u003d lines.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "d67819c70493683dd2f0bacaf87ea04f17575dcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cadae7a8_e925b598",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-01-11T05:31:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa869394_805a3679",
       "range": {
         "startLine": 12,
         "startChar": 0,
