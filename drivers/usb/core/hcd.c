@@ -1654,6 +1654,8 @@ static void __usb_hcd_giveback_urb(struct urb *urb)
 	struct usb_anchor *anchor = urb->anchor;
 	int status = urb->unlinked;
 	unsigned long flags;
+	ktime_t start, end;
+	void *complete = urb->complete;
 
 	urb->hcpriv = NULL;
 	if (unlikely((urb->transfer_flags & URB_SHORT_NOT_OK) &&
@@ -1680,8 +1682,15 @@ static void __usb_hcd_giveback_urb(struct urb *urb)
 	 * running complete() in tasklet.
 	 */
 	local_irq_save(flags);
+	start = ktime_get();
 	urb->complete(urb);
+	end = ktime_get();
 	local_irq_restore(flags);
+
+	if (ktime_to_us(ktime_sub(end, start)) > 125)
+		trace_printk("Complete took %d: %pF\n",
+			     (int)ktime_to_us(ktime_sub(end, start)),
+			     complete);
 
 	usb_anchor_resume_wakeups(anchor);
 	atomic_dec(&urb->use_count);
