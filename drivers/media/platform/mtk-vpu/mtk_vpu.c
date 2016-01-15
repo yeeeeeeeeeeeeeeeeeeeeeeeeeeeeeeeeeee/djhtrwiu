@@ -20,6 +20,7 @@
 #include <linux/of_address.h>
 #include <linux/of_irq.h>
 #include <linux/of_platform.h>
+#include <linux/of_reserved_mem.h>
 #include <linux/sched.h>
 #include <linux/sizes.h>
 
@@ -654,7 +655,6 @@ static void vpu_free_ext_mem(struct mtk_vpu *vpu, u8 fw_type)
 static int vpu_alloc_ext_mem(struct mtk_vpu *vpu, u32 fw_type)
 {
 	struct device *dev = vpu->dev;
-	struct iommu_domain *domain = iommu_get_domain_for_dev(dev);
 	phys_addr_t pa;
 	size_t fw_ext_size = fw_type ? VPU_EXT_D_SIZE : VPU_EXT_P_SIZE;
 	u32 vpu_ext_mem0 = fw_type ? VPU_DMEM_EXT0_ADDR : VPU_PMEM_EXT0_ADDR;
@@ -662,17 +662,17 @@ static int vpu_alloc_ext_mem(struct mtk_vpu *vpu, u32 fw_type)
 
 	vpu->extmem[fw_type].va = dma_alloc_coherent(dev,
 					       fw_ext_size,
-					       &vpu->extmem[fw_type].iova,
+					       &pa,
 					       GFP_KERNEL);
-	if (vpu->extmem[fw_type].va == NULL) {
+	if (!vpu->extmem[fw_type].va) {
 		dev_err(dev, "Failed to allocate the extended program memory\n");
-		return PTR_ERR(vpu->extmem[fw_type].va);
+		return -ENOMEM;
 	}
 
-	pa = iommu_iova_to_phys(domain, vpu->extmem[fw_type].iova);
+	vpu->extmem[fw_type].iova = pa;
 	/* Disable extend0. Enable extend1 */
 	vpu_cfg_writel(vpu, 0x1, vpu_ext_mem0);
-	vpu_cfg_writel(vpu, (pa & 0xFFFFF000), vpu_ext_mem1);
+	vpu_cfg_writel(vpu, ((pa & 0xFFFFF000) + 0x40000000), vpu_ext_mem1);
 
 	dev_info(dev, "%s extend memory phy=0x%llx virt=0x%p iova=0x%llx\n",
 		 fw_type ? "Data" : "Program",
@@ -829,16 +829,22 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 	/* Set PTCM to 96K and DTCM to 32K */
 	vpu_cfg_writel(vpu, 0x2, VPU_TCM_CFG);
 
-	ret = vpu_alloc_ext_mem(vpu, P_FW);
+	ret = of_reserved_mem_device_init(dev);
 	if (ret) {
-		dev_err(dev, "Allocate PM failed\n");
+		dev_err(dev, "vpu of_reserved_mem_device_init failed\n");
 		goto remove_debugfs;
 	}
 
 	ret = vpu_alloc_ext_mem(vpu, D_FW);
 	if (ret) {
 		dev_err(dev, "Allocate DM failed\n");
-		goto free_p_mem;
+		goto release_mem;
+	}
+
+	ret = vpu_alloc_ext_mem(vpu, P_FW);
+	if (ret) {
+		dev_err(dev, "Allocate PM failed\n");
+		goto free_d_mem;
 	}
 
 	init_waitqueue_head(&vpu->run.wq);
@@ -848,14 +854,14 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 	if (res == NULL) {
 		dev_err(dev, "get IRQ resource failed.\n");
 		ret = -ENXIO;
-		goto free_d_mem;
+		goto free_p_mem;
 	}
 	vpu->reg.irq = platform_get_irq(pdev, 0);
 	ret = devm_request_irq(dev, vpu->reg.irq, vpu_irq_handler, 0,
 			       pdev->name, vpu);
 	if (ret) {
 		dev_err(dev, "failed to request irq\n");
-		goto free_d_mem;
+		goto free_p_mem;
 	}
 
 	vpu_clock_disable(vpu);
@@ -863,10 +869,12 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 
 	return 0;
 
-free_d_mem:
-	vpu_free_ext_mem(vpu, D_FW);
 free_p_mem:
 	vpu_free_ext_mem(vpu, P_FW);
+free_d_mem:
+	vpu_free_ext_mem(vpu, D_FW);
+release_mem:
+	of_reserved_mem_device_release(dev);
 remove_debugfs:
 #ifdef CONFIG_DEBUG_FS
 	debugfs_remove(vpu_debugfs);

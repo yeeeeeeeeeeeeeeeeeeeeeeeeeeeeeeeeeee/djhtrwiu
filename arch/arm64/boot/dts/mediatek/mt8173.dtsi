@@ -272,6 +272,18 @@
 			      (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
 	};
 
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		vpu_dma_reserved: vpu_dma_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0xb7000000 0 0x500000>;
+			alignment = <0x100000>;
+			no-map;
+		};
+	};
+
 	soc {
 		#address-cells = <2>;
 		#size-cells = <2>;
@@ -447,6 +459,7 @@
 			clocks = <&topckgen CLK_TOP_SCP_SEL>;
 			clock-names = "main";
 			iommus = <&iommu M4U_PORT_VENC_RCPU>;
+			memory-region = <&vpu_dma_reserved>;
 		};
 
 		sysirq: intpol-controller@10200620 {
