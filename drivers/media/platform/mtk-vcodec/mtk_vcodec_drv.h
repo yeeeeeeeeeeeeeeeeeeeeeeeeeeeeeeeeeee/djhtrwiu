@@ -25,7 +25,7 @@
 
 #include "mtk_vcodec_util.h"
 
-#define MTK_VCODEC_MAX_INSTANCES		10
+#define MTK_VCODEC_MAX_INSTANCES		11
 #define MTK_VCODEC_MAX_ENCODER_INSTANCES	3
 
 #define MTK_VCODEC_MAX_FRAME_SIZE	0x800000
@@ -36,6 +36,7 @@
 #define MTK_VCODEC_DEC_NAME		"mtk-vcodec-dec"
 #define MTK_VCODEC_ENC_NAME		"mtk-vcodec-enc"
 #define MTK_PLATFORM_STR		"platform:mt8173"
+#define MTK_VPU_FW_VERSION		"0.2.11"
 
 #define MTK_VENC_IRQ_STATUS_SPS          0x1
 #define MTK_VENC_IRQ_STATUS_PPS          0x2

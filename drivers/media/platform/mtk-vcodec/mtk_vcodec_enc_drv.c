@@ -209,13 +209,18 @@ static int fops_vcodec_open(struct file *file)
 	if (dev->num_instances == 1) {
 		ret = vpu_load_firmware(dev->vpu_plat_dev);
 		if (ret < 0) {
-				mtk_v4l2_err("vpu_load_firmware failed!\n");
+			mtk_v4l2_err("vpu_load_firmware failed!\n");
+			goto err_load_fw;
+		}
+		if (vpu_compare_version(dev->vpu_plat_dev, MTK_VPU_FW_VERSION) != 0) {
+			mtk_v4l2_err("Invalid vpu firmware, should be %s!",
+					MTK_VPU_FW_VERSION);
+			ret = -EPERM;
 			goto err_load_fw;
 		}
 
 		dev->enc_capability =
 			vpu_get_venc_hw_capa(dev->vpu_plat_dev);
-		mtk_v4l2_debug(0, "encoder capability %x", dev->enc_capability);
 	}
 
 	mtk_v4l2_debug(2, "Create instance [%d]@%p m2m_ctx=%p type=%d\n",
@@ -229,13 +234,13 @@ static int fops_vcodec_open(struct file *file)
 
 	/* Deinit when failure occurred */
 err_load_fw:
+	dev->num_instances--;
 	v4l2_m2m_ctx_release(ctx->m2m_ctx);
+err_ctx_init:
+	v4l2_ctrl_handler_free(&ctx->ctrl_hdl);
+err_ctrls_setup:
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
-	dev->num_instances--;
-err_ctx_init:
-err_ctrls_setup:
-	v4l2_ctrl_handler_free(&ctx->ctrl_hdl);
 err_no_ctx:
 	devm_kfree(&dev->plat_dev->dev, ctx);
 err_alloc:

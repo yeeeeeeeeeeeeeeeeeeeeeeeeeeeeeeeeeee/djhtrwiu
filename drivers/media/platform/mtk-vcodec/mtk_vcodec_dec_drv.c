@@ -149,9 +149,16 @@ static int fops_vcodec_open(struct file *file)
 			goto err_load_fw;
 		}
 
+		if (vpu_compare_version(dev->vpu_plat_dev, MTK_VPU_FW_VERSION) != 0) {
+			mtk_v4l2_err("Invalid vpu firmware, should be %s!",
+					MTK_VPU_FW_VERSION);
+			ret = -EPERM;
+			goto err_load_fw;
+		}
+
 		dev->dec_capability =
 			vpu_get_vdec_hw_capa(dev->vpu_plat_dev);
-		mtk_v4l2_debug(0, "decoder capability %x",
+		mtk_v4l2_debug(1, "decoder capability %x",
 			       dev->dec_capability);
 	}
 
@@ -164,14 +171,13 @@ static int fops_vcodec_open(struct file *file)
 
 	/* Deinit when failure occurred */
 err_load_fw:
+	dev->num_instances--;
 	v4l2_m2m_ctx_release(ctx->m2m_ctx);
+err_ctx_init:
+	mtk_vdec_ctrls_free(ctx);
+err_ctrls_setup:
 	v4l2_fh_del(&ctx->fh);
 	v4l2_fh_exit(&ctx->fh);
-	dev->num_instances--;
-
-err_ctx_init:
-err_ctrls_setup:
-	mtk_vdec_ctrls_free(ctx);
 err_no_ctx:
 	devm_kfree(&dev->plat_dev->dev, ctx);
 err_alloc:
