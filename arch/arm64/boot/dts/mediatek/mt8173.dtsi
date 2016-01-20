@@ -941,6 +941,7 @@
 			/* FIXME - remove iommus here */
 			iommus = <&iommu M4U_PORT_DISP_OVL0>,
 				 <&iommu M4U_PORT_DISP_OVL1>;
+			mediatek,gce = <&gce>;
 		};
 
 		mdp_rdma0: rdma@14001000 {
@@ -1021,6 +1022,7 @@
 			clocks = <&mmsys CLK_MM_DISP_OVL0>;
 			iommus = <&iommu M4U_PORT_DISP_OVL0>;
 			mediatek,larb = <&larb0>;
+			mediatek,gce = <&gce>;
 		};
 
 		ovl1: ovl@1400d000 {
@@ -1031,6 +1033,7 @@
 			clocks = <&mmsys CLK_MM_DISP_OVL1>;
 			iommus = <&iommu M4U_PORT_DISP_OVL1>;
 			mediatek,larb = <&larb4>;
+			mediatek,gce = <&gce>;
 		};
 
 		rdma0: rdma@1400e000 {
@@ -1041,6 +1044,7 @@
 			clocks = <&mmsys CLK_MM_DISP_RDMA0>;
 			iommus = <&iommu M4U_PORT_DISP_RDMA0>;
 			mediatek,larb = <&larb0>;
+			mediatek,gce = <&gce>;
 		};
 
 		rdma1: rdma@1400f000 {
@@ -1051,6 +1055,7 @@
 			clocks = <&mmsys CLK_MM_DISP_RDMA1>;
 			iommus = <&iommu M4U_PORT_DISP_RDMA1>;
 			mediatek,larb = <&larb4>;
+			mediatek,gce = <&gce>;
 		};
 
 		rdma2: rdma@14010000 {
@@ -1061,6 +1066,7 @@
 			clocks = <&mmsys CLK_MM_DISP_RDMA2>;
 			iommus = <&iommu M4U_PORT_DISP_RDMA2>;
 			mediatek,larb = <&larb4>;
+			mediatek,gce = <&gce>;
 		};
 
 		wdma0: wdma@14011000 {
@@ -1071,6 +1077,7 @@
 			clocks = <&mmsys CLK_MM_DISP_WDMA0>;
 			iommus = <&iommu M4U_PORT_DISP_WDMA0>;
 			mediatek,larb = <&larb0>;
+			mediatek,gce = <&gce>;
 		};
 
 		wdma1: wdma@14012000 {
@@ -1081,6 +1088,7 @@
 			clocks = <&mmsys CLK_MM_DISP_WDMA1>;
 			iommus = <&iommu M4U_PORT_DISP_WDMA1>;
 			mediatek,larb = <&larb4>;
+			mediatek,gce = <&gce>;
 		};
 
 		color0: color@14013000 {
@@ -1089,6 +1097,7 @@
 			interrupts = <GIC_SPI 187 IRQ_TYPE_LEVEL_LOW>;
 			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			clocks = <&mmsys CLK_MM_DISP_COLOR0>;
+			mediatek,gce = <&gce>;
 		};
 
 		color1: color@14014000 {
@@ -1097,6 +1106,7 @@
 			interrupts = <GIC_SPI 188 IRQ_TYPE_LEVEL_LOW>;
 			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			clocks = <&mmsys CLK_MM_DISP_COLOR1>;
+			mediatek,gce = <&gce>;
 		};
 
 		aal@14015000 {
@@ -1105,6 +1115,7 @@
 			interrupts = <GIC_SPI 189 IRQ_TYPE_LEVEL_LOW>;
 			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			clocks = <&mmsys CLK_MM_DISP_AAL>;
+			mediatek,gce = <&gce>;
 		};
 
 		gamma@14016000 {
@@ -1113,6 +1124,7 @@
 			interrupts = <GIC_SPI 190 IRQ_TYPE_LEVEL_LOW>;
 			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			clocks = <&mmsys CLK_MM_DISP_GAMMA>;
+			mediatek,gce = <&gce>;
 		};
 
 		merge@14017000 {
@@ -1142,6 +1154,7 @@
 			interrupts = <GIC_SPI 191 IRQ_TYPE_LEVEL_LOW>;
 			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			clocks = <&mmsys CLK_MM_DISP_UFOE>;
+			mediatek,gce = <&gce>;
 		};
 
 		dsi0: dsi@1401b000 {
@@ -1255,6 +1268,7 @@
 			compatible = "mediatek,mt8173-disp-od";
 			reg = <0 0x14023000 0 0x1000>;
 			clocks = <&mmsys CLK_MM_DISP_OD>;
+			mediatek,gce = <&gce>;
 		};
 
 		hdmi0: hdmi@14025000 {
