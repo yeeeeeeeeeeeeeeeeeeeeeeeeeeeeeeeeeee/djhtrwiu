@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87f38ae9_a3c1d259",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev4.dts",
+        "patchSetId": 23
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1128036
+      },
+      "writtenOn": "2016-01-20T07:19:28Z",
+      "side": 1,
+      "message": "I asked Biao Huang(GPIO owner) and he said status property is useless in GPIO setting.",
+      "revId": "a49c7955c36b0fcf7f83e19e6ab94a371abd7716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
