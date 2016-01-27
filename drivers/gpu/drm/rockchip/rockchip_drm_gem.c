@@ -54,8 +54,15 @@ static void rockchip_gem_free_buf(struct rockchip_gem_object *rk_obj)
 	struct drm_gem_object *obj = &rk_obj->base;
 	struct drm_device *drm = obj->dev;
 
-	dma_free_attrs(drm->dev, obj->size, rk_obj->kvaddr, rk_obj->dma_addr,
-		       &rk_obj->dma_attrs);
+	if (rk_obj->sg) {
+		dma_unmap_sg(drm->dev, rk_obj->sg->sgl, rk_obj->sg->nents,
+			     DMA_BIDIRECTIONAL);
+		drm_prime_gem_destroy(obj, rk_obj->sg);
+	} else {
+		dma_free_attrs(drm->dev, obj->size, rk_obj->kvaddr,
+			       rk_obj->dma_addr, &rk_obj->dma_attrs);
+	}
+
 }
 
 static int rockchip_drm_gem_object_mmap(struct drm_gem_object *obj,
@@ -112,7 +119,7 @@ int rockchip_gem_mmap(struct file *filp, struct vm_area_struct *vma)
 
 struct rockchip_gem_object *
 	rockchip_gem_create_object(struct drm_device *drm, unsigned int size,
-				   bool alloc_kmap)
+				   struct sg_table *sg, bool alloc_kmap)
 {
 	struct rockchip_gem_object *rk_obj;
 	struct drm_gem_object *obj;
@@ -128,9 +135,27 @@ struct rockchip_gem_object *
 
 	drm_gem_private_object_init(drm, obj, size);
 
-	ret = rockchip_gem_alloc_buf(rk_obj, alloc_kmap);
-	if (ret)
-		goto err_free_rk_obj;
+
+	if (sg) {
+		int i, count = dma_map_sg(drm->dev, sg->sgl, sg->nents,
+					  DMA_BIDIRECTIONAL);
+		struct scatterlist *sgl;
+
+		if (count != 1) {
+			dma_unmap_sg(drm->dev, sg->sgl, sg->nents,
+				     DMA_BIDIRECTIONAL);
+			return ERR_PTR(-EINVAL);
+		}
+
+		for_each_sg(sg->sgl, sgl, count, i) {
+			rk_obj->dma_addr = sg_dma_address(sgl);
+		}
+		rk_obj->sg = sg;
+	} else {
+		ret = rockchip_gem_alloc_buf(rk_obj, alloc_kmap);
+		if (ret)
+			goto err_free_rk_obj;
+	}
 
 	return rk_obj;
 
@@ -176,7 +201,7 @@ rockchip_gem_create_with_handle(struct drm_file *file_priv,
 	struct drm_gem_object *obj;
 	int ret;
 
-	rk_obj = rockchip_gem_create_object(drm, size, false);
+	rk_obj = rockchip_gem_create_object(drm, size, NULL, false);
 	if (IS_ERR(rk_obj))
 		return ERR_CAST(rk_obj);
 
@@ -529,6 +554,12 @@ struct sg_table *rockchip_gem_prime_get_sg_table(struct drm_gem_object *obj)
 	}
 
 	return sgt;
+}
+
+struct drm_gem_object *
+rockchip_gem_prime_import_sg_table(struct drm_device *dev, size_t size,
+				   struct sg_table *sg) {
+	return rockchip_gem_create_object(dev, size, sg, false);
 }
 
 void *rockchip_gem_prime_vmap(struct drm_gem_object *obj)
