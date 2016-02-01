@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f136c8dd_95568653",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-02-01T02:33:02Z",
+      "side": 1,
+      "message": "Why create cmdq handle here?",
+      "range": {
+        "startLine": 407,
+        "startChar": 1,
+        "endLine": 407,
+        "endChar": 72
+      },
+      "revId": "60f68d9ab51f0f083f70085c4b900915c1865b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
