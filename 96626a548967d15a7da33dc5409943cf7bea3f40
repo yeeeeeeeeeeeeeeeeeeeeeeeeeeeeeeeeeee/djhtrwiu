@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11befcc6_734bc0b1",
+        "filename": "drivers/usb/gadget/function/f_accessory.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1128601
+      },
+      "writtenOn": "2016-02-03T02:00:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31fce07c_af897551",
+      "range": {
+        "startLine": 148,
+        "startChar": 13,
+        "endLine": 148,
+        "endChar": 48
+      },
+      "revId": "96626a548967d15a7da33dc5409943cf7bea3f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31fce07c_8f86393f",
         "filename": "drivers/usb/gadget/function/f_accessory.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2016-02-02T20:33:51Z",
       "side": 1,
       "message": "here too",
+      "range": {
+        "startLine": 161,
+        "startChar": 13,
+        "endLine": 161,
+        "endChar": 49
+      },
+      "revId": "96626a548967d15a7da33dc5409943cf7bea3f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11befcc6_934f7cbc",
+        "filename": "drivers/usb/gadget/function/f_accessory.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1128601
+      },
+      "writtenOn": "2016-02-03T02:00:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31fce07c_8f86393f",
       "range": {
         "startLine": 161,
         "startChar": 13,
