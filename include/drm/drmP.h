@@ -319,6 +319,7 @@ typedef int drm_ioctl_compat_t(struct file *filp, unsigned int cmd,
 #define DRM_CONTROL_ALLOW 0x8
 #define DRM_UNLOCKED	0x10
 #define DRM_RENDER_ALLOW 0x20
+#define DRM_UNPLUGGED_ALLOW 0x40
 
 struct drm_ioctl_desc {
 	unsigned int cmd;

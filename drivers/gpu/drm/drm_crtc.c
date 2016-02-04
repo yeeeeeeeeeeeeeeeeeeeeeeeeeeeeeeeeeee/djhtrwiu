@@ -2788,6 +2788,10 @@ int drm_mode_setcrtc(struct drm_device *dev, void *data,
 	if (!drm_core_check_feature(dev, DRIVER_MODESET))
 		return -EINVAL;
 
+	/* If the device is unplugged, do not accept new fbs */
+	if (drm_device_is_unplugged(dev) && crtc_req->fb_id != 0)
+		return -ENODEV;
+
 	mutex_lock(&dev->mode_config.mutex);
 
 	crtc = drm_crtc_find(dev, crtc_req->crtc_id);
