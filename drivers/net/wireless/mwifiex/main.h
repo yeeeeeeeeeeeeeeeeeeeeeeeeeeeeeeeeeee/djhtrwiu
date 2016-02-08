@@ -37,6 +37,16 @@
 #include <linux/wireless.h>
 #include <net/iw_handler.h>
 #include <linux/inetdevice.h>
+#include <linux/err.h>
+#include <linux/gpio.h>
+#include <linux/gfp.h>
+#include <linux/interrupt.h>
+#include <linux/io.h>
+#include <linux/of_gpio.h>
+#include <linux/of_platform.h>
+#include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
+#include <linux/slab.h>
 
 #include "decl.h"
 #include "ioctl.h"
@@ -45,6 +55,7 @@
 #include "pcie.h"
 
 extern const char driver_version[];
+extern struct platform_device *mwifiex_plt_dev;
 extern bool mfg_mode;
 extern char mfg_firmware[32];
 
@@ -1393,6 +1404,9 @@ int mwifiex_ret_wakeup_reason(struct mwifiex_private *priv,
 
 int mwifiex_sysfs_register(struct mwifiex_private *priv);
 void mwifiex_sysfs_unregister(struct mwifiex_private *priv);
+
+int mwifiex_platform_drv_init(void);
+void mwifiex_platform_drv_exit(void);
 
 #ifdef CONFIG_DEBUG_FS
 void mwifiex_debugfs_init(void);
