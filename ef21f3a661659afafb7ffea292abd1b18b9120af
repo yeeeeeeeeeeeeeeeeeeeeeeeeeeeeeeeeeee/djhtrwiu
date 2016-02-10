@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dbec8e3_fdb77f4e",
+        "filename": "drivers/net/phy/ar8216.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-02-10T17:51:47Z",
+      "side": 1,
+      "message": "Why is this #define different from openwrt? (which QCA supports)\nhttps://dev.openwrt.org/browser/trunk/target/linux/generic/files/drivers/net/phy/ar8327.h?rev\u003d43845#L97\n\nGoogle can\u0027t find any references to AR8327_EEE_CTRL_DISABLE - we shouldn\u0027t be the only ones using this.",
+      "revId": "ef21f3a661659afafb7ffea292abd1b18b9120af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
