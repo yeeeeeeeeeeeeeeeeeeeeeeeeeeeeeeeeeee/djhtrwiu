@@ -28,6 +28,76 @@
 #include "vp9_dec/vdec_vp9_if.h"
 
 
+#define MONITOR_WINDOW	1000
+#define MBPS_THRESHOLD	40 * 1000000
+#define MM_DVFS_THRESHOLD_DENOMINATOR	3
+#define MM_DVFS_THRESHOLD_NUMERATOR	2
+
+#if ENABLE_MMDVFS_VDEC
+static void vdec_if_mm_dvfs_preprocessing(struct mtk_vcodec_ctx *ctx,
+		struct mtk_vcodec_mem *bs)
+{
+	if (bs) {
+		ctx->total_bs_size += bs->size;
+		ctx->dev->decode_bs_size += bs->size;
+		ctx->dev->one_sec_bs_size += bs->size;
+	}
+	if (ctx->dev->disable_mm_dvfs == 0) {
+		if ((ctx->dev->decode_bs_size * 8) > MBPS_THRESHOLD) {
+			if (ctx->dev->pm.vdec_mm_dvfs != MM_DVFS_FREQ_HIGH) {
+				mtk_v4l2_debug(0, "Should transfer to use high freq, %zu/%lld bytes, %lld ms",
+						bs->size,
+						ctx->dev->decode_bs_size,
+						ktime_to_ms(ctx->dev->monitor_window));
+				ctx->dev->pm.vdec_mm_dvfs = MM_DVFS_FREQ_HIGH;
+				ctx->dev->monitor_window = ktime_set(0,0);
+				ctx->dev->decode_bs_size = bs->size;
+			}
+		} else if ((ctx->picinfo.pic_w >= VCODEC_DEC_4K_CODED_WIDTH) ||
+				(ctx->picinfo.pic_h >= VCODEC_DEC_4K_CODED_HEIGHT)){
+
+			if (ctx->dev->pm.vdec_mm_dvfs != MM_DVFS_FREQ_HIGH)
+				mtk_v4l2_debug(1, "Should transfer to use high freq, %lld bytes, %lld ms",
+						ctx->dev->decode_bs_size,
+						ktime_to_ms(ctx->dev->monitor_window));
+
+			ctx->dev->pm.vdec_mm_dvfs = MM_DVFS_FREQ_HIGH;
+		}
+	}
+
+}
+
+static void vdec_if_mm_dvfs_postprocessing(struct mtk_vcodec_ctx *ctx)
+{
+	ctx->dev->decode_time = ktime_sub(ktime_get(), ctx->dev->start_time);
+	ctx->dev->monitor_window = ktime_add(ctx->dev->monitor_window, ctx->dev->decode_time);
+
+	if (ktime_to_ms(ctx->dev->monitor_window) >= MONITOR_WINDOW) {
+		mtk_v4l2_debug(1, "last decode time %2lldms, Time taken for decode execution: %lldms  %10lld bytes",
+				ktime_to_ms(ctx->dev->decode_time),
+				ktime_to_ms(ctx->dev->monitor_window),
+				ctx->dev->decode_bs_size);
+		if (ctx->dev->disable_mm_dvfs == 0)
+			ctx->dev->pm.vdec_mm_dvfs = MM_DVFS_FREQ_DEFAULT;
+		ctx->dev->monitor_window = ktime_set(0,0);
+		ctx->dev->decode_bs_size = 0;
+	}
+
+	ctx->dev->one_sec_window = ktime_add(ctx->dev->one_sec_window, ctx->dev->decode_time);
+	if (ktime_to_ms(ctx->dev->one_sec_window) >= MONITOR_WINDOW) {
+		mtk_v4l2_debug(0, "Time taken for decode execution: %lldms,  %10lld bytes, freq=%d",
+				ktime_to_ms(ctx->dev->one_sec_window),
+				ctx->dev->one_sec_bs_size,
+				ctx->dev->pm.vdec_mm_dvfs);
+		ctx->dev->one_sec_window = ktime_set(0,0);
+		ctx->dev->one_sec_bs_size = 0;
+	}
+
+}
+
+#endif
+
+
 int vdec_if_create(struct mtk_vcodec_ctx *ctx, unsigned int fourcc)
 {
 
@@ -83,9 +153,24 @@ int vdec_if_decode(struct mtk_vcodec_ctx *ctx, struct mtk_vcodec_mem *bs,
 	}
 
 	mtk_vdec_lock(ctx);
+
+#if ENABLE_MMDVFS_VDEC
+	vdec_if_mm_dvfs_preprocessing(ctx, bs);
+#endif
+
 	mtk_vcodec_dec_clock_on(&ctx->dev->pm);
 	enable_irq(ctx->dev->dec_irq);
+
+#if ENABLE_MMDVFS_VDEC
+	ctx->dev->start_time = ktime_get();
+#endif
+
 	ret = ctx->dec_if->decode(ctx->drv_handle, bs, fb, res_chg);
+
+#if ENABLE_MMDVFS_VDEC
+	vdec_if_mm_dvfs_postprocessing(ctx);
+#endif
+
 	disable_irq(ctx->dev->dec_irq);
 	mtk_vcodec_dec_clock_off(&ctx->dev->pm);
 	mtk_vdec_unlock(ctx);
@@ -111,6 +196,20 @@ int vdec_if_release(struct mtk_vcodec_ctx *ctx)
 
 	if (ctx->drv_handle == 0)
 		return 0;
+
+#if ENABLE_MMDVFS_VDEC
+	mtk_v4l2_debug(0, "last decode time %lldms, Time taken for decode execution: %lldms  %10lld bytes\n",
+			ktime_to_ms(ctx->dev->decode_time),
+			ktime_to_ms(ctx->dev->monitor_window),
+			ctx->dev->decode_bs_size);
+
+	mtk_v4l2_debug(0, "[%d] Time taken for decode execution: %4lldms, total_bs_size=%10lld B, %10lld bpms\n",
+			ctx->idx,
+			ktime_to_ms(ctx->decode_time),
+			ctx->total_bs_size,
+			((ctx->total_bs_size * 8)/(ktime_to_ms(ctx->decode_time))));
+
+#endif
 
 	mtk_vdec_lock(ctx);
 	mtk_vcodec_dec_clock_on(&ctx->dev->pm);

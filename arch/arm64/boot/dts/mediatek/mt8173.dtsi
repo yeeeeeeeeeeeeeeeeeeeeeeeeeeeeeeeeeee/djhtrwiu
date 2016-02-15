@@ -238,6 +238,25 @@
 		clock-output-names = "cpum_ck";
 	};
 
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+                vcore_dvfs_reserved: dumyreadbuffer@5ffff000 {
+                        compatible = "vcore_dvfs-reserve-memory";
+                        reg = <0 0x5ffff000 0 0x2000>;
+                        no-map;
+                };
+
+		vpu_dma_reserved: vpu_dma_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0xb7000000 0 0x500000>;
+			alignment = <0x1000>;
+			no-map;
+		};
+	};
+
 	thermal-zones {
 		cpu_thermal: cpu_thermal {
 			polling-delay-passive = <1000>; /* milliseconds */

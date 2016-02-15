@@ -18,6 +18,9 @@
 
 #include <media/videobuf2-core.h>
 
+#define VCODEC_DEC_4K_CODED_WIDTH	4096
+#define VCODEC_DEC_4K_CODED_HEIGHT	2160
+
 /**
  * struct vdec_fb  - decoder frame buffer
  * @base_y	: Y plane memory info

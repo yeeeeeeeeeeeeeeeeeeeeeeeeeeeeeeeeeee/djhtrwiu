@@ -22,6 +22,7 @@
 #include "mtk_vcodec_util.h"
 #include "mtk_vpu.h"
 
+
 int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *mtkdev)
 {
 	struct device_node *node;
@@ -94,6 +95,13 @@ void mtk_vcodec_dec_pw_on(struct mtk_vcodec_pm *pm)
 	ret = pm_runtime_get_sync(pm->dev);
 	if (ret)
 		mtk_v4l2_err("pm_runtime_get_sync fail %d", ret);
+
+#if ENABLE_MMDVFS_VDEC
+	if (pm->mtkdev->disable_mm_dvfs == 0)
+		pm->vdec_mm_dvfs = MM_DVFS_FREQ_DEFAULT;
+	else
+		pm->vdec_mm_dvfs = MM_DVFS_FREQ_HIGH;
+#endif
 }
 
 void mtk_vcodec_dec_pw_off(struct mtk_vcodec_pm *pm)
@@ -103,21 +111,24 @@ void mtk_vcodec_dec_pw_off(struct mtk_vcodec_pm *pm)
 	ret = pm_runtime_put_sync(pm->dev);
 	if (ret)
 		mtk_v4l2_err("pm_runtime_put_sync fail %d", ret);
+
+#if ENABLE_MMDVFS_VDEC
+	pm->mtkdev->monitor_window = ktime_set(0,0);
+	pm->mtkdev->decode_bs_size = 0;
+
+	/* go back to default Vcore */
+#endif
 }
 
 void mtk_vcodec_dec_clock_on(struct mtk_vcodec_pm *pm)
 {
 	int ret;
 
-	clk_set_rate(pm->vcodecpll, 1482 * 1000000);
+	clk_set_rate(pm->vcodecpll, pm->vdec_mm_dvfs * 1000000);
 
 	ret = clk_prepare_enable(pm->vcodecpll);
 	if (ret)
 		mtk_v4l2_err("vcodecpll fail %d", ret);
-
-	ret = clk_prepare_enable(pm->univpll_d2);
-	if (ret)
-		mtk_v4l2_err("univpll_d2 fail %d", ret);
 
 	ret = clk_prepare_enable(pm->clk_cci400_sel);
 	if (ret)
@@ -126,10 +137,6 @@ void mtk_vcodec_dec_clock_on(struct mtk_vcodec_pm *pm)
 	ret = clk_set_parent(pm->clk_cci400_sel, pm->univpll_d2);
 	if (ret)
 		mtk_v4l2_err("clk_set_parent fail %d", ret);
-
-	ret = clk_prepare_enable(pm->vdecpll);
-	if (ret)
-		mtk_v4l2_err("vdecpll fail %d", ret);
 
 	ret = clk_prepare_enable(pm->vdec_sel);
 	if (ret)
@@ -149,5 +156,4 @@ void mtk_vcodec_dec_clock_off(struct mtk_vcodec_pm *pm)
 {
 	mtk_smi_larb_put(pm->larbvdec);
 	clk_disable_unprepare(pm->vdec_sel);
-	clk_disable_unprepare(pm->vdecpll);
 }

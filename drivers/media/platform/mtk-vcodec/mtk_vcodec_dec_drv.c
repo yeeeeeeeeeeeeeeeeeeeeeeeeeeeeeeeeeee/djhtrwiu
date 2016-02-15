@@ -21,6 +21,7 @@
 #include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-dma-contig.h>
+#include <linux/debugfs.h>
 
 #include "mtk_vcodec_drv.h"
 #include "mtk_vcodec_dec.h"
@@ -86,6 +87,71 @@ static irqreturn_t mtk_vcodec_dec_irq_handler(int irq, void *priv)
 
 	return IRQ_HANDLED;
 }
+
+#ifdef CONFIG_DEBUG_FS
+
+static struct dentry *mtk_vcodec_dec_debugfs;
+
+
+static int mtk_vcodec_dec_debug_open(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+	return 0;
+}
+
+static ssize_t mtk_vcodec_dec_debug_read(struct file *file, char __user *user_buf,
+			      size_t count, loff_t *ppos)
+{
+	struct device *dev = file->private_data;
+	struct mtk_vcodec_dev *mtkdev = dev_get_drvdata(dev);
+	char buf[50] = { 0 };
+
+	memset(buf, 0, 50);
+	snprintf(buf, 50, "mtkdev->disable_mm_dvfs is: %d\n", mtkdev->disable_mm_dvfs);
+
+	return simple_read_from_buffer(user_buf, count, ppos, buf, strlen(buf));
+}
+
+static ssize_t mtk_vcodec_dec_debug_write(struct file *file,
+					     const char __user *buf,
+					     size_t count,
+					     loff_t *ppos)
+{
+	int len;
+	char text_buf[15] = { 0 };
+	long tmp;
+	struct device *dev = file->private_data;
+	struct mtk_vcodec_dev *mtkdev = dev_get_drvdata(dev);
+
+
+	if (count >= 15)
+		return -EFAULT;
+
+	len = count;
+	if (copy_from_user(text_buf, buf, len))
+		return -EFAULT;
+
+	text_buf[len] = '\0';
+
+
+	if (kstrtol(text_buf, 0, &tmp) != 0) {
+		mtk_v4l2_err("set disable_mm_dvfs error: %s\n", text_buf);
+		return len;
+	}
+
+	mtkdev->disable_mm_dvfs = tmp;
+
+	return len;
+}
+
+
+static const struct file_operations mtk_vcodec_dec_debug_fops = {
+	.open = mtk_vcodec_dec_debug_open,
+	.read = mtk_vcodec_dec_debug_read,
+	.write = mtk_vcodec_dec_debug_write,
+};
+
+#endif /* CONFIG_DEBUG_FS */
 
 static int fops_vcodec_open(struct file *file)
 {
@@ -357,6 +423,14 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		goto err_event_workq;
 	}
 
+#ifdef CONFIG_DEBUG_FS
+	mtk_vcodec_dec_debugfs = debugfs_create_file("mtk_vcodec_dec", S_IRUGO, NULL, (void *)dev,
+						  &mtk_vcodec_dec_debug_fops);
+	if (!mtk_vcodec_dec_debugfs) {
+		mtk_v4l2_err("Failed to create debug filesystem! \n");
+	}
+#endif
+
 	return 0;
 
 err_event_workq:
@@ -384,6 +458,10 @@ MODULE_DEVICE_TABLE(of, mtk_vcodec_match);
 static int mtk_vcodec_remove(struct platform_device *pdev)
 {
 	struct mtk_vcodec_dev *dev = platform_get_drvdata(pdev);
+
+#ifdef CONFIG_DEBUG_FS
+	debugfs_remove(mtk_vcodec_dec_debugfs);
+#endif
 
 	mtk_v4l2_debug_enter();
 	flush_workqueue(dev->decode_workqueue);
