@@ -22,10 +22,13 @@
 #include <media/v4l2-device.h>
 #include <media/v4l2-ioctl.h>
 #include <media/videobuf2-core.h>
+#include <linux/ktime.h>
 
 #include "mtk_vcodec_util.h"
 
-#define MTK_VCODEC_MAX_INSTANCES		11
+
+#define ENABLE_MMDVFS_VDEC             1
+#define MTK_VCODEC_MAX_INSTANCES		10
 #define MTK_VCODEC_MAX_ENCODER_INSTANCES	3
 
 #define MTK_VCODEC_MAX_FRAME_SIZE	0x800000
@@ -209,10 +212,11 @@ struct mtk_vcodec_pm {
 	struct clk	*univpll_d2;
 	struct clk	*clk_cci400_sel;
 	struct clk	*vdecpll;
+	unsigned int	vdec_mm_dvfs;
 	struct clk	*vdec_sel;
 	struct clk	*vencpll;
 	struct clk	*venc_lt_sel;
-	struct clk	*vcodecpll_370p5_ck;
+	struct clk      *vcodecpll_370p5_ck;
 	struct device	*larbvdec;
 	struct device	*larbvenc;
 	struct device	*larbvenclt;
@@ -313,6 +317,12 @@ struct mtk_vcodec_ctx {
 	struct vdec_pic_info last_decoded_picinfo;
 
 	int decoded_frame_cnt;
+
+	ktime_t start_time;
+	ktime_t decode_time;
+	s64 total_bs_size;
+
+
 #if MTK_V4L2_BENCHMARK
 	unsigned int total_enc_dec_cnt;
 	unsigned int total_enc_dec_time;
@@ -406,6 +416,17 @@ struct mtk_vcodec_dev {
 	struct mtk_vcodec_pm	pm;
 	unsigned int		dec_capability;
 	unsigned int		enc_capability;
+
+	int			disable_mm_dvfs;
+	ktime_t 		start_time;
+	ktime_t 		decode_time;
+	ktime_t 		monitor_window;
+	s64			decode_bs_size;
+#if 1
+	ktime_t 		one_sec_window;
+	s64			one_sec_bs_size;
+#endif
+
 };
 
 /**

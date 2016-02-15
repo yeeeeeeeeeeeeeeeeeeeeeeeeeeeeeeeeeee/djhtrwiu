@@ -17,6 +17,9 @@
 
 #include "mtk_vcodec_drv.h"
 
+#define MM_DVFS_FREQ_DEFAULT	1104
+#define MM_DVFS_FREQ_HIGH	1482
+
 int mtk_vcodec_init_dec_pm(struct mtk_vcodec_dev *dev);
 void mtk_vcodec_release_dec_pm(struct mtk_vcodec_dev *dev);
 int mtk_vcodec_init_enc_pm(struct mtk_vcodec_dev *dev);
