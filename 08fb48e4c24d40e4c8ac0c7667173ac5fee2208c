@@ -206,6 +206,29 @@
       "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d9be08c_b554789d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 35
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T18:49:21Z",
+      "side": 1,
+      "message": "This should be da9211_vgpu_reg here, but \u003c\u0026mt6397_vgpu_reg\u003e in oak-rev3 \u0026 oak-rev4.",
+      "range": {
+        "startLine": 936,
+        "startChar": 22,
+        "endLine": 936,
+        "endChar": 37
+      },
+      "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
