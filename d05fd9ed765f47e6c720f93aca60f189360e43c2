@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d9be08c_b53d9877",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev0.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "rebase and remove this file.",
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d775410_6f7f61ef",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev1.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "rebase  and remove this file.",
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd6b4469_ad54499d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev2.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "tabs not spaces, here and everywhere.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd6b4469_4d6a6d5d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev2.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "tabs not spaces, here and everywhere.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d9be08c_9543b4ea",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev2.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "tabs not spaces, here and everywhere.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 10
+      },
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d9be08c_754030dd",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "tabs not spaces, here and everywhere.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd98a490_4b28edc8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "tabs not spaces, here and everywhere.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd6b4469_6d673192",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "tabs not spaces, here and everywhere.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 10
+      },
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd6b4469_0d64758a",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "tabs not spaces, here and everywhere.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 10
+      },
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd705c1a_fe52213c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev4.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "tabs not spaces, here and everywhere.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd1d04f9_7adcb95b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev5.dts",
+        "patchSetId": 32
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "Can you move all of this to mt8173-oak.dts ?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d86802c_9542e785",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "Why removing  status \u003d \"okay\"; ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd98a490_2b25a9ee",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 32
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "Restore to oak-rev5 setting.\nSave the change to rt5514 for the patch that adds oak-rev6.dts.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 50
+      },
+      "revId": "d05fd9ed765f47e6c720f93aca60f189360e43c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
