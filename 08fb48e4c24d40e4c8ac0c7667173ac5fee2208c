@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "9d9be08c_d54ffc07",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 35
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T16:18:58Z",
+      "side": 1,
+      "message": "move i2c0/1/4 after gpu",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d170cd9_181265e7",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
         "patchSetId": 35
@@ -64,6 +87,29 @@
         "startChar": 0,
         "endLine": 60,
         "endChar": 0
+      },
+      "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd98a490_8b75d5d5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev4.dts",
+        "patchSetId": 35
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T16:18:58Z",
+      "side": 1,
+      "message": "move i2c0/1/4 after gpu",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 5
       },
       "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
