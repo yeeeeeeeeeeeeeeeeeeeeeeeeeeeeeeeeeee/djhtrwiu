@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd98a490_8b2ef5d5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev4.dts",
+        "patchSetId": 20
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "tabs not spaces, here and everywhere.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 48
+      },
+      "revId": "55ccfa7cc4583d7529db97d579a1410230bbbc3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd705c1a_de556527",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev4.dts",
+        "patchSetId": 20
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T13:35:54Z",
+      "side": 1,
+      "message": "tabs not spaces, here and everywhere.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "55ccfa7cc4583d7529db97d579a1410230bbbc3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
