@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "bd1d04f9_9aabcdb9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev2.dts",
+        "patchSetId": 35
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T16:15:48Z",
+      "side": 1,
+      "message": "Remove these nodes too.  These are same as oak-rev5.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd705c1a_5ee9759f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev2.dts",
+        "patchSetId": 35
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T16:15:48Z",
+      "side": 1,
+      "message": "Remove.  Same as oak-rev5.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 42
+      },
+      "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d170cd9_181265e7",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
         "patchSetId": 35
