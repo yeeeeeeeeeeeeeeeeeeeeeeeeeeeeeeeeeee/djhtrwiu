@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d170cd9_181265e7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev3.dts",
+        "patchSetId": 35
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T16:06:19Z",
+      "side": 1,
+      "message": "Remove these two lines.  The speed should be 1500000.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd6b982f_2cd01742",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev4.dts",
+        "patchSetId": 35
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T16:06:19Z",
+      "side": 1,
+      "message": "Please fix all of the spaces-\u003etab issues.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd1d04f9_fab68922",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev4.dts",
+        "patchSetId": 35
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T16:06:19Z",
+      "side": 1,
+      "message": "Remove these two lines.  The speed should be 1500000.",
+      "range": {
+        "startLine": 58,
+        "startChar": 20,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d775410_ef6a7127",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev4.dts",
+        "patchSetId": 35
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-17T16:06:19Z",
+      "side": 1,
+      "message": "Remove these redundant lines in all of the sound nodes.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 25
+      },
+      "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
