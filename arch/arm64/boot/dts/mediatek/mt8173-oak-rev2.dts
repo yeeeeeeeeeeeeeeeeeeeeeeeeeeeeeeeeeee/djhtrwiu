@@ -112,14 +112,6 @@
 	sleep-gpios = <&pio 116 GPIO_ACTIVE_HIGH>;
 };
 
-&rt5514 {
-	status = "disabled";
-};
-
-&rt5514_irq {
-	status = "disabled";
-};
-
 &sound {
 	compatible = "mediatek,mt8173-rt5650-rt5676";
 	mediatek,audio-codec = <&rt5650 &rt5676 &hdmi0>;

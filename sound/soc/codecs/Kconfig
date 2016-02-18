@@ -504,9 +504,6 @@ config SND_SOC_RT286
 	tristate
 	depends on I2C
 
-config SND_SOC_RT5514
-	tristate
-
 config SND_SOC_RT5631
 	tristate
 

@@ -133,8 +133,8 @@
 	};
 
 	sound: sound {
-		compatible = "mediatek,mt8173-rt5650-rt5514";
-		mediatek,audio-codec = <&rt5650 &rt5514 &hdmi0>;
+		compatible = "mediatek,mt8173-rt5650";
+		mediatek,audio-codec = <&rt5650 &hdmi0>;
 		mediatek,platform = <&afe>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&aud_i2s2>;
@@ -232,15 +232,6 @@
 		pinctrl-0 = <&rt5650_irq>;
 		realtek,dmic1-data-pin = <2>;
 		realtek,jd-mode = <3>;
-	};
-
-	rt5514: audio-codec@57 {
-		compatible = "realtek,rt5514";
-		reg = <0x57>;
-		interrupt-parent = <&pio>;
-		interrupts = <2 IRQ_TYPE_EDGE_BOTH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&rt5514_irq>;
 	};
 };
 
@@ -658,13 +649,6 @@
 	rt5650_irq: rt5650_irq {
 		pins1 {
 			pinmux = <MT8173_PIN_3_EINT3__FUNC_GPIO3>;
-			bias-pull-down;
-		};
-	};
-
-	rt5514_irq: rt5514_irq {
-		pins1 {
-			pinmux = <MT8173_PIN_2_EINT2__FUNC_GPIO2>;
 			bias-pull-down;
 		};
 	};
