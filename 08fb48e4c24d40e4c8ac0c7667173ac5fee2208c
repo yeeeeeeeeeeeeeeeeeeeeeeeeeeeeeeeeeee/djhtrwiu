@@ -186,6 +186,29 @@
     },
     {
       "key": {
+        "uuid": "9d86802c_154ef7b0",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev4.dts",
+        "patchSetId": 35
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-18T08:26:21Z",
+      "side": 1,
+      "message": "Don\u0027t really need the pio here.\nJust use the phandles below:\n\n\u0026anx7814_pins {\n ...\n};\n\n\u0026aud_i2s2 {\n ...\n};\n\n\u0026ps8640_pins {\n ...\n};",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 125,
+        "endChar": 4
+      },
+      "revId": "08fb48e4c24d40e4c8ac0c7667173ac5fee2208c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d775410_ef6a7127",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak-rev4.dts",
         "patchSetId": 35
