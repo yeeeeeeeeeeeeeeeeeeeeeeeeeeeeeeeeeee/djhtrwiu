@@ -3053,6 +3053,25 @@ static bool cea_db_is_hdmi_vsdb(const u8 *db)
 	return hdmi_id == HDMI_IEEE_OUI;
 }
 
+static const struct drm_display_mode drm_test_modes[] = {
+	/* 39 - 1920x1080@50Hz */
+	{ DRM_MODE("1920x1080", DRM_MODE_TYPE_DRIVER, 72000, 1920, 1952,
+		   2120, 2304, 0, 1080, 1126, 1136, 1250, 0,
+		   DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_NVSYNC),
+	  .vrefresh = 50, .picture_aspect_ratio = HDMI_PICTURE_ASPECT_16_9, },
+};
+
+static int add_test_modes(struct drm_connector *connector, struct edid *edid)
+{
+	struct drm_display_mode *newmode;
+	struct drm_device *dev = connector->dev;
+
+	newmode = drm_mode_duplicate(dev, &drm_test_modes[0]);
+	drm_mode_probed_add(connector, newmode);
+
+	return 1;
+}
+
 #define for_each_cea_db(cea, i, start, end) \
 	for ((i) = (start); (i) < (end) && (i) + cea_db_payload_len(&(cea)[(i)]) < (end); (i) += cea_db_payload_len(&(cea)[(i)]) + 1)
 
@@ -3668,23 +3687,7 @@ int drm_add_edid_modes(struct drm_connector *connector, struct edid *edid)
 	 *
 	 * XXX order for additional mode types in extension blocks?
 	 */
-	num_modes += add_detailed_modes(connector, edid, quirks);
-	num_modes += add_cvt_modes(connector, edid);
-	num_modes += add_standard_modes(connector, edid);
-	num_modes += add_established_modes(connector, edid);
-	if (edid->features & DRM_EDID_FEATURE_DEFAULT_GTF)
-		num_modes += add_inferred_modes(connector, edid);
-	num_modes += add_cea_modes(connector, edid);
-	num_modes += add_alternate_cea_modes(connector, edid);
-
-	if (quirks & (EDID_QUIRK_PREFER_LARGE_60 | EDID_QUIRK_PREFER_LARGE_75))
-		edid_fixup_preferred(connector, quirks);
-
-	if (quirks & EDID_QUIRK_SHORT_BLANKING)
-		edid_fixup_short_blanking(connector, edid);
-
-	if (quirks & EDID_QUIRK_ADD_DOWNCLOCK_MODE)
-		num_modes += edid_add_downclock(connector, edid);
+	num_modes += add_test_modes(connector, edid);
 
 	drm_add_display_info(edid, &connector->display_info);
 
