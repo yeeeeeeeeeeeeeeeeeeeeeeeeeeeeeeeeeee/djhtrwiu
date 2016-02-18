@@ -154,6 +154,7 @@ config PINCTRL_TEGRA_XUSB
 	bool
 	select MAILBOX
 	select GENERIC_PHY
+	select USB_COMMON if OF
 	select PINCONF
 	select PINMUX
 
