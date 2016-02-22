@@ -33,6 +33,75 @@
       "revId": "0ce998c02d3c36c8c6cc01400617e520a9030114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a21241d6_4974819f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-02-22T06:11:53Z",
+      "side": 1,
+      "message": "Why gamma function is fixed in comp[2]?",
+      "range": {
+        "startLine": 139,
+        "startChar": 29,
+        "endLine": 139,
+        "endChar": 40
+      },
+      "revId": "0ce998c02d3c36c8c6cc01400617e520a9030114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42034591_66464e9d",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-02-22T06:11:53Z",
+      "side": 1,
+      "message": "Lower case.",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 31
+      },
+      "revId": "0ce998c02d3c36c8c6cc01400617e520a9030114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "620cc9c0_677412d9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-02-22T06:11:53Z",
+      "side": 1,
+      "message": "Why modify non-gamma function interface?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 33
+      },
+      "revId": "0ce998c02d3c36c8c6cc01400617e520a9030114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
