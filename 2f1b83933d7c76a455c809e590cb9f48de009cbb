@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8209bdb1_688e23ec",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-02-22T07:56:53Z",
+      "side": 1,
+      "message": "Place aal related function together.",
+      "range": {
+        "startLine": 121,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "2f1b83933d7c76a455c809e590cb9f48de009cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42034591_662f6ed3",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-02-22T07:56:53Z",
+      "side": 1,
+      "message": "Where is .start function?",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 2
+      },
+      "revId": "2f1b83933d7c76a455c809e590cb9f48de009cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_858ee219",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_ddp_comp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2016-02-22T07:56:53Z",
+      "side": 1,
+      "message": "Remove this blank.",
+      "range": {
+        "startLine": 75,
+        "startChar": 15,
+        "endLine": 75,
+        "endChar": 16
+      },
+      "revId": "2f1b83933d7c76a455c809e590cb9f48de009cbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
