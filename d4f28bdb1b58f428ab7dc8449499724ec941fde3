@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2981592_f1857232",
+        "filename": "sound/soc/codecs/hdac_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2016-02-23T00:03:52Z",
+      "side": 1,
+      "message": "Might need to unregister the aops.pin_eld_notify and cancel_delayed_work_sync on the eld repoll work at codec remove.",
+      "revId": "d4f28bdb1b58f428ab7dc8449499724ec941fde3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
