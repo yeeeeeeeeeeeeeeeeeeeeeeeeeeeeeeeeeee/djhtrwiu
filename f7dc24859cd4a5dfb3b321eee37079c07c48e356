@@ -16,6 +16,24 @@
       "revId": "f7dc24859cd4a5dfb3b321eee37079c07c48e356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62be89e4_63faadd4",
+        "filename": "drivers/pinctrl/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-02-23T19:05:22Z",
+      "side": 1,
+      "message": "Problem is not that USB_COMMON is not configured at all.\nUSB is selected in base.config, and implies USB_COMMON. \nProblem is that USB and USB_COMMON can be configured as module. PINCTRL_TEGRA_XUSB can not be built as module,\nbut depends on USB_COMMON.\n\nAlso, the driver exports functions which are called by the TEGRA XHCI driver, which in turn obviously depends on USB.\n\nA cleaner solution might be to extract the USB PHY code from PINCTRL_TEGRA_XUSB and move it into the USB directory (where it probably belongs), but that is a bit more complex than I would want to sign up for right now.",
+      "parentUuid": "02e4ed24_2148342a",
+      "revId": "f7dc24859cd4a5dfb3b321eee37079c07c48e356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
