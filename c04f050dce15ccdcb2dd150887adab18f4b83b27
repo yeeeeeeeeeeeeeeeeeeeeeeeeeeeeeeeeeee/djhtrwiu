@@ -59,6 +59,52 @@
     },
     {
       "key": {
+        "uuid": "c2e65528_d200249c",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_jd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T11:07:03Z",
+      "side": 1,
+      "message": "dma_buf_put(katom-\u003eextres[res_no].dmabuf);",
+      "range": {
+        "startLine": 486,
+        "startChar": 5,
+        "endLine": 486,
+        "endChar": 46
+      },
+      "revId": "c04f050dce15ccdcb2dd150887adab18f4b83b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2e961fc_b15000ac",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_jd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T11:07:03Z",
+      "side": 1,
+      "message": "kbase_mem_phy_alloc_put() drops our refcount on the kbase_mem_phy_alloc, and if this was the last one calls kbase_mem_kref_free(), which for KBASE_MEM_TYPE_IMPORTED_UMM does:\n\n dma_buf_put(alloc-\u003eimported.umm.dma_buf);",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 56
+      },
+      "revId": "c04f050dce15ccdcb2dd150887adab18f4b83b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02e4ed24_c1b2905f",
         "filename": "drivers/gpu/arm/midgard/mali_kbase_jd.c",
         "patchSetId": 1
@@ -92,6 +138,52 @@
         "startChar": 0,
         "endLine": 778,
         "endChar": 4
+      },
+      "revId": "c04f050dce15ccdcb2dd150887adab18f4b83b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02cf8da0_1aa7dd81",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_jd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T11:07:03Z",
+      "side": 1,
+      "message": "kbase_mem_phy_alloc_get() takes a reference on the underlying \"kbase_mem_phy_alloc\", which already has a reference to the dma_buf(\u0027s file), from:\n\nkbase_dispatch()\n case KBASE_FUNC_MEM_IMPORT:\n   kbase_mem_import()\n     case BASE_MEM_IMPORT_TYPE_UMM:\n       kbase_mem_from_umm()\n         dma_buf \u003d dma_buf_get(fd);\n         reg-\u003egpu_alloc-\u003eimported.umm.dma_buf \u003d dma_buf;",
+      "range": {
+        "startLine": 809,
+        "startChar": 32,
+        "endLine": 809,
+        "endChar": 72
+      },
+      "revId": "c04f050dce15ccdcb2dd150887adab18f4b83b27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2f7d9df_c9e875cf",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_jd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-02-23T11:07:03Z",
+      "side": 1,
+      "message": "nit: use the convenience wrapper:\n\n get_dma_buf(dma_buf);",
+      "range": {
+        "startLine": 812,
+        "startChar": 3,
+        "endLine": 812,
+        "endChar": 26
       },
       "revId": "c04f050dce15ccdcb2dd150887adab18f4b83b27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
