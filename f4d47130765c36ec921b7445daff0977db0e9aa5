@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2981592_b740fa80",
+        "filename": "sound/soc/codecs/wm9713.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2016-02-23T04:30:20Z",
+      "side": 1,
+      "message": "Please cache in a local variable to keep code a bit cleaner (if you do it in \u0027cache\u0027 you\u0027ll just delete w-\u003e below).",
+      "revId": "f4d47130765c36ec921b7445daff0977db0e9aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82bb7df1_44a44b13",
+        "filename": "sound/soc/codecs/wm9713.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2016-02-23T04:30:20Z",
+      "side": 1,
+      "message": "Unrelated change?",
+      "revId": "f4d47130765c36ec921b7445daff0977db0e9aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
