@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2b0b90b_24827384",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2016-02-24T03:38:33Z",
+      "side": 1,
+      "message": "Need to add \"CQ-DEPEND\u003dCL:328439\" here so that the commit queue submits the whole patch stack atomically to avoid breaking builds:\n\n(Revert \"CHROMIUM: ASoC: hdac_hdmi: Add jack reporting for user space\") removes the hdac_hdmi.h header which is referenced by the ASoC machine drivers.",
+      "revId": "532451f44a0b8720b7b11286af422a13fdd6dea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
