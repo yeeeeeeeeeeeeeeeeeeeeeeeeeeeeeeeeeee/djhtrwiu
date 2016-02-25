@@ -58,8 +58,9 @@ struct mtk_drm_crtc {
 	struct mtk_plane_pending_state	cmdq_pending[OVL_LAYER_NR];
 
 	struct work_struct		unreference_work;
-	struct drm_framebuffer		*new_fb[OVL_LAYER_NR];
-	struct drm_framebuffer		*old_fb[OVL_LAYER_NR];
+	struct drm_framebuffer		*onscreen_fb[OVL_LAYER_NR];
+	struct drm_framebuffer		*nouse_fb[OVL_LAYER_NR];
+	struct drm_framebuffer		*next_fb[OVL_LAYER_NR];
 
 	struct mtk_drm_plane		planes[OVL_LAYER_NR];
 	bool				pending_planes;
@@ -405,10 +406,12 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 		plane_state = to_mtk_plane_state(plane->state);
 		if (plane_state->pending.config) {
 			mtk_crtc->cmdq_pending[i] = plane_state->pending;
-			if (mtk_crtc->new_fb[i])
-				mtk_crtc->old_fb[i] = mtk_crtc->new_fb[i];
-			if (plane_state->base.fb != mtk_crtc->new_fb[i])
-				mtk_crtc->new_fb[i] = plane_state->base.fb;
+			if (mtk_crtc->next_fb[i]) {
+				if (mtk_crtc->nouse_fb[i])
+					drm_framebuffer_unreference(mtk_crtc->nouse_fb[i]);
+				mtk_crtc->nouse_fb[i] = mtk_crtc->next_fb[i];
+			}
+			mtk_crtc->next_fb[i] = plane_state->base.fb;
 			plane_state->pending.config = false;
 		}
 	}
@@ -457,6 +460,7 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 		plane_state = to_mtk_plane_state(plane->state);
 		plane_state->pending.enable = false;
 		plane_state->pending.config = true;
+		mtk_crtc->onscreen_fb[i] = NULL;
 	}
 	mtk_crtc->pending_planes = true;
 
@@ -561,9 +565,12 @@ static void mtk_drm_crtc_unreference_work(struct work_struct *work)
 	unsigned int i;
 
 	for (i = 0; i < OVL_LAYER_NR; i++) {
-		if (mtk_crtc->old_fb[i]) {
-			drm_framebuffer_unreference(mtk_crtc->old_fb[i]);
-			mtk_crtc->old_fb[i] = NULL;
+		if (mtk_crtc->next_fb[i]) {
+			if (mtk_crtc->nouse_fb[i])
+				drm_framebuffer_unreference(mtk_crtc->nouse_fb[i]);
+			mtk_crtc->nouse_fb[i] = mtk_crtc->onscreen_fb[i];
+			mtk_crtc->onscreen_fb[i] = mtk_crtc->next_fb[i];
+			mtk_crtc->next_fb[i] = NULL;
 		}
 	}
 }
