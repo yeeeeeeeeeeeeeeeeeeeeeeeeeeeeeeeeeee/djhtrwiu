@@ -52,6 +52,42 @@
       "revId": "f7dc24859cd4a5dfb3b321eee37079c07c48e356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02e4ed24_53cae464",
+        "filename": "drivers/pinctrl/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-02-25T23:25:41Z",
+      "side": 1,
+      "message": "\u003e I think I found a better solution: Make PINCTRL_TEGRA_XUSB,\nor rather PINCTRL_TEGRA124_XUSB and PINCTRL_TEGRA210_XUSB,\ndependent on USB_COMMON!\u003dm.\n\nSGTM.",
+      "parentUuid": "02e4ed24_78137fec",
+      "revId": "f7dc24859cd4a5dfb3b321eee37079c07c48e356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82bb7df1_835c84c7",
+        "filename": "drivers/pinctrl/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-02-25T23:25:41Z",
+      "side": 1,
+      "message": "\u003e A cleaner solution might be to extract the USB PHY code from PINCTRL_TEGRA_XUSB and move it into the USB directory (where it probably belongs), but that is a bit more complex than I would want to sign up for right now.\n\nYeah - jamming the USB PHY code into this driver has turned out to be kind of awkward.  The driver was initially written without any consideration for how to deal with USB - just SATA and PCIe, which are much simpler in this case.\n\nLast I heard NV was planning on splitting out the PHY functionality into a separate driver in drivers/phy/.",
+      "parentUuid": "62be89e4_63faadd4",
+      "revId": "f7dc24859cd4a5dfb3b321eee37079c07c48e356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
