@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a26ec178_a13f696a",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 6527,
+      "author": {
+        "id": 1002417
+      },
+      "writtenOn": "2016-03-01T21:35:11Z",
+      "side": 1,
+      "message": "Is this really necessary?  Isn\u0027t max_capacity \u003d\u003d capacity at the conclusion of this loop?",
+      "range": {
+        "startLine": 6527,
+        "startChar": 18,
+        "endLine": 6527,
+        "endChar": 21
+      },
+      "revId": "14e52540e1dc1a6a86e0100947c25e465155fd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
