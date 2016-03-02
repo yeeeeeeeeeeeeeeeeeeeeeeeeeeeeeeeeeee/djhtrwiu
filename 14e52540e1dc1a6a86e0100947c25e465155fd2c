@@ -22,6 +22,30 @@
       "revId": "14e52540e1dc1a6a86e0100947c25e465155fd2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22fe51bd_8b0dd118",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 6527,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2016-03-02T05:59:05Z",
+      "side": 1,
+      "message": "I think this is a bug. This should be\n\n  max_capacity \u003d max([capacity_of(cpu) or sgc-\u003ecapacity], max_capacity);\n\nThis does not impact us though as we don\u0027t have SD_OVERLAP set.",
+      "parentUuid": "a26ec178_a13f696a",
+      "range": {
+        "startLine": 6527,
+        "startChar": 18,
+        "endLine": 6527,
+        "endChar": 21
+      },
+      "revId": "14e52540e1dc1a6a86e0100947c25e465155fd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
