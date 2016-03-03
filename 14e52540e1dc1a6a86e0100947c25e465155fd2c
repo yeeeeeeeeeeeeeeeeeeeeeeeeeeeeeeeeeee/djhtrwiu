@@ -70,6 +70,30 @@
       "revId": "14e52540e1dc1a6a86e0100947c25e465155fd2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a26ec178_0363cf1a",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 6527,
+      "author": {
+        "id": 1147680
+      },
+      "writtenOn": "2016-03-03T09:14:24Z",
+      "side": 1,
+      "message": "Yes, it should be:\n\nmax(capacity_of(cpu), max_capacity);\n\nAs Ricky points out, we don\u0027t have !SD_OVERLAP, so we never hit the problem during testing.",
+      "parentUuid": "a2e32149_e9293722",
+      "range": {
+        "startLine": 6527,
+        "startChar": 18,
+        "endLine": 6527,
+        "endChar": 21
+      },
+      "revId": "14e52540e1dc1a6a86e0100947c25e465155fd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
