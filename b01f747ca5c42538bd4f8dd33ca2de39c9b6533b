@@ -16,6 +16,24 @@
       "revId": "b01f747ca5c42538bd4f8dd33ca2de39c9b6533b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42f42502_24687660",
+        "filename": "drivers/gpu/drm/nouveau/include/nvkm/engine/fifo.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2016-03-04T07:33:22Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t have a strong preference on that, and don\u0027t know about general rules for these. Maybe.\n\nAlso, an alternative for nvkm_fifo_chan_{enable,disable}() would be to just call fifo-\u003ebase.enable directly (the pause and start are called that way). I\u0027m sure I had some reason to do it this way, but I can\u0027t remember it anymore.",
+      "parentUuid": "42034591_8f55dd9b",
+      "revId": "b01f747ca5c42538bd4f8dd33ca2de39c9b6533b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
