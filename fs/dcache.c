@@ -2676,16 +2676,22 @@ struct dentry *d_splice_alias(struct inode *inode, struct dentry *dentry)
 		spin_lock(&inode->i_lock);
 		new = __d_find_any_alias(inode);
 		if (new) {
+			struct dentry *ancestor = NULL;
 			if (!IS_ROOT(new)) {
 				spin_unlock(&inode->i_lock);
 				dput(new);
 				iput(inode);
+				WARN(1, "inode: new not root: %p - %p",
+					inode, new);
 				return ERR_PTR(-EIO);
 			}
-			if (d_ancestor(new, dentry)) {
+			ancestor = d_ancestor(new, dentry);
+			if (ancestor) {
 				spin_unlock(&inode->i_lock);
 				dput(new);
 				iput(inode);
+				WARN(1, "inode: d_ancestor: %p - %p - %p",
+					inode, new, ancestor);
 				return ERR_PTR(-EIO);
 			}
 			write_seqlock(&rename_lock);

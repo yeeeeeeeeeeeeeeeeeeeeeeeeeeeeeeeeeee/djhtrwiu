@@ -2144,14 +2144,16 @@ int ext4_has_encryption_key(struct inode *inode);
 static inline int ext4_get_encryption_info(struct inode *inode)
 {
 	struct ext4_crypt_info *ci = EXT4_I(inode)->i_crypt_info;
+	int ret = 0;
 
 	if (!ci ||
 	    (ci->ci_keyring_key &&
 	     (ci->ci_keyring_key->flags & ((1 << KEY_FLAG_INVALIDATED) |
 					   (1 << KEY_FLAG_REVOKED) |
 					   (1 << KEY_FLAG_DEAD)))))
-		return _ext4_get_encryption_info(inode);
-	return 0;
+		ret = _ext4_get_encryption_info(inode);
+	WARN_ON(ret != 0);
+	return ret;
 }
 
 static inline struct ext4_crypt_info *ext4_encryption_info(struct inode *inode)

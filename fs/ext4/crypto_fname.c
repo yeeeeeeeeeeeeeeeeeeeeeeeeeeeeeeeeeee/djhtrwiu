@@ -76,8 +76,10 @@ static int ext4_fname_encrypt(struct inode *inode,
 	char *workbuf, buf[32], *alloc_buf = NULL;
 	unsigned lim = max_name_len(inode);
 
-	if (iname->len <= 0 || iname->len > lim)
+	if (iname->len <= 0 || iname->len > lim) {
+		WARN_ON(1);
 		return -EIO;
+	}
 
 	ciphertext_len = (iname->len < EXT4_CRYPTO_BLOCK_SIZE) ?
 		EXT4_CRYPTO_BLOCK_SIZE : iname->len;
@@ -154,8 +156,10 @@ static int ext4_fname_decrypt(struct inode *inode,
 	char iv[EXT4_CRYPTO_BLOCK_SIZE];
 	unsigned lim = max_name_len(inode);
 
-	if (iname->len <= 0 || iname->len > lim)
+	if (iname->len <= 0 || iname->len > lim) {
+		WARN_ON(1);
 		return -EIO;
+	}
 
 	tmp_in[0].name = iname->name;
 	tmp_in[0].len = iname->len;
