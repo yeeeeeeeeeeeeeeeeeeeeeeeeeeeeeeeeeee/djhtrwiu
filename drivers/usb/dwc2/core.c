@@ -246,6 +246,10 @@ int dwc2_core_reset(struct dwc2_hsotg *hsotg)
 {
 	u32 greset;
 	int count = 0;
+	ktime_t start, end;
+	u32 old_GNPTXFSIZ;
+	u32 old_HPTXFSIZ;
+	unsigned int us;
 
 	dev_vdbg(hsotg->dev, "%s()\n", __func__);
 
@@ -276,6 +280,30 @@ int dwc2_core_reset(struct dwc2_hsotg *hsotg)
 			return -EBUSY;
 		}
 	} while (!(greset & GRSTCTL_AHBIDLE));
+
+	old_GNPTXFSIZ = dwc2_readl(hsotg->regs + GNPTXFSIZ);
+	old_HPTXFSIZ = dwc2_readl(hsotg->regs + HPTXFSIZ);
+	start = ktime_get();
+
+	while (true) {
+		end = ktime_get();
+		us = ktime_to_us(ktime_sub(end, start));
+
+		if (dwc2_readl(hsotg->regs + GNPTXFSIZ) != old_GNPTXFSIZ)
+			break;
+		if (dwc2_readl(hsotg->regs + HPTXFSIZ) != old_HPTXFSIZ)
+			break;
+
+		if (us > 300000) {
+			dev_info(hsotg->dev, "Timeout\n");
+			break;
+		}
+	}
+	dev_info(hsotg->dev,
+		 "Waited %u us, %#010x => %#010x, %#010x => %#010x\n",
+		 us, old_GNPTXFSIZ, dwc2_readl(hsotg->regs + GNPTXFSIZ),
+		 old_HPTXFSIZ, dwc2_readl(hsotg->regs + HPTXFSIZ));
+
 
 	return 0;
 }
