@@ -1090,7 +1090,7 @@ static void __init mtk_apmixedsys_init(struct device_node *node)
 		pr_err("%s(): ioremap failed\n", __func__);
 		return;
 	}
-
+ 
 	mt8173_pll_clk_data = clk_data = mtk_alloc_clk_data(CLK_APMIXED_NR_CLK);
 	if (!clk_data)
 		return;
