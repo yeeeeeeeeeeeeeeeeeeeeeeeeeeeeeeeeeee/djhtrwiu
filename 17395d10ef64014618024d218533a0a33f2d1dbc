@@ -16,6 +16,24 @@
       "revId": "17395d10ef64014618024d218533a0a33f2d1dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3703f592_7aa941a8",
+        "filename": "arch/arm/mach-rockchip/embedded/rk3288_resume.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-03-09T22:28:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3703f592_8f527dae",
+      "revId": "17395d10ef64014618024d218533a0a33f2d1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
