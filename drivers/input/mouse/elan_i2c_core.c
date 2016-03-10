@@ -4,7 +4,7 @@
  * Copyright (c) 2013 ELAN Microelectronics Corp.
  *
  * Author: 林政維 (Duson Lin) <dusonlin@emc.com.tw>
- * Version: 1.6.0
+ * Version: 1.6.1
  *
  * Based on cyapa driver:
  * copyright (c) 2011-2012 Cypress Semiconductor, Inc.
@@ -40,7 +40,7 @@
 #include "elan_i2c.h"
 
 #define DRIVER_NAME		"elan_i2c"
-#define ELAN_DRIVER_VERSION	"1.6.0"
+#define ELAN_DRIVER_VERSION	"1.6.1"
 #define ELAN_VENDOR_ID		0x04f3
 #define ETP_MAX_PRESSURE	255
 #define ETP_FWIDTH_REDUCE	90
@@ -546,22 +546,41 @@ static ssize_t elan_sysfs_update_fw(struct device *dev,
 {
 	struct elan_tp_data *data = dev_get_drvdata(dev);
 	const struct firmware *fw;
-	int error;
+	int error, i;
 	const u8 *fw_signature;
 	char *full_fw_name;
+	char tmp[count];
 	static const u8 signature[] = {0xAA, 0x55, 0xCC, 0x33, 0xFF, 0xFF};
 
 	if (data->fw_validpage_count == 0)
 		return -EINVAL;
 
-	/* Look for a firmware with the product id appended. */
-	full_fw_name = kasprintf(GFP_KERNEL,
-			"%s_" ETP_PRODUCT_ID_FORMAT_STRING ".%s",
-			ETP_FW_BASENAME, data->product_id, ETP_FW_EXTENSION);
+	/* Do not allow paths that step out of /lib/firmware */
+	if (strstr(buf, "../") != NULL)
+		return -EINVAL;
+
+	if (!strncmp(buf, "1", count) || !strncmp(buf, "1\n", count)) {
+		/* Look for a firmware with the product id appended. */
+		full_fw_name = kasprintf(GFP_KERNEL,
+				"%s_" ETP_PRODUCT_ID_FORMAT_STRING ".%s",
+				ETP_FW_BASENAME, data->product_id,
+				ETP_FW_EXTENSION);
+	} else {
+		/* check input file name buffer include '\n' or not */
+		for (i = 0; i < count; i++) {
+			if (buf[i] != '\n')
+				tmp[i] = buf[i];
+			else
+				tmp[i] = '\0';
+		}
+		full_fw_name = kasprintf(GFP_KERNEL, "%s", tmp);
+	}
+
 	if (!full_fw_name) {
 		dev_err(dev, "failed fw filename memory allocation.");
 		return -ENOMEM;
 	}
+	dev_info(dev, "requesting fw '%s'\n", full_fw_name);
 	error = request_firmware(&fw, full_fw_name, dev);
 
 	/* If that failed, fallback for backward compatibility. */
