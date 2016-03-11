@@ -1703,7 +1703,8 @@ nouveau_bo_vma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm)
 	mutex_lock(&nvbo->vma_list_lock);
 
 	list_for_each_entry(vma, &nvbo->vma_list, head) {
-		if (vma->vm == vm) {
+		if (vma->implicit &&
+		    (vma->vm == vm)) {
 			mutex_unlock(&nvbo->vma_list_lock);
 			return vma;
 		}
@@ -1715,17 +1716,47 @@ nouveau_bo_vma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm)
 }
 
 struct nvkm_vma *
-nouveau_bo_subvma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
+nouveau_bo_subvma_find(struct nouveau_bo *nvbo, struct nvkm_vm *vm, u64 offset,
 		       u64 delta, u64 length)
 {
 	struct nvkm_vma *vma;
 
 	mutex_lock(&nvbo->vma_list_lock);
 
+	/*
+	 * Look for an existing subvma that we can reuse.  The delta and length
+	 * must match.  In addition, if a specific offset is given, that must
+	 * match as well (if offset is zero, then user doesn't care what the
+	 * assigned offset for this mapping is and we are okay to reuse the
+	 * mapping).
+	 */
 	list_for_each_entry(vma, &nvbo->vma_list, head)
-		if ((vma->vm == vm) &&
+		if (!vma->implicit &&
+		    (vma->vm == vm) &&
 		    (vma->delta == delta) &&
-		    (vma->length == length)) {
+		    (vma->length == length) &&
+		    (!offset || (vma->offset == offset))) {
+			mutex_unlock(&nvbo->vma_list_lock);
+			return vma;
+		}
+
+	mutex_unlock(&nvbo->vma_list_lock);
+
+	return NULL;
+}
+
+struct nvkm_vma *
+nouveau_bo_subvma_find_offset(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
+			      u64 offset)
+{
+	struct nvkm_vma *vma;
+
+	mutex_lock(&nvbo->vma_list_lock);
+
+	list_for_each_entry(vma, &nvbo->vma_list, head)
+		if (!vma->implicit &&
+		    (vma->vm == vm) &&
+		    (vma->offset == offset)) {
 			mutex_unlock(&nvbo->vma_list_lock);
 			return vma;
 		}
@@ -1824,6 +1855,7 @@ nouveau_bo_vma_add_offset(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
 	list_add_tail(&vma->head, &nvbo->vma_list);
 	mutex_unlock(&nvbo->vma_list_lock);
 	vma->refcount = 1;
+	vma->implicit = true;
 	return 0;
 }
 
@@ -1850,7 +1882,7 @@ nouveau_bo_vma_del(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
 int
 nouveau_bo_subvma_add(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
 		      struct nvkm_vma *vma, u64 offset, u64 delta, u64 length,
-		      bool lazy)
+		      u32 memtype, bool lazy)
 {
 	int ret;
 
@@ -1861,6 +1893,7 @@ nouveau_bo_subvma_add(struct nouveau_bo *nvbo, struct nvkm_vm *vm,
 
 	vma->delta = delta;
 	vma->length = length;
+	vma->memtype = memtype;
 
 	if (nouveau_bo_vma_mappable(nvbo, vma)) {
 		if (lazy)

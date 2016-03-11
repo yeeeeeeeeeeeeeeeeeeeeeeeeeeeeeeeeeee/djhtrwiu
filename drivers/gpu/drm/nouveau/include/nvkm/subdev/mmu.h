@@ -62,6 +62,19 @@ struct nvkm_vma {
 
 	u64 delta;
 	u64 length;
+
+	/*
+	 * Marks this vma as having been made implicitly when the buffer
+	 * object is created.
+	 */
+	bool implicit;
+
+	/* Memory type for partial mapping */
+	u32 memtype;
+#define NVKM_VMA_CACHETYPE_UNDEFINED 0x0
+#define NVKM_VMA_CACHETYPE_CACHED 0x1
+#define NVKM_VMA_CACHETYPE_NONCACHED 0x2
+	u32 cached;
 };
 
 struct nvkm_dirty_vma {
