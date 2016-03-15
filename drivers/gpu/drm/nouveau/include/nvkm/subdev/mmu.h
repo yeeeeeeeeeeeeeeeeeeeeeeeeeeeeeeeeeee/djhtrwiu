@@ -75,6 +75,8 @@ struct nvkm_vma {
 #define NVKM_VMA_CACHETYPE_CACHED 0x1
 #define NVKM_VMA_CACHETYPE_NONCACHED 0x2
 	u32 cached;
+
+	bool unmap_pending;
 };
 
 struct nvkm_dirty_vma {

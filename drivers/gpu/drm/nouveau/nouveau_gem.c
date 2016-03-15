@@ -329,6 +329,7 @@ nouveau_gem_object_unmap(struct nouveau_bo *nvbo, struct nvkm_vma *vma)
 	INIT_WORK(&del_work->work, gem_unmap_work);
 	del_work->vma = vma;
 	del_work->nvbo = nvbo;
+	vma->unmap_pending = true;
 
 	queue_work(drm->gem_unmap_wq, &del_work->work);
 }
@@ -361,6 +362,7 @@ nouveau_gem_object_close(struct drm_gem_object *gem, struct drm_file *file_priv)
 			}
 		}
 	}
+
 	ttm_bo_unreserve(&nvbo->bo);
 }
 
