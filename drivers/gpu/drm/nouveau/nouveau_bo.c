@@ -138,10 +138,26 @@ nouveau_bo_del_ttm(struct ttm_buffer_object *bo)
 	struct nouveau_drm *drm = nouveau_bdev(bo->bdev);
 	struct drm_device *dev = drm->dev;
 	struct nouveau_bo *nvbo = nouveau_bo(bo);
+	struct nvkm_vma *vma;
 
 	if (unlikely(nvbo->gem.filp))
 		DRM_ERROR("bo %p still attached to GEM object\n", bo);
 	WARN_ON(nvbo->pin_refcnt > 0);
+
+	/* Clean up any mappings that haven't been unmapped. */
+	mutex_lock(&nvbo->vma_list_lock);
+	list_for_each_entry(vma, &nvbo->vma_list, head) {
+		if (!vma->unmap_pending) {
+			DRM_ERROR("Cleaning up leaked mapping offset 0x%llx\n",
+				  vma->offset);
+			if (vma->mapped)
+				nvkm_vm_unmap(vma);
+			nvkm_vm_put(vma);
+			kfree(vma);
+		}
+	}
+	mutex_unlock(&nvbo->vma_list_lock);
+
 	nv10_bo_put_tile_region(dev, nvbo->tile, NULL);
 	kfree(nvbo);
 }
