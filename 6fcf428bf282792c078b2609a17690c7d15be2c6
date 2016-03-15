@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc1ea258_17a3b6cb",
+        "filename": "drivers/video/tegra/host/gk20a/channel_gk20a.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1906,
+      "author": {
+        "id": 1131340
+      },
+      "writtenOn": "2016-03-15T09:42:10Z",
+      "side": 1,
+      "message": "Hmm, I guess this should be removed.",
+      "range": {
+        "startLine": 1906,
+        "startChar": 41,
+        "endLine": 1906,
+        "endChar": 43
+      },
+      "revId": "6fcf428bf282792c078b2609a17690c7d15be2c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
