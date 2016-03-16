@@ -66,6 +66,8 @@ void mtk_hdmi_hw_make_reg_writable(struct mtk_hdmi *hdmi, bool enable)
 			   HDMI_PCLK_FREE_RUN, enable ? HDMI_PCLK_FREE_RUN : 0);
 	regmap_update_bits(hdmi->sys_regmap, hdmi->sys_offset + HDMI_SYS_CFG1C,
 			   HDMI_ON | ANLG_ON, enable ? (HDMI_ON | ANLG_ON) : 0);
+	regmap_update_bits(hdmi->sys_regmap, hdmi->sys_offset + HDMI_SYS_CFG1C, SYS_KEYMASK1 | SYS_KEYMASK2, 0);
+	regmap_update_bits(hdmi->sys_regmap, hdmi->sys_offset + HDMI_SYS_CFG1C, AES_EFUSE_ENABLE | I2CM_ON | EXT_E2PROM_ON | MCM_E2PROM_ON, AES_EFUSE_ENABLE);
 }
 
 void mtk_hdmi_hw_1p4_version_enable(struct mtk_hdmi *hdmi, bool enable)

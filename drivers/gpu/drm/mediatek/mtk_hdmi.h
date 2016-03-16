@@ -184,6 +184,7 @@ struct mtk_hdmi {
 	bool audio_enable;
 	bool output;
 	struct hdmi_audio_param aud_param;
+	unsigned long hdcp;
 };
 
 static inline struct mtk_hdmi *hdmi_ctx_from_bridge(struct drm_bridge *b)

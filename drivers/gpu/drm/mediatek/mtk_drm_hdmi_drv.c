@@ -29,6 +29,7 @@
 #include "mtk_cec.h"
 #include "mtk_hdmi.h"
 #include "mtk_hdmi_hw.h"
+#include "mtk_hdmi_hdcp.h"
 
 static const char * const mtk_hdmi_clk_names[MTK_HDMI_CLK_COUNT] = {
 	[MTK_HDMI_CLK_HDMI_PIXEL] = "pixel",
@@ -99,10 +100,57 @@ static void hdmi_conn_destroy(struct drm_connector *conn)
 	drm_connector_cleanup(conn);
 }
 
+static int hdmi_conn_atomic_get_property(struct drm_connector *connector,
+				   const struct drm_connector_state *state,
+				   struct drm_property *property,
+				   uint64_t *val)
+{
+	int i;
+
+	for (i = 0; i < connector->base.properties->count; i++) {
+		if (connector->base.properties->properties[i] == property) {
+			*val = connector->base.properties->values[i];
+			return 0;
+		}
+	}
+
+	return -EINVAL;
+}
+
 static int hdmi_conn_set_property(struct drm_connector *conn,
 				  struct drm_property *property, uint64_t val)
 {
+	struct mtk_hdmi *hdmi = hdmi_ctx_from_conn(conn);
+
+	if (!strcmp(property->name, "Content Protection")) {
+		uint64_t cur_val;
+		int ret;
+
+		if (drm_object_property_get_value(&conn->base, property, &cur_val))
+			goto err;
+
+		if (cur_val == val)
+			goto err;
+
+		if (drm_object_property_set_value(&conn->base, property, val))
+			goto err;
+
+		if (val == DRM_MODE_CONTENT_PROTECTION_UNDESIRED)
+			ret = mtk_hdmi_hdcp_disable(hdmi);
+		else
+			ret = mtk_hdmi_hdcp_enable(hdmi);
+
+		if(ret) {
+			drm_object_property_set_value(&conn->base, property, cur_val);
+			goto err;
+		}
+			
+	}
 	return 0;
+
+err:
+	dev_err(hdmi->dev, "set property %s failed!\n", property->name);
+	return -1;
 }
 
 static int mtk_hdmi_conn_get_modes(struct drm_connector *conn)
@@ -167,6 +215,7 @@ static const struct drm_connector_funcs mtk_hdmi_connector_funcs = {
 	.fill_modes = drm_helper_probe_single_connector_modes,
 	.destroy = hdmi_conn_destroy,
 	.set_property = hdmi_conn_set_property,
+	.atomic_get_property = hdmi_conn_atomic_get_property,
 	.reset = drm_atomic_helper_connector_reset,
 	.atomic_duplicate_state = drm_atomic_helper_connector_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
@@ -229,6 +278,12 @@ static int mtk_hdmi_bridge_attach(struct drm_bridge *bridge)
 		return ret;
 	}
 
+	ret = mtk_hdmi_hdcp_init(hdmi);
+	if(ret) {
+		dev_err(hdmi->dev, "init hdcp failed!\n");
+		return ret;
+	}
+
 	if (bridge->next) {
 		bridge->next->encoder = bridge->encoder;
 		ret = drm_bridge_attach(bridge->encoder->dev, bridge->next);
@@ -261,6 +316,7 @@ static void mtk_hdmi_bridge_disable(struct drm_bridge *bridge)
 	phy_power_off(hdmi->phy);
 	clk_disable_unprepare(hdmi->clk[MTK_HDMI_CLK_HDMI_PIXEL]);
 	clk_disable_unprepare(hdmi->clk[MTK_HDMI_CLK_HDMI_PLL]);
+	mtk_hdmi_hdcp_disable(hdmi);
 
 	hdmi->enabled = false;
 }
@@ -312,6 +368,7 @@ static void mtk_hdmi_bridge_enable(struct drm_bridge *bridge)
 	clk_prepare_enable(hdmi->clk[MTK_HDMI_CLK_HDMI_PLL]);
 	clk_prepare_enable(hdmi->clk[MTK_HDMI_CLK_HDMI_PIXEL]);
 	phy_power_on(hdmi->phy);
+	mtk_hdmi_hdcp_enable(hdmi);
 
 	hdmi->enabled = true;
 }

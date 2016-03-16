@@ -16,6 +16,7 @@ mediatek-drm-$(CONFIG_DRM_FBDEV_EMULATION) += mtk_drm_fbdev.o
 obj-$(CONFIG_DRM_MEDIATEK) += mediatek-drm.o
 
 mediatek-drm-hdmi-objs := mtk_cec.o \
+			  mtk_hdmi_hdcp.o \
 			  mtk_drm_hdmi_drv.o \
 			  mtk_hdmi.o \
 			  mtk_hdmi_ddc_drv.o \

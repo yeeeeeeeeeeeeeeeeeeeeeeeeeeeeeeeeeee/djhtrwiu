@@ -197,20 +197,47 @@ static int mtk_hdmi_i2c_write_msg(struct mtk_hdmi_i2c *i2c, struct i2c_msg *msg)
 {
 	struct device *dev = i2c->adap.dev.parent;
 	u32 ack;
+	int len;
+	char write_len;
+	char ack_len;
 
 	ddcm_trigger_mode(i2c, DDCM_START);
 	sif_write_mask(i2c, DDC_DDCMD0, DDCM_DATA0, 0, msg->addr << 1);
 	sif_write_mask(i2c, DDC_DDCMD0, DDCM_DATA1, 8, msg->buf[0]);
-	sif_write_mask(i2c, DDC_DDCMCTL1, DDCM_PGLEN_MASK, DDCM_PGLEN_OFFSET,
-		       0x1);
+	sif_write_mask(i2c, DDC_DDCMCTL1, DDCM_PGLEN_MASK, DDCM_PGLEN_OFFSET, 0x1);
 	ddcm_trigger_mode(i2c, DDCM_WRITE_DATA);
 
 	ack = sif_read_mask(i2c, DDC_DDCMCTL1, DDCM_ACK_MASK, DDCM_ACK_OFFSET);
-	dev_dbg(dev, "ack = %d\n", ack);
-
 	if (ack != 0x03) {
 		dev_err(dev, "i2c ack err!\n");
 		return -EIO;
+	}
+
+	len = msg->len - 1;
+	while (len > 0) {
+		write_len = len > 8 ? 8 : (char)len;
+		switch (write_len) {
+			case 8: sif_write_mask(i2c, DDC_DDCMD1, DDCM_DATA7, 24, msg->buf[msg->len - len + 7]);
+			case 7: sif_write_mask(i2c, DDC_DDCMD1, DDCM_DATA6, 16, msg->buf[msg->len - len + 6]);
+			case 6: sif_write_mask(i2c, DDC_DDCMD1, DDCM_DATA5, 8, msg->buf[msg->len - len + 5]);
+			case 5: sif_write_mask(i2c, DDC_DDCMD1, DDCM_DATA4, 0, msg->buf[msg->len - len + 4]);
+			case 4: sif_write_mask(i2c, DDC_DDCMD0, DDCM_DATA3, 24, msg->buf[msg->len - len + 3]);
+			case 3: sif_write_mask(i2c, DDC_DDCMD0, DDCM_DATA2, 16, msg->buf[msg->len - len + 2]);
+			case 2: sif_write_mask(i2c, DDC_DDCMD0, DDCM_DATA1, 8, msg->buf[msg->len - len + 1]);
+			case 1: sif_write_mask(i2c, DDC_DDCMD0, DDCM_DATA0, 0, msg->buf[msg->len - len + 0]);
+			default:
+			break;
+		}
+		sif_write_mask(i2c, DDC_DDCMCTL1, DDCM_PGLEN_MASK, DDCM_PGLEN_OFFSET, write_len - 1);
+		ddcm_trigger_mode(i2c, DDCM_WRITE_DATA);
+
+		ack = sif_read_mask(i2c, DDC_DDCMCTL1, DDCM_ACK_MASK, DDCM_ACK_OFFSET);
+		for (ack_len = 0; (ack & (1 << ack_len)) != 0 && ack_len < 8; ack_len++);
+		if (ack_len != write_len) {
+			dev_err(dev, "i2c ack err!\n");
+			return -EIO;
+		}
+		len -= write_len;
 	}
 
 	return 0;
