@@ -48,6 +48,19 @@
 		google,remote-bus = <1>;
 		#address-cells = <1>;
 		#size-cells = <0>;
+
+		anx7688: anx7688@2c {
+			compatible = "analogix,anx7688";
+			status = "okay";
+			reg = <0x2c>;
+			ddc-i2c-bus = <&hdmiddc0>;
+
+			port {
+				anx7688_in: endpoint {
+					remote-endpoint = <&hdmi0_out>;
+				};
+			};
+		};
 	};
 };
 
@@ -55,7 +68,8 @@
 	ports {
 		port@1 {
 			hdmi0_out: endpoint {
-				remote-endpoint = <&hdmi_connector_in>;
+//				remote-endpoint = <&hdmi_connector_in>;
+				remote-endpoint = <&anx7688_in>;
 			};
 		};
 	};
