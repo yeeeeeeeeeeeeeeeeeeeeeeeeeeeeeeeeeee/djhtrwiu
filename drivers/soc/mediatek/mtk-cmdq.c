@@ -34,6 +34,8 @@
 #define CMDQ_MAX_TASK_IN_THREAD		2
 
 #define CMDQ_INITIAL_CMD_BLOCK_SIZE	PAGE_SIZE
+#define CMDQ_CMD_BUF_POOL_BUF_SIZE	(128 * 1024)
+#define CMDQ_CMD_BUF_POOL_BUF_NUM	6 /* (general + main + sub) * 2 = 6 */
 #define CMDQ_INST_SIZE			8 /* instruction is 64-bit */
 
 /*
@@ -172,6 +174,12 @@ enum cmdq_task_state {
 	TASK_STATE_WAITING,	/* allocated but waiting for available thread */
 };
 
+struct cmdq_cmd_buf {
+	atomic_t		used;
+	void			*va;
+	dma_addr_t		pa;
+};
+
 struct cmdq_task_cb {
 	cmdq_async_flush_cb	cb;
 	void			*data;
@@ -191,6 +199,8 @@ struct cmdq_task {
 	dma_addr_t		mva_base;
 	/* size of allocated command buffer */
 	size_t			buf_size;
+	/* It points to a cmdq_cmd_buf if this task use command buffer pool. */
+	struct cmdq_cmd_buf	*cmd_buf;
 
 	u64			engine_flag;
 	size_t			command_size;
@@ -237,6 +247,9 @@ struct cmdq {
 	/* mutex, spinlock, flag */
 	struct mutex		task_mutex;	/* for task list */
 	spinlock_t		exec_lock;	/* for exec task */
+
+	/* command buffer pool */
+	struct cmdq_cmd_buf	cmd_buf_pool[CMDQ_CMD_BUF_POOL_BUF_NUM];
 
 	/* wait thread acquiring */
 	wait_queue_head_t	thread_dispatch_queue;
@@ -297,6 +310,72 @@ static int cmdq_eng_get_thread(u64 flag)
 		return 2;
 }
 
+static int cmdq_cmd_buf_pool_init(struct cmdq *cmdq)
+{
+	struct device *dev = cmdq->dev;
+	int i;
+	int ret = 0;
+	struct cmdq_cmd_buf *buf;
+
+	for (i = 0; i < ARRAY_SIZE(cmdq->cmd_buf_pool); i++) {
+		buf = &cmdq->cmd_buf_pool[i];
+		buf->va = dma_alloc_coherent(dev, CMDQ_CMD_BUF_POOL_BUF_SIZE,
+					     &buf->pa, GFP_KERNEL);
+		if (!buf->va) {
+			dev_err(dev, "failed to alloc cmdq_cmd_buf\n");
+			ret = -ENOMEM;
+			goto fail_alloc;
+		}
+	}
+
+	return 0;
+
+fail_alloc:
+	for (i -= 1; i >= 0 ; i--) {
+		buf = &cmdq->cmd_buf_pool[i];
+		dma_free_coherent(dev, CMDQ_CMD_BUF_POOL_BUF_SIZE, buf->va,
+				  buf->pa);
+	}
+
+	return ret;
+}
+
+static void cmdq_cmd_buf_pool_uninit(struct cmdq *cmdq)
+{
+	struct device *dev = cmdq->dev;
+	int i;
+	struct cmdq_cmd_buf *buf;
+
+	for (i = 0; i < ARRAY_SIZE(cmdq->cmd_buf_pool); i++) {
+		buf = &cmdq->cmd_buf_pool[i];
+		dma_free_coherent(dev, CMDQ_CMD_BUF_POOL_BUF_SIZE, buf->va,
+				  buf->pa);
+		if (atomic_read(&buf->used))
+			dev_err(dev,
+				"cmdq_cmd_buf[%d] va:0x%p still in use\n",
+				i, buf->va);
+	}
+}
+
+static struct cmdq_cmd_buf *cmdq_cmd_buf_pool_get(struct cmdq *cmdq)
+{
+	int i;
+	struct cmdq_cmd_buf *buf;
+
+	for (i = 0; i < ARRAY_SIZE(cmdq->cmd_buf_pool); i++) {
+		buf = &cmdq->cmd_buf_pool[i];
+		if (!atomic_cmpxchg(&buf->used, 0, 1))
+			return buf;
+	}
+
+	return NULL;
+}
+
+static void cmdq_cmd_buf_pool_put(struct cmdq_cmd_buf *buf)
+{
+	atomic_set(&buf->used, 0);
+}
+
 /*
  * It's a kmemcache creator for cmdq_task to initialize variables
  * without command buffer.
@@ -313,17 +392,24 @@ static void cmdq_task_ctor(void *param)
 
 static void cmdq_task_free_command_buffer(struct cmdq_task *task)
 {
+	struct cmdq *cmdq = task->cmdq;
+	struct device *dev = cmdq->dev;
+
 	if (!task->va_base)
 		return;
 
-	dma_free_coherent(task->cmdq->dev, task->buf_size, task->va_base,
-			  task->mva_base);
+	if (task->cmd_buf)
+		cmdq_cmd_buf_pool_put(task->cmd_buf);
+	else
+		dma_free_coherent(dev, task->buf_size, task->va_base,
+				  task->mva_base);
 
 	task->va_base = NULL;
 	task->mva_base = 0;
 	task->buf_size = 0;
 	task->command_size = 0;
 	task->num_cmd = 0;
+	task->cmd_buf = NULL;
 }
 
 /*
@@ -334,20 +420,35 @@ static void cmdq_task_free_command_buffer(struct cmdq_task *task)
  */
 static int cmdq_task_realloc_command_buffer(struct cmdq_task *task, size_t size)
 {
-	struct device *dev = task->cmdq->dev;
-	void *new_buf;
+	struct cmdq *cmdq = task->cmdq;
+	struct device *dev = cmdq->dev;
+	void *new_buf = NULL;
 	dma_addr_t new_mva_base;
 	size_t cmd_size;
 	u32 num_cmd;
+	struct cmdq_cmd_buf *cmd_buf = NULL;
 
 	if (task->va_base && task->buf_size >= size)
 		return 0;
 
-	new_buf = dma_alloc_coherent(dev, size, &new_mva_base,
-				     GFP_KERNEL);
+	/* try command pool first */
+	if (size <= CMDQ_CMD_BUF_POOL_BUF_SIZE) {
+		cmd_buf = cmdq_cmd_buf_pool_get(cmdq);
+		if (cmd_buf) {
+			new_buf = cmd_buf->va;
+			new_mva_base = cmd_buf->pa;
+			memset(new_buf, 0, CMDQ_CMD_BUF_POOL_BUF_SIZE);
+		}
+	}
+
 	if (!new_buf) {
-		dev_err(dev, "alloc cmd buffer of size %zu failed\n", size);
-		return -ENOMEM;
+		new_buf = dma_alloc_coherent(dev, size, &new_mva_base,
+					     GFP_KERNEL);
+		if (!new_buf) {
+			dev_err(dev, "realloc cmd buffer of size %zu failed\n",
+				size);
+			return -ENOMEM;
+		}
 	}
 
 	/* copy and release old buffer */
@@ -365,9 +466,10 @@ static int cmdq_task_realloc_command_buffer(struct cmdq_task *task, size_t size)
 	/* attach the new buffer */
 	task->va_base = new_buf;
 	task->mva_base = new_mva_base;
-	task->buf_size = size;
+	task->buf_size = cmd_buf ? CMDQ_CMD_BUF_POOL_BUF_SIZE : size;
 	task->num_cmd = num_cmd;
 	task->command_size = cmd_size;
+	task->cmd_buf = cmd_buf;
 
 	return 0;
 }
@@ -1376,6 +1478,9 @@ static int cmdq_remove(struct platform_device *pdev)
 	kmem_cache_destroy(cmdq->task_cache);
 	cmdq->task_cache = NULL;
 
+	/* release command buffer pool */
+	cmdq_cmd_buf_pool_uninit(cmdq);
+
 	return 0;
 }
 
@@ -1405,6 +1510,7 @@ static irqreturn_t cmdq_irq_handler(int irq, void *dev)
 static int cmdq_initialize(struct cmdq *cmdq)
 {
 	int i;
+	int ret = 0;
 
 	/* initial mutex, spinlock */
 	mutex_init(&cmdq->task_mutex);
@@ -1427,6 +1533,13 @@ static int cmdq_initialize(struct cmdq *cmdq)
 	INIT_WORK(&cmdq->task_consume_wait_queue_item,
 		  cmdq_consume_waiting_list);
 
+	/* initialize command buffer pool */
+	ret = cmdq_cmd_buf_pool_init(cmdq);
+	if (ret) {
+		dev_err(cmdq->dev, "failed to init command buffer pool\n");
+		goto fail_cmd_buf_pool;
+	}
+
 	cmdq->task_auto_release_wq = alloc_ordered_workqueue(
 			"%s", WQ_MEM_RECLAIM | WQ_HIGHPRI, "cmdq_auto_release");
 	cmdq->task_consume_wq = alloc_ordered_workqueue(
@@ -1439,7 +1552,13 @@ static int cmdq_initialize(struct cmdq *cmdq)
 		init_waitqueue_head(&cmdq->thread[i].wait_queue);
 	}
 
-	return 0;
+	return ret;
+
+fail_cmd_buf_pool:
+	destroy_workqueue(cmdq->task_auto_release_wq);
+	destroy_workqueue(cmdq->task_consume_wq);
+	kmem_cache_destroy(cmdq->task_cache);
+	return ret;
 }
 
 static int cmdq_rec_realloc_cmd_buffer(struct cmdq_rec *rec, size_t size)
