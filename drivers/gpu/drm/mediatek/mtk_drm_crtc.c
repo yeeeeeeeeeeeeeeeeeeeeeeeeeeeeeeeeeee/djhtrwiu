@@ -58,10 +58,6 @@ struct mtk_drm_crtc {
 	struct mtk_plane_pending_state	cmdq_pending[OVL_LAYER_NR];
 	struct mutex			cmdq_pending_lock;
 
-	struct work_struct		unreference_work;
-	struct drm_framebuffer		*new_fb[OVL_LAYER_NR];
-	struct drm_framebuffer		*old_fb[OVL_LAYER_NR];
-
 	struct mtk_drm_plane		planes[OVL_LAYER_NR];
 	bool				pending_planes;
 
@@ -246,7 +242,6 @@ static int ddp_cmdq_cb(void *data)
 		mtk_crtc->cmdq_needs_event = false;
 	}
 
-	schedule_work(&mtk_crtc->unreference_work);
 	return 0;
 }
 
@@ -404,10 +399,6 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 		plane_state = to_mtk_plane_state(plane->state);
 		if (plane_state->pending.config) {
 			mtk_crtc->cmdq_pending[i] = plane_state->pending;
-			if (mtk_crtc->new_fb[i])
-				mtk_crtc->old_fb[i] = mtk_crtc->new_fb[i];
-			if (plane_state->base.fb != mtk_crtc->new_fb[i])
-				mtk_crtc->new_fb[i] = plane_state->base.fb;
 			plane_state->pending.config = false;
 		}
 	}
@@ -444,28 +435,12 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *ovl = mtk_crtc->ddp_comp[0];
-	int i;
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
 	if (!mtk_crtc->enabled)
 		return;
 
-	/* Set all pending plane state to disabled */
-	for (i = 0; i < OVL_LAYER_NR; i++) {
-		struct drm_plane *plane = &mtk_crtc->planes[i].base;
-		struct mtk_plane_state *plane_state;
-
-		plane_state = to_mtk_plane_state(plane->state);
-		plane_state->pending.enable = false;
-		plane_state->pending.config = true;
-	}
-	mtk_crtc->pending_planes = true;
-
 	flush_work(&mtk_crtc->cmdq_work);
-	wait_for_completion(&mtk_crtc->completion);
-
-	/* Wait for planes to be disabled */
-	mtk_drm_crtc_atomic_flush(crtc, NULL);
 	wait_for_completion(&mtk_crtc->completion);
 
 	mtk_crtc->enabled = false;
@@ -555,20 +530,6 @@ static void mtk_drm_crtc_cmdq_work(struct work_struct *work)
 			struct mtk_drm_crtc, cmdq_work);
 
 	mtk_drm_crtc_commit_cmdq(&mtk_crtc->base);
-}
-
-static void mtk_drm_crtc_unreference_work(struct work_struct *work)
-{
-	struct mtk_drm_crtc *mtk_crtc = container_of(work,
-			struct mtk_drm_crtc, unreference_work);
-	unsigned int i;
-
-	for (i = 0; i < OVL_LAYER_NR; i++) {
-		if (mtk_crtc->old_fb[i]) {
-			drm_framebuffer_unreference(mtk_crtc->old_fb[i]);
-			mtk_crtc->old_fb[i] = NULL;
-		}
-	}
 }
 
 static const struct drm_crtc_funcs mtk_crtc_funcs = {
@@ -734,7 +695,6 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	}
 
 	INIT_WORK(&mtk_crtc->cmdq_work, mtk_drm_crtc_cmdq_work);
-	INIT_WORK(&mtk_crtc->unreference_work, mtk_drm_crtc_unreference_work);
 
 	return 0;
 

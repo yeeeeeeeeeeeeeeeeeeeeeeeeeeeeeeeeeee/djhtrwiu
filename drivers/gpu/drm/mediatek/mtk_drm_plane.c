@@ -79,9 +79,6 @@ static void mtk_plane_reset(struct drm_plane *plane)
 	struct mtk_plane_state *state;
 
 	if (plane->state) {
-		if (plane->state->fb)
-			drm_framebuffer_unreference(plane->state->fb);
-
 		state = to_mtk_plane_state(plane->state);
 		memset(state, 0, sizeof(*state));
 	} else {
@@ -199,7 +196,6 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	drm_rect_intersect(&dest, &clip);
 
 	gem = mtk_fb_get_gem_obj(state->base.fb);
-	drm_framebuffer_reference(state->base.fb);
 	mtk_gem = to_mtk_gem_obj(gem);
 	mtk_plane_enable(mtk_plane, true, mtk_gem->dma_addr, &dest);
 }
