@@ -1578,6 +1578,27 @@ static int tegra_dc_wait_idle(struct tegra_dc *dc, unsigned long timeout)
 	return wait_for(tegra_dc_idle(dc), timeout);
 }
 
+static void tegra_disable_all_windows(struct tegra_dc *dc)
+{
+	unsigned long flags;
+	u32 value;
+	int i;
+
+	spin_lock_irqsave(&dc->lock, flags);
+	for (i = 0; i < dc->soc->num_windows; ++i) {
+		value = WINDOW_A_SELECT << i;
+		tegra_dc_writel(dc, value, DC_CMD_DISPLAY_WINDOW_HEADER);
+		value = tegra_dc_readl(dc, DC_WIN_WIN_OPTIONS);
+		if (WIN_ENABLE & value) {
+			value &= ~WIN_ENABLE;
+			tegra_dc_writel(dc, value, DC_WIN_WIN_OPTIONS);
+			tegra_dc_writel(dc,
+				WIN_A_ACT_REQ << i, DC_CMD_STATE_CONTROL);
+		}
+	}
+	spin_unlock_irqrestore(&dc->lock, flags);
+}
+
 static void tegra_crtc_disable(struct drm_crtc *crtc)
 {
 	struct tegra_dc *dc = to_tegra_dc(crtc);
@@ -1592,6 +1613,9 @@ static void tegra_crtc_disable(struct drm_crtc *crtc)
 		 */
 		tegra_dc_wait_idle(dc, 100);
 	}
+
+	/* Make sure all the windows are disabled. */
+	tegra_disable_all_windows(dc);
 
 	spin_lock_irqsave(&dc->lock, flags);
 	tegra_dc_dpms(dc, DRM_MODE_DPMS_OFF);
