@@ -1094,7 +1094,7 @@ static int i2c_hid_suspend(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct i2c_hid *ihid = i2c_get_clientdata(client);
 	struct hid_device *hid = ihid->hid;
-	int ret;
+	int ret = 0;
 
 	if (!pm_runtime_status_suspended(dev)) {
 		/* Save some power */
