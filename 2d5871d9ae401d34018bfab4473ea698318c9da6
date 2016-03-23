@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc0f1e77_447d3a8c",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-03-23T23:51:40Z",
+      "side": 1,
+      "message": "duplicate line.",
+      "revId": "2d5871d9ae401d34018bfab4473ea698318c9da6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
