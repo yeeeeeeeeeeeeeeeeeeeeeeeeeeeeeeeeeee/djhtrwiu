@@ -21,6 +21,7 @@
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
+#include <linux/dmi.h>
 #include "../../codecs/nau8825.h"
 #include "../../codecs/hdac_hdmi.h"
 
@@ -29,6 +30,7 @@
 
 static struct snd_soc_jack skylake_headset;
 static struct snd_soc_card skylake_audio_card;
+static struct dmi_system_id dmi_skylake_lars[];
 
 enum {
 	SKL_DPCM_AUDIO_PB = 0,
@@ -318,13 +320,31 @@ static struct snd_pcm_hw_constraint_list constraints_dmic_channels = {
 	.mask = 0,
 };
 
+static unsigned int dmic_2ch[] = {
+	2,
+};
+
+static struct snd_pcm_hw_constraint_list constraints_dmic_2ch = {
+	.count = ARRAY_SIZE(dmic_2ch),
+	.list = dmic_2ch,
+	.mask = 0,
+};
+
 static int skylake_dmic_startup(struct snd_pcm_substream *substream)
 {
 	struct snd_pcm_runtime *runtime = substream->runtime;
+	struct snd_pcm_hw_constraint_list *dmic_constraints;
 
 	runtime->hw.channels_max = 4;
+	dmic_constraints = &constraints_dmic_channels;
+
+	if (dmi_check_system(dmi_skylake_lars)) {
+		runtime->hw.channels_max = 2;
+		dmic_constraints = &constraints_dmic_2ch;
+	}
+
 	snd_pcm_hw_constraint_list(runtime, 0, SNDRV_PCM_HW_PARAM_CHANNELS,
-			&constraints_dmic_channels);
+			&dmic_constraints);
 
 	return snd_pcm_hw_constraint_list(substream->runtime, 0,
 			SNDRV_PCM_HW_PARAM_RATE, &constraints_rates);
@@ -551,6 +571,15 @@ static struct snd_soc_card skylake_audio_card = {
 	.dapm_routes = skylake_map,
 	.num_dapm_routes = ARRAY_SIZE(skylake_map),
 	.fully_routed = true,
+};
+
+static struct dmi_system_id dmi_skylake_lars[] = {
+	{
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_NAME, "Lars")
+		}
+	},
+	{ }
 };
 
 static int skylake_audio_probe(struct platform_device *pdev)
