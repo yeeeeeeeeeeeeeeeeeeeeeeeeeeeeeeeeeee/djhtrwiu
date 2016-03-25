@@ -8,6 +8,7 @@ config DRM_MEDIATEK
 	select IOMMU_DMA
 	select MTK_CMDQ
 	select MTK_SMI
+	select MTK_EMI
 	help
 	  Choose this option if you have a Mediatek SoCs.
 	  The module will be called mediatek-drm
