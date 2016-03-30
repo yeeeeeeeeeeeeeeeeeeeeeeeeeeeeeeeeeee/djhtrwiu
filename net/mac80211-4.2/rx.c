@@ -746,10 +746,16 @@ static ieee80211_rx_result ieee80211_rx_mesh_check(struct ieee80211_rx_data *rx)
 	if (ieee80211_is_data(hdr->frame_control)) {
 		if (is_multicast_ether_addr(hdr->addr1)) {
 			if (ieee80211_has_tods(hdr->frame_control) ||
-			    !ieee80211_has_fromds(hdr->frame_control))
+			    !ieee80211_has_fromds(hdr->frame_control)) {
+				printk(KERN_WARNING "%s: tods %d fromds %d\n", __func__,
+						ieee80211_has_tods(hdr->frame_control)? 1: 0,
+						ieee80211_has_fromds(hdr->frame_control)? 1: 0);
 				return RX_DROP_MONITOR;
-			if (ether_addr_equal(hdr->addr3, dev_addr))
+			}
+			if (ether_addr_equal(hdr->addr3, dev_addr)) {
+				printk(KERN_WARNING "%s: addr3 %pM\n", __func__, dev_addr);
 				return RX_DROP_MONITOR;
+			}
 		} else {
 			if (!ieee80211_has_a4(hdr->frame_control))
 				return RX_DROP_MONITOR;
@@ -2244,34 +2250,47 @@ ieee80211_rx_h_mesh_fwding(struct ieee80211_rx_data *rx)
 	hdrlen = ieee80211_hdrlen(hdr->frame_control);
 
 	/* make sure fixed part of mesh header is there, also checks skb len */
-	if (!pskb_may_pull(rx->skb, hdrlen + 6))
+	if (!pskb_may_pull(rx->skb, hdrlen + 6)) {
+		printk(KERN_WARNING "%s: skb->len %d\n", __func__, skb->len);
 		return RX_DROP_MONITOR;
+	}
 
 	mesh_hdr = (struct ieee80211s_hdr *) (skb->data + hdrlen);
 
 	/* make sure full mesh header is there, also checks skb len */
 	if (!pskb_may_pull(rx->skb,
-			   hdrlen + ieee80211_get_mesh_hdrlen(mesh_hdr)))
+			   hdrlen + ieee80211_get_mesh_hdrlen(mesh_hdr))) {
+		printk(KERN_WARNING "%s: mhdr: skb->len %d\n", __func__, skb->len);
 		return RX_DROP_MONITOR;
+	}
 
 	/* reload pointers */
 	hdr = (struct ieee80211_hdr *) skb->data;
 	mesh_hdr = (struct ieee80211s_hdr *) (skb->data + hdrlen);
 
-	if (ieee80211_drop_unencrypted(rx, hdr->frame_control))
+	if (ieee80211_drop_unencrypted(rx, hdr->frame_control)) {
+		printk(KERN_WARNING "%s: unencrypt\n", __func__);
 		return RX_DROP_MONITOR;
+	}
 
 	/* frame is in RMC, don't forward */
 	if (ieee80211_is_data(hdr->frame_control) &&
 	    is_multicast_ether_addr(hdr->addr1) &&
-	    mesh_rmc_check(rx->sdata, hdr->addr3, mesh_hdr))
+	    mesh_rmc_check(rx->sdata, hdr->addr3, mesh_hdr)) {
+		printk(KERN_WARNING "%s: rmc: seq %d, sa %pM\n", __func__, 
+				le32_to_cpu(mesh_hdr->seqnum), hdr->addr3);
 		return RX_DROP_MONITOR;
+	}
 
-	if (!ieee80211_is_data(hdr->frame_control))
+	if (!ieee80211_is_data(hdr->frame_control)) {
+		//printk(KERN_WARNING "%s: not data: fc %x\n", __func__, hdr->frame_control);
 		return RX_CONTINUE;
+	}
 
-	if (!mesh_hdr->ttl)
+	if (!mesh_hdr->ttl) {
+		printk(KERN_WARNING "%s: ttl\n", __func__);
 		return RX_DROP_MONITOR;
+	}
 
 	if (mesh_hdr->flags & MESH_FLAGS_AE) {
 		struct mesh_path *mppath;
@@ -3179,8 +3198,16 @@ static void ieee80211_rx_handlers(struct ieee80211_rx_data *rx,
 #define CALL_RXH(rxh)			\
 	do {				\
 		res = rxh(rx);		\
-		if (res != RX_CONTINUE)	\
+		if (res != RX_CONTINUE)	{ \
+			struct ieee80211_hdr * hdr = (struct ieee80211_hdr *)rx->skb->data; \
+			if (ieee80211_vif_is_mesh(&rx->sdata->vif) && \
+			is_multicast_ether_addr(hdr->addr1) && \
+			is_local_ether_addr(hdr->addr2)) { \
+				printk(KERN_WARNING "Mesh mcast droped by %s addr1 %pM addr2 %pM\n", \
+					#rxh, hdr->addr1, hdr->addr2); \
+			} \
 			goto rxh_next;  \
+		} \
 	} while (0);
 
 	/* Lock here to avoid hitting all of the data used in the RX
@@ -3222,7 +3249,8 @@ static void ieee80211_rx_handlers(struct ieee80211_rx_data *rx,
 		CALL_RXH(ieee80211_rx_h_action)
 		CALL_RXH(ieee80211_rx_h_userspace_mgmt)
 		CALL_RXH(ieee80211_rx_h_action_return)
-		CALL_RXH(ieee80211_rx_h_mgmt)
+		res = ieee80211_rx_h_mgmt(rx);
+		//CALL_RXH(ieee80211_rx_h_mgmt)
 
  rxh_next:
 		ieee80211_rx_handlers_result(rx, res);
