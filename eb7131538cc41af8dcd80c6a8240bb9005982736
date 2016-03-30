@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11fe01e6_fc34698f",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-03-30T04:28:25Z",
+      "side": 1,
+      "message": "For qca4019,  If I understand the sequence correctly. the precal data contains pure cal data and board data downloaded separately . where is the code to  download board data ?",
+      "revId": "eb7131538cc41af8dcd80c6a8240bb9005982736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
