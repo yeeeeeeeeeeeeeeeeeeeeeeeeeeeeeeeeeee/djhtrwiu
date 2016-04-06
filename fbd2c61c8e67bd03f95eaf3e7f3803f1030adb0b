@@ -22,6 +22,30 @@
       "revId": "fbd2c61c8e67bd03f95eaf3e7f3803f1030adb0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e3e4c48_6024128b",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1123350
+      },
+      "writtenOn": "2016-04-06T10:46:17Z",
+      "side": 1,
+      "message": "will do dpm_freeze_enter before platform_freeze_enter\nfreeze_ops is a const structure and expected to be set in one place. Any change should be done in acpi/sleep.c which is not the case here. We can do changes to the structure and do a get/set call to add this new callback from a driver. But it may not fit in with the philosophy.\n\nWe will mention this in the email to Len/Rafael and take their inputs.",
+      "parentUuid": "8e3e4c48_a0fc5a56",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "fbd2c61c8e67bd03f95eaf3e7f3803f1030adb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
