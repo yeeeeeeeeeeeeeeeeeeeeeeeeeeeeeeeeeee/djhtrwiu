@@ -46,6 +46,30 @@
       "revId": "fbd2c61c8e67bd03f95eaf3e7f3803f1030adb0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e3e4c48_008bc6a2",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1134099
+      },
+      "writtenOn": "2016-04-06T11:20:53Z",
+      "side": 1,
+      "message": "My proposal is to add enter callback in platform_freeze_ops and register for the same in acpi/sleep.c\nThis callback would get called at fag end of freeze_enter function.\n\nin acpi/sleep.c, enter_freeze callback can be implemented which actually does s0ix detection. There is no separate driver required in this approach. \nAnyway let\u0027s hear from Len/Raffael on this thoughts.",
+      "parentUuid": "8e3e4c48_6024128b",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "fbd2c61c8e67bd03f95eaf3e7f3803f1030adb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
