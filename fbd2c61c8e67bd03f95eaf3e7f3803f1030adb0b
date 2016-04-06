@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e3e4c48_a0fc5a56",
+        "filename": "kernel/power/suspend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1134099
+      },
+      "writtenOn": "2016-04-06T08:32:34Z",
+      "side": 1,
+      "message": "typically dpm_suspend is called before platform suspend. So would recommend to follow the same flow.\n\nHowever do we really need dpm freeze infrastructure? Why can\u0027t we use platform_freeze_enter to implement platform specific s0ix failsafe mechanism?",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "fbd2c61c8e67bd03f95eaf3e7f3803f1030adb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
