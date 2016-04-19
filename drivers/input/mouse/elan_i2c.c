@@ -179,6 +179,7 @@ struct elan_tp_data {
 	struct input_handler	lid_handler;
 	/* touchpad is active or off based on irq */
 	bool			active;
+	char			a;
 };
 
 static int elan_i2c_read_cmd(struct i2c_client *client, u16 reg, u8 *val);
