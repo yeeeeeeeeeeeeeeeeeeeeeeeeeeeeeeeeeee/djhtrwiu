@@ -46,6 +46,7 @@ i915_gem_object_wait_rendering(struct drm_i915_gem_object *obj,
 static __must_check int
 i915_gem_object_bind_to_vm(struct drm_i915_gem_object *obj,
 			   struct i915_address_space *vm,
+			   const struct i915_ggtt_view *ggtt_view,
 			   unsigned alignment,
 			   bool map_and_fenceable,
 			   bool nonblocking);
@@ -1362,6 +1363,7 @@ int i915_gem_fault(struct vm_area_struct *vma, struct vm_fault *vmf)
 	struct drm_i915_gem_object *obj = to_intel_bo(vma->vm_private_data);
 	struct drm_device *dev = obj->base.dev;
 	drm_i915_private_t *dev_priv = dev->dev_private;
+	struct i915_ggtt_view view = i915_ggtt_view_normal;
 	pgoff_t page_offset;
 	unsigned long pfn;
 	int ret = 0;
@@ -1385,6 +1387,20 @@ int i915_gem_fault(struct vm_area_struct *vma, struct vm_fault *vmf)
 		goto unlock;
 	}
 
+	/* Use a partial view if the object is bigger than the aperture. */
+	if (obj->base.size >= dev_priv->gtt.mappable_end) {
+		static const unsigned int chunk_size = 256; // 1 MiB
+
+		memset(&view, 0, sizeof(view));
+		view.type = I915_GGTT_VIEW_PARTIAL;
+		view.params.partial.offset = rounddown(page_offset, chunk_size);
+		view.params.partial.size =
+			min_t(unsigned int,
+				chunk_size,
+				(vma->vm_end - vma->vm_start)/PAGE_SIZE -
+				view.params.partial.offset);
+	}
+
 	/* Now bind it into the GTT if needed */
 	ret = i915_gem_obj_ggtt_pin(obj,  0, true, false);
 	if (ret)
@@ -1405,7 +1421,23 @@ int i915_gem_fault(struct vm_area_struct *vma, struct vm_fault *vmf)
 	pfn += page_offset;
 
 	/* Finally, remap it using the new GTT offset */
-	ret = vm_insert_pfn(vma, (unsigned long)vmf->virtual_address, pfn);
+	if (unlikely(view.type == I915_GGTT_VIEW_PARTIAL)) {
+		/* Overriding existing pages in partial view does not cause
+		 * us any trouble as TLBs are still valid because the fault
+		 * is due to userspsace losing part of the mapping or never
+		 * having accessed it before (at this partials' range).
+		 */
+		unsigned long base = vma->vm_start +
+			(view.params.partial.offset << PAGE_SHIFT);
+		unsigned int i;
+		for (i = 0; i < view.params.partial.size; i++) {
+			ret = vm_insert_pfn(vma, base + i * PAGE_SIZE, pfn + i);
+			if (ret)
+				break;
+		}
+	} else {
+		ret = vm_insert_pfn(vma, (unsigned long)vmf->virtual_address, pfn);
+	}
 unpin:
 	i915_gem_object_unpin(obj);
 unlock:
@@ -3250,6 +3282,7 @@ static void i915_gem_verify_gtt(struct drm_device *dev)
 static int
 i915_gem_object_bind_to_vm(struct drm_i915_gem_object *obj,
 			   struct i915_address_space *vm,
+			   const struct i915_ggtt_view *ggtt_view,
 			   unsigned alignment,
 			   bool map_and_fenceable,
 			   bool nonblocking)
@@ -3262,15 +3295,19 @@ i915_gem_object_bind_to_vm(struct drm_i915_gem_object *obj,
 	struct i915_vma *vma;
 	int ret;
 
+	size_t view_size = obj->base.size;
+	if (i915_is_ggtt(vm) && ggtt_view->type == I915_GGTT_VIEW_PARTIAL)
+		view_size = ggtt_view->params.partial.size << PAGE_SHIFT;
+
 	fence_size = i915_gem_get_gtt_size(dev,
-					   obj->base.size,
+					   view_size,
 					   obj->tiling_mode);
 	fence_alignment = i915_gem_get_gtt_alignment(dev,
-						     obj->base.size,
+						     view_size,
 						     obj->tiling_mode, true);
 	unfenced_alignment =
 		i915_gem_get_gtt_alignment(dev,
-						    obj->base.size,
+						    view_size,
 						    obj->tiling_mode, false);
 
 	if (alignment == 0)
@@ -3281,7 +3318,7 @@ i915_gem_object_bind_to_vm(struct drm_i915_gem_object *obj,
 		return -EINVAL;
 	}
 
-	size = map_and_fenceable ? fence_size : obj->base.size;
+	size = map_and_fenceable ? fence_size : view_size;
 
 	/* If the object is bigger than the entire aperture, reject it early
 	 * before evicting everything in a vain attempt to find space.
@@ -3885,9 +3922,10 @@ i915_gem_ring_throttle(struct drm_device *dev, struct drm_file *file)
 	return ret;
 }
 
-int
-i915_gem_object_pin(struct drm_i915_gem_object *obj,
+static int
+i915_gem_object_do_pin(struct drm_i915_gem_object *obj,
 		    struct i915_address_space *vm,
+		    const struct i915_ggtt_view *ggtt_view,
 		    uint32_t alignment,
 		    bool map_and_fenceable,
 		    bool nonblocking)
@@ -3922,7 +3960,7 @@ i915_gem_object_pin(struct drm_i915_gem_object *obj,
 	if (!i915_gem_obj_bound(obj, vm)) {
 		struct drm_i915_private *dev_priv = obj->base.dev->dev_private;
 
-		ret = i915_gem_object_bind_to_vm(obj, vm, alignment,
+		ret = i915_gem_object_bind_to_vm(obj, vm, ggtt_view, alignment,
 						 map_and_fenceable,
 						 nonblocking);
 		if (ret)
@@ -3939,6 +3977,18 @@ i915_gem_object_pin(struct drm_i915_gem_object *obj,
 	obj->pin_mappable |= map_and_fenceable;
 
 	return 0;
+}
+
+int
+i915_gem_object_pin(struct drm_i915_gem_object *obj,
+		    struct i915_address_space *vm,
+		    uint32_t alignment,
+		    bool map_and_fenceable,
+		    bool nonblocking)
+{
+	return i915_gem_object_do_pin(obj, vm,
+				      i915_is_ggtt(vm) ? &i915_ggtt_view_normal : NULL,
+				      alignment, map_and_fenceable, nonblocking);
 }
 
 void
