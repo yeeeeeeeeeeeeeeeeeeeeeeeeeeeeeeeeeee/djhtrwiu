@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "480b6d61_09c87d83",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-28T03:56:38Z",
+      "side": 1,
+      "message": "Please do not modify the parameter, use a new variable.",
+      "revId": "b09e3791a912b288f50eec8144437f8ce0a4ded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_e9c41971",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-28T03:56:38Z",
+      "side": 1,
+      "message": "default:\n  error?",
+      "revId": "b09e3791a912b288f50eec8144437f8ce0a4ded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_29a621d2",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-28T03:56:38Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to copy these variables, just use them directly below.",
+      "revId": "b09e3791a912b288f50eec8144437f8ce0a4ded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_49a1e5b8",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-28T03:56:38Z",
+      "side": 1,
+      "message": "dev_dbg",
+      "revId": "b09e3791a912b288f50eec8144437f8ce0a4ded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_89abcd98",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-28T03:56:38Z",
+      "side": 1,
+      "message": "Or just mode \u003c\u003c info-\u003emodeset_shift",
+      "revId": "b09e3791a912b288f50eec8144437f8ce0a4ded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_69b02905",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-28T03:56:38Z",
+      "side": 1,
+      "message": "Same remark",
+      "revId": "b09e3791a912b288f50eec8144437f8ce0a4ded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_a9917164",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-28T03:56:38Z",
+      "side": 1,
+      "message": "Just call return?",
+      "revId": "b09e3791a912b288f50eec8144437f8ce0a4ded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_c994b556",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-28T03:56:38Z",
+      "side": 1,
+      "message": "default?",
+      "revId": "b09e3791a912b288f50eec8144437f8ce0a4ded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "480b6d61_099fdd70",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-04-28T03:56:38Z",
+      "side": 1,
+      "message": "mask and shift should be defined used a preprocessor macros as well.\n\nAlso, there seem to be some redudancy between mask and shift.\n\nIs mask always 1 bit wide? If so, you do not need it.",
+      "revId": "b09e3791a912b288f50eec8144437f8ce0a4ded2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
