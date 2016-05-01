@@ -196,7 +196,7 @@ struct clk_cdiv_rcg2 {
 	u8		mnd_width;
 	u8		hid_width;
 	struct c_div	cdiv;
-	const u8	*parent_map;
+	const struct parent_map	*parent_map;
 	const struct freq_tbl	*freq_tbl;
 	struct clk_regmap	clkr;
 };
@@ -220,7 +220,7 @@ struct clk_cdiv_rcg2 {
 struct clk_muxr_misc {
 	struct c_div			muxr;
 	struct c_div			misc;
-	const u8				*parent_map;
+	const struct parent_map		*parent_map;
 	const struct freq_tbl	*freq_tbl;
 	struct clk_regmap		clkr;
 };

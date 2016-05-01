@@ -210,11 +210,11 @@ static long _freq_tbl_determine_rate(struct clk_hw *hw,
 }
 
 static long clk_rcg2_determine_rate(struct clk_hw *hw, unsigned long rate,
-		unsigned long *p_rate, struct clk_hw **p)
+		unsigned long *p_rate, struct clk_hw **p_hw)
 {
 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
 
-	return _freq_tbl_determine_rate(hw, rcg->freq_tbl, rate, p_rate, p);
+	return _freq_tbl_determine_rate(hw, rcg->freq_tbl, rate, p_rate, p_hw);
 }
 
 static int clk_rcg2_configure(struct clk_rcg2 *rcg, const struct freq_tbl *f)
@@ -588,7 +588,7 @@ static u8 clk_cdiv_rcg2_get_parent(struct clk_hw *hw)
 	cfg >>= CFG_SRC_SEL_SHIFT;
 
 	for (i = 0; i < num_parents; i++)
-		if (cfg == rcg->parent_map[i])
+		if (cfg == rcg->parent_map[i].cfg)
 			return i;
 
 	return -EINVAL;
@@ -629,7 +629,7 @@ static int clk_cdiv_rcg2_set_parent(struct clk_hw *hw, u8 index)
 
 	ret = regmap_update_bits(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG,
 				 CFG_SRC_SEL_MASK,
-				 rcg->parent_map[index] << CFG_SRC_SEL_SHIFT);
+				 rcg->parent_map[index].cfg << CFG_SRC_SEL_SHIFT);
 	if (ret)
 		return ret;
 
@@ -674,16 +674,18 @@ clk_cdiv_rcg2_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
 
 static long _cdiv_rcg2_freq_tbl_determine_rate(struct clk_hw *hw,
 		const struct freq_tbl *f, unsigned long rate,
-		unsigned long *p_rate, struct clk **p)
+		unsigned long *p_rate, struct clk_hw **p_hw)
 {
 	unsigned long clk_flags;
+	struct clk *p;
 
 	f = qcom_find_freq(f, rate);
 	if (!f)
 		return -EINVAL;
 
 	clk_flags = __clk_get_flags(hw->clk);
-	*p = clk_get_parent_by_index(hw->clk, f->src);
+	p = clk_get_parent_by_index(hw->clk, f->src);
+	*p_hw = __clk_get_hw(p);
 	if (clk_flags & CLK_SET_RATE_PARENT) {
 		if (f->pre_div)
 			rate *= f->pre_div;
@@ -694,7 +696,7 @@ static long _cdiv_rcg2_freq_tbl_determine_rate(struct clk_hw *hw,
 			rate = tmp;
 		}
 	} else {
-		rate =	__clk_get_rate(*p);
+		rate =	__clk_get_rate(p);
 	}
 	*p_rate = rate;
 
@@ -702,12 +704,12 @@ static long _cdiv_rcg2_freq_tbl_determine_rate(struct clk_hw *hw,
 }
 
 static long clk_cdiv_rcg2_determine_rate(struct clk_hw *hw, unsigned long rate,
-		unsigned long *p_rate, struct clk **p)
+		unsigned long *p_rate, struct clk_hw **p_hw)
 {
 	struct clk_cdiv_rcg2 *rcg = to_clk_cdiv_rcg2(hw);
 
 	return _cdiv_rcg2_freq_tbl_determine_rate(hw, rcg->freq_tbl,
-							rate, p_rate, p);
+							rate, p_rate, p_hw);
 }
 
 static int clk_cdiv_rcg2_configure(struct clk_cdiv_rcg2 *rcg,
@@ -766,7 +768,7 @@ static int clk_cdiv_rcg2_configure(struct clk_cdiv_rcg2 *rcg,
 
 	mask = BIT(rcg->hid_width) - 1;
 	mask |= CFG_SRC_SEL_MASK | CFG_MODE_MASK;
-	cfg |= rcg->parent_map[f->src] << CFG_SRC_SEL_SHIFT;
+	cfg |= rcg->parent_map[f->src].cfg << CFG_SRC_SEL_SHIFT;
 	if (rcg->mnd_width && f->n)
 		cfg |= CFG_MODE_DUAL_EDGE;
 	ret = regmap_update_bits(rcg->clkr.regmap,
@@ -831,7 +833,7 @@ static u8 clk_muxr_get_parent(struct clk_hw *hw)
 	cfg &= rcg->muxr.mask;
 
 	for (i = 0; i < num_parents; i++)
-		if (cfg == rcg->parent_map[i])
+		if (cfg == rcg->parent_map[i].cfg)
 			return i;
 
 	return -EINVAL;
@@ -844,7 +846,7 @@ static int clk_muxr_set_parent(struct clk_hw *hw, u8 index)
 
 	ret = regmap_update_bits(rcg->clkr.regmap, rcg->muxr.offset,
 				 (rcg->muxr.mask<<rcg->muxr.shift),
-				 rcg->parent_map[index] << rcg->muxr.shift);
+				 rcg->parent_map[index].cfg << rcg->muxr.shift);
 	if (ret)
 		return ret;
 
@@ -864,23 +866,25 @@ clk_muxr_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
 }
 
 static long clk_muxr_determine_rate(struct clk_hw *hw, unsigned long rate,
-		unsigned long *p_rate, struct clk **p)
+		unsigned long *p_rate, struct clk_hw **p_hw)
 {
 	struct clk_muxr_misc *rcg = to_clk_muxr_misc(hw);
 	const struct freq_tbl *f;
 	unsigned long clk_flags;
+	struct clk *p;
 
 	f = qcom_find_freq(rcg->freq_tbl, rate);
 	if (!f)
 		return -EINVAL;
 
 	clk_flags = __clk_get_flags(hw->clk);
-	*p = clk_get_parent_by_index(hw->clk, f->src);
+	p = clk_get_parent_by_index(hw->clk, f->src);
+	*p_hw = __clk_get_hw(p);
 	if (clk_flags & CLK_SET_RATE_PARENT) {
 		if (f->pre_div)
 			rate *= f->pre_div;
 	} else {
-		rate =	__clk_get_rate(*p);
+		rate =	__clk_get_rate(p);
 	}
 	*p_rate = rate;
 
@@ -899,7 +903,7 @@ static int __clk_muxr_set_rate(struct clk_hw *hw, unsigned long rate)
 
 	ret = regmap_update_bits(rcg->clkr.regmap, rcg->muxr.offset,
 				rcg->muxr.mask << rcg->muxr.shift,
-				rcg->parent_map[f->src] << rcg->muxr.shift);
+				rcg->parent_map[f->src].cfg << rcg->muxr.shift);
 	if (ret)
 		return ret;
 
@@ -965,7 +969,7 @@ static u8 clk_cpu_rcg2_get_parent(struct clk_hw *hw)
 	cfg >>= CFG_SRC_SEL_SHIFT;
 
 	for (i = 0; i < num_parents; i++)
-		if (cfg == rcg->parent_map[i])
+		if (cfg == rcg->parent_map[i].cfg)
 			return i;
 
 	return -EINVAL;
@@ -1004,7 +1008,7 @@ static int clk_cpu_rcg2_set_parent(struct clk_hw *hw, u8 index)
 
 	ret = regmap_update_bits(rcg->clkr.regmap, rcg->cmd_rcgr + CFG_REG,
 				 CFG_SRC_SEL_MASK,
-				 rcg->parent_map[index] << CFG_SRC_SEL_SHIFT);
+				 rcg->parent_map[index].cfg << CFG_SRC_SEL_SHIFT);
 	if (ret)
 		return ret;
 
@@ -1075,29 +1079,31 @@ clk_cpu_rcg2_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
 
 static long _cpu_rcg2_freq_tbl_determine_rate(struct clk_hw *hw,
 		const struct freq_tbl *f, unsigned long rate,
-		unsigned long *p_rate, struct clk **p)
+		unsigned long *p_rate, struct clk_hw **p_hw)
 {
 	unsigned long clk_flags;
+	struct clk *p;
 
 	f = qcom_find_freq(f, rate);
 	if (!f)
 		return -EINVAL;
 
 	clk_flags = __clk_get_flags(hw->clk);
-	*p = clk_get_parent_by_index(hw->clk, f->src);
-	rate = __clk_get_rate(*p);
+	p = clk_get_parent_by_index(hw->clk, f->src);
+	*p_hw = __clk_get_hw(p);
+	rate = __clk_get_rate(p);
 	*p_rate = rate;
 
 	return f->freq;
 }
 
 static long clk_cpu_rcg2_determine_rate(struct clk_hw *hw, unsigned long rate,
-		unsigned long *p_rate, struct clk **p)
+		unsigned long *p_rate, struct clk_hw **p_hw)
 {
 	struct clk_cdiv_rcg2 *rcg = to_clk_cdiv_rcg2(hw);
 
 	return _cpu_rcg2_freq_tbl_determine_rate(hw, rcg->freq_tbl,
-							rate, p_rate, p);
+							rate, p_rate, p_hw);
 }
 
 
@@ -1125,7 +1131,7 @@ static int clk_cpu_rcg2_configure(struct clk_cdiv_rcg2 *rcg,
 			return ret;
 	}
 
-	if ((rcg->parent_map[f->src] == 0x01)) {
+	if ((rcg->parent_map[f->src].cfg == 0x01)) {
 		mask = (BIT(rcg->hid_width) - 1);
 		mask |= CFG_SRC_SEL_MASK | CFG_MODE_MASK;
 		cfg = FEPLL_500_SRC << CFG_SRC_SEL_SHIFT;
@@ -1149,7 +1155,7 @@ static int clk_cpu_rcg2_configure(struct clk_cdiv_rcg2 *rcg,
 		cfg = f->pre_div << CFG_SRC_DIV_SHIFT;
 	}
 
-	cfg |= rcg->parent_map[f->src] << CFG_SRC_SEL_SHIFT;
+	cfg |= rcg->parent_map[f->src].cfg << CFG_SRC_SEL_SHIFT;
 	if (rcg->mnd_width && f->n)
 		cfg |= CFG_MODE_DUAL_EDGE;
 	ret = regmap_update_bits(rcg->clkr.regmap,
