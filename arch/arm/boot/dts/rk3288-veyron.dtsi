@@ -290,7 +290,7 @@
 				regulator-min-microvolt = <800000>;
 				regulator-max-microvolt = <1250000>;
 				regulator-name = "vdd_gpu";
-				regulator-ramp-delay = <6001>;
+				regulator-ramp-delay = <4001>;
 				regulator-suspend-mem-disabled;
 			};
 
