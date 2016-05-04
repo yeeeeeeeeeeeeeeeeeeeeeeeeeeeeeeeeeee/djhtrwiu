@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8d5c9765_73180071",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-05-04T11:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5c9765_886c7ff9",
+      "revId": "6be55afb683119b917685132597fd3a7a8c3bf34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5c9765_1348a4ba",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8d5c9765_33032800",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-05-04T11:06:00Z",
+      "side": 1,
+      "message": "In order to ensure top_mfg is on when calling clk_set_parent.",
+      "parentUuid": "8d5c9765_1348a4ba",
+      "range": {
+        "startLine": 169,
+        "startChar": 7,
+        "endLine": 169,
+        "endChar": 25
+      },
+      "revId": "6be55afb683119b917685132597fd3a7a8c3bf34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5c9765_b33a9821",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2016-05-04T07:57:23Z",
       "side": 1,
       "message": "unprepare_top_mfg",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 16
+      },
+      "revId": "6be55afb683119b917685132597fd3a7a8c3bf34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_d30c6c34",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-05-04T11:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5c9765_b33a9821",
       "range": {
         "startLine": 177,
         "startChar": 7,
