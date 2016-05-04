@@ -471,8 +471,8 @@ static const struct rockchip_pmu_info rk3288_pmu = {
 	.core_pwrcnt_offset = 0x34,
 	.gpu_pwrcnt_offset = 0x3c,
 
-	.core_power_transition_time = 24, /* 1us */
-	.gpu_power_transition_time = 24, /* 1us */
+	.core_power_transition_time = 240, /* 10us */
+	.gpu_power_transition_time = 240, /* 10us */
 
 	.num_domains = ARRAY_SIZE(rk3288_pm_domains),
 	.domain_info = rk3288_pm_domains,
