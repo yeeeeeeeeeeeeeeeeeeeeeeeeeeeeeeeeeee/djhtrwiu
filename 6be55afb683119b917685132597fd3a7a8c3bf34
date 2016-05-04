@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d5c9765_886c7ff9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-04T07:57:23Z",
+      "side": 1,
+      "message": "Please explain what problem this patch is trying to solve, and how it solves it.",
+      "revId": "6be55afb683119b917685132597fd3a7a8c3bf34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_1348a4ba",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-04T07:57:23Z",
+      "side": 1,
+      "message": "Why do you need to explicitly prepare \u0026 enable top_mfg while changing its parent?",
+      "range": {
+        "startLine": 169,
+        "startChar": 7,
+        "endLine": 169,
+        "endChar": 25
+      },
+      "revId": "6be55afb683119b917685132597fd3a7a8c3bf34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d5c9765_b33a9821",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-04T07:57:23Z",
+      "side": 1,
+      "message": "unprepare_top_mfg",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 177,
+        "endChar": 16
+      },
+      "revId": "6be55afb683119b917685132597fd3a7a8c3bf34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
