@@ -156,6 +156,30 @@
     },
     {
       "key": {
+        "uuid": "ed70b31a_19839768",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1128924
+      },
+      "writtenOn": "2016-05-05T09:58:17Z",
+      "side": 1,
+      "message": "It\u0027s a HW requirement that enabling mux and its parent clock before switching clock source on a glith-free mux. But CCF doesn\u0027t guarantee the mux is on while invoking clk_set_parent(). That\u0027s why drivers need to enable the mux manually before invoking clk_set_parent().",
+      "parentUuid": "ed70b31a_790d6b26",
+      "range": {
+        "startLine": 169,
+        "startChar": 7,
+        "endLine": 169,
+        "endChar": 25
+      },
+      "revId": "6be55afb683119b917685132597fd3a7a8c3bf34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5c9765_b33a9821",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
         "patchSetId": 1
