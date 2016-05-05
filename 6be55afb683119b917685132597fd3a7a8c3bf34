@@ -180,6 +180,30 @@
     },
     {
       "key": {
+        "uuid": "ed70b31a_193637a6",
+        "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1132319
+      },
+      "writtenOn": "2016-05-05T10:33:25Z",
+      "side": 1,
+      "message": "Re: \"What happens if you remove this?\"\ntop_mfg is on in most of the time, so we can run w/o this. However, we have a HW limitation, which is mentioned by James. If we don\u0027t enable top_mfg in this flow, it could become a hard to reproduce crash/hang issue in the future, once top_mfg is off by another unusual flow.",
+      "parentUuid": "ed70b31a_790d6b26",
+      "range": {
+        "startLine": 169,
+        "startChar": 7,
+        "endLine": 169,
+        "endChar": 25
+      },
+      "revId": "6be55afb683119b917685132597fd3a7a8c3bf34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d5c9765_b33a9821",
         "filename": "drivers/gpu/drm/img-rogue/mt8173/mt8173_mfgsys.c",
         "patchSetId": 1
