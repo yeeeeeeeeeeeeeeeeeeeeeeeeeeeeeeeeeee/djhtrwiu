@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "925cb865_f91d17ae",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T02:12:54Z",
+      "side": 1,
+      "message": "80-cols throughout. Please pay attention to checkpatch errors/warnings as reported by \"repo upload\".",
+      "range": {
+        "startLine": 158,
+        "startChar": 65,
+        "endLine": 158,
+        "endChar": 83
+      },
+      "revId": "815652071934cde1af65bd3571dc2ab2c15535c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_d91ad3b3",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T02:12:54Z",
+      "side": 1,
+      "message": "remove this blank line.",
+      "revId": "815652071934cde1af65bd3571dc2ab2c15535c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_397b0fe5",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T02:12:54Z",
+      "side": 1,
+      "message": "nit: make this the first line in the function.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 61
+      },
+      "revId": "815652071934cde1af65bd3571dc2ab2c15535c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_798587e1",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T02:12:54Z",
+      "side": 1,
+      "message": "For \"default\" case, perhaps:\n  return -EINVAL;",
+      "range": {
+        "startLine": 169,
+        "startChar": 1,
+        "endLine": 169,
+        "endChar": 8
+      },
+      "revId": "815652071934cde1af65bd3571dc2ab2c15535c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_b96eff1f",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T02:12:54Z",
+      "side": 1,
+      "message": "Here is a nice trick: %#x",
+      "range": {
+        "startLine": 174,
+        "startChar": 43,
+        "endLine": 174,
+        "endChar": 47
+      },
+      "revId": "815652071934cde1af65bd3571dc2ab2c15535c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_d975b3e8",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T02:12:54Z",
+      "side": 1,
+      "message": "unused.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 23
+      },
+      "revId": "815652071934cde1af65bd3571dc2ab2c15535c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_3962ef30",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T02:12:54Z",
+      "side": 1,
+      "message": "unreachable.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 13
+      },
+      "revId": "815652071934cde1af65bd3571dc2ab2c15535c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "925cb865_19672b41",
+        "filename": "drivers/regulator/mt6397-regulator.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-09T02:12:54Z",
+      "side": 1,
+      "message": "hmm.  shouldn\u0027t these all be \u0027const\u0027?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 13
+      },
+      "revId": "815652071934cde1af65bd3571dc2ab2c15535c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
