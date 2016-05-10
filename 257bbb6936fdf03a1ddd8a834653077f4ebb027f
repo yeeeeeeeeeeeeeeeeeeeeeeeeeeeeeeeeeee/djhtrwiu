@@ -1,0 +1,248 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2e0dc3d_e204c66e",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "This looks like unrelated formatting change.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_8247baad",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "So on any errors we\u0027ll signal that clock is enabled. Is this what was intended? Please add a comment.",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_624436a9",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "No. Errors will be converted to u8 and used as an [invalid] index.",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_a2147e8d",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "(u8)(-EINVAL) is ...",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_42fad284",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "Why no error handling here if we have it elsewhere? Should we return 0 or previous rate or something instead of acting on garbage data? And we definitely want error messages here.",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_82797ae7",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "THe value here will be eventually converted to \"unsigned\" clock rate, which is not great. We need to convert it to something sensible.",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_22f7ce9a",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "There is no need for extra parenthesis.",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_6276f6f4",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "Add empty line after this statement please.",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_a2663e41",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "(u8)-EINVAL is ...",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_82505a4d",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "Error handling?",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_22534e5b",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "misc \u003d (misc \u0026 rcg-\u003emisc.mask) \u003e\u003e rcg-\u003emisc.shift;",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_4256524b",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "Spaces around \u0027+\u0027",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_624d56b5",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "-EINVAL is no good as clock rate.",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2e0dc3d_c2c42222",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-10T16:28:18Z",
+      "side": 1,
+      "message": "OK, all of them have these bad patterns. Please fix...",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
