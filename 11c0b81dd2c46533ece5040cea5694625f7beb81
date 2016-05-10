@@ -22,6 +22,30 @@
       "revId": "11c0b81dd2c46533ece5040cea5694625f7beb81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a2e4c0_753a6a24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-05-10T06:40:51Z",
+      "side": 1,
+      "message": "https://lists.freedesktop.org/archives/dri-devel/2015-November/093832.html\n\nThis is merged into that :\n3e82806b97398d542a5e03bd94861f79ce10ecee:\nhttps://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id\u003d3e82806b97398d542a5e03bd94861f79ce10ecee",
+      "parentUuid": "72a2e4c0_b537d23a",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 67
+      },
+      "revId": "11c0b81dd2c46533ece5040cea5694625f7beb81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
