@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7e8ce66_e2a886ec",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-12T16:19:34Z",
+      "side": 1,
+      "message": "Is this the same? What am I missing?",
+      "revId": "dd777a43a2077ee7b485ed06e5fff911eb9b1067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_c2b58242",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-12T16:19:34Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "dd777a43a2077ee7b485ed06e5fff911eb9b1067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8ce66_a2b27e56",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1145464
+      },
+      "writtenOn": "2016-05-12T16:19:34Z",
+      "side": 1,
+      "message": "Is this an improvement?",
+      "revId": "dd777a43a2077ee7b485ed06e5fff911eb9b1067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
