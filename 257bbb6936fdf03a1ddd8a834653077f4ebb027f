@@ -77,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_4ddcf081",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_624436a9",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_a2147e8d",
         "filename": "drivers/clk/qcom/clk-rcg2.c",
         "patchSetId": 2
@@ -88,6 +106,24 @@
       "writtenOn": "2016-05-10T16:28:18Z",
       "side": 1,
       "message": "(u8)(-EINVAL) is ...",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_6de9ac26",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_a2147e8d",
       "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -146,6 +182,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_ed275c54",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "It\u0027s not possible to return an error here. I\u0027ve changed this to return 0L in this case.\n\nclk_ops.determine_rate is a broken API since the callers ignore the signed value and just return unsigned long.",
+      "parentUuid": "b2e0dc3d_82797ae7",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_22f7ce9a",
         "filename": "drivers/clk/qcom/clk-rcg2.c",
         "patchSetId": 2
@@ -157,6 +211,24 @@
       "writtenOn": "2016-05-10T16:28:18Z",
       "side": 1,
       "message": "There is no need for extra parenthesis.",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_4d1f90f6",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_22f7ce9a",
       "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -180,6 +252,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_6d1c4c01",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_6276f6f4",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_a2663e41",
         "filename": "drivers/clk/qcom/clk-rcg2.c",
         "patchSetId": 2
@@ -191,6 +281,24 @@
       "writtenOn": "2016-05-10T16:28:18Z",
       "side": 1,
       "message": "(u8)-EINVAL is ...",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_8d197812",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_a2663e41",
       "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -214,6 +322,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_add0f43a",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_82505a4d",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_22534e5b",
         "filename": "drivers/clk/qcom/clk-rcg2.c",
         "patchSetId": 2
@@ -225,6 +351,24 @@
       "writtenOn": "2016-05-10T16:28:18Z",
       "side": 1,
       "message": "misc \u003d (misc \u0026 rcg-\u003emisc.mask) \u003e\u003e rcg-\u003emisc.shift;",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_eddafc58",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "Done - and further simplified this.",
+      "parentUuid": "b2e0dc3d_22534e5b",
       "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -248,6 +392,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_2de5e41b",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_4256524b",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_624d56b5",
         "filename": "drivers/clk/qcom/clk-rcg2.c",
         "patchSetId": 2
@@ -265,6 +427,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_68d0ba05",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "I changed this to:\nall \"determine_rate\" uses are \"long\" and return 0L on failure.\nall \"set_rate\" uses are \"int\" and return -EINVAL on failure.",
+      "parentUuid": "b2e0dc3d_624d56b5",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_c2c42222",
         "filename": "drivers/clk/qcom/clk-rcg2.c",
         "patchSetId": 2
@@ -276,6 +456,41 @@
       "writtenOn": "2016-05-10T16:28:18Z",
       "side": 1,
       "message": "OK, all of them have these bad patterns. Please fix...",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_88dde61e",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "Done - fixed using same pattern as before:\ndetermine_rate functions: return 0L\nset_rate/configure_rate: return ret or return -EINVAL",
+      "parentUuid": "b2e0dc3d_c2c42222",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_a84d42b7",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T01:15:58Z",
+      "side": 1,
+      "message": "On a similar note, failure to update the config should be reported back to the caller, right?\n\nI\u0027ve changed 3 locations that use \"count \u003d 500\" loop to return -ETIMEDOUT if the retry count is exhausted.",
       "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
