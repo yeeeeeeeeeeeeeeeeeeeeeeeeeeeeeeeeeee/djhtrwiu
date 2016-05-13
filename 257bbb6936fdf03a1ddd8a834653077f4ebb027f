@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "d242b02f_cd7aa076",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T00:18:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e0dc3d_8247baad",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2e0dc3d_624436a9",
         "filename": "drivers/clk/qcom/clk-rcg2.c",
         "patchSetId": 2
@@ -87,6 +105,24 @@
       "writtenOn": "2016-05-10T16:28:18Z",
       "side": 1,
       "message": "Why no error handling here if we have it elsewhere? Should we return 0 or previous rate or something instead of acting on garbage data? And we definitely want error messages here.",
+      "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d242b02f_2d6a44a6",
+        "filename": "drivers/clk/qcom/clk-rcg2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-13T00:18:45Z",
+      "side": 1,
+      "message": "I\u0027ve arbitrarily decide to return 0 here...I missed that you wanted an error message. Can we add that in a follow up patch? (TODO for Sreedhar)",
+      "parentUuid": "b2e0dc3d_42fad284",
       "revId": "257bbb6936fdf03a1ddd8a834653077f4ebb027f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
