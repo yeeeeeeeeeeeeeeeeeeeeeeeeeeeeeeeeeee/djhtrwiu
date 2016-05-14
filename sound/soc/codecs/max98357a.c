@@ -134,6 +134,18 @@ static struct snd_soc_dai_driver max98357a_dai_driver = {
 		.channels_min	= 1,
 		.channels_max	= 2,
 	},
+
+       .capture = {
+               .stream_name = "HiFi capture",
+               .channels_min = 2,
+               .channels_max = 2,
+               .rates = SNDRV_PCM_RATE_8000_96000,
+               .formats        = SNDRV_PCM_FMTBIT_S16 |
+                                 SNDRV_PCM_FMTBIT_S24 |
+                                 SNDRV_PCM_FMTBIT_S32,
+               .sig_bits = 20,
+       },
+
 	.ops    = &max98357a_dai_ops,
 };
 
