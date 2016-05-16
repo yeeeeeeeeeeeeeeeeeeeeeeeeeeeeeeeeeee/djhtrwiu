@@ -61,35 +61,24 @@ static int kbase_rk_power_on_callback(struct kbase_device *kbdev)
 
 	dev_dbg(kbdev->dev, "%s: powering on\n", __func__);
 
-	if (pm_runtime_enabled(kbdev->dev)) {
-		error = pm_runtime_get_sync(kbdev->dev);
-		if (error < 0) {
-			dev_err(kbdev->dev,
-				"failed to runtime resume device: %d\n",
-				error);
-			return error;
-		} else if (error == 1) {
-			/*
-			 * Let core know that the chip has not been
-			 * powered off, so we can save on re-initialization.
-			 */
-			ret = 0;
-		}
-	} else {
-		error = kbase_rk_rt_power_on_callback(kbdev);
-		if (error)
-			return error;
+	error = pm_runtime_get_sync(kbdev->dev);
+	if (error < 0 && error != -EACCES) {
+		dev_err(kbdev->dev,
+			"failed to runtime resume device: %d\n",
+			error);
+		return error;
+	} else if (error == 1) {
+		/*
+		 * Let core know that the chip has not been
+		 * powered off, so we can save on re-initialization.
+		 */
+		ret = 0;
 	}
 
 	error = clk_enable(kbase_rk->clk);
 	if (error) {
 		dev_err(kbdev->dev, "failed to enable clock: %d\n", error);
-
-		if (pm_runtime_enabled(kbdev->dev))
-			pm_runtime_put_sync(kbdev->dev);
-		else
-			kbase_rk_rt_power_off_callback(kbdev);
-
+		pm_runtime_put_sync(kbdev->dev);
 		return error;
 	}
 
@@ -116,12 +105,8 @@ static void kbase_rk_power_off_callback(struct kbase_device *kbdev)
 
 	clk_disable(kbase_rk->clk);
 
-	if (pm_runtime_enabled(kbdev->dev)) {
-		pm_runtime_mark_last_busy(kbdev->dev);
-		pm_runtime_put_autosuspend(kbdev->dev);
-	} else {
-		kbase_rk_rt_power_off_callback(kbdev);
-	}
+	pm_runtime_mark_last_busy(kbdev->dev);
+	pm_runtime_put_autosuspend(kbdev->dev);
 }
 
 static int kbase_rk_power_runtime_init_callback(
