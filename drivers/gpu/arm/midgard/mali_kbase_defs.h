@@ -1062,6 +1062,10 @@ struct kbase_device {
 	 */
 	struct bus_logger_client *buslogger;
 #endif
+	int (*orig_prepare)(struct device *dev);
+	void (*orig_complete)(struct device *dev);
+	bool skip_suspend;
+
 	/* Boolean indicating if an IRQ flush during reset is in progress. */
 	bool irq_reset_flush;
 };

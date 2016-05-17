@@ -3581,6 +3581,8 @@ static const struct attribute_group kbase_attr_group = {
 };
 
 static int kbase_common_device_remove(struct kbase_device *kbdev);
+static int kbase_device_prepare(struct device *dev);
+static void kbase_device_complete(struct device *dev);
 
 static int kbase_platform_device_probe(struct platform_device *pdev)
 {
@@ -3727,6 +3729,20 @@ static int kbase_platform_device_probe(struct platform_device *pdev)
 
 	bl_core_set_threshold(kbdev->buslogger, 1024*1024*1024);
 #endif
+
+	/*
+	 * HACK: front/tail patch prepare/complete to get a chance to run
+	 * before power domains.  If we've got pm domains (like genpd) they
+	 * will eat all of our suspend/resume callbacks.  We actually need to
+	 * be called _before_ genpd even get the prepare(), so
+	 */
+	if (kbdev->dev->pm_domain) {
+		kbdev->orig_prepare = kbdev->dev->pm_domain->ops.prepare;
+		kbdev->orig_complete = kbdev->dev->pm_domain->ops.complete;
+		kbdev->dev->pm_domain->ops.prepare = kbase_device_prepare;
+		kbdev->dev->pm_domain->ops.complete = kbase_device_complete;
+	}
+
 	return 0;
 
 #ifdef CONFIG_MALI_FPGA_BUS_LOGGER
@@ -3854,6 +3870,9 @@ static int kbase_device_suspend(struct device *dev)
 {
 	struct kbase_device *kbdev = to_kbase_device(dev);
 
+	if (WARN_ON(kbdev->skip_suspend))
+		return 0;
+
 	if (!kbdev)
 		return -ENODEV;
 
@@ -3878,6 +3897,9 @@ static int kbase_device_resume(struct device *dev)
 {
 	struct kbase_device *kbdev = to_kbase_device(dev);
 
+	if (WARN_ON(kbdev->skip_suspend))
+		return 0;
+
 	if (!kbdev)
 		return -ENODEV;
 
@@ -3888,6 +3910,53 @@ static int kbase_device_resume(struct device *dev)
 	devfreq_resume_device(kbdev->devfreq);
 #endif
 	return 0;
+}
+
+static int kbase_device_prepare(struct device *dev)
+{
+	struct kbase_device *kbdev = to_kbase_device(dev);
+	int ret;
+
+	/*
+	 * Call the suspend callback manually _before_ we call through
+	 * to the original power domain call.  This makes sure all our
+	 * threads are in a quiescent state before the power domains start
+	 * making decisions about what to do.
+	 */
+	ret = kbase_device_suspend(dev);
+	if (ret)
+		return ret;
+
+	/*
+	 * We don't expect our normal suspend code to be called (we should be
+	 * making ourselves quiescent and then Runtime PM should take care
+	 * of things), but just in case it does let's keep track.
+	 *
+	 * Do this right away in case something in the orig_prepare could
+	 * possibly cause suspend to be called again (not expected).
+	 */
+	kbdev->skip_suspend = true;
+
+	/* Call the power domain's prepare call */
+	ret = kbdev->orig_prepare(dev);
+	if (ret) {
+		/* Upon failure, undo above */
+		kbdev->skip_suspend = false;
+		kbase_device_resume(dev);
+	}
+	return ret;
+}
+
+static void kbase_device_complete(struct device *dev)
+{
+	struct kbase_device *kbdev = to_kbase_device(dev);
+	int ret;
+
+	/* This is the opposite of our front patching in kbase_device_prepare */
+	kbdev->orig_complete(dev);
+	kbdev->skip_suspend = false;
+	ret = kbase_device_resume(dev);
+	WARN_ON(ret);
 }
 
 /** Runtime suspend callback from the OS.
