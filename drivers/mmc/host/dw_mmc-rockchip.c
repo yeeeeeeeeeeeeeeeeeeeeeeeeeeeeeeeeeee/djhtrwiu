@@ -174,6 +174,10 @@ static int dw_mci_rk3288_execute_tuning(struct dw_mci_slot *slot, u32 opcode)
 		clk_set_phase(priv->sample_clk, TUNING_ITERATION_TO_PHASE(i));
 
 		v = !mmc_send_tuning(mmc, opcode, NULL);
+		if (v) v = !mmc_send_tuning(mmc, opcode, NULL);
+		if (v) v = !mmc_send_tuning(mmc, opcode, NULL);
+		if (v) v = !mmc_send_tuning(mmc, opcode, NULL);
+		if (v) v = !mmc_send_tuning(mmc, opcode, NULL);
 
 		if (i == 0)
 			first_v = v;
@@ -194,7 +198,7 @@ static int dw_mci_rk3288_execute_tuning(struct dw_mci_slot *slot, u32 opcode)
 			 * one since testing bad phases is slow.  Skip
 			 * 20 degrees.
 			 */
-			i += DIV_ROUND_UP(20 * NUM_PHASES, 360);
+			i++;
 
 			/* Always test the last one */
 			if (i >= NUM_PHASES)
@@ -235,14 +239,14 @@ static int dw_mci_rk3288_execute_tuning(struct dw_mci_slot *slot, u32 opcode)
 			longest_range = i;
 		}
 
-		dev_dbg(host->dev, "Good phase range %d-%d (%d len)\n",
+		dev_info(host->dev, "Good phase range %d-%d (%d len)\n",
 			TUNING_ITERATION_TO_PHASE(ranges[i].start),
 			TUNING_ITERATION_TO_PHASE(ranges[i].end),
 			len
 		);
 	}
 
-	dev_dbg(host->dev, "Best phase range %d-%d (%d len)\n",
+	dev_info(host->dev, "Best phase range %d-%d (%d len)\n",
 		TUNING_ITERATION_TO_PHASE(ranges[longest_range].start),
 		TUNING_ITERATION_TO_PHASE(ranges[longest_range].end),
 		longest_range_len
