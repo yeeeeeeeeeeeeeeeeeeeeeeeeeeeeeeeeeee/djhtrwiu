@@ -2394,6 +2394,10 @@ static irqreturn_t dw_mci_interrupt(int irq, void *dev_id)
 			del_timer(&host->cmd11_timer);
 		}
 
+		if (pending & SDMMC_INT_HLE) {
+			dev_info(host->dev, "HLE ERROR!\n");
+		}
+
 		if (pending & DW_MCI_CMD_ERROR_FLAGS) {
 			mci_writel(host, RINTSTS, DW_MCI_CMD_ERROR_FLAGS);
 			host->cmd_status = pending;
