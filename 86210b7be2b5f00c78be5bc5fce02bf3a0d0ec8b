@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1716fa8f_2ec46b20",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2016-05-18T03:03:34Z",
+      "side": 1,
+      "message": "This is just a power amplifier that doesn\u0027t seem to have a configuration interface, certainly not one that is mapped in the SoCs address space, does it?!",
+      "revId": "86210b7be2b5f00c78be5bc5fce02bf3a0d0ec8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
