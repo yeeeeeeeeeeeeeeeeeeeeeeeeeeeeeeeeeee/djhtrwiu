@@ -16,6 +16,24 @@
       "revId": "86210b7be2b5f00c78be5bc5fce02bf3a0d0ec8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_8e92bf64",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-18T16:46:31Z",
+      "side": 1,
+      "message": "You are right olaf, it doesnt need to be mapped to SoC\u0027s address space. \nmax98357a: max98357a@0 { should work as well.",
+      "parentUuid": "1716fa8f_2ec46b20",
+      "revId": "86210b7be2b5f00c78be5bc5fce02bf3a0d0ec8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
