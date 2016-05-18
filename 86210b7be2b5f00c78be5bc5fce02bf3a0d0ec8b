@@ -34,6 +34,24 @@
       "revId": "86210b7be2b5f00c78be5bc5fce02bf3a0d0ec8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_31684b0e",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000047
+      },
+      "writtenOn": "2016-05-18T22:08:19Z",
+      "side": 1,
+      "message": "Then, yet again, this is in the wrong part of the device tree. If this is an i2c device, then it needs to be located on the i2c bus.\n\nIf it\u0027s not an addressable device then it\u0027s a little trickier, I suggest placing it under the sound complex somewhere. Do you even need to bind a driver to it if it\u0027s not a piece of hardware that can be programmed? Or, if it can be programmed/controlled, then the DT entry should be on the bus over which it is controlled.",
+      "parentUuid": "1716fa8f_8e92bf64",
+      "revId": "86210b7be2b5f00c78be5bc5fce02bf3a0d0ec8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
