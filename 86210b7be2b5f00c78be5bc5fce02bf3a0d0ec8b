@@ -52,6 +52,24 @@
       "revId": "86210b7be2b5f00c78be5bc5fce02bf3a0d0ec8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1716fa8f_e700b19f",
+        "filename": "arch/arm/boot/dts/qcom-ipq4019-gale.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1146134
+      },
+      "writtenOn": "2016-05-19T02:27:46Z",
+      "side": 1,
+      "message": "This is gale board specific dts file and the change is for the Maxim codec. Currently  , there is no sound specific structure where we can put this. It used to be all the sound specific structure in another dts [audio-dts] but to minimize, we brought in all in to two CL\u0027s.",
+      "parentUuid": "1716fa8f_31684b0e",
+      "revId": "86210b7be2b5f00c78be5bc5fce02bf3a0d0ec8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
