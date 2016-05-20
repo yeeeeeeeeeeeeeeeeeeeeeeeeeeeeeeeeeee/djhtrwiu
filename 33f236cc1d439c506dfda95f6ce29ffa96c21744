@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "37793e74_76f250aa",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 13697,
+      "author": {
+        "id": 1130294
+      },
+      "writtenOn": "2016-05-20T05:57:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7de225a_4bfec546",
+      "range": {
+        "startLine": 13697,
+        "startChar": 22,
+        "endLine": 13697,
+        "endChar": 32
+      },
+      "revId": "33f236cc1d439c506dfda95f6ce29ffa96c21744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7de225a_6b01812c",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2016-05-19T09:00:52Z",
       "side": 1,
       "message": "You can use pipe_config-\u003epipe_bpp instead of 4",
+      "range": {
+        "startLine": 13709,
+        "startChar": 1,
+        "endLine": 13709,
+        "endChar": 3
+      },
+      "revId": "33f236cc1d439c506dfda95f6ce29ffa96c21744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37793e74_9627ec10",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 13709,
+      "author": {
+        "id": 1130294
+      },
+      "writtenOn": "2016-05-20T05:57:53Z",
+      "side": 1,
+      "message": "used fb-\u003ebits_per_pixel",
+      "parentUuid": "d7de225a_6b01812c",
       "range": {
         "startLine": 13709,
         "startChar": 1,
