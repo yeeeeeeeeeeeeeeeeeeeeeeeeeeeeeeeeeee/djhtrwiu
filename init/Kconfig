@@ -28,6 +28,9 @@ config BUILDTIME_EXTABLE_SORT
 
 menu "General setup"
 
+config CHROMEOS_UNSUPPORTED
+	bool
+
 config BROKEN
 	bool
 
