@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "bc9c332b_e17ae2a8",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-23T21:00:06Z",
+      "side": 1,
+      "message": "while we are touching this code, can the two conditionals please be combined into one if/writel statement:\n    fifo_flags \u003d opflags \u0026 (QUP_IN_SVC_FLAG | QUP_OUT_SVC_FLAG);\n\n    if (fifo_flags)\n        writel(fifo_flags, qup-\u003ebase + QUP_OPERATIONAL);",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 56
+      },
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_5e1cd16c",
         "filename": "drivers/i2c/busses/i2c-qup.c",
         "patchSetId": 1
@@ -31,6 +54,69 @@
       "side": 1,
       "message": "QUP_MX_INPUT_DONE will be set after successful data RX transfer Otherwise the error will set in the QUP and the control will directly reach to done block from line# 231.\n\n/* Reset the QUP State in case of error */\nif (qup_err || bus_err) {\n\twritel(QUP_RESET_STATE, qup-\u003ebase + QUP_STATE);\n\tgoto done;\n}",
       "parentUuid": "bc9c332b_5e1cd16c",
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_8100bef5",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-23T21:00:06Z",
+      "side": 1,
+      "message": "Will these assignments clobber previous errors that might not have been handled yet? I\u0027m looking at uses of qup_err in qup_i2c_bam_do_xfer() after the wait_for_completion() call.\n\nif RX and TX commands are running asynchronously, then completion events for one can clobber errors for the other, right?\n\nOr are all transfers serialized in qup_i2c_bam_do_xfer() and thus guaranteeing the qup_err is \"consumed\" before the next interrupt can arrive?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 24
+      },
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_e13c22af",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-23T21:00:06Z",
+      "side": 1,
+      "message": "qup-\u003eis_cur_rx \u003d msg-\u003eflags \u0026 I2C_M_RD;\nif (!qup-\u003eis_cur_rx)\n    data_len \u003d qup_i2c_get_data_len(qup);\n\n\nAnd the comment is just confusing. Maybe:\n   /* data length tag is used only for TX traffic */\n\nI don\u0027t know the right terminology for I2C but I\u0027m pretty sure this comment could make sense.",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 2
+      },
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc9c332b_04a91c31",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2016-05-23T21:00:06Z",
+      "side": 1,
+      "message": "sorry...it\u0027s not obvious to me: Why is this being cleared here? Won\u0027t this get set again for every IO in qup_i2c_issue_xfer_v2()",
       "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
