@@ -16,6 +16,24 @@
       "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbe3b92_69900557",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1152440
+      },
+      "writtenOn": "2016-05-23T18:49:03Z",
+      "side": 1,
+      "message": "QUP_MX_INPUT_DONE will be set after successful data RX transfer Otherwise the error will set in the QUP and the control will directly reach to done block from line# 231.\n\n/* Reset the QUP State in case of error */\nif (qup_err || bus_err) {\n\twritel(QUP_RESET_STATE, qup-\u003ebase + QUP_STATE);\n\tgoto done;\n}",
+      "parentUuid": "bc9c332b_5e1cd16c",
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
