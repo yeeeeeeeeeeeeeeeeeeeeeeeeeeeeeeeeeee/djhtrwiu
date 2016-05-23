@@ -60,6 +60,29 @@
     },
     {
       "key": {
+        "uuid": "bc9c332b_afa84185",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-23T21:35:35Z",
+      "side": 1,
+      "message": "Hmm, as far as I can see we do not run reads and writes simultaneously (each message waits for completion to be signaled) and we have only one thread executing qup_i2c_xfer_v2() (which is adapter-\u003ealgo-\u003emaster_xfer and which is protected by i2c_lock_adapter()).\n\nSo why would we be signalling writes ahead of reads?",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 26
+      },
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_8100bef5",
         "filename": "drivers/i2c/busses/i2c-qup.c",
         "patchSetId": 1
