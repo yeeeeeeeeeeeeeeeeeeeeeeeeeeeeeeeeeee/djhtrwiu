@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "9ccccf7e_028ceaea",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-05-24T17:39:56Z",
+      "side": 1,
+      "message": "I see. Can we do away with the is_cur_rx flag inad instead do:\n\nif ((qup-\u003emsg-\u003eflags \u0026 I2C_M_RD) \u0026\u0026 !(opflags \u0026 QUP_MX_INPUT_DONE))\n        signal_complete \u003d false;\n\n?",
+      "parentUuid": "7cbe3b92_09b2a9a2",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 26
+      },
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_8100bef5",
         "filename": "drivers/i2c/busses/i2c-qup.c",
         "patchSetId": 1
