@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7cbe3b92_49b8a184",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1152440
+      },
+      "writtenOn": "2016-05-24T16:11:46Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bc9c332b_e17ae2a8",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 56
+      },
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_5e1cd16c",
         "filename": "drivers/i2c/busses/i2c-qup.c",
         "patchSetId": 1
@@ -83,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7cbe3b92_09b2a9a2",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1152440
+      },
+      "writtenOn": "2016-05-24T16:11:46Z",
+      "side": 1,
+      "message": "I2C QUP uses tags i.e commands. For read also, I2C commands(slave address, data length) need to be written to Write FIFO. It will be used internally by QUP and it will not perform any I2C write transaction on the bus.\n\nSo this write interrupt will be generated once QUP will consume all command bytes. QUP controller will start the READ transactions on bus and once it reads all the required number of bytes then it will generate READ interrupt.",
+      "parentUuid": "bc9c332b_afa84185",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 26
+      },
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_8100bef5",
         "filename": "drivers/i2c/busses/i2c-qup.c",
         "patchSetId": 1
@@ -94,6 +142,30 @@
       "writtenOn": "2016-05-23T21:00:06Z",
       "side": 1,
       "message": "Will these assignments clobber previous errors that might not have been handled yet? I\u0027m looking at uses of qup_err in qup_i2c_bam_do_xfer() after the wait_for_completion() call.\n\nif RX and TX commands are running asynchronously, then completion events for one can clobber errors for the other, right?\n\nOr are all transfers serialized in qup_i2c_bam_do_xfer() and thus guaranteeing the qup_err is \"consumed\" before the next interrupt can arrive?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 24
+      },
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbe3b92_0948697b",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1152440
+      },
+      "writtenOn": "2016-05-24T16:11:46Z",
+      "side": 1,
+      "message": "Please refer my previous comment. This write is just a command for generating the read transactions over bus.\n\nBAM transactions are different and only error interrupt will be handled by this QUP ISR. In BAM, this this won\u0027t happen since QUP_BAM_INPUT_EOT tag is being used there which will take care of this condition",
+      "parentUuid": "bc9c332b_8100bef5",
       "range": {
         "startLine": 250,
         "startChar": 0,
@@ -129,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "7cbe3b92_89a53956",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1152440
+      },
+      "writtenOn": "2016-05-24T16:11:46Z",
+      "side": 1,
+      "message": "Done. Changed the comment also",
+      "parentUuid": "bc9c332b_e13c22af",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 2
+      },
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc9c332b_04a91c31",
         "filename": "drivers/i2c/busses/i2c-qup.c",
         "patchSetId": 1
@@ -140,6 +236,24 @@
       "writtenOn": "2016-05-23T21:00:06Z",
       "side": 1,
       "message": "sorry...it\u0027s not obvious to me: Why is this being cleared here? Won\u0027t this get set again for every IO in qup_i2c_issue_xfer_v2()",
+      "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbe3b92_e9a8752f",
+        "filename": "drivers/i2c/busses/i2c-qup.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1152440
+      },
+      "writtenOn": "2016-05-24T16:11:46Z",
+      "side": 1,
+      "message": "This will be set for every IO for FIFO mode. This is only used for FIFO mode which will be used for any transaction less than FIFO size(32). We are clearing this since next transaction may be DMA transfer for which we want to set this flag in false state. Also, this QUP driver can be configured to use V1 tags for legacy hardware and the same ISR will be used.",
+      "parentUuid": "bc9c332b_04a91c31",
       "revId": "9ef06091dcf61170ee84233913a39605c3cf6777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
