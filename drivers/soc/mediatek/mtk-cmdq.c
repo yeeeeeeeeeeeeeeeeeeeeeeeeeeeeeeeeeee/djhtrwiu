@@ -608,6 +608,8 @@ static int cmdq_task_wait_and_release(struct cmdq_task *task)
 
 	if (cmdq->suspending && task->task_state == TASK_STATE_KILLED) {
 		spin_unlock_irqrestore(&cmdq->exec_lock, flags);
+		clk_disable_unprepare(cmdq->clock);
+		atomic_dec(&cmdq->thread_usage);
 		return 0;
 	}
 
@@ -620,8 +622,7 @@ static int cmdq_task_wait_and_release(struct cmdq_task *task)
 	/* release regardless of success or not */
 	clk_disable_unprepare(cmdq->clock);
 	atomic_dec(&cmdq->thread_usage);
-	if (!(task->cmdq->suspending && task->task_state == TASK_STATE_KILLED))
-		cmdq_task_release(task);
+	cmdq_task_release(task);
 
 	return err;
 }
