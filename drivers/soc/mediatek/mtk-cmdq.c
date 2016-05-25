@@ -490,6 +490,17 @@ static int cmdq_task_handle_error_result(struct cmdq_task *task)
 	/* suspend HW thread to ensure consistency */
 	WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
 
+	/* ISR has handled this error task */
+	if (task->task_state == TASK_STATE_ERROR) {
+		next_task = list_first_entry_or_null(&thread->task_busy_list,
+				struct cmdq_task, list_entry);
+		if (next_task) /* move to next task */
+			cmdq_thread_writel(thread, next_task->mva_base,
+					   CMDQ_THR_CURR_ADDR);
+		cmdq_thread_resume(thread);
+		return -ECANCELED;
+	}
+
 	/*
 	 * Save next_task and prev_task in advance
 	 * since cmdq_handle_error_done will remove list_entry.
