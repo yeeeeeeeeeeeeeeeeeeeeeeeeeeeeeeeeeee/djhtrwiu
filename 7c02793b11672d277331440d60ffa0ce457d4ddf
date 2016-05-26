@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dc51e7a9_06a51bc1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-05-26T07:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_3f4e232d",
+      "revId": "7c02793b11672d277331440d60ffa0ce457d4ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_9f3c1780",
         "filename": "drivers/mfd/cros_ec_lpc.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2016-05-25T16:25:44Z",
       "side": 1,
       "message": "Can you drop this message ? ENODEV usually fails silently to avoid boot noise.",
+      "revId": "7c02793b11672d277331440d60ffa0ce457d4ddf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_26aa9793",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-05-26T07:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_9f3c1780",
       "revId": "7c02793b11672d277331440d60ffa0ce457d4ddf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
