@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_926e4182",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13768,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-05-26T21:45:19Z",
+      "side": 1,
+      "message": "nit: wrong indentation",
+      "revId": "5a439ce9179593e4d8d0b81b3b0c892f7104aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_ad2762fc",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13774,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-05-26T21:45:19Z",
+      "side": 1,
+      "message": "hmm, are you reimplementing a worse i915_gem_object_get_pages()?",
+      "revId": "5a439ce9179593e4d8d0b81b3b0c892f7104aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc51e7a9_f258e5ef",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13794,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-05-26T21:45:19Z",
+      "side": 1,
+      "message": "nit: kernel style requires braces on both sides of an else if at least one side requires braces",
+      "revId": "5a439ce9179593e4d8d0b81b3b0c892f7104aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
