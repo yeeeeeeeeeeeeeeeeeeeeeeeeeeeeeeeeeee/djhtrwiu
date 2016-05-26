@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc51e7a9_f93450e9",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-05-26T13:58:45Z",
+      "side": 1,
+      "message": "Sorry, didn\u0027t notice this added include earlier.\nWhy does the driver now need io.h ?",
+      "revId": "fa5a5419e6f2210e72e3203aaf6b177784a0a83d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
