@@ -16,8 +16,6 @@
 #include <linux/pwm.h>
 #include <linux/slab.h>
 
-#define EC_PWM_MAX_DUTY	100
-
 /**
  * struct cros_ec_pwm_device - Driver data for EC PWM
  *
@@ -38,7 +36,7 @@ static inline struct cros_ec_pwm_device *pwm_to_cros_ec_pwm(struct pwm_chip *c)
 
 static int cros_ec_pwm_set_duty(struct cros_ec_pwm_device *ec_pwm,
 				   struct pwm_device *pwm,
-				   uint8_t duty)
+				   uint16_t duty)
 {
 	struct cros_ec_device *ec = ec_pwm->ec;
 	struct ec_params_pwm_set_duty *params;
