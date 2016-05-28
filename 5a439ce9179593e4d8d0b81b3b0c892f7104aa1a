@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5cd1778b_68d70303",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13768,
+      "author": {
+        "id": 1130294
+      },
+      "writtenOn": "2016-05-28T08:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_926e4182",
+      "revId": "5a439ce9179593e4d8d0b81b3b0c892f7104aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_ad2762fc",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5cd1778b_48d4bffc",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13774,
+      "author": {
+        "id": 1130294
+      },
+      "writtenOn": "2016-05-28T08:24:56Z",
+      "side": 1,
+      "message": "Done. Used i915_gem_object_set_to_gtt_domain() which calls i915_gem_object_get_pages().",
+      "parentUuid": "dc51e7a9_ad2762fc",
+      "revId": "5a439ce9179593e4d8d0b81b3b0c892f7104aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc51e7a9_f258e5ef",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2016-05-26T21:45:19Z",
       "side": 1,
       "message": "nit: kernel style requires braces on both sides of an else if at least one side requires braces",
+      "revId": "5a439ce9179593e4d8d0b81b3b0c892f7104aa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_a8ff3b74",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13794,
+      "author": {
+        "id": 1130294
+      },
+      "writtenOn": "2016-05-28T08:24:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc51e7a9_f258e5ef",
       "revId": "5a439ce9179593e4d8d0b81b3b0c892f7104aa1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
