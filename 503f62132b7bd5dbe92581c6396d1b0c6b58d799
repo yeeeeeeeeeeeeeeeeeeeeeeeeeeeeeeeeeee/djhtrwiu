@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cd1778b_0b2761fe",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-31T06:13:35Z",
+      "side": 1,
+      "message": "and remove the \"rev1\" from the model name.",
+      "range": {
+        "startLine": 19,
+        "startChar": 23,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "503f62132b7bd5dbe92581c6396d1b0c6b58d799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cd1778b_2b2a25c8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-elm-rev2.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-05-31T06:13:35Z",
+      "side": 1,
+      "message": "Are there no changes?\nThen I think you can just add this to the list of compatibles in mt8173-elm-rev1.dts",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 31
+      },
+      "revId": "503f62132b7bd5dbe92581c6396d1b0c6b58d799",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
