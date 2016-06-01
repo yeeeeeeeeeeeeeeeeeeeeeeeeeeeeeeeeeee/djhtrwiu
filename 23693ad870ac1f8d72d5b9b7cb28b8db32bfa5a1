@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d97ad9a9_fa94c159",
+        "filename": "drivers/net/wireless/bcmdhd/dhd_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-06-01T19:14:25Z",
+      "side": 0,
+      "message": "Were these intentional reverts? Why don\u0027t we need these checks anymore?",
+      "range": {
+        "startLine": 1531,
+        "startChar": 0,
+        "endLine": 1544,
+        "endChar": 20
+      },
+      "revId": "23693ad870ac1f8d72d5b9b7cb28b8db32bfa5a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
