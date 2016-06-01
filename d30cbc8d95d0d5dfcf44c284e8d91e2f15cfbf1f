@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19af1163_0cae3ba5",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 13731,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T06:39:46Z",
+      "side": 1,
+      "message": "is there a cleaner way than making this static? For example in the state?",
+      "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_acc9278c",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 13742,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T06:39:46Z",
+      "side": 1,
+      "message": "this is a little dangerous, if you pass prev_x \u003e\u003d 0 the first time you free an uninitialized pointer.",
+      "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_ec94ff59",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 13778,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T06:39:46Z",
+      "side": 1,
+      "message": "same thing here, using static state isn\u0027t the best idea, especially when you have multiple monitors.",
+      "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_ccd2633d",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 13809,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T06:39:46Z",
+      "side": 1,
+      "message": "isn\u0027t that branch only supposed to run on cherryview? It seems like this would break other platforms if crtc_prev_x is \u003c0 by default.",
+      "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19af1163_eccf1f90",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 13838,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-01T06:39:46Z",
+      "side": 1,
+      "message": "same here, except it doesn\u0027t have the side effect of breaking other platforms",
+      "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
