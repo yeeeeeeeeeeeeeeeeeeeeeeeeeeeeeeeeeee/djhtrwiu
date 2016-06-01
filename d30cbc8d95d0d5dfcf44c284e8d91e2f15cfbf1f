@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_45008aa6",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 13731,
+      "author": {
+        "id": 1130294
+      },
+      "writtenOn": "2016-06-01T09:54:45Z",
+      "side": 1,
+      "message": "Done. Will use intel_plane_state struct for buffer",
+      "parentUuid": "19af1163_0cae3ba5",
+      "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_acc9278c",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2016-06-01T06:39:46Z",
       "side": 1,
       "message": "this is a little dangerous, if you pass prev_x \u003e\u003d 0 the first time you free an uninitialized pointer.",
+      "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_650586b5",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 13742,
+      "author": {
+        "id": 1130294
+      },
+      "writtenOn": "2016-06-01T09:54:45Z",
+      "side": 1,
+      "message": "Since buffer will be NULL the first time free will not happen. \nBut now changing code to use intel_plane_state to keep cursor image, so will allocate the memory once at intel_prepare_plane_fb",
+      "parentUuid": "19af1163_acc9278c",
       "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_050a92c4",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 13778,
+      "author": {
+        "id": 1130294
+      },
+      "writtenOn": "2016-06-01T09:54:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19af1163_ec94ff59",
+      "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_ccd2633d",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 7
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "f9a95d5f_250f8ed5",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 13809,
+      "author": {
+        "id": 1130294
+      },
+      "writtenOn": "2016-06-01T09:54:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19af1163_ccd2633d",
+      "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19af1163_eccf1f90",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 7
@@ -81,6 +153,24 @@
       "writtenOn": "2016-06-01T06:39:46Z",
       "side": 1,
       "message": "same here, except it doesn\u0027t have the side effect of breaking other platforms",
+      "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9a95d5f_c5f31af4",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 13838,
+      "author": {
+        "id": 1130294
+      },
+      "writtenOn": "2016-06-01T09:54:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19af1163_eccf1f90",
       "revId": "d30cbc8d95d0d5dfcf44c284e8d91e2f15cfbf1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
