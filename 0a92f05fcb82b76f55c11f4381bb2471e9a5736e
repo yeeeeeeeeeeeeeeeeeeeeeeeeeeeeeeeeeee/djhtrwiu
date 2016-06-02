@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79364dc9_d2107aa1",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-02T22:59:52Z",
+      "side": 1,
+      "message": "None of the gru boards expose HDMI.  Do you need this on for some reason, or can we leave it off?\n\nAlso: I\u0027d presume that rk3399 doesn\u0027t have both DW_HDMI and INNO_HDMI.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "0a92f05fcb82b76f55c11f4381bb2471e9a5736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
