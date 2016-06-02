@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79364dc9_8f47b946",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 8
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-02T22:21:05Z",
+      "side": 1,
+      "message": "Please sort alphabetically with other items up above.",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 2
+      },
+      "revId": "aa669cc482331d77cd520fac4c15974b7d81c65b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
