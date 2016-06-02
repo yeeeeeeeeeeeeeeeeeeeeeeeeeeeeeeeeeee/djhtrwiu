@@ -16,6 +16,24 @@
       "revId": "d1942c3d8f7c571aa8c3ba3b6312113b8abde3a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d5512a_f6d7a007",
+        "filename": "drivers/gpu/drm/tegra/dc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-02T01:05:30Z",
+      "side": 0,
+      "message": "Just because they\u0027re not used in tegradrm driver. I can keep them if you want.",
+      "parentUuid": "d97ad9a9_6e8a3328",
+      "revId": "d1942c3d8f7c571aa8c3ba3b6312113b8abde3a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

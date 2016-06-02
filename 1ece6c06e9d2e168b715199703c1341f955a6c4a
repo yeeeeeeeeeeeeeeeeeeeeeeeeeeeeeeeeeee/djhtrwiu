@@ -16,6 +16,24 @@
       "revId": "1ece6c06e9d2e168b715199703c1341f955a6c4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19d5512a_16be9cb9",
+        "filename": "drivers/gpu/drm/tegra/dc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1001463
+      },
+      "writtenOn": "2016-06-02T01:05:30Z",
+      "side": 1,
+      "message": "Sure, this switch is stupid. thanks.",
+      "parentUuid": "d97ad9a9_6e3473e9",
+      "revId": "1ece6c06e9d2e168b715199703c1341f955a6c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
