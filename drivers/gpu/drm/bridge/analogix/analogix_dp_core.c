@@ -39,6 +39,52 @@ struct bridge_init {
 	struct device_node *node;
 };
 
+#include <linux/debugfs.h>
+#define DP_DEBUG_ENTRY(name) \
+static int dp_##name##_debugfs_open(struct inode *inode, struct file *file) \
+{ \
+        return single_open(file, dp_##name##_debugfs_show, inode->i_private); \
+} \
+\
+static const struct file_operations dp_##name##_debugfs_fops = { \
+        .owner = THIS_MODULE, \
+        .open = dp_##name##_debugfs_open, \
+        .read = seq_read, \
+        .write = dp_##name##_write,     \
+        .llseek = seq_lseek, \
+        .release = single_release, \
+}
+
+static int dp_psr_debugfs_show(struct seq_file *s, void *v)
+{
+        struct analogix_dp_device *dp = s->private;
+        unsigned int aux_addr;
+        unsigned char val;
+
+        aux_addr = 0x2008;
+        analogix_dp_read_byte_from_dpcd(dp, aux_addr, &val);
+
+	if (val == 0x00)
+		dev_info(dp->dev, "0h = PSR_State 0: Sink device PSR inactive state.\n");
+	else if (val == 0x02)
+		dev_info(dp->dev, "2h = PSR_State 2: Sink device PSR active - display from RFB\n");
+	else
+		dev_info(dp->dev, "Abnormal PSR status %x, please reference <eDP_1.4a> Page 148\n", val);
+
+        return 0;
+}
+
+static ssize_t dp_psr_write(struct file *file, const char __user *buf,
+                            size_t count, loff_t *ppos)
+{
+        struct analogix_dp_device *dp = ((struct seq_file *)file->private_data)->private;
+
+        dev_info(dp->dev, "Error, not support write");
+        return count;
+}
+
+DP_DEBUG_ENTRY(psr);
+
 static void analogix_dp_init_dp(struct analogix_dp_device *dp)
 {
 	analogix_dp_reset(dp);
@@ -1520,6 +1566,16 @@ int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 		drm_encoder_cleanup(dp->encoder);
 		goto err_disable_pm_runtime;
 	}
+
+{
+        struct dentry *debugfs_dir;
+
+        debugfs_dir = debugfs_create_dir("edp", NULL);
+        if (IS_ERR(debugfs_dir))
+                dev_err(dp->dev, "failed to create debugfs dir for edp!\n");
+        debugfs_create_file("psr", S_IRUSR, debugfs_dir,
+                            dp, &dp_psr_debugfs_fops);
+}
 
 	return 0;
 

@@ -112,10 +112,15 @@ static void analogix_dp_psr_work(struct work_struct *work)
 	}
 
 	spin_lock_irqsave(&dp->psr_lock, flags);
-	if (dp->psr_state == EDP_VSC_PSR_STATE_ACTIVE)
+
+	if (dp->psr_state == EDP_VSC_PSR_STATE_ACTIVE) {
+		dev_info(dp->dev, "eDP-Rockchip enable PSR\n");
 		analogix_dp_enable_psr(dp->dev);
-	else
+	} else {
+		dev_info(dp->dev, "eDP-Rockchip disable PSR\n");
 		analogix_dp_disable_psr(dp->dev);
+	}
+
 	spin_unlock_irqrestore(&dp->psr_lock, flags);
 }
 
