@@ -16,6 +16,24 @@
       "revId": "dd6ee63095896cf5514c7c7055ebff0924725e29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_d61e24ac",
+        "filename": "Documentation/devicetree/bindings/phy/phy-rockchip-inno-usb2.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1156194
+      },
+      "writtenOn": "2016-06-03T04:50:08Z",
+      "side": 1,
+      "message": "They are should be required propeties since they will be used for deciding devices or host in otg phy driver, that is the only way.\n\nActually, I did not add them in patches v1, however, from Heiko\u0027s upstream comments, \"if the interrupt is part of the hardware it can be part of the binding, independent of the driver...\", so I added them in v2.\n\nwhat is more, we plan to support both otg and host in the driver, unfortunately, the otg driver is not ready yet. so we reserve some spaces for otg supporting.",
+      "parentUuid": "79364dc9_b275c685",
+      "revId": "dd6ee63095896cf5514c7c7055ebff0924725e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
