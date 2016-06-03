@@ -22,6 +22,30 @@
       "revId": "0a92f05fcb82b76f55c11f4381bb2471e9a5736e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "266d9211_16325c49",
+        "filename": "chromeos/config/arm64/chromiumos-rockchip64.flavour.config",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118006
+      },
+      "writtenOn": "2016-06-03T01:49:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79364dc9_d2107aa1",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "0a92f05fcb82b76f55c11f4381bb2471e9a5736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
