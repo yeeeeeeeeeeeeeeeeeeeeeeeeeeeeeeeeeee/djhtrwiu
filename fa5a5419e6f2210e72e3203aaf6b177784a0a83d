@@ -16,6 +16,24 @@
       "revId": "fa5a5419e6f2210e72e3203aaf6b177784a0a83d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2644b287_3ed64963",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-03T01:28:34Z",
+      "side": 1,
+      "message": "merging oversight.\nDone.",
+      "parentUuid": "dc51e7a9_f93450e9",
+      "revId": "fa5a5419e6f2210e72e3203aaf6b177784a0a83d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
