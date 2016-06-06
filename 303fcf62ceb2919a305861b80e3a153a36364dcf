@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3610821_73f800f0",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-06T20:32:10Z",
+      "side": 1,
+      "message": "Is it OK that this is still hacked out as a fixed regulator? That\u0027s going away now (this is landing):\n\nhttps://chromium-review.googlesource.com/#/c/348052/\n\nbut until then, does Mali actually handle this sanely?\n\nPerhaps this should be rebased/retested once the PWM regulators are actually enabled?",
+      "range": {
+        "startLine": 484,
+        "startChar": 17,
+        "endLine": 484,
+        "endChar": 26
+      },
+      "revId": "303fcf62ceb2919a305861b80e3a153a36364dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3610821_13dc2c80",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-06T20:32:10Z",
+      "side": 1,
+      "message": "Note this hack",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 2
+      },
+      "revId": "303fcf62ceb2919a305861b80e3a153a36364dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
