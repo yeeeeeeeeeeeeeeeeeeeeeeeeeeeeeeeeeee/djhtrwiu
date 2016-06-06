@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63677c0f_78d9a167",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-06-06T16:43:40Z",
+      "side": 1,
+      "message": "Looks like CL:349067 is going to go first. Gary agree?",
+      "revId": "4d177d215a3942b5a80a8d2bf126dbf5082c51ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
