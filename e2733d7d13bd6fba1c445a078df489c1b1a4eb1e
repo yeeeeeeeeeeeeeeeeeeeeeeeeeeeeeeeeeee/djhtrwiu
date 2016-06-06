@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e3052cff_9ce8051e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-06T10:25:18Z",
+      "side": 1,
+      "message": "*oak !",
+      "parentUuid": "e3052cff_1cfd15df",
+      "revId": "e2733d7d13bd6fba1c445a078df489c1b1a4eb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3052cff_bc92a1af",
         "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
         "patchSetId": 1
