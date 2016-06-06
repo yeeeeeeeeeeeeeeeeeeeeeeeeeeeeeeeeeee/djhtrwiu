@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3052cff_bc92a1af",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-oak.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-06T10:20:26Z",
+      "side": 1,
+      "message": "Is ANX7814 ok with 400kHz?",
+      "revId": "e2733d7d13bd6fba1c445a078df489c1b1a4eb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
