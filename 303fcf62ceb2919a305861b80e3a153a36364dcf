@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "83c4707e_d9edf39b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-07T17:13:11Z",
+      "side": 1,
+      "message": "If \"gpufreq\" is still broken, as you mention below, then you will need to work out a way to disable it. Possibly restore the hack below (which was just removed), or else just wait until you\u0027ve fixed devfreq.",
+      "parentUuid": "c3610821_73f800f0",
+      "range": {
+        "startLine": 484,
+        "startChar": 17,
+        "endLine": 484,
+        "endChar": 26
+      },
+      "revId": "303fcf62ceb2919a305861b80e3a153a36364dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3610821_13dc2c80",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
         "patchSetId": 17
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "We are always keep the 0.9v voltage, the same way in rockchip inside kernel.\nEven though the PWM is ok, I want to keep this voltage, since there is still has a issue for gpufreq.",
       "parentUuid": "c3610821_13dc2c80",
+      "range": {
+        "startLine": 574,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 2
+      },
+      "revId": "303fcf62ceb2919a305861b80e3a153a36364dcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83c4707e_19524b59",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-06-07T17:13:11Z",
+      "side": 1,
+      "message": "Then you need to refresh this patch on top of the latest ToT. We just removed this hack, because the PWM regulator driver should be working fine for us now. See my suggestion above as a possibility.",
+      "parentUuid": "63d69c0e_c0c11e49",
       "range": {
         "startLine": 574,
         "startChar": 0,
