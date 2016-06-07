@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83c4707e_795b8777",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-07T17:09:01Z",
+      "side": 1,
+      "message": "nit: this is a node with no reg address, so needs to be sorted alphabetically in that section.",
+      "range": {
+        "startLine": 497,
+        "startChar": 1,
+        "endLine": 527,
+        "endChar": 3
+      },
+      "revId": "6b42127a4f25f65362a9ffe9add2b6f4dfb171cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83c4707e_5958c378",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 7
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-07T17:09:01Z",
+      "side": 1,
+      "message": "cdn-dp-sound belongs here, I think.",
+      "revId": "6b42127a4f25f65362a9ffe9add2b6f4dfb171cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
