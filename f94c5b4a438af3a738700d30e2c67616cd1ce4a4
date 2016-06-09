@@ -45,6 +45,30 @@
       "revId": "f94c5b4a438af3a738700d30e2c67616cd1ce4a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f3920d0_b140808c",
+        "filename": "drivers/gpu/drm/bridge/analogix/analogix_dp_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1220,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-09T08:43:47Z",
+      "side": 1,
+      "message": "This is upstream code, so I\u0027d rather not change it in this CL. Could be possibly fixed in a separate CL, if we really care. :)",
+      "parentUuid": "4f0b7c18_38046963",
+      "range": {
+        "startLine": 1220,
+        "startChar": 26,
+        "endLine": 1220,
+        "endChar": 34
+      },
+      "revId": "f94c5b4a438af3a738700d30e2c67616cd1ce4a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
