@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f3920d0_913d7c24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2016-06-09T08:43:47Z",
+      "side": 1,
+      "message": "The address seems to be truncated.",
+      "revId": "39824faf8672af9b40720a8f0bbc2f64c5ae4b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
