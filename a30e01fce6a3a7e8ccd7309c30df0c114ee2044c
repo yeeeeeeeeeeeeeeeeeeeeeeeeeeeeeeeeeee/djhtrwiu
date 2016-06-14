@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4b0d10a_fedf7d72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-14T21:30:22Z",
+      "side": 1,
+      "message": "Missing BUG\u003d and TEST\u003d?",
+      "revId": "a30e01fce6a3a7e8ccd7309c30df0c114ee2044c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
