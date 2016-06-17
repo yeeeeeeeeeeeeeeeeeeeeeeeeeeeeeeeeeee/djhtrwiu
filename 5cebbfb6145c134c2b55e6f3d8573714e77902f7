@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09534428_2c47970c",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 13744,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-06-17T02:48:28Z",
+      "side": 1,
+      "message": "can you allocate using vmalloc instead? Otherwise you might not be able to find enough contiguous memory especially for larger cursors.",
+      "revId": "5cebbfb6145c134c2b55e6f3d8573714e77902f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
