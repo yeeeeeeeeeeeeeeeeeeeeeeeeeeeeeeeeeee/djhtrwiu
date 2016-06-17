@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09afc462_6696eeb7",
+        "filename": "kernel/workqueue.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4733,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-06-17T07:51:43Z",
+      "side": 1,
+      "message": "Actually, this might be quite spammy on every single suspend, right?\n\nCan we dump the workqueues in kernel/power/process.c:try_to_freeze_tasks (just like we dump the task list?)",
+      "revId": "c8b0a2583ec30aa63a70876ca69e1ef67dc34ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
