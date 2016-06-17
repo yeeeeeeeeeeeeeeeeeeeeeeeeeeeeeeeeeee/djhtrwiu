@@ -42,6 +42,7 @@ struct ipq4019_pcm_rt_priv {
 	unsigned int processed_size;
 	u32 period_size;
 	u32 curr_pos;
+	u8 mbox_started;
 };
 
 static struct snd_pcm_hardware ipq4019_pcm_hardware_playback = {
@@ -271,7 +272,9 @@ static int ipq4019_pcm_i2s_copy(struct snd_pcm_substream *substream, int chan,
 
 	ipq4019_mbox_desc_own(pcm_rtpriv->channel, offset / size, 1);
 
-	ipq4019_mbox_dma_resume(pcm_rtpriv->channel);
+	/* mbox resume is meaningful only when mbox dma is started. */
+	if (pcm_rtpriv->mbox_started)
+		ipq4019_mbox_dma_resume(pcm_rtpriv->channel);
 
 	return 0;
 }
@@ -342,6 +345,7 @@ static int ipq4019_pcm_i2s_trigger(struct snd_pcm_substream *substream, int cmd)
 			dev_err(ss2dev(substream),
 				"Error in dma start. ret: %d\n", ret);
 		}
+		pcm_rtpriv->mbox_started = 1;
 		break;
 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
 		ret = ipq4019_mbox_dma_resume(pcm_rtpriv->channel);
@@ -384,6 +388,7 @@ static int ipq4019_pcm_i2s_trigger(struct snd_pcm_substream *substream, int cmd)
 			dev_err(ss2dev(substream),
 				"Error in dma stop. ret: %d\n", ret);
 		}
+		pcm_rtpriv->mbox_started = 0;
 		break;
 	default:
 		ret = -EINVAL;
@@ -443,6 +448,7 @@ static int ipq4019_pcm_i2s_open(struct snd_pcm_substream *substream)
 	pcm_rtpriv->last_played = NULL;
 	pcm_rtpriv->dev = substream->pcm->card->dev;
 	pcm_rtpriv->channel = ipq4019_get_mbox_id(substream, intf);
+	pcm_rtpriv->mbox_started = 0;
 	substream->runtime->private_data = pcm_rtpriv;
 
 	switch (substream->stream) {
