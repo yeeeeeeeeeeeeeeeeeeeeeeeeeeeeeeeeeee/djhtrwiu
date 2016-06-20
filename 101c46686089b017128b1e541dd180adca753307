@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89349467_025f4a5b",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-20T15:30:33Z",
+      "side": 1,
+      "message": "I thought it should have been covered by the first item:\nWhen I do dmidecode on a glados machine (chell), the bios information is:\n...\nBIOS Information\n        Vendor: coreboot\n        Version: Google_Chell.7820.98.0\n\nOn a strago machine (cyan):\nBIOS Information\n        Vendor: coreboot\n        Version: Google_Cyan.7287.57.2016_05_02_1433\n\n\nWhat do you get on your machine? We may have to alter coreboot.",
+      "revId": "101c46686089b017128b1e541dd180adca753307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
