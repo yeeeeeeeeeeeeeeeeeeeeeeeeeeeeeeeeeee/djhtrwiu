@@ -22,25 +22,9 @@
 #include "mtk_drm_fb.h"
 #include "mtk_drm_gem.h"
 
-/*
- * mtk specific framebuffer structure.
- *
- * @fb: drm framebuffer object.
- * @gem_obj: array of gem objects.
- */
-struct mtk_drm_fb {
-	struct drm_framebuffer	base;
-	/* For now we only support a single plane */
-	struct drm_gem_object	*gem_obj;
-};
-
-#define to_mtk_fb(x) container_of(x, struct mtk_drm_fb, base)
-
-struct drm_gem_object *mtk_fb_get_gem_obj(struct drm_framebuffer *fb)
+struct mtk_drm_fb *to_mtk_fb(struct drm_framebuffer *fb)
 {
-	struct mtk_drm_fb *mtk_fb = to_mtk_fb(fb);
-
-	return mtk_fb->gem_obj;
+	return container_of(fb, struct mtk_drm_fb, base);
 }
 
 static int mtk_drm_fb_create_handle(struct drm_framebuffer *fb,
@@ -116,18 +100,19 @@ struct drm_framebuffer *mtk_drm_framebuffer_create(struct drm_device *dev,
  */
 int mtk_fb_wait(struct drm_framebuffer *fb)
 {
-	struct drm_gem_object *gem;
+	struct mtk_drm_fb *mtk_fb;
 	struct reservation_object *resv;
 	long ret;
 
 	if (!fb)
 		return 0;
 
-	gem = mtk_fb_get_gem_obj(fb);
-	if (!gem || !gem->dma_buf || !gem->dma_buf->resv)
+	mtk_fb = to_mtk_fb(fb);
+	if (!mtk_fb->gem_obj || !mtk_fb->gem_obj->dma_buf ||
+	    !mtk_fb->gem_obj->dma_buf->resv)
 		return 0;
 
-	resv = gem->dma_buf->resv;
+	resv = mtk_fb->gem_obj->dma_buf->resv;
 	ret = reservation_object_wait_timeout_rcu(resv, false, true,
 						  MAX_SCHEDULE_TIMEOUT);
 	/* MAX_SCHEDULE_TIMEOUT on success, -ERESTARTSYS if interrupted */
