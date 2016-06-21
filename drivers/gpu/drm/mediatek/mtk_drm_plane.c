@@ -72,6 +72,8 @@ static void mtk_plane_enable(struct mtk_drm_plane *mtk_plane, bool enable,
 	state->pending.height = dest->y2 - dest->y1;
 	wmb(); /* Make sure the above parameters are set before update */
 	state->pending.dirty = true;
+
+	mtk_crtc_plane_config(mtk_plane, state);
 }
 
 static void mtk_plane_reset(struct drm_plane *plane)

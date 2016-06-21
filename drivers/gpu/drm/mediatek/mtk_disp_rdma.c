@@ -62,22 +62,6 @@ struct mtk_disp_rdma {
 	struct drm_crtc			*crtc;
 };
 
-static irqreturn_t mtk_disp_rdma_irq_handler(int irq, void *dev_id)
-{
-	struct mtk_disp_rdma *priv = dev_id;
-	struct mtk_ddp_comp *rdma = &priv->ddp_comp;
-
-	/* Clear frame completion interrupt */
-	writel(0x0, rdma->regs + DISP_REG_RDMA_INT_STATUS);
-
-	if (!priv->crtc)
-		return IRQ_NONE;
-
-	mtk_crtc_target_line_irq(priv->crtc);
-
-	return IRQ_HANDLED;
-}
-
 static void rdma_update_bits(struct mtk_ddp_comp *comp, unsigned int reg,
 			     unsigned int mask, unsigned int val)
 {
@@ -219,17 +203,6 @@ static int mtk_disp_rdma_probe(struct platform_device *pdev)
 				&mtk_disp_rdma_funcs);
 	if (ret) {
 		dev_err(dev, "Failed to initialize component: %d\n", ret);
-		return ret;
-	}
-
-	/* Disable and clear pending interrupts */
-	writel(0x0, priv->ddp_comp.regs + DISP_REG_RDMA_INT_ENABLE);
-	writel(0x0, priv->ddp_comp.regs + DISP_REG_RDMA_INT_STATUS);
-
-	ret = devm_request_irq(dev, irq, mtk_disp_rdma_irq_handler,
-			       IRQF_TRIGGER_NONE, dev_name(dev), priv);
-	if (ret < 0) {
-		dev_err(dev, "Failed to request irq %d: %d\n", irq, ret);
 		return ret;
 	}
 

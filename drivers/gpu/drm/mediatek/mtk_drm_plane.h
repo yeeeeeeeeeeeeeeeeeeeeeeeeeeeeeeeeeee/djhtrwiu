@@ -21,6 +21,8 @@
 struct mtk_drm_plane {
 	struct drm_plane		base;
 	unsigned int			idx;
+	struct list_head		old_fb_list;
+	bool				on_screen;
 };
 
 struct mtk_plane_pending_state {

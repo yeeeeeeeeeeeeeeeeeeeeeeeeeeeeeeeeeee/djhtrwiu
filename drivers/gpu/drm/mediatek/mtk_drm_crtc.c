@@ -28,6 +28,10 @@
 #include "mtk_drm_fb.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
+struct mtk_drm_old_fb {
+	struct drm_framebuffer  *fb;
+	struct list_head        list_entry;
+};
 
 /**
  * struct mtk_drm_crtc - MediaTek specific crtc structure.
@@ -44,24 +48,19 @@ struct mtk_drm_crtc {
 	struct drm_crtc			base;
 	bool				enabled;
 
-	bool				pending_needs_vblank;
 	struct drm_pending_vblank_event	*event;
-	struct completion		completion;
 	bool				cmdq_needs_event;
-	struct drm_pending_vblank_event	*cmdq_vblank_event;
+	struct list_head		old_fb_list[OVL_LAYER_NR];
+	bool				on_screen[OVL_LAYER_NR];
+	struct work_struct		unreference_work;
+	wait_queue_head_t		wait_queue;
 
 	bool				cmdq_busy;
 	bool				cmdq_flush;
 	u64				cmdq_engine_flag;
 	int				cmdq_event;
-	struct work_struct		cmdq_work;
-	struct mtk_plane_pending_state	cmdq_pending[OVL_LAYER_NR];
-	struct mutex			cmdq_pending_lock;
-
-	struct work_struct		unreference_work;
-	struct drm_framebuffer		*new_fb[OVL_LAYER_NR];
-	struct drm_framebuffer		*onscreen_fb[OVL_LAYER_NR];
-	struct drm_framebuffer		*old_fb[OVL_LAYER_NR];
+	struct mutex			cmdq_lock;
+	struct cmdq_rec			*cmdq_handle;
 
 	struct mtk_drm_plane		planes[OVL_LAYER_NR];
 	bool				pending_planes;
@@ -70,7 +69,8 @@ struct mtk_drm_crtc {
 	struct mtk_disp_mutex		*mutex;
 	unsigned int			ddp_comp_nr;
 	struct mtk_ddp_comp		**ddp_comp;
-	struct mtk_ddp_comp		*rdma;
+	unsigned int			flush_count;
+	unsigned int			cb_count;
 };
 
 struct mtk_crtc_state {
@@ -80,10 +80,6 @@ struct mtk_crtc_state {
 	unsigned int			pending_width;
 	unsigned int			pending_height;
 	unsigned int			pending_vrefresh;
-	bool				cmdq_pending_config;
-	unsigned int			cmdq_pending_width;
-	unsigned int			cmdq_pending_height;
-	unsigned int			cmdq_pending_vrefresh;
 };
 
 static inline struct mtk_drm_crtc *to_mtk_crtc(struct drm_crtc *c)
@@ -102,9 +98,9 @@ static void mtk_drm_crtc_finish_page_flip(struct mtk_drm_crtc *mtk_crtc)
 	unsigned long flags;
 
 	spin_lock_irqsave(&crtc->dev->event_lock, flags);
-	drm_crtc_send_vblank_event(crtc, mtk_crtc->cmdq_vblank_event);
+	drm_crtc_send_vblank_event(crtc, mtk_crtc->event);
 	drm_crtc_vblank_put(crtc);
-	mtk_crtc->cmdq_vblank_event = NULL;
+	mtk_crtc->event = NULL;
 	spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
 }
 
@@ -238,23 +234,96 @@ static int ddp_cmdq_cb(void *data)
 	struct drm_crtc *crtc = data;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	complete(&mtk_crtc->completion);
-
+	mtk_crtc->cb_count++;
 	if (mtk_crtc->cmdq_needs_event) {
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
 		mtk_crtc->cmdq_needs_event = false;
 	}
-
 	schedule_work(&mtk_crtc->unreference_work);
+	wake_up(&mtk_crtc->wait_queue);
+
 	return 0;
 }
+
+void mtk_crtc_plane_config(struct mtk_drm_plane *mtk_plane,
+			   struct mtk_plane_state *plane_state)
+{
+	struct mtk_crtc_state *crtc_state;
+	struct mtk_drm_crtc *mtk_crtc;
+	struct mtk_ddp_comp *ovl;
+
+	if (plane_state->base.crtc)
+		mtk_crtc = to_mtk_crtc(plane_state->base.crtc);
+	else if (mtk_plane->base.crtc)
+		mtk_crtc = to_mtk_crtc(mtk_plane->base.crtc);
+	else
+		DRM_ERROR("plane config w/o crtc\n");
+
+	if (plane_state->pending.dirty) {
+		plane_state->pending.config = true;
+		plane_state->pending.dirty = false;
+	}
+
+	ovl = mtk_crtc->ddp_comp[0];
+	crtc_state = to_mtk_crtc_state(mtk_crtc->base.state);
+
+	if (crtc_state->pending_config) {
+		mtk_ddp_comp_config(ovl, crtc_state->pending_width,
+				    crtc_state->pending_height,
+				    crtc_state->pending_vrefresh,
+				    mtk_crtc->cmdq_handle);
+		crtc_state->pending_config = false;
+	}
+
+	if (plane_state->pending.config) {
+		mtk_ddp_comp_layer_config(ovl, mtk_plane->idx, plane_state,
+					  mtk_crtc->cmdq_handle);
+		plane_state->pending.config = false;
+	}
+
+}
+
+static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
+				      struct drm_crtc_state *old_crtc_state)
+{
+	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+	struct mtk_drm_private *priv = crtc->dev->dev_private;
+	struct device *gce_dev = &priv->gce_pdev->dev;
+
+	if (mtk_crtc->event && state->base.event)
+		DRM_ERROR("new event while there is still a pending event\n");
+
+	if (state->base.event) {
+		state->base.event->pipe = drm_crtc_index(crtc);
+		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
+		mtk_crtc->event = state->base.event;
+		state->base.event = NULL;
+		mtk_crtc->cmdq_needs_event = true;
+	}
+
+	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &mtk_crtc->cmdq_handle);
+	cmdq_rec_clear_event(mtk_crtc->cmdq_handle, mtk_crtc->cmdq_event);
+	cmdq_rec_wait(mtk_crtc->cmdq_handle, mtk_crtc->cmdq_event);
+}
+
+static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
+				      struct drm_crtc_state *old_crtc_state)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	cmdq_rec_flush_async_callback(mtk_crtc->cmdq_handle, ddp_cmdq_cb,
+				      crtc, NULL, NULL);
+	cmdq_rec_destroy(mtk_crtc->cmdq_handle);
+	mtk_crtc->flush_count++;
+}
+
 
 static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 {
 	struct drm_crtc *crtc = &mtk_crtc->base;
 	struct mtk_drm_private *priv = mtk_crtc->base.dev->dev_private;
 	struct device *gce_dev = &priv->gce_pdev->dev;
-	struct cmdq_rec *cmdq_handle;
 	unsigned int width, height, vrefresh;
 	int ret;
 	int i;
@@ -297,29 +366,38 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	mtk_disp_mutex_enable(mtk_crtc->mutex);
 
 	DRM_DEBUG_DRIVER("ddp_disp_path_power_on %dx%d\n", width, height);
-	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &cmdq_handle);
-	cmdq_rec_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
-	cmdq_rec_wait(cmdq_handle, mtk_crtc->cmdq_event);
+	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &mtk_crtc->cmdq_handle);
+	cmdq_rec_clear_event(mtk_crtc->cmdq_handle, mtk_crtc->cmdq_event);
+	cmdq_rec_wait(mtk_crtc->cmdq_handle, mtk_crtc->cmdq_event);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[i];
 
-		mtk_ddp_comp_config(comp, width, height, vrefresh, cmdq_handle);
-		mtk_ddp_comp_start(comp, cmdq_handle);
+		mtk_ddp_comp_config(comp, width, height, vrefresh, mtk_crtc->cmdq_handle);
+		mtk_ddp_comp_start(comp, mtk_crtc->cmdq_handle);
 	}
 
 	/* Initially configure all planes */
 	for (i = 0; i < OVL_LAYER_NR; i++) {
-		bool enable = mtk_crtc->cmdq_pending[i].enable;
+		struct drm_plane *plane = &mtk_crtc->planes[i].base;
+		struct mtk_plane_state *plane_state =
+				to_mtk_plane_state(plane->state);
 
-		mtk_crtc->cmdq_pending[i].enable = false;
 		mtk_ddp_comp_layer_config(mtk_crtc->ddp_comp[0], i,
-					  &mtk_crtc->cmdq_pending[i],
-					  cmdq_handle);
-		mtk_crtc->cmdq_pending[i].enable = enable;
+					  plane_state, mtk_crtc->cmdq_handle);
+		if (plane_state->base.fb) {
+			struct mtk_drm_old_fb *old_fb =
+				vzalloc(sizeof(struct mtk_drm_old_fb));
+			INIT_LIST_HEAD(&old_fb->list_entry);
+			drm_framebuffer_reference(plane_state->base.fb);
+			old_fb->fb = plane_state->base.fb;
+			list_add_tail(&old_fb->list_entry,
+				      &mtk_crtc->old_fb_list[i]);
+		}
 	}
-	cmdq_rec_flush_async_callback(cmdq_handle, ddp_cmdq_cb,
+	cmdq_rec_flush_async_callback(mtk_crtc->cmdq_handle, ddp_cmdq_cb,
 				      crtc, NULL, NULL);
-	cmdq_rec_destroy(cmdq_handle);
+	cmdq_rec_destroy(mtk_crtc->cmdq_handle);
+	mtk_crtc->flush_count++;
 
 	return 0;
 
@@ -335,15 +413,14 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 	struct drm_device *drm = mtk_crtc->base.dev;
 	struct mtk_drm_private *priv = mtk_crtc->base.dev->dev_private;
 	struct device *gce_dev = &priv->gce_pdev->dev;
-	struct cmdq_rec *cmdq_handle;
 	int i;
 
 	DRM_DEBUG_DRIVER("%s\n", __func__);
-	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &cmdq_handle);
+	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &mtk_crtc->cmdq_handle);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
-		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i], cmdq_handle);
-	cmdq_rec_flush(cmdq_handle);
-	cmdq_rec_destroy(cmdq_handle);
+		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i], mtk_crtc->cmdq_handle);
+	cmdq_rec_flush(mtk_crtc->cmdq_handle);
+	cmdq_rec_destroy(mtk_crtc->cmdq_handle);
 
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		mtk_disp_mutex_remove_comp(mtk_crtc->mutex,
@@ -361,69 +438,8 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 	mtk_disp_mutex_unprepare(mtk_crtc->mutex);
 
 	pm_runtime_put(drm->dev);
+	schedule_work(&mtk_crtc->unreference_work);
 }
-
-static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
-				      struct drm_crtc_state *old_crtc_state)
-{
-	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-	struct mtk_crtc_state *state;
-	unsigned int i;
-
-	mutex_lock(&mtk_crtc->cmdq_pending_lock);
-	if (mtk_crtc->event)
-		mtk_crtc->pending_needs_vblank = true;
-
-	for (i = 0; i < OVL_LAYER_NR; i++) {
-		struct drm_plane *plane = &mtk_crtc->planes[i].base;
-		struct mtk_plane_state *plane_state;
-
-		plane_state = to_mtk_plane_state(plane->state);
-		if (plane_state->pending.dirty) {
-			mtk_crtc->cmdq_pending[i].dirty = true;
-			plane_state->pending.config = true;
-			plane_state->pending.dirty = false;
-		}
-	}
-
-	state = to_mtk_crtc_state(mtk_crtc->base.state);
-
-	if (state->pending_config) {
-		state->cmdq_pending_width = state->pending_width;
-		state->cmdq_pending_height = state->pending_height;
-		state->cmdq_pending_vrefresh = state->pending_vrefresh;
-		state->cmdq_pending_config = state->pending_config;
-		state->pending_config = false;
-	}
-
-	for (i = 0; i < OVL_LAYER_NR; i++) {
-		struct drm_plane *plane = &mtk_crtc->planes[i].base;
-		struct mtk_plane_state *plane_state;
-
-		plane_state = to_mtk_plane_state(plane->state);
-		if (plane_state->pending.config) {
-			mtk_crtc->cmdq_pending[i] = plane_state->pending;
-
-			if (plane_state->base.fb != mtk_crtc->new_fb[i]) {
-				/* If replacing a pending FB, unref it now. */
-				if (mtk_crtc->new_fb[i])
-					drm_framebuffer_unreference(
-							mtk_crtc->new_fb[i]);
-
-				if (plane_state->base.fb)
-					drm_framebuffer_reference(
-							plane_state->base.fb);
-
-				mtk_crtc->new_fb[i] = plane_state->base.fb;
-			}
-
-			plane_state->pending.config = false;
-		}
-	}
-	mtk_crtc->cmdq_flush = true;
-	mutex_unlock(&mtk_crtc->cmdq_pending_lock);
-}
-
 static void mtk_drm_crtc_enable(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
@@ -445,7 +461,6 @@ static void mtk_drm_crtc_enable(struct drm_crtc *crtc)
 	}
 
 	drm_crtc_vblank_on(crtc);
-	mtk_ddp_comp_enable_vblank(mtk_crtc->rdma, &mtk_crtc->base, NULL);
 	mtk_crtc->enabled = true;
 }
 
@@ -453,144 +468,48 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *ovl = mtk_crtc->ddp_comp[0];
-	int i;
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
 	if (!mtk_crtc->enabled)
 		return;
 
-	/* Set all pending plane state to disabled */
-	for (i = 0; i < OVL_LAYER_NR; i++) {
-		struct drm_plane *plane = &mtk_crtc->planes[i].base;
-		struct mtk_plane_state *plane_state;
-
-		plane_state = to_mtk_plane_state(plane->state);
-		plane_state->pending.enable = false;
-		plane_state->pending.config = true;
-	}
 	mtk_crtc->pending_planes = true;
-
-	flush_work(&mtk_crtc->cmdq_work);
-	wait_for_completion(&mtk_crtc->completion);
-
-	/* Wait for planes to be disabled */
-	mtk_drm_crtc_atomic_flush(crtc, NULL);
-	wait_for_completion(&mtk_crtc->completion);
-
 	mtk_crtc->enabled = false;
-	mtk_ddp_comp_disable_vblank(mtk_crtc->rdma, NULL);
+	wait_event(mtk_crtc->wait_queue,
+		   mtk_crtc->cb_count == mtk_crtc->flush_count);
 	drm_crtc_vblank_off(crtc);
 	mtk_crtc_ddp_hw_fini(mtk_crtc);
 	mtk_smi_larb_put(ovl->larb_dev);
 }
-
-static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
-				      struct drm_crtc_state *old_crtc_state)
-{
-	struct mtk_crtc_state *state = to_mtk_crtc_state(crtc->state);
-	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-
-	if (mtk_crtc->cmdq_vblank_event && state->base.event)
-		DRM_ERROR("new event while there is still a pending event\n");
-
-	if (state->base.event) {
-		state->base.event->pipe = drm_crtc_index(crtc);
-		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
-		mtk_crtc->event = state->base.event;
-		state->base.event = NULL;
-	}
-}
-
-static void mtk_drm_crtc_commit_cmdq(struct drm_crtc *crtc)
-{
-	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-	struct mtk_drm_private *priv = mtk_crtc->base.dev->dev_private;
-	struct device *gce_dev = &priv->gce_pdev->dev;
-	struct mtk_ddp_comp *ovl;
-	struct mtk_crtc_state *state;
-	struct cmdq_rec *cmdq_handle;
-	unsigned int i;
-
-	mutex_lock(&mtk_crtc->cmdq_pending_lock);
-	mtk_crtc->cmdq_busy = true;
-	if (mtk_crtc->pending_needs_vblank) {
-		mtk_crtc->cmdq_vblank_event = mtk_crtc->event;
-		mtk_crtc->cmdq_needs_event = mtk_crtc->pending_needs_vblank;
-		mtk_crtc->event = NULL;
-		mtk_crtc->pending_needs_vblank = false;
-	}
-	reinit_completion(&mtk_crtc->completion);
-	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &cmdq_handle);
-	cmdq_rec_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
-	cmdq_rec_wait(cmdq_handle, mtk_crtc->cmdq_event);
-
-	for (i = 0; i < OVL_LAYER_NR; i++) {
-		if (mtk_crtc->cmdq_pending[i].dirty) {
-			mtk_crtc->cmdq_pending[i].config = true;
-			mtk_crtc->cmdq_pending[i].dirty = false;
-		}
-	}
-
-	ovl = mtk_crtc->ddp_comp[0];
-	state = to_mtk_crtc_state(mtk_crtc->base.state);
-
-	if (state->cmdq_pending_config) {
-		mtk_ddp_comp_config(ovl, state->cmdq_pending_width,
-				    state->cmdq_pending_height,
-				    state->cmdq_pending_vrefresh, cmdq_handle);
-		state->cmdq_pending_config = false;
-	}
-
-	for (i = 0; i < OVL_LAYER_NR; i++) {
-		if (mtk_crtc->cmdq_pending[i].config) {
-			/*
-			 * There should only be one cmdq_rec active at a time,
-			 * so there should not be any old FB that has not yet
-			 * been unreferenced.
-			 */
-			WARN_ON(mtk_crtc->old_fb[i]);
-
-			mtk_crtc->old_fb[i] = mtk_crtc->onscreen_fb[i];
-			mtk_crtc->onscreen_fb[i] = mtk_crtc->new_fb[i];
-			mtk_crtc->new_fb[i] = NULL;
-
-			mtk_ddp_comp_layer_config(ovl, i,
-						  &mtk_crtc->cmdq_pending[i],
-						  cmdq_handle);
-			mtk_crtc->cmdq_pending[i].config = false;
-		}
-	}
-
-	cmdq_rec_flush_async_callback(cmdq_handle, ddp_cmdq_cb,
-				      crtc, NULL, NULL);
-	cmdq_rec_destroy(cmdq_handle);
-
-	mtk_crtc->cmdq_flush = false;
-	mutex_unlock(&mtk_crtc->cmdq_pending_lock);
-}
-
-static void mtk_drm_crtc_cmdq_work(struct work_struct *work)
-{
-	struct mtk_drm_crtc *mtk_crtc = container_of(work,
-			struct mtk_drm_crtc, cmdq_work);
-
-	mtk_drm_crtc_commit_cmdq(&mtk_crtc->base);
-}
-
 static void mtk_drm_crtc_unreference_work(struct work_struct *work)
 {
-	struct mtk_drm_crtc *mtk_crtc = container_of(work,
-			struct mtk_drm_crtc, unreference_work);
-	unsigned int i;
+       struct mtk_drm_crtc *mtk_crtc = container_of(work,
+                                       struct mtk_drm_crtc, unreference_work);
+       struct mtk_drm_old_fb *old_fb, *n;
+       unsigned int i;
 
-	for (i = 0; i < OVL_LAYER_NR; i++) {
-		if (mtk_crtc->old_fb[i]) {
-			drm_framebuffer_unreference(mtk_crtc->old_fb[i]);
-			mtk_crtc->old_fb[i] = NULL;
-		}
-	}
-
-	mtk_crtc->cmdq_busy = false;
+       mutex_lock(&mtk_crtc->cmdq_lock);
+       for (i = 0; i < OVL_LAYER_NR; i++) {
+               if (!mtk_crtc->on_screen[i] &&
+                   !list_empty(&mtk_crtc->old_fb_list[i]))
+                       mtk_crtc->on_screen[i] = true;
+               else if (!list_empty(&mtk_crtc->old_fb_list[i])) {
+                       list_for_each_entry_safe(old_fb, n,
+                                                &mtk_crtc->old_fb_list[i],
+                                                list_entry) {
+                               if (mtk_crtc->enabled &&
+                                       list_is_last(&old_fb->list_entry,
+                                                &mtk_crtc->old_fb_list[i]))
+                                       break;
+                               if (old_fb->fb)
+                                       drm_framebuffer_unreference(old_fb->fb);
+                               list_del_init(&old_fb->list_entry);
+                               vfree(old_fb);
+                       }
+               } else
+                       mtk_crtc->on_screen[i] = false;
+       }
+       mutex_unlock(&mtk_crtc->cmdq_lock);
 }
 
 static const struct drm_crtc_funcs mtk_crtc_funcs = {
@@ -639,14 +558,6 @@ void mtk_crtc_vblank_irq(struct drm_crtc *crtc)
 	drm_crtc_handle_vblank(&mtk_crtc->base);
 }
 
-void mtk_crtc_target_line_irq(struct drm_crtc *crtc)
-{
-	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-
-	if (mtk_crtc->enabled && !mtk_crtc->cmdq_busy && mtk_crtc->cmdq_flush)
-		schedule_work(&mtk_crtc->cmdq_work);
-}
-
 int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			const enum mtk_ddp_comp_id *path, unsigned int path_len)
 {
@@ -681,7 +592,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	mtk_crtc->ddp_comp = devm_kmalloc_array(dev, mtk_crtc->ddp_comp_nr,
 						sizeof(*mtk_crtc->ddp_comp),
 						GFP_KERNEL);
-
+	mtk_crtc->cb_count = 0;
+	mtk_crtc->flush_count = 0;
 	mtk_crtc->mutex = mtk_disp_mutex_get(priv->mutex_dev, pipe);
 	if (IS_ERR(mtk_crtc->mutex)) {
 		ret = PTR_ERR(mtk_crtc->mutex);
@@ -713,8 +625,6 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 		mtk_crtc->ddp_comp[i] = comp;
 
-		if (mtk_crtc->ddp_comp[i]->type == MTK_DISP_RDMA)
-			mtk_crtc->rdma = mtk_crtc->ddp_comp[i];
 	}
 
 	for (zpos = 0; zpos < OVL_LAYER_NR; zpos++) {
@@ -723,6 +633,8 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 						DRM_PLANE_TYPE_OVERLAY;
 		ret = mtk_plane_init(drm_dev, &mtk_crtc->planes[zpos],
 				     BIT(pipe), type, zpos);
+		INIT_LIST_HEAD(&mtk_crtc->old_fb_list[zpos]);
+		mtk_crtc->on_screen[zpos] = false;
 		if (ret)
 			goto unprepare;
 	}
@@ -735,9 +647,9 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	priv->crtc[pipe] = &mtk_crtc->base;
 	priv->num_pipes++;
 
-	mutex_init(&mtk_crtc->cmdq_pending_lock);
-	init_completion(&mtk_crtc->completion);
-	complete(&mtk_crtc->completion);
+	mutex_init(&mtk_crtc->cmdq_lock);
+	init_waitqueue_head(&mtk_crtc->wait_queue);
+	INIT_WORK(&mtk_crtc->unreference_work, mtk_drm_crtc_unreference_work);
 
 	if (drm_crtc_index(&mtk_crtc->base) == 0) {
 		mtk_crtc->cmdq_engine_flag = (BIT_ULL(CMDQ_ENG_DISP_OVL0) |
@@ -752,12 +664,9 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 					      BIT_ULL(CMDQ_ENG_DISP_COLOR1) |
 					      BIT_ULL(CMDQ_ENG_DISP_GAMMA) |
 					      BIT_ULL(CMDQ_ENG_DISP_RDMA1) |
-					      BIT_ULL(CMDQ_ENG_DISP_DSI1));
+					      BIT_ULL(CMDQ_ENG_DISP_DPI0));
 		mtk_crtc->cmdq_event = CMDQ_EVENT_MUTEX1_STREAM_EOF;
 	}
-
-	INIT_WORK(&mtk_crtc->cmdq_work, mtk_drm_crtc_cmdq_work);
-	INIT_WORK(&mtk_crtc->unreference_work, mtk_drm_crtc_unreference_work);
 
 	return 0;
 
