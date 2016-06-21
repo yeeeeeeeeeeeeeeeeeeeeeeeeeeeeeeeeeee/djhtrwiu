@@ -16,6 +16,24 @@
       "revId": "c8b0a2583ec30aa63a70876ca69e1ef67dc34ea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9f878fb_dbfc137a",
+        "filename": "kernel/workqueue.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4733,
+      "author": {
+        "id": 1130012
+      },
+      "writtenOn": "2016-06-21T03:46:52Z",
+      "side": 1,
+      "message": "Hi Nicolas, looks like linux kernel doesn\u0027t offer the mechanism you raised for debugging workqueue busy so far.",
+      "parentUuid": "09afc462_6696eeb7",
+      "revId": "c8b0a2583ec30aa63a70876ca69e1ef67dc34ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
