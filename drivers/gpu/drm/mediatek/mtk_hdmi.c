@@ -1214,7 +1214,7 @@ static int mtk_hdmi_conn_mode_valid(struct drm_connector *conn,
 		return MODE_NO_INTERLACE;
 	if (mode->clock < 27000)
 		return MODE_CLOCK_LOW;
-	if (mode->clock > 297000)
+	if (mode->clock > 148500)
 		return MODE_CLOCK_HIGH;
 
 	return drm_mode_validate_size(mode, 0x1fff, 0x1fff);
