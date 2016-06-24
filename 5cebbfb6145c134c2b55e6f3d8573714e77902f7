@@ -16,6 +16,24 @@
       "revId": "5cebbfb6145c134c2b55e6f3d8573714e77902f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63c4e17d_39562fe7",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 13744,
+      "author": {
+        "id": 1130294
+      },
+      "writtenOn": "2016-06-24T09:52:57Z",
+      "side": 1,
+      "message": "Since maximum size of hw cursor can be of 256x256 (func:cursor_size_ok), I guess kzalloc will be fine?",
+      "parentUuid": "09534428_2c47970c",
+      "revId": "5cebbfb6145c134c2b55e6f3d8573714e77902f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
