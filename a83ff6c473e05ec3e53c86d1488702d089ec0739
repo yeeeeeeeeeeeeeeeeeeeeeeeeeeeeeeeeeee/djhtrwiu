@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03796573_16abdcec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-06-27T08:11:10Z",
+      "side": 1,
+      "message": "This need to be under Sign-off-by as well. We generally keep what\u0027s above Sign-off-by the same as original commit, so it should be like this:\n\n  Signed-off-by: Dong Aisheng \u003caisheng.dong@nxp.com\u003e\n  Signed-off-by: Ulf Hansson \u003culf.hansson@linaro.org\u003e\n  (cherry picked from commit e51534c806609c806d81bfb034f02737461f855c)\n\n\n  BUG\u003dchrome-os-partner:54090\n  TEST\u003dbuild and boot oak-tot to UI",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "a83ff6c473e05ec3e53c86d1488702d089ec0739",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
