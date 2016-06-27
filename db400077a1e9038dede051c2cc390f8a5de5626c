@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03796573_3659b818",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1116939
+      },
+      "writtenOn": "2016-06-27T07:59:39Z",
+      "side": 1,
+      "message": "Please move this section to after \u0027Signed-off-by\u0027.\n\nAlso, you need to add\n(cherry picked from commit xxxx\n ulf_s_git_tree_link branch)\n\nafter \u0027Signed-off-by\u0027. Look at the examples in the current git tree.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 52
+      },
+      "revId": "db400077a1e9038dede051c2cc390f8a5de5626c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
