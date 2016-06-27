@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "637f814d_50b1daa1",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-06-27T16:05:55Z",
+      "side": 1,
+      "message": "That will work for the reference board, but that\u0027s not a long term solution: board build on Strago will have a different product name and we will have to add them one by one.\nWe need to come up with a generic way to identify board that have ChromeOS ECs.",
+      "revId": "eb37edf9203285069eb664b4a097879906eb1552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
