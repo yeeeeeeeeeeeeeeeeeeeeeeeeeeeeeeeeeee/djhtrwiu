@@ -34,6 +34,24 @@
       "revId": "eb37edf9203285069eb664b4a097879906eb1552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "637f814d_d0416a4a",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2016-06-27T16:22:07Z",
+      "side": 1,
+      "message": "Also all x86 boards starting with skylake have the specific GOOG0004 device that will indicate the Chrome EC is present so the DMI matches will not be needed in the future.",
+      "parentUuid": "637f814d_306a96c8",
+      "revId": "eb37edf9203285069eb664b4a097879906eb1552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
