@@ -16,6 +16,24 @@
       "revId": "eb37edf9203285069eb664b4a097879906eb1552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "637f814d_306a96c8",
+        "filename": "drivers/mfd/cros_ec_lpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2016-06-27T16:18:28Z",
+      "side": 1,
+      "message": "Strago is intel\u0027s reference board, but all Chromebooks based on it have Google as the vendor.",
+      "parentUuid": "637f814d_50b1daa1",
+      "revId": "eb37edf9203285069eb664b4a097879906eb1552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
