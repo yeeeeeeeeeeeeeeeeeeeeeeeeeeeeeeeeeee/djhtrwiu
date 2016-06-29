@@ -45,6 +45,29 @@
       "revId": "b9a989655460455aea9cbb93b656fcf248a91941",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0b583f9_5c655d2c",
+        "filename": "Documentation/devicetree/bindings/spi/spi-bus.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-06-29T20:17:15Z",
+      "side": 1,
+      "message": "Unrelated whitespace?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "b9a989655460455aea9cbb93b656fcf248a91941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
