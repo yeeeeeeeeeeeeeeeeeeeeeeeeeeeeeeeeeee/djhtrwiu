@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60b857d5_99da3b4b",
+        "filename": "Documentation/devicetree/bindings/spi/spi-bus.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2016-06-29T03:55:08Z",
+      "side": 1,
+      "message": "Seems not entirely clear what this means: \"toggle CS before communicating\" or \"assert it for some guaranteed period of time before starting to clock the bus\"?",
+      "range": {
+        "startLine": 65,
+        "startChar": 42,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "b9a989655460455aea9cbb93b656fcf248a91941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60b857d5_59b6e308",
+        "filename": "Documentation/devicetree/bindings/spi/spi-bus.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000039
+      },
+      "writtenOn": "2016-06-29T03:55:08Z",
+      "side": 1,
+      "message": "usually when communicating with slow \"intelligent\" devices it is important to guarantee that CS is deasserted to at least some time. So a delay is needed not before a transaction, but between transactions (and if it\u0027s been a while since the previous transaction the delay is not needed).",
+      "range": {
+        "startLine": 71,
+        "startChar": 31,
+        "endLine": 71,
+        "endChar": 71
+      },
+      "revId": "b9a989655460455aea9cbb93b656fcf248a91941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
