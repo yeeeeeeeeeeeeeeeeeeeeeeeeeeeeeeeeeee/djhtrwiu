@@ -112,6 +112,8 @@
 			#cooling-cells = <2>; /* min followed by max */
 			dynamic-power-coefficient = <121>;
 			clocks = <&cru ARMCLKL>;
+			sched-energy-costs = <&RK3399_TURBO_CPU_COST_0
+					&RK3399_TURBO_CLUSTER_COST_0>;
 		};
 
 		cpu_l1: cpu@1 {
@@ -120,6 +122,8 @@
 			reg = <0x0 0x1>;
 			enable-method = "psci";
 			clocks = <&cru ARMCLKL>;
+			sched-energy-costs = <&RK3399_TURBO_CPU_COST_0
+					&RK3399_TURBO_CLUSTER_COST_0>;
 		};
 
 		cpu_l2: cpu@2 {
@@ -128,6 +132,8 @@
 			reg = <0x0 0x2>;
 			enable-method = "psci";
 			clocks = <&cru ARMCLKL>;
+			sched-energy-costs = <&RK3399_TURBO_CPU_COST_0
+					&RK3399_TURBO_CLUSTER_COST_0>;
 		};
 
 		cpu_l3: cpu@3 {
@@ -136,6 +142,8 @@
 			reg = <0x0 0x3>;
 			enable-method = "psci";
 			clocks = <&cru ARMCLKL>;
+			sched-energy-costs = <&RK3399_TURBO_CPU_COST_0
+					&RK3399_TURBO_CLUSTER_COST_0>;
 		};
 
 		cpu_b0: cpu@100 {
@@ -146,6 +154,8 @@
 			#cooling-cells = <2>; /* min followed by max */
 			dynamic-power-coefficient = <1068>;
 			clocks = <&cru ARMCLKB>;
+			sched-energy-costs = <&RK3399_TURBO_CPU_COST_1
+					&RK3399_TURBO_CLUSTER_COST_1>;
 		};
 
 		cpu_b1: cpu@101 {
@@ -154,7 +164,11 @@
 			reg = <0x0 0x101>;
 			enable-method = "psci";
 			clocks = <&cru ARMCLKB>;
+			sched-energy-costs = <&RK3399_TURBO_CPU_COST_1
+					&RK3399_TURBO_CLUSTER_COST_1>;
 		};
+
+		/include/ "rk3399-sched-energy.dtsi"
 	};
 
 	psci {
