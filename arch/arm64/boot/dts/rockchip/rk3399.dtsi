@@ -1252,6 +1252,22 @@
 		};
 	};
 
+	cdn_dp: dp@fec00000 {
+		compatible = "rockchip,cdn-dp";
+		reg = <0x0 0xfec00000 0x0 0x100000>,
+		      <0x0 0xff7c0000 0x0 0x40000>,
+		      <0x0 0xff800000 0x0 0x40000>;
+		clocks = <&cru SCLK_DP_CORE>, <&cru PCLK_DP_CTRL>;
+		clock-names = "core_clk", "pclk";
+		resets = <&cru SRST_UPHY0>, <&cru SRST_UPHY1>;
+		reset-names = "phy0_reset", "phy1_reset";
+		power-domains = <&power RK3399_PD_HDCP>;
+		rockchip,grf = <&grf>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "okay";
+	};
+
 	display_subsystem: display-subsystem {
 		compatible = "rockchip,display-subsystem";
 		ports = <&vopl_out>, <&vopb_out>;

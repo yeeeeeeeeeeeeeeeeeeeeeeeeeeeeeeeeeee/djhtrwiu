@@ -1,0 +1,148 @@
+#ifndef __SDTC01CAY_T28HPC_4T2R_VF180_6020__
+#define __SDTC01CAY_T28HPC_4T2R_VF180_6020__
+
+//bringup sequence registers
+#define XCVR_DIAG_LANE_FCM_EN_MGN_TMR0 0x40F2
+#define XCVR_DIAG_LANE_FCM_EN_MGN_TMR1 0x42F2
+#define XCVR_DIAG_LANE_FCM_EN_MGN_TMR2 0x44F2
+#define XCVR_DIAG_LANE_FCM_EN_MGN_TMR3 0x46F2
+#define CMN_DIAG_HSCLK_SEL 0x01E0
+#define CMN_DIAG_HSCLK_SEL 0x01E0
+#define CMN_PLL0_VCOCAL_INIT_TMR 0x0084
+#define CMN_PLL0_VCOCAL_ITER_TMR 0x0085
+#define CMN_PLL0_INTDIV 0x0094
+#define CMN_PLL0_FRACDIV 0x0095
+#define CMN_PLL0_HIGH_THR 0x0096
+#define CMN_PLL0_SS_CTRL1 0x0098
+#define CMN_PLL0_SS_CTRL2 0x0099
+#define CMN_PLL0_DSM_DIAG 0x0097
+#define CMN_DIAG_PLL0_OVRD 0x01C2
+#define CMN_DIAG_PLL0_FBH_OVRD 0x01C0
+#define CMN_DIAG_PLL0_FBL_OVRD 0x01C1
+#define CMN_DIAG_PLL0_V2I_TUNE 0x01C5
+#define CMN_DIAG_PLL0_CP_TUNE 0x01C6
+#define CMN_DIAG_PLL0_LF_PROG 0x01C7
+#define PHY_DP_CLK_CTL 0xC009
+#define CMN_PLL1_VCOCAL_INIT_TMR 0x00A4
+#define CMN_PLL1_VCOCAL_ITER_TMR 0x00A5
+#define CMN_PLL1_VCOCAL_START 0x00A1
+#define CMN_PLL1_INTDIV	0x00B4
+#define CMN_PLL1_FRACDIV 0x00B5
+#define CMN_PLL1_HIGH_THR 0x00B6
+#define CMN_PLL1_SS_CTRL1 0x00B8
+#define CMN_PLL1_SS_CTRL2 0x00B9
+#define CMN_PLL1_DSM_DIAG 0x00B7
+#define CMN_PLLSM1_USER_DEF_CTRL 0x0037
+#define CMN_DIAG_PLL1_OVRD 0x01D2
+#define CMN_DIAG_PLL1_V2I_TUNE 0x01D5
+#define CMN_DIAG_PLL1_CP_TUNE 0x01D6
+#define CMN_DIAG_PLL1_LF_PROG 0x01D7
+#define CMN_DIAG_PLL1_PTATIS_TUNE1 0x01D8
+#define CMN_DIAG_PLL1_PTATIS_TUNE2 0x01D9
+#define CMN_DIAG_PLL1_FBH_OVRD 0x01D0
+#define CMN_DIAG_PLL1_FBL_OVRD 0x01D1
+#define XCVR_PSM_RCTRL0 0x4001
+#define XCVR_PSM_RCTRL1 0x4201
+#define XCVR_PSM_RCTRL2 0x4401
+#define XCVR_PSM_RCTRL3 0x4601
+
+#define TX_TXCC_MGNFS_MULT_0000 0x4050
+#define TX_TXCC_MGNFS_MULT_0001 0x4250
+#define TX_TXCC_MGNFS_MULT_0002 0x4450
+#define TX_TXCC_MGNFS_MULT_0003 0x4650
+
+#define TX_PSC_A00 0x4100
+#define TX_PSC_A01 0x4300
+#define TX_PSC_A02 0x4500
+#define TX_PSC_A03 0x4700
+
+
+
+#define TX_PSC_A10 0x4101
+#define TX_PSC_A11 0x4301
+#define TX_PSC_A12 0x4501
+#define TX_PSC_A13 0x4701
+
+#define TX_PSC_A20 0x4102
+#define TX_PSC_A21 0x4302
+#define TX_PSC_A22 0x4502
+#define TX_PSC_A23 0x4702
+
+#define TX_PSC_A30 0x4103
+#define TX_PSC_A31 0x4303
+#define TX_PSC_A32 0x4503
+#define TX_PSC_A33 0x4703
+
+#define XCVR_DIAG_PLLDRC_CTRL0 0x40E0
+#define XCVR_DIAG_PLLDRC_CTRL1 0x42E0
+#define XCVR_DIAG_PLLDRC_CTRL2 0x44E0
+#define XCVR_DIAG_PLLDRC_CTRL3 0x46E0
+
+#define PHY_PMA_LANE_CFG 0xC000
+
+
+
+
+
+
+#define AFE_REG_DPLaneConfigurationregisterLane0 0xC408
+#define AFE_REG_DPLaneConfigurationregisterLane1 0xC448
+#define AFE_REG_DPLaneConfigurationregisterLane2 0xC488
+#define AFE_REG_DPLaneConfigurationregisterLane3 0xC4C8
+
+#define AFE_PHY_DP_MODE_CTL	0xC008
+#define AFE_DP_Clock_Control 0xC009
+#define AFE_CMN_DIAG_HSCLK_SEL 0x1E0
+#define AFE_CMN_PLL1_INTDIV 0xb4
+#define AFE_XCVR_DIAG_PLLDRC_CTRL 0x40e0
+
+
+
+
+#define TX_ANA_CTRL_REG_1  0x5020
+#define TX_ANA_CTRL_REG_2  0x5021
+#define TX_ANA_CTRL_REG_3  0x5026
+#define TX_ANA_CTRL_REG_4  0x5027
+#define TX_ANA_CTRL_REG_5  0x5029
+#define TXDA_CYA_AUXDA_CYA  0x5025
+#define TXDA_COEFF_CALC_CTRL 0x5022
+#define TX_DIG_CTRL_REG2 0x5024
+
+
+
+
+#define	TX_TXCC_MGNFS_MULT_000 ( 0x4050)
+#define	TX_TXCC_MGNFS_MULT_001 ( 0x4051)
+#define	TX_TXCC_MGNFS_MULT_010 ( 0x4052)
+#define	TX_TXCC_MGNFS_MULT_011 ( 0x4053)
+#define	TX_TXCC_MGNFS_MULT_100 ( 0x4054)
+#define	TX_TXCC_MGNFS_MULT_101 ( 0x4055)
+#define	TX_TXCC_MGNFS_MULT_110 ( 0x4056)
+#define	TX_TXCC_MGNFS_MULT_111 ( 0x4057)
+
+#define	TX_TXCC_CAL_SCLR_MULT  ( 0x4047)
+
+
+
+#define TX_TXCC_CPOST_MULT_10 0x404E
+#define TX_TXCC_CPOST_MULT_01 0x404D
+#define TX_TXCC_CPOST_MULT_00 0x404C
+#define TX_TXCC_CPOST_MULT_11 0x404F
+#define PHY_DP_TX_CTL 0xC408
+
+#define CMN_DIAG_PLL1_INCLK_CTRL 0x01DA
+
+
+#define TX_DIAG_TX_DRV 0x41E1
+
+#define AFE_LINK_RATE_1_6 16
+#define AFE_LINK_RATE_2_7 27
+#define AFE_LINK_RATE_5_4 54
+
+
+void Afe_ConfigLane(struct cdn_dp_device *dp, unsigned char lane, unsigned char voltageSwing, unsigned char preEmphasis);
+void AFE_EnableLanes(struct cdn_dp_device *dp, int activeLanes);
+void AFE_SetLinkRate(struct cdn_dp_device *dp, int link_rate, int ssc);
+void AFE_Init(struct cdn_dp_device *dp, int link_rate);
+
+#endif /* __SDTC01CAY_T28HPC_4T2R_VF180_6020__ */
