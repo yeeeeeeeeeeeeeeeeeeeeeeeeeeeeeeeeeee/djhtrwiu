@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dd68a0d_a6899242",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-02T14:23:10Z",
+      "side": 1,
+      "message": "I would use\n\nstruct ec_params_read_memmap *params;\n\nparams \u003d (struct ec_params_read_memmap *)msg-\u003edata;\nparams-\u003eoffset \u003d offset;\nparams-\u003esize \u003d bytes;\n\nbut that is really a personal preference.",
+      "revId": "0bb9096aa227ea1545c71192adf074f138ae9148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_c686962f",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-02T14:23:10Z",
+      "side": 1,
+      "message": "Does this really warrant a WARN_ON() ? Is it the caller\u0027s fault ?",
+      "revId": "0bb9096aa227ea1545c71192adf074f138ae9148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_e6839a1c",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-02T14:23:10Z",
+      "side": 1,
+      "message": "kfree() missing.",
+      "revId": "0bb9096aa227ea1545c71192adf074f138ae9148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_06815e14",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-07-02T14:23:10Z",
+      "side": 1,
+      "message": "Unnecessary { }",
+      "revId": "0bb9096aa227ea1545c71192adf074f138ae9148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
