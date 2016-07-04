@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3dbbeaf3_5830bdf4",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-04T04:22:45Z",
+      "side": 1,
+      "message": "This is not correct. seq_write returns 0 on success.",
+      "revId": "b9cc8738748588db5458d9083c66ea8c2998b26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dbbeaf3_188805d1",
         "filename": "drivers/mfd/cros_ec_debugfs.c",
         "patchSetId": 2
