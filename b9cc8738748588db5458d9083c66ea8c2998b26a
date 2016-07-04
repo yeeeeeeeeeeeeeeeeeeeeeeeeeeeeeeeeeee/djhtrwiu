@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbbeaf3_188805d1",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-04T01:42:14Z",
+      "side": 1,
+      "message": "devm_kmalloc",
+      "revId": "b9cc8738748588db5458d9083c66ea8c2998b26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_388bc9d1",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-04T01:42:14Z",
+      "side": 1,
+      "message": "This could be a devm_kmalloc, or we could simply have struct cros_ec_debugfs as a nested struct in cros_ec_dev.",
+      "revId": "b9cc8738748588db5458d9083c66ea8c2998b26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dbbeaf3_b876b9ba",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-04T01:42:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this could work as ec-\u003edebug_info is never assigned.",
+      "revId": "b9cc8738748588db5458d9083c66ea8c2998b26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
