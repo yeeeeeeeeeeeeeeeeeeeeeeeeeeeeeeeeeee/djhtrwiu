@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dd68a0d_b480d8ac",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-04T14:54:34Z",
+      "side": 1,
+      "message": "lock is not released in this case.\n\nIt might be easier to just allocate this buffer once and add a pointer to it to debug_info.",
+      "revId": "50cf98b90fa8e37e1410cdde3fc62273dbc21abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_d47d5c97",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-04T14:54:34Z",
+      "side": 1,
+      "message": "\"read recent\" is hard to understand. \"does not support reading the console log\" might be a bit better.",
+      "revId": "50cf98b90fa8e37e1410cdde3fc62273dbc21abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_54594c48",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-04T14:54:34Z",
+      "side": 1,
+      "message": "I preferred the earlier idea of using a single allocation and to have buf as part of struct cros_ec_debugfs.",
+      "revId": "50cf98b90fa8e37e1410cdde3fc62273dbc21abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_744e5085",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-04T14:54:34Z",
+      "side": 1,
+      "message": "devm_kzalloc() or kzalloc() would be a bit safer here since it would ensure that all structure elements are initialized.",
+      "revId": "50cf98b90fa8e37e1410cdde3fc62273dbc21abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_f48a60ca",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-04T14:54:34Z",
+      "side": 1,
+      "message": "The idea of using devm_kmalloc on allocation is that you don\u0027t have to call kfree(). If devm_kmalloc() was used, you have to use devm_kfree() or let the system handle the free as intended.\n\nOverall, since you don\u0027t use devm_kmalloc() consistently, the value of using it in the first place seems very limited.",
+      "revId": "50cf98b90fa8e37e1410cdde3fc62273dbc21abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_1488a4d0",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-04T14:54:34Z",
+      "side": 1,
+      "message": "If this does not result in an error abort, you should not use dev_err(). Better use dev_warn().",
+      "revId": "50cf98b90fa8e37e1410cdde3fc62273dbc21abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
