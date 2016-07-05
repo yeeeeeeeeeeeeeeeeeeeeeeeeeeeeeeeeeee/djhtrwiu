@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "3dd68a0d_b4da9881",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-05T04:12:53Z",
+      "side": 1,
+      "message": "Good point; makes sense.",
+      "parentUuid": "3dbbeaf3_d8b3ad14",
+      "revId": "50cf98b90fa8e37e1410cdde3fc62273dbc21abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_744e5085",
         "filename": "drivers/mfd/cros_ec_debugfs.c",
         "patchSetId": 4
