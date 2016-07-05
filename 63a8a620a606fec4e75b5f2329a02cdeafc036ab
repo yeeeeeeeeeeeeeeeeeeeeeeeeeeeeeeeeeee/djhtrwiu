@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbbeaf3_5bc43746",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-05T06:43:59Z",
+      "side": 1,
+      "message": "Made this non-fatal, in preparation for adding more debugfs files.",
+      "revId": "63a8a620a606fec4e75b5f2329a02cdeafc036ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
