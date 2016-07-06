@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "3dd68a0d_7581eae0",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-06T16:20:33Z",
+      "side": 1,
+      "message": "Not the caller\u0027s fault.  This is a very unexpected error condition where the EC has given us back a different response than we expect (we asked for N bytes and got no error but then were told that we didn\u0027t actually get N bytes!).  I tend to use WARN_ON for things that are so rare/unexpected that adding code complexity for an error message doesn\u0027t seem warranted.  ...but we still want this check because without it then a protocol error from the EC could cause a buffer overrun.",
+      "parentUuid": "3dd68a0d_c686962f",
+      "revId": "0bb9096aa227ea1545c71192adf074f138ae9148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dd68a0d_e6839a1c",
         "filename": "drivers/mfd/cros_ec.c",
         "patchSetId": 2
@@ -47,6 +65,29 @@
       "writtenOn": "2016-07-02T14:23:10Z",
       "side": 1,
       "message": "kfree() missing.",
+      "revId": "0bb9096aa227ea1545c71192adf074f138ae9148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd68a0d_d51c76c0",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-06T16:20:33Z",
+      "side": 1,
+      "message": "drinkcat appears to have done similar in \u003chttps://chromium-review.googlesource.com/#/c/358325/2/drivers/mfd/cros_ec.c\u003e ...but maybe more thorough?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
       "revId": "0bb9096aa227ea1545c71192adf074f138ae9148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
