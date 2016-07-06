@@ -49,6 +49,12 @@ struct mtk_drm_crtc {
 	int				cmdq_event;
 	wait_queue_head_t		wait_queue;
 
+	struct work_struct		unreference_work;
+	struct drm_framebuffer		*new_fb[OVL_LAYER_NR];
+	struct drm_framebuffer		*onscreen_fb[OVL_LAYER_NR];
+	struct drm_framebuffer		*old_fb[OVL_LAYER_NR];
+	struct mutex			lock;
+
 	struct mtk_drm_plane		planes[OVL_LAYER_NR];
 	void __iomem			*config_regs;
 	struct mtk_disp_mutex		*mutex;
@@ -209,6 +215,7 @@ static int ddp_cmdq_cb(void *data)
 		mtk_drm_crtc_finish_page_flip(mtk_crtc);
 		mtk_crtc->cmdq_needs_event = false;
 	}
+	schedule_work(&mtk_crtc->unreference_work);
 	wake_up(&mtk_crtc->wait_queue);
 
 	return 0;
@@ -237,6 +244,16 @@ void mtk_crtc_apply_plane_state(struct drm_crtc *crtc,
 				  mtk_plane->idx,
 				  &plane_state->pending,
 				  crtc_state->cmdq_handle);
+
+	mutex_lock(&mtk_crtc->lock);
+	if (mtk_crtc->new_fb[mtk_plane->idx])
+		drm_framebuffer_unreference(mtk_crtc->new_fb[mtk_plane->idx]);
+
+	if (plane_state->base.fb)
+		drm_framebuffer_reference(plane_state->base.fb);
+
+	mtk_crtc->new_fb[mtk_plane->idx] = plane_state->base.fb;
+	mutex_unlock(&mtk_crtc->lock);
 }
 
 static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
@@ -440,6 +457,26 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	mtk_smi_larb_put(ovl->larb_dev);
 }
 
+static void mtk_drm_crtc_unreference_work(struct work_struct *work)
+{
+	struct mtk_drm_crtc *mtk_crtc = container_of(work,
+			struct mtk_drm_crtc, unreference_work);
+	unsigned int i;
+
+	mutex_lock(&mtk_crtc->lock);
+	for (i = 0; i < OVL_LAYER_NR; i++) {
+		mtk_crtc->old_fb[i] = mtk_crtc->onscreen_fb[i];
+		mtk_crtc->onscreen_fb[i] = mtk_crtc->new_fb[i];
+		mtk_crtc->new_fb[i] = NULL;
+
+		if (mtk_crtc->old_fb[i]) {
+			drm_framebuffer_unreference(mtk_crtc->old_fb[i]);
+			mtk_crtc->old_fb[i] = NULL;
+		}
+	}
+	mutex_unlock(&mtk_crtc->lock);
+}
+
 static const struct drm_crtc_funcs mtk_crtc_funcs = {
 	.set_config		= drm_atomic_helper_set_config,
 	.page_flip		= drm_atomic_helper_page_flip,
@@ -572,7 +609,9 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	priv->crtc[pipe] = &mtk_crtc->base;
 	priv->num_pipes++;
 
+	mutex_init(&mtk_crtc->lock);
 	init_waitqueue_head(&mtk_crtc->wait_queue);
+	INIT_WORK(&mtk_crtc->unreference_work, mtk_drm_crtc_unreference_work);
 
 	if (drm_crtc_index(&mtk_crtc->base) == 0) {
 		mtk_crtc->cmdq_engine_flag = (BIT_ULL(CMDQ_ENG_DISP_OVL0) |
