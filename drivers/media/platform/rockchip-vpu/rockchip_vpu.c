@@ -814,6 +814,16 @@ static const struct rockchip_vpu_codec_ops rk3288_vpu_mode_ops[] = {
 	},
 };
 
+static struct rockchip_vpu_fmt rk3399_vpu_enc_fmts[] = {
+	{
+		.name = "VP8 Encoded Stream",
+		.fourcc = V4L2_PIX_FMT_VP8,
+		.codec_mode = RK_VPU_CODEC_VP8E,
+		.num_planes = 1,
+	},
+	{},
+};
+
 static struct rockchip_vpu_fmt rk3399_vpu_dec_fmts[] = {
 	{
 		.name = "Frames of VP8 Encoded Stream",
@@ -825,6 +835,13 @@ static struct rockchip_vpu_fmt rk3399_vpu_dec_fmts[] = {
 };
 
 static const struct rockchip_vpu_codec_ops rk3399_vpu_mode_ops[] = {
+	[RK_VPU_CODEC_VP8E] = {
+                .init = rk3399_vpu_vp8e_init,
+                .exit = rk3399_vpu_vp8e_exit,
+                .run = rk3399_vpu_vp8e_run,
+                .done = rk3399_vpu_vp8e_done,
+                .reset = rk3399_vpu_enc_reset,
+        },
 	[RK_VPU_CODEC_VP8D] = {
 		.init = rk3399_vpu_vp8d_init,
 		.exit = rk3399_vpu_vp8d_exit,
@@ -893,7 +910,7 @@ static const struct rockchip_vpu_variant rk3399_vpu_variant = {
 	.has_encoder = 1,
 	.has_decoder = 1,
 	.needs_enc_after_dec_war = 0,
-	.enc_fmts = NULL,
+	.enc_fmts = rk3399_vpu_enc_fmts,
 	.dec_fmts = rk3399_vpu_dec_fmts,
 	.mode_ops = rk3399_vpu_mode_ops,
 	.of_init = rockchip_vpu_of_init,
