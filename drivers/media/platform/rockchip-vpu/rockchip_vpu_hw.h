@@ -378,6 +378,13 @@ int rk3399_vpu_dec_irq(int irq, struct rockchip_vpu_dev *vpu);
 void rk3399_vpu_enc_reset(struct rockchip_vpu_ctx *ctx);
 void rk3399_vpu_dec_reset(struct rockchip_vpu_ctx *ctx);
 
+/* Run ops for rk3399 H264 encoder */
+int rk3399_vpu_h264e_init(struct rockchip_vpu_ctx *ctx);
+void rk3399_vpu_h264e_exit(struct rockchip_vpu_ctx *ctx);
+void rk3399_vpu_h264e_run(struct rockchip_vpu_ctx *ctx);
+void rk3399_vpu_h264e_done(struct rockchip_vpu_ctx *ctx,
+			   enum vb2_buffer_state result);
+
 /* Run ops for rk3399 VP8 encoder */
 int rk3399_vpu_vp8e_init(struct rockchip_vpu_ctx *ctx);
 void rk3399_vpu_vp8e_exit(struct rockchip_vpu_ctx *ctx);
