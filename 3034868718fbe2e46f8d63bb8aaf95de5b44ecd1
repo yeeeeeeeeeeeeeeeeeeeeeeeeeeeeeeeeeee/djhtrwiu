@@ -88,6 +88,23 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_6af66868",
+        "filename": "drivers/mfd/cros_ec_debugfs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2016-07-12T21:53:37Z",
+      "side": 1,
+      "message": "On second thought, can we just forward-declare this struct and hide the definition in cros_ec_debugfs.c? Then as it gets more complicated we aren\u0027t cluttering a header other files are going to be including, and I don\u0027t think there\u0027s any need for other files to reach in and touch the members of this struct.\n\nNotably, in cros_ec.h we just forward declare it and use a pointer anyway.",
+      "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_9533ce53",
         "filename": "drivers/mfd/cros_ec_debugfs.h",
         "patchSetId": 9
