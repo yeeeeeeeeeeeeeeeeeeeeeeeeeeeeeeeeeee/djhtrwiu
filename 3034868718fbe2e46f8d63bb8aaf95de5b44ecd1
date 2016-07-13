@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_3b6030e5",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-13T06:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a80ec12_07197671",
+      "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a80ec12_c70d9e33",
         "filename": "drivers/mfd/cros_ec_debugfs.c",
         "patchSetId": 9
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_db6824d2",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-13T06:15:43Z",
+      "side": 1,
+      "message": "Otherwise the workqueue gets no chance to run, and we never get the event.",
+      "parentUuid": "3ad6900d_557b06d5",
+      "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_3524c210",
         "filename": "drivers/mfd/cros_ec_debugfs.h",
         "patchSetId": 9
@@ -65,6 +101,24 @@
       "writtenOn": "2016-07-12T18:39:45Z",
       "side": 1,
       "message": "Where are we using anything from \u003clinux/spinlock.h\u003e here?\n\nWe should be including \u003clinux/mutex.h\u003e though.",
+      "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_bb544011",
+        "filename": "drivers/mfd/cros_ec_debugfs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-13T06:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad6900d_3524c210",
       "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -88,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_7b5ab83e",
+        "filename": "drivers/mfd/cros_ec_debugfs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-13T06:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad6900d_552946e5",
+      "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_6af66868",
         "filename": "drivers/mfd/cros_ec_debugfs.h",
         "patchSetId": 9
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_1b8a8cca",
+        "filename": "drivers/mfd/cros_ec_debugfs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-13T06:15:43Z",
+      "side": 1,
+      "message": "Yeah let\u0027s move it to the C file, no external function needs to access members directly.",
+      "parentUuid": "3ad6900d_6af66868",
+      "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_9533ce53",
         "filename": "drivers/mfd/cros_ec_debugfs.h",
         "patchSetId": 9
@@ -116,6 +206,30 @@
       "writtenOn": "2016-07-12T18:39:45Z",
       "side": 1,
       "message": "Add comment lines for these.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_9b4f7c7e",
+        "filename": "drivers/mfd/cros_ec_debugfs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-13T06:15:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad6900d_9533ce53",
       "range": {
         "startLine": 41,
         "startChar": 0,
