@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ad6900d_4027c3bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1113539
+      },
+      "writtenOn": "2016-07-13T00:58:00Z",
+      "side": 1,
+      "message": "Any specific reason you added link to the mailing list instead of repository link and branch from where you have picked up the commit.",
+      "revId": "684a5f7a0950f16d09dbb7bfbb2280a027fbe7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
