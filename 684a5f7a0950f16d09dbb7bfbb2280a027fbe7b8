@@ -16,6 +16,75 @@
       "revId": "684a5f7a0950f16d09dbb7bfbb2280a027fbe7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_80770b71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-13T01:32:48Z",
+      "side": 1,
+      "message": "It should be either a (final) SHA1 or an email link; having both is confusing.",
+      "parentUuid": "3ad6900d_4027c3bd",
+      "revId": "684a5f7a0950f16d09dbb7bfbb2280a027fbe7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_a047af0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-13T01:32:48Z",
+      "side": 1,
+      "message": "There should be at least some generic APL/Amenia entry you could attach to.",
+      "revId": "684a5f7a0950f16d09dbb7bfbb2280a027fbe7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_4038a391",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-13T01:32:48Z",
+      "side": 1,
+      "message": "I guess this CL alone doesn\u0027t unblock the system from booting, it rather enables graphics, right?",
+      "revId": "684a5f7a0950f16d09dbb7bfbb2280a027fbe7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_80f0eb01",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-13T01:32:48Z",
+      "side": 1,
+      "message": "Did you mean: lspci shows a number no more but a full name in English instead?",
+      "revId": "684a5f7a0950f16d09dbb7bfbb2280a027fbe7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
