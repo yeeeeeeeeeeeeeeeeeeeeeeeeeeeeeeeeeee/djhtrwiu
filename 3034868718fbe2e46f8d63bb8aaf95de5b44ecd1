@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_ac5ec85d",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2016-07-13T19:00:54Z",
+      "side": 1,
+      "message": "OK, how about this:\n\n while (!CIRC_CNT(cb-\u003ehead, cb-\u003etail, LOG_SIZE)) {\n     mutex_unlock(\u0026debug_info-\u003elog_mutex);\n     ret \u003d wait_event_interruptible(debug_info-\u003elog_wq, 1);\n     if (ret \u003c 0)\n         return;\n     mutex_lock(\u0026debug_info-\u003elog_mutex);\n }\n\nThen we always check the condition with the mutex held and release the lock when we are waiting on the waitqueue. (This seems like it should be a no-brainer condition variable primitive, but it looks like the closest thing is wait_event_interruptible_lock_irq which only operates on spinlocks.)",
+      "parentUuid": "3ad6900d_db6824d2",
+      "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_3524c210",
         "filename": "drivers/mfd/cros_ec_debugfs.h",
         "patchSetId": 9
