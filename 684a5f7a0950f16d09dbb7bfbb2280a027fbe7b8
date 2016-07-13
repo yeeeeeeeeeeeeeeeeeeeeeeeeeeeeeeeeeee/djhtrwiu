@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_119eeb6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2016-07-13T17:36:28Z",
+      "side": 1,
+      "message": "The link was present in the upstream and not added by me. Its just an affect of cherry-pick -x",
+      "parentUuid": "3ad6900d_80770b71",
+      "revId": "684a5f7a0950f16d09dbb7bfbb2280a027fbe7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_a047af0d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -71,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "3ad6900d_71ae5799",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2016-07-13T17:36:28Z",
+      "side": 1,
+      "message": "Right. Can drop this test.",
+      "parentUuid": "3ad6900d_4038a391",
+      "revId": "684a5f7a0950f16d09dbb7bfbb2280a027fbe7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_80f0eb01",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -82,6 +118,24 @@
       "writtenOn": "2016-07-13T01:32:48Z",
       "side": 1,
       "message": "Did you mean: lspci shows a number no more but a full name in English instead?",
+      "revId": "684a5f7a0950f16d09dbb7bfbb2280a027fbe7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_510dd38e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2016-07-13T17:36:28Z",
+      "side": 1,
+      "message": "lspci still shows the same output as earlier\ninstead of showing \"00.02.0 VGA compatible controller: Intel Corporation Device 5a84 (rev 03)\" \nIt now shows: \"00.02.0 VGA compatible controller: Intel Corporation Device 5a85 (rev 03)\"",
+      "parentUuid": "3ad6900d_80f0eb01",
       "revId": "684a5f7a0950f16d09dbb7bfbb2280a027fbe7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
