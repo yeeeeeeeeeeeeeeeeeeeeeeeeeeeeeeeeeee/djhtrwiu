@@ -385,7 +385,13 @@ static int tegra_rt5677_headset_init(struct snd_soc_pcm_runtime *runtime)
 	struct snd_soc_jack *jack;
 	int ret;
 
-	snd_soc_codec_set_sysclk(codec, NAU8825_CLK_MCLK, 0, 0, SND_SOC_CLOCK_IN);
+	/*
+	 * MCLK pin to nau8825 does 19.2Mhz which is not a good fit for 48kHz.
+	 * Use nau8825 FLL and BCLK to achieve a better sysclk (256*fs)
+	 */
+	snd_soc_codec_set_sysclk(codec, NAU8825_CLK_FLL_BLK, 0, 0, SND_SOC_CLOCK_IN);
+	snd_soc_dai_set_pll(runtime->codec_dai, 0,
+			0, 48000*16*2, 12288000);
 
 	/* Enable Headset and 4 Buttons Jack detection */
 	ret = snd_soc_card_jack_new(card, "Headset Jack",
