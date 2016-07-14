@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ad6900d_e74b8216",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-07-14T19:06:10Z",
+      "side": 1,
+      "message": "if this change is private to chromium use CHROMIUM (capitol letters).\nif it is coming from upstream then use UPSTREAM.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "2f19ff02527d9553d56110cb9059abd3c7f5e870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ad6900d_27564abe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-07-14T19:06:10Z",
+      "side": 1,
+      "message": "need a new line before TEST.",
+      "revId": "2f19ff02527d9553d56110cb9059abd3c7f5e870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
