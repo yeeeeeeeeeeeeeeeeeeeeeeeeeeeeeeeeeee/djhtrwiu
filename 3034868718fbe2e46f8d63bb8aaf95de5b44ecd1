@@ -144,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "faca38dd_d25e9161",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2016-07-18T21:13:16Z",
+      "side": 1,
+      "message": "Or if instead of using 1 as our condition for wait_event_interruptible in the suggestion I had above, we check CIRC_CNT(...), we can check the condition in a racy manner but make sure we check it again when the lock is taken and before we move on.",
+      "parentUuid": "faca38dd_bc3c8e85",
+      "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_3524c210",
         "filename": "drivers/mfd/cros_ec_debugfs.h",
         "patchSetId": 9
