@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faca38dd_6688c389",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1000489
+      },
+      "writtenOn": "2016-07-18T16:29:50Z",
+      "side": 1,
+      "message": "should these all go into base? you want it everywhere, right?",
+      "revId": "d5701472825af8357439c1f2da15d1bafead0641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
