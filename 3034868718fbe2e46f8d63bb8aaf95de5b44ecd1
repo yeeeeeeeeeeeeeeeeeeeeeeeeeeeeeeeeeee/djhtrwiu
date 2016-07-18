@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "faca38dd_bc3c8e85",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2016-07-18T19:51:01Z",
+      "side": 1,
+      "message": "You\u0027re right. It would be nice if we had wait_event_interruptible_cmd... Maybe:\n\n mutex_unlock(\u0026debug_info-\u003elog_mutex);\n ret \u003d wait_event_interruptible(debug_info-\u003elog_wq, ({\n         int free;\n         mutex_lock(\u0026debug_info-\u003elog_mutex);\n         free \u003d CIRC_CNT(cb-\u003ehead, cb-\u003etail, LOG_SIZE);\n         mutex_unlock(\u0026debug_info-\u003elog_mutex);\n         free;\n }));\n\nThat looks really ugly though. Are you sure there\u0027s no other primitive that does this? We can\u0027t just dig the spinlock out of the mutex directly and since we do cros_ec_cmd_xfer with the mutex in cros_ec_console_log_work I\u0027m not sure we can substitute the mutex for a spinlock wholesale.",
+      "parentUuid": "1a80ec12_4a21b3a5",
+      "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_3524c210",
         "filename": "drivers/mfd/cros_ec_debugfs.h",
         "patchSetId": 9
