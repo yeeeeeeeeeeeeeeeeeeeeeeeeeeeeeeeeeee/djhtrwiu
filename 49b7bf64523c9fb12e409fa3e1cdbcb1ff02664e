@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "ea534725_69f901ec",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1146300
+      },
+      "writtenOn": "2016-07-19T03:55:13Z",
+      "side": 1,
+      "message": "My understanding is that C initializes omitted fields with 0.\nhttps://gcc.gnu.org/onlinedocs/gcc/Designated-Inits.html seems to suggest that as well. Is that incorrect ?",
+      "parentUuid": "da3814b3_b06f76aa",
+      "revId": "49b7bf64523c9fb12e409fa3e1cdbcb1ff02664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faca38dd_e1ce5dc3",
         "filename": "drivers/mfd/cros_ec_debugfs.c",
         "patchSetId": 11
