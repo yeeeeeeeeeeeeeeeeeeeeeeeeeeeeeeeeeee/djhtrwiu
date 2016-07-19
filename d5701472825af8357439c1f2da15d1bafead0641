@@ -16,6 +16,24 @@
       "revId": "d5701472825af8357439c1f2da15d1bafead0641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a909b08_bf639742",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1157564
+      },
+      "writtenOn": "2016-07-19T13:23:56Z",
+      "side": 1,
+      "message": "This is what the scripts generate. It looks like they are supposed to consolidate common options back to base, but they don\u0027t appear to. I would prefer not hand editing the output of the scripts, which outputs a valid enough result as is.",
+      "parentUuid": "faca38dd_6688c389",
+      "revId": "d5701472825af8357439c1f2da15d1bafead0641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
