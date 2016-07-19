@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "da3814b3_b0d3f669",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-19T04:12:20Z",
+      "side": 1,
+      "message": "You learn something every day ,-P Fixed here, below, and in the follow-up patch.",
+      "parentUuid": "ea534725_69f901ec",
+      "revId": "49b7bf64523c9fb12e409fa3e1cdbcb1ff02664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faca38dd_e1ce5dc3",
         "filename": "drivers/mfd/cros_ec_debugfs.c",
         "patchSetId": 11
