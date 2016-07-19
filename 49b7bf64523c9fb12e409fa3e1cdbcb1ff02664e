@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "da3814b3_508bb286",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2016-07-19T03:52:28Z",
+      "side": 1,
+      "message": "If you initialize any field to non-zero, the compiler will automatically initialize the others to 0.\n\nhttps://gcc.gnu.org/onlinedocs/gcc/Designated-Inits.html#Designated-Inits\n\n\"Omitted field members are implicitly initialized the same as objects that have static storage duration.\"\n\nhttps://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html#Initializing-Structure-Members\n\n\"for structs means they are zero/NULL-initialized:\nIf you do not initialize a structure variable, the effect depends on whether it has static storage (see Storage Class Specifiers) or not. If it is, members with integral types are initialized with 0 and pointer members are initialized to NULL; otherwise, the value of the structure\u0027s members is indeterminate.\"",
+      "parentUuid": "da3814b3_b06f76aa",
+      "revId": "49b7bf64523c9fb12e409fa3e1cdbcb1ff02664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faca38dd_e1ce5dc3",
         "filename": "drivers/mfd/cros_ec_debugfs.c",
         "patchSetId": 11
