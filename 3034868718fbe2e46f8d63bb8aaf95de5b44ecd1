@@ -180,6 +180,24 @@
     },
     {
       "key": {
+        "uuid": "ea534725_86f2ea37",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1117055
+      },
+      "writtenOn": "2016-07-19T00:07:53Z",
+      "side": 1,
+      "message": "Oh, right. I missed the while ;p\n\nOK, this was much ado about nothing then. Whoops!",
+      "parentUuid": "da3814b3_d012424d",
+      "revId": "3034868718fbe2e46f8d63bb8aaf95de5b44ecd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ad6900d_3524c210",
         "filename": "drivers/mfd/cros_ec_debugfs.h",
         "patchSetId": 9
