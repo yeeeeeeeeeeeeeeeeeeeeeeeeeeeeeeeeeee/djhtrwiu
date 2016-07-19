@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da3814b3_b06f76aa",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-19T02:55:05Z",
+      "side": 1,
+      "message": "Why? This is on the stack so we need to zero these fields.",
+      "parentUuid": "faca38dd_813de9ac",
+      "revId": "49b7bf64523c9fb12e409fa3e1cdbcb1ff02664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faca38dd_e1ce5dc3",
         "filename": "drivers/mfd/cros_ec_debugfs.c",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2016-07-18T18:11:20Z",
       "side": 1,
       "message": "This can access debug_info-\u003eec_buffer[debug_info-\u003eec_buffer_size], which would be beyond the allocated buffer. It might be better to check idx first to prevent that from happening.",
+      "revId": "49b7bf64523c9fb12e409fa3e1cdbcb1ff02664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da3814b3_d06402d1",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-19T02:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faca38dd_e1ce5dc3",
       "revId": "49b7bf64523c9fb12e409fa3e1cdbcb1ff02664e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "da3814b3_f069fea5",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-19T02:55:05Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "faca38dd_e1377da1",
+      "revId": "49b7bf64523c9fb12e409fa3e1cdbcb1ff02664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faca38dd_212d153a",
         "filename": "drivers/mfd/cros_ec_debugfs.c",
         "patchSetId": 11
@@ -64,6 +118,24 @@
       "writtenOn": "2016-07-18T18:11:20Z",
       "side": 1,
       "message": "I am a bit concerned that this file is created before the variables its access functions use are initialized (such as the mutex). This creates a potential race condition. It might be better to move the function down a bit, after variables have been initialized.",
+      "revId": "49b7bf64523c9fb12e409fa3e1cdbcb1ff02664e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da3814b3_105f6afb",
+        "filename": "drivers/mfd/cros_ec_debugfs.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2016-07-19T02:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faca38dd_212d153a",
       "revId": "49b7bf64523c9fb12e409fa3e1cdbcb1ff02664e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
