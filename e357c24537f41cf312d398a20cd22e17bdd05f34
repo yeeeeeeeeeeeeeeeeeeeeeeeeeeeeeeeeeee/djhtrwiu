@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a371f0e_a69c1205",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 13705,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-19T19:15:37Z",
+      "side": 1,
+      "message": "Calling the function \"intel_chv_clip_cursor_or_cleanup()\" could make the convoluted logic slightly more obvious. The cleanup: block below looks like innocent and typical error handling however it\u0027s more complicated.\n\nOr maybe even better, split the cleanup: block into a different function. Anything that makes the lifecycle and ownership of cur_obj/cur_fb simpler and clearer.",
+      "revId": "e357c24537f41cf312d398a20cd22e17bdd05f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
