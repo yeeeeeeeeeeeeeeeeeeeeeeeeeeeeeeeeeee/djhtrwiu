@@ -16,6 +16,24 @@
       "revId": "e357c24537f41cf312d398a20cd22e17bdd05f34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aa2cb7a_430f2634",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 13705,
+      "author": {
+        "id": 1135059
+      },
+      "writtenOn": "2016-07-20T03:09:22Z",
+      "side": 1,
+      "message": "Yeah, agree it is a non obvious way of doing the cleanup on error and actually doing cleanup when we no longer need the temp buffers. Will change it.",
+      "parentUuid": "2a371f0e_a69c1205",
+      "revId": "e357c24537f41cf312d398a20cd22e17bdd05f34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
