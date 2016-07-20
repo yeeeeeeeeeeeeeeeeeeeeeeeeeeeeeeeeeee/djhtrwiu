@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a7fbbe7_672a32e6",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1945,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-20T23:44:09Z",
+      "side": 1,
+      "message": "This is a generic and short name for a very specific issue. Something longer like: clipped_cursor_copy",
+      "range": {
+        "startLine": 1945,
+        "startChar": 25,
+        "endLine": 1945,
+        "endChar": 34
+      },
+      "revId": "9acec878d6f5ce7d3312517b80837e34e3ac452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a2d33d5_721f6e14",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 13725,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-20T23:44:09Z",
+      "side": 1,
+      "message": "Nit:\n\n  if (cur_fb)\n    // short line\n  else {\n    // long\n    // block\n  }\n\nEasier to read and negation gone.",
+      "revId": "9acec878d6f5ce7d3312517b80837e34e3ac452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aa1dfaa_f078a05b",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 13861,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-20T23:44:09Z",
+      "side": 1,
+      "message": "Make cur_fb and some others a \"const\". Not just for the compiler to catch future mistakes but also for mere readability.",
+      "range": {
+        "startLine": 13861,
+        "startChar": 25,
+        "endLine": 13861,
+        "endChar": 31
+      },
+      "revId": "9acec878d6f5ce7d3312517b80837e34e3ac452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_2784ba04",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 13868,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-20T23:44:09Z",
+      "side": 1,
+      "message": "Either use \"dev\" everywhere or \"plane-\u003edev\" everywhere.",
+      "range": {
+        "startLine": 13868,
+        "startChar": 19,
+        "endLine": 13868,
+        "endChar": 29
+      },
+      "revId": "9acec878d6f5ce7d3312517b80837e34e3ac452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_c7b3dee4",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 13900,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-20T23:44:09Z",
+      "side": 1,
+      "message": "const bool cursor_clipping \u003d ...",
+      "range": {
+        "startLine": 13900,
+        "startChar": 5,
+        "endLine": 13900,
+        "endChar": 58
+      },
+      "revId": "9acec878d6f5ce7d3312517b80837e34e3ac452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_67a5d29a",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 13901,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-20T23:44:09Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 13901,
+        "startChar": 5,
+        "endLine": 13901,
+        "endChar": 12
+      },
+      "revId": "9acec878d6f5ce7d3312517b80837e34e3ac452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
