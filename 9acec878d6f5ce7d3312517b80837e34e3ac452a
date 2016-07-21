@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "aacb0f93_d406dc74",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 13725,
+      "author": {
+        "id": 1135059
+      },
+      "writtenOn": "2016-07-21T07:36:20Z",
+      "side": 1,
+      "message": "Simple suggestion but makes a lot of difference. Thanks.",
+      "parentUuid": "4a2d33d5_721f6e14",
+      "revId": "9acec878d6f5ce7d3312517b80837e34e3ac452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aa1dfaa_f078a05b",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 14
@@ -53,6 +71,30 @@
       "writtenOn": "2016-07-20T23:44:09Z",
       "side": 1,
       "message": "Make cur_fb and some others a \"const\". Not just for the compiler to catch future mistakes but also for mere readability.",
+      "range": {
+        "startLine": 13861,
+        "startChar": 25,
+        "endLine": 13861,
+        "endChar": 31
+      },
+      "revId": "9acec878d6f5ce7d3312517b80837e34e3ac452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_f401d85e",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 13861,
+      "author": {
+        "id": 1135059
+      },
+      "writtenOn": "2016-07-21T07:36:20Z",
+      "side": 1,
+      "message": "Yes, but would need type casting for assignment to non constant pointer to avoid -Werror, but guess that\u0027s acceptable",
+      "parentUuid": "2aa1dfaa_f078a05b",
       "range": {
         "startLine": 13861,
         "startChar": 25,
