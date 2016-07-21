@@ -107,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "0a7fbbe7_ada169a6",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 13861,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-21T14:09:40Z",
+      "side": 1,
+      "message": "I meant:\n   struct drm_framebuffer * const cur_fb\nnot:\n   const struct drm_framebuffer * cur_fb\n\nThis *pointer* (and a couple others) is just a local variable / shortcut which never changes - good to highlight that.\nDidn\u0027t consider the content pointed at.\nCasting \u003d bad :-)",
+      "parentUuid": "aacb0f93_f401d85e",
+      "range": {
+        "startLine": 13861,
+        "startChar": 25,
+        "endLine": 13861,
+        "endChar": 31
+      },
+      "revId": "9acec878d6f5ce7d3312517b80837e34e3ac452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_2784ba04",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 14
@@ -141,6 +165,30 @@
       "writtenOn": "2016-07-20T23:44:09Z",
       "side": 1,
       "message": "const bool cursor_clipping \u003d ...",
+      "range": {
+        "startLine": 13900,
+        "startChar": 5,
+        "endLine": 13900,
+        "endChar": 58
+      },
+      "revId": "9acec878d6f5ce7d3312517b80837e34e3ac452a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_cdae9d95",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 13900,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-21T14:09:40Z",
+      "side": 1,
+      "message": "... because you have the same line twice.",
+      "parentUuid": "0a7fbbe7_c7b3dee4",
       "range": {
         "startLine": 13900,
         "startChar": 5,
