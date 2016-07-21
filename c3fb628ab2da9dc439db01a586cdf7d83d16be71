@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a7fbbe7_9bca1b16",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 13762,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-21T17:32:49Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 13762,
+        "startChar": 25,
+        "endLine": 13762,
+        "endChar": 28
+      },
+      "revId": "c3fb628ab2da9dc439db01a586cdf7d83d16be71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_7baba720",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 13871,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-21T17:32:49Z",
+      "side": 1,
+      "message": "if plane-\u003efb should be a const then submit an independent patch to fix that; otherwise don\u0027t const and throw away the const a few lines down.",
+      "revId": "c3fb628ab2da9dc439db01a586cdf7d83d16be71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
