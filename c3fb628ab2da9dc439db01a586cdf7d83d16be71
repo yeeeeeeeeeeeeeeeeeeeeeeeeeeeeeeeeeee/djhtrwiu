@@ -39,6 +39,24 @@
       "revId": "c3fb628ab2da9dc439db01a586cdf7d83d16be71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_3b584f63",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 13871,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-21T17:36:11Z",
+      "side": 1,
+      "message": "Of course I meant *(plane-\u003efb), sorry for the noise.",
+      "parentUuid": "0a7fbbe7_7baba720",
+      "revId": "c3fb628ab2da9dc439db01a586cdf7d83d16be71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
