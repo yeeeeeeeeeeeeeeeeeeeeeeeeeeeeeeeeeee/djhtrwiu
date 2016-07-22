@@ -701,6 +701,63 @@ ap_i2c_audio: &i2c8 {
 	status = "okay";
 };
 
+&dfi {
+	status = "okay";
+};
+
+&dmc {
+	status = "okay";
+	center-supply = <&ppvar_centerlogic>;
+	upthreshold = <15>;
+	downdifferential = <10>;
+};
+
+&ddr_timing {
+	pd_idle = <0x40>;
+	sr_idle = <0x2>;
+	sr_mc_gate = <0x3>;
+	srpd_lite_idle = <0x4>;
+	standby_idle = <0x2000>;
+	lpddr3_drv = <LP3_DS_34ohm>;
+	lpddr3_odt = <LP3_ODT_120ohm>;
+	phy_lpddr3_ca_drv = <PHY_DRV_ODT_48>;
+	phy_lpddr3_dq_drv = <PHY_DRV_ODT_34_3>;
+	lpddr3_odt_dis_freq = <666>;
+	auto_pd_dis_freq = <666>;
+};
+
+&dmc_opp_table {
+	opp00 {
+		opp-hz = /bits/ 64 <200000000>;
+		opp-microvolt = <850000>;
+	};
+
+	opp01 {
+		opp-hz = /bits/ 64 <400000000>;
+		opp-microvolt = <875000>;
+	};
+
+	/*
+	 * as test, when do ddr dvfs, if ddr frequency exceed 666MHz,
+	 * it need higher center logic voltage when center logic
+	 * leakage low, so increase center logic to 950mv.
+	 */
+	opp02 {
+		opp-hz = /bits/ 64 <666000000>;
+		opp-microvolt = <950000>;
+	};
+
+	opp03 {
+		opp-hz = /bits/ 64 <800000000>;
+		opp-microvolt = <950000>;
+	};
+
+	opp04 {
+		opp-hz = /bits/ 64 <933000000>;
+		opp-microvolt = <950000>;
+	};
+};
+
 &sdhci {
 	/*
 	 * Signal integrity isn't great at 200 MHz and 150 MHz (DDR) gives the
@@ -862,6 +919,7 @@ ap_i2c_audio: &i2c8 {
 
 &vopb {
 	status = "okay";
+	devfreq = <&dmc>;
 	assigned-clocks = <&cru ACLK_VOP0>, <&cru HCLK_VOP0>;
 	assigned-clock-rates = <400000000>, <200000000>;
 };
@@ -872,6 +930,7 @@ ap_i2c_audio: &i2c8 {
 
 &vopl {
 	status = "okay";
+	devfreq = <&dmc>;
 	assigned-clocks = <&cru ACLK_VOP1>, <&cru HCLK_VOP1>;
 	assigned-clock-rates = <400000000>, <200000000>;
 };
