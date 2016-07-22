@@ -72,6 +72,41 @@
     },
     {
       "key": {
+        "uuid": "0a7fbbe7_e9d42cbc",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13694,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T09:32:48Z",
+      "side": 1,
+      "message": "Actually you could just pass clipped_cursor as the direct argument to the function?",
+      "parentUuid": "0a7fbbe7_a95cf485",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_a9ca3415",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13697,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T09:32:48Z",
+      "side": 1,
+      "message": "Since this function is called from only one place I think it would be clearer and could be faster to move this check outside the function just before calling it.",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_50f95d82",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 16
