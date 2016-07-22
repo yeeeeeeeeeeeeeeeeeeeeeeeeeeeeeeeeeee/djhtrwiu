@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "aacb0f93_547f6c44",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13694,
+      "author": {
+        "id": 1135059
+      },
+      "writtenOn": "2016-07-22T06:15:05Z",
+      "side": 1,
+      "message": "IMHO this does not add any much readability or any other advantage. In-fact it is very much clear in the function I intend to modify the pointer and this in fact misleads to some extent in my opinion.",
+      "parentUuid": "0a7fbbe7_53ab2772",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_50f95d82",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 16
@@ -116,6 +134,30 @@
     },
     {
       "key": {
+        "uuid": "aacb0f93_54d1ac51",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13762,
+      "author": {
+        "id": 1135059
+      },
+      "writtenOn": "2016-07-22T06:15:05Z",
+      "side": 1,
+      "message": "negative. Will expand.",
+      "parentUuid": "0a7fbbe7_b08b791a",
+      "range": {
+        "startLine": 13762,
+        "startChar": 60,
+        "endLine": 13762,
+        "endChar": 64
+      },
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_33f4f38b",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 16
@@ -127,6 +169,24 @@
       "writtenOn": "2016-07-22T00:11:33Z",
       "side": 1,
       "message": "Inline above? And then const :-)",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aacb0f93_74d4a843",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13867,
+      "author": {
+        "id": 1135059
+      },
+      "writtenOn": "2016-07-22T06:15:05Z",
+      "side": 1,
+      "message": "I thought about this and then disregarded this as I think there is no need to touch existing code which is not relevant for this change. Even if the code goes as is in the same patch diff.",
+      "parentUuid": "0a7fbbe7_33f4f38b",
       "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
