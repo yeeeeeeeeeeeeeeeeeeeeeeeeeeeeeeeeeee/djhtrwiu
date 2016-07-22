@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a7fbbe7_d3b637d7",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13692,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T00:11:33Z",
+      "side": 1,
+      "message": "Small preference for:\n\n  intel_chv_clean_clipped_cursor()",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_53ab2772",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13694,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T00:11:33Z",
+      "side": 1,
+      "message": "Replace with this\n\n   struct drm_framebuffer * const clipped_cursor \u003d dev-\u003edev_private-\u003eclipped_cursor_fb;",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_50f95d82",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13712,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T00:11:33Z",
+      "side": 1,
+      "message": "Same as below: at least half of these pointers are also mere convenience aliases, so you can make this more obvious with some \"const-ness\" here too.",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_10c8c54a",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13728,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T00:11:33Z",
+      "side": 1,
+      "message": "This comment is just paraphrasing the next line of code.",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_30f4e98b",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13733,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T00:11:33Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 13733,
+        "startChar": 22,
+        "endLine": 13733,
+        "endChar": 25
+      },
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_b08b791a",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13762,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T00:11:33Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 13762,
+        "startChar": 60,
+        "endLine": 13762,
+        "endChar": 64
+      },
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_33f4f38b",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13867,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T00:11:33Z",
+      "side": 1,
+      "message": "Inline above? And then const :-)",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_73ee6bbb",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13870,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T00:11:33Z",
+      "side": 1,
+      "message": "paraphrasing code",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
