@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0a7fbbe7_a95cf485",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13694,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T09:01:37Z",
+      "side": 1,
+      "message": "Getting rid of the many dev_priv indirections below would not only make the code shorter; it would also save some dev_priv-\u003e memory accesses (unlike the compiler I\u0027m assuming there are no concurrent accesses)",
+      "parentUuid": "aacb0f93_547f6c44",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a7fbbe7_50f95d82",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 16
@@ -187,6 +205,24 @@
       "side": 1,
       "message": "I thought about this and then disregarded this as I think there is no need to touch existing code which is not relevant for this change. Even if the code goes as is in the same patch diff.",
       "parentUuid": "0a7fbbe7_33f4f38b",
+      "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a7fbbe7_c9592895",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 13867,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-22T09:01:37Z",
+      "side": 1,
+      "message": "Sorry I missed this small unchanged white block stuck in the middle of all the green changes",
+      "parentUuid": "aacb0f93_74d4a843",
       "revId": "b45f5f9df3a3ae205b3490c6040ab2386c302520",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
