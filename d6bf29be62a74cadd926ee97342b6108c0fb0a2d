@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a147fd3_c291534f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-25T19:05:48Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like you posted v3-v8 to the mailing-list, so you may want to collapse them all into a single v3 before posting again to intel-gfx",
+      "revId": "d6bf29be62a74cadd926ee97342b6108c0fb0a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a50d3ef_d188841b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-25T19:05:48Z",
+      "side": 1,
+      "message": "Thanks Shobhit for all the style fixes,  I find the code vastly easier to follow now. I hope I\u0027m not the only one :-) and that this digression off-list was productive. However I\u0027m no intel-gfx expert and can\u0027t speak to the correctness, which is one of the reasons this should go back to the list and this line replaced with newer link.",
+      "revId": "d6bf29be62a74cadd926ee97342b6108c0fb0a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a617bbb_1723d4af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-25T19:05:48Z",
+      "side": 1,
+      "message": "I think the issue this fixes happens only on the left edge of the extended display / pipe C positioned on the right side (thx DK). Something like this needs to be in the TEST line for it to be +1 Verified.",
+      "revId": "d6bf29be62a74cadd926ee97342b6108c0fb0a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a147fd3_e2c8177a",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 13705,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-25T19:05:48Z",
+      "side": 1,
+      "message": "combine with declaration (and const ;-)",
+      "revId": "d6bf29be62a74cadd926ee97342b6108c0fb0a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a147fd3_a2f45fbf",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 13765,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-07-25T19:05:48Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 13765,
+        "startChar": 25,
+        "endLine": 13765,
+        "endChar": 27
+      },
+      "revId": "d6bf29be62a74cadd926ee97342b6108c0fb0a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
