@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fdd7d60_40f7bc2b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-early-opp.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-28T15:53:36Z",
+      "side": 1,
+      "message": "In order to make old devices useful, please at least put some bogus energy costs in for ES1 silicon.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 2
+      },
+      "revId": "0736ab7cc341b62344e256b15d20fbeae176cff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8fdd7d60_60fab815",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-07-28T15:53:36Z",
+      "side": 1,
+      "message": "Should probably use a standard #include like we do for everything else.",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 142,
+        "endChar": 37
+      },
+      "revId": "0736ab7cc341b62344e256b15d20fbeae176cff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
