@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34ef8a71_60b3529a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1138144
+      },
+      "writtenOn": "2016-07-29T07:03:47Z",
+      "side": 1,
+      "message": "This line is already in mainline kernel@@",
+      "revId": "0af5699b87a3fbbf047bcd078d8b2a9e5d54ba3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
