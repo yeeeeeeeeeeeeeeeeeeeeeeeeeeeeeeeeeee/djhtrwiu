@@ -526,31 +526,6 @@ static int cdn_dp_get_cap_lanes(struct cdn_dp_device *dp,
 	return lanes;
 }
 
-static int cdn_dp_phy_power_ctrl(struct cdn_dp_device *dp,
-				 struct cdn_dp_port *port, bool enable)
-{
-	struct phy *phy = port->phy;
-	int ret;
-	int count = 0;
-
-	while (phy->power_count > 0) {
-		ret = phy_power_off(phy);
-		if (ret)
-			return ret;
-		count++;
-	}
-
-	count = enable ? count + 1 : count - 1;
-	while (count-- > 0) {
-		ret = phy_power_on(phy);
-		if (ret)
-			return ret;
-	}
-
-	port->phy_status = enable;
-	return 0;
-}
-
 static int cdn_dp_pd_event(struct notifier_block *nb,
 			   unsigned long event, void *priv)
 {
@@ -580,7 +555,7 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 	}
 
 	if (!new_cap_lanes) {
-		ret = cdn_dp_phy_power_ctrl(dp, port, false);
+		ret = phy_power_off(port->phy);
 		if (ret) {
 			dev_err(dp->dev, "phy power off failed: %d", ret);
 			return;
@@ -630,13 +605,15 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 	if (dp->fw_loaded)
 		cdn_dp_set_firmware_active(dp, true);
 
-	ret = cdn_dp_phy_power_ctrl(dp, port, true);
+	ret = phy_power_on(port->phy);
 	if (ret) {
 		if (!dp->fw_loaded)
 			release_firmware(dp->fw);
 		dev_err(dp->dev, "phy power on failed: %d\n", ret);
 		return;
 	}
+
+	port->phy_status = true;
 
 	if (!dp->fw_loaded) {
 		ret = cdn_dp_firmware_init(dp);
@@ -681,9 +658,12 @@ static void cdn_dp_pd_event_wq(struct work_struct *work)
 	}
 
 err_firmware:
-	ret = cdn_dp_phy_power_ctrl(dp, port, false);
+	ret = phy_power_off(port->phy);
 	if (ret)
 		dev_err(dp->dev, "phy power off failed: %d", ret);
+	else
+		port->phy_status = false;
+
 	if (dp->fw_loaded)
 		cdn_dp_set_firmware_active(dp, false);
 }

@@ -247,7 +247,7 @@ struct rockchip_typec_phy {
 	struct device *dev;
 	void __iomem *base;
 	struct extcon_dev *extcon;
-	struct phy *phy;
+	struct phy *phy[2];
 	struct regmap *grf_regs;
 	struct clk *clk_core;
 	struct clk *clk_ref;
@@ -255,6 +255,8 @@ struct rockchip_typec_phy {
 	struct reset_control *pipe_rst;
 	struct reset_control *tcphy_rst;
 	struct rockchip_usb3phy_port_cfg port_cfgs;
+	/* mutex to protect access to individual PHYs */
+	struct mutex lock;
 
 	bool flip;
 	u8 mode;
@@ -407,26 +409,6 @@ static void tcphy_dp_cfg_lane(struct rockchip_typec_phy *tcphy, u32 lane)
 	writel(rdata, tcphy->base + XCVR_DIAG_PLLDRC_CTRL(lane));
 }
 
-static void tcphy_cfg_pin_assign(struct rockchip_typec_phy *tcphy)
-{
-	switch (tcphy->pin_assign) {
-	case PIN_ASSIGN_A:
-		writel(0x19d5, tcphy->base + PMA_LANE_CFG);
-		break;
-	case PIN_ASSIGN_B:
-		writel(0x1500, tcphy->base + PMA_LANE_CFG);
-		break;
-	case PIN_ASSIGN_C:
-	case PIN_ASSIGN_E:
-		writel(0x51d9, tcphy->base + PMA_LANE_CFG);
-		break;
-	case PIN_ASSIGN_D:
-	case PIN_ASSIGN_F:
-		writel(0x5100, tcphy->base + PMA_LANE_CFG);
-		break;
-	};
-}
-
 static inline int property_enable(struct rockchip_typec_phy *tcphy,
 				  const struct usb3phy_reg *reg, bool en)
 {
@@ -434,50 +416,6 @@ static inline int property_enable(struct rockchip_typec_phy *tcphy,
 	u32 val = en << reg->enable_bit;
 
 	return regmap_write(tcphy->grf_regs, reg->offset, val | mask);
-}
-
-static void tcphy_lanes_config(struct rockchip_typec_phy *tcphy)
-{
-	struct rockchip_usb3phy_port_cfg *cfg = &tcphy->port_cfgs;
-	u32 i;
-
-	property_enable(tcphy, &cfg->typec_conn_dir, tcphy->flip);
-
-	tcphy_cfg_24m(tcphy, 0x4);
-
-	switch (tcphy->mode) {
-	case MODE_UFP_USB:
-	case MODE_DFP_USB:
-		tcphy_cfg_usb_pll(tcphy);
-		if (tcphy->flip) {
-			tcphy_tx_usb_cfg_lane(tcphy, 3);
-			tcphy_rx_usb_cfg_lane(tcphy, 2);
-		} else {
-			tcphy_tx_usb_cfg_lane(tcphy, 0);
-			tcphy_rx_usb_cfg_lane(tcphy, 1);
-		}
-		break;
-	case MODE_DFP_DP:
-		tcphy_cfg_dp_pll(tcphy);
-		for (i = 0; i < 4; i++)
-			tcphy_dp_cfg_lane(tcphy, i);
-		break;
-	case MODE_DFP_USB | MODE_DFP_DP:
-		tcphy_cfg_usb_pll(tcphy);
-		tcphy_cfg_dp_pll(tcphy);
-		if (tcphy->flip) {
-			tcphy_tx_usb_cfg_lane(tcphy, 3);
-			tcphy_rx_usb_cfg_lane(tcphy, 2);
-			tcphy_dp_cfg_lane(tcphy, 0);
-			tcphy_dp_cfg_lane(tcphy, 1);
-		} else {
-			tcphy_tx_usb_cfg_lane(tcphy, 0);
-			tcphy_rx_usb_cfg_lane(tcphy, 1);
-			tcphy_dp_cfg_lane(tcphy, 2);
-			tcphy_dp_cfg_lane(tcphy, 3);
-		}
-		break;
-	}
 }
 
 static void tcphy_dp_aux_calibration(struct rockchip_typec_phy *tcphy)
@@ -571,61 +509,11 @@ static void tcphy_dp_aux_calibration(struct rockchip_typec_phy *tcphy)
 	writel(val, tcphy->base + TX_DIG_CTRL_REG_2);
 }
 
-static int tcphy_usb3_init(struct rockchip_typec_phy *tcphy)
+static int tcphy_phy_init(struct rockchip_typec_phy *tcphy, u8 mode)
 {
 	struct rockchip_usb3phy_port_cfg *cfg = &tcphy->port_cfgs;
-	const struct usb3phy_reg *reg = &cfg->pipe_status;
-	int timeout;
-	unsigned int val;
-
-	/* wait TCPHY for pipe ready */
-	for (timeout = 0; timeout < 100; timeout++) {
-		regmap_read(tcphy->grf_regs, reg->offset, &val);
-		if (!(val & BIT(reg->enable_bit)))
-			return 0;
-		usleep_range(10, 20);
-	}
-
-	dev_err(tcphy->dev, "wait pipe ready timeout!\n");
-	return -EBUSY;
-}
-
-static int tcphy_dp_init(struct rockchip_typec_phy *tcphy)
-{
-	struct rockchip_usb3phy_port_cfg *cfg = &tcphy->port_cfgs;
-	u16 val;
-	int ret;
-
-	property_enable(tcphy, &cfg->uphy_dp_sel, 1);
-
-	ret = readx_poll_timeout(readl, tcphy->base + DP_MODE_CTL,
-				 val, val & BIT(6), 1000, PHY_MODE_SET_TIMEOUT);
-	if (ret < 0) {
-		dev_err(tcphy->dev, "failed to wait TCPHY for DP ready\n");
-		return ret;
-	}
-
-	tcphy_dp_aux_calibration(tcphy);
-
-	if (tcphy->mode & MODE_DFP_USB)
-		writel(0xc101, tcphy->base + DP_MODE_CTL);
-	else
-		writel(0x0101, tcphy->base + DP_MODE_CTL);
-
-	ret = readx_poll_timeout(readl, tcphy->base + DP_MODE_CTL,
-				 val, val & BIT(4), 1000, PHY_MODE_SET_TIMEOUT);
-	if (ret < 0) {
-		dev_warn(tcphy->dev, "failed to wait TCPHY enter A0\n");
-		return -EPROBE_DEFER;
-	}
-
-	return 0;
-}
-
-static int tcphy_phy_init(struct rockchip_typec_phy *tcphy)
-{
+	int ret, i;
 	u32 val;
-	int ret;
 
 	ret = clk_prepare_enable(tcphy->clk_core);
 	if (ret) {
@@ -641,16 +529,33 @@ static int tcphy_phy_init(struct rockchip_typec_phy *tcphy)
 
 	reset_control_deassert(tcphy->tcphy_rst);
 
-	tcphy_lanes_config(tcphy);
+	property_enable(tcphy, &cfg->typec_conn_dir, tcphy->flip);
 
-	tcphy_cfg_pin_assign(tcphy);
+	tcphy_cfg_24m(tcphy, 0x4);
 
-	if (tcphy->mode & MODE_DFP_DP) {
-		if (tcphy->mode & MODE_DFP_USB)
-			writel(0xc104, tcphy->base + DP_MODE_CTL);
-		else
-			writel(0x0104, tcphy->base + DP_MODE_CTL);
+	if (mode == MODE_DFP_DP) {
+		tcphy_cfg_dp_pll(tcphy);
+		for (i = 0; i < 4; i++)
+			tcphy_dp_cfg_lane(tcphy, i);
+		writel(0x51d9, tcphy->base + PMA_LANE_CFG);
+	} else {
+		tcphy_cfg_usb_pll(tcphy);
+		tcphy_cfg_dp_pll(tcphy);
+		if (tcphy->flip) {
+			tcphy_tx_usb_cfg_lane(tcphy, 3);
+			tcphy_rx_usb_cfg_lane(tcphy, 2);
+			tcphy_dp_cfg_lane(tcphy, 0);
+			tcphy_dp_cfg_lane(tcphy, 1);
+		} else {
+			tcphy_tx_usb_cfg_lane(tcphy, 0);
+			tcphy_rx_usb_cfg_lane(tcphy, 1);
+			tcphy_dp_cfg_lane(tcphy, 2);
+			tcphy_dp_cfg_lane(tcphy, 3);
+		}
+		writel(0x5100, tcphy->base + PMA_LANE_CFG);
 	}
+
+	writel(0xc104, tcphy->base + DP_MODE_CTL);
 
 	reset_control_deassert(tcphy->uphy_rst);
 
@@ -659,17 +564,13 @@ static int tcphy_phy_init(struct rockchip_typec_phy *tcphy)
 				 PHY_MODE_SET_TIMEOUT);
 	if (ret < 0) {
 		dev_err(tcphy->dev, "wait pma ready timeout\n");
-		goto timeout_pma_ready;
+		return -1;
 	}
 
 	reset_control_deassert(tcphy->pipe_rst);
 
 	return 0;
 
-timeout_pma_ready:
-	reset_control_assert(tcphy->tcphy_rst);
-	reset_control_assert(tcphy->uphy_rst);
-	clk_disable_unprepare(tcphy->clk_ref);
 err_clk_core:
 	clk_disable_unprepare(tcphy->clk_core);
 	return ret;
@@ -684,9 +585,8 @@ static void tcphy_phy_deinit(struct rockchip_typec_phy *tcphy)
 	clk_disable_unprepare(tcphy->clk_ref);
 }
 
-static int rockchip_typec_phy_power_on(struct phy *phy)
+static int tcphy_get_mode(struct rockchip_typec_phy *tcphy)
 {
-	struct rockchip_typec_phy *tcphy = phy_get_drvdata(phy);
 	struct extcon_dev *edev = tcphy->extcon;
 	union extcon_property_value property;
 	unsigned int id = EXTCON_USB_HOST;
@@ -713,63 +613,155 @@ static int rockchip_typec_phy_power_on(struct phy *phy)
 		id = EXTCON_DISP_DP;
 	}
 
-	if (tcphy->mode == mode)
-		return 0;
-
-	tcphy->mode = mode;
 	ret = extcon_get_property(edev, id, EXTCON_PROP_USB_TYPEC_POLARITY,
 				  &property);
-	if (ret) {
+	if (ret)
 		dev_err(tcphy->dev, "get property failed\n");
-		goto err_power_init;
-	}
 
 	tcphy->flip = property.intval ? 1 : 0;
 
-	regmap_write(tcphy->grf_regs, GRF_SOC_CON26,
-		     DPTX_HPD_SEL_MASK | DPTX_HPD_DEL);
-
-	ret = tcphy_phy_init(tcphy);
-	if (ret)
-		goto err_power_init;
-
-	if (mode & (MODE_UFP_USB | MODE_DFP_USB)) {
-		ret = tcphy_usb3_init(tcphy);
-		if (ret)
-			goto err_phy_power_on;
-	}
-
-	if (mode & MODE_DFP_DP) {
-		ret = tcphy_dp_init(tcphy);
-		if (ret)
-			goto err_phy_power_on;
-
-		regmap_write(tcphy->grf_regs, GRF_SOC_CON26,
-			     DPTX_HPD_SEL_MASK | DPTX_HPD_SEL);
-	}
-
-	return 0;
-
-err_phy_power_on:
-	tcphy_phy_deinit(tcphy);
-err_power_init:
-	tcphy->mode = MODE_DISCONNECT;
-	return ret;
+	return mode;
 }
 
-static int rockchip_typec_phy_power_off(struct phy *phy)
+static int rockchip_usb3_phy_power_on(struct phy *phy)
+{
+	struct rockchip_typec_phy *tcphy = phy_get_drvdata(phy);
+	struct rockchip_usb3phy_port_cfg *cfg = &tcphy->port_cfgs;
+	const struct usb3phy_reg *reg = &cfg->pipe_status;
+	int timeout;
+	u32 val;
+	u8 new_mode;
+
+	new_mode = tcphy_get_mode(tcphy);
+
+	if (tcphy->mode == new_mode)
+		return 0;
+
+	mutex_lock(&tcphy->lock);
+	if (tcphy->mode == MODE_DISCONNECT)
+		tcphy_phy_init(tcphy, new_mode);
+
+	/* wait TCPHY for pipe ready */
+	for (timeout = 0; timeout < 100; timeout++) {
+		regmap_read(tcphy->grf_regs, reg->offset, &val);
+		if (!(val & BIT(reg->enable_bit))) {
+			tcphy->mode |= MODE_UFP_USB;
+			mutex_unlock(&tcphy->lock);
+			return 0;
+		}
+		usleep_range(10, 20);
+	}
+
+	mutex_unlock(&tcphy->lock);
+	return -1;
+}
+
+static int rockchip_usb3_phy_power_off(struct phy *phy)
 {
 	struct rockchip_typec_phy *tcphy = phy_get_drvdata(phy);
 
-	tcphy_phy_deinit(tcphy);
-	tcphy->mode = MODE_DISCONNECT;
+	if (tcphy->mode == MODE_DISCONNECT)
+		return 0;
+
+	mutex_lock(&tcphy->lock);
+
+	tcphy->mode &= ~(MODE_UFP_USB | MODE_DFP_USB);
+	if (tcphy->mode == MODE_DISCONNECT) {
+		tcphy_phy_deinit(tcphy);
+		tcphy->mode = MODE_DISCONNECT;
+	}
+
+	mutex_unlock(&tcphy->lock);
 
 	return 0;
 }
 
-static const struct phy_ops rockchip_tcphy_ops = {
-	.power_on	= rockchip_typec_phy_power_on,
-	.power_off	= rockchip_typec_phy_power_off,
+static const struct phy_ops rockchip_usb3_phy_ops = {
+	.power_on	= rockchip_usb3_phy_power_on,
+	.power_off	= rockchip_usb3_phy_power_off,
+	.owner		= THIS_MODULE,
+};
+
+static int rockchip_dp_phy_power_on(struct phy *phy)
+{
+	struct rockchip_typec_phy *tcphy = phy_get_drvdata(phy);
+	struct rockchip_usb3phy_port_cfg *cfg = &tcphy->port_cfgs;
+	u32 val;
+	u8 new_mode;
+	int ret;
+
+	new_mode = tcphy_get_mode(tcphy);
+
+	if (tcphy->mode == new_mode)
+		return 0;
+
+	mutex_lock(&tcphy->lock);
+	if (new_mode == MODE_DFP_DP && tcphy->mode != MODE_DISCONNECT) {
+		tcphy_phy_deinit(tcphy);
+		tcphy_phy_init(tcphy, new_mode);
+	} else if (tcphy->mode == MODE_DISCONNECT) {
+		tcphy_phy_init(tcphy, new_mode);
+	}
+
+	property_enable(tcphy, &cfg->uphy_dp_sel, 1);
+
+	ret = readx_poll_timeout(readl, tcphy->base + DP_MODE_CTL,
+				 val, val & BIT(6), 1000, PHY_MODE_SET_TIMEOUT);
+	if (ret < 0) {
+		dev_err(tcphy->dev, "failed to wait TCPHY enter A2\n");
+		goto power_on_finish;
+	}
+
+	tcphy_dp_aux_calibration(tcphy);
+
+	writel(0xc101, tcphy->base + DP_MODE_CTL);
+
+	ret = readx_poll_timeout(readl, tcphy->base + DP_MODE_CTL,
+				 val, val & BIT(4), 1000, PHY_MODE_SET_TIMEOUT);
+	if (ret < 0) {
+		writel(0xc104, tcphy->base + DP_MODE_CTL);
+		dev_err(tcphy->dev, "failed to wait TCPHY enter A0\n");
+		goto power_on_finish;
+	}
+
+	regmap_write(tcphy->grf_regs, GRF_SOC_CON26,
+		     DPTX_HPD_SEL_MASK | DPTX_HPD_SEL);
+
+	tcphy->mode |= MODE_DFP_DP;
+
+power_on_finish:
+	mutex_unlock(&tcphy->lock);
+	return ret;
+}
+
+static int rockchip_dp_phy_power_off(struct phy *phy)
+{
+	struct rockchip_typec_phy *tcphy = phy_get_drvdata(phy);
+
+	if (tcphy->mode == MODE_DISCONNECT)
+		return 0;
+
+	mutex_lock(&tcphy->lock);
+
+	tcphy->mode &= ~MODE_DFP_DP;
+	regmap_write(tcphy->grf_regs, GRF_SOC_CON26,
+		     DPTX_HPD_SEL_MASK | DPTX_HPD_DEL);
+
+	writel(0xc104, tcphy->base + DP_MODE_CTL);
+
+	if (tcphy->mode == MODE_DISCONNECT) {
+		tcphy_phy_deinit(tcphy);
+		tcphy->mode = MODE_DISCONNECT;
+	}
+
+	mutex_unlock(&tcphy->lock);
+
+	return 0;
+}
+
+static const struct phy_ops rockchip_dp_phy_ops = {
+	.power_on	= rockchip_dp_phy_power_on,
+	.power_off	= rockchip_dp_phy_power_off,
 	.owner		= THIS_MODULE,
 };
 
@@ -878,6 +870,23 @@ static void typec_phy_pre_init(struct rockchip_typec_phy *tcphy)
 	tcphy->mode = MODE_DISCONNECT;
 }
 
+static struct phy *tcphy_phy_xlate(struct device *dev,
+				   struct of_phandle_args *args)
+{
+	struct rockchip_typec_phy *tcphy = dev_get_drvdata(dev);
+	int i;
+
+	if (WARN_ON(args->args[0] >= 2))
+		return ERR_PTR(-ENODEV);
+
+	for (i = 0; i < 2; i++) {
+		if (i == args->args[0])
+			return tcphy->phy[i];
+	}
+
+	return ERR_PTR(-ENODEV);
+}
+
 static int rockchip_typec_phy_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -901,6 +910,7 @@ static int rockchip_typec_phy_probe(struct platform_device *pdev)
 
 	tcphy->dev = dev;
 	platform_set_drvdata(pdev, tcphy);
+	mutex_init(&tcphy->lock);
 
 	typec_phy_pre_init(tcphy);
 
@@ -911,15 +921,22 @@ static int rockchip_typec_phy_probe(struct platform_device *pdev)
 		return PTR_ERR(tcphy->extcon);
 	}
 
-	tcphy->phy = devm_phy_create(dev, NULL, &rockchip_tcphy_ops);
-	if (IS_ERR(tcphy->phy)) {
-		dev_err(dev, "failed to create Tepy-C phy\n");
-		return PTR_ERR(tcphy->phy);
+	tcphy->phy[0] = devm_phy_create(dev, NULL, &rockchip_dp_phy_ops);
+	if (IS_ERR(tcphy->phy[0])) {
+		dev_err(dev, "failed to create DP phy\n");
+		return PTR_ERR(tcphy->phy[0]);
 	}
 
-	phy_set_drvdata(tcphy->phy, tcphy);
+	tcphy->phy[1] = devm_phy_create(dev, NULL, &rockchip_usb3_phy_ops);
+	if (IS_ERR(tcphy->phy[1])) {
+		dev_err(dev, "failed to create USB3 phy\n");
+		return PTR_ERR(tcphy->phy[1]);
+	}
 
-	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+	phy_set_drvdata(tcphy->phy[0], tcphy);
+	phy_set_drvdata(tcphy->phy[1], tcphy);
+
+	phy_provider = devm_of_phy_provider_register(dev, tcphy_phy_xlate);
 	if (IS_ERR(phy_provider)) {
 		dev_err(dev, "Failed to register phy provider\n");
 		return PTR_ERR(phy_provider);
