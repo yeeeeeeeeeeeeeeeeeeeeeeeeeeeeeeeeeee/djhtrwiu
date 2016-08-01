@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f2ad160_716d0afe",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin-r4.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-08-01T15:49:27Z",
+      "side": 1,
+      "message": "Seems odd that we wouldn\u0027t need the 50mV offset for GPU even though we need it for all other rails.  Are you sure?  Is the OPP table the same as EVB now or did you just add 50mV there?",
+      "revId": "e091eb3adbbd53ffb69d0bd414b1d7b0f83bd107",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
