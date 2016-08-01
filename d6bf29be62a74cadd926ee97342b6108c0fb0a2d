@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "34ef8a71_80b3f601",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1135059
+      },
+      "writtenOn": "2016-08-01T06:37:23Z",
+      "side": 1,
+      "message": "This issue can come even in single display (dock mode) or extended display on either side with cursor on the left most edge of external display on PIPE C. Will update the test to indicate both in single and dual display config, edge of external display to be tested.",
+      "parentUuid": "0a617bbb_1723d4af",
+      "revId": "d6bf29be62a74cadd926ee97342b6108c0fb0a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a147fd3_e2c8177a",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 17
