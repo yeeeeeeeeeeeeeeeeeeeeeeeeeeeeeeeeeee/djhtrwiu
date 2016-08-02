@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f39c5b7_48421298",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3239,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-02T01:33:42Z",
+      "side": 1,
+      "message": "Comment is really confusing.\nCan you explain what happens in the case of dakota ? \nis NULL frame sent correctly for sleeping stations by queing the frame in power save queue and deliver it when station is awake ?",
+      "range": {
+        "startLine": 3232,
+        "startChar": 3,
+        "endLine": 3239,
+        "endChar": 55
+      },
+      "revId": "c08500363023a380fa25b8e293d158a28ae52d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
