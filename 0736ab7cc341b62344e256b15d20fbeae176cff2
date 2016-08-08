@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2f2ad160_fc6d519b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-early-opp.dtsi",
+        "patchSetId": 11
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2016-08-08T18:21:53Z",
+      "side": 1,
+      "message": "Should just remove these altogether. I think it\u0027s fine to use the ES2 numbers on ES1.",
+      "parentUuid": "8fdd7d60_40f7bc2b",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 2
+      },
+      "revId": "0736ab7cc341b62344e256b15d20fbeae176cff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fdd7d60_60fab815",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
         "patchSetId": 11
