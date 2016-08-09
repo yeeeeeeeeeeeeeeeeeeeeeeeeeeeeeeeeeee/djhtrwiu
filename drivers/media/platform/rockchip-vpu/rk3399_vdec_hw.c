@@ -99,7 +99,11 @@ static int rk3399_vdec_hw_probe(struct rockchip_vpu_dev *vpu)
 		return PTR_ERR(vpu->sclk_core);
 	}
 
-	clk_set_rate(vpu->aclk, 300 * 1000 * 1000);
+	/*
+	 * Bump ACLK to max. possible freq. (500 MHz) to improve performance
+	 * When 4k video playback.
+	 */
+	clk_set_rate(vpu->aclk, 500 * 1000 * 1000);
 
 	res = platform_get_resource(vpu->pdev, IORESOURCE_MEM, 0);
 	vpu->base = devm_ioremap_resource(vpu->dev, res);
