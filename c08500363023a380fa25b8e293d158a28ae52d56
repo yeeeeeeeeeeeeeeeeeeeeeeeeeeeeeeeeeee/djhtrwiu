@@ -22,6 +22,30 @@
       "revId": "c08500363023a380fa25b8e293d158a28ae52d56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19de3ff7_722796d1",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3239,
+      "author": {
+        "id": 1147916
+      },
+      "writtenOn": "2016-08-09T04:32:29Z",
+      "side": 1,
+      "message": "Choosing ATH10K_HW_TXRX_MGMT for NULLFunc frame is a workaround since we are having the problem with tx status. This workaround is not needed for 10.4 version(dakota).\nSo, it will be proper for all the stations.",
+      "parentUuid": "4f39c5b7_48421298",
+      "range": {
+        "startLine": 3232,
+        "startChar": 3,
+        "endLine": 3239,
+        "endChar": 55
+      },
+      "revId": "c08500363023a380fa25b8e293d158a28ae52d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
