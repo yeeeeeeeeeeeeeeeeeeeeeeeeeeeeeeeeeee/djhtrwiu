@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9924ef48_dccdc164",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-08-10T01:31:53Z",
+      "side": 1,
+      "message": "Is it really better to keep a local function pointer than to do the same if/else here? I suppose it\u0027s OK with me either way.",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "3839c8af43f2f6de536460f5afa76f7074fb040f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
