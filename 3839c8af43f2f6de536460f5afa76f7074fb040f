@@ -22,6 +22,30 @@
       "revId": "3839c8af43f2f6de536460f5afa76f7074fb040f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9924ef48_8213646a",
+        "filename": "drivers/platform/chrome/cros_ec_proto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001696
+      },
+      "writtenOn": "2016-08-10T17:59:47Z",
+      "side": 1,
+      "message": "I thought it would be better not to repeat the function selection logic. I will change it, if other reviewers wish.",
+      "parentUuid": "9924ef48_dccdc164",
+      "range": {
+        "startLine": 92,
+        "startChar": 9,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "3839c8af43f2f6de536460f5afa76f7074fb040f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
