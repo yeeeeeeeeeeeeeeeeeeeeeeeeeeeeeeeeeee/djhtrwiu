@@ -136,6 +136,7 @@
 enum cmdq_thread_index {
 	CMDQ_THR_DISP_DSI0 = 0,		/* main: dsi0 */
 	CMDQ_THR_DISP_DPI0,		/* sub: dpi0 */
+	CMDQ_THR_DISP_MISC,		/* misc */
 	CMDQ_MAX_THREAD_COUNT,		/* max */
 };
 
@@ -389,8 +390,10 @@ static int cmdq_eng_get_thread(u64 flag)
 {
 	if (flag & BIT_ULL(CMDQ_ENG_DISP_DSI0))
 		return CMDQ_THR_DISP_DSI0;
-	else /* CMDQ_ENG_DISP_DPI0 */
+	else if (flag & BIT_ULL(CMDQ_ENG_DISP_DPI0))
 		return CMDQ_THR_DISP_DPI0;
+	else
+		return CMDQ_THR_DISP_MISC;
 }
 
 static const char *cmdq_event_get_module(enum cmdq_event event)
@@ -1377,6 +1380,27 @@ static void cmdq_thread_wait_end(struct cmdq *cqctx, int tid,
 	}
 }
 
+static bool cmdq_pc_in_boundary(unsigned long curr, unsigned long end)
+{
+	return ((curr == end - CMDQ_INST_SIZE) || (curr == end));
+}
+
+static void cmdq_task_exec_directly(struct cmdq_task *task)
+{
+	void __iomem *gce_base = task->cqctx->base;
+	int tid = task->thread;
+	struct cmdq_thread *thread = &task->cqctx->thread[tid];
+
+	writel(task->mva_base,
+	       gce_base + CMDQ_THR_CURR_ADDR_OFFSET +
+	       CMDQ_THR_SHIFT * tid);
+	writel(task->mva_base + task->command_size,
+	       gce_base + CMDQ_THR_END_ADDR_OFFSET +
+	       CMDQ_THR_SHIFT * tid);
+	thread->cur_task[thread->next_cookie % CMDQ_MAX_TASK_IN_THREAD] = task;
+	thread->task_count++;
+}
+
 static int cmdq_task_exec_async_impl(struct cmdq_task *task, int tid)
 {
 	struct cmdq *cqctx = task->cqctx;
@@ -1434,6 +1458,7 @@ static int cmdq_task_exec_async_impl(struct cmdq_task *task, int tid)
 		       CMDQ_THR_SHIFT * tid);
 	} else {
 		unsigned long curr_pa, end_pa;
+		bool merge_wfe;
 
 		status = cmdq_thread_suspend(cqctx, tid);
 		if (status < 0) {
@@ -1454,11 +1479,14 @@ static int cmdq_task_exec_async_impl(struct cmdq_task *task, int tid)
 					      CMDQ_THR_END_ADDR_OFFSET +
 					      CMDQ_THR_SHIFT * tid);
 
+		merge_wfe = task->engine_flag & BIT_ULL(CMDQ_ENG_DISP_DSI0) ||
+			    task->engine_flag & BIT_ULL(CMDQ_ENG_DISP_DPI0);
+
 		/*
 		 * case 2. If already exited WFE, wait for current task to end
 		 * and then jump directly to new task.
 		 */
-		if (!cmdq_thread_is_in_wfe(thread, curr_pa)) {
+		if (merge_wfe && !cmdq_thread_is_in_wfe(thread, curr_pa)) {
 			cmdq_thread_resume(cqctx, tid);
 			cmdq_thread_wait_end(cqctx, tid, end_pa);
 			status = cmdq_thread_suspend(cqctx, tid);
@@ -1467,20 +1495,13 @@ static int cmdq_task_exec_async_impl(struct cmdq_task *task, int tid)
 						       flags);
 				return status;
 			}
-			/* set to task directly */
-			writel(task->mva_base,
-			       gce_base + CMDQ_THR_CURR_ADDR_OFFSET +
-			       CMDQ_THR_SHIFT * tid);
-			writel(task->mva_base + task->command_size,
-			       gce_base + CMDQ_THR_END_ADDR_OFFSET +
-			       CMDQ_THR_SHIFT * tid);
-			thread->cur_task[cookie % CMDQ_MAX_TASK_IN_THREAD] = task;
-			thread->task_count++;
+			cmdq_task_exec_directly(task);
 
-		/*
-		 * case 3. If thread is still in WFE from previous task, clear
-		 * WFE in new task and append to thread.
-		 */
+		/* case 3. check boundary */
+		} else if (!merge_wfe && cmdq_pc_in_boundary(curr_pa, end_pa)) {
+			cmdq_task_exec_directly(task);
+
+		/* case 4. insert task */
 		} else {
 			/* Current task that shuld be processed */
 			minimum = cmdq_thread_get_cookie(cqctx, tid) + 1;
@@ -1522,7 +1543,8 @@ static int cmdq_task_exec_async_impl(struct cmdq_task *task, int tid)
 				return status;
 			}
 
-			cmdq_task_remove_wfe(task);
+			if (merge_wfe)
+				cmdq_task_remove_wfe(task);
 
 			smp_mb(); /* modify jump before enable thread */
 
