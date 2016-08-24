@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0877cb47_51e0d6ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-24T15:32:51Z",
+      "side": 1,
+      "message": "following the convention, can you add the cherry picked from comment here.",
+      "revId": "47c1196e44c66d2a666c6fe2f838d3797e78ded1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
