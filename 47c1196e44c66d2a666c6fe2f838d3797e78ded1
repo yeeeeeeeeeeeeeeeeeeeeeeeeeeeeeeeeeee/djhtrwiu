@@ -16,6 +16,24 @@
       "revId": "47c1196e44c66d2a666c6fe2f838d3797e78ded1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6889273e_cf27715d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1135564
+      },
+      "writtenOn": "2016-08-24T15:56:52Z",
+      "side": 1,
+      "message": "repo upload has given the warning.\n\nI tried\n(cherry-picked from mac80211 4d57c67827d7bb79c4fcf6618bf80930808e50c6)\n\nand \n(cherry-picked from mac80211 4d57c67827d7)\n\nDo I need to ignore that warning and continue with --no-verify?",
+      "parentUuid": "0877cb47_51e0d6ef",
+      "revId": "47c1196e44c66d2a666c6fe2f838d3797e78ded1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
