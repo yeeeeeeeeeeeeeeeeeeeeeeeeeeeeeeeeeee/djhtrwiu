@@ -34,6 +34,24 @@
       "revId": "47c1196e44c66d2a666c6fe2f838d3797e78ded1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8fa13f2_7ce699ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-08-24T17:23:13Z",
+      "side": 1,
+      "message": "look at the CL https://chromium-review.googlesource.com/#/c/365201/ as an example\nI think you  need to have signed off: original author from original CL before cherry pick comment.",
+      "parentUuid": "6889273e_cf27715d",
+      "revId": "47c1196e44c66d2a666c6fe2f838d3797e78ded1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
