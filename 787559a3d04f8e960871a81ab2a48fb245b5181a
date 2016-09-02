@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "917dad55_2b6f89f4",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3691,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-09-02T02:27:34Z",
+      "side": 1,
+      "message": "all the drm_vblank_on need to be _before_ intel_wait_for_vblank. Otherwise, it is obviously not going to work...",
+      "revId": "787559a3d04f8e960871a81ab2a48fb245b5181a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
