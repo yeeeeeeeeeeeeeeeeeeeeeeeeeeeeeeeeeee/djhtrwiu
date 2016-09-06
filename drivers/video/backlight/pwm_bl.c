@@ -146,7 +146,7 @@ static int pwm_backlight_parse_dt(struct device *dev,
 	struct property *prop;
 	int length;
 	u32 value;
-	int ret;
+	int i, ret;
 
 	if (!node)
 		return -ENODEV;
@@ -155,10 +155,16 @@ static int pwm_backlight_parse_dt(struct device *dev,
 
 	/* determine the number of brightness levels */
 	prop = of_find_property(node, "brightness-levels", &length);
-	if (!prop)
-		return -EINVAL;
-
-	data->max_brightness = length / sizeof(u32);
+	if (!prop) {
+		ret = of_property_read_u32(node, "max-brightness", &value);
+		if (ret < 0)
+			return ret;
+		if (value > INT_MAX)
+			return -EINVAL;
+		data->max_brightness = value;
+	} else {
+		data->max_brightness = length / sizeof(u32);
+	}
 
 	/* read brightness levels from DT property */
 	if (data->max_brightness > 0) {
@@ -168,11 +174,18 @@ static int pwm_backlight_parse_dt(struct device *dev,
 		if (!data->levels)
 			return -ENOMEM;
 
-		ret = of_property_read_u32_array(node, "brightness-levels",
-						 data->levels,
-						 data->max_brightness);
-		if (ret < 0)
-			return ret;
+		if (prop) {
+			ret = of_property_read_u32_array(node,
+							 "brightness-levels",
+							 data->levels,
+							 data->max_brightness);
+			if (ret < 0)
+				return ret;
+			data->max_brightness--;
+		} else {
+			for (i = 0; i < data->max_brightness; i++)
+				data->levels[i] = i;
+		}
 
 		ret = of_property_read_u32(node, "default-brightness-level",
 					   &value);
@@ -180,7 +193,6 @@ static int pwm_backlight_parse_dt(struct device *dev,
 			return ret;
 
 		data->dft_brightness = value;
-		data->max_brightness--;
 	}
 
 	data->enable_gpio = -EINVAL;
