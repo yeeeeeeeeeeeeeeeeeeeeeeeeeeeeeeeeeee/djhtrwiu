@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abf6bee3_6361a2a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-12T08:03:03Z",
+      "side": 1,
+      "message": "This is too non-specific. I think we\u0027re specifically looking at the CLKREQ behavior and L1.x substates in chrome-os-partner:56849",
+      "range": {
+        "startLine": 9,
+        "startChar": 22,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "b58d6e6bef057f4adf1c7f0dba80db2a7f77857b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abf6bee3_435ea6e3",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-12T08:03:03Z",
+      "side": 1,
+      "message": "Let\u0027s not put this in -gru.dtsi; in upstream, it\u0027s already split out in 3399.dtsi properly, as both pcie_clkreqn and pcie_clkreqnb. Let\u0027s do that.",
+      "range": {
+        "startLine": 1070,
+        "startChar": 0,
+        "endLine": 1074,
+        "endChar": 3
+      },
+      "revId": "b58d6e6bef057f4adf1c7f0dba80db2a7f77857b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
