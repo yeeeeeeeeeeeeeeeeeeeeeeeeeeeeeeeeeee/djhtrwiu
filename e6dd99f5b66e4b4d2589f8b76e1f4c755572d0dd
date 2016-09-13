@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abf6bee3_23de0a2a",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-13T02:17:50Z",
+      "side": 1,
+      "message": "This is the wrong syntax.  You want:\n\n \u003c\u0026pcie_clkreqn \u0026wifi_perst_l\u003e;\n\nYour syntax will only set the clkreqn andnot the perst_l",
+      "range": {
+        "startLine": 731,
+        "startChar": 13,
+        "endLine": 731,
+        "endChar": 45
+      },
+      "revId": "e6dd99f5b66e4b4d2589f8b76e1f4c755572d0dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
