@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abf6bee3_e6e3609b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-09-13T02:17:50Z",
+      "side": 1,
+      "message": "This is different pinctrl syntax than we use elsewhere in these files, but as discussed it should be fine.",
+      "revId": "b3389cadf771aea9ad0abb710ed9fb1c44b912d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
