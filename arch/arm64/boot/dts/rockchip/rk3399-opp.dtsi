@@ -126,26 +126,26 @@
 	gpu_opp_table: opp-table2 {
 		compatible = "operating-points-v2";
 
+//		opp00 {
+//			opp-hz = /bits/ 64 <200000000>;
+//			opp-microvolt = <825000>;
+//		};
+//		opp01 {
+//			opp-hz = /bits/ 64 <297000000>;
+//			opp-microvolt = <850000>;
+//		};
 		opp00 {
-			opp-hz = /bits/ 64 <200000000>;
-			opp-microvolt = <825000>;
+			opp-hz = /bits/ 64 <400000000>;
+			opp-microvolt = <875000>;
 		};
 		opp01 {
-			opp-hz = /bits/ 64 <297000000>;
-			opp-microvolt = <850000>;
+			opp-hz = /bits/ 64 <500000000>;
+			opp-microvolt = <900000>;
 		};
-//		opp02 {
-//			opp-hz = /bits/ 64 <400000000>;
-//			opp-microvolt = <875000>;
-//		};
-//		opp03 {
-//			opp-hz = /bits/ 64 <500000000>;
-//			opp-microvolt = <900000>;
-//		};
 //		opp04 {
 //			opp-hz = /bits/ 64 <594000000>;
 //			opp-microvolt = <975000>;
-//		}
+//		};
 	};
 };
 
