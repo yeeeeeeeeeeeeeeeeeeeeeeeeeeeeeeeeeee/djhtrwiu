@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d04e430b_7fe26bf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-09-22T18:30:58Z",
+      "side": 1,
+      "message": "Done. Sorry, not sure how I got that line wrong, thanks for catching. Commit 228186a32735 *was* de-normalized but it got fixed later by 1769d2008624 and 1769d2008624 - so irrelevant here.",
+      "parentUuid": "d04e430b_3f25c3c9",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 90
+      },
+      "revId": "3d81de1a039a042b9ffca5679496a52d1ac980a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d04e430b_9f0c174f",
         "filename": "chromeos/config/arm64/common.config",
         "patchSetId": 1
