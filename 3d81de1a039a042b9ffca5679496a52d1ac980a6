@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d04e430b_3f25c3c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-22T18:03:42Z",
+      "side": 1,
+      "message": "Huh? Did you mean, this?\n\n533743f1e687 (\"UPSTREAM: PM / devfreq: rockchip: add devfreq driver for rk3399 dmc\")",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 90
+      },
+      "revId": "3d81de1a039a042b9ffca5679496a52d1ac980a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d04e430b_9f0c174f",
+        "filename": "chromeos/config/arm64/common.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-09-22T18:03:42Z",
+      "side": 1,
+      "message": "I assume Derek is going to want to turn this on in the relatively short term, but I\u0027m happy to show that it\u0027s off (as intended) for now.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 42
+      },
+      "revId": "3d81de1a039a042b9ffca5679496a52d1ac980a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
