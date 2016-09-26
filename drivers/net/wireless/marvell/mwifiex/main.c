@@ -1314,6 +1314,57 @@ static void mwifiex_main_work_queue(struct work_struct *work)
 	mwifiex_main_process(adapter);
 }
 
+static irqreturn_t mwifiex_irq_wakeup_handler(int irq, void *priv)
+{
+	struct mwifiex_adapter *adapter = priv;
+
+	if (adapter->irq_wakeup >= 0) {
+		dev_dbg(adapter->dev, "%s: wake by wifi", __func__);
+		adapter->wake_by_wifi = true;
+		disable_irq_nosync(irq);
+	}
+
+	/* Notify PM core we are wakeup source */
+	pm_wakeup_event(adapter->dev, 0);
+
+	return IRQ_HANDLED;
+}
+
+static int mwifiex_probe_of(struct mwifiex_adapter *adapter)
+{
+	int ret;
+	struct device *dev;
+
+	if (!adapter || !adapter->dev || !adapter->dev->of_node) {
+		dev_warn(dev, "mwifiex device tree node not available\n");
+		return -1;
+	}
+	dev = adapter->dev;
+
+	adapter->irq_wakeup = irq_of_parse_and_map(adapter->dev->of_node, 0);
+	if (!adapter->irq_wakeup) {
+		dev_err(dev, "fail to parse irq_wakeup from device tree\n");
+		return -1;
+	}
+
+	ret = devm_request_irq(dev, adapter->irq_wakeup,
+			       mwifiex_irq_wakeup_handler,
+			       IRQF_TRIGGER_LOW, "wifi_wake", adapter);
+	if (ret) {
+		dev_err(dev, "Failed to request irq_wakeup %d (%d)\n",
+			adapter->irq_wakeup, ret);
+		return -1;
+	}
+
+	disable_irq(adapter->irq_wakeup);
+
+	ret = device_init_wakeup(dev, true);
+	if (ret)
+		dev_err(dev, "fail to init wakeup for mwifiex\n");
+
+	return 0;
+}
+
 /*
  * This function adds the card.
  *
@@ -1328,7 +1379,7 @@ static void mwifiex_main_work_queue(struct work_struct *work)
  *      - Add logical interfaces
  */
 int
-mwifiex_add_card(void *card, struct semaphore *sem,
+mwifiex_add_card(struct device *dev, void *card, struct semaphore *sem,
 		 struct mwifiex_if_ops *if_ops, u8 iface_type)
 {
 	struct mwifiex_adapter *adapter;
@@ -1343,7 +1394,7 @@ mwifiex_add_card(void *card, struct semaphore *sem,
 
 	adapter->iface_type = iface_type;
 	adapter->card_sem = sem;
-
+	adapter->dev = dev;
 	adapter->hw_status = MWIFIEX_HW_STATUS_INITIALIZING;
 	adapter->surprise_removed = false;
 	init_waitqueue_head(&adapter->init_wait_q);
@@ -1353,6 +1404,8 @@ mwifiex_add_card(void *card, struct semaphore *sem,
 	init_waitqueue_head(&adapter->cmd_wait_q.wait);
 	adapter->cmd_wait_q.status = 0;
 	adapter->scan_wait_q_woken = false;
+
+	mwifiex_probe_of(adapter);
 
 	if ((num_possible_cpus() > 1) || adapter->iface_type == MWIFIEX_USB) {
 		adapter->rx_work_enabled = true;
