@@ -25,6 +25,7 @@
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
+#include <linux/reboot.h>
 
 /* Version */
 #define MXT_VER_20		20
@@ -499,6 +500,9 @@ struct mxt_data {
 	bool sysfs_group_created;
 	bool power_sysfs_group_merged;
 	bool debugfs_initialized;
+
+	/* reboot notifier */
+	struct notifier_block shutdown_nb;
 };
 
 /* global root node of the atmel_mxt_ts debugfs directory. */
@@ -510,6 +514,7 @@ static void mxt_free_object_table(struct mxt_data *data);
 static int mxt_initialize(struct mxt_data *data);
 static int mxt_input_dev_create(struct mxt_data *data);
 static int get_touch_major_pixels(struct mxt_data *data, int touch_channels);
+static int mxt_shutdown_notify(struct notifier_block *nb, unsigned long unused, void *unused2);
 
 static const char *mxt_event_to_string(int event)
 {
@@ -3430,7 +3435,7 @@ static int mxt_input_open(struct input_dev *dev)
 static void mxt_input_close(struct input_dev *dev)
 {
 	struct mxt_data *data = input_get_drvdata(dev);
-
+	unregister_reboot_notifier(&data->shutdown_nb);
 	mxt_stop(data);
 }
 
@@ -3605,6 +3610,9 @@ static int mxt_input_dev_create(struct mxt_data *data)
 		goto err_free_input_dev;
 
 	data->input_dev = input_dev;
+
+	data->shutdown_nb.notifier_call = mxt_shutdown_notify;
+	register_reboot_notifier(&data->shutdown_nb);
 	return 0;
 
 err_free_input_dev:
@@ -3662,9 +3670,26 @@ release_reset_gpio:
 static void mxt_power_off(void *_data)
 {
 	struct mxt_data *data = _data;
+	static const u8 T7_config_deepsleep[3] = { 0x00, 0x00, 0x00 };
+	struct device *dev = &data->client->dev;
+	int ret;
+
+	dev_info(dev, "mxt power off\n");
+	ret = mxt_set_regs(data, MXT_GEN_POWER_T7, 0, 0,
+			   T7_config_deepsleep, 3);
+	if (ret)
+		dev_err(dev, "Set T7 Power config failed, %d\n", ret);
+	mxt_stop(data);
 
 	regulator_disable(data->avdd);
 	regulator_disable(data->vdd);
+}
+
+static int mxt_shutdown_notify(struct notifier_block *nb, unsigned long unused, void *unused2)
+{
+	struct mxt_data *data = container_of(nb, struct mxt_data, shutdown_nb);
+	mxt_power_off(data);
+	return NOTIFY_DONE;
 }
 
 static int mxt_check_device_present(struct i2c_client *client)
