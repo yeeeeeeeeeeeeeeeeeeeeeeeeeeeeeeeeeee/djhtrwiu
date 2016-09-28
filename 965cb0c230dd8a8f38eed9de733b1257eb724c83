@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5be8336_cc139e73",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-28T20:30:41Z",
+      "side": 1,
+      "message": "This requires an additional \u00270\u0027 with the latest kernel.",
+      "revId": "965cb0c230dd8a8f38eed9de733b1257eb724c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_cc027e16",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1067,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-28T20:30:41Z",
+      "side": 1,
+      "message": "With host-port disabled, and no overriding entry in other dts files, the system hangs on boot.",
+      "revId": "965cb0c230dd8a8f38eed9de733b1257eb724c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_0c0e5649",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-28T20:30:41Z",
+      "side": 1,
+      "message": "Same as line #1065.",
+      "revId": "965cb0c230dd8a8f38eed9de733b1257eb724c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5be8336_0c0db644",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-09-28T20:30:41Z",
+      "side": 1,
+      "message": "same as line #1067.",
+      "revId": "965cb0c230dd8a8f38eed9de733b1257eb724c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
