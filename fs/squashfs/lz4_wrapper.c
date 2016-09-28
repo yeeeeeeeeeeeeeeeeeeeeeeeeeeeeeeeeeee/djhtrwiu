@@ -94,41 +94,19 @@ static int lz4_uncompress(struct squashfs_sb_info *msblk, void *strm,
 	struct buffer_head **bh, int b, int offset, int length,
 	struct squashfs_page_actor *output)
 {
+	int decoded_bytes;
 	struct squashfs_lz4 *stream = strm;
-	void *buff = stream->input, *data;
-	int avail, i, bytes = length, res;
 
-	for (i = 0; i < b; i++) {
-		avail = min(bytes, msblk->devblksize - offset);
-		memcpy(buff, bh[i]->b_data + offset, avail);
-		buff += avail;
-		bytes -= avail;
-		offset = 0;
-		put_bh(bh[i]);
-	}
+	squashfs_bh_to_buf(bh, b, stream->input, offset, length,
+		msblk->devblksize);
+	decoded_bytes = LZ4_decompress_safe(stream->input, stream->output,
+		       length, output->length);
 
-	res = LZ4_decompress_safe(stream->input, stream->output,
-		length, output->length);
-
-	if (res < 0)
+	if (decoded_bytes < 0)
 		return -EIO;
+	squashfs_buf_to_actor(stream->output, output, decoded_bytes);
 
-	bytes = res;
-	data = squashfs_first_page(output);
-	buff = stream->output;
-	while (data) {
-		if (bytes <= PAGE_SIZE) {
-			memcpy(data, buff, bytes);
-			break;
-		}
-		memcpy(data, buff, PAGE_SIZE);
-		buff += PAGE_SIZE;
-		bytes -= PAGE_SIZE;
-		data = squashfs_next_page(output);
-	}
-	squashfs_finish_page(output);
-
-	return res;
+	return decoded_bytes;
 }
 
 const struct squashfs_decompressor squashfs_lz4_comp_ops = {
