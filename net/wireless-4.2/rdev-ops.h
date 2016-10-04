@@ -718,6 +718,21 @@ rdev_set_cqm_rssi_config(struct cfg80211_registered_device *rdev,
 }
 
 static inline int
+rdev_set_cqm_peer_rssi_config(struct cfg80211_registered_device *rdev,
+			      struct net_device *dev, const u8 *peer,
+			      s32 rssi_thold, u32 rssi_hyst)
+{
+	int ret;
+
+	trace_rdev_set_cqm_peer_rssi_config(&rdev->wiphy, dev, peer,
+					    rssi_thold, rssi_hyst);
+	ret = rdev->ops->set_cqm_peer_rssi_config(&rdev->wiphy, dev, peer,
+						  rssi_thold, rssi_hyst);
+	trace_rdev_return_int(&rdev->wiphy, ret);
+	return ret;
+}
+
+static inline int
 rdev_set_cqm_txe_config(struct cfg80211_registered_device *rdev,
 			struct net_device *dev, u32 rate, u32 pkts, u32 intvl)
 {

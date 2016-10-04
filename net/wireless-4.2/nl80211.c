@@ -8552,6 +8552,7 @@ nl80211_attr_cqm_policy[NL80211_ATTR_CQM_MAX + 1] = {
 	[NL80211_ATTR_CQM_TXE_RATE] = { .type = NLA_U32 },
 	[NL80211_ATTR_CQM_TXE_PKTS] = { .type = NLA_U32 },
 	[NL80211_ATTR_CQM_TXE_INTVL] = { .type = NLA_U32 },
+	[NL80211_ATTR_MAC] = { .len = ETH_ALEN },
 };
 
 static int nl80211_set_cqm_txe(struct genl_info *info,
@@ -8591,11 +8592,24 @@ static int nl80211_set_cqm_rssi(struct genl_info *info,
 	if (!rdev->ops->set_cqm_rssi_config)
 		return -EOPNOTSUPP;
 
-	if (wdev->iftype != NL80211_IFTYPE_STATION &&
-	    wdev->iftype != NL80211_IFTYPE_P2P_CLIENT)
-		return -EOPNOTSUPP;
+	if ((wdev->iftype == NL80211_IFTYPE_AP ||
+	     wdev->iftype == NL80211_IFTYPE_MESH_POINT) &&
+	     info->attrs[NL80211_ATTR_MAC]) {
+		const u8 *peer = nla_data(info->attrs[NL80211_ATTR_MAC]);
 
-	return rdev_set_cqm_rssi_config(rdev, dev, threshold, hysteresis);
+		return rdev_set_cqm_peer_rssi_config(rdev, dev,
+						     peer, threshold,
+						     hysteresis);
+	}
+
+	if (wdev->iftype == NL80211_IFTYPE_STATION ||
+	    wdev->iftype == NL80211_IFTYPE_P2P_CLIENT) {
+		return rdev_set_cqm_rssi_config(rdev, dev,
+						threshold,
+						hysteresis);
+	}
+
+	return -EOPNOTSUPP;
 }
 
 static int nl80211_set_cqm(struct sk_buff *skb, struct genl_info *info)
@@ -12190,6 +12204,30 @@ void cfg80211_cqm_txe_notify(struct net_device *dev,
 	nlmsg_free(msg);
 }
 EXPORT_SYMBOL(cfg80211_cqm_txe_notify);
+
+void cfg80211_cqm_peer_rssi_notify(struct net_device *dev,
+				   const u8 *peer,
+				   enum nl80211_cqm_rssi_threshold_event evt,
+				   gfp_t gfp)
+{
+	struct sk_buff *msg;
+
+	trace_cfg80211_cqm_peer_rssi_notify(dev, peer, evt);
+
+	msg = cfg80211_prepare_cqm(dev, peer, gfp);
+	if (!msg)
+		return;
+
+	if (nla_put_s32(msg, NL80211_ATTR_CQM_RSSI_THRESHOLD_EVENT, evt))
+		goto nla_put_failure;
+
+	cfg80211_send_cqm(msg, gfp);
+	return;
+
+ nla_put_failure:
+	nlmsg_free(msg);
+}
+EXPORT_SYMBOL(cfg80211_cqm_peer_rssi_notify);
 
 void cfg80211_cqm_pktloss_notify(struct net_device *dev,
 				 const u8 *peer, u32 num_packets, gfp_t gfp)

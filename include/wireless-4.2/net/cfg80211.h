@@ -2628,6 +2628,10 @@ struct cfg80211_ops {
 				       struct net_device *dev,
 				       s32 rssi_thold, u32 rssi_hyst);
 
+	int	(*set_cqm_peer_rssi_config)(struct wiphy *wiphy,
+				       struct net_device *dev, const u8 *peer,
+				       s32 rssi_thold, u32 rssi_hyst);
+
 	int	(*set_cqm_txe_config)(struct wiphy *wiphy,
 				      struct net_device *dev,
 				      u32 rate, u32 pkts, u32 intvl);
@@ -4724,6 +4728,21 @@ void cfg80211_cqm_rssi_notify(struct net_device *dev,
  */
 void cfg80211_cqm_pktloss_notify(struct net_device *dev,
 				 const u8 *peer, u32 num_packets, gfp_t gfp);
+
+/**
+ * cfg80211_cqm_peer_rssi_notify - notify station rssi
+ * @dev: network device
+ * @peer: peer's MAC address
+ * @rssi_event: the triggered RSSI event
+ * @gfp: context flags
+ *
+ * This function is called when a configured connection quality
+ * monitoring rssi threshold reached event occurs.
+ */
+void cfg80211_cqm_peer_rssi_notify(struct net_device *dev,
+		const u8 *peer,
+		enum nl80211_cqm_rssi_threshold_event rssi_event,
+		gfp_t gfp);
 
 /**
  * cfg80211_cqm_txe_notify - TX error rate event

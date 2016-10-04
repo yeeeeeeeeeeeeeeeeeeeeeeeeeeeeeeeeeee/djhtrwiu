@@ -1241,6 +1241,31 @@ TRACE_EVENT(rdev_connect,
 		  __entry->wpa_versions, __entry->flags)
 );
 
+TRACE_EVENT(rdev_set_cqm_peer_rssi_config,
+	    TP_PROTO(struct wiphy *wiphy,
+		     struct net_device *netdev, const u8 *peer,
+		     s32 rssi_thold, u32 rssi_hyst),
+	TP_ARGS(wiphy, netdev, peer, rssi_thold, rssi_hyst),
+	TP_STRUCT__entry(
+		WIPHY_ENTRY
+		NETDEV_ENTRY
+		MAC_ENTRY(peer)
+		__field(s32, rssi_thold)
+		__field(u32, rssi_hyst)
+	),
+	TP_fast_assign(
+		WIPHY_ASSIGN;
+		NETDEV_ASSIGN;
+		MAC_ASSIGN(peer, peer);
+		__entry->rssi_thold = rssi_thold;
+		__entry->rssi_hyst = rssi_hyst;
+	),
+	TP_printk(WIPHY_PR_FMT ", " NETDEV_PR_FMT ", peer: " MAC_PR_FMT
+		  ", rssi_thold: %d, rssi_hyst: %u ",
+		  WIPHY_PR_ARG, NETDEV_PR_ARG, MAC_PR_ARG(peer),
+		 __entry->rssi_thold, __entry->rssi_hyst)
+);
+
 TRACE_EVENT(rdev_set_cqm_rssi_config,
 	TP_PROTO(struct wiphy *wiphy,
 		 struct net_device *netdev, s32 rssi_thold,
@@ -2515,6 +2540,24 @@ TRACE_EVENT(cfg80211_probe_status,
 	TP_printk(NETDEV_PR_FMT " addr:" MAC_PR_FMT ", cookie: %llu, acked: %s",
 		  NETDEV_PR_ARG, MAC_PR_ARG(addr), __entry->cookie,
 		  BOOL_TO_STR(__entry->acked))
+);
+
+TRACE_EVENT(cfg80211_cqm_peer_rssi_notify,
+	    TP_PROTO(struct net_device *netdev, const u8 *peer,
+		     enum nl80211_cqm_rssi_threshold_event rssi_event),
+	    TP_ARGS(netdev, peer, rssi_event),
+	    TP_STRUCT__entry(
+		NETDEV_ENTRY
+		MAC_ENTRY(peer)
+		__field(enum nl80211_cqm_rssi_threshold_event, rssi_event)
+	),
+	TP_fast_assign(
+		NETDEV_ASSIGN;
+		MAC_ASSIGN(peer, peer);
+		__entry->rssi_event = rssi_event;
+	),
+	TP_printk(NETDEV_PR_FMT ", peer: " MAC_PR_FMT ", rssi event: %u",
+		  NETDEV_PR_ARG, MAC_PR_ARG(peer), __entry->rssi_event)
 );
 
 TRACE_EVENT(cfg80211_cqm_pktloss_notify,

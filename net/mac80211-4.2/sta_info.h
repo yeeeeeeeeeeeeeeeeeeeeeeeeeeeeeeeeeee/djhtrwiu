@@ -549,6 +549,11 @@ struct sta_info {
 
 	struct cfg80211_chan_def tdls_chandef;
 
+	/* RSSI threshold range */
+	int cqm_rssi_thold;
+	unsigned int cqm_rssi_hyst;
+	int last_cqm_event_signal;
+
 	/* keep last! */
 	struct ieee80211_sta sta;
 };

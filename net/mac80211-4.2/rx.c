@@ -1395,6 +1395,33 @@ ieee80211_rx_h_sta_process(struct ieee80211_rx_data *rx)
 	if (!(status->flag & RX_FLAG_NO_SIGNAL_VAL)) {
 		sta->last_signal = status->signal;
 		ewma_add(&sta->avg_signal, -status->signal);
+
+		if (sta->cqm_rssi_thold) {
+			int sig = -((int)ewma_read(&sta->avg_signal));
+			int last_event = sta->last_cqm_event_signal;
+			int thold = sta->cqm_rssi_thold;
+			int hyst = sta->cqm_rssi_hyst;
+
+			if (sig < thold &&
+			    (last_event == 0 ||
+			     sig < last_event - hyst)) {
+				sta->last_cqm_event_signal = sig;
+				cfg80211_cqm_peer_rssi_notify(
+				sta->sdata->dev,
+				sta->sta.addr,
+				NL80211_CQM_RSSI_THRESHOLD_EVENT_LOW,
+				GFP_ATOMIC);
+			} else if (sig > thold &&
+				   (last_event == 0 ||
+				   sig > last_event + hyst)) {
+				sta->last_cqm_event_signal = sig;
+				cfg80211_cqm_peer_rssi_notify(
+				sta->sdata->dev,
+				sta->sta.addr,
+				NL80211_CQM_RSSI_THRESHOLD_EVENT_HIGH,
+				GFP_ATOMIC);
+			}
+		}
 	}
 
 	if (status->chains) {

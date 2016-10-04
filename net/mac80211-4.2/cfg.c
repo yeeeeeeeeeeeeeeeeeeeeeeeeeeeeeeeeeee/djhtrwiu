@@ -2464,6 +2464,20 @@ static int ieee80211_set_cqm_rssi_config(struct wiphy *wiphy,
 	return 0;
 }
 
+static int ieee80211_set_cqm_peer_rssi_config(struct wiphy *wiphy,
+					      struct net_device *dev,
+					      const u8 *peer, s32 rssi_thold,
+					      u32 rssi_hyst)
+{
+	struct ieee80211_sub_if_data *sdata = IEEE80211_DEV_TO_SUB_IF(dev);
+	struct sta_info *sta = sta_info_get(sdata, peer);
+
+	sta->cqm_rssi_thold = rssi_thold;
+	sta->cqm_rssi_hyst = rssi_hyst;
+	sta->last_cqm_event_signal = 0;
+	return 0;
+}
+
 static int ieee80211_set_bitrate_mask(struct wiphy *wiphy,
 				      struct net_device *dev,
 				      const u8 *addr,
@@ -3842,6 +3856,7 @@ const struct cfg80211_ops mac80211_config_ops = {
 	.mgmt_tx = ieee80211_mgmt_tx,
 	.mgmt_tx_cancel_wait = ieee80211_mgmt_tx_cancel_wait,
 	.set_cqm_rssi_config = ieee80211_set_cqm_rssi_config,
+	.set_cqm_peer_rssi_config = ieee80211_set_cqm_peer_rssi_config,
 	.mgmt_frame_register = ieee80211_mgmt_frame_register,
 	.set_antenna = ieee80211_set_antenna,
 	.get_antenna = ieee80211_get_antenna,
