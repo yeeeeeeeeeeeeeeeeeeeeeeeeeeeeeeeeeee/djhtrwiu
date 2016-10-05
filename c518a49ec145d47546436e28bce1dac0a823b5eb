@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2a5991c_541d826f",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-05T01:27:11Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a good idea. If we are concerned about callbacks while suspended, add a \u0027suspended\u0027 flag into struct dwc3_rockchip and have the callback do nothing while suspended. Either case, we should probably trigger the worker on resume to catch insertions/removals while suspended.",
+      "revId": "c518a49ec145d47546436e28bce1dac0a823b5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
