@@ -16,6 +16,24 @@
       "revId": "c518a49ec145d47546436e28bce1dac0a823b5eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a5991c_744ebe65",
+        "filename": "drivers/usb/dwc3/dwc3-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2016-10-05T01:35:24Z",
+      "side": 1,
+      "message": "Insertion is indeed not handled properly. I gave it a quick try earlier with checking the cable status here, but extcon_get_cable_state_() did not report a plug cable. Will leave this for another patch, since this one specifically targets the race conditions.\n\nWill consider a suspended flag, though it doesn\u0027t seem to make a big difference.",
+      "parentUuid": "c2a5991c_541d826f",
+      "revId": "c518a49ec145d47546436e28bce1dac0a823b5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
