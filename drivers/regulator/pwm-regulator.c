@@ -206,6 +206,7 @@ static int _pwm_regulator_set_voltage(struct regulator_dev *rdev,
 	unsigned int diff_duty;
 	unsigned int dutycycle;
 	int ret;
+	ktime_t start_time, finish_time;
 
 	pwm_prepare_new_state(drvdata->pwm, &pstate);
 
@@ -245,7 +246,17 @@ static int _pwm_regulator_set_voltage(struct regulator_dev *rdev,
 	if ((delay == 0) || !pwm_regulator_is_enabled(rdev))
 		return 0;
 
+	start_time = ktime_get();
 	usleep_range(delay, delay + DIV_ROUND_UP(delay, 10));
+	finish_time = ktime_get();
+
+	if ((ktime_to_ns(finish_time)-ktime_to_ns(start_time) / 1000) < delay) {
+			pr_info("wxt:usleep_range has the issue with ktime!!!!!!\n");
+			printk("%s: delay range={%d~%d}us, actual: (ktime)=%lluus\n",
+			 __func__, delay, delay+DIV_ROUND_UP(delay, 10),
+			(ktime_to_ns(finish_time)-ktime_to_ns(start_time)) / 1000);
+			while(1);
+		}
 
 	return 0;
 }
@@ -260,6 +271,7 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 	int orig_uV = pwm_regulator_get_voltage(rdev);
 	int uV = orig_uV;
 	int ret;
+	ktime_t start_time, finish_time;
 
 	/* If we're rising or we're falling but don't need to slow; easy */
 	if (req_min_uV >= uV || !safe_fall_percent)
@@ -284,7 +296,18 @@ static int pwm_regulator_set_voltage(struct regulator_dev *rdev,
 			return ret;
 		}
 
+		start_time = ktime_get();
 		usleep_range(delay, delay + DIV_ROUND_UP(delay, 10));
+		finish_time = ktime_get();
+
+		if ((ktime_to_ns(finish_time)-ktime_to_ns(start_time) / 1000) < delay) {
+			pr_info("wxt:usleep_range has the issue with ktime!!!!!!\n");
+			printk("%s: delay range={%d~%d}us, actual: (ktime)=%lluus\n",
+			 __func__, delay, delay+DIV_ROUND_UP(delay, 10),
+			(ktime_to_ns(finish_time)-ktime_to_ns(start_time)) / 1000);
+			while(1);
+		}
+
 		uV = next_uV;
 	}
 
