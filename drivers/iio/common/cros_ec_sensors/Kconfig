@@ -12,9 +12,10 @@ config IIO_CROS_EC_SENSORS_CORE
 	  driver.
 	  Define common attributes and sysfs interrupt handler.
 
+if IIO_CROS_EC_SENSORS_CORE
+
 config IIO_CROS_EC_SENSORS
 	tristate "ChromeOS EC Contiguous Sensors"
-	select IIO_CROS_EC_SENSORS_CORE
 	help
 	  Module to handle 3d contiguous sensors like
 	  Accelerometers, Gyroscope and Magnetometer that are
@@ -23,7 +24,6 @@ config IIO_CROS_EC_SENSORS
 
 config IIO_CROS_EC_LIGHT_PROX
 	tristate "ChromeOS EC Light and Proximity Sensors"
-	select IIO_CROS_EC_SENSORS_CORE
 	help
 	  Module to handle Light and Proximity sensors
 	  presented by the ChromeOS EC Sensor hub.
@@ -32,14 +32,12 @@ config IIO_CROS_EC_LIGHT_PROX
 
 config IIO_CROS_EC_BARO
 	tristate "ChromeOS EC Barometer Sensor"
-	select IIO_CROS_EC_SENSORS_CORE
 	help
 	  Module to handle Barometer sensor when
 	  presented by the ChromeOS EC Sensor hub.
 
 config IIO_CROS_EC_ACTIVITY
 	tristate "ChromeOS EC Activity Sensors"
-	select IIO_CROS_EC_SENSORS_CORE
 	help
 	  Module to handle activity events detections presented by the ChromeOS
 	  EC Sensor hub.
@@ -56,3 +54,4 @@ config IIO_CROS_EC_SENSORS_RING
 	  A single device with a buffer will collect all samples produced
 	  by the sensors managed by the CroEC sensor hub.
 
+endif
