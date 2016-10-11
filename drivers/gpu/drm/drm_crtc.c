@@ -1024,6 +1024,11 @@ int drm_crtc_check_state(struct drm_crtc *crtc,
 		goto out;
 	}
 
+	/*
+	 * TODO(dcastagna): This check is commented out to enable changing the
+	 * buffer format on the fly (b/29430506).
+	 * The comment can be removed, and the check restored, once we switch to
+	 * atomic.
 	if (crtc->enabled && !state->set_config) {
 		if (primary->state->fb->pixel_format != fb->pixel_format) {
 			DRM_DEBUG_KMS("Page flip is not allowed to "
@@ -1032,7 +1037,7 @@ int drm_crtc_check_state(struct drm_crtc *crtc,
 			goto out;
 		}
 	}
-
+	*/
 	if (state->num_connector_ids == 0) {
 		DRM_DEBUG_KMS("Count connectors is 0 but mode set\n");
 		ret = -EINVAL;
