@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff76b882_98f639ed",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2016-10-11T03:11:57Z",
+      "side": 1,
+      "message": "I think it will look better if you do \nif (!card) {\n// Error\n}\n\nadapter \u003d card-\u003eadapter;\n\nThen all adapter checks using \"adapter\" everywhere.",
+      "revId": "e70a9f10139ab6fa168ab5ee2ddf89d35caeabdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
