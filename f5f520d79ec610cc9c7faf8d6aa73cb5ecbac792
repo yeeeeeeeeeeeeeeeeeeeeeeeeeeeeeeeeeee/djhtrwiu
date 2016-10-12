@@ -22,6 +22,30 @@
       "revId": "f5f520d79ec610cc9c7faf8d6aa73cb5ecbac792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c693ee5_1a7099ff",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-12T15:05:32Z",
+      "side": 0,
+      "message": "On second thought, dp-\u003econnected might be more precise.",
+      "parentUuid": "3c693ee5_ba072d7a",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "f5f520d79ec610cc9c7faf8d6aa73cb5ecbac792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
