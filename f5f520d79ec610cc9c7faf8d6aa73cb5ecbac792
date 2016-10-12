@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c693ee5_ba072d7a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-10-12T15:02:40Z",
+      "side": 0,
+      "message": "I think you can just add \"|| !dp-\u003eactive\" to the conditional and be done with it. I don\u0027t want to push more stuff into the worker.",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "f5f520d79ec610cc9c7faf8d6aa73cb5ecbac792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
