@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c2d76d5_0919a9e8",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-12T11:55:08Z",
+      "side": 1,
+      "message": "If cdn_dp_connector_get_modes can be called asynchronously, it leaves a window where dp-\u003eedid is used after freed. Setting it to NULL in the next instruction is too late. With this function as well as cdn_dp_connector_get_modes() originally being mutex protected, we have to assume that this condition can occur unless there are other guarantees that it won\u0027t happen ... but then the entire mutex code in this file would be questionable.",
+      "revId": "b057412df88ac947e0995806ccbd23aed13a9f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c2d76d5_29146db2",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-12T11:55:08Z",
+      "side": 1,
+      "message": "Unnecessary assignment.",
+      "revId": "b057412df88ac947e0995806ccbd23aed13a9f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c2d76d5_691e65d2",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-12T11:55:08Z",
+      "side": 1,
+      "message": "This leaks dp-\u003eedid on remove.",
+      "revId": "b057412df88ac947e0995806ccbd23aed13a9f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
