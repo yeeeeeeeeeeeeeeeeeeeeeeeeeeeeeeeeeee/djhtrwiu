@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7c2d76d5_af833d08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2016-10-12T18:27:11Z",
+      "side": 1,
+      "message": "chrome-os-partner:57448",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "1c6664195efde2f60352728f5ba3778f271d93a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c2d76d5_0cac179e",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-opp.dtsi",
         "patchSetId": 1
