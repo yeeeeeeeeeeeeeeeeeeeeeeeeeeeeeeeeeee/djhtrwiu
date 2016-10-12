@@ -17,7 +17,6 @@
 #define _MTK_VCODEC_DEC_H_
 
 #include <media/videobuf2-core.h>
-#include <media/videobuf2-v4l2.h>
 
 #define VCODEC_CAPABILITY_4K_DISABLED	0x10
 #define VCODEC_DEC_4K_CODED_WIDTH	4096U
@@ -26,45 +25,6 @@
 #define MTK_VDEC_MAX_H	1088U
 
 #define MTK_VDEC_IRQ_STATUS_DEC_SUCCESS        0x10000
-
-/**
- * struct vdec_fb  - decoder frame buffer
- * @base_y	: Y plane memory info
- * @base_c	: C plane memory info
- * @status      : frame buffer status (vdec_fb_status)
- */
-struct vdec_fb {
-	struct mtk_vcodec_mem	base_y;
-	struct mtk_vcodec_mem	base_c;
-	unsigned int	status;
-};
-
-/**
- * struct mtk_video_dec_buf - Private data related to each VB2 buffer.
- * @b:		VB2 buffer
- * @list:	link list
- * @used:	Capture buffer contain decoded frame data and keep in
- *		codec data structure
- * @ready_to_display:	Capture buffer not display yet
- * @queued_in_vb2:	Capture buffer is queue in vb2
- * @queued_in_v4l2:	Capture buffer is in v4l2 driver, but not in vb2
- *			queue yet
- * @lastframe:		Intput buffer is last buffer - EOS
- * @frame_buffer:	Decode status, and buffer information of Capture buffer
- *
- * Note : These status information help us track and debug buffer state
- */
-struct mtk_video_dec_buf {
-	struct vb2_v4l2_buffer	vb;
-	struct list_head	list;
-
-	bool	used;
-	bool	ready_to_display;
-	bool	queued_in_vb2;
-	bool	queued_in_v4l2;
-	bool	lastframe;
-	struct vdec_fb	frame_buffer;
-};
 
 extern const struct v4l2_ioctl_ops mtk_vdec_ioctl_ops;
 extern const struct v4l2_m2m_ops mtk_vdec_m2m_ops;
