@@ -70,6 +70,54 @@
       "revId": "f5f520d79ec610cc9c7faf8d6aa73cb5ecbac792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cd81609_31b27099",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-12T15:43:40Z",
+      "side": 0,
+      "message": "Sure, connected is not safe here",
+      "parentUuid": "7c2d76d5_29174d61",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "f5f520d79ec610cc9c7faf8d6aa73cb5ecbac792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cd81609_11adec39",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-12T15:43:40Z",
+      "side": 0,
+      "message": "If you DP-\u003eactive, that need make sure the the cdn dp enable in worker or mode enable, let\u0027s try modetest in console mode(ctrl + alt + f2), the get_modes will return 0, since the cdn dp has been disabled",
+      "parentUuid": "3c693ee5_1a7099ff",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "f5f520d79ec610cc9c7faf8d6aa73cb5ecbac792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
