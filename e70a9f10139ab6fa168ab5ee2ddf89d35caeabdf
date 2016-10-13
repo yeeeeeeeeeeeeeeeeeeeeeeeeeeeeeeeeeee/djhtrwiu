@@ -16,6 +16,24 @@
       "revId": "e70a9f10139ab6fa168ab5ee2ddf89d35caeabdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cd81609_d136849b",
+        "filename": "drivers/net/wireless/marvell/mwifiex/pcie.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1113759
+      },
+      "writtenOn": "2016-10-13T14:19:22Z",
+      "side": 1,
+      "message": "Thanks. This comment is addressed in 4/4 CL. We are separating out \"if(!card)\" there.",
+      "parentUuid": "ff76b882_98f639ed",
+      "revId": "e70a9f10139ab6fa168ab5ee2ddf89d35caeabdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
