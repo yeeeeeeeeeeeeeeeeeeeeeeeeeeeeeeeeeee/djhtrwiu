@@ -364,15 +364,14 @@ void rockchip_pcie_phy_laneoff(struct phy *phy, u8 map)
 	int i;
 
 	for (i = 0; i < PHY_MAX_LANE_NUM; i++) {
-		if (map & BIT(i))
-			continue;
+		int laneoff = (map & BIT(i)) ? 0 : PHY_LANE_IDLE_OFF;
 
-		dev_dbg(&phy->dev, "idling lane %d\n", i);
+		if (laneoff)
+			dev_dbg(&phy->dev, "idling lane %d\n", i);
 
 		regmap_write(rk_phy->reg_base,
 			     rk_phy->phy_data->pcie_laneoff,
-			     HIWORD_UPDATE(PHY_LANE_IDLE_OFF,
-					   PHY_LANE_IDLE_MASK,
+			     HIWORD_UPDATE(laneoff, PHY_LANE_IDLE_MASK,
 					   PHY_LANE_IDLE_A_SHIFT + i));
 	}
 }
