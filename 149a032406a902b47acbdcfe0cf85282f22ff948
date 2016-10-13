@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ca69ec4_033a3e1b",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-13T03:30:43Z",
+      "side": 1,
+      "message": "Still unnecessary since it is assigned a value in the next line.",
+      "revId": "149a032406a902b47acbdcfe0cf85282f22ff948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca69ec4_43bd2680",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-10-13T03:30:43Z",
+      "side": 1,
+      "message": "Still leaking the edid memory on remove.",
+      "revId": "149a032406a902b47acbdcfe0cf85282f22ff948",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
