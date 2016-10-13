@@ -118,6 +118,30 @@
       "revId": "f5f520d79ec610cc9c7faf8d6aa73cb5ecbac792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ca69ec4_b8427d3a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-13T02:14:44Z",
+      "side": 0,
+      "message": "for some monitor, (ctrl + alt + f2)disable the video output will cause a hpd irq, so the worker can get this event, and it check the lanes count, then the DP will be enabled again. So \"dp-\u003efw_loaded\" and \"dp-\u003eactive\" are both good. \nBut for some other monitors, there is no any HDP irq when disable video, at this case, the DP is disabled during console mode, call this get_modes, if use \"dp-\u003efw_loaded\", system will crash, if use \"dp-\u003eactive\", the DRM only get 0 mode, can not get true resolutions.",
+      "parentUuid": "7cd81609_11adec39",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "f5f520d79ec610cc9c7faf8d6aa73cb5ecbac792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

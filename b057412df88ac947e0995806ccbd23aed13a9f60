@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "3ca69ec4_f84c056f",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-10-13T02:14:44Z",
+      "side": 1,
+      "message": "it seems kfree(dp-\u003eedid), the dp-\u003eedid still has value, not NULL.",
+      "parentUuid": "7c2d76d5_29146db2",
+      "revId": "b057412df88ac947e0995806ccbd23aed13a9f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c2d76d5_691e65d2",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 1
