@@ -22,6 +22,30 @@
       "revId": "5badeec2d2b3c115748a7d37586c0db82640f2b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcc102c4_c4225e12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2016-10-14T08:59:25Z",
+      "side": 1,
+      "message": "I\u0027d like to enable this on stateful and encrypted-stateful, with exceptions for ARC++ data (definitely) and Chrome user data (likely).",
+      "parentUuid": "fcd7a639_2da14d43",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "5badeec2d2b3c115748a7d37586c0db82640f2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
