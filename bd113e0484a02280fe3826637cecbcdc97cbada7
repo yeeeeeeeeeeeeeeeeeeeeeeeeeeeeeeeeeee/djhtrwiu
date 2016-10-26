@@ -16,6 +16,24 @@
       "revId": "bd113e0484a02280fe3826637cecbcdc97cbada7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "218e78b3_bd991fc9",
+        "filename": "drivers/net/wireless/marvell/mwifiex/usb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2016-10-26T03:57:46Z",
+      "side": 1,
+      "message": "I was just matching existing usage. Your suggestion seems reasonable, and I think it will pile up on the list of things that should be refactored after the bugs are fixed. If I remember, I\u0027ll patch that on the end.",
+      "parentUuid": "218e78b3_bd703fc1",
+      "revId": "bd113e0484a02280fe3826637cecbcdc97cbada7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
