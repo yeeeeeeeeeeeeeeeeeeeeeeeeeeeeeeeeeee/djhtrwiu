@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6b692e6_5a817594",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-10-31T08:01:51Z",
+      "side": 1,
+      "message": "we need to re-test this (and the rest of the series) on Samus, as it has a slightly different PD architecture than other products",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 50
+      },
+      "revId": "0e292dd95360a6553048ea3b991c89f899f323be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6b692e6_3a7cc1d9",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2016-10-31T08:01:51Z",
+      "side": 1,
+      "message": "is this doing what you want on Samus ?\nAs far as I remember, on Samus only the PD MCU will have this feature set (as it owns the charge manager), so you might skip the registration here.",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 53
+      },
+      "revId": "0e292dd95360a6553048ea3b991c89f899f323be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
