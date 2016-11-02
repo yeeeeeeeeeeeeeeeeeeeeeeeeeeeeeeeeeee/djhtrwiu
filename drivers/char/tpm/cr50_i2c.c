@@ -33,6 +33,7 @@
 #include <linux/acpi.h>
 #include <linux/completion.h>
 #include <linux/i2c.h>
+#include <linux/kthread.h>
 #include <linux/module.h>
 #include <linux/slab.h>
 #include <linux/interrupt.h>
@@ -47,6 +48,10 @@ struct priv_data {
 	int irq;
 	int locality;
 	struct completion tpm_ready;
+	struct completion test_cr50_intr_ready;
+	uint64_t expected_interrupts;
+	uint64_t actual_interrupts;
+	spinlock_t incr_spinlock;
 	u8 buf[CR50_MAX_BUFSIZE + sizeof(u8)];
 };
 
@@ -59,8 +64,15 @@ static irqreturn_t cr50_i2c_int_handler(int dummy, void *dev_id)
 {
 	struct tpm_chip *chip = dev_id;
 	struct priv_data *priv = dev_get_drvdata(&chip->dev);
+	unsigned long flags;
 
 	complete(&priv->tpm_ready);
+
+	spin_lock_irqsave(&priv->incr_spinlock, flags);
+	priv->actual_interrupts++;
+	if (priv->actual_interrupts != priv->expected_interrupts)
+		complete(&priv->test_cr50_intr_ready);
+	spin_unlock_irqrestore(&priv->incr_spinlock, flags);
 
 	return IRQ_HANDLED;
 }
@@ -75,6 +87,7 @@ static int cr50_i2c_wait_tpm_ready(struct tpm_chip *chip)
 {
 	struct priv_data *priv = dev_get_drvdata(&chip->dev);
 	long rc;
+	unsigned long flags;
 
 	/* Use a safe fixed delay if interrupt is not supported */
 	if (priv->irq <= 0) {
@@ -82,12 +95,19 @@ static int cr50_i2c_wait_tpm_ready(struct tpm_chip *chip)
 		return 1;
 	}
 
+	spin_lock_irqsave(&priv->incr_spinlock, flags);
+	priv->expected_interrupts++;
+	spin_unlock_irqrestore(&priv->incr_spinlock, flags);
+
 	/* Wait for interrupt to indicate TPM is ready to respond */
 	rc = wait_for_completion_interruptible_timeout(&priv->tpm_ready,
 		msecs_to_jiffies(5 * CR50_TIMEOUT_SHORT_MS));
 
-	if (rc == 0)
+	if (rc == 0) {
+		printk(KERN_ERR "cr50: timeout for 10ms\n");
+		complete(&priv->test_cr50_intr_ready);
 		return -ETIMEDOUT;
+	}
 	return (int)rc;
 }
 
@@ -530,6 +550,39 @@ static const struct tpm_class_ops cr50_i2c = {
 	.req_canceled = &cr50_i2c_req_canceled,
 };
 
+static int cr50_test_intr(void *data)
+{
+	struct priv_data *priv = data;
+	uint64_t expected, actual;
+	unsigned long flags;
+	while (1) {
+		wait_for_completion_interruptible(&priv->test_cr50_intr_ready);
+
+		spin_lock_irqsave(&priv->incr_spinlock, flags);
+		expected = priv->expected_interrupts;
+		actual = priv->actual_interrupts;
+		priv->expected_interrupts = 0;
+		priv->actual_interrupts = 0;
+		spin_unlock_irqrestore(&priv->incr_spinlock, flags);
+
+		reinit_completion(&priv->test_cr50_intr_ready);
+
+		printk(KERN_ERR "cr50: Interrupt mismatch: expected %llx actual %llx\n",
+		       expected, actual);
+	}
+	return 0;
+}
+
+static void start_cr50_kthread(struct priv_data *priv)
+{
+	struct task_struct *cr50_test;
+
+	cr50_test = kthread_run(cr50_test_intr, priv, "cr50test");
+	if (IS_ERR(cr50_test)) {
+		printk(KERN_ERR "Oops! Did not start cr50test kthread\n");
+	}
+}
+
 static int cr50_i2c_init(struct i2c_client *client)
 {
 	struct device *dev = &client->dev;
@@ -558,6 +611,10 @@ static int cr50_i2c_init(struct i2c_client *client)
 
 	dev_set_drvdata(&chip->dev, priv);
 	init_completion(&priv->tpm_ready);
+	init_completion(&priv->test_cr50_intr_ready);
+	spin_lock_init(&priv->incr_spinlock);
+	priv->expected_interrupts = 0;
+	priv->actual_interrupts = 0;
 
 	if (client->irq > 0) {
 		rc = devm_request_irq(dev, client->irq, cr50_i2c_int_handler,
@@ -596,6 +653,7 @@ static int cr50_i2c_init(struct i2c_client *client)
 	dev_info(dev, "cr50 TPM 2.0 (i2c 0x%02x irq %d id 0x%x)\n",
 		 client->addr, client->irq, vendor >> 16);
 
+	start_cr50_kthread(priv);
 	return tpm_chip_register(chip);
 }
 
