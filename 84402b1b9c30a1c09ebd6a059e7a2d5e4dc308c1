@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c66692d0_7dfb1355",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2016-11-02T15:08:49Z",
+      "side": 1,
+      "message": "Just move dp-\u003econnected \u003d true; outside the conditional",
+      "range": {
+        "startLine": 977,
+        "startChar": 3,
+        "endLine": 978,
+        "endChar": 23
+      },
+      "revId": "84402b1b9c30a1c09ebd6a059e7a2d5e4dc308c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
