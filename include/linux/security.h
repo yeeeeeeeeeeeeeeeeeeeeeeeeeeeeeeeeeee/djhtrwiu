@@ -27,6 +27,7 @@
 #include <linux/slab.h>
 #include <linux/err.h>
 #include <linux/string.h>
+#include <linux/fs.h>
 
 struct linux_binprm;
 struct cred;
@@ -3237,6 +3238,15 @@ int chromiumos_security_load_module(struct file *file);
 int chromiumos_security_load_firmware(struct file *file, char *buf,
 				      size_t size);
 void chromiumos_security_sb_free(struct super_block *sb);
+int chromiumos_security_inode_follow_link(struct dentry *dentry,
+					  struct nameidata *nd);
+void chromiumos_security_inode_post_setxattr(struct dentry *dentry,
+					     const char *name,
+					     const void *value, size_t size,
+					     int flags);
+int chromiumos_security_inode_setsecurity(struct inode *inode, const char *name,
+					  const void *value, size_t size,
+					  int flags);
 #else
 static inline
 int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
@@ -3259,6 +3269,26 @@ int chromiumos_security_load_module(struct file *file)
 static inline
 void chromiumos_security_sb_free(struct super_block *sb)
 {
+}
+static inline
+int chromiumos_security_inode_follow_link(struct dentry *dentry,
+					  struct nameidata *nd)
+{
+	return 0;
+}
+static inline
+void chromiumos_security_inode_post_setxattr(struct dentry *dentry,
+					     const char *name,
+					     const void *value, size_t size,
+					     int flags)
+{
+}
+static inline
+int chromiumos_security_inode_setsecurity(struct inode *inode, const char *name,
+					  const void *value, size_t size,
+					  int flags)
+{
+	return 0;
 }
 #endif /* CONFIG_SECURITY_CHROMIUMOS */
 

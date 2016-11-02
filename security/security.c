@@ -587,8 +587,15 @@ int security_inode_readlink(struct dentry *dentry)
 
 int security_inode_follow_link(struct dentry *dentry, struct nameidata *nd)
 {
+	int ret;
+
 	if (unlikely(IS_PRIVATE(dentry->d_inode)))
 		return 0;
+
+	ret = chromiumos_security_inode_follow_link(dentry, nd);
+	if (ret)
+		return ret;
+
 	return security_ops->inode_follow_link(dentry, nd);
 }
 
@@ -642,6 +649,8 @@ void security_inode_post_setxattr(struct dentry *dentry, const char *name,
 		return;
 	security_ops->inode_post_setxattr(dentry, name, value, size, flags);
 	evm_inode_post_setxattr(dentry, name, value, size);
+	chromiumos_security_inode_post_setxattr(dentry, name, value, size,
+						flags);
 }
 
 int security_inode_getxattr(struct dentry *dentry, const char *name)
@@ -692,8 +701,16 @@ int security_inode_getsecurity(const struct inode *inode, const char *name, void
 
 int security_inode_setsecurity(struct inode *inode, const char *name, const void *value, size_t size, int flags)
 {
+	int ret;
+
 	if (unlikely(IS_PRIVATE(inode)))
 		return -EOPNOTSUPP;
+
+	ret = chromiumos_security_inode_setsecurity(inode, name, value, size,
+						    flags);
+	if (ret)
+		return ret;
+
 	return security_ops->inode_setsecurity(inode, name, value, size, flags);
 }
 

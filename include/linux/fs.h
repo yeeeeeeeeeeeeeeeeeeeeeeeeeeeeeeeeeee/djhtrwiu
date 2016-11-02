@@ -1615,6 +1615,19 @@ struct super_operations {
 #define S_NOSEC		4096	/* no suid or xattr security attributes */
 
 /*
+ * Symlink policy as stored in two inode flags bits indicateswhether symlinks
+ * are allowed to be traversed. This can be set on the inode that roots a
+ * mounted subtree. The flag will apply to all paths within that mount. If the
+ * flag is set to S_SYMLINKS_INHERIT, the decision is delegated to the file
+ * system's root inode. This allows for bind mounts to 'inherit' the flag.
+ * Setting 'inherit' on the root inode will be interpreted as 'allow'.
+ */
+#define S_SYMLINKS_MASK		(3 << 16)	/* Symlink policy mask */
+#define S_SYMLINKS_INHERIT	(0 << 16)	/* Inherit from root inode */
+#define S_SYMLINKS_ALLOW	(1 << 16)	/* Allow symlink traversal */
+#define S_SYMLINKS_BLOCK	(2 << 16)	/* Block symlink traversal */
+
+/*
  * Note that nosuid etc flags are inode-specific: setting some file-system
  * flags just means all the inodes inherit those flags by default. It might be
  * possible to override it selectively if you really wanted to with some

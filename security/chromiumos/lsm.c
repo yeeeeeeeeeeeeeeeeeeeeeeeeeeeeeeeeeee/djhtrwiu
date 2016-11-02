@@ -26,6 +26,8 @@
 #include <linux/fs_struct.h>
 #include <linux/mount.h>
 #include <linux/path.h>
+#include <linux/namei.h>
+#include <linux/xattr.h>
 
 #include "utils.h"
 
@@ -221,6 +223,93 @@ int chromiumos_security_load_module(struct file *file)
 int chromiumos_security_load_firmware(struct file *file, char *buf, size_t size)
 {
 	return check_pinning("request_firmware", file);
+}
+
+static int check_traversal_for_inode(struct inode *inode, int *allowed)
+{
+	int i_flags = inode->i_flags & S_SYMLINKS_MASK;
+
+	*allowed = i_flags != S_SYMLINKS_BLOCK;
+	return i_flags != S_SYMLINKS_INHERIT;
+}
+
+int chromiumos_security_inode_follow_link(struct dentry *dentry,
+					  struct nameidata *nd)
+{
+	int traversal_allowed = 1;
+
+	/*
+	 * Check the mount's root inode first, fall back to the file system root
+	 * inode if the mount root inode doesn't yield a decision.
+	 */
+	if (check_traversal_for_inode(nd->path.mnt->mnt_root->d_inode,
+				      &traversal_allowed) ||
+	    check_traversal_for_inode(nd->path.mnt->mnt_sb->s_root->d_inode,
+				      &traversal_allowed)) {
+		static char accessed_path[PATH_MAX];
+
+		/*
+		 * Emit a warning cases of blocked symlink traversal attempts.
+		 * These will show up in crash reports, so we have some insight
+		 * on spurious failures that need addressing.
+		 */
+		WARN(!traversal_allowed,
+		     "Blocked symlink traversal for path %s\n",
+		     d_absolute_path(&nd->path, accessed_path, PATH_MAX));
+		return traversal_allowed ? 0 : -EACCES;
+	}
+
+	/* Default to allowing symlink traversal. */
+	return 0;
+}
+
+static void update_inode_xattr(struct inode *inode, const char *name,
+			       const void *value, size_t size, int flags)
+{
+	int symlinks_policy = S_SYMLINKS_INHERIT;
+
+	/* See whether the attribute name matches. */
+	if (strcmp(name, XATTR_SECURITY_PREFIX "cros.symlink_policy"))
+		return;
+
+	/*
+	 * The following relies on the property that an inode which is the root
+	 * of a mounted tree is pinned in core due to its dentry being held by
+	 * the mount. This means that we don't have to worry about the inode
+	 * getting evicted and reloaded. As a consequence, the traversal flags
+	 * will remain present until the mount disappears.
+	 *
+	 * Note that we are specifically not interested in picking up the value
+	 * from a persistent extended attribute: The point is that whether
+	 * symlinks are allowed should be a mount-time decision, so we don't
+	 * inadvertently access files due to unexpected symlinks. Ingesting
+	 * persistent extended attributes would open up another vector for
+	 * unexpected behavior.
+	 */
+	WARN_ON(!mutex_is_locked(&inode->i_mutex));
+	if (value) {
+		if (size == 5 && !strncmp(value, "allow", size))
+			symlinks_policy = S_SYMLINKS_ALLOW;
+		else if (size == 5 && !strncmp(value, "block", size))
+			symlinks_policy = S_SYMLINKS_BLOCK;
+	}
+	inode_set_flags(inode, symlinks_policy, S_SYMLINKS_MASK);
+}
+
+void chromiumos_security_inode_post_setxattr(struct dentry *dentry,
+					     const char *name,
+					     const void *value, size_t size,
+					     int flags)
+{
+	update_inode_xattr(dentry->d_inode, name, value, size, flags);
+}
+
+int chromiumos_security_inode_setsecurity(struct inode *inode, const char *name,
+					  const void *value, size_t size,
+					  int flags)
+{
+	update_inode_xattr(inode, name, value, size, flags);
+	return 0;
 }
 
 static int __init chromiumos_security_init(void)
