@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebf51f92_8b2c6db0",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-04T14:30:51Z",
+      "side": 1,
+      "message": "{ } no longer needed",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_eb39b1ec",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-04T14:30:51Z",
+      "side": 1,
+      "message": "if (!dp-\u003econnected) {",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_cb3675fc",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-04T14:30:51Z",
+      "side": 1,
+      "message": "unrelated whitespace change",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_8b558d10",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-04T14:30:51Z",
+      "side": 1,
+      "message": "This means that most of the error cases are now marked as \"connected\". Does that really make sense ?",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_2b457965",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-04T14:30:51Z",
+      "side": 1,
+      "message": "comment no longer accurate. Maybe describe what is done and why instead ?",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebf51f92_4b444566",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2016-11-04T14:30:51Z",
+      "side": 1,
+      "message": "if (mode-\u003eclock \u0026\u0026 \n    (rate !\u003d ...)) {\n\nwould be a bit easier to read and logically more consistent.",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
