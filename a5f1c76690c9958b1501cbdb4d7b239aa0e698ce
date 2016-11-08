@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_f32ceab0",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-11-08T01:47:47Z",
+      "side": 1,
+      "message": "I think earlier behavior is keep dp-\u003econnected value, it should be \"true\". But we can set it to \"false\" to disable DP if training failed here, that will give us a chance to back to enable DP and re-training.",
+      "parentUuid": "4bb0ebbe_bb707bf8",
+      "revId": "a5f1c76690c9958b1501cbdb4d7b239aa0e698ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bb0ebbe_7ba44344",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-07T13:37:00Z",
       "side": 1,
       "message": "Same as above - dp-\u003econnected is now true in the error case. Is this on purpose ?",
+      "revId": "a5f1c76690c9958b1501cbdb4d7b239aa0e698ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_b33662fb",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-11-08T01:47:47Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "4bb0ebbe_7ba44344",
       "revId": "a5f1c76690c9958b1501cbdb4d7b239aa0e698ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
