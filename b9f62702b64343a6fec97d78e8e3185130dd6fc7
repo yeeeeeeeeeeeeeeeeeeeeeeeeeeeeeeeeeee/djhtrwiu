@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_13764e4a",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-11-08T01:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf51f92_8b2c6db0",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf51f92_eb39b1ec",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2016-11-04T14:30:51Z",
       "side": 1,
       "message": "if (!dp-\u003econnected) {",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_337b5231",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-11-08T01:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf51f92_eb39b1ec",
       "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_d37f6619",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-11-08T01:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf51f92_cb3675fc",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf51f92_8b558d10",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2016-11-04T14:30:51Z",
       "side": 1,
       "message": "This means that most of the error cases are now marked as \"connected\". Does that really make sense ?",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_9389de0b",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-11-08T01:47:47Z",
+      "side": 1,
+      "message": "if cdn_dp_enable failed, we still have dp-\u003econnected \u003d false;\nif cdn_dp_train_link or cdn_dp_config_video, dp-\u003econnected keep a same value with previous.\nI think it will not hurt any other case.",
+      "parentUuid": "ebf51f92_8b558d10",
       "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "8bd90310_5395b619",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-11-08T01:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf51f92_2b457965",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf51f92_4b444566",
         "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
         "patchSetId": 3
@@ -98,6 +188,24 @@
       "writtenOn": "2016-11-04T14:30:51Z",
       "side": 1,
       "message": "if (mode-\u003eclock \u0026\u0026 \n    (rate !\u003d ...)) {\n\nwould be a bit easier to read and logically more consistent.",
+      "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bd90310_739a3a4b",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2016-11-08T01:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebf51f92_4b444566",
       "revId": "b9f62702b64343a6fec97d78e8e3185130dd6fc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
