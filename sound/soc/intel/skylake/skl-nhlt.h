@@ -105,6 +105,7 @@ struct nhlt_resource_desc  {
 
 #define MIC_ARRAY_2CH 2
 #define MIC_ARRAY_4CH 4
+#define MIC_ARRAY_VENDOR_SPECIFIC 0xf
 
 struct nhlt_tdm_config {
 	u8 virtual_slot;

@@ -177,6 +177,9 @@ int skl_get_dmic_geo(struct skl *skl)
 				dmic_geo |= MIC_ARRAY_4CH;
 				break;
 
+			case NHLT_MIC_ARRAY_VENDOR_DEFINED:
+				dmic_geo = MIC_ARRAY_VENDOR_SPECIFIC;
+				break;
 			default:
 				dev_warn(dev, "undefined DMIC array_type 0x%0x\n",
 						cfg->array_type);
