@@ -451,6 +451,35 @@ struct sk_buff *__netdev_alloc_skb(struct net_device *dev,
 }
 EXPORT_SYMBOL(__netdev_alloc_skb);
 
+/**
+ *      __netdev_alloc_skb_from_slab - allocate an skbuff for rx on a specific
+ *	device
+ *      @dev: network device to receive on
+ *      @length: length to allocate
+ *      @gfp_mask: get_free_pages mask, passed to alloc_skb
+ *
+ *	Same as __netdev_alloc_skb(), but always alloc buffer from slab,
+ *	instead of alloc pages and build skb using build_skb().
+ *
+ *      %NULL is returned if there is no free memory.
+ */
+
+struct sk_buff *__netdev_alloc_skb_from_slab(struct net_device *dev,
+					     unsigned int length,
+					     gfp_t gfp_mask)
+{
+	struct sk_buff *skb;
+
+	skb = __alloc_skb(length + NET_SKB_PAD, gfp_mask,
+			  SKB_ALLOC_RX, NUMA_NO_NODE);
+	if (likely(skb)) {
+		skb_reserve(skb, NET_SKB_PAD);
+		skb->dev = dev;
+	}
+	return skb;
+}
+EXPORT_SYMBOL(__netdev_alloc_skb_from_slab);
+
 void skb_add_rx_frag(struct sk_buff *skb, int i, struct page *page, int off,
 		     int size, unsigned int truesize)
 {

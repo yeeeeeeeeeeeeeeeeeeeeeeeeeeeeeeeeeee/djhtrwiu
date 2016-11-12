@@ -2147,6 +2147,17 @@ static inline struct sk_buff *netdev_alloc_skb(struct net_device *dev,
 	return __netdev_alloc_skb(dev, length, GFP_ATOMIC);
 }
 
+
+struct sk_buff *__netdev_alloc_skb_from_slab(struct net_device *dev,
+					     unsigned int length,
+					     gfp_t gfp_mask);
+
+static inline struct sk_buff *netdev_alloc_skb_from_slab(struct net_device *dev,
+							 unsigned int length)
+{
+	return __netdev_alloc_skb_from_slab(dev, length, GFP_ATOMIC);
+}
+
 /* legacy helper around __netdev_alloc_skb() */
 static inline struct sk_buff *__dev_alloc_skb(unsigned int length,
 					      gfp_t gfp_mask)
