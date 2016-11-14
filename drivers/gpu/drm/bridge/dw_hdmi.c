@@ -2166,33 +2166,6 @@ static void dw_hdmi_bridge_nope(struct drm_bridge *bridge)
 	/* do nothing */
 }
 
-static enum drm_connector_status
-dw_hdmi_connector_detect(struct drm_connector *connector, bool force)
-{
-	struct dw_hdmi *hdmi = container_of(connector, struct dw_hdmi,
-					     connector);
-	enum drm_connector_status ret;
-
-	if (hdmi->hpd_ignore)
-		return connector_status_disconnected;
-
-	/*
-	 * We'll return hdmi->plugged instead of raw HDMI_PHY_STAT0 so that
-	 * everything is consistent with our internal state.  If it's been
-	 * unplugged or plugged in the meantime, we'll get another IRQ.
-	 *
-	 * We want to have the mutex so we know the IRQ isn't currently
-	 * modifying this.  Thus we know that if the IRQ changes it then DRM
-	 * will definitely get told again.
-	 */
-	mutex_lock(&hdmi->hpd_mutex);
-	ret = hdmi->plugged ?
-		connector_status_connected : connector_status_disconnected;
-	mutex_unlock(&hdmi->hpd_mutex);
-
-	return ret;
-}
-
 static int dw_hdmi_connector_get_modes(struct drm_connector *connector)
 {
 	struct dw_hdmi *hdmi = container_of(connector, struct dw_hdmi,
@@ -2200,6 +2173,9 @@ static int dw_hdmi_connector_get_modes(struct drm_connector *connector)
 	struct hdmi_vmode *vmode = &hdmi->hdmi_data.video_mode;
 	struct edid *edid;
 	int ret = 0;
+
+	/* Cleanup the previous EDID block. */
+	drm_mode_connector_update_edid_property(connector, NULL);
 
 	if (!hdmi->ddc)
 		return 0;
@@ -2251,6 +2227,36 @@ static struct drm_encoder *dw_hdmi_connector_best_encoder(struct drm_connector
 					     connector);
 
 	return hdmi->encoder;
+}
+
+static enum drm_connector_status
+dw_hdmi_connector_detect(struct drm_connector *connector, bool force)
+{
+	struct dw_hdmi *hdmi = container_of(connector, struct dw_hdmi,
+					     connector);
+	enum drm_connector_status ret;
+
+	if (hdmi->hpd_ignore)
+		return connector_status_disconnected;
+
+	/*
+	 * We'll return hdmi->plugged instead of raw HDMI_PHY_STAT0 so that
+	 * everything is consistent with our internal state.  If it's been
+	 * unplugged or plugged in the meantime, we'll get another IRQ.
+	 *
+	 * We want to have the mutex so we know the IRQ isn't currently
+	 * modifying this.  Thus we know that if the IRQ changes it then DRM
+	 * will definitely get told again.
+	 */
+	mutex_lock(&hdmi->hpd_mutex);
+	ret = hdmi->plugged ?
+		connector_status_connected : connector_status_disconnected;
+	mutex_unlock(&hdmi->hpd_mutex);
+
+	if (hdmi->plugged)
+		dw_hdmi_connector_get_modes(connector);
+
+	return ret;
 }
 
 static void dw_hdmi_connector_destroy(struct drm_connector *connector)
