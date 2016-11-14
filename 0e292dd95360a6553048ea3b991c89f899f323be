@@ -45,6 +45,30 @@
       "revId": "0e292dd95360a6553048ea3b991c89f899f323be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b7aab69_7e177306",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2016-11-14T17:20:11Z",
+      "side": 1,
+      "message": "EC_FEATURE_USB_PD is part of 6300.164.0. The current PD image is /Samus_PD.6300.174.0.tbz2.\nAnyway, note that this sensor stack kernel works only on newer firmware, to be qualified.",
+      "parentUuid": "c6b692e6_3a7cc1d9",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 53
+      },
+      "revId": "0e292dd95360a6553048ea3b991c89f899f323be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
