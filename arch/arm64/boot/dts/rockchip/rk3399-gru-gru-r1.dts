@@ -1,5 +1,5 @@
 /*
- * Google Gru-Gru Rev 1+ board device tree source
+ * Google Gru-Gru Rev 1 board device tree source
  *
  * Copyright 2016 Google, Inc
  *
@@ -47,15 +47,7 @@
 
 / {
 	model = "Google Gru";
-	compatible = "google,gru-rev15", "google,gru-rev14",
-		     "google,gru-rev13", "google,gru-rev12",
-		     "google,gru-rev11", "google,gru-rev10",
-		     "google,gru-rev9", "google,gru-rev8",
-		     "google,gru-rev7", "google,gru-rev6",
-		     "google,gru-rev5", "google,gru-rev4",
-		     "google,gru-rev3", "google,gru-rev2",
-		     "google,gru-rev1", "google,gru",
-		     "rockchip,rk3399";
+	compatible = "google,gru-rev1", "google,gru", "rockchip,rk3399";
 
 	backlight: backlight {
 		compatible = "pwm-backlight";
@@ -67,6 +59,10 @@
 		pinctrl-0 = <&bl_en>;
 		pwm-delay-us = <10000>;
 	};
+};
+
+&ap_i2c_bl {
+	/delete-node/ backlight@30;
 };
 
 /* Adjust DVFS rails back to wider range */
