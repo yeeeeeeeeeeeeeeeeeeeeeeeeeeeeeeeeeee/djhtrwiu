@@ -162,6 +162,8 @@ static int rk3399_dmcfreq_target(struct device *dev, unsigned long *freq,
 		dev_err(dev, "Cannot to set vol %lu uV\n", target_volt);
 
 	dmcfreq->curr_opp = opp;
+
+	devfreq_event_set_event(dmcfreq->edev);
 out:
 	mutex_unlock(&dmcfreq->lock);
 	return err;
@@ -195,7 +197,7 @@ static int rk3399_dmcfreq_get_cur_freq(struct device *dev, unsigned long *freq)
 }
 
 static struct devfreq_dev_profile rk3399_devfreq_dmc_profile = {
-	.polling_ms	= 200,
+	.polling_ms	= 0,
 	.target		= rk3399_dmcfreq_target,
 	.get_dev_status	= rk3399_dmcfreq_get_dev_status,
 	.get_cur_freq	= rk3399_dmcfreq_get_cur_freq,
@@ -249,7 +251,9 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 	struct device_node *np = pdev->dev.of_node;
 	struct rk3399_dmcfreq *data;
 	int ret;
+	struct devfreq_event_dev *edev;
 	struct dev_pm_opp *opp;
+	unsigned long freq;
 
 	data = devm_kzalloc(dev, sizeof(struct rk3399_dmcfreq), GFP_KERNEL);
 	if (!data)
@@ -268,16 +272,20 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 		dev_err(dev, "Cannot get the clk dmc_clk\n");
 		return PTR_ERR(data->dmc_clk);
 	};
+	data->rate = clk_get_rate(data->dmc_clk);
 
-	data->edev = devfreq_event_get_edev_by_phandle(dev, 0);
-	if (IS_ERR(data->edev))
+	edev = devfreq_event_get_edev_by_phandle(dev, 0);
+	if (IS_ERR(edev))
 		return -EPROBE_DEFER;
 
+	data->edev = edev;
 	ret = devfreq_event_enable_edev(data->edev);
 	if (ret < 0) {
 		dev_err(dev, "failed to enable devfreq-event devices\n");
 		return ret;
 	}
+
+	dev_set_drvdata(&edev->dev, data);
 
 	of_property_read_u32(np, "rockchip,pd_idle_ns", &data->pd_idle);
 	of_property_read_u32(np, "rockchip,sr_idle_ns", &data->sr_idle);
@@ -314,8 +322,6 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 	of_property_read_u32(np, "downdifferential",
 			     &data->ondemand_data.downdifferential);
 
-	data->rate = clk_get_rate(data->dmc_clk);
-
 	rcu_read_lock();
 	opp = devfreq_recommended_opp(dev, &data->rate, 0);
 	if (IS_ERR(opp)) {
@@ -324,6 +330,25 @@ static int rk3399_dmcfreq_probe(struct platform_device *pdev)
 	}
 	rcu_read_unlock();
 	data->curr_opp = opp;
+
+	rcu_read_lock();
+	freq = UINT_MAX;
+	opp = devfreq_recommended_opp(dev, &freq, 0);
+	if (IS_ERR(opp)) {
+		rcu_read_unlock();
+		return PTR_ERR(opp);
+	}
+	data->max_freq	= dev_pm_opp_get_freq(opp);
+
+	freq = 0;
+	opp = devfreq_recommended_opp(dev, &freq, 0);
+	if (IS_ERR(opp)) {
+		rcu_read_unlock();
+		return PTR_ERR(opp);
+	}
+	data->min_freq	= dev_pm_opp_get_freq(opp);
+
+	rcu_read_unlock();
 
 	rk3399_devfreq_dmc_profile.initial_freq = data->rate;
 

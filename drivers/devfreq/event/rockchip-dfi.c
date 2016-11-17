@@ -13,10 +13,13 @@
  */
 
 #include <linux/clk.h>
+#include <linux/delay.h>
+#include <linux/devfreq.h>
 #include <linux/devfreq-event.h>
 #include <linux/kernel.h>
 #include <linux/err.h>
 #include <linux/init.h>
+#include <linux/interrupt.h>
 #include <linux/io.h>
 #include <linux/mfd/syscon.h>
 #include <linux/module.h>
@@ -25,6 +28,9 @@
 #include <linux/slab.h>
 #include <linux/list.h>
 #include <linux/of.h>
+#include <soc/rockchip/rk3399_dmc.h>
+
+#include "../governor.h"
 
 #define RK3399_DMC_NUM_CH	2
 
@@ -33,11 +39,25 @@
 #define CLR_DDRMON_CTRL	(0x1f0000 << 0)
 #define LPDDR4_EN	(0x10001 << 4)
 #define HARDWARE_EN	(0x10001 << 3)
+#define HARDWARE_DIS	(0x10000 << 3)
 #define LPDDR3_EN	(0x10001 << 2)
 #define SOFTWARE_EN	(0x10001 << 1)
 #define SOFTWARE_DIS	(0x10000 << 1)
 #define TIME_CNT_EN	(0x10001 << 0)
+#define TIME_CNT_DIS	(0x10000 << 0)
 
+/* DDRMON_INT_STATUS */
+#define CH0_BELOW_INT	BIT(0)
+#define CH0_OVER_INT	BIT(1)
+#define CH1_BELOW_INT	BIT(2)
+#define CH1_OVER_INT	BIT(3)
+#define CH_THREATHOHLD_MASK	0x0f
+
+#define DDRMON_INT_STATUS		0x08
+#define DDRMON_INT_MASK			0x0c
+#define DDRMON_TIMER_COUNT		0x10
+#define DDRMON_FLOOR_NUM		0x14
+#define DDRMON_TOP_NUM			0x18
 #define DDRMON_CH0_COUNT_NUM		0x28
 #define DDRMON_CH0_DFI_ACCESS_NUM	0x2c
 #define DDRMON_CH1_COUNT_NUM		0x3c
@@ -47,6 +67,13 @@
 #define PMUGRF_OS_REG2	0x308
 #define DDRTYPE_SHIFT	13
 #define DDRTYPE_MASK	7
+
+/* DDRMON_TIMER_COUNT count base on 24M, 119047 * (1 / 24000000) = 50ms */
+#define TIMER_MS		50
+#define TOP_PERCENTAGE		45
+#define FLOOR_PERCENTAGE	20
+
+#define CLK1M_CYCLE_TO_1MS	1000
 
 enum {
 	DDR3 = 3,
@@ -73,7 +100,69 @@ struct rockchip_dfi {
 	void __iomem *regs;
 	struct regmap *regmap_pmu;
 	struct clk *clk;
+	int irq;
 };
+
+static int rockchip_dfi_threshold_value(struct devfreq_event_dev *edev)
+{
+	struct rockchip_dfi *info = devfreq_event_get_drvdata(edev);
+	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&edev->dev);
+	void __iomem *dfi_regs = info->regs;
+	struct dev_pm_opp *opp;
+	int floor_num, top_num, top_percentage, floor_percentage;
+	u64 total_num;
+	unsigned long next_lower_freq;
+
+	if (!dmcfreq)
+		return 0;
+
+	top_percentage = dmcfreq->ondemand_data.upthreshold;
+	floor_percentage = dmcfreq->ondemand_data.downdifferential;
+
+	/*
+	 * the threshold should be define base on ddr frequency,
+	 * since different ddr frequency have different total access,
+	 */
+	total_num = TIMER_MS * (dmcfreq->rate / 1000 / 1000) *
+		    CLK1M_CYCLE_TO_1MS;
+	top_num = div_u64((u64) (total_num * top_percentage), 100);
+
+	/* cycle is burst4, so need to div 4 */
+	do_div(top_num, 4);
+	writel_relaxed(top_num, dfi_regs + DDRMON_TOP_NUM);
+
+	/* To get the next lower frequency */
+	rcu_read_lock();
+	next_lower_freq = dmcfreq->rate - 1;
+	opp = devfreq_recommended_opp(dmcfreq->dev,
+				      &next_lower_freq,
+				      DEVFREQ_FLAG_LEAST_UPPER_BOUND);
+	if (IS_ERR(opp)) {
+		rcu_read_unlock();
+		return PTR_ERR(opp);
+	}
+	next_lower_freq = dev_pm_opp_get_freq(opp);
+	rcu_read_unlock();
+
+	/*
+	 * use formular:
+	 * (upthreshold - downdifferential / 2) * next_lower_freq_total_num
+	 * to get the floor_num
+	 */
+	total_num = TIMER_MS * (next_lower_freq / 1000 / 1000) *
+		    CLK1M_CYCLE_TO_1MS;
+	floor_num = div_u64((u64) ((top_percentage - floor_percentage / 2) *
+				    total_num), 100);
+	do_div(floor_num, 4);
+
+	/* if dmc_rate == min_freq, do not trigger floor irq */
+	if (dmcfreq->rate == dmcfreq->min_freq)
+		writel_relaxed(0, dfi_regs + DDRMON_FLOOR_NUM);
+	else
+		writel_relaxed(floor_num, dfi_regs + DDRMON_FLOOR_NUM);
+
+	return 0;
+}
 
 static void rockchip_dfi_start_hardware_counter(struct devfreq_event_dev *edev)
 {
@@ -95,8 +184,23 @@ static void rockchip_dfi_start_hardware_counter(struct devfreq_event_dev *edev)
 	else if (ddr_type == LPDDR4)
 		writel_relaxed(LPDDR4_EN, dfi_regs + DDRMON_CTRL);
 
-	/* enable count, use software mode */
-	writel_relaxed(SOFTWARE_EN, dfi_regs + DDRMON_CTRL);
+	/* enable count, use hardware mode */
+	writel_relaxed(HARDWARE_EN, dfi_regs + DDRMON_CTRL);
+
+	/* DDRMON_TIMER_COUNT count base on 24M */
+	val = TIMER_MS * 24 * CLK1M_CYCLE_TO_1MS;
+	writel_relaxed(val, dfi_regs + DDRMON_TIMER_COUNT);
+
+	/* enable chx_over_init and chx_below_init */
+	writel_relaxed(0xfffffff0, dfi_regs + DDRMON_INT_MASK);
+
+	/* clear irq status */
+	writel_relaxed(0x0000ffff, dfi_regs + DDRMON_INT_STATUS);
+
+	rockchip_dfi_threshold_value(edev);
+
+	/* enable time count */
+	writel_relaxed(TIME_CNT_EN, dfi_regs + DDRMON_CTRL);
 }
 
 static void rockchip_dfi_stop_hardware_counter(struct devfreq_event_dev *edev)
@@ -104,7 +208,14 @@ static void rockchip_dfi_stop_hardware_counter(struct devfreq_event_dev *edev)
 	struct rockchip_dfi *info = devfreq_event_get_drvdata(edev);
 	void __iomem *dfi_regs = info->regs;
 
-	writel_relaxed(SOFTWARE_DIS, dfi_regs + DDRMON_CTRL);
+	/* disable all irq */
+	writel_relaxed(0xffffffff, dfi_regs + DDRMON_INT_MASK);
+
+	/* clear irq status */
+	writel_relaxed(0x0000ffff, dfi_regs + DDRMON_INT_STATUS);
+
+	writel_relaxed(HARDWARE_DIS, dfi_regs + DDRMON_CTRL);
+	writel_relaxed(TIME_CNT_DIS, dfi_regs + DDRMON_CTRL);
 }
 
 static int rockchip_dfi_get_busier_ch(struct devfreq_event_dev *edev)
@@ -113,8 +224,6 @@ static int rockchip_dfi_get_busier_ch(struct devfreq_event_dev *edev)
 	u32 tmp, max = 0;
 	u32 i, busier_ch = 0;
 	void __iomem *dfi_regs = info->regs;
-
-	rockchip_dfi_stop_hardware_counter(edev);
 
 	/* Find out which channel is busier */
 	for (i = 0; i < RK3399_DMC_NUM_CH; i++) {
@@ -128,7 +237,6 @@ static int rockchip_dfi_get_busier_ch(struct devfreq_event_dev *edev)
 			max = tmp;
 		}
 	}
-	rockchip_dfi_start_hardware_counter(edev);
 
 	return busier_ch;
 }
@@ -153,13 +261,19 @@ static int rockchip_dfi_enable(struct devfreq_event_dev *edev)
 		dev_err(&edev->dev, "failed to enable dfi clk: %d\n", ret);
 		return ret;
 	}
-
 	rockchip_dfi_start_hardware_counter(edev);
+
 	return 0;
 }
 
 static int rockchip_dfi_set_event(struct devfreq_event_dev *edev)
 {
+	/*
+	 * after ddr dvfs, need to reconfig floor/top
+	 * number base on new ddr frequency
+	 */
+	rockchip_dfi_threshold_value(edev);
+
 	return 0;
 }
 
@@ -175,6 +289,42 @@ static int rockchip_dfi_get_event(struct devfreq_event_dev *edev,
 	edata->total_count = info->ch_usage[busier_ch].total;
 
 	return 0;
+}
+
+static irqreturn_t ddrmon_thread_isr(int irq, void *data)
+{
+	struct rockchip_dfi *info = data;
+	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&info->edev->dev);
+
+	if (!dmcfreq)
+		return IRQ_HANDLED;
+
+	mutex_lock(&dmcfreq->devfreq->lock);
+	update_devfreq(dmcfreq->devfreq);
+	mutex_unlock(&dmcfreq->devfreq->lock);
+
+	return IRQ_HANDLED;
+}
+
+static irqreturn_t ddrmon_isr(int irq, void *dev_id)
+{
+	struct rockchip_dfi *info = dev_id;
+	void __iomem *dfi_regs = info->regs;
+	bool handled = false;
+	u32 val;
+
+	val = readl_relaxed(dfi_regs + DDRMON_INT_STATUS);
+
+	/* if threshold irq, call wake thread */
+	if (val & CH_THREATHOHLD_MASK) {
+		handled = true;
+		rockchip_dfi_get_busier_ch(info->edev);
+	}
+
+	/* clear irq status */
+	writel_relaxed(0x0000ffff, dfi_regs + DDRMON_INT_STATUS);
+
+	return handled ? IRQ_WAKE_THREAD : IRQ_NONE;
 }
 
 static const struct devfreq_event_ops rockchip_dfi_ops = {
@@ -196,6 +346,7 @@ static int rockchip_dfi_probe(struct platform_device *pdev)
 	struct resource *res;
 	struct devfreq_event_desc *desc;
 	struct device_node *np = pdev->dev.of_node, *node;
+	int irq, err;
 
 	data = devm_kzalloc(dev, sizeof(struct rockchip_dfi), GFP_KERNEL);
 	if (!data)
@@ -237,7 +388,22 @@ static int rockchip_dfi_probe(struct platform_device *pdev)
 		return PTR_ERR(data->edev);
 	}
 
+	irq = platform_get_irq(pdev, 0);
+	if (irq <= 0) {
+		dev_err(&pdev->dev, "Failed to get IRQ\n");
+		return -ENODEV;
+	}
+	data->irq = irq;
+
 	platform_set_drvdata(pdev, data);
+
+	err = devm_request_threaded_irq(&pdev->dev, irq, ddrmon_isr,
+					ddrmon_thread_isr, 0,
+					dev_name(dev), data);
+	if (err) {
+		dev_err(&pdev->dev, "Interrupt request failed\n");
+		return err;
+	}
 
 	return 0;
 }

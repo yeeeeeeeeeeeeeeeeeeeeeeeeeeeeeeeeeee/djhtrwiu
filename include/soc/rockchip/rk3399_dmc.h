@@ -43,6 +43,8 @@ struct rk3399_dmcfreq {
 	unsigned long rate, target_rate;
 	unsigned long volt, target_volt;
 	struct dev_pm_opp *curr_opp;
+	unsigned long max_freq;
+	unsigned long min_freq;
 };
 
 int pd_register_notify_to_dmc(struct devfreq *devfreq);
