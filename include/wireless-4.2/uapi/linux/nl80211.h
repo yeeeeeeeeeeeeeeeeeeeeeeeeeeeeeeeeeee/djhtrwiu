@@ -3122,6 +3122,10 @@ enum nl80211_mesh_power_mode {
  *	remove it from the STA's list of peers. You may set this to 0 to disable
  *	the removal of the STA. Default is 30 minutes.
  *
+ * @NL80211_MESHCONF_VHT_CAPA: VHT capabilities to set
+ *
+ * @NL80211_MESHCONF_VHT_CAPA_MASK: mask of capabilities
+ *
  * @__NL80211_MESHCONF_ATTR_AFTER_LAST: internal use
  */
 enum nl80211_meshconf_params {
@@ -3154,6 +3158,8 @@ enum nl80211_meshconf_params {
 	NL80211_MESHCONF_POWER_MODE,
 	NL80211_MESHCONF_AWAKE_WINDOW,
 	NL80211_MESHCONF_PLINK_TIMEOUT,
+	NL80211_MESHCONF_VHT_CAPA,
+	NL80211_MESHCONF_VHT_CAPA_MASK,
 
 	/* keep last */
 	__NL80211_MESHCONF_ATTR_AFTER_LAST,

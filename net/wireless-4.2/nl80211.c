@@ -5109,7 +5109,11 @@ static int nl80211_get_mesh_config(struct sk_buff *skb,
 	    nla_put_u16(msg, NL80211_MESHCONF_AWAKE_WINDOW,
 			cur_params.dot11MeshAwakeWindowDuration) ||
 	    nla_put_u32(msg, NL80211_MESHCONF_PLINK_TIMEOUT,
-			cur_params.plink_timeout))
+			cur_params.plink_timeout) ||
+	    nla_put_u32(msg, NL80211_MESHCONF_VHT_CAPA,
+			cur_params.vht_capa) ||
+	    nla_put_u32(msg, NL80211_MESHCONF_VHT_CAPA_MASK,
+			cur_params.vht_capa_mask))
 		goto nla_put_failure;
 	nla_nest_end(msg, pinfoattr);
 	genlmsg_end(msg, hdr);
@@ -5151,6 +5155,8 @@ static const struct nla_policy nl80211_meshconf_params_policy[NL80211_MESHCONF_A
 	[NL80211_MESHCONF_POWER_MODE] = { .type = NLA_U32 },
 	[NL80211_MESHCONF_AWAKE_WINDOW] = { .type = NLA_U16 },
 	[NL80211_MESHCONF_PLINK_TIMEOUT] = { .type = NLA_U32 },
+	[NL80211_MESHCONF_VHT_CAPA] = { .type = NLA_U32 },
+	[NL80211_MESHCONF_VHT_CAPA_MASK] = { .type = NLA_U32 },
 };
 
 static const struct nla_policy
@@ -5290,6 +5296,11 @@ do {									    \
 				  NL80211_MESHCONF_AWAKE_WINDOW, nla_get_u16);
 	FILL_IN_MESH_PARAM_IF_SET(tb, cfg, plink_timeout, 0, 0xffffffff,
 				  mask, NL80211_MESHCONF_PLINK_TIMEOUT,
+				  nla_get_u32);
+	FILL_IN_MESH_PARAM_IF_SET(tb, cfg, vht_capa, 0, 0xffffffff,
+				  mask, NL80211_MESHCONF_VHT_CAPA, nla_get_u32);
+	FILL_IN_MESH_PARAM_IF_SET(tb, cfg, vht_capa_mask, 0, 0xffffffff,
+				  mask, NL80211_MESHCONF_VHT_CAPA_MASK,
 				  nla_get_u32);
 	if (mask_out)
 		*mask_out = mask;
