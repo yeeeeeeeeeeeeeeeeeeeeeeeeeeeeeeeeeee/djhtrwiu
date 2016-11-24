@@ -22,6 +22,7 @@
 
 #include <linux/types.h>
 #include <linux/sort.h>
+#include <linux/swab.h>
 
 #include "rk3288_vpu_hw.h"
 #include "rk3288_vpu_regs.h"
@@ -222,8 +223,7 @@ void rk3288_vpu_h264d_exit(struct rk3288_vpu_ctx *ctx)
 static void rk3288_vpu_h264d_prepare_table(struct rk3288_vpu_ctx *ctx)
 {
 	struct rk3288_vpu_h264d_priv_tbl *tbl = ctx->hw.h264d.priv_tbl.cpu;
-	const struct v4l2_ctrl_h264_scaling_matrix *scaling =
-						ctx->run.h264d.scaling_matrix;
+	const u32 *scaling = (const u32 *)ctx->run.h264d.scaling_matrix;
 	const struct v4l2_ctrl_h264_decode_param *dec_param =
 						ctx->run.h264d.decode_param;
 	const struct v4l2_h264_dpb_entry *dpb = ctx->run.h264d.dpb;
@@ -250,7 +250,8 @@ static void rk3288_vpu_h264d_prepare_table(struct rk3288_vpu_ctx *ctx)
 
 	vpu_debug(2, "poc curr: %08x %08x\n", tbl->poc[32], tbl->poc[33]);
 
-	memcpy(tbl->scaling_list, scaling, sizeof(tbl->scaling_list));
+	for (i = 0; i < sizeof(*scaling) / 4; ++i)
+		tbl->scaling_list[i] = swab32(scaling[i]);
 }
 
 static void rk3288_vpu_h264d_set_params(struct rk3288_vpu_ctx *ctx)
