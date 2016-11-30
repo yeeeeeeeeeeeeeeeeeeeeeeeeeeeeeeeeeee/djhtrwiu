@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d01acc56_d8f32fef",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_ring.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2016-11-30T00:11:34Z",
+      "side": 1,
+      "message": "Isn\u0027t this racy WRT IIO device registration? I imagine userspace may theoretically attempt to enable ring as soon as  devm_iio_device_register() completes?\n\nI\u0027d done this earlier, before registering IIO device.",
+      "range": {
+        "startLine": 525,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 54
+      },
+      "revId": "b692ca1ff3208f89c169a5c1b451401525f0c61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
