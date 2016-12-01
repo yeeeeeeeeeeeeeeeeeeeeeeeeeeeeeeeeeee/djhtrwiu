@@ -975,21 +975,26 @@ static int telemetry_plt_read_eventlog(enum telemetry_unit telem_unit,
 	return ret;
 }
 
-static int telemetry_plt_read_s0ix_residency(u64 *data)
+static int telemetry_plt_read_s0ix_residency(u64 *data, bool async)
 {
 	struct telemetry_evtlog evtlog[TELEM_MAX_OS_ALLOCATED_EVENTS];
 	int ret, index;
 	u64 s0ix_res = 0;
 
-	ret = telemetry_read_eventlog(TELEM_IOSS, evtlog,
-				      TELEM_MAX_OS_ALLOCATED_EVENTS);
+	if (async)
+		ret = telemetry_plt_raw_read_eventlog(TELEM_IOSS, evtlog,
+					TELEM_MAX_OS_ALLOCATED_EVENTS, 1);
+	else
+		ret = telemetry_read_eventlog(TELEM_IOSS, evtlog,
+					      TELEM_MAX_OS_ALLOCATED_EVENTS);
+
 	if (ret < 0)
 		return ret;
 
 	for (index = 0; index < ret; index++) {
 		if (evtlog[index].telem_evtid == TELEM_APL_S0IX_TOTAL_RES_ID) {
 			s0ix_res = evtlog[index].telem_evtlog;
-			continue;
+			break;
 		}
 	}
 

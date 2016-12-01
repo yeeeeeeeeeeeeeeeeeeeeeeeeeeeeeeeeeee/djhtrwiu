@@ -95,7 +95,7 @@ static int telemetry_def_reset_events(void)
 	return 0;
 }
 
-static int telemetry_def_read_s0ix_residency(u64 *data)
+static int telemetry_def_read_s0ix_residency(u64 *data, bool async)
 {
 	return 0;
 }
@@ -387,14 +387,15 @@ EXPORT_SYMBOL_GPL(telemetry_pltconfig_valid);
 /**
  * telemetry_read_s0ix_residency() - Read s0ix residency.
  * @data: Out param that contains s0ix residency in usecs.
+ * @async: flag to indicacte sync or async call
  *
  * This api exposes s0ix residency.
  *
  * Return: 0 - success, < 0 for failure
  */
-int telemetry_read_s0ix_residency(u64 *data)
+int telemetry_read_s0ix_residency(u64 *data, bool async)
 {
-	return telm_core_conf.telem_ops->read_s0ix_residency(data);
+	return telm_core_conf.telem_ops->read_s0ix_residency(data, async);
 }
 EXPORT_SYMBOL_GPL(telemetry_read_s0ix_residency);
 
