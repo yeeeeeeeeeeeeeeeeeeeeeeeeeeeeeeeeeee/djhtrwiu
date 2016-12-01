@@ -16,6 +16,24 @@
       "revId": "a528d411148dcc52f65dcb027b20689f1e2f30ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d428b7e_9d4cc3e6",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3207,
+      "author": {
+        "id": 1160766
+      },
+      "writtenOn": "2016-12-01T03:54:33Z",
+      "side": 1,
+      "message": "Exactly, my bad. I didn\u0027t take this seriously since this is a just 1 line change. Sorry for that. v3 has been pushed.",
+      "parentUuid": "cd60731e_b909d7df",
+      "revId": "a528d411148dcc52f65dcb027b20689f1e2f30ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
