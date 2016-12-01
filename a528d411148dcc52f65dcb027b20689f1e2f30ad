@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd60731e_b909d7df",
+        "filename": "drivers/gpu/drm/drm_crtc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3207,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2016-12-01T01:23:25Z",
+      "side": 1,
+      "message": "That 2nd line isn\u0027t part of the original patch. By the way you can\u0027t return ERR_PTR for an error, the consumer (update_edid_property) only tests against NULL so stuff will crash.",
+      "revId": "a528d411148dcc52f65dcb027b20689f1e2f30ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
