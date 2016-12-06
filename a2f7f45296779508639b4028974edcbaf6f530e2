@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed27f748_7acfd1b9",
+        "filename": "net/mac80211-4.2/mesh_pathtbl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2016-12-06T19:44:36Z",
+      "side": 1,
+      "message": "can we print the message only if when path_deactivated \u003e 0 ?\nwe can also do both rate limit and if when deactivated \u003e 0",
+      "revId": "a2f7f45296779508639b4028974edcbaf6f530e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
