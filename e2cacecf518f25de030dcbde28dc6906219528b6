@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ed27f748_94571944",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 13720,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2016-12-07T19:03:12Z",
+      "side": 1,
+      "message": "Most compilers should do this for free, no need to make the code less obvious.",
+      "parentUuid": "ed27f748_51d673af",
+      "revId": "e2cacecf518f25de030dcbde28dc6906219528b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_1bfb3ca1",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 18
