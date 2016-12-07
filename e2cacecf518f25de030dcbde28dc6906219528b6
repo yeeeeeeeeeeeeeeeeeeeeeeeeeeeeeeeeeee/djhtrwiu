@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ed27f748_51d673af",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 13720,
+      "author": {
+        "id": 1156039
+      },
+      "writtenOn": "2016-12-07T17:02:15Z",
+      "side": 1,
+      "message": "Is intel_chv_clip_cursor() called often?  If yes, then a right-shift by 3 would save you some cycles, compared to a divide by 8.",
+      "revId": "e2cacecf518f25de030dcbde28dc6906219528b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_1bfb3ca1",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 18
@@ -30,6 +47,23 @@
       "writtenOn": "2016-12-07T06:48:02Z",
       "side": 1,
       "message": "If you do this before entering the for-loop, then you can replace line 13772 with \"src +\u003d width_in_bytes\", where width_in_bytes \u003d width*bytes_per_pixel.  This saves you 2 multiplications and 1 addition per iteration.\n\nIn fact, you can pre-calculate (width-x)*bytes_per_pixel and x*bytes_per_pixel.  This will get rid of all of the multiplications in the for-loop.",
+      "revId": "e2cacecf518f25de030dcbde28dc6906219528b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed27f748_d1b04394",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 13776,
+      "author": {
+        "id": 1156039
+      },
+      "writtenOn": "2016-12-07T17:02:15Z",
+      "side": 1,
+      "message": "Do we want to use the original values for src and dst?  Both src and dst pointers have already been modified by the for-loop.",
       "revId": "e2cacecf518f25de030dcbde28dc6906219528b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
