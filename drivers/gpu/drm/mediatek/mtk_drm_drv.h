@@ -56,6 +56,9 @@ struct mtk_drm_private {
 		struct list_head	list;
 		spinlock_t		lock;
 	} unreference;
+
+	struct mutex hw_lock;
+	bool flush_for_cursor;
 };
 
 extern struct platform_driver mtk_ddp_driver;
@@ -67,5 +70,6 @@ extern struct platform_driver mtk_mipi_tx_driver;
 
 void mtk_atomic_state_get(struct drm_atomic_state *state);
 void mtk_atomic_state_put_queue(struct drm_atomic_state *state);
+void mtk_atomic_flush_for_cursor(struct drm_atomic_state *state);
 
 #endif /* MTK_DRM_DRV_H */

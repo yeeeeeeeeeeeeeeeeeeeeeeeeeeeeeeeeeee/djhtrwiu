@@ -116,9 +116,35 @@ static int mtk_atomic_get_crtcs(struct drm_device *drm,
 {
 	struct mtk_drm_private *private = drm->dev_private;
 	uint32_t crtc_mask;
+	bool needs_modeset, has_cursor_plane;
+	struct drm_plane *plane;
+	struct drm_plane_state *plane_state;
+	struct drm_crtc *crtc;
+	struct drm_crtc_state *crtc_state;
+	int i;
 	int ret;
 
 	crtc_mask = mtk_atomic_crtc_mask(drm, state);
+
+	/*
+	 * Allow cursor updates unless there is a pending modeset or cursor
+	 * plane update.
+	 */
+	needs_modeset = false;
+	for_each_crtc_in_state(state, crtc, crtc_state, i) {
+		if (drm_atomic_crtc_needs_modeset(crtc_state)) {
+			needs_modeset = true;
+			break;
+		}
+	}
+
+	has_cursor_plane = false;
+	for_each_plane_in_state(state, plane, plane_state, i) {
+		if (plane->crtc && plane == plane->crtc->cursor) {
+			has_cursor_plane = true;
+			break;
+		}
+	}
 
 	/*
 	 * Wait for all pending updates to complete for the set of crtcs being
@@ -130,6 +156,8 @@ static int mtk_atomic_get_crtcs(struct drm_device *drm,
 	if (ret == 0)
 		private->commit.crtcs |= crtc_mask;
 	spin_unlock(&private->commit.crtcs_event.lock);
+
+	private->flush_for_cursor = needs_modeset || has_cursor_plane;
 
 	return ret;
 }
@@ -144,6 +172,8 @@ static void mtk_atomic_put_crtcs(struct drm_device *drm,
 	uint32_t crtc_mask;
 
 	crtc_mask = mtk_atomic_crtc_mask(drm, state);
+
+	private->flush_for_cursor = false;
 
 	spin_lock(&private->commit.crtcs_event.lock);
 	private->commit.crtcs &= ~crtc_mask;
@@ -195,6 +225,7 @@ static void mtk_atomic_wait_for_fences(struct drm_atomic_state *state)
 static void mtk_atomic_complete(struct drm_device *drm,
 				struct drm_atomic_state *state)
 {
+	struct mtk_drm_private *private = drm->dev_private;
 	mtk_atomic_wait_for_fences(state);
 
 	/*
@@ -210,9 +241,11 @@ static void mtk_atomic_complete(struct drm_device *drm,
 	 *
 	 * See the kerneldoc entries for these three functions for more details.
 	 */
+	mutex_lock(&private->hw_lock);
 	drm_atomic_helper_commit_modeset_disables(drm, state);
 	drm_atomic_helper_commit_modeset_enables(drm, state);
 	drm_atomic_helper_commit_planes(drm, state, true);
+	mutex_unlock(&private->hw_lock);
 
 	drm_atomic_helper_wait_for_vblanks(drm, state);
 
@@ -257,6 +290,15 @@ static int mtk_atomic_commit(struct drm_device *drm,
 		mtk_atomic_complete(drm, state);
 
 	return 0;
+}
+
+void mtk_atomic_flush_for_cursor(struct drm_atomic_state *state)
+{
+	struct mtk_drm_private *private = state->dev->dev_private;
+	struct mtk_atomic_state *mtk_state = to_mtk_state(state);
+
+	if (private->flush_for_cursor)
+		flush_work(&mtk_state->work);
 }
 
 static void mtk_drm_mode_output_poll_changed(struct drm_device *dev)
@@ -402,6 +444,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	INIT_LIST_HEAD(&private->unreference.list);
 	spin_lock_init(&private->unreference.lock);
 	init_waitqueue_head(&private->commit.crtcs_event);
+	mutex_init(&private->hw_lock);
 
 	ret = mtk_fbdev_init(drm);
 	if (ret)
