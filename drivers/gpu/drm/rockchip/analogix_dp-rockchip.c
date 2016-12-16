@@ -50,6 +50,8 @@ struct rockchip_dp_chip_data {
 	u32	lcdsel_big;
 	u32	lcdsel_lit;
 	u32	chip_type;
+	u32	clksel_grf_reg;
+	u32	clksel_24M;
 };
 
 struct rockchip_dp_device {
@@ -98,6 +100,23 @@ static void analogix_dp_psr_set(struct drm_encoder *encoder, bool enabled)
 
 static int rockchip_dp_pre_init(struct rockchip_dp_device *dp)
 {
+	int ret;
+
+	ret = clk_prepare_enable(dp->grfclk);
+	if (ret < 0) {
+		dev_err(dp->dev, "failed to enable grfclk %d\n", ret);
+		return -EINVAL;
+	}
+
+	ret = regmap_write(dp->grf, dp->data->clksel_grf_reg,
+			   dp->data->clksel_24M);
+
+	clk_disable_unprepare(dp->grfclk);
+	if (ret != 0) {
+		dev_err(dp->dev, "Could not write clksel to GRF: %d\n", ret);
+		return ret;
+	}
+
 	reset_control_assert(dp->rst);
 	usleep_range(10, 20);
 	reset_control_deassert(dp->rst);
@@ -198,7 +217,7 @@ static void rockchip_dp_drm_encoder_enable(struct drm_encoder *encoder)
 
 	ret = regmap_write(dp->grf, dp->data->lcdsel_grf_reg, val);
 	if (ret != 0)
-		dev_err(dp->dev, "Could not write to GRF: %d\n", ret);
+		dev_err(dp->dev, "Could not write lcdsel to GRF: %d\n", ret);
 
 	clk_disable_unprepare(dp->grfclk);
 }
@@ -350,12 +369,12 @@ static int rockchip_dp_bind(struct device *dev, struct device *master,
 	if (!dp_data)
 		return -ENODEV;
 
+	dp->data = dp_data;
+	dp->drm_dev = drm_dev;
+
 	ret = rockchip_dp_init(dp);
 	if (ret < 0)
 		return ret;
-
-	dp->data = dp_data;
-	dp->drm_dev = drm_dev;
 
 	ret = rockchip_dp_drm_create_encoder(dp);
 	if (ret) {
@@ -463,6 +482,8 @@ static const struct dev_pm_ops rockchip_dp_pm_ops = {
 
 static const struct rockchip_dp_chip_data rk3399_edp = {
 	.lcdsel_grf_reg = 0x6250,
+	.clksel_grf_reg = 0x6264,
+	.clksel_24M = BIT(11) | BIT(27),
 	.lcdsel_big = 0 | BIT(21),
 	.lcdsel_lit = BIT(5) | BIT(21),
 	.chip_type = RK3399_EDP,
