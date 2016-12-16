@@ -61,7 +61,8 @@ struct rockchip_dp_device {
 	struct clk               *pclk;
 	struct clk               *grfclk;
 	struct regmap            *grf;
-	struct reset_control     *rst;
+	struct reset_control     *ctl_rst;
+	struct reset_control     *noc_rst;
 
 	const struct rockchip_dp_chip_data *data;
 
@@ -98,9 +99,11 @@ static void analogix_dp_psr_set(struct drm_encoder *encoder, bool enabled)
 
 static int rockchip_dp_pre_init(struct rockchip_dp_device *dp)
 {
-	reset_control_assert(dp->rst);
+	reset_control_assert(dp->ctl_rst);
+	reset_control_assert(dp->noc_rst);
 	usleep_range(10, 20);
-	reset_control_deassert(dp->rst);
+	reset_control_deassert(dp->noc_rst);
+	reset_control_deassert(dp->ctl_rst);
 
 	return 0;
 }
@@ -287,10 +290,16 @@ static int rockchip_dp_init(struct rockchip_dp_device *dp)
 		return PTR_ERR(dp->pclk);
 	}
 
-	dp->rst = devm_reset_control_get(dev, "dp");
-	if (IS_ERR(dp->rst)) {
-		dev_err(dev, "failed to get dp reset control\n");
-		return PTR_ERR(dp->rst);
+	dp->ctl_rst = devm_reset_control_get(dev, "ctrl");
+	if (IS_ERR(dp->ctl_rst)) {
+		dev_err(dev, "failed to get dp reset ctrl control\n");
+		return PTR_ERR(dp->ctl_rst);
+	}
+
+	dp->noc_rst = devm_reset_control_get(dev, "noc");
+	if (IS_ERR(dp->noc_rst)) {
+		dev_err(dev, "failed to get dp reset noc control\n");
+		return PTR_ERR(dp->noc_rst);
 	}
 
 	ret = clk_prepare_enable(dp->pclk);
