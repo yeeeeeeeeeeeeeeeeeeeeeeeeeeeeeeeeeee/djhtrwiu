@@ -230,6 +230,7 @@
 &gmac {
 	phy-supply = <&vcc33_lan>;
 	wakeup-source;
+	enable-phy-ssc;
 	mdio0 {
 		#address-cells = <1>;
 		#size-cells = <0>;
