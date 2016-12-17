@@ -36,7 +36,7 @@
 
 #define to_dp(nm)	container_of(nm, struct analogix_dp_device, nm)
 
-static const bool verify_fast_training;
+static const bool verify_fast_training = true;
 
 struct bridge_init {
 	struct i2c_client *client;
