@@ -1182,6 +1182,8 @@ static void analogix_dp_bridge_enable(struct drm_bridge *bridge)
 	if (dp->plat_data->power_on)
 		dp->plat_data->power_on(dp->plat_data);
 
+	analogix_dp_detect_hpd(dp);
+
 	phy_power_on(dp->phy);
 	analogix_dp_init_dp(dp);
 	enable_irq(dp->irq);
@@ -1446,7 +1448,7 @@ int analogix_dp_bind(struct device *dev, struct drm_device *drm_dev,
 	if (IS_ERR(dp->reg_base))
 		return PTR_ERR(dp->reg_base);
 
-	dp->force_hpd = of_property_read_bool(dev->of_node, "force-hpd");
+	dp->force_hpd = of_property_read_bool(dev->of_node, "force-hpd") || true;
 
 	dp->hpd_gpio = of_get_named_gpio(dev->of_node, "hpd-gpios", 0);
 	if (!gpio_is_valid(dp->hpd_gpio))
