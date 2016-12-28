@@ -33,6 +33,7 @@ struct rockchip_hdmi {
 	struct device *dev;
 	struct regmap *regmap;
 	struct drm_encoder encoder;
+	bool has_hdmi_1_4;
 	const struct dw_hdmi_phy_config *phy_config;
 };
 
@@ -84,6 +85,10 @@ static const int dw_hdmi_rates[] = {
 	148500000,
 	154000000,
 	162000000,
+};
+
+static const int dw_hdmi_1_4_rates[] = {
+	297000000,
 };
 
 /*
@@ -231,6 +236,9 @@ static int rockchip_hdmi_parse_dt(struct rockchip_hdmi *hdmi)
 		return PTR_ERR(hdmi->regmap);
 	}
 
+	prop = of_find_property(np, "rockchip,has_hdmi_1_4", NULL);
+	hdmi->has_hdmi_1_4 = !!prop;
+
 	/* rewrite HDMI PHY configure parameters */
 	prop = of_find_property(np, "rockchip,hdmi-phy-config", NULL);
 	if (prop) {
@@ -257,10 +265,12 @@ static int rockchip_hdmi_parse_dt(struct rockchip_hdmi *hdmi)
 
 static enum drm_mode_status
 dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
-			    struct drm_display_mode *mode)
+			    struct drm_display_mode *mode,
+			    struct drm_encoder *encoder)
 {
+	struct rockchip_hdmi *hdmi = to_rockchip_hdmi(encoder);
 	int pclk = mode->clock * 1000;
-	int num_rates = ARRAY_SIZE(dw_hdmi_rates);
+	int slop = CLK_SLOP(pclk);
 	int i;
 
 	/*
@@ -275,9 +285,15 @@ dw_hdmi_rockchip_mode_valid(struct drm_connector *connector,
 	if (mode->hdisplay > 3840 || mode->vdisplay > 2160)
 		return MODE_BAD;
 
-	for (i = 0; i < num_rates; i++) {
-		int slop = CLK_SLOP(pclk);
+	if (hdmi->has_hdmi_1_4) {
+		for (i = 0; i < ARRAY_SIZE(dw_hdmi_1_4_rates); i++) {
+			if ((pclk >= dw_hdmi_1_4_rates[i] - slop) &&
+			    (pclk <= dw_hdmi_1_4_rates[i] + slop))
+				return MODE_OK;
+		}
+	}
 
+	for (i = 0; i < ARRAY_SIZE(dw_hdmi_rates); i++) {
 		if ((pclk >= dw_hdmi_rates[i] - slop) &&
 		    (pclk <= dw_hdmi_rates[i] + slop))
 			return MODE_OK;
@@ -310,8 +326,7 @@ dw_hdmi_rockchip_encoder_mode_fixup(struct drm_encoder *encoder,
 	for (i = 0; i < ARRAY_SIZE(dw_hdmi_rates); i++) {
 		int diff = dw_hdmi_rates[i] - pclk;
 
-		if (diff < 0)
-			diff = -diff;
+		diff = abs(diff);
 		if (diff < best_diff) {
 			best_diff = diff;
 			best_clock = dw_hdmi_rates[i];
@@ -319,6 +334,20 @@ dw_hdmi_rockchip_encoder_mode_fixup(struct drm_encoder *encoder,
 			/* Bail early if we're exact */
 			if (best_diff == 0)
 				return true;
+		}
+	}
+
+	if (hdmi->has_hdmi_1_4) {
+		for (i = 0; i < ARRAY_SIZE(dw_hdmi_1_4_rates); i++) {
+			int diff = dw_hdmi_1_4_rates[i] - pclk;
+
+			diff = abs(diff);
+			if (diff < best_diff) {
+				best_diff = diff;
+				best_clock = dw_hdmi_1_4_rates[i];
+				if (best_diff == 0)
+					return true;
+			}
 		}
 	}
 

@@ -95,7 +95,8 @@ struct dw_hdmi_plat_data {
 	const struct dw_hdmi_mpll_config *mpll_cfg;
 	const struct dw_hdmi_curr_ctrl *cur_ctr;
 	enum drm_mode_status (*mode_valid)(struct drm_connector *connector,
-					   struct drm_display_mode *mode);
+					   struct drm_display_mode *mode,
+					   struct drm_encoder *encoder);
 };
 
 int dw_hdmi_resume(struct device *dev);
