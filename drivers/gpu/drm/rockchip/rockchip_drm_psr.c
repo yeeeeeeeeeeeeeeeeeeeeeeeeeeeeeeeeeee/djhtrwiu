@@ -36,7 +36,7 @@ struct psr_drv {
 
 	struct delayed_work	flush_work;
 
-	void (*set)(struct drm_encoder *encoder, bool enable);
+	int (*set)(struct drm_encoder *encoder, bool enable);
 };
 
 static struct psr_drv *find_psr_by_crtc(struct drm_crtc *crtc)
@@ -73,7 +73,7 @@ out:
 	return psr;
 }
 
-static void psr_set_state_locked(struct psr_drv *psr, enum psr_state state)
+static int psr_set_state_locked(struct psr_drv *psr, enum psr_state state)
 {
 	/*
 	 * Allowed finite state machine:
@@ -85,12 +85,12 @@ static void psr_set_state_locked(struct psr_drv *psr, enum psr_state state)
 	 *   PSR_DISABLE < - - - - - - - - -
 	 */
 	if (state == psr->state || !psr->active)
-		return;
+		return -EINVAL;
 
 	/* Already disabled in flush, change the state, but not the hardware */
 	if (state == PSR_DISABLE && psr->state == PSR_FLUSH) {
 		psr->state = state;
-		return;
+		return -EBUSY;
 	}
 
 	psr->state = state;
@@ -98,32 +98,41 @@ static void psr_set_state_locked(struct psr_drv *psr, enum psr_state state)
 	/* Actually commit the state change to hardware */
 	switch (psr->state) {
 	case PSR_ENABLE:
-		psr->set(psr->encoder, true);
+		return psr->set(psr->encoder, true);
 		break;
 
 	case PSR_DISABLE:
 	case PSR_FLUSH:
-		psr->set(psr->encoder, false);
+		return psr->set(psr->encoder, false);
 		break;
+	default:
+		return -EINVAL;
 	}
 }
 
 static void psr_set_state(struct psr_drv *psr, enum psr_state state)
 {
+	enum psr_state state_store;
+
 	mutex_lock(&psr->lock);
-	psr_set_state_locked(psr, state);
+	state_store = psr->state;
+	if (psr_set_state_locked(psr, state))
+		psr->state = state_store;
 	mutex_unlock(&psr->lock);
 }
 
 static void psr_flush_handler(struct work_struct *work)
 {
+	enum psr_state state_store;
 	struct psr_drv *psr = container_of(to_delayed_work(work),
 					   struct psr_drv, flush_work);
 
 	/* If the state has changed since we initiated the flush, do nothing */
 	mutex_lock(&psr->lock);
+	state_store = psr->state;
 	if (psr->state == PSR_FLUSH)
-		psr_set_state_locked(psr, PSR_ENABLE);
+		if (psr_set_state_locked(psr, PSR_ENABLE))
+			psr->state = state_store;
 	mutex_unlock(&psr->lock);
 }
 
@@ -229,7 +238,7 @@ EXPORT_SYMBOL(rockchip_drm_psr_flush_all);
  * Zero on success, negative errno on failure.
  */
 int rockchip_drm_psr_register(struct drm_encoder *encoder,
-			void (*psr_set)(struct drm_encoder *, bool enable))
+			int (*psr_set)(struct drm_encoder *, bool enable))
 {
 	struct rockchip_drm_private *drm_drv = encoder->dev->dev_private;
 	struct psr_drv *psr;
