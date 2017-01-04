@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_674e9cb4",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 13730,
+      "author": {
+        "id": 1156039
+      },
+      "writtenOn": "2017-01-04T19:27:13Z",
+      "side": 1,
+      "message": "This could be confusing.  I think \"width_in_bytes\" should be width*bytes_per_pixel.  You can create another local variable to store (width-x)*bytes_per_pixel.  Once you make the distinction between these 2 values, you\u0027ll see that there\u0027s a mistake in your for-loop.",
+      "revId": "225ac3484accafc7c4d780a927f86e833062c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_0732404c",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 13757,
+      "author": {
+        "id": 1156039
+      },
+      "writtenOn": "2017-01-04T19:27:13Z",
+      "side": 1,
+      "message": "Should dev_priv-\u003eclipped_cursor_fb be set to NULL as well?  I commented on this in patchset #18 but didn\u0027t see you respond to it.  So, I\u0027m asking again to make sure.",
+      "revId": "225ac3484accafc7c4d780a927f86e833062c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_67fe9c8e",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 13780,
+      "author": {
+        "id": 1156039
+      },
+      "writtenOn": "2017-01-04T19:27:13Z",
+      "side": 1,
+      "message": "Once you make the distinction between \"width\" and \"width-x\" in bytes, you\u0027ll see the problem with this for-loop.",
+      "revId": "225ac3484accafc7c4d780a927f86e833062c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
