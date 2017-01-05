@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "d76ac62c_c313d67b",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 13720,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-01-05T06:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed27f748_94571944",
+      "revId": "e2cacecf518f25de030dcbde28dc6906219528b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_1bfb3ca1",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 18
@@ -48,6 +66,24 @@
       "writtenOn": "2016-12-07T06:48:02Z",
       "side": 1,
       "message": "Should dev_priv-\u003eclipped_cursor_fb be set to NULL before returning?  If yes, then how about we move line 13746 until after this if-statement?",
+      "revId": "e2cacecf518f25de030dcbde28dc6906219528b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d76ac62c_e310d271",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 13750,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-01-05T06:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed27f748_1bfb3ca1",
       "revId": "e2cacecf518f25de030dcbde28dc6906219528b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "d76ac62c_03ffaef3",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 13767,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-01-05T06:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed27f748_1be49cf4",
+      "revId": "e2cacecf518f25de030dcbde28dc6906219528b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed27f748_d1b04394",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 18
@@ -82,6 +136,24 @@
       "writtenOn": "2016-12-07T17:02:15Z",
       "side": 1,
       "message": "Do we want to use the original values for src and dst?  Both src and dst pointers have already been modified by the for-loop.",
+      "revId": "e2cacecf518f25de030dcbde28dc6906219528b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d76ac62c_2304aa33",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 13776,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-01-05T06:08:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed27f748_d1b04394",
       "revId": "e2cacecf518f25de030dcbde28dc6906219528b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
