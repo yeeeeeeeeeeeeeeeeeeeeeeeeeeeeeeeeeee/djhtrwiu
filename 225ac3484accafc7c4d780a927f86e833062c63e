@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_b3f62fdb",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 13757,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-01-05T05:09:51Z",
+      "side": 1,
+      "message": "Since we\u0027re at 22 (!) Gerrit revisions now, I think it\u0027s even more important than usual to either address or answer every single comment to make sure none falls through the cracks. (\"answer\" !\u003d \"agree\").",
+      "parentUuid": "77acba9b_0732404c",
+      "revId": "225ac3484accafc7c4d780a927f86e833062c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_67fe9c8e",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 22
