@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_0405ccc3",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 13721,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-01-06T07:09:27Z",
+      "side": 1,
+      "message": "many of these could be \"const\" which would conveniently highlight the difference between variables and... constants and potentially catch (future) bugs.",
+      "revId": "8d3553ab4dc343ae8e211dd705bffdb201bf8f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_2412d009",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 13770,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-01-06T07:09:27Z",
+      "side": 1,
+      "message": "Initialise all constants in the same place. Either all above at the top of the function, or (better IMHO) all here in a new { } block since the kernel still doesn\u0027t accept proper C99 initialisation last time I checked.",
+      "revId": "8d3553ab4dc343ae8e211dd705bffdb201bf8f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_44c1843c",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 13779,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-01-06T07:09:27Z",
+      "side": 1,
+      "message": "For me something like this would have been much easier to understand (untested):\n\n   w_not_clipped_in_bytes \u003d width_in_bytes - x_in_bytes;\n   src +\u003d x_in_bytes;\n   for (i \u003d 0; i \u003c height; i++, dst +\u003d width_in_bytes, src +\u003d width_in_bytes) {\n     memcpy(dst, src, w_not_clipped_in_bytes)\n     memset(dst + w_not_clipped_in_bytes, 0, x_in_bytes)\n  }",
+      "revId": "8d3553ab4dc343ae8e211dd705bffdb201bf8f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_84f9dca6",
+        "filename": "drivers/gpu/drm/i915/intel_drv.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-01-06T07:09:27Z",
+      "side": 1,
+      "message": "I think what you want is a forward declaration inside the C file, not this.",
+      "revId": "8d3553ab4dc343ae8e211dd705bffdb201bf8f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
