@@ -1,0 +1,344 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77acba9b_b1045d35",
+        "filename": "drivers/mmc/card/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "mmc is tristate. it does not make sense to build ffu support into the kernel if mmc is built as module.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_515ce193",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "This change should be made in \u0027FROMLIST: mmc: add FFU support to card/block.c\u0027.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_716d651c",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "The changes in this file appear to be unrelated to the subject. Separate patch (as suggested upstream) might make sense.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_1158a970",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2854,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "I keep repeating myself, but I really don\u0027t see the immediate correlation to the ffu changes.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_9118398f",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "Upstream nowadays asks for include files to be in alphabetic order.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_916af9ca",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "double empty line. I would suggest to run checkpatch --strict and fix what it reports.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_d1c631ab",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "mmc_card has an embedded struct device. This should be dev_err(). Similar for other uses of pr_XXX().",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_f1cb35af",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "Pointless label.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_31cdadc3",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "indentation ?",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_11b98911",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "define for 0x17 ?",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_51e5c11d",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "I must be missing something here. How is this different to \"DIV_ROUND_UP(1 \u003c\u003c timeout, 10)\" ?",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_71c1e53c",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "IMO this is messy. This function only needs the timeout from ext_csd, which should be passed as parameter. If it is necessary to re-read it here, just allocate it again. Or implement the code below in the calling code.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_31a04d87",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "Is this an error ? In this context, are all the error messages really valuable enough to be logged ?",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_147c1721",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "Unnecessary double (( ))",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_94bae7a0",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "It might be more sensible to do this above, after the old data is no longer needed.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_94e3c7c0",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "No need to switch back to normal mode if there was no error ?",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_919bd901",
+        "filename": "include/linux/mmc/core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "Not entirely obvious that and how those new functions are related to ffu.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_b1ce1d1a",
+        "filename": "include/linux/mmc/ffu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "Do we have a copyright release from SanDisk ?",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_3163ed35",
+        "filename": "include/linux/mmc/ffu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "With my upstream hat on, I would request the definitions to be tab aligned.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_31da0dd2",
+        "filename": "include/linux/mmc/ffu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-01-06T18:15:05Z",
+      "side": 1,
+      "message": "Sure you want the defines in the ifdef ? This tends to defeat the purpose of the else clause.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
