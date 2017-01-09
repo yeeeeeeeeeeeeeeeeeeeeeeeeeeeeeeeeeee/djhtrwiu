@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_36875b35",
+        "filename": "drivers/mmc/card/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "fixed by adding ffu.c into mmc_core-...",
+      "parentUuid": "77acba9b_b1045d35",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_515ce193",
         "filename": "drivers/mmc/card/block.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-06T18:15:05Z",
       "side": 1,
       "message": "This change should be made in \u0027FROMLIST: mmc: add FFU support to card/block.c\u0027.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_9627477c",
+        "filename": "drivers/mmc/card/block.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_515ce193",
       "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_b6fe0b8b",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2854,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "we move mmc_prepare_mrq from the test code into core.c so that ffu.c can use it.",
+      "parentUuid": "77acba9b_1158a970",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_9118398f",
         "filename": "drivers/mmc/core/ffu.c",
         "patchSetId": 2
@@ -81,6 +135,24 @@
       "writtenOn": "2017-01-06T18:15:05Z",
       "side": 1,
       "message": "Upstream nowadays asks for include files to be in alphabetic order.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_a3d408a5",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_9118398f",
       "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_d46d3874",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_916af9ca",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_d1c631ab",
         "filename": "drivers/mmc/core/ffu.c",
         "patchSetId": 2
@@ -115,6 +205,24 @@
       "writtenOn": "2017-01-06T18:15:05Z",
       "side": 1,
       "message": "mmc_card has an embedded struct device. This should be dev_err(). Similar for other uses of pr_XXX().",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_f4c4fc34",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "pr_err() is used in other part of the code (see card_busy_detect() in drivers/mmc/card/block.c.\n\ncard-\u003edev is not used in dev_err, only dev_err(mmc_dev(card-\u003ehost), this is what I used.",
+      "parentUuid": "77acba9b_d1c631ab",
       "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_347cb421",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_f1cb35af",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_31cdadc3",
         "filename": "drivers/mmc/core/ffu.c",
         "patchSetId": 2
@@ -149,6 +275,24 @@
       "writtenOn": "2017-01-06T18:15:05Z",
       "side": 1,
       "message": "indentation ?",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_5479282f",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_31cdadc3",
       "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_f4ef9c90",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "0x17 The maximum timeout (eMMC 5.0) OPERATION_CODES_TIMEOUT [491]",
+      "parentUuid": "77acba9b_11b98911",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_51e5c11d",
         "filename": "drivers/mmc/core/ffu.c",
         "patchSetId": 2
@@ -183,6 +345,24 @@
       "writtenOn": "2017-01-06T18:15:05Z",
       "side": 1,
       "message": "I must be missing something here. How is this different to \"DIV_ROUND_UP(1 \u003c\u003c timeout, 10)\" ?",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_54d4c8d5",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "The same: just to be close to the standard. see MODE_OPERATION_CODES timeout definition.",
+      "parentUuid": "77acba9b_51e5c11d",
       "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -206,6 +386,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_c379fc6e",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "Indeed, this code needs some TLC. I added fields in card-\u003eext_csd and remove ext_csd arguments in ffu_install().",
+      "parentUuid": "77acba9b_71c1e53c",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_31a04d87",
         "filename": "drivers/mmc/core/ffu.c",
         "patchSetId": 2
@@ -217,6 +415,24 @@
       "writtenOn": "2017-01-06T18:15:05Z",
       "side": 1,
       "message": "Is this an error ? In this context, are all the error messages really valuable enough to be logged ?",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_94274026",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "The function has been called to update the firmware, we have to return an error. EOPNOTSUPP is overloaded, this printk has been useful to find out the root cause of the error.\n\nffu is new for eMMC, it is good to know where it fails.",
+      "parentUuid": "77acba9b_31a04d87",
       "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -240,6 +456,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_438dec52",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_147c1721",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_94bae7a0",
         "filename": "drivers/mmc/core/ffu.c",
         "patchSetId": 2
@@ -251,6 +485,24 @@
       "writtenOn": "2017-01-06T18:15:05Z",
       "side": 1,
       "message": "It might be more sensible to do this above, after the old data is no longer needed.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_638af03c",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_94bae7a0",
       "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -274,6 +526,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_e3f9a0a5",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "No: if MODE_OPERATION_COES is supported, FFU_INSTALL sets MODE_CONFIG to NORMAL automatically (see A.12 Field Firmware Update in the spce). Otherwise, we se it back to normal before reset in ffu_install.",
+      "parentUuid": "77acba9b_94e3c7c0",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_919bd901",
         "filename": "include/linux/mmc/core.h",
         "patchSetId": 2
@@ -291,6 +561,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_348ca9c6",
+        "filename": "include/linux/mmc/core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "Split the move of these functions from mmc_test.",
+      "parentUuid": "77acba9b_919bd901",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_b1ce1d1a",
         "filename": "include/linux/mmc/ffu.h",
         "patchSetId": 2
@@ -302,6 +590,24 @@
       "writtenOn": "2017-01-06T18:15:05Z",
       "side": 1,
       "message": "Do we have a copyright release from SanDisk ?",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_f4531156",
+        "filename": "include/linux/mmc/ffu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "They started this effort. The code has always been GPL\u0027ed.",
+      "parentUuid": "77acba9b_b1ce1d1a",
       "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -336,6 +642,24 @@
       "writtenOn": "2017-01-06T18:15:05Z",
       "side": 1,
       "message": "Sure you want the defines in the ifdef ? This tends to defeat the purpose of the else clause.",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77acba9b_b44999ac",
+        "filename": "include/linux/mmc/ffu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-09T23:52:17Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "77acba9b_31da0dd2",
       "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
