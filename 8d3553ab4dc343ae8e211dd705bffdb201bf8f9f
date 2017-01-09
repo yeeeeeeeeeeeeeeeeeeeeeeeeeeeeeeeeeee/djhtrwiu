@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d7f646e5_2681784f",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 13721,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-01-09T10:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_0405ccc3",
+      "revId": "8d3553ab4dc343ae8e211dd705bffdb201bf8f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_2412d009",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 24
@@ -30,6 +48,24 @@
       "writtenOn": "2017-01-06T07:09:27Z",
       "side": 1,
       "message": "Initialise all constants in the same place. Either all above at the top of the function, or (better IMHO) all here in a new { } block since the kernel still doesn\u0027t accept proper C99 initialisation last time I checked.",
+      "revId": "8d3553ab4dc343ae8e211dd705bffdb201bf8f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f646e5_067e7c7f",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 13770,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-01-09T10:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_2412d009",
       "revId": "8d3553ab4dc343ae8e211dd705bffdb201bf8f9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d7f646e5_e6bb6015",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 13779,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-01-09T10:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_44c1843c",
+      "revId": "8d3553ab4dc343ae8e211dd705bffdb201bf8f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_84f9dca6",
         "filename": "drivers/gpu/drm/i915/intel_drv.h",
         "patchSetId": 24
@@ -64,6 +118,24 @@
       "writtenOn": "2017-01-06T07:09:27Z",
       "side": 1,
       "message": "I think what you want is a forward declaration inside the C file, not this.",
+      "revId": "8d3553ab4dc343ae8e211dd705bffdb201bf8f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f646e5_4684745f",
+        "filename": "drivers/gpu/drm/i915/intel_drv.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-01-09T10:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_84f9dca6",
       "revId": "8d3553ab4dc343ae8e211dd705bffdb201bf8f9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
