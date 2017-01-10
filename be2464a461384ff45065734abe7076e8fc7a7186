@@ -631,6 +631,24 @@
     },
     {
       "key": {
+        "uuid": "77acba9b_3452e92a",
+        "filename": "include/linux/mmc/ffu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-01-10T00:01:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77acba9b_3163ed35",
+      "revId": "be2464a461384ff45065734abe7076e8fc7a7186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77acba9b_31da0dd2",
         "filename": "include/linux/mmc/ffu.h",
         "patchSetId": 2
