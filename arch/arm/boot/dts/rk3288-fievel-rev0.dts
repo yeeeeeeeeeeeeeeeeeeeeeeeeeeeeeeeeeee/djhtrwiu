@@ -154,6 +154,12 @@
 	};
 };
 
+&hdmi {
+	rockchip,hdmi-phy-config = /bits/ 16 <0x8009 0x0004 0x0272
+					      0x800b 0x0004 0x0209
+					      0x8039 0x0004 0x018d>;
+};
+
 &pinctrl {
 	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <
