@@ -98,6 +98,9 @@ static void psr_set_state_locked(struct psr_drv *psr, enum psr_state state)
 		return;
 	}
 
+	if (psr->state == state)
+		return;
+
 	/* Actually commit the state change to hardware */
 	switch (state) {
 	case PSR_ENABLE:
