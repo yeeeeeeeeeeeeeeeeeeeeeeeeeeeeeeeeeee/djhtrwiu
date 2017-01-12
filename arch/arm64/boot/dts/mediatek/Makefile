@@ -1,3 +1,4 @@
+dtb-$(CONFIG_ARCH_MEDIATEK) += mt8173-birch.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8173-elm-rev0.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8173-elm-rev1.dtb
 dtb-$(CONFIG_ARCH_MEDIATEK) += mt8173-elm-rev3.dtb
