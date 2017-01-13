@@ -1789,7 +1789,9 @@ randomize_range(unsigned long start, unsigned long end, unsigned long len)
 void add_hwgenerator_randomness(const char *buffer, size_t count,
 				size_t entropy)
 {
-	struct entropy_store *poolp = &input_pool;
+	struct entropy_store *poolp;
+
+	poolp =	nonblocking_pool.initialized ? &input_pool : &nonblocking_pool;
 
 	/* Suspend writing if we're above the trickle threshold.
 	 * We'll be woken up again once below random_write_wakeup_thresh,
