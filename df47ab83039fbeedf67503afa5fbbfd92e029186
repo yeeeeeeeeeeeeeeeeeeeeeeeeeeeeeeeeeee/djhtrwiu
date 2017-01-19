@@ -22,6 +22,24 @@
       "revId": "df47ab83039fbeedf67503afa5fbbfd92e029186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8852ac9_8901ba28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2017-01-19T09:06:43Z",
+      "side": 1,
+      "message": "these are all straight cherry-picks (no modifications), so we\u0027ll live with the typo :D",
+      "parentUuid": "c87306cf_f91297cf",
+      "revId": "df47ab83039fbeedf67503afa5fbbfd92e029186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
