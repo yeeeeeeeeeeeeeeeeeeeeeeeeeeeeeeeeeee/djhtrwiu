@@ -21,6 +21,7 @@
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_gem.h>
 
+#include <linux/atomic.h>
 #include <linux/kthread.h>
 #include <linux/module.h>
 #include <linux/component.h>
@@ -63,6 +64,7 @@ struct rockchip_crtc_state {
 	int output_type;
 	int output_mode;
 	int output_bpc;
+	bool needs_dmcfreq_block;
 };
 #define to_rockchip_crtc_state(s) \
 		container_of(s, struct rockchip_crtc_state, base)
@@ -87,6 +89,7 @@ struct rockchip_drm_private {
 
 	struct devfreq *devfreq;
 	struct devfreq_event_dev *devfreq_event_dev;
+	atomic_t num_active_crtcs;
 	bool dmc_disable_flag;
 	struct drm_atomic_state *state;
 };
