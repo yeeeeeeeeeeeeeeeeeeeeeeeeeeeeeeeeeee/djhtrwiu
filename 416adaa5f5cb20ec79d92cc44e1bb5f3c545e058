@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_b2c3ac89",
+        "filename": "drivers/regulator/fixed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-01-21T03:29:57Z",
+      "side": 1,
+      "message": "I have updated this to pass NULL, since devm_gpiod_get looks up \"gpio\" and \"gpios\" if con_id is passed in as NULL. Now, the only thing that brian reported on the issue is gpio-0 showing up in /sys/kernel/debug/gpio:\n\ngpio-0   (                    |ppvar_sys           ) out lo\n\n\nI am not sure what causes the gpio-0 to show up in the debug interface. From online documentation, it looks like the gpio appears in here if a driver is registered for it. Not sure if this is expected and normal or something needs to be done to fix it. Any ideas?",
+      "range": {
+        "startLine": 85,
+        "startChar": 29,
+        "endLine": 85,
+        "endChar": 33
+      },
+      "revId": "416adaa5f5cb20ec79d92cc44e1bb5f3c545e058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
