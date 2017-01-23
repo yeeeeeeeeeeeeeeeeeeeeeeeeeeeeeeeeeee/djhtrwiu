@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8852ac9_74c2e9e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-01-23T20:57:59Z",
+      "side": 1,
+      "message": "Is this the right bug? The bug title is \"Bring Up DP\" but it\u0027s a pretty generic, old bug. Is there something more specific for this change? Did something regress recently?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "5a14893593673fb7dc967448f0bde40b9f5020a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
