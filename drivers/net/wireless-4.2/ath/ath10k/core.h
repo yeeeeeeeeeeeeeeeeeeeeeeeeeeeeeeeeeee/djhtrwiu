@@ -416,6 +416,7 @@ struct ath10k_sta {
 #endif
 	struct ath10k_txq_stats txq_stats;
 	u8 tpc;
+	u32 peer_ps_state;
 
 	struct ath10k_smart_ant_sta *smart_ant_sta;
 };

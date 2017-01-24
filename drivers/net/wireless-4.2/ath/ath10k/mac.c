@@ -4549,6 +4549,14 @@ static int ath10k_start(struct ieee80211_hw *hw)
 		}
 	}
 
+	param = ar->wmi.pdev_param->peer_sta_ps_statechg_enable;
+	ret = ath10k_wmi_pdev_set_param(ar, param, 1);
+	if (ret) {
+		ath10k_warn(ar,
+			    "failed to set peer_sta_ps_statechg_enable param: %d\n",
+			    ret);
+	}
+
 	ar->num_started_vdevs = 0;
 	ath10k_regd_update(ar);
 
