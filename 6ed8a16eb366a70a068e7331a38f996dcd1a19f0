@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eeced574_d907795d",
+        "filename": "include/linux/regulator/of_regulator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-01-24T23:15:11Z",
+      "side": 1,
+      "message": "We need to undo this.",
+      "revId": "6ed8a16eb366a70a068e7331a38f996dcd1a19f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
