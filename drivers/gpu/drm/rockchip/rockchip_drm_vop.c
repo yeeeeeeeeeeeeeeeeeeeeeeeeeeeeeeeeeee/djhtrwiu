@@ -622,11 +622,15 @@ void rockchip_drm_set_win_enabled(struct drm_crtc *crtc, bool enabled)
 		struct vop_win *vop_win = &vop->win[i];
 		const struct vop_win_data *win = vop_win->data;
 
-		if (enabled)
+		if (enabled) {
+			pr_info("DOUG: %d, mine=%d, his=%d\n", i, (int)!!(vop->win_enabled & BIT(i)), (int)(vop->is_enabled && vop_win->base.crtc == crtc));
+			WARN_ON(((int)!!(vop->win_enabled & BIT(i))) != ((int)(vop->is_enabled && vop_win->base.crtc == crtc)));
+
 			VOP_WIN_SET(vop, win, enable,
 				    !!(vop->win_enabled & BIT(i)));
-		else
+		} else {
 			VOP_WIN_SET(vop, win, enable, 0);
+		}
 	}
 
 	VOP_AFBDC_SET(vop, enable, enabled && vop->afbdc_win != NULL);
