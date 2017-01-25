@@ -88,6 +88,9 @@
 #define VOP_WIN_GET(x, win, name) \
 		REG_GET(x, win->base, win->phy->name)
 
+#define VIP_WIN_TO_INDEX(vop_win) \
+	((vop_win) - (vop_win)->vop->win)
+
 #define to_vop(x) container_of(x, struct vop, crtc)
 #define to_vop_win(x) container_of(x, struct vop_win, base)
 
@@ -613,22 +616,17 @@ void rockchip_drm_set_win_enabled(struct drm_crtc *crtc, bool enabled)
 	struct vop *vop = to_vop(crtc);
 	int i;
 
-	if (!enabled)
-		vop->win_enabled = 0;
-
 	spin_lock(&vop->reg_lock);
 
 	for (i = 0; i < vop->data->win_size; i++) {
 		struct vop_win *vop_win = &vop->win[i];
 		const struct vop_win_data *win = vop_win->data;
 
-		if (enabled) {
+		if (enabled)
 			VOP_WIN_SET(vop, win, enable,
 				    !!(vop->win_enabled & BIT(i)));
-		} else {
-			vop->win_enabled |= VOP_WIN_GET(vop, win, enable) << i;
+		else
 			VOP_WIN_SET(vop, win, enable, 0);
-		}
 	}
 
 	VOP_AFBDC_SET(vop, enable, enabled && vop->afbdc_win != NULL);
@@ -660,6 +658,7 @@ static void vop_crtc_disable(struct drm_crtc *crtc)
 
 		spin_lock(&vop->reg_lock);
 		VOP_WIN_SET(vop, win, enable, 0);
+		vop->win_enabled &= ~BIT(i);
 		spin_unlock(&vop->reg_lock);
 	}
 
@@ -801,6 +800,7 @@ static void vop_plane_atomic_disable(struct drm_plane *plane,
 		vop->afbdc_win = NULL;
 
 	VOP_WIN_SET(vop, win, enable, 0);
+	vop->win_enabled &= ~BIT(VIP_WIN_TO_INDEX(vop_win));
 
 	spin_unlock(&vop->reg_lock);
 }
@@ -923,6 +923,8 @@ static void vop_plane_atomic_update(struct drm_plane *plane,
 	}
 
 	VOP_WIN_SET(vop, win, enable, 1);
+	vop->win_enabled |= BIT(VIP_WIN_TO_INDEX(vop_win));
+
 	spin_unlock(&vop->reg_lock);
 }
 
@@ -1713,6 +1715,7 @@ static int vop_initial(struct vop *vop)
 		const struct vop_win_data *win = &vop_data->win[i];
 
 		VOP_WIN_SET(vop, win, enable, 0);
+		vop->win_enabled &= ~BIT(i);
 	}
 
 	vop_cfg_done(vop);
