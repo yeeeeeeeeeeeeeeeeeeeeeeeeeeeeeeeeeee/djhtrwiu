@@ -45,6 +45,29 @@
       "revId": "34cadb68eed52b171cadf6e88918bd0f0fcf2f59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94a2d88d_3c1cdb48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1126240
+      },
+      "writtenOn": "2017-01-26T03:43:20Z",
+      "side": 1,
+      "message": "Yes, but the first sample(panel+touchscreen) is not coming out and ODM is preparing for it. I will update the commit message once we can verify it on Birch. For Hana, it works fine with this patch. :)",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 48
+      },
+      "revId": "34cadb68eed52b171cadf6e88918bd0f0fcf2f59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
