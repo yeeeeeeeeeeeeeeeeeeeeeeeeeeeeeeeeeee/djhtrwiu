@@ -493,9 +493,15 @@ static int vop_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static void vop_shutdown(struct platform_device *pdev)
+{
+	vop_component_shutdown(&pdev->dev);
+}
+
 struct platform_driver vop_platform_driver = {
 	.probe = vop_probe,
 	.remove = vop_remove,
+	.shutdown = vop_shutdown,
 	.driver = {
 		.name = "rockchip-vop",
 		.owner = THIS_MODULE,

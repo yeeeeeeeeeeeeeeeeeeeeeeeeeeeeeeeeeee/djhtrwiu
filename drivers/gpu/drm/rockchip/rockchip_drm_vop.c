@@ -1891,6 +1891,18 @@ static void vop_unbind(struct device *dev, struct device *master, void *data)
 	vop_destroy_crtc(vop);
 }
 
+void vop_component_shutdown(struct device *dev)
+{
+	struct vop *vop = dev_get_drvdata(dev);
+	struct drm_crtc *crtc = &vop->crtc;
+	struct rockchip_drm_private *priv = crtc->dev->dev_private;
+
+	if (vop->is_enabled)
+		rockchip_dmcfreq_unregister_clk_sync_nb(priv->devfreq,
+							&vop->dmc_nb);
+}
+EXPORT_SYMBOL_GPL(vop_component_shutdown);
+
 const struct component_ops vop_component_ops = {
 	.bind = vop_bind,
 	.unbind = vop_unbind,
