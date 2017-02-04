@@ -117,6 +117,9 @@ struct backlight_device {
 	bool fb_bl_on[FB_MAX];
 
 	int use_count;
+
+	bool is_panel_off;
+	int panel_on_power;
 };
 
 static inline int backlight_update_status(struct backlight_device *bd)
@@ -143,6 +146,8 @@ extern void devm_backlight_device_unregister(struct device *dev,
 					struct backlight_device *bd);
 extern void backlight_force_update(struct backlight_device *bd,
 				   enum backlight_update_reason reason);
+extern void backlight_panel_off(struct backlight_device *bd);
+extern void backlight_panel_on(struct backlight_device *bd);
 extern bool backlight_device_registered(enum backlight_type type);
 extern int backlight_register_notifier(struct notifier_block *nb);
 extern int backlight_unregister_notifier(struct notifier_block *nb);

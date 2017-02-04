@@ -145,7 +145,9 @@ static ssize_t bl_power_store(struct device *dev, struct device_attribute *attr,
 	mutex_lock(&bd->ops_lock);
 	if (bd->ops) {
 		pr_debug("set power to %lu\n", power);
-		if (bd->props.power != power) {
+		if (bd->is_panel_off) {
+			bd->panel_on_power = power;
+		} else if (bd->props.power != power) {
 			bd->props.power = power;
 			backlight_update_status(bd);
 		}
@@ -346,6 +348,31 @@ void backlight_force_update(struct backlight_device *bd,
 	backlight_generate_event(bd, reason);
 }
 EXPORT_SYMBOL(backlight_force_update);
+
+void backlight_panel_off(struct backlight_device *bd)
+{
+	mutex_lock(&bd->ops_lock);
+	bd->is_panel_off = true;
+	if (bd->props.power != FB_BLANK_POWERDOWN) {
+		bd->panel_on_power = bd->props.power;
+		bd->props.power = FB_BLANK_POWERDOWN;
+		backlight_update_status(bd);
+	}
+	mutex_unlock(&bd->ops_lock);
+}
+EXPORT_SYMBOL(backlight_panel_off);
+
+void backlight_panel_on(struct backlight_device *bd)
+{
+	mutex_lock(&bd->ops_lock);
+	bd->is_panel_off = false;
+	if (bd->props.power != bd->panel_on_power) {
+		bd->props.power = bd->panel_on_power;
+		backlight_update_status(bd);
+	}
+	mutex_unlock(&bd->ops_lock);
+}
+EXPORT_SYMBOL(backlight_panel_on);
 
 /**
  * backlight_device_register - create and register a new object of

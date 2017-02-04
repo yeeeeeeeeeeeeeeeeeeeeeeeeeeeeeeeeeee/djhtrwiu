@@ -151,10 +151,8 @@ static int panel_simple_disable(struct drm_panel *panel)
 	if (!p->enabled)
 		return 0;
 
-	if (p->backlight) {
-		p->backlight->props.power = FB_BLANK_POWERDOWN;
-		backlight_update_status(p->backlight);
-	}
+	if (p->backlight)
+		backlight_panel_off(p->backlight);
 
 	if (p->desc->delay.disable)
 		msleep(p->desc->delay.disable);
@@ -219,10 +217,8 @@ static int panel_simple_enable(struct drm_panel *panel)
 	if (p->desc->delay.enable)
 		msleep(p->desc->delay.enable);
 
-	if (p->backlight) {
-		p->backlight->props.power = FB_BLANK_UNBLANK;
-		backlight_update_status(p->backlight);
-	}
+	if (p->backlight)
+		backlight_panel_on(p->backlight);
 
 	p->enabled = true;
 
