@@ -890,6 +890,10 @@ static int _request_firmware_load(struct firmware_priv *fw_priv, bool uevent,
 		goto handle_fw;
 	}
 
+#ifndef CONFIG_FW_LOADER_USER_HELPER
+	return -ENOENT;
+#endif
+
 	/* fall back on userspace loading */
 	buf->fmt = PAGE_BUF;
 
