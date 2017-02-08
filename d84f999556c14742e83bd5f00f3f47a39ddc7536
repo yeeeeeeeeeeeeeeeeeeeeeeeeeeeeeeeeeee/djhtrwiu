@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "074f4c01_21e24a64",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2017-02-08T17:18:01Z",
+      "side": 1,
+      "message": "We should probably remove this part, function returns void. Let\u0027s land this series now though.",
+      "range": {
+        "startLine": 389,
+        "startChar": 3,
+        "endLine": 389,
+        "endChar": 7
+      },
+      "revId": "d84f999556c14742e83bd5f00f3f47a39ddc7536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
