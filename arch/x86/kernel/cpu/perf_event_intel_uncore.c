@@ -995,6 +995,8 @@ static int __init uncore_pci_init(void)
 		ret = knl_uncore_pci_init();
 		break;
 	case 94: /* SkyLake */
+	case 142: /* Kaby Lake Mobile */
+	case 158: /* Kaby Lake Desktop */
 		ret = skl_uncore_pci_init();
 		break;
 	default:

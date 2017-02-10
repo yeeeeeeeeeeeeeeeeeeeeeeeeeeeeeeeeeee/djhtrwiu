@@ -166,6 +166,9 @@ bool test_core(int idx)
 
 	case 78: /* 14nm Skylake Mobile */
 	case 94: /* 14nm Skylake Desktop */
+
+	case 142: /* 14nm Kaby Lake Mobile */
+	case 158: /* 14nm Kaby Lake Desktop */
 		if (idx == PERF_CSTATE_CORE_C3_RES ||
 		    idx == PERF_CSTATE_CORE_C6_RES ||
 		    idx == PERF_CSTATE_CORE_C7_RES)
@@ -293,6 +296,9 @@ bool test_pkg(int idx)
 
 	case 78: /* 14nm Skylake Mobile */
 	case 94: /* 14nm Skylake Desktop */
+
+	case 142: /* 14nm Kaby Lake Mobile */
+	case 158: /* 14nm Kaby Lake Desktop */
 		if (idx == PERF_CSTATE_PKG_C2_RES ||
 		    idx == PERF_CSTATE_PKG_C3_RES ||
 		    idx == PERF_CSTATE_PKG_C6_RES ||

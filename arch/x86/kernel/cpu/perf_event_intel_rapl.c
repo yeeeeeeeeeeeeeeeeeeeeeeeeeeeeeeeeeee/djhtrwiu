@@ -785,6 +785,8 @@ static int __init rapl_pmu_init(void)
 		break;
 	case 78: /* Skylake */
 	case 94: /* Skylake H/S */
+	case 142: /* Kaby Lake Mobile */
+	case 158: /* Kaby Lake Desktop */
 		rapl_cntr_mask = RAPL_IDX_SKL_CLN;
 		rapl_pmu_events_group.attrs = rapl_events_skl_attr;
 		break;
