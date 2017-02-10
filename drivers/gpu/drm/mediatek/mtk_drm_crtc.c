@@ -172,7 +172,7 @@ static int mtk_crtc_ddp_clk_enable(struct mtk_drm_crtc *mtk_crtc)
 	int ret;
 	int i;
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
+	DRM_INFO("%s\n", __func__);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
 		ret = clk_enable(mtk_crtc->ddp_comp[i]->clk);
 		if (ret) {
@@ -192,7 +192,7 @@ static void mtk_crtc_ddp_clk_disable(struct mtk_drm_crtc *mtk_crtc)
 {
 	int i;
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
+	DRM_INFO("%s\n", __func__);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		clk_disable(mtk_crtc->ddp_comp[i]->clk);
 }
@@ -229,7 +229,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	int ret;
 	int i;
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
+	DRM_INFO("%s\n", __func__);
 	if (WARN_ON(!crtc->state))
 		return -EINVAL;
 
@@ -268,7 +268,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 		goto err_mutex_unprepare;
 	}
 
-	DRM_DEBUG_DRIVER("mediatek_ddp_ddp_path_setup\n");
+	DRM_INFO("mediatek_ddp_ddp_path_setup\n");
 	for (i = 0; i < mtk_crtc->ddp_comp_nr - 1; i++) {
 		mtk_ddp_comp_prepare(mtk_crtc->ddp_comp[i]);
 		mtk_ddp_add_comp_to_path(mtk_crtc->config_regs,
@@ -283,7 +283,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 
 	drm_crtc_vblank_on(crtc);
 
-	DRM_DEBUG_DRIVER("ddp_disp_path_power_on %dx%d\n", width, height);
+	DRM_INFO("ddp_disp_path_power_on %dx%d\n", width, height);
 	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &cmdq_handle);
 	/*
 	 * During an atomic update, Mediatek DRM disables/enables crtcs and
@@ -342,7 +342,7 @@ static void mtk_crtc_ddp_hw_fini(struct mtk_drm_crtc *mtk_crtc)
 	struct cmdq_rec *cmdq_handle;
 	int i;
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
+	DRM_INFO("%s\n", __func__);
 	cmdq_rec_create(gce_dev, mtk_crtc->cmdq_engine_flag, &cmdq_handle);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++)
 		mtk_ddp_comp_stop(mtk_crtc->ddp_comp[i], cmdq_handle);
@@ -437,7 +437,7 @@ static void mtk_drm_crtc_enable(struct drm_crtc *crtc)
 	struct mtk_ddp_comp *ovl = mtk_crtc->ddp_comp[0];
 	int ret;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	DRM_INFO("%s %d\n", __func__, crtc->base.id);
 
 	ret = mtk_smi_larb_get(ovl->larb_dev);
 	if (ret) {
@@ -459,7 +459,7 @@ static void mtk_drm_crtc_disable(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *ovl = mtk_crtc->ddp_comp[0];
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	DRM_INFO("%s %d\n", __func__, crtc->base.id);
 	if (!mtk_crtc->enabled)
 		return;
 

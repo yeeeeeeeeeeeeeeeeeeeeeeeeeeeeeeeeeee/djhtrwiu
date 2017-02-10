@@ -130,17 +130,20 @@ static void mtk_ufoe_config(struct mtk_ddp_comp *comp, unsigned int w,
 			    unsigned int h, unsigned int vrefresh,
 			    unsigned int bpc, struct cmdq_rec *handle)
 {
+	DRM_INFO("%s\n", __func__);
 	cmdq_write(handle, w, comp->regs + DISP_REG_UFO_WIDTH);
 	cmdq_write(handle, h, comp->regs + DISP_REG_UFO_HEIGHT);
 }
 
 static void mtk_ufoe_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
+	DRM_INFO("%s\n", __func__);
 	cmdq_write(handle, UFO_LR, comp->regs + DISP_REG_UFO_START);
 }
 
 static void mtk_split_start(struct mtk_ddp_comp *comp, struct cmdq_rec *handle)
 {
+	DRM_INFO("%s\n", __func__);
 	cmdq_write(handle, 1, comp->regs + DISP_REG_SPLIT_START);
 }
 
