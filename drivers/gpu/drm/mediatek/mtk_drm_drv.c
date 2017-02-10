@@ -635,11 +635,15 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		int comp_id;
 
 		of_id = of_match_node(mtk_ddp_comp_dt_ids, node);
-		if (!of_id)
+		if (!of_id) {
+			dev_info(dev,
+				 "component %d of_match_node fail \n",
+				 comp_id);
 			continue;
-
+		}
+		
 		if (!of_device_is_available(node)) {
-			dev_dbg(dev, "Skipping disabled component %s\n",
+			dev_info(dev, "Skipping disabled component %s\n",
 				node->full_name);
 			continue;
 		}
@@ -653,7 +657,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 
 		comp_id = mtk_ddp_comp_get_id(node, comp_type);
 		if (comp_id < 0) {
-			dev_warn(dev, "Skipping unknown component %s\n",
+			dev_info(dev, "Skipping unknown component %s\n",
 				 node->full_name);
 			continue;
 		}
