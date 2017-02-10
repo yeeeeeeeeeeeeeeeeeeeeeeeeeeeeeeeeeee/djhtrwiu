@@ -22,6 +22,29 @@
       "revId": "d84f999556c14742e83bd5f00f3f47a39ddc7536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c41ee038_163a361c",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1142890
+      },
+      "writtenOn": "2017-02-10T09:23:10Z",
+      "side": 1,
+      "message": "I met the warning at shutdown in vt2, like:\n[  347.169076] [\u003cffffffc0005aad60\u003e] rockchip_drm_psr_unregister+0x60/0xcc\n[  347.175607] [\u003cffffffc0005a3edc\u003e] rockchip_dp_cleanup+0x20/0x2c\n[  347.181445] [\u003cffffffc0005b3c44\u003e] analogix_dp_shutdown+0x2c/0x38\n[  347.187366] [\u003cffffffc0005a3d90\u003e] rockchip_dp_shutdown+0x20/0x2c\n[  347.193292] [\u003cffffffc0005ec018\u003e] platform_drv_shutdown+0x2c/0x44\n[  347.199302] [\u003cffffffc0005e7b2c\u003e] device_shutdown+0x12c/0x180\n[  347.204973] [\u003cffffffc0002426f8\u003e] kernel_restart_prepare+0x40/0x48\n[  347.211068] [\u003cffffffc0002427ec\u003e] kernel_restart+0x20/0x68\n[  347.216473] [\u003cffffffc000242b70\u003e] SyS_reboot+0x1b4/0x20c\n[  347.221702] [\u003cffffffc000203e34\u003e] el0_svc_naked+0x24/0x28\nWhen we shutdown in vt2, it can\u0027t call analogix_dp_disable_bridge to disable psr, so the inhibit_count would be 0 here.",
+      "range": {
+        "startLine": 403,
+        "startChar": 3,
+        "endLine": 403,
+        "endChar": 36
+      },
+      "revId": "d84f999556c14742e83bd5f00f3f47a39ddc7536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
