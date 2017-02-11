@@ -144,7 +144,8 @@
 #define DATA_0				(0xff << 16)
 #define DATA_1				(0xff << 24)
 
-#define MMSYS_SW_RST_DSI_B	BIT(18)
+#define MMSYS_SW_RST_DSI_B	BIT(2)
+#define MMSYS_SW_RST_DSI1_B	BIT(3)
 
 #define NS_TO_CYCLE(n, c)    ((n) / (c) + (((n) % (c)) ? 1 : 0))
 
@@ -206,8 +207,8 @@ void write_dsi0(struct mtk_dsi *dsi)
 	writel(0x00000000, dsi->regs + 0x16c);
 	writel(0x00000000, dsi->regs + 0x170);
 	writel(0xfff00000, dsi->regs + 0x174);
-	writel(0x00000000, dsi->regs + 0x178);
-	writel(0x00200000, dsi->regs + 0x17c);
+	writel(0x0000ff00, dsi->regs + 0x178);
+	writel(0x00200040, dsi->regs + 0x17c);
 	writel(0x00000000, dsi->regs + 0x180);
 	writel(0x00000000, dsi->regs + 0x184);
 	writel(0x00000000, dsi->regs + 0x188);
@@ -268,8 +269,8 @@ void write_dsi1(struct mtk_dsi *dsi)
 	writel(0x00000000, dsi->regs_tx1 + 0x16c);
 	writel(0x00000000, dsi->regs_tx1 + 0x170);
 	writel(0xfff00000, dsi->regs_tx1 + 0x174);
-	writel(0x00000000, dsi->regs_tx1 + 0x178);
-	writel(0x00200000, dsi->regs_tx1 + 0x17c);
+	writel(0x00ffff00, dsi->regs_tx1 + 0x178);
+	writel(0x00200040, dsi->regs_tx1 + 0x17c);
 	writel(0x00000000, dsi->regs_tx1 + 0x180);
 	writel(0x00000000, dsi->regs_tx1 + 0x184);
 	writel(0x00000000, dsi->regs_tx1 + 0x188);
@@ -328,6 +329,19 @@ static void mtk_dsi_reset_engine(struct mtk_dsi *dsi)
 {
 	mtk_dsi_mask(dsi, DSI_CON_CTRL, DSI_RESET, DSI_RESET);
 	mtk_dsi_mask(dsi, DSI_CON_CTRL, DSI_RESET, 0);
+}
+
+static void mtk_dsi_reset_all(struct mtk_dsi *dsi)
+{
+	regmap_update_bits(dsi->mmsys_sw_rst_b, dsi->sw_rst_b,
+		MMSYS_SW_RST_DSI_B, 0);
+	regmap_update_bits(dsi->mmsys_sw_rst_b, dsi->sw_rst_b,
+		MMSYS_SW_RST_DSI1_B, 0);
+	usleep_range(1000, 1100);
+	regmap_update_bits(dsi->mmsys_sw_rst_b, dsi->sw_rst_b,
+		MMSYS_SW_RST_DSI_B, MMSYS_SW_RST_DSI_B);
+	regmap_update_bits(dsi->mmsys_sw_rst_b, dsi->sw_rst_b,
+		MMSYS_SW_RST_DSI1_B, MMSYS_SW_RST_DSI1_B);
 }
 
 static int mtk_dsi_poweron(struct mtk_dsi *dsi)
@@ -938,6 +952,8 @@ static int mtk_dsi_create_connector(struct drm_device *drm, struct mtk_dsi *dsi)
 		}
 	}
 
+	mtk_dsi_reset_all(dsi);
+
 	return 0;
 
 err_connector_cleanup:
@@ -1233,6 +1249,7 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	int irq_num;
 	int comp_id;
 	int ret;
+	struct regmap *regmap;
 
 	dsi = devm_kzalloc(dev, sizeof(*dsi), GFP_KERNEL);
 	if (!dsi)
@@ -1300,6 +1317,20 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to get hs clock: %d\n", ret);
 		return ret;
 	}
+
+	regmap = syscon_regmap_lookup_by_phandle(dev->of_node, "mediatek,syscon-dsi");
+	if (IS_ERR(regmap)) {
+		dev_err(dev, "Failed to get sys config register\n");
+		return PTR_ERR(regmap);
+	}
+	dsi->mmsys_sw_rst_b = regmap;
+	ret = of_property_read_u32_index(dev->of_node, "mediatek,syscon-dsi", 1,
+		&dsi->sw_rst_b);
+	if (ret) {
+		dev_err(dev, "Failed to get reset con: %d\n", ret);
+		return ret;
+	}
+
 
 	endpoint = of_graph_get_next_endpoint(dev->of_node, NULL);
 	if (endpoint) {

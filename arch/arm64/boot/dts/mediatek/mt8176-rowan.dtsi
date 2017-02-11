@@ -261,7 +261,7 @@
 		 <&mmsys CLK_MM_DSI1_DIGITAL>,
 		 <&mipi_tx0>;
 	clock-names = "engine", "engine1", "digital", "digital1", "hs";
-
+	mediatek,syscon-dsi = <&mmsys 0x144>;
 	ports {
 		port{
 			dsi_out: endpoint {

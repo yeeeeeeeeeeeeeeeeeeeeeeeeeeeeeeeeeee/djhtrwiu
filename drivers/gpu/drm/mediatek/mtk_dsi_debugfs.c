@@ -75,12 +75,12 @@ static int mtk_dsi_process_cmd(char *cmd, struct mtk_dsi *dsi)
 		if (kstrtoul(p, 16, &addr))
 			goto errcode;
 
-		if ((addr & 0x10010000) == 0x10010000) {
-			DRM_INFO("mipitx Read register 0x%08lX: 0x%08X\n", addr, readl(mipi_tx->regs + addr - 0x10010000));
-			DRM_INFO("mipitx Read register 0x%08lX: 0x%08X\n", addr, readl(mipi_tx->regs_tx1 + addr - 0x10010000));
-		} else if ((addr & 0x1401b000) == 0x1401b000) {
-				DRM_INFO("dsi Read register 0x%08lX: 0x%08X\n", addr, readl(dsi->regs + addr - 0x1401b000));
-				DRM_INFO("dsi Read register 0x%08lX: 0x%08X\n", addr, readl(dsi->regs_tx1 + addr - 0x1401c000));
+		if ((addr & 0x1401b000) == 0x1401b000) {
+			DRM_INFO("dsi Read register 0x%08lX: 0x%08X\n", addr, readl(dsi->regs + (addr - 0x1401b000)));
+			DRM_INFO("dsi Read register 0x%08lX: 0x%08X\n", addr, readl(dsi->regs_tx1 + (addr - 0x1401c000)));
+		} else if ((addr & 0x10010000) == 0x10010000) {
+			DRM_INFO("mipitx Read register 0x%08lX: 0x%08X\n", addr, readl(mipi_tx->regs + (addr - 0x10010000)));
+			DRM_INFO("mipitx Read register 0x%08lX: 0x%08X\n", addr, readl(mipi_tx->regs_tx1 + (addr - 0x10010000)));
 		} else {
 			goto errcode;
 		}
@@ -105,7 +105,7 @@ static int mtk_dsi_process_cmd(char *cmd, struct mtk_dsi *dsi)
 			writel(val, mipi_tx->regs_tx1 + addr - 0x10216000);
 		else if ((addr & 0x1401b000) == 0x1401b000)
 			writel(val, dsi->regs + addr - 0x1401b000);
-		else if ((addr & 0x1401c000) == 0x1401b000)
+		else if ((addr & 0x1401c000) == 0x1401c000)
 			writel(val, dsi->regs_tx1 + addr - 0x1401c000);
 		else
 			goto errcode;
