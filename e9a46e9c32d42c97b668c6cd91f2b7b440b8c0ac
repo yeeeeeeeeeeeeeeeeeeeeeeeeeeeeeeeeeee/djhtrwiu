@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1032a93c_aa00052b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8176-rowan.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-02-12T09:18:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t these 2 be 3300000 ?  I think this supplies VGP3_PMU_S0, which is the 3.3V supply option for VIOSD_WLAN.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 0,
+        "endLine": 1005,
+        "endChar": 40
+      },
+      "revId": "e9a46e9c32d42c97b668c6cd91f2b7b440b8c0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
