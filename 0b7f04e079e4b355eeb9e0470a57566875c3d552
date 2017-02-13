@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3fe78ea_4bdb3a02",
+        "filename": "net/bluetooth/hidp/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-02-13T21:24:06Z",
+      "side": 1,
+      "message": "I do not think we actually need to call default_wake_function() here, as we want to be woken up via hidp_session_wq, which happens above. Probably just call wake_up_interruptible() and return \"false\".",
+      "revId": "0b7f04e079e4b355eeb9e0470a57566875c3d552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
