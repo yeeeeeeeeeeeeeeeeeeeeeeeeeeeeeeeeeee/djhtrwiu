@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a39ace2c_1b2fbe91",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-14T22:22:34Z",
+      "side": 1,
+      "message": "No need for \"if\".  Just set it to false.",
+      "range": {
+        "startLine": 436,
+        "startChar": 1,
+        "endLine": 436,
+        "endChar": 21
+      },
+      "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a6a366a_075f2487",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-14T22:22:34Z",
+      "side": 1,
+      "message": "DDC_SEGMENT_ADDR",
+      "range": {
+        "startLine": 507,
+        "startChar": 22,
+        "endLine": 507,
+        "endChar": 26
+      },
+      "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0567a2fc_ab961d39",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-14T22:22:34Z",
+      "side": 1,
+      "message": "DDC_SEGMENT_ADDR",
+      "range": {
+        "startLine": 509,
+        "startChar": 21,
+        "endLine": 509,
+        "endChar": 37
+      },
+      "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d6ea68_df92f2d7",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-14T22:22:34Z",
+      "side": 1,
+      "message": "Do you need to confirm that msgs[i].len \u003d\u003d 1 before doing this?  Seems like it...  Also seems like you\u0027d want to confirm that you _don\u0027t_ have \"msgs[i].flags \u0026 I2C_M_RD\".",
+      "range": {
+        "startLine": 510,
+        "startChar": 21,
+        "endLine": 510,
+        "endChar": 33
+      },
+      "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29b4236b_77b4f890",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-14T22:22:34Z",
+      "side": 1,
+      "message": "nit: not quite the right format for else.  Should be on the same line as }",
+      "range": {
+        "startLine": 511,
+        "startChar": 2,
+        "endLine": 512,
+        "endChar": 8
+      },
+      "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
