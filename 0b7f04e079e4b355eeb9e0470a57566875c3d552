@@ -16,6 +16,24 @@
       "revId": "0b7f04e079e4b355eeb9e0470a57566875c3d552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22831b90_d61478b9",
+        "filename": "net/bluetooth/hidp/core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2017-02-14T01:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3fe78ea_4bdb3a02",
+      "revId": "0b7f04e079e4b355eeb9e0470a57566875c3d552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
