@@ -45,6 +45,30 @@
       "revId": "d84f999556c14742e83bd5f00f3f47a39ddc7536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94eb575e_883addcf",
+        "filename": "drivers/gpu/drm/rockchip/rockchip_drm_psr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-02-14T03:36:36Z",
+      "side": 1,
+      "message": "I think it more or less means we are not shutting down the display properly in this case, which is a bug, because we shouldn\u0027t be unregistering the encoder with the display still enabled. I put the warning here exactly to catch such cases.",
+      "parentUuid": "c41ee038_163a361c",
+      "range": {
+        "startLine": 403,
+        "startChar": 3,
+        "endLine": 403,
+        "endChar": 36
+      },
+      "revId": "d84f999556c14742e83bd5f00f3f47a39ddc7536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
