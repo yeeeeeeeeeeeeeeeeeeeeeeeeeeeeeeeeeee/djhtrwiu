@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d12a1cfe_0f78e86f",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1170879
+      },
+      "writtenOn": "2017-02-15T01:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a39ace2c_1b2fbe91",
+      "range": {
+        "startLine": 436,
+        "startChar": 1,
+        "endLine": 436,
+        "endChar": 21
+      },
+      "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a6a366a_075f2487",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4140f3b6_60e85639",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1170879
+      },
+      "writtenOn": "2017-02-15T01:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a6a366a_075f2487",
+      "range": {
+        "startLine": 507,
+        "startChar": 22,
+        "endLine": 507,
+        "endChar": 26
+      },
+      "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9dd236bf_e73eebe5",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1170879
+      },
+      "writtenOn": "2017-02-15T01:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0567a2fc_ab961d39",
+      "range": {
+        "startLine": 509,
+        "startChar": 21,
+        "endLine": 509,
+        "endChar": 37
+      },
+      "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5d6ea68_df92f2d7",
         "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2017-02-14T22:22:34Z",
       "side": 1,
       "message": "Do you need to confirm that msgs[i].len \u003d\u003d 1 before doing this?  Seems like it...  Also seems like you\u0027d want to confirm that you _don\u0027t_ have \"msgs[i].flags \u0026 I2C_M_RD\".",
+      "range": {
+        "startLine": 510,
+        "startChar": 21,
+        "endLine": 510,
+        "endChar": 33
+      },
+      "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae321c2_1649ff82",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1170879
+      },
+      "writtenOn": "2017-02-15T01:48:25Z",
+      "side": 1,
+      "message": "This dw_hdmi_i2c_xfer func is used for get EDID，and parameter from drm_do_probe_ddc_edid (driver/gpu/drm/drm_edid.c)\n\n\t\tstruct i2c_msg msgs[] \u003d {\n\t\t\t{\n\t\t\t\t.addr\t\u003d DDC_SEGMENT_ADDR,\n\t\t\t\t.flags\t\u003d 0,\n\t\t\t\t.len\t\u003d 1,\n\t\t\t\t.buf\t\u003d \u0026segment,\n\t\t\t}, {\n\t\t\t\t.addr\t\u003d DDC_ADDR,\n\t\t\t\t.flags\t\u003d 0,\n\t\t\t\t.len\t\u003d 1,\n\t\t\t\t.buf\t\u003d \u0026start,\n\t\t\t}, {\n\t\t\t\t.addr\t\u003d DDC_ADDR,\n\t\t\t\t.flags\t\u003d I2C_M_RD,\n\t\t\t\t.len\t\u003d len,\n\t\t\t\t.buf\t\u003d buf,\n\t\t\t}\n\t\t};\n\n  When addr \u003d\u003d DDC_SEGMENT_ADDR (0x30) means len \u003d1 and  flags \u003d 0 not I2C_M_RD.\n  So I don‘t think we need confirm that msgs[i].len \u003d\u003d 1 and  !msgs[i].flag \u0026 I2C_M_RD before do it.",
+      "parentUuid": "b5d6ea68_df92f2d7",
       "range": {
         "startLine": 510,
         "startChar": 21,
@@ -114,6 +210,30 @@
       "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50d552fc_ad4ec529",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1170879
+      },
+      "writtenOn": "2017-02-15T01:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29b4236b_77b4f890",
+      "range": {
+        "startLine": 511,
+        "startChar": 2,
+        "endLine": 512,
+        "endChar": 8
+      },
+      "revId": "af4494a7126b31d78c1babb0ba53d6e25d95b995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
