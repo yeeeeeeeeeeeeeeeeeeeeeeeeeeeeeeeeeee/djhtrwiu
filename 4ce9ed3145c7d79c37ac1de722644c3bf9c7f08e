@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bad05f3_53562578",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-02-15T19:28:35Z",
+      "side": 1,
+      "message": "This is UPSTREAM (v4.9-rc1) https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id\u003dc110ae6cffdd",
+      "revId": "4ce9ed3145c7d79c37ac1de722644c3bf9c7f08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7fe6c6a_e9660725",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-02-15T19:28:35Z",
+      "side": 1,
+      "message": "How about \"poppy and eve displays come up\"?",
+      "revId": "4ce9ed3145c7d79c37ac1de722644c3bf9c7f08e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
