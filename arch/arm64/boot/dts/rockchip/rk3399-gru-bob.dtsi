@@ -125,6 +125,11 @@
 	};
 };
 
+&ppvar_litcpu {
+	regulator-min-microvolt = <785790>;
+	regulator-max-microvolt = <1302120>;
+};
+
 &spi0 {
 	status = "okay";
 
