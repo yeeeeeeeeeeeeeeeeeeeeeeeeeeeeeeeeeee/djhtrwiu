@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd18ed91_5cacba40",
+        "filename": "drivers/devfreq/event/rockchip-dfi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2017-02-28T04:37:32Z",
+      "side": 1,
+      "message": "This check should be done while holding the devfreq-\u003elock to remove all possible races.",
+      "revId": "5e3fe10cef0023aaca7f39e90d6640c54d1d1997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
