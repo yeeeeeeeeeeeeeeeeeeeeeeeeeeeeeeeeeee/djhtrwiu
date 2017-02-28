@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5185fd17_5bc38cef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-02-28T05:02:35Z",
+      "side": 1,
+      "message": "b:35587373",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "5e3fe10cef0023aaca7f39e90d6640c54d1d1997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd18ed91_5cacba40",
         "filename": "drivers/devfreq/event/rockchip-dfi.c",
         "patchSetId": 1
