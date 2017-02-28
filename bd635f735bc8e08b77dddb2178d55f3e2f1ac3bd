@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4eef8aea_fec455aa",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-02-28T05:17:21Z",
+      "side": 1,
+      "message": "nit: alphabetical order",
+      "revId": "bd635f735bc8e08b77dddb2178d55f3e2f1ac3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08bd4132_13800cd1",
+        "filename": "drivers/gpu/drm/bridge/dw_hdmi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-02-28T05:17:21Z",
+      "side": 1,
+      "message": "can you assert that i2c-\u003elock is held here? it implicitly protects is_segment races",
+      "revId": "bd635f735bc8e08b77dddb2178d55f3e2f1ac3bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
