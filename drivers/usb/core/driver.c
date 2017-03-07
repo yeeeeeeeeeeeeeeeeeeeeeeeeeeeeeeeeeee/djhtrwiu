@@ -1838,8 +1838,10 @@ int usb_runtime_suspend(struct device *dev)
 	 * -EAGAIN, or -EBUSY, so always return -EBUSY on an error
 	 * (except for root hubs, because they don't suspend through
 	 * an upstream port like other USB devices).
+	 * -EINVAL indicates that the to-be-suspended device has been
+	 * removed. Keep that return code to avoid suspend retry loops.
 	 */
-	if (status != 0 && udev->parent)
+	if (status != 0 && status != -EINVAL && udev->parent)
 		return -EBUSY;
 	return status;
 }
