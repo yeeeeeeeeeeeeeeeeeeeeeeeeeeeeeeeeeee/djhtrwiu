@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a30fb1e8_383d51b3",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1197,
+      "author": {
+        "id": 1002133
+      },
+      "writtenOn": "2017-03-09T20:42:36Z",
+      "side": 1,
+      "message": "nit: maybe just merge into \u0027if (status \u003c 0)\u0027 above?",
+      "revId": "35db667c2dbb3d40397f598266cc9b62132a1efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
