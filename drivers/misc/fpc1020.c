@@ -16,9 +16,12 @@
 #include <linux/gpio/consumer.h>
 #include <linux/idr.h>
 #include <linux/interrupt.h>
+#include <linux/mfd/cros_ec.h>
+#include <linux/mfd/cros_ec_commands.h>
 #include <linux/mm.h>
 #include <linux/module.h>
 #include <linux/of.h>
+#include <linux/platform_device.h>
 #include <linux/poll.h>
 #include <linux/regulator/consumer.h>
 #include <linux/spi/spi.h>
@@ -82,6 +85,12 @@ struct fpc_data {
 	struct fpc_setup_data *setup_data;
 
 	u8 scratch_buf[4] ____cacheline_aligned;
+
+	/* For FP MCU passthrough */
+	struct cros_ec_device *ec_device;
+	struct notifier_block notifier;
+	bool finger_event;
+	void *msg_buf;
 };
 
 static struct class *fpc_class;
@@ -97,7 +106,41 @@ static irqreturn_t fpc1020_irq_handler(int irq, void *_dev)
 	return IRQ_HANDLED;
 }
 
-static int fpc1020_spi_writeread(struct spi_device *spi, u8 *buf, int len)
+static int fpc1020_passthru_writeread(struct fpc_data *fpc, u8 *buf, size_t len)
+{
+	int ret;
+	struct cros_ec_device *ec_device = fpc->ec_device;
+	struct cros_ec_command *msg = fpc->msg_buf;
+	struct ec_params_fp_passthru *params = (void *)&msg->data[0];
+	size_t max_len = ec_device->max_request - sizeof(*params);
+
+	msg->version = 0;
+	msg->command = EC_CMD_FP_PASSTHRU;
+
+	while (len) {
+		size_t req_len = min(len, max_len);
+
+		msg->outsize = sizeof(*params) + req_len;
+		msg->insize = req_len;
+		params->len = req_len;
+		params->flags = req_len < len ? EC_FP_FLAG_NOT_COMPLETE : 0;
+		memcpy(&params->data[0], buf, req_len);
+
+		ret = cros_ec_cmd_xfer_status(ec_device, msg);
+		dev_dbg(&fpc->dev, "%d:%d/FP [%zu:%zu/%*phC]>>[%zu/%*phC]\n",
+			ret, msg->result, len, req_len, (int)req_len, buf,
+			req_len, (int)req_len, &msg->data[0]);
+		if (ret < 0 || msg->result)
+			return -EIO;
+		memcpy(buf, &msg->data[0], req_len);
+		len -= req_len;
+		buf += req_len;
+	}
+
+	return 0;
+}
+
+static int fpc1020_spi_writeread(struct fpc_data *fpc, u8 *buf, size_t len)
 {
 	struct spi_transfer transfer = {
 		.rx_buf = buf,
@@ -105,7 +148,15 @@ static int fpc1020_spi_writeread(struct spi_device *spi, u8 *buf, int len)
 		.len = len,
 	};
 
-	return spi_sync_transfer(spi, &transfer, 1);
+	return spi_sync_transfer(fpc->spi, &transfer, 1);
+}
+
+static int fpc1020_writeread(struct fpc_data *fpc, u8 *buf, size_t len)
+{
+	if (fpc->ec_device)
+		return fpc1020_passthru_writeread(fpc, buf, len);
+
+	return fpc1020_spi_writeread(fpc, buf, len);
 }
 
 static int fpc1020_read_status(struct fpc_data *fpc, u8 *status)
@@ -113,9 +164,9 @@ static int fpc1020_read_status(struct fpc_data *fpc, u8 *status)
 	int error;
 
 	fpc->scratch_buf[0] = FPC_REG_STATUS;
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 3);
+	error = fpc1020_writeread(fpc, fpc->scratch_buf, 3);
 	if (error) {
-		dev_err(&fpc->spi->dev,
+		dev_err(&fpc->dev,
 			"%s: SPI failed: %d\n", __func__, error);
 		return error;
 	}
@@ -129,9 +180,9 @@ static int fpc1020_clear_irq(struct fpc_data *fpc)
 	int error;
 
 	fpc->scratch_buf[0] = FPC_CMD_CLEAR_IRQ;
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 2);
+	error = fpc1020_writeread(fpc, fpc->scratch_buf, 2);
 	if (error) {
-		dev_err(&fpc->spi->dev, "%s: SPI failed: %d\n",
+		dev_err(&fpc->dev, "%s: SPI failed: %d\n",
 			__func__, error);
 		return error;
 	}
@@ -148,14 +199,14 @@ static int fpc1020_wait_for_idle(struct fpc_data *fpc)
 	while (status != FPC_IDLE_MASK && polls < FPC_MAX_POLL) {
 		error = fpc1020_clear_irq(fpc);
 		if (error) {
-			dev_err(&fpc->spi->dev, "%s: Clear irq failed: %d\n",
+			dev_err(&fpc->dev, "%s: Clear irq failed: %d\n",
 				__func__, error);
 			return error;
 		}
 
 		error = fpc1020_read_status(fpc, &status);
 		if (error) {
-			dev_err(&fpc->spi->dev, "%s: Read status failed: %d\n",
+			dev_err(&fpc->dev, "%s: Read status failed: %d\n",
 				__func__, error);
 			return error;
 		}
@@ -163,7 +214,7 @@ static int fpc1020_wait_for_idle(struct fpc_data *fpc)
 	}
 
 	if (status != FPC_IDLE_MASK) {
-		dev_err(&fpc->spi->dev, "%s: Failed\n", __func__);
+		dev_err(&fpc->dev, "%s: Failed\n", __func__);
 		return -1;
 	}
 
@@ -175,16 +226,16 @@ static int fpc1020_reset(struct fpc_data *fpc)
 	int error;
 
 	fpc->scratch_buf[0] = FPC_CMD_RESET;
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 1);
+	error = fpc1020_writeread(fpc, fpc->scratch_buf, 1);
 	if (error) {
-		dev_err(&fpc->spi->dev,
+		dev_err(&fpc->dev,
 			"%s: Reset cmd failed: %d\n", __func__, error);
 		return error;
 	}
 
 	error = fpc1020_wait_for_idle(fpc);
 	if (error) {
-		dev_err(&fpc->spi->dev,
+		dev_err(&fpc->dev,
 			"%s: Wait for idle failed: %d\n", __func__, error);
 		return error;
 	}
@@ -199,12 +250,12 @@ static int fpc1020_sensor_setup(struct fpc_data *fpc)
 	int i;
 
 	if (!fpc->setup_data) {
-		dev_err(&fpc->spi->dev, "%s: No setup data.\n", __func__);
+		dev_err(&fpc->dev, "%s: No setup data.\n", __func__);
 		return -1;
 	}
 
 	if (fpc->setup_data->number_of_xfers == 0) {
-		dev_err(&fpc->spi->dev, "%s: No transfers.\n", __func__);
+		dev_err(&fpc->dev, "%s: No transfers.\n", __func__);
 		return -1;
 	}
 
@@ -215,17 +266,17 @@ static int fpc1020_sensor_setup(struct fpc_data *fpc)
 	for (i = 0; i < fpc->setup_data->number_of_xfers; i++) {
 		if (fpc->setup_data->xfers[i].xfer_size > FPC_MAX_REG_SIZE) {
 			status = -1;
-			dev_err(&fpc->spi->dev,
+			dev_err(&fpc->dev,
 				"%s: Invalid setup data size\n", __func__);
 			break;
 		}
 
 		memcpy(access_bytes, fpc->setup_data->xfers[i].xfer_buf,
 			fpc->setup_data->xfers[i].xfer_size);
-		status = fpc1020_spi_writeread(fpc->spi, access_bytes,
+		status = fpc1020_writeread(fpc, access_bytes,
 			fpc->setup_data->xfers[i].xfer_size);
 		if (status) {
-			dev_err(&fpc->spi->dev, "%s: SPI transfer setup data failed: %d\n",
+			dev_err(&fpc->dev, "%s: SPI transfer setup data failed: %d\n",
 				__func__, status);
 			break;
 		}
@@ -240,9 +291,9 @@ static int fpc1020_sleep(struct fpc_data *fpc)
 	int error;
 
 	fpc->scratch_buf[0] = FPC_CMD_SLEEP;
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 1);
+	error = fpc1020_writeread(fpc, fpc->scratch_buf, 1);
 	if (error) {
-		dev_err(&fpc->spi->dev, "%s: SPI transfer failed: %d\n",
+		dev_err(&fpc->dev, "%s: SPI transfer failed: %d\n",
 			__func__, error);
 		return error;
 	}
@@ -259,9 +310,9 @@ static int fpc1020_get_finger_present(struct fpc_data *fpc,
 
 	fpc->scratch_buf[0] = FPC_REG_IRQ;
 
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 2);
+	error = fpc1020_writeread(fpc, fpc->scratch_buf, 2);
 	if (error) {
-		dev_err(&fpc->spi->dev,
+		dev_err(&fpc->dev,
 			"Failed to read finger status: %d\n", error);
 		return error;
 	}
@@ -281,7 +332,7 @@ static int fpc1020_power_on(struct fpc_data *fpc)
 
 	error = regulator_bulk_enable(ARRAY_SIZE(fpc->supplies), fpc->supplies);
 	if (error) {
-		dev_err(&fpc->spi->dev,
+		dev_err(&fpc->dev,
 			"failed to enable regulators: %d\n", error);
 		return error;
 	}
@@ -310,7 +361,10 @@ static unsigned int fpc1020_poll(struct file *filp, poll_table *wait)
 		goto out;
 	}
 
-	if (fpc1020_get_finger_present(fpc, &finger_present)) {
+	if (fpc->ec_device) {
+		finger_present = fpc->finger_event;
+		fpc->finger_event = false;
+	} else if (fpc1020_get_finger_present(fpc, &finger_present)) {
 		retval = POLLERR;
 		goto out;
 	}
@@ -373,13 +427,13 @@ static ssize_t fpc1020_read(struct file *filp, char *buf, size_t count,
 	mutex_lock(&fpc->mutex);
 
 	if (!fpc->data_available) {
-		dev_dbg(&fpc->spi->dev, "No data available to read\n");
+		dev_dbg(&fpc->dev, "No data available to read\n");
 		error = -EIO;
 		goto out;
 	}
 
 	if (count > fpc->xfer_size) {
-		dev_dbg(&fpc->spi->dev,
+		dev_dbg(&fpc->dev,
 			"Invalid read size, count %zu, have %zu\n",
 			count, fpc->xfer_size);
 		error = -EINVAL;
@@ -407,7 +461,7 @@ static ssize_t fpc1020_write(struct file *filp, const char *buf, size_t count,
 	mutex_lock(&fpc->mutex);
 
 	if (fpc->data_available) {
-		dev_dbg(&fpc->spi->dev,
+		dev_dbg(&fpc->dev,
 			"Cannot write, there is data available to read.\n");
 		error = -EBUSY;
 		goto out;
@@ -420,7 +474,7 @@ static ssize_t fpc1020_write(struct file *filp, const char *buf, size_t count,
 		goto out;
 	}
 
-	error = fpc1020_spi_writeread(fpc->spi, fpc->xfer_buf, fpc->xfer_size);
+	error = fpc1020_writeread(fpc, fpc->xfer_buf, fpc->xfer_size);
 	if (error) {
 		kfree(fpc->xfer_buf);
 		fpc->xfer_buf = NULL;
@@ -443,7 +497,7 @@ static int fpc1020_mmap_fault(struct vm_area_struct *vma, struct vm_fault *vmf)
 	mutex_lock(&fpc->mutex);
 
 	if (!fpc->setup_data) {
-		dev_err(&fpc->spi->dev, "%s: no data\n", __func__);
+		dev_err(&fpc->dev, "%s: no data\n", __func__);
 		status = -ENOMEM;
 		goto out;
 	}
@@ -505,6 +559,7 @@ static void fpc1020_free(struct device *dev)
 	struct fpc_data *fpc = container_of(dev, struct fpc_data, dev);
 
 	free_page((unsigned long)fpc->setup_data);
+	kfree(fpc->msg_buf);
 	kfree(fpc->xfer_buf);
 	kfree(fpc);
 }
@@ -517,34 +572,32 @@ static int fpc1020_get_hwid(struct fpc_data *fpc)
 	fpc->scratch_buf[1] = 0;
 	fpc->scratch_buf[2] = 0;
 
-	error = fpc1020_spi_writeread(fpc->spi, fpc->scratch_buf, 3);
+	error = fpc1020_writeread(fpc, fpc->scratch_buf, 3);
 	if (error) {
-		dev_err(&fpc->spi->dev, "%s: SPI transfer failed: %d\n",
+		dev_err(&fpc->dev, "%s: SPI transfer failed: %d\n",
 			__func__, error);
 		return error;
 	}
 
 	fpc->hwid = get_unaligned_be16(&fpc->scratch_buf[1]);
 	if (fpc->hwid == 0 || fpc->hwid == 0xffff) {
-		dev_err(&fpc->spi->dev, "invalid HWID: %#04x\n", fpc->hwid);
+		dev_err(&fpc->dev, "invalid HWID: %#04x\n", fpc->hwid);
 		return -EIO;
 	}
 
 	return 0;
 }
 
-static int fpc1020_spi_probe(struct spi_device *spi)
+static struct fpc_data *fpc1020_init_data(struct device *dev)
 {
 	struct fpc_data *fpc;
+	int error;
 	int minor;
-	int error = -1;
 
 	minor = ida_simple_get(&fpc_minor_ida, 0, 0, GFP_KERNEL);
 	if (minor < 0) {
-		error = minor;
-		dev_err(&spi->dev,
-			"failed to get a new minor number: %d\n", error);
-		return error;
+		dev_err(dev, "failed to get a new minor number: %d\n", minor);
+		return NULL;
 	}
 
 	fpc = kzalloc(sizeof(*fpc), GFP_KERNEL);
@@ -556,14 +609,47 @@ static int fpc1020_spi_probe(struct spi_device *spi)
 	dev_set_name(&fpc->dev, "fpc_sensor%d", minor);
 	fpc->dev.devt = MKDEV(fpc_major, minor);
 	fpc->dev.class = fpc_class;
-	fpc->dev.parent = &spi->dev;
+	fpc->dev.parent = dev;
 	fpc->dev.release = fpc1020_free;
 	device_initialize(&fpc->dev);
 
-	fpc->spi = spi;
 	mutex_init(&fpc->mutex);
 	init_waitqueue_head(&fpc->wait);
 	fpc->opened = false;
+	fpc->data_available = false;
+
+	cdev_init(&fpc->cdev, &fpc_fops);
+	fpc->cdev.kobj.parent = &fpc->dev.kobj;
+	error = cdev_add(&fpc->cdev, fpc->dev.devt, 1);
+	if (error)
+		goto err_free_fpc;
+
+	error = device_add(&fpc->dev);
+	if (error)
+		goto err_remove_cdev;
+
+	return fpc;
+
+err_remove_cdev:
+	cdev_del(&fpc->cdev);
+err_free_fpc:
+	put_device(&fpc->dev);
+err_free_minor:
+	ida_simple_remove(&fpc_minor_ida, minor);
+	return NULL;
+}
+
+static int fpc1020_spi_probe(struct spi_device *spi)
+{
+	struct fpc_data *fpc;
+	int error = -1;
+
+	fpc = fpc1020_init_data(&spi->dev);
+	if (!fpc)
+		return -ENOMEM;
+
+	fpc->spi = spi;
+	spi_set_drvdata(spi, fpc);
 
 	fpc->supplies[0].supply = "vdd";
 	fpc->supplies[1].supply = "vddio";
@@ -571,20 +657,20 @@ static int fpc1020_spi_probe(struct spi_device *spi)
 	error = regulator_bulk_get(&spi->dev,
 		ARRAY_SIZE(fpc->supplies), fpc->supplies);
 	if (error) {
-		dev_err(&spi->dev, "couldn't get regulators: %d\n", error);
+		dev_err(&fpc->dev, "couldn't get regulators: %d\n", error);
 		goto err_free_fpc;
 	}
 
 	fpc->reset_gpio = gpiod_get_optional(&spi->dev, "reset", GPIOD_OUT_LOW);
 	if (IS_ERR(fpc->reset_gpio)) {
 		error = PTR_ERR(fpc->reset_gpio);
-		dev_err(&spi->dev, "failed to acquire reset gpio: %d\n", error);
+		dev_err(&fpc->dev, "failed to acquire reset gpio: %d\n", error);
 		goto err_free_regulators;
 	}
 
 	error = fpc1020_power_on(fpc);
 	if (error) {
-		dev_err(&spi->dev, "failed to power on chip: %d\n", error);
+		dev_err(&fpc->dev, "failed to power on chip: %d\n", error);
 		goto err_free_gpio;
 	}
 
@@ -592,7 +678,7 @@ static int fpc1020_spi_probe(struct spi_device *spi)
 	spi->bits_per_word = 8;
 	error = spi_setup(spi);
 	if (error) {
-		dev_err(&spi->dev, "failed to set up SPI device: %d\n", error);
+		dev_err(&fpc->dev, "failed to set up SPI device: %d\n", error);
 		goto err_power_off;
 	}
 
@@ -600,41 +686,27 @@ static int fpc1020_spi_probe(struct spi_device *spi)
 	if (error)
 		goto err_power_off;
 
-	cdev_init(&fpc->cdev, &fpc_fops);
-	fpc->cdev.kobj.parent = &fpc->dev.kobj;
-	error = cdev_add(&fpc->cdev, fpc->dev.devt, 1);
-	if (error)
-		goto err_power_off;
-
-	error = device_add(&fpc->dev);
-	if (error)
-		goto err_remove_cdev;
-
 	error = request_irq(spi->irq, fpc1020_irq_handler,
-			    IRQF_TRIGGER_FALLING /* FIXME: follow DTS */,
-			    "fpc1020", fpc);
+				 IRQF_TRIGGER_FALLING /* FIXME: follow DTS */,
+				 "fpc1020", fpc);
 	if (error) {
-		dev_err(&spi->dev, "failed to request irq %d: %d",
+		dev_err(&fpc->dev, "failed to request irq %d: %d",
 			spi->irq, error);
-		goto err_device_del;
+		goto err_power_off;
 	}
-
-	fpc->data_available = false;
-
-	spi_set_drvdata(spi, fpc);
 
 	error = fpc1020_sleep(fpc);
 	if (error) {
-		dev_err(&spi->dev,
+		dev_err(&fpc->dev,
 			"failed to put device to sleep: %d\n", error);
-		goto err_device_del;
+		goto err_free_irq;
 	}
 
 	error = sysfs_create_group(&spi->dev.kobj, &fpc1020_group);
 	if (error) {
-		dev_err(&spi->dev,
+		dev_err(&fpc->dev,
 			"failed to create sysfs attributes: %d\n", error);
-		goto err_device_del;
+		goto err_free_irq;
 	}
 
 	device_init_wakeup(&spi->dev,
@@ -642,12 +714,8 @@ static int fpc1020_spi_probe(struct spi_device *spi)
 
 	return 0;
 
-err_device_del:
-	fpc->dead = true;
-	wake_up(&fpc->wait);
-	device_del(&fpc->dev);
-err_remove_cdev:
-	cdev_del(&fpc->cdev);
+err_free_irq:
+	free_irq(spi->irq, fpc);
 err_power_off:
 	regulator_bulk_disable(ARRAY_SIZE(fpc->supplies), fpc->supplies);
 err_free_gpio:
@@ -656,18 +724,20 @@ err_free_gpio:
 err_free_regulators:
 	regulator_bulk_free(ARRAY_SIZE(fpc->supplies), fpc->supplies);
 err_free_fpc:
+	fpc->dead = true;
+	wake_up(&fpc->wait);
+	device_del(&fpc->dev);
+	cdev_del(&fpc->cdev);
 	put_device(&fpc->dev);
-err_free_minor:
-	ida_simple_remove(&fpc_minor_ida, minor);
+	ida_simple_remove(&fpc_minor_ida, MINOR(fpc->dev.devt));
 	return error;
 }
 
-static int fpc1020_spi_remove(struct spi_device *spi)
+static void fpc1020_common_remove(struct fpc_data *fpc, struct device *dev)
 {
-	struct fpc_data *fpc = spi_get_drvdata(spi);
 	int minor = MINOR(fpc->dev.devt);
 
-	sysfs_remove_group(&spi->dev.kobj, &fpc1020_group);
+	sysfs_remove_group(&dev->kobj, &fpc1020_group);
 
 	/* Let userspace waiters know that device is being removed */
 	fpc->dead = true;
@@ -675,14 +745,128 @@ static int fpc1020_spi_remove(struct spi_device *spi)
 
 	device_del(&fpc->dev);
 	cdev_del(&fpc->cdev);
+	ida_simple_remove(&fpc_minor_ida, minor);
+}
+
+static int fpc1020_spi_remove(struct spi_device *spi)
+{
+	struct fpc_data *fpc = spi_get_drvdata(spi);
+
+	fpc1020_common_remove(fpc, &spi->dev);
+
+	free_irq(spi->irq, fpc);
 	regulator_bulk_disable(ARRAY_SIZE(fpc->supplies), fpc->supplies);
 	regulator_bulk_free(ARRAY_SIZE(fpc->supplies), fpc->supplies);
 	if (fpc->reset_gpio)
 		gpiod_put(fpc->reset_gpio);
 	put_device(&fpc->dev);
-	ida_simple_remove(&fpc_minor_ida, minor);
 	return 0;
 }
+
+static int fpc1020_passthru_event(struct notifier_block *nb,
+	unsigned long queued_during_suspend, void *_notify)
+{
+	struct fpc_data *fpc = container_of(nb, struct fpc_data, notifier);
+	struct cros_ec_device *ec_dev = fpc->ec_device;
+	u32 events;
+
+	if (ec_dev->event_data.event_type != EC_MKBP_EVENT_FINGERPRINT)
+		return NOTIFY_DONE;
+	if (ec_dev->event_size != sizeof(events)) {
+		dev_warn(ec_dev->dev, "Invalid event size\n");
+		return NOTIFY_DONE;
+	}
+
+	events = get_unaligned_le32(&ec_dev->event_data.data.fp_events);
+	fpc->finger_event = events & FPC_FINGER_PRESENT;
+	wake_up(&fpc->wait);
+
+	return NOTIFY_OK;
+}
+
+static int fpc1020_platform_probe(struct platform_device *pd)
+{
+	struct fpc_data *fpc;
+	int error = -1;
+	struct device *dev = &pd->dev;
+	struct cros_ec_dev *ec_dev = dev_get_drvdata(pd->dev.parent);
+	struct cros_ec_device *ec_device = ec_dev->ec_dev;
+
+	if (!ec_device) {
+		dev_err(dev, "No FP MCU device available.\n");
+		return -ENODEV;
+	}
+
+	fpc = fpc1020_init_data(&pd->dev);
+	if (!fpc)
+		return -ENOMEM;
+
+	fpc->ec_device = ec_device;
+	platform_set_drvdata(pd, fpc);
+
+	fpc->msg_buf = kzalloc(sizeof(struct cros_ec_command)
+				+ ec_device->max_request, GFP_KERNEL);
+	if (!fpc->msg_buf)
+		goto err_free_fpc;
+
+	error = fpc1020_get_hwid(fpc);
+	if (error)
+		goto err_free_fpc;
+
+	dev_info(&fpc->dev, "Using FP MCU passthru (%s)\n", dev_name(dev));
+
+	fpc->notifier.notifier_call = fpc1020_passthru_event;
+	error = blocking_notifier_chain_register(&ec_device->event_notifier,
+						 &fpc->notifier);
+	if (error < 0) {
+		dev_warn(dev, "failed to register event notifier\n");
+		goto err_free_fpc;
+	}
+
+
+	error = sysfs_create_group(&dev->kobj, &fpc1020_group);
+	if (error) {
+		dev_err(dev,
+			"failed to create sysfs attributes: %d\n", error);
+		goto err_unreg_notifier;
+	}
+
+	return 0;
+
+err_unreg_notifier:
+	blocking_notifier_chain_unregister(&fpc->ec_device->event_notifier,
+					   &fpc->notifier);
+err_free_fpc:
+	fpc->dead = true;
+	wake_up(&fpc->wait);
+	device_del(&fpc->dev);
+	cdev_del(&fpc->cdev);
+	put_device(&fpc->dev);
+	ida_simple_remove(&fpc_minor_ida, MINOR(fpc->dev.devt));
+	return error;
+}
+
+static int fpc1020_platform_remove(struct platform_device *pd)
+{
+	struct fpc_data *fpc = platform_get_drvdata(pd);
+	struct device *dev = &pd->dev;
+
+	blocking_notifier_chain_unregister(&fpc->ec_device->event_notifier,
+					   &fpc->notifier);
+	fpc1020_common_remove(fpc, dev);
+
+	put_device(&fpc->dev);
+	return 0;
+}
+
+static struct platform_driver fpc1020_platform_driver = {
+	.driver = {
+		.name = "cros-fp-fpc1020",
+	},
+	.probe = fpc1020_platform_probe,
+	.remove = fpc1020_platform_remove,
+};
+
 
 static int __maybe_unused fpc1020_suspend(struct device *dev)
 {
@@ -691,19 +875,19 @@ static int __maybe_unused fpc1020_suspend(struct device *dev)
 
 	if (device_may_wakeup(dev)) {
 		if (enable_irq_wake(spi->irq))
-			dev_err(&spi->dev, "enable_irq_wake failed\n");
+			dev_err(&fpc->dev, "enable_irq_wake failed\n");
 
 		if (fpc1020_reset(fpc))
-			dev_err(&fpc->spi->dev,
+			dev_err(&fpc->dev,
 				"%s: sensor reset failed\n", __func__);
 
 		if (fpc1020_sensor_setup(fpc))
-			dev_err(&fpc->spi->dev,
+			dev_err(&fpc->dev,
 				"%s: sensor setup failed\n", __func__);
 	}
 
 	if (fpc1020_sleep(fpc))
-		dev_warn(&spi->dev,
+		dev_warn(&fpc->dev,
 			 "failed to put device to sleep when suspending\n");
 
 	return 0;
@@ -763,8 +947,16 @@ static int __init fpc1020_init(void)
 		goto err_unregister_chrdev;
 	}
 
+	error = platform_driver_register(&fpc1020_platform_driver);
+	if (error) {
+		pr_err("failed to register FPC passthru driver: %d\n", error);
+		goto err_unregister_spi;
+	}
+
 	return 0;
 
+err_unregister_spi:
+	spi_unregister_driver(&fpc1020_spi_driver);
 err_unregister_chrdev:
 	unregister_chrdev(fpc_major, fpc_char_device_name);
 err_destroy_class:
@@ -775,6 +967,7 @@ module_init(fpc1020_init);
 
 static void __exit fpc1020_exit(void)
 {
+	platform_driver_unregister(&fpc1020_platform_driver);
 	spi_unregister_driver(&fpc1020_spi_driver);
 	unregister_chrdev(fpc_major, fpc_char_device_name);
 	class_destroy(fpc_class);
