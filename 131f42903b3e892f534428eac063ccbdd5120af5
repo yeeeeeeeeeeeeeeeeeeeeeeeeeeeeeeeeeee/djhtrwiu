@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7199dd7a_5794ee61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001027
+      },
+      "writtenOn": "2017-03-10T00:09:11Z",
+      "side": 1,
+      "message": "Please add a Signed-off-by: line",
+      "revId": "131f42903b3e892f534428eac063ccbdd5120af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
