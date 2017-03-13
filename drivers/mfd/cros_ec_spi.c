@@ -712,6 +712,8 @@ static SIMPLE_DEV_PM_OPS(cros_ec_spi_pm_ops, cros_ec_spi_suspend,
 
 static const struct of_device_id cros_ec_spi_of_match[] = {
 	{ .compatible = "google,cros-ec-spi", },
+	/* Hack to support direct connection and FP MCU with current BIOS */
+	{ .compatible = "fpc,fpc1020" },
 	{ /* sentinel */ },
 };
 MODULE_DEVICE_TABLE(of, cros_ec_spi_of_match);
