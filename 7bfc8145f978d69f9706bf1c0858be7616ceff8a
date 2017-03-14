@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cafd4eb8_97937870",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-03-14T17:09:55Z",
+      "side": 1,
+      "message": "the goal here is not to avoid updating the Coreboot now but to support both the direct connection and the MCU for now",
+      "range": {
+        "startLine": 716,
+        "startChar": 37,
+        "endLine": 716,
+        "endChar": 67
+      },
+      "revId": "7bfc8145f978d69f9706bf1c0858be7616ceff8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
