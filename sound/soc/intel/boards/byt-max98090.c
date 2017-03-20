@@ -172,12 +172,37 @@ static int byt_max98090_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static int byt_max98090_suspend(struct device *dev)
+{
+	struct snd_soc_card *card = dev_get_drvdata(dev);
+	struct byt_max98090_private *priv = snd_soc_card_get_drvdata(card);
+
+	snd_soc_jack_free_gpios(&priv->jack, ARRAY_SIZE(hs_jack_gpios),
+				hs_jack_gpios);
+	return snd_soc_suspend(dev);
+}
+
+static int byt_max98090_resume(struct device *dev)
+{
+	struct snd_soc_card *card = dev_get_drvdata(dev);
+	struct byt_max98090_private *priv = snd_soc_card_get_drvdata(card);
+
+	snd_soc_jack_add_gpiods(dev->parent, &priv->jack,
+				ARRAY_SIZE(hs_jack_gpios),
+				hs_jack_gpios);
+	return snd_soc_resume(dev);
+}
+
+static const struct dev_pm_ops byt_max98090_pm_ops = {
+        SET_SYSTEM_SLEEP_PM_OPS(byt_max98090_suspend, byt_max98090_resume)
+};
+
 static struct platform_driver byt_max98090_driver = {
 	.probe = byt_max98090_probe,
 	.remove = byt_max98090_remove,
 	.driver = {
 		.name = "byt-max98090",
-		.pm = &snd_soc_pm_ops,
+		.pm = &byt_max98090_pm_ops,
 	},
 };
 module_platform_driver(byt_max98090_driver)
