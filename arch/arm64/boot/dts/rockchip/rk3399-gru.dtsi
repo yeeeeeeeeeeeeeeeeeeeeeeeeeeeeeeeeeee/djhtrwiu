@@ -45,7 +45,7 @@
 #include <dt-bindings/input/input.h>
 #include <dt-bindings/pwm/pwm.h>
 #include "rk3399.dtsi"
-#include "rk3399-opp.dtsi"
+#include "rk3399-gru-opp.dtsi"
 
 / {
 	chosen {
@@ -555,52 +555,6 @@
 		dp_in: port {
 			/delete-node/ endpoint@1;
 		};
-	};
-};
-
-&dmc_opp_table {
-	opp03 {
-		opp-suspend;
-	};
-};
-
-/*
- * 1. Set some suspend operating points to avoid OVP in suspend
- *
- * When we go into S3 ARM Trusted Firmware will transition our PWM regulators
- * from wherever they're at back to the "default" operating point (whatever
- * voltage we get when we set the PWM pins to "input").
- *
- * This quick transition under light load has the possibility to trigger the
- * regulator "over voltage protection" (OVP).  See the "safe-fall-percent"
- * property of the regulators themselves for more details.
- *
- * To make extra certain that we don't hit this OVP at suspend time, we'll
- * transition to a voltage that's much closer to the default (~1.0 V) so that
- * there will not be a big jump.  Technically we only need to get within 200 mV
- * of the default voltage, but the speed here should be fast enough and we need
- * suspend/resume to be rock solid.
- *
- * 2. Override the "opp" table
- * To ensure that all opp frequencies are available, we must ensure the
- * opp-microvolt be greater than the regulator-min-microvolt of pwm regulator.
- */
-
-&cluster0_opp {
-	opp05 {
-		opp-suspend;
-	};
-};
-
-&cluster1_opp {
-	opp00 {
-		opp-microvolt = <800107>;
-	};
-	opp01 {
-		opp-microvolt = <800107>;
-	};
-	opp06 {
-		opp-suspend;
 	};
 };
 

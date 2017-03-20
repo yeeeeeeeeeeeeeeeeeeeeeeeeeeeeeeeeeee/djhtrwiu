@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016 Fuzhou Rockchip Electronics Co., Ltd
+ * Copyright (c) 2017 Fuzhou Rockchip Electronics Co., Ltd
  *
  * This file is dual-licensed: you can use it either under the terms
  * of the GPL or the X11 license, at your option. Note that this dual
@@ -43,36 +43,59 @@
 #include "rk3399-sched-energy.dtsi"
 
 / {
+/*
+ * 1. Set some suspend operating points to avoid OVP in suspend
+ *
+ * When we go into S3 ARM Trusted Firmware will transition our PWM regulators
+ * from wherever they're at back to the "default" operating point (whatever
+ * voltage we get when we set the PWM pins to "input").
+ *
+ * This quick transition under light load has the possibility to trigger the
+ * regulator "over voltage protection" (OVP).  See the "safe-fall-percent"
+ * property of the regulators themselves for more details.
+ *
+ * To make extra certain that we don't hit this OVP at suspend time, we'll
+ * transition to a voltage that's much closer to the default (~1.0 V) so that
+ * there will not be a big jump.  Technically we only need to get within 200 mV
+ * of the default voltage, but the speed here should be fast enough and we need
+ * suspend/resume to be rock solid.
+ *
+ * 2. Set the valid "opp" frequencies table
+ * To ensure that all opp frequencies are available, we must ensure the
+ * opp-microvolt be less than the regulator-min-microvolt of pwm regulator.
+ */
+
 	cluster0_opp: opp-table0 {
 		compatible = "operating-points-v2";
 		opp-shared;
 
-		opp00 {
+		opp00@408000000 {
 			opp-hz = /bits/ 64 <408000000>;
 			opp-microvolt = <800000>;
 			clock-latency-ns = <40000>;
 		};
-		opp01 {
+		opp@600000000 {
 			opp-hz = /bits/ 64 <600000000>;
 			opp-microvolt = <800000>;
 		};
-		opp02 {
+		opp@816000000 {
 			opp-hz = /bits/ 64 <816000000>;
 			opp-microvolt = <800000>;
 		};
-		opp03 {
+		opp@1008000000 {
 			opp-hz = /bits/ 64 <1008000000>;
 			opp-microvolt = <875000>;
 		};
-		opp04 {
+		opp@1200000000 {
 			opp-hz = /bits/ 64 <1200000000>;
 			opp-microvolt = <925000>;
 		};
-		opp05 {
+		opp@1416000000 {
 			opp-hz = /bits/ 64 <1416000000>;
 			opp-microvolt = <1050000>;
+			opp-suspend;
 		};
-		opp06 {
+		opp@1512000000 {
 			opp-hz = /bits/ 64 <1512000000>;
 			opp-microvolt = <1125000>;
 		};
@@ -82,40 +105,41 @@
 		compatible = "operating-points-v2";
 		opp-shared;
 
-		opp00 {
+		opp@408000000 {
 			opp-hz = /bits/ 64 <408000000>;
-			opp-microvolt = <800000>;
+			opp-microvolt = <800107>;
 			clock-latency-ns = <40000>;
 		};
-		opp01 {
+		opp@600000000 {
 			opp-hz = /bits/ 64 <600000000>;
-			opp-microvolt = <800000>;
+			opp-microvolt = <800107>;
 		};
-		opp02 {
+		opp@816000000 {
 			opp-hz = /bits/ 64 <816000000>;
 			opp-microvolt = <825000>;
 		};
-		opp03 {
+		opp@1008000000 {
 			opp-hz = /bits/ 64 <1008000000>;
 			opp-microvolt = <875000>;
 		};
-		opp04 {
+		opp@1200000000 {
 			opp-hz = /bits/ 64 <1200000000>;
 			opp-microvolt = <950000>;
 		};
-		opp05 {
+		opp@1416000000 {
 			opp-hz = /bits/ 64 <1416000000>;
 			opp-microvolt = <1025000>;
 		};
-		opp06 {
+		opp@1608000000 {
 			opp-hz = /bits/ 64 <1608000000>;
 			opp-microvolt = <1075000>;
+			opp-suspend;
 		};
-		opp07 {
+		opp@1800000000 {
 			opp-hz = /bits/ 64 <1800000000>;
 			opp-microvolt = <1150000>;
 		};
-		opp08 {
+		opp@2016000000 {
 			opp-hz = /bits/ 64 <2016000000>;
 			opp-microvolt = <1250000>;
 		};
@@ -124,27 +148,27 @@
 	gpu_opp_table: opp-table2 {
 		compatible = "operating-points-v2";
 
-		opp00 {
+		opp@200000000 {
 			opp-hz = /bits/ 64 <200000000>;
 			opp-microvolt = <825000>;
 		};
-		opp01 {
+		opp@297000000 {
 			opp-hz = /bits/ 64 <297000000>;
 			opp-microvolt = <850000>;
 		};
-		opp02 {
+		opp@400000000 {
 			opp-hz = /bits/ 64 <400000000>;
 			opp-microvolt = <875000>;
 		};
-		opp03 {
+		opp@500000000 {
 			opp-hz = /bits/ 64 <500000000>;
 			opp-microvolt = <900000>;
 		};
-		opp04 {
+		opp@600000000 {
 			opp-hz = /bits/ 64 <600000000>;
 			opp-microvolt = <925000>;
 		};
-		opp05 {
+		opp@800000000 {
 			opp-hz = /bits/ 64 <800000000>;
 			opp-microvolt = <1025000>;
 		};
@@ -153,21 +177,22 @@
 	dmc_opp_table: dmc_opp_table {
 		compatible = "operating-points-v2";
 
-		opp00 {
+		opp@400000000 {
 			opp-hz = /bits/ 64 <400000000>;
 			opp-microvolt = <900000>;
 		};
-		opp01 {
+		opp@666000000 {
 			opp-hz = /bits/ 64 <666000000>;
 			opp-microvolt = <900000>;
 		};
-		opp02 {
+		opp@800000000 {
 			opp-hz = /bits/ 64 <800000000>;
 			opp-microvolt = <900000>;
 		};
-		opp03 {
+		opp@928000000 {
 			opp-hz = /bits/ 64 <928000000>;
 			opp-microvolt = <925000>;
+			opp-suspend;
 		};
 	};
 };

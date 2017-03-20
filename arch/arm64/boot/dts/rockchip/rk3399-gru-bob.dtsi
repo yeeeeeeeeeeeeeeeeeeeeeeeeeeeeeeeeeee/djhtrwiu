@@ -101,11 +101,11 @@
 };
 
 &dmc_opp_table {
-	opp02 {
+	opp@800000000 {
 		opp-suspend;
 	};
 
-	/delete-node/ opp03;
+	/delete-node/ opp@928000000;
 };
 
 /*
