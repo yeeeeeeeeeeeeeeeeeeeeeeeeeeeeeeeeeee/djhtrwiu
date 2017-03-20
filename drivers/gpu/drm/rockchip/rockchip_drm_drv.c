@@ -262,9 +262,13 @@ static int rockchip_drm_load(struct drm_device *drm_dev, unsigned long flags)
 
 	rockchip_drm_mode_config_init(drm_dev);
 
+	private->debugfs_dir = debugfs_create_dir("rockchip-drm", NULL);
+	if (IS_ERR(private->debugfs_dir))
+		goto err_kthread;
+
 	ret = rockchip_drm_init_iommu(drm_dev);
 	if (ret)
-		goto err_kthread;
+		goto err_debugfs;
 
 	/* Try to bind all sub drivers. */
 	ret = component_bind_all(dev, drm_dev);
@@ -322,6 +326,8 @@ err_unbind:
 	component_unbind_all(dev, drm_dev);
 err_iommu_cleanup:
 	rockchip_iommu_cleanup(drm_dev);
+err_debugfs:
+	debugfs_remove(private->debugfs_dir);
 err_kthread:
 	kthread_stop(private->commit.thread);
 err_config_cleanup:
@@ -333,12 +339,14 @@ err_config_cleanup:
 static int rockchip_drm_unload(struct drm_device *drm_dev)
 {
 	struct device *dev = drm_dev->dev;
+	struct rockchip_drm_private *private = drm_dev->dev_private;
 
 	rockchip_drm_fbdev_fini(drm_dev);
 	drm_vblank_cleanup(drm_dev);
 	drm_kms_helper_poll_fini(drm_dev);
 	component_unbind_all(dev, drm_dev);
 	rockchip_iommu_cleanup(drm_dev);
+	debugfs_remove(private->debugfs_dir);
 	drm_mode_config_cleanup(drm_dev);
 	drm_dev->dev_private = NULL;
 

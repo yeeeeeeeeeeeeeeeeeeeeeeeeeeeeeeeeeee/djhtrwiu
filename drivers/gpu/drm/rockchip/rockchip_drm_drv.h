@@ -21,6 +21,7 @@
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_gem.h>
 
+#include <linux/debugfs.h>
 #include <linux/kthread.h>
 #include <linux/module.h>
 #include <linux/component.h>
@@ -89,6 +90,8 @@ struct rockchip_drm_private {
 	struct devfreq *devfreq;
 	struct devfreq_event_dev *devfreq_event_dev;
 	struct drm_atomic_state *state;
+
+	struct dentry *debugfs_dir;
 };
 
 uint32_t rockchip_drm_get_vblank_ns(struct drm_display_mode *mode);
