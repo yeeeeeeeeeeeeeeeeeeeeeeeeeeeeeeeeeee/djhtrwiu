@@ -22,6 +22,30 @@
       "revId": "23b6f3eeb53a8dd27c9404d4ea3d866825eff42f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2450b65b_ad5b05f8",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-03-20T19:35:44Z",
+      "side": 1,
+      "message": "Yes, I noticed when I merged the code with my local version. Nitpick but I\u0027ll send another version upstream.",
+      "parentUuid": "24fb6fa4_3a7ee0fc",
+      "range": {
+        "startLine": 1201,
+        "startChar": 0,
+        "endLine": 1201,
+        "endChar": 6
+      },
+      "revId": "23b6f3eeb53a8dd27c9404d4ea3d866825eff42f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
