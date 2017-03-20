@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24fb6fa4_3a7ee0fc",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-03-20T18:01:16Z",
+      "side": 1,
+      "message": "tiny nit here that your \"goto\" label syntax should probably have been indented by one space to match the rest of this function.",
+      "range": {
+        "startLine": 1201,
+        "startChar": 0,
+        "endLine": 1201,
+        "endChar": 6
+      },
+      "revId": "23b6f3eeb53a8dd27c9404d4ea3d866825eff42f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
