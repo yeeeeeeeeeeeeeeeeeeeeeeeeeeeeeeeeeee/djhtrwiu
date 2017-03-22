@@ -360,7 +360,7 @@ static const struct mtk_thermal_sense_point
 	},
 };
 
-static const struct mtk_svs_bank_cfg svs_bank_cfgs[MT8173_NUM_SVS_BANKS] = {
+static struct mtk_svs_bank_cfg svs_bank_cfgs[MT8173_NUM_SVS_BANKS] = {
 	[MT8173_SVS_BANK_CA53] = {
 		.dev_id = 0,
 		.vmax_uV = 1125000,
@@ -378,6 +378,16 @@ static const struct mtk_svs_bank_cfg svs_bank_cfgs[MT8173_NUM_SVS_BANKS] = {
 		.ts = MT8173_TS4
 	}
 };
+
+static int mtk_svs_get_bigcore_id(struct device_node* np)
+{
+	if (of_device_is_compatible(np, "mediatek,mt8173-thermal"))
+		return 2;	/* return cpu dev_id */
+	else if (of_device_is_compatible(np, "mediatek,mt8176-thermal"))
+		return 4;	/* return cpu dev_id */
+	else
+		return -ENODEV;
+}
 
 static struct mtk_svs_bank svs_banks[MT8173_NUM_SVS_BANKS] = {{0}};
 
@@ -1435,6 +1445,10 @@ static int mtk_thermal_probe(struct platform_device *pdev)
 		goto err_disable_clk_peri_therm;
 	}
 
+	svs_bank_cfgs[MT8173_SVS_BANK_CA72].dev_id = mtk_svs_get_bigcore_id(np);
+	if (svs_bank_cfgs[MT8173_SVS_BANK_CA72].dev_id == -ENODEV)
+		goto err_disable_clk_peri_therm;
+
 	ret = mtk_svs_probe(pdev);
 	if (ret == -EPROBE_DEFER) {
 		goto err_disable_clk_peri_therm;
@@ -1461,10 +1475,9 @@ static int mtk_thermal_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mtk_thermal_of_match[] = {
-	{
-		.compatible = "mediatek,mt8173-thermal",
-	}, {
-	},
+	{ .compatible = "mediatek,mt8173-thermal",},
+	{ .compatible = "mediatek,mt8176-thermal",},
+	{},
 };
 
 static struct platform_driver mtk_thermal_driver = {
