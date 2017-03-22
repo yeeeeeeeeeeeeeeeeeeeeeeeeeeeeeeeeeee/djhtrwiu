@@ -33,7 +33,7 @@ config GOOGLE_COREBOOT_TABLE_ACPI
 	  If unsure say N.
 
 config GOOGLE_COREBOOT_TABLE_OF
-	tristate "Coreboot Table Access - Device Tree"
+	bool "Coreboot Table Access - Device Tree"
 	depends on OF
 	select GOOGLE_COREBOOT_TABLE
 	help
