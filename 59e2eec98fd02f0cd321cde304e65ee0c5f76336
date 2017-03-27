@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94788b89_76673fb4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173-hana.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-03-27T17:41:09Z",
+      "side": 1,
+      "message": "If you really need to use Elan reset GPIO on this board we need to have more surgery in both melfas and elan drivers to avoid case when first driver initializes the device and then second driver comes and resets it. Or first driver grabs gpio, not finds the device, but in the meantime 2bd driver gets -EBUSY on gpio and does not bind to its device either.",
+      "revId": "59e2eec98fd02f0cd321cde304e65ee0c5f76336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
