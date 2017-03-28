@@ -60,6 +60,7 @@ struct gpio_desc {
 #define FLAG_OPEN_DRAIN	7	/* Gpio is open drain type */
 #define FLAG_OPEN_SOURCE 8	/* Gpio is open source type */
 #define FLAG_USED_AS_IRQ 9	/* GPIO is connected to an IRQ */
+#define FLAG_COMMITTED   10	/* GPIO is committed */
 
 #define ID_SHIFT	16	/* add new flags before this one */
 
@@ -213,6 +214,7 @@ static int gpio_ensure_requested(struct gpio_desc *desc)
 			/* lose */
 			return -EIO;
 		}
+		set_bit(FLAG_COMMITTED, &desc->flags);
 		desc_set_label(desc, "[auto]");
 		/* caller must chip->request() w/o spinlock */
 		if (chip->request)
@@ -729,10 +731,12 @@ static ssize_t export_store(struct class *class,
 		goto done;
 	}
 	status = gpiod_export(desc, true);
-	if (status < 0)
+	if (status < 0) {
 		gpiod_free(desc);
-	else
+	} else {
 		set_bit(FLAG_SYSFS, &desc->flags);
+		set_bit(FLAG_COMMITTED, &desc->flags);
+	}
 
 done:
 	if (status)
@@ -1731,13 +1735,14 @@ static int __gpiod_request(struct gpio_desc *desc, const char *label)
 	 * before IRQs are enabled, for non-sleeping (SOC) GPIOs.
 	 */
 
-	if (test_and_set_bit(FLAG_REQUESTED, &desc->flags) == 0) {
-		desc_set_label(desc, label ? : "?");
-		status = 0;
-	} else {
-		status = -EBUSY;
+	if (!test_and_set_bit(FLAG_REQUESTED, &desc->flags) == 0) {
+		status = test_bit(FLAG_COMMITTED, &desc->flags) ?
+				-EBUSY : -EPROBE_DEFER;
 		goto done;
 	}
+
+	desc_set_label(desc, label ? : "?");
+	status = 0;
 
 	if (chip->request) {
 		/* chip->request may sleep */
@@ -1791,7 +1796,17 @@ done:
 
 int gpio_request(unsigned gpio, const char *label)
 {
-	return gpiod_request(gpio_to_desc(gpio), label);
+	struct gpio_desc *desc = gpio_to_desc(gpio);
+	int err;
+
+	err = gpiod_request(desc, label);
+	if (err)
+		return err;
+
+	/* Legacy API users are expected to commit to using GPIO */
+	set_bit(FLAG_COMMITTED, &desc->flags);
+
+	return 0;
 }
 EXPORT_SYMBOL_GPL(gpio_request);
 
@@ -1820,6 +1835,7 @@ static bool __gpiod_free(struct gpio_desc *desc)
 		clear_bit(FLAG_REQUESTED, &desc->flags);
 		clear_bit(FLAG_OPEN_DRAIN, &desc->flags);
 		clear_bit(FLAG_OPEN_SOURCE, &desc->flags);
+		clear_bit(FLAG_COMMITTED, &desc->flags);
 		ret = true;
 	}
 
@@ -1857,6 +1873,9 @@ int gpio_request_one(unsigned gpio, unsigned long flags, const char *label)
 	err = gpiod_request(desc, label);
 	if (err)
 		return err;
+
+	/* Legacy API users are expected to commit to using GPIO */
+	set_bit(FLAG_COMMITTED, &desc->flags);
 
 	if (flags & GPIOF_OPEN_DRAIN)
 		set_bit(FLAG_OPEN_DRAIN, &desc->flags);
@@ -1967,10 +1986,22 @@ EXPORT_SYMBOL_GPL(gpiochip_is_requested);
  */
 int gpiochip_request_own_desc(struct gpio_desc *desc, const char *label)
 {
+	int err;
+
 	if (!desc || !desc->chip)
 		return -EINVAL;
 
-	return __gpiod_request(desc, label);
+	err = __gpiod_request(desc, label);
+	if (err)
+		return err;
+
+	/*
+	 * We do not expect several consumers to compete for this GPIO,
+	 * so commit to its use immediately.
+	 */
+	set_bit(FLAG_COMMITTED, &desc->flags);
+
+	return 0;
 }
 
 /**
@@ -2449,6 +2480,53 @@ int gpiod_cansleep(const struct gpio_desc *desc)
 }
 EXPORT_SYMBOL_GPL(gpiod_cansleep);
 
+static void __gpiod_commit_release(struct device *dev, void *res)
+{
+	/*
+	 * We have nothing to release, we only need it to be to locate
+	 * "our" devres entries.
+	 */
+}
+
+static void __gpiod_commit(struct device *dev, void *res, void *data)
+{
+	struct gpio_desc *desc = *(struct gpio_desc **)res;
+
+	set_bit(FLAG_COMMITTED, &desc->flags);
+	gpiod_dbg(desc, "committed to be used by %s %s\n",
+		  dev_driver_string(dev), dev_name(dev));
+}
+
+static int gpiod_commit_after_probe(struct device *dev, struct gpio_desc *desc)
+{
+	struct gpio_desc **ptr;
+
+	ptr = devres_alloc(__gpiod_commit_release, sizeof(*ptr), GFP_KERNEL);
+	if (!ptr)
+		return -ENOMEM;
+
+	*ptr = desc;
+	devres_add(dev, ptr);
+
+	return 0;
+}
+
+/**
+ * gpiod_commit_to_using - commit to using all GPIOs attached to a device
+ * @dev:	device owning GPIOs
+ *
+ * Iterates through devres entries for device, locates ones added by
+ * gpiod_commit_after_probe() that is being called by gpiod_get*() API,
+ * and marks them as committed. As the result, other users attempting to
+ * request GPIOs owned by the device will get -EBUSY instead of -EPROBE_DEFER.
+ */
+void gpiod_commit_to_using(struct device *dev)
+{
+	devres_for_each_res(dev, __gpiod_commit_release, NULL, NULL,
+			    __gpiod_commit, NULL);
+}
+EXPORT_SYMBOL_GPL(gpiod_commit_to_using);
+
 /**
  * gpiod_to_irq() - return the IRQ corresponding to a GPIO
  * @desc: gpio whose IRQ will be returned (already requested)
@@ -2809,6 +2887,21 @@ struct gpio_desc *__must_check gpiod_get_index(struct device *dev,
 		set_bit(FLAG_OPEN_DRAIN, &desc->flags);
 	if (flags & GPIO_OPEN_SOURCE)
 		set_bit(FLAG_OPEN_SOURCE, &desc->flags);
+
+	if (!dev || device_is_bound(dev)) {
+		/*
+		 * If we happen to request GPIO after probing has been
+		 * done and device is bound ot a driver, we are
+		 * committing to using GPIO immediately.
+		 */
+		set_bit(FLAG_COMMITTED, &desc->flags);
+	} else {
+		status = gpiod_commit_after_probe(dev, desc);
+		if (status < 0) {
+			gpiod_put(desc);
+			return ERR_PTR(status);
+		}
+	}
 
 	return desc;
 }

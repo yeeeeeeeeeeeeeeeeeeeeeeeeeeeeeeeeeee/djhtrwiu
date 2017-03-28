@@ -25,6 +25,7 @@
 #include <linux/async.h>
 #include <linux/pm_runtime.h>
 #include <linux/pinctrl/devinfo.h>
+#include <linux/gpio/consumer.h>
 #include <linux/of_iommu.h>
 
 #include "base.h"
@@ -314,6 +315,7 @@ static int really_probe(struct device *dev, struct device_driver *drv)
 	}
 
 	pinctrl_init_done(dev);
+	gpiod_commit_to_using(dev);
 
 	driver_bound(dev);
 	ret = 1;

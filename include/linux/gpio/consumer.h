@@ -60,6 +60,7 @@ int gpiod_to_irq(const struct gpio_desc *desc);
 struct gpio_desc *gpio_to_desc(unsigned gpio);
 int desc_to_gpio(const struct gpio_desc *desc);
 
+void gpiod_commit_to_using(struct device *dev);
 #else /* CONFIG_GPIOLIB */
 
 static inline struct gpio_desc *__must_check gpiod_get(struct device *dev,
@@ -213,6 +214,9 @@ static inline int desc_to_gpio(const struct gpio_desc *desc)
 	return -EINVAL;
 }
 
+static inline void gpiod_commit_to_using(struct device *dev)
+{
+}
 
 #endif /* CONFIG_GPIOLIB */
 
