@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a3212a3_606d1d60",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 13837,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-04-06T18:40:07Z",
+      "side": 1,
+      "message": "Nit: to clearly flag this non-upstream, CHROMIUM specific implementation in the logs, change debug message to:\n\n  \"CHV cursor C not allowed to straddle the left screen edge, clipping\\n\"\n\n(Just a nit, don\u0027t upload a new revision just for this)",
+      "revId": "46530d362104e9538e12a3afc49d40e1db4cdf49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
