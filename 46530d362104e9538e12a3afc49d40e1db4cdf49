@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "04e445fd_6a0e40a2",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 13757,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2017-04-06T20:39:16Z",
+      "side": 1,
+      "message": "Sorry for my ignorance, just to confirm that ioremap_wc will always be successful here?",
+      "range": {
+        "startLine": 13757,
+        "startChar": 7,
+        "endLine": 13757,
+        "endChar": 17
+      },
+      "revId": "46530d362104e9538e12a3afc49d40e1db4cdf49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83ca45af_7440b8cf",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 13762,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2017-04-06T20:39:16Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 13762,
+        "startChar": 7,
+        "endLine": 13762,
+        "endChar": 17
+      },
+      "revId": "46530d362104e9538e12a3afc49d40e1db4cdf49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a3212a3_606d1d60",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 25
