@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eec7eb40_77fb5d04",
+        "filename": "drivers/pinctrl/intel/pinctrl-broxton.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-04-08T20:58:18Z",
+      "side": 1,
+      "message": "Just annotate this as a hack that needs to be backed out in the future? Also, how many platforms are utilizing pinctrl-broxton? apollolake? and geminilake in the future? \n\nThis function is enabling wake sources for *all* pinctrl probes? I assume the issue is that you\u0027re enabling wakes for every device which has an irq that hits this function? I think the fallout and implications of this patch should be elaborated upon in the commit description as well as the assumptions you are making which allows this to be an intermediate fix until a real solution is put in place.",
+      "revId": "f831493f05df6dfb6a8016b3c937b1207d976519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
