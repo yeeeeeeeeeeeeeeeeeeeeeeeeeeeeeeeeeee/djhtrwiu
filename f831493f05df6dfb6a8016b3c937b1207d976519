@@ -16,6 +16,24 @@
       "revId": "f831493f05df6dfb6a8016b3c937b1207d976519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5afeb0b8_e2a237ed",
+        "filename": "drivers/pinctrl/intel/pinctrl-broxton.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1127724
+      },
+      "writtenOn": "2017-04-09T15:31:07Z",
+      "side": 1,
+      "message": "\u003e Just annotate this as a hack that needs to be backed out in the\n \u003e future?\n\nI\u0027ll correct the comments. \n \u003eAlso, how many platforms are utilizing pinctrl-broxton?\n \u003e apollolake? and geminilake in the future?\nApollolake and geminilake utilizes the pinctrl-broxton driver. \n\u003e \n \u003e This function is enabling wake sources for *all* pinctrl probes? I\n \u003e assume the issue is that you\u0027re enabling wakes for every device\n \u003e which has an irq that hits this function?\n\nThat is correct. but not many gpio irq\u0027s enabled. currently I see only sdcard pin is utilizing it. I\u0027ll definitely verify the side effects of this change. \n \n \u003eI think the fallout and\n \u003e implications of this patch should be elaborated upon in the commit\n \u003e description as well as the assumptions you are making which allows\n \u003e this to be an intermediate fix until a real solution is put in\n \u003e place.\n\nSure. I\u0027ll elaborate the comment section and removal of it once the real fix in place.",
+      "parentUuid": "eec7eb40_77fb5d04",
+      "revId": "f831493f05df6dfb6a8016b3c937b1207d976519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
