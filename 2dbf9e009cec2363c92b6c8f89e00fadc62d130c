@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd38b6ff_ac56c1aa",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2017-04-13T03:33:52Z",
+      "side": 1,
+      "message": "I think this is a mistake in the long term and will continue causing grief.",
+      "revId": "2dbf9e009cec2363c92b6c8f89e00fadc62d130c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
