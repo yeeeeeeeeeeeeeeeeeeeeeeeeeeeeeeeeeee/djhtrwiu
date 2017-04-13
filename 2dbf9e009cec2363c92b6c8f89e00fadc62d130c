@@ -16,6 +16,24 @@
       "revId": "2dbf9e009cec2363c92b6c8f89e00fadc62d130c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2df3ba0e_c9fce68c",
+        "filename": "drivers/net/wireless/marvell/mwifiex/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-04-13T03:47:36Z",
+      "side": 1,
+      "message": "Agreed. I actually have WIP work queued up for preventing freeing the \u0027adapter\u0027 ever (at least, until remove()). Among other things, this can help us recover even when the firmware fails to load -- we can have a chance to force a reset if we want. Also, I think there\u0027s more stuff I want to move out of the \u0027card\u0027 structure and into the common \u0027adapter\u0027 structure (and therefore into the common code).",
+      "parentUuid": "cd38b6ff_ac56c1aa",
+      "revId": "2dbf9e009cec2363c92b6c8f89e00fadc62d130c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
