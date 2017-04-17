@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "128bbcb8_7faf5924",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2017-04-17T19:19:51Z",
+      "side": 1,
+      "message": "I still don\u0027t see any mention of this patch sets all IRQs as wake sources by default.",
+      "revId": "3e413cff83ff7bffcf5e8052af31e61afd9ea9a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
