@@ -78,6 +78,10 @@ SYSCALL_DEFINE6(mmap, unsigned long, addr, unsigned long, len,
 
 	error = sys_mmap_pgoff(addr, len, prot, flags, fd, off >> PAGE_SHIFT);
 out:
+	if (error == -EINVAL) {
+		printk(KERN_ERR
+			"dma-buf-mmap: mmap syscall returning EINVAL.\n");
+	}
 	return error;
 }
 
