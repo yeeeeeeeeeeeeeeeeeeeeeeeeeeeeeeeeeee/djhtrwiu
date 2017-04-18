@@ -13,6 +13,7 @@
  */
 
 #include <linux/clk.h>
+#include <linux/delay.h>
 #include <linux/devfreq.h>
 #include <linux/devfreq-event.h>
 #include <linux/kernel.h>
@@ -284,11 +285,16 @@ static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 	struct rockchip_dfi *info = data;
 	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&info->edev->dev);
 	struct devfreq *devfreq = dmcfreq->devfreq;
+	int ret;
 
 	mutex_lock(&devfreq->lock);
 	if (info->enabled)
-		update_devfreq(devfreq);
+		ret = update_devfreq(devfreq);
 	mutex_unlock(&devfreq->lock);
+
+	/* Avoid busy calling update_devfreq when it failed */
+	if (ret < 0)
+		msleep(10);
 
 	return IRQ_HANDLED;
 }
