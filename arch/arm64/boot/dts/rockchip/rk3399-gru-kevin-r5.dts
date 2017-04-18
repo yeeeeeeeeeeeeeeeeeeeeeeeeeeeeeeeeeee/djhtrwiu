@@ -72,3 +72,9 @@
 	regulator-min-microvolt = <800000>;
 	regulator-max-microvolt = <1500000>;
 };
+
+&dmc_opp_table {
+	opp03 {
+		opp-microvolt = <925000>;
+	};
+};

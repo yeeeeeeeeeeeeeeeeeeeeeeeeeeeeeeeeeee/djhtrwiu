@@ -60,3 +60,9 @@
 	rockchip,sr_idle_dis_freq = <800000000>;
 	rockchip,sr_mc_gate_idle_dis_freq = <800000000>;
 };
+
+&dmc_opp_table {
+	opp03 {
+		opp-microvolt = <925000>;
+	};
+};
