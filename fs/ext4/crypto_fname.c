@@ -315,7 +315,7 @@ int _ext4_fname_disk_to_usr(struct inode *inode,
 			    struct ext4_str *oname)
 {
 	char buf[24];
-	int ret;
+	int ret, i;
 
 	if (iname->len < 3) {
 		/*Check for . and .. */
@@ -343,7 +343,9 @@ int _ext4_fname_disk_to_usr(struct inode *inode,
 		memcpy(buf+4, &hinfo->minor_hash, 4);
 	} else
 		memset(buf, 0, 8);
-	memcpy(buf + 8, iname->name + iname->len - 16, 16);
+	memset(buf + 8, 0, 16);
+	for (i = 0; i < iname->len; ++i)
+		buf[8 + (i % 16)] ^= iname->name[i];
 	oname->name[0] = '_';
 	ret = digest_encode(buf, 24, oname->name+1);
 	oname->len = ret + 1;
