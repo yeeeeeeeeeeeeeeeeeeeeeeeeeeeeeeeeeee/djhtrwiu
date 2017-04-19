@@ -197,6 +197,18 @@ ap_i2c_cam: &i2c2 {
 	status = "disabled";
 };
 
+/* Workaround for current Scarlet hardware issues. */
+
+&dmc {
+	rockchip,pd_idle_dis_freq = <800000000>;
+	rockchip,sr_idle_dis_freq = <800000000>;
+	rockchip,sr_mc_gate_idle_dis_freq = <800000000>;
+};
+
+&ppvar_centerlogic {
+	regulator-microvolt-offset = <50000>;
+};
+
 /* PINCTRL: always below everything else */
 
 &pinctrl {
