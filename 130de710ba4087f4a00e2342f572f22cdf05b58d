@@ -46,6 +46,29 @@
       "revId": "130de710ba4087f4a00e2342f572f22cdf05b58d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcdc4aa7_88fa6de6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-04-21T03:37:31Z",
+      "side": 1,
+      "message": "Add it above this line, alphabetically after other \"mediatek,\" properties.",
+      "range": {
+        "startLine": 731,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 40
+      },
+      "revId": "130de710ba4087f4a00e2342f572f22cdf05b58d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
