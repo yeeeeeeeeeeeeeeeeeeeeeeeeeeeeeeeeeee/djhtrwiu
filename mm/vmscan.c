@@ -229,14 +229,15 @@ unsigned long zone_reclaimable_pages(struct zone *zone)
 
 unsigned long pgdat_reclaimable_pages(struct pglist_data *pgdat)
 {
-	unsigned long pages_min;
+	u64 pages_min = min_filelist_kbytes >> (PAGE_SHIFT - 10);
 	unsigned long nr;
 
 	nr = node_page_state_snapshot(pgdat, NR_ACTIVE_FILE) +
 	     node_page_state_snapshot(pgdat, NR_INACTIVE_FILE) +
 	     node_page_state_snapshot(pgdat, NR_ISOLATED_FILE);
 
-	pages_min = min_filelist_kbytes >> (PAGE_SHIFT - 10);
+	pages_min *= zone->managed_pages;
+	do_div(pages_min, totalram_pages);
 	if (nr < pages_min)
 		nr = 0;
 
@@ -2235,11 +2236,14 @@ static int file_is_low(struct lruvec *lruvec, struct scan_control *sc)
 	unsigned long pages_min, active, inactive;
 	enum lru_list inactive_lru = LRU_FILE;
 	enum lru_list active_lru = LRU_FILE + LRU_ACTIVE;
+	u64 pages_min = min_filelist_kbytes >> (PAGE_SHIFT - 10);
 
 	if (!mem_cgroup_disabled())
 		return false;
 
-	pages_min = min_filelist_kbytes >> (PAGE_SHIFT - 10);
+	pages_min *= zone->managed_pages;
+	do_div(pages_min, totalram_pages);
+
 	inactive = lruvec_lru_size(lruvec, inactive_lru, sc->reclaim_idx);
 	active = lruvec_lru_size(lruvec, active_lru, sc->reclaim_idx);
 
