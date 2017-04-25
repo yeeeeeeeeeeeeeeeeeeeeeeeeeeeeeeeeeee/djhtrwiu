@@ -22,6 +22,30 @@
       "revId": "a0604c3828510161f9d273fd64b869fe7559c995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f6c32b_0fcfefd9",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2017-04-25T19:43:41Z",
+      "side": 1,
+      "message": "The touchpad itself has a change to be described as an i2c-hid device:  https://chromium-review.googlesource.com/#/c/486440/\n\nThis would allow for updates and such, but I\u0027m not sure how these drivers interact safely..",
+      "parentUuid": "caf1b0b5_d42a892a",
+      "range": {
+        "startLine": 461,
+        "startChar": 1,
+        "endLine": 468,
+        "endChar": 2
+      },
+      "revId": "a0604c3828510161f9d273fd64b869fe7559c995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
