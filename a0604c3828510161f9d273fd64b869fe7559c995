@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caf1b0b5_d42a892a",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-04-25T06:00:59Z",
+      "side": 1,
+      "message": "I am wondering if this should be instantiated as a separate device provided by the BIOS ACPI tables or just as a feature here. I know that is what we are doing for the fingerprint MCU above, but it might make sense to instantiate both as separate devices provided by ACPI tables. +Duncan.",
+      "range": {
+        "startLine": 461,
+        "startChar": 1,
+        "endLine": 468,
+        "endChar": 2
+      },
+      "revId": "a0604c3828510161f9d273fd64b869fe7559c995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
