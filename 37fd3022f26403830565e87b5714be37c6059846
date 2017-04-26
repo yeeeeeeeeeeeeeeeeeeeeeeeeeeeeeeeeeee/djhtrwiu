@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9b991c9_b48d325a",
+        "filename": "drivers/mfd/cros_ec_spi.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2017-04-26T14:56:09Z",
+      "side": 1,
+      "message": "I checked with Duncan, we are going to add a cros-ec-spi ID rather this hack.",
+      "range": {
+        "startLine": 715,
+        "startChar": 0,
+        "endLine": 716,
+        "endChar": 33
+      },
+      "revId": "37fd3022f26403830565e87b5714be37c6059846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
