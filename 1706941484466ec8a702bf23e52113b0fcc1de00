@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6794ed0b_7c553083",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1112153
+      },
+      "writtenOn": "2017-05-02T21:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b39168_8d7e596d",
+      "range": {
+        "startLine": 30,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "1706941484466ec8a702bf23e52113b0fcc1de00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51388279_4ca5f4cb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "1706941484466ec8a702bf23e52113b0fcc1de00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9cd0b3b_7517e6c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1112153
+      },
+      "writtenOn": "2017-05-02T21:39:43Z",
+      "side": 1,
+      "message": "Done. yes, I was worry about it. Thank you for clarifying.",
+      "parentUuid": "51388279_4ca5f4cb",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "1706941484466ec8a702bf23e52113b0fcc1de00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
