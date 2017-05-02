@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7607918b_73fed15f",
+        "filename": "drivers/gpu/drm/i915/i915_gem.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-05-02T03:38:40Z",
+      "side": 0,
+      "message": "can you do a proper backport? The original patch removes the curly braces",
+      "revId": "08884bd105d6bb9e57dd95db7f7b4f87ad9c9e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
