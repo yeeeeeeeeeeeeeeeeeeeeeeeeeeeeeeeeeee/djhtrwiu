@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53b39168_8d7e596d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2017-05-02T17:53:21Z",
+      "side": 1,
+      "message": "doesn\u0027t",
+      "range": {
+        "startLine": 30,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "1706941484466ec8a702bf23e52113b0fcc1de00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51388279_4ca5f4cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1149774
+      },
+      "writtenOn": "2017-05-02T17:53:21Z",
+      "side": 1,
+      "message": "You typically don\u0027t include your message in the original message.  You can add this comment after the \"cherry-picked from commit\" message in another section callled conflicts\n\n[Conflicts] This backport doensn\u0027t care of GGTT, because v3.8 doesn\u0027t have any\ncode about GGTT",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "1706941484466ec8a702bf23e52113b0fcc1de00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
