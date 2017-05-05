@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38d5207b_84f2e592",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-05T02:39:51Z",
+      "side": 1,
+      "message": "not always 60.  It is only 60 when vrefresh is 60 Hz.\n\nIn other words, this must be derived from the pixelclock.",
+      "range": {
+        "startLine": 323,
+        "startChar": 53,
+        "endLine": 323,
+        "endChar": 55
+      },
+      "revId": "9cd5c846af24655128ef0be58c5e9dc1e52db1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "317aa052_2401a60a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-05T02:39:51Z",
+      "side": 1,
+      "message": "remove this change",
+      "revId": "9cd5c846af24655128ef0be58c5e9dc1e52db1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60c41e15_fc39c115",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-05T02:39:51Z",
+      "side": 1,
+      "message": "remove this change",
+      "revId": "9cd5c846af24655128ef0be58c5e9dc1e52db1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f2ad747_3347db80",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-05T02:39:51Z",
+      "side": 1,
+      "message": "move all of these whitespace fix-ups to a separate patch.",
+      "range": {
+        "startLine": 722,
+        "startChar": 5,
+        "endLine": 722,
+        "endChar": 7
+      },
+      "revId": "9cd5c846af24655128ef0be58c5e9dc1e52db1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18a72d40_1f6f9e65",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-05T02:39:51Z",
+      "side": 1,
+      "message": "Hmm.  For dual-DSI I thought only hactive would be halved, but hblank (hbp + hs + hfp) would still be the same.\n\nIn any case, I am worried that if we do it like this all of these /2 are likely to cause rounding errors when these small numbers are odd.  I think we should try to keep htotal constant.",
+      "range": {
+        "startLine": 793,
+        "startChar": 0,
+        "endLine": 796,
+        "endChar": 25
+      },
+      "revId": "9cd5c846af24655128ef0be58c5e9dc1e52db1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
