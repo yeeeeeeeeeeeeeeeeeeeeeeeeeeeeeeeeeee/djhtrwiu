@@ -103,79 +103,23 @@ IMG_EXPORT void PVRSRVDeviceMemCopy(
         const void* pvSrc,
         size_t uiSize)
 {
-	/* Use volatile to avoid compiler optimisations */
-	volatile IMG_BYTE * pbySrc = (IMG_BYTE*)pvSrc;
-	volatile IMG_BYTE * pbyDst = (IMG_BYTE*)pvDst;
-	size_t uiTailSize = uiSize;
-
-	/* If both pointers have same alignment we can optimise. */
-	if (((uintptr_t)pbySrc & PVRSRV_MEM_XBIT_ALIGN_MASK)
-	        == ((uintptr_t)pbyDst & PVRSRV_MEM_XBIT_ALIGN_MASK))
-	{
-		size_t uiAlignedSize;
-		IMG_UINT uiHeadSize;
-
-		uiHeadSize = (sizeof(void *)
-		        - ((uintptr_t)pbySrc & PVRSRV_MEM_XBIT_ALIGN_MASK))
-		        & PVRSRV_MEM_XBIT_ALIGN_MASK;
-
-		/* For 64bit aligned pointers we will almost always (not if uiSize is 0)
-		 * go in and use memcpy if the size is large enough. For other aligned
-		 * pointers if size is large enough we will copy first few bytes to
-		 * align those pointers to 64bit then use memcpy and after that copy
-		 * remaining bytes.
-		 * If uiSize is less then uiHeadSize we will skip to byte-by-byte
-		 * copy since we can't use memcpy in such case. */
-		if (uiSize > uiHeadSize)
-		{
-			uiSize -= uiHeadSize;
-			uiTailSize = uiSize & PVRSRV_MEM_XBIT_ALIGN_MASK;
-			uiAlignedSize = uiSize - uiTailSize;
-
-			/* Copy few leading bytes to align pointer to 64bit boundary. */
-			while (uiHeadSize--)
-			{
-				*pbyDst++ = *pbySrc++;
-			}
-
-			/* here pointers are already 64bit aligned so we can use memcpy. */
-			memcpy((void*)pbyDst, (void*)pbySrc, uiAlignedSize);
-
-			/* skip over copied data */
-			pbyDst += uiAlignedSize;
-			pbySrc += uiAlignedSize;
-		}
-	}
-	/* If pointers are 32bit aligned but not aligned in relation to each
-	 * other.*/
-	else if ((((uintptr_t)pbySrc | (uintptr_t)pbyDst)
-	        & PVRSRV_MEM_32BIT_ALIGN_MASK) == 0)
-	{
-		volatile IMG_UINT32 * pui32Src = (IMG_UINT32*)pbySrc;
-		volatile IMG_UINT32 * pui32Dst = (IMG_UINT32*)pbyDst;
-		size_t uiAlignedSize;
-
-		uiTailSize = uiSize & PVRSRV_MEM_32BIT_ALIGN_MASK;
-		uiAlignedSize = uiSize - uiTailSize;
-
-		/* do the 4 byte copy */
-		uiSize = uiSize >> 2;
-		while (uiSize--)
-		{
-			*pui32Dst++ = *pui32Src++;
-		}
-
-		pbyDst += uiAlignedSize;
-		pbySrc += uiAlignedSize;
+	struct page *pg = virt_to_page(pvSrc);
+	if (!pg) {
+		printk("MKA: could not get page for %p\n", pvSrc);
+		return;
 	}
 
-	/* Copy either remaining memory if optimisation was performed but
-	 * size was not aligned or all memory if we need to. */
-	while (uiTailSize--)
-	{
-		*pbyDst++ = *pbySrc++;
-	}
+	/*
+	if (PageUncached(pg))
+		printk("MKA: io => mem (%p => %p)\n", pvSrc, pvDst);
+	else
+		printk("MKA: mem => io (%p => %p)\n", pvSrc, pvDst);
+	*/
 
+	if (PageUncached(pg))
+		memcpy_fromio((void*)pvDst, (void*)pvSrc, uiSize);
+	else
+		memcpy_toio((void*)pvDst, (void*)pvSrc, uiSize);
 }
 
 /******************************************************************************
@@ -197,65 +141,7 @@ IMG_EXPORT void PVRSRVDeviceMemSet(
         IMG_UINT8 ui8Value,
         size_t uiSize)
 {
-	/* Use volatile to avoid compiler optimisations */
-	volatile IMG_BYTE * pbyDst = (IMG_BYTE*)pvDest;
-	static IMG_BYTE gZeroBuf[ZERO_BUF_SIZE] PVRSRV_MEM_ALIGN = { 0 };
-
-	/* Run workaround if one of the address or size is not aligned, or
-	 * we are zeroing */
-	if ((ui8Value == 0) || ((((size_t)pbyDst | uiSize) & PVRSRV_MEM_XBIT_ALIGN_MASK) != 0))
-	{
-		IMG_UINT32 uiTailSize;
-
-		/* Buffer address unaligned */
-		if ((size_t)pbyDst & PVRSRV_MEM_XBIT_ALIGN_MASK)
-		{
-			/* Increment the buffer pointer */
-			for (; uiSize > 0 && ((size_t)pbyDst & PVRSRV_MEM_XBIT_ALIGN_MASK); uiSize--)
-			{
-				*pbyDst++ = ui8Value;
-			}
-			/* Did loop stop because size is zero? */
-			if (uiSize == 0) return;
-		}
-
-		/* Set the remaining part of the buffer */
-		if (ui8Value)
-		{
-			/* Non-zero set */
-			uiTailSize = (uiSize & PVRSRV_MEM_XBIT_ALIGN_MASK);
-
-			memset((void*) pbyDst, (IMG_INT) ui8Value, (size_t) uiSize-uiTailSize);
-			pbyDst += uiSize-uiTailSize;
-		}
-		else
-		{
-			/* Zero set */
-			uiTailSize = (uiSize & PVRSRV_MEM_XBIT_ALIGN_MASK);
-			uiSize -= uiTailSize;
-
-			while (uiSize > 1024)
-			{
-				memcpy((void*) pbyDst, gZeroBuf, (size_t) ZERO_BUF_SIZE);
-				pbyDst +=ZERO_BUF_SIZE;
-				uiSize -= ZERO_BUF_SIZE;
-			}
-			memcpy((void*) pbyDst, gZeroBuf, (size_t) uiSize);
-			pbyDst += uiSize;
-		}
-
-		/* Handle any tail bytes, loop skipped in tail is 0 */
-		for (; uiTailSize > 0; uiTailSize--)
-		{
-			*pbyDst++ = ui8Value;
-		}
-	}
-	/* Alignment fine, non-zero set, no need to work around device memory
-	 * use with ARM64 libc */
-	else
-	{
-		memset(pvDest, (IMG_INT) ui8Value, (size_t) uiSize);
-	}
+	memset_io(pvDest, (IMG_INT) ui8Value, (size_t) uiSize);
 }
 
 #else /* (defined(__arm64__) || defined(__aarch64__) || defined (PVRSRV_DEVMEM_TEST_SAFE_MEMSETCPY)) && !defined(__QNXNTO__) */
