@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0998aaeb_2c4ace66",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-10T10:37:15Z",
+      "side": 1,
+      "message": "just add another line:\n\nu32 overhead_cycles, overhead_bits;",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 5
+      },
+      "revId": "9cd5c846af24655128ef0be58c5e9dc1e52db1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38d5207b_84f2e592",
         "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
         "patchSetId": 2
