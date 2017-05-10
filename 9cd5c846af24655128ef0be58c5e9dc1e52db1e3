@@ -48,6 +48,52 @@
     },
     {
       "key": {
+        "uuid": "bb5832c3_f73f71a9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-10T14:09:31Z",
+      "side": 1,
+      "message": "Isn\u0027t this only true when doing dual-dsi?\n\nBesides, didn\u0027t we already do this on line 793:\n\n  dsi-\u003evm.hactive /\u003d 2;",
+      "range": {
+        "startLine": 461,
+        "startChar": 1,
+        "endLine": 461,
+        "endChar": 12
+      },
+      "revId": "9cd5c846af24655128ef0be58c5e9dc1e52db1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cec5b4be_e015d52a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-10T14:09:31Z",
+      "side": 1,
+      "message": "Can we actually use DSI_HSTX_CKL_WC_AUTO instead of computing this manually?",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 44
+      },
+      "revId": "9cd5c846af24655128ef0be58c5e9dc1e52db1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "317aa052_2401a60a",
         "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
         "patchSetId": 2
@@ -116,6 +162,30 @@
       "writtenOn": "2017-05-05T02:39:51Z",
       "side": 1,
       "message": "Hmm.  For dual-DSI I thought only hactive would be halved, but hblank (hbp + hs + hfp) would still be the same.\n\nIn any case, I am worried that if we do it like this all of these /2 are likely to cause rounding errors when these small numbers are odd.  I think we should try to keep htotal constant.",
+      "range": {
+        "startLine": 793,
+        "startChar": 0,
+        "endLine": 796,
+        "endChar": 25
+      },
+      "revId": "9cd5c846af24655128ef0be58c5e9dc1e52db1e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "623a6ee2_b9295284",
+        "filename": "drivers/gpu/drm/mediatek/mtk_dsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-05-10T14:09:31Z",
+      "side": 1,
+      "message": "I think you can remove the vtotal computation in mtk_dsi_poweron by just including this here:\n\n  dsi-\u003evm.pixelclock /\u003d 2;",
+      "parentUuid": "18a72d40_1f6f9e65",
       "range": {
         "startLine": 793,
         "startChar": 0,
