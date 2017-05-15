@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48d46418_f1a44d41",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-05-15T18:15:23Z",
+      "side": 1,
+      "message": "Looks like this is where the unfortunate conflict was for revision 25...",
+      "revId": "bbe14ad0d66305a669117a857a0c7cca5eee412b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
