@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17731c3d_b72d14cf",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 13757,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-05-15T14:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e445fd_6a0e40a2",
+      "range": {
+        "startLine": 13757,
+        "startChar": 7,
+        "endLine": 13757,
+        "endChar": 17
+      },
+      "revId": "46530d362104e9538e12a3afc49d40e1db4cdf49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83ca45af_7440b8cf",
         "filename": "drivers/gpu/drm/i915/intel_display.c",
         "patchSetId": 25
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-06T20:39:16Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 13762,
+        "startChar": 7,
+        "endLine": 13762,
+        "endChar": 17
+      },
+      "revId": "46530d362104e9538e12a3afc49d40e1db4cdf49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a257bcd_0c3b4a56",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 13762,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-05-15T14:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83ca45af_7440b8cf",
       "range": {
         "startLine": 13762,
         "startChar": 7,
@@ -62,6 +110,24 @@
       "revId": "46530d362104e9538e12a3afc49d40e1db4cdf49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "064571c2_ef837ab9",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 13837,
+      "author": {
+        "id": 1130119
+      },
+      "writtenOn": "2017-05-15T14:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a3212a3_606d1d60",
+      "revId": "46530d362104e9538e12a3afc49d40e1db4cdf49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
