@@ -726,11 +726,6 @@ static bool gen8_ppgtt_clear_pt(struct i915_address_space *vm,
 
 	bitmap_clear(pt->used_ptes, pte, num_entries);
 
-	if (bitmap_empty(pt->used_ptes, GEN8_PTES)) {
-		free_pt(vm->i915, pt);
-		return true;
-	}
-
 	pt_vaddr = kmap_px(pt);
 
 	while (pte < pte_end)
@@ -768,11 +763,6 @@ static bool gen8_ppgtt_clear_pd(struct i915_address_space *vm,
 		}
 	}
 
-	if (bitmap_empty(pd->used_pdes, I915_PDES)) {
-		free_pd(vm->i915, pd);
-		return true;
-	}
-
 	return false;
 }
 
@@ -807,12 +797,6 @@ static bool gen8_ppgtt_clear_pdp(struct i915_address_space *vm,
 	}
 
 	mark_tlbs_dirty(ppgtt);
-
-	if (USES_FULL_48BIT_PPGTT(dev_priv) &&
-	    bitmap_empty(pdp->used_pdpes, I915_PDPES_PER_PDP(dev_priv))) {
-		free_pdp(dev_priv, pdp);
-		return true;
-	}
 
 	return false;
 }
