@@ -862,6 +862,11 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 				      unsigned long *ret_nr_congested,
 				      unsigned long *ret_nr_writeback,
 				      unsigned long *ret_nr_immediate,
+                                      unsigned long *ret_nr_activate,
+                                      unsigned long *ret_nr_ref_keep,
+                                      unsigned long *ret_nr_unmap_fail,
+                                      unsigned long *ret_nr_swap_again,
+                                      unsigned long *ret_nr_swap_mlock,
 				      bool force_reclaim)
 {
 	LIST_HEAD(ret_pages);
@@ -873,6 +878,10 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 	unsigned long nr_reclaimed = 0;
 	unsigned long nr_writeback = 0;
 	unsigned long nr_immediate = 0;
+        unsigned long nr_ref_keep = 0;
+        unsigned long nr_unmap_fail = 0;
+        unsigned long nr_swap_again = 0;
+        unsigned long nr_swap_mlock = 0;
 
 	cond_resched();
 
@@ -1010,6 +1019,7 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 		case PAGEREF_ACTIVATE:
 			goto activate_locked;
 		case PAGEREF_KEEP:
+                        ++nr_ref_keep;
 			goto keep_locked;
 		case PAGEREF_RECLAIM:
 		case PAGEREF_RECLAIM_CLEAN:
@@ -1038,10 +1048,13 @@ static unsigned long shrink_page_list(struct list_head *page_list,
 		if (page_mapped(page) && mapping) {
 			switch (try_to_unmap(page, ttu_flags)) {
 			case SWAP_FAIL:
+                                nr_unmap_fail++;
 				goto activate_locked;
 			case SWAP_AGAIN:
+                                nr_swap_again++;
 				goto keep_locked;
 			case SWAP_MLOCK:
+                                nr_swap_mlock++;
 				goto cull_mlocked;
 			case SWAP_SUCCESS:
 				; /* try to free the page below */
@@ -1197,6 +1210,11 @@ keep:
 	*ret_nr_unqueued_dirty += nr_unqueued_dirty;
 	*ret_nr_writeback += nr_writeback;
 	*ret_nr_immediate += nr_immediate;
+        *ret_nr_activate = pgactivate;
+        *ret_nr_ref_keep = nr_ref_keep;
+        *ret_nr_unmap_fail = nr_unmap_fail;
+        *ret_nr_swap_again = nr_swap_again;
+        *ret_nr_swap_mlock = nr_swap_mlock;
 	return nr_reclaimed;
 }
 
@@ -1208,7 +1226,7 @@ unsigned long reclaim_clean_pages_from_list(struct zone *zone,
 		.priority = DEF_PRIORITY,
 		.may_unmap = 1,
 	};
-	unsigned long ret, dummy1, dummy2, dummy3, dummy4, dummy5;
+	unsigned long ret, dummy1, dummy2, dummy3, dummy4, dummy5, dummy6, dummy7, dummy8, dummy9, dummy10;
 	struct page *page, *next;
 	LIST_HEAD(clean_pages);
 
@@ -1222,7 +1240,7 @@ unsigned long reclaim_clean_pages_from_list(struct zone *zone,
 
 	ret = shrink_page_list(&clean_pages, zone, &sc,
 			TTU_UNMAP|TTU_IGNORE_ACCESS,
-			&dummy1, &dummy2, &dummy3, &dummy4, &dummy5, true);
+			&dummy1, &dummy2, &dummy3, &dummy4, &dummy5, &dummy6, &dummy7, &dummy8, &dummy9, &dummy10, true);
 	list_splice(&clean_pages, page_list);
 	mod_zone_page_state(zone, NR_ISOLATED_FILE, -ret);
 	return ret;
@@ -1535,6 +1553,11 @@ shrink_inactive_list(unsigned long nr_to_scan, struct lruvec *lruvec,
 	unsigned long nr_unqueued_dirty = 0;
 	unsigned long nr_writeback = 0;
 	unsigned long nr_immediate = 0;
+        unsigned long nr_activate = 0;
+        unsigned long nr_ref_keep = 0;
+        unsigned long nr_unmap_fail = 0;
+        unsigned long nr_swap_again = 0;
+        unsigned long nr_swap_mlock = 0;
 	isolate_mode_t isolate_mode = 0;
 	int file = is_file_lru(lru);
 	struct zone *zone = lruvec_zone(lruvec);
@@ -1577,7 +1600,8 @@ shrink_inactive_list(unsigned long nr_to_scan, struct lruvec *lruvec,
 
 	nr_reclaimed = shrink_page_list(&page_list, zone, sc, TTU_UNMAP,
 				&nr_dirty, &nr_unqueued_dirty, &nr_congested,
-				&nr_writeback, &nr_immediate,
+				&nr_writeback, &nr_immediate, &nr_activate, &nr_ref_keep, &nr_unmap_fail,
+                                &nr_swap_again, &nr_swap_mlock,
 				false);
 
 	spin_lock_irq(&zone->lru_lock);
@@ -1662,6 +1686,8 @@ shrink_inactive_list(unsigned long nr_to_scan, struct lruvec *lruvec,
 	trace_mm_vmscan_lru_shrink_inactive(zone->zone_pgdat->node_id,
 		zone_idx(zone),
 		nr_scanned, nr_reclaimed,
+                nr_dirty, nr_writeback, nr_congested, nr_immediate, nr_activate, nr_ref_keep, nr_unmap_fail,
+                nr_swap_again, nr_swap_mlock,
 		sc->priority,
 		trace_shrink_flags(file));
 	return nr_reclaimed;
@@ -2161,6 +2187,7 @@ static void shrink_lruvec(struct lruvec *lruvec, int swappiness,
 	bool scan_adjusted;
 
 	get_scan_count(lruvec, swappiness, sc, nr);
+	trace_mm_scan_count(nr[0], nr[1], nr[2], nr[3]);
 
 	/* Record the original scan target for proportional adjustments later */
 	memcpy(targets, nr, sizeof(nr));

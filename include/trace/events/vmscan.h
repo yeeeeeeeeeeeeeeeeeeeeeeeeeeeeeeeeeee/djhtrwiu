@@ -355,15 +355,29 @@ TRACE_EVENT(mm_vmscan_lru_shrink_inactive,
 
 	TP_PROTO(int nid, int zid,
 			unsigned long nr_scanned, unsigned long nr_reclaimed,
+   unsigned long nr_dirty, unsigned long nr_writeback,
+   unsigned long nr_congested, unsigned long nr_immediate,
+   unsigned long nr_activate, unsigned long nr_ref_keep,
+   unsigned long nr_unmap_fail,
+   unsigned long nr_swap_again, unsigned long nr_swap_mlock,
 			int priority, int reclaim_flags),
 
-	TP_ARGS(nid, zid, nr_scanned, nr_reclaimed, priority, reclaim_flags),
+	TP_ARGS(nid, zid, nr_scanned, nr_reclaimed, nr_dirty, nr_writeback, nr_congested, nr_immediate, nr_activate, nr_ref_keep, nr_unmap_fail, nr_swap_again, nr_swap_mlock, priority, reclaim_flags),
 
 	TP_STRUCT__entry(
 		__field(int, nid)
 		__field(int, zid)
 		__field(unsigned long, nr_scanned)
 		__field(unsigned long, nr_reclaimed)
+       __field(unsigned long, nr_dirty)
+       __field(unsigned long, nr_writeback)
+       __field(unsigned long, nr_congested)
+       __field(unsigned long, nr_immediate)
+       __field(unsigned long, nr_activate)
+       __field(unsigned long, nr_ref_keep)
+       __field(unsigned long, nr_unmap_fail)
+       __field(unsigned long, nr_swap_again)
+       __field(unsigned long, nr_swap_mlock)
 		__field(int, priority)
 		__field(int, reclaim_flags)
 	),
@@ -373,15 +387,55 @@ TRACE_EVENT(mm_vmscan_lru_shrink_inactive,
 		__entry->zid = zid;
 		__entry->nr_scanned = nr_scanned;
 		__entry->nr_reclaimed = nr_reclaimed;
+    __entry->nr_dirty = nr_dirty;
+    __entry->nr_writeback = nr_writeback;
+    __entry->nr_congested = nr_congested;
+    __entry->nr_immediate = nr_immediate;
+    __entry->nr_activate = nr_activate;
+    __entry->nr_ref_keep = nr_ref_keep;
+    __entry->nr_unmap_fail = nr_unmap_fail;
+    __entry->nr_swap_again = nr_swap_again;
+    __entry->nr_swap_mlock = nr_swap_mlock;
 		__entry->priority = priority;
 		__entry->reclaim_flags = reclaim_flags;
 	),
 
-	TP_printk("nid=%d zid=%d nr_scanned=%ld nr_reclaimed=%ld priority=%d flags=%s",
+  TP_printk("nid=%d zid=%d nr_scanned=%ld nr_reclaimed=%ld nr_dirty=%ld nr_writeback=%ld nr_congested=%ld nr_immediate=%ld nr_activate=%ld nr_ref_keep=%ld nr_unmap_fail=%ld nr_swap_again=%ld nr_swap_mlock=%ld priority=%d flags=%s",
+
 		__entry->nid, __entry->zid,
 		__entry->nr_scanned, __entry->nr_reclaimed,
+        __entry->nr_dirty, __entry->nr_writeback,
+        __entry->nr_congested, __entry->nr_immediate,
+        __entry->nr_activate, __entry->nr_ref_keep,
+        __entry->nr_unmap_fail,
+        __entry->nr_swap_again, __entry->nr_swap_mlock,
 		__entry->priority,
 		show_reclaim_flags(__entry->reclaim_flags))
+);
+
+TRACE_EVENT(mm_scan_count,
+  TP_PROTO(unsigned long nr0, unsigned long nr1, unsigned long nr2, unsigned long nr3),
+  TP_ARGS(nr0, nr1, nr2, nr3),
+
+  TP_STRUCT__entry(
+      __field(unsigned long, nr0)
+      __field(unsigned long, nr1)
+      __field(unsigned long, nr2)
+      __field(unsigned long, nr3)
+  ),
+
+  TP_fast_assign(
+      __entry->nr0 = nr0;
+      __entry->nr1 = nr1;
+      __entry->nr2 = nr2;
+      __entry->nr3 = nr3;
+  ),
+
+  TP_printk("nr0=%lu nr1=%lu nr2=%lu nr3=%lu",
+            __entry->nr0,
+            __entry->nr1,
+            __entry->nr2,
+            __entry->nr3)
 );
 
 #endif /* _TRACE_VMSCAN_H */
