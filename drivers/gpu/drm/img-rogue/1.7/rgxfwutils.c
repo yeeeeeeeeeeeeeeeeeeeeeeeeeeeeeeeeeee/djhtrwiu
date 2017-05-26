@@ -1579,6 +1579,7 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE       *psDeviceNode,
 	PVRSRV_ERROR		eError;
 	DEVMEM_FLAGS_T		uiMemAllocFlags;
 	RGXFWIF_INIT		*psRGXFWInit = NULL;
+	volatile RGXFWIF_INIT	*psRGXFWInitV = NULL;
 	PVRSRV_RGXDEV_INFO	*psDevInfo = psDeviceNode->pvDevice;
 	IMG_UINT32			dm;
 
@@ -1624,6 +1625,7 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE       *psDeviceNode,
 				eError));
 		goto fail;
 	}
+	psRGXFWInitV = psRGXFWInit;
 
 #if defined(PVRSRV_GPUVIRT_GUESTDRV)
 	/*
@@ -2395,8 +2397,8 @@ PVRSRV_ERROR RGXSetupFirmware(PVRSRV_DEVICE_NODE       *psDeviceNode,
 	}
 
 		/* Initialize FW started flag */
-	psRGXFWInit->bFirmwareStarted = IMG_FALSE;
-	psRGXFWInit->ui32MarkerVal = 1;
+	psRGXFWInitV->bFirmwareStarted = IMG_FALSE;
+	psRGXFWInitV->ui32MarkerVal = 1;
 
 	/* Initialise the compatibility check data */
 	RGXFWIF_COMPCHECKS_BVNC_INIT(psRGXFWInit->sRGXCompChecks.sFWBVNC);
