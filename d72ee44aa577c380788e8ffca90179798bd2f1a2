@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0e371ee_86453186",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-06-02T05:46:40Z",
+      "side": 1,
+      "message": "nit: shoud have one line with /* by itself\n(no need to fix)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 4
+      },
+      "revId": "d72ee44aa577c380788e8ffca90179798bd2f1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f008a98e_87193375",
+        "filename": "include/linux/low-mem-notify.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2017-06-02T05:46:40Z",
+      "side": 1,
+      "message": "I don\u0027t think we can just divide here -- probably need to use do_div()",
+      "range": {
+        "startLine": 45,
+        "startChar": 41,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "d72ee44aa577c380788e8ffca90179798bd2f1a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
