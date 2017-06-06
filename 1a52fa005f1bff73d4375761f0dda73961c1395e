@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fab46a3_a9db3f53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161464
+      },
+      "writtenOn": "2017-06-06T04:02:10Z",
+      "side": 1,
+      "message": "I think we should make the TEST line generic to include all platforms rather than specifically mentioning samus.[Since samus does not use 3.8 kernel]",
+      "range": {
+        "startLine": 44,
+        "startChar": 69,
+        "endLine": 44,
+        "endChar": 77
+      },
+      "revId": "1a52fa005f1bff73d4375761f0dda73961c1395e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
