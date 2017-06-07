@@ -96,8 +96,13 @@
 		interrupt-parent = <&gpio1>;
 		interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
 
+		vcc-supply = <&pp3300_trackpad>;
 		wakeup-source;
 	};
+};
+
+&cros_ec_gpio {
+	status = "okay";
 };
 
 &edp {
@@ -115,6 +120,10 @@
 			};
 		};
 	};
+};
+
+&pp3300_trackpad {
+	status = "okay";
 };
 
 &spi0 {

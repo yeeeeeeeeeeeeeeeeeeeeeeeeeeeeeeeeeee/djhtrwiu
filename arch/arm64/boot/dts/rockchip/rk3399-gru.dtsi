@@ -444,10 +444,6 @@
 
 	/* pp3300 aliases; these are always on for AP so just use alias */
 
-	/* EC turns on w/ pp3300_trackpad_en_l */
-	pp3300_trackpad: pp3300-trackpad {
-	};
-
 	/* EC turns on w/ pp3300_usb_en_l */
 	pp3300_usb: pp3300 {
 	};
@@ -466,6 +462,17 @@
 
 		startup-delay-us = <2000>;
 		vin-supply = <&pp3300>;
+	};
+
+	pp3300_trackpad: pp3300-trackpad {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_trackpad";
+
+		gpio = <&cros_ec_gpio 33 GPIO_ACTIVE_LOW>;
+
+		startup-delay-us = <50000>;
+		vin-supply = <&pp3300>;
+		status = "disabled";
 	};
 
 	pp3300_wifi_bt: pp3300-wifi-bt {
@@ -950,6 +957,12 @@ ap_i2c_audio: &i2c8 {
 			#extcon-cells = <0>;
 		};
 
+		cros_ec_gpio: cros-ec-gpio {
+			compatible = "google,cros-ec-gpio";
+
+			#gpio-cells = <0x2>;
+			status = "disabled";
+		};
 	};
 };
 
