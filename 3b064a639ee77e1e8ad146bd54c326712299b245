@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "896df60b_79a29fba",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2017-06-09T12:55:54Z",
+      "side": 1,
+      "message": "Is this really needed ? See my comments below ...",
+      "revId": "3b064a639ee77e1e8ad146bd54c326712299b245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d81a7b1_4c6bcf63",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2017-06-09T12:55:54Z",
+      "side": 1,
+      "message": "Sorry I did not follow these patches from the beginning so sorry if I say something silly, but isn\u0027t this function the same found in drivers/platform/chrome/cros_ec_proto.c called cros_ec_get_host_command_version_mask ? Shouldn\u0027t be better make that function public so you get rid of send_command here?",
+      "revId": "3b064a639ee77e1e8ad146bd54c326712299b245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
