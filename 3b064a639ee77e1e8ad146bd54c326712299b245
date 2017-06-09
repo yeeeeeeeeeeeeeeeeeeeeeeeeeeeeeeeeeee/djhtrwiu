@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0015a2e4_8023b45b",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1186109
+      },
+      "writtenOn": "2017-06-09T19:13:33Z",
+      "side": 1,
+      "message": "No, this is not needed, it\u0027s left over from a previous approach and I hadn\u0027t removed it yet (this patch wasn\u0027t ready for review yet, I should have indicated such).",
+      "parentUuid": "896df60b_79a29fba",
+      "revId": "3b064a639ee77e1e8ad146bd54c326712299b245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d81a7b1_4c6bcf63",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2017-06-09T12:55:54Z",
       "side": 1,
       "message": "Sorry I did not follow these patches from the beginning so sorry if I say something silly, but isn\u0027t this function the same found in drivers/platform/chrome/cros_ec_proto.c called cros_ec_get_host_command_version_mask ? Shouldn\u0027t be better make that function public so you get rid of send_command here?",
+      "revId": "3b064a639ee77e1e8ad146bd54c326712299b245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f09211a5_4ddda662",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1186109
+      },
+      "writtenOn": "2017-06-09T19:13:33Z",
+      "side": 1,
+      "message": "I initially made the other function public and got pushback about it, so ended up with this solution (see https://chromium-review.googlesource.com/c/490495/). In 3.18, there was another issue as I recall to implementing that approach that would have required reworking the routines in cros_ec_proto.c to implement that solution (see comments on patchset 8 here: https://chromium-review.googlesource.com/c/476174/).",
+      "parentUuid": "7d81a7b1_4c6bcf63",
       "revId": "3b064a639ee77e1e8ad146bd54c326712299b245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
