@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a061d869_ceccebd4",
+        "filename": "drivers/gpu/arm/midgard/mali_kbase_sync.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2017-06-13T03:12:04Z",
+      "side": 1,
+      "message": "wait, can\u0027t you use an atomic for the counter? Something like this:\n\nsync_counter \u003d atomic_add_and_return(mtl-\u003ecounter, 1);\nfence \u003d sync_pt_create(..., sync_counter)\nif (!fence) {\n  ...",
+      "revId": "c15e4699efe07685d2ee7f2dddeb7d29413f6147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
