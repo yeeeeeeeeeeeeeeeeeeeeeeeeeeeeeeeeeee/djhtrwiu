@@ -355,7 +355,7 @@ static struct file_system_type sdcardfs_fs_type = {
 	.name		= SDCARDFS_NAME,
 	.mount		= sdcardfs_mount,
 	.kill_sb	= sdcardfs_kill_sb,
-	.fs_flags	= 0,
+	.fs_flags	= FS_USERNS_MOUNT,
 };
 
 static int __init init_sdcardfs_fs(void)
