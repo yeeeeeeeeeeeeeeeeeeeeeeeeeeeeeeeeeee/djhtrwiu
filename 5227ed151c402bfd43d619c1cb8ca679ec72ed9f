@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "e464626b_ea20691d",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-21T01:19:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a71e96e_7cb2849e",
+      "range": {
+        "startLine": 2737,
+        "startChar": 0,
+        "endLine": 2738,
+        "endChar": 12
+      },
+      "revId": "5227ed151c402bfd43d619c1cb8ca679ec72ed9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7491b7c0_fd249d81",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1
@@ -167,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "d2fffc0b_d594dc63",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2744,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-21T01:19:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7491b7c0_fd249d81",
+      "range": {
+        "startLine": 2744,
+        "startChar": 11,
+        "endLine": 2744,
+        "endChar": 43
+      },
+      "revId": "5227ed151c402bfd43d619c1cb8ca679ec72ed9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b790a7c6_cca0f967",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1
@@ -178,6 +226,30 @@
       "writtenOn": "2017-06-20T23:46:52Z",
       "side": 1,
       "message": "It would be worth documenting that the only way to clear the counters is with \"echo 0 \u003e /...\" or the programatic equivalent. I suspect you tested this - could you include some test in the TEST\u003d comment line?",
+      "range": {
+        "startLine": 2769,
+        "startChar": 0,
+        "endLine": 2773,
+        "endChar": 17
+      },
+      "revId": "5227ed151c402bfd43d619c1cb8ca679ec72ed9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286b3d90_def32d0f",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2773,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-21T01:19:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b790a7c6_cca0f967",
       "range": {
         "startLine": 2769,
         "startChar": 0,
