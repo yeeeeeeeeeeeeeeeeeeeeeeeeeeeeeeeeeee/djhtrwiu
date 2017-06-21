@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fac7bc5d_de4ee025",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-21T00:07:23Z",
+      "side": 1,
+      "message": "I don\u0027t see a problem here. \"count\" is used when copy the result to user space buffer:\nsimple_read_from_buffer(user_buf, count, ppos, buf, len);",
+      "parentUuid": "7a1c5d04_54ad56be",
+      "range": {
+        "startLine": 2716,
+        "startChar": 14,
+        "endLine": 2716,
+        "endChar": 19
+      },
+      "revId": "5227ed151c402bfd43d619c1cb8ca679ec72ed9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "37395620_9a3c6fd0",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-20T23:46:52Z",
       "side": 1,
       "message": "This is effectively discarding the output of that ACS line. Are you sure you want to do this?\n\nGiven we only have:\n/* number of ACs */\n#define IEEE80211_NUM_ACS\t\t4\n\nSeems like we should print every ACS regardless of total packets send at that ACS. The ideal case is we clear the counters, run a very short test to reproduce a problem (e.g. two ACS are conflicting and one is mostly winning.), then try to dump the numbers...and I\u0027d like to see low numbers with high latency for the \"losing\" ACS. Am I confused about this use case?",
+      "range": {
+        "startLine": 2737,
+        "startChar": 0,
+        "endLine": 2738,
+        "endChar": 12
+      },
+      "revId": "5227ed151c402bfd43d619c1cb8ca679ec72ed9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5783a54_8b6a1a39",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1126395
+      },
+      "writtenOn": "2017-06-21T00:07:23Z",
+      "side": 1,
+      "message": "This is just try to unclutter the output by skip ACs that has very little activity.\n\nThe contention you mentioned should only affect latency, not packet counts.",
+      "parentUuid": "37395620_9a3c6fd0",
       "range": {
         "startLine": 2737,
         "startChar": 0,
