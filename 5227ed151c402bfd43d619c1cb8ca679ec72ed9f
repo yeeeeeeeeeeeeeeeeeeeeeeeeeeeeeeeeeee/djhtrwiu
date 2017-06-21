@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d75fb48b_205fc25f",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-21T00:55:08Z",
+      "side": 1,
+      "message": "Ah ok - you are right.",
+      "parentUuid": "fac7bc5d_de4ee025",
+      "range": {
+        "startLine": 2716,
+        "startChar": 14,
+        "endLine": 2716,
+        "endChar": 19
+      },
+      "revId": "5227ed151c402bfd43d619c1cb8ca679ec72ed9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37395620_9a3c6fd0",
         "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "This is just try to unclutter the output by skip ACs that has very little activity.\n\nThe contention you mentioned should only affect latency, not packet counts.",
       "parentUuid": "37395620_9a3c6fd0",
+      "range": {
+        "startLine": 2737,
+        "startChar": 0,
+        "endLine": 2738,
+        "endChar": 12
+      },
+      "revId": "5227ed151c402bfd43d619c1cb8ca679ec72ed9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a71e96e_7cb2849e",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2738,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2017-06-21T00:55:08Z",
+      "side": 1,
+      "message": "When talking about priority, \"very little activity\" is just as important sometimes as \"lots of activity\". I am pretty sure it\u0027s worth printing the line if total is non-zero.",
+      "parentUuid": "c5783a54_8b6a1a39",
       "range": {
         "startLine": 2737,
         "startChar": 0,
