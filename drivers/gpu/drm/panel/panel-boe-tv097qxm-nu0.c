@@ -70,6 +70,7 @@ struct panel_desc_dsi {
 
 struct boe {
 	struct drm_panel base;
+	struct mipi_dsi_device *dsi;
 	bool prepared;
 	bool enabled;
 
@@ -152,7 +153,6 @@ static int boe_disable(struct drm_panel *panel)
 		return 0;
 
 	if (p->backlight) {
-		dev_info(panel->dev, "Disabling backlight\n");
 		p->backlight->props.power = FB_BLANK_POWERDOWN;
 		p->backlight->props.state |= BL_CORE_FBBLANK;
 		backlight_update_status(p->backlight);
@@ -169,9 +169,20 @@ static int boe_disable(struct drm_panel *panel)
 static int boe_unprepare(struct drm_panel *panel)
 {
 	struct boe *p = to_boe(panel);
+	int err;
 
 	if (!p->prepared)
 		return 0;
+
+	err = mipi_dsi_dcs_set_display_off(p->dsi);
+	if (err < 0)
+		dev_err(panel->dev, "failed to set display off: %d\n", err);
+
+	err = mipi_dsi_dcs_enter_sleep_mode(p->dsi);
+	if (err < 0)
+		dev_err(panel->dev, "failed to enter sleep mode: %d\n", err);
+
+	msleep(20);
 
 	regulator_disable(p->avee);
 	regulator_disable(p->avdd);
@@ -180,7 +191,7 @@ static int boe_unprepare(struct drm_panel *panel)
 
 	regulator_disable(p->vddio);
 
-		if (p->desc->delay.unprepare)
+	if (p->desc->delay.unprepare)
 		msleep(p->desc->delay.unprepare);
 
 	p->prepared = false;
@@ -202,7 +213,7 @@ static int boe_prepare(struct drm_panel *panel)
 		return err;
 	}
 
-	msleep(15);
+	msleep(20);
 
 	gpiod_set_value_cansleep(p->enable_gpio, 1);
 	usleep_range(10, 15);
@@ -219,6 +230,20 @@ static int boe_prepare(struct drm_panel *panel)
 	err = regulator_enable(p->avee);
 	if (err)
 		goto err_disable_avdd;
+
+	msleep(20);
+
+	err = mipi_dsi_dcs_exit_sleep_mode(p->dsi);
+	if (err < 0) {
+		dev_err(panel->dev, "failed to exit sleep mode: %d\n", err);
+		goto err_disable_avdd;
+	}
+
+	err = mipi_dsi_dcs_set_display_on(p->dsi);
+	if (err < 0) {
+		dev_err(panel->dev, "failed to set display on: %d\n", err);
+		goto err_disable_avdd;
+	}
 
 	if (p->desc->delay.prepare)
 		msleep(p->desc->delay.prepare);
@@ -248,7 +273,6 @@ static int boe_enable(struct drm_panel *panel)
 		msleep(p->desc->delay.enable);
 
 	if (p->backlight) {
-		dev_info(panel->dev, "Enabling backlight\n");
 		p->backlight->props.state &= ~BL_CORE_FBBLANK;
 		p->backlight->props.power = FB_BLANK_UNBLANK;
 		backlight_update_status(p->backlight);
@@ -324,7 +348,6 @@ static const struct panel_desc_dsi boe_tv097qxm_nu0 = {
 	.lanes = 4,
 };
 
-
 static const struct of_device_id panel_boe_dsi_of_match[] = {
 	{
 		.compatible = "boe,tv097qxm-nu0",
@@ -335,15 +358,11 @@ static const struct of_device_id panel_boe_dsi_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, panel_boe_dsi_of_match);
 
-static int panel_boe_probe(struct device *dev, const struct panel_desc *desc)
+static int panel_boe_probe(struct boe *panel, const struct panel_desc *desc)
 {
 	struct device_node *backlight, *ddc;
-	struct boe *panel;
+	struct device *dev = &panel->dsi->dev;
 	int err;
-
-	panel = devm_kzalloc(dev, sizeof(struct boe), GFP_KERNEL);
-	if (!panel)
-		return -ENOMEM;
 
 	panel->enabled = false;
 	panel->prepared = false;
@@ -425,21 +444,27 @@ static int panel_boe_dsi_probe(struct mipi_dsi_device *dsi)
 {
 	const struct panel_desc_dsi *desc;
 	const struct of_device_id *id;
+	struct boe *boe_panel;
 	int err;
 
 	id = of_match_node(panel_boe_dsi_of_match, dsi->dev.of_node);
 	if (!id)
 		return -ENODEV;
 
+	boe_panel = devm_kzalloc(&dsi->dev, sizeof(struct boe), GFP_KERNEL);
+	if (!boe_panel)
+		return -ENOMEM;
+
+	mipi_dsi_set_drvdata(dsi, boe_panel);
+	boe_panel->dsi = dsi;
+
 	desc = id->data;
-
-	err = panel_boe_probe(&dsi->dev, &desc->desc);
-	if (err < 0)
-		return err;
-
 	dsi->mode_flags = desc->flags;
 	dsi->format = desc->format;
 	dsi->lanes = desc->lanes;
+	err = panel_boe_probe(boe_panel, &desc->desc);
+	if (err < 0)
+		return err;
 
 	return mipi_dsi_attach(dsi);
 }
