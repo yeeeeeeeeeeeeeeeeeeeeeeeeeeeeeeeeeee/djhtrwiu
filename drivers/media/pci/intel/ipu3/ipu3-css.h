@@ -205,8 +205,8 @@ int ipu3_css_start_streaming(struct ipu3_css *css);
 void ipu3_css_stop_streaming(struct ipu3_css *css);
 
 /******************* css hw *******************/
-int ipu3_css_set_powerup(struct ipu3_css *css);
-int ipu3_css_set_powerdown(struct ipu3_css *css);
+int ipu3_css_set_powerup(struct device *dev, void __iomem *base);
+int ipu3_css_set_powerdown(struct device *dev, void __iomem *base);
 int ipu3_css_irq_ack(struct ipu3_css *css);
 
 /******************* set parameters ************/

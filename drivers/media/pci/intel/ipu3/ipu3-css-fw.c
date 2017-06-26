@@ -257,7 +257,6 @@ int ipu3_css_fw_init(struct ipu3_css *css)
 			goto error_out;
 		}
 		memcpy(css->binary[i].vaddr, blob, size);
-		clflush_cache_range(css->binary[i].vaddr, size);
 	}
 
 	return 0;

@@ -721,6 +721,8 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 		goto failed_dma_dev;
 	}
 
+	//ipu3_css_set_powerup(&pci_dev->dev, imgu->base);
+
 	imgu->mmu = ipu3_mmu_init(&pci_dev->dev, imgu->base, &imgu->dma_bus);
 	if (IS_ERR(imgu->mmu)) {
 		r = PTR_ERR(imgu->mmu);
@@ -798,15 +800,29 @@ static int imgu_runtime_suspend(struct device *dev)
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
 
-	return ipu3_css_set_powerdown(&imgu->css);
+	pr_info("%s:%d\n", __func__, __LINE__);
+
+	ipu3_mmu_suspend(imgu->mmu);
+
+	return ipu3_css_set_powerdown(dev, imgu->base);
 }
 
 static int imgu_runtime_resume(struct device *dev)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
+	int r;
 
-	return ipu3_css_set_powerup(&imgu->css);
+	pr_info("%s:%d\n", __func__, __LINE__);
+
+	r = ipu3_css_set_powerup(dev, imgu->base);
+	if (r)
+		return r;
+
+	ipu3_mmu_dump_page_table(imgu->mmu);
+
+	ipu3_mmu_resume(imgu->mmu);
+	return 0;
 }
 
 static const struct dev_pm_ops imgu_pm_ops = {
