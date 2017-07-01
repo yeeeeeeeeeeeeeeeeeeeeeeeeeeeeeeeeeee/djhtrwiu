@@ -356,7 +356,9 @@ struct nfs_client *nfs4_init_client(struct nfs_client *clp,
 	struct nfs_client *old;
 	int error;
 
+	printk(KERN_ALERT "ABX enter nfs4_init_client-1\n");
 	if (clp->cl_cons_state == NFS_CS_READY) {
+		printk(KERN_ALERT "ABX enter nfs4_init_client-2\n");
 		/* the client is initialised already */
 		dprintk("<-- nfs4_init_client() = 0 [already %p]\n", clp);
 		return clp;
@@ -364,22 +366,29 @@ struct nfs_client *nfs4_init_client(struct nfs_client *clp,
 
 	/* Check NFS protocol revision and initialize RPC op vector */
 	clp->rpc_ops = &nfs_v4_clientops;
+	printk(KERN_ALERT "ABX enter nfs4_init_client-3\n");
 
 	if (clp->cl_minorversion != 0)
 		__set_bit(NFS_CS_INFINITE_SLOTS, &clp->cl_flags);
+	printk(KERN_ALERT "ABX enter nfs4_init_client-4\n");
 	__set_bit(NFS_CS_DISCRTRY, &clp->cl_flags);
 	__set_bit(NFS_CS_NO_RETRANS_TIMEOUT, &clp->cl_flags);
+	printk(KERN_ALERT "ABX enter nfs4_init_client-5\n");
 
 	error = nfs_create_rpc_client(clp, timeparms, RPC_AUTH_GSS_KRB5I);
+	printk(KERN_ALERT "ABX enter nfs4_init_client-6\n");
 	if (error == -EINVAL)
 		error = nfs_create_rpc_client(clp, timeparms, RPC_AUTH_UNIX);
+	printk(KERN_ALERT "ABX enter nfs4_init_client-7\n");
 	if (error < 0)
 		goto error;
 
+	printk(KERN_ALERT "ABX enter nfs4_init_client-8\n");
 	/* If no clientaddr= option was specified, find a usable cb address */
 	if (ip_addr == NULL) {
 		struct sockaddr_storage cb_addr;
 		struct sockaddr *sap = (struct sockaddr *)&cb_addr;
+		printk(KERN_ALERT "ABX enter nfs4_init_client-9\n");
 
 		error = rpc_localaddr(clp->cl_rpcclient, sap, sizeof(cb_addr));
 		if (error < 0)
@@ -390,31 +399,39 @@ struct nfs_client *nfs4_init_client(struct nfs_client *clp,
 		ip_addr = (const char *)buf;
 	}
 	strlcpy(clp->cl_ipaddr, ip_addr, sizeof(clp->cl_ipaddr));
+	printk(KERN_ALERT "ABX enter nfs4_init_client-10\n");
 
 	error = nfs_idmap_new(clp);
+	printk(KERN_ALERT "ABX enter nfs4_init_client-11\n");
 	if (error < 0) {
 		dprintk("%s: failed to create idmapper. Error = %d\n",
 			__func__, error);
 		goto error;
 	}
+	printk(KERN_ALERT "ABX enter nfs4_init_client-12\n");
 	__set_bit(NFS_CS_IDMAP, &clp->cl_res_state);
 
+	printk(KERN_ALERT "ABX enter nfs4_init_client-13\n");
 	error = nfs4_init_client_minor_version(clp);
 	if (error < 0)
 		goto error;
 
+	printk(KERN_ALERT "ABX enter nfs4_init_client-14\n");
 	if (!nfs4_has_session(clp))
 		nfs_mark_client_ready(clp, NFS_CS_READY);
 
+	printk(KERN_ALERT "ABX enter nfs4_init_client-15\n");
 	error = nfs4_discover_server_trunking(clp, &old);
 	if (error < 0)
 		goto error;
 
+	printk(KERN_ALERT "ABX enter nfs4_init_client-16\n");
 	if (clp != old)
 		clp->cl_preserve_clid = true;
 	nfs_put_client(clp);
 	return old;
 
+	printk(KERN_ALERT "ABX enter nfs4_init_client-17\n");
 error:
 	nfs_mark_client_ready(clp, error);
 	nfs_put_client(clp);
@@ -801,19 +818,24 @@ static int nfs4_set_client(struct nfs_server *server,
 	struct nfs_client *clp;
 	int error;
 
+	printk(KERN_ALERT "ABX enter nfs4_set_client-1\n");
 	dprintk("--> nfs4_set_client()\n");
 
+	printk(KERN_ALERT "ABX enter nfs4_set_client-2\n");
 	if (server->flags & NFS_MOUNT_NORESVPORT)
 		set_bit(NFS_CS_NORESVPORT, &cl_init.init_flags);
 	if (server->options & NFS_OPTION_MIGRATION)
 		set_bit(NFS_CS_MIGRATION, &cl_init.init_flags);
+	printk(KERN_ALERT "ABX enter nfs4_set_client-3\n");
 
 	/* Allocate or find a client reference we can use */
 	clp = nfs_get_client(&cl_init, timeparms, ip_addr, authflavour);
+	printk(KERN_ALERT "ABX enter nfs4_set_client-4\n");
 	if (IS_ERR(clp)) {
 		error = PTR_ERR(clp);
 		goto error;
 	}
+	printk(KERN_ALERT "ABX enter nfs4_set_client-5\n");
 
 	/*
 	 * Query for the lease time on clientid setup or renewal
@@ -823,6 +845,7 @@ static int nfs4_set_client(struct nfs_server *server,
 	 * serve a dual role.
 	 */
 	set_bit(NFS_CS_CHECK_LEASE_TIME, &clp->cl_res_state);
+	printk(KERN_ALERT "ABX enter nfs4_set_client-6\n");
 
 	server->nfs_client = clp;
 	dprintk("<-- nfs4_set_client() = 0 [new %p]\n", clp);
@@ -972,8 +995,10 @@ static int nfs4_init_server(struct nfs_server *server,
 
 	dprintk("--> nfs4_init_server()\n");
 
+	printk(KERN_ALERT "ABX enter nfs4_init_server-1\n");
 	nfs_init_timeout_values(&timeparms, data->nfs_server.protocol,
 			data->timeo, data->retrans);
+	printk(KERN_ALERT "ABX enter nfs4_init_server-2\n");
 
 	/* Initialise the client representation from the mount data */
 	server->flags = data->flags;
@@ -988,6 +1013,11 @@ static int nfs4_init_server(struct nfs_server *server,
 	else
 		data->selected_flavor = RPC_AUTH_UNIX;
 
+	printk(KERN_ALERT "ABX enter nfs4_init_server-3\n");
+	printk(KERN_ALERT "ABX DEBUG nfs_server.hostname: %s\n",data->nfs_server.hostname);
+	printk(KERN_ALERT "ABX DEBUG client_address: %s\n",data->client_address);
+	printk(KERN_ALERT "ABX DEBUG nfs_server.protocol: %d\n",data->nfs_server.protocol);
+	printk(KERN_ALERT "ABX DEBUG minorversion: %d\n",data->minorversion);
 	/* Get a client record */
 	error = nfs4_set_client(server,
 			data->nfs_server.hostname,
@@ -999,13 +1029,16 @@ static int nfs4_init_server(struct nfs_server *server,
 			&timeparms,
 			data->minorversion,
 			data->net);
+	printk(KERN_ALERT "ABX enter nfs4_init_server-4\n");
 	if (error < 0)
 		goto error;
+	printk(KERN_ALERT "ABX enter nfs4_init_server-5\n");
 
 	if (data->rsize)
 		server->rsize = nfs_block_size(data->rsize, NULL);
 	if (data->wsize)
 		server->wsize = nfs_block_size(data->wsize, NULL);
+	printk(KERN_ALERT "ABX enter nfs4_init_server-6\n");
 
 	server->acregmin = data->acregmin * HZ;
 	server->acregmax = data->acregmax * HZ;
@@ -1013,9 +1046,11 @@ static int nfs4_init_server(struct nfs_server *server,
 	server->acdirmax = data->acdirmax * HZ;
 
 	server->port = data->nfs_server.port;
+	printk(KERN_ALERT "ABX enter nfs4_init_server-7\n");
 
 	error = nfs_init_server_rpcclient(server, &timeparms,
 					  data->selected_flavor);
+	printk(KERN_ALERT "ABX enter nfs4_init_server-8\n");
 
 error:
 	/* Done */
@@ -1038,20 +1073,28 @@ struct nfs_server *nfs4_create_server(struct nfs_mount_info *mount_info,
 
 	dprintk("--> nfs4_create_server()\n");
 
+	printk(KERN_ALERT "ABX enter nfs4_create_server-1\n");
 	server = nfs_alloc_server();
+	printk(KERN_ALERT "ABX enter nfs4_create_server-2\n");
 	if (!server)
 		return ERR_PTR(-ENOMEM);
+	printk(KERN_ALERT "ABX enter nfs4_create_server-3\n");
 
 	auth_probe = mount_info->parsed->auth_info.flavor_len < 1;
+	printk(KERN_ALERT "ABX enter nfs4_create_server-4\n");
 
 	/* set up the general RPC client */
 	error = nfs4_init_server(server, mount_info->parsed);
+	printk(KERN_ALERT "ABX enter nfs4_create_server-5\n");
 	if (error < 0)
 		goto error;
+	printk(KERN_ALERT "ABX enter nfs4_create_server-6\n");
 
 	error = nfs4_server_common_setup(server, mount_info->mntfh, auth_probe);
+	printk(KERN_ALERT "ABX enter nfs4_create_server-7\n");
 	if (error < 0)
 		goto error;
+	printk(KERN_ALERT "ABX enter nfs4_create_server-8\n");
 
 	dprintk("<-- nfs4_create_server() = %p\n", server);
 	return server;

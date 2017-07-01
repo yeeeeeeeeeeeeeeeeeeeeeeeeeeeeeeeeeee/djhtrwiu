@@ -724,12 +724,16 @@ static void __rpc_execute(struct rpc_task *task)
 	dprintk("RPC: %5u __rpc_execute flags=0x%x\n",
 			task->tk_pid, task->tk_flags);
 
+	printk(KERN_ALERT "ABX enter rpc_execute-1\n");
 	WARN_ON_ONCE(RPC_IS_QUEUED(task));
+	printk(KERN_ALERT "ABX enter rpc_execute-2\n");
 	if (RPC_IS_QUEUED(task))
 		return;
+	printk(KERN_ALERT "ABX enter rpc_execute-3\n");
 
 	for (;;) {
 		void (*do_action)(struct rpc_task *);
+	printk(KERN_ALERT "ABX enter rpc_execute-4\n");
 
 		/*
 		 * Execute any pending callback first.
@@ -737,6 +741,7 @@ static void __rpc_execute(struct rpc_task *task)
 		do_action = task->tk_callback;
 		task->tk_callback = NULL;
 		if (do_action == NULL) {
+	printk(KERN_ALERT "ABX enter rpc_execute-5\n");
 			/*
 			 * Perform the next FSM step.
 			 * tk_action may be NULL if the task has been killed.
@@ -747,14 +752,19 @@ static void __rpc_execute(struct rpc_task *task)
 			if (do_action == NULL)
 				break;
 		}
+	printk(KERN_ALERT "ABX enter rpc_execute-6\n");
 		trace_rpc_task_run_action(task->tk_client, task, task->tk_action);
+	printk(KERN_ALERT "ABX enter rpc_execute-7\n");
 		do_action(task);
+	printk(KERN_ALERT "ABX enter rpc_execute-8\n");
 
 		/*
 		 * Lockless check for whether task is sleeping or not.
 		 */
+	printk(KERN_ALERT "ABX enter rpc_execute-9\n");
 		if (!RPC_IS_QUEUED(task))
 			continue;
+	printk(KERN_ALERT "ABX enter rpc_execute-10\n");
 		/*
 		 * The queue->lock protects against races with
 		 * rpc_make_runnable().
@@ -765,21 +775,28 @@ static void __rpc_execute(struct rpc_task *task)
 		 * rpc_task pointer may still be dereferenced.
 		 */
 		queue = task->tk_waitqueue;
+	printk(KERN_ALERT "ABX enter rpc_execute-11\n");
 		spin_lock_bh(&queue->lock);
 		if (!RPC_IS_QUEUED(task)) {
+	printk(KERN_ALERT "ABX enter rpc_execute-12\n");
 			spin_unlock_bh(&queue->lock);
 			continue;
 		}
+	printk(KERN_ALERT "ABX enter rpc_execute-13\n");
 		rpc_clear_running(task);
+	printk(KERN_ALERT "ABX enter rpc_execute-14\n");
 		spin_unlock_bh(&queue->lock);
+	printk(KERN_ALERT "ABX enter rpc_execute-15\n");
 		if (task_is_async)
 			return;
 
 		/* sync task: sleep here */
 		dprintk("RPC: %5u sync task going to sleep\n", task->tk_pid);
+	printk(KERN_ALERT "ABX enter rpc_execute-16\n");
 		status = out_of_line_wait_on_bit(&task->tk_runstate,
 				RPC_TASK_QUEUED, rpc_wait_bit_killable,
 				TASK_KILLABLE);
+	printk(KERN_ALERT "ABX enter rpc_execute-17\n");
 		if (status == -ERESTARTSYS) {
 			/*
 			 * When a sync task receives a signal, it exits with
@@ -787,9 +804,12 @@ static void __rpc_execute(struct rpc_task *task)
 			 * clean up after sleeping on some queue, we don't
 			 * break the loop here, but go around once more.
 			 */
+	printk(KERN_ALERT "ABX enter rpc_execute-18\n");
 			dprintk("RPC: %5u got signal\n", task->tk_pid);
 			task->tk_flags |= RPC_TASK_KILLED;
+	printk(KERN_ALERT "ABX enter rpc_execute-19\n");
 			rpc_exit(task, -ERESTARTSYS);
+	printk(KERN_ALERT "ABX enter rpc_execute-20\n");
 		}
 		dprintk("RPC: %5u sync task resuming\n", task->tk_pid);
 	}
@@ -797,7 +817,9 @@ static void __rpc_execute(struct rpc_task *task)
 	dprintk("RPC: %5u return %d, status %d\n", task->tk_pid, status,
 			task->tk_status);
 	/* Release all resources associated with the task */
+	printk(KERN_ALERT "ABX enter rpc_execute-21\n");
 	rpc_release_task(task);
+	printk(KERN_ALERT "ABX enter rpc_execute-22\n");
 }
 
 /*

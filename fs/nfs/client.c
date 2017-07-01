@@ -376,37 +376,52 @@ nfs_get_client(const struct nfs_client_initdata *cl_init,
 	struct nfs_net *nn = net_generic(cl_init->net, nfs_net_id);
 	const struct nfs_rpc_ops *rpc_ops = cl_init->nfs_mod->rpc_ops;
 
+	printk(KERN_ALERT "ABX enter nfs_get_client-1\n");
 	if (cl_init->hostname == NULL) {
 		WARN_ON(1);
 		return NULL;
 	}
+	printk(KERN_ALERT "ABX enter nfs_get_client-2\n");
 
 	dprintk("--> nfs_get_client(%s,v%u)\n",
 		cl_init->hostname, rpc_ops->version);
 
 	/* see if the client already exists */
 	do {
+		printk(KERN_ALERT "ABX enter nfs_get_client-3\n");
 		spin_lock(&nn->nfs_client_lock);
+		printk(KERN_ALERT "ABX enter nfs_get_client-4\n");
 
 		clp = nfs_match_client(cl_init);
+		printk(KERN_ALERT "ABX enter nfs_get_client-5\n");	
 		if (clp) {
+			printk(KERN_ALERT "ABX enter nfs_get_client-6\n");
 			spin_unlock(&nn->nfs_client_lock);
+			printk(KERN_ALERT "ABX enter nfs_get_client-7\n");
 			if (new)
 				new->rpc_ops->free_client(new);
+			printk(KERN_ALERT "ABX enter nfs_get_client-8\n");
 			return nfs_found_client(cl_init, clp);
 		}
 		if (new) {
+			printk(KERN_ALERT "ABX enter nfs_get_client-9\n");
 			list_add_tail(&new->cl_share_link,
 					&nn->nfs_client_list);
+			printk(KERN_ALERT "ABX enter nfs_get_client-10\n");	
 			spin_unlock(&nn->nfs_client_lock);
+			printk(KERN_ALERT "ABX enter nfs_get_client-11\n");
 			new->cl_flags = cl_init->init_flags;
 			return rpc_ops->init_client(new, timeparms, ip_addr);
 		}
+		printk(KERN_ALERT "ABX enter nfs_get_client-12\n");
 
 		spin_unlock(&nn->nfs_client_lock);
+		printk(KERN_ALERT "ABX enter nfs_get_client-13\n");
 
 		new = rpc_ops->alloc_client(cl_init);
+		printk(KERN_ALERT "ABX enter nfs_get_client-14\n");
 	} while (!IS_ERR(new));
+	printk(KERN_ALERT "ABX enter nfs_get_client-15\n");
 
 	dprintk("<-- nfs_get_client() Failed to find %s (%ld)\n",
 		cl_init->hostname, PTR_ERR(new));
@@ -487,6 +502,12 @@ int nfs_create_rpc_client(struct nfs_client *clp,
 		.version	= clp->rpc_ops->version,
 		.authflavor	= flavor,
 	};
+	//ABX ADD DEBUG to show args
+	printk(KERN_ALERT "ABX enter nfs_create_rpc_client-1\n");
+	printk(KERN_ALERT "ABX---------------------------\n");
+	printk(KERN_ALERT "ABX protocol: %d\n",args.protocol);
+	printk(KERN_ALERT "ABX servername: %s\n",args.servername);
+	printk(KERN_ALERT "ABX version: %d\n",args.version);
 
 	if (test_bit(NFS_CS_DISCRTRY, &clp->cl_flags))
 		args.flags |= RPC_CLNT_CREATE_DISCRTRY;
@@ -499,13 +520,17 @@ int nfs_create_rpc_client(struct nfs_client *clp,
 
 	if (!IS_ERR(clp->cl_rpcclient))
 		return 0;
+	printk(KERN_ALERT "ABX enter nfs_create_rpc_client-2\n");
 
 	clnt = rpc_create(&args);
+	printk(KERN_ALERT "ABX enter nfs_create_rpc_client-3\n");
 	if (IS_ERR(clnt)) {
 		dprintk("%s: cannot create RPC client. Error = %ld\n",
 				__func__, PTR_ERR(clnt));
+		printk(KERN_ALERT "ABX enter nfs_create_rpc_client-4\n");	
 		return PTR_ERR(clnt);
 	}
+	printk(KERN_ALERT "ABX enter nfs_create_rpc_client-5\n");
 
 	clp->cl_rpcclient = clnt;
 	return 0;

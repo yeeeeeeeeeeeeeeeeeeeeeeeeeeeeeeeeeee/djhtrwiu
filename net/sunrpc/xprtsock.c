@@ -1132,7 +1132,7 @@ static inline void xs_stream_read_fraghdr(struct rpc_xprt *xprt, struct xdr_skb_
 	/* Sanity check of the record length */
 	if (unlikely(transport->stream_reclen < 8)) {
 		dprintk("RPC:       invalid record fragment length\n");
-		xs_stream_force_close(xprt);
+		xs_tcp_force_close(xprt);
 		return;
 	}
 	dprintk("RPC:       reading record fragment of length %d\n",
@@ -1371,7 +1371,7 @@ static inline int _xs_stream_read_data(struct rpc_xprt *xprt,
 		xs_stream_read_reply(xprt, desc) :
 		xs_stream_read_callback(xprt, desc);
 }
-
+	//ABX INTERSTING
 static int xs_stream_bc_up(struct svc_serv *serv, struct net *net)
 {
 	int ret;
@@ -1499,7 +1499,7 @@ static void xs_stream_data_receive(struct sock_xprt *transport)
 	/* We use rd_desc to pass struct xprt to xs_stream_data_recv */
 	for (;;) {
 		lock_sock(sk);
-		read = tcp_read_sock(sk, &rd_desc, xs_stream_data_recv);
+		read = transport->stream_read_sock(sk, &rd_desc, xs_stream_data_recv);
 		release_sock(sk);
 		if (read <= 0)
 			break;
@@ -1559,12 +1559,13 @@ static void xs_stream_reset_state(struct rpc_xprt *xprt,
 {
 	struct sock_xprt *transport = container_of(xprt,
 			struct sock_xprt, xprt);
-
+	//ABX INTERSTING
 	transport->stream_offset = 0;
 	transport->stream_reclen = 0;
 	transport->stream_copied = 0;
 	transport->stream_flags =
 		STREAM_RCV_COPY_FRAGHDR | STREAM_RCV_COPY_XID;
+	//ABX INTERSTING
 	transport->stream_read_sock = read_sock;
 }
 
@@ -1899,9 +1900,11 @@ static int xs_bind(struct sock_xprt *transport, struct socket *sock)
  */
 static void xs_dummy_rpcbind(struct rpc_task *task)
 {
-	rcu_read_lock();
-	xprt_set_bound(rcu_dereference(task->tk_client->cl_xprt));
-	rcu_read_unlock();
+	//ABX INTERSTING
+	xprt_set_bound(task->tk_xprt);
+	//rcu_read_lock();
+	//xprt_set_bound(rcu_dereference(task->tk_client->cl_xprt));
+	//rcu_read_unlock();
 }
 
 static void xs_local_set_port(struct rpc_xprt *xprt, unsigned short port)

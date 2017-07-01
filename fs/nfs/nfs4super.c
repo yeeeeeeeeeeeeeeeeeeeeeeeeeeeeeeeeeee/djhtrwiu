@@ -111,16 +111,21 @@ nfs4_remote_mount(struct file_system_type *fs_type, int flags,
 	struct nfs_server *server;
 	struct dentry *mntroot = ERR_PTR(-ENOMEM);
 
+	printk(KERN_ALERT "ABX enter nfs4_remote_mount-1\n");
 	mount_info->set_security = nfs_set_sb_security;
 
 	/* Get a volume representation */
 	server = nfs4_create_server(mount_info, &nfs_v4);
+	printk(KERN_ALERT "ABX enter nfs4_remote_mount-2\n");
 	if (IS_ERR(server)) {
+		printk(KERN_ALERT "ABX enter nfs4_remote_mount-3\n");
 		mntroot = ERR_CAST(server);
 		goto out;
 	}
+	printk(KERN_ALERT "ABX enter nfs4_remote_mount-4\n");
 
 	mntroot = nfs_fs_mount_common(server, flags, dev_name, mount_info, &nfs_v4);
+	printk(KERN_ALERT "ABX enter nfs4_remote_mount-5\n");
 
 out:
 	return mntroot;
@@ -133,15 +138,28 @@ static struct vfsmount *nfs_do_root_mount(struct file_system_type *fs_type,
 	char *root_devname;
 	size_t len;
 
+	printk(KERN_ALERT "ABX enter nfs_do_root_mount-1\n");
 	len = strlen(hostname) + 5;
 	root_devname = kmalloc(len, GFP_KERNEL);
 	if (root_devname == NULL)
 		return ERR_PTR(-ENOMEM);
 	/* Does hostname needs to be enclosed in brackets? */
+	printk(KERN_ALERT "ABX enter nfs_do_root_mount-2\n");
 	if (strchr(hostname, ':'))
+	{
+
+		printk(KERN_ALERT "ABX enter nfs_do_root_mount-2.2\n");
 		snprintf(root_devname, len, "[%s]:/", hostname);
+	}
 	else
+	{
+		printk(KERN_ALERT "ABX enter nfs_do_root_mount-2.4\n");
 		snprintf(root_devname, len, "%s:/", hostname);
+	}
+	printk(KERN_ALERT "ABX enter nfs_do_root_mount-3\n");
+
+	printk(KERN_ALERT "ABX DEBUG root_devname: %s (%s)\n",root_devname,hostname);
+
 	root_mnt = vfs_kern_mount(fs_type, flags, root_devname, data);
 	kfree(root_devname);
 	return root_mnt;
@@ -245,17 +263,22 @@ struct dentry *nfs4_try_mount(int flags, const char *dev_name,
 
 	dfprintk(MOUNT, "--> nfs4_try_mount()\n");
 
+	printk(KERN_ALERT "ABX enter nfs4_try_mount-1\n");
 	export_path = data->nfs_server.export_path;
 	data->nfs_server.export_path = "/";
+	printk(KERN_ALERT "ABX enter nfs4_try_mount-2\n");
 	root_mnt = nfs_do_root_mount(&nfs4_remote_fs_type, flags, mount_info,
 			data->nfs_server.hostname);
+	printk(KERN_ALERT "ABX enter nfs4_try_mount-3\n");
 	data->nfs_server.export_path = export_path;
 
+	printk(KERN_ALERT "ABX enter nfs4_try_mount-4\n");
 	res = nfs_follow_remote_path(root_mnt, export_path);
 
 	dfprintk(MOUNT, "<-- nfs4_try_mount() = %d%s\n",
 		 PTR_ERR_OR_ZERO(res),
 		 IS_ERR(res) ? " [error]" : "");
+	printk(KERN_ALERT "ABX exit nfs4_try_mount\n");
 	return res;
 }
 
@@ -271,20 +294,27 @@ nfs4_remote_referral_mount(struct file_system_type *fs_type, int flags,
 	struct nfs_server *server;
 	struct dentry *mntroot = ERR_PTR(-ENOMEM);
 
+	printk(KERN_ALERT "ABX enter nfs4_remote_referral_mount-1\n");
 	dprintk("--> nfs4_referral_get_sb()\n");
 
+	printk(KERN_ALERT "ABX enter nfs4_remote_referral_mount-2\n");
 	mount_info.mntfh = nfs_alloc_fhandle();
+	printk(KERN_ALERT "ABX enter nfs4_remote_referral_mount-3\n");
 	if (mount_info.cloned == NULL || mount_info.mntfh == NULL)
 		goto out;
+	printk(KERN_ALERT "ABX enter nfs4_remote_referral_mount-4\n");
 
 	/* create a new volume representation */
 	server = nfs4_create_referral_server(mount_info.cloned, mount_info.mntfh);
+	printk(KERN_ALERT "ABX enter nfs4_remote_referral_mount-5\n");
 	if (IS_ERR(server)) {
 		mntroot = ERR_CAST(server);
 		goto out;
 	}
+	printk(KERN_ALERT "ABX enter nfs4_remote_referral_mount-6\n");
 
 	mntroot = nfs_fs_mount_common(server, flags, dev_name, &mount_info, &nfs_v4);
+	printk(KERN_ALERT "ABX enter nfs4_remote_referral_mount-7\n");
 out:
 	nfs_free_fhandle(mount_info.mntfh);
 	return mntroot;
@@ -302,15 +332,20 @@ static struct dentry *nfs4_referral_mount(struct file_system_type *fs_type,
 	struct dentry *res;
 
 	dprintk("--> nfs4_referral_mount()\n");
+	printk(KERN_ALERT "ABX enter nfs4_referral_mount-1\n");
 
 	export_path = data->mnt_path;
 	data->mnt_path = "/";
 
+	printk(KERN_ALERT "ABX enter nfs4_referral_mount-2\n");
 	root_mnt = nfs_do_root_mount(&nfs4_remote_referral_fs_type,
 			flags, data, data->hostname);
+	printk(KERN_ALERT "ABX enter nfs4_referral_mount-3\n");
 	data->mnt_path = export_path;
 
+	printk(KERN_ALERT "ABX enter nfs4_referral_mount-4\n");
 	res = nfs_follow_remote_path(root_mnt, export_path);
+	printk(KERN_ALERT "ABX enter nfs4_referral_mount-5\n");
 	dprintk("<-- nfs4_referral_mount() = %d%s\n",
 		PTR_ERR_OR_ZERO(res),
 		IS_ERR(res) ? " [error]" : "");
