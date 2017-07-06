@@ -1111,11 +1111,6 @@ mount_fs(struct file_system_type *type, int flags, const char *name, void *data)
 	char *secdata = NULL;
 	int error = -ENOMEM;
 
-	printk(KERN_ALERT "ABX---------------------------------\n");
-	printk(KERN_ALERT "ABX enter mount-fs-1\n");
-	printk(KERN_ALERT "ABX DEBUG type-name: %s\n",type->name);
-	printk(KERN_ALERT "ABX DEBUG flags: %d\n",flags);
-	printk(KERN_ALERT "ABX DEBUG name: %s\n",name);
 	if (data && !(type->fs_flags & FS_BINARY_MOUNTDATA)) {
 		secdata = alloc_secdata();
 		if (!secdata)
@@ -1126,14 +1121,11 @@ mount_fs(struct file_system_type *type, int flags, const char *name, void *data)
 			goto out_free_secdata;
 	}
 
-	printk(KERN_ALERT "ABX enter mount-fs-2\n");
 	root = type->mount(type, flags, name, data);
 	if (IS_ERR(root)) {
-		printk(KERN_ALERT "ABX enter mount-fs-2.5\n");
 		error = PTR_ERR(root);
 		goto out_free_secdata;
 	}
-	printk(KERN_ALERT "ABX enter mount-fs-3\n");
 	sb = root->d_sb;
 	BUG_ON(!sb);
 	WARN_ON(!sb->s_bdi);
@@ -1151,7 +1143,6 @@ mount_fs(struct file_system_type *type, int flags, const char *name, void *data)
 	 */
 	WARN((sb->s_maxbytes < 0), "%s set sb->s_maxbytes to "
 		"negative value (%lld)\n", type->name, sb->s_maxbytes);
-	printk(KERN_ALERT "ABX enter mount-fs-4\n");
 
 	up_write(&sb->s_umount);
 	free_secdata(secdata);

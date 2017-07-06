@@ -1275,8 +1275,6 @@ static void svc_bc_tcp_sock_detach(struct svc_xprt *xprt)
 }
 
 static struct svc_xprt_ops svc_tcp_bc_ops = {
-	//ABX INTERESTING
-	//.xpo_create = svc_bc_tcp_create_socket,
 	.xpo_create = svc_bc_create_socket,
 	.xpo_detach = svc_bc_tcp_sock_detach,
 	.xpo_free = svc_bc_sock_free,
@@ -1404,8 +1402,6 @@ static void svc_vsock_init(struct svc_sock *svsk, struct svc_serv *serv)
 	svc_xprt_init(sock_net(svsk->sk_sock->sk), &svc_vsock_class,
 		      &svsk->sk_xprt, serv);
 	set_bit(XPT_CACHE_AUTH, &svsk->sk_xprt.xpt_flags);
-	//ABX: bit not available
-	//set_bit(XPT_CONG_CTRL, &svsk->sk_xprt.xpt_flags);
 	if (sk->sk_state == VSOCK_SS_LISTEN) {
 		dprintk("setting up AF_VSOCK socket for listening\n");
 		set_bit(XPT_LISTENER, &svsk->sk_xprt.xpt_flags);
@@ -1666,14 +1662,6 @@ int svc_addsock(struct svc_serv *serv, const int fd, char *name_return,
 	if (!so)
 		return err;
 	err = -EPROTONOSUPPORT;
-	/* delete later ABX 
-	err = -EAFNOSUPPORT;
-	if ((so->sk->sk_family != PF_INET) && (so->sk->sk_family != PF_INET6))
-		goto out;
-	err =  -EPROTONOSUPPORT;
-	if (so->sk->sk_protocol != IPPROTO_TCP &&
-	    so->sk->sk_protocol != IPPROTO_UDP)
-	*/
 	switch (so->sk->sk_family) {
 		case PF_INET:
 		case PF_INET6:
@@ -1734,9 +1722,6 @@ static struct svc_xprt *svc_create_socket(struct svc_serv *serv,
 	dprintk("svc: svc_create_socket(%s, %d, %s)\n",
 			serv->sv_program->pg_name, protocol,
 			__svc_print_addr(sin, buf, sizeof(buf)));
-	//ABX INTERSTING : removed tcp part.
-
-//	ABX REMOVE if (protocol != IPPROTO_UDP && protocol != IPPROTO_TCP) {
 	if (sin->sa_family != AF_VSOCK &&
 		protocol != IPPROTO_UDP && protocol != IPPROTO_TCP) {
 		printk(KERN_WARNING "svc: only UDP and TCP "

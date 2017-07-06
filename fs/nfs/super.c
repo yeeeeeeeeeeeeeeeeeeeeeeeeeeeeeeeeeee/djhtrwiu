@@ -372,7 +372,6 @@ int __init register_nfs_fs(void)
 {
 	int ret;
 
-	printk(KERN_ALERT "ABX enter register_nfs_fs()\n");
         ret = register_filesystem(&nfs_fs_type);
 	if (ret < 0)
 		goto error_0;
@@ -403,7 +402,6 @@ error_0:
  */
 void __exit unregister_nfs_fs(void)
 {
-	printk(KERN_ALERT "ABX enter unregister_nfs_fs()\n");
 	unregister_shrinker(&acl_shrinker);
 	nfs_unregister_sysctl();
 	unregister_nfs4_fs();
@@ -608,7 +606,6 @@ static void nfs_show_nfsv4_options(struct seq_file *m, struct nfs_server *nfss,
 {
 	struct nfs_client *clp = nfss->nfs_client;
 
-	printk(KERN_ALERT "ABX enter nfs_show_nfsv4_options()\n");
 	seq_printf(m, ",clientaddr=%s", clp->cl_ipaddr);
 }
 #else
@@ -654,7 +651,6 @@ static void nfs_show_mount_options(struct seq_file *m, struct nfs_server *nfss,
 	u32 version = clp->rpc_ops->version;
 	int local_flock, local_fcntl;
 
-	printk(KERN_ALERT "ABX enter nfs_show_mount_options()\n");
 	nfs_show_nfs_version(m, version, clp->cl_minorversion);
 	seq_printf(m, ",rsize=%u", nfss->rsize);
 	seq_printf(m, ",wsize=%u", nfss->wsize);
@@ -1796,7 +1792,6 @@ static struct nfs_server *nfs_try_mount_request(struct nfs_mount_info *mount_inf
 	rpc_authflavor_t authlist[NFS_MAX_SECFLAVORS];
 	unsigned int authlist_len = ARRAY_SIZE(authlist);
 
-	printk(KERN_ALERT "ABX enter nfs_try_mount_request()\n");
 	status = nfs_request_mount(args, mount_info->mntfh, authlist,
 					&authlist_len);
 	if (status)
@@ -1864,23 +1859,18 @@ struct dentry *nfs_try_mount(int flags, const char *dev_name,
 {
 	struct nfs_server *server;
 
-	printk(KERN_ALERT "ABX enter nfs_try_mount-1()\n");
 	if (mount_info->parsed->need_mount)
 	{
-		printk(KERN_ALERT "ABX enter nfs_try_mount-2()\n");
 		server = nfs_try_mount_request(mount_info, nfs_mod);
 	}
 
 	else
 	{
-		printk(KERN_ALERT "ABX enter nfs_try_mount-3()\n");
 		server = nfs_mod->rpc_ops->create_server(mount_info, nfs_mod);
 	}
-	printk(KERN_ALERT "ABX enter nfs_try_mount-4()\n");
 
 	if (IS_ERR(server))
 		return ERR_CAST(server);
-	printk(KERN_ALERT "ABX enter nfs_try_mount-5()\n");
 
 	return nfs_fs_mount_common(server, flags, dev_name, mount_info, nfs_mod);
 }
@@ -2648,43 +2638,32 @@ struct dentry *nfs_fs_mount(struct file_system_type *fs_type,
 	struct nfs_subversion *nfs_mod;
 	int error;
 
-	printk(KERN_ALERT "ABX enter nfs_fs_mount-1()\n");
 	mount_info.parsed = nfs_alloc_parsed_mount_data();
 	mount_info.mntfh = nfs_alloc_fhandle();
-	printk(KERN_ALERT "ABX enter nfs_fs_mount-2()\n");
 	if (mount_info.parsed == NULL || mount_info.mntfh == NULL)
 		goto out;
 
 	/* Validate the mount data */
-	printk(KERN_ALERT "ABX enter nfs_fs_mount-3()\n");
 	error = nfs_validate_mount_data(fs_type, raw_data, mount_info.parsed, mount_info.mntfh, dev_name);
 	if (error == NFS_TEXT_DATA)
 		error = nfs_validate_text_mount_data(raw_data, mount_info.parsed, dev_name);
-	printk(KERN_ALERT "ABX enter nfs_fs_mount-4()\n");
 	if (error < 0) {
 		mntroot = ERR_PTR(error);
 		goto out;
 	}
-	printk(KERN_ALERT "ABX enter nfs_fs_mount-5()\n");
 
 	nfs_mod = get_nfs_version(mount_info.parsed->version);
-	printk(KERN_ALERT "ABX DEBUG nfs_version: %u\n",mount_info.parsed->version);
 	if (IS_ERR(nfs_mod)) {
 		mntroot = ERR_CAST(nfs_mod);
 		goto out;
 	}
-	printk(KERN_ALERT "ABX enter nfs_fs_mount-6()\n");
 
 	mntroot = nfs_mod->rpc_ops->try_mount(flags, dev_name, &mount_info, nfs_mod);
-	printk(KERN_ALERT "ABX enter nfs_fs_mount-7()\n");
 
 	put_nfs_version(nfs_mod);
 out:
-	printk(KERN_ALERT "ABX enter nfs_fs_mount-8()\n");
 	nfs_free_parsed_mount_data(mount_info.parsed);
-	printk(KERN_ALERT "ABX enter nfs_fs_mount-9()\n");
 	nfs_free_fhandle(mount_info.mntfh);
-	printk(KERN_ALERT "ABX exit nfs_fs_mount()\n");
 	return mntroot;
 }
 EXPORT_SYMBOL_GPL(nfs_fs_mount);
@@ -2760,7 +2739,6 @@ static int nfs4_validate_mount_data(void *options,
 	struct nfs4_mount_data *data = (struct nfs4_mount_data *)options;
 	char *c;
 
-	printk(KERN_ALERT "ABX enter nfs4-validate_mount_data()\n");
 	if (data == NULL)
 		goto out_no_data;
 

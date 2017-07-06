@@ -1132,7 +1132,6 @@ static inline void xs_stream_read_fraghdr(struct rpc_xprt *xprt, struct xdr_skb_
 	/* Sanity check of the record length */
 	if (unlikely(transport->stream_reclen < 8)) {
 		dprintk("RPC:       invalid record fragment length\n");
-		//ABX:
 		xs_stream_force_close(xprt);
 		return;
 	}
@@ -1372,7 +1371,6 @@ static inline int _xs_stream_read_data(struct rpc_xprt *xprt,
 		xs_stream_read_reply(xprt, desc) :
 		xs_stream_read_callback(xprt, desc);
 }
-	//ABX INTERSTING
 static int xs_stream_bc_up(struct svc_serv *serv, struct net *net)
 {
 	int ret;
@@ -1560,13 +1558,11 @@ static void xs_stream_reset_state(struct rpc_xprt *xprt,
 {
 	struct sock_xprt *transport = container_of(xprt,
 			struct sock_xprt, xprt);
-	//ABX INTERSTING
 	transport->stream_offset = 0;
 	transport->stream_reclen = 0;
 	transport->stream_copied = 0;
 	transport->stream_flags =
 		STREAM_RCV_COPY_FRAGHDR | STREAM_RCV_COPY_XID;
-	//ABX INTERSTING
 	transport->stream_read_sock = read_sock;
 }
 
@@ -1901,9 +1897,6 @@ static int xs_bind(struct sock_xprt *transport, struct socket *sock)
  */
 static void xs_dummy_rpcbind(struct rpc_task *task)
 {
-	//ABX INTERSTING: which commit replaces this?
-	//xprt_set_bound(task->tk_xprt);
-	printk(KERN_ALERT "ABX enter XXX xs_dummy_rpcbind-1\n");
 	rcu_read_lock();
 	xprt_set_bound(rcu_dereference(task->tk_client->cl_xprt));
 	rcu_read_unlock();

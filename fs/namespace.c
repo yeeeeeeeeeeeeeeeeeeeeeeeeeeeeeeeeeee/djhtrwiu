@@ -977,17 +977,14 @@ vfs_kern_mount(struct file_system_type *type, int flags, const char *name, void 
 	if (flags & MS_KERNMOUNT)
 		mnt->mnt.mnt_flags = MNT_INTERNAL;
 
-	printk(KERN_ALERT "ABX enter vfs_kern_mount-1\n");
 
 	root = mount_fs(type, flags, name, data);
 	if (IS_ERR(root)) {
-		printk(KERN_ALERT "ABX enter vfs_kern_mount-1.5\n");
 		mnt_free_id(mnt);
 		free_vfsmnt(mnt);
 		return ERR_CAST(root);
 	}
 
-	printk(KERN_ALERT "ABX enter vfs_kern_mount-2\n");
 	mnt->mnt.mnt_root = root;
 	mnt->mnt.mnt_sb = root->d_sb;
 	mnt->mnt_mountpoint = mnt->mnt.mnt_root;
@@ -2491,19 +2488,19 @@ static int do_new_mount(struct path *path, const char *fstype, int flags,
 			}
 		}
 	}
-	printk(KERN_ALERT "ABX enter do_new_mount-1\n");
+
 
 	mnt = vfs_kern_mount(type, flags, name, data);
 	if (!IS_ERR(mnt) && (type->fs_flags & FS_HAS_SUBTYPE) &&
 	    !mnt->mnt_sb->s_subtype)
 		mnt = fs_set_subtype(mnt, fstype);
-	printk(KERN_ALERT "ABX enter do_new_mount-2\n");
+
 
 	put_filesystem(type);
 	if (IS_ERR(mnt))
 		return PTR_ERR(mnt);
 
-	printk(KERN_ALERT "ABX enter do_new_mount-3\n");
+
 	err = do_add_mount(real_mount(mnt), path, mnt_flags);
 	if (err)
 		mntput(mnt);
@@ -2755,24 +2752,24 @@ long do_mount(const char *dev_name, const char __user *dir_name,
 	/* Basic sanity checks */
 	if (data_page)
 		((char *)data_page)[PAGE_SIZE - 1] = 0;
-	printk(KERN_ALERT "ABX enter do_mount-1\n");
+
 	/* ... and get the mountpoint */
 	retval = nameidata_set_temporary(dir_name);
 	if (retval)
 		return retval;
-	printk(KERN_ALERT "ABX enter do_mount-2\n");
+
 	retval = user_path(dir_name, &path);
 	if (retval) {
 		nameidata_restore_temporary();
 		return retval;
 	}
 
-	printk(KERN_ALERT "ABX enter do_mount-3\n");
+
 	retval = security_sb_mount(dev_name, &path,
 				   type_page, flags, data_page);
 	nameidata_restore_temporary();
 
-	printk(KERN_ALERT "ABX enter do_mount-4\n");
+
 	if (!retval && !may_mount())
 		retval = -EPERM;
 	if (retval)
@@ -2821,7 +2818,7 @@ long do_mount(const char *dev_name, const char __user *dir_name,
 		retval = do_move_mount(&path, dev_name);
 	else
 	{
-		printk(KERN_ALERT "ABX enter do_mount-5\n");
+
 		retval = do_new_mount(&path, type_page, flags, mnt_flags,
 				      dev_name, data_page);
 	}
@@ -3003,7 +3000,7 @@ SYSCALL_DEFINE5(mount, char __user *, dev_name, char __user *, dir_name,
 	char *kernel_dev;
 	unsigned long data_page;
 
-	printk(KERN_ALERT "ABX: mount(2) entered.\n");
+
 	kernel_type = copy_mount_string(type);
 	ret = PTR_ERR(kernel_type);
 	if (IS_ERR(kernel_type))

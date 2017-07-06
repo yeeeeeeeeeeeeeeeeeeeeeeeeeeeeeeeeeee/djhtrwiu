@@ -451,25 +451,18 @@ static struct rpc_clnt *rpc_create_xprt(struct rpc_create_args *args,
 					struct rpc_xprt *xprt)
 {
 	struct rpc_clnt *clnt = NULL;
-	printk(KERN_ALERT "ABX enter rpc_create_xprt-1\n");
 
 	clnt = rpc_new_client(args, xprt, NULL);
-	printk(KERN_ALERT "ABX enter rpc_create_xprt-2\n");
 	if (IS_ERR(clnt))
 		return clnt;
-	printk(KERN_ALERT "ABX enter rpc_create_xprt-3\n");
 
 	if (!(args->flags & RPC_CLNT_CREATE_NOPING)) {
 		int err = rpc_ping(clnt);
-	printk(KERN_ALERT "ABX enter rpc_create_xprt-4\n");
 		if (err != 0) {
-	printk(KERN_ALERT "ABX enter rpc_create_xprt-5\n");
 			rpc_shutdown_client(clnt);
-	printk(KERN_ALERT "ABX enter rpc_create_xprt-6\n");
 			return ERR_PTR(err);
 		}
 	}
-	printk(KERN_ALERT "ABX enter rpc_create_xprt-7\n");
 
 	clnt->cl_softrtry = 1;
 	if (args->flags & RPC_CLNT_CREATE_HARDRTRY)
@@ -511,16 +504,11 @@ struct rpc_clnt *rpc_create(struct rpc_create_args *args)
 	};
 	char servername[48];
 
-		printk(KERN_ALERT "ABX enter rpc_create-1\n");
 	if (args->bc_xprt) {
-		printk(KERN_ALERT "ABX enter rpc_create-2\n");
 		WARN_ON(args->protocol != XPRT_TRANSPORT_BC_TCP);
-		printk(KERN_ALERT "ABX enter rpc_create-3\n");
 		xprt = args->bc_xprt->xpt_bc_xprt;
 		if (xprt) {
-		printk(KERN_ALERT "ABX enter rpc_create-4\n");
 			xprt_get(xprt);
-		printk(KERN_ALERT "ABX enter rpc_create-5\n");
 			return rpc_create_xprt(args, xprt);
 		}
 	}
@@ -529,7 +517,6 @@ struct rpc_clnt *rpc_create(struct rpc_create_args *args)
 		xprtargs.flags |= XPRT_CREATE_INFINITE_SLOTS;
 	if (args->flags & RPC_CLNT_CREATE_NO_IDLE_TIMEOUT)
 		xprtargs.flags |= XPRT_CREATE_NO_IDLE_TIMEOUT;
-		printk(KERN_ALERT "ABX enter rpc_create-6\n");
 	/*
 	 * If the caller chooses not to specify a hostname, whip
 	 * up a string representation of the passed-in address.
@@ -563,13 +550,10 @@ struct rpc_clnt *rpc_create(struct rpc_create_args *args)
 		}
 		xprtargs.servername = servername;
 	}
-		printk(KERN_ALERT "ABX enter rpc_create-7\n");
 
 	xprt = xprt_create_transport(&xprtargs);
-		printk(KERN_ALERT "ABX enter rpc_create-8\n");
 	if (IS_ERR(xprt))
 		return (struct rpc_clnt *)xprt;
-		printk(KERN_ALERT "ABX enter rpc_create-9\n");
 
 	/*
 	 * By default, kernel RPC client connects from a reserved port.
@@ -580,7 +564,6 @@ struct rpc_clnt *rpc_create(struct rpc_create_args *args)
 	xprt->resvport = 1;
 	if (args->flags & RPC_CLNT_CREATE_NONPRIVPORT)
 		xprt->resvport = 0;
-		printk(KERN_ALERT "ABX enter rpc_create-10\n");
 
 	return rpc_create_xprt(args, xprt);
 }
@@ -969,27 +952,19 @@ static const struct rpc_call_ops rpc_default_ops = {
 struct rpc_task *rpc_run_task(const struct rpc_task_setup *task_setup_data)
 {
 	struct rpc_task *task;
-	printk(KERN_ALERT "ABX enter rpc_run_task-1\n");
 
 	task = rpc_new_task(task_setup_data);
-	printk(KERN_ALERT "ABX enter rpc_run_task-2\n");
 	if (IS_ERR(task))
 		goto out;
-	printk(KERN_ALERT "ABX enter rpc_run_task-3\n");
 
 	rpc_task_set_client(task, task_setup_data->rpc_client);
-	printk(KERN_ALERT "ABX enter rpc_run_task-4\n");
 	rpc_task_set_rpc_message(task, task_setup_data->rpc_message);
-	printk(KERN_ALERT "ABX enter rpc_run_task-5\n");
 
 	if (task->tk_action == NULL)
 		rpc_call_start(task);
-	printk(KERN_ALERT "ABX enter rpc_run_task-6\n");
 
 	atomic_inc(&task->tk_count);
-	printk(KERN_ALERT "ABX enter rpc_run_task-7\n");
 	rpc_execute(task);
-	printk(KERN_ALERT "ABX enter rpc_run_task-8\n");
 out:
 	return task;
 }
@@ -1012,27 +987,19 @@ int rpc_call_sync(struct rpc_clnt *clnt, const struct rpc_message *msg, int flag
 	};
 	int status;
 
-	printk(KERN_ALERT "ABX enter rpc_call_sync-1\n");
 
 	WARN_ON_ONCE(flags & RPC_TASK_ASYNC);
 	if (flags & RPC_TASK_ASYNC) {
-	printk(KERN_ALERT "ABX enter rpc_call_sync-2\n");
 		rpc_release_calldata(task_setup_data.callback_ops,
 			task_setup_data.callback_data);
-	printk(KERN_ALERT "ABX enter rpc_call_sync-3\n");
 		return -EINVAL;
 	}
-	printk(KERN_ALERT "ABX enter rpc_call_sync-4\n");
 
 	task = rpc_run_task(&task_setup_data);
-	printk(KERN_ALERT "ABX enter rpc_call_sync-5\n");
 	if (IS_ERR(task))
 		return PTR_ERR(task);
-	printk(KERN_ALERT "ABX enter rpc_call_sync-6\n");
 	status = task->tk_status;
-	printk(KERN_ALERT "ABX enter rpc_call_sync-7\n");
 	rpc_put_task(task);
-	printk(KERN_ALERT "ABX enter rpc_call_sync-8\n");
 	return status;
 }
 EXPORT_SYMBOL_GPL(rpc_call_sync);
@@ -2461,13 +2428,9 @@ static int rpc_ping(struct rpc_clnt *clnt)
 		.rpc_proc = &rpcproc_null,
 	};
 	int err;
-	printk(KERN_ALERT "ABX enter rpc_ping-1\n");
 	msg.rpc_cred = authnull_ops.lookup_cred(NULL, NULL, 0);
-	printk(KERN_ALERT "ABX enter rpc_ping-2\n");
 	err = rpc_call_sync(clnt, &msg, RPC_TASK_SOFT | RPC_TASK_SOFTCONN);
-	printk(KERN_ALERT "ABX enter rpc_ping-3\n");
 	put_rpccred(msg.rpc_cred);
-	printk(KERN_ALERT "ABX enter rpc_ping-4\n");
 	return err;
 }
 

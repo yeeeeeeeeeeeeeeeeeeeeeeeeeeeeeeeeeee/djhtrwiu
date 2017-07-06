@@ -187,13 +187,6 @@ static void ip_map_request(struct cache_detail *cd,
 		snprintf(text_addr, 10, "vsock:%u", im->m_svm.svm_cid);
 		break;
 	}
-	/* ABX: remove
-	if (ipv6_addr_v4mapped(&(im->m_addr))) {
-		snprintf(text_addr, 20, "%pI4", &im->m_addr.s6_addr32[3]);
-	} else {
-		snprintf(text_addr, 40, "%pI6", &im->m_addr);
-	}
-	*/
 
 	qword_add(bpp, blen, im->m_class);
 	qword_add(bpp, blen, text_addr);
@@ -334,14 +327,6 @@ static int ip_map_show(struct seq_file *m,
 			dom);
 		break;
 	}
-	/* ABX remove: 
-	if (ipv6_addr_v4mapped(&addr)) {
-		seq_printf(m, "%s %pI4 %s\n",
-			im->m_class, &addr.s6_addr32[3], dom);
-	} else {
-		seq_printf(m, "%s %pI6 %s\n", im->m_class, &addr, dom);
-	}
-	*/
 	return 0;
 }
 
@@ -369,12 +354,6 @@ static struct ip_map *__ip_map_lookup(struct cache_detail *cd, char *class,
 	struct cache_head *ch;
 
 	strcpy(ip.m_class, class);
-	/* ABX REMOVE
-	ip.m_addr = *addr;
-	ch = sunrpc_cache_lookup(cd, &ip.h,
-				 hash_str(class, IP_HASHBITS) ^
-				 hash_ip6(addr));
-	*/
 	switch (sap->sa_family) {
 	case AF_INET6:
 		ip.m_sin6 = *(struct sockaddr_in6 *)sap;
@@ -776,7 +755,6 @@ svcauth_unix_set_client(struct svc_rqst *rqstp)
 		break;
 	case AF_INET6:
 		sap = svc_addr(rqstp);
-		//ABX REMOVE sin6 = svc_addr_in6(rqstp);
 		break;
 	case AF_VSOCK:
 		sap = svc_addr(rqstp);
