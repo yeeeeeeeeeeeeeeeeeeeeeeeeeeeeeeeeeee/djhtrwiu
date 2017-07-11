@@ -163,6 +163,52 @@
     },
     {
       "key": {
+        "uuid": "4e828169_a7f329c8",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:16:02Z",
+      "side": 1,
+      "message": "this is not syncronized with any other calls like read/write/poll and will cause access to uninitialized memory",
+      "range": {
+        "startLine": 336,
+        "startChar": 6,
+        "endLine": 336,
+        "endChar": 22
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0f3f6a_55ef67c0",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:16:02Z",
+      "side": 1,
+      "message": "not syncronized with close() and will read freed memory if close() wins race",
+      "range": {
+        "startLine": 342,
+        "startChar": 18,
+        "endLine": 342,
+        "endChar": 32
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d6d4837_60f43af0",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -179,6 +225,29 @@
         "startChar": 14,
         "endLine": 365,
         "endChar": 0
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e436a4_18530686",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:16:02Z",
+      "side": 1,
+      "message": "not syncronized with close() and will read freed memory if close() wins race",
+      "range": {
+        "startLine": 370,
+        "startChar": 15,
+        "endLine": 370,
+        "endChar": 29
       },
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -225,6 +294,144 @@
         "startChar": 24,
         "endLine": 400,
         "endChar": 2
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37b1eb23_d6f10d80",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:16:02Z",
+      "side": 1,
+      "message": "not syncronized with close() and will read freed memory if close() wins race",
+      "range": {
+        "startLine": 414,
+        "startChar": 11,
+        "endLine": 414,
+        "endChar": 25
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58db4e91_4dc8c4a9",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:16:02Z",
+      "side": 1,
+      "message": "not syncronized with close() and will read freed memory if close() wins race",
+      "range": {
+        "startLine": 438,
+        "startChar": 21,
+        "endLine": 438,
+        "endChar": 34
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd3e9d7_43ca7a20",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:16:02Z",
+      "side": 1,
+      "message": "ideally these consts should be #defined with meaningful names so people who never read about virtio can reason about what this condition checks for",
+      "range": {
+        "startLine": 492,
+        "startChar": 3,
+        "endLine": 492,
+        "endChar": 43
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d020cf8_a9b117ae",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:16:02Z",
+      "side": 1,
+      "message": "return never frees mutex",
+      "range": {
+        "startLine": 500,
+        "startChar": 4,
+        "endLine": 500,
+        "endChar": 30
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f822f8_08e6f066",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:16:02Z",
+      "side": 1,
+      "message": "you release mutex after checking for duplicate IDs, by now another could have been added that is now a dupe of this one. this whole func must be run under that mutex to prevent this, or at least lines 497 - 515",
+      "range": {
+        "startLine": 508,
+        "startChar": 2,
+        "endLine": 508,
+        "endChar": 14
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f429e6_1a1d7941",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:16:02Z",
+      "side": 1,
+      "message": "here and in all other places as soon as this is done, vfd can be deleted by close()",
+      "range": {
+        "startLine": 535,
+        "startChar": 1,
+        "endLine": 535,
+        "endChar": 30
       },
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
