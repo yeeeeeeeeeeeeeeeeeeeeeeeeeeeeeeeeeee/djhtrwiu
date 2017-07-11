@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1e9329d_5f4449d1",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "not safe simultaneously with any other virtq call",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19f7eed0_0747f0ba",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "atomic_init technically needed before set is safe to call",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 34
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4186a547_f1043419",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "rcu grace period before delete?\n\n * It is still required that the caller manage the synchronization and\n * lifetimes of the items. So if RCU lock-free lookups are used, typically\n * this would mean that the items have their own locks, or are amenable to\n * lock-free access; and that the items are freed by RCU (or only freed after\n * having been deleted from the idr tree *and* a synchronize_rcu() grace\n * period).",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 12
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9598410f_e15ca0b9",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "if qentry-\u003elen was too small, above subtract could have overflowed into very large unsigned vals and these checks will not work. the above subtraction might need to be signed",
+      "range": {
+        "startLine": 190,
+        "startChar": 30,
+        "endLine": 194,
+        "endChar": 10
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a465933_ac10ba0f",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "if data is partially read before encountering fault, seems like this code would read some of it, destroy kernel structured keeping it, but return EFAULT (effectively data is lost). Generally many kernel interfaces of this type return -EFAULT if they did not modify state in kernel, and otherwise return num bytes actually read and let the next read fault. Not sure of appropriate here but just fyi",
+      "range": {
+        "startLine": 222,
+        "startChar": 11,
+        "endLine": 225,
+        "endChar": 3
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeca20d0_8d8df422",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "the above func which checks for \u003c\u003d looks slightly nicer (takes care of overflow possibility)",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 251,
+        "endChar": 11
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a63304bd_0410899e",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "vfd_close_vbuffer is not freed in this path",
+      "range": {
+        "startLine": 318,
+        "startChar": 4,
+        "endLine": 318,
+        "endChar": 17
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d6d4837_60f43af0",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "this code is begging for a semaphore \"readable_count\" and a try_down in case of nonblokcing and else down_interruptible instead of this look with mutex locks and unlocks",
+      "range": {
+        "startLine": 349,
+        "startChar": 14,
+        "endLine": 365,
+        "endChar": 0
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e4dff21_4ff94743",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "currently this is dead code (due to how virtwl_vfd_recv() is claled) but if it were not, it would need to write *vfd_count to zero to avoid caller getting an idea of having gotten FDs while none were RXed)",
+      "range": {
+        "startLine": 377,
+        "startChar": 3,
+        "endLine": 378,
+        "endChar": 8
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bd5e1e1_ada4298f",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "ditto as above",
+      "range": {
+        "startLine": 382,
+        "startChar": 24,
+        "endLine": 400,
+        "endChar": 2
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8c8cb1c_823c798f",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "this func is documented not thread safe. but no lock around this call. is this the only thread accessing this vq?",
+      "range": {
+        "startLine": 598,
+        "startChar": 20,
+        "endLine": 598,
+        "endChar": 41
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a482203_d5f87f31",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "this func is documented not thread safe. but no lock around this call. is this the only thread accessing this vq?",
+      "range": {
+        "startLine": 616,
+        "startChar": 19,
+        "endLine": 616,
+        "endChar": 36
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7619c8e_42290c52",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "probably should only set this to true after checking \"ret\" in case it was ENOSPC and thus no buffers were added",
+      "range": {
+        "startLine": 625,
+        "startChar": 6,
+        "endLine": 625,
+        "endChar": 13
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "115d6dc2_3246bcea",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1150814
+      },
+      "writtenOn": "2017-07-11T00:02:48Z",
+      "side": 1,
+      "message": "if taken, this causes a mutex to be unlocked, except you never locked it in this path",
+      "range": {
+        "startLine": 628,
+        "startChar": 3,
+        "endLine": 628,
+        "endChar": 8
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
