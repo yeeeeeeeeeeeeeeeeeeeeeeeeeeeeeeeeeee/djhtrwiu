@@ -5,6 +5,7 @@
  * Copyright (c) 2018, The Linux Foundation. All rights reserved.
  */
 
+#include <dt-bindings/clock/qcom,dispcc-sdm845.h>
 #include <dt-bindings/clock/qcom,gcc-sdm845.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
@@ -451,6 +452,15 @@
 				phy-names = "usb2-phy", "usb3-phy";
 				dr_mode = "host";
 			};
+		};
+
+		clock_dispcc: qcom,dispcc@af00000 {
+			compatible = "qcom,dispcc-sdm845", "syscon";
+			reg = <0xaf00000 0x10000>;
+			reg-names = "cc_base";
+			#clock-cells = <1>;
+			#reset-cells = <1>;
+			#power-domain-cells = <1>;
 		};
 
 		spmi_bus: spmi@c440000 {
