@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee186a46_dfecca7b",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-07-13T17:30:33Z",
+      "side": 1,
+      "message": "Even the lowest setting of 0x01 gave a noticeable lag in the brightness transition. I think it\u0027s conflicting with our own smoothing.",
+      "parentUuid": "3aab1e3a_0b5efd33",
+      "range": {
+        "startLine": 130,
+        "startChar": 21,
+        "endLine": 130,
+        "endChar": 27
+      },
+      "revId": "ff1898fda1c0c2151c3484e6cf2603d3b88b634d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea936313_cebc6f96",
         "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-07-13T15:59:41Z",
       "side": 1,
       "message": "As far as I can tell your main goal is to set the brightness control to WLED_ISET.  Everything else you have here looks to be defaults.\n\nAgain, I dislike these opaque binary blobs.  Surprised this landed upstream...",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 131,
+        "endChar": 27
+      },
+      "revId": "ff1898fda1c0c2151c3484e6cf2603d3b88b634d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c81c09_0adcc761",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1003129
+      },
+      "writtenOn": "2017-07-13T17:30:33Z",
+      "side": 1,
+      "message": "Yep, the only goal here is to get i2c control instead of pwm input for brightness. The other defaults seem sane. This matches what we set in depthcharge, too.",
+      "parentUuid": "ea936313_cebc6f96",
       "range": {
         "startLine": 131,
         "startChar": 20,
