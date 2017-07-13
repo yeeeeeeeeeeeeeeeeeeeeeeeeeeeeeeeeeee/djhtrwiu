@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aab1e3a_0b5efd33",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-13T15:59:41Z",
+      "side": 1,
+      "message": "This is \"fading disabled\".  Do we get smoother transitions if we set this to some other value?  Each value here is 50 us w/ a max of 12.75 ms.  \n\nGotta love opaque registers in DT, but strangely it seems common in upstream backlight drivers (???)\n\nAlso note that the datasheet I have makes it seem like this is the default, though I guess it still doesn\u0027t hurt to actually set it to 0.",
+      "range": {
+        "startLine": 130,
+        "startChar": 21,
+        "endLine": 130,
+        "endChar": 27
+      },
+      "revId": "ff1898fda1c0c2151c3484e6cf2603d3b88b634d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea936313_cebc6f96",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-gru.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-07-13T15:59:41Z",
+      "side": 1,
+      "message": "As far as I can tell your main goal is to set the brightness control to WLED_ISET.  Everything else you have here looks to be defaults.\n\nAgain, I dislike these opaque binary blobs.  Surprised this landed upstream...",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 131,
+        "endChar": 27
+      },
+      "revId": "ff1898fda1c0c2151c3484e6cf2603d3b88b634d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
