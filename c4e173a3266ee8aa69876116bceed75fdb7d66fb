@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "092b1bef_0cba3265",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "I made explicit that this function must be called with a lock held.",
+      "parentUuid": "f1e9329d_5f4449d1",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19f7eed0_0747f0ba",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dcd863e_61ea7f8f",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "As discussed, this is the proper way for dynamically allocated atomics.",
+      "parentUuid": "19f7eed0_0747f0ba",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 34
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cbf9f7d0_dae41749",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "I believe interleaving the vfds_lock with the vfd-\u003elock fixes this issue.",
+      "parentUuid": "4186a547_f1043419",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 12
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9598410f_e15ca0b9",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25fccb74_59cdcc07",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "converted it all to signed",
+      "parentUuid": "9598410f_e15ca0b9",
+      "range": {
+        "startLine": 190,
+        "startChar": 30,
+        "endLine": 194,
+        "endChar": 10
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "301b7572_30283502",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "I\u0027ve implemented that advice.",
+      "parentUuid": "9a465933_ac10ba0f",
+      "range": {
+        "startLine": 222,
+        "startChar": 11,
+        "endLine": 225,
+        "endChar": 3
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aeca20d0_8d8df422",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5d8289b_36799cfd",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeca20d0_8d8df422",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 251,
+        "endChar": 11
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "013ee75d_16fcb33e",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "a63304bd_0410899e",
+      "range": {
+        "startLine": 318,
+        "startChar": 4,
+        "endLine": 318,
+        "endChar": 17
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e828169_a7f329c8",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -183,6 +351,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff8600b0_02034deb",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e828169_a7f329c8",
+      "range": {
+        "startLine": 336,
+        "startChar": 6,
+        "endLine": 336,
+        "endChar": 22
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "802c49d2_9f52e676",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Only when the file is release will close be invoked, but because we are given a filp, we must have a reference to the file.",
+      "parentUuid": "7f0f3f6a_55ef67c0",
+      "range": {
+        "startLine": 342,
+        "startChar": 18,
+        "endLine": 342,
+        "endChar": 32
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d6d4837_60f43af0",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -229,6 +445,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d22190_b86297b8",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "This function is obsolete.",
+      "parentUuid": "8d6d4837_60f43af0",
+      "range": {
+        "startLine": 349,
+        "startChar": 14,
+        "endLine": 365,
+        "endChar": 0
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "4515992e_1b7ccc5b",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Only when the file is release will close be invoked, but because we are given a filp, we must have a reference to the file.",
+      "parentUuid": "89e436a4_18530686",
+      "range": {
+        "startLine": 370,
+        "startChar": 15,
+        "endLine": 370,
+        "endChar": 29
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e4dff21_4ff94743",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -275,6 +539,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2628a569_ef9769aa",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e4dff21_4ff94743",
+      "range": {
+        "startLine": 377,
+        "startChar": 3,
+        "endLine": 378,
+        "endChar": 8
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "2c4c3091_a785d983",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "I\u0027ve simplified this down so I don\u0027t need to maintain a readable_count. I\u0027m also not sure how a semaphore would have worked here, as I don\u0027t think you can down a semaphore my more than it\u0027s been upped, which is what we would want in case the user reads more data that we have available.",
+      "parentUuid": "5bd5e1e1_ada4298f",
+      "range": {
+        "startLine": 382,
+        "startChar": 24,
+        "endLine": 400,
+        "endChar": 2
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37b1eb23_d6f10d80",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -321,6 +633,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d41ddf5b_e66e9a56",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37b1eb23_d6f10d80",
+      "range": {
+        "startLine": 414,
+        "startChar": 11,
+        "endLine": 414,
+        "endChar": 25
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "798e4583_bc958e59",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58db4e91_4dc8c4a9",
+      "range": {
+        "startLine": 438,
+        "startChar": 21,
+        "endLine": 438,
+        "endChar": 34
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dd3e9d7_43ca7a20",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -367,6 +727,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87600c04_e5be4b2a",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dd3e9d7_43ca7a20",
+      "range": {
+        "startLine": 492,
+        "startChar": 3,
+        "endLine": 492,
+        "endChar": 43
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "f09d0017_ead34599",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d020cf8_a9b117ae",
+      "range": {
+        "startLine": 500,
+        "startChar": 4,
+        "endLine": 500,
+        "endChar": 30
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82f822f8_08e6f066",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -413,6 +821,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abe2f6b5_f995090a",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82f822f8_08e6f066",
+      "range": {
+        "startLine": 508,
+        "startChar": 2,
+        "endLine": 508,
+        "endChar": 14
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -439,6 +871,30 @@
     },
     {
       "key": {
+        "uuid": "6efebb05_cf56afed",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "locked",
+      "parentUuid": "67f429e6_1a1d7941",
+      "range": {
+        "startLine": 535,
+        "startChar": 1,
+        "endLine": 535,
+        "endChar": 30
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8c8cb1c_823c798f",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -459,6 +915,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c32a6bf_dfdce55b",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "locked",
+      "parentUuid": "c8c8cb1c_823c798f",
+      "range": {
+        "startLine": 598,
+        "startChar": 20,
+        "endLine": 598,
+        "endChar": 41
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -485,6 +965,30 @@
     },
     {
       "key": {
+        "uuid": "ea62b6dc_a359483e",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "locked",
+      "parentUuid": "8a482203_d5f87f31",
+      "range": {
+        "startLine": 616,
+        "startChar": 19,
+        "endLine": 616,
+        "endChar": 36
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7619c8e_42290c52",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -505,6 +1009,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e4da736_11906b8b",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "a7619c8e_42290c52",
+      "range": {
+        "startLine": 625,
+        "startChar": 6,
+        "endLine": 625,
+        "endChar": 13
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -531,6 +1059,30 @@
     },
     {
       "key": {
+        "uuid": "4d3e09e1_b43540c7",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "115d6dc2_3246bcea",
+      "range": {
+        "startLine": 628,
+        "startChar": 3,
+        "endLine": 628,
+        "endChar": 8
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "233ae37b_b89addf0",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -551,6 +1103,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0df53f3_2e56a922",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "vfd can\u0027t be closed because fdget gives us a ref count.",
+      "parentUuid": "233ae37b_b89addf0",
+      "range": {
+        "startLine": 695,
+        "startChar": 3,
+        "endLine": 695,
+        "endChar": 40
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -577,6 +1153,30 @@
     },
     {
       "key": {
+        "uuid": "7a93ed28_10e7a215",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "limited len to a u32.",
+      "parentUuid": "c5d7f3cc_cd1cd767",
+      "range": {
+        "startLine": 706,
+        "startChar": 24,
+        "endLine": 706,
+        "endChar": 75
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1af84f88_76d8a1b6",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -597,6 +1197,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04ca74ad_056b7bb1",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1af84f88_76d8a1b6",
+      "range": {
+        "startLine": 722,
+        "startChar": 6,
+        "endLine": 723,
+        "endChar": 7
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -623,6 +1247,30 @@
     },
     {
       "key": {
+        "uuid": "343f0ec0_c9b8071c",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "dfab196f_9a3dfe4a",
+      "range": {
+        "startLine": 738,
+        "startChar": 1,
+        "endLine": 752,
+        "endChar": 0
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad4932b1_b6013dac",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -646,6 +1294,30 @@
     },
     {
       "key": {
+        "uuid": "476624e7_880896ff",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad4932b1_b6013dac",
+      "range": {
+        "startLine": 760,
+        "startChar": 1,
+        "endLine": 761,
+        "endChar": 33
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0031754_f19b458d",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -657,6 +1329,30 @@
       "writtenOn": "2017-07-11T01:31:46Z",
       "side": 1,
       "message": "same locking thing as before",
+      "range": {
+        "startLine": 815,
+        "startChar": 5,
+        "endLine": 820,
+        "endChar": 9
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f394586_e9e75e8d",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "same as what other locking thing?",
+      "parentUuid": "b0031754_f19b458d",
       "range": {
         "startLine": 815,
         "startChar": 5,
@@ -692,6 +1388,30 @@
     },
     {
       "key": {
+        "uuid": "0cb6e811_7b44d20e",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "e12a8245_dd9dee21",
+      "range": {
+        "startLine": 847,
+        "startChar": 14,
+        "endLine": 864,
+        "endChar": 18
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c782575_2e972ca0",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -712,6 +1432,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6a8eb0_445ce30b",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "1c782575_2e972ca0",
+      "range": {
+        "startLine": 872,
+        "startChar": 0,
+        "endLine": 873,
+        "endChar": 69
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -738,6 +1482,30 @@
     },
     {
       "key": {
+        "uuid": "8cae73a4_cfc02f10",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "413a69c9_771d8cb3",
+      "range": {
+        "startLine": 973,
+        "startChar": 4,
+        "endLine": 973,
+        "endChar": 19
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc0b09ea_85561bee",
         "filename": "drivers/virtio/virtio_wl.c",
         "patchSetId": 1
@@ -758,6 +1526,30 @@
       "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff167d95_3107e521",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-07-15T03:04:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc0b09ea_85561bee",
+      "range": {
+        "startLine": 984,
+        "startChar": 5,
+        "endLine": 985,
+        "endChar": 11
+      },
+      "revId": "c4e173a3266ee8aa69876116bceed75fdb7d66fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
