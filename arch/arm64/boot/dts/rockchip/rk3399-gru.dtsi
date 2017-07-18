@@ -488,7 +488,7 @@
 	};
 
 	/* END REGULATORS */
-	firmware {
+	firmware: firmware {
 		chromeos {
 			pinctrl-names = "default";
 			pinctrl-0 = <&ap_fw_wp>;
@@ -496,7 +496,7 @@
 		};
 	};
 
-	io-domains {
+	io_domains: io-domains {
 		compatible = "rockchip,rk3399-io-voltage-domain";
 		rockchip,grf = <&grf>;
 
