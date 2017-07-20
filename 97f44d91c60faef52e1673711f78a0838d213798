@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f9edc91_e89436bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178864
+      },
+      "writtenOn": "2017-07-20T22:30:13Z",
+      "side": 1,
+      "message": "Nice whitespace detection feature Gerrit.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "97f44d91c60faef52e1673711f78a0838d213798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c864ba_641c0a2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1178864
+      },
+      "writtenOn": "2017-07-20T22:30:13Z",
+      "side": 1,
+      "message": "Nit: I prefer one TEST\u003d prefix per test; not per line.",
+      "revId": "97f44d91c60faef52e1673711f78a0838d213798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c618a3_c1769ff0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178864
+      },
+      "writtenOn": "2017-07-20T22:30:13Z",
+      "side": 1,
+      "message": "CQ-DEPEND\u003dCL:489689 but it\u0027s already merged now anyway so: nit.",
+      "revId": "97f44d91c60faef52e1673711f78a0838d213798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
