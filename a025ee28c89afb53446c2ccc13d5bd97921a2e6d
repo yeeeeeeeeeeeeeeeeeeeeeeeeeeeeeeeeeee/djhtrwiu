@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "77a04cac_62151672",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-21T06:47:27Z",
+      "side": 1,
+      "message": "\"i2c/ov13585: \" of course, sorry.",
+      "parentUuid": "8520e9dc_2652ceb2",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "a025ee28c89afb53446c2ccc13d5bd97921a2e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c69ea8ff_58fc33e7",
         "filename": "drivers/media/i2c/ov13858.c",
         "patchSetId": 1
