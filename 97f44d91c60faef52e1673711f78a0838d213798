@@ -74,6 +74,24 @@
       "revId": "97f44d91c60faef52e1673711f78a0838d213798",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfb63b85_0f6989fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2017-07-24T23:20:58Z",
+      "side": 1,
+      "message": "Thanks Nicolas for filing malformed CQ-DEPEND bug https://bugs.chromium.org/p/chromium/issues/detail?id\u003d748265",
+      "parentUuid": "80349c63_2f2d8793",
+      "revId": "97f44d91c60faef52e1673711f78a0838d213798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
