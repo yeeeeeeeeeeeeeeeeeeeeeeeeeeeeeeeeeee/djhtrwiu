@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "7269c8cf_79dd9aaf",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-07-25T06:08:47Z",
+      "side": 1,
+      "message": "Why you don\u0027t think so? Wouldn\u0027t this make the userspace get incorrect value after the format is changed? Sure, we can move this discussion to upstream, but it\u0027s necessary to address this concern to land this patch to ChromeOS kernel as well, because it looks critical to camera operation...",
+      "parentUuid": "3d09cccb_00ea9a1f",
+      "revId": "a025ee28c89afb53446c2ccc13d5bd97921a2e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9647de3b_309c2769",
         "filename": "drivers/media/i2c/ov13858.c",
         "patchSetId": 1
