@@ -22,6 +22,30 @@
       "revId": "9c426eb4ed5c9357a738838999548637076e8360",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2785b845_4fdeacb6",
+        "filename": "drivers/net/wireless-4.2/ath/regd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1212794
+      },
+      "writtenOn": "2017-07-25T20:40:15Z",
+      "side": 1,
+      "message": "Do you mean why #endif and then immediately start the same #ifndef again?\nI agree, can\u0027t see a reason for it, but was keeping the patch the same as wireless-3.18.",
+      "parentUuid": "64868e16_c1d70c44",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 42
+      },
+      "revId": "9c426eb4ed5c9357a738838999548637076e8360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
