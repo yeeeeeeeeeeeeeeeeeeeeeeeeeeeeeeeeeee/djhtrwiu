@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "600295f1_60921a33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2017-07-25T02:34:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a04cac_62151672",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "a025ee28c89afb53446c2ccc13d5bd97921a2e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c69ea8ff_58fc33e7",
         "filename": "drivers/media/i2c/ov13858.c",
         "patchSetId": 1
@@ -66,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "3d09cccb_00ea9a1f",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2017-07-25T02:34:07Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to update exposure limits, can we discuss this on upstream? I am going to submit upstream changes either today/tomorrow for OV13.",
+      "parentUuid": "c69ea8ff_58fc33e7",
+      "revId": "a025ee28c89afb53446c2ccc13d5bd97921a2e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9647de3b_309c2769",
         "filename": "drivers/media/i2c/ov13858.c",
         "patchSetId": 1
@@ -77,6 +119,30 @@
       "writtenOn": "2017-07-21T06:37:06Z",
       "side": 1,
       "message": "When V4L2_CID_VBLANK is changed, the driver updates exposure_max to (ov13858-\u003ecur_mode-\u003eheight + ctrl-\u003eval - 8). Shouldn\u0027t the same calculation be used here (i.e. ov13858-\u003ecur_mode-\u003eheight + ov13858-\u003evblank-\u003eval - 8)? (I know it\u0027s the same value, because default vblank is (ov13858-\u003ecur_mode-\u003evts - ov13858-\u003ecur_mode-\u003eheight), but it\u0027s error prone, since someone might change the default and forget to update exposure_max.",
+      "range": {
+        "startLine": 1650,
+        "startChar": 16,
+        "endLine": 1650,
+        "endChar": 43
+      },
+      "revId": "a025ee28c89afb53446c2ccc13d5bd97921a2e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3a6775_17d4e6a4",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1650,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2017-07-25T02:34:07Z",
+      "side": 1,
+      "message": "We can potentially use \"ov13858-\u003ecur_mode-\u003eheight + ov13858-\u003evblank-\u003eval - 8\" but during init-controls either one is yields same value. Can we discuss this too on upstream?",
+      "parentUuid": "9647de3b_309c2769",
       "range": {
         "startLine": 1650,
         "startChar": 16,
