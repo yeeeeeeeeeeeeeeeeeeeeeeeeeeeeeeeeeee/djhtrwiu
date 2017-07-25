@@ -46,6 +46,30 @@
       "revId": "9c426eb4ed5c9357a738838999548637076e8360",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5472179_d6d86fa7",
+        "filename": "drivers/net/wireless-4.2/ath/regd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-07-25T20:44:23Z",
+      "side": 1,
+      "message": "\u003e Do you mean why #endif and then immediately start the same #ifndef again?\n\nYes.\n\n\u003e I agree, can\u0027t see a reason for it, but was keeping the patch the same as wireless-3.18.\n\nHuh, yeah. OK, then I\u0027m fine either way. (It\u0027s probably good to keep the same patch across all wireless-$X, but it might not be as important to keep the patch exactly the same for wireless-$X and wireless-$Y, where $X !\u003d $Y.)",
+      "parentUuid": "2785b845_4fdeacb6",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 42
+      },
+      "revId": "9c426eb4ed5c9357a738838999548637076e8360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
