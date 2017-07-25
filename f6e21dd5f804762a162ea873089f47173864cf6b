@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8458921_b475e408",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-07-25T17:52:09Z",
+      "side": 1,
+      "message": "Brackets, so the 2 lines would look like:\n(am from https://patchwork.kernel.org/patch/9831241/)\n[rajatja: fix tegra build by always returning 0 from enter_freeze func]",
+      "revId": "f6e21dd5f804762a162ea873089f47173864cf6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
