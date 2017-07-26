@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "fda1843f_1482c4c8",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1414,
+      "author": {
+        "id": 1118349
+      },
+      "writtenOn": "2017-07-26T06:33:56Z",
+      "side": 1,
+      "message": "Exposure limits will be updated indirectly when vblank default is applied implicitly with CL#580794; vblank update triggers exposure update.",
+      "parentUuid": "7269c8cf_79dd9aaf",
+      "revId": "a025ee28c89afb53446c2ccc13d5bd97921a2e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9647de3b_309c2769",
         "filename": "drivers/media/i2c/ov13858.c",
         "patchSetId": 1
