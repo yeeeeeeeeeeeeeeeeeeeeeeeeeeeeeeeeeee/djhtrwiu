@@ -8,7 +8,7 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.	 See the
  * GNU General Public License for more details.
  */
 
@@ -60,13 +60,21 @@ static void rockchip_drm_fb_destroy(struct drm_framebuffer *fb)
 }
 
 static int rockchip_drm_fb_create_handle(struct drm_framebuffer *fb,
+					 unsigned int format_plane_index,
 					 struct drm_file *file_priv,
 					 unsigned int *handle)
 {
 	struct rockchip_drm_fb *rockchip_fb = to_rockchip_fb(fb);
-
+	if (format_plane_index >= ROCKCHIP_MAX_FB_BUFFER)
+		return -ENOENT;
 	return drm_gem_handle_create(file_priv,
-				     rockchip_fb->obj[0], handle);
+				  rockchip_fb->obj[format_plane_index], handle);
+}
+
+static int rockchip_drm_fb_delete_handle(struct drm_file *file_priv,
+					 unsigned int handle)
+{
+	return drm_gem_handle_delete(file_priv, handle);
 }
 
 static int rockchip_drm_fb_dirty(struct drm_framebuffer *fb,
@@ -116,6 +124,7 @@ static int rockchip_drm_get_reservations(struct drm_framebuffer *fb,
 static const struct drm_framebuffer_funcs rockchip_drm_fb_funcs = {
 	.destroy	= rockchip_drm_fb_destroy,
 	.create_handle	= rockchip_drm_fb_create_handle,
+	.delete_handle	 = rockchip_drm_fb_delete_handle,
 	.dirty		= rockchip_drm_fb_dirty,
 	.get_reservations = rockchip_drm_get_reservations,
 };

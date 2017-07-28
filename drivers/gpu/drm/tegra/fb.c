@@ -79,16 +79,27 @@ static void tegra_fb_destroy(struct drm_framebuffer *framebuffer)
 }
 
 static int tegra_fb_create_handle(struct drm_framebuffer *framebuffer,
+				  unsigned int format_plane_index,
 				  struct drm_file *file, unsigned int *handle)
 {
 	struct tegra_fb *fb = to_tegra_fb(framebuffer);
+	if (format_plane_index >= fb->num_planes)
+		return -ENOENT;
+	return drm_gem_handle_create(file,
+				     &fb->planes[format_plane_index]->gem,
+				     handle);
+}
 
-	return drm_gem_handle_create(file, &fb->planes[0]->gem, handle);
+static int tegra_fb_delete_handle(struct drm_file *file,
+				  unsigned int handle)
+{
+	return drm_gem_handle_delete(file, handle);
 }
 
 static struct drm_framebuffer_funcs tegra_fb_funcs = {
 	.destroy = tegra_fb_destroy,
 	.create_handle = tegra_fb_create_handle,
+	.delete_handle = tegra_fb_delete_handle,
 };
 
 static struct tegra_fb *tegra_fb_alloc(struct drm_device *drm,

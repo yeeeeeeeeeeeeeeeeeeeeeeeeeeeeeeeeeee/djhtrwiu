@@ -32,15 +32,15 @@ struct format {
 	enum omap_color_mode dss_format;
 	uint32_t pixel_format;
 	struct {
-		int stride_bpp;           /* this times width is stride */
-		int sub_y;                /* sub-sample in y dimension */
+		int stride_bpp;		  /* this times width is stride */
+		int sub_y;		  /* sub-sample in y dimension */
 	} planes[4];
 	bool yuv;
 };
 
 static const struct format formats[] = {
 	/* 16bpp [A]RGB: */
-	{ OMAP_DSS_COLOR_RGB16,       DRM_FORMAT_RGB565,   {{2, 1}}, false }, /* RGB16-565 */
+	{ OMAP_DSS_COLOR_RGB16,	      DRM_FORMAT_RGB565,   {{2, 1}}, false }, /* RGB16-565 */
 	{ OMAP_DSS_COLOR_RGB12U,      DRM_FORMAT_RGBX4444, {{2, 1}}, false }, /* RGB12x-4444 */
 	{ OMAP_DSS_COLOR_RGBX16,      DRM_FORMAT_XRGB4444, {{2, 1}}, false }, /* xRGB12-4444 */
 	{ OMAP_DSS_COLOR_RGBA16,      DRM_FORMAT_RGBA4444, {{2, 1}}, false }, /* RGBA12-4444 */
@@ -55,9 +55,9 @@ static const struct format formats[] = {
 	{ OMAP_DSS_COLOR_RGBA32,      DRM_FORMAT_RGBA8888, {{4, 1}}, false }, /* RGBA32-8888 */
 	{ OMAP_DSS_COLOR_ARGB32,      DRM_FORMAT_ARGB8888, {{4, 1}}, false }, /* ARGB32-8888 */
 	/* YUV: */
-	{ OMAP_DSS_COLOR_NV12,        DRM_FORMAT_NV12,     {{1, 1}, {1, 2}}, true },
-	{ OMAP_DSS_COLOR_YUV2,        DRM_FORMAT_YUYV,     {{2, 1}}, true },
-	{ OMAP_DSS_COLOR_UYVY,        DRM_FORMAT_UYVY,     {{2, 1}}, true },
+	{ OMAP_DSS_COLOR_NV12,	      DRM_FORMAT_NV12,	   {{1, 1}, {1, 2}}, true },
+	{ OMAP_DSS_COLOR_YUV2,	      DRM_FORMAT_YUYV,	   {{2, 1}}, true },
+	{ OMAP_DSS_COLOR_UYVY,	      DRM_FORMAT_UYVY,	   {{2, 1}}, true },
 };
 
 /* convert from overlay's pixel formats bitmask to an array of fourcc's */
@@ -94,12 +94,21 @@ struct omap_framebuffer {
 };
 
 static int omap_framebuffer_create_handle(struct drm_framebuffer *fb,
+		unsigned int format_plane_index,
 		struct drm_file *file_priv,
 		unsigned int *handle)
 {
 	struct omap_framebuffer *omap_fb = to_omap_framebuffer(fb);
+	if (format_plane_index >= 4)
+		return -ENOENT;
 	return drm_gem_handle_create(file_priv,
-			omap_fb->planes[0].bo, handle);
+			omap_fb->planes[format_plane_index].bo, handle);
+}
+
+static int omap_framebuffer_create_handle(struct drm_file *file_priv,
+					  unsigned int handle)
+{
+	return drm_gem_handle_delete(file_priv, handle);
 }
 
 static void omap_framebuffer_destroy(struct drm_framebuffer *fb)
@@ -129,6 +138,7 @@ static int omap_framebuffer_dirty(struct drm_framebuffer *fb,
 
 static const struct drm_framebuffer_funcs omap_framebuffer_funcs = {
 	.create_handle = omap_framebuffer_create_handle,
+	.delete_handle = omap_framebuffer_delete_handle,
 	.destroy = omap_framebuffer_destroy,
 	.dirty = omap_framebuffer_dirty,
 };
@@ -157,12 +167,12 @@ void omap_framebuffer_update_scanout(struct drm_framebuffer *fb,
 
 	info->color_mode = format->dss_format;
 
-	info->pos_x      = win->crtc_x;
-	info->pos_y      = win->crtc_y;
-	info->out_width  = win->crtc_w;
+	info->pos_x	 = win->crtc_x;
+	info->pos_y	 = win->crtc_y;
+	info->out_width	 = win->crtc_w;
 	info->out_height = win->crtc_h;
-	info->width      = win->src_w;
-	info->height     = win->src_h;
+	info->width	 = win->src_w;
+	info->height	 = win->src_h;
 
 	x = win->src_x;
 	y = win->src_y;
@@ -223,7 +233,7 @@ void omap_framebuffer_update_scanout(struct drm_framebuffer *fb,
 			break;
 		}
 
-		info->paddr         = get_linear_addr(plane, format, 0, x, y);
+		info->paddr	    = get_linear_addr(plane, format, 0, x, y);
 		info->rotation_type = OMAP_DSS_ROT_DMA;
 		info->screen_width  = plane->pitch;
 	}
@@ -356,7 +366,7 @@ void omap_framebuffer_describe(struct drm_framebuffer *fb, struct seq_file *m)
 
 	for (i = 0; i < n; i++) {
 		struct plane *plane = &omap_fb->planes[i];
-		seq_printf(m, "   %d: offset=%d pitch=%d, obj: ",
+		seq_printf(m, "	  %d: offset=%d pitch=%d, obj: ",
 				i, plane->offset, plane->pitch);
 		omap_gem_describe(plane->bo, m);
 	}

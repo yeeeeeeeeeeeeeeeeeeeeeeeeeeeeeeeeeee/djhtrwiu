@@ -21,7 +21,7 @@
  * OTHER DEALINGS IN THE SOFTWARE.
  *
  * Authors: Dave Airlie
- *          Alex Deucher
+ *	    Alex Deucher
  */
 #include <drm/drmP.h>
 #include <drm/radeon_drm.h>
@@ -409,7 +409,7 @@ static void radeon_flip_work_func(struct work_struct *__work)
 	unsigned repcnt = 4;
 	struct drm_vblank_crtc *vblank = &crtc->dev->vblank[work->crtc_id];
 
-        down_read(&rdev->exclusive_lock);
+	down_read(&rdev->exclusive_lock);
 	if (work->fence) {
 		struct radeon_fence *fence;
 
@@ -922,7 +922,7 @@ static void avivo_reduce_ratio(unsigned *nom, unsigned *den,
 	*den /= tmp;
 
 	/* make sure nominator is large enough */
-        if (*nom < nom_min) {
+	if (*nom < nom_min) {
 		tmp = DIV_ROUND_UP(nom_min, *nom);
 		*nom *= tmp;
 		*den *= tmp;
@@ -962,7 +962,7 @@ static void avivo_get_fb_ref_div(unsigned nom, unsigned den, unsigned post_div,
 	*fb_div = DIV_ROUND_CLOSEST(nom * *ref_div * post_div, den);
 
 	/* limit fb divider to its maximum */
-        if (*fb_div > fb_div_max) {
+	if (*fb_div > fb_div_max) {
 		*ref_div = DIV_ROUND_CLOSEST(*ref_div * fb_div_max, *fb_div);
 		*fb_div = fb_div_max;
 	}
@@ -1331,17 +1331,25 @@ static void radeon_user_framebuffer_destroy(struct drm_framebuffer *fb)
 }
 
 static int radeon_user_framebuffer_create_handle(struct drm_framebuffer *fb,
-						  struct drm_file *file_priv,
-						  unsigned int *handle)
+						 unsigned int format_plane_index,
+						 struct drm_file *file_priv,
+						 unsigned int *handle)
 {
 	struct radeon_framebuffer *radeon_fb = to_radeon_framebuffer(fb);
 
 	return drm_gem_handle_create(file_priv, radeon_fb->obj, handle);
 }
 
+static int radeon_user_framebuffer_delete_handle(struct drm_file *file_priv,
+						 unsigned int handle)
+{
+	return drm_gem_handle_delete(file_priv, handle);
+}
+
 static const struct drm_framebuffer_funcs radeon_fb_funcs = {
 	.destroy = radeon_user_framebuffer_destroy,
 	.create_handle = radeon_user_framebuffer_create_handle,
+	.delete_handle = radeon_user_framebuffer_delete_handle,
 };
 
 int
@@ -1823,21 +1831,21 @@ bool radeon_crtc_scaling_mode_fixup(struct drm_crtc *crtc,
  * \param dev Device to query.
  * \param crtc Crtc to query.
  * \param flags Flags from caller (DRM_CALLED_FROM_VBLIRQ or 0).
- *              For driver internal use only also supports these flags:
+ *		For driver internal use only also supports these flags:
  *
- *              USE_REAL_VBLANKSTART to use the real start of vblank instead
- *              of a fudged earlier start of vblank.
+ *		USE_REAL_VBLANKSTART to use the real start of vblank instead
+ *		of a fudged earlier start of vblank.
  *
- *              GET_DISTANCE_TO_VBLANKSTART to return distance to the
- *              fudged earlier start of vblank in *vpos and the distance
- *              to true start of vblank in *hpos.
+ *		GET_DISTANCE_TO_VBLANKSTART to return distance to the
+ *		fudged earlier start of vblank in *vpos and the distance
+ *		to true start of vblank in *hpos.
  *
  * \param *vpos Location where vertical scanout position should be stored.
  * \param *hpos Location where horizontal scanout position should go.
  * \param *stime Target location for timestamp taken immediately before
- *               scanout position query. Can be NULL to skip timestamp.
+ *		 scanout position query. Can be NULL to skip timestamp.
  * \param *etime Target location for timestamp taken immediately after
- *               scanout position query. Can be NULL to skip timestamp.
+ *		 scanout position query. Can be NULL to skip timestamp.
  *
  * Returns vpos as a positive number while in active scanout area.
  * Returns vpos as a negative number inside vblank, counting the number

@@ -136,7 +136,7 @@ typedef struct {
 
 typedef struct intel_limit intel_limit_t;
 struct intel_limit {
-	intel_range_t   dot, vco, n, m, m1, m2, p, p1;
+	intel_range_t	dot, vco, n, m, m1, m2, p, p1;
 	intel_p2_t	    p2;
 };
 
@@ -607,13 +607,13 @@ static bool intel_PLL_is_valid(struct drm_i915_private *dev_priv,
 			       const intel_limit_t *limit,
 			       const intel_clock_t *clock)
 {
-	if (clock->n   < limit->n.min   || limit->n.max   < clock->n)
+	if (clock->n   < limit->n.min	|| limit->n.max	  < clock->n)
 		INTELPllInvalid("n out of range\n");
-	if (clock->p1  < limit->p1.min  || limit->p1.max  < clock->p1)
+	if (clock->p1  < limit->p1.min	|| limit->p1.max  < clock->p1)
 		INTELPllInvalid("p1 out of range\n");
-	if (clock->m2  < limit->m2.min  || limit->m2.max  < clock->m2)
+	if (clock->m2  < limit->m2.min	|| limit->m2.max  < clock->m2)
 		INTELPllInvalid("m2 out of range\n");
-	if (clock->m1  < limit->m1.min  || limit->m1.max  < clock->m1)
+	if (clock->m1  < limit->m1.min	|| limit->m1.max  < clock->m1)
 		INTELPllInvalid("m1 out of range\n");
 
 	if (!IS_PINEVIEW(dev_priv) && !IS_VALLEYVIEW(dev_priv) &&
@@ -5088,7 +5088,7 @@ static void intel_pre_plane_update(struct intel_crtc_state *old_crtc_state)
 	 * will be the intermediate values that are safe for both pre- and
 	 * post- vblank; when vblank happens, the 'active' values will be set
 	 * to the final 'target' values and we'll do this again to get the
-	 * optimal watermarks.  For gen9+ platforms, the values we program here
+	 * optimal watermarks.	For gen9+ platforms, the values we program here
 	 * will be the final target values which will get automatically latched
 	 * at vblank time; no further programming will be necessary.
 	 *
@@ -6429,7 +6429,7 @@ static void cherryview_set_cdclk(struct drm_device *dev, int cdclk)
 static int valleyview_calc_cdclk(struct drm_i915_private *dev_priv,
 				 int max_pixclk)
 {
-	int freq_320 = (dev_priv->hpll_freq <<  1) % 320000 != 0 ? 333333 : 320000;
+	int freq_320 = (dev_priv->hpll_freq <<	1) % 320000 != 0 ? 333333 : 320000;
 	int limit = IS_CHERRYVIEW(dev_priv) ? 95 : 90;
 
 	/*
@@ -7370,7 +7370,7 @@ static int i85x_get_display_clock_speed(struct drm_i915_private *dev_priv)
 	pci_bus_read_config_word(pdev->bus,
 				 PCI_DEVFN(0, 3), HPLLCC, &hpllcc);
 
-	/* Assume that the hardware is in the high speed state.  This
+	/* Assume that the hardware is in the high speed state.	 This
 	 * should be the default.
 	 */
 	switch (hpllcc & GC_CLOCK_CONTROL_MASK) {
@@ -7529,8 +7529,8 @@ fail:
 static int g33_get_display_clock_speed(struct drm_i915_private *dev_priv)
 {
 	struct pci_dev *pdev = dev_priv->drm.pdev;
-	static const uint8_t div_3200[] = { 12, 10,  8,  7, 5, 16 };
-	static const uint8_t div_4000[] = { 14, 12, 10,  8, 6, 20 };
+	static const uint8_t div_3200[] = { 12, 10,  8,	 7, 5, 16 };
+	static const uint8_t div_4000[] = { 14, 12, 10,	 8, 6, 20 };
 	static const uint8_t div_4800[] = { 20, 14, 12, 10, 8, 24 };
 	static const uint8_t div_5333[] = { 20, 16, 12, 12, 8, 28 };
 	const uint8_t *div_table;
@@ -8938,7 +8938,7 @@ static void ironlake_init_pch_refclk(struct drm_i915_private *dev_priv)
 		val &= ~DREF_SSC_SOURCE_MASK;
 		val |= DREF_SSC_SOURCE_ENABLE;
 
-		/* SSC must be turned on before enabling the CPU output  */
+		/* SSC must be turned on before enabling the CPU output	 */
 		if (intel_panel_use_ssc(dev_priv) && can_ssc) {
 			DRM_DEBUG_KMS("Using SSC on panel\n");
 			val |= DREF_SSC1_ENABLE;
@@ -12529,7 +12529,7 @@ static int intel_crtc_atomic_check(struct drm_crtc *crtc,
 
 		/*
 		 * Calculate 'intermediate' watermarks that satisfy both the
-		 * old state and the new state.  We can program these
+		 * old state and the new state.	 We can program these
 		 * immediately.
 		 */
 		ret = dev_priv->display.compute_intermediate_wm(dev,
@@ -12715,7 +12715,7 @@ static void intel_dump_pipe_config(struct intel_crtc *crtc,
 		DRM_DEBUG_KMS("num_scalers: %d, scaler_users: 0x%x, scaler_id: %d\n",
 			      crtc->num_scalers,
 			      pipe_config->scaler_state.scaler_users,
-		              pipe_config->scaler_state.scaler_id);
+			      pipe_config->scaler_state.scaler_id);
 
 	if (HAS_GMCH_DISPLAY(dev_priv))
 		DRM_DEBUG_KMS("gmch pfit: control: 0x%08x, ratios: 0x%08x, lvds border: 0x%08x\n",
@@ -12726,7 +12726,7 @@ static void intel_dump_pipe_config(struct intel_crtc *crtc,
 		DRM_DEBUG_KMS("pch pfit: pos: 0x%08x, size: 0x%08x, %s\n",
 			      pipe_config->pch_pfit.pos,
 			      pipe_config->pch_pfit.size,
-		              enableddisabled(pipe_config->pch_pfit.enabled));
+			      enableddisabled(pipe_config->pch_pfit.enabled));
 
 	DRM_DEBUG_KMS("ips: %i, double wide: %i\n",
 		      pipe_config->ips_enabled, pipe_config->double_wide);
@@ -14653,11 +14653,11 @@ out:
 
 /*
  * FIXME: Remove this once i915 is fully DRIVER_ATOMIC by calling
- *        drm_atomic_helper_legacy_gamma_set() directly.
+ *	  drm_atomic_helper_legacy_gamma_set() directly.
  */
 static int intel_atomic_legacy_gamma_set(struct drm_crtc *crtc,
-                                          u16 *red, u16 *green, u16 *blue,
-                                          uint32_t size)
+					  u16 *red, u16 *green, u16 *blue,
+					  uint32_t size)
 {
 	struct drm_device *dev = crtc->dev;
 	struct drm_mode_config *config = &dev->mode_config;
@@ -14709,7 +14709,7 @@ static const struct drm_crtc_funcs intel_crtc_funcs = {
  * @plane: drm plane to prepare for
  * @fb: framebuffer to prepare for presentation
  *
- * Prepares a framebuffer for usage on a display plane.  Generally this
+ * Prepares a framebuffer for usage on a display plane.	 Generally this
  * involves pinning the underlying object and updating the frontbuffer tracking
  * bits.  Some older platforms need special physical address handling for
  * cursor planes.
@@ -14844,7 +14844,7 @@ skl_max_scale(struct intel_crtc *intel_crtc, struct intel_crtc_state *crtc_state
 	/*
 	 * skl max scale is lower of:
 	 *    close to 3 but not 3, -1 is for that purpose
-	 *            or
+	 *	      or
 	 *    cdclk/crtc_clock
 	 */
 	max_scale = min((1 << 16) * 3 - 1, (1 << 8) * ((cdclk << 8) / crtc_clock));
@@ -14874,7 +14874,7 @@ intel_check_primary_plane(struct drm_plane *plane,
 	}
 
 	ret = drm_plane_helper_check_state(&state->base,
-	                                   &state->clip,
+					   &state->clip,
 					   min_scale, max_scale,
 					   can_position, true);
 	if (ret)
@@ -15797,6 +15797,7 @@ static void intel_user_framebuffer_destroy(struct drm_framebuffer *fb)
 }
 
 static int intel_user_framebuffer_create_handle(struct drm_framebuffer *fb,
+						unsigned int format_plane_index,
 						struct drm_file *file,
 						unsigned int *handle)
 {
@@ -15809,6 +15810,12 @@ static int intel_user_framebuffer_create_handle(struct drm_framebuffer *fb,
 	}
 
 	return drm_gem_handle_create(file, &obj->base, handle);
+}
+
+static int intel_user_framebuffer_delete_handle(struct drm_file *file,
+						unsigned int handle)
+{
+	return drm_gem_handle_delete(file, handle);
 }
 
 static int intel_user_framebuffer_dirty(struct drm_framebuffer *fb,
@@ -15833,6 +15840,7 @@ static int intel_user_framebuffer_dirty(struct drm_framebuffer *fb,
 static const struct drm_framebuffer_funcs intel_fb_funcs = {
 	.destroy = intel_user_framebuffer_destroy,
 	.create_handle = intel_user_framebuffer_create_handle,
+	.delete_handle = intel_user_framebuffer_delete_handle,
 	.dirty = intel_user_framebuffer_dirty,
 };
 
@@ -15969,7 +15977,7 @@ static int intel_framebuffer_init(struct drm_device *dev,
 	case DRM_FORMAT_XRGB1555:
 		if (INTEL_GEN(dev_priv) > 3) {
 			DRM_DEBUG("unsupported pixel format: %s\n",
-			          drm_get_format_name(mode_cmd->pixel_format, &format_name));
+				  drm_get_format_name(mode_cmd->pixel_format, &format_name));
 			return -EINVAL;
 		}
 		break;
@@ -15977,7 +15985,7 @@ static int intel_framebuffer_init(struct drm_device *dev,
 		if (!IS_VALLEYVIEW(dev_priv) && !IS_CHERRYVIEW(dev_priv) &&
 		    INTEL_GEN(dev_priv) < 9) {
 			DRM_DEBUG("unsupported pixel format: %s\n",
-			          drm_get_format_name(mode_cmd->pixel_format, &format_name));
+				  drm_get_format_name(mode_cmd->pixel_format, &format_name));
 			return -EINVAL;
 		}
 		break;
@@ -15986,14 +15994,14 @@ static int intel_framebuffer_init(struct drm_device *dev,
 	case DRM_FORMAT_XBGR2101010:
 		if (INTEL_GEN(dev_priv) < 4) {
 			DRM_DEBUG("unsupported pixel format: %s\n",
-			          drm_get_format_name(mode_cmd->pixel_format, &format_name));
+				  drm_get_format_name(mode_cmd->pixel_format, &format_name));
 			return -EINVAL;
 		}
 		break;
 	case DRM_FORMAT_ABGR2101010:
 		if (!IS_VALLEYVIEW(dev_priv) && !IS_CHERRYVIEW(dev_priv)) {
 			DRM_DEBUG("unsupported pixel format: %s\n",
-			          drm_get_format_name(mode_cmd->pixel_format, &format_name));
+				  drm_get_format_name(mode_cmd->pixel_format, &format_name));
 			return -EINVAL;
 		}
 		break;
@@ -16003,13 +16011,13 @@ static int intel_framebuffer_init(struct drm_device *dev,
 	case DRM_FORMAT_VYUY:
 		if (INTEL_GEN(dev_priv) < 5) {
 			DRM_DEBUG("unsupported pixel format: %s\n",
-			          drm_get_format_name(mode_cmd->pixel_format, &format_name));
+				  drm_get_format_name(mode_cmd->pixel_format, &format_name));
 			return -EINVAL;
 		}
 		break;
 	default:
 		DRM_DEBUG("unsupported pixel format: %s\n",
-		          drm_get_format_name(mode_cmd->pixel_format, &format_name));
+			  drm_get_format_name(mode_cmd->pixel_format, &format_name));
 		return -EINVAL;
 	}
 
@@ -16529,7 +16537,7 @@ retry:
 		 * programmed in a way that shouldn't be possible, given our
 		 * understanding of watermark requirements.  This might mean a
 		 * mistake in the hardware readout code or a mistake in the
-		 * watermark calculations for a given platform.  Raise a WARN
+		 * watermark calculations for a given platform.	 Raise a WARN
 		 * so that this is noticeable.
 		 *
 		 * If this actually happens, we'll have to just leave the
@@ -16801,7 +16809,7 @@ static void intel_sanitize_crtc(struct intel_crtc *crtc)
 
 		/* Pipe has the wrong plane attached and the plane is active.
 		 * Temporarily change the plane mapping and disable everything
-		 * ...  */
+		 * ...	*/
 		plane = crtc->plane;
 		crtc->base.primary->state->visible = true;
 		crtc->plane = !plane;
@@ -17455,42 +17463,42 @@ intel_display_print_error_state(struct drm_i915_error_state_buf *m,
 			   error->power_well_driver);
 	for_each_pipe(dev_priv, i) {
 		err_printf(m, "Pipe [%d]:\n", i);
-		err_printf(m, "  Power: %s\n",
+		err_printf(m, "	 Power: %s\n",
 			   onoff(error->pipe[i].power_domain_on));
-		err_printf(m, "  SRC: %08x\n", error->pipe[i].source);
-		err_printf(m, "  STAT: %08x\n", error->pipe[i].stat);
+		err_printf(m, "	 SRC: %08x\n", error->pipe[i].source);
+		err_printf(m, "	 STAT: %08x\n", error->pipe[i].stat);
 
 		err_printf(m, "Plane [%d]:\n", i);
-		err_printf(m, "  CNTR: %08x\n", error->plane[i].control);
-		err_printf(m, "  STRIDE: %08x\n", error->plane[i].stride);
+		err_printf(m, "	 CNTR: %08x\n", error->plane[i].control);
+		err_printf(m, "	 STRIDE: %08x\n", error->plane[i].stride);
 		if (INTEL_GEN(dev_priv) <= 3) {
-			err_printf(m, "  SIZE: %08x\n", error->plane[i].size);
-			err_printf(m, "  POS: %08x\n", error->plane[i].pos);
+			err_printf(m, "	 SIZE: %08x\n", error->plane[i].size);
+			err_printf(m, "	 POS: %08x\n", error->plane[i].pos);
 		}
 		if (INTEL_GEN(dev_priv) <= 7 && !IS_HASWELL(dev_priv))
-			err_printf(m, "  ADDR: %08x\n", error->plane[i].addr);
+			err_printf(m, "	 ADDR: %08x\n", error->plane[i].addr);
 		if (INTEL_GEN(dev_priv) >= 4) {
-			err_printf(m, "  SURF: %08x\n", error->plane[i].surface);
-			err_printf(m, "  TILEOFF: %08x\n", error->plane[i].tile_offset);
+			err_printf(m, "	 SURF: %08x\n", error->plane[i].surface);
+			err_printf(m, "	 TILEOFF: %08x\n", error->plane[i].tile_offset);
 		}
 
 		err_printf(m, "Cursor [%d]:\n", i);
-		err_printf(m, "  CNTR: %08x\n", error->cursor[i].control);
-		err_printf(m, "  POS: %08x\n", error->cursor[i].position);
-		err_printf(m, "  BASE: %08x\n", error->cursor[i].base);
+		err_printf(m, "	 CNTR: %08x\n", error->cursor[i].control);
+		err_printf(m, "	 POS: %08x\n", error->cursor[i].position);
+		err_printf(m, "	 BASE: %08x\n", error->cursor[i].base);
 	}
 
 	for (i = 0; i < error->num_transcoders; i++) {
 		err_printf(m, "CPU transcoder: %s\n",
 			   transcoder_name(error->transcoder[i].cpu_transcoder));
-		err_printf(m, "  Power: %s\n",
+		err_printf(m, "	 Power: %s\n",
 			   onoff(error->transcoder[i].power_domain_on));
-		err_printf(m, "  CONF: %08x\n", error->transcoder[i].conf);
-		err_printf(m, "  HTOTAL: %08x\n", error->transcoder[i].htotal);
-		err_printf(m, "  HBLANK: %08x\n", error->transcoder[i].hblank);
-		err_printf(m, "  HSYNC: %08x\n", error->transcoder[i].hsync);
-		err_printf(m, "  VTOTAL: %08x\n", error->transcoder[i].vtotal);
-		err_printf(m, "  VBLANK: %08x\n", error->transcoder[i].vblank);
-		err_printf(m, "  VSYNC: %08x\n", error->transcoder[i].vsync);
+		err_printf(m, "	 CONF: %08x\n", error->transcoder[i].conf);
+		err_printf(m, "	 HTOTAL: %08x\n", error->transcoder[i].htotal);
+		err_printf(m, "	 HBLANK: %08x\n", error->transcoder[i].hblank);
+		err_printf(m, "	 HSYNC: %08x\n", error->transcoder[i].hsync);
+		err_printf(m, "	 VTOTAL: %08x\n", error->transcoder[i].vtotal);
+		err_printf(m, "	 VBLANK: %08x\n", error->transcoder[i].vblank);
+		err_printf(m, "	 VSYNC: %08x\n", error->transcoder[i].vsync);
 	}
 }

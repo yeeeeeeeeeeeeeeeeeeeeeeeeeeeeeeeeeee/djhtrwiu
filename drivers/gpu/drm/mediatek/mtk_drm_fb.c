@@ -7,7 +7,7 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.	 See the
  * GNU General Public License for more details.
  */
 
@@ -44,12 +44,19 @@ struct drm_gem_object *mtk_fb_get_gem_obj(struct drm_framebuffer *fb)
 }
 
 static int mtk_drm_fb_create_handle(struct drm_framebuffer *fb,
+				    unsigned int format_plane_index,
 				    struct drm_file *file_priv,
 				    unsigned int *handle)
 {
 	struct mtk_drm_fb *mtk_fb = to_mtk_fb(fb);
 
 	return drm_gem_handle_create(file_priv, mtk_fb->gem_obj, handle);
+}
+
+static int mtk_drm_fb_delete_handle(struct drm_file *file_priv,
+				    unsigned int handle)
+{
+	return drm_gem_handle_delete(file_priv, handle);
 }
 
 static void mtk_drm_fb_destroy(struct drm_framebuffer *fb)
@@ -65,6 +72,7 @@ static void mtk_drm_fb_destroy(struct drm_framebuffer *fb)
 
 static const struct drm_framebuffer_funcs mtk_drm_fb_funcs = {
 	.create_handle = mtk_drm_fb_create_handle,
+	.delete_handle = mtk_drm_fb_delete_handle,
 	.destroy = mtk_drm_fb_destroy,
 };
 

@@ -23,15 +23,22 @@ static void armada_fb_destroy(struct drm_framebuffer *fb)
 }
 
 static int armada_fb_create_handle(struct drm_framebuffer *fb,
+	unsigned int format_plane_index,
 	struct drm_file *dfile, unsigned int *handle)
 {
 	struct armada_framebuffer *dfb = drm_fb_to_armada_fb(fb);
 	return drm_gem_handle_create(dfile, &dfb->obj->obj, handle);
 }
 
+static int armada_fb_delete_handle(struct drm_file *dfile, unsigned int handle)
+{
+	return drm_gem_handle_delete(dfile, handle);
+}
+
 static const struct drm_framebuffer_funcs armada_fb_funcs = {
 	.destroy	= armada_fb_destroy,
 	.create_handle	= armada_fb_create_handle,
+	.delete_handle = armada_fb_delete_handle,
 };
 
 struct armada_framebuffer *armada_framebuffer_create(struct drm_device *dev,

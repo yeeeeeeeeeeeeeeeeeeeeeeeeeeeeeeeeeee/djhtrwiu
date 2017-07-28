@@ -67,8 +67,23 @@ struct drm_framebuffer_funcs {
 	 * 0 on success or a negative error code on failure.
 	 */
 	int (*create_handle)(struct drm_framebuffer *fb,
+			     unsigned int plane_index,
 			     struct drm_file *file_priv,
 			     unsigned int *handle);
+	/**
+	 * @delete_handle:
+	 *
+	 * Delete a buffer handle in the driver-specifc buffer manager.
+	 *
+	 * GEM based drivers should call drm_gem_handle_delete().
+	 *
+	 * RETURNS:
+	 *
+	 * 0 on success or a negative error code on failure.
+	 */
+	int (*delete_handle)(struct drm_file *file_priv,
+			     unsigned int handle);
+
 	/**
 	 * @dirty:
 	 *
@@ -97,7 +112,7 @@ struct drm_framebuffer_funcs {
 	 * if the reservation is already in the array before adding it.
 	 */
 	int (*get_reservations)(struct drm_framebuffer *fb,
-	                        struct reservation_object **resvs,
+				struct reservation_object **resvs,
 				unsigned int *num_resvs);
 };
 
@@ -108,7 +123,7 @@ struct drm_framebuffer_funcs {
  * for example some hw, disabling a CRTC/plane is asynchronous, and
  * scanout does not actually complete until the next vblank.  So some
  * cleanup (like releasing the reference(s) on the backing GEM bo(s))
- * should be deferred.  In cases like this, the driver would like to
+ * should be deferred.	In cases like this, the driver would like to
  * hold a ref to the fb even though it has already been removed from
  * userspace perspective. See drm_framebuffer_reference() and
  * drm_framebuffer_unreference().
@@ -151,7 +166,7 @@ struct drm_framebuffer {
 	 * Note that this is a linear offset and does not take into account
 	 * tiling or buffer laytou per @modifier. It meant to be used when the
 	 * actual pixel data for this framebuffer plane starts at an offset,
-	 * e.g.  when multiple planes are allocated within the same backing
+	 * e.g.	 when multiple planes are allocated within the same backing
 	 * storage buffer object. For tiled layouts this generally means it
 	 * @offsets must at least be tile-size aligned, but hardware often has
 	 * stricter requirements.

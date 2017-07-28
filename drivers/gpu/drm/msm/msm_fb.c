@@ -30,12 +30,21 @@ struct msm_framebuffer {
 
 
 static int msm_framebuffer_create_handle(struct drm_framebuffer *fb,
+		unsigned int format_plane_index,
 		struct drm_file *file_priv,
 		unsigned int *handle)
 {
 	struct msm_framebuffer *msm_fb = to_msm_framebuffer(fb);
+	if (format_plane_index >= MAX_PLANE)
+		return -ENOENT;
 	return drm_gem_handle_create(file_priv,
-			msm_fb->planes[0], handle);
+			msm_fb->planes[format_plane_index], handle);
+}
+
+static int msm_framebuffer_delete_handle(struct drm_file *file_priv,
+					 unsigned int handle)
+{
+	return drm_gem_handle_delete(file_priv, handle);
 }
 
 static void msm_framebuffer_destroy(struct drm_framebuffer *fb)
@@ -65,6 +74,7 @@ static int msm_framebuffer_dirty(struct drm_framebuffer *fb,
 
 static const struct drm_framebuffer_funcs msm_framebuffer_funcs = {
 	.create_handle = msm_framebuffer_create_handle,
+	.delete_handle = msm_framebuffer_delete_handle,
 	.destroy = msm_framebuffer_destroy,
 	.dirty = msm_framebuffer_dirty,
 };
@@ -80,7 +90,7 @@ void msm_framebuffer_describe(struct drm_framebuffer *fb, struct seq_file *m)
 			drm_framebuffer_read_refcount(fb), fb->base.id);
 
 	for (i = 0; i < n; i++) {
-		seq_printf(m, "   %d: offset=%d pitch=%d, obj: ",
+		seq_printf(m, "	  %d: offset=%d pitch=%d, obj: ",
 				i, fb->offsets[i], fb->pitches[i]);
 		msm_gem_describe(msm_fb->planes[i], m);
 	}

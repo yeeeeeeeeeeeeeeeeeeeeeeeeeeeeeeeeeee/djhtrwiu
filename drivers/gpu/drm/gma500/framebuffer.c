@@ -42,12 +42,16 @@
 
 static void psb_user_framebuffer_destroy(struct drm_framebuffer *fb);
 static int psb_user_framebuffer_create_handle(struct drm_framebuffer *fb,
+					      unsigned int format_plane_index,
 					      struct drm_file *file_priv,
 					      unsigned int *handle);
+static int psb_user_framebuffer_delete_handle(struct drm_file *file_priv,
+					      unsigned int handle);
 
 static const struct drm_framebuffer_funcs psb_fb_funcs = {
 	.destroy = psb_user_framebuffer_destroy,
 	.create_handle = psb_user_framebuffer_create_handle,
+	.delete_handle = psb_user_framebuffer_delete_handle,
 };
 
 #define CMAP_TOHW(_val, _width) ((((_val) << (_width)) + 0x7FFF - (_val)) >> 16)
@@ -108,7 +112,7 @@ static int psbfb_pan(struct fb_var_screeninfo *var, struct fb_info *info)
 		int pages = info->fix.line_length >> 12;
 		psb_gtt_roll(dev, psbfb->gtt, var->yoffset * pages);
 	}
-        return 0;
+	return 0;
 }
 
 static int psbfb_vm_fault(struct vm_area_struct *vma, struct vm_fault *vmf)
@@ -363,10 +367,10 @@ static int psbfb_create(struct psb_fbdev *fbdev,
 		 * power of two aligned. Preferably page but less
 		 * is ok with some fonts
 		 */
-        	mode_cmd.pitches[0] =  ALIGN(mode_cmd.width * ((bpp + 7) / 8), 4096 >> pitch_lines);
+		mode_cmd.pitches[0] =  ALIGN(mode_cmd.width * ((bpp + 7) / 8), 4096 >> pitch_lines);
 
-        	size = mode_cmd.pitches[0] * mode_cmd.height;
-        	size = ALIGN(size, PAGE_SIZE);
+		size = mode_cmd.pitches[0] * mode_cmd.height;
+		size = ALIGN(size, PAGE_SIZE);
 
 		/* Allocate the fb in the GTT with stolen page backing */
 		backing = psbfb_alloc(dev, size);
@@ -541,10 +545,10 @@ static int psbfb_probe(struct drm_fb_helper *helper,
 	   a console on full resolution. The X mode setting server will
 	   allocate its own 32bit GEM framebuffer */
 	if (ALIGN(sizes->fb_width * bytespp, 64) * sizes->fb_height >
-	                dev_priv->vram_stolen_size) {
-                sizes->surface_bpp = 16;
-                sizes->surface_depth = 16;
-        }
+			dev_priv->vram_stolen_size) {
+		sizes->surface_bpp = 16;
+		sizes->surface_depth = 16;
+	}
 
 	return psbfb_create(psb_fbdev, sizes);
 }
@@ -642,12 +646,19 @@ static void psbfb_output_poll_changed(struct drm_device *dev)
  *	the work for us
  */
 static int psb_user_framebuffer_create_handle(struct drm_framebuffer *fb,
+					      unsigned int format_plane_index,
 					      struct drm_file *file_priv,
 					      unsigned int *handle)
 {
 	struct psb_framebuffer *psbfb = to_psb_fb(fb);
 	struct gtt_range *r = psbfb->gtt;
 	return drm_gem_handle_create(file_priv, &r->gem, handle);
+}
+
+static int psb_user_framebuffer_delete_handle(struct drm_file *file_priv,
+					      unsigned int handle)
+{
+	return drm_gem_handle_delete(file_priv, handle);
 }
 
 /**
@@ -716,7 +727,7 @@ static void psb_setup_outputs(struct drm_device *dev)
 			clone_mask = (1 << INTEL_OUTPUT_SDVO);
 			break;
 		case INTEL_OUTPUT_LVDS:
-		        crtc_mask = dev_priv->ops->lvds_mask;
+			crtc_mask = dev_priv->ops->lvds_mask;
 			clone_mask = (1 << INTEL_OUTPUT_LVDS);
 			break;
 		case INTEL_OUTPUT_MIPI:
@@ -728,7 +739,7 @@ static void psb_setup_outputs(struct drm_device *dev)
 			clone_mask = (1 << INTEL_OUTPUT_MIPI2);
 			break;
 		case INTEL_OUTPUT_HDMI:
-		        crtc_mask = dev_priv->ops->hdmi_mask;
+			crtc_mask = dev_priv->ops->hdmi_mask;
 			clone_mask = (1 << INTEL_OUTPUT_HDMI);
 			break;
 		case INTEL_OUTPUT_DISPLAYPORT:
@@ -773,9 +784,9 @@ void psb_modeset_init(struct drm_device *dev)
 	psb_setup_outputs(dev);
 
 	if (dev_priv->ops->errata)
-	        dev_priv->ops->errata(dev);
+		dev_priv->ops->errata(dev);
 
-        dev_priv->modeset = true;
+	dev_priv->modeset = true;
 }
 
 void psb_modeset_cleanup(struct drm_device *dev)

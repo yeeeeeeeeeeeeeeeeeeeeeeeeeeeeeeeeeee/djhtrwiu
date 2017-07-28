@@ -21,7 +21,7 @@
  * OTHER DEALINGS IN THE SOFTWARE.
  *
  * Authors: Dave Airlie
- *          Alex Deucher
+ *	    Alex Deucher
  */
 #include <drm/drmP.h>
 #include <drm/amdgpu_drm.h>
@@ -514,17 +514,25 @@ static void amdgpu_user_framebuffer_destroy(struct drm_framebuffer *fb)
 }
 
 static int amdgpu_user_framebuffer_create_handle(struct drm_framebuffer *fb,
-						  struct drm_file *file_priv,
-						  unsigned int *handle)
+						 unsigned int plane_index,
+						 struct drm_file *file_priv,
+						 unsigned int *handle)
 {
 	struct amdgpu_framebuffer *amdgpu_fb = to_amdgpu_framebuffer(fb);
 
 	return drm_gem_handle_create(file_priv, amdgpu_fb->obj, handle);
 }
 
+static int amdgpu_user_framebuffer_delete_handle(struct drm_file *file_priv,
+						 unsigned int handle)
+{
+	return drm_gem_handle_delete(file_priv, handle);
+}
+
 static const struct drm_framebuffer_funcs amdgpu_fb_funcs = {
 	.destroy = amdgpu_user_framebuffer_destroy,
 	.create_handle = amdgpu_user_framebuffer_create_handle,
+	.delete_handle = amdgpu_user_framebuffer_delete_handle,
 };
 
 int
@@ -761,21 +769,21 @@ bool amdgpu_crtc_scaling_mode_fixup(struct drm_crtc *crtc,
  * \param dev Device to query.
  * \param pipe Crtc to query.
  * \param flags Flags from caller (DRM_CALLED_FROM_VBLIRQ or 0).
- *              For driver internal use only also supports these flags:
+ *		For driver internal use only also supports these flags:
  *
- *              USE_REAL_VBLANKSTART to use the real start of vblank instead
- *              of a fudged earlier start of vblank.
+ *		USE_REAL_VBLANKSTART to use the real start of vblank instead
+ *		of a fudged earlier start of vblank.
  *
- *              GET_DISTANCE_TO_VBLANKSTART to return distance to the
- *              fudged earlier start of vblank in *vpos and the distance
- *              to true start of vblank in *hpos.
+ *		GET_DISTANCE_TO_VBLANKSTART to return distance to the
+ *		fudged earlier start of vblank in *vpos and the distance
+ *		to true start of vblank in *hpos.
  *
  * \param *vpos Location where vertical scanout position should be stored.
  * \param *hpos Location where horizontal scanout position should go.
  * \param *stime Target location for timestamp taken immediately before
- *               scanout position query. Can be NULL to skip timestamp.
+ *		 scanout position query. Can be NULL to skip timestamp.
  * \param *etime Target location for timestamp taken immediately after
- *               scanout position query. Can be NULL to skip timestamp.
+ *		 scanout position query. Can be NULL to skip timestamp.
  *
  * Returns vpos as a positive number while in active scanout area.
  * Returns vpos as a negative number inside vblank, counting the number
