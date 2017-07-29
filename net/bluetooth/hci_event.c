@@ -1442,6 +1442,22 @@ static void hci_cc_write_ssp_debug_mode(struct hci_dev *hdev, struct sk_buff *sk
 		hdev->ssp_debug_mode = *mode;
 }
 
+static void hci_cc_le_android_vendor_spec_capa(struct hci_dev *hdev,
+					       struct sk_buff *skb)
+{
+	struct hci_rp_le_android_vendor_spec_capa *rp = (void *) skb->data;
+
+	BT_DBG("%s status 0x%2.2x", hdev->name, rp->status);
+
+	if (rp->status)
+		return;
+
+	if (rp->max_adv_instances > 0) {
+		hdev->max_adv_instances = rp->max_adv_instances;
+		hdev->set_tx_power_supported = true;
+	}
+}
+
 static void hci_cs_inquiry(struct hci_dev *hdev, __u8 status)
 {
 	BT_DBG("%s status 0x%2.2x", hdev->name, status);
@@ -3037,6 +3053,10 @@ static void hci_cmd_complete_evt(struct hci_dev *hdev, struct sk_buff *skb,
 
 	case HCI_OP_WRITE_SSP_DEBUG_MODE:
 		hci_cc_write_ssp_debug_mode(hdev, skb);
+		break;
+
+	case HCI_OP_LE_ANDROID_VENDOR_SPEC_CAPA:
+		hci_cc_le_android_vendor_spec_capa(hdev, skb);
 		break;
 
 	default:

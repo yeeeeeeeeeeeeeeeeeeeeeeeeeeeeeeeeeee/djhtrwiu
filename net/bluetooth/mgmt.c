@@ -4309,7 +4309,7 @@ static int set_advertising_intervals(struct sock *sk, struct hci_dev *hdev,
 	 * hereafter. However, for any existing adv instance of which the
 	 * individual_duration_flag is false, we should modify its duration.
 	 */
-	for (instance = 1;  instance <= HCI_MAX_ADV_INSTANCES; instance++) {
+	for (instance = 1;  instance <= hdev->max_adv_instances; instance++) {
 		adv_instance = hci_find_adv_instance(hdev, instance);
 		if (adv_instance && !adv_instance->individual_duration_flag)
 			adv_instance->duration = hdev->le_adv_duration;
@@ -6043,6 +6043,9 @@ static u32 get_supported_adv_flags(struct hci_dev *hdev)
 	if (hdev->adv_tx_power != HCI_TX_POWER_INVALID)
 		flags |= MGMT_ADV_FLAG_TX_POWER;
 
+	if (hdev->set_tx_power_supported)
+		flags |= MGMT_ADV_FLAG_SET_TX_POWER;
+
 	return flags;
 }
 
@@ -6076,7 +6079,7 @@ static int read_adv_features(struct sock *sk, struct hci_dev *hdev,
 	rp->supported_flags = cpu_to_le32(supported_flags);
 	rp->max_adv_data_len = HCI_MAX_AD_LENGTH;
 	rp->max_scan_rsp_len = HCI_MAX_AD_LENGTH;
-	rp->max_instances = HCI_MAX_ADV_INSTANCES;
+	rp->max_instances = hdev->max_adv_instances;
 	rp->num_instances = hdev->adv_instance_cnt;
 
 	instance = rp->instance;
@@ -6265,7 +6268,7 @@ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
 		return mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADVERTISING,
 				       status);
 
-	if (cp->instance < 1 || cp->instance > HCI_MAX_ADV_INSTANCES)
+	if (cp->instance < 1 || cp->instance > hdev->max_adv_instances)
 		return mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADVERTISING,
 				       MGMT_STATUS_INVALID_PARAMS);
 
@@ -6499,7 +6502,7 @@ static int get_adv_size_info(struct sock *sk, struct hci_dev *hdev,
 		return mgmt_cmd_status(sk, hdev->id, MGMT_OP_GET_ADV_SIZE_INFO,
 				       MGMT_STATUS_REJECTED);
 
-	if (cp->instance < 1 || cp->instance > HCI_MAX_ADV_INSTANCES)
+	if (cp->instance < 1 || cp->instance > hdev->max_adv_instances)
 		return mgmt_cmd_status(sk, hdev->id, MGMT_OP_GET_ADV_SIZE_INFO,
 				       MGMT_STATUS_INVALID_PARAMS);
 

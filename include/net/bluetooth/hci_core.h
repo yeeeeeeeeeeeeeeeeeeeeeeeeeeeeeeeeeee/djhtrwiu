@@ -409,12 +409,14 @@ struct hci_dev {
 	DECLARE_BITMAP(dev_flags, __HCI_NUM_FLAGS);
 
 	__s8			adv_tx_power;
+	__u8			set_tx_power_supported;
 	__u8			adv_data[HCI_MAX_AD_LENGTH];
 	__u8			adv_data_len;
 	__u8			scan_rsp_data[HCI_MAX_AD_LENGTH];
 	__u8			scan_rsp_data_len;
 
 	struct list_head	adv_instances;
+	__u8			max_adv_instances;
 	unsigned int		adv_instance_cnt;
 	__u8			cur_adv_instance;
 	__u16			adv_instance_timeout;
