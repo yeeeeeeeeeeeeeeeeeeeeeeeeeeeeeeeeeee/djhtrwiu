@@ -529,6 +529,7 @@
 		compatible = "rockchip,rk3399-gru-sound";
 		rockchip,cpu = <&i2s0 &i2s2>;
 		rockchip,codec = <&max98357a &headsetcodec &codec &cdn_dp>;
+		codec-names = "MAX98357A", "RT5514", "DA7219", "DP";
 	};
 
 	gpio_keys: gpio-keys {
