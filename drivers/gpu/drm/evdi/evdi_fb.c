@@ -224,10 +224,10 @@ static int evdi_user_framebuffer_dirty(struct drm_framebuffer *fb,
 	if (!ufb->active)
 		goto unlock;
 
-	if (ufb->obj->base.import_attach) {
+	if (ufb->base.gem_objs[0]->import_attach) {
 		ret =
 		    dma_buf_begin_cpu_access(
-			ufb->obj->base.import_attach->dmabuf,
+			ufb->base.gem_objs[0]->import_attach->dmabuf,
 			DMA_FROM_DEVICE);
 		if (ret)
 			goto unlock;
@@ -241,8 +241,8 @@ static int evdi_user_framebuffer_dirty(struct drm_framebuffer *fb,
 			goto unlock;
 	}
 
-	if (ufb->obj->base.import_attach)
-		dma_buf_end_cpu_access(ufb->obj->base.import_attach->dmabuf,
+	if (ufb->base.gem_objs[0]->import_attach)
+		dma_buf_end_cpu_access(ufb->base.gem_objs[0]->import_attach->dmabuf,
 				       DMA_FROM_DEVICE);
 	atomic_add(1, &evdi->frame_count);
  unlock:
@@ -250,32 +250,22 @@ static int evdi_user_framebuffer_dirty(struct drm_framebuffer *fb,
 	return ret;
 }
 
-static int evdi_user_framebuffer_create_handle(struct drm_framebuffer *fb,
-					       struct drm_file *file_priv,
-					       unsigned int *handle)
-{
-	struct evdi_framebuffer *efb = to_evdi_fb(fb);
-
-	return drm_gem_handle_create(file_priv, &efb->obj->base, handle);
-}
-
 static void evdi_user_framebuffer_destroy(struct drm_framebuffer *fb)
 {
 	struct evdi_framebuffer *ufb = to_evdi_fb(fb);
 
 	EVDI_CHECKPT();
-	if (ufb->obj->vmapping)
-		evdi_gem_vunmap(ufb->obj);
+	if (fb->gem_objs[0] && to_evdi_bo(fb->gem_objs[0])->vmapping)
+		evdi_gem_vunmap(to_evdi_bo(fb->gem_objs[0]));
 
-	if (ufb->obj)
-		drm_gem_object_unreference_unlocked(&ufb->obj->base);
+	if (fb->gem_objs[0])
+		drm_gem_object_unreference_unlocked(fb->gem_objs[0]);
 
 	drm_framebuffer_cleanup(fb);
 	kfree(ufb);
 }
 
 static const struct drm_framebuffer_funcs evdifb_funcs = {
-	.create_handle = evdi_user_framebuffer_create_handle,
 	.destroy = evdi_user_framebuffer_destroy,
 	.dirty = evdi_user_framebuffer_dirty,
 };
@@ -286,7 +276,7 @@ evdi_framebuffer_init(struct drm_device *dev,
 		      const struct drm_mode_fb_cmd2 *mode_cmd,
 		      struct evdi_gem_object *obj)
 {
-	ufb->obj = obj;
+	ufb->base.gem_objs[0] = &obj->base;
 	drm_helper_mode_fill_fb_struct(dev, &ufb->base, mode_cmd);
 	return drm_framebuffer_init(dev, &ufb->base, &evdifb_funcs);
 }
@@ -367,11 +357,12 @@ static int evdifb_create(struct drm_fb_helper *helper,
 	}
 
 	DRM_DEBUG_KMS("allocated %dx%d vmal %p\n",
-		      fb->width, fb->height, ufbdev->ufb.obj->vmapping);
+		      fb->width, fb->height,
+                      to_evdi_bo(ufbdev->ufb.base.gem_objs[0])->vmapping);
 
 	return ret;
  out_gfree:
-	drm_gem_object_unreference_unlocked(&ufbdev->ufb.obj->base);
+	drm_gem_object_unreference_unlocked(&ufbdev->ufb.base.gem_objs[0]);
  out:
 	return ret;
 }
@@ -397,7 +388,7 @@ static void evdi_fbdev_destroy(__always_unused struct drm_device *dev,
 	drm_fb_helper_fini(&ufbdev->helper);
 	drm_framebuffer_unregister_private(&ufbdev->ufb.base);
 	drm_framebuffer_cleanup(&ufbdev->ufb.base);
-	drm_gem_object_unreference_unlocked(&ufbdev->ufb.obj->base);
+	drm_gem_object_unreference_unlocked(&ufbdev->ufb.base.gem_objs[0]);
 }
 
 int evdi_fbdev_init(struct drm_device *dev)

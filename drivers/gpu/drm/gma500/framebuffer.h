@@ -31,7 +31,6 @@ struct psb_framebuffer {
 	struct drm_framebuffer base;
 	struct address_space *addr_space;
 	struct fb_info *fbdev;
-	struct gtt_range *gtt;
 };
 
 struct psb_fbdev {
@@ -40,8 +39,8 @@ struct psb_fbdev {
 };
 
 #define to_psb_fb(x) container_of(x, struct psb_framebuffer, base)
+#define get_gtt_range(x) container_of(x->base.gem_objs[0], struct gtt_range, gem)
 
 extern int gma_connector_clones(struct drm_device *dev, int type_mask);
 
 #endif
-

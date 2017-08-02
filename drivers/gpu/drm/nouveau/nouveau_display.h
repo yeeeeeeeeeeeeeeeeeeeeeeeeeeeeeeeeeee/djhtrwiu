@@ -7,7 +7,6 @@
 
 struct nouveau_framebuffer {
 	struct drm_framebuffer base;
-	struct nouveau_bo *nvbo;
 	struct nvkm_vma vma;
 	u32 r_handle;
 	u32 r_format;

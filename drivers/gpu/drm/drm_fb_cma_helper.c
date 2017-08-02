@@ -59,18 +59,8 @@ static void drm_fb_cma_destroy(struct drm_framebuffer *fb)
 	kfree(fb_cma);
 }
 
-static int drm_fb_cma_create_handle(struct drm_framebuffer *fb,
-	struct drm_file *file_priv, unsigned int *handle)
-{
-	struct drm_fb_cma *fb_cma = to_fb_cma(fb);
-
-	return drm_gem_handle_create(file_priv,
-			&fb_cma->obj[0]->base, handle);
-}
-
 static struct drm_framebuffer_funcs drm_fb_cma_funcs = {
 	.destroy	= drm_fb_cma_destroy,
-	.create_handle	= drm_fb_cma_create_handle,
 };
 
 static struct drm_fb_cma *drm_fb_cma_alloc(struct drm_device *dev,

@@ -252,7 +252,7 @@ static void psbfb_copyarea_accel(struct fb_info *info,
 	if (!fb)
 		return;
 
-	offset = psbfb->gtt->offset;
+	offset = get_gtt_range(psbfb)->offset;
 	stride = fb->pitches[0];
 
 	switch (fb->format->depth) {

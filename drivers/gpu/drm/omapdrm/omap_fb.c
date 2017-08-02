@@ -76,7 +76,6 @@ uint32_t omap_framebuffer_get_formats(uint32_t *pixel_formats,
 
 /* per-plane info for the fb: */
 struct plane {
-	struct drm_gem_object *bo;
 	uint32_t pitch;
 	uint32_t offset;
 	dma_addr_t paddr;
@@ -93,18 +92,8 @@ struct omap_framebuffer {
 	struct mutex lock;
 };
 
-static int omap_framebuffer_create_handle(struct drm_framebuffer *fb,
-		struct drm_file *file_priv,
-		unsigned int *handle)
-{
-	struct omap_framebuffer *omap_fb = to_omap_framebuffer(fb);
-	return drm_gem_handle_create(file_priv,
-			omap_fb->planes[0].bo, handle);
-}
-
 static void omap_framebuffer_destroy(struct drm_framebuffer *fb)
 {
-	struct omap_framebuffer *omap_fb = to_omap_framebuffer(fb);
 	int i, n = fb->format->num_planes;
 
 	DBG("destroy: FB ID: %d (%p)", fb->base.id, fb);
@@ -112,9 +101,8 @@ static void omap_framebuffer_destroy(struct drm_framebuffer *fb)
 	drm_framebuffer_cleanup(fb);
 
 	for (i = 0; i < n; i++) {
-		struct plane *plane = &omap_fb->planes[i];
-		if (plane->bo)
-			drm_gem_object_unreference_unlocked(plane->bo);
+		if (fb->gem_objs[i])
+			drm_gem_object_unreference_unlocked(fb->gem_objs[i]);
 	}
 
 	kfree(omap_fb);
@@ -128,7 +116,6 @@ static int omap_framebuffer_dirty(struct drm_framebuffer *fb,
 }
 
 static const struct drm_framebuffer_funcs omap_framebuffer_funcs = {
-	.create_handle = omap_framebuffer_create_handle,
 	.destroy = omap_framebuffer_destroy,
 	.dirty = omap_framebuffer_dirty,
 };
@@ -153,6 +140,7 @@ void omap_framebuffer_update_scanout(struct drm_framebuffer *fb,
 	struct omap_framebuffer *omap_fb = to_omap_framebuffer(fb);
 	const struct format *format = omap_fb->format;
 	struct plane *plane = &omap_fb->planes[0];
+        struct drm_gem_object *bo = fb->gem_objs[0];
 	uint32_t x, y, orient = 0;
 
 	info->color_mode = format->dss_format;
@@ -167,7 +155,7 @@ void omap_framebuffer_update_scanout(struct drm_framebuffer *fb,
 	x = win->src_x;
 	y = win->src_y;
 
-	if (omap_gem_flags(plane->bo) & OMAP_BO_TILED) {
+	if (omap_gem_flags(bo) & OMAP_BO_TILED) {
 		uint32_t w = win->src_w;
 		uint32_t h = win->src_h;
 
@@ -205,9 +193,9 @@ void omap_framebuffer_update_scanout(struct drm_framebuffer *fb,
 		if (orient & MASK_X_INVERT)
 			x += w - 1;
 
-		omap_gem_rotated_paddr(plane->bo, orient, x, y, &info->paddr);
+		omap_gem_rotated_paddr(bo, orient, x, y, &info->paddr);
 		info->rotation_type = OMAP_DSS_ROT_TILER;
-		info->screen_width  = omap_gem_tiled_stride(plane->bo, orient);
+		info->screen_width  = omap_gem_tiled_stride(bo, orient);
 	} else {
 		switch (win->rotation & DRM_ROTATE_MASK) {
 		case 0:
@@ -233,10 +221,10 @@ void omap_framebuffer_update_scanout(struct drm_framebuffer *fb,
 
 	if (format->dss_format == OMAP_DSS_COLOR_NV12) {
 		plane = &omap_fb->planes[1];
-
+                bo = fb->gem_objs[1];
 		if (info->rotation_type == OMAP_DSS_ROT_TILER) {
-			WARN_ON(!(omap_gem_flags(plane->bo) & OMAP_BO_TILED));
-			omap_gem_rotated_paddr(plane->bo, orient,
+			WARN_ON(!(omap_gem_flags(bo) & OMAP_BO_TILED));
+			omap_gem_rotated_paddr(bo, orient,
 					x/2, y/2, &info->p_uv_addr);
 		} else {
 			info->p_uv_addr = get_linear_addr(plane, format, 1, x, y);
@@ -262,10 +250,11 @@ int omap_framebuffer_pin(struct drm_framebuffer *fb)
 
 	for (i = 0; i < n; i++) {
 		struct plane *plane = &omap_fb->planes[i];
-		ret = omap_gem_get_paddr(plane->bo, &plane->paddr, true);
+                struct drm_gem_object *bo = fb->gem_objs[i];
+		ret = omap_gem_get_paddr(bo, &plane->paddr, true);
 		if (ret)
 			goto fail;
-		omap_gem_dma_sync(plane->bo, DMA_TO_DEVICE);
+		omap_gem_dma_sync(bo, DMA_TO_DEVICE);
 	}
 
 	omap_fb->pin_count++;
@@ -277,7 +266,8 @@ int omap_framebuffer_pin(struct drm_framebuffer *fb)
 fail:
 	for (i--; i >= 0; i--) {
 		struct plane *plane = &omap_fb->planes[i];
-		omap_gem_put_paddr(plane->bo);
+                struct drm_gem_object *bo = fb->gem_objs[i];
+		omap_gem_put_paddr(bo);
 		plane->paddr = 0;
 	}
 
@@ -303,7 +293,8 @@ void omap_framebuffer_unpin(struct drm_framebuffer *fb)
 
 	for (i = 0; i < n; i++) {
 		struct plane *plane = &omap_fb->planes[i];
-		omap_gem_put_paddr(plane->bo);
+                struct drm_gem_object *bo = fb->gem_objs[i];
+		omap_gem_put_paddr(bo);
 		plane->paddr = 0;
 	}
 
@@ -312,10 +303,9 @@ void omap_framebuffer_unpin(struct drm_framebuffer *fb)
 
 struct drm_gem_object *omap_framebuffer_bo(struct drm_framebuffer *fb, int p)
 {
-	struct omap_framebuffer *omap_fb = to_omap_framebuffer(fb);
 	if (p >= drm_format_num_planes(fb->pixel_format))
 		return NULL;
-	return omap_fb->planes[p].bo;
+	return fb->gem_objs[p];
 }
 
 /* iterate thru all the connectors, returning ones that are attached
@@ -356,9 +346,10 @@ void omap_framebuffer_describe(struct drm_framebuffer *fb, struct seq_file *m)
 
 	for (i = 0; i < n; i++) {
 		struct plane *plane = &omap_fb->planes[i];
+                struct drm_gem_object *bo = fb->gem_objs[i];
 		seq_printf(m, "   %d: offset=%d pitch=%d, obj: ",
 				i, plane->offset, plane->pitch);
-		omap_gem_describe(plane->bo, m);
+		omap_gem_describe(bo, m);
 	}
 }
 #endif
@@ -449,7 +440,7 @@ struct drm_framebuffer *omap_framebuffer_init(struct drm_device *dev,
 			goto fail;
 		}
 
-		plane->bo     = bos[i];
+		fb->gem_objs[i]     = bos[i];
 		plane->offset = mode_cmd->offsets[i];
 		plane->pitch  = pitch;
 		plane->paddr  = 0;

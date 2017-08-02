@@ -222,10 +222,10 @@ static int qxl_crtc_page_flip(struct drm_crtc *crtc,
 	struct drm_device *dev = crtc->dev;
 	struct qxl_device *qdev = dev->dev_private;
 	struct qxl_crtc *qcrtc = to_qxl_crtc(crtc);
-	struct qxl_framebuffer *qfb_src = to_qxl_framebuffer(fb);
-	struct qxl_framebuffer *qfb_old = to_qxl_framebuffer(crtc->primary->fb);
-	struct qxl_bo *bo_old = gem_to_qxl_bo(qfb_old->obj);
-	struct qxl_bo *bo = gem_to_qxl_bo(qfb_src->obj);
+	struct drm_framebuffer *fb_src = fb;
+	struct drm_framebuffer *fb_old = crtc->primary->fb;
+	struct qxl_bo *bo_old = gem_to_qxl_bo(fb_old->gem_objs[0]);
+	struct qxl_bo *bo = gem_to_qxl_bo(fb_src->gem_objs[0]);
 	unsigned long flags;
 	struct drm_clip_rect norect = {
 	    .x1 = 0,
@@ -249,7 +249,7 @@ static int qxl_crtc_page_flip(struct drm_crtc *crtc,
 	if (ret)
 		return ret;
 
-	qxl_draw_dirty_fb(qdev, qfb_src, bo, 0, 0,
+	qxl_draw_dirty_fb(qdev, fb_src, bo, 0, 0,
 			  &norect, one_clip_rect, inc);
 
 	drm_vblank_get(dev, qcrtc->index);
@@ -467,10 +467,8 @@ static const struct drm_crtc_funcs qxl_crtc_funcs = {
 
 static void qxl_user_framebuffer_destroy(struct drm_framebuffer *fb)
 {
-	struct qxl_framebuffer *qxl_fb = to_qxl_framebuffer(fb);
-
-	if (qxl_fb->obj)
-		drm_gem_object_unreference_unlocked(qxl_fb->obj);
+	if (fb->gem_objs[0])
+		drm_gem_object_unreference_unlocked(fb->gem_objs[0]);
 	drm_framebuffer_cleanup(fb);
 	kfree(qxl_fb);
 }
@@ -482,15 +480,14 @@ static int qxl_framebuffer_surface_dirty(struct drm_framebuffer *fb,
 					 unsigned num_clips)
 {
 	/* TODO: vmwgfx where this was cribbed from had locking. Why? */
-	struct qxl_framebuffer *qxl_fb = to_qxl_framebuffer(fb);
-	struct qxl_device *qdev = qxl_fb->base.dev->dev_private;
+	struct qxl_device *qdev = fb->dev->dev_private;
 	struct drm_clip_rect norect;
 	struct qxl_bo *qobj;
 	int inc = 1;
 
 	drm_modeset_lock_all(fb->dev);
 
-	qobj = gem_to_qxl_bo(qxl_fb->obj);
+	qobj = gem_to_qxl_bo(fb->gem_objs[0]);
 	/* if we aren't primary surface ignore this */
 	if (!qobj->is_primary) {
 		drm_modeset_unlock_all(fb->dev);
@@ -508,7 +505,7 @@ static int qxl_framebuffer_surface_dirty(struct drm_framebuffer *fb,
 		inc = 2; /* skip source rects */
 	}
 
-	qxl_draw_dirty_fb(qdev, qxl_fb, qobj, flags, color,
+	qxl_draw_dirty_fb(qdev, fb, qobj, flags, color,
 			  clips, num_clips, inc);
 
 	drm_modeset_unlock_all(fb->dev);
@@ -519,25 +516,23 @@ static int qxl_framebuffer_surface_dirty(struct drm_framebuffer *fb,
 static const struct drm_framebuffer_funcs qxl_fb_funcs = {
 	.destroy = qxl_user_framebuffer_destroy,
 	.dirty = qxl_framebuffer_surface_dirty,
-/*	TODO?
- *	.create_handle = qxl_user_framebuffer_create_handle, */
 };
 
 int
 qxl_framebuffer_init(struct drm_device *dev,
-		     struct qxl_framebuffer *qfb,
+		     struct drm_framebuffer *fb,
 		     const struct drm_mode_fb_cmd2 *mode_cmd,
 		     struct drm_gem_object *obj)
 {
 	int ret;
 
-	qfb->obj = obj;
-	ret = drm_framebuffer_init(dev, &qfb->base, &qxl_fb_funcs);
+	drm_helper_mode_fill_fb_struct(dev, fb, mode_cmd);
+	fb->gem_objs[0] = obj;
+	ret = drm_framebuffer_init(dev, fb, &qxl_fb_funcs);
 	if (ret) {
-		qfb->obj = NULL;
+		fb->gem_objs[0] = NULL;
 		return ret;
 	}
-	drm_helper_mode_fill_fb_struct(dev, &qfb->base, mode_cmd);
 	return 0;
 }
 
@@ -608,7 +603,6 @@ static int qxl_crtc_mode_set(struct drm_crtc *crtc,
 {
 	struct drm_device *dev = crtc->dev;
 	struct qxl_device *qdev = dev->dev_private;
-	struct qxl_framebuffer *qfb;
 	struct qxl_bo *bo, *old_bo = NULL;
 	struct qxl_crtc *qcrtc = to_qxl_crtc(crtc);
 	bool recreate_primary = false;
@@ -620,11 +614,9 @@ static int qxl_crtc_mode_set(struct drm_crtc *crtc,
 	}
 
 	if (old_fb) {
-		qfb = to_qxl_framebuffer(old_fb);
-		old_bo = gem_to_qxl_bo(qfb->obj);
+		old_bo = gem_to_qxl_bo(old_fb->gem_objs[0]);
 	}
-	qfb = to_qxl_framebuffer(crtc->primary->fb);
-	bo = gem_to_qxl_bo(qfb->obj);
+	bo = gem_to_qxl_bo(crtc->primary->fb->gem_objs[0]);
 	DRM_DEBUG("+%d+%d (%d,%d) => (%d,%d)\n",
 		  x, y,
 		  mode->hdisplay, mode->vdisplay,
@@ -696,8 +688,7 @@ static void qxl_crtc_disable(struct drm_crtc *crtc)
 	struct drm_device *dev = crtc->dev;
 	struct qxl_device *qdev = dev->dev_private;
 	if (crtc->primary->fb) {
-		struct qxl_framebuffer *qfb = to_qxl_framebuffer(crtc->primary->fb);
-		struct qxl_bo *bo = gem_to_qxl_bo(qfb->obj);
+		struct qxl_bo *bo = gem_to_qxl_bo(crtc->primary->fb->gem_objs[0]);
 		int ret;
 		ret = qxl_bo_reserve(bo, false);
 		qxl_bo_unpin(bo);
@@ -999,25 +990,25 @@ qxl_user_framebuffer_create(struct drm_device *dev,
 			    const struct drm_mode_fb_cmd2 *mode_cmd)
 {
 	struct drm_gem_object *obj;
-	struct qxl_framebuffer *qxl_fb;
+	struct drm_framebuffer *fb;
 	int ret;
 
 	obj = drm_gem_object_lookup(file_priv, mode_cmd->handles[0]);
 	if (!obj)
 		return NULL;
 
-	qxl_fb = kzalloc(sizeof(*qxl_fb), GFP_KERNEL);
-	if (qxl_fb == NULL)
+	fb = kzalloc(sizeof(*fb), GFP_KERNEL);
+	if (fb == NULL)
 		return NULL;
 
-	ret = qxl_framebuffer_init(dev, qxl_fb, mode_cmd, obj);
+	ret = qxl_framebuffer_init(dev, fb, mode_cmd, obj);
 	if (ret) {
-		kfree(qxl_fb);
+		kfree(fb);
 		drm_gem_object_unreference_unlocked(obj);
 		return NULL;
 	}
 
-	return &qxl_fb->base;
+	return fb;
 }
 
 static const struct drm_mode_config_funcs qxl_mode_funcs = {

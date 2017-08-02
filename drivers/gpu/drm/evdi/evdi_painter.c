@@ -124,7 +124,7 @@ static int copy_pixels(struct evdi_framebuffer *ufb,
 		const int byte_offset = r->x1 * 4;
 		const int byte_span = (r->x2 - r->x1) * 4;
 		const int src_offset = fb->pitches[0] * r->y1 + byte_offset;
-		const char *src = (char *)ufb->obj->vmapping + src_offset;
+		const char *src = (char *)to_evdi_bo(fb->gem_objs[0])->vmapping + src_offset;
 		const int dst_offset = buf_byte_stride * r->y1 + byte_offset;
 		char __user *dst = buffer + dst_offset;
 		int y = r->y2 - r->y1;
@@ -549,13 +549,13 @@ int evdi_painter_grabpix_ioctl(struct drm_device *drm_dev, void *data,
 	}
 
 	fb = &efb->base;
-	if (!efb->obj->vmapping) {
-		if (evdi_gem_vmap(efb->obj) == -ENOMEM) {
+	if (!to_evdi_bo(fb->gem_objs[0])->vmapping) {
+		if (evdi_gem_vmap(to_evdi_bo(fb->gem_objs[0])) == -ENOMEM) {
 			EVDI_ERROR("Failed to map scanout buffer\n");
 			err = -EFAULT;
 			goto unlock;
 		}
-		if (!efb->obj->vmapping) {
+		if (!to_evdi_bo(fb->gem_objs[0])->vmapping) {
 			EVDI_ERROR("Inexistent vmapping\n");
 			err = -EFAULT;
 			goto unlock;

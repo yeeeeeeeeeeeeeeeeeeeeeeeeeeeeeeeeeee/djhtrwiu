@@ -563,6 +563,7 @@ nv50_display_flip_next(struct drm_crtc *crtc, struct drm_framebuffer *fb,
 		       struct nouveau_channel *chan, u32 swap_interval)
 {
 	struct nouveau_framebuffer *nv_fb = nouveau_framebuffer(fb);
+        struct nouveau_bo *nv_bo = nouveau_gem_object(fb->gem_objs[0]);
 	struct nouveau_crtc *nv_crtc = nouveau_crtc(crtc);
 	struct nv50_head *head = nv50_head(crtc);
 	struct nv50_sync *sync = nv50_sync(crtc);
@@ -666,14 +667,14 @@ nv50_display_flip_next(struct drm_crtc *crtc, struct drm_framebuffer *fb,
 	evo_data(push, 0x00000000);
 	if (nv50_vers(sync) < GF110_DISP_BASE_CHANNEL_DMA) {
 		evo_mthd(push, 0x0800, 5);
-		evo_data(push, nv_fb->nvbo->bo.offset >> 8);
+		evo_data(push, nv_bo->bo.offset >> 8);
 		evo_data(push, 0);
 		evo_data(push, (fb->height << 16) | fb->width);
 		evo_data(push, nv_fb->r_pitch);
 		evo_data(push, nv_fb->r_format);
 	} else {
 		evo_mthd(push, 0x0400, 5);
-		evo_data(push, nv_fb->nvbo->bo.offset >> 8);
+		evo_data(push, nv_bo->bo.offset >> 8);
 		evo_data(push, 0);
 		evo_data(push, (fb->height << 16) | fb->width);
 		evo_data(push, nv_fb->r_pitch);
@@ -683,7 +684,7 @@ nv50_display_flip_next(struct drm_crtc *crtc, struct drm_framebuffer *fb,
 	evo_data(push, 0x00000000);
 	evo_kick(push, sync);
 
-	nouveau_bo_ref(nv_fb->nvbo, &head->image);
+	nouveau_bo_ref(nv_bo, &head->image);
 	return 0;
 }
 
@@ -898,6 +899,7 @@ nv50_crtc_set_image(struct nouveau_crtc *nv_crtc, struct drm_framebuffer *fb,
 		    int x, int y, bool update)
 {
 	struct nouveau_framebuffer *nvfb = nouveau_framebuffer(fb);
+        struct nouveau_bo *nv_bo = nouveau_gem_object(fb->gem_objs[0]);
 	struct nv50_mast *mast = nv50_mast(nv_crtc->base.dev);
 	u32 *push;
 
@@ -905,7 +907,7 @@ nv50_crtc_set_image(struct nouveau_crtc *nv_crtc, struct drm_framebuffer *fb,
 	if (push) {
 		if (nv50_vers(mast) < GF110_DISP_CORE_CHANNEL_DMA) {
 			evo_mthd(push, 0x0860 + (nv_crtc->index * 0x400), 1);
-			evo_data(push, nvfb->nvbo->bo.offset >> 8);
+			evo_data(push, nv_bo->bo.offset >> 8);
 			evo_mthd(push, 0x0868 + (nv_crtc->index * 0x400), 3);
 			evo_data(push, (fb->height << 16) | fb->width);
 			evo_data(push, nvfb->r_pitch);
@@ -918,7 +920,7 @@ nv50_crtc_set_image(struct nouveau_crtc *nv_crtc, struct drm_framebuffer *fb,
 			}
 		} else {
 			evo_mthd(push, 0x0460 + (nv_crtc->index * 0x300), 1);
-			evo_data(push, nvfb->nvbo->bo.offset >> 8);
+			evo_data(push, nv_bo->bo.offset >> 8);
 			evo_mthd(push, 0x0468 + (nv_crtc->index * 0x300), 4);
 			evo_data(push, (fb->height << 16) | fb->width);
 			evo_data(push, nvfb->r_pitch);
@@ -1114,15 +1116,15 @@ nv50_crtc_mode_fixup(struct drm_crtc *crtc, const struct drm_display_mode *mode,
 static int
 nv50_crtc_swap_fbs(struct drm_crtc *crtc, struct drm_framebuffer *old_fb)
 {
-	struct nouveau_framebuffer *nvfb = nouveau_framebuffer(crtc->primary->fb);
+	struct nouveau_bo *nv_bo = nouveau_gem_object(crtc->primary->fb->gem_objs[0]);
 	struct nv50_head *head = nv50_head(crtc);
 	int ret;
 
-	ret = nouveau_bo_pin(nvfb->nvbo, TTM_PL_FLAG_VRAM, true);
+	ret = nouveau_bo_pin(nv_bo, TTM_PL_FLAG_VRAM, true);
 	if (ret == 0) {
 		if (head->image)
 			nouveau_bo_unpin(head->image);
-		nouveau_bo_ref(nvfb->nvbo, &head->image);
+		nouveau_bo_ref(nv_bo, &head->image);
 	}
 
 	return ret;
@@ -2411,7 +2413,7 @@ nv50_fb_ctor(struct drm_framebuffer *fb)
 {
 	struct nouveau_framebuffer *nv_fb = nouveau_framebuffer(fb);
 	struct nouveau_drm *drm = nouveau_drm(fb->dev);
-	struct nouveau_bo *nvbo = nv_fb->nvbo;
+	struct nouveau_bo *nvbo = nouveau_gem_object(fb->gem_objs[0]);
 	struct nv50_disp *disp = nv50_disp(fb->dev);
 	u8 kind = nouveau_bo_tile_layout(nvbo) >> 8;
 	u8 tile = nvbo->tile_mode;

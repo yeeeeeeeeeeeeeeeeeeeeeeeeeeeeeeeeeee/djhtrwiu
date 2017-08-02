@@ -44,7 +44,7 @@
 */
 struct amdgpu_fbdev {
 	struct drm_fb_helper helper;
-	struct amdgpu_framebuffer rfb;
+	struct drm_framebuffer rfb;
 	struct amdgpu_device *adev;
 };
 
@@ -214,7 +214,7 @@ static int amdgpufb_create(struct drm_fb_helper *helper,
 		goto out_destroy_fbi;
 	}
 
-	fb = &rfbdev->rfb.base;
+	fb = rfbdev->rfb;
 
 	/* setup helper */
 	rfbdev->helper.fb = fb;
@@ -279,18 +279,18 @@ void amdgpu_fb_output_poll_changed(struct amdgpu_device *adev)
 
 static int amdgpu_fbdev_destroy(struct drm_device *dev, struct amdgpu_fbdev *rfbdev)
 {
-	struct amdgpu_framebuffer *rfb = &rfbdev->rfb;
+	struct drm_framebuffer *rfb = &rfbdev->rfb;
 
 	drm_fb_helper_unregister_fbi(&rfbdev->helper);
 	drm_fb_helper_release_fbi(&rfbdev->helper);
 
-	if (rfb->obj) {
-		amdgpufb_destroy_pinned_object(rfb->obj);
-		rfb->obj = NULL;
+	if (rfb->gem_objs[0]) {
+		amdgpufb_destroy_pinned_object(rfb->gem_objs[0]);
+		rfb->gem_objs[0] = NULL;
 	}
 	drm_fb_helper_fini(&rfbdev->helper);
-	drm_framebuffer_unregister_private(&rfb->base);
-	drm_framebuffer_cleanup(&rfb->base);
+	drm_framebuffer_unregister_private(rfb);
+	drm_framebuffer_cleanup(rfb);
 
 	return 0;
 }
@@ -389,7 +389,7 @@ int amdgpu_fbdev_total_size(struct amdgpu_device *adev)
 	if (!adev->mode_info.rfbdev)
 		return 0;
 
-	robj = gem_to_amdgpu_bo(adev->mode_info.rfbdev->rfb.obj);
+	robj = gem_to_amdgpu_bo(adev->mode_info.rfbdev->rfb.gem_objs[0]);
 	size += amdgpu_bo_size(robj);
 	return size;
 }
@@ -398,7 +398,7 @@ bool amdgpu_fbdev_robj_is_fb(struct amdgpu_device *adev, struct amdgpu_bo *robj)
 {
 	if (!adev->mode_info.rfbdev)
 		return false;
-	if (robj == gem_to_amdgpu_bo(adev->mode_info.rfbdev->rfb.obj))
+	if (robj == gem_to_amdgpu_bo(adev->mode_info.rfbdev->rfb.gem_objs[0]))
 		return true;
 	return false;
 }

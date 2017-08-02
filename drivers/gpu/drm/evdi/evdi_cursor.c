@@ -198,7 +198,7 @@ int evdi_cursor_composing_and_copy(struct evdi_cursor *cursor,
 				continue;
 			}
 			curs_val = cursor->buffer[cursor_pix];
-			fbsrc = (int *)ufb->obj->vmapping;
+			fbsrc = (int *)to_evdi_bo(ufb->base.gem_objs[0])->vmapping;
 			fb_value = *(fbsrc + ((fb->pitches[0]>>2) *
 						  mouse_pix_y + mouse_pix_x));
 			cmd_offset = (buf_byte_stride * mouse_pix_y) +

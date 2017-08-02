@@ -2501,7 +2501,7 @@ intel_fill_fb_info(struct drm_i915_private *dev_priv,
 		 * fb layout agrees with the fence layout. We already check that the
 		 * fb stride matches the fence stride elsewhere.
 		 */
-		if (i915_gem_object_is_tiled(intel_fb->obj) &&
+		if (i915_gem_object_is_tiled(to_intel_bo(intel_fb->base.gem_objs[0])) &&
 		    (x + width) * cpp > fb->pitches[i]) {
 			DRM_DEBUG("bad fb plane %d offset: 0x%x\n",
 				  i, fb->offsets[i]);
@@ -2587,9 +2587,9 @@ intel_fill_fb_info(struct drm_i915_private *dev_priv,
 		max_size = max(max_size, offset + size);
 	}
 
-	if (max_size * tile_size > to_intel_framebuffer(fb)->obj->base.size) {
+	if (max_size * tile_size > fb->gem_objs[0]->size) {
 		DRM_DEBUG("fb too big for bo (need %u bytes, have %zu bytes)\n",
-			  max_size * tile_size, to_intel_framebuffer(fb)->obj->base.size);
+			  max_size * tile_size, fb->gem_objs[0]->size);
 		return -EINVAL;
 	}
 
@@ -11970,7 +11970,7 @@ static void intel_mmio_flip_work_func(struct work_struct *w)
 	struct drm_i915_private *dev_priv = to_i915(crtc->base.dev);
 	struct intel_framebuffer *intel_fb =
 		to_intel_framebuffer(crtc->base.primary->fb);
-	struct drm_i915_gem_object *obj = intel_fb->obj;
+	struct drm_i915_gem_object *obj = to_intel_bo(intel_fb->base.gem_objs[0]);
 
 	WARN_ON(i915_gem_object_wait(obj, 0, MAX_SCHEDULE_TIMEOUT, NULL) < 0);
 
@@ -15790,25 +15790,10 @@ static void intel_user_framebuffer_destroy(struct drm_framebuffer *fb)
 
 	drm_framebuffer_cleanup(fb);
 	mutex_lock(&dev->struct_mutex);
-	WARN_ON(!intel_fb->obj->framebuffer_references--);
-	i915_gem_object_put(intel_fb->obj);
+	WARN_ON(!to_intel_bo(intel_fb->base.gem_objs[0])->framebuffer_references--);
+	i915_gem_object_put(to_intel_bo(intel_fb->base.gem_objs[0]));
 	mutex_unlock(&dev->struct_mutex);
 	kfree(intel_fb);
-}
-
-static int intel_user_framebuffer_create_handle(struct drm_framebuffer *fb,
-						struct drm_file *file,
-						unsigned int *handle)
-{
-	struct intel_framebuffer *intel_fb = to_intel_framebuffer(fb);
-	struct drm_i915_gem_object *obj = intel_fb->obj;
-
-	if (obj->userptr.mm) {
-		DRM_DEBUG("attempting to use a userptr for a framebuffer, denied\n");
-		return -EINVAL;
-	}
-
-	return drm_gem_handle_create(file, &obj->base, handle);
 }
 
 static int intel_user_framebuffer_dirty(struct drm_framebuffer *fb,
@@ -15819,7 +15804,7 @@ static int intel_user_framebuffer_dirty(struct drm_framebuffer *fb,
 {
 	struct drm_device *dev = fb->dev;
 	struct intel_framebuffer *intel_fb = to_intel_framebuffer(fb);
-	struct drm_i915_gem_object *obj = intel_fb->obj;
+	struct drm_i915_gem_object *obj = to_intel_bo(intel_fb->base.gem_objs[0]);
 
 	mutex_lock(&dev->struct_mutex);
 	if (obj->pin_display && obj->cache_dirty)
@@ -15832,7 +15817,6 @@ static int intel_user_framebuffer_dirty(struct drm_framebuffer *fb,
 
 static const struct drm_framebuffer_funcs intel_fb_funcs = {
 	.destroy = intel_user_framebuffer_destroy,
-	.create_handle = intel_user_framebuffer_create_handle,
 	.dirty = intel_user_framebuffer_dirty,
 };
 
@@ -16018,7 +16002,7 @@ static int intel_framebuffer_init(struct drm_device *dev,
 		return -EINVAL;
 
 	drm_helper_mode_fill_fb_struct(dev, &intel_fb->base, mode_cmd);
-	intel_fb->obj = obj;
+	intel_fb->base.gem_objs[0] = obj->base;
 
 	ret = intel_fill_fb_info(dev_priv, &intel_fb->base);
 	if (ret)
@@ -16030,7 +16014,7 @@ static int intel_framebuffer_init(struct drm_device *dev,
 		return ret;
 	}
 
-	intel_fb->obj->framebuffer_references++;
+	obj->framebuffer_references++;
 
 	return 0;
 }

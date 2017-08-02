@@ -57,7 +57,7 @@ static int intel_fbdev_set_par(struct fb_info *info)
 
 	if (ret == 0) {
 		mutex_lock(&fb_helper->dev->struct_mutex);
-		intel_fb_obj_invalidate(ifbdev->fb->obj, ORIGIN_GTT);
+		intel_fb_obj_invalidate(ifbdev->fb->base.gem_objs[0], ORIGIN_GTT);
 		mutex_unlock(&fb_helper->dev->struct_mutex);
 	}
 
@@ -75,7 +75,7 @@ static int intel_fbdev_blank(int blank, struct fb_info *info)
 
 	if (ret == 0) {
 		mutex_lock(&fb_helper->dev->struct_mutex);
-		intel_fb_obj_invalidate(ifbdev->fb->obj, ORIGIN_GTT);
+		intel_fb_obj_invalidate(to_intel_bo(ifbdev->fb->base.gem_objs[0]), ORIGIN_GTT);
 		mutex_unlock(&fb_helper->dev->struct_mutex);
 	}
 
@@ -94,7 +94,7 @@ static int intel_fbdev_pan_display(struct fb_var_screeninfo *var,
 
 	if (ret == 0) {
 		mutex_lock(&fb_helper->dev->struct_mutex);
-		intel_fb_obj_invalidate(ifbdev->fb->obj, ORIGIN_GTT);
+		intel_fb_obj_invalidate(to_intel_bo(ifbdev->fb->base.gem_objs[0]), ORIGIN_GTT);
 		mutex_unlock(&fb_helper->dev->struct_mutex);
 	}
 
@@ -203,7 +203,7 @@ static int intelfb_create(struct drm_fb_helper *helper,
 		drm_framebuffer_unreference(&intel_fb->base);
 		intel_fb = ifbdev->fb = NULL;
 	}
-	if (!intel_fb || WARN_ON(!intel_fb->obj)) {
+	if (!intel_fb || WARN_ON(!intel_fb->base.gem_objs[0])) {
 		DRM_DEBUG_KMS("no BIOS fb, allocating a new one\n");
 		ret = intelfb_alloc(helper, sizes);
 		if (ret)
@@ -272,7 +272,7 @@ static int intelfb_create(struct drm_fb_helper *helper,
 	 * If the object is stolen however, it will be full of whatever
 	 * garbage was left in there.
 	 */
-	if (intel_fb->obj->stolen && !prealloc)
+	if (to_intel_bo(intel_fb->base.gem_objs[0])->stolen && !prealloc)
 		memset_io(info->screen_base, 0, info->screen_size);
 
 	/* Use default scratch pixmap (info->pixmap.flags = FB_PIXMAP_SYSTEM) */
@@ -818,7 +818,8 @@ void intel_fbdev_set_suspend(struct drm_device *dev, int state, bool synchronous
 	 * been restored from swap. If the object is stolen however, it will be
 	 * full of whatever garbage was left in there.
 	 */
-	if (state == FBINFO_STATE_RUNNING && ifbdev->fb->obj->stolen)
+	if (state == FBINFO_STATE_RUNNING &&
+            to_intel_bo(ifbdev->fb->base.gem_objs[0])->stolen)
 		memset_io(info->screen_base, 0, info->screen_size);
 
 	drm_fb_helper_set_suspend(&ifbdev->helper, state);
@@ -849,7 +850,7 @@ void intel_fbdev_restore_mode(struct drm_device *dev)
 		DRM_DEBUG("failed to restore crtc mode\n");
 	} else {
 		mutex_lock(&fb_helper->dev->struct_mutex);
-		intel_fb_obj_invalidate(ifbdev->fb->obj, ORIGIN_GTT);
+		intel_fb_obj_invalidate(to_intel_bo(ifbdev->fb->base.gem_objs[0]), ORIGIN_GTT);
 		mutex_unlock(&fb_helper->dev->struct_mutex);
 	}
 }

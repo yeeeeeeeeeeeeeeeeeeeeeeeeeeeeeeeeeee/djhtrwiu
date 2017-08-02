@@ -78,6 +78,7 @@ void drm_helper_mode_fill_fb_struct(struct drm_device *dev,
 	fb->width = mode_cmd->width;
 	fb->height = mode_cmd->height;
 	for (i = 0; i < 4; i++) {
+                fb->gems[i] = 0;
 		fb->pitches[i] = mode_cmd->pitches[i];
 		fb->offsets[i] = mode_cmd->offsets[i];
 	}

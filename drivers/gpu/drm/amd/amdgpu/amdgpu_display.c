@@ -171,8 +171,8 @@ int amdgpu_crtc_page_flip(struct drm_crtc *crtc,
 	struct drm_device *dev = crtc->dev;
 	struct amdgpu_device *adev = dev->dev_private;
 	struct amdgpu_crtc *amdgpu_crtc = to_amdgpu_crtc(crtc);
-	struct amdgpu_framebuffer *old_amdgpu_fb;
-	struct amdgpu_framebuffer *new_amdgpu_fb;
+	struct drm_framebuffer *old_fb;
+	struct drm_framebuffer *new_fb;
 	struct drm_gem_object *obj;
 	struct amdgpu_flip_work *work;
 	struct amdgpu_bo *new_rbo;
@@ -193,15 +193,15 @@ int amdgpu_crtc_page_flip(struct drm_crtc *crtc,
 	work->crtc_id = amdgpu_crtc->crtc_id;
 
 	/* schedule unpin of the old buffer */
-	old_amdgpu_fb = to_amdgpu_framebuffer(crtc->primary->fb);
-	obj = old_amdgpu_fb->obj;
+	old_fb = crtc->primary->fb;
+	obj = old_fb->gem_objs[0];
 
 	/* take a reference to the old object */
 	work->old_rbo = gem_to_amdgpu_bo(obj);
 	amdgpu_bo_ref(work->old_rbo);
 
-	new_amdgpu_fb = to_amdgpu_framebuffer(fb);
-	obj = new_amdgpu_fb->obj;
+	new_fb = fb;
+	obj = new_fb->gem_objs[0];
 	new_rbo = gem_to_amdgpu_bo(obj);
 
 	/* pin the new buffer */
@@ -504,41 +504,29 @@ bool amdgpu_ddc_probe(struct amdgpu_connector *amdgpu_connector,
 
 static void amdgpu_user_framebuffer_destroy(struct drm_framebuffer *fb)
 {
-	struct amdgpu_framebuffer *amdgpu_fb = to_amdgpu_framebuffer(fb);
-
-	if (amdgpu_fb->obj) {
-		drm_gem_object_unreference_unlocked(amdgpu_fb->obj);
+	if (fb->gem_objs[0]) {
+		drm_gem_object_unreference_unlocked(fb->gem_objs[0]);
 	}
 	drm_framebuffer_cleanup(fb);
-	kfree(amdgpu_fb);
-}
-
-static int amdgpu_user_framebuffer_create_handle(struct drm_framebuffer *fb,
-						  struct drm_file *file_priv,
-						  unsigned int *handle)
-{
-	struct amdgpu_framebuffer *amdgpu_fb = to_amdgpu_framebuffer(fb);
-
-	return drm_gem_handle_create(file_priv, amdgpu_fb->obj, handle);
+	kfree(fb);
 }
 
 static const struct drm_framebuffer_funcs amdgpu_fb_funcs = {
 	.destroy = amdgpu_user_framebuffer_destroy,
-	.create_handle = amdgpu_user_framebuffer_create_handle,
 };
 
 int
 amdgpu_framebuffer_init(struct drm_device *dev,
-			struct amdgpu_framebuffer *rfb,
+			struct drm_framebuffer *fb,
 			const struct drm_mode_fb_cmd2 *mode_cmd,
 			struct drm_gem_object *obj)
 {
 	int ret;
-	rfb->obj = obj;
-	drm_helper_mode_fill_fb_struct(dev, &rfb->base, mode_cmd);
-	ret = drm_framebuffer_init(dev, &rfb->base, &amdgpu_fb_funcs);
+	fb->gem_objs[0] = obj;
+	drm_helper_mode_fill_fb_struct(dev, fb, mode_cmd);
+	ret = drm_framebuffer_init(dev, fb, &amdgpu_fb_funcs);
 	if (ret) {
-		rfb->obj = NULL;
+		fb->gem_objs[0] = NULL;
 		return ret;
 	}
 	return 0;
@@ -550,7 +538,7 @@ amdgpu_user_framebuffer_create(struct drm_device *dev,
 			       const struct drm_mode_fb_cmd2 *mode_cmd)
 {
 	struct drm_gem_object *obj;
-	struct amdgpu_framebuffer *amdgpu_fb;
+	struct drm_framebuffer *fb;
 	int ret;
 
 	obj = drm_gem_object_lookup(file_priv, mode_cmd->handles[0]);
@@ -560,20 +548,20 @@ amdgpu_user_framebuffer_create(struct drm_device *dev,
 		return ERR_PTR(-ENOENT);
 	}
 
-	amdgpu_fb = kzalloc(sizeof(*amdgpu_fb), GFP_KERNEL);
-	if (amdgpu_fb == NULL) {
+	fb = kzalloc(sizeof(*fb), GFP_KERNEL);
+	if (fb == NULL) {
 		drm_gem_object_unreference_unlocked(obj);
 		return ERR_PTR(-ENOMEM);
 	}
 
-	ret = amdgpu_framebuffer_init(dev, amdgpu_fb, mode_cmd, obj);
+	ret = amdgpu_framebuffer_init(dev, fb, mode_cmd, obj);
 	if (ret) {
-		kfree(amdgpu_fb);
+		kfree(fb);
 		drm_gem_object_unreference_unlocked(obj);
 		return ERR_PTR(ret);
 	}
 
-	return &amdgpu_fb->base;
+	return fb;
 }
 
 static void amdgpu_output_poll_changed(struct drm_device *dev)

@@ -216,31 +216,21 @@ static void
 nouveau_user_framebuffer_destroy(struct drm_framebuffer *drm_fb)
 {
 	struct nouveau_framebuffer *fb = nouveau_framebuffer(drm_fb);
+        struct nouveau_bo *nv_bo = nouveau_gem_object(drm_fb->gem_objs[0]);
 	struct nouveau_display *disp = nouveau_display(drm_fb->dev);
 
 	if (disp->fb_dtor)
 		disp->fb_dtor(drm_fb);
 
-	if (fb->nvbo)
-		drm_gem_object_unreference_unlocked(&fb->nvbo->gem);
+	if (nv_bo)
+		drm_gem_object_unreference_unlocked(&nv_bo->gem);
 
 	drm_framebuffer_cleanup(drm_fb);
 	kfree(fb);
 }
 
-static int
-nouveau_user_framebuffer_create_handle(struct drm_framebuffer *drm_fb,
-				       struct drm_file *file_priv,
-				       unsigned int *handle)
-{
-	struct nouveau_framebuffer *fb = nouveau_framebuffer(drm_fb);
-
-	return drm_gem_handle_create(file_priv, &fb->nvbo->gem, handle);
-}
-
 static const struct drm_framebuffer_funcs nouveau_framebuffer_funcs = {
 	.destroy = nouveau_user_framebuffer_destroy,
-	.create_handle = nouveau_user_framebuffer_create_handle,
 };
 
 int
@@ -254,7 +244,7 @@ nouveau_framebuffer_init(struct drm_device *dev,
 	int ret;
 
 	drm_helper_mode_fill_fb_struct(dev, fb, mode_cmd);
-	nv_fb->nvbo = nvbo;
+	fb->gem_objs[0] = nvbo->gem;
 
 	ret = drm_framebuffer_init(dev, fb, &nouveau_framebuffer_funcs);
 	if (ret)
@@ -572,13 +562,13 @@ nouveau_display_suspend(struct drm_device *dev, bool runtime)
 	nouveau_display_fini(dev);
 
 	list_for_each_entry(crtc, &dev->mode_config.crtc_list, head) {
-		struct nouveau_framebuffer *nouveau_fb;
-
-		nouveau_fb = nouveau_framebuffer(crtc->primary->fb);
-		if (!nouveau_fb || !nouveau_fb->nvbo)
+		struct nouveau_bo *nv_bo;
+		if (!crtc->primary->fb)
 			continue;
-
-		nouveau_bo_unpin(nouveau_fb->nvbo);
+                nv_bo = nouveau_gem_object(crtc->primary->fb->gem_objs[0]);
+                if (!nv_bo)
+                        continue;
+		nouveau_bo_unpin(nv_bo);
 	}
 
 	list_for_each_entry(crtc, &dev->mode_config.crtc_list, head) {
@@ -602,13 +592,15 @@ nouveau_display_resume(struct drm_device *dev, bool runtime)
 
 	/* re-pin fb/cursors */
 	list_for_each_entry(crtc, &dev->mode_config.crtc_list, head) {
-		struct nouveau_framebuffer *nouveau_fb;
+		struct nouveau_bo *nv_bo;
 
 		nouveau_fb = nouveau_framebuffer(crtc->primary->fb);
-		if (!nouveau_fb || !nouveau_fb->nvbo)
+		if (!crtc->primary->fb)
 			continue;
-
-		ret = nouveau_bo_pin(nouveau_fb->nvbo, TTM_PL_FLAG_VRAM, true);
+                nv_bo = nouveau_gem_object(crtc->primary->fb->gem_objs[0]);
+                if (!nv_bo)
+                        continue;
+		ret = nouveau_bo_pin(nv_bo, TTM_PL_FLAG_VRAM, true);
 		if (ret)
 			NV_ERROR(drm, "Could not pin framebuffer\n");
 	}
@@ -714,8 +706,8 @@ nouveau_crtc_page_flip(struct drm_crtc *crtc, struct drm_framebuffer *fb,
 	const int swap_interval = (flags & DRM_MODE_PAGE_FLIP_ASYNC) ? 0 : 1;
 	struct drm_device *dev = crtc->dev;
 	struct nouveau_drm *drm = nouveau_drm(dev);
-	struct nouveau_bo *old_bo = nouveau_framebuffer(crtc->primary->fb)->nvbo;
-	struct nouveau_bo *new_bo = nouveau_framebuffer(fb)->nvbo;
+	struct nouveau_bo *old_bo = nouveau_gem_object(crtc->primary->fb->gem_objs[0]);
+	struct nouveau_bo *new_bo = nouveau_gem_object(fb->gem_objs[0]);
 	struct nouveau_page_flip_state *s;
 	struct nouveau_channel *chan;
 	struct nouveau_cli *cli;

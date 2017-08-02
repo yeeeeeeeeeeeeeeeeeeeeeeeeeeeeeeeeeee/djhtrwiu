@@ -39,7 +39,7 @@
 
 struct qxl_fbdev {
 	struct drm_fb_helper helper;
-	struct qxl_framebuffer	qfb;
+	struct drm_framebuffer	fb;
 	struct qxl_device	*qdev;
 
 	spinlock_t delayed_ops_lock;
@@ -468,18 +468,18 @@ static int qxl_fb_find_or_create_single(
 
 static int qxl_fbdev_destroy(struct drm_device *dev, struct qxl_fbdev *qfbdev)
 {
-	struct qxl_framebuffer *qfb = &qfbdev->qfb;
+	struct drm_framebuffer *fb = &qfbdev->fb;
 
 	drm_fb_helper_unregister_fbi(&qfbdev->helper);
 	drm_fb_helper_release_fbi(&qfbdev->helper);
 
-	if (qfb->obj) {
-		qxlfb_destroy_pinned_object(qfb->obj);
-		qfb->obj = NULL;
+	if (fb->gem_objs[0]) {
+		qxlfb_destroy_pinned_object(fb->gem_objs[0]);
+		fb->gem_objs[0] = NULL;
 	}
 	drm_fb_helper_fini(&qfbdev->helper);
 	vfree(qfbdev->shadow);
-	drm_framebuffer_cleanup(&qfb->base);
+	drm_framebuffer_cleanup(fb);
 
 	return 0;
 }

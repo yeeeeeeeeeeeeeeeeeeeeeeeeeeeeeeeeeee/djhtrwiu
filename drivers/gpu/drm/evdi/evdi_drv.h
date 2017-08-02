@@ -61,7 +61,6 @@ struct evdi_gem_object {
 
 struct evdi_framebuffer {
 	struct drm_framebuffer base;
-	struct evdi_gem_object *obj;
 	bool active;
 };
 
