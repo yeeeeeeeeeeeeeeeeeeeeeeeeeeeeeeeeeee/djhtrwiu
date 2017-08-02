@@ -770,18 +770,18 @@ static void g4x_wait_for_vblank(struct drm_device *dev, int pipe)
 /**
  * check_crtc_planes_active - checks is there any active planes
  */
-static bool check_crtc_planes_active(struct drm_crtc* crtc) 
+static bool check_crtc_planes_active(struct drm_crtc* crtc)
 {
-    struct drm_plane *plane;
-    struct intel_plane *intel_plane;
+	struct drm_plane *plane;
+	struct intel_plane *intel_plane;
 
-    drm_for_each_legacy_plane(plane, &crtc->dev->mode_config.plane_list) {
-        intel_plane = to_intel_plane(plane);
-        if (intel_plane->base.crtc != NULL && intel_plane->base.fb != NULL) {
-            return true;
-        }
-    }
-    return false;
+	drm_for_each_legacy_plane(plane, &crtc->dev->mode_config.plane_list) {
+		intel_plane = to_intel_plane(plane);
+		if (intel_plane->base.crtc != NULL && intel_plane->base.fb != NULL) {
+			return true;
+		}
+	}
+	return false;
 }
 
 /**
@@ -801,8 +801,8 @@ void intel_wait_for_vblank(struct drm_device *dev, int pipe)
 		DIV_ROUND_UP(1000, crtc->hwmode.vrefresh) : 50;
 
     /* return if all crtc planes are inactive */
-	if (!check_crtc_planes_active(crtc)) 
-	    return;
+	if (!check_crtc_planes_active(crtc))
+		return;
 
 	if (IS_G4X(dev) || INTEL_INFO(dev)->gen >= 5) {
 		g4x_wait_for_vblank(dev, pipe);
