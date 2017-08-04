@@ -283,8 +283,10 @@ int skl_sst_ctx_init(struct device *dev, int irq, const char *fw_name,
 	init_waitqueue_head(&skl->mod_load_wait);
 	INIT_LIST_HEAD(&sst->module_list);
 	ret = skl_ipc_init(dev, skl);
-	if (ret)
+	if (ret) {
+		free_irq(sst->irq, sst);
 		return ret;
+	}
 
 	skl->is_first_boot = true;
 	if (dsp)
