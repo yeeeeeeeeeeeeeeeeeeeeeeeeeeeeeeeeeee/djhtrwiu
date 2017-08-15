@@ -618,6 +618,13 @@ PVRSRV_ERROR PVRSRVSetDeviceSystemPowerState(PVRSRV_DEVICE_NODE *psDeviceNode,
 				goto ErrorExit;
 			}
 		} END_LOOP_UNTIL_TIMEOUT();
+
+		if (eError == PVRSRV_ERROR_DEVICE_IDLE_REQUEST_DENIED)
+		{
+			PVR_DPF((PVR_DBG_ERROR, "%s: Forced idle DENIED", __func__));
+			uiStage++;
+			goto ErrorExit;
+		}
 	}
 
 	eError = PVRSRVSetDevicePowerStateKM(psDeviceNode, eNewDevicePowerState,
@@ -866,6 +873,7 @@ PVRSRV_ERROR PVRSRVDevicePreClockSpeedChange(PVRSRV_DEVICE_NODE *psDeviceNode,
 
 			if (eError == PVRSRV_ERROR_DEVICE_IDLE_REQUEST_DENIED)
 			{
+				PVR_DPF((PVR_DBG_ERROR, "%s: Forced idle DENIED", __func__));
 				PVRSRVPowerUnlock(psDeviceNode);
 				return eError;
 			}
@@ -1016,11 +1024,9 @@ PVRSRV_ERROR PVRSRVDeviceDustCountChange(PVRSRV_DEVICE_NODE *psDeviceNode,
 				}
 			} END_LOOP_UNTIL_TIMEOUT();
 
-			if (eError != PVRSRV_OK)
+			if (eError == PVRSRV_ERROR_DEVICE_IDLE_REQUEST_DENIED)
 			{
-				PVR_DPF((PVR_DBG_ERROR,
-						 "%s: timeout occurred attempting to force idle (%s)",
-						 __func__, PVRSRVGetErrorStringKM(eError)));
+				PVR_DPF((PVR_DBG_ERROR, "%s: Forced idle DENIED", __func__));
 				goto ErrorExit;
 			}
 		}
