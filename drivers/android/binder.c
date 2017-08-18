@@ -36,6 +36,7 @@
 #include <linux/uaccess.h>
 #include <linux/vmalloc.h>
 #include <linux/slab.h>
+#include <linux/ipc_namespace.h>
 #include <linux/pid_namespace.h>
 #include <linux/security.h>
 
@@ -51,13 +52,14 @@ static DEFINE_MUTEX(binder_deferred_lock);
 static DEFINE_MUTEX(binder_mmap_lock);
 
 static HLIST_HEAD(binder_devices);
-static HLIST_HEAD(binder_procs);
 static HLIST_HEAD(binder_deferred_list);
 static HLIST_HEAD(binder_dead_nodes);
 
 static struct dentry *binder_debugfs_dir_entry_root;
 static struct dentry *binder_debugfs_dir_entry_proc;
 static int binder_last_id;
+static int binder_device_count;
+static int ipc_priv_token;
 static struct workqueue_struct *binder_deferred_workqueue;
 
 #define BINDER_DEBUG_ENTRY(name) \
@@ -229,12 +231,31 @@ struct binder_context {
 	struct binder_node *binder_context_mgr_node;
 	kuid_t binder_context_mgr_uid;
 	const char *name;
+	/*
+	 * Convenience pointer to the ns we are in.
+	 * TODO(pmalani): Do we need this? Can deferred work
+	 * act on a binder proc from a different ipc namespace to the one
+	 * the deferred work is in ?
+	 */
+	struct binder_namespace *binder_ns;
+	/* TODO(pmalani): Make binder_last_id ns-specific? */
+};
+
+/*
+ * Store all the binder device contexts in binder_namespace.
+ * The field |*binder_contexts| contains an array of contexts
+ * keyed by device id.
+ */
+struct binder_namespace {
+	struct kref kref;
+	struct hlist_head procs;
+	struct binder_context *contexts;
 };
 
 struct binder_device {
 	struct hlist_node hlist;
 	struct miscdevice miscdev;
-	struct binder_context context;
+	int device_id;
 };
 
 struct binder_work {
@@ -400,6 +421,104 @@ struct binder_transaction {
 
 static void
 binder_defer_work(struct binder_proc *proc, enum binder_deferred_state defer);
+
+static void free_binder_ns(struct kref *kref)
+{
+	struct binder_namespace *binder_ns;
+
+	binder_ns = container_of(kref, struct binder_namespace, kref);
+
+	kfree(binder_ns->contexts);
+	/* TODO: Do I need to free the procs hlist? */
+	kfree(binder_ns);
+}
+
+static void get_binder_ns(struct binder_namespace *binder_ns)
+{
+	kref_get(&binder_ns->kref);
+}
+
+static void put_binder_ns(struct binder_namespace *binder_ns)
+{
+	kref_put(&binder_ns->kref, free_binder_ns);
+}
+
+static struct binder_namespace *current_binder_ns(void)
+{
+	return ipc_access_generic(current->nsproxy->ipc_ns, ipc_priv_token);
+}
+
+static struct binder_context *create_ns_contexts(
+	struct binder_namespace *binder_ns)
+{
+	struct binder_device *device;
+	struct hlist_node *tmp;
+	struct binder_context *contexts;
+	int device_id;
+
+	/*
+	 * Keep this a simple malloc for now, perhaps use another data
+	 * structure to impove lookup of the context.
+	 */
+	contexts = kcalloc(binder_device_count, sizeof(struct binder_context),
+			   GFP_KERNEL);
+	if (contexts) {
+		hlist_for_each_entry_safe(device, tmp, &binder_devices, hlist) {
+			device_id = device->device_id;
+			contexts[device_id].binder_context_mgr_uid =
+				INVALID_UID;
+			contexts[device_id].name = device->miscdev.name;
+			contexts[device_id].binder_ns = binder_ns;
+		}
+	}
+
+	return contexts;
+}
+
+static struct binder_namespace *create_binder_ns(void)
+{
+	struct binder_namespace *binder_ns =
+		kzalloc(sizeof(struct binder_namespace), GFP_KERNEL);
+	if (binder_ns) {
+		kref_init(&binder_ns->kref);
+		INIT_HLIST_HEAD(&binder_ns->procs);
+		/* Create new contexts for each device */
+		binder_ns->contexts = create_ns_contexts(binder_ns);
+		if (!binder_ns->contexts) {
+			kfree(binder_ns);
+			return NULL;
+		}
+	}
+	return binder_ns;
+}
+
+int binder_init_ns(struct ipc_namespace *ipcns, int token)
+{
+	struct binder_namespace *binder_ns;
+	int ret = -ENOMEM;
+
+	binder_ns = create_binder_ns();
+	if (binder_ns) {
+		ipc_assign_generic(ipcns, binder_ns, token);
+		ret = 0;
+	}
+
+	return ret;
+}
+
+void binder_exit_ns(struct ipc_namespace *ipcns, int token)
+{
+	struct binder_namespace *binder_ns;
+
+	binder_ns = ipc_access_generic(ipcns, token);
+	if (binder_ns)
+		put_binder_ns(binder_ns);
+}
+
+struct ipc_priv_ops binder_peripc_ops = {
+	.init = binder_init_ns,
+	.exit = binder_exit_ns,
+};
 
 static int task_get_unused_fd_flags(struct binder_proc *proc, int flags)
 {
@@ -3586,6 +3705,7 @@ static int binder_open(struct inode *nodp, struct file *filp)
 {
 	struct binder_proc *proc;
 	struct binder_device *binder_dev;
+	struct binder_namespace *binder_ns;
 
 	binder_debug(BINDER_DEBUG_OPEN_CLOSE, "binder_open: %d:%d\n",
 		     current->group_leader->pid, current->pid);
@@ -3600,12 +3720,16 @@ static int binder_open(struct inode *nodp, struct file *filp)
 	proc->default_priority = task_nice(current);
 	binder_dev = container_of(filp->private_data, struct binder_device,
 				  miscdev);
-	proc->context = &binder_dev->context;
+
+	binder_ns = current_binder_ns();
+	get_binder_ns(binder_ns);
+
+	proc->context = &binder_ns->contexts[binder_dev->device_id];
 
 	binder_lock(__func__);
 
 	binder_stats_created(BINDER_STAT_PROC);
-	hlist_add_head(&proc->proc_node, &binder_procs);
+	hlist_add_head(&proc->proc_node, &binder_ns->procs);
 	proc->pid = current->group_leader->pid;
 	INIT_LIST_HEAD(&proc->delivered_death);
 	filp->private_data = proc;
@@ -3811,6 +3935,7 @@ static void binder_deferred_release(struct binder_proc *proc)
 		vfree(proc->buffer);
 	}
 
+	put_binder_ns(proc->context->binder_ns);
 	put_task_struct(proc->tsk);
 
 	binder_debug(BINDER_DEBUG_OPEN_CLOSE,
@@ -4204,6 +4329,7 @@ static int binder_state_show(struct seq_file *m, void *unused)
 {
 	struct binder_proc *proc;
 	struct binder_node *node;
+	struct binder_namespace *binder_ns;
 	int do_lock = !binder_debug_no_lock;
 
 	if (do_lock)
@@ -4216,7 +4342,8 @@ static int binder_state_show(struct seq_file *m, void *unused)
 	hlist_for_each_entry(node, &binder_dead_nodes, dead_node)
 		print_binder_node(m, node);
 
-	hlist_for_each_entry(proc, &binder_procs, proc_node)
+	binder_ns = current_binder_ns();
+	hlist_for_each_entry(proc, &binder_ns->procs, proc_node)
 		print_binder_proc(m, proc, 1);
 	if (do_lock)
 		binder_unlock(__func__);
@@ -4227,6 +4354,7 @@ static int binder_stats_show(struct seq_file *m, void *unused)
 {
 	struct binder_proc *proc;
 	int do_lock = !binder_debug_no_lock;
+	struct binder_namespace *binder_ns;
 
 	if (do_lock)
 		binder_lock(__func__);
@@ -4235,7 +4363,8 @@ static int binder_stats_show(struct seq_file *m, void *unused)
 
 	print_binder_stats(m, "", &binder_stats);
 
-	hlist_for_each_entry(proc, &binder_procs, proc_node)
+	binder_ns = current_binder_ns();
+	hlist_for_each_entry(proc, &binder_ns->procs, proc_node)
 		print_binder_proc_stats(m, proc);
 	if (do_lock)
 		binder_unlock(__func__);
@@ -4246,12 +4375,14 @@ static int binder_transactions_show(struct seq_file *m, void *unused)
 {
 	struct binder_proc *proc;
 	int do_lock = !binder_debug_no_lock;
+	struct binder_namespace *binder_ns;
 
 	if (do_lock)
 		binder_lock(__func__);
 
 	seq_puts(m, "binder transactions:\n");
-	hlist_for_each_entry(proc, &binder_procs, proc_node)
+	binder_ns = current_binder_ns();
+	hlist_for_each_entry(proc, &binder_ns->procs, proc_node)
 		print_binder_proc(m, proc, 0);
 	if (do_lock)
 		binder_unlock(__func__);
@@ -4263,11 +4394,13 @@ static int binder_proc_show(struct seq_file *m, void *unused)
 	struct binder_proc *itr;
 	int pid = (unsigned long)m->private;
 	int do_lock = !binder_debug_no_lock;
+	struct binder_namespace *binder_ns;
 
 	if (do_lock)
 		binder_lock(__func__);
 
-	hlist_for_each_entry(itr, &binder_procs, proc_node) {
+	binder_ns = current_binder_ns();
+	hlist_for_each_entry(itr, &binder_ns->procs, proc_node) {
 		if (itr->pid == pid) {
 			seq_puts(m, "binder proc state:\n");
 			print_binder_proc(m, itr, 1);
@@ -4332,19 +4465,18 @@ static int __init init_binder_device(const char *name)
 	binder_device->miscdev.minor = MISC_DYNAMIC_MINOR;
 	binder_device->miscdev.name = name;
 
-	binder_device->context.binder_context_mgr_uid = INVALID_UID;
-	binder_device->context.name = name;
-
 	ret = misc_register(&binder_device->miscdev);
 	if (ret < 0) {
 		kfree(binder_device);
 		return ret;
 	}
 
+	binder_device->device_id = binder_device_count++;
 	hlist_add_head(&binder_device->hlist, &binder_devices);
 
 	return ret;
 }
+
 
 static int __init binder_init(void)
 {
@@ -4353,6 +4485,7 @@ static int __init binder_init(void)
 	struct binder_device *device;
 	struct hlist_node *tmp;
 
+	ipc_priv_token = -1;
 	binder_deferred_workqueue = create_singlethread_workqueue("binder");
 	if (!binder_deferred_workqueue)
 		return -ENOMEM;
@@ -4394,6 +4527,7 @@ static int __init binder_init(void)
 	 * Copy the module_parameter string, because we don't want to
 	 * tokenize it in-place.
 	 */
+
 	device_names = kzalloc(strlen(binder_devices_param) + 1, GFP_KERNEL);
 	if (!device_names) {
 		ret = -ENOMEM;
@@ -4406,6 +4540,17 @@ static int __init binder_init(void)
 		if (ret)
 			goto err_init_binder_device_failed;
 	}
+
+	/*
+	 * Register the binder driver with the peripc ops for ipc namespaces.
+	 * Note that the first time this is called, a binder namespace will
+	 * get initialized with the registered devices.
+	 */
+	ret = register_ipc_priv_ops(&binder_peripc_ops);
+	if (ret < 0)
+		goto err_init_binder_device_failed;
+	ipc_priv_token = ret;
+	ret = 0;
 
 	return ret;
 
