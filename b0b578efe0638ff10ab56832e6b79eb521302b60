@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e64095e5_7a7d7918",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114394
+      },
+      "writtenOn": "2017-08-25T02:32:02Z",
+      "side": 1,
+      "message": "I think this bit is for swing of AUX channel. Then, I got a description form DP 1.3 spec: \nTo reduce the near-end crosstalk (NEXT) to Main-Link differential signals from AUX reply transactions (where the DPRX\nis transmitting differential signals over AUX CH lines), the maximum AUX CH differential voltage swing has been\nreduced to 0.40V_diff_pp at the transmitting connector pins for a DPRX operating at HBR3. In the previous version of this\nStandard, the maximum voltage swing was 1.38V_diff_pp.\n\nDoes is mean these 2 adapters can not work well because the AUX swing is not enough?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "b0b578efe0638ff10ab56832e6b79eb521302b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
