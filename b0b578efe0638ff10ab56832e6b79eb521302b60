@@ -22,6 +22,30 @@
       "revId": "b0b578efe0638ff10ab56832e6b79eb521302b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "391df27c_d0a53aa9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002022
+      },
+      "writtenOn": "2017-08-26T01:04:08Z",
+      "side": 1,
+      "message": "Seems strange that adapters would fail on the low swing.  The NEXT issue would be more of a problem over long cables than short adapters, but I dunno if it\u0027s practical to only enable the high swing if 400mV failed.",
+      "parentUuid": "e64095e5_7a7d7918",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "b0b578efe0638ff10ab56832e6b79eb521302b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
