@@ -46,6 +46,30 @@
       "revId": "b0b578efe0638ff10ab56832e6b79eb521302b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03f3ef90_be5b167b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-08-30T23:36:45Z",
+      "side": 1,
+      "message": "After all the discussion and thinking, I\u0027ve significantly added to this commit message.  See what you think now.",
+      "parentUuid": "391df27c_d0a53aa9",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "b0b578efe0638ff10ab56832e6b79eb521302b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
