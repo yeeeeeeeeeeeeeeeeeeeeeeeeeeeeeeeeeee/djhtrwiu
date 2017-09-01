@@ -72,15 +72,15 @@
  *			       Scope: Package (physical package)
  *	MSR_PKG_C8_RESIDENCY:  Package C8 Residency Counter.
  *			       perf code: 0x04
- *			       Available model: HSW ULT only
+ *			       Available model: HSW ULT,SKL,KBL
  *			       Scope: Package (physical package)
  *	MSR_PKG_C9_RESIDENCY:  Package C9 Residency Counter.
  *			       perf code: 0x05
- *			       Available model: HSW ULT only
+ *			       Available model: HSW ULT,SKL,KBL
  *			       Scope: Package (physical package)
  *	MSR_PKG_C10_RESIDENCY: Package C10 Residency Counter.
  *			       perf code: 0x06
- *			       Available model: HSW ULT only
+ *			       Available model: HSW ULT,SKL,KBL
  *			       Scope: Package (physical package)
  *
  */
@@ -293,12 +293,6 @@ bool test_pkg(int idx)
 	case 86: /* 14nm Broadwell Xeon D */
 	case 71: /* 14nm Broadwell + GT3e (Intel Iris Pro graphics) */
 	case 79: /* 14nm Broadwell Server */
-
-	case 78: /* 14nm Skylake Mobile */
-	case 94: /* 14nm Skylake Desktop */
-
-	case 142: /* 14nm Kaby Lake Mobile */
-	case 158: /* 14nm Kaby Lake Desktop */
 		if (idx == PERF_CSTATE_PKG_C2_RES ||
 		    idx == PERF_CSTATE_PKG_C3_RES ||
 		    idx == PERF_CSTATE_PKG_C6_RES ||
@@ -312,6 +306,12 @@ bool test_pkg(int idx)
 			return true;
 		break;
 	case 69: /* 22nm Haswell ULT */
+
+	case 78: /* 14nm Skylake Mobile */
+	case 94: /* 14nm Skylake Desktop */
+
+	case 142: /* 14nm Kaby Lake Mobile */
+	case 158: /* 14nm Kaby Lake Desktop */
 		if (idx == PERF_CSTATE_PKG_C2_RES ||
 		    idx == PERF_CSTATE_PKG_C3_RES ||
 		    idx == PERF_CSTATE_PKG_C6_RES ||
