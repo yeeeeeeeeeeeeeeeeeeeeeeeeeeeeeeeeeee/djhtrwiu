@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22458ebb_9bf9952c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2017-09-07T00:24:23Z",
+      "side": 1,
+      "message": "Bug number is wrong. I had messed that up :-(. Correct would be chromium:725862. I did not originally apply this patch to older kernels (or to stable releases) because IPX is not enabled in our configurations.",
+      "revId": "61dda2891d8a25b7d61d2479ab03ee91c5092f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
