@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65a2dc64_e5521d78",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-09-07T18:04:08Z",
+      "side": 1,
+      "message": "can we have just one function and pass the flag to enable / disable?",
+      "range": {
+        "startLine": 657,
+        "startChar": 12,
+        "endLine": 657,
+        "endChar": 27
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a56d800a_de471fbc",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-09-07T18:04:08Z",
+      "side": 1,
+      "message": "we can have one boot arg passed here to decide the policy",
+      "range": {
+        "startLine": 753,
+        "startChar": 1,
+        "endLine": 753,
+        "endChar": 17
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5004ba00_bfe0447a",
+        "filename": "drivers/platform/x86/intel_pmc_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2017-09-07T18:04:08Z",
+      "side": 1,
+      "message": "this need to change since its really a different register offset",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 34
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
