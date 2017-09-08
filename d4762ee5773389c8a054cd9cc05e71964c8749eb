@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f572d342_6a961132",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-08T18:33:18Z",
+      "side": 0,
+      "message": "I imagine someone intentionally enabled Realtek USB support for all flavors. And you\u0027re killing that on your flavor now as a result of all the *_VENDOR_* drops.",
+      "range": {
+        "startLine": 1825,
+        "startChar": 0,
+        "endLine": 1825,
+        "endChar": 18
+      },
+      "revId": "d4762ee5773389c8a054cd9cc05e71964c8749eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

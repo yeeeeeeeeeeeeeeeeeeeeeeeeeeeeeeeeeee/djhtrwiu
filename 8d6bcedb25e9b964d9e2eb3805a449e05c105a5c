@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "9ee1af5e_90273952",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-08T18:33:18Z",
+      "side": 1,
+      "message": "It creates noise in changing all the other configs, and our Wifi team (and QCA, AFAIK) makes no claim to support ATH10K in this tree, so I\u0027d still prefer we not pretend we do.\n\nBut I won\u0027t insist unless someone else (e.g., Kevin or Kirtika) agrees.",
+      "parentUuid": "82169502_f7f00946",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "8d6bcedb25e9b964d9e2eb3805a449e05c105a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "019c4e37_697668b2",
         "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
         "patchSetId": 1
