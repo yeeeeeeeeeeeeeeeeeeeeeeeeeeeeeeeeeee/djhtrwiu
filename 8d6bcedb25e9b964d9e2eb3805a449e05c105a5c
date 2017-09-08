@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8bd35ab8_cd0b9318",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-08T17:25:25Z",
+      "side": 1,
+      "message": "Or, it\u0027s possible I\u0027m wrong. Would be nice to know which chipset you were looking at here, BTW. (Email/hangouts/bug comment is fine.)",
+      "parentUuid": "1af0012a_fa5c5e38",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "8d6bcedb25e9b964d9e2eb3805a449e05c105a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "019c4e37_697668b2",
         "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
         "patchSetId": 1
