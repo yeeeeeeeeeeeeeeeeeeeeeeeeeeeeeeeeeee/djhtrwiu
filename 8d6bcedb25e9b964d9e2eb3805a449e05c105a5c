@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af0012a_fa5c5e38",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-08T16:59:38Z",
+      "side": 1,
+      "message": "This is not the right driver. We are being supported with a backported copy of ath10k, called \u0027ar10k\u0027. If you need support for these Wifi modules, use the AR10K symbol.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "8d6bcedb25e9b964d9e2eb3805a449e05c105a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019c4e37_697668b2",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-08T16:59:38Z",
+      "side": 1,
+      "message": "I personally don\u0027t want to see most of these changes being made only to one flavour. Most of these aren\u0027t technically used on most other flavours either, but really, they don\u0027t actually do anything. All they do is enable new Kconfig menus.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 37
+      },
+      "revId": "8d6bcedb25e9b964d9e2eb3805a449e05c105a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
