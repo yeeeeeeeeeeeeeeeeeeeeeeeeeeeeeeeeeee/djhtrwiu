@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1141d7a0_a20698dc",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2017-09-08T19:44:50Z",
+      "side": 1,
+      "message": "Having a BUG_ON for something that userspace provides seems non-ideal.  Can we just print an error and jump out?  Presumably before the arm_smccc_smc() ?",
+      "range": {
+        "startLine": 217,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 29
+      },
+      "revId": "9ce44a1471f9223bab953f4e69ff4a7b64cfdae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
