@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "82169502_f7f00946",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2017-09-08T17:58:42Z",
+      "side": 1,
+      "message": "Can we just keep this as is for now (ATH10K_PCI), since this is just copying the existing config from a eclass-applied snippet to the split config.\n\nIf we want to change the driver, let\u0027s do so in a follow-up CL.",
+      "parentUuid": "8bd35ab8_cd0b9318",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "8d6bcedb25e9b964d9e2eb3805a449e05c105a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "019c4e37_697668b2",
         "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
         "patchSetId": 1
