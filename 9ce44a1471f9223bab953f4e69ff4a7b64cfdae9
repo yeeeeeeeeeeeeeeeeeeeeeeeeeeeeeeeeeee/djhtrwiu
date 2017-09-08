@@ -22,6 +22,30 @@
       "revId": "9ce44a1471f9223bab953f4e69ff4a7b64cfdae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f51a09_24210bd4",
+        "filename": "drivers/gpu/drm/rockchip/cdn-dp-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2017-09-08T19:47:45Z",
+      "side": 1,
+      "message": "It\u0027s not something userspace provides. The struct is defined in the kernel",
+      "parentUuid": "1141d7a0_a20698dc",
+      "range": {
+        "startLine": 217,
+        "startChar": 1,
+        "endLine": 217,
+        "endChar": 29
+      },
+      "revId": "9ce44a1471f9223bab953f4e69ff4a7b64cfdae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
