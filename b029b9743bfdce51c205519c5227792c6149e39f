@@ -68,6 +68,29 @@
       "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11db78dc_8482a8aa",
+        "filename": "drivers/platform/x86/intel_pmc_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-09-11T22:56:08Z",
+      "side": 1,
+      "message": "Question: Does this enable/disable entry to S0ix only, and the CPUs can still enter PC10 state?",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
