@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "dc75dd86_d8f6f372",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-11T15:53:00Z",
+      "side": 1,
+      "message": "OK. We are supporting this chipset with CONFIG_AR10K, not with CONFIG_ATH10K. Please change this.",
+      "parentUuid": "edf66fe5_bb05d937",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "8d6bcedb25e9b964d9e2eb3805a449e05c105a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "019c4e37_697668b2",
         "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
         "patchSetId": 1
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "I removed these configs as they add up to the build time of kernel, which is noticeable.\nWe can always add them back right as and when we design a board that shall have any of these vendors?",
       "parentUuid": "019c4e37_697668b2",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 37
+      },
+      "revId": "8d6bcedb25e9b964d9e2eb3805a449e05c105a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a08ed9_34afd42a",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-09-11T15:53:00Z",
+      "side": 1,
+      "message": "\u003e I removed these configs as they add up to the build time of kernel, which is noticeable.\n\nAre you sure they add to the build time? Not all Kconfig symbols actually build anything new. My claim was that \"all [these symbols] do is enable new Kconfig menus.\" So you\u0027re just causing unnecessary churn with no real benefit. And actually, you were inadvertently disabling drivers that were intentionally added (see my comment about Realtek USB drivers). If we decide to disable them across products, we should decide that as a whole, not on individual config flavors like this.\n\n\u003e We can always add them back right as and when we design a board that shall have any of these vendors?\n\nThat\u0027s not how this works. We don\u0027t add in an abundance of hacks and inconsistencies and then fix them up later when we make real products.\n\nAnd the point of one of my comments above was about external USB cards. Those can be used on any board that has USB.",
+      "parentUuid": "27d2756d_0df77905",
       "range": {
         "startLine": 97,
         "startChar": 0,
