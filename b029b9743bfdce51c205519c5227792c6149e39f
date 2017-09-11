@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "44f038a6_885b063f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-09-11T23:12:32Z",
+      "side": 1,
+      "message": "Does this mean that coreboot will no longer enable S0ix by default?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65a2dc64_e5521d78",
         "filename": "drivers/platform/x86/intel_pmc_core.c",
         "patchSetId": 2
