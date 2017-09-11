@@ -97,6 +97,54 @@
     },
     {
       "key": {
+        "uuid": "edf66fe5_bb05d937",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2017-09-11T05:30:16Z",
+      "side": 1,
+      "message": "We are having ATH10K based QCA6714 module in Kahlee which uses ath10k/QCA6174/hw3.0/ firmware.",
+      "parentUuid": "8bd35ab8_cd0b9318",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "8d6bcedb25e9b964d9e2eb3805a449e05c105a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80ec2220_471bdf43",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2017-09-11T05:30:16Z",
+      "side": 1,
+      "message": "Agree.\nNext spin of the patch i will use example as you have set in commit message of CL:651319.\nI need confirmation for the dropping of vendors before next spin though.",
+      "parentUuid": "82169502_f7f00946",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "8d6bcedb25e9b964d9e2eb3805a449e05c105a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "019c4e37_697668b2",
         "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
         "patchSetId": 1
@@ -108,6 +156,30 @@
       "writtenOn": "2017-09-08T16:59:38Z",
       "side": 1,
       "message": "I personally don\u0027t want to see most of these changes being made only to one flavour. Most of these aren\u0027t technically used on most other flavours either, but really, they don\u0027t actually do anything. All they do is enable new Kconfig menus.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 37
+      },
+      "revId": "8d6bcedb25e9b964d9e2eb3805a449e05c105a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d2756d_0df77905",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2017-09-11T05:30:16Z",
+      "side": 1,
+      "message": "I removed these configs as they add up to the build time of kernel, which is noticeable.\nWe can always add them back right as and when we design a board that shall have any of these vendors?",
+      "parentUuid": "019c4e37_697668b2",
       "range": {
         "startLine": 97,
         "startChar": 0,
