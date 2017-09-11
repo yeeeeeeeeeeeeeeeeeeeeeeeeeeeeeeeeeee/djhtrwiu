@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d633990d_a81502a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-09-11T22:57:34Z",
+      "side": 1,
+      "message": "Need a bug number",
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65a2dc64_e5521d78",
         "filename": "drivers/platform/x86/intel_pmc_core.c",
         "patchSetId": 2
