@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "72669dbc_ae776ae0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-09-12T03:42:26Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we need to rely on coreboot enabling S0ix. Until now the S0ix enabling register was not exposed by Intel in the Linux kernel and hence it was done by coreboot. But now that you are adding the capability to enable/disable S0ix in kernel, I would highly recommend keeping the whole logic in kernel/userspace. Coreboot has nothing to do with S0ix and it should not have to enable an option that is being used by the OS. Aaron had brought this issue up a while back and we never got a clear answer why BIOS needs to enable an option that kernel knows how to setup and use. \n\nIf we keep the entire policy in OS, then it would make life easier for kernel/userspace as well. On boot-up, userspace policy can govern whether S0ix needs to be enabled. If device supports runtime idle as well as suspend flow, then S0ix should be enabled during init. If device supports only the suspend flow, then S0ix should be enabled when the suspend flow is triggered and disabled on resume.\n\n+Aaron. Thoughts?",
+      "parentUuid": "4ae8ae43_247bf56e",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65a2dc64_e5521d78",
         "filename": "drivers/platform/x86/intel_pmc_core.c",
         "patchSetId": 2
