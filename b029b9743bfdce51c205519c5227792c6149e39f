@@ -232,6 +232,30 @@
     },
     {
       "key": {
+        "uuid": "e66da338_baba00b3",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-09-12T04:10:19Z",
+      "side": 1,
+      "message": "Not sure I got your point, System will enter S0ix if the SOC IP conditions are met. Powerd doesn\u0027t control the S0ix in active case, does it?",
+      "parentUuid": "789cdd3c_f4c7f4a3",
+      "range": {
+        "startLine": 753,
+        "startChar": 1,
+        "endLine": 753,
+        "endChar": 17
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5004ba00_bfe0447a",
         "filename": "drivers/platform/x86/intel_pmc_core.h",
         "patchSetId": 2
