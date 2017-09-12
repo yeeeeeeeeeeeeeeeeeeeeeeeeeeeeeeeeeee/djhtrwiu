@@ -208,6 +208,30 @@
     },
     {
       "key": {
+        "uuid": "7cfb8d29_eb01a2bc",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-09-12T03:59:58Z",
+      "side": 1,
+      "message": "What about the runtime case?",
+      "parentUuid": "789cdd3c_f4c7f4a3",
+      "range": {
+        "startLine": 753,
+        "startChar": 1,
+        "endLine": 753,
+        "endChar": 17
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5004ba00_bfe0447a",
         "filename": "drivers/platform/x86/intel_pmc_core.h",
         "patchSetId": 2
