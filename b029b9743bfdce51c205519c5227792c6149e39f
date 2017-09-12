@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "4ae8ae43_247bf56e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-09-12T03:29:31Z",
+      "side": 1,
+      "message": "Here\u0027s how I plan to implement, please share your inputs, \n\nCoreboot should continue to enable or disable as today\n- If disabled in Coreboot, S0ix stays disable for both cases\n- If enabled in Coreboot, the patch should program based on sysfs or boot param as follows, \n\nThe sysfs or boot param should provide following options (currently not implemented in the WIP patch), \n0 - Coreboot default (i.e. enable both case or disable both case)\n1 - Disable S0ix in active case \n2 - Disable S0ix in suspend-to-idle \n3 - Disable both cases\n\n(1) shall be used if we need to disable S0ix in active case in production. (2) \u0026 (3) are useful for debug.",
+      "parentUuid": "44f038a6_885b063f",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 14
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65a2dc64_e5521d78",
         "filename": "drivers/platform/x86/intel_pmc_core.c",
         "patchSetId": 2
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "39cd5c67_7036d383",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-09-12T03:29:31Z",
+      "side": 1,
+      "message": "Ok will do",
+      "parentUuid": "65a2dc64_e5521d78",
+      "range": {
+        "startLine": 657,
+        "startChar": 12,
+        "endLine": 657,
+        "endChar": 27
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a56d800a_de471fbc",
         "filename": "drivers/platform/x86/intel_pmc_core.c",
         "patchSetId": 2
@@ -76,6 +124,30 @@
       "writtenOn": "2017-09-07T18:04:08Z",
       "side": 1,
       "message": "we can have one boot arg passed here to decide the policy",
+      "range": {
+        "startLine": 753,
+        "startChar": 1,
+        "endLine": 753,
+        "endChar": 17
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5c77eb_4ff6cd14",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-09-12T03:29:31Z",
+      "side": 1,
+      "message": "Ok will do",
+      "parentUuid": "a56d800a_de471fbc",
       "range": {
         "startLine": 753,
         "startChar": 1,
@@ -127,6 +199,54 @@
         "startChar": 8,
         "endLine": 37,
         "endChar": 32
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad8d0b6_a054df9d",
+        "filename": "drivers/platform/x86/intel_pmc_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-09-12T03:29:31Z",
+      "side": 1,
+      "message": "Yes, that is correct.",
+      "parentUuid": "11db78dc_8482a8aa",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d38a6de_e6a230ce",
+        "filename": "drivers/platform/x86/intel_pmc_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-09-12T03:29:31Z",
+      "side": 1,
+      "message": "Sorry, did not understand your comment. Are you saying the offset is not correct?",
+      "parentUuid": "5004ba00_bfe0447a",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 34
       },
       "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
