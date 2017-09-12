@@ -256,6 +256,30 @@
     },
     {
       "key": {
+        "uuid": "43a5aaec_b97651c1",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2017-09-12T04:28:24Z",
+      "side": 1,
+      "message": "If S0ix enabling/disabling is controlled by powerd, then system will not enter S0ix in runtime case because powerd is not aware of the runtime pm. Am I missing something?",
+      "parentUuid": "e66da338_baba00b3",
+      "range": {
+        "startLine": 753,
+        "startChar": 1,
+        "endLine": 753,
+        "endChar": 17
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5004ba00_bfe0447a",
         "filename": "drivers/platform/x86/intel_pmc_core.h",
         "patchSetId": 2
