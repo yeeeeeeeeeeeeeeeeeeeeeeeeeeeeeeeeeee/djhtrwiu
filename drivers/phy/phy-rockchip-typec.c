@@ -573,6 +573,8 @@ static int tcphy_phy_init(struct rockchip_typec_phy *tcphy, u8 mode)
 	int ret, i;
 	u32 val;
 
+	dev_err(tcphy->dev, "tcphy_phy_init mode = %d\n", mode);
+
 	ret = clk_prepare_enable(tcphy->clk_core);
 	if (ret) {
 		dev_err(tcphy->dev, "Failed to prepare_enable core clock\n");
@@ -663,6 +665,8 @@ static int tcphy_get_mode(struct rockchip_typec_phy *tcphy)
 	ufp = extcon_get_state(edev, EXTCON_USB);
 	dfp = extcon_get_state(edev, EXTCON_USB_HOST);
 	dp = extcon_get_state(edev, EXTCON_DISP_DP);
+
+	dev_err(tcphy->dev, "ufp %d dfp %d dp %d\n", ufp, dfp, dp);
 
 	mode = MODE_DFP_USB;
 	id = EXTCON_USB_HOST;

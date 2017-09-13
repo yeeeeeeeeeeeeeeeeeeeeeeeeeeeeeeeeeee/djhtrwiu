@@ -975,10 +975,12 @@ ap_i2c_audio: &i2c8 {
 
 &u2phy0 {
 	status = "okay";
+	extcon = <&usbc_extcon0>;
 };
 
 &u2phy1 {
 	status = "okay";
+	extcon = <&usbc_extcon1>;
 };
 
 &u2phy0_host {
@@ -1034,7 +1036,7 @@ ap_i2c_audio: &i2c8 {
 
 &usbdrd_dwc3_1 {
 	status = "okay";
-	dr_mode = "host";
+	dr_mode = "peripheral";
 };
 
 &vopb {

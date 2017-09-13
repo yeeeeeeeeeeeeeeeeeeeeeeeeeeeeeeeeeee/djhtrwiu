@@ -39,6 +39,7 @@ struct dwc3_rockchip {
 	struct clk		**clks;
 	struct reset_control	*otg_rst;
 	struct extcon_dev	*edev;
+	struct notifier_block	device_nb;
 	struct notifier_block	host_nb;
 	struct work_struct	otg_work;
 	struct mutex		lock;
@@ -68,6 +69,17 @@ static void dwc3_rockchip_of_depopulate(struct dwc3_rockchip *rockchip)
 	}
 }
 
+static int dwc3_rockchip_device_notifier(struct notifier_block *nb,
+					 unsigned long event, void *ptr)
+{
+	struct dwc3_rockchip *rockchip =
+		container_of(nb, struct dwc3_rockchip, device_nb);
+
+	schedule_work(&rockchip->otg_work);
+
+	return NOTIFY_DONE;
+}
+
 static int dwc3_rockchip_host_notifier(struct notifier_block *nb,
 				       unsigned long event, void *ptr)
 {
@@ -86,10 +98,14 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 		container_of(work, struct dwc3_rockchip, otg_work);
 	struct extcon_dev	*edev = rockchip->edev;
 	int err;
+	bool device, host;
 
 	mutex_lock(&rockchip->lock);
 
-	if (extcon_get_cable_state_(edev, EXTCON_USB_HOST) > 0) {
+	device = extcon_get_cable_state_(edev, EXTCON_USB) > 0;
+	host = extcon_get_cable_state_(edev, EXTCON_USB_HOST) > 0;
+
+	if (device || host) {
 		if (rockchip->populated)
 			goto out;
 
@@ -126,8 +142,13 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 		if (err)
 			dev_err(rockchip->dev,
 				"Failed to connect USB devices: %d\n", err);
-		else
-			dev_info(rockchip->dev, "USB HOST connected\n");
+		else {
+			if (host) {
+				dev_info(rockchip->dev, "USB HOST connected\n");
+			} else if (device) {
+				dev_info(rockchip->dev, "USB device mode connected\n");
+			}
+		}
 	} else {
 		if (!rockchip->populated)
 			goto out;
@@ -152,7 +173,7 @@ static void dwc3_rockchip_otg_extcon_evt_work(struct work_struct *work)
 #endif
 
 		dwc3_rockchip_of_depopulate(rockchip);
-		dev_info(rockchip->dev, "USB HOST disconnected\n");
+		dev_info(rockchip->dev, "USB disconnected\n");
 	}
 out:
 	mutex_unlock(&rockchip->lock);
@@ -175,6 +196,15 @@ static int dwc3_rockchip_extcon_register(struct dwc3_rockchip *rockchip)
 		INIT_WORK(&rockchip->otg_work,
 			  dwc3_rockchip_otg_extcon_evt_work);
 
+		rockchip->device_nb.notifier_call =
+				dwc3_rockchip_device_notifier;
+		ret = extcon_register_notifier(edev, EXTCON_USB,
+					       &rockchip->device_nb);
+		if (ret < 0) {
+			dev_err(dev, "failed to register notifier for USB device mode\n");
+			return ret;
+		}
+
 		rockchip->host_nb.notifier_call =
 				dwc3_rockchip_host_notifier;
 		ret = extcon_register_notifier(edev, EXTCON_USB_HOST,
@@ -195,6 +225,8 @@ static void dwc3_rockchip_extcon_unregister(struct dwc3_rockchip *rockchip)
 	if (!rockchip->edev)
 		return;
 
+	extcon_unregister_notifier(rockchip->edev, EXTCON_USB,
+				   &rockchip->device_nb);
 	extcon_unregister_notifier(rockchip->edev, EXTCON_USB_HOST,
 				   &rockchip->host_nb);
 	cancel_work_sync(&rockchip->otg_work);
@@ -291,6 +323,9 @@ static int dwc3_rockchip_probe(struct platform_device *pdev)
 		 * Populate through worker to avoid race conditions against
 		 * action scheduled through notifier.
 		 */
+		if (extcon_get_cable_state_(rockchip->edev,
+					    EXTCON_USB) > 0)
+			schedule_work(&rockchip->otg_work);
 		if (extcon_get_cable_state_(rockchip->edev,
 					    EXTCON_USB_HOST) > 0)
 			schedule_work(&rockchip->otg_work);

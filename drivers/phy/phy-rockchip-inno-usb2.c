@@ -37,6 +37,8 @@
 #include <linux/usb/of.h>
 #include <linux/usb/otg.h>
 
+#define DEBUG 1
+
 #define BIT_WRITEABLE_SHIFT	16
 #define SCHEDULE_DELAY		(60 * HZ)
 #define OTG_SCHEDULE_DELAY	(2 * HZ)
