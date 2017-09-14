@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15e67aa2_fad373e9",
+        "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-09-14T01:23:06Z",
+      "side": 1,
+      "message": "As MIPI PHY document show, icpctrl\u003c3..0\u003e should depend on frequency, so do not use a fix value here.",
+      "range": {
+        "startLine": 455,
+        "startChar": 34,
+        "endLine": 455,
+        "endChar": 48
+      },
+      "revId": "d2d20ddfcbc5c93f9591d763f30ae794d070611e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2555545_0326f367",
+        "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1113139
+      },
+      "writtenOn": "2017-09-14T01:23:06Z",
+      "side": 1,
+      "message": "As MIPI PHY document show, lpfctrl\u003c5..0\u003e should depend on frequency, so do not use a fix value here.",
+      "range": {
+        "startLine": 457,
+        "startChar": 6,
+        "endLine": 457,
+        "endChar": 27
+      },
+      "revId": "d2d20ddfcbc5c93f9591d763f30ae794d070611e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
