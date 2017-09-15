@@ -304,6 +304,30 @@
     },
     {
       "key": {
+        "uuid": "bf9050e8_b4351df9",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2017-09-15T16:54:48Z",
+      "side": 1,
+      "message": "Furquan/Todd, please let me know if this understanding is correct: I think the agreement from Soraka/Poppy perspective is that we do want to have runtime S0ix entry enabled (on poppy). where as other platforms may not want to have it. So the reason we want to have a patch is to (1) Move the \"enabling S0ix\" setting out of coreboot and (2) give userspace/commandline that flexibility of choosing.\n\nHere is what I think we could do. Have 2 sysfs entries / command line arguments:\n\n* s0ix_enabled: defaults to 0.\n    \u003d 0 \u003d\u003e suspend-to-idle S0ix is disabled in kernel.\n           run-time-idle s0ix is disabled in kernel.\n    \u003d 1 \u003d\u003e suspend-to-idle S0ix is enabled in kernel (powerd can choose mem/freeze).\n           Runtime idle may or may not be enabled (see below)\n\n* s0ix_runtime_enabled (matters only when s0ix_enabled\u003d1). Defaults to 0.\n     \u003d 0 \u003d\u003e run-time-idle s0ix is disabled in kernel.\n     \u003d 1 \u003d\u003e run-time-idle s0ix is enabled in kernel.\n\nNot sure if I completely understood Todd, With PSR enabled, I\u0027m not sure powerd had control over run-time idle, except may be it can force some of the devices to not do into runtime suspend state using sysfs (thereby blocking entry into PC10). Todd, is that what you meant?",
+      "parentUuid": "6d49edfa_390b9846",
+      "range": {
+        "startLine": 753,
+        "startChar": 1,
+        "endLine": 753,
+        "endChar": 17
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5004ba00_bfe0447a",
         "filename": "drivers/platform/x86/intel_pmc_core.h",
         "patchSetId": 2
