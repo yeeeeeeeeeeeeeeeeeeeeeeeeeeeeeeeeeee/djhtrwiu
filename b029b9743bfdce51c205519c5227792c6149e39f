@@ -328,6 +328,54 @@
     },
     {
       "key": {
+        "uuid": "43578089_905ca526",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-09-16T05:15:31Z",
+      "side": 1,
+      "message": "Furquan, I was replying to Jenny\u0027s comment. I think you \u0026 I are saying the same thing, that we do not intend to use powerd for controlling runtime S0ix. Let me know if there\u0027s a question, I\u0027ve not answered.",
+      "parentUuid": "43a5aaec_b97651c1",
+      "range": {
+        "startLine": 753,
+        "startChar": 1,
+        "endLine": 753,
+        "endChar": 17
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dc339f9_c9191011",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-09-16T05:15:31Z",
+      "side": 1,
+      "message": "All, \nI currently have a draft patch on v4.13, under review internally. I\u0027m working to backport \u0026 test on v4.4. Will share here by Monday. \n\nIt implement single boot paramter s0ix_enable as follows,\n\n0 \u003d BIOS default\n1 \u003d Enable S0ix for active-idle case\n2 \u003d Enable S0ix for suspend-to-idle case\n3 \u003d Enable S0ix for both cases\n-1 \u003d Disable S0ix for both cases\n\n0 \u003d BIOS default is required because there other Intel platform which rely on BIOS to enable/disable S0ix. It\u0027s transparent to OS. We could use other options -1, 1, 2, 3. \n\nRajat, I\u0027m open to having two different boot parameters if that\u0027s preferred.",
+      "parentUuid": "bf9050e8_b4351df9",
+      "range": {
+        "startLine": 753,
+        "startChar": 1,
+        "endLine": 753,
+        "endChar": 17
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5004ba00_bfe0447a",
         "filename": "drivers/platform/x86/intel_pmc_core.h",
         "patchSetId": 2
