@@ -376,6 +376,30 @@
     },
     {
       "key": {
+        "uuid": "d7802d87_33846a2f",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2017-09-16T11:26:37Z",
+      "side": 1,
+      "message": "Post fresh patch set (instead of uploading here, because there are quite a few changes)\n\nhttps://chromium-review.googlesource.com/#/c/chromiumos/third_party/kernel/+/669926/\nhttps://chromium-review.googlesource.com/#/c/chromiumos/third_party/kernel/+/669927/\n\nWIP to submit them upstream. Please share feedback.",
+      "parentUuid": "5dc339f9_c9191011",
+      "range": {
+        "startLine": 753,
+        "startChar": 1,
+        "endLine": 753,
+        "endChar": 17
+      },
+      "revId": "b029b9743bfdce51c205519c5227792c6149e39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5004ba00_bfe0447a",
         "filename": "drivers/platform/x86/intel_pmc_core.h",
         "patchSetId": 2
