@@ -1274,6 +1274,10 @@ intel_sprite_plane_create(struct drm_i915_private *dev_priv,
 					   DRM_ROTATE_0,
 					   supported_rotations);
 
+	/* Add Plane Color properties */
+	if (INTEL_GEN(dev_priv) >= 9)
+		intel_plane_color_init(&intel_plane->base);
+
 	drm_plane_helper_add(&intel_plane->base, &intel_plane_helper_funcs);
 
 	return intel_plane;
