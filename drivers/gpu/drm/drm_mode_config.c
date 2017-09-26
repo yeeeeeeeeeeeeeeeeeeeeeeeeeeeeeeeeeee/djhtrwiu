@@ -401,6 +401,13 @@ static int drm_mode_create_standard_properties(struct drm_device *dev)
 					ARRAY_SIZE(drm_cp_enum_list));
 	dev->mode_config.content_protection_property = prop;
 
+	prop = drm_property_create(dev,
+			DRM_MODE_PROP_BLOB,
+			"PLANE_CTM", 0);
+	if (!prop)
+		return -ENOMEM;
+	dev->mode_config.plane_ctm_property = prop;
+
 	return 0;
 }
 
