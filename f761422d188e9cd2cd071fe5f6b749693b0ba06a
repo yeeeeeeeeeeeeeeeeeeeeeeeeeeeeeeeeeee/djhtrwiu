@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74c52e52_faf63c32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-09-26T23:42:07Z",
+      "side": 1,
+      "message": "Please use the standard:\n(cherry picked from commit a0085f2510e8976614ad8f766b209448b385492f)",
+      "revId": "f761422d188e9cd2cd071fe5f6b749693b0ba06a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe3a45a_f1df4f4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2017-09-26T23:42:07Z",
+      "side": 1,
+      "message": "b:37256085",
+      "revId": "f761422d188e9cd2cd071fe5f6b749693b0ba06a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
