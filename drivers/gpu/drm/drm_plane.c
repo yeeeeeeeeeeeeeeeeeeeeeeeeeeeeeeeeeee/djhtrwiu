@@ -118,6 +118,29 @@ done:
 	return 0;
 }
 
+ /**
+ * drm_plane_enable_color_mgmt - enable color management properties
+ * @plane: DRM Plane
+ * @plane_has_ctm: whether to attach ctm_property for CSC matrix
+ *
+ * This function lets the driver enable the color correction
+ * matrix on a plane.
+ *
+ * Drivers should use drm_atomic_helper_legacy_gamma_set() to implement the
+ * legacy &drm_crtc_funcs.gamma_set callback.
+ */
+void drm_plane_enable_color_mgmt(struct drm_plane *plane,
+				bool plane_has_ctm)
+{
+	struct drm_device *dev = plane->dev;
+	struct drm_mode_config *config = &dev->mode_config;
+
+	if (plane_has_ctm)
+		drm_object_attach_property(&plane->base,
+				config->plane_ctm_property, 0);
+}
+EXPORT_SYMBOL(drm_plane_enable_color_mgmt);
+
 /**
  * drm_universal_plane_init - Initialize a new universal plane object
  * @dev: DRM device
@@ -1028,7 +1051,7 @@ int drm_mode_page_flip_ioctl(struct drm_device *dev,
 		goto out;
 	}
 	*/
-	
+
 	if (crtc->primary->fb->format->cpp[0] != fb->format->cpp[0]) {
 		DRM_DEBUG_KMS("Page flip is not allowed to change bpp.\n");
 		ret = -EINVAL;
