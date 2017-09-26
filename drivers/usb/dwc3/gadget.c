@@ -26,6 +26,8 @@
 #include <linux/io.h>
 #include <linux/list.h>
 #include <linux/dma-mapping.h>
+#include <linux/regmap.h>
+#include <linux/mfd/syscon.h>
 
 #include <linux/usb/ch9.h>
 #include <linux/usb/gadget.h>
@@ -1446,11 +1448,15 @@ static int dwc3_gadget_set_selfpowered(struct usb_gadget *g,
 
 static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on, int suspend)
 {
+	struct regmap *grf;
 	u32			reg;
 	u32			timeout = 500;
 
 	if (pm_runtime_suspended(dwc->dev))
 		return 0;
+
+	/* HACK: see https://chromium-review.googlesource.com/c/chromiumos/third_party/coreboot/+/656875 */
+	grf = syscon_regmap_lookup_by_phandle(dwc->dev->of_node, "rockchip,grf");
 
 	reg = dwc3_readl(dwc->regs, DWC3_DCTL);
 	if (is_on) {
@@ -1466,12 +1472,18 @@ static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on, int suspend)
 		if (dwc->has_hibernation)
 			reg |= DWC3_DCTL_KEEP_CONNECT;
 
+		if (grf)
+			regmap_write(grf, 0x4498, 0x00100010);
+
 		dwc->pullups_connected = true;
 	} else {
 		reg &= ~DWC3_DCTL_RUN_STOP;
 
 		if (dwc->has_hibernation && !suspend)
 			reg &= ~DWC3_DCTL_KEEP_CONNECT;
+
+		if (grf)
+			regmap_write(grf, 0x4498, 0x00100000);
 
 		dwc->pullups_connected = false;
 	}
