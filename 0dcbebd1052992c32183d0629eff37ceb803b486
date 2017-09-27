@@ -22,6 +22,30 @@
       "revId": "0dcbebd1052992c32183d0629eff37ceb803b486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d09f640b_1dc1d0e9",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-27T08:03:41Z",
+      "side": 1,
+      "message": "Fixed in CL:686202.",
+      "parentUuid": "89d926fb_5df0ac84",
+      "range": {
+        "startLine": 915,
+        "startChar": 15,
+        "endLine": 915,
+        "endChar": 38
+      },
+      "revId": "0dcbebd1052992c32183d0629eff37ceb803b486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
