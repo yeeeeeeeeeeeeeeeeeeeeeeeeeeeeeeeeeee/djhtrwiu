@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89d926fb_5df0ac84",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-cio2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2017-09-27T06:33:39Z",
+      "side": 1,
+      "message": "Why are we using vb2_plane_vaddr() for page offset calculation? Obviously it leads to correct result, but the method is incorrect, as it makes the kernel specially create a virtual mapping of the buffer for the sake of nothing else than just one simple modulo computation.\n\nInstead, you should get the offset from first entry of the sg_table processed in cio2_vb2_buf_init(). I guess it can be stored inside cio2_buffer struct and retrieved from there directly in cio2_fbpt_entry_init_buf(), which already gets a pointer to it in existing code.",
+      "range": {
+        "startLine": 915,
+        "startChar": 15,
+        "endLine": 915,
+        "endChar": 38
+      },
+      "revId": "0dcbebd1052992c32183d0629eff37ceb803b486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
