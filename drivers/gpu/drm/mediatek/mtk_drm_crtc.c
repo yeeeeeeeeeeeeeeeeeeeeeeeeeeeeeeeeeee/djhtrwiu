@@ -13,6 +13,7 @@
 
 #include <asm/barrier.h>
 #include <drm/drmP.h>
+#include <drm/drm_atomic.h>
 #include <drm/drm_atomic_helper.h>
 #include <drm/drm_crtc_helper.h>
 #include <drm/drm_plane_helper.h>
@@ -618,7 +619,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 			mtk_disp_mutex_release(mtk_crtc->mutex);
 		}
 	} else {
-		mtk_atomic_state_get(old_atomic_state);
+		drm_atomic_state_get(old_atomic_state);
 		cb_data = kmalloc(sizeof(*cb_data), GFP_KERNEL);
 		cb_data->state = old_crtc_state;
 		cb_data->cmdq_handle = cmdq_handle;
