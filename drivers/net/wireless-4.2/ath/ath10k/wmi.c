@@ -4847,8 +4847,6 @@ void ath10k_wmi_event_chan_survey_update(struct ath10k *ar,
 			if (noise_floor != 0  ) {
 				survey->noise = noise_floor;
 				survey->filled |= SURVEY_INFO_NOISE_DBM;
-			} else {
-				ath10k_warn(ar, "Ignoring invalid noise floor on bss chan noise %d\n", (int) ((signed char)noise_floor));
 			}
 		}
 	}

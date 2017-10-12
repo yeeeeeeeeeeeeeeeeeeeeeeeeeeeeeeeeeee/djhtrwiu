@@ -2059,10 +2059,6 @@ netdev_tx_t ieee80211_subif_start_xmit(struct sk_buff *skb,
 		     !multicast && !authorized &&
 		     (cpu_to_be16(ethertype) != sdata->control_port_protocol ||
 		      !ether_addr_equal(sdata->vif.addr, skb->data + ETH_ALEN)))) {
-#ifdef CONFIG_MAC80211_VERBOSE_DEBUG
-		net_info_ratelimited("%s: dropped frame to %pM (unauthorized port)\n",
-				    dev->name, hdr.addr1);
-#endif
 
 		I802_DEBUG_INC(local->tx_handlers_drop_unauth_port);
 
