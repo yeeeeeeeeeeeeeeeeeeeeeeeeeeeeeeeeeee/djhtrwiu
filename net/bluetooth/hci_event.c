@@ -1962,6 +1962,11 @@ static void hci_cs_le_read_remote_features(struct hci_dev *hdev, u8 status)
 	if (!status)
 		return;
 
+	// TODO(mcchou): This is a work-around to guard the adv state to
+	// prevent out-of-sync between controller and kernel. However this
+	// needs to be verified whether this is always applicable.
+	hci_dev_set_flag(hdev, HCI_LE_ADV);
+
 	cp = hci_sent_cmd_data(hdev, HCI_OP_LE_READ_REMOTE_FEATURES);
 	if (!cp)
 		return;

@@ -21,6 +21,8 @@
    SOFTWARE IS DISCLAIMED.
 */
 
+#define DEBUG
+
 #include <net/bluetooth/bluetooth.h>
 #include <net/bluetooth/hci_core.h>
 #include <net/bluetooth/mgmt.h>
@@ -1223,6 +1225,7 @@ void hci_req_reenable_advertising(struct hci_dev *hdev)
 	hci_req_init(&req, hdev);
 
 	if (hdev->cur_adv_instance) {
+		BT_INFO("@@ %s %d __hci_req_schedule_adv_instance called", __func__, __LINE__);
 		__hci_req_schedule_adv_instance(&req, hdev->cur_adv_instance,
 						true);
 	} else {
@@ -1315,12 +1318,14 @@ int __hci_req_schedule_adv_instance(struct hci_request *req, u8 instance,
 	 */
 	if (!force && hdev->cur_adv_instance == instance &&
 	    hci_dev_test_flag(hdev, HCI_LE_ADV)) {
+		BT_INFO("@@ %s %d same adv instance and HCI_LE_ADV set", __func__, __LINE__);
 		/* If advertising parameters have been changed, we need to
 		 * update the parameters and re-enable advertising.
 		 */
 		if (hdev->le_adv_param_changed) {
 			__hci_req_enable_advertising(req);
 			hdev->le_adv_param_changed = false;
+			BT_INFO("@@ %s %d hdev->le_adv_param_changed", __func__, __LINE__);
 		}
 		return 0;
 	}
@@ -1403,9 +1408,11 @@ void hci_req_clear_adv_instance(struct hci_dev *hdev, struct sock *sk,
 	    hci_dev_test_flag(hdev, HCI_ADVERTISING))
 		return;
 
-	if (next_instance)
+	if (next_instance) {
+		BT_INFO("@@ %s %d __hci_req_schedule_adv_instance called", __func__, __LINE__);
 		__hci_req_schedule_adv_instance(req, next_instance->instance,
 						false);
+	}
 }
 
 static void set_random_addr(struct hci_request *req, bdaddr_t *rpa)
@@ -2379,6 +2386,7 @@ static int powered_update_hci(struct hci_request *req, unsigned long opt)
 
 			adv_instance = list_first_entry(&hdev->adv_instances,
 							struct adv_info, list);
+			BT_INFO("@@ %s %d __hci_req_schedule_adv_instance called", __func__, __LINE__);
 			__hci_req_schedule_adv_instance(req,
 							adv_instance->instance,
 							true);

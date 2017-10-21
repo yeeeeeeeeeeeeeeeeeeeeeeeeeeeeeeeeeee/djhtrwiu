@@ -24,6 +24,8 @@
 
 /* Bluetooth HCI Management interface */
 
+#define DEBUG
+
 #include <linux/module.h>
 #include <asm/unaligned.h>
 
@@ -6218,6 +6220,7 @@ static void add_advertising_complete(struct hci_dev *hdev, u8 status,
 	u8 instance;
 
 	BT_DBG("status %d", status);
+	BT_INFO("@@ %s %d status %02x", __func__, __LINE__, status);
 
 	hci_dev_lock(hdev);
 
@@ -6254,6 +6257,7 @@ static void add_advertising_complete(struct hci_dev *hdev, u8 status,
 		mgmt_cmd_complete(cmd->sk, cmd->index, cmd->opcode,
 				  mgmt_status(status), &rp, sizeof(rp));
 
+	BT_INFO("@@ %s %d status %02x before mgmt_pending_remove", __func__, __LINE__, status);
 	mgmt_pending_remove(cmd);
 
 unlock:
@@ -6279,9 +6283,12 @@ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
 	BT_DBG("%s", hdev->name);
 
 	status = mgmt_le_support(hdev);
-	if (status)
+	if (status) {
+		if (status == MGMT_STATUS_BUSY)
+			BT_INFO("@@ %s %d status %02x", __func__, __LINE__, status);
 		return mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADVERTISING,
 				       status);
+	}
 
 	if (cp->instance < 1 || cp->instance > HCI_MAX_ADV_INSTANCES)
 		return mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADVERTISING,
@@ -6316,6 +6323,7 @@ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
 	    pending_find(MGMT_OP_SET_LE, hdev)) {
 		err = mgmt_cmd_status(sk, hdev->id, MGMT_OP_ADD_ADVERTISING,
 				      MGMT_STATUS_BUSY);
+		BT_INFO("@@ %s %d set status %02x pending MGMT_OP_ADD_ADVERTISING:%02x pending MGMT_OP_REMOVE_ADVERTISING:%02x pending MGMT_OP_SET_LE:%02x", __func__, __LINE__, MGMT_STATUS_BUSY, !!pending_find(MGMT_OP_ADD_ADVERTISING, hdev), !!pending_find(MGMT_OP_REMOVE_ADVERTISING, hdev), !!pending_find(MGMT_OP_SET_LE, hdev));
 		goto unlock;
 	}
 

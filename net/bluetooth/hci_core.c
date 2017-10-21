@@ -4248,6 +4248,8 @@ static bool skip_conditional_cmd(struct work_struct *work, struct sk_buff *skb)
 
 		BT_DBG("COND opcode=%d, wanted=%d, on=%d, chngn=%d",
 			hci_skb_opcode(skb), desired_enabled, cur_enabled, cur_changing);
+		BT_INFO("@@ COND opcode=%d, wanted=%d, on=%d, chngn=%d",
+			hci_skb_opcode(skb), desired_enabled, cur_enabled, cur_changing);
 
 		/* No need to enable/disable anything if it is already in that state or
 		 * about to be
