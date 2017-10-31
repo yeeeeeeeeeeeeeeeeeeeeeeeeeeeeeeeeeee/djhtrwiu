@@ -1,27 +1,34 @@
 #ifndef _LINUX_VIRTIO_WL_H
 #define _LINUX_VIRTIO_WL_H
-/* This header is BSD licensed so anyone can use the definitions to implement
- * compatible drivers/servers. */
+/*
+ * This header is BSD licensed so anyone can use the definitions
+ * to implement compatible drivers/servers.
+ */
+
+#include <linux/types.h>
+
 #include <linux/virtio_ids.h>
 #include <linux/virtio_config.h>
 #include <linux/virtwl.h>
 
 
-#define VIRTWL_IN_BUFFER_SIZE 4096
-#define VIRTWL_OUT_BUFFER_SIZE 4096
-#define VIRTWL_VQ_IN 0
-#define VIRTWL_VQ_OUT 1
-#define VIRTWL_QUEUE_COUNT 2
-#define VIRTWL_MAX_ALLOC 0x800
-#define VIRTWL_PFN_SHIFT 12
+// FIXME: Where are they used? Why do we need these? Should they be PAGE_SIZE?
+#define VIRTWL_IN_BUFFER_SIZE		4096
+#define VIRTWL_OUT_BUFFER_SIZE		4096
 
-struct virtio_wl_config {
+#define VIRTWL_VQ_IN			0
+#define VIRTWL_VQ_OUT			1
 
-};
+// FIXME: Why is this in UAPI?
+#define VIRTWL_QUEUE_COUNT		2
+
+#define VIRTWL_MAX_ALLOC		0x800
+#define VIRTWL_PFN_SHIFT		12
 
 /*
- * The structure of each of these is virtio_wl_ctrl_hdr or one of its subclasses
- * where noted. */
+ * The structure of each of these is virtio_wl_ctrl_hdr or one of its
+ * subclasses where noted.
+ */
 enum virtio_wl_ctrl_type {
 	VIRTIO_WL_CMD_VFD_NEW = 0x100, /* virtio_wl_ctrl_vfd_new */
 	VIRTIO_WL_CMD_VFD_CLOSE, /* virtio_wl_ctrl_vfd */
@@ -39,8 +46,8 @@ enum virtio_wl_ctrl_type {
 };
 
 struct virtio_wl_ctrl_hdr {
-	__le32 type; /* one of virtio_wl_ctrl_type */
-	__le32 flags; /* always 0 */
+	__u32 type; /* one of virtio_wl_ctrl_type */
+	__u32 flags; /* always 0 */
 };
 
 enum virtio_wl_vfd_flags {
@@ -51,7 +58,7 @@ enum virtio_wl_vfd_flags {
 
 struct virtio_wl_ctrl_vfd {
 	struct virtio_wl_ctrl_hdr hdr;
-	__le32 vfd_id;
+	__u32 vfd_id;
 };
 
 /*
@@ -63,23 +70,23 @@ struct virtio_wl_ctrl_vfd {
  */
 struct virtio_wl_ctrl_vfd_new {
 	struct virtio_wl_ctrl_hdr hdr;
-	__le32 vfd_id; /* MSB indicates device allocated vfd */
-	__le32 flags; /* virtio_wl_vfd_flags */
-	__le64 pfn; /* first guest physical page frame number if VIRTIO_WL_VFD_MAP */
-	__le32 size; /* size in bytes if VIRTIO_WL_VFD_MAP */
+	__u32 vfd_id; /* MSB indicates device allocated vfd */
+	__u32 flags; /* virtio_wl_vfd_flags */
+	__u64 pfn; /* first guest physical page frame number if VIRTIO_WL_VFD_MAP */
+	__u32 size; /* size in bytes if VIRTIO_WL_VFD_MAP */
 };
 
 struct virtio_wl_ctrl_vfd_send {
 	struct virtio_wl_ctrl_hdr hdr;
-	__le32 vfd_id;
-	__le32 vfd_count; /* struct is followed by this many IDs */
+	__u32 vfd_id;
+	__u32 vfd_count; /* struct is followed by this many IDs */
 	/* the remainder is raw data */
 };
 
 struct virtio_wl_ctrl_vfd_recv {
 	struct virtio_wl_ctrl_hdr hdr;
-	__le32 vfd_id;
-	__le32 vfd_count; /* struct is followed by this many IDs */
+	__u32 vfd_id;
+	__u32 vfd_count; /* struct is followed by this many IDs */
 	/* the remainder is raw data */
 };
 
