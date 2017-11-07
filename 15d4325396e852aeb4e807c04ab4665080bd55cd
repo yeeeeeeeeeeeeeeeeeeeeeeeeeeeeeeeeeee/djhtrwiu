@@ -22,6 +22,30 @@
       "revId": "15d4325396e852aeb4e807c04ab4665080bd55cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b0741d_2f47918c",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1117132
+      },
+      "writtenOn": "2017-11-07T00:15:02Z",
+      "side": 1,
+      "message": "Seeing as this is called with a struct filp handle, I don\u0027t think so. The one who gave us this must have had a ref count. In the context of this driver, this is called during a blocking ioctl, so the current process would be holding a reference.",
+      "parentUuid": "c8124b04_6f11bfc2",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 32
+      },
+      "revId": "15d4325396e852aeb4e807c04ab4665080bd55cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
