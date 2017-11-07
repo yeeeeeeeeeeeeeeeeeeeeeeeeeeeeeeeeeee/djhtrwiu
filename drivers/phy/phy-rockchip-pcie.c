@@ -236,7 +236,7 @@ static int rockchip_pcie_phy_power_on(struct phy *phy)
 	}
 
 	phy_wr_cfg(rk_phy, PHY_CFG_CLK_TEST, PHY_CFG_SEPE_RATE);
-	phy_wr_cfg(rk_phy, PHY_CFG_CLK_SCC, PHY_CFG_PLL_100M);
+	phy_wr_cfg(rk_phy, PHY_CFG_CLK_SCC, 0);
 
 	err = -ETIMEDOUT;
 	while (time_before(jiffies, timeout)) {
