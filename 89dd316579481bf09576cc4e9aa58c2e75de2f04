@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e10452fa_7e612478",
+        "filename": "fs/namespace.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2017-11-10T23:00:49Z",
+      "side": 0,
+      "message": "in the original patch, we have namespace_lock(); instead of down_write.\nMaybe the BACKPORT can be avoided if we merge 97216be09efd41414725068212e3af0f05cde11a (fold release_mounts() into namespace_unlock()) before.",
+      "revId": "89dd316579481bf09576cc4e9aa58c2e75de2f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
