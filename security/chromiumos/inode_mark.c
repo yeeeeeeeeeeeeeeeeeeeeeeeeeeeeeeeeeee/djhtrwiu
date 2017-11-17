@@ -280,7 +280,12 @@ enum chromiumos_symlink_traversal_policy
 chromiumos_get_symlink_traversal_policy(struct dentry *dentry)
 {
 	struct chromiumos_super_block_mark *sbm;
-	enum chromiumos_symlink_traversal_policy policy;
+	/* Initialize policy to CHROMIUM_SYMLINK_TRAVERSAL_INHERIT
+	 * to be default return if no directory on path has policy
+	 * metadata attached.
+	 */
+	enum chromiumos_symlink_traversal_policy policy =
+		CHROMIUMOS_SYMLINK_TRAVERSAL_INHERIT;
 
 	if (!dentry || !dentry->d_inode)
 		return CHROMIUMOS_SYMLINK_TRAVERSAL_INHERIT;
