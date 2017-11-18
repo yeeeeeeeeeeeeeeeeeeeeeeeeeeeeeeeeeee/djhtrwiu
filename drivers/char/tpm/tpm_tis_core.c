@@ -46,13 +46,15 @@ static int wait_startup(struct tpm_chip *chip, int l)
 		u8 access;
 
 		rc = tpm_tis_read8(priv, TPM_ACCESS(l), &access);
-		if (rc < 0)
-			return rc;
-
-		if (access & TPM_ACCESS_VALID)
+		if (rc < 0) {
+			dev_warn_once(&chip->dev, "%s: read failed: %d\n",
+				      __func__, rc);
+		} else if (access & TPM_ACCESS_VALID) {
 			return 0;
+		}
 		msleep(TPM_TIMEOUT);
 	} while (time_before(jiffies, stop));
+	dev_warn(&chip->dev, "%s: timed out\n", __func__);
 	return -1;
 }
 
