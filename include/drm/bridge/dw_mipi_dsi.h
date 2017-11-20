@@ -26,6 +26,8 @@ struct dw_mipi_dsi_plat_data {
 
 	const struct dw_mipi_dsi_phy_ops *phy_ops;
 
+	bool dual_mipi;
+
 	void *priv_data;
 };
 

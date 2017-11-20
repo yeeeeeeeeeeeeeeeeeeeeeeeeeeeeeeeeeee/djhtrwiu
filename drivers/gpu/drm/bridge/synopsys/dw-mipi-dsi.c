@@ -232,6 +232,9 @@ struct dw_mipi_dsi {
 	u32 format;
 	unsigned long mode_flags;
 
+	struct dw_mipi_dsi *slave;
+	struct dw_mipi_dsi *master;
+
 	const struct dw_mipi_dsi_plat_data *plat_data;
 };
 
@@ -275,17 +278,28 @@ static int dw_mipi_dsi_host_attach(struct mipi_dsi_host *host,
 	struct drm_bridge *bridge;
 	struct drm_panel *panel;
 	int ret;
+	int lanes = device->lanes;
 
-	if (device->lanes > dsi->plat_data->max_data_lanes) {
+	if(dsi->slave || dsi->master)
+		lanes = device->lanes / 2;
+
+	if (lanes > dsi->plat_data->max_data_lanes) {
 		dev_err(dsi->dev, "the number of data lanes(%u) is too many\n",
 			device->lanes);
 		return -EINVAL;
 	}
 
-	dsi->lanes = device->lanes;
+	dsi->lanes = lanes;
 	dsi->channel = device->channel;
 	dsi->format = device->format;
 	dsi->mode_flags = device->mode_flags;
+
+	if (dsi->slave) {
+		dsi->slave->lanes = lanes;
+		dsi->slave->channel = device->channel;
+		dsi->slave->format = device->format;
+		dsi->slave->mode_flags = device->mode_flags;
+	}
 
 	ret = drm_of_find_panel_or_bridge(host->dev->of_node, 1, 0,
 					  &panel, &bridge);
@@ -436,15 +450,22 @@ static ssize_t dw_mipi_dsi_host_transfer(struct mipi_dsi_host *host,
 	 * and use packet.header...
 	 */
 	dw_mipi_message_config(dsi, msg);
+	if (dsi->slave)
+		dw_mipi_message_config(dsi->slave, msg);
 
 	switch (msg->type) {
 	case MIPI_DSI_DCS_SHORT_WRITE:
 	case MIPI_DSI_DCS_SHORT_WRITE_PARAM:
 	case MIPI_DSI_SET_MAXIMUM_RETURN_PACKET_SIZE:
+	case MIPI_DSI_GENERIC_SHORT_WRITE_2_PARAM:
 		ret = dw_mipi_dsi_dcs_short_write(dsi, msg);
+		if (dsi->slave)
+			ret = dw_mipi_dsi_dcs_short_write(dsi->slave, msg);
 		break;
 	case MIPI_DSI_DCS_LONG_WRITE:
 		ret = dw_mipi_dsi_dcs_long_write(dsi, msg);
+		if (dsi->slave)
+			ret = dw_mipi_dsi_dcs_long_write(dsi->slave, msg);
 		break;
 	default:
 		dev_err(dsi->dev, "unsupported message type 0x%02x\n",
@@ -580,7 +601,15 @@ static void dw_mipi_dsi_video_packet_config(struct dw_mipi_dsi *dsi,
 	 * DSI_VNPCR.NPSIZE... especially because this driver supports
 	 * non-burst video modes, see dw_mipi_dsi_video_mode_config()...
 	 */
-	dsi_write(dsi, DSI_VID_PKT_SIZE, VID_PKT_SIZE(mode->hdisplay));
+
+	int pkt_size;
+
+	if (dsi->slave || dsi->master)
+		pkt_size = VID_PKT_SIZE(mode->hdisplay / 2);
+	else
+		pkt_size = VID_PKT_SIZE(mode->hdisplay);
+
+	dsi_write(dsi, DSI_VID_PKT_SIZE, pkt_size);
 }
 
 static void dw_mipi_dsi_command_mode_config(struct dw_mipi_dsi *dsi)
@@ -742,6 +771,11 @@ static void dw_mipi_dsi_bridge_post_disable(struct drm_bridge *bridge)
 	dsi->panel_bridge->funcs->post_disable(dsi->panel_bridge);
 
 	dw_mipi_dsi_disable(dsi);
+	if (dsi->slave) {
+		dw_mipi_dsi_disable(dsi->slave);
+		clk_disable_unprepare(dsi->slave->pclk);
+		pm_runtime_put(dsi->slave->dev);
+	}
 	clk_disable_unprepare(dsi->pclk);
 	pm_runtime_put(dsi->dev);
 }
@@ -788,6 +822,42 @@ void dw_mipi_dsi_bridge_mode_set(struct drm_bridge *bridge,
 
 	/* Switch to cmd mode for panel-bridge pre_enable & panel prepare */
 	dw_mipi_dsi_set_mode(dsi, 0);
+
+	if(dsi->slave) {
+		clk_prepare_enable(dsi->slave->pclk);
+
+		ret = phy_ops->get_lane_mbps(priv_data, mode, dsi->slave->mode_flags,
+				     dsi->slave->lanes, dsi->slave->format, &dsi->slave->lane_mbps);
+		if (ret)
+			DRM_DEBUG_DRIVER("Phy get_lane_mbps() failed\n");
+
+		pm_runtime_get_sync(dsi->slave->dev);
+		dw_mipi_dsi_init(dsi->slave);
+		dw_mipi_dsi_dpi_config(dsi->slave, mode);
+		dw_mipi_dsi_packet_handler_config(dsi->slave);
+		dw_mipi_dsi_video_mode_config(dsi->slave);
+		dw_mipi_dsi_video_packet_config(dsi->slave, mode);
+		dw_mipi_dsi_command_mode_config(dsi->slave);
+		dw_mipi_dsi_line_timer_config(dsi->slave, mode);
+		dw_mipi_dsi_vertical_timing_config(dsi->slave, mode);
+
+		dw_mipi_dsi_dphy_init(dsi->slave);
+		dw_mipi_dsi_dphy_timing_config(dsi->slave);
+		dw_mipi_dsi_dphy_interface_config(dsi->slave);
+
+		dw_mipi_dsi_clear_err(dsi->slave);
+
+		ret = phy_ops->init(priv_data);
+		if (ret)
+			DRM_DEBUG_DRIVER("Phy init() failed\n");
+
+		dw_mipi_dsi_dphy_enable(dsi->slave);
+
+		dw_mipi_dsi_wait_for_two_frames(mode);
+
+		/* Switch to cmd mode for panel-bridge pre_enable & panel prepare */
+		dw_mipi_dsi_set_mode(dsi->slave, 0);
+	}
 }
 
 static void dw_mipi_dsi_bridge_enable(struct drm_bridge *bridge)
@@ -796,6 +866,8 @@ static void dw_mipi_dsi_bridge_enable(struct drm_bridge *bridge)
 
 	/* Switch to video mode for panel-bridge enable & panel enable */
 	dw_mipi_dsi_set_mode(dsi, MIPI_DSI_MODE_VIDEO);
+	if (dsi->slave)
+		dw_mipi_dsi_set_mode(dsi->slave, MIPI_DSI_MODE_VIDEO);
 }
 
 static enum drm_mode_status
@@ -835,6 +907,25 @@ static const struct drm_bridge_funcs dw_mipi_dsi_bridge_funcs = {
 	.mode_valid   = dw_mipi_dsi_bridge_mode_valid,
 	.attach	      = dw_mipi_dsi_bridge_attach,
 };
+
+static int rockchip_dsi_dual_channel_probe(struct dw_mipi_dsi *dsi)
+{
+	struct device_node *np;
+	struct platform_device *secondary;
+
+	np = of_parse_phandle(dsi->dev->of_node, "rockchip,dual-channel", 0);
+	if (np) {
+		secondary = of_find_device_by_node(np);
+		dsi->slave = platform_get_drvdata(secondary);
+		of_node_put(np);
+		if (!dsi->slave)
+			return -EPROBE_DEFER;
+
+		dsi->slave->master = dsi;
+	}
+
+	return 0;
+}
 
 static struct dw_mipi_dsi *
 __dw_mipi_dsi_probe(struct platform_device *pdev,
@@ -911,10 +1002,9 @@ __dw_mipi_dsi_probe(struct platform_device *pdev,
 
 	dsi->dsi_host.ops = &dw_mipi_dsi_host_ops;
 	dsi->dsi_host.dev = dev;
-	ret = mipi_dsi_host_register(&dsi->dsi_host);
-	if (ret) {
-		dev_err(dev, "Failed to register MIPI host: %d\n", ret);
-		return ERR_PTR(ret);
+
+	if (plat_data->dual_mipi == true) {
+		rockchip_dsi_dual_channel_probe(dsi);
 	}
 
 	dsi->bridge.driver_private = dsi;
@@ -971,6 +1061,12 @@ int dw_mipi_dsi_bind(struct platform_device *pdev, struct drm_encoder *encoder,
 	dsi = __dw_mipi_dsi_probe(pdev, plat_data);
 	if (IS_ERR(dsi))
 		return PTR_ERR(dsi);
+
+	ret = mipi_dsi_host_register(&dsi->dsi_host);
+	if (ret) {
+		DRM_ERROR("Failed to register MIPI host\n");
+		return ret;
+	}
 
 	ret = drm_bridge_attach(encoder, &dsi->bridge, NULL);
 	if (ret) {

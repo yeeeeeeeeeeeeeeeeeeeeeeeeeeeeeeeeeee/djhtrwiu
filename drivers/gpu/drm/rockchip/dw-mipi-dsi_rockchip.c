@@ -158,6 +158,17 @@
 #define RK3399_GRF_SOC_CON22		0x6258
 #define RK3399_GRF_DSI_MODE		0xffff0000
 
+/* disable turndisable, forcetxstopmode, forcerxmode, enable */
+#define RK3399_GRF_SOC_CON23           0x625c
+#define RK3399_GRF_DSI1_MODE1          0xffff0000
+#define RK3399_GRF_DSI1_ENABLE         0x000f000f
+/* disable basedir and enable clk*/
+#define RK3399_GRF_SOC_CON24           0x6260
+#define RK3399_TXRX_MASTERSLAVEZ       BIT(7)
+#define RK3399_TXRX_ENABLECLK          BIT(6)
+#define RK3399_TXRX_BASEDIR            BIT(5)
+#define RK3399_GRF_DSI1_MODE2          0x00e00080
+
 #define to_dsi(nm)	container_of(nm, struct dw_mipi_dsi_rockchip, nm)
 
 enum {
@@ -188,6 +199,14 @@ struct rockchip_dw_dsi_chip_data {
 	u32 grf_switch_reg;
 	u32 grf_dsi0_mode;
 	u32 grf_dsi0_mode_reg;
+
+	u32 grf_dsi1_mode;
+	u32 grf_dsi1_mode_reg1;
+	u32 dsi1_basedir;
+	u32 dsi1_masterslavez;
+	u32 dsi1_enableclk;
+	u32 grf_dsi1_mode_reg2;
+
 	unsigned int flags;
 	unsigned int max_data_lanes;
 };
@@ -201,6 +220,10 @@ struct dw_mipi_dsi_rockchip {
 	struct clk *pllref_clk;
 	struct clk *grf_clk;
 	struct clk *phy_cfg_clk;
+
+	/* dual-channel */
+	struct dw_mipi_dsi_rockchip *master;
+	struct dw_mipi_dsi_rockchip *slave;
 
 	unsigned int lane_mbps; /* per lane */
 	u16 input_div;
@@ -339,7 +362,7 @@ static void rockchip_dsi_grf_config(struct dw_mipi_dsi_rockchip *dsi)
 {
 	const struct rockchip_dw_dsi_chip_data *cdata = dsi->cdata;
 	int val = 0;
-	int ret;
+	int ret,vop_id;
 
 	/*
 	 * For the RK3399, the clk of grf must be enabled before writing grf
@@ -352,18 +375,39 @@ static void rockchip_dsi_grf_config(struct dw_mipi_dsi_rockchip *dsi)
 		return;
 	}
 
-	ret = drm_of_encoder_active_endpoint_id(dsi->dev->of_node, &dsi->encoder);
-	if (ret < 0)
+	vop_id = drm_of_encoder_active_endpoint_id(dsi->dev->of_node, &dsi->encoder);
+	if (vop_id < 0)
 		return;
 
 	val = cdata->dsi0_en_bit << 16;
-	if (ret)
+	if (dsi->slave)
+		val |= cdata->dsi1_en_bit << 16;
+	if (vop_id) {
 		val |= cdata->dsi0_en_bit;
+		if (dsi->slave)
+			val |= cdata->dsi1_en_bit;
+	}
 	regmap_write(dsi->grf_regmap, cdata->grf_switch_reg, val);
 
 	if (cdata->grf_dsi0_mode_reg)
 		regmap_write(dsi->grf_regmap, cdata->grf_dsi0_mode_reg,
 			     cdata->grf_dsi0_mode);
+
+	if (dsi->slave) {
+		if (cdata->grf_dsi1_mode_reg1)
+			regmap_write(dsi->grf_regmap, cdata->grf_dsi1_mode_reg1,
+				     cdata->grf_dsi1_mode);
+		if (cdata->grf_dsi1_mode_reg2) {
+			val = cdata->dsi1_masterslavez |
+			      (cdata->dsi1_masterslavez << 16) |
+			      (cdata->dsi1_basedir << 16);
+			regmap_write(dsi->grf_regmap, cdata->grf_dsi1_mode_reg2,
+				     val);
+		}
+		if (cdata->grf_dsi1_mode_reg1)
+			regmap_write(dsi->grf_regmap, cdata->grf_dsi1_mode_reg1,
+				     RK3399_GRF_DSI1_ENABLE);
+	}
 
 	clk_disable_unprepare(dsi->grf_clk);
 }
@@ -520,6 +564,9 @@ dw_mipi_dsi_get_lane_mbps(void *priv_data, struct drm_display_mode *mode,
 		return bpp;
 	}
 
+	if (dsi->slave || dsi->master)
+		lanes *= 2;
+
 	mpclk = DIV_ROUND_UP(mode->clock, MSEC_PER_SEC);
 	if (mpclk) {
 		/* take 1 / 0.8, since mbps must big than bandwidth of RGB */
@@ -601,6 +648,12 @@ static struct rockchip_dw_dsi_chip_data rk3399_chip_data = {
 	.grf_switch_reg = RK3399_GRF_SOC_CON20,
 	.grf_dsi0_mode = RK3399_GRF_DSI_MODE,
 	.grf_dsi0_mode_reg = RK3399_GRF_SOC_CON22,
+	.grf_dsi1_mode = RK3399_GRF_DSI1_MODE1,
+	.grf_dsi1_mode_reg1 = RK3399_GRF_SOC_CON23,
+	.dsi1_basedir = RK3399_TXRX_BASEDIR,
+	.dsi1_masterslavez = RK3399_TXRX_MASTERSLAVEZ,
+	.dsi1_enableclk = RK3399_TXRX_ENABLECLK,
+	.grf_dsi1_mode_reg2 = RK3399_GRF_SOC_CON24,
 	.flags = DW_MIPI_NEEDS_PHY_CFG_CLK | DW_MIPI_NEEDS_GRF_CLK,
 	.max_data_lanes = 4,
 };
@@ -651,6 +704,8 @@ dw_mipi_dsi_encoder_atomic_check(struct drm_encoder *encoder,
 	}
 
 	s->output_type = DRM_MODE_CONNECTOR_DSI;
+	if (dsi->slave)
+		s->output_flags = ROCKCHIP_OUTPUT_DSI_DUAL_CHANNEL;
 
 	return 0;
 }
@@ -687,16 +742,90 @@ static int rockchip_dsi_drm_create_encoder(struct dw_mipi_dsi_rockchip *dsi,
 	return 0;
 }
 
+static int rockchip_dsi_dual_channel_probe(struct dw_mipi_dsi_rockchip *dsi)
+{
+	struct device_node *np;
+	struct platform_device *secondary;
+
+	np = of_parse_phandle(dsi->dev->of_node, "rockchip,dual-channel", 0);
+	if (np) {
+		secondary = of_find_device_by_node(np);
+		dsi->slave = platform_get_drvdata(secondary);
+		of_node_put(np);
+		if (!dsi->slave)
+			return -EPROBE_DEFER;
+
+		dsi->slave->master = dsi;
+	}
+
+	return 0;
+}
+
 static int dw_mipi_dsi_rockchip_bind(struct device *dev, struct device *master,
 			    void *data)
 {
+	struct dw_mipi_dsi_rockchip *dsi = dev_get_drvdata(dev);
+	struct platform_device *pdev = to_platform_device(dev);
+	const struct of_device_id *of_id =
+			of_match_device(dw_mipi_dsi_rockchip_dt_ids, dev);
+	const struct rockchip_dw_dsi_chip_data *cdata = of_id->data;
+	struct drm_device *drm_dev = data;
+	struct device *dev1;
+	struct platform_device *pdev1;
+	int ret;
+
+	dsi->pdata.base = dsi->base;
+	dsi->pdata.priv_data = dsi;
+	dsi->pdata.max_data_lanes = cdata->max_data_lanes;
+	dsi->pdata.phy_ops = &dw_mipi_dsi_rockchip_phy_ops;
+
+	if (dsi->master) {
+		return 0;
+	}
+
+	rockchip_dsi_dual_channel_probe(dsi);
+
+	if (dsi->slave) {
+		dev1 = dsi->slave->dev;
+		pdev1 = to_platform_device(dev1);
+		dsi->pdata.dual_mipi = true;
+		dw_mipi_dsi_probe(pdev1, &dsi->slave->pdata);
+	}
+
+	ret = rockchip_dsi_drm_create_encoder(dsi, drm_dev);
+	if (ret) {
+		DRM_ERROR("Failed to create drm encoder\n");
+		return ret;
+	}
+
+	ret = dw_mipi_dsi_bind(pdev, &dsi->encoder, &dsi->pdata);
+	if (ret) {
+		DRM_ERROR("Failed to bind\n");
+		clk_disable_unprepare(dsi->pllref_clk);
+		return ret;
+	}
+	return 0;
+}
+
+static void dw_mipi_dsi_rockchip_unbind(struct device *dev, struct device *master,
+			       void *data)
+{
+	return;
+}
+
+static const struct component_ops dw_mipi_dsi_rockchip_ops = {
+	.bind	= dw_mipi_dsi_rockchip_bind,
+	.unbind	= dw_mipi_dsi_rockchip_unbind,
+};
+
+static int dw_mipi_dsi_rockchip_probe(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
 	const struct of_device_id *of_id =
 			of_match_device(dw_mipi_dsi_rockchip_dt_ids, dev);
 	const struct rockchip_dw_dsi_chip_data *cdata = of_id->data;
 	struct dw_mipi_dsi_rockchip *dsi = dev_get_drvdata(dev);
 	struct resource *res;
-	struct platform_device *pdev = to_platform_device(dev);
-	struct drm_device *drm_dev = data;
 	struct device_node *np = dev->of_node;
 	int ret;
 
@@ -761,33 +890,8 @@ static int dw_mipi_dsi_rockchip_bind(struct device *dev, struct device *master,
 	dsi->pdata.max_data_lanes = cdata->max_data_lanes;
 	dsi->pdata.phy_ops = &dw_mipi_dsi_rockchip_phy_ops;
 
-	ret = rockchip_dsi_drm_create_encoder(dsi, drm_dev);
-	if (ret) {
-		DRM_ERROR("Failed to create drm encoder\n");
-		return ret;
-	}
-	ret = dw_mipi_dsi_bind(pdev, &dsi->encoder, &dsi->pdata);
-	if (ret) {
-		DRM_ERROR("Failed to bind\n");
-		clk_disable_unprepare(dsi->pllref_clk);
-		return ret;
-	}
-	return 0;
-}
+	dev_set_drvdata(dev, dsi);
 
-static void dw_mipi_dsi_rockchip_unbind(struct device *dev, struct device *master,
-			       void *data)
-{
-	return;
-}
-
-static const struct component_ops dw_mipi_dsi_rockchip_ops = {
-	.bind	= dw_mipi_dsi_rockchip_bind,
-	.unbind	= dw_mipi_dsi_rockchip_unbind,
-};
-
-static int dw_mipi_dsi_rockchip_probe(struct platform_device *pdev)
-{
 	return component_add(&pdev->dev, &dw_mipi_dsi_rockchip_ops);
 }
 
