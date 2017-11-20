@@ -424,6 +424,8 @@
 #define NAU8825_POWER_DOWN_DACL	(1 << 8)
 #define NAU8825_CHANRGE_PUMP_EN	(1 << 5)
 
+/* Number of registers to backup in crosstalk */
+#define NAU8825_NUM_XTALK_BAK_REG 4
 
 /* System Clock Source */
 enum {
@@ -477,6 +479,8 @@ struct nau8825 {
 	bool xtalk_protect;
 	int imp_rms[NAU8825_XTALK_IMM];
 	int xtalk_bypass;
+	bool xtalk_baktab_initialized;
+	struct reg_default xtalk_baktab[NAU8825_NUM_XTALK_BAK_REG];
 };
 
 int nau8825_enable_jack_detect(struct snd_soc_codec *codec,
