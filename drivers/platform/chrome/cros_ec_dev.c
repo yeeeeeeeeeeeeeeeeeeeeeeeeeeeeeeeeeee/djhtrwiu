@@ -20,9 +20,11 @@
 #include <linux/fs.h>
 #include <linux/mfd/core.h>
 #include <linux/module.h>
+#include <linux/notifier.h>
 #include <linux/platform_device.h>
 #include <linux/pm.h>
 #include <linux/pm_dark_resume.h>
+#include <linux/poll.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
 
@@ -98,30 +100,145 @@ exit:
 	return ret;
 }
 
+struct cros_ec_priv {
+	struct cros_ec_dev *ec;
+	struct notifier_block notifier;
+	wait_queue_head_t wait;
+	unsigned long event_mask;
+	struct mutex event_read_lock;
+	struct list_head events;
+	atomic_t event_len;
+};
+
+struct ec_priv_event {
+	struct list_head node;
+	int size;
+	uint8_t event_type;
+	u8 data[0];
+};
+
+/* Arbitrary bounded size for the event queue */
+#define MAX_EVENT_LEN PAGE_SIZE
+
+static int ec_device_mkbp_event(struct notifier_block *nb,
+	unsigned long queued_during_suspend, void *_notify)
+{
+	struct cros_ec_priv *priv = container_of(nb, struct cros_ec_priv,
+						 notifier);
+	struct cros_ec_device *ec_dev = priv->ec->ec_dev;
+	struct ec_priv_event *event;
+	unsigned long event_bit = 1 << ec_dev->event_data.event_type;
+	int total_size = sizeof(struct ec_priv_event) + ec_dev->event_size;
+
+	if (!(event_bit & priv->event_mask) ||
+	    (atomic_read(&priv->event_len) + total_size) > MAX_EVENT_LEN)
+		return NOTIFY_DONE;
+
+	event = kzalloc(total_size, GFP_KERNEL);
+	if (!event)
+		return NOTIFY_DONE;
+
+	event->size = ec_dev->event_size;
+	event->event_type = ec_dev->event_data.event_type;
+	memcpy(event->data, &ec_dev->event_data.data, ec_dev->event_size);
+	list_add_tail(&event->node, &priv->events);
+	atomic_add(total_size, &priv->event_len);
+
+	wake_up(&priv->wait);
+
+	return NOTIFY_OK;
+}
+
 /* Device file ops */
 static int ec_device_open(struct inode *inode, struct file *filp)
 {
 	struct cros_ec_dev *ec = container_of(inode->i_cdev,
 					      struct cros_ec_dev, cdev);
-	filp->private_data = ec;
+	int retval;
+	struct cros_ec_priv *priv = kzalloc(sizeof(struct cros_ec_priv),
+					    GFP_KERNEL);
+	if (!priv)
+		return -ENOMEM;
+
+	priv->ec = ec;
+	filp->private_data = priv;
+	INIT_LIST_HEAD(&priv->events);
+	init_waitqueue_head(&priv->wait);
 	nonseekable_open(inode, filp);
-	return 0;
+
+	priv->notifier.notifier_call = ec_device_mkbp_event;
+	retval = blocking_notifier_chain_register(&ec->ec_dev->event_notifier,
+						  &priv->notifier);
+	if (retval) {
+		dev_err(ec->dev, "failed to register event notifier\n");
+		kfree(priv);
+	}
+
+	return retval;
+}
+
+static unsigned int ec_device_poll(struct file *filp, poll_table *wait)
+{
+	struct cros_ec_priv *priv = filp->private_data;
+
+	poll_wait(filp, &priv->wait, wait);
+
+	if (list_empty(&priv->events))
+		return 0;
+
+	return POLLIN | POLLRDNORM;
 }
 
 static int ec_device_release(struct inode *inode, struct file *filp)
 {
+	struct cros_ec_priv *priv = filp->private_data;
+	struct cros_ec_dev *ec = priv->ec;
+
+	blocking_notifier_chain_unregister(&ec->ec_dev->event_notifier,
+					   &priv->notifier);
+	kfree(priv);
+
 	return 0;
 }
 
 static ssize_t ec_device_read(struct file *filp, char __user *buffer,
 			      size_t length, loff_t *offset)
 {
-	struct cros_ec_dev *ec = filp->private_data;
+	struct cros_ec_priv *priv = filp->private_data;
+	struct cros_ec_dev *ec = priv->ec;
 	char msg[sizeof(struct ec_response_get_version) +
 		 sizeof(CROS_EC_DEV_VERSION)];
 	size_t count;
 	int ret;
 
+
+	if (priv->event_mask) { /* queued MKBP event */
+		struct ec_priv_event *event;
+		size_t total_size;
+
+		mutex_lock(&priv->event_read_lock);
+		if (list_empty(&priv->events)) {
+			mutex_unlock(&priv->event_read_lock);
+			return 0;
+		}
+
+		event = list_first_entry(&priv->events, struct ec_priv_event,
+					 node);
+		list_del(&event->node);
+		mutex_unlock(&priv->event_read_lock);
+		/* the event is 1 byte of type plus the payload */
+		total_size = event->size + 1;
+		count = min(length, total_size);
+		ret = copy_to_user(buffer, &event->event_type, count);
+		atomic_sub(event->size + sizeof(struct ec_priv_event),
+			   &priv->event_len);
+		kfree(event);
+		if (ret) /* the copy failed */
+			return -EFAULT;
+		*offset = count;
+		return count;
+	}
+	/* legacy behavior if no event mask is defined */
 	if (*offset != 0)
 		return 0;
 
@@ -204,7 +321,8 @@ static long ec_device_ioctl_readmem(struct cros_ec_dev *ec, void __user *arg)
 static long ec_device_ioctl(struct file *filp, unsigned int cmd,
 			    unsigned long arg)
 {
-	struct cros_ec_dev *ec = filp->private_data;
+	struct cros_ec_priv *priv = filp->private_data;
+	struct cros_ec_dev *ec = priv->ec;
 
 	if (_IOC_TYPE(cmd) != CROS_EC_DEV_IOC)
 		return -ENOTTY;
@@ -214,6 +332,9 @@ static long ec_device_ioctl(struct file *filp, unsigned int cmd,
 		return ec_device_ioctl_xcmd(ec, (void __user *)arg);
 	case CROS_EC_DEV_IOCRDMEM:
 		return ec_device_ioctl_readmem(ec, (void __user *)arg);
+	case CROS_EC_DEV_IOCEVENTMASK:
+		priv->event_mask = arg;
+		return 0;
 	}
 
 	return -ENOTTY;
@@ -222,6 +343,7 @@ static long ec_device_ioctl(struct file *filp, unsigned int cmd,
 /* Module initialization */
 static const struct file_operations fops = {
 	.open = ec_device_open,
+	.poll = ec_device_poll,
 	.release = ec_device_release,
 	.read = ec_device_read,
 	.unlocked_ioctl = ec_device_ioctl,
