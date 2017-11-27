@@ -7,6 +7,7 @@
 
 #include <dt-bindings/clock/qcom,dispcc-sdm845.h>
 #include <dt-bindings/clock/qcom,gcc-sdm845.h>
+#include <dt-bindings/clock/qcom,gpucc-sdm845.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/phy/phy-qcom-qusb2.h>
@@ -488,6 +489,23 @@
 					pins = "gpio4", "gpio5";
 				};
 			};
+		};
+
+		clock_gpucc: qcom,gpucc@5090000 {
+			compatible = "qcom,gpucc-sdm845", "syscon";
+			reg = <0x5090000 0x9000>;
+			reg-names = "cc_base";
+			#clock-cells = <1>;
+			#reset-cells = <1>;
+			#power-domain-cells = <1>;
+		};
+
+		clock_gfx: qcom,gfxcc@5090000 {
+			compatible = "qcom,gfxcc-sdm845";
+			reg = <0x5090000 0x9000>;
+			reg-names = "cc_base";
+			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		hsusb_phy0: phy@88e2000 {
