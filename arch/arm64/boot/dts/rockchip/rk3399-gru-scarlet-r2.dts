@@ -158,6 +158,7 @@
 
 &isp0 {
 	status = "okay";
+	devfreq = <&dmc>;
 
 	port {
 		#address-cells = <1>;
