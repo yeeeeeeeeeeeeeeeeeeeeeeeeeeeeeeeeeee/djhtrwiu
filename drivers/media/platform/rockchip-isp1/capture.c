@@ -40,6 +40,7 @@
 #include <media/v4l2-ioctl.h>
 #include <media/v4l2-subdev.h>
 #include <media/videobuf2-dma-contig.h>
+#include <soc/rockchip/rk3399_dmc.h>
 #include "capture.h"
 #include "rkisp1.h"
 #include "regs.h"
@@ -1190,6 +1191,9 @@ static void rkisp1_stop_streaming(struct vb2_queue *queue)
 		return;
 	}
 
+	/* recovery ddr dvfs when stop stream */
+	if (stream->ispdev->devfreq)
+		rockchip_dmcfreq_unblock(stream->ispdev->devfreq);
 	rkisp1_destory_dummy_buf(stream);
 }
 
@@ -1205,6 +1209,13 @@ rkisp1_start_streaming(struct vb2_queue *queue, unsigned int count)
 	ret = rkisp1_create_dummy_buf(stream);
 	if (ret < 0)
 		return ret;
+
+	/*
+	 * we need to disalbe ddr dvfs to avoid frame drop
+	 * ddr frequency will bump up to max frequency when disable it
+	 */
+	if (stream->ispdev->devfreq)
+		rockchip_dmcfreq_block(stream->ispdev->devfreq);
 
 	ret = dev->pipe.open(&dev->pipe, &node->vdev.entity, true);
 	if (ret < 0) {
@@ -1248,6 +1259,8 @@ rkisp1_start_streaming(struct vb2_queue *queue, unsigned int count)
 	return 0;
 
 err:
+	if (stream->ispdev->devfreq)
+		rockchip_dmcfreq_unblock(stream->ispdev->devfreq);
 	rkisp1_destory_dummy_buf(stream);
 
 	return ret;
