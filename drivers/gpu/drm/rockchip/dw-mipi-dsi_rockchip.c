@@ -222,7 +222,7 @@ struct dw_mipi_dsi_rockchip {
 	struct clk *phy_cfg_clk;
 
 	/* dual-channel */
-	struct dw_mipi_dsi_rockchip *master;
+	bool is_slave;
 	struct dw_mipi_dsi_rockchip *slave;
 
 	unsigned int lane_mbps; /* per lane */
@@ -232,6 +232,7 @@ struct dw_mipi_dsi_rockchip {
 
 	const struct rockchip_dw_dsi_chip_data *cdata;
 	struct dw_mipi_dsi_plat_data pdata;
+	struct dw_mipi_dsi *dsi;
 };
 
 struct dphy_pll_parameter_map {
@@ -681,7 +682,7 @@ static int rockchip_dsi_dual_channel_probe(struct dw_mipi_dsi_rockchip *dsi)
 		if (!dsi->slave)
 			return -EPROBE_DEFER;
 
-		dsi->slave->master = dsi;
+		dsi->slave->is_slave = true;
 	}
 
 	return 0;
@@ -694,11 +695,16 @@ static int dw_mipi_dsi_rockchip_bind(struct device *dev,
 	struct dw_mipi_dsi_rockchip *dsi = dev_get_drvdata(dev);
 	struct platform_device *pdev = to_platform_device(dev);
 	struct drm_device *drm_dev = data;
-	struct device *dev1;
 	struct platform_device *pdev1;
 	int ret;
 
-	if (dsi->master)
+	ret = clk_prepare_enable(dsi->pllref_clk);
+	if (ret) {
+		DRM_DEV_ERROR(dev, "Failed to enable pllref_clk: %d\n", ret);
+		return ret;
+	}
+
+	if (dsi->is_slave)
 		return 0;
 
 	ret = rockchip_dsi_dual_channel_probe(dsi);
@@ -706,9 +712,9 @@ static int dw_mipi_dsi_rockchip_bind(struct device *dev,
 		return ret;
 
 	if (dsi->slave) {
-		dev1 = dsi->slave->dev;
-		pdev1 = to_platform_device(dev1);
-		dw_mipi_dsi_probe(pdev1, &dsi->slave->pdata);
+		pdev1 = to_platform_device(dsi->slave->dev);
+		dsi->slave->pdata.is_slave = true;
+		dsi->pdata.slave = dw_mipi_dsi_probe(pdev1, &dsi->slave->pdata);
 	}
 
 	ret = rockchip_dsi_drm_create_encoder(dsi, drm_dev);
@@ -718,9 +724,10 @@ static int dw_mipi_dsi_rockchip_bind(struct device *dev,
 		return ret;
 	}
 
-	ret = dw_mipi_dsi_bind(pdev, &dsi->encoder, &dsi->pdata);
-	if (ret) {
-		DRM_ERROR("Failed to bind\n");
+	dsi->dsi = dw_mipi_dsi_bind(pdev, &dsi->encoder, &dsi->pdata);
+	if (IS_ERR(dsi->dsi)) {
+		ret = PTR_ERR(dsi->dsi);
+		DRM_ERROR("Failed to bind: %d\n", ret);
 		clk_disable_unprepare(dsi->pllref_clk);
 		return ret;
 	}
@@ -733,7 +740,7 @@ static void dw_mipi_dsi_rockchip_unbind(struct device *dev,
 {
 	struct dw_mipi_dsi_rockchip *dsi = dev_get_drvdata(dev);
 
-	//dw_mipi_dsi_unbind(dsi->dmd);
+	dw_mipi_dsi_unbind(dsi->dsi);
 	clk_disable_unprepare(dsi->pllref_clk);
 }
 
@@ -795,15 +802,10 @@ static int dw_mipi_dsi_rockchip_probe(struct platform_device *pdev)
 		}
 	}
 
-	ret = clk_prepare_enable(dsi->pllref_clk);
-	if (ret) {
-		DRM_DEV_ERROR(dev, "%s: Failed to enable pllref_clk\n", __func__);
-		return ret;
-	}
-
 	dsi->grf_regmap = syscon_regmap_lookup_by_phandle(np, "rockchip,grf");
 	if (IS_ERR(dsi->grf_regmap)) {
-		DRM_DEV_ERROR(dsi->dev, "Unable to get rockchip,grf\n");
+		DRM_DEV_ERROR(dsi->dev, "Unable to get rockchip,grf: %d\n",
+			      PTR_ERR(dsi->grf_regmap));
 		return PTR_ERR(dsi->grf_regmap);
 	}
 

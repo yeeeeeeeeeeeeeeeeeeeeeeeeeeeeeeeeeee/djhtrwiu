@@ -233,7 +233,7 @@ struct dw_mipi_dsi {
 	unsigned long mode_flags;
 
 	struct dw_mipi_dsi *slave;
-	struct dw_mipi_dsi *master;
+	bool is_slave;
 
 	const struct dw_mipi_dsi_plat_data *plat_data;
 };
@@ -280,7 +280,7 @@ static int dw_mipi_dsi_host_attach(struct mipi_dsi_host *host,
 	int ret;
 	int lanes = device->lanes;
 
-	if (dsi->slave || dsi->master)
+	if (dsi->slave || dsi->is_slave)
 		lanes = device->lanes / 2;
 
 	if (lanes > dsi->plat_data->max_data_lanes) {
@@ -604,7 +604,7 @@ static void dw_mipi_dsi_video_packet_config(struct dw_mipi_dsi *dsi,
 
 	int pkt_size;
 
-	if (dsi->slave || dsi->master)
+	if (dsi->slave || dsi->is_slave)
 		pkt_size = VID_PKT_SIZE(mode->hdisplay / 2);
 	else
 		pkt_size = VID_PKT_SIZE(mode->hdisplay);
@@ -780,11 +780,9 @@ static void dw_mipi_dsi_bridge_post_disable(struct drm_bridge *bridge)
 	pm_runtime_put(dsi->dev);
 }
 
-void dw_mipi_dsi_bridge_mode_set(struct drm_bridge *bridge,
-				 struct drm_display_mode *mode,
-				 struct drm_display_mode *adjusted_mode)
+static void dw_mipi_dsi_mode_set(struct dw_mipi_dsi *dsi,
+				 struct drm_display_mode *mode)
 {
-	struct dw_mipi_dsi *dsi = bridge_to_dsi(bridge);
 	const struct dw_mipi_dsi_phy_ops *phy_ops = dsi->plat_data->phy_ops;
 	void *priv_data = dsi->plat_data->priv_data;
 	int ret;
@@ -792,7 +790,7 @@ void dw_mipi_dsi_bridge_mode_set(struct drm_bridge *bridge,
 
 	clk_prepare_enable(dsi->pclk);
 
-	if (dsi->slave || dsi->master)
+	if (dsi->slave || dsi->is_slave)
 		lanes = dsi->lanes * 2;
 	else
 		lanes = dsi->lanes;
@@ -828,43 +826,17 @@ void dw_mipi_dsi_bridge_mode_set(struct drm_bridge *bridge,
 
 	/* Switch to cmd mode for panel-bridge pre_enable & panel prepare */
 	dw_mipi_dsi_set_mode(dsi, 0);
+}
 
-	if (dsi->slave) {
-		priv_data = dsi->slave->plat_data->priv_data;
-		clk_prepare_enable(dsi->slave->pclk);
+static void dw_mipi_dsi_bridge_mode_set(struct drm_bridge *bridge,
+					struct drm_display_mode *mode,
+					struct drm_display_mode *adjusted_mode)
+{
+	struct dw_mipi_dsi *dsi = bridge_to_dsi(bridge);
 
-		ret = phy_ops->get_lane_mbps(priv_data, mode, dsi->slave->mode_flags,
-					     lanes, dsi->slave->format, &dsi->slave->lane_mbps);
-		if (ret)
-			DRM_DEBUG_DRIVER("Phy get_lane_mbps() failed\n");
-
-		pm_runtime_get_sync(dsi->slave->dev);
-		dw_mipi_dsi_init(dsi->slave);
-		dw_mipi_dsi_dpi_config(dsi->slave, mode);
-		dw_mipi_dsi_packet_handler_config(dsi->slave);
-		dw_mipi_dsi_video_mode_config(dsi->slave);
-		dw_mipi_dsi_video_packet_config(dsi->slave, mode);
-		dw_mipi_dsi_command_mode_config(dsi->slave);
-		dw_mipi_dsi_line_timer_config(dsi->slave, mode);
-		dw_mipi_dsi_vertical_timing_config(dsi->slave, mode);
-
-		dw_mipi_dsi_dphy_init(dsi->slave);
-		dw_mipi_dsi_dphy_timing_config(dsi->slave);
-		dw_mipi_dsi_dphy_interface_config(dsi->slave);
-
-		dw_mipi_dsi_clear_err(dsi->slave);
-
-		ret = phy_ops->init(priv_data);
-		if (ret)
-			DRM_DEBUG_DRIVER("Phy init() failed\n");
-
-		dw_mipi_dsi_dphy_enable(dsi->slave);
-
-		dw_mipi_dsi_wait_for_two_frames(mode);
-
-		/* Switch to cmd mode for panel-bridge pre_enable & panel prepare */
-		dw_mipi_dsi_set_mode(dsi->slave, 0);
-	}
+	dw_mipi_dsi_mode_set(dsi, mode);
+	if (dsi->slave)
+		dw_mipi_dsi_mode_set(dsi->slave, mode);
 }
 
 static void dw_mipi_dsi_bridge_enable(struct drm_bridge *bridge)
@@ -914,25 +886,6 @@ static const struct drm_bridge_funcs dw_mipi_dsi_bridge_funcs = {
 	.mode_valid   = dw_mipi_dsi_bridge_mode_valid,
 	.attach	      = dw_mipi_dsi_bridge_attach,
 };
-
-static int dw_dsi_dual_channel_probe(struct dw_mipi_dsi *dsi)
-{
-	struct device_node *np;
-	struct platform_device *secondary;
-
-	np = of_parse_phandle(dsi->dev->of_node, "rockchip,dual-channel", 0);
-	if (np) {
-		secondary = of_find_device_by_node(np);
-		dsi->slave = platform_get_drvdata(secondary);
-		of_node_put(np);
-		if (!dsi->slave)
-			return -EPROBE_DEFER;
-
-		dsi->slave->master = dsi;
-	}
-
-	return 0;
-}
 
 static struct dw_mipi_dsi *
 __dw_mipi_dsi_probe(struct platform_device *pdev,
@@ -1007,12 +960,14 @@ __dw_mipi_dsi_probe(struct platform_device *pdev,
 
 	pm_runtime_enable(dev);
 
-	ret = dw_dsi_dual_channel_probe(dsi);
-	if (ret)
-		return ERR_PTR(ret);
+	dsi->slave = plat_data->slave;
+	dsi->is_slave = plat_data->is_slave;
 
-	if (dsi->master)
-		return 0;
+	dev_info(dev, "slave: %p, is_slave: %d, dsi: %p, slave->is_slave: %d\n",
+			dsi->slave, dsi->is_slave, dsi, dsi->slave ? dsi->slave->is_slave : -1);
+
+	if (dsi->is_slave)
+		return dsi;
 
 	dsi->dsi_host.ops = &dw_mipi_dsi_host_ops;
 	dsi->dsi_host.dev = dev;
@@ -1028,8 +983,6 @@ __dw_mipi_dsi_probe(struct platform_device *pdev,
 	dsi->bridge.of_node = pdev->dev.of_node;
 #endif
 
-	dev_set_drvdata(dev, dsi);
-
 	return dsi;
 }
 
@@ -1041,23 +994,16 @@ static void __dw_mipi_dsi_remove(struct dw_mipi_dsi *dsi)
 /*
  * Probe/remove API, used from platforms based on the DRM bridge API.
  */
-int dw_mipi_dsi_probe(struct platform_device *pdev,
-		      const struct dw_mipi_dsi_plat_data *plat_data)
+struct dw_mipi_dsi *
+dw_mipi_dsi_probe(struct platform_device *pdev,
+		  const struct dw_mipi_dsi_plat_data *plat_data)
 {
-	struct dw_mipi_dsi *dsi;
-
-	dsi = __dw_mipi_dsi_probe(pdev, plat_data);
-	if (IS_ERR(dsi))
-		return PTR_ERR(dsi);
-
-	return 0;
+	return __dw_mipi_dsi_probe(pdev, plat_data);
 }
 EXPORT_SYMBOL_GPL(dw_mipi_dsi_probe);
 
-void dw_mipi_dsi_remove(struct platform_device *pdev)
+void dw_mipi_dsi_remove(struct dw_mipi_dsi *dsi)
 {
-	struct dw_mipi_dsi *dsi = platform_get_drvdata(pdev);
-
 	mipi_dsi_host_unregister(&dsi->dsi_host);
 
 	__dw_mipi_dsi_remove(dsi);
@@ -1067,31 +1013,30 @@ EXPORT_SYMBOL_GPL(dw_mipi_dsi_remove);
 /*
  * Bind/unbind API, used from platforms based on the component framework.
  */
-int dw_mipi_dsi_bind(struct platform_device *pdev, struct drm_encoder *encoder,
-		     const struct dw_mipi_dsi_plat_data *plat_data)
+struct dw_mipi_dsi *
+dw_mipi_dsi_bind(struct platform_device *pdev, struct drm_encoder *encoder,
+		 const struct dw_mipi_dsi_plat_data *plat_data)
 {
 	struct dw_mipi_dsi *dsi;
 	int ret;
 
 	dsi = __dw_mipi_dsi_probe(pdev, plat_data);
 	if (IS_ERR(dsi))
-		return PTR_ERR(dsi);
+		return dsi;
 
 	ret = drm_bridge_attach(encoder, &dsi->bridge, NULL);
 	if (ret) {
-		dw_mipi_dsi_remove(pdev);
+		dw_mipi_dsi_remove(dsi);
 		DRM_ERROR("Failed to initialize bridge with drm\n");
-		return ret;
+		return ERR_PTR(ret);
 	}
 
-	return 0;
+	return dsi;
 }
 EXPORT_SYMBOL_GPL(dw_mipi_dsi_bind);
 
-void dw_mipi_dsi_unbind(struct device *dev)
+void dw_mipi_dsi_unbind(struct dw_mipi_dsi *dsi)
 {
-	struct dw_mipi_dsi *dsi = dev_get_drvdata(dev);
-
 	__dw_mipi_dsi_remove(dsi);
 }
 EXPORT_SYMBOL_GPL(dw_mipi_dsi_unbind);
