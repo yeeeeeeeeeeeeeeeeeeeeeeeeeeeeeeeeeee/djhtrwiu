@@ -390,7 +390,7 @@ static int cros_ec_ring_event(struct notifier_block *nb,
 		return NOTIFY_OK;
 
 	state->fifo_info.info = ec->event_data.data.sensor_fifo.info;
-	state->fifo_timestamp[NEW_TS] = cros_ec_get_time_ns();
+	state->fifo_timestamp[NEW_TS] = ec->last_event_time;
 	cros_ec_ring_handler(state);
 	return NOTIFY_OK;
 }
