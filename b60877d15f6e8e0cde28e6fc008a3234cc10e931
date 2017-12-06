@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a67a23c2_0abae401",
+        "filename": "drivers/gpu/drm/rockchip/dw-mipi-dsi_rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-06T03:18:38Z",
+      "side": 1,
+      "message": "Technically you want to do this for both dsi-\u003edev and dsi-\u003eslave-\u003edev (if present), no? Same in .disable().",
+      "range": {
+        "startLine": 666,
+        "startChar": 1,
+        "endLine": 666,
+        "endChar": 20
+      },
+      "revId": "b60877d15f6e8e0cde28e6fc008a3234cc10e931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
