@@ -20,6 +20,7 @@
 #include <linux/math64.h>
 #include <linux/module.h>
 #include <linux/of_device.h>
+#include <linux/pm_runtime.h>
 #include <drm/drmP.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/bridge/dw_mipi_dsi.h>
@@ -588,6 +589,8 @@ static void dw_mipi_dsi_encoder_mode_set(struct drm_encoder *encoder,
 		return;
 	}
 
+	pm_runtime_get_sync(dsi->dev);
+
 	val = cdata->dsi0_en_bit << 16;
 	if (dsi->slave)
 		val |= cdata->dsi1_en_bit << 16;
@@ -617,6 +620,8 @@ static void dw_mipi_dsi_encoder_mode_set(struct drm_encoder *encoder,
 			regmap_write(dsi->grf_regmap, cdata->grf_dsi1_mode_reg1,
 				     RK3399_GRF_DSI1_ENABLE);
 	}
+
+	pm_runtime_put(dsi->dev);
 
 	clk_disable_unprepare(dsi->grf_clk);
 }
