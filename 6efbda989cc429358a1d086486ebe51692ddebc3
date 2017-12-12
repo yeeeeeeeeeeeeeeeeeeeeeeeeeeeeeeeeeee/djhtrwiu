@@ -22,6 +22,30 @@
       "revId": "6efbda989cc429358a1d086486ebe51692ddebc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b39ea1b5_bf6956ea",
+        "filename": "drivers/pinctrl/pinctrl-rockchip.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-12T19:05:02Z",
+      "side": 1,
+      "message": "\u003e It\u0027s a little weird that this is the _one_ function in this file that checks the clk_enable() return value.  I suppose you could argue that all the others are wrong, but I\u0027d almost be tempted to fix them all at once (and then you could put the error message in a helper function and keep things simpler here).\n\nCorrection: this is now 1 of *2* places that check it! See rockchip_interrupts_register().\n\nI thought the same sort of thing, but then figured I\u0027d just Do The Right Thing where I added new code, and worry about the rest some other time.\n\n\u003e In any case, that\u0027s just a bikeshed-type issue, so I won\u0027t push it.  If Heiko is happy with this than I\u0027m fine with it.\n\nGot a Reviewed-by from him already :)",
+      "parentUuid": "caf244a8_82211c47",
+      "range": {
+        "startLine": 1795,
+        "startChar": 1,
+        "endLine": 1799,
+        "endChar": 2
+      },
+      "revId": "6efbda989cc429358a1d086486ebe51692ddebc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
