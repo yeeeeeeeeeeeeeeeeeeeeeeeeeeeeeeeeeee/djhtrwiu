@@ -45,6 +45,29 @@
       "revId": "cef8de70a7a36d7f08e4e6fb2ff116c03f3bb92b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48f0a002_69dd377b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2017-12-13T20:42:26Z",
+      "side": 1,
+      "message": "The other CLs were sort of incorrectly tagged with this bug. Can you also include b:69689064?",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "cef8de70a7a36d7f08e4e6fb2ff116c03f3bb92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
