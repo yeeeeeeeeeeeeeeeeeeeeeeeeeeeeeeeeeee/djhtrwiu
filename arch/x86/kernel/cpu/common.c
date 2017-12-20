@@ -1569,8 +1569,6 @@ void cpu_init(void)
 
 	if (is_uv_system())
 		uv_cpu_init();
-
-	cpu_control_vmx(cpu);
 }
 
 #else
@@ -1624,7 +1622,6 @@ void cpu_init(void)
 	dbg_restore_debug_regs();
 
 	fpu__init_cpu();
-	cpu_control_vmx(cpu);
 }
 #endif
 

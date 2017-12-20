@@ -249,6 +249,8 @@ static void notrace start_secondary(void *unused)
 
 	wmb();
 	cpu_startup_entry(CPUHP_ONLINE);
+
+	cpu_control_vmx(smp_processor_id());
 }
 
 void __init smp_store_boot_cpu_info(void)
