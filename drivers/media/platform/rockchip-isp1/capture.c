@@ -1010,22 +1010,28 @@ static int rkisp1_start(struct rkisp1_stream *stream)
 	if (ret)
 		return ret;
 
-	/* Set up an buffer for the next frame */
-	mi_frame_end(stream);
-	stream->ops->enable_mi(stream);
 	/* It's safe to config ACTIVE and SHADOW regs for the
 	 * first stream. While when the second is starting, do NOT
 	 * force_cfg_update() because it also update the first one.
-	 *
-	 * The latter case would drop one more buf(that is 2) since
-	 * there's not buf in shadow when the second FE received. This's
-	 * also required because the sencond FE maybe corrupt especially
-	 * when run at 120fps.
 	 */
 	if (other->state != RKISP1_STATE_STREAMING) {
-		force_cfg_update(base);
+		/* Set up an buffer for the first frame */
 		mi_frame_end(stream);
+		stream->ops->enable_mi(stream);
+		/* update shadow register */
+		force_cfg_update(base);
+		/* buffer flip, Set up an buffer for the second frame */
+		mi_frame_end(stream);
+	} else {
+		/* Set up an buffer for the first frame */
+		mi_frame_end(stream);
+		/* maunualy flip, because in the following two frames
+		 * there is only one frame end int. */
+		stream->curr_buf = stream->next_buf;
+		stream->next_buf = NULL;
+		stream->ops->enable_mi(stream);
 	}
+
 	stream->state = RKISP1_STATE_STREAMING;
 
 	return 0;
