@@ -73,6 +73,11 @@
 			no-map;
 			reg = <0 0x96500000 0 0x200000>;
 		};
+
+		venus_region: venus@94200000 {
+			reg = <0x0 0x94200000 0x0 0x600000>;
+			no-map;
+		};
 	};
 
 	cpus {
