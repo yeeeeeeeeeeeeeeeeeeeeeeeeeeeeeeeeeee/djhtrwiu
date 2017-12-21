@@ -1105,7 +1105,16 @@ static void rkisp1_buf_queue(struct vb2_buffer *vb)
 	}
 
 	spin_lock_irqsave(&stream->vbq_lock, lock_flags);
-	list_add_tail(&ispbuf->queue, &stream->buf_queue);
+
+	/* XXX: replace dummy to speed up  */
+	if(stream->state == RKISP1_STATE_STREAMING &&
+	   stream->next_buf == NULL &&
+	   atomic_read(&stream->ispdev->isp_sdev.frm_sync_seq)) {
+		stream->next_buf = ispbuf;
+		update_mi(stream);
+	} else {
+		list_add_tail(&ispbuf->queue, &stream->buf_queue);
+	}
 	spin_unlock_irqrestore(&stream->vbq_lock, lock_flags);
 }
 
