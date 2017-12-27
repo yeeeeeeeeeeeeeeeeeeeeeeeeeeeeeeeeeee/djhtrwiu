@@ -6,3 +6,5 @@ video_rkisp1-objs 	   += 	rkisp1.o \
 				isp_params.o \
 				mipi_dphy_sy.o \
 				capture.o
+
+# TEST
