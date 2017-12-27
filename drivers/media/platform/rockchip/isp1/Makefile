@@ -7,3 +7,5 @@ video_rkisp1-objs 	   += 	rkisp1.o \
 				isp_stats.o \
 				isp_params.o \
 				capture.o
+
+# TEST
