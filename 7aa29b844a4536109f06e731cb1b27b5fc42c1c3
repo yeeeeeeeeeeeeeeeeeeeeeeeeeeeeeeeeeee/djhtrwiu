@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "364fb263_3f50bc18",
+        "filename": "drivers/media/i2c/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2017-12-28T05:33:19Z",
+      "side": 1,
+      "message": "imx258?",
+      "range": {
+        "startLine": 565,
+        "startChar": 32,
+        "endLine": 565,
+        "endChar": 38
+      },
+      "revId": "7aa29b844a4536109f06e731cb1b27b5fc42c1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
