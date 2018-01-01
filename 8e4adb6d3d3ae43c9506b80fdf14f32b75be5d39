@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8a977d1_24248d2b",
+        "filename": "include/uapi/linux/Kbuild",
+        "patchSetId": 2
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-01T10:58:29Z",
+      "side": 1,
+      "message": "nit: This change is not included in original patch. Please add a one-line comment to the commit message, e.g.\n\n[zhenghsq@rock-chips.com: Added rkisp1-config.h to include/uapi/linux/Kbuild, because...]",
+      "revId": "8e4adb6d3d3ae43c9506b80fdf14f32b75be5d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
