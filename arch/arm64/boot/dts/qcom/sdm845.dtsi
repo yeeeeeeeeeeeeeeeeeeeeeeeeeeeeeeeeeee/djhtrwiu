@@ -574,6 +574,118 @@
 			interrupt-controller;
 			#interrupt-cells = <2>;
 
+			dpu_dp_aux_active: dpu-dp-aux_active {
+				pinmux {
+					pins = "gpio43", "gpio51";
+					function = "gpio";
+				};
+
+				/* TODO: move pinconf to board file */
+				pinconf {
+					pins = "gpio43", "gpio51";
+					bias-disable;
+					drive-strength = <8>;
+				};
+			};
+
+			dpu_dp_aux_suspend: dpu-dp-aux-suspend {
+				pinmux {
+					pins = "gpio43", "gpio51";
+					function = "gpio";
+				};
+
+				/* TODO: move pinconf to board file */
+				pinconf {
+					pins = "gpio43", "gpio51";
+					bias-pull-down;
+					drive-strength = <2>;
+				};
+			};
+
+			dpu_dp_usbplug_cc_active: dpu-dp-usbplug-cc-active {
+				pinmux {
+					pins = "gpio38";
+					function = "gpio";
+				};
+
+				/* TODO: move pinconf to board file */
+				pinconf {
+					pins = "gpio38";
+					bias-disable;
+					drive-strength = <16>;
+				};
+			};
+
+			dpu_dp_usbplug_cc_suspend: dpu-dp-usbplug-cc-suspend {
+				pinmux {
+					pins = "gpio38";
+					function = "gpio";
+				};
+
+				/* TODO: move pinconf to board file */
+				pinconf {
+					pins = "gpio38";
+					bias-pull-down;
+					drive-strength = <2>;
+				};
+			};
+
+			dpu_dsi_active: dpu-dsi-active {
+				pinmux {
+					pins = "gpio6", "gpio52";
+					function = "gpio";
+				};
+
+				/* TODO: move pinconf to board file */
+				pinconf {
+					pins = "gpio6", "gpio52";
+					drive-strength = <8>;
+					bias-pull-up;
+					/*bias-disable = <0>;*/
+				};
+			};
+			dpu_dsi_suspend: dpu-dsi-suspend {
+				pinmux {
+					pins = "gpio6", "gpio52";
+					function = "gpio";
+				};
+
+				/* TODO: move pinconf to board file */
+				pinconf {
+					pins = "gpio6", "gpio52";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+
+			dpu_te_active: dpu-te-active {
+				pinmux {
+					pins = "gpio10";
+					function = "mdp_vsync";
+				};
+
+				/* TODO: move pinconf to board file */
+				pinconf {
+					pins = "gpio10";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+
+			dpu_te_suspend: dpu-te-suspend {
+				pinmux {
+					pins = "gpio10";
+					function = "mdp_vsync";
+				};
+
+				/* TODO: move pinconf to board file */
+				pinconf {
+					pins = "gpio10";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+
 			qup_i2c3_default: qup-i2c3-default {
 				pinmux {
 					function = "qup3";
@@ -1280,5 +1392,7 @@
  * TODO: the below isn't the right way to do this; this is all just hacks
  * until we have patches to do this right.
  */
+#include "sdm845-dpu-pll.dtsi"
+#include "sdm845-dpu.dtsi"
 #include "sdm845-regulator.dtsi"
 #include "sdm845-bus.dtsi"
