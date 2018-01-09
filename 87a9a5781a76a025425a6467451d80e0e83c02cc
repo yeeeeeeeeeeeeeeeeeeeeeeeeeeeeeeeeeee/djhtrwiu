@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dc889cf_1c6ad783",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-01-09T21:57:51Z",
+      "side": 1,
+      "message": "This copypasta isn\u0027t very descriptive. It would be a lot easier if it explained that the s/engine/ring/ rename was in the patch context, and that this patch is unchanged from the upstream version",
+      "revId": "87a9a5781a76a025425a6467451d80e0e83c02cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
