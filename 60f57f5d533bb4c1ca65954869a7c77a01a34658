@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68109ac1_8636f130",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-01-09T20:14:10Z",
+      "side": 1,
+      "message": "I\u0027m having a hard time parsing this. AFAICT, the differences in the backport are that INTEL_INFO(dev)-\u003egen was changed to INTEL_GEN and you\u0027re using req-\u003ering instead of req-\u003eengine.\n\nCan you please clarify?",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 64
+      },
+      "revId": "60f57f5d533bb4c1ca65954869a7c77a01a34658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3027e0e2_94f7a47c",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3156,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-01-09T20:14:10Z",
+      "side": 1,
+      "message": "Not in the original commit",
+      "range": {
+        "startLine": 3156,
+        "startChar": 1,
+        "endLine": 3156,
+        "endChar": 44
+      },
+      "revId": "60f57f5d533bb4c1ca65954869a7c77a01a34658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63c04eb9_7814f221",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3158,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-01-09T20:14:10Z",
+      "side": 1,
+      "message": "This change isn\u0027t necessary.",
+      "range": {
+        "startLine": 3158,
+        "startChar": 1,
+        "endLine": 3158,
+        "endChar": 24
+      },
+      "revId": "60f57f5d533bb4c1ca65954869a7c77a01a34658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97f37600_a890fbb0",
+        "filename": "drivers/gpu/drm/i915/i915_gem_execbuffer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2018-01-09T20:14:10Z",
+      "side": 1,
+      "message": "Extra line",
+      "revId": "60f57f5d533bb4c1ca65954869a7c77a01a34658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
