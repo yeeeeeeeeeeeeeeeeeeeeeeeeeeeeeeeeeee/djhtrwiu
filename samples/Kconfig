@@ -5,6 +5,9 @@ menuconfig SAMPLES
 
 if SAMPLES
 
+config Kunal
+	tristate sri ege blah blah
+
 config SAMPLE_TRACE_EVENTS
 	tristate "Build trace_events examples -- loadable modules only"
 	depends on EVENT_TRACING && m

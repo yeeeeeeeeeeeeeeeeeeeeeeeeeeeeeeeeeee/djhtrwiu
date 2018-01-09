@@ -1,48 +1,4 @@
 	This is at least a partial credits-file of people that have
-	contributed to the Linux project.  It is sorted by name and
-	formatted to allow easy grepping and beautification by
-	scripts.  The fields are: name (N), email (E), web-address
-	(W), PGP key ID and fingerprint (P), description (D), and
-	snail-mail address (S).
-	Thanks,
-
-			Linus
-----------
-
-M: Matt Mackal
-E: mpm@selenic.com
-D: SLOB slab allocator
-
-N: Matti Aarnio
-E: mea@nic.funet.fi
-D: Alpha systems hacking, IPv6 and other network related stuff
-D: One of assisting postmasters for vger.kernel.org's lists
-S: (ask for current address)
-S: Finland
-
-N: Thomas Abraham
-E: thomas.ab@samsung.com
-D: Samsung pin controller driver
-
-N: Dragos Acostachioaie
-E: dragos@iname.com
-W: http://www.arbornet.org/~dragos
-D: /proc/sysvipc
-S: C. Negri 6, bl. D3
-S: Iasi 6600
-S: Romania
-
-N: Mark Adler
-E: madler@alumni.caltech.edu
-W: http://alumnus.caltech.edu/~madler/
-D: zlib decompression
-
-N: Monalisa Agrawal
-E: magrawal@nortelnetworks.com
-D: Basic Interphase 5575 driver with UBR and ABR support.
-S: 75 Donald St, Apt 42
-S: Weymouth, MA 02188
-S: USA
 
 N: Dave Airlie
 E: airlied@linux.ie
