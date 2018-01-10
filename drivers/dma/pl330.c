@@ -2072,7 +2072,7 @@ static void pl330_tasklet(unsigned long data)
 	/* If work list empty, power down */
 	if (power_down) {
 		pm_runtime_mark_last_busy(pch->dmac->ddma.dev);
-		pm_runtime_put_autosuspend(pch->dmac->ddma.dev);
+		// pm_runtime_put_autosuspend(pch->dmac->ddma.dev);
 	}
 }
 
@@ -2193,9 +2193,9 @@ static int pl330_terminate_all(struct dma_chan *chan)
 	list_splice_tail_init(&pch->completed_list, &pl330->desc_pool);
 	spin_unlock_irqrestore(&pch->lock, flags);
 	pm_runtime_mark_last_busy(pl330->ddma.dev);
-	if (power_down)
-		pm_runtime_put_autosuspend(pl330->ddma.dev);
-	pm_runtime_put_autosuspend(pl330->ddma.dev);
+	// if (power_down)
+	// 	pm_runtime_put_autosuspend(pl330->ddma.dev);
+	// pm_runtime_put_autosuspend(pl330->ddma.dev);
 
 	return 0;
 }
@@ -2222,7 +2222,7 @@ static int pl330_pause(struct dma_chan *chan)
 
 	spin_unlock_irqrestore(&pch->lock, flags);
 	pm_runtime_mark_last_busy(pl330->ddma.dev);
-	pm_runtime_put_autosuspend(pl330->ddma.dev);
+	// pm_runtime_put_autosuspend(pl330->ddma.dev);
 
 	return 0;
 }
@@ -2246,7 +2246,7 @@ static void pl330_free_chan_resources(struct dma_chan *chan)
 
 	spin_unlock_irqrestore(&pl330->lock, flags);
 	pm_runtime_mark_last_busy(pch->dmac->ddma.dev);
-	pm_runtime_put_autosuspend(pch->dmac->ddma.dev);
+	// pm_runtime_put_autosuspend(pch->dmac->ddma.dev);
 }
 
 static int pl330_get_current_xferred_count(struct dma_pl330_chan *pch,
@@ -2267,7 +2267,7 @@ static int pl330_get_current_xferred_count(struct dma_pl330_chan *pch,
 		addr = desc->px.dst_addr;
 	}
 	pm_runtime_mark_last_busy(pch->dmac->ddma.dev);
-	pm_runtime_put_autosuspend(pl330->ddma.dev);
+	// pm_runtime_put_autosuspend(pl330->ddma.dev);
 
 	/* If DMAMOV hasn't finished yet, SAR/DAR can be zero */
 	if (!val)
@@ -2776,6 +2776,20 @@ pl330_prep_slave_sg(struct dma_chan *chan, struct scatterlist *sgl,
 
 static irqreturn_t pl330_irq_handler(int irq, void *data)
 {
+	#if 0
+	{
+		static ktime_t last;
+		ktime_t now;
+
+		now = ktime_get();
+
+		printk(KERN_DEBUG "xing_pl330 %s -- diff time = %lld\n",
+			__func__, (long long)ktime_to_ns(ktime_sub(now, last)));
+
+		last = now;
+	}
+	#endif
+
 	if (pl330_update(data))
 		return IRQ_HANDLED;
 	else
@@ -3000,7 +3014,12 @@ pl330_probe(struct amba_device *adev, const struct amba_id *id)
 	pm_runtime_use_autosuspend(&adev->dev);
 	pm_runtime_set_autosuspend_delay(&adev->dev, PL330_AUTOSUSPEND_DELAY);
 	pm_runtime_mark_last_busy(&adev->dev);
-	pm_runtime_put_autosuspend(&adev->dev);
+	// pm_runtime_put_autosuspend(&adev->dev);
+
+	pr_err("xing not autosuspend -- %s, %d, dev_name: %s, usage_count = %d\n",
+		__func__, __LINE__,
+		dev_driver_string(&adev->dev),
+		adev->dev.power.usage_count);
 
 	return 0;
 probe_err3:
