@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3356bd70_d6272103",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/debug.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1260328
+      },
+      "writtenOn": "2018-01-12T20:57:50Z",
+      "side": 1,
+      "message": "I believe this inline stub needs to go after the #else on line 122 so ath10k still builds without CONFIG_ATH10K_DEBUGFS. I think line 171 specifically would be the correct place to put it, to keep consistent with upstream.",
+      "revId": "e87fbdf9a54301a8c62e8977e17c6d396c979a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
