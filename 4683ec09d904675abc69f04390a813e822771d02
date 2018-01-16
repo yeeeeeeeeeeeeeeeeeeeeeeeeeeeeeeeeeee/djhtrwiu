@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c789794_6b509687",
+        "filename": "drivers/mfd/cros_ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-01-16T08:21:53Z",
+      "side": 1,
+      "message": "I missed this which was added since 4.4",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 0
+      },
+      "revId": "4683ec09d904675abc69f04390a813e822771d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
