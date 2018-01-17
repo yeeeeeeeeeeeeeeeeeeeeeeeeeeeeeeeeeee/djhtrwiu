@@ -712,6 +712,7 @@ static int vop_plane_atomic_check(struct drm_plane *plane,
 	struct drm_framebuffer *fb = state->fb;
 	struct vop_win *vop_win = to_vop_win(plane);
 	const struct vop_win_data *win = vop_win->data;
+	int i;
 	int ret;
 	struct drm_rect clip;
 	int min_scale = win->phy->scl ? FRAC_16_16(1, 8) :
@@ -759,6 +760,26 @@ static int vop_plane_atomic_check(struct drm_plane *plane,
 
 	if (is_yuv_support(fb->format->format) && (state->rotation != DRM_ROTATE_0))
 		return -EINVAL;
+
+	if (state->ctm) {
+		struct drm_color_ctm *color_ctm = (struct drm_color_ctm*)state->ctm->data;
+		if (state->ctm->length != sizeof(struct drm_color_ctm)) {
+			DRM_ERROR("Invalid PLANE_CTM blob size.\n");
+			return -EINVAL;
+		}
+
+		for (i = 0; i < 9; i++) {
+			/*
+			 * YUV2YUV R2R registers have a signed fixed point S2.10 format.
+			 * The input values, that are in signed fixed point S31.32 format,
+			 * can be converted only if the first 30 MSBs are all 1s or 0s.
+			 */
+			uint64_t mask = GENMASK_ULL(63, 34);
+			uint64_t msbs = (uint64_t)color_ctm->matrix[i] & mask;
+			if (msbs != ~0u && msbs != 0)
+				return -EOVERFLOW;
+	      }
+	}
 
 	if (!((state->rotation == DRM_REFLECT_Y) || (state->rotation == DRM_ROTATE_0)))
 		return -EINVAL;
@@ -919,6 +940,22 @@ static void vop_plane_atomic_update(struct drm_plane *plane,
 							win_yuv2yuv,
 							y2r_coefficients[i],
 							bt601_yuv2rgb[i]);
+		}
+	}
+
+	VOP_WIN_YUV2YUV_SET(vop, win_yuv2yuv, r2r_en, !!state->ctm);
+	if (state->ctm) {
+		struct drm_color_ctm *color_ctm = (struct drm_color_ctm*)state->ctm->data;
+		/*
+		 * Convert matrix values from fixed point S31.32 to S2.10, by discarding
+		 * the lowest 22 bits.
+		 */
+		for (i = 0; i < 9; i++) {
+			uint64_t value = (uint64_t)color_ctm->matrix[i] >> 22;
+			VOP_WIN_YUV2YUV_COEFFICIENT_SET(vop,
+							win_yuv2yuv,
+							r2r_coefficients[i],
+							value);
 		}
 	}
 
