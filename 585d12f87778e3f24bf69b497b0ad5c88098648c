@@ -16,6 +16,24 @@
       "revId": "585d12f87778e3f24bf69b497b0ad5c88098648c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a088d1_edd299ad",
+        "filename": "drivers/iommu/exynos-iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1114236
+      },
+      "writtenOn": "2018-01-17T08:56:01Z",
+      "side": 1,
+      "message": "it\u0027s at line 1181 :)",
+      "parentUuid": "e03a9087_121e2f42",
+      "revId": "585d12f87778e3f24bf69b497b0ad5c88098648c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
