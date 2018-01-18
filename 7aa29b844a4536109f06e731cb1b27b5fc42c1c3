@@ -22,6 +22,30 @@
       "revId": "7aa29b844a4536109f06e731cb1b27b5fc42c1c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "affbda35_b6d7b403",
+        "filename": "drivers/media/i2c/Kconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1251997
+      },
+      "writtenOn": "2018-01-18T04:06:45Z",
+      "side": 1,
+      "message": "fixed accordingly.",
+      "parentUuid": "364fb263_3f50bc18",
+      "range": {
+        "startLine": 565,
+        "startChar": 32,
+        "endLine": 565,
+        "endChar": 38
+      },
+      "revId": "7aa29b844a4536109f06e731cb1b27b5fc42c1c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
