@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c3bae8f_547561e3",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-19T21:56:09Z",
+      "side": 1,
+      "message": "Eek, really? Do we only need to do this once, ever? What about suspend/resume? Does the panel lose enough state that this will be required again?\n\nIf you really just want to run this twice every time we prepare, there are better ways to structure this...",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 7
+      },
+      "revId": "880bd37c8dbc6b01f4ee3653a8edce76564aea07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
