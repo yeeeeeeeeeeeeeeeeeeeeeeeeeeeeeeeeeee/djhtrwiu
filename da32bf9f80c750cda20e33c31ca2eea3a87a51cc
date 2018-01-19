@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58f2ccf6_8cf8166c",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-19T00:44:48Z",
+      "side": 1,
+      "message": "I think I\u0027m realizing the only reason this is actually useful for helping turn LOGIC off; it\u0027s because phy_power_on() is called during dwc3 resume, whereas we don\u0027t necessarily get an extcon \"plug\" event (which would toggle this reset before re-populating the device hierarchy).\n\nIOW, I think we could get an equivalent result by just resetting USB3-OTG in dwc3_rockchip_resume().\n\nI wonder if this is a less risky approach.",
+      "range": {
+        "startLine": 847,
+        "startChar": 11,
+        "endLine": 847,
+        "endChar": 37
+      },
+      "revId": "da32bf9f80c750cda20e33c31ca2eea3a87a51cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
