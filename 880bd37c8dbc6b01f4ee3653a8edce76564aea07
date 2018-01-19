@@ -22,6 +22,30 @@
       "revId": "880bd37c8dbc6b01f4ee3653a8edce76564aea07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f223725f_8edd5f7c",
+        "filename": "drivers/gpu/drm/panel/panel-innolux-p079zca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-01-19T22:10:54Z",
+      "side": 1,
+      "message": "It\u0027s just a hack, not meant to be a permanent solution.\n\nSo far I only have seen the misconfiguration at boot time not on resume, doing the double-init only once seemed to \u0027fix\u0027 the problem. However in my tests I resumed shortly after suspending, results might be different if the device is suspended for a longer time, so it\u0027s probably safer to double-prepare always until there is a proper fix.",
+      "parentUuid": "0c3bae8f_547561e3",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 7
+      },
+      "revId": "880bd37c8dbc6b01f4ee3653a8edce76564aea07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
