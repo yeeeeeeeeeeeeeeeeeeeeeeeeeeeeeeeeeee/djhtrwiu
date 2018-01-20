@@ -46,6 +46,30 @@
       "revId": "da32bf9f80c750cda20e33c31ca2eea3a87a51cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56560230_54b7fbbe",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-20T00:52:24Z",
+      "side": 1,
+      "message": "\u003e I\u0027ll upload that instead, and see how things go.\n\nCL:877404",
+      "parentUuid": "7329d633_c4a80fbc",
+      "range": {
+        "startLine": 847,
+        "startChar": 11,
+        "endLine": 847,
+        "endChar": 37
+      },
+      "revId": "da32bf9f80c750cda20e33c31ca2eea3a87a51cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
