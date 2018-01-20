@@ -22,6 +22,30 @@
       "revId": "da32bf9f80c750cda20e33c31ca2eea3a87a51cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7329d633_c4a80fbc",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-01-20T00:28:30Z",
+      "side": 1,
+      "message": "This seems to work equally well as this entire patch series.\n\nI\u0027ll upload that instead, and see how things go.\n\ndiff --git a/drivers/usb/dwc3/dwc3-rockchip.c b/drivers/usb/dwc3/dwc3-rockchip.c\nindex cfcbf99a98f0..dc2ee3487df4 100644\n--- a/drivers/usb/dwc3/dwc3-rockchip.c\n+++ b/drivers/usb/dwc3/dwc3-rockchip.c\n@@ -383,6 +383,9 @@ static int dwc3_rockchip_resume(struct device *dev)\n {\n \tstruct dwc3_rockchip *rockchip \u003d dev_get_drvdata(dev);\n \n+\treset_control_assert(rockchip-\u003eotg_rst);\n+\treset_control_deassert(rockchip-\u003eotg_rst);\n+\n \trockchip-\u003esuspended \u003d false;\n \n \tif (rockchip-\u003eedev)",
+      "parentUuid": "58f2ccf6_8cf8166c",
+      "range": {
+        "startLine": 847,
+        "startChar": 11,
+        "endLine": 847,
+        "endChar": 37
+      },
+      "revId": "da32bf9f80c750cda20e33c31ca2eea3a87a51cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
