@@ -70,6 +70,30 @@
       "revId": "da32bf9f80c750cda20e33c31ca2eea3a87a51cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81849f66_3230202e",
+        "filename": "drivers/phy/phy-rockchip-typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1120711
+      },
+      "writtenOn": "2018-01-22T09:59:17Z",
+      "side": 1,
+      "message": "Yes，I agree with you.\nIt\u0027s a good idear to do otg rst in dwc3_rockchip_resume. And I have talked with Huang Lin， he will do stress test with this patch CL:877404.",
+      "parentUuid": "56560230_54b7fbbe",
+      "range": {
+        "startLine": 847,
+        "startChar": 11,
+        "endLine": 847,
+        "endChar": 37
+      },
+      "revId": "da32bf9f80c750cda20e33c31ca2eea3a87a51cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
