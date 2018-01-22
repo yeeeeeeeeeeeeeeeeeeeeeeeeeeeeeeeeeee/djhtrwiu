@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33a5cc76_f03c7bd3",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1002124
+      },
+      "writtenOn": "2018-01-22T21:22:35Z",
+      "side": 1,
+      "message": "Does the did change when in emmc mode? Also, if this device can\u0027t use this driver why was it in the probe table to begin with? And what does this bayhubtech driver do? Is the driver a standalone implementation of sdhci/emmc? And not using the generic drivers?",
+      "revId": "6889d4904753c2eaeb43ccf843cbfa7bfc3b5dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
