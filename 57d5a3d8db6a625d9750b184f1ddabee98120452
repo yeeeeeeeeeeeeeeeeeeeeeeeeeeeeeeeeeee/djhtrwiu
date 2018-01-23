@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "a8d50c9b_0a7153c5",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-01-23T23:35:19Z",
+      "side": 1,
+      "message": "Can we add a feature bit to register only when an ec is aware of a secondary battery.",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8945842b_b3748b83",
         "filename": "drivers/power/cros_battery.c",
         "patchSetId": 1
