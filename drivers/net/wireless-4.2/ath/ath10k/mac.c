@@ -3871,6 +3871,12 @@ u32 ath10k_atf_update_airtime(struct ath10k *ar, struct ieee80211_txq *txq,
 				/ txq->sta->last_tx_bitrate;
 	} else {
 		overhead = IEEE80211_ATF_OVERHEAD;
+		/* This is mostly for throttle excessive BC/MC frames, and the
+		 * airtime/rate doesn't need be excat. Airtime of BC/MC frames
+		 * in 2G get some discount, which helps prevent very low rate
+		 * frames from being blocked for too long.
+		 */
+		airtime = (skb->len * 8 * (1000 / 100)) / 60; /* 6M */
 	}
 
 	airtime += overhead;
