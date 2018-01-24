@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0cc6eb2b_b950e8de",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Well, in all fairness, that\u0027s what cros_ec_usb_pd_charger_register does (not upstream), and cros_ec_sensors_register (upstream 5668bfdd90cd7) do: print an error message and do nothing with it.",
+      "parentUuid": "2c980b6b_629c7e0c",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a8d50c9b_0a7153c5",
         "filename": "drivers/platform/chrome/cros_ec_dev.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2018-01-23T23:35:19Z",
       "side": 1,
       "message": "Can we add a feature bit to register only when an ec is aware of a secondary battery.",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76b8055b_050aa1ae",
+        "filename": "drivers/platform/chrome/cros_ec_dev.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Agree it\u0027d be a little cleaner to add a feature bit.",
+      "parentUuid": "a8d50c9b_0a7153c5",
       "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ae08d30a_17bb488a",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8945842b_b3748b83",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99af3559_a6b36106",
         "filename": "drivers/power/cros_battery.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2018-01-23T16:32:56Z",
       "side": 1,
       "message": "!\u003d 0 is unnecessary",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "640c5e52_091e0570",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99af3559_a6b36106",
       "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "f0723dd7_b589090f",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9507013b_2493413c",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e15797b_21f507f1",
         "filename": "drivers/power/cros_battery.c",
         "patchSetId": 1
@@ -98,6 +188,24 @@
       "writtenOn": "2018-01-23T16:32:56Z",
       "side": 1,
       "message": "The flag is only used to control the message here. I would suggest to move the message to the calling code instead.",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b318de54_49706fbb",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e15797b_21f507f1",
       "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "79ac8429_f2da4898",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9600e5ee_099b3108",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d82fe60b_12f25638",
         "filename": "drivers/power/cros_battery.c",
         "patchSetId": 1
@@ -132,6 +258,24 @@
       "writtenOn": "2018-01-23T16:32:56Z",
       "side": 1,
       "message": "This can create a double error message.",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d57cd6a4_0d2ae0f2",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Right. I only kept this one.",
+      "parentUuid": "d82fe60b_12f25638",
       "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "1cca3df2_6c61d40b",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53d59cc1_94cbdc9a",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5644a69f_7c6e499b",
         "filename": "drivers/power/cros_battery.c",
         "patchSetId": 1
@@ -166,6 +328,24 @@
       "writtenOn": "2018-01-23T16:32:56Z",
       "side": 1,
       "message": "Why not use the devm function ?",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20b2f431_94f8f8f2",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5644a69f_7c6e499b",
       "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "e1223f13_1eb4b990",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Right, it\u0027ll print out the error on all systems. After adding the feature bit this will only be printed if there is supposed to be a second battery.",
+      "parentUuid": "0192e6c2_4d84d654",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7961a89_eaf6c7ee",
         "filename": "drivers/power/cros_battery.c",
         "patchSetId": 1
@@ -200,6 +398,24 @@
       "writtenOn": "2018-01-23T16:32:56Z",
       "side": 1,
       "message": "This traceback is quite useless. Worse, since ChromeOS is set to crash on warnings, it will result in a reboot. While running out of memory is severe, it seems extreme to cause a system reboot because of it.",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f602a8a_6db539d8",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7961a89_eaf6c7ee",
       "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -223,6 +439,24 @@
     },
     {
       "key": {
+        "uuid": "bbf9ee2a_c37e1cee",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Right, actually the whole block is not needed if we use devm_ functions everywhere.",
+      "parentUuid": "441fceb2_7944caff",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e581de3_5ca4da3c",
         "filename": "drivers/power/cros_battery.c",
         "patchSetId": 1
@@ -234,6 +468,24 @@
       "writtenOn": "2018-01-23T16:32:56Z",
       "side": 1,
       "message": "What is the point of using devm_kzalloc() it you use devm_kfree anyway ?",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "090235be_e9308b69",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e581de3_5ca4da3c",
       "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -257,6 +509,24 @@
     },
     {
       "key": {
+        "uuid": "0ea837e7_9d1249e2",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55ca0211_34e7456c",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8b745b_b7235ec3",
         "filename": "drivers/power/cros_battery.c",
         "patchSetId": 1
@@ -268,6 +538,24 @@
       "writtenOn": "2018-01-23T16:32:56Z",
       "side": 1,
       "message": "Unnecesarry",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "483ec9ef_a2b27b17",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba8b745b_b7235ec3",
       "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -291,6 +579,24 @@
     },
     {
       "key": {
+        "uuid": "62e9e66f_5c7a101d",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done.\n\nSame thing, the whole function is useless now.",
+      "parentUuid": "305536fe_e530ac86",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0541333d_a0f8a770",
         "filename": "drivers/power/cros_battery.c",
         "patchSetId": 1
@@ -305,6 +611,24 @@
       "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc281d4_8c5e26bb",
+        "filename": "drivers/power/cros_battery.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-01-24T06:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0541333d_a0f8a770",
+      "revId": "57d5a3d8db6a625d9750b184f1ddabee98120452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
