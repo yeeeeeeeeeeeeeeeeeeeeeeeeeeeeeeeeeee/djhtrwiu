@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef31bef4_c8694726",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-01-26T23:32:04Z",
+      "side": 1,
+      "message": "I would have stuck the Conflicts: line here for the Makefile conflict.",
+      "revId": "a814dcc325b193c7bef1e0d5f62d0c6041294f76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
