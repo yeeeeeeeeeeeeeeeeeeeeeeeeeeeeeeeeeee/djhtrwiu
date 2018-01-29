@@ -2659,21 +2659,29 @@ static int hub_port_wait_reset(struct usb_hub *hub, int port1,
 	u16 portchange;
 	u32 ext_portstatus = 0;
 
+        dev_warn(&hub->ports[port1-1]->dev, "MAO: entered hub_port_wait_reset\n");
+
 	for (delay_time = 0;
 			delay_time < HUB_RESET_TIMEOUT;
 			delay_time += delay) {
+		dev_warn(&hub->ports[port1-1]->dev, "MAO: before delay = %u, delay_time = %d\n", delay, delay_time);
 		/* wait to give the device a chance to reset */
 		msleep(delay);
 
+		dev_warn(&hub->ports[port1-1]->dev, "MAO: before read port status\n");
 		/* read and decode port status */
-		if (hub_is_superspeedplus(hub->hdev))
+		if (hub_is_superspeedplus(hub->hdev)) {
+			dev_warn(&hub->ports[port1-1]->dev, "MAO: before hub_ext_port_status\n");
 			ret = hub_ext_port_status(hub, port1,
 						  HUB_EXT_PORT_STATUS,
 						  &portstatus, &portchange,
 						  &ext_portstatus);
-		else
+		} else {
+			dev_warn(&hub->ports[port1-1]->dev, "MAO: before hub_port_status\n");
 			ret = hub_port_status(hub, port1, &portstatus,
 					      &portchange);
+		}
+		dev_warn(&hub->ports[port1-1]->dev, "MAO: ret = %d\n", ret);
 		if (ret < 0)
 			return ret;
 
@@ -2684,6 +2692,7 @@ static int hub_port_wait_reset(struct usb_hub *hub, int port1,
 		 * to re-establish a connection after the reset is complete,
 		 * so also wait for the connection to be re-established.
 		 */
+		dev_warn(&hub->ports[port1-1]->dev, "MAO: portstatus = 0x%x (A)\n", portstatus);
 		if (!(portstatus & USB_PORT_STAT_RESET) &&
 		    (portstatus & USB_PORT_STAT_CONNECTION))
 			break;
@@ -2692,7 +2701,7 @@ static int hub_port_wait_reset(struct usb_hub *hub, int port1,
 		if (delay_time >= 2 * HUB_SHORT_RESET_TIME)
 			delay = HUB_LONG_RESET_TIME;
 
-		dev_dbg(&hub->ports[port1 - 1]->dev,
+		dev_warn(&hub->ports[port1 - 1]->dev,
 				"not %sreset yet, waiting %dms\n",
 				warm ? "warm " : "", delay);
 	}
@@ -2703,6 +2712,7 @@ static int hub_port_wait_reset(struct usb_hub *hub, int port1,
 	if (hub_port_warm_reset_required(hub, port1, portstatus))
 		return -ENOTCONN;
 
+	dev_warn(&hub->ports[port1-1]->dev, "MAO: portstatus = 0x%x (B)\n", portstatus);
 	/* Device went away? */
 	if (!(portstatus & USB_PORT_STAT_CONNECTION))
 		return -ENOTCONN;
@@ -2718,6 +2728,7 @@ static int hub_port_wait_reset(struct usb_hub *hub, int port1,
 		return -EAGAIN;
 	}
 
+	dev_warn(&hub->ports[port1-1]->dev, "MAO: portstatus = 0x%x (C)\n", portstatus);
 	if (!(portstatus & USB_PORT_STAT_ENABLE))
 		return -EBUSY;
 
@@ -2749,6 +2760,8 @@ static int hub_port_reset(struct usb_hub *hub, int port1,
 	u16 portchange, portstatus;
 	struct usb_port *port_dev = hub->ports[port1 - 1];
 
+	dev_warn(&port_dev->dev, "MAO: entered hub_port_reset\n");
+
 	if (!hub_is_superspeed(hub->hdev)) {
 		if (warm) {
 			dev_err(hub->intfdev, "only USB3 hub support "
@@ -2772,7 +2785,10 @@ static int hub_port_reset(struct usb_hub *hub, int port1,
 	clear_bit(port1, hub->warm_reset_bits);
 
 	/* Reset the port */
+	dev_warn(&port_dev->dev, "MAO: try to reset\n");
 	for (i = 0; i < PORT_RESET_TRIES; i++) {
+		dev_warn(&port_dev->dev, "MAO: iteration = %d/%d\n", i+1, PORT_RESET_TRIES);
+		dev_warn(&port_dev->dev, "MAO: before set_port_feature\n");
 		status = set_port_feature(hub->hdev, port1, (warm ?
 					USB_PORT_FEAT_BH_PORT_RESET :
 					USB_PORT_FEAT_RESET));
@@ -2783,26 +2799,31 @@ static int hub_port_reset(struct usb_hub *hub, int port1,
 					"cannot %sreset (err = %d)\n",
 					warm ? "warm " : "", status);
 		} else {
+			dev_warn(&port_dev->dev, "MAO: before hub_port_wait_reset\n");
 			status = hub_port_wait_reset(hub, port1, udev, delay,
 								warm);
 			if (status && status != -ENOTCONN && status != -ENODEV)
-				dev_dbg(hub->intfdev,
+				dev_warn(hub->intfdev,
 						"port_wait_reset: err = %d\n",
 						status);
 		}
 
 		/* Check for disconnect or reset */
 		if (status == 0 || status == -ENOTCONN || status == -ENODEV) {
+			dev_warn(&port_dev->dev, "MAO: before usb_clear_port_feature 01\n");
 			usb_clear_port_feature(hub->hdev, port1,
 					USB_PORT_FEAT_C_RESET);
 
 			if (!hub_is_superspeed(hub->hdev))
 				goto done;
 
+			dev_warn(&port_dev->dev, "MAO: before usb_clear_port_feature 02\n");
 			usb_clear_port_feature(hub->hdev, port1,
 					USB_PORT_FEAT_C_BH_PORT_RESET);
+			dev_warn(&port_dev->dev, "MAO: before usb_clear_port_feature 03\n");
 			usb_clear_port_feature(hub->hdev, port1,
 					USB_PORT_FEAT_C_PORT_LINK_STATE);
+			dev_warn(&port_dev->dev, "MAO: before usb_clear_port_feature 04\n");
 			usb_clear_port_feature(hub->hdev, port1,
 					USB_PORT_FEAT_C_CONNECTION);
 
@@ -2834,6 +2855,7 @@ static int hub_port_reset(struct usb_hub *hub, int port1,
 				warm ? "warm " : "");
 		delay = HUB_LONG_RESET_TIME;
 	}
+	dev_warn(&port_dev->dev, "MAO: stop trying\n");
 
 	dev_err(&port_dev->dev, "Cannot enable. Maybe the USB cable is bad?\n");
 
@@ -4360,6 +4382,8 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 	const char		*speed;
 	int			devnum = udev->devnum;
 
+	dev_warn(&udev->dev, "MAO: entered hub_port_init\n");
+
 	/* root hub ports have a slightly longer reset period
 	 * (from USB 2.0 spec, section 7.1.7.5)
 	 */
@@ -4378,6 +4402,7 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 
 	/* Reset the device; full speed may morph to high speed */
 	/* FIXME a USB 2.0 device may morph into SuperSpeed on reset. */
+	dev_warn(&udev->dev, "MAO: hub_port_reset A\n");
 	retval = hub_port_reset(hub, port1, udev, delay, false);
 	if (retval < 0)		/* error or disconnect */
 		goto fail;
@@ -4519,6 +4544,7 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 					buf->bMaxPacketSize0;
 			kfree(buf);
 
+			dev_warn(&udev->dev, "MAO: hub_port_reset B\n");
 			retval = hub_port_reset(hub, port1, udev, delay, false);
 			if (retval < 0)		/* error or disconnect */
 				goto fail;
@@ -4604,6 +4630,7 @@ hub_port_init(struct usb_hub *hub, struct usb_device *udev, int port1,
 			(le16_to_cpu(udev->descriptor.bcdUSB) < 0x0300)) {
 		dev_err(&udev->dev, "got a wrong device descriptor, "
 				"warm reset device\n");
+		dev_warn(&udev->dev, "MAO: hub_port_reset C\n");
 		hub_port_reset(hub, port1, udev,
 				HUB_BH_RESET_TIME, true);
 		retval = -EINVAL;
@@ -5111,6 +5138,7 @@ static void port_event(struct usb_hub *hub, int port1)
 		dev_dbg(&port_dev->dev, "do warm reset\n");
 		if (!udev || !(portstatus & USB_PORT_STAT_CONNECTION)
 				|| udev->state == USB_STATE_NOTATTACHED) {
+			dev_warn(&udev->dev, "MAO: hub_port_reset D\n");
 			if (hub_port_reset(hub, port1, NULL,
 					HUB_BH_RESET_TIME, true) < 0)
 				hub_port_disable(hub, port1, 1);
