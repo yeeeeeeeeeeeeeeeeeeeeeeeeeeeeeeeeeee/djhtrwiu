@@ -177,6 +177,17 @@ static struct snd_soc_dai_link cz_dai_7219_98357[] = {
 				| SND_SOC_DAIFMT_CBM_CFM,
 		.dpcm_playback = 1,
 	},
+	{
+		.name = "dmic",
+		.stream_name = "DMIC Capture",
+		.platform_name = "acp_audio_dma.0.auto",
+		.cpu_dai_name = "designware-i2s.2.auto",
+		.codec_dai_name = "adau7002-hifi",
+		.codec_name = "ADAU7002:00",
+		.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_NB_NF
+				| SND_SOC_DAIFMT_CBM_CFM,
+		.dpcm_capture = 1,
+	},
 };
 
 static const struct snd_soc_dapm_widget cz_widgets[] = {
@@ -191,7 +202,7 @@ static const struct snd_soc_dapm_route cz_audio_route[] = {
 	{"Headphones", NULL, "HPR"},
 	{"MIC", NULL, "Headset Mic"},
 	{"Speakers", NULL, "Speaker"},
-	{"DMIC", NULL, "Int Mic"},
+	{"PDM_DAT", NULL, "Int Mic"},
 };
 
 static const struct snd_kcontrol_new cz_mc_controls[] = {
