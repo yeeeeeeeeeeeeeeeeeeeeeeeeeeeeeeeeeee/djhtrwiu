@@ -45,6 +45,7 @@ static struct snd_soc_jack cz_jack;
 static int cz_da7219_hw_params(struct snd_pcm_substream *substream,
 			     struct snd_pcm_hw_params *params)
 {
+#if 0
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct snd_soc_dai *codec_dai = rtd->codec_dai;
 	unsigned int pll_rate;
@@ -61,6 +62,9 @@ static int cz_da7219_hw_params(struct snd_pcm_substream *substream,
 	}
 
 	return ret;
+#else
+	return 0;
+#endif
 }
 
 static int cz_da7219_init(struct snd_soc_pcm_runtime *rtd)
@@ -76,6 +80,13 @@ static int cz_da7219_init(struct snd_soc_pcm_runtime *rtd)
 				     CZ_PLAT_CLK, SND_SOC_CLOCK_IN);
 	if (ret < 0) {
 		dev_err(rtd->dev, "can't set codec sysclk: %d\n", ret);
+		return ret;
+	}
+
+	ret = snd_soc_dai_set_pll(codec_dai, 0, DA7219_SYSCLK_PLL,
+				  CZ_PLAT_CLK, 24576000/*DA7219_PLL_FREQ_OUT_98304*/);
+	if (ret < 0) {
+		dev_err(rtd->dev, "can't set codec pll: %d\n", ret);
 		return ret;
 	}
 

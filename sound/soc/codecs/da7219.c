@@ -1250,6 +1250,14 @@ static int da7219_set_dai_pll(struct snd_soc_dai *codec_dai, int pll_id,
 
 	mutex_lock(&da7219->pll_lock);
 	ret = da7219_set_pll(codec, source, fout);
+
+	/* Enable DAI clks for master mode */
+	snd_soc_update_bits(codec, DA7219_DAI_CLK_MODE,
+				    DA7219_DAI_CLK_EN_MASK,
+				    DA7219_DAI_CLK_EN_MASK);
+		/* PC synchronised to DAI */
+	snd_soc_update_bits(codec, DA7219_PC_COUNT,
+			    DA7219_PC_FREERUN_MASK, 0);
 	mutex_unlock(&da7219->pll_lock);
 
 	return ret;
