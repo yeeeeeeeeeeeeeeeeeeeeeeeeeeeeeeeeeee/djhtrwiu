@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fa373a7_602a3e6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-30T04:04:51Z",
+      "side": 1,
+      "message": "Please keep the whole original patch description from the list, including the Signed-off-by and other tags posted there.\n\nThen, in the directly following line, please add a link to the kernel.org patchwork, in the following format:\n(am from https://patchwork.kernel.org/patch/XXXXXXX/)",
+      "revId": "2b1968cca0828276dfb7ad9c49b9a7f12928cfe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b39e308b_73ae09b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-01-30T04:04:51Z",
+      "side": 1,
+      "message": "Then, with the above comment addressed, there is no need to duplicate any signed-off-by tags already present in the original patch here.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 51
+      },
+      "revId": "2b1968cca0828276dfb7ad9c49b9a7f12928cfe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
