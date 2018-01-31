@@ -35,6 +35,10 @@
 	status = "ok";
 };
 
+&sdhc2 {
+	status = "ok";
+};
+
 &dsi_dual_nt35597_truly_video {
 	qcom,panel-supply-entries = <&dsi_panel_pwr_supply>;
 	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_wled";

@@ -726,9 +726,7 @@ int mmc_sd_get_cid(struct mmc_host *host, u32 ocr, u32 *cid, u32 *rocr)
 	int err;
 	u32 max_current;
 	int retries = 10;
-	u32 pocr = ocr;
 
-try_again:
 	if (!retries) {
 		ocr &= ~SD_OCR_S18R;
 		pr_warn("%s: Skipping voltage switch\n", mmc_hostname(host));
@@ -778,6 +776,13 @@ try_again:
 	 */
 	if (!mmc_host_is_spi(host) && rocr &&
 	   ((*rocr & 0x41000000) == 0x41000000)) {
+
+/*
+ * The voltage switch to 1.8V doesn't seem to work, and results in
+ * a card busy error afterwards.
+ */
+
+#ifdef NOPE
 		err = mmc_set_uhs_voltage(host, pocr);
 		if (err == -EAGAIN) {
 			retries--;
@@ -786,6 +791,7 @@ try_again:
 			retries = 0;
 			goto try_again;
 		}
+#endif
 	}
 
 	err = mmc_send_cid(host, cid);
