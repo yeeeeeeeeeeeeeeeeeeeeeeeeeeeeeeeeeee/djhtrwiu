@@ -343,9 +343,13 @@ static void _sde_debugfs_destroy(struct sde_kms *sde_kms)
 
 static int sde_kms_enable_vblank(struct msm_kms *kms, struct drm_crtc *crtc)
 {
+	int ret;
+
 	pm_runtime_get_sync(crtc->dev->dev);
-	return sde_crtc_vblank(crtc, true);
+	ret = sde_crtc_vblank(crtc, true);
 	pm_runtime_put_sync(crtc->dev->dev);
+
+	return ret;
 }
 
 static void sde_kms_disable_vblank(struct msm_kms *kms, struct drm_crtc *crtc)
