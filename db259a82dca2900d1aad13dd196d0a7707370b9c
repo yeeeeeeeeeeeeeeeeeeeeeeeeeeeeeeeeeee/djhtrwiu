@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6d51a36_1673e9c6",
+        "filename": "drivers/cpufreq/amd_freq_sensitivity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-02-01T23:32:08Z",
+      "side": 1,
+      "message": "Please add the commit message comment here to the code.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "db259a82dca2900d1aad13dd196d0a7707370b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
