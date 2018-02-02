@@ -351,8 +351,6 @@ static void cros_ec_ring_handler(struct cros_ec_sensors_ring_state *state)
 				if (older_unprocess_out->sensor_id != i)
 					continue;
 				older_timestamp += time_period;
-				older_unprocess_out->timestamp =
-					older_timestamp;
 			}
 			count = 1;
 			/* The next_out sample has a valid timestamp, skip. */
