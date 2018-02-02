@@ -30,6 +30,7 @@
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/module.h>
+#include <linux/sort.h>
 #include <linux/slab.h>
 #include <linux/platform_device.h>
 
@@ -116,6 +117,84 @@ static int cros_ec_ring_fifo_toggle(struct cros_ec_sensors_ring_state *state,
 }
 
 /*
+ * dx[n] = x[n-1] - x[n]
+ * dy[n] = x[n-1] - x[n]
+ * m[n] = dy[n] / dx[n]
+ * median_m = median(m[n-k:n])
+ * error[i] = y[n-i] - median_m * x[n-i] //this should be y-intercept, as if its m was the median
+ * median_error = median(error[:k])
+ * yp[n] = median_m * x + median_error
+ */
+
+#define M_PRECISION 10000000
+#define TS_HISTORY_SIZE 60
+
+s64 x_history[TS_HISTORY_SIZE] = {};
+s64 y_history[TS_HISTORY_SIZE] = {};
+s64 m_history[TS_HISTORY_SIZE] = {}; //stored as *M_PRECISION
+
+//takes in new m, returns filtered m
+void cros_ec_ring_ts_add_history(s64 new_x, s64 new_y, s64 new_m) {
+	// move everything over
+	for (int i = (TS_HISTORY_SIZE - 1); i >= 1 ; i--) {
+		x_history[i] = x_history[i-1];
+		y_history[i] = y_history[i-1];
+		m_history[i] = m_history[i-1];
+	}
+	x_history[0] = new_x;
+	y_history[0] = new_y;
+	m_history[0] = new_m;
+}
+
+int cros_ec_ring_ts_cmp(const void *a, const void *b) {
+	return *(s64 *)a < *(s64 *)b ? -1 : 1;
+}
+
+s64 cros_ec_ring_ts_median(s64 *array) {
+	s64 sorted_array[TS_HISTORY_SIZE];
+	memcpy(sorted_array, array, sizeof(sorted_array));
+	sort(sorted_array, TS_HISTORY_SIZE, sizeof(s64), cros_ec_ring_ts_cmp, 0);
+	return sorted_array[TS_HISTORY_SIZE / 2];
+}
+
+s64 expected_c; //TODO: remove
+
+s64 cros_ec_ring_ts_filter(s64 c, s64 b, s64 a) {
+	//todo a is not used yet
+
+	s64 x, y;
+	s64 dx, dy;
+	s64 m; //stored as *M_PRECISION
+	s64 median_m;
+	s64 error[TS_HISTORY_SIZE];
+	s64 median_error;
+	s64 yp;
+
+	x = b / 1000;
+	y = c - b;
+
+	dx = x_history[0] - x;
+	if (dx == 0)
+		goto past_add_history;
+	dy = y_history[0] - y;
+	m = (dy * M_PRECISION) / dx;
+
+	cros_ec_ring_ts_add_history(x, y, m);
+past_add_history:
+
+	median_m = cros_ec_ring_ts_median(m_history);
+	for (int i = 0; i < TS_HISTORY_SIZE; i++) {
+		error[i] = y_history[i] - median_m * x_history[i] / M_PRECISION;
+	}
+	median_error = cros_ec_ring_ts_median(error);
+
+	yp = median_m * x / M_PRECISION + median_error;
+	expected_c = yp + b;
+
+	return median_m * (a / 1000) / M_PRECISION + median_error + a;
+}
+
+/*
  * cros_ec_ring_process_event: process one EC FIFO event
  *
  * Process one EC event, add it in the ring if necessary.
@@ -137,17 +216,22 @@ static bool cros_ec_ring_process_event(
 {
 	int axis;
 	s64 new_timestamp;
+	s64 a, b, c;
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_TIMESTAMP) {
-		new_timestamp = fifo_timestamp -
-			((s64)fifo_info->info.timestamp * 1000) +
-			((s64)in->timestamp * 1000);
+		a = ((s64)in->timestamp * 1000);
+		b = ((s64)fifo_info->info.timestamp * 1000);
+		c = fifo_timestamp;
+		new_timestamp = cros_ec_ring_ts_filter(c, b, a);
+// 		printk("process_event, c=%lld c_exp=%lld a'=%lld b=%lld a=%lld ", c, expected_c, new_timestamp, b/1000, a/1000);
 		/*
 		 * The timestamp can be stale if we had to use the fifo
 		 * info timestamp.
 		 */
 		if (new_timestamp - *current_timestamp > 0)
 			*current_timestamp = new_timestamp;
+	} else {
+// 		printk("sensor(%d)\n", in->sensor_num);
 	}
 
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_FLUSH) {
