@@ -874,9 +874,6 @@ static int rockchip_usb3_phy_power_on(struct phy *phy)
 			goto unlock_ret;
 	}
 
-	/* enable usb3 host */
-	tcphy_cfg_usb3_to_usb2_only(tcphy, false);
-
 	/* wait TCPHY for pipe ready */
 	for (timeout = 0; timeout < 100; timeout++) {
 		regmap_read(tcphy->grf_regs, reg->offset, &val);
@@ -893,6 +890,10 @@ static int rockchip_usb3_phy_power_on(struct phy *phy)
 	ret = -ETIMEDOUT;
 
 unlock_ret:
+
+	/* enable usb3 host */
+	tcphy_cfg_usb3_to_usb2_only(tcphy, false);
+
 	mutex_unlock(&tcphy->lock);
 	return ret;
 }
