@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e567efd_66a48e66",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-02-06T23:30:42Z",
+      "side": 1,
+      "message": "Just realized that we need to put this atop CL:905384, so rebased this series atop that.",
+      "range": {
+        "startLine": 178,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 24
+      },
+      "revId": "ec220735c8bc3b75fbf5d07739edef6d425fa67d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
