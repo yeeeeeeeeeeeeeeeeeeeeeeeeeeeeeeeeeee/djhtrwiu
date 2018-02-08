@@ -61,6 +61,7 @@ typedef asmlinkage long (*ti_sys_call_ptr_t)(unsigned long, unsigned long,
 
 struct thread_info {
 	unsigned long		flags;		/* low level flags */
+<<<<<<< HEAD   (5c5f65 Revert "CHROMIUM: Revert "objtool: Allow alternatives to be )
 #ifdef CONFIG_ALT_SYSCALL
 	/*
 	 * This uses nr_syscalls instead of nr_syscall_max because we want
@@ -75,6 +76,9 @@ struct thread_info {
 	const ti_sys_call_ptr_t	*ia32_sys_call_table;
 # endif
 #endif
+=======
+	u32			status;		/* thread synchronous flags */
+>>>>>>> BRANCH (81d0cc Linux 4.14.18)
 };
 
 #ifdef CONFIG_ALT_SYSCALL
@@ -258,7 +262,7 @@ static inline int arch_within_stack_frames(const void * const stack,
 #define in_ia32_syscall() true
 #else
 #define in_ia32_syscall() (IS_ENABLED(CONFIG_IA32_EMULATION) && \
-			   current->thread.status & TS_COMPAT)
+			   current_thread_info()->status & TS_COMPAT)
 #endif
 
 /*
