@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bbeb6d0_abacf222",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-09T20:54:24Z",
+      "side": 1,
+      "message": "purge HCI TX and command queues when receiving Hw error event",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "6145205164af184a3c366b1418110497dd341e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85ba7f18_c01dc1c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-09T20:54:24Z",
+      "side": 1,
+      "message": "Please have two paragraphs, one describes the error causing by the queued HCI command and the other one describes the solution taken in this patch.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 74
+      },
+      "revId": "6145205164af184a3c366b1418110497dd341e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97a14c26_1e36aee7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-09T20:54:24Z",
+      "side": 1,
+      "message": "Please add BUG and TEST sections. In the TEST section, please describe the test steps.",
+      "revId": "6145205164af184a3c366b1418110497dd341e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18fb50d0_e59540dd",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3190,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-09T20:54:24Z",
+      "side": 1,
+      "message": "This should be hci_req_sync_lock and hci_req_sync_unlock below.",
+      "range": {
+        "startLine": 3190,
+        "startChar": 1,
+        "endLine": 3190,
+        "endChar": 13
+      },
+      "revId": "6145205164af184a3c366b1418110497dd341e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e60e08d4_c2941712",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3190,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-09T20:54:24Z",
+      "side": 1,
+      "message": "nit: add a blink line below",
+      "range": {
+        "startLine": 3190,
+        "startChar": 0,
+        "endLine": 3190,
+        "endChar": 20
+      },
+      "revId": "6145205164af184a3c366b1418110497dd341e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bfc89a6_c19d53ce",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3191,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-09T20:54:24Z",
+      "side": 1,
+      "message": "Purge HCI TX queue and CMD queue",
+      "range": {
+        "startLine": 3191,
+        "startChar": 10,
+        "endLine": 3191,
+        "endChar": 30
+      },
+      "revId": "6145205164af184a3c366b1418110497dd341e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2847f8cb_0c9d294f",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-09T20:54:24Z",
+      "side": 1,
+      "message": "nit: add an blank line above",
+      "range": {
+        "startLine": 3196,
+        "startChar": 0,
+        "endLine": 3196,
+        "endChar": 22
+      },
+      "revId": "6145205164af184a3c366b1418110497dd341e33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
