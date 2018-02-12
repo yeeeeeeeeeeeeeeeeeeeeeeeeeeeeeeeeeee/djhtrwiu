@@ -4947,6 +4947,31 @@ static int ath10k_mac_set_txbf_conf(struct ath10k_vif *arvif)
 					 ar->wmi.vdev_param->txbf, value);
 }
 
+static int ath10k_mac_set_vdev_mcast_rate_params(struct ath10k_vif *arvif)
+{
+	struct ath10k *ar = arvif->ar;
+	u32 vdev_param;
+	int ret;
+	u8  mcast_rate = TX_OFDM_RATE_24_MBPS; /* Format defined in wmi.h */
+
+	vdev_param = ar->wmi.vdev_param->mcast_data_rate;
+	ret = ath10k_wmi_vdev_set_param(ar, arvif->vdev_id, vdev_param,
+					mcast_rate);
+	if (ret) {
+		ath10k_warn(ar, "%s 0x%02x: %d\n", __func__, mcast_rate, ret);
+		return ret;
+	}
+
+	vdev_param = ar->wmi.vdev_param->bcast_data_rate;
+	ret = ath10k_wmi_vdev_set_param(ar, arvif->vdev_id, vdev_param,
+					mcast_rate);
+	if (ret) {
+		ath10k_warn(ar, "%s 0x%02x: %d\n", __func__, mcast_rate, ret);
+		return ret;
+	}
+	return ret;
+}
+
 /*
  * TODO:
  * Figure out how to handle WMI_VDEV_SUBTYPE_P2P_DEVICE,
@@ -5288,6 +5313,9 @@ static int ath10k_add_interface(struct ieee80211_hw *hw,
 			goto err_peer_delete;
 		}
 	}
+
+	if (ieee80211_vif_is_mesh(arvif->vif))
+		ath10k_mac_set_vdev_mcast_rate_params(arvif);
 
 	mutex_unlock(&ar->conf_mutex);
 	return 0;
