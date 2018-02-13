@@ -43,8 +43,8 @@ static int chromiumos_security_sb_mount(const char *dev_name,
 
 		cmdline = printable_cmdline(current);
 		pr_notice("Mount path with symlinks prohibited - "
-			"pid=%d cmdline=%s\n",
-			task_pid_nr(current), cmdline);
+			"pid=%d cmdline=%s dev=%s type=%s path=%s\n",
+			task_pid_nr(current), cmdline, dev_name, type, path);
 		kfree(cmdline);
 		return -ELOOP;
 	}
