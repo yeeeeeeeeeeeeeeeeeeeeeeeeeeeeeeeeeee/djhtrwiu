@@ -345,6 +345,8 @@ static const struct pci_device_id mwifiex_ids[] = {
 
 MODULE_DEVICE_TABLE(pci, mwifiex_ids);
 
+static void mwifiex_pcie_card_reset(struct mwifiex_adapter *adapter);
+
 static void mwifiex_pcie_reset_notify(struct pci_dev *pdev, bool prepare)
 {
 	struct pcie_service_card *card = pci_get_drvdata(pdev);
@@ -380,6 +382,30 @@ static void mwifiex_pcie_reset_notify(struct pci_dev *pdev, bool prepare)
 		if (ret) {
 			dev_err(&pdev->dev, "reinit failed: %d\n", ret);
 			return;
+		}
+
+
+		/* Bugs in 88W8997 FW cause the FW to hang in suspend/resume
+		 * ... and then additionally fails to recover from the
+		 * "PCI Function Level Reset".  Banging the device on
+		 * the head immediately again appears to work.
+		 * See b/64074778 for more details.
+ 		 */
+		if (adapter->issued_pci_reset) {
+			adapter->issued_pci_reset = 0;
+		} else {
+			int rc = 0;
+
+			/* if the suspend hook was called, relax and
+			 * let it suspend
+			 */
+			if (!adapter->is_suspended) {
+				dev_err(&pdev->dev, "issueing 2cd PCI FLR.\n");
+
+				/* we got notified because a reset was issued */
+				adapter->issued_pci_reset = 1;
+				mwifiex_pcie_card_reset(adapter);
+			}
 		}
 	}
 	mwifiex_dbg(adapter, INFO, "%s, successful\n", __func__);
@@ -2750,14 +2776,23 @@ static void mwifiex_pcie_device_dump_work(struct mwifiex_adapter *adapter)
 	mwifiex_upload_device_dump(adapter, drv_info, drv_info_size);
 }
 
+
 static void mwifiex_pcie_card_reset_work(struct mwifiex_adapter *adapter)
 {
 	struct pcie_service_card *card = adapter->card;
+	struct pci_dev *pdev = card->dev;
+	int rc;
 
 	/* We can't afford to wait here; remove() might be waiting on us. If we
 	 * can't grab the device lock, maybe we'll get another chance later.
 	 */
-	pci_try_reset_function(card->dev);
+printk(KERN_ERR "mwifiex; calling pci RESET (is_suspended %d)\n", adapter->is_suspended);
+	rc = pci_reset_function(pdev);
+	if (rc == -EAGAIN && !adapter->is_suspended) {
+printk(KERN_ERR "pci_try_reset_function returned %d\n",rc);
+
+		mwifiex_pcie_card_reset(adapter);
+	}
 }
 
 static void mwifiex_pcie_work(struct work_struct *work)
@@ -2787,8 +2822,12 @@ static void mwifiex_pcie_card_reset(struct mwifiex_adapter *adapter)
 {
 	struct pcie_service_card *card = adapter->card;
 
-	if (!test_and_set_bit(MWIFIEX_IFACE_WORK_CARD_RESET, &card->work_flags))
+	if (!test_and_set_bit(MWIFIEX_IFACE_WORK_CARD_RESET, &card->work_flags)) {
+printk(KERN_ERR "mwifiex: scheduling RESET work\n");
 		schedule_work(&card->work);
+	} else {
+printk(KERN_ERR "mwifiex: RESET already scheduled\n");
+	}
 }
 
 static int mwifiex_pcie_alloc_buffers(struct mwifiex_adapter *adapter)
