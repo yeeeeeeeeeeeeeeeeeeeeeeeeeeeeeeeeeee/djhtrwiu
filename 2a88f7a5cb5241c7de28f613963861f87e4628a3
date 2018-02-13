@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6903ae85_9abcf401",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-02-13T05:57:16Z",
+      "side": 1,
+      "message": "Please always explain the purpose in commit messages. We don\u0027t want to land changes for no reason.",
+      "revId": "2a88f7a5cb5241c7de28f613963861f87e4628a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
