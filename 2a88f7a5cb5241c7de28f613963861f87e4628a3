@@ -16,6 +16,24 @@
       "revId": "2a88f7a5cb5241c7de28f613963861f87e4628a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2437507c_60c9f8b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132794
+      },
+      "writtenOn": "2018-02-13T07:54:40Z",
+      "side": 1,
+      "message": "The naming change was suggested by Sakari, updated the description based on my best knowledge, Sakari can clarify when he becomes available, thanks!!",
+      "parentUuid": "6903ae85_9abcf401",
+      "revId": "2a88f7a5cb5241c7de28f613963861f87e4628a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
