@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "1e857f2e_3e241158",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-02-14T22:46:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cbb9b0e4_23bdb64a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 6
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81eee446_9b5d28dd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
@@ -82,6 +106,30 @@
       "writtenOn": "2018-02-14T22:25:40Z",
       "side": 1,
       "message": "Why is it necessary to purge all pending commands? Why is it not possible to let the pending commands run?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ff2719b_19fc7c57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-02-14T22:46:36Z",
+      "side": 1,
+      "message": "Controller in bad state as notified as hw error.",
+      "parentUuid": "81eee446_9b5d28dd",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "6b8ad2dc_c94c0d4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-02-14T22:46:36Z",
+      "side": 1,
+      "message": "the number of cmd in queue change from time to time and based on host state.",
+      "parentUuid": "0a20b6fb_e22a86a4",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87e8a782_28c98afb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "8ad943f9_9fff9fe0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-02-14T22:46:36Z",
+      "side": 1,
+      "message": "RF Kill is the first command of Hw Error event hanndling",
+      "parentUuid": "87e8a782_28c98afb",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "372e4aa7_72cb8087",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
@@ -151,6 +247,30 @@
       "writtenOn": "2018-02-14T22:25:40Z",
       "side": 1,
       "message": "Why is this faster? Why is it necessary?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 73
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74eb9db4_c5617da0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-02-14T22:46:36Z",
+      "side": 1,
+      "message": "As we are not sending any command, no response and no delay,.",
+      "parentUuid": "372e4aa7_72cb8087",
       "range": {
         "startLine": 17,
         "startChar": 0,
