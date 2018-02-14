@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa0ac34f_96e6c5db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-14T18:51:47Z",
+      "side": 1,
+      "message": "queued",
+      "range": {
+        "startLine": 10,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "bbfcf686ae990296522f4bdb49fc2695bf9d6809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "262a9425_c0f8137c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-14T18:51:47Z",
+      "side": 1,
+      "message": "Host sends these queued cmd and tx before it handles the Hw error, and this can lead to irrecoverable state of the controller. The only way out is to power cycle.",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 13,
+        "endChar": 72
+      },
+      "revId": "bbfcf686ae990296522f4bdb49fc2695bf9d6809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5863e333_c367b420",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-14T18:51:47Z",
+      "side": 1,
+      "message": "There should not be any stack corruption at all. It is the controller looping in an unknown state.",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "bbfcf686ae990296522f4bdb49fc2695bf9d6809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b3a794c_dc3b8525",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-14T18:51:47Z",
+      "side": 1,
+      "message": "BUG\u003d\nTEST\u003d",
+      "revId": "bbfcf686ae990296522f4bdb49fc2695bf9d6809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
