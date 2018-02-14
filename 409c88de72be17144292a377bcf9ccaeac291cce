@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e034d0ef_2d344e43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:55:36Z",
+      "side": 1,
+      "message": "Please respond.",
+      "parentUuid": "2a556cd1_d48c4ab2",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbb9b0e4_23bdb64a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
@@ -95,6 +119,54 @@
     },
     {
       "key": {
+        "uuid": "11db48d0_3021c6df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:55:36Z",
+      "side": 1,
+      "message": "Please respond.",
+      "parentUuid": "02e211aa_b519a1e9",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14261d8b_4a746dc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:55:36Z",
+      "side": 1,
+      "message": "Hmm, I was hoping you could write a clearer sentence since I am having trouble understanding what you meant. Can you please address this comment instead of acknowledging it?",
+      "parentUuid": "1e857f2e_3e241158",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 6
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81eee446_9b5d28dd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
@@ -130,6 +202,30 @@
       "side": 1,
       "message": "Controller in bad state as notified as hw error.",
       "parentUuid": "81eee446_9b5d28dd",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff177574_8ce3c6de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:55:36Z",
+      "side": 1,
+      "message": "Why does this mean all pending commands should be cleared? Wouldn\u0027t clearing these commands mean they wouldn\u0027t be executed? Wouldn\u0027t this leave application-level code out of sync?",
+      "parentUuid": "3ff2719b_19fc7c57",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -189,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "1936677b_ff59728f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:55:36Z",
+      "side": 1,
+      "message": "In that case, can you rephrase this sentence? It reads as if you\u0027re implying this always happens in all BLE cases.",
+      "parentUuid": "6b8ad2dc_c94c0d4d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87e8a782_28c98afb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
@@ -224,6 +344,30 @@
       "side": 1,
       "message": "RF Kill is the first command of Hw Error event hanndling",
       "parentUuid": "87e8a782_28c98afb",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03f6ef46_3cab3dfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:55:36Z",
+      "side": 1,
+      "message": "Can you please rephrase this sentence?",
+      "parentUuid": "8ad943f9_9fff9fe0",
       "range": {
         "startLine": 15,
         "startChar": 16,
