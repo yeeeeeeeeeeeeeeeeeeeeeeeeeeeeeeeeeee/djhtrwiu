@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a556cd1_d48c4ab2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:25:40Z",
+      "side": 1,
+      "message": "Is this supposed to be \"cmd\"?",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb9b0e4_23bdb64a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:25:40Z",
+      "side": 1,
+      "message": "The controller \"shall throw\"? When would this occur? Can you rephrase this?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 6
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02e211aa_b519a1e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:25:40Z",
+      "side": 1,
+      "message": "s/received/is received/",
+      "range": {
+        "startLine": 10,
+        "startChar": 26,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81eee446_9b5d28dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:25:40Z",
+      "side": 1,
+      "message": "Why is it necessary to purge all pending commands? Why is it not possible to let the pending commands run?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a20b6fb_e22a86a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:25:40Z",
+      "side": 1,
+      "message": "Are you referring to BLE in general? Or are you specifically referring to Instant Tethering? Please explain.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e8a782_28c98afb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:25:40Z",
+      "side": 1,
+      "message": "Can you rewrite this sentence? I don\u0027t understand what it means in a grammatical sense.",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "372e4aa7_72cb8087",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:25:40Z",
+      "side": 1,
+      "message": "Why is this faster? Why is it necessary?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 73
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf54fafd_0720d19d",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3192,
+      "author": {
+        "id": 1001529
+      },
+      "writtenOn": "2018-02-14T22:25:40Z",
+      "side": 1,
+      "message": "Please provide a more descriptive message. Why is this purge occurring? What is its purpose? etc.",
+      "range": {
+        "startLine": 3192,
+        "startChar": 0,
+        "endLine": 3192,
+        "endChar": 39
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
