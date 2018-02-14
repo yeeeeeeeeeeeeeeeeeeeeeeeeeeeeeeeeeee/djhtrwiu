@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37c6fd21_9c58645a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2018-02-14T18:53:17Z",
+      "side": 1,
+      "message": "Please describe the observation on HCI traffics of before/after the fix.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "7b2dffad2c35f24eb215053e5c3d5f9c371870bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
