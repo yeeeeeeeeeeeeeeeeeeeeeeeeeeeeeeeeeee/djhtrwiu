@@ -39,6 +39,12 @@
 #define ZERO_KEY "\x00\x00\x00\x00\x00\x00\x00\x00" \
 		 "\x00\x00\x00\x00\x00\x00\x00\x00"
 
+/* Intel manufacturer ID  and specific events */
+#define MAUFACTURER_ID_INTEL      0x0002
+#define INTEL_EVT_FATAL_EXCEPTION 0x01
+#define INTEL_EVT_BOOT_UP         0x02
+#define INTEL_EVT_DEBUG_EXCEPTION 0x08
+
 /* Handle HCI Event packets */
 
 static void hci_cc_inquiry_cancel(struct hci_dev *hdev, struct sk_buff *skb)
@@ -3349,6 +3355,46 @@ static void hci_num_comp_blocks_evt(struct hci_dev *hdev, struct sk_buff *skb)
 	queue_work(hdev->workqueue, &hdev->tx_work);
 }
 
+static void hci_vendor_evt(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	u8 *evt_id = (void *)skb->data;
+	struct hci_ev_intel_exception *ex;
+	struct hci_ev_intel_boot_up *bu;
+
+	if (hdev->manufacturer == MAUFACTURER_ID_INTEL) {
+		BT_INFO("Manufacturer ID 0x%04X:", hdev->manufacturer);
+
+		switch (*evt_id) {
+		case INTEL_EVT_BOOT_UP:
+			if (skb->len != sizeof(*evt_id) +
+					sizeof(struct hci_ev_intel_boot_up)) {
+				BT_INFO("%s bad parameters", hdev->name);
+				return;
+			}
+			bu = (void *)(skb->data + sizeof(*evt_id));
+			BT_INFO("Evt ID:%02x - %02x %02X %02x %02x %02x %02x",
+				*evt_id, bu->default_padding,
+				bu->hci_cmd_packets, bu->source, bu->reset_type,
+				bu->reset_reason, bu->ddc_status);
+			break;
+		case INTEL_EVT_FATAL_EXCEPTION:
+		case INTEL_EVT_DEBUG_EXCEPTION:
+			if (skb->len != sizeof(*evt_id) +
+					sizeof(struct hci_ev_intel_exception)) {
+				BT_INFO("%s bad parameters", hdev->name);
+				return;
+			}
+			ex = (void *)(skb->data + sizeof(*evt_id));
+			BT_INFO("Evt ID:%02x - %04x %02x %02x", *evt_id,
+				ex->line_num, ex->module, ex->reason);
+			break;
+		default:
+			BT_ERR("Unknown Evt ID:%02x", *evt_id);
+			break;
+		}
+	}
+}
+
 static void hci_mode_change_evt(struct hci_dev *hdev, struct sk_buff *skb)
 {
 	struct hci_ev_mode_change *ev = (void *) skb->data;
@@ -5446,6 +5492,10 @@ void hci_event_packet(struct hci_dev *hdev, struct sk_buff *skb)
 
 	case HCI_EV_NUM_COMP_BLOCKS:
 		hci_num_comp_blocks_evt(hdev, skb);
+		break;
+
+	case HCI_EV_INTEL:
+		hci_vendor_evt(hdev, skb);
 		break;
 
 	default:
