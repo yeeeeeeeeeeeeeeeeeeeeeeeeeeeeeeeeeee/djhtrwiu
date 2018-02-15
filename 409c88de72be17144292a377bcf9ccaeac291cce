@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "8a49ef2a_688e95bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-02-15T05:32:08Z",
+      "side": 1,
+      "message": "BT controller is in bad state and unrecoverable hence Hardware Event generated and host framework in place to recover from Hw Error. \nWhen controller in Bad state (non functional)- no response guaranteed from controller. and possible errors for the each command from host are command disallowed or cmd-timeout. Hence it will not help host to recover, where as it will delay the recovery mechanism. \nIn the mean time controller resets the internal state machine if watchdog reset happen. hence its suggested to continue to continue recovery mechanism for Hw Error.",
+      "parentUuid": "14261d8b_4a746dc6",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 6
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81eee446_9b5d28dd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
@@ -309,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "7b8b0ed3_e16d159c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-02-15T05:32:08Z",
+      "side": 1,
+      "message": "this patch will flush/Purge the existing command queue irrespective of any usecase. 40-cmds in queue observed in Tethering usecase. this can happen if any use case need the Adv/scan very aggressively. And is not breaking the tethering app as recover form retry. \nHw Error event added in bad case scenario when controller is not recoverable, when FW debugging in progress and not to break the tethering apps. Also to note again HOST implementation of recovery from Hw error a generic solution that already in Linux kernel, applicable to all controller.",
+      "parentUuid": "1936677b_ff59728f",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87e8a782_28c98afb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 11
@@ -368,6 +416,30 @@
       "side": 1,
       "message": "Can you please rephrase this sentence?",
       "parentUuid": "8ad943f9_9fff9fe0",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 16,
+        "endChar": 37
+      },
+      "revId": "409c88de72be17144292a377bcf9ccaeac291cce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9dec6cf_cca8e7cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2018-02-15T05:32:08Z",
+      "side": 1,
+      "message": "Reset (Rf-kill) command is the first command from host, when host received the Hw Err event from  BT controller. HOST implementation of recovery from Hw error a generic solution that already in Linux kernel, applicable to all controller.",
+      "parentUuid": "03f6ef46_3cab3dfd",
       "range": {
         "startLine": 15,
         "startChar": 16,
