@@ -478,7 +478,7 @@ void sde_core_perf_crtc_update(struct drm_crtc *crtc,
 	u64 clk_rate = 0;
 	struct sde_crtc *sde_crtc;
 	struct sde_crtc_state *sde_cstate;
-	int ret, i;
+	int i;
 	struct msm_drm_private *priv;
 	struct sde_kms *kms;
 
