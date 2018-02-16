@@ -398,6 +398,7 @@ static int acp_hw_init(void *handle)
 	i2s_pdata[3].snd_rates = SNDRV_PCM_RATE_8000_96000;
 	i2s_pdata[3].i2s_reg_comp1 = ACP_BT_COMP1_REG_OFFSET;
 	i2s_pdata[3].i2s_reg_comp2 = ACP_BT_COMP2_REG_OFFSET;
+	i2s_pdata[3].shared = true;
 
 	adev->acp.acp_res[0].name = "acp2x_dma";
 	adev->acp.acp_res[0].flags = IORESOURCE_MEM;
