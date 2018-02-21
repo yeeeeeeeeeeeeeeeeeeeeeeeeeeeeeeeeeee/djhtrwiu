@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb28ea81_f00a24b9",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-02-21T22:37:27Z",
+      "side": 1,
+      "message": "Rob mentioned that this should be 0, not IRQ_TYPE_NONE.",
+      "range": {
+        "startLine": 193,
+        "startChar": 29,
+        "endLine": 193,
+        "endChar": 42
+      },
+      "revId": "d9375b7e1cb35036c6af4b9b3cd41584bede4658",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
