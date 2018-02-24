@@ -4731,6 +4731,24 @@ interface and may change in the future.</para>
 	      </tbody>
 	    </entrytbl>
 	  </row>
+	  <row id="jpeg-luminance-quantization-matrix-control">
+	    <entry spanname="id"><constant>V4L2_CID_JPEG_LUMIN_QUANTIZATION</constant></entry>
+	    <entry>__u8 matrix</entry>
+	  </row>
+	  <row>
+	    <entry spanname="descr">Application can configure the luminance quantization table
+	    directly through V4L2_CID_JPEG_LUMIN_QUANTIZATION control.
+	    </entry>
+	  </row>
+	  <row id="jpeg-chrominance-quantization-matrix-control">
+	    <entry spanname="id"><constant>V4L2_CID_JPEG_CHROMA_QUANTIZATION</constant></entry>
+	    <entry>__u8 matrix</entry>
+	  </row>
+	  <row>
+	    <entry spanname="descr">Application can configure the chrominance quantization table
+	    directly through V4L2_CID_JPEG_CHROMA_QUANTIZATION control.
+	    </entry>
+	  </row>
 	  <row><entry></entry></row>
 	</tbody>
       </tgroup>
