@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9586fb2c_61603f64",
+        "filename": "drivers/net/wireless-4.2/ath/ath10k/txrx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-28T20:08:06Z",
+      "side": 1,
+      "message": "why do we need this ? do we know the type of frame being discarded ?",
+      "revId": "44065cfe94960f275f28e12d519032e72e05ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1efb12f_9166029b",
+        "filename": "net/mac80211-4.2/cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3466,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-28T20:08:06Z",
+      "side": 1,
+      "message": "this should be based on new flags that we discussed.",
+      "revId": "44065cfe94960f275f28e12d519032e72e05ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a93c1ac6_e381fb9f",
+        "filename": "net/mac80211-4.2/cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3480,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-28T20:08:06Z",
+      "side": 1,
+      "message": "this should be based on new flags that we discussed.",
+      "revId": "44065cfe94960f275f28e12d519032e72e05ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "244f9236_31ae2615",
+        "filename": "net/mac80211-4.2/tx.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-28T20:08:06Z",
+      "side": 1,
+      "message": "this should be based on new flags that we discussed.",
+      "revId": "44065cfe94960f275f28e12d519032e72e05ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da82ee4f_00cc75c4",
+        "filename": "net/wireless-4.2/mlme.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-28T20:08:06Z",
+      "side": 1,
+      "message": "this should be based on new flags that we discussed.",
+      "revId": "44065cfe94960f275f28e12d519032e72e05ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7eccee44_8ff88b39",
+        "filename": "net/wireless-4.2/nl80211.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8426,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2018-02-28T20:08:06Z",
+      "side": 1,
+      "message": "this should be based on new flags that we discussed.",
+      "revId": "44065cfe94960f275f28e12d519032e72e05ab33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
