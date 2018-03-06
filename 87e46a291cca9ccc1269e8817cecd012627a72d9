@@ -16,6 +16,24 @@
       "revId": "87e46a291cca9ccc1269e8817cecd012627a72d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2c421a3_a7b18a1f",
+        "filename": "drivers/media/i2c/ov13858.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001646
+      },
+      "writtenOn": "2018-03-06T08:44:51Z",
+      "side": 1,
+      "message": "Ah, sorry about this. It\u0027s bit7 on ov5695 with the same address, so I overlooked this.",
+      "parentUuid": "c60af92f_f76e1d04",
+      "revId": "87e46a291cca9ccc1269e8817cecd012627a72d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
