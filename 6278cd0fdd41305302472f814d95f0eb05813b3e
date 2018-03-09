@@ -16,6 +16,24 @@
       "revId": "6278cd0fdd41305302472f814d95f0eb05813b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "389fbf41_8fbe2d98",
+        "filename": "drivers/virtio/virtio_wl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1117664
+      },
+      "writtenOn": "2018-03-09T23:11:30Z",
+      "side": 1,
+      "message": "I believe I consistently protected it by vfds_lock, but please let me kow if I missed it somewhere.",
+      "parentUuid": "c9214745_6a1058ee",
+      "revId": "6278cd0fdd41305302472f814d95f0eb05813b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
