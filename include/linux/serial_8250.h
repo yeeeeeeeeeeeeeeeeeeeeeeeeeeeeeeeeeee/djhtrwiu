@@ -175,4 +175,10 @@ extern void serial8250_set_isa_configurator(void (*v)
 					(int port, struct uart_port *up,
 						u32 *capabilities));
 
+#ifdef CONFIG_SERIAL_8250
+void serial8250_set_skip_old_ports(void);
+#else
+static inline void serial8250_set_skip_old_ports(void) { }
+#endif
+
 #endif

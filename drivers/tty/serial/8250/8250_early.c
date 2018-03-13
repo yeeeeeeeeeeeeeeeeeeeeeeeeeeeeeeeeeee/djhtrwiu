@@ -205,6 +205,7 @@ static int __init early_amdcz_setup(struct earlycon_device *dev,
 {
 	struct uart_port *port = &dev->port;
 
+	serial8250_set_skip_old_ports();
 	port->uartclk = 48000000;
 
 	return early_serial8250_setup(dev, opt);

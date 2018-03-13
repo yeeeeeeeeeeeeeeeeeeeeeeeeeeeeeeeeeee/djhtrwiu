@@ -70,6 +70,12 @@ static unsigned int skip_txen_test; /* force skip of txen test at init time */
 #define SERIAL_PORT_DFNS
 #endif
 
+static bool serial8250_skip_old_ports;
+void serial8250_set_skip_old_ports(void) {
+	serial8250_skip_old_ports = true;
+}
+EXPORT_SYMBOL(serial8250_set_skip_old_ports);
+
 static const struct old_serial_port old_serial_port[] = {
 	SERIAL_PORT_DFNS /* defined in asm/serial.h */
 };
@@ -543,6 +549,9 @@ static void __init serial8250_isa_init_ports(void)
 
 	if (share_irqs)
 		irqflag = IRQF_SHARED;
+
+	if (serial8250_skip_old_ports)
+		return;
 
 	for (i = 0, up = serial8250_ports;
 	     i < ARRAY_SIZE(old_serial_port) && i < nr_uarts;
