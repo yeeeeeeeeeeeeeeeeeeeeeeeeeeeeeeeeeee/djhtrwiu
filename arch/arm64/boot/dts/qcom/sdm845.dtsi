@@ -48,6 +48,16 @@
 			reg = <0x0 0x85fe0000 0x0 0x20000>;
 			no-map;
 		};
+
+		smem_mem: reserved-memory@86000000 {
+			no-map;
+			reg = <0 0x86000000 0 0x200000>;
+		};
+
+		removed_region3: reserved-memory@86200000 {
+			no-map;
+			reg = <0 0x86200000 0 0x2d00000>;
+		};
 	};
 
 	cpus {
@@ -950,6 +960,12 @@
 				reg = <0x17d10000 0x1000>;
 				status = "disabled";
 			};
+		};
+
+		smem {
+			compatible = "qcom,smem";
+			memory-region = <&smem_mem>;
+			hwlocks = <&tcsr_mutex 3>;
 		};
 	};
 };
