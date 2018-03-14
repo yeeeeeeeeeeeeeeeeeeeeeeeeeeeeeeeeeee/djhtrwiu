@@ -293,6 +293,13 @@
 		};
 	};
 
+	firmware {
+		/* TODO: does this really belong in SoC dtsi file? */
+		scm {
+			compatible = "qcom,scm-msm8996";
+		};
+	};
+
 	psci {
 		compatible = "arm,psci-1.0";
 		method = "smc";
