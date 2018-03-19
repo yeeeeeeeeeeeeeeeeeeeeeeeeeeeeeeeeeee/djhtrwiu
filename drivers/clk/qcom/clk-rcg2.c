@@ -879,20 +879,23 @@ clk_rcg2_shared_recalc_rate(struct clk_hw *hw, unsigned long parent_rate)
 {
 	struct clk_rcg2 *rcg = to_clk_rcg2(hw);
 
-	if (!__clk_is_enabled(hw->clk)) {
-		if (!rcg->current_freq) {
-			if (!clk_rcg2_get_parent(hw))
-				rcg->current_freq =
-					rcg->safe_src_freq_tbl->freq;
-			else
-				rcg->current_freq =
-					clk_rcg2_recalc_rate(hw, parent_rate);
-		}
-
+	/*
+	 * If the common clock framework thinks the clock is off and we've ever
+	 * set the rate (which cached the current freq) then return that
+	 * frequency.  We don't want to read hardware in that case since the
+	 * hardware will definitely return the "safe" frequency.
+	 */
+	if (!__clk_is_enabled(hw->clk) && rcg->current_freq)
 		return rcg->current_freq;
-	}
 
-	return rcg->current_freq = clk_rcg2_recalc_rate(hw, parent_rate);
+	/*
+	 * Clock is on or we've never set the rate.  Read from hardware.
+	 * NOTE: if we've never set the rate then (if this clock was left
+	 * enabled by the bootloader) this can read the rate that the bootloader
+	 * left us at.  If the clock wasn't left enabled by the bootlaoder this
+	 * should just return the safe rate.
+	 */
+	return clk_rcg2_recalc_rate(hw, parent_rate);
 }
 
 static int clk_rcg2_shared_enable(struct clk_hw *hw)
