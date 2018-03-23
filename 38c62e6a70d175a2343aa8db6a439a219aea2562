@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "846e025d_48600fab",
+        "filename": "arch/x86/configs/chromiumos-container-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1174970
+      },
+      "writtenOn": "2018-03-23T22:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feeeb0f0_6c282d64",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 612,
+        "endChar": 17
+      },
+      "revId": "38c62e6a70d175a2343aa8db6a439a219aea2562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8449c7c9_793f512c",
         "filename": "arch/x86/configs/chromiumos-container-vm-x86_64_defconfig",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "38c62e6a70d175a2343aa8db6a439a219aea2562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3428a24e_26d75ff1",
+        "filename": "arch/x86/configs/chromiumos-container-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1174970
+      },
+      "writtenOn": "2018-03-23T22:07:52Z",
+      "side": 1,
+      "message": "I couldn\u0027t turn off some of these, as they are forcibly enabled by menuconfig once ACPI is set.",
+      "parentUuid": "8449c7c9_793f512c",
+      "range": {
+        "startLine": 1810,
+        "startChar": 0,
+        "endLine": 1821,
+        "endChar": 19
+      },
+      "revId": "38c62e6a70d175a2343aa8db6a439a219aea2562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
