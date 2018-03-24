@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c00dd5e_70ae6dff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-03-24T22:58:59Z",
+      "side": 1,
+      "message": "https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git)",
+      "revId": "6e6149344dbb26745950474cde93674d0e103ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
