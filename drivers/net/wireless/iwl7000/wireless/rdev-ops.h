@@ -1,3 +1,9 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+* Portions of this file
+* Copyright(c) 2016-2017 Intel Deutschland GmbH
+*/
+
 #ifndef __CFG80211_RDEV_OPS
 #define __CFG80211_RDEV_OPS
 
@@ -1165,6 +1171,31 @@ rdev_set_coalesce(struct cfg80211_registered_device *rdev,
 	return ret;
 }
 
+static inline int rdev_set_pmk(struct cfg80211_registered_device *rdev,
+			       struct net_device *dev,
+			       struct cfg80211_pmk_conf *pmk_conf)
+{
+	int ret = -EOPNOTSUPP;
+
+	trace_rdev_set_pmk(&rdev->wiphy, dev, pmk_conf);
+	if (rdev->ops->set_pmk)
+		ret = rdev->ops->set_pmk(&rdev->wiphy, dev, pmk_conf);
+	trace_rdev_return_int(&rdev->wiphy, ret);
+	return ret;
+}
+
+static inline int rdev_del_pmk(struct cfg80211_registered_device *rdev,
+			       struct net_device *dev, const u8 *aa)
+{
+	int ret = -EOPNOTSUPP;
+
+	trace_rdev_del_pmk(&rdev->wiphy, dev, aa);
+	if (rdev->ops->del_pmk)
+		ret = rdev->ops->del_pmk(&rdev->wiphy, dev, aa);
+	trace_rdev_return_int(&rdev->wiphy, ret);
+	return ret;
+}
+
 static inline int rdev_perform_msrment(struct cfg80211_registered_device *rdev,
 				       struct wireless_dev *wdev,
 				       struct cfg80211_msrment_request *request,
@@ -1221,28 +1252,25 @@ rdev_get_ftm_responder_stats(struct cfg80211_registered_device *rdev,
 	return ret;
 }
 
-static inline int rdev_set_pmk(struct cfg80211_registered_device *rdev,
-			       struct net_device *dev,
-			       struct cfg80211_pmk_conf *pmk_conf)
+static inline int rdev_nan_ndp(struct cfg80211_registered_device *rdev,
+			       struct wireless_dev *wdev,
+			       struct cfg80211_nan_ndp_params *params)
 {
 	int ret = -EOPNOTSUPP;
 
-	trace_rdev_set_pmk(&rdev->wiphy, dev, pmk_conf);
-	if (rdev->ops->set_pmk)
-		ret = rdev->ops->set_pmk(&rdev->wiphy, dev, pmk_conf);
+	trace_rdev_nan_ndp(&rdev->wiphy, wdev, params);
+	if (rdev->ops->nan_ndp)
+		ret = rdev->ops->nan_ndp(&rdev->wiphy, wdev, params);
 	trace_rdev_return_int(&rdev->wiphy, ret);
 	return ret;
 }
 
-static inline int rdev_del_pmk(struct cfg80211_registered_device *rdev,
-			       struct net_device *dev, const u8 *aa)
+static inline void rdev_nan_data_stop(struct cfg80211_registered_device *rdev,
+				      struct net_device *dev)
 {
-	int ret = -EOPNOTSUPP;
-
-	trace_rdev_del_pmk(&rdev->wiphy, dev, aa);
-	if (rdev->ops->del_pmk)
-		ret = rdev->ops->del_pmk(&rdev->wiphy, dev, aa);
-	trace_rdev_return_int(&rdev->wiphy, ret);
-	return ret;
+	trace_rdev_nan_data_stop(&rdev->wiphy, dev);
+	if (rdev->ops->nan_data_stop)
+		rdev->ops->nan_data_stop(&rdev->wiphy, dev);
+	trace_rdev_return_void(&rdev->wiphy);
 }
 #endif /* __CFG80211_RDEV_OPS */

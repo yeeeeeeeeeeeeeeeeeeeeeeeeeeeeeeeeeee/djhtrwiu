@@ -118,8 +118,6 @@ static bool iwl_alive_fn(struct iwl_notif_wait_data *notif_wait,
 		xvt->error_event_table[0] =
 			le32_to_cpu(palive2->error_event_table_ptr);
 		alive_data->scd_base_addr = le32_to_cpu(palive2->scd_base_ptr);
-		xvt->sf_space.addr = le32_to_cpu(palive2->st_fwrd_addr);
-		xvt->sf_space.size = le32_to_cpu(palive2->st_fwrd_size);
 
 		alive_data->valid = le16_to_cpu(palive2->status) ==
 				    IWL_ALIVE_STATUS_OK;
@@ -168,8 +166,6 @@ static bool iwl_alive_fn(struct iwl_notif_wait_data *notif_wait,
 		xvt->error_event_table[0] =
 			le32_to_cpu(lmac1->error_event_table_ptr);
 		alive_data->scd_base_addr = le32_to_cpu(lmac1->scd_base_ptr);
-		xvt->sf_space.addr = le32_to_cpu(lmac1->st_fwrd_addr);
-		xvt->sf_space.size = le32_to_cpu(lmac1->st_fwrd_size);
 		xvt->fw_major_ver = le32_to_cpu(lmac1->ucode_major);
 		xvt->fw_minor_ver = le32_to_cpu(lmac1->ucode_minor);
 		xvt->umac_error_event_table =
@@ -221,7 +217,8 @@ static int iwl_xvt_load_ucode_wait_alive(struct iwl_xvt *xvt,
 
 	ret = iwl_trans_start_fw_dbg(xvt->trans, fw,
 				     ucode_type == IWL_UCODE_INIT,
-				     xvt->sw_stack_cfg.fw_dbg_flags);
+				     (xvt->sw_stack_cfg.fw_dbg_flags &
+				     ~IWL_XVT_DBG_FLAGS_NO_DEFAULT_TXQ));
 	if (ret) {
 		iwl_fw_set_current_image(&xvt->fwrt, old_type);
 		iwl_remove_notification(&xvt->notif_wait, &alive_wait);
@@ -248,12 +245,6 @@ static int iwl_xvt_load_ucode_wait_alive(struct iwl_xvt *xvt,
 	/* fresh firmware was loaded */
 	xvt->fw_error = false;
 
-	/*
-	 * update the sdio allocation according to the pointer we get in the
-	 * alive notification.
-	 */
-	ret = iwl_trans_update_sf(xvt->trans, &xvt->sf_space);
-
 	iwl_trans_fw_alive(xvt->trans, alive_data.scd_base_addr);
 
 	ret = iwl_init_paging(&xvt->fwrt, ucode_type);
@@ -269,7 +260,8 @@ static int iwl_xvt_load_ucode_wait_alive(struct iwl_xvt *xvt,
 	 * Starting from 22000 tx queue allocation must be done after add
 	 * station, so it is not part of the init flow.
 	 */
-	if (!iwl_xvt_is_unified_fw(xvt)) {
+	if (!iwl_xvt_is_unified_fw(xvt) &&
+	    iwl_xvt_has_default_txq(xvt)) {
 		iwl_trans_txq_enable_cfg(xvt->trans, IWL_XVT_DEFAULT_TX_QUEUE,
 					 0, NULL, 0);
 
