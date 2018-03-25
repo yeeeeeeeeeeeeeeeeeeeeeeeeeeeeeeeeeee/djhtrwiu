@@ -432,6 +432,7 @@ static const struct nla_policy nl80211_policy[NUM_NL80211_ATTR] = {
 					 .len = NL80211_HE_MAX_CAPABILITY_LEN },
 	[NL80211_ATTR_NAN_CDW_2G] = { .type = NLA_U8 },
 	[NL80211_ATTR_NAN_CDW_5G] = { .type = NLA_U8 },
+	[NL80211_ATTR_NAN_NDP_PARAMS] = { .type = NLA_NESTED },
 };
 
 /* policy for the key attributes */
@@ -563,10 +564,37 @@ nl80211_nan_srf_policy[NL80211_NAN_SRF_ATTR_MAX + 1] = {
 	[NL80211_NAN_SRF_MAC_ADDRS] = { .type = NLA_NESTED },
 };
 
+/* policy for packet pattern attributes */
+static const struct nla_policy
+nl80211_packet_pattern_policy[MAX_NL80211_PKTPAT + 1] = {
+	[NL80211_PKTPAT_MASK] = { .type = NLA_BINARY, },
+	[NL80211_PKTPAT_PATTERN] = { .type = NLA_BINARY, },
+	[NL80211_PKTPAT_OFFSET] = { .type = NLA_U32 },
+};
+
 static const struct nla_policy
 nl80211_nan_sec_ctx_policy[NL80211_NAN_SEC_CTX_MAX + 1] = {
 	[NL80211_NAN_SEC_CTX_ID_TYPE] = { .type = NLA_U32 },
 	[NL80211_NAN_SEC_CTX_ID_DATA] = { .type = NLA_BINARY },
+};
+
+/* policy for NAN NDP attributes */
+static const struct nla_policy
+nl80211_nan_ndp_policy[NL80211_NAN_NDP_MAX + 1] = {
+	[NL80211_NAN_NDP_OPER] = { .type = NLA_U32 },
+	[NL80211_NAN_NDP_PEER_NMI] = { .len = ETH_ALEN },
+	[NL80211_NAN_NDP_PUB_INST_ID] = { .type = NLA_U8 },
+	[NL80211_NAN_NDP_INIT_NDI] = { .len = ETH_ALEN },
+	[NL80211_NAN_NDP_RESP_NDI] = { .len = ETH_ALEN },
+	[NL80211_NAN_NDP_ID] = { .type = NLA_U8 },
+	[NL80211_NAN_NDP_REJECTED] = { .type = NLA_FLAG},
+	[NL80211_NAN_NDP_REASON] = { .type = NLA_U8},
+	[NL80211_NAN_NDP_QOS_MIN_SLOTS] = { .type = NLA_U8 },
+	[NL80211_NAN_NDP_QOS_MAX_LATENCY] = { .type = NLA_U16 },
+	[NL80211_NAN_NDP_SECURITY_CIPHER_SUITES] = { .type = NLA_U32 },
+	[NL80211_NAN_NDP_SECURITY_CTX_IDS] = { .type = NLA_NESTED },
+	[NL80211_NAN_NDP_SECURITY_PMK] = { .len = CFG80211_NAN_PMK_LEN },
+	[NL80211_NAN_NDP_SSI] = { .type = NLA_BINARY },
 };
 
 static int nl80211_prepare_wdev_dump(struct sk_buff *skb,
@@ -746,11 +774,12 @@ struct key_parse {
 	bool def_uni, def_multi;
 };
 
-static int nl80211_parse_key_new(struct nlattr *key, struct key_parse *k)
+static int nl80211_parse_key_new(struct genl_info *info, struct nlattr *key,
+				 struct key_parse *k)
 {
 	struct nlattr *tb[NL80211_KEY_MAX + 1];
 	int err = nla_parse_nested(tb, NL80211_KEY_MAX, key,
-				   nl80211_key_policy, NULL);
+				   nl80211_key_policy, genl_info_extack(info));
 	if (err)
 		return err;
 
@@ -783,7 +812,8 @@ static int nl80211_parse_key_new(struct nlattr *key, struct key_parse *k)
 	if (tb[NL80211_KEY_TYPE]) {
 		k->type = nla_get_u32(tb[NL80211_KEY_TYPE]);
 		if (k->type < 0 || k->type >= NUM_NL80211_KEYTYPES)
-			return -EINVAL;
+			return genl_err_attr(info, -EINVAL,
+					     tb[NL80211_KEY_TYPE]);
 	}
 
 	if (tb[NL80211_KEY_DEFAULT_TYPES]) {
@@ -791,7 +821,8 @@ static int nl80211_parse_key_new(struct nlattr *key, struct key_parse *k)
 
 		err = nla_parse_nested(kdt, NUM_NL80211_KEY_DEFAULT_TYPES - 1,
 				       tb[NL80211_KEY_DEFAULT_TYPES],
-				       nl80211_key_default_policy, NULL);
+				       nl80211_key_default_policy,
+				       genl_info_extack(info));
 		if (err)
 			return err;
 
@@ -832,8 +863,10 @@ static int nl80211_parse_key_old(struct genl_info *info, struct key_parse *k)
 
 	if (info->attrs[NL80211_ATTR_KEY_TYPE]) {
 		k->type = nla_get_u32(info->attrs[NL80211_ATTR_KEY_TYPE]);
-		if (k->type < 0 || k->type >= NUM_NL80211_KEYTYPES)
+		if (k->type < 0 || k->type >= NUM_NL80211_KEYTYPES) {
+			GENL_SET_ERR_MSG(info, "key type out of range");
 			return -EINVAL;
+		}
 	}
 
 	if (info->attrs[NL80211_ATTR_KEY_DEFAULT_TYPES]) {
@@ -862,31 +895,42 @@ static int nl80211_parse_key(struct genl_info *info, struct key_parse *k)
 	k->type = -1;
 
 	if (info->attrs[NL80211_ATTR_KEY])
-		err = nl80211_parse_key_new(info->attrs[NL80211_ATTR_KEY], k);
+		err = nl80211_parse_key_new(info, info->attrs[NL80211_ATTR_KEY], k);
 	else
 		err = nl80211_parse_key_old(info, k);
 
 	if (err)
 		return err;
 
-	if (k->def && k->defmgmt)
+	if (k->def && k->defmgmt) {
+		GENL_SET_ERR_MSG(info, "key with def && defmgmt is invalid");
 		return -EINVAL;
+	}
 
 	if (k->defmgmt) {
-		if (k->def_uni || !k->def_multi)
+		if (k->def_uni || !k->def_multi) {
+			GENL_SET_ERR_MSG(info, "defmgmt key must be mcast");
 			return -EINVAL;
+		}
 	}
 
 	if (k->idx != -1) {
 		if (k->defmgmt) {
-			if (k->idx < 4 || k->idx > 5)
+			if (k->idx < 4 || k->idx > 5) {
+				GENL_SET_ERR_MSG(info,
+						 "defmgmt key idx not 4 or 5");
 				return -EINVAL;
+			}
 		} else if (k->def) {
-			if (k->idx < 0 || k->idx > 3)
+			if (k->idx < 0 || k->idx > 3) {
+				GENL_SET_ERR_MSG(info, "def key idx not 0-3");
 				return -EINVAL;
+			}
 		} else {
-			if (k->idx < 0 || k->idx > 5)
+			if (k->idx < 0 || k->idx > 5) {
+				GENL_SET_ERR_MSG(info, "key idx not 0-5");
 				return -EINVAL;
+			}
 		}
 	}
 
@@ -895,8 +939,9 @@ static int nl80211_parse_key(struct genl_info *info, struct key_parse *k)
 
 static struct cfg80211_cached_keys *
 nl80211_parse_connkeys(struct cfg80211_registered_device *rdev,
-		       struct nlattr *keys, bool *no_ht)
+		       struct genl_info *info, bool *no_ht)
 {
+	struct nlattr *keys = info->attrs[NL80211_ATTR_KEYS];
 	struct key_parse parse;
 	struct nlattr *key;
 	struct cfg80211_cached_keys *result;
@@ -921,17 +966,22 @@ nl80211_parse_connkeys(struct cfg80211_registered_device *rdev,
 		memset(&parse, 0, sizeof(parse));
 		parse.idx = -1;
 
-		err = nl80211_parse_key_new(key, &parse);
+		err = nl80211_parse_key_new(info, key, &parse);
 		if (err)
 			goto error;
 		err = -EINVAL;
 		if (!parse.p.key)
 			goto error;
-		if (parse.idx < 0 || parse.idx > 3)
+		if (parse.idx < 0 || parse.idx > 3) {
+			GENL_SET_ERR_MSG(info, "key index out of range [0-3]");
 			goto error;
+		}
 		if (parse.def) {
-			if (def)
+			if (def) {
+				GENL_SET_ERR_MSG(info,
+						 "only one key can be default");
 				goto error;
+			}
 			def = 1;
 			result->def = parse.idx;
 			if (!parse.def_uni || !parse.def_multi)
@@ -944,6 +994,7 @@ nl80211_parse_connkeys(struct cfg80211_registered_device *rdev,
 			goto error;
 		if (parse.p.cipher != WLAN_CIPHER_SUITE_WEP40 &&
 		    parse.p.cipher != WLAN_CIPHER_SUITE_WEP104) {
+			GENL_SET_ERR_MSG(info, "connect key must be WEP");
 			err = -EINVAL;
 			goto error;
 		}
@@ -959,6 +1010,7 @@ nl80211_parse_connkeys(struct cfg80211_registered_device *rdev,
 
 	if (result->def < 0) {
 		err = -EINVAL;
+		GENL_SET_ERR_MSG(info, "need a default/TX key");
 		goto error;
 	}
 
@@ -989,6 +1041,7 @@ static int nl80211_key_allowed(struct wireless_dev *wdev)
 	case NL80211_IFTYPE_MONITOR:
 	case NL80211_IFTYPE_NAN:
 	case NL80211_IFTYPE_P2P_DEVICE:
+	case NL80211_IFTYPE_NAN_DATA:
 	case NL80211_IFTYPE_WDS:
 	case NUM_NL80211_IFTYPES:
 		return -EINVAL;
@@ -2708,14 +2761,41 @@ static int nl80211_send_iface(struct sk_buff *msg, u32 portid, u32 seq, int flag
 			goto nla_put_failure;
 	}
 
-	if (wdev->ssid_len) {
-		if (nla_put(msg, NL80211_ATTR_SSID, wdev->ssid_len, wdev->ssid))
-			goto nla_put_failure;
+	wdev_lock(wdev);
+	switch (wdev->iftype) {
+	case NL80211_IFTYPE_AP:
+		if (wdev->ssid_len &&
+		    nla_put(msg, NL80211_ATTR_SSID, wdev->ssid_len, wdev->ssid))
+			goto nla_put_failure_locked;
+		break;
+	case NL80211_IFTYPE_STATION:
+	case NL80211_IFTYPE_P2P_CLIENT:
+	case NL80211_IFTYPE_ADHOC: {
+		const u8 *ssid_ie;
+		if (!wdev->current_bss)
+			break;
+		rcu_read_lock();
+		ssid_ie = ieee80211_bss_get_ie(&wdev->current_bss->pub,
+					       WLAN_EID_SSID);
+		if (ssid_ie &&
+		    nla_put(msg, NL80211_ATTR_SSID, ssid_ie[1], ssid_ie + 2))
+			goto nla_put_failure_rcu_locked;
+		rcu_read_unlock();
+		break;
+		}
+	default:
+		/* nothing */
+		break;
 	}
+	wdev_unlock(wdev);
 
 	genlmsg_end(msg, hdr);
 	return 0;
 
+ nla_put_failure_rcu_locked:
+	rcu_read_unlock();
+ nla_put_failure_locked:
+	wdev_unlock(wdev);
  nla_put_failure:
 	genlmsg_cancel(msg, hdr);
 	return -EMSGSIZE;
@@ -3913,8 +3993,8 @@ static void nl80211_check_ap_rate_selectors(struct cfg80211_ap_settings *params,
 static void nl80211_calculate_ap_params(struct cfg80211_ap_settings *params)
 {
 	const struct cfg80211_beacon_data *bcn = &params->beacon;
-	size_t ies_len = bcn->beacon_ies_len;
-	const u8 *ies = bcn->beacon_ies;
+	size_t ies_len = bcn->tail_len;
+	const u8 *ies = bcn->tail;
 	const u8 *rates;
 	const u8 *cap;
 
@@ -5823,6 +5903,11 @@ static int nl80211_req_set_reg(struct sk_buff *skb, struct genl_info *info)
 	}
 }
 
+static int nl80211_reload_regdb(struct sk_buff *skb, struct genl_info *info)
+{
+	return reg_reload_regdb();
+}
+
 static int nl80211_get_mesh_config(struct sk_buff *skb,
 				   struct genl_info *info)
 {
@@ -6426,7 +6511,7 @@ static int nl80211_send_regdom(struct sk_buff *msg, struct netlink_callback *cb,
 	if (!hdr)
 		return -1;
 
-	genl_dump_check_consistent(cb, hdr, &nl80211_fam);
+	genl_dump_check_consistent(cb, hdr);
 
 	if (nl80211_put_regdom(regdom, msg))
 		goto nla_put_failure;
@@ -6820,22 +6905,22 @@ nl80211_check_scan_flags(struct wiphy *wiphy, struct wireless_dev *wdev,
 
 	if ((*flags & NL80211_SCAN_FLAG_FILS_MAX_CHANNEL_TIME) &&
 	    !wiphy_ext_feature_isset(wiphy,
-		NL80211_EXT_FEATURE_FILS_MAX_CHANNEL_TIME))
+				     NL80211_EXT_FEATURE_FILS_MAX_CHANNEL_TIME))
 		return -EOPNOTSUPP;
 
-	if((*flags & NL80211_SCAN_FLAG_ACCEPT_BCAST_PROBE_RESP) &&
+	if ((*flags & NL80211_SCAN_FLAG_ACCEPT_BCAST_PROBE_RESP) &&
 	   !wiphy_ext_feature_isset(wiphy,
-		NL80211_EXT_FEATURE_ACCEPT_BCAST_PROBE_RESP))
+				    NL80211_EXT_FEATURE_ACCEPT_BCAST_PROBE_RESP))
 		return -EOPNOTSUPP;
 
 	if ((*flags & NL80211_SCAN_FLAG_OCE_PROBE_REQ_DEFERRAL_SUPPRESSION) &&
 	    !wiphy_ext_feature_isset(wiphy,
-		NL80211_EXT_FEATURE_OCE_PROBE_REQ_DEFERRAL_SUPPRESSION))
+				     NL80211_EXT_FEATURE_OCE_PROBE_REQ_DEFERRAL_SUPPRESSION))
 		return -EOPNOTSUPP;
 
 	if ((*flags & NL80211_SCAN_FLAG_OCE_PROBE_REQ_HIGH_TX_RATE) &&
 	    !wiphy_ext_feature_isset(wiphy,
-		NL80211_EXT_FEATURE_OCE_PROBE_REQ_HIGH_TX_RATE))
+				     NL80211_EXT_FEATURE_OCE_PROBE_REQ_HIGH_TX_RATE))
 		return -EOPNOTSUPP;
 
 	return 0;
@@ -7860,7 +7945,7 @@ static int nl80211_send_bss(struct sk_buff *msg, struct netlink_callback *cb,
 	if (!hdr)
 		return -1;
 
-	genl_dump_check_consistent(cb, hdr, &nl80211_fam);
+	genl_dump_check_consistent(cb, hdr);
 
 	if (nla_put_u32(msg, NL80211_ATTR_GENERATION, rdev->bss_generation))
 		goto nla_put_failure;
@@ -7929,6 +8014,11 @@ static int nl80211_send_bss(struct sk_buff *msg, struct netlink_callback *cb,
 	if (intbss->ts_boottime &&
 	    nla_put_u64_64bit(msg, NL80211_BSS_LAST_SEEN_BOOTTIME,
 			      intbss->ts_boottime, NL80211_BSS_PAD))
+		goto nla_put_failure;
+
+	if (!nl80211_put_signal(msg, intbss->pub.chains,
+				intbss->pub.chain_signal,
+				NL80211_BSS_CHAIN_SIGNAL))
 		goto nla_put_failure;
 
 	switch (rdev->wiphy.signal_type) {
@@ -8370,8 +8460,10 @@ static int nl80211_crypto_settings(struct cfg80211_registered_device *rdev,
 	}
 
 	if (info->attrs[NL80211_ATTR_PMK]) {
+		if (nla_len(info->attrs[NL80211_ATTR_PMK]) != WLAN_PMK_LEN)
+			return -EINVAL;
 		if (!wiphy_ext_feature_isset(&rdev->wiphy,
-					     NL80211_EXT_FEATURE_4WAY_HANDSHAKE_OFFLOAD_STA))
+					     NL80211_EXT_FEATURE_4WAY_HANDSHAKE_STA_PSK))
 			return -EINVAL;
 		settings->psk = nla_data(info->attrs[NL80211_ATTR_PMK]);
 	}
@@ -8743,9 +8835,7 @@ static int nl80211_join_ibss(struct sk_buff *skb, struct genl_info *info)
 	if (ibss.privacy && info->attrs[NL80211_ATTR_KEYS]) {
 		bool no_ht = false;
 
-		connkeys = nl80211_parse_connkeys(rdev,
-					  info->attrs[NL80211_ATTR_KEYS],
-					  &no_ht);
+		connkeys = nl80211_parse_connkeys(rdev, info, &no_ht);
 		if (IS_ERR(connkeys))
 			return PTR_ERR(connkeys);
 
@@ -9080,6 +9170,12 @@ static int nl80211_connect(struct sk_buff *skb, struct genl_info *info)
 
 	connect.privacy = info->attrs[NL80211_ATTR_PRIVACY];
 
+	if (info->attrs[NL80211_ATTR_WANT_1X_4WAY_HS] &&
+	    !wiphy_ext_feature_isset(&rdev->wiphy,
+				     NL80211_EXT_FEATURE_4WAY_HANDSHAKE_STA_1X))
+		return -EINVAL;
+	connect.want_1x = info->attrs[NL80211_ATTR_WANT_1X_4WAY_HS];
+
 	err = nl80211_crypto_settings(rdev, info, &connect.crypto,
 				      NL80211_MAX_NR_CIPHER_SUITES,
 				      NL80211_MAX_NR_CIPHER_SUITES);
@@ -9144,8 +9240,7 @@ static int nl80211_connect(struct sk_buff *skb, struct genl_info *info)
 	}
 
 	if (connect.privacy && info->attrs[NL80211_ATTR_KEYS]) {
-		connkeys = nl80211_parse_connkeys(rdev,
-					  info->attrs[NL80211_ATTR_KEYS], NULL);
+		connkeys = nl80211_parse_connkeys(rdev, info, NULL);
 		if (IS_ERR(connkeys))
 			return PTR_ERR(connkeys);
 	}
@@ -10188,6 +10283,9 @@ static int nl80211_join_mesh(struct sk_buff *skb, struct genl_info *info)
 		if (err)
 			return err;
 
+		if (!setup.chandef.chan)
+			return -EINVAL;
+
 		err = validate_beacon_tx_rate(rdev, setup.chandef.chan->band,
 					      &setup.beacon_rate);
 		if (err)
@@ -10731,7 +10829,8 @@ static int nl80211_set_wowlan(struct sk_buff *skb, struct genl_info *info)
 			u8 *mask_pat;
 
 			nla_parse_nested(pat_tb, MAX_NL80211_PKTPAT, pat,
-					 NULL, genl_info_extack(info));
+					 nl80211_packet_pattern_policy,
+					 genl_info_extack(info));
 			err = -EINVAL;
 			if (!pat_tb[NL80211_PKTPAT_MASK] ||
 			    !pat_tb[NL80211_PKTPAT_PATTERN])
@@ -10981,7 +11080,8 @@ static int nl80211_parse_coalesce_rule(struct cfg80211_registered_device *rdev,
 			    rem) {
 		u8 *mask_pat;
 
-		nla_parse_nested(pat_tb, MAX_NL80211_PKTPAT, pat, NULL, NULL);
+		nla_parse_nested(pat_tb, MAX_NL80211_PKTPAT, pat,
+				 nl80211_packet_pattern_policy, NULL);
 		if (!pat_tb[NL80211_PKTPAT_MASK] ||
 		    !pat_tb[NL80211_PKTPAT_PATTERN])
 			return -EINVAL;
@@ -11106,6 +11206,9 @@ static int nl80211_set_rekey_data(struct sk_buff *skb, struct genl_info *info)
 	if (err)
 		return err;
 
+	if (!tb[NL80211_REKEY_DATA_REPLAY_CTR] || !tb[NL80211_REKEY_DATA_KEK] ||
+	    !tb[NL80211_REKEY_DATA_KCK])
+		return -EINVAL;
 	if (nla_len(tb[NL80211_REKEY_DATA_REPLAY_CTR]) != NL80211_REPLAY_CTR_LEN)
 		return -ERANGE;
 	if (nla_len(tb[NL80211_REKEY_DATA_KEK]) != NL80211_KEK_LEN)
@@ -11435,25 +11538,34 @@ static bool nl80211_nan_sec_ctx_id_valid(struct cfg80211_nan_sec_ctx_id *id)
 
 static int nl80211_nan_set_security(struct cfg80211_registered_device *rdev,
 				    struct nlattr **tb,
-				    struct cfg80211_nan_sec *sec)
+				    struct cfg80211_nan_sec *sec,
+				    bool is_func)
 {
 	int rem, ret, i, n_ctx_ids = 0;
+	u32 csid_attr, ctx_attr;
 	struct nlattr *sec_attr;
 
-	if (!tb[NL80211_NAN_FUNC_SECURITY_CIPHER_SUITES])
+	if (is_func) {
+		csid_attr = NL80211_NAN_FUNC_SECURITY_CIPHER_SUITES;
+		ctx_attr = NL80211_NAN_FUNC_SECURITY_CTX_IDS;
+	} else {
+		csid_attr = NL80211_NAN_NDP_SECURITY_CIPHER_SUITES;
+		ctx_attr = NL80211_NAN_NDP_SECURITY_CTX_IDS;
+	}
+
+	if (!tb[csid_attr])
 		return 0;
 
 	sec->cipher_suite_ids =
-		nla_get_u32(tb[NL80211_NAN_FUNC_SECURITY_CIPHER_SUITES]);
+		nla_get_u32(tb[csid_attr]);
 	if (!nl80211_nan_cipher_suites_valid(&rdev->wiphy,
 					     sec->cipher_suite_ids))
 		return -EINVAL;
 
-	if (!tb[NL80211_NAN_FUNC_SECURITY_CTX_IDS])
+	if (!tb[ctx_attr])
 		return 0;
 
-	nla_for_each_nested(sec_attr, tb[NL80211_NAN_FUNC_SECURITY_CTX_IDS],
-			    rem)
+	nla_for_each_nested(sec_attr, tb[ctx_attr], rem)
 		n_ctx_ids++;
 
 	if (n_ctx_ids > NL80211_MAX_NR_NAN_SEC_CTX_IDS)
@@ -11463,8 +11575,7 @@ static int nl80211_nan_set_security(struct cfg80211_registered_device *rdev,
 	if (!sec->ctx_ids)
 		return -ENOMEM;
 
-	nla_for_each_nested(sec_attr, tb[NL80211_NAN_FUNC_SECURITY_CTX_IDS],
-			    rem) {
+	nla_for_each_nested(sec_attr, tb[ctx_attr], rem) {
 		struct nlattr *attr[NL80211_NAN_SEC_CTX_MAX + 1];
 		struct cfg80211_nan_sec_ctx_id *id =
 			&sec->ctx_ids[sec->n_ctx_ids];
@@ -11596,7 +11707,7 @@ static int nl80211_nan_add_func(struct sk_buff *skb,
 			goto out;
 		}
 
-		err = nl80211_nan_set_security(rdev, tb, &func->sec);
+		err = nl80211_nan_set_security(rdev, tb, &func->sec, true);
 		if (err)
 			goto out;
 
@@ -11632,7 +11743,8 @@ static int nl80211_nan_add_func(struct sk_buff *skb,
 		break;
 	case NL80211_NAN_FUNC_FOLLOW_UP:
 		if (!tb[NL80211_NAN_FUNC_FOLLOW_UP_ID] ||
-		    !tb[NL80211_NAN_FUNC_FOLLOW_UP_REQ_ID]) {
+		    !tb[NL80211_NAN_FUNC_FOLLOW_UP_REQ_ID] ||
+		    !tb[NL80211_NAN_FUNC_FOLLOW_UP_DEST]) {
 			err = -EINVAL;
 			goto out;
 		}
@@ -11861,22 +11973,31 @@ static int nl80211_nan_change_config(struct sk_buff *skb,
 }
 
 static int nl80211_nan_put_security(struct sk_buff *msg,
-				    struct cfg80211_nan_sec *sec)
+				    const struct cfg80211_nan_sec *sec,
+				    bool match_event)
 {
 	struct nlattr *ctx_ids, *ctx_id;
+	u32 csid_attr, ctx_attr;
 	u8 i;
 
 	if (!sec->cipher_suite_ids)
 		return 0;
 
-	if (nla_put_u32(msg, NL80211_NAN_FUNC_SECURITY_CIPHER_SUITES,
-			sec->cipher_suite_ids))
+	if (match_event) {
+		csid_attr = NL80211_NAN_FUNC_SECURITY_CIPHER_SUITES;
+		ctx_attr = NL80211_NAN_FUNC_SECURITY_CTX_IDS;
+	} else {
+		csid_attr = NL80211_NAN_NDP_SECURITY_CIPHER_SUITES;
+		ctx_attr = NL80211_NAN_NDP_SECURITY_CTX_IDS;
+	}
+
+	if (nla_put_u32(msg, csid_attr, sec->cipher_suite_ids))
 		return -ENOBUFS;
 
 	if (!sec->n_ctx_ids)
 		return 0;
 
-	ctx_ids = nla_nest_start(msg, NL80211_NAN_FUNC_SECURITY_CTX_IDS);
+	ctx_ids = nla_nest_start(msg, ctx_attr);
 	if (!ctx_ids)
 		return -ENOBUFS;
 
@@ -11977,7 +12098,7 @@ void cfg80211_nan_match(struct wireless_dev *wdev,
 		goto nla_put_failure;
 
 	if (match->type == NL80211_NAN_FUNC_PUBLISH) {
-		if (nl80211_nan_put_security(msg, &match->sec))
+		if (nl80211_nan_put_security(msg, &match->sec, true))
 			goto nla_put_failure;
 
 		if (match->fsd_required &&
@@ -12077,6 +12198,120 @@ nla_put_failure:
 	nlmsg_free(msg);
 }
 EXPORT_SYMBOL(cfg80211_nan_func_terminated);
+
+void cfg80211_nan_ndp_notify(struct wireless_dev *wdev,
+			     const struct cfg80211_nan_ndp_params *params,
+			     gfp_t gfp)
+{
+	struct wiphy *wiphy = wdev->wiphy;
+	struct cfg80211_registered_device *rdev = wiphy_to_rdev(wiphy);
+	struct sk_buff *msg;
+	struct nlattr *nested;
+	void *hdr;
+
+	if (WARN_ON(!params))
+		return;
+
+	switch (params->oper) {
+	case NL80211_NAN_NDP_OPER_REQ:
+	case NL80211_NAN_NDP_OPER_RES:
+	case NL80211_NAN_NDP_OPER_TERM:
+		break;
+	default:
+		WARN_ON(1);
+		return;
+	};
+
+	trace_cfg80211_nan_ndp_notify(wiphy, wdev, params);
+
+	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, gfp);
+	if (!msg)
+		return;
+
+	hdr = nl80211hdr_put(msg, 0, 0, 0, NL80211_CMD_NAN_NDP);
+	if (!hdr) {
+		nlmsg_free(msg);
+		return;
+	}
+
+	if (nla_put_u32(msg, NL80211_ATTR_WIPHY, rdev->wiphy_idx) ||
+	    nla_put_u64_64bit(msg, NL80211_ATTR_WDEV, wdev_id(wdev),
+			      NL80211_ATTR_PAD))
+		goto nla_put_failure;
+
+	nested = nla_nest_start(msg, NL80211_ATTR_NAN_NDP_PARAMS);
+
+	/* set common attributes */
+	if (nla_put_u32(msg, NL80211_NAN_NDP_OPER, params->oper) ||
+	    nla_put(msg, NL80211_NAN_NDP_PEER_NMI, ETH_ALEN,
+		    params->peer_nmi) ||
+	    nla_put(msg, NL80211_NAN_NDP_INIT_NDI, ETH_ALEN,
+		    params->init_ndi) ||
+	    nla_put_u8(msg, NL80211_NAN_NDP_ID,
+		       params->ndp_id))
+		goto nla_put_failure;
+
+	switch (params->oper) {
+	case NL80211_NAN_NDP_OPER_REQ:
+		if (nla_put_u8(msg, NL80211_NAN_NDP_PUB_INST_ID,
+			       params->pub_inst_id))
+			goto nla_put_failure;
+		break;
+	case NL80211_NAN_NDP_OPER_RES:
+		if (params->rejected) {
+			if (nla_put_flag(msg, NL80211_NAN_NDP_REJECTED) ||
+			    nla_put_u8(msg, NL80211_NAN_NDP_REASON,
+				       params->reason_code))
+				goto nla_put_failure;
+
+			goto nan_ndp_notify_done;
+		}
+
+		if (nla_put(msg, NL80211_NAN_NDP_RESP_NDI, ETH_ALEN,
+			    params->resp_ndi))
+			goto nla_put_failure;
+		break;
+	case NL80211_NAN_NDP_OPER_TERM:
+		/* the other attributes are irrelevant for terminate */
+		goto nan_ndp_notify_done;
+	default:
+		goto nla_put_failure;
+	}
+
+	/* following attributes are common to NDP request and response and are
+	 * optional
+	 */
+	if (nl80211_nan_put_security(msg, &params->sec, false))
+		goto nla_put_failure;
+
+	if ((params->qos.min_slots != NL80211_NAN_QOS_MIN_SLOTS_NO_PREF &&
+	     nla_put_u8(msg, NL80211_NAN_NDP_QOS_MIN_SLOTS,
+			params->qos.min_slots)) ||
+	    (params->qos.max_latency != NL80211_NAN_QOS_MAX_LATENCY_NO_PREF &&
+	     nla_put_u16(msg, NL80211_NAN_NDP_QOS_MAX_LATENCY,
+			 params->qos.max_latency)))
+		goto nla_put_failure;
+
+	if (params->serv_spec_info && params->serv_spec_info_len &&
+	    nla_put(msg, NL80211_NAN_NDP_SSI, params->serv_spec_info_len,
+		    params->serv_spec_info))
+		goto nla_put_failure;
+
+nan_ndp_notify_done:
+	nla_nest_end(msg, nested);
+	genlmsg_end(msg, hdr);
+
+	if (!wdev->owner_nlportid)
+		genlmsg_multicast_netns(&nl80211_fam, wiphy_net(&rdev->wiphy),
+					msg, 0, NL80211_MCGRP_NAN, gfp);
+	else
+		genlmsg_unicast(wiphy_net(&rdev->wiphy), msg,
+				wdev->owner_nlportid);
+	return;
+nla_put_failure:
+	nlmsg_free(msg);
+}
+EXPORT_SYMBOL(cfg80211_nan_ndp_notify);
 
 static int nl80211_get_protocol_features(struct sk_buff *skb,
 					 struct genl_info *info)
@@ -12718,6 +12953,90 @@ static int nl80211_set_multicast_to_unicast(struct sk_buff *skb,
 	return rdev_set_multicast_to_unicast(rdev, dev, enabled);
 }
 
+static int nl80211_set_pmk(struct sk_buff *skb, struct genl_info *info)
+{
+	struct cfg80211_registered_device *rdev = info->user_ptr[0];
+	struct net_device *dev = info->user_ptr[1];
+	struct wireless_dev *wdev = dev->ieee80211_ptr;
+	struct cfg80211_pmk_conf pmk_conf = {};
+	int ret;
+
+	if (wdev->iftype != NL80211_IFTYPE_STATION &&
+	    wdev->iftype != NL80211_IFTYPE_P2P_CLIENT)
+		return -EOPNOTSUPP;
+
+	if (!wiphy_ext_feature_isset(&rdev->wiphy,
+				     NL80211_EXT_FEATURE_4WAY_HANDSHAKE_STA_1X))
+		return -EOPNOTSUPP;
+
+	if (!info->attrs[NL80211_ATTR_MAC] || !info->attrs[NL80211_ATTR_PMK])
+		return -EINVAL;
+
+	wdev_lock(wdev);
+	if (!wdev->current_bss) {
+		ret = -ENOTCONN;
+		goto out;
+	}
+
+	pmk_conf.aa = nla_data(info->attrs[NL80211_ATTR_MAC]);
+	if (memcmp(pmk_conf.aa, wdev->current_bss->pub.bssid, ETH_ALEN)) {
+		ret = -EINVAL;
+		goto out;
+	}
+
+	pmk_conf.pmk = nla_data(info->attrs[NL80211_ATTR_PMK]);
+	pmk_conf.pmk_len = nla_len(info->attrs[NL80211_ATTR_PMK]);
+	if (pmk_conf.pmk_len != WLAN_PMK_LEN &&
+	    pmk_conf.pmk_len != WLAN_PMK_LEN_SUITE_B_192) {
+		ret = -EINVAL;
+		goto out;
+	}
+
+	if (info->attrs[NL80211_ATTR_PMKR0_NAME]) {
+		int r0_name_len = nla_len(info->attrs[NL80211_ATTR_PMKR0_NAME]);
+
+		if (r0_name_len != WLAN_PMK_NAME_LEN) {
+			ret = -EINVAL;
+			goto out;
+		}
+
+		pmk_conf.pmk_r0_name =
+			nla_data(info->attrs[NL80211_ATTR_PMKR0_NAME]);
+	}
+
+	ret = rdev_set_pmk(rdev, dev, &pmk_conf);
+out:
+	wdev_unlock(wdev);
+	return ret;
+}
+
+static int nl80211_del_pmk(struct sk_buff *skb, struct genl_info *info)
+{
+	struct cfg80211_registered_device *rdev = info->user_ptr[0];
+	struct net_device *dev = info->user_ptr[1];
+	struct wireless_dev *wdev = dev->ieee80211_ptr;
+	const u8 *aa;
+	int ret;
+
+	if (wdev->iftype != NL80211_IFTYPE_STATION &&
+	    wdev->iftype != NL80211_IFTYPE_P2P_CLIENT)
+		return -EOPNOTSUPP;
+
+	if (!wiphy_ext_feature_isset(&rdev->wiphy,
+				     NL80211_EXT_FEATURE_4WAY_HANDSHAKE_STA_1X))
+		return -EOPNOTSUPP;
+
+	if (!info->attrs[NL80211_ATTR_MAC])
+		return -EINVAL;
+
+	wdev_lock(wdev);
+	aa = nla_data(info->attrs[NL80211_ATTR_MAC]);
+	ret = rdev_del_pmk(rdev, dev, aa);
+	wdev_unlock(wdev);
+
+	return ret;
+}
+
 /* policy for the attributes of a single ftm target */
 static const struct nla_policy
 nl80211_ftm_target_policy[NL80211_FTM_TARGET_ATTR_MAX + 1] = {
@@ -13112,88 +13431,187 @@ nla_put_failure:
 	return -ENOBUFS;
 }
 
-static int nl80211_set_pmk(struct sk_buff *skb, struct genl_info *info)
+static int nl80211_nan_ndp(struct sk_buff *skb, struct genl_info *info)
 {
 	struct cfg80211_registered_device *rdev = info->user_ptr[0];
-	struct net_device *dev = info->user_ptr[1];
-	struct wireless_dev *wdev = dev->ieee80211_ptr;
-	struct cfg80211_pmk_conf pmk_conf = {};
-	int ret;
+	struct wireless_dev *wdev = info->user_ptr[1];
+	struct nlattr *tb[NUM_NL80211_NAN_NDP_ATTR];
+	struct cfg80211_nan_ndp_params params = {};
+	struct sk_buff *msg = NULL;
+	void *hdr = NULL;
+	int err = 0;
 
-	if (wdev->iftype != NL80211_IFTYPE_STATION &&
-	    wdev->iftype != NL80211_IFTYPE_P2P_CLIENT)
-		return -EOPNOTSUPP;
+	if (!wdev_running(wdev))
+		return -ENOTCONN;
 
-	if (!wiphy_ext_feature_isset(&rdev->wiphy,
-				     NL80211_EXT_FEATURE_4WAY_HANDSHAKE_OFFLOAD_STA))
-		return -EOPNOTSUPP;
-
-	if (!info->attrs[NL80211_ATTR_MAC] || !info->attrs[NL80211_ATTR_PMK])
+	if (!info->attrs[NL80211_ATTR_NAN_NDP_PARAMS])
 		return -EINVAL;
 
-	wdev_lock(wdev);
-	if (!wdev->current_bss) {
-		ret = -ENOTCONN;
-		goto out;
-	}
+	err = nla_parse_nested(tb, NL80211_NAN_NDP_MAX,
+			       info->attrs[NL80211_ATTR_NAN_NDP_PARAMS],
+			       nl80211_nan_ndp_policy,
+			       genl_info_extack(info));
+	if (err)
+		return err;
 
-	pmk_conf.aa = nla_data(info->attrs[NL80211_ATTR_MAC]);
-	if (memcmp(pmk_conf.aa, wdev->current_bss->pub.bssid, ETH_ALEN)) {
-		ret = -EINVAL;
-		goto out;
-	}
+	if (!tb[NL80211_NAN_NDP_OPER] || !tb[NL80211_NAN_NDP_PEER_NMI])
+		return -EINVAL;
 
-	pmk_conf.pmk = nla_data(info->attrs[NL80211_ATTR_PMK]);
-	pmk_conf.pmk_len = nla_len(info->attrs[NL80211_ATTR_PMK]);
-	if (pmk_conf.pmk_len != WLAN_PMK_LEN &&
-	    pmk_conf.pmk_len != WLAN_PMK_LEN_SUITE_B_192) {
-		ret = -EINVAL;
-		goto out;
-	}
+	params.oper = nla_get_u32(tb[NL80211_NAN_NDP_OPER]);
+	if (params.oper > NL80211_NAN_NDP_OPER_MAX)
+		return -EINVAL;
 
-	if (info->attrs[NL80211_ATTR_PMKR0_NAME]) {
-		int r0_name_len = nla_len(info->attrs[NL80211_ATTR_PMKR0_NAME]);
+	nla_memcpy(params.peer_nmi, tb[NL80211_NAN_NDP_PEER_NMI],
+		   ETH_ALEN);
 
-		if (r0_name_len != WLAN_PMK_NAME_LEN) {
-			ret = -EINVAL;
-			goto out;
+	if (params.oper == NL80211_NAN_NDP_OPER_REQ) {
+		if (!tb[NL80211_NAN_NDP_PUB_INST_ID])
+			return -EINVAL;
+
+		params.pub_inst_id =
+			nla_get_u8(tb[NL80211_NAN_NDP_PUB_INST_ID]);
+
+		/* request must be issued on a NAN data interface */
+		if (wdev->iftype != NL80211_IFTYPE_NAN_DATA)
+			return -EINVAL;
+
+		memcpy(params.init_ndi, wdev_address(wdev), ETH_ALEN);
+
+		/* prepare message propagate NDP ID to user space */
+		msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
+		if (WARN_ON(!msg))
+			return -ENOMEM;
+
+		hdr = nl80211hdr_put(msg, genl_info_snd_portid(info),
+				     info->snd_seq, 0, NL80211_CMD_NAN_NDP);
+		if (WARN_ON(!hdr)) {
+			nlmsg_free(msg);
+			return -ENOMEM;
+		}
+	} else {
+		if (!tb[NL80211_NAN_NDP_ID] || !tb[NL80211_NAN_NDP_INIT_NDI])
+			return -EINVAL;
+
+		params.ndp_id = nla_get_u8(tb[NL80211_NAN_NDP_ID]);
+		nla_memcpy(params.init_ndi, tb[NL80211_NAN_NDP_INIT_NDI],
+			   ETH_ALEN);
+
+		if (params.oper == NL80211_NAN_NDP_OPER_TERM) {
+			/* NDP termination must be handled on the NAN device */
+			if (wdev->iftype != NL80211_IFTYPE_NAN)
+				return -EINVAL;
+
+			/* should not be specified for termination */
+			if (tb[NL80211_NAN_NDP_QOS_MIN_SLOTS] ||
+			    tb[NL80211_NAN_NDP_QOS_MAX_LATENCY] ||
+			    tb[NL80211_NAN_NDP_SECURITY_PMK] ||
+			    tb[NL80211_NAN_NDP_SECURITY_CIPHER_SUITES] ||
+			    tb[NL80211_NAN_NDP_SECURITY_CTX_IDS] ||
+			    tb[NL80211_NAN_NDP_SSI])
+				return -EINVAL;
+
+			goto call_rdev;
 		}
 
-		pmk_conf.pmk_r0_name =
-			nla_data(info->attrs[NL80211_ATTR_PMKR0_NAME]);
+		params.rejected =
+			nla_get_flag(tb[NL80211_NAN_NDP_REJECTED]);
+
+		if (params.rejected) {
+			/* NDP rejection must be handled on the NAN device */
+			if (wdev->iftype != NL80211_IFTYPE_NAN)
+				return -EINVAL;
+
+			if (!tb[NL80211_NAN_NDP_REASON])
+				return -EINVAL;
+
+			params.reason_code =
+				nla_get_u8(tb[NL80211_NAN_NDP_REASON]);
+
+			/* should not be specified for rejection */
+			if (tb[NL80211_NAN_NDP_QOS_MIN_SLOTS] ||
+			    tb[NL80211_NAN_NDP_QOS_MAX_LATENCY] ||
+			    tb[NL80211_NAN_NDP_SECURITY_PMK] ||
+			    tb[NL80211_NAN_NDP_SECURITY_CIPHER_SUITES] ||
+			    tb[NL80211_NAN_NDP_SECURITY_CTX_IDS] ||
+			    tb[NL80211_NAN_NDP_SSI])
+				return -EINVAL;
+
+			goto call_rdev;
+		}
+
+		/* Non rejected response must be issued on a NAN data
+		 * interface
+		 */
+		if (wdev->iftype != NL80211_IFTYPE_NAN_DATA)
+			return -EINVAL;
+
+		memcpy(params.resp_ndi, wdev_address(wdev), ETH_ALEN);
 	}
 
-	ret = rdev_set_pmk(rdev, dev, &pmk_conf);
-out:
-	wdev_unlock(wdev);
-	return ret;
-}
+	/* handle QoS parameters */
+	if (tb[NL80211_NAN_NDP_QOS_MIN_SLOTS])
+		params.qos.min_slots =
+			nla_get_u8(tb[NL80211_NAN_NDP_QOS_MIN_SLOTS]);
+	else
+		params.qos.min_slots = NL80211_NAN_QOS_MIN_SLOTS_NO_PREF;
 
-static int nl80211_del_pmk(struct sk_buff *skb, struct genl_info *info)
-{
-	struct cfg80211_registered_device *rdev = info->user_ptr[0];
-	struct net_device *dev = info->user_ptr[1];
-	struct wireless_dev *wdev = dev->ieee80211_ptr;
-	const u8 *aa;
-	int ret;
+	if (tb[NL80211_NAN_NDP_QOS_MAX_LATENCY])
+		params.qos.max_latency =
+			nla_get_u16(tb[NL80211_NAN_NDP_QOS_MAX_LATENCY]);
+	else
+		params.qos.max_latency = NL80211_NAN_QOS_MAX_LATENCY_NO_PREF;
 
-	if (wdev->iftype != NL80211_IFTYPE_STATION &&
-	    wdev->iftype != NL80211_IFTYPE_P2P_CLIENT)
-		return -EOPNOTSUPP;
+	/* handle security parameters */
+	err = nl80211_nan_set_security(rdev, tb, &params.sec, false);
+	if (err)
+		goto fail;
 
-	if (!wiphy_ext_feature_isset(&rdev->wiphy,
-				     NL80211_EXT_FEATURE_4WAY_HANDSHAKE_OFFLOAD_STA))
-		return -EOPNOTSUPP;
+	/* security configuration mandates a PMK and a single cipher suite
+	 * identifier
+	 */
+	if (tb[NL80211_NAN_NDP_SECURITY_PMK]) {
+		if (hweight32(params.sec.cipher_suite_ids) != 1) {
+			err = -EINVAL;
+			goto fail;
+		}
 
-	if (!info->attrs[NL80211_ATTR_MAC])
-		return -EINVAL;
+		memcpy(params.pmk, nla_data(tb[NL80211_NAN_NDP_SECURITY_PMK]),
+		       CFG80211_NAN_PMK_LEN);
+	} else if (params.sec.cipher_suite_ids) {
+		err = -EINVAL;
+		goto fail;
+	}
 
-	wdev_lock(wdev);
-	aa = nla_data(info->attrs[NL80211_ATTR_MAC]);
-	ret = rdev_del_pmk(rdev, dev, aa);
-	wdev_unlock(wdev);
+	if (tb[NL80211_NAN_NDP_SSI]) {
+		params.serv_spec_info_len = nla_len(tb[NL80211_NAN_NDP_SSI]);
+		params.serv_spec_info = nla_memdup(tb[NL80211_NAN_NDP_SSI],
+						   GFP_KERNEL);
 
-	return ret;
+		if (!params.serv_spec_info) {
+			err = -EINVAL;
+			goto fail;
+		}
+	}
+
+call_rdev:
+	err = rdev_nan_ndp(rdev, wdev, &params);
+	kfree(params.sec.ctx_ids);
+	kfree(params.serv_spec_info);
+
+	if (err < 0 || params.oper != NL80211_NAN_NDP_OPER_REQ)
+		return err;
+
+	WARN_ON(nla_put_u8(msg, NL80211_NAN_NDP_ID, params.ndp_id) ||
+		nla_put(msg, NL80211_NAN_NDP_INIT_NDI, ETH_ALEN,
+			params.init_ndi));
+
+	genlmsg_end(msg, hdr);
+	return genlmsg_reply(msg, info);
+fail:
+	kfree(params.sec.ctx_ids);
+	kfree(params.serv_spec_info);
+	nlmsg_free(msg);
+	return err;
 }
 
 #define NL80211_FLAG_NEED_WIPHY		0x01
@@ -13517,6 +13935,12 @@ static __genl_const struct genl_ops nl80211_ops[] = {
 	{
 		.cmd = NL80211_CMD_REQ_SET_REG,
 		.doit = nl80211_req_set_reg,
+		.policy = nl80211_policy,
+		.flags = GENL_ADMIN_PERM,
+	},
+	{
+		.cmd = NL80211_CMD_RELOAD_REGDB,
+		.doit = nl80211_reload_regdb,
 		.policy = nl80211_policy,
 		.flags = GENL_ADMIN_PERM,
 	},
@@ -14079,6 +14503,20 @@ static __genl_const struct genl_ops nl80211_ops[] = {
 				  NL80211_FLAG_NEED_RTNL,
 	},
 	{
+		.cmd = NL80211_CMD_SET_PMK,
+		.doit = nl80211_set_pmk,
+		.policy = nl80211_policy,
+		.internal_flags = NL80211_FLAG_NEED_NETDEV_UP |
+				  NL80211_FLAG_NEED_RTNL,
+	},
+	{
+		.cmd = NL80211_CMD_DEL_PMK,
+		.doit = nl80211_del_pmk,
+		.policy = nl80211_policy,
+		.internal_flags = NL80211_FLAG_NEED_NETDEV_UP |
+				  NL80211_FLAG_NEED_RTNL,
+	},
+	{
 		.cmd = NL80211_CMD_MSRMENT_REQUEST,
 		.doit = nl80211_msrment_request,
 		.policy = nl80211_policy,
@@ -14102,19 +14540,14 @@ static __genl_const struct genl_ops nl80211_ops[] = {
 				  NL80211_FLAG_NEED_RTNL,
 	},
 	{
-		.cmd = NL80211_CMD_SET_PMK,
-		.doit = nl80211_set_pmk,
+		.cmd = NL80211_CMD_NAN_NDP,
+		.doit = nl80211_nan_ndp,
 		.policy = nl80211_policy,
-		.internal_flags = NL80211_FLAG_NEED_NETDEV_UP |
+		.flags = GENL_ADMIN_PERM,
+		.internal_flags = NL80211_FLAG_NEED_WDEV_UP |
 				  NL80211_FLAG_NEED_RTNL,
 	},
-	{
-		.cmd = NL80211_CMD_DEL_PMK,
-		.doit = nl80211_del_pmk,
-		.policy = nl80211_policy,
-		.internal_flags = NL80211_FLAG_NEED_NETDEV_UP |
-				  NL80211_FLAG_NEED_RTNL,
-	},
+
 };
 
 static struct genl_family nl80211_fam __genl_ro_after_init = {
@@ -14670,15 +15103,43 @@ void nl80211_send_roamed(struct cfg80211_registered_device *rdev,
 		     info->req_ie)) ||
 	    (info->resp_ie &&
 	     nla_put(msg, NL80211_ATTR_RESP_IE, info->resp_ie_len,
-		     info->resp_ie)) ||
-	    (info->authorized &&
-	     nla_put_flag(msg, NL80211_ATTR_CONNECTION_AUTHORIZED)))
+		     info->resp_ie)))
 		goto nla_put_failure;
 
 	genlmsg_end(msg, hdr);
 
 	genlmsg_multicast_netns(&nl80211_fam, wiphy_net(&rdev->wiphy), msg, 0,
 				NL80211_MCGRP_MLME, gfp);
+	return;
+
+ nla_put_failure:
+	genlmsg_cancel(msg, hdr);
+	nlmsg_free(msg);
+}
+
+void nl80211_send_port_authorized(struct cfg80211_registered_device *rdev,
+				  struct net_device *netdev, const u8 *bssid)
+{
+	struct sk_buff *msg;
+	void *hdr;
+
+	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
+	if (!msg)
+		return;
+
+	hdr = nl80211hdr_put(msg, 0, 0, 0, NL80211_CMD_PORT_AUTHORIZED);
+	if (!hdr) {
+		nlmsg_free(msg);
+		return;
+	}
+
+	if (nla_put(msg, NL80211_ATTR_MAC, ETH_ALEN, bssid))
+		goto nla_put_failure;
+
+	genlmsg_end(msg, hdr);
+
+	genlmsg_multicast_netns(&nl80211_fam, wiphy_net(&rdev->wiphy), msg, 0,
+				NL80211_MCGRP_MLME, GFP_KERNEL);
 	return;
 
  nla_put_failure:
@@ -14705,7 +15166,7 @@ void nl80211_send_disconnected(struct cfg80211_registered_device *rdev,
 
 	if (nla_put_u32(msg, NL80211_ATTR_WIPHY, rdev->wiphy_idx) ||
 	    nla_put_u32(msg, NL80211_ATTR_IFINDEX, netdev->ifindex) ||
-	    (from_ap && reason &&
+	    (reason &&
 	     nla_put_u16(msg, NL80211_ATTR_REASON_CODE, reason)) ||
 	    (from_ap &&
 	     nla_put_flag(msg, NL80211_ATTR_DISCONNECTED_BY_AP)) ||
@@ -15059,7 +15520,7 @@ static bool __nl80211_unexpected_frame(struct net_device *dev, u8 cmd,
 	struct cfg80211_registered_device *rdev = wiphy_to_rdev(wdev->wiphy);
 	struct sk_buff *msg;
 	void *hdr;
-	u32 nlportid = ACCESS_ONCE(wdev->ap_unexpected_nlportid);
+	u32 nlportid = READ_ONCE(wdev->ap_unexpected_nlportid);
 
 	if (!nlportid)
 		return false;
