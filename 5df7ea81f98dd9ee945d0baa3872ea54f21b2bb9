@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5434083d_914bc2d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-03-27T03:37:37Z",
+      "side": 1,
+      "message": "Is this TEST actually relevant? This only touches the native mac80211, which AFAIK is not being used by any of our maintained drivers (e.g., iwl7000).",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "5df7ea81f98dd9ee945d0baa3872ea54f21b2bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
