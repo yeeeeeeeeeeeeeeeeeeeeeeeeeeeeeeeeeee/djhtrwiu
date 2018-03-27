@@ -772,11 +772,11 @@ static int venc_set_properties(struct venus_inst *inst)
 	return 0;
 }
 
-static int venc_init_session(struct venus_inst *inst)
+static int venc_init_session(struct venus_inst *inst, bool change_state)
 {
 	int ret;
 
-	ret = hfi_session_init(inst, inst->fmt_cap->pixfmt);
+	ret = hfi_session_init(inst, inst->fmt_cap->pixfmt, change_state);
 	if (ret)
 		return ret;
 
@@ -796,7 +796,7 @@ static int venc_init_session(struct venus_inst *inst)
 
 	return 0;
 deinit:
-	hfi_session_deinit(inst);
+	hfi_session_deinit(inst, change_state);
 	return ret;
 }
 
@@ -804,8 +804,14 @@ static int venc_out_num_buffers(struct venus_inst *inst, unsigned int *num)
 {
 	struct hfi_buffer_requirements bufreq;
 	int ret;
+	bool change_state = inst->state == INST_UNINIT;
 
-	ret = venc_init_session(inst);
+	/*
+	 * Session is inited here even though there could
+	 * be an existing session. Do not change the inst
+	 * state based on this temporary session.
+	 */
+	ret = venc_init_session(inst, change_state);
 	if (ret)
 		return ret;
 
@@ -813,7 +819,7 @@ static int venc_out_num_buffers(struct venus_inst *inst, unsigned int *num)
 
 	*num = bufreq.count_actual;
 
-	hfi_session_deinit(inst);
+	hfi_session_deinit(inst, change_state);
 
 	return ret;
 }
@@ -910,6 +916,7 @@ static int venc_start_streaming(struct vb2_queue *q, unsigned int count)
 {
 	struct venus_inst *inst = vb2_get_drv_priv(q);
 	int ret;
+	bool change_state = inst->state == INST_UNINIT;
 
 	mutex_lock(&inst->lock);
 
@@ -928,7 +935,7 @@ static int venc_start_streaming(struct vb2_queue *q, unsigned int count)
 	inst->sequence_cap = 0;
 	inst->sequence_out = 0;
 
-	ret = venc_init_session(inst);
+	ret = venc_init_session(inst, change_state);
 	if (ret)
 		goto bufs_done;
 
@@ -945,6 +952,10 @@ static int venc_start_streaming(struct vb2_queue *q, unsigned int count)
 	if (ret)
 		goto deinit_sess;
 
+	ret = venus_helper_alloc_intbufs(inst);
+	if (ret)
+		goto deinit_sess;
+
 	ret = venus_helper_vb2_start_streaming(inst);
 	if (ret)
 		goto deinit_sess;
@@ -954,9 +965,9 @@ static int venc_start_streaming(struct vb2_queue *q, unsigned int count)
 	return 0;
 
 deinit_sess:
-	hfi_session_deinit(inst);
+	hfi_session_deinit(inst, change_state);
 bufs_done:
-	venus_helper_buffers_done(inst, VB2_BUF_STATE_QUEUED);
+	venus_helper_buffers_done(inst, q->type, VB2_BUF_STATE_QUEUED);
 	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
 		inst->streamon_out = 0;
 	else

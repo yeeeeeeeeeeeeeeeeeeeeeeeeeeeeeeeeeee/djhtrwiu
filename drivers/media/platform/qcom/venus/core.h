@@ -279,6 +279,7 @@ struct venus_inst {
 	unsigned int output_buf_size;
 	unsigned int output2_buf_size;
 	bool reconfig;
+	bool cc_sent;
 	u32 reconfig_width;
 	u32 reconfig_height;
 	u32 sequence_cap;

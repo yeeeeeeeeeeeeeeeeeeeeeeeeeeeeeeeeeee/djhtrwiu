@@ -161,15 +161,15 @@ int hfi_core_trigger_ssr(struct venus_core *core, u32 type);
 int hfi_core_ping(struct venus_core *core);
 int hfi_session_create(struct venus_inst *inst, const struct hfi_inst_ops *ops);
 void hfi_session_destroy(struct venus_inst *inst);
-int hfi_session_init(struct venus_inst *inst, u32 pixfmt);
-int hfi_session_deinit(struct venus_inst *inst);
+int hfi_session_init(struct venus_inst *inst, u32 pixfmt, bool);
+int hfi_session_deinit(struct venus_inst *inst, bool);
 int hfi_session_start(struct venus_inst *inst);
 int hfi_session_stop(struct venus_inst *inst);
 int hfi_session_continue(struct venus_inst *inst);
 int hfi_session_abort(struct venus_inst *inst);
 int hfi_session_load_res(struct venus_inst *inst);
 int hfi_session_unload_res(struct venus_inst *inst);
-int hfi_session_flush(struct venus_inst *inst);
+int hfi_session_flush(struct venus_inst *inst, u32 mode);
 int hfi_session_set_buffers(struct venus_inst *inst,
 			    struct hfi_buffer_desc *bd);
 int hfi_session_unset_buffers(struct venus_inst *inst,
