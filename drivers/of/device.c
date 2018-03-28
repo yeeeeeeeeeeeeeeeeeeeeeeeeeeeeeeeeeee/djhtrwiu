@@ -182,6 +182,7 @@ EXPORT_SYMBOL_GPL(of_dma_configure);
 void of_dma_deconfigure(struct device *dev)
 {
 	arch_teardown_dma_ops(dev);
+	of_iommu_deconfigure(dev);
 }
 
 int of_device_register(struct platform_device *pdev)

@@ -160,6 +160,17 @@ static int of_pci_iommu_init(struct pci_dev *pdev, u16 alias, void *data)
 	return err;
 }
 
+void of_iommu_deconfigure(struct device *dev)
+{
+	const struct iommu_ops *ops = NULL;
+
+	if (dev->iommu_fwspec && dev->iommu_fwspec->ops)
+		ops = dev->iommu_fwspec->ops;
+
+	if (ops && ops->remove_device && dev->iommu_group)
+		ops->remove_device(dev);
+}
+
 const struct iommu_ops *of_iommu_configure(struct device *dev,
 					   struct device_node *master_np)
 {
