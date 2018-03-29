@@ -16,6 +16,8 @@
  * EC about audio data.
  */
 
+#define DEBUG
+
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/kernel.h>
