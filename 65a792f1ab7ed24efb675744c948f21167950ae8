@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "864da091_c83ffd8e",
+        "filename": "drivers/gpu/drm/i915/i915_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1185099
+      },
+      "writtenOn": "2018-04-04T06:33:31Z",
+      "side": 1,
+      "message": "I think having (IS_SKYLAKE(dev_priv) || IS_KABYLAKE(dev_priv) check here is better as we have validated only SKL / KBL but not GLK, for example.",
+      "range": {
+        "startLine": 1875,
+        "startChar": 5,
+        "endLine": 1875,
+        "endChar": 29
+      },
+      "revId": "65a792f1ab7ed24efb675744c948f21167950ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
