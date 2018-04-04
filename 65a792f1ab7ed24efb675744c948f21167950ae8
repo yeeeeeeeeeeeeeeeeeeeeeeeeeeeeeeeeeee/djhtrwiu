@@ -118,6 +118,30 @@
       "revId": "65a792f1ab7ed24efb675744c948f21167950ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8068c95d_d72117be",
+        "filename": "drivers/gpu/drm/i915/i915_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-04-04T18:00:09Z",
+      "side": 1,
+      "message": "Some more background: Introduce IS_GEN9_BC for Skylake and Kabylake.\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dv4.12-rc1~86^2~35^2~404",
+      "parentUuid": "7c405437_828b5598",
+      "range": {
+        "startLine": 1875,
+        "startChar": 5,
+        "endLine": 1875,
+        "endChar": 29
+      },
+      "revId": "65a792f1ab7ed24efb675744c948f21167950ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
