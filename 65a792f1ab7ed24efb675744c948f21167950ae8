@@ -70,6 +70,30 @@
       "revId": "65a792f1ab7ed24efb675744c948f21167950ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a825479_21a9fe1c",
+        "filename": "drivers/gpu/drm/i915/i915_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1229204
+      },
+      "writtenOn": "2018-04-04T17:45:03Z",
+      "side": 1,
+      "message": "But why would we want this CHROMIUM fix specific to any certain GEN device ?\n\nThe chances of missing the execbuffer ioctl is equal in all boards. The corner case could comeup in other SoC as well.",
+      "parentUuid": "726a0a36_6f5397b8",
+      "range": {
+        "startLine": 1875,
+        "startChar": 5,
+        "endLine": 1875,
+        "endChar": 29
+      },
+      "revId": "65a792f1ab7ed24efb675744c948f21167950ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
