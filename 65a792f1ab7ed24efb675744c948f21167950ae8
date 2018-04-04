@@ -46,6 +46,30 @@
       "revId": "65a792f1ab7ed24efb675744c948f21167950ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "726a0a36_6f5397b8",
+        "filename": "drivers/gpu/drm/i915/i915_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-04-04T17:36:50Z",
+      "side": 1,
+      "message": "Yes, I suggest we put the IS_SKYLAKE(dev_priv) || IS_KABYLAKE(dev_priv) check because in future some one may decide to forward port this patch, or for instance if we decide to make a KBL product with later kernels.",
+      "parentUuid": "ce883279_576c4936",
+      "range": {
+        "startLine": 1875,
+        "startChar": 5,
+        "endLine": 1875,
+        "endChar": 29
+      },
+      "revId": "65a792f1ab7ed24efb675744c948f21167950ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
