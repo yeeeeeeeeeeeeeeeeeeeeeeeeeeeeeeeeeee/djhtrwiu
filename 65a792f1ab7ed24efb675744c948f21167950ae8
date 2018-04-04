@@ -94,6 +94,30 @@
       "revId": "65a792f1ab7ed24efb675744c948f21167950ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c405437_828b5598",
+        "filename": "drivers/gpu/drm/i915/i915_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2018-04-04T17:52:11Z",
+      "side": 1,
+      "message": "Oh. If the change is applicable to other SoC\u0027s, sure, then we shouldn\u0027t add this check (I assumed that this change is only applicable to SKL and KBL).",
+      "parentUuid": "5a825479_21a9fe1c",
+      "range": {
+        "startLine": 1875,
+        "startChar": 5,
+        "endLine": 1875,
+        "endChar": 29
+      },
+      "revId": "65a792f1ab7ed24efb675744c948f21167950ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
