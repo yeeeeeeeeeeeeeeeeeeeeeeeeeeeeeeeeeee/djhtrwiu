@@ -142,6 +142,29 @@
       "revId": "65a792f1ab7ed24efb675744c948f21167950ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea8f9c25_2c8376d6",
+        "filename": "drivers/gpu/drm/i915/i915_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1146375
+      },
+      "writtenOn": "2018-04-05T18:40:44Z",
+      "side": 1,
+      "message": "The root of the issue is the flaw in the current drm \u0026 i915 design on v4.4. The issue is not tied to an SoC but to the drm implementation. \n\nMy intention is to fix for current and future Big core \u0026 Atom SoC.\n\nAs for testing on Atom SoC, GLK S0ix is in early stage. We may not be able to reproduce \u0026 verify fix.\n\nI did reproduce the failing scenario on APL (although with much more difficulty) \u0026 verified the patch.\n\nThus I feel the current version check for gen9 and later is appropriate. Let me know if you agree.",
+      "range": {
+        "startLine": 1875,
+        "startChar": 5,
+        "endLine": 1875,
+        "endChar": 29
+      },
+      "revId": "65a792f1ab7ed24efb675744c948f21167950ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
