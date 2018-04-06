@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24c2bb1c_a1c87c98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120930
+      },
+      "writtenOn": "2018-04-06T16:57:02Z",
+      "side": 1,
+      "message": "FROMLIST normally refers to work in progress that will be merged later after a few more rounds of review upstream. This patch will never be merged upstream so I think CHROMIUM is better. Guenter what does your kernel automation think?",
+      "revId": "e3d0231f192af56662d6285e54f45a7e4cd92687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
