@@ -16,6 +16,24 @@
       "revId": "e3d0231f192af56662d6285e54f45a7e4cd92687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab7e665_79bdf6ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-04-06T21:50:54Z",
+      "side": 1,
+      "message": "Doesn\u0027t matter, really. The automation scripts will determine that the patche neer made it upstream. Only difference is that it will _try_ to find the patch upstream if tagged FROMLIST, but it won\u0027t even try to find it if tagged CHROMIUM.",
+      "parentUuid": "24c2bb1c_a1c87c98",
+      "revId": "e3d0231f192af56662d6285e54f45a7e4cd92687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
