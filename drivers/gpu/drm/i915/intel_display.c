@@ -5935,6 +5935,10 @@ static void valleyview_crtc_enable(struct drm_crtc *crtc)
 	struct intel_encoder *encoder;
 	int pipe = intel_crtc->pipe;
 	bool is_dsi;
+	u32 val1 = 0;
+	u32 val2 = 0;
+	u32 val3 = 0;
+	u32 val4 = 0;
 
 	if (WARN_ON(intel_crtc->active))
 		return;
@@ -5989,6 +5993,26 @@ static void valleyview_crtc_enable(struct drm_crtc *crtc)
 
 	for_each_encoder_on_crtc(dev, crtc, encoder)
 		encoder->enable(encoder);
+
+	if (IS_CHERRYVIEW(dev_priv)) {
+		mutex_lock(&dev_priv->sb_lock);
+
+		val1 = vlv_bunit_read(dev_priv, 0xb);
+		val2 = vlv_bunit_read(dev_priv, 0xc);
+		val3 = vlv_bunit_read(dev_priv, 0xd);
+		val4 = vlv_bunit_read(dev_priv, 0xe);
+
+		if (val1 != 0x2b1f2f2f && val2 != 0x2f2f2f2f &&
+			val3 != 0x2f2f2f2f && val4 != 0x2f2f2f2f) {
+
+			vlv_bunit_write(dev_priv, 0xb, 0x2b1f2f2f);
+			vlv_bunit_write(dev_priv, 0xc, 0x2f2f2f2f);
+			vlv_bunit_write(dev_priv, 0xd, 0x2f2f2f2f);
+			vlv_bunit_write(dev_priv, 0xe, 0x2f2f2f2f);
+		}
+		mutex_unlock(&dev_priv->sb_lock);
+	}
+
 }
 
 static void i9xx_set_pll_dividers(struct intel_crtc *crtc)
@@ -13419,7 +13443,6 @@ static int intel_atomic_commit(struct drm_device *dev,
 		intel_modeset_check_state(dev, state);
 
 	drm_atomic_state_free(state);
-
 	return 0;
 }
 
