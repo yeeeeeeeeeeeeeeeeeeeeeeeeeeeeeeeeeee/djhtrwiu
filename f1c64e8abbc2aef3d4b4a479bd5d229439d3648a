@@ -16,6 +16,40 @@
       "revId": "f1c64e8abbc2aef3d4b4a479bd5d229439d3648a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a78ae0_79d95448",
+        "filename": "drivers/acpi/spcr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-04-09T19:00:24Z",
+      "side": 1,
+      "message": "ACPI_SPCR_TABLE is bool, but the function is declared in code which can be built as module. You can not call such a function from code built into the kernel.",
+      "revId": "f1c64e8abbc2aef3d4b4a479bd5d229439d3648a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e42ada9e_6915cd11",
+        "filename": "include/linux/serial_8250.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-04-09T19:00:24Z",
+      "side": 1,
+      "message": "SERIAL_8250 is tristate. If defined as module, this will evaluate to false, and the external and the static declaration will conflict. This will require \"#if IS_ENABLED(CONFIG_SERIAL_8250)\".",
+      "revId": "f1c64e8abbc2aef3d4b4a479bd5d229439d3648a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
