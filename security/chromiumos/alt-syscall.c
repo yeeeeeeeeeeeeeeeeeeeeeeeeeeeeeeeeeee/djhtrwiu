@@ -17,7 +17,9 @@
 #include <linux/slab.h>
 #include <linux/socket.h>
 #include <linux/syscalls.h>
+#include <linux/sysctl.h>
 #include <linux/timex.h>
+#include <linux/time.h>
 
 #include <asm/unistd.h>
 
@@ -26,6 +28,34 @@ static int allow_devmode_syscalls;
 #ifdef CONFIG_SYSCTL
 static int zero;
 static int one = 1;
+
+static int container_boot_time_ctl_handler(struct ctl_table *table, int write,
+					   void __user *buffer, size_t *lenp,
+					   loff_t *ppos)
+{
+	struct pid_namespace *pid_ns = task_active_pid_ns(current);
+	struct ctl_table tmp = *table;
+	u64 container_boot_time = 0;
+	int error;
+
+	if (!write) {
+		down_read(&pid_ns->time_offset_sem);
+		container_boot_time = timespec_to_ns(&pid_ns->time_offset);
+		up_read(&pid_ns->time_offset_sem);
+	}
+
+	tmp.data = &container_boot_time;
+	error = proc_doulongvec_minmax(&tmp, write, buffer, lenp, ppos);
+	if (error)
+		return error;
+
+	if (write) {
+		down_write(&pid_ns->time_offset_sem);
+		pid_ns->time_offset = ns_to_timespec(container_boot_time);
+		up_write(&pid_ns->time_offset_sem);
+	}
+	return error;
+}
 
 static struct ctl_path chromiumos_sysctl_path[] = {
 	{ .procname = "kernel", },
@@ -43,6 +73,12 @@ static struct ctl_table chromiumos_sysctl_table[] = {
 		.proc_handler   = proc_dointvec_minmax,
 		.extra1         = &zero,
 		.extra2         = &one,
+	},
+	{
+		.procname       = "container_boot_time",
+		.maxlen         = sizeof(u64),
+		.mode           = 0644,
+		.proc_handler   = container_boot_time_ctl_handler
 	},
 	{ }
 };
@@ -629,6 +665,36 @@ static asmlinkage long android_clock_adjtime(const clockid_t which_clock,
 	return sys_clock_adjtime(which_clock, buf);
 }
 
+static asmlinkage long android_clock_gettime(const clockid_t which_clock,
+					     struct timespec __user *tp)
+{
+	if (which_clock == CLOCK_BOOTTIME) {
+		/* In order to preserve the illusion that the container's boot
+		 * clock is set when the container start, a sysctl bias is used
+		 * to store when the container was started and then we subtract
+		 * from it every time userspace consults this.
+		 */
+		struct pid_namespace *pid_ns = task_active_pid_ns(current);
+		struct timespec kernel_tp, time_offset_tp, boot_tp;
+		int error;
+
+		error = sys_clock_gettime(which_clock, tp);
+		if (error)
+			return error;
+		if (copy_from_user(&kernel_tp, tp, sizeof(kernel_tp)))
+			return -EFAULT;
+		down_read(&pid_ns->time_offset_sem);
+		time_offset_tp = pid_ns->time_offset;
+		up_read(&pid_ns->time_offset_sem);
+		boot_tp = timespec_sub(kernel_tp, time_offset_tp);
+		if (copy_to_user(tp, &boot_tp, sizeof(boot_tp)))
+			return -EFAULT;
+
+		return error;
+	}
+	return sys_clock_gettime(which_clock, tp);
+}
+
 static asmlinkage long android_getcpu(unsigned __user *cpu,
 				      unsigned __user *node,
 				      struct getcpu_cache __user *tcache)
@@ -646,7 +712,7 @@ static struct syscall_whitelist_entry android_whitelist[] = {
 	SYSCALL_ENTRY(chdir),
 	SYSCALL_ENTRY_ALT(clock_adjtime, android_clock_adjtime),
 	SYSCALL_ENTRY(clock_getres),
-	SYSCALL_ENTRY(clock_gettime),
+	SYSCALL_ENTRY_ALT(clock_gettime, android_clock_gettime),
 	SYSCALL_ENTRY(clock_nanosleep),
 	SYSCALL_ENTRY(clock_settime),
 	SYSCALL_ENTRY(clone),
@@ -1143,6 +1209,37 @@ android_compat_clock_adjtime(const clockid_t which_clock,
 	return compat_sys_clock_adjtime(which_clock, buf);
 }
 
+static asmlinkage long
+android_compat_clock_gettime(const clockid_t which_clock,
+			     struct compat_timespec __user *tp)
+{
+	if (which_clock == CLOCK_BOOTTIME) {
+		/* In order to preserve the illusion that the container's boot
+		 * clock is set when the container start, a sysctl bias is used
+		 * to store when the container was started and then we subtract
+		 * from it every time userspace consults this.
+		 */
+		struct pid_namespace *pid_ns = task_active_pid_ns(current);
+		struct timespec kernel_tp, time_offset_tp, boot_tp;
+		int error;
+
+		error = compat_sys_clock_gettime(which_clock, tp);
+		if (error)
+			return error;
+		if (compat_get_timespec(&kernel_tp, tp))
+			return -EFAULT;
+		down_read(&pid_ns->time_offset_sem);
+		time_offset_tp = pid_ns->time_offset;
+		up_read(&pid_ns->time_offset_sem);
+		boot_tp = timespec_sub(kernel_tp, time_offset_tp);
+		if (compat_put_timespec(&boot_tp, tp))
+			return -EFAULT;
+
+		return error;
+	}
+	return compat_sys_clock_gettime(which_clock, tp);
+}
+
 static struct syscall_whitelist_entry android_compat_whitelist[] = {
 	COMPAT_SYSCALL_ENTRY(access),
 	COMPAT_SYSCALL_ENTRY_ALT(adjtimex, android_compat_adjtimex),
@@ -1153,7 +1250,7 @@ static struct syscall_whitelist_entry android_compat_whitelist[] = {
 	COMPAT_SYSCALL_ENTRY(chmod),
 	COMPAT_SYSCALL_ENTRY_ALT(clock_adjtime, android_compat_clock_adjtime),
 	COMPAT_SYSCALL_ENTRY(clock_getres),
-	COMPAT_SYSCALL_ENTRY(clock_gettime),
+	COMPAT_SYSCALL_ENTRY_ALT(clock_gettime, android_compat_clock_gettime),
 	COMPAT_SYSCALL_ENTRY(clock_nanosleep),
 	COMPAT_SYSCALL_ENTRY(clock_settime),
 	COMPAT_SYSCALL_ENTRY(clone),

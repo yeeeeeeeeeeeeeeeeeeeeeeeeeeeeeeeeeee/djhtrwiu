@@ -123,6 +123,11 @@ static struct pid_namespace *create_pid_namespace(struct user_namespace *user_ns
 	for (i = 1; i < PIDMAP_ENTRIES; i++)
 		atomic_set(&ns->pidmap[i].nr_free, BITS_PER_PAGE);
 
+	down_read(&parent_pid_ns->time_offset_sem);
+	ns->time_offset = parent_pid_ns->time_offset;
+	init_rwsem(&ns->time_offset_sem);
+	up_read(&parent_pid_ns->time_offset_sem);
+
 	return ns;
 
 out_free_map:

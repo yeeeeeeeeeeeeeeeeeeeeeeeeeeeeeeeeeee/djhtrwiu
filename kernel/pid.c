@@ -83,6 +83,8 @@ struct pid_namespace init_pid_ns = {
 #ifdef CONFIG_PID_NS
 	.ns.ops = &pidns_operations,
 #endif
+	.time_offset_sem =
+	__RWSEM_INITIALIZER(init_pid_ns.time_offset_sem),
 };
 EXPORT_SYMBOL_GPL(init_pid_ns);
 

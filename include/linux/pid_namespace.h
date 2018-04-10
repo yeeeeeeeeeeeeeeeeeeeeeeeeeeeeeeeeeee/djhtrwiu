@@ -9,6 +9,8 @@
 #include <linux/nsproxy.h>
 #include <linux/kref.h>
 #include <linux/ns_common.h>
+#include <linux/rwsem.h>
+#include <linux/time.h>
 
 struct pidmap {
        atomic_t nr_free;
@@ -45,6 +47,9 @@ struct pid_namespace {
 	int hide_pid;
 	int reboot;	/* group exit code if this pidns was rebooted */
 	struct ns_common ns;
+	/* A time offset for CLOCK_BOOTTIME */
+	struct timespec time_offset;
+	struct rw_semaphore time_offset_sem;
 };
 
 extern struct pid_namespace init_pid_ns;
