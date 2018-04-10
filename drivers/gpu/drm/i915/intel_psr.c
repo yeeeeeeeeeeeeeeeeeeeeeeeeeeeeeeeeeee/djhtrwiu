@@ -597,6 +597,12 @@ static void hsw_psr_enable_source(struct intel_dp *intel_dp,
 			   EDP_PSR_DEBUG_MASK_LPSP |
 			   EDP_PSR_DEBUG_MASK_MAX_SLEEP |
 			   EDP_PSR_DEBUG_MASK_DISP_REG_WRITE);
+
+		/* Display WA #1110: skl,kbl,cfl,bxt */
+		if (IS_GEN9(dev_priv) || IS_BROXTON(dev_priv)) {
+			chicken |= DDI_MASK_INTERRUPTS_PSR;
+			I915_WRITE(CHICKEN_TRANS(cpu_transcoder), chicken);
+		}
 	} else {
 		/*
 		 * Per Spec: Avoid continuous PSR exit by masking MEMUP
