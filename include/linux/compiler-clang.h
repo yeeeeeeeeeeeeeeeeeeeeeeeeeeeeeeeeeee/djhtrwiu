@@ -15,6 +15,7 @@
  * with any version that can compile the kernel
  */
 #define __UNIQUE_ID(prefix) __PASTE(__PASTE(__UNIQUE_ID_, prefix), __COUNTER__)
+<<<<<<< HEAD   (12423b UPSTREAM: mac80211: synchronize driver rx queues before remo)
 
 #define randomized_struct_fields_start	struct {
 #define randomized_struct_fields_end	};
@@ -39,3 +40,5 @@
 #ifdef __noretpoline
 #undef __noretpoline
 #endif
+=======
+>>>>>>> BRANCH (dbb787 Linux 4.4.128)

@@ -1173,6 +1173,7 @@ static int elan_probe(struct i2c_client *client,
 		return error;
 	}
 
+<<<<<<< HEAD   (12423b UPSTREAM: mac80211: synchronize driver rx queues before remo)
 	/*
 	 * Unfortunately vendors like to interchange touchpad parts
 	 * between factory runs, but keep the same DTS, so we can't
@@ -1193,6 +1194,13 @@ static int elan_probe(struct i2c_client *client,
 				error);
 			return -ENXIO;
 		}
+=======
+	/* Make sure there is something at this address */
+	error = i2c_smbus_read_byte(client);
+	if (error < 0) {
+		dev_dbg(&client->dev, "nothing at this address: %d\n", error);
+		return -ENXIO;
+>>>>>>> BRANCH (dbb787 Linux 4.4.128)
 	}
 
 	/* Initialize the touchpad. */

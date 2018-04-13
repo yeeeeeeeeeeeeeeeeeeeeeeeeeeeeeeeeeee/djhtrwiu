@@ -438,9 +438,12 @@ static __net_init int sysctl_core_net_init(struct net *net)
 {
 	struct ctl_table *tbl;
 
+<<<<<<< HEAD   (12423b UPSTREAM: mac80211: synchronize driver rx queues before remo)
 	net->core.sysctl_somaxconn = SOMAXCONN;
 	net->core.sysctl_android_paranoid = 0;
 
+=======
+>>>>>>> BRANCH (dbb787 Linux 4.4.128)
 	tbl = netns_core_table;
 	if (!net_eq(net, &init_net)) {
 		tbl = kmemdup(tbl, sizeof(netns_core_table), GFP_KERNEL);
