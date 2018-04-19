@@ -1612,7 +1612,6 @@ int drm_atomic_check_only(struct drm_atomic_state *state)
 			return ret;
 		}
 	}
-
 	for_each_new_crtc_in_state(state, crtc, crtc_state, i) {
 		ret = drm_atomic_crtc_check(crtc, crtc_state);
 		if (ret) {

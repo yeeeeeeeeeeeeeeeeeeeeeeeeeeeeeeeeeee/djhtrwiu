@@ -483,6 +483,7 @@ static void calculate_viewport(struct pipe_ctx *pipe_ctx)
 	/* offset = surf_src.ofs + (clip.ofs - surface->dst_rect.ofs) * scl_ratio
 	 * num_pixels = clip.num_pix * scl_ratio
 	 */
+	if (plane_state->dst_rect.width && plane_state->dst_rect.height) {
 	data->viewport.x = surf_src.x + (clip.x - plane_state->dst_rect.x) *
 			surf_src.width / plane_state->dst_rect.width;
 	data->viewport.width = clip.width *
@@ -492,7 +493,7 @@ static void calculate_viewport(struct pipe_ctx *pipe_ctx)
 			surf_src.height / plane_state->dst_rect.height;
 	data->viewport.height = clip.height *
 			surf_src.height / plane_state->dst_rect.height;
-
+	}
 	/* Round down, compensate in init */
 	data->viewport_c.x = data->viewport.x / vpc_div;
 	data->viewport_c.y = data->viewport.y / vpc_div;

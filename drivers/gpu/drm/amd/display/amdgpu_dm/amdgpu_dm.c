@@ -3990,7 +3990,7 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
 		}
 		spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
 
-		if (!pflip_needed) {
+		if (!pflip_needed || plane->type == DRM_PLANE_TYPE_OVERLAY) {
 			WARN_ON(!dm_new_plane_state->dc_state);
 
 			plane_states_constructed[planes_count] = dm_new_plane_state->dc_state;
@@ -4624,7 +4624,6 @@ static int dm_update_planes_state(struct dc *dc,
 	bool pflip_needed  = !state->allow_modeset;
 	int ret = 0;
 
-
 	/* Add new planes, in reverse order as DC expectation */
 	for_each_oldnew_plane_in_state_reverse(state, plane, old_plane_state, new_plane_state, i) {
 		new_plane_crtc = new_plane_state->crtc;
@@ -4638,8 +4637,11 @@ static int dm_update_planes_state(struct dc *dc,
 
 		/* Remove any changed/removed planes */
 		if (!enable) {
-			if (pflip_needed)
+			if (pflip_needed && plane && plane->type != DRM_PLANE_TYPE_OVERLAY)
 				continue;
+
+			if (plane && plane->type == DRM_PLANE_TYPE_OVERLAY)
+				printk(KERN_CRIT"deleting  dc state for underlay\n");
 
 			if (!old_plane_crtc)
 				continue;
@@ -4684,11 +4686,13 @@ static int dm_update_planes_state(struct dc *dc,
 			if (!dm_new_crtc_state->stream)
 				continue;
 
-			if (pflip_needed)
-				continue;
+			if (pflip_needed && plane && plane->type != DRM_PLANE_TYPE_OVERLAY)
+					continue;
 
 			WARN_ON(dm_new_plane_state->dc_state);
 
+			if (plane && plane->type == DRM_PLANE_TYPE_OVERLAY)
+				printk(KERN_CRIT"creating dc state for underlay\n");
 			dm_new_plane_state->dc_state = dc_create_plane_state(dc);
 
 			DRM_DEBUG_DRIVER("Enabling DRM plane: %d on DRM crtc %d\n",
@@ -4768,7 +4772,6 @@ static int amdgpu_dm_atomic_check(struct drm_device *dev,
 	 * or plane update which implies non fast surface update.
 	 */
 	bool lock_and_validation_needed = false;
-
 	ret = drm_atomic_helper_check_modeset(dev, state);
 	if (ret)
 		goto fail;
