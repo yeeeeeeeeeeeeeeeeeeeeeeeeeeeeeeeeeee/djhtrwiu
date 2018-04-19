@@ -29,6 +29,15 @@
 	chosen {
 		stdout-path = "serial0:115200n8";
 	};
+
+	gpio-restart {
+		compatible = "gpio-restart";
+		gpios = <&tlmm 116 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ap_rst_req>;
+		priority = <200>;
+	};
+
 };
 
 &soc {
@@ -60,6 +69,11 @@
 				pins = "gpio4", "gpio5";
 				bias-pull-down;
 			};
+		};
+
+		ap_rst_req: ap-rst-req {
+			pins = "gpio116";
+			bias-disable;
 		};
 	};
 };
