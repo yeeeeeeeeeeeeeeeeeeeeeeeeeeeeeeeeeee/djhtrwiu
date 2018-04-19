@@ -1908,6 +1908,11 @@ static int msm_pdev_probe(struct platform_device *pdev)
 	if (ret)
 		return ret;
 
+	if (match == NULL) {
+		dev_warn(&pdev->dev, "No components matched\n");
+		return -EINVAL;
+	}
+
 	pdev->dev.coherent_dma_mask = DMA_BIT_MASK(32);
 
 	return component_master_add_with_match(&pdev->dev, &msm_drm_ops, match);
