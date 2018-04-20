@@ -319,6 +319,30 @@
 		status = "disabled";
 	};
 
+	spi-bb-ec {
+		compatible = "spi-gpio";
+		#address-cells = <0x1>;
+		#size-cells = <0x0>;
+
+		gpio-sck = <&tlmm 55 0>;
+		gpio-miso = <&tlmm 53 0>;
+		gpio-mosi = <&tlmm 54 0>;
+		cs-gpios = <&tlmm 56 0>;
+		num-chipselects = <1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&spi_bb_ec>;
+
+		cros_ec: ec@0 {
+			compatible = "google,cros-ec-spi";
+			reg = <0>;
+			interrupt-parent = <&tlmm>;
+			interrupts = <122 IRQ_TYPE_LEVEL_LOW>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&ec_ap_int_l>;
+			spi-max-frequency = <3000000>;
+		};
+	};
+
 	soc: soc {
 		#address-cells = <1>;
 		#size-cells = <1>;
@@ -562,6 +586,15 @@
 				};
 			};
 
+			ec_ap_int_l: ec-ap-int-l {
+				pinmux {
+					function = "gpio";
+					pins = "gpio122";
+					input-enable;
+					bias-pull-up;
+				};
+			};
+
 			i2c3_bb: i2c3-bb {
 				pinmux {
 					function = "gpio";
@@ -665,6 +698,33 @@
 				pinmux {
 					function = "gpio";
 					pins = "gpio4", "gpio5";
+				};
+			};
+
+			spi_bb_ec: spi-bb-ec {
+				pinmux {
+					function = "gpio";
+					pins = "gpio53", "gpio54", "gpio55", "gpio56";
+				};
+				cs {
+					pins = "gpio56";
+					bias-disable;
+					output-high;
+				};
+				clk {
+					pins = "gpio55";
+					bias-pull-down;
+					output-low;
+				};
+				miso {
+					pins = "gpio53";
+					bias-pull-down;
+					input-enable;
+				};
+				mosi {
+					pins = "gpio54";
+					bias-pull-down;
+					output-low;
 				};
 			};
 
