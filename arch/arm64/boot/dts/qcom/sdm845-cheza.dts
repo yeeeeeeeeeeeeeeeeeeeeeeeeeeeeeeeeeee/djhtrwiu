@@ -142,6 +142,26 @@
 		pinctrl-0 = <&ap_rst_req>;
 		priority = <200>;
 	};
+
+	spi-bb-rom {
+		compatible = "spi-gpio";
+		#address-cells = <0x1>;
+		#size-cells = <0x0>;
+
+		gpio-sck = <&tlmm 95 0>;
+		gpio-miso = <&tlmm 92 0>;
+		gpio-mosi = <&tlmm 91 0>;
+		cs-gpios = <&tlmm 90 0>;
+		num-chipselects = <1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&spi_bb_rom>;
+
+		spiflash@0 {
+			compatible = "jedec,spi-nor";
+			reg = <0>;
+			spi-max-frequency = <38000000>;
+		};
+	};
 };
 
 &apps_rsc {
@@ -1417,6 +1437,33 @@ ap_ts_i2c: &i2c14 {
 			pins = "gpio44";
 			bias-pull-up;
 			drive-strength = <2>;
+		};
+	};
+
+	spi_bb_rom: spi-bb-rom {
+		pinmux {
+			function = "gpio";
+			pins = "gpio90", "gpio91", "gpio92", "gpio95";
+		};
+		cs {
+			pins = "gpio90";
+			bias-disable;
+			output-high;
+		};
+		clk {
+			pins = "gpio95";
+			bias-pull-down;
+			output-low;
+		};
+		miso {
+			pins = "gpio92";
+			bias-pull-down;
+			input-enable;
+		};
+		mosi {
+			pins = "gpio91";
+			bias-pull-down;
+			output-low;
 		};
 	};
 
