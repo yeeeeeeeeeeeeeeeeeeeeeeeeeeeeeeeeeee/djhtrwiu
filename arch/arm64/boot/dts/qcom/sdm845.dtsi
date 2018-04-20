@@ -306,6 +306,19 @@
 		method = "smc";
 	};
 
+	i2c-bb {
+		compatible = "i2c-gpio";
+		gpios = <&tlmm 41 0 /* sda */
+			 &tlmm 42 0 /* scl */
+			>;
+		i2c-gpio,delay-us = <2>;	/* ~100 kHz */
+		#address-cells = <1>;
+		#size-cells = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&i2c3_bb>;
+		status = "disabled";
+	};
+
 	soc: soc {
 		#address-cells = <1>;
 		#size-cells = <1>;
@@ -330,6 +343,31 @@
 			#clock-cells = <1>;
 			#reset-cells = <1>;
 			#power-domain-cells = <1>;
+		};
+
+		geniqup@8c0000 {
+			compatible = "qcom,geni-se-qup";
+			reg = <0x8c0000 0x6000>;
+			clock-names = "m-ahb", "s-ahb";
+			clocks = <&gcc GCC_QUPV3_WRAP_0_M_AHB_CLK>,
+				 <&gcc GCC_QUPV3_WRAP_0_S_AHB_CLK>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges;
+
+			i2c3: i2c@88c000 {
+				compatible = "qcom,geni-i2c";
+				reg = <0x88c000 0x4000>;
+				clock-names = "se";
+				clocks = <&gcc GCC_QUPV3_WRAP0_S3_CLK>;
+				pinctrl-names = "default", "sleep";
+				pinctrl-0 = <&qup_i2c3_default>;
+				pinctrl-1 = <&qup_i2c3_sleep>;
+				interrupts = <GIC_SPI 604 IRQ_TYPE_LEVEL_HIGH>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "disabled";
+			};
 		};
 
 		geniqup@ac0000 {
@@ -521,6 +559,28 @@
 					pins = "gpio38";
 					bias-pull-down;
 					drive-strength = <2>;
+				};
+			};
+
+			i2c3_bb: i2c3-bb {
+				pinmux {
+					function = "gpio";
+					pins = "gpio41", "gpio42";
+					output-high;
+				};
+			};
+
+			qup_i2c3_default: qup-i2c3-default {
+				pinmux {
+					function = "qup3";
+					pins = "gpio41", "gpio42";
+				};
+			};
+
+			qup_i2c3_sleep: qup-i2c3-sleep {
+				pinmux {
+					function = "gpio";
+                                        pins = "gpio41", "gpio42";
 				};
 			};
 
