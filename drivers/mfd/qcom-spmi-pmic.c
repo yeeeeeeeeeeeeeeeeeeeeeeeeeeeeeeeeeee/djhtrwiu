@@ -39,6 +39,9 @@
 #define PM8916_SUBTYPE		0x0b
 #define PM8004_SUBTYPE		0x0c
 #define PM8909_SUBTYPE		0x0d
+#define PM8998_SUBTYPE		0x14
+#define PMI8998_SUBTYPE		0x15
+#define PM8005_SUBTYPE		0x18
 
 static const struct of_device_id pmic_spmi_id_table[] = {
 	{ .compatible = "qcom,spmi-pmic", .data = (void *)COMMON_SUBTYPE },
@@ -54,7 +57,10 @@ static const struct of_device_id pmic_spmi_id_table[] = {
 	{ .compatible = "qcom,pmi8994",   .data = (void *)PMI8994_SUBTYPE },
 	{ .compatible = "qcom,pm8916",    .data = (void *)PM8916_SUBTYPE },
 	{ .compatible = "qcom,pm8004",    .data = (void *)PM8004_SUBTYPE },
+	{ .compatible = "qcom,pmi8998",   .data = (void *)PMI8998_SUBTYPE },
+	{ .compatible = "qcom,pm8005",    .data = (void *)PM8005_SUBTYPE },
 	{ .compatible = "qcom,pm8909",    .data = (void *)PM8909_SUBTYPE },
+	{ .compatible = "qcom,pm8998",    .data = (void *)PM8998_SUBTYPE },
 	{ }
 };
 
@@ -107,6 +113,20 @@ static void pmic_spmi_show_revid(struct regmap *map, struct device *dev)
 
 	if (subtype == PM8110_SUBTYPE)
 		minor = rev2;
+
+	/* USID is 0 */
+	if (subtype == PM8998_SUBTYPE) {
+		regmap_write(map, 0x874, 0x2);
+		regmap_write(map, 0x875, 0x0);
+		regmap_write(map, 0x844, 0x0);
+		regmap_write(map, 0x845, 0x0);
+		regmap_write(map, 0x846, 0x1);
+		regmap_write(map, 0x847, BIT(7));
+		regmap_write(map, 0x848, 0x0);
+		regmap_write(map, 0x849, 0x0);
+		regmap_write(map, 0x84a, 0x4);
+		regmap_write(map, 0x84b, BIT(7));
+	}
 
 	dev_dbg(dev, "%x: %s v%d.%d\n", subtype, name, major, minor);
 }

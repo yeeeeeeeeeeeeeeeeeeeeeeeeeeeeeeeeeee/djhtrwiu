@@ -8,6 +8,7 @@
 /dts-v1/;
 
 #include "sdm845.dtsi"
+#include "pm8998.dtsi"
 
 / {
 	model = "Google Cheza";
