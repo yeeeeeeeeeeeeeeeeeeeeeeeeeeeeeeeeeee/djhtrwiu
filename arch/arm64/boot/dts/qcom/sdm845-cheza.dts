@@ -40,6 +40,68 @@
 
 	i2c-bb {
 		status = "ok";
+		sn65dsi86_bridge: bridge@2d {
+			#address-cells = <2>;
+			#size-cells = <1>;
+
+			status = "okay";
+
+			compatible = "ti,sn65dsi86";
+			reg = <0x2d>;
+
+			interrupt-parent = <&tlmm>;
+			interrupts = <31 2>;
+
+			sn,irq-gpio = <&tlmm 32 0>;
+			sn,enable-gpio = <&tlmm 43 0>;
+			sn,panel-bklt-en = <&tlmm 37 0>;
+			sn,panel-bklt-ctrl = <&tlmm 9 0>;
+			sn,panel-bias-en = <&tlmm 102 0>;
+
+			vcca-supply = <&pm8998_l2>;
+
+			pinctrl-names = "default","sleep";
+			pinctrl-0 = <&sn65dsi86_active>;
+			pinctrl-1 = <&sn65dsi86_suspend>;
+			#sound-dai-cells = <1>;
+
+			sn,custom-modes {
+				sn,customize-mode-id@0 {
+					sn,mode-h-active = <2160>;
+					sn,mode-h-front-porch = <48>;
+					sn,mode-h-pulse-width = <32>;
+					sn,mode-h-back-porch = <80>;
+					sn,mode-h-active-high;
+					sn,mode-v-active = <1440>;
+					sn,mode-v-front-porch = <3>;
+					sn,mode-v-pulse-width = <10>;
+					sn,mode-v-back-porch = <27>;
+					sn,mode-v-active-high;
+					sn,mode-refresh-rate = <60>;
+					sn,mode-clock-in-khz = <128000>;
+
+				};
+			};
+
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@0 {
+					reg = <0>;
+					sn65dsi86_in: endpoint {
+						remote-endpoint = <&dsi0_out>;
+					};
+				};
+
+				port@1 {
+					reg = <1>;
+					sn65dsi86_out: endpoint {
+					remote-endpoint = <&edp_con>;
+					};
+				};
+			};
+		};
 	};
 };
 
@@ -51,6 +113,18 @@
 			status = "okay";
 		};
 	};
+
+	edp-out {
+		compatible = "edp-connector";
+		type = "a";
+
+		port {
+			edp_con: endpoint {
+				remote-endpoint = <&sn65dsi86_out>;
+			};
+		};
+	};
+
 
 	pinctrl@3400000 {
 		qup-i2c3-default {
@@ -87,6 +161,35 @@
 			bias-disable;
 		};
 	};
+
+	mdss@ae00100 {
+			status = "ok";
+
+			mdp@ae00000 {
+				status = "ok";
+			};
+
+			dsi@ae94000 {
+				status = "ok";
+				vdda-supply = <&pm8998_l26>;
+				ports {
+					port@1 {
+						endpoint {
+							remote-endpoint = <&sn65dsi86_in>;
+							data-lanes = <0 1 2 3>;
+						};
+					};
+				};
+			};
+
+			dsi-phy@ae94400 {
+				status = "okay";
+
+				vdds-supply = <&pm8998_l1>;
+			};
+
+	};
+
 };
 
 &i2c3 {

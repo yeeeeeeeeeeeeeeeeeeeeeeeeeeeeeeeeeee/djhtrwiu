@@ -13,6 +13,22 @@
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
 
+/* Stub regulators */
+/ {
+
+    /*
+     * RPMh does not provide support for PM8998 S4 because it is always-on
+     * at 1.8 V in auto mode.  Therefore, use a stub regulator for S4.
+     */
+	pm8998_s4: regulator-pm8998-s4 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8998_s4";
+		qcom,hpm-min-load = <100000>;
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+	};
+};
+
 &apps_rsc {
 	/* RPMh regulators: */
 
