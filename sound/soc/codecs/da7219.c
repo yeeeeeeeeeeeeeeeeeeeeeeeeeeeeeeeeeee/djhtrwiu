@@ -1621,6 +1621,9 @@ static struct da7219_pdata *da7219_fw_to_pdata(struct snd_soc_codec *codec)
 		dev_warn(dev, "Using default clk name: %s\n",
 			 pdata->dai_clks_name);
 
+	if (device_property_read_string(dev, "dlg,mclk-name", &pdata->mclk))
+		pdata->mclk = NULL;
+
 	if (device_property_read_u32(dev, "dlg,micbias-lvl", &of_val32) >= 0)
 		pdata->micbias_lvl = da7219_fw_micbias_lvl(dev, of_val32);
 	else
@@ -1862,6 +1865,7 @@ static struct reg_sequence da7219_rev_aa_patch[] = {
 static int da7219_probe(struct snd_soc_codec *codec)
 {
 	struct da7219_priv *da7219 = snd_soc_codec_get_drvdata(codec);
+	struct da7219_pdata *pdata;
 	unsigned int rev;
 	int ret;
 
@@ -1897,11 +1901,15 @@ static int da7219_probe(struct snd_soc_codec *codec)
 	da7219->pdata = dev_get_platdata(codec->dev);
 	if (!da7219->pdata)
 		da7219->pdata = da7219_fw_to_pdata(codec);
+	pdata = da7219->pdata;
 
 	da7219_handle_pdata(codec);
 
 	/* Check if MCLK provided */
-	da7219->mclk = devm_clk_get(codec->dev, "mclk");
+	if (pdata->mclk)
+		da7219->mclk = clk_get(NULL, pdata->mclk);
+	else
+		da7219->mclk = devm_clk_get(codec->dev, "mclk");
 	if (IS_ERR(da7219->mclk)) {
 		if (PTR_ERR(da7219->mclk) != -ENOENT) {
 			ret = PTR_ERR(da7219->mclk);
