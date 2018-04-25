@@ -108,6 +108,18 @@
 
 	/* BOARD-SPECIFIC TOP LEVEL NODES */
 
+	/* TODO: what is this? */
+	edp-out {
+		compatible = "edp-connector";
+		type = "a";
+
+		port {
+			edp_con: endpoint {
+				remote-endpoint = <&sn65dsi86_out>;
+			};
+		};
+	};
+
 	gpio_keys: gpio-keys {
 		compatible = "gpio-keys";
 		pinctrl-names = "default";
@@ -652,6 +664,25 @@
 	};
 };
 
+&dsi0 {
+	status = "okay";
+	vdda-supply = <&vdda_mipi_dsi0_1p2>;
+
+	ports {
+		port@1 {
+			endpoint {
+				remote-endpoint = <&sn65dsi86_in>;
+				data-lanes = <0 1 2 3>;
+			};
+		};
+	};
+};
+
+&dsi0_phy {
+	status = "okay";
+	vdds-supply = <&vdda_mipi_dsi0_pll>;
+};
+
 &hsusb_phy0 {
 	status = "okay";
 
@@ -666,6 +697,76 @@
 	vdd-supply = <&vdda_usb2_ss_core>;
 	vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
 	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
+};
+
+edp_brij_i2c: &i2c3 {
+	status = "okay";
+
+	/* TODO: clock-frequency? */
+
+	sn65dsi86_bridge: bridge@2d {
+		#address-cells = <2>;
+		#size-cells = <1>;
+
+		status = "okay";
+
+		compatible = "ti,sn65dsi86";
+		reg = <0x2d>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <31 2>;
+
+		sn,irq-gpio = <&tlmm 32 0>;
+		sn,enable-gpio = <&tlmm 43 0>;  /* TODO: model as regulator? */
+		sn,panel-bklt-en = <&tlmm 37 0>;
+		sn,panel-bklt-ctrl = <&tlmm 9 0>;
+		sn,panel-bias-en = <&tlmm 102 0>;
+
+		vcca-supply = <&src_pp1200_l2a>;
+
+		/* TODO: need a sleep config? */
+		pinctrl-names = "default";
+		pinctrl-0 = <&ap_edp_bklten &edp_bkltctl &edp_brij_en
+			     &en_pp3300_dx_edp>;
+		#sound-dai-cells = <1>;
+
+		sn,custom-modes {
+			sn,customize-mode-id@0 {
+				sn,mode-h-active = <2160>;
+				sn,mode-h-front-porch = <48>;
+				sn,mode-h-pulse-width = <32>;
+				sn,mode-h-back-porch = <80>;
+				sn,mode-h-active-high;
+				sn,mode-v-active = <1440>;
+				sn,mode-v-front-porch = <3>;
+				sn,mode-v-pulse-width = <10>;
+				sn,mode-v-back-porch = <27>;
+				sn,mode-v-active-high;
+				sn,mode-refresh-rate = <60>;
+				sn,mode-clock-in-khz = <128000>;
+
+			};
+		};
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				sn65dsi86_in: endpoint {
+					remote-endpoint = <&dsi0_out>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				sn65dsi86_out: endpoint {
+				remote-endpoint = <&edp_con>;
+				};
+			};
+		};
+	};
 };
 
 ap_pen_1v8: &i2c11 {
@@ -714,6 +815,14 @@ ap_ts_i2c: &i2c14 {
 
 		reset-gpios = <&tlmm 118 GPIO_ACTIVE_LOW>;
 	};
+};
+
+&mdss {
+	status = "okay";
+};
+
+&mdss_mdp {
+	status = "okay";
 };
 
 &qupv3_id_1 {
@@ -781,6 +890,26 @@ ap_ts_i2c: &i2c14 {
 };
 
 /* PINCTRL - additions to nodes defined in sdm845.dtsi */
+
+&qup_i2c3_default {
+	pinconf {
+		pins = "gpio41", "gpio42";
+		drive-strength = <2>;
+
+		/* Has external pullup */
+		bias-disable;
+	};
+};
+
+&qup_i2c3_sleep {
+	pinconf {
+		pins = "gpio41", "gpio42";
+		drive-strength = <2>;
+
+		/* Has external pullup */
+		bias-disable;
+	};
+};
 
 &qup_i2c11_default {
 	pinconf {
@@ -1057,6 +1186,58 @@ ap_ts_i2c: &i2c14 {
 
 		pinconf {
 			pins = "gpio116";
+			bias-disable;
+		};
+	};
+
+	ap_edp_bklten: ap-edp-bklten {
+		pinmux {
+			pins = "gpio37";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio37";
+			drive-strength = <8>; /* TODO: why? */
+			bias-disable;
+		};
+	};
+
+	edp_bkltctl: edp-bkltctl {
+		pinmux {
+			pins = "gpio9";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio9";
+			drive-strength = <8>; /* TODO: why? */
+			bias-disable;
+		};
+	};
+
+	edp_brij_en: edp-brij-en {
+		pinmux {
+			pins = "gpio102";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio102";
+			drive-strength = <8>; /* TODO: why? */
+			bias-disable;
+		};
+	};
+
+	en_pp3300_dx_edp: en-pp3300-dx-edp {
+		pinmux {
+			pins = "gpio43";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio43";
+			drive-strength = <8>; /* TODO: why? */
 			bias-disable;
 		};
 	};
