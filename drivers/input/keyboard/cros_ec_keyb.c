@@ -58,6 +58,7 @@ struct cros_ec_keyb {
 	int row_shift;
 	const struct matrix_keymap_data *keymap_data;
 	bool ghost_filter;
+	bool has_internal_kb;
 	uint8_t *valid_keys;
 	uint8_t *old_kb_state;
 
@@ -279,6 +280,12 @@ static int cros_ec_keyb_work(struct notifier_block *nb,
 		 * during suspend.
 		 */
 		if (queued_during_suspend)
+			return NOTIFY_OK;
+		/**
+		 * If there is no internal keyboard, we should not be receiving
+		 * this notification.
+		 */
+		if (!ckdev->has_internal_kb)
 			return NOTIFY_OK;
 
 		if (ckdev->ec->event_size != ckdev->cols) {
@@ -645,8 +652,14 @@ static int cros_ec_keyb_probe(struct platform_device *pdev)
 	ckdev->ec = ec;
 	ckdev->dev = dev;
 	dev_set_drvdata(dev, ckdev);
+	ckdev->has_internal_kb = false;
 
 	if (dev->of_node) {
+		ckdev->has_internal_kb = !of_property_read_bool(dev->of_node,
+					"google,no-internal-keyboard");
+	}
+
+	if (ckdev->has_internal_kb) {
 		err = cros_ec_keyb_register_matrix(ckdev);
 		if (err) {
 			dev_err(dev, "register matrix inputs error: %d\n", err);
