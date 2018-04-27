@@ -179,6 +179,7 @@ static int sn65dsi86_write_array(struct sn65dsi86 *pdata,
 {
 	int ret = 0;
 	int i;
+	char x;
 
 	size = size / sizeof(struct sn65dsi86_reg_cfg);
 	for (i = 0; i < size; i++) {
@@ -193,6 +194,31 @@ static int sn65dsi86_write_array(struct sn65dsi86 *pdata,
 		if (cfg[i].sleep_in_ms)
 			msleep(cfg[i].sleep_in_ms);
 	}
+
+	sn65dsi86_read(pdata, 0x0a, &x, 1);
+	pr_info("0x0a reg: 0x%02x\n", x);
+	sn65dsi86_read(pdata, 0x96, &x, 1);
+	pr_info("0x96 reg: 0x%02x\n", x);
+	sn65dsi86_read(pdata, 0xf0, &x, 1);
+	pr_info("0xf0 reg: 0x%02x\n", x);
+	sn65dsi86_read(pdata, 0xf1, &x, 1);
+	pr_info("0xf1 reg: 0x%02x\n", x);
+	sn65dsi86_read(pdata, 0xf2, &x, 1);
+	pr_info("0xf2 reg: 0x%02x\n", x);
+	sn65dsi86_read(pdata, 0xf3, &x, 1);
+	pr_info("0xf3 reg: 0x%02x\n", x);
+	sn65dsi86_read(pdata, 0xf4, &x, 1);
+	pr_info("0xf4 reg: 0x%02x\n", x);
+	sn65dsi86_read(pdata, 0xf5, &x, 1);
+	pr_info("0xf5 reg: 0x%02x\n", x);
+	sn65dsi86_read(pdata, 0xf6, &x, 1);
+	pr_info("0xf6 reg: 0x%02x\n", x);
+	sn65dsi86_read(pdata, 0xf7, &x, 1);
+	pr_info("0xf7 reg: 0x%02x\n", x);
+	sn65dsi86_read(pdata, 0xf8, &x, 1);
+	pr_info("0xf8 reg: 0x%02x\n", x);
+	pr_info("clearing out any ECC erorrs\n");
+	sn65dsi86_write(pdata, 0xf1, 0xff);
 
 w_regs_fail:
 	if (ret != 0)
