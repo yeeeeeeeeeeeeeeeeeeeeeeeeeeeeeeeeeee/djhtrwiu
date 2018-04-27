@@ -168,6 +168,16 @@ ap_i2c_cam: &i2c2 {
 	phys = <&tcphy0_dp>;
 };
 
+&cros_ec {
+	keyboard-controller {
+		/delete-property/ keypad,num-rows;
+		/delete-property/ keypad,num-columns;
+		/delete-property/ google,needs-ghost-filter;
+		/delete-property/ linux,keymap;
+		google,no-internal-keyboard;
+	};
+};
+
 // TODO: remove for new revisions, where centerlogic should be more stable.
 &dmc {
 	rockchip,pd_idle_dis_freq = <800000000>;

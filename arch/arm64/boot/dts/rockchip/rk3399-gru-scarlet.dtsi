@@ -428,6 +428,13 @@ camera: &i2c7 {
 &cros_ec {
 	interrupt-parent = <&gpio1>;
 	interrupts = <18 IRQ_TYPE_LEVEL_LOW>;
+	keyboard-controller {
+		/delete-property/ keypad,num-rows;
+		/delete-property/ keypad,num-columns;
+		/delete-property/ google,needs-ghost-filter;
+		/delete-property/ linux,keymap;
+		google,no-internal-keyboard;
+	};
 };
 
 &cru {
