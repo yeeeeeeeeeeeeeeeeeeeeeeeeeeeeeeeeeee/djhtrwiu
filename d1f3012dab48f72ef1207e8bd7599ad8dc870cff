@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6a77fae_d723e421",
+        "filename": "drivers/input/keyboard/cros_ec_keyb.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-04-28T00:46:04Z",
+      "side": 1,
+      "message": "This isn\u0027t the kernel coding style. Just 1 asterisk on this line.",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 284,
+        "endChar": 5
+      },
+      "revId": "d1f3012dab48f72ef1207e8bd7599ad8dc870cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
