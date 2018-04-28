@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdda143f_d73fc2c5",
+        "filename": "include/sound/da7219.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-28T06:28:56Z",
+      "side": 1,
+      "message": "mclk_name (to match \"dai_clks_name)",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "96de788b2f74bfc80e8174c8810086250b25d5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd029d92_65824f28",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1625,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-28T06:28:56Z",
+      "side": 1,
+      "message": "Not necessary.\nmclk_name was just zalloc\u0027ed w/ pdata, so is already NULL.",
+      "range": {
+        "startLine": 1625,
+        "startChar": 0,
+        "endLine": 1625,
+        "endChar": 21
+      },
+      "revId": "96de788b2f74bfc80e8174c8810086250b25d5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d88e38a_266b4750",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-28T06:28:56Z",
+      "side": 1,
+      "message": "Hm, could trim the patch a bit by doing:\n\n  if (da7219-\u003epdata-\u003emclk_name)\n    da7219-\u003emclk \u003d clk_get(NULL, da7219-\u003epdata-\u003emclk_name);",
+      "range": {
+        "startLine": 1909,
+        "startChar": 5,
+        "endLine": 1909,
+        "endChar": 16
+      },
+      "revId": "96de788b2f74bfc80e8174c8810086250b25d5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e40c3c6_08c729ce",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1910,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-28T06:28:56Z",
+      "side": 1,
+      "message": "still devm_clk_get() ?",
+      "range": {
+        "startLine": 1910,
+        "startChar": 17,
+        "endLine": 1910,
+        "endChar": 24
+      },
+      "revId": "96de788b2f74bfc80e8174c8810086250b25d5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "002a33a6_6947c514",
+        "filename": "sound/soc/codecs/da7219.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-04-28T06:28:56Z",
+      "side": 1,
+      "message": "Perhaps allow a fallback by doing the following instead of \"else\":\n\nif (!da7219-\u003emclk)",
+      "range": {
+        "startLine": 1911,
+        "startChar": 1,
+        "endLine": 1911,
+        "endChar": 5
+      },
+      "revId": "96de788b2f74bfc80e8174c8810086250b25d5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
