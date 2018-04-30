@@ -2129,6 +2129,7 @@ static int sdhci_msm_probe(struct platform_device *pdev)
 	u32 config;
 	const struct sdhci_msm_offset *msm_offset;
 
+	dev_err(&pdev->dev, "Enter\n");
 	host = sdhci_pltfm_init(pdev, &sdhci_msm_pdata, sizeof(*msm_host));
 	if (IS_ERR(host))
 		return PTR_ERR(host);
@@ -2146,6 +2147,7 @@ static int sdhci_msm_probe(struct platform_device *pdev)
 	if (of_find_compatible_node(NULL, NULL, "qcom,sdhci-msm-v5")) {
 		msm_host->mci_removed = true;
 		msm_host->offset = &sdhci_msm_offset_mci_removed;
+		dev_err(&pdev->dev, "MCI removed\n");
 	} else {
 		msm_host->mci_removed = false;
 		msm_host->offset = &sdhci_msm_offset_mci_present;
@@ -2334,6 +2336,7 @@ static int sdhci_msm_probe(struct platform_device *pdev)
 	pm_runtime_mark_last_busy(&pdev->dev);
 	pm_runtime_put_autosuspend(&pdev->dev);
 
+	dev_err(&pdev->dev, "Done success\n");
 	return 0;
 
 pm_runtime_disable:
@@ -2350,6 +2353,7 @@ bus_clk_disable:
 		clk_disable_unprepare(msm_host->bus_clk);
 pltfm_free:
 	sdhci_pltfm_free(pdev);
+	dev_err(&pdev->dev, "Done err: %d\n", ret);
 	return ret;
 }
 

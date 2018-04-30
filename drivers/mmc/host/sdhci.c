@@ -2777,6 +2777,15 @@ static irqreturn_t sdhci_irq(int irq, void *dev_id)
 	do {
 		DBG("IRQ status 0x%08x\n", intmask);
 
+		if (intmask & (SDHCI_INT_TIMEOUT | SDHCI_INT_DATA_TIMEOUT)) {
+		      	pr_err("%s: %s: Interrupt: 0x%08x, CMD: 0x%08x, Resp: 0x%08x, clock: %d\n",
+					mmc_hostname(host->mmc), __func__,
+					sdhci_readl(host, SDHCI_INT_STATUS),
+					sdhci_readw(host, SDHCI_COMMAND),
+					sdhci_readl(host, SDHCI_RESPONSE),
+					host->mmc->ios.clock);
+		}
+
 		if (host->ops->irq) {
 			intmask = host->ops->irq(host, intmask);
 			if (!intmask)
