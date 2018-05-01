@@ -93,46 +93,29 @@ struct rpmh_ctrlr {
 };
 
 static struct rpmh_ctrlr rpmh_rsc[RPMH_MAX_CTRLR];
-static DEFINE_SPINLOCK(rpmh_rsc_lock);
 
 static struct rpmh_ctrlr *get_rpmh_ctrlr(const struct device *dev)
 {
 	int i;
-	struct rsc_drv *p, *drv = dev_get_drvdata(dev->parent);
-	struct rpmh_ctrlr *ctrlr = ERR_PTR(-EINVAL);
-	unsigned long flags;
+	struct rsc_drv *drv = dev_get_drvdata(dev->parent);
 
 	if (!drv)
-		return ctrlr;
+		return ERR_PTR(-EINVAL);
+
+	for (i = 0; i < RPMH_MAX_CTRLR; i++)
+		if (rpmh_rsc[i].drv == drv)
+			return &rpmh_rsc[i];
 
 	for (i = 0; i < RPMH_MAX_CTRLR; i++) {
-		if (rpmh_rsc[i].drv == drv) {
-			ctrlr = &rpmh_rsc[i];
-			return ctrlr;
-		}
-	}
-
-	spin_lock_irqsave(&rpmh_rsc_lock, flags);
-	list_for_each_entry(p, &rsc_drv_list, list) {
-		if (drv == p) {
-			for (i = 0; i < RPMH_MAX_CTRLR; i++) {
-				if (!rpmh_rsc[i].drv)
-					break;
-			}
-			if (i == RPMH_MAX_CTRLR) {
-				ctrlr = ERR_PTR(-ENOMEM);
-				break;
-			}
+		if (!rpmh_rsc[i].drv) {
 			rpmh_rsc[i].drv = drv;
 			spin_lock_init(&rpmh_rsc[i].lock);
 			INIT_LIST_HEAD(&rpmh_rsc[i].cache);
-			ctrlr = &rpmh_rsc[i];
-			break;
+			return &rpmh_rsc[i];
 		}
 	}
-	spin_unlock_irqrestore(&rpmh_rsc_lock, flags);
 
-	return ctrlr;
+	return ERR_PTR(-ENOMEM);
 }
 
 void rpmh_tx_done(const struct tcs_request *msg, int r)

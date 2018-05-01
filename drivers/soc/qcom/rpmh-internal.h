@@ -58,7 +58,6 @@ struct tcs_group {
  * @tcs:        TCS groups
  * @tcs_in_use: s/w state of the TCS
  * @lock:       synchronize state of the controller
- * @list:       element in list of drv
  */
 struct rsc_drv {
 	const char *name;
@@ -68,7 +67,6 @@ struct rsc_drv {
 	struct tcs_group tcs[TCS_TYPE_NR];
 	DECLARE_BITMAP(tcs_in_use, MAX_TCS_NR);
 	spinlock_t lock;
-	struct list_head list;
 };
 
 extern struct list_head rsc_drv_list;
