@@ -640,8 +640,8 @@
 				pinconf {
 					pins = "gpio6", "gpio52";
 					drive-strength = <8>;
-					bias-pull-up;
-					/*bias-disable = <0>;*/
+					/*bias-pull-up; */
+					bias-disable;
 				};
 			};
 			dpu_dsi_suspend: dpu-dsi-suspend {
