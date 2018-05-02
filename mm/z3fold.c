@@ -75,6 +75,7 @@ struct z3fold_header {
 	unsigned short first_chunks;
 	unsigned short middle_chunks;
 	unsigned short last_chunks;
+	unsigned short last_chunks_shadow;
 	unsigned short start_middle;
 	unsigned short first_num:2;
 };
@@ -181,6 +182,7 @@ static struct z3fold_header *init_z3fold_page(struct page *page,
 	zhdr->first_chunks = 0;
 	zhdr->middle_chunks = 0;
 	zhdr->last_chunks = 0;
+	zhdr->last_chunks_shadow = 0;
 	zhdr->first_num = 0;
 	zhdr->start_middle = 0;
 	zhdr->cpu = -1;
@@ -664,9 +666,10 @@ lookup:
 found:
 	if (bud == FIRST)
 		zhdr->first_chunks = chunks;
-	else if (bud == LAST)
+	else if (bud == LAST) {
 		zhdr->last_chunks = chunks;
-	else {
+		zhdr->last_chunks_shadow = chunks;
+	} else {
 		zhdr->middle_chunks = chunks;
 		zhdr->start_middle = zhdr->first_chunks + ZHDR_CHUNKS;
 	}
@@ -964,7 +967,7 @@ static void *z3fold_map(struct z3fold_pool *pool, unsigned long handle)
 		set_bit(MIDDLE_CHUNK_MAPPED, &page->private);
 		break;
 	case LAST:
-		addr += PAGE_SIZE - (zhdr->last_chunks << CHUNK_SHIFT);
+		addr += PAGE_SIZE - (zhdr->last_chunks_shadow << CHUNK_SHIFT);
 		break;
 	default:
 		pr_err("unknown buddy id %d\n", buddy);
