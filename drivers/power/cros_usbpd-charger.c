@@ -41,8 +41,12 @@
 #define APPEND_STRING(buf, len, str, ...) ((len) += \
 	snprintf((buf) + (len), max(BUF_SIZE - (len), 0), (str), ##__VA_ARGS__))
 
-#define CHARGER_DIR_NAME		"CROS_USB_PD_CHARGER%d"
-#define CHARGER_DIR_NAME_LENGTH		sizeof(CHARGER_DIR_NAME)
+#define CHARGER_USB_PD_DIR_NAME		"CROS_USB_PD_CHARGER%d"
+#define CHARGER_DEDICATED_DIR_NAME	"CROS_DEDICATED_CHARGER"
+#define CHARGER_DIR_NAME_LENGTH		(sizeof(CHARGER_USB_PD_DIR_NAME) >= \
+					sizeof(CHARGER_DEDICATED_DIR_NAME) ? \
+					sizeof(CHARGER_USB_PD_DIR_NAME) : \
+					sizeof(CHARGER_DEDICATED_DIR_NAME))
 #define DRV_NAME "cros-usb-pd-charger"
 
 #define MANUFACTURER_MODEL_LENGTH	32
@@ -70,6 +74,7 @@ struct charger_data {
 	struct cros_ec_dev *ec_dev;
 	struct cros_ec_device *ec_device;
 	int num_charger_ports;
+	int num_usbpd_ports;
 	int num_registered_psy;
 	struct port_data *ports[EC_USB_PD_MAX_PORTS];
 	struct delayed_work log_work;
@@ -94,9 +99,20 @@ static enum power_supply_property cros_usb_pd_charger_props[] = {
 	POWER_SUPPLY_PROP_MANUFACTURER,
 };
 
+static enum power_supply_property cros_usbpd_dedicated_charger_props[] = {
+	POWER_SUPPLY_PROP_ONLINE,
+	POWER_SUPPLY_PROP_STATUS,
+	POWER_SUPPLY_PROP_VOLTAGE_NOW,
+};
+
 /* Current external voltage/current limit in mV/mA. Default to none. */
 static uint16_t ext_voltage_lim = EC_POWER_LIMIT_NONE;
 static uint16_t ext_current_lim = EC_POWER_LIMIT_NONE;
+
+static bool cros_usbpd_charger_port_is_dedicated(struct port_data *port)
+{
+	return port->port_number >= port->charger->num_usbpd_ports;
+}
 
 static int ec_command(struct charger_data *charger, int version, int command,
 		      uint8_t *outdata, int outsize, uint8_t *indata,
@@ -147,7 +163,24 @@ static int set_ec_usb_pd_override_ports(struct charger_data *charger,
 	return 0;
 }
 
-static int get_ec_num_ports(struct charger_data *charger, int *num_ports)
+static int cros_usbpd_charger_get_num_ports(struct charger_data *charger)
+{
+	struct ec_response_charge_port_count *resp =
+		(struct ec_response_charge_port_count *)ec_inbuf;
+	int ret;
+
+	ret = ec_command(charger, 0, EC_CMD_CHARGE_PORT_COUNT,
+			 NULL, 0, ec_inbuf, EC_MAX_IN_SIZE);
+	if (ret < 0) {
+		dev_err(charger->dev,
+			"Unable to get the number of ports (err:0x%x)\n", ret);
+		return ret;
+	}
+
+	return resp->port_count;
+}
+
+static int get_ec_num_usbpd_ports(struct charger_data *charger, int *num_ports)
 {
 	struct device *dev = charger->dev;
 	struct ec_response_usb_pd_ports *resp =
@@ -340,7 +373,9 @@ static int get_ec_port_status(struct port_data *port, bool ratelimit)
 	if (ret < 0)
 		return ret;
 
-	ret = get_ec_usb_pd_discovery_info(port);
+	if (!cros_usbpd_charger_port_is_dedicated(port))
+		ret = get_ec_usb_pd_discovery_info(port);
+
 	port->last_update = jiffies;
 
 	return ret;
@@ -675,14 +710,47 @@ static int cros_usb_pd_charger_probe(struct platform_device *pd)
 
 	platform_set_drvdata(pd, charger);
 
-	if ((get_ec_num_ports(charger, &charger->num_charger_ports) < 0) ||
-	    !charger->num_charger_ports) {
+	/*
+	 * We need to know the number of USB PD ports in order to know whether
+	 * there is a dedicated port. The dedicated port will always be
+	 * after the USB PD ports, and there should be only one
+	 */
+	ret = get_ec_num_usbpd_ports(charger, &charger->num_usbpd_ports);
+	if (ret < 0)
+		dev_info(dev, "No USB PD charging ports found\n");
+
+	charger->num_charger_ports = cros_usbpd_charger_get_num_ports(charger);
+	if (charger->num_charger_ports < 0) {
 		/*
 		 * This can happen on a system that doesn't support USB PD.
+		 * Log a message, but no need to warn.
+		 * Older ECs do not support the above command, in that case
+		 * let's set up the number of charger ports equal to the number
+		 * of USB PD ports
+		 */
+		dev_info(dev, "Could not get charger port count\n");
+		charger->num_charger_ports = charger->num_usbpd_ports;
+	}
+
+	if (charger->num_charger_ports <= 0) {
+		/*
+		 * This can happen on a system that doesn't support USB PD and
+		 * doesn't have a dedicated port.
 		 * Log a message, but no need to warn.
 		 */
 		dev_info(dev, "No charging ports found\n");
 		ret = -ENODEV;
+		goto fail_nowarn;
+	}
+
+	/*
+	 * Sanity checks on the number of ports:
+	 *  there should be at most 1 dedicated port
+	 */
+	if (charger->num_charger_ports < charger->num_usbpd_ports ||
+	    charger->num_charger_ports > (charger->num_usbpd_ports + 1)) {
+		dev_err(dev, "Unexpected number of charge port count\n");
+		ret = -EPROTO;
 		goto fail_nowarn;
 	}
 
@@ -698,17 +766,29 @@ static int cros_usb_pd_charger_probe(struct platform_device *pd)
 
 		port->charger = charger;
 		port->port_number = i;
-		sprintf(port->name, CHARGER_DIR_NAME, i);
 
 		psy_desc = &port->psy_desc;
-		psy_desc->name = port->name;
-		psy_desc->type = POWER_SUPPLY_TYPE_USB;
 		psy_desc->get_property = cros_usb_pd_charger_get_prop;
 		psy_desc->set_property = cros_usb_pd_charger_set_prop;
 		psy_desc->property_is_writeable = cros_usb_pd_charger_is_writeable;
 		psy_desc->external_power_changed = cros_usb_pd_charger_power_changed;
-		psy_desc->properties = cros_usb_pd_charger_props;
-		psy_desc->num_properties = ARRAY_SIZE(cros_usb_pd_charger_props);
+
+		if (cros_usbpd_charger_port_is_dedicated(port)) {
+			sprintf(port->name, CHARGER_DEDICATED_DIR_NAME);
+			psy_desc->type = POWER_SUPPLY_TYPE_MAINS;
+			psy_desc->properties =
+				cros_usbpd_dedicated_charger_props;
+			psy_desc->num_properties =
+				ARRAY_SIZE(cros_usbpd_dedicated_charger_props);
+		} else {
+			sprintf(port->name, CHARGER_USB_PD_DIR_NAME, i);
+			psy_desc->type = POWER_SUPPLY_TYPE_USB;
+			psy_desc->properties = cros_usb_pd_charger_props;
+			psy_desc->num_properties =
+				ARRAY_SIZE(cros_usb_pd_charger_props);
+		}
+
+		psy_desc->name = port->name;
 
 		psy_cfg.drv_data = port;
 		psy_cfg.supplied_to = charger_supplied_to;
