@@ -28,6 +28,7 @@
 #include <linux/of_irq.h>
 #include <linux/suspend.h>
 #include <asm/unaligned.h>
+#include <linux/delay.h>
 
 #include <net/bluetooth/bluetooth.h>
 #include <net/bluetooth/hci_core.h>
@@ -1766,6 +1767,7 @@ static int btusb_setup_intel(struct hci_dev *hdev)
 						 &disable_patch);
 		if (ret < 0)
 			goto exit_mfg_deactivate;
+		mdelay(2);	/* delay for 2 miliseconds */
 	}
 
 	release_firmware(fw);
@@ -1776,6 +1778,7 @@ static int btusb_setup_intel(struct hci_dev *hdev)
 	/* Patching completed successfully and disable the manufacturer mode
 	 * with reset and activate the downloaded firmware patches.
 	 */
+	mdelay(8);	/* delay for 8 miliseconds */
 	err = btintel_exit_mfg(hdev, true, true);
 	if (err)
 		return err;
