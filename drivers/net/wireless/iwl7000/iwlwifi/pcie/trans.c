@@ -1928,6 +1928,12 @@ void iwl_trans_pcie_free(struct iwl_trans *trans)
 	struct iwl_trans_pcie *trans_pcie = IWL_TRANS_GET_PCIE_TRANS(trans);
 	int i;
 
+	if (trans_pcie->ping_thread) {
+		dev_err(&trans_pcie->pci_dev->dev,
+			"iwl-ping: Killing ping thread\n");
+		kthread_stop(trans_pcie->ping_thread);
+	}
+
 	iwl_pcie_synchronize_irqs(trans);
 
 	if (trans->cfg->gen2)
@@ -3259,6 +3265,50 @@ static const struct iwl_trans_ops trans_ops_pcie_gen2 = {
 	.wait_txq_empty = iwl_trans_pcie_wait_txq_empty,
 };
 
+static int ping_thread_fn(void *data)
+{
+	struct iwl_trans_pcie *trans_pcie = data;
+	struct pci_dev *pdev = trans_pcie->pci_dev;
+	struct device *dev = &pdev->dev;
+	u32 vid_did, bar0, hw_rev;
+	u32 old_vid_did = 0, old_bar0 = 0, old_hw_rev = 0;
+	unsigned long saved_jiffies = INITIAL_JIFFIES;
+
+	while (1) {
+		if (kthread_should_stop())
+			break;
+
+		if (pci_read_config_dword(pdev, 0, &vid_did) ||
+		    pci_read_config_dword(pdev, 0x10, &bar0)) {
+			dev_err(dev, "iwl-ping: ERR reading config space\n");
+			continue;
+		}
+
+		if (trans_pcie->hw_base)
+			hw_rev = readl(trans_pcie->hw_base + CSR_HW_REV);
+
+		if (vid_did != old_vid_did || old_bar0 != bar0 ||
+		    old_hw_rev != hw_rev) {
+			dev_err(dev, "iwl-ping: Anomaly! Reg values changed! vid_did=%08X->%08X bar0=%08X->%08X hw_rev=%08X->%08X\n",
+				old_vid_did, vid_did, old_bar0, bar0,
+				old_hw_rev, hw_rev);
+			old_vid_did = vid_did;
+			old_bar0 = bar0;
+			old_hw_rev = hw_rev;
+		}
+		/* Atleast print once every minute */
+		if (time_after(jiffies, saved_jiffies + 60 * HZ)) {
+			dev_err(dev, "iwl-ping: vid_did=%08X bar0=%08X hw_rev=%08X\n",
+				vid_did, bar0, hw_rev);
+			saved_jiffies = jiffies;
+		}
+
+		msleep(10);
+	}
+
+	return 0;
+}
+
 struct iwl_trans *iwl_trans_pcie_alloc(struct pci_dev *pdev,
 				       const struct pci_device_id *ent,
 				       const struct iwl_cfg *cfg)
@@ -3513,6 +3563,20 @@ struct iwl_trans *iwl_trans_pcie_alloc(struct pci_dev *pdev,
 #else
 	trans->runtime_pm_mode = IWL_PLAT_PM_MODE_DISABLED;
 #endif /* CPTCFG_IWLWIFI_PCIE_RTPM */
+
+	dev_err(&pdev->dev, "iwl-ping: Creating ping thread\n");
+	trans_pcie->ping_thread = kthread_create(ping_thread_fn, trans_pcie,
+						 "iwl-ping-%s", pci_name(pdev));
+	if (IS_ERR(trans_pcie->ping_thread)) {
+		/* More needs to be done here e.g. disable MSI irqs and other
+		 * stuff, but lets focus on debugging, rather than focussing
+		 * on making the debugging process safe and fool proof */
+		dev_err(&pdev->dev, "iwl-ping: Failed to create ping thread\n");
+		ret = PTR_ERR(trans_pcie->ping_thread);
+		trans_pcie->ping_thread = NULL;
+		goto out_no_pci;
+	}
+	wake_up_process(trans_pcie->ping_thread);
 
 	return trans;
 

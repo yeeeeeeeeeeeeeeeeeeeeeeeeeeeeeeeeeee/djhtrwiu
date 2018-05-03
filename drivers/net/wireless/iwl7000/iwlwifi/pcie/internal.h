@@ -468,6 +468,7 @@ struct iwl_trans_pcie {
 	cpumask_t affinity_mask[IWL_MAX_RX_HW_QUEUES];
 	bool in_rescan;
 	bool scheduled_for_removal;
+	struct task_struct *ping_thread;
 };
 
 static inline struct iwl_trans_pcie *
