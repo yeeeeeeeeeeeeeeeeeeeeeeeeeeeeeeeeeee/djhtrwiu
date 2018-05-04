@@ -803,7 +803,21 @@ static int qcom_qmp_phy_poweron(struct phy *phy)
 	if (ret)
 		dev_err(qmp->dev, "pipe_clk enable failed, err=%d\n", ret);
 
+<<<<<<< HEAD   (b22e03 CHROMIUM: arch: x86: configs: enable CONFIG_DRM_VIRTIO_GPU)
 	return ret;
+=======
+	return 0;
+}
+
+static int qcom_qmp_phy_poweroff(struct phy *phy)
+{
+	struct qmp_phy *qphy = phy_get_drvdata(phy);
+	struct qcom_qmp *qmp = qphy->qmp;
+
+	regulator_bulk_disable(qmp->cfg->num_vregs, qmp->vregs);
+
+	return 0;
+>>>>>>> BRANCH (237172 Linux 4.14.40-rc1)
 }
 
 static int qcom_qmp_phy_com_init(struct qcom_qmp *qmp)
@@ -1032,6 +1046,8 @@ static int qcom_qmp_phy_exit(struct phy *phy)
 	struct qmp_phy *qphy = phy_get_drvdata(phy);
 	struct qcom_qmp *qmp = qphy->qmp;
 	const struct qmp_phy_cfg *cfg = qmp->cfg;
+
+	clk_disable_unprepare(qphy->pipe_clk);
 
 	clk_disable_unprepare(qphy->pipe_clk);
 
