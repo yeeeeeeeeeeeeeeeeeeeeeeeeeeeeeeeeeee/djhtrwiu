@@ -550,7 +550,7 @@ static int msm_drm_init(struct device *dev, struct drm_driver *drv)
 
 	ret = msm_init_vram(ddev);
 	if (ret)
-		goto fail;
+		goto init_vram_fail;
 
 	/* Bind all our sub-components: */
 	ret = msm_component_bind_all(dev, ddev);
@@ -745,6 +745,9 @@ fail:
 	msm_drm_uninit(dev);
 	return ret;
 bind_fail:
+	/* TODO: undo msm_init_vram()? */
+init_vram_fail:
+	msm_gem_shrinker_cleanup(ddev);
 #ifdef CONFIG_DRM_MSM_DPU
 	dpu_dbg_destroy();
 dbg_init_fail:
