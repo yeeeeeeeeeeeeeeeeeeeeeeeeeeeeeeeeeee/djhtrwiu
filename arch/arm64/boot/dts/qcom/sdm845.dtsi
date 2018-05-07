@@ -38,6 +38,11 @@
 		#size-cells = <2>;
 		ranges;
 
+		removed_region2: reserved-memory@85fc0000 {
+			no-map;
+			reg = <0 0x85fc0000 0 0x20000>;
+		};
+
 		reserved-memory@85fe0000 {
 			compatible = "qcom,cmd-db";
 			reg = <0x0 0x85fe0000 0x0 0x20000>;
