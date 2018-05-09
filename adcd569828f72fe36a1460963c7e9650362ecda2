@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9536aa7_c4e64ada",
+        "filename": "include/uapi/linux/pci_regs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-05-09T13:43:57Z",
+      "side": 1,
+      "message": "FWIW, that isn\u0027t in the upstream patch. I would suggest to mark BACKPORT and state what you changed.",
+      "revId": "adcd569828f72fe36a1460963c7e9650362ecda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
