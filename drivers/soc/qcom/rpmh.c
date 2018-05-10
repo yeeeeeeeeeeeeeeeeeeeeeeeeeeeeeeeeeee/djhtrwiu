@@ -53,25 +53,6 @@ struct cache_req {
 };
 
 /**
- * struct rpmh_request: the message to be sent to rpmh-rsc
- *
- * @msg: the request
- * @cmd: the payload that will be part of the @msg
- * @completion: triggered when request is done
- * @dev: the device making the request
- * @err: err return from the controller
- * @needs_free: check to free dynamically allocated request object
- */
-struct rpmh_request {
-	struct tcs_request msg;
-	struct tcs_cmd cmd[MAX_RPMH_PAYLOAD];
-	struct completion *completion;
-	const struct device *dev;
-	int err;
-	bool needs_free;
-};
-
-/**
  * struct batch_cache_req - An entry in our batch catch
  *
  * @list: linked list obj
@@ -85,55 +66,13 @@ struct batch_cache_req {
 	struct rpmh_request rpm_msgs[];
 };
 
-/**
- * struct rpmh_ctrlr: our representation of the controller
- *
- * @drv: the controller instance
- * @cache: the list of cached requests
- * @cache_lock: synchronize access to the cache data
- * @dirty: was the cache updated since flush
- * @batch_cache: Cache sleep and wake requests sent as batch
- */
-struct rpmh_ctrlr {
-	struct rsc_drv *drv;
-	struct list_head cache;
-	spinlock_t cache_lock;
-	bool dirty;
-	struct list_head batch_cache;
-};
-
-static struct rpmh_ctrlr rpmh_rsc[RPMH_MAX_CTRLR];
-static DEFINE_SPINLOCK(rpmh_rsc_lock);
+#define ctrlr_to_drv(ctrlr) container_of(ctrlr, struct rsc_drv, ctrlr)
 
 static struct rpmh_ctrlr *get_rpmh_ctrlr(const struct device *dev)
 {
-	int i;
 	struct rsc_drv *drv = dev_get_drvdata(dev->parent);
-	unsigned long flags;
 
-	if (!drv)
-		return ERR_PTR(-EINVAL);
-
-	for (i = 0; i < RPMH_MAX_CTRLR; i++)
-		if (rpmh_rsc[i].drv == drv)
-			return &rpmh_rsc[i];
-
-	spin_lock_irqsave(&rpmh_rsc_lock, flags);
-	for (i = 0; i < RPMH_MAX_CTRLR; i++) {
-		if (!rpmh_rsc[i].drv) {
-			rpmh_rsc[i].drv = drv;
-			spin_lock_init(&rpmh_rsc[i].cache_lock);
-			INIT_LIST_HEAD(&rpmh_rsc[i].cache);
-			INIT_LIST_HEAD(&rpmh_rsc[i].batch_cache);
-			break;
-		}
-	}
-	spin_unlock_irqrestore(&rpmh_rsc_lock, flags);
-
-	if (i < RPMH_MAX_CTRLR)
-		return &rpmh_rsc[i];
-
-	return ERR_PTR(-ENOMEM);
+	return &drv->ctrlr;
 }
 
 void rpmh_tx_done(const struct tcs_request *msg, int r)
@@ -238,9 +177,6 @@ static int __rpmh_write(const struct device *dev, enum rpmh_state state,
 	struct cache_req *req;
 	int i;
 
-	if (IS_ERR(ctrlr))
-		return PTR_ERR(ctrlr);
-
 	rpm_msg->msg.state = state;
 
 	/* Cache the request in our store and link the payload */
@@ -254,9 +190,10 @@ static int __rpmh_write(const struct device *dev, enum rpmh_state state,
 
 	if (state == RPMH_ACTIVE_ONLY_STATE) {
 		WARN_ON(irqs_disabled());
-		ret = rpmh_rsc_send_data(ctrlr->drv, &rpm_msg->msg);
+		ret = rpmh_rsc_send_data(ctrlr_to_drv(ctrlr), &rpm_msg->msg);
 	} else {
-		ret = rpmh_rsc_write_ctrl_data(ctrlr->drv, &rpm_msg->msg);
+		ret = rpmh_rsc_write_ctrl_data(ctrlr_to_drv(ctrlr),
+					       &rpm_msg->msg);
 		/* Clean up our call by spoofing tx_done */
 		rpmh_tx_done(&rpm_msg->msg, ret);
 	}
@@ -364,7 +301,7 @@ static int flush_batch(struct rpmh_ctrlr *ctrlr)
 	list_for_each_entry(req, &ctrlr->batch_cache, list) {
 		for (i = 0; i < req->count; i++) {
 			rpm_msg = req->rpm_msgs + i;
-			ret = rpmh_rsc_write_ctrl_data(ctrlr->drv,
+			ret = rpmh_rsc_write_ctrl_data(ctrlr_to_drv(ctrlr),
 						       &rpm_msg->msg);
 			if (ret)
 				break;
@@ -415,7 +352,7 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
 	int count = 0;
 	int ret, i, j;
 
-	if (IS_ERR(ctrlr) || !cmd || !n)
+	if (!cmd || !n)
 		return -EINVAL;
 
 	while (n[count] > 0)
@@ -442,7 +379,8 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
 
 	for (i = 0; i < count; i++) {
 		rpm_msgs[i].completion = &compl;
-		ret = rpmh_rsc_send_data(ctrlr->drv, &rpm_msgs[i].msg);
+		ret = rpmh_rsc_send_data(ctrlr_to_drv(ctrlr),
+					 &rpm_msgs[i].msg);
 		if (ret) {
 			pr_err("Error(%d) sending RPMH message addr=%#x\n",
 			       ret, rpm_msgs[i].msg.cmds[0].addr);
@@ -486,16 +424,13 @@ static int send_single(const struct device *dev, enum rpmh_state state,
 	DEFINE_RPMH_MSG_ONSTACK(dev, state, NULL, rpm_msg);
 	struct rpmh_ctrlr *ctrlr = get_rpmh_ctrlr(dev);
 
-	if (IS_ERR(ctrlr))
-		return PTR_ERR(ctrlr);
-
 	/* Wake sets are always complete and sleep sets are not */
 	rpm_msg.msg.wait_for_compl = (state == RPMH_WAKE_ONLY_STATE);
 	rpm_msg.cmd[0].addr = addr;
 	rpm_msg.cmd[0].data = data;
 	rpm_msg.msg.num_cmds = 1;
 
-	return rpmh_rsc_write_ctrl_data(ctrlr->drv, &rpm_msg.msg);
+	return rpmh_rsc_write_ctrl_data(ctrlr_to_drv(ctrlr), &rpm_msg.msg);
 }
 
 /**
@@ -515,9 +450,6 @@ int rpmh_flush(const struct device *dev)
 	struct cache_req *p;
 	struct rpmh_ctrlr *ctrlr = get_rpmh_ctrlr(dev);
 	int ret;
-
-	if (IS_ERR(ctrlr))
-		return PTR_ERR(ctrlr);
 
 	if (!ctrlr->dirty) {
 		pr_debug("Skipping flush, TCS has latest data.\n");
@@ -566,14 +498,11 @@ int rpmh_invalidate(const struct device *dev)
 	struct rpmh_ctrlr *ctrlr = get_rpmh_ctrlr(dev);
 	int ret;
 
-	if (IS_ERR(ctrlr))
-		return PTR_ERR(ctrlr);
-
 	invalidate_batch(ctrlr);
 	ctrlr->dirty = true;
 
 	do {
-		ret = rpmh_rsc_invalidate(ctrlr->drv);
+		ret = rpmh_rsc_invalidate(ctrlr_to_drv(ctrlr));
 	} while (ret == -EAGAIN);
 
 	return ret;
