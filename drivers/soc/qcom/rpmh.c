@@ -21,8 +21,6 @@
 #include "rpmh-internal.h"
 
 #define RPMH_TIMEOUT_MS			msecs_to_jiffies(10000)
-#define RPMH_MAX_REQ_IN_BATCH		10
-#define RPMH_MAX_BATCH_CACHE		(2 * RPMH_MAX_REQ_IN_BATCH)
 
 #define DEFINE_RPMH_MSG_ONSTACK(dev, s, q, name)	\
 	struct rpmh_request name = {			\
@@ -54,75 +52,13 @@ struct cache_req {
 	struct list_head list;
 };
 
-/**
- * struct rpmh_request: the message to be sent to rpmh-rsc
- *
- * @msg: the request
- * @cmd: the payload that will be part of the @msg
- * @completion: triggered when request is done
- * @dev: the device making the request
- * @err: err return from the controller
- * @free: the request object to be freed at tx_done
- * @wait_count: count of waiters for this completion
- */
-struct rpmh_request {
-	struct tcs_request msg;
-	struct tcs_cmd cmd[MAX_RPMH_PAYLOAD];
-	struct completion *completion;
-	const struct device *dev;
-	int err;
-	struct rpmh_request *free;
-	atomic_t *wait_count;
-};
-
-/**
- * struct rpmh_ctrlr: our representation of the controller
- *
- * @drv: the controller instance
- * @cache: the list of cached requests
- * @lock: synchronize access to the controller data
- * @dirty: was the cache updated since flush
- * @batch_cache: Cache sleep and wake requests sent as batch
- */
-struct rpmh_ctrlr {
-	struct rsc_drv *drv;
-	struct list_head cache;
-	spinlock_t lock;
-	bool dirty;
-	const struct rpmh_request *batch_cache[RPMH_MAX_BATCH_CACHE];
-};
-
-static struct rpmh_ctrlr rpmh_rsc[RPMH_MAX_CTRLR];
-static DEFINE_SPINLOCK(rpmh_rsc_lock);
+#define ctrlr_to_drv(ctrlr) container_of(ctrlr, struct rsc_drv, ctrlr)
 
 static struct rpmh_ctrlr *get_rpmh_ctrlr(const struct device *dev)
 {
-	int i;
 	struct rsc_drv *drv = dev_get_drvdata(dev->parent);
-	unsigned long flags;
 
-	if (!drv)
-		return ERR_PTR(-EINVAL);
-
-	for (i = 0; i < RPMH_MAX_CTRLR; i++)
-		if (rpmh_rsc[i].drv == drv)
-			return &rpmh_rsc[i];
-
-	spin_lock_irqsave(&rpmh_rsc_lock, flags);
-	for (i = 0; i < RPMH_MAX_CTRLR; i++) {
-		if (!rpmh_rsc[i].drv) {
-			rpmh_rsc[i].drv = drv;
-			spin_lock_init(&rpmh_rsc[i].lock);
-			INIT_LIST_HEAD(&rpmh_rsc[i].cache);
-			break;
-		}
-	}
-	spin_unlock_irqrestore(&rpmh_rsc_lock, flags);
-
-	if (i < RPMH_MAX_CTRLR)
-		return &rpmh_rsc[i];
-
-	return ERR_PTR(-ENOMEM);
+	return &drv->ctrlr;
 }
 
 void rpmh_tx_done(const struct tcs_request *msg, int r)
@@ -246,9 +182,10 @@ static int __rpmh_write(const struct device *dev, enum rpmh_state state,
 
 	if (state == RPMH_ACTIVE_ONLY_STATE) {
 		WARN_ON(irqs_disabled());
-		ret = rpmh_rsc_send_data(ctrlr->drv, &rpm_msg->msg);
+		ret = rpmh_rsc_send_data(ctrlr_to_drv(ctrlr), &rpm_msg->msg);
 	} else {
-		ret = rpmh_rsc_write_ctrl_data(ctrlr->drv, &rpm_msg->msg);
+		ret = rpmh_rsc_write_ctrl_data(ctrlr_to_drv(ctrlr),
+					       &rpm_msg->msg);
 		/* Clean up our call by spoofing tx_done */
 		rpmh_tx_done(&rpm_msg->msg, ret);
 	}
@@ -370,7 +307,8 @@ static int flush_batch(struct rpmh_ctrlr *ctrlr)
 	spin_lock_irqsave(&ctrlr->lock, flags);
 	for (i = 0; ctrlr->batch_cache[i]; i++) {
 		rpm_msg = ctrlr->batch_cache[i];
-		ret = rpmh_rsc_write_ctrl_data(ctrlr->drv, &rpm_msg->msg);
+		ret = rpmh_rsc_write_ctrl_data(ctrlr_to_drv(ctrlr),
+					       &rpm_msg->msg);
 		if (ret)
 			break;
 	}
@@ -448,7 +386,7 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
 	for (i = 0; i < count; i++) {
 		rpm_msg[i]->completion = &compl;
 		rpm_msg[i]->wait_count = &wait_count;
-		ret = rpmh_rsc_send_data(ctrlr->drv, &rpm_msg[i]->msg);
+		ret = rpmh_rsc_send_data(ctrlr_to_drv(ctrlr), &rpm_msg[i]->msg);
 		if (ret) {
 			int j;
 
@@ -488,7 +426,7 @@ static int send_single(const struct device *dev, enum rpmh_state state,
 	rpm_msg.cmd[0].data = data;
 	rpm_msg.msg.num_cmds = 1;
 
-	return rpmh_rsc_write_ctrl_data(ctrlr->drv, &rpm_msg.msg);
+	return rpmh_rsc_write_ctrl_data(ctrlr_to_drv(ctrlr), &rpm_msg.msg);
 }
 
 /**
@@ -567,7 +505,7 @@ int rpmh_invalidate(const struct device *dev)
 	ctrlr->dirty = true;
 
 	do {
-		ret = rpmh_rsc_invalidate(ctrlr->drv);
+		ret = rpmh_rsc_invalidate(ctrlr_to_drv(ctrlr));
 	} while (ret == -EAGAIN);
 
 	return ret;
