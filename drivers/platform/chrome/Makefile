@@ -16,4 +16,4 @@ obj-$(CONFIG_CROS_EC_PROTO)	+= cros_ec_proto.o
 obj-$(CONFIG_CROS_EC_SYSFS_USB)	+= cros_ec_sysfs_usb.o
 obj-$(CONFIG_CROS_KBD_LED_BACKLIGHT)	+= cros_kbd_led_backlight.o
 #obj-$(CROS_EC_INTEL_ISS)	+= cros_ec_ish.o
-obj-y				+= cros_ec_ish.o
+#obj-y				+= cros_ec_ish.o
