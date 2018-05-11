@@ -3236,6 +3236,9 @@ int chromiumos_security_load_firmware(struct file *file, char *buf,
 int chromiumos_security_inode_follow_link(struct dentry *dentry,
 					  struct nameidata *nd);
 int chromiumos_security_file_open(struct file *file, const struct cred *cred);
+int chromiumos_security_task_fix_setuid(struct cred *new, const struct cred *old, int flags);
+int chromiumos_security_task_kill(struct task_struct *p, struct siginfo *info, int sig, u32 secid);
+bool chromiumos_security_setuid_exception_exists(uid_t parent_uid);
 #else
 static inline
 int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
@@ -3270,6 +3273,21 @@ static inline
 int chromiumos_security_file_open(struct file *file, const struct cred *cred)
 {
 	return 0;
+}
+static inline
+int chromiumos_security_task_fix_setuid(struct cred *new, const struct cred *old, int flags)
+{
+	return 0;
+}
+static inline
+int chromiumos_security_task_kill(struct task_struct *p, struct siginfo *info, int sig, u32 secid)
+{
+	return 0;
+}
+static inline
+int chromiumos_security_setuid_exception_exists(uid_t parent_uid)
+{
+	return false;
 }
 #endif /* CONFIG_SECURITY_CHROMIUMOS */
 

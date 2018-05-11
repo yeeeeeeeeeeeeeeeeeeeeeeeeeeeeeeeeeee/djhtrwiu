@@ -16,6 +16,9 @@
  * GNU General Public License for more details.
  */
 
+// micah put this somewhere else
+int chromiumos_add_process_management_entry(uid_t parent, uid_t child);
+
 /* FS feature availability policy for inode. */
 enum chromiumos_inode_security_policy {
 	CHROMIUMOS_INODE_POLICY_INHERIT, /* Inherit policy from parent dir */
