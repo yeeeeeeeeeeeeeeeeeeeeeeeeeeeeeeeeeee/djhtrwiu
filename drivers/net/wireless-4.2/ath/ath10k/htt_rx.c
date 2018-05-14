@@ -1695,8 +1695,8 @@ static void ath10k_htt_rx_frm_tx_compl(struct ath10k *ar,
 	int status = MS(resp->data_tx_completion.flags, HTT_DATA_TX_STATUS);
 	__le16 msdu_id;
 	int i;
-	bool rssi_enabled;
-	__le16 msdu_count;
+	bool rssi_enabled = false;
+	u8 msdu_count = 0;
 
 	switch (status) {
 	case HTT_DATA_TX_STATUS_NO_ACK:
@@ -1719,11 +1719,12 @@ static void ath10k_htt_rx_frm_tx_compl(struct ath10k *ar,
 	ath10k_dbg(ar, ATH10K_DBG_HTT, "htt tx completion num_msdus %d\n",
 		   resp->data_tx_completion.num_msdus);
 
-	if(resp->data_tx_completion.flags2 & HTT_TX_CMPL_FLAG_DATA_RSSI) {
+	msdu_count = resp->data_tx_completion.num_msdus;
+
+	if (resp->data_tx_completion.flags2 & HTT_TX_CMPL_FLAG_DATA_RSSI)
 		rssi_enabled = true;
-		msdu_count = __le16_to_cpu(resp->data_tx_completion.num_msdus);
-	}
-	for (i = 0; i < resp->data_tx_completion.num_msdus; i++) {
+
+	for (i = 0; i < msdu_count; i++) {
 		msdu_id = resp->data_tx_completion.msdus[i];
 		tx_done.msdu_id = __le16_to_cpu(msdu_id);
 		if (rssi_enabled) {
@@ -1731,12 +1732,13 @@ static void ath10k_htt_rx_frm_tx_compl(struct ath10k *ar,
 			 * if odd MSDUs are sent firmware fills
 			 * last msdu id with 0xffff
 			 */
-			if (msdu_count & 0x01)
-				tx_done.ack_rssi =
-				resp->data_tx_completion.msdus[msdu_count +  i + 1];
-			else
-				tx_done.ack_rssi =
-				resp->data_tx_completion.msdus[msdu_count + i];
+			if (msdu_count & 0x01) {
+				msdu_id = resp->data_tx_completion.msdus[msdu_count +  i + 1];
+				tx_done.ack_rssi = __le16_to_cpu(msdu_id);
+			} else {
+				msdu_id = resp->data_tx_completion.msdus[msdu_count +  i];
+				tx_done.ack_rssi = __le16_to_cpu(msdu_id);
+			}
 		}
 		ath10k_txrx_tx_unref(htt, &tx_done);
 	}
@@ -2736,6 +2738,13 @@ void ath10k_htt_t2h_msg_handler(struct ath10k *ar, struct sk_buff *skb)
 		switch (status) {
 		case HTT_MGMT_TX_STATUS_OK:
 			tx_done.success = true;
+			if (test_bit(WMI_SERVICE_HTT_MGMT_TX_COMP_VALID_FLAGS,
+				     ar->wmi.svc_map) &&
+			    (resp->mgmt_tx_completion.flags &
+			     HTT_MGMT_TX_CMPL_FLAG_ACK_RSSI)) {
+				tx_done.ack_rssi = MS(resp->mgmt_tx_completion.info,
+						   HTT_MGMT_TX_CMPL_INFO_ACK_RSSI);
+			}
 			break;
 		case HTT_MGMT_TX_STATUS_RETRY:
 			tx_done.no_ack = true;
