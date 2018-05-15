@@ -212,6 +212,7 @@ static int cros_ec_sleep_event(struct cros_ec_device *ec_dev, u8 sleep_event)
 	struct cros_ec_command *msg = &buf.msg;
 	struct ec_params_host_sleep_event *req = &buf.data;
 
+	cros_ec_set_host_event_wake_mask(ec_dev, ec_dev->host_event_wake_mask);
 	memset(&buf, 0, sizeof(buf));
 	req->sleep_event = sleep_event;
 	msg->command = EC_CMD_HOST_SLEEP_EVENT;
