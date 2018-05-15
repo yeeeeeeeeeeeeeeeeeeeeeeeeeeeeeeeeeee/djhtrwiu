@@ -527,14 +527,9 @@ static int rpmh_regulator_load_default_parameters(struct rpmh_vreg *vreg,
 			 * Default the voltage selector to an error value in the
 			 * case that qcom,regulator-initial-microvolt is not
 			 * specified in device tree since the true voltage is
-			 * not known.  Note that this value causes
-			 * devm_regulator_register() to fail in the case that
-			 * regulator-min-microvolt and regulator-max-microvolt
-			 * are specified in device tree due to
-			 * machine_constraints_voltage() bailing when the
-			 * get_voltage_sel() callback returns this error value.
+			 * not known.
 			 */
-			vreg->voltage_selector = -EINVAL;
+			vreg->voltage_selector = -ENOTRECOVERABLE;
 		}
 	}
 
