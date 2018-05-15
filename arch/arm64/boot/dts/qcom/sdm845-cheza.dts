@@ -641,6 +641,22 @@
 	};
 };
 
+&hsusb_phy0 {
+	status = "okay";
+
+	vdd-supply = <&vdda_usb1_ss_core>;
+	vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
+};
+
+&hsusb_phy1 {
+	status = "okay";
+
+	vdd-supply = <&vdda_usb2_ss_core>;
+	vdda-pll-supply = <&vdda_qusb_hs0_1p8>;
+	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
+};
+
 &qupv3_id_1 {
 	status = "okay";
 };
@@ -681,6 +697,61 @@
 
 &uart2 {
 	status = "okay";
+};
+
+&usb3 {
+	status = "okay";
+
+	/* We'll use this as USB 2.0 only */
+	qcom,select-utmi-as-pipe-clk;
+};
+
+&usb3_hc {
+	// TODO: In theory this should always be in peripheral mode because
+	// we only use the USB part of this port as a gadget on our board,
+	// but config it as "host" for now because most people don't have an
+	// update EC that sets the mux right and people probably don't want
+	// to remember to set "gpioset USB_C0_HS_MUX_SEL 1" manually.
+	//dr_mode = "peripheral";
+	dr_mode = "host";
+
+	/*
+	 * We always need the high speed pins as 4-lanes DP in case someone
+	 * hotplugs a DP peripheral.  Thus limit this port to a max of high
+	 * speed.
+	 */
+	maximum-speed = "high-speed";
+
+	/*
+	 * We don't need the usb3-phy since we run in USB 2.0 mode always,
+	 * so re-define these properties removing the USB 3 PHY reference.
+	 */
+	// TODO: do we need to make ssusb_phy_0 status = "disabled"?
+	phys = <&hsusb_phy0>;
+	phy-names = "usb2-phy";
+};
+
+&usb3_phy {
+	status = "okay";
+
+	vdda-phy-supply = <&vdda_usb1_ss_1p2>;
+	vdda-pll-supply = <&vdda_usb1_ss_core>;
+};
+
+&usb3_uni {
+	status = "okay";
+};
+
+&usb3_uni_hc {
+	/* We have this hooked up to a hub and we always use in host mode */
+	dr_mode = "host";
+};
+
+&usb3_uni_phy {
+	status = "okay";
+
+	vdda-phy-supply = <&vdda_usb2_ss_1p2>;
+	vdda-pll-supply = <&vdda_usb2_ss_core>;
 };
 
 /* PINCTRL - additions to nodes defined in sdm845.dtsi */
