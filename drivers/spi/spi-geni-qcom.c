@@ -94,6 +94,7 @@ struct spi_geni_master {
 	struct spi_transfer *cur_xfer;
 	struct completion xfer_done;
 	int oversampling;
+	bool cs_asserted[SPI_NUM_CHIPSELECT];
 };
 
 static struct spi_master *get_spi_master(struct device *dev)
@@ -464,6 +465,27 @@ err_fifo_geni_transfer_one:
 	return ret;
 }
 
+static void spi_geni_set_cs(struct spi_device *spi, bool enable)
+{
+	struct spi_master *master = spi->master;
+	struct spi_geni_master *mas = spi_master_get_devdata(master);
+	bool cs_asserted = !enable;
+
+	/* Return immediately for no-op */
+	if (cs_asserted == mas->cs_asserted[spi->chip_select])
+		return;
+
+	if (cs_asserted) {
+		/* Keep things powered as long as CS is asserted */
+		pm_runtime_get_sync(mas->dev);
+	} else {
+		/* Drop reference from when we first asserted CS */
+		pm_runtime_put(mas->dev);
+	}
+
+	mas->cs_asserted[spi->chip_select] = cs_asserted;
+}
+
 static void geni_spi_handle_tx(struct spi_geni_master *mas)
 {
 	int i = 0;
@@ -682,6 +704,7 @@ static int spi_geni_probe(struct platform_device *pdev)
 	spi->prepare_message = spi_geni_prepare_message;
 	spi->unprepare_message = spi_geni_unprepare_message;
 	spi->transfer_one = spi_geni_transfer_one;
+	spi->set_cs = spi_geni_set_cs;
 	spi->unprepare_transfer_hardware
 			= spi_geni_unprepare_transfer_hardware;
 	spi->auto_runtime_pm = false;
