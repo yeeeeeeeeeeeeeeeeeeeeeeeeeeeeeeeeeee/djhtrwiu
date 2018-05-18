@@ -222,6 +222,59 @@
 			#power-domain-cells = <1>;
 		};
 
+		qupv3_id_0: geniqup@8c0000 {
+			compatible = "qcom,geni-se-qup";
+			reg = <0x8c0000 0x6000>;
+			clock-names = "m-ahb", "s-ahb";
+			clocks = <&gcc GCC_QUPV3_WRAP_0_M_AHB_CLK>,
+				 <&gcc GCC_QUPV3_WRAP_0_S_AHB_CLK>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+			ranges;
+
+			spi0: spi@880000 {
+				compatible = "qcom,geni-spi";
+				reg = <0x880000 0x4000>;
+				clock-names = "se";
+				clocks = <&gcc GCC_QUPV3_WRAP0_S0_CLK>;
+				pinctrl-names = "default", "sleep";
+				pinctrl-0 = <&qup_spi0_default>;
+				pinctrl-1 = <&qup_spi0_sleep>;
+				interrupts = <GIC_SPI 601 IRQ_TYPE_LEVEL_HIGH>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "disabled";
+			};
+
+			i2c3: i2c@88c000 {
+				compatible = "qcom,geni-i2c";
+				reg = <0x88c000 0x4000>;
+				clock-names = "se";
+				clocks = <&gcc GCC_QUPV3_WRAP0_S3_CLK>;
+				pinctrl-names = "default", "sleep";
+				pinctrl-0 = <&qup_i2c3_default>;
+				pinctrl-1 = <&qup_i2c3_sleep>;
+				interrupts = <GIC_SPI 604 IRQ_TYPE_LEVEL_HIGH>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "disabled";
+			};
+
+			spi5: spi@894000 {
+				compatible = "qcom,geni-spi";
+				reg = <0x894000 0x4000>;
+				clock-names = "se";
+				clocks = <&gcc GCC_QUPV3_WRAP0_S5_CLK>;
+				pinctrl-names = "default", "sleep";
+				pinctrl-0 = <&qup_spi5_default>;
+				pinctrl-1 = <&qup_spi5_sleep>;
+				interrupts = <GIC_SPI 606 IRQ_TYPE_LEVEL_HIGH>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "disabled";
+			};
+		};
+
 		qupv3_id_1: geniqup@ac0000 {
 			compatible = "qcom,geni-se-qup";
 			reg = <0xac0000 0x6000>;
@@ -316,6 +369,20 @@
 			interrupt-controller;
 			#interrupt-cells = <2>;
 
+			qup_i2c3_default: qup-i2c3-default {
+				pinmux {
+					function = "qup3";
+					pins = "gpio41", "gpio42";
+				};
+			};
+
+			qup_i2c3_sleep: qup-i2c3-sleep {
+				pinmux {
+					function = "gpio";
+					pins = "gpio41", "gpio42";
+				};
+			};
+
 			qup_i2c10_default: qup-i2c10-default {
 				pinmux {
 					function = "qup10";
@@ -369,6 +436,34 @@
 				pinmux {
 					function = "gpio";
 					pins = "gpio33", "gpio34";
+				};
+			};
+
+			qup_spi0_default: qup-spi0-default {
+				pinmux {
+					function = "qup0";
+					pins = "gpio0", "gpio1", "gpio2", "gpio3";
+				};
+			};
+
+			qup_spi0_sleep: qup-spi0-sleep {
+				pinmux {
+					function = "gpio";
+					pins = "gpio0", "gpio1", "gpio2", "gpio3";
+				};
+			};
+
+			qup_spi5_default: qup-spi5-default {
+				pinmux {
+					function = "qup5";
+					pins = "gpio85", "gpio86", "gpio87", "gpio88";
+				};
+			};
+
+			qup_spi5_sleep: qup-spi5-sleep {
+				pinmux {
+					function = "gpio";
+					pins = "gpio85", "gpio86", "gpio87", "gpio88";
 				};
 			};
 
