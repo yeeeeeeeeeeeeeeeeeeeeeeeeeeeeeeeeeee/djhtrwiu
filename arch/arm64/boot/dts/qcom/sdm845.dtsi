@@ -258,6 +258,48 @@
 				#size-cells = <0>;
 				status = "disabled";
 			};
+
+			i2c11: i2c@a8c000 {
+				compatible = "qcom,geni-i2c";
+				reg = <0xa8c000 0x4000>;
+				clock-names = "se";
+				clocks = <&gcc GCC_QUPV3_WRAP1_S3_CLK>;
+				pinctrl-names = "default", "sleep";
+				pinctrl-0 = <&qup_i2c11_default>;
+				pinctrl-1 = <&qup_i2c11_sleep>;
+				interrupts = <GIC_SPI 356 IRQ_TYPE_LEVEL_HIGH>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "disabled";
+			};
+
+			i2c12: i2c@a90000 {
+				compatible = "qcom,geni-i2c";
+				reg = <0xa90000 0x4000>;
+				clock-names = "se";
+				clocks = <&gcc GCC_QUPV3_WRAP1_S4_CLK>;
+				pinctrl-names = "default", "sleep";
+				pinctrl-0 = <&qup_i2c12_default>;
+				pinctrl-1 = <&qup_i2c12_sleep>;
+				interrupts = <GIC_SPI 357 IRQ_TYPE_LEVEL_HIGH>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "disabled";
+			};
+
+			i2c14: i2c@a98000 {
+				compatible = "qcom,geni-i2c";
+				reg = <0xa98000 0x4000>;
+				clock-names = "se";
+				clocks = <&gcc GCC_QUPV3_WRAP1_S6_CLK>;
+				pinctrl-names = "default", "sleep";
+				pinctrl-0 = <&qup_i2c14_default>;
+				pinctrl-1 = <&qup_i2c14_sleep>;
+				interrupts = <GIC_SPI 359 IRQ_TYPE_LEVEL_HIGH>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "disabled";
+			};
 		};
 
 		tcsr_mutex_regs: syscon@1f40000 {
@@ -285,6 +327,48 @@
 				pinmux {
 					function = "gpio";
 					pins = "gpio55", "gpio56";
+				};
+			};
+
+			qup_i2c11_default: qup-i2c11-default {
+				pinmux {
+					function = "qup11";
+					pins = "gpio31", "gpio32";
+				};
+			};
+
+			qup_i2c11_sleep: qup-i2c11-sleep {
+				pinmux {
+					function = "gpio";
+					pins = "gpio31", "gpio32";
+				};
+			};
+
+			qup_i2c12_default: qup-i2c12-default {
+				pinmux {
+					function = "qup12";
+					pins = "gpio49", "gpio50";
+				};
+			};
+
+			qup_i2c12_sleep: qup-i2c12-sleep {
+				pinmux {
+					function = "gpio";
+					pins = "gpio49", "gpio50";
+				};
+			};
+
+			qup_i2c14_default: qup-i2c14-default {
+				pinmux {
+					function = "qup14";
+					pins = "gpio33", "gpio34";
+				};
+			};
+
+			qup_i2c14_sleep: qup-i2c14-sleep {
+				pinmux {
+					function = "gpio";
+					pins = "gpio33", "gpio34";
 				};
 			};
 
