@@ -1719,6 +1719,11 @@
 				clock-names = "core", "bus";
 				power-domains = <&videocc VCODEC1_GDSC>;
 			};
+
+			firmware {
+				compatible = "qcom,venus-pil-no-tz";
+				iommus = <&apps_smmu 0x10b2 0x0>;
+			};
 		};
 	};
 };
