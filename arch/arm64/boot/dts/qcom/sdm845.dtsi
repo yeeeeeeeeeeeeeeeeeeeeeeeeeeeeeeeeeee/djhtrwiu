@@ -207,7 +207,7 @@
 			#power-domain-cells = <1>;
 		};
 
-		geniqup@ac0000 {
+		qupv3_id_1: geniqup@ac0000 {
 			compatible = "qcom,geni-se-qup";
 			reg = <0xac0000 0x6000>;
 			clock-names = "m-ahb", "s-ahb";
