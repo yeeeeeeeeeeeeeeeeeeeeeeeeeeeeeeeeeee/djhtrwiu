@@ -2648,7 +2648,7 @@
 
 		video-codec@aa00000 {
 			compatible = "qcom,sdm845-venus";
-			reg = <0x0aa00000 0xff000>;
+			reg = <0 0x0aa00000 0 0xff000>;
 			interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
 			power-domains = <&videocc VENUS_GDSC>;
 			clocks = <&videocc VIDEO_CC_VENUS_CTL_CORE_CLK>,
@@ -2673,6 +2673,10 @@
 					 <&videocc VIDEO_CC_VCODEC1_AXI_CLK>;
 				clock-names = "core", "bus";
 				power-domains = <&videocc VCODEC1_GDSC>;
+			};
+
+			video-firmware {
+				iommus = <&apps_smmu 0x10b2 0x0>;
 			};
 		};
 	};
