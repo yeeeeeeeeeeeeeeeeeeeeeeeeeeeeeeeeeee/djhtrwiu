@@ -203,6 +203,7 @@ extern const struct attribute_group *pci_bus_groups[];
 #ifdef CONFIG_PCIEAER
 int pci_aer_stats_init(struct pci_dev *pdev);
 void pci_aer_stats_exit(struct pci_dev *pdev);
+extern const struct attribute_group aer_stats_attr_group;
 #endif
 
 /**
