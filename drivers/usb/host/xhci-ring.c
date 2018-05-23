@@ -1599,6 +1599,11 @@ static void handle_port_status(struct xhci_hcd *xhci,
 		usb_hcd_resume_root_hub(hcd);
 	}
 
+	if ((temp & PORT_CSC && (temp & (PORT_WKCONN_E | PORT_WKDISC_E))) &&
+		(hcd->state == HC_STATE_SUSPENDED))
+				usb_wakeup_notification(hcd->self.root_hub,
+						faked_port_index + 1);
+
 	if (hcd->speed >= HCD_USB3 && (temp & PORT_PLS_MASK) == XDEV_INACTIVE)
 		bus_state->port_remote_wakeup &= ~(1 << faked_port_index);
 
@@ -1640,6 +1645,9 @@ static void handle_port_status(struct xhci_hcd *xhci,
 			set_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 			mod_timer(&hcd->rh_timer,
 				  bus_state->resume_done[faked_port_index]);
+			if (hcd->state == HC_STATE_SUSPENDED)
+				usb_wakeup_notification(hcd->self.root_hub,
+						faked_port_index + 1);
 			bogus_port_status = true;
 		}
 	}
