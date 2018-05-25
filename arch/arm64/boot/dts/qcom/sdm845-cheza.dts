@@ -666,6 +666,26 @@
 	vdda-phy-dpdm-supply = <&vdda_qusb_hs0_3p1>;
 };
 
+ap_ts_i2c: &i2c14 {
+	status = "okay";
+
+	/* TODO: clock-frequency? */
+
+	touchscreen@10 {
+		compatible = "elan,ekth3500";
+		reg = <0x10>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ts_int_l &ts_reset_l>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <125 IRQ_TYPE_LEVEL_LOW>;
+
+		vcc33-supply = <&src_pp3300_l28a>;
+
+		reset-gpios = <&tlmm 118 GPIO_ACTIVE_LOW>;
+	};
+};
+
 &qupv3_id_1 {
 	status = "okay";
 };
@@ -731,6 +751,26 @@
 };
 
 /* PINCTRL - additions to nodes defined in sdm845.dtsi */
+
+&qup_i2c14_default {
+	pinconf {
+		pins = "gpio33", "gpio34";
+		drive-strength = <2>;
+
+		/* Has external pullup */
+		bias-disable;
+	};
+};
+
+&qup_i2c14_sleep {
+	pinconf {
+		pins = "gpio33", "gpio34";
+		drive-strength = <2>;
+
+		/* Has external pullup */
+		bias-disable;
+	};
+};
 
 &qup_spi0_default {
 	pinconf {
@@ -985,4 +1025,29 @@
 		};
 	};
 
+	ts_int_l: ts-int-l {
+		pinmux  {
+			pins = "gpio125";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio125";
+			bias-pull-up;
+		};
+	};
+
+	ts_reset_l: ts-reset-l {
+		pinmux  {
+			pins = "gpio118";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio118";
+
+			/* TODO: shouldn't specify high here? */
+			output-high;
+		};
+	};
 };
