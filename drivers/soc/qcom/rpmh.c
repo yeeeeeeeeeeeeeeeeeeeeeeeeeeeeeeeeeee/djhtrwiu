@@ -449,8 +449,6 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
 		rpm_msg[i]->completion = &compl;
 		ret = rpmh_rsc_send_data(ctrlr->drv, &rpm_msg[i]->msg);
 		if (ret) {
-			int j;
-
 			pr_err("Error(%d) sending RPMH message addr=%#x\n",
 			       ret, rpm_msg[i]->msg.cmds[0].addr);
 			for (j = i; j < count; j++)
