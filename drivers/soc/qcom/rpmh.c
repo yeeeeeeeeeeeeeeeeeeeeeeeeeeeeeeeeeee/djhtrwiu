@@ -37,7 +37,6 @@
 		.completion = q,			\
 		.dev = dev,				\
 		.needs_free = false,				\
-		.wait_count = NULL,			\
 	}
 
 /**
@@ -64,7 +63,6 @@ struct cache_req {
  * @dev: the device making the request
  * @err: err return from the controller
  * @needs_free: check to free dynamically allocated request object
- * @wait_count: count of waiters for this completion
  */
 struct rpmh_request {
 	struct tcs_request msg;
@@ -73,7 +71,6 @@ struct rpmh_request {
 	const struct device *dev;
 	int err;
 	bool needs_free;
-	atomic_t *wait_count;
 };
 
 /**
@@ -131,7 +128,6 @@ void rpmh_tx_done(const struct tcs_request *msg, int r)
 	struct rpmh_request *rpm_msg = container_of(msg, struct rpmh_request,
 						    msg);
 	struct completion *compl = rpm_msg->completion;
-	atomic_t *wc = rpm_msg->wait_count;
 
 	rpm_msg->err = r;
 
@@ -140,9 +136,6 @@ void rpmh_tx_done(const struct tcs_request *msg, int r)
 			rpm_msg->msg.cmds[0].addr, r);
 
 	if (!compl)
-		goto exit;
-
-	if (wc && !atomic_dec_and_test(wc))
 		goto exit;
 
 	/* Signal the blocking thread we are done */
@@ -417,8 +410,8 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
 {
 	struct rpmh_request *rpm_msg[RPMH_MAX_REQ_IN_BATCH] = { NULL };
 	DECLARE_COMPLETION_ONSTACK(compl);
-	atomic_t wait_count = ATOMIC_INIT(0);
 	struct rpmh_ctrlr *ctrlr = get_rpmh_ctrlr(dev);
+	unsigned long time_left;
 	int count = 0;
 	int ret, i, j;
 
@@ -447,11 +440,8 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
 	if (state != RPMH_ACTIVE_ONLY_STATE)
 		return cache_batch(ctrlr, rpm_msg, count);
 
-	atomic_set(&wait_count, count);
-
 	for (i = 0; i < count; i++) {
 		rpm_msg[i]->completion = &compl;
-		rpm_msg[i]->wait_count = &wait_count;
 		ret = rpmh_rsc_send_data(ctrlr->drv, &rpm_msg[i]->msg);
 		if (ret) {
 			int j;
@@ -464,9 +454,23 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
 		}
 	}
 
-	ret = wait_for_completion_timeout(&compl, RPMH_TIMEOUT_MS);
-	return (ret > 0) ? 0 : -ETIMEDOUT;
+	time_left = RPMH_TIMEOUT_MS;
+	for (i = 0; i < count; i++) {
+		time_left = wait_for_completion_timeout(&compl, time_left);
+		if (!time_left) {
+			/*
+			 * Better hope they never finish because they'll signal
+			 * the completion on our stack and that's bad once
+			 * we've returned from the function.  ...of course we'll
+			 * end up orphaning the memory for our requests in that
+			 * case but we're in pretty bad shape anyway.
+			 */
+			WARN_ON(1);
+			return -ETIMEDOUT;
+		}
+	}
 
+	return 0;
 }
 
 static int is_req_valid(struct cache_req *req)
