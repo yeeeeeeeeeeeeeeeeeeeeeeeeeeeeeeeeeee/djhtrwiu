@@ -437,8 +437,13 @@ int rpmh_write_batch(const struct device *dev, enum rpmh_state state,
 		cmd += n[i];
 	}
 
-	if (state != RPMH_ACTIVE_ONLY_STATE)
-		return cache_batch(ctrlr, rpm_msg, count);
+	if (state != RPMH_ACTIVE_ONLY_STATE) {
+		ret = cache_batch(ctrlr, rpm_msg, count);
+		if (ret)
+			for (i = 0; i < count; i++)
+				kfree(rpm_msg[i]);
+		return ret;
+	}
 
 	for (i = 0; i < count; i++) {
 		rpm_msg[i]->completion = &compl;
