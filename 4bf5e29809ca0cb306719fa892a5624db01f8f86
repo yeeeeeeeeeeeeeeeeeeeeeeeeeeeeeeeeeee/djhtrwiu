@@ -16,6 +16,24 @@
       "revId": "4bf5e29809ca0cb306719fa892a5624db01f8f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cca1ffd_e43f93a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1263546
+      },
+      "writtenOn": "2018-05-30T16:31:15Z",
+      "side": 1,
+      "message": "Thanks, yes, I had added this comment in initially. Later on, I realized that adding in 04d1d281dcfe(\"x86/entry/32: Add an ASM_CLAC to entry_SYSENTER_32\") before this patch would be more ideal and changed BACKPORT to UPSTREAM but forgot to remove the Backport Note. I\u0027ll fix that.",
+      "parentUuid": "4a099fef_1a7c638e",
+      "revId": "4bf5e29809ca0cb306719fa892a5624db01f8f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
