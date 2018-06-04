@@ -1564,6 +1564,8 @@ struct max98090_priv {
 	struct mutex mutex;
 	struct max98090_shdn_state state;
 	bool dmic_post_pmu_done;
+	struct work_struct dmic_mux_work;
+	bool dmic_used;
 };
 
 int max98090_mic_detect(struct snd_soc_codec *codec,

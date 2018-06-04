@@ -985,6 +985,29 @@ static const struct snd_soc_dapm_route max98090_dapm_enable_dmic_routes[] = {
 };
 
 /*
+ * Work handler for setting DMIC enable/disable.
+ */
+static void max98090_dmic_mux_work(struct work_struct *work)
+{
+	struct max98090_priv *max98090 =
+		container_of(work, struct max98090_priv, dmic_mux_work);
+	struct snd_soc_codec *codec = max98090->codec;
+	struct snd_soc_dapm_context *dapm = &codec->dapm;
+
+	dev_info(codec->dev, "DMIC Mux: bottom half %s DMIC\n",
+		max98090->dmic_used ? "enable" : "disable");
+
+	if (max98090->dmic_used)
+		snd_soc_dapm_add_routes(dapm, max98090_dapm_enable_dmic_routes,
+			ARRAY_SIZE(max98090_dapm_enable_dmic_routes));
+	else
+		snd_soc_dapm_del_routes(dapm, max98090_dapm_enable_dmic_routes,
+			ARRAY_SIZE(max98090_dapm_enable_dmic_routes));
+
+	snd_soc_dapm_sync(dapm);
+}
+
+/*
  * Add or delete routes for max98090. Check comments for
  * max98090_dapm_enable_dmic_routes.
  */
@@ -994,30 +1017,22 @@ static int put_dmic_mux(struct snd_kcontrol *kcontrol,
 	struct snd_soc_dapm_widget_list *wlist = snd_kcontrol_chip(kcontrol);
 	struct snd_soc_dapm_widget *widget = wlist->widgets[0];
 	struct snd_soc_codec *codec = widget->codec;
-	struct snd_soc_dapm_context *dapm = &codec->dapm;
 	struct max98090_priv *max98090 = snd_soc_codec_get_drvdata(codec);
-	int ret = 0;
-	int use_dmic = ucontrol->value.enumerated.item[0];
+	bool dmic_used = ucontrol->value.enumerated.item[0];
 
-	/* max98091 does not suffer from DMIC enable register problem. */
-	if (max98090->devtype == MAX98091)
-		return snd_soc_dapm_put_enum_virt(kcontrol, ucontrol);
+	/* only max98090 suffers from DMIC enable register problem. */
+	if (max98090->devtype == MAX98090 && max98090->dmic_used != dmic_used) {
+		if (work_busy(&max98090->dmic_mux_work))
+			return -EBUSY;
 
-	dev_info(codec->dev, "DMIC Mux: put_dmic_mux %s DMIC\n",
-		use_dmic ? "enable" : "disable");
+		max98090->dmic_used = dmic_used;
+		dev_info(codec->dev, "DMIC Mux: put_dmic_mux %s DMIC\n",
+			max98090->dmic_used ? "enable" : "disable");
 
-	if (use_dmic)
-		snd_soc_dapm_add_routes(dapm, max98090_dapm_enable_dmic_routes,
-			ARRAY_SIZE(max98090_dapm_enable_dmic_routes));
-	else
-		snd_soc_dapm_del_routes(dapm, max98090_dapm_enable_dmic_routes,
-			ARRAY_SIZE(max98090_dapm_enable_dmic_routes));
+		schedule_work(&max98090->dmic_mux_work);
+	}
 
-	ret = snd_soc_dapm_put_enum_virt(kcontrol, ucontrol);
-
-	snd_soc_dapm_sync(dapm);
-
-	return ret;
+	return snd_soc_dapm_put_enum_virt(kcontrol, ucontrol);
 }
 
 static const struct snd_kcontrol_new max98090_dmic_mux =
@@ -2619,6 +2634,7 @@ static int max98090_probe(struct snd_soc_codec *codec)
 
 	INIT_DELAYED_WORK(&max98090->jack_work, max98090_jack_work);
 	INIT_WORK(&max98090->pll_work, max98090_pll_work);
+	INIT_WORK(&max98090->dmic_mux_work, max98090_dmic_mux_work);
 
 	/* Enable jack detection */
 	snd_soc_write(codec, M98090_REG_JACK_DETECT,
@@ -2673,6 +2689,7 @@ static int max98090_remove(struct snd_soc_codec *codec)
 	struct max98090_priv *max98090 = snd_soc_codec_get_drvdata(codec);
 
 	cancel_delayed_work_sync(&max98090->jack_work);
+	cancel_work_sync(&max98090->dmic_mux_work);
 
 	return 0;
 }
