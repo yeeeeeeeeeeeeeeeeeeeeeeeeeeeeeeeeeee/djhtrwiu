@@ -429,6 +429,28 @@ camera: &i2c7 {
 	interrupts = <18 IRQ_TYPE_LEVEL_LOW>;
 };
 
+
+/* little cores */
+&cluster0_opp {
+	opp03 { /* 1.008 GHz */
+		opp-throttlers = <&cros_ec>;
+	};
+};
+
+
+/* big cores */
+&cluster1_opp {
+	opp05 { /* 1.416 GHz */
+		opp-throttlers = <&cros_ec>;
+	};
+};
+
+&gpu_opp_table {
+	opp03 { /* 500 MHz */
+		opp-throttlers = <&cros_ec>;
+	};
+};
+
 &cru {
 	assigned-clocks =
 		<&cru PLL_GPLL>, <&cru PLL_CPLL>,
