@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b570f59_593427d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1140516
+      },
+      "writtenOn": "2018-06-06T12:17:06Z",
+      "side": 1,
+      "message": "Had changed it from CL:1035663 to CL: 1088544. \nCL:1088544 patch set series is cherry picked from \u0027FROMGIT\u0027 id\u0027s of 4.14 kernel.\n1088544 patch set series is not tested yet, will updated once tested.",
+      "revId": "a83364a305611359f6c9bc7bfded4e1c5e12320c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
