@@ -93,9 +93,14 @@ config CROS_EC_LPC_MEC
 	  choose Y here.
 
 config CROS_EC_PROTO
-        bool
+        tristate "ChromeOS Embedded Controller protocol"
+        depends on MFD_CROS_EC
         help
-          ChromeOS EC communication protocol helpers.
+          If you say Y here, you get support for the ChromeOS EC
+          communication protocol.
+
+          To compile this driver as a module, choose M here: the
+          module will be called cros_ec_proto.
 
 config CROS_KBD_LED_BACKLIGHT
 	tristate "Backlight LED support for Chrome OS keyboards"
