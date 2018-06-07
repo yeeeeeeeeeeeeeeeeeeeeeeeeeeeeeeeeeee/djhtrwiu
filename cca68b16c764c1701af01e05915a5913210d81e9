@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38dc6d99_e43e1f05",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-06-07T19:18:34Z",
+      "side": 1,
+      "message": "Sorry - I messed this up - this should be \"is not set\". I\u0027ll upload again if CQ kicks this out.",
+      "revId": "cca68b16c764c1701af01e05915a5913210d81e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
