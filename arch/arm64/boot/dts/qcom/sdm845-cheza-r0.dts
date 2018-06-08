@@ -54,10 +54,6 @@
 		pinctrl-0 = <&en_pp3300_dx_edp>;
 
 		vin-supply = <&pp3500_a>;
-
-		// HACK: without always-on we die a horrible death. b/112356283
-		regulator-always-on; // HACK
-		regulator-boot-on;   // HACK
 	};
 
 	/* NON-REGULATOR TOP LEVEL NODES */
@@ -94,6 +90,23 @@
 	/delete-node/ chromeos;
 };
 
+&panel {
+	/*
+	 * NOTE: this is really the backlight enable, but we'll hack it in
+	 * here for cheza-r0 since gpio-backlight doesn't support a separate
+	 * enable pin.
+	 */
+	pinctrl-names = "default";
+	pinctrl-0 = <&ap_edp_bklten>;
+	enable-gpios = <&tlmm 37 GPIO_ACTIVE_HIGH>;
+	power-supply = <&pp3300_dx_edp_r0_r1_r2>;
+};
+
+&sn65dsi86_bridge {
+	/delete-property/clocks;
+	/delete-property/clock-names;
+};
+
 &spi10 {
 	status = "disabled";
 	/delete-node/ec@0;
@@ -103,6 +116,18 @@
  * NON-REGULATOR OVERRIDES
  * (modifications to sdm845.dtsi) - alphabetized by dtsi label
  */
+
+/*
+ * HACK: The quad spi actually works fine on -rev0, but let's still
+ * disable it.  The problem is that a bunch of people have their
+ * -rev0 boards reworked to only boot via SD card.  That means they
+ * have erased SPI flash.  ...and crbug.com/865731 causes too many
+ * problems in that case.  Let's just prevent access to the SPI flash
+ * to avoid headaches.
+ */
+&qspi {
+	status = "disabled";
+};
 
 /*
  * L19 and L28 technically go to 3.3V, but most boards have old AOP firmware
