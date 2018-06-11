@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e9d57bc_2466311d",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-06-11T19:13:51Z",
+      "side": 1,
+      "message": "Sathyanarayana, can you please change this to \"is not set\"?\npineview is obsolete and it doesn\u0027t make sense to enable anything new for that chipset.",
+      "revId": "46560b21155c89ac8ee97547db99d34ee52fbdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
