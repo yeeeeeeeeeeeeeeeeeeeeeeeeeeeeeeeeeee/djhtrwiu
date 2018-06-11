@@ -52,6 +52,24 @@
       "revId": "46560b21155c89ac8ee97547db99d34ee52fbdc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f8a05f5_b49e808b",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2018-06-11T23:24:57Z",
+      "side": 1,
+      "message": "Thank you for details Grant.",
+      "parentUuid": "e6232f41_d8c562f2",
+      "revId": "46560b21155c89ac8ee97547db99d34ee52fbdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
