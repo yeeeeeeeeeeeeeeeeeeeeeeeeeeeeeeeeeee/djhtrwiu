@@ -16,6 +16,24 @@
       "revId": "46560b21155c89ac8ee97547db99d34ee52fbdc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5618e615_b6e5cad8",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2018-06-11T19:25:32Z",
+      "side": 1,
+      "message": "Hi,\nIf I do emerge on kernel \"emerge-atlas sys-kernel/chromeos-kernel-4_4\", it is using pineview configuration:\n\u003d\u003d\n * Using kernel config: chromeos-intel-pineview\n *    - disabling framebuffer console config\n *    - enabling CDC MBIM driver config\n *    - enabling PC serial config\n *    - enabling Transparent Hugepage Support config\n *    - enabling 802.1Q VLAN config\n...\n....\n\u003d\u003d\nPlease suggest if it is ok to keep this config in this file also?",
+      "parentUuid": "9e9d57bc_2466311d",
+      "revId": "46560b21155c89ac8ee97547db99d34ee52fbdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
