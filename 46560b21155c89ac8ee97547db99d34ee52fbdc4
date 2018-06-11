@@ -34,6 +34,24 @@
       "revId": "46560b21155c89ac8ee97547db99d34ee52fbdc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6232f41_d8c562f2",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-06-11T23:18:00Z",
+      "side": 1,
+      "message": "Sorry, I was confused because we no longer support pineview and I wasn\u0027t expecting any references to pineview splitconfig \"flavor\".  I\u0027ll approve this and sort naming issues out separately.\n\nHowever, it looks like _all_ x86 configs refer to this splitconfig \"flavor\".  Seems like the right answer is to just rename the split config file to something more generic. I\u0027ll inquire about that with local kernel leads.\n\n$ fgrep -R CHROMEOS_KERNEL_SPLITCONFIG chipset-*\nchipset-apl/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromeos-intel-pineview\"\nchipset-bdw/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromeos-intel-pineview\"\nchipset-bsw/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromeos-intel-pineview\"\nchipset-cnl/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromeos-intel-pineview\"\nchipset-glk/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromeos-intel-pineview\"\nchipset-hsw/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromeos-intel-pineview\"\nchipset-icl/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromeos-intel-pineview\"\nchipset-kbl/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromeos-intel-pineview\"\nchipset-mt8173/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromiumos-mediatek\"\nchipset-qc845/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromiumos-qualcomm\"\nchipset-rk3399/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromiumos-rockchip64\"\nchipset-skl/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromeos-intel-pineview\"\nchipset-stnyridge/profiles/base/make.defaults:CHROMEOS_KERNEL_SPLITCONFIG\u003d\"chromeos-amd-stoneyridge\"",
+      "parentUuid": "5618e615_b6e5cad8",
+      "revId": "46560b21155c89ac8ee97547db99d34ee52fbdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
