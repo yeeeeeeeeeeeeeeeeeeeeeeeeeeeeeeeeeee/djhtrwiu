@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9717966c_2a073bd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-13T12:34:04Z",
+      "side": 1,
+      "message": "We should also test whether this doesn\u0027t break anything on other boards running 3.14 kernel. I don\u0027t think it\u0027s very likely, but we should make sure.\n\nBesides RK3288, we seem to only have Intel Broadwell on 3.14, so I guess we could test internal camera on veyron_minnie and both internal and external on samus.",
+      "revId": "0341fa674e7dc0df53244f21bb09df01efa0e629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215dd4de_71207804",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-06-13T12:34:04Z",
+      "side": 1,
+      "message": "This line doesn\u0027t seem to be added by original patch. Is it needed?",
+      "revId": "0341fa674e7dc0df53244f21bb09df01efa0e629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
