@@ -33,6 +33,24 @@
       "revId": "0341fa674e7dc0df53244f21bb09df01efa0e629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc4ff52a_74039a07",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-14T08:42:30Z",
+      "side": 1,
+      "message": "I mistakenly inserted this line since upstream has it.\nIt seems that this line was added to upstream by https://patchwork.kernel.org/patch/9941561/ , but it is not related to this patch.\nSo, I removed it.",
+      "parentUuid": "215dd4de_71207804",
+      "revId": "0341fa674e7dc0df53244f21bb09df01efa0e629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
