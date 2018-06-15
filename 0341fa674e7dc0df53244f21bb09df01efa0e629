@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "74535bdd_980554b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2018-06-15T06:06:24Z",
+      "side": 1,
+      "message": "Why did you exclude the test of \u0027external\u0027 camera on veyron_minnie?",
+      "parentUuid": "9717966c_2a073bd1",
+      "revId": "0341fa674e7dc0df53244f21bb09df01efa0e629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "215dd4de_71207804",
         "filename": "drivers/media/usb/uvc/uvc_video.c",
         "patchSetId": 1
