@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5f09e76_402ea205",
+        "filename": "include/acpi/processor.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-06-19T16:54:02Z",
+      "side": 1,
+      "message": "LOL. This has the same problem that cpufreq had, which started this chain of backports... I guess it\u0027s immaterial really, because no one should be checking this return value.\n\nI\u0027ll patch this upstream though.",
+      "range": {
+        "startLine": 289,
+        "startChar": 14,
+        "endLine": 289,
+        "endChar": 17
+      },
+      "revId": "39dc0f6e1e14b0760536626263e0fca08dedaa9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
