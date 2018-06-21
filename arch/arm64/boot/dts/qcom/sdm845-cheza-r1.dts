@@ -12,6 +12,16 @@
 / {
 	model = "Google Cheza (rev1)";
 	compatible = "google,cheza-rev1", "google,cheza", "qcom,sdm845";
+
+/* TODO: move this to main dtsi once -rev0 is gone */
+	backlight: backlight {
+		compatible = "pwm-backlight";
+		pwms = <&cros_ec_pwm 0>;
+		enable-gpios = <&tlmm 37 GPIO_ACTIVE_HIGH>;
+		power-supply = <&ppvar_sys>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&ap_edp_bklten>;
+	};
 };
 
 /* TODO: move this to main dtsi once -rev0 is gone */
