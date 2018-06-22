@@ -106,7 +106,6 @@ struct rockchip_dfi {
 	unsigned int top;
 	unsigned int floor;
 	bool enabled;
-	struct mutex lock;
 };
 
 static unsigned int rockchip_dfi_calc_threshold_num(unsigned long rate,
@@ -239,13 +238,9 @@ static int rockchip_dfi_disable(struct devfreq_event_dev *edev)
 {
 	struct rockchip_dfi *info = devfreq_event_get_drvdata(edev);
 
-	mutex_lock(&info->lock);
-
-	info->enabled = false;
+	WRITE_ONCE(info->enabled, false);
 	rockchip_dfi_stop_hardware_counter(edev);
 	clk_disable_unprepare(info->clk);
-
-	mutex_unlock(&info->lock);
 
 	return 0;
 }
@@ -255,8 +250,6 @@ static int rockchip_dfi_enable(struct devfreq_event_dev *edev)
 	struct rockchip_dfi *info = devfreq_event_get_drvdata(edev);
 	int ret;
 
-	mutex_lock(&info->lock);
-
 	ret = clk_prepare_enable(info->clk);
 	if (ret) {
 		dev_err(&edev->dev, "failed to enable dfi clk: %d\n", ret);
@@ -264,9 +257,7 @@ static int rockchip_dfi_enable(struct devfreq_event_dev *edev)
 	}
 
 	rockchip_dfi_start_hardware_counter(edev);
-	info->enabled = true;
-
-	mutex_unlock(&info->lock);
+	WRITE_ONCE(info->enabled, true);
 
 	return 0;
 }
@@ -294,20 +285,14 @@ static int rockchip_dfi_get_event(struct devfreq_event_dev *edev,
 static irqreturn_t ddrmon_thread_isr(int irq, void *data)
 {
 	struct rockchip_dfi *info = data;
-	struct devfreq *devfreq;
+	struct devfreq *devfreq = READ_ONCE(info->devfreq);
 
-	mutex_lock(&info->lock);
+	if (!READ_ONCE(info->enabled) || !devfreq)
+		return IRQ_HANDLED;
 
-	if (!info->enabled || !info->devfreq)
-		goto out;
-
-	devfreq = info->devfreq;
 	mutex_lock(&devfreq->lock);
 	update_devfreq(devfreq);
 	mutex_unlock(&devfreq->lock);
-
-out:
-	mutex_unlock(&info->lock);
 
 	return IRQ_HANDLED;
 }
@@ -335,9 +320,7 @@ void rockchip_dfi_set_devfreq(struct devfreq_event_dev *edev,
 {
 	struct rockchip_dfi *info = devfreq_event_get_drvdata(edev);
 
-	mutex_lock(&info->lock);
-	info->devfreq = devfreq;
-	mutex_unlock(&info->lock);
+	WRITE_ONCE(info->devfreq, devfreq);
 }
 EXPORT_SYMBOL_GPL(rockchip_dfi_set_devfreq);
 
@@ -385,7 +368,6 @@ static int rockchip_dfi_probe(struct platform_device *pdev)
 			return PTR_ERR(data->regmap_pmu);
 	}
 	data->dev = dev;
-	mutex_init(&data->lock);
 
 	desc = devm_kzalloc(dev, sizeof(*desc), GFP_KERNEL);
 	if (!desc)
