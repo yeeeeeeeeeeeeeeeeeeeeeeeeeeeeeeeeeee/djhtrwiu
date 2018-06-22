@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eca5b7f7_b3417353",
+        "filename": "drivers/misc/throttler/core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-06-22T00:54:18Z",
+      "side": 1,
+      "message": "We can\u0027t acquire the lock here since it might already be held (see comment above). Functionally this shouldn\u0027t matter (more info in the comment), however you are right about the warning, I should probably remove it.",
+      "parentUuid": "b01cc3a0_60cc7a08",
+      "range": {
+        "startLine": 414,
+        "startChar": 62,
+        "endLine": 414,
+        "endChar": 67
+      },
+      "revId": "cc6bec72767b15623d75e5623e31001560e1facb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27e4770b_59caeb91",
         "filename": "drivers/misc/throttler/core.c",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-06-22T00:42:54Z",
       "side": 1,
       "message": "This doesn\u0027t match your upstream version.",
+      "range": {
+        "startLine": 666,
+        "startChar": 0,
+        "endLine": 667,
+        "endChar": 0
+      },
+      "revId": "cc6bec72767b15623d75e5623e31001560e1facb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88e02862_99993849",
+        "filename": "drivers/misc/throttler/core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-06-22T00:54:18Z",
+      "side": 1,
+      "message": "Ooops, last minute before sending the patches upstream I remembered I didn\u0027t run checkpatch, and it pointed out that the check is not needed and I fixed it in my upstream tree, but forgot to carry this change over (yes, I was lazy and didn\u0027t actually am from patchwork to avoid (trivial) conflict resolution).",
+      "parentUuid": "27e4770b_59caeb91",
       "range": {
         "startLine": 666,
         "startChar": 0,
