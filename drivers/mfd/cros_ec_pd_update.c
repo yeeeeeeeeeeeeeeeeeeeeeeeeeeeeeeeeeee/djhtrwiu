@@ -975,7 +975,7 @@ static int plat_cros_ec_pd_probe(struct platform_device *pdev)
 	struct cros_ec_pd_update_data *drv_data =
 		(struct cros_ec_pd_update_data *)dev_get_drvdata(dev);
 	int ret;
-
+	dev_info(dev, "ec_pd_update probe started.\n")
 	ret = cros_ec_pd_add(dev);
 	if (ret < 0)
 		return ret;
