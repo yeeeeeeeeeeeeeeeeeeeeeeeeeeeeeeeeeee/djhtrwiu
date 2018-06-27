@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9d528da_c0c43424",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000212
+      },
+      "writtenOn": "2018-06-27T16:59:06Z",
+      "side": 1,
+      "message": "I don\u0027t think we need (or want) CONFIG_SAMPLES and CONFIG_SAMPLE_QMI_CLIENT.",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "157e7fe7b2fe67c1b8b7bdc04b747eebd29fea09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
