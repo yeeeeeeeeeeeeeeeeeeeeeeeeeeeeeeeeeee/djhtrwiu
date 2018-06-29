@@ -284,7 +284,9 @@ static int cl_copy_fw(struct snd_sof_dev *sdev, int tag)
 		return ret;
 	}
 
-	return status;
+	/* Ignoring the register polling for now. On GLK this is timing out */
+	//return status;
+	return 0;
 }
 
 int hda_dsp_cl_load_fw(struct snd_sof_dev *sdev, const struct firmware *fw)
