@@ -17,6 +17,8 @@
 #define DEFAULT_SAMPLE_RATE_48K		48000
 #define DEFAULT_MCLK_RATE		24576000
 #define DEFAULT_BCLK_RATE		12288000
+#define MAXIM_LEFT_DEV_NAME             "max98927.12-003a"
+#define MAXIM_RIGHT_DEV_NAME            "max98927.12-0039"
 
 struct sdm845_snd_data {
 	struct snd_soc_jack jack;
@@ -253,6 +255,16 @@ static const struct snd_soc_dapm_widget sdm845_snd_widgets[] = {
 	SND_SOC_DAPM_SPK("Right Spk", NULL),
 };
 
+static struct snd_soc_codec_conf max98927_codec_conf[] = {
+	{
+		.dev_name = MAXIM_RIGHT_DEV_NAME,
+		.name_prefix = "Right",
+	},
+	{
+		.dev_name = MAXIM_LEFT_DEV_NAME,
+		.name_prefix = "Left",
+	},
+};
 
 static void sdm845_add_be_ops(struct snd_soc_card *card)
 {
@@ -286,6 +298,10 @@ static int sdm845_snd_platform_probe(struct platform_device *pdev)
 		ret = -ENOMEM;
 		goto data_alloc_fail;
 	}
+
+	/* Move this to DTS ? */
+	card->codec_conf = max98927_codec_conf;
+	card->num_configs = ARRAY_SIZE(max98927_codec_conf);
 
 	card->dapm_widgets = sdm845_snd_widgets;
 	card->num_dapm_widgets = ARRAY_SIZE(sdm845_snd_widgets);
