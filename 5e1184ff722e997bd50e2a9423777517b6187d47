@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10860b27_55a025c4",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-10T20:18:38Z",
+      "side": 1,
+      "message": "Why not just drop this function ?",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f178175_28840a98",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-10T20:18:38Z",
+      "side": 1,
+      "message": "Why not just drop this function ?",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b36ee59_f5a9522f",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-10T20:18:38Z",
+      "side": 1,
+      "message": "ret \u003d 0 followed by ret \u003d value is quite unnecessary.",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2130953_1b6afec0",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-10T20:18:38Z",
+      "side": 1,
+      "message": "For -EINVAL, the return value is converted into a test error code. This is not the case for other negative error codes (eg -EPERM). The resulting code thus changes semantics, which is undesirable.",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d86514_db3f296d",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-10T20:18:38Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7afc9f38_f35b5eeb",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2987,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-10T20:18:38Z",
+      "side": 1,
+      "message": "This \"!ret\" is quite unnecessary.",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
