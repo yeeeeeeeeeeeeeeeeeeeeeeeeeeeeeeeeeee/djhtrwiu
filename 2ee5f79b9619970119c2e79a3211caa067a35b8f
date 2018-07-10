@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95409f12_20a91106",
+        "filename": "drivers/mmc/card/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-10T20:34:44Z",
+      "side": 1,
+      "message": "Why not just \"depends on MMC\" ?",
+      "revId": "2ee5f79b9619970119c2e79a3211caa067a35b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f42937c_8aec3808",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-10T20:34:44Z",
+      "side": 1,
+      "message": "returning an int is quite useless here.",
+      "revId": "2ee5f79b9619970119c2e79a3211caa067a35b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00472ce_cd77c096",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-10T20:34:44Z",
+      "side": 1,
+      "message": "This seems terribly complex. Not surprising that the code won\u0027t be accepted upstream. I highly doubt that it is necessary.",
+      "revId": "2ee5f79b9619970119c2e79a3211caa067a35b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0123f670_fef454d3",
+        "filename": "include/linux/mmc/ffu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-10T20:34:44Z",
+      "side": 1,
+      "message": "That seems to contradict the copyright statement above.",
+      "revId": "2ee5f79b9619970119c2e79a3211caa067a35b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
