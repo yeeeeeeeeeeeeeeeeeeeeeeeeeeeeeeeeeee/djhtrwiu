@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8daa62a0_ac56521a",
+        "filename": "drivers/mmc/card/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T12:42:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95409f12_20a91106",
+      "revId": "2ee5f79b9619970119c2e79a3211caa067a35b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f42937c_8aec3808",
         "filename": "drivers/mmc/core/ffu.c",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "2ee5f79b9619970119c2e79a3211caa067a35b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f0560df_c0dd3ba9",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T12:42:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f42937c_8aec3808",
+      "revId": "2ee5f79b9619970119c2e79a3211caa067a35b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "85232111_ffb985ca",
+        "filename": "drivers/mmc/core/ffu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T12:42:17Z",
+      "side": 1,
+      "message": "yes, I did not write it myself, it is from the original sandisk code. The idea is to send the firmware in a minimal amount of commands (ideally 1...).",
+      "parentUuid": "e00472ce_cd77c096",
+      "revId": "2ee5f79b9619970119c2e79a3211caa067a35b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0123f670_fef454d3",
         "filename": "include/linux/mmc/ffu.h",
         "patchSetId": 7
@@ -64,6 +118,24 @@
       "writtenOn": "2018-07-10T20:34:44Z",
       "side": 1,
       "message": "That seems to contradict the copyright statement above.",
+      "revId": "2ee5f79b9619970119c2e79a3211caa067a35b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbbf3ec0_32548b79",
+        "filename": "include/linux/mmc/ffu.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T12:42:17Z",
+      "side": 1,
+      "message": "[re] fixed.",
+      "parentUuid": "0123f670_fef454d3",
       "revId": "2ee5f79b9619970119c2e79a3211caa067a35b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
