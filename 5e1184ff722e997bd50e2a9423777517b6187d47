@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6900ec4d_0ece8f01",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T12:04:49Z",
+      "side": 1,
+      "message": "The idea was to maintain the interface of the test module, while using its function elesewhere. It would be weird to call mmc_test_... in the ffu code.",
+      "parentUuid": "10860b27_55a025c4",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f178175_28840a98",
         "filename": "drivers/mmc/card/mmc_test.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2018-07-10T20:18:38Z",
       "side": 1,
       "message": "Why not just drop this function ?",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed3ef9c_1cf60ce8",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T12:04:49Z",
+      "side": 1,
+      "message": "same as above.",
+      "parentUuid": "9f178175_28840a98",
       "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "df0437ad_6136000b",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T12:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b36ee59_f5a9522f",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2130953_1b6afec0",
         "filename": "drivers/mmc/card/mmc_test.c",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2018-07-10T20:18:38Z",
       "side": 1,
       "message": "For -EINVAL, the return value is converted into a test error code. This is not the case for other negative error codes (eg -EPERM). The resulting code thus changes semantics, which is undesirable.",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8abaf5d7_0fae972b",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T12:04:49Z",
+      "side": 1,
+      "message": "I added EINVAL support.",
+      "parentUuid": "d2130953_1b6afec0",
       "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "01e5108c_6fbcc64f",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T12:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1d86514_db3f296d",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7afc9f38_f35b5eeb",
         "filename": "drivers/mmc/core/core.c",
         "patchSetId": 2
@@ -98,6 +188,24 @@
       "writtenOn": "2018-07-10T20:18:38Z",
       "side": 1,
       "message": "This \"!ret\" is quite unnecessary.",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa259efa_8ff59d3f",
+        "filename": "drivers/mmc/core/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2987,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2018-07-11T12:04:49Z",
+      "side": 1,
+      "message": "I just copied the test code, fixed.",
+      "parentUuid": "7afc9f38_f35b5eeb",
       "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
