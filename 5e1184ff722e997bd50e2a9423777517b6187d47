@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "25e9199d_eb39ad00",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-11T13:24:32Z",
+      "side": 1,
+      "message": "I was talking about calling mmc_prepare_mrq() directly from the test code.\n\nThis is not a test function by itself, it is just a function preparing for a test, which is now an API function. Are you going to create a shim for memcpy() as well, with the same argument, so you can call mmc_test_memcpy() from the rest of this file ? And for all other kernel API functions ?",
+      "parentUuid": "6900ec4d_0ece8f01",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f178175_28840a98",
         "filename": "drivers/mmc/card/mmc_test.c",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "same as above.",
       "parentUuid": "9f178175_28840a98",
+      "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a868f87_d81e20eb",
+        "filename": "drivers/mmc/card/mmc_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-07-11T13:24:32Z",
+      "side": 1,
+      "message": "Is this testing wait_busy, or is it waiting for busy to end to continue some other test ? It is the latter, not a test itself. As such, same comment as above.",
+      "parentUuid": "0ed3ef9c_1cf60ce8",
       "revId": "5e1184ff722e997bd50e2a9423777517b6187d47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
