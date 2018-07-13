@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3ea2a72_b2522d0d",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-07-13T21:48:29Z",
+      "side": 0,
+      "message": "no reason to remove the extra commas on these, it just adds to the diff size",
+      "revId": "25c1f82bdbfd89f170d84517a6d2e275c110c97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

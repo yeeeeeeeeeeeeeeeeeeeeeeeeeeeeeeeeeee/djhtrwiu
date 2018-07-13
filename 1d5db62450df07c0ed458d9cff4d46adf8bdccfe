@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e22e31_c284b2d8",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-07-13T21:48:29Z",
+      "side": 1,
+      "message": "Are you sure you want to pr_warn() in the success case? I don\u0027t see this in the original patch.",
+      "revId": "1d5db62450df07c0ed458d9cff4d46adf8bdccfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98937c6f_9ce83ab3",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-07-13T21:48:29Z",
+      "side": 1,
+      "message": "only need one newline here?",
+      "revId": "1d5db62450df07c0ed458d9cff4d46adf8bdccfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
