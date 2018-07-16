@@ -1082,6 +1082,39 @@
 				};
 			};
 
+			qspi_default: qspi-default {
+				pinmux-clk {
+					pins = "gpio95";
+					function = "qspi_clk";
+				};
+				pinmux-cs {
+					pins = "gpio90";
+					function = "qspi_cs";
+				};
+				pinmux-data {
+					pins = "gpio91", "gpio92";
+					function = "qspi_data";
+				};
+
+				/* TODO: goes in board file */
+				pinconf-cs {
+					pins = "gpio90";
+					bias-disable;
+				};
+				pinconf-clk {
+					pins = "gpio95";
+					bias-pull-down;
+				};
+				pinconf-miso {
+					pins = "gpio92";
+					bias-pull-down;
+				};
+				pinconf-mosi {
+					pins = "gpio91";
+					bias-pull-down;
+				};
+			};
+
 			qup_i2c0_default: qup-i2c0-default {
 				pinmux {
 					pins = "gpio0", "gpio1";
@@ -1519,6 +1552,20 @@
 				 <&gcc GCC_SDCC2_APPS_CLK>;
 			clock-names = "iface", "core";
 
+			status = "disabled";
+		};
+
+		qspi: qspi@88df000 {
+			compatible = "qcom,qspi-v1";
+			reg = <0x88df000 0x600>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&qspi_default>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			interrupts = <GIC_SPI 82 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QSPI_CNOC_PERIPH_AHB_CLK>,
+				 <&gcc GCC_QSPI_CORE_CLK>;
+			clock-names = "iface", "core";
 			status = "disabled";
 		};
 
