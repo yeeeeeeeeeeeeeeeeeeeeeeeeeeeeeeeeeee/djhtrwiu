@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "78852bf9_f9fc4ef2",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-07-17T16:46:46Z",
+      "side": 1,
+      "message": "\u003e The way this print works in success case is that it comes at 1, 10, 100, 1000 and then every 1000 seconds so this really doesn\u0027t fill the dmesg but provides a good insight to the fact that the framework got kicked in the background and things are fine.\n\u003e \n\u003e I have no strong inclination to keep this either, let me know what you prefer.\n\nOK, Will remove in next spin.",
+      "parentUuid": "aa06bab4_7bd21996",
+      "revId": "1d5db62450df07c0ed458d9cff4d46adf8bdccfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98937c6f_9ce83ab3",
         "filename": "drivers/idle/intel_idle.c",
         "patchSetId": 6
