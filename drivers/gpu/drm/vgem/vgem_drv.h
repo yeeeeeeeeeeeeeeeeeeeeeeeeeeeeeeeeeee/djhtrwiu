@@ -47,6 +47,7 @@ struct drm_vgem_gem_object {
 	struct page **pages;
 	unsigned int pages_pin_count;
 	struct mutex pages_lock;
+	uint64_t pfn;
 
 	struct sg_table *table;
 };
