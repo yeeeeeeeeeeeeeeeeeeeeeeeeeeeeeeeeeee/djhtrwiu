@@ -43,6 +43,7 @@
 #include <linux/cdev.h>
 #include <linux/compat.h>
 #include <linux/completion.h>
+#include <linux/dma-buf.h>
 #include <linux/err.h>
 #include <linux/fdtable.h>
 #include <linux/file.h>
@@ -693,6 +694,8 @@ out_free:
 	return read_count;
 }
 
+static const struct dma_buf_ops virtwl_dmabuf_ops;
+
 static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 					       u32 len, int *vfd_fds)
 {
@@ -700,6 +703,7 @@ static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 	struct virtwl_info *vi = vfd->vi;
 	struct fd vfd_files[VIRTWL_SEND_MAX_ALLOCS] = { { 0 } };
 	struct virtwl_vfd *vfds[VIRTWL_SEND_MAX_ALLOCS] = { 0 };
+	struct dma_buf *vfd_dma_bufs[VIRTWL_SEND_MAX_ALLOCS] = { NULL };
 	size_t vfd_count = 0;
 	size_t post_send_size;
 	struct virtio_wl_ctrl_vfd_send *ctrl_send;
@@ -713,14 +717,31 @@ static int virtwl_vfd_send(struct file *filp, const char __user *buffer,
 
 	if (vfd_fds) {
 		for (i = 0; i < VIRTWL_SEND_MAX_ALLOCS; i++) {
+			struct dma_buf *dma_buf;
 			struct fd vfd_file;
 			int fd = vfd_fds[i];
 
 			if (fd < 0)
 				break;
 
+			dma_buf = dma_buf_get(fd);
+			if (!IS_ERR(dma_buf)) {
+				if (dma_buf->ops != &virtwl_dmabuf_ops) {
+					ret = -EBADFD;
+					dma_buf_put(dma_buf);
+					goto put_files;
+				}
+				vfd_dma_bufs[i] = dma_buf;
+				vfds[i] = dma_buf->priv;
+				vfd_count++;
+				continue;
+			}
+
 			vfd_file = fdget(vfd_fds[i]);
-			if (!vfd_file.file) {
+			if (!vfd_file.file
+			    || vfd_file.file->f_op != &virtwl_vfd_fops) {
+				if (vfd_file.file)
+					fdput(vfd_file);
 				ret = -EBADFD;
 				goto put_files;
 			}
@@ -778,6 +799,10 @@ free_ctrl_send:
 	kfree(ctrl_send);
 put_files:
 	for (i = 0; i < VIRTWL_SEND_MAX_ALLOCS; i++) {
+		if (vfd_dma_bufs[i]) {
+			dma_buf_put(vfd_dma_bufs[i]);
+			continue;
+		}
 		if (!vfd_files[i].file)
 			continue;
 		fdput(vfd_files[i]);
@@ -785,10 +810,9 @@ put_files:
 	return ret;
 }
 
-static int virtwl_vfd_dmabuf_sync(struct file *filp, u32 flags)
+static int __virtwl_vfd_dmabuf_sync(struct virtwl_vfd *vfd, u32 flags)
 {
 	struct virtio_wl_ctrl_vfd_dmabuf_sync *ctrl_dmabuf_sync;
-	struct virtwl_vfd *vfd = filp->private_data;
 	struct virtwl_info *vi = vfd->vi;
 	struct completion finish_completion;
 	struct scatterlist out_sg;
@@ -825,6 +849,13 @@ free_ctrl_dmabuf_sync:
 	return ret;
 }
 
+static int virtwl_vfd_dmabuf_sync(struct file *filp, u32 flags)
+{
+	struct virtwl_vfd *vfd = filp->private_data;
+
+	return __virtwl_vfd_dmabuf_sync(vfd, flags);
+}
+
 static ssize_t virtwl_vfd_read(struct file *filp, char __user *buffer,
 			       size_t size, loff_t *pos)
 {
@@ -846,9 +877,8 @@ static ssize_t virtwl_vfd_write(struct file *filp, const char __user *buffer,
 	return size;
 }
 
-static int virtwl_vfd_mmap(struct file *filp, struct vm_area_struct *vma)
+static int __virtwl_vfd_mmap(struct virtwl_vfd *vfd, struct vm_area_struct *vma)
 {
-	struct virtwl_vfd *vfd = filp->private_data;
 	unsigned long vm_size = vma->vm_end - vma->vm_start;
 	int ret = 0;
 
@@ -874,6 +904,13 @@ static int virtwl_vfd_mmap(struct file *filp, struct vm_area_struct *vma)
 out_unlock:
 	mutex_unlock(&vfd->lock);
 	return ret;
+}
+
+static int virtwl_vfd_mmap(struct file *filp, struct vm_area_struct *vma)
+{
+	struct virtwl_vfd *vfd = filp->private_data;
+
+	return __virtwl_vfd_mmap(vfd, vma);
 }
 
 static unsigned int virtwl_vfd_poll(struct file *filp,
@@ -1159,6 +1196,176 @@ static long virtwl_vfd_ioctl(struct file *filp, unsigned int cmd,
 	}
 }
 
+/*
+ * DMA-buf ops
+ */
+
+struct virtwl_attachment {
+	struct sg_table sgt;
+	enum dma_data_direction dma_dir;
+};
+
+static int virtwl_dmabuf_ops_attach(struct dma_buf *dbuf, struct device *dev,
+	struct dma_buf_attachment *dbuf_attach)
+{
+	struct virtwl_attachment *attach;
+	struct sg_table *sgt;
+	struct virtwl_vfd *vfd = dbuf->priv;
+	int ret;
+
+	attach = kzalloc(sizeof(*attach), GFP_KERNEL);
+	if (!attach)
+		return -ENOMEM;
+
+	sgt = &attach->sgt;
+
+	ret = sg_alloc_table(sgt, 1, GFP_KERNEL);
+	if (ret) {
+		kfree(attach);
+		return -ENOMEM;
+	}
+
+	sg_dma_address(sgt->sgl) = __pfn_to_phys(vfd->pfn);
+	sg_dma_len(sgt->sgl) = vfd->size;
+	sgt->nents = 1;
+
+	dbuf_attach->priv = attach;
+
+	return 0;
+}
+
+static void virtwl_dmabuf_ops_detach(struct dma_buf *dbuf,
+	struct dma_buf_attachment *db_attach)
+{
+	struct virtwl_attachment *attach = db_attach->priv;
+	struct sg_table *sgt;
+
+	if (!attach)
+		return;
+
+	sgt = &attach->sgt;
+
+	sg_free_table(sgt);
+	kfree(attach);
+	db_attach->priv = NULL;
+}
+
+static struct sg_table *virtwl_dmabuf_ops_map(
+	struct dma_buf_attachment *db_attach, enum dma_data_direction dma_dir)
+{
+	struct virtwl_attachment *attach = db_attach->priv;
+
+	return &attach->sgt;
+}
+
+static void virtwl_dmabuf_ops_unmap(struct dma_buf_attachment *db_attach,
+	struct sg_table *sgt, enum dma_data_direction dma_dir)
+{
+	/* nothing to be done here */
+}
+
+static int virtwl_dmabuf_ops_mmap(struct dma_buf *dbuf,
+				  struct vm_area_struct *vma)
+{
+	struct virtwl_vfd *vfd = dbuf->priv;
+
+	return __virtwl_vfd_mmap(vfd, vma);
+}
+
+static void virtwl_dmabuf_ops_release(struct dma_buf *dbuf)
+{
+	struct virtwl_vfd *vfd = dbuf->priv;
+	uint32_t vfd_id = vfd->id;
+	int ret;
+
+	/* drop reference obtained in virtwl_get_dmabuf */
+	ret = do_vfd_close(vfd);
+	if (ret)
+		pr_warn("virtwl: failed to release vfd id %u: %d\n", vfd_id,
+			ret);
+}
+
+static u32 virtwl_dma_buf_sync_dir(enum dma_data_direction direction)
+{
+	switch (direction) {
+	case DMA_BIDIRECTIONAL:
+		return DMA_BUF_SYNC_RW;
+	case DMA_TO_DEVICE:
+		return DMA_BUF_SYNC_WRITE;
+	case DMA_FROM_DEVICE:
+		return DMA_BUF_SYNC_READ;
+	default:
+		return 0;
+	}
+}
+
+static int virtwl_dmabuf_ops_begin_cpu_access(
+	struct dma_buf *dbuf, enum dma_data_direction direction)
+{
+	struct virtwl_vfd *vfd = dbuf->priv;
+
+	return __virtwl_vfd_dmabuf_sync(vfd, DMA_BUF_SYNC_START |
+					virtwl_dma_buf_sync_dir(direction));
+}
+
+static int virtwl_dmabuf_ops_end_cpu_access(
+	struct dma_buf *dbuf, enum dma_data_direction direction)
+{
+	struct virtwl_vfd *vfd = dbuf->priv;
+
+	return __virtwl_vfd_dmabuf_sync(vfd, DMA_BUF_SYNC_END |
+					virtwl_dma_buf_sync_dir(direction));
+}
+
+static void *virtwl_dmabuf_ops_kmap(struct dma_buf *dbuf, unsigned long pgnum)
+{
+	return NULL;
+}
+
+static const struct dma_buf_ops virtwl_dmabuf_ops = {
+	.attach = virtwl_dmabuf_ops_attach,
+	.detach = virtwl_dmabuf_ops_detach,
+	.map_dma_buf = virtwl_dmabuf_ops_map,
+	.unmap_dma_buf = virtwl_dmabuf_ops_unmap,
+	.begin_cpu_access = virtwl_dmabuf_ops_begin_cpu_access,
+	.end_cpu_access = virtwl_dmabuf_ops_end_cpu_access,
+	.map_atomic = virtwl_dmabuf_ops_kmap,
+	.map = virtwl_dmabuf_ops_kmap,
+	.mmap = virtwl_dmabuf_ops_mmap,
+	.release = virtwl_dmabuf_ops_release,
+};
+
+/*
+ * File ops
+ */
+
+static int virtwl_get_dmabuf(struct virtwl_vfd *vfd)
+{
+	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
+	struct dma_buf *dbuf;
+	int flags = virtwl_vfd_file_flags(vfd) | O_CLOEXEC;
+	int fd;
+
+	exp_info.ops = &virtwl_dmabuf_ops;
+	exp_info.size = vfd->size;
+	exp_info.flags = flags;
+	exp_info.priv = vfd;
+
+	dbuf = dma_buf_export(&exp_info);
+	if (IS_ERR(dbuf))
+		return PTR_ERR(dbuf);
+
+	fd = dma_buf_fd(dbuf, flags & ~O_ACCMODE);
+	if (fd < 0)
+		goto put_dmabuf;
+
+	return fd;
+
+put_dmabuf:
+	dma_buf_put(dbuf);
+	return fd;
+}
+
 static long virtwl_ioctl_new(struct file *filp, void __user *ptr,
 			     size_t in_size)
 {
@@ -1181,11 +1388,16 @@ static long virtwl_ioctl_new(struct file *filp, void __user *ptr,
 	if (IS_ERR(vfd))
 		return PTR_ERR(vfd);
 
-	ret = anon_inode_getfd("[virtwl_vfd]", &virtwl_vfd_fops, vfd,
-			       virtwl_vfd_file_flags(vfd) | O_CLOEXEC);
-	if (ret < 0) {
-		do_vfd_close(vfd);
-		return ret;
+	if (ioctl_new.type == VIRTWL_IOCTL_NEW_DMABUF &&
+	    ioctl_new.flags & VIRTIO_WL_VFD_DMABUF_FD) {
+		ret = virtwl_get_dmabuf(vfd);
+		if (ret < 0)
+			goto vfd_close;
+	} else {
+		ret = anon_inode_getfd("[virtwl_vfd]", &virtwl_vfd_fops, vfd,
+				       virtwl_vfd_file_flags(vfd) | O_CLOEXEC);
+		if (ret < 0)
+			goto vfd_close;
 	}
 
 	ioctl_new.fd = ret;
@@ -1197,6 +1409,10 @@ static long virtwl_ioctl_new(struct file *filp, void __user *ptr,
 	}
 
 	return 0;
+
+vfd_close:
+	do_vfd_close(vfd);
+	return ret;
 }
 
 static long virtwl_ioctl_ptr(struct file *filp, unsigned int cmd,

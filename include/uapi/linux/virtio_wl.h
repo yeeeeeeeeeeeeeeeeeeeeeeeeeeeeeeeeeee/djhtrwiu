@@ -57,6 +57,7 @@ struct virtio_wl_ctrl_hdr {
 enum virtio_wl_vfd_flags {
 	VIRTIO_WL_VFD_WRITE = 0x1, /* intended to be written by guest */
 	VIRTIO_WL_VFD_READ = 0x2, /* intended to be read by guest */
+	VIRTIO_WL_VFD_DMABUF_FD = 0x10, /* create a real DMA-buf FD */
 };
 
 struct virtio_wl_ctrl_vfd {
