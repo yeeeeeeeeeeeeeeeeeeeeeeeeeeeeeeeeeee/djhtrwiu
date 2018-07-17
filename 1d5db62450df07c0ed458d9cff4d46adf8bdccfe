@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "aa06bab4_7bd21996",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2018-07-17T15:26:38Z",
+      "side": 1,
+      "message": "If I understand correctly, it still adds this message on every suspend-to-idle. I\u0027d prefer to not add logging in this case.",
+      "parentUuid": "d593efb6_9c4159b2",
+      "revId": "1d5db62450df07c0ed458d9cff4d46adf8bdccfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98937c6f_9ce83ab3",
         "filename": "drivers/idle/intel_idle.c",
         "patchSetId": 6
