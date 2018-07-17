@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bbfd477_8e2c8ba3",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2018-07-17T18:43:44Z",
+      "side": 1,
+      "message": "is",
+      "range": {
+        "startLine": 100,
+        "startChar": 16,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "da3cb5284b3edbffe0acd44524e5be1c584d5148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
