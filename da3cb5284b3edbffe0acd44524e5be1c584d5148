@@ -46,6 +46,30 @@
       "revId": "da3cb5284b3edbffe0acd44524e5be1c584d5148",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b7565a9_14f2bc10",
+        "filename": "drivers/idle/intel_idle.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1134104
+      },
+      "writtenOn": "2018-07-18T09:20:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9195abb_2ff4f714",
+      "range": {
+        "startLine": 100,
+        "startChar": 16,
+        "endLine": 100,
+        "endChar": 21
+      },
+      "revId": "da3cb5284b3edbffe0acd44524e5be1c584d5148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
