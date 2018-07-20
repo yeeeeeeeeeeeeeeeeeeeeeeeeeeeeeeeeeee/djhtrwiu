@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bbcc729_098b0f4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-07-20T05:28:54Z",
+      "side": 1,
+      "message": "Missing (cherry picked from commit xxxxxx)",
+      "revId": "a2413df0fce58cbac468b1cd5abbf8288774ebe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
