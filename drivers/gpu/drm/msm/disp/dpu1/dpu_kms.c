@@ -537,13 +537,14 @@ static int _dpu_kms_drm_obj_init(struct dpu_kms *dpu_kms)
 {
 	struct drm_device *dev;
 	struct drm_plane *primary_planes[MAX_PLANES], *plane;
+	struct drm_plane *cursor_planes[MAX_PLANES];
 	struct drm_crtc *crtc;
 
 	struct msm_drm_private *priv;
 	struct dpu_mdss_cfg *catalog;
 
-	int primary_planes_idx = 0, i, ret;
-	int max_crtc_count;
+	int primary_planes_idx = 0, cursor_planes_idx = 0, i, ret;
+	int max_crtc_count, max_cursor_planes;
 
 	if (!dpu_kms || !dpu_kms->dev || !dpu_kms->dev->dev) {
 		DPU_ERROR("invalid dpu_kms\n");
@@ -562,16 +563,21 @@ static int _dpu_kms_drm_obj_init(struct dpu_kms *dpu_kms)
 
 	max_crtc_count = min(catalog->mixer_count, priv->num_encoders);
 
-	/* Create the planes */
+	/* Create the planes, keeping track of one primary/cursor per crtc */
 	for (i = 0; i < catalog->sspp_count; i++) {
-		bool primary = true;
+		bool primary = true, cursor = false;
 
-		if (catalog->sspp[i].features & BIT(DPU_SSPP_CURSOR)
-			|| primary_planes_idx >= max_crtc_count)
+		if (catalog->sspp[i].features & BIT(DPU_SSPP_CURSOR))
+			cursor = true;
+		else if (primary_planes_idx >= max_crtc_count)
 			primary = false;
 
+		DRM_ERROR("Create plane with features %lx (cur %lx)\n",
+			  catalog->sspp[i].features,
+			  catalog->sspp[i].features & BIT(DPU_SSPP_CURSOR));
+
 		plane = dpu_plane_init(dev, catalog->sspp[i].id, primary,
-				(1UL << max_crtc_count) - 1, 0);
+				       cursor, (1UL << max_crtc_count) - 1, 0);
 		if (IS_ERR(plane)) {
 			DPU_ERROR("dpu_plane_init failed\n");
 			ret = PTR_ERR(plane);
@@ -579,15 +585,24 @@ static int _dpu_kms_drm_obj_init(struct dpu_kms *dpu_kms)
 		}
 		priv->planes[priv->num_planes++] = plane;
 
-		if (primary)
+		if (cursor)
+			cursor_planes[cursor_planes_idx++] = plane;
+		else if (primary)
 			primary_planes[primary_planes_idx++] = plane;
 	}
 
 	max_crtc_count = min(max_crtc_count, primary_planes_idx);
+	max_cursor_planes = cursor_planes_idx + 1;
+	cursor_planes_idx = 0;
 
 	/* Create one CRTC per encoder */
 	for (i = 0; i < max_crtc_count; i++) {
-		crtc = dpu_crtc_init(dev, primary_planes[i]);
+		struct drm_plane *cursor = NULL;
+
+		if (cursor_planes_idx < max_cursor_planes)
+			cursor = cursor_planes[cursor_planes_idx++];
+
+		crtc = dpu_crtc_init(dev, primary_planes[i], cursor);
 		if (IS_ERR(crtc)) {
 			ret = PTR_ERR(crtc);
 			goto fail;
