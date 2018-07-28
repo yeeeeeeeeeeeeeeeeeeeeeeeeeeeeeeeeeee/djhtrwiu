@@ -506,7 +506,7 @@ static void vfd_qentry_free_if_empty(struct virtwl_vfd *vfd,
 	virtqueue_kick(vq);
 }
 
-static ssize_t vfd_out_locked(struct virtwl_vfd *vfd, char __user *buffer,
+static ssize_t vfd_out_locked(struct virtwl_vfd *vfd, char *buffer,
 			      size_t len)
 {
 	struct virtwl_vfd_qentry *qentry, *next;
@@ -526,11 +526,7 @@ static ssize_t vfd_out_locked(struct virtwl_vfd *vfd, char __user *buffer,
 		if ((to_read + read_count) > len)
 			to_read = len - read_count;
 
-		if (copy_to_user(buffer + read_count, buf, to_read)) {
-			read_count = -EFAULT;
-			break;
-		}
-
+		memcpy(buffer + read_count, buf, to_read);
 		read_count += to_read;
 
 		qentry->data_offset += to_read;
@@ -628,7 +624,7 @@ free_ctrl_close:
 	return ret;
 }
 
-static ssize_t virtwl_vfd_recv(struct file *filp, char __user *buffer,
+static ssize_t virtwl_vfd_recv(struct file *filp, char __user *user_buffer,
 			       size_t len, struct virtwl_vfd **vfds,
 			       size_t *vfd_count)
 {
@@ -637,6 +633,11 @@ static ssize_t virtwl_vfd_recv(struct file *filp, char __user *buffer,
 	ssize_t read_count = 0;
 	size_t vfd_read_count = 0;
 	bool force_to_wait = false;
+	char *buffer;
+
+	buffer = kvmalloc(len, GFP_KERNEL);
+	if (!buffer)
+		return -ENOMEM;
 
 	mutex_lock(&vi->vfds_lock);
 	mutex_lock(&vfd->lock);
@@ -649,12 +650,16 @@ static ssize_t virtwl_vfd_recv(struct file *filp, char __user *buffer,
 
 			mutex_unlock(&vfd->lock);
 			mutex_unlock(&vi->vfds_lock);
-			if (filp->f_flags & O_NONBLOCK)
-				return -EAGAIN;
+			if (filp->f_flags & O_NONBLOCK) {
+				read_count = -EAGAIN;
+				goto out_free;
+			}
 
 			if (wait_event_interruptible(vfd->in_waitq,
-				!list_empty(&vfd->in_queue) || vfd->hungup))
-				return -ERESTARTSYS;
+				!list_empty(&vfd->in_queue) || vfd->hungup)) {
+				read_count = -ERESTARTSYS;
+				goto out_free;
+			}
 
 			mutex_lock(&vi->vfds_lock);
 			mutex_lock(&vfd->lock);
@@ -679,8 +684,12 @@ static ssize_t virtwl_vfd_recv(struct file *filp, char __user *buffer,
 out_unlock:
 	mutex_unlock(&vfd->lock);
 	mutex_unlock(&vi->vfds_lock);
+out_free:
 	if (vfd_count)
 		*vfd_count = vfd_read_count;
+	if (read_count > 0 && copy_to_user(user_buffer, buffer, read_count))
+		read_count = -EFAULT;
+	kvfree(buffer);
 	return read_count;
 }
 
