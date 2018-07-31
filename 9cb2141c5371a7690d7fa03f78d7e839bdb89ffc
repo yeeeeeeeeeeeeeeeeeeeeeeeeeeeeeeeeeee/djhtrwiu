@@ -16,6 +16,24 @@
       "revId": "9cb2141c5371a7690d7fa03f78d7e839bdb89ffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2a30a29_3189c7cf",
+        "filename": "chromeos/config/x86_64/chromeos-amd-stoneyridge.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-07-31T18:34:18Z",
+      "side": 1,
+      "message": "Commit bc0a8cddf049 (\"FROMGIT: ASoC: AMD: Add a fix voltage regulator for DA7219 and ADAU7002\") does this:\n\ndiff --git a/sound/soc/amd/Kconfig b/sound/soc/amd/Kconfig\nindex 6cbf9cf4d1a4c2..58c1dcb4d2550f 100644\n--- a/sound/soc/amd/Kconfig\n+++ b/sound/soc/amd/Kconfig\n@@ -8,6 +8,7 @@ config SND_SOC_AMD_CZ_DA7219MX98357_MACH\n        select SND_SOC_DA7219\n        select SND_SOC_MAX98357A\n        select SND_SOC_ADAU7002\n+       select REGULATOR",
+      "parentUuid": "b7fb00f2_7021ebda",
+      "revId": "9cb2141c5371a7690d7fa03f78d7e839bdb89ffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
