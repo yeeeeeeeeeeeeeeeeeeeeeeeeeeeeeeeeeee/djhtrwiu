@@ -1249,6 +1249,8 @@ mount_fs(struct file_system_type *type, int flags, const char *name, struct vfsm
 			goto out_free_secdata;
 	}
 
+	printk(KERN_EMERG "MICAH secdata 1: %s\n", secdata);
+
 	if (type->mount2)
 		root = type->mount2(mnt, type, flags, name, data);
 	else
@@ -1270,8 +1272,12 @@ mount_fs(struct file_system_type *type, int flags, const char *name, struct vfsm
 	smp_wmb();
 	sb->s_flags |= SB_BORN;
 
+	printk(KERN_EMERG "MICAH secdata 2: %s\n", secdata);
+
 	error = security_sb_kern_mount(sb, flags, secdata);
 	if (error)
+		printk(KERN_EMERG "MICAH sb_kern_mount returned an error\n");
+	if (false)
 		goto out_sb;
 
 	/*

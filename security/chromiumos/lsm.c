@@ -73,6 +73,7 @@ static int chromiumos_security_sb_mount(const char *dev_name,
 					const char *type, unsigned long flags,
 					void *data)
 {
+printk(KERN_EMERG "MICAH in chromiumos_security_sb_mount\n");
 #ifdef CONFIG_SECURITY_CHROMIUMOS_NO_SYMLINK_MOUNT
 	if (nameidata_get_total_link_count()) {
 		report("sb_mount", path, "Mount path with symlinks prohibited");
@@ -198,10 +199,46 @@ static int chromiumos_security_file_open(
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
 }
 
+static int chromiumos_sb_copy_data(char *orig, char *copy)
+{
+        // TODO: grab custom option from |orig| and tack it on the end of |copy| (separated by "|")
+        //char *custom;
+        printk(KERN_EMERG "MICAH in chromiumos_sb_copy_data. orig: %s, copy: %s\n", orig, copy);
+        /*
+        custom = strstr(orig, "custom=nosymlink");
+        if (custom) {
+                *custom = 0; // remove the custom option from the string so it doesnt mess up mount call
+                strcat(copy, "|custom=nosymlink");
+
+        }
+        printk(KERN_EMERG "MICAH in chromiumos_sb_copy_data. orig: %s, copy: %s\n", orig, copy);
+        */
+        return 0;
+}
+
+static int chromiumos_sb_kern_mount(struct super_block *sb, int flags, void *data)
+{
+	//char *pch = NULL;
+	printk(KERN_EMERG "MICAH in chromiumos_sb_kern_mount\n");
+	printk(KERN_EMERG "MICAH data: %s\n", (char*) data);
+	/*
+	pch = strstr(data, DISABLE_SYMLINK_STR);
+	if (pch)
+		printk(KERN_EMERG "MICAH found it\n");
+	else
+		printk(KERN_EMERG "MICAH didnt find it\n");
+		//pch = 0;
+	*/
+        // TODO: if the custom arg is in data, save a reference to the sb in this module
+	return 0;
+}
+
 static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_mount, chromiumos_security_sb_mount),
 	LSM_HOOK_INIT(inode_follow_link, chromiumos_security_inode_follow_link),
 	LSM_HOOK_INIT(file_open, chromiumos_security_file_open),
+	LSM_HOOK_INIT(sb_copy_data, chromiumos_sb_copy_data),
+	LSM_HOOK_INIT(sb_kern_mount, chromiumos_sb_kern_mount),
 };
 
 static int __init chromiumos_security_init(void)
