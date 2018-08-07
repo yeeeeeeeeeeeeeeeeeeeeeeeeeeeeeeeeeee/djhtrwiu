@@ -16,6 +16,24 @@
       "revId": "6e512d459cedeaf98a6dbd5e146513688ecd9ef0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e9bc3c9_d5683912",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-08-07T20:10:48Z",
+      "side": 1,
+      "message": "There are no 32-bit arm builds in chromeos-4.4 or chromeos-4.14. This experience shows that the code isn\u0027t even build tested for 32-bit builds. We should not claim that it works beyond its test coverage. By disabling it, we at least stop claiming that it is supported when it isn\u0027t. If it is needed again, it will have to be re-enabled and tested.",
+      "parentUuid": "0c0d4d9c_f90f213c",
+      "revId": "6e512d459cedeaf98a6dbd5e146513688ecd9ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
