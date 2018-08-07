@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c0d4d9c_f90f213c",
+        "filename": "security/chromiumos/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000994
+      },
+      "writtenOn": "2018-08-07T20:01:41Z",
+      "side": 1,
+      "message": "Do we need arm32 for 3288?\n\nMaybe only on 3.14",
+      "revId": "6e512d459cedeaf98a6dbd5e146513688ecd9ef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
