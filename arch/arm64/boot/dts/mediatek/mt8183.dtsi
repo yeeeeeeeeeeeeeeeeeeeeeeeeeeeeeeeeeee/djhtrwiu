@@ -310,6 +310,16 @@
 		clock-names = "gce";
 	};
 
+	vpu: vpu@10500000 {
+		compatible = "mediatek,mt8183-vpu", "mediatek,mt8173-vpu";
+		reg = <0 0x10500000 0 0x80000>,
+		      <0 0x105c0000 0 0x1000>;
+		reg-names = "tcm", "cfg_reg";
+		interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&infracfg CLK_INFRA_SCPSYS>;
+		clock-names = "main";
+	};
+
 	auxadc: auxadc@11001000 {
 		compatible = "mediatek,mt8183-auxadc", "mediatek,mt8173-auxadc";
 		reg = <0 0x11001000 0 0x1000>;
