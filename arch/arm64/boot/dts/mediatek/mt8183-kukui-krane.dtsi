@@ -57,6 +57,136 @@
 	};
 };
 
+&i2c2 {
+	at24@58 {
+		compatible = "atmel,24c32";
+		reg = <0x58>;
+		pagesize = <32>;
+		power-supply = <&mt6358_vcama2_reg>;
+		i2c-supply = <&mt6358_vcamio_reg>;
+	};
+	
+	sensor_main: sensor_main {
+		status = "okay";
+		compatible = "ovti,ov8856";
+		reg = <0x10>;
+
+		clocks = <&topckgen CLK_TOP_MUX_CAMTG>,
+			<&topckgen CLK_TOP_UNIVP_192M_D8>;
+		clock-names = "xvclk", "freq_mux";
+		clock-frequency = <19200000>;
+
+		assigned-clocks = <&topckgen CLK_TOP_MUX_CAMTG>,
+		    <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-rates = <0>, <24000000>;
+
+		reset-gpios = <&pio 111 1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pins_cam0_mclk_on>;
+
+		avdd-supply = <&mt6358_vcama2_reg>;
+		dvdd-supply = <&mt6358_vcamd_reg>;
+		dovdd-supply = <&mt6358_vcamio_reg>;
+
+		port@0 {
+		   ov8856_core: endpoint {
+		       remote-endpoint = <&ov8856_0>;
+		       data-lanes = <0 1 3 4>;
+		       clock-lanes = <2>;
+		       clock-noncontinuous;
+		       link-frequencies = /bits/ 64 <360000000 180000000>;
+		   };
+		};
+	};
+
+	camera_main_af: camera_main_af {
+		compatible = "dongwoon,dw9768";
+		reg = <0x0c>;
+
+		afvdd-supply = <&mt6358_vcama2_reg>;
+
+		port@0 {
+		   main_af_0: endpoint {
+		       remote-endpoint = <&dw9768_0>;
+		   };
+		};
+	};
+};
+
+&i2c4 {
+	at24@54 {
+		compatible = "atmel,24c32";
+		reg = <0x54>;
+		pagesize = <32>;
+		power-supply = <&mt6358_vcn18_reg>;
+		i2c-supply = <&mt6358_vcn18_reg>;
+	};
+
+	sensor_sub: sensor_sub {
+		status = "okay";
+		compatible = "ovti,ov02a10";
+		reg = <0x3d>;
+
+		clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
+			<&topckgen CLK_TOP_UNIVP_192M_D8>;
+		clock-names = "xvclk", "freq_mux";
+		clock-frequency = <24000000>;
+		rotation = <180>;
+
+		assigned-clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
+		    <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
+		assigned-clock-rates = <0>, <24000000>;
+
+		pwdn-gpios = <&pio 107 1>;
+		reset-gpios = <&pio 109 1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pins_cam1_mclk_on>;
+
+		avdd-supply = <&mt6358_vcama1_reg>;
+		dvdd-supply = <&mt6358_vcn18_reg>;
+		dovdd-supply = <&mt6358_vcamio_reg>;
+
+		port@0 {
+		   ov02a10_core: endpoint {
+		       remote-endpoint = <&ov02a10_0>;
+		       data-lanes = <1>;
+		   };
+		};
+	};
+};
+
+&seninf {
+	status = "okay";
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		port@0 {
+			ov8856_0: endpoint {
+				remote-endpoint = <&ov8856_core>;
+			};
+		};
+		port@1 {
+			ov02a10_0: endpoint {
+				remote-endpoint = <&ov02a10_core>;
+			};
+		};
+		port@2 {
+			dw9768_0: endpoint {
+				remote-endpoint = <&main_af_0>;
+			};
+		};
+	};
+
+	port@2 {
+		seninf_core: endpoint {
+			remote-endpoint = <&seninf_0>;
+		};
+	};
+};
+
 &pio {
 	/* 192 lines */
 	gpio-line-names =
