@@ -466,6 +466,7 @@ static int vce_v3_0_hw_init(void *handle)
 	int r, i;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	vce_v3_0_override_vce_clock_gating(adev, true);
 
 	amdgpu_asic_set_vce_clocks(adev, 10000, 10000);
@@ -483,6 +484,8 @@ static int vce_v3_0_hw_init(void *handle)
 
 	DRM_INFO("VCE initialized successfully.\n");
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
+	printk(KERN_CRIT"vce_v3_0_resume EXIT\n");
 	return 0;
 }
 
@@ -504,6 +507,7 @@ static int vce_v3_0_suspend(void *handle)
 	int r;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	r = vce_v3_0_hw_fini(adev);
 	if (r)
 		return r;
@@ -515,6 +519,7 @@ static int vce_v3_0_resume(void *handle)
 {
 	int r;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 
 	r = amdgpu_vce_resume(adev);
 	if (r)

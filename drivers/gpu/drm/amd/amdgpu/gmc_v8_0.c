@@ -1157,6 +1157,7 @@ static int gmc_v8_0_hw_init(void *handle)
 	int r;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+	printk(KERN_CRIT"gmc_v8_0_resume ENTER\n");
 	gmc_v8_0_init_golden_registers(adev);
 
 	gmc_v8_0_mc_program(adev);
@@ -1165,6 +1166,7 @@ static int gmc_v8_0_hw_init(void *handle)
 		r = gmc_v8_0_tonga_mc_load_microcode(adev);
 		if (r) {
 			DRM_ERROR("Failed to load MC firmware!\n");
+		printk(KERN_CRIT"gmc_v8_0_resume EXIT 1\n");
 			return r;
 		}
 	} else if (adev->asic_type == CHIP_POLARIS11 ||
@@ -1172,15 +1174,19 @@ static int gmc_v8_0_hw_init(void *handle)
 			adev->asic_type == CHIP_POLARIS12) {
 		r = gmc_v8_0_polaris_mc_load_microcode(adev);
 		if (r) {
+			printk(KERN_CRIT"gmc_v8_0_resume EXIT 2\n");
 			DRM_ERROR("Failed to load MC firmware!\n");
 			return r;
 		}
 	}
 
 	r = gmc_v8_0_gart_enable(adev);
-	if (r)
+	if (r) {
+		printk(KERN_CRIT"gmc_v8_0_resume EXIT 3\n");
 		return r;
+	}
 
+	printk(KERN_CRIT"gmc_v8_0_resume EXIT\n");
 	return r;
 }
 
@@ -1188,8 +1194,10 @@ static int gmc_v8_0_hw_fini(void *handle)
 {
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+	printk(KERN_CRIT"gmc_v8_0_suspend ENTER\n");
 	amdgpu_irq_put(adev, &adev->mc.vm_fault, 0);
 	gmc_v8_0_gart_disable(adev);
+	printk(KERN_CRIT"gmc_v8_0_suspend EXIT\n");
 
 	return 0;
 }

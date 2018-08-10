@@ -558,11 +558,13 @@ static int acp_hw_fini(void *handle)
 
 static int acp_suspend(void *handle)
 {
+	printk(KERN_CRIT"acp_suspend done\n");
 	return 0;
 }
 
 static int acp_resume(void *handle)
 {
+	printk(KERN_CRIT"acp_resume done\n");
 	return 0;
 }
 

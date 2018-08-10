@@ -1154,6 +1154,7 @@ static int vi_common_hw_init(void *handle)
 {
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+	printk(KERN_CRIT"vi_common_resume ENTER\n");
 	/* move the golden regs per IP block */
 	vi_init_golden_registers(adev);
 	/* enable pcie gen2/3 link */
@@ -1163,18 +1164,21 @@ static int vi_common_hw_init(void *handle)
 	/* enable the doorbell aperture */
 	vi_enable_doorbell_aperture(adev, true);
 
+	printk(KERN_CRIT"vi_common_resume EXIT\n");
 	return 0;
 }
 
 static int vi_common_hw_fini(void *handle)
 {
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
-
+	printk(KERN_CRIT"vi_common_suspend ENTER\n");
 	/* enable the doorbell aperture */
 	vi_enable_doorbell_aperture(adev, false);
 
 	if (amdgpu_sriov_vf(adev))
 		xgpu_vi_mailbox_put_irq(adev);
+
+	printk(KERN_CRIT"vi_common_suspend EXIT\n");
 
 	return 0;
 }

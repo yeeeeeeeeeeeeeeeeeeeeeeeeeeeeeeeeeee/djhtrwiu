@@ -294,6 +294,7 @@ int amdgpu_uvd_suspend(struct amdgpu_device *adev)
 	void *ptr;
 	int i;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	if (adev->uvd.vcpu_bo == NULL)
 		return 0;
 
@@ -318,6 +319,7 @@ int amdgpu_uvd_suspend(struct amdgpu_device *adev)
 
 	memcpy_fromio(adev->uvd.saved_bo, ptr, size);
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 
@@ -325,6 +327,7 @@ int amdgpu_uvd_resume(struct amdgpu_device *adev)
 {
 	unsigned size;
 	void *ptr;
+printk(KERN_CRIT"%s ENTER\n",__func__);
 
 	if (adev->uvd.vcpu_bo == NULL)
 		return -EINVAL;
@@ -353,6 +356,7 @@ int amdgpu_uvd_resume(struct amdgpu_device *adev)
 		amdgpu_fence_driver_force_completion(&adev->uvd.ring);
 	}
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 

@@ -1249,12 +1249,14 @@ static int sdma_v3_0_hw_init(void *handle)
 	int r;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	sdma_v3_0_init_golden_registers(adev);
 
 	r = sdma_v3_0_start(adev);
 	if (r)
 		return r;
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return r;
 }
 
@@ -1262,9 +1264,11 @@ static int sdma_v3_0_hw_fini(void *handle)
 {
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	sdma_v3_0_ctx_switch_enable(adev, false);
 	sdma_v3_0_enable(adev, false);
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 

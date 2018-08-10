@@ -188,9 +188,12 @@ static int amdgpu_pp_suspend(void *handle)
 	int ret = 0;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+		printk(KERN_CRIT"amdgpu_pp_suspend ENTER\n");
 	if (adev->powerplay.ip_funcs->suspend)
 		ret = adev->powerplay.ip_funcs->suspend(
 					 adev->powerplay.pp_handle);
+
+		printk(KERN_CRIT"amdgpu_pp_suspend EXIT\n");
 	return ret;
 }
 
@@ -199,9 +202,11 @@ static int amdgpu_pp_resume(void *handle)
 	int ret = 0;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+		printk(KERN_CRIT"amdgpu_pp_resume ENTER\n");
 	if (adev->powerplay.ip_funcs->resume)
 		ret = adev->powerplay.ip_funcs->resume(
 					adev->powerplay.pp_handle);
+		printk(KERN_CRIT"amdgpu_pp_resume EXIT\n");
 	return ret;
 }
 

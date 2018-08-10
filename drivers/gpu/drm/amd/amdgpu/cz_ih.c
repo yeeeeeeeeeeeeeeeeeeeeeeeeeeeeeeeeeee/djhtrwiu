@@ -322,10 +322,12 @@ static int cz_ih_hw_init(void *handle)
 	int r;
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+		printk(KERN_CRIT"cz_ih_resume ENTER\n");
 	r = cz_ih_irq_init(adev);
 	if (r)
 		return r;
 
+		printk(KERN_CRIT"cz_ih_resume EXIT\n");
 	return 0;
 }
 
@@ -333,7 +335,9 @@ static int cz_ih_hw_fini(void *handle)
 {
 	struct amdgpu_device *adev = (struct amdgpu_device *)handle;
 
+		printk(KERN_CRIT"cz_ih_suspend ENTER\n");
 	cz_ih_irq_disable(adev);
+		printk(KERN_CRIT"cz_ih_suspend EXIT\n");
 
 	return 0;
 }

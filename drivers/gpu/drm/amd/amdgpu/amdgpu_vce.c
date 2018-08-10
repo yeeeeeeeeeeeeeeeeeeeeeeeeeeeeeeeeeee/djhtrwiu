@@ -231,6 +231,7 @@ int amdgpu_vce_suspend(struct amdgpu_device *adev)
 {
 	int i;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	if (adev->vce.vcpu_bo == NULL)
 		return 0;
 
@@ -242,6 +243,7 @@ int amdgpu_vce_suspend(struct amdgpu_device *adev)
 		return 0;
 
 	cancel_delayed_work_sync(&adev->vce.idle_work);
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	/* TODO: suspending running encoding sessions isn't supported */
 	return -EINVAL;
 }
@@ -259,6 +261,7 @@ int amdgpu_vce_resume(struct amdgpu_device *adev)
 	unsigned offset;
 	int r;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	if (adev->vce.vcpu_bo == NULL)
 		return -EINVAL;
 
@@ -284,6 +287,7 @@ int amdgpu_vce_resume(struct amdgpu_device *adev)
 
 	amdgpu_bo_unreserve(adev->vce.vcpu_bo);
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return 0;
 }
 
