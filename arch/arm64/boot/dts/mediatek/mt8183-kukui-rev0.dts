@@ -10,3 +10,7 @@
 	model = "MediaTek kukui rev0 board";
 	compatible = "google,kukui-rev0", "google,kukui", "mediatek,mt8183";
 };
+
+&panel {
+	enable-gpios = <&pio 45 1>;
+};

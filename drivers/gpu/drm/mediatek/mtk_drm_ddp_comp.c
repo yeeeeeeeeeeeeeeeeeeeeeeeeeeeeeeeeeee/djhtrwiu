@@ -282,8 +282,11 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 	comp->regs = of_iomap(node, 0);
 	comp->irq = of_irq_get(node, 0);
 	comp->clk = of_clk_get(node, 0);
-	if (IS_ERR(comp->clk))
-		comp->clk = NULL;
+	if (IS_ERR(comp->clk)) {
+		dev_info(dev, "%s of_clk_get clk fail 0x%p %ld!\n",
+			__func__, comp->clk, PTR_ERR(comp->clk));
+		return PTR_ERR(comp->clk);
+	}
 
 	/* Only DMA capable components need the LARB property */
 	comp->larb_dev = NULL;

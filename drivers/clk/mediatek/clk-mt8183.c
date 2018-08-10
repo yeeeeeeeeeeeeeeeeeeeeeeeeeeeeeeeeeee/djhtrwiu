@@ -758,6 +758,16 @@ static const struct mtk_gate_regs infra3_cg_regs = {
 		.ops = &mtk_clk_gate_ops_setclr,	\
 	}
 
+#define GATE_INFRA1_FLAGS(_id, _name, _parent, _shift, _flags) {\
+				.id = _id,                              \
+				.name = _name,                          \
+				.parent_name = _parent,                 \
+				.regs = &infra1_cg_regs,                \
+				.shift = _shift,                        \
+				.ops = &mtk_clk_gate_ops_setclr,        \
+				.flags = _flags,                        \
+	}
+
 #define GATE_INFRA2(_id, _name, _parent, _shift) {	\
 		.id = _id,				\
 		.name = _name,				\
@@ -1014,8 +1024,8 @@ static const struct mtk_gate apmixed_clks[] = {
 		"f_f26m_ck", 6),
 	GATE_APMIXED(CLK_APMIXED_MDPLLGP_26M, "apmixed_mdpll26m",
 		"f_f26m_ck", 7),
-	GATE_APMIXED(CLK_APMIXED_MMSYS_26M, "apmixed_mmsys26m",
-		"f_f26m_ck", 8),
+	GATE_APMIXED_FLAGS(CLK_APMIXED_MMSYS_26M, "apmixed_mmsys26m",
+		"f_f26m_ck", 8, CLK_IS_CRITICAL),
 	GATE_APMIXED(CLK_APMIXED_UFS_26M, "apmixed_ufs26m",
 		"f_f26m_ck", 9),
 	GATE_APMIXED(CLK_APMIXED_MIPIC1_26M, "apmixed_mipic126m",
@@ -1024,8 +1034,8 @@ static const struct mtk_gate apmixed_clks[] = {
 		"f_f26m_ck", 13),
 	GATE_APMIXED(CLK_APMIXED_CLKSQ_LVPLL_26M, "apmixed_lvpll26m",
 		"f_f26m_ck", 14),
-	GATE_APMIXED(CLK_APMIXED_MIPID0_26M, "apmixed_mipid026m",
-		"f_f26m_ck", 16),
+	GATE_APMIXED_FLAGS(CLK_APMIXED_MIPID0_26M, "apmixed_mipid026m",
+		"f_f26m_ck", 16, CLK_IS_CRITICAL),
 	GATE_APMIXED(CLK_APMIXED_MIPID1_26M, "apmixed_mipid126m",
 		"f_f26m_ck", 17),
 };

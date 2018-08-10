@@ -19,11 +19,26 @@
 struct regmap;
 struct device;
 struct mtk_disp_mutex;
+struct mtk_mmsys_reg_data;
+enum mtk_mmsys_match_type {
+	mmsys_mt2701,
+	mmsys_mt8173,
+	mmsys_mt8183,
+	mmsys_max,
+};
 
+const struct mtk_mmsys_reg_data *mtk_ddp_get_mmsys_reg_data(
+	enum mtk_mmsys_match_type match_type);
+void mtk_ddp_path_sel_reset(void __iomem *config_regs,
+			    const struct mtk_mmsys_reg_data *reg_data);
+void mtk_ddp_mutex_mod_reset(struct mtk_disp_mutex *mutex,
+			     enum mtk_ddp_comp_id id);
 void mtk_ddp_add_comp_to_path(void __iomem *config_regs,
+			      const struct mtk_mmsys_reg_data *reg_data,
 			      enum mtk_ddp_comp_id cur,
 			      enum mtk_ddp_comp_id next);
 void mtk_ddp_remove_comp_from_path(void __iomem *config_regs,
+				   const struct mtk_mmsys_reg_data *reg_data,
 				   enum mtk_ddp_comp_id cur,
 				   enum mtk_ddp_comp_id next);
 
