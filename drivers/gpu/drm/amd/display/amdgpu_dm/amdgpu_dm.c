@@ -620,8 +620,7 @@ static int dm_suspend(void *handle)
 	struct amdgpu_device *adev = handle;
 	struct amdgpu_display_manager *dm = &adev->dm;
 	int ret = 0;
-
-	s3_handle_mst(adev->ddev, true);
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 
 	amdgpu_dm_irq_suspend(adev);
 
@@ -629,6 +628,7 @@ static int dm_suspend(void *handle)
 	adev->dm.cached_state = drm_atomic_helper_suspend(adev->ddev);
 
 	dc_set_power_state(dm->dc, DC_ACPI_CM_POWER_STATE_D3);
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 
 	return ret;
 }
@@ -658,10 +658,12 @@ static int dm_resume(void *handle)
 	struct amdgpu_display_manager *dm = &adev->dm;
 	int ret = 0;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	/* power on hardware */
 	dc_set_power_state(dm->dc, DC_ACPI_CM_POWER_STATE_D0);
 
 	ret = amdgpu_dm_display_resume(adev);
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return ret;
 }
 
@@ -681,18 +683,22 @@ int amdgpu_dm_display_resume(struct amdgpu_device *adev)
 	int ret = 0;
 	int i;
 
+	printk(KERN_CRIT"%s ENTER\n",__func__);
 	/* program HPD filter */
 	dc_resume(dm->dc);
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	/* On resume we need to  rewrite the MSTM control bits to enamble MST*/
 	s3_handle_mst(ddev, false);
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	/*
 	 * early enable HPD Rx IRQ, should be done before set mode as short
 	 * pulse interrupts are used for MST
 	 */
 	amdgpu_dm_irq_resume_early(adev);
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	/* Do detection*/
 	list_for_each_entry(connector,
 			&ddev->mode_config.connector_list, head) {
@@ -716,10 +722,12 @@ int amdgpu_dm_display_resume(struct amdgpu_device *adev)
 		mutex_unlock(&aconnector->hpd_lock);
 	}
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	/* Force mode set in atomic comit */
 	for_each_new_crtc_in_state(adev->dm.cached_state, crtc, new_crtc_state, i)
 		new_crtc_state->active_changed = true;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	/*
 	 * atomic_check is expected to create the dc states. We need to release
 	 * them here, since they were duplicated as part of the suspend
@@ -734,6 +742,7 @@ int amdgpu_dm_display_resume(struct amdgpu_device *adev)
 		}
 	}
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	for_each_new_plane_in_state(adev->dm.cached_state, plane, new_plane_state, i) {
 		dm_new_plane_state = to_dm_plane_state(new_plane_state);
 		if (dm_new_plane_state->dc_state) {
@@ -743,12 +752,15 @@ int amdgpu_dm_display_resume(struct amdgpu_device *adev)
 		}
 	}
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	ret = drm_atomic_helper_resume(ddev, adev->dm.cached_state);
 
 	adev->dm.cached_state = NULL;
 
+	printk(KERN_CRIT"%s %d\n",__func__,__LINE__);
 	amdgpu_dm_irq_resume_late(adev);
 
+	printk(KERN_CRIT"%s EXIT\n",__func__);
 	return ret;
 }
 
