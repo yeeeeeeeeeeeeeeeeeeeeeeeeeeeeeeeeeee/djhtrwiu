@@ -134,6 +134,19 @@
 		clock-output-names = "clk26m";
 	};
 
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		reserve-memory-vpu_share {
+			compatible = "mediatek,reserve-memory-vpu_share";
+			no-map;
+			size = <0 0x01400000>; /*20 MB share mem size */
+			alignment = <0 0x1000000>;
+			alloc-ranges = <0 0x40000000 0 0x50000000>;
+		};
+	};
+
 	timer {
 		compatible = "arm,armv8-timer";
 		interrupt-parent = <&gic>;
@@ -308,6 +321,16 @@
 		#gce-subsys-cells = <2>;
 		clocks = <&infracfg CLK_INFRA_GCE>;
 		clock-names = "gce";
+	};
+
+	vpu: vpu@10500000 {
+		compatible = "mediatek,mt8183-vpu", "mediatek,mt8173-vpu";
+		reg = <0 0x10500000 0 0x80000>,
+		      <0 0x105c0000 0 0x1000>;
+		reg-names = "tcm", "cfg_reg";
+		interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&topckgen CLK_TOP_MUX_SCP>;
+		clock-names = "main";
 	};
 
 	auxadc: auxadc@11001000 {
