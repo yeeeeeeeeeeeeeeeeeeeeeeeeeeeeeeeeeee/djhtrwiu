@@ -34,6 +34,26 @@
 		reg = <0 0x40000000 0 0x80000000>;
 	};
 
+	panel_fixed_1v8_io: fixedregulator@2 {
+		compatible = "regulator-fixed";
+		regulator-name = "lcd_vio_1v8";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		gpio = <&pio 158 0>;
+		enable-active-high;
+		regulator-always-on;
+	};
+
+    panel_fixed_2v8_io: fixedregulator@3 {
+    	compatible = "regulator-fixed";
+    	regulator-name = "lcd_vio_2v8";
+    	regulator-min-microvolt = <2800000>;
+    	regulator-max-microvolt = <2800000>;
+    	gpio = <&pio 159 0>;
+    	enable-active-high;
+    	regulator-always-on;
+    };
+
 	chosen {
 		stdout-path = "serial0:921600n8";
 	};
@@ -79,12 +99,14 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	panel@0 {
-		compatible = "innolux,p079zca";
+		compatible = "tpv,ph060pb16a";
 		reg = <0>;
-		enable-gpios = <&pio 45 0>;
+		reset-gpios = <&pio 45 0>;
+		vio18-supply = <&panel_fixed_1v8_io>;
+		vio28-supply = <&panel_fixed_2v8_io>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&panel_pins_default>;
-		backlight = <&backlight_lcd0>;
+		//backlight = <&backlight_lcd0>;
 		status = "okay";
 		port {
 			panel_in: endpoint {
@@ -369,8 +391,11 @@
 
 	panel_pins_default: panel_pins_default{
 		pins_cmd_dat {
-			pinmux = <PINMUX_GPIO45__FUNC_GPIO45>;
-			output-low;
+			pinmux = <PINMUX_GPIO45__FUNC_GPIO45>,
+				 <PINMUX_GPIO158__FUNC_GPIO158>,
+				 <PINMUX_GPIO159__FUNC_GPIO159>,
+				 <PINMUX_GPIO166__FUNC_GPIO166>;
+			output-high;
 			bias-pull-up;
 		};
 	};
