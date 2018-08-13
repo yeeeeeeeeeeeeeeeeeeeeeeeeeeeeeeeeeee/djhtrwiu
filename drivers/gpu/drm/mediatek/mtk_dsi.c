@@ -1182,6 +1182,9 @@ static const struct of_device_id mtk_dsi_of_match[] = {
 	{ },
 };
 
+extern int mtk_drm_dsi_debugfs_init(void);
+void __iomem *ext_dsi_regs;
+
 static int mtk_dsi_probe(struct platform_device *pdev)
 {
 	struct mtk_dsi *dsi;
@@ -1238,11 +1241,14 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	dsi->regs = devm_ioremap_resource(dev, regs);
+        ext_dsi_regs = dsi->regs;
 	if (IS_ERR(dsi->regs)) {
 		ret = PTR_ERR(dsi->regs);
 		dev_err(dev, "Failed to ioremap memory: %d\n", ret);
 		goto err_unregister_host;
 	}
+
+	ext_dsi_regs = dsi->regs;
 
 	dsi->phy = devm_phy_get(dev, "dphy");
 	if (IS_ERR(dsi->phy)) {
@@ -1306,6 +1312,12 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	if (ret) {
 		ret = -EPROBE_DEFER;
 		goto err_unregister_host;
+	}
+
+	ret = mtk_drm_dsi_debugfs_init();
+	if (ret) {
+		dev_err(dev, "Failed to initialize dsi debugfs\n");
+		return ret;
 	}
 
 	return 0;
