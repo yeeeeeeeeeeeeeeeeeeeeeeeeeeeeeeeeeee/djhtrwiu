@@ -2495,6 +2495,11 @@ static void hci_cmd_timeout(struct work_struct *work)
 
 	atomic_set(&hdev->cmd_cnt, 1);
 	queue_work(hdev->workqueue, &hdev->cmd_work);
+
+	if (hdev->hw_reset) {
+		BT_DBG("Initiate BT chip reset");
+		hdev->hw_reset(hdev, 0);
+	}
 }
 
 struct oob_data *hci_find_remote_oob_data(struct hci_dev *hdev,
