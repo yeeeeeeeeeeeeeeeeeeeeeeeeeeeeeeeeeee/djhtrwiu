@@ -400,7 +400,11 @@ struct inet_frag_queue *inet_frag_find(struct netns_frags *nf,
 	struct inet_frag_queue *q;
 	int depth = 0;
 
+<<<<<<< HEAD   (290361 UPSTREAM: Bluetooth: btusb: Release RF resource on BT shutdo)
 	if (frag_mem_limit(nf) > nf->high_thresh) {
+=======
+	if (!nf->high_thresh || frag_mem_limit(nf) > nf->high_thresh) {
+>>>>>>> BRANCH (30a97c Linux 4.4.148)
 		inet_frag_schedule_worker(f);
 		return NULL;
 	}

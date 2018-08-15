@@ -305,6 +305,7 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		dev_err(dev, "Cannot identify the EC: error %d\n", err);
 		return err;
 	}
+<<<<<<< HEAD   (290361 UPSTREAM: Bluetooth: btusb: Release RF resource on BT shutdo)
 
 	if (ec_dev->irq) {
 		err = devm_request_threaded_irq(dev, ec_dev->irq,
@@ -317,6 +318,8 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 			return err;
 		}
 	}
+=======
+>>>>>>> BRANCH (30a97c Linux 4.4.148)
 
 	err = mfd_add_devices(ec_dev->dev, PLATFORM_DEVID_AUTO, &ec_cell, 1,
 			      NULL, ec_dev->irq, NULL);
