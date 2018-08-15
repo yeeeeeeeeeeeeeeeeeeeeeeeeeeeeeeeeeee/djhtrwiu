@@ -94,6 +94,7 @@ struct spi_geni_master {
 	struct spi_transfer *cur_xfer;
 	struct completion xfer_done;
 	int oversampling;
+	int suspended;
 };
 
 static struct spi_master *get_spi_master(struct device *dev)
@@ -442,6 +443,8 @@ static int spi_geni_transfer_one(struct spi_master *spi,
 	struct spi_geni_master *mas = spi_master_get_devdata(spi);
 	unsigned long timeout;
 
+	WARN_ON(mas->suspended);
+
 	if ((xfer->tx_buf == NULL) && (xfer->rx_buf == NULL)) {
 		dev_err(mas->dev, "Invalid xfer both tx rx are NULL\n");
 		return -EINVAL;
@@ -582,7 +585,7 @@ static irqreturn_t geni_spi_isr(int irq, void *dev)
 	unsigned long flags;
 
 	spin_lock_irqsave(&mas->lock, flags);
-	if (pm_runtime_status_suspended(dev)) {
+	if (mas->suspended) {
 		ret = IRQ_NONE;
 		goto exit_geni_spi_irq;
 	}
@@ -677,6 +680,7 @@ static int spi_geni_probe(struct platform_device *pdev)
 		goto spi_geni_probe_unmap;
 	}
 
+	spi_geni->suspended = 1;
 	spi->mode_bits = SPI_CPOL | SPI_CPHA | SPI_LOOP | SPI_CS_HIGH;
 	spi->bits_per_word_mask = SPI_BPW_RANGE_MASK(4, 32);
 	spi->num_chipselect = SPI_NUM_CHIPSELECT;
@@ -723,7 +727,13 @@ static int __maybe_unused spi_geni_runtime_suspend(struct device *dev)
 	struct spi_master *spi = get_spi_master(dev);
 	struct spi_geni_master *spi_geni = spi_master_get_devdata(spi);
 
+	if (spi_geni->suspended)
+		return 0;
+
 	ret = geni_se_resources_off(&spi_geni->se);
+	if (!ret)
+		spi_geni->suspended = 1;
+
 	return ret;
 }
 
@@ -733,21 +743,30 @@ static int __maybe_unused spi_geni_runtime_resume(struct device *dev)
 	struct spi_master *spi = get_spi_master(dev);
 	struct spi_geni_master *spi_geni = spi_master_get_devdata(spi);
 
+	if (!spi_geni->suspended)
+		return 0;
+
 	ret = geni_se_resources_on(&spi_geni->se);
+	if (!ret)
+		spi_geni->suspended = 0;
+
 	return ret;
 }
 
 static int __maybe_unused spi_geni_suspend(struct device *dev)
 {
-	if (!pm_runtime_status_suspended(dev))
-		return -EBUSY;
-	return 0;
+	return spi_geni_runtime_suspend(dev);
+}
+
+static int __maybe_unused spi_geni_resume(struct device *dev)
+{
+	return spi_geni_runtime_resume(dev);
 }
 
 static const struct dev_pm_ops spi_geni_pm_ops = {
 	SET_RUNTIME_PM_OPS(spi_geni_runtime_suspend,
 					spi_geni_runtime_resume, NULL)
-	SET_SYSTEM_SLEEP_PM_OPS(spi_geni_suspend, NULL)
+	SET_SYSTEM_SLEEP_PM_OPS(spi_geni_suspend, spi_geni_resume)
 };
 
 static const struct of_device_id spi_geni_dt_match[] = {
