@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e5f53a96_597ea131",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1192925
+      },
+      "writtenOn": "2018-08-15T02:01:38Z",
+      "side": 1,
+      "message": "Yes. For now I will manually amend the commit message",
+      "parentUuid": "73b0d999_44c5a7ed",
+      "revId": "474e3736ecfef7f3a3501db60b4ca865e5cc3df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58d0c057_fe4129b7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "474e3736ecfef7f3a3501db60b4ca865e5cc3df8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c855359_cc5fa9f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1192925
+      },
+      "writtenOn": "2018-08-15T02:01:38Z",
+      "side": 1,
+      "message": "Will modify the commit message.",
+      "parentUuid": "58d0c057_fe4129b7",
+      "revId": "474e3736ecfef7f3a3501db60b4ca865e5cc3df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
