@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce5d2f11_cf903c00",
+        "filename": "arch/x86/entry/entry_64.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1192925
+      },
+      "writtenOn": "2018-08-15T15:21:26Z",
+      "side": 1,
+      "message": "@Kees, if you could verify conflict in this file that would be great.",
+      "revId": "24697d3fba9c64486d77c3998980e6f66b13c1f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
