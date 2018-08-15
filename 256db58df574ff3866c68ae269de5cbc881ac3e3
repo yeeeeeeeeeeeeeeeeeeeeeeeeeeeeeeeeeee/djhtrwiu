@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d535d8f0_400ed58c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-15T03:40:30Z",
+      "side": 1,
+      "message": "Please mention that it\u0027s about some stylistic fixes and no functional changes.",
+      "revId": "256db58df574ff3866c68ae269de5cbc881ac3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec1cd2fc_851295a7",
+        "filename": "drivers/media/pci/intel/ipu3/ipu3-mmu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-08-15T03:40:30Z",
+      "side": 1,
+      "message": "FYI, for Google it should be:\n\nCopyright 2018 Google LLC.\n\n(without (C)). Thanks for fixing up.",
+      "revId": "256db58df574ff3866c68ae269de5cbc881ac3e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
