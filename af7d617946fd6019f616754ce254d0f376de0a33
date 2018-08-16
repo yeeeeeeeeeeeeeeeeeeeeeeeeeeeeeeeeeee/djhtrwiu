@@ -45,6 +45,30 @@
       "revId": "af7d617946fd6019f616754ce254d0f376de0a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d97db4_71f458a4",
+        "filename": "drivers/gpu/drm/amd/powerplay/amd_powerplay.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-08-16T23:25:07Z",
+      "side": 1,
+      "message": "ugh, never mind, pp_check() can return PP_DPM_DISABLED \u003d\u003d 0xCCCC which is \u003e 0.\n\npp_check() will return \u003c 0 iff:\n handle \u003d\u003d NULL || handle-\u003ehwmgr \u003d\u003d NULL || handle-\u003ehwmgr-\u003esmumgr_funcs \u003d\u003d NULL\n\nbut, hwmgr_hw_suspend() already does two of these checks:\n\n        if (handle \u003d\u003d NULL || handle-\u003ehwmgr \u003d\u003d NULL)\n                return -EINVAL;\n\nSo, this patch only adds the handle-\u003ehwmgr-\u003esmumgr_funcs check... so maybe just add the handle-\u003ehwmgr-\u003esmumgr_funcs to hwmgr_hw_suspend() instead.\n\n\n[Also, -\u003esmumgr_funcs is set in hwmgr_early_init(), so how can it be NULL?]",
+      "parentUuid": "8e90f7d7_213c90ed",
+      "range": {
+        "startLine": 257,
+        "startChar": 5,
+        "endLine": 257,
+        "endChar": 8
+      },
+      "revId": "af7d617946fd6019f616754ce254d0f376de0a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
