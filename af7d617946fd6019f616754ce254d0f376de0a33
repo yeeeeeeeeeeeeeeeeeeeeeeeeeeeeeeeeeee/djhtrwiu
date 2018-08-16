@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7eff116_f546aa76",
+        "filename": "drivers/gpu/drm/amd/powerplay/amd_powerplay.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-08-16T18:23:04Z",
+      "side": 1,
+      "message": "Don\u0027t initialize ret to 0.",
+      "range": {
+        "startLine": 254,
+        "startChar": 5,
+        "endLine": 254,
+        "endChar": 13
+      },
+      "revId": "af7d617946fd6019f616754ce254d0f376de0a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e90f7d7_213c90ed",
+        "filename": "drivers/gpu/drm/amd/powerplay/amd_powerplay.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-08-16T18:23:04Z",
+      "side": 1,
+      "message": "This will make people think:  \"what if ret \u003e 0\"?\n\nI think you just want to do:\n\n if (ret)\n   return ret;",
+      "range": {
+        "startLine": 257,
+        "startChar": 5,
+        "endLine": 257,
+        "endChar": 8
+      },
+      "revId": "af7d617946fd6019f616754ce254d0f376de0a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
