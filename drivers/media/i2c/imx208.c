@@ -81,6 +81,16 @@
 #define IMX208_TEST_PATTERN_FIX_5	0x104
 #define IMX208_TEST_PATTERN_FIX_6	0x105
 
+/* OTP Access */
+#define IMX208_NUM_OTP_BLOCKS		2
+#define IMX208_OTP_BLOCK_BASE(i)	(0x3508 + (i)*0x10)
+#define IMX208_OTP_SN_OFFSET		0x00
+#define IMX208_OTP_DATE_OFFSET		0x04
+#define IMX208_OTP_REV_OFFSET		0x07
+#define IMX208_OTP_VENDOR_OFFSET	0x08
+#define IMX208_OTP_MAGIC_OFFSET		0x0b
+#define IMX208_OTP_MAGIC		"41F"
+
 struct imx208_reg {
 	u16 address;
 	u8 val;
@@ -297,6 +307,13 @@ struct imx208 {
 
 	/* Streaming on/off */
 	bool streaming;
+
+	/* OTP data */
+	bool otp_read;
+	char otp_sn[5];
+	char otp_rev[2];
+	char otp_date[4];
+	char otp_vendor[4];
 };
 
 static inline struct imx208 *to_imx208(struct v4l2_subdev *_sd)
@@ -783,6 +800,147 @@ static const struct v4l2_subdev_internal_ops imx208_internal_ops = {
 	.open = imx208_open,
 };
 
+static int imx208_read_otp_block(struct imx208 *imx208, size_t base)
+{
+	int ret = 0;
+	char magic[4];
+	u32 val;
+
+	ret = imx208_read_reg(imx208, base + IMX208_OTP_MAGIC_OFFSET, 3, &val);
+	if (ret < 0)
+		return ret;
+	put_unaligned_be32(val << 8, &magic);
+	if (strncmp(magic, IMX208_OTP_MAGIC, sizeof(magic)))
+		return -EAGAIN;
+
+	ret = imx208_read_reg(imx208, base + IMX208_OTP_SN_OFFSET, 4, &val);
+	if (ret < 0)
+		return ret;
+	put_unaligned_be32(val, imx208->otp_sn);
+
+	ret = imx208_read_reg(imx208, base + IMX208_OTP_DATE_OFFSET, 3, &val);
+	if (val < 0)
+		return ret;
+	put_unaligned_be32(val << 8, imx208->otp_date);
+
+	ret = imx208_read_reg(imx208, base + IMX208_OTP_REV_OFFSET, 1, &val);
+	if (val < 0)
+		return ret;
+	put_unaligned_be16(val << 8, imx208->otp_rev);
+
+	ret = imx208_read_reg(imx208, base + IMX208_OTP_VENDOR_OFFSET, 3, &val);
+	if (val < 0)
+		return ret;
+	put_unaligned_be32(val << 8, imx208->otp_vendor);
+
+	return 0;
+}
+
+static int imx208_read_otp(struct imx208 *imx208)
+{
+	struct i2c_client *client = v4l2_get_subdevdata(&imx208->sd);
+	int ret = 0;
+	int i;
+
+	mutex_lock(&imx208->imx208_mx);
+
+	if (imx208->otp_read)
+		goto out_unlock;
+
+	ret = pm_runtime_get_sync(&client->dev);
+	if (ret < 0) {
+		pm_runtime_put_noidle(&client->dev);
+		goto out_unlock;
+	}
+
+	for (i = 0; i < IMX208_NUM_OTP_BLOCKS; ++i) {
+		ret = imx208_read_otp_block(imx208, IMX208_OTP_BLOCK_BASE(i));
+		if (ret == -EAGAIN)
+			continue;
+		if (!ret) {
+			imx208->otp_read = true;
+			break;
+		}
+	}
+	if (i == IMX208_NUM_OTP_BLOCKS)
+		ret = -EFAULT;
+
+	pm_runtime_put(&client->dev);
+
+out_unlock:
+	mutex_unlock(&imx208->imx208_mx);
+
+	return ret;
+}
+
+static ssize_t vendor_id_show(struct device *dev,
+				     struct device_attribute *attr,
+				     char *buf)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct imx208 *imx208 = to_imx208(sd);
+	int ret;
+
+	ret = imx208_read_otp(imx208);
+	if (ret)
+		return ret;
+
+	return scnprintf(buf, PAGE_SIZE, "%s\n", imx208->otp_vendor);
+}
+static DEVICE_ATTR_RO(vendor_id);
+
+static ssize_t serial_show(struct device *dev,
+				  struct device_attribute *attr,
+				  char *buf)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct imx208 *imx208 = to_imx208(sd);
+	int ret;
+
+	ret = imx208_read_otp(imx208);
+	if (ret)
+		return ret;
+
+	return scnprintf(buf, PAGE_SIZE, "%s\n", imx208->otp_sn);
+}
+static DEVICE_ATTR_RO(serial);
+
+static ssize_t rev_show(struct device *dev,
+			       struct device_attribute *attr,
+			       char *buf)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct imx208 *imx208 = to_imx208(sd);
+	int ret;
+
+	ret = imx208_read_otp(imx208);
+	if (ret)
+		return ret;
+
+	return scnprintf(buf, PAGE_SIZE, "%s\n", imx208->otp_rev);
+}
+static DEVICE_ATTR_RO(rev);
+
+static ssize_t date_show(struct device *dev,
+				struct device_attribute *attr,
+				char *buf)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct imx208 *imx208 = to_imx208(sd);
+	int ret;
+
+	ret = imx208_read_otp(imx208);
+	if (ret)
+		return ret;
+
+	return scnprintf(buf, PAGE_SIZE, "%s\n", imx208->otp_date);
+}
+static DEVICE_ATTR_RO(date);
+
 /* Initialize control handlers */
 static int imx208_init_controls(struct imx208 *imx208)
 {
@@ -939,11 +1097,35 @@ static int imx208_probe(struct i2c_client *client)
 	if (ret < 0)
 		goto error_media_entity;
 
+	ret = device_create_file(&client->dev, &dev_attr_vendor_id);
+	if (ret) {
+		dev_err(&client->dev, "sysfs vendor_id creation failed\n");
+		goto error_async_subdev;
+	}
+	ret = device_create_file(&client->dev, &dev_attr_serial);
+	if (ret) {
+		dev_err(&client->dev, "sysfs serial creation failed\n");
+		goto error_async_subdev;
+	}
+	ret = device_create_file(&client->dev, &dev_attr_rev);
+	if (ret) {
+		dev_err(&client->dev, "sysfs rev creation failed\n");
+		goto error_async_subdev;
+	}
+	ret = device_create_file(&client->dev, &dev_attr_date);
+	if (ret) {
+		dev_err(&client->dev, "sysfs date creation failed\n");
+		goto error_async_subdev;
+	}
+
 	pm_runtime_set_active(&client->dev);
 	pm_runtime_enable(&client->dev);
 	pm_runtime_idle(&client->dev);
 
 	return 0;
+
+error_async_subdev:
+	v4l2_async_unregister_subdev(&imx208->sd);
 
 error_media_entity:
 	media_entity_cleanup(&imx208->sd.entity);
