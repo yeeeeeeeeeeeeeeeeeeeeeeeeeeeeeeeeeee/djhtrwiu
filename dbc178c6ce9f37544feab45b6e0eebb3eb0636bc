@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15529a9d_aee9a6e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2018-08-17T20:21:38Z",
+      "side": 1,
+      "message": "Please prefix this commit message title with CHROMIUM:",
+      "revId": "dbc178c6ce9f37544feab45b6e0eebb3eb0636bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
