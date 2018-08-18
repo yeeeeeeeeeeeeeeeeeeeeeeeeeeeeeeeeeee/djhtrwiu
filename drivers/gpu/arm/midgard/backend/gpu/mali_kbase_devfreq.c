@@ -79,6 +79,17 @@ static unsigned long opp_translate(struct kbase_device *kbdev,
 	return freq;
 }
 
+static int get_opp_index(struct mfg_base *mfg, unsigned long compare_freq)
+{
+	int idx;
+
+	for (idx = 0; idx < mfg->opp_count; idx++)
+		if (mfg->gpu_opp_table[idx].gpu_freq_hz == compare_freq)
+			return idx;
+
+	return -1;
+}
+
 static int
 kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 {
@@ -87,8 +98,9 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	unsigned long nominal_freq;
 	unsigned long freq = 0;
 	unsigned long voltage;
-	int err;
+	int err, idx;
 	u64 core_mask;
+	struct mfg_base *mfg = kbdev->platform_context;
 
 	freq = *target_freq;
 
@@ -119,41 +131,80 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	}
 
 	freq = opp_translate(kbdev, nominal_freq, &core_mask);
-#ifdef CONFIG_REGULATOR
-	if (kbdev->regulator && kbdev->current_voltage != voltage
-			&& kbdev->current_freq < freq) {
-		err = regulator_set_voltage(kbdev->regulator, voltage, voltage);
+	idx = get_opp_index(mfg, freq);
+	if (idx < 0) {
+		dev_dbg(dev, "Opp index not found (%d)\n", idx);
+		return -1;
+	}
+
+	voltage = mfg->gpu_opp_table[idx].vgpu_sram;
+	if (mfg->vsram_gpu_regulator &&
+		mfg->current_status.gpu_freq_hz < freq
+			&& mfg->current_status.vgpu_sram != voltage) {
+		err = regulator_set_voltage(mfg->vsram_gpu_regulator,
+			voltage, voltage);
 		if (err) {
-			dev_err(dev, "Failed to increase voltage (%d)\n", err);
+			dev_dbg(dev,
+		"Failed to increase Vsram_gpu voltage (%d)\n", err);
 			return err;
 		}
+		mfg->current_status.vgpu_sram = voltage;
 	}
-#endif
 
-	err = clk_set_rate(kbdev->clock, freq);
+	voltage = mfg->gpu_opp_table[idx].vgpu;
+	if (mfg->vgpu_regulator &&
+		mfg->current_status.gpu_freq_hz < freq
+			&& mfg->current_status.vgpu != voltage) {
+		err = regulator_set_voltage(mfg->vgpu_regulator,
+			voltage, voltage);
+		if (err) {
+			dev_dbg(dev,
+		"Failed to increase Vgpu voltage (%d)\n", err);
+			return err;
+		}
+		mfg->current_status.vgpu = voltage;
+	}
+
+	err = clk_set_rate(mfg->clk_main_parent, freq);
 	if (err) {
-		dev_err(dev, "Failed to set clock %lu (target %lu)\n",
+		dev_dbg(dev, "Failed to set clock %lu (target %lu)\n",
 				freq, *target_freq);
 		return err;
 	}
 
-#ifdef CONFIG_REGULATOR
-	if (kbdev->regulator && kbdev->current_voltage != voltage
-			&& kbdev->current_freq > freq) {
-		err = regulator_set_voltage(kbdev->regulator, voltage, voltage);
+	voltage = mfg->gpu_opp_table[idx].vgpu;
+	if (mfg->vgpu_regulator && mfg->current_status.gpu_freq_hz > freq
+			&& mfg->current_status.vgpu != voltage) {
+		err = regulator_set_voltage(mfg->vgpu_regulator, voltage, voltage);
 		if (err) {
-			dev_err(dev, "Failed to decrease voltage (%d)\n", err);
+			dev_dbg(dev, "Failed to decrease Vgpu voltage (%d)\n"
+				, err);
 			return err;
 		}
+		mfg->current_status.vgpu = voltage;
 	}
-#endif
+
+	voltage = mfg->gpu_opp_table[idx].vgpu_sram;
+	if (mfg->vsram_gpu_regulator && mfg->current_status.gpu_freq_hz > freq
+			&& mfg->current_status.vgpu_sram != voltage) {
+		err = regulator_set_voltage(mfg->vsram_gpu_regulator,
+			voltage, voltage);
+		if (err) {
+			dev_dbg(dev,
+			"Failed to decrease Vsram_gpu voltage (%d)\n", err);
+			return err;
+		}
+		mfg->current_status.vgpu_sram = voltage;
+	}
 
 	if (kbdev->pm.backend.ca_current_policy->id ==
 			KBASE_PM_CA_POLICY_ID_DEVFREQ)
 		kbase_devfreq_set_core_mask(kbdev, core_mask);
 
+	mfg->current_status.gpu_freq_hz = freq;
+
 	*target_freq = nominal_freq;
-	kbdev->current_voltage = voltage;
+	kbdev->current_voltage = mfg->gpu_opp_table[idx].vgpu;
 	kbdev->current_nominal_freq = nominal_freq;
 	kbdev->current_freq = freq;
 	kbdev->current_core_mask = core_mask;
@@ -326,17 +377,76 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 	return 0;
 }
 
+static int kbase_devfreq_init_mtk_opp_table(struct kbase_device *kbdev,
+	struct mfg_base *mfg)
+{
+	int count;
+	int i = 0;
+	unsigned long freq;
+	unsigned long voltage;
+	struct dev_pm_opp *opp;
+
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 11, 0)
+	rcu_read_lock();
+#endif
+	count = dev_pm_opp_get_opp_count(kbdev->dev);
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 11, 0)
+	rcu_read_unlock();
+#endif
+	if (count < 0)
+		return count;
+
+	mfg->gpu_opp_table = kmalloc_array(count,
+		sizeof(struct gpu_table), GFP_KERNEL);
+
+	if (!mfg->gpu_opp_table)
+		return -ENOMEM;
+
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 11, 0)
+	rcu_read_lock();
+#endif
+	for (i = 0, freq = ULONG_MAX; i < count; i++, freq--) {
+		opp = dev_pm_opp_find_freq_floor(kbdev->dev, &freq);
+		if (IS_ERR(opp))
+			break;
+
+		voltage = dev_pm_opp_get_voltage(opp);
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0)
+		dev_pm_opp_put(opp);
+#endif /* LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0) */
+
+		mfg->gpu_opp_table[i].gpu_freq_hz = freq;
+		mfg->gpu_opp_table[i].vgpu = voltage;
+		voltage += MIN_VOLT_BIAS;
+		mfg->gpu_opp_table[i].vgpu_sram =
+		(voltage >= VSRAM_GPU_MIN_VOLT) ? voltage : VSRAM_GPU_MIN_VOLT;
+		mfg->opp_count = count;
+	}
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 11, 0)
+	rcu_read_unlock();
+#endif
+
+
+	if (count != i)
+		dev_dbg(kbdev->dev, "Unable to enumerate all OPPs (%d!=%d\n",
+				count, i);
+
+	return 0;
+}
+
 int kbase_devfreq_init(struct kbase_device *kbdev)
 {
 	struct devfreq_dev_profile *dp;
 	int err;
+	struct mfg_base *mfg = kbdev->platform_context;
 
-	if (!kbdev->clock) {
+	if (!mfg->clk_main_parent) {
 		dev_err(kbdev->dev, "Clock not available for devfreq\n");
 		return -ENODEV;
 	}
 
-	kbdev->current_freq = clk_get_rate(kbdev->clock);
+	kbdev->current_freq = clk_get_rate(mfg->clk_main_parent);
 	kbdev->current_nominal_freq = kbdev->current_freq;
 
 	dp = &kbdev->devfreq_profile;
@@ -349,6 +459,9 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 	dp->exit = kbase_devfreq_exit;
 
 	if (kbase_devfreq_init_freq_table(kbdev, dp))
+		return -EFAULT;
+
+	if (kbase_devfreq_init_mtk_opp_table(kbdev, mfg))
 		return -EFAULT;
 
 	if (dp->max_state > 0) {
@@ -378,6 +491,10 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 			"Failed to register OPP notifier (%d)\n", err);
 		goto opp_notifier_failed;
 	}
+
+	/*	Update min max frequency */
+	kbdev->devfreq->min_freq = GPU_FREQ_KHZ_MIN * 1000;
+	kbdev->devfreq->max_freq = GPU_FREQ_KHZ_MAX * 1000;
 
 #ifdef CONFIG_DEVFREQ_THERMAL
 	err = kbase_ipa_init(kbdev);
@@ -418,6 +535,8 @@ void kbase_devfreq_term(struct kbase_device *kbdev)
 {
 	int err;
 
+	struct mfg_base *mfg = kbdev->platform_context;
+
 	dev_dbg(kbdev->dev, "Term Mali devfreq\n");
 
 #ifdef CONFIG_DEVFREQ_THERMAL
@@ -436,4 +555,5 @@ void kbase_devfreq_term(struct kbase_device *kbdev)
 		kbdev->devfreq = NULL;
 
 	kfree(kbdev->opp_table);
+	kfree(mfg->gpu_opp_table);
 }

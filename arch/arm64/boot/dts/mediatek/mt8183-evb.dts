@@ -339,6 +339,11 @@
 	};
 };
 
+&gpu {
+	Vgpu-supply = <&mt6358_vgpu_reg>;
+	Vsram_gpu-supply = <&mt6358_vsram_gpu_reg>;
+};
+
 &scpsys {
 	mfg-supply = <&mt6358_vgpu_reg>;
 };

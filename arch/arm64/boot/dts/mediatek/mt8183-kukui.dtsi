@@ -383,6 +383,11 @@
 	};
 };
 
+&gpu {
+	Vgpu-supply = <&mt6358_vgpu_reg>;
+	Vsram_gpu-supply = <&mt6358_vsram_gpu_reg>;
+};
+
 &mt6358_vdram2_reg {
 	regulator-always-on;
 };
