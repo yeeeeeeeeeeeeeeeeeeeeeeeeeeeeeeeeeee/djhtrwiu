@@ -654,6 +654,71 @@
 		#clock-cells = <1>;
 	};
 
+	gpu: mali@13040000 {
+                compatible = "arm,mali-midgard";
+                reg = <0 0x13040000 0 0x4000>;
+                interrupts =
+                        <GIC_SPI 278 IRQ_TYPE_LEVEL_LOW>,
+                        <GIC_SPI 279 IRQ_TYPE_LEVEL_LOW>,
+                        <GIC_SPI 280 IRQ_TYPE_LEVEL_LOW>;
+                interrupt-names = "GPU", "MMU", "JOB";
+
+                clocks =
+                        <&topckgen CLK_TOP_MFGPLL_CK>,
+                        <&topckgen CLK_TOP_MUX_MFG>,
+                        <&clk26m>,
+                        <&mfgcfg CLK_MFG_BG3D>;
+                clock-names =
+                        "clk_main_parent",
+                        "clk_mux",
+                        "clk_sub_parent",
+                        "subsys_mfg_cg";
+
+                power-domains = <&scpsys MT8183_POWER_DOMAIN_MFG_CORE0>;
+
+                operating-points = <
+                       /* kHz  uV */
+                        800000 825000
+                        743000 793750
+                        698000 768750
+                        653000 743750
+                        620000 725000
+                        580000 712500
+                        540000 700000
+                        500000 687500
+                        460000 675000
+                        420000 662500
+                        400000 656250
+                        380000 650000
+                        360000 643750
+                        340000 637500
+                        320000 631250
+                        300000 625000
+                >;
+
+                power_model@0 {
+                        compatible = "arm,mali-simple-power-model";
+                        static-coefficient = <2427750>;
+                        dynamic-coefficient = <4687>;
+                        ts = <20000 2000 (-20) 2>;
+                        thermal-zone = "cpu_thermal";
+                };
+                power_model@1 {
+                        compatible = "arm,mali-g72-power-model";
+                        scale = <15000>;
+                };
+        };
+
+	gpu_core1: mali_gpu_core1 {
+                compatible = "mediatek,gpu_core1";
+                power-domains = <&scpsys MT8183_POWER_DOMAIN_MFG_CORE1>;
+        };
+
+        gpu_core2: mali_gpu_core2 {
+                compatible = "mediatek,gpu_core2";
+                power-domains = <&scpsys MT8183_POWER_DOMAIN_MFG_2D>;
+        };
+
 	mmsys: syscon@14000000 {
 		compatible = "mediatek,mt8183-mmsys", "syscon";
 		reg = <0 0x14000000 0 0x1000>;
