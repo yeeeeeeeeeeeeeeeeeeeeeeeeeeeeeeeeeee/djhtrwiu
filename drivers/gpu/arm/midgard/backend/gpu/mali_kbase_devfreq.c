@@ -87,8 +87,10 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	unsigned long nominal_freq;
 	unsigned long freq = 0;
 	unsigned long voltage;
+	unsigned long svoltage;
 	int err;
 	u64 core_mask;
+	struct mfg_base *mfg = kbdev->platform_context;
 
 	freq = *target_freq;
 
@@ -119,34 +121,63 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	}
 
 	freq = opp_translate(kbdev, nominal_freq, &core_mask);
-#ifdef CONFIG_REGULATOR
-	if (kbdev->regulator && kbdev->current_voltage != voltage
-			&& kbdev->current_freq < freq) {
-		err = regulator_set_voltage(kbdev->regulator, voltage, voltage);
+	svoltage = ((voltage + MIN_VOLT_BIAS) >= VSRAM_GPU_MIN_VOLT) ? (voltage + MIN_VOLT_BIAS) : VSRAM_GPU_MIN_VOLT;
+
+	if (mfg->vsram_gpu_regulator &&
+		kbdev->current_freq < freq
+			&& mfg->current_status.vgpu_sram != svoltage) {
+		err = regulator_set_voltage(mfg->vsram_gpu_regulator,
+			svoltage, svoltage);
 		if (err) {
-			dev_err(dev, "Failed to increase voltage (%d)\n", err);
+			dev_dbg(dev,
+		"Failed to increase Vsram_gpu voltage (%d)\n", err);
 			return err;
 		}
+		mfg->current_status.vgpu_sram = svoltage;
 	}
-#endif
+
+	if (mfg->vgpu_regulator &&
+		kbdev->current_freq < freq
+			&& mfg->current_status.vgpu != voltage) {
+		err = regulator_set_voltage(mfg->vgpu_regulator,
+			voltage, voltage);
+		if (err) {
+			dev_dbg(dev,
+		"Failed to increase Vgpu voltage (%d)\n", err);
+			return err;
+		}
+		mfg->current_status.vgpu = voltage;
+	}
 
 	err = clk_set_rate(kbdev->clock, freq);
 	if (err) {
-		dev_err(dev, "Failed to set clock %lu (target %lu)\n",
+		dev_dbg(dev, "Failed to set clock %lu (target %lu)\n",
 				freq, *target_freq);
 		return err;
 	}
 
-#ifdef CONFIG_REGULATOR
-	if (kbdev->regulator && kbdev->current_voltage != voltage
-			&& kbdev->current_freq > freq) {
-		err = regulator_set_voltage(kbdev->regulator, voltage, voltage);
+	if (mfg->vgpu_regulator && kbdev->current_freq > freq
+			&& mfg->current_status.vgpu != voltage) {
+		err = regulator_set_voltage(mfg->vgpu_regulator, voltage, voltage);
 		if (err) {
-			dev_err(dev, "Failed to decrease voltage (%d)\n", err);
+			dev_dbg(dev, "Failed to decrease Vgpu voltage (%d)\n"
+				, err);
 			return err;
 		}
+		mfg->current_status.vgpu = voltage;
 	}
-#endif
+
+	if (mfg->vsram_gpu_regulator && kbdev->current_freq > freq
+			&& mfg->current_status.vgpu_sram != svoltage) {
+		err = regulator_set_voltage(mfg->vsram_gpu_regulator,
+			svoltage, svoltage);
+		if (err) {
+			dev_dbg(dev,
+			"Failed to decrease Vsram_gpu voltage (%d)\n", err);
+			return err;
+		}
+		mfg->current_status.vgpu_sram = svoltage;
+	}
 
 	if (kbdev->pm.backend.ca_current_policy->id ==
 			KBASE_PM_CA_POLICY_ID_DEVFREQ)
