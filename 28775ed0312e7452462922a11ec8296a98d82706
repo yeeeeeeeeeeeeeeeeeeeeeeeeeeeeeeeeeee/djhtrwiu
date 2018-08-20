@@ -22,6 +22,30 @@
       "revId": "28775ed0312e7452462922a11ec8296a98d82706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc5ecce_7d046137",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-08-20T21:57:57Z",
+      "side": 1,
+      "message": "Good point. Removed the #define.",
+      "parentUuid": "e4af56d2_56e7ce0c",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "28775ed0312e7452462922a11ec8296a98d82706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
