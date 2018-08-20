@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be819e1e_e0e5db9a",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1003039
+      },
+      "writtenOn": "2018-08-20T22:01:23Z",
+      "side": 0,
+      "message": "By removing this code, does this leave the sensor in a higher power state than if we did manipulate the pause register?",
+      "range": {
+        "startLine": 1088,
+        "startChar": 0,
+        "endLine": 1089,
+        "endChar": 55
+      },
+      "revId": "93e093804ba9ffb07ad8edd69523a64e27b931e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
