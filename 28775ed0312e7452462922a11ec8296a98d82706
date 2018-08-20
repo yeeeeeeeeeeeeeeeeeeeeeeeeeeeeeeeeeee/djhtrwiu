@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4af56d2_56e7ce0c",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000298
+      },
+      "writtenOn": "2018-08-20T21:55:22Z",
+      "side": 1,
+      "message": "This was useful in the previous version of this CL, but now it seems unrelated (now that you use the disable_irq_nosync. Split this out into a separate cleanup patch?",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "28775ed0312e7452462922a11ec8296a98d82706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
