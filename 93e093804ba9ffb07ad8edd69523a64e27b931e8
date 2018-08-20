@@ -22,6 +22,30 @@
       "revId": "93e093804ba9ffb07ad8edd69523a64e27b931e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "055cf9ca_232b9f9e",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1089,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-08-20T22:23:33Z",
+      "side": 0,
+      "message": "Good point. The specsheet says \"Completes current measurements if needed and then goes to Sleep mode\", so yes, you\u0027d want to set PAUSE on suspend.\n\nDone.",
+      "parentUuid": "be819e1e_e0e5db9a",
+      "range": {
+        "startLine": 1088,
+        "startChar": 0,
+        "endLine": 1089,
+        "endChar": 55
+      },
+      "revId": "93e093804ba9ffb07ad8edd69523a64e27b931e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
