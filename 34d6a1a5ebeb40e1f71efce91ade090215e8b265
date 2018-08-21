@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "99eba6a3_69154d6b",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1185940
+      },
+      "writtenOn": "2018-08-21T21:14:00Z",
+      "side": 1,
+      "message": "When you put chip into pause mode, it must complete its scan before it will disable IRQ source, so there is a chance to get IRQ after pause (which is perhaps what was happening without this change).\n\nIf an IRQ slips in after chip is PAUSED but before IRQ is disabled, can driver and chip handle that case successfully?\n\nWhen you had code structured to do IRQ off and then PAUSE, did you have the \"enable_irq() call in the resume handler AFTER the call to bring chip out of PAUSE, or as it is now where IRQ is enabled while chip is still in PAUSE mode?",
+      "parentUuid": "eca7184e_48f84cac",
+      "revId": "34d6a1a5ebeb40e1f71efce91ade090215e8b265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa53f523_fdbbe123",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 6
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "No IRQs should happen while the chip is paused, so I don\u0027t see the condition you suggest happen.",
       "parentUuid": "aa53f523_fdbbe123",
+      "range": {
+        "startLine": 1103,
+        "startChar": 1,
+        "endLine": 1103,
+        "endChar": 11
+      },
+      "revId": "34d6a1a5ebeb40e1f71efce91ade090215e8b265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "003af221_5325a14a",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1185940
+      },
+      "writtenOn": "2018-08-21T21:14:00Z",
+      "side": 1,
+      "message": "When the code had only the pause instruction, we were getting an IRQ post PAUSE call that was causing problems, which seems contrary to your statement \"No IRQs should happen while the chip is paused\" (see note above about final scan).  Muy understanding is that after putting chip into PAUSE mode, it needs to complete its current scan, which could cause an interrupt.",
+      "parentUuid": "7772f1b8_d826c6b4",
       "range": {
         "startLine": 1103,
         "startChar": 1,
