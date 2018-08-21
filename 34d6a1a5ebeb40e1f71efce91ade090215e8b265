@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "eca7184e_48f84cac",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-08-21T20:51:01Z",
+      "side": 1,
+      "message": "I had tried that originally and doing things in the reverse order (IRQ off then PAUSE) does not actually fix the bug",
+      "parentUuid": "e3a9c93d_86f35465",
+      "revId": "34d6a1a5ebeb40e1f71efce91ade090215e8b265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa53f523_fdbbe123",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 6
@@ -30,6 +48,30 @@
       "writtenOn": "2018-08-21T19:06:19Z",
       "side": 1,
       "message": "If IRQ and subsequent interrupt handler goes off here, but chip is still in PAUSE state, will it cause a problem? I would wait until after bringing chip out of pause mode before re-enabling the IRQ.",
+      "range": {
+        "startLine": 1103,
+        "startChar": 1,
+        "endLine": 1103,
+        "endChar": 11
+      },
+      "revId": "34d6a1a5ebeb40e1f71efce91ade090215e8b265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7772f1b8_d826c6b4",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-08-21T20:51:01Z",
+      "side": 1,
+      "message": "No IRQs should happen while the chip is paused, so I don\u0027t see the condition you suggest happen.",
+      "parentUuid": "aa53f523_fdbbe123",
       "range": {
         "startLine": 1103,
         "startChar": 1,
