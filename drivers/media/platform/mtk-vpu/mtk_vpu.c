@@ -595,7 +595,13 @@ static struct vpu_reserve_mblock vpu_reserve_mblock[] = {
 		.num = ISP_MEM_ID,
 		.start_phys = 0x0,
 		.start_virt = 0x0,
-		.size = 0x1400000,  /*20MB*/
+		.size = 0x1000000,  /*16MB*/
+	},
+	{
+		.num = MDP_MEM_ID,
+		.start_phys = 0x0,
+		.start_virt = 0x0,
+		.size = 0x400000,   /*4MB*/
 	},
 };
 

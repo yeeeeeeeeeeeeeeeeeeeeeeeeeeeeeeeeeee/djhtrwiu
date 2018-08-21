@@ -66,6 +66,9 @@ enum ipi_id {
 	IPI_VENC_H264,
 	IPI_VENC_VP8,
 	IPI_MDP,
+	IPI_MDP_INIT = IPI_MDP,
+	IPI_MDP_DEINIT,
+	IPI_MDP_FRAME,
 	IPI_MAX,
 };
 
@@ -201,6 +204,7 @@ void *vpu_mapping_dm_addr(struct platform_device *pdev,
 /* vpu reserve memory ID definition*/
 enum vpu_reserve_mem_id_t {
 	ISP_MEM_ID,
+	MDP_MEM_ID,
 	NUMS_MEM_ID,
 };
 
