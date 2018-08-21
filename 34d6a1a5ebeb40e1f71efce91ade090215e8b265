@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3a9c93d_86f35465",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1185940
+      },
+      "writtenOn": "2018-08-21T19:06:19Z",
+      "side": 1,
+      "message": "If IRQ goes off between line 1089 and here, is that a problem (given chip is in PAUSE)? Shouldn\u0027t you disable IRQ prior to putting chip into PAUSE mode?  Will putting chip into PAUSE mode clear a pending IRQ?",
+      "revId": "34d6a1a5ebeb40e1f71efce91ade090215e8b265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa53f523_fdbbe123",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1185940
+      },
+      "writtenOn": "2018-08-21T19:06:19Z",
+      "side": 1,
+      "message": "If IRQ and subsequent interrupt handler goes off here, but chip is still in PAUSE state, will it cause a problem? I would wait until after bringing chip out of pause mode before re-enabling the IRQ.",
+      "range": {
+        "startLine": 1103,
+        "startChar": 1,
+        "endLine": 1103,
+        "endChar": 11
+      },
+      "revId": "34d6a1a5ebeb40e1f71efce91ade090215e8b265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
