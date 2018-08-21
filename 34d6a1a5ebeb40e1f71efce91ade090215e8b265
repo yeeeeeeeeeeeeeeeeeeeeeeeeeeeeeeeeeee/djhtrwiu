@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d8ec36e6_1e48a32c",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-08-21T21:39:38Z",
+      "side": 1,
+      "message": "My original attempt at \"IRQ off then PAUSE\" was using chip\u0027s registers to disable the IRQ, not doing it via disable_irq().\n\nYour point about a potential race condition is probably a good one and, since my initial statement \"tried, won\u0027t work\" is about a different method of disabling the IRQ - disregard.\n\nThe order you suggest works fine and I am happy to go with it. PTAL at PS7.",
+      "parentUuid": "99eba6a3_69154d6b",
+      "revId": "34d6a1a5ebeb40e1f71efce91ade090215e8b265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa53f523_fdbbe123",
         "filename": "drivers/iio/proximity/sx9310.c",
         "patchSetId": 6
@@ -123,6 +141,30 @@
       "revId": "34d6a1a5ebeb40e1f71efce91ade090215e8b265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a2685b6_d5639c5c",
+        "filename": "drivers/iio/proximity/sx9310.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1287098
+      },
+      "writtenOn": "2018-08-21T21:39:38Z",
+      "side": 1,
+      "message": "Ack. See above.",
+      "parentUuid": "003af221_5325a14a",
+      "range": {
+        "startLine": 1103,
+        "startChar": 1,
+        "endLine": 1103,
+        "endChar": 11
+      },
+      "revId": "34d6a1a5ebeb40e1f71efce91ade090215e8b265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
