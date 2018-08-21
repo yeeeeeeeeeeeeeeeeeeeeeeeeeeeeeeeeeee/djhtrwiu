@@ -1420,6 +1420,34 @@ restart:
 			     !emergency)) {
 			iwl_pcie_rx_move_to_allocator(rxq, rba);
 			emergency = true;
+<<<<<<< HEAD   (e01d8a CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
+=======
+		}
+
+		if (trans->cfg->mq_rx_supported) {
+			/*
+			 * used_bd is a 32 bit but only 12 are used to retrieve
+			 * the vid
+			 */
+			u16 vid = le32_to_cpu(rxq->used_bd[i]) & 0x0FFF;
+
+			if (WARN(!vid ||
+				 vid > ARRAY_SIZE(trans_pcie->global_table),
+				 "Invalid rxb index from HW %u\n", (u32)vid)) {
+				iwl_force_nmi(trans);
+				goto out;
+			}
+			rxb = trans_pcie->global_table[vid - 1];
+			if (WARN(rxb->invalid,
+				 "Invalid rxb from HW %u\n", (u32)vid)) {
+				iwl_force_nmi(trans);
+				goto out;
+			}
+			rxb->invalid = true;
+		} else {
+			rxb = rxq->queue[i];
+			rxq->queue[i] = NULL;
+>>>>>>> BRANCH (5cf35f CHROMIUM: low_mem: log low memory notification with rate lim)
 		}
 
 		rxb = iwl_pcie_get_rxb(trans, rxq, i);

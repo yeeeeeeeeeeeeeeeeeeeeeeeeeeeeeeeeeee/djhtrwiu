@@ -801,7 +801,11 @@ _iwl_fw_error_dump(struct iwl_fw_runtime *fwrt,
 	}
 
 	/* We only dump the FIFOs if the FW is in error state */
+<<<<<<< HEAD   (e01d8a CHROMIUM: iwl7000: pcie: set cmd_len in the correct place)
 	if (fifo_len) {
+=======
+	if (fifo_data_len) {
+>>>>>>> BRANCH (5cf35f CHROMIUM: low_mem: log low memory notification with rate lim)
 		iwl_fw_dump_fifos(fwrt, &dump_data);
 		if (radio_len)
 			iwl_read_radio_regs(fwrt, &dump_data);
