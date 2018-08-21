@@ -73,7 +73,7 @@ static int innolux_panel_unprepare(struct drm_panel *panel)
 		return err;
 	}
 
-	gpiod_set_value_cansleep(innolux->enable_gpio, 1);
+	gpiod_set_value_cansleep(innolux->enable_gpio, 0);
 
 	/* T8: 80ms - 1000ms */
 	msleep(80);
@@ -95,7 +95,7 @@ static int innolux_panel_prepare(struct drm_panel *panel)
 	if (innolux->prepared)
 		return 0;
 
-	gpiod_set_value_cansleep(innolux->enable_gpio, 1);
+	gpiod_set_value_cansleep(innolux->enable_gpio, 0);
 
 	err = regulator_enable(innolux->supply);
 	if (err < 0)
@@ -104,7 +104,7 @@ static int innolux_panel_prepare(struct drm_panel *panel)
 	/* T2: 15ms - 1000ms */
 	usleep_range(15000, 16000);
 
-	gpiod_set_value_cansleep(innolux->enable_gpio, 0);
+	gpiod_set_value_cansleep(innolux->enable_gpio, 1);
 
 	/* T4: 15ms - 1000ms */
 	usleep_range(15000, 16000);
@@ -139,7 +139,7 @@ poweroff:
 		DRM_DEV_ERROR(panel->dev, "failed to disable regulator: %d\n",
 			      regulator_err);
 
-	gpiod_set_value_cansleep(innolux->enable_gpio, 1);
+	gpiod_set_value_cansleep(innolux->enable_gpio, 0);
 	return err;
 }
 
@@ -225,7 +225,7 @@ static int innolux_panel_add(struct innolux_panel *innolux)
 		return PTR_ERR(innolux->supply);
 
 	innolux->enable_gpio = devm_gpiod_get_optional(dev, "enable",
-						       GPIOD_OUT_LOW);
+						       GPIOD_OUT_HIGH);
 	if (IS_ERR(innolux->enable_gpio)) {
 		err = PTR_ERR(innolux->enable_gpio);
 		dev_dbg(dev, "failed to get enable gpio: %d\n", err);
