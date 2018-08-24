@@ -37,6 +37,8 @@
 
 #define DRV_NAME "cros-ec-ring"
 
+#define I_WANT_TIMEINFO 1
+
 /*
  * The ring is a FIFO that return sensor information from
  * the single EC FIFO.
@@ -52,6 +54,12 @@ enum {
 	CHANNEL_X,
 	CHANNEL_Y,
 	CHANNEL_Z,
+#ifdef I_WANT_TIMEINFO
+	CHANNEL_TS_A,
+	CHANNEL_TS_B,
+	CHANNEL_TS_FILTB,
+	CHANNEL_TS_C,
+#endif
 	CHANNEL_TIMESTAMP,
 	MAX_CHANNEL,
 };
@@ -72,8 +80,11 @@ struct __ec_todo_packed cros_ec_fifo_info {
 struct cros_ec_sensors_ring_sample {
 	uint8_t sensor_id;
 	uint8_t flag;
-	int16_t  vector[MAX_AXIS];
-	s64      timestamp;
+	int16_t vector[MAX_AXIS];
+#ifdef I_WANT_TIMEINFO
+	s64     timeinfo[4];
+#endif
+	s64     timestamp;
 } __packed;
 
 /* State used for cros_ec_ring_fix_overflow */
@@ -434,6 +445,11 @@ static bool cros_ec_ring_process_event(
 	int axis;
 	s64 new_timestamp;
 
+	static s64 stored_a;
+	static s64 stored_b;
+	static s64 stored_c;
+	static s64 filtered_b;
+
 	if (in->flags & MOTIONSENSE_SENSOR_FLAG_TIMESTAMP) {
 		s64 a = in->timestamp;
 		s64 b = fifo_info->info.timestamp;
@@ -442,10 +458,15 @@ static bool cros_ec_ring_process_event(
 		cros_ec_ring_fix_overflow(&a, 1LL << 32, &state->overflow_a);
 		cros_ec_ring_fix_overflow(&b, 1LL << 32, &state->overflow_b);
 
+		stored_a = a;
+		stored_b = b;
+		stored_c = c;
+
 		if (state->tight_timestamps) {
 			cros_ec_ring_ts_filter_update(&state->filter, b, c);
 			new_timestamp =
 				cros_ec_ring_ts_filter(&state->filter, a);
+			filtered_b = cros_ec_ring_ts_filter(&state->filter, b);
 		} else {
 			/*
 			 * disable filtering since we might add more jitter
@@ -480,6 +501,12 @@ static bool cros_ec_ring_process_event(
 	out->sensor_id = in->sensor_num;
 	out->timestamp = *current_timestamp;
 	out->flag = in->flags;
+#ifdef I_WANT_TIMEINFO
+	out->timeinfo[0] = stored_a;
+	out->timeinfo[1] = stored_b;
+	out->timeinfo[2] = filtered_b;
+	out->timeinfo[3] = stored_c;
+#endif
 	for (axis = X; axis < MAX_AXIS; axis++)
 		out->vector[axis] = in->data[axis];
 	return true;
@@ -952,12 +979,31 @@ static const struct iio_buffer_setup_ops cros_ec_ring_buffer_ops = {
 	.extend_name = "ring",			\
 }
 
+#define CROS_EC_RING_TS(n)		\
+{						\
+	.type = IIO_INTENSITY,			\
+	.modified = 1,				\
+	.scan_index = n,		\
+	.scan_type = {				\
+		.sign = 's',			\
+		.realbits = 64,			\
+		.storagebits = 64,		\
+	},					\
+	.extend_name = "ts_" #n,			\
+}
+
 static const struct iio_chan_spec cros_ec_ring_channels[] = {
 	CROS_EC_RING_ID(CHANNEL_SENSOR_ID, "id"),
 	CROS_EC_RING_ID(CHANNEL_SENSOR_FLAG, "flag"),
 	CROS_EC_RING_AXIS(X),
 	CROS_EC_RING_AXIS(Y),
 	CROS_EC_RING_AXIS(Z),
+#ifdef I_WANT_TIMEINFO
+	CROS_EC_RING_TS(CHANNEL_TS_A),
+	CROS_EC_RING_TS(CHANNEL_TS_B),
+	CROS_EC_RING_TS(CHANNEL_TS_FILTB),
+	CROS_EC_RING_TS(CHANNEL_TS_C),
+#endif
 	IIO_CHAN_SOFT_TIMESTAMP(CHANNEL_TIMESTAMP)
 };
 
