@@ -1773,6 +1773,9 @@
 
 			operating-points-v2 = <&gpu_opp_table>;
 
+			interconnects = <&qnoc 36 &qnoc 512>;
+			interconnect-names = "port0";
+
 			qcom,gmu = <&gmu>;
 
 			gpu_opp_table: adreno-opp-table {
