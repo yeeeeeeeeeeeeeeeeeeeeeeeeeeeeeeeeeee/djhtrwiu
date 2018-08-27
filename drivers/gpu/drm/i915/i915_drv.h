@@ -2422,6 +2422,13 @@ struct drm_i915_private {
 	struct intel_encoder *dig_port_map[I915_MAX_PORTS];
 
 	/*
+	 * Used as a flag value when updating tcon firmware to
+	 * bypass drm_dp_dpcd_read and use the single read implementation,
+	 * due to the double read implemented in the original function.
+	 */
+	bool tcon_read;
+
+	/*
 	 * NOTE: This is the dri1/ums dungeon, don't add stuff here. Your patch
 	 * will be rejected. Instead look for a better place.
 	 */

@@ -3780,6 +3780,30 @@ static const struct file_operations i915_displayport_test_type_fops = {
 	.release = single_release
 };
 
+static int i915_tcon_get(void *data, u64 *val)
+{
+
+	struct drm_i915_private *dev_priv = data;
+
+	*val = dev_priv->tcon_read;
+
+	return 0;
+}
+
+static int i915_tcon_set(void *data, u64 val)
+{
+
+	struct drm_i915_private *dev_priv = data;
+
+	dev_priv->tcon_read = val;
+
+	return 0;
+}
+
+DEFINE_SIMPLE_ATTRIBUTE(i915_tcon_fops,
+			i915_tcon_get, i915_tcon_set,
+			"%llu\n");
+
 static void wm_latency_show(struct seq_file *m, const uint16_t wm[8])
 {
 	struct drm_i915_private *dev_priv = m->private;
@@ -4643,7 +4667,8 @@ static const struct i915_debugfs_files {
 	{"i915_fbc_false_color", &i915_fbc_fc_fops},
 	{"i915_dp_test_data", &i915_displayport_test_data_fops},
 	{"i915_dp_test_type", &i915_displayport_test_type_fops},
-	{"i915_dp_test_active", &i915_displayport_test_active_fops}
+	{"i915_dp_test_active", &i915_displayport_test_active_fops},
+	{"i915_tcon_read", &i915_tcon_fops}
 };
 
 int i915_debugfs_register(struct drm_i915_private *dev_priv)
