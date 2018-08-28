@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f4ba9cb_3d63b619",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-08-28T19:53:24Z",
+      "side": 1,
+      "message": "missing reference to b:112429710 (added by $self in next version)",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "fb6484a9ab139e1f96b5461e04c626cc924cea5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b95be11b_59043c8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-08-28T19:53:24Z",
+      "side": 1,
+      "message": "not quite true, at least with this version of the patch stack Bluetooth crashes at initialization because this upstream patch is not in our tree:\n\ncommit e9ca08074ddcdcc3abacbfca888dba3a110e4453\nAuthor: Hans de Goede \u003chdegoede@redhat.com\u003e\nDate:   Sun May 27 21:04:52 2018 +0200\n\n    Bluetooth: hci_serdev: Move serdev_device_close/open into common hci_serdev code\n\n    Make hci_uart_register_device() and hci_uart_unregister_device() call\n    serdev_device_close()/open() themselves instead of relying on the various\n    hci_uart drivers to do this for them.\n\n    Besides reducing code complexity, this also ensures correct error checking\n    of serdev_device_open(), which was missing in a few drivers.\n\n    Signed-off-by: Hans de Goede \u003chdegoede@redhat.com\u003e\n    Signed-off-by: Marcel Holtmann \u003cmarcel@holtmann.org\u003e",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "fb6484a9ab139e1f96b5461e04c626cc924cea5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e8bf36e_4043515e",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2018-08-28T19:53:24Z",
+      "side": 1,
+      "message": "It\u0027s a but unfortunate that this essentially duplicates qca_send_power_pulse(), but since we don\u0027t have an hci_dev here there is probably not much else we can do.",
+      "range": {
+        "startLine": 1239,
+        "startChar": 1,
+        "endLine": 1241,
+        "endChar": 38
+      },
+      "revId": "fb6484a9ab139e1f96b5461e04c626cc924cea5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
