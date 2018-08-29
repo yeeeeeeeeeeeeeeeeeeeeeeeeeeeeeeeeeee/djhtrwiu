@@ -269,6 +269,10 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	}
 
 	DRM_DEBUG_DRIVER("mediatek_ddp_ddp_path_setup\n");
+	mtk_ddp_path_sel_reset(mtk_crtc->config_regs,
+			       mtk_crtc->mmsys_reg_data);
+	mtk_ddp_mutex_mod_reset(mtk_crtc->mutex,
+				mtk_crtc->ddp_comp[i]->id);
 	for (i = 0; i < mtk_crtc->ddp_comp_nr - 1; i++) {
 		mtk_ddp_add_comp_to_path(mtk_crtc->config_regs,
 					 mtk_crtc->mmsys_reg_data,

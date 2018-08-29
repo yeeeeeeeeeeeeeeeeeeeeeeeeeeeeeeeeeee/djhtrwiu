@@ -29,6 +29,10 @@ enum mtk_mmsys_id {
 
 const struct mtk_mmsys_reg_data *mtk_ddp_get_mmsys_reg_data(
 	enum mtk_mmsys_id mmsys_id);
+void mtk_ddp_path_sel_reset(void __iomem *config_regs,
+			    const struct mtk_mmsys_reg_data *reg_data);
+void mtk_ddp_mutex_mod_reset(struct mtk_disp_mutex *mutex,
+			     enum mtk_ddp_comp_id id);
 void mtk_ddp_add_comp_to_path(void __iomem *config_regs,
 			      const struct mtk_mmsys_reg_data *reg_data,
 			      enum mtk_ddp_comp_id cur,

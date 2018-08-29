@@ -489,6 +489,25 @@ const struct mtk_mmsys_reg_data *mtk_ddp_get_mmsys_reg_data(
 	return data;
 }
 
+void mtk_ddp_path_sel_reset(void __iomem *config_regs,
+			    const struct mtk_mmsys_reg_data *reg_data)
+{
+	unsigned i;
+
+	for (i = 0; i < reg_data->path_sel_size; i++)
+		writel_relaxed(0, config_regs + reg_data->path_sel[i]);
+}
+
+void mtk_ddp_mutex_mod_reset(struct mtk_disp_mutex *mutex,
+			     enum mtk_ddp_comp_id id)
+{
+	struct mtk_ddp *ddp = container_of(mutex, struct mtk_ddp,
+					   mutex[mutex->id]);
+
+	writel_relaxed(0, ddp->regs +
+		       DISP_REG_MUTEX_MOD(ddp->data, mutex->id));
+}
+
 struct mtk_disp_mutex *mtk_disp_mutex_get(struct device *dev, unsigned int id)
 {
 	struct mtk_ddp *ddp = dev_get_drvdata(dev);
