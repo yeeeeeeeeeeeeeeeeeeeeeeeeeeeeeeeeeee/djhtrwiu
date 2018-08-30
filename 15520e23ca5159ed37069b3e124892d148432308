@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5c6a8a9_fb8138d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2018-08-30T22:22:22Z",
+      "side": 1,
+      "message": "Why WIP ? The patch matches the upstream patch. Am I missing something ?",
+      "revId": "15520e23ca5159ed37069b3e124892d148432308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
