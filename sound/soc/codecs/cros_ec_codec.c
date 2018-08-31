@@ -433,7 +433,7 @@ static int mic_gain_put(struct snd_kcontrol *kcontrol,
 }
 
 static const struct snd_kcontrol_new cros_ec_snd_controls[] = {
-	SOC_DOUBLE_EXT("Mic Gain", SND_SOC_NOPM, 0, 0, 43, 0,
+	SOC_DOUBLE_EXT("Mic Gain", SND_SOC_NOPM, SND_SOC_NOPM, 0, 43, 0,
 		       mic_gain_get, mic_gain_put),
 };
 
