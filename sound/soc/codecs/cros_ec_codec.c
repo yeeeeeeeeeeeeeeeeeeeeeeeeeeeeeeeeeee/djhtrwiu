@@ -26,8 +26,9 @@
 #include <linux/module.h>
 #include <sound/pcm.h>
 #include <sound/pcm_params.h>
-#include <linux/platform_device.h>
 #include <sound/soc.h>
+#include <sound/tlv.h>
+#include <linux/platform_device.h>
 
 #include "cros_ec_codec.h"
 
@@ -35,6 +36,7 @@
 
 #define DRV_NAME "cros-ec-codec"
 
+static const DECLARE_TLV_DB_SCALE(ec_mic_gain_tlv, 0, 100, 0);
 
 static int ec_command_testing(struct cros_ec_codec_data *codec_data,
 			      int version, int command,
@@ -433,8 +435,8 @@ static int mic_gain_put(struct snd_kcontrol *kcontrol,
 }
 
 static const struct snd_kcontrol_new cros_ec_snd_controls[] = {
-	SOC_DOUBLE_EXT("Mic Gain", SND_SOC_NOPM, SND_SOC_NOPM, 0, 43, 0,
-		       mic_gain_get, mic_gain_put),
+	SOC_DOUBLE_EXT_TLV("EC Mic Gain", SND_SOC_NOPM, SND_SOC_NOPM, 0, 43, 0,
+		       mic_gain_get, mic_gain_put, ec_mic_gain_tlv)
 };
 
 static int enable_i2s(struct snd_soc_codec *codec, int enable)
