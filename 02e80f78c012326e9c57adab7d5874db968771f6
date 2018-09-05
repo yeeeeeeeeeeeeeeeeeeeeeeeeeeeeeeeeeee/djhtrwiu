@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "075772e1_501f0b95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1297757
+      },
+      "writtenOn": "2018-09-05T04:27:39Z",
+      "side": 1,
+      "message": "Updated in Patch set 4",
+      "parentUuid": "81c8620b_1b464ba1",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "02e80f78c012326e9c57adab7d5874db968771f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41faf629_fd0e16ce",
         "filename": "drivers/firmware/qcom_scm-32.c",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "02e80f78c012326e9c57adab7d5874db968771f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e8f635_119fbbbf",
+        "filename": "drivers/firmware/qcom_scm-32.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1297757
+      },
+      "writtenOn": "2018-09-05T04:27:39Z",
+      "side": 1,
+      "message": "Updated in Patch set 4",
+      "parentUuid": "41faf629_fd0e16ce",
+      "revId": "02e80f78c012326e9c57adab7d5874db968771f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
