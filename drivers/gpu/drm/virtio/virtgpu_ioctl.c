@@ -287,7 +287,7 @@ static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
 		rc_3d.nr_samples = cpu_to_le32(rc->nr_samples);
 		rc_3d.flags = cpu_to_le32(rc->flags);
 
-		virtio_gpu_cmd_resource_create_3d(vgdev, &rc_3d, NULL);
+		virtio_gpu_cmd_resource_create_3d(vgdev, qobj, &rc_3d, NULL);
 		ret = virtio_gpu_object_attach(vgdev, qobj, res_id, &fence);
 		if (ret) {
 			ttm_eu_backoff_reservation(&ticket, &validate_list);
@@ -333,6 +333,7 @@ fail_id:
 static int virtio_gpu_resource_info_ioctl(struct drm_device *dev, void *data,
 					  struct drm_file *file_priv)
 {
+	struct virtio_gpu_device *vgdev = dev->dev_private;
 	struct drm_virtgpu_resource_info *ri = data;
 	struct drm_gem_object *gobj = NULL;
 	struct virtio_gpu_object *qobj = NULL;
@@ -342,6 +343,24 @@ static int virtio_gpu_resource_info_ioctl(struct drm_device *dev, void *data,
 		return -ENOENT;
 
 	qobj = gem_to_virtio_gpu_obj(gobj);
+
+	if (qobj->pending_plane_info)
+		wait_event_timeout(vgdev->resp_wq, !qobj->pending_plane_info,
+				   5 * HZ);
+
+	if (qobj->planes) {
+		int i;
+		for (i = 0; i < qobj->num_planes; i++) {
+			struct virtio_gpu_plane_info *plane_info =
+				&qobj->planes[i];
+			ri->planes.format_modifiers_lo[i] =
+				(__u32)plane_info->format_modifier;
+			ri->planes.format_modifiers_hi[i] =
+				(__u32)(plane_info->format_modifier >> 32);
+			ri->planes.strides[i] = plane_info->stride;
+			ri->planes.offsets[i] = plane_info->offset;
+		}
+	}
 
 	ri->size = qobj->gem_base.size;
 	ri->res_handle = qobj->hw_res_handle;

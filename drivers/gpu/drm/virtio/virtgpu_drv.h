@@ -52,9 +52,20 @@
 /* virtgpu_drm_bus.c */
 int drm_virtio_init(struct drm_driver *driver, struct virtio_device *vdev);
 
+struct virtio_gpu_plane_info {
+	uint64_t format_modifier;
+	uint32_t stride;
+	uint32_t offset;
+};
+
 struct virtio_gpu_object {
 	struct drm_gem_object gem_base;
 	uint32_t hw_res_handle;
+
+	/* These variables are only valid if pending_plane_info is false */
+	bool pending_plane_info;
+	uint32_t num_planes;
+	struct virtio_gpu_plane_info *planes; /* NULL indicates no plain info exists */
 
 	struct sg_table *pages;
 	void *vmap;
@@ -312,8 +323,9 @@ void virtio_gpu_cmd_transfer_to_host_3d(struct virtio_gpu_device *vgdev,
 					uint64_t offset, uint32_t level,
 					struct virtio_gpu_box *box,
 					struct virtio_gpu_fence **fence);
-void
+int
 virtio_gpu_cmd_resource_create_3d(struct virtio_gpu_device *vgdev,
+				  struct virtio_gpu_object *obj,
 				  struct virtio_gpu_resource_create_3d *rc_3d,
 				  struct virtio_gpu_fence **fence);
 void virtio_gpu_ctrl_ack(struct virtqueue *vq);

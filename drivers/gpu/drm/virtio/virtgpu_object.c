@@ -35,6 +35,8 @@ static void virtio_gpu_ttm_bo_destroy(struct ttm_buffer_object *tbo)
 
 	if (bo->hw_res_handle)
 		virtio_gpu_cmd_unref_resource(vgdev, bo->hw_res_handle);
+	if (bo->planes)
+		kfree(bo->planes);
 	if (bo->pages)
 		virtio_gpu_object_free_sg_table(bo);
 	drm_gem_object_release(&bo->gem_base);

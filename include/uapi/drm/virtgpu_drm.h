@@ -93,7 +93,17 @@ struct drm_virtgpu_resource_info {
 	__u32 bo_handle;
 	__u32 res_handle;
 	__u32 size;
-	__u32 stride;
+	union {
+		__u32 stride;
+		struct {
+			__u32 strides[4]; /* first plane's stride can be accessed with stride. */
+			__u32 format_modifiers_hi[4];
+			__u32 format_modifiers_lo[4];
+			__u32 offsets[4];
+			__u32 count;
+			__u32 padding;
+		} planes;
+	};
 };
 
 struct drm_virtgpu_3d_box {
