@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa6c618c_ea8f400b",
+        "filename": "arch/arm64/mm/init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1275250
+      },
+      "writtenOn": "2018-09-05T19:31:06Z",
+      "side": 1,
+      "message": "PFN_MASK and the blank  line can go too if you wanted to be extra thorough as its only use is here, see c6a9c8e51b18 (\"arm64: check for upper PAGE_SHIFT bits in pfn_valid()\").",
+      "revId": "6f194c6418487f782eff6b61ea8ad15612a581eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
