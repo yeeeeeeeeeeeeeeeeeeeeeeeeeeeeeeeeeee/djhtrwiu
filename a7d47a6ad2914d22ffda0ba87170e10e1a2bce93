@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21e48088_84160c4e",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-isp.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T08:50:10Z",
+      "side": 1,
+      "message": "What are those modules? Are they part of the camsv hardware block? If yes, we should have them listed as subnodes of the camsv node.",
+      "revId": "a7d47a6ad2914d22ffda0ba87170e10e1a2bce93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57751640_101dbbc6",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-isp.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T08:50:10Z",
+      "side": 1,
+      "message": "The example doesn\u0027t have any \"main\".",
+      "range": {
+        "startLine": 21,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "a7d47a6ad2914d22ffda0ba87170e10e1a2bce93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95824636_61e62fc7",
+        "filename": "Documentation/devicetree/bindings/media/mediatek-isp.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-09-06T08:50:10Z",
+      "side": 1,
+      "message": "Please note that the names here should represent the meaning of the clock input to the hardware block. They should not refer to particular clock output of the SoC clock controller. Possibly you meant \"main\", \"tg\", \"sv0\", \"sv1\", \"sv2\"?\n\nAlso, why there are only clocks for sv0-sv2, but there are nodes for camsv1-6?",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "a7d47a6ad2914d22ffda0ba87170e10e1a2bce93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
