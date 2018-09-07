@@ -139,11 +139,26 @@ static void config_acp_dma_channel(void __iomem *acp_mmio, u8 ch_num,
 				   enum acp_dma_priority_level priority_level)
 {
 	u32 dma_ctrl;
+	u32 count = ACP_DMA_RESET_TIME;
 
 	/* disable the channel run field */
 	dma_ctrl = acp_reg_read(acp_mmio, mmACP_DMA_CNTL_0 + ch_num);
 	dma_ctrl &= ~ACP_DMA_CNTL_0__DMAChRun_MASK;
 	acp_reg_write(dma_ctrl, acp_mmio, mmACP_DMA_CNTL_0 + ch_num);
+
+	/* clear the reset bit */
+	dma_ctrl = acp_reg_read(acp_mmio, mmACP_DMA_CNTL_0 + ch_num);
+	dma_ctrl &= ~ACP_DMA_CNTL_0__DMAChRst_MASK;
+	acp_reg_write(dma_ctrl, acp_mmio, mmACP_DMA_CNTL_0 + ch_num);
+	/* check the reset bit before programming configuration registers */
+	while (true) {
+		dma_ctrl = acp_reg_read(acp_mmio, mmACP_DMA_CNTL_0 + ch_num);
+		if (!(dma_ctrl & ACP_DMA_CNTL_0__DMAChRst_MASK))
+			break;
+		if (--count == 0)
+			pr_err("Failed to clear reset of channel : %d\n", ch_num);
+		udelay(100);
+	}
 
 	/* program a DMA channel with first descriptor to be processed. */
 	acp_reg_write((ACP_DMA_DSCR_STRT_IDX_0__DMAChDscrStrtIdx_MASK
