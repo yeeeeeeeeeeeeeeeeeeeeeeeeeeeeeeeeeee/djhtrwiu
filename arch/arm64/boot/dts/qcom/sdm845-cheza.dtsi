@@ -13,6 +13,7 @@
 /* PMICs depend on spmi_bus label and so must come after SoC */
 #include "pm8005.dtsi"
 #include "pm8998.dtsi"
+#include "sdm845-audio.dtsi"
 
 / {
 	aliases {

@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * SDM845 SoC device tree source
+ *
+ * Copyright (c) 2018, The Linux Foundation. All rights reserved.
+ */
+
+&soc {
+	adsp-pil {
+		compatible = "qcom,sdm845-adsp-pil";
+
+		reg = <0x17300000 0x410>;
+		reg-names = "qdsp6ss";
+
+		interrupts-extended = <&intc 0 162 IRQ_TYPE_EDGE_RISING>,
+			<&adsp_smp2p_in 0 IRQ_TYPE_EDGE_RISING>,
+			<&adsp_smp2p_in 1 IRQ_TYPE_EDGE_RISING>,
+			<&adsp_smp2p_in 2 IRQ_TYPE_EDGE_RISING>,
+			<&adsp_smp2p_in 3 IRQ_TYPE_EDGE_RISING>;
+		interrupt-names = "wdog", "fatal", "ready",
+			"handover", "stop-ack";
+
+		clocks = <&rpmhcc RPMH_CXO_CLK>,
+			 <&gcc GCC_LPASS_SWAY_CLK>,
+			 <&lpasscc LPASS_AUDIO_WRAPPER_AON_CLK>,
+			 <&lpasscc LPASS_Q6SS_AHBS_AON_CLK>,
+			 <&lpasscc LPASS_Q6SS_AHBM_AON_CLK>,
+			 <&lpasscc LPASS_QDSP6SS_XO_CLK>,
+			 <&lpasscc LPASS_QDSP6SS_SLEEP_CLK>,
+			 <&lpasscc LPASS_QDSP6SS_CORE_CLK>;
+
+		clock-names = "xo", "sway_cbcr", "lpass_aon",
+				"lpass_ahbs_aon_cbcr",
+				"lpass_ahbm_aon_cbcr", "qdsp6ss_xo",
+				"qdsp6ss_sleep", "qdsp6ss_core";
+
+		power-domains = <&rpmhpd SDM845_CX>;
+
+		resets = <&pdc_reset PDC_AUDIO_SYNC_RESET>,
+			 <&aoss_reset AOSS_CC_LPASS_RESTART>;
+		reset-names = "pdc_sync", "cc_lpass";
+
+		qcom,halt-regs = <&tcsr_mutex_regs 0x22000>;
+
+		memory-region = <&pil_adsp_mem>;
+
+		qcom,smem-states = <&adsp_smp2p_out 0>;
+		qcom,smem-state-names = "stop";
+
+	};
+};
