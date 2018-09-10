@@ -24,11 +24,22 @@
 #include <linux/sched.h>	/* current and other task related stuff */
 #include <linux/fs.h>
 #include <linux/fs_struct.h>
+#include <linux/hashtable.h>
 #include <linux/mount.h>
 #include <linux/path.h>
 
 #include "inode_mark.h"
 #include "utils.h"
+
+#define NUM_BITS 8 // 128 buckets in hash table
+
+DEFINE_HASHTABLE(sb_nosymfollow_hashtable, NUM_BITS);
+
+struct sb_entry {
+	struct hlist_node next;
+	struct hlist_node dlist; /* for deletion cleanup */
+	uintptr_t sb;
+};
 
 static void report(const char *origin, struct path *path, char *operation)
 {
@@ -140,6 +151,7 @@ int chromiumos_security_sb_mount(const char *dev_name, struct path *path,
 static int module_locking = 1;
 static struct vfsmount *locked_root;
 static DEFINE_SPINLOCK(locked_root_spinlock);
+static DEFINE_SPINLOCK(sb_nosymfollow_hashtable_spinlock);
 
 #ifdef CONFIG_SYSCTL
 static int zero;
@@ -204,6 +216,99 @@ static void check_locking_enforcement(struct vfsmount *mnt)
 static void check_locking_enforcement(void) { }
 #endif
 
+/* Check for entry in hash table. */
+bool chromiumos_check_sb_nosymfollow_hashtable(struct super_block *sb)
+{
+	struct sb_entry *entry;
+	uintptr_t sb_pointer = (uintptr_t)sb;
+
+	rcu_read_lock();
+	hash_for_each_possible_rcu(sb_nosymfollow_hashtable,
+				   entry, next, sb_pointer) {
+		if (entry->sb == sb_pointer) {
+			rcu_read_unlock();
+			return true;
+		}
+	}
+	rcu_read_unlock();
+
+	/*
+	 * Using RCU, its possible that a policy gets added in between the time
+	 * we check above and when we return false here. Such a race condition
+	 * should never affect this check however, since it would only be
+	 * relevant if userspace tried to traverse a symlink on a filesystem
+	 * before that filesystem was done being mounted.
+	 */
+	return false;
+}
+
+/* Add entry to hash table. */
+int chromiumos_add_sb_nosymfollow_hashtable(struct super_block *sb)
+{
+	struct sb_entry *new;
+	uintptr_t sb_pointer = (uintptr_t)sb;
+
+	/* Return if entry already exists */
+	if (chromiumos_check_sb_nosymfollow_hashtable(sb))
+		return 0;
+
+	new = kzalloc(sizeof(struct sb_entry), GFP_KERNEL);
+	if (!new)
+		return -ENOMEM;
+	new->sb = sb_pointer;
+	spin_lock(&sb_nosymfollow_hashtable_spinlock);
+	hash_add_rcu(sb_nosymfollow_hashtable, &new->next, sb_pointer);
+	spin_unlock(&sb_nosymfollow_hashtable_spinlock);
+	return 0;
+}
+
+/* Flush all entries from hash table. */
+void chromiumos_flush_sb_nosymfollow_hashtable(void)
+{
+	struct sb_entry *entry;
+	struct hlist_node *hlist_node;
+	unsigned int bkt_loop_cursor;
+	HLIST_HEAD(free_list);
+
+	/*
+	 * Could probably use hash_for_each_rcu here instead, but this should
+	 * be fine as well.
+	 */
+	hash_for_each_safe(sb_nosymfollow_hashtable, bkt_loop_cursor,
+			   hlist_node, entry, next) {
+		spin_lock(&sb_nosymfollow_hashtable_spinlock);
+		hash_del_rcu(&entry->next);
+		spin_unlock(&sb_nosymfollow_hashtable_spinlock);
+		hlist_add_head(&entry->dlist, &free_list);
+	}
+	synchronize_rcu();
+	hlist_for_each_entry_safe(entry, hlist_node, &free_list, dlist)
+		kfree(entry);
+}
+
+/* Remove entry from hash table. */
+void chromiumos_remove_sb_nosymfollow_hashtable(struct super_block *sb)
+{
+	struct sb_entry *entry;
+	struct hlist_node *hlist_node;
+	uintptr_t sb_pointer = (uintptr_t)sb;
+
+	/*
+	 * Could probably use hash_for_each_rcu here instead, but this should
+	 * be fine as well.
+	 */
+	hash_for_each_possible_safe(sb_nosymfollow_hashtable, entry,
+			   hlist_node, next, sb_pointer) {
+		if (entry->sb == sb_pointer) {
+			spin_lock(&sb_nosymfollow_hashtable_spinlock);
+			hash_del_rcu(&entry->next);
+			spin_unlock(&sb_nosymfollow_hashtable_spinlock);
+			synchronize_rcu();
+			kfree(entry);
+		}
+	}
+}
+
 int chromiumos_security_sb_umount(struct vfsmount *mnt, int flags)
 {
 	/*
@@ -216,6 +321,9 @@ int chromiumos_security_sb_umount(struct vfsmount *mnt, int flags)
 		locked_root = ERR_PTR(-EIO);
 		pr_info("umount pinned fs: refusing further module loads\n");
 	}
+
+	/* If mnt->mnt_sb is in nosymfollow hashtable, remove it. */
+	chromiumos_remove_sb_nosymfollow_hashtable(mnt->mnt_sb);
 
 	return 0;
 }
@@ -280,21 +388,32 @@ int chromiumos_security_load_firmware(struct file *file, char *buf, size_t size)
 	return check_pinning("request_firmware", file);
 }
 
+/*
+ * NOTE: The WARN() calls will emit a warning in cases of blocked symlink
+ * traversal attempts. These will show up in kernel warning reports
+ * collected by the crash reporter, so we have some insight on spurious
+ * failures that need addressing.
+ */
 int chromiumos_security_inode_follow_link(struct dentry *dentry,
 					  struct nameidata *nd)
 {
 	static char accessed_path[PATH_MAX];
 	enum chromiumos_inode_security_policy policy;
 
+	/* Deny if symlinks have been disabled on this superblock. */
+	if (chromiumos_check_sb_nosymfollow_hashtable(dentry->d_sb)) {
+		WARN(1,
+		     "Blocked symlink traversal for path %x:%x:%s (symlinks were disabled on this FS through the 'nosymfollow' mount option)\n",
+		     MAJOR(dentry->d_sb->s_dev),
+		     MINOR(dentry->d_sb->s_dev),
+		     dentry_path(dentry, accessed_path, PATH_MAX));
+		return -EACCES;
+	}
+
 	policy = chromiumos_get_inode_security_policy(
 		dentry,
 		CHROMIUMOS_SYMLINK_TRAVERSAL);
-	/*
-	 * Emit a warning in cases of blocked symlink traversal attempts. These
-	 * will show up in kernel warning reports collected by the crash
-	 * reporter, so we have some insight on spurious failures that need
-	 * addressing.
-	 */
+
 	WARN(policy == CHROMIUMOS_INODE_POLICY_BLOCK,
 	     "Blocked symlink traversal for path %x:%x:%s (see https://goo.gl/8xICW6 for context and rationale)\n",
 	     MAJOR(dentry->d_sb->s_dev), MINOR(dentry->d_sb->s_dev),
@@ -330,6 +449,78 @@ int chromiumos_security_file_open(
 	     dentry_path(dentry, accessed_path, PATH_MAX));
 
 	return policy == CHROMIUMOS_INODE_POLICY_BLOCK ? -EACCES : 0;
+}
+
+/*
+ * This hook inspects the string pointed to by the first parameter, looking for
+ * the "nosymfollow" mount option. The second parameter points to an empty
+ * page-sized buffer that is used for holding SELinux-specific mount options
+ * that are grabbed (after this function executes, in selinux_sb_copy_data)
+ * from the mount string in the first parameter. Since the chromiumos LSM is
+ * stacked ahead of SELinux for ChromeOS, the page-sized buffer is empty when
+ * this function is called. If the "nosymfollow" mount option is encountered in
+ * this function, we mark the last byte of the empty buffer with a 0x01. This
+ * lets us transmit information which will be visible in
+ * chromiumos_sb_kern_mount signifying that symlinks should be disabled for the
+ * sb. This is a viable approach as long as the string mount options passed to
+ * SELinux total fewer than PAGE_SIZE bytes. The "nosymfollow" option will be
+ * stripped from the mount string if it is encountered.
+ */
+int chromiumos_sb_copy_data(char *orig, char *copy)
+{
+	char *substr;
+	char *char_after;
+	char *char_before;
+
+	/* NOTE: orig points to a string at most PAGE_SIZE bytes long. */
+	substr = strstr(orig, "nosymfollow");
+	if (substr) {
+		char_after = (char *)(((unsigned long)substr) +
+						strlen("nosymfollow"));
+		if (substr == orig) { /* if "nosymfollow" is at the start */
+			if (*char_after == 0) {
+				*orig = 0; /* null out entire orig string */
+			} else {
+				if (*char_after == ',')
+					strcpy(orig, char_after + 1);
+				else
+					return -EINVAL;
+			}
+			return 0;
+		}
+		char_before = substr - 1;
+		if (*char_before != ',') /* no comma before "nosymfollow" */
+			return -EINVAL;
+
+		/* if orig terminates after "nosymfollow" */
+		if (*char_after == 0) {
+			/* null out string at comma before "nosymfollow" */
+			*char_before = 0;
+		} else {
+			/* need to tack on rest of string after stripping */
+			if (*char_after != ',')
+				/* no comma after "nosymfollow" */
+				return -EINVAL;
+			/* strip out ",nosymfollow" */
+			*char_before = 0;
+			strcat(orig, char_after);
+		}
+	copy[PAGE_SIZE - 1] = 0x01;
+	}
+	return 0;
+}
+
+int chromiumos_sb_kern_mount(struct super_block *sb, int flags, void *data)
+{
+	int ret;
+
+	if (data && ((char *)data)[PAGE_SIZE - 1] == 1) {
+		ret = chromiumos_add_sb_nosymfollow_hashtable(sb);
+		if (ret)
+			return ret;
+	}
+
+	return 0;
 }
 
 static int __init chromiumos_security_init(void)
