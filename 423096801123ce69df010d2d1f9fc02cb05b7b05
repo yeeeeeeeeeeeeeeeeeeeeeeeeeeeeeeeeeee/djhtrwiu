@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9b1e778_2d406cac",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-audio.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2018-09-11T14:44:55Z",
+      "side": 1,
+      "message": "Is this node defined anywhere ?",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 37
+      },
+      "revId": "423096801123ce69df010d2d1f9fc02cb05b7b05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
