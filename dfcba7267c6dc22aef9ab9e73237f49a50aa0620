@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a9d017fb_4a0c6be9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1276054
+      },
+      "writtenOn": "2018-09-12T18:32:27Z",
+      "side": 1,
+      "message": "Updated Commit message with conflict resolutions done while back porting the patch",
+      "parentUuid": "41a47bf9_c962d06c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "dfcba7267c6dc22aef9ab9e73237f49a50aa0620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f7c1ab9_48f65929",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-12T16:06:01Z",
       "side": 1,
       "message": "For a FROMGIT commit you also need to include the remote and the branch where you backported the patch from. \ne.g.\nfrom git://xyz.git branch)",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "dfcba7267c6dc22aef9ab9e73237f49a50aa0620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04d18749_8dae10e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1276054
+      },
+      "writtenOn": "2018-09-12T18:32:27Z",
+      "side": 1,
+      "message": "Updated commit message with git location",
+      "parentUuid": "8f7c1ab9_48f65929",
       "range": {
         "startLine": 19,
         "startChar": 1,
