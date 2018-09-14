@@ -25,13 +25,6 @@
 		stdout-path = "serial0:115200n8";
 	};
 
-	lpasscc: clock-controller {
-		compatible = "qcom,sdm845-lpasscc";
-		reg = <0x17014000 0x1f004>, <0x17300000 0x200>;
-		reg-names = "lpass_cc", "lpass_qdsp6ss";
-		#clock-cells = <1>;
-	};
-
 	backlight: backlight {
 		compatible = "pwm-backlight";
 		pwms = <&cros_ec_pwm 0>;
@@ -182,6 +175,15 @@
 		spi-max-frequency = <25000000>;
 		spi-tx-bus-width = <2>;
 		spi-rx-bus-width = <2>;
+	};
+};
+
+&soc {
+	lpasscc: clock-controller {
+		compatible = "qcom,sdm845-lpasscc";
+		reg = <0x17014000 0x1f004>, <0x17300000 0x200>;
+		reg-names = "lpass_cc", "lpass_qdsp6ss";
+		#clock-cells = <1>;
 	};
 };
 
