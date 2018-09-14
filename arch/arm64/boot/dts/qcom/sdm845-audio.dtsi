@@ -311,6 +311,15 @@
 			     &pri_mi2s_ws_sleep &sec_mi2s_sleep
 			     &sec_mi2s_dout_sleep &qua_mi2s_sleep>;
 
+		audio-routing =
+			"Headphone Jack", "HPOL",
+			"Headphone Jack", "HPOR",
+			"Left Spk", "Left BE_OUT",
+			"Right Spk", "Right BE_OUT",
+			"IN1P", "Headset Mic",
+			"IN1N", "Headset Mic",
+			"DMIC", "Int Mic";
+
 		fe@1 {
 			is-fe;
 			link-name = "MultiMedia1";
@@ -337,6 +346,9 @@
 				sound-dai = <&q6routing>;
 			};
 
+			codec {
+				sound-dai = <&alc5662 0>;
+			};
 		};
 
 		be@2 {
@@ -349,6 +361,9 @@
 				sound-dai = <&q6routing>;
 			};
 
+			codec {
+				sound-dai = <&alc5662 0>;
+			};
 		};
 
 		be@3 {
@@ -361,6 +376,9 @@
 				sound-dai = <&q6routing>;
 			};
 
+			codec {
+				sound-dai = <&max98927_r 0>, <&max98927_l 0>;
+			};
 		};
 
 		be@4 {
@@ -373,6 +391,9 @@
 				sound-dai = <&q6routing>;
 			};
 
+			codec {
+				sound-dai = <&max98927_r 0>, <&max98927_l 0>;
+			};
 		};
 
 		be@5 {
