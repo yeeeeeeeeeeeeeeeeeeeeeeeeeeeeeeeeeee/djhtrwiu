@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1125c547_ce11d9ac",
+        "filename": "include/linux/soc/qcom/llcc-qcom.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-09-14T23:51:57Z",
+      "side": 1,
+      "message": "Technically there was no reason to preserve this irq.  It\u0027s only used at probe time.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "069ccb794bcacd6d81da3d631baca510e943526d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
