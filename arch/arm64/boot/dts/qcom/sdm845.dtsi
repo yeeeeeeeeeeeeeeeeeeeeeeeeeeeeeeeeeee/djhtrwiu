@@ -104,6 +104,11 @@
 			no-map;
 			reg = <0 0x96500000 0 0x200000>;
 		};
+
+		pil_adsp_mem: reserved-memory@8b100000 {
+			no-map;
+			reg = <0 0x8b100000 0 0x1a00000>;
+		};
 	};
 
 	cpus {

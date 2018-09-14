@@ -680,6 +680,7 @@ ap_ts_i2c: &i2c14 {
 
 #include <arm/cros-ec-keyboard.dtsi>
 #include <arm/cros-ec-sbs.dtsi>
+#include "sdm845-audio.dtsi"
 
 &uart6 {
 	status = "okay";
