@@ -1474,6 +1474,12 @@
 					pins = "gpio49", "gpio50";
 					function = "qup12";
 				};
+
+				pinconf {
+					pins = "gpio49", "gpio50";
+					drive-strength = <2>;
+					bias-disable;
+				};
 			};
 
 			qup_i2c13_default: qup-i2c13-default {
