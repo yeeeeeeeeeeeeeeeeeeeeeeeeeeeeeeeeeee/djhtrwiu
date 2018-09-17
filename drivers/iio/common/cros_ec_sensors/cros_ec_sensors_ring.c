@@ -114,6 +114,9 @@ struct cros_ec_sensors_ts_filter_state {
 struct cros_ec_sensors_ring_state {
 	/* Shared by all sensors */
 	struct cros_ec_sensors_core_state core;
+	
+	/* Notifier to record timestamps */
+	struct notifier_block timestamp_notifier;
 
 	/* Notifier to kick to the interrupt */
 	struct notifier_block notifier;
@@ -845,6 +848,18 @@ ring_handler_end:
 	state->fifo_timestamp[LAST_TS] = current_timestamp;
 }
 
+static int cros_ec_timestamp_save(struct notifier_block *nb,
+	unsigned long queued_during_suspend, void *_notify)
+{
+	struct cros_ec_sensors_ring_state *state = container_of(nb,
+		struct cros_ec_sensors_ring_state,
+		timestamp_notifier);
+	struct cros_ec_device *ec = state->core.ec;
+
+	state->fifo_timestamp[NEW_TS] = ec->last_event_time;
+	return NOTIFY_OK;
+}
+
 static int cros_ec_ring_event(struct notifier_block *nb,
 	unsigned long queued_during_suspend, void *_notify)
 {
@@ -1016,12 +1031,20 @@ static int cros_ec_ring_probe(struct platform_device *pdev)
 	if (ret < 0)
 		return ret;
 
-	/* register the notifier that will act as a top half interrupt. */
+	/* register the "top-half" notifiers for this interrupt. */
+	state->timestamp_notifier.notifier_call = cros_ec_timestamp_save;
 	state->notifier.notifier_call = cros_ec_ring_event;
+	ret = blocking_notifier_chain_register(&ec_device->timestamp_notifier,
+					       &state->timestamp_notifier);
+	if (ret < 0) {
+		dev_warn(&indio_dev->dev,
+			 "failed to register timestamp notifier\n");
+	}
 	ret = blocking_notifier_chain_register(&ec_device->event_notifier,
 					       &state->notifier);
 	if (ret < 0) {
-		dev_warn(&indio_dev->dev, "failed to register notifier\n");
+		dev_warn(&indio_dev->dev,
+			 "failed to register event notifier\n");
 	}
 	return ret;
 }
