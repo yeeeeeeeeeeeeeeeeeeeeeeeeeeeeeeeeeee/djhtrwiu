@@ -224,6 +224,8 @@ static irqreturn_t ec_irq_thread(int irq, void *data)
 	int ret;
 
 	if (ec_dev->mkbp_event_supported) {
+		blocking_notifier_call_chain(&ec_dev->timestamp_notifier,
+					     0, ec_dev);
 		ret = cros_ec_get_next_event(ec_dev);
 
 		/* Don't signal wake event for non-wake host events */
