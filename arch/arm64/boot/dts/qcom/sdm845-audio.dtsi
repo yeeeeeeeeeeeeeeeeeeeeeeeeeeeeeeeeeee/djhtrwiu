@@ -11,12 +11,12 @@
 &tlmm {
 	pri_mi2s_sleep: pri_mi2s_sleep {
 		pinmux {
-			pins = "gpio64", "gpio65", "gpio67", "gpio68";
+			pins = "gpio64", "gpio65", "gpio68";
 			function = "pri_mi2s";
 		};
 
 		pinconf {
-			pins = "gpio64", "gpio65", "gpio67", "gpio68";
+			pins = "gpio64", "gpio65", "gpio68";
 			drive-strength = <2>;   /* 2 mA */
 			bias-pull-down;         /* PULL DOWN */
 			output-low;
@@ -25,15 +25,42 @@
 
 	pri_mi2s_active: pri_mi2s_active {
 		pinmux {
-			pins = "gpio64", "gpio65", "gpio67", "gpio68";
+			pins = "gpio64", "gpio65", "gpio68";
 			function = "pri_mi2s";
 		};
 
 		pinconf {
-			pins = "gpio64", "gpio65", "gpio67", "gpio68";
+			pins = "gpio64", "gpio65", "gpio68";
 			drive-strength = <2>;   /* 2 mA */
 			bias-disable;           /* NO PULL */
 			output-low;
+		};
+	};
+
+	pri_mi2s_dout_sleep: pri_mi2s_dout_sleep {
+		pinmux {
+			pins = "gpio67";
+			function = "pri_mi2s";
+		};
+
+		pinconf {
+			pins = "gpio67";
+			drive-strength = <2>;   /* 2 mA */
+			bias-pull-down;         /* PULL DOWN */
+		};
+	};
+
+	pri_mi2s_dout_active: pri_mi2s_dout_active {
+		pinmux {
+			pins = "gpio67";
+			function = "pri_mi2s";
+		};
+
+		pinconf {
+			pins = "gpio67";
+			drive-strength = <2>;   /* 2 mA */
+			bias-disable;           /* NO PULL */
+			input-enable;
 		};
 	};
 
@@ -222,7 +249,7 @@
 
 						prim-mi2s-tx@17 {
 							reg = <17>;
-							qcom,sd-lines = <2>;
+							qcom,sd-lines = <0>;
 						};
 
 						sec-mi2s-tx@19 {
@@ -279,12 +306,12 @@
 		compatible = "qcom,sdm845-sndcard";
 		model = "sdm845-snd-card";
 		pinctrl-names = "default", "sleep";
-		pinctrl-0 = <&pri_mi2s_active &pri_mi2s_ws_active
-			     &sec_mi2s_active &sec_mi2s_dout_active
-			     &qua_mi2s_active>;
-		pinctrl-1 = <&pri_mi2s_sleep &pri_mi2s_ws_sleep
-			     &sec_mi2s_sleep &sec_mi2s_dout_sleep
-			     &qua_mi2s_sleep>;
+		pinctrl-0 = <&pri_mi2s_active &pri_mi2s_dout_active
+			     &pri_mi2s_ws_active &sec_mi2s_active
+			     &sec_mi2s_dout_active &qua_mi2s_active>;
+		pinctrl-1 = <&pri_mi2s_sleep &pri_mi2s_dout_sleep 
+			     &pri_mi2s_ws_sleep &sec_mi2s_sleep
+			     &sec_mi2s_dout_sleep &qua_mi2s_sleep>;
 
 		audio-routing =
 			"Headphone Jack", "HPOL",
