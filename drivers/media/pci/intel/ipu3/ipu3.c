@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
  * Copyright (C) 2017 Intel Corporation
- * Copyright (C) 2017 Google, Inc.
+ * Copyright 2017 Google LLC.
  *
  * Based on Intel IPU4 driver.
  *
@@ -220,6 +220,12 @@ static struct ipu3_css_buffer *imgu_queue_getbuf(struct imgu_device *imgu,
 	return imgu_dummybufs_get(imgu, imgu_node_map[node].css_queue, pipe);
 }
 
+static bool imgu_check_in_buf(struct imgu_device *imgu, unsigned int node,
+			      unsigned int pipe)
+{
+	return node != IMGU_NODE_IN || imgu_queue_getbuf(imgu, node, pipe);
+}
+
 /*
  * Queue as many buffers to CSS as possible. If all buffers don't fit into
  * CSS buffer queues, they remain unqueued and will be queued later.
@@ -238,12 +244,9 @@ int imgu_queue_buffers(struct imgu_device *imgu, bool initial, unsigned int pipe
 	mutex_lock(&imgu->lock);
 
 	/* Buffer set is queued to FW only when input buffer is ready */
-	if (!imgu_queue_getbuf(imgu, IMGU_NODE_IN, pipe)) {
-		mutex_unlock(&imgu->lock);
-		return 0;
-	}
+	for (node = IMGU_NODE_IN; imgu_check_in_buf(imgu, node, pipe);
+					node = (node + 1) % IMGU_NODE_NUM) {
 
-	for (node = IMGU_NODE_IN + 1; 1; node = (node + 1) % IMGU_NODE_NUM) {
 		if (node == IMGU_NODE_VF &&
 		    !imgu_pipe->nodes[IMGU_NODE_VF].enabled) {
 			dev_warn(&imgu->pci_dev->dev,
@@ -271,9 +274,6 @@ int imgu_queue_buffers(struct imgu_device *imgu, bool initial, unsigned int pipe
 				dummy ? 0 : ibuf->vid_buf.vbb.vb2_buf.index,
 				(u32)buf->daddr);
 		}
-		if (node == IMGU_NODE_IN &&
-		    !imgu_queue_getbuf(imgu, IMGU_NODE_IN, pipe))
-			break;
 	}
 	mutex_unlock(&imgu->lock);
 
@@ -542,6 +542,10 @@ static irqreturn_t imgu_isr_threaded(int irq, void *imgu_ptr)
 						    IPU3_CSS_BUFFER_DONE ?
 						    VB2_BUF_STATE_DONE :
 						    VB2_BUF_STATE_ERROR);
+		mutex_lock(&imgu->lock);
+		if (ipu3_css_queue_empty(&imgu->css))
+			wake_up_all(&imgu->buf_drain_wq);
+		mutex_unlock(&imgu->lock);
 	} while (1);
 
 	/*
@@ -644,6 +648,7 @@ static int imgu_pci_probe(struct pci_dev *pci_dev,
 
 	mutex_init(&imgu->lock);
 	atomic_set(&imgu->qbuf_barrier, 0);
+	init_waitqueue_head(&imgu->buf_drain_wq);
 
 	r = ipu3_css_set_powerup(&pci_dev->dev, imgu->base);
 	if (r) {
@@ -729,7 +734,6 @@ static int __maybe_unused imgu_suspend(struct device *dev)
 {
 	struct pci_dev *pci_dev = to_pci_dev(dev);
 	struct imgu_device *imgu = pci_get_drvdata(pci_dev);
-	unsigned long expire;
 
 	dev_dbg(dev, "enter %s\n", __func__);
 	imgu->suspend_in_stream = ipu3_css_is_streaming(&imgu->css);
@@ -743,13 +747,10 @@ static int __maybe_unused imgu_suspend(struct device *dev)
 	 */
 	synchronize_irq(pci_dev->irq);
 	/* Wait until all buffers in CSS are done. */
-	expire = jiffies + msecs_to_jiffies(1000);
-	while (!ipu3_css_queue_empty(&imgu->css)) {
-		if (time_is_before_jiffies(expire)) {
-			dev_err(dev, "wait buffer drain timeout.\n");
-			break;
-		}
-	}
+	if (!wait_event_timeout(imgu->buf_drain_wq,
+	    ipu3_css_queue_empty(&imgu->css), msecs_to_jiffies(1000)))
+		dev_err(dev, "wait buffer drain timeout.\n");
+
 	ipu3_css_stop_streaming(&imgu->css);
 	atomic_set(&imgu->qbuf_barrier, 0);
 	imgu_powerdown(imgu);
