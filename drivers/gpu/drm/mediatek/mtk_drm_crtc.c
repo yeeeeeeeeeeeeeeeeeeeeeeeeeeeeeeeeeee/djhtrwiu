@@ -53,6 +53,7 @@ struct mtk_drm_crtc {
 	struct mtk_disp_mutex		*mutex;
 	unsigned int			ddp_comp_nr;
 	struct mtk_ddp_comp		**ddp_comp;
+	unsigned int			max_layer_nr;
 };
 
 struct mtk_crtc_state {
@@ -288,7 +289,7 @@ static int mtk_crtc_ddp_hw_init(struct mtk_drm_crtc *mtk_crtc)
 	}
 
 	/* Initially configure all planes */
-	for (i = 0; i < OVL_LAYER_NR; i++) {
+	for (i = 0; i < mtk_crtc->max_layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state;
 
@@ -354,7 +355,7 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc)
 	}
 
 	if (mtk_crtc->pending_planes) {
-		for (i = 0; i < OVL_LAYER_NR; i++) {
+		for (i = 0; i < mtk_crtc->max_layer_nr; i++) {
 			struct drm_plane *plane = &mtk_crtc->planes[i];
 			struct mtk_plane_state *plane_state;
 
@@ -406,7 +407,7 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 		return;
 
 	/* Set all pending plane state to disabled */
-	for (i = 0; i < OVL_LAYER_NR; i++) {
+	for (i = 0; i < mtk_crtc->max_layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state;
 
@@ -453,7 +454,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 
 	if (mtk_crtc->event)
 		mtk_crtc->pending_needs_vblank = true;
-	for (i = 0; i < OVL_LAYER_NR; i++) {
+	for (i = 0; i < mtk_crtc->max_layer_nr; i++) {
 		struct drm_plane *plane = &mtk_crtc->planes[i];
 		struct mtk_plane_state *plane_state;
 
@@ -530,6 +531,24 @@ void mtk_crtc_ddp_irq(struct drm_crtc *crtc, struct mtk_ddp_comp *ovl)
 	mtk_drm_finish_page_flip(mtk_crtc);
 }
 
+unsigned int mtk_crtc_get_max_layer_nr(struct mtk_drm_crtc *mtk_crtc)
+{
+        unsigned int max_layer_nr = 1;
+        struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+
+        if ((comp->id == DDP_COMPONENT_OVL0) ||
+            (comp->id == DDP_COMPONENT_OVL1)) {
+                max_layer_nr = OVL_LAYER_NR;
+        } else if (comp->id == DDP_COMPONENT_OVL1_2L) {
+                max_layer_nr = OVL_2L_LAYER_NR;
+        } else if ((comp->id == DDP_COMPONENT_RDMA0) ||
+                   (comp->id == DDP_COMPONENT_RDMA1) ||
+                   (comp->id == DDP_COMPONENT_RDMA2))
+                max_layer_nr = RDMA_LAYER_NR;
+
+        return max_layer_nr;
+}
+
 int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			const enum mtk_ddp_comp_id *path, unsigned int path_len)
 {
@@ -591,7 +610,9 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		mtk_crtc->ddp_comp[i] = comp;
 	}
 
-	for (zpos = 0; zpos < OVL_LAYER_NR; zpos++) {
+        mtk_crtc->max_layer_nr = mtk_crtc_get_max_layer_nr(mtk_crtc);
+
+	for (zpos = 0; zpos < mtk_crtc->max_layer_nr; zpos++) {
 		type = (zpos == 0) ? DRM_PLANE_TYPE_PRIMARY :
 				(zpos == 1) ? DRM_PLANE_TYPE_CURSOR :
 						DRM_PLANE_TYPE_OVERLAY;
