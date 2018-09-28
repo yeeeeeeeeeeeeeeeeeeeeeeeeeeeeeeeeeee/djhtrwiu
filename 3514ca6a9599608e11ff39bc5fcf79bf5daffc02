@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fd9541d_663d954e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-09-28T06:57:22Z",
+      "side": 1,
+      "message": "Need to move the common part to \"mt8183-kukui.dtsi\".",
+      "revId": "3514ca6a9599608e11ff39bc5fcf79bf5daffc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb597a5_c8f87d3b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-rev0.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2018-09-28T06:57:22Z",
+      "side": 1,
+      "message": "In rev1, this should not be set (or display will not work).",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "3514ca6a9599608e11ff39bc5fcf79bf5daffc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
