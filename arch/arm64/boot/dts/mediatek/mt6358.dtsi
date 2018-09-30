@@ -18,6 +18,10 @@
 		interrupt-parent = <&pio>;
 		interrupts = <182 IRQ_TYPE_LEVEL_HIGH 190 0>;
 
+		mt6358codec: mt6358codec {
+			compatible = "mediatek,mt6358-sound";
+		};
+
 		mt6358regulator: mt6358regulator {
 			compatible = "mediatek,mt6358-regulator";
 
