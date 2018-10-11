@@ -2236,9 +2236,6 @@ static int file_is_low(struct lruvec *lruvec, struct scan_control *sc)
 	enum lru_list inactive_lru = LRU_FILE;
 	enum lru_list active_lru = LRU_FILE + LRU_ACTIVE;
 
-	if (!mem_cgroup_disabled())
-		return false;
-
 	pages_min = min_filelist_kbytes >> (PAGE_SHIFT - 10);
 	inactive = lruvec_lru_size(lruvec, inactive_lru, sc->reclaim_idx);
 	active = lruvec_lru_size(lruvec, active_lru, sc->reclaim_idx);
@@ -2291,9 +2288,10 @@ static void get_scan_count(struct lruvec *lruvec, struct mem_cgroup *memcg,
 
 	/*
 	 * Do not scan file pages when swap is allowed by __GFP_IO and
-	 * file page count is low.
+	 * it's global reclaim and file page count is low.
 	 */
-	if ((sc->gfp_mask & __GFP_IO) && file_is_low(lruvec, sc)) {
+	if ((sc->gfp_mask & __GFP_IO) && global_reclaim(sc) &&
+	    file_is_low(lruvec, sc)) {
 		scan_balance = SCAN_ANON;
 		goto out;
 	}
