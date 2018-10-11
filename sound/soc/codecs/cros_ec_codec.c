@@ -594,6 +594,14 @@ static int cros_ec_codec_platform_suspend(struct device *dev)
 }
 #endif
 
+#ifdef CONFIG_OF
+static const struct of_device_id cros_ec_codec_of_match[] = {
+	{ .compatible = "google,cros-ec-codec" },
+	{},
+};
+MODULE_DEVICE_TABLE(of, cros_ec_codec_of_match);
+#endif
+
 static SIMPLE_DEV_PM_OPS(cros_ec_codec_platform_pm_ops,
 	cros_ec_codec_platform_suspend,
 	cros_ec_codec_platform_resume);
@@ -603,6 +611,7 @@ static struct platform_driver cros_ec_codec_platform_driver = {
 		.name = DRV_NAME,
 		.owner = THIS_MODULE,
 		.pm = &cros_ec_codec_platform_pm_ops,
+		.of_match_table = of_match_ptr(cros_ec_codec_of_match),
 	},
 	.probe = cros_ec_codec_platform_probe,
 	.remove = cros_ec_codec_platform_remove,
