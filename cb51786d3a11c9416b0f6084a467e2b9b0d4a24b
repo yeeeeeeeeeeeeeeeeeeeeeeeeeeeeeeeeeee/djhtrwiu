@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b0aa6fc_75fe2461",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/cz_hwmgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-14T21:06:26Z",
+      "side": 1,
+      "message": "Moving this function wasn\u0027t necessary.",
+      "range": {
+        "startLine": 1046,
+        "startChar": 0,
+        "endLine": 1060,
+        "endChar": 0
+      },
+      "revId": "cb51786d3a11c9416b0f6084a467e2b9b0d4a24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d09912a_e2a2135b",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/cz_hwmgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-14T21:06:26Z",
+      "side": 1,
+      "message": "could fix this too.",
+      "revId": "cb51786d3a11c9416b0f6084a467e2b9b0d4a24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
