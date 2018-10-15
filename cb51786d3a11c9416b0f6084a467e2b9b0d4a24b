@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4da81140_5ed4e6ca",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/cz_hwmgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-10-15T16:19:12Z",
+      "side": 1,
+      "message": "Agree, but wanted to be aligned to the upstream patch.\nHave moved it back to where it belonged earlier.",
+      "parentUuid": "1b0aa6fc_75fe2461",
+      "range": {
+        "startLine": 1046,
+        "startChar": 0,
+        "endLine": 1060,
+        "endChar": 0
+      },
+      "revId": "cb51786d3a11c9416b0f6084a467e2b9b0d4a24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d09912a_e2a2135b",
         "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/cz_hwmgr.c",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2018-10-14T21:06:26Z",
       "side": 1,
       "message": "could fix this too.",
+      "revId": "cb51786d3a11c9416b0f6084a467e2b9b0d4a24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d89249d_9c63e5ee",
+        "filename": "drivers/gpu/drm/amd/powerplay/hwmgr/cz_hwmgr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1068,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-10-15T16:19:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9d09912a_e2a2135b",
       "revId": "cb51786d3a11c9416b0f6084a467e2b9b0d4a24b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
