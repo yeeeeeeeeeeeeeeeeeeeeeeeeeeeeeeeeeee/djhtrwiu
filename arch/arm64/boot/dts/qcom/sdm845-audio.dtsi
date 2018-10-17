@@ -410,6 +410,9 @@
 			platform {
 				sound-dai = <&q6routing>;
 			};
+			codec {
+				sound-dai = <&cros_ec_codec 0>;
+			};
 		};
 	};
 };
