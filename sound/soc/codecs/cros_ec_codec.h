@@ -22,14 +22,12 @@
  * struct cros_ec_codec_data - ChromeOS EC codec driver data.
  *
  * @dev: Device structure used in sysfs.
- * @ec_dev: ChromeOS EC device entry point.
  * @ec_device: cros_ec_device structure to talk to the physical device.
  * @codec: Pointer to the codec.
  * @suspended: Flag to maintain suspend state.
  */
 struct cros_ec_codec_data {
 	struct device *dev;
-	struct cros_ec_dev *ec_dev;
 	struct cros_ec_device *ec_device;
 	struct snd_soc_codec *codec;
 	bool suspended;

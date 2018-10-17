@@ -44,7 +44,6 @@ static int ec_command_testing(struct cros_ec_codec_data *codec_data,
 			      int insize)
 {
 	struct cros_ec_device *ec_device = codec_data->ec_device;
-	struct cros_ec_dev *ec_dev = codec_data->ec_dev;
 	struct cros_ec_command *msg;
 	int ret;
 
@@ -57,7 +56,7 @@ static int ec_command_testing(struct cros_ec_codec_data *codec_data,
 	}
 
 	msg->version = version;
-	msg->command = ec_dev->cmd_offset + command;
+	msg->command = command;
 	msg->outsize = outsize;
 	msg->insize = insize;
 
@@ -142,7 +141,6 @@ static int ec_command(struct snd_soc_codec *codec, int version, int command,
 {
 	struct cros_ec_codec_data *codec_data = snd_soc_codec_get_drvdata(codec);
 	struct cros_ec_device *ec_device = codec_data->ec_device;
-	struct cros_ec_dev *ec_dev = codec_data->ec_dev;
 	struct cros_ec_command *msg;
 	int ret;
 
@@ -155,7 +153,7 @@ static int ec_command(struct snd_soc_codec *codec, int version, int command,
 	}
 
 	msg->version = version;
-	msg->command = ec_dev->cmd_offset + command;
+	msg->command = command;
 	msg->outsize = outsize;
 	msg->insize = insize;
 
@@ -519,21 +517,19 @@ static struct snd_soc_codec_driver soc_codec_dev_cros_ec = {
 static int cros_ec_codec_platform_probe(struct platform_device *pd)
 {
 	struct device *dev = &pd->dev;
-	struct cros_ec_dev *ec_dev = dev_get_drvdata(pd->dev.parent);
-	struct cros_ec_device *ec_device;
+	struct cros_ec_device *ec_device = dev_get_drvdata(pd->dev.parent);
 	struct cros_ec_codec_data *codec_data;
 	int rc;
 
 	dev_dbg(dev, "%s start\n", __func__);
-	if (!ec_dev) {
-		dev_err(dev, "No EC dev found\n");
-		return -EINVAL;
-	}
 
-	ec_device = ec_dev->ec_dev;
-	if (!ec_device) {
-		dev_err(dev, "No EC device found.\n");
-		return -EINVAL;
+	/*
+	 * If the parent ec device has not been probed yet, defer the probe of
+	 * this keyboard/button driver until later.
+	 */
+	if (ec_device == NULL) {
+		dev_dbg(dev, "No EC device found yet.\n");
+		return -EPROBE_DEFER;
 	}
 
 	codec_data = devm_kzalloc(dev, sizeof(struct cros_ec_codec_data),
@@ -542,7 +538,6 @@ static int cros_ec_codec_platform_probe(struct platform_device *pd)
 		return -ENOMEM;
 
 	codec_data->dev = dev;
-	codec_data->ec_dev = ec_dev;
 	codec_data->ec_device = ec_device;
 
 	platform_set_drvdata(pd, codec_data);
