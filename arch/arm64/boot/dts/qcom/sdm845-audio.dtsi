@@ -323,7 +323,8 @@
 			"Left HiFi Playback", "QUAT_TDM_RX_0",
 			"Right HiFi Playback", "QUAT_TDM_RX_0",
 			"AIF Playback", "Primary MI2S Playback",
-			"Primary MI2S Capture", "AIF Capture";
+			"Primary MI2S Capture", "AIF Capture",
+			"DMIC", "Int Mic";
 
 		fe@1 {
 			is-fe;
