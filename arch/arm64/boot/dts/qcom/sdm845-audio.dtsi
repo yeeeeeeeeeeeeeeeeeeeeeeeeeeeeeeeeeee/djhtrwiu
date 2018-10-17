@@ -94,12 +94,12 @@
 
 	sec_mi2s_sleep: sec_mi2s_sleep {
 		pinmux {
-			pins = "gpio80", "gpio81", "gpio82";
+			pins = "gpio80", "gpio81";
 			function = "sec_mi2s";
 		};
 
 		pinconf {
-			pins = "gpio80", "gpio81", "gpio82";
+			pins = "gpio80", "gpio81";
 			drive-strength = <2>;   /* 2 mA */
 			bias-pull-down;         /* PULL DOWN */
 			output-low;
@@ -108,12 +108,12 @@
 
 	sec_mi2s_active: sec_mi2s_active {
 		pinmux {
-			pins = "gpio80", "gpio81", "gpio82";
+			pins = "gpio80", "gpio81";
 			function = "sec_mi2s";
 		};
 
 		pinconf {
-			pins = "gpio80", "gpio81", "gpio82";
+			pins = "gpio80", "gpio81";
 			drive-strength = <2>;   /* 2 mA */
 			bias-disable;           /* NO PULL */
 			output-low;
@@ -140,7 +140,7 @@
 		};
 
 		pinconf {
-			pins = "gpio80", "gpio81", "gpio82";
+			pins = "gpio82";
 			drive-strength = <2>;   /* 2 mA */
 			bias-disable;           /* NO PULL */
 			input-enable;
