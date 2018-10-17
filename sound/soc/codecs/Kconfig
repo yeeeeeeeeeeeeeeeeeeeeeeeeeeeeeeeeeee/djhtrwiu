@@ -408,7 +408,7 @@ config SND_SOC_BT_SCO
 	tristate "Dummy BT SCO codec driver"
 
 config SND_SOC_CROS_EC_CODEC
-	tristate
+	tristate "codec driver for Cros EC"
 	depends on MFD_CROS_EC
 	help
 	  If you say yes here you will get support for the
