@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46f81652_c3114ecf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-18T05:52:56Z",
+      "side": 1,
+      "message": "Have you tested if it still works after unloading and reloading the module?",
+      "revId": "ae3a27586c449974e920ed2d601b13b91622b812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
