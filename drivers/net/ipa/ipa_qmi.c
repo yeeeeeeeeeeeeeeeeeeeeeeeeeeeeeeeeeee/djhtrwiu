@@ -204,8 +204,6 @@ static void ipa_init_driver_rsp_fn(struct qmi_handle *qmi,
 {
 	int ret;
 
-	kfree(txn);
-
 	ret = ipa_handshake_complete(qmi, sq, true);
 	if (ret)
 		ipa_err("error %d completing handshake\n", ret);
@@ -334,9 +332,18 @@ ipa_client_new_server(struct qmi_handle *qmi, struct qmi_service *svc)
 			       ipa_init_modem_driver_req_ei, req);
 	if (ret) {
 		qmi_txn_cancel(txn);
-		kfree(txn);
+		goto end;
 	}
 
+	/* TODO: What's the right value here? Is the wait needed at all? */
+	ret = qmi_txn_wait(txn, 2000);
+	if (ret) {
+		qmi_txn_cancel(txn);
+		goto end;
+	}
+
+end:
+	kfree(txn);
 	return ret;
 }
 
