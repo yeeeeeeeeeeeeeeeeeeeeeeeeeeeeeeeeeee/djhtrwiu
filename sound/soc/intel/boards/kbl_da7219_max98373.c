@@ -191,9 +191,50 @@ static int kabylake_ssp0_hw_params(struct snd_pcm_substream *substream,
 
 	return 0;
 }
+static int kabylake_ssp0_trigger(struct snd_pcm_substream *substream, int cmd)
+{
+	struct snd_soc_pcm_runtime *runtime = substream->private_data;
+	int j;
+
+
+	for (j = 0; j < runtime->num_codecs; j++) {
+		struct snd_soc_dai *dai = runtime->codec_dais[j];
+		if (!strcmp(dai->component->name, MAXIM_DEV0_NAME)) {
+			struct snd_soc_codec *codec = dai->codec;
+			struct snd_soc_dapm_context *dapm = snd_soc_codec_get_dapm(codec);
+			switch (cmd) {
+			case SNDRV_PCM_TRIGGER_START:
+			case SNDRV_PCM_TRIGGER_RESUME:
+			case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+				printk("%s : start\n", __func__);
+				snd_soc_dapm_force_enable_pin(dapm,"Left VMON");
+				snd_soc_dapm_force_enable_pin(dapm,"Left IMON");
+				snd_soc_dapm_force_enable_pin(dapm,"Right VMON");
+				snd_soc_dapm_force_enable_pin(dapm,"Right IMON");
+				snd_soc_dapm_sync(dapm);
+				break;
+			case SNDRV_PCM_TRIGGER_STOP:
+			case SNDRV_PCM_TRIGGER_SUSPEND:
+			case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
+				printk("%s : stop\n", __func__);
+				snd_soc_dapm_disable_pin(dapm,"Left VMON");
+				snd_soc_dapm_disable_pin(dapm,"Left IMON");
+				snd_soc_dapm_disable_pin(dapm,"Right VMON");
+				snd_soc_dapm_disable_pin(dapm,"Right IMON");
+				snd_soc_dapm_sync(dapm);
+				break;
+			}
+
+			break;
+		}
+	}
+
+	return 0;
+}
 
 static struct snd_soc_ops kabylake_ssp0_ops = {
 	.hw_params = kabylake_ssp0_hw_params,
+	.trigger   = kabylake_ssp0_trigger,
 };
 
 static int kabylake_ssp_fixup(struct snd_soc_pcm_runtime *rtd,
