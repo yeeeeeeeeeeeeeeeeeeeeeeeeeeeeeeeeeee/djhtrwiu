@@ -1220,6 +1220,8 @@ static const struct panel_desc innolux_tv123wam = {
 		.height = 173,
 	},
 	.delay = {
+		.prepare = 200,
+		.prepare_delay_only_if_no_hpd = true,
 		.unprepare = 500,
 	},
 };
