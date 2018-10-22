@@ -124,10 +124,11 @@
 	/* BOARD-SPECIFIC TOP LEVEL NODES */
 
 	panel: panel {
-		compatible ="innolux,tv123wam";
+		compatible ="innolux,p120zdg-bf1";
 		status = "okay";
 		power-supply = <&pp3300_dx_edp>;
 		backlight = <&backlight>;
+		no-hpd;
 
 		ports {
 			panel_in: port {
