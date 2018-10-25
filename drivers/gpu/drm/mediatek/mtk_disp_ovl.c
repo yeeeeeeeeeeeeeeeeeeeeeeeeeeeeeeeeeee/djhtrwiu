@@ -139,7 +139,11 @@ static void mtk_ovl_config(struct mtk_ddp_comp *comp, unsigned int w,
 
 static unsigned int mtk_ovl_layer_nr(struct mtk_ddp_comp *comp)
 {
-	return 4;
+        if (comp->id == DDP_COMPONENT_OVL0_2L ||
+            comp->id == DDP_COMPONENT_OVL1_2L)
+                return 2;
+        else
+                return 4;
 }
 
 static void mtk_ovl_layer_on(struct mtk_ddp_comp *comp, unsigned int idx)
