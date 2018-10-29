@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "f5cb8194_251eb9ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2018-10-29T08:57:24Z",
+      "side": 1,
+      "message": "In current graph config(use cases) list, lower resolutions are not used at all.\nFor most of use cases, 3280x2464 input is selected.\nI plan to adjust the llp values for all small resolutions, but it need extend the graph definition by a large range, so this patch did not change the values that vendor provide before.\n\nWhat do you think?",
+      "parentUuid": "4045514a_a1b25443",
+      "range": {
+        "startLine": 7,
+        "startChar": 41,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "52fbbf07f7a4accb13f5370f877fd7723276a7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3dde904_f79eae2b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
