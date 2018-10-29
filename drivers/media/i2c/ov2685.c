@@ -659,7 +659,6 @@ static int __maybe_unused ov2685_runtime_suspend(struct device *dev)
 static long ov2685_ioctl(struct v4l2_subdev *sd,
 	unsigned int cmd, void *arg)
 {
-    //void __user *argp = (void __user *)arg;
     int ret = 0;
     int *val=arg;
 
@@ -676,16 +675,7 @@ static long ov2685_ioctl(struct v4l2_subdev *sd,
 static long ov2685_compat_ioctl(struct v4l2_subdev *sd,
 	unsigned int cmd, unsigned long arg)
 {
-    //void __user *argp = (void __user *)arg;
-    int ret = 0;
-    int val = (int)arg;
-    switch (cmd) {
-        case VIDIOC_CAMERA_S_STREAM:
-            /* Start streaming on sensor */
-            ret = v4l2_subdev_call(sd, video, s_stream, val);
-        break;
-    }
-    return 0;
+	return ov2685_ioctl(sd, cmd, compat_ptr(arg));
 }
 
 static struct v4l2_subdev_core_ops ov2685_core_ops = {

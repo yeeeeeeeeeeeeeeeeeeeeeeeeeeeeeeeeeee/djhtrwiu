@@ -1061,6 +1061,7 @@ static int ov5695_s_stream(struct v4l2_subdev *sd, int on)
 	struct i2c_client *client = ov5695->client;
 	int ret = 0;
 
+	pr_err("ov5695 s_stream-(%d)\n", on);
 	mutex_lock(&ov5695->mutex);
 	on = !!on;
 	if (on == ov5695->streaming)
@@ -1256,14 +1257,12 @@ static int ov5695_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 static long ov5695_ioctl(struct v4l2_subdev *sd,
 	unsigned int cmd, void *arg)
 {
-    //void __user *argp = (void __user *)arg;
     int ret = 0;
     int *val=arg;
 
     switch (cmd) {
         case VIDIOC_CAMERA_S_STREAM:
             /* Start streaming on sensor */
-			pr_err("ov5695 s_stream\n");
             ret = v4l2_subdev_call(sd, video, s_stream, (*val));
         break;
     }
@@ -1273,25 +1272,16 @@ static long ov5695_ioctl(struct v4l2_subdev *sd,
 static long ov5695_compat_ioctl(struct v4l2_subdev *sd,
 	unsigned int cmd, unsigned long arg)
 {
-    //void __user *argp = (void __user *)arg;
-    int ret = 0;
-    int val = (int)arg;
-    switch (cmd) {
-        case VIDIOC_CAMERA_S_STREAM:
-            /* Start streaming on sensor */
-			pr_err("ov5695 s_stream compat\n");
-            ret = v4l2_subdev_call(sd, video, s_stream, val);
-        break;
-    }
-    return 0;
+	return ov5695_ioctl(sd, cmd, compat_ptr(arg));
 }
 
 static struct v4l2_subdev_core_ops ov5695_core_ops = {
-    .ioctl = ov5695_ioctl,
+	.ioctl = ov5695_ioctl,
 #ifdef CONFIG_COMPAT
-    .compat_ioctl32 = ov5695_compat_ioctl, //ov5695_compat_ioctl,
+	.compat_ioctl32 = ov5695_compat_ioctl,
 #endif
 };
+
 static const struct dev_pm_ops ov5695_pm_ops = {
 	SET_RUNTIME_PM_OPS(ov5695_runtime_suspend,
 			   ov5695_runtime_resume, NULL)

@@ -1049,27 +1049,7 @@ static long seninf_ioctl(struct v4l2_subdev *sd,
 static long seninf_compat_ioctl(struct v4l2_subdev *sd,
 								unsigned int cmd, unsigned long arg)
 {
-	struct seninf *priv = container_of(sd, struct seninf, subdev);
-	int ret = 0;
-	int val = (int)arg;
-
-	switch (cmd) {
-	case VIDIOC_SENINF_SET_CAMTGMUX:
-		/* set camtg mux */
-		setSeninfCamTGMuxCtrl(priv, val, (unsigned int)priv->muxSelect);
-		break;
-    case VIDIOC_SENINF_S_STREAM:
-        printk("@@v4l2 VIDIOC_S_STREAM compat %d\n",val);
-        /* Start streaming on sensor */
-        ret = v4l2_subdev_call(sd, video, s_stream, val);
-    	break;
-    case VIDIOC_SENINF_DEBUG:
-        printk("@@v4l2 VIDIOC_SENINF_DEBUG\n");
-        /* Start streaming on sensor */
-        seninf_debug(priv);
-    	break;
-	}
-	return ret;
+	return seninf_ioctl(sd, cmd, compat_ptr(arg));
 }
 
 static int seninf_set_fmt(struct v4l2_subdev *sd, struct v4l2_subdev_pad_config *cfg, struct v4l2_subdev_format *fmt)
@@ -1347,9 +1327,8 @@ static int seninf_probe(struct platform_device *pdev)
 	//priv->subdev.entity.num_backlinks = 0x33;
 	priv->pad.flags = MEDIA_PAD_FL_SOURCE;
 	ret = media_entity_pads_init(&priv->subdev.entity, 0, NULL);
-#endif
 	//priv->subdev.entity.name = (char *)"seninf-v4l2-subdev-entity";
-
+#endif
 	ret = v4l2_async_register_subdev(&priv->subdev);
 	if (ret < 0)
 		return ret;
