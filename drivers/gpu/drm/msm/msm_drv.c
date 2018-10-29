@@ -483,6 +483,14 @@ static int msm_drm_init(struct device *dev, struct drm_driver *drv)
 
 	drm_mode_config_init(ddev);
 
+	// frk
+	// Allow_fb_modifiers must be set before binding.  During binding
+	// dpu_plane_init calls drm_universal_plane_init.  It is in there that
+	// allow_fb_modifiers is needed.  But component_bind_all can not be delayed
+	// until kms->funcs->hw_init() is called.  One possible solution would
+	// be to move the allow_fb_modifiers setting into dpu_kms_init.
+	ddev->mode_config.allow_fb_modifiers = true;
+
 	/* Bind all our sub-components: */
 	ret = component_bind_all(dev, ddev);
 	if (ret)
