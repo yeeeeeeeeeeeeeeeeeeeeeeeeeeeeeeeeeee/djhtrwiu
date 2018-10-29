@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66e9f661_20dd96b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-29T07:26:03Z",
+      "side": 1,
+      "message": "The change seems to make fll_def/min smaller and llp larger.",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "52fbbf07f7a4accb13f5370f877fd7723276a7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3dde904_f79eae2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-29T07:26:03Z",
+      "side": 1,
+      "message": "I guess that would be \"line length\"?",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 23
+      },
+      "revId": "52fbbf07f7a4accb13f5370f877fd7723276a7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b68bd5b_4753c82d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-29T07:26:03Z",
+      "side": 1,
+      "message": "I\u0027d like to know the list of requirements.",
+      "revId": "52fbbf07f7a4accb13f5370f877fd7723276a7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
