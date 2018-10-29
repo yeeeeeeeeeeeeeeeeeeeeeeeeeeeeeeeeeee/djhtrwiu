@@ -443,7 +443,6 @@ static void socket_open_server(struct diag_socket_info *info)
 	struct msghdr msg = {0};
 	struct kvec iv = { &pkt, sizeof(pkt) };
 	int ret;
-	int sl = sizeof(sq);
 
 	if (!info || info->port_type != PORT_TYPE_SERVER)
 		return;
@@ -454,7 +453,7 @@ static void socket_open_server(struct diag_socket_info *info)
 		       info->name);
 		return;
 	}
-	ret = kernel_getsockname(info->hdl, (struct sockaddr *)&sq, &sl);
+	ret = kernel_getsockname(info->hdl, (struct sockaddr *)&sq);
 	if (ret < 0) {
 		pr_err("diag: In %s, getsockname failed %d\n", __func__,
 		       ret);
@@ -520,7 +519,7 @@ static void __socket_close_channel(struct diag_socket_info *info)
 	sock_release(info->hdl);
 	info->hdl = NULL;
 
-	cancel_work(&info->read_work);
+	cancel_work_sync(&info->read_work);
 	wake_up_interruptible(&info->read_wait_q);
 
 	spin_lock_irqsave(&info->lock, flags);
@@ -645,7 +644,6 @@ static void handle_ctrl_pkt(struct diag_socket_info *info, void *buf, int len)
 static int diag_socket_read(void *ctxt, unsigned char *buf, int buf_len)
 {
 	int err = 0;
-	int pkt_len = 0;
 	int read_len = 0;
 	int bytes_remaining = 0;
 	int total_recd = 0;
@@ -704,23 +702,12 @@ static int diag_socket_read(void *ctxt, unsigned char *buf, int buf_len)
 		iov.iov_len = bytes_remaining;
 		read_msg.msg_name = &src_addr;
 		read_msg.msg_namelen = sizeof(src_addr);
-
-		err = kernel_sock_ioctl(info->hdl, TIOCINQ,
-					(unsigned long)&pkt_len);
-		if (err || pkt_len < 0)
-			break;
-
-		if (pkt_len > bytes_remaining) {
-			buf_full = 1;
-			break;
-		}
-
 		spin_lock_irqsave(&info->lock, flags);
 		info->data_ready--;
 		spin_unlock_irqrestore(&info->lock, flags);
 
 		read_len = kernel_recvmsg(info->hdl, &read_msg, &iov, 1,
-					  pkt_len, MSG_DONTWAIT);
+					  bytes_remaining, MSG_DONTWAIT);
 		if (unlikely(read_len == -ENETRESET)) {
 			mutex_lock(channel_mutex);
 			diagfwd_channel_read_done(info->fwd_ctxt, buf, 0);
@@ -758,16 +745,18 @@ static int diag_socket_read(void *ctxt, unsigned char *buf, int buf_len)
 
 		if (read_len < 0) {
 			pr_err_ratelimited("diag: In %s, error receiving data, err: %d\n",
-					   __func__, pkt_len);
+					   __func__, read_len);
 			err = read_len;
 			goto fail;
 		}
 		temp += read_len;
 		total_recd += read_len;
 		bytes_remaining -= read_len;
+		buf_full = 1;
+		break;
 	} while (info->data_ready > 0);
 
-	if (buf_full || (info->type == TYPE_DATA && pkt_len))
+	if (buf_full)
 		err = queue_work(info->wq, &(info->read_work));
 
 	if (total_recd > 0) {

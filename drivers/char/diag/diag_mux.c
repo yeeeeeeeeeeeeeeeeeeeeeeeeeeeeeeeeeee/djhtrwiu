@@ -14,6 +14,7 @@
 #include <linux/init.h>
 #include <linux/uaccess.h>
 #include <linux/diagchar.h>
+#include <linux/kmemleak.h>
 #include <linux/sched.h>
 #include <linux/err.h>
 #include <linux/delay.h>
