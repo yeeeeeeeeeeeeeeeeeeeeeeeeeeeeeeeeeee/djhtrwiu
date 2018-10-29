@@ -539,11 +539,7 @@ static int auditd_set(struct pid *pid, u32 portid, struct net *net)
  */
 static void kauditd_printk_skb(struct sk_buff *skb)
 {
-	struct nlmsghdr *nlh = nlmsg_hdr(skb);
-	char *data = nlmsg_data(nlh);
 
-	if (nlh->nlmsg_type != AUDIT_EOE && printk_ratelimit())
-		pr_notice("type=%d %s\n", nlh->nlmsg_type, data);
 }
 
 /**
