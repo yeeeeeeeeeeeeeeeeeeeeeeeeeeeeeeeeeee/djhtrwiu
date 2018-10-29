@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "2ffcc939_ffaaaa24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2018-10-29T07:26:32Z",
+      "side": 1,
+      "message": "How about the smaller resolutions?",
+      "range": {
+        "startLine": 7,
+        "startChar": 41,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "52fbbf07f7a4accb13f5370f877fd7723276a7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3dde904_f79eae2b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
