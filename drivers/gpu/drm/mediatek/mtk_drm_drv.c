@@ -205,6 +205,7 @@ static const enum mtk_ddp_comp_id mt8183_mtk_ddp_main[] = {
 };
 
 static const enum mtk_ddp_comp_id mt8183_mtk_ddp_ext[] = {
+        DDP_COMPONENT_OVL1_2L,
 	DDP_COMPONENT_RDMA1,
 	DDP_COMPONENT_DPI0,
 };
