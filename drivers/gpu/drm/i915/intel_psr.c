@@ -388,6 +388,8 @@ static void hsw_activate_psr1(struct intel_dp *intel_dp)
 	 */
 	int idle_frames = max(6, dev_priv->vbt.psr.idle_frames);
 
+	DRM_DEBUG_KMS("@@ %s %d\n", __func__, __LINE__);
+
 	/* sink_sync_latency of 8 means source has to wait for more than 8
 	 * frames, we'll go with 9 frames for now
 	 */
@@ -671,6 +673,8 @@ intel_psr_disable_source(struct intel_dp *intel_dp)
 	struct intel_digital_port *intel_dig_port = dp_to_dig_port(intel_dp);
 	struct drm_device *dev = intel_dig_port->base.base.dev;
 	struct drm_i915_private *dev_priv = to_i915(dev);
+
+	DRM_DEBUG_KMS("@@ %s %d\n", __func__, __LINE__);
 
 	if (dev_priv->psr.active) {
 		i915_reg_t psr_status;
