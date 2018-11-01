@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffe9cbf6_b5c97098",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2018-11-01T21:35:31Z",
+      "side": 1,
+      "message": "s/configs/config",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "480dbedb91feacb9b5742c4a0ba22ed25edffca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af8e8131_03275c90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2018-11-01T21:35:31Z",
+      "side": 1,
+      "message": "BUG\u003d\nTEST\u003d",
+      "revId": "480dbedb91feacb9b5742c4a0ba22ed25edffca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
