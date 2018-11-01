@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2ba43c4_e8974e7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-11-01T15:20:12Z",
+      "side": 1,
+      "message": "Drop the full stop on patch subjects.",
+      "range": {
+        "startLine": 7,
+        "startChar": 56,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "4384f679d543333b7732ddadccfd696bbf504a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf90ca80_18274f90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-11-01T15:20:12Z",
+      "side": 1,
+      "message": "But the pulls are removed, so this output is wrong? Can you add more words about _why_ removing the pulls helps and what is being fixed?",
+      "revId": "4384f679d543333b7732ddadccfd696bbf504a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3897dc08_9863ba8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-11-01T15:20:12Z",
+      "side": 1,
+      "message": "Add a BUG\u003d and TEST\u003d here please.",
+      "revId": "4384f679d543333b7732ddadccfd696bbf504a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0449cf3d_fb9b39d7",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2018-11-01T15:20:12Z",
+      "side": 1,
+      "message": "Why capitalized?",
+      "range": {
+        "startLine": 793,
+        "startChar": 10,
+        "endLine": 793,
+        "endChar": 15
+      },
+      "revId": "4384f679d543333b7732ddadccfd696bbf504a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
