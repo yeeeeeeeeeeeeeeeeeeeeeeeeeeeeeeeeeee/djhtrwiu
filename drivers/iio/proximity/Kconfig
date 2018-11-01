@@ -99,6 +99,20 @@ config SX9310
 	  To compile this driver as a module, choose M here: the
 	  module will be called sx9310.
 
+config SX932X
+	tristate "sx932x Semtech proximity sensor"
+	select IIO_BUFFER
+	select IIO_TRIGGERED_BUFFER
+	select REGMAP_I2C
+	depends on I2C
+	help
+	  Say Y here to build a driver for Semtech's sx932x capacitive
+	  proximity/button sensor. This driver supports Semtech's
+	  sx9320, sx9321 and sx9324 sensors.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called sx932x.
+
 config SX9500
 	tristate "SX9500 Semtech proximity sensor"
 	select IIO_BUFFER
