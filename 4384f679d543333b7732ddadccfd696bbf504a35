@@ -59,6 +59,29 @@
     },
     {
       "key": {
+        "uuid": "5ac623db_4273e4ce",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2018-11-01T21:18:59Z",
+      "side": 1,
+      "message": "This isn\u0027t actually a property that exists.  Presumably this statement has the same effect as:\n\n  bias-supercalifragilisticexpialidocious;\n\n...which is to say that it won\u0027t do anything to the bias and it will leave the bias the same as it was left by the BIOS.\n\nSo now the question is: how did the BIOS leave this?\n\nTry:\n\n  cd /sys/kernel/debug/pinctrl/3400000.pinctrl\n  grep \u0027gpio4[5-8]\u0027 pinconf-groups\n\nWithout your patch:\n\n  45 (gpio45): input bias pull up, output drive strength (2 mA), input enabled\n  46 (gpio46): input bias disabled, output drive strength (2 mA), input enabled\n  47 (gpio47): input bias disabled, output drive strength (2 mA), input enabled\n  48 (gpio48): input bias pull up, output drive strength (2 mA), input enabled\n\nWith your patch:\n\n  45 (gpio45): input bias pull down, output drive strength (2 mA), input enabled\n  46 (gpio46): input bias pull down, output drive strength (2 mA), input enabled\n  47 (gpio47): input bias pull up, output drive strength (2 mA), input enabled\n  48 (gpio48): input bias pull down, output drive strength (2 mA), input enabled\n\nSo your patch is not doing what it says it\u0027s doing.  I won\u0027t say that your patch isn\u0027t not doing anything.  It is.  ...it\u0027s just not doing what you think.",
+      "range": {
+        "startLine": 789,
+        "startChar": 2,
+        "endLine": 789,
+        "endChar": 15
+      },
+      "revId": "4384f679d543333b7732ddadccfd696bbf504a35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0449cf3d_fb9b39d7",
         "filename": "arch/arm64/boot/dts/qcom/sdm845-cheza.dtsi",
         "patchSetId": 1
