@@ -56,6 +56,7 @@
 
 /* Controller states */
 #define STATE_IN_BAND_SLEEP_ENABLED	1
+#define STATE_DISCARD_RX		2
 
 #define IBS_WAKE_RETRANS_TIMEOUT_MS	100
 #define IBS_TX_IDLE_TIMEOUT_MS		2000
@@ -903,6 +904,9 @@ static int qca_recv(struct hci_uart *hu, const void *data, int count)
 	if (!test_bit(HCI_UART_REGISTERED, &hu->flags))
 		return -EUNATCH;
 
+	if (test_bit(STATE_DISCARD_RX, &qca->flags))
+		return 0;
+
 	qca->rx_skb = h4_recv_buf(hu->hdev, qca->rx_skb, data, count,
 				  qca_recv_pkts, ARRAY_SIZE(qca_recv_pkts));
 	if (IS_ERR(qca->rx_skb)) {
@@ -1193,8 +1197,15 @@ static int qca_setup(struct hci_uart *hu)
 		 * setup for every hci up.
 		 */
 		set_bit(HCI_QUIRK_NON_PERSISTENT_SETUP, &hdev->quirks);
+
+		/* Discard garbage on Rx during initialization */
+		set_bit(STATE_DISCARD_RX, &qca->flags);
+
 		hu->hdev->shutdown = qca_power_off;
 		ret = qca_wcn3990_init(hu);
+
+		/* Re-enable Rx */
+		clear_bit(STATE_DISCARD_RX, &qca->flags);
 		if (ret)
 			return ret;
 
@@ -1209,9 +1220,14 @@ static int qca_setup(struct hci_uart *hu)
 	/* Setup user speed if needed */
 	speed = qca_get_speed(hu, QCA_OPER_SPEED);
 	if (speed) {
+		/* Discard garbage on Rx during baud rate change */
+		set_bit(STATE_DISCARD_RX, &qca->flags);
+
 		ret = qca_set_speed(hu, QCA_OPER_SPEED);
 		if (ret)
 			return ret;
+
+		clear_bit(STATE_DISCARD_RX, &qca->flags);
 
 		qca_baudrate = qca_get_baudrate_value(speed);
 	}
@@ -1274,8 +1290,12 @@ static const struct qca_vreg_data qca_soc_data = {
 
 static void qca_power_shutdown(struct hci_uart *hu)
 {
+	struct qca_data *qca = hu->priv;
 	struct serdev_device *serdev = hu->serdev;
 	unsigned char cmd = QCA_WCN3990_POWEROFF_PULSE;
+
+	/* Discard garbage on Rx after powering down the chip */
+	set_bit(STATE_DISCARD_RX, &qca->flags);
 
 	host_set_baudrate(hu, 2400);
 	hci_uart_set_flow_control(hu, true);
