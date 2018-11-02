@@ -131,18 +131,20 @@ void mtk_dither_set(struct mtk_ddp_comp *comp, unsigned int bpc,
 		return;
 
 	if (bpc >= MTK_MIN_BPC) {
-		writel(0, comp->regs + DISP_DITHER_5);
-		writel(0, comp->regs + DISP_DITHER_7);
-		writel(DITHER_LSB_ERR_SHIFT_R(MTK_MAX_BPC - bpc) |
-		       DITHER_ADD_LSHIFT_R(MTK_MAX_BPC - bpc) |
-		       DITHER_NEW_BIT_MODE,
-		       comp->regs + DISP_DITHER_15);
-		writel(DITHER_LSB_ERR_SHIFT_B(MTK_MAX_BPC - bpc) |
-		       DITHER_ADD_LSHIFT_B(MTK_MAX_BPC - bpc) |
-		       DITHER_LSB_ERR_SHIFT_G(MTK_MAX_BPC - bpc) |
-		       DITHER_ADD_LSHIFT_G(MTK_MAX_BPC - bpc),
-		       comp->regs + DISP_DITHER_16);
-		writel(DISP_DITHERING, comp->regs + CFG);
+		mtk_ddp_write(handle, 0, comp, DISP_DITHER_5);
+		mtk_ddp_write(handle, 0, comp, DISP_DITHER_7);
+		mtk_ddp_write(handle,
+			       DITHER_LSB_ERR_SHIFT_R(MTK_MAX_BPC - bpc) |
+			       DITHER_ADD_LSHIFT_R(MTK_MAX_BPC - bpc) |
+			       DITHER_NEW_BIT_MODE,
+			       comp, DISP_DITHER_15);
+		mtk_ddp_write(handle,
+			       DITHER_LSB_ERR_SHIFT_B(MTK_MAX_BPC - bpc) |
+			       DITHER_ADD_LSHIFT_B(MTK_MAX_BPC - bpc) |
+			       DITHER_LSB_ERR_SHIFT_G(MTK_MAX_BPC - bpc) |
+			       DITHER_ADD_LSHIFT_G(MTK_MAX_BPC - bpc),
+			       comp, DISP_DITHER_16);
+		mtk_ddp_write(handle, DISP_DITHERING, comp, CFG);
 	}
 }
 
@@ -150,114 +152,112 @@ static void mtk_od_config(struct mtk_ddp_comp *comp, unsigned int w,
 			  unsigned int h, unsigned int vrefresh,
 			  unsigned int bpc, void *handle)
 {
-	writel(w << 16 | h, comp->regs + DISP_OD_SIZE);
-	writel(OD_RELAYMODE, comp->regs + DISP_OD_CFG);
+	mtk_ddp_write(handle, w << 16 | h, comp, DISP_OD_SIZE);
+	mtk_ddp_write(handle, OD_RELAYMODE, comp, DISP_OD_CFG);
 	mtk_dither_set(comp, bpc, DISP_OD_CFG, handle);
 }
 
 static void mtk_od_start(struct mtk_ddp_comp *comp,
 			  void *handle)
 {
-	writel(1, comp->regs + DISP_OD_EN);
+	mtk_ddp_write(handle, 1, comp, DISP_OD_EN);
 }
 
 static void mtk_ufoe_start(struct mtk_ddp_comp *comp,
 			    void *handle)
 {
-	writel(UFO_BYPASS, comp->regs + DISP_REG_UFO_START);
+	mtk_ddp_write(handle, UFO_BYPASS, comp, DISP_REG_UFO_START);
 }
 
 static void mtk_aal_config(struct mtk_ddp_comp *comp, unsigned int w,
 			   unsigned int h, unsigned int vrefresh,
 			   unsigned int bpc, void *handle)
 {
-	writel(h << 16 | w, comp->regs + DISP_AAL_SIZE);
+	mtk_ddp_write(handle, h << 16 | w, comp, DISP_AAL_SIZE);
 }
 
 static void mtk_aal_start(struct mtk_ddp_comp *comp, void *handle)
 {
-	writel(AAL_EN, comp->regs + DISP_AAL_EN);
+	mtk_ddp_write(handle, AAL_EN, comp, DISP_AAL_EN);
 }
 
 static void mtk_aal_stop(struct mtk_ddp_comp *comp, void *handle)
 {
-	writel_relaxed(0x0, comp->regs + DISP_AAL_EN);
+	mtk_ddp_write_relaxed(handle, 0x0, comp, DISP_AAL_EN);
 }
 
 static void mtk_ccorr_config(struct mtk_ddp_comp *comp, unsigned int w,
 			     unsigned int h, unsigned int vrefresh,
 			     unsigned int bpc, void *handle)
 {
-	writel(h << 16 | w, comp->regs + DISP_CCORR_SIZE);
-	writel(CCORR_RELAY_MODE, comp->regs + DISP_CCORR_CFG);
+	mtk_ddp_write(handle, h << 16 | w, comp, DISP_CCORR_SIZE);
+	mtk_ddp_write(handle, CCORR_RELAY_MODE, comp, DISP_CCORR_CFG);
 }
 
 static void mtk_ccorr_start(struct mtk_ddp_comp *comp, void *handle)
 {
-	writel(CCORR_EN, comp->regs + DISP_CCORR_EN);
+	mtk_ddp_write(handle, CCORR_EN, comp, DISP_CCORR_EN);
 }
 
 static void mtk_ccorr_stop(struct mtk_ddp_comp *comp, void *handle)
 {
-	writel_relaxed(0x0, comp->regs + DISP_CCORR_EN);
+	mtk_ddp_write(handle, 0x0, comp, DISP_CCORR_EN);
 }
 
 static void mtk_dither_config(struct mtk_ddp_comp *comp, unsigned int w,
 			      unsigned int h, unsigned int vrefresh,
 			      unsigned int bpc, void *handle)
 {
-	writel(h << 16 | w, comp->regs + DISP_DITHER_SIZE);
-	writel(DITHER_RELAY_MODE, comp->regs + DISP_DITHER_CFG);
+	mtk_ddp_write(handle, h << 16 | w, comp, DISP_DITHER_SIZE);
+	mtk_ddp_write(handle, DITHER_RELAY_MODE, comp, DISP_DITHER_CFG);
 }
 
 static void mtk_dither_start(struct mtk_ddp_comp *comp, void *handle)
 {
-	writel(DITHER_EN, comp->regs + DISP_DITHER_EN);
+	mtk_ddp_write(handle, DITHER_EN, comp, DISP_DITHER_EN);
 }
 
 static void mtk_dither_stop(struct mtk_ddp_comp *comp, void *handle)
 {
-	writel_relaxed(0x0, comp->regs + DISP_DITHER_EN);
+	mtk_ddp_write(handle, 0x0, comp, DISP_DITHER_EN);
 }
 
 static void mtk_gamma_config(struct mtk_ddp_comp *comp, unsigned int w,
 			     unsigned int h, unsigned int vrefresh,
 			     unsigned int bpc, void *handle)
 {
-	writel(h << 16 | w, comp->regs + DISP_GAMMA_SIZE);
+	mtk_ddp_write(handle, h << 16 | w, comp, DISP_GAMMA_SIZE);
 	mtk_dither_set(comp, bpc, DISP_GAMMA_CFG, handle);
 }
 
 static void mtk_gamma_start(struct mtk_ddp_comp *comp, void *handle)
 {
-	writel(GAMMA_EN, comp->regs  + DISP_GAMMA_EN);
+	mtk_ddp_write(handle, GAMMA_EN, comp, DISP_GAMMA_EN);
 }
 
 static void mtk_gamma_stop(struct mtk_ddp_comp *comp, void *handle)
 {
-	writel_relaxed(0x0, comp->regs  + DISP_GAMMA_EN);
+	mtk_ddp_write_relaxed(handle, 0x0, comp, DISP_GAMMA_EN);
 }
 
 static void mtk_gamma_set(struct mtk_ddp_comp *comp,
 			  struct drm_crtc_state *state,
 			  void *handle)
 {
-	unsigned int i, reg;
+	unsigned int i;
 	struct drm_color_lut *lut;
-	void __iomem *lut_base;
 	u32 word;
 
 	if (state->gamma_lut) {
-		reg = readl(comp->regs + DISP_GAMMA_CFG);
-		reg = reg | GAMMA_LUT_EN;
-		writel(reg, comp->regs + DISP_GAMMA_CFG);
-		lut_base = comp->regs + DISP_GAMMA_LUT;
+		mtk_ddp_write_mask(handle, GAMMA_LUT_EN, comp,
+				    DISP_GAMMA_CFG, GAMMA_LUT_EN);
 		lut = (struct drm_color_lut *)state->gamma_lut->data;
 		for (i = 0; i < MTK_LUT_SIZE; i++) {
 			word = (((lut[i].red >> 6) & LUT_10BIT_MASK) << 20) +
 				(((lut[i].green >> 6) & LUT_10BIT_MASK) << 10) +
 				((lut[i].blue >> 6) & LUT_10BIT_MASK);
-			writel(word, (lut_base + i * 4));
+			mtk_ddp_write(handle, word, comp,
+				       (DISP_GAMMA_LUT + i * 4));
 		}
 	}
 }
