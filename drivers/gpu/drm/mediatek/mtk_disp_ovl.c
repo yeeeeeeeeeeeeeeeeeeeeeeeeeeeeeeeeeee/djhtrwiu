@@ -119,12 +119,12 @@ static void mtk_ovl_disable_vblank(struct mtk_ddp_comp *comp,
 
 static void mtk_ovl_start(struct mtk_ddp_comp *comp, void *handle)
 {
-	writel_relaxed(0x1, comp->regs + DISP_REG_OVL_EN);
+	mtk_ddp_write_relaxed(handle, 0x1, comp, DISP_REG_OVL_EN);
 }
 
 static void mtk_ovl_stop(struct mtk_ddp_comp *comp, void *handle)
 {
-	writel_relaxed(0x0, comp->regs + DISP_REG_OVL_EN);
+	mtk_ddp_write_relaxed(handle, 0x0, comp, DISP_REG_OVL_EN);
 }
 
 static void mtk_ovl_config(struct mtk_ddp_comp *comp, unsigned int w,
@@ -132,11 +132,12 @@ static void mtk_ovl_config(struct mtk_ddp_comp *comp, unsigned int w,
 			   unsigned int bpc, void *handle)
 {
 	if (w != 0 && h != 0)
-		writel_relaxed(h << 16 | w, comp->regs + DISP_REG_OVL_ROI_SIZE);
-	writel_relaxed(0x0, comp->regs + DISP_REG_OVL_ROI_BGCLR);
+		mtk_ddp_write_relaxed(handle, h << 16 | w, comp,
+		                      DISP_REG_OVL_ROI_SIZE);
+	mtk_ddp_write_relaxed(handle, 0x0, comp, DISP_REG_OVL_ROI_BGCLR);
 
-	writel(0x1, comp->regs + DISP_REG_OVL_RST);
-	writel(0x0, comp->regs + DISP_REG_OVL_RST);
+	mtk_ddp_write(handle, 0x1, comp, DISP_REG_OVL_RST);
+	mtk_ddp_write(handle, 0x0, comp, DISP_REG_OVL_RST);
 }
 
 static unsigned int mtk_ovl_layer_nr(struct mtk_ddp_comp *comp, void *handle)
@@ -151,39 +152,33 @@ static unsigned int mtk_ovl_layer_nr(struct mtk_ddp_comp *comp, void *handle)
 static void mtk_ovl_layer_on(struct mtk_ddp_comp *comp, unsigned int idx,
 			     void *handle)
 {
-	unsigned int reg;
 	unsigned int gmc_thrshd_l;
 	unsigned int gmc_thrshd_h;
+        unsigned int gmc_value;
 	struct mtk_disp_ovl *ovl = comp_to_ovl(comp);
 
-	writel(0x1, comp->regs + DISP_REG_OVL_RDMA_CTRL(idx));
+	mtk_ddp_write(handle, 0x1, comp, DISP_REG_OVL_RDMA_CTRL(idx));
+
 	gmc_thrshd_l = GMC_THRESHOLD_LOW >>
 		      (GMC_THRESHOLD_BITS - ovl->data->gmc_bits);
 	gmc_thrshd_h = GMC_THRESHOLD_HIGH >>
 		      (GMC_THRESHOLD_BITS - ovl->data->gmc_bits);
 	if (ovl->data->gmc_bits == 10)
-		writel(gmc_thrshd_h | gmc_thrshd_h << 16,
-		       comp->regs + DISP_REG_OVL_RDMA_GMC(idx));
+                gmc_value = gmc_thrshd_h | gmc_thrshd_h << 16;
 	else
-		writel(gmc_thrshd_l | gmc_thrshd_l << 8 |
-		       gmc_thrshd_h << 16 | gmc_thrshd_h << 24,
-		       comp->regs + DISP_REG_OVL_RDMA_GMC(idx));
+                gmc_value = gmc_thrshd_l | gmc_thrshd_l << 8 |
+                            gmc_thrshd_h << 16 | gmc_thrshd_h << 24;
+        mtk_ddp_write(handle, gmc_value, comp, DISP_REG_OVL_RDMA_GMC(idx));
 
-	reg = readl(comp->regs + DISP_REG_OVL_SRC_CON);
-	reg = reg | BIT(idx);
-	writel(reg, comp->regs + DISP_REG_OVL_SRC_CON);
+	mtk_ddp_write_mask(handle, BIT(idx), comp, DISP_REG_OVL_SRC_CON,
+                           BIT(idx));
 }
 
 static void mtk_ovl_layer_off(struct mtk_ddp_comp *comp, unsigned int idx,
 			      void *handle)
 {
-	unsigned int reg;
-
-	reg = readl(comp->regs + DISP_REG_OVL_SRC_CON);
-	reg = reg & ~BIT(idx);
-	writel(reg, comp->regs + DISP_REG_OVL_SRC_CON);
-
-	writel(0x0, comp->regs + DISP_REG_OVL_RDMA_CTRL(idx));
+	mtk_ddp_write_mask(handle, 0, comp, DISP_REG_OVL_SRC_CON, BIT(idx));
+	mtk_ddp_write(handle, 0, comp, DISP_REG_OVL_RDMA_CTRL(idx));
 }
 
 static unsigned int ovl_fmt_convert(struct mtk_disp_ovl *ovl, unsigned int fmt)
@@ -237,11 +232,12 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	if (idx != 0)
 		con |= OVL_CON_AEN | OVL_CON_ALPHA;
 
-	writel_relaxed(con, comp->regs + DISP_REG_OVL_CON(idx));
-	writel_relaxed(pitch, comp->regs + DISP_REG_OVL_PITCH(idx));
-	writel_relaxed(src_size, comp->regs + DISP_REG_OVL_SRC_SIZE(idx));
-	writel_relaxed(offset, comp->regs + DISP_REG_OVL_OFFSET(idx));
-	writel_relaxed(addr, comp->regs + DISP_REG_OVL_ADDR(ovl, idx));
+	mtk_ddp_write_relaxed(handle, con, comp, DISP_REG_OVL_CON(idx));
+	mtk_ddp_write_relaxed(handle, pitch, comp, DISP_REG_OVL_PITCH(idx));
+	mtk_ddp_write_relaxed(handle, src_size, comp,
+                              DISP_REG_OVL_SRC_SIZE(idx));
+	mtk_ddp_write_relaxed(handle, offset, comp, DISP_REG_OVL_OFFSET(idx));
+	mtk_ddp_write_relaxed(handle, addr, comp, DISP_REG_OVL_ADDR(ovl, idx));
 
 	if (pending->enable)
 		mtk_ovl_layer_on(comp, idx, handle);
