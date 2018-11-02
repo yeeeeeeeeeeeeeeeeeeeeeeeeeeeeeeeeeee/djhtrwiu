@@ -109,13 +109,14 @@ static void mtk_rdma_disable_vblank(struct mtk_ddp_comp *comp,
 
 static void mtk_rdma_start(struct mtk_ddp_comp *comp, void *handle)
 {
-	rdma_update_bits(comp, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN,
-			 RDMA_ENGINE_EN);
+	mtk_ddp_write_mask(handle, RDMA_ENGINE_EN, comp,
+                           DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN);
 }
 
 static void mtk_rdma_stop(struct mtk_ddp_comp *comp, void *handle)
 {
-	rdma_update_bits(comp, DISP_REG_RDMA_GLOBAL_CON, RDMA_ENGINE_EN, 0);
+	mtk_ddp_write_mask(handle, 0, comp, DISP_REG_RDMA_GLOBAL_CON,
+                           RDMA_ENGINE_EN);
 }
 
 static void mtk_rdma_config(struct mtk_ddp_comp *comp, unsigned int width,
@@ -127,8 +128,10 @@ static void mtk_rdma_config(struct mtk_ddp_comp *comp, unsigned int width,
 	unsigned int rdma_fifo_size;
 	struct mtk_disp_rdma *rdma = comp_to_rdma(comp);
 
-	rdma_update_bits(comp, DISP_REG_RDMA_SIZE_CON_0, 0xfff, width);
-	rdma_update_bits(comp, DISP_REG_RDMA_SIZE_CON_1, 0xfffff, height);
+	mtk_ddp_write_mask(handle, width, comp, DISP_REG_RDMA_SIZE_CON_0,
+                           0xfff);
+	mtk_ddp_write_mask(handle, height, comp, DISP_REG_RDMA_SIZE_CON_1,
+                           0xfffff);
 
 	if (comp->id == DDP_COMPONENT_RDMA1)
 		rdma_fifo_size = RDMA_FIFO_SIZE1(rdma);
@@ -149,7 +152,7 @@ static void mtk_rdma_config(struct mtk_ddp_comp *comp, unsigned int width,
 	reg = RDMA_FIFO_UNDERFLOW_EN |
 	      RDMA_FIFO_PSEUDO_SIZE(rdma_fifo_size) |
 	      RDMA_OUTPUT_VALID_FIFO_THRESHOLD(threshold);
-	writel(reg, comp->regs + DISP_REG_RDMA_FIFO_CON);
+	mtk_ddp_write(handle, reg, comp, DISP_REG_RDMA_FIFO_CON);
 }
 
 static const struct mtk_ddp_comp_funcs mtk_disp_rdma_funcs = {
