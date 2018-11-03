@@ -1,0 +1,518 @@
+From 52fb6d19d5615af2c59f443c40ba3b2328f412af Mon Sep 17 00:00:00 2001
+From: Tao Wu <lepton@google.com>
+Date: Tue, 6 Nov 2018 21:41:19 -0800
+Subject: [PATCH] Render node forwarding, qemu part.
+
+---
+ accel/kvm/kvm-all.c |  17 ++
+ forwarder.h         |  31 ++++
+ vl.c                | 406 ++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 454 insertions(+)
+ create mode 100644 forwarder.h
+
+diff --git a/accel/kvm/kvm-all.c b/accel/kvm/kvm-all.c
+index eb7db92a5e..f430d45d97 100644
+--- a/accel/kvm/kvm-all.c
++++ b/accel/kvm/kvm-all.c
+@@ -256,6 +256,23 @@ int kvm_physical_memory_addr_from_host(KVMState *s, void *ram,
+     return 0;
+ }
+ 
++
++extern int add_guest_memory(void* ptr, unsigned long guest_phy_start,  size_t size);
++
++int add_guest_memory(void* ptr, unsigned long guest_phys_addr, size_t size) {
++    KVMState *s = kvm_state;
++    struct kvm_userspace_memory_region mem;
++    int ret;
++    //FIXME 100
++    mem.slot = 100;
++    mem.guest_phys_addr = guest_phys_addr;
++    mem.memory_size = size;
++    mem.userspace_addr = (uint64_t)ptr;
++    mem.flags = 0;
++    ret = kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem);
++    return ret;
++}
++
+ static int kvm_set_user_memory_region(KVMMemoryListener *kml, KVMSlot *slot, bool new)
+ {
+     KVMState *s = kvm_state;
+diff --git a/forwarder.h b/forwarder.h
+new file mode 100644
+index 0000000000..f559347a61
+--- /dev/null
++++ b/forwarder.h
+@@ -0,0 +1,31 @@
++enum forward_call {
++  IOCTL,
++  MMAP,
++  HOSTFD,
++  MUNMAP,
++};
++
++struct mmap {
++  union {
++  unsigned long off;
++  unsigned long pfn;
++  unsigned long addr;
++  };
++  unsigned long size;
++};
++
++struct ioctl {
++  unsigned int cmd;
++  unsigned int len;
++  char arg[1024];
++};
++
++struct syscall_data {
++  int call;
++  int ret;
++  union {
++    struct ioctl ioctl;
++    struct mmap mmap;
++    struct mmap munmap;
++  };
++};
+diff --git a/vl.c b/vl.c
+index 16b913f9d5..181009a517 100644
+--- a/vl.c
++++ b/vl.c
+@@ -31,6 +31,10 @@
+ #include "qemu/uuid.h"
+ #include "sysemu/seccomp.h"
+ 
++#include <sys/ioctl.h>
++#include <libdrm/drm.h>
++#include <libdrm/i915_drm.h>
++
+ #ifdef CONFIG_SDL
+ #if defined(__APPLE__) || defined(main)
+ #include <SDL.h>
+@@ -131,6 +135,8 @@ int main(int argc, char **argv)
+ #include "qapi/qmp/qerror.h"
+ #include "sysemu/iothread.h"
+ 
++#include "forwarder.h"
++
+ #define MAX_VIRTIO_CONSOLES 1
+ 
+ static const char *data_dir[16];
+@@ -2783,6 +2789,405 @@ static bool object_create_delayed(const char *type)
+ }
+ 
+ 
++extern int add_guest_memory(void* ptr, unsigned long guest_phys_start, size_t size);
++
++
++#include <sys/socket.h>
++#include <linux/vm_sockets.h>
++
++QemuThread  vsock_t;
++
++struct forwarder {
++  void* base;
++  int dev;
++  int socket;
++  QemuThread thread;
++};
++
++#define PORT 30000
++
++static int update_next_ptr(uint64_t* usr, unsigned int usr_len,
++			   uint64_t* ptr[], uint64_t orig[], int i,
++			   char * stack, size_t len, char** end, int count) {
++	orig[i] = *usr;
++	ptr[i] =  usr;
++	if (i >= count) return -1;
++	if (*end + sizeof(unsigned int) + usr_len > stack + len) {
++		return -1;
++	}
++	*(unsigned int *)*end = usr_len;
++	(*end) += sizeof(unsigned int);
++	*usr = (uint64_t) (*end);
++	(*end) += usr_len;
++	return 0;
++}
++
++// Start form 8G, size 4G. Big enough?
++static void* host_start;
++static const unsigned long guest_phy_start = (2UL << 32);
++static const unsigned long guest_phy_size  = (1UL << 32);
++
++static unsigned long alloc_guest_phy_addr(unsigned long size)
++{
++	static unsigned long current = 0;
++	if (size % 4096) {
++		fprintf(stderr, "not page aligned\n");
++		return 0;
++	}
++	if (current  + size > guest_phy_size) {
++		fprintf(stderr, "no enough address space\n");
++		return 0;
++	}
++	unsigned long ret = guest_phy_start + current;
++	current += size;
++	return ret;
++}
++
++static int fix_mmap(struct ioctl* ioctl) {
++	struct drm_i915_gem_mmap* mp;
++	unsigned long guest_phy_addr;
++	void * target, * ptr;
++	struct drm_prime_handle* h = (struct drm_prime_handle *)ioctl->arg;
++	switch(ioctl->cmd) {
++	case DRM_IOCTL_PRIME_FD_TO_HANDLE:
++		h->fd = *(int *)(h+1);
++		return 0;
++	case DRM_IOCTL_I915_GEM_MMAP:
++	mp = (struct drm_i915_gem_mmap *)ioctl->arg;
++	guest_phy_addr = alloc_guest_phy_addr(mp->size);
++	if (!guest_phy_addr)
++		return -1;
++	target = host_start + guest_phy_addr - guest_phy_start;
++	ptr = mremap((void *)mp->addr_ptr, mp->size, mp->size,
++			MREMAP_FIXED|MREMAP_MAYMOVE, target);
++	if (ptr != target) {
++		fprintf(stderr, "%p %p\n", ptr, target);
++		perror("can't remap");
++		return -1;
++	}
++	fprintf(stderr, "mmap to guest phy %lx\n", guest_phy_addr);
++	mp->addr_ptr = guest_phy_addr;
++	return 0;
++	}
++	return 0;
++}
++
++static int deep_copy(unsigned int cmd, char* stack, size_t len,
++		     uint64_t * ptr[], uint64_t orig[], unsigned int* count) {
++	int i = 0, k = 0;
++	struct syscall_data *data = (struct syscall_data *) stack;
++	struct drm_version* drm_version;
++        struct drm_i915_getparam* drm_i915_getparam;
++	struct drm_i915_gem_execbuffer2* eb;
++	struct drm_i915_gem_exec_object2* eo;
++	struct drm_prime_handle* h;
++	char * end;
++	switch (data->ioctl.cmd) {
++		case DRM_IOCTL_PRIME_FD_TO_HANDLE:
++			h = (struct drm_prime_handle*) data->ioctl.arg;
++			*(int *)(h+1) = h->fd;
++			h->fd = h->handle;
++			break;
++		case DRM_IOCTL_VERSION:
++			drm_version = (struct drm_version *)data->ioctl.arg;
++			end = data->ioctl.arg  + sizeof(*drm_version);
++			if (update_next_ptr((uint64_t *)&drm_version->name,
++					    drm_version->name_len,
++					    ptr, orig, i++, stack, len, &end,
++					    *count))
++				return -1;
++			if (update_next_ptr((uint64_t *)&drm_version->date,
++					    drm_version->date_len,
++					    ptr, orig, i++, stack, len, &end,
++					    *count))
++				return -1;
++			if (update_next_ptr((uint64_t *)&drm_version->desc,
++					    drm_version->desc_len,
++					    ptr, orig, i++, stack, len, &end,
++					    *count))
++				return -1;
++			*count = i;
++			return (end - data->ioctl.arg);
++		case DRM_IOCTL_I915_GETPARAM:
++			drm_i915_getparam = (struct drm_i915_getparam
++					     *)data->ioctl.arg;
++			end = data->ioctl.arg + sizeof(*drm_i915_getparam);
++			if (update_next_ptr((uint64_t* )&drm_i915_getparam->value,
++					    sizeof(int),
++					    ptr, orig, i++, stack, len, &end,
++					    *count))
++				return -1;
++			*count = i;
++			return (end - data->ioctl.arg);
++		case DRM_IOCTL_I915_GEM_EXECBUFFER2:
++			eb = (struct drm_i915_gem_execbuffer2*)data->ioctl.arg;
++			end = data->ioctl.arg + sizeof(*eb);
++			if (eb->buffer_count) {
++				if (update_next_ptr((uint64_t *)&eb->buffers_ptr, eb->buffer_count*sizeof(*eo),
++					    ptr, orig, i++, stack, len, &end,
++					    *count))
++					return -1;
++				eo = (struct drm_i915_gem_exec_object2*)eb->buffers_ptr;
++				for(k = 0; k < eb->buffer_count; k++, eo++) {
++			 		if (update_next_ptr((uint64_t *)&eo->relocs_ptr,
++					     eo->relocation_count*sizeof(
++						struct drm_i915_gem_relocation_entry),
++					     ptr, orig, i++,  stack, len, &end,
++					     *count))
++						return -1;
++				}
++			}
++			if (eb->num_cliprects) {
++				if (update_next_ptr((uint64_t *)&eb->cliprects_ptr,
++						    eb->num_cliprects *
++						    sizeof(uint64_t),
++						    ptr, orig, i++, stack,
++						    len, &end, *count))
++					return -1;
++			}
++			if (end != data->ioctl.arg + data->ioctl.len) {
++				fprintf(stderr, "why doesn't match");
++				return -1;
++			}
++			*count = i;
++			return data->ioctl.len;
++
++	}
++	*count = 0;
++	return data->ioctl.len;
++}
++
++static void* vsock_forward(void* arg)
++{
++	struct forwarder* f = arg;
++	int dev  = f->dev, fd;
++	int socket = f->socket;
++	int ret, tow, i, size;
++	char stack[2048];
++	struct syscall_data*  data = (struct syscall_data *)stack;
++	void * target;
++	ret = read(socket, &fd, sizeof(fd));
++	if (ret != sizeof(fd)) {
++		fprintf(stderr, "init read error %d\n", ret);
++		close(dev);
++		close(socket);
++		return NULL;
++	}
++	if (fd >= 0) {
++		//FIXME check if fd is valid.
++		close(dev);
++		dev = f->dev = fd;
++	}
++	ret = write(socket, "OK", 3);
++	if (ret != 3) {
++		printf("write error %d\n", ret);
++		close(dev);
++		close(socket);
++		return NULL;
++	}
++	for (;;) {
++	   ret = read(socket, data, sizeof(*data));
++	   if (ret < 4 || ret == sizeof(*data)) {
++	      printf("read error %d\n", ret);
++	      close(dev);
++	      close(socket);
++	      return NULL;
++	   }
++	   unsigned long guest_phy_addr;
++	   switch (data->call) {
++	   case MUNMAP:
++	     size = offsetof(struct syscall_data, munmap) +
++		     sizeof(data->munmap);
++             if (ret !=  size) {
++		printf("strange munmap len %d %d\n", ret, size);
++	        close(dev);
++	        close(socket);
++		return NULL;
++	     }
++	     if (data->munmap.addr < guest_phy_start  ||
++		 data->munmap.addr + data->munmap.size>= guest_phy_start + guest_phy_size) {
++		printf("strange munmap req %lx\n", data->munmap.addr);
++	        close(dev);
++	        close(socket);
++		return NULL;
++	     }
++	     target = data->munmap.addr - guest_phy_start + host_start;
++	     data->ret = munmap(target, data->munmap.size);
++	     size = offsetof(struct syscall_data, munmap);
++	     ret = write(socket, data, size);
++             if (ret !=  size) {
++		fprintf(stderr, "write munmap len %d\n", ret);
++	        close(dev);
++	        close(socket);
++		return NULL;
++	     }
++	     break;
++	   case HOSTFD:
++	     size = sizeof(size);
++             if (ret !=  size) {
++		printf("strange hostfd len %d %d\n", ret, size);
++	        close(dev);
++	        close(socket);
++		return NULL;
++	     }
++	     ret = write(socket, &dev, sizeof(dev));
++             if (ret !=  sizeof(dev)) {
++		fprintf(stderr, "write hostfd len %d\n", ret);
++	        close(dev);
++	        close(socket);
++		return NULL;
++	     }
++	     break;
++	   case MMAP:
++	     size = offsetof(struct syscall_data, mmap) + sizeof(data->mmap);
++	     if (ret != size) {
++	        printf("strange mmap len %d %d\n", ret, size);
++	        close(dev);
++	        close(socket);
++		return NULL;
++	     }
++	     data->ret = 0;
++	     guest_phy_addr = alloc_guest_phy_addr(data->mmap.size);
++	     if (!guest_phy_addr) {
++		data->ret = ENOMEM;
++	     } else {
++	       void * target = host_start + guest_phy_addr - guest_phy_start;
++	       void * ptr = mmap(target, data->mmap.size, PROT_WRITE|PROT_READ,
++				 MAP_SHARED|MAP_FIXED, dev, data->mmap.off);
++	       if (ptr != target) {
++		  if(errno == 0) {
++			  fprintf(stderr, "faint errno\n");
++			  errno = ENOMEM;
++		  }
++		  fprintf(stderr, "can't mmap to target\n");
++		  data->ret = errno;
++	       } else {
++		  data->mmap.pfn = guest_phy_addr >> 12;
++	       }
++	     }
++	     ret = write(socket, data, size);
++             if (ret != size) {
++		   fprintf(stderr, "write error %d\n", ret);
++		   close(dev);
++		   close(socket);
++		   return NULL;
++	     }
++	     break;
++	   case IOCTL:
++	     if (ret != data->ioctl.len + offsetof(struct syscall_data, ioctl.arg)) {
++	        printf("strange ioctl len %d %d\n", ret, data->ioctl.len);
++	        close(dev);
++	        close(socket);
++	        return NULL;
++	      }
++	      uint64_t* ptr[16];
++	      uint64_t orig[16];
++	      unsigned int count = 16;
++	      size = deep_copy(data->ioctl.cmd, stack, sizeof(stack), ptr, orig,
++			       &count);
++	      if (size < 0) {
++	        printf("can't deep copy %d\n", ret);
++	        close(dev);
++	        close(socket);
++	        return NULL;
++	      }
++	      data->ioctl.len = size;
++	      ret = ioctl(dev, data->ioctl.cmd, data->ioctl.arg);
++	      if (ret < 0) {
++	         data->ret = errno;
++	      } else {
++		 data->ret = 0;
++		 if (fix_mmap(&data->ioctl))
++			 data->ret = ENOMEM;
++	      }
++	      for (i  = 0; i < count; ++i) {
++		      *(ptr[i]) =  orig[i];
++	      }
++	      if (data->ret)
++		   tow = offsetof(struct syscall_data, ioctl);
++	      else
++		   tow = data->ioctl.len +
++			   offsetof(struct syscall_data, ioctl.arg);
++	      ret = write(socket, data, tow);
++              if (ret !=  tow) {
++		   printf("write error %d\n", ret);
++		   close(dev);
++		   close(socket);
++		   return NULL;
++	      }
++	      break;
++	   }
++	}
++}
++
++static void* vsock_server(void * base)
++{
++	int server_fd, new_socket;
++	struct sockaddr_vm address = { };
++	int opt = 1;
++	int addrlen = sizeof(address);
++
++	if ((server_fd = socket(AF_VSOCK, SOCK_STREAM, 0)) == 0) {
++		perror("socket failed");
++		exit(EXIT_FAILURE);
++	}
++	if (setsockopt(server_fd, SOL_SOCKET, SO_REUSEADDR | SO_REUSEPORT,
++		       &opt, sizeof(opt))) {
++		perror("setsockopt");
++		exit(EXIT_FAILURE);
++	}
++	address.svm_family = AF_VSOCK;
++	address.svm_port = PORT;
++	address.svm_cid = VMADDR_CID_ANY;
++
++	if (bind(server_fd, (struct sockaddr *)&address, sizeof(address)) < 0) {
++		perror("bind failed");
++		exit(EXIT_FAILURE);
++	}
++	if (listen(server_fd, 3) < 0) {
++		perror("listen");
++		exit(EXIT_FAILURE);
++	}
++	for (;;) {
++		new_socket = accept(server_fd, (struct sockaddr *)&address,
++				    (socklen_t *) & addrlen);
++		if (new_socket < 0) {
++			perror("accept");
++			exit(EXIT_FAILURE);
++		}
++	        printf("Client connected\n");
++	        int dev = open("/dev/dri/renderD128", O_RDWR);
++	        if (dev < 0) {
++		   fprintf(stderr, "Can't open fd\n");
++		   close(new_socket);
++		   continue;
++	        }
++		struct forwarder* c = g_malloc0(sizeof(*c));
++		c->dev = dev;
++		c->socket = new_socket;
++		c->base =  base;
++                qemu_thread_create(&c->thread, "forwarder",
++                                   vsock_forward, c, QEMU_THREAD_DETACHED);
++	}
++	return NULL;
++}
++
++static void add_memory(void)
++{
++	host_start = mmap(0, guest_phy_size, PROT_NONE, MAP_SHARED|MAP_ANONYMOUS,
++			  -1, 0);
++	if (host_start == NULL) {
++		fprintf(stderr, "faint, mmap1");
++		exit(1);
++	}
++	if (add_guest_memory(host_start, guest_phy_start, guest_phy_size)) {
++		fprintf(stderr, "faint, mmap2");
++		exit(1);
++	}
++        qemu_thread_create(&vsock_t, "vsockserver",
++                           vsock_server, host_start, QEMU_THREAD_DETACHED);
++}
++
+ static void set_memory_options(uint64_t *ram_slots, ram_addr_t *maxram_size,
+                                MachineClass *mc)
+ {
+@@ -4544,6 +4949,7 @@ int main(int argc, char **argv, char **envp)
+         exit(1);
+     }
+ 
++    add_memory();
+     cpu_synchronize_all_post_init();
+ 
+     rom_reset_order_override();
+-- 
+2.19.1.930.g4563a0d9d0-goog
+
