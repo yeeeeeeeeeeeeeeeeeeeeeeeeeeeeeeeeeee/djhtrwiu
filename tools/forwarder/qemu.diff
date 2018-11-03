@@ -1,0 +1,109 @@
+From 75f65279a61179223a7a15ecb0f03c16befec01e Mon Sep 17 00:00:00 2001
+From: Tao Wu <lepton@google.com>
+Date: Tue, 29 Jan 2019 15:30:49 -0800
+Subject: [PATCH] Render node forwarding, qemu part.
+
+---
+ accel/kvm/kvm-all.c | 19 +++++++++++++++++++
+ vl.c                | 41 +++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 60 insertions(+)
+
+diff --git a/accel/kvm/kvm-all.c b/accel/kvm/kvm-all.c
+index eb7db92a5e..c93d9632a9 100644
+--- a/accel/kvm/kvm-all.c
++++ b/accel/kvm/kvm-all.c
+@@ -256,6 +256,23 @@ int kvm_physical_memory_addr_from_host(KVMState *s, void *ram,
+     return 0;
+ }
+ 
++
++extern int add_guest_memory(void* ptr, unsigned long guest_phy_start,  size_t size);
++
++int add_guest_memory(void* ptr, unsigned long guest_phys_addr, size_t size) {
++    KVMState *s = kvm_state;
++    struct kvm_userspace_memory_region mem;
++    int ret;
++    //FIXME 100
++    mem.slot = 100;
++    mem.guest_phys_addr = guest_phys_addr;
++    mem.memory_size = size;
++    mem.userspace_addr = (uint64_t)ptr;
++    mem.flags = 0;
++    ret = kvm_vm_ioctl(s, KVM_SET_USER_MEMORY_REGION, &mem);
++    return ret;
++}
++
+ static int kvm_set_user_memory_region(KVMMemoryListener *kml, KVMSlot *slot, bool new)
+ {
+     KVMState *s = kvm_state;
+@@ -267,6 +284,8 @@ static int kvm_set_user_memory_region(KVMMemoryListener *kml, KVMSlot *slot, boo
+     mem.userspace_addr = (unsigned long)slot->ram;
+     mem.flags = slot->flags;
+ 
++    fprintf(stderr, "set user space %llx size %lx\n",
++		    mem.userspace_addr, slot->memory_size);
+     if (slot->memory_size && !new && (mem.flags ^ slot->old_flags) & KVM_MEM_READONLY) {
+         /* Set the slot size to 0 before setting the slot to the desired
+          * value. This is needed based on KVM commit 75d61fbc. */
+diff --git a/vl.c b/vl.c
+index 16b913f9d5..a1d9e54bdc 100644
+--- a/vl.c
++++ b/vl.c
+@@ -2907,6 +2907,46 @@ static void register_global_properties(MachineState *ms)
+     user_register_global_props();
+ }
+ 
++
++// Start form 8G, size 4G. Big enough?
++static void* qemu_host_start;
++static const unsigned long qemu_guest_phy_start = (2UL << 32);
++static const unsigned long qemu_guest_phy_size  = (1UL << 32);
++
++
++
++void start_render_node_host(void *host_addr, uint64_t guest_addr,
++		uint64_t mem_size, void *ram0_start, void* ram4g_start);
++
++static int memfd_create(const char * name, int ignored)
++{
++	char buf[256];
++	static int c;
++	snprintf(buf, sizeof(buf), "/%s%d", name, c++);
++	return shm_open(buf, O_RDWR|O_CREAT, 0600);
++}
++#include "src.c"
++
++extern int add_guest_memory(void* ptr, unsigned long guest_phy_start,  size_t size);
++
++static void add_memory(void)
++{
++	qemu_host_start = mmap(NULL, qemu_guest_phy_size, PROT_NONE, MAP_SHARED|MAP_ANONYMOUS, -1, 0);
++	if (qemu_host_start == NULL) {
++		fprintf(stderr, "faint, mmap1");
++		exit(1);
++	}
++	if (add_guest_memory(qemu_host_start, qemu_guest_phy_start, qemu_guest_phy_size)) {
++		fprintf(stderr, "faint, mmap2");
++		exit(1);
++	}
++	hwaddr len = 4096;
++	void* host0 = cpu_physical_memory_map(0, &len, 1);
++	start_render_node_host(qemu_host_start, qemu_guest_phy_start,
++			qemu_guest_phy_size, host0,  0);
++}
++
++
+ int main(int argc, char **argv, char **envp)
+ {
+     int i;
+@@ -4544,6 +4584,7 @@ int main(int argc, char **argv, char **envp)
+         exit(1);
+     }
+ 
++    add_memory();
+     cpu_synchronize_all_post_init();
+ 
+     rom_reset_order_override();
+-- 
+2.20.1.495.gaa96b0ce6b-goog
+
