@@ -353,6 +353,19 @@ int PCLK, sum;
 void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 {
 	unsigned int i=0;
+	unsigned int reg06, reg07, reg08, reg0d, reg0e;
+
+	dptxrd(it6505, 0x06, &reg06);
+	dptxrd(it6505, 0x07, &reg07);
+	dptxrd(it6505, 0x08, &reg08);
+	dptxrd(it6505, 0x0d, &reg0d);
+	dptxrd(it6505, 0x0e, &reg0e);
+
+	printk("dptx_sys_chg  reg06 = 0x%x\n", reg06);
+	printk("dptx_sys_chg  reg07 = 0x%x\n", reg07);
+	printk("dptx_sys_chg  reg08 = 0x%x\n", reg08);
+	printk("dptx_sys_chg  reg0d = 0x%x\n", reg0d);
+	printk("dptx_sys_chg  reg0e = 0x%x\n", reg0e);
 
 	if(newstate != SYS_UNPLUG) {
 		if(!dptx_getsinkhpd(it6505))
@@ -1413,7 +1426,7 @@ void dptx_output(struct it6505 *it6505, unsigned int HBR, unsigned int lane,
 
 void dptx_sys_fsm(struct it6505 *it6505)
 {
-	unsigned int value;
+	unsigned int value, temp1, temp2;
 	int ret;
 
 	printk("dptx_sys_fsm\n");
@@ -1459,6 +1472,9 @@ void dptx_sys_fsm(struct it6505 *it6505)
 		{
 			if(it6505->cntfsm > 0)
 			{
+				dptxrd(it6505, 0x0D, &temp2);
+				dptxrd(it6505, 0x0E, &temp1);
+				printk("Auto Link Training step %d, reg0E:0x%x, reg0D:0x%x !!!\n\n", it6505->cntfsm, temp1, temp2);
 				it6505->cntfsm--;
 				dptx_sys_chg(it6505, SYS_AUTOTRAIN);
 			}
