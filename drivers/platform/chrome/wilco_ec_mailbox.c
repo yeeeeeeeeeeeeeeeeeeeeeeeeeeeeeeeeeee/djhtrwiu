@@ -350,11 +350,19 @@ static int wilco_ec_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
+	/* Create sysfs attributes for userspace interaction */
+	if (wilco_ec_sysfs_init(dev) < 0) {
+		dev_err(dev, "Failed to create sysfs attributes\n");
+		kfree(ec);
+		return -ENODEV;
+	}
+
 	/* Install ACPI handler for Notify events */
 	status = acpi_install_notify_handler(adev->handle, ACPI_ALL_NOTIFY,
 					     wilco_ec_acpi_notify, ec);
 	if (ACPI_FAILURE(status)) {
 		dev_err(dev, "Failed to register notifier %08x\n", status);
+		wilco_ec_sysfs_destroy(dev);
 		kfree(ec);
 		return -ENODEV;
 	}
@@ -370,6 +378,9 @@ static int wilco_ec_remove(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct acpi_device *adev = ACPI_COMPANION(dev);
+
+	/* Remove sysfs attributes */
+	wilco_ec_sysfs_destroy(dev);
 
 	if (adev)
 		acpi_remove_notify_handler(adev->handle, ACPI_ALL_NOTIFY,
