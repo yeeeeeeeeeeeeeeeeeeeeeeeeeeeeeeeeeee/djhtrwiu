@@ -1414,13 +1414,13 @@ static int q6v5_probe(struct platform_device *pdev)
 	}
 	qproc->active_reg_count = ret;
 
+
 	ret = q6v5_powerdomain_attach(&pdev->dev, qproc->pd_devs,
 				      desc->pd_names);
-	if (ret < 0) {
+	if (ret < 0)
 		dev_err(&pdev->dev, "Failed to init power domains\n");
-		goto free_rproc;
-	}
-	qproc->pd_count = ret;
+	else
+		qproc->pd_count = ret;
 
 	qproc->has_alt_reset = desc->has_alt_reset;
 	ret = q6v5_init_reset(qproc);

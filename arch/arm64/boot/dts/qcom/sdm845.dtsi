@@ -1746,14 +1746,16 @@
 			qcom,smem-states = <&modem_smp2p_out 0>;
 			qcom,smem-state-names = "stop";
 
-			resets = <&aoss_reset AOSS_CC_MSS_RESTART>;
-			reset-names = "mss_restart";
+			resets = <&aoss_reset AOSS_CC_MSS_RESTART
+				  &pdc_reset PDC_MODEM_SYNC_RESET>;
+
+			reset-names = "mss_restart", "pdc_reset";
 
 			qcom,halt-regs = <&tcsr_mutex_regs
 						0x23000 0x25000 0x24000>;
 
-			power-domains = <&rpmhpd SDM845_CX>, <&rpmhpd SDM845_MX>, <&rpmhpd SDM845_MSS>;
-			power-domain-names = "cx", "mx", "mss";
+			//power-domains = <&rpmhpd SDM845_CX>, <&rpmhpd SDM845_MX>, <&rpmhpd SDM845_MSS>;
+			//power-domain-names = "cx", "mx", "mss";
 
 			mba {
 				memory-region = <&mba_region>;
