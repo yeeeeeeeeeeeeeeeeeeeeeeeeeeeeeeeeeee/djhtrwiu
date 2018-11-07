@@ -581,6 +581,32 @@ static const struct drm_encoder_helper_funcs mtk_dpi_encoder_helper_funcs = {
 	.atomic_check = mtk_dpi_atomic_check,
 };
 
+
+static const struct drm_display_mode default_drm_mode = {
+	.clock = 74250,
+	.hdisplay = 1920,
+	.hsync_start = 1920 + 88,
+	.hsync_end = 1920 + 88 + 44,
+	.htotal = 1920 + 88 + 44 + 148,
+	.vdisplay = 1080,
+	.vsync_start = 1080 + 4,
+	.vsync_end = 1080 + 4 + 5,
+	.vtotal = 1080 + 4 + 5 + 36,
+	.vrefresh = 30,
+};
+
+void mtk_dpi_encoder_enable_cmd(struct mtk_dpi *dpi)
+{
+	drm_mode_copy(&dpi->mode, &default_drm_mode);
+
+	mtk_dpi_power_on(dpi, DPI_POWER_ENABLE);
+	mtk_dpi_set_display_mode(dpi, &dpi->mode);
+	writel(0x21, dpi->regs + 0xf00);
+	writel(DDR_EN | DDR_4PHASE, dpi->regs + DPI_DDR_SETTING);
+	//writel(DDR_EN, dpi->regs + DPI_DDR_SETTING);
+	mtk_dpi_mask(dpi, DPI_OUTPUT_SETTING, EDGE_SEL, EDGE_SEL);
+}
+
 static void mtk_dpi_start(struct mtk_ddp_comp *comp)
 {
 	struct mtk_dpi *dpi = container_of(comp, struct mtk_dpi, ddp_comp);
@@ -740,6 +766,8 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 		return ret;
 	}
+
+	mtk_dpi_encoder_enable_cmd(dpi);
 
 	return 0;
 }
