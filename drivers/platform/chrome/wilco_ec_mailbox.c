@@ -255,6 +255,13 @@ int wilco_ec_mailbox(struct wilco_ec_device *ec, u8 flags, u8 command,
 	};
 	int ret;
 
+#ifndef CONFIG_WILCO_EC_SYSFS_RAW
+	if (flags & WILCO_EC_FLAG_RAW) {
+		dev_err(ec->dev, "raw commands not enabled\n");
+		return -EINVAL;
+	}
+#endif
+
 	if (request_size > EC_MAILBOX_DATA_SIZE) {
 		dev_err(ec->dev, "provided request data too large: %zu\n",
 			request_size);
