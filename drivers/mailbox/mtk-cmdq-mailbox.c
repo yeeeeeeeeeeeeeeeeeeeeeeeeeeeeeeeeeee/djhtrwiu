@@ -17,7 +17,7 @@
 #include <linux/of_device.h>
 
 #define CMDQ_OP_CODE_MASK		(0xff << CMDQ_OP_CODE_SHIFT)
-#define CMDQ_IRQ_MASK			0xffff
+#define CMDQ_IRQ_MASK			0xffffff
 #define CMDQ_NUM_CMD(t)			(t->cmd_buf_size / CMDQ_INST_SIZE)
 
 #define CMDQ_CURR_IRQ_STATUS		0x10
@@ -163,6 +163,90 @@ static bool cmdq_command_is_wfe(u64 cmd)
 	u64 wfe_mask = (u64)CMDQ_OP_CODE_MASK << 32 | 0xffffffff;
 
 	return ((cmd & wfe_mask) == (wfe_op | wfe_option));
+}
+
+static char *arg_prefix(u32 arg_type)
+{
+	return (arg_type == 0) ? "" : "Reg Index ";
+}
+
+void cmdq_buf_print_write(struct device *dev, u32 offset, u64 cmd)
+{
+	u32 subsys, addr, value, arg_a_type, arg_b_type;
+
+	subsys = ((u32)(cmd >> (32 + CMDQ_SUBSYS_SHIFT)) & 0x1f);
+	addr = ((u32)(cmd >> 32) & 0xffff) | (subsys << CMDQ_SUBSYS_SHIFT);
+	arg_a_type = ((u32)((cmd >> 55) & 0x1));
+	arg_b_type = ((u32)((cmd >> 54) & 0x1));
+	value = (u32)(cmd & 0xffff0000);
+	dev_err(dev, "0x%08x 0x%016llx [Write | Store] %s0x%08x = %s0x%08x\n",
+		offset, cmd, (arg_a_type == 1) ? "*Reg Index " : "SubSys Reg ",
+		addr, arg_prefix(arg_b_type), arg_b_type ? value : (u32)cmd);
+}
+
+void cmdq_buf_print_wfe(struct device *dev, u32 offset, u64 cmd)
+{
+	u32 event = (u32)(cmd >> 32) & 0x1fffff;
+
+	dev_err(dev, "0x%08x 0x%016llx %s event %u\n", offset, cmd,
+		cmdq_command_is_wfe(cmd) ?  "wait for" : "clear", event);
+}
+
+void cmdq_buf_print_mask(struct device *dev, u32 offset, u64 cmd)
+{
+	u32 arg_b = (u32)(cmd & 0xffffffff);
+
+	dev_err(dev, "0x%08x 0x%016llx mask 0x%08x\n", offset, cmd, ~arg_b);
+}
+
+void cmdq_buf_print_misc(struct device *dev, u32 offset, u64 cmd)
+{
+	enum cmdq_code op = (enum cmdq_code)(cmd >> (32 + CMDQ_OP_CODE_SHIFT));
+	char *cmd_str;
+
+	switch (op) {
+	case CMDQ_CODE_JUMP:
+		cmd_str = "jump";
+		break;
+	case CMDQ_CODE_EOC:
+		cmd_str = "eoc";
+		break;
+	default:
+		cmd_str = "unknown";
+		break;
+	}
+
+	dev_err(dev, "0x%08x 0x%016llx %s\n", offset, cmd, cmd_str);
+}
+
+void cmdq_buf_cmd_parse(struct device *dev, u64 *buf, int cmd_nr, u32 pa_offset)
+{
+	enum cmdq_code op;
+	u32 i, offset = 0;
+
+	for (i = 0; i < cmd_nr; i++) {
+		if (offset == pa_offset)
+			dev_err(dev, "\e[1;31;40m======================================ERROR=======================================\e[0m\n");
+		op = (enum cmdq_code)(buf[i] >> (32 + CMDQ_OP_CODE_SHIFT));
+		switch (op) {
+		case CMDQ_CODE_WRITE_S:
+		case CMDQ_CODE_WRITE_S_W_MASK:
+			cmdq_buf_print_write(dev, offset, buf[i]);
+			break;
+		case CMDQ_CODE_WFE:
+			cmdq_buf_print_wfe(dev, offset, buf[i]);
+			break;
+		case CMDQ_CODE_MASK:
+			cmdq_buf_print_mask(dev, offset, buf[i]);
+			break;
+		default:
+			cmdq_buf_print_misc(dev, offset, buf[i]);
+			break;
+		}
+		if (offset == pa_offset)
+			dev_err(dev, "\e[1;31;40m======================================ERROR=======================================\e[0m\n");
+		offset += CMDQ_INST_SIZE;
+	}
 }
 
 /* we assume tasks in the same display GCE thread are waiting the same event. */
@@ -542,6 +626,7 @@ static const struct dev_pm_ops cmdq_pm_ops = {
 
 static const struct of_device_id cmdq_of_ids[] = {
 	{.compatible = "mediatek,mt8173-gce", .data = (void *)16},
+	{.compatible = "mediatek,mt8183-gce", .data = (void *)24},
 	{}
 };
 
