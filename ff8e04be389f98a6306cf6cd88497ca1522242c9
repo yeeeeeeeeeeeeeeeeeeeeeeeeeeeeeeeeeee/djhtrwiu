@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75a99b43_5e937414",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-15T02:35:43Z",
+      "side": 1,
+      "message": "I\u0027m not going to make a big deal about this, but normally *-names is after *. (clock-names after clocks).",
+      "range": {
+        "startLine": 1899,
+        "startChar": 3,
+        "endLine": 1899,
+        "endChar": 15
+      },
+      "revId": "ff8e04be389f98a6306cf6cd88497ca1522242c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
