@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccbbb9a0_bfbcc7bb",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-15T18:58:18Z",
+      "side": 1,
+      "message": "I have a todo myself to properly format some of the comments in the mailbox driver properly (for the structures especially) but here is the reference for how the kernel expects function/structure comments to be formatted:\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.19/Documentation/doc-guide/kernel-doc.rst#58",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39604d4a_504bfd43",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-15T18:58:18Z",
+      "side": 1,
+      "message": "I would suggest using a structure in here to format the data for the mailbox command and passing those to the wilco_ec_mailbox() function.\n\nMaybe something like:  (I might be missing something subtle in the formatting here)\n\nstruct ec_property_get_request {\n  u32 property_id;\n  u8 length;\n} __packed;\n\n#define MAX_RESPONSE_DATA_SIZE 7\nstruct ec_property_get_response {\n  u8 status;\n  u8 sub_function;\n  u32 property_id;\n  u8 length;\n  u8 data[MAX_RESPONSE_DATA_SIZE];\n} __packed;\n\nSince only \u0027length\u0027 bytes of data in the response will be valid you would have to account for that when passing the response_size variable with something like \"sizeof(struct ec_property_get_response) - MAX_RESPONSE_DATA_SIZE + result_length\"\n\nProbably would need different structures for setting probably since that expects data on the request..",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29fc26f9_c8069407",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-15T18:58:18Z",
+      "side": 1,
+      "message": "Would be helpful to add an enum for these GET/SET constants.",
+      "range": {
+        "startLine": 312,
+        "startChar": 35,
+        "endLine": 312,
+        "endChar": 36
+      },
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f8f7a6c_4bb44b45",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-15T18:58:18Z",
+      "side": 1,
+      "message": "You could strip the \"header\" parts from the result and just return the data, that way the caller does not have to worry about knowing that the data starts at offset 7.",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b1ee867_6046a5d7",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-11-15T18:58:18Z",
+      "side": 1,
+      "message": "This is a nice abstraction since many of these are boolean values...",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
