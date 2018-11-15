@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d17d1fcf_202515f3",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845-mtp.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-15T02:22:33Z",
+      "side": 1,
+      "message": "You got this wrong again too... it belongs above PINCTRL, in alphabetical order. So just after usb_2_qmpphy.",
+      "range": {
+        "startLine": 458,
+        "startChar": 1,
+        "endLine": 458,
+        "endChar": 5
+      },
+      "revId": "374954702a829bf93efd23d317aa4f96f7e9f29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a9bc3d_ec7ece8d",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2018-11-15T02:22:33Z",
+      "side": 1,
+      "message": "Ugh, why\u0027d you move this? The nodes are supposed to be sorted by unit address, so this was supposed to say just after timer@17c90000.",
+      "range": {
+        "startLine": 2063,
+        "startChar": 13,
+        "endLine": 2063,
+        "endChar": 21
+      },
+      "revId": "374954702a829bf93efd23d317aa4f96f7e9f29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
