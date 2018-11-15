@@ -16,6 +16,9 @@
 #include "mtk-mdp3-cmdq.h"
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
+#ifdef MDP_DEBUG
+#include "mtk-mdp3-debug.h"
+#endif
 
 #include "mdp-platform.h"
 #include "mmsys_mutex.h"
@@ -175,6 +178,7 @@ int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			switch (subfrm->sofs[index]) {
 			case tRDMA0:
 				MM_REG_CLEAR(cmd, RDMA0_SOF);
+				MM_REG_CLEAR(cmd, RDMA0_DONE);
 				break;
 			case tTDSHP0:
 				MM_REG_CLEAR(cmd, TDSHP0_SOF);
@@ -187,6 +191,7 @@ int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 				break;
 			case tWDMA:
 				MM_REG_CLEAR(cmd, WDMA0_SOF);
+				MM_REG_CLEAR(cmd, WDMA0_DONE);
 				break;
 			case tWROT0:
 #if WROT0_DISP_SRAM_SHARING
@@ -194,6 +199,7 @@ int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 					WROT0_SRAM_READY);
 #endif
 				MM_REG_CLEAR(cmd, WROT0_SOF);
+				MM_REG_CLEAR(cmd, WROT0_DONE);
 				break;
 			default:
 				break;
@@ -380,8 +386,18 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		for (i = 0; i < param->config->num_components; i++)
 			mdp_comp_clock_off(&mdp->pdev->dev, path.comps[i].comp);
 	} else {
+#ifdef MDP_DEBUG
+		struct mdp_debug_param *dbg_param = mdp_get_debug_param();
+
+		dbg_param->user_cmdq_cb = param->cmdq_cb;
+		dbg_param->user_cb_data = param->cb_data;
+
+		ret = cmdq_pkt_flush_async(cmd.pkt,
+			dbg_param->mdp_cmdq_cb, dbg_param->mdp_cb_data);
+#else
 		ret = cmdq_pkt_flush_async(cmd.pkt,
 			param->cmdq_cb, param->cb_data);
+#endif
 		// TODO: destroy & clock-off after callback
 	}
 	return ret;

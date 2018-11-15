@@ -15,6 +15,7 @@
 #ifndef __MTK_MDP3_REGS_H__
 #define __MTK_MDP3_REGS_H__
 
+#include <linux/io.h>
 #include <linux/videodev2.h>
 #include <media/videobuf2-core.h>
 #include "mtk-img-ipi.h"
@@ -50,6 +51,17 @@
 #define MDP_COLOR_IS_YUV(c)		(MDP_COLOR_GET_GROUP(c) == 1)
 #define MDP_COLOR_IS_UV_COPLANE(c)	((MDP_COLOR_GET_PLANE_COUNT(c) == 2) &&\
 					 MDP_COLOR_IS_YUV(c))
+
+#define MDP_REG_GET32(addr)	(readl((void *)addr) & 0xFFFFFFFF)
+#define MDP_REG_GET16(addr)	(readl((void *)addr) & 0x0000FFFF)
+
+#define mt_reg_sync_writel(v, a) \
+	do {    \
+		__raw_writel((v), (void __force __iomem *)((a)));   \
+		mb();  \
+	} while (0)
+
+#define MDP_REG_SET32(addr, val)	mt_reg_sync_writel(val, (addr))
 
 enum mdp_color {
 	MDP_COLOR_UNKNOWN	= 0,
