@@ -14,19 +14,6 @@
 #include "clk-branch.h"
 #include "common.h"
 
-static struct clk_branch lpass_audio_wrapper_aon_clk = {
-	.halt_reg = 0x098,
-	.halt_check = BRANCH_VOTED,
-	.clkr = {
-		.enable_reg = 0x098,
-		.enable_mask = BIT(0),
-		.hw.init = &(struct clk_init_data){
-			.name = "lpass_audio_wrapper_aon_clk",
-			.ops = &clk_branch2_ops,
-		},
-	},
-};
-
 static struct clk_branch lpass_q6ss_ahbm_aon_clk = {
 	.halt_reg = 0x12000,
 	.halt_check = BRANCH_VOTED,
@@ -103,7 +90,6 @@ static struct regmap_config lpass_regmap_config = {
 };
 
 static struct clk_regmap *lpass_cc_sdm845_clocks[] = {
-	[LPASS_AUDIO_WRAPPER_AON_CLK] = &lpass_audio_wrapper_aon_clk.clkr,
 	[LPASS_Q6SS_AHBM_AON_CLK] = &lpass_q6ss_ahbm_aon_clk.clkr,
 	[LPASS_Q6SS_AHBS_AON_CLK] = &lpass_q6ss_ahbs_aon_clk.clkr,
 };
