@@ -957,6 +957,11 @@
 		mediatek,mmsys = <&mmsys>;
 		mediatek,mm-mutex = <&mutex>;
 		mediatek,mailbox-gce = <&gce>;
+		mdp_rsz0 = <&mdp_rsz0>;
+		mdp_rsz1 = <&mdp_rsz1>;
+		mdp_wrot0 = <&mdp_wrot0>;
+		mdp_wdma0 = <&mdp_wdma>;
+		mdp_ccorr0 = <&mdp_ccorr>;
 		mboxes = <&gce 20 0 CMDQ_THR_PRIO_LOWEST>,
 			<&gce 21 0 CMDQ_THR_PRIO_LOWEST>,
 			<&gce 22 0 CMDQ_THR_PRIO_LOWEST>,

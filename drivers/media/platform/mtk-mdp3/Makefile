@@ -3,6 +3,9 @@ mtk-mdp3-y += mtk-mdp3-core.o mtk-mdp3-vpu.o mtk-mdp3-regs.o
 mtk-mdp3-y += mtk-mdp3-m2m.o
 mtk-mdp3-y += mtk-mdp3-comp.o mtk-mdp3-cmdq.o
 
+ccflags-y += -DMDP_DEBUG
+mtk-mdp3-y += mtk-mdp3-debug.o
+
 ccflags-y += -DMDP_UT
 mtk-mdp3-y += mtk-mdp3-ut.o
 
