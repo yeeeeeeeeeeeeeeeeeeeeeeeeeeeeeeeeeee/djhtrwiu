@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "c66a46d4_c36c369c",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-11-15T20:14:16Z",
+      "side": 1,
+      "message": "Should not change these",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aefabbab_cb19f0bd",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-11-15T20:14:16Z",
+      "side": 1,
+      "message": "Can you run this through checkpatch.pl? I am ignoring the style problems",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccbbb9a0_bfbcc7bb",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 1
@@ -13,6 +47,69 @@
       "writtenOn": "2018-11-15T18:58:18Z",
       "side": 1,
       "message": "I have a todo myself to properly format some of the comments in the mailbox driver properly (for the structures especially) but here is the reference for how the kernel expects function/structure comments to be formatted:\n\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-4.19/Documentation/doc-guide/kernel-doc.rst#58",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966fa19c_70014c18",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-11-15T20:14:16Z",
+      "side": 1,
+      "message": "Can this be u8 response[] ?",
+      "range": {
+        "startLine": 241,
+        "startChar": 71,
+        "endLine": 241,
+        "endChar": 79
+      },
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9b09fde_16a52895",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-11-15T20:14:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t need these cases",
+      "range": {
+        "startLine": 249,
+        "startChar": 5,
+        "endLine": 249,
+        "endChar": 9
+      },
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b9ea847_c3e2b871",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2018-11-15T20:14:16Z",
+      "side": 1,
+      "message": "Well you can use an enum for that :-)",
       "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
