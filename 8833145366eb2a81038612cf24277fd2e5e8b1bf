@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "da0aa315_f2c60a16",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-16T17:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c66a46d4_c36c369c",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aefabbab_cb19f0bd",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddb6de40_4368ebdb",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-16T17:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aefabbab_cb19f0bd",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7950bc7a_ecc39010",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-16T17:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ccbbb9a0_bfbcc7bb",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "966fa19c_70014c18",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 1
@@ -64,6 +118,30 @@
       "writtenOn": "2018-11-15T20:14:16Z",
       "side": 1,
       "message": "Can this be u8 response[] ?",
+      "range": {
+        "startLine": 241,
+        "startChar": 71,
+        "endLine": 241,
+        "endChar": 79
+      },
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1a2ef7e_a953f210",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-16T17:13:16Z",
+      "side": 1,
+      "message": "It could be, but could you explain why that would be preferable? I was trying to keep the type consistent between all the places that this buffer of data is passed around. I was also under the impression that u8 *response would just pass a pointer around, while u8 response[] would actually pass the underlying data, which would be a lot more when dealing with the 32 bytes of binary telemetry data. Would this change just be a semantic change to impart better meaning for future readers, or is there some functionality that it would address?",
+      "parentUuid": "966fa19c_70014c18",
       "range": {
         "startLine": 241,
         "startChar": 71,
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "064daeba_d15c0f64",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-16T17:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d9b09fde_16a52895",
+      "range": {
+        "startLine": 249,
+        "startChar": 5,
+        "endLine": 249,
+        "endChar": 9
+      },
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b9ea847_c3e2b871",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 1
@@ -116,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "cd059606_74c25a6b",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-16T17:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b9ea847_c3e2b871",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39604d4a_504bfd43",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 1
@@ -130,6 +250,24 @@
       "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12319bc_708b7785",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-16T17:13:16Z",
+      "side": 1,
+      "message": "Ahhh, I saw this in your mailbox code, but didn\u0027t really appreciate that I could use it here. Nice, will do",
+      "parentUuid": "39604d4a_504bfd43",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "81db0c0f_b96ff1dd",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-16T17:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29fc26f9_c8069407",
+      "range": {
+        "startLine": 312,
+        "startChar": 35,
+        "endLine": 312,
+        "endChar": 36
+      },
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f8f7a6c_4bb44b45",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 1
@@ -173,6 +335,24 @@
     },
     {
       "key": {
+        "uuid": "25bec8f7_5e3d50f5",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-16T17:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f8f7a6c_4bb44b45",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b1ee867_6046a5d7",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 1
@@ -187,6 +367,24 @@
       "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db60d80_a13902e1",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-16T17:13:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b1ee867_6046a5d7",
+      "revId": "8833145366eb2a81038612cf24277fd2e5e8b1bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
