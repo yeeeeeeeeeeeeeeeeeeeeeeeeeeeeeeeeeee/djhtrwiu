@@ -41,10 +41,13 @@
  */
 enum cmdq_code {
 	CMDQ_CODE_MASK = 0x02,
-	CMDQ_CODE_WRITE = 0x04,
+	CMDQ_CODE_MOVE = 0x02,
+	CMDQ_CODE_POLL  = 0x08,
 	CMDQ_CODE_JUMP = 0x10,
 	CMDQ_CODE_WFE = 0x20,
 	CMDQ_CODE_EOC = 0x40,
+	CMDQ_CODE_WRITE_S = 0x90,
+	CMDQ_CODE_WRITE_S_W_MASK = 0x91,
 };
 
 enum cmdq_cb_status {
@@ -65,6 +68,7 @@ struct cmdq_task_cb {
 };
 
 struct cmdq_pkt {
+	struct list_head	buf;
 	void			*va_base;
 	dma_addr_t		pa_base;
 	size_t			cmd_buf_size; /* command occupied size */
@@ -72,6 +76,10 @@ struct cmdq_pkt {
 	struct cmdq_task_cb	cb;
 	struct cmdq_task_cb	async_cb;
 	void			*cl;
+	void			*priv;
+	struct device		*dev;
 };
+
+void cmdq_buf_cmd_parse(struct device *dev, u64 *buf, int cmd_nr, u32 pa_offset);
 
 #endif /* __MTK_CMDQ_MAILBOX_H__ */

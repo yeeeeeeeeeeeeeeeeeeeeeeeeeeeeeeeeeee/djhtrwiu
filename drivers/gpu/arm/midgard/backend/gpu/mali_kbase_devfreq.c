@@ -79,6 +79,50 @@ static unsigned long opp_translate(struct kbase_device *kbdev,
 	return freq;
 }
 
+static void voltage_range_check(unsigned long *voltage)
+{
+	voltage[1] = ((voltage[1] - voltage[0]) < MIN_VOLT_BIAS) ?
+		(voltage[0] + MIN_VOLT_BIAS) : voltage[1];
+	voltage[1] = ((voltage[1] - voltage[0]) > MAX_VOLT_BIAS) ?
+		(voltage[0] + MIN_VOLT_BIAS) : voltage[1];
+	voltage[1] = min(max(voltage[1], (unsigned long)VSRAM_GPU_MIN_VOLT),
+		(unsigned long) VSRAM_GPU_MAX_VOLT);
+}
+
+static int get_step_volt(unsigned long *step_volt,
+	unsigned long *target_volt, int count, bool inc)
+{
+	unsigned long regulator_min_volt;
+	unsigned long regulator_max_volt;
+	unsigned long current_bias;
+	long adjust_step;
+	int i, idx = 0;
+
+	current_bias = (inc) ?
+		target_volt[1] - step_volt[0] : step_volt[1] - target_volt[0];
+	adjust_step = (inc) ? MIN_VOLT_BIAS : -MIN_VOLT_BIAS;
+	for (i = 0; i < count; i++) {
+		if(step_volt[i] == target_volt[i])
+			idx++;
+	}
+
+	if(idx == count)
+		return 0;
+
+	for (i = 0; i < count; i++) {
+		regulator_min_volt = (0 == i) ? VGPU_MIN_VOLT : VSRAM_GPU_MIN_VOLT;
+		regulator_max_volt = (0 == i) ? VGPU_MAX_VOLT : VSRAM_GPU_MAX_VOLT;
+		if (current_bias > MAX_VOLT_BIAS) {
+			step_volt[i] = min(max(step_volt[0] + adjust_step,
+				regulator_min_volt), regulator_max_volt);
+		}
+		else {
+			step_volt[i] = target_volt[i];
+		}
+	}
+	return 1;
+}
+
 static int
 kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 {
@@ -86,9 +130,14 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	struct dev_pm_opp *opp;
 	unsigned long nominal_freq;
 	unsigned long freq = 0;
-	unsigned long voltage;
+	unsigned long target_volt[REGULATOR_NUM];
+#ifdef CONFIG_REGULATOR
+	unsigned long step_volt[REGULATOR_NUM];
+	int i;
+#endif
 	int err;
 	u64 core_mask;
+	struct mfg_base *mfg = kbdev->platform_context;
 
 	freq = *target_freq;
 
@@ -96,7 +145,6 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	rcu_read_lock();
 #endif
 	opp = devfreq_recommended_opp(dev, &freq, flags);
-	voltage = dev_pm_opp_get_voltage(opp);
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 11, 0)
 	rcu_read_unlock();
 #endif
@@ -104,6 +152,9 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 		dev_err(dev, "Failed to get opp (%ld)\n", PTR_ERR(opp));
 		return PTR_ERR(opp);
 	}
+
+	for (i = 0; i < REGULATOR_NUM; i++)
+		target_volt[i] = dev_pm_opp_get_voltage_supply(opp, i);
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0)
 	dev_pm_opp_put(opp);
 #endif
@@ -119,16 +170,35 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	}
 
 	freq = opp_translate(kbdev, nominal_freq, &core_mask);
+	voltage_range_check(&target_volt[0]);
+
 #ifdef CONFIG_REGULATOR
-	if (kbdev->regulator && kbdev->current_voltage != voltage
-			&& kbdev->current_freq < freq) {
-		err = regulator_set_voltage(kbdev->regulator, voltage, voltage);
-		if (err) {
-			dev_err(dev, "Failed to increase voltage (%d)\n", err);
-			return err;
+	if (kbdev->current_freq < freq) {
+		for (i = 0; i < REGULATOR_NUM; i++)
+			step_volt[i] = kbdev->current_voltage[i];
+		while (get_step_volt(&step_volt[0],
+			&target_volt[0], REGULATOR_NUM, 1)) {
+			for (i = REGULATOR_NUM - 1; i >= 0; i--) {
+				if (kbdev->regulator[i] &&
+					kbdev->current_voltage[i] != step_volt[i]) {
+					err = regulator_set_voltage(kbdev->regulator[i],
+						step_volt[i], step_volt[i] + VOLT_TOL);
+					if (err) {
+						dev_err(dev,
+						"Failed to increase reg %d voltage err:(%d)\n", i, err);
+						return err;
+					}
+				}
+			}
 		}
 	}
 #endif
+
+	err = clk_set_parent(mfg->clk_mux, mfg->clk_sub_parent);
+	if (err) {
+		dev_err(kbdev->dev, "Failed to select sub clock src\n");
+		return err;
+	}
 
 	err = clk_set_rate(kbdev->clock, freq);
 	if (err) {
@@ -137,13 +207,30 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 		return err;
 	}
 
+	err = clk_set_parent(mfg->clk_mux, mfg->clk_main_parent);
+	if (err) {
+		dev_err(kbdev->dev, "Failed to select main clock src\n");
+		return err;
+	}
+
 #ifdef CONFIG_REGULATOR
-	if (kbdev->regulator && kbdev->current_voltage != voltage
-			&& kbdev->current_freq > freq) {
-		err = regulator_set_voltage(kbdev->regulator, voltage, voltage);
-		if (err) {
-			dev_err(dev, "Failed to decrease voltage (%d)\n", err);
-			return err;
+	if(kbdev->current_freq > freq) {
+		for (i = 0; i < REGULATOR_NUM; i++)
+			step_volt[i] = kbdev->current_voltage[i];
+		while(get_step_volt(&step_volt[0],
+			&target_volt[0], REGULATOR_NUM, 0)) {
+			for (i = 0; i < REGULATOR_NUM; i++) {
+				if (kbdev->regulator[i] &&
+					kbdev->current_voltage[i] != step_volt[i]) {
+					err = regulator_set_voltage(kbdev->regulator[i],
+						step_volt[i], step_volt[i] + VOLT_TOL);
+					if (err) {
+						dev_err(dev,
+						"Failed to decrease reg %d voltage err:(%d)\n", i, err);
+						return err;
+					}
+				}
+			}
 		}
 	}
 #endif
@@ -151,7 +238,8 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	kbase_devfreq_set_core_mask(kbdev, core_mask);
 
 	*target_freq = nominal_freq;
-	kbdev->current_voltage = voltage;
+	for (i = 0; i < REGULATOR_NUM; i++)
+		kbdev->current_voltage[i] = target_volt[i];
 	kbdev->current_nominal_freq = nominal_freq;
 	kbdev->current_freq = freq;
 	kbdev->current_core_mask = core_mask;
@@ -321,7 +409,7 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 		kbdev->opp_table[i].core_mask = core_mask;
 
 		dev_info(kbdev->dev, "OPP %d : opp_freq=%llu real_freq=%llu core_mask=%llx\n",
-				i, opp_freq, real_freq, core_mask);
+			i, opp_freq, real_freq, core_mask);
 
 		i++;
 	}
