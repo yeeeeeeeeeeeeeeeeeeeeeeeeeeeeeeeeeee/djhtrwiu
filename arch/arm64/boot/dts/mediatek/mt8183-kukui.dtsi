@@ -494,6 +494,13 @@
 		};
 	};
 
+	max3421_int_od_l: max3421_int_od_l {
+		pins1 {
+			pinmux = <PINMUX_GPIO6__FUNC_GPIO6>;
+			input-enable;
+		};
+	};
+
 	ec_ap_int_odl: ec_ap_int_odl {
 		pins1 {
 			pinmux = <PINMUX_GPIO151__FUNC_GPIO151>;
@@ -571,6 +578,17 @@
 	mediatek,pad-select = <0>;
 	status = "okay";
 
+	usb@0 {
+		compatible = "maxim,max3421";
+		reg = <0>;
+		maxim,vbus-en-pin = <3 1>;
+		/* FIXME: Restore higher frequency */
+		spi-max-frequency = <1000000>;
+		interrupt-parent = <&pio>;
+		interrupts = <6 IRQ_TYPE_LEVEL_LOW 6 0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&max3421_int_od_l>;
+	};
 };
 
 &spi1 {
