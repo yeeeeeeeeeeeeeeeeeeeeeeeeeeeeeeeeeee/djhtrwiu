@@ -336,6 +336,14 @@
 			};
 		};
 
+		fe@3 {
+			is-fe;
+			link-name = "MultiMedia3";
+			cpu {
+				sound-dai = <&q6asmdai  MSM_FRONTEND_DAI_MULTIMEDIA3>;
+			};
+		};
+
 		be@1 {
 			link-name = "PRI MI2S Playback";
 			cpu {
