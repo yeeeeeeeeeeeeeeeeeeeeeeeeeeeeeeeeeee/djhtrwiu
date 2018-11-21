@@ -80,12 +80,15 @@ brcmstb_gpio_get_active_irqs(struct brcmstb_gpio_bank *bank)
 	return status;
 }
 
+<<<<<<< HEAD   (10273b UPSTREAM: mm/shmem: add __rcu annotations and properly deref)
 static int brcmstb_gpio_hwirq_to_offset(irq_hw_number_t hwirq,
 					struct brcmstb_gpio_bank *bank)
 {
 	return hwirq - (bank->gc.base - bank->parent_priv->gpio_base);
 }
 
+=======
+>>>>>>> BRANCH (a21f3c Linux 4.14.82)
 static void brcmstb_gpio_set_imask(struct brcmstb_gpio_bank *bank,
 		unsigned int hwirq, bool enable)
 {
@@ -251,7 +254,11 @@ static void brcmstb_gpio_irq_bank_handler(struct brcmstb_gpio_bank *bank)
 	unsigned long status;
 
 	while ((status = brcmstb_gpio_get_active_irqs(bank))) {
+<<<<<<< HEAD   (10273b UPSTREAM: mm/shmem: add __rcu annotations and properly deref)
 		unsigned int irq, offset;
+=======
+		int bit;
+>>>>>>> BRANCH (a21f3c Linux 4.14.82)
 
 		for_each_set_bit(offset, &status, 32) {
 			if (offset >= bank->width)
