@@ -500,6 +500,7 @@ amp_i2c: &i2c12 {
 			imon-slot-no = <1>;
 			interleave-mode = <1>;
 			reg = <0x39>;
+			sound-name-prefix = "Right";
 			#sound-dai-cells = <1>;
 			reset-gpio = <&tlmm 75 GPIO_ACTIVE_LOW>;
 		};
@@ -514,6 +515,7 @@ amp_i2c: &i2c12 {
 			imon-slot-no = <3>;
 			interleave-mode = <1>;
 			reg = <0x3a>;
+			sound-name-prefix = "Left";
 			#sound-dai-cells = <1>;
 			reset-gpio = <&tlmm 75 GPIO_ACTIVE_LOW>;
 		};
