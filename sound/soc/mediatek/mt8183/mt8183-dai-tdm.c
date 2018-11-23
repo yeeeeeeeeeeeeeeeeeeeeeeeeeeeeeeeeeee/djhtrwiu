@@ -412,6 +412,11 @@ static int mtk_dai_tdm_cal_mclk(struct mtk_base_afe *afe,
 		return -EINVAL;
 	}
 
+	if (!freq) {
+		dev_warn(afe->dev, "%s(), freq == 0", __func__);
+		return -EINVAL;
+	}
+
 	if (apll_rate % freq != 0) {
 		dev_warn(afe->dev,
 			 "%s(), APLL cannot generate freq Hz", __func__);
