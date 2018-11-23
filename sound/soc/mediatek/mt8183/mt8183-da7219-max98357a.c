@@ -31,7 +31,7 @@ static struct snd_soc_jack_pin headset_jack_pins[] = {
 
 };
 
-static int mt3967_mt6358_i2s_hw_params(struct snd_pcm_substream *substream,
+static int mt8183_mt6358_i2s_hw_params(struct snd_pcm_substream *substream,
 				       struct snd_pcm_hw_params *params)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
@@ -43,11 +43,11 @@ static int mt3967_mt6358_i2s_hw_params(struct snd_pcm_substream *substream,
 				      0, mclk_fs, SND_SOC_CLOCK_OUT);
 }
 
-static const struct snd_soc_ops mt3967_mt6358_i2s_ops = {
-	.hw_params = mt3967_mt6358_i2s_hw_params,
+static const struct snd_soc_ops mt8183_mt6358_i2s_ops = {
+	.hw_params = mt8183_mt6358_i2s_hw_params,
 };
 
-static int mt3967_i2s_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
+static int mt8183_i2s_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
 				      struct snd_pcm_hw_params *params)
 {
 	dev_dbg(rtd->dev, "%s(), fix format to 32bit\n", __func__);
@@ -217,8 +217,8 @@ static struct snd_soc_dai_link mt8183_da7219_max98357a_dai_links[] = {
 		.no_pcm = 1,
 		.dpcm_capture = 1,
 		.ignore_suspend = 1,
-		.be_hw_params_fixup = mt3967_i2s_hw_params_fixup,
-		.ops = &mt3967_mt6358_i2s_ops,
+		.be_hw_params_fixup = mt8183_i2s_hw_params_fixup,
+		.ops = &mt8183_mt6358_i2s_ops,
 	},
 	{
 		.name = "I2S1",
@@ -228,8 +228,8 @@ static struct snd_soc_dai_link mt8183_da7219_max98357a_dai_links[] = {
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		.ignore_suspend = 1,
-		.be_hw_params_fixup = mt3967_i2s_hw_params_fixup,
-		.ops = &mt3967_mt6358_i2s_ops,
+		.be_hw_params_fixup = mt8183_i2s_hw_params_fixup,
+		.ops = &mt8183_mt6358_i2s_ops,
 	},
 	{
 		.name = "I2S2",
@@ -244,8 +244,8 @@ static struct snd_soc_dai_link mt8183_da7219_max98357a_dai_links[] = {
 		.no_pcm = 1,
 		.dpcm_capture = 1,
 		.ignore_suspend = 1,
-		.be_hw_params_fixup = mt3967_i2s_hw_params_fixup,
-		.ops = &mt3967_mt6358_i2s_ops,
+		.be_hw_params_fixup = mt8183_i2s_hw_params_fixup,
+		.ops = &mt8183_mt6358_i2s_ops,
 	},
 	{
 		.name = "I2S3",
@@ -255,8 +255,8 @@ static struct snd_soc_dai_link mt8183_da7219_max98357a_dai_links[] = {
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		.ignore_suspend = 1,
-		.be_hw_params_fixup = mt3967_i2s_hw_params_fixup,
-		.ops = &mt3967_mt6358_i2s_ops,
+		.be_hw_params_fixup = mt8183_i2s_hw_params_fixup,
+		.ops = &mt8183_mt6358_i2s_ops,
 	},
 	{
 		.name = "I2S5",
@@ -266,8 +266,8 @@ static struct snd_soc_dai_link mt8183_da7219_max98357a_dai_links[] = {
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		.ignore_suspend = 1,
-		.be_hw_params_fixup = mt3967_i2s_hw_params_fixup,
-		.ops = &mt3967_mt6358_i2s_ops,
+		.be_hw_params_fixup = mt8183_i2s_hw_params_fixup,
+		.ops = &mt8183_mt6358_i2s_ops,
 	},
 	{
 		.name = "TDM",
