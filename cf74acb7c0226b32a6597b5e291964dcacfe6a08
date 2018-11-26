@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6a56a063_281c49cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-11-26T06:59:15Z",
+      "side": 1,
+      "message": "Partially agree, will work in that direction now, i shall abandon this patch and get back in case the new approach hits any blocks upstream.",
+      "parentUuid": "2f0129eb_97f23223",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "cf74acb7c0226b32a6597b5e291964dcacfe6a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7074b5b_70b9ccb4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-24T05:56:27Z",
       "side": 1,
       "message": "I don\u0027t know what you mean here by \"ODM\u0027s have memory bandwidth as a limiting factor\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "cf74acb7c0226b32a6597b5e291964dcacfe6a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0786f7bc_81b70988",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-11-26T06:59:15Z",
+      "side": 1,
+      "message": "This line is taken from the description of issue filed b/119821153.",
+      "parentUuid": "b7074b5b_70b9ccb4",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f3b6b87f_ba9d08fb",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2864,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-11-26T06:59:15Z",
+      "side": 1,
+      "message": "Oops, missed the checkpatch, will fix it when i re-spin the next patch with new approach if this is still required.",
+      "parentUuid": "b61ac7ec_c6ce021a",
+      "range": {
+        "startLine": 2864,
+        "startChar": 0,
+        "endLine": 2864,
+        "endChar": 70
+      },
+      "revId": "cf74acb7c0226b32a6597b5e291964dcacfe6a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a816f53_65345e6b",
         "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2018-11-24T05:56:27Z",
       "side": 1,
       "message": "Rather than arbitrarily rejecting only 4k@60Hz, I think you want to do here is do the math to calculate the actual bandwidth required by the mode (hdisplay * vdisplay * vrefresh * bits_per_pixel), and reject the mode if it cannot be supported by the chipset.",
+      "range": {
+        "startLine": 2866,
+        "startChar": 3,
+        "endLine": 2867,
+        "endChar": 22
+      },
+      "revId": "cf74acb7c0226b32a6597b5e291964dcacfe6a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c1c0870_de014050",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2867,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-11-26T06:59:15Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "4a816f53_65345e6b",
       "range": {
         "startLine": 2866,
         "startChar": 3,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a10d91cd_841793e6",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-11-26T06:59:15Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "7829a9e0_b4ad6860",
+      "range": {
+        "startLine": 2869,
+        "startChar": 9,
+        "endLine": 2869,
+        "endChar": 23
+      },
+      "revId": "cf74acb7c0226b32a6597b5e291964dcacfe6a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cbedcd36_6ae0098c",
         "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2018-11-24T05:56:27Z",
       "side": 1,
       "message": "How is this number derived?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 36
+      },
+      "revId": "cf74acb7c0226b32a6597b5e291964dcacfe6a08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea66891_9a2f5381",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1167349
+      },
+      "writtenOn": "2018-11-26T06:59:15Z",
+      "side": 1,
+      "message": "the math and derivation of this number could be referred in this issue b117855091",
+      "parentUuid": "cbedcd36_6ae0098c",
       "range": {
         "startLine": 47,
         "startChar": 0,
