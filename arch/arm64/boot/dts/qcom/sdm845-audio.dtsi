@@ -344,6 +344,22 @@
 			};
 		};
 
+		fe@4 {
+			is-fe;
+			link-name = "MultiMedia4";
+			cpu {
+				sound-dai = <&q6asmdai  MSM_FRONTEND_DAI_MULTIMEDIA4>;
+			};
+		};
+
+		fe@5 {
+			is-fe;
+			link-name = "MultiMedia5";
+			cpu {
+				sound-dai = <&q6asmdai  MSM_FRONTEND_DAI_MULTIMEDIA5>;
+			};
+		};
+
 		be@1 {
 			link-name = "PRI MI2S Playback";
 			cpu {
