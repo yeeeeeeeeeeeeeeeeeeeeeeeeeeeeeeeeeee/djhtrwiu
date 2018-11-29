@@ -27,6 +27,7 @@ typedef void (*ipi_handler_t) (void *data,
 
 enum ipi_id {
 	IPI_SCP_INIT = 0,
+	IPI_HOST_CMD,
 	IPI_MDP,
 	IPI_MAX,
 };
