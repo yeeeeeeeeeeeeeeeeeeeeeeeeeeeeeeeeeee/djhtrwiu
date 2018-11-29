@@ -568,6 +568,7 @@ static int mtk_rproc_probe(struct platform_device *pdev)
 		dev_err(dev, "unable to allocate remoteproc\n");
 		return -ENOMEM;
 	}
+	rproc->auto_boot = false;
 
 	mproc = (struct mtk_rproc *)rproc->priv;
 	mproc->rproc = rproc;
@@ -655,7 +656,15 @@ static int mtk_rproc_probe(struct platform_device *pdev)
 	if (ret)
 		goto destroy_mutex;
 
-	return ret;
+	if (IS_ENABLED(CONFIG_OF) && dev->of_node) {
+		ret = devm_of_platform_populate(dev);
+		if (ret) {
+			dev_err(dev, "Failed to register sub-devices\n");
+			goto destroy_mutex;
+		}
+	}
+
+	return 0;
 
 destroy_mutex:
 	mutex_destroy(&mproc->scp_mutex);

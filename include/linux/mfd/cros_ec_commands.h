@@ -1295,6 +1295,9 @@ enum ec_feature_code {
 	EC_FEATURE_HOST_EVENT64 = 33,
 	/* EC supports CEC commands */
 	EC_FEATURE_CEC = 35,
+	/* TODO: It's a SCP */
+	/* TODO: This has to be added to EC side too, and sync with ec/include/ec_commands.h */
+	EC_FEATURE_SCP = 37,
 };
 
 #define EC_FEATURE_MASK_0(event_code) (1UL << (event_code % 32))

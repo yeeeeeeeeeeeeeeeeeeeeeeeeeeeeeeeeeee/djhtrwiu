@@ -144,6 +144,12 @@
 
 &mtkrproc {
 	status = "okay";
+
+	mt8183-scp {
+		compatible = "google,cros-ec-scp";
+		// TODO(pihsun): Remove this.
+		mediatek,rproc = <&mtkrproc>;
+	};
 };
 
 &i2c0 {
