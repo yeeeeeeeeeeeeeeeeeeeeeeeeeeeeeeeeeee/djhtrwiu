@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0
 
 wilco_ec-objs				:= core.o mailbox.o debugfs.o sysfs.o \
-					   legacy.o
+					   legacy.o event.o
 obj-$(CONFIG_WILCO_EC)			+= wilco_ec.o
