@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "ce43a691_abab313e",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-11-30T03:37:42Z",
+      "side": 1,
+      "message": "Was adding this as \"m\" for testing purpose, but I just found out that this doesn\u0027t work with \u003dy...\nError message:\n[    5.016798] remoteproc remoteproc0: Direct firmware load for scp.img failed with error -2\nSeems like a timing issue, would investigate why.",
+      "parentUuid": "31c848f9_c98e0b1e",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc969e89_ffb581d5",
         "filename": "drivers/platform/chrome/cros_ec_scp.c",
         "patchSetId": 1
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "ff18f618_39975a01",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-11-30T03:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc969e89_ffb581d5",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b1d8aff_d0c22392",
         "filename": "drivers/platform/chrome/cros_ec_scp.c",
         "patchSetId": 1
@@ -67,6 +103,24 @@
       "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c029b18_118e1f10",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-11-30T03:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b1d8aff_d0c22392",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -90,6 +144,30 @@
       "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d6a09f_bbca71f0",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-11-30T03:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c8236b1_630ac067",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -127,6 +205,24 @@
     },
     {
       "key": {
+        "uuid": "dbcded92_a6a4f6ca",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-11-30T03:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9879314_bc676b70",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b568036_ca7c4628",
         "filename": "drivers/platform/chrome/cros_ec_scp.c",
         "patchSetId": 1
@@ -141,6 +237,24 @@
       "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75225367_3bf291d6",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-11-30T03:37:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b568036_ca7c4628",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +275,24 @@
     },
     {
       "key": {
+        "uuid": "5503ab05_5cb27bc8",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-11-30T03:37:42Z",
+      "side": 1,
+      "message": "Done, also refactor the for loops into one.",
+      "parentUuid": "1afc86da_d645dcf6",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "127fde07_0614e597",
         "filename": "drivers/platform/chrome/cros_ec_scp.c",
         "patchSetId": 1
@@ -172,6 +304,24 @@
       "writtenOn": "2018-11-30T01:24:03Z",
       "side": 1,
       "message": "Yes, also see Alex\u0027s comment in the IPI core code (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1352923/1/drivers/remoteproc/mtk_rproc.c#280).\n\nWe\u0027re doing 2 copies now, maybe one is enough (we probably still need a memcpy_fromio somewhere, though).",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a320b32d_e1858e00",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-11-30T03:37:42Z",
+      "side": 1,
+      "message": "Add a TODO for now.",
+      "parentUuid": "127fde07_0614e597",
       "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
