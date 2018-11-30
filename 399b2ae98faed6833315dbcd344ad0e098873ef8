@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68ed340b_9d1b44d2",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-30T01:24:03Z",
+      "side": 1,
+      "message": "I think it would make sense to have it under mtkrproc",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c848f9_c98e0b1e",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-30T01:24:03Z",
+      "side": 1,
+      "message": "\u003dy seems better?",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc969e89_ffb581d5",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-30T01:24:03Z",
+      "side": 1,
+      "message": "Use SPDX license tag instaed",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b1d8aff_d0c22392",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-30T01:24:03Z",
+      "side": 1,
+      "message": "No need.",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c8236b1_630ac067",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-30T01:24:03Z",
+      "side": 1,
+      "message": "just unsigned long",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 19
+      },
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6a7d2c3_9b265d0b",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-30T01:24:03Z",
+      "side": 1,
+      "message": "What\u0027s the timeout on other busses?",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9879314_bc676b70",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-30T01:24:03Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem super useful, can we work on ec_dev-\u003edin directly?",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b568036_ca7c4628",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-30T01:24:03Z",
+      "side": 1,
+      "message": "Again, I think using response-\u003edata_len below isn\u0027t too bad, and won\u0027t make lines that long.",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1afc86da_d645dcf6",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-30T01:24:03Z",
+      "side": 1,
+      "message": "I\u0027d move this line below the if, just before the for loop.",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127fde07_0614e597",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-11-30T01:24:03Z",
+      "side": 1,
+      "message": "Yes, also see Alex\u0027s comment in the IPI core code (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1352923/1/drivers/remoteproc/mtk_rproc.c#280).\n\nWe\u0027re doing 2 copies now, maybe one is enough (we probably still need a memcpy_fromio somewhere, though).",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
