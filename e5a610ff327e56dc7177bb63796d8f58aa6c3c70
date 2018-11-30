@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80a00304_f77edd59",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T18:44:22Z",
+      "side": 1,
+      "message": "Perhaps we don\u0027t worry about this, but this doesn\u0027t allow for 33 byte RAW_REQUEST messages, with the extra byte stored in the reserved_raw field and the other 32 bytes used as normal. This is an issue in past commits too",
+      "range": {
+        "startLine": 269,
+        "startChar": 5,
+        "endLine": 269,
+        "endChar": 29
+      },
+      "revId": "e5a610ff327e56dc7177bb63796d8f58aa6c3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3db9f5_f8a63fc3",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T18:44:22Z",
+      "side": 1,
+      "message": "Do we want to make it so the raw interface can handle receiving the 256 byte telemetry responses?",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 41
+      },
+      "revId": "e5a610ff327e56dc7177bb63796d8f58aa6c3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78764462_adbccf35",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-11-30T18:44:22Z",
+      "side": 1,
+      "message": "If we wanted to be fancier, we could store this, so that on raw_show() we only print out this many byes from the stored buffer, as opposed to forcing the user to guess where the response ends and the zero fill begins.",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 4
+      },
+      "revId": "e5a610ff327e56dc7177bb63796d8f58aa6c3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
