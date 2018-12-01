@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db860ab5_9795c094",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-01T00:46:11Z",
+      "side": 1,
+      "message": "I did consider but currently nothing even comes close to filling the request buffer so opted to keep it simple.",
+      "parentUuid": "80a00304_f77edd59",
+      "range": {
+        "startLine": 269,
+        "startChar": 5,
+        "endLine": 269,
+        "endChar": 29
+      },
+      "revId": "e5a610ff327e56dc7177bb63796d8f58aa6c3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df3db9f5_f8a63fc3",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5e52050b_94a57ad9",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-01T00:46:11Z",
+      "side": 1,
+      "message": "Yes I can check for telemetry command code and use the larger response size.",
+      "parentUuid": "df3db9f5_f8a63fc3",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 41
+      },
+      "revId": "e5a610ff327e56dc7177bb63796d8f58aa6c3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78764462_adbccf35",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 6
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-30T18:44:22Z",
       "side": 1,
       "message": "If we wanted to be fancier, we could store this, so that on raw_show() we only print out this many byes from the stored buffer, as opposed to forcing the user to guess where the response ends and the zero fill begins.",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 4
+      },
+      "revId": "e5a610ff327e56dc7177bb63796d8f58aa6c3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebfbf7ca_119e66b9",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-01T00:46:11Z",
+      "side": 1,
+      "message": "That is a good idea, I\u0027ve found myself confused interpreting the response data before.  It could also clear after read so as to only return the response data once.",
+      "parentUuid": "78764462_adbccf35",
       "range": {
         "startLine": 126,
         "startChar": 1,
