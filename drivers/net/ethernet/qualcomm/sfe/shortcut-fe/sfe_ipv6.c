@@ -3357,4 +3357,3 @@ EXPORT_SYMBOL(sfe_ipv6_update_rule);
 
 MODULE_DESCRIPTION("Shortcut Forwarding Engine - IPv6 support");
 MODULE_LICENSE("Dual BSD/GPL");
-
