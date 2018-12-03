@@ -657,7 +657,6 @@
 			interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&infracfg CLK_INFRA_SCPSYS>;
 			clock-names = "main";
-			status = "disabled";
 		};
 
 		scp: scp@10500000 {
