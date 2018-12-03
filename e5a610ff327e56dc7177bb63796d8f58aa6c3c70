@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e8610862_5722fddd",
+        "filename": "drivers/platform/chrome/wilco_ec_mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-03T17:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db860ab5_9795c094",
+      "range": {
+        "startLine": 269,
+        "startChar": 5,
+        "endLine": 269,
+        "endChar": 29
+      },
+      "revId": "e5a610ff327e56dc7177bb63796d8f58aa6c3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df3db9f5_f8a63fc3",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 6
@@ -93,6 +117,30 @@
       "revId": "e5a610ff327e56dc7177bb63796d8f58aa6c3c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "238a85b7_98dc3590",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-03T17:03:00Z",
+      "side": 1,
+      "message": "Looks great!",
+      "parentUuid": "5e52050b_94a57ad9",
+      "range": {
+        "startLine": 32,
+        "startChar": 28,
+        "endLine": 32,
+        "endChar": 41
+      },
+      "revId": "e5a610ff327e56dc7177bb63796d8f58aa6c3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
