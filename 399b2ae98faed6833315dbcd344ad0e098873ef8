@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fb31cf3a_da27e410",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-12-03T10:16:50Z",
+      "side": 1,
+      "message": "Moved.",
+      "parentUuid": "4fb5aec4_05d0e420",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31c848f9_c98e0b1e",
         "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
         "patchSetId": 1
