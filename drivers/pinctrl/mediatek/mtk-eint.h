@@ -37,6 +37,7 @@ struct mtk_eint_hw {
 	u8		ports;
 	unsigned int	ap_num;
 	unsigned int	db_cnt;
+	unsigned int	vir_start;
 };
 
 struct mtk_eint;
