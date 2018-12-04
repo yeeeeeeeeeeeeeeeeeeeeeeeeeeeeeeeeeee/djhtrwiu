@@ -224,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "f84784c6_73c88571",
+        "filename": "drivers/platform/chrome/cros_ec_scp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-12-04T09:02:13Z",
+      "side": 1,
+      "message": "cros_ec_spi use 200 ms too, and cros_ec_i2c use the timeout of the i2c_adapter, which default to 1 second.",
+      "parentUuid": "a6a7d2c3_9b265d0b",
+      "revId": "399b2ae98faed6833315dbcd344ad0e098873ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9879314_bc676b70",
         "filename": "drivers/platform/chrome/cros_ec_scp.c",
         "patchSetId": 1
