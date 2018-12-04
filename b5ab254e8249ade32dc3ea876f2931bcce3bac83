@@ -22,6 +22,30 @@
       "revId": "b5ab254e8249ade32dc3ea876f2931bcce3bac83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78823596_47dd0797",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1152408
+      },
+      "writtenOn": "2018-12-04T19:24:40Z",
+      "side": 1,
+      "message": "Basically -\u003eupdate_dfs_bypass should be called regardless of what the current clock is.\nprevious checking was not correct to call with condition, the condition should only be valid for set_clock. I dont think its a race condition here, issue is checking current clock before update_dfs_bypass , which is not correct. Might be better to update comment accordingly.",
+      "parentUuid": "6ee3f48d_7584f5eb",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "b5ab254e8249ade32dc3ea876f2931bcce3bac83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
