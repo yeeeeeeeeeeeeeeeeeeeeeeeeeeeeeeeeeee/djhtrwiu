@@ -43,6 +43,7 @@
 
 #define SENSOR_CLOCK_POLARITY_HIGH     0
 #define SENSOR_CLOCK_POLARITY_LOW      1
+#define NUM_PADS	12
 
 enum {
 	MIPI_OPHY_NCSI2 = 0,
@@ -81,6 +82,12 @@ struct sensor_vc_info_struct {
 	unsigned short VC5_DataType;
 	unsigned short VC5_SIZEH;
 	unsigned short VC5_SIZEV;
+};
+
+enum {
+	TEST_DISABLED = 0X0,
+	TEST_PATTERN_MODE,
+	TEST_DEBUG_MODE,
 };
 
 enum {
@@ -189,7 +196,6 @@ enum {
 struct seninf_csi_info {
 	unsigned int port;
 	unsigned int         seninf;
-	unsigned int  srcType;
 };
 
 struct seninf_csi_mipi {
@@ -202,8 +208,4 @@ struct seninf_csi_mipi {
 	unsigned int     padSel;
 };
 
-#define BASE_VIDIOC_PRIVATE	192		/* 192-255 are private */
-#define VIDIOC_SENINF_SET_CAMTGMUX _IOWR('V', BASE_VIDIOC_PRIVATE + 1, int)
-#define VIDIOC_SENINF_DEBUG _IOWR('V', BASE_VIDIOC_PRIVATE + 2, int)
-#define VIDIOC_SENINF_S_STREAM _IOWR('V', BASE_VIDIOC_PRIVATE + 3, int)
 #endif /*__SENINF_DRV_DEF_H__ */

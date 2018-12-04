@@ -8,9 +8,6 @@
 #include "mt8183.dtsi"
 #include "mt6358.dtsi"
 
-#define USE_OV5695 1
-#define USE_OV2685 0
-#define ENABLE_V4L2_SENINF 1
 / {
 	aliases {
 		serial0 = &uart0;
@@ -33,32 +30,26 @@
 		reg = <0 0x40000000 0 0x80000000>;
 	};
 
-    sensor_v4l2_1: sensor_v4l2_1 {
-        compatible = "mediatek,sensor_v4l2_1";
-#if ENABLE_V4L2_SENINF
-       port@0 {
-           seninf_0: endpoint {
-               remote-endpoint = <&seninf_core>;
-           };
-       };
-#endif
-#if 0
-       port@1 {
-           ov2685_0: endpoint {
-               remote-endpoint = <&ov2685_core>;
-               data-lanes = <1 2>;
-           };
-       };
-#endif
-#if USE_OV5695
-       port@2 {
-           ov5695_0: endpoint {
-               remote-endpoint = <&ov5695_core>;
-               data-lanes = <1 2>;
-           };
-       };
-#endif
-    };
+	sensor_v4l2_1: sensor_v4l2_1 {
+		compatible = "mediatek,sensor_v4l2_1";
+		port@0 {
+			ov2685_0: endpoint {
+				remote-endpoint = <&ov2685_core>;
+				data-lanes = <1 2>;
+			};
+		};
+		port@1 {
+			ov5695_0: endpoint {
+				remote-endpoint = <&ov5695_core>;
+				data-lanes = <1 2>;
+			};
+		};
+		port@2 {
+			seninf_0: endpoint {
+				remote-endpoint = <&seninf_core>;
+			};
+		};
+	};
 
 	chosen {
 		stdout-path = "serial0:921600n8";
@@ -240,14 +231,13 @@
 	clock-frequency = <100000>;
 };
 
-#if USE_OV5695
 &i2c2 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c2_pins>;
 	status = "okay";
 	clock-frequency = <100000>;
 
-	ov5695: ov5695 {
+	sensor_main: sensor_main {
 		compatible = "ovti,ov5695";
 		reg = <0x36>;
 
@@ -275,7 +265,6 @@
 		};
 	};
 };
-#endif
 
 &i2c3 {
 	pinctrl-names = "default";
@@ -284,14 +273,13 @@
 	clock-frequency = <100000>;
 };
 
-#if 1
 &i2c4 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c4_pins>;
 	status = "okay";
 	clock-frequency = <100000>;
 
-	ov2685: ov2685 {
+	sensor_sub: sensor_sub {
 		compatible = "ovti,ov2685";
 		reg = <0x3c>;
 
@@ -311,16 +299,14 @@
 		avdd-supply = <&mt6358_vcama1_reg>;
 		dvdd-supply = <&mt6358_vcn18_reg>;
 		dovdd-supply = <&mt6358_vcamio_reg>;
-#if 0
+
 		port@0 {
 		   ov2685_core: endpoint {
 		       remote-endpoint = <&ov2685_0>;
 		   };
 		};
-#endif
 	};
 };
-#endif
 
 &i2c5 {
 	pinctrl-names = "default";
@@ -354,6 +340,7 @@
 				data-lanes = <2 4>;
 			};
 		};
+
 		port@1 {
 			reg = <1>;
 			mipi_in_cam1: endpoint@0 {
@@ -362,13 +349,12 @@
 			};
 		};
 	};
-#if ENABLE_V4L2_SENINF
+
 	port@2 {
-	   seninf_core: endpoint {
-	       remote-endpoint = <&seninf_0>;
+		seninf_core: endpoint {
+			remote-endpoint = <&seninf_0>;
 	   };
 	};
-#endif
 };
 
 &pio {

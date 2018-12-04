@@ -87,15 +87,32 @@ fl_async_bound(struct v4l2_async_notifier *notifier,
 	return 0;
 }
 
+static struct v4l2_subdev* get_subdev_by_name(struct sensor_v4l2_device *vpfe, char* name)
+{
+	struct device_node *node;
+	struct v4l2_subdev *sd = NULL;
+	list_for_each_entry(sd, &vpfe->v4l2_dev.subdevs, list) {
+		if (!(sd->flags & V4L2_SUBDEV_FL_HAS_DEVNODE))
+			continue;
+		node = to_of_node(sd->fwnode);
+		if(!strcmp(node->name, name))
+			return sd;
+	}
+	return NULL;
+}
+
 static int fl_probe_complete(struct sensor_v4l2_device *vpfe)
 {
 	//struct video_device *vdev;
 	//struct vb2_queue *q;
 	int err;
+	int i=0;
+	int ret;
     struct v4l2_subdev *sd;
+	struct v4l2_subdev *srcSd, *sinkSd;
+	struct device_node *node;
 
-    pr_err("fl_probe_complete + \n");
-    pr_err("@@7 \n");
+    pr_err("@@1 fl_probe_complete + \n");
 	//spin_lock_init(&vpfe->dma_queue_lock);
 	//mutex_init(&vpfe->lock);
 
@@ -114,11 +131,35 @@ static int fl_probe_complete(struct sensor_v4l2_device *vpfe)
 		if (!(sd->flags & V4L2_SUBDEV_FL_HAS_DEVNODE))
 			continue;
 #if defined(CONFIG_MEDIA_CONTROLLER)
-        sd->entity.name = video_device_node_name(sd->devnode);
-        pr_err("sd->entity.name %s \n", sd->entity.name);
+		vpfe->subdevs[i++] = sd;
+		node = to_of_node(sd->fwnode);
+		pr_err("@@ node name %s", node->name);
+		sd->entity.name = node->name;
+        //sd->entity.name = video_device_node_name(sd->devnode);
+        pr_err("@@ sd->entity.name %s entity->graph_obj.id %d\n", sd->entity.name, sd->entity.graph_obj.id);
 #endif
 	}
 
+	srcSd = get_subdev_by_name(vpfe,"sensor_main");//vpfe->subdevs[1]; //main_sensor
+	sinkSd = get_subdev_by_name(vpfe,"seninf");//vpfe->subdevs[0]; //seninf
+	pr_err("subdevs.entity.name %s %s\n", srcSd->entity.name, sinkSd->entity.name);
+	ret = media_create_pad_link(&srcSd->entity, 0, &sinkSd->entity, 0, MEDIA_LNK_FL_DYNAMIC);
+	//ret =  media_create_pad_links(vpfe->v4l2_dev.mdev, 0, &srcSd->entity, 0, 0, &sinkSd->entity, 2, MEDIA_LNK_FL_DYNAMIC, 0);
+	if (ret) {
+		pr_err("fail to create pad link %s %s\n", srcSd->entity.name, sinkSd->entity.name);
+	}
+	srcSd = get_subdev_by_name(vpfe,"sensor_sub");//vpfe->subdevs[2]; //sub_sensor
+	sinkSd = get_subdev_by_name(vpfe,"seninf");//vpfe->subdevs[0]; //seninf
+	pr_err("subdevs.entity.name %s %s\n", srcSd->entity.name, sinkSd->entity.name);
+	ret = media_create_pad_link(&srcSd->entity, 0, &sinkSd->entity, 1, MEDIA_LNK_FL_DYNAMIC);
+	if (ret) {
+		pr_err("fail to create pad link %s %s\n", srcSd->entity.name, sinkSd->entity.name);
+	}
+	pr_err("subdevs.entity.name %s %s\n", sinkSd->entity.name, vpfe->vdev->entity.name);
+	ret = media_create_pad_link(&sinkSd->entity, 4, &vpfe->vdev->entity, 0, MEDIA_LNK_FL_DYNAMIC);
+	if (ret) {
+		pr_err("fail to create pad link %s %s\n", sinkSd->entity.name, vpfe->vdev->entity.name);
+	}
 
     pr_err("fl_probe_complete - \n");
     pr_err("@@9 \n");
@@ -217,25 +258,79 @@ static void sensor_unregister_entities(struct sensor_v4l2_device *isp)
 
 
 #define BASE_VIDIOC_PRIVATE	192		/* 192-255 are private */
-#define VIDIOC_CAMERA_S_STREAM _IOWR('V', BASE_VIDIOC_PRIVATE + 1, int)
+#define VIDIOC_P1NODE_S_STREAM _IOWR('V', BASE_VIDIOC_PRIVATE + 5, int)
+
 
 static long sensor_v4l2_core_ioctl(struct file *filp, unsigned int cmd,
 			       unsigned long arg)
 {
+	struct video_device *vdev = video_devdata(filp);
+	struct media_graph graph;
+	struct media_entity *entity;
+	struct v4l2_subdev *sd;
+	struct v4l2_subdev *sensor_sd = NULL, *seninf_sd = NULL;
+	int rc = 0;
+
     //void __user *argp = (void __user *)arg;
-    pr_err("@@v4l2 cmd %x %x",(int)cmd, (int)VIDIOC_CAMERA_S_STREAM);
+    printk("sensor_v4l2_core_ioctl-(%d)", arg);
     switch (cmd) {
-        case VIDIOC_CAMERA_S_STREAM:
-            pr_err("@@v4l2 VIDIOC_S_STREAM\n");
+        case VIDIOC_P1NODE_S_STREAM:
+			entity = &vdev->entity;
+            printk("@@v4l2 VIDIOC_P1NODE_S_STREAM 0x%x %s \n",entity, entity->name);
+			media_graph_walk_init(&graph, entity->graph_obj.mdev);
+			media_graph_walk_start(&graph, entity);
+			while ((entity = media_graph_walk_next(&graph))) {
+				if(entity->function == MEDIA_ENT_F_CAM_SENSOR) //only two subdevs for p1_node case
+				{
+					printk("@3 entity->name %s", entity->name);
+					sd = container_of(entity, struct v4l2_subdev, entity);
+					//rc = v4l2_subdev_call(sd, video, s_stream, 1);
+					if(!strcmp(entity->name, "seninf"))
+						seninf_sd = sd;
+					else if(!strncmp(entity->name, "sensor", 6))
+						sensor_sd = sd;
+				}
+			}
+			if(seninf_sd != NULL) //seninf must stream on first
+				rc = v4l2_subdev_call(seninf_sd, video, s_stream, arg);
+			if(sensor_sd != NULL)
+				rc = v4l2_subdev_call(sensor_sd, video, s_stream, arg);
         break;
     }
     return 0;
 }
+int sensor_v4l2_open(struct file *filp)
+{
+	printk("sensor_v4l2_open");
+	return 0;
+}
 
 static const struct media_file_operations sensor_v4l2_core_fops = {
-	.ioctl = sensor_v4l2_core_ioctl,
+	.open = sensor_v4l2_open,
+};
+
+int sensor_v4l2_ioctl_streamon(struct file *file, void *priv, enum v4l2_buf_type i)
+{
+	printk("sensor_v4l2_ioctl_streamon");
+	return 0;
+}
+
+int sensor_v4l2_ioctl_streamoff(struct file *file, void *priv, enum v4l2_buf_type i)
+{
+	printk("sensor_v4l2_ioctl_streamoff");
+	return 0;
+}
+
+static const struct v4l2_ioctl_ops sensor_v4l2_ioctl_ops = {
+	.vidioc_streamon = sensor_v4l2_ioctl_streamon,
+	.vidioc_streamoff = sensor_v4l2_ioctl_streamoff,
+};
+
+static const struct v4l2_file_operations sensor_v4l2_fops = {
+	.owner = THIS_MODULE,
+	.unlocked_ioctl = sensor_v4l2_core_ioctl,
 #ifdef CONFIG_COMPAT
-	.compat_ioctl = sensor_v4l2_core_ioctl,
+	.compat_ioctl32 = sensor_v4l2_core_ioctl,
 #endif
 };
 
@@ -247,16 +342,22 @@ static const struct v4l2_async_notifier_operations fl_async_ops = {
 static int sensor_V4L2_probe(struct platform_device *dev)
 {
 	struct sensor_v4l2_device *pfdev;
+	struct media_pad *pads;
+	struct media_device *mdev;
+	int i=0;
     //struct media_device *tpmdev = NULL;
 	int rc = 0;
-	v4l2_dbg(1, debug, dev, "Probe start 2 \n");
+	v4l2_dbg(1, debug, dev, "Probe start 4\n");
 	pr_err("+\n");
 
+
+	//pads = &pfdev->pad;
 	pfdev = devm_kzalloc(&dev->dev, sizeof(*pfdev), GFP_KERNEL);
 	if (!pfdev) {
 		dev_err(&dev->dev, "could not allocate memory\n");
 		return -ENOMEM;
 	}
+	pads = pfdev->pads;
 
 	pfdev->vdev = video_device_alloc();
 	if (WARN_ON(!pfdev->vdev)) {
@@ -300,8 +401,25 @@ pr_err("@@9 \n");
     pr_err("@@10 \n");
     pfdev->vdev->entity.obj_type = MEDIA_ENTITY_TYPE_VIDEO_DEVICE; //MEDIA_ENTITY_TYPE_BASE;//MEDIA_ENT_T_DEVNODE_V4L;
     pfdev->vdev->entity.graph_obj.id = 2;
-    pfdev->vdev->entity.graph_obj.mdev = pfdev->v4l2_dev.mdev;
-    media_entity_pads_init(&pfdev->vdev->entity, 0, NULL);
+	mdev = pfdev->v4l2_dev.mdev;
+	//mdev->devnode->fops = &sensor_v4l2_core_fops;
+    //pfdev->vdev->entity.graph_obj.mdev = pfdev->v4l2_dev.mdev; //??????? louis add this will cause warning in media_device_register_entity
+
+	//for(i=0; i<4; i++)
+	//	pads[i].flags = MEDIA_PAD_FL_SOURCE;
+    //media_entity_pads_init(&pfdev->vdev->entity, 4, pads);
+    //pads->flags = MEDIA_PAD_FL_SOURCE;
+	//media_entity_pads_init(&pfdev->vdev->entity, 1, pads);
+#if 0 //ok
+	pfdev->pad.flags = MEDIA_PAD_FL_SINK;
+	pfdev->vdev->entity.function = MEDIA_ENT_F_IO_V4L;
+	media_entity_pads_init(&pfdev->vdev->entity, 1, &pfdev->pad);
+#else
+	for(i=0; i<4; i++)
+		pads[i].flags = MEDIA_PAD_FL_SINK;
+	pfdev->vdev->entity.function = MEDIA_ENT_F_IO_V4L;
+	media_entity_pads_init(&pfdev->vdev->entity, 4, pads);
+#endif
     media_device_init(pfdev->v4l2_dev.mdev);
 
 #endif
@@ -313,7 +431,22 @@ pr_err("@@9 \n");
             "Unable to register v4l2 device.\n");
         //return rc;
     }
+#if 1 //louis
+	pfdev->vdev->release = video_device_release_empty;
+    pfdev->vdev->fops = &sensor_v4l2_fops;
+	pfdev->vdev->ioctl_ops = &sensor_v4l2_ioctl_ops;
+	pfdev->vdev->v4l2_dev = &pfdev->v4l2_dev;
+	snprintf(pfdev->vdev->name, sizeof(pfdev->vdev->name),
+		 "%s","p1_node");
+	pfdev->vdev->entity.name = pfdev->vdev->name;
+	rc = video_register_device(pfdev->vdev, VFL_TYPE_GRABBER, -1);
+	if (rc) {
+        pr_err(
+            "Unable to register video device.\n");
+	}
+#endif
     platform_set_drvdata(dev, pfdev);
+
     pr_err("@@11 \n");
 
     pr_err("platform_set_drvdata num_subdevs %d\n", pfdev->notifier.num_subdevs);

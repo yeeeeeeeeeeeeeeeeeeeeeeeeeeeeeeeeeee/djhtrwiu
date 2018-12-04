@@ -122,6 +122,8 @@ struct sensor_v4l2_device {
 	struct v4l2_subdev **sd;
 	struct v4l2_async_subdev *asd[ISP_MAX_SUBDEVS];
 	struct v4l2_subdev *subdevs[ISP_MAX_SUBDEVS];
+	struct media_pad pads[4];
+	struct media_pad pad;
 };
 
 #if 0

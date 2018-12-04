@@ -1063,10 +1063,11 @@ static int ov5695_s_stream(struct v4l2_subdev *sd, int on)
 
 	pr_err("ov5695 s_stream-(%d)\n", on);
 	mutex_lock(&ov5695->mutex);
+#if 0
 	on = !!on;
 	if (on == ov5695->streaming)
 		goto unlock_and_return;
-
+#endif
 	if (on) {
 		ret = pm_runtime_get_sync(&client->dev);
 		if (ret < 0) {
@@ -1222,6 +1223,11 @@ static int __maybe_unused ov5695_runtime_suspend(struct device *dev)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct ov5695 *ov5695 = to_ov5695(sd);
 
+	if(ov5695->streaming == 1)
+	{
+		__ov5695_stop_stream(ov5695);
+		ov5695->streaming = 0;
+	}
 	__ov5695_power_off(ov5695);
 
 	return 0;
@@ -1495,6 +1501,7 @@ static int ov5695_probe(struct i2c_client *client,
 	if (!ov5695)
 		return -ENOMEM;
 
+	ov5695->streaming = 0;
 	ov5695->client = client;
 	ov5695->cur_mode = &supported_modes[0];
 
