@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "06f1f840_ac8f19c8",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-05T20:00:24Z",
+      "side": 1,
+      "message": "I feel like explicit is better even if it is the default",
+      "parentUuid": "9b1e0a6a_95360f36",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 10
+      },
+      "revId": "80f96457255625a28e968b27044a91a3716f46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "637eb428_bfa674ae",
         "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
         "patchSetId": 9
