@@ -11,6 +11,7 @@
 #include <dt-bindings/clock/qcom,lpass-sdm845.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
 #include <dt-bindings/clock/qcom,videocc-sdm845.h>
+#include <dt-bindings/interconnect/qcom,sdm845.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/phy/phy-qcom-qusb2.h>
 #include <dt-bindings/power/qcom-aoss-qmp.h>
@@ -1994,8 +1995,8 @@
 			interrupt-controller;
 			#interrupt-cells = <1>;
 
-			interconnects = <&qnoc 38 &qnoc 512>,
-					<&qnoc 39 &qnoc 512>;
+			interconnects = <&qnoc MASTER_MDP0 &qnoc SLAVE_EBI1>,
+					<&qnoc MASTER_MDP1 &qnoc SLAVE_EBI1>;
 			interconnect-names = "port0", "port1";
 
 			iommus = <&apps_smmu 0x880 0x8>,
