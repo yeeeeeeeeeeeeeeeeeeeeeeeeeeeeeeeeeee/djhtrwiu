@@ -577,7 +577,7 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&spi_pins_1>;
 	mediatek,pad-select = <0>;
-	status = "disabled";
+	status = "okay";
 
 	spidev1: spi@0 {
 		compatible = "linux,spidev";
