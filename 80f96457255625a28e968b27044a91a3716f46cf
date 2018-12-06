@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "abb0ed38_cc803b2a",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T02:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27056a16_8dec5876",
+      "range": {
+        "startLine": 72,
+        "startChar": 14,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "80f96457255625a28e968b27044a91a3716f46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b1e0a6a_95360f36",
         "filename": "drivers/platform/chrome/Kconfig",
         "patchSetId": 9
@@ -115,6 +139,30 @@
       "revId": "80f96457255625a28e968b27044a91a3716f46cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c02dc7_9d5b3e29",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2018-12-06T02:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df5b29d6_a4da1106",
+      "range": {
+        "startLine": 107,
+        "startChar": 19,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "80f96457255625a28e968b27044a91a3716f46cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
