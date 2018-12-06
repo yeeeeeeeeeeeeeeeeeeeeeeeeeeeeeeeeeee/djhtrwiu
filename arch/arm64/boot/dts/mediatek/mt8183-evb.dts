@@ -43,6 +43,18 @@
 			reg = <0 0x50000000 0 0x2900000>;
 			no-map;
 		};
+		dip_mem_reserved: dip_mem_region {
+			compatible = "mediatek,reserve-memory-dip-smem";
+			reg = <0 0x42000000 0 0x01A00000>;
+			no-map;
+		};
+		cam_mem_reserved: cam_mem_region {
+			compatible = "mediatek,reserve-memory-cam-smem";
+			no-map;
+			size = <0 0x01400000>; /* 20 MB share mem size */
+			alignment = <0 0x1000>;
+			alloc-ranges = <0 0x40000000 0 0x10000000>;
+		};
 	};
 
 	usb_p0_vbus: regulator@0 {

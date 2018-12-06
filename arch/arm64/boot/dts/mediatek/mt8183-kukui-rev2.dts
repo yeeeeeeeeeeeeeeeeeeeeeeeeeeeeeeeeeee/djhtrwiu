@@ -119,6 +119,20 @@
 	};
 };
 
+&i2c2 {
+        sensor_main: sensor_main {
+                status = "okay";
+                reset-gpios = <&pio 111 1>;
+        };
+};
+
+&i2c4 {
+        sensor_sub: sensor_sub {
+                status = "okay";
+                reset-gpios = <&pio 107 1>;
+        };
+};
+
 &panel {
 	compatible = "innolux,p097pfg_ssd2858";
 	reg = <0>;
