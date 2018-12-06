@@ -8,6 +8,7 @@
 #include <linux/module.h>
 #include <linux/mailbox_controller.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
+#include "../../mailbox/mtk-cmdq-debug.h"
 
 #define CMDQ_WRITE_ENABLE_MASK	BIT(0)
 #define CMDQ_EOC_IRQ_EN		BIT(0)
@@ -61,6 +62,9 @@ static void cmdq_client_timeout(struct timer_list *t)
 	struct cmdq_client *client = from_timer(client, t, timer);
 
 	dev_err(client->client.dev, "cmdq timeout!\n");
+#ifdef CONFIG_MTK_CMDQ_DEBUG
+	mbox_free_channel(client->chan);
+#endif
 }
 
 struct cmdq_client *cmdq_mbox_create(struct device *dev, int index, u32 timeout)
@@ -380,5 +384,27 @@ int cmdq_pkt_flush(struct cmdq_pkt *pkt)
 	return cmplt.err ? -EFAULT : 0;
 }
 EXPORT_SYMBOL(cmdq_pkt_flush);
+
+int cmdq_dump_pkt(struct device *dev, struct cmdq_pkt *pkt)
+{
+	struct cmdq_buf_dump *buf_dump;
+
+	if (!pkt || !dev)
+		return -EINVAL;
+
+	buf_dump = kmalloc(sizeof(*buf_dump), GFP_ATOMIC);
+	buf_dump->dev = dev;
+	buf_dump->timeout = 0;
+	buf_dump->cmd_buf = kmalloc(pkt->cmd_buf_size, GFP_ATOMIC);
+	buf_dump->cmd_buf_size = pkt->cmd_buf_size;
+	buf_dump->pa_offset = -1;
+	memcpy(buf_dump->cmd_buf, pkt->va_base, pkt->cmd_buf_size);
+	dev_err(dev, "Normal dump cmdq pkt start --------\n");
+	cmdq_buf_cmd_parse(buf_dump);
+	dev_err(dev, "Normal dump cmdq pkt end   --------\n");
+
+	return 0;
+}
+EXPORT_SYMBOL(cmdq_dump_pkt);
 
 MODULE_LICENSE("GPL v2");

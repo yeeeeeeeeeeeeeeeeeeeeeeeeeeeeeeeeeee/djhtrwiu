@@ -6,6 +6,7 @@
 #ifndef __RPROC_MTK_COMMON_H
 #define __RPROC_MTK_COMMON_H
 
+#include <linux/dma-mapping.h>
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
 #include <linux/platform_device.h>
@@ -69,6 +70,7 @@ struct mtk_scp {
 	void __iomem *cpu_addr;
 	phys_addr_t phys_addr;
 	size_t dram_size;
+	struct dma_map_ops dma_ops;
 
 	struct rproc_subdev *rpmsg_subdev;
 };

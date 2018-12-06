@@ -13,6 +13,9 @@
 #include <linux/remoteproc/mtk_scp.h>
 #include <media/videobuf2-dma-contig.h>
 #include "mtk-mdp3-core.h"
+#ifdef MDP_DEBUG
+#include "mtk-mdp3-debug.h"
+#endif
 #include "mtk-mdp3-m2m.h"
 
 /* MDP debug log level (0-3). 3 shows all the logs. */
@@ -25,6 +28,18 @@ static const struct of_device_id mdp_of_ids[] = {
 	{},
 };
 MODULE_DEVICE_TABLE(of, mdp_of_ids);
+
+#ifdef MDP_UT
+extern ssize_t mdp_ut_run(struct device *dev, struct device_attribute *attr,
+			  char *buf);
+
+ssize_t ut_show(struct device *dev, struct device_attribute *attr, char *buf)
+{
+	return mdp_ut_run(dev, attr, buf);
+}
+
+static DEVICE_ATTR_RO(ut);
+#endif
 
 struct platform_device *mdp_get_plat_device(struct platform_device *pdev)
 {
@@ -154,6 +169,10 @@ static int mdp_probe(struct platform_device *pdev)
 	ida_init(&mdp->mdp_ida);
 	platform_set_drvdata(pdev, mdp);
 
+#ifdef MDP_DEBUG
+	mdp_debug_init(pdev);
+#endif
+
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
 	pm_runtime_enable(dev);
 
@@ -171,6 +190,9 @@ static int mdp_probe(struct platform_device *pdev)
 	}
 
 	dev_dbg(dev, "mdp-%d registered successfully\n", pdev->id);
+#ifdef MDP_UT
+	device_create_file(&pdev->dev, &dev_attr_ut);
+#endif
 	return 0;
 
 err_unregister_device:
@@ -204,6 +226,9 @@ static int mdp_remove(struct platform_device *pdev)
 	mdp_vpu_shared_mem_free(&mdp->vpu);
 
 	dev_dbg(&pdev->dev, "%s driver unloaded\n", pdev->name);
+#ifdef MDP_UT
+	device_remove_file(&pdev->dev, &dev_attr_ut);
+#endif
 	return 0;
 }
 

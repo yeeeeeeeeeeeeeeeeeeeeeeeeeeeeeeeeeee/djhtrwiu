@@ -9,6 +9,9 @@
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-m2m.h"
+#ifdef MDP_DEBUG
+#include "mtk-mdp3-debug.h"
+#endif
 
 #include "mdp-platform.h"
 #include "mmsys_mutex.h"
@@ -172,6 +175,7 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			switch (subfrm->sofs[index]) {
 			case MDP_RDMA0:
 				MM_REG_CLEAR(cmd, RDMA0_SOF);
+				MM_REG_CLEAR(cmd, RDMA0_DONE);
 				break;
 			case MDP_TDSHP0:
 				MM_REG_CLEAR(cmd, TDSHP0_SOF);
@@ -184,12 +188,14 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 				break;
 			case MDP_WDMA:
 				MM_REG_CLEAR(cmd, WDMA0_SOF);
+				MM_REG_CLEAR(cmd, WDMA0_DONE);
 				break;
 			case MDP_WROT0:
 #if WROT0_DISP_SRAM_SHARING
 				MM_REG_WAIT_NO_CLEAR(cmd, WROT0_SRAM_READY);
 #endif
 				MM_REG_CLEAR(cmd, WROT0_SOF);
+				MM_REG_CLEAR(cmd, WROT0_DONE);
 				break;
 			default:
 				break;
@@ -378,6 +384,14 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 
 	if (cb_param->mdp_ctx)
 		mdp_m2m_job_finish(cb_param->mdp_ctx);
+#ifdef MDP_DEBUG
+	if (data.sta == CMDQ_CB_ERROR) {
+		struct mdp_func_struct *p_func = mdp_get_func();
+
+		p_func->mdp_dump_mmsys_config();
+		mdp_dump_info(~0, 1);
+	}
+#endif
 
 	if (cb_param->user_cmdq_cb) {
 		struct cmdq_cb_data user_cb_data;
@@ -430,6 +444,9 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		wake_up(&mdp->callback_wq);
 		return ret;
 	}
+#ifdef MDP_UT
+	/* cmdq_dump_pkt(&mdp->pdev->dev, cmd.pkt); */
+#endif
 
 	// TODO: engine conflict dispatch
 	for (i = 0; i < param->config->num_components; i++)

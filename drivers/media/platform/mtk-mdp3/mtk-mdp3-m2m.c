@@ -9,6 +9,9 @@
 #include <media/v4l2-event.h>
 #include <media/videobuf2-dma-contig.h>
 #include "mtk-mdp3-m2m.h"
+#ifdef MDP_UT
+int mdp_ut(struct mdp_dev *mdp);
+#endif
 
 static inline struct mdp_m2m_ctx *fh_to_ctx(struct v4l2_fh *fh)
 {

@@ -17,6 +17,7 @@
 #include <media/media-entity.h>
 #include <media/v4l2-async.h>
 #include <media/v4l2-ctrls.h>
+#include <media/v4l2-event.h>
 #include <media/v4l2-subdev.h>
 
 #ifndef V4L2_CID_DIGITAL_GAIN
@@ -709,6 +710,8 @@ static int ov5695_write_reg(struct i2c_client *client, u16 reg,
 	u8 buf[6];
 	u8 *val_p;
 	__be32 val_be;
+	u32 ret;
+	u8 retry_cnt = 5;
 
 	if (len > 4)
 		return -EINVAL;
@@ -724,8 +727,20 @@ static int ov5695_write_reg(struct i2c_client *client, u16 reg,
 	while (val_i < 4)
 		buf[buf_i++] = val_p[val_i++];
 
-	if (i2c_master_send(client, buf, len + 2) != len + 2)
+	do {
+		ret = i2c_master_send(client, buf, len + 2);
+		if (ret != len + 2)
+			pr_err("i2c_master_send fail:%d retry:%d\n",
+			       ret, retry_cnt);
+		else
+			break;
+		retry_cnt--;
+	} while (retry_cnt != 0);
+
+	if (retry_cnt == 0)	{
+		pr_err("i2c write fail(%d) len(%d)\n", ret, len + 2);
 		return -EIO;
+	}
 
 	return 0;
 }
@@ -805,6 +820,18 @@ ov5695_find_best_fit(struct v4l2_subdev_format *fmt)
 	return &supported_modes[cur_best_fit];
 }
 
+static int ov5695_subscribe_event(struct v4l2_subdev *sd,
+				  struct v4l2_fh *fh,
+				  struct v4l2_event_subscription *sub)
+{
+	switch (sub->type) {
+	case V4L2_EVENT_CTRL:
+		return v4l2_ctrl_subdev_subscribe_event(sd, fh, sub);
+	default:
+		return -EINVAL;
+	}
+}
+
 static int ov5695_set_fmt(struct v4l2_subdev *sd,
 			  struct v4l2_subdev_pad_config *cfg,
 			  struct v4l2_subdev_format *fmt)
@@ -820,6 +847,10 @@ static int ov5695_set_fmt(struct v4l2_subdev *sd,
 	fmt->format.width = mode->width;
 	fmt->format.height = mode->height;
 	fmt->format.field = V4L2_FIELD_NONE;
+	fmt->format.colorspace = V4L2_COLORSPACE_SRGB;
+	fmt->format.xfer_func = V4L2_XFER_FUNC_DEFAULT;
+	fmt->format.ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+	fmt->format.quantization = V4L2_QUANTIZATION_DEFAULT;
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
 		*v4l2_subdev_get_try_format(sd, cfg, fmt->pad) = fmt->format;
@@ -854,6 +885,10 @@ static int ov5695_get_fmt(struct v4l2_subdev *sd,
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
 		fmt->format = *v4l2_subdev_get_try_format(sd, cfg, fmt->pad);
+		fmt->format.colorspace = V4L2_COLORSPACE_SRGB;
+		fmt->format.xfer_func = V4L2_XFER_FUNC_DEFAULT;
+		fmt->format.ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+		fmt->format.quantization = V4L2_QUANTIZATION_DEFAULT;
 #else
 		mutex_unlock(&ov5695->mutex);
 		return -ENOTTY;
@@ -863,6 +898,10 @@ static int ov5695_get_fmt(struct v4l2_subdev *sd,
 		fmt->format.height = mode->height;
 		fmt->format.code = MEDIA_BUS_FMT_SBGGR10_1X10;
 		fmt->format.field = V4L2_FIELD_NONE;
+		fmt->format.colorspace = V4L2_COLORSPACE_SRGB;
+		fmt->format.xfer_func = V4L2_XFER_FUNC_DEFAULT;
+		fmt->format.ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+		fmt->format.quantization = V4L2_QUANTIZATION_DEFAULT;
 	}
 	mutex_unlock(&ov5695->mutex);
 
@@ -924,9 +963,10 @@ static int __ov5695_start_stream(struct ov5695 *ov5695)
 
 	/* In case these controls are set before streaming */
 	ret = __v4l2_ctrl_handler_setup(&ov5695->ctrl_handler);
-	if (ret)
+	if (ret) {
+		pr_err("__v4l2_ctrl_handler_setup fail %d\n", ret);
 		return ret;
-
+	}
 	return ov5695_write_reg(ov5695->client, OV5695_REG_CTRL_MODE,
 				OV5695_REG_VALUE_08BIT, OV5695_MODE_STREAMING);
 }
@@ -943,6 +983,7 @@ static int ov5695_s_stream(struct v4l2_subdev *sd, int on)
 	struct i2c_client *client = ov5695->client;
 	int ret = 0;
 
+	pr_info("ov5695 s_stream-%d\n", on);
 	mutex_lock(&ov5695->mutex);
 	on = !!on;
 	if (on == ov5695->streaming)
@@ -1004,7 +1045,7 @@ static int __ov5695_power_on(struct ov5695 *ov5695)
 
 	/* 8192 cycles prior to first SCCB transaction */
 	delay_us = ov5695_cal_delay(8192);
-	usleep_range(delay_us, delay_us * 2);
+	usleep_range(delay_us  * 2, delay_us * 4);
 
 	return 0;
 
@@ -1036,6 +1077,10 @@ static int __maybe_unused ov5695_runtime_suspend(struct device *dev)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct ov5695 *ov5695 = to_ov5695(sd);
 
+	if (ov5695->streaming == 1) {
+		__ov5695_stop_stream(ov5695);
+		ov5695->streaming = 0;
+	}
 	__ov5695_power_off(ov5695);
 
 	return 0;
@@ -1074,6 +1119,11 @@ static const struct v4l2_subdev_internal_ops ov5695_internal_ops = {
 };
 #endif
 
+static const struct v4l2_subdev_core_ops ov5695_core_ops = {
+	.subscribe_event = ov5695_subscribe_event,
+	.unsubscribe_event = v4l2_event_subdev_unsubscribe,
+};
+
 static const struct v4l2_subdev_video_ops ov5695_video_ops = {
 	.s_stream = ov5695_s_stream,
 };
@@ -1086,6 +1136,7 @@ static const struct v4l2_subdev_pad_ops ov5695_pad_ops = {
 };
 
 static const struct v4l2_subdev_ops ov5695_subdev_ops = {
+	.core	= &ov5695_core_ops,
 	.video	= &ov5695_video_ops,
 	.pad	= &ov5695_pad_ops,
 };
@@ -1180,37 +1231,54 @@ static int ov5695_initialize_controls(struct ov5695 *ov5695)
 
 	h_blank = mode->hts_def - mode->width;
 	ov5695->hblank = v4l2_ctrl_new_std(handler, NULL, V4L2_CID_HBLANK,
-				h_blank, h_blank, 1, h_blank);
+					   h_blank, h_blank, 1, h_blank);
 	if (ov5695->hblank)
 		ov5695->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
 	vblank_def = mode->vts_def - mode->height;
-	ov5695->vblank = v4l2_ctrl_new_std(handler, &ov5695_ctrl_ops,
-				V4L2_CID_VBLANK, vblank_def,
-				OV5695_VTS_MAX - mode->height,
-				1, vblank_def);
+	ov5695->vblank = v4l2_ctrl_new_std(handler,
+					   &ov5695_ctrl_ops,
+					   V4L2_CID_VBLANK,
+					   vblank_def,
+					   OV5695_VTS_MAX - mode->height,
+					   1,
+					   vblank_def);
 
 	exposure_max = mode->vts_def - 4;
-	ov5695->exposure = v4l2_ctrl_new_std(handler, &ov5695_ctrl_ops,
-				V4L2_CID_EXPOSURE, OV5695_EXPOSURE_MIN,
-				exposure_max, OV5695_EXPOSURE_STEP,
-				mode->exp_def);
+	ov5695->exposure = v4l2_ctrl_new_std(handler,
+					     &ov5695_ctrl_ops,
+					     V4L2_CID_EXPOSURE,
+					     OV5695_EXPOSURE_MIN,
+					     exposure_max,
+					     OV5695_EXPOSURE_STEP,
+					     mode->exp_def);
 
-	ov5695->anal_gain = v4l2_ctrl_new_std(handler, &ov5695_ctrl_ops,
-				V4L2_CID_ANALOGUE_GAIN, ANALOG_GAIN_MIN,
-				ANALOG_GAIN_MAX, ANALOG_GAIN_STEP,
-				ANALOG_GAIN_DEFAULT);
+	ov5695->anal_gain = v4l2_ctrl_new_std(handler,
+					      &ov5695_ctrl_ops,
+					      V4L2_CID_ANALOGUE_GAIN,
+					      ANALOG_GAIN_MIN,
+					      ANALOG_GAIN_MAX,
+					      ANALOG_GAIN_STEP,
+					      ANALOG_GAIN_DEFAULT);
 
 	/* Digital gain */
-	ov5695->digi_gain = v4l2_ctrl_new_std(handler, &ov5695_ctrl_ops,
-				V4L2_CID_DIGITAL_GAIN, OV5695_DIGI_GAIN_MIN,
-				OV5695_DIGI_GAIN_MAX, OV5695_DIGI_GAIN_STEP,
-				OV5695_DIGI_GAIN_DEFAULT);
+	ov5695->digi_gain = v4l2_ctrl_new_std(handler,
+					      &ov5695_ctrl_ops,
+					      V4L2_CID_DIGITAL_GAIN,
+					      OV5695_DIGI_GAIN_MIN,
+					      OV5695_DIGI_GAIN_MAX,
+					      OV5695_DIGI_GAIN_STEP,
+					      OV5695_DIGI_GAIN_DEFAULT);
 
-	ov5695->test_pattern = v4l2_ctrl_new_std_menu_items(handler,
-				&ov5695_ctrl_ops, V4L2_CID_TEST_PATTERN,
-				ARRAY_SIZE(ov5695_test_pattern_menu) - 1,
-				0, 0, ov5695_test_pattern_menu);
+	ov5695->test_pattern =
+		v4l2_ctrl_new_std_menu_items
+			(handler,
+			 &ov5695_ctrl_ops,
+			 V4L2_CID_TEST_PATTERN,
+			 ARRAY_SIZE(ov5695_test_pattern_menu) - 1,
+			 0,
+			 0,
+			 ov5695_test_pattern_menu);
 
 	if (handler->error) {
 		ret = handler->error;
@@ -1268,10 +1336,12 @@ static int ov5695_probe(struct i2c_client *client,
 	struct v4l2_subdev *sd;
 	int ret;
 
+	dev_info(dev, "ov5695 probe\n");
 	ov5695 = devm_kzalloc(dev, sizeof(*ov5695), GFP_KERNEL);
 	if (!ov5695)
 		return -ENOMEM;
 
+	ov5695->streaming = 0;
 	ov5695->client = client;
 	ov5695->cur_mode = &supported_modes[0];
 
@@ -1280,6 +1350,7 @@ static int ov5695_probe(struct i2c_client *client,
 		dev_err(dev, "Failed to get xvclk\n");
 		return -EINVAL;
 	}
+
 	ret = clk_set_rate(ov5695->xvclk, OV5695_XVCLK_FREQ);
 	if (ret < 0) {
 		dev_err(dev, "Failed to set xvclk rate (24MHz)\n");
@@ -1319,6 +1390,7 @@ static int ov5695_probe(struct i2c_client *client,
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
 	sd->internal_ops = &ov5695_internal_ops;
 	sd->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
+	sd->flags |= V4L2_SUBDEV_FL_HAS_EVENTS;
 #endif
 #if defined(CONFIG_MEDIA_CONTROLLER)
 	ov5695->pad.flags = MEDIA_PAD_FL_SOURCE;

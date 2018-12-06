@@ -179,5 +179,5 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
  * commands have been done.
  */
 int cmdq_pkt_flush(struct cmdq_pkt *pkt);
-
+int cmdq_dump_pkt(struct device *dev, struct cmdq_pkt *pkt);
 #endif	/* __MTK_CMDQ_H__ */

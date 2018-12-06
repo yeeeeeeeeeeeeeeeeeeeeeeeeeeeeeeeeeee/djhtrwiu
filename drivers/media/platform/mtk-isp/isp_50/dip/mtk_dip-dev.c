@@ -109,7 +109,26 @@ void mtk_dip_pipe_remove_job(struct mtk_dip_request *req)
 	spin_lock(&req->dip_pipe->job_lock);
 	list_del(&req->list);
 	req->dip_pipe->num_jobs = req->dip_pipe->num_jobs - 1;
+	dev_dbg(req->dip_pipe->dip_dev->dev,
+		"%s:%s: num of running jobs(%d)\n", __func__,
+		req->dip_pipe->desc->name, req->dip_pipe->num_jobs);
 	spin_unlock(&req->dip_pipe->job_lock);
+}
+
+void mtk_dip_pipe_debug_job(struct mtk_dip_pipe *pipe,
+			    struct mtk_dip_request *req)
+{
+	int i;
+
+	dev_dbg(pipe->dip_dev->dev, "%s:%s: pipe-job(%p),id(%d)\n",
+		__func__, pipe->desc->name, req, req->id);
+
+	for (i = 0; i < pipe->desc->total_queues ; i++) {
+		if (req->buf_map[i])
+			dev_dbg(pipe->dip_dev->dev, "%s:%s:buf(%p)\n",
+				pipe->desc->name, pipe->nodes[i].desc->name,
+				req->buf_map[i]);
+	}
 }
 
 void mtk_dip_pipe_job_finish(struct mtk_dip_request *req,
@@ -138,7 +157,16 @@ void mtk_dip_pipe_job_finish(struct mtk_dip_request *req,
 		spin_lock(&node->buf_list_lock);
 		list_del(&dev_buf->list);
 		spin_unlock(&node->buf_list_lock);
+
+		dev_dbg(pipe->dip_dev->dev,
+			"%s:%s: return buf, idx(%d), state(%d)\n",
+			pipe->desc->name, node->desc->name,
+			dev_buf->vbb.vb2_buf.index, vbf_state);
 	}
+
+	dev_dbg(pipe->dip_dev->dev,
+		"%s:%s: finished job id(%d), vbf_state(%d)\n",
+		__func__, pipe->desc->name, req->id, vbf_state);
 }
 
 static u32 dip_pass1_fmt_get_stride(struct v4l2_pix_format_mplane *mfmt,
@@ -233,6 +261,11 @@ static int mtk_dip_pipe_get_stride(struct mtk_dip_pipe *pipe,
 	else
 		bpl = dip_mdp_fmt_get_stride(mfmt, dfmt, plane);
 
+	dev_dbg(pipe->dip_dev->dev,
+		"%s:%s:%s: plane(%d), pixelformat(%x) width(%d), stride(%d)",
+		__func__, pipe->desc->name, buf_name, plane, mfmt->pixelformat,
+		mfmt->width, bpl);
+
 	return bpl;
 }
 
@@ -303,11 +336,17 @@ static void set_meta_fmt(struct mtk_dip_pipe *pipe,
 {
 	fmt->dataformat = dev_fmt->format;
 
-	if (dev_fmt->buffer_size <= 0)
+	if (dev_fmt->buffer_size <= 0) {
+		dev_dbg(pipe->dip_dev->dev,
+			"%s: Invalid meta buf size(%u), use default(%u)\n",
+			pipe->desc->name, dev_fmt->buffer_size,
+			MTK_DIP_DEV_META_BUF_DEFAULT_SIZE);
+
 		fmt->buffersize =
 			MTK_DIP_DEV_META_BUF_DEFAULT_SIZE;
-	else
+	} else {
 		fmt->buffersize = dev_fmt->buffer_size;
+	}
 }
 
 void mtk_dip_pipe_load_default_fmt(struct mtk_dip_pipe *pipe,
@@ -405,6 +444,10 @@ static void mtk_dip_fill_ipi_img_param_mp(struct mtk_dip_pipe *pipe,
 	b->format.ycbcr_prof =
 		mtk_dip_map_ycbcr_prof_mplane(pix_mp,
 					      dev_buf->dev_fmt->mdp_color);
+	dev_dbg(pipe->dip_dev->dev,
+		"%s: buf(%s), IPI: w(%d),h(%d),c(0x%x),cp(%d)\n",
+		pipe->desc->name, buf_name, b->format.width, b->format.height,
+		b->format.colorformat, b->format.ycbcr_prof);
 
 	for (i = 0; i < pix_mp->num_planes; ++i) {
 		u32 stride = pix_mp->plane_fmt[i].bytesperline;
@@ -421,10 +464,19 @@ static void mtk_dip_fill_ipi_img_param_mp(struct mtk_dip_pipe *pipe,
 						   pix_mp->height, i);
 		b->iova[i] = dev_buf->isp_daddr[i];
 		total_plane_size += b->format.plane_fmt[i].size;
+
+		dev_dbg(pipe->dip_dev->dev,
+			"Non-contiguous-mp-buf:plane(%i),stride(%d),size(%d),iova(%lx)",
+			i, b->format.plane_fmt[i].stride,
+			b->format.plane_fmt[i].size, b->iova[i]);
 	}
 
-	if (!mtk_dip_is_contig_mp_buffer(dev_buf))
+	if (!mtk_dip_is_contig_mp_buffer(dev_buf)) {
+		dev_dbg(pipe->dip_dev->dev,
+			"Non-contiguous-mp-buf(%s),total-plane-size(%d),dma_port(%d)\n",
+			buf_name, total_plane_size, b->usage);
 		return;
+	}
 
 	for (; i < DIP_MCOLOR_GET_PLANE_COUNT(b->format.colorformat); ++i) {
 		u32 stride = dip_mdp_fmt_get_stride_contig
@@ -435,8 +487,16 @@ static void mtk_dip_fill_ipi_img_param_mp(struct mtk_dip_pipe *pipe,
 			dip_mdp_fmt_get_plane_size(mdp_fmt, stride,
 						   pix_mp->height, i);
 		b->iova[i] = b->iova[i - 1] + b->format.plane_fmt[i - 1].size;
+		dev_dbg(pipe->dip_dev->dev,
+			"Contiguous-mp-buf:plane(%i),stride(%d),size(%d),iova(%lx)",
+			i, b->format.plane_fmt[i].stride,
+			b->format.plane_fmt[i].size, b->iova[i]);
 		total_plane_size += b->format.plane_fmt[i].size;
 	}
+
+	dev_dbg(pipe->dip_dev->dev,
+		"Contiguous-mp-buf(%s),v4l2-sizeimage(%d),total-plane-size(%d)\n",
+		buf_name, pix_mp->plane_fmt[0].sizeimage, total_plane_size);
 }
 
 static void mtk_dip_fill_input_ipi_param(struct mtk_dip_pipe *pipe,
@@ -463,6 +523,23 @@ static void mtk_dip_fill_output_ipi_param(struct mtk_dip_pipe *pipe,
 	iout->crop.width_subpix = 0;
 	iout->crop.height_subpix = 0;
 	iout->rotation = 0;
+
+	dev_dbg(pipe->dip_dev->dev,
+		"%s: buf(%s) IPI-ext:c_l(%d),c_t(%d),c_w(%d),c_h(%d)\n",
+		pipe->desc->name,
+		buf_name,
+		iout->crop.left,
+		iout->crop.top,
+		iout->crop.width,
+		iout->crop.height);
+
+	dev_dbg(pipe->dip_dev->dev,
+		"c_ls(%d),c_ts(%d),c_ws(%d),c_hs(%d),rot(%d)\n",
+		iout->crop.left_subpix,
+		iout->crop.top_subpix,
+		iout->crop.width_subpix,
+		iout->crop.height_subpix,
+		iout->rotation);
 }
 
 static u32 mtk_dip_to_fixed(u32 *r, struct v4l2_fract *f)
@@ -523,6 +600,16 @@ static void mtk_dip_set_crop_config(struct mtk_dip_dev *dip_dev,
 	iout->buffer.format.height = dev_buf_out->compose.height;
 
 	mtk_dip_set_src_crop(&iout->crop, &dev_buf_out->crop);
+
+	dev_dbg(dip_dev->dev,
+		"IPI-ext(%s):c_l(%d),c_t(%d),c_w(%d),c_h(%d)\n",
+		buf_name, iout->crop.left, iout->crop.top, iout->crop.width,
+		iout->crop.height);
+
+	dev_dbg(dip_dev->dev,
+		"c_ls(%d),c_ts(%d),c_ws(%d),c_hs(%d)\n",
+		iout->crop.left_subpix, iout->crop.top_subpix,
+		iout->crop.width_subpix, iout->crop.height_subpix);
 }
 
 static void mtk_dip_set_rotate_config(struct mtk_dip_dev *dip_dev,
@@ -532,11 +619,15 @@ static void mtk_dip_set_rotate_config(struct mtk_dip_dev *dip_dev,
 {
 	mtk_dip_set_orientation(iout, dev_buf_out->rotation,
 				dev_buf_out->hflip, dev_buf_out->vflip);
+
+	dev_dbg(dip_dev->dev,
+		"IPI-ext(%s)r(%d)\n", buf_name, iout->rotation);
 }
 
 void mtk_dip_pipe_ipi_params_config(struct mtk_dip_request *req)
 {
 	struct mtk_dip_pipe *pipe = req->dip_pipe;
+	struct device *dev = pipe->dip_dev->dev;
 	int buf_out_idx;
 	int buf_in_idx;
 	struct img_ipi_frameparam *dip_param = &req->img_fparam.frameparam;
@@ -548,6 +639,9 @@ void mtk_dip_pipe_ipi_params_config(struct mtk_dip_request *req)
 			  MTK_DIP_VIDEO_NODE_ID_MDP1_CAPTURE};
 	char *mdp_names[2] = {"mdp0", "mdp1"};
 
+	dev_dbg(dev, "%s:%s: pipe-job id(%d)\n", __func__,
+		pipe->desc->name, req->id);
+
 	memset(dip_param, 0, sizeof(*dip_param));
 	dip_param->index = req->id;
 	dip_param->type = STREAM_ISP_IC;
@@ -556,11 +650,21 @@ void mtk_dip_pipe_ipi_params_config(struct mtk_dip_request *req)
 	buf_tuning =
 		req->buf_map[MTK_DIP_VIDEO_NODE_ID_TUNING_OUT];
 	if (buf_tuning) {
+		dev_dbg(dev,
+			"Tuning buf queued: scp_daddr(%pad),isp_daddr(%pad)\n",
+			&buf_tuning->scp_daddr[0],
+			&buf_tuning->isp_daddr[0]);
 		dip_param->tuning_data.pa =
 			(uint32_t)buf_tuning->scp_daddr[0];
 		dip_param->tuning_data.present = true;
 		dip_param->tuning_data.iova =
 			(uint32_t)buf_tuning->isp_daddr[0];
+	} else {
+		dev_dbg(dev,
+			"No enqueued tuning buffer: scp_daddr(%llx),present(%llx),isp_daddr(%llx\n",
+			dip_param->tuning_data.pa,
+			dip_param->tuning_data.present,
+			dip_param->tuning_data.iova);
 	}
 
 	buf_in_idx = 0;
@@ -574,19 +678,19 @@ void mtk_dip_pipe_ipi_params_config(struct mtk_dip_request *req)
 		(pipe, &dip_param->inputs[buf_in_idx++],
 		 buf_in, "RAW");
 
-	/* NR buffer (optional input) */
-	if (req->buf_map[MTK_DIP_VIDEO_NODE_ID_NR_OUT])
+	/* VIPI buffer (optional input) */
+	if (req->buf_map[MTK_DIP_VIDEO_NODE_ID_VIPI_OUT])
 		mtk_dip_fill_input_ipi_param
 			(pipe, &dip_param->inputs[buf_in_idx++],
-			 req->buf_map[MTK_DIP_VIDEO_NODE_ID_NR_OUT],
-			 "NR");
+			 req->buf_map[MTK_DIP_VIDEO_NODE_ID_VIPI_OUT],
+			 "VIPI");
 
-	/* Shading buffer (optional input)*/
-	if (req->buf_map[MTK_DIP_VIDEO_NODE_ID_SHADING_OUT])
+	/* LCEI buffer (optional input)*/
+	if (req->buf_map[MTK_DIP_VIDEO_NODE_ID_LCEI_OUT])
 		mtk_dip_fill_input_ipi_param
 			(pipe, &dip_param->inputs[buf_in_idx++],
-			 req->buf_map[MTK_DIP_VIDEO_NODE_ID_SHADING_OUT],
-			 "Shading");
+			 req->buf_map[MTK_DIP_VIDEO_NODE_ID_LCEI_OUT],
+			 "LCEI");
 
 	/* MDP buffers */
 	buf_out_idx = 0;
@@ -645,6 +749,11 @@ void mtk_dip_pipe_try_enqueue(struct mtk_dip_pipe *pipe)
 			      &pipe->pipe_job_running_list);
 		pipe->num_jobs++;
 		mtk_dip_hw_enqueue(pipe->dip_dev, req);
+
+		dev_dbg(pipe->dip_dev->dev,
+			"%s:%s: pending jobs(%d), running jobs(%d)\n",
+			__func__, pipe->desc->name, pipe->num_pending_jobs,
+			pipe->num_jobs);
 	}
 	spin_unlock(&pipe->job_lock);
 }

@@ -74,6 +74,12 @@ int mtk_dip_hw_working_buf_pool_init(struct mtk_dip_dev *dip_dev)
 		return -ENOMEM;
 	}
 
+	dev_dbg(dip_dev->dev,
+		"%s: working_buf_mem: vaddr(%p), scp_daddr(%pad)\n",
+		__func__,
+		dip_dev->working_buf_mem_vaddr,
+		&dip_dev->working_buf_mem_scp_daddr);
+
 	for (i = 0; i < DIP_SUB_FRM_DATA_NUM; i++) {
 		struct mtk_dip_hw_subframe *buf = &dip_dev->working_buf[i];
 		int offset;
@@ -91,6 +97,11 @@ int mtk_dip_hw_working_buf_pool_init(struct mtk_dip_dev *dip_dev)
 			dip_dev->working_buf_mem_isp_daddr + offset;
 		buf->size = working_buf_size;
 
+		dev_dbg(dip_dev->dev,
+			"%s: buf(%d), scp_daddr(%pad), isp_daddr(%pad)\n",
+			__func__, i, &buf->buffer.scp_daddr,
+			&buf->buffer.isp_daddr);
+
 		/* Tuning: 16 ~ 48 KB */
 		buf->tuning_buf.scp_daddr =
 			buf->buffer.scp_daddr + DIP_TUNING_OFFSET;
@@ -99,16 +110,31 @@ int mtk_dip_hw_working_buf_pool_init(struct mtk_dip_dev *dip_dev)
 		buf->tuning_buf.isp_daddr =
 			buf->buffer.isp_daddr + DIP_TUNING_OFFSET;
 
+		dev_dbg(dip_dev->dev,
+			"%s: tuning_buf(%d), scp_daddr(%pad), isp_daddr(%pad)\n",
+			__func__, i, &buf->tuning_buf.scp_daddr,
+			&buf->tuning_buf.isp_daddr);
+
 		/* Config_data: 48 ~ 72 KB */
 		buf->config_data.scp_daddr =
 			buf->buffer.scp_daddr + DIP_COMP_OFFSET;
 		buf->config_data.vaddr = buf->buffer.vaddr + DIP_COMP_OFFSET;
+
+		dev_dbg(dip_dev->dev,
+			"%s: config_data(%d), scp_daddr(%pad), vaddr(%p)\n",
+			__func__, i, &buf->config_data.scp_daddr,
+			buf->config_data.vaddr);
 
 		/* Frame parameters: 72 ~ 76 KB */
 		buf->frameparam.scp_daddr =
 			buf->buffer.scp_daddr + DIP_FRAMEPARAM_OFFSET;
 		buf->frameparam.vaddr =
 			buf->buffer.vaddr + DIP_FRAMEPARAM_OFFSET;
+
+		dev_dbg(dip_dev->dev,
+			"%s: frameparam(%d), scp_daddr(%pad), vaddr(%p)\n",
+			__func__, i, &buf->frameparam.scp_daddr,
+			buf->frameparam.vaddr);
 
 		list_add_tail(&buf->list_entry,
 			      &dip_dev->dip_freebufferlist.list);
@@ -191,12 +217,20 @@ static void mtk_dip_notify(struct mtk_dip_request *req)
 		req->working_buf = NULL;
 		wake_up(&dip_dev->flushing_waitq);
 	}
+
+	dev_dbg(dip_dev->dev,
+		"%s:%s: job id(%d), frame_no(%d) finished\n",
+		__func__, pipe->desc->name, iparam->index, iparam->frame_no);
 }
 
 static void mdp_cb_timeout_worker(struct work_struct *work)
 {
 	struct mtk_dip_request *req = mtk_dip_hw_mdpcb_work_to_req(work);
 	struct img_ipi_param ipi_param;
+
+	dev_dbg(req->dip_pipe->dip_dev->dev,
+		"%s: send frame no(%d) HW timeout dbg IPI\n",
+		__func__, req->img_fparam.frameparam.frame_no);
 
 	ipi_param.usage = IMG_IPI_DEBUG;
 	scp_ipi_send(req->dip_pipe->dip_dev->scp_pdev, SCP_IPI_DIP,
@@ -220,7 +254,9 @@ static void dip_mdp_cb_func(struct cmdq_cb_data data)
 	dip_dev = req->dip_pipe->dip_dev;
 
 	dev_dbg(dip_dev->dev, "%s: req(%p), idx(%d), no(%d), s(%d), n_in(%d), n_out(%d)\n",
-		__func__, req, req->img_fparam.frameparam.index,
+		__func__,
+		req,
+		req->img_fparam.frameparam.index,
 		req->img_fparam.frameparam.frame_no,
 		req->img_fparam.frameparam.state,
 		req->img_fparam.frameparam.num_inputs,
@@ -275,8 +311,11 @@ static void dip_scp_handler(void *data, unsigned int len, void *priv)
 
 	ipi_param = (struct img_ipi_param *)data;
 	if (ipi_param->usage == IMG_IPI_INIT ||
-	    ipi_param->usage == IMG_IPI_DEINIT )
+	    ipi_param->usage == IMG_IPI_DEINIT ) {
+		dev_dbg(dip_dev->dev, "%s: recevied(%d) ACK\n",
+			ipi_param->usage, __func__);
 		return;
+	}
 
 	if (ipi_param->usage != IMG_IPI_FRAME) {
 		dev_warn(dip_dev->dev,
@@ -320,6 +359,11 @@ static void dip_composer_workfunc(struct work_struct *work)
 	struct mtk_dip_hw_subframe *buf;
 	int ret;
 
+	dev_dbg(dip_dev->dev,
+		"%s: to send frame_no(%d),num(%d)\n",
+		__func__, req->img_fparam.frameparam.frame_no,
+		atomic_read(&dip_dev->num_composing));
+
 	down(&dip_dev->sem);
 
 	buf = mtk_dip_hw_working_buf_alloc(req->dip_pipe->dip_dev);
@@ -328,6 +372,11 @@ static void dip_composer_workfunc(struct work_struct *work)
 			"%s:%s:req(%p): no free working buffer available\n",
 			__func__, req->dip_pipe->desc->name, req);
 	}
+
+	dev_dbg(dip_dev->dev,
+		"%s: wakeup frame_no(%d),num(%d)\n",
+		__func__, req->img_fparam.frameparam.frame_no,
+		atomic_read(&dip_dev->num_composing));
 
 	req->working_buf = buf;
 	mtk_dip_wbuf_to_ipi_img_addr(&req->img_fparam.frameparam.subfrm_data,
@@ -406,9 +455,18 @@ static int mtk_dip_hw_flush_pipe_jobs(struct mtk_dip_pipe *pipe)
 		return -EINVAL;
 	}
 
-	list_for_each_entry(req, &job_list, list)
+	list_for_each_entry(req, &job_list, list) {
 		mtk_dip_pipe_job_finish(req, VB2_BUF_STATE_ERROR);
 
+		dev_dbg(pipe->dip_dev->dev,
+			"%s:%s: not run job, id(%d), no(%d), state(%d), job cnt(%d)\n",
+			__func__, pipe->desc->name, req->id,
+			req->img_fparam.frameparam.frame_no,
+			VB2_BUF_STATE_ERROR, pipe->num_jobs);
+	}
+
+	dev_dbg(pipe->dip_dev->dev,
+		"%s: wakeup num(%d)\n", __func__, num);
 	return 0;
 }
 
@@ -426,7 +484,7 @@ static int mtk_dip_hw_connect(struct mtk_dip_dev *dip_dev)
 	ret = scp_ipi_send(dip_dev->scp_pdev, SCP_IPI_DIP, &ipi_param,
 			   sizeof(ipi_param), 200);
 	if (ret) {
-		dev_err(dip_dev->dev, "%s: send SCP_IPI_DIP_FRAME failed %d\n",
+		dev_dbg(dip_dev->dev, "%s: send SCP_IPI_DIP_FRAME failed %d\n",
 			__func__, ret);
 		return -EBUSY;
 	}
@@ -454,7 +512,7 @@ static void mtk_dip_hw_disconnect(struct mtk_dip_dev *dip_dev)
 int mtk_dip_hw_streamon(struct mtk_dip_pipe *pipe)
 {
 	struct mtk_dip_dev *dip_dev = pipe->dip_dev;
-	int ret;
+	int count, ret;
 
 	mutex_lock(&dip_dev->hw_op_lock);
 	if (!dip_dev->dip_stream_cnt) {
@@ -473,6 +531,9 @@ int mtk_dip_hw_streamon(struct mtk_dip_pipe *pipe)
 	mutex_unlock(&dip_dev->hw_op_lock);
 
 	pipe->streaming = 1;
+	dev_dbg(pipe->dip_dev->dev,
+		"%s:%s: started stream, id(%d), stream cnt(%d)\n",
+		__func__, pipe->desc->name, pipe->desc->id, count);
 	mtk_dip_pipe_try_enqueue(pipe);
 
 	return 0;
@@ -481,7 +542,12 @@ int mtk_dip_hw_streamon(struct mtk_dip_pipe *pipe)
 int mtk_dip_hw_streamoff(struct mtk_dip_pipe *pipe)
 {
 	struct mtk_dip_dev *dip_dev = pipe->dip_dev;
+	s32 count;
 	int ret;
+
+	dev_dbg(dip_dev->dev,
+		"%s:%s: streamoff, removing all running jobs\n",
+		__func__, pipe->desc->name);
 
 	pipe->streaming = 0;
 
@@ -495,8 +561,15 @@ int mtk_dip_hw_streamoff(struct mtk_dip_pipe *pipe)
 	/* Stop the hardware if there is no streaming pipe */
 	mutex_lock(&dip_dev->hw_op_lock);
 	dip_dev->dip_stream_cnt--;
-	if (!dip_dev->dip_stream_cnt)
+	if (!dip_dev->dip_stream_cnt) {
 		mtk_dip_hw_disconnect(dip_dev);
+
+		dev_dbg(dip_dev->dev, "%s: dip_hw disconnected, stream cnt(%d)\n",
+			__func__, dip_dev->dip_stream_cnt);
+	}
+	dev_dbg(pipe->dip_dev->dev,
+		"%s:%s: stopped stream id(%d), stream cnt(%d)\n",
+		__func__, pipe->desc->name, pipe->desc->id, count);
 
 	mutex_unlock(&dip_dev->hw_op_lock);
 
@@ -507,6 +580,7 @@ void mtk_dip_hw_enqueue(struct mtk_dip_dev *dip_dev,
 			struct mtk_dip_request *req)
 {
 	struct img_ipi_frameparam *frameparams = &req->img_fparam.frameparam;
+	int ret;
 
 	mtk_dip_pipe_ipi_params_config(req);
 	frameparams->state = FRAME_STATE_INIT;
@@ -517,5 +591,9 @@ void mtk_dip_hw_enqueue(struct mtk_dip_dev *dip_dev,
 		__func__, frameparams->index, frameparams->frame_no);
 
 	INIT_WORK(&req->fw_work, dip_composer_workfunc);
-	queue_work(dip_dev->composer_wq, &req->fw_work);
+	ret = queue_work(dip_dev->composer_wq, &req->fw_work);
+	if (!ret)
+		dev_dbg(dip_dev->dev,
+			"frame_no(%d) queue_work failed, already on a queue\n",
+			frameparams->frame_no, ret);
 }
