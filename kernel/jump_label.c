@@ -232,7 +232,11 @@ EXPORT_SYMBOL_GPL(static_key_slow_dec);
 
 void static_key_slow_dec_cpuslocked(struct static_key *key)
 {
+<<<<<<< HEAD   (bd9699 Merge commit '87c1fe73fd00744cc721ce3fc71113d64d549776' into)
 	STATIC_KEY_CHECK_USE(key);
+=======
+	STATIC_KEY_CHECK_USE();
+>>>>>>> BRANCH (715240 Linux 4.14.86)
 	__static_key_slow_dec_cpuslocked(key, 0, NULL);
 }
 
