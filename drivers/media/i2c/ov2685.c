@@ -17,6 +17,7 @@
 #include <media/media-entity.h>
 #include <media/v4l2-async.h>
 #include <media/v4l2-ctrls.h>
+#include <media/v4l2-event.h>
 #include <media/v4l2-subdev.h>
 
 #define CHIP_ID				0x2685
@@ -105,10 +106,9 @@ struct ov2685 {
 /* PLL settings bases on 24M xvclk */
 static struct regval ov2685_1600x1200_regs[] = {
 	{0x0103, 0x01},
-	{0x0100, 0x00},
 	{0x3002, 0x00},
 	{0x3016, 0x1c},
-	{0x3018, 0x44},
+	{0x3018, 0x84},
 	{0x301d, 0xf0},
 	{0x3020, 0x00},
 	{0x3082, 0x37},
@@ -116,10 +116,10 @@ static struct regval ov2685_1600x1200_regs[] = {
 	{0x3084, 0x09},
 	{0x3085, 0x04},
 	{0x3086, 0x00},
-	{0x3087, 0x00},
+	{0x3087, 0x01},
 	{0x3501, 0x4e},
 	{0x3502, 0xe0},
-	{0x3503, 0x27},
+	{0x3503, 0x03},
 	{0x350b, 0x36},
 	{0x3600, 0xb4},
 	{0x3603, 0x35},
@@ -196,14 +196,7 @@ static struct regval ov2685_1600x1200_regs[] = {
 	{0x5003, 0x04},
 	{0x5004, 0x00},
 	{0x5005, 0x0c},
-	{0x5280, 0x15},
-	{0x5281, 0x06},
-	{0x5282, 0x06},
-	{0x5283, 0x08},
-	{0x5284, 0x1c},
-	{0x5285, 0x1c},
-	{0x5286, 0x20},
-	{0x5287, 0x10},
+	{0x0100, 0x01},
 	{REG_NULL, 0x00}
 };
 
@@ -249,6 +242,8 @@ static int ov2685_write_reg(struct i2c_client *client, u16 reg,
 	u8 buf[6];
 	u8 *val_p;
 	__be32 val_be;
+	u32 ret;
+	u8 retry_cnt = 5;
 
 	if (len > 4)
 		return -EINVAL;
@@ -264,8 +259,20 @@ static int ov2685_write_reg(struct i2c_client *client, u16 reg,
 	while (val_i < 4)
 		buf[buf_i++] = val_p[val_i++];
 
-	if (i2c_master_send(client, buf, len + 2) != len + 2)
+	do {
+		ret = i2c_master_send(client, buf, len + 2);
+		if (ret != len + 2)
+			pr_err("i2c_master_send fail:%d retry:%d\n",
+			       ret, retry_cnt);
+		else
+			break;
+		retry_cnt--;
+	} while (retry_cnt != 0);
+
+	if (retry_cnt == 0)	{
+		pr_err("i2c write fail(%d)\n", ret);
 		return -EIO;
+	}
 
 	return 0;
 }
@@ -318,6 +325,18 @@ static int ov2685_read_reg(struct i2c_client *client, u16 reg,
 	return 0;
 }
 
+static int ov2685_subscribe_event(struct v4l2_subdev *sd,
+				  struct v4l2_fh *fh,
+				  struct v4l2_event_subscription *sub)
+{
+	switch (sub->type) {
+	case V4L2_EVENT_CTRL:
+		return v4l2_ctrl_subdev_subscribe_event(sd, fh, sub);
+	default:
+		return -EINVAL;
+	}
+}
+
 static void ov2685_fill_fmt(const struct ov2685_mode *mode,
 			    struct v4l2_mbus_framefmt *fmt)
 {
@@ -325,6 +344,10 @@ static void ov2685_fill_fmt(const struct ov2685_mode *mode,
 	fmt->width = mode->width;
 	fmt->height = mode->height;
 	fmt->field = V4L2_FIELD_NONE;
+	fmt->colorspace = V4L2_COLORSPACE_SRGB;
+	fmt->xfer_func = V4L2_XFER_FUNC_DEFAULT;
+	fmt->ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
+	fmt->quantization = V4L2_QUANTIZATION_DEFAULT;
 }
 
 static int ov2685_set_fmt(struct v4l2_subdev *sd,
@@ -413,7 +436,7 @@ static int __ov2685_power_on(struct ov2685 *ov2685)
 	gpiod_set_value_cansleep(ov2685->reset_gpio, 0);
 	/* 8192 xvclk cycles prior to the first SCCB transaction */
 	delay_us = ov2685_cal_delay(8192);
-	usleep_range(delay_us, delay_us * 2);
+	usleep_range(delay_us * 2, delay_us * 4);
 
 	/* HACK: ov2685 would output messy data after reset(R0103),
 	 * writing register before .s_stream() as a workaround
@@ -455,6 +478,7 @@ static int ov2685_s_stream(struct v4l2_subdev *sd, int on)
 	if (on == ov2685->streaming)
 		goto unlock_and_return;
 
+	pr_info("%s %d\n", __func__, on);
 	if (on) {
 		ret = pm_runtime_get_sync(&ov2685->client->dev);
 		if (ret < 0) {
@@ -467,14 +491,16 @@ static int ov2685_s_stream(struct v4l2_subdev *sd, int on)
 			goto unlock_and_return;
 		}
 		ret = ov2685_write_reg(client, REG_SC_CTRL_MODE,
-				OV2685_REG_VALUE_08BIT, SC_CTRL_MODE_STREAMING);
+				       OV2685_REG_VALUE_08BIT,
+				       SC_CTRL_MODE_STREAMING);
 		if (ret) {
 			pm_runtime_put(&client->dev);
 			goto unlock_and_return;
 		}
 	} else {
 		ov2685_write_reg(client, REG_SC_CTRL_MODE,
-				OV2685_REG_VALUE_08BIT, SC_CTRL_MODE_STANDBY);
+				 OV2685_REG_VALUE_08BIT,
+				 SC_CTRL_MODE_STANDBY);
 		pm_runtime_put(&ov2685->client->dev);
 	}
 
@@ -519,6 +545,11 @@ static int __maybe_unused ov2685_runtime_suspend(struct device *dev)
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct ov2685 *ov2685 = to_ov2685(sd);
 
+	if (ov2685->streaming == 1) {
+		ov2685_write_reg(ov2685->client, REG_SC_CTRL_MODE,
+				 OV2685_REG_VALUE_08BIT, SC_CTRL_MODE_STANDBY);
+		ov2685->streaming = 0;
+	}
 	__ov2685_power_off(ov2685);
 
 	return 0;
@@ -583,6 +614,11 @@ static int ov2685_set_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
+static const struct v4l2_subdev_core_ops ov2685_core_ops = {
+	.subscribe_event = ov2685_subscribe_event,
+	.unsubscribe_event = v4l2_event_subdev_unsubscribe,
+};
+
 static const struct v4l2_subdev_video_ops ov2685_video_ops = {
 	.s_stream = ov2685_s_stream,
 };
@@ -595,6 +631,7 @@ static const struct v4l2_subdev_pad_ops ov2685_pad_ops = {
 };
 
 static const struct v4l2_subdev_ops ov2685_subdev_ops = {
+	.core	= &ov2685_core_ops,
 	.video	= &ov2685_video_ops,
 	.pad	= &ov2685_pad_ops,
 };
@@ -637,30 +674,44 @@ static int ov2685_initialize_controls(struct ov2685 *ov2685)
 
 	h_blank = mode->hts_def - mode->width;
 	ov2685->hblank = v4l2_ctrl_new_std(handler, NULL, V4L2_CID_HBLANK,
-				h_blank, h_blank, 1, h_blank);
+					   h_blank, h_blank, 1, h_blank);
 	if (ov2685->hblank)
 		ov2685->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-	ov2685->vblank = v4l2_ctrl_new_std(handler, &ov2685_ctrl_ops,
-				V4L2_CID_VBLANK, mode->vts_def - mode->height,
-				OV2685_VTS_MAX - mode->height, 1,
-				mode->vts_def - mode->height);
+	ov2685->vblank = v4l2_ctrl_new_std(handler,
+					   &ov2685_ctrl_ops,
+					   V4L2_CID_VBLANK,
+					   mode->vts_def - mode->height,
+					   OV2685_VTS_MAX - mode->height,
+					   1,
+					   mode->vts_def - mode->height);
 
 	exposure_max = mode->vts_def - 4;
-	ov2685->exposure = v4l2_ctrl_new_std(handler, &ov2685_ctrl_ops,
-				V4L2_CID_EXPOSURE, OV2685_EXPOSURE_MIN,
-				exposure_max, OV2685_EXPOSURE_STEP,
-				mode->exp_def);
+	ov2685->exposure = v4l2_ctrl_new_std(handler,
+					     &ov2685_ctrl_ops,
+					     V4L2_CID_EXPOSURE,
+					     OV2685_EXPOSURE_MIN,
+					     exposure_max,
+					     OV2685_EXPOSURE_STEP,
+					     mode->exp_def);
 
-	ov2685->anal_gain = v4l2_ctrl_new_std(handler, &ov2685_ctrl_ops,
-				V4L2_CID_ANALOGUE_GAIN, OV2685_GAIN_MIN,
-				OV2685_GAIN_MAX, OV2685_GAIN_STEP,
-				OV2685_GAIN_DEFAULT);
+	ov2685->anal_gain = v4l2_ctrl_new_std(handler,
+					      &ov2685_ctrl_ops,
+					      V4L2_CID_ANALOGUE_GAIN,
+					      OV2685_GAIN_MIN,
+					      OV2685_GAIN_MAX,
+					      OV2685_GAIN_STEP,
+					      OV2685_GAIN_DEFAULT);
 
-	ov2685->test_pattern = v4l2_ctrl_new_std_menu_items(handler,
-				&ov2685_ctrl_ops, V4L2_CID_TEST_PATTERN,
-				ARRAY_SIZE(ov2685_test_pattern_menu) - 1,
-				0, 0, ov2685_test_pattern_menu);
+	ov2685->test_pattern =
+		v4l2_ctrl_new_std_menu_items
+			(handler,
+			 &ov2685_ctrl_ops,
+			 V4L2_CID_TEST_PATTERN,
+			 ARRAY_SIZE(ov2685_test_pattern_menu) - 1,
+			 0,
+			 0,
+			 ov2685_test_pattern_menu);
 
 	if (handler->error) {
 		ret = handler->error;
@@ -717,6 +768,7 @@ static int ov2685_probe(struct i2c_client *client,
 	struct ov2685 *ov2685;
 	int ret;
 
+	dev_info(dev, "ov2685 probe\n");
 	ov2685 = devm_kzalloc(dev, sizeof(*ov2685), GFP_KERNEL);
 	if (!ov2685)
 		return -ENOMEM;
@@ -766,6 +818,7 @@ static int ov2685_probe(struct i2c_client *client,
 #ifdef CONFIG_VIDEO_V4L2_SUBDEV_API
 	ov2685->subdev.internal_ops = &ov2685_internal_ops;
 	ov2685->subdev.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
+	ov2685->subdev.flags |= V4L2_SUBDEV_FL_HAS_EVENTS;
 #endif
 #if defined(CONFIG_MEDIA_CONTROLLER)
 	ov2685->pad.flags = MEDIA_PAD_FL_SOURCE;

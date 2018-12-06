@@ -1286,6 +1286,38 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
 	case V4L2_PIX_FMT_KONICA420:	descr = "GSPCA KONICA420"; break;
 	case V4L2_PIX_FMT_HSV24:	descr = "24-bit HSV 8-8-8"; break;
 	case V4L2_PIX_FMT_HSV32:	descr = "32-bit XHSV 8-8-8-8"; break;
+	case V4L2_PIX_FMT_MTISP_SBGGR8: descr = "8-bit Packed Bayer BGGR format"; break;
+	case V4L2_PIX_FMT_MTISP_SGBRG8: descr = "8-bit Packed Bayer GBRG format"; break;
+	case V4L2_PIX_FMT_MTISP_SGRBG8: descr = "8-bit Packed Bayer GRBG format"; break;
+	case V4L2_PIX_FMT_MTISP_SRGGB8: descr = "8-bit Packed Bayer RGGB format"; break;
+	case V4L2_PIX_FMT_MTISP_SBGGR10: descr = "10-bit Packed Bayer BGGR format"; break;
+	case V4L2_PIX_FMT_MTISP_SGBRG10: descr = "10-bit Packed Bayer GBRG format"; break;
+	case V4L2_PIX_FMT_MTISP_SGRBG10: descr = "10-bit Packed Bayer GRBG format"; break;
+	case V4L2_PIX_FMT_MTISP_SRGGB10: descr = "10-bit Packed Bayer RGGB format"; break;
+	case V4L2_PIX_FMT_MTISP_SBGGR12: descr = "12-bit Packed Bayer BGGR format"; break;
+	case V4L2_PIX_FMT_MTISP_SGBRG12: descr = "12-bit Packed Bayer GBRG format"; break;
+	case V4L2_PIX_FMT_MTISP_SGRBG12: descr = "12-bit Packed Bayer GRBG format"; break;
+	case V4L2_PIX_FMT_MTISP_SRGGB12: descr = "12-bit Packed Bayer RGGB format"; break;
+	case V4L2_PIX_FMT_MTISP_SBGGR14: descr = "14-bit Packed Bayer BGGR format"; break;
+	case V4L2_PIX_FMT_MTISP_SGBRG14: descr = "14-bit Packed Bayer GBRG format"; break;
+	case V4L2_PIX_FMT_MTISP_SGRBG14: descr = "14-bit Packed Bayer GRBG format"; break;
+	case V4L2_PIX_FMT_MTISP_SRGGB14: descr = "14-bit Packed Bayer RGGB format"; break;
+	case V4L2_PIX_FMT_MTISP_SBGGR8F: descr = "8-bit Packed Full-G Bayer BGGR format"; break;
+	case V4L2_PIX_FMT_MTISP_SGBRG8F: descr = "8-bit Packed Full-G Bayer GBRG format"; break;
+	case V4L2_PIX_FMT_MTISP_SGRBG8F: descr = "8-bit Packed Full-G Bayer GRBG format"; break;
+	case V4L2_PIX_FMT_MTISP_SRGGB8F: descr = "8-bit Packed Full-G Bayer RGGB format"; break;
+	case V4L2_PIX_FMT_MTISP_SBGGR10F: descr = "10-bit Packed Full-G Bayer BGGR format"; break;
+	case V4L2_PIX_FMT_MTISP_SGBRG10F: descr = "10-bit Packed Full-G Bayer GBRG format"; break;
+	case V4L2_PIX_FMT_MTISP_SGRBG10F: descr = "10-bit Packed Full-G Bayer GRBG format"; break;
+	case V4L2_PIX_FMT_MTISP_SRGGB10F: descr = "10-bit Packed Full-G Bayer RGGB format"; break;
+	case V4L2_PIX_FMT_MTISP_SBGGR12F: descr = "12-bit Packed Full-G Bayer BGGR format"; break;
+	case V4L2_PIX_FMT_MTISP_SGBRG12F: descr = "12-bit Packed Full-G Bayer GBRG format"; break;
+	case V4L2_PIX_FMT_MTISP_SGRBG12F: descr = "12-bit Packed Full-G Bayer GRBG format"; break;
+	case V4L2_PIX_FMT_MTISP_SRGGB12F: descr = "12-bit Packed Full-G Bayer RGGB format"; break;
+	case V4L2_PIX_FMT_MTISP_SBGGR14F: descr = "14-bit Packed Full-G Bayer BGGR format"; break;
+	case V4L2_PIX_FMT_MTISP_SGBRG14F: descr = "14-bit Packed Full-G Bayer GBRG format"; break;
+	case V4L2_PIX_FMT_MTISP_SGRBG14F: descr = "14-bit Packed Full-G Bayer GRBG format"; break;
+	case V4L2_PIX_FMT_MTISP_SRGGB14F: descr = "14-bit Packed Full-G Bayer RGGB format"; break;
 	case V4L2_SDR_FMT_CU8:		descr = "Complex U8"; break;
 	case V4L2_SDR_FMT_CU16LE:	descr = "Complex U16LE"; break;
 	case V4L2_SDR_FMT_CS8:		descr = "Complex S8"; break;
@@ -1301,6 +1333,11 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
 	case V4L2_META_FMT_VSP1_HGO:	descr = "R-Car VSP1 1-D Histogram"; break;
 	case V4L2_META_FMT_VSP1_HGT:	descr = "R-Car VSP1 2-D Histogram"; break;
 	case V4L2_META_FMT_UVC:		descr = "UVC payload header metadata"; break;
+	case V4L2_META_FMT_MTISP_3A:	descr = "AE/AWB Histogram"; break;
+	case V4L2_META_FMT_MTISP_AF:	descr = "AF Histogram"; break;
+	case V4L2_META_FMT_MTISP_LCS:	descr = "Local contrast enhanced statistics"; break;
+	case V4L2_META_FMT_MTISP_LMV:	descr = "Local motion vector Histogram"; break;
+	case V4L2_META_FMT_MTISP_PARAMS: descr = "MTK ISP tuning metadata"; break;
 
 	default:
 		/* Compressed formats */

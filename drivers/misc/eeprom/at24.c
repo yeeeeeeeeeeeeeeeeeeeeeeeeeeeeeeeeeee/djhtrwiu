@@ -24,6 +24,7 @@
 #include <linux/regmap.h>
 #include <linux/platform_data/at24.h>
 #include <linux/pm_runtime.h>
+#include <linux/regulator/consumer.h>
 #include <linux/gpio/consumer.h>
 
 /*
@@ -54,6 +55,13 @@
  * which won't work on pure SMBus systems.
  */
 
+static const char * const at24_supply_names[] = {
+	"power",
+	"i2c",
+};
+
+#define AT24_NUM_SUPPLIES ARRAY_SIZE(at24_supply_names)
+
 struct at24_client {
 	struct i2c_client *client;
 	struct regmap *regmap;
@@ -69,6 +77,7 @@ struct at24_data {
 	unsigned int write_max;
 	unsigned int num_addresses;
 	unsigned int offset_adj;
+	bool         is_power_on;
 
 	u32 byte_len;
 	u16 page_size;
@@ -78,6 +87,7 @@ struct at24_data {
 
 	struct gpio_desc *wp_gpio;
 
+	struct regulator_bulk_data supplies[AT24_NUM_SUPPLIES];
 	/*
 	 * Some chips tie up multiple I2C addresses; dummy devices reserve
 	 * them for us, and we'll use them with SMBus calls.
@@ -615,6 +625,53 @@ static unsigned int at24_get_offset_adj(u8 flags, unsigned int byte_len)
 	}
 }
 
+static int at24_configure_regulators(struct at24_data *at24)
+{
+	int i;
+
+	for (i = 0; i < AT24_NUM_SUPPLIES; i++)
+		at24->supplies[i].supply = at24_supply_names[i];
+
+	return devm_regulator_bulk_get(&at24->client[0].client->dev,
+				       AT24_NUM_SUPPLIES,
+				       at24->supplies);
+}
+
+static int __maybe_unused at24_runtime_suspend(struct device *dev)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct at24_data *at24;
+
+	at24 = i2c_get_clientdata(client);
+	if (at24->is_power_on == 1) {
+		regulator_bulk_disable(AT24_NUM_SUPPLIES, at24->supplies);
+		at24->is_power_on = 0;
+	}
+	return 0;
+}
+
+static int __maybe_unused at24_runtime_resume(struct device *dev)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct at24_data *at24;
+	int ret = 0;
+
+	at24 = i2c_get_clientdata(client);
+	if (at24->is_power_on == 0) {
+		ret = regulator_bulk_enable(AT24_NUM_SUPPLIES, at24->supplies);
+		if (ret < 0)
+			dev_err(dev, "Failed to enable regulators\n");
+		else
+			at24->is_power_on = 1;
+	}
+	return ret;
+}
+
+static const struct dev_pm_ops at24_pm_ops = {
+	SET_RUNTIME_PM_OPS(at24_runtime_suspend,
+			   at24_runtime_resume, NULL)
+};
+
 static int at24_probe(struct i2c_client *client)
 {
 	struct regmap_config regmap_config = { };
@@ -682,6 +739,13 @@ static int at24_probe(struct i2c_client *client)
 	at24->offset_adj = at24_get_offset_adj(pdata.flags, pdata.byte_len);
 	at24->client[0].client = client;
 	at24->client[0].regmap = regmap;
+	at24->is_power_on = 0;
+
+	err = at24_configure_regulators(at24);
+	if (err) {
+		dev_err(dev, "Failed to get power regulators\n");
+		return err;
+	}
 
 	at24->wp_gpio = devm_gpiod_get_optional(dev, "wp", GPIOD_OUT_HIGH);
 	if (IS_ERR(at24->wp_gpio))
@@ -714,7 +778,9 @@ static int at24_probe(struct i2c_client *client)
 	 * Perform a one-byte test read to verify that the
 	 * chip is functional.
 	 */
+	at24_runtime_resume(dev);
 	err = at24_read(at24, 0, &test_byte, 1);
+	at24_runtime_suspend(dev);
 	pm_runtime_idle(dev);
 	if (err) {
 		err = -ENODEV;
@@ -724,7 +790,7 @@ static int at24_probe(struct i2c_client *client)
 	nvmem_config.name = dev_name(dev);
 	nvmem_config.dev = dev;
 	nvmem_config.read_only = !writable;
-	nvmem_config.root_only = true;
+	nvmem_config.root_only = false;
 	nvmem_config.owner = THIS_MODULE;
 	nvmem_config.compat = true;
 	nvmem_config.base_dev = dev;
@@ -774,6 +840,7 @@ static int at24_remove(struct i2c_client *client)
 static struct i2c_driver at24_driver = {
 	.driver = {
 		.name = "at24",
+		.pm = &at24_pm_ops,
 		.of_match_table = at24_of_match,
 		.acpi_match_table = ACPI_PTR(at24_acpi_ids),
 	},

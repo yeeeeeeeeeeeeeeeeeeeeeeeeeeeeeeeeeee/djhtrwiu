@@ -21,3 +21,15 @@ RGB Formats
     pixfmt-srggb12p
     pixfmt-srggb14p
     pixfmt-srggb16
+    pixfmt-mtb8
+    pixfmt-mtba
+    pixfmt-mtbc
+    pixfmt-mtbe
+    pixfmt-mtf8
+    pixfmt-mtfa
+    pixfmt-mtfc
+    pixfmt-mtfe
+    pixfmt-mtu8
+    pixfmt-mtua
+    pixfmt-mtuc
+    pixfmt-mtue

@@ -149,6 +149,7 @@ enum scp_reserve_mem_id_t {
 	SCP_MDP_MEM_ID,
 	SCP_DIP_MEM_ID,
 	SCP_FD_MEM_ID,
+	SCP_FD_MEM2_ID,
 	SCP_NUMS_MEM_ID,
 };
 
