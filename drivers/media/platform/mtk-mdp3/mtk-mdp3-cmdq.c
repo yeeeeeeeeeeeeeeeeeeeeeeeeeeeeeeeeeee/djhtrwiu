@@ -350,9 +350,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	struct mdp_path path;
 	int i, ret;
 
-	ret = cmdq_pkt_create(mdp->cmdq_clt, &cmd.pkt, SZ_16K);
-	if (ret)
-		return ret;
+	cmd.pkt = cmdq_pkt_create(mdp->cmdq_clt, SZ_16K);
 	cmd.clt_base = mdp->cmdq_base;
 	cmd.event = &mdp->event[0];
 
