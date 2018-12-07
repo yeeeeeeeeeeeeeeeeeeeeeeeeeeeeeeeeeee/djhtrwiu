@@ -32,6 +32,10 @@
 #include <linux/devfreq_cooling.h>
 #endif
 
+#ifdef CONFIG_INTERCONNECT_MTK_EMI
+#include <linux/interconnect.h>
+#endif
+
 #include <linux/version.h>
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(3, 13, 0)
 #include <linux/pm_opp.h>
@@ -47,6 +51,10 @@
 #define dev_pm_opp_find_freq_ceil opp_find_freq_ceil
 #define dev_pm_opp_find_freq_floor opp_find_freq_floor
 #endif /* Linux >= 3.13 */
+
+#ifdef CONFIG_MTK_EMI_MBW
+#include <soc/mediatek/emi.h>
+#endif
 
 /**
  * opp_translate - Translate nominal OPP frequency from devicetree into real
@@ -127,6 +135,12 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	unsigned long nominal_freq;
 	unsigned long freq = 0;
 	unsigned long target_volt[KBASE_MAX_REGULATORS];
+#if defined(CONFIG_MTK_EMI_MBW) && defined(CONFIG_INTERCONNECT_MTK_EMI)
+#if CONFIG_MTK_EMI_MBW && CONFIG_INTERCONNECT_MTK_EMI
+	struct mfg_base *mfg = kbdev->platform_context;
+	unsigned int gpu_max_bw_kbs;
+#endif
+#endif
 	int err, i;
 	u64 core_mask;
 
@@ -151,6 +165,19 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 #endif
 
 	nominal_freq = freq;
+
+#if defined(CONFIG_MTK_EMI_MBW) && defined(CONFIG_INTERCONNECT_MTK_EMI)
+#if CONFIG_MTK_EMI_MBW && CONFIG_INTERCONNECT_MTK_EMI
+	gpu_max_bw_kbs = mfg->report_gpu_max ? MAX_GPU_BW :
+		(((mtk_emi_get_max_bw(&mfg->EMI_dev->dev) * 1000) >> 10) * freq)
+		/ kbdev->current_freq;
+	err = icc_set_bw(mfg->gpu_icc_path, gpu_max_bw_kbs, gpu_max_bw_kbs);
+	if (err) {
+		dev_err(dev, "Interconnect setup failed (%d)\n", err);
+		return err;
+	}
+#endif
+#endif
 
 	/*
 	 * Only update if there is a change of frequency
@@ -378,6 +405,11 @@ static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 int kbase_devfreq_init(struct kbase_device *kbdev)
 {
 	struct devfreq_dev_profile *dp;
+#if defined(CONFIG_MTK_EMI_MBW) && defined(CONFIG_INTERCONNECT_MTK_EMI)
+#if CONFIG_MTK_EMI_MBW && CONFIG_INTERCONNECT_MTK_EMI
+	struct mfg_base *mfg = kbdev->platform_context;
+#endif
+#endif
 	int err;
 
 	if (!kbdev->clock) {
@@ -452,6 +484,12 @@ int kbase_devfreq_init(struct kbase_device *kbdev)
 			err);
 		goto cooling_failed;
 	}
+#endif
+
+#if defined(CONFIG_MTK_EMI_MBW) && defined(CONFIG_INTERCONNECT_MTK_EMI)
+#if CONFIG_MTK_EMI_MBW && CONFIG_INTERCONNECT_MTK_EMI
+	mfg->report_gpu_max = false;
+#endif
 #endif
 
 	return 0;

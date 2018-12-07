@@ -18,6 +18,14 @@ struct mfg_base {
 	struct clk *subsys_mfg_cg;
 	struct platform_device *gpu_core1_dev;
 	struct platform_device *gpu_core2_dev;
+#if defined(CONFIG_INTERCONNECT_MTK_EMI) && CONFIG_INTERCONNECT_MTK_EMI
+	struct icc_path *gpu_icc_path;
+	bool report_gpu_max;
+#endif
+#if defined(CONFIG_MTK_EMI_MBW) && CONFIG_MTK_EMI_MBW
+	struct device_node *emi_node;
+	struct platform_device *EMI_dev;
+#endif
 	bool is_powered;
 };
 
@@ -30,6 +38,10 @@ struct mfg_base {
 #define MIN_VOLT_BIAS (100000) /* uV */
 #define MAX_VOLT_BIAS (250000) /* uV */
 #define VOLT_TOL (125) /* uV */
+
+#if defined(CONFIG_INTERCONNECT_MTK_EMI) && CONFIG_INTERCONNECT_MTK_EMI
+#define MAX_GPU_BW 13421773
+#endif
 
 /**
  * Maximum frequency GPU will be clocked at. Given in kHz.

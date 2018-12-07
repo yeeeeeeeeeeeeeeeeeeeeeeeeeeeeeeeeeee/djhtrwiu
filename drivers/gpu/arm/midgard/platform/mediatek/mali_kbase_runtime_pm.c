@@ -11,6 +11,9 @@
  * See http://www.gnu.org/licenses/gpl-2.0.html for more details.
  */
 
+#ifdef CONFIG_INTERCONNECT_MTK_EMI
+#include <linux/interconnect.h>
+#endif
 #include <linux/of_address.h>
 #include <linux/of_device.h>
 #include <linux/pm_runtime.h>
@@ -305,6 +308,32 @@ int mali_mfgsys_init(struct kbase_device *kbdev, struct mfg_base *mfg)
 		dev_err(kbdev->dev, "devm_clk_get subsys_mfg_cg failed\n");
 		return err;
 	}
+
+#if defined(CONFIG_INTERCONNECT_MTK_EMI) && CONFIG_INTERCONNECT_MTK_EMI
+	mfg->gpu_icc_path = of_icc_get(kbdev->dev, "mm-venc");
+	if (IS_ERR(mfg->gpu_icc_path)) {
+		err = PTR_ERR(mfg->gpu_icc_path);
+		dev_err(kbdev->dev, "of_icc_get failed\n");
+		return err;
+	}
+
+	err = icc_set_bw(mfg->gpu_icc_path, 0, 0);
+	if (err) {
+		dev_err(kbdev->dev, "Interconnect setup failed (%d)\n", err);
+		return err;
+	}
+#endif
+
+#if defined(CONFIG_MTK_EMI_MBW) && CONFIG_MTK_EMI_MBW
+	mfg->emi_node = of_parse_phandle(kbdev->dev->of_node, "emi-node", 0);
+	if (!mfg->emi_node)
+		return -EINVAL;
+	mfg->EMI_dev = of_find_device_by_node(mfg->emi_node);
+	if (!mfg->EMI_dev) {
+		of_node_put(mfg->emi_node);
+		return -EPROBE_DEFER;
+	}
+#endif
 
 	for (i = 0; i < kbdev->regulator_num; i++) {
 		volt = (0 == i) ? VGPU_MAX_VOLT : VSRAM_GPU_MAX_VOLT;
