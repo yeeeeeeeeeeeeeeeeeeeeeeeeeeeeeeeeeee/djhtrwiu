@@ -90,7 +90,7 @@ static int wilco_ec_probe(struct platform_device *pdev)
 	 * dev is unregistered.
 	 */
 	child_pdev = platform_device_register_data(dev, "rtc-wilco-ec",
-						   PLATFORM_DEVID_AUTO,
+						   PLATFORM_DEVID_NONE,
 						   NULL, 0);
 	if (IS_ERR(child_pdev)) {
 		dev_err(dev, "Failed to create RTC platform device\n");
