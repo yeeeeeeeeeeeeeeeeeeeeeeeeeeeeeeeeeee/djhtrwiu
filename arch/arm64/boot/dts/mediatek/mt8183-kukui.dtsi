@@ -180,6 +180,10 @@
 
 &scp {
 	status = "okay";
+
+	mt8183-rpmsg {
+		compatible = "mediatek,mt8183-rpmsg";
+	};
 };
 
 &i2c0 {
