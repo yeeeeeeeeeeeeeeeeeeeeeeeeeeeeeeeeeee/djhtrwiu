@@ -1773,7 +1773,7 @@
 
 			operating-points-v2 = <&gpu_opp_table>;
 
-			interconnects = <&qnoc MASTER_GFX3D &qnoc SLAVE_EBI1>;
+			interconnects = <&rsc_hlos MASTER_GFX3D &rsc_hlos SLAVE_EBI1>;
 			interconnect-names = "gfx-mem";
 
 			qcom,gmu = <&gmu>;
@@ -2122,8 +2122,8 @@
 			interrupt-controller;
 			#interrupt-cells = <1>;
 
-			interconnects = <&qnoc MASTER_MDP0 &qnoc SLAVE_EBI1>,
-					<&qnoc MASTER_MDP1 &qnoc SLAVE_EBI1>;
+			interconnects = <&rsc_hlos MASTER_MDP0 &rsc_hlos SLAVE_EBI1>,
+					<&rsc_hlos MASTER_MDP1 &rsc_hlos SLAVE_EBI1>;
 			interconnect-names = "port0", "port1";
 
 			iommus = <&apps_smmu 0x880 0x8>,
