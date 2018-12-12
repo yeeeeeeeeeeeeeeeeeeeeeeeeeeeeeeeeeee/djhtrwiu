@@ -535,6 +535,7 @@
 };
 
 &usb_host {
+	vusb33-supply = <&mt6358_vusb_reg>;
 	status = "okay";
 };
 
