@@ -22,6 +22,30 @@
       "revId": "650f855d03f23da33410e892bef552075450ebfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c187fe7_3b97bee2",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-12-13T04:39:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffff0121_8a196b9d",
+      "range": {
+        "startLine": 1298,
+        "startChar": 0,
+        "endLine": 1300,
+        "endChar": 21
+      },
+      "revId": "650f855d03f23da33410e892bef552075450ebfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
