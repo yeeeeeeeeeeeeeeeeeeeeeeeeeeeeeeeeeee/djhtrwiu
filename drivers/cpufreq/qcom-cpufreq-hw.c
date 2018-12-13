@@ -4,6 +4,7 @@
  */
 
 #include <linux/bitfield.h>
+#include <linux/cpu_cooling.h>
 #include <linux/cpufreq.h>
 #include <linux/init.h>
 #include <linux/kernel.h>
@@ -29,6 +30,7 @@ static struct platform_device *global_pdev;
 
 struct cpufreq_qcom {
 	void __iomem *perf_state_reg;
+	struct thermal_cooling_device *cdev;
 };
 
 static int qcom_cpufreq_hw_target_index(struct cpufreq_policy *policy,
@@ -234,11 +236,40 @@ static int qcom_cpufreq_hw_cpu_exit(struct cpufreq_policy *policy)
 	struct cpufreq_qcom *cq = policy->driver_data;
 	void __iomem *base = cq->perf_state_reg - REG_PERF_STATE;
 
+	if (cq->cdev)
+		thermal_cooling_device_unregister(cq->cdev);
+
 	kfree(policy->freq_table);
 	devm_kfree(&global_pdev->dev, cq);
 	devm_iounmap(&global_pdev->dev, base);
 
 	return 0;
+}
+
+static void qcom_cpufreq_hw_ready(struct cpufreq_policy *policy)
+{
+	int cpu = policy->cpu;
+	struct device_node *np;
+	struct cpufreq_qcom *cq;
+
+	np = of_cpu_device_node_get(cpu);
+	if (WARN_ON(!np))
+		return;
+
+	if (!of_find_property(np, "#cooling-cells", NULL))
+		goto no_cdev;
+
+	cq = policy->driver_data;
+
+	cq->cdev = of_cpufreq_cooling_register(policy);
+	if (IS_ERR(cq->cdev)) {
+		pr_err("running cpufreq without cooling device for CPU%d: %ld\n",
+		       cpu, PTR_ERR(cq->cdev));
+		cq->cdev = NULL;
+	}
+
+no_cdev:
+	of_node_put(np);
 }
 
 static struct freq_attr *qcom_cpufreq_hw_attr[] = {
@@ -255,6 +286,7 @@ static struct cpufreq_driver cpufreq_qcom_hw_driver = {
 	.get		= qcom_cpufreq_hw_get,
 	.init		= qcom_cpufreq_hw_cpu_init,
 	.exit		= qcom_cpufreq_hw_cpu_exit,
+	.ready		= qcom_cpufreq_hw_ready,
 	.fast_switch    = qcom_cpufreq_hw_fast_switch,
 	.name		= "qcom-cpufreq-hw",
 	.attr		= qcom_cpufreq_hw_attr,
@@ -314,7 +346,7 @@ static int __init qcom_cpufreq_hw_init(void)
 {
 	return platform_driver_register(&qcom_cpufreq_hw_driver);
 }
-subsys_initcall(qcom_cpufreq_hw_init);
+device_initcall(qcom_cpufreq_hw_init);
 
 static void __exit qcom_cpufreq_hw_exit(void)
 {
