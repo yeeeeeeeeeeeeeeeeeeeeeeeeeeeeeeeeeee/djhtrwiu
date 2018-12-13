@@ -27,29 +27,33 @@
 static unsigned long cpu_hw_rate, xo_rate;
 static struct platform_device *global_pdev;
 
+struct cpufreq_qcom {
+	void __iomem *iomem;
+};
+
 static int qcom_cpufreq_hw_target_index(struct cpufreq_policy *policy,
 					unsigned int index)
 {
-	void __iomem *perf_state_reg = policy->driver_data;
+	struct cpufreq_qcom *cfq = policy->driver_data;
 
-	writel_relaxed(index, perf_state_reg);
+	writel_relaxed(index, cfq->iomem + REG_PERF_STATE);
 
 	return 0;
 }
 
 static unsigned int qcom_cpufreq_hw_get(unsigned int cpu)
 {
-	void __iomem *perf_state_reg;
 	struct cpufreq_policy *policy;
+	struct cpufreq_qcom *cfq;
 	unsigned int index;
 
 	policy = cpufreq_cpu_get_raw(cpu);
 	if (!policy)
 		return 0;
 
-	perf_state_reg = policy->driver_data;
+	cfq = policy->driver_data;
 
-	index = readl_relaxed(perf_state_reg);
+	index = readl_relaxed(cfq->iomem + REG_PERF_STATE);
 	index = min(index, LUT_MAX_ENTRIES - 1);
 
 	return policy->freq_table[index].frequency;
@@ -58,22 +62,22 @@ static unsigned int qcom_cpufreq_hw_get(unsigned int cpu)
 static unsigned int qcom_cpufreq_hw_fast_switch(struct cpufreq_policy *policy,
 						unsigned int target_freq)
 {
-	void __iomem *perf_state_reg = policy->driver_data;
+	struct cpufreq_qcom *cfq = policy->driver_data;
 	int index;
 
 	index = policy->cached_resolved_idx;
 	if (index < 0)
 		return 0;
 
-	writel_relaxed(index, perf_state_reg);
+	writel_relaxed(index, cfq->iomem + REG_PERF_STATE);
 
 	return policy->freq_table[index].frequency;
 }
 
-static int qcom_cpufreq_hw_read_lut(struct device *dev,
-				    struct cpufreq_policy *policy,
-				    void __iomem *base)
+static int qcom_cpufreq_hw_read_lut(struct cpufreq_qcom *cfq,
+				    struct cpufreq_policy *policy)
 {
+	struct device *dev = &global_pdev->dev;
 	u32 data, src, lval, i, core_count, prev_cc = 0, prev_freq = 0, freq;
 	unsigned int max_cores = cpumask_weight(policy->cpus);
 	struct cpufreq_frequency_table	*table;
@@ -83,7 +87,8 @@ static int qcom_cpufreq_hw_read_lut(struct device *dev,
 		return -ENOMEM;
 
 	for (i = 0; i < LUT_MAX_ENTRIES; i++) {
-		data = readl_relaxed(base + REG_LUT_TABLE + i * LUT_ROW_SIZE);
+		data = readl_relaxed(cfq->iomem + REG_LUT_TABLE +
+				     i * LUT_ROW_SIZE);
 		src = FIELD_GET(LUT_SRC, data);
 		lval = FIELD_GET(LUT_L_VAL, data);
 		core_count = FIELD_GET(LUT_CORE_COUNT, data);
@@ -160,6 +165,7 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 	struct of_phandle_args args;
 	struct device_node *cpu_np;
 	struct resource *res;
+	struct cpufreq_qcom *cfq;
 	void __iomem *base;
 	int ret, index;
 
@@ -197,17 +203,28 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 		goto error;
 	}
 
-	policy->driver_data = base + REG_PERF_STATE;
+	cfq = devm_kzalloc(dev, sizeof(*cfq), GFP_KERNEL);
+	if (!cfq) {
+		ret = -ENOMEM;
+		goto error;
+	}
 
-	ret = qcom_cpufreq_hw_read_lut(dev, policy, base);
+	cfq->iomem = base;
+	policy->driver_data = cfq;
+
+	ret = qcom_cpufreq_hw_read_lut(cfq, policy);
 	if (ret) {
 		dev_err(dev, "Domain-%d failed to read LUT\n", index);
-		goto error;
+		goto err_free_cfq;
 	}
 
 	policy->fast_switch_possible = true;
 
 	return 0;
+
+err_free_cfq:
+	devm_kfree(dev, cfq);
+
 error:
 	devm_iounmap(dev, base);
 	return ret;
@@ -215,10 +232,11 @@ error:
 
 static int qcom_cpufreq_hw_cpu_exit(struct cpufreq_policy *policy)
 {
-	void __iomem *base = policy->driver_data - REG_PERF_STATE;
+	struct cpufreq_qcom *cfq = policy->driver_data;
 
 	kfree(policy->freq_table);
-	devm_iounmap(&global_pdev->dev, base);
+	devm_iounmap(&global_pdev->dev, cfq->iomem);
+	devm_kfree(&global_pdev->dev, cfq);
 
 	return 0;
 }
