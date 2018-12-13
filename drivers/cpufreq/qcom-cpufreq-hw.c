@@ -27,29 +27,33 @@
 static unsigned long cpu_hw_rate, xo_rate;
 static struct platform_device *global_pdev;
 
+struct cpufreq_qcom {
+	void __iomem *perf_state_reg;
+};
+
 static int qcom_cpufreq_hw_target_index(struct cpufreq_policy *policy,
 					unsigned int index)
 {
-	void __iomem *perf_state_reg = policy->driver_data;
+	struct cpufreq_qcom *cq = policy->driver_data;
 
-	writel_relaxed(index, perf_state_reg);
+	writel_relaxed(index, cq->perf_state_reg);
 
 	return 0;
 }
 
 static unsigned int qcom_cpufreq_hw_get(unsigned int cpu)
 {
-	void __iomem *perf_state_reg;
 	struct cpufreq_policy *policy;
+	struct cpufreq_qcom *cq;
 	unsigned int index;
 
 	policy = cpufreq_cpu_get_raw(cpu);
 	if (!policy)
 		return 0;
 
-	perf_state_reg = policy->driver_data;
+	cq = policy->driver_data;
 
-	index = readl_relaxed(perf_state_reg);
+	index = readl_relaxed(cq->perf_state_reg);
 	index = min(index, LUT_MAX_ENTRIES - 1);
 
 	return policy->freq_table[index].frequency;
@@ -58,14 +62,14 @@ static unsigned int qcom_cpufreq_hw_get(unsigned int cpu)
 static unsigned int qcom_cpufreq_hw_fast_switch(struct cpufreq_policy *policy,
 						unsigned int target_freq)
 {
-	void __iomem *perf_state_reg = policy->driver_data;
+	struct cpufreq_qcom *cq = policy->driver_data;
 	int index;
 
 	index = policy->cached_resolved_idx;
 	if (index < 0)
 		return 0;
 
-	writel_relaxed(index, perf_state_reg);
+	writel_relaxed(index, cq->perf_state_reg);
 
 	return policy->freq_table[index].frequency;
 }
@@ -160,6 +164,7 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 	struct of_phandle_args args;
 	struct device_node *cpu_np;
 	struct resource *res;
+	struct cpufreq_qcom *cq;
 	void __iomem *base;
 	int ret, index;
 
@@ -197,17 +202,28 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 		goto error;
 	}
 
-	policy->driver_data = base + REG_PERF_STATE;
+	cq = devm_kzalloc(dev, sizeof(*cq), GFP_KERNEL);
+	if (!cq) {
+		ret = -ENOMEM;
+		goto error;
+	}
+
+	cq->perf_state_reg = base + REG_PERF_STATE;
+	policy->driver_data = cq;
 
 	ret = qcom_cpufreq_hw_read_lut(dev, policy, base);
 	if (ret) {
 		dev_err(dev, "Domain-%d failed to read LUT\n", index);
-		goto error;
+		goto err_free_cq;
 	}
 
 	policy->fast_switch_possible = true;
 
 	return 0;
+
+err_free_cq:
+	devm_kfree(dev, cq);
+
 error:
 	devm_iounmap(dev, base);
 	return ret;
@@ -215,9 +231,11 @@ error:
 
 static int qcom_cpufreq_hw_cpu_exit(struct cpufreq_policy *policy)
 {
-	void __iomem *base = policy->driver_data - REG_PERF_STATE;
+	struct cpufreq_qcom *cq = policy->driver_data;
+	void __iomem *base = cq->perf_state_reg - REG_PERF_STATE;
 
 	kfree(policy->freq_table);
+	devm_kfree(&global_pdev->dev, cq);
 	devm_iounmap(&global_pdev->dev, base);
 
 	return 0;
