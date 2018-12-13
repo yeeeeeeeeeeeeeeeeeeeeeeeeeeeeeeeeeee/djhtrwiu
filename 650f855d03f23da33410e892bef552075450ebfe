@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffff0121_8a196b9d",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-12-13T01:58:11Z",
+      "side": 1,
+      "message": "You may need to change this to 38.\nhttps://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/1351518/ already use 37 for EC_FEATURE_REFINED_TABLET_MODE_HYSTERESIS.",
+      "range": {
+        "startLine": 1298,
+        "startChar": 0,
+        "endLine": 1300,
+        "endChar": 21
+      },
+      "revId": "650f855d03f23da33410e892bef552075450ebfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
