@@ -212,6 +212,30 @@
       "revId": "e5a610ff327e56dc7177bb63796d8f58aa6c3c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e68f2334_71eb7706",
+        "filename": "drivers/platform/chrome/wilco_ec_sysfs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2018-12-14T19:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edb93ce0_f64bde51",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 4
+      },
+      "revId": "e5a610ff327e56dc7177bb63796d8f58aa6c3c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
