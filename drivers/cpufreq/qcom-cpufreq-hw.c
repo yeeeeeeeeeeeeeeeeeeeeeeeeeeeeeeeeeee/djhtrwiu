@@ -4,25 +4,29 @@
  */
 
 #include <linux/bitfield.h>
+#include <linux/cpu.h>
 #include <linux/cpufreq.h>
 #include <linux/init.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
+#include <linux/pm_opp.h>
 #include <linux/slab.h>
 
 #define LUT_MAX_ENTRIES			40U
 #define LUT_SRC				GENMASK(31, 30)
 #define LUT_L_VAL			GENMASK(7, 0)
 #define LUT_CORE_COUNT			GENMASK(18, 16)
+#define LUT_MV				GENMASK(11, 0)
 #define LUT_ROW_SIZE			32
 #define CLK_HW_DIV			2
 
 /* Register offsets */
 #define REG_ENABLE			0x0
-#define REG_LUT_TABLE			0x110
 #define REG_PERF_STATE			0x920
+#define REG_LUT_TABLE			0x110
+#define LUT_OFFSET_VOLTAGE		0x04
 
 static unsigned long cpu_hw_rate, xo_rate;
 static struct platform_device *global_pdev;
@@ -78,9 +82,15 @@ static int qcom_cpufreq_hw_read_lut(struct cpufreq_qcom *cfq,
 				    struct cpufreq_policy *policy)
 {
 	struct device *dev = &global_pdev->dev;
+	struct device *cpu_dev;
 	u32 data, src, lval, i, core_count, prev_cc = 0, prev_freq = 0, freq;
 	unsigned int max_cores = cpumask_weight(policy->cpus);
 	struct cpufreq_frequency_table	*table;
+	unsigned long opp_mV;
+
+	cpu_dev = get_cpu_device(policy->cpu);
+	if (!cpu_dev)
+		return -ENODEV;
 
 	table = kcalloc(LUT_MAX_ENTRIES + 1, sizeof(*table), GFP_KERNEL);
 	if (!table)
@@ -98,13 +108,21 @@ static int qcom_cpufreq_hw_read_lut(struct cpufreq_qcom *cfq,
 		else
 			freq = cpu_hw_rate / 1000;
 
-		/* Ignore boosts in the middle of the table */
-		if (core_count != max_cores) {
-			table[i].frequency = CPUFREQ_ENTRY_INVALID;
-		} else {
+		if (core_count == max_cores) {
 			table[i].frequency = freq;
 			dev_dbg(dev, "index=%d freq=%d, core_count %d\n", i,
 				freq, core_count);
+
+			if (freq != prev_freq) {
+				data = readl_relaxed(cfq->iomem + REG_LUT_TABLE +
+						     i * LUT_ROW_SIZE +
+						     LUT_OFFSET_VOLTAGE);
+				opp_mV = FIELD_GET(LUT_MV, data);
+				dev_pm_opp_add(cpu_dev, freq * 1000, opp_mV * 1000);
+			}
+		} else {
+			/* Ignore boosts in the middle of the table */
+			table[i].frequency = CPUFREQ_ENTRY_INVALID;
 		}
 
 		/*
@@ -121,6 +139,12 @@ static int qcom_cpufreq_hw_read_lut(struct cpufreq_qcom *cfq,
 			if (prev_cc != max_cores) {
 				prev->frequency = prev_freq;
 				prev->flags = CPUFREQ_BOOST_FREQ;
+
+				data = readl_relaxed(cfq->iomem + REG_LUT_TABLE +
+						     (i - 1) * LUT_ROW_SIZE +
+						     LUT_OFFSET_VOLTAGE);
+				opp_mV = FIELD_GET(LUT_MV, data);
+				dev_pm_opp_add(cpu_dev, prev_freq * 1000, opp_mV * 1000);
 			}
 
 			break;
@@ -132,6 +156,8 @@ static int qcom_cpufreq_hw_read_lut(struct cpufreq_qcom *cfq,
 
 	table[i].frequency = CPUFREQ_TABLE_END;
 	policy->freq_table = table;
+
+	dev_pm_opp_set_sharing_cpus(cpu_dev, policy->cpus);
 
 	return 0;
 }
@@ -167,7 +193,12 @@ static int qcom_cpufreq_hw_cpu_init(struct cpufreq_policy *policy)
 	struct resource *res;
 	struct cpufreq_qcom *cfq;
 	void __iomem *base;
+	struct device *cpu_dev;
 	int ret, index;
+
+	cpu_dev = get_cpu_device(policy->cpu);
+	if (!cpu_dev)
+		return -EINVAL;
 
 	cpu_np = of_cpu_device_node_get(policy->cpu);
 	if (!cpu_np)
@@ -234,6 +265,7 @@ static int qcom_cpufreq_hw_cpu_exit(struct cpufreq_policy *policy)
 {
 	struct cpufreq_qcom *cfq = policy->driver_data;
 
+	dev_pm_opp_remove_all_dynamic(get_cpu_device(policy->cpu));
 	kfree(policy->freq_table);
 	devm_iounmap(&global_pdev->dev, cfq->iomem);
 	devm_kfree(&global_pdev->dev, cfq);
