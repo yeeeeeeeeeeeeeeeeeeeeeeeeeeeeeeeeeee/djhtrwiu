@@ -93,7 +93,7 @@ int scp_ipi_register(struct platform_device *pdev,
 		return -EPROBE_DEFER;
 	}
 
-	if (WARN(id < 0 ||  id >= IPI_MAX || handler == NULL,
+	if (WARN(id < 0 || id >= IPI_MAX || handler == NULL,
 	    "register scp ipi id %d with invalid arguments\n", id))
 		return -EINVAL;
 
@@ -116,7 +116,7 @@ int scp_ipi_send(struct platform_device *pdev,
 	unsigned long timeout;
 	int ret;
 
-	if (WARN(id <= IPI_SCP_INIT || id >= IPI_MAX ||
+	if (WARN(id <= IPI_NS_SERVICE || id >= IPI_MAX ||
 	    len > sizeof(send_obj->share_buf) || !buf,
 	    "failed to send ipi message\n"))
 		return -EINVAL;
@@ -532,6 +532,7 @@ static int mtk_scp_probe(struct platform_device *pdev)
 		dev_err(dev, "unable to allocate remoteproc\n");
 		return -ENOMEM;
 	}
+	rproc->auto_boot = false;
 
 	scp = (struct mtk_scp *)rproc->priv;
 	scp->rproc = rproc;
@@ -611,6 +612,9 @@ static int mtk_scp_probe(struct platform_device *pdev)
 	if (ret)
 		goto destroy_mutex;
 
+	// TODO: Should we just initialize the rpmsg subdevice explicitly? Also
+	// should make rpmsg a subdev of rproc, so the start / stop of the
+	// rproc is tied to the rpmsg.
 	if (IS_ENABLED(CONFIG_OF) && dev->of_node) {
 		ret = devm_of_platform_populate(dev);
 		if (ret) {

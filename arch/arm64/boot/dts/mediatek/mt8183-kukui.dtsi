@@ -181,8 +181,8 @@
 &scp {
 	status = "okay";
 
-	mt8183-scp {
-		compatible = "google,cros-ec-scp";
+	mt8183-rpmsg {
+		compatible = "mediatek,mt8183-rpmsg";
 	};
 };
 

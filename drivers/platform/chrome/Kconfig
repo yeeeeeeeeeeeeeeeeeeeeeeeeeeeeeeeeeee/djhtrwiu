@@ -79,12 +79,13 @@ config CROS_EC_SPI
 	  response time cannot be guaranteed, we support ignoring
 	  'pre-amble' bytes before the response actually starts.
 
-config CROS_EC_SCP
-	tristate "ChromeOS Embedded Controller (SCP)"
-	depends on MFD_CROS_EC && MTK_SCP
+config CROS_EC_RPMSG
+	tristate "ChromeOS Embedded Controller (rpmsg)"
+	depends on MFD_CROS_EC && RPMSG
 	help
-	  If you say Y here, you get support for talking to the SCP using IPI.
-	  This uses a simple byte-level protocol with a checksum.
+	  If you say Y here, you get support for talking to the ChromeOS EC
+	  through rpmsg. This uses a simple byte-level protocol with a
+	  checksum.
 
 config CROS_EC_LPC
         tristate "ChromeOS Embedded Controller (LPC)"
