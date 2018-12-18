@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b480f6a2_ab87aa9c",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-18T09:50:55Z",
+      "side": 1,
+      "message": "I\u0027m having a slight doubt about this one, but since we\u0027re not actually using gcc to build the kernel, maybe it does not matter?",
+      "revId": "79a3e4ea1b897297edf0c4c85ba7ec2ff4ac4a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
