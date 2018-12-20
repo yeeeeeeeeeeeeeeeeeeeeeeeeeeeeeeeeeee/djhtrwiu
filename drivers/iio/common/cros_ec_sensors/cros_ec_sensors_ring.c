@@ -501,6 +501,24 @@ static bool cros_ec_ring_process_event(
 	return true;
 }
 
+static int cros_ec_ring_get_odr(struct cros_ec_sensors_ring_state *state,
+				uint8_t sensor_id)
+{
+	int err;
+
+	mutex_lock(&state->core.cmd_lock);
+	state->core.param.cmd = MOTIONSENSE_CMD_SENSOR_ODR;
+	state->core.param.sensor_odr.data = EC_MOTION_SENSE_NO_VALUE;
+	state->core.param.info.sensor_num = sensor_id;
+	err = cros_ec_motion_send_host_cmd(&state->core, 0);
+	mutex_unlock(&state->core.cmd_lock);
+
+	if (err)
+		return 0;
+
+	return state->core.resp->sensor_odr.ret;
+}
+
 /*
  * cros_ec_ring_spread_add: Calculate proper timestamps then add to ringbuffer.
  *
@@ -552,7 +570,7 @@ static void cros_ec_ring_spread_add(
 				batch_start;
 			struct cros_ec_sensors_ring_sample *s;
 			s64 batch_timestamp = batch_start->timestamp;
-			s64 sample_period;
+			s64 sample_period = 0;
 
 			/*
 			 * Skip over batches that start with the sensor types
@@ -606,22 +624,29 @@ static void cros_ec_ring_spread_add(
 			if (batch_len == 1)
 				goto done_with_this_batch;
 
-			/* Can we calculate period? */
-			if (state->last_batch_len[id] == 0) {
+			if (state->last_batch_len[id] != 0) {
+				sample_period = div_s64(batch_timestamp -
+					state->last_batch_timestamp[id],
+					state->last_batch_len[id]);
+			} else {
+				s64 odr = cros_ec_ring_get_odr(state, id);
+
+				if (odr > 0)
+					sample_period =
+						1000000 * div_s64(1000000, odr);
+			}
+
+			if (sample_period == 0) {
+				/*
+				 * Note: we're dropping the rest of the samples
+				 * in this batch since we don't know where to
+				 * to place them without a period calculation.
+				 */
 				dev_warn(&indio_dev->dev, "Sensor %d: lost %d samples when spreading\n",
 						id, batch_len - 1);
 				goto done_with_this_batch;
-				/*
-				 * Note: we're dropping the rest of the samples
-				 * in this batch since we have no idea where
-				 * they're supposed to go without a period
-				 * calculation.
-				 */
 			}
 
-			sample_period = div_s64(batch_timestamp -
-					state->last_batch_timestamp[id],
-					state->last_batch_len[id]);
 			dev_dbg(&indio_dev->dev,
 					"Adjusting %d samples, sensor %d last_batch @%lld (%d samples) batch_timestamp=%lld => period=%lld\n",
 					batch_len, id,
