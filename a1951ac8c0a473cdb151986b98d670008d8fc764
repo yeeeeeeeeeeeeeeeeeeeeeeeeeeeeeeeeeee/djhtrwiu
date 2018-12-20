@@ -22,6 +22,30 @@
       "revId": "a1951ac8c0a473cdb151986b98d670008d8fc764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db97172e_bbac9a21",
+        "filename": "drivers/rpmsg/mtk_rpmsg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-12-20T06:29:11Z",
+      "side": 1,
+      "message": "https://elixir.bootlin.com/linux/latest/source/include/linux/virtio_ring.h\nvirtio \u0026 virtqueue, which is used by virtio_rpmsg_bus.c, and seems to be the default general implementation for rpmsg.",
+      "parentUuid": "fe814d63_2b3ba5b9",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "a1951ac8c0a473cdb151986b98d670008d8fc764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
