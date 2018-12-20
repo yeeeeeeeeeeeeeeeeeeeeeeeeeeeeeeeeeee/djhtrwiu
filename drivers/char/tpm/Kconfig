@@ -164,6 +164,13 @@ config TCG_VTPM_PROXY
 	  /dev/vtpmX and a server-side file descriptor on which the vTPM
 	  can receive commands.
 
+config TCG_VIRTIO_VTPM
+	tristate "Virtio vTPM"
+	depends on TCG_TPM
+	---help---
+	  This driver provides the guest kernel side of TPM over Virtio as
+	  implemented by Chrome OS crosvm.
+
 
 source "drivers/char/tpm/st33zp24/Kconfig"
 endif # TCG_TPM
