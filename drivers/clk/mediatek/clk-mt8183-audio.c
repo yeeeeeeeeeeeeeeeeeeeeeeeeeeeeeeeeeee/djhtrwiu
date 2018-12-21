@@ -4,6 +4,7 @@
 // Author: Weiyi Lu <weiyi.lu@mediatek.com>
 
 #include <linux/clk-provider.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 
 #include "clk-mtk.h"
@@ -79,10 +80,22 @@ static int clk_mt8183_audio_probe(struct platform_device *pdev)
 
 	r = of_clk_add_provider(node, of_clk_src_onecell_get, clk_data);
 
-	if (r)
-		pr_err("%s(): could not register clock provider: %d\n",
-			__func__, r);
+	if (r) {
+		dev_err(&pdev->dev,
+			"could not register clock provider: %s: %d\n",
+			pdev->name, r);
+		goto err_clk_provider;
+	}
 
+	r = devm_of_platform_populate(&pdev->dev);
+	if (r)
+	      goto err_plat_populate;
+
+	return 0;
+
+err_plat_populate:
+	of_clk_del_provider(node);
+err_clk_provider:
 	return r;
 }
 
