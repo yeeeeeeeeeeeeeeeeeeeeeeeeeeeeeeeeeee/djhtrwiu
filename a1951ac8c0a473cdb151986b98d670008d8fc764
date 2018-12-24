@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3bff513b_0ef953ef",
+        "filename": "drivers/platform/chrome/cros_ec_rpmsg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-12-24T07:48:07Z",
+      "side": 1,
+      "message": "The rpmsg_core just use of_match_table as a fallback to id_table, so both are actually same. I\u0027ll change to use id_table though.\n\nThe VIRTIO_RPMSG_F_NS and dynamic allocations of rpmsg channels are currently coupled in virtio_rpmsg_bus, and not in rpmsg_core :(\n\nPossible solutions:\n1. Reimplement the name service announcement again.\n  \u003e rpmsg/qcom_smd does this, but the name service announcement seems to be quite different from the virtio_rpmsg_bus one.\n2. Try to use virtio_rpmsg_bus instead of custom rpmsg driver.\n  \u003e This needs porting the virtio_ring thing to EC code base, and use that for the structure in the shared memory for communication between AP and SCP.\n3. Try to refactor and move the name service announcement part to rpmsg_core.\n  \u003e This might be a large refactor on the kernel side.\n\nI feel like 1. might be the simplest one to do for now, but 2. might be more \"technically correct\". Any suggestion?",
+      "parentUuid": "d1322244_92190a1a",
+      "revId": "a1951ac8c0a473cdb151986b98d670008d8fc764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe814d63_2b3ba5b9",
         "filename": "drivers/rpmsg/mtk_rpmsg.c",
         "patchSetId": 4
