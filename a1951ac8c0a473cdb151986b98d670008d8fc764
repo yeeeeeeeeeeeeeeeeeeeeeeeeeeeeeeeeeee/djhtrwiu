@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d1322244_92190a1a",
+        "filename": "drivers/platform/chrome/cros_ec_rpmsg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-24T07:10:29Z",
+      "side": 1,
+      "message": "This maybe be ok, but does not quite match the template in https://www.kernel.org/doc/Documentation/rpmsg.txt .\n\nIn theory we should be matching some id_table, and ideally have the EC/SCP advertise which rpmsg channels it provides (\"Allocations of rpmsg channels\").",
+      "revId": "a1951ac8c0a473cdb151986b98d670008d8fc764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe814d63_2b3ba5b9",
         "filename": "drivers/rpmsg/mtk_rpmsg.c",
         "patchSetId": 4
