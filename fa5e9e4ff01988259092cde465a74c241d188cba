@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7654d32_54481b60",
+        "filename": "include/linux/mfd/cros_ec_commands.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 1299,
+      "author": {
+        "id": 1182824
+      },
+      "writtenOn": "2018-12-25T02:41:59Z",
+      "side": 1,
+      "message": "Have to shift this flag again ;( https://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/1192702/",
+      "range": {
+        "startLine": 1299,
+        "startChar": 0,
+        "endLine": 1299,
+        "endChar": 21
+      },
+      "revId": "fa5e9e4ff01988259092cde465a74c241d188cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
