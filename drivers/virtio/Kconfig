@@ -87,4 +87,14 @@ config VIRTIO_WL
 
 	 If unsure, say 'N'.
 
+config VIRTIO_VDEC
+	bool "Virtio video decode driver"
+	depends on VIRTIO && VIDEO_DEV && VIDEO_V4L2 && VIDEO_V4L2_SUBDEV_API
+	select VIDEOBUF2_VMALLOC
+	select V4L2_MEM2MEM_DEV
+	help
+	   This driver supports video decoding using host-side devices.
+
+	   If unsure, say 'N'.
+
 endmenu
