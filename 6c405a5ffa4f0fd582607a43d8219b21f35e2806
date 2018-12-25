@@ -189,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "a14362b5_5c35b90a",
+        "filename": "drivers/rpmsg/mtk_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-25T07:30:43Z",
+      "side": 1,
+      "message": "Yes and no, hopefully even the IPI thing is generic enough.\n\nI\u0027m fine with keeping mt8183 until we figure it out.",
+      "parentUuid": "a2a46533_c867d032",
+      "range": {
+        "startLine": 348,
+        "startChar": 27,
+        "endLine": 348,
+        "endChar": 33
+      },
+      "revId": "6c405a5ffa4f0fd582607a43d8219b21f35e2806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aba20521_139be88b",
         "filename": "include/linux/platform_data/mtk_scp.h",
         "patchSetId": 5
