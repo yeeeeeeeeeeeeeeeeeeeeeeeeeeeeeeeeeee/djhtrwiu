@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f1e72edd_52ab8c97",
+        "filename": "drivers/platform/chrome/cros_ec_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-12-25T07:23:22Z",
+      "side": 1,
+      "message": "Done.\n(grep shows that there are at least 3 different styles here...)",
+      "parentUuid": "02636db1_74d381e6",
+      "revId": "6c405a5ffa4f0fd582607a43d8219b21f35e2806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "faa30ffa_8b6935a3",
         "filename": "drivers/rpmsg/mtk_rpmsg.c",
         "patchSetId": 5
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "7413d3f0_ee33e98a",
+        "filename": "drivers/rpmsg/mtk_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-12-25T07:23:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "faa30ffa_8b6935a3",
+      "revId": "6c405a5ffa4f0fd582607a43d8219b21f35e2806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f0f4b1f_574439e1",
         "filename": "drivers/rpmsg/mtk_rpmsg.c",
         "patchSetId": 5
@@ -47,6 +83,24 @@
       "writtenOn": "2018-12-25T06:33:35Z",
       "side": 1,
       "message": "Not really, but we should tear down all the devices when we unload the remoteproc device (I assume that already happens).",
+      "revId": "6c405a5ffa4f0fd582607a43d8219b21f35e2806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e2b6d1e_6fd515e9",
+        "filename": "drivers/rpmsg/mtk_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-12-25T07:23:22Z",
+      "side": 1,
+      "message": "Nope it\u0027s not done yet, added a TODO.",
+      "parentUuid": "9f0f4b1f_574439e1",
       "revId": "6c405a5ffa4f0fd582607a43d8219b21f35e2806",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "68584f09_a1a137a4",
+        "filename": "drivers/rpmsg/mtk_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-12-25T07:23:22Z",
+      "side": 1,
+      "message": "It should be fine since it\u0027s not used in __rpmsg_create_ept. Changed the signature a bit to make it more clear.",
+      "parentUuid": "067981f6_a702c18a",
+      "revId": "6c405a5ffa4f0fd582607a43d8219b21f35e2806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1423779e_632903fd",
         "filename": "drivers/rpmsg/mtk_rpmsg.c",
         "patchSetId": 5
@@ -81,6 +153,30 @@
       "writtenOn": "2018-12-25T06:33:35Z",
       "side": 1,
       "message": "name can be more generic than mt8183 I think",
+      "range": {
+        "startLine": 348,
+        "startChar": 27,
+        "endLine": 348,
+        "endChar": 33
+      },
+      "revId": "6c405a5ffa4f0fd582607a43d8219b21f35e2806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2a46533_c867d032",
+        "filename": "drivers/rpmsg/mtk_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2018-12-25T07:23:22Z",
+      "side": 1,
+      "message": "This depends on linux/platform_data/mtk_scp.h, which I think depends on particular implementation on mt8183?",
+      "parentUuid": "1423779e_632903fd",
       "range": {
         "startLine": 348,
         "startChar": 27,
