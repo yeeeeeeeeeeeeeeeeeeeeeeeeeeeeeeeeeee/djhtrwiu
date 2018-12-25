@@ -27,7 +27,14 @@ typedef void (*ipi_handler_t) (void *data,
 
 enum ipi_id {
 	IPI_SCP_INIT = 0,
+	// TODO: Should this just be part of the response of IPI_SCP_INIT
+	// instead? e.g. the initial IPI_SCP_INIT from SCP sends a list of
+	// channels.
+	IPI_NS_SERVICE,
 	IPI_MDP,
+	// TODO: Since we'll not be having all IPI numbers here after the name
+	// service & rpmsg, this IPI_MAX need to be manually specified and sync
+	// with the firmware.
 	IPI_MAX,
 };
 
@@ -97,6 +104,15 @@ int scp_ipi_send(struct platform_device *pdev,
  * otherwise it is SCP's platform device
  **/
 struct platform_device *scp_get_plat_device(struct platform_device *pdev);
+
+/**
+ * scp_get_rproc - get SCP's rproc
+ *
+ * @pdev:	the platform device of the SCP.
+ *
+ * Return: Return NULL if failed. otherwise SCP's rproc.
+ **/
+struct rproc *scp_get_rproc(struct platform_device *pdev);
 
 /**
  * scp_get_vdec_hw_capa - get video decoder hardware capability
