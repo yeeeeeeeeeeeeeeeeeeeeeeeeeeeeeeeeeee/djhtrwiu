@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "1fff01f8_77193b4e",
+        "filename": "drivers/platform/chrome/cros_ec_rpmsg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2018-12-25T07:31:30Z",
+      "side": 1,
+      "message": "Yeah. LLC is a new thing since ~2018. For the (C), I\u0027m not sure but vapier@ always make me remove it, so...",
+      "parentUuid": "f1e72edd_52ab8c97",
+      "revId": "6c405a5ffa4f0fd582607a43d8219b21f35e2806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "faa30ffa_8b6935a3",
         "filename": "drivers/rpmsg/mtk_rpmsg.c",
         "patchSetId": 5
