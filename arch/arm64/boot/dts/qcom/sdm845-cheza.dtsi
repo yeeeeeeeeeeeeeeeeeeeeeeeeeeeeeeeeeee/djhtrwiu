@@ -366,6 +366,7 @@
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 
+		pp1800_a_alc5662:
 		src_pp1800_l14a: ldo14 {
 			regulator-min-microvolt = <1800000>;
 			regulator-max-microvolt = <1800000>;
@@ -592,6 +593,47 @@ ap_pen_1v8: &i2c11 {
 amp_i2c: &i2c12 {
 	status = "okay";
 	clock-frequency = <400000>;
+	/*
+	 * Right speaker. TODO(cychiang): change slot number for vmon and imon.
+	 * TDM slot 2.
+	 */
+	max98927_r: max98927@39 {
+		compatible = "maxim,max98927";
+		vmon-slot-no = <6>;
+		imon-slot-no = <7>;
+		interleave-mode = <1>;
+		reg = <0x39>;
+		sound-name-prefix = "Right";
+		#sound-dai-cells = <1>;
+		reset-gpio = <&tlmm 75 GPIO_ACTIVE_LOW>;
+	};
+
+	/*
+	 * Left speaker. TODO(cychiang): change slot number for vmon and imon.
+	 * TDM slot 1.
+	 */
+	max98927_l: max98927@3a {
+		compatible = "maxim,max98927";
+		vmon-slot-no = <4>;
+		imon-slot-no = <5>;
+		interleave-mode = <1>;
+		reg = <0x3a>;
+		sound-name-prefix = "Left";
+		#sound-dai-cells = <1>;
+		reset-gpio = <&tlmm 75 GPIO_ACTIVE_LOW>;
+	};
+
+	/*
+	 * Headset codec.
+	 */
+	alc5662: alc5662@13 {
+		compatible = "realtek,rt5663";
+		reg = <0x13>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <117 IRQ_TYPE_EDGE_BOTH>;
+		#sound-dai-cells = <1>;
+		avdd-supply = <&pp1800_a_alc5662>;
+	};
 };
 
 ap_ts_i2c: &i2c14 {
@@ -685,6 +727,12 @@ ap_ts_i2c: &i2c14 {
 		cros_ec_pwm: ec-pwm {
 			compatible = "google,cros-ec-pwm";
 			#pwm-cells = <1>;
+		};
+
+		cros_ec_codec: ec-codec {
+			compatible = "google,cros-ec-codec";
+			#sound-dai-cells = <1>;
+			max-dmic-gain = <43>;
 		};
 
 		i2c_tunnel: i2c-tunnel {
