@@ -1221,6 +1221,8 @@ static int clk_mt8183_infra_probe(struct platform_device *pdev)
 		pr_err("%s(): could not register clock provider: %d\n",
 			__func__, r);
 
+	mtk_register_reset_controller_set_clr(node, 4, 0x120);
+
 	return r;
 }
 
