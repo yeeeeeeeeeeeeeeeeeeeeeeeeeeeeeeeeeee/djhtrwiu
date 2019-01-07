@@ -459,8 +459,7 @@ int dp_power_init(struct dp_power *dp_power, bool flip)
 
 	if (!dp_power) {
 		DRM_ERROR("invalid power data\n");
-		rc = -EINVAL;
-		goto exit;
+		return -EINVAL;
 	}
 
 	power = container_of(dp_power, struct dp_power_private, dp_power);

@@ -174,6 +174,12 @@ static int dp_display_bind(struct device *dev, struct device *master,
 		goto end;
 	}
 
+	//rc = dp_extcon_register(dp->usbpd);
+	if (rc) {
+		DRM_ERROR("extcon registration failed\n");
+		goto end;
+	}
+
 end:
 	return rc;
 }
@@ -198,6 +204,7 @@ static void dp_display_unbind(struct device *dev, struct device *master,
 	}
 
 	(void)dp_power_client_deinit(dp->power);
+	//dp_extcon_unregister(dp->usbpd);
 	(void)dp_aux_unregister(dp->aux);
 	priv->dp = NULL;
 }
@@ -492,6 +499,7 @@ static void dp_display_deinit_sub_modules(struct dp_display_private *dp)
 	dp_catalog_put(dp->catalog);
 	dp_parser_put(dp->parser);
 	dp_debug_put(dp->debug);
+	dp_extcon_put(dp->usbpd);
 }
 
 static int dp_init_sub_modules(struct dp_display_private *dp)
@@ -507,6 +515,14 @@ static int dp_init_sub_modules(struct dp_display_private *dp)
 	cb->configure  = dp_display_usbpd_configure_cb;
 	cb->disconnect = dp_display_usbpd_disconnect_cb;
 	cb->attention  = dp_display_usbpd_attention_cb;
+
+	dp->usbpd = dp_extcon_get(dev, cb);
+	if (IS_ERR(dp->usbpd)) {
+		rc = PTR_ERR(dp->usbpd);
+		DRM_ERROR("failed to initialize extcon, rc = %d\n", rc);
+		dp->usbpd = NULL;
+		goto error;
+	}
 
 	dp->parser = dp_parser_get(dp->pdev);
 	if (IS_ERR(dp->parser)) {
@@ -594,6 +610,8 @@ error_power:
 error_catalog:
 	dp_parser_put(dp->parser);
 error_parser:
+	dp_extcon_put(dp->usbpd);
+error:
 	return rc;
 }
 
@@ -825,6 +843,8 @@ static int dp_display_probe(struct platform_device *pdev)
 		return -ENODEV;
 	}
 
+	pr_err("**** dp_display_probe:+\n");
+
 	dp = devm_kzalloc(&pdev->dev, sizeof(*dp), GFP_KERNEL);
 	if (!dp)
 		return -ENOMEM;
@@ -853,6 +873,7 @@ static int dp_display_probe(struct platform_device *pdev)
 		devm_kfree(&pdev->dev, dp);
 	}
 
+	pr_err("dp_display_probe:-\n");
 	return rc;
 }
 

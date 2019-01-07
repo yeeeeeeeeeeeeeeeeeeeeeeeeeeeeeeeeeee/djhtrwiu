@@ -469,7 +469,7 @@ static int dp_parser_parse(struct dp_parser *parser)
 	if (rc) {
 		DRM_ERROR("unable to parse GPIOs. Assuming Combo-Phy is disabled\n");
 		parser->combo_phy_en = false;
-		return rc;
+		return 0;
 	}
 
 	rc = dp_parser_pinctrl(parser);

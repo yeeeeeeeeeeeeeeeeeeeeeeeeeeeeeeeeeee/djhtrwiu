@@ -85,6 +85,8 @@ static int dp_pll_driver_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	const struct of_device_id *match;
 
+	pr_err("dp_pll_driver_probe:+\n");
+
 	match = of_match_node(dp_pll_dt_match, dev->of_node);
 	if (!match)
 		return -ENODEV;
@@ -99,6 +101,7 @@ static int dp_pll_driver_probe(struct platform_device *pdev)
 	}
 
 	platform_set_drvdata(pdev, pll);
+	pr_err("dp_pll_driver_probe:-\n");
 
 	return 0;
 }
