@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a8c16d8_f352d9f0",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 15
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:37:03Z",
+      "side": 1,
+      "message": "there is no CONFIG_WILCO_EC_SYSFS_RAW at this point.",
+      "revId": "d6055d38146754e54823ced87ad43bb70c3820c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
