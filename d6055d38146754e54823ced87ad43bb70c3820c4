@@ -16,6 +16,24 @@
       "revId": "d6055d38146754e54823ced87ad43bb70c3820c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bffb7824_c52462c6",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 15
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-01-09T22:45:25Z",
+      "side": 1,
+      "message": "shoot, I messed up the order of some of these commits, I\u0027ll move this later.",
+      "parentUuid": "8a8c16d8_f352d9f0",
+      "revId": "d6055d38146754e54823ced87ad43bb70c3820c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
