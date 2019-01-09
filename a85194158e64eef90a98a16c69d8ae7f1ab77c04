@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "636af477_418ffb90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2019-01-09T20:53:55Z",
+      "side": 1,
+      "message": "please format according to kernel guide https://www.chromium.org/chromium-os/chromiumos-design-docs/chromium-os-kernel\n\ne.g.\nFROMLIST: bibble: a patch to fix everything\n\n(am from https://patchwork.kernel.org/patch/0987654/)",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 53
+      },
+      "revId": "a85194158e64eef90a98a16c69d8ae7f1ab77c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
