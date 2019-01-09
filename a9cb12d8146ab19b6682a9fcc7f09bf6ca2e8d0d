@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef3e3a2d_d485f190",
+        "filename": "drivers/platform/chrome/Kconfig",
+        "patchSetId": 15
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:47:17Z",
+      "side": 1,
+      "message": "Unnecessary. \"n\" already _is_ the default.",
+      "revId": "a9cb12d8146ab19b6682a9fcc7f09bf6ca2e8d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76d637d9_112794d4",
+        "filename": "drivers/platform/chrome/wilco_ec/sysfs.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-01-09T18:47:17Z",
+      "side": 1,
+      "message": "any reason for not using hex_dump_to_buffer() ?",
+      "revId": "a9cb12d8146ab19b6682a9fcc7f09bf6ca2e8d0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
