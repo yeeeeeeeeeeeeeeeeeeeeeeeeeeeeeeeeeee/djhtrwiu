@@ -1506,41 +1506,41 @@
 			qcom,gmu = <&gmu>;
 
 			gpu_opp_table: opp-table {
-				compatible = "operating-points-v2-qcom-level";
+				compatible = "operating-points-v2";
 
 				opp-710000000 {
 					opp-hz = /bits/ 64 <710000000>;
-					qcom,level = <RPMH_REGULATOR_LEVEL_TURBO_L1>;
+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO_L1>;
 				};
 
 				opp-675000000 {
 					opp-hz = /bits/ 64 <675000000>;
-					qcom,level = <RPMH_REGULATOR_LEVEL_TURBO>;
+					opp-level = <RPMH_REGULATOR_LEVEL_TURBO>;
 				};
 
 				opp-596000000 {
 					opp-hz = /bits/ 64 <596000000>;
-					qcom,level = <RPMH_REGULATOR_LEVEL_NOM_L1>;
+					opp-level = <RPMH_REGULATOR_LEVEL_NOM_L1>;
 				};
 
 				opp-520000000 {
 					opp-hz = /bits/ 64 <520000000>;
-					qcom,level = <RPMH_REGULATOR_LEVEL_NOM>;
+					opp-level = <RPMH_REGULATOR_LEVEL_NOM>;
 				};
 
 				opp-414000000 {
 					opp-hz = /bits/ 64 <414000000>;
-					qcom,level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
+					opp-level = <RPMH_REGULATOR_LEVEL_SVS_L1>;
 				};
 
 				opp-342000000 {
 					opp-hz = /bits/ 64 <342000000>;
-					qcom,level = <RPMH_REGULATOR_LEVEL_SVS>;
+					opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
 				};
 
 				opp-257000000 {
 					opp-hz = /bits/ 64 <257000000>;
-					qcom,level = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
+					opp-level = <RPMH_REGULATOR_LEVEL_LOW_SVS>;
 				};
 			};
 		};
@@ -1591,16 +1591,16 @@
 			operating-points-v2 = <&gmu_opp_table>;
 
 			gmu_opp_table: opp-table {
-				compatible = "operating-points-v2-qcom-level";
+				compatible = "operating-points-v2";
 
 				opp-400000000 {
 					opp-hz = /bits/ 64 <400000000>;
-					qcom,level = <RPMH_REGULATOR_LEVEL_SVS>;
+					opp-level = <RPMH_REGULATOR_LEVEL_SVS>;
 				};
 
 				opp-200000000 {
 					opp-hz = /bits/ 64 <200000000>;
-					qcom,level = <RPMH_REGULATOR_LEVEL_MIN_SVS>;
+					opp-level = <RPMH_REGULATOR_LEVEL_MIN_SVS>;
 				};
 			};
 		};
