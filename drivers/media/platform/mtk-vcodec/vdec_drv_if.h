@@ -92,6 +92,19 @@ int vdec_if_decode(struct mtk_vcodec_ctx *ctx, struct mtk_vcodec_mem *bs,
 		   struct vdec_fb *fb, bool *res_chg);
 
 /**
+ * vdec_if_req_decode() - trigger decode
+ * @ctx	: [in] v4l2 context
+ * @bs	: [in] input bitstream
+ * @res_chg	: [out] resolution change happens if current bs have different
+ *	picture width/height
+ * Note: To flush the decoder when reaching EOF, set input bitstream as NULL.
+ *
+ * Return: 0 on success. -EIO on unrecoverable error.
+ */
+int vdec_if_req_decode(struct mtk_vcodec_ctx *ctx, struct mtk_vcodec_mem *bs,
+		      bool *res_chg);
+
+/**
  * vdec_if_get_param() - get driver's parameter
  * @ctx	: [in] v4l2 context
  * @type	: [in] input parameter type
@@ -99,5 +112,31 @@ int vdec_if_decode(struct mtk_vcodec_ctx *ctx, struct mtk_vcodec_mem *bs,
  */
 int vdec_if_get_param(struct mtk_vcodec_ctx *ctx, enum vdec_get_param_type type,
 		      void *out);
+
+/**
+ * mtk_vdec_get_cap_buffer() - get driver's capture buffer
+ * @ctx	: [in] v4l2 context
+ *
+ * Return: capture buffer address info, NULL for fail.
+ */
+struct vdec_fb *mtk_vdec_get_cap_buffer(struct mtk_vcodec_ctx *ctx);
+
+/**
+ * mtk_put_out_to_done() - put output buffer to done list
+ * @ctx	: [in] v4l2 context
+ * @bs	: [in] output buffer address info
+ * @flags	: [in] buffer flags
+ */
+void mtk_put_out_to_done(struct mtk_vcodec_ctx *ctx,
+		      struct mtk_vcodec_mem *bs, int flags);
+
+/**
+ * mtk_put_cap_to_disp() - put capture buffer to done list
+ * @ctx	: [in] v4l2 context
+ * @fb	: [in] capture buffer address info
+ * @flags	: [in] buffer flags
+ */
+void mtk_put_cap_to_disp(struct mtk_vcodec_ctx *ctx,
+		      struct vdec_fb *fb, int flags);
 
 #endif

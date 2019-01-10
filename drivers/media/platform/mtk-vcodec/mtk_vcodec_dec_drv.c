@@ -19,16 +19,19 @@
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/of.h>
+#include <linux/of_irq.h>
+#include "linux/of_address.h"
 #include <media/v4l2-event.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-dma-contig.h>
+#include <media/v4l2-device.h>
 
 #include "mtk_vcodec_drv.h"
 #include "mtk_vcodec_dec.h"
 #include "mtk_vcodec_dec_pm.h"
 #include "mtk_vcodec_intr.h"
 #include "mtk_vcodec_util.h"
-#include "mtk_vpu.h"
+#include "mtk_vcodec_ipi_msg.h"
 
 #define VDEC_HW_ACTIVE	0x10
 #define VDEC_IRQ_CFG	0x11
@@ -101,25 +104,72 @@ static void mtk_vcodec_dec_reset_handler(void *priv)
 	mutex_unlock(&dev->dev_mutex);
 }
 
+static int mtk_vcodec_init_pre_params(struct mtk_vcodec_dev *mtkdev)
+{
+	struct resource *res;
+	struct platform_device *pdev = mtkdev->plat_dev;
+	struct device *dev = &pdev->dev;
+	struct device_node *node = dev->of_node, *child;
+	int i, ret = 0;
+
+	for_each_child_of_node(node, child) {
+		ret = mtk_vcodec_init_pre_pm(child, mtkdev);
+		if (ret < 0) {
+			dev_err(&pdev->dev, "Failed to get pre clock source");
+			goto err_res;
+		}
+	}
+
+	for (i = VDEC_PRE_BASE; i < NUM_MAX_VDEC_REG_BASE; i++) {
+		res = platform_get_resource(pdev, IORESOURCE_MEM, i);
+		if (res == NULL) {
+			dev_err(&pdev->dev, "Failed to get pre memory resource.");
+			ret = -ENXIO;
+			goto err_res;
+		}
+		mtkdev->reg_base[i] = devm_ioremap_resource(&pdev->dev, res);
+		if (IS_ERR((__force void *)mtkdev->reg_base[i])) {
+			ret = PTR_ERR((__force void *)mtkdev->reg_base[i]);
+			goto err_res;
+		}
+		mtk_v4l2_debug(1, "reg[%d] base=%p", i, mtkdev->reg_base[i]);
+	}
+
+	res = platform_get_resource(pdev, IORESOURCE_IRQ, 1);
+	if (res == NULL) {
+		dev_err(&pdev->dev, "Failed to get pre irq pre resource");
+		ret = -ENOENT;
+		goto err_res;
+	}
+	mtkdev->dec_irq[VDEC_PRE_INDEX] = platform_get_irq(pdev, 1);
+	mtk_v4l2_debug(0, "pre_irq = %d", mtkdev->dec_irq[VDEC_CORE_INDEX]);
+	return ret;
+
+err_res:
+	return ret;
+}
+
 static int fops_vcodec_open(struct file *file)
 {
 	struct mtk_vcodec_dev *dev = video_drvdata(file);
 	struct mtk_vcodec_ctx *ctx = NULL;
-	struct mtk_video_dec_buf *mtk_buf = NULL;
-	int ret = 0;
-	struct vb2_queue *src_vq;
+	int ret = 0, empty_buf_size = 0;
 
 	ctx = kzalloc(sizeof(*ctx), GFP_KERNEL);
 	if (!ctx)
 		return -ENOMEM;
-	mtk_buf = kzalloc(sizeof(*mtk_buf), GFP_KERNEL);
-	if (!mtk_buf) {
+
+	if (dev->vdec_pdata->mtk_vdec_arch & VDEC_REQ_BASE)
+		empty_buf_size = sizeof(struct mtk_video_dec_bs);
+	else
+		empty_buf_size = sizeof(struct mtk_video_dec_buf);
+	ctx->empty_flush_buf = kzalloc(empty_buf_size, GFP_KERNEL);
+	if (!ctx->empty_flush_buf) {
 		kfree(ctx);
 		return -ENOMEM;
 	}
 
 	mutex_lock(&dev->dev_mutex);
-	ctx->empty_flush_buf = mtk_buf;
 	ctx->id = dev->id_counter++;
 	v4l2_fh_init(&ctx->fh, video_devdata(file));
 	file->private_data = &ctx->fh;
@@ -130,32 +180,28 @@ static int fops_vcodec_open(struct file *file)
 	mutex_init(&ctx->lock);
 
 	ctx->type = MTK_INST_DECODER;
-	ret = mtk_vcodec_dec_ctrls_setup(ctx);
+	ret = dev->vdec_pdata->ctrls_setup(ctx);
 	if (ret) {
 		mtk_v4l2_err("Failed to setup mt vcodec controls");
 		goto err_ctrls_setup;
 	}
 	ctx->m2m_ctx = v4l2_m2m_ctx_init(dev->m2m_dev_dec, ctx,
-		&mtk_vcodec_dec_queue_init);
+		mtk_vcodec_dec_queue_init);
 	if (IS_ERR((__force void *)ctx->m2m_ctx)) {
 		ret = PTR_ERR((__force void *)ctx->m2m_ctx);
 		mtk_v4l2_err("Failed to v4l2_m2m_ctx_init() (%d)",
 			ret);
 		goto err_m2m_ctx_init;
 	}
-	src_vq = v4l2_m2m_get_vq(ctx->m2m_ctx,
-				V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
-	ctx->empty_flush_buf->vb.vb2_buf.vb2_queue = src_vq;
-	ctx->empty_flush_buf->lastframe = true;
-	mtk_vcodec_dec_set_default_params(ctx);
 
+	mtk_vcodec_dec_set_default_params(ctx);
 	if (v4l2_fh_is_singular(&ctx->fh)) {
 		mtk_vcodec_dec_pw_on(&dev->pm);
 		/*
-		 * vpu_load_firmware checks if it was loaded already and
+		 * load fireware to checks if it was loaded already and
 		 * does nothing in that case
 		 */
-		ret = vpu_load_firmware(dev->vpu_plat_dev);
+		ret = mtk_vcodec_load_firmware(dev->vpu_plat_dev, dev->vdec_rproc);
 		if (ret < 0) {
 			/*
 			 * Return 0 if downloading firmware successfully,
@@ -165,8 +211,7 @@ static int fops_vcodec_open(struct file *file)
 			goto err_load_fw;
 		}
 
-		dev->dec_capability =
-			vpu_get_vdec_hw_capa(dev->vpu_plat_dev);
+		dev->dec_capability = mtk_get_vdec_hw_capa(dev->vpu_plat_dev);
 		mtk_v4l2_debug(0, "decoder capability %x", dev->dec_capability);
 	}
 
@@ -236,6 +281,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	struct mtk_vcodec_dev *dev;
 	struct video_device *vfd_dec;
 	struct resource *res;
+	phandle rproc_phandle;
 	int i, ret;
 
 	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
@@ -245,14 +291,38 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	INIT_LIST_HEAD(&dev->ctx_list);
 	dev->plat_dev = pdev;
 
-	dev->vpu_plat_dev = vpu_get_plat_device(dev->plat_dev);
+	dev->vdec_pdata = of_device_get_match_data(&pdev->dev);
+	ret = of_property_read_u32(pdev->dev.of_node, "mediatek,vpu",
+		&rproc_phandle);
+	if (ret) {
+		ret = of_property_read_u32(pdev->dev.of_node, "mediatek,scp",
+			&rproc_phandle);
+		if (ret) {
+			mtk_v4l2_err("Could not get vdec IPI device");
+			return -ENODEV;
+		}
+
+		dev->vdec_rproc = rproc_get_by_phandle(rproc_phandle);
+		if (!dev->vdec_rproc) {
+			mtk_v4l2_err("could not get vdec rproc handle");
+			return -EPROBE_DEFER;
+		}
+		dev->vdec_vpu_flags = 0;
+		mtk_vcodec_set_ipi_msg_handle(0);
+	} else {
+		dev->vdec_vpu_flags = 1;
+		mtk_vcodec_set_ipi_msg_handle(1);
+	}
+
+	dev->vpu_plat_dev = mtk_vcodec_get_plat_dev(dev->plat_dev);
 	if (dev->vpu_plat_dev == NULL) {
 		mtk_v4l2_err("[VPU] vpu device in not ready");
 		return -EPROBE_DEFER;
 	}
 
-	vpu_wdt_reg_handler(dev->vpu_plat_dev, mtk_vcodec_dec_reset_handler,
-			dev, VPU_RST_DEC);
+	if(dev->vdec_vpu_flags)
+		vpu_wdt_reg_handler(dev->vpu_plat_dev, mtk_vcodec_dec_reset_handler,
+				dev, VPU_RST_DEC);
 
 	ret = mtk_vcodec_init_dec_pm(dev);
 	if (ret < 0) {
@@ -260,7 +330,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		return ret;
 	}
 
-	for (i = 0; i < NUM_MAX_VDEC_REG_BASE; i++) {
+	for (i = 0; i < NUM_MAX_VDEC_PRE_BASE; i++) {
 		res = platform_get_resource(pdev, IORESOURCE_MEM, i);
 		if (res == NULL) {
 			dev_err(&pdev->dev, "get memory resource failed.");
@@ -282,17 +352,20 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		goto err_res;
 	}
 
-	dev->dec_irq = platform_get_irq(pdev, 0);
-	ret = devm_request_irq(&pdev->dev, dev->dec_irq,
+	dev->dec_irq[VDEC_CORE_INDEX] = platform_get_irq(pdev, 0);
+	ret = devm_request_irq(&pdev->dev, dev->dec_irq[VDEC_CORE_INDEX],
 			mtk_vcodec_dec_irq_handler, 0, pdev->name, dev);
 	if (ret) {
 		dev_err(&pdev->dev, "Failed to install dev->dec_irq %d (%d)",
-			dev->dec_irq,
+			dev->dec_irq[VDEC_CORE_INDEX],
 			ret);
 		goto err_res;
 	}
 
-	disable_irq(dev->dec_irq);
+	if (dev->vdec_pdata->mtk_vdec_arch & VDEC_PRE_CORE)
+		mtk_vcodec_init_pre_params(dev);
+
+	disable_irq(dev->dec_irq[VDEC_CORE_INDEX]);
 	mutex_init(&dev->dec_mutex);
 	mutex_init(&dev->dev_mutex);
 	spin_lock_init(&dev->irqlock);
@@ -345,6 +418,31 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		goto err_event_workq;
 	}
 
+	if (dev->vdec_pdata->mtk_vdec_arch & VDEC_REQ_BASE) {
+		dev->mdev_dec.dev = &pdev->dev;
+		strscpy(dev->mdev_dec.model, MTK_VCODEC_DEC_NAME,
+				sizeof(dev->mdev_dec.model));
+
+		media_device_init(&dev->mdev_dec);
+		dev->mdev_dec.ops = &mtk_vcodec_media_ops;
+		dev->v4l2_dev.mdev = &dev->mdev_dec;
+
+		ret = v4l2_m2m_register_media_controller(dev->m2m_dev_dec,
+			dev->vfd_dec, MEDIA_ENT_F_PROC_VIDEO_DECODER);
+		if (ret) {
+			mtk_v4l2_err("Failed to register media controller");
+			goto err_reg_cont;
+		}
+
+		ret = media_device_register(&dev->mdev_dec);
+		if (ret) {
+			mtk_v4l2_err("Failed to register media device");
+			goto err_media_reg;
+		}
+
+		mtk_v4l2_debug(0, "media registered as /dev/media%d",
+			vfd_dec->num);
+	}
 	ret = video_register_device(vfd_dec, VFL_TYPE_GRABBER, 0);
 	if (ret) {
 		mtk_v4l2_err("Failed to register video device");
@@ -357,6 +455,12 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	return 0;
 
 err_dec_reg:
+	if (dev->vdec_pdata->mtk_vdec_arch & VDEC_REQ_BASE)
+		media_device_unregister(&dev->mdev_dec);
+err_media_reg:
+	if (dev->vdec_pdata->mtk_vdec_arch & VDEC_REQ_BASE)
+		v4l2_m2m_unregister_media_controller(dev->m2m_dev_dec);
+err_reg_cont:
 	destroy_workqueue(dev->decode_workqueue);
 err_event_workq:
 	v4l2_m2m_release(dev->m2m_dev_dec);
@@ -370,7 +474,8 @@ err_res:
 }
 
 static const struct of_device_id mtk_vcodec_match[] = {
-	{.compatible = "mediatek,mt8173-vcodec-dec",},
+	{.compatible = "mediatek,mt8173-vcodec-dec", .data = &mtk_frame_pdata},
+	{.compatible = "mediatek,mt8183-vcodec-dec", .data = &mtk_req_pdata},
 	{},
 };
 
@@ -382,6 +487,13 @@ static int mtk_vcodec_dec_remove(struct platform_device *pdev)
 
 	flush_workqueue(dev->decode_workqueue);
 	destroy_workqueue(dev->decode_workqueue);
+
+	if (media_devnode_is_registered(dev->mdev_dec.devnode)) {
+		media_device_unregister(&dev->mdev_dec);
+		v4l2_m2m_unregister_media_controller(dev->m2m_dev_dec);
+		media_device_cleanup(&dev->mdev_dec);
+	}
+
 	if (dev->m2m_dev_dec)
 		v4l2_m2m_release(dev->m2m_dev_dec);
 

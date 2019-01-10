@@ -17,21 +17,25 @@
 #include <linux/kernel.h>
 #include <linux/slab.h>
 
+#include "mtk_vcodec_intr.h"
 #include "vdec_drv_if.h"
 #include "mtk_vcodec_dec.h"
 #include "vdec_drv_base.h"
 #include "mtk_vcodec_dec_pm.h"
-#include "mtk_vpu.h"
 
 const struct vdec_common_if *get_h264_dec_comm_if(void);
 const struct vdec_common_if *get_vp8_dec_comm_if(void);
 const struct vdec_common_if *get_vp9_dec_comm_if(void);
+const struct vdec_common_if *get_h264_slice_dec_comm_if(void);
 
 int vdec_if_init(struct mtk_vcodec_ctx *ctx, unsigned int fourcc)
 {
 	int ret = 0;
 
 	switch (fourcc) {
+	case V4L2_PIX_FMT_H264_SLICE:
+		ctx->dec_if = get_h264_slice_dec_comm_if();
+		break;
 	case V4L2_PIX_FMT_H264:
 		ctx->dec_if = get_h264_dec_comm_if();
 		break;
@@ -81,9 +85,39 @@ int vdec_if_decode(struct mtk_vcodec_ctx *ctx, struct mtk_vcodec_mem *bs,
 
 	mtk_vcodec_set_curr_ctx(ctx->dev, ctx);
 	mtk_vcodec_dec_clock_on(&ctx->dev->pm);
-	enable_irq(ctx->dev->dec_irq);
+	mtk_vcodec_dec_irq_on(ctx->dev);
 	ret = ctx->dec_if->decode(ctx->drv_handle, bs, fb, res_chg);
-	disable_irq(ctx->dev->dec_irq);
+	mtk_vcodec_dec_irq_off(ctx->dev);
+	mtk_vcodec_dec_clock_off(&ctx->dev->pm);
+	mtk_vcodec_set_curr_ctx(ctx->dev, NULL);
+
+	mtk_vdec_unlock(ctx);
+
+	return ret;
+}
+
+int vdec_if_req_decode(struct mtk_vcodec_ctx *ctx, struct mtk_vcodec_mem *bs,
+		   bool *res_chg)
+{
+	int ret = 0;
+
+	if (bs) {
+		if ((bs->dma_addr & 63) != 0) {
+			mtk_v4l2_err("bs dma_addr should 64 byte align");
+			return -EINVAL;
+		}
+	}
+
+	if (ctx->drv_handle == 0)
+		return -EIO;
+
+	mtk_vdec_lock(ctx);
+
+	mtk_vcodec_set_curr_ctx(ctx->dev, ctx);
+	mtk_vcodec_dec_clock_on(&ctx->dev->pm);
+	mtk_vcodec_dec_irq_on(ctx->dev);
+	ret = ctx->dec_if->req_decode(ctx->drv_handle, bs, res_chg);
+	mtk_vcodec_dec_irq_off(ctx->dev);
 	mtk_vcodec_dec_clock_off(&ctx->dev->pm);
 	mtk_vcodec_set_curr_ctx(ctx->dev, NULL);
 
@@ -120,3 +154,28 @@ void vdec_if_deinit(struct mtk_vcodec_ctx *ctx)
 
 	ctx->drv_handle = 0;
 }
+
+struct vdec_fb *mtk_vdec_get_cap_buffer(struct mtk_vcodec_ctx *ctx)
+{
+	struct vdec_fb *vdec_frame_buffer;
+
+	vdec_frame_buffer = ctx->dev->vdec_pdata->vdec_buf_handle->get_cap(ctx);
+	return vdec_frame_buffer;
+}
+
+void mtk_put_out_to_done(struct mtk_vcodec_ctx *ctx,
+				struct mtk_vcodec_mem *bs, int flags)
+{
+	mutex_lock(&ctx->dec_params.out_buf_lock);
+	ctx->dev->vdec_pdata->vdec_buf_handle->free_out(ctx, bs, flags);
+	mutex_unlock(&ctx->dec_params.out_buf_lock);
+}
+
+void mtk_put_cap_to_disp(struct mtk_vcodec_ctx *ctx,
+				struct vdec_fb *fb, int flags)
+{
+	mutex_lock(&ctx->dec_params.cap_buf_lock);
+	ctx->dev->vdec_pdata->vdec_buf_handle->free_cap(ctx, fb, flags);
+	mutex_unlock(&ctx->dec_params.cap_buf_lock);
+}
+

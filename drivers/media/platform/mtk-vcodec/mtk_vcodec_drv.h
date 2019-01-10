@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2016 MediaTek Inc.
-* Author: PC Chen <pc.chen@mediatek.com>
-*         Tiffany Lin <tiffany.lin@mediatek.com>
-*
-* This program is free software; you can redistribute it and/or modify
-* it under the terms of the GNU General Public License version 2 as
-* published by the Free Software Foundation.
-*
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-*/
+ * Copyright (c) 2016 MediaTek Inc.
+ * Author: PC Chen <pc.chen@mediatek.com>
+ *         Tiffany Lin <tiffany.lin@mediatek.com>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
 
 #ifndef _MTK_VCODEC_DRV_H_
 #define _MTK_VCODEC_DRV_H_
@@ -22,6 +22,8 @@
 #include <media/v4l2-device.h>
 #include <media/v4l2-ioctl.h>
 #include <media/videobuf2-core.h>
+
+#include "mtk_vcodec_dec_request.h"
 #include "mtk_vcodec_util.h"
 
 #define MTK_VCODEC_DRV_NAME	"mtk_vcodec_drv"
@@ -32,6 +34,21 @@
 #define MTK_VCODEC_MAX_PLANES	3
 #define MTK_V4L2_BENCHMARK	0
 #define WAIT_INTR_TIMEOUT_MS	1000
+
+#define VDEC_FRAME_BASE	(1)
+#define VDEC_REQ_BASE	(1 << 1)
+
+#define VDEC_SIG_CORE	(1 << 12)
+#define VDEC_PRE_CORE	(1 << 13)
+
+/**
+ * enum mtk_vdec_index - MTK hw index
+ */
+enum mtk_vdec_index {
+	VDEC_CORE_INDEX,
+	VDEC_PRE_INDEX,
+	VDEC_NUM_MAX_INDEX,
+};
 
 /**
  * enum mtk_hw_reg_idx - MTK hw register base index
@@ -49,12 +66,15 @@ enum mtk_hw_reg_idx {
 	VDEC_HWQ,
 	VDEC_HWB,
 	VDEC_HWG,
+	NUM_MAX_VDEC_PRE_BASE,
+	/* video decoder pre register base */
+	VDEC_PRE_BASE = NUM_MAX_VDEC_PRE_BASE,
 	NUM_MAX_VDEC_REG_BASE,
 	/* h264 encoder */
 	VENC_SYS = NUM_MAX_VDEC_REG_BASE,
 	/* vp8 encoder */
 	VENC_LT_SYS,
-	NUM_MAX_VCODEC_REG_BASE
+	NUM_MAX_VCODEC_REG_BASE,
 };
 
 /**
@@ -98,6 +118,24 @@ enum mtk_fmt_type {
 	MTK_FMT_DEC = 0,
 	MTK_FMT_ENC = 1,
 	MTK_FMT_FRAME = 2,
+};
+
+/**
+ * struct mtk_vcodec_clk_info - Structure used to store clock name
+ */
+struct mtk_vcodec_clk_info {
+	const char	*clk_name;
+	struct clk	*vcodec_clk;
+};
+
+/**
+ * struct mtk_vcodec_clk - Structure used to store vcodec clock information
+ */
+struct mtk_vcodec_clk {
+	struct mtk_vcodec_clk_info	*clk_info;
+	struct mtk_vcodec_clk_info	*clk_pre;
+	int	clk_num;
+	int	clk_pre_num;
 };
 
 /**
@@ -176,21 +214,33 @@ struct mtk_enc_params {
 };
 
 /**
+ * struct mtk_dec_params - General decoding parameters
+ * @cap_count_sem: count of capture buffer number
+ * @current_codec: current instance codec type
+ * @out_buf_lock: protect variables which access output buffer.
+ * @cap_buf_lock: protect variables which access capture buffer.
+ */
+struct mtk_dec_params {
+	struct semaphore cap_count_sem;
+	enum mtk_vdec_type current_codec;
+	struct mutex out_buf_lock;
+	struct mutex cap_buf_lock;
+};
+
+/**
  * struct mtk_vcodec_pm - Power management data structure
  */
 struct mtk_vcodec_pm {
-	struct clk	*vdec_bus_clk_src;
-	struct clk	*vencpll;
+	struct mtk_vcodec_clk vdec_clk;
+	struct device *larbvdec;
+	struct device *larbvdec_pre;
 
-	struct clk	*vcodecpll;
-	struct clk	*univpll_d2;
-	struct clk	*clk_cci400_sel;
-	struct clk	*vdecpll;
-	struct clk	*vdec_sel;
-	struct clk	*vencpll_d2;
-	struct clk	*venc_sel;
-	struct clk	*univpll1_d2;
-	struct clk	*venc_lt_sel;
+	struct clk      *vencpll_d2;
+	struct clk      *venc_sel;
+	struct clk      *univpll1_d2;
+	struct clk      *venc_lt_sel;
+	struct device	*larbvenc;
+	struct device	*larbvenclt;
 	struct device	*dev;
 	struct mtk_vcodec_dev	*mtkdev;
 };
@@ -252,6 +302,8 @@ struct vdec_pic_info {
  * @encode_work: worker for the encoding
  * @last_decoded_picinfo: pic information get from latest decode
  * @empty_flush_buf: a fake size-0 capture buffer that indicates flush
+ * @ctrls: CID controls
+ * @dec_params: video decoder parameters
  *
  * @colorspace: enum v4l2_colorspace; supplemental to pixelformat
  * @ycbcr_enc: enum v4l2_ycbcr_encoding, Y'CbCr encoding
@@ -289,7 +341,10 @@ struct mtk_vcodec_ctx {
 	struct work_struct decode_work;
 	struct work_struct encode_work;
 	struct vdec_pic_info last_decoded_picinfo;
-	struct mtk_video_dec_buf *empty_flush_buf;
+	void *empty_flush_buf;
+	struct vb2_v4l2_buffer	*empty_flush_vb;
+	struct v4l2_ctrl *ctrls[MTK_SLICE_CTRL_MAX];
+	struct mtk_dec_params dec_params;
 
 	enum v4l2_colorspace colorspace;
 	enum v4l2_ycbcr_encoding ycbcr_enc;
@@ -301,10 +356,74 @@ struct mtk_vcodec_ctx {
 
 };
 
+struct mtk_vdec_handle {
+	/**
+	 * (*get_cap)() - get capture buffer for current instance
+	 * @ctx     : [in] mtk v4l2 context
+	 */
+	struct vdec_fb *(*get_cap)(struct mtk_vcodec_ctx *ctx);
+
+	/**
+	 * (*free_out)() - free output buffer for current instance
+	 * @bs_buffer     : [in] output buffer addr info
+	 * @flags     : [in] used to check buffer flags
+	 */
+	void (*free_out)(struct mtk_vcodec_ctx *ctx,
+				struct mtk_vcodec_mem *bs_buffer, int flags);
+
+	/**
+	 * (*free_cap)() - free capture buffer for current instance
+	 * @frame_buffer     : [in] capture buffer addr info
+	 * @flags     : [in] used to check buffer flags
+	 */
+	void (*free_cap)(struct mtk_vcodec_ctx *ctx,
+				struct vdec_fb *frame_buffer, int flags);
+};
+
+/**
+ * struct mtk_vcodec_dec_pdata - compatible data for each IC
+ * @init_vdec_params: init vdec params
+ * @ctrls_setup: init vcodec dec ctrls
+ * @init_vb2_ops: init the different interface of req and frame
+ *
+ * @vdec_vb2_ops: struct vb2_ops
+ * @vdec_formats: supported video decoder formats
+ *
+ * @vdec_framesizes: supported video decoder frame sizes
+ * @vdec_buf_handle: buffer handle for cap and out
+ *
+ * @num_formats: count of video decoder formats
+ * @num_framesizes: count of video decoder frame sizes
+ * @num_ctrls: count of CID controls for media request
+ * @default_out_fmt_index: default output buffer format index
+ * @default_cap_fmt_index: default capture buffer format index
+ * @mtk_vdec_arch: supported mtk feature
+ */
+
+struct mtk_vcodec_dec_pdata {
+	void (*init_vdec_params)(struct mtk_vcodec_ctx *ctx);
+	int (*ctrls_setup)(struct mtk_vcodec_ctx *ctx);
+	void (*init_vb2_ops)(struct vb2_ops *ops);
+
+	struct vb2_ops *vdec_vb2_ops;
+	struct mtk_video_fmt *vdec_formats;
+
+	const struct mtk_codec_framesizes *vdec_framesizes;
+	const struct mtk_vdec_handle *vdec_buf_handle;
+
+	const int num_formats;
+	const int num_framesizes;
+	const int num_ctrls;
+	const int default_out_fmt_index;
+	const int default_cap_fmt_index;
+	const int mtk_vdec_arch;
+};
+
 /**
  * struct mtk_vcodec_dev - driver data
  * @v4l2_dev: V4L2 device to register video devices for.
  * @vfd_dec: Video device for decoder
+ * @mdev_dec: Media device for decoder
  * @vfd_enc: Video device for encoder.
  *
  * @m2m_dev_dec: m2m device for decoder
@@ -340,6 +459,7 @@ struct mtk_vcodec_ctx {
 struct mtk_vcodec_dev {
 	struct v4l2_device v4l2_dev;
 	struct video_device *vfd_dec;
+	struct media_device mdev_dec;
 	struct video_device *vfd_enc;
 
 	struct v4l2_m2m_dev *m2m_dev_dec;
@@ -350,6 +470,9 @@ struct mtk_vcodec_dev {
 	spinlock_t irqlock;
 	struct mtk_vcodec_ctx *curr_ctx;
 	void __iomem *reg_base[NUM_MAX_VCODEC_REG_BASE];
+	const struct mtk_vcodec_dec_pdata *vdec_pdata;
+	struct rproc *vdec_rproc;
+	int vdec_vpu_flags;
 
 	unsigned long id_counter;
 
@@ -360,7 +483,7 @@ struct mtk_vcodec_dev {
 	struct mutex dev_mutex;
 	wait_queue_head_t queue;
 
-	int dec_irq;
+	int dec_irq[VDEC_NUM_MAX_INDEX];
 	int enc_irq;
 	int enc_lt_irq;
 
