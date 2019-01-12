@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0a4bdce_8ad65e16",
+        "filename": "drivers/platform/chrome/wilco_ec/legacy.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-01-12T01:29:22Z",
+      "side": 1,
+      "message": "that is nice, too bad there isn\u0027t an inverse function available.",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "75dfbcd168641269122766191a2fcde373011c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
