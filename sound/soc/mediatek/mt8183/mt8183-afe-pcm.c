@@ -11,6 +11,7 @@
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/pm_runtime.h>
+#include <linux/debugfs.h>
 
 #include "mt8183-afe-common.h"
 #include "mt8183-afe-clk.h"
@@ -1060,6 +1061,406 @@ static const dai_register_cb dai_register_cbs[] = {
 	mt8183_dai_memif_register,
 };
 
+static struct dentry *debugfs;
+static unsigned int debug_flag;
+
+static void debug_write_reg(struct file *file, void *arg)
+{
+	struct mtk_base_afe *afe = file->private_data;
+	char *token1 = NULL;
+	char *token2 = NULL;
+	char *temp = arg;
+	char delim[] = " ,";
+	unsigned int reg_addr = 0;
+	unsigned int reg_value = 0;
+	int ret = 0;
+
+	token1 = strsep(&temp, delim);
+	token2 = strsep(&temp, delim);
+	dev_info(afe->dev, "%s(), token1 = %s, token2 = %s, temp = %s\n",
+		 __func__, token1, token2, temp);
+
+	if ((token1 != NULL) && (token2 != NULL)) {
+		ret = kstrtouint(token1, 16, &reg_addr);
+		ret = kstrtouint(token2, 16, &reg_value);
+		dev_info(afe->dev, "%s(), reg_addr = 0x%x, reg_value = 0x%x\n",
+			 __func__,
+			 reg_addr, reg_value);
+		regmap_write(afe->regmap, reg_addr, reg_value);
+		regmap_read(afe->regmap, reg_addr, &reg_value);
+		dev_info(afe->dev, "%s(), reg_addr = 0x%x, reg_value = 0x%x\n",
+			 __func__,
+			 reg_addr, reg_value);
+	} else {
+		dev_err(afe->dev, "token1 or token2 is NULL!\n");
+	}
+}
+
+static void debug_set_debug_flag(struct file *file, void *arg)
+{
+	struct mtk_base_afe *afe = file->private_data;
+	char *token1 = NULL;
+	char *temp = arg;
+	char delim[] = " ,";
+	int ret = 0;
+	unsigned int value;
+
+	token1 = strsep(&temp, delim);
+	dev_info(afe->dev, "%s(), token1 = %s, temp = %s\n",
+		 __func__, token1, temp);
+
+	if (token1 != NULL) {
+		ret = kstrtouint(token1, 16, &value);
+		debug_flag = value;
+	} else {
+		dev_warn(afe->dev, "%s(), token1 is NULL!\n", __func__);
+	}
+}
+
+struct command_function {
+	const char *cmd;
+	void (*fn)(struct file *, void *);
+};
+
+#define CMD_FN(_cmd, _fn) {	\
+	.cmd = _cmd,		\
+	.fn = _fn,		\
+}
+
+static const struct command_function debug_cmds[] = {
+	CMD_FN("write_reg", debug_write_reg),
+	CMD_FN("set_debug_flag", debug_set_debug_flag),
+	{}
+};
+
+static int mt8183_debugfs_open(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+	return 0;
+}
+
+static ssize_t mt8183_debugfs_read(struct file *file, char __user *buf,
+				     size_t count, loff_t *pos)
+{
+	struct mtk_base_afe *afe = file->private_data;
+	const int size = 12288;
+	char *buffer = NULL; /* for reduce kernel stack */
+	int n = 0;
+	unsigned int value;
+	int ret = 0;
+
+	buffer = kmalloc(size, GFP_KERNEL);
+	if (!buffer)
+		return -ENOMEM;
+
+	n += scnprintf(buffer + n, size - n, "debug_flag = 0x%x\n",
+		       debug_flag);
+
+	regmap_read(afe->regmap, AUDIO_TOP_CON0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AUDIO_TOP_CON0 = 0x%x\n", value);
+	regmap_read(afe->regmap, AUDIO_TOP_CON1, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AUDIO_TOP_CON1 = 0x%x\n", value);
+	regmap_read(afe->regmap, AUDIO_TOP_CON3, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AUDIO_TOP_CON3 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DAC_CON0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DAC_CON0 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DAC_CON1, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DAC_CON1 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_I2S_CON, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_I2S_CON = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DAIBT_CON0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DAIBT_CON0 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN0 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN1, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN1 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN2, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN2 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN3, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN3 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN4, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN4 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_I2S_CON1, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_I2S_CON1 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_I2S_CON2, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_I2S_CON2 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DL1_BASE, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DL1_BASE = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DL1_CUR, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DL1_CUR = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DL1_END, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DL1_END = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_I2S_CON3, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_I2S_CON3 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DL2_BASE, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DL2_BASE = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DL2_CUR, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DL2_CUR = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DL2_END, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DL2_END = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN5, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN5 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN_24BIT, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN_24BIT = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_AWB_BASE, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_AWB_BASE = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_AWB_CUR, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_AWB_CUR = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_AWB_END, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_AWB_END = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_VUL_BASE, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_VUL_BASE = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_VUL_CUR, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_VUL_CUR = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_VUL_END, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_VUL_END = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN6, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN6 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_MEMIF_MSB, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_MEMIF_MSB = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_MEMIF_MON0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_MEMIF_MON0 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_MEMIF_MON1, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_MEMIF_MON1 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_MEMIF_MON2, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_MEMIF_MON2 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_MEMIF_MON3, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_MEMIF_MON3 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_MEMIF_MON4, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_MEMIF_MON4 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_MEMIF_MON5, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_MEMIF_MON5 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_MEMIF_MON6, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_MEMIF_MON6 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_MEMIF_MON7, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_MEMIF_MON7 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_MEMIF_MON8, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_MEMIF_MON8 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_MEMIF_MON9, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_MEMIF_MON9 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_TOP_CON0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_TOP_CON0 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_BUS_CFG, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_BUS_CFG = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_BUS_MON0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_BUS_MON0 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_I2S_MON, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_I2S_MON = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DAC_CON2, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DAC_CON2 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_IRQ_MCU_CON1, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_IRQ_MCU_CON1 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_IRQ_MCU_CON2, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_IRQ_MCU_CON2 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DAC_MON, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DAC_MON = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_VUL2_BASE, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_VUL2_BASE = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_VUL2_CUR, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_VUL2_CUR = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_VUL2_END, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_VUL2_END = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_VUL_D2_BASE, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_VUL_D2_BASE = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_VUL_D2_CUR, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_VUL_D2_CUR = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_VUL_D2_END, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_VUL_D2_END = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DL3_BASE, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DL3_BASE = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DL3_CUR, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DL3_CUR = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_DL3_END, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_DL3_END = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN7, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN7 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN8, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN8 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN9, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN9 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN10, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN10 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN11, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN11 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN12, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN12 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN13, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN13 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN14, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN14 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN15, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN15 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN16, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN16 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN17, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN17 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN18, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN18 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN19, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN19 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN20, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN20 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN21, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN21 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN22, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN22 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN23, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN23 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN24, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN24 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN25, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN25 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN26, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN26 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN27, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN27 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN28, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN28 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_CONN29, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_CONN29 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_ADDA_IIR_COEF_02_01, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_ADDA_IIR_COEF_02_01 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_ADDA_IIR_COEF_04_03, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_ADDA_IIR_COEF_04_03 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_ADDA_IIR_COEF_06_05, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_ADDA_IIR_COEF_06_05 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_ADDA_IIR_COEF_08_07, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_ADDA_IIR_COEF_08_07 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_ADDA_IIR_COEF_10_09, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_ADDA_IIR_COEF_10_09 = 0x%x\n", value);
+	regmap_read(afe->regmap, AFE_ADDA_UL_SRC_CON0, &value);
+	n += scnprintf(buffer + n, size - n,
+		       "AFE_ADDA_UL_SRC_CON0 = 0x%x\n", value);
+
+	ret = simple_read_from_buffer(buf, count, pos, buffer, n);
+	kfree(buffer);
+	return ret;
+}
+
+static ssize_t mt8183_debugfs_write(struct file *file, const char __user *buf,
+				    size_t count, loff_t *offset)
+{
+#define MAX_DEBUG_WRITE_INPUT 256
+	struct mtk_base_afe *afe = file->private_data;
+	char input[MAX_DEBUG_WRITE_INPUT];
+	char *temp = input;
+	char *command = NULL;
+	char delim[] = " ,\n";
+	const struct command_function *cf;
+
+	memset((void *)input, 0, MAX_DEBUG_WRITE_INPUT);
+
+	if (count > MAX_DEBUG_WRITE_INPUT)
+		count = MAX_DEBUG_WRITE_INPUT;
+
+	if (copy_from_user(input, buf, count))
+		dev_warn(afe->dev, "%s(), copy_from_user fail, count = %zu\n",
+			 __func__, count);
+
+	command = strsep(&temp, delim);
+
+	for (cf = debug_cmds; cf->cmd; cf++) {
+		if (strcmp(cf->cmd, command) == 0) {
+			cf->fn(file, temp);
+			break;
+		}
+	}
+
+	return count;
+}
+
+static const struct file_operations mt8183_debugfs_ops = {
+	.open = mt8183_debugfs_open,
+	.write = mt8183_debugfs_write,
+	.read = mt8183_debugfs_read,
+};
+
 static int mt8183_afe_pcm_dev_probe(struct platform_device *pdev)
 {
 	struct mtk_base_afe *afe;
@@ -1205,6 +1606,11 @@ static int mt8183_afe_pcm_dev_probe(struct platform_device *pdev)
 		dev_warn(dev, "err_dai_component\n");
 		return ret;
 	}
+
+	/* create debugfs file */
+	debugfs = debugfs_create_file("mtksocaudio",
+					    S_IFREG | 0444, NULL,
+					    afe, &mt8183_debugfs_ops);
 
 	return ret;
 }
