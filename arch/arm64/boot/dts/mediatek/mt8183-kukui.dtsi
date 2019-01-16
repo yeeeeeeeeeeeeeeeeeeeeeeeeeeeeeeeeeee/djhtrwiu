@@ -276,7 +276,18 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&i2c6_pins>;
 	status = "okay";
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	cr50@50 {
+		compatible = "google,cr50";
+		reg = <0x50>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&h1_int_od_l>;
+		interrupt-parent = <&pio>;
+		interrupts = <153 IRQ_TYPE_EDGE_RISING 153 0>;
+        };
 };
 
 &i2c8 {
@@ -440,7 +451,8 @@
 		pins_bus {
 			pinmux = <PINMUX_GPIO11__FUNC_SCL6>,
 				 <PINMUX_GPIO12__FUNC_SDA6>;
-			bias-disable;
+			mediatek,pull-up-adv = <11>;
+			mediatek,drive-disable-adv = <00>;
 		};
 	};
 
@@ -725,23 +737,6 @@
 
 &soc_data {
 	status = "okay";
-};
-
-&spi0 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&spi_pins_0>;
-	mediatek,pad-select = <0>;
-	status = "okay";
-
-	cr50@0 {
-		compatible = "google,cr50";
-		reg = <0>;
-		spi-max-frequency = <1000000>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&h1_int_od_l>;
-		interrupt-parent = <&pio>;
-		interrupts = <153 IRQ_TYPE_EDGE_RISING 153 0>;
-	};
 };
 
 &spi1 {

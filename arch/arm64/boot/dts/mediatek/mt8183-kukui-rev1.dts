@@ -212,9 +212,34 @@
 		"";
 };
 
+/* Move cr50 from I2C to SPI. */
+
+&i2c6 {
+	status = "disabled";
+
+	/delete-node/ cr50@50;
+};
+
 &scp_pins {
 	pins_scp_uart {
 		pinmux = <PINMUX_GPIO11__FUNC_TP_URXD1_AO>,
 			 <PINMUX_GPIO12__FUNC_TP_UTXD1_AO>;
+	};
+};
+
+&spi0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&spi_pins_0>;
+	mediatek,pad-select = <0>;
+	status = "okay";
+
+	cr50@0 {
+		compatible = "google,cr50";
+		reg = <0>;
+		spi-max-frequency = <1000000>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&h1_int_od_l>;
+		interrupt-parent = <&pio>;
+		interrupts = <153 IRQ_TYPE_EDGE_RISING 153 0>;
 	};
 };
