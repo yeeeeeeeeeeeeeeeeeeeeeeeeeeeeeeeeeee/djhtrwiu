@@ -29,7 +29,7 @@
 #include "mtk_vcodec_enc_pm.h"
 #include "mtk_vcodec_intr.h"
 #include "mtk_vcodec_util.h"
-#include "mtk_vpu.h"
+#include "mtk_vcodec_ipi_msg.h"
 
 module_param(mtk_v4l2_dbg_level, int, S_IRUGO | S_IWUSR);
 module_param(mtk_vcodec_dbg, bool, S_IRUGO | S_IWUSR);
@@ -167,10 +167,11 @@ static int fops_vcodec_open(struct file *file)
 
 	if (v4l2_fh_is_singular(&ctx->fh)) {
 		/*
-		 * vpu_load_firmware checks if it was loaded already and
+		 * load fireware to checks if it was loaded already and
 		 * does nothing in that case
 		 */
-		ret = vpu_load_firmware(dev->vpu_plat_dev);
+		ret = mtk_vcodec_load_firmware(dev->vpu_plat_dev,
+			dev->rproc_handle, dev->ipi_msg_handle);
 		if (ret < 0) {
 			/*
 			 * Return 0 if downloading firmware successfully,
@@ -180,8 +181,8 @@ static int fops_vcodec_open(struct file *file)
 			goto err_load_fw;
 		}
 
-		dev->enc_capability =
-			vpu_get_venc_hw_capa(dev->vpu_plat_dev);
+		dev->dec_capability = mtk_get_venc_hw_capa(dev->vpu_plat_dev,
+			dev->ipi_msg_handle);
 		mtk_v4l2_debug(0, "encoder capability %x", dev->enc_capability);
 	}
 
@@ -243,6 +244,7 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 	struct mtk_vcodec_dev *dev;
 	struct video_device *vfd_enc;
 	struct resource *res;
+	phandle rproc_phandle;
 	int i, j, ret;
 
 	dev = devm_kzalloc(&pdev->dev, sizeof(*dev), GFP_KERNEL);
@@ -251,16 +253,67 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 
 	INIT_LIST_HEAD(&dev->ctx_list);
 	dev->plat_dev = pdev;
+#if 1
+	if (of_property_read_u32(pdev->dev.of_node, "mediatek,vpu",
+		&rproc_phandle)){
+		if (of_property_read_u32(pdev->dev.of_node, "mediatek,scp",
+			&rproc_phandle)) {
+			mtk_v4l2_err("Could not get vdec IPI device");
+			return -ENODEV;
+		}
 
-	dev->vpu_plat_dev = vpu_get_plat_device(dev->plat_dev);
+		dev->rproc_handle = rproc_get_by_phandle(rproc_phandle);
+		if (!dev->rproc_handle) {
+			mtk_v4l2_err("could not get vdec rproc handle");
+			return -EPROBE_DEFER;
+		}
+		dev->ipi_msg_flag = 2;
+		dev->ipi_msg_handle = mtk_vcodec_set_ipi_msg_handle(2);
+	} else {
+		dev->ipi_msg_flag = 1;
+		dev->ipi_msg_handle = mtk_vcodec_set_ipi_msg_handle(1);
+	}
+
+	if (dev->ipi_msg_handle == NULL)
+		return -EINVAL;
+
+	dev->vpu_plat_dev = mtk_vcodec_get_plat_dev(dev->plat_dev,
+		dev->ipi_msg_handle);
+#else
+	ret = of_property_read_u32(pdev->dev.of_node, "mediatek,vpu",
+		&rproc_phandle);
+	if (ret) {
+		ret = of_property_read_u32(pdev->dev.of_node, "mediatek,scp",
+			&rproc_phandle);
+		if (ret) {
+			mtk_v4l2_err("Could not get venc IPI device");
+			return -ENODEV;
+		}
+
+		dev->venc_rproc = rproc_get_by_phandle(rproc_phandle);
+		if (!dev->venc_rproc) {
+			mtk_v4l2_err("could not get venc rproc handle");
+			return -EPROBE_DEFER;
+		}
+		dev->venc_vpu_flags = 0;
+	} else
+		dev->venc_vpu_flags = 1;
+
+	mtk_v4l2_err("[VPU] venc_vpu_flags is %d.",dev->venc_vpu_flags);
+	dev->vpu_plat_dev = mtk_vcodec_get_plat_device(dev->plat_dev,
+		dev->venc_vpu_flags);
+#endif
+
 	if (dev->vpu_plat_dev == NULL) {
 		mtk_v4l2_err("[VPU] vpu device in not ready");
 		return -EPROBE_DEFER;
 	}
 
-	vpu_wdt_reg_handler(dev->vpu_plat_dev, mtk_vcodec_enc_reset_handler,
+	if(dev->ipi_msg_flag == 1)
+		vpu_wdt_reg_handler(dev->vpu_plat_dev, mtk_vcodec_enc_reset_handler,
 				dev, VPU_RST_ENC);
 
+	dev->plat_name_enc = of_device_get_match_data(&pdev->dev);
 	ret = mtk_vcodec_init_enc_pm(dev);
 	if (ret < 0) {
 		dev_err(&pdev->dev, "Failed to get mt vcodec clock source!");
@@ -295,21 +348,24 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
 		ret = -EINVAL;
 		goto err_res;
 	}
+	disable_irq(dev->enc_irq);
 
-	dev->enc_lt_irq = platform_get_irq(pdev, 1);
-	ret = devm_request_irq(&pdev->dev,
-			       dev->enc_lt_irq, mtk_vcodec_enc_lt_irq_handler,
-			       0, pdev->name, dev);
-	if (ret) {
-		dev_err(&pdev->dev,
-			"Failed to install dev->enc_lt_irq %d (%d)",
-			dev->enc_lt_irq, ret);
-		ret = -EINVAL;
-		goto err_res;
+	if (*(dev->plat_name_enc) & VENC_VP8_BASE) {
+		dev->enc_lt_irq = platform_get_irq(pdev, 1);
+		ret = devm_request_irq(&pdev->dev,
+				       dev->enc_lt_irq,
+				       mtk_vcodec_enc_lt_irq_handler,
+				       0, pdev->name, dev);
+		if (ret) {
+			dev_err(&pdev->dev,
+				"Failed to install dev->enc_lt_irq %d (%d)",
+				dev->enc_lt_irq, ret);
+			ret = -EINVAL;
+			goto err_res;
+		}
+		disable_irq(dev->enc_lt_irq); /* VENC_LT */
 	}
 
-	disable_irq(dev->enc_irq);
-	disable_irq(dev->enc_lt_irq); /* VENC_LT */
 	mutex_init(&dev->enc_mutex);
 	mutex_init(&dev->dev_mutex);
 	spin_lock_init(&dev->irqlock);
@@ -388,8 +444,12 @@ err_res:
 	return ret;
 }
 
+static const int mt8173_feature = VENC_BASE | VENC_VP8_BASE;
+static const int mt8183_feature = VENC_EXT;
+
 static const struct of_device_id mtk_vcodec_enc_match[] = {
-	{.compatible = "mediatek,mt8173-vcodec-enc",},
+	{.compatible = "mediatek,mt8173-vcodec-enc", .data = &mt8173_feature},
+	{.compatible = "mediatek,mt8183-vcodec-enc", .data = &mt8183_feature},
 	{},
 };
 MODULE_DEVICE_TABLE(of, mtk_vcodec_enc_match);

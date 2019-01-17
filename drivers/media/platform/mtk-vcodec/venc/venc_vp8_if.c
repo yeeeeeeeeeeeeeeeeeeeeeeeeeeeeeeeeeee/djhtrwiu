@@ -26,7 +26,6 @@
 #include "../venc_drv_base.h"
 #include "../venc_ipi_msg.h"
 #include "../venc_vpu_if.h"
-#include "mtk_vpu.h"
 
 #define VENC_BITSTREAM_FRAME_SIZE 0x0098
 #define VENC_BITSTREAM_HEADER_LEN 0x00e8
@@ -201,8 +200,8 @@ static int vp8_enc_alloc_work_buf(struct venc_vp8_inst *inst)
 		    i == VENC_VP8_VPU_WORK_BUF_RC_CODE3) {
 			void *tmp_va;
 
-			tmp_va = vpu_mapping_dm_addr(inst->vpu_inst.dev,
-						     wb[i].vpua);
+			tmp_va = mtk_vcodec_mapping_dm_addr(inst->vpu_inst.dev,
+						     wb[i].vpua,inst->vpu_inst.ctx->dev->ipi_msg_handle);
 			memcpy(inst->work_bufs[i].va, tmp_va, wb[i].size);
 		}
 		wb[i].iova = inst->work_bufs[i].dma_addr;

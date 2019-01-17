@@ -100,6 +100,10 @@ enum mtk_fmt_type {
 	MTK_FMT_FRAME = 2,
 };
 
+#define VENC_BASE	BIT(0)
+#define VENC_EXT	BIT(1)
+#define VENC_VP8_BASE	BIT(10)
+
 /**
  * struct mtk_video_fmt - Structure used to store information about pixelformats
  */
@@ -176,21 +180,45 @@ struct mtk_enc_params {
 };
 
 /**
+ * struct mtk_vcodec_clk_info - Structure used to store clock name
+ */
+struct mtk_vcodec_clk_info {
+	const char	*clk_name;
+	struct clk	*vcodec_clk;
+};
+
+/**
+ * struct mtk_vcodec_clk - Structure used to store vcodec clock information
+ */
+struct mtk_vcodec_clk {
+	struct mtk_vcodec_clk_info	*clk_info;
+	int	clk_num;
+};
+
+/**
+ * struct mtk_vcodec_larb - Structure used to store vcodec larb information
+ */
+struct mtk_vcodec_larb {
+	struct device	*codec_larb;
+	int	larb_idx;
+};
+/**
  * struct mtk_vcodec_pm - Power management data structure
  */
 struct mtk_vcodec_pm {
-	struct clk	*vdec_bus_clk_src;
-	struct clk	*vencpll;
-
+	struct mtk_vcodec_clk vdec_clk;
+	struct mtk_vcodec_clk venc_clk;
+	struct device	*larbvdec;
 	struct clk	*vcodecpll;
 	struct clk	*univpll_d2;
 	struct clk	*clk_cci400_sel;
-	struct clk	*vdecpll;
-	struct clk	*vdec_sel;
-	struct clk	*vencpll_d2;
-	struct clk	*venc_sel;
-	struct clk	*univpll1_d2;
 	struct clk	*venc_lt_sel;
+	struct clk	*vdec_bus_clk_src;
+	struct clk	*vdec_sel;
+	struct clk	*vdecpll;
+	struct clk	*vencpll;
+	struct mtk_vcodec_larb *larbvenc;
+	int	larb_num;
 	struct device	*dev;
 	struct mtk_vcodec_dev	*mtkdev;
 };
@@ -350,6 +378,10 @@ struct mtk_vcodec_dev {
 	spinlock_t irqlock;
 	struct mtk_vcodec_ctx *curr_ctx;
 	void __iomem *reg_base[NUM_MAX_VCODEC_REG_BASE];
+	const int *plat_name_enc;
+	void *ipi_msg_handle;
+	struct rproc *rproc_handle;
+	int ipi_msg_flag;
 
 	unsigned long id_counter;
 

@@ -101,6 +101,18 @@ struct venc_enc_param {
 	unsigned int gop_size;
 };
 
+struct venc_frame_param{
+	unsigned int img_crop_right;
+	unsigned int img_crop_bottom;
+	unsigned int img_num_mb;
+};
+
+struct venc_frame_info{
+	unsigned int frm_cnt;	   //per frame update
+	unsigned int skip_frm_cnt;  //per frame update
+	unsigned int frm_type;	   //per frame update
+};
+
 /*
  * struct venc_frm_buf - frame buffer information used in venc_if_encode()
  * @fb_addr: plane frame buffer addresses
