@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7144abb_bea10752",
+        "filename": "arch/arm64/boot/dts/qcom/sdm845.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-17T18:53:16Z",
+      "side": 1,
+      "message": "So, um, this part isn\u0027t in \u003chttps://patchwork.kernel.org/patch/10668297/\u003e.  Where did it come from?",
+      "range": {
+        "startLine": 1899,
+        "startChar": 0,
+        "endLine": 1900,
+        "endChar": 35
+      },
+      "revId": "1b2927cd36db882de27d7b84c3636c4ffe988f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
