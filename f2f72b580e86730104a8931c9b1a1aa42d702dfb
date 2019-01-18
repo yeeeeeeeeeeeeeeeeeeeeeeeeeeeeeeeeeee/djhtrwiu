@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b019992_0ce3e0a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-01-18T00:22:02Z",
+      "side": 1,
+      "message": "When did it land upstream?",
+      "range": {
+        "startLine": 12,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "f2f72b580e86730104a8931c9b1a1aa42d702dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
