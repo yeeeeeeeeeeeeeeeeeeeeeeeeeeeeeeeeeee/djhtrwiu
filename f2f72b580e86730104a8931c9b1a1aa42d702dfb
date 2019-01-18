@@ -22,6 +22,30 @@
       "revId": "f2f72b580e86730104a8931c9b1a1aa42d702dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3835ffa3_5f44a436",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-01-18T00:26:26Z",
+      "side": 1,
+      "message": "It\u0027s in Bjorn\u0027s tree which he\u0027s in the middle of sending over to Andy.  AKA:\n\n  https://github.com/andersson/kernel/commits/for-andy/arm64-for-5.1\n\n...while it\u0027s still possible that it\u0027ll change I think Bjron is trying hard to treat things that land as landed and then do additional patches atop.  +Bjorn as FYI.",
+      "parentUuid": "2b019992_0ce3e0a0",
+      "range": {
+        "startLine": 12,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "f2f72b580e86730104a8931c9b1a1aa42d702dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
