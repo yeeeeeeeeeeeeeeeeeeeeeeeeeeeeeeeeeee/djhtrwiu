@@ -110,7 +110,8 @@ struct qcom_geni_serial_port {
 	u32 rx_rfr;
 	enum geni_se_xfer_mode xfer_mode;
 	bool setup;
-	int (*handle_rx)(struct uart_port *uport, u32 bytes, bool drop);
+	int (*handle_rx)(struct uart_port *uport, u32 bytes, u32 word_count,
+								bool drop);
 	unsigned int baud;
 	unsigned int tx_bytes_pw;
 	unsigned int rx_bytes_pw;
@@ -125,8 +126,10 @@ static const struct uart_ops qcom_geni_console_pops;
 static const struct uart_ops qcom_geni_uart_pops;
 static struct uart_driver qcom_geni_console_driver;
 static struct uart_driver qcom_geni_uart_driver;
-static int handle_rx_console(struct uart_port *uport, u32 bytes, bool drop);
-static int handle_rx_uart(struct uart_port *uport, u32 bytes, bool drop);
+static int handle_rx_console(struct uart_port *uport, u32 bytes, u32 word_count,
+								bool drop);
+static int handle_rx_uart(struct uart_port *uport, u32 bytes, u32 word_count,
+								bool drop);
 static unsigned int qcom_geni_serial_tx_empty(struct uart_port *port);
 static void qcom_geni_serial_stop_rx(struct uart_port *uport);
 
@@ -495,7 +498,8 @@ static void qcom_geni_serial_console_write(struct console *co, const char *s,
 		spin_unlock_irqrestore(&uport->lock, flags);
 }
 
-static int handle_rx_console(struct uart_port *uport, u32 bytes, bool drop)
+static int handle_rx_console(struct uart_port *uport, u32 bytes, u32 words,
+								bool drop)
 {
 	u32 i;
 	unsigned char buf[sizeof(u32)];
@@ -533,25 +537,25 @@ static int handle_rx_console(struct uart_port *uport, u32 bytes, bool drop)
 	return 0;
 }
 #else
-static int handle_rx_console(struct uart_port *uport, u32 bytes, bool drop)
+static int handle_rx_console(struct uart_port *uport, u32 bytes, u32 words,
+								bool drop)
 {
 	return -EPERM;
 }
 
 #endif /* CONFIG_SERIAL_QCOM_GENI_CONSOLE */
 
-static int handle_rx_uart(struct uart_port *uport, u32 bytes, bool drop)
+static int handle_rx_uart(struct uart_port *uport, u32 bytes, u32 words,
+								bool drop_rx)
 {
 	unsigned char *buf;
 	struct tty_port *tport;
 	struct qcom_geni_serial_port *port = to_dev_port(uport, uport);
-	u32 num_bytes_pw = port->tx_fifo_width / BITS_PER_BYTE;
-	u32 words = ALIGN(bytes, num_bytes_pw) / num_bytes_pw;
 	int ret;
 
 	tport = &uport->state->port;
 	ioread32_rep(uport->membase + SE_GENI_RX_FIFOn, port->rx_fifo, words);
-	if (drop)
+	if (drop_rx)
 		return 0;
 
 	buf = (unsigned char *)port->rx_fifo;
@@ -719,7 +723,7 @@ static void qcom_geni_serial_handle_rx(struct uart_port *uport, bool drop)
 		total_bytes += last_word_byte_cnt;
 	else
 		total_bytes += port->rx_bytes_pw;
-	port->handle_rx(uport, total_bytes, drop);
+	port->handle_rx(uport, total_bytes, word_cnt, drop);
 }
 
 static void qcom_geni_serial_handle_tx(struct uart_port *uport, bool done,
