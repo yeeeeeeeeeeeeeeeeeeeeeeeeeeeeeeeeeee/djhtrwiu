@@ -1107,11 +1107,19 @@ int mtk_isp_streamon(struct platform_device *pdev, u16 id)
 	/* sensor config */
 	sd_format.which = V4L2_SUBDEV_FORMAT_ACTIVE;
 	sensor_ret = v4l2_subdev_call(cio->sensor, pad, get_fmt, NULL, &sd_format);
+
+	if (sensor_ret) {
+		dev_dbg(dev, "sensor(%s) g_fmt on failed(%d)\n",
+			cio->sensor->entity.name, sensor_ret);
+		return -EPERM;
+	}
+
 	dev_dbg(dev,
 		"sensor get_fmt ret=%d, width=%d, height=%d, code=0x%x, field=%d, colorspace=%d\n",
 		sensor_ret, sd_format.format.width, sd_format.format.height,
 		sd_format.format.code, sd_format.format.field,
 		sd_format.format.colorspace);
+
 	config_param.cfg_in_param.continuous = 0x1;	/* fixed */
 	config_param.cfg_in_param.subsample = 0x0;	/* no subsample */
 	config_param.cfg_in_param.pixel_mode = one_pixel_mode;/* _1_pix_, fixed */
