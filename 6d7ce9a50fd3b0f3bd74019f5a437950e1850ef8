@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f15a5dcf_4ac3fc9a",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2019-01-25T21:20:28Z",
+      "side": 1,
+      "message": "\u003e Can you please change this to gpiod_set_value_cansleep()? We are called from workqueue context so there is no reason for restricting reset line to only GPIOs that can be toggled form atomic context.\n\nwill do.",
+      "parentUuid": "bb394c6a_4fcbcc75",
+      "revId": "6d7ce9a50fd3b0f3bd74019f5a437950e1850ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4a82de2_5aeafb50",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4109da01_2a5e75d8",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2019-01-25T21:20:28Z",
+      "side": 1,
+      "message": "\u003e msleep() here please.\n\nwill do.",
+      "parentUuid": "c4a82de2_5aeafb50",
+      "revId": "6d7ce9a50fd3b0f3bd74019f5a437950e1850ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f18448c_b5ac787f",
         "filename": "drivers/bluetooth/btusb.c",
         "patchSetId": 1
@@ -47,6 +83,24 @@
       "writtenOn": "2019-01-25T21:07:29Z",
       "side": 1,
       "message": "gpiod_set_value_cansleep() here as well.",
+      "revId": "6d7ce9a50fd3b0f3bd74019f5a437950e1850ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278cdbb0_16a77be5",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2019-01-25T21:20:28Z",
+      "side": 1,
+      "message": "\u003e gpiod_set_value_cansleep() here as well.\n\nwill do.",
+      "parentUuid": "6f18448c_b5ac787f",
       "revId": "6d7ce9a50fd3b0f3bd74019f5a437950e1850ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
