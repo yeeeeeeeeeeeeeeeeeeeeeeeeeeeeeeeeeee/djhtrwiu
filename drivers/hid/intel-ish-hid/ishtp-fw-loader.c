@@ -5,6 +5,10 @@
  * Copyright (c) 2018, Intel Corporation.
  */
 
+//TODO: RSK
+#define DEBUG					1
+
+#include <linux/debugfs.h>	//TODO: RSK
 #include <linux/firmware.h>
 #include <linux/module.h>
 #include <linux/pci.h>
@@ -15,6 +19,9 @@
 /* ISH TX/RX ring buffer pool size */
 #define LOADER_CL_RX_RING_SIZE			1
 #define LOADER_CL_TX_RING_SIZE			1
+
+//TODO: RSK: debugfs
+#define MY_ISH_DEBUG_FS				1
 
 /*
  * ISH Shim FW loader reserves 4 Kb buffer in SRAM. The buffer is used
@@ -198,6 +205,102 @@ struct ishtp_cl_data {
 
 #define IPC_FRAGMENT_DATA_PREAMBLE				\
 	offsetof(struct loader_xfer_ipc_fragment, data)
+
+#if MY_ISH_DEBUG_FS
+// Globals
+static u32 ish_load_fw_flag = 0;
+struct dentry *ish_dbg_fs_dir;
+struct ishtp_cl_data *global_client_data;
+
+static int load_fw_from_host(struct ishtp_cl_data *client_data);
+static inline void loader_ish_hw_reset(struct ishtp_cl *loader_ishtp_cl);
+
+static void ish_load_fw_from_host_dbgfs(void)
+{
+	struct ishtp_cl_data *client_data = global_client_data;
+	load_fw_from_host(client_data);
+}
+
+static void loader_ish_hw_reset_debugfs(void)
+{
+	struct ishtp_cl_data *client_data = global_client_data;
+	struct ishtp_cl *loader_ishtp_cl = client_data->loader_ishtp_cl;
+	loader_ish_hw_reset(loader_ishtp_cl);
+}
+
+static int ish_loader_cl_dbg_show(struct seq_file *s, void *unused)
+{
+        seq_printf(s, "ish_load_fw flag\t : %d\n", ish_load_fw_flag);
+        return 0;
+}
+
+static ssize_t ish_loader_cl_dbg_write(struct file *file, const char __user
+*userbuf, size_t count, loff_t *ppos)
+{
+	int err = 0;
+        u32 val, buf_size;
+
+        buf_size = count < 64 ? count : 64;
+
+        if (kstrtou32_from_user(userbuf, buf_size, 10, &val)) {
+                err = -EFAULT;
+                goto out_unlock;
+        }
+
+	// 1 : Initiate host FW load
+	if (val == 1)
+		ish_load_fw_from_host_dbgfs();
+
+	ish_load_fw_flag = val;
+
+	// 2 : Trigger ish_hw_reset()
+	if (val == 2)
+		loader_ish_hw_reset_debugfs();
+
+out_unlock:
+        return err == 0 ? count : err;
+}
+
+static int ish_loader_cl_dbg_open(struct inode *inode, struct file *file)
+{
+        return single_open(file, ish_loader_cl_dbg_show, inode->i_private);
+}
+
+static const struct file_operations ish_loader_cl_dbg_ops = {
+        .open           = ish_loader_cl_dbg_open,
+        .read           = seq_read,
+	.write		= ish_loader_cl_dbg_write,
+        .llseek         = seq_lseek,
+        .release        = single_release,
+};
+
+static void ish_loader_cl_dbgfs_unregister(void)
+{
+        debugfs_remove_recursive(ish_dbg_fs_dir);
+}
+
+static int ish_loader_cl_dbgfs_register(struct ishtp_cl_data *client_data)
+{
+        struct dentry *file;
+
+        ish_dbg_fs_dir = debugfs_create_dir("intel_ish", NULL);
+        if (IS_ERR_OR_NULL(ish_dbg_fs_dir))
+                return -ENOMEM;
+
+        file = debugfs_create_file("ish_load_fw",
+                                   S_IFREG | S_IRUGO, ish_dbg_fs_dir,
+				   client_data, &ish_loader_cl_dbg_ops);
+        if (!file)
+                goto err;
+
+        return 0;
+err:
+	ish_loader_cl_dbgfs_unregister();
+        return -ENODEV;
+}
+
+//RSK: end of debugfs
+#endif
 
 #define cl_data_to_dev(client_data) ishtp_device((client_data)->cl_device)
 
@@ -935,7 +1038,9 @@ static void loader_ishtp_cl_reset_handler(struct work_struct *work)
 	}
 
 	/* ISH firmware loading from host */
+#if !MY_ISH_DEBUG_FS
 	load_fw_from_host(client_data);
+#endif
 }
 
 /**
@@ -982,7 +1087,15 @@ static int loader_ishtp_cl_probe(struct ishtp_cl_device *cl_device)
 	ishtp_get_device(cl_device);
 
 	/* ISH firmware loading from host */
+#if MY_ISH_DEBUG_FS
+	//TODO: RSK: (3) Call via debugfs
+	global_client_data = client_data;
+	rv = ish_loader_cl_dbgfs_register(client_data);
+	if (rv < 0)
+		return rv;
+#else
 	schedule_work(&client_data->work_fw_load);
+#endif
 
 	return 0;
 }
