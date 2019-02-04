@@ -55,7 +55,7 @@ config I2C_CHARDEV
 	  programs use the I2C bus.  Information on how to do this is
 	  contained in the file <file:Documentation/i2c/dev-interface>.
 
-	  This support is also available as a module.  If so, the module 
+	  This support is also available as a module.  If so, the module
 	  will be called i2c-dev.
 
 config I2C_MUX
@@ -96,6 +96,22 @@ config I2C_SMBUS
 
 source drivers/i2c/algos/Kconfig
 source drivers/i2c/busses/Kconfig
+
+config I2C_PSEUDO
+	tristate "I2C userspace adapter interface"
+	depends on m
+	default 'n'
+	help
+	  Say Y here to have an i2c-pseudo-controller device file, usually
+	  found in the /dev directory on your system.  This makes it
+	  possible to have user-space programs implement an I2C bus
+	  (I2C adapter in kernel lingo).  Information on how to do this is
+	  contained in the file
+	  <file:Documentation/i2c/pseudo-controller-interface>.
+
+	  This support is only available as a module, called i2c-pseudo.
+
+	  If you don't know what to do here, definitely say N.
 
 config I2C_STUB
 	tristate "I2C/SMBus Test Stub"
