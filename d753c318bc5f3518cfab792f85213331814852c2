@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62993c27_09bfad27",
+        "filename": "drivers/net/wireless/ath/ath10k/snoc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-02-06T18:15:52Z",
+      "side": 1,
+      "message": "For the record, I\u0027m pretty sure this part isn\u0027t working quite right. This, in combination with rri_on_ddr, makes for bad interrupt accounting IIUC. (It\u0027s not really properly \"disabling\" the interrupt.)",
+      "range": {
+        "startLine": 202,
+        "startChar": 27,
+        "endLine": 202,
+        "endChar": 43
+      },
+      "revId": "d753c318bc5f3518cfab792f85213331814852c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
