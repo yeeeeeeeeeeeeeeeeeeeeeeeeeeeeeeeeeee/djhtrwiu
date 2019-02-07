@@ -22,6 +22,30 @@
       "revId": "22e8108664bac0828386b01e8839d340d119c681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "204576a7_e66dfa8d",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-02-07T22:44:18Z",
+      "side": 1,
+      "message": "Yup, I saw that, it\u0027s fixed in the new version, coming soon.",
+      "parentUuid": "bbd20255_4c688a9e",
+      "range": {
+        "startLine": 156,
+        "startChar": 39,
+        "endLine": 156,
+        "endChar": 44
+      },
+      "revId": "22e8108664bac0828386b01e8839d340d119c681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
