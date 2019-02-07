@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbd20255_4c688a9e",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000423
+      },
+      "writtenOn": "2019-02-07T20:34:48Z",
+      "side": 1,
+      "message": "This broke the trybot run: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket.appspot.com/8922335509804901200/+/steps/BuildPackages__afdo_use_/0/stdout\n\nchromeos-kernel-4_19-4.19.19-r166: ../../../../../tmp/portage/sys-kernel/chromeos-kernel-4_19-4.19.19-r166/work/chromeos-kernel-4_19-4.19.19/drivers/platform/chrome/wilco_ec/debugfs.c:156:18: error: use of undeclared identifier \u0027WILCO_EC_MSG_TELEMETRY_LONG\u0027; did you mean \u0027WILCO_EC_MSG_TELEMETRY\u0027?",
+      "range": {
+        "startLine": 156,
+        "startChar": 39,
+        "endLine": 156,
+        "endChar": 44
+      },
+      "revId": "22e8108664bac0828386b01e8839d340d119c681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
