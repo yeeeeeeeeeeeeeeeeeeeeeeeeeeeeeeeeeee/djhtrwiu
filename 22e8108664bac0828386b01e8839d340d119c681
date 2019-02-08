@@ -46,6 +46,30 @@
       "revId": "22e8108664bac0828386b01e8839d340d119c681",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27b51f68_d204b9e2",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-02-08T02:06:33Z",
+      "side": 1,
+      "message": "Or should I say, fixed in a newer version of a previous commit.",
+      "parentUuid": "204576a7_e66dfa8d",
+      "range": {
+        "startLine": 156,
+        "startChar": 39,
+        "endLine": 156,
+        "endChar": 44
+      },
+      "revId": "22e8108664bac0828386b01e8839d340d119c681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
