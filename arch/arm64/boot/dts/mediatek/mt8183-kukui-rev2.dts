@@ -12,6 +12,10 @@
 	compatible = "google,kukui-rev2", "google,kukui", "mediatek,mt8183";
 };
 
+&it6505dptx{
+	ovdd-supply = <&mt6358_vsim2_reg>;
+};
+
 &pio {
 	/* 192 lines */
 	gpio-line-names =

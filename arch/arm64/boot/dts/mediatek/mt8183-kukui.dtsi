@@ -232,7 +232,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	it6505dptx@5c {
+	it6505dptx: it6505dptx@5c {
 		compatible = "ite,it6505";
 		status = "okay";
 		interrupt-parent = <&pio>;
