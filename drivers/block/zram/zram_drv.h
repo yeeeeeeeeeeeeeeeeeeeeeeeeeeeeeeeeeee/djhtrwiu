@@ -16,7 +16,6 @@
 #define _ZRAM_DRV_H_
 
 #include <linux/spinlock.h>
-#include <linux/atomic.h>
 #include <linux/zsmalloc.h>
 
 #include "zcomp.h"
@@ -107,7 +106,7 @@ struct zram {
 	 * the number of pages zram can consume for storing compressed data
 	 */
 	unsigned long limit_pages;
-	atomic_t nr_opens;	/* number of active file handles */
+	int max_comp_streams;
 
 	struct zram_stats stats;
 	atomic_t refcount; /* refcount for zram_meta */
