@@ -489,6 +489,12 @@ extern __printf(3, 4)
 int scnprintf(char *buf, size_t size, const char *fmt, ...);
 extern __printf(3, 0)
 int vscnprintf(char *buf, size_t size, const char *fmt, va_list args);
+extern __printf(4, 0)
+ssize_t vanprintf(char **buf, ssize_t max_size, gfp_t gfp, const char *fmt,
+	va_list args);
+extern __printf(4, 5)
+ssize_t anprintf(char **bufp, ssize_t max_size, gfp_t gfp, const char *fmt,
+	...);
 extern __printf(2, 3) __malloc
 char *kasprintf(gfp_t gfp, const char *fmt, ...);
 extern __printf(2, 0) __malloc
