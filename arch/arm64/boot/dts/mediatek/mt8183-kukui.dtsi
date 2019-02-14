@@ -718,6 +718,12 @@
 	cros_ec {
 		compatible = "google,cros-ec-rpmsg";
 		mtk,rpmsg-name = "cros-ec-rpmsg";
+
+		cros_ec_codec: ec-codec {
+			compatible = "google,cros-ec-codec";
+			#sound-dai-cells = <1>;
+			max-dmic-gain = <43>;
+		};
 	};
 };
 

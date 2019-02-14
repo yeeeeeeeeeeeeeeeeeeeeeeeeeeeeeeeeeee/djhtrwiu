@@ -17,6 +17,7 @@
 #include <sound/pcm_params.h>
 #include <sound/soc.h>
 #include <sound/tlv.h>
+#include <linux/debugfs.h>
 
 #define DRV_NAME "cros-ec-codec"
 
@@ -394,6 +395,88 @@ static const struct snd_soc_component_driver cros_ec_component_driver = {
 	.num_dapm_routes	= ARRAY_SIZE(cros_ec_codec_dapm_routes),
 };
 
+static void handle_get_capabilities(struct cros_ec_codec_data *codec_data)
+{
+	char buf[sizeof(struct cros_ec_command) +
+		 max(sizeof(struct ec_param_ec_codec_wov),
+		     sizeof(struct ec_response_ec_codec_wov_get_capabilities))];
+	struct cros_ec_command *msg = (struct cros_ec_command *)buf;
+	struct ec_param_ec_codec_wov *param = (struct ec_param_ec_codec_wov *)
+			(buf + sizeof(struct cros_ec_command));
+	struct ec_response_ec_codec_wov_get_capabilities *resp =
+			(struct ec_response_ec_codec_wov_get_capabilities *)
+			buf + sizeof(struct cros_ec_command);
+	int ret;
+
+	printk(KERN_ERR "TB: %s\n", __func__);
+
+	msg->version = 0;
+	msg->command = EC_CMD_EC_CODEC_WOV;
+	msg->outsize = sizeof(*param);
+	msg->insize = sizeof(*resp);
+	param->cmd = EC_CODEC_WOV_GET_CAPABILITIES;
+
+	ret = cros_ec_cmd_xfer_status(codec_data->ec_device, msg);
+	if (ret < 0) {
+		printk(KERN_ERR "TB: %s: failed to cros_ec_cmd_xfer_status\n", __func__);
+		return;
+	}
+
+	if (resp->capabilities & EC_CODEC_WOV_CAP_AUDIO_SHM)
+		printk(KERN_ERR "TB: %s: EC_CODEC_WOV_CAP_AUDIO_SHM\n", __func__);
+	if (resp->capabilities & EC_CODEC_WOV_CAP_LANG_SHM)
+		printk(KERN_ERR "TB: %s: EC_CODEC_WOV_CAP_LANG_SHM\n", __func__);
+}
+
+static int ec_codec_debug_open(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+
+	return nonseekable_open(inode, file);
+}
+
+static ssize_t ec_codec_debug_write(struct file *file,
+				    const char __user *userbuf,
+				    size_t count, loff_t *ppos)
+{
+	char buf[128];
+	size_t len, i;
+	struct cros_ec_codec_data *codec_data = file->private_data;
+	struct {
+		char *cmd;
+		void (*handle)(struct cros_ec_codec_data *);
+	} cmds[] = {
+		{ "get_capabilities", handle_get_capabilities },
+		{ NULL, NULL }
+	};
+
+	len = min(count, ARRAY_SIZE(buf) - 1);
+	if (copy_from_user(buf, userbuf, len))
+		return -EFAULT;
+
+	buf[len] = 0;
+	if (buf[len - 1] == '\n')
+		buf[len - 1] = 0;
+
+	printk(KERN_ERR "TB: %s: receive cmd [%s]\n", __func__, buf);
+
+	for (i = 0; cmds[i].cmd; ++i) {
+		if (strcmp(cmds[i].cmd, buf) == 0) {
+			cmds[i].handle(codec_data);
+			break;
+		}
+	}
+
+	return count;
+}
+
+static const struct file_operations ec_codec_debug_fops = {
+	.open = ec_codec_debug_open,
+	.write = ec_codec_debug_write,
+	//.read  = filter_read,
+	//.llseek = default_llseek,
+};
+
 /*
  * Platform device and platform driver fro cros-ec-codec.
  */
@@ -412,6 +495,9 @@ static int cros_ec_codec_platform_probe(struct platform_device *pd)
 	codec_data->ec_device = ec_device;
 
 	platform_set_drvdata(pd, codec_data);
+
+	debugfs_create_file("ec_codec", 0644, NULL, codec_data,
+			    &ec_codec_debug_fops);
 
 	return snd_soc_register_component(dev, &cros_ec_component_driver,
 					  cros_ec_dai, ARRAY_SIZE(cros_ec_dai));
