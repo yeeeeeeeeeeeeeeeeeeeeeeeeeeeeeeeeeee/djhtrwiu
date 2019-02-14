@@ -60,6 +60,8 @@ static const guid_t loader_ishtp_guid =
 
 #define FILENAME_SIZE				255
 
+#define to_ishtp_cl_device(d) container_of(d, struct ishtp_cl_device, dev)
+
 /**
  * struct loader_msg_hdr - Command header for ISH Loader commands.
  * @command:		One of the LOADER_CMD* commands. Bit 7 is the response.
@@ -161,6 +163,10 @@ struct ishtp_cl_data {
 	/* Copy "status" received in firmware response here */
 	u8 response_status;
 
+	/* FW image filename */
+	bool filename_set_flag;
+	char filename[FILENAME_SIZE];
+
 	/* FW loader properties */
 	struct ish_fw_version ish_fw_version;
 	u8 protocol_version;
@@ -177,6 +183,84 @@ struct ishtp_cl_data {
 	unsigned int bad_recv_cnt;
 };
 
+static int load_fw_from_host(struct ishtp_cl_data *client_data);
+
+/*
+ * Implement ish_fw_filename and ish_fw_load sysfs interfaces to allow for
+ * userspace to kick the host FW loading
+ */
+
+static int ish_fw_load_via_sysfs;
+
+static ssize_t ish_fw_filename_show(struct device *dev,
+				    struct device_attribute *attr, char *buf)
+{
+	size_t count;
+	char *filename;
+	struct ishtp_cl_data *client_data;
+	struct ishtp_cl_device *cl_device = to_ishtp_cl_device(dev);
+	struct ishtp_cl	*loader_ishtp_cl = ishtp_get_drvdata(cl_device);
+
+	client_data = loader_ishtp_cl->client_data;
+	filename = client_data->filename;
+
+	if (client_data->filename_set_flag)
+		count = snprintf(buf, PAGE_SIZE, "%s\n", filename);
+	else
+		count = snprintf(buf, PAGE_SIZE, "filename not set\n");
+
+	return count;
+}
+
+static ssize_t ish_fw_filename_store(struct device *dev,
+				     struct device_attribute *attr,
+				     const char *buf, size_t count)
+{
+	char *filename;
+	struct ishtp_cl_data *client_data;
+	struct ishtp_cl_device *cl_device = to_ishtp_cl_device(dev);
+	struct ishtp_cl	*loader_ishtp_cl = ishtp_get_drvdata(cl_device);
+
+	client_data = loader_ishtp_cl->client_data;
+	filename = client_data->filename;
+
+	/* Filename may be set on a previous call, Rewrite it */
+	strncpy(filename, buf, count);
+
+	if (filename[count - 1] == '\n')
+		filename[count - 1] = '\0';
+
+	client_data->filename_set_flag = true;
+
+	return count;
+}
+
+static ssize_t ish_fw_load_store(struct device *dev,
+				 struct device_attribute *attr,
+				 const char *buf, size_t count)
+{
+	char *filename;
+	char command[80];
+	struct ishtp_cl_data *client_data;
+	struct ishtp_cl_device *cl_device = to_ishtp_cl_device(dev);
+	struct ishtp_cl	*loader_ishtp_cl = ishtp_get_drvdata(cl_device);
+
+	client_data = loader_ishtp_cl->client_data;
+	filename = client_data->filename;
+
+	strncpy(command, buf, count);
+	if (command[count - 1] == '\n')
+		command[count - 1] = '\0';
+
+	if (!strncmp(command, "start", count))
+		load_fw_from_host(client_data);
+
+	return count;
+}
+
+static DEVICE_ATTR_RW(ish_fw_filename);
+static DEVICE_ATTR_WO(ish_fw_load);
+
 /**
  * get_firmware_variant() - Determines the firmware to be loaded for
  *			the platform variant
@@ -188,9 +272,9 @@ struct ishtp_cl_data {
  * Returns false if the firmware-name device property is
  * unavailable
  */
-static bool get_firmware_variant(struct ishtp_cl_data *client_data,
-				 char *filename)
+static bool get_firmware_variant(struct ishtp_cl_data *client_data)
 {
+	char *filename = client_data->filename;
 	const char *ish_ip = NULL, *board_name = NULL, *board_version = NULL;
 	struct ishtp_cl_device *cl_device = client_data->cl_device;
 	unsigned short pci_devid = cl_device->ishtp_dev->pdev->device;
@@ -638,14 +722,13 @@ static int load_fw_from_host(struct ishtp_cl_data *client_data)
 	int rv;
 	size_t fw_size;
 	const struct firmware *fw = NULL;
-	char filename[FILENAME_SIZE];
+	char *filename = client_data->filename;
 	struct loader_start ldr_start;
 	struct loader_xfer_query ldr_xfer_query;
 	struct ishtp_cl *loader_ishtp_cl = client_data->loader_ishtp_cl;
 
-	/* Get ISH firmware filename */
-	rv = get_firmware_variant(client_data, filename);
-	if (!rv) {
+	/* Sanity checks */
+	if (!client_data->filename_set_flag) {
 		rv = -EINVAL;
 		goto end_error;
 	}
@@ -798,13 +881,20 @@ end_error:
 	return rv;
 }
 
+static int load_fw_from_host_at_boot(struct ishtp_cl_data *client_data)
+{
+	client_data->filename_set_flag = get_firmware_variant(client_data);
+
+	return load_fw_from_host(client_data);
+}
+
 static void load_fw_from_host_handler(struct work_struct *work)
 {
 	struct ishtp_cl_data *client_data;
 
 	client_data = container_of(work, struct ishtp_cl_data,
 				   work_fw_load);
-	load_fw_from_host(client_data);
+	load_fw_from_host_at_boot(client_data);
 }
 
 /**
@@ -963,16 +1053,44 @@ static int loader_ishtp_cl_probe(struct ishtp_cl_device *cl_device)
 		  load_fw_from_host_handler);
 
 	rv = loader_ishtp_cl_init(loader_ishtp_cl, 0);
-	if (rv) {
-		ishtp_cl_free(loader_ishtp_cl);
-		return rv;
-	}
+	if (rv)
+		goto err_ishtp_cl_free;
+
 	ishtp_get_device(cl_device);
 
-	/* ISH firmware loading from host */
-	schedule_work(&client_data->work_fw_load);
+	client_data->filename_set_flag = false;
+
+	if (ish_fw_load_via_sysfs) {
+		/* Register sysfs for loading ISH firmware */
+		rv = device_create_file(&client_data->cl_device->dev,
+					&dev_attr_ish_fw_filename);
+		if (rv) {
+			dev_err(&client_data->cl_device->dev,
+				"Fail to register ish_fw_filename sysfs\n");
+			goto err_ishtp_put_device;
+		}
+		rv = device_create_file(&client_data->cl_device->dev,
+					&dev_attr_ish_fw_load);
+		if (rv) {
+			dev_err(&client_data->cl_device->dev,
+				"Fail to register ish_fw_load sysfs\n");
+			goto err_ishtp_remove_file;
+		}
+	} else {
+		/* Schedule workqueue for loading ISH firmware at bootup*/
+		schedule_work(&client_data->work_fw_load);
+	}
 
 	return 0;
+
+err_ishtp_remove_file:
+	device_create_file(&client_data->cl_device->dev,
+			   &dev_attr_ish_fw_filename);
+err_ishtp_put_device:
+	ishtp_put_device(cl_device);
+err_ishtp_cl_free:
+	ishtp_cl_free(loader_ishtp_cl);
+	return rv;
 }
 
 /**
@@ -1038,6 +1156,9 @@ static void __exit ish_loader_exit(void)
 
 late_initcall(ish_loader_init);
 module_exit(ish_loader_exit);
+
+module_param(ish_fw_load_via_sysfs, int, 0644);
+MODULE_PARM_DESC(accel, "1= ISH firwmare is load via sysfs");
 
 MODULE_DESCRIPTION("ISH ISHTP Host FW Loader Client Driver");
 MODULE_AUTHOR("Rushikesh S Kadam <rushikesh.s.kadam@intel.com>");
