@@ -23,15 +23,19 @@
 
 
 #include <linux/low-mem-notify.h>
-#include <linux/module.h>
-#include <linux/sched.h>
-#include <linux/wait.h>
-#include <linux/poll.h>
-#include <linux/slab.h>
-#include <linux/mm.h>
+
+#include <linux/cpumask.h>
 #include <linux/ctype.h>
+#include <linux/mm.h>
+#include <linux/module.h>
+#include <linux/poll.h>
+#include <linux/sched.h>
+#include <linux/slab.h>
+#include <linux/spinlock.h>
+#include <linux/wait.h>
 
 #define MB (1 << 20)
+#define LOW_MEM_HISTORY_LENGTH 5
 
 static DECLARE_WAIT_QUEUE_HEAD(low_mem_wait);
 static atomic_t low_mem_state = ATOMIC_INIT(0);
@@ -39,7 +43,6 @@ static atomic_t low_mem_state = ATOMIC_INIT(0);
 /* This is a list of thresholds in pages and should be in ascending order. */
 unsigned long low_mem_thresholds[LOW_MEM_THRESHOLD_MAX] = { 50 * MB / PAGE_SIZE };
 unsigned int low_mem_threshold_count = 1;
-
 /* last observed threshold */
 unsigned int low_mem_threshold_last = UINT_MAX;
 bool low_mem_margin_enabled = true;
@@ -48,6 +51,73 @@ unsigned int low_mem_ram_vs_swap_weight = 4;
 
 /* Limit logging low memory to once per second. */
 DEFINE_RATELIMIT_STATE(low_mem_logging_ratelimit, 1 * HZ, 1);
+
+unsigned long low_mem_swap_rate_threshold;
+int low_mem_swap_index;
+unsigned long low_mem_swap_jiffies;
+spinlock_t low_mem_swap_lock;
+bool low_mem_swap_heavy_pressure;
+
+struct {
+	unsigned long jiffies;
+	unsigned long swapout_count;
+	unsigned long swapin_count;
+} low_mem_swap_history[LOW_MEM_HISTORY_LENGTH];
+
+void low_mem_analyze_swap(unsigned long jiffies_now)
+{
+	static unsigned long sample_period = HZ;
+	int cpu;
+	unsigned long swapout_count = 0;
+	unsigned long swapin_count = 0;
+	unsigned long delta_time_ms, rate_out, rate_in;
+	int old_index;
+	unsigned long old_jiffies, old_out, old_in;
+
+	if (!spin_trylock(&low_mem_swap_lock))
+		/* Someone else is already doing the work so skip it. */
+		return;
+
+	/* Begin critical section.  We need to protect low_mem_swap_jiffies and
+	 * low_mem_swap_index from concurrent updates.  Protecting
+	 * low_mem_swap_history may not be necessary, but it is simpler.
+	 */
+	if (!time_after(jiffies_now, low_mem_swap_jiffies)) {
+		/* Another thread has beaten us to this. */
+		spin_unlock(&low_mem_swap_lock);
+		return;
+	}
+	for_each_online_cpu(cpu) {
+		swapout_count += per_cpu(vm_event_states, cpu).event[PSWPOUT];
+		swapin_count += per_cpu(vm_event_states, cpu).event[PSWPIN];
+	}
+	low_mem_swap_index = (low_mem_swap_index + 1) % LOW_MEM_HISTORY_LENGTH;
+	low_mem_swap_history[low_mem_swap_index].jiffies = jiffies_now;
+	low_mem_swap_history[low_mem_swap_index].swapout_count = swapout_count;
+	low_mem_swap_history[low_mem_swap_index].swapin_count = swapin_count;
+	/* Wrap around. */
+	old_index = (low_mem_swap_index + 1) % LOW_MEM_HISTORY_LENGTH;
+	old_jiffies = low_mem_swap_history[old_index].jiffies;
+	old_out = low_mem_swap_history[old_index].swapout_count;
+	old_in = low_mem_swap_history[old_index].swapin_count;
+	delta_time_ms = jiffies_to_msecs(jiffies_now - old_jiffies);
+	rate_out = (swapout_count - old_out) * 1000 / delta_time_ms;
+	rate_in = (swapin_count - old_in) * 1000 / delta_time_ms;
+	low_mem_swap_heavy_pressure =
+		rate_in > low_mem_swap_rate_threshold &&
+		rate_out > low_mem_swap_rate_threshold;
+	/* During high pressure, sample more often to detect quiescence
+	 * quickly.
+	 */
+	sample_period = low_mem_swap_heavy_pressure ? HZ/10 : HZ;
+	low_mem_swap_jiffies = jiffies_now + sample_period;
+	spin_unlock(&low_mem_swap_lock);
+	/* End critical section. */
+	pr_info("low-mem: swap: in %lu(%lu), out %lu(%lu), heavy %d\n",
+		rate_in, swapin_count,
+		rate_out, swapout_count,
+		low_mem_swap_heavy_pressure);
+}
 
 static struct kernfs_node *low_mem_available_dirent;
 
@@ -237,9 +307,7 @@ static ssize_t low_mem_available_show(struct kobject *kobj,
 				      char *buf)
 {
 	unsigned long available_mem = get_available_mem_adj();
-
-	return sprintf(buf, "%lu\n",
-		       available_mem / (MB / PAGE_SIZE));
+	return sprintf(buf, "%lu\n", available_mem / (MB / PAGE_SIZE));
 }
 
 static ssize_t low_mem_available_store(struct kobject *kobj,
@@ -250,10 +318,35 @@ static ssize_t low_mem_available_store(struct kobject *kobj,
 }
 LOW_MEM_ATTR(available);
 
+static ssize_t low_mem_swap_threshold_show(struct kobject *kobj,
+					   struct kobj_attribute *attr,
+					   char *buf)
+{
+	return sprintf(buf, "%lu\n", low_mem_swap_rate_threshold);
+}
+
+static ssize_t low_mem_swap_threshold_store(struct kobject *kobj,
+					    struct kobj_attribute *attr,
+					    const char *buf, size_t count)
+{
+	unsigned long rate;
+	int err;
+
+	err = kstrtoul(buf, 10, &rate);
+	if (err)
+		return -EINVAL;
+	low_mem_swap_rate_threshold = rate;
+	pr_info("low_mem: setting swap rate threshold to %lu swaps/second\n",
+		low_mem_swap_rate_threshold);
+	return count;
+}
+LOW_MEM_ATTR(swap_threshold);
+
 static struct attribute *low_mem_attrs[] = {
 	&low_mem_margin_attr.attr,
 	&low_mem_ram_vs_swap_weight_attr.attr,
 	&low_mem_available_attr.attr,
+	&low_mem_swap_threshold_attr.attr,
 	NULL,
 };
 
@@ -284,6 +377,8 @@ static int __init low_mem_init(void)
 
 	if (!low_mem_available_dirent)
 		pr_warn("unable to find dirent for \"available\" attribute\n");
+
+	spin_lock_init(&low_mem_swap_lock);
 
 	return err;
 }
