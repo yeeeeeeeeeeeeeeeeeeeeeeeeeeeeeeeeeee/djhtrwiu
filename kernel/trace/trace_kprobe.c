@@ -11,6 +11,7 @@
 #include <linux/uaccess.h>
 #include <linux/rculist.h>
 #include <linux/error-injection.h>
+#include <linux/security.h>
 
 #include "trace_kprobe_selftest.h"
 #include "trace_probe.h"
@@ -544,6 +545,9 @@ static bool within_notrace_func(struct trace_kprobe *tk)
 static int __register_trace_kprobe(struct trace_kprobe *tk)
 {
 	int i, ret;
+
+	if (security_is_locked_down("Use of kprobes", LOCKDOWN_CONFIDENTIALITY))
+		return -EPERM;
 
 	if (trace_probe_is_registered(&tk->tp))
 		return -EINVAL;
