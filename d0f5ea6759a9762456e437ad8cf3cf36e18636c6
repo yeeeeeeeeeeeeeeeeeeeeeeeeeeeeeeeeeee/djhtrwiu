@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b65ca72_3144b98a",
+        "filename": "arch/arm64/configs/arm64_arcvm_defconfig",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-02-19T08:00:13Z",
+      "side": 0,
+      "message": "Let\u0027s split the config changes into another CL in next patchset. :)",
+      "revId": "d0f5ea6759a9762456e437ad8cf3cf36e18636c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
