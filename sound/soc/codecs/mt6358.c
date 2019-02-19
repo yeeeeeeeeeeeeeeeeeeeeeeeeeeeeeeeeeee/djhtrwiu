@@ -445,7 +445,7 @@ static const DECLARE_TLV_DB_SCALE(pga_tlv, 0, 600, 0);
 
 static const struct snd_kcontrol_new mt6358_snd_controls[] = {
 	/* dl pga gain */
-	SOC_DOUBLE_TLV("Headphone Volume",
+	SOC_DOUBLE_TLV("Internal Headphone Volume",
 		       MT6358_ZCD_CON2, 0, 7, 0x12, 1,
 		       playback_tlv),
 	SOC_DOUBLE_TLV("Lineout Volume",
