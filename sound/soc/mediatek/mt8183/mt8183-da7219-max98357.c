@@ -238,8 +238,7 @@ static struct snd_soc_dai_link mt8183_da7219_max98357_dai_links[] = {
 		.name = "Primary Codec",
 		.cpu_dai_name = "ADDA",
 		.codec_dai_name = "mt6358-snd-codec-aif1",
-		.codec_name = "snd-soc-dummy",
-		.codec_dai_name = "snd-soc-dummy-dai",
+		.codec_name = "mt6358-sound",
 		.no_pcm = 1,
 		.dpcm_playback = 1,
 		.dpcm_capture = 1,
@@ -340,6 +339,14 @@ static struct snd_soc_aux_dev mt8183_da7219_max98357_headset_dev = {
 	.init = mt8183_da7219_max98357_headset_init,
 };
 
+static struct snd_soc_codec_conf mt6358_codec_conf[] = {
+	{
+		.dev_name = "mt6358-sound",
+		.name_prefix = "Mt6358",
+	},
+};
+
+
 static struct snd_soc_card mt8183_da7219_max98357_card = {
 	.name = "mt8183_da7219_max98357",
 	.owner = THIS_MODULE,
@@ -347,6 +354,8 @@ static struct snd_soc_card mt8183_da7219_max98357_card = {
 	.num_links = ARRAY_SIZE(mt8183_da7219_max98357_dai_links),
 	.aux_dev = &mt8183_da7219_max98357_headset_dev,
 	.num_aux_devs = 1,
+	.codec_conf = mt6358_codec_conf,
+	.num_configs = ARRAY_SIZE(mt6358_codec_conf),
 };
 
 static int
