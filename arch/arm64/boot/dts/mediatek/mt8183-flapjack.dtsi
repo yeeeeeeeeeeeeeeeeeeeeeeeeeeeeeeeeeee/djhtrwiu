@@ -4,6 +4,48 @@
  */
 
 #include "mt8183-kukui.dtsi"
+#include "mt8183-flapjack-dsi-panel.dtsi"
+
+&dsi0 {
+	/delete-node/ panel@0;
+	panel: panel@0 {
+		compatible = "boe,himax8279d";
+		panel-name = "c18_boe";
+		reg = <0>;
+		enable-gpios = <&pio 45 0>;
+		pp33000-gpios = <&pio 35 0>;
+		pp18000-gpios = <&pio 36 0>;
+		pinctrl-names = "default", "state_33000mv", "state_18000mv";
+		pinctrl-0 = <&panel_pins_default>;
+		pinctrl-1 = <&panel_pins_33000mv>;
+		pinctrl-2 = <&panel_pins_18000mv>;
+		backlight = <&backlight_lcd0>;
+		status = "okay";
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&dsi_out>;
+			};
+		};
+	};
+};
+
+&pio {
+	panel_pins_33000mv: panel_pins_33000mv{
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO35__FUNC_GPIO35>;
+			output-low;
+			bias-pull-up;
+		};
+	};
+
+	panel_pins_18000mv: panel_pins_18000mv{
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO36__FUNC_GPIO36>;
+			output-low;
+			bias-pull-up;
+		};
+	};
+};
 
 &i2c0 {
 	pinctrl-names = "default";
