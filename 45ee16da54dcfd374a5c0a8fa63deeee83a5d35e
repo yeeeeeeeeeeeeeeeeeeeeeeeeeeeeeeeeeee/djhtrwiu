@@ -181,6 +181,30 @@
     },
     {
       "key": {
+        "uuid": "36b15f50_f9d865c0",
+        "filename": "drivers/virtio/virtio_vdec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-02-22T06:56:00Z",
+      "side": 1,
+      "message": "1) Yeah, currently it\u0027s only probe, because the other operations don\u0027t do anything yet, right?\n\nI think we could have an asynchronous request dispatch function and then a way to wait for a reply to arrive, which probe() (or any other caller that needs to wait for a reply) could use.\n\n2) I think we could have something more lightweight - just a list of requests to send and a function that tries to send as many requests from the list as possible. Then you could add to the list and try to send directly from the caller and if there is not enough space in the virtqueue, just continue sending remaining requests in the virtqueue callback.",
+      "parentUuid": "b3740c47_af3ffaef",
+      "range": {
+        "startLine": 249,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 26
+      },
+      "revId": "45ee16da54dcfd374a5c0a8fa63deeee83a5d35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89764297_ad00821f",
         "filename": "drivers/virtio/virtio_vdec.c",
         "patchSetId": 10
@@ -608,6 +632,24 @@
       "revId": "45ee16da54dcfd374a5c0a8fa63deeee83a5d35e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdb56798_8c1748f2",
+        "filename": "include/uapi/linux/virtio_vdec.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-02-22T06:56:00Z",
+      "side": 1,
+      "message": "uapi/ is for headers that define the interface between the kernel and the userspace. While the userspace could possibly use the definitions in this header, it\u0027s not an interface exposed by the kernel itself.\n\nThat said, it looks like other virtio interfaces are also placed there, so upstream seems to be fine with it. Never mind then.",
+      "parentUuid": "6c9e9345_524b59bb",
+      "revId": "45ee16da54dcfd374a5c0a8fa63deeee83a5d35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
