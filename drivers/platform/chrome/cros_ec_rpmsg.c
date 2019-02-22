@@ -12,6 +12,7 @@
 #include <linux/platform_device.h>
 #include <linux/rpmsg.h>
 #include <linux/slab.h>
+#include <linux/workqueue.h>
 
 #define EC_MSG_TIMEOUT_MS 200
 #define HOST_COMMAND_MARK 1
@@ -203,16 +204,13 @@ static int cros_ec_rpmsg_probe(struct rpmsg_device *rpdev)
 	struct cros_ec_rpmsg *ec_rpmsg;
 	int ret;
 
-	ec_dev = devm_kzalloc(dev, sizeof(*ec_dev), GFP_KERNEL);
+	ec_dev = cros_ec_alloc(sizeof(*ec_rpmsg));
 	if (!ec_dev)
 		return -ENOMEM;
 
-	ec_rpmsg = devm_kzalloc(dev, sizeof(*ec_rpmsg), GFP_KERNEL);
-	if (!ec_rpmsg)
-		return -ENOMEM;
+	ec_rpmsg = ec_dev->priv;
 
 	ec_dev->dev = dev;
-	ec_dev->priv = ec_rpmsg;
 	ec_dev->cmd_xfer = cros_ec_cmd_xfer_rpmsg;
 	ec_dev->pkt_xfer = cros_ec_pkt_xfer_rpmsg;
 	ec_dev->phys_name = dev_name(&rpdev->dev);
@@ -229,6 +227,7 @@ static int cros_ec_rpmsg_probe(struct rpmsg_device *rpdev)
 	ret = cros_ec_register(ec_dev);
 	if (ret) {
 		dev_err(dev, "cannot register EC\n");
+		cros_ec_put(ec_dev);
 		return ret;
 	}
 
@@ -240,6 +239,7 @@ static void cros_ec_rpmsg_remove(struct rpmsg_device *rpdev)
 	struct cros_ec_device *ec_dev = dev_get_drvdata(&rpdev->dev);
 	struct cros_ec_rpmsg *ec_rpmsg = ec_dev->priv;
 
+	cros_ec_put(ec_dev);
 	cancel_work_sync(&ec_rpmsg->host_event_work);
 }
 

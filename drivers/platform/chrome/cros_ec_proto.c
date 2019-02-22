@@ -323,7 +323,6 @@ static int cros_ec_get_host_command_version_mask(struct cros_ec_device *ec_dev,
 
 int cros_ec_query_all(struct cros_ec_device *ec_dev)
 {
-	struct device *dev = ec_dev->dev;
 	struct cros_ec_command *proto_msg;
 	struct ec_response_get_protocol_info *proto_info;
 	u32 ver_mask = 0;
@@ -400,18 +399,19 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 		}
 	}
 
-	devm_kfree(dev, ec_dev->din);
-	devm_kfree(dev, ec_dev->dout);
+	kfree(ec_dev->din);
+	kfree(ec_dev->dout);
 
-	ec_dev->din = devm_kzalloc(dev, ec_dev->din_size, GFP_KERNEL);
+	ec_dev->din = kzalloc(ec_dev->din_size, GFP_KERNEL);
 	if (!ec_dev->din) {
 		ret = -ENOMEM;
 		goto exit;
 	}
 
-	ec_dev->dout = devm_kzalloc(dev, ec_dev->dout_size, GFP_KERNEL);
+	ec_dev->dout = kzalloc(ec_dev->dout_size, GFP_KERNEL);
 	if (!ec_dev->dout) {
-		devm_kfree(dev, ec_dev->din);
+		kfree(ec_dev->din);
+		ec_dev->din = NULL;
 		ret = -ENOMEM;
 		goto exit;
 	}

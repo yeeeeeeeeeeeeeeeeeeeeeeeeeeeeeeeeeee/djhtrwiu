@@ -630,6 +630,7 @@ static int cros_ec_keyb_probe(struct platform_device *pdev)
 	if (!ckdev)
 		return -ENOMEM;
 
+	cros_ec_get(ec);
 	ckdev->ec = ec;
 	ckdev->dev = dev;
 	dev_set_drvdata(dev, ckdev);
@@ -638,14 +639,14 @@ static int cros_ec_keyb_probe(struct platform_device *pdev)
 		err = cros_ec_keyb_register_matrix(ckdev);
 		if (err) {
 			dev_err(dev, "register matrix inputs error: %d\n", err);
-			return err;
+			goto put_ec;
 		}
 	}
 
 	err = cros_ec_keyb_register_bs(ckdev);
 	if (err) {
 		dev_err(dev, "cannot register non-matrix inputs: %d\n", err);
-		return err;
+		goto put_ec;
 	}
 
 	ckdev->notifier.notifier_call = cros_ec_keyb_work;
@@ -653,11 +654,15 @@ static int cros_ec_keyb_probe(struct platform_device *pdev)
 					       &ckdev->notifier);
 	if (err) {
 		dev_err(dev, "cannot register notifier: %d\n", err);
-		return err;
+		goto put_ec;
 	}
 
 	device_init_wakeup(ckdev->dev, true);
 	return 0;
+
+put_ec:
+	cros_ec_put(ec);
+	return err;
 }
 
 static int cros_ec_keyb_remove(struct platform_device *pdev)
@@ -666,6 +671,7 @@ static int cros_ec_keyb_remove(struct platform_device *pdev)
 
 	blocking_notifier_chain_unregister(&ckdev->ec->event_notifier,
 					   &ckdev->notifier);
+	cros_ec_put(ckdev->ec);
 
 	return 0;
 }

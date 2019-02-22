@@ -392,6 +392,7 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	info->dev = dev;
+	cros_ec_get(ec);
 	info->ec = ec;
 
 	if (np) {
@@ -400,7 +401,7 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 		ret = of_property_read_u32(np, "google,usb-port-id", &port);
 		if (ret < 0) {
 			dev_err(dev, "Missing google,usb-port-id property\n");
-			return ret;
+			goto put_ec;
 		}
 		info->port_id = port;
 	} else {
@@ -411,24 +412,27 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 	if (numports < 0) {
 		dev_err(dev, "failed getting number of ports! ret = %d\n",
 			numports);
-		return numports;
+		ret = numports;
+		goto put_ec;
 	}
 
 	if (info->port_id >= numports) {
 		dev_err(dev, "This system only supports %d ports\n", numports);
-		return -ENODEV;
+		ret = -ENODEV;
+		goto put_ec;
 	}
 
 	info->edev = devm_extcon_dev_allocate(dev, usb_type_c_cable);
 	if (IS_ERR(info->edev)) {
 		dev_err(dev, "failed to allocate extcon device\n");
-		return -ENOMEM;
+		ret = -ENOMEM;
+		goto put_ec;
 	}
 
 	ret = devm_extcon_dev_register(dev, info->edev);
 	if (ret < 0) {
 		dev_err(dev, "failed to register extcon device\n");
-		return ret;
+		goto put_ec;
 	}
 
 	extcon_set_property_capability(info->edev, EXTCON_USB,
@@ -461,7 +465,7 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 					       &info->notifier);
 	if (ret < 0) {
 		dev_err(dev, "failed to register notifier\n");
-		return ret;
+		goto put_ec;
 	}
 
 	/* Perform initial detection */
@@ -476,6 +480,8 @@ static int extcon_cros_ec_probe(struct platform_device *pdev)
 unregister_notifier:
 	blocking_notifier_chain_unregister(&info->ec->event_notifier,
 					   &info->notifier);
+put_ec:
+	cros_ec_put(ec);
 	return ret;
 }
 
@@ -485,6 +491,7 @@ static int extcon_cros_ec_remove(struct platform_device *pdev)
 
 	blocking_notifier_chain_unregister(&info->ec->event_notifier,
 					   &info->notifier);
+	cros_ec_put(info->ec);
 
 	return 0;
 }

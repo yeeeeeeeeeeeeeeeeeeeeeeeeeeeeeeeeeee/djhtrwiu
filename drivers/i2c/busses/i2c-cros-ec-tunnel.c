@@ -269,6 +269,7 @@ static int ec_i2c_probe(struct platform_device *pdev)
 	}
 	bus->remote_bus = remote_bus;
 
+	cros_ec_get(ec);
 	bus->ec = ec;
 	bus->dev = dev;
 
@@ -281,8 +282,10 @@ static int ec_i2c_probe(struct platform_device *pdev)
 	bus->adap.retries = I2C_MAX_RETRIES;
 
 	err = i2c_add_adapter(&bus->adap);
-	if (err)
+	if (err) {
+		cros_ec_put(ec);
 		return err;
+	}
 	platform_set_drvdata(pdev, bus);
 
 	return err;
@@ -293,6 +296,7 @@ static int ec_i2c_remove(struct platform_device *dev)
 	struct ec_i2c_device *bus = platform_get_drvdata(dev);
 
 	i2c_del_adapter(&bus->adap);
+	cros_ec_put(bus->ec);
 
 	return 0;
 }
