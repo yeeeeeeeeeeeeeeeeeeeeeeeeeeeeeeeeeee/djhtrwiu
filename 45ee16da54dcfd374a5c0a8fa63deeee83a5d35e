@@ -139,6 +139,48 @@
     },
     {
       "key": {
+        "uuid": "b3740c47_af3ffaef",
+        "filename": "drivers/virtio/virtio_vdec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-02-22T05:53:13Z",
+      "side": 1,
+      "message": "make sense. I\u0027d like to make it non-blocking.\n\nI have two questions about this:\n\n1. The current user of this function is only virtvdec_probe(). It sends a request to query capabilities. In this case, blocking is okay, right? Otherwise, probe() cannot fill supported formats fields in virtio_vdec.\n\n2. What\u0027s the best way to make this function non-blocking? I guess I can use work_queue and call vq_queue_out with blocking-mode in work_queue\u0027s callback. Any suggestion?",
+      "parentUuid": "b0029e8c_f9519414",
+      "range": {
+        "startLine": 249,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 26
+      },
+      "revId": "45ee16da54dcfd374a5c0a8fa63deeee83a5d35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e5f83ac_9e06f603",
+        "filename": "drivers/virtio/virtio_vdec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-02-22T05:53:13Z",
+      "side": 1,
+      "message": "yeah. I forgot updating it after our discussion.\nI will fix this later at the same time when I update crosvm\u0027s patch.",
+      "parentUuid": "6b2f4a76_8588d24f",
+      "revId": "45ee16da54dcfd374a5c0a8fa63deeee83a5d35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89764297_ad00821f",
         "filename": "drivers/virtio/virtio_vdec.c",
         "patchSetId": 10
@@ -379,6 +421,24 @@
     },
     {
       "key": {
+        "uuid": "23f115c2_6d5d9bb4",
+        "filename": "drivers/virtio/virtio_vdec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-02-22T05:53:13Z",
+      "side": 1,
+      "message": "TBH, I just copied from other virtio devices\u0027 code:(\n\nhttps://cs.corp.google.com/search/?q\u003d%22config+access+disabled%22\u0026m\u003d100\u0026sq\u003dfile:%5Esrc/third_party/kernel/v4%5C.14/+package:%5Echromeos_public$\u0026type\u003dcs\n\nBut, it seems that we don\u0027t need this code?\nhttps://lore.kernel.org/patchwork/patch/532575/\n\nI\u0027ll remove this at the next patchset.",
+      "parentUuid": "222efe40_31e67e2e",
+      "revId": "45ee16da54dcfd374a5c0a8fa63deeee83a5d35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad299bcb_85df52a4",
         "filename": "drivers/virtio/virtio_vdec.c",
         "patchSetId": 10
@@ -527,6 +587,24 @@
       "writtenOn": "2019-02-19T08:00:13Z",
       "side": 1,
       "message": "Note that this header doesn\u0027t define an UAPI and is only needed for the driver, so it should probably be just located next to the driver source.",
+      "revId": "45ee16da54dcfd374a5c0a8fa63deeee83a5d35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c9e9345_524b59bb",
+        "filename": "include/uapi/linux/virtio_vdec.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-02-22T05:53:13Z",
+      "side": 1,
+      "message": "I don\u0027t think so.\nThe structs defined in this header will be used by user programs on \"host-side\" linux.\ne.g. QEMU, crosvm\n\nSo, I think we should have this under /include/uapi/. Actually, we have other virtio devices\u0027 headers in this directory.",
+      "parentUuid": "41193563_371025c5",
       "revId": "45ee16da54dcfd374a5c0a8fa63deeee83a5d35e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
