@@ -229,6 +229,30 @@
     },
     {
       "key": {
+        "uuid": "662beb2b_7c81362d",
+        "filename": "drivers/virtio/virtio_vdec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-02-22T08:14:41Z",
+      "side": 1,
+      "message": "We can call it whenever we\u0027re done adding requests to the list and also in the virtqueue callback when some free space in the virtqueue shows up.",
+      "parentUuid": "eadb2ddb_5bd0f271",
+      "range": {
+        "startLine": 249,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 26
+      },
+      "revId": "45ee16da54dcfd374a5c0a8fa63deeee83a5d35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89764297_ad00821f",
         "filename": "drivers/virtio/virtio_vdec.c",
         "patchSetId": 10
