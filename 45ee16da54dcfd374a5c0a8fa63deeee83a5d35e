@@ -205,6 +205,30 @@
     },
     {
       "key": {
+        "uuid": "eadb2ddb_5bd0f271",
+        "filename": "drivers/virtio/virtio_vdec.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-02-22T07:32:55Z",
+      "side": 1,
+      "message": "For 1):\nSounds good. Let me do so.\n\nFor 2):\n\u003e a function that tries to send as many requests from the list as possible. \nWho will call this function? and when?\nIt seems that we need to call the function constantly to consume elements of the list. Is it correct?",
+      "parentUuid": "36b15f50_f9d865c0",
+      "range": {
+        "startLine": 249,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 26
+      },
+      "revId": "45ee16da54dcfd374a5c0a8fa63deeee83a5d35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89764297_ad00821f",
         "filename": "drivers/virtio/virtio_vdec.c",
         "patchSetId": 10
