@@ -105,10 +105,16 @@ static int cros_ec_sleep_event(struct cros_ec_device *ec_dev, u8 sleep_event)
 	return cros_ec_cmd_xfer(ec_dev, &buf.msg);
 }
 
-int cros_ec_register(struct cros_ec_device *ec_dev)
+struct cros_ec_device *cros_ec_alloc(int priv_size)
 {
-	struct device *dev = ec_dev->dev;
-	int err = 0;
+	struct cros_ec_device *ec_dev;
+
+	ec_dev = kzalloc(sizeof(*ec_dev) + priv_size, GFP_KERNEL);
+	pr_info("cros_ec_alloc %p", ec_dev);
+	if (!ec_dev)
+		return NULL;
+
+	ec_dev->priv = &ec_dev[1];
 
 	BLOCKING_INIT_NOTIFIER_HEAD(&ec_dev->event_notifier);
 
@@ -116,20 +122,33 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 	ec_dev->max_response = sizeof(struct ec_response_get_protocol_info);
 	ec_dev->max_passthru = 0;
 
-	ec_dev->din = devm_kzalloc(dev, ec_dev->din_size, GFP_KERNEL);
+	mutex_init(&ec_dev->lock);
+	kref_init(&ec_dev->refcount);
+
+	return ec_dev;
+}
+EXPORT_SYMBOL(cros_ec_alloc);
+
+int cros_ec_register(struct cros_ec_device *ec_dev)
+{
+	struct device *dev = ec_dev->dev;
+	int err;
+
+	ec_dev->din = kzalloc(ec_dev->din_size, GFP_KERNEL);
 	if (!ec_dev->din)
 		return -ENOMEM;
 
-	ec_dev->dout = devm_kzalloc(dev, ec_dev->dout_size, GFP_KERNEL);
-	if (!ec_dev->dout)
-		return -ENOMEM;
-
-	mutex_init(&ec_dev->lock);
+	ec_dev->dout = kzalloc(ec_dev->dout_size, GFP_KERNEL);
+	if (!ec_dev->dout) {
+		err = -ENOMEM;
+		goto free_din;
+	}
+	get_device(dev);
 
 	err = cros_ec_query_all(ec_dev);
 	if (err) {
 		dev_err(dev, "Cannot identify the EC: error %d\n", err);
-		return err;
+		goto exit;
 	}
 
 	if (ec_dev->irq > 0) {
@@ -140,7 +159,7 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		if (err) {
 			dev_err(dev, "Failed to request IRQ %d: %d",
 				ec_dev->irq, err);
-			return err;
+			goto exit;
 		}
 	}
 
@@ -150,7 +169,7 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		dev_err(dev,
 			"Failed to register Embedded Controller subdevice %d\n",
 			err);
-		return err;
+		goto exit;
 	}
 
 	if (ec_dev->max_passthru) {
@@ -168,7 +187,7 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 			dev_err(dev,
 				"Failed to register Power Delivery subdevice %d\n",
 				err);
-			return err;
+			goto exit;
 		}
 	}
 
@@ -177,7 +196,7 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 		if (err) {
 			mfd_remove_devices(dev);
 			dev_err(dev, "Failed to register sub-devices\n");
-			return err;
+			goto exit;
 		}
 	}
 
@@ -193,8 +212,43 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 	dev_info(dev, "Chrome EC device registered\n");
 
 	return 0;
+
+exit:
+	put_device(dev);
+	kfree(ec_dev->dout);
+	ec_dev->dout = NULL;
+free_din:
+	kfree(ec_dev->din);
+	ec_dev->din = NULL;
+	return err;
 }
 EXPORT_SYMBOL(cros_ec_register);
+
+void cros_ec_get(struct cros_ec_device *ec_dev)
+{
+	pr_info("cros_ec_get %p", ec_dev);
+	kref_get(&ec_dev->refcount);
+}
+EXPORT_SYMBOL(cros_ec_get);
+
+static void cros_ec_release(struct kref *ref)
+{
+	struct cros_ec_device *ec_dev =
+		container_of(ref, struct cros_ec_device, refcount);
+
+	pr_info("cros_ec_release %p", ec_dev);
+	put_device(ec_dev->dev);
+	kfree(ec_dev->din);
+	kfree(ec_dev->dout);
+	kfree(ec_dev);
+}
+
+void cros_ec_put(struct cros_ec_device *ec_dev)
+{
+	pr_info("cros_ec_put %p", ec_dev);
+	kref_put(&ec_dev->refcount, cros_ec_release);
+}
+EXPORT_SYMBOL(cros_ec_put);
 
 #ifdef CONFIG_PM_SLEEP
 int cros_ec_suspend(struct cros_ec_device *ec_dev)

@@ -649,20 +649,18 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 	if (err < 0)
 		return err;
 
-	ec_spi = devm_kzalloc(dev, sizeof(*ec_spi), GFP_KERNEL);
-	if (ec_spi == NULL)
-		return -ENOMEM;
-	ec_spi->spi = spi;
-	ec_dev = devm_kzalloc(dev, sizeof(*ec_dev), GFP_KERNEL);
+	ec_dev = cros_ec_alloc(sizeof(*ec_spi));
 	if (!ec_dev)
 		return -ENOMEM;
+
+	ec_spi = ec_dev->priv;
+	ec_spi->spi = spi;
 
 	/* Check for any DT properties */
 	cros_ec_spi_dt_probe(ec_spi, dev);
 
 	spi_set_drvdata(spi, ec_dev);
 	ec_dev->dev = dev;
-	ec_dev->priv = ec_spi;
 	ec_dev->irq = spi->irq;
 	ec_dev->cmd_xfer = cros_ec_cmd_xfer_spi;
 	ec_dev->pkt_xfer = cros_ec_pkt_xfer_spi;
@@ -683,6 +681,14 @@ static int cros_ec_spi_probe(struct spi_device *spi)
 
 	device_init_wakeup(&spi->dev, true);
 
+	return 0;
+}
+
+static int cros_ec_spi_remove(struct spi_device *spi)
+{
+	struct cros_ec_device *ec_dev = spi_get_drvdata(spi);
+
+	cros_ec_put(ec_dev);
 	return 0;
 }
 
@@ -724,6 +730,7 @@ static struct spi_driver cros_ec_driver_spi = {
 		.pm	= &cros_ec_spi_pm_ops,
 	},
 	.probe		= cros_ec_spi_probe,
+	.remove		= cros_ec_spi_remove,
 	.id_table	= cros_ec_spi_id,
 };
 

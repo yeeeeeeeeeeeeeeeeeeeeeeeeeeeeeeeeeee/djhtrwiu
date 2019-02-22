@@ -277,7 +277,7 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 		return -EBUSY;
 	}
 
-	ec_dev = devm_kzalloc(dev, sizeof(*ec_dev), GFP_KERNEL);
+	ec_dev = cros_ec_alloc(0);
 	if (!ec_dev)
 		return -ENOMEM;
 
@@ -306,6 +306,7 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 	ret = cros_ec_register(ec_dev);
 	if (ret) {
 		dev_err(dev, "couldn't register ec_dev (%d)\n", ret);
+		cros_ec_put(ec_dev);
 		return ret;
 	}
 
@@ -330,12 +331,14 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
 static int cros_ec_lpc_remove(struct platform_device *pdev)
 {
 	struct acpi_device *adev;
+	struct cros_ec_device *ec_dev = dev_get_drvdata(*pdev->dev);
 
 	adev = ACPI_COMPANION(&pdev->dev);
 	if (adev)
 		acpi_remove_notify_handler(adev->handle, ACPI_ALL_NOTIFY,
 					   cros_ec_lpc_acpi_notify);
 
+	cros_ec_put(ec_dev);
 	return 0;
 }
 

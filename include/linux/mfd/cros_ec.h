@@ -167,6 +167,7 @@ struct cros_ec_device {
 	int event_size;
 	u32 host_event_wake_mask;
 	s64 last_event_time;
+	struct kref refcount;
 };
 
 /**
@@ -234,6 +235,10 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev);
  * Return: 0 on success or negative error code.
  */
 int cros_ec_resume(struct cros_ec_device *ec_dev);
+
+struct cros_ec_device *cros_ec_alloc(int priv_size);
+void cros_ec_get(struct cros_ec_device *ec_dev);
+void cros_ec_put(struct cros_ec_device *ec_dev);
 
 /**
  * cros_ec_prepare_tx() - Prepare an outgoing message in the output buffer.

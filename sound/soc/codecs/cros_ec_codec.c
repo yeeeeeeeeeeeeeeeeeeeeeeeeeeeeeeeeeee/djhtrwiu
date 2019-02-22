@@ -402,6 +402,7 @@ static int cros_ec_codec_platform_probe(struct platform_device *pd)
 	struct device *dev = &pd->dev;
 	struct cros_ec_device *ec_device = dev_get_drvdata(pd->dev.parent);
 	struct cros_ec_codec_data *codec_data;
+	int ret;
 
 	codec_data = devm_kzalloc(dev, sizeof(struct cros_ec_codec_data),
 				  GFP_KERNEL);
@@ -409,12 +410,28 @@ static int cros_ec_codec_platform_probe(struct platform_device *pd)
 		return -ENOMEM;
 
 	codec_data->dev = dev;
+	cros_ec_get(ec_device);
 	codec_data->ec_device = ec_device;
 
 	platform_set_drvdata(pd, codec_data);
 
-	return snd_soc_register_component(dev, &cros_ec_component_driver,
-					  cros_ec_dai, ARRAY_SIZE(cros_ec_dai));
+	ret = snd_soc_register_component(dev, &cros_ec_component_driver,
+					 cros_ec_dai, ARRAY_SIZE(cros_ec_dai));
+	if (ret < 0) {
+		cros_ec_put(ec_device);
+		return ret;
+	}
+
+	return 0;
+}
+
+static int cros_ec_codec_platform_remove(struct platform_device *pd)
+{
+	struct cros_ec_codec_data *codec_data = platform_get_drvdata(pd);
+
+	cros_ec_put(codec_data->ec_device);
+
+	return 0;
 }
 
 #ifdef CONFIG_OF
@@ -431,6 +448,7 @@ static struct platform_driver cros_ec_codec_platform_driver = {
 		.of_match_table = of_match_ptr(cros_ec_codec_of_match),
 	},
 	.probe = cros_ec_codec_platform_probe,
+	.remove = cros_ec_codec_platform_remove,
 };
 
 module_platform_driver(cros_ec_codec_platform_driver);
