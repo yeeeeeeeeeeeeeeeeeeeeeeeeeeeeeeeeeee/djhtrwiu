@@ -22,6 +22,30 @@
       "revId": "cf070183744a6b778182c5344d8d7521b204a86c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75f3a839_4b9313e6",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-02-26T23:47:52Z",
+      "side": 1,
+      "message": "Thanks, I missed your comment, I\u0027ll upload a new version.",
+      "parentUuid": "7d2888f8_502007a9",
+      "range": {
+        "startLine": 731,
+        "startChar": 20,
+        "endLine": 731,
+        "endChar": 25
+      },
+      "revId": "cf070183744a6b778182c5344d8d7521b204a86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
