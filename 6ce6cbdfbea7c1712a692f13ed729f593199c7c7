@@ -22,6 +22,30 @@
       "revId": "6ce6cbdfbea7c1712a692f13ed729f593199c7c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec989b89_4a05cc22",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-02-26T06:31:58Z",
+      "side": 1,
+      "message": "My original thought was to make these two CONFIG independent, and mtk_rpmsg_create_rproc_subdev has a fallback of returning NULL when CONFIG_RPMSG_MTK_SCP is not enabled.\nI can make CONFIG_MTK_SCP select CONFIG_RPMSG_MTK_SCP.",
+      "parentUuid": "289b8bb2_88e197d5",
+      "range": {
+        "startLine": 477,
+        "startChar": 21,
+        "endLine": 477,
+        "endChar": 50
+      },
+      "revId": "6ce6cbdfbea7c1712a692f13ed729f593199c7c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
