@@ -46,6 +46,30 @@
       "revId": "cf070183744a6b778182c5344d8d7521b204a86c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c656971_55fa3985",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2019-02-26T23:59:46Z",
+      "side": 1,
+      "message": "One more question, since I wonder about the specific value of 117 degrees (and not e.g. 115 or 110):\n\nis this a hardware threshold at which something happens (e.g. the chip powers off, ...) or a temperature at which software still has margin to intervene?\n\nFrom a document about temperature sensors I got the impression that the temperature range of the sensor ends at 85°C, though from Linux I saw higher values reported.",
+      "parentUuid": "75f3a839_4b9313e6",
+      "range": {
+        "startLine": 731,
+        "startChar": 20,
+        "endLine": 731,
+        "endChar": 25
+      },
+      "revId": "cf070183744a6b778182c5344d8d7521b204a86c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
