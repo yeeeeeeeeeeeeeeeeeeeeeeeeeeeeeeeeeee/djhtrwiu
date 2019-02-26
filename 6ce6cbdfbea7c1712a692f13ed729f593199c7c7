@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "289b8bb2_88e197d5",
+        "filename": "drivers/remoteproc/mtk_scp.c",
+        "patchSetId": 47
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2019-02-26T06:28:29Z",
+      "side": 1,
+      "message": "Should we also select RPMSG_MTK_SCP in drivers/remoteproc/Kconfig?",
+      "range": {
+        "startLine": 477,
+        "startChar": 21,
+        "endLine": 477,
+        "endChar": 50
+      },
+      "revId": "6ce6cbdfbea7c1712a692f13ed729f593199c7c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
