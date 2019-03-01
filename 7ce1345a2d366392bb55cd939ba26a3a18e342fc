@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ed507bc_06ddf334",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-03-01T18:13:00Z",
+      "side": 1,
+      "message": "Nitpick, but that looks wrong. Should it be security_ProcessManagementPolicy ? Or is the test misspelled ?",
+      "revId": "7ce1345a2d366392bb55cd939ba26a3a18e342fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
