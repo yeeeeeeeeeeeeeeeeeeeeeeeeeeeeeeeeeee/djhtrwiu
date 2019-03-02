@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "528241fb_c408f1d8",
+        "filename": "drivers/media/i2c/imx258.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-03-02T12:58:49Z",
+      "side": 1,
+      "message": "Looks like this breaks nautilus. Possibly it doesn\u0027t have the rotation property in the firmware? We normally can\u0027t change the firmware anymore, so the driver must be made to silently continue if it\u0027s missing.",
+      "range": {
+        "startLine": 1229,
+        "startChar": 0,
+        "endLine": 1230,
+        "endChar": 17
+      },
+      "revId": "fe7ea2e6e3c6e793da908efdf4697bcfc589f4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
