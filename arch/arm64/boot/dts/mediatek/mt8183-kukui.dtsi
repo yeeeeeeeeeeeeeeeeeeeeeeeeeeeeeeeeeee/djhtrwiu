@@ -365,6 +365,13 @@
 		};
 	};
 
+	bt_pins: bt_pins {
+		pins_bt_en {
+			pinmux = <PINMUX_GPIO120__FUNC_GPIO120>;
+			output-low;
+		};
+	};
+
 	ec_ap_int_odl: ec_ap_int_odl {
 		pins1 {
 			pinmux = <PINMUX_GPIO151__FUNC_GPIO151>;
@@ -533,11 +540,6 @@
 
 		pins_wifi {
 			pinmux = <PINMUX_GPIO119__FUNC_GPIO119>;
-			output-high;
-		};
-
-		pins_bt {
-			pinmux = <PINMUX_GPIO120__FUNC_GPIO120>;
 			output-high;
 		};
 	};
@@ -854,6 +856,15 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&uart1_pin>;
 	status = "okay";
+
+	bluetooth: qca6174-bt {
+		pinctrl-names = "default";
+		pinctrl-0 = <&bt_pins>;
+		status = "okay";
+		compatible = "qcom,qca6174-bt";
+		enable-gpios = <&pio 120 1>;
+		clocks = <&clk32k>;
+	};
 };
 
 #include <arm/cros-ec-keyboard.dtsi>
