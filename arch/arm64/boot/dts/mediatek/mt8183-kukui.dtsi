@@ -929,6 +929,10 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&uart1_pin>;
 	status = "okay";
+
+	bluetooth: qca6174-bt {
+		compatible = "qcom,qca6174-bt";
+	};
 };
 
 #include <arm/cros-ec-keyboard.dtsi>
