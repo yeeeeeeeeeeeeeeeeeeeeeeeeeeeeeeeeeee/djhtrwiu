@@ -847,6 +847,12 @@
 	pinctrl-names = "default";
 	pinctrl-0 = <&uart1_pin>;
 	status = "okay";
+
+	bluetooth: qca6174-bt {
+		compatible = "qcom,qca6174-bt";
+		enable-gpios = <&pio 120 0>;
+		clocks = <&clk32k>;
+	};
 };
 
 #include <arm/cros-ec-keyboard.dtsi>
