@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cee521e2_8f2fd7e5",
+        "filename": "include/linux/platform_data/mtk_scp.h",
+        "patchSetId": 48
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1299840
+      },
+      "writtenOn": "2019-03-05T07:16:28Z",
+      "side": 1,
+      "message": "If you modify this, it will cause the error error handling leak\nin scp_ipi_send()\nWARN_ON(id \u003c\u003d SCP_IPI_INIT) || WARN_ON(id \u003e\u003d SCP_IPI_MAX)",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "14e10eaee0da956e7ad3e9f00cc757ae65e16fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
