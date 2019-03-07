@@ -4,6 +4,7 @@
  */
 
 /dts-v1/;
+#include <dt-bindings/gpio/gpio.h>
 #include "mt8183-kukui.dtsi"
 
 / {
@@ -215,4 +216,148 @@
 &scp_pins {
 	/* EINT pins are used for other purpose on rev2. */
 	/delete-node/ pins_eint;
+};
+	
+/* rev2 panel is behind a SSD 2858 bridge. */
+/ {
+        ppvarn_lcd: ppvarn-lcd {
+                compatible = "regulator-fixed";
+                regulator-name = "ppvarn_lcd";
+                pinctrl-names = "default";
+                pinctrl-0 = <&ppvarn_lcd_en>;
+
+                enable-active-high;
+
+                gpio = <&pio 66 GPIO_ACTIVE_HIGH>;
+        };
+
+        ppvarp_lcd: ppvarp-lcd {
+                compatible = "regulator-fixed";
+                regulator-name = "ppvarp_lcd";
+                pinctrl-names = "default";
+                pinctrl-0 = <&ppvarp_lcd_en>;
+
+                enable-active-high;
+
+                gpio = <&pio 166 GPIO_ACTIVE_HIGH>;
+        };
+
+        pp1800_lcd: pp1800-lcd {
+                compatible = "regulator-fixed";
+                regulator-name = "pp1800_lcd";
+                pinctrl-names = "default";
+                pinctrl-0 = <&pp1800_lcm_en>;
+
+                enable-active-high;
+
+                gpio = <&pio 36 GPIO_ACTIVE_HIGH>;
+        };
+
+        pp3300_lcd: pp3300-lcd {
+                compatible = "regulator-fixed";
+                regulator-name = "pp3300_lcd";
+                pinctrl-names = "default";
+                pinctrl-0 = <&pp3300_lcm_en>;
+
+                enable-active-high;
+
+                gpio = <&pio 35 GPIO_ACTIVE_HIGH>;
+        };
+
+        pp1200_mipibrdg: pp1200-mipibrdg {
+                compatible = "regulator-fixed";
+                regulator-name = "pp1200_mipibrdg";
+                pinctrl-names = "default";
+                pinctrl-0 = <&pp1200_mipibrdg_en>;
+
+                enable-active-high;
+
+                gpio = <&pio 54 GPIO_ACTIVE_HIGH>;
+        };
+
+	vddio_mipibrdg: vddio-mipibrdg {
+                compatible = "regulator-fixed";
+                regulator-name = "vddio_mipibrdg";
+                pinctrl-names = "default";
+                pinctrl-0 = <&vddio_mipibrdg_en>;
+
+                enable-active-high;
+
+                gpio = <&pio 37 GPIO_ACTIVE_HIGH>;
+        };
+
+};
+
+&panel {
+	compatible = "innolux,p097pfg_ssd2858";
+	reg = <0>;
+	enable-gpios = <&pio 45 0 &pio 73 0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&panel_pins_default>;
+	/delete-property/ power-supply;
+	avdd-supply = <&ppvarp_lcd>;
+	avee-supply = <&ppvarn_lcd>;
+	pp1800-supply = <&pp1800_lcd>;
+	pp3300-supply = <&pp3300_lcd>;
+	pp1200-bridge-supply = <&pp1200_mipibrdg>;
+	vddio-bridge-supply = <&vddio_mipibrdg>;
+	backlight = <&backlight_lcd0>;
+	status = "okay";
+	port {
+		panel_in: endpoint {
+			remote-endpoint = <&dsi_out>;
+		};
+	};
+};
+
+&panel_pins_default {
+	bridge_reset {
+		pinmux = <PINMUX_GPIO73__FUNC_GPIO73>;
+		output-low;
+		bias-pull-up;
+	};
+};
+
+&pio {
+	ppvarp_lcd_en: ppvarp-lcd-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO66__FUNC_GPIO66>;
+			output-low;
+		};
+	};
+
+	ppvarn_lcd_en: ppvarn-lcd-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO166__FUNC_GPIO166>;
+			output-low;
+		};
+	};
+
+	pp1800_lcm_en: pp1800-lcd-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO36__FUNC_GPIO36>;
+			output-low;
+		};
+	};
+
+	pp3300_lcm_en: pp3300-lcd-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO35__FUNC_GPIO35>;
+			output-low;
+		};
+	};
+
+	pp1200_mipibrdg_en: pp1200-mipibrdg-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO54__FUNC_GPIO54>;
+			output-low;
+		};
+	};
+
+	vddio_mipibrdg_en: vddio_mipibrdg_en {
+		pins1 {
+			pinmux = <PINMUX_GPIO37__FUNC_GPIO37>;
+			output-low;
+		};
+	};
 };
