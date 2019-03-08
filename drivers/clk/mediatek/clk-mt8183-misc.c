@@ -4,6 +4,7 @@
 // Author: Weiyi Lu <weiyi.lu@mediatek.com>
 
 #include <linux/clk-provider.h>
+#include <linux/of_device.h>
 #include <linux/platform_device.h>
 
 #include "clk-mtk.h"
@@ -11,6 +12,12 @@
 
 #include <dt-bindings/clock/mt8183-clk.h>
 
+struct mtk_clk_desc {
+	const struct mtk_gate *clks;
+	size_t nr_clks;
+};
+
+/* mmsys */
 static const struct mtk_gate_regs mm0_cg_regs = {
 	.set_ofs = 0x104,
 	.clr_ofs = 0x108,
@@ -82,30 +89,97 @@ static const struct mtk_gate mm_clks[] = {
 	GATE_MM1(CLK_MM_DBI_IF, "mm_dbi_if", "dpi0_sel", 13),
 };
 
-static int clk_mt8183_mm_probe(struct platform_device *pdev)
+/* vdecsys */
+static const struct mtk_gate_regs vdec0_cg_regs = {
+	.set_ofs = 0x0,
+	.clr_ofs = 0x4,
+	.sta_ofs = 0x0,
+};
+
+static const struct mtk_gate_regs vdec1_cg_regs = {
+	.set_ofs = 0x8,
+	.clr_ofs = 0xc,
+	.sta_ofs = 0x8,
+};
+
+#define GATE_VDEC0_I(_id, _name, _parent, _shift)		\
+	GATE_MTK(_id, _name, _parent, &vdec0_cg_regs, _shift,	\
+		&mtk_clk_gate_ops_setclr_inv)
+
+#define GATE_VDEC1_I(_id, _name, _parent, _shift)		\
+	GATE_MTK(_id, _name, _parent, &vdec1_cg_regs, _shift,	\
+		&mtk_clk_gate_ops_setclr_inv)
+
+static const struct mtk_gate vdec_clks[] = {
+	/* VDEC0 */
+	GATE_VDEC0_I(CLK_VDEC_VDEC, "vdec_vdec", "mm_sel", 0),
+	/* VDEC1 */
+	GATE_VDEC1_I(CLK_VDEC_LARB1, "vdec_larb1", "mm_sel", 0),
+};
+
+/* vencsys */
+static const struct mtk_gate_regs venc_cg_regs = {
+	.set_ofs = 0x4,
+	.clr_ofs = 0x8,
+	.sta_ofs = 0x0,
+};
+
+#define GATE_VENC_I(_id, _name, _parent, _shift)		\
+	GATE_MTK(_id, _name, _parent, &venc_cg_regs, _shift,	\
+		&mtk_clk_gate_ops_setclr_inv)
+
+static const struct mtk_gate venc_clks[] = {
+	GATE_VENC_I(CLK_VENC_LARB, "venc_larb",
+		"mm_sel", 0),
+	GATE_VENC_I(CLK_VENC_VENC, "venc_venc",
+		"mm_sel", 4),
+	GATE_VENC_I(CLK_VENC_JPGENC, "venc_jpgenc",
+		"mm_sel", 8),
+};
+
+static int clk_mt8183_misc_probe(struct platform_device *pdev)
 {
 	struct clk_onecell_data *clk_data;
 	struct device_node *node = pdev->dev.of_node;
+	const struct mtk_clk_desc *desc;
 
-	clk_data = mtk_alloc_clk_data(CLK_MM_NR_CLK);
+	desc = of_device_get_match_data(&pdev->dev);
+	if (!desc)
+		return -EINVAL;
 
-	mtk_clk_register_gates(node, mm_clks, ARRAY_SIZE(mm_clks),
-			clk_data);
+	clk_data = mtk_alloc_clk_data(desc->nr_clks);
+
+	mtk_clk_register_gates(node, desc->clks, desc->nr_clks,	clk_data);
 
 	return of_clk_add_provider(node, of_clk_src_onecell_get, clk_data);
 }
 
-static const struct of_device_id of_match_clk_mt8183_mm[] = {
-	{ .compatible = "mediatek,mt8183-mmsys", },
+#define MT8183_CLK_DESC(name) \
+	static const struct mtk_clk_desc mt8183_##name##_desc = {	\
+		.clks = name##_clks,					\
+		.nr_clks = ARRAY_SIZE(name##_clks),			\
+	}
+
+MT8183_CLK_DESC(mm);
+MT8183_CLK_DESC(vdec);
+MT8183_CLK_DESC(venc);
+
+static const struct of_device_id of_match_clk_mt8183_misc[] = {
+	{ .compatible = "mediatek,mt8183-mmsys",
+	  .data = &mt8183_mm_desc },
+	{ .compatible = "mediatek,mt8183-vdecsys",
+	  .data = &mt8183_vdec_desc },
+	{ .compatible = "mediatek,mt8183-vencsys",
+	  .data = &mt8183_venc_desc },
 	{}
 };
 
-static struct platform_driver clk_mt8183_mm_drv = {
-	.probe = clk_mt8183_mm_probe,
+static struct platform_driver clk_mt8183_misc_drv = {
+	.probe = clk_mt8183_misc_probe,
 	.driver = {
-		.name = "clk-mt8183-mm",
-		.of_match_table = of_match_clk_mt8183_mm,
+		.name = "clk-mt8183-misc",
+		.of_match_table = of_match_clk_mt8183_misc,
 	},
 };
 
-builtin_platform_driver(clk_mt8183_mm_drv);
+builtin_platform_driver(clk_mt8183_misc_drv);
