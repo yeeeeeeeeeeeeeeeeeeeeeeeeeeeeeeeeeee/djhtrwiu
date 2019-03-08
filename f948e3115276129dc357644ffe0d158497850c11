@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "c8bc5a43_081b8a2a",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-03-08T16:51:25Z",
+      "side": 1,
+      "message": "Ah, on second thought, I realized we don\u0027t need the 3rd queue if we allow the host to send response via outqueue only in the case of synchronous communication.\nThis is what virtio-wl is doing (and what my first patch did)\nhttps://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.14/drivers/virtio/virtio_wl.c?rcl\u003d35d786420e89bc8437dd091818cfd41f761364c2\u0026l\u003d162\nhttps://cs.corp.google.com/chromeos_public/src/platform/crosvm/devices/src/virtio/wl.rs?rcl\u003d9deb7d7803f6354b4edd0f8293a096994866c50b\u0026l\u003d1590\n\nAnyway, we should clear up our confusion at first:) Let\u0027s discuss offline",
+      "parentUuid": "0abf5a2b_475b4b58",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 4
+      },
+      "revId": "f948e3115276129dc357644ffe0d158497850c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8069d41b_9974e5e2",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 13
