@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b81c0bfd_d21a2946",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-03-08T09:30:11Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what we discussed in earlier comments.",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 71
+      },
+      "revId": "f948e3115276129dc357644ffe0d158497850c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f112138_98a01f3f",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-03-08T09:30:11Z",
+      "side": 1,
+      "message": "nit: Perhaps renaming the argument to \"blocking\" could make this a bit easier to read.",
+      "range": {
+        "startLine": 328,
+        "startChar": 5,
+        "endLine": 328,
+        "endChar": 18
+      },
+      "revId": "f948e3115276129dc357644ffe0d158497850c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62afb480_07b1a257",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-03-08T09:30:11Z",
+      "side": 1,
+      "message": "No, that\u0027s not true. Also, we don\u0027t have a DECODE request anymore.\n\nAs we discussed in earlier comments, we should handle out and in requests separately. Then we wouldn\u0027t really have any blocking here, because this function would simply queue an out request (or defer it into internal driver list) and return. If the caller needs to wait for an in request to be completed, it would then call something like vdec_recv_request(), which would block until there is something completed.\n\nProbably there is a lot of confusion because the interface refers to \"requests\" and \"responses\". Perhaps we should rename them to \"messages\", regardless of the direction.",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 4
+      },
+      "revId": "f948e3115276129dc357644ffe0d158497850c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8069d41b_9974e5e2",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-03-08T09:30:11Z",
+      "side": 1,
+      "message": "We should just overwrite the output field with the right number.",
+      "revId": "f948e3115276129dc357644ffe0d158497850c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

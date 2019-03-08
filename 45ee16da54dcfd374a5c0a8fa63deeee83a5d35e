@@ -1322,6 +1322,24 @@
     },
     {
       "key": {
+        "uuid": "1d7bd655_ff4c68f3",
+        "filename": "include/uapi/linux/virtio_vdec.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-03-08T09:30:11Z",
+      "side": 1,
+      "message": "I remember astyle had a Linux style, but it didn\u0027t catch all the issues. Please also check if checkpatch is happy.",
+      "parentUuid": "73ba148d_c97f0e33",
+      "revId": "45ee16da54dcfd374a5c0a8fa63deeee83a5d35e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c995660d_85a3851d",
         "filename": "include/uapi/linux/virtio_vdec.h",
         "patchSetId": 10
