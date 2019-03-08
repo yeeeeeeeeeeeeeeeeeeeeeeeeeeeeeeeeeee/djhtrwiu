@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "0abf5a2b_475b4b58",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-03-08T16:23:13Z",
+      "side": 1,
+      "message": "\u003e Then we wouldn\u0027t really have any blocking here, because this function would simply queue an out request (or defer it into internal driver list) and return. \n\nHmm, sorry for my poor explanation, but what I want to talk about is not about blocking. \nEven in the current implementation, we don\u0027t have any blocking here unless |nonblocking| \u003d\u003d false.\n\nThe problem here is how many in-buffer entries the guest should expose to the host by virtqueue_add_inbuf.\nIIUC, we need to expose one empty entry to the host to get one response. That\u0027s why I call expose_vq_buf twice below.\nThe first call of expose_vq_buf just sends one request via out queue.\nThe second call of expose_vq_buf just exposes an in-queue entry to receive a response from the host.\n\nThe only blocking operation is wait_for_completion(\u0026resp_completion) below.\nIf |nonblocking| is true, vq_in_work_handler() will be called asynchronously when a response coming.\nSo, non-blocking communication should work even in this implementation. \n\nThe problem I wanted to talk about here is what we should do if several responses comes for one request.\nIf we can calculate the number of responses for one request in advance, we can expose the number of in-queue entries. But, how about the case where we cannot predict the number of responses per request? This is what my comment mentions.\n\nWe might be able to expose many in-queue entries at the beginning. Then, we can get any message from the host at anytime. I guess this is similar to what virtio-net is doing.\nBut, I don\u0027t think this idea works well for synchronous communication because the guest cannot know which operation it should wait for.\n\n\nNow, I\u0027m wondering if we should have three virtqueues:\n1. out queue (guest-\u003ehost)\n2. in  queue (host-\u003equest)\n3. bidirectional queue for synchronous communication\n\nWDYT?\n\n\u003e If the caller needs to wait for an in request to be completed, it would then call something like vdec_recv_request(), which would block until there is something completed.\n\nHmm, how can vdec_recv_request() know which response it should wait for? \nIn my implementation, |resp_completion| is used for this purpose at L365. If vdec_recv_request()\n requires completion as a argument, is it same with the current implementation?",
+      "parentUuid": "62afb480_07b1a257",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 4
+      },
+      "revId": "f948e3115276129dc357644ffe0d158497850c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8069d41b_9974e5e2",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 13
