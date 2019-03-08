@@ -12,6 +12,7 @@
 #ifndef __ALPHA_MARVEL__H__
 #define __ALPHA_MARVEL__H__
 
+#include <linux/stddef.h>
 #include <linux/types.h>
 #include <linux/spinlock.h>
 
@@ -62,7 +63,7 @@ typedef struct {
 #define EV7_CSR_KERN(pe, off)	(EV7_KERN_ADDR(EV7_CSR_PHYS(pe, off)))
 #define EV7_CSRS_KERN(pe)	(EV7_KERN_ADDR(EV7_CSRS_PHYS(pe)))
 
-#define EV7_CSR_OFFSET(name)	((unsigned long)&((ev7_csrs *)NULL)->name.csr)
+#define EV7_CSR_OFFSET(name)	offsetof(ev7_csrs, name.csr)
 
 /*
  * IO7 registers

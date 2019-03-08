@@ -232,10 +232,10 @@ struct lance_init_block {
 };
 
 #define libdesc_offset(rt, elem) \
-((__u32)(((unsigned long)(&(((struct lance_init_block *)0)->rt[elem])))))
+((__u32)offsetof(struct lance_init_block, rt[elem]))
 
 #define libbuff_offset(rt, elem) \
-((__u32)(((unsigned long)(&(((struct lance_init_block *)0)->rt[elem][0])))))
+((__u32)offsetof(struct lance_init_block, rt[elem][0]))
 
 struct lance_private {
 	void __iomem	*lregs;		/* Lance RAP/RDP regs.		*/

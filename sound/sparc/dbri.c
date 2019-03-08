@@ -271,9 +271,7 @@ struct dbri_dma {
 	struct dbri_mem desc[DBRI_NO_DESCS];	/* Xmit/receive descriptors */
 };
 
-#define dbri_dma_off(member, elem)	\
-	((u32)(unsigned long)		\
-	 (&(((struct dbri_dma *)0)->member[elem])))
+#define dbri_dma_off(member, elem)	offsetof(struct dbri_dma, member[elem])
 
 enum in_or_out { PIPEinput, PIPEoutput };
 

@@ -41,8 +41,8 @@
 #define T0_BIT 0x4000
 
 /* Find the stack offset for a register, relative to thread.esp0. */
-#define PT_REG(reg)	((long)&((struct pt_regs *)0)->reg)
-#define SW_REG(reg)	((long)&((struct switch_stack *)0)->reg \
+#define PT_REG(reg)	offsetof(struct pt_regs, reg)
+#define SW_REG(reg)	(offsetof(struct switch_stack, reg) \
 			 - sizeof(struct switch_stack))
 /* Mapping from PT_xxx to the stack offset at which the register is
    saved.  Notice that usp has no stack-slot and needs to be treated

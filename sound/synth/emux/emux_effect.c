@@ -30,9 +30,7 @@
  * effects table
  */
 
-#define xoffsetof(type,tag)	((long)(&((type)NULL)->tag) - (long)(NULL))
-
-#define parm_offset(tag)	xoffsetof(struct soundfont_voice_parm *, tag)
+#define parm_offset(tag)	offsetof(struct soundfont_voice_parm *, tag)
 
 #define PARM_IS_BYTE		(1 << 0)
 #define PARM_IS_WORD		(1 << 1)

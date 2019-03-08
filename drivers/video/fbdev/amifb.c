@@ -370,7 +370,7 @@
 	 * Custom Chipset Definitions
 	 */
 
-#define CUSTOM_OFS(fld) ((long)&((struct CUSTOM*)0)->fld)
+#define CUSTOM_OFS(fld) offsetof(struct CUSTOM, fld)
 
 	/*
 	 * BPLCON0 -- Bitplane Control Register 0

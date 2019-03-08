@@ -1306,8 +1306,7 @@ done:
 	return skb->len;
 }
 
-#define MPLS_PERDEV_SYSCTL_OFFSET(field)	\
-	(&((struct mpls_dev *)0)->field)
+#define MPLS_PERDEV_SYSCTL_OFFSET(field) offsetof(struct mpls_dev, field)
 
 static int mpls_conf_proc(struct ctl_table *ctl, int write,
 			  void __user *buffer,
@@ -2394,8 +2393,7 @@ static int mpls_platform_labels(struct ctl_table *table, int write,
 	return ret;
 }
 
-#define MPLS_NS_SYSCTL_OFFSET(field)		\
-	(&((struct net *)0)->field)
+#define MPLS_NS_SYSCTL_OFFSET(field) offsetof(struct net, field)
 
 static const struct ctl_table mpls_table[] = {
 	{

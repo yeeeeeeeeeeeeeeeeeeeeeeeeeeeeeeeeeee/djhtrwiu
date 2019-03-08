@@ -3075,8 +3075,7 @@ static int neigh_proc_base_reachable_time(struct ctl_table *ctl, int write,
 	return ret;
 }
 
-#define NEIGH_PARMS_DATA_OFFSET(index)	\
-	(&((struct neigh_parms *) 0)->data[index])
+#define NEIGH_PARMS_DATA_OFFSET(index)	offsetof(struct neigh_parms, data[index])
 
 #define NEIGH_SYSCTL_ENTRY(attr, data_attr, name, mval, proc) \
 	[NEIGH_VAR_ ## attr] = { \

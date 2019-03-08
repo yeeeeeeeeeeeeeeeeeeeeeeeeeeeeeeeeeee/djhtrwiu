@@ -281,7 +281,7 @@ static struct timer_list gdth_timer;
 #endif
 
 #define PTR2USHORT(a)   (u16)(unsigned long)(a)
-#define GDTOFFSOF(a,b)  (size_t)&(((a*)0)->b)
+#define GDTOFFSOF(a,b)  offsetof(a,b)
 #define INDEX_OK(i,t)   ((i)<ARRAY_SIZE(t))
 
 #define BUS_L2P(a,b)    ((b)>(a)->virt_bus ? (b-1):(b))

@@ -197,8 +197,8 @@ typedef enum {
  * simply use RSW instead of RPT or vice-versa.
  */
 
-#define RPO(x)	((size_t) &((struct pt_regs *)0)->x)
-#define RSO(x)	((size_t) &((struct switch_stack *)0)->x)
+#define RPO(x)	offsetof(struct pt_regs, x)
+#define RSO(x)	offsetof(struct switch_stack, x)
 
 #define RPT(x)		(RPO(x) << 1)
 #define RSW(x)		(1| RSO(x)<<1)

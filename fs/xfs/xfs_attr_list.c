@@ -533,7 +533,7 @@ xfs_attr_list_int(
 }
 
 #define	ATTR_ENTBASESIZE		/* minimum bytes used by an attr */ \
-	(((struct attrlist_ent *) 0)->a_name - (char *) 0)
+	offsetof(struct attrlist_ent, a_name)
 #define	ATTR_ENTSIZE(namelen)		/* actual bytes used by an attr */ \
 	((ATTR_ENTBASESIZE + (namelen) + 1 + sizeof(uint32_t)-1) \
 	 & ~(sizeof(uint32_t)-1))

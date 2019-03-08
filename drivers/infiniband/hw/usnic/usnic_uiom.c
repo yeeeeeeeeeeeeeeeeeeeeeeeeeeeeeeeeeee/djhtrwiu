@@ -51,8 +51,8 @@ static struct workqueue_struct *usnic_uiom_wq;
 
 #define USNIC_UIOM_PAGE_CHUNK						\
 	((PAGE_SIZE - offsetof(struct usnic_uiom_chunk, page_list))	/\
-	((void *) &((struct usnic_uiom_chunk *) 0)->page_list[1] -	\
-	(void *) &((struct usnic_uiom_chunk *) 0)->page_list[0]))
+	(offsetof(struct usnic_uiom_chunk, page_list[1]) - \
+	offsetof(struct usnic_uiom_chunk, page_list[0])))
 
 static void usnic_uiom_reg_account(struct work_struct *work)
 {

@@ -35,10 +35,7 @@ struct ef4_sw_stat_desc {
 				get_stat_function) {			\
 	.name = #stat_name,						\
 	.source = EF4_ETHTOOL_STAT_SOURCE_##source_name,		\
-	.offset = ((((field_type *) 0) ==				\
-		      &((struct ef4_##source_name *)0)->field) ?	\
-		    offsetof(struct ef4_##source_name, field) :		\
-		    offsetof(struct ef4_##source_name, field)),		\
+	.offset = offsetof(struct ef4_##source_name, field),		\
 	.get_stat = get_stat_function,					\
 }
 

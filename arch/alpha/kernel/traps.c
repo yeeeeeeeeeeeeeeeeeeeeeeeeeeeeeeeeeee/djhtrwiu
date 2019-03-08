@@ -704,7 +704,7 @@ s_reg_to_mem (unsigned long s_reg)
 			| 1L << 0x2c | 1L << 0x2d   /* stl stq */	\
 			| 1L << 0x0d | 1L << 0x0e ) /* stw stb */
 
-#define R(x)	((size_t) &((struct pt_regs *)0)->x)
+#define R(x)	offsetof(struct pt_regs, x)
 
 static int unauser_reg_offsets[32] = {
 	R(r0), R(r1), R(r2), R(r3), R(r4), R(r5), R(r6), R(r7), R(r8),

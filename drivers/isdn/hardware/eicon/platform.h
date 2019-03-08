@@ -122,7 +122,7 @@
 #define DIVA_INVALID_FILE_HANDLE  ((dword)(-1))
 
 #define DIVAS_CONTAINING_RECORD(address, type, field)			\
-	((type *)((char *)(address) - (char *)(&((type *)0)->field)))
+	container_of(address, type, field)
 
 extern int sprintf(char *, const char *, ...);
 

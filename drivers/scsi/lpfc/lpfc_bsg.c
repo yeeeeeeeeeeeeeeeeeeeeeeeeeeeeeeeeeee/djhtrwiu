@@ -125,8 +125,7 @@ enum ELX_LOOPBACK_CMD {
 	ELX_LOOPBACK_DATA,
 };
 
-#define ELX_LOOPBACK_HEADER_SZ \
-	(size_t)(&((struct lpfc_sli_ct_request *)NULL)->un)
+#define ELX_LOOPBACK_HEADER_SZ offsetof(struct lpfc_sli_ct_request, un)
 
 struct lpfc_dmabufext {
 	struct lpfc_dmabuf dma;
