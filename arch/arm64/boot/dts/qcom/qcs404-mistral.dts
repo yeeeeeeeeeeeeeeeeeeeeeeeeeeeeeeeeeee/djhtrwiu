@@ -235,7 +235,7 @@
 };
 
 &pms405_s3 {
-	status = "disabled";
+	regulator-boot-on;
 };
 
 &rpm_requests {
