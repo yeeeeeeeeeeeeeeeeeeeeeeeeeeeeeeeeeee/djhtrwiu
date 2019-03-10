@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80e64f2a_9c570d2f",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 58
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-10T12:53:20Z",
+      "side": 1,
+      "message": "This should be mediatek,pull-up-adv \u003d \u003c01\u003e;",
+      "revId": "892866c8b654f1d40c87475d4a0ddfcffbf92320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1058ec56_d94aeb98",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 58
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-10T12:53:20Z",
+      "side": 1,
+      "message": "mediatek,pull-down-adv \u003d \u003c10\u003e;",
+      "revId": "892866c8b654f1d40c87475d4a0ddfcffbf92320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "017b3edd_a946abc9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 58
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-03-10T12:53:20Z",
+      "side": 1,
+      "message": "mediatek,pull-down-adv \u003d \u003c10\u003e;",
+      "revId": "892866c8b654f1d40c87475d4a0ddfcffbf92320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
