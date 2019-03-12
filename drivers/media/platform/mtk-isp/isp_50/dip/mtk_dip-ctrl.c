@@ -30,33 +30,41 @@ static void handle_buf_usage_config(struct v4l2_ctrl *ctrl)
 	node->dev_q.buffer_usage = ctrl->val;
 }
 
-static void handle_buf_rotate_config(struct v4l2_ctrl *ctrl)
+static int handle_buf_rotate_config(struct v4l2_ctrl *ctrl)
 {
 	struct mtk_dip_video_device *node =
 		container_of(ctrl->handler,
 			     struct mtk_dip_video_device, ctrl_handler);
 
-	if (ctrl->val != 0 || ctrl->val != 90 ||
-	    ctrl->val != 180 || ctrl->val != 270) {
-		pr_err("Invalid buffer rotation %d", ctrl->val);
-		return;
+	if (node->desc->id != MTK_DIP_VIDEO_NODE_ID_MDP0_CAPTURE) {
+		pr_debug("[%s] doesn't support rotation\n",
+			 node->desc->name);
 	}
-	node->dev_q.rotation = ctrl->val;
+
+	if (ctrl->val != 0 && ctrl->val != 90 &&
+	    ctrl->val != 180 && ctrl->val != 270) {
+		pr_err("Invalid buffer rotation %d", ctrl->val);
+		return -EINVAL;
+	}
+	node->rotation = ctrl->val;
+	return 0;
 }
 
 static int mtk_dip_video_device_s_ctrl(struct v4l2_ctrl *ctrl)
 {
+	int ret = 0;
+
 	switch (ctrl->id) {
 	case V4L2_CID_PRIVATE_SET_BUFFER_USAGE:
 		handle_buf_usage_config(ctrl);
 		break;
 	case V4L2_CID_ROTATE:
-		handle_buf_rotate_config(ctrl);
+		ret = handle_buf_rotate_config(ctrl);
 		break;
 	default:
 			break;
 	}
-	return 0;
+	return ret;
 }
 
 static const struct v4l2_ctrl_ops mtk_dip_video_device_ctrl_ops = {

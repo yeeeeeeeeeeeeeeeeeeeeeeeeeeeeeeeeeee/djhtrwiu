@@ -116,6 +116,14 @@ struct mtk_dip_pipe_job_info {
 	struct list_head list;
 };
 
+struct mtk_dip_crop {
+	struct v4l2_rect	c;
+	struct v4l2_fract	left_subpix;
+	struct v4l2_fract	top_subpix;
+	struct v4l2_fract	width_subpix;
+	struct v4l2_fract	height_subpix;
+};
+
 struct mtk_dip_dev_buffer {
 	struct vb2_v4l2_buffer vbb;
 	struct v4l2_format fmt;
@@ -125,7 +133,11 @@ struct mtk_dip_dev_buffer {
 	dma_addr_t isp_daddr;
 	dma_addr_t scp_daddr;
 	unsigned int buffer_usage;
+	struct mtk_dip_crop crop;
+	struct v4l2_rect compose;
 	int rotation;
+	bool hflip;
+	bool vflip;
 	struct list_head list;
 };
 
@@ -163,7 +175,6 @@ struct mtk_dip_dev_queue {
 	struct mtk_dip_dev_format *dev_fmt;
 	/* Firmware uses buffer_usage to select suitable DMA ports */
 	unsigned int buffer_usage;
-	int rotation;
 };
 
 struct mtk_dip_video_device {
@@ -177,6 +188,9 @@ struct mtk_dip_video_device {
 	int enabled;
 	struct mtk_dip_video_device_desc *desc;
 	atomic_t sequence;
+	struct v4l2_rect crop;
+	struct v4l2_rect compose;
+	int rotation;
 };
 
 struct mtk_dip_pipe {
