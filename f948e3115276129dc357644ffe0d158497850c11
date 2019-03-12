@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ff7e7238_573626ec",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-03-12T11:35:34Z",
+      "side": 1,
+      "message": "this variable no longer exists",
+      "parentUuid": "3f112138_98a01f3f",
+      "range": {
+        "startLine": 328,
+        "startChar": 5,
+        "endLine": 328,
+        "endChar": 18
+      },
+      "revId": "f948e3115276129dc357644ffe0d158497850c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62afb480_07b1a257",
         "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
         "patchSetId": 13
@@ -116,6 +140,30 @@
       "revId": "f948e3115276129dc357644ffe0d158497850c11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b926f495_baee73f1",
+        "filename": "drivers/media/pci/virtio-vdec/virtio_vdec.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-03-12T11:35:34Z",
+      "side": 1,
+      "message": "As we discussed offline, we use both queues asynchronously.\nFor synchronous requests, I introduced struct resp_subscription.",
+      "parentUuid": "c8bc5a43_081b8a2a",
+      "range": {
+        "startLine": 355,
+        "startChar": 0,
+        "endLine": 358,
+        "endChar": 4
+      },
+      "revId": "f948e3115276129dc357644ffe0d158497850c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
