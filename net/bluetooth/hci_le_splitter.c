@@ -82,6 +82,12 @@ static struct device_attribute sysfs_attr;
 static struct miscdevice mdev;
 
 
+#define my_mutex_lock(_m)	do { pr_err("BT**: L 1 %d\n", __LINE__); mutex_lock(_m); pr_err("BT**: L 2 %d\n", __LINE__); } while(0)
+#define my_mutex_unlock(_m)	do { pr_err("BT**: U 1 %d\n", __LINE__); mutex_unlock(_m); pr_err("BT**: U 2 %d\n", __LINE__); } while(0)
+#define my_up(_s)	do { pr_err("BT**: I 1 %d\n", __LINE__); up(_s); pr_err("BT**: I 2 %d\n", __LINE__); } while(0)
+#define my_down(_s)	do { pr_err("BT**: D 1 %d\n", __LINE__); down(_s); pr_err("BT**: D 2 %d\n", __LINE__); } while(0)
+
+
 /* always called with usr_msg_q_lock held */
 static void hci_le_splitter_usr_purge_rx_q(void)
 {
@@ -132,14 +138,14 @@ static bool hci_le_splitter_is_our_dev(struct hci_dev *hdev)
 
 void hci_le_splitter_init_start(struct hci_dev *hdev)
 {
-	mutex_lock(&hci_state_lock);
+	my_mutex_lock(&hci_state_lock);
 
 	if (hci_le_splitter_set_our_dev(hdev))
 		pr_info("HCI splitter inited\n");
 	else
 		pr_info("HCI splitter ignoring dev\n");
 
-	mutex_unlock(&hci_state_lock);
+	my_mutex_unlock(&hci_state_lock);
 }
 
 int hci_le_splitter_init_done(struct hci_dev *hdev)
@@ -157,7 +163,7 @@ static ssize_t hci_le_splitter_read(struct file *file, char __user *userbuf,
 	ssize_t ret;
 
 
-	mutex_lock(&usr_msg_q_lock);
+	my_mutex_lock(&usr_msg_q_lock);
 
 	do {
 		while (!usr_msg_q_len) {
@@ -165,13 +171,13 @@ static ssize_t hci_le_splitter_read(struct file *file, char __user *userbuf,
 				ret = -EAGAIN;
 				goto bailout;
 			}
-			mutex_unlock(&usr_msg_q_lock);
+			my_mutex_unlock(&usr_msg_q_lock);
 			if (wait_event_interruptible(usr_msg_wait_q,
 						     usr_msg_q_len)) {
 				ret = -EINTR;
 				goto bailout_q_unlocked;
 			}
-			mutex_lock(&usr_msg_q_lock);
+			my_mutex_lock(&usr_msg_q_lock);
 		}
 
 		skb = skb_dequeue(&usr_msg_q);
@@ -197,7 +203,7 @@ static ssize_t hci_le_splitter_read(struct file *file, char __user *userbuf,
 		skb_queue_head(&usr_msg_q, skb);
 
 bailout:
-	mutex_unlock(&usr_msg_q_lock);
+	my_mutex_unlock(&usr_msg_q_lock);
 
 bailout_q_unlocked:
 	return ret;
@@ -271,8 +277,8 @@ static ssize_t hci_le_splitter_write(struct file *file,
 	if (pkt_typ == HCI_COMMAND_PKT) {
 
 		/* commands require the semaphore */
-		down(&cmd_sem);
-		mutex_lock(&hci_state_lock);
+		my_down(&cmd_sem);
+		my_mutex_lock(&hci_state_lock);
 
 	} else {
 		/* ACL data is not allowed without credits
@@ -281,8 +287,7 @@ static ssize_t hci_le_splitter_write(struct file *file,
 		u16 acl_hndl = hci_handle(__le16_to_cpu(acl_hdr.handle));
 		struct hci_le_splitter_le_conn *conn;
 
-		
-		mutex_lock(&hci_state_lock);
+		my_mutex_lock(&hci_state_lock);
 		if (max_pkts_in_flight == cur_pkts_in_flight) {
 			kfree_skb(skb);
 			ret = -ENOSPC;
@@ -311,7 +316,7 @@ static ssize_t hci_le_splitter_write(struct file *file,
 		kfree_skb(skb);
 
 		if (pkt_typ == HCI_COMMAND_PKT)
-			up(&cmd_sem);
+			my_up(&cmd_sem);
 
 		ret = -EIO;
 		goto out_unlock;
@@ -320,7 +325,7 @@ static ssize_t hci_le_splitter_write(struct file *file,
 	ret = bytes + sizeof(pkt_typ);
 
 out_unlock:
-	mutex_unlock(&hci_state_lock);
+	my_mutex_unlock(&hci_state_lock);
 	return ret;
 }
 
@@ -331,7 +336,7 @@ static unsigned int hci_le_splitter_poll(struct file *file,
 
 	poll_wait(file, &usr_msg_wait_q, wait);
 
-	mutex_lock(&usr_msg_q_lock);
+	my_mutex_lock(&usr_msg_q_lock);
 	if (usr_msg_q_len)
 		ret |= (POLLIN | POLLRDNORM);
 
@@ -342,7 +347,7 @@ static unsigned int hci_le_splitter_poll(struct file *file,
 	if (max_pkts_in_flight > cur_pkts_in_flight)
 		ret |= (POLLOUT | POLLWRNORM);
 
-	mutex_unlock(&usr_msg_q_lock);
+	my_mutex_unlock(&usr_msg_q_lock);
 	return ret;
 }
 
@@ -353,9 +358,9 @@ static int hci_le_splitter_open(struct inode *inode, struct file *file)
 	if (atomic_cmpxchg(&usr_connected, 0, 1))
 		return -EBUSY;
 
-	mutex_lock(&usr_msg_q_lock);
+	my_mutex_lock(&usr_msg_q_lock);
 	hci_le_splitter_usr_purge_rx_q();
-	mutex_unlock(&usr_msg_q_lock);
+	my_mutex_unlock(&usr_msg_q_lock);
 	hci_le_splitter_usr_queue_reset_message(atomic_read(&chip_ready_for_second_stack) != 0);
 
 	return ret;
@@ -365,7 +370,7 @@ static int hci_le_splitter_release(struct inode *inode, struct file *file)
 {
 	int32_t dev_id = -1;
 
-	mutex_lock(&usr_msg_q_lock);
+	my_mutex_lock(&usr_msg_q_lock);
 	hci_le_splitter_usr_purge_rx_q();
 
 	if (atomic_cmpxchg(&usr_connected, 1, 0)) {
@@ -376,7 +381,7 @@ static int hci_le_splitter_release(struct inode *inode, struct file *file)
 	}
 
 	atomic_set(&chip_ready_for_second_stack, 0);
-	mutex_unlock(&usr_msg_q_lock);
+	my_mutex_unlock(&usr_msg_q_lock);
 
 	if (dev_id >= 0) {
 		int ret;
@@ -394,10 +399,10 @@ static long hci_le_splitter_ioctl(struct file *file, unsigned int cmd, unsigned 
 
 	switch (cmd) {
 	case FIONREAD:		/* if we had multiple readers, this would be bad */
-		mutex_lock(&usr_msg_q_lock);
+		my_mutex_lock(&usr_msg_q_lock);
 		skb = skb_peek(&usr_msg_q);
 		readable_sz = skb ? skb->len + 1 : 0;
-		mutex_unlock(&usr_msg_q_lock);
+		my_mutex_unlock(&usr_msg_q_lock);
 		return put_user(readable_sz, (int __user *)arg);
 
 	default:
@@ -410,7 +415,7 @@ static ssize_t hci_le_splitter_sysfs_enabled_show(struct device *dev,
 {
 	int ret = 0;
 
-	mutex_lock(&hci_state_lock);
+	my_mutex_lock(&hci_state_lock);
 	switch (splitter_enable_state) {
 	case SPLITTER_STATE_NOT_SET:
 		ret = sprintf(buf, "%s\n", "NOT SET");
@@ -422,7 +427,7 @@ static ssize_t hci_le_splitter_sysfs_enabled_show(struct device *dev,
 		ret = sprintf(buf, "%s\n", "ON");
 		break;
 	}
-	mutex_unlock(&hci_state_lock);
+	my_mutex_unlock(&hci_state_lock);
 
 	return ret;
 }
@@ -437,13 +442,13 @@ static ssize_t hci_le_splitter_sysfs_enabled_store(struct device *dev,
 	if (strtobool(buf, &set) < 0)
 		return -EINVAL;
 
-	mutex_lock(&hci_state_lock);
+	my_mutex_lock(&hci_state_lock);
 	if (splitter_enable_state == SPLITTER_STATE_NOT_SET)
 		splitter_enable_state =
 			set ? SPLITTER_STATE_ENABLED : SPLITTER_STATE_DISABLED;
 	else
 		ret = -EPERM;
-	mutex_unlock(&hci_state_lock);
+	my_mutex_unlock(&hci_state_lock);
 
 	return ret;
 }
@@ -474,9 +479,9 @@ static struct device_attribute sysfs_attr =
 
 void hci_le_splitter_deinit(struct hci_dev *hdev)
 {
-	mutex_lock(&hci_state_lock);
+	my_mutex_lock(&hci_state_lock);
 	if (hci_le_splitter_is_our_dev(hdev)) {
-		mutex_lock(&usr_msg_q_lock);
+		my_mutex_lock(&usr_msg_q_lock);
 		cur_dev = NULL;
 		pr_info("HCI splitter unregistered\n");
 
@@ -484,10 +489,10 @@ void hci_le_splitter_deinit(struct hci_dev *hdev)
 		wake_up_interruptible(&usr_msg_wait_q);
 		wake_up_interruptible(&tx_has_room_wait_q);
 		atomic_set(&chip_ready_for_second_stack, 0);
-		mutex_unlock(&usr_msg_q_lock);
+		my_mutex_unlock(&usr_msg_q_lock);
 		hci_le_splitter_usr_queue_reset_message(false);
 	}
-	mutex_unlock(&hci_state_lock);
+	my_mutex_unlock(&hci_state_lock);
 }
 
 void hci_le_splitter_init_fail(struct hci_dev *hdev)
@@ -499,7 +504,7 @@ bool hci_le_splitter_should_allow_bluez_tx(struct hci_dev *hdev, struct sk_buff 
 {
 	bool ret = true, skipsem = true;
 
-	mutex_lock(&hci_state_lock);
+	my_mutex_lock(&hci_state_lock);
 
 	if (hci_le_splitter_is_our_dev(hdev) &&
 	    bt_cb(skb)->pkt_type == HCI_COMMAND_PKT) {
@@ -574,10 +579,10 @@ bool hci_le_splitter_should_allow_bluez_tx(struct hci_dev *hdev, struct sk_buff 
 		}
 	}
 
-	mutex_unlock(&hci_state_lock);
+	my_mutex_unlock(&hci_state_lock);
 
 	if (ret && !skipsem && bt_cb(skb)->pkt_type == HCI_COMMAND_PKT)
-		down(&cmd_sem);
+		my_down(&cmd_sem);
 
 	return ret;
 }
@@ -601,7 +606,7 @@ static bool cid_is_le_conn(u16 cid)
 /* always takes ownership of skb */
 static void hci_le_splitter_enq_packet(struct sk_buff *skb)
 {
-	mutex_lock(&usr_msg_q_lock);
+	my_mutex_lock(&usr_msg_q_lock);
 	if (MAX_RX_QUEUE_SZ - usr_msg_q_len < skb->len) {
 
 		pr_err("enqueue failed - not enough space to enqueue %u bytes over %u\n",
@@ -611,7 +616,7 @@ static void hci_le_splitter_enq_packet(struct sk_buff *skb)
 		usr_msg_q_len += skb->len;
 		skb_queue_tail(&usr_msg_q, skb);
 	}
-	mutex_unlock(&usr_msg_q_lock);
+	my_mutex_unlock(&usr_msg_q_lock);
 
 	/* wake up userspace in either case as we have data */
 	wake_up_interruptible(&usr_msg_wait_q);
@@ -741,7 +746,7 @@ static bool hci_le_splitter_filter_cmd_complete(const struct hci_ev_cmd_complete
 		 */
 		while (!down_trylock(&cmd_sem))
 			;
-		up(&cmd_sem);
+		my_up(&cmd_sem);
 	 } else if (opcode == HCI_OP_READ_LE_HOST_SUPPORTED && !ours) {
 		struct hci_rp_read_le_host_supported *repl =
 			(struct hci_rp_read_le_host_supported *)(evt + 1);
@@ -979,12 +984,12 @@ static bool hci_le_splitter_should_allow_bluez_rx_evt(struct sk_buff *skb)
 		break;
 	case HCI_EV_CMD_COMPLETE:
 		if (cmd_complete->ncmd)
-			up(&cmd_sem);
+			my_up(&cmd_sem);
 		isours = hci_le_splitter_filter_cmd_complete(cmd_complete);
 		break;
 	case HCI_EV_CMD_STATUS:
 		if (cmd_status->ncmd)
-			up(&cmd_sem);
+			my_up(&cmd_sem);
 		isours = hci_le_splitter_filter_cmd_status(cmd_status);
 		break;
 	case HCI_EV_NUM_COMP_PKTS:
@@ -1020,7 +1025,7 @@ bool hci_le_splitter_should_allow_bluez_rx(struct hci_dev *hdev, struct sk_buff 
 	u16 acl_handle, acl_flags;
 	bool ret = true;
 
-	mutex_lock(&hci_state_lock);
+	my_mutex_lock(&hci_state_lock);
 	if (hci_le_splitter_is_our_dev(hdev)) {
 
 		if (splitter_enable_state == SPLITTER_STATE_NOT_SET) {
@@ -1066,7 +1071,7 @@ bool hci_le_splitter_should_allow_bluez_rx(struct hci_dev *hdev, struct sk_buff 
 			break;
 		}
 	}
-	mutex_unlock(&hci_state_lock);
+	my_mutex_unlock(&hci_state_lock);
 
 	return ret;
 }
