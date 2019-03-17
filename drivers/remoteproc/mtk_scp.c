@@ -569,6 +569,7 @@ static int scp_probe(struct platform_device *pdev)
 		dev_err(dev, "unable to allocate remoteproc\n");
 		return -ENOMEM;
 	}
+	rproc->auto_boot = false;
 
 	scp = (struct mtk_scp *)rproc->priv;
 	scp->rproc = rproc;
