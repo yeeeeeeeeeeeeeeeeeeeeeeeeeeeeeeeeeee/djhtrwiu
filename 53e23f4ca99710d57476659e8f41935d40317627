@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "962a3e39_90f344a0",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2019-03-22T00:47:59Z",
+      "side": 1,
+      "message": "why replace PLANE_CTL_ALPHA_DISABLE with 0?",
+      "range": {
+        "startLine": 3551,
+        "startChar": 2,
+        "endLine": 3551,
+        "endChar": 11
+      },
+      "revId": "53e23f4ca99710d57476659e8f41935d40317627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66563245_87016f34",
+        "filename": "drivers/gpu/drm/i915/intel_display.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 3569,
+      "author": {
+        "id": 1000313
+      },
+      "writtenOn": "2019-03-22T00:47:59Z",
+      "side": 1,
+      "message": "why replace PLANE_CTL_ALPHA_DISABLE with 0?",
+      "range": {
+        "startLine": 3569,
+        "startChar": 0,
+        "endLine": 3569,
+        "endChar": 11
+      },
+      "revId": "53e23f4ca99710d57476659e8f41935d40317627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
