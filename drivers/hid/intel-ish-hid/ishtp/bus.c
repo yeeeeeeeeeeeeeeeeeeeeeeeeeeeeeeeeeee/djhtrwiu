@@ -810,7 +810,8 @@ void ishtp_reset_handler(struct ishtp_device *dev)
 	spin_unlock_irqrestore(&dev->rd_msg_spinlock, flags);
 
 	/* Handle ISH FW reset against upper layers */
-	ishtp_bus_remove_all_clients(dev, true);
+	//TODO ishtp_bus_remove_all_clients(dev, true);
+	ishtp_bus_remove_all_clients(dev, false);
 }
 EXPORT_SYMBOL(ishtp_reset_handler);
 
