@@ -266,7 +266,7 @@
 		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
 		assigned-clock-rates = <0>, <24000000>;
 
-		reset-gpios = <&pio 112 1>;
+		reset-gpios = <&pio 111 1>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam0_mclk_on>;
 
@@ -297,19 +297,22 @@
 	clock-frequency = <400000>;
 
 	sensor_sub: sensor_sub {
-		compatible = "ovti,ov2685";
-		reg = <0x3c>;
+		compatible = "ovti,ov02a10";
+		reg = <0x3d>;
 
 		clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
 			<&topckgen CLK_TOP_UNIVP_192M_D8>;
 		clock-names = "xvclk", "freq_mux";
+		clock-frequency = <24000000>;
+		rotation = <180>;
 
 		assigned-clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
 		    <&topckgen CLK_TOP_UNIVP_192M_D8>;
 		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
 		assigned-clock-rates = <0>, <24000000>;
 
-		reset-gpios = <&pio 110 1>;
+		pwdn-gpios = <&pio 107 1>;
+		reset-gpios = <&pio 109 1>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam1_mclk_on>;
 
@@ -318,9 +321,9 @@
 		dovdd-supply = <&mt6358_vcamio_reg>;
 
 		port@0 {
-		   ov2685_core: endpoint {
-		       remote-endpoint = <&ov2685_0>;
-		       data-lanes = <1 3>;
+		   ov02a10_core: endpoint {
+		       remote-endpoint = <&ov02a10_0>;
+		       data-lanes = <1>;
 		   };
 		};
 	};
@@ -428,14 +431,14 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 		port@0 {
-			ov2685_0: endpoint {
-				remote-endpoint = <&ov2685_core>;
+			ov5695_0: endpoint {
+				remote-endpoint = <&ov5695_core>;
 			};
 		};
 
 		port@1 {
-			ov5695_0: endpoint {
-				remote-endpoint = <&ov5695_core>;
+			ov02a10_0: endpoint {
+				remote-endpoint = <&ov02a10_core>;
 			};
 		};
 	};
@@ -577,6 +580,7 @@
 	camera_pins_cam1_mclk_on: cam1@2 {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO100__FUNC_CMMCLK1>;
+			drive-strength = <MTK_DRIVE_4mA>;
 		};
 	};
 
