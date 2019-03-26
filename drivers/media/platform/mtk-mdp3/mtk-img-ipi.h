@@ -23,9 +23,14 @@
 
 #define IMG_MAX_HW_INPUTS	1
 
-#define IMG_MAX_HW_OUTPUTS	2
+#define IMG_MAX_HW_OUTPUTS	4
 
 #define IMG_MAX_PLANES		3
+
+#define IMG_IPI_INIT    1
+#define IMG_IPI_DEINIT  2
+#define IMG_IPI_FRAME   3
+#define IMG_IPI_DEBUG   4
 
 struct img_addr {
 	u64	va;	/* Used by Linux OS access */
@@ -91,7 +96,6 @@ struct img_output {
 
 struct img_ipi_frameparam {
 	u32		index;
-
 	u32		frame_no;
 	u64		timestamp;
 	u8			type;	/* enum mdp_stream_type */
@@ -104,7 +108,13 @@ struct img_ipi_frameparam {
 	struct img_addr		tuning_data;
 	struct img_addr		subfrm_data;
 	struct img_sw_addr	config_data;
+    struct img_sw_addr  self_data;
 	/* u8		pq_data[]; */
+} __attribute__ ((__packed__));
+
+struct img_ipi_param {
+    uint8_t usage;
+    struct img_sw_addr frm_param;
 } __attribute__ ((__packed__));
 
 struct img_frameparam {
