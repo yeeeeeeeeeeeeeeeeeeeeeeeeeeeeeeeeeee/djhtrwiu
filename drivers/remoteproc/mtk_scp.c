@@ -19,7 +19,7 @@
 #include "remoteproc_internal.h"
 
 #define MAX_CODE_SIZE 0x500000
-#define SCP_FW_END 0x7C000
+#define SCP_FW_BASE 0x800
 
 struct platform_device *scp_get_pdev(struct platform_device *pdev)
 {
@@ -82,7 +82,7 @@ static void scp_ipi_handler(struct mtk_scp *scp)
 
 static int scp_ipi_init(struct mtk_scp *scp)
 {
-	size_t send_offset = SCP_FW_END - sizeof(struct share_obj);
+	size_t send_offset = SCP_FW_BASE - sizeof(struct share_obj);
 	size_t recv_offset = send_offset - sizeof(struct share_obj);
 
 	/* Disable SCP to host interrupt */
