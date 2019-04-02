@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b3ba530_0fc75bf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-02T01:15:43Z",
+      "side": 1,
+      "message": "subject line needs a tag. If this is a cherry-pick from upstream, use \"git cherry-pick -x \u003cSHA1\u003e\" and prefix this subject line with UPSTREAM as was done with the other CL.",
+      "revId": "bd968c685bca2e324c0e7655627a7ff0f349932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9441e164_df9aa55f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-02T01:15:43Z",
+      "side": 1,
+      "message": "This SHA1 will be appended to the commit message as part of \"git cherry-pick -x \u003cSHA1\u003e\".",
+      "revId": "bd968c685bca2e324c0e7655627a7ff0f349932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa1d95c_748152bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-02T01:15:43Z",
+      "side": 1,
+      "message": "Line 11 doesn\u0027t need to be listed here - it\u0027s a separate CL.",
+      "revId": "bd968c685bca2e324c0e7655627a7ff0f349932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c3eae45_3573e99c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-02T01:15:43Z",
+      "side": 1,
+      "message": "CQ-DEPEND not needed if uploaded from the same branch. Gerrit knows this one depends on the previous one.",
+      "revId": "bd968c685bca2e324c0e7655627a7ff0f349932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4291283_87994a0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-02T01:15:43Z",
+      "side": 1,
+      "message": "Please document what issue this fixes: a bug is strongly preferred. A link to a public discussion is acceptable.",
+      "revId": "bd968c685bca2e324c0e7655627a7ff0f349932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "578f4355_6af550fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-02T01:15:43Z",
+      "side": 1,
+      "message": "If \"verify\" means \"run this command\", please list the command so I (or anyone else) can actually confirm the same output when testing this change.",
+      "revId": "bd968c685bca2e324c0e7655627a7ff0f349932b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
