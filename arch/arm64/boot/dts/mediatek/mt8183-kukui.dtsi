@@ -126,6 +126,7 @@
 		pinctrl-0 = <&aud_pins_default>;
 		pinctrl-1 = <&aud_pins_tdm_out_on>;
 		pinctrl-2 = <&aud_pins_tdm_out_off>;
+		mediatek,ec-codec = <&ec_codec>;
 		status = "okay";
 	};
 
