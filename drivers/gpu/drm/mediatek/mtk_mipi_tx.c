@@ -45,7 +45,7 @@ void mtk_mipi_tx_update_bits(struct mtk_mipi_tx *mipi_tx, u32 offset,
 long mtk_mipi_tx_pll_round_rate(struct clk_hw *hw, unsigned long rate,
 				unsigned long *prate)
 {
-	return clamp_val(rate, 50000000, 1250000000);
+	return clamp_val(rate, 50000000, 1600000000);
 }
 
 int mtk_mipi_tx_pll_set_rate(struct clk_hw *hw, unsigned long rate,
