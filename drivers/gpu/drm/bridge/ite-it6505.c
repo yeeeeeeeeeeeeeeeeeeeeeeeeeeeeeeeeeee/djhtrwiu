@@ -2633,37 +2633,6 @@ static int it6505_remove(struct i2c_client *client)
 	return 0;
 }
 
-static int __init it6505_init(void)
-{
-	int err;
-	dev_t dev = 0;
-
-	DRM_DEBUG_DRIVER("start %s", __func__);
-	/* Register the device class */
-	err = class_register(&it6505_class_file);
-	err = alloc_chrdev_region(&dev, 0, IT6505_MAX_DEV, IT6505_DEVICE_NAME);
-	it6505_major_num = MAJOR(dev);
-	if (err < 0) {
-		DRM_DEBUG_DRIVER("alloc_chrdev_region() fail!");
-		goto failed_chrdevreg;
-	}
-
-	DRM_DEBUG_DRIVER("end %s", __func__);
-	return 0;
-
-failed_chrdevreg:
-	class_unregister(&it6505_class_file);
-	return err;
-}
-
-static void __exit it6505_exit(void)
-{
-	DRM_DEBUG_DRIVER("start %s", __func__);
-	unregister_chrdev(it6505_major_num, IT6505_DEVICE_NAME);
-	class_unregister(&it6505_class_file);
-	DRM_DEBUG_DRIVER("end %s", __func__);
-}
-
 static const struct i2c_device_id it6505_id[] = {
 	{ "it6505", 0 },
 	{ }
@@ -2687,7 +2656,39 @@ struct i2c_driver it6505_i2c_driver = {
 	.id_table = it6505_id,
 };
 
-module_i2c_driver(it6505_i2c_driver);
+static int __init it6505_init(void)
+{
+	int err;
+	dev_t dev = 0;
+
+	DRM_DEBUG_DRIVER("start %s", __func__);
+	/* Register the device class */
+	err = class_register(&it6505_class_file);
+	err = alloc_chrdev_region(&dev, 0, IT6505_MAX_DEV, IT6505_DEVICE_NAME);
+	it6505_major_num = MAJOR(dev);
+	if (err < 0) {
+		DRM_DEBUG_DRIVER("alloc_chrdev_region() fail!");
+		goto failed_chrdevreg;
+	}
+	i2c_add_driver(&it6505_i2c_driver);
+
+	DRM_DEBUG_DRIVER("end %s", __func__);
+	return 0;
+
+failed_chrdevreg:
+	class_unregister(&it6505_class_file);
+	return err;
+}
+
+static void __exit it6505_exit(void)
+{
+	DRM_DEBUG_DRIVER("start %s", __func__);
+	i2c_del_driver(&it6505_i2c_driver);
+	unregister_chrdev(it6505_major_num, IT6505_DEVICE_NAME);
+	class_unregister(&it6505_class_file);
+	DRM_DEBUG_DRIVER("end %s", __func__);
+}
+
 module_init(it6505_init);
 module_exit(it6505_exit);
 
