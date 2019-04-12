@@ -456,6 +456,9 @@ void __init arm64_memblock_init(void)
 		}
 	}
 
+	pr_err("%s memstart_addr=%px pa_text=%px _text=%px", __func__,
+		memstart_addr, __pa_symbol(_text), _text);
+
 	/*
 	 * Register the kernel text, kernel data, initrd, and initial
 	 * pagetables with memblock.

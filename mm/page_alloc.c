@@ -381,11 +381,20 @@ static inline bool update_defer_init(pg_data_t *pgdat,
 }
 #endif
 
+static int early_boot = 1;
+
 /* Return a pointer to the bitmap storing bits affecting a block of pages */
 static inline unsigned long *get_pageblock_bitmap(struct page *page,
 							unsigned long pfn)
 {
 #ifdef CONFIG_SPARSEMEM
+	if (early_boot && pfn >= 0x13e000 && pfn < 0x140000) {
+		unsigned long nr;
+		pr_err("%s pfn=%lx section=%px pfn_to_phys=%lx", __func__, pfn, __pfn_to_section(pfn), __pfn_to_phys(pfn));
+		nr = pfn_to_section_nr(pfn);
+		pr_err("nr=%lx, mem_section=%px, SECTION_NR_TO_ROOT(nr)=%ld, mem_section[SECTION_NR_TO_ROOT(nr)]=%px",
+			nr, mem_section, SECTION_NR_TO_ROOT(nr), mem_section[SECTION_NR_TO_ROOT(nr)]);
+	}
 	return __pfn_to_section(pfn)->pageblock_flags;
 #else
 	return page_zone(page)->pageblock_flags;
@@ -5519,7 +5528,7 @@ void __meminit memmap_init_zone(unsigned long size, int nid, unsigned long zone,
 	 */
 	if (altmap && start_pfn == altmap->base_pfn)
 		start_pfn += altmap->reserve;
-
+	pr_err("%s size=%lx nid=%d zone=%ld start=%lx end=%lx\n", __func__, size, nid, zone, start_pfn, end_pfn);
 	for (pfn = start_pfn; pfn < end_pfn; pfn++) {
 		/*
 		 * There can be holes in boot-time mem_map[]s handed to this
@@ -6376,6 +6385,8 @@ static void __init free_area_init_core(struct pglist_data *pgdat)
 		init_currently_empty_zone(zone, zone_start_pfn, size);
 		memmap_init(size, nid, j, zone_start_pfn);
 	}
+
+	early_boot = 0;
 }
 
 #ifdef CONFIG_FLAT_NODE_MEM_MAP
