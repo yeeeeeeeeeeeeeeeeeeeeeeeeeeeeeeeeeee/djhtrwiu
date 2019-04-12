@@ -628,8 +628,9 @@ int chromiumos_security_task_fix_setuid(struct cred *new,
 		 */
 		if (!uid_eq(old->uid, new->uid) &&
 			!uid_eq(old->euid, new->uid)) {
-			return chromiumos_check_uid_transition(old->uid,
-								new->uid);
+			if (chromiumos_check_uid_transition(old->uid,
+								new->uid))
+				return -EPERM;
 		}
 		/*
 		 * Users for which setuid restrictions exist can only set the
@@ -640,8 +641,9 @@ int chromiumos_security_task_fix_setuid(struct cred *new,
 		if (!uid_eq(old->uid, new->euid) &&
 			!uid_eq(old->euid, new->euid) &&
 			!uid_eq(old->suid, new->euid)) {
-			return chromiumos_check_uid_transition(old->euid,
-								new->euid);
+			if (chromiumos_check_uid_transition(old->euid,
+								new->euid))
+				return -EPERM;
 		}
 		break;
 	case LSM_SETID_ID:
@@ -651,12 +653,14 @@ int chromiumos_security_task_fix_setuid(struct cred *new,
 		 * policy allows the transition.
 		 */
 		if (!uid_eq(old->uid, new->uid)) {
-			return chromiumos_check_uid_transition(old->uid,
-								new->uid);
+			if (chromiumos_check_uid_transition(old->uid,
+								new->uid))
+				return -EPERM;
 		}
 		if (!uid_eq(old->suid, new->suid)) {
-			return chromiumos_check_uid_transition(old->suid,
-								new->suid);
+			if (chromiumos_check_uid_transition(old->suid,
+								new->suid))
+				return -EPERM;
 		}
 		break;
 	case LSM_SETID_RES:
@@ -670,20 +674,23 @@ int chromiumos_security_task_fix_setuid(struct cred *new,
 		if (!uid_eq(new->uid, old->uid) &&
 			!uid_eq(new->uid, old->euid) &&
 			!uid_eq(new->uid, old->suid)) {
-			return chromiumos_check_uid_transition(old->uid,
-								new->uid);
+			if (chromiumos_check_uid_transition(old->uid,
+								new->uid))
+				return -EPERM;
 		}
 		if (!uid_eq(new->euid, old->uid) &&
 			!uid_eq(new->euid, old->euid) &&
 			!uid_eq(new->euid, old->suid)) {
-			return chromiumos_check_uid_transition(old->euid,
-								new->euid);
+			if (chromiumos_check_uid_transition(old->euid,
+								new->euid))
+				return -EPERM;
 		}
 		if (!uid_eq(new->suid, old->uid) &&
 			!uid_eq(new->suid, old->euid) &&
 			!uid_eq(new->suid, old->suid)) {
-			return chromiumos_check_uid_transition(old->suid,
-								new->suid);
+			if (chromiumos_check_uid_transition(old->suid,
+								new->suid))
+				return -EPERM;
 		}
 		break;
 	case LSM_SETID_FS:
