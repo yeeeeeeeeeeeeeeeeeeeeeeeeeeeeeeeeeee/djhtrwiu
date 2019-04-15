@@ -57,6 +57,18 @@ static struct snd_soc_dai_driver mtk_dai_wov_driver[] = {
 		},
 		.ops = &mtk_dai_wov_ops,
 	},
+	{
+		.name = "WoV Dual",
+		.id = MT8183_DAI_WOV_DUAL,
+		.capture = {
+			.stream_name = "WoV Dual Capture",
+			.channels_min = 2,
+			.channels_max = 2,
+			.rates = SNDRV_PCM_RATE_48000,
+			.formats = SNDRV_PCM_FMTBIT_S16_LE,
+		},
+		.ops = &mtk_dai_wov_ops,
+	},
 };
 
 int mt8183_dai_wov_register(struct mtk_base_afe *afe)
