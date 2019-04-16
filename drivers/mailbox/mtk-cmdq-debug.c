@@ -579,4 +579,32 @@ void cmdq_debug_buf_dump_work(struct work_struct *work_item)
 }
 EXPORT_SYMBOL(cmdq_debug_buf_dump_work);
 
+void cmdq_dump_buf(struct cmdq_pkt *pkt)
+{
+	struct cmdq_instruction *cmdq_inst = (struct cmdq_instruction *)pkt->va_base;
+	u32 i, offset = 0;
+
+	pr_err("%s task start ----------\n", __func__);
+	for (i = 0; i < pkt->cmd_buf_size/8; i++) {
+		printk("cmd = %lx \n", cmdq_inst[i]);
+		switch (cmdq_inst[i].op) {
+		case CMDQ_CODE_WRITE:
+			cmdq_buf_print_write(NULL, offset, &cmdq_inst[i]);
+			break;
+		case CMDQ_CODE_WFE:
+			cmdq_buf_print_wfe(NULL, offset, &cmdq_inst[i]);
+			break;
+		case CMDQ_CODE_MASK:
+			cmdq_buf_print_mask(NULL, offset, &cmdq_inst[i]);
+			break;
+		default:
+			cmdq_buf_print_misc(NULL, offset, &cmdq_inst[i]);
+			break;
+		}
+		offset += CMDQ_INST_SIZE;
+	}
+	pr_err("%s task end ----------\n", __func__);
+}
+EXPORT_SYMBOL(cmdq_dump_buf);
+
 MODULE_LICENSE("GPL v2");

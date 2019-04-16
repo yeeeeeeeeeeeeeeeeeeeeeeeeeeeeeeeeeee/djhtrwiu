@@ -1434,6 +1434,7 @@
 		mmsys: syscon@14000000 {
 			compatible = "mediatek,mt8183-mmsys", "syscon";
 			reg = <0 0x14000000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
 			#clock-cells = <1>;
 		};
 
@@ -1441,6 +1442,7 @@
 			compatible = "mediatek,mt8183-mdp-dl";
 			mediatek,mdp-id = <0>;
 			reg = <0 0x14000000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
 			clocks = <&mmsys CLK_MM_MDP_DL_TXCK>,
 				<&mmsys CLK_MM_MDP_DL_RX>;
 		};
@@ -1449,6 +1451,7 @@
 			compatible = "mediatek,mt8183-mdp-dl";
 			mediatek,mdp-id = <1>;
 			reg = <0 0x14000000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
 			clocks = <&mmsys CLK_MM_IPU_DL_TXCK>,
 				<&mmsys CLK_MM_IPU_DL_RX>;
 		};
@@ -1460,10 +1463,10 @@
 			mediatek,scp = <&scp>;
 			mediatek,mdp-id = <0>;
 			reg = <0 0x14001000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x1000 0x1000>;
 			power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
 			clocks = <&mmsys CLK_MM_MDP_RDMA0>,
 				<&mmsys CLK_MM_MDP_RSZ1>;
-			iommus = <&iommu M4U_PORT_MDP_RDMA0>;
 			mediatek,larb = <&larb0>;
 			mediatek,mmsys = <&mmsys>;
 			mediatek,mm-mutex = <&mutex>;
@@ -1481,7 +1484,7 @@
 				<&gce 0x14010000 SUBSYS_1401XXXX>,
 				<&gce 0x14020000 SUBSYS_1402XXXX>,
 				<&gce 0x15020000 SUBSYS_1502XXXX>;
-			gce-event-names = "rdma0_sof",
+			mediatek,gce-event-names = "rdma0_sof",
 				"rsz0_sof",
 				"rsz1_sof",
 				"tdshp0_sof",
@@ -1507,7 +1510,7 @@
 				"isp_p2_14_done",
 				"wpe_done",
 				"wpe_b_done";
-			gce-events = <&gce CMDQ_EVENT_MDP_RDMA0_SOF>,
+			mediatek,gce-events = <&gce CMDQ_EVENT_MDP_RDMA0_SOF>,
 				<&gce CMDQ_EVENT_MDP_RSZ0_SOF>,
 				<&gce CMDQ_EVENT_MDP_RSZ1_SOF>,
 				<&gce CMDQ_EVENT_MDP_TDSHP_SOF>,
@@ -1539,6 +1542,7 @@
 			compatible = "mediatek,mt8183-mdp-imgi";
 			mediatek,mdp-id = <0>;
 			reg = <0 0x15020000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1502XXXX 0 0x1000>;
 		};
 
 		mdp_img2o@15020000 {
@@ -1550,6 +1554,7 @@
 			compatible = "mediatek,mt8183-mdp-rsz";
 			mediatek,mdp-id = <0>;
 			reg = <0 0x14003000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x3000 0x1000>;
 			clocks = <&mmsys CLK_MM_MDP_RSZ0>;
 		};
 
@@ -1557,6 +1562,7 @@
 			compatible = "mediatek,mt8183-mdp-rsz";
 			mediatek,mdp-id = <1>;
 			reg = <0 0x14004000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x4000 0x1000>;
 			clocks = <&mmsys CLK_MM_MDP_RSZ1>;
 		};
 
@@ -1564,8 +1570,8 @@
 			compatible = "mediatek,mt8183-mdp-wrot";
 			mediatek,mdp-id = <0>;
 			reg = <0 0x14005000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x5000 0x1000>;
 			clocks = <&mmsys CLK_MM_MDP_WROT0>;
-			iommus = <&iommu M4U_PORT_MDP_WROT0>;
 			mediatek,larb = <&larb0>;
 		};
 
@@ -1578,8 +1584,8 @@
 			compatible = "mediatek,mt8183-mdp-wdma";
 			mediatek,mdp-id = <0>;
 			reg = <0 0x14006000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x6000 0x1000>;
 			clocks = <&mmsys CLK_MM_MDP_WDMA0>;
-			iommus = <&iommu M4U_PORT_MDP_WDMA0>;
 			mediatek,larb = <&larb0>;
 		};
 
@@ -1705,6 +1711,7 @@
 		mutex: mutex@14016000 {
 			compatible = "mediatek,mt8183-disp-mutex";
 			reg = <0 0x14016000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1401XXXX 0x6000 0x1000>;
 			interrupts = <GIC_SPI 217 IRQ_TYPE_LEVEL_LOW>;
 			power-domains = <&scpsys MT8183_POWER_DOMAIN_DISP>;
 		};
@@ -1734,6 +1741,7 @@
 			compatible = "mediatek,mt8183-mdp-ccorr";
 			mediatek,mdp-id = <0>;
 			reg = <0 0x1401c000 0 0x1000>;
+			mediatek,gce-client-reg = <&gce SUBSYS_1401XXXX 0xc000 0x1000>;
 			clocks = <&mmsys CLK_MM_MDP_CCORR>;
 		};
 

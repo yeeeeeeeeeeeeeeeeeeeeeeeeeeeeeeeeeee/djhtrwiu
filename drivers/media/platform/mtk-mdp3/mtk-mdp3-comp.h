@@ -128,6 +128,7 @@ struct mdp_comp {
 	/* struct device_node	*dev_node; */
 	void __iomem		*regs;
 	phys_addr_t		reg_base;
+	u8			subsys_id;
 	struct clk		*clks[2];
 	struct device		*larb_dev;
 	enum mdp_comp_type	type;

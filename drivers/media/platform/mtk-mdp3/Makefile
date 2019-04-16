@@ -12,4 +12,5 @@ mtk-mdp3-y += mtk-mdp3-ut.o
 obj-$(CONFIG_VIDEO_MEDIATEK_MDP3) += mtk-mdp3.o
 
 ccflags-y += -I$(srctree)/drivers/media/platform/mtk-vpu
+ccflags-y += -I$(srctree)/drivers/mailbox
 

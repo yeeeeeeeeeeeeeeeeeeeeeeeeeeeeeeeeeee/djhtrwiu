@@ -46,7 +46,6 @@ struct mdp_dev {
 	struct mutex		vpu_lock;
 	s32			vpu_count;
 	u32			id_count;
-	struct cmdq_base	*cmdq_base;
 	struct cmdq_client	*cmdq_clt;
 
 	struct v4l2_device	v4l2_dev;

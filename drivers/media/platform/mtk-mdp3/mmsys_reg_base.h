@@ -8,11 +8,11 @@
 #ifndef __MMSYS_REG_BASE_H__
 #define __MMSYS_REG_BASE_H__
 
-#define MM_REG_WRITE_MASK(cmd, base, ofst, val, mask, ...) \
-	cmdq_pkt_write_mask(cmd->pkt, cmd->clt_base, \
+#define MM_REG_WRITE_MASK(cmd, id, base, ofst, val, mask, ...) \
+	cmdq_pkt_write_mask(cmd->pkt, id, \
 		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
-#define MM_REG_WRITE(cmd, base, ofst, val, mask, ...) \
-	MM_REG_WRITE_MASK(cmd, base, ofst, val, \
+#define MM_REG_WRITE(cmd, id, base, ofst, val, mask, ...) \
+	MM_REG_WRITE_MASK(cmd, id, base, ofst, val, \
 		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \
 			(0xffffffff) : (mask), ##__VA_ARGS__)
 
@@ -28,11 +28,11 @@
 #define MM_REG_SET_EVENT(cmd, evt) \
 	cmdq_pkt_set_event(cmd->pkt, cmd->event[(evt)])
 
-#define MM_REG_POLL_MASK(cmd, base, ofst, val, mask, ...) \
-	cmdq_pkt_poll(cmd->pkt, cmd->clt_base, \
+#define MM_REG_POLL_MASK(cmd, id, base, ofst, val, mask, ...) \
+	cmdq_pkt_poll(cmd->pkt, id, \
 		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
-#define MM_REG_POLL(cmd, base, ofst, val, mask, ...) \
-	MM_REG_POLL_MASK(cmd, base, ofst, val, \
+#define MM_REG_POLL(cmd, id, base, ofst, val, mask, ...) \
+	MM_REG_POLL_MASK(cmd, id, base, ofst, val, \
 		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \
 			(0xffffffff) : (mask), ##__VA_ARGS__)
 

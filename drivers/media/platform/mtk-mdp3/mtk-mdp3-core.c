@@ -165,7 +165,6 @@ static int mdp_probe(struct platform_device *pdev)
 	mdp->vpu_count = 0;
 	mdp->id_count = 0;
 
-	mdp->cmdq_base = cmdq_register_device(dev);
 	mdp->cmdq_clt = cmdq_mbox_create(dev, 0, 1200);
 	if (IS_ERR(mdp->cmdq_clt))
 		goto err_mbox_create;

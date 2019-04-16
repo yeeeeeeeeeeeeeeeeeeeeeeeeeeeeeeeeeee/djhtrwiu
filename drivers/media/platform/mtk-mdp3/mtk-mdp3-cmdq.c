@@ -14,6 +14,7 @@
  */
 
 #include <linux/platform_device.h>
+#include "mtk-cmdq-debug.h"
 #include "mtk-mdp3-cmdq.h"
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
@@ -70,6 +71,7 @@ int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 	u32 mutex_sof = 0;
 	int mdp_color = 0;
 	int index;
+	u8 subsys_id = path->mdp_dev->mm_mutex.subsys_id;
 
 	/* Default value */
 	memset(subfrm, 0, sizeof(*subfrm));
@@ -152,9 +154,9 @@ int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 
 	if (subfrm->mutex_mod) {
 		/* Set mutex modules */
-		MM_REG_WRITE(cmd, mm_mutex, MM_MUTEX_MOD,
+		MM_REG_WRITE(cmd, subsys_id, mm_mutex, MM_MUTEX_MOD,
 			     subfrm->mutex_mod, 0x07FFFFFF);
-		MM_REG_WRITE(cmd, mm_mutex, MM_MUTEX_SOF,
+		MM_REG_WRITE(cmd, subsys_id, mm_mutex, MM_MUTEX_SOF,
 			     mutex_sof, 0x00000007);
 	}
 	return 0;
@@ -165,6 +167,7 @@ int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 {
 	phys_addr_t mm_mutex = path->mdp_dev->mm_mutex.reg_base;
 	s32 mutex_id = subfrm->mutex_id;
+	u8 subsys_id = path->mdp_dev->mm_mutex.subsys_id;
 
 	if (-1 == mutex_id) {
 		mdp_err("Incorrect mutex id");
@@ -208,7 +211,8 @@ int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		}
 
 		/* Enable the mutex */
-		MM_REG_WRITE(cmd, mm_mutex, MM_MUTEX_EN, 0x1, 0x00000001);
+		MM_REG_WRITE(cmd, subsys_id, mm_mutex, MM_MUTEX_EN, 0x1,
+			     0x00000001);
 
 		/* Wait SOF events and clear mutex modules (optional) */
 		for (index = 0; index < subfrm->num_sofs; index++) {
@@ -249,6 +253,7 @@ static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
 	struct mdp_comp_ctx *ctx;
 	phys_addr_t mmsys = path->mdp_dev->mmsys.reg_base;
 	int index, ret;
+	u8 subsys_id = path->mdp_dev->mm_mutex.subsys_id;
 
 	/* Acquire components */
 	ret = mdp_path_subfrm_require(&subfrm, path, cmd, count);
@@ -257,7 +262,8 @@ static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
 	/* Enable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
-		MM_REG_WRITE_MASK(cmd, mmsys, set->reg, set->value, 0xFFFFFFFF);
+		MM_REG_WRITE_MASK(cmd, subsys_id, mmsys, set->reg, set->value,
+				  0xFFFFFFFF);
 	}
 	/* Config sub-frame information */
 	for (index = (config->num_components - 1); index >= 0; index--) {
@@ -291,7 +297,8 @@ static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
 	/* Disable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
-		MM_REG_WRITE_MASK(cmd, mmsys, set->reg, 0, 0xFFFFFFFF);
+		MM_REG_WRITE_MASK(cmd, subsys_id, mmsys, set->reg, 0,
+				  0xFFFFFFFF);
 	}
 	return 0;
 }
@@ -384,7 +391,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	cmd.pkt = cmdq_pkt_create(mdp->cmdq_clt, SZ_16K);
 	if (IS_ERR(cmd.pkt))
 		return PTR_ERR(cmd.pkt);
-	cmd.clt_base = mdp->cmdq_base;
 	cmd.event = &mdp->event[0];
 
 	path.mdp_dev = mdp;
@@ -404,7 +410,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	if (ret)
 		return ret;
 #ifdef MDP_UT
-	/* cmdq_pkt_dump_buf(cmd.pkt, 0); */
+	cmdq_dump_buf(cmd.pkt);
 #endif
 
 	// TODO: engine conflict dispatch

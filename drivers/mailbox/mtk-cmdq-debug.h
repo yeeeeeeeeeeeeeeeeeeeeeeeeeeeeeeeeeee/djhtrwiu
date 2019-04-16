@@ -7,6 +7,8 @@
 #ifndef MTK_CMDQ_DEBUG_H
 #define MTK_CMDQ_DEBUG_H
 
+#include <linux/mailbox/mtk-cmdq-mailbox.h>
+
 struct cmdq_buf_dump {
 	struct device		*dev; /* device of cmdq controller */
 	struct work_struct	dump_work;
@@ -17,5 +19,6 @@ struct cmdq_buf_dump {
 };
 
 void cmdq_debug_buf_dump_work(struct work_struct *work_item);
+void cmdq_dump_buf(struct cmdq_pkt *pkt);
 
 #endif /* MTK_CMDQ_DEBUG_H */
