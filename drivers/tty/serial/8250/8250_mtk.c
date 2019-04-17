@@ -29,6 +29,7 @@
 #include <linux/tty.h>
 #include <linux/tty_flip.h>
 #include <linux/delay.h>
+#include <linux/pinctrl/consumer.h>
 
 #include "8250.h"
 
@@ -310,6 +311,7 @@ static int __maybe_unused mtk8250_runtime_suspend(struct device *dev)
 		clk_disable_unprepare(data->bus_clk);
 		data->clk_count--;
 	}
+	pinctrl_pm_select_sleep_state(dev);
 
 	return 0;
 }
@@ -329,6 +331,7 @@ static int __maybe_unused mtk8250_runtime_resume(struct device *dev)
 		}
 		data->clk_count++;
 	}
+	pinctrl_pm_select_default_state(dev);
 
 	return 0;
 }
@@ -493,6 +496,8 @@ int mtk8250_request_to_sleep(void)
 			}
 			udelay(10);
 		}
+
+		pinctrl_pm_select_sleep_state(up->port.dev);
 	}
 
 	return 0;
@@ -534,6 +539,8 @@ int mtk8250_request_to_wakeup(void)
 			}
 			udelay(10);
 		}
+
+		pinctrl_pm_select_default_state(up->port.dev);
 	}
 
 	return 0;
@@ -659,6 +666,7 @@ static int __maybe_unused mtk8250_suspend(struct device *dev)
 	if (uart_console(&up->port) == 1)
 		mtk8250_save_dev(dev);
 	serial8250_suspend_port(data->line);
+	pinctrl_pm_select_sleep_state(dev);
 
 	return 0;
 }
@@ -668,6 +676,7 @@ static int __maybe_unused mtk8250_resume(struct device *dev)
 	struct mtk8250_data *data = dev_get_drvdata(dev);
 
 	serial8250_resume_port(data->line);
+	pinctrl_pm_select_default_state(dev);
 
 	return 0;
 }
