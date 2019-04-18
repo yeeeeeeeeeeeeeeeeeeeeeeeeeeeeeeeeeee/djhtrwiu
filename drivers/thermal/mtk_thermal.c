@@ -792,8 +792,7 @@ static void mtk_thermal_init_bank(struct mtk_thermal *mt, int num,
 		       mt->thermal_base +
 		       conf->adcpnp[conf->bank_data[num].sensors[i]]);
 
-	writel((1 << conf->bank_data[num].num_sensors) - 1,
-	       controller_base + TEMP_MONCTL0);
+	writel(0xf, controller_base + TEMP_MONCTL0);
 
 	writel(TEMP_ADCWRITECTRL_ADC_PNP_WRITE |
 	       TEMP_ADCWRITECTRL_ADC_MUX_WRITE,
