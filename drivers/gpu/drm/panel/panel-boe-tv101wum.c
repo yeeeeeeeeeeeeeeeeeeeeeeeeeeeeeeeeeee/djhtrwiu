@@ -540,6 +540,8 @@ static int boe_ft_panel_prepare(struct drm_panel *panel)
 		goto poweroff;
 	}
 
+	mipi_dsi_dcs_set_display_brightness(boe_hx->dsi, 0x00ff);
+
 	boe_hx->prepared = true;
 
 	return 0;
