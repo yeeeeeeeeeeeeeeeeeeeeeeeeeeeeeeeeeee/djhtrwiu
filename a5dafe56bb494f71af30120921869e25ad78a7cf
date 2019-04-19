@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4fc87de_fe144d37",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-19T12:04:53Z",
+      "side": 1,
+      "message": "Depends on how you define rxwakeup-gpios, but maybe this is not necessary.\n\n(btw, you\u0027ll need to update dt-bindings in Documentation)",
+      "range": {
+        "startLine": 860,
+        "startChar": 0,
+        "endLine": 860,
+        "endChar": 15
+      },
+      "revId": "a5dafe56bb494f71af30120921869e25ad78a7cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
