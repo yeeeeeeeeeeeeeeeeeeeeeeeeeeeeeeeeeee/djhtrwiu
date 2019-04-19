@@ -223,12 +223,3 @@
 	status = "disabled";
 };
 
-/* Touch reset pin is active-high on rev1. */
-&touchscreen {
-	reset-gpios = <&pio 156 0>;
-};
-
-&touch_pin_reset {
-	/delete-property/ output-low;
-	output-high;
-};

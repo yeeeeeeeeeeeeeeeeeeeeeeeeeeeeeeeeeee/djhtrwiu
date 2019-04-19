@@ -65,8 +65,8 @@ MODULE_PARM_DESC(debug, "print a lot of debug information");
 
 #define i2c_hid_dbg(ihid, fmt, arg...)					  \
 do {									  \
-	if (debug)							  \
-		dev_printk(KERN_DEBUG, &(ihid)->client->dev, fmt, ##arg); \
+	if (1)							  \
+		dev_printk(KERN_ERR, &(ihid)->client->dev, fmt, ##arg); \
 } while (0)
 
 struct i2c_hid_desc {
@@ -482,6 +482,7 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
 		size = ihid->bufsize;
 
 	ret = i2c_master_recv(ihid->client, ihid->inbuf, size);
+	pr_err("mxd i2c_hid_get_input ret = %d\n", ret);
 	if (ret != size) {
 		if (ret < 0)
 			return;
@@ -492,11 +493,12 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
 	}
 
 	ret_size = ihid->inbuf[0] | ihid->inbuf[1] << 8;
-
+	pr_err("mxd ret_size = %d\n", ret_size);
 	if (!ret_size) {
 		/* host or device initiated RESET completed */
 		if (test_and_clear_bit(I2C_HID_RESET_PENDING, &ihid->flags))
 			wake_up(&ihid->wait);
+		pr_err("mxd i2c_hid_get_input flags= %d\n", ihid->flags);
 		return;
 	}
 
@@ -511,7 +513,7 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
 	if (test_bit(I2C_HID_STARTED, &ihid->flags))
 		hid_input_report(ihid->hid, HID_INPUT_REPORT, ihid->inbuf + 2,
 				ret_size - 2, 1);
-
+	pr_err("mxd i2c_hid_get_input\n");
 	return;
 }
 
@@ -519,9 +521,10 @@ static irqreturn_t i2c_hid_irq(int irq, void *dev_id)
 {
 	struct i2c_hid *ihid = dev_id;
 
-	if (test_bit(I2C_HID_READ_PENDING, &ihid->flags))
+	if (test_bit(I2C_HID_READ_PENDING, &ihid->flags)) {
+		pr_err("mxd flags = %d\n", ihid->flags);
 		return IRQ_HANDLED;
-
+	}
 	i2c_hid_get_input(ihid);
 
 	return IRQ_HANDLED;
@@ -832,7 +835,7 @@ static int i2c_hid_init_irq(struct i2c_client *client)
 	ret = request_threaded_irq(client->irq, NULL, i2c_hid_irq,
 				   irqflags | IRQF_ONESHOT, client->name, ihid);
 	if (ret < 0) {
-		dev_warn(&client->dev,
+		dev_err(&client->dev,
 			"Could not register for %s interrupt, irq = %d,"
 			" ret = %d\n",
 			client->name, client->irq, ret);
@@ -1002,6 +1005,7 @@ static int i2c_hid_probe(struct i2c_client *client,
 	struct hid_device *hid;
 	__u16 hidRegister;
 	struct i2c_hid_platform_data *platform_data = client->dev.platform_data;
+	int i = 0;
 
 	dbg_hid("HID probe called for i2c 0x%02x\n", client->addr);
 
@@ -1078,12 +1082,16 @@ static int i2c_hid_probe(struct i2c_client *client,
 	pm_runtime_enable(&client->dev);
 	device_enable_async_suspend(&client->dev);
 
+	for (i = 0;i < 100;i ++) {
 	/* Make sure there is something at this address */
 	ret = i2c_smbus_read_byte(client);
+	pr_err("mxd probe ret = %d\n", ret);
 	if (ret < 0) {
 		dev_dbg(&client->dev, "nothing at this address: %d\n", ret);
 		ret = -ENXIO;
-		goto err_pm;
+		//goto err_pm;
+	}
+	msleep(500);
 	}
 
 	ret = i2c_hid_fetch_hid_descriptor(ihid);

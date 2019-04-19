@@ -189,17 +189,6 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	touchscreen: touchscreen@10 {
-		compatible = "elan,ekth3500";
-		reg = <0x10>;
-		interrupt-parent = <&pio>;
-		interrupts = <155 IRQ_TYPE_LEVEL_LOW>;
-		int-gpio = <&pio 155 0>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&touch_default>;
-
-		reset-gpios = <&pio 156 1>;
-	};
 };
 
 &i2c1 {
