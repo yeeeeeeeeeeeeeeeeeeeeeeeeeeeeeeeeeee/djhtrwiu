@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06ab3ca1_f0761465",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-19T12:02:03Z",
+      "side": 1,
+      "message": "This should be done in the _probe_of function (then you can keep the gpio_desc in mtk8250_data, probably).",
+      "revId": "01383e4bf00490bd1400d5a2d83c9ea0e2b019a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a6b1f5c_f80fdab0",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-19T12:02:03Z",
+      "side": 1,
+      "message": "Or just store that irq in the struct",
+      "revId": "01383e4bf00490bd1400d5a2d83c9ea0e2b019a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
