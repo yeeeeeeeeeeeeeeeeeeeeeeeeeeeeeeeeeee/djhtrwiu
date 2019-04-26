@@ -65,8 +65,10 @@
 #define CMD_HEADER_WRITE	0x54
 #define CMD_HEADER_READ		0x53
 #define CMD_HEADER_6B_READ	0x5B
+#define CMD_HEADER_ROM_READ	0x96
 #define CMD_HEADER_RESP		0x52
 #define CMD_HEADER_6B_RESP	0x9B
+#define CMD_HEADER_ROM_RESP	0x95
 #define CMD_HEADER_HELLO	0x55
 #define CMD_HEADER_REK		0x66
 
@@ -134,6 +136,7 @@ struct elants_data {
 	u8 bc_version;
 	u8 iap_version;
 	u16 hw_version;
+	u16 remark_id;
 	unsigned int x_res;	/* resolution in units/mm */
 	unsigned int y_res;
 	unsigned int x_max;
@@ -204,6 +207,10 @@ static int elants_i2c_execute_command(struct i2c_client *client,
 
 	case CMD_HEADER_6B_READ:
 		expected_response = CMD_HEADER_6B_RESP;
+		break;
+
+	case CMD_HEADER_ROM_READ:
+		expected_response = CMD_HEADER_ROM_RESP;
 		break;
 
 	default:
@@ -619,59 +626,126 @@ static int elants_i2c_fw_write_page(struct i2c_client *client,
 	return error;
 }
 
+static int elants_i2c_query_remark_id(struct elants_data *ts)
+{
+	struct i2c_client *client = ts->client;
+	int error;
+	const u8 cmd[] = { CMD_HEADER_ROM_READ, 0x80, 0x1F, 0x00, 0x00, 0x21 };
+	u8 resp[6] = { 0 };
+
+	error = elants_i2c_execute_command(client, cmd, sizeof(cmd),
+					resp, sizeof(resp));
+	if (error) {
+		dev_err(&client->dev, "get Remark ID failed: %d.\n", error);
+		return error;
+	}
+
+	ts->remark_id = get_unaligned_be16(&resp[3]);
+	dev_info(&client->dev, "remark_id=0x%04x.\n", ts->remark_id);
+
+	return 0;
+}
+
 static int elants_i2c_do_update_firmware(struct i2c_client *client,
 					 const struct firmware *fw,
 					 bool force)
 {
+	struct elants_data *ts = i2c_get_clientdata(client);
+	static const u8 w_flashkey[] = { 0x54, 0xC0, 0xE1, 0x5A };
 	const u8 enter_iap[] = { 0x45, 0x49, 0x41, 0x50 };
 	const u8 enter_iap2[] = { 0x54, 0x00, 0x12, 0x34 };
-	const u8 iap_ack[] = { 0x55, 0xaa, 0x33, 0xcc };
-	const u8 close_idle[] = {0x54, 0x2c, 0x01, 0x01};
+	const u8 close_idle[] = { 0x54, 0x2c, 0x01, 0x01 };
 	u8 buf[HEADER_SIZE];
 	u16 send_id;
 	int page, n_fw_pages;
 	int error;
+	bool remark_id_check = false;
+	u16 fw_remark_id = 0;
+
+	/* Enable Remark ID Check if IAP Version >= 0x60 */
+	if (ts->iap_version >= 0x60)
+		remark_id_check = true;
 
 	/* Recovery mode detection! */
 	if (force) {
 		dev_dbg(&client->dev, "Recovery mode procedure\n");
+
+		error = elants_i2c_send(client, w_flashkey, sizeof(w_flashkey));
+		if (error)
+			dev_err(&client->dev, "failed to write flash key: %d\n",
+				error);
+
 		error = elants_i2c_send(client, enter_iap2, sizeof(enter_iap2));
+		if (error) {
+			dev_err(&client->dev, "failed to enter IAP mode: %d\n",
+				error);
+			return error;
+		}
+		msleep(20);
+
+		if (remark_id_check == true) {
+			/* Check Remark ID */
+			error = elants_i2c_query_remark_id(ts);
+			if (error) {
+				dev_err(&client->dev,
+					"failed to query Remark ID: %d\n",
+					error);
+				return error;
+			}
+			fw_remark_id =
+			    get_unaligned_le16(&fw->data[fw->size - 4]);
+			dev_info(&client->dev, "fw_remark_id=0x%04x.\n",
+				 fw_remark_id);
+			if (fw_remark_id != ts->remark_id) {
+				dev_err(&client->dev,
+					"Remark ID Mismatched: ts_remark_id=0x%04x, fw_remark_id=0x%x.\n",
+					ts->remark_id, fw_remark_id);
+				return -ENODATA;
+			}
+		}
 	} else {
 		/* Start IAP Procedure */
 		dev_dbg(&client->dev, "Normal IAP procedure\n");
+
 		/* Close idle mode */
 		error = elants_i2c_send(client, close_idle, sizeof(close_idle));
 		if (error)
 			dev_err(&client->dev, "Failed close idle: %d\n", error);
 		msleep(60);
+
 		elants_i2c_sw_reset(client);
 		msleep(20);
-		error = elants_i2c_send(client, enter_iap, sizeof(enter_iap));
-	}
 
-	if (error) {
-		dev_err(&client->dev, "failed to enter IAP mode: %d\n", error);
-		return error;
+		if (remark_id_check == true) {
+			/* Check Remark ID */
+			error = elants_i2c_query_remark_id(ts);
+			if (error) {
+				dev_err(&client->dev,
+					"failed to query Remark ID: %d\n",
+					error);
+				return error;
+			}
+			fw_remark_id =
+			    get_unaligned_le16(&fw->data[fw->size - 4]);
+			dev_info(&client->dev, "fw_remark_id=0x%04x.\n",
+				 fw_remark_id);
+			if (fw_remark_id != ts->remark_id) {
+				dev_err(&client->dev,
+					"Remark ID Mismatched: ts_remark_id=0x%04x, fw_remark_id=0x%x.\n",
+					ts->remark_id, fw_remark_id);
+				return -ENODATA;
+			}
+		}
+
+		error = elants_i2c_send(client, enter_iap, sizeof(enter_iap));
+		if (error) {
+			dev_err(&client->dev, "failed to enter IAP mode: %d\n",
+				error);
+			return error;
+		}
 	}
 
 	msleep(20);
-
-	/* check IAP state */
-	error = elants_i2c_read(client, buf, 4);
-	if (error) {
-		dev_err(&client->dev,
-			"failed to read IAP acknowledgement: %d\n",
-			error);
-		return error;
-	}
-
-	if (memcmp(buf, iap_ack, sizeof(iap_ack))) {
-		dev_err(&client->dev,
-			"failed to enter IAP: %*ph (expected %*ph)\n",
-			(int)sizeof(buf), buf, (int)sizeof(iap_ack), iap_ack);
-		return -EIO;
-	}
-
 	dev_info(&client->dev, "successfully entered IAP mode");
 
 	send_id = client->addr;
