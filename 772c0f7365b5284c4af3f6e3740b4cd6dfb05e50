@@ -22,6 +22,30 @@
       "revId": "772c0f7365b5284c4af3f6e3740b4cd6dfb05e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b1267c_1ee08058",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5708,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-04-29T07:34:04Z",
+      "side": 1,
+      "message": "I cherry-pick this patch because without this, apply CL:1587696 will get \"error:patch does not apply\". Or I should use \"BACKPORT:\" in CL:1587696?",
+      "parentUuid": "0ee71a30_24f2901b",
+      "range": {
+        "startLine": 5693,
+        "startChar": 0,
+        "endLine": 5708,
+        "endChar": 58
+      },
+      "revId": "772c0f7365b5284c4af3f6e3740b4cd6dfb05e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
