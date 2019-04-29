@@ -46,6 +46,30 @@
       "revId": "772c0f7365b5284c4af3f6e3740b4cd6dfb05e50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b629438_aabe78e0",
+        "filename": "drivers/net/wireless/ath/ath10k/mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5708,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-29T07:46:31Z",
+      "side": 1,
+      "message": "It\u0027s fine to backport an extra patch to make the FROMLIST apply cleanly.\n\nIf you feel like, you could fix that indentation anyway and send a patch upstream...",
+      "parentUuid": "e2b1267c_1ee08058",
+      "range": {
+        "startLine": 5693,
+        "startChar": 0,
+        "endLine": 5708,
+        "endChar": 58
+      },
+      "revId": "772c0f7365b5284c4af3f6e3740b4cd6dfb05e50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
