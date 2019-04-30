@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f92380c_a27087ed",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-30T06:45:40Z",
+      "side": 1,
+      "message": "This is never used",
+      "revId": "39b0ff2fdc35b0756b998cafe4d9bd569feff59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bbf40f4_c098e2a3",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-30T06:45:40Z",
+      "side": 1,
+      "message": "GENERIC",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "39b0ff2fdc35b0756b998cafe4d9bd569feff59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "162d3a4e_0ea2c39c",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-30T06:45:40Z",
+      "side": 1,
+      "message": "for this one, you should force a simple param",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "39b0ff2fdc35b0756b998cafe4d9bd569feff59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d3926a_6abb739a",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-30T06:45:40Z",
+      "side": 1,
+      "message": "space before \\",
+      "range": {
+        "startLine": 59,
+        "startChar": 19,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "39b0ff2fdc35b0756b998cafe4d9bd569feff59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feb04d8b_356b6f03",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-30T06:45:40Z",
+      "side": 1,
+      "message": ".len \u003d 1",
+      "revId": "39b0ff2fdc35b0756b998cafe4d9bd569feff59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e22c2e6_ddd1b485",
+        "filename": "drivers/gpu/drm/panel/panel-boe-tv101wum.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-04-30T06:45:40Z",
+      "side": 1,
+      "message": "I wonder if some of this almost generic code could be move to a shared location.",
+      "revId": "39b0ff2fdc35b0756b998cafe4d9bd569feff59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
