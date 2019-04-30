@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a27d33c_4fae5290",
+        "filename": "include/linux/virtio_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1333750
+      },
+      "writtenOn": "2019-04-30T21:23:07Z",
+      "side": 1,
+      "message": "Wrong indentation.",
+      "revId": "a721b1bfbea9d41c7fc78ef7be8d62847f7fb4cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
