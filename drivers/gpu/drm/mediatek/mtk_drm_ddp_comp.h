@@ -74,6 +74,9 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_UFOE,
 	DDP_COMPONENT_WDMA0,
 	DDP_COMPONENT_WDMA1,
+	DDP_COMPONENT_CONFIG,
+	DDP_COMPONENT_MUTEX,
+	DDP_COMPONENT_SMI_LARB0,
 	DDP_COMPONENT_ID_MAX,
 };
 
@@ -108,6 +111,7 @@ struct mtk_ddp_comp {
 	struct clk *clk;
 	void __iomem *regs;
         resource_size_t regs_pa;
+	unsigned int regs_base;
 	int irq;
 	struct device *larb_dev;
 	struct device *dev;

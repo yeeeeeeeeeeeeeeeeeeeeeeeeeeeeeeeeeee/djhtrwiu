@@ -416,6 +416,7 @@ static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
 	.mmsys_id = MMSYS_MT8183,
 };
 
+extern void mtk_drm_debugfs_init(struct mtk_drm_private *priv);
 static int mtk_drm_kms_init(struct drm_device *drm)
 {
 	struct mtk_drm_private *private = drm->dev_private;
@@ -526,6 +527,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	spin_lock_init(&private->unreference.lock);
 	init_waitqueue_head(&private->commit.crtcs_event);
 	mutex_init(&private->hw_lock);
+
+        mtk_drm_debugfs_init(private);
 
 	return 0;
 
@@ -725,6 +728,7 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	{ }
 };
 
+void __iomem *ext_config_regs;
 static int mtk_drm_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -734,6 +738,8 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	struct component_match *match = NULL;
 	int ret;
 	int i;
+
+        printk("%s", __func__);
 
 	private = devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
 	if (!private)
@@ -751,6 +757,8 @@ static int mtk_drm_probe(struct platform_device *pdev)
 
 	mem = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	private->config_regs = devm_ioremap_resource(dev, mem);
+        ext_config_regs = private->config_regs;
+        private->config_regs_base = mem->start;
 	if (IS_ERR(private->config_regs)) {
 		ret = PTR_ERR(private->config_regs);
 		dev_err(dev, "Failed to ioremap mmsys-config resource: %d\n",
