@@ -382,6 +382,7 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 		      const struct mtk_ddp_comp_funcs *funcs)
 {
 	enum mtk_ddp_comp_type type;
+	struct resource res;
 
 	if (comp_id < 0 || comp_id >= DDP_COMPONENT_ID_MAX)
 		return -EINVAL;
@@ -446,6 +447,9 @@ int mtk_ddp_comp_init(struct device *dev, struct device_node *node,
 
 		kfree(cmdq_reg);
 	}
+	
+	of_address_to_resource(node, 0, &res);
+	comp->regs_base = res.start;
 
 	return 0;
 }

@@ -228,6 +228,7 @@ struct mtk_ddp {
 	struct device			*dev;
 	struct clk			*clk;
 	void __iomem			*regs;
+        unsigned int			regs_base;
 	struct mtk_disp_mutex		mutex[10];
 	const struct mtk_ddp_data	*data;
 };
@@ -810,6 +811,8 @@ static int mtk_ddp_probe(struct platform_device *pdev)
 	struct resource *regs;
 	int i;
 
+        printk("%s", __func__);
+
 	ddp = devm_kzalloc(dev, sizeof(*ddp), GFP_KERNEL);
 	if (!ddp)
 		return -ENOMEM;
@@ -827,6 +830,7 @@ static int mtk_ddp_probe(struct platform_device *pdev)
 
 	regs = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	ddp->regs = devm_ioremap_resource(dev, regs);
+        ddp->regs_base = regs->start;
 	if (IS_ERR(ddp->regs)) {
 		dev_err(dev, "Failed to map mutex registers\n");
 		return PTR_ERR(ddp->regs);
