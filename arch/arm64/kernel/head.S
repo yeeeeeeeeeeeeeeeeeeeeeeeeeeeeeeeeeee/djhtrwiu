@@ -434,6 +434,10 @@ __primary_switched:
 #ifdef CONFIG_KASAN
 	bl	kasan_early_init
 #endif
+#ifdef CONFIG_RNG_SEED
+	mov	x0, x21				// pass FDT address in x0
+	bl	rng_seed_init
+#endif
 #ifdef CONFIG_RANDOMIZE_BASE
 	tst	x23, ~(MIN_KIMG_ALIGN - 1)	// already running randomized?
 	b.ne	0f

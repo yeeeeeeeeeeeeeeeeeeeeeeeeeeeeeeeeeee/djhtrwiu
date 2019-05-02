@@ -1204,6 +1204,13 @@ config RANDOMIZE_BASE
 
 	  If unsure, say N.
 
+config RNG_SEED
+	bool "Add 64 byte rng seed for device randomness"
+	default n
+	help
+	  Read 64 byte value in /chosen/rng-seed from FDT and feed it to kernel
+	  using add_device_randomness(). bootloader should provide this entropy.
+
 config RANDOMIZE_MODULE_REGION_FULL
 	bool "Randomize the module region over a 4 GB range"
 	depends on RANDOMIZE_BASE
