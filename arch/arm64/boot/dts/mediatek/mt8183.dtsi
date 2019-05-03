@@ -483,6 +483,48 @@
 			     <GIC_PPI 10 IRQ_TYPE_LEVEL_LOW 0>;
 	};
 
+
+	tboard_thermistor: thermal-sensor {
+		compatible = "generic-adc-thermal";
+		#thermal-sensor-cells = <0>;
+		io-channels = <&auxadc 0>;
+		io-channel-names = "sensor-channel";
+		temperature-lookup-table = <    (-40000) 4397119
+						(-35000) 3088599
+						(-30000) 2197225
+						(-25000) 1581881
+						(-20000) 1151037
+						(-15000) 846579
+						(-10000) 628988
+						(-5000) 471632
+						0 357012
+						5000 272500
+						10000 209710
+						15000 162651
+						20000 127080
+						25000 100000	/* 100K */
+						30000 79222
+						35000 63167
+						40000 50677
+						45000 40904
+						50000 33195
+						55000 27091
+						60000 22224
+						65000 18323
+						70000 15184
+						75000 12635
+						80000 10566
+						85000 8873
+						90000 7481
+						95000 6337
+						100000 5384
+						105000 4594
+						110000 3934
+						115000 3380
+						120000 2916
+						125000 2522>;
+	};
+
 	soc {
 		#address-cells = <2>;
 		#size-cells = <2>;
@@ -944,6 +986,13 @@
 				trips {};
 				cooling-maps {};
 			};
+
+	                Tboard {
+				polling-delay = <1000>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&tboard_thermistor>;
+	                };
+
 		};
 
 		pwm0: pwm@1100e000 {
