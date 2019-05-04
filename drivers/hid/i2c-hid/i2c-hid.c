@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (ad2184 UPSTREAM: mm: memcg: make sure memory.events is uptodate whe)
 /*
  * HID over I2C protocol implementation
  *
@@ -1281,3 +1282,5 @@ module_i2c_driver(i2c_hid_driver);
 MODULE_DESCRIPTION("HID over I2C core driver");
 MODULE_AUTHOR("Benjamin Tissoires <benjamin.tissoires@gmail.com>");
 MODULE_LICENSE("GPL");
+=======
+>>>>>>> BRANCH (fa5941 Linux 4.14.114)

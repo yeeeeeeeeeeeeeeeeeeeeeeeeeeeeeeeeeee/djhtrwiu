@@ -59,9 +59,12 @@ static void pwm_backlight_power_on(struct pwm_bl_data *pb, int brightness)
 
 	pwm_enable(pb->pwm);
 
+<<<<<<< HEAD   (ad2184 UPSTREAM: mm: memcg: make sure memory.events is uptodate whe)
 	if (pb->post_pwm_on_delay)
 		msleep(pb->post_pwm_on_delay);
 
+=======
+>>>>>>> BRANCH (fa5941 Linux 4.14.114)
 	if (pb->enable_gpio)
 		gpiod_set_value_cansleep(pb->enable_gpio, 1);
 
@@ -76,9 +79,12 @@ static void pwm_backlight_power_off(struct pwm_bl_data *pb)
 	if (pb->enable_gpio)
 		gpiod_set_value_cansleep(pb->enable_gpio, 0);
 
+<<<<<<< HEAD   (ad2184 UPSTREAM: mm: memcg: make sure memory.events is uptodate whe)
 	if (pb->pwm_off_delay)
 		msleep(pb->pwm_off_delay);
 
+=======
+>>>>>>> BRANCH (fa5941 Linux 4.14.114)
 	pwm_config(pb->pwm, 0, pb->period);
 	pwm_disable(pb->pwm);
 
@@ -424,7 +430,7 @@ static int pwm_backlight_initial_power_state(const struct pwm_bl_data *pb)
 	 */
 
 	/* if the enable GPIO is disabled, do not enable the backlight */
-	if (pb->enable_gpio && gpiod_get_value(pb->enable_gpio) == 0)
+	if (pb->enable_gpio && gpiod_get_value_cansleep(pb->enable_gpio) == 0)
 		return FB_BLANK_POWERDOWN;
 
 	/* The regulator is disabled, do not enable the backlight */
