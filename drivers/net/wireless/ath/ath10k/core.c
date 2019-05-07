@@ -1155,6 +1155,102 @@ static int ath10k_core_check_smbios(struct ath10k *ar)
 	return 0;
 }
 
+static u32 ath10k_core_get_5G_band_index(u16 freq)
+{
+	if (freq > 5150 && freq < 5250) /* 5G band1 */
+		return 1;
+	else if (freq > 5250 && freq < 5725) /* 5G band2 */
+		return 2;
+	else if (freq > 5725 && freq < 5850) /* 5G  band3 */
+		return 3;
+	else if (freq > 5850 && freq < 5925) /* 5G band4 */
+		return 4;
+	else
+		return 0;
+}
+
+static bool ath10k_core_get_connected(struct ath10k *ar)
+{
+	struct ath10k_vif *arvif;
+
+	list_for_each_entry(arvif, &ar->arvifs, list) {
+		if (arvif->is_up)
+			return true;
+	}
+
+	return false;
+}
+
+static u16 ath10k_core_get_freq(struct ath10k *ar)
+{
+	struct ath10k_vif *arvif;
+	struct ieee80211_vif *vif;
+
+	list_for_each_entry(arvif, &ar->arvifs, list) {
+		if (arvif->is_up) {
+			vif = arvif->vif;
+			return vif->bss_conf.chandef.chan->center_freq;
+		}
+	}
+
+	return 0;
+}
+
+int ath10k_core_set_sar_power_limit(struct ath10k *ar)
+{
+	u32 ret, param, pwr_limit_2G = 0, pwr_limit_5G = 0;
+	int index = 0;
+	u16 freq;
+	bool connected;
+
+	connected = ath10k_core_get_connected(ar);
+	freq = ath10k_core_get_freq(ar);
+
+	ath10k_dbg(ar, ATH10K_DBG_BOOT, "sar connected:%d,freq:%d,tx_power_valid:%d\n",
+		   connected, freq, ar->tx_power_valid);
+
+	if (connected && freq != 0 && ar->tx_power_valid) {
+		if (freq > 3000) {
+			index = ath10k_core_get_5G_band_index(freq);
+			if (index == 0)
+				return -EINVAL;
+		}
+	} else {
+		return -EINVAL;
+	}
+
+	pwr_limit_2G = ar->tx_power_2g_limit;
+
+	if (index > 0) {
+		pwr_limit_5G = ar->tx_power_5g_limit[index - 1];
+	} else {
+		pwr_limit_5G = ar->tx_power_5g_limit[0];
+		pwr_limit_5G = min(pwr_limit_5G, ar->tx_power_5g_limit[1]);
+		pwr_limit_5G = min(pwr_limit_5G, ar->tx_power_5g_limit[2]);
+		pwr_limit_5G = min(pwr_limit_5G, ar->tx_power_5g_limit[3]);
+	}
+
+	param = ar->wmi.pdev_param->txpower_limit2g;
+	ret = ath10k_wmi_pdev_set_param(ar, param, pwr_limit_2G);
+	if (ret) {
+		ath10k_warn(ar, "failed to set 2g txpower %d: %d\n",
+			    pwr_limit_2G, ret);
+		return ret;
+	}
+	ath10k_dbg(ar, ATH10K_DBG_BOOT, "set 2g txpower=%d success\n", pwr_limit_2G);
+
+	param = ar->wmi.pdev_param->txpower_limit5g;
+	ret = ath10k_wmi_pdev_set_param(ar, param, pwr_limit_5G);
+	if (ret) {
+		ath10k_warn(ar, "failed to set 5g txpower %d: %d\n",
+			    pwr_limit_5G, ret);
+		return ret;
+	}
+	ath10k_dbg(ar, ATH10K_DBG_BOOT, "set 5g txpower=%d success\n", pwr_limit_5G);
+
+	return 0;
+}
+
 static int ath10k_core_check_dt(struct ath10k *ar)
 {
 	struct device_node *node;

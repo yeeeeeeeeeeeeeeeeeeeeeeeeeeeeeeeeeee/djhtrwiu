@@ -27,6 +27,7 @@
 #include "thermal.h"
 #include "wow.h"
 #include "swap.h"
+#include "vendor.h"
 
 #define MS(_v, _f) (((_v) & _f##_MASK) >> _f##_LSB)
 #define SM(_v, _f) (((_v) << _f##_LSB) & _f##_MASK)
@@ -962,6 +963,9 @@ struct ath10k {
 	u8 ps_state_enable;
 
 	bool nlo_enabled;
+	bool tx_power_valid;
+	u32 tx_power_2g_limit;
+	u32 tx_power_5g_limit[4];
 	bool p2p;
 
 	struct {
@@ -1215,6 +1219,7 @@ static inline bool ath10k_peer_stats_enabled(struct ath10k *ar)
 
 extern unsigned long ath10k_coredump_mask;
 
+int ath10k_core_set_sar_power_limit(struct ath10k *ar);
 struct ath10k *ath10k_core_create(size_t priv_size, struct device *dev,
 				  enum ath10k_bus bus,
 				  enum ath10k_hw_rev hw_rev,

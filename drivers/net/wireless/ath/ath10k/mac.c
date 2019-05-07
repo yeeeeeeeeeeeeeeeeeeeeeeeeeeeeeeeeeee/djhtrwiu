@@ -2993,6 +2993,7 @@ static void ath10k_bss_assoc(struct ieee80211_hw *hw,
 	}
 
 	arvif->is_up = true;
+	ath10k_core_set_sar_power_limit(ar);
 
 	/* Workaround: Some firmware revisions (tested with qca6174
 	 * WLAN.RM.2.0-00073) have buggy powersave state machine and must be
@@ -8858,6 +8859,8 @@ int ath10k_mac_register(struct ath10k *ar)
 		ar->hw->wiphy->features |=
 			NL80211_FEATURE_SCAN_RANDOM_MAC_ADDR;
 	}
+
+	ath10k_vendor_register(ar);
 
 	ar->hw->wiphy->cipher_suites = cipher_suites;
 
