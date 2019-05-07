@@ -2168,6 +2168,9 @@ static bool smp_ltk_encrypt(struct l2cap_conn *conn, u8 sec_level)
 	if (!key)
 		return false;
 
+	if (is_ltk_blocked(key, hcon->hdev))
+		return false;
+
 	if (smp_ltk_sec_level(key) < sec_level)
 		return false;
 
