@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5e8ea87_185f85f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-05-08T13:39:59Z",
+      "side": 1,
+      "message": "Hmm, how can this introduce a CPU usage regression?",
+      "revId": "4da2f0adf72937bfeed8907cc27815c10dd0a1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
