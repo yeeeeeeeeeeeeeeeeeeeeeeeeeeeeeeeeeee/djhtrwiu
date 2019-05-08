@@ -99,17 +99,49 @@ build_one() {
 			;;
 		esac
 
+		# Do the original thing the script used to do.
+		cat "${O}/.config" > "${archconfdir}/${config}.orig"
+		cat "${O}/.config" > "${archconfdir}/${config}"
+
+		# Now make the savedefconfig and save it off to xxx.mine.
 		make -j O="${O}" ARCH=${kernarch} savedefconfig
-		mv "${O}/defconfig" "${archconfdir}/${config}"
+		mv "${O}/defconfig" "${archconfdir}/${config}.mine"
+
+		# Now copy that new config into place and make olddefconfig
+		# to make the full config again.
+		cp "${archconfdir}/${config}.mine" "${O}/.config"
+		make -j O="${O}" ARCH=${kernarch} olddefconfig
+
+		# Squirrel that way too.
+		cat "${O}/.config" > "${archconfdir}/${config}.doublecheck"
+
+		# See if the original and the new one are the same.
+		if ! cmp "${archconfdir}/${config}.doublecheck" "${archconfdir}/${config}.orig"; then
+			echo "OH NO: THEY'RE DIFFERENTTTTTTT"
+			diff -u3 "${archconfdir}/${config}.orig" "${archconfdir}/${config}.doublecheck"
+		else
+			echo "LOOKING GOOD MY MAN"
+		fi
+
 		if [[ "${keep}" == "1" ]]; then
+			cp "${O}"/.config "CONFIGS/${arch}-${config}"
+			cp "${archconfdir}/${config}" \
+				"CONFIGS/${arch}-${config}.def"
 			# oldconfig is probably redundant because .config is
 		        # likely formatted already at this point, however
 		        # this only take a split-second and could flag some
 		        # issues.
-			make -j O="${O}" ARCH=${kernarch} oldconfig
+			make -j O="${O}" ARCH=${kernarch} olddefconfig
 			make -j O="${O}" ARCH=${kernarch} savedefconfig
-			mv "${O}"/.config "CONFIGS/${arch}-${config}"
-			mv "${O}"/defconfig "CONFIGS/${arch}-${config}.def"
+			mv "${O}"/.config "CONFIGS/${arch}-${config}.old"
+			mv "${O}"/defconfig "CONFIGS/${arch}-${config}.def.old"
+			if ! cmp "CONFIGS/${arch}-${config}.old" "CONFIGS/${arch}-${config}" || \
+			   ! cmp "CONFIGS/${arch}-${config}.def.old" "CONFIGS/${arch}-${config}.def"; then
+
+			   echo " EVAN OOOOOH NO GENCONFIG IS DIFFERENCT"
+			else
+				echo "EVAN WHEW ITS THE SAME"
+			fi
 		fi
 	done
 
