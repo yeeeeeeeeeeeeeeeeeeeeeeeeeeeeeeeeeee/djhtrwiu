@@ -16,6 +16,24 @@
       "revId": "4da2f0adf72937bfeed8907cc27815c10dd0a1c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "710afd3e_aedb82a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-05-08T13:53:38Z",
+      "side": 1,
+      "message": "To be honest, we (Hiro and I) have no idea at all.\nBut, bisector said so.\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d955978\n\nSo, we decided to revert this at first.",
+      "parentUuid": "a5e8ea87_185f85f7",
+      "revId": "4da2f0adf72937bfeed8907cc27815c10dd0a1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
