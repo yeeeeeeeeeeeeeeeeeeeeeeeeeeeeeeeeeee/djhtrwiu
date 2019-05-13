@@ -493,10 +493,13 @@ static int mtk_fd_suspend(struct device *dev)
 
 	fd_dev = dev_get_drvdata(dev);
 
-	if (atomic_read(&fd_dev->fd_hw.fd_user_cnt) > 0) {
-		ret = pm_runtime_put_sync(fd_dev->fd_hw.larb_dev);
+	if (atomic_read(&fd_dev->fd_hw.fd_user_cnt) == 0) {
 		clk_disable_unprepare(fd_dev->fd_hw.fd_clk);
-		return ret;
+		ret = pm_runtime_put_sync(fd_dev->fd_hw.larb_dev);
+		if (ret < 0) {
+			dev_dbg(&fd_dev->pdev->dev, "close larb clk failed\n");
+			return ret;
+		}
 	}
 	return 0;
 }
@@ -511,9 +514,9 @@ static int mtk_fd_resume(struct device *dev)
 
 	fd_dev = dev_get_drvdata(dev);
 
-	if (atomic_read(&fd_dev->fd_hw.fd_user_cnt) > 0) {
+	if (atomic_read(&fd_dev->fd_hw.fd_user_cnt) == 1) {
 		ret = pm_runtime_get_sync(fd_dev->fd_hw.larb_dev);
-		if (ret) {
+		if (ret < 0) {
 			dev_dbg(&fd_dev->pdev->dev, "open larb clk failed\n");
 			return ret;
 		}
