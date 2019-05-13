@@ -16,6 +16,24 @@
       "revId": "9f87a250e0746147e26194a98d477f67cd08406f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a244b83_b3652e71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-13T10:58:18Z",
+      "side": 1,
+      "message": "For reference, these are the CHROMIUM patches that cause conflict:\n\n* 6abd58c064cc9 CHROMIUM: cros_ec: add EC_FEATURE_MOTION_SENSE_TIGHT_TIMESTAMPS\n  - covered by this commit.\n\n* 9db29185a6b77 CHROMIUM: cros_ec: instantiate properly FP MCU device\n  - other code same as upstream c47d36c664d54d47a9885e75f197688bbf5d090d\n\n* c916922302042 CHROMIUM: cros_ec: instantiate properly Touchpad MCU device\n  - other code same as upstream b0f933b44cdf94a00ee023ce22b55d9a3071a28b\n\nSo the above three CHROMIUM: commits can be reverted before applying this.\n\n* 31e48ca2503ce CHROMIUM: cros-ec: Update cros_ec_commands header to latest version\n  - On list version for this: https://lore.kernel.org/patchwork/cover/1072253/\n\n* 278b15c3f4316 CHROMIUM: sensors: add extra sensor API\n  - This is a squash for many commits on chromeos-4.19, and some of them are not in linux-next. Feels that it\u0027s unnecessary to revert this and reapply individual CHROMIUM: patches.",
+      "parentUuid": "ee4520a1_0424c666",
+      "revId": "9f87a250e0746147e26194a98d477f67cd08406f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
