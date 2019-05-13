@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee4520a1_0424c666",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-13T10:30:04Z",
+      "side": 1,
+      "message": "Are we in sync with upstream now? If now, I wonder if we should revert these CHROMIUM patches, first.",
+      "revId": "9f87a250e0746147e26194a98d477f67cd08406f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
