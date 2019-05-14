@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e22fcd3_8a2356a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-14T11:15:47Z",
+      "side": 1,
+      "message": "FIXUP (since this is fixing a TEST-ONLY patch?)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "6e6529432b5483141127ed5a17c28caebfaeb945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a4672b_448d9f81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-14T11:15:47Z",
+      "side": 1,
+      "message": "And it still works for the console is set, too?\n\nDid you check that the uart clk is off in the clkchk splat just before suspend?",
+      "revId": "6e6529432b5483141127ed5a17c28caebfaeb945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
