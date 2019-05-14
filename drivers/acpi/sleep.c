@@ -753,7 +753,7 @@ struct lpi_constraints {
 	int min_dstate;
 };
 
-static struct lpi_constraints *lpi_constraints_table;
+static struct lpi_constraints *lpi_constraints_table = NULL;
 static int lpi_constraints_table_size;
 
 static void lpi_device_get_constraints(void)
@@ -864,11 +864,29 @@ static void lpi_device_get_constraints(void)
 
 free_acpi_buffer:
 	ACPI_FREE(out_obj);
+	/*
+	 * lpi_constraints_table_size only increments if we have proper package
+	 * definitions for the contraints, its done after parsing all the required
+	 * fields for contraints. As we allocate memory for lpi_constraints_table
+	 * through kcalloc much before we start parsing the packages we need to
+	 * free the memory here in case of any failures. Kfree is not setting it
+	 * to NULL and that can make it fail in later stage so we explecitely set
+	 * lpi_constraints_table to NULL here.
+	 */
+	if (!lpi_constraints_table_size && lpi_constraints_table) {
+		kfree(lpi_constraints_table);
+		lpi_constraints_table = NULL;
+
+	}
 }
 
-static void lpi_check_constraints(void)
+static void lpi_check_constraints(int *min_dstate_error)
 {
 	int i;
+
+	/* We do not have any table so return from here */
+	if(!lpi_constraints_table_size)
+		return;
 
 	for (i = 0; i < lpi_constraints_table_size; ++i) {
 		acpi_handle handle = lpi_constraints_table[i].handle;
@@ -888,11 +906,14 @@ static void lpi_check_constraints(void)
 			continue;
 		}
 
-		if (adev->power.state < lpi_constraints_table[i].min_dstate)
+		if (adev->power.state < lpi_constraints_table[i].min_dstate) {
 			acpi_handle_info(handle,
 				"LPI: Constraint not met; min power state:%s current power state:%s\n",
 				acpi_power_state_string(lpi_constraints_table[i].min_dstate),
 				acpi_power_state_string(adev->power.state));
+			/* We fail if any of the contraints fail */
+			*min_dstate_error = 1;
+		}
 	}
 }
 
@@ -972,9 +993,6 @@ static int acpi_s2idle_begin(void)
 static int acpi_s2idle_prepare(void)
 {
 	if (lps0_device_handle) {
-		acpi_sleep_run_lps0_dsm(ACPI_LPS0_SCREEN_OFF);
-		acpi_sleep_run_lps0_dsm(ACPI_LPS0_ENTRY);
-
 		acpi_ec_set_gpe_wake_mask(ACPI_GPE_ENABLE);
 	}
 
@@ -991,9 +1009,10 @@ static int acpi_s2idle_prepare(void)
 
 static void acpi_s2idle_wake(void)
 {
+	int lpi_check;
 
 	if (pm_debug_messages_on)
-		lpi_check_constraints();
+		lpi_check_constraints(&lpi_check);
 
 	/*
 	 * If IRQD_WAKEUP_ARMED is not set for the SCI at this point, it means
@@ -1016,6 +1035,7 @@ static void acpi_s2idle_wake(void)
 
 static void acpi_s2idle_sync(void)
 {
+	int lpi_check = 0;
 	/*
 	 * Process all pending events in case there are any wakeup ones.
 	 *
@@ -1026,6 +1046,49 @@ static void acpi_s2idle_sync(void)
 	acpi_ec_flush_work();
 	acpi_os_wait_events_complete();	/* synchronize Notify handling */
 	s2idle_wakeup = false;
+
+	if (!lps0_device_handle)
+                return;
+
+	acpi_sleep_run_lps0_dsm(ACPI_LPS0_SCREEN_OFF);
+
+	/* Check here if device contraints(Function 1) is defined*/
+	if(!lpi_constraints_table) {
+		/*
+		 * If only the sleep functions are defined in lpit we run that here.
+		 */
+		acpi_sleep_run_lps0_dsm(ACPI_LPS0_ENTRY);
+		return;
+	}
+
+	/*
+	 * _DSM function may be invoked when the OS state
+	 * has reached sufficient criteria for processor idle
+	 * state entry matching Entry Trigger defined in LPIT
+	 * to be interpreted as a request for the platform to
+	 * enter a Low Power S0 Idle (LPI) state.
+	 */
+	if(lpi_check) {
+		/*
+		 * Check and run the sleep entry functions if the LPIT table
+		 * defines that.We check the config LPIT_CONSTRAINTS_FAILURE
+		 * here for the devices that follows the spec and defines the
+		 * contraints properly and LPIT_CONSTRAINTS_FAILURE config
+		 * in kernel. We fail here if constraints are not met. But
+		 * there can devices with badly written asl code which have
+		 * error in contraints function and do not define the
+		 * LPIT_CONSTRAINTS_FAILURE config.In those we still run the
+		 * sleep function.This is to make sure that no badly written
+		 * device constraint function make the entry function fail.
+		 */
+		if(!IS_ENABLED(CONFIG_LPIT_CONSTRAINTS_CHECK_FAILURE))
+			acpi_sleep_run_lps0_dsm(ACPI_LPS0_ENTRY);
+		return;
+	}
+	/*
+	 * If only the sleep functions are defined in lpit we run that here.
+	 */
+	acpi_sleep_run_lps0_dsm(ACPI_LPS0_ENTRY);
 }
 
 static void acpi_s2idle_restore(void)
