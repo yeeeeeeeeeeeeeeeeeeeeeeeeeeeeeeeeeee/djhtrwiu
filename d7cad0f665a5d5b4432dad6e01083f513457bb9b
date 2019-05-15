@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a5123e5_69521b01",
+        "filename": "drivers/tty/serial/8250/8250_mtk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-05-15T09:20:56Z",
+      "side": 1,
+      "message": "Actually I\u0027m not clear why this is needed at all.\n\nShouldn\u0027t calling pm_runtime_get_sync be enough? That should call mtk8250_runtime_resume anyway?\n\n8250_dw.c does it that way, at least.",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 34
+      },
+      "revId": "d7cad0f665a5d5b4432dad6e01083f513457bb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
