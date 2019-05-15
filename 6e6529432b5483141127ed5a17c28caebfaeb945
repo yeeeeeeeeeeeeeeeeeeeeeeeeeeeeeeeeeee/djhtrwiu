@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8174d20e_d03e0bd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-15T03:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e22fcd3_8a2356a9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "6e6529432b5483141127ed5a17c28caebfaeb945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77a4672b_448d9f81",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2019-05-14T11:15:47Z",
       "side": 1,
       "message": "And it still works for the console is set, too?\n\nDid you check that the uart clk is off in the clkchk splat just before suspend?",
+      "revId": "6e6529432b5483141127ed5a17c28caebfaeb945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b85cacc_3532dee1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2019-05-15T03:56:08Z",
+      "side": 1,
+      "message": "Yes it still works when console is set.\n\nThe infra_uart0 is always enabled in the clkchk splat with/without this change, but the infra_uart1 is only enabled in the clkchk splat with this change (with/without console\u003d).\nI\u0027ll take a look.",
+      "parentUuid": "77a4672b_448d9f81",
       "revId": "6e6529432b5483141127ed5a17c28caebfaeb945",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
