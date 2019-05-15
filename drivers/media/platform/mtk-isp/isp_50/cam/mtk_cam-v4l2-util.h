@@ -1,16 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2018 MediaTek Inc.
- * Author: Frederic Chen <frederic.chen@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
  */
 
 #ifndef __MTK_CAM_DEV_V4L2_H__
@@ -37,7 +27,5 @@ int mtk_cam_meta_enum_format(struct file *file, void *fh,
 			     struct v4l2_fmtdesc *f);
 int mtk_cam_videoc_g_meta_fmt(struct file *file, void *fh,
 			      struct v4l2_format *f);
-int mtk_cam_vidioc_subscribe_event(struct v4l2_fh *fh,
-				   const struct v4l2_event_subscription *sub);
 
 #endif /* __MTK_CAM_DEV_V4L2_H__ */

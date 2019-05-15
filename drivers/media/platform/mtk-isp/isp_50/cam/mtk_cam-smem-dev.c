@@ -1,17 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
-/*
- * Copyright (c) 2018 MediaTek Inc.
- * Author: Frederic Chen <frederic.chen@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
+//
+// Copyright (c) 2018 MediaTek Inc.
 
 #include <asm/cacheflush.h>
 #include <media/videobuf2-dma-contig.h>
@@ -24,8 +13,6 @@
 #include <linux/platform_device.h>
 
 #include "mtk_cam-smem.h"
-
-#define MTK_CAM_SMEM_DEV_NAME "cam-smem"
 
 static struct reserved_mem *cam_reserved_smem;
 static struct dma_map_ops smem_dma_ops;
@@ -252,17 +239,26 @@ int mtk_cam_reserved_memory_init(struct isp_p1_device *p1_dev)
 	if (!smem_dev)
 		return -ENOMEM;
 
-	smem_dev->dev = mtk_cam_alloc_smem_dev(dev, MTK_CAM_SMEM_DEV_NAME);
+	smem_dev->dev = mtk_cam_alloc_smem_dev(dev, "cam-smem");
 	if (!smem_dev->dev) {
 		dev_err(dev, "failed to alloc smem device\n");
 		return -ENODEV;
 	}
 	dev_set_drvdata(smem_dev->dev, smem_dev);
-	p1_dev->cam_dev->smem_dev = smem_dev->dev;
+	p1_dev->cam_dev.smem_dev = smem_dev->dev;
 
 	if (cam_reserved_smem) {
-		smem_dev->smem_base = cam_reserved_smem->base;
-		smem_dev->smem_size = cam_reserved_smem->size;
+		dma_addr_t scp_mem_pa;
+		u32 size;
+
+		scp_mem_pa = scp_get_reserve_mem_phys(SCP_ISP_MEM2_ID);
+		size = scp_get_reserve_mem_size(SCP_ISP_MEM2_ID);
+
+		dev_info(dev, "scp mem2 addr:%pad size:%u MiB\n", &scp_mem_pa,
+			(size / SZ_1M));
+
+		smem_dev->smem_base = scp_mem_pa;
+		smem_dev->smem_size = size;
 		dev_info(dev, "%s dev:0x%pK base:%pad size:%u MiB\n",
 			 __func__,
 			 smem_dev->dev,

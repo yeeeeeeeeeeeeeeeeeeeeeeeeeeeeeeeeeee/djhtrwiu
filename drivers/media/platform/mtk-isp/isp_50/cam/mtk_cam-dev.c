@@ -2,19 +2,8 @@
 /*
  * Copyright (c) 2018 Mediatek Corporation.
  * Copyright (c) 2017 Intel Corporation.
- * Copyright (C) 2017 Google, Inc.
  *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License version
- * 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * MTK_CAM-dev is highly based on Intel IPU3 ImgU driver.
- *
+ * MTK_cam-dev is highly based on Intel IPU3 ImgU driver.
  */
 
 #include <linux/module.h>
@@ -32,7 +21,6 @@
 
 #include "mtk_cam.h"
 #include "mtk_cam-dev.h"
-#include "mtk_cam-smem.h"
 #include "mtk_cam-v4l2-util.h"
 
 static const struct v4l2_ioctl_ops mtk_cam_v4l2_vcap_ioctl_ops = {
@@ -55,7 +43,7 @@ static const struct v4l2_ioctl_ops mtk_cam_v4l2_vcap_ioctl_ops = {
 	.vidioc_streamon = vb2_ioctl_streamon,
 	.vidioc_streamoff = vb2_ioctl_streamoff,
 	.vidioc_expbuf = vb2_ioctl_expbuf,
-	.vidioc_subscribe_event = mtk_cam_vidioc_subscribe_event,
+	.vidioc_subscribe_event = v4l2_ctrl_subscribe_event,
 	.vidioc_unsubscribe_event = v4l2_event_unsubscribe,
 };
 
@@ -81,7 +69,7 @@ static const struct v4l2_ioctl_ops mtk_cam_v4l2_vout_ioctl_ops = {
 	.vidioc_expbuf = vb2_ioctl_expbuf,
 };
 
-static  const struct v4l2_ioctl_ops mtk_cam_v4l2_meta_cap_ioctl_ops = {
+static const struct v4l2_ioctl_ops mtk_cam_v4l2_meta_cap_ioctl_ops = {
 	.vidioc_querycap = mtk_cam_videoc_querycap,
 	.vidioc_enum_fmt_meta_cap = mtk_cam_meta_enum_format,
 	.vidioc_g_fmt_meta_cap = mtk_cam_videoc_g_meta_fmt,
@@ -98,7 +86,7 @@ static  const struct v4l2_ioctl_ops mtk_cam_v4l2_meta_cap_ioctl_ops = {
 	.vidioc_expbuf = vb2_ioctl_expbuf,
 };
 
-static  const struct v4l2_ioctl_ops mtk_cam_v4l2_meta_out_ioctl_ops = {
+static const struct v4l2_ioctl_ops mtk_cam_v4l2_meta_out_ioctl_ops = {
 	.vidioc_querycap = mtk_cam_videoc_querycap,
 	.vidioc_enum_fmt_meta_out = mtk_cam_meta_enum_format,
 	.vidioc_g_fmt_meta_out = mtk_cam_videoc_g_meta_fmt,
@@ -115,7 +103,7 @@ static  const struct v4l2_ioctl_ops mtk_cam_v4l2_meta_out_ioctl_ops = {
 	.vidioc_expbuf = vb2_ioctl_expbuf,
 };
 
-static struct v4l2_format meta_fmts[] = {
+static const struct v4l2_format meta_fmts[] = {
 	{
 		.fmt.meta = {
 			.dataformat = V4L2_META_FMT_MTISP_PARAMS,
@@ -148,8 +136,7 @@ static struct v4l2_format meta_fmts[] = {
 	},
 };
 
-/* Need to update mtk_cam_dev_fmt_set_img for default format configuration */
-static struct v4l2_format stream_out_fmts[] = {
+static const struct v4l2_format stream_out_fmts[] = {
 	{
 		.fmt.pix_mp = {
 			.width = IMG_MAX_WIDTH,
@@ -192,7 +179,7 @@ static struct v4l2_format stream_out_fmts[] = {
 	},
 };
 
-static struct v4l2_format bin_out_fmts[] = {
+static const struct v4l2_format bin_out_fmts[] = {
 	{
 		.fmt.pix_mp = {
 			.width = RRZ_MAX_WIDTH,
@@ -235,8 +222,35 @@ static struct v4l2_format bin_out_fmts[] = {
 	},
 };
 
-static struct mtk_cam_dev_node_desc
-	output_queues[MTK_CAM_P1_TOTAL_OUTPUT] = {
+static const struct v4l2_frmsizeenum img_frm_size_nums[] = {
+	{
+		.index = 0,
+		.type = V4L2_FRMSIZE_TYPE_CONTINUOUS,
+		.stepwise = {
+			.max_width = IMG_MAX_WIDTH,
+			.min_width = IMG_MIN_WIDTH,
+			.max_height = IMG_MAX_HEIGHT,
+			.min_height = IMG_MIN_HEIGHT,
+			.step_height = 1,
+			.step_width = 1,
+		},
+	},
+	{
+		.index = 0,
+		.type = V4L2_FRMSIZE_TYPE_CONTINUOUS,
+		.stepwise = {
+			.max_width = RRZ_MAX_WIDTH,
+			.min_width = RRZ_MIN_WIDTH,
+			.max_height = RRZ_MAX_HEIGHT,
+			.min_height = RRZ_MIN_HEIGHT,
+			.step_height = 1,
+			.step_width = 1,
+		},
+	},
+};
+
+static const struct
+mtk_cam_dev_node_desc output_queues[MTK_CAM_P1_TOTAL_OUTPUT] = {
 	{
 		.id = MTK_CAM_P1_META_IN_0,
 		.name = "meta input",
@@ -255,8 +269,8 @@ static struct mtk_cam_dev_node_desc
 	},
 };
 
-static struct mtk_cam_dev_node_desc
-	capture_queues[MTK_CAM_P1_TOTAL_CAPTURE] = {
+static const struct
+mtk_cam_dev_node_desc capture_queues[MTK_CAM_P1_TOTAL_CAPTURE] = {
 	{
 		.id = MTK_CAM_P1_MAIN_STREAM_OUT,
 		.name = "main stream",
@@ -269,8 +283,9 @@ static struct mtk_cam_dev_node_desc
 		.dma_port = R_IMGO,
 		.fmts = stream_out_fmts,
 		.num_fmts = ARRAY_SIZE(stream_out_fmts),
-		.default_fmt_idx = 0,
+		.default_fmt_idx = 1,
 		.ioctl_ops = &mtk_cam_v4l2_vcap_ioctl_ops,
+		.frmsizes = &img_frm_size_nums[0],
 	},
 	{
 		.id = MTK_CAM_P1_PACKED_BIN_OUT,
@@ -286,6 +301,7 @@ static struct mtk_cam_dev_node_desc
 		.num_fmts = ARRAY_SIZE(bin_out_fmts),
 		.default_fmt_idx = 1,
 		.ioctl_ops = &mtk_cam_v4l2_vcap_ioctl_ops,
+		.frmsizes = &img_frm_size_nums[1],
 	},
 	{
 		.id = MTK_CAM_P1_META_OUT_0,
@@ -357,7 +373,7 @@ static struct mtk_cam_dev_node_desc
 	},
 };
 
-static struct mtk_cam_dev_queues_setting queues_setting = {
+static const struct mtk_cam_dev_queues_setting queues_setting = {
 	.output_node_descs = output_queues,
 	.total_output_nodes = MTK_CAM_P1_TOTAL_OUTPUT,
 	.capture_node_descs = capture_queues,
@@ -487,11 +503,11 @@ static __u32 cal_img_stride(struct device *dev,
 	return bpl;
 }
 
-struct v4l2_format *
+const struct v4l2_format *
 mtk_cam_dev_find_fmt(struct mtk_cam_dev_node_desc *desc, u32 format)
 {
 	unsigned int i;
-	struct v4l2_format *dev_fmt;
+	const struct v4l2_format *dev_fmt;
 
 	for (i = 0; i < desc->num_fmts; i++) {
 		dev_fmt = &desc->fmts[i];
@@ -503,8 +519,8 @@ mtk_cam_dev_find_fmt(struct mtk_cam_dev_node_desc *desc, u32 format)
 }
 
 /* The helper to configure the device context */
-int mtk_cam_dev_core_queue_setup(struct mtk_cam_dev *cam_dev,
-				 struct mtk_cam_dev_queues_setting *setting)
+void mtk_cam_dev_queue_setup(struct mtk_cam_dev *cam_dev,
+			     const struct mtk_cam_dev_queues_setting *setting)
 {
 	unsigned int i, node_idx;
 
@@ -521,12 +537,10 @@ int mtk_cam_dev_core_queue_setup(struct mtk_cam_dev *cam_dev,
 			setting->capture_node_descs[i];
 
 	cam_dev->dev_node_num = node_idx;
-
-	return 0;
 }
 
-int mtk_cam_dev_core_job_finish(struct mtk_cam_dev *cam_dev,
-				struct mtk_cam_dev_finish_param *fram_param)
+int mtk_cam_dev_job_finish(struct mtk_cam_dev *cam_dev,
+			   struct mtk_cam_dev_finish_param *fram_param)
 {
 	struct mtk_cam_dev_buffer *buf, *b0;
 
@@ -597,7 +611,7 @@ void mtk_cam_dev_cal_mplane_pix_fmt(struct device *dev,
 
 void mtk_cam_dev_fmt_set_img(struct device *dev,
 			     struct v4l2_pix_format_mplane *dest_fmt,
-			     struct v4l2_pix_format_mplane *src_fmt,
+			     const struct v4l2_pix_format_mplane *src_fmt,
 			     unsigned int node_id)
 {
 	dest_fmt->width = src_fmt->width;
@@ -630,7 +644,7 @@ void mtk_cam_dev_load_default_fmt(struct device *dev,
 				  struct mtk_cam_dev_node_desc *queue_desc,
 				  struct v4l2_format *dest)
 {
-	struct v4l2_format *default_fmt =
+	const struct v4l2_format *default_fmt =
 		&queue_desc->fmts[queue_desc->default_fmt_idx];
 
 	dest->type = queue_desc->buf_type;
@@ -645,36 +659,6 @@ void mtk_cam_dev_load_default_fmt(struct device *dev,
 		dest->fmt.meta.dataformat = default_fmt->fmt.meta.dataformat;
 		dest->fmt.meta.buffersize = default_fmt->fmt.meta.buffersize;
 	}
-}
-
-/* Initliaze a mtk_cam_dev representing a completed HW ISP device. */
-static int mtk_cam_dev_init(struct mtk_cam_dev *cam_dev,
-			    struct platform_device *pdev)
-{
-	int ret;
-
-	/* v4l2 sub-device registration */
-	dev_info(&cam_dev->pdev->dev, "mem2mem2.name: %s\n",
-		 MTK_CAM_DEV_P1_NAME);
-	ret = mtk_cam_mem2mem2_v4l2_register(cam_dev);
-	if (ret) {
-		dev_err(&cam_dev->pdev->dev,
-			"failed to create V4L2 devices:%d\n", ret);
-		goto failed_mem2mem2;
-	}
-
-	ret = mtk_cam_v4l2_async_register(cam_dev);
-	if (ret) {
-		dev_err(&cam_dev->pdev->dev, "v4l2 async init failed\n");
-		goto failed_async;
-	}
-	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
-
-	return 0;
-
-failed_mem2mem2:
-failed_async:
-	return ret;
 }
 
 /* Get a free buffer from a video node */
@@ -712,7 +696,7 @@ int mtk_cam_dev_queue_req_buffers(struct mtk_cam_dev *cam_dev)
 	struct mtk_cam_dev_start_param s_param;
 	struct mtk_cam_dev_buffer *buf;
 
-	memset(&s_param, 0, sizeof(struct mtk_cam_dev_start_param));
+	memset(&s_param, 0, sizeof(s_param));
 
 	if (!cam_dev->streaming) {
 		dev_dbg(dev, "%s: stream off, no enqueue\n", __func__);
@@ -724,18 +708,8 @@ int mtk_cam_dev_queue_req_buffers(struct mtk_cam_dev *cam_dev)
 		if (!cam_dev->mem2mem2_nodes[node].enabled)
 			continue;
 		buf = mtk_cam_dev_get_pending_buf(cam_dev, node);
-		if (!buf) {
+		if (!buf)
 			continue;
-		}
-
-		buf->daddr =
-			vb2_dma_contig_plane_dma_addr(&buf->vbb.vb2_buf, 0);
-		if (cam_dev->mem2mem2_nodes[node].desc.smem_alloc) {
-			buf->scp_addr = mtk_cam_smem_iova_to_scp_addr
-				(cam_dev->smem_dev, buf->daddr);
-		} else {
-			buf->scp_addr = 0;
-		}
 
 		dev_dbg(dev,
 			"Node:%d fd:%d idx:%d state:%d daddr:%pad addr:%pad",
@@ -756,19 +730,32 @@ int mtk_cam_dev_queue_req_buffers(struct mtk_cam_dev *cam_dev)
 	return 0;
 }
 
-int mtk_cam_dev_core_init(struct platform_device *pdev,
-			  struct mtk_cam_dev *cam_dev)
+int mtk_cam_dev_init(struct platform_device *pdev,
+		     struct mtk_cam_dev *cam_dev)
 {
+	int ret;
+
 	cam_dev->pdev = pdev;
 
-	mtk_cam_dev_core_queue_setup(cam_dev, &queues_setting);
-	mtk_cam_dev_init(cam_dev, pdev);
+	mtk_cam_dev_queue_setup(cam_dev, &queues_setting);
+
+	/* v4l2 sub-device registration */
+	dev_dbg(&cam_dev->pdev->dev, "mem2mem2.name: %s\n",
+		MTK_CAM_DEV_P1_NAME);
+
+	ret = mtk_cam_mem2mem2_v4l2_register(cam_dev);
+	if (ret)
+		return ret;
+
+	ret = mtk_cam_v4l2_async_register(cam_dev);
+	if (ret)
+		return ret;
 
 	return 0;
 }
 
-int mtk_cam_dev_core_release(struct platform_device *pdev,
-			     struct mtk_cam_dev *cam_dev)
+int mtk_cam_dev_release(struct platform_device *pdev,
+			struct mtk_cam_dev *cam_dev)
 {
 	mtk_cam_v4l2_async_unregister(cam_dev);
 	mtk_cam_v4l2_unregister(cam_dev);

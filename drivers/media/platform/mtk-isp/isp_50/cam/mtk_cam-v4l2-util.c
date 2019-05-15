@@ -3,16 +3,7 @@
  * Copyright (c) 2018 Mediatek Corporation.
  * Copyright (c) 2017 Intel Corporation.
  *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License version
- * 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * MTK_CAM-v4l2 is highly based on Intel IPU3 ImgU driver.
+ * MTK_CAM-v4l2-util is highly based on Intel IPU3 ImgU driver.
  *
  */
 
@@ -35,6 +26,7 @@
 #include "mtk_cam.h"
 #include "mtk_cam-ctrl.h"
 #include "mtk_cam-dev.h"
+#include "mtk_cam-smem.h"
 #include "mtk_cam-v4l2-util.h"
 
 #define MTK_CAM_SENINF_PAD_SRC			4
@@ -221,22 +213,6 @@ static int mtk_cam_link_setup(struct media_entity *entity,
 	return 0;
 }
 
-static void mtk_cam_dev_queue_buffers(struct vb2_buffer *vb)
-{
-	struct mtk_cam_dev *cam_dev = vb2_get_drv_priv(vb->vb2_queue);
-	struct mtk_cam_video_device *node = mtk_cam_vbq_to_vdev(vb->vb2_queue);
-	struct mtk_cam_dev_buffer *buf;
-
-	buf = mtk_cam_vb2_buf_to_dev_buf(vb);
-	buf->daddr = vb2_dma_contig_plane_dma_addr(&buf->vbb.vb2_buf, 0);
-	buf->scp_addr = 0;
-
-	dev_dbg(&cam_dev->pdev->dev, "%pad:%pad\n",
-		&buf->daddr, &buf->scp_addr);
-
-	mtk_isp_enqueue(&cam_dev->pdev->dev, node->desc.dma_port, buf);
-}
-
 static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 {
 	struct mtk_cam_dev *mtk_cam_dev = vb2_get_drv_priv(vb->vb2_queue);
@@ -255,7 +231,7 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 		v4l2_buf->vb2_buf.index);
 
 	if (v4l2_buf->request_fd < 0) {
-		mtk_cam_dev_queue_buffers(vb);
+		mtk_isp_enqueue(dev, node->desc.dma_port, buf);
 		return;
 	}
 
@@ -281,15 +257,32 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	}
 }
 
+static int mtk_cam_vb2_buf_init(struct vb2_buffer *vb)
+{
+	struct mtk_cam_dev *cam_dev = vb2_get_drv_priv(vb->vb2_queue);
+	struct device *smem_dev = cam_dev->smem_dev;
+	struct mtk_cam_video_device *node = mtk_cam_vbq_to_vdev(vb->vb2_queue);
+	struct mtk_cam_dev_buffer *buf;
+
+	buf = mtk_cam_vb2_buf_to_dev_buf(vb);
+	buf->daddr = vb2_dma_contig_plane_dma_addr(&buf->vbb.vb2_buf, 0);
+	buf->scp_addr = 0;
+
+	/* scp address is only valid for meta input buffer */
+	if (node->desc.smem_alloc)
+		buf->scp_addr = mtk_cam_smem_iova_to_scp_addr(smem_dev,
+							      buf->daddr);
+
+	return 0;
+}
+
 static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 				   unsigned int *num_buffers,
 				   unsigned int *num_planes,
 				   unsigned int sizes[],
 				   struct device *alloc_devs[])
 {
-	struct mtk_cam_dev *cam_dev = vb2_get_drv_priv(vq);
 	struct mtk_cam_video_device *node = mtk_cam_vbq_to_vdev(vq);
-	struct device *dev = &cam_dev->pdev->dev;
 	unsigned int max_buffer_count = node->desc.max_buf_count;
 	const struct v4l2_format *fmt = &node->vdev_fmt;
 	unsigned int size;
@@ -297,17 +290,6 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 	/* Check the limitation of buffer size */
 	if (max_buffer_count > 0)
 		*num_buffers = clamp_val(*num_buffers, 1, max_buffer_count);
-	else
-		*num_buffers = clamp_val(*num_buffers, 1, VB2_MAX_FRAME);
-
-	if (node->desc.smem_alloc) {
-		alloc_devs[0] = cam_dev->smem_dev;
-		dev_dbg(dev, "Select smem alloc_devs(0x%pK)\n", alloc_devs[0]);
-	} else {
-		alloc_devs[0] = &cam_dev->pdev->dev;
-		dev_dbg(dev, "Select default alloc_devs(0x%pK)\n",
-			alloc_devs[0]);
-	}
 
 	vq->dma_attrs |= DMA_ATTR_NON_CONSISTENT;
 
@@ -318,10 +300,7 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 		size = fmt->fmt.pix_mp.plane_fmt[0].sizeimage;
 
 	/* Validate initialized num_planes & size[0] */
-	if (*num_planes) {
-		if (sizes[0] < size)
-			return -EINVAL;
-	} else {
+	if (!*num_planes) {
 		*num_planes = 1;
 		sizes[0] = size;
 	}
@@ -383,9 +362,12 @@ static int mtk_cam_vb2_start_streaming(struct vb2_queue *vq,
 	if (!node->enabled) {
 		dev_err(&cam_dev->pdev->dev, "Node:%d is not enable\n",
 			node->id);
-		ret = -EINVAL;
+		ret = -ENOLINK;
 		goto fail_return_bufs;
 	}
+
+	if (!mtk_cam_all_nodes_streaming(cam_dev, node))
+		return 0;
 
 	ret = media_pipeline_start(&node->vdev.entity, &cam_dev->pipeline);
 	if (ret < 0) {
@@ -393,9 +375,6 @@ static int mtk_cam_vb2_start_streaming(struct vb2_queue *vq,
 			node->id, __func__);
 		goto fail_return_bufs;
 	}
-
-	if (!mtk_cam_all_nodes_streaming(cam_dev, node))
-		return 0;
 
 	/* Start streaming of the whole pipeline now */
 	ret = v4l2_subdev_call(&cam_dev->subdev, video, s_stream, 1);
@@ -424,9 +403,9 @@ static void mtk_cam_vb2_stop_streaming(struct vb2_queue *vq)
 		if (v4l2_subdev_call(&cam_dev->subdev, video, s_stream, 0))
 			dev_err(&cam_dev->pdev->dev,
 				"failed to stop streaming\n");
+		media_pipeline_stop(&node->vdev.entity);
 	}
 	mtk_cam_return_all_buffers(cam_dev, node, VB2_BUF_STATE_ERROR);
-	media_pipeline_stop(&node->vdev.entity);
 }
 
 int mtk_cam_videoc_querycap(struct file *file, void *fh,
@@ -447,7 +426,7 @@ int mtk_cam_videoc_enum_fmt(struct file *file, void *fh,
 {
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
 
-	if (f->index > node->desc.num_fmts || f->type != node->vbq.type)
+	if (f->index >= node->desc.num_fmts)
 		return -EINVAL;
 
 	f->pixelformat = node->desc.fmts[f->index].fmt.pix_mp.pixelformat;
@@ -460,7 +439,7 @@ int mtk_cam_videoc_g_fmt(struct file *file, void *fh, struct v4l2_format *f)
 {
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
 
-	if (f->type != node->vbq.type)
+	if (!node->desc.num_fmts)
 		return -EINVAL;
 
 	f->fmt = node->vdev_fmt.fmt;
@@ -473,11 +452,8 @@ int mtk_cam_videoc_try_fmt(struct file *file, void *fh,
 {
 	struct mtk_cam_dev *cam_dev = video_drvdata(file);
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
-	struct v4l2_format *dev_fmt;
+	const struct v4l2_format *dev_fmt;
 	__u32  width, height;
-
-	if (in_fmt->type != node->vbq.type)
-		return -EINVAL;
 
 	dev_dbg(&cam_dev->pdev->dev, "%s: fmt:%c%c%c%c, w*h:%u*%u\n",
 		__func__,
@@ -522,9 +498,6 @@ int mtk_cam_videoc_s_fmt(struct file *file, void *fh, struct v4l2_format *f)
 	struct mtk_cam_dev *cam_dev = video_drvdata(file);
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
 
-	if (f->type != node->vbq.type)
-		return -EINVAL;
-
 	if (cam_dev->streaming)
 		return -EBUSY;
 
@@ -564,44 +537,23 @@ int mtk_cam_vidioc_s_input(struct file *file, void *fh, unsigned int input)
 	return input == 0 ? 0 : -EINVAL;
 }
 
-int mtk_cam_vidioc_subscribe_event(struct v4l2_fh *fh,
-				   const struct v4l2_event_subscription *sub)
-{
-	switch (sub->type) {
-	case V4L2_EVENT_CTRL:
-		return v4l2_ctrl_subscribe_event(fh, sub);
-	default:
-		return -EINVAL;
-	}
-}
-
 int mtk_cam_enum_framesizes(struct file *filp, void *priv,
 			    struct v4l2_frmsizeenum *sizes)
 {
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(filp);
-	struct v4l2_format *dev_fmt;
+	const struct v4l2_format *dev_fmt;
 
 	dev_fmt = mtk_cam_dev_find_fmt(&node->desc, sizes->pixel_format);
 	if (!dev_fmt || sizes->index)
 		return -EINVAL;
 
-	if (node->id == MTK_CAM_P1_MAIN_STREAM_OUT) {
-		sizes->type = V4L2_FRMSIZE_TYPE_CONTINUOUS;
-		sizes->stepwise.max_width = IMG_MAX_WIDTH;
-		sizes->stepwise.min_width = IMG_MIN_WIDTH;
-		sizes->stepwise.max_height = IMG_MAX_HEIGHT;
-		sizes->stepwise.min_height = IMG_MIN_HEIGHT;
-		sizes->stepwise.step_height = 1;
-		sizes->stepwise.step_width = 1;
-	} else if (node->id == MTK_CAM_P1_PACKED_BIN_OUT) {
-		sizes->type = V4L2_FRMSIZE_TYPE_CONTINUOUS;
-		sizes->stepwise.max_width = RRZ_MAX_WIDTH;
-		sizes->stepwise.min_width = RRZ_MIN_WIDTH;
-		sizes->stepwise.max_height = RRZ_MAX_HEIGHT;
-		sizes->stepwise.min_height = RRZ_MIN_HEIGHT;
-		sizes->stepwise.step_height = 1;
-		sizes->stepwise.step_width = 1;
-	}
+	sizes->type = node->desc.frmsizes->type;
+	sizes->stepwise.max_width = node->desc.frmsizes->stepwise.max_width;
+	sizes->stepwise.min_width = node->desc.frmsizes->stepwise.min_width;
+	sizes->stepwise.max_height = node->desc.frmsizes->stepwise.max_height;
+	sizes->stepwise.min_height = node->desc.frmsizes->stepwise.min_height;
+	sizes->stepwise.step_height = node->desc.frmsizes->stepwise.step_height;
+	sizes->stepwise.step_width = node->desc.frmsizes->stepwise.step_width;
 
 	return 0;
 }
@@ -611,13 +563,14 @@ int mtk_cam_meta_enum_format(struct file *file, void *fh,
 {
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
 
-	/* Each node is dedicated to only one meta format */
+	/* This function is used for vidioc_enum_fmt_meta_cap & out */
 	if (f->index > 0 || f->type != node->vbq.type)
 		return -EINVAL;
 
 	strscpy(f->description, node->desc.description,
 		sizeof(node->desc.description));
 	f->pixelformat = node->vdev_fmt.fmt.meta.dataformat;
+	f->flags = 0;
 
 	return 0;
 }
@@ -627,11 +580,12 @@ int mtk_cam_videoc_g_meta_fmt(struct file *file, void *fh,
 {
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
 
-	/* Each node is dedicated to only one meta format */
+	/* This function is used for vidioc_enum_fmt_meta_cap & out */
 	if (f->type != node->vbq.type)
 		return -EINVAL;
 
-	f->fmt = node->vdev_fmt.fmt;
+	f->fmt.meta.dataformat = node->vdev_fmt.fmt.meta.dataformat;
+	f->fmt.meta.buffersize = node->vdev_fmt.fmt.meta.buffersize;
 
 	return 0;
 }
@@ -670,12 +624,13 @@ static void mtk_cam_vb2_buf_request_complete(struct vb2_buffer *vb)
 }
 
 static const struct vb2_ops mtk_cam_vb2_ops = {
-	.buf_queue = mtk_cam_vb2_buf_queue,
 	.queue_setup = mtk_cam_vb2_queue_setup,
-	.start_streaming = mtk_cam_vb2_start_streaming,
-	.stop_streaming = mtk_cam_vb2_stop_streaming,
 	.wait_prepare = vb2_ops_wait_prepare,
 	.wait_finish = vb2_ops_wait_finish,
+	.buf_init = mtk_cam_vb2_buf_init,
+	.start_streaming = mtk_cam_vb2_start_streaming,
+	.stop_streaming = mtk_cam_vb2_stop_streaming,
+	.buf_queue = mtk_cam_vb2_buf_queue,
 	.buf_request_complete = mtk_cam_vb2_buf_request_complete,
 };
 
@@ -690,28 +645,6 @@ static const struct v4l2_file_operations mtk_cam_v4l2_fops = {
 #endif
 };
 
-/*
- * Config node's video properties
- * according to the device context requirement
- */
-static void mtk_cam_node_to_v4l2(struct mtk_cam_dev *cam_dev,
-				 unsigned int node,
-				 struct video_device *vdev,
-				 struct v4l2_format *f)
-{
-	struct mtk_cam_dev_node_desc *node_desc =
-		&cam_dev->mem2mem2_nodes[node].desc;
-
-	/* set cap/type/ioctl_ops of the video device */
-	vdev->device_caps = V4L2_CAP_STREAMING | node_desc->cap;
-	f->type = node_desc->buf_type;
-	vdev->ioctl_ops = node_desc->ioctl_ops;
-
-	mtk_cam_dev_load_default_fmt(&cam_dev->pdev->dev,
-				     node_desc,
-				     f);
-}
-
 static const struct media_device_ops mtk_cam_media_req_ops = {
 	.req_validate = vb2_request_validate,
 	.req_queue = vb2_request_queue,
@@ -720,8 +653,6 @@ static const struct media_device_ops mtk_cam_media_req_ops = {
 static int mtk_cam_media_register(struct device *dev,
 				  struct media_device *media_dev)
 {
-	int ret;
-
 	media_dev->dev = dev;
 	strscpy(media_dev->model, MTK_CAM_DEV_P1_NAME,
 		sizeof(media_dev->model));
@@ -730,46 +661,124 @@ static int mtk_cam_media_register(struct device *dev,
 	media_dev->hw_revision = 0;
 	media_device_init(media_dev);
 	media_dev->ops = &mtk_cam_media_req_ops;
-	dev_info(dev, "Register media device: %s, 0x%pK",
-		 MTK_CAM_DEV_P1_NAME, media_dev);
 
-	ret = media_device_register(media_dev);
-	if (ret) {
-		dev_err(dev, "failed to register media device (%d)\n", ret);
-		goto fail_v4l2_dev;
-	}
-
-	return 0;
-
-fail_v4l2_dev:
-	media_device_unregister(media_dev);
-	media_device_cleanup(media_dev);
-
-	return ret;
+	return media_device_register(media_dev);
 }
 
-int mtk_cam_v4l2_register(struct device *dev,
-			  struct media_device *media_dev,
-			  struct v4l2_device *v4l2_dev,
-			  struct v4l2_ctrl_handler *ctrl_handler)
+static int mtk_cam_video_register(struct mtk_cam_dev *cam_dev, unsigned int i)
 {
+	struct device *dev = &cam_dev->pdev->dev;
+	struct mtk_cam_video_device *node = &cam_dev->mem2mem2_nodes[i];
+	struct video_device *vdev = &node->vdev;
+	struct vb2_queue *vbq = &node->vbq;
+	u32 output = !cam_dev->mem2mem2_nodes[i].desc.capture;
+	u32 link_flags = cam_dev->mem2mem2_nodes[i].desc.link_flags;
 	int ret;
 
-	/* Set up v4l2 device */
-	v4l2_dev->ctrl_handler = ctrl_handler;
-	v4l2_dev->mdev = media_dev;
-	dev_info(dev, "Register v4l2 device: 0x%pK", v4l2_dev);
-	ret = v4l2_device_register(dev, v4l2_dev);
+	cam_dev->subdev_pads[i].flags = output ?
+		MEDIA_PAD_FL_SINK : MEDIA_PAD_FL_SOURCE;
+
+	/* Initialize miscellaneous variables */
+	mutex_init(&node->lock);
+	spin_lock_init(&node->slock);
+	INIT_LIST_HEAD(&node->pending_list);
+
+	/* Initialize media entities */
+	ret = media_entity_pads_init(&vdev->entity, 1, &node->vdev_pad);
 	if (ret) {
-		dev_err(dev, "failed to register V4L2 device (%d)\n", ret);
-		goto fail_v4l2_dev;
+		dev_err(dev, "failed initialize media pad:%d\n", ret);
+		goto fail_media_pad;
 	}
+	node->enabled = false;
+	node->id = i;
+	node->vdev_pad.flags = cam_dev->subdev_pads[i].flags;
+	mtk_cam_dev_load_default_fmt(&cam_dev->pdev->dev,
+				     &node->desc,
+				     &node->vdev_fmt);
+
+	/* Initialize vbq */
+	vbq->type = node->vdev_fmt.type;
+	if (vbq->type == V4L2_BUF_TYPE_META_OUTPUT)
+		vbq->io_modes = VB2_MMAP;
+	else
+		vbq->io_modes = VB2_MMAP | VB2_DMABUF;
+
+	if (node->desc.smem_alloc) {
+		vbq->bidirectional = 1;
+		vbq->dev = cam_dev->smem_dev;
+	} else {
+		vbq->dev = &cam_dev->pdev->dev;
+	}
+
+	if (vbq->type == V4L2_BUF_TYPE_META_CAPTURE)
+		vdev->entity.function =
+			MEDIA_ENT_F_PROC_VIDEO_STATISTICS;
+	vbq->ops = &mtk_cam_vb2_ops;
+	vbq->mem_ops = &vb2_dma_contig_memops;
+	vbq->buf_struct_size = sizeof(struct mtk_cam_dev_buffer);
+	vbq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
+	vbq->min_buffers_needed = 0;	/* Can streamon w/o buffers */
+	/* Put the process hub sub device in the vb2 private data */
+	vbq->drv_priv = cam_dev;
+	vbq->lock = &node->lock;
+	vbq->supports_requests = true;
+
+	ret = vb2_queue_init(vbq);
+	if (ret) {
+		dev_err(dev, "failed to init. vb2 queue:%d\n", ret);
+		goto fail_vb2_queue;
+	}
+
+	/* Initialize vdev */
+	snprintf(vdev->name, sizeof(vdev->name), "%s %s",
+		 MTK_CAM_DEV_P1_NAME, node->desc.name);
+	/* set cap/type/ioctl_ops of the video device */
+	vdev->device_caps = node->desc.cap | V4L2_CAP_STREAMING;
+	vdev->ioctl_ops = node->desc.ioctl_ops;
+	vdev->release = video_device_release_empty;
+	vdev->fops = &mtk_cam_v4l2_fops;
+	vdev->lock = &node->lock;
+	vdev->v4l2_dev = &cam_dev->v4l2_dev;
+	vdev->queue = &node->vbq;
+	vdev->vfl_dir = output ? VFL_DIR_TX : VFL_DIR_RX;
+	vdev->entity.ops = NULL;
+	/* Enable private control for image video devices */
+	if (node->desc.image) {
+		mtk_cam_ctrl_init(cam_dev, &node->ctrl_handler);
+		vdev->ctrl_handler = &node->ctrl_handler;
+	}
+	video_set_drvdata(vdev, cam_dev);
+	dev_dbg(dev, "register vdev:%d:%s\n", i, vdev->name);
+
+	ret = video_register_device(vdev, VFL_TYPE_GRABBER, -1);
+	if (ret) {
+		dev_err(dev, "failed to register vde:%d\n", ret);
+		goto fail_vdev;
+	}
+
+	/* Create link between video node and the subdev pad */
+	if (output) {
+		ret = media_create_pad_link(&vdev->entity, 0,
+					    &cam_dev->subdev.entity,
+					    i, link_flags);
+	} else {
+		ret = media_create_pad_link(&cam_dev->subdev.entity,
+					    i, &vdev->entity, 0,
+					    link_flags);
+	}
+	if (ret)
+		goto fail_link;
 
 	return 0;
 
-fail_v4l2_dev:
-	media_device_unregister(media_dev);
-	media_device_cleanup(media_dev);
+fail_link:
+	video_unregister_device(vdev);
+fail_vdev:
+	vb2_queue_release(vbq);
+fail_vb2_queue:
+	media_entity_cleanup(&vdev->entity);
+fail_media_pad:
+	mutex_destroy(&node->lock);
 
 	return ret;
 }
@@ -787,22 +796,24 @@ int mtk_cam_mem2mem2_v4l2_register(struct mtk_cam_dev *cam_dev)
 				     &cam_dev->media_dev);
 	if (ret) {
 		dev_err(dev, "failed to register media device:%d\n", ret);
-		goto fail_media_dev;
+		return ret;
 	}
+	dev_info(dev, "Register media device: %s, 0x%pK",
+		 MTK_CAM_DEV_P1_NAME, cam_dev->media_dev);
 
-	ret = mtk_cam_v4l2_register(dev,
-				    &cam_dev->media_dev,
-				    &cam_dev->v4l2_dev,
-				    NULL);
+	/* Set up v4l2 device */
+	cam_dev->v4l2_dev.mdev = &cam_dev->media_dev;
+	ret = v4l2_device_register(dev, &cam_dev->v4l2_dev);
 	if (ret) {
 		dev_err(dev, "failed to register V4L2 device:%d\n", ret);
 		goto fail_v4l2_dev;
 	}
+	dev_info(dev, "Register v4l2 device: 0x%pK", cam_dev->v4l2_dev);
 
 	/* Initialize subdev media entity */
-	cam_dev->subdev_pads = kcalloc(num_subdev_pads,
-				       sizeof(*cam_dev->subdev_pads),
-				       GFP_KERNEL);
+	cam_dev->subdev_pads = devm_kcalloc(dev, num_subdev_pads,
+					    sizeof(*cam_dev->subdev_pads),
+					    GFP_KERNEL);
 	if (!cam_dev->subdev_pads) {
 		ret = -ENOMEM;
 		goto fail_subdev_pads;
@@ -813,7 +824,7 @@ int mtk_cam_mem2mem2_v4l2_register(struct mtk_cam_dev *cam_dev)
 				     cam_dev->subdev_pads);
 	if (ret) {
 		dev_err(dev, "failed initialize media pads:%d:\n", ret);
-		goto fail_media_entity;
+		goto fail_subdev_pads;
 	}
 
 	/* Initialize all pads with MEDIA_PAD_FL_SOURCE */
@@ -834,125 +845,37 @@ int mtk_cam_mem2mem2_v4l2_register(struct mtk_cam_dev *cam_dev)
 	v4l2_set_subdevdata(&cam_dev->subdev, cam_dev);
 	cam_dev->subdev.internal_ops = &mtk_cam_subdev_internal_ops;
 
-	dev_info(dev, "register subdev: %s\n", cam_dev->subdev.name);
 	ret = v4l2_device_register_subdev(&cam_dev->v4l2_dev, &cam_dev->subdev);
 	if (ret) {
 		dev_err(dev, "failed initialize subdev:%d\n", ret);
 		goto fail_subdev;
 	}
+	dev_info(dev, "register subdev: %s\n", cam_dev->subdev.name);
 
 	/* Create video nodes and links */
 	for (i = 0; i < num_nodes; i++) {
-		struct mtk_cam_video_device *node = &cam_dev->mem2mem2_nodes[i];
-		struct video_device *vdev = &node->vdev;
-		struct vb2_queue *vbq = &node->vbq;
-		u32 output = !cam_dev->mem2mem2_nodes[i].desc.capture;
-		u32 link_flags = cam_dev->mem2mem2_nodes[i].desc.link_flags;
-
-		cam_dev->subdev_pads[i].flags = output ?
-			MEDIA_PAD_FL_SINK : MEDIA_PAD_FL_SOURCE;
-
-		/* Initialize miscellaneous variables */
-		mutex_init(&node->lock);
-		spin_lock_init(&node->slock);
-		INIT_LIST_HEAD(&node->pending_list);
-
-		/* Initialize formats to default values */
-		mtk_cam_node_to_v4l2(cam_dev, i, vdev, &node->vdev_fmt);
-
-		/* Initialize media entities */
-		ret = media_entity_pads_init(&vdev->entity, 1, &node->vdev_pad);
-		if (ret) {
-			dev_err(dev, "failed initialize media pad:%d\n", ret);
-			goto fail_vdev_media_entity;
-		}
-		node->enabled = false;
-		node->id = i;
-		node->vdev_pad.flags = cam_dev->subdev_pads[i].flags;
-		vdev->entity.ops = NULL;
-
-		/* Initialize vbq */
-		vbq->type = node->vdev_fmt.type;
-		if (vbq->type == V4L2_BUF_TYPE_META_OUTPUT)
-			vbq->io_modes = VB2_MMAP;
-		else
-			vbq->io_modes = VB2_MMAP | VB2_DMABUF;
-		if (node->desc.smem_alloc)
-			vbq->bidirectional = 1;
-		if (vbq->type == V4L2_BUF_TYPE_META_CAPTURE)
-			vdev->entity.function =
-				MEDIA_ENT_F_PROC_VIDEO_STATISTICS;
-		vbq->ops = &mtk_cam_vb2_ops;
-		vbq->mem_ops = &vb2_dma_contig_memops;
-		vbq->buf_struct_size = sizeof(struct mtk_cam_dev_buffer);
-		vbq->timestamp_flags = V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
-		vbq->min_buffers_needed = 0;	/* Can streamon w/o buffers */
-		/* Put the process hub sub device in the vb2 private data */
-		vbq->drv_priv = cam_dev;
-		vbq->lock = &node->lock;
-		vbq->supports_requests = true;
-
-		ret = vb2_queue_init(vbq);
-		if (ret) {
-			dev_err(dev, "failed to init. vb2 queue:%d\n", ret);
-			goto fail_vdev;
-		}
-
-		/* Initialize vdev */
-		snprintf(vdev->name, sizeof(vdev->name), "%s %s",
-			 MTK_CAM_DEV_P1_NAME, node->desc.name);
-		vdev->release = video_device_release_empty;
-		vdev->fops = &mtk_cam_v4l2_fops;
-		vdev->lock = &node->lock;
-		vdev->v4l2_dev = &cam_dev->v4l2_dev;
-		vdev->queue = &node->vbq;
-		vdev->vfl_dir = output ? VFL_DIR_TX : VFL_DIR_RX;
-		/* Enable private control for image video devices */
-		if (node->desc.image) {
-			mtk_cam_ctrl_init(cam_dev, &node->ctrl_handler);
-			vdev->ctrl_handler = &node->ctrl_handler;
-		}
-		video_set_drvdata(vdev, cam_dev);
-		dev_info(dev, "register vdev:%d:%s\n", i, vdev->name);
-		ret = video_register_device(vdev, VFL_TYPE_GRABBER, -1);
-		if (ret) {
-			dev_err(dev, "failed to register vde:%d\n", ret);
-			goto fail_vdev;
-		}
-
-		/* Create link between video node and the subdev pad */
-		if (output) {
-			ret = media_create_pad_link(&vdev->entity, 0,
-						    &cam_dev->subdev.entity,
-						    i, link_flags);
-		} else {
-			ret = media_create_pad_link(&cam_dev->subdev.entity,
-						    i, &vdev->entity, 0,
-						    link_flags);
-		}
+		ret = mtk_cam_video_register(cam_dev, i);
 		if (ret)
-			goto fail_link;
+			goto fail_video_register;
 	}
+
+	vb2_dma_contig_set_max_seg_size(dev, DMA_BIT_MASK(32));
 
 	return 0;
 
+fail_video_register:
+	i--;
 	for (; i >= 0; i--) {
-fail_link:
 		video_unregister_device(&cam_dev->mem2mem2_nodes[i].vdev);
-fail_vdev:
 		media_entity_cleanup(&cam_dev->mem2mem2_nodes[i].vdev.entity);
-fail_vdev_media_entity:
 		mutex_destroy(&cam_dev->mem2mem2_nodes[i].lock);
 	}
 fail_subdev:
 	media_entity_cleanup(&cam_dev->subdev.entity);
-fail_media_entity:
-	kfree(cam_dev->subdev_pads);
 fail_subdev_pads:
 	v4l2_device_unregister(&cam_dev->v4l2_dev);
 fail_v4l2_dev:
-fail_media_dev:
-	dev_err(dev, "fail_v4l2_dev mdev: 0x%pK", &cam_dev->media_dev);
+	dev_err(dev, "fail_v4l2_dev mdev: 0x%pK:%d", &cam_dev->media_dev, ret);
 	media_device_unregister(&cam_dev->media_dev);
 	media_device_cleanup(&cam_dev->media_dev);
 
@@ -1057,10 +980,10 @@ int mtk_cam_v4l2_async_register(struct mtk_cam_dev *cam_dev)
 {
 	int ret;
 
-	ret = v4l2_async_notifier_parse_fwnode_endpoints
-		(&cam_dev->pdev->dev, &cam_dev->notifier,
-		 sizeof(struct v4l2_async_subdev),
-		 mtk_cam_dev_fwnode_parse);
+	ret = v4l2_async_notifier_parse_fwnode_endpoints(
+		&cam_dev->pdev->dev, &cam_dev->notifier,
+		sizeof(struct v4l2_async_subdev),
+		mtk_cam_dev_fwnode_parse);
 	if (ret < 0)
 		return ret;
 

@@ -1,19 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2018 Mediatek Corporation.
- * Copyright (c) 2017 Intel Corporation.
- *
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License version
- * 2 as published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- *
- * MTK_CAM-dev is highly based on Intel IPU3 ImgU driver.
- *
+ * Copyright (c) 2018 MediaTek Inc.
  */
 
 #ifndef __MTK_CAM_DEV_H__
@@ -34,11 +21,9 @@
 
 #define MTK_CAM_DEV_NODES		11
 
-/* Input video nodes */
 #define MTK_CAM_P1_META_IN_0		0
 #define MTK_CAM_P1_TOTAL_OUTPUT		1
 
-/* Output video nodes */
 #define MTK_CAM_P1_MAIN_STREAM_OUT	1
 #define MTK_CAM_P1_PACKED_BIN_OUT	2
 #define MTK_CAM_P1_META_OUT_0		3
@@ -57,9 +42,9 @@ struct mtk_cam_dev_buffer {
 
 /* Attributes setup by device owner */
 struct mtk_cam_dev_queues_setting {
-	struct mtk_cam_dev_node_desc *output_node_descs;
+	const struct mtk_cam_dev_node_desc *output_node_descs;
 	unsigned int total_output_nodes;
-	struct mtk_cam_dev_node_desc *capture_node_descs;
+	const struct mtk_cam_dev_node_desc *capture_node_descs;
 	unsigned int total_capture_nodes;
 };
 
@@ -94,6 +79,7 @@ struct mtk_cam_dev_finish_param {
  * @max_buf_count: maximum V4L2 buffer count
  * @ioctl_ops:  mapped to v4l2_ioctl_ops
  * @fmts:	supported format
+ * @frmsizes:	supported frame size number
  *
  */
 struct mtk_cam_dev_node_desc {
@@ -111,7 +97,8 @@ struct mtk_cam_dev_node_desc {
 	u8 default_fmt_idx;
 	u8 max_buf_count;
 	const struct v4l2_ioctl_ops *ioctl_ops;
-	struct v4l2_format *fmts;
+	const struct v4l2_format *fmts;
+	const struct v4l2_frmsizeenum *frmsizes;
 };
 
 /*
@@ -133,10 +120,10 @@ struct mtk_cam_video_device {
 	unsigned int id;
 	unsigned int enabled;
 	struct v4l2_format vdev_fmt;
+	struct mtk_cam_dev_node_desc desc;
 	struct video_device vdev;
 	struct media_pad vdev_pad;
 	struct vb2_queue vbq;
-	struct mtk_cam_dev_node_desc desc;
 	struct v4l2_ctrl_handler ctrl_handler;
 	struct list_head pending_list;
 	/* Used for vbq & vdev */
@@ -189,8 +176,8 @@ struct mtk_cam_dev {
 	unsigned int request_count;
 };
 
-int mtk_cam_dev_core_init(struct platform_device *pdev,
-			  struct mtk_cam_dev *cam_dev);
+int mtk_cam_dev_init(struct platform_device *pdev,
+		     struct mtk_cam_dev *cam_dev);
 int mtk_cam_v4l2_register(struct device *dev,
 			  struct media_device *media_dev,
 			  struct v4l2_device *v4l2_dev,
@@ -200,19 +187,19 @@ int mtk_cam_mem2mem2_v4l2_register(struct mtk_cam_dev *cam_dev);
 int mtk_cam_v4l2_async_register(struct mtk_cam_dev *cam_dev);
 void mtk_cam_v4l2_async_unregister(struct mtk_cam_dev *cam_dev);
 int mtk_cam_dev_queue_req_buffers(struct mtk_cam_dev *cam_dev);
-int mtk_cam_dev_core_release(struct platform_device *pdev,
-			     struct mtk_cam_dev *cam_dev);
-int mtk_cam_dev_core_queue_setup(struct mtk_cam_dev *cam_dev,
-				 struct mtk_cam_dev_queues_setting *setting);
-int mtk_cam_dev_core_job_finish(struct mtk_cam_dev *cam_dev,
-				struct mtk_cam_dev_finish_param *param);
+int mtk_cam_dev_release(struct platform_device *pdev,
+			struct mtk_cam_dev *cam_dev);
+void mtk_cam_dev_queue_setup(struct mtk_cam_dev *cam_dev,
+			     const struct mtk_cam_dev_queues_setting *setting);
+int mtk_cam_dev_job_finish(struct mtk_cam_dev *cam_dev,
+			   struct mtk_cam_dev_finish_param *param);
 int mtk_cam_dev_event_frame_sync(struct mtk_cam_dev *cam_dev,
 				 __u32 frame_seq_no);
 void mtk_cam_dev_fmt_set_img(struct device *dev,
 			     struct v4l2_pix_format_mplane *dest_fmt,
-			     struct v4l2_pix_format_mplane *src_fmt,
+			     const struct v4l2_pix_format_mplane *src_fmt,
 			     unsigned int node_id);
-struct v4l2_format *
+const struct v4l2_format *
 mtk_cam_dev_find_fmt(struct mtk_cam_dev_node_desc *queue_desc, u32 format);
 void mtk_cam_dev_load_default_fmt(struct device *dev,
 				  struct mtk_cam_dev_node_desc *queue,

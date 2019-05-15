@@ -1,17 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
-/*
- * Copyright (c) 2018 MediaTek Inc.
- * Author: Ryan Yu <ryan.yu@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
+//
+// Copyright (c) 2018 MediaTek Inc.
 
 #include <linux/device.h>
 #include <linux/platform_device.h>
@@ -37,36 +26,38 @@ static int handle_ctrl_get_bin_info(struct v4l2_ctrl *ctrl)
 	return 0;
 }
 
-static int handle_ctrl_get_raw_path(struct v4l2_ctrl *ctrl)
+static int handle_ctrl_get_process_raw(struct v4l2_ctrl *ctrl)
 {
 	struct mtk_cam_dev *cam_dev = ctrl->priv;
 	struct isp_p1_device *p1_dev = get_p1_device(&cam_dev->pdev->dev);
 
-	ctrl->val = p1_dev->isp_ctx.isp_raw_path;
+	ctrl->val = (p1_dev->isp_ctx.isp_raw_path) ?
+		ISP_PROCESS_RAW_PATH : ISP_PURE_RAW_PATH;
 
-	dev_dbg(&cam_dev->pdev->dev, "Get raw path:%d", ctrl->val);
+	dev_dbg(&cam_dev->pdev->dev, "Get process raw:%d", ctrl->val);
 
 	return 0;
 }
 
-static int handle_ctrl_set_raw_path(struct v4l2_ctrl *ctrl)
+static int handle_ctrl_set_process_raw(struct v4l2_ctrl *ctrl)
 {
 	struct mtk_cam_dev *cam_dev = ctrl->priv;
 	struct isp_p1_device *p1_dev = get_p1_device(&cam_dev->pdev->dev);
 
-	p1_dev->isp_ctx.isp_raw_path = ctrl->val;
-	dev_dbg(&cam_dev->pdev->dev, "Set raw path:%d", ctrl->val);
+	p1_dev->isp_ctx.isp_raw_path = (ctrl->val) ?
+		ISP_PROCESS_RAW_PATH : ISP_PURE_RAW_PATH;
+	dev_dbg(&cam_dev->pdev->dev, "Set process raw:%d", ctrl->val);
 	return 0;
 }
 
 static int mtk_cam_dev_g_ctrl(struct v4l2_ctrl *ctrl)
 {
 	switch (ctrl->id) {
-	case V4L2_CID_PRIVATE_GET_BIN_INFO:
+	case V4L2_CID_MTK_GET_BIN_INFO:
 		handle_ctrl_get_bin_info(ctrl);
 		break;
-	case V4L2_CID_PRIVATE_RAW_PATH:
-		handle_ctrl_get_raw_path(ctrl);
+	case V4L2_CID_MTK_PROCESSING_RAW:
+		handle_ctrl_get_process_raw(ctrl);
 		break;
 	default:
 		return -EINVAL;
@@ -77,8 +68,8 @@ static int mtk_cam_dev_g_ctrl(struct v4l2_ctrl *ctrl)
 static int mtk_cam_dev_s_ctrl(struct v4l2_ctrl *ctrl)
 {
 	switch (ctrl->id) {
-	case V4L2_CID_PRIVATE_RAW_PATH:
-		return handle_ctrl_set_raw_path(ctrl);
+	case V4L2_CID_MTK_PROCESSING_RAW:
+		return handle_ctrl_set_process_raw(ctrl);
 	default:
 		return -EINVAL;
 	}
@@ -92,7 +83,7 @@ static const struct v4l2_ctrl_ops mtk_cam_dev_ctrl_ops = {
 struct v4l2_ctrl_config mtk_cam_controls[] = {
 	{
 	.ops = &mtk_cam_dev_ctrl_ops,
-	.id = V4L2_CID_PRIVATE_GET_BIN_INFO,
+	.id = V4L2_CID_MTK_GET_BIN_INFO,
 	.name = "MTK CAM GET BIN INFO",
 	.type = V4L2_CTRL_TYPE_INTEGER,
 	.min = (IMG_MIN_WIDTH << 16) | IMG_MIN_HEIGHT,
@@ -103,8 +94,8 @@ struct v4l2_ctrl_config mtk_cam_controls[] = {
 	},
 	{
 	.ops = &mtk_cam_dev_ctrl_ops,
-	.id = V4L2_CID_PRIVATE_RAW_PATH,
-	.name = "MTK CAM RAW PATH",
+	.id = V4L2_CID_MTK_PROCESSING_RAW,
+	.name = "MTK CAM PROCESSING RAW",
 	.type = V4L2_CTRL_TYPE_BOOLEAN,
 	.min = 0,
 	.max = 1,

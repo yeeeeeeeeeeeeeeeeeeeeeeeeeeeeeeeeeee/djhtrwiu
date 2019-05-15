@@ -16,4 +16,4 @@ mtk-cam-isp-objs += \
 	mtk_cam-ctrl.o mtk_cam-scp.o \
 	mtk_cam-v4l2-util.o mtk_cam-smem-dev.o
 
-obj-$(CONFIG_VIDEO_MEDIATEK_ISP_PASS1_SUPPORT) += mtk-cam-isp.o
+obj-$(CONFIG_VIDEO_MEDIATEK_ISP_PASS1) += mtk-cam-isp.o

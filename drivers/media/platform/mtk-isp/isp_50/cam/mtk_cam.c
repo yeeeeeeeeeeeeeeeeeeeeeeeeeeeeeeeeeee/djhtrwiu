@@ -1,17 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
-/*
- * Copyright (c) 2018 MediaTek Inc.
- * Author: Ryan Yu <ryan.yu@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
+//
+// Copyright (c) 2018 MediaTek Inc.
 
 #include <linux/atomic.h>
 #include <linux/cdev.h>
@@ -47,7 +36,7 @@ MODULE_DEVICE_TABLE(of, mtk_isp_of_ids);
 
 /* list of clocks required by isp cam */
 static const char * const mtk_isp_clks[] = {
-	"CAMSYS_CAM_CGPDN", "CAMSYS_CAMTG_CGPDN"
+	"camsys_cam_cgpdn", "camsys_camtg_cgpdn"
 };
 
 static void isp_dump_dma_status(struct isp_device *isp_dev)
@@ -85,14 +74,14 @@ static void mtk_isp_notify(struct mtk_isp_p1_ctx *isp_ctx,
 	dev_dbg(dev, "request fd:%d frame_seq_no:%d\n",
 		fram_param.request_fd,
 		fram_param.frame_seq_no);
-	mtk_cam_dev_core_job_finish(p1_dev->cam_dev, &fram_param);
+	mtk_cam_dev_job_finish(&p1_dev->cam_dev, &fram_param);
 }
 
 static void isp_deque_frame(struct isp_p1_device *p1_dev,
 			    unsigned int node_id, int vb2_index,
 			    int frame_seq_no)
 {
-	struct mtk_cam_dev *cam_dev = p1_dev->cam_dev;
+	struct mtk_cam_dev *cam_dev = &p1_dev->cam_dev;
 	struct device *dev = &p1_dev->pdev->dev;
 	struct vb2_queue *vb2_queue = &cam_dev->mem2mem2_nodes[node_id].vbq;
 	struct vb2_buffer *vb;
@@ -176,7 +165,6 @@ static int isp_deque_work(void *data)
 	struct isp_p1_device *p1_dev = (struct isp_p1_device *)data;
 	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
 	struct device *dev = &p1_dev->pdev->dev;
-	struct mtk_cam_dev *cam_dev = p1_dev->cam_dev;
 	struct mtk_cam_dev_stat_event_data event_data;
 	atomic_t *irq_data_end = &isp_ctx->irq_data_end;
 	atomic_t *irq_data_start = &isp_ctx->irq_data_start;
@@ -207,7 +195,7 @@ static int isp_deque_work(void *data)
 
 		if (event_data.irq_status_mask & VS_INT_ST) {
 			/* Notify specific HW events to user space */
-			mtk_cam_dev_event_frame_sync(cam_dev,
+			mtk_cam_dev_event_frame_sync(&p1_dev->cam_dev,
 						     event_data.frame_seq_no);
 			dev_dbg(dev,
 				"event IRQ:0x%x DMA:0x%x is sent\n",
@@ -310,7 +298,7 @@ irqreturn_t isp_irq_cam(int irq, void *data)
 	unsigned long flags;
 
 	/* Check the streaming is off or not */
-	if (!p1_dev->cam_dev->streaming)
+	if (!p1_dev->cam_dev.streaming)
 		return IRQ_HANDLED;
 
 	cardinalnum = isp_dev->isp_hw_module - ISP_CAM_A_IDX;
@@ -439,18 +427,6 @@ static int mtk_isp_probe(struct platform_device *pdev)
 	isp_ctx = &p1_dev->isp_ctx;
 	p1_dev->pdev = pdev;
 
-	p1_dev->isp_devs =
-		devm_kzalloc(dev,
-			     sizeof(struct isp_device) * ISP_DEV_NODE_NUM,
-			     GFP_KERNEL);
-	if (!p1_dev->isp_devs)
-		return -ENOMEM;
-
-	p1_dev->cam_dev =
-		devm_kzalloc(dev, sizeof(struct mtk_cam_dev), GFP_KERNEL);
-	if (!p1_dev->isp_devs)
-		return -ENOMEM;
-
 	/* iomap registers */
 	for (i = ISP_CAMSYS_CONFIG_IDX; i < ISP_DEV_NODE_NUM; i++) {
 		isp_dev = &p1_dev->isp_devs[i];
@@ -459,7 +435,7 @@ static int mtk_isp_probe(struct platform_device *pdev)
 		res = platform_get_resource(pdev, IORESOURCE_MEM, i);
 		isp_dev->regs = devm_ioremap_resource(dev, res);
 
-		dev_info(dev, "cam%u, map_addr=0x%lx\n",
+		dev_dbg(dev, "cam%u, map_addr=0x%lx\n",
 			 i, (unsigned long)isp_dev->regs);
 
 		if (!isp_dev->regs)
@@ -482,7 +458,7 @@ static int mtk_isp_probe(struct platform_device *pdev)
 						isp_dev->irq);
 					return ret;
 				}
-				dev_info(dev, "Registered irq=%d, ISR:%s\n",
+				dev_dbg(dev, "Registered irq=%d, ISR:%s\n",
 					 isp_dev->irq, dev_driver_string(dev));
 			}
 		}
@@ -517,7 +493,7 @@ static int mtk_isp_probe(struct platform_device *pdev)
 	}
 
 	/* Initialize the v4l2 common part */
-	ret = mtk_cam_dev_core_init(pdev, p1_dev->cam_dev);
+	ret = mtk_cam_dev_init(pdev, &p1_dev->cam_dev);
 	if (ret)
 		return ret;
 
@@ -534,7 +510,7 @@ static int mtk_isp_remove(struct platform_device *pdev)
 	struct isp_p1_device *p1_dev = dev_get_drvdata(dev);
 
 	pm_runtime_disable(dev);
-	mtk_cam_dev_core_release(pdev, p1_dev->cam_dev);
+	mtk_cam_dev_release(pdev, &p1_dev->cam_dev);
 
 	return 0;
 }
@@ -594,7 +570,7 @@ static int mtk_isp_resume(struct device *dev)
 	enable_sys_clock(p1_dev);
 
 	/* V4L2 stream-on phase & restore HW stream-on status */
-	if (p1_dev->cam_dev->streaming) {
+	if (p1_dev->cam_dev.streaming) {
 		isp_dev = &p1_dev->isp_devs[module];
 		dev_dbg(dev, "Cam:%d resume,enable VF\n", module);
 		/* Enable CMOS */
@@ -843,46 +819,47 @@ int mtk_isp_open(struct device *dev)
 {
 	struct isp_p1_device *p1_dev = get_p1_device(dev);
 	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
-	s32 usercount = atomic_inc_return(&isp_ctx->isp_user_cnt);
 	int ret;
 
-	dev_dbg(dev, "%s usercount=%d\n", __func__, usercount);
+	dev_dbg(dev, "%s usercount=%d\n", __func__, isp_ctx->isp_user_cnt);
 
-	if (usercount == 1) {
+	if (atomic_inc_return(&isp_ctx->isp_user_cnt) > 1)
+		return 0;
 
-		ret = isp_setup_scp_rproc(p1_dev);
-		if (ret)
-			goto scp_err;
+	ret = isp_setup_scp_rproc(p1_dev);
+	if (ret)
+		goto scp_err;
 
-		/* ISP HW INIT */
-		isp_ctx->isp_hw_module = ISP_CAM_B_IDX;
-		/* Use pure RAW as default HW path */
-		isp_ctx->isp_raw_path = ISP_PURE_RAW_PATH;
-		/* Check enabled DMAs which is configured by media setup */
-		isp_ctx->enable_dma_ports =
-			get_enable_dma_ports(p1_dev->cam_dev);
+	/* ISP HW INIT */
+	isp_ctx->isp_hw_module = ISP_CAM_B_IDX;
+	/* Use pure RAW as default HW path */
+	isp_ctx->isp_raw_path = ISP_PURE_RAW_PATH;
+	/* Check enabled DMAs which is configured by media setup */
+	isp_ctx->enable_dma_ports =
+		get_enable_dma_ports(&p1_dev->cam_dev);
 
-		if (!isp_ctx->enable_dma_ports) {
-			dev_dbg(dev, "No DMAs are enabled\n");
-			ret = -EINVAL;
-			goto scp_err;
-		}
-
-		pm_runtime_get_sync(dev);
-
-		ret = isp_init_context(p1_dev);
-		if (ret)
-			goto ctx_err;
-		ret = isp_composer_init(isp_ctx);
-		if (ret)
-			goto composer_err;
-		ret = isp_composer_hw_init(isp_ctx);
-		if (ret)
-			goto composer_err;
-
-		isp_composer_meta_config(&p1_dev->isp_ctx,
-					 isp_ctx->enable_dma_ports);
+	if (!isp_ctx->enable_dma_ports) {
+		dev_dbg(dev, "No DMAs are enabled\n");
+		ret = -EINVAL;
+		goto scp_err;
 	}
+
+	pm_runtime_get_sync(dev);
+
+	ret = isp_init_context(p1_dev);
+	if (ret)
+		goto ctx_err;
+
+	ret = isp_composer_init(isp_ctx);
+	if (ret)
+		goto composer_err;
+
+	ret = isp_composer_hw_init(isp_ctx);
+	if (ret)
+		goto composer_err;
+
+	isp_composer_meta_config(&p1_dev->isp_ctx,
+				 isp_ctx->enable_dma_ports);
 
 	return 0;
 composer_err:
@@ -890,7 +867,7 @@ composer_err:
 ctx_err:
 	pm_runtime_put_sync(dev);
 scp_err:
-	atomic_dec_return(&isp_ctx->isp_user_cnt);
+	atomic_dec(&isp_ctx->isp_user_cnt);
 	return ret;
 }
 
@@ -915,7 +892,7 @@ int mtk_isp_config(struct device *dev)
 	struct isp_p1_device *p1_dev = get_p1_device(dev);
 	struct mtk_isp_p1_ctx *isp_ctx = &p1_dev->isp_ctx;
 	struct p1_config_param config_param;
-	struct mtk_cam_dev *cam_dev = p1_dev->cam_dev;
+	struct mtk_cam_dev *cam_dev = &p1_dev->cam_dev;
 	struct v4l2_subdev_format sd_format;
 	unsigned int sd_width, sd_height;
 	unsigned int enable_dma_ports, idx;
@@ -970,7 +947,7 @@ int mtk_isp_config(struct device *dev)
 	idx = MTK_CAM_P1_MAIN_STREAM_OUT;
 	if ((enable_dma_ports & R_IMGO) == R_IMGO) {
 		struct v4l2_format *imgo_fmt =
-			&p1_dev->cam_dev->mem2mem2_nodes[idx].vdev_fmt;
+			&cam_dev->mem2mem2_nodes[idx].vdev_fmt;
 
 		config_param.cfg_main_param.pure_raw = isp_ctx->isp_raw_path;
 		config_param.cfg_main_param.pure_raw_pack = 1;
@@ -1024,7 +1001,7 @@ int mtk_isp_config(struct device *dev)
 	idx = MTK_CAM_P1_PACKED_BIN_OUT;
 	if ((enable_dma_ports & R_RRZO) == R_RRZO) {
 		struct v4l2_format *rrzo_fmt =
-			&p1_dev->cam_dev->mem2mem2_nodes[idx].vdev_fmt;
+			&cam_dev->mem2mem2_nodes[idx].vdev_fmt;
 
 		config_param.cfg_resize_param.bypass = 0;
 		config_param.cfg_resize_param.output.img_fmt =
@@ -1086,7 +1063,6 @@ int mtk_isp_enqueue(struct device *dev,
 	struct mtk_isp_scp_p1_cmd frameparams;
 
 	memset(&frameparams, 0, sizeof(frameparams));
-
 	frameparams.cmd_id = ISP_CMD_ENQUEUE_META;
 	frameparams.meta_frame.enabled_dma = dma_port;
 	frameparams.meta_frame.vb_index = buffer->vbb.vb2_buf.index;
@@ -1195,8 +1171,8 @@ static struct platform_driver mtk_isp_driver = {
 	.probe   = mtk_isp_probe,
 	.remove  = mtk_isp_remove,
 	.driver  = {
-		.name  = ISP_DEV_NAME,
-		.of_match_table = mtk_isp_of_ids,
+		.name  = "mtk-cam",
+		.of_match_table = of_match_ptr(mtk_isp_of_ids),
 		.pm     = &mtk_isp_pm_ops,
 	}
 };

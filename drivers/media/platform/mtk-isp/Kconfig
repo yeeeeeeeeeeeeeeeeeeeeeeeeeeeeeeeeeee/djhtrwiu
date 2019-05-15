@@ -17,7 +17,7 @@ config VIDEO_MEDIATEK_ISP_DIP_SUPPORT
 	    low power hardware. It can support 2 or more output with
 	    different effect at the same time.
 
-config VIDEO_MEDIATEK_ISP_PASS1_SUPPORT
+config VIDEO_MEDIATEK_ISP_PASS1
 	bool "Mediatek pass 1 image processing function"
 
 	select DMA_SHARED_BUFFER

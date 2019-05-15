@@ -1,16 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2018 MediaTek Inc.
- * Author: Ryan Yu <ryan.yu@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
  */
 
 #ifndef __CAMERA_ISP_H
@@ -27,8 +17,6 @@
 
 #include "mtk_cam-dev.h"
 #include "mtk_cam-scp.h"
-
-#define ISP_DEV_NAME		"mtk-cam"
 
 #define CAM_A_MAX_WIDTH		3328U
 #define CAM_A_MAX_HEIGHT	2496U
@@ -226,8 +214,8 @@ struct isp_p1_device {
 
 	struct mtk_isp_p1_ctx isp_ctx;
 	struct isp_clk_struct isp_clk;
-	struct mtk_cam_dev *cam_dev;
-	struct isp_device *isp_devs;
+	struct mtk_cam_dev cam_dev;
+	struct isp_device isp_devs[ISP_DEV_NODE_NUM];
 };
 
 static inline struct isp_p1_device *
