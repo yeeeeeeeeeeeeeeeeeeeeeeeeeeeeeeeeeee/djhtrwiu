@@ -1938,8 +1938,8 @@
 			/* Camera CCF */
 			clocks = <&camsys CLK_CAM_CAM>,
 				 <&camsys CLK_CAM_CAMTG>;
-			clock-names = "CAMSYS_CAM_CGPDN",
-				      "CAMSYS_CAMTG_CGPDN";
+			clock-names = "camsys_cam_cgpdn",
+				      "camsys_camtg_cgpdn";
 			mediatek,larb = <&larb3>,
 					<&larb6>;
 			mediatek,scp = <&scp>;
