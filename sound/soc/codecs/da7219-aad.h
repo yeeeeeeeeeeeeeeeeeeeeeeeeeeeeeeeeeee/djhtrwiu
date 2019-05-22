@@ -199,6 +199,8 @@ struct da7219_aad_priv {
 	struct snd_soc_jack *jack;
 	bool micbias_resume_enable;
 	bool jack_inserted;
+
+	struct task_struct *poll_task;
 };
 
 /* AAD control */

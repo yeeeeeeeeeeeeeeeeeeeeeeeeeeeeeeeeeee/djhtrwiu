@@ -16,6 +16,8 @@
 #include <linux/slab.h>
 #include <linux/delay.h>
 #include <linux/workqueue.h>
+#include <linux/kthread.h>
+#include <linux/freezer.h>
 #include <sound/soc.h>
 #include <sound/jack.h>
 #include <sound/da7219.h>
@@ -456,6 +458,22 @@ static irqreturn_t da7219_aad_irq_thread(int irq, void *data)
 }
 
 /*
+ * poll thread
+ */
+
+static int jd_poll_task(void *data)
+{
+	set_freezable();
+
+	while (!kthread_should_stop()) {
+		schedule_timeout_interruptible(HZ * 2);
+		try_to_freeze();
+		da7219_aad_irq_thread(-1, data);
+	}
+	return 0;
+}
+
+/*
  * DT/ACPI to pdata conversion
  */
 
@@ -879,7 +897,6 @@ void da7219_aad_resume(struct snd_soc_component *component)
 	}
 }
 
-
 /*
  * Init/Exit
  */
@@ -888,8 +905,13 @@ int da7219_aad_init(struct snd_soc_component *component)
 {
 	struct da7219_priv *da7219 = snd_soc_component_get_drvdata(component);
 	struct da7219_aad_priv *da7219_aad;
+#ifdef USE_IRQ
 	u8 mask[DA7219_AAD_IRQ_REG_MAX];
+#else
+	struct task_struct *poll_task;
+#endif
 	int ret;
+
 
 	da7219_aad = devm_kzalloc(component->dev, sizeof(*da7219_aad), GFP_KERNEL);
 	if (!da7219_aad)
@@ -911,6 +933,7 @@ int da7219_aad_init(struct snd_soc_component *component)
 	INIT_WORK(&da7219_aad->btn_det_work, da7219_aad_btn_det_work);
 	INIT_WORK(&da7219_aad->hptest_work, da7219_aad_hptest_work);
 
+#ifdef USE_IRQ
 	ret = request_threaded_irq(da7219_aad->irq, NULL,
 				   da7219_aad_irq_thread,
 				   IRQF_TRIGGER_LOW | IRQF_ONESHOT,
@@ -924,6 +947,17 @@ int da7219_aad_init(struct snd_soc_component *component)
 	memset(mask, 0, DA7219_AAD_IRQ_REG_MAX);
 	regmap_bulk_write(da7219->regmap, DA7219_ACCDET_IRQ_MASK_A,
 			  &mask, DA7219_AAD_IRQ_REG_MAX);
+#else
+	poll_task = kthread_run(jd_poll_task, da7219_aad, "da7219-aad");
+	if (IS_ERR(poll_task)) {
+		ret = PTR_ERR(poll_task);
+		dev_err(component->dev,
+			"Unable to run kthread err %d\n", ret);
+		return ret;
+	}
+
+	da7219_aad->poll_task = poll_task;
+#endif
 
 	return 0;
 }
@@ -944,6 +978,10 @@ void da7219_aad_exit(struct snd_soc_component *component)
 
 	cancel_work_sync(&da7219_aad->btn_det_work);
 	cancel_work_sync(&da7219_aad->hptest_work);
+
+	if (da7219_aad->poll_task)
+		kthread_stop(da7219_aad->poll_task);
+
 }
 EXPORT_SYMBOL_GPL(da7219_aad_exit);
 
