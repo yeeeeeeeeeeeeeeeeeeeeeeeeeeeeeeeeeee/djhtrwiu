@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3ee5e75_d7c34535",
+        "filename": "chromeos/config/x86_64/common.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1135824
+      },
+      "writtenOn": "2019-05-29T07:26:20Z",
+      "side": 0,
+      "message": "I suspect this breaks WiFi on peppy: https://ci.chromium.org/p/chromeos/builders/general/CommitQueue/b8912153354554078528\n\nNote that the kernel logs are lacking any trace of loading an atheros WiFi driver.",
+      "revId": "a96e3e20b83cad57f67240ae6fe9efeb3f9e2ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
