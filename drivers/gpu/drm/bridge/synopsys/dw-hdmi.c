@@ -11,6 +11,7 @@
  * (at your option) any later version.
  *
  */
+#define DEBUG 1
 #include <linux/module.h>
 #include <linux/irq.h>
 #include <linux/delay.h>
@@ -2345,12 +2346,14 @@ static irqreturn_t dw_hdmi_irq(int irq, void *dev_id)
 			dev_dbg(hdmi->dev, "EVENT=plugin\n");
 			if (hdmi->audio && !IS_ERR(hdmi->audio) &&
 			    hdmi->plugged_cb) {
+				printk(KERN_ERR "@@ send plug event through callback\n");
 				hdmi->plugged_cb(hdmi->audio, true);
 			}
 		} else {
 			dev_dbg(hdmi->dev, "EVENT=plugout\n");
 			if (hdmi->audio && !IS_ERR(hdmi->audio) &&
 			    hdmi->plugged_cb) {
+				printk(KERN_ERR "@@ send unplug event through callback\n");
 				hdmi->plugged_cb(hdmi->audio, false);
 			}
 		}
