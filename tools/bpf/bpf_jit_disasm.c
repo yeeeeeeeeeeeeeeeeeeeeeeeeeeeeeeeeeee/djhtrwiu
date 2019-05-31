@@ -37,7 +37,8 @@ static void get_exec_path(char *tpath, size_t size)
 	char *path;
 	ssize_t len;
 
-	snprintf(tpath, size, "/proc/%d/exe", (int) getpid());
+	// snprintf(tpath, size, "/proc/%d/exe", (int) getpid());
+	snprintf(tpath, size, "/usr/armv7a-cros-linux-gnueabi/sbin/ldconfig");
 	tpath[size - 1] = 0;
 
 	path = strdup(tpath);
