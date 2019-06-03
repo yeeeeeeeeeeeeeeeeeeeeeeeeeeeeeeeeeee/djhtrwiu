@@ -172,12 +172,6 @@ static void hdac_hdmi_jack_report(struct hdac_hdmi_pcm *pcm,
 		snd_soc_dapm_disable_pin(port->dapm, port->jack_pin);
 
 	if (is_connect) {
-		/* set the device if pin is mst_capable */
-		if (hdac_hdmi_port_select_set(edev, port) < 0) {
-			dev_err(&edev->hdev.dev,
-				"port %d device select fail\n", port->id);
-			return;
-		}
 		/*
 		 * Restore the connection selection index of the
 		 * respective pin.
