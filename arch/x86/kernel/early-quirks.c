@@ -329,7 +329,6 @@ static phys_addr_t __init gen3_stolen_base(int num, int slot, int func,
 					   size_t stolen_size)
 {
 	u32 bsm;
-
 	/* Almost universally we can find the Graphics Base of Stolen Memory
 	 * at register BSM (0x5c) in the igfx configuration space. On a few
 	 * (desktop) machines this is also mirrored in the bridge device at
@@ -436,7 +435,7 @@ static size_t __init chv_stolen_size(int num, int slot, int func)
 static size_t __init gen9_stolen_size(int num, int slot, int func)
 {
 	u16 gmch_ctrl;
-	u16 gms;
+	u16 gms, retval;
 
 	gmch_ctrl = read_pci_config_16(num, slot, func, SNB_GMCH_CTRL);
 	gms = (gmch_ctrl >> BDW_GMCH_GMS_SHIFT) & BDW_GMCH_GMS_MASK;
@@ -444,9 +443,11 @@ static size_t __init gen9_stolen_size(int num, int slot, int func)
 	/* 0x0  to 0xef: 32MB increments starting at 0MB */
 	/* 0xf0 to 0xfe: 4MB increments starting at 4MB */
 	if (gms < 0xf0)
-		return (size_t)gms * MB(32);
+		retval = (size_t)gms * MB(32);
 	else
-		return (size_t)(gms - 0xf0 + 1) * MB(4);
+		retval = (size_t)(gms - 0xf0 + 1) * MB(4);
+	printk(KERN_EMERG "Returning 64MB from gen9_stolen_size instead of %u\n", retval);
+	return MB(64);
 }
 
 struct intel_early_ops {

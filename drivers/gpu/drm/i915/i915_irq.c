@@ -2674,7 +2674,7 @@ gen8_de_irq_handler(struct drm_i915_private *dev_priv, u32 master_ctl)
 		else
 			fault_errors &= GEN8_DE_PIPE_IRQ_FAULT_ERRORS;
 
-		if (fault_errors)
+		if (fault_errors && false)
 			DRM_ERROR("Fault errors on pipe %c: 0x%08x\n",
 				  pipe_name(pipe),
 				  fault_errors);

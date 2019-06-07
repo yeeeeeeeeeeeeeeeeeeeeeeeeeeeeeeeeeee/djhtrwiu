@@ -420,8 +420,11 @@ int i915_gem_init_stolen(struct drm_i915_private *dev_priv)
 		return 0;
 	}
 
-	if (ggtt->stolen_size == 0)
-		return 0;
+	if (ggtt->stolen_size == 0) {
+		DRM_INFO("ggtt->stolen_size == 0, setting it to 64MB\n");
+		ggtt->stolen_size = 67108864;
+		//return 0;
+	}
 
 	dev_priv->mm.stolen_base = i915_stolen_to_dma(dev_priv);
 	if (dev_priv->mm.stolen_base == 0)
@@ -469,6 +472,10 @@ int i915_gem_init_stolen(struct drm_i915_private *dev_priv)
 		reserved_size = 0;
 		reserved_base = stolen_top;
 	}
+
+	DRM_INFO("Making reserved base 0xbbf00000 and reserved size 64MB\n");
+	reserved_base = 3153068032;
+	reserved_size = 67108864;
 
 	if (reserved_base < dev_priv->mm.stolen_base ||
 	    reserved_base + reserved_size > stolen_top) {
