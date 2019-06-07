@@ -230,10 +230,10 @@ static dma_addr_t i915_stolen_to_dma(struct drm_i915_private *dev_priv)
 		    stolen[0].end != stolen[1].end) {
 			dma_addr_t end = base + ggtt->stolen_size - 1;
 
-			DRM_DEBUG_KMS("GTT within stolen memory at 0x%llx-0x%llx\n",
+			DRM_ERROR("MICAH GTT within stolen memory at 0x%llx-0x%llx\n",
 				      (unsigned long long)ggtt_start,
 				      (unsigned long long)ggtt_end - 1);
-			DRM_DEBUG_KMS("Stolen memory adjusted to %pad - %pad\n",
+			DRM_ERROR("MICAH Stolen memory adjusted to %pad - %pad\n",
 				      &base, &end);
 		}
 	}
@@ -270,6 +270,8 @@ static dma_addr_t i915_stolen_to_dma(struct drm_i915_private *dev_priv)
 				  &base, &end);
 			base = 0;
 		}
+	} else {
+DRM_ERROR("MICAH reserving Graphics Stolen Memory worked. Good.\n");
 	}
 
 	return base;
@@ -411,8 +413,10 @@ int i915_gem_init_stolen(struct drm_i915_private *dev_priv)
 	mutex_init(&dev_priv->mm.stolen_lock);
 
 	if (intel_vgpu_active(dev_priv)) {
-		DRM_INFO("iGVT-g active, disabling use of stolen memory\n");
+		DRM_ERROR("MICAH iGVT-g active, disabling use of stolen memory\n");
 		return 0;
+	} else {
+		DRM_ERROR("MICAH iGVT-g not active, not disabling use of stolen memory\n");
 	}
 
 	if (intel_vtd_active() && INTEL_GEN(dev_priv) < 8) {
@@ -420,8 +424,11 @@ int i915_gem_init_stolen(struct drm_i915_private *dev_priv)
 		return 0;
 	}
 
-	if (ggtt->stolen_size == 0)
-		return 0;
+	if (ggtt->stolen_size == 0) {
+		DRM_INFO("MICAH ggtt->stolen_size == 0, setting it to 64MB\n");
+		ggtt->stolen_size = 67108864;
+		//return 0;
+	}
 
 	dev_priv->mm.stolen_base = i915_stolen_to_dma(dev_priv);
 	if (dev_priv->mm.stolen_base == 0)
@@ -436,24 +443,29 @@ int i915_gem_init_stolen(struct drm_i915_private *dev_priv)
 	case 3:
 		break;
 	case 4:
+		DRM_INFO("MICAH case 4\n");
 		if (IS_G4X(dev_priv))
 			g4x_get_stolen_reserved(dev_priv,
 						&reserved_base, &reserved_size);
 		break;
 	case 5:
+		DRM_INFO("MICAH case 5\n");
 		/* Assume the gen6 maximum for the older platforms. */
 		reserved_size = 1024 * 1024;
 		reserved_base = stolen_top - reserved_size;
 		break;
 	case 6:
+		DRM_INFO("MICAH case 6\n");
 		gen6_get_stolen_reserved(dev_priv,
 					 &reserved_base, &reserved_size);
 		break;
 	case 7:
+		DRM_INFO("MICAH case 7\n");
 		gen7_get_stolen_reserved(dev_priv,
 					 &reserved_base, &reserved_size);
 		break;
 	default:
+		DRM_INFO("MICAH case 8\n");
 		if (IS_LP(dev_priv))
 			chv_get_stolen_reserved(dev_priv,
 						&reserved_base, &reserved_size);
@@ -469,6 +481,10 @@ int i915_gem_init_stolen(struct drm_i915_private *dev_priv)
 		reserved_size = 0;
 		reserved_base = stolen_top;
 	}
+
+	DRM_INFO("MICAH making reserved base 0xbbf00000 and reserved size 64MB\n");
+	reserved_base = 3153068032;
+	reserved_size = 67108864; 
 
 	if (reserved_base < dev_priv->mm.stolen_base ||
 	    reserved_base + reserved_size > stolen_top) {

@@ -329,7 +329,7 @@ static phys_addr_t __init gen3_stolen_base(int num, int slot, int func,
 					   size_t stolen_size)
 {
 	u32 bsm;
-
+printk(KERN_EMERG "MICAH in gen3_stolen_base\n");
 	/* Almost universally we can find the Graphics Base of Stolen Memory
 	 * at register BSM (0x5c) in the igfx configuration space. On a few
 	 * (desktop) machines this is also mirrored in the bridge device at
@@ -384,17 +384,18 @@ static size_t __init gen3_stolen_size(int num, int slot, int func)
 	case INTEL_GMCH_GMS_STOLEN_224M:return MB(224);
 	case INTEL_GMCH_GMS_STOLEN_352M:return MB(352);
 	default:
-		WARN(1, "Unknown GMCH_CTRL value: %x!\n", gmch_ctrl);
+		printk(KERN_EMERG "MICAH Unknown GMCH_CTRL value: %x!\n", gmch_ctrl);
 	}
 
-	return 0;
+	printk(KERN_EMERG "MICAH returning 64MB\n");
+	return MB(64);
 }
 
 static size_t __init gen6_stolen_size(int num, int slot, int func)
 {
 	u16 gmch_ctrl;
 	u16 gms;
-
+printk(KERN_EMERG "MICAH in gen6_stolen_size\n");
 	gmch_ctrl = read_pci_config_16(num, slot, func, SNB_GMCH_CTRL);
 	gms = (gmch_ctrl >> SNB_GMCH_GMS_SHIFT) & SNB_GMCH_GMS_MASK;
 
@@ -405,7 +406,7 @@ static size_t __init gen8_stolen_size(int num, int slot, int func)
 {
 	u16 gmch_ctrl;
 	u16 gms;
-
+printk(KERN_EMERG "MICAH in gen_stolen_size\n");
 	gmch_ctrl = read_pci_config_16(num, slot, func, SNB_GMCH_CTRL);
 	gms = (gmch_ctrl >> BDW_GMCH_GMS_SHIFT) & BDW_GMCH_GMS_MASK;
 
@@ -436,17 +437,21 @@ static size_t __init chv_stolen_size(int num, int slot, int func)
 static size_t __init gen9_stolen_size(int num, int slot, int func)
 {
 	u16 gmch_ctrl;
-	u16 gms;
-
+	u16 gms, retval;
+	printk(KERN_EMERG "MICAH in gen9_stolen_size\n");
 	gmch_ctrl = read_pci_config_16(num, slot, func, SNB_GMCH_CTRL);
 	gms = (gmch_ctrl >> BDW_GMCH_GMS_SHIFT) & BDW_GMCH_GMS_MASK;
-
+	printk(KERN_EMERG "MICAH gms: %u\n", gms);
 	/* 0x0  to 0xef: 32MB increments starting at 0MB */
 	/* 0xf0 to 0xfe: 4MB increments starting at 4MB */
 	if (gms < 0xf0)
-		return (size_t)gms * MB(32);
+		//return (size_t)gms * MB(32);
+		retval = (size_t)gms * MB(32);
 	else
-		return (size_t)(gms - 0xf0 + 1) * MB(4);
+		//return (size_t)(gms - 0xf0 + 1) * MB(4);
+		retval = (size_t)(gms - 0xf0 + 1) * MB(4);
+	printk(KERN_EMERG "MICAH returning 64MB instead of %u\n", retval);
+	return MB(64);
 }
 
 struct intel_early_ops {
@@ -552,7 +557,7 @@ intel_graphics_stolen(int num, int slot, int func,
 	intel_graphics_stolen_res.start = base;
 	intel_graphics_stolen_res.end = end;
 
-	printk(KERN_INFO "Reserving Intel graphics memory at %pR\n",
+	printk(KERN_EMERG "MICAH Reserving Intel graphics memory at %pR\n",
 	       &intel_graphics_stolen_res);
 
 	/* Mark this space as reserved */
@@ -565,7 +570,7 @@ static void __init intel_graphics_quirks(int num, int slot, int func)
 	const struct intel_early_ops *early_ops;
 	u16 device;
 	int i;
-
+printk(KERN_EMERG "MICAH in intel_graphics_quirks\n");
 	device = read_pci_config_16(num, slot, func, PCI_DEVICE_ID);
 
 	for (i = 0; i < ARRAY_SIZE(intel_early_ids); i++) {

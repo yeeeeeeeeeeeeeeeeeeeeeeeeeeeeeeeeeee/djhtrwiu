@@ -422,32 +422,47 @@ intel_dp_mode_valid(struct drm_connector *connector,
 	int max_dotclk;
 
 	max_dotclk = intel_dp_downstream_max_dotclock(intel_dp);
-
+DRM_ERROR("MICAH intel_dp_mode_valid max_dotclk: %d\n", max_dotclk);
 	if (intel_dp_is_edp(intel_dp) && fixed_mode) {
-		if (mode->hdisplay > fixed_mode->hdisplay)
+		if (mode->hdisplay > fixed_mode->hdisplay) {
+			DRM_ERROR("MICAH intel_dp_mode_valid return 1\n");
 			return MODE_PANEL;
+		}
 
-		if (mode->vdisplay > fixed_mode->vdisplay)
+		if (mode->vdisplay > fixed_mode->vdisplay) {
+			DRM_ERROR("MICAH intel_dp_mode_valid return 2\n");
 			return MODE_PANEL;
+		}
 
 		target_clock = fixed_mode->clock;
 	}
 
 	max_link_clock = intel_dp_max_link_rate(intel_dp);
 	max_lanes = intel_dp_max_lane_count(intel_dp);
+DRM_ERROR("MICAH intel_dp_mode_valid max_link_clock: %d\n", max_link_clock);
+DRM_ERROR("MICAH intel_dp_mode_valid max_lanes: %d\n", max_lanes);
 
 	max_rate = intel_dp_max_data_rate(max_link_clock, max_lanes);
 	mode_rate = intel_dp_link_required(target_clock, 18);
+DRM_ERROR("MICAH intel_dp_mode_valid max_rate: %d\n", max_rate);
+DRM_ERROR("MICAH intel_dp_mode_valid mode_rate: %d\n", mode_rate);
 
-	if (mode_rate > max_rate || target_clock > max_dotclk)
+	if (mode_rate > max_rate || target_clock > max_dotclk) {
+		DRM_ERROR("MICAH intel_dp_mode_valid return 3\n");
 		return MODE_CLOCK_HIGH;
+	}
 
-	if (mode->clock < 10000)
+	if (mode->clock < 10000) {
+		DRM_ERROR("MICAH intel_dp_mode_valid return 4\n");
 		return MODE_CLOCK_LOW;
+	}
 
-	if (mode->flags & DRM_MODE_FLAG_DBLCLK)
+	if (mode->flags & DRM_MODE_FLAG_DBLCLK) {
+		DRM_ERROR("MICAH intel_dp_mode_valid return 5\n");
 		return MODE_H_ILLEGAL;
+	}
 
+	DRM_ERROR("MICAH intel_dp_mode_valid return 6\n");
 	return MODE_OK;
 }
 
