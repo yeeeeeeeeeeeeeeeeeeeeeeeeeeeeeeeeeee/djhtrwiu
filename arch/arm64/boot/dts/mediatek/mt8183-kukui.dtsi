@@ -82,6 +82,15 @@
 		regulator-max-microvolt = <1800000>;
 	};
 
+	mmc1_pwrseq: mmc1-pwrseq {
+		compatible = "mmc-pwrseq-simple";
+		pinctrl-names = "default";
+		pinctrl-0 = <&mmc1_pins_pwrseq>;
+
+		/* Toggle WIFI_ENABLE to reset the chip. */
+		reset-gpios = <&pio 119 1>;
+	};
+
 	reserved_memory: reserved-memory {
 		#address-cells = <2>;
 		#size-cells = <2>;
@@ -353,6 +362,7 @@
 	pinctrl-1 = <&mmc1_pins_uhs>;
 	vmmc-supply = <&mmc1_fixed_power>;
 	vqmmc-supply = <&mmc1_fixed_io>;
+	mmc-pwrseq = <&mmc1_pwrseq>;
 	bus-width = <4>;
 	max-frequency = <200000000>;
 	drv-type = <2>;
@@ -639,10 +649,12 @@
 			input-enable;
 			mediatek,pull-down-adv = <10>;
 		};
+	};
 
-		pins_wlan_en {
+	mmc1_pins_pwrseq: mmc1pwrseq {
+		pins_wifi_enable {
 			pinmux = <PINMUX_GPIO119__FUNC_GPIO119>;
-			output-high;
+			output-low;
 		};
 	};
 
