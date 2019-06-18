@@ -29,6 +29,17 @@
 #define SSC_IP_SLEEP_EN	BIT(4)
 #define SSC_SPM_INT_EN		BIT(1)
 
+/* mt8183 etc */
+#define PERI_USB_WK_CTRL0		0x400
+#define SSUSB_INST_DP_CDDEBOUNCE	(0xf << 26)
+#define SSUSB_INST_DM_CDDEBOUNCE	(0xf << 22)
+#define SSUSB_INST_DP_CDEN		BIT(21)
+#define SSUSB_INST_DM_CDEN		BIT(20)
+#define SSUSB_INST_DP_SPM_RISE_ENABLE	BIT(19)
+#define SSUSB_INST_DP_SPM_FALL_ENABLE	BIT(18)
+#define SSUSB_INST_DM_SPM_RISE_ENABLE	BIT(17)
+#define SSUSB_INST_DM_SPM_FALL_ENABLE	BIT(16)
+
 enum ssusb_uwk_vers {
 	SSUSB_UWK_V1 = 1,
 	SSUSB_UWK_V2,
@@ -59,6 +70,22 @@ static void ssusb_wakeup_ip_sleep_set(struct ssusb_mtk *ssusb, bool enable)
 	regmap_update_bits(ssusb->uwk, reg, msk, val);
 }
 
+static void ssusb_wakeup_dm_set(struct ssusb_mtk *ssusb, bool enable)
+{
+	u32 tmp;
+
+	regmap_read(ssusb->uwk, PERI_USB_WK_CTRL0, &tmp);
+	if (enable) {
+		tmp |= SSUSB_INST_DM_SPM_RISE_ENABLE;
+		tmp |= SSUSB_INST_DM_CDDEBOUNCE;
+		tmp |= SSUSB_INST_DM_CDEN;
+	} else
+		tmp &= ~SSUSB_INST_DM_CDEN;
+
+	regmap_write(ssusb->uwk, PERI_USB_WK_CTRL0, tmp);
+	regmap_read(ssusb->uwk, PERI_USB_WK_CTRL0, &tmp);
+}
+
 int ssusb_wakeup_of_property_parse(struct ssusb_mtk *ssusb,
 				struct device_node *dn)
 {
@@ -87,8 +114,10 @@ int ssusb_wakeup_of_property_parse(struct ssusb_mtk *ssusb,
 
 void ssusb_wakeup_set(struct ssusb_mtk *ssusb, bool enable)
 {
-	if (ssusb->uwk_en)
+	if (ssusb->uwk_en) {
 		ssusb_wakeup_ip_sleep_set(ssusb, enable);
+		ssusb_wakeup_dm_set(ssusb, enable);
+	}
 }
 
 static void host_ports_num_get(struct ssusb_mtk *ssusb)
