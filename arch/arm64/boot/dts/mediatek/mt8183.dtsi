@@ -1337,6 +1337,7 @@
 				clocks = <&clk26m>;
 				clock-names = "ref";
 				#phy-cells = <1>;
+				mediatek,eye-vrt = <1>;
 				status = "okay";
 			};
 
