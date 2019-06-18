@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9dc6a5e_0bbb87db",
+        "filename": "drivers/gpu/drm/i915/intel_dp_aux_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2019-06-18T21:10:20Z",
+      "side": 1,
+      "message": "I think this isn\u0027t about asking the BIOS vbt about possibility of \"supporting\" aux. You are really wanting to check of whether the we \"should use\" aux or not from the vbt? If so, may be this function should be renamed to intel_dp_bios_use_aux_backlight() or something similar?",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 35
+      },
+      "revId": "ae4a0e7005636b263237cc1914724456e0da2031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
