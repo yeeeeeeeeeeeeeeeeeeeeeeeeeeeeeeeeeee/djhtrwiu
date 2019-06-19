@@ -22,6 +22,30 @@
       "revId": "ae4a0e7005636b263237cc1914724456e0da2031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c01baf5_841f42d2",
+        "filename": "drivers/gpu/drm/i915/intel_dp_aux_backlight.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1182784
+      },
+      "writtenOn": "2019-06-19T03:16:25Z",
+      "side": 1,
+      "message": "I already rename the function and send patch to upstream for review.",
+      "parentUuid": "b9dc6a5e_0bbb87db",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 35
+      },
+      "revId": "ae4a0e7005636b263237cc1914724456e0da2031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
