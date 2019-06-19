@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddb16002_18a1224b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1116895
+      },
+      "writtenOn": "2019-06-19T02:02:03Z",
+      "side": 1,
+      "message": "Consider to verb it from trigger to regular?",
+      "revId": "a00e5b79cdaa221c051a28bb35fd1fe880d791d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f229e4b_f79093e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1116895
+      },
+      "writtenOn": "2019-06-19T02:02:03Z",
+      "side": 1,
+      "message": "I think it is worth to add fixes column link to the critical commit you found, check git log for fixes examples.",
+      "revId": "a00e5b79cdaa221c051a28bb35fd1fe880d791d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cde87c69_ba89575e",
+        "filename": "drivers/usb/core/hub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3580,
+      "author": {
+        "id": 1116895
+      },
+      "writtenOn": "2019-06-19T02:02:03Z",
+      "side": 1,
+      "message": "Consider to move it close to its use? i.e., the else block",
+      "revId": "a00e5b79cdaa221c051a28bb35fd1fe880d791d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
