@@ -1,16 +1,4 @@
 // SPDX-License-Identifier: GPL-2.0
-/*
- * Copyright (C) 2015 MediaTek Inc.
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
- */
 
 #include <linux/clk.h>
 #include <linux/dma-mapping.h>
@@ -45,7 +33,7 @@ static int mtk_fd_wait_irq(struct mtk_fd_hw *fd_hw)
 	timeout = wait_event_interruptible_timeout
 		(fd_hw->wq,
 		 (fd_hw->fd_irq_result & FD_IRQ_MASK),
-		 mtk_fd_us_to_jiffies(1 * 1000000));
+		 usecs_to_jiffies(1 * 1000000));
 
 	if (timeout == 0) {
 		dev_err(&fd_dev->pdev->dev,

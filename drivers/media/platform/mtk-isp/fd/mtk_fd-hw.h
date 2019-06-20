@@ -45,9 +45,6 @@ do { \
 /* Number of Learning data sets */
 #define LEARNDATA_NUM		18
 
-#define mtk_fd_us_to_jiffies(us) \
-	((((unsigned long)(us) / 1000) * HZ + 512) >> 10)
-
 enum fd_irq {
 	FD_IRQ_IDX = 0,
 	FD_IRQ_IDX_NUM
