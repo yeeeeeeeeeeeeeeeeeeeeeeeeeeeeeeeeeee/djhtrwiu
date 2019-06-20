@@ -1,28 +1,18 @@
 // SPDX-License-Identifier: GPL-2.0
-/*
- * Copyright (c) 2018 MediaTek Inc.
- * Author: Frederic Chen <frederic.chen@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+//
+// Copyright (c) 2018 MediaTek Inc.
 
 #include <asm/cacheflush.h>
+#include <linux/device.h>
+#include <linux/io.h>
 #include <linux/iommu.h>
-#include <linux/module.h>
-#include <linux/of_address.h>
+#include <linux/of.h>
 #include <linux/of_fdt.h>
 #include <linux/of_reserved_mem.h>
 #include <linux/platform_device.h>
 #include <linux/platform_data/mtk_scp.h>
-#include <linux/slab.h>
 #include <media/videobuf2-dma-contig.h>
+
 #include "mtk_fd-smem.h"
 
 static struct dma_map_ops smem_dma_ops;
@@ -48,13 +38,6 @@ struct dma_coherent_mem {
 	spinlock_t	spinlock; /* protect dma_coherent_mem member */
 	bool		use_dev_dma_pfn_offset;
 };
-
-static struct dma_coherent_mem *dev_get_coherent_memory(struct device *dev)
-{
-	if (dev && dev->dma_mem)
-		return dev->dma_mem;
-	return NULL;
-}
 
 phys_addr_t mtk_fd_smem_iova_to_phys(struct device *dev, dma_addr_t iova)
 {
@@ -135,8 +118,7 @@ static void *mtk_fd_smem_get_cpu_addr(struct mtk_fd_smem_dev *smem_dev,
 				      struct scatterlist *sg)
 {
 	struct device *dev = smem_dev->dev;
-	struct dma_coherent_mem *dma_mem =
-		dev_get_coherent_memory(dev);
+	struct dma_coherent_mem *dma_mem = dev->dma_mem;
 
 	phys_addr_t addr = (phys_addr_t)sg_phys(sg);
 
@@ -194,29 +176,6 @@ static void mtk_fd_smem_setup_dma_ops(struct device *dev,
 	smem_ops->sync_sg_for_device = mtk_fd_smem_sync_sg_for_device;
 	smem_ops->sync_sg_for_cpu = mtk_fd_smem_sync_sg_for_cpu;
 	set_dma_ops(dev, smem_ops);
-}
-
-
-void mtk_fd_smem_alloc_dev_release(struct device *smem_dev)
-{
-	device_unregister(smem_dev);
-}
-
-static int __init mtk_fd_smem_dma_setup(struct reserved_mem *rmem)
-{
-	unsigned long node = rmem->fdt_node;
-
-	if (of_get_flat_dt_prop(node, "reusable", NULL))
-		return -EINVAL;
-
-	if (!of_get_flat_dt_prop(node, "no-map", NULL)) {
-		pr_err("Reserved memory: regions without no-map are not yet supported\n");
-		return -EINVAL;
-	}
-
-	pr_debug("Reserved memory: created DMA memory pool at %pa, size %ld MiB\n",
-		 &rmem->base, (unsigned long)rmem->size / SZ_1M);
-	return 0;
 }
 
 static int mtk_fd_reserved_drm_sg_init(struct mtk_fd_smem_dev *smem_dev)
@@ -355,12 +314,4 @@ int mtk_fd_reserved_memory_init(struct mtk_fd_dev *fd_dev)
 
 	return 0;
 }
-
-RESERVEDMEM_OF_DECLARE(mtk_fd_smem,
-		       "mediatek,reserve-memory-fd_smem",
-		       mtk_fd_smem_dma_setup);
-
-MODULE_AUTHOR("Frederic Chen <frederic.chen@mediatek.com>");
-MODULE_LICENSE("GPL v2");
-MODULE_DESCRIPTION("Mediatek Camera FD shared memory alloc device");
 

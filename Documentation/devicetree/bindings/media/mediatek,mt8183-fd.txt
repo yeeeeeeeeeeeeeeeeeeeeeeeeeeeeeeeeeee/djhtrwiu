@@ -29,6 +29,6 @@ Example:
 		reg = <0 0x1502b000 0 0x1000>;
 		interrupts = <GIC_SPI 269 IRQ_TYPE_LEVEL_LOW>;
 		clocks = <&imgsys CLK_IMG_FDVT>;
-		clock-names = "FD_CLK_IMG_FD";
+		clock-names = "fd";
 	};
 

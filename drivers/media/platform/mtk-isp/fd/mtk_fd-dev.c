@@ -1,17 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
-/*
- * Copyright (c) 2018 MediaTek Inc.
- * Author: Frederic Chen <frederic.chen@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+//
+// Copyright (c) 2018 MediaTek Inc.
 
 #include <linux/platform_device.h>
 #include <media/videobuf2-dma-contig.h>
@@ -276,13 +265,8 @@ int mtk_fd_pipe_job_finish(struct mtk_fd_pipe *fd_pipe,
 		mtk_fd_pipe_get_pipe_from_job_id(pipe_job_info_id);
 	u64 timestamp = 0;
 
-	if (!fd_pipe)
-		pr_err("%s: pipe-job id(%d) release failed, fd_pipe is null\n",
-		       __func__, pipe_job_info_id);
-
 	job_info = mtk_fd_pipe_get_running_job_info(fd_pipe,
 						    pipe_job_info_id);
-
 	if (!job_info) {
 		dev_err(&fd_pipe->fd_dev->pdev->dev,
 			"%s:%s: can't find pipe-job id(%d)\n",

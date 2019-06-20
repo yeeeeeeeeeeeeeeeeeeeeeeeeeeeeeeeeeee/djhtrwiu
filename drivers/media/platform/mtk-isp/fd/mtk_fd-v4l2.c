@@ -1,17 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0
-/*
- * Copyright (c) 2018 MediaTek Inc.
- * Author: Frederic Chen <frederic.chen@mediatek.com>
- *
- * This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- */
+//
+// Copyright (c) 2018 MediaTek Inc.
+
 #include <linux/platform_device.h>
 #include <media/videobuf2-dma-contig.h>
 #include <media/videobuf2-v4l2.h>
@@ -1159,12 +1149,11 @@ int mtk_fd_dev_v4l2_init(struct mtk_fd_dev *fd_dev)
 
 void mtk_fd_dev_v4l2_release(struct mtk_fd_dev *fd_dev)
 {
-	int i = 0;
+	int i;
 
-	if (fd_dev)
-		for (i = 0; i < MTK_FD_PIPE_ID_TOTAL_NUM; i++)
-			mtk_fd_pipe_release(&fd_dev->fd_pipe[i]);
+	for (i = 0; i < MTK_FD_PIPE_ID_TOTAL_NUM; i++)
+		mtk_fd_pipe_release(&fd_dev->fd_pipe[i]);
 
-	mtk_fd_smem_alloc_dev_release(fd_dev->smem_alloc_dev);
+	device_unregister(fd_dev->smem_alloc_dev);
 }
 
