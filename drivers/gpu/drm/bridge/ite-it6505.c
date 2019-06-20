@@ -392,6 +392,8 @@ static void show_vid_info(struct it6505 *it6505)
 			     DRM_MODE_ARG(&it6505->vid_info));
 }
 
+static void dptx_sys_fsm(struct it6505 *it6505);
+
 static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 {
 	unsigned int i = 0;
@@ -445,6 +447,8 @@ static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 				     "sys_state is changing to SYS_UNKNOWN!");
 		break;
 	}
+
+	dptx_sys_fsm(it6505);
 }
 
 static bool it6505_aux_op_finished(struct it6505 *it6505)
@@ -582,21 +586,14 @@ static int it6505_get_modes(struct drm_connector *connector)
 {
 	struct it6505 *ctx = connector_to_it6505(connector);
 	int err, num_modes = 0;
-	unsigned int reg9f, reg0d;
 	struct device *dev = &ctx->client->dev;
 
 	ctx->train_fail_hpd = TRAINFAILHPD;
 	if (ctx->edid)
 		return drm_add_edid_modes(connector, ctx->edid);
-	mutex_lock(&ctx->lock);
-	dptxrd(ctx, 0x0D, &reg0d);
-	if (reg0d & BIT(1))
-		dptx_sys_chg(ctx, SYS_HPD);
-	else
-		dptx_sys_chg(ctx, SYS_UNPLUG);
 
-	dptxrd(ctx, 0x9F, &reg9f);
-	DRM_DEV_DEBUG_DRIVER(dev, "Aux status reg9F = 0x%02x", reg9f);
+	mutex_lock(&ctx->lock);
+
 	ctx->edid = drm_do_get_edid(&ctx->connector, dptx_get_edidblock, ctx);
 	if (!ctx->edid) {
 		DRM_DEV_ERROR(dev, "Failed to read EDID");
@@ -1476,88 +1473,90 @@ static void dptx_process_sys_wait(struct it6505 *it6505)
 	}
 }
 
-static void dptx_sys_fsm(struct it6505 *it6505)
+static void dptx_process_sys_hpd(struct it6505 *it6505)
 {
-	unsigned int i;
-	int reg0e, reg0d, reg9f;
+	struct device *dev = &it6505->client->dev;
+	int reg9f;
+
+	dptxrd(it6505, 0x9f, &reg9f);
+	DRM_DEV_DEBUG_DRIVER(dev, "Aux channel status reg9F=0x%02x", reg9f);
+	/* GETDPCD */
+	it6505_parse_dpcd(it6505);
+
+	/*
+	 * training fail TRAINFAILCNT times,
+	 * then change to HPD to restart
+	 */
+	it6505->cntfsm = TRAINFAILCNT;
+	DRM_DEV_DEBUG_DRIVER(dev, "will Train %s %d lanes",
+			     it6505->hbr ? "HBR" : "LBR", it6505->lane);
+	dptx_sys_chg(it6505, SYS_AUTOTRAIN);
+}
+
+static void dptx_process_sys_autotrain(struct it6505 *it6505)
+{
+	int reg0e, i;
+	dptx_output(it6505, it6505->hbr, it6505->lane, it6505->laneswap,
+		    it6505->en_ssc, it6505->en_hframe);
+
+	/*
+	 * waiting for training down flag
+	 * because we don't know
+	 * how long this step will be completed
+	 * so use step 1ms to wait
+	 */
+	for (i = 0; i < FLAGTRAINDOWN; i++) {
+		usleep_range(1000, 2000);
+		dptxrd(it6505, 0x0E, &reg0e);
+		if (reg0e & BIT(4))
+			break;
+	}
+
+	dptx_sys_chg(it6505, SYS_WAIT);
+}
+
+static void dptx_process_sys_rehdcp(struct it6505 *it6505)
+{
 	struct device *dev = &it6505->client->dev;
 	unsigned int ar0_low, ar0_high, br0_low, br0_high;
 
-	dptxrd(it6505, 0x0D, &reg0d);
+	msleep(500);
+	dptxrd(it6505, 0x3B, &ar0_low);
+	dptxrd(it6505, 0x3C, &ar0_high);
+	dptxrd(it6505, 0x45, &br0_low);
+	dptxrd(it6505, 0x46, &br0_high);
+	DRM_DEV_DEBUG_DRIVER(dev, "Before EnableHDCP");
+	DRM_DEV_DEBUG_DRIVER(dev, "Ar0_low:%x, Ar0_high:%x", ar0_low,
+			     ar0_high);
+	DRM_DEV_DEBUG_DRIVER(dev, "Br0_low:%x, Br0_high:%x", br0_low,
+			     br0_high);
+	it6505_enable_hdcp(it6505);
+	msleep(200);
+	DRM_DEV_DEBUG_DRIVER(dev, "SYS_ReHDCP end");
+}
 
-	if (it6505->status != SYS_UNPLUG && !(reg0d & BIT(1)))
+static void dptx_sys_fsm(struct it6505 *it6505)
+{
+	struct device *dev = &it6505->client->dev;
+
+	if (it6505->status != SYS_UNPLUG && !dptx_getsinkhpd(it6505))
 		dptx_sys_chg(it6505, SYS_UNPLUG);
+
 	DRM_DEV_DEBUG_DRIVER(dev, "state: %d", it6505->status);
 	switch (it6505->status) {
-	case SYS_UNPLUG:
-		break;
-
-	case SYS_HPD:
-		dptxrd(it6505, 0x9f, &reg9f);
-		DRM_DEV_DEBUG_DRIVER(dev, "Aux channel status reg9F=0x%02x",
-				     reg9f);
-		/* GETDPCD */
-		it6505_parse_dpcd(it6505);
-
-		/*
-		 * training fail TRAINFAILCNT times,
-		 * then change to HPD to restart
-		 */
-		it6505->cntfsm = TRAINFAILCNT;
-		DRM_DEV_DEBUG_DRIVER(dev, "will Train %s %d lanes",
-				     it6505->hbr ? "HBR" : "LBR", it6505->lane);
-		dptx_sys_chg(it6505, SYS_AUTOTRAIN);
-		break;
-
-	case SYS_AUTOTRAIN:
-		dptx_output(it6505, it6505->hbr, it6505->lane, it6505->laneswap,
-			    it6505->en_ssc, it6505->en_hframe);
-
-		/*
-		 * waiting for training down flag
-		 * because we don't know
-		 * how long this step will be completed
-		 * so use step 1ms to wait
-		 */
-		for (i = 0; i < FLAGTRAINDOWN; i++) {
-			usleep_range(1000, 2000);
-			dptxrd(it6505, 0x0E, &reg0e);
-			if (reg0e & BIT(4))
-				break;
-		}
-
-		dptx_sys_chg(it6505, SYS_WAIT);
-		break;
-
 	case SYS_WAIT:
 		dptx_process_sys_wait(it6505);
 		break;
-
+	case SYS_HPD:
+		dptx_process_sys_hpd(it6505);
+		break;
+	case SYS_AUTOTRAIN:
+		dptx_process_sys_autotrain(it6505);
+		break;
 	case SYS_ReHDCP:
-		msleep(500);
-		dptxrd(it6505, 0x3B, &ar0_low);
-		dptxrd(it6505, 0x3C, &ar0_high);
-		dptxrd(it6505, 0x45, &br0_low);
-		dptxrd(it6505, 0x46, &br0_high);
-		DRM_DEV_DEBUG_DRIVER(dev, "Before EnableHDCP");
-		DRM_DEV_DEBUG_DRIVER(dev, "Ar0_low:%x, Ar0_high:%x", ar0_low,
-				     ar0_high);
-		DRM_DEV_DEBUG_DRIVER(dev, "Br0_low:%x, Br0_high:%x", br0_low,
-				     br0_high);
-		it6505_enable_hdcp(it6505);
-		msleep(200);
-		DRM_DEV_DEBUG_DRIVER(dev, "SYS_ReHDCP end");
+		dptx_process_sys_rehdcp(it6505);
 		break;
-
-	case SYS_NOROP:
-		break;
-
-	case SYS_TRAINFAIL:
-		break;
-
 	default:
-		DRM_DEV_ERROR(dev, "sys_state change to unknown_state: %d",
-			      it6505->status);
 		break;
 	}
 }
@@ -1748,17 +1747,6 @@ static void it6505_check_sha1_result(struct it6505 *it6505)
 	}
 }
 
-static void to_fsm_status(struct it6505 *it6505, enum sys_status status)
-{
-	while (it6505->status != status) {
-		dptx_sys_fsm(it6505);
-		if (it6505->status == SYS_UNPLUG)
-			return;
-	}
-}
-
-static void go_on_fsm(struct it6505 *it6505);
-
 static void hpd_irq(struct it6505 *it6505)
 {
 	unsigned int dpcd200, dpcd201, dpcd202, dpcd203, dpcd204, dpcd205;
@@ -1850,33 +1838,7 @@ static void hpd_irq(struct it6505 *it6505)
 			dptxset(it6505, 0xE8, 0x33, 0x00);
 			msleep(500);
 			dptx_sys_chg(it6505, SYS_HPD);
-			go_on_fsm(it6505);
 		}
-	}
-}
-
-static void go_on_fsm(struct it6505 *it6505)
-{
-	struct device *dev = &it6505->client->dev;
-
-	if (it6505->cp_capable) {
-		DRM_DEV_DEBUG_DRIVER(dev, "Support HDCP, cp_capable: %d",
-				     it6505->cp_capable);
-		if (it6505->en_hdcp) {
-			DRM_DEV_DEBUG_DRIVER(dev, "Enable HDCP");
-			to_fsm_status(it6505, SYS_ReHDCP);
-			dptx_sys_fsm(it6505);
-			if (it6505->downstream_repeater) {
-				DRM_DEV_DEBUG_DRIVER(dev, "Is repeater");
-				hpd_irq(it6505);
-			}
-		} else {
-			DRM_DEV_DEBUG_DRIVER(dev, "Disable HDCP");
-			to_fsm_status(it6505, SYS_NOROP);
-		}
-	} else {
-		DRM_DEV_DEBUG_DRIVER(dev, "Not support HDCP");
-		to_fsm_status(it6505, SYS_NOROP);
 	}
 }
 
@@ -1902,8 +1864,6 @@ static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 			DRM_DEV_DEBUG_DRIVER(dev, "laneswap: %d",
 					     it6505->laneswap);
 			dptx_sys_chg(it6505, SYS_HPD);
-			dptx_sys_fsm(it6505);
-			go_on_fsm(it6505);
 		} else {
 			dptx_sys_chg(it6505, SYS_UNPLUG);
 		}
@@ -2001,7 +1961,6 @@ static void it6505_check_reg08(struct it6505 *it6505, unsigned int reg08)
 		DRM_DEV_DEBUG_DRIVER(dev, "Link Training Fail Interrupt");
 		/* restart training */
 		dptx_sys_chg(it6505, SYS_AUTOTRAIN);
-		go_on_fsm(it6505);
 	}
 
 	if (reg08 & BIT(7)) {
@@ -2218,7 +2177,6 @@ static ssize_t en_hdcp_store(struct device *dev, struct device_attribute *attr,
 	if (ctx->en_hdcp) {
 		if (ctx->cp_capable) {
 			dptx_sys_chg(ctx, SYS_ReHDCP);
-			dptx_sys_fsm(ctx);
 		} else {
 			DRM_DEV_ERROR(dev, "sink not support HDCP");
 			ctx->en_hdcp = 0;
