@@ -13,12 +13,15 @@ extern unsigned long low_mem_thresholds[];
 extern unsigned int low_mem_threshold_count;
 extern unsigned int low_mem_threshold_last;
 void low_mem_notify(void);
+void low_mem_analyze_swap(unsigned long jiffies_now);
 extern const struct file_operations low_mem_notify_fops;
 extern bool low_mem_margin_enabled;
 extern unsigned long low_mem_lowest_seen_anon_mem;
 extern unsigned int low_mem_ram_vs_swap_weight;
 extern struct ratelimit_state low_mem_logging_ratelimit;
+extern unsigned long low_mem_swap_jiffies[NR_CPUS];
 extern int extra_free_kbytes;
+extern bool low_mem_swap_heavy_pressure;
 
 #ifdef CONFIG_SYSFS
 extern void low_mem_threshold_notify(void);
@@ -77,11 +80,15 @@ static inline unsigned long get_available_mem_adj(void)
 			get_available_file_mem();
 	unsigned long swappable_pages = min_t(unsigned long,
 			get_nr_swap_pages(), get_available_anon_mem());
-	/*
+
+	/* if swap under heavy pressure, need to modify the available
+	 * memory to reflect this - otherwise chrome will ignore.
+	 *
 	 * The contribution of swap is reduced by a factor of
 	 * low_mem_ram_vs_swap_weight.
 	 */
-	return available_mem + swappable_pages / low_mem_ram_vs_swap_weight;
+	return (low_mem_swap_heavy_pressure ? (low_mem_thresholds[0] - 1) :
+		(available_mem + swappable_pages / low_mem_ram_vs_swap_weight));
 }
 
 #ifdef CONFIG_LOW_MEM_NOTIFY
@@ -107,8 +114,12 @@ static inline bool low_mem_check(void)
 	if (!low_mem_margin_enabled)
 		return false;
 
+	if (unlikely(time_after(jiffies,
+		  low_mem_swap_jiffies[smp_processor_id()])))
+		low_mem_analyze_swap(jiffies);
+
 	if (unlikely(is_low_mem && !was_low_mem) &&
-	    __ratelimit(&low_mem_logging_ratelimit)) {
+		__ratelimit(&low_mem_logging_ratelimit)) {
 		pr_info("entering low_mem (avail RAM = %lu kB, avail swap %lu kB, avail file %lu kB, anon mem: %lu kB)\n",
 			available_mem * PAGE_SIZE / 1024,
 			get_nr_swap_pages() * PAGE_SIZE / 1024,
@@ -117,7 +128,7 @@ static inline bool low_mem_check(void)
 	}
 	was_low_mem = is_low_mem;
 
-	if (is_low_mem)
+	if (is_low_mem || low_mem_swap_heavy_pressure)
 		low_mem_notify();
 
 	for (i = 0; i < low_mem_threshold_count; i++)

@@ -30,8 +30,42 @@
 #include <linux/slab.h>
 #include <linux/mm.h>
 #include <linux/ctype.h>
+#include <linux/perf_event.h>
 
 #define MB (1 << 20)
+#define LOW_MEM_SWAP_CHECK_PERIOD HZ
+#define LOW_MEM_SWAP_CHECK_FAST_PERIOD (HZ / 10)
+#define SWAP_RUNNING_AVERAGE_WINDOW_SIZE (5)
+
+#ifndef HIGH_SWAP_SCORE
+#define HIGH_SWAP_SCORE (0xffff)
+#endif
+
+#ifndef MAX_CORES_TO_USE_FOR_SWAP
+#define MAX_CORES_TO_USE_FOR_SWAP (0xffff)
+#endif
+
+#ifndef CONFIG_SWAP_DISCARD_CPU_BITMAP
+#define CONFIG_SWAP_DISCARD_CPU_BITMAP (0x0)
+#endif
+
+struct swap_history_t {
+	unsigned long jiffies;
+	unsigned long ra_swapout_norm;
+	unsigned long ra_swapin_norm;
+	unsigned long swapin_count;
+	unsigned long swapout_count;
+	unsigned long cycles;
+	struct perf_event *event;
+};
+
+static struct swap_history_t low_mem_swap_history[NR_CPUS];
+static long swap_rate_indicator;
+unsigned long low_mem_swap_jiffies[NR_CPUS];
+static spinlock_t low_mem_swap_lock;
+bool low_mem_swap_heavy_pressure;
+
+
 
 static DECLARE_WAIT_QUEUE_HEAD(low_mem_wait);
 static atomic_t low_mem_state = ATOMIC_INIT(0);
@@ -50,6 +84,86 @@ DEFINE_RATELIMIT_STATE(low_mem_logging_ratelimit, 1 * HZ, 1);
 
 unsigned long low_mem_lowest_seen_anon_mem;
 static struct kernfs_node *low_mem_available_dirent;
+
+static struct perf_event_attr attr = {
+	.type		= PERF_TYPE_HARDWARE,
+	.config		= PERF_COUNT_HW_CPU_CYCLES,
+	.size		= sizeof(struct perf_event_attr),
+	.pinned		= 1,
+	.disabled	= 1,
+};
+
+static inline unsigned long update_ra(unsigned long ra, unsigned long sample,
+					  unsigned long norm_factor,
+					  unsigned long sample_size) {
+	unsigned long tmp;
+
+	if (!norm_factor || !sample_size)
+		return 0;
+
+	tmp = ra * (sample_size - 1);
+	tmp += (sample/norm_factor);
+
+	return tmp/sample_size;
+}
+
+void low_mem_analyze_swap(unsigned long jiffies_now)
+{
+	unsigned long cpu;
+	unsigned long swapout_now = 0;
+	unsigned long swapin_now = 0;
+	unsigned long delta_cycles;
+	unsigned long cycles_now;
+	unsigned long cpu_bitmap = CONFIG_SWAP_DISCARD_CPU_BITMAP;
+
+	cpu = smp_processor_id();
+
+	if ((!test_bit(cpu, &cpu_bitmap) ||
+	 !low_mem_swap_history[cpu].event))
+		return;
+
+	swapout_now = per_cpu(vm_event_states, cpu).event[PSWPOUT];
+	swapin_now = per_cpu(vm_event_states, cpu).event[PSWPIN];
+	low_mem_swap_history[cpu].jiffies = jiffies_now;
+	cycles_now = local64_read(
+			(local64_t *)&(low_mem_swap_history[cpu].event->count));
+	delta_cycles = (cycles_now - low_mem_swap_history[cpu].cycles)/MB;
+
+	/* Wraparound */
+	if (unlikely(cycles_now < low_mem_swap_history[cpu].cycles))
+		delta_cycles = ((unsigned long)-1) -
+				low_mem_swap_history[cpu].cycles + cycles_now;
+
+	low_mem_swap_history[cpu].ra_swapout_norm = update_ra(
+		low_mem_swap_history[cpu].ra_swapout_norm,
+		swapout_now - low_mem_swap_history[cpu].swapout_count,
+		delta_cycles/16, SWAP_RUNNING_AVERAGE_WINDOW_SIZE);
+	low_mem_swap_history[cpu].ra_swapin_norm = update_ra(
+		low_mem_swap_history[cpu].ra_swapin_norm,
+		swapin_now - low_mem_swap_history[cpu].swapin_count,
+		delta_cycles/16, SWAP_RUNNING_AVERAGE_WINDOW_SIZE);
+	low_mem_swap_history[cpu].cycles = cycles_now;
+	low_mem_swap_history[cpu].swapin_count = swapin_now;
+	low_mem_swap_history[cpu].swapout_count = swapout_now;
+
+	if (low_mem_swap_history[cpu].ra_swapout_norm > HIGH_SWAP_SCORE &&
+		low_mem_swap_history[cpu].ra_swapin_norm > HIGH_SWAP_SCORE)
+		set_bit(cpu, &swap_rate_indicator);
+	else
+		clear_bit(cpu, &swap_rate_indicator);
+
+	spin_lock(&low_mem_swap_lock);
+	low_mem_swap_heavy_pressure =
+		(hweight_long(swap_rate_indicator) >=
+				 MAX_CORES_TO_USE_FOR_SWAP);
+
+	/* During high pressure, sample more often to detect quiescence
+	 * quickly.
+	 */
+	low_mem_swap_jiffies[cpu] = jiffies_now + (low_mem_swap_heavy_pressure ?
+		LOW_MEM_SWAP_CHECK_FAST_PERIOD : LOW_MEM_SWAP_CHECK_PERIOD);
+	spin_unlock(&low_mem_swap_lock);
+}
 
 struct low_mem_notify_file_info {
 	unsigned long unused;
@@ -107,10 +221,10 @@ EXPORT_SYMBOL(low_mem_notify_fops);
 
 #ifdef CONFIG_SYSFS
 
-#define LOW_MEM_ATTR(_name)				      \
+#define LOW_MEM_ATTR(_name)					  \
 	static struct kobj_attribute low_mem_##_name##_attr = \
 		__ATTR(_name, 0644, low_mem_##_name##_show,   \
-		       low_mem_##_name##_store)
+			   low_mem_##_name##_store)
 
 static ssize_t low_mem_margin_show(struct kobject *kobj,
 				  struct kobj_attribute *attr, char *buf)
@@ -121,7 +235,7 @@ static ssize_t low_mem_margin_show(struct kobject *kobj,
 
 		for (i = 0; i < low_mem_threshold_count; i++)
 			written += sprintf(buf + written, "%lu ",
-			    low_mem_thresholds[i] * PAGE_SIZE / MB);
+				low_mem_thresholds[i] * PAGE_SIZE / MB);
 		written += sprintf(buf + written, "\n");
 		return written;
 	} else
@@ -129,8 +243,8 @@ static ssize_t low_mem_margin_show(struct kobject *kobj,
 }
 
 static ssize_t low_mem_margin_store(struct kobject *kobj,
-				    struct kobj_attribute *attr,
-				    const char *buf, size_t count)
+					struct kobj_attribute *attr,
+					const char *buf, size_t count)
 {
 	int i = 0, consumed = 0;
 	const char *start = buf;
@@ -141,7 +255,7 @@ static ssize_t low_mem_margin_store(struct kobject *kobj,
 	/*
 	 * Even though the API does not say anything about this, the string in
 	 * buf is zero-terminated (as long as count < PAGE_SIZE) because buf is
-	 * a newly allocated zero-filled page.  Most other sysfs handlers rely
+	 * a newly allocated zero-filled page.	Most other sysfs handlers rely
 	 * on this too.
 	 */
 	if (strncmp("off", buf, 3) == 0) {
@@ -204,8 +318,8 @@ static ssize_t low_mem_margin_store(struct kobject *kobj,
 LOW_MEM_ATTR(margin);
 
 static ssize_t low_mem_ram_vs_swap_weight_show(struct kobject *kobj,
-					       struct kobj_attribute *attr,
-					       char *buf)
+						   struct kobj_attribute *attr,
+						   char *buf)
 {
 	return sprintf(buf, "%u\n", low_mem_ram_vs_swap_weight);
 }
@@ -230,18 +344,18 @@ static ssize_t low_mem_ram_vs_swap_weight_store(struct kobject *kobj,
 LOW_MEM_ATTR(ram_vs_swap_weight);
 
 static ssize_t low_mem_available_show(struct kobject *kobj,
-				      struct kobj_attribute *attr,
-				      char *buf)
+					  struct kobj_attribute *attr,
+					  char *buf)
 {
 	unsigned long available_mem = get_available_mem_adj();
 
 	return sprintf(buf, "%lu\n",
-		       available_mem / (MB / PAGE_SIZE));
+			   available_mem / (MB / PAGE_SIZE));
 }
 
 static ssize_t low_mem_available_store(struct kobject *kobj,
-				       struct kobj_attribute *attr,
-				       const char *buf, size_t count)
+					   struct kobj_attribute *attr,
+					   const char *buf, size_t count)
 {
 	return -EINVAL;
 }
@@ -268,19 +382,38 @@ void low_mem_threshold_notify(void)
 static int __init low_mem_init(void)
 {
 	struct kernfs_node *low_mem_node;
-	int err = sysfs_create_group(mm_kobj, &low_mem_attr_group);
+	int err, cpu;
+
+	attr.sample_period = NSEC_PER_SEC / 40;
+
+	for_each_possible_cpu(cpu) {
+		low_mem_swap_history[cpu].event =
+			perf_event_create_kernel_counter(&attr, cpu,
+							 NULL, NULL, NULL);
+		if (IS_ERR(low_mem_swap_history[cpu].event)) {
+			printk_once(KERN_ERR "error creating low-mem PMU %ld\n",
+				PTR_ERR(low_mem_swap_history[cpu].event));
+			return -EINVAL;
+		}
+
+		perf_event_enable(low_mem_swap_history[cpu].event);
+	}
+
+	err = sysfs_create_group(mm_kobj, &low_mem_attr_group);
 	if (err)
 		pr_err("low_mem: register sysfs failed\n");
 
 	low_mem_node = sysfs_get_dirent(mm_kobj->sd, "chromeos-low_mem");
 	if (low_mem_node) {
 		low_mem_available_dirent =
-		    sysfs_get_dirent(low_mem_node, "available");
+			sysfs_get_dirent(low_mem_node, "available");
 		sysfs_put(low_mem_node);
 	}
 
 	if (!low_mem_available_dirent)
 		pr_warn("unable to find dirent for \"available\" attribute\n");
+
+	spin_lock_init(&low_mem_swap_lock);
 
 	low_mem_lowest_seen_anon_mem = totalram_pages;
 	return err;
