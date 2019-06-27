@@ -366,8 +366,8 @@ vidioc_s_fmt_out_mplane(struct file *file, void *priv, struct v4l2_format *f)
 
 	/* Change not allowed if queue is busy. */
 	vq = v4l2_m2m_get_vq(ctx->fh.m2m_ctx, f->type);
-	if (vb2_is_busy(vq))
-		return -EBUSY;
+	//if (vb2_is_busy(vq))
+	//	return -EBUSY;
 
 	if (!rockchip_vpu_is_encoder_ctx(ctx)) {
 		struct vb2_queue *peer_vq;
@@ -379,8 +379,8 @@ vidioc_s_fmt_out_mplane(struct file *file, void *priv, struct v4l2_format *f)
 		 */
 		peer_vq = v4l2_m2m_get_vq(ctx->fh.m2m_ctx,
 					  V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
-		if (vb2_is_busy(peer_vq))
-			return -EBUSY;
+		//if (vb2_is_busy(peer_vq))
+		//	return -EBUSY;
 	}
 
 	ret = vidioc_try_fmt_out_mplane(file, priv, f);
@@ -561,6 +561,7 @@ rockchip_vpu_queue_setup(struct vb2_queue *vq,
 	*num_planes = pixfmt->num_planes;
 	for (i = 0; i < pixfmt->num_planes; ++i)
 		sizes[i] = pixfmt->plane_fmt[i].sizeimage;
+	sizes[0] += extra_size0;
 	return 0;
 }
 

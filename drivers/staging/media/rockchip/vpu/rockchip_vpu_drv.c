@@ -769,6 +769,8 @@ static int rockchip_vpu_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+
 	if (vpu->variant->vdpu_irq) {
 		int irq;
 
