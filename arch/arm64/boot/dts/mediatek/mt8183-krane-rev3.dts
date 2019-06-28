@@ -28,6 +28,26 @@
 	};
 };
 
+&i2c0 {
+    at24@58 {
+		compatible = "atmel,24c32";
+		reg = <0x58>;
+		pagesize = <32>;
+		power-supply = <&mt6358_vcama2_reg>;
+		i2c-supply = <&mt6358_vcamio_reg>;
+	};
+};
+
+&i2c4 {
+    at24@54 {
+		compatible = "atmel,24c32";
+		reg = <0x54>;
+		pagesize = <32>;
+		power-supply = <&mt6358_vcn18_reg>;
+		i2c-supply = <&mt6358_vcn18_reg>;
+	};
+};
+
 &pio {
 	/* 192 lines */
 	gpio-line-names =
