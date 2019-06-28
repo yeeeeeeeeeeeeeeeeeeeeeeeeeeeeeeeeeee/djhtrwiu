@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "478b4c1d_75781787",
+        "filename": "drivers/gpu/drm/i915/i915_params.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-06-28T15:45:50Z",
+      "side": 1,
+      "message": "Changing this to -1 across all i915 4.19 devices seems a bit dangerous?\n\nFurther, this type of functional change really really shouldn\u0027t be hidden in a FROMGIT patch. This makes it insanely difficult to track down. \n\nBACKPORT changes to FROMGIT patches should be strictly limited to resolving conflicts in the backport, _not_ changing the behavior of the upstream patch.\n\nPlease change this to match upstream and if you need this to default to -1, submit a CHROMIUM patch explaining in detail:\n1- Why you need to do this\n2- Why it\u0027s safe to do this\n3- Why it\u0027s not suitable for upstream",
+      "revId": "bfe7164c5a83d06032893ae06d24bf87c9d602ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
