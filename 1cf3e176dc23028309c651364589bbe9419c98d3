@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72efc2b2_36c56390",
+        "filename": "sound/soc/intel/boards/cht_bsw_rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2019-07-04T03:03:03Z",
+      "side": 0,
+      "message": "I think we can keep this helper.",
+      "revId": "1cf3e176dc23028309c651364589bbe9419c98d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
