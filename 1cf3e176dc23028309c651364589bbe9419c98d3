@@ -34,6 +34,24 @@
       "revId": "1cf3e176dc23028309c651364589bbe9419c98d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7868845_14ff98d6",
+        "filename": "sound/soc/intel/boards/cht_bsw_rt5645.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2019-07-04T06:28:56Z",
+      "side": 0,
+      "message": "I meant instead of snd_pcm_hw_constraint_list. This change is just for period size and no need to modify rate constraint. And it seems someone changed it for some purpose.\nhttps://www.alsa-project.org/pipermail/alsa-devel/2015-October/099154.html\n\nBy the way, is the change necessary? If not, maybe we don\u0027t need to apply it.",
+      "parentUuid": "5402addf_14ec21ab",
+      "revId": "1cf3e176dc23028309c651364589bbe9419c98d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
