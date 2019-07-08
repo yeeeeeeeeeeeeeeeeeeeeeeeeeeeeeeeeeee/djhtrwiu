@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0e8a914_1a267ed1",
+        "filename": "drivers/iio/adc/mt6577_auxadc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-07-08T02:50:29Z",
+      "side": 1,
+      "message": "Don\u0027t use global variable and I don\u0027t see who use this variable",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 11
+      },
+      "revId": "b3a01c2493468d4db9f75cb8a940835c4ce125bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1869ceb_50bd19d6",
+        "filename": "drivers/iio/adc/mt6577_auxadc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-07-08T02:50:29Z",
+      "side": 1,
+      "message": "Put these variables into struct mt6577_auxadc_device",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "b3a01c2493468d4db9f75cb8a940835c4ce125bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8f5416b_20aeefab",
+        "filename": "drivers/iio/adc/mt6577_auxadc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1129424
+      },
+      "writtenOn": "2019-07-08T02:50:29Z",
+      "side": 1,
+      "message": "Please follow naming rule of this file. Use prefix mt6577_auxadc",
+      "revId": "b3a01c2493468d4db9f75cb8a940835c4ce125bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
