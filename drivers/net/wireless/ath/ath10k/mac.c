@@ -3827,6 +3827,11 @@ static int ath10k_mac_tx(struct ath10k *ar,
 		return ret;
 	}
 
+	spin_lock_bh(&ar->htt.tx_lock);
+	if (ar->htt.num_pending_tx > ar->atf_max_num_pending_tx)
+		ar->atf_max_num_pending_tx = ar->htt.num_pending_tx;
+	spin_unlock_bh(&ar->htt.tx_lock);
+
 	return 0;
 }
 
