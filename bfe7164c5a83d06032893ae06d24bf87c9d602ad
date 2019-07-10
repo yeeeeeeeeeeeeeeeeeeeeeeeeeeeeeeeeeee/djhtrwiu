@@ -16,6 +16,24 @@
       "revId": "bfe7164c5a83d06032893ae06d24bf87c9d602ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e6f64f6_89b0fa46",
+        "filename": "drivers/gpu/drm/i915/i915_params.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1182784
+      },
+      "writtenOn": "2019-07-10T02:50:13Z",
+      "side": 1,
+      "message": "Changing to -1 is necessary. Of course it is a little dangerous.\nBut look into the code, only backlight type was AUX_BACKLIGHT (from VBT).\nDriver would used AUX to manage backlight brightness. The other type will\nfollow the original control method. So we have to make sure to set correct\nbacklight type in VBT. With proper setting, it should not impact backlight\nfunction.\n\nI will rollback the value to 0 and commit another patch to set it as -1.",
+      "parentUuid": "478b4c1d_75781787",
+      "revId": "bfe7164c5a83d06032893ae06d24bf87c9d602ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
