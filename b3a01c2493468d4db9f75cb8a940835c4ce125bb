@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68350b9d_77f174d9",
+        "filename": "drivers/iio/adc/mt6577_auxadc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1347713
+      },
+      "writtenOn": "2019-07-11T03:21:52Z",
+      "side": 1,
+      "message": "Thermal module will be used these variable",
+      "parentUuid": "d0e8a914_1a267ed1",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 11
+      },
+      "revId": "b3a01c2493468d4db9f75cb8a940835c4ce125bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1869ceb_50bd19d6",
         "filename": "drivers/iio/adc/mt6577_auxadc.c",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "feec8216_03f04737",
+        "filename": "drivers/iio/adc/mt6577_auxadc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1347713
+      },
+      "writtenOn": "2019-07-11T03:21:52Z",
+      "side": 1,
+      "message": "I will fix it.",
+      "parentUuid": "a1869ceb_50bd19d6",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "b3a01c2493468d4db9f75cb8a940835c4ce125bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8f5416b_20aeefab",
         "filename": "drivers/iio/adc/mt6577_auxadc.c",
         "patchSetId": 13
@@ -59,6 +107,24 @@
       "writtenOn": "2019-07-08T02:50:29Z",
       "side": 1,
       "message": "Please follow naming rule of this file. Use prefix mt6577_auxadc",
+      "revId": "b3a01c2493468d4db9f75cb8a940835c4ce125bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b6bd2c0_7b4cf79b",
+        "filename": "drivers/iio/adc/mt6577_auxadc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1347713
+      },
+      "writtenOn": "2019-07-11T03:21:52Z",
+      "side": 1,
+      "message": "I will fix it.",
+      "parentUuid": "c8f5416b_20aeefab",
       "revId": "b3a01c2493468d4db9f75cb8a940835c4ce125bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
