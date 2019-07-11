@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "868c4f6b_bae49195",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2019-07-11T21:35:45Z",
+      "side": 1,
+      "message": "Does minnie really work without the legacy CL?",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "66ee0be35b3eff764553cd429eeaf620e6dea4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae9b563c_398b8773",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2019-07-11T21:35:45Z",
+      "side": 1,
+      "message": "What about ARM devices?\n\nFROMLIST: iio: cros_ec : Extend legacy support to ARM device\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1632659",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 22
+      },
+      "revId": "66ee0be35b3eff764553cd429eeaf620e6dea4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
