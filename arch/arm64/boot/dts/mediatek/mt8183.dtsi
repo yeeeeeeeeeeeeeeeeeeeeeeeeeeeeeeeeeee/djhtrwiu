@@ -715,6 +715,8 @@
 			clocks = <&infracfg CLK_INFRA_AUXADC>;
 			clock-names = "main";
 			#io-channel-cells = <1>;
+			nvmem-cells = <&auxadc_calibration>;
+			nvmem-cell-names = "calibration-data";
 			status = "disabled";
 		};
 
@@ -1314,6 +1316,9 @@
 			reg = <0 0x11f10000 0 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <1>;
+                        auxadc_calibration: auxadccali@1b4 {
+                                reg = <0x1b4 0x4>;
+                        };
 			thermal_calibration: calib@180 {
 				reg = <0x180 0xc>;
 			};
