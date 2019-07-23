@@ -22,6 +22,30 @@
       "revId": "6f770b7202747b8fa0e9b909c06857e38816744a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edce0369_2a45eb00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-23T02:24:27Z",
+      "side": 1,
+      "message": "To some extent it may be _less_ risky to take this.  v5.2 was tested with the whole series in total.  That being said, probably it\u0027s fine to skip them.  For reference, they are:\n\n b5c56e0cdd62 lib/list_sort: optimize number of calls to comparison function\n 043b3f7b6388 lib/list_sort: simplify and remove MAX_LIST_LENGTH_BITS",
+      "parentUuid": "c011166c_cc603075",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 70
+      },
+      "revId": "6f770b7202747b8fa0e9b909c06857e38816744a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
