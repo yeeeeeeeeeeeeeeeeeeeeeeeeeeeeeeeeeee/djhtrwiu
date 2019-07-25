@@ -13,16 +13,3 @@
 	compatible = "google,jacuzzi-rev0", "google,jacuzzi",
 		"google,kukui", "mediatek,mt8183";
 };
-
-&panel {
-	status = "okay";
-	compatible = "auo,kd101n80-45na";
-	reg = <0>;
-	enable-gpios = <&pio 45 0>;
-	pinctrl-names = "default";
-	pinctrl-0 = <&panel_pins_default>;
-	avdd-supply = <&ppvarn_lcd>;
-	avee-supply = <&ppvarp_lcd>;
-	pp1800-supply = <&pp1800_lcd>;
-	rotation = <270>;
-};
