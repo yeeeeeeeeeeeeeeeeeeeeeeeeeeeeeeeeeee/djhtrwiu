@@ -1,0 +1,314 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9df104f_f700145d",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "We will eventually need a CHROMIUM patch for lpddr, right?\n\n...oh, but then downstream has:\n\n\u0026dmc {\n\tstatus \u003d \"disabled\";\n};\n\n...which kinda of defeats the whole thing, huh?  So I guess we can skip...",
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09fc4156_108635e9",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "nit: regulators come before everything else so this should be below the regulators.\n\n...not 100% sure what the convention was for deleting nodes though.  Probably the delete is in a fine place.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47630d41_c99781ca",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "Oops.  \n\n  #define RK_PC2           18",
+      "range": {
+        "startLine": 44,
+        "startChar": 17,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5914c1d_7af4cafc",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "Oops.\n\n  #define RK_PB6           14",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e33b6ae_29fee720",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "new compared to 3.14...  Funny that this isn\u0027t in the upstream Rockchip bindings.  I guess it\u0027s needed, though?",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9adf69c_24064876",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "Not in upstream bindings.  Is this used?\n\n...and even more: this is already in rk3288.dtsi so is totally not needed.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f84f141c_0ebd0d91",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "Missing enable-phy-ssc.  Confirm a future (CHROMIUM?) patch will add that back?",
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d8bf455_244bbdc8",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "nit: you fixed weird comment style in another place, but not here?",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 5
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ea6273_6cbd0927",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "All of these seem wrong.  Downstream this is:\n\n  regulator-suspend-mem-disabled;\n\n...which means turn _off_ in suspend.  From 3.14 bindings:\n\n  regulator-suspend-mem-disabled: turn off when entering S2M\n\nThis, this should be:\n\n  regulator-state-mem {\n    regulator-off-in-suspend;\n  };",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 5
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d335b9_e0e4159a",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "More weird comment style.",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 5
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb84e1e3_cd53ffba",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "off",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beafdbb9_16756bfa",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "off",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 5
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93543282_e6ac418f",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "In CL:422726 Brian seemed to make a big deal about having no pull and calling it bt_host_wake_l.  Maybe we should do that here, too?\n\nI\u0027d actually wonder whether this pinctrl even takes effect since this isn\u0027t probed in a normal way...",
+      "range": {
+        "startLine": 183,
+        "startChar": 16,
+        "endLine": 183,
+        "endChar": 28
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a84e5f27_8d6405f4",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-fievel.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:33:53Z",
+      "side": 1,
+      "message": "I would put this _above_ the \"Wake only\" like it was in 3.14 since these should be common to sleep and wake (AKA more like the first 3).\n\nIt is also (probably) a bug in 3.14 that this _isn\u0027t_ in pinctrl-1 too.  From what I recall (unless things have changed) the whole pinctrl hogs kinda falls over if you don\u0027t list things in both places.  That\u0027s why we have all the repetition in the default and sleep configs.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 19
+      },
+      "revId": "0485abd70cafa735f260e7ee5ec719364b9c1f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
