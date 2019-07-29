@@ -39,6 +39,9 @@ static int vpd_decode_len(const s32 max_len, const u8 *in,
 		++i;
 	} while (more);
 
+	if (*length < 0 || *length >= max_len || i >= max_len)
+		return VPD_FAIL;
+
 	*decoded_len = i;
 
 	return VPD_OK;
@@ -69,7 +72,7 @@ int vpd_decode_string(const s32 max_len, const u8 *input_buf, s32 *consumed,
 		/* key */
 		res = vpd_decode_len(max_len - *consumed, &input_buf[*consumed],
 				     &key_len, &decoded_len);
-		if (res != VPD_OK || *consumed + decoded_len >= max_len)
+		if (res != VPD_OK)
 			return VPD_FAIL;
 
 		*consumed += decoded_len;
@@ -79,7 +82,7 @@ int vpd_decode_string(const s32 max_len, const u8 *input_buf, s32 *consumed,
 		/* value */
 		res = vpd_decode_len(max_len - *consumed, &input_buf[*consumed],
 				     &value_len, &decoded_len);
-		if (res != VPD_OK || *consumed + decoded_len > max_len)
+		if (res != VPD_OK)
 			return VPD_FAIL;
 
 		*consumed += decoded_len;
