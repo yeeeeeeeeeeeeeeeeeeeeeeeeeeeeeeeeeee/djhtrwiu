@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be1ddaaa_381fcc66",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-tiger.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:34:05Z",
+      "side": 1,
+      "message": "nit: I probably would have kept this in fievel (and put it first with the \"parents before children\" rule).  The regulator does exist in both tiger and fievel and it\u0027s only because someone didn\u0027t bother modeling the input/output of the regulators that we aren\u0027t using it there.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "1a6a70fdb9a82a93dc53e2b0047d8bc0c8b6d261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ff94e10_810d5fd7",
+        "filename": "arch/arm/boot/dts/rk3288-veyron-tiger.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-07-29T21:34:05Z",
+      "side": 1,
+      "message": "Technically I think simple-panel is no longer suggested here, but I guess we can keep matching the rest of veyron.",
+      "range": {
+        "startLine": 94,
+        "startChar": 29,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "1a6a70fdb9a82a93dc53e2b0047d8bc0c8b6d261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
