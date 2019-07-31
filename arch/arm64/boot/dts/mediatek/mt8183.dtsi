@@ -1899,13 +1899,12 @@
 			iommus = <&iommu M4U_PORT_CAM_IMGI>;
 			reg = <0 0x15022000 0 0x6000>;
 			interrupts = <GIC_SPI 268 IRQ_TYPE_LEVEL_LOW>;
-			clocks =
-					<&imgsys CLK_IMG_LARB5>,
-					<&imgsys CLK_IMG_DIP>;
-			clock-names =
-					"DIP_CG_IMG_LARB5",
-					"DIP_CG_IMG_DIP";
+			clocks = <&imgsys CLK_IMG_DIP>,
+				 <&imgsys CLK_IMG_LARB5>;			 
+			clock-names = "dip",
+				      "larb5";
 			memory-region = <&dip_mem_reserved>;
+			power-domains = <&scpsys MT8183_POWER_DOMAIN_ISP>;
 		};
 
 		larb5: larb@15021000 {
