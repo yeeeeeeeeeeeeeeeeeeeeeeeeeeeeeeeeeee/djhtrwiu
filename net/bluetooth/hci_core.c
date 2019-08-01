@@ -25,6 +25,7 @@
 
 /* Bluetooth HCI core. */
 
+#include <linux/delay.h>
 #include <linux/export.h>
 #include <linux/idr.h>
 #include <linux/rfkill.h>
@@ -866,6 +867,7 @@ static int __hci_init(struct hci_dev *hdev)
 {
 	int err;
 
+	msleep(500);
 	err = __hci_req_sync(hdev, hci_init1_req, 0, HCI_INIT_TIMEOUT, NULL);
 	if (err < 0)
 		return err;
