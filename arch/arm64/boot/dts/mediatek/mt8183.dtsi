@@ -1503,6 +1503,7 @@
 
 			interconnects = <&ddr_emi MASTER_MM_VENC &ddr_emi SLAVE_DDR_EMI>;
 			interconnect-names = "mm-venc";
+			mediatek,emi-node = <&emi>;
 		};
 
 		gpu_core1: mali_gpu_core1 {
