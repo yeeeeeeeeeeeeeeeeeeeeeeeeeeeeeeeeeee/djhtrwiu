@@ -76,14 +76,14 @@
 #define    H1_REG_ENC_CTRL3_MV_PENALTY_1_4P(x)		((x) << 20)
 #define    H1_REG_ENC_CTRL3_MV_PENALTY_4P(x)		((x) << 10)
 #define    H1_REG_ENC_CTRL3_MV_PENALTY_1P(x)		((x))
-#define H1_REG_ENC_CTRL4				0x050
-#define    H1_REG_ENC_CTRL4_MV_PENALTY_16X8_8X16(x)	((x) << 20)
-#define    H1_REG_ENC_CTRL4_MV_PENALTY_8X8(x)		((x) << 10)
-#define    H1_REG_ENC_CTRL4_8X4_4X8(x)			((x))
-#define H1_REG_ENC_CTRL5				0x054
-#define    H1_REG_ENC_CTRL5_MACROBLOCK_PENALTY(x)	((x) << 24)
-#define    H1_REG_ENC_CTRL5_COMPLETE_SLICES(x)		((x) << 16)
-#define    H1_REG_ENC_CTRL5_INTER_MODE(x)		((x))
+#define H1_REG_ENC_CTRL5				0x050
+#define    H1_REG_ENC_CTRL5_MV_PENALTY_16X8_8X16(x)	((x) << 20)
+#define    H1_REG_ENC_CTRL5_MV_PENALTY_8X8(x)		((x) << 10)
+#define    H1_REG_ENC_CTRL5_8X4_4X8(x)			((x))
+#define H1_REG_ENC_CTRL4				0x054
+#define    H1_REG_ENC_CTRL4_MACROBLOCK_PENALTY(x)	((x) << 24)
+#define    H1_REG_ENC_CTRL4_COMPLETE_SLICES(x)		((x) << 16)
+#define    H1_REG_ENC_CTRL4_INTER_MODE(x)		((x))
 #define H1_REG_STR_HDR_REM_MSB				0x058
 #define H1_REG_STR_HDR_REM_LSB				0x05c
 #define H1_REG_STR_BUF_LIMIT				0x060

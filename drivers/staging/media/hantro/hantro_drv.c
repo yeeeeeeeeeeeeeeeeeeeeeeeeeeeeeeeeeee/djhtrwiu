@@ -27,6 +27,7 @@
 #include "hantro_v4l2.h"
 #include "hantro.h"
 #include "hantro_hw.h"
+#include "hantro_vp8.h"
 
 #define DRIVER_NAME "hantro-vpu"
 
@@ -77,6 +78,11 @@ hantro_enc_buf_finish(struct hantro_ctx *ctx, struct vb2_buffer *buf,
 	buf->planes[0].bytesused =
 		ctx->vpu_dst_fmt->header_size + bytesused;
 	return 0;
+}
+
+bool hantro_is_encoder_ctx(const struct hantro_ctx *ctx)
+{
+	return ctx->buf_finish == hantro_enc_buf_finish;
 }
 
 static int
@@ -132,8 +138,12 @@ void hantro_irq_done(struct hantro_dev *vpu, unsigned int bytesused,
 	 * the timeout expired. The watchdog is running,
 	 * and will take care of finishing the job.
 	 */
-	if (cancel_delayed_work(&vpu->watchdog_work))
+	if (cancel_delayed_work(&vpu->watchdog_work)) {
 		hantro_job_finish(vpu, ctx, bytesused, result);
+		if (result == VB2_BUF_STATE_DONE &&
+		    ctx->codec_ops && ctx->codec_ops->done)
+			ctx->codec_ops->done(ctx, result);
+	}
 }
 
 void hantro_watchdog(struct work_struct *work)
@@ -192,15 +202,11 @@ static void device_run(void *priv)
 	v4l2_m2m_buf_copy_metadata(src, dst, true);
 
 	ctx->codec_ops->run(ctx);
+
 	return;
 
 err_cancel_job:
 	hantro_job_finish(ctx->dev, ctx, 0, VB2_BUF_STATE_ERROR);
-}
-
-bool hantro_is_encoder_ctx(const struct hantro_ctx *ctx)
-{
-	return ctx->buf_finish == hantro_enc_buf_finish;
 }
 
 static struct v4l2_m2m_ops vpu_m2m_ops = {
@@ -215,6 +221,9 @@ queue_init(void *priv, struct vb2_queue *src_vq, struct vb2_queue *dst_vq)
 
 	src_vq->type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
 	src_vq->io_modes = VB2_MMAP | VB2_DMABUF;
+	if (hantro_is_encoder_ctx(ctx))
+		src_vq->io_modes |= VB2_USERPTR;
+
 	src_vq->drv_priv = ctx;
 	src_vq->ops = &hantro_queue_ops;
 	src_vq->mem_ops = &vb2_dma_contig_memops;
@@ -236,21 +245,11 @@ queue_init(void *priv, struct vb2_queue *src_vq, struct vb2_queue *dst_vq)
 	if (ret)
 		return ret;
 
-	/*
-	 * When encoding, the CAPTURE queue doesn't need dma memory,
-	 * as the CPU needs to create the JPEG frames, from the
-	 * hardware-produced JPEG payload.
-	 *
-	 * For the DMA destination buffer, we use a bounce buffer.
-	 */
-	if (hantro_is_encoder_ctx(ctx)) {
-		dst_vq->mem_ops = &vb2_vmalloc_memops;
-	} else {
-		dst_vq->bidirectional = true;
-		dst_vq->mem_ops = &vb2_dma_contig_memops;
-		dst_vq->dma_attrs = DMA_ATTR_ALLOC_SINGLE_PAGES |
-				    DMA_ATTR_NO_KERNEL_MAPPING;
-	}
+	dst_vq->bidirectional = true;
+	dst_vq->mem_ops = &vb2_dma_contig_memops;
+	dst_vq->dma_attrs = DMA_ATTR_ALLOC_SINGLE_PAGES;
+	if (!hantro_is_encoder_ctx(ctx))
+		dst_vq->dma_attrs |= DMA_ATTR_NO_KERNEL_MAPPING;
 
 	dst_vq->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
 	dst_vq->io_modes = VB2_MMAP | VB2_DMABUF;
@@ -267,25 +266,76 @@ queue_init(void *priv, struct vb2_queue *src_vq, struct vb2_queue *dst_vq)
 static int hantro_s_ctrl(struct v4l2_ctrl *ctrl)
 {
 	struct hantro_ctx *ctx;
+	struct hantro_dev *dev;
 
 	ctx = container_of(ctrl->handler,
 			   struct hantro_ctx, ctrl_handler);
+	dev = ctx->dev;
 
-	vpu_debug(1, "s_ctrl: id = %d, val = %d\n", ctrl->id, ctrl->val);
+	vpu_debug(4, "s_ctrl: id = %d, val = %d\n", ctrl->id, ctrl->val);
 
-	switch (ctrl->id) {
-	case V4L2_CID_JPEG_COMPRESSION_QUALITY:
+	// Others controls are ignored.
+	if (ctrl->id == V4L2_CID_JPEG_COMPRESSION_QUALITY)
 		ctx->jpeg_quality = ctrl->val;
-		break;
-	default:
-		return -EINVAL;
-	}
 
 	return 0;
 }
 
+static int hantro_enc_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
+{
+	struct hantro_ctx *ctx;
+	struct hantro_dev *dev;
+
+	ctx = container_of(ctrl->handler, struct hantro_ctx, ctrl_handler);
+	dev = ctx->dev;
+
+	vpu_debug(4, "ctrl id %d\n", ctrl->id);
+
+	// Other controls are ignored.
+	if (ctrl->id == V4L2_CID_PRIVATE_HANTRO_RET_PARAMS)
+		memcpy(ctrl->p_new.p, ctx->vp8_enc.priv_dst.cpu,
+		       HANTRO_VP8_RET_PARAMS_SIZE);
+
+	return 0;
+}
+
+static bool hantro_control_equal(const struct v4l2_ctrl *ctrl, u32 idx,
+				 union v4l2_ctrl_ptr ptr1,
+				 union v4l2_ctrl_ptr ptr2)
+{
+	return !memcmp(ptr1.p + idx, ptr2.p + idx, ctrl->elem_size);
+}
+
+static void hantro_control_init(const struct v4l2_ctrl *ctrl, u32 idx,
+				union v4l2_ctrl_ptr ptr)
+{
+	void *p = ptr.p + idx * ctrl->elem_size;
+
+	memset(p, 0, ctrl->elem_size);
+}
+
+static void hantro_control_log(const struct v4l2_ctrl *ctrl)
+{
+	// do nothing
+}
+
+static int hantro_control_validate(const struct v4l2_ctrl *ctrl, u32 idx,
+				   union v4l2_ctrl_ptr ptr)
+{
+	//no validation, all ok.
+	return 0;
+}
+
+static const struct v4l2_ctrl_type_ops hantro_private_ctrl_ops = {
+	.equal = hantro_control_equal,
+	.init = hantro_control_init,
+	.log = hantro_control_log,
+	.validate = hantro_control_validate,
+};
+
 static const struct v4l2_ctrl_ops hantro_ctrl_ops = {
 	.s_ctrl = hantro_s_ctrl,
+	.g_volatile_ctrl = hantro_enc_g_volatile_ctrl,
 };
 
 static const struct hantro_ctrl controls[] = {
@@ -299,6 +349,110 @@ static const struct hantro_ctrl controls[] = {
 			.def = 50,
 			.ops = &hantro_ctrl_ops,
 		},
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id	= V4L2_CID_PRIVATE_HANTRO_HEADER,
+			.name = "Hantro Private Header",
+			.type = V4L2_CTRL_TYPE_PRIVATE,
+			.elem_size = HANTRO_VP8_HEADER_SIZE,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_PRIVATE_HANTRO_REG_PARAMS,
+			.name = "Hantro Private Reg Params",
+			.type = V4L2_CTRL_TYPE_PRIVATE,
+			.elem_size = sizeof(struct hantro_vp8_enc_reg_params),
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_PRIVATE_HANTRO_HW_PARAMS,
+			.name = "Hantro Private Hw Params",
+			.type = V4L2_CTRL_TYPE_PRIVATE,
+			.elem_size = HANTRO_VP8_HW_PARAMS_SIZE,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_PRIVATE_HANTRO_RET_PARAMS,
+			.name = "Rk3288 Private Ret Params",
+			.flags = V4L2_CTRL_FLAG_VOLATILE |
+				V4L2_CTRL_FLAG_READ_ONLY,
+			.type = V4L2_CTRL_TYPE_PRIVATE,
+			.ops = &hantro_ctrl_ops,
+			.elem_size = HANTRO_VP8_RET_PARAMS_SIZE,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_MPEG_VIDEO_FRAME_RC_ENABLE,
+			.type = V4L2_CTRL_TYPE_BOOLEAN,
+			.min = 0,
+			.max = 1,
+			.step = 1,
+			.def = 0,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_MPEG_VIDEO_BITRATE,
+			.type = V4L2_CTRL_TYPE_INTEGER,
+			.min = 10000,
+			.max = 288000000,
+			.step = 1,
+			.def = 2097152,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_MPEG_VIDEO_MB_RC_ENABLE,
+			.type = V4L2_CTRL_TYPE_BOOLEAN,
+			.min = 0,
+			.max = 1,
+			.step = 1,
+			.def = 0,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_MPEG_VIDEO_GOP_SIZE,
+			.type = V4L2_CTRL_TYPE_INTEGER,
+			.min = 1,
+			.max = 150,
+			.step = 1,
+			.def = 30,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_MPEG_MFC51_VIDEO_RC_REACTION_COEFF,
+			.type = V4L2_CTRL_TYPE_INTEGER,
+			.name = "Rate Control Reaction Coeff.",
+			.min = 1,
+			.max = (1 << 16) - 1,
+			.step = 1,
+			.def = 1,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_MPEG_MFC51_VIDEO_RC_FIXED_TARGET_BIT,
+			.type = V4L2_CTRL_TYPE_BOOLEAN,
+			.name = "Fixed Target Bit Enable",
+			.min = 0,
+			.max = 1,
+			.step = 1,
+			.def = 0,
+			.menu_skip_mask = 0,
+		}
+	}, {
+		.codec = HANTRO_VP8_ENCODER,
+		.cfg = {
+			.id = V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME,
+			.type = V4L2_CTRL_TYPE_BUTTON,
+		}
 	}, {
 		.codec = HANTRO_MPEG2_DECODER,
 		.cfg = {
@@ -352,9 +506,9 @@ static const struct hantro_ctrl controls[] = {
 	},
 };
 
-static int hantro_ctrls_setup(struct hantro_dev *vpu,
-			      struct hantro_ctx *ctx,
-			      int allowed_codecs)
+int hantro_ctrls_setup(struct hantro_dev *vpu,
+		       struct hantro_ctx *ctx,
+		       int allowed_codecs)
 {
 	int i, num_ctrls = ARRAY_SIZE(controls);
 
