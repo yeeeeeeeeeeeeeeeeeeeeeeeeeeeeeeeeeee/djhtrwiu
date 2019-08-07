@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35badfbb_08e0dcb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-07T08:17:40Z",
+      "side": 1,
+      "message": "and why is this is a problem? (leaks memory)",
+      "revId": "3eafec972c232aa24d97e26910f99451b98488f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63c2b21f_9dc599a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-07T08:17:40Z",
+      "side": 1,
+      "message": "nit: Add blank lines between paragraphs.",
+      "revId": "3eafec972c232aa24d97e26910f99451b98488f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
