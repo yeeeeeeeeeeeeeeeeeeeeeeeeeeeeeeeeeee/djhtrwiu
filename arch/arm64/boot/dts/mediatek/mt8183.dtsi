@@ -1903,7 +1903,6 @@
 				 <&imgsys CLK_IMG_LARB5>;			 
 			clock-names = "dip",
 				      "larb5";
-			memory-region = <&dip_mem_reserved>;
 			power-domains = <&scpsys MT8183_POWER_DOMAIN_ISP>;
 		};
 

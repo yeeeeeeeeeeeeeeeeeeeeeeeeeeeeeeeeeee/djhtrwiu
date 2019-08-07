@@ -1,16 +1,10 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (C) 2018 MediaTek Inc.
- * Author: Holmes Chiou <holmes.chiou@mediatek.com>
+ * Copyright (c) 2018 MediaTek Inc.
  *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License version 2 as
- * published by the Free Software Foundation.
+ * Author: Frederic Chen <frederic.chen@mediatek.com>
+ *         Holmes Chiou <holmes.chiou@mediatek.com>
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
- * GNU General Public License for more details.
  */
 
 #ifndef _MTK_DIP_HW_H_
@@ -18,6 +12,25 @@
 
 #include <linux/clk.h>
 #include "mtk-img-ipi.h"
+
+#define DIP_COMPOSER_THREAD_TIMEOUT	16U
+#define DIP_COMPOSING_MAX_NUM		3
+#define DIP_MAX_ERR_COUNT		188U
+#define DIP_FLUSHING_WQ_TIMEOUT		(16U * DIP_MAX_ERR_COUNT)
+
+#define DIP_FRM_SZ			(84 * 1024)
+#define DIP_SUB_FRM_SZ			(20 * 1024)
+#define DIP_TUNING_SZ			(32 * 1024)
+#define DIP_COMP_SZ			(28 * 1024)
+#define DIP_FRAMEPARAM_SZ		(4 * 1024)
+
+#define DIP_TUNING_OFFSET		DIP_SUB_FRM_SZ
+#define DIP_COMP_OFFSET			(DIP_TUNING_OFFSET + DIP_TUNING_SZ)
+#define DIP_FRAMEPARAM_OFFSET		(DIP_COMP_OFFSET + DIP_COMP_SZ)
+#define DIP_SUB_FRM_DATA_NUM		32
+#define DIP_SCP_WORKINGBUF_OFFSET	(5 * 1024 * 1024)
+#define DIP_V4l2_META_BUF_OFFSET	(DIP_SCP_WORKINGBUF_OFFSET + \
+					 DIP_SUB_FRM_DATA_NUM * DIP_FRM_SZ)
 
 #define MTK_DIP_CLK_NUM 2
 
@@ -44,68 +57,19 @@ enum mtk_dip_hw_user_state {
 	DIP_STATE_STREAMOFF
 };
 
-struct mtk_dip_hw_frame_job {
-	struct img_frameparam fparam;
-	int sequence;
-};
-
-struct mtk_dip_hw_user_id {
-	struct list_head list_entry;
-	u16 id;
-	u32 num;
-	u16 state;
+struct mtk_dip_hw_working_buf {
+	dma_addr_t scp_daddr;
+	void *vaddr;
+	dma_addr_t isp_daddr;
 };
 
 struct mtk_dip_hw_subframe {
-	struct img_addr buffer;
-	struct sg_table table;
-	struct img_sw_addr config_data;
-	struct img_addr tuning_buf;
-	struct img_sw_addr frameparam;
+	struct mtk_dip_hw_working_buf buffer;
+	int size;
+	struct mtk_dip_hw_working_buf config_data;
+	struct mtk_dip_hw_working_buf tuning_buf;
+	struct mtk_dip_hw_working_buf frameparam;
 	struct list_head list_entry;
-};
-
-struct mtk_dip_hw_queue {
-	struct list_head queue;
-	struct mutex queuelock; /* protect queue and queue_cnt */
-	u32 queue_cnt;
-};
-
-struct mtk_dip_hw_joblist {
-	struct list_head queue;
-	spinlock_t queuelock; /* protect job list */
-	u32 queue_cnt;
-};
-
-struct mtk_dip_hw_thread {
-	struct task_struct *thread;
-	wait_queue_head_t wq;
-};
-
-struct mtk_dip_hw_work {
-	struct list_head list_entry;
-	struct img_ipi_frameparam frameparams;
-	struct mtk_dip_hw_user_id *user_id;
-};
-
-struct mtk_dip_hw_submit_work {
-	struct work_struct frame_work;
-	struct mtk_dip_hw *dip_hw;
-};
-
-struct mtk_dip_hw_mdpcb_work {
-	struct work_struct frame_work;
-	struct img_ipi_frameparam *frameparams;
-};
-
-struct mtk_dip_hw_pm_work {
-	struct delayed_work work;
-	struct mtk_dip_hw *dip_hw;
-};
-
-struct mtk_dip_hw_clk {
-	struct clk *img_larb5;
-	struct clk *img_dip;
 };
 
 enum frame_state {
@@ -118,18 +82,20 @@ enum frame_state {
 	FRAME_STATE_HW_TIMEOUT
 };
 
+struct mtk_dip_hw_working_buf_list {
+	struct list_head list;
+	u32 cnt;
+	spinlock_t lock; /* protect the list and cnt */
+
+};
+
 struct mtk_dip_hw {
 	struct clk_bulk_data clks[MTK_DIP_CLK_NUM];
-	struct device *larb_dev;
-	struct mtk_dip_hw_joblist dip_gcejoblist;
-	struct mtk_dip_hw_queue dip_freebufferlist;
-	struct mtk_dip_hw_queue dip_usedbufferlist;
-	struct mtk_dip_hw_thread dip_runner_thread;
-	struct mtk_dip_hw_queue dip_useridlist;
-	struct mtk_dip_hw_queue dip_worklist;
 	struct workqueue_struct *composer_wq;
-	wait_queue_head_t composing_wq;
+	struct workqueue_struct *mdp_wq;
+	wait_queue_head_t working_buf_wq;
 	wait_queue_head_t flushing_wq;
+	wait_queue_head_t flushing_hw_wq;
 	atomic_t num_composing;	/* increase after ipi */
 	/* increase after calling MDP driver */
 	atomic_t num_running;
@@ -140,42 +106,50 @@ struct mtk_dip_hw {
 	/* for SCP driver  */
 	struct platform_device *scp_pdev;
 	struct rproc *rproc_handle;
-	dma_addr_t scp_workingbuf_addr;
+	struct mtk_dip_hw_working_buf_list dip_freebufferlist;
+	struct mtk_dip_hw_working_buf_list dip_usedbufferlist;
+	dma_addr_t working_buf_mem_scp_daddr;
+	void *working_buf_mem_vaddr;
+	dma_addr_t working_buf_mem_isp_daddr;
+	int working_buf_mem_size;
+	struct mtk_dip_hw_subframe working_buf[DIP_SUB_FRM_DATA_NUM];
 	/* increase after enqueue */
 	atomic_t dip_enque_cnt;
 	/* increase after stream on, decrease when stream off */
 	atomic_t dip_stream_cnt;
-	/* increase after open, decrease when close */
-	atomic_t dip_user_cnt;
-	/* driver internal state */
-	atomic_t dip_state;
-	int abnormal_stop;
 	/* To serialize request opertion to DIP co-procrosser and hadrware */
 	struct mutex hw_op_lock;
 	/* To restrict the max number of request be send to SCP */
 	struct semaphore sem;
 };
 
-int mtk_dip_hw_enqueue(struct mtk_dip_hw *dip_hw,
-		       struct img_ipi_frameparam *frameparams);
-int mtk_dip_hw_connect(struct mtk_dip_hw *dip_hw);
-int mtk_dip_hw_disconnect(struct mtk_dip_hw *dip_hw);
-int mtk_dip_hw_streamon(struct mtk_dip_hw *dip_hw, u16 id);
-int mtk_dip_hw_streamoff(struct mtk_dip_hw *dip_hw, u16 id);
-
-static inline struct mtk_dip_hw_frame_job
-*mtk_dip_fparam_to_job(struct img_frameparam *fparam)
+static inline void
+mtk_dip_wbuf_to_ipi_img_sw_addr(struct img_sw_addr *ipi_addr,
+				struct mtk_dip_hw_working_buf *wbuf)
 {
-	return container_of(fparam, struct mtk_dip_hw_frame_job, fparam);
+	ipi_addr->va = (u64)wbuf->vaddr;
+	ipi_addr->pa = (u32)wbuf->scp_daddr;
 }
 
-static inline struct mtk_dip_hw_frame_job *
-mtk_dip_ipi_fparam_to_job(struct img_ipi_frameparam *ipi_fparam)
+static inline void
+mtk_dip_wbuf_to_ipi_img_addr(struct img_addr *ipi_addr,
+			     struct mtk_dip_hw_working_buf *wbuf)
 {
-	return container_of(ipi_fparam,
-			    struct mtk_dip_hw_frame_job,
-			    fparam.frameparam);
+	ipi_addr->va = (u64)wbuf->vaddr;
+	ipi_addr->pa = (u32)wbuf->scp_daddr;
+	ipi_addr->iova = (u32)wbuf->isp_daddr;
 }
+
+static inline void
+mtk_dip_wbuf_to_ipi_tuning_addr(struct tuning_addr *ipi_addr,
+				struct mtk_dip_hw_working_buf *wbuf)
+{
+	ipi_addr->pa = (u32)wbuf->scp_daddr;
+	ipi_addr->iova = (u32)wbuf->isp_daddr;
+}
+
+int mtk_dip_hw_working_buf_pool_init(struct mtk_dip_hw *dip_hw);
+void mtk_dip_hw_working_buf_pool_release(struct mtk_dip_hw *dip_hw);
 
 #endif /* _MTK_DIP_HW_H_ */
 
