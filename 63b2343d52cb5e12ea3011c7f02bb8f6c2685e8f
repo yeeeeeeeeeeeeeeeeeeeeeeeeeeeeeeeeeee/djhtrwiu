@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30cde275_9c209eb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-08-12T13:19:57Z",
+      "side": 1,
+      "message": "s/UO/U/",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "63b2343d52cb5e12ea3011c7f02bb8f6c2685e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2006f179_4f51c03e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-08-12T13:19:57Z",
+      "side": 1,
+      "message": "s/9/c9/",
+      "range": {
+        "startLine": 23,
+        "startChar": 58,
+        "endLine": 23,
+        "endChar": 60
+      },
+      "revId": "63b2343d52cb5e12ea3011c7f02bb8f6c2685e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca4ce70_f0e7d3c2",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-08-12T13:19:57Z",
+      "side": 1,
+      "message": "#define\tSNDRV_PCM_HW_PARAM_PERIOD_SIZE\t13\t/* Approx frames between\n\t\t\t\t\t\t * interrupts\n\t\t\t\t\t\t */\n#define\tSNDRV_PCM_HW_PARAM_PERIOD_BYTES\t14\t/* Approx bytes between\n\t\t\t\t\t\t * interrupts\n\t\t\t\t\t\t */\n\nHave you tested this?  Not sure this works or not (our use case is different from existing code).",
+      "revId": "63b2343d52cb5e12ea3011c7f02bb8f6c2685e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
