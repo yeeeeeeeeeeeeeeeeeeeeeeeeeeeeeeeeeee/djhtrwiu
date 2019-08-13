@@ -146,6 +146,24 @@
       "revId": "63b2343d52cb5e12ea3011c7f02bb8f6c2685e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14397f89_d49a33f5",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2019-08-13T03:30:07Z",
+      "side": 1,
+      "message": "I think that is the same. No matter what userspace want, the device will use the best period size that the device can support, which is 240.",
+      "parentUuid": "2e35e5fc_626e0b37",
+      "revId": "63b2343d52cb5e12ea3011c7f02bb8f6c2685e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
