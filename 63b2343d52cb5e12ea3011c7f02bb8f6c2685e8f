@@ -164,6 +164,24 @@
       "revId": "63b2343d52cb5e12ea3011c7f02bb8f6c2685e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e7ff8fd_9f65c7c4",
+        "filename": "sound/soc/rockchip/rockchip_max98090.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-08-13T04:22:48Z",
+      "side": 1,
+      "message": "As discussed offline, the tool uses snd_pcm_hw_params_set_period_size_near(), thus it will find the best available fit (i.e. 240 in the case).",
+      "parentUuid": "14397f89_d49a33f5",
+      "revId": "63b2343d52cb5e12ea3011c7f02bb8f6c2685e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
