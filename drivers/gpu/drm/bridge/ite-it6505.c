@@ -50,15 +50,11 @@
 #define _HBR 1
 #define ENHFRAME 1
 #define ENSSC 1
-#define FLAGTRAINDOWN 100
-#define POLLINGKSVLIST 400
 #define TRAINFAILCNT 5
 #define TRAINFAILHPD 3
 #define AUX_WAIT_TIMEOUT_MS 15
 #define PCLK_DELAY 1
 #define PCLK_INV 0
-#define EDIDRETRYTIME 5
-#define SHOWVIDEOTIMING 2
 #define PWROFFRETRYTIME 5
 #define MAXPCLK 80000
 #define DEFAULTHDCP 1
@@ -610,7 +606,7 @@ static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 	case SYS_ReHDCP:
 		break;
 	case SYS_NOROP:
-		for (i = 0; i < SHOWVIDEOTIMING; i++)
+		for (i = 0; i < 2; i++)
 			show_vid_info(it6505);
 		break;
 	case SYS_TRAINFAIL:
@@ -1823,7 +1819,7 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 		 * how long this step will be completed
 		 * so use step 1ms to wait
 		 */
-		for (i = 0; i < FLAGTRAINDOWN; i++) {
+		for (i = 0; i < 100; i++) {
 			usleep_range(1000, 2000);
 			dptxrd(it6505, 0x0E, &reg0e);
 			if (reg0e & BIT(4))
@@ -2122,7 +2118,7 @@ static void it6505_check_reg07(struct it6505 *it6505, unsigned int reg07)
 
 	if (reg07 & BIT(1)) {
 		DRM_DEV_DEBUG_DRIVER(dev, "HDCP event Interrupt");
-		for (i = 0; i < POLLINGKSVLIST; i++) {
+		for (i = 0; i < 400; i++) {
 			bstatus = dptx_dpcdrd(it6505, DP_AUX_HDCP_BSTATUS);
 			usleep_range(2000, 3000);
 			if (bstatus & DP_BSTATUS_READY)
