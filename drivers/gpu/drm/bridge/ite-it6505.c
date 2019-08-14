@@ -15,7 +15,6 @@
 #include <linux/module.h>
 #include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
-#include <linux/semaphore.h>
 #include <linux/types.h>
 
 #include <crypto/hash.h>
@@ -146,8 +145,6 @@ struct it6505 {
 	struct mutex lock;
 	struct regmap *regmap;
 	struct drm_display_mode vid_info;
-	/* thread sequence control */
-	struct semaphore sem_notifier;
 
 	struct notifier_block event_nb;
 	struct extcon_dev *extcon;
@@ -873,7 +870,7 @@ static void it6505_extcon_work(struct work_struct *work)
 
 	if (it6505->drv_hold)
 		return;
-	down(&it6505->sem_notifier);
+	mutex_lock(&it6505->lock);
 	DRM_DEV_DEBUG_DRIVER(dev, "EXTCON_DISP_DP = 0x%02x", state);
 	if (state > 0) {
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power on");
@@ -893,7 +890,7 @@ static void it6505_extcon_work(struct work_struct *work)
 			DRM_DEV_DEBUG_DRIVER(dev, "power off it6505 success!");
 		}
 	}
-	up(&it6505->sem_notifier);
+	mutex_unlock(&it6505->lock);
 }
 
 static int it6505_use_notifier_module(struct it6505 *it6505)
@@ -2279,14 +2276,14 @@ static irqreturn_t it6505_intp_threaded_handler(int unused, void *data)
 	struct device *dev = &it6505->client->dev;
 
 	msleep(150);
-	down(&it6505->sem_notifier);
+	mutex_lock(&it6505->lock);
 
 	if (it6505->drv_hold == 0 && it6505->powered) {
 		DRM_DEV_DEBUG_DRIVER(dev, "into it6505_dptx_irq");
 		it6505_dptx_irq(it6505);
 	}
 
-	up(&it6505->sem_notifier);
+	mutex_unlock(&it6505->lock);
 	return IRQ_HANDLED;
 }
 
@@ -2617,8 +2614,6 @@ static int it6505_i2c_probe(struct i2c_client *client,
 		return err;
 	}
 
-	/* thread sequence control */
-	sema_init(&it6505->sem_notifier, 1);
 	it6505->en_pwronoff = DEFAULTPWRONOFF;
 	it6505->drv_hold = DEFAULTDRVHOLD;
 	it6505->en_hdcp = DEFAULTHDCP;
