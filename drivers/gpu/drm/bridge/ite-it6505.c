@@ -712,17 +712,17 @@ static ssize_t it6505_aux_do_transfer(struct it6505 *it6505,
 		return ret;
 
 	switch ((status >> 6) & 0x3) {
-		case 0:
-			*reply = REPLY_ACK;
-			break;
-		case 1:
-			*reply = REPLY_NACK;
-			return 0;
-		case 2:
-			*reply = REPLY_DEFER;
-			return 0;
-		case 3:
-			return -ETIMEDOUT;
+	case 0:
+		*reply = REPLY_ACK;
+		break;
+	case 1:
+		*reply = REPLY_NACK;
+		return 0;
+	case 2:
+		*reply = REPLY_DEFER;
+		return 0;
+	case 3:
+		return -ETIMEDOUT;
 	}
 
 	if (cmd == CMD_AUX_NATIVE_WRITE)
@@ -754,14 +754,14 @@ static ssize_t it6505_aux_transfer(struct drm_dp_aux *aux,
 		return -EINVAL;
 
 	switch (msg->request) {
-		case DP_AUX_NATIVE_READ:
-			cmd = CMD_AUX_NATIVE_READ;
-			break;
-		case DP_AUX_NATIVE_WRITE:
-			cmd = CMD_AUX_NATIVE_WRITE;
-			break;
-		default:
-			return -EINVAL;
+	case DP_AUX_NATIVE_READ:
+		cmd = CMD_AUX_NATIVE_READ;
+		break;
+	case DP_AUX_NATIVE_WRITE:
+		cmd = CMD_AUX_NATIVE_WRITE;
+		break;
+	default:
+		return -EINVAL;
 	}
 
 	ret = it6505_aux_do_transfer(it6505, cmd, msg->address, msg->buffer,
@@ -770,15 +770,15 @@ static ssize_t it6505_aux_transfer(struct drm_dp_aux *aux,
 		return ret;
 
 	switch (reply) {
-		case REPLY_ACK:
-			msg->reply = DP_AUX_NATIVE_REPLY_ACK;
-			break;
-		case REPLY_NACK:
-			msg->reply = DP_AUX_NATIVE_REPLY_NACK;
-			break;
-		case REPLY_DEFER:
-			msg->reply = DP_AUX_NATIVE_REPLY_DEFER;
-			break;
+	case REPLY_ACK:
+		msg->reply = DP_AUX_NATIVE_REPLY_ACK;
+		break;
+	case REPLY_NACK:
+		msg->reply = DP_AUX_NATIVE_REPLY_NACK;
+		break;
+	case REPLY_DEFER:
+		msg->reply = DP_AUX_NATIVE_REPLY_DEFER;
+		break;
 	}
 
 	return ret;
@@ -978,7 +978,6 @@ static void it6505_bridge_detach(struct drm_bridge *bridge)
 {
 	struct it6505 *it6505 = bridge_to_it6505(bridge);
 
-
 	devm_extcon_unregister_notifier(&it6505->client->dev, it6505->extcon,
 					EXTCON_DISP_DP, &it6505->event_nb);
 	flush_work(&it6505->extcon_wq);
@@ -1017,7 +1016,8 @@ static int it6505_send_video_infoframe(struct it6505 *it6505,
 		return err;
 
 	err = regmap_bulk_write(it6505->regmap, 0xe9,
-		buffer + HDMI_INFOFRAME_HEADER_SIZE, frame->length);
+				buffer + HDMI_INFOFRAME_HEADER_SIZE,
+				frame->length);
 	if (err)
 		return err;
 
@@ -1208,7 +1208,8 @@ static int it6505_audio_hw_params(struct device *dev, void *data,
 	unsigned int channel_num = params->cea.channels;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "setting %d Hz, %d bit, %d channels\n",
-		params->sample_rate, params->sample_width, channel_num);
+			     params->sample_rate, params->sample_width,
+			     channel_num);
 
 	if (!it6505->bridge.encoder)
 		return -ENODEV;
@@ -1342,8 +1343,8 @@ static u8 dptx_dpcdrd(struct it6505 *it6505, unsigned long offset)
 
 	ret = drm_dp_dpcd_readb(&it6505->aux, offset, &value);
 	if (ret < 0) {
-		DRM_DEV_ERROR(dev, "DPCD read failed [0x%x] ret: %d",
-			      offset, ret);
+		DRM_DEV_ERROR(dev, "DPCD read failed [0x%x] ret: %d", offset,
+			      ret);
 		return 0;
 	}
 	return value;
@@ -1356,8 +1357,8 @@ static int dptx_dpcdwr(struct it6505 *it6505, unsigned long offset, u8 datain)
 
 	ret = drm_dp_dpcd_writeb(&it6505->aux, offset, datain);
 	if (ret < 0) {
-		DRM_DEV_ERROR(dev, "DPCD write failed [0x%x] ret: %d",
-			      offset, ret);
+		DRM_DEV_ERROR(dev, "DPCD write failed [0x%x] ret: %d", offset,
+			      ret);
 		return ret;
 	}
 	return 0;
@@ -2386,7 +2387,7 @@ static ssize_t en_hdcp_store(struct device *dev, struct device_attribute *attr,
 
 	if (!it6505->powered || it6505->status == SYS_UNPLUG) {
 		DRM_DEV_DEBUG_DRIVER(dev,
-			      "power down or unplug, can not fire HDCP");
+				     "power down or unplug, can not fire HDCP");
 		return -EINVAL;
 	}
 
@@ -2572,8 +2573,7 @@ static int it6505_i2c_probe(struct i2c_client *client,
 	}
 	err = it6505_register_audio_driver(dev);
 	if (err < 0) {
-		DRM_DEV_ERROR(dev, "Failed to register audio driver: %d",
-			      err);
+		DRM_DEV_ERROR(dev, "Failed to register audio driver: %d", err);
 		return err;
 	}
 	INIT_DELAYED_WORK(&it6505->delayed_audio, it6505_delayed_audio);
