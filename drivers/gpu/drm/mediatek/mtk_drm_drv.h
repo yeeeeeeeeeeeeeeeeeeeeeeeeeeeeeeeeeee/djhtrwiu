@@ -40,6 +40,7 @@ struct mtk_mmsys_driver_data {
 	enum mtk_mmsys_id mmsys_id;
 
 	bool shadow_register;
+	bool cmdq;
 };
 
 struct mtk_drm_private {

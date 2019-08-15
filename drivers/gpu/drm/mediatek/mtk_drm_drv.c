@@ -235,6 +235,11 @@ static const struct mtk_mmsys_driver_data mt8173_mmsys_driver_data = {
 	.ext_path = mt8173_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8173_mtk_ddp_ext),
 	.mmsys_id = MMSYS_MT8173,
+#ifdef CONFIG_MTK_CMDQ
+	.cmdq = true,
+#else
+	.cmdq = false,
+#endif
 };
 
 static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
@@ -243,6 +248,11 @@ static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
 	.ext_path = mt8183_mtk_ddp_ext,
 	.ext_len = ARRAY_SIZE(mt8183_mtk_ddp_ext),
 	.mmsys_id = MMSYS_MT8183,
+#ifdef CONFIG_MTK_CMDQ
+	.cmdq = true,
+#else
+	.cmdq = false,
+#endif
 };
 
 static int mtk_drm_kms_init(struct drm_device *drm)
