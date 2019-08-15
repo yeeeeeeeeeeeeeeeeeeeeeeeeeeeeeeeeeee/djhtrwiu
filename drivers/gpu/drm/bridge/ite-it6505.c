@@ -1714,15 +1714,11 @@ static void dptx_output(struct it6505 *it6505)
 
 static void dptx_process_sys_wait(struct it6505 *it6505)
 {
-	u8 dpcd1[0x09], dpcd2[0x18];
 	int reg0e;
 	struct device *dev = &it6505->client->dev;
 
 	dptxrd(it6505, 0x0E, &reg0e);
 	DRM_DEV_DEBUG_DRIVER(dev, "SYS_WAIT state reg0e=0x%02x", reg0e);
-
-	it6505_get_dpcd(it6505, DP_LINK_BW_SET, dpcd1, ARRAY_SIZE(dpcd1));
-	it6505_get_dpcd(it6505, DP_SINK_COUNT, dpcd2, ARRAY_SIZE(dpcd2));
 
 	if (reg0e & BIT(4)) {
 		DRM_DEV_DEBUG_DRIVER(dev, "Auto Link Training Success...");
