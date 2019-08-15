@@ -48,7 +48,6 @@
 #define LANESWAP 0
 #define LANE 4
 #define _HBR 1
-#define ENHFRAME 1
 #define ENSSC 1
 #define TRAINFAILCNT 5
 #define TRAINFAILHPD 3
@@ -148,9 +147,7 @@ struct it6505 {
 	struct delayed_work delayed_audio;
 	enum sys_status status;
 	bool hbr;
-	u8 lane;
 	u8 en_ssc;
-	bool en_hframe;
 	bool laneswap_disabled;
 	bool laneswap;
 
@@ -291,9 +288,7 @@ static void it6505_init_fsm(struct it6505 *it6505)
 	it6505->en_hdcp = DEFAULTHDCP;
 
 	it6505->hbr = _HBR;
-	it6505->lane = LANE;
 	it6505->en_ssc = ENSSC;
-	it6505->en_hframe = ENHFRAME;
 	it6505->laneswap = LANESWAP;
 	it6505->vidstable_done = 0;
 }
@@ -1380,17 +1375,18 @@ static int it6505_get_dpcd(struct it6505 *it6505, int offset, u8 *dpcd, int num)
 
 static void it6505_parse_dpcd(struct it6505 *it6505)
 {
-	u8 max_lanes, dpcd_rev, dpcd[DP_RECEIVER_CAP_SIZE];
+	u8 dpcd[DP_RECEIVER_CAP_SIZE];
 	struct device *dev = &it6505->client->dev;
-	int bcaps, max_link_rate;
+	int bcaps;
+	struct drm_dp_link *link = &it6505->link;
 
+	drm_dp_link_probe(&it6505->aux, link);
 	it6505_get_dpcd(it6505, DP_DPCD_REV, dpcd, ARRAY_SIZE(dpcd));
-	dpcd_rev = dpcd[DP_DPCD_REV];
-	DRM_DEV_DEBUG_DRIVER(dev, "#########DPCD Rev.: %d.%d###########",
-			     dpcd_rev >> 4, dpcd_rev & 0x0F);
 
-	max_link_rate = drm_dp_max_link_rate(dpcd);
-	switch (max_link_rate) {
+	DRM_DEV_DEBUG_DRIVER(dev, "#########DPCD Rev.: %d.%d###########",
+			     link->revision >> 4, link->revision & 0x0F);
+
+	switch (link->rate) {
 	case 162000:
 		DRM_DEV_DEBUG_DRIVER(dev,
 				     "Maximum Link Rate: 1.62Gbps per lane");
@@ -1423,31 +1419,26 @@ static void it6505_parse_dpcd(struct it6505 *it6505)
 
 	default:
 		DRM_DEV_ERROR(dev, "Unknown Maximum Link Rate: %u",
-			      max_link_rate);
+			      link->rate);
 		break;
 	}
 
-	max_lanes = drm_dp_max_lane_count(dpcd);
-	if (max_lanes == 1 || max_lanes == 2 || max_lanes == 4) {
+	if (link->num_lanes == 1 || link->num_lanes == 2 ||
+	    link->num_lanes == 4) {
 		DRM_DEV_DEBUG_DRIVER(
-			dev, "Maximum Lane Count: %u lane, it6505->lane = %u",
-			max_lanes, it6505->lane);
-		if (it6505->lane > max_lanes)
-			it6505->lane = max_lanes;
-		DRM_DEV_DEBUG_DRIVER(dev, "Training %u lane", it6505->lane);
+			dev, "Lane Count: %u lane", link->num_lanes);
+		if (link->num_lanes > LANE)
+			link->num_lanes = LANE;
+		DRM_DEV_DEBUG_DRIVER(dev, "Training %u lane", link->num_lanes);
 	} else {
-		DRM_DEV_ERROR(dev, "Maximum Lane Count Error: %u", max_lanes);
+		DRM_DEV_ERROR(dev, "Lane Count Error: %u", link->num_lanes);
 	}
 
-	if (drm_dp_enhanced_frame_cap(dpcd)) {
-		DRM_DEV_DEBUG_DRIVER(dev,
-				     "Support Enhanced Framing, en_hframe: %d",
-				     it6505->en_hframe);
-	} else {
+	if (link->capabilities & DP_LINK_CAP_ENHANCED_FRAMING)
+		DRM_DEV_DEBUG_DRIVER(dev, "Support Enhanced Framing");
+	else
 		DRM_DEV_DEBUG_DRIVER(dev,
 				     "Can not support Enhanced Framing Mode");
-		it6505->en_hframe = 0;
-	}
 
 	if (dpcd[DP_MAX_DOWNSPREAD] & DP_MAX_DOWNSPREAD_0_5) {
 		DRM_DEV_DEBUG_DRIVER(dev,
@@ -1458,7 +1449,7 @@ static void it6505_parse_dpcd(struct it6505 *it6505)
 		it6505->en_ssc = 0;
 	}
 
-	if (dpcd_rev >= 0x11 &&
+	if (link->revision >= 0x11 &&
 	    dpcd[DP_MAX_DOWNSPREAD] & DP_NO_AUX_HANDSHAKE_LINK_TRAINING)
 		DRM_DEV_DEBUG_DRIVER(dev, "Support No AUX Training");
 	else
@@ -1552,11 +1543,11 @@ static void it6505_lane_swap(struct it6505 *it6505)
 	}
 
 	dptxset(it6505, 0x16, 0x08, it6505->laneswap ? 0x08 : 0x00);
-	dptxset(it6505, 0x16, 0x06, (it6505->lane - 1) << 1);
+	dptxset(it6505, 0x16, 0x06, (it6505->link.num_lanes - 1) << 1);
 	DRM_DEV_DEBUG_DRIVER(dev, "it6505->laneswap = 0x%x", it6505->laneswap);
 
 	if (it6505->laneswap) {
-		switch (it6505->lane) {
+		switch (it6505->link.num_lanes) {
 		case 1:
 			dptxset(it6505, 0x5C, 0xF1, 0x81);
 			break;
@@ -1568,7 +1559,7 @@ static void it6505_lane_swap(struct it6505 *it6505)
 			break;
 		}
 	} else {
-		switch (it6505->lane) {
+		switch (it6505->link.num_lanes) {
 		case 1:
 			dptxset(it6505, 0x5C, 0xF1, 0x11);
 			break;
@@ -1669,8 +1660,7 @@ static void dptx_output(struct it6505 *it6505)
 	dptxwr(it6505, 0xC9, 0xF5);
 	dptxwr(it6505, 0x5C, 0x02);
 
-	/* TODO(pihsun): Check if drm_dp_link_power_up can be used instead. */
-	dptx_dpcdwr(it6505, DP_SET_POWER, DP_SET_POWER_D0);
+	drm_dp_link_power_up(&it6505->aux, &it6505->link);
 	dptxset(it6505, 0x59, 0x01, 0x01);
 	dptxset(it6505, 0x5A, 0x05, 0x01);
 	dptxwr(it6505, 0x12, 0x01);
@@ -1687,7 +1677,7 @@ static void dptx_output(struct it6505 *it6505)
 
 	it6505_set_ssc(it6505);
 
-	if (it6505->en_hframe) {
+	if (it6505->link.capabilities & DP_LINK_CAP_ENHANCED_FRAMING) {
 		dptxwr(it6505, 0xD3, 0x33);
 		dptx_dpcdwr(it6505, DP_LANE_COUNT_SET,
 			    DP_LANE_COUNT_ENHANCED_FRAME_EN);
@@ -1806,7 +1796,8 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 		 */
 		it6505->cntfsm = TRAINFAILCNT;
 		DRM_DEV_DEBUG_DRIVER(dev, "will Train %s %d lanes",
-				     it6505->hbr ? "HBR" : "LBR", it6505->lane);
+				     it6505->hbr ? "HBR" : "LBR",
+				     it6505->link.num_lanes);
 		dptx_sys_chg(it6505, SYS_AUTOTRAIN);
 		break;
 
@@ -2010,7 +2001,8 @@ static void hpd_irq(struct it6505 *it6505)
 
 	if (dp_link_status(link_status, DP_LANE_ALIGN_STATUS_UPDATED) &
 	    DP_LINK_STATUS_UPDATED) {
-		if (!drm_dp_channel_eq_ok(link_status, it6505->lane)) {
+		if (!drm_dp_channel_eq_ok(link_status,
+					  it6505->link.num_lanes)) {
 			DRM_DEV_DEBUG_DRIVER(dev, "Link Re-Training");
 			dptxset(it6505, 0xD3, 0x30, 0x30);
 			dptxset(it6505, 0xE8, 0x33, 0x00);
