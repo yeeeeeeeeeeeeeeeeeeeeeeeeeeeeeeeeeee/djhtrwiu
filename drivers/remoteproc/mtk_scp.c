@@ -3,13 +3,16 @@
 // Copyright (c) 2019 MediaTek Inc.
 
 #include <asm/barrier.h>
+#include <asm/cacheflush.h>
 #include <linux/clk.h>
+#include <linux/dma-mapping.h>
 #include <linux/err.h>
 #include <linux/interrupt.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
 #include <linux/of_address.h>
 #include <linux/of_platform.h>
+#include <linux/of_reserved_mem.h>
 #include <linux/platform_device.h>
 #include <linux/remoteproc.h>
 #include <linux/remoteproc/mtk_scp.h>
@@ -374,28 +377,10 @@ static size_t scp_mem_size;
 
 static struct scp_reserve_mblock scp_reserve_mblock[] = {
 	{
-		.num = SCP_ISP_MEM_ID,
-		.start_phys = 0x0,
-		.start_virt = 0x0,
-		.size = 0x200000, /*2MB*/
-	},
-	{
-		.num = SCP_ISP_MEM2_ID,
-		.start_phys = 0x0,
-		.start_virt = 0x0,
-		.size = 0x800000, /*8MB*/
-	},
-	{
 		.num = SCP_MDP_MEM_ID,
 		.start_phys = 0x0,
 		.start_virt = 0x0,
 		.size = 0x600000, /*6MB*/
-	},
-	{
-		.num = SCP_DIP_MEM_ID,
-		.start_phys = 0x0,
-		.start_virt = 0x0,
-		.size = 0x900000, /*9MB*/
 	},
 	{
 		.num = SCP_FD_MEM_ID,
@@ -408,12 +393,6 @@ static struct scp_reserve_mblock scp_reserve_mblock[] = {
 		.start_phys = 0x0,
 		.start_virt = 0x0,
 		.size = 0x100000, /*1MB*/
-	},
-	{
-		.num = SCP_MDP_MEM_ID,
-		.start_phys = 0x0,
-		.start_virt = 0x0,
-		.size = 0x600000,   /*6MB*/
 	},
 };
 
@@ -446,13 +425,16 @@ static int scp_reserve_mem_init(struct mtk_scp *scp)
 	return 0;
 }
 
+
 static int scp_reserve_memory_ioremap(struct mtk_scp *scp)
 {
 	enum scp_reserve_mem_id_t id;
 	phys_addr_t accumlate_memory_size = 0;
 
-	scp_mem_base_virt = (phys_addr_t)(size_t)ioremap_wc(scp_mem_base_phys,
-							    scp_mem_size);
+	scp_mem_base_virt =
+		(phys_addr_t)(size_t)devm_ioremap_wc(scp->dev,
+						     scp_mem_base_phys,
+						     scp_mem_size);
 
 	dev_info(scp->dev,
 		 "virt:0x%llx - 0x%llx (0x%llx)\n",
@@ -470,6 +452,7 @@ static int scp_reserve_memory_ioremap(struct mtk_scp *scp)
 	WARN_ON(accumlate_memory_size > scp_mem_size);
 	return 0;
 }
+
 phys_addr_t scp_get_reserved_mem_phys(enum scp_reserve_mem_id_t id)
 {
 	if (id >= SCP_NUMS_MEM_ID) {
@@ -503,49 +486,43 @@ EXPORT_SYMBOL_GPL(scp_get_reserved_mem_size);
 
 static int scp_map_memory_region(struct mtk_scp *scp)
 {
-	struct device_node *node;
-	struct resource r;
-	int ret;
-#ifdef DEBUG
-	enum scp_reserve_mem_id_t id;
-#endif
+	int ret, id;
 
-	node = of_parse_phandle(scp->dev->of_node, "memory-region", 0);
-	if (!node) {
-		dev_err(scp->dev, "no memory-region specified\n");
-		return -EINVAL;
+	ret = of_reserved_mem_device_init_by_idx(scp->dev, scp->dev->of_node,
+						 0);
+	if (ret) {
+		dev_err(scp->dev,
+			"%s:of_reserved_mem_device_init_by_idx(0) failed:(%d)",
+			__func__, ret);
+		return -ENOMEM;
 	}
 
-	ret = of_address_to_resource(node, 0, &r);
-	if (ret)
-		return ret;
+	/* Pre-allocate the working buffers */
+	scp->dram_size = MAX_CODE_SIZE;
+	for (id = 0; id < SCP_NUMS_MEM_ID; id++)
+		scp->dram_size += scp_reserve_mblock[id].size;
 
-	scp->phys_addr = r.start;
-	scp->dram_size = resource_size(&r);
-	scp->cpu_addr =
-		devm_ioremap_wc(scp->dev, scp->phys_addr, scp->dram_size);
+	scp->cpu_addr = dma_alloc_coherent(scp->dev, scp->dram_size,
+					   &scp->phys_addr, GFP_KERNEL);
 
 	if (!scp->cpu_addr) {
-		dev_err(scp->dev, "unable to map memory region: %pa+%zx\n",
-			&r.start, scp->dram_size);
-		return -EBUSY;
+		dev_err(scp->dev, "unable to pre-allocate memory for SCP: %zx\n",
+			scp->dram_size);
+		return -ENOMEM;
 	}
 
 #if SCP_RESERVED_MEM
 	scp_reserve_mem_init(scp);
 	scp_reserve_memory_ioremap(scp);
-#ifdef DEBUG
-	for (id = 0; id < SCP_NUMS_MEM_ID; id++) {
-		dev_info(scp->dev,
-			 "[mem_reserve-%d] phys:0x%llx,virt:0x%llx,size:0x%llx\n",
-			 id,
-			 scp_get_reserved_mem_phys(id),
-			 scp_get_reserved_mem_virt(id),
-			 scp_get_reserved_mem_size(id));
-	}
-#endif
 #endif
 	return 0;
+}
+
+static void scp_unmap_memory_region(struct mtk_scp *scp)
+{
+	dma_free_coherent(scp->dev, scp->dram_size, scp->cpu_addr,
+			  scp->phys_addr);
+	of_reserved_mem_device_release(scp->dev);
 }
 
 static struct mtk_rpmsg_info mtk_scp_rpmsg_info = {
@@ -572,6 +549,109 @@ static void scp_remove_rpmsg_subdev(struct mtk_scp *scp)
 		scp->rpmsg_subdev = NULL;
 	}
 }
+
+#define MTK_SCP_CACHED_MMAP
+
+/********************************************
+ * DMA ops for cacheable mmap               *
+ ********************************************/
+#ifdef MTK_SCP_CACHED_MMAP
+struct dma_coherent_mem {
+	void		*virt_base;
+	dma_addr_t	device_base;
+	unsigned long	pfn_base;
+	int		size;
+	int		flags;
+	unsigned long	*bitmap;
+	spinlock_t	spinlock; /* protect dma_coherent_mem member */
+	bool		use_dev_dma_pfn_offset;
+};
+
+static struct dma_coherent_mem *dev_get_coherent_memory(struct device *dev)
+{
+	if (dev && dev->dma_mem)
+		return dev->dma_mem;
+	return NULL;
+}
+
+static void *mtk_scp_sync_get_cpu_addr(struct mtk_scp *scp,
+				       struct scatterlist *sgl)
+{
+	struct device *dev = scp->dev;
+	struct dma_coherent_mem *dma_mem = dev_get_coherent_memory(dev);
+	phys_addr_t addr;
+	void *cpu_addr;
+
+	if (!dma_mem) {
+		dev_err(dev, "%s, return: dma_mem:%p\n", __func__, dma_mem);
+		return NULL;
+	}
+
+	addr = (phys_addr_t)sg_phys(sgl);
+	if (addr < dma_mem->device_base ||
+	    addr >= dma_mem->device_base + (dma_mem->size << PAGE_SHIFT)) {
+		dev_err(dev,
+			"%s: Invalid paddr(%pa), s(%d), dma_mem(%p, %pad, %d)\n",
+			__func__, &addr, sgl->length, dma_mem->virt_base,
+			&dma_mem->device_base, dma_mem->size << PAGE_SHIFT);
+		return NULL;
+	}
+
+	cpu_addr = dma_mem->virt_base + (addr - dma_mem->device_base);
+
+	dev_dbg(dev, "%s: paddr(%pa),vaddr(%p),size(%d)\n",
+		__func__, &addr, cpu_addr, sgl->length);
+
+	return cpu_addr;
+}
+
+static void mtk_scp_sync_sg_for_cpu(struct device *dev,
+				    struct scatterlist *sgl,
+				    int nelems,
+				    enum dma_data_direction dir)
+{
+	struct mtk_scp *scp = dev_get_drvdata(dev);
+	phys_addr_t addr = (phys_addr_t) sg_phys(sgl);
+	void *cpu_addr = mtk_scp_sync_get_cpu_addr(scp, sgl);
+
+	dev_dbg(dev, "%s: paddr(%pa),vaddr(%p),size(%d)\n",
+		__func__, &addr, cpu_addr, sgl->length);
+
+	if (cpu_addr)
+		__dma_unmap_area(cpu_addr, sgl->length, dir);
+}
+
+static void mtk_scp_sync_sg_for_device(struct device *dev,
+				       struct scatterlist *sgl,
+				       int nelems,
+				       enum dma_data_direction dir)
+{
+	struct mtk_scp *scp = dev_get_drvdata(dev);
+	phys_addr_t addr = (phys_addr_t) sg_phys(sgl);
+	void *cpu_addr = mtk_scp_sync_get_cpu_addr(scp, sgl);
+
+	dev_dbg(dev, "%s: paddr(%pa),vaddr(%p),size(%d)\n",
+		__func__, &addr, cpu_addr, sgl->length);
+
+	if (cpu_addr)
+		__dma_map_area(cpu_addr, sgl->length, dir);
+}
+
+static int mtk_scp_setup_dma_ops(struct mtk_scp *scp)
+{
+	memcpy((void *)&scp->dma_ops, scp->dev->dma_ops,
+	       sizeof(scp->dma_ops));
+
+	scp->dma_ops.sync_sg_for_device =
+		mtk_scp_sync_sg_for_device;
+	scp->dma_ops.sync_sg_for_cpu =
+		mtk_scp_sync_sg_for_cpu;
+
+	scp->dev->dma_ops = &scp->dma_ops;
+
+	return 0;
+}
+#endif /* MTK_SCP_CACHED_MMAP */
 
 static int scp_probe(struct platform_device *pdev)
 {
@@ -623,20 +703,20 @@ static int scp_probe(struct platform_device *pdev)
 	if (IS_ERR(scp->clk)) {
 		dev_err(dev, "Failed to get clock\n");
 		ret = PTR_ERR(scp->clk);
-		goto free_rproc;
+		goto release_dev_mem;
 	}
 
 	ret = clk_prepare_enable(scp->clk);
 	if (ret) {
 		dev_err(dev, "failed to enable clocks\n");
-		goto free_rproc;
+		goto release_dev_mem;
 	}
 
 	ret = scp_ipi_init(scp);
 	clk_disable_unprepare(scp->clk);
 	if (ret) {
 		dev_err(dev, "Failed to init ipi\n");
-		goto free_rproc;
+		goto release_dev_mem;
 	}
 
 	/* register SCP initialization IPI */
@@ -646,7 +726,7 @@ static int scp_probe(struct platform_device *pdev)
 			       scp);
 	if (ret) {
 		dev_err(dev, "Failed to register IPI_SCP_INIT\n");
-		goto free_rproc;
+		goto release_dev_mem;
 	}
 
 	mutex_init(&scp->send_lock);
@@ -670,12 +750,18 @@ static int scp_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_subdev;
 
+#ifdef MTK_SCP_CACHED_MMAP
+	mtk_scp_setup_dma_ops(scp);
+#endif
+
 	return 0;
 
 remove_subdev:
 	scp_remove_rpmsg_subdev(scp);
 	mutex_destroy(&scp->desc_lock);
 	mutex_destroy(&scp->send_lock);
+release_dev_mem:
+	scp_unmap_memory_region(scp);
 free_rproc:
 	rproc_free(rproc);
 
@@ -691,6 +777,7 @@ static int scp_remove(struct platform_device *pdev)
 	mutex_destroy(&scp->send_lock);
 	rproc_del(scp->rproc);
 	rproc_free(scp->rproc);
+	scp_unmap_memory_region(scp);
 
 	return 0;
 }
