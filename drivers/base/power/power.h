@@ -9,6 +9,15 @@ static inline void device_pm_init_common(struct device *dev)
 	}
 }
 
+#ifdef CONFIG_PM_SLEEP
+
+/* drivers/base/power/wakeup_stats.c */
+extern int wakeup_source_sysfs_add(struct device *parent,
+				   struct wakeup_source *ws);
+extern void wakeup_source_sysfs_remove(struct wakeup_source *ws);
+
+#endif /* CONFIG_PM_SLEEP */
+
 #ifdef CONFIG_PM
 
 static inline void pm_runtime_early_init(struct device *dev)
