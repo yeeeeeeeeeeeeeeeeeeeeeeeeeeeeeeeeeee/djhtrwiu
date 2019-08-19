@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08fa7e2d_585e2d6c",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-08-19T21:43:13Z",
+      "side": 1,
+      "message": "This function can fail with negative error codes such as -EIO. Normal kernel code returns 0 on success and negative error codes on failure, I would continue with that, and instead include a u8* parameter that you will fill with rs.val as the method of returning a value.",
+      "range": {
+        "startLine": 176,
+        "startChar": 7,
+        "endLine": 176,
+        "endChar": 10
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35cbce75_a9fbd19d",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-08-19T21:43:13Z",
+      "side": 1,
+      "message": "This will be filled with a pointer to the ec from when you call debugfs_create_file(). See below.",
+      "range": {
+        "startLine": 210,
+        "startChar": 32,
+        "endLine": 210,
+        "endChar": 35
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea1626a3_9c89df96",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-08-19T21:43:13Z",
+      "side": 1,
+      "message": "You can use \"arg\" here instead of referring to the global variable. See above and below.",
+      "range": {
+        "startLine": 212,
+        "startChar": 18,
+        "endLine": 212,
+        "endChar": 32
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46754e47_8f58f8be",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-08-19T21:43:13Z",
+      "side": 1,
+      "message": "What triggers the test_event_set() callback? opening the file? writing anything to it? Are there restrictions on the format? Putting NULL here is weird so I would add a comment",
+      "range": {
+        "startLine": 216,
+        "startChar": 64,
+        "endLine": 216,
+        "endChar": 68
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24503f36_ebb87e93",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-08-19T21:43:13Z",
+      "side": 1,
+      "message": "This parameter is passed to all the callbacks as the arg parameter. See above.",
+      "range": {
+        "startLine": 241,
+        "startChar": 58,
+        "endLine": 241,
+        "endChar": 60
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
