@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9061863e_d5569d8e",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2019-08-19T21:11:59Z",
+      "side": 1,
+      "message": "Did not pay attention to h1_gpio implementation. Fixed now",
+      "parentUuid": "ba74fef5_88301f49",
+      "range": {
+        "startLine": 215,
+        "startChar": 8,
+        "endLine": 215,
+        "endChar": 57
+      },
+      "revId": "9ba3daadc433b0de8826d1c7b6d3ea70ace01a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f9f8619_f977dd9e",
         "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "9ba3daadc433b0de8826d1c7b6d3ea70ace01a2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad3a4ec5_4ef3edca",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2019-08-19T21:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f9f8619_f977dd9e",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 2
+      },
+      "revId": "9ba3daadc433b0de8826d1c7b6d3ea70ace01a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
