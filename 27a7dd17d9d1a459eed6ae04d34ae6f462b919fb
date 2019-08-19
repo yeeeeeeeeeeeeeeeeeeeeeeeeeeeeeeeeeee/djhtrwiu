@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1744c2ab_859d6397",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2019-08-19T22:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fa7e2d_585e2d6c",
+      "range": {
+        "startLine": 176,
+        "startChar": 7,
+        "endLine": 176,
+        "endChar": 10
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35cbce75_a9fbd19d",
         "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b25281d6_c80fbbc5",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2019-08-19T22:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35cbce75_a9fbd19d",
+      "range": {
+        "startLine": 210,
+        "startChar": 32,
+        "endLine": 210,
+        "endChar": 35
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b0071ef7_d37955ce",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2019-08-19T22:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea1626a3_9c89df96",
+      "range": {
+        "startLine": 212,
+        "startChar": 18,
+        "endLine": 212,
+        "endChar": 32
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46754e47_8f58f8be",
         "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-08-19T21:43:13Z",
       "side": 1,
       "message": "What triggers the test_event_set() callback? opening the file? writing anything to it? Are there restrictions on the format? Putting NULL here is weird so I would add a comment",
+      "range": {
+        "startLine": 216,
+        "startChar": 64,
+        "endLine": 216,
+        "endChar": 68
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc5cab57_57dedb63",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2019-08-19T22:09:17Z",
+      "side": 1,
+      "message": "It gets triggered on write. Format seems to be used only on reads but the file permissions below prevent any read from happening (plus get func pointer is also NULL).",
+      "parentUuid": "46754e47_8f58f8be",
       "range": {
         "startLine": 216,
         "startChar": 64,
@@ -114,6 +210,30 @@
       "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "853a2b56_47380baa",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2019-08-19T22:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24503f36_ebb87e93",
+      "range": {
+        "startLine": 241,
+        "startChar": 58,
+        "endLine": 241,
+        "endChar": 60
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
