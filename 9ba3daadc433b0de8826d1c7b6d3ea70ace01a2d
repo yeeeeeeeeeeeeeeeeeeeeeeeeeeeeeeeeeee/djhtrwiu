@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba74fef5_88301f49",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-08-19T16:52:13Z",
+      "side": 1,
+      "message": "I think it would be better to emulate struct h1_gpio_status_request, instead of relying on the string parsing code above. Was there a reason you went this route?",
+      "range": {
+        "startLine": 215,
+        "startChar": 8,
+        "endLine": 215,
+        "endChar": 57
+      },
+      "revId": "9ba3daadc433b0de8826d1c7b6d3ea70ace01a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f9f8619_f977dd9e",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-08-19T16:52:13Z",
+      "side": 1,
+      "message": "Can you not do DEFINE_DEBUGFS_ATTRIBUTE() as for h1_gpio? IDK what you would need to put as a format string, since we can accept anything...",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 2
+      },
+      "revId": "9ba3daadc433b0de8826d1c7b6d3ea70ace01a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
