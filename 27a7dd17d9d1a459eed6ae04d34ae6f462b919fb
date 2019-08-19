@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "0422410f_71caee75",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-08-19T22:42:51Z",
+      "side": 1,
+      "message": "Cool, that sounds great. Yes, with a quick browse it looks like you\u0027re right that format is only used for reads. I\u0027d still add a comment though with these details, since this function signature is fairly opaque, I don\u0027t want to have to look these things up next time.",
+      "parentUuid": "cc5cab57_57dedb63",
+      "range": {
+        "startLine": 216,
+        "startChar": 64,
+        "endLine": 216,
+        "endChar": 68
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24503f36_ebb87e93",
         "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
         "patchSetId": 2

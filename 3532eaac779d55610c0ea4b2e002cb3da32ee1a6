@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9da6f17_c91af4b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-08-19T22:42:51Z",
+      "side": 1,
+      "message": "I would add a few more details plus how to use",
+      "revId": "3532eaac779d55610c0ea4b2e002cb3da32ee1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
