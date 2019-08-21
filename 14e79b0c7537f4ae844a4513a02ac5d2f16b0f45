@@ -22,6 +22,30 @@
       "revId": "14e79b0c7537f4ae844a4513a02ac5d2f16b0f45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec3a6dc1_371dc3e6",
+        "filename": "drivers/gpu/drm/panel/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1248969
+      },
+      "writtenOn": "2019-08-21T10:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c39edfc_e63718a8",
+      "range": {
+        "startLine": 5,
+        "startChar": 35,
+        "endLine": 5,
+        "endChar": 39
+      },
+      "revId": "14e79b0c7537f4ae844a4513a02ac5d2f16b0f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
