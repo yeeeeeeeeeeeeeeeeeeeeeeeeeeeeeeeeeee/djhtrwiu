@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38ac6b34_7a5394de",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama-sku16.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T03:51:18Z",
+      "side": 1,
+      "message": "Remove this line, no need to match revisions.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "e205424fc4a084045ef95468f577ac55cfa1e7a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b1a6a6_644f14cc",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama-sku32.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-08-22T03:51:18Z",
+      "side": 1,
+      "message": "ditto, remove",
+      "revId": "e205424fc4a084045ef95468f577ac55cfa1e7a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
