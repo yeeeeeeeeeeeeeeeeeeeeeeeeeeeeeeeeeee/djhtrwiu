@@ -1373,19 +1373,11 @@ static int ov8856_set_stream(struct v4l2_subdev *sd, int enable)
 	struct ov8856 *ov8856 = to_ov8856(sd);
 	struct i2c_client *client = v4l2_get_subdevdata(sd);
 	int ret = 0;
-	u32 val;
 
 	dev_info(&client->dev, "ov8856 s_stream (%d)\n", enable);
 
 	if (ov8856->streaming == enable)
 		return 0;
-
-	ret = ov8856_read_reg(ov8856, OV8856_OTP_REG,
-			      OV8856_REG_VALUE_08BIT, &val);
-	if (ret)
-		return ret;
-
-	dev_info(&client->dev, "R700f val: 0x%02X\n", val);
 
 	dev_info(&client->dev, "ov8856->is_1B_module = %d\n", ov8856->is_1B_module);
 
@@ -1411,13 +1403,6 @@ static int ov8856_set_stream(struct v4l2_subdev *sd, int enable)
 
 	ov8856->streaming = enable;
 	mutex_unlock(&ov8856->mutex);
-
-	ret = ov8856_read_reg(ov8856, OV8856_CLK_REG,
-			      OV8856_REG_VALUE_08BIT, &val);
-	if (ret)
-		return ret;
-
-	dev_info(&client->dev, "R3614 val: 0x%02X\n", val);
 
 	return ret;
 }
@@ -1478,7 +1463,8 @@ static int __maybe_unused ov8856_suspend(struct device *dev)
 
 	mutex_lock(&ov8856->mutex);
 
-	__ov8856_power_off(ov8856);
+	if (ov8856->streaming)
+		ov8856_stop_streaming(ov8856);
 
 	mutex_unlock(&ov8856->mutex);
 
@@ -1871,8 +1857,29 @@ probe_error_v4l2_ctrl_handler_free:
 	return ret;
 }
 
+static int __maybe_unused ov8856_runtime_resume(struct device *dev)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct ov8856 *ov8856 = to_ov8856(sd);
+
+	return __ov8856_power_on(ov8856);
+}
+
+static int __maybe_unused ov8856_runtime_suspend(struct device *dev)
+{
+	struct i2c_client *client = to_i2c_client(dev);
+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+	struct ov8856 *ov8856 = to_ov8856(sd);
+
+	__ov8856_power_off(ov8856);
+
+	return 0;
+}
+
 static const struct dev_pm_ops ov8856_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(ov8856_suspend, ov8856_resume)
+	SET_RUNTIME_PM_OPS(ov8856_runtime_suspend, ov8856_runtime_resume, NULL)
 };
 
 #ifdef CONFIG_ACPI
