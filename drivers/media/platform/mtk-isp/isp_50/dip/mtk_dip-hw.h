@@ -98,14 +98,10 @@ struct mtk_dip_hw {
 	struct clk_bulk_data clks[MTK_DIP_CLK_NUM];
 	struct workqueue_struct *composer_wq;
 	struct workqueue_struct *mdp_wq;
-	wait_queue_head_t working_buf_wq;
-	wait_queue_head_t flushing_wq;
-	wait_queue_head_t flushing_hw_wq;
+	wait_queue_head_t flushing_waitq;
 	atomic_t num_composing;	/* increase after ipi */
-	/* increase after calling MDP driver */
-	atomic_t num_running;
 	/*MDP/GCE callback workqueue */
-	struct workqueue_struct *mdpcb_workqueue;
+	struct workqueue_struct *mdpcb_wq;
 	/* for MDP driver  */
 	struct platform_device *mdp_pdev;
 	/* for SCP driver  */
@@ -119,9 +115,9 @@ struct mtk_dip_hw {
 	int working_buf_mem_size;
 	struct mtk_dip_hw_subframe working_buf[DIP_SUB_FRM_DATA_NUM];
 	/* increase after enqueue */
-	atomic_t dip_enque_cnt;
+	atomic_t dip_enqueue_cnt;
 	/* increase after stream on, decrease when stream off */
-	atomic_t dip_stream_cnt;
+	int dip_stream_cnt;
 	int abnormal_stop;
 	/* To serialize request opertion to DIP co-procrosser and hadrware */
 	struct mutex hw_op_lock;

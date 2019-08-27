@@ -172,7 +172,8 @@ struct mtk_dip_pipe {
 	struct mtk_dip_dev *dip_dev;
 	struct mtk_dip_video_device nodes[MTK_DIP_VIDEO_NODE_ID_TOTAL_NUM];
 	int num_nodes;
-	atomic_t cnt_nodes_not_streaming;
+	unsigned int nodes_streaming;
+	unsigned int nodes_enabled;
 	int streaming;
 	struct media_pad *subdev_pads;
 	struct media_pipeline pipeline;
@@ -242,14 +243,15 @@ struct mtk_dip_pipe_job_info *
 mtk_dip_pipe_get_running_job_info(struct mtk_dip_pipe *pipe,
 				  int pipe_job_id);
 
+void mtk_dip_pipe_remove_job_info(struct mtk_dip_request *req);
+
 int mtk_dip_pipe_next_job_id(struct mtk_dip_pipe *pipe);
 
 void mtk_dip_pipe_debug_job(struct mtk_dip_pipe *pipe,
 			    struct mtk_dip_pipe_job_info *pipe_job_info);
 
-int mtk_dip_pipe_job_finish(struct mtk_dip_pipe *pipe,
-			    unsigned int pipe_job_info_id,
-			    enum vb2_buffer_state state);
+int mtk_dip_pipe_job_finish(struct mtk_dip_request *req,
+			    enum vb2_buffer_state vbf_state);
 
 const struct mtk_dip_dev_format *
 mtk_dip_pipe_find_fmt(struct mtk_dip_pipe *pipe,

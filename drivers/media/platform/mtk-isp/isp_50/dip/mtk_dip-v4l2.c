@@ -227,32 +227,26 @@ static int mtk_dip_link_setup(struct media_entity *entity,
 	struct mtk_dip_pipe *pipe =
 		container_of(entity, struct mtk_dip_pipe, subdev.entity);
 	u32 pad = local->index;
-	int count;
 
 	WARN_ON(entity->obj_type != MEDIA_ENTITY_TYPE_V4L2_SUBDEV);
 	WARN_ON(pad >= pipe->num_nodes);
 
 	mutex_lock(&pipe->lock);
-	if (!vb2_start_streaming_called(&pipe->nodes[pad].dev_q.vbq)) {
-		int enable = flags & MEDIA_LNK_FL_ENABLED;
-		int node_enabled =
-			pipe->nodes[pad].flags & MEDIA_LNK_FL_ENABLED;
 
-		if (enable && !node_enabled)
-			atomic_inc_return(&pipe->cnt_nodes_not_streaming);
+	if (flags & MEDIA_LNK_FL_ENABLED)
+		pipe->nodes_enabled |= 1 << pad;
+	else
+		pipe->nodes_enabled &= ~(1 << pad);
 
-		if (!enable && node_enabled)
-			atomic_dec_return(&pipe->cnt_nodes_not_streaming);
-	}
-	pipe->nodes[pad].flags &= ~(MEDIA_LNK_FL_ENABLED);
-	pipe->nodes[pad].flags |= MEDIA_LNK_FL_ENABLED & flags;
-	count = atomic_read(&pipe->cnt_nodes_not_streaming);
-	mutex_unlock(&pipe->lock);
+	pipe->nodes[pad].flags &= ~MEDIA_LNK_FL_ENABLED;
+	pipe->nodes[pad].flags |= flags & MEDIA_LNK_FL_ENABLED;
 
 	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s: link setup, flags(0x%x), (%s)%d -->(%s)%d, cnt_nodes_ns(%d)\n",
+		"%s: link setup, flags(0x%x), (%s)%d -->(%s)%d, nodes_enabled(0x%x)\n",
 		pipe->desc->name, flags, local->entity->name, local->index,
-		remote->entity->name, remote->index, count);
+		remote->entity->name, remote->index, pipe->nodes_enabled);
+
+	mutex_unlock(&pipe->lock);
 
 	return 0;
 }
@@ -501,8 +495,18 @@ static int mtk_dip_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 {
 	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vq);
 	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vq);
-	int cnt_node_ns;
 	int ret;
+
+	mutex_lock(&pipe->lock);
+	if (!pipe->nodes_streaming) {
+		ret = media_pipeline_start(&node->vdev.entity, &pipe->pipeline);
+		if (ret < 0) {
+			dev_err(&pipe->dip_dev->pdev->dev,
+				"%s:%s: media_pipeline_start failed(%d)\n",
+				pipe->desc->name, node->desc->name, ret);
+			goto fail_return_bufs;
+		}
+	}
 
 	if (!(node->flags & MEDIA_LNK_FL_ENABLED)) {
 		dev_err(&pipe->dip_dev->pdev->dev,
@@ -510,38 +514,28 @@ static int mtk_dip_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 			pipe->desc->name, node->desc->name);
 
 		ret = -ENOLINK;
-		goto fail_return_bufs;
-	}
-
-	mutex_lock(&pipe->lock);
-	cnt_node_ns = atomic_dec_return(&pipe->cnt_nodes_not_streaming);
-	mutex_unlock(&pipe->lock);
-
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s:%s:%s cnt_nodes_not_streaming(%d)\n",
-		__func__, pipe->desc->name, node->desc->name, cnt_node_ns);
-
-	if (cnt_node_ns)
-		return 0;
-
-	ret = media_pipeline_start(&node->vdev.entity, &pipe->pipeline);
-	if (ret < 0) {
-		dev_err(&pipe->dip_dev->pdev->dev,
-			"%s:%s: media_pipeline_start failed(%d)\n",
-			pipe->desc->name, node->desc->name, ret);
-
-		goto fail_return_bufs;
-	}
-
-	/* Start streaming of the whole pipeline */
-	ret = v4l2_subdev_call(&pipe->subdev, video, s_stream, 1);
-	if (ret < 0) {
-		dev_err(&pipe->dip_dev->pdev->dev,
-			"%s:%s: sub dev s_stream(1) failed(%d)\n",
-			pipe->desc->name, node->desc->name, ret);
-
 		goto fail_stop_pipeline;
 	}
+
+	pipe->nodes_streaming |= 1 << node->desc->id;
+	if (pipe->nodes_streaming == pipe->nodes_enabled) {
+		/* Start streaming of the whole pipeline */
+		ret = v4l2_subdev_call(&pipe->subdev, video, s_stream, 1);
+		if (ret < 0) {
+			dev_err(&pipe->dip_dev->pdev->dev,
+				"%s:%s: sub dev s_stream(1) failed(%d)\n",
+				pipe->desc->name, node->desc->name, ret);
+
+			goto fail_stop_pipeline;
+		}
+	}
+
+	dev_dbg(&pipe->dip_dev->pdev->dev,
+		"%s:%s:%s nodes_streaming(0x%x), nodes_enable(0x%x)\n",
+		__func__, pipe->desc->name, node->desc->name,
+		pipe->nodes_streaming, pipe->nodes_enabled);
+
+	mutex_unlock(&pipe->lock);
 
 	return 0;
 
@@ -550,6 +544,7 @@ fail_stop_pipeline:
 
 fail_return_bufs:
 	mtk_dip_return_all_buffers(pipe, node, VB2_BUF_STATE_QUEUED);
+	mutex_unlock(&pipe->lock);
 
 	return ret;
 }
@@ -559,8 +554,8 @@ static void mtk_dip_vb2_stop_streaming(struct vb2_queue *vq)
 	struct mtk_dip_pipe *pipe = vb2_get_drv_priv(vq);
 	struct mtk_dip_video_device *node = mtk_dip_vbq_to_node(vq);
 	int ret;
-	int count;
-	int is_pipe_streamon;
+
+	mutex_lock(&pipe->lock);
 
 	if (WARN_ON(!(node->flags & MEDIA_LNK_FL_ENABLED))) {
 		mutex_lock(&pipe->dip_dev->dip_hw.hw_op_lock);
@@ -568,26 +563,30 @@ static void mtk_dip_vb2_stop_streaming(struct vb2_queue *vq)
 		mutex_unlock(&pipe->dip_dev->dip_hw.hw_op_lock);
 	}
 
-	mutex_lock(&pipe->lock);
-	count = atomic_inc_return(&pipe->cnt_nodes_not_streaming);
-	is_pipe_streamon = pipe->streaming;
-	mutex_unlock(&pipe->lock);
-
-	dev_dbg(&pipe->dip_dev->pdev->dev,
-		"%s:%s:%s cnt_nodes_not_streaming(%d), is_pipe_streamon(%d)\n",
-		__func__, pipe->desc->name, node->desc->name, count,
-		is_pipe_streamon);
-
-	if (count && is_pipe_streamon) {
+	/*
+	 * We can check with pipe->nodes_streaming and pipe->nodes_enabled
+	 * if the legacy user lib removed all dynamic link operations
+	 */
+	if (pipe->streaming) {
 		ret = v4l2_subdev_call(&pipe->subdev, video, s_stream, 0);
 		if (ret)
 			dev_err(&pipe->dip_dev->pdev->dev,
 				"%s:%s: sub dev s_stream(0) failed(%d)\n",
 				pipe->desc->name, node->desc->name, ret);
-		media_pipeline_stop(&node->vdev.entity);
 	}
 
+	pipe->nodes_streaming &= ~(1 << node->desc->id);
+	if (!pipe->nodes_streaming)
+		media_pipeline_stop(&node->vdev.entity);
+
 	mtk_dip_return_all_buffers(pipe, node, VB2_BUF_STATE_ERROR);
+
+	dev_dbg(&pipe->dip_dev->pdev->dev,
+		"%s:%s:%s nodes_streaming(0x%x), nodes_enable(0x%x)\n",
+		__func__, pipe->desc->name, node->desc->name,
+		pipe->nodes_streaming, pipe->nodes_enabled);
+
+	mutex_unlock(&pipe->lock);
 }
 
 static void mtk_dip_vb2_request_complete(struct vb2_buffer *vb)
@@ -2040,10 +2039,9 @@ static int mtk_dip_probe(struct platform_device *pdev)
 		return -EINVAL;
 	}
 
-	atomic_set(&dip_hw->dip_stream_cnt, 0);
-	atomic_set(&dip_hw->dip_enque_cnt, 0);
+	dip_hw->dip_stream_cnt = 0;
+	atomic_set(&dip_hw->dip_enqueue_cnt, 0);
 	atomic_set(&dip_hw->num_composing, 0);
-	atomic_set(&dip_hw->num_running, 0);
 	mutex_init(&dip_hw->hw_op_lock);
 	/* Limited by the co-processor side's stack size */
 	sema_init(&dip_hw->sem, DIP_COMPOSING_MAX_NUM);
@@ -2112,17 +2110,6 @@ static int __maybe_unused mtk_dip_pm_resume(struct device *dev)
 	return ret;
 }
 
-static int mtk_dip_get_scp_job_num(struct mtk_dip_dev *dip_dev)
-{
-	int num;
-
-	mutex_lock(&dip_dev->dip_hw.hw_op_lock);
-	num = atomic_read(&dip_dev->dip_hw.num_composing);
-	mutex_unlock(&dip_dev->dip_hw.hw_op_lock);
-
-	return num;
-}
-
 static int __maybe_unused mtk_dip_suspend(struct device *dev)
 {
 	struct mtk_dip_dev *dip_dev = dev_get_drvdata(dev);
@@ -2134,9 +2121,10 @@ static int __maybe_unused mtk_dip_suspend(struct device *dev)
 		return 0;
 	}
 
-	ret = wait_event_timeout(dip_dev->dip_hw.flushing_hw_wq,
-				 !(num = mtk_dip_get_scp_job_num(dip_dev)),
-				 msecs_to_jiffies(200));
+	ret = wait_event_timeout
+		(dip_dev->dip_hw.flushing_waitq,
+		 !(num = atomic_read(&dip_dev->dip_hw.num_composing)),
+		 msecs_to_jiffies(1000 / 30 * DIP_COMPOSING_MAX_NUM * 3));
 	if (!ret && num) {
 		dev_err(dev, "%s: flushing SCP job timeout, num(%d)\n",
 			__func__, num);
