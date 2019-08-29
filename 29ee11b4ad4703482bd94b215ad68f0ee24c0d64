@@ -34,6 +34,24 @@
       "revId": "29ee11b4ad4703482bd94b215ad68f0ee24c0d64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50453c11_2099dae6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2019-08-29T06:10:13Z",
+      "side": 1,
+      "message": "I am not sure.\n\nBut I thought they are different.  Line 11 is signed-off on the upstream patch but not this CL.\n\u003d\u003e we could cherry-pick other patches from upstream which may not signed-off from us.",
+      "parentUuid": "e0cb7d9e_9093250a",
+      "revId": "29ee11b4ad4703482bd94b215ad68f0ee24c0d64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
