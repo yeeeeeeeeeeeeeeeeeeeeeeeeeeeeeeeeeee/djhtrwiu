@@ -952,9 +952,9 @@ static void it6505_extcon_work(struct work_struct *work)
 						     "power off fail %d times",
 						     pwroffretry);
 			}
-			drm_helper_hpd_irq_event(it6505->connector.dev);
 			DRM_DEV_DEBUG_DRIVER(dev, "power off it6505 success!");
 		}
+		drm_helper_hpd_irq_event(it6505->connector.dev);
 	}
 	mutex_unlock(&it6505->lock);
 }
