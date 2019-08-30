@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5fbd567_bb9c2499",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-08-30T00:51:46Z",
+      "side": 1,
+      "message": "If phy_select_page() failed this error won\u0027t print.  Do we care?  You could fix by changing the whole \"out:\" to:\n\n err \u003d phy_restore_page(phydev, oldpage, err);\n if (err)\n    pydev_warn(...)",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 12
+      },
+      "revId": "962fbf0e218ab2b5ef4b91ce94e79ae6e7c4deab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65a8f658_eed27418",
+        "filename": "drivers/net/phy/realtek.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2019-08-30T00:51:46Z",
+      "side": 1,
+      "message": "mutex is left locked, no?",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 166,
+        "endChar": 17
+      },
+      "revId": "962fbf0e218ab2b5ef4b91ce94e79ae6e7c4deab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
