@@ -141,6 +141,14 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	ret = of_property_read_u32(dev->of_node, "mipitx-current-drive",
+				   &mipi_tx->mipitx_drive);
+	if (ret < 0) {
+		dev_warn(dev, "Can't get the mipitx-current-drive, So set it "
+			 "default 0x8: %d\n", ret);
+		mipi_tx->mipitx_drive = 0x8;
+	}
+
 	clk_init.ops = mipi_tx->driver_data->mipi_tx_clk_ops;
 
 	mipi_tx->pll_hw.init = &clk_init;
