@@ -1584,6 +1584,22 @@ static void qca_serdev_remove(struct serdev_device *serdev)
 	hci_uart_unregister_device(&qcadev->serdev_hu);
 }
 
+static int qca_suspend(struct device *dev)
+{
+	struct qca_serdev *qcadev = dev_get_drvdata(dev);
+
+	gpiod_set_value_cansleep(qcadev->bt_en, 0);
+	return 0;
+}
+
+static int qca_resume(struct device *dev)
+{
+	struct qca_serdev *qcadev = dev_get_drvdata(dev);
+
+	gpiod_set_value_cansleep(qcadev->bt_en, 1);
+	return 0;
+}
+
 static const struct of_device_id qca_bluetooth_of_match[] = {
 	{ .compatible = "qcom,qca6174-bt" },
 	{ .compatible = "qcom,wcn3990-bt", .data = &qca_soc_data_wcn3990},
@@ -1592,12 +1608,18 @@ static const struct of_device_id qca_bluetooth_of_match[] = {
 };
 MODULE_DEVICE_TABLE(of, qca_bluetooth_of_match);
 
+static const struct dev_pm_ops qca_pm_ops = {
+	.suspend	= qca_suspend,
+	.resume		= qca_resume,
+};
+
 static struct serdev_device_driver qca_serdev_driver = {
 	.probe = qca_serdev_probe,
 	.remove = qca_serdev_remove,
 	.driver = {
 		.name = "hci_uart_qca",
 		.of_match_table = qca_bluetooth_of_match,
+		.pm = &qca_pm_ops,
 	},
 };
 
