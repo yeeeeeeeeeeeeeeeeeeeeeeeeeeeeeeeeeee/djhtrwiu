@@ -652,7 +652,8 @@
 
 		watchdog: watchdog@10007000 {
 			compatible = "mediatek,mt8183-wdt",
-				      "mediatek,mt6589-wdt";
+				     "mediatek,mt6589-wdt",
+				     "syscon";
 			reg = <0 0x10007000 0 0x100>;
 		};
 
@@ -1227,6 +1228,7 @@
 			afe: mt8183-afe-pcm {
 				compatible = "mediatek,mt8183-audio";
 				interrupts = <GIC_SPI 161 IRQ_TYPE_LEVEL_LOW>;
+				mediatek,toprgu = <&watchdog>;
 				power-domains =
 					<&scpsys MT8183_POWER_DOMAIN_AUDIO>;
 				clocks = <&audiosys CLK_AUDIO_AFE>,
