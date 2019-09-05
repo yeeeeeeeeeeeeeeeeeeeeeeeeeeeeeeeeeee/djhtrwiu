@@ -1,0 +1,452 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c271e05a_efa66cff",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "No need to wrap the line; please change it as following:\n\nstatic unsigned int mtk_seninf_get_dpcm(struct mtk_seninf *priv)",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edd742e5_a3fb100c",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "Need a blank line before return",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f8f4d1e_426ebc4b",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "No need to warp the line here.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62420fa3_4558f16f",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "Need a blank line before return",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c9f234_290b1b3e",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "Could we align the second line with the first parameter as following:\n\n\twritel(0x7fffffff \u0026 readl(pseninf + SENINF1_MUX_CTRL) |\n\t       0x80000000, pseninf + SENINF1_MUX_CTRL);\n\nThere are many similar cases in this file, please also re-format them.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f49b905b_38ce193d",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "Could we align the comments with the following codes?",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 4
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e5c7ca4_9ce4ec11",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "Need a blank line before the statement.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91fc9072_fa82fd00",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "No brackets needed for only 1 statement",
+      "range": {
+        "startLine": 188,
+        "startChar": 34,
+        "endLine": 188,
+        "endChar": 35
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7f8a0e5_4bf6421c",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "static void mtk_seninf_set_csi_mipi(struct mtk_seninf *priv,\n\t\t\t\t    unsigned int seninf)",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a48a9140_e0be5dd0",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "static int seninf_init_cfg(struct v4l2_subdev *sd,\n\t\t\t   struct v4l2_subdev_pad_config *cfg)",
+      "range": {
+        "startLine": 504,
+        "startChar": 3,
+        "endLine": 504,
+        "endChar": 10
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4bb3ad0_111d3620",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "static int\nseninf_enum_mbus_code(struct v4l2_subdev *sd,\n\t\t      struct v4l2_subdev_pad_config *cfg,\n\t\t      struct v4l2_subdev_mbus_code_enum *code)",
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5850d1_4bb83294",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "Use consistent style here. (You aligned the assignment in the following codes, please also do that here)\n\n\t.subscribe_event\t\u003d v4l2_ctrl_subdev_subscribe_event,\n\t.unsubscribe_event\t\u003d v4l2_event_subdev_unsubscribe,",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c94f5de5_d7621839",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "static int mtk_seninf_notifier_bound(struct v4l2_async_notifier *notifier,\n\t\t\t\t     struct v4l2_subdev *sd,\n\t\t\t\t     struct v4l2_async_subdev *asd)",
+      "range": {
+        "startLine": 662,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5378b823_05589cfe",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "Need a blank line before the return",
+      "range": {
+        "startLine": 775,
+        "startChar": 0,
+        "endLine": 775,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a47ce9_1283804f",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "Add a blank line before the next for",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 846,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b0596eb_b85158e9",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "We can remove the info level message.",
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "988b102f_35ef79d0",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "We can use devm_clk_bulk_get()/clk_bulk_prepare_enable()/clk_bulk_disable_unprepare() instead calling the clk_ functions twice.",
+      "range": {
+        "startLine": 957,
+        "startChar": 0,
+        "endLine": 957,
+        "endChar": 39
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a3c5c2_7b4af5f8",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "No need to wrap the line here",
+      "range": {
+        "startLine": 964,
+        "startChar": 0,
+        "endLine": 964,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff813530_338266f7",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "Please use of_match_ptr() here\n\n.of_match_table \u003d of_match_ptr(mtk_senif_of_match),",
+      "range": {
+        "startLine": 993,
+        "startChar": 0,
+        "endLine": 993,
+        "endChar": 1
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127f0505_734464d4",
+        "filename": "drivers/media/platform/mtk-isp/isp_50/seninf/mtk_seninf_def.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1299958
+      },
+      "writtenOn": "2019-09-05T12:24:35Z",
+      "side": 1,
+      "message": "Align the macro with the above ones here",
+      "range": {
+        "startLine": 12,
+        "startChar": 23,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "6dcfa11837709834a342c80bc5ea6c2e8fa88904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
