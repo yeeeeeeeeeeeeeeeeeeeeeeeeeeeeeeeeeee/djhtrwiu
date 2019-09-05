@@ -210,6 +210,11 @@ kbase_devfreq_cur_freq(struct device *dev, unsigned long *freq)
 {
 	struct kbase_device *kbdev = dev_get_drvdata(dev);
 
+	if (kbdev->devfreq->stop_polling &&
+		(kbdev->current_nominal_freq != kbdev->devfreq->min_freq)) {
+		kbdev->current_nominal_freq = kbdev->devfreq->min_freq;
+		kbase_devfreq_target(dev, &kbdev->current_nominal_freq, 0);
+	}
 	*freq = kbdev->current_nominal_freq;
 
 	return 0;
