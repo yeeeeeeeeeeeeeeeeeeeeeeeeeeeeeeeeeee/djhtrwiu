@@ -40,6 +40,10 @@
 	};
 };
 
+&it6505dptx {
+	no-laneswap;
+};
+
 &i2c0 {
 	status = "okay";
 
