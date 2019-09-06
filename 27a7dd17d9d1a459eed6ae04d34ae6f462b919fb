@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "d7085f41_fd3a74bd",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2019-09-06T20:06:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0422410f_71caee75",
+      "range": {
+        "startLine": 216,
+        "startChar": 64,
+        "endLine": 216,
+        "endChar": 68
+      },
+      "revId": "27a7dd17d9d1a459eed6ae04d34ae6f462b919fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24503f36_ebb87e93",
         "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
         "patchSetId": 2
