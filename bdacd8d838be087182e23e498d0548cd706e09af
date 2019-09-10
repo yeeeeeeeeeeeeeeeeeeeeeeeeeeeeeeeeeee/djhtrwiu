@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b53c549b_a0fa0503",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-10T11:51:50Z",
+      "side": 1,
+      "message": "Please always follow a format similar to CL:1789724 for config changes:\n\nThe change is generated from the following commands:\n\ncat \u003c\u003cEOF | tee -a \\\n    chromeos/config/arm64/chromiumos-arm64.flavour.config \\\n    chromeos/config/arm64/chromiumos-mediatek.flavour.config\n\nCONFIG_POWER_AVS\u003dy\nCONFIG_MTK_SVS\u003dy\n\nEOF\n\n./chromeos/scripts/kernelconfig olddefconfig\n\nAnd make sure to run it to ensure config changes actually stick.",
+      "revId": "bdacd8d838be087182e23e498d0548cd706e09af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
