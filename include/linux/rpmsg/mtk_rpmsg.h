@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright 2018 Google LLC.
+ * Copyright 2019 Google LLC.
  */
 
 #ifndef __LINUX_RPMSG_MTK_RPMSG_H

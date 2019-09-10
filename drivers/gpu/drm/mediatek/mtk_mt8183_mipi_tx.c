@@ -17,12 +17,12 @@
 #define RG_DSI_BG_CORE_EN		BIT(7)
 #define RG_DSI_PAD_TIEL_SEL		BIT(8)
 
-#define MIPITX_PLL_PWR	0x0028
-#define MIPITX_PLL_CON0	0x002c
-#define MIPITX_PLL_CON1	0x0030
-#define MIPITX_PLL_CON2	0x0034
-#define MIPITX_PLL_CON3	0x0038
-#define MIPITX_PLL_CON4	0x003c
+#define MIPITX_PLL_PWR		0x0028
+#define MIPITX_PLL_CON0		0x002c
+#define MIPITX_PLL_CON1		0x0030
+#define MIPITX_PLL_CON2		0x0034
+#define MIPITX_PLL_CON3		0x0038
+#define MIPITX_PLL_CON4		0x003c
 #define RG_DSI_PLL_IBIAS		(3 << 10)
 
 #define MIPITX_D2_SW_CTL_EN	0x0144
@@ -39,14 +39,13 @@
 #define RG_DSI_PLL_EN			BIT(4)
 #define RG_DSI_PLL_POSDIV		(0x7 << 8)
 
-static int mtk_mipi_tx_pll_prepare(struct clk_hw *hw)
+static int mtk_mipi_tx_pll_enable(struct clk_hw *hw)
 {
 	struct mtk_mipi_tx *mipi_tx = mtk_mipi_tx_from_clk_hw(hw);
 	unsigned int txdiv, txdiv0;
 	u64 pcw;
-	int ret;
 
-	dev_dbg(mipi_tx->dev, "prepare: %u bps\n", mipi_tx->data_rate);
+	dev_dbg(mipi_tx->dev, "enable: %u bps\n", mipi_tx->data_rate);
 
 	if (mipi_tx->data_rate >= 2000000000) {
 		txdiv = 1;
@@ -67,40 +66,29 @@ static int mtk_mipi_tx_pll_prepare(struct clk_hw *hw)
 		return -EINVAL;
 	}
 
-	ret = clk_prepare_enable(mipi_tx->ref_clk);
-	if (ret < 0) {
-		dev_err(mipi_tx->dev,
-			"can't prepare and enable mipi_tx ref_clk %d\n", ret);
-		return ret;
-	}
-
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_PLL_CON4, RG_DSI_PLL_IBIAS);
 
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_PLL_PWR, AD_DSI_PLL_SDM_PWR_ON);
-	usleep_range(30, 100);
-	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_PLL_PWR, AD_DSI_PLL_SDM_ISO_EN);
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_PLL_CON1, RG_DSI_PLL_EN);
+	udelay(1);
+	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_PLL_PWR, AD_DSI_PLL_SDM_ISO_EN);
 	pcw = div_u64(((u64)mipi_tx->data_rate * txdiv) << 24, 26000000);
 	writel(pcw, mipi_tx->regs + MIPITX_PLL_CON0);
 	mtk_mipi_tx_update_bits(mipi_tx, MIPITX_PLL_CON1, RG_DSI_PLL_POSDIV,
 				txdiv0 << 8);
-	usleep_range(1000, 2000);
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_PLL_CON1, RG_DSI_PLL_EN);
 
 	return 0;
 }
 
-static void mtk_mipi_tx_pll_unprepare(struct clk_hw *hw)
+static void mtk_mipi_tx_pll_disable(struct clk_hw *hw)
 {
 	struct mtk_mipi_tx *mipi_tx = mtk_mipi_tx_from_clk_hw(hw);
-
-	dev_dbg(mipi_tx->dev, "unprepare\n");
 
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_PLL_CON1, RG_DSI_PLL_EN);
 
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_PLL_PWR, AD_DSI_PLL_SDM_ISO_EN);
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_PLL_PWR, AD_DSI_PLL_SDM_PWR_ON);
-	clk_disable_unprepare(mipi_tx->ref_clk);
 }
 
 static long mtk_mipi_tx_pll_round_rate(struct clk_hw *hw, unsigned long rate,
@@ -110,8 +98,8 @@ static long mtk_mipi_tx_pll_round_rate(struct clk_hw *hw, unsigned long rate,
 }
 
 static const struct clk_ops mtk_mipi_tx_pll_ops = {
-	.prepare = mtk_mipi_tx_pll_prepare,
-	.unprepare = mtk_mipi_tx_pll_unprepare,
+	.enable = mtk_mipi_tx_pll_enable,
+	.disable = mtk_mipi_tx_pll_disable,
 	.round_rate = mtk_mipi_tx_pll_round_rate,
 	.set_rate = mtk_mipi_tx_pll_set_rate,
 	.recalc_rate = mtk_mipi_tx_pll_recalc_rate,
@@ -159,4 +147,3 @@ const struct mtk_mipitx_data mt8183_mipitx_data = {
 	.mipi_tx_enable_signal = mtk_mipi_tx_power_on_signal,
 	.mipi_tx_disable_signal = mtk_mipi_tx_power_off_signal,
 };
-

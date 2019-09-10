@@ -23,18 +23,19 @@ struct panel_desc {
 	unsigned int bpc;
 
 	/**
-	 * @width: width (in millimeters) of the panel's active display area
-	 * @height: height (in millimeters) of the panel's active display area
+	 * @width_mm: width of the panel's active display area
+	 * @height_mm: height of the panel's active display area
 	 */
 	struct {
-		unsigned int width;
-		unsigned int height;
+		unsigned int width_mm;
+		unsigned int height_mm;
 	} size;
 
 	unsigned long mode_flags;
 	enum mipi_dsi_pixel_format format;
 	const struct panel_init_cmd *init_cmds;
 	unsigned int lanes;
+	bool discharge_on_disable;
 };
 
 struct boe_panel {
@@ -458,20 +459,29 @@ static int boe_panel_unprepare(struct drm_panel *panel)
 	if (!boe->prepared)
 		return 0;
 
-	ret = boe_panel_off(boe);
-	if (ret < 0) {
-		dev_err(panel->dev, "failed to set panel off: %d\n", ret);
-		return ret;
-	}
-
-	msleep(150);
-	if (boe->enable_gpio)
+	if (boe->desc->discharge_on_disable) {
+		msleep(150);
+		regulator_disable(boe->avee);
+		regulator_disable(boe->avdd);
+		usleep_range(5000, 7000);
 		gpiod_set_value(boe->enable_gpio, 0);
-	usleep_range(500, 1000);
-	regulator_disable(boe->avee);
-	regulator_disable(boe->avdd);
-	usleep_range(5000, 7000);
-	regulator_disable(boe->pp1800);
+		usleep_range(5000, 7000);
+		regulator_disable(boe->pp1800);
+	} else {
+		ret = boe_panel_off(boe);
+		if (ret < 0) {
+			dev_err(panel->dev, "failed to set panel off: %d\n",
+				ret);
+			return ret;
+		}
+		msleep(150);
+		gpiod_set_value(boe->enable_gpio, 0);
+		usleep_range(500, 1000);
+		regulator_disable(boe->avee);
+		regulator_disable(boe->avdd);
+		usleep_range(5000, 7000);
+		regulator_disable(boe->pp1800);
+	}
 
 	boe->prepared = false;
 
@@ -486,10 +496,8 @@ static int boe_panel_prepare(struct drm_panel *panel)
 	if (boe->prepared)
 		return 0;
 
-	if (boe->enable_gpio) {
-		gpiod_set_value(boe->enable_gpio, 0);
-		usleep_range(1000, 1500);
-	}
+	gpiod_set_value(boe->enable_gpio, 0);
+	usleep_range(1000, 1500);
 
 	ret = regulator_enable(boe->pp1800);
 	if (ret < 0)
@@ -506,10 +514,8 @@ static int boe_panel_prepare(struct drm_panel *panel)
 
 	msleep(100);
 
-	if (boe->enable_gpio) {
-		gpiod_set_value(boe->enable_gpio, 1);
-		usleep_range(10000, 12000);
-	}
+	gpiod_set_value(boe->enable_gpio, 1);
+	usleep_range(10000, 12000);
 
 	ret = boe_panel_init(boe);
 	if (ret < 0) {
@@ -528,8 +534,8 @@ poweroffavdd:
 poweroff1v8:
 	usleep_range(5000, 7000);
 	regulator_disable(boe->pp1800);
-	if (boe->enable_gpio)
-		gpiod_set_value(boe->enable_gpio, 0);
+	gpiod_set_value(boe->enable_gpio, 0);
+
 	return ret;
 }
 
@@ -564,21 +570,21 @@ static const struct drm_display_mode boe_default_mode = {
 	.vsync_end = 1920 + 10 + 14,
 	.vtotal = 1920 + 10 + 14 + 4,
 	.vrefresh = 60,
-	.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
 };
 
 static const struct panel_desc boe_tv101wum_nl6_desc = {
 	.modes = &boe_default_mode,
 	.bpc = 8,
 	.size = {
-		.width = 135,
-		.height = 216,
+		.width_mm = 135,
+		.height_mm = 216,
 	},
 	.lanes = 4,
 	.format = MIPI_DSI_FMT_RGB888,
 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = boe_init_cmd,
+	.discharge_on_disable = false,
 };
 
 static const struct drm_display_mode auo_default_mode = {
@@ -592,21 +598,21 @@ static const struct drm_display_mode auo_default_mode = {
 	.vsync_end = 1920 + 16 + 4,
 	.vtotal = 1920 + 16 + 4 + 16,
 	.vrefresh = 60,
-	.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
 };
 
 static const struct panel_desc auo_kd101n80_45na_desc = {
 	.modes = &auo_default_mode,
 	.bpc = 8,
 	.size = {
-		.width = 135,
-		.height = 216,
+		.width_mm = 135,
+		.height_mm = 216,
 	},
 	.lanes = 4,
 	.format = MIPI_DSI_FMT_RGB888,
 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = auo_init_cmd,
+	.discharge_on_disable = true,
 };
 
 static int boe_panel_get_modes(struct drm_panel *panel)
@@ -622,12 +628,12 @@ static int boe_panel_get_modes(struct drm_panel *panel)
 		return -ENOMEM;
 	}
 
+	mode->type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
 	drm_mode_set_name(mode);
-
 	drm_mode_probed_add(panel->connector, mode);
 
-	panel->connector->display_info.width_mm = boe->desc->size.width;
-	panel->connector->display_info.height_mm = boe->desc->size.height;
+	panel->connector->display_info.width_mm = boe->desc->size.width_mm;
+	panel->connector->display_info.height_mm = boe->desc->size.height_mm;
 	panel->connector->display_info.bpc = boe->desc->bpc;
 
 	return 1;

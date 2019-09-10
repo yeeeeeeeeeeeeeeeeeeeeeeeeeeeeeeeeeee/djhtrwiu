@@ -31,6 +31,21 @@ struct cmdq_client {
 };
 
 /**
+ * cmdq_dev_get_client_reg() - parse cmdq client reg from the device
+ *			       node of CMDQ client
+ * @dev:	device of CMDQ mailbox client
+ * @client_reg: CMDQ client reg pointer
+ * @idx:	the index of desired reg
+ *
+ * Return: 0 for success; else the error code is returned
+ *
+ * Help CMDQ client parsing the cmdq client reg
+ * from the device node of CMDQ client.
+ */
+int cmdq_dev_get_client_reg(struct device *dev,
+			    struct cmdq_client_reg *client_reg, int idx);
+
+/**
  * cmdq_mbox_create() - create CMDQ mailbox client and channel
  * @dev:	device of CMDQ mailbox client
  * @index:	index of CMDQ mailbox channel
@@ -107,9 +122,26 @@ int cmdq_pkt_clear_event(struct cmdq_pkt *pkt, u16 event);
 
 /**
  * cmdq_pkt_poll() - Append polling command to the CMDQ packet, ask GCE to
- *		     execute an instruction that wait for a specified hardware
- *		     register to check for the value. All GCE hardware
- *		     threads will be blocked by this instruction.
+ *		     execute an instruction that wait for a specified
+ *		     hardware register to check for the value w/o mask.
+ *		     All GCE hardware threads will be blocked by this
+ *		     instruction.
+ * @pkt:	the CMDQ packet
+ * @subsys:	the CMDQ sub system code
+ * @offset:	register offset from CMDQ sub system
+ * @value:	the specified target register value
+ *
+ * Return: 0 for success; else the error code is returned
+ */
+int cmdq_pkt_poll(struct cmdq_pkt *pkt, u8 subsys,
+		  u16 offset, u32 value);
+
+/**
+ * cmdq_pkt_poll_mask() - Append polling command to the CMDQ packet, ask GCE to
+ *		          execute an instruction that wait for a specified
+ *		          hardware register to check for the value w/ mask.
+ *		          All GCE hardware threads will be blocked by this
+ *		          instruction.
  * @pkt:	the CMDQ packet
  * @subsys:	the CMDQ sub system code
  * @offset:	register offset from CMDQ sub system
@@ -118,8 +150,8 @@ int cmdq_pkt_clear_event(struct cmdq_pkt *pkt, u16 event);
  *
  * Return: 0 for success; else the error code is returned
  */
-int cmdq_pkt_poll(struct cmdq_pkt *pkt, u8 subsys,
-		  u16 offset, u32 value, u32 mask);
+int cmdq_pkt_poll_mask(struct cmdq_pkt *pkt, u8 subsys,
+		       u16 offset, u32 value, u32 mask);
 /**
  * cmdq_pkt_flush_async() - trigger CMDQ to asynchronously execute the CMDQ
  *                          packet and call back at the end of done packet
@@ -147,19 +179,5 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
  * commands have been done.
  */
 int cmdq_pkt_flush(struct cmdq_pkt *pkt);
-
-/**
- * cmdq_dev_get_client_reg() - parse cmdq client reg from the device node of CMDQ client
- * @dev:	device of CMDQ mailbox clienti
- * @client_reg: CMDQ client reg pointer
- * @idx:	the index of desired reg
- *
- * Return: 0 for success; else the error code is returned
- *
- * Help CMDQ client pasing the cmdq client reg
- * from the device node of CMDQ client.
- */
-int cmdq_dev_get_client_reg(struct device *dev,
-			    struct cmdq_client_reg *client_reg, int idx);
 
 #endif	/* __MTK_CMDQ_H__ */

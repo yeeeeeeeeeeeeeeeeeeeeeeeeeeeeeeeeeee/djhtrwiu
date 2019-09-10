@@ -13,7 +13,7 @@
 #include "mtk_common.h"
 
 int scp_ipi_register(struct platform_device *pdev,
-		     enum scp_ipi_id id,
+		     u32 id,
 		     scp_ipi_handler_t handler,
 		     void *priv)
 {
@@ -24,33 +24,32 @@ int scp_ipi_register(struct platform_device *pdev,
 		return -EPROBE_DEFER;
 	}
 
-	if (WARN_ON(id < 0) || WARN_ON(id >= SCP_IPI_MAX) ||
-	    WARN_ON(handler == NULL))
+	if (WARN_ON(id >= SCP_IPI_MAX) || WARN_ON(handler == NULL))
 		return -EINVAL;
 
-	mutex_lock(&scp->desc_lock);
+	scp_ipi_lock(scp, id);
 	scp->ipi_desc[id].handler = handler;
 	scp->ipi_desc[id].priv = priv;
-	mutex_unlock(&scp->desc_lock);
+	scp_ipi_unlock(scp, id);
 
 	return 0;
 }
 EXPORT_SYMBOL_GPL(scp_ipi_register);
 
-void scp_ipi_unregister(struct platform_device *pdev, enum scp_ipi_id id)
+void scp_ipi_unregister(struct platform_device *pdev, u32 id)
 {
 	struct mtk_scp *scp = platform_get_drvdata(pdev);
 
 	if (!scp)
 		return;
 
-	if (WARN_ON(id < 0) || WARN_ON(id >= SCP_IPI_MAX))
+	if (WARN_ON(id >= SCP_IPI_MAX))
 		return;
 
-	mutex_lock(&scp->desc_lock);
+	scp_ipi_lock(scp, id);
 	scp->ipi_desc[id].handler = NULL;
 	scp->ipi_desc[id].priv = NULL;
-	mutex_unlock(&scp->desc_lock);
+	scp_ipi_unlock(scp, id);
 }
 EXPORT_SYMBOL_GPL(scp_ipi_unregister);
 
@@ -60,14 +59,14 @@ EXPORT_SYMBOL_GPL(scp_ipi_unregister);
  * full word at a time, and may cause some extra bytes to be written at the
  * beginning & ending of dst.
  */
-void scp_memcpy_aligned(void *dst, const void *src, unsigned int len)
+void scp_memcpy_aligned(void __iomem *dst, const void *src, unsigned int len)
 {
-	void *ptr;
+	void __iomem *ptr;
 	u32 val;
 	unsigned int i = 0;
 
 	if (!IS_ALIGNED((unsigned long)dst, 4)) {
-		ptr = (void *)ALIGN_DOWN((unsigned long)dst, 4);
+		ptr = (void __iomem *)ALIGN_DOWN((unsigned long)dst, 4);
 		i = 4 - (dst - ptr);
 		val = readl_relaxed(ptr);
 		memcpy((u8 *)&val + (4 - i), src, i);
@@ -87,14 +86,30 @@ void scp_memcpy_aligned(void *dst, const void *src, unsigned int len)
 }
 EXPORT_SYMBOL_GPL(scp_memcpy_aligned);
 
+void scp_ipi_lock(struct mtk_scp *scp, u32 id)
+{
+	if (WARN_ON(id >= SCP_IPI_MAX))
+		return;
+	mutex_lock(&scp->ipi_desc[id].lock);
+}
+EXPORT_SYMBOL_GPL(scp_ipi_lock);
+
+void scp_ipi_unlock(struct mtk_scp *scp, u32 id)
+{
+	if (WARN_ON(id >= SCP_IPI_MAX))
+		return;
+	mutex_unlock(&scp->ipi_desc[id].lock);
+}
+EXPORT_SYMBOL_GPL(scp_ipi_unlock);
+
 int scp_ipi_send(struct platform_device *pdev,
-		 enum scp_ipi_id id,
+		 u32 id,
 		 void *buf,
 		 unsigned int len,
 		 unsigned int wait)
 {
 	struct mtk_scp *scp = platform_get_drvdata(pdev);
-	struct share_obj *send_obj = scp->send_buf;
+	struct share_obj __iomem *send_obj = scp->send_buf;
 	unsigned long timeout;
 	int ret;
 
@@ -123,8 +138,8 @@ int scp_ipi_send(struct platform_device *pdev,
 
 	scp_memcpy_aligned(send_obj->share_buf, buf, len);
 
-	send_obj->len = len;
-	send_obj->id = id;
+	writel(len, &send_obj->len);
+	writel(id, &send_obj->id);
 
 	scp->ipi_id_ack[id] = false;
 	/*
@@ -142,8 +157,10 @@ int scp_ipi_send(struct platform_device *pdev,
 					 scp->ipi_id_ack[id],
 					 timeout);
 		scp->ipi_id_ack[id] = false;
-		if (ret < 0)
-			dev_warn(scp->dev, "scp ipi %d ack time out !", id);
+		if (WARN(!ret, "scp ipi %d ack time out !", id))
+			ret = -EIO;
+		else
+			ret = 0;
 	}
 
 clock_disable:
