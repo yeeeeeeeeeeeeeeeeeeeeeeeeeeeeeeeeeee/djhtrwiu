@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44058170_6ba8d8bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2019-09-10T13:23:48Z",
+      "side": 1,
+      "message": "I just checked; this patch is in -next, but not upstream. Please no false advertising.",
+      "revId": "08114a752b6422c3dfffbb5f13eb233be27fc303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
