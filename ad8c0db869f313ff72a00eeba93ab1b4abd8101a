@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2baaf89_f51d6b29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-09-17T22:25:45Z",
+      "side": 1,
+      "message": "Should add \"FROMLIST: \" and the link to the message on the mailing list, per https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_faq.md#UPSTREAM_BACKPORT_FROMLIST_and-you\n\nSee https://crrev.com/c/1661052 for an example",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "ad8c0db869f313ff72a00eeba93ab1b4abd8101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3b2e112_f2bad4c7",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-09-17T22:25:45Z",
+      "side": 1,
+      "message": "nit: call this ret. Sorry, its trivial, but it\u0027s probably worth re-sending upstream for this in my opinion.",
+      "range": {
+        "startLine": 176,
+        "startChar": 67,
+        "endLine": 176,
+        "endChar": 70
+      },
+      "revId": "ad8c0db869f313ff72a00eeba93ab1b4abd8101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
