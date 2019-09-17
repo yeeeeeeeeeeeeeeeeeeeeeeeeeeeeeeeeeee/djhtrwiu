@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "709b468a_b5ed3d22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2019-09-17T02:15:56Z",
+      "side": 1,
+      "message": "You should reference the maintainer tree, not linux-next",
+      "revId": "aef4d9fa2c932c9e49e80991b04dc14735499a7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
