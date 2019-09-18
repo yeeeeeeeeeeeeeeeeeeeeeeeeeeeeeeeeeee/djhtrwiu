@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "bc890643_779ec88b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-18T03:33:20Z",
+      "side": 1,
+      "message": "Please keep the original message intact, including tags, such as Signed-off-by.",
+      "revId": "c4fbe6e01d380a6b77e567b193811226c459b99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7911846c_f9952c3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2019-09-18T03:33:20Z",
+      "side": 1,
+      "message": "This line should be after the last line of the original message. Not here.",
+      "revId": "c4fbe6e01d380a6b77e567b193811226c459b99d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94e850e3_30348f13",
         "filename": "drivers/media/i2c/ov8856.c",
         "patchSetId": 6
