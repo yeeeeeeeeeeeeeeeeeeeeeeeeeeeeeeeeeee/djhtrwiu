@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2a44b06_21a613bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1311094
+      },
+      "writtenOn": "2019-09-18T20:38:25Z",
+      "side": 1,
+      "message": "I think it would be nice to add more detail here:\n# Listen to events:\ncat /dev/wilco_event0 | hexdump -ve \u00271/1 \"%x\\n\"\u0027\n# Send an event\necho \u003e /sys/kernel/debug/wilco_ec/test_event",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "fc40fcda967fddded36c987c515e9e2c0cf83524",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
