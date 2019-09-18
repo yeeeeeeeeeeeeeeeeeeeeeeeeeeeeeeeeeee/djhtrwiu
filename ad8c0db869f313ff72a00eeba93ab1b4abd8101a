@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4c574b77_da5a61e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2019-09-18T16:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2baaf89_f51d6b29",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "ad8c0db869f313ff72a00eeba93ab1b4abd8101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3b2e112_f2bad4c7",
         "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "ad8c0db869f313ff72a00eeba93ab1b4abd8101a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a1c7008_93248014",
+        "filename": "drivers/platform/chrome/wilco_ec/debugfs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1312379
+      },
+      "writtenOn": "2019-09-18T16:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3b2e112_f2bad4c7",
+      "range": {
+        "startLine": 176,
+        "startChar": 67,
+        "endLine": 176,
+        "endChar": 70
+      },
+      "revId": "ad8c0db869f313ff72a00eeba93ab1b4abd8101a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
