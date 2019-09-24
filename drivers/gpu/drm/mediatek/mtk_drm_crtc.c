@@ -540,6 +540,8 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 
 	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
 
+	pr_info("[NYQ] %s get dev %s\n", __func__, dev_name(comp->dev));
+
 	ret = pm_runtime_get_sync(comp->dev);
 	if (ret < 0)
 		DRM_DEV_ERROR(comp->dev, "Failed to enable power domain: %d\n",
@@ -589,6 +591,8 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
 	if (ret < 0)
 		DRM_DEV_ERROR(comp->dev, "Failed to disable power domain: %d\n",
 			      ret);
+
+	pr_info("[NYQ] %s put dev %s ret %d\n", __func__, dev_name(comp->dev), ret);
 }
 
 static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,

@@ -290,12 +290,16 @@ static void rpm_put_suppliers(struct device *dev)
 {
 	struct device_link *link;
 
-	list_for_each_entry_rcu(link, &dev->links.suppliers, c_node)
+	list_for_each_entry_rcu(link, &dev->links.suppliers, c_node) {
+		if (!strcmp(dev_name(dev), "14008000.ovl"))
+		dev_info(dev, "rpmactive %d linksta %d\n",
+				link->rpm_active, READ_ONCE(link->status));
 		if (link->rpm_active &&
 		    READ_ONCE(link->status) != DL_STATE_SUPPLIER_UNBIND) {
 			pm_runtime_put(link->supplier);
 			link->rpm_active = false;
 		}
+	}
 }
 
 /**
@@ -309,6 +313,9 @@ static int __rpm_callback(int (*cb)(struct device *), struct device *dev)
 	int retval, idx;
 	bool use_links = dev->power.links_count > 0;
 
+	if (!strcmp(dev_name(dev), "14008000.ovl"))
+		 dev_info(dev, "[NYQ] irq_safe %d\n", dev->power.irq_safe);
+
 	if (dev->power.irq_safe) {
 		spin_unlock(&dev->power.lock);
 	} else {
@@ -321,6 +328,8 @@ static int __rpm_callback(int (*cb)(struct device *), struct device *dev)
 		 * routine returns, so it is safe to read the status outside of
 		 * the lock.
 		 */
+		if (!strcmp(dev_name(dev), "14008000.ovl"))
+			 dev_info(dev, "[NYQ] link %d pm get cb: rt sts %d ret %d\n", use_links, dev->power.runtime_status, retval);
 		if (use_links && dev->power.runtime_status == RPM_RESUMING) {
 			idx = device_links_read_lock();
 
@@ -344,6 +353,8 @@ static int __rpm_callback(int (*cb)(struct device *), struct device *dev)
 		 *
 		 * Do that if resume fails too.
 		 */
+		if (!strcmp(dev_name(dev), "14008000.ovl"))
+			 dev_info(dev, "[NYQ] link %d pm put cb: rt sts %d ret %d\n", use_links, dev->power.runtime_status, retval);
 		if (use_links
 		    && ((dev->power.runtime_status == RPM_SUSPENDING && !retval)
 		    || (dev->power.runtime_status == RPM_RESUMING && retval))) {
@@ -422,6 +433,9 @@ static int rpm_idle(struct device *dev, int rpmflags)
 	dev->power.idle_notification = true;
 
 	callback = RPM_GET_CALLBACK(dev, runtime_idle);
+
+	if (!strcmp(dev_name(dev), "14008000.ovl"))
+		 dev_info(dev, "[NYQ] callback %p\n", callback);
 
 	if (callback)
 		retval = __rpm_callback(callback, dev);
@@ -788,6 +802,10 @@ static int rpm_resume(struct device *dev, int rpmflags)
 
 		pm_runtime_get_noresume(parent);
 
+		if (!strcmp(dev_name(dev), "14008000.ovl")) {
+			dev_info(dev, "[NYQ] %s usage_count %d parent %s\n", __func__, dev->power.usage_count, dev_name(parent));
+		}
+
 		spin_lock(&parent->power.lock);
 		/*
 		 * Resume the parent if it has runtime PM enabled and not been
@@ -968,9 +986,16 @@ int __pm_runtime_idle(struct device *dev, int rpmflags)
 	int retval;
 
 	if (rpmflags & RPM_GET_PUT) {
+
+		if (!strcmp(dev_name(dev), "14008000.ovl"))
+			 dev_info(dev, "[NYQ] %s usage_count1 %d\n", __func__, dev->power.usage_count);
+
 		if (!atomic_dec_and_test(&dev->power.usage_count))
 			return 0;
 	}
+
+	if (!strcmp(dev_name(dev), "14008000.ovl"))
+		 dev_info(dev, "[NYQ] %s usage_count2 %d\n", __func__, dev->power.usage_count);
 
 	might_sleep_if(!(rpmflags & RPM_ASYNC) && !dev->power.irq_safe);
 
@@ -1000,9 +1025,16 @@ int __pm_runtime_suspend(struct device *dev, int rpmflags)
 	int retval;
 
 	if (rpmflags & RPM_GET_PUT) {
+
+		if (!strcmp(dev_name(dev), "14008000.ovl"))
+			dev_info(dev, "[NYQ] %s usage_count1 %d\n", __func__, dev->power.usage_count);
+
 		if (!atomic_dec_and_test(&dev->power.usage_count))
 			return 0;
 	}
+
+	if (!strcmp(dev_name(dev), "14008000.ovl"))
+		dev_info(dev, "[NYQ] %s usage_count2 %d\n", __func__, dev->power.usage_count);
 
 	might_sleep_if(!(rpmflags & RPM_ASYNC) && !dev->power.irq_safe);
 
@@ -1033,8 +1065,16 @@ int __pm_runtime_resume(struct device *dev, int rpmflags)
 	might_sleep_if(!(rpmflags & RPM_ASYNC) && !dev->power.irq_safe &&
 			dev->power.runtime_status != RPM_ACTIVE);
 
+	if (!strcmp(dev_name(dev), "14008000.ovl")) {
+		dev_info(dev, "[NYQ] %s usage_count %d\n", __func__, dev->power.usage_count);
+	}
+
 	if (rpmflags & RPM_GET_PUT)
 		atomic_inc(&dev->power.usage_count);
+
+	if (!strcmp(dev_name(dev), "14008000.ovl")) {
+		dev_info(dev, "[NYQ] %s usage_count %d\n", __func__, dev->power.usage_count);
+	}
 
 	spin_lock_irqsave(&dev->power.lock, flags);
 	retval = rpm_resume(dev, rpmflags);
@@ -1058,6 +1098,11 @@ int pm_runtime_get_if_in_use(struct device *dev)
 {
 	unsigned long flags;
 	int retval;
+
+	if (!strcmp(dev_name(dev), "14008000.ovl")) {
+		dump_stack();
+		dev_info(dev, "[NYQ] %s usage_count %d\n", __func__, dev->power.usage_count);
+	}
 
 	spin_lock_irqsave(&dev->power.lock, flags);
 	retval = dev->power.disable_depth > 0 ? -EINVAL :
@@ -1211,6 +1256,12 @@ int pm_runtime_barrier(struct device *dev)
 	int retval = 0;
 
 	pm_runtime_get_noresume(dev);
+
+	if (!strcmp(dev_name(dev), "14008000.ovl")) {
+		dump_stack();
+		dev_info(dev, "[NYQ] %s usage_count %d\n", __func__, dev->power.usage_count);
+	}
+
 	spin_lock_irq(&dev->power.lock);
 
 	if (dev->power.request_pending
@@ -1317,6 +1368,11 @@ void pm_runtime_forbid(struct device *dev)
 	if (!dev->power.runtime_auto)
 		goto out;
 
+	if (!strcmp(dev_name(dev), "14008000.ovl")) {
+		dump_stack();
+		dev_info(dev, "[NYQ] %s usage_count %d\n", __func__, dev->power.usage_count);
+	}
+
 	dev->power.runtime_auto = false;
 	atomic_inc(&dev->power.usage_count);
 	rpm_resume(dev, 0);
@@ -1341,6 +1397,11 @@ void pm_runtime_allow(struct device *dev)
 	dev->power.runtime_auto = true;
 	if (atomic_dec_and_test(&dev->power.usage_count))
 		rpm_idle(dev, RPM_AUTO | RPM_ASYNC);
+
+	if (!strcmp(dev_name(dev), "14008000.ovl")) {
+		dump_stack();
+		dev_info(dev, "[NYQ] %s usage_count2 %d\n", __func__, dev->power.usage_count);
+	}
 
  out:
 	spin_unlock_irq(&dev->power.lock);
@@ -1406,6 +1467,12 @@ static void update_autosuspend(struct device *dev, int old_delay, int old_use)
 
 		/* If it used to be allowed then prevent it. */
 		if (!old_use || old_delay >= 0) {
+
+			if (!strcmp(dev_name(dev), "14008000.ovl")) {
+				dump_stack();
+				dev_info(dev, "[NYQ] %s usage_count %d\n", __func__, dev->power.usage_count);
+			}
+
 			atomic_inc(&dev->power.usage_count);
 			rpm_resume(dev, 0);
 		}
@@ -1417,6 +1484,11 @@ static void update_autosuspend(struct device *dev, int old_delay, int old_use)
 		/* If it used to be prevented then allow it. */
 		if (old_use && old_delay < 0)
 			atomic_dec(&dev->power.usage_count);
+
+		if (!strcmp(dev_name(dev), "14008000.ovl")) {
+			dump_stack();
+			dev_info(dev, "[NYQ] %s usage_count %d\n", __func__, dev->power.usage_count);
+		}
 
 		/* Maybe we can autosuspend now. */
 		rpm_idle(dev, RPM_AUTO);

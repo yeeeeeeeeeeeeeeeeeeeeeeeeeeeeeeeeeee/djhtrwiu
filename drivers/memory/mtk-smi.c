@@ -351,6 +351,8 @@ static int __maybe_unused mtk_smi_larb_resume(struct device *dev)
 	const struct mtk_smi_larb_gen *larb_gen = larb->larb_gen;
 	int ret;
 
+	dev_info(dev, "[NYQ] %s larbid %d \n", __func__, larb->larbid);
+
 	ret = mtk_smi_clk_enable(&larb->smi);
 	if (ret < 0) {
 		dev_err(dev, "Failed to enable clock(%d).\n", ret);
@@ -366,6 +368,8 @@ static int __maybe_unused mtk_smi_larb_resume(struct device *dev)
 static int __maybe_unused mtk_smi_larb_suspend(struct device *dev)
 {
 	struct mtk_smi_larb *larb = dev_get_drvdata(dev);
+
+	dev_info(dev, "[NYQ] %s larbid %d \n", __func__, larb->larbid);
 
 	mtk_smi_clk_disable(&larb->smi);
 	return 0;
