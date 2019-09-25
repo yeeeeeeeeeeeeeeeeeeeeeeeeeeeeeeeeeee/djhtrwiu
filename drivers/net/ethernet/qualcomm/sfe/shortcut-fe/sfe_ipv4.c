@@ -1053,6 +1053,32 @@ static void sfe_ipv4_gen_sync_sfe_ipv4_connection(struct sfe_ipv4 *si, struct sf
 	c->last_sync_jiffies = now_jiffies;
 }
 
+/* sfe_ipv4_sync_sfe_ipv4_connection()
+ *	Sync connection state to conntrack layer.
+ */
+static void sfe_ipv4_sync_sfe_ipv4_connection(struct sfe_ipv4 *si,
+					      struct sfe_ipv4_connection *c,
+					      sfe_sync_reason_t reason)
+{
+	struct sfe_connection_sync sis;
+	u64 now_jiffies;
+	sfe_sync_rule_callback_t sync_rule_callback;
+
+	rcu_read_lock();
+	spin_lock_bh(&si->lock);
+	sync_rule_callback = rcu_dereference(si->sync_rule_callback);
+	spin_unlock_bh(&si->lock);
+	if (sync_rule_callback) {
+		/*
+		 * Generate a sync message and then sync.
+		 */
+		now_jiffies = get_jiffies_64();
+		sfe_ipv4_gen_sync_sfe_ipv4_connection(si, c, &sis, reason, now_jiffies);
+		sync_rule_callback(&sis);
+	}
+	rcu_read_unlock();
+}
+
 /*
  * sfe_ipv4_flush_sfe_ipv4_connection()
  *	Flush a connection and free all associated resources.
@@ -1066,26 +1092,10 @@ static void sfe_ipv4_flush_sfe_ipv4_connection(struct sfe_ipv4 *si,
 					       struct sfe_ipv4_connection *c,
 					       sfe_sync_reason_t reason)
 {
-	struct sfe_connection_sync sis;
-	u64 now_jiffies;
-	sfe_sync_rule_callback_t sync_rule_callback;
-
-	rcu_read_lock();
 	spin_lock_bh(&si->lock);
 	si->connection_flushes++;
-	sync_rule_callback = rcu_dereference(si->sync_rule_callback);
 	spin_unlock_bh(&si->lock);
-
-	if (sync_rule_callback) {
-		/*
-		 * Generate a sync message and then sync.
-		 */
-		now_jiffies = get_jiffies_64();
-		sfe_ipv4_gen_sync_sfe_ipv4_connection(si, c, &sis, reason, now_jiffies);
-		sync_rule_callback(&sis);
-	}
-
-	rcu_read_unlock();
+	sfe_ipv4_sync_sfe_ipv4_connection(si, c, reason);
 
 	/*
 	 * Release our hold of the source and dest devices and free the memory
@@ -1623,6 +1633,24 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		return 0;
 	}
 
+	/* If QoS policy (e.g. Priority, DSCP) has not been resolved
+	 * yet for this flow direction then kick packet back up to go
+	 * through slow path.  The QoS policy will then be snooped and
+	 * applied at the POSTROUTING Netfilter hook.
+	 * Note: Need to sync connection state upto conntrack layer to
+	 * ensure it has the latest data for TCP window tracking.
+	 */
+	if (unlikely(!(cm->flags &
+		       SFE_IPV4_CONNECTION_MATCH_FLAG_QOS_RESOLVED))) {
+		struct sfe_ipv4_connection *c = cm->connection;
+
+		si->packets_not_forwarded++;
+		spin_unlock_bh(&si->lock);
+		sfe_ipv4_sync_sfe_ipv4_connection(si, c,
+						  SFE_SYNC_REASON_STATS);
+		return 0;
+	}
+
 	counter_cm = cm->counter_match;
 
 	/*
@@ -1780,18 +1808,6 @@ static int sfe_ipv4_recv_tcp(struct sfe_ipv4 *si, struct sk_buff *skb, struct ne
 		if (likely((s32)(max_end - counter_cm->protocol_state.tcp.max_end) >= 0)) {
 			counter_cm->protocol_state.tcp.max_end = max_end;
 		}
-	}
-
-	/* If QoS policy (e.g. Priority, DSCP) has not been resolved
-	 * yet for this flow direction then kick packet back up to go
-	 * through slow path.  The QoS policy will then be snooped and
-	 * applied at the POSTROUTING Netfilter hook.
-	 */
-	if (unlikely(!(cm->flags &
-		       SFE_IPV4_CONNECTION_MATCH_FLAG_QOS_RESOLVED))) {
-		si->packets_not_forwarded++;
-		spin_unlock_bh(&si->lock);
-		return 0;
 	}
 
 	if (IS_ENABLED(CONFIG_NET_SCH_ARL)) {
