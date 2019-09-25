@@ -61,7 +61,7 @@ static int i2c_access_workaround(struct anx7625_data *ctx,
 
 		ret = i2c_smbus_write_byte_data(client, offset, 0x00);
 		if (ret < 0)
-			DRM_DEV_ERROR(dev,
+			dev_info(dev,
 				"failed to access i2c id=%x\n:%x",
 				client->addr, offset);
 	}
@@ -79,7 +79,7 @@ static int anx7625_reg_read(struct anx7625_data *ctx,
 
 	ret = i2c_smbus_read_byte_data(client, reg_addr);
 	if (ret < 0)
-		DRM_DEV_ERROR(dev, "read i2c failed id=%x:%x\n",
+		dev_info(dev, "read i2c failed id=%x:%x\n",
 			client->addr, reg_addr);
 
 	return ret;
@@ -95,7 +95,7 @@ static int anx7625_reg_block_read(struct anx7625_data *ctx,
 
 	ret = i2c_smbus_read_i2c_block_data(client, reg_addr, len, buf);
 	if (ret < 0)
-		DRM_DEV_ERROR(dev, "read i2c block failed id=%x:%x\n",
+		dev_info(dev, "read i2c block failed id=%x:%x\n",
 			client->addr, reg_addr);
 
 	return ret;
@@ -112,7 +112,7 @@ static int anx7625_reg_write(struct anx7625_data *ctx,
 	ret = i2c_smbus_write_byte_data(client, reg_addr, reg_val);
 
 	if (ret < 0)
-		DRM_DEV_ERROR(dev, "failed to write i2c id=%x\n:%x",
+		dev_info(dev, "failed to write i2c id=%x\n:%x",
 				client->addr, reg_addr);
 
 	return ret;
@@ -175,13 +175,13 @@ static int wait_aux_op_finish(struct anx7625_data *ctx)
 			(!(val & AP_AUX_CTRL_OP_EN) || (val < 0)), 2000,
 			2000 * 150);
 	if (ret) {
-		DRM_DEV_ERROR(dev, "aux operation failed!\n");
+		dev_info(dev, "aux operation failed!\n");
 		val = -EIO;
 	} else {
 		val = anx7625_reg_read(ctx, ctx->i2c.rx_p0_client,
 				AP_AUX_CTRL_STATUS);
 		if ((val < 0) || (val & 0x0F)) {
-			DRM_DEV_ERROR(dev, "aux status %02x\n", val);
+			dev_info(dev, "aux status %02x\n", val);
 			val = -EIO;
 		}
 	}
@@ -225,7 +225,7 @@ static int sp_tx_aux_dpcdread_bytes(struct anx7625_data *ctx,
 	ret |= anx7625_write_or(ctx, ctx->i2c.rx_p0_client, AP_AUX_CTRL_STATUS,
 			AP_AUX_CTRL_OP_EN);
 	if (ret < 0) {
-		DRM_DEV_ERROR(dev, "aux enable failed.\n");
+		dev_info(dev, "aux enable failed.\n");
 		return ret;
 	}
 
@@ -233,7 +233,7 @@ static int sp_tx_aux_dpcdread_bytes(struct anx7625_data *ctx,
 
 	ret = wait_aux_op_finish(ctx);
 	if (ret < 0) {
-		DRM_DEV_ERROR(dev, "aux read failed\n");
+		dev_info(dev, "aux read failed\n");
 		return ret;
 	}
 
@@ -609,7 +609,7 @@ static int anx7625_dsi_video_timing_config(struct anx7625_data *ctx)
 		return -EINVAL;
 	}
 
-	DRM_DEV_DEBUG_DRIVER(dev, "compute M(%lu), N(%lu), divider(%d).\n",
+	dev_info(dev, "compute M(%lu), N(%lu), divider(%d).\n",
 			m, n, post_divider);
 
 	/* configure pixel clock */
@@ -781,7 +781,7 @@ static int anx7625_dsi_config(struct anx7625_data *ctx)
 	struct device *dev = &ctx->client->dev;
 	int ret;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "config dsi.\n");
+	dev_info(dev, "config dsi.\n");
 
 	/* DSC disable */
 	ret = anx7625_write_and(ctx, ctx->i2c.rx_p0_client,
@@ -801,7 +801,7 @@ static int anx7625_dsi_config(struct anx7625_data *ctx)
 		if (ret < 0)
 			DRM_ERROR("IO error : enable mipi rx failed.\n");
 		else
-			DRM_DEV_DEBUG_DRIVER(dev, "success to config DSI\n");
+			dev_info(dev, "success to config DSI\n");
 	}
 
 	return ret;
@@ -842,7 +842,7 @@ static int anx7625_dpi_config(struct anx7625_data *ctx)
 	struct device *dev = &ctx->client->dev;
 	int ret;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "config dpi\n");
+	dev_info(dev, "config dpi\n");
 
 	/* DSC disable */
 	ret = anx7625_write_and(ctx, ctx->i2c.rx_p0_client,
@@ -945,7 +945,7 @@ static void anx7625_dp_stop(struct anx7625_data *ctx)
 	struct device *dev = &ctx->client->dev;
 	int ret;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "stop dp output\n");
+	dev_info(dev, "stop dp output\n");
 
 	/*
 	 * video disable: 0x72:08 bit 7 = 0;
@@ -1007,7 +1007,7 @@ static int sp_tx_get_edid_block(struct anx7625_data *ctx)
 		return -EIO;
 	}
 
-	DRM_DEV_DEBUG_DRIVER(dev, " EDID Block = %d\n", c + 1);
+	dev_info(dev, " EDID Block = %d\n", c + 1);
 
 	if (c > 3)
 		c = 1;
@@ -1029,7 +1029,7 @@ static int edid_read(struct anx7625_data *ctx,
 
 		if (c == 1) {
 			sp_tx_rst_aux(ctx);
-			DRM_DEV_DEBUG_DRIVER(dev, "edid read failed, reset!\n");
+			dev_info(dev, "edid read failed, reset!\n");
 			cnt++;
 		} else {
 			anx7625_reg_block_read(ctx, ctx->i2c.rx_p0_client,
@@ -1077,7 +1077,7 @@ static int segments_edid_read(struct anx7625_data *ctx,
 
 		if (c == 1) {
 			ret = sp_tx_rst_aux(ctx);
-			DRM_DEV_ERROR(dev, "segment read failed, reset!\n");
+			dev_info(dev, "segment read failed, reset!\n");
 			cnt++;
 		} else {
 			ret = anx7625_reg_block_read(ctx, ctx->i2c.rx_p0_client,
@@ -1184,7 +1184,7 @@ static int sp_tx_edid_read(struct anx7625_data *ctx,
 
 	/* check edid data */
 	if (drm_edid_is_valid((struct edid *)pedid_blocks_buf) == false)
-		DRM_DEV_ERROR(dev, "WARNING! edid check failed!\n");
+		dev_info(dev, "WARNING! edid check failed!\n");
 
 	/* reset aux channel */
 	sp_tx_rst_aux(ctx);
@@ -1204,9 +1204,9 @@ static void anx7625_power_on(struct anx7625_data *ctx)
 		gpio_set_value(ctx->pdata.gpio_reset, 1);
 		usleep_range(10000, 11000);
 
-		DRM_DEV_DEBUG_DRIVER(dev, "Anx7625 power on !\n");
+		dev_info(dev, "Anx7625 power on !\n");
 	} else {
-		DRM_DEV_DEBUG_DRIVER(dev, "Anx7625 not low power mode!\n");
+		dev_info(dev, "Anx7625 not low power mode!\n");
 	}
 }
 
@@ -1219,9 +1219,9 @@ static void anx7625_power_standby(struct anx7625_data *ctx)
 		usleep_range(1000, 1100);
 		gpio_set_value(ctx->pdata.gpio_p_on, 0);
 		usleep_range(1000, 1100);
-		DRM_DEV_DEBUG_DRIVER(dev, "anx7625 power down\n");
+		dev_info(dev, "anx7625 power down\n");
 	} else {
-		DRM_DEV_DEBUG_DRIVER(dev, "anx7625 not low power mode!\n");
+		dev_info(dev, "anx7625 not low power mode!\n");
 	}
 }
 
@@ -1246,9 +1246,9 @@ static void anx7625_disable_pd_protocol(struct anx7625_data *ctx)
 	ret |= anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, 0x88, 0x00);
 
 	if (ret < 0)
-		DRM_DEV_DEBUG_DRIVER(dev, "disable PD feature failed.\n");
+		dev_info(dev, "disable PD feature failed.\n");
 	else
-		DRM_DEV_DEBUG_DRIVER(dev, "disable PD feature succeeded.\n");
+		dev_info(dev, "disable PD feature succeeded.\n");
 }
 
 #define FLASH_LOAD_STA 0x05
@@ -1272,11 +1272,11 @@ static void anx7625_power_on_init(struct anx7625_data *ctx)
 				return;
 			}
 			if ((ret & FLASH_LOAD_STA_CHK) == FLASH_LOAD_STA_CHK) {
-				DRM_DEV_DEBUG_DRIVER(dev,
+				dev_info(dev,
 					"interface initialization\n");
 
 				anx7625_disable_pd_protocol(ctx);
-				DRM_DEV_DEBUG_DRIVER(dev,
+				dev_info(dev,
 						"Firmware version %02x%02x,",
 					anx7625_reg_read(ctx,
 						ctx->i2c.rx_p0_client,
@@ -1284,7 +1284,7 @@ static void anx7625_power_on_init(struct anx7625_data *ctx)
 					anx7625_reg_read(ctx,
 						ctx->i2c.rx_p0_client,
 						OCM_FW_REVERSION));
-				DRM_DEV_DEBUG_DRIVER(dev, "Driver version %s\n",
+				dev_info(dev, "Driver version %s\n",
 						ANX7625_DRV_VERSION);
 
 				return;
@@ -1344,7 +1344,7 @@ static int anx7625_extcon_notifier_init(struct anx7625_data *ctx)
 	ret = devm_extcon_register_notifier(&ctx->client->dev, ctx->extcon,
 			EXTCON_DISP_DP, &ctx->event_nb);
 	if (ret) {
-		DRM_DEV_ERROR(dev, "failed to register notifier for DP");
+		dev_info(dev, "failed to register notifier for DP");
 		return ret;
 	}
 	return 0;
@@ -1366,14 +1366,14 @@ static int anx7625_init_gpio(struct anx7625_data *platform)
 	int ret = 0;
 	struct device *dev = &platform->client->dev;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "anx7625 init gpio\n");
+	dev_info(dev, "anx7625 init gpio\n");
 
 	if (platform->pdata.low_power_mode) {
 		/* gpio for chip power down */
 		ret = gpio_request(platform->pdata.gpio_p_on,
 			"anx7625_p_on_ctl");
 		if (ret) {
-			DRM_DEV_ERROR(dev, "failed to request gpio %d\n",
+			dev_info(dev, "failed to request gpio %d\n",
 				platform->pdata.gpio_p_on);
 			goto err0;
 		}
@@ -1381,7 +1381,7 @@ static int anx7625_init_gpio(struct anx7625_data *platform)
 		ret = gpio_request(platform->pdata.gpio_reset,
 			"anx7625_reset_n");
 		if (ret) {
-			DRM_DEV_ERROR(dev, "failed to request gpio %d\n",
+			dev_info(dev, "failed to request gpio %d\n",
 					platform->pdata.gpio_reset);
 			goto err1;
 		}
@@ -1392,7 +1392,7 @@ static int anx7625_init_gpio(struct anx7625_data *platform)
 		ret = gpio_request(platform->pdata.gpio_intr_hpd,
 			"anx7625_hpd");
 		if (ret) {
-			DRM_DEV_ERROR(dev, "failed to request gpio %d\n",
+			dev_info(dev, "failed to request gpio %d\n",
 					platform->pdata.gpio_intr_hpd);
 			goto err2;
 		}
@@ -1443,7 +1443,7 @@ static void anx7625_start_dp_work(struct anx7625_data *ctx)
 	u8 sp_tx_lane_count; /* link training lane count */
 
 	if (ctx->hpd_high_cnt >= 2) {
-		DRM_DEV_DEBUG_DRIVER(dev, "anx7625 filter useless HPD\n");
+		dev_info(dev, "anx7625 filter useless HPD\n");
 		return;
 	}
 
@@ -1463,7 +1463,7 @@ static void anx7625_start_dp_work(struct anx7625_data *ctx)
 	ret = anx7625_write_and(ctx, ctx->i2c.rx_p1_client, 0xee, 0x9f);
 
 	if (hdcp_cap == 0x01)
-		DRM_DEV_DEBUG_DRIVER(dev, "HDCP1.4\n");
+		dev_info(dev, "HDCP1.4\n");
 
 	/* try auth flag */
 	ret |= anx7625_write_or(ctx, ctx->i2c.rx_p1_client, 0xec, 0x10);
@@ -1471,7 +1471,7 @@ static void anx7625_start_dp_work(struct anx7625_data *ctx)
 	ret |= anx7625_write_or(ctx, ctx->i2c.rx_p1_client, 0xff, 0x01);
 	if (ret < 0)
 		return;
-	DRM_DEV_DEBUG_DRIVER(dev, "MAX BW=%02x, MAX Lane cnt=%02x, HDCP=%02x\n",
+	dev_info(dev, "MAX BW=%02x, MAX Lane cnt=%02x, HDCP=%02x\n",
 			(u32)sp_tx_bw,
 			(u32)sp_tx_lane_count,
 			(u32)hdcp_cap);
@@ -1480,7 +1480,7 @@ static void anx7625_start_dp_work(struct anx7625_data *ctx)
 	if (ret < 0)
 		return;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "Secure OCM version=%02x\n", ret);
+	dev_info(dev, "Secure OCM version=%02x\n", ret);
 }
 
 static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
@@ -1488,14 +1488,14 @@ static void dp_hpd_change_handler(struct anx7625_data *ctx, bool on)
 	struct device *dev = &ctx->client->dev;
 
 	/* hpd changed */
-	DRM_DEV_DEBUG_DRIVER(dev, "dp_hpd_change_default_func: %d\n",
+	dev_info(dev, "dp_hpd_change_default_func: %d\n",
 			(u32)on);
 
 	if (on == 0) {
-		DRM_DEV_DEBUG_DRIVER(dev, " HPD low\n");
+		dev_info(dev, " HPD low\n");
 		anx7625_stop_dp_work(ctx);
 	} else {
-		DRM_DEV_DEBUG_DRIVER(dev, " HPD high\n");
+		dev_info(dev, " HPD high\n");
 		anx7625_start_dp_work(ctx);
 	}
 
@@ -1508,7 +1508,7 @@ static int anx7625_hpd_change_detect(struct anx7625_data *ctx)
 	int intr_vector, status;
 	struct device *dev = &ctx->client->dev;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "power_status=%d\n",
+	dev_info(dev, "power_status=%d\n",
 		(u32)atomic_read(&ctx->power_status));
 
 	status = anx7625_reg_write(ctx, ctx->i2c.tcpc_client,
@@ -1524,7 +1524,7 @@ static int anx7625_hpd_change_detect(struct anx7625_data *ctx)
 		DRM_ERROR("IO error : access interrupt change register.\n");
 		return intr_vector;
 	}
-	DRM_DEV_DEBUG_DRIVER(dev, "0x7e:0x44=%x\n", intr_vector);
+	dev_info(dev, "0x7e:0x44=%x\n", intr_vector);
 	status = anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
 			INTERFACE_CHANGE_INT, intr_vector & (~intr_vector));
 	if (status < 0) {
@@ -1540,7 +1540,7 @@ static int anx7625_hpd_change_detect(struct anx7625_data *ctx)
 			return status;
 		}
 
-		DRM_DEV_DEBUG_DRIVER(dev, "0x7e:0x45=%x\n", status);
+		dev_info(dev, "0x7e:0x45=%x\n", status);
 		dp_hpd_change_handler(ctx, status & HPD_STATUS);
 		return 1;
 	}
@@ -1617,9 +1617,9 @@ static int anx7625_parse_dt(struct device *dev,
 	if (pdata->host_node)
 		of_node_put(pdata->host_node);
 
-	DRM_DEV_DEBUG_DRIVER(dev, "low_power_mode : %d, dsi_supported : %d\n",
+	dev_info(dev, "low_power_mode : %d, dsi_supported : %d\n",
 			pdata->low_power_mode, pdata->dsi_supported);
-	DRM_DEV_DEBUG_DRIVER(dev, "dsi_channel : %d, dsi_lanes : %d, %s node\n",
+	dev_info(dev, "dsi_channel : %d, dsi_lanes : %d, %s node\n",
 			pdata->dsi_channel, pdata->dsi_lanes,
 			(pdata->host_node == NULL) ? "not" : "has");
 
@@ -1631,7 +1631,7 @@ static int anx7625_parse_dt(struct device *dev,
 		pdata->gpio_reset =
 			of_get_named_gpio_flags(np, "anx,reset-gpio",
 			0, NULL);
-		DRM_DEV_DEBUG_DRIVER(dev, "gpio p_on : %d, reset : %d\n",
+		dev_info(dev, "gpio p_on : %d, reset : %d\n",
 			pdata->gpio_p_on, pdata->gpio_reset);
 	}
 
@@ -1639,7 +1639,7 @@ static int anx7625_parse_dt(struct device *dev,
 		of_get_named_gpio_flags(np, "anx,intr-hpd-gpio",
 		0, NULL);
 
-	DRM_DEV_DEBUG_DRIVER(dev, "gpio hpd : %d\n", pdata->gpio_intr_hpd);
+	dev_info(dev, "gpio hpd : %d\n", pdata->gpio_intr_hpd);
 
 	return 0;
 }
@@ -1675,7 +1675,7 @@ static int anx7625_get_modes(struct drm_connector *connector)
 	struct s_edid_data *p_edid = (struct s_edid_data *)ctx->slimport_edid_p;
 	struct device *dev = &ctx->client->dev;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "drm get modes\n");
+	dev_info(dev, "drm get modes\n");
 
 	if ((ctx->pdata.internal_pannel) &&
 			(ctx->pdata.low_power_mode) &&
@@ -1688,9 +1688,9 @@ static int anx7625_get_modes(struct drm_connector *connector)
 				((val & HPD_STATUS) || (val < 0)), 5000,
 				5000 * 100);
 		if (ret) {
-			DRM_DEV_ERROR(dev, "HPD status polling timeout!\n");
+			dev_info(dev, "HPD status polling timeout!\n");
 		} else {
-			DRM_DEV_DEBUG_DRIVER(dev, "HPD raise up.\n");
+			dev_info(dev, "HPD raise up.\n");
 			anx7625_reg_write(ctx, ctx->i2c.tcpc_client,
 					INTR_ALERT_1, 0xFF);
 			anx7625_reg_write(ctx, ctx->i2c.rx_p0_client,
@@ -1743,7 +1743,7 @@ anx7625_connector_mode_valid(struct drm_connector *connector,
 	struct anx7625_data *ctx = connector_to_anx7625(connector);
 	struct device *dev = &ctx->client->dev;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "drm modes valid verify\n");
+	dev_info(dev, "drm modes valid verify\n");
 
 	if (mode->clock > 300000)
 		return MODE_CLOCK_HIGH;
@@ -1766,7 +1766,7 @@ static enum drm_connector_status anx7625_detect(struct drm_connector *connector,
 	if (!(ctx->hpd_status))
 		return connector_status_disconnected;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "drm detect\n");
+	dev_info(dev, "drm detect\n");
 
 	return connector_status_connected;
 }
@@ -1791,7 +1791,7 @@ static void anx7625_attach_dsi(struct anx7625_data *ctx)
 		.node = NULL,
 	};
 
-	DRM_DEV_DEBUG_DRIVER(dev, "attach dsi\n");
+	dev_info(dev, "attach dsi\n");
 
 	host = of_find_mipi_dsi_host_by_node(ctx->pdata.host_node);
 	if (!host) {
@@ -1820,7 +1820,7 @@ static void anx7625_attach_dsi(struct anx7625_data *ctx)
 
 	ctx->dsi = dsi;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "attach dsi succeeded.\n");
+	dev_info(dev, "attach dsi succeeded.\n");
 }
 
 static void anx7625_detach_dsi(struct anx7625_data *ctx)
@@ -1837,7 +1837,7 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge)
 	int err;
 	struct device *dev = &ctx->client->dev;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "drm attach\n");
+	dev_info(dev, "drm attach\n");
 	if (!bridge->encoder) {
 		DRM_ERROR("Parent encoder object not found");
 		return -ENODEV;
@@ -1891,16 +1891,16 @@ anx7625_bridge_mode_valid(struct drm_bridge *bridge,
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
 	struct device *dev = &ctx->client->dev;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "drm mode checking\n");
+	dev_info(dev, "drm mode checking\n");
 
 	/* Max 1200p at 5.4 Ghz, one lane, pixel clock 300M */
 	if (mode->clock > 300000) {
-		DRM_DEV_DEBUG_DRIVER(dev,
+		dev_info(dev,
 				"drm mode invalid, pixelclock too high.\n");
 		return MODE_CLOCK_HIGH;
 	}
 
-	DRM_DEV_DEBUG_DRIVER(dev, "drm mode valid.\n");
+	dev_info(dev, "drm mode valid.\n");
 	return MODE_OK;
 }
 
@@ -1911,7 +1911,7 @@ static void anx7625_bridge_mode_set(struct drm_bridge *bridge,
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
 	struct device *dev = &ctx->client->dev;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "drm mode set\n");
+	dev_info(dev, "drm mode set\n");
 
 	if (WARN_ON(!atomic_read(&ctx->power_status)))
 		return;
@@ -1930,27 +1930,27 @@ static void anx7625_bridge_mode_set(struct drm_bridge *bridge,
 
 	ctx->display_timing_valid = 1;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "pixelclock(%d).\n", ctx->dt.pixelclock.min);
-	DRM_DEV_DEBUG_DRIVER(dev, "hactive(%d), hsync(%d), hfp(%d), hbp(%d)\n",
+	dev_info(dev, "pixelclock(%d).\n", ctx->dt.pixelclock.min);
+	dev_info(dev, "hactive(%d), hsync(%d), hfp(%d), hbp(%d)\n",
 			ctx->dt.hactive.min,
 			ctx->dt.hsync_len.min,
 			ctx->dt.hfront_porch.min,
 			ctx->dt.hback_porch.min);
-	DRM_DEV_DEBUG_DRIVER(dev, "vactive(%d), vsync(%d), vfp(%d), vbp(%d)\n",
+	dev_info(dev, "vactive(%d), vsync(%d), vfp(%d), vbp(%d)\n",
 			ctx->dt.vactive.min,
 			ctx->dt.vsync_len.min,
 			ctx->dt.vfront_porch.min,
 			ctx->dt.vback_porch.min);
-	DRM_DEV_DEBUG_DRIVER(dev, "hdisplay(%d),hsync_start(%d).\n",
+	dev_info(dev, "hdisplay(%d),hsync_start(%d).\n",
 			mode->hdisplay,
 			mode->hsync_start);
-	DRM_DEV_DEBUG_DRIVER(dev, "hsync_end(%d),htotal(%d).\n",
+	dev_info(dev, "hsync_end(%d),htotal(%d).\n",
 			mode->hsync_end,
 			mode->htotal);
-	DRM_DEV_DEBUG_DRIVER(dev, "vdisplay(%d),vsync_start(%d).\n",
+	dev_info(dev, "vdisplay(%d),vsync_start(%d).\n",
 			mode->vdisplay,
 			mode->vsync_start);
-	DRM_DEV_DEBUG_DRIVER(dev, "vsync_end(%d),vtotal(%d).\n",
+	dev_info(dev, "vsync_end(%d),vtotal(%d).\n",
 			mode->vsync_end,
 			mode->vtotal);
 
@@ -1963,7 +1963,7 @@ static void anx7625_bridge_enable(struct drm_bridge *bridge)
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
 	struct device *dev = &ctx->client->dev;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "drm enable\n");
+	dev_info(dev, "drm enable\n");
 
 	if (WARN_ON(!atomic_read(&ctx->power_status)))
 		return;
@@ -1983,7 +1983,7 @@ static void anx7625_bridge_disable(struct drm_bridge *bridge)
 	if (WARN_ON(!atomic_read(&ctx->power_status)))
 		return;
 
-	DRM_DEV_DEBUG_DRIVER(dev, "drm disable\n");
+	dev_info(dev, "drm disable\n");
 	mutex_lock(&ctx->lock);
 
 	anx7625_dp_stop(ctx);
@@ -2059,16 +2059,18 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	int ret = 0;
 	struct device *dev = &client->dev;
 
+	dev_info(dev, "anx7625_i2c_probe entre\n");
+
 	if (!i2c_check_functionality(client->adapter,
 				I2C_FUNC_SMBUS_I2C_BLOCK)) {
-		DRM_DEV_ERROR(dev, "anx7625's i2c bus doesn't support\n");
+		dev_info(dev, "anx7625's i2c bus doesn't support\n");
 		ret = -ENODEV;
 		goto exit;
 	}
 
 	platform = kzalloc(sizeof(struct anx7625_data), GFP_KERNEL);
 	if (!platform) {
-		DRM_DEV_ERROR(dev, "failed to allocate driver data\n");
+		dev_info(dev, "failed to allocate driver data\n");
 		ret = -ENOMEM;
 		goto exit;
 	}
@@ -2077,8 +2079,10 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 
 	/* device tree parsing function call */
 	ret = anx7625_parse_dt(&client->dev, pdata);
-	if (ret != 0)	/* if occurs error */
+	if (ret != 0)	/* if occurs error */ {
+		dev_info(dev, "anx7625_parse_dt err\n");
 		goto err0;
+	}
 
 	/* to access global platform data */
 	platform->client = client;
@@ -2090,7 +2094,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 		if (PTR_ERR(platform->extcon) == -EPROBE_DEFER)
 			goto err0;
 		if (IS_ERR(platform->extcon)) {
-			DRM_DEV_ERROR(&client->dev,
+			dev_info(&client->dev,
 					"can not get extcon device!");
 			goto err0;
 		}
@@ -2106,7 +2110,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 
 	ret = anx7625_init_gpio(platform);
 	if (ret) {
-		DRM_DEV_ERROR(dev, "failed to initialize gpio\n");
+		dev_info(dev, "failed to initialize gpio\n");
 		goto err0;
 	}
 
@@ -2114,7 +2118,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 
 	platform->workqueue = create_workqueue("anx7625_work");
 	if (platform->workqueue == NULL) {
-		DRM_DEV_ERROR(dev, "failed to create work queue\n");
+		dev_info(dev, "failed to create work queue\n");
 		ret = -ENOMEM;
 		goto err1;
 	}
@@ -2123,7 +2127,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 		platform->pdata.hpd_irq =
 			gpio_to_irq(platform->pdata.gpio_intr_hpd);
 		if (platform->pdata.hpd_irq < 0) {
-			DRM_DEV_ERROR(dev, "failed to get gpio irq\n");
+			dev_info(dev, "failed to get gpio irq\n");
 			goto err1;
 		}
 
@@ -2132,21 +2136,21 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 				IRQF_TRIGGER_FALLING | IRQF_TRIGGER_RISING
 				| IRQF_ONESHOT, "anx7625-hpd", platform);
 		if (ret < 0) {
-			DRM_DEV_ERROR(dev, "failed to request irq\n");
+			dev_info(dev, "failed to request irq\n");
 			goto err2;
 		}
 
 		ret = irq_set_irq_wake(platform->pdata.hpd_irq, 1);
 		if (ret < 0) {
-			DRM_DEV_ERROR(dev, "Request irq for hpd");
-			DRM_DEV_ERROR(dev, "interrupt wake set fail\n");
+			dev_info(dev, "Request irq for hpd");
+			dev_info(dev, "interrupt wake set fail\n");
 			goto err2;
 		}
 
 		ret = enable_irq_wake(platform->pdata.hpd_irq);
 		if (ret < 0) {
-			DRM_DEV_ERROR(dev, "Enable irq for HPD");
-			DRM_DEV_ERROR(dev, "interrupt wake enable fail\n");
+			dev_info(dev, "Enable irq for HPD");
+			dev_info(dev, "interrupt wake enable fail\n");
 			goto err2;
 		}
 	}
@@ -2169,7 +2173,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	platform->bridge.of_node = client->dev.of_node;
 	drm_bridge_add(&platform->bridge);
 
-	DRM_DEV_DEBUG_DRIVER(dev, "probe done\n");
+	dev_info(dev, "probe done\n");
 	goto exit;
 
 err3:
