@@ -141,6 +141,11 @@
 };
 
 &i2c4 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c4_pins>;
+	status = "okay";
+	clock-frequency = <100000>;
+
 	anx_bridge: anx7625@58 {
 		compatible = "analogix,anx7625";
 		reg = <0x58>;
@@ -148,14 +153,14 @@
 		pinctrl-0 = <&ps8640_pins>;
 		anx,p-on-gpio = <&pio 45 GPIO_ACTIVE_HIGH>;
 		anx,reset-gpio = <&pio 73 GPIO_ACTIVE_HIGH>;
-		anx,intr-hpd-gpio = <&pio 4 GPIO_ACTIVE_HIGH>;
 		vdd10-supply = <&pp1200_mipibrdg>;
 		vdd18-supply = <&pp1800_mipibrdg>;
 		vdd33-supply = <&vddio_mipibrdg>;
-		anx,low_power_mode = <0>;
+		anx,low_power_mode = <1>;
 		anx,dsi_supported = <1>;
 		anx,dsi_channel = <1>;
 		anx,dsi_lanes = <4>;
+		anx,internal_pannel = <1>;
 		status = "okay";
 
 		port@0 {
@@ -415,6 +420,7 @@
 		pins1 {
 			pinmux = <PINMUX_GPIO45__FUNC_GPIO45>,
 				 <PINMUX_GPIO73__FUNC_GPIO73>;
+				 output-low;
 		};
 		pins2 {
 			pinmux = <PINMUX_GPIO4__FUNC_GPIO4>;

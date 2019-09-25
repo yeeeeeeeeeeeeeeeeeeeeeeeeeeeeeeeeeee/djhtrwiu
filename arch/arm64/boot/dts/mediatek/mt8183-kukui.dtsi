@@ -778,7 +778,9 @@
 			bias-pull-up;
 		};
 		pins2 {
-			pinmux = <PINMUX_GPIO43__FUNC_DISP_PWM>;
+			pinmux = <PINMUX_GPIO43__FUNC_GPIO43>;
+			output-high;
+			bias-pull-up;
 		};
 	};
 
