@@ -151,16 +151,12 @@
 		reg = <0x58>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&ps8640_pins>;
-		anx,p-on-gpio = <&pio 45 GPIO_ACTIVE_HIGH>;
-		anx,reset-gpio = <&pio 73 GPIO_ACTIVE_HIGH>;
+		enable-gpios = <&pio 45 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 73 GPIO_ACTIVE_HIGH>;
 		vdd10-supply = <&pp1200_mipibrdg>;
 		vdd18-supply = <&pp1800_mipibrdg>;
 		vdd33-supply = <&vddio_mipibrdg>;
-		anx,low_power_mode = <1>;
-		anx,dsi_supported = <1>;
-		anx,dsi_channel = <1>;
-		anx,dsi_lanes = <4>;
-		anx,internal_pannel = <1>;
+		low_power_mode = <1>;
 		status = "okay";
 
 		port@0 {
@@ -171,8 +167,8 @@
 			};
 		};
 
-		port@1 {
-			reg = <1>;
+		port@3 {
+			reg = <3>;
 
 			ps8640_out: endpoint {
 				remote-endpoint = <&panel_in>;

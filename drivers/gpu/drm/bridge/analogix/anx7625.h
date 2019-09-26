@@ -34,7 +34,7 @@
 #define TCPC_INTERFACE_ADDR			0x58
 
 /* anx7625 clock frequency in Hz */
-#define XTAL_FRQ        (27*1000000)
+#define XTAL_FRQ        (27 * 1000000)
 
 #define  POST_DIVIDER_MIN	1
 #define  POST_DIVIDER_MAX	16
@@ -51,8 +51,8 @@
 #define PRODUCT_ID_H 0x03
 
 #define INTR_ALERT_1  0xCC
-#define INTR_SOFTWARE_INT (1<<3)
-#define INTR_RECEIVED_MSG (1<<5)
+#define INTR_SOFTWARE_INT BIT(3)
+#define INTR_RECEIVED_MSG BIT(5)
 
 #define SYSTEM_STSTUS 0x45
 #define INTERFACE_CHANGE_INT 0x44
@@ -146,6 +146,9 @@
 
 #define  I2C_ADDR_7E_FLASH_CONTROLLER  0x7E
 
+#define FLASH_LOAD_STA 0x05
+#define FLASH_LOAD_STA_CHK	BIT(7)
+
 #define  XTAL_FRQ_SEL    0x3F
 /* bit field positions */
 #define  XTAL_FRQ_SEL_POS    5
@@ -179,12 +182,12 @@
 /* bit 0&1: 3D video structure */
 /* 0x01: frame packing,  0x02:Line alternative, 0x03:Side-by-side(full) */
 #define AP_AV_STATUS 0x28
-#define AP_VIDEO_CHG (1<<2)
-#define AP_AUDIO_CHG (1<<3)
-#define AP_MIPI_MUTE (1<<4) /* 1:MIPI input mute, 0: ummute */
-#define AP_MIPI_RX_EN (1<<5) /* 1: MIPI RX input in  0: no RX in */
-#define AP_DISABLE_PD (1<<6)
-#define AP_DISABLE_DISPLAY (1<<7)
+#define AP_VIDEO_CHG  BIT(2)
+#define AP_AUDIO_CHG  BIT(3)
+#define AP_MIPI_MUTE  BIT(4) /* 1:MIPI input mute, 0: ummute */
+#define AP_MIPI_RX_EN BIT(5) /* 1: MIPI RX input in  0: no RX in */
+#define AP_DISABLE_PD BIT(6)
+#define AP_DISABLE_DISPLAY BIT(7)
 /***************************************************************/
 /* Register definition of device address 0x84 */
 #define  MIPI_PHY_CONTROL_3            0x03
@@ -265,8 +268,8 @@
 #define  MIPI_REG_FORCE_PRE_DIV_EN     3
 /* bit 2 is reserved */
 #define  MIPI_FREF_D_IND               1
-#define  REF_CLK_27000kHz    1
-#define  REF_CLK_19200kHz    0
+#define  REF_CLK_27000KHZ    1
+#define  REF_CLK_19200KHZ    0
 #define  MIPI_REG_PLL_PLL_TEST_ENABLE  0
 
 #define  MIPI_DIGITAL_PLL_18  0x3D
@@ -299,7 +302,7 @@
 /*********  ANX7625 Register End  **********/
 
 /*****************  Display *****************/
-enum AudioFs {
+enum audio_fs {
 	AUDIO_FS_441K  = 0x00,
 	AUDIO_FS_48K   = 0x02,
 	AUDIO_FS_32K   = 0x03,
@@ -309,7 +312,7 @@ enum AudioFs {
 	AUDIO_FS_192K  = 0x0e
 };
 
-enum AudioWdLen {
+enum audio_wd_len {
 	AUDIO_W_LEN_16_20MAX = 0x02,
 	AUDIO_W_LEN_18_20MAX = 0x04,
 	AUDIO_W_LEN_17_20MAX = 0x0c,
@@ -330,29 +333,34 @@ enum AudioWdLen {
 #define MAX_DPCD_BUFFER_SIZE	16
 
 #define ONE_BLOCK_SIZE      128
-#define FOUR_BLOCK_SIZE     (128*4)
+#define FOUR_BLOCK_SIZE     (128 * 4)
 
 struct s_edid_data {
 	int edid_block_num;
-	uint8_t edid_raw_data[FOUR_BLOCK_SIZE];
+	u8 edid_raw_data[FOUR_BLOCK_SIZE];
 };
 
 /*****************  Display End *****************/
 
+struct anx7625_device_node {
+	struct device_node *mipi_dsi_host_node;
+	struct device_node *mipi_dpi_host_node;
+	struct device_node *extcon_node;
+	struct device_node *internal_panel_node;
+	struct device_node *edp_node;
+};
+
 struct anx7625_platform_data {
-	int gpio_p_on;
-	int gpio_reset;
-	int gpio_intr_hpd;
+	struct gpio_desc *gpio_p_on;
+	struct gpio_desc *gpio_reset;
+	struct gpio_desc *gpio_intr_hpd;
+	struct drm_panel *panel;
 	int hpd_irq;
 	u32 low_power_mode;
 	u32 dsi_supported;
-	u32 internal_pannel;
-	u32 dsi_channel;
-	u32 dsi_lanes;
-	u32 debug_enable;
+	u32 internal_panel;
 	u32 extcon_supported;
-	struct device_node *host_node;
-	spinlock_t lock;
+	struct anx7625_device_node node;
 };
 
 struct anx7625_i2c_client {
@@ -369,7 +377,8 @@ struct anx7625_i2c_client {
 struct anx7625_data {
 	struct anx7625_platform_data pdata;
 	atomic_t power_status;
-	bool hpd_status;
+	atomic_t panel_power;
+	int hpd_status;
 	int hpd_high_cnt;
 	struct i2c_client *client;
 	struct anx7625_i2c_client i2c;
@@ -377,6 +386,7 @@ struct anx7625_data {
 	struct s_edid_data *slimport_edid_p;
 	struct work_struct work;
 	struct workqueue_struct *workqueue;
+	/* drm bridge mutex lock */
 	struct mutex lock;
 	char edid_block;
 	struct display_timing dt;
