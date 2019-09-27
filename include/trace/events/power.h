@@ -525,6 +525,41 @@ DEFINE_EVENT(dev_pm_qos_request, dev_pm_qos_remove_request,
 
 	TP_ARGS(name, type, new_value)
 );
+
+TRACE_EVENT(icc_set_bw,
+
+	TP_PROTO(const char *device_name, unsigned long dev_avg_bw, unsigned long dev_peak_bw,
+         const char *client, unsigned long avg_bw, unsigned long peak_bw),
+
+	TP_ARGS(device_name, dev_avg_bw, dev_peak_bw, client, avg_bw, peak_bw),
+
+	TP_STRUCT__entry(
+		__string(	device_name,	device_name	)
+		__field(	unsigned long,  dev_avg_bw	)
+		__field(	unsigned long,	dev_peak_bw	)
+		__string(	client,			client	)
+		__field(	unsigned long,  avg_bw	)
+		__field(	unsigned long,	peak_bw	)
+	),
+
+	TP_fast_assign(
+		__assign_str(device_name, device_name);
+        __entry->dev_avg_bw = dev_avg_bw;
+        __entry->dev_peak_bw = dev_peak_bw;
+        __assign_str(client, client);
+        __entry->avg_bw = avg_bw;
+        __entry->peak_bw = peak_bw;
+	),
+
+	TP_printk("device=%s dev_avg_bw=%lu dev_peak_bw=%lu client=%s avg_bw=%lu peak_bw=%lu",
+		__get_str(device_name),
+		__entry->dev_avg_bw,
+		__entry->dev_peak_bw,
+		__get_str(client),
+		__entry->avg_bw,
+		__entry->peak_bw)
+);
+
 #endif /* _TRACE_POWER_H */
 
 /* This part must be outside protection */

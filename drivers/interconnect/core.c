@@ -18,6 +18,7 @@
 #include <linux/slab.h>
 #include <linux/of.h>
 #include <linux/overflow.h>
+#include <trace/events/power.h>
 
 static DEFINE_IDR(icc_idr);
 static LIST_HEAD(icc_providers);
@@ -453,6 +454,8 @@ int icc_set_bw(struct icc_path *path, u32 avg_bw, u32 peak_bw)
 
 		/* aggregate requests for this node */
 		aggregate_requests(node);
+		trace_icc_set_bw(node->name, node->avg_bw, node->peak_bw,
+				dev_name(path->reqs[i].dev), path->reqs[i].avg_bw, path->reqs[i].peak_bw );
 	}
 
 	ret = apply_constraints(path);
@@ -465,6 +468,8 @@ int icc_set_bw(struct icc_path *path, u32 avg_bw, u32 peak_bw)
 			path->reqs[i].avg_bw = old_avg;
 			path->reqs[i].peak_bw = old_peak;
 			aggregate_requests(node);
+		        trace_icc_set_bw(node->name, node->avg_bw, node->peak_bw,
+				dev_name(path->reqs[i].dev), path->reqs[i].avg_bw, path->reqs[i].peak_bw );
 		}
 		apply_constraints(path);
 	}
