@@ -22,6 +22,30 @@
       "revId": "a5cf12208302b8a5dc629f2ed22a7137f816c302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "767f49e3_e4ac44f7",
+        "filename": "kernel/reboot.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-09-30T23:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99c455f8_0536131d",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 15
+      },
+      "revId": "a5cf12208302b8a5dc629f2ed22a7137f816c302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
