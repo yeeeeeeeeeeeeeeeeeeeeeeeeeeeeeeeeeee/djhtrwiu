@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99c455f8_0536131d",
+        "filename": "kernel/reboot.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-09-30T18:48:38Z",
+      "side": 1,
+      "message": "It\u0027s essentially unsafe to read or write the online mask without holding the cpu hotplug lock. Probably this whole function should be written in kernel/cpu.c and it should take into consideration the reboot_cpu or the first online cpu it finds in the online mask and then take down every other CPU and return. Maybe it would end up being similar to freeze_secondary_cpus()?",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 15
+      },
+      "revId": "a5cf12208302b8a5dc629f2ed22a7137f816c302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
