@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d66539c8_187d978b",
+        "filename": "kernel/cpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-10-01T20:28:43Z",
+      "side": 1,
+      "message": "warn?",
+      "range": {
+        "startLine": 1350,
+        "startChar": 7,
+        "endLine": 1350,
+        "endChar": 11
+      },
+      "revId": "afb668de991ba7163c5c372749094e9fb25615ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
