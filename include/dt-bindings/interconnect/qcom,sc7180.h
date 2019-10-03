@@ -53,6 +53,8 @@
 #define MASTER_QDSS_ETR				44
 #define MASTER_SDCC_2				45
 #define MASTER_UFS_MEM				46
+#define MASTER_USB3				47
+#define MASTER_EMMC				48
 #define SLAVE_EBI1				512
 #define SLAVE_IPA_CORE				513
 #define SLAVE_A1NOC_CFG				514
@@ -112,7 +114,7 @@
 #define SLAVE_TLMM_NORTH				568
 #define SLAVE_TLMM_SOUTH				569
 #define SLAVE_UFS_MEM_CFG				570
-#define SLAVE_USB3_0				571
+#define SLAVE_USB3				571
 #define SLAVE_VENUS_CFG				572
 #define SLAVE_VENUS_THROTTLE_CFG				573
 #define SLAVE_VSENSE_CTRL_CFG				574

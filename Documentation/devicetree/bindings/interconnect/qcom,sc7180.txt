@@ -10,26 +10,26 @@ RPMh resource.
 
 Required properties :
 - compatible : shall contain only one of the following:
-			"qcom,sc7180-aggre1_noc",
-			"qcom,sc7180-aggre2_noc",
-			"qcom,sc7180-camnoc_virt",
-			"qcom,sc7180-compute_noc",
-			"qcom,sc7180-config_noc",
-			"qcom,sc7180-dc_noc",
-			"qcom,sc7180-gem_noc",
-			"qcom,sc7180-ipa_virt",
-			"qcom,sc7180-mc_virt",
-			"qcom,sc7180-mmss_noc",
-			"qcom,sc7180-npu_noc",
-			"qcom,sc7180-qup_virt",
-			"qcom,sc7180-system_noc".
+			"qcom,sc7180-aggre1-noc",
+			"qcom,sc7180-aggre2-noc",
+			"qcom,sc7180-camnoc-virt",
+			"qcom,sc7180-compute-noc",
+			"qcom,sc7180-config-noc",
+			"qcom,sc7180-dc-noc",
+			"qcom,sc7180-gem-noc",
+			"qcom,sc7180-ipa-virt",
+			"qcom,sc7180-mc-virt",
+			"qcom,sc7180-mmss-noc",
+			"qcom,sc7180-npu-noc",
+			"qcom,sc7180-qup-virt",
+			"qcom,sc7180-system-noc".
 - #interconnect-cells : should contain 1
 
 Examples:
 
 apps_rsc: rsc {
 	snoc: interconnect {
-		compatible = "qcom,sc7180-system_noc";
+		compatible = "qcom,sc7180-system-noc";
 		#interconnect-cells = <1>;
 	};
 };

@@ -27,6 +27,8 @@ DEFINE_QNODE(qhm_qup_0, MASTER_QUP_0, 1, 4, 1,
 		SLAVE_A1NOC_SNOC);
 DEFINE_QNODE(xm_sdc2, MASTER_SDCC_2, 1, 8, 1,
 		SLAVE_A1NOC_SNOC);
+DEFINE_QNODE(xm_emmc, MASTER_EMMC, 1, 8, 1,
+		SLAVE_A1NOC_SNOC);
 DEFINE_QNODE(xm_ufs_mem, MASTER_UFS_MEM, 1, 8, 1,
 		SLAVE_A1NOC_SNOC);
 DEFINE_QNODE(qhm_a2noc_cfg, MASTER_A2NOC_CFG, 1, 4, 1,
@@ -40,6 +42,8 @@ DEFINE_QNODE(qxm_crypto, MASTER_CRYPTO, 1, 8, 1,
 DEFINE_QNODE(qxm_ipa, MASTER_IPA, 1, 8, 1,
 		SLAVE_A2NOC_SNOC);
 DEFINE_QNODE(xm_qdss_etr, MASTER_QDSS_ETR, 1, 8, 1,
+		SLAVE_A2NOC_SNOC);
+DEFINE_QNODE(qhm_usb3, MASTER_USB3, 1, 8, 1,
 		SLAVE_A2NOC_SNOC);
 DEFINE_QNODE(qxm_camnoc_hf0_uncomp, MASTER_CAMNOC_HF0_UNCOMP, 1, 32, 1,
 		SLAVE_CAMNOC_UNCOMP);
@@ -75,7 +79,7 @@ DEFINE_QNODE(qnm_snoc, MASTER_SNOC_CNOC, 1, 8, 51,
 		SLAVE_SNOC_CFG, SLAVE_TCSR,
 		SLAVE_TLMM_WEST, SLAVE_TLMM_NORTH,
 		SLAVE_TLMM_SOUTH, SLAVE_UFS_MEM_CFG,
-		SLAVE_USB3_0, SLAVE_VENUS_CFG,
+		SLAVE_USB3, SLAVE_VENUS_CFG,
 		SLAVE_VENUS_THROTTLE_CFG, SLAVE_VSENSE_CTRL_CFG,
 		SLAVE_SERVICE_CNOC);
 DEFINE_QNODE(xm_qdss_dap, MASTER_QDSS_DAP, 1, 8, 51,
@@ -102,7 +106,7 @@ DEFINE_QNODE(xm_qdss_dap, MASTER_QDSS_DAP, 1, 8, 51,
 		SLAVE_SNOC_CFG, SLAVE_TCSR,
 		SLAVE_TLMM_WEST, SLAVE_TLMM_NORTH,
 		SLAVE_TLMM_SOUTH, SLAVE_UFS_MEM_CFG,
-		SLAVE_USB3_0, SLAVE_VENUS_CFG,
+		SLAVE_USB3, SLAVE_VENUS_CFG,
 		SLAVE_VENUS_THROTTLE_CFG, SLAVE_VSENSE_CTRL_CFG,
 		SLAVE_SERVICE_CNOC);
 DEFINE_QNODE(qhm_cnoc_dc_noc, MASTER_CNOC_DC_NOC, 1, 4, 2,
@@ -238,7 +242,7 @@ DEFINE_QNODE(qhs_tlmm_1, SLAVE_TLMM_WEST, 1, 4, 0);
 DEFINE_QNODE(qhs_tlmm_2, SLAVE_TLMM_NORTH, 1, 4, 0);
 DEFINE_QNODE(qhs_tlmm_3, SLAVE_TLMM_SOUTH, 1, 4, 0);
 DEFINE_QNODE(qhs_ufs_mem_cfg, SLAVE_UFS_MEM_CFG, 1, 4, 0);
-DEFINE_QNODE(qhs_usb3_0, SLAVE_USB3_0, 1, 4, 0);
+DEFINE_QNODE(qhs_usb3, SLAVE_USB3, 1, 4, 0);
 DEFINE_QNODE(qhs_venus_cfg, SLAVE_VENUS_CFG, 1, 4, 0);
 DEFINE_QNODE(qhs_venus_throttle_cfg, SLAVE_VENUS_THROTTLE_CFG, 1, 4, 0);
 DEFINE_QNODE(qhs_vsense_ctrl_cfg, SLAVE_VSENSE_CTRL_CFG, 1, 4, 0);
@@ -283,19 +287,19 @@ DEFINE_QNODE(srvc_snoc, SLAVE_SERVICE_SNOC, 1, 4, 0);
 DEFINE_QNODE(xs_qdss_stm, SLAVE_QDSS_STM, 1, 4, 0);
 DEFINE_QNODE(xs_sys_tcu_cfg, SLAVE_TCU, 1, 8, 0);
 
-DEFINE_QBCM(bcm_acv, "ACV", 1, false,
+DEFINE_QBCM(bcm_acv, "ACV", false, 1,
 		&ebi);
-DEFINE_QBCM(bcm_mc0, "MC0", 1, false,
+DEFINE_QBCM(bcm_mc0, "MC0", true, 1,
 		&ebi);
-DEFINE_QBCM(bcm_sh0, "SH0", 1, false,
+DEFINE_QBCM(bcm_sh0, "SH0", true, 1,
 		&qns_llcc);
-DEFINE_QBCM(bcm_mm0, "MM0", 1, false,
+DEFINE_QBCM(bcm_mm0, "MM0", false, 1,
 		&qns_mem_noc_hf);
-DEFINE_QBCM(bcm_ce0, "CE0", 1, false,
+DEFINE_QBCM(bcm_ce0, "CE0", false, 1,
 		&qxm_crypto);
-DEFINE_QBCM(bcm_ip0, "IP0", 1, false,
+DEFINE_QBCM(bcm_ip0, "IP0", false, 1,
 		&ipa_core_slave);
-DEFINE_QBCM(bcm_cn0, "CN0", 48, false,
+DEFINE_QBCM(bcm_cn0, "CN0", true, 48,
 		&qnm_snoc, &xm_qdss_dap, &qhs_a1_noc_cfg,
 		&qhs_a2_noc_cfg, &qhs_ahb2phy0, &qhs_aop,
 		&qhs_aoss, &qhs_boot_rom, &qhs_camera_cfg,
@@ -312,47 +316,47 @@ DEFINE_QBCM(bcm_cn0, "CN0", 48, false,
 		&qhs_qm_mpu_cfg, &qhs_qup0, &qhs_qup1,
 		&qhs_security, &qhs_snoc_cfg, &qhs_tcsr,
 		&qhs_tlmm_1, &qhs_tlmm_2, &qhs_tlmm_3,
-		&qhs_ufs_mem_cfg, &qhs_usb3_0, &qhs_venus_cfg,
+		&qhs_ufs_mem_cfg, &qhs_usb3, &qhs_venus_cfg,
 		&qhs_venus_throttle_cfg, &qhs_vsense_ctrl_cfg, &srvc_cnoc);
-DEFINE_QBCM(bcm_mm1, "MM1", 8, false,
+DEFINE_QBCM(bcm_mm1, "MM1", false, 8,
 		&qxm_camnoc_hf0_uncomp, &qxm_camnoc_hf1_uncomp,
 		&qxm_camnoc_sf_uncomp, &qhm_mnoc_cfg, &qxm_mdp0,
 		&qxm_rot, &qxm_venus0, &qxm_venus_arm9);
-DEFINE_QBCM(bcm_sh2, "SH2", 1, false,
+DEFINE_QBCM(bcm_sh2, "SH2", false, 1,
 		&acm_sys_tcu);
-DEFINE_QBCM(bcm_mm2, "MM2", 1, false,
+DEFINE_QBCM(bcm_mm2, "MM2", false, 1,
 		&qns_mem_noc_sf);
-DEFINE_QBCM(bcm_qup0, "QUP0", 2, false,
+DEFINE_QBCM(bcm_qup0, "QUP0", false, 2,
 		&qup_core_master_1, &qup_core_master_2);
-DEFINE_QBCM(bcm_sh3, "SH3", 1, false,
+DEFINE_QBCM(bcm_sh3, "SH3", false, 1,
 		&qnm_cmpnoc);
-DEFINE_QBCM(bcm_sh4, "SH4", 1, false,
+DEFINE_QBCM(bcm_sh4, "SH4", false, 1,
 		&acm_apps0);
-DEFINE_QBCM(bcm_sn0, "SN0", 1, false,
+DEFINE_QBCM(bcm_sn0, "SN0", true, 1,
 		&qns_gemnoc_sf);
-DEFINE_QBCM(bcm_co0, "CO0", 1, false,
+DEFINE_QBCM(bcm_co0, "CO0", false, 1,
 		&qns_cdsp_gemnoc);
-DEFINE_QBCM(bcm_sn1, "SN1", 1, false,
+DEFINE_QBCM(bcm_sn1, "SN1", false, 1,
 		&qxs_imem);
-DEFINE_QBCM(bcm_cn1, "CN1", 7, false,
-		&qhm_qspi, &xm_sdc2, &qhs_ahb2phy2,
-		&qhs_emmc_cfg, &qhs_pdm, &qhs_qspi,
-		&qhs_sdc2);
-DEFINE_QBCM(bcm_sn2, "SN2", 2, false,
+DEFINE_QBCM(bcm_cn1, "CN1", false, 8,
+		&qhm_qspi, &xm_sdc2, &xm_emmc,
+		&qhs_ahb2phy2, &qhs_emmc_cfg,
+		&qhs_pdm, &qhs_qspi, &qhs_sdc2);
+DEFINE_QBCM(bcm_sn2, "SN2", false, 2,
 		&qxm_pimem, &qns_gemnoc_gc);
-DEFINE_QBCM(bcm_co2, "CO2", 1, false,
+DEFINE_QBCM(bcm_co2, "CO2", false, 1,
 		&qnm_npu);
-DEFINE_QBCM(bcm_sn3, "SN3", 1, false,
+DEFINE_QBCM(bcm_sn3, "SN3", false, 1,
 		&qxs_pimem);
-DEFINE_QBCM(bcm_co3, "CO3", 1, false,
+DEFINE_QBCM(bcm_co3, "CO3", false, 1,
 		&qxm_npu_dsp);
-DEFINE_QBCM(bcm_sn4, "SN4", 1, false,
+DEFINE_QBCM(bcm_sn4, "SN4", false, 1,
 		&xs_qdss_stm);
-DEFINE_QBCM(bcm_sn7, "SN7", 1, false,
+DEFINE_QBCM(bcm_sn7, "SN7", false, 1,
 		&qnm_aggre1_noc);
-DEFINE_QBCM(bcm_sn9, "SN9", 1, false,
+DEFINE_QBCM(bcm_sn9, "SN9", false, 1,
 		&qnm_aggre2_noc);
-DEFINE_QBCM(bcm_sn12, "SN12", 1, false,
+DEFINE_QBCM(bcm_sn12, "SN12", false, 1,
 		&qnm_gemnoc);
 
 static struct qcom_icc_bcm *aggre1_noc_bcms[] = {
@@ -364,6 +368,7 @@ static struct qcom_icc_node *aggre1_noc_nodes[] = {
 	[MASTER_QSPI] = &qhm_qspi,
 	[MASTER_QUP_0] = &qhm_qup_0,
 	[MASTER_SDCC_2] = &xm_sdc2,
+	[MASTER_EMMC] = &xm_emmc,
 	[MASTER_UFS_MEM] = &xm_ufs_mem,
 	[SLAVE_A1NOC_SNOC] = &qns_a1noc_snoc,
 	[SLAVE_SERVICE_A1NOC] = &srvc_aggre1_noc,
@@ -384,6 +389,7 @@ static struct qcom_icc_node *aggre2_noc_nodes[] = {
 	[MASTER_A2NOC_CFG] = &qhm_a2noc_cfg,
 	[MASTER_QDSS_BAM] = &qhm_qdss_bam,
 	[MASTER_QUP_1] = &qhm_qup_1,
+	[MASTER_USB3] = &qhm_usb3,
 	[MASTER_CRYPTO] = &qxm_crypto,
 	[MASTER_IPA] = &qxm_ipa,
 	[MASTER_QDSS_ETR] = &xm_qdss_etr,
@@ -489,7 +495,7 @@ static struct qcom_icc_node *config_noc_nodes[] = {
 	[SLAVE_TLMM_NORTH] = &qhs_tlmm_2,
 	[SLAVE_TLMM_SOUTH] = &qhs_tlmm_3,
 	[SLAVE_UFS_MEM_CFG] = &qhs_ufs_mem_cfg,
-	[SLAVE_USB3_0] = &qhs_usb3_0,
+	[SLAVE_USB3] = &qhs_usb3,
 	[SLAVE_VENUS_CFG] = &qhs_venus_cfg,
 	[SLAVE_VENUS_THROTTLE_CFG] = &qhs_venus_throttle_cfg,
 	[SLAVE_VSENSE_CTRL_CFG] = &qhs_vsense_ctrl_cfg,
@@ -793,31 +799,31 @@ static int qnoc_remove(struct platform_device *pdev)
 	return icc_provider_del(provider);
 }
 static const struct of_device_id qnoc_of_match[] = {
-	{ .compatible = "qcom,sc7180-aggre1_noc",
+	{ .compatible = "qcom,sc7180-aggre1-noc",
 	  .data = &sc7180_aggre1_noc},
-	{ .compatible = "qcom,sc7180-aggre2_noc",
+	{ .compatible = "qcom,sc7180-aggre2-noc",
 	  .data = &sc7180_aggre2_noc},
-	{ .compatible = "qcom,sc7180-camnoc_virt",
+	{ .compatible = "qcom,sc7180-camnoc-virt",
 	  .data = &sc7180_camnoc_virt},
-	{ .compatible = "qcom,sc7180-compute_noc",
+	{ .compatible = "qcom,sc7180-compute-noc",
 	  .data = &sc7180_compute_noc},
-	{ .compatible = "qcom,sc7180-config_noc",
+	{ .compatible = "qcom,sc7180-config-noc",
 	  .data = &sc7180_config_noc},
-	{ .compatible = "qcom,sc7180-dc_noc",
+	{ .compatible = "qcom,sc7180-dc-noc",
 	  .data = &sc7180_dc_noc},
-	{ .compatible = "qcom,sc7180-gem_noc",
+	{ .compatible = "qcom,sc7180-gem-noc",
 	  .data = &sc7180_gem_noc},
-	{ .compatible = "qcom,sc7180-ipa_virt",
+	{ .compatible = "qcom,sc7180-ipa-virt",
 	  .data = &sc7180_ipa_virt},
-	{ .compatible = "qcom,sc7180-mc_virt",
+	{ .compatible = "qcom,sc7180-mc-virt",
 	  .data = &sc7180_mc_virt},
-	{ .compatible = "qcom,sc7180-mmss_noc",
+	{ .compatible = "qcom,sc7180-mmss-noc",
 	  .data = &sc7180_mmss_noc},
-	{ .compatible = "qcom,sc7180-npu_noc",
+	{ .compatible = "qcom,sc7180-npu-noc",
 	  .data = &sc7180_npu_noc},
-	{ .compatible = "qcom,sc7180-qup_virt",
+	{ .compatible = "qcom,sc7180-qup-virt",
 	  .data = &sc7180_qup_virt},
-	{ .compatible = "qcom,sc7180-system_noc",
+	{ .compatible = "qcom,sc7180-system-noc",
 	  .data = &sc7180_system_noc},
 	{ },
 };
