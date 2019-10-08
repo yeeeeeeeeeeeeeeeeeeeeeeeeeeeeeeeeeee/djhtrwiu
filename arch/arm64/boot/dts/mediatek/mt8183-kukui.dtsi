@@ -337,8 +337,10 @@
 		interrupt-parent = <&pio>;
 		interrupts = <152 IRQ_TYPE_EDGE_FALLING 152 0>;
 		reg = <0x5c>;
-		pinctrl-names = "default";
+		pinctrl-names = "default", "input_pin_conf6ma", "input_pin_conf8ma";
 		pinctrl-0 = <&it6505_pins>;
+		pinctrl-1 = <&dpi_pin_conf6ma>;
+		pinctrl-2 = <&dpi_pin_conf8ma>;
 		ovdd-supply = <&mt6358_vsim2_reg>;
 		pwr18-supply = <&it6505_pp18_reg>;
 		reset-gpios = <&pio 179 1>;
@@ -561,6 +563,50 @@
 				<PINMUX_GPIO27__FUNC_DBPI_DE>,
 				<PINMUX_GPIO28__FUNC_DBPI_CK>;
 				drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+
+	dpi_pin_conf6ma: dpi_pin_conf6ma {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO13__FUNC_DBPI_D0>,
+				<PINMUX_GPIO14__FUNC_DBPI_D1>,
+				<PINMUX_GPIO15__FUNC_DBPI_D2>,
+				<PINMUX_GPIO16__FUNC_DBPI_D3>,
+				<PINMUX_GPIO17__FUNC_DBPI_D4>,
+				<PINMUX_GPIO18__FUNC_DBPI_D5>,
+				<PINMUX_GPIO19__FUNC_DBPI_D6>,
+				<PINMUX_GPIO20__FUNC_DBPI_D7>,
+				<PINMUX_GPIO21__FUNC_DBPI_D8>,
+				<PINMUX_GPIO22__FUNC_DBPI_D9>,
+				<PINMUX_GPIO23__FUNC_DBPI_D10>,
+				<PINMUX_GPIO24__FUNC_DBPI_D11>,
+				<PINMUX_GPIO25__FUNC_DBPI_HSYNC>,
+				<PINMUX_GPIO26__FUNC_DBPI_VSYNC>,
+				<PINMUX_GPIO27__FUNC_DBPI_DE>,
+				<PINMUX_GPIO28__FUNC_DBPI_CK>;
+				drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+
+	dpi_pin_conf8ma: dpi_pin_conf8ma {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO13__FUNC_DBPI_D0>,
+				<PINMUX_GPIO14__FUNC_DBPI_D1>,
+				<PINMUX_GPIO15__FUNC_DBPI_D2>,
+				<PINMUX_GPIO16__FUNC_DBPI_D3>,
+				<PINMUX_GPIO17__FUNC_DBPI_D4>,
+				<PINMUX_GPIO18__FUNC_DBPI_D5>,
+				<PINMUX_GPIO19__FUNC_DBPI_D6>,
+				<PINMUX_GPIO20__FUNC_DBPI_D7>,
+				<PINMUX_GPIO21__FUNC_DBPI_D8>,
+				<PINMUX_GPIO22__FUNC_DBPI_D9>,
+				<PINMUX_GPIO23__FUNC_DBPI_D10>,
+				<PINMUX_GPIO24__FUNC_DBPI_D11>,
+				<PINMUX_GPIO25__FUNC_DBPI_HSYNC>,
+				<PINMUX_GPIO26__FUNC_DBPI_VSYNC>,
+				<PINMUX_GPIO27__FUNC_DBPI_DE>,
+				<PINMUX_GPIO28__FUNC_DBPI_CK>;
+				drive-strength = <MTK_DRIVE_8mA>;
 		};
 	};
 
