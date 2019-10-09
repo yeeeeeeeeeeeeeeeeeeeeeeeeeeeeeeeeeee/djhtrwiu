@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5537de2a_10583e68",
+        "filename": "kernel/cpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1340,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-10-09T07:03:09Z",
+      "side": 1,
+      "message": "_cpu_down is in #ifdef CONFIG_HOTPLUG_CPU, so this segment should also be in #ifdef. I think make this to a function might be better, comparing to leave these in #ifdef and create __maybe_unused variables.\n\nWill send this as RFC v2. (Currently no one replies in v1)",
+      "range": {
+        "startLine": 1340,
+        "startChar": 1,
+        "endLine": 1340,
+        "endChar": 38
+      },
+      "revId": "afb668de991ba7163c5c372749094e9fb25615ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d66539c8_187d978b",
         "filename": "kernel/cpu.c",
         "patchSetId": 4
@@ -22,6 +45,30 @@
       "revId": "afb668de991ba7163c5c372749094e9fb25615ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b809daa_7a51d9c7",
+        "filename": "kernel/cpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2019-10-09T07:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66539c8_187d978b",
+      "range": {
+        "startLine": 1350,
+        "startChar": 7,
+        "endLine": 1350,
+        "endChar": 11
+      },
+      "revId": "afb668de991ba7163c5c372749094e9fb25615ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
