@@ -131,6 +131,15 @@ static void check_hung_task(struct task_struct *t, unsigned long timeout)
 	}
 
 	touch_nmi_watchdog();
+<<<<<<< HEAD   (8549f1 FROMLIST: sched/fair: scale quota and period without losing )
+=======
+
+	if (sysctl_hung_task_panic) {
+		show_state_filter(TASK_UNINTERRUPTIBLE);
+		hung_task_show_lock = true;
+		hung_task_call_panic = true;
+	}
+>>>>>>> BRANCH (8c1d78 ANDROID: sched/fair: add arch scaling function for max frequ)
 }
 
 /*
