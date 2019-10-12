@@ -160,8 +160,17 @@ static int tpm_class_shutdown(struct device *dev)
 	struct tpm_chip *chip = container_of(dev, struct tpm_chip, dev);
 
 	down_write(&chip->ops_sem);
+<<<<<<< HEAD   (2936c1 Merge commit 'afd8f91325141237c291b40b78e9bd116c439c53' into)
 	if (chip->flags & TPM_CHIP_FLAG_TPM2)
+=======
+	if (chip->flags & TPM_CHIP_FLAG_TPM2) {
+>>>>>>> BRANCH (e132c8 Linux 4.14.149)
 		tpm2_shutdown(chip, TPM2_SU_CLEAR);
+<<<<<<< HEAD   (2936c1 Merge commit 'afd8f91325141237c291b40b78e9bd116c439c53' into)
+=======
+		chip->ops = NULL;
+	}
+>>>>>>> BRANCH (e132c8 Linux 4.14.149)
 	chip->ops = NULL;
 	up_write(&chip->ops_sem);
 
