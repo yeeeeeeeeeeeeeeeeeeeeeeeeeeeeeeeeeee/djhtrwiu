@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2590370e_e139ffce",
+        "filename": "drivers/net/wireless/realtek/rtw88/pci.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-16T16:41:46Z",
+      "side": 1,
+      "message": "This doesn\u0027t make any sense to me. Why does this need to be a module parameter? In the commit message you said \"based on hardware capability\" of your chip, so why can\u0027t you determine that capability automatically?\n\nIf you haven\u0027t learned by now, I really detest adding CONFIG_* options and module parameters for stuff that the driver should just be able to figure out (or else have sane defaults for).",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 65
+      },
+      "revId": "22aab0b821896760c687228028bb8406366bcb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fec6f8a5_c1f06ff5",
+        "filename": "drivers/net/wireless/realtek/rtw88/pci.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-16T16:41:46Z",
+      "side": 1,
+      "message": "Huh? You can\u0027t \u0027return\u0027 and then still call WARN(). You probably wanted to flip these.",
+      "range": {
+        "startLine": 1104,
+        "startChar": 0,
+        "endLine": 1105,
+        "endChar": 32
+      },
+      "revId": "22aab0b821896760c687228028bb8406366bcb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ca44d2_914997f2",
+        "filename": "drivers/net/wireless/realtek/rtw88/pci.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2019-10-16T16:41:46Z",
+      "side": 1,
+      "message": "static void",
+      "range": {
+        "startLine": 1181,
+        "startChar": 0,
+        "endLine": 1181,
+        "endChar": 4
+      },
+      "revId": "22aab0b821896760c687228028bb8406366bcb67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
