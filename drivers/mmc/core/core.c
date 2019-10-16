@@ -1629,13 +1629,16 @@ void mmc_power_up(struct mmc_host *host, u32 ocr)
 	if (host->ios.power_mode == MMC_POWER_ON)
 		return;
 
+	dev_info(mmc_dev(host), "mmc_power_up path 1\n");
 	mmc_pwrseq_pre_power_on(host);
 
+	dev_info(mmc_dev(host), "mmc_power_up path 2\n");
 	host->ios.vdd = fls(ocr) - 1;
 	host->ios.power_mode = MMC_POWER_UP;
 	/* Set initial state and call mmc_set_ios */
 	mmc_set_initial_state(host);
 
+	dev_info(mmc_dev(host), "mmc_power_up path 3\n");
 	/* Try to set signal voltage to 3.3V but fall back to 1.8v or 1.2v */
 	if (!mmc_set_signal_voltage(host, MMC_SIGNAL_VOLTAGE_330))
 		dev_dbg(mmc_dev(host), "Initial signal voltage of 3.3v\n");
@@ -1644,6 +1647,7 @@ void mmc_power_up(struct mmc_host *host, u32 ocr)
 	else if (!mmc_set_signal_voltage(host, MMC_SIGNAL_VOLTAGE_120))
 		dev_dbg(mmc_dev(host), "Initial signal voltage of 1.2v\n");
 
+	dev_info(mmc_dev(host), "mmc_power_up path 4\n");
 	/*
 	 * This delay should be sufficient to allow the power supply
 	 * to reach the minimum voltage.
@@ -1652,11 +1656,13 @@ void mmc_power_up(struct mmc_host *host, u32 ocr)
 
 	mmc_pwrseq_post_power_on(host);
 
+	dev_info(mmc_dev(host), "mmc_power_up path 5\n");
 	host->ios.clock = host->f_init;
 
 	host->ios.power_mode = MMC_POWER_ON;
 	mmc_set_ios(host);
 
+	dev_info(mmc_dev(host), "mmc_power_up path 6 set ios\n");
 	/*
 	 * This delay must be at least 74 clock sizes, or 1 ms, or the
 	 * time required to reach a stable voltage.
