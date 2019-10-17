@@ -339,13 +339,6 @@
 	clock-frequency = <100000>;
 };
 
-&i2c8 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&i2c8_pins>;
-	status = "okay";
-	clock-frequency = <100000>;
-};
-
 &mipi_tx0 {
 	status = "okay";
 };
