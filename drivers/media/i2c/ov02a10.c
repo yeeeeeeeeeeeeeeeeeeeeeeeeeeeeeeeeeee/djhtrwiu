@@ -27,6 +27,23 @@
 /* Orientation */
 #define REG_MIRROR_FLIP_ENABLE				0x03
 
+/* Bit[7] clock HS mode enable
+ * 0: Clock continue
+ * 1: Clock HS
+ * Bit[6:2] HS VOD adjust
+ * Bit[1:0] P VHI adjust
+ */
+#define REG_HS_MODE_BLC					0x9d
+
+/* Clock non-continuous mode */
+#define CLOCK_HS_MODE					0xd6
+
+/* Bit[2:0] MIPI transmission speed select */
+#define TX_SPEED_AREA_SEL				0xa1
+
+/* 0x04 indicates that mipi clock frequency increase to 100MHz~130MHz */
+#define INCREASE_MIPI_CLOCK_TO_100_130MHZ		0x04
+
 #define REG_PAGE_SWITCH					0xfd
 #define REG_GLOBAL_EFFECTIVE				0x01
 #define REG_ENABLE					BIT(0)
@@ -93,15 +110,16 @@ struct ov02a10_mode {
 };
 
 struct ov02a10 {
+	u32			eclk_freq;
 	struct clk		*eclk;
-	u32 eclk_freq;
-
 	struct gpio_desc	*pd_gpio;
 	struct gpio_desc	*n_rst_gpio;
 	struct regulator_bulk_data supplies[OV02A10_NUM_SUPPLIES];
 
 	bool			streaming;
 	bool			upside_down;
+	bool			mipi_clock_hs_mode_enable;
+	bool			mipi_clock_freq_increase;
 
 	/*
 	 * Serialize control access, get/set format, get selection
@@ -203,7 +221,7 @@ static const struct ov02a10_reg ov02a10_1600x1200_regs[] = {
 	{0x19, 0xf1},
 	{0x29, 0x01},
 	{0xfd, 0x01},
-	{0x9d, 0xd6},
+	{0x9d, 0x16},
 	{0xa0, 0x29},
 	{0xa1, 0x03},
 	{0xad, 0x62},
@@ -426,6 +444,7 @@ static int __ov02a10_start_stream(struct ov02a10 *ov02a10)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&ov02a10->subdev);
 	const struct ov02a10_reg_list *reg_list;
+	u8 pid = 0;
 	int ret;
 
 	/* Apply default values of current mode */
@@ -452,6 +471,34 @@ static int __ov02a10_start_stream(struct ov02a10 *ov02a10)
 		if (ret < 0)
 			return ret;
 	}
+
+	/* Set clockLane to non-continuous mode */
+	if (ov02a10->mipi_clock_hs_mode_enable) {
+		ret = i2c_smbus_write_byte_data(client, REG_HS_MODE_BLC,
+						CLOCK_HS_MODE);
+		if (ret < 0)
+			return ret;
+	}
+
+	/* Increase mipi clock frequency */
+	if (ov02a10->mipi_clock_freq_increase) {
+		ret = i2c_smbus_write_byte_data(client, TX_SPEED_AREA_SEL,
+						INCREASE_MIPI_CLOCK_TO_100_130MHZ);
+		if (ret < 0)
+			return ret;
+	}
+
+	usleep_range(5000, 10000);
+
+	ret = ov02a10_read_smbus(ov02a10, REG_HS_MODE_BLC, &pid);
+	if (ret)
+		return ret;
+	dev_info(&client->dev, "P1:0x9D val is %02X\n", pid);
+
+	ret = ov02a10_read_smbus(ov02a10, TX_SPEED_AREA_SEL, &pid);
+	if (ret)
+		return ret;
+	dev_info(&client->dev, "P1:0xA1 val is %02X\n", pid);
 
 	/* Set stream on register */
 	return i2c_smbus_write_byte_data(client,
@@ -802,7 +849,7 @@ err_free_handler:
 	return ret;
 }
 
-static int ov02a10_check_hwcfg(struct device *dev)
+static int ov02a10_check_hwcfg(struct device *dev, bool mipi_clock_hs_mode_enable)
 {
 	struct fwnode_handle *ep;
 	struct fwnode_handle *fwnode = dev_fwnode(dev);
@@ -823,6 +870,10 @@ static int ov02a10_check_hwcfg(struct device *dev)
 	fwnode_handle_put(ep);
 	if (ret)
 		return ret;
+
+	/* Optional indication of mipi clock lane mode */
+	if (fwnode_property_present(ep, "clock-noncontinuous"))
+		mipi_clock_hs_mode_enable = true;
 
 	if (!bus_cfg.nr_of_link_frequencies) {
 		dev_err(dev, "no link frequencies defined");
@@ -884,12 +935,13 @@ static int ov02a10_probe(struct i2c_client *client)
 	struct device *dev = &client->dev;
 	struct ov02a10 *ov02a10;
 	unsigned int rotation;
+	unsigned int clockLane_freq_increase;
 	unsigned int i;
 	int ret;
 
-	dev_info(dev, "ov02a10 probe aaaa++\n");
+	dev_info(dev, "ov02a10 probe ++\n");
 
-	ret = ov02a10_check_hwcfg(dev);
+	ret = ov02a10_check_hwcfg(dev, ov02a10->mipi_clock_hs_mode_enable);
 	if (ret) {
 		dev_err(dev, "failed to check HW configuration: %d",
 			ret);
@@ -917,6 +969,24 @@ static int ov02a10_probe(struct i2c_client *client)
 		default:
 			dev_warn(dev, "%u degrees rotation is not supported, ignoring...\n",
 				 rotation);
+		}
+	}
+
+	/* Optional increase of mipi clock frequency */
+	ret = fwnode_property_read_u32(dev_fwnode(dev),
+				       "ovti,mipi_clk_freq_range_100_130mhz",
+				       &clockLane_freq_increase);
+	if (!ret) {
+		switch (clockLane_freq_increase) {
+		case 0:
+			ov02a10->mipi_clock_freq_increase = false;
+			break;
+		case 1:
+			ov02a10->mipi_clock_freq_increase = true;
+			break;
+		default:
+			dev_warn(dev, "%u mipi_clock_freq_increase not supported, ignoring...\n",
+				 clockLane_freq_increase);
 		}
 	}
 
