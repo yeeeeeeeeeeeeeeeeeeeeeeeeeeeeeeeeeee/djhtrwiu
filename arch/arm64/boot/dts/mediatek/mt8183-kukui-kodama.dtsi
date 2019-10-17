@@ -128,6 +128,7 @@
 		clock-names = "eclk", "freq_mux";
 		clock-frequency = <24000000>;
 		rotation = <180>;
+		ovti,mipi_clk_freq_range_100_130mhz = <1>;
 
 		assigned-clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
 				  <&topckgen CLK_TOP_UNIVP_192M_D8>;
