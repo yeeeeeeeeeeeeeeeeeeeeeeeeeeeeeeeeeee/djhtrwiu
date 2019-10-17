@@ -131,6 +131,15 @@ static void check_hung_task(struct task_struct *t, unsigned long timeout)
 	}
 
 	touch_nmi_watchdog();
+<<<<<<< HEAD   (ca4894 LAKITU: merge-v4.14.147 from branch/tag: v4.14.147 into bran)
+=======
+
+	if (sysctl_hung_task_panic) {
+		show_state_filter(TASK_UNINTERRUPTIBLE);
+		hung_task_show_lock = true;
+		hung_task_call_panic = true;
+	}
+>>>>>>> BRANCH (e84b77 ANDROID: sched: Unconditionally honor sync flag for energy-a)
 }
 
 /*
