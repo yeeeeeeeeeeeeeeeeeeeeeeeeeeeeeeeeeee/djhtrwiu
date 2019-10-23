@@ -185,6 +185,8 @@ static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 
+	DRM_DEBUG_DRIVER("%s\n", __func__);
+
 	mtk_ddp_comp_enable_vblank(comp, &mtk_crtc->base);
 
 	return 0;
@@ -194,6 +196,8 @@ static void mtk_drm_crtc_disable_vblank(struct drm_crtc *crtc)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
+
+	DRM_DEBUG_DRIVER("%s\n", __func__);
 
 	mtk_ddp_comp_disable_vblank(comp);
 }
@@ -252,7 +256,7 @@ static void ddp_cmdq_cb(struct cmdq_cb_data data)
 	struct drm_crtc *crtc = crtc_state->crtc;
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
+	DRM_DEBUG_DRIVER("%s [CRTC:%d:%s]\n", __func__, crtc->base.id, crtc->name);
 
 	if (mtk_crtc->pending_needs_vblank) {
 		/* cmdq_vblank_event must be read after cmdq_needs_event */
@@ -465,6 +469,8 @@ void mtk_drm_crtc_cursor_update(struct drm_crtc *crtc, struct drm_plane *plane,
 	if (!mtk_crtc->enabled)
 		return;
 
+	DRM_DEBUG_DRIVER("%s CRTC:%d\n", __func__, crtc->base.id);
+
 	mutex_lock(&priv->hw_lock);
 	if (IS_ENABLED(CONFIG_MTK_CMDQ) && mtk_crtc->cmdq_client) {
 		struct mtk_crtc_state *mtk_crtc_state =
@@ -518,7 +524,7 @@ void mtk_drm_crtc_plane_update(struct drm_crtc *crtc, struct drm_plane *plane,
 	unsigned int local_layer;
 	unsigned int plane_index = plane - mtk_crtc->planes;
 
-	DRM_DEBUG_DRIVER("%s\n", __func__);
+	DRM_DEBUG_DRIVER("%s CRTC:%d\n", __func__, crtc->base.id);
 	if (mtk_crtc->cmdq_client) {
 		if (plane_index >= comp_layer_nr) {
 			comp = mtk_crtc->ddp_comp[1];
@@ -538,7 +544,7 @@ static void mtk_drm_crtc_atomic_enable(struct drm_crtc *crtc,
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 	int ret;
 
-	DRM_DEBUG_DRIVER("%s %d\n", __func__, crtc->base.id);
+	DRM_DEBUG_DRIVER("%s CRTC:%d\n", __func__, crtc->base.id);
 
 	ret = pm_runtime_get_sync(comp->dev);
 	if (ret < 0)
@@ -625,6 +631,9 @@ static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
 						     PAGE_SIZE);
 		cmdq_pkt_clear_event(state->cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_pkt_wfe(state->cmdq_handle, mtk_crtc->cmdq_event);
+
+		DRM_DEBUG_DRIVER("[CRTC:%u] clear and wait event %d\n", crtc->base.id,
+				mtk_crtc->cmdq_event);
 	}
 }
 
@@ -641,15 +650,18 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 	unsigned int pending_planes = 0;
 	int i;
 
-	DRM_DEBUG_DRIVER("[CRTC:%u] [STATE:%p(%p)->%p(%p)]\n", crtc->base.id,
+	DRM_DEBUG_DRIVER("[CRTC:%u] [STATE:%p(%p)->%p]\n", crtc->base.id,
 			 old_crtc_state, old_crtc_state->state,
-			 crtc_state, crtc_state->state);
+			 crtc_state);
 
 	if (IS_ENABLED(CONFIG_MTK_CMDQ) && mtk_crtc->cmdq_client) {
 		drm_atomic_state_get(old_atomic_state);
 		cb_data = kmalloc(sizeof(*cb_data), GFP_KERNEL);
 		cb_data->state = old_crtc_state;
 		cb_data->cmdq_handle = cmdq_handle;
+
+		DRM_DEBUG_DRIVER("[CRTC:%u] flush timeout_ms %d cmdq_handle %p cb_data %p\n",
+			crtc->base.id, mtk_crtc->cmdq_client->timeout_ms, cmdq_handle, cb_data);
 		cmdq_pkt_flush_async(cmdq_handle, ddp_cmdq_cb, cb_data);
 
 		return;
@@ -838,7 +850,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 	if (IS_ENABLED(CONFIG_MTK_CMDQ)) {
 		mtk_crtc->cmdq_client = cmdq_mbox_create(dev,
-				drm_crtc_index(&mtk_crtc->base), 2000);
+				drm_crtc_index(&mtk_crtc->base), 50);
 		of_property_read_u32_index(dev->of_node, "mediatek,gce-events",
 					   drm_crtc_index(&mtk_crtc->base),
 					   &mtk_crtc->cmdq_event);

@@ -198,6 +198,9 @@ static void mtk_atomic_complete(struct drm_device *drm,
 				struct drm_atomic_state *state)
 {
 	struct mtk_drm_private *private = drm->dev_private;
+
+	DRM_DEBUG_DRIVER("%s\n", __func__);
+
 	mtk_atomic_wait_for_fences(state);
 	/*
 	 * Mediatek drm supports runtime PM, so plane registers cannot be

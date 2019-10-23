@@ -91,6 +91,8 @@ static int mtk_plane_cursor_update(struct drm_plane *plane,
 			plane->helper_private;
 	int ret;
 
+	DRM_DEBUG_DRIVER("%s CRTC:%d\n", __func__, crtc->base.id);
+
 	plane_state = plane->funcs->atomic_duplicate_state(plane);
 
 	plane_state->crtc_x = crtc_x;
@@ -188,8 +190,10 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	unsigned int pitch, format;
 	dma_addr_t addr;
 
-	if (!crtc || WARN_ON(!fb))
+	if (!crtc || WARN_ON(!fb)) {
+		DRM_DEBUG_DRIVER("%s CRTC:%p fb %p\n", __func__, crtc, fb);
 		return;
+	}
 
 	gem = fb->obj[0];
 	mtk_gem = to_mtk_gem_obj(gem);
