@@ -127,6 +127,20 @@ static void mtk_fd_hw_job_finish(struct mtk_fd_dev *fd,
 {
 	struct mtk_fd_ctx *ctx;
 	struct vb2_v4l2_buffer *src_vbuf = NULL, *dst_vbuf = NULL;
+	unsigned long flags;
+
+	spin_lock_irqsave(&fd->job_finish_lock, flags);
+
+	if (completion_done(&fd->fd_job_finished)) {
+		spin_unlock_irqrestore(&fd->job_finish_lock, flags);
+		return;
+	}
+	complete_all(&fd->fd_job_finished);
+
+	spin_unlock_irqrestore(&fd->job_finish_lock, flags);
+
+	pm_runtime_put(fd->dev);
+	cancel_delayed_work(&fd->job_timeout_work);
 
 	ctx = v4l2_m2m_get_curr_priv(fd->m2m_dev);
 	src_vbuf = v4l2_m2m_src_buf_remove(ctx->fh.m2m_ctx);
@@ -154,7 +168,6 @@ static void mtk_fd_ipi_handler(void *data, unsigned int len, void *priv)
 		if (fd_ack->ret_code) {
 			dev_err(dev, "ipi ret: %d, message: %d\n",
 				fd_ack->ret_code, fd_ack->ret_msg);
-			pm_runtime_put((fd->dev));
 			mtk_fd_hw_job_finish(fd, VB2_BUF_STATE_ERROR);
 		}
 		return;
@@ -206,9 +219,9 @@ static void mtk_fd_hw_disconnect(struct mtk_fd_dev *fd)
 	if (fd->fd_stream_count == 0) {
 		if (!IS_ERR(fd->rs_dma_buf))
 			mtk_fd_free_dma_handle(fd);
-
-		rproc_shutdown(fd->rproc_handle);
 	}
+
+	rproc_shutdown(fd->rproc_handle);
 }
 
 static int mtk_fd_hw_job_exec(struct mtk_fd_dev *fd,
@@ -219,13 +232,15 @@ static int mtk_fd_hw_job_exec(struct mtk_fd_dev *fd,
 
 	pm_runtime_get_sync((fd->dev));
 
-	reinit_completion(&fd->fd_irq_done);
+	reinit_completion(&fd->fd_job_finished);
+	schedule_delayed_work(&fd->job_timeout_work,
+			      msecs_to_jiffies(MTK_FD_JOB_TIMEOUT));
+
 	fd_ipi_msg.cmd_id = MTK_FD_IPI_CMD_ENQUEUE;
 	memcpy(&fd_ipi_msg.fd_enq_param, fd_param, sizeof(struct fd_enq_param));
 	ret = scp_ipi_send(fd->scp_pdev, SCP_IPI_FD_CMD, &fd_ipi_msg,
 			   sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_TIMEOUT);
 	if (ret) {
-		pm_runtime_put((fd->dev));
 		mtk_fd_hw_job_finish(fd, VB2_BUF_STATE_ERROR);
 		return ret;
 	}
@@ -343,20 +358,34 @@ static int mtk_fd_vb2_start_streaming(struct vb2_queue *vq, unsigned int count)
 		return 0;
 }
 
+static void mtk_fd_reset_hw(struct mtk_fd_dev *fd)
+{
+	struct ipi_message fd_ipi_msg;
+
+	fd_ipi_msg.cmd_id = MTK_FD_IPI_CMD_RESET;
+	if (scp_ipi_send(fd->scp_pdev, SCP_IPI_FD_CMD, &fd_ipi_msg,
+			 sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_TIMEOUT))
+		dev_err(fd->dev, "FD Reset HW error\n");
+}
+
+static void mtk_fd_job_timeout_work(struct work_struct *work)
+{
+	struct mtk_fd_dev *fd =
+		container_of(work, struct mtk_fd_dev, job_timeout_work.work);
+
+	dev_err(fd->dev, "FD Job timeout!");
+	mtk_fd_reset_hw(fd);
+	mtk_fd_hw_job_finish(fd, VB2_BUF_STATE_ERROR);
+}
+
 static int mtk_fd_job_abort(struct mtk_fd_dev *fd)
 {
 	u32 ret;
 
-	ret = wait_for_completion_timeout(&fd->fd_irq_done,
+	ret = wait_for_completion_timeout(&fd->fd_job_finished,
 					  msecs_to_jiffies(MTK_FD_HW_TIMEOUT));
-	/* Reset FD HW */
 	if (!ret) {
-		struct ipi_message fd_ipi_msg;
-
-		fd_ipi_msg.cmd_id = MTK_FD_IPI_CMD_RESET;
-		if (scp_ipi_send(fd->scp_pdev, SCP_IPI_FD_CMD, &fd_ipi_msg,
-				 sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_TIMEOUT))
-			dev_err(fd->dev, "FD Reset HW error\n");
+		mtk_fd_reset_hw(fd);
 		return -ETIMEDOUT;
 	}
 	return 0;
@@ -974,9 +1003,7 @@ static irqreturn_t mtk_fd_irq(int irq, void *data)
 	fd->output->number = readl(fd->fd_base + MTK_FD_REG_OFFSET_RESULT);
 	dev_dbg(fd->dev, "mtk_fd_face_num:%d\n", fd->output->number);
 
-	pm_runtime_put((fd->dev));
 	mtk_fd_hw_job_finish(fd, VB2_BUF_STATE_DONE);
-	complete_all(&fd->fd_irq_done);
 	return IRQ_HANDLED;
 }
 
@@ -1094,7 +1121,9 @@ static int mtk_fd_probe(struct platform_device *pdev)
 	}
 
 	mutex_init(&fd->vfd_lock);
-	init_completion(&fd->fd_irq_done);
+	init_completion(&fd->fd_job_finished);
+	INIT_DELAYED_WORK(&fd->job_timeout_work, mtk_fd_job_timeout_work);
+	spin_lock_init(&fd->job_finish_lock);
 	pm_runtime_enable(dev);
 
 	ret = mtk_fd_dev_v4l2_init(fd);

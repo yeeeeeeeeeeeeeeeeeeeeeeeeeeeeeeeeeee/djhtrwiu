@@ -50,6 +50,7 @@
 #define MTK_FD_SCALE_ARR_NUM			15
 
 #define MTK_FD_HW_TIMEOUT			1000
+#define MTK_FD_JOB_TIMEOUT			2000
 
 enum face_angle {
 	MTK_FD_FACE_FRONT,
@@ -132,7 +133,9 @@ struct mtk_fd_dev {
 	void *scp_mem_virt_addr;
 
 	u32 fd_stream_count;
-	struct completion fd_irq_done;
+	struct completion fd_job_finished;
+	struct delayed_work job_timeout_work;
+	spinlock_t job_finish_lock;
 };
 
 struct mtk_fd_ctx {
