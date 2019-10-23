@@ -14,6 +14,7 @@
 #include <linux/remoteproc/mtk_scp.h>
 #include <linux/platform_device.h>
 #include <linux/pm_runtime.h>
+#include <linux/random.h>
 #include <linux/remoteproc.h>
 #include <media/videobuf2-dma-contig.h>
 #include <media/videobuf2-v4l2.h>
@@ -227,6 +228,7 @@ static int mtk_fd_hw_job_exec(struct mtk_fd_dev *fd,
 {
 	struct ipi_message fd_ipi_msg;
 	int ret;
+	int x;
 
 	pm_runtime_get_sync((fd->dev));
 
@@ -236,11 +238,18 @@ static int mtk_fd_hw_job_exec(struct mtk_fd_dev *fd,
 
 	fd_ipi_msg.cmd_id = MTK_FD_IPI_CMD_ENQUEUE;
 	memcpy(&fd_ipi_msg.fd_enq_param, fd_param, sizeof(struct fd_enq_param));
-	ret = scp_ipi_send(fd->scp_pdev, SCP_IPI_FD_CMD, &fd_ipi_msg,
-			   sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_TIMEOUT);
-	if (ret) {
-		mtk_fd_hw_done(fd, VB2_BUF_STATE_ERROR);
-		return ret;
+	/* Randomly forget to send */
+	get_random_bytes(&x, sizeof(x));
+	dev_info(fd->dev, "Sending SCP_IPI_FD_CMD");
+	if (x % 100) {
+		ret = scp_ipi_send(fd->scp_pdev, SCP_IPI_FD_CMD, &fd_ipi_msg,
+				   sizeof(fd_ipi_msg), MTK_FD_IPI_SEND_TIMEOUT);
+		if (ret) {
+			mtk_fd_hw_done(fd, VB2_BUF_STATE_ERROR);
+			return ret;
+		}
+	} else {
+		dev_err(fd->dev, "FD request dropped.");
 	}
 	return 0;
 }
