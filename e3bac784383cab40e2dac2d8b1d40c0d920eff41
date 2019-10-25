@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7afd9df_a3bef504",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-10-25T04:27:19Z",
+      "side": 1,
+      "message": "you need to retrofit the current activity (you can do in a previous CL).\nLook at generating code through macros if necessary.",
+      "revId": "e3bac784383cab40e2dac2d8b1d40c0d920eff41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f584e35_6f09e979",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-10-25T04:27:19Z",
+      "side": 1,
+      "message": "Given we don\u0027t have channel anymore, it is not necessary to call _push_data() anymore.",
+      "revId": "e3bac784383cab40e2dac2d8b1d40c0d920eff41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf8f8b5a_788bc854",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-10-25T04:27:19Z",
+      "side": 1,
+      "message": "what about the other activities?",
+      "revId": "e3bac784383cab40e2dac2d8b1d40c0d920eff41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7c1fcc1_aebc7b31",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-10-25T04:27:19Z",
+      "side": 1,
+      "message": "IIO_COUNT is deprecated [https://lwn.net/ml/linux-arm-kernel/cover.1554184734.git.vilhelm.gray@gmail.com/], let\u0027s not use it anymore.\n\nBeside, isn\u0027t the push event enough to convey the change?",
+      "revId": "e3bac784383cab40e2dac2d8b1d40c0d920eff41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
