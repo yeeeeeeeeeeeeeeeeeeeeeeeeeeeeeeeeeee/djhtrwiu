@@ -466,6 +466,7 @@ static int __maybe_unused mtu3_suspend(struct device *dev)
 	ssusb_host_disable(ssusb, true);
 	ssusb_phy_power_off(ssusb);
 	ssusb_clks_disable(ssusb);
+	mdelay(10);
 	ssusb_wakeup_set(ssusb, true);
 
 	return 0;
