@@ -16,6 +16,24 @@
       "revId": "08cd03602bc6b7d3e263d54dd7a63571101ec5e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3ad726b_bdb32518",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2019-10-25T02:44:07Z",
+      "side": 1,
+      "message": "Done in the patch that adds this member.",
+      "parentUuid": "115ccfc0_7f251d72",
+      "revId": "08cd03602bc6b7d3e263d54dd7a63571101ec5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
