@@ -1863,26 +1863,16 @@ static int go2001_enc_s_crop(struct file *file, void *fh,
 
 	fmt = ctx->src_fmt;
 
-	aligned_w = round_up(c->c.width, fmt->h_align);
-	aligned_h = round_up(c->c.height, fmt->v_align);
-
-	if (finfo->width != c->c.width || finfo->height != c->c.height) {
-		go2001_dbg(ctx->gdev, 1,
-				"Adjusted crop from (%d, %d) to (%d, %d)\n",
-				c->c.width, c->c.height, aligned_w, aligned_h);
-	}
-
-	if (c->c.left != 0 || c->c.top != 0 || aligned_w > finfo->coded_width
-			|| aligned_h > finfo->coded_height) {
-		go2001_err(ctx->gdev, "Invalid crop (%d, %d) -> (%u, %u) "
-					"for coded size %ux%u\n",
-				c->c.left, c->c.top, aligned_w, aligned_h,
-				finfo->coded_width, finfo->coded_height);
+	if (c->c.left != 0 || c->c.top != 0 || c->c.width > finfo->coded_width
+			|| c->c.height > finfo->coded_height) {
+		go2001_err(ctx->gdev, "Invalid crop (%d, %d) -> (%u, %u) for coded size %ux%u\n",
+			c->c.left, c->c.top, c->c.width,
+			c->c.height, finfo->coded_width, finfo->coded_height);
 		return -EINVAL;
 	}
 
-	finfo->width = aligned_w;
-	finfo->height = aligned_h;
+	finfo->width = c->c.width;
+	finfo->height = c->c.height;
 	go2001_dbg(ctx->gdev, 2, "Visible size set to %ux%u\n",
 			finfo->width, finfo->height);
 	return 0;
@@ -2655,4 +2645,3 @@ MODULE_DESCRIPTION("GO2001 PCI-E codec driver");
 MODULE_AUTHOR("Pawel Osciak <posciak@chromium.org>");
 MODULE_LICENSE("GPL v2");
 MODULE_DEVICE_TABLE(pci, go2001_pci_tbl);
-
