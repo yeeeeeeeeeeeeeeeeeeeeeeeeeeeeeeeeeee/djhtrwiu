@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3dfcf52f_b40b0e23",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2019-10-30T08:26:01Z",
+      "side": 1,
+      "message": "Could you explain more? I don\u0027t understand what you meant. Thanks.",
+      "parentUuid": "d7afd9df_a3bef504",
+      "revId": "e3bac784383cab40e2dac2d8b1d40c0d920eff41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f584e35_6f09e979",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e3bac784383cab40e2dac2d8b1d40c0d920eff41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1ef7a55_85a6741b",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2019-10-30T08:26:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f584e35_6f09e979",
+      "revId": "e3bac784383cab40e2dac2d8b1d40c0d920eff41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7628911b_63b9c0f0",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2019-10-30T08:26:01Z",
+      "side": 1,
+      "message": "I think we can add other activities later if we need it.",
+      "parentUuid": "bf8f8b5a_788bc854",
+      "revId": "e3bac784383cab40e2dac2d8b1d40c0d920eff41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e7c1fcc1_aebc7b31",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2019-10-25T04:27:19Z",
       "side": 1,
       "message": "IIO_COUNT is deprecated [https://lwn.net/ml/linux-arm-kernel/cover.1554184734.git.vilhelm.gray@gmail.com/], let\u0027s not use it anymore.\n\nBeside, isn\u0027t the push event enough to convey the change?",
+      "revId": "e3bac784383cab40e2dac2d8b1d40c0d920eff41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc703db2_b2ad728a",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1002686
+      },
+      "writtenOn": "2019-10-30T08:26:01Z",
+      "side": 1,
+      "message": "You\u0027re right. We don\u0027t need this channel.",
+      "parentUuid": "e7c1fcc1_aebc7b31",
       "revId": "e3bac784383cab40e2dac2d8b1d40c0d920eff41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
