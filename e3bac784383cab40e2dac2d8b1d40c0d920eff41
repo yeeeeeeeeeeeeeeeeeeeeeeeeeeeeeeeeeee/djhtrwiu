@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "c7db4ec7_09e9e1b3",
+        "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2019-10-30T21:25:06Z",
+      "side": 1,
+      "message": "activity can also be MOTIONSENSE_ACTIVITY_SIG_MOTION see enum motionsensor_activity()\nMOTIONSENSE_ACTIVITY_ORIENTATION is not properly implemented, just print an error message if it occurs.",
+      "parentUuid": "3dfcf52f_b40b0e23",
+      "revId": "e3bac784383cab40e2dac2d8b1d40c0d920eff41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f584e35_6f09e979",
         "filename": "drivers/iio/common/cros_ec_sensors/cros_ec_activity.c",
         "patchSetId": 1
