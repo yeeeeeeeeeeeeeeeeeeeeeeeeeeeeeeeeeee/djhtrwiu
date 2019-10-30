@@ -22,6 +22,7 @@
 
 #include "mtk_cam.h"
 #include "mtk_cam-hw.h"
+#include "mtk_cam-regs.h"
 
 #define R_IMGO		BIT(0)
 #define R_RRZO		BIT(1)
@@ -102,29 +103,77 @@ static void mtk_cam_dev_job_done(struct mtk_cam_dev *cam,
 
 void mtk_cam_dev_dequeue_frame(struct mtk_cam_dev *cam,
 			       unsigned int node_id, unsigned int frame_seq_no,
-			       int vb2_index)
+			       int seq_no)
 {
 	struct device *dev = cam->dev;
+	struct mtk_isp_p1_device *p1_dev = dev_get_drvdata(dev);
 	struct mtk_cam_video_device *node = &cam->vdev_nodes[node_id];
 	struct mtk_cam_dev_buffer *buf, *buf_prev;
 	struct vb2_buffer *vb;
 	unsigned long flags;
+	unsigned int fbc_cnt;
 
 	if (!cam->vdev_nodes[node_id].enabled || !cam->streaming)
 		return;
 
+	/*
+	 * This is a specail case for non-request meta buffer.
+	 * The ISP ISR function may be blocked due to other ISR issue.
+	 * If the FBC count of ring buffer is 0, it means driver
+	 * doesn't dequeue the output meta buffers from HW to
+	 * user space per frame. In order to avoid deadlock between
+	 * user space & kernel driver, need to return all
+	 * buffers to user space if the FBC count is 0.
+	 */
+	if (node_id == MTK_CAM_P1_META_OUT_0)
+		fbc_cnt = readl(p1_dev->regs + REG_AAO_FBC_STATUS) & 0x7F;
+	else
+		fbc_cnt = readl(p1_dev->regs + REG_AFO_FBC_STATUS) & 0x7F;
+
+	if (!fbc_cnt) {
+		dev_warn(dev, "node:%d seq:%d ring buffers are overdue\n",
+			 node_id, seq_no);
+
+		/* Return all buffers with done state */
+		spin_lock_irqsave(&node->buf_list_lock, flags);
+		list_for_each_entry_safe(buf, buf_prev, &node->buf_list, list) {
+			vb = &buf->vbb.vb2_buf;
+			if (vb->vb2_queue->uses_requests)
+				continue;
+			dev_dbg(dev, "%s:%d:%d:%d", __func__, node_id, seq_no,
+				buf->vbb.vb2_buf.index);
+			vb->timestamp = ktime_get_boot_ns();
+			/* AFO seq. num usage */
+			buf->vbb.sequence = frame_seq_no;
+			list_del(&buf->list);
+			vb2_buffer_done(vb, VB2_BUF_STATE_DONE);
+		}
+		spin_unlock_irqrestore(&node->buf_list_lock, flags);
+	}
+
 	spin_lock_irqsave(&node->buf_list_lock, flags);
 	list_for_each_entry_safe(buf, buf_prev, &node->buf_list, list) {
 		vb = &buf->vbb.vb2_buf;
-		if (!vb->vb2_queue->uses_requests &&
-		    vb->index == vb2_index) {
-			dev_dbg(dev, "%s:%d:%d", __func__, node_id, vb2_index);
+		if (vb->vb2_queue->uses_requests || buf->seq_no > seq_no)
+			continue;
+
+		if (buf->seq_no == seq_no) {
+			dev_dbg(dev, "%s:%d:%d:%d", __func__, node_id, seq_no,
+				buf->vbb.vb2_buf.index);
 			vb->timestamp = ktime_get_boot_ns();
 			/* AFO seq. num usage */
 			buf->vbb.sequence = frame_seq_no;
 			list_del(&buf->list);
 			vb2_buffer_done(vb, VB2_BUF_STATE_DONE);
 			break;
+		} else if (buf->seq_no < seq_no) {
+			vb->timestamp = ktime_get_boot_ns();
+			buf->vbb.sequence = frame_seq_no;
+			dev_warn(dev, "node:%d meta frame_seq:%d:%d drop\n",
+				 buf->node_id, buf->seq_no,
+				 buf->vbb.vb2_buf.index);
+			list_del(&buf->list);
+			vb2_buffer_done(vb, VB2_BUF_STATE_ERROR);
 		}
 	}
 	spin_unlock_irqrestore(&node->buf_list_lock, flags);
@@ -151,6 +200,7 @@ struct mtk_cam_dev_request *mtk_cam_dev_get_req(struct mtk_cam_dev *cam,
 
 	return NULL;
 }
+
 void mtk_cam_dev_dequeue_req_frame(struct mtk_cam_dev *cam,
 				   unsigned int frame_seq_no)
 {
