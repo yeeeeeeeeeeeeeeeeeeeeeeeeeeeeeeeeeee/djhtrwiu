@@ -851,6 +851,8 @@ void pm_print_active_wakeup_sources(void)
 	int srcuidx, active = 0;
 	struct wakeup_source *last_activity_ws = NULL;
 
+	pm_pr_dbg("in %s", __func__);
+
 	srcuidx = srcu_read_lock(&wakeup_srcu);
 	list_for_each_entry_rcu(ws, &wakeup_sources, entry) {
 		if (ws->active) {
@@ -894,12 +896,13 @@ bool pm_wakeup_pending(void)
 	}
 	raw_spin_unlock_irqrestore(&events_lock, flags);
 
+	ret = ret || atomic_read(&pm_abort_suspend) > 0;
 	if (ret) {
 		pm_pr_dbg("Wakeup pending, aborting suspend\n");
 		pm_print_active_wakeup_sources();
 	}
 
-	return ret || atomic_read(&pm_abort_suspend) > 0;
+	return ret;
 }
 
 void pm_system_wakeup(void)
