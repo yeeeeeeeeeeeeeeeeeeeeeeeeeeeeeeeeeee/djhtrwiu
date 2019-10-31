@@ -2484,7 +2484,13 @@ intel_info(const struct drm_i915_private *dev_priv)
 #define IS_KBL_GT3(dev_priv)	(IS_KABYLAKE(dev_priv) && \
 				 (dev_priv)->info.gt == 3)
 #define IS_CFL_ULT(dev_priv)	(IS_COFFEELAKE(dev_priv) && \
-				 (INTEL_DEVID(dev_priv) & 0x00F0) == 0x00A0)
+				 ((INTEL_DEVID(dev_priv) & 0x00F0) == 0x00A0 || \
+				  INTEL_DEVID(dev_priv) == 0x9B21 || \
+				  INTEL_DEVID(dev_priv) == 0x9BAA || \
+				  INTEL_DEVID(dev_priv) == 0x9BAC || \
+				  INTEL_DEVID(dev_priv) == 0x9B41 || \
+				  INTEL_DEVID(dev_priv) == 0x9BCA || \
+				  INTEL_DEVID(dev_priv) == 0x9BCC))
 #define IS_CFL_GT2(dev_priv)	(IS_COFFEELAKE(dev_priv) && \
 				 (dev_priv)->info.gt == 2)
 #define IS_CFL_GT3(dev_priv)	(IS_COFFEELAKE(dev_priv) && \
