@@ -769,9 +769,14 @@ static int mtk_mdp_m2m_reqbufs(struct file *file, void *fh,
 
 	if (reqbufs->count == 0) {
 		if (reqbufs->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
-			mtk_mdp_ctx_state_lock_clear(ctx, MTK_MDP_SRC_FMT);
+			mtk_mdp_ctx_state_lock_clear(ctx, MTK_MDP_SRC_BUF);
 		else
-			mtk_mdp_ctx_state_lock_clear(ctx, MTK_MDP_DST_FMT);
+			mtk_mdp_ctx_state_lock_clear(ctx, MTK_MDP_DST_BUF);
+	} else {
+		if (V4L2_TYPE_IS_OUTPUT(reqbufs->type))
+			mtk_mdp_ctx_state_lock_set(ctx, MTK_MDP_SRC_BUF);
+		else
+			mtk_mdp_ctx_state_lock_set(ctx, MTK_MDP_DST_BUF);
 	}
 
 	return v4l2_m2m_reqbufs(file, ctx->m2m_ctx, reqbufs);
@@ -816,9 +821,11 @@ static int mtk_mdp_m2m_streamon(struct file *file, void *fh,
 
 	/* The source and target color format need to be set */
 	if (V4L2_TYPE_IS_OUTPUT(type)) {
-		if (!mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_SRC_FMT))
+		if (!mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_SRC_FMT) ||
+		    !mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_SRC_BUF))
 			return -EINVAL;
-	} else if (!mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_DST_FMT)) {
+	} else if (!mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_DST_FMT) ||
+		   !mtk_mdp_ctx_state_is_set(ctx, MTK_MDP_DST_BUF)) {
 		return -EINVAL;
 	}
 

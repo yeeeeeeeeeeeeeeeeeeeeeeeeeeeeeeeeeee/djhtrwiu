@@ -37,6 +37,8 @@
 
 #define MTK_MDP_SRC_FMT			BIT(1)
 #define MTK_MDP_DST_FMT			BIT(2)
+#define MTK_MDP_SRC_BUF			BIT(3)
+#define MTK_MDP_DST_BUF			BIT(4)
 #define MTK_MDP_CTX_ERROR		BIT(5)
 
 /**
