@@ -20,6 +20,46 @@
     },
     {
       "key": {
+        "uuid": "b125b9b7_e093653d",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1124415
+      },
+      "writtenOn": "2019-11-03T23:56:12Z",
+      "side": 1,
+      "message": "there is a build error",
+      "range": {
+        "startLine": 354,
+        "startChar": 4,
+        "endLine": 354,
+        "endChar": 48
+      },
+      "revId": "f07b89857c39d7aeb6efae2c01bbdb299d0912c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315d1a13_da3de2e3",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1124415
+      },
+      "writtenOn": "2019-11-03T23:56:12Z",
+      "side": 1,
+      "message": "there is a build error",
+      "revId": "f07b89857c39d7aeb6efae2c01bbdb299d0912c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67696755_b3488260",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 7
