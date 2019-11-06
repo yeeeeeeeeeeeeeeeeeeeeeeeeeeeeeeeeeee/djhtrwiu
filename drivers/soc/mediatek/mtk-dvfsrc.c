@@ -198,6 +198,40 @@ out:
 }
 EXPORT_SYMBOL(mtk_dvfsrc_send_request);
 
+static ssize_t dvfsrc_opp_show(struct device *dev,
+			       struct device_attribute *attr,
+			       char *buf)
+{
+	struct mtk_dvfsrc *dvfsrc = dev_get_drvdata(dev);
+
+	return sprintf(buf, "%d", dvfsrc->dvd->get_current_level(dvfsrc));
+}
+
+static ssize_t dvfsrc_opp_store(struct device *dev,
+				struct device_attribute *attr,
+				const char *buf, size_t count)
+{
+	unsigned int level;
+	int err;
+
+	err = kstrtou32(buf, 10, &level);
+	if (err < 0) {
+		dev_err(dev, "Error reading user input %s %d\n", buf, err);
+		return err;
+	}
+
+	if (level > 3) {
+		dev_err(dev, "Inpute outside of valid range %d\n", level);
+		return -EINVAL;
+	}
+
+	mtk_dvfsrc_send_request(dev, MTK_DVFSRC_CMD_OPP_REQUEST, level);
+	return count;
+}
+
+static DEVICE_ATTR(dvfsrc_opp, S_IWUSR | S_IRUGO | S_IROTH, dvfsrc_opp_show,
+		   dvfsrc_opp_store);
+
 static int dvfsrc_set_performance(struct notifier_block *b,
 				  unsigned long pstate, void *v)
 {
@@ -290,6 +324,10 @@ static int mtk_dvfsrc_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, dvfsrc);
 	pstate_notifier_register(dvfsrc);
+
+	ret = device_create_file(dvfsrc->dev, &dev_attr_dvfsrc_opp);
+	if (ret < 0)
+		return ret;
 
 	return devm_of_platform_populate(&pdev->dev);
 }
