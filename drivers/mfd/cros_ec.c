@@ -131,6 +131,7 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev)
 	struct cros_ec_command *msg = &buf.msg;
 	struct ec_response_get_next_event_v1 *event = &buf.event;
 	const int cmd_version = ec_dev->mkbp_event_supported - 1;
+	int ret;
 
 	BUILD_BUG_ON(sizeof(union ec_response_get_next_data_v1) != 16);
 
@@ -141,12 +142,18 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev)
 		return -EHOSTDOWN;
 	}
 
-	if (cmd_version == 0)
-		return get_next_event_xfer(ec_dev, msg, event, 0,
-				  sizeof(struct ec_response_get_next_event));
+	if (cmd_version == 0) {
+		ret = get_next_event_xfer(ec_dev, msg, event, 0,
+			sizeof(struct ec_response_get_next_event));
+	} else {
+		ret = get_next_event_xfer(ec_dev, msg, event, cmd_version,
+			sizeof(struct ec_response_get_next_event_v1));
+	}
 
-	return get_next_event_xfer(ec_dev, msg, event, cmd_version,
-				sizeof(struct ec_response_get_next_event_v1));
+	if (msg->result == EC_RES_INVALID_VERSION)
+		cros_ec_query_all(ec_dev);
+
+	return ret;
 }
 EXPORT_SYMBOL(cros_ec_get_next_event);
 
