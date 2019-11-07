@@ -20,6 +20,29 @@
     },
     {
       "key": {
+        "uuid": "b3138962_f7424ef0",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1124415
+      },
+      "writtenOn": "2019-11-07T08:30:26Z",
+      "side": 1,
+      "message": "do we need to align the height here?\nIt has problem when the height is 1944.\nI modify it to 2 locally and can get the correct result.",
+      "range": {
+        "startLine": 370,
+        "startChar": 10,
+        "endLine": 370,
+        "endChar": 11
+      },
+      "revId": "2fde240a70a6d2cf1c1f0a1f6600d4bc561c4094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0140175e_7b172a31",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 10
@@ -53,6 +76,23 @@
       "revId": "2fde240a70a6d2cf1c1f0a1f6600d4bc561c4094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b590edcb_5e8a6abf",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1124415
+      },
+      "writtenOn": "2019-11-07T08:30:26Z",
+      "side": 1,
+      "message": "break",
+      "revId": "2fde240a70a6d2cf1c1f0a1f6600d4bc561c4094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
