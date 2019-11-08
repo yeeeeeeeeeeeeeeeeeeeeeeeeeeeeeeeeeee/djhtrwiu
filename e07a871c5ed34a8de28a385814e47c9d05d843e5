@@ -74,6 +74,29 @@
     },
     {
       "key": {
+        "uuid": "1db2dbc8_a8dac5d6",
+        "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1124415
+      },
+      "writtenOn": "2019-11-08T06:04:00Z",
+      "side": 1,
+      "message": "\u0026jpeg-\u003ev4l2_dev ?",
+      "range": {
+        "startLine": 932,
+        "startChar": 19,
+        "endLine": 932,
+        "endChar": 20
+      },
+      "revId": "e07a871c5ed34a8de28a385814e47c9d05d843e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ffb43ef_4520da67",
         "filename": "drivers/media/platform/mtk-jpeg/mtk_jpeg_core.c",
         "patchSetId": 11
