@@ -834,6 +834,7 @@ static void local_cpu_stop(void)
 {
 	set_cpu_online(smp_processor_id(), false);
 
+	flush_cache_all();
 	local_daif_mask();
 	sdei_mask_local_cpu();
 	cpu_park_loop();
