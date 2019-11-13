@@ -836,6 +836,21 @@ static void local_cpu_stop(void)
 	cpu_park_loop();
 }
 
+static DEFINE_RAW_SPINLOCK(stop_lock);
+
+static void __local_cpu_stop(unsigned int cpu)
+{
+	if (system_state == SYSTEM_BOOTING ||
+	    system_state == SYSTEM_RUNNING) {
+		raw_spin_lock(&stop_lock);
+		pr_crit("CPU%u: stopping\n", cpu);
+		dump_stack();
+		raw_spin_unlock(&stop_lock);
+	}
+
+	local_cpu_stop();
+}
+
 /*
  * We need to implement panic_smp_self_stop() for parallel panic() calls, so
  * that cpu_online_mask gets correctly updated and smp_send_stop() can skip
@@ -896,7 +911,7 @@ void handle_IPI(int ipinr, struct pt_regs *regs)
 
 	case IPI_CPU_STOP:
 		irq_enter();
-		local_cpu_stop();
+		__local_cpu_stop(cpu);
 		irq_exit();
 		break;
 
