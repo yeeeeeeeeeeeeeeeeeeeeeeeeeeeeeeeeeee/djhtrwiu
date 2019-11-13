@@ -15,7 +15,6 @@ struct pvclock_timekeeper pv_timekeeper;
 
 static bool pv_timekeeper_enabled;
 static bool pv_timekeeper_present;
-static int old_vclock_mode;
 
 static u64
 kvm_hostclock_get_cycles(struct clocksource *cs)
@@ -28,8 +27,6 @@ kvm_hostclock_enable(struct clocksource *cs)
 {
 	pv_timekeeper_enabled = 1;
 
-	old_vclock_mode = kvm_clock.archdata.vclock_mode;
-	kvm_clock.archdata.vclock_mode = VCLOCK_TSC;
 	return 0;
 }
 
@@ -37,7 +34,6 @@ static void
 kvm_hostclock_disable(struct clocksource *cs)
 {
 	pv_timekeeper_enabled = 0;
-	kvm_clock.archdata.vclock_mode = old_vclock_mode;
 }
 
 struct clocksource kvm_hostclock = {
@@ -46,6 +42,7 @@ struct clocksource kvm_hostclock = {
 	.enable = kvm_hostclock_enable,
 	.disable = kvm_hostclock_disable,
 	.rating = 401, /* Higher than kvm-clock */
+	.archdata = { .vclock_mode = VCLOCK_TSC },
 	.mask = CLOCKSOURCE_MASK(64),
 	.flags = CLOCK_SOURCE_IS_CONTINUOUS,
 };
@@ -97,7 +94,7 @@ kvm_clock_copy_into_tk(struct timekeeper *tk)
 	pvtk = &pv_timekeeper;
 	do {
 		gen = pvtk_read_begin(pvtk);
-		if (!(pv_timekeeper.flags & PVCLOCK_TIMEKEEPER_ENABLED))
+		if (!(pvtk->flags & PVCLOCK_TIMEKEEPER_ENABLED))
 			return;
 
 		pvclock_copy_into_read_base(pvtk, &tk->tkr_mono,
@@ -119,8 +116,17 @@ void __init
 kvm_hostclock_init(void)
 {
 	unsigned long pa;
+	unsigned int eax, ebx, ecx, edx;
 
-	pa = __pa(&pv_timekeeper);
+	/* Invariant TSC */
+	cpuid(0x80000007, &eax, &ebx, &ecx, &edx);
+	if (!(edx & (1 << 8)))
+		return;
+
+	if (!kvm_para_has_feature(KVM_FEATURE_PV_TIMEKEEPER))
+		return;
+
+	pa = __pa(&pv_timekeeper) | 1; /* Bit 0 is enable */
 	wrmsrl(MSR_KVM_TIMEKEEPER_EN, pa);
 	if (pv_timekeeper.flags & PVCLOCK_TIMEKEEPER_ENABLED) {
 		pv_timekeeper_present = 1;
