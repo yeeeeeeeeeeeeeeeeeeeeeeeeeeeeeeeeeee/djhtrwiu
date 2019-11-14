@@ -2438,7 +2438,7 @@ static int __init gcc_sc7180_init(void)
 {
 	return platform_driver_register(&gcc_sc7180_driver);
 }
-core_initcall(gcc_sc7180_init);
+subsys_initcall(gcc_sc7180_init);
 
 static void __exit gcc_sc7180_exit(void)
 {
