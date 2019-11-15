@@ -780,6 +780,43 @@
 			mmc-hs400-1_8v;
 			mmc-hs400-enhanced-strobe;
 
+			interconnects = <&aggre1_noc MASTER_EMMC
+						&mc_virt SLAVE_EBI1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_EMMC_CFG>;
+			interconnect-names = "sdhc-ddr","cpu-sdhc";
+			msm-bus,name = "sdhc1";
+			msm-bus,num-cases = <9>;
+			msm-bus,num-paths = <2>;
+			msm-bus,vectors-KBps =
+				/* No vote */
+				< 0 0>, < 0 0>,
+				/* 400 KB/s*/
+				< 1000 2000>,
+				< 2000 4000>,
+				/* 20 MB/s */
+				< 25000 50000>,
+				< 20000 40000>,
+				/* 25 MB/s */
+				< 50000 100000>,
+				< 30000 60000>,
+				/* 50 MB/s */
+				< 80000 150000>,
+				< 40000 80000>,
+				/* 100 MB/s */
+				< 100000 200000>,
+				< 50000 100000>,
+				/* 200 MB/s */
+				< 150000 250000>,
+				< 80000 120000>,
+				/* 400 MB/s */
+				< 261438 2718822>,
+				< 300000 1359411>,
+				/* Max. bandwidth */
+				< 1338562 4096000>,
+				< 1338562 4096000>;
+			bus-bw-vectors-bps  = <0 400000 20000000 25000000
+				50000000 100750000 200000000 400000000 4294967295>;
+
 			status = "disabled";
 		};
 
@@ -1628,6 +1665,40 @@
 
 			bus-width = <4>;
 
+			interconnects = <&aggre1_noc MASTER_SDCC_2
+						&mc_virt SLAVE_EBI1>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_SDCC_2>;
+			interconnect-names = "sdhc-ddr","cpu-sdhc";
+
+			msm-bus,name = "sdhc2";
+			msm-bus,num-cases = <8>;
+			msm-bus,num-paths = <2>;
+			msm-bus,vectors-KBps =
+				/* No vote */
+				<0 0>, <0 0>,
+				/* 400 KB/s*/
+				<1000 2000>,
+				<1600 20000>,
+				/* 20 MB/s */
+				<20000 40000>,
+				<20000 40000>,
+				/* 25 MB/s */
+				<40000 80000>,
+				<30000 60000>,
+				/* 50 MB/s */
+				<60000 120000>,
+				<40000 80000>,
+				/* 100 MB/s */
+				<80000 160000>,
+				<50000 100000>,
+				/* 200 MB/s */
+				<100000 200000>,
+				<60000 120000>,
+				/* Max. bandwidth */
+				<1338562 4096000>,
+				<1338562 4096000>;
+			bus-bw-vectors-bps = <0 400000 20000000 25000000 50000000
+                                                100750000 200000000 4294967295>;
 			status = "disabled";
 		};
 
