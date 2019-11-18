@@ -4362,14 +4362,15 @@ static inline u64 sched_cfs_bandwidth_slice(void)
 }
 
 /*
- * Replenish runtime according to assigned quota and update expiration time.
- * We use sched_clock_cpu directly instead of rq->clock to avoid adding
- * additional synchronization around rq->lock.
+ * Replenish runtime according to assigned quota. We use sched_clock_cpu
+ * directly instead of rq->clock to avoid adding additional synchronization
+ * around rq->lock.
  *
  * requires cfs_b->lock
  */
 void __refill_cfs_bandwidth_runtime(struct cfs_bandwidth *cfs_b)
 {
+<<<<<<< HEAD   (41e9e2 LAKITU: sched/fair: keep using upstream select_idle_sibling()
 	u64 now;
 
 	if (cfs_b->quota == RUNTIME_INF)
@@ -4377,6 +4378,10 @@ void __refill_cfs_bandwidth_runtime(struct cfs_bandwidth *cfs_b)
 
 	now = sched_clock_cpu(smp_processor_id());
 	cfs_b->runtime = cfs_b->quota;
+=======
+	if (cfs_b->quota != RUNTIME_INF)
+		cfs_b->runtime = cfs_b->quota;
+>>>>>>> BRANCH (775d01 Linux 4.14.154)
 }
 
 static inline struct cfs_bandwidth *tg_cfs_bandwidth(struct task_group *tg)
@@ -4701,7 +4706,11 @@ static int do_sched_cfs_period_timer(struct cfs_bandwidth *cfs_b, int overrun, u
 		raw_spin_unlock_irqrestore(&cfs_b->lock, flags);
 		/* we can't nest cfs_b->lock while distributing bandwidth */
 		runtime = distribute_cfs_runtime(cfs_b, runtime);
+<<<<<<< HEAD   (41e9e2 LAKITU: sched/fair: keep using upstream select_idle_sibling()
 		raw_spin_lock_irqsave(&cfs_b->lock, flags);
+=======
+		raw_spin_lock(&cfs_b->lock);
+>>>>>>> BRANCH (775d01 Linux 4.14.154)
 
 		cfs_b->distribute_running = 0;
 		throttled = !list_empty(&cfs_b->throttled_cfs_rq);
@@ -4809,7 +4818,10 @@ static __always_inline void return_cfs_rq_runtime(struct cfs_rq *cfs_rq)
 static void do_sched_cfs_slack_timer(struct cfs_bandwidth *cfs_b)
 {
 	u64 runtime = 0, slice = sched_cfs_bandwidth_slice();
+<<<<<<< HEAD   (41e9e2 LAKITU: sched/fair: keep using upstream select_idle_sibling()
 	unsigned long flags;
+=======
+>>>>>>> BRANCH (775d01 Linux 4.14.154)
 
 	/* confirm we're still not at a refresh boundary */
 	raw_spin_lock_irqsave(&cfs_b->lock, flags);
@@ -4836,7 +4848,11 @@ static void do_sched_cfs_slack_timer(struct cfs_bandwidth *cfs_b)
 
 	runtime = distribute_cfs_runtime(cfs_b, runtime);
 
+<<<<<<< HEAD   (41e9e2 LAKITU: sched/fair: keep using upstream select_idle_sibling()
 	raw_spin_lock_irqsave(&cfs_b->lock, flags);
+=======
+	raw_spin_lock(&cfs_b->lock);
+>>>>>>> BRANCH (775d01 Linux 4.14.154)
 	cfs_b->runtime -= min(runtime, cfs_b->runtime);
 	cfs_b->distribute_running = 0;
 	raw_spin_unlock_irqrestore(&cfs_b->lock, flags);
