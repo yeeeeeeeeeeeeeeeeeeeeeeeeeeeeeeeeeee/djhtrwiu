@@ -498,10 +498,10 @@ static int qcom_pdc_init(struct device_node *node, struct device_node *parent)
 	}
 
 	pdc_gpio_domain = irq_domain_create_hierarchy(parent_domain,
-						      IRQ_DOMAIN_FLAG_QCOM_PDC_WAKEUP,
-						      PDC_MAX_GPIO_IRQS,
-						      of_fwnode_handle(node),
-						      &qcom_pdc_gpio_ops, NULL);
+					IRQ_DOMAIN_FLAG_QCOM_PDC_WAKEUP,
+					PDC_MAX_GPIO_IRQS,
+					of_fwnode_handle(node),
+					&qcom_pdc_gpio_ops, NULL);
 	if (!pdc_gpio_domain) {
 		pr_err("%pOF: PDC domain add failed for GPIO domain\n", node);
 		ret = -ENOMEM;
