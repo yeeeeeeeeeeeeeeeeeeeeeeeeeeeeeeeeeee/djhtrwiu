@@ -41,7 +41,7 @@ struct ath10k;
  */
 
 #define HTC_HOST_MAX_MSG_PER_TX_BUNDLE        16
-#define HTC_HOST_MAX_MSG_PER_RX_BUNDLE        32
+#define HTC_HOST_MAX_MSG_PER_RX_BUNDLE        17
 
 enum ath10k_htc_tx_flags {
 	ATH10K_HTC_FLAG_NEED_CREDIT_UPDATE = 0x01,
