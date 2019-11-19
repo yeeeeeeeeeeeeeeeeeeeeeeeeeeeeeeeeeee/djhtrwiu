@@ -11348,16 +11348,16 @@ static int intel_crtc_page_flip(struct drm_crtc *crtc,
 		work->flip_count = I915_READ(PIPE_FLIPCOUNT_G4X(pipe)) + 1;
 
 	if (IS_VALLEYVIEW(dev)) {
-		ring = &dev_priv->ring[BCS];
+		ring = HAS_BLT(dev_priv) ? &dev_priv->ring[BCS] : NULL;
 		if (obj->tiling_mode != intel_fb_obj(work->old_fb)->tiling_mode)
 			/* vlv: DISPLAY_FLIP fails to change tiling */
 			ring = NULL;
 	} else if (IS_IVYBRIDGE(dev) || IS_HASWELL(dev)) {
-		ring = &dev_priv->ring[BCS];
+		ring = HAS_BLT(dev_priv) ? &dev_priv->ring[BCS] : NULL;
 	} else if (INTEL_INFO(dev)->gen >= 7) {
 		ring = i915_gem_request_get_ring(obj->last_write_req);
 		if (ring == NULL || ring->id != RCS)
-			ring = &dev_priv->ring[BCS];
+			ring = HAS_BLT(dev_priv) ? &dev_priv->ring[BCS] : NULL;
 	} else {
 		ring = &dev_priv->ring[RCS];
 	}

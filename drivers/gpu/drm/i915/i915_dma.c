@@ -895,6 +895,10 @@ static int i915_driver_init_early(struct drm_i915_private *dev_priv,
 	mutex_init(&dev_priv->wm.wm_mutex);
 	mutex_init(&dev_priv->pps_mutex);
 
+	/* Hard-disable BLT on gen9. See https://crbug.com/1024182 */
+	if (IS_GEN9(dev_priv))
+		device_info->ring_mask &= ~BLT_RING;
+
 	ret = i915_workqueues_init(dev_priv);
 	if (ret < 0)
 		return ret;
