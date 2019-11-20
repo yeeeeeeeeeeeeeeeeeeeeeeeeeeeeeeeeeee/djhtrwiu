@@ -531,11 +531,19 @@ static irqreturn_t mtk_spi_interrupt(int irq, void *dev_id)
 		mdata->xfer_len = min(MTK_SPI_MAX_FIFO_SIZE, len);
 		mtk_spi_setup_packet(master);
 
+<<<<<<< HEAD   (5eaca2 UPSTREAM: drm/i915: Handle failure from 2nd stage HDCP auth)
 		cnt = mdata->xfer_len / 4;
+=======
+		cnt = len / 4;
+>>>>>>> BRANCH (f56f3d Linux 4.14.155)
 		iowrite32_rep(mdata->base + SPI_TX_DATA_REG,
 				trans->tx_buf + mdata->num_xfered, cnt);
 
+<<<<<<< HEAD   (5eaca2 UPSTREAM: drm/i915: Handle failure from 2nd stage HDCP auth)
 		remainder = mdata->xfer_len % 4;
+=======
+		remainder = len % 4;
+>>>>>>> BRANCH (f56f3d Linux 4.14.155)
 		if (remainder > 0) {
 			reg_val = 0;
 			memcpy(&reg_val,
