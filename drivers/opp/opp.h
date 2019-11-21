@@ -130,7 +130,10 @@ enum opp_table_access {
  * @dev_list:	list of devices that share these OPPs
  * @opp_list:	table of opps
  * @kref:	for reference count of the table.
+<<<<<<< HEAD   (e5765a LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
  * @list_kref:	for reference count of the OPP list.
+=======
+>>>>>>> BRANCH (c63ee2 Linux 4.19.85)
  * @lock:	mutex protecting the opp_list and dev_list.
  * @np:		struct device_node pointer for opp's DT node.
  * @clock_latency_ns_max: Max clock latency in nanoseconds.

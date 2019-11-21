@@ -602,6 +602,7 @@ struct ath10k_hw_params {
 	 * to avoid it sending spurious acks.
 	 */
 	bool hw_filter_reset_required;
+<<<<<<< HEAD   (e5765a LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 
 	/* target supporting fw download via diag ce */
 	bool fw_diag_ce_download;
@@ -613,6 +614,8 @@ struct ath10k_hw_params {
 
 	/* tx stats support over pktlog */
 	bool tx_stats_over_pktlog;
+=======
+>>>>>>> BRANCH (c63ee2 Linux 4.19.85)
 };
 
 struct htt_rx_desc;

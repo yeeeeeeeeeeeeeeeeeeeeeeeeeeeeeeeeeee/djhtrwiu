@@ -73,7 +73,11 @@ struct rt5682_priv {
 };
 
 static const struct reg_sequence patch_list[] = {
+<<<<<<< HEAD   (e5765a LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 	{RT5682_HP_IMP_SENS_CTRL_19, 0x1000},
+=======
+	{0x01c1, 0x1000},
+>>>>>>> BRANCH (c63ee2 Linux 4.19.85)
 	{RT5682_DAC_ADC_DIG_VOL1, 0xa020},
 };
 

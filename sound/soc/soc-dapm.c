@@ -3775,8 +3775,11 @@ static int snd_soc_dai_link_event(struct snd_soc_dapm_widget *w,
 	struct snd_pcm_runtime *runtime = NULL;
 	unsigned int fmt;
 	int ret = 0;
+<<<<<<< HEAD   (e5765a LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 
 	config = rtd->dai_link->params + rtd->params_select;
+=======
+>>>>>>> BRANCH (c63ee2 Linux 4.19.85)
 
 	if (WARN_ON(!config) ||
 	    WARN_ON(list_empty(&w->edges[SND_SOC_DAPM_DIR_OUT]) ||

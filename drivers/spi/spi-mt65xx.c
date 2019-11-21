@@ -531,11 +531,19 @@ static irqreturn_t mtk_spi_interrupt(int irq, void *dev_id)
 		mdata->xfer_len = min(MTK_SPI_MAX_FIFO_SIZE, len);
 		mtk_spi_setup_packet(master);
 
+<<<<<<< HEAD   (e5765a LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 		cnt = mdata->xfer_len / 4;
+=======
+		cnt = len / 4;
+>>>>>>> BRANCH (c63ee2 Linux 4.19.85)
 		iowrite32_rep(mdata->base + SPI_TX_DATA_REG,
 				trans->tx_buf + mdata->num_xfered, cnt);
 
+<<<<<<< HEAD   (e5765a LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 		remainder = mdata->xfer_len % 4;
+=======
+		remainder = len % 4;
+>>>>>>> BRANCH (c63ee2 Linux 4.19.85)
 		if (remainder > 0) {
 			reg_val = 0;
 			memcpy(&reg_val,

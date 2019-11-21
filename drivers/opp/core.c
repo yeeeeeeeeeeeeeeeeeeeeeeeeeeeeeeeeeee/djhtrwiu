@@ -915,6 +915,10 @@ static struct opp_device *_add_opp_dev_unlocked(const struct device *dev,
 	/* Initialize opp-dev */
 	opp_dev->dev = dev;
 
+<<<<<<< HEAD   (e5765a LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
+=======
+	mutex_lock(&opp_table->lock);
+>>>>>>> BRANCH (c63ee2 Linux 4.19.85)
 	list_add(&opp_dev->node, &opp_table->dev_list);
 
 	/* Create debugfs entries for the opp_table */
@@ -922,6 +926,7 @@ static struct opp_device *_add_opp_dev_unlocked(const struct device *dev,
 	if (ret)
 		dev_err(dev, "%s: Failed to register opp debugfs (%d)\n",
 			__func__, ret);
+	mutex_unlock(&opp_table->lock);
 
 	return opp_dev;
 }
@@ -953,7 +958,10 @@ static struct opp_table *_allocate_opp_table(struct device *dev, int index)
 		return NULL;
 
 	mutex_init(&opp_table->lock);
+<<<<<<< HEAD   (e5765a LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 	mutex_init(&opp_table->genpd_virt_dev_lock);
+=======
+>>>>>>> BRANCH (c63ee2 Linux 4.19.85)
 	INIT_LIST_HEAD(&opp_table->dev_list);
 
 	/* Mark regulator count uninitialized */
@@ -1041,7 +1049,16 @@ static void _opp_table_kref_release(struct kref *kref)
 	if (!IS_ERR(opp_table->clk))
 		clk_put(opp_table->clk);
 
+<<<<<<< HEAD   (e5765a LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 	WARN_ON(!list_empty(&opp_table->opp_list));
+=======
+	/*
+	 * No need to take opp_table->lock here as we are guaranteed that no
+	 * references to the OPP table are taken at this point.
+	 */
+	opp_dev = list_first_entry(&opp_table->dev_list, struct opp_device,
+				   node);
+>>>>>>> BRANCH (c63ee2 Linux 4.19.85)
 
 	list_for_each_entry_safe(opp_dev, temp, &opp_table->dev_list, node) {
 		/*
@@ -2322,7 +2339,44 @@ int dev_pm_opp_unregister_notifier(struct device *dev,
 }
 EXPORT_SYMBOL(dev_pm_opp_unregister_notifier);
 
+<<<<<<< HEAD   (e5765a LAKITU: merge-v4.19.84 from branch/tag: v4.19.84 into branch)
 void _dev_pm_opp_find_and_remove_table(struct device *dev)
+=======
+/*
+ * Free OPPs either created using static entries present in DT or even the
+ * dynamically added entries based on remove_all param.
+ */
+void _dev_pm_opp_remove_table(struct opp_table *opp_table, struct device *dev,
+			      bool remove_all)
+{
+	struct dev_pm_opp *opp, *tmp;
+
+	/* Protect dev_list */
+	mutex_lock(&opp_table->lock);
+
+	/* Find if opp_table manages a single device */
+	if (list_is_singular(&opp_table->dev_list)) {
+		/* Free static OPPs */
+		list_for_each_entry_safe(opp, tmp, &opp_table->opp_list, node) {
+			if (remove_all || !opp->dynamic)
+				dev_pm_opp_put(opp);
+		}
+
+		/*
+		 * The OPP table is getting removed, drop the performance state
+		 * constraints.
+		 */
+		if (opp_table->genpd_performance_state)
+			dev_pm_genpd_set_performance_state(dev, 0);
+	} else {
+		_remove_opp_dev(_find_opp_dev(dev, opp_table), opp_table);
+	}
+
+	mutex_unlock(&opp_table->lock);
+}
+
+void _dev_pm_opp_find_and_remove_table(struct device *dev, bool remove_all)
+>>>>>>> BRANCH (c63ee2 Linux 4.19.85)
 {
 	struct opp_table *opp_table;
 
