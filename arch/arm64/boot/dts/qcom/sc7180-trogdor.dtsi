@@ -124,8 +124,7 @@
 	/* BOARD-SPECIFIC TOP LEVEL NODES */
 
 	panel: panel {
-		// TODO: Insert real compatible here
-		//compatible = "";
+		compatible = "auo,b116xa01";
 		power-supply = <&pp3300_dx_edp>;
 		backlight = <&backlight>;
 		no-hpd; /*TODO: Evaluate hpd */
