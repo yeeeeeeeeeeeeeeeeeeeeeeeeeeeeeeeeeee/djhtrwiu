@@ -82,10 +82,12 @@ int qcom_icc_set(struct icc_node *src, struct icc_node *dst)
 	struct icc_node *node;
 	int ret = 0;
 
+/*
 	if (!src)
 		pr_err("src(%d)\n", 0);
 	else
 		pr_err("src(%d)\n", src->id);
+*/
 
 	if (!src)
 		node = dst;
