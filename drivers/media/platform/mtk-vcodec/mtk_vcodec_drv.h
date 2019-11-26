@@ -250,6 +250,7 @@ struct vdec_pic_info {
  * @last_decoded_picinfo: pic information get from latest decode
  * @empty_flush_buf: a fake size-0 capture buffer that indicates flush. Only
  *		     to be used with encoder and stateful decoder.
+ * @is_flushing: set to true if flushing is in progress. Protected by lock.
  * @current_codec: current set input codec, in V4L2 pixel format
  *
  * @colorspace: enum v4l2_colorspace; supplemental to pixelformat
@@ -257,7 +258,7 @@ struct vdec_pic_info {
  * @quantization: enum v4l2_quantization, colorspace quantization
  * @xfer_func: enum v4l2_xfer_func, colorspace transfer function
  * @lock: protect variables accessed by V4L2 threads and worker thread such as
- *	  mtk_video_dec_buf.
+ *	  mtk_video_dec_buf and is_flushing.
  */
 struct mtk_vcodec_ctx {
 	enum mtk_instance_type type;
@@ -289,6 +290,7 @@ struct mtk_vcodec_ctx {
 	struct work_struct encode_work;
 	struct vdec_pic_info last_decoded_picinfo;
 	struct vb2_v4l2_buffer empty_flush_buf;
+	bool is_flushing;
 
 	u32 current_codec;
 
