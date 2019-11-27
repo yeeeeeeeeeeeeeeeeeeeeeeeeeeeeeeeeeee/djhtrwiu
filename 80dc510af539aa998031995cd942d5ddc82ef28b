@@ -16,6 +16,24 @@
       "revId": "80dc510af539aa998031995cd942d5ddc82ef28b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa6001e_bd5cbdee",
+        "filename": "drivers/net/wireless/ath/regd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2019-11-27T07:03:09Z",
+      "side": 1,
+      "message": "That part is in CL:1882854. I also document this in commit msg.",
+      "parentUuid": "afa51c6f_ce87364b",
+      "revId": "80dc510af539aa998031995cd942d5ddc82ef28b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
