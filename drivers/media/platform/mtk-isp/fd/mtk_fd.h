@@ -12,7 +12,6 @@
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-device.h>
 #include <media/videobuf2-v4l2.h>
-#include <linux/mtk-fd-v4l2-controls.h>
 
 #define MTK_FD_OUTPUT_MIN_WIDTH			26U
 #define MTK_FD_OUTPUT_MIN_HEIGHT		26U
