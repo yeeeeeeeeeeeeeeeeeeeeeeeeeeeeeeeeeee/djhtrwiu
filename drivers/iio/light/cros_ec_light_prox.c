@@ -92,9 +92,8 @@ static int cros_ec_light_prox_read_data(
 		if (ret)
 			return ret;
 
-		if ((idx == 0) &&
-		    (indio_dev->num_channels >
-				CROS_EC_LIGHT_PROX_MIN_CHANNELS)) {
+		if (indio_dev->num_channels >
+				CROS_EC_LIGHT_PROX_MIN_CHANNELS) {
 			/*
 			 * Read extra sensors as well,
 			 * using same parameters.
