@@ -44,6 +44,8 @@ struct vfio_device_ops {
 	void	(*request)(void *device_data, unsigned int count);
 };
 
+long vfio_pci_ioctl(void *device_data, unsigned int cmd, unsigned long arg);
+
 extern struct iommu_group *vfio_iommu_group_get(struct device *dev);
 extern void vfio_iommu_group_put(struct iommu_group *group, struct device *dev);
 
@@ -196,6 +198,9 @@ extern int vfio_virqfd_enable(void *opaque,
 			      int (*handler)(void *, void *),
 			      void (*thread)(void *, void *),
 			      void *data, struct virqfd **pvirqfd, int fd);
+extern int vfio_virqfd_enable_nodev(int (*handler)(void *, void *),
+				    void (*thread)(void *, void *),
+				    void *data, struct virqfd **pvirqfd, int fd);
 extern void vfio_virqfd_disable(struct virqfd **pvirqfd);
 
 #endif /* VFIO_H */

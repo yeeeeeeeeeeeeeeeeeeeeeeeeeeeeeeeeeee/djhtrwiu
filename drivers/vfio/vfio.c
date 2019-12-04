@@ -1158,6 +1158,8 @@ static long vfio_ioctl_set_iommu(struct vfio_container *container,
 	return ret;
 }
 
+//long vfio_pci_ioctl(void *device_data, unsigned int cmd, unsigned long arg);
+
 static long vfio_fops_unl_ioctl(struct file *filep,
 				unsigned int cmd, unsigned long arg)
 {
@@ -1178,6 +1180,10 @@ static long vfio_fops_unl_ioctl(struct file *filep,
 		break;
 	case VFIO_SET_IOMMU:
 		ret = vfio_ioctl_set_iommu(container, arg);
+		break;
+	case VFIO_DEVICE_SET_IRQS:
+		vfio_pci_ioctl(filep, 123321, arg);
+		ret = 0;
 		break;
 	default:
 		driver = container->iommu_driver;

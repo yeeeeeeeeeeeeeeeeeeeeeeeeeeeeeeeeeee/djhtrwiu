@@ -25,6 +25,11 @@
 
 #include "vfio_pci_private.h"
 
+struct eventfd_ctx *global_51_trigger;
+struct virqfd *global_51_unmask = NULL;
+bool global_51_is_masked = false;
+static DEFINE_SPINLOCK(global_51_irqlock);
+
 /*
  * INTx
  */
@@ -34,6 +39,11 @@ static void vfio_send_intx_eventfd(void *opaque, void *unused)
 
 	if (likely(is_intx(vdev) && !vdev->virq_disabled))
 		eventfd_signal(vdev->ctx[0].trigger, 1);
+}
+
+static void vfio_send_global_51_unmask(void *opaque, void *unused)
+{
+	// This should not get called.
 }
 
 void vfio_pci_intx_mask(struct vfio_pci_device *vdev)
@@ -66,6 +76,19 @@ void vfio_pci_intx_mask(struct vfio_pci_device *vdev)
 	}
 
 	spin_unlock_irqrestore(&vdev->irqlock, flags);
+}
+
+static int vfio_pci_intx_unmask_handler_nodev(void *opaque, void *unused)
+{
+	unsigned long flags;
+
+	spin_lock_irqsave(&global_51_irqlock, flags);
+	if (global_51_is_masked) {
+		enable_irq(51);
+		global_51_is_masked = false;
+	}
+	spin_unlock_irqrestore(&global_51_irqlock, flags);
+	return 0;
 }
 
 /*
@@ -114,6 +137,25 @@ void vfio_pci_intx_unmask(struct vfio_pci_device *vdev)
 {
 	if (vfio_pci_intx_unmask_handler(vdev, NULL) > 0)
 		vfio_send_intx_eventfd(vdev, NULL);
+}
+
+static irqreturn_t vfio_intx_handler_nodev(int irq, void *dev_id)
+{
+	unsigned long flags;
+	int ret = IRQ_NONE;
+
+	spin_lock_irqsave(&global_51_irqlock, flags);
+
+	disable_irq_nosync(irq);
+	global_51_is_masked = true;
+	ret = IRQ_HANDLED;
+
+	spin_unlock_irqrestore(&global_51_irqlock, flags);
+
+	if (ret == IRQ_HANDLED)
+	        eventfd_signal(global_51_trigger, 1);
+
+	return ret;
 }
 
 static irqreturn_t vfio_intx_handler(int irq, void *dev_id)
@@ -167,6 +209,33 @@ static int vfio_intx_enable(struct vfio_pci_device *vdev)
 		pci_intx(vdev->pdev, !vdev->ctx[0].masked);
 
 	vdev->irq_type = VFIO_PCI_INTX_IRQ_INDEX;
+
+	return 0;
+}
+
+static int vfio_intx_set_signal_nodev(int fd)
+{
+	struct eventfd_ctx *trigger;
+	int ret;
+
+	if (fd < 0) /* Disable only */
+	        return 0;
+
+	trigger = eventfd_ctx_fdget(fd);
+	if (IS_ERR(trigger)) {
+	        return PTR_ERR(trigger);
+	}
+
+	global_51_trigger = trigger;
+
+	printk(KERN_EMERG "MICAH requesting irq 51\n");
+	ret = request_irq(51, vfio_intx_handler_nodev, 0, "touchpad-irq-51", (void*)12345678);
+	if (ret) {
+	        global_51_trigger = NULL;
+	        eventfd_ctx_put(trigger);
+	        return ret;
+	}
+	printk(KERN_EMERG "MICAH got 51\n");
 
 	return 0;
 }
@@ -401,6 +470,18 @@ static void vfio_msi_disable(struct vfio_pci_device *vdev, bool msix)
 	kfree(vdev->ctx);
 }
 
+static int vfio_pci_set_intx_unmask_nodev(uint32_t flags, void *data)
+{
+	int32_t fd = *(int32_t *)data;
+
+	if (fd >= 0)
+	        return vfio_virqfd_enable_nodev(vfio_pci_intx_unmask_handler_nodev,
+	                                  vfio_send_global_51_unmask, NULL,
+	                                  &global_51_unmask,
+	                                  fd);
+	return 0;
+}
+
 /*
  * IOCTL support
  */
@@ -449,6 +530,15 @@ static int vfio_pci_set_intx_mask(struct vfio_pci_device *vdev,
 	}
 
 	return 0;
+}
+
+static int vfio_pci_set_intx_trigger_nodev(uint32_t flags, void *data)
+{
+	int32_t fd;
+	fd = *(int32_t *)data;
+
+	printk(KERN_EMERG "MICAH in vfio_pci_set_intx_trigger_nodev\n");
+	return vfio_intx_set_signal_nodev(fd);
 }
 
 static int vfio_pci_set_intx_trigger(struct vfio_pci_device *vdev,
@@ -642,6 +732,10 @@ int vfio_pci_set_irqs_ioctl(struct vfio_pci_device *vdev, uint32_t flags,
 		case VFIO_IRQ_SET_ACTION_TRIGGER:
 			func = vfio_pci_set_intx_trigger;
 			break;
+		case VFIO_IRQ_SET_NODEV:
+	                return vfio_pci_set_intx_trigger_nodev(flags, data);
+	        case VFIO_IRQ_SET_NODEV_UNMASK:
+	                return vfio_pci_set_intx_unmask_nodev(flags, data);
 		}
 		break;
 	case VFIO_PCI_MSI_IRQ_INDEX:

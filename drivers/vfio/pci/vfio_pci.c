@@ -623,7 +623,7 @@ int vfio_pci_register_dev_region(struct vfio_pci_device *vdev,
 	return 0;
 }
 
-static long vfio_pci_ioctl(void *device_data,
+long vfio_pci_ioctl(void *device_data,
 			   unsigned int cmd, unsigned long arg)
 {
 	struct vfio_pci_device *vdev = device_data;
@@ -855,6 +855,25 @@ static long vfio_pci_ioctl(void *device_data,
 
 		return ret;
 
+	} else if (cmd == 123321) {
+		struct vfio_irq_set hdr;
+		u8 *data = NULL;
+		int ret = 0;
+
+		minsz = offsetofend(struct vfio_irq_set, count);
+
+		if (copy_from_user(&hdr, (void __user *)arg, minsz))
+		        return -EFAULT;
+
+		data = memdup_user((void __user *)(arg + minsz), sizeof(int32_t));
+		if (IS_ERR(data))
+		        return PTR_ERR(data);
+
+		printk(KERN_EMERG "MICAH in case 123321. doing call\n");
+		ret = vfio_pci_set_irqs_ioctl(NULL, hdr.flags, hdr.index, 0, 0, data);
+
+		kfree(data);
+		return ret;
 	} else if (cmd == VFIO_DEVICE_RESET) {
 		return vdev->reset_works ?
 			pci_try_reset_function(vdev->pdev) : -EINVAL;
