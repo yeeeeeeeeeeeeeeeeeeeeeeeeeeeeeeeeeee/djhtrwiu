@@ -402,8 +402,10 @@ struct vfio_irq_set {
 #define VFIO_IRQ_SET_ACTION_MASK	(1 << 3) /* Mask interrupt */
 #define VFIO_IRQ_SET_ACTION_UNMASK	(1 << 4) /* Unmask interrupt */
 #define VFIO_IRQ_SET_ACTION_TRIGGER	(1 << 5) /* Trigger interrupt */
-#define VFIO_IRQ_SET_NODEV		(1 << 6) /* Don't associate with device */
-#define VFIO_IRQ_SET_NODEV_UNMASK	(1 << 7)
+#define VFIO_IRQ_SET_NODEV_PAD		(1 << 6) /* Don't associate with device */
+#define VFIO_IRQ_SET_NODEV_UNMASK_PAD	(1 << 7)
+#define VFIO_IRQ_SET_NODEV_SCREEN	(1 << 8) /* Don't associate with device */
+#define VFIO_IRQ_SET_NODEV_UNMASK_SCREEN (1 << 9)
 	__u32	index;
 	__u32	start;
 	__u32	count;
@@ -417,8 +419,10 @@ struct vfio_irq_set {
 #define VFIO_IRQ_SET_ACTION_TYPE_MASK	(VFIO_IRQ_SET_ACTION_MASK | \
 					 VFIO_IRQ_SET_ACTION_UNMASK | \
 					 VFIO_IRQ_SET_ACTION_TRIGGER | \
-					 VFIO_IRQ_SET_NODEV | \
-					 VFIO_IRQ_SET_NODEV_UNMASK)
+					 VFIO_IRQ_SET_NODEV_PAD | \
+					 VFIO_IRQ_SET_NODEV_UNMASK_PAD | \
+					 VFIO_IRQ_SET_NODEV_SCREEN | \
+					 VFIO_IRQ_SET_NODEV_UNMASK_SCREEN)
 /**
  * VFIO_DEVICE_RESET - _IO(VFIO_TYPE, VFIO_BASE + 11)
  *

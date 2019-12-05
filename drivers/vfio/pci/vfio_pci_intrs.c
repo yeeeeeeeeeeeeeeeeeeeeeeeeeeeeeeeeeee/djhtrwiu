@@ -30,6 +30,11 @@ struct virqfd *global_51_unmask = NULL;
 bool global_51_is_masked = false;
 static DEFINE_SPINLOCK(global_51_irqlock);
 
+struct eventfd_ctx *global_31_trigger;
+struct virqfd *global_31_unmask = NULL;
+bool global_31_is_masked = false;
+static DEFINE_SPINLOCK(global_31_irqlock);
+
 /*
  * INTx
  */
@@ -42,6 +47,11 @@ static void vfio_send_intx_eventfd(void *opaque, void *unused)
 }
 
 static void vfio_send_global_51_unmask(void *opaque, void *unused)
+{
+	// This should not get called.
+}
+
+static void vfio_send_global_31_unmask(void *opaque, void *unused)
 {
 	// This should not get called.
 }
@@ -78,7 +88,7 @@ void vfio_pci_intx_mask(struct vfio_pci_device *vdev)
 	spin_unlock_irqrestore(&vdev->irqlock, flags);
 }
 
-static int vfio_pci_intx_unmask_handler_nodev(void *opaque, void *unused)
+static int vfio_pci_intx_unmask_handler_nodev_touchpad(void *opaque, void *unused)
 {
 	unsigned long flags;
 
@@ -89,6 +99,19 @@ static int vfio_pci_intx_unmask_handler_nodev(void *opaque, void *unused)
 	}
 	spin_unlock_irqrestore(&global_51_irqlock, flags);
 	return 0;
+}
+
+static int vfio_pci_intx_unmask_handler_nodev_touchscreen(void *opaque, void *unused)
+{
+        unsigned long flags;
+
+        spin_lock_irqsave(&global_31_irqlock, flags);
+        if (global_31_is_masked) {
+                enable_irq(31);
+                global_31_is_masked = false;
+        }
+        spin_unlock_irqrestore(&global_31_irqlock, flags);
+        return 0;
 }
 
 /*
@@ -139,7 +162,7 @@ void vfio_pci_intx_unmask(struct vfio_pci_device *vdev)
 		vfio_send_intx_eventfd(vdev, NULL);
 }
 
-static irqreturn_t vfio_intx_handler_nodev(int irq, void *dev_id)
+static irqreturn_t vfio_intx_handler_nodev_touchpad(int irq, void *dev_id)
 {
 	unsigned long flags;
 	int ret = IRQ_NONE;
@@ -156,6 +179,26 @@ static irqreturn_t vfio_intx_handler_nodev(int irq, void *dev_id)
 	        eventfd_signal(global_51_trigger, 1);
 
 	return ret;
+}
+
+
+static irqreturn_t vfio_intx_handler_nodev_touchscreen(int irq, void *dev_id)
+{
+        unsigned long flags;
+        int ret = IRQ_NONE;
+
+        spin_lock_irqsave(&global_31_irqlock, flags);
+
+        disable_irq_nosync(irq);
+        global_31_is_masked = true;
+        ret = IRQ_HANDLED;
+
+        spin_unlock_irqrestore(&global_31_irqlock, flags);
+
+        if (ret == IRQ_HANDLED)
+                eventfd_signal(global_31_trigger, 1);
+
+        return ret;
 }
 
 static irqreturn_t vfio_intx_handler(int irq, void *dev_id)
@@ -213,7 +256,7 @@ static int vfio_intx_enable(struct vfio_pci_device *vdev)
 	return 0;
 }
 
-static int vfio_intx_set_signal_nodev(int fd)
+static int vfio_intx_set_signal_nodev_touchpad(int fd)
 {
 	struct eventfd_ctx *trigger;
 	int ret;
@@ -229,7 +272,7 @@ static int vfio_intx_set_signal_nodev(int fd)
 	global_51_trigger = trigger;
 
 	printk(KERN_EMERG "MICAH requesting irq 51\n");
-	ret = request_irq(51, vfio_intx_handler_nodev, 0, "touchpad-irq-51", (void*)12345678);
+	ret = request_irq(51, vfio_intx_handler_nodev_touchpad, 0, "touchpad-irq-51", (void*)12345678);
 	if (ret) {
 	        global_51_trigger = NULL;
 	        eventfd_ctx_put(trigger);
@@ -238,6 +281,34 @@ static int vfio_intx_set_signal_nodev(int fd)
 	printk(KERN_EMERG "MICAH got 51\n");
 
 	return 0;
+}
+
+
+static int vfio_intx_set_signal_nodev_touchscreen(int fd)
+{
+        struct eventfd_ctx *trigger;
+        int ret;
+
+        if (fd < 0) /* Disable only */
+                return 0;
+
+        printk(KERN_EMERG "MICAH in vfio_intx_set_signal_nodev_touchscreen\n");
+
+        trigger = eventfd_ctx_fdget(fd);
+        if (IS_ERR(trigger)) {
+                return PTR_ERR(trigger);
+        }
+
+        global_31_trigger = trigger;
+
+        ret = request_irq(31, vfio_intx_handler_nodev_touchscreen, 0, "touchscreen-irq-31", (void*)12345678);
+        if (ret) {
+                global_31_trigger = NULL;
+                eventfd_ctx_put(trigger);
+                return ret;
+        }
+
+        return 0;
 }
 
 static int vfio_intx_set_signal(struct vfio_pci_device *vdev, int fd)
@@ -470,16 +541,30 @@ static void vfio_msi_disable(struct vfio_pci_device *vdev, bool msix)
 	kfree(vdev->ctx);
 }
 
-static int vfio_pci_set_intx_unmask_nodev(uint32_t flags, void *data)
+static int vfio_pci_set_intx_unmask_nodev_touchpad(uint32_t flags, void *data)
 {
 	int32_t fd = *(int32_t *)data;
 
 	if (fd >= 0)
-	        return vfio_virqfd_enable_nodev(vfio_pci_intx_unmask_handler_nodev,
+	        return vfio_virqfd_enable_nodev(vfio_pci_intx_unmask_handler_nodev_touchpad,
 	                                  vfio_send_global_51_unmask, NULL,
 	                                  &global_51_unmask,
 	                                  fd);
 	return 0;
+}
+
+static int vfio_pci_set_intx_unmask_nodev_touchscreen(uint32_t flags, void *data)
+{
+        int32_t fd = *(int32_t *)data;
+
+        printk(KERN_EMERG "MICAH in vfio_pci_set_intx_unmask_nodev_touchscreen\n");
+
+        if (fd >= 0)
+                return vfio_virqfd_enable_nodev(vfio_pci_intx_unmask_handler_nodev_touchscreen,
+                                          vfio_send_global_31_unmask, NULL,
+                                          &global_31_unmask,
+                                          fd);
+        return 0;
 }
 
 /*
@@ -532,13 +617,21 @@ static int vfio_pci_set_intx_mask(struct vfio_pci_device *vdev,
 	return 0;
 }
 
-static int vfio_pci_set_intx_trigger_nodev(uint32_t flags, void *data)
+static int vfio_pci_set_intx_trigger_nodev_touchpad(uint32_t flags, void *data)
 {
 	int32_t fd;
 	fd = *(int32_t *)data;
 
-	printk(KERN_EMERG "MICAH in vfio_pci_set_intx_trigger_nodev\n");
-	return vfio_intx_set_signal_nodev(fd);
+	printk(KERN_EMERG "MICAH in vfio_pci_set_intx_trigger_nodev_touchpad\n");
+	return vfio_intx_set_signal_nodev_touchpad(fd);
+}
+
+static int vfio_pci_set_intx_trigger_nodev_touchscreen(uint32_t flags, void *data)
+{
+        int32_t fd;
+        fd = *(int32_t *)data;
+
+        return vfio_intx_set_signal_nodev_touchscreen(fd);
 }
 
 static int vfio_pci_set_intx_trigger(struct vfio_pci_device *vdev,
@@ -732,10 +825,18 @@ int vfio_pci_set_irqs_ioctl(struct vfio_pci_device *vdev, uint32_t flags,
 		case VFIO_IRQ_SET_ACTION_TRIGGER:
 			func = vfio_pci_set_intx_trigger;
 			break;
-		case VFIO_IRQ_SET_NODEV:
-	                return vfio_pci_set_intx_trigger_nodev(flags, data);
-	        case VFIO_IRQ_SET_NODEV_UNMASK:
-	                return vfio_pci_set_intx_unmask_nodev(flags, data);
+		case VFIO_IRQ_SET_NODEV_PAD:
+                        printk(KERN_EMERG "MICAH case VFIO_IRQ_SET_NODEV_PAD\n");
+			return vfio_pci_set_intx_trigger_nodev_touchpad(flags, data);
+		case VFIO_IRQ_SET_NODEV_UNMASK_PAD:
+                        printk(KERN_EMERG "MICAH case VFIO_IRQ_SET_NODEV_UNMASK_PAD\n");
+			return vfio_pci_set_intx_unmask_nodev_touchpad(flags, data);
+                case VFIO_IRQ_SET_NODEV_SCREEN:
+                        printk(KERN_EMERG "MICAH case VFIO_IRQ_SET_NODEV_SCREEN\n");
+                        return vfio_pci_set_intx_trigger_nodev_touchscreen(flags, data);
+                case VFIO_IRQ_SET_NODEV_UNMASK_SCREEN:
+                        printk(KERN_EMERG "MICAH case VFIO_IRQ_SET_NODEV_UNMASK_SCREEN\n");
+                        return vfio_pci_set_intx_unmask_nodev_touchscreen(flags, data);
 		}
 		break;
 	case VFIO_PCI_MSI_IRQ_INDEX:
