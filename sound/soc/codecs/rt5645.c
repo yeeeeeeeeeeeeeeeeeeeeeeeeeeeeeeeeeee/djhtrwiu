@@ -3631,10 +3631,16 @@ static const struct rt5645_platform_data jd_mode3_platform_data = {
 	.jd_mode = 3,
 };
 
+<<<<<<< HEAD   (9c4638 Merge "CHROMIUM: Merge 'v4.19.87' into chromeos-4.19" into c)
 static const struct rt5645_platform_data kahlee_platform_data = {
 	.dmic1_data_pin = RT5645_DMIC_DATA_GPIO5,
 	.dmic2_data_pin = RT5645_DMIC_DATA_IN2P,
 	.jd_mode = 3,
+=======
+static const struct rt5645_platform_data lattepanda_board_platform_data = {
+	.jd_mode = 2,
+	.inv_jd1_1 = true
+>>>>>>> BRANCH (fb683b Linux 4.19.88)
 };
 
 static const struct dmi_system_id dmi_platform_data[] = {
@@ -3735,11 +3741,21 @@ static const struct dmi_system_id dmi_platform_data[] = {
 		.driver_data = (void *)&intel_braswell_platform_data,
 	},
 	{
+<<<<<<< HEAD   (9c4638 Merge "CHROMIUM: Merge 'v4.19.87' into chromeos-4.19" into c)
 		.ident = "Chrome Kahlee",
 		.matches = {
 			DMI_MATCH(DMI_PRODUCT_NAME, "Kahlee"),
 		},
 		.driver_data = (void *)&kahlee_platform_data,
+=======
+		.ident = "LattePanda board",
+		.matches = {
+		  DMI_EXACT_MATCH(DMI_BOARD_VENDOR, "AMI Corporation"),
+		  DMI_EXACT_MATCH(DMI_BOARD_NAME, "Cherry Trail CR"),
+		  DMI_EXACT_MATCH(DMI_BOARD_VERSION, "Default string"),
+		},
+		.driver_data = (void *)&lattepanda_board_platform_data,
+>>>>>>> BRANCH (fb683b Linux 4.19.88)
 	},
 	{ }
 };
