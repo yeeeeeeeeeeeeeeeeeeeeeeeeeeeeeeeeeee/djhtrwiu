@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "d6502d2c_1ef955ac",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-update.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-11T23:31:26Z",
+      "side": 1,
+      "message": "Got it. Is there some documentation about what format I need to follow? The only cros-related entry I see is cros-cbas.yaml but I couldn\u0027t figure out what to fill in for $id and $schema.",
+      "parentUuid": "cc1010bd_bd61469c",
+      "revId": "7ab7f7b8813fe551cd75a7ac1875b01e7a5e6537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d0eb40f_8168f68d",
         "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-update.txt",
         "patchSetId": 1
