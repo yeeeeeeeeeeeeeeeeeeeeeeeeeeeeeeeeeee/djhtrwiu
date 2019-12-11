@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66b86a67_d6e6e4c1",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-12-11T23:48:02Z",
+      "side": 1,
+      "message": "I think you need to add an example here. The make dt_binding_check should try to compile the example.",
+      "revId": "4d2d66f6109e03cb18ff66a2f95c1048e519f245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
