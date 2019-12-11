@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cbcc02c_acf38f82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2019-12-11T17:23:39Z",
+      "side": 1,
+      "message": "Please make this BACKPORT: FROMLIST: to indicate that you had to fix a conflict in the original FROMLIST version. You can do this directly in Gerrit.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "ffaaf1a05307b750c1af42289c4677cd4a9b4c1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
