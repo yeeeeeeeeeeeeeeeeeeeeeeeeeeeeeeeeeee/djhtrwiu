@@ -123,6 +123,30 @@
       "revId": "7ab7f7b8813fe551cd75a7ac1875b01e7a5e6537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7088a09_03f80197",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-update.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-11T23:23:15Z",
+      "side": 1,
+      "message": "@Jon: The conflict won\u0027t arise since while performing the backport I will check this and the follow-on change together to update the cros-ec-pd-update driver to be platform agnostic.\n\nI\u0027m also fine with just replacing this with google,cros-ec-pd-notify. I\u0027m just not aware of how many dtsi files we will need to change (there the \"google,cros-ec-pd-update\" node will have to be replaced by \"google,cros-ec-pd-notify\" since the FW update driver will no longer use the DT binding). Stephen, care to comment?",
+      "parentUuid": "483a0342_5526e1a3",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "7ab7f7b8813fe551cd75a7ac1875b01e7a5e6537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
