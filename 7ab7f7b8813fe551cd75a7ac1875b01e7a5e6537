@@ -39,6 +39,30 @@
       "revId": "7ab7f7b8813fe551cd75a7ac1875b01e7a5e6537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb6f6a7f_dbc9aacb",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-update.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1304436
+      },
+      "writtenOn": "2019-12-11T23:15:55Z",
+      "side": 1,
+      "message": "I thought this was getting it\u0027s own DT binding. As Stephen pointed out, this is the binding that is used for the firmware updater. I thought this was changed in crrev.com/c/1831012, but looking now I see it\u0027s still using this binding. That\u0027s my bad. Can we change this to something different so we\u0027re not conflicting with the firmware updater in our tree? The two should be mutually compatible.",
+      "parentUuid": "1d0eb40f_8168f68d",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "7ab7f7b8813fe551cd75a7ac1875b01e7a5e6537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
