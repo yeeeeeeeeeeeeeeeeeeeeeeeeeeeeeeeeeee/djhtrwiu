@@ -22,6 +22,30 @@
       "revId": "4c98eea7789bdedf67331d74ea2828a6ab946fe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "662c9173_dac283de",
+        "filename": "drivers/gpu/drm/i915/intel_psr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1241302
+      },
+      "writtenOn": "2019-12-11T05:55:21Z",
+      "side": 1,
+      "message": "Done. My bad 😊",
+      "parentUuid": "9ef2fd3b_cdba21b4",
+      "range": {
+        "startLine": 313,
+        "startChar": 2,
+        "endLine": 313,
+        "endChar": 71
+      },
+      "revId": "4c98eea7789bdedf67331d74ea2828a6ab946fe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
