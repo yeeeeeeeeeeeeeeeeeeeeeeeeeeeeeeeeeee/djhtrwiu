@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "46c0f13f_b4c928fd",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-update.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-11T23:16:01Z",
+      "side": 1,
+      "message": "Yes, I can do that. Is this an upstream requirement? I followed what I saw in the nearby files so I\u0027m not sure.",
+      "parentUuid": "51358444_6ea3b3c1",
+      "revId": "7ab7f7b8813fe551cd75a7ac1875b01e7a5e6537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d0eb40f_8168f68d",
         "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-update.txt",
         "patchSetId": 1
@@ -53,6 +71,30 @@
       "writtenOn": "2019-12-11T23:15:55Z",
       "side": 1,
       "message": "I thought this was getting it\u0027s own DT binding. As Stephen pointed out, this is the binding that is used for the firmware updater. I thought this was changed in crrev.com/c/1831012, but looking now I see it\u0027s still using this binding. That\u0027s my bad. Can we change this to something different so we\u0027re not conflicting with the firmware updater in our tree? The two should be mutually compatible.",
+      "parentUuid": "1d0eb40f_8168f68d",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 43
+      },
+      "revId": "7ab7f7b8813fe551cd75a7ac1875b01e7a5e6537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "483a0342_5526e1a3",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-update.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-11T23:16:01Z",
+      "side": 1,
+      "message": "Yes. This is part of a cleanup w.r.t that driver:\n- The firmware update driver uses it, but it also receives all MKBP PD events from the EC, so per http://crbug.com/965213 we plan to separate the notification handling into a \"notify\" device driver (it will have both ACPI and non-ACPI variants). The charger firmware update driver will then receive the event notifications (the charger FW update driver can then become a platform driver); this is in my local tree. I would like this part to get merged before backporting it, since the two need to be checked in together.\n\n- The charger firmware update driver is not present in the upstream linux kernel (which is where I will first attempt to submit this patch), so there will not be any driver conflict. \n\n\nThese notifications are planned to be used by the following upstream drivers:\n-cros-ec-usbpd-charger (see http://crrev.com/c/1831013)\n- cros-ec-typec (http://crrev/com/c/1551943)",
       "parentUuid": "1d0eb40f_8168f68d",
       "range": {
         "startLine": 20,
