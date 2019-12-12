@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4c2c387_cee1e56c",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-12-12T21:27:40Z",
+      "side": 1,
+      "message": "Ok. The next question is why we need this at all? Can we detect if the EC supports it at runtime and then populate the device that way? Usually we would want a subnode here if we needed to reference this thing in DT somehow, but I don\u0027t see the usage here. Probably we can just reference the main ec node if we need to and then populate a device at runtime if we want to match to some sort of driver.",
+      "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
