@@ -16,6 +16,24 @@
       "revId": "4d2d66f6109e03cb18ff66a2f95c1048e519f245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40c1d6b8_2ad4b7dc",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-12T00:01:52Z",
+      "side": 1,
+      "message": "make dt_binding_check doesn\u0027t work inside the v4.19 source directory since there is no .config\n\nDo you have instructions regarding running it in Chromium source? The Chrome OS related entry (cros-cbas.yaml) doesn\u0027t have an example.",
+      "parentUuid": "66b86a67_d6e6e4c1",
+      "revId": "4d2d66f6109e03cb18ff66a2f95c1048e519f245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
