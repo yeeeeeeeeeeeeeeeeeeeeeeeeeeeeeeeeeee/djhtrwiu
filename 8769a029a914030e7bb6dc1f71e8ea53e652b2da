@@ -16,6 +16,24 @@
       "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1774565d_4acd7be5",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-12T22:03:42Z",
+      "side": 1,
+      "message": "\u003e  Can we detect if the EC supports it at runtime and then populate the device that way? \n\nOn ACPI platforms, this \"functionality\" is associated with the GOOG0003 device entry in the ACPI tables (see: https://cs.corp.google.com/chromeos_public/src/third_party/coreboot/src/ec/google/chromeec/acpi/pd.asl?rcl\u003d23d2bfea6647026262892d26204b3ec43b315d8d\u0026l\u003d16). I don\u0027t think there is a straight-forward way to detect from the EC whether these notify events are generated (I\u0027m not an EC expert; I imagine we can add a command to get this information but it doesn\u0027t exist at present)\n\nBenson can comment here, but as he stated, some ARM chips have an EC but don\u0027t have PD support, so those wouldn\u0027t send the relevant MKBP events here?\n\n\u003e  Probably we can just reference the main ec node if we need to and then populate a device at runtime if we want to match to some sort of driver.\n\nCan you elaborate a bit on how this is implemented? Do you mean that the I can just use the \"google,cros-ec\" device node name in this driver, and it won\u0027t yield any conflict about two drivers matching / stating the same DT node as compatible? Sorry if this is a dumb question; I\u0027m not sure how driver DT matching table name collision works.\n\nDon\u0027t know if this answers the question, but thanks for bringing this up before I send it out !",
+      "parentUuid": "d4c2c387_cee1e56c",
+      "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
