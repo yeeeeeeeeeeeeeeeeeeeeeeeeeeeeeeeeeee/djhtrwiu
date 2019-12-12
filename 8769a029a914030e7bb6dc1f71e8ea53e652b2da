@@ -52,6 +52,24 @@
       "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d273771a_d306e1b5",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-12-12T23:56:11Z",
+      "side": 1,
+      "message": "\u003e Can you elaborate a bit on how this is implemented? \n\nI\u0027m saying that the cros-ec driver would create a platform device and add it to the platform bus all in software and the pd-notify driver wouldn\u0027t match anything in DT with a compatible string. Instead it would match a device name that is decided. It sounds like on ACPI this wasn\u0027t done and there is some other ACPI device just for this driver. It\u0027s just sort of odd from a DT perspective to have a node with nothing inside it except for a compatible string.",
+      "parentUuid": "1cfd2ed7_53f5689a",
+      "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
