@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea9b0cbb_7325a609",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-12T22:47:28Z",
+      "side": 1,
+      "message": "Fixed this to pass dt_binding_check",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "1d19dfb095539fcc6da7b87fd4563a7b6b35722e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

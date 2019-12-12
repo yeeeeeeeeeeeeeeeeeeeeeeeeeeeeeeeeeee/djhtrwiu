@@ -70,6 +70,24 @@
       "revId": "4d2d66f6109e03cb18ff66a2f95c1048e519f245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b68a85f_85290a85",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-12T22:47:28Z",
+      "side": 1,
+      "message": "Thanks, these instructions along with grepping about robherring\u0027s dt-schema repo did the trick!",
+      "parentUuid": "d7f57fcb_c239daa0",
+      "revId": "4d2d66f6109e03cb18ff66a2f95c1048e519f245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
