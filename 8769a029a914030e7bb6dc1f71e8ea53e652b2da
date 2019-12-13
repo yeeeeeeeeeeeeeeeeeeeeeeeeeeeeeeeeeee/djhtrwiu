@@ -142,6 +142,24 @@
       "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28f358dd_82b849f3",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T20:41:47Z",
+      "side": 1,
+      "message": "@Stephen:\n\nThanks for the suggestion, I think that can work. One question:\n- How would this work for ACPI platforms? these already have the GOOG0003 defined, and so the ACPI version of the driver \"using struct acpi_driver\" would get automatically instantiated using the ACPI core framework.\n- Should we only do the feature check using EC host command in the cros-ec main driver for non-ACPI platforms? i.e for  #ifndef CONFIG_ACPI?",
+      "parentUuid": "628385ff_ccceee53",
+      "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
