@@ -124,6 +124,24 @@
       "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "628385ff_ccceee53",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1209149
+      },
+      "writtenOn": "2019-12-13T09:09:02Z",
+      "side": 1,
+      "message": "Furquan should confirm, but there is EC_FEATURE_USB_PD for those devices that support USB PD functionality. Not sure, though, if there is an old device that doesn\u0027t implement this feature command and has also support for PD. I think that at least Kevin, Bob and Elm support it.\n\nBTW, if at the end we need to add the DT compatible, we should probably start putting this stuff in  \nDocumentation/devicetree/bindings/chrome/ not bindings/mfd. Yes I know that now some of them reside in MFD but is something that\u0027s wrong an we need to fix at some point.",
+      "parentUuid": "30f460d6_9716d05e",
+      "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
