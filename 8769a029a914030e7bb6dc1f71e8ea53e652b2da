@@ -106,6 +106,24 @@
       "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30f460d6_9716d05e",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T04:17:53Z",
+      "side": 1,
+      "message": "Let\u0027s ask Furquan:\n\nFurquan, is there any specific reason that cros-ec-pd-update was specified in a DT node (and not just probed for at run-time)? We\u0027re trying to understand whether this notify driver needs a DT node.\n\nSecondly, is there an EC host command that we can use to determine whether the EC supports USB PD functionality?",
+      "parentUuid": "3a913741_59b29d74",
+      "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
