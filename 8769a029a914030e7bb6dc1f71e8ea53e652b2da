@@ -88,6 +88,24 @@
       "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a913741_59b29d74",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2019-12-13T02:35:25Z",
+      "side": 1,
+      "message": "Yes is there some sort of EC host command we can send at cros-ec driver probe time to figure out that PD is supported or not? Maybe like a \"get pd info\" command? If so, then the main cros-ec driver can send that host command and figure out that type-c is present and then call platform_device_register_simple() or something like that to split off the PD notification logic into a different device driver. It\u0027s a logical device instead of a physical one, mostly to contain the code for different subsystems in different places.",
+      "parentUuid": "299d0bb7_f034b4a2",
+      "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
