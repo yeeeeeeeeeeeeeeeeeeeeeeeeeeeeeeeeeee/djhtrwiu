@@ -70,6 +70,24 @@
       "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "299d0bb7_f034b4a2",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-13T00:08:40Z",
+      "side": 1,
+      "message": "\u003e It\u0027s just sort of odd from a DT perspective to have a node with nothing inside it except for a compatible string.\n\nProbably makes sense to note that this design seems to be based off the original cros-ec-pd-update DT node, which looks like it is just a compatible string (reference: https://cs.corp.google.com/chromeos_public/src/third_party/kernel/v4.4/arch/arm64/boot/dts/rockchip/rk3399-gru.dtsi?rcl\u003dabccdc218275d6f5c734887aefb15d87cc5a9812\u0026l\u003d964) \n\nN.B: cros-ec-pd-update was never upstreamed, so it could be that such a DT binding is not allowed upstream.\n\n\u003e I\u0027m saying that the cros-ec driver would create a platform device and add it to the platform bus all in software and the pd-notify driver wouldn\u0027t match anything in DT with a compatible string. Instead it would match a device name that is decided. \n\nSome ECs don\u0027t support PD altogether (they don\u0027t have Type C ports) Also, where would the pd-notify driver obtain the device name to match against ? From an EC host command? Not sure if one exists for this (can confirm though).",
+      "parentUuid": "d273771a_d306e1b5",
+      "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
