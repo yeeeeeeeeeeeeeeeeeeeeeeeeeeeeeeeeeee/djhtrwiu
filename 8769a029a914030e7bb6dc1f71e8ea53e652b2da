@@ -196,6 +196,24 @@
       "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1af28cf_20ff626d",
+        "filename": "Documentation/devicetree/bindings/mfd/google,cros-ec-pd-notify.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2019-12-17T01:05:06Z",
+      "side": 1,
+      "message": "Experimented a bit more, and it looks like on ACPI the notifications aren\u0027t sent through the MKBP event handler, so we will likely have to keep ACPI and non-ACPI implementations. However, we can still remove the DT dependency on non-ACPI platforms.",
+      "parentUuid": "c0e74027_c84fe60a",
+      "revId": "8769a029a914030e7bb6dc1f71e8ea53e652b2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
