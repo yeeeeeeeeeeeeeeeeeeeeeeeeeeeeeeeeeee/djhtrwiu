@@ -168,7 +168,11 @@ int drm_mode_rmfb(struct drm_device *dev,
 		  void *data, struct drm_file *file_priv);
 int drm_mode_getfb(struct drm_device *dev,
 		   void *data, struct drm_file *file_priv);
+<<<<<<< HEAD   (cb7ab3 CHROMIUM: config: enable igb driver)
 int drm_mode_getfb2(struct drm_device *dev,
+=======
+int drm_mode_getfb2_ioctl(struct drm_device *dev,
+>>>>>>> CHANGE (784c81 FROMGIT: drm: Add getfb2 ioctl)
 			  void *data, struct drm_file *file_priv);
 int drm_mode_dirtyfb_ioctl(struct drm_device *dev,
 			   void *data, struct drm_file *file_priv);
