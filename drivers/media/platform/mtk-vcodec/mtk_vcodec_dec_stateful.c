@@ -372,6 +372,9 @@ static void mtk_vdec_worker(struct work_struct *work)
 		v4l2_m2m_buf_done(&dst_buf_info->vb, VB2_BUF_STATE_DONE);
 		clean_free_buffer(ctx);
 		v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);
+		mutex_lock(&ctx->lock);
+		ctx->is_flushing = false;
+		mutex_unlock(&ctx->lock);
 		return;
 	}
 
