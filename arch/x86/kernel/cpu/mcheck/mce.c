@@ -1659,6 +1659,10 @@ static int __mcheck_cpu_apply_quirks(struct cpuinfo_x86 *c)
 		 */
 		if (c->x86 == 0x15 && c->x86_model <= 0xf)
 			mce_flags.overflow_recov = 1;
+<<<<<<< HEAD   (6c89dd LAKITU: merge-v4.14.158 from branch/tag: v4.14.158 into bran)
+=======
+
+>>>>>>> BRANCH (bfb9e5 Linux 4.14.159)
 	}
 
 	if (c->x86_vendor == X86_VENDOR_INTEL) {

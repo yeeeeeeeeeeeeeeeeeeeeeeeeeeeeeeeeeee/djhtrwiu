@@ -4929,7 +4929,11 @@ static enum hrtimer_restart sched_cfs_period_timer(struct hrtimer *timer)
 			u64 new, old = ktime_to_ns(cfs_b->period);
 
 			/*
+<<<<<<< HEAD   (6c89dd LAKITU: merge-v4.14.158 from branch/tag: v4.14.158 into bran)
 			 * Grow period by a factor of 2 to avoid lossing precision.
+=======
+			 * Grow period by a factor of 2 to avoid losing precision.
+>>>>>>> BRANCH (bfb9e5 Linux 4.14.159)
 			 * Precision loss in the quota/period ratio can cause __cfs_schedulable
 			 * to fail.
 			 */
@@ -4939,6 +4943,7 @@ static enum hrtimer_restart sched_cfs_period_timer(struct hrtimer *timer)
 				cfs_b->quota *= 2;
 
 				pr_warn_ratelimited(
+<<<<<<< HEAD   (6c89dd LAKITU: merge-v4.14.158 from branch/tag: v4.14.158 into bran)
 	"cfs_period_timer[cpu%d]: period too short, scaling up (new cfs_period_us %lld, cfs_quota_us = %lld)\n",
 					smp_processor_id(),
 					div_u64(new, NSEC_PER_USEC),
@@ -4946,6 +4951,15 @@ static enum hrtimer_restart sched_cfs_period_timer(struct hrtimer *timer)
 			} else {
 				pr_warn_ratelimited(
 	"cfs_period_timer[cpu%d]: period too short, but cannot scale up without losing precision (cfs_period_us %lld, cfs_quota_us = %lld)\n",
+=======
+	"cfs_period_timer[cpu%d]: period too short, scaling up (new cfs_period_us = %lld, cfs_quota_us = %lld)\n",
+					smp_processor_id(),
+					div_u64(new, NSEC_PER_USEC),
+					div_u64(cfs_b->quota, NSEC_PER_USEC));
+			} else {
+				pr_warn_ratelimited(
+	"cfs_period_timer[cpu%d]: period too short, but cannot scale up without losing precision (cfs_period_us = %lld, cfs_quota_us = %lld)\n",
+>>>>>>> BRANCH (bfb9e5 Linux 4.14.159)
 					smp_processor_id(),
 					div_u64(old, NSEC_PER_USEC),
 					div_u64(cfs_b->quota, NSEC_PER_USEC));

@@ -1154,10 +1154,28 @@ static void acpi_dev_pm_detach(struct device *dev, bool power_off)
  */
 int acpi_dev_pm_attach(struct device *dev, bool power_on)
 {
+	/*
+	 * Skip devices whose ACPI companions match the device IDs below,
+	 * because they require special power management handling incompatible
+	 * with the generic ACPI PM domain.
+	 */
+	static const struct acpi_device_id special_pm_ids[] = {
+		{"PNP0C0B", }, /* Generic ACPI fan */
+		{"INT3404", }, /* Fan */
+		{}
+	};
 	struct acpi_device *adev = ACPI_COMPANION(dev);
 
+<<<<<<< HEAD   (6c89dd LAKITU: merge-v4.14.158 from branch/tag: v4.14.158 into bran)
 	if (!adev)
 		return 0;
+=======
+	if (!adev || !acpi_match_device_ids(adev, special_pm_ids))
+		return -ENODEV;
+
+	if (dev->pm_domain)
+		return -EEXIST;
+>>>>>>> BRANCH (bfb9e5 Linux 4.14.159)
 
 	/*
 	 * Only attach the power domain to the first device if the
