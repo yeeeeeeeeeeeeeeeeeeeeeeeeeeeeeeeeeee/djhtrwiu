@@ -113,8 +113,7 @@ void mtk_cam_dev_dequeue_frame(struct mtk_cam_dev *cam,
 	unsigned long flags;
 	unsigned int fbc_cnt;
 
-	if (vb->vb2_queue->uses_requests ||
-		!cam->vdev_nodes[node_id].enabled || !cam->streaming)
+	if (!cam->vdev_nodes[node_id].enabled || !cam->streaming)
 		return;
 
 	/*
@@ -133,7 +132,7 @@ void mtk_cam_dev_dequeue_frame(struct mtk_cam_dev *cam,
 	/* Update sequence number to the last enqueued sn# if FBC is zero */
 	if (!fbc_cnt)
 		seq_no = p1_dev->enqueued_meta_seq_no[node_id -
-			MTK_CAM_P1_META_OUT_0];
+						      MTK_CAM_P1_META_OUT_0];
 
 	spin_lock_irqsave(&node->buf_list_lock, flags);
 	list_for_each_entry_safe(buf, buf_prev, &node->buf_list, list) {
@@ -146,8 +145,8 @@ void mtk_cam_dev_dequeue_frame(struct mtk_cam_dev *cam,
 		vb2_buffer_done(vb, VB2_BUF_STATE_DONE);
 		list_del(&buf->list);
 		dev_dbg(dev, "node:%d meta buf_seq:%d:%d:%d is dued\n",
-			 buf->node_id, buf->seq_no, buf->vbb.vb2_buf.index,
-			 buf->vbb.sequence);
+			buf->node_id, buf->seq_no, buf->vbb.vb2_buf.index,
+			buf->vbb.sequence);
 	}
 	spin_unlock_irqrestore(&node->buf_list_lock, flags);
 }
