@@ -142,7 +142,6 @@
 	};
 };
 
-
 &apps_rsc {
 	pm6150-rpmh-regulators {
 		compatible = "qcom,pm6150-rpmh-regulators";
@@ -487,6 +486,16 @@ edp_brij_i2c: &i2c2 {
 			};
 		};
 	};
+};
+
+&msm_dp {
+       status = "ok";
+       vdda-1p2-supply = <&vdda_usb_ss_dp_1p2>;
+       vdda-0p9-supply = <&vdda_usb_ss_dp_core>;
+};
+
+&dp_pll {
+       status = "okay";
 };
 
 ap_ts_pen_1v8: &i2c4 {
