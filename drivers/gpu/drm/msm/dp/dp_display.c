@@ -635,10 +635,20 @@ static int dp_display_prepare(struct msm_dp *dp)
 	return 0;
 }
 
+static void dp_display_dump(struct msm_dp *dp_display)
+{
+	struct dp_display_private *dp;
+
+	dp = container_of(dp_display, struct dp_display_private, dp_display);
+
+	dp_panel_dump_regs(dp->panel);
+}
+
 static int dp_display_enable(struct msm_dp *dp_display)
 {
 	int rc = 0;
 	struct dp_display_private *dp;
+	bool dump_dp = false;
 
 	dp = container_of(dp_display, struct dp_display_private, dp_display);
 
@@ -652,6 +662,9 @@ static int dp_display_enable(struct msm_dp *dp_display)
 	rc = dp_ctrl_on(dp->ctrl);
 	if (!rc)
 		dp->power_on = true;
+
+	if (dump_dp != false)
+		dp_display_dump(dp_display);
 
 	return rc;
 }
