@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e507e5e7_dae0db4e",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-12-24T12:55:30Z",
+      "side": 0,
+      "message": "I removed SET_CONTROL as it\u0027s not documented in the spec patch yet.\nOnce we decide how to define the control, I\u0027ll get it back.",
+      "revId": "3d44e3692a88199694161e2b0d8d0ba088e27dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

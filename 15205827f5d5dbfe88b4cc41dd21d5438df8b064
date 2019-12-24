@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dec2511_ca964b3a",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-12-24T12:55:30Z",
+      "side": 1,
+      "message": "I reordered the definitions of enum and structs in this order:\n\n* Image formats\n* Configs\n* Controls\n  * Header\n  * Each control\n* Events",
+      "revId": "15205827f5d5dbfe88b4cc41dd21d5438df8b064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "800ce568_33a3e9ae",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2019-12-24T12:55:30Z",
+      "side": 1,
+      "message": "I just copied comments from drm_fourcc.h. Need to be rewritten.",
+      "range": {
+        "startLine": 53,
+        "startChar": 29,
+        "endLine": 53,
+        "endChar": 52
+      },
+      "revId": "15205827f5d5dbfe88b4cc41dd21d5438df8b064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
