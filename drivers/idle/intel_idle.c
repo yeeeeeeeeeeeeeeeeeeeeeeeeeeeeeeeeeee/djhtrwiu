@@ -1125,6 +1125,8 @@ static const struct x86_cpu_id intel_idle_ids[] __initconst = {
 	ICPU(INTEL_FAM6_ATOM_GOLDMONT,		idle_cpu_bxt),
 	ICPU(INTEL_FAM6_ATOM_GOLDMONT_PLUS,	idle_cpu_bxt),
 	ICPU(INTEL_FAM6_ATOM_GOLDMONT_X,	idle_cpu_dnv),
+	ICPU(INTEL_FAM6_COMETLAKE_L,		idle_cpu_skl),
+	ICPU(INTEL_FAM6_COMETLAKE,		idle_cpu_skl),
 	{}
 };
 
