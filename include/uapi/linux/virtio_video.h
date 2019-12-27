@@ -157,6 +157,7 @@ enum virtio_video_cmd_type {
 	VIRTIO_VIDEO_CMD_STREAM_DESTROY,
 	VIRTIO_VIDEO_CMD_STREAM_DRAIN,
 	VIRTIO_VIDEO_CMD_RESOURCE_CREATE,
+	VIRTIO_VIDEO_CMD_RESOURCE_IMPORT,
 	VIRTIO_VIDEO_CMD_RESOURCE_QUEUE,
 	VIRTIO_VIDEO_CMD_QUEUE_CLEAR,
 	VIRTIO_VIDEO_CMD_GET_PARAMS,
@@ -237,6 +238,7 @@ struct virtio_video_query_capability_resp {
 /* VIRTIO_VIDEO_CMD_STREAM_CREATE */
 enum virtio_video_mem_type {
 	VIRTIO_VIDEO_MEM_TYPE_GUEST_PAGES,
+	VIRTIO_VIDEO_MEM_TYPE_IMPORT_BUFFERS,
 };
 
 struct virtio_video_stream_create {
@@ -276,6 +278,24 @@ struct virtio_video_resource_create {
 	__le32 plane_offsets[VIRTIO_VIDEO_MAX_PLANES];
 	__le32 num_entries[VIRTIO_VIDEO_MAX_PLANES];
 	/* Followed by struct virtio_video_mem_entry entries[] */
+};
+
+/* VIRTIO_VIDEO_CMD_RESOURCE_IMPORT */
+struct virtio_video_resource_plane_info {
+	__le64 uuid_low;
+	__le64 uuid_high;
+	__le32 offset;
+	__le32 length;
+};
+
+struct virtio_video_resource_import {
+	struct virtio_video_cmd_hdr hdr;
+	__le32 queue_type; /* One of VIRTIO_VIDEO_QUEUE_TYPE_* types */
+	__le32 resource_id;
+	__le32 num_planes;
+	__u8 padding[4];
+	struct virtio_video_resource_plane_info
+	plane_info[VIRTIO_VIDEO_MAX_PLANES];
 };
 
 /* VIRTIO_VIDEO_CMD_RESOURCE_QUEUE */
