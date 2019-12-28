@@ -605,6 +605,7 @@ void dp_catalog_ctrl_config_msa(struct dp_catalog *dp_catalog,
 {
 	u32 pixel_m, pixel_n;
 	u32 mvid, nvid;
+	u32 const nvid_fixed = 0x8000;
 	u64 mvid_calc;
 	struct dp_catalog_private *catalog = container_of(dp_catalog,
 				struct dp_catalog_private, dp_catalog);
@@ -634,6 +635,13 @@ void dp_catalog_ctrl_config_msa(struct dp_catalog *dp_catalog,
 
 		mvid = (pixel_m & 0xFFFF) * 5;
 		nvid = (0xFFFF & (~pixel_n)) + (pixel_m & 0xFFFF);
+
+		if (nvid < nvid_fixed) {
+		      u32 temp;
+		      temp = (nvid_fixed / nvid) * nvid;
+		      mvid = (nvid_fixed / nvid) * mvid;
+		      nvid = temp;
+		}
 
 		DRM_DEBUG_DP("rate = %d\n", rate);
 
