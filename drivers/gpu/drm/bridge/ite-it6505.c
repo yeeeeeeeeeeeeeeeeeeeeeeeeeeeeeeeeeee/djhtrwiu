@@ -30,42 +30,40 @@
 
 #include <sound/hdmi-codec.h>
 
-#define AX 0
-#define BX 1
-#define AUDSEL I2S
-#define AUDTYPE LPCM
-#define AUDFS AUD48K
-#define AUDCH 2
+#define AUDIO_SELECT I2S
+#define AUDIO_TYPE LPCM
+#define AUDIO_SAMPLE_RATE AUD48K
+#define AUDIO_CHANNEL_COUNT 2
 
 /*
  * 0: Standard I2S
  * 1: 32bit I2S
  */
-#define I2SINPUTFMT 1
+#define I2S_INPUT_FORMAT 1
 
 /*
  * 0: Left-justified
  * 1: Right-justified
  */
-#define I2SJUSTIFIED 0
+#define I2S_JUSTIFIED 0
 
 /*
  * 0: Data delay 1T correspond to WS
  * 1: No data delay correspond to WS
  */
-#define I2SDATADELAY 0
+#define I2S_DATA_DELAY 0
 
 /*
  * 0: Left channel
  * 1: Right channel
  */
-#define I2SWSCHANNEL 0
+#define I2S_WS_CHANNEL 0
 
 /*
  * 0: MSB shift first
  * 1: LSB shift first
  */
-#define I2SDATASEQ 0
+#define I2S_DATA_SEQUENCE 0
 
 /*
  * IT6505 maximum link rate
@@ -84,27 +82,23 @@
 
 /* User define training lane count */
 #define TRAINING_LANE_COUNT 4
-#define LANESWAP 0
-#define ENSSC 1
-#define FLAGTRAINDOWN 150
-#define POLLINGKSVLIST 400
-#define TRAINFAILCNT 5
-#define TRAINFAILHPD 3
+#define ENABLE_DP_LANE_SWAP 0
+#define POLLING_TRAIN_DOWN 150
+#define POLLING_KSV_LIST 500
+#define AUTO_TRAIN_FAIL_COUNT 5
+#define RETURN_FSM_HPD 3
 #define AUX_WAIT_TIMEOUT_MS 15
-#define PCLK_DELAY 1
-#define PCLK_INV 0
+#define PIXEL_CLK_DELAY 1
+#define PIXEL_CLK_INVERSE 0
 #define ADJUST_PHASE_THRESHOLD 80000
-#define PWROFFRETRYTIME 5
-#define MAXPCLK 95000
-#define DEFAULTHDCP 1
-#define DEFAULTAUDIO 0
-#define DEFAULTPWRONOFF 1
-#define DEFAULTDRVHOLD 0
-#define DEFAULTPWRON 0
+#define PWROFF_RETRY_TIME 5
+#define MAX_PIXEL_CLK 95000
+#define DEFAULT_HDCP 1
+#define DEFAULT_AUDIO 0
+#define DEFAULT_PWR_ON_OFF 1
+#define DEFAULT_DRV_HOLD 0
+#define DEFAULT_PWR_ON 0
 #define AUX_FIFO_MAX_SIZE 0x10
-
-/* AX or BX */
-#define CHIP_VERSION BX
 
 /*
  * User define afe settings for different platforms
@@ -118,23 +112,23 @@ static u8 afe_setting_table[2][3] = {
 	{0x93, 0x2A, 0x85}
 };
 
-enum sys_status {
+enum it6505_sys_state {
 	SYS_UNPLUG = 0,
 	SYS_HPD,
 	SYS_AUTOTRAIN,
 	SYS_WAIT,
 	SYS_TRAINFAIL,
-	SYS_ReHDCP,
+	SYS_HDCP,
 	SYS_NOROP,
-	SYS_Unknown,
+	SYS_UNKNOWN,
 };
 
-enum it6505_aud_sel {
+enum it6505_audio_select {
 	I2S = 0,
 	SPDIF,
 };
 
-enum it6505_aud_fs {
+enum it6505_audio_sample_rate {
 	AUD24K = 0x6,
 	AUD32K = 0x3,
 	AUD48K = 0x2,
@@ -145,13 +139,13 @@ enum it6505_aud_fs {
 	AUD176P4K = 0xC,
 };
 
-enum it6505_aud_type {
+enum it6505_audio_type {
 	LPCM = 0,
 	NLPCM,
 	DSS,
 };
 
-enum aud_word_length {
+enum it6505_audio_word_length {
 	AUD16BIT = 0,
 	AUD18BIT,
 	AUD20BIT,
@@ -159,7 +153,7 @@ enum aud_word_length {
 };
 
 /* Audio Sample Word Length: AUD16BIT, AUD18BIT, AUD20BIT, AUD24BIT */
-#define AUDWORDLENGTH AUD24BIT
+#define AUDIO_WORD_LENGTH AUD24BIT
 
 enum it6505_link_rate {
 	RBR,
@@ -192,28 +186,28 @@ struct it6505 {
 	struct extcon_dev *extcon;
 	struct work_struct extcon_wq;
 	struct delayed_work delayed_audio;
-	enum sys_status status;
+	enum it6505_sys_state state;
 	bool hbr;
 	u8 lane_count;
-	bool en_ssc;
-	bool laneswap_disabled;
-	bool laneswap;
+	bool enable_ssc;
+	bool lane_swap_disabled;
+	bool lane_swap;
 
-	enum it6505_aud_sel aud_sel;
-	enum it6505_aud_fs aud_fs;
-	enum it6505_aud_type aud_type;
+	enum it6505_audio_select audio_select;
+	enum it6505_audio_sample_rate aud_fs;
+	enum it6505_audio_type audio_type;
+	enum it6505_audio_word_length audwordlength;
 	u8 aud_ch;
-	u8 i2s_input_fmt;
+	u8 i2s_input_format;
 	u8 i2s_justified;
 	u8 i2s_data_delay;
 	u8 i2s_ws_channel;
-	u8 i2s_data_seq;
-	enum aud_word_length audwordlength;
+	u8 i2s_data_sequence;
 	bool hdcp_flag;
-	bool en_hdcp;
-	unsigned int en_pwronoff;
-	unsigned int en_audio;
-	u8 cntfsm;
+	bool enable_hdcp;
+	unsigned int enable_pwr_on_off;
+	unsigned int enable_audio;
+	u8 auto_train_count;
 	u8 train_fail_hpd;
 	bool cp_capable;
 	u8 sha1_input[64];
@@ -222,7 +216,7 @@ struct it6505 {
 	bool powered;
 	u8 dpcd_sink_count;
 	/* it6505 driver hold option */
-	unsigned int drv_hold;
+	bool enable_drv_hold;
 
 	hdmi_codec_plugged_cb plugged_cb;
 	struct device *codec_dev;
@@ -386,22 +380,22 @@ static inline struct it6505 *bridge_to_it6505(struct drm_bridge *bridge)
 
 static void it6505_init_fsm(struct it6505 *it6505)
 {
-	it6505->aud_sel = AUDSEL;
-	it6505->aud_fs = AUDFS;
-	it6505->aud_ch = AUDCH;
-	it6505->aud_type = AUDTYPE;
-	it6505->i2s_input_fmt = I2SINPUTFMT;
-	it6505->i2s_justified = I2SJUSTIFIED;
-	it6505->i2s_data_delay = I2SDATADELAY;
-	it6505->i2s_ws_channel = I2SWSCHANNEL;
-	it6505->i2s_data_seq = I2SDATASEQ;
-	it6505->audwordlength = AUDWORDLENGTH;
-	it6505->en_audio = DEFAULTAUDIO;
-	it6505->en_hdcp = DEFAULTHDCP ? true : false;
+	it6505->audio_select = AUDIO_SELECT;
+	it6505->aud_fs = AUDIO_SAMPLE_RATE;
+	it6505->aud_ch = AUDIO_CHANNEL_COUNT;
+	it6505->audio_type = AUDIO_TYPE;
+	it6505->i2s_input_format = I2S_INPUT_FORMAT;
+	it6505->i2s_justified = I2S_JUSTIFIED;
+	it6505->i2s_data_delay = I2S_DATA_DELAY;
+	it6505->i2s_ws_channel = I2S_WS_CHANNEL;
+	it6505->i2s_data_sequence = I2S_DATA_SEQUENCE;
+	it6505->audwordlength = AUDIO_WORD_LENGTH;
+	it6505->enable_audio = DEFAULT_AUDIO;
+	it6505->enable_hdcp = DEFAULT_HDCP ? true : false;
 	it6505->lane_count = min(MAX_LANE_COUNT, TRAINING_LANE_COUNT);
 	it6505->hbr = min(MAX_LINK_RATE, TRAINING_LINK_RATE) ? true : false;
-	it6505->en_ssc = ENSSC ? true : false;
-	it6505->laneswap = LANESWAP ? true : false;
+	it6505->enable_ssc = true;
+	it6505->lane_swap = ENABLE_DP_LANE_SWAP ? true : false;
 }
 
 static void it6505_lane_termination_on(struct it6505 *it6505)
@@ -412,7 +406,7 @@ static void it6505_lane_termination_on(struct it6505 *it6505)
 	}
 
 	if (dptx_read(it6505, 0xCF) == 0x70) {
-		if (it6505->laneswap) {
+		if (it6505->lane_swap) {
 			switch (it6505->lane_count) {
 			case 1:
 			case 2:
@@ -450,7 +444,7 @@ static void it6505_lane_termination_off(struct it6505 *it6505)
 
 static void it6505_lane_power_on(struct it6505 *it6505)
 {
-	if (it6505->laneswap) {
+	if (it6505->lane_swap) {
 		switch (it6505->lane_count) {
 		case 1:
 			dptx_set_bits(it6505, 0x5C, 0xF1, 0x81);
@@ -742,7 +736,7 @@ static void it6505_audio_disable(struct it6505 *it6505)
 	dptx_set_bits(it6505, 0xB8, 0x0F, 0x00);
 	dptx_set_bits(it6505, 0xE8, 0x22, 0x00);
 	dptx_set_bits(it6505, 0x05, 0x02, 0x02);
-	it6505->en_audio = 0;
+	it6505->enable_audio = 0;
 }
 
 static const char *const state_string[] = {
@@ -751,12 +745,12 @@ static const char *const state_string[] = {
 	[SYS_AUTOTRAIN] = "SYS_AUTOTRAIN",
 	[SYS_WAIT] = "SYS_WAIT",
 	[SYS_TRAINFAIL] = "SYS_TRAINFAIL",
-	[SYS_ReHDCP] = "SYS_ReHDCP",
+	[SYS_HDCP] = "SYS_HDCP",
 	[SYS_NOROP] = "SYS_NOROP",
-	[SYS_Unknown] = "SYS_Unknown",
+	[SYS_UNKNOWN] = "SYS_UNKNOWN",
 };
 
-static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
+static void dptx_sys_chg(struct it6505 *it6505, enum it6505_sys_state newstate)
 {
 	int i = 0;
 	struct device *dev = &it6505->client->dev;
@@ -765,21 +759,21 @@ static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 		if (!dptx_get_sink_hpd(it6505))
 			newstate = SYS_UNPLUG;
 	}
-	if (it6505->status == newstate)
+	if (it6505->state == newstate)
 		return;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "sys_state change: %s -> %s",
-			     state_string[it6505->status],
+			     state_string[it6505->state],
 			     state_string[newstate]);
-	it6505->status = newstate;
+	it6505->state = newstate;
 
-	switch (it6505->status) {
+	switch (it6505->state) {
 	case SYS_UNPLUG:
 		kfree(it6505->edid);
 		it6505->edid = NULL;
 		DRM_DEV_DEBUG_DRIVER(dev, "Free it6505 EDID memory");
 
-		if (it6505->en_audio)
+		if (it6505->enable_audio)
 			it6505_audio_disable(it6505);
 
 		it6505_init_and_mask_on(it6505);
@@ -792,7 +786,7 @@ static void dptx_sys_chg(struct it6505 *it6505, enum sys_status newstate)
 		break;
 	case SYS_WAIT:
 		break;
-	case SYS_ReHDCP:
+	case SYS_HDCP:
 		break;
 	case SYS_NOROP:
 		for (i = 0; i < 3; i++)
@@ -1033,7 +1027,7 @@ static int it6505_get_modes(struct drm_connector *connector)
 	int err, num_modes = 0, i;
 	struct device *dev = &it6505->client->dev;
 
-	it6505->train_fail_hpd = TRAINFAILHPD;
+	it6505->train_fail_hpd = RETURN_FSM_HPD;
 	DRM_DEV_DEBUG_DRIVER(dev, "sink_count:%d", it6505->dpcd_sink_count);
 
 	if (it6505->edid)
@@ -1140,10 +1134,10 @@ static void it6505_extcon_work(struct work_struct *work)
 {
 	struct it6505 *it6505 = container_of(work, struct it6505, extcon_wq);
 	int state = extcon_get_state(it6505->extcon, EXTCON_DISP_DP);
-	unsigned int pwroffretry = 0;
+	unsigned int pwroffretry;
 	struct device *dev = &it6505->client->dev;
 
-	if (it6505->drv_hold)
+	if (it6505->enable_drv_hold)
 		return;
 	mutex_lock(&it6505->lock);
 	DRM_DEV_DEBUG_DRIVER(dev, "EXTCON_DISP_DP = 0x%02x", state);
@@ -1155,10 +1149,10 @@ static void it6505_extcon_work(struct work_struct *work)
 			it6505_lane_off(it6505);
 		it6505_aux_on(it6505);
 	} else {
-		if (it6505->en_pwronoff) {
+		if (it6505->enable_pwr_on_off) {
 			DRM_DEV_DEBUG_DRIVER(dev, "start to power off");
 			while (it6505_poweroff(it6505) &&
-			       pwroffretry++ < PWROFFRETRYTIME) {
+			       pwroffretry++ < PWROFF_RETRY_TIME) {
 				DRM_DEV_DEBUG_DRIVER(dev,
 						     "power off fail %d times",
 						     pwroffretry);
@@ -1263,7 +1257,7 @@ it6505_bridge_mode_valid(struct drm_bridge *bridge,
 		return MODE_NO_INTERLACE;
 
 	/* Max 1200p at 5.4 Ghz, one lane */
-	if (mode->clock > MAXPCLK)
+	if (mode->clock > MAX_PIXEL_CLK)
 		return MODE_CLOCK_HIGH;
 	video->clock = mode->clock;
 
@@ -1339,64 +1333,64 @@ static bool it6505_audio_input(struct it6505 *it6505)
 
 static void dptx_set_audio_format(struct it6505 *it6505)
 {
-	unsigned int audsrc;
+	unsigned int audio_source_count;
 
 	/* I2S MODE */
 	dptx_write(it6505, 0xB9,
-	       (it6505->audwordlength << 5) | (it6505->i2s_data_seq << 4) |
+	       (it6505->audwordlength << 5) | (it6505->i2s_data_sequence << 4) |
 		       (it6505->i2s_ws_channel << 3) |
 		       (it6505->i2s_data_delay << 2) |
-		       (it6505->i2s_justified << 1) | it6505->i2s_input_fmt);
-	if (it6505->aud_sel == SPDIF) {
+		       (it6505->i2s_justified << 1) | it6505->i2s_input_format);
+	if (it6505->audio_select == SPDIF) {
 		dptx_write(it6505, 0xBA, 0x00);
 		/* 0x30 = 128*FS */
 		dptx_set_bits(it6505, 0x11, 0xF0, 0x30);
 	} else {
-		dptx_write(it6505, 0xBA, 0xe4);
+		dptx_write(it6505, 0xBA, 0xE4);
 	}
 
 	dptx_write(it6505, 0xBB, 0x20);
 	dptx_write(it6505, 0xBC, 0x00);
-	audsrc = 1;
+	audio_source_count = 1;
 
 	if (it6505->aud_ch > 2)
-		audsrc |= 2;
+		audio_source_count |= 2;
 
 	if (it6505->aud_ch > 4)
-		audsrc |= 4;
+		audio_source_count |= 4;
 
 	if (it6505->aud_ch > 6)
-		audsrc |= 8;
+		audio_source_count |= 8;
 
-	audsrc |= it6505->aud_sel << 4;
+	audio_source_count |= it6505->audio_select << 4;
 
-	dptx_write(it6505, 0xB8, audsrc);
+	dptx_write(it6505, 0xB8, audio_source_count);
 }
 
 static void dptx_set_audio_channel_status(struct it6505 *it6505)
 {
-	enum it6505_aud_fs audfs = it6505->aud_fs;
+	enum it6505_audio_sample_rate audio_sample_rate = it6505->aud_fs;
 
 	/* Channel Status */
-	dptx_write(it6505, 0xBF, it6505->aud_type << 1);
+	dptx_write(it6505, 0xBF, it6505->audio_type << 1);
 	dptx_write(it6505, 0xC0, 0x00);
 	dptx_write(it6505, 0xC1, 0x00);
-	dptx_write(it6505, 0xC2, audfs);
+	dptx_write(it6505, 0xC2, audio_sample_rate);
 	switch (it6505->audwordlength) {
 	case AUD16BIT:
-		dptx_write(it6505, 0xC3, (~audfs << 4) + 0x02);
+		dptx_write(it6505, 0xC3, (~audio_sample_rate << 4) + 0x02);
 		break;
 
 	case AUD18BIT:
-		dptx_write(it6505, 0xC3, (~audfs << 4) + 0x04);
+		dptx_write(it6505, 0xC3, (~audio_sample_rate << 4) + 0x04);
 		break;
 
 	case AUD20BIT:
-		dptx_write(it6505, 0xC3, (~audfs << 4) + 0x03);
+		dptx_write(it6505, 0xC3, (~audio_sample_rate << 4) + 0x03);
 		break;
 
 	case AUD24BIT:
-		dptx_write(it6505, 0xC3, (~audfs << 4) + 0x0B);
+		dptx_write(it6505, 0xC3, (~audio_sample_rate << 4) + 0x0B);
 		break;
 	}
 }
@@ -1482,7 +1476,7 @@ static void it6505_delayed_audio(struct work_struct *work)
 					     delayed_audio.work);
 
 	it6505_set_audio(it6505);
-	it6505->en_audio = 1;
+	it6505->enable_audio = 1;
 }
 
 static int it6505_audio_hw_params(struct device *dev, void *data,
@@ -1737,7 +1731,7 @@ static void it6505_parse_dpcd(struct it6505 *it6505)
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev,
 				     "Maximum Down-Spread: 0, No support SSC!");
-		it6505->en_ssc = 0;
+		it6505->enable_ssc = false;
 	}
 
 	if (link->revision >= 0x11 &&
@@ -1755,7 +1749,7 @@ static void it6505_parse_dpcd(struct it6505 *it6505)
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev, "Sink not support HDCP!");
 		it6505->cp_capable = false;
-		it6505->en_hdcp = false;
+		it6505->enable_hdcp = false;
 	}
 }
 
@@ -1816,7 +1810,7 @@ static void it6505_lane_swap(struct it6505 *it6505)
 	union extcon_property_value property;
 	struct device *dev = &it6505->client->dev;
 
-	if (!it6505->laneswap_disabled) {
+	if (!it6505->lane_swap_disabled) {
 		err = extcon_get_property(it6505->extcon, EXTCON_DISP_DP,
 					  EXTCON_PROP_USB_TYPEC_POLARITY,
 					  &property);
@@ -1824,12 +1818,12 @@ static void it6505_lane_swap(struct it6505 *it6505)
 			DRM_DEV_ERROR(dev, "get property fail!");
 			return;
 		}
-		it6505->laneswap = property.intval;
+		it6505->lane_swap = property.intval;
 	}
 
-	dptx_set_bits(it6505, 0x16, 0x08, it6505->laneswap ? 0x08 : 0x00);
+	dptx_set_bits(it6505, 0x16, 0x08, it6505->lane_swap ? 0x08 : 0x00);
 	dptx_set_bits(it6505, 0x16, 0x06, (it6505->lane_count - 1) << 1);
-	DRM_DEV_DEBUG_DRIVER(dev, "it6505->laneswap = 0x%x", it6505->laneswap);
+	DRM_DEV_DEBUG_DRIVER(dev, "it6505->lane_swap = 0x%x", it6505->lane_swap);
 	it6505_lane_power_on(it6505);
 	it6505_lane_termination_on(it6505);
 }
@@ -1844,8 +1838,8 @@ static void it6505_set_ssc(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
 
-	dptx_set_bits(it6505, 0x16, 0x10, it6505->en_ssc << 4);
-	if (it6505->en_ssc) {
+	dptx_set_bits(it6505, 0x16, 0x10, it6505->enable_ssc << 4);
+	if (it6505->enable_ssc) {
 		DRM_DEV_DEBUG_DRIVER(dev, "Enable 27M 4463 PPM SSC");
 		dptx_select_bank(it6505, 1);
 		dptx_write(it6505, 0x88, 0x9E);
@@ -1869,8 +1863,8 @@ static void pclk_phase(struct it6505 *it6505)
 	struct drm_display_mode *vid = &it6505->video_info;
 
 	dptx_set_bits(it6505, 0x10, 0x03,
-		vid->clock < ADJUST_PHASE_THRESHOLD ? PCLK_DELAY : 0);
-	dptx_set_bits(it6505, 0x12, 0x10, PCLK_INV << 4);
+		vid->clock < ADJUST_PHASE_THRESHOLD ? PIXEL_CLK_DELAY : 0);
+	dptx_set_bits(it6505, 0x12, 0x10, PIXEL_CLK_INVERSE << 4);
 }
 
 static void afe_driving_setting(struct it6505 *it6505)
@@ -1994,21 +1988,21 @@ static void dptx_process_sys_wait(struct it6505 *it6505)
 
 		if (it6505->hdcp_flag) {
 			DRM_DEV_DEBUG_DRIVER(dev, "Enable HDCP");
-			dptx_sys_chg(it6505, SYS_ReHDCP);
+			dptx_sys_chg(it6505, SYS_HDCP);
 		} else {
 			DRM_DEV_DEBUG_DRIVER(dev, "Disable HDCP");
 			dptx_sys_chg(it6505, SYS_NOROP);
 		}
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev, "Auto Link Training fail step %d",
-				     it6505->cntfsm);
-		dptx_debug_print(it6505, 0x0D, "system status");
-		if (it6505->cntfsm > 0) {
-			it6505->cntfsm--;
+				     it6505->auto_train_count);
+		dptx_debug_print(it6505, 0x0D, "system state");
+		if (it6505->auto_train_count > 0) {
+			it6505->auto_train_count--;
 			dptx_sys_chg(it6505, SYS_AUTOTRAIN);
 		} else {
 			DRM_DEV_DEBUG_DRIVER(dev, "Auto Training Fail %d times",
-					     TRAINFAILCNT);
+					     AUTO_TRAIN_FAIL_COUNT);
 			DRM_DEV_DEBUG_DRIVER(dev, "Sys change to SYS_HPD");
 			dpcd_write(it6505, DP_TRAINING_PATTERN_SET, 0x00);
 			if (it6505->train_fail_hpd > 0) {
@@ -2027,11 +2021,11 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 	int reg0e;
 	struct device *dev = &it6505->client->dev;
 
-	if (it6505->status != SYS_UNPLUG && !dptx_get_sink_hpd(it6505))
+	if (it6505->state != SYS_UNPLUG && !dptx_get_sink_hpd(it6505))
 		dptx_sys_chg(it6505, SYS_UNPLUG);
 
-	DRM_DEV_DEBUG_DRIVER(dev, "state: %s", state_string[it6505->status]);
-	switch (it6505->status) {
+	DRM_DEV_DEBUG_DRIVER(dev, "state: %s", state_string[it6505->state]);
+	switch (it6505->state) {
 	case SYS_UNPLUG:
 		drm_helper_hpd_irq_event(it6505->connector.dev);
 		break;
@@ -2061,10 +2055,10 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 		it6505_parse_dpcd(it6505);
 
 		/*
-		 * training fail TRAINFAILCNT times,
+		 * training fail AUTO_TRAIN_FAIL_COUNT times,
 		 * then change to HPD to restart
 		 */
-		it6505->cntfsm = TRAINFAILCNT;
+		it6505->auto_train_count = AUTO_TRAIN_FAIL_COUNT;
 		DRM_DEV_DEBUG_DRIVER(dev, "will Train %s, %d lanes",
 				     it6505->hbr ? "HBR" : "RBR",
 				     it6505->lane_count);
@@ -2081,7 +2075,7 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 		 * how long this step will be completed
 		 * so use step 1ms to wait
 		 */
-		for (i = 0; i < FLAGTRAINDOWN; i++) {
+		for (i = 0; i < POLLING_TRAIN_DOWN; i++) {
 			usleep_range(1000, 2000);
 			reg0e = dptx_read(it6505, 0x0E);
 			if (reg0e & BIT(4))
@@ -2095,14 +2089,14 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 		dptx_process_sys_wait(it6505);
 		break;
 
-	case SYS_ReHDCP:
+	case SYS_HDCP:
 		msleep(2400);
 		dptx_debug_print(it6505, 0x3B, "ar0_low");
 		dptx_debug_print(it6505, 0x3C, "ar0_high");
 		dptx_debug_print(it6505, 0x45, "br0_low");
 		dptx_debug_print(it6505, 0x46, "br0_high");
 		it6505_enable_hdcp(it6505);
-		DRM_DEV_DEBUG_DRIVER(dev, "SYS_ReHDCP end");
+		DRM_DEV_DEBUG_DRIVER(dev, "SYS_HDCP end");
 		break;
 
 	case SYS_NOROP:
@@ -2113,7 +2107,7 @@ static void dptx_sys_fsm(struct it6505 *it6505)
 
 	default:
 		DRM_DEV_ERROR(dev, "sys_state change to unknown_state: %d",
-			      it6505->status);
+			      it6505->state);
 		break;
 	}
 }
@@ -2217,11 +2211,11 @@ static void it6505_check_sha1_result(struct it6505 *it6505)
 	}
 }
 
-static void to_fsm_status(struct it6505 *it6505, enum sys_status status)
+static void to_fsm_state(struct it6505 *it6505, enum it6505_sys_state state)
 {
-	while (it6505->status != status && it6505->status != SYS_TRAINFAIL) {
+	while (it6505->state != state && it6505->state != SYS_TRAINFAIL) {
 		dptx_sys_fsm(it6505);
-		if (it6505->status == SYS_UNPLUG)
+		if (it6505->state == SYS_UNPLUG)
 			return;
 	}
 }
@@ -2295,21 +2289,21 @@ static void go_on_fsm(struct it6505 *it6505)
 	if (it6505->dpcd_sink_count && it6505->cp_capable) {
 		DRM_DEV_DEBUG_DRIVER(dev, "Support HDCP, cp_capable: %d",
 				     it6505->cp_capable);
-		if (it6505->en_hdcp) {
+		if (it6505->enable_hdcp) {
 			DRM_DEV_DEBUG_DRIVER(dev, "Enable HDCP");
 			it6505->hdcp_flag = true;
-			to_fsm_status(it6505, SYS_ReHDCP);
+			to_fsm_state(it6505, SYS_HDCP);
 			dptx_sys_fsm(it6505);
 
 		} else {
 			DRM_DEV_DEBUG_DRIVER(dev, "Disable HDCP");
 			it6505->hdcp_flag = false;
-			to_fsm_status(it6505, SYS_NOROP);
+			to_fsm_state(it6505, SYS_NOROP);
 		}
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev, "Not support HDCP");
 		it6505->hdcp_flag = false;
-		to_fsm_status(it6505, SYS_NOROP);
+		to_fsm_state(it6505, SYS_NOROP);
 	}
 }
 
@@ -2319,7 +2313,7 @@ static void it6505_check_reg06(struct it6505 *it6505, unsigned int reg06)
 	struct device *dev = &it6505->client->dev;
 
 	if (reg06 & BIT(0)) {
-		/* hpd pin status change */
+		/* hpd pin state change */
 		DRM_DEV_DEBUG_DRIVER(dev, "HPD Change Interrupt");
 		if (dptx_get_sink_hpd(it6505)) {
 			dptx_sys_chg(it6505, SYS_HPD);
@@ -2382,7 +2376,7 @@ static void it6505_check_reg07(struct it6505 *it6505, unsigned int reg07)
 	unsigned int len, i;
 	unsigned int bstatus;
 
-	if (it6505->status == SYS_UNPLUG)
+	if (it6505->state == SYS_UNPLUG)
 		return;
 	if (reg07 & BIT(0)) {
 		DRM_DEV_DEBUG_DRIVER(dev, "AUX PC Request Fail Interrupt");
@@ -2391,7 +2385,7 @@ static void it6505_check_reg07(struct it6505 *it6505, unsigned int reg07)
 
 	if (reg07 & BIT(1)) {
 		DRM_DEV_DEBUG_DRIVER(dev, "HDCP event Interrupt");
-		for (i = 0; i < POLLINGKSVLIST; i++) {
+		for (i = 0; i < POLLING_KSV_LIST; i++) {
 			bstatus = dpcd_read(it6505, DP_AUX_HDCP_BSTATUS);
 			usleep_range(2000, 3000);
 			if (bstatus & DP_BSTATUS_READY)
@@ -2415,7 +2409,7 @@ static void it6505_check_reg07(struct it6505 *it6505, unsigned int reg07)
 			it6505_check_sha1_result(it6505);
 		}
 	}
-	if (it6505->en_audio && (reg07 & BIT(2))) {
+	if (it6505->enable_audio && (reg07 & BIT(2))) {
 		DRM_DEV_DEBUG_DRIVER(dev, "Audio FIFO OverFlow Interrupt");
 		dptx_debug_print(it6505, 0xBE, "");
 		dptx_set_bits(it6505, 0xD3, 0x20, 0x20);
@@ -2424,7 +2418,7 @@ static void it6505_check_reg07(struct it6505 *it6505, unsigned int reg07)
 		dptx_set_bits(it6505, 0xB8, 0x80, 0x00);
 		it6505_set_audio(it6505);
 	}
-	if (it6505->en_audio && (reg07 & BIT(5)))
+	if (it6505->enable_audio && (reg07 & BIT(5)))
 		DRM_DEV_DEBUG_DRIVER(dev, "Audio infoframe packet done");
 }
 
@@ -2432,12 +2426,12 @@ static void it6505_check_reg08(struct it6505 *it6505, unsigned int reg08)
 {
 	struct device *dev = &it6505->client->dev;
 
-	if (it6505->status == SYS_UNPLUG)
+	if (it6505->state == SYS_UNPLUG)
 		return;
-	if (it6505->en_audio && (reg08 & BIT(1)))
+	if (it6505->enable_audio && (reg08 & BIT(1)))
 		DRM_DEV_DEBUG_DRIVER(dev, "Audio TimeStamp Packet Done!");
 
-	if (it6505->en_audio && (reg08 & BIT(3))) {
+	if (it6505->enable_audio && (reg08 & BIT(3))) {
 		DRM_DEV_DEBUG_DRIVER(dev, "Audio M Error Interrupt ...");
 		show_aud_mcnt(it6505);
 	}
@@ -2487,7 +2481,7 @@ static void it6505_bridge_enable(struct drm_bridge *bridge)
 {
 	struct it6505 *it6505 = bridge_to_it6505(bridge);
 
-	if (!it6505->drv_hold) {
+	if (!it6505->enable_drv_hold) {
 		it6505_int_mask_on(it6505);
 		dptx_sys_chg(it6505, SYS_HPD);
 	}
@@ -2524,7 +2518,7 @@ static irqreturn_t it6505_intp_threaded_handler(int unused, void *data)
 	msleep(150);
 	mutex_lock(&it6505->lock);
 
-	if (it6505->drv_hold == 0 && it6505->powered) {
+	if (it6505->enable_drv_hold == 0 && it6505->powered) {
 		DRM_DEV_DEBUG_DRIVER(dev, "into it6505_dptx_irq");
 		it6505_dptx_irq(it6505);
 	}
@@ -2562,23 +2556,26 @@ static int it6505_init_pdata(struct it6505 *it6505)
 	return PTR_ERR_OR_ZERO(pdata->gpiod_reset);
 }
 
-static ssize_t drv_hold_show(struct device *dev, struct device_attribute *attr,
+static ssize_t enable_drv_hold_show(struct device *dev, struct device_attribute *attr,
 			     char *buf)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->drv_hold);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->enable_drv_hold);
 }
 
-static ssize_t drv_hold_store(struct device *dev, struct device_attribute *attr,
+static ssize_t enable_drv_hold_store(struct device *dev, struct device_attribute *attr,
 			      const char *buf, size_t count)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
+	unsigned int drv_hold;
 
-	if (kstrtoint(buf, 10, &it6505->drv_hold) < 0)
+	if (kstrtoint(buf, 10, &drv_hold) < 0)
 		return -EINVAL;
 
-	if (it6505->drv_hold) {
+	it6505->enable_drv_hold = drv_hold ? true : false;
+
+	if (it6505->enable_drv_hold) {
 		it6505_int_mask_off(it6505);
 	} else {
 		it6505_clear_int(it6505);
@@ -2640,15 +2637,15 @@ static ssize_t sha_debug_show(struct device *dev, struct device_attribute *attr,
 	return end - str;
 }
 
-static ssize_t en_hdcp_show(struct device *dev, struct device_attribute *attr,
+static ssize_t enable_hdcp_show(struct device *dev, struct device_attribute *attr,
 			    char *buf)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->en_hdcp);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->enable_hdcp);
 }
 
-static ssize_t en_hdcp_store(struct device *dev, struct device_attribute *attr,
+static ssize_t enable_hdcp_store(struct device *dev, struct device_attribute *attr,
 			     const char *buf, size_t count)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
@@ -2657,16 +2654,16 @@ static ssize_t en_hdcp_store(struct device *dev, struct device_attribute *attr,
 	if (kstrtoint(buf, 10, &hdcp) < 0)
 		return -EINVAL;
 
-	if (!it6505->powered || it6505->status == SYS_UNPLUG) {
+	if (!it6505->powered || it6505->state == SYS_UNPLUG) {
 		DRM_DEV_DEBUG_DRIVER(dev,
 				     "power down or unplug, can not fire HDCP");
 		return -EINVAL;
 	}
-	it6505->en_hdcp = hdcp ? true : false;
+	it6505->enable_hdcp = hdcp ? true : false;
 
-	if (it6505->en_hdcp) {
+	if (it6505->enable_hdcp) {
 		if (it6505->cp_capable) {
-			dptx_sys_chg(it6505, SYS_ReHDCP);
+			dptx_sys_chg(it6505, SYS_HDCP);
 			dptx_sys_fsm(it6505);
 		} else {
 			DRM_DEV_ERROR(dev, "sink not support HDCP");
@@ -2682,53 +2679,53 @@ static ssize_t en_hdcp_store(struct device *dev, struct device_attribute *attr,
 	return count;
 }
 
-static ssize_t en_pwronoff_show(struct device *dev,
+static ssize_t enable_pwr_on_off_show(struct device *dev,
 				struct device_attribute *attr, char *buf)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->en_pwronoff);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->enable_pwr_on_off);
 }
 
-static ssize_t en_pwronoff_store(struct device *dev,
+static ssize_t enable_pwr_on_off_store(struct device *dev,
 				 struct device_attribute *attr, const char *buf,
 				 size_t count)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	if (kstrtoint(buf, 10, &it6505->en_pwronoff) < 0)
+	if (kstrtoint(buf, 10, &it6505->enable_pwr_on_off) < 0)
 		return -EINVAL;
 	return count;
 }
 
-static ssize_t en_audio_show(struct device *dev, struct device_attribute *attr,
+static ssize_t enable_audio_show(struct device *dev, struct device_attribute *attr,
 			     char *buf)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->en_audio);
+	return scnprintf(buf, PAGE_SIZE, "%d\n", it6505->enable_audio);
 }
 
-static ssize_t en_audio_store(struct device *dev, struct device_attribute *attr,
+static ssize_t enable_audio_store(struct device *dev, struct device_attribute *attr,
 			      const char *buf, size_t count)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
 
-	if (kstrtoint(buf, 10, &it6505->en_audio) < 0)
+	if (kstrtoint(buf, 10, &it6505->enable_audio) < 0)
 		return -EINVAL;
-	if (!it6505->powered || it6505->status == SYS_UNPLUG) {
+	if (!it6505->powered || it6505->state == SYS_UNPLUG) {
 		DRM_DEV_DEBUG_DRIVER(
 			dev, "power down or unplug, can not output audio");
 		return -EINVAL;
 	}
 
-	if (it6505->en_audio)
+	if (it6505->enable_audio)
 		it6505_set_audio(it6505);
 	else
 		it6505_audio_disable(it6505);
 
 	DRM_DEV_DEBUG_DRIVER(dev, "%s audio",
-			     it6505->en_audio ? "Enable" : "Disable");
+			     it6505->enable_audio ? "Enable" : "Disable");
 	return count;
 }
 
@@ -2748,7 +2745,7 @@ static ssize_t force_pwronoff_store(struct device *dev,
 	return count;
 }
 
-static ssize_t pwr_status_show(struct device *dev,
+static ssize_t pwr_state_show(struct device *dev,
 			       struct device_attribute *attr, char *buf)
 {
 	struct it6505 *it6505 = dev_get_drvdata(dev);
@@ -2757,23 +2754,23 @@ static ssize_t pwr_status_show(struct device *dev,
 }
 
 static DEVICE_ATTR_RO(print_timing);
-static DEVICE_ATTR_RO(pwr_status);
+static DEVICE_ATTR_RO(pwr_state);
 static DEVICE_ATTR_RO(sha_debug);
 static DEVICE_ATTR_WO(force_pwronoff);
-static DEVICE_ATTR_RW(drv_hold);
-static DEVICE_ATTR_RW(en_hdcp);
-static DEVICE_ATTR_RW(en_pwronoff);
-static DEVICE_ATTR_RW(en_audio);
+static DEVICE_ATTR_RW(enable_drv_hold);
+static DEVICE_ATTR_RW(enable_hdcp);
+static DEVICE_ATTR_RW(enable_pwr_on_off);
+static DEVICE_ATTR_RW(enable_audio);
 
 static const struct attribute *it6505_attrs[] = {
-	&dev_attr_drv_hold.attr,
+	&dev_attr_enable_drv_hold.attr,
 	&dev_attr_print_timing.attr,
 	&dev_attr_sha_debug.attr,
-	&dev_attr_en_hdcp.attr,
-	&dev_attr_en_pwronoff.attr,
-	&dev_attr_en_audio.attr,
+	&dev_attr_enable_hdcp.attr,
+	&dev_attr_enable_pwr_on_off.attr,
+	&dev_attr_enable_audio.attr,
 	&dev_attr_force_pwronoff.attr,
-	&dev_attr_pwr_status.attr,
+	&dev_attr_pwr_state.attr,
 	NULL,
 };
 
@@ -2810,8 +2807,8 @@ static int it6505_i2c_probe(struct i2c_client *client,
 
 	it6505->extcon = extcon;
 
-	it6505->laneswap_disabled =
-		device_property_read_bool(dev, "no-laneswap");
+	it6505->lane_swap_disabled =
+		device_property_read_bool(dev, "no-lane_swap");
 
 	err = it6505_init_pdata(it6505);
 	if (err) {
@@ -2859,13 +2856,13 @@ static int it6505_i2c_probe(struct i2c_client *client,
 		return err;
 	}
 
-	it6505->en_pwronoff = DEFAULTPWRONOFF;
-	it6505->drv_hold = DEFAULTDRVHOLD;
-	it6505->en_hdcp = DEFAULTHDCP;
-	it6505->en_audio = DEFAULTAUDIO;
+	it6505->enable_pwr_on_off = DEFAULT_PWR_ON_OFF;
+	it6505->enable_drv_hold = DEFAULT_DRV_HOLD;
+	it6505->enable_hdcp = DEFAULT_HDCP;
+	it6505->enable_audio = DEFAULT_AUDIO;
 	it6505->powered = false;
 
-	if (DEFAULTPWRON)
+	if (DEFAULT_PWR_ON)
 		it6505_poweron(it6505);
 	err = sysfs_create_files(&client->dev.kobj, it6505_attrs);
 	if (err) {
