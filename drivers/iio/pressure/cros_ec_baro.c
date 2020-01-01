@@ -150,7 +150,12 @@ static int cros_ec_baro_probe(struct platform_device *pdev)
 	channel->info_mask_separate = BIT(IIO_CHAN_INFO_RAW);
 	channel->info_mask_shared_by_all =
 		BIT(IIO_CHAN_INFO_SCALE) |
+<<<<<<< HEAD   (0a9829 FROMGIT: drm/mediatek: apply CMDQ control flow)
 		BIT(IIO_CHAN_INFO_SAMP_FREQ);
+=======
+		BIT(IIO_CHAN_INFO_SAMP_FREQ) |
+		BIT(IIO_CHAN_INFO_FREQUENCY);
+>>>>>>> BRANCH (122179 Linux 5.4.7)
 	channel->info_mask_shared_by_all_available =
 		BIT(IIO_CHAN_INFO_SAMP_FREQ);
 	channel->scan_type.realbits = CROS_EC_SENSOR_BITS;
