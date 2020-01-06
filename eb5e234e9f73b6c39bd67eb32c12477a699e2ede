@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf095265_65338f6a",
+        "filename": "drivers/mmc/host/mtk-sd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2020-01-06T17:35:45Z",
+      "side": 1,
+      "message": "Looks this is CrOS change, and not appears in\nhttps://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/diff/?id\u003dv4.14.162\u0026id2\u003dv4.14.161\u0026dt\u003d2",
+      "revId": "eb5e234e9f73b6c39bd67eb32c12477a699e2ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
