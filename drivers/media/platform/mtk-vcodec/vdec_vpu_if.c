@@ -58,6 +58,7 @@ void vpu_dec_ipi_handler(void *data, unsigned int len, void *priv)
 			break;
 
 		case VPU_IPIMSG_DEC_START_ACK:
+		case VPU_IPIMSG_DEC_TRIG_DEC_ACK:
 		case VPU_IPIMSG_DEC_END_ACK:
 		case VPU_IPIMSG_DEC_DEINIT_ACK:
 		case VPU_IPIMSG_DEC_RESET_ACK:
@@ -158,6 +159,11 @@ int vpu_dec_start(struct vdec_vpu_inst *vpu, uint32_t *data, unsigned int len)
 	err = vcodec_vpu_send_msg(vpu, (void *)&msg, sizeof(msg));
 	mtk_vcodec_debug(vpu, "- ret=%d", err);
 	return err;
+}
+
+int vpu_dec_trig_hw(struct vdec_vpu_inst * vpu)
+{
+	return vcodec_send_ap_ipi(vpu, AP_IPIMSG_DEC_TRIG_DEC);
 }
 
 int vpu_dec_end(struct vdec_vpu_inst *vpu)

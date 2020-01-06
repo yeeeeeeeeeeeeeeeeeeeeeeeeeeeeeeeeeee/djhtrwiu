@@ -60,6 +60,13 @@ int vpu_dec_init(struct vdec_vpu_inst *vpu);
 int vpu_dec_start(struct vdec_vpu_inst *vpu, uint32_t *data, unsigned int len);
 
 /**
+ * vpu_dec_trig_hw - trig hardward decoder
+ *
+ * @vpu : instance for vdec_vpu_inst
+ */
+int vpu_dec_trig_hw(struct vdec_vpu_inst *vpu);
+
+/**
  * vpu_dec_end - end decoding, basically the function will be invoked once
  *               when HW decoding done interrupt received successfully. The
  *               decoder in VPU will continute to do referene frame management

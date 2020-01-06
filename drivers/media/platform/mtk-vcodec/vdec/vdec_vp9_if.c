@@ -131,6 +131,8 @@ struct vp9_sf_ref_fb {
  * @ref_frm_map : maintain reference buffer map info (AP-R/W, VPU-R/W)
  * @new_fb_idx : index to frm_bufs array (AP-R, VPU-W)
  * @frm_num : decoded frame number, include sub-frame count (AP-R, VPU-W)
+ * @trig_hw : trig hardware decoder (AP-R, VPU-W)
+ * @reset_seg : memset segmentation map buffer (AP-R, VPU-W)
  * @mv_buf : motion vector working buffer (AP-W, VPU-R)
  * @frm_refs : maintain three reference buffer info (AP-R/W, VPU-R/W)
  * @seg_id_buf : segmentation map working buffer (AP-W, VPU-R)
@@ -166,6 +168,8 @@ struct vdec_vp9_vsi {
 	int ref_frm_map[MAX_NUM_REF_FRAMES];
 	unsigned int new_fb_idx;
 	unsigned int frm_num;
+	unsigned int trig_hw;
+	unsigned int reset_seg;
 	struct vp9_dram_buf mv_buf;
 
 	struct vp9_ref_buf frm_refs[REFS_PER_FRAME];
@@ -877,11 +881,20 @@ static int vdec_vp9_decode(unsigned long h_vdec, struct mtk_vcodec_mem *bs,
 					vsi->sf_frm_sz[idx]);
 			}
 		}
-		memset(inst->seg_id_buf.va, 0, inst->seg_id_buf.size);
+
 		ret = vpu_dec_start(&inst->vpu, data, 3);
 		if (ret) {
 			mtk_vcodec_err(inst, "vpu_dec_start failed");
 			goto DECODE_ERROR;
+		}
+
+		if (vsi->trig_hw && vsi->reset_seg) {
+			memset(inst->seg_id_buf.va, 0, inst->seg_id_buf.size);
+			ret = vpu_dec_trig_hw(&inst->vpu);
+			if (ret) {
+				mtk_vcodec_err(inst, "vpu_dec_trig_hw failed");
+				goto DECODE_ERROR;
+			}
 		}
 
 		ret = validate_vsi_array_indexes(inst, vsi);

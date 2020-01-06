@@ -20,6 +20,8 @@
  * enum vdec_ipi_msgid - message id between AP and VPU
  * @AP_IPIMSG_XXX	: AP to VPU cmd message id
  * @VPU_IPIMSG_XXX_ACK	: VPU ack AP cmd message id
+ * @AP_IPIMSG_DEC_TRIG_DEC : trig hw decoder cmd message id
+ * @VPU_IPIMSG_DEC_TRIG_DEC_ACK : trig hw decoder ack cmd message id
  */
 enum vdec_ipi_msgid {
 	AP_IPIMSG_DEC_INIT = 0xA000,
@@ -27,12 +29,14 @@ enum vdec_ipi_msgid {
 	AP_IPIMSG_DEC_END = 0xA002,
 	AP_IPIMSG_DEC_DEINIT = 0xA003,
 	AP_IPIMSG_DEC_RESET = 0xA004,
+	AP_IPIMSG_DEC_TRIG_DEC = 0xA005,
 
 	VPU_IPIMSG_DEC_INIT_ACK = 0xB000,
 	VPU_IPIMSG_DEC_START_ACK = 0xB001,
 	VPU_IPIMSG_DEC_END_ACK = 0xB002,
 	VPU_IPIMSG_DEC_DEINIT_ACK = 0xB003,
 	VPU_IPIMSG_DEC_RESET_ACK = 0xB004,
+	VPU_IPIMSG_DEC_TRIG_DEC_ACK = 0xB005,
 };
 
 /**
