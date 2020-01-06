@@ -416,14 +416,37 @@ out_free_page:
 	return ret;
 }
 
+<<<<<<< HEAD   (73875c FIXUP: BACKPORT: FROMLIST: drm: bridge: Generic GPIO mux dri)
 static int lo_discard(struct loop_device *lo, struct request *rq,
 		int mode, loff_t pos)
+=======
+static int lo_fallocate(struct loop_device *lo, struct request *rq, loff_t pos,
+			int mode)
+>>>>>>> BRANCH (c7ecf3 Linux 4.19.92)
 {
+<<<<<<< HEAD   (73875c FIXUP: BACKPORT: FROMLIST: drm: bridge: Generic GPIO mux dri)
+=======
+	/*
+	 * We use fallocate to manipulate the space mappings used by the image
+	 * a.k.a. discard/zerorange. However we do not support this if
+	 * encryption is enabled, because it may give an attacker useful
+	 * information.
+	 */
+>>>>>>> BRANCH (c7ecf3 Linux 4.19.92)
 	struct file *file = lo->lo_backing_file;
+<<<<<<< HEAD   (73875c FIXUP: BACKPORT: FROMLIST: drm: bridge: Generic GPIO mux dri)
 	struct request_queue *q = lo->lo_queue;
+=======
+>>>>>>> BRANCH (c7ecf3 Linux 4.19.92)
 	int ret;
 
+<<<<<<< HEAD   (73875c FIXUP: BACKPORT: FROMLIST: drm: bridge: Generic GPIO mux dri)
 	if (!blk_queue_discard(q)) {
+=======
+	mode |= FALLOC_FL_KEEP_SIZE;
+
+	if ((!file->f_op->fallocate) || lo->lo_encrypt_key_size) {
+>>>>>>> BRANCH (c7ecf3 Linux 4.19.92)
 		ret = -EOPNOTSUPP;
 		goto out;
 	}
@@ -593,14 +616,30 @@ static int do_req_filebacked(struct loop_device *lo, struct request *rq)
 	switch (req_op(rq)) {
 	case REQ_OP_FLUSH:
 		return lo_req_flush(lo, rq);
+<<<<<<< HEAD   (73875c FIXUP: BACKPORT: FROMLIST: drm: bridge: Generic GPIO mux dri)
 	case REQ_OP_DISCARD:
 		return lo_discard(lo, rq,
 			FALLOC_FL_PUNCH_HOLE | FALLOC_FL_KEEP_SIZE, pos);
 
+=======
+>>>>>>> BRANCH (c7ecf3 Linux 4.19.92)
 	case REQ_OP_WRITE_ZEROES:
+<<<<<<< HEAD   (73875c FIXUP: BACKPORT: FROMLIST: drm: bridge: Generic GPIO mux dri)
 		return lo_discard(lo, rq,
 			FALLOC_FL_ZERO_RANGE | FALLOC_FL_KEEP_SIZE, pos);
 
+=======
+		/*
+		 * If the caller doesn't want deallocation, call zeroout to
+		 * write zeroes the range.  Otherwise, punch them out.
+		 */
+		return lo_fallocate(lo, rq, pos,
+			(rq->cmd_flags & REQ_NOUNMAP) ?
+				FALLOC_FL_ZERO_RANGE :
+				FALLOC_FL_PUNCH_HOLE);
+	case REQ_OP_DISCARD:
+		return lo_fallocate(lo, rq, pos, FALLOC_FL_PUNCH_HOLE);
+>>>>>>> BRANCH (c7ecf3 Linux 4.19.92)
 	case REQ_OP_WRITE:
 		if (lo->transfer)
 			return lo_write_transfer(lo, rq, pos);
