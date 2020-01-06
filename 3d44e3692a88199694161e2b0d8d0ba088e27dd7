@@ -16,6 +16,23 @@
       "revId": "3d44e3692a88199694161e2b0d8d0ba088e27dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84085e3_fc246662",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-06T16:23:17Z",
+      "side": 0,
+      "message": "Suppose we have X physical devices on the host side and they all are presented as one logical device on the guest side using the format mask. Then there is a need to create a stream. How do we match the stream with a device?\n\nI think we still need something like function_id.",
+      "revId": "3d44e3692a88199694161e2b0d8d0ba088e27dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
