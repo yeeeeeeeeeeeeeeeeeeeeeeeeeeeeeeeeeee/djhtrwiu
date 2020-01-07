@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "45fc842d_24d65d35",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-07T13:48:07Z",
+      "side": 1,
+      "message": "Update the way of handling supported profiles and levels in PS4. Please see my comments in https://markmail.org/thread/zr3ycvxixnwi5agt \n\nFYI: In my original thought, we should have one virtio_video_format_desc for each supported profile, as the supported profiles are not always a contiguous. (e.g. there is a HW that supports VP9 profile 0 and profile 2, and doesn\u0027t support profile 1.) But, I forgot levels:(",
+      "parentUuid": "825af08e_79e72db1",
+      "revId": "ae56eacd1f3ecd5f2b235d14ce2f6802cf942cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d07b97a_c9bc1fdf",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-06T16:23:17Z",
       "side": 1,
       "message": "May I ask what is the motivation for renaming?",
+      "revId": "ae56eacd1f3ecd5f2b235d14ce2f6802cf942cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f178df9_66107faf",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-07T13:48:07Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to have the prefix \"debug_\" because the device might be able to use it for non-debugging purpose.\n\nWhile simply \"name\" might also be a good name, I chose \"tag\", as the name is used in virtio_fs_config.\nIf you have any preference, please let me know.",
+      "parentUuid": "5d07b97a_c9bc1fdf",
       "revId": "ae56eacd1f3ecd5f2b235d14ce2f6802cf942cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "ae56eacd1f3ecd5f2b235d14ce2f6802cf942cd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58cd8275_53e224ec",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-07T13:48:07Z",
+      "side": 1,
+      "message": "It was due to my clang-format. Fixed.",
+      "parentUuid": "b1768daa_8c5cc051",
+      "revId": "ae56eacd1f3ecd5f2b235d14ce2f6802cf942cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
