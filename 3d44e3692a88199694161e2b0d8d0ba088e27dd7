@@ -33,6 +33,24 @@
       "revId": "3d44e3692a88199694161e2b0d8d0ba088e27dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d85705b8_26f51ec8",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-07T15:38:22Z",
+      "side": 0,
+      "message": "Hmm, in this case, I suppose the guest Linux will have X V4L2 devices like /dev/video0, /dev/video1, ..., /dev/video(X-1). Each /dev/videoN has only one feature.\nAnd, the host VMM will have X virtual devices that correspond the guest V4L2 devices one by one.\nSo, I\u0027m not sure how the device can be confused about function_id.",
+      "parentUuid": "d84085e3_fc246662",
+      "revId": "3d44e3692a88199694161e2b0d8d0ba088e27dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
