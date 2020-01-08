@@ -628,13 +628,13 @@ static int mtk_mdp_enum_fmt(struct v4l2_fmtdesc *f, u32 type)
 static int mtk_mdp_m2m_enum_fmt_vid_cap(struct file *file, void *priv,
 					struct v4l2_fmtdesc *f)
 {
-	return mtk_mdp_enum_fmt(f, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+	return mtk_mdp_enum_fmt(f, V4L2_BUF_TYPE_VIDEO_CAPTURE);
 }
 
 static int mtk_mdp_m2m_enum_fmt_vid_out(struct file *file, void *priv,
 					struct v4l2_fmtdesc *f)
 {
-	return mtk_mdp_enum_fmt(f, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+	return mtk_mdp_enum_fmt(f, V4L2_BUF_TYPE_VIDEO_OUTPUT);
 }
 
 static int mtk_mdp_m2m_g_fmt_mplane(struct file *file, void *fh,
@@ -743,7 +743,7 @@ static int mtk_mdp_m2m_reqbufs(struct file *file, void *fh,
 	struct mtk_mdp_ctx *ctx = fh_to_ctx(fh);
 
 	if (reqbufs->count == 0) {
-		if (reqbufs->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+		if (reqbufs->type == V4L2_BUF_TYPE_VIDEO_OUTPUT)
 			mtk_mdp_ctx_state_lock_clear(ctx, MTK_MDP_SRC_FMT);
 		else
 			mtk_mdp_ctx_state_lock_clear(ctx, MTK_MDP_DST_FMT);
@@ -956,7 +956,7 @@ static int mtk_mdp_m2m_queue_init(void *priv, struct vb2_queue *src_vq,
 	int ret;
 
 	memset(src_vq, 0, sizeof(*src_vq));
-	src_vq->type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE;
+	src_vq->type = V4L2_BUF_TYPE_VIDEO_OUTPUT;
 	src_vq->io_modes = VB2_MMAP | VB2_DMABUF;
 	src_vq->drv_priv = ctx;
 	src_vq->ops = &mtk_mdp_m2m_qops;
@@ -971,7 +971,7 @@ static int mtk_mdp_m2m_queue_init(void *priv, struct vb2_queue *src_vq,
 		return ret;
 
 	memset(dst_vq, 0, sizeof(*dst_vq));
-	dst_vq->type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
+	dst_vq->type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
 	dst_vq->io_modes = VB2_MMAP | VB2_DMABUF;
 	dst_vq->drv_priv = ctx;
 	dst_vq->ops = &mtk_mdp_m2m_qops;
@@ -1066,17 +1066,17 @@ static void mtk_mdp_set_default_params(struct mtk_mdp_ctx *ctx)
 	struct mtk_mdp_dev *mdp = ctx->mdp_dev;
 	struct mtk_mdp_frame *frame;
 
-	frame = mtk_mdp_ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+	frame = mtk_mdp_ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT);
 	frame->fmt = mtk_mdp_find_fmt_by_index(0,
-					V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
+					V4L2_BUF_TYPE_VIDEO_OUTPUT);
 	frame->width = mdp->variant->pix_min->org_w;
 	frame->height = mdp->variant->pix_min->org_h;
 	frame->payload[0] = frame->width * frame->height;
 	frame->payload[1] = frame->payload[0] / 2;
 
-	frame = mtk_mdp_ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+	frame = mtk_mdp_ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE);
 	frame->fmt = mtk_mdp_find_fmt_by_index(0,
-					V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
+					V4L2_BUF_TYPE_VIDEO_CAPTURE);
 	frame->width = mdp->variant->pix_min->target_rot_dis_w;
 	frame->height = mdp->variant->pix_min->target_rot_dis_h;
 	frame->payload[0] = frame->width * frame->height;
