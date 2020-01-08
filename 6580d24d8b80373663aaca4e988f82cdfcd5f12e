@@ -16,6 +16,24 @@
       "revId": "6580d24d8b80373663aaca4e988f82cdfcd5f12e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d86b95aa_ec86b559",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-08T16:37:39Z",
+      "side": 1,
+      "message": "Yes, \"CMD\" would be more consistent.\nFixed. Thanks",
+      "parentUuid": "22b47879_18c3ec49",
+      "revId": "6580d24d8b80373663aaca4e988f82cdfcd5f12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
