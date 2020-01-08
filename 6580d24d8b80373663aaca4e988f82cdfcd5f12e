@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22b47879_18c3ec49",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-08T15:57:21Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we also rename these? As we have virtio_video_cmd_type and VIRTIO_VIDEO_CMD_UNDEFINED, other req definitions do not make too much sense.",
+      "revId": "6580d24d8b80373663aaca4e988f82cdfcd5f12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
