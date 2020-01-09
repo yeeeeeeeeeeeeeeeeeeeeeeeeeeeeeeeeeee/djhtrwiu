@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af32608c_ca050310",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-01-09T11:51:58Z",
+      "side": 1,
+      "message": "use naming consistent\n\nhci_memdump_lock",
+      "revId": "4bba9c8833124bc146195df9abc1846bcd1575c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a638d7e_94222ba9",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-01-09T11:51:58Z",
+      "side": 1,
+      "message": "update the comment with below\nSkip processing the received packets if timeout detected.",
+      "revId": "4bba9c8833124bc146195df9abc1846bcd1575c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
