@@ -373,6 +373,9 @@
 			/* TODO: Implement hub driver to turn this off */
 			regulator-always-on;
 			regulator-boot-on;
+			regulator-state-mem {
+				regulator-off-in-suspend;
+			};
 		};
 
 		pp1800_brij_vccio:
