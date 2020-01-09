@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e05179d8_d4592054",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2020-01-09T17:22:04Z",
+      "side": 1,
+      "message": "This is a big CL: add a bug number, explain how you test it, where the code is coming from (looks like from DisplayLink).\nIs it coming from a private repo at DisplayLink?\nHow do you plan to integrate bug fix and uprev?",
+      "revId": "a505497fa1658a8e6079072719f5f09cdec451e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
