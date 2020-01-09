@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9a40f6a_b0eb066f",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-09T16:03:42Z",
+      "side": 1,
+      "message": "We should aslo add __le32 num_planes here.",
+      "revId": "48ade7939c0e11b2e6f5bba00ab284c3adc40feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6955cc60_838ac906",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-09T16:03:42Z",
+      "side": 1,
+      "message": "Typo: should be num_entries.",
+      "revId": "48ade7939c0e11b2e6f5bba00ab284c3adc40feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
