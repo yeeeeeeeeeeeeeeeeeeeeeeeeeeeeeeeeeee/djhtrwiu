@@ -1085,12 +1085,9 @@ static int dp_ctrl_link_train(struct dp_ctrl_private *ctrl)
 
 	dp_ctrl_config_ctrl(ctrl);
 
-	ret = drm_dp_link_probe(ctrl->aux->drm_aux, &link_info);
-	if (ret < 0) {
-		DRM_ERROR("failed to retrieve link capabilities. ret=%d\n", ret);
-		dp_catalog_ctrl_state_ctrl(ctrl->catalog, 0);
-		return ret;
-	}
+	link_info.num_lanes = ctrl->link->link_params.num_lanes;
+	link_info.rate = ctrl->link->link_params.rate;
+	link_info.capabilities = DP_LINK_CAP_ENHANCED_FRAMING;
 
 	drm_dp_link_configure(ctrl->aux->drm_aux, &link_info);
 	drm_dp_dpcd_write(ctrl->aux->drm_aux, DP_MAIN_LINK_CHANNEL_CODING_SET,
@@ -1103,7 +1100,7 @@ static int dp_ctrl_link_train(struct dp_ctrl_private *ctrl)
 	}
 
 	/* print success info as this is a result of user initiated action */
-	DRM_DEBUG_DP("link training #1 successful\n");
+	pr_err("link training #1 successful\n");
 
 	ret = dp_ctrl_link_training_2(ctrl);
 	if (ret) {
@@ -1112,7 +1109,7 @@ static int dp_ctrl_link_train(struct dp_ctrl_private *ctrl)
 	}
 
 	/* print success info as this is a result of user initiated action */
-	DRM_DEBUG_DP("link training #2 successful\n");
+	pr_err("link training #2 successful\n");
 
 end:
 	dp_catalog_ctrl_state_ctrl(ctrl->catalog, 0);
