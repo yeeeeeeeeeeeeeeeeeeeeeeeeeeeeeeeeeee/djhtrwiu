@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7ab3238_6f4f3d9b",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-01-09T09:19:35Z",
+      "side": 1,
+      "message": "use different var name",
+      "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c36de189_21a64cc6",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-01-09T09:19:35Z",
+      "side": 1,
+      "message": "unlock here.",
+      "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc217411_58154143",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-01-09T09:19:35Z",
+      "side": 1,
+      "message": "space",
+      "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b742cc2_04fcaad8",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-01-09T09:19:35Z",
+      "side": 1,
+      "message": "unlock here.",
+      "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb2f0eba_e15b5ea6",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-01-09T09:19:35Z",
+      "side": 1,
+      "message": "during timeout flush qca-\u003erx_memdump_q",
+      "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
