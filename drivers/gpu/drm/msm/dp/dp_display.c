@@ -657,8 +657,6 @@ static int dp_display_enable(struct msm_dp *dp_display)
 		return 0;
 	}
 
-	dp_aux_init(dp->aux, dp->parser->aux_cfg);
-
 	rc = dp_ctrl_on(dp->ctrl);
 	if (!rc)
 		dp->power_on = true;
