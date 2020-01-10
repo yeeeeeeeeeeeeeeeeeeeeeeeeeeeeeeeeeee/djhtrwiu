@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "090550b2_5e25b031",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-10T10:18:47Z",
+      "side": 1,
+      "message": "As proposed on the ML, what about adding something like this to virtio_video_format_desc:\n\n​​​​​enum virtio_video_mem_layout {\n\tVIRTIO_VIDEO_MEM_LAYOUT_UNDEFINED \u003d 0,\n\n\tVIRTIO_VIDEO_MEM_LAYOUT_CONTIG \u003d 0x100,\n\tVIRTIO_VIDEO_MEM_LAYOUT_NON_CONTIG,\n};\n\nstruct virtio_video_format_desc {\n\t__le64 mask;\n\t__le32 format; /* One of VIRTIO_VIDEO_FORMAT_* types */\n\t__le32 planes_layout; /* One of VIRTIO_VIDEO_PLANES_LAYOUT_* types */\n\t__le32 mem_layout; /* One of VIRTIO_VIDEO_MEM_LAYOUT_* types */\n\t__le32 num_frames;\n\t/* Followed by struct virtio_video_format_frame frames[] */\n};",
+      "revId": "48ade7939c0e11b2e6f5bba00ab284c3adc40feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9a40f6a_b0eb066f",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 8
