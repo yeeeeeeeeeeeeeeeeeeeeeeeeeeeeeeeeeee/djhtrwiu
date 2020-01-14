@@ -50,6 +50,23 @@
       "revId": "48ade7939c0e11b2e6f5bba00ab284c3adc40feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1533a64_16f7c70c",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-14T12:17:46Z",
+      "side": 1,
+      "message": "What is length here? Is it the length of the following data? In virtio we need to know in advance how much memory to allocate for response. There should be a way to know the max value for this parameter so guest can alocate memory accordingly (as it is done with max_cap_length). This also applies to each virtio_video_query_control_*_resp.",
+      "revId": "48ade7939c0e11b2e6f5bba00ab284c3adc40feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
