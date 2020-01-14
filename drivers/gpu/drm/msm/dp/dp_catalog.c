@@ -634,61 +634,37 @@ void dp_catalog_ctrl_config_msa(struct dp_catalog *dp_catalog,
 	u32 pixel_m, pixel_n;
 	u32 mvid, nvid;
 	u32 const nvid_fixed = 0x8000;
-	u64 mvid_calc;
+	u32 const link_rate_hbr2 = 540000;
+	u32 const link_rate_hbr3 = 810000;
 	struct dp_catalog_private *catalog = container_of(dp_catalog,
 				struct dp_catalog_private, dp_catalog);
 
-	if (fixed_nvid) {
-		nvid = DP_LINK_CONSTANT_N_VALUE;
-		DRM_DEBUG_DP("use fixed NVID=0x%x\n", nvid);
+	pixel_m = dp_read_cc(catalog, MMSS_DP_PIXEL_M);
+	pixel_n = dp_read_cc(catalog, MMSS_DP_PIXEL_N);
+	pr_debug("pixel_m=0x%x, pixel_n=0x%x\n", pixel_m, pixel_n);
 
-		/*
-		 * For intermediate results, use 64 bit arithmetic to avoid
-		 * loss of precision.
-		 */
-		mvid_calc = (u64) stream_rate_khz * nvid;
-		mvid_calc = div_u64(mvid_calc, rate);
+	mvid = (pixel_m & 0xFFFF) * 5;
+	nvid = (0xFFFF & (~pixel_n)) + (pixel_m & 0xFFFF);
 
-		/*
-		 * truncate back to 32 bits as this final divided value will
-		 * always be within the range of a 32 bit unsigned int.
-		 */
-		mvid = (u32) mvid_calc;
-		DRM_DEBUG_DP("link rate=%dkbps, stream_rate_khz=%uKhz",
-			rate, stream_rate_khz);
-	} else {
-		pixel_m = dp_read_cc(catalog, MMSS_DP_PIXEL_M);
-		pixel_n = dp_read_cc(catalog, MMSS_DP_PIXEL_N);
-		DRM_DEBUG_DP("pixel_m=0x%x, pixel_n=0x%x\n", pixel_m, pixel_n);
+	if (nvid < nvid_fixed) {
+		u32 temp;
 
-		mvid = (pixel_m & 0xFFFF) * 5;
-		nvid = (0xFFFF & (~pixel_n)) + (pixel_m & 0xFFFF);
-
-		if (nvid < nvid_fixed) {
-		      u32 temp;
-		      temp = (nvid_fixed / nvid) * nvid;
-		      mvid = (nvid_fixed / nvid) * mvid;
-		      nvid = temp;
-		}
-
-		DRM_DEBUG_DP("rate = %d\n", rate);
-
-		switch (drm_dp_link_rate_to_bw_code(rate)) {
-		case DP_LINK_BW_5_4:
-			nvid *= 2;
-			break;
-		case DP_LINK_BW_8_1:
-			nvid *= 3;
-			break;
-		default:
-			break;
-		}
+		temp = (nvid_fixed / nvid) * nvid;
+		mvid = (nvid_fixed / nvid) * mvid;
+		nvid = temp;
 	}
+
+	if (link_rate_hbr2 == rate)
+		nvid *= 2;
+
+	if (link_rate_hbr3 == rate)
+		nvid *= 3;
 
 	DRM_DEBUG_DP("mvid=0x%x, nvid=0x%x\n", mvid, nvid);
 	dp_write_link(catalog, REG_DP_SOFTWARE_MVID, mvid);
 	dp_write_link(catalog, REG_DP_SOFTWARE_NVID, nvid);
 }
+
 
 int dp_catalog_ctrl_set_pattern(struct dp_catalog *dp_catalog,
 					u32 pattern)
