@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f23c5161_16d01f53",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-14T14:00:19Z",
+      "side": 1,
+      "message": "Added a newer definition you suggested on the ML.\nAs we\u0027re still discussing this part, we might be going to change this again, though.",
+      "parentUuid": "090550b2_5e25b031",
+      "revId": "48ade7939c0e11b2e6f5bba00ab284c3adc40feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9a40f6a_b0eb066f",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "48ade7939c0e11b2e6f5bba00ab284c3adc40feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "811dba36_094ea4ff",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-14T14:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9a40f6a_b0eb066f",
+      "revId": "48ade7939c0e11b2e6f5bba00ab284c3adc40feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "eef84ad1_4cc206bb",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-14T14:00:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6955cc60_838ac906",
+      "revId": "48ade7939c0e11b2e6f5bba00ab284c3adc40feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1533a64_16f7c70c",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 8
@@ -64,6 +118,24 @@
       "writtenOn": "2020-01-14T12:17:46Z",
       "side": 1,
       "message": "What is length here? Is it the length of the following data? In virtio we need to know in advance how much memory to allocate for response. There should be a way to know the max value for this parameter so guest can alocate memory accordingly (as it is done with max_cap_length). This also applies to each virtio_video_query_control_*_resp.",
+      "revId": "48ade7939c0e11b2e6f5bba00ab284c3adc40feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8615d6b7_f4c1564e",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-14T14:00:19Z",
+      "side": 1,
+      "message": "You\u0027re right. This |length| doesn\u0027t make sense at all. Removed.\n\nDo you think we should have a field like \"max_ctrl_resp_length\" (or better name) next to \"max_control_length\" in the config layout?",
+      "parentUuid": "f1533a64_16f7c70c",
       "revId": "48ade7939c0e11b2e6f5bba00ab284c3adc40feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
