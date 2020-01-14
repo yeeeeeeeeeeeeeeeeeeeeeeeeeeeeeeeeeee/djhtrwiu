@@ -46,6 +46,7 @@ static int dp_panel_read_dpcd(struct dp_panel *dp_panel)
 	DRM_DEBUG_DP("link_rate=%d\n", link_info->rate);
 	DRM_DEBUG_DP("lane_count=%d\n", link_info->num_lanes);
 	link_info->num_lanes = 2;
+	link_info->rate = 540000;
 
 	rlen = drm_dp_dpcd_read(panel->aux->drm_aux, DP_DPCD_REV,
 		dpcd, (DP_RECEIVER_CAP_SIZE + 1));
