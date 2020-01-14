@@ -959,15 +959,15 @@ void dp_catalog_panel_tpg_enable(struct dp_catalog *dp_catalog,
 
 	display_v_start = ((drm_mode->vtotal - drm_mode->vsync_start) *
 					hsync_period);
-	display_v_end = ((vsync_period - drm_mode->vsync_start -
-					drm_mode->vdisplay) * hsync_period) - 1;
+	display_v_end = ((vsync_period - (drm_mode->vsync_start -
+					drm_mode->vdisplay)) * hsync_period) - 1;
 
 	display_v_start += drm_mode->htotal - drm_mode->hsync_start;
-	display_v_end -= drm_mode->hsync_start - drm_mode->hdisplay;
+	display_v_end -= (drm_mode->hsync_start - drm_mode->hdisplay);
 
 	hsync_start_x = drm_mode->htotal - drm_mode->hsync_start;
-	hsync_end_x = hsync_period - drm_mode->hsync_start -
-					drm_mode->hdisplay - 1;
+	hsync_end_x = hsync_period - (drm_mode->hsync_start -
+					drm_mode->hdisplay) - 1;
 
 	v_sync_width = drm_mode->vsync_end - drm_mode->vsync_start;
 
