@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "2a2a3739_b946b6fe",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-14T17:02:36Z",
+      "side": 1,
+      "message": "I committed here that we might also need __le32 num_planes. Any specific reason why you removed it?",
+      "revId": "63f28a16ce1a7e3b2aebbd600db180f83bd8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58357b74_94a21882",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 9
