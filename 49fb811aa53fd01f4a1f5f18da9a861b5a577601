@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f53780fe_647aa2c9",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-01-15T21:34:36Z",
+      "side": 1,
+      "message": "Note to reviewers (since I checked) -- the mutex is always acquired in process context (timer expire, work item) and never in interrupt context (directly on the recv path).",
+      "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "241ac161_053cec5e",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-01-15T21:34:36Z",
+      "side": 1,
+      "message": "hci_reset_dev will queue hdev-\u003eerror_reset which will call qca_hw_error. That makes me think qca_hw_error is already running when this is scheduled.\n\nWhy call it again? Is it to force a new memory dump because the previous one timed out? Some clarification on this is appreciated.",
+      "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffc13208_9b727cc5",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-01-15T21:34:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure running cancel_work_sync while holding the mutex is safe since you attempt to acquire the lock in the memdump work. \n\ni.e.\n- Timeout occurs while there are skbs in the memdump queue\n- qca_controller_memdump releases lock at bottom of loop\n- timeout here acquires it\n- cancel_work_sync waits for qca_controller_memdump to finish\n- qca_controller_memdump tries to acquire mutex\n- Deadlock\n\nRecommend using cancel_work or putting cancel_work_sync after mutex.",
+      "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8e45396_bcf05b43",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-01-15T21:34:36Z",
+      "side": 1,
+      "message": "small nitpick: Prefer to align to the qca-\u003ememdump_state (using one tab and spaces) instead of a second tab.",
+      "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3196b0cd_8d33d02e",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-01-15T21:34:36Z",
+      "side": 1,
+      "message": "Same comment as above for deadlock on cancel_work_sync",
+      "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
