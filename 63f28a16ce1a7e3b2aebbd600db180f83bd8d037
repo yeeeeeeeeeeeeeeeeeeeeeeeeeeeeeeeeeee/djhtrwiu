@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "925aedb8_c205ecba",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-15T06:14:18Z",
+      "side": 1,
+      "message": "It\u0027s already added in Patchset 12. Please check the latest patchset.\nI forgot to add it when I uploaded Patchset9. Sorry for the confusion!",
+      "parentUuid": "2a2a3739_b946b6fe",
+      "revId": "63f28a16ce1a7e3b2aebbd600db180f83bd8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58357b74_94a21882",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2020-01-14T15:05:20Z",
       "side": 1,
       "message": "I\u0027d guess this is not needed, set control does not return any data.",
+      "revId": "63f28a16ce1a7e3b2aebbd600db180f83bd8d037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3ebccd_49ed8dda",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-15T06:14:18Z",
+      "side": 1,
+      "message": "This struct only contains cmd_hdr to report an error code. When set_control fails, it\u0027d be helpful to report the reason such as ERR_INVALID_STREAM_ID or ERR_UNSUPPORTED_CONTROL.",
+      "parentUuid": "58357b74_94a21882",
       "revId": "63f28a16ce1a7e3b2aebbd600db180f83bd8d037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
