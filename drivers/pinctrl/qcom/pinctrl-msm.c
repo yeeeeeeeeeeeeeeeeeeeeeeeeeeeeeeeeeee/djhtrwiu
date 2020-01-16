@@ -36,19 +36,22 @@
 
 /**
  * struct msm_pinctrl - state for a pinctrl-msm device
- * @dev:            device handle.
- * @pctrl:          pinctrl handle.
- * @chip:           gpiochip handle.
- * @restart_nb:     restart notifier block.
- * @irq:            parent irq for the TLMM irq_chip.
- * @lock:           Spinlock to protect register resources as well
- *                  as msm_pinctrl data structures.
- * @enabled_irqs:   Bitmap of currently enabled irqs.
- * @dual_edge_irqs: Bitmap of irqs that need sw emulated dual edge
- *                  detection.
- * @skip_wake_irqs: Skip IRQs that are handled by wakeup interrupt controller
- * @soc;            Reference to soc_data of platform specific data.
- * @regs:           Base addresses for the TLMM tiles.
+ * @dev:		device handle.
+ * @pctrl:		pinctrl handle.
+ * @chip:		gpiochip handle.
+ * @restart_nb:		restart notifier block.
+ * @irq:		parent irq for the TLMM irq_chip.
+ * @suspend_prepared:	Indicates suspend is in progress
+ * @lock:		Spinlock to protect register resources as well
+ *			as msm_pinctrl data structures.
+ * @enabled_irqs:	Bitmap of currently enabled irqs.
+ * @dual_edge_irqs:	Bitmap of irqs that need sw emulated dual edge
+ *			detection.
+ * @skip_wake_irqs:	Skip IRQs that are handled by wakeup interrupt
+ *			contrroller.
+ * @enabled_wake_irqs:	IRQs with wakeup capability.
+ * @soc:		Reference to soc_data of platform specific data.
+ * @regs:		Base addresses for the TLMM tiles.
  */
 struct msm_pinctrl {
 	struct device *dev;
@@ -59,12 +62,14 @@ struct msm_pinctrl {
 
 	struct irq_chip irq_chip;
 	int irq;
+	bool suspend_prepared;
 
 	raw_spinlock_t lock;
 
 	DECLARE_BITMAP(dual_edge_irqs, MAX_NR_GPIO);
 	DECLARE_BITMAP(enabled_irqs, MAX_NR_GPIO);
 	DECLARE_BITMAP(skip_wake_irqs, MAX_NR_GPIO);
+	DECLARE_BITMAP(enabled_wake_irqs, MAX_NR_GPIO);
 
 	const struct msm_pinctrl_soc_data *soc;
 	void __iomem *regs[MAX_NR_TILES];
@@ -815,8 +820,16 @@ static void msm_gpio_irq_disable(struct irq_data *d)
 {
 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
 	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	unsigned long flags;
+	bool wake_irq;
 
-	if (d->parent_data)
+	raw_spin_lock_irqsave(&pctrl->lock, flags);
+
+	wake_irq = test_bit(d->hwirq, pctrl->enabled_wake_irqs);
+
+	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+
+	if (d->parent_data && !wake_irq && !pctrl->suspend_prepared)
 		irq_chip_disable_parent(d);
 
 	if (!test_bit(d->hwirq, pctrl->skip_wake_irqs))
@@ -960,6 +973,7 @@ static int msm_gpio_irq_set_wake(struct irq_data *d, unsigned int on)
 {
 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
 	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
+	unsigned long flags;
 
 	/*
 	 * While they may not wake up when the TLMM is powered off,
@@ -970,7 +984,15 @@ static int msm_gpio_irq_set_wake(struct irq_data *d, unsigned int on)
 	if (d->parent_data)
 		irq_chip_set_wake_parent(d, on);
 
+	raw_spin_lock_irqsave(&pctrl->lock, flags);
+
 	irq_set_irq_wake(pctrl->irq, on);
+	if (on)
+		set_bit(d->hwirq, pctrl->enabled_wake_irqs);
+	else
+		clear_bit(d->hwirq, pctrl->enabled_wake_irqs);
+
+	raw_spin_lock_irqrestore(&pctrl->lock, flags);
 
 	return 0;
 }
@@ -1207,6 +1229,28 @@ static void msm_pinctrl_setup_pm_reset(struct msm_pinctrl *pctrl)
 		}
 }
 
+static __maybe_unused int msm_pinctrl_prepare(struct device *dev)
+{
+	struct msm_pinctrl *pctrl = dev_get_drvdata(dev);
+	unsigned long flags;
+
+	raw_spin_lock_irqsave(&pctrl->lock, flags);
+	pctrl->suspend_prepared = true;
+	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+
+	return 0;
+}
+
+static __maybe_unused void msm_pinctrl_complete(struct device *dev)
+{
+	struct msm_pinctrl *pctrl = dev_get_drvdata(dev);
+	unsigned long flags;
+
+	raw_spin_lock_irqsave(&pctrl->lock, flags);
+	pctrl->suspend_prepared = false;
+	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+}
+
 static __maybe_unused int msm_pinctrl_suspend(struct device *dev)
 {
 	struct msm_pinctrl *pctrl = dev_get_drvdata(dev);
@@ -1221,8 +1265,11 @@ static __maybe_unused int msm_pinctrl_resume(struct device *dev)
 	return pinctrl_force_default(pctrl->pctrl);
 }
 
-SIMPLE_DEV_PM_OPS(msm_pinctrl_dev_pm_ops, msm_pinctrl_suspend,
-		  msm_pinctrl_resume);
+const struct dev_pm_ops msm_pinctrl_dev_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(msm_pinctrl_suspend, msm_pinctrl_resume)
+	.prepare = msm_pinctrl_prepare,
+	.complete = msm_pinctrl_complete,
+};
 
 EXPORT_SYMBOL(msm_pinctrl_dev_pm_ops);
 
