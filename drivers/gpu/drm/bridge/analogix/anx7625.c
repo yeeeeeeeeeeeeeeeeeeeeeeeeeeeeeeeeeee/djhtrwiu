@@ -33,6 +33,33 @@
 
 #include "anx7625.h"
 
+static struct anx7625_m_adj_table m_tab[] = {
+	{
+		/* AUO_B116xTN02.3 */
+		.vback_porch = 0x15,
+		.vsync_len = 0x06,
+		.vfront_porch = 0x03,
+		.vactive = 0x0300,
+		.hback_porch = 0x00A6,
+		.hsync_len = 0x0016,
+		.hfront_porch = 0x0026,
+		.hactive = 0x0556,
+		.m = 0xBA2300,
+	},
+	{
+		/* BOE_NT116WHM-N21 */
+		.vback_porch = 0x13,
+		.vsync_len = 0x06,
+		.vfront_porch = 0x03,
+		.vactive = 0x0300,
+		.hback_porch = 0x0078,
+		.hsync_len = 0x0020,
+		.hfront_porch = 0x0030,
+		.hactive = 0x0556,
+		.m = 0xBACD00,
+	},
+};
+
 /*
  * there is a sync issue while access I2C register between AP(CPU) and
  * internal firmware(OCM), to avoid the race condition, AP should access
@@ -363,6 +390,48 @@ static int anx7625_calculate_m_n(u32 pixelclock,
 	return 0;
 }
 
+static int anx7625_adjust_m(struct anx7625_data *ctx, unsigned long *m)
+{
+	struct display_timing *dt = &ctx->dt;
+	struct device *dev = &ctx->client->dev;
+	int i;
+	int tab_cnt = sizeof(m_tab) / sizeof(struct anx7625_m_adj_table);
+
+	for (i = 0; i < tab_cnt; i++) {
+		DRM_DEV_DEBUG_DRIVER(dev, "compare table index %d.\n", i);
+		DRM_DEV_DEBUG_DRIVER(dev,
+				     "hact(%d), hsync(%d), hfp(%d), hbp(%d)\n",
+				     m_tab[i].hactive,
+				     m_tab[i].hsync_len,
+				     m_tab[i].hfront_porch,
+				     m_tab[i].hback_porch);
+		DRM_DEV_DEBUG_DRIVER(dev,
+				     "vact(%d), vsync(%d), vfp(%d), vbp(%d)\n",
+				     m_tab[i].vactive,
+				     m_tab[i].vsync_len,
+				     m_tab[i].vfront_porch,
+				     m_tab[i].vback_porch);
+
+		if (dt->vback_porch.min == m_tab[i].vback_porch &&
+			dt->vsync_len.min == m_tab[i].vsync_len &&
+			dt->vfront_porch.min == m_tab[i].vfront_porch &&
+			dt->vactive.min == m_tab[i].vactive &&
+			dt->hback_porch.min == m_tab[i].hback_porch &&
+			dt->hsync_len.min == m_tab[i].hsync_len &&
+			dt->hfront_porch.min == m_tab[i].hfront_porch &&
+			dt->hactive.min == m_tab[i].hactive) {
+			DRM_DEV_DEBUG_DRIVER(dev, "find out matched timing.\n");
+			DRM_DEV_DEBUG_DRIVER(dev,
+					     "use new M (%lu).\n", m_tab[i].m);
+			*m = m_tab[i].m;
+			return 0;
+		}
+
+	}
+
+	return -ENOENT;
+}
+
 static int anx7625_odfc_config(struct anx7625_data *ctx,
 			       u8 post_divider)
 {
@@ -413,6 +482,10 @@ static int anx7625_dsi_video_timing_config(struct anx7625_data *ctx)
 
 	DRM_DEV_DEBUG_DRIVER(dev, "compute M(%lu), N(%lu), divider(%d).\n",
 			     m, n, post_divider);
+
+	ret = anx7625_adjust_m(ctx, &m);
+	if (!ret)
+		DRM_DEV_DEBUG_DRIVER(dev, "adjusted M(%lu).\n", m);
 
 	/* configure pixel clock */
 	ret = anx7625_reg_write(ctx, ctx->i2c.rx_p0_client, PIXEL_CLOCK_L,

@@ -375,6 +375,18 @@ struct anx7625_i2c_client {
 	struct i2c_client *tcpc_client;
 };
 
+struct anx7625_m_adj_table {
+	u32 hactive;            /* hor. active video */
+	u32 hfront_porch;       /* hor. front porch */
+	u32 hback_porch;        /* hor. back porch */
+	u32 hsync_len;          /* hor. sync len */
+	u32 vactive;            /* ver. active video */
+	u32 vfront_porch;       /* ver. front porch */
+	u32 vback_porch;        /* ver. back porch */
+	u32 vsync_len;          /* ver. sync len */
+	unsigned long m;
+};
+
 struct anx7625_data {
 	struct anx7625_platform_data pdata;
 	atomic_t power_status;
