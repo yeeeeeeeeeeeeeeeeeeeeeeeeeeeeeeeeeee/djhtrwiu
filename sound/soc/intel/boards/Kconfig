@@ -458,6 +458,20 @@ config SND_SOC_INTEL_SOF_DA7219_MAX98373_MACH
 	  Say Y if you have such a device.
 	  If unsure select "N".
 
+config SND_SOC_INTEL_SOF_RT1015_RT5682_MACH
+	tristate "SoF with RT1015 and RT5682 in I2S Mode"
+	depends on I2C && ACPI
+	depends on MFD_INTEL_LPSS || COMPILE_TEST
+	select SND_SOC_RT1015
+	select SND_SOC_RT5682
+	select SND_SOC_DMIC
+	select SND_HDA_CODEC_HDMI if SND_SOC_SOF_HDA_AUDIO_CODEC
+	help
+	  This adds support for ASoC machine driver for JasperLake platforms
+	  with RT1015 + RT5682 I2S audio codec.
+	  Say Y if you have such a device.
+	  If unsure select "N".
+
 endif ## SND_SOC_SOF_JASPERLAKE
 
 endif ## SND_SOC_INTEL_MACH
