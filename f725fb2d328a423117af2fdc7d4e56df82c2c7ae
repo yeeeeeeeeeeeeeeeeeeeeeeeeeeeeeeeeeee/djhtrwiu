@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8adb3874_70c46be6",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-21T09:31:09Z",
+      "side": 1,
+      "message": "Stores offset for each plane when buffers are CMA.\nhttps://markmail.org/message/bwpwad6d4qmzmofi",
+      "revId": "f725fb2d328a423117af2fdc7d4e56df82c2c7ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
