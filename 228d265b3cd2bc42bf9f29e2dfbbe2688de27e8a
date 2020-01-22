@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "890af9cb_e2759577",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-22T12:28:30Z",
+      "side": 1,
+      "message": "We must have an explicit padding before the arrays.",
+      "revId": "228d265b3cd2bc42bf9f29e2dfbbe2688de27e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
