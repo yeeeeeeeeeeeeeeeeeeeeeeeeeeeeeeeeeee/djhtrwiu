@@ -15,6 +15,7 @@
 #include <linux/cdev.h>
 #include <linux/delay.h>
 #include <linux/io.h>
+#include <linux/iommu.h>
 #include <linux/iopoll.h>
 #include <linux/fs.h>
 #include <linux/of.h>
@@ -1815,6 +1816,13 @@ static int dcc_probe(struct platform_device *pdev)
 		goto err;
 
 	dcc_configure_list(drvdata, pdev->dev.of_node);
+
+	/* Set SID 0x0500 to S2CR bypass as mentioned in the mapping */
+	ret = iommu_request_dm_for_dev(dev);
+	if (ret) {
+		dev_err(dev, "Request to direct map failed: %d\n", ret);
+		goto err;
+	}
 
 	return 0;
 err:
