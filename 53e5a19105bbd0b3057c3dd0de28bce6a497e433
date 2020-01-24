@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "03407359_bfbd82c0",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-24T09:52:29Z",
+      "side": 1,
+      "message": "I\u0027d better split this in two, like\n\nstruct virtio_video_config {\n\t__le32 version;\n\t__le32 max_caps_length;\n\t__le32 max_resp_length;\n}\n\nThis is because the caps length is much bigger than whatever response to any other command. So in my eyes it would be just waste of memory to allocate max_resp_length (in fact \u003d\u003d max_caps_length) all the time.",
+      "revId": "53e5a19105bbd0b3057c3dd0de28bce6a497e433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a94d4452_6848435c",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 17
