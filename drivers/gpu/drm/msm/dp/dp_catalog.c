@@ -662,6 +662,7 @@ void dp_catalog_ctrl_config_msa(struct dp_catalog *dp_catalog,
 	DRM_DEBUG_DP("mvid=0x%x, nvid=0x%x\n", mvid, nvid);
 	dp_write_link(catalog, REG_DP_SOFTWARE_MVID, mvid);
 	dp_write_link(catalog, REG_DP_SOFTWARE_NVID, nvid);
+	dp_write_p0(catalog, MMSS_DP_DSC_DTO, 0x0);
 }
 
 
