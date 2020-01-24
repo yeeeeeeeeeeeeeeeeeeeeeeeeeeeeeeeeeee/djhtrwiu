@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "515e3e03_dd6e687c",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-24T08:44:05Z",
+      "side": 1,
+      "message": "This should be NON_CONTIG because a feature bit should tell what the device \"can\" do.",
+      "range": {
+        "startLine": 48,
+        "startChar": 32,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "53e5a19105bbd0b3057c3dd0de28bce6a497e433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a94d4452_6848435c",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 17
