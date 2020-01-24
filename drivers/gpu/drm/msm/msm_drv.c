@@ -645,6 +645,7 @@ static void msm_irq_preinstall(struct drm_device *dev)
 	struct msm_drm_private *priv = dev->dev_private;
 	struct msm_kms *kms = priv->kms;
 	BUG_ON(!kms);
+
 	kms->funcs->irq_preinstall(kms);
 }
 
@@ -656,6 +657,8 @@ static int msm_irq_postinstall(struct drm_device *dev)
 
 	if (kms->funcs->irq_postinstall)
 		return kms->funcs->irq_postinstall(kms);
+
+	msm_dp_irq_postinstall(priv->dp);
 
 	return 0;
 }

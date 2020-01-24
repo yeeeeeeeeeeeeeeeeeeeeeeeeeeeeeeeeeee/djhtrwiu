@@ -191,6 +191,7 @@ struct dp_parser {
 	unsigned int aux_en_gpio;
 	unsigned int aux_sel_gpio;
 	unsigned int usbplug_cc_gpio;
+	unsigned int hpd_gpio;
 	bool combo_phy_en;
 	struct dp_io io;
 	struct dp_display_data disp_data;

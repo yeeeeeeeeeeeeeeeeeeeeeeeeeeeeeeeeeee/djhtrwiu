@@ -5,12 +5,14 @@
 
 #define pr_fmt(fmt)	"[drm-dp] %s: " fmt, __func__
 
+#include <linux/device.h>
 #include <linux/module.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
 #include <linux/debugfs.h>
 #include <linux/component.h>
 #include <linux/of_irq.h>
+#include <linux/of_gpio.h>
 
 #include "msm_drv.h"
 #include "msm_kms.h"
@@ -19,6 +21,7 @@
 #include "dp_power.h"
 #include "dp_catalog.h"
 #include "dp_aux.h"
+#include "dp_reg.h"
 #include "dp_link.h"
 #include "dp_panel.h"
 #include "dp_ctrl.h"
@@ -38,10 +41,12 @@ struct dp_display_private {
 	bool power_on;
 	bool hpd_irq_on;
 	bool audio_supported;
+	atomic_t hpd_isr_status;
 
 	struct platform_device *pdev;
 	struct dentry *root;
 	struct completion notification_comp;
+	struct delayed_work hpd_work;
 
 	struct dp_usbpd   *usbpd;
 	struct dp_parser  *parser;
@@ -62,6 +67,8 @@ static const struct of_device_id dp_dt_match[] = {
 	{.compatible = "qcom,dp-display"},
 	{}
 };
+
+static irqreturn_t dp_display_hpd_isr_work(int irq, void *data);
 
 static int dp_get_pll(struct dp_display_private *dp_priv)
 {
@@ -108,11 +115,19 @@ static int dp_get_pll(struct dp_display_private *dp_priv)
 static irqreturn_t dp_display_irq(int irq, void *dev_id)
 {
 	struct dp_display_private *dp = dev_id;
+	irqreturn_t ret = IRQ_HANDLED;
+	u32 hpd_isr_status;
 
 	if (!dp) {
 		DRM_ERROR("invalid data\n");
 		return IRQ_NONE;
 	}
+
+	hpd_isr_status = dp_catalog_hpd_get_intr_status(dp->catalog);
+	atomic_set(&dp->hpd_isr_status, hpd_isr_status);
+
+	if (hpd_isr_status & DP_DP_HPD_INT_MASK)
+		ret = IRQ_WAKE_THREAD;
 
 	/* DP controller isr */
 	dp_ctrl_isr(dp->ctrl);
@@ -120,7 +135,7 @@ static irqreturn_t dp_display_irq(int irq, void *dev_id)
 	/* DP aux isr */
 	dp_aux_isr(dp->aux);
 
-	return IRQ_HANDLED;
+	return ret;
 }
 
 static int dp_display_bind(struct device *dev, struct device *master,
@@ -285,8 +300,6 @@ static int dp_display_process_hpd_high(struct dp_display_private *dp)
 	int rc = 0;
 	struct edid *edid;
 
-	dp_aux_init(dp->aux, dp->parser->aux_cfg);
-
 	if (dp->link->psm_enabled)
 		goto notify;
 
@@ -316,6 +329,33 @@ end:
 	return rc;
 }
 
+static int dp_hpd_pinconf(struct device *dev, struct dp_parser *parser)
+{
+	struct dp_pinctrl pinctrl = {0};
+	int rc = 0;
+
+	if (!parser->hpd_gpio) {
+		pr_err("failed to get hpd gpio from dts\n");
+		return -EINVAL;
+	}
+
+	pinctrl.pin = devm_pinctrl_get(dev);
+	if (!IS_ERR_OR_NULL(pinctrl.pin)) {
+		pinctrl.state_hpd_active = pinctrl_lookup_state(pinctrl.pin,
+						"mdss_dp_hpd_ctrl");
+
+		if (!IS_ERR_OR_NULL(pinctrl.state_hpd_active)) {
+			rc = pinctrl_select_state(pinctrl.pin,
+					pinctrl.state_hpd_active);
+			if (rc)
+				pr_err("failed to set hpd active state\n");
+			return rc;
+		}
+	}
+	pr_err("failed to get HPD pin configs\n");
+	return -EINVAL;
+}
+
 static void dp_display_host_init(struct dp_display_private *dp)
 {
 	bool flip = false;
@@ -330,7 +370,7 @@ static void dp_display_host_init(struct dp_display_private *dp)
 
 	dp_power_init(dp->power, flip);
 	dp_ctrl_host_init(dp->ctrl, flip);
-	enable_irq(dp->irq);
+	dp_aux_init(dp->aux, dp->parser->aux_cfg);
 	dp->core_initialized = true;
 }
 
@@ -341,10 +381,6 @@ static void dp_display_host_deinit(struct dp_display_private *dp)
 		return;
 	}
 
-	dp_ctrl_host_deinit(dp->ctrl);
-	dp_aux_deinit(dp->aux);
-	dp_power_deinit(dp->power);
-	disable_irq(dp->irq);
 	dp->core_initialized = false;
 }
 
@@ -595,6 +631,7 @@ static int dp_init_sub_modules(struct dp_display_private *dp)
 	}
 
 	return rc;
+
 error_debug:
 	dp_ctrl_put(dp->ctrl);
 error_ctrl:
@@ -730,7 +767,8 @@ int dp_display_request_irq(struct msm_dp *dp_display)
 		return rc;
 	}
 
-	rc = devm_request_irq(&dp->pdev->dev, dp->irq, dp_display_irq,
+	rc = devm_request_threaded_irq(&dp->pdev->dev, dp->irq,
+		dp_display_irq, dp_display_hpd_isr_work,
 		IRQF_TRIGGER_HIGH, "dp_display_isr", dp);
 	if (rc < 0) {
 		DRM_ERROR("failed to request IRQ%u: %d\n",
@@ -932,6 +970,75 @@ void __exit msm_dp_unregister(void)
 {
 	msm_dp_pll_driver_unregister();
 	platform_driver_unregister(&dp_display_driver);
+}
+
+static irqreturn_t dp_display_hpd_isr_work(int irq, void *data)
+{
+	struct dp_display_private *dp;
+	u32 isr = 0;
+
+	dp = (struct dp_display_private *)data;
+	if (!dp)
+		return IRQ_NONE;
+
+
+	isr = atomic_read(&dp->hpd_isr_status);
+
+	if (isr & DP_DP_HPD_PLUG_INT_MASK &&
+		isr & DP_DP_HPD_STATE_STATUS_CONNECTED) {
+		dp->usbpd->hpd_high = 1;
+		dp_display_usbpd_configure_cb(&dp->pdev->dev);
+		pr_err("DPHPD connected\n");
+	} else if (isr & DP_DP_HPD_UNPLUG_INT_MASK &&
+		(isr & DP_DP_HPD_STATE_STATUS_MASK) == DP_DP_HPD_STATE_STATUS_DISCONNECTED) {
+		/* disable HPD plug interrupt until disconnect is done
+		 * ToDo(user): Use kernel synchronization mechanism.
+		 */
+		dp_catalog_hpd_config_intr(dp->catalog,
+			DP_DP_HPD_PLUG_INT_MASK, false);
+
+		dp->usbpd->hpd_high = 0;
+		dp_display_usbpd_disconnect_cb(&dp->pdev->dev);
+
+		dp_catalog_hpd_config_intr(dp->catalog,
+			DP_DP_HPD_PLUG_INT_MASK, true);
+		pr_err("DPHPD disconnected\n");
+	} else if (isr & DP_DP_IRQ_HPD_INT_MASK &&
+		isr & DP_DP_HPD_STATE_STATUS_CONNECTED) {
+		dp_display_usbpd_attention_cb(&dp->pdev->dev);
+	}
+
+	return IRQ_HANDLED;
+}
+
+static void dp_display_hpd_config_work(struct work_struct *work)
+{
+	struct dp_display_private *dp;
+	struct delayed_work *dw = to_delayed_work(work);
+
+	dp = container_of(dw, struct dp_display_private, hpd_work);
+
+	dp_display_host_init(dp);
+	dp_hpd_pinconf(&dp->pdev->dev, dp->parser);
+	dp_catalog_ctrl_hpd_config(dp->catalog, true);
+
+	enable_irq(dp->irq);
+}
+
+void msm_dp_irq_postinstall(struct msm_dp *dp_display)
+{
+	struct dp_display_private *dp;
+	dp = container_of(dp_display, struct dp_display_private, dp_display);
+
+	if (!dp->parser->hpd_gpio)
+		return;
+
+	/* This hack Delays HPD configuration by 5 sec
+	 * ToDo(User): Implement correct boot sequence of HPD configuration
+	 * and remove this hack
+	 */
+	INIT_DELAYED_WORK(&dp->hpd_work, dp_display_hpd_config_work);
+	queue_delayed_work(system_wq, &dp->hpd_work, HZ * 10);
 }
 
 int msm_dp_modeset_init(struct msm_dp *dp_display, struct drm_device *dev,
