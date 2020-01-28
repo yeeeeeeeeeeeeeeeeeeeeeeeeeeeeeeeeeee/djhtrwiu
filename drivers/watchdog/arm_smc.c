@@ -72,7 +72,12 @@ static int smcwd_ping(struct watchdog_device *wdd)
 static int smcwd_set_timeout(struct watchdog_device *wdd,
 				unsigned int timeout)
 {
-	return smcwd_call(SMCWD_SET_TIMEOUT, timeout, NULL);
+	int res;
+
+	res = smcwd_call(SMCWD_SET_TIMEOUT, timeout, NULL);
+	if (!res)
+		wdd->timeout = timeout;
+	return res;
 }
 
 static int smcwd_stop(struct watchdog_device *wdd)
