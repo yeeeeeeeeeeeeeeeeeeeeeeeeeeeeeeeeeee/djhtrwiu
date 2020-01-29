@@ -39,6 +39,9 @@
 #define LPSS_IDMA64_SIZE	0x800
 
 /* Offsets from lpss->priv */
+#define LPSS_PRIV_CLOCKS		0x00
+#define LPSS_PRIV_CLOCKS_CLK_UPDATE	BIT(31)
+
 #define LPSS_PRIV_RESETS		0x04
 #define LPSS_PRIV_RESETS_IDMA		BIT(2)
 #define LPSS_PRIV_RESETS_FUNC		0x3
@@ -529,6 +532,7 @@ int intel_lpss_resume(struct device *dev)
 	intel_lpss_deassert_reset(lpss);
 
 	/* Restore device context */
+	lpss->priv_ctx[LPSS_PRIV_CLOCKS / 4] |= LPSS_PRIV_CLOCKS_CLK_UPDATE;
 	for (i = 0; i < LPSS_PRIV_REG_COUNT; i++)
 		writel(lpss->priv_ctx[i], lpss->priv + i * 4);
 
