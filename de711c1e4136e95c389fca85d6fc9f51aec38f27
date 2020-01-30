@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a3348a02_77da8260",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-30T14:22:11Z",
+      "side": 1,
+      "message": "Good catch. My mistake.\nI added RESOURCE_DESTROY_ALL to destroy all input (or output) resources at once without discarding parameters.\n\nThis should correspond with REQBUFS(0) for OUTPUT/CAPTURE in v4l2.\nI\u0027ll document it in v3 spec draft.",
+      "parentUuid": "290dc1b8_0a6d5af1",
+      "revId": "de711c1e4136e95c389fca85d6fc9f51aec38f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05c21ba8_dec1ad38",
         "filename": "include/uapi/linux/virtio_video.h",
         "patchSetId": 20
@@ -33,6 +51,24 @@
       "revId": "de711c1e4136e95c389fca85d6fc9f51aec38f27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4219726_f9ecd990",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-30T14:22:11Z",
+      "side": 1,
+      "message": "Done.\n\nI originally added this because of this sentence in Wikipedia [1].\n\n\u003e a \"level\" is a specified set of constraints that indicate a degree of required decoder performance for a profile.\n\nI thought a level is determined for each profile, but I\u0027m not sure actually.\nLet\u0027s remove this in v3 for now and discuss it later again.\n\n[1] https://en.wikipedia.org/wiki/Advanced_Video_Coding#Levels",
+      "parentUuid": "05c21ba8_dec1ad38",
+      "revId": "de711c1e4136e95c389fca85d6fc9f51aec38f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
