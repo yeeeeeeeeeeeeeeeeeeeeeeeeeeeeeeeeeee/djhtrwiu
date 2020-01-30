@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "290dc1b8_0a6d5af1",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-30T10:40:41Z",
+      "side": 1,
+      "message": "As I commented on the v3 spec draft page, we don\u0027t have any resource destruction commands here.",
+      "revId": "de711c1e4136e95c389fca85d6fc9f51aec38f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05c21ba8_dec1ad38",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-30T10:40:41Z",
+      "side": 1,
+      "message": "As discussed, let\u0027s make it independent from profiles.",
+      "revId": "de711c1e4136e95c389fca85d6fc9f51aec38f27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
