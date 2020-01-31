@@ -16,6 +16,24 @@
       "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "773c8150_8a6f87d2",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-31T11:04:06Z",
+      "side": 1,
+      "message": "Hmm, but how can we implement the host device when the host uses a V4L2 driver? \nThough the host device must forward this command to the host V4L2 driver, v4l2 doesn\u0027t provide a way of destroy buffers one by one...\n\nProbably, we might want to remove VIRTIO_VIDEO_CMD_RESOURCE_DESTROY* command from v3 spec, as it\u0027s not mandatory.\nWDYT?",
+      "parentUuid": "06f492af_ac006f1a",
+      "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
