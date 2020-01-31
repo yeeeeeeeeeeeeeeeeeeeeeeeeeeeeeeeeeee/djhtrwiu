@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15b18bd8_a85fbe56",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1388261
+      },
+      "writtenOn": "2020-01-31T14:34:09Z",
+      "side": 1,
+      "message": "Thanks for verifying from your side",
+      "parentUuid": "f53780fe_647aa2c9",
+      "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "241ac161_053cec5e",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6fc50c4_4520b50c",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1388261
+      },
+      "writtenOn": "2020-01-31T14:34:09Z",
+      "side": 1,
+      "message": "BT SOC will send hw error event after memory dump is completed.Upon receiving hw error event BT soc will get reset.\nIn this particular scenario as time out happened which means dump is not completed in expected time for unknown reasons, So as we dont get hw error event from BT soc hence we are sending hw error event to upper stack.",
+      "parentUuid": "241ac161_053cec5e",
+      "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "9ed752e0_b425d26e",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1388261
+      },
+      "writtenOn": "2020-01-31T14:34:09Z",
+      "side": 1,
+      "message": "We will call cancel_work-sync after releasing mutex.",
+      "parentUuid": "ffc13208_9b727cc5",
+      "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8e45396_bcf05b43",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "da81c3e3_50913e11",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1388261
+      },
+      "writtenOn": "2020-01-31T14:34:09Z",
+      "side": 1,
+      "message": "we will do it",
+      "parentUuid": "b8e45396_bcf05b43",
+      "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3196b0cd_8d33d02e",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19bc6876_64f36186",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1388261
+      },
+      "writtenOn": "2020-01-31T14:34:09Z",
+      "side": 1,
+      "message": "We will call cancel_work-sync after releasing mutex.",
+      "parentUuid": "3196b0cd_8d33d02e",
+      "revId": "49fb811aa53fd01f4a1f5f18da9a861b5a577601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

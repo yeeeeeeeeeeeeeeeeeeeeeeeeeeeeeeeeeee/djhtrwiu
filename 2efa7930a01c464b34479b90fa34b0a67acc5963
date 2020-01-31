@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "90cc61ee_77de6365",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1388261
+      },
+      "writtenOn": "2020-01-31T14:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7ab3238_6f4f3d9b",
+      "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c36de189_21a64cc6",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca13b69_e74acb69",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1388261
+      },
+      "writtenOn": "2020-01-31T14:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c36de189_21a64cc6",
+      "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7e37f9b4_70716e02",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1388261
+      },
+      "writtenOn": "2020-01-31T14:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc217411_58154143",
+      "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b742cc2_04fcaad8",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 1
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "d9dc1aa7_2b9a7392",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1388261
+      },
+      "writtenOn": "2020-01-31T14:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b742cc2_04fcaad8",
+      "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb2f0eba_e15b5ea6",
         "filename": "drivers/bluetooth/hci_qca.c",
         "patchSetId": 1
@@ -84,6 +156,24 @@
       "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffd4035a_07f66f8d",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1388261
+      },
+      "writtenOn": "2020-01-31T14:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb2f0eba_e15b5ea6",
+      "revId": "2efa7930a01c464b34479b90fa34b0a67acc5963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
