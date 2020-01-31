@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06f492af_ac006f1a",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-31T10:50:17Z",
+      "side": 1,
+      "message": "We\u0027ve just recheck with the v4l2 code, apparently this won\u0027t fly. Even if the trigger to destroy all buffers is reqbufs(0), it still destroys each buffer individually, please see here:\n\nhttps://elixir.bootlin.com/linux/v5.5/source/drivers/media/common/videobuf2/videobuf2-core.c#L459\n\nSo I guess we need RESOURCE_DESTROY back.",
+      "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
