@@ -34,6 +34,24 @@
       "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edaa703d_43ae28b3",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-31T11:36:17Z",
+      "side": 1,
+      "message": "On second thought, I wonder if we cannot call RESOURCE_DESTORY* command.\n\nSince we call STREAM_CREATE when REQBUFS is called with a non-zero value, STREAM_DESTROY would be called when REQBUFS(0) is called.\nSo, we don\u0027t have a V4L2 callback for resource destruction.\n\nThough pre-v3 driver calls STREAM_DESTROY in release callback, I doubt it\u0027s the best place.\nDoes it make sense?",
+      "parentUuid": "773c8150_8a6f87d2",
+      "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
