@@ -70,6 +70,24 @@
       "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aef40aa_880bfdec",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-01-31T11:48:38Z",
+      "side": 1,
+      "message": "REQBUFS(0) never reaches the driver itself. If you call REQBUFS(0), the v4l2 layer call buf_cleanup() for each allocated buffer.\n\nAs for STREAM_DESTROY, AFAIR as we discussed during the call, when the coded format is set and buffers are queued, the v4l2 spec implies that the user does not change the coded format anymore. This means the only proper place to call STREAM_DESTROY is release().",
+      "parentUuid": "edaa703d_43ae28b3",
+      "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
