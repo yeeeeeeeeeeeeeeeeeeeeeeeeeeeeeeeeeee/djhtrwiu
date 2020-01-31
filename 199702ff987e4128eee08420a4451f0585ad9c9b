@@ -88,6 +88,24 @@
       "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e82c252_eaff5bae",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-31T12:09:12Z",
+      "side": 1,
+      "message": "\u003e REQBUFS(0) never reaches the driver itself.\nNot really. You can define a customized callback for reqbufs and register it here [1] instead of v4l2_m2m_ioctl_reqbufs.\nIn the customized reqbufs callback, vb2_reqbuf() is expected to be called. And, vb2_reqbufs() call buf_cleanup() for each buffer.\n\nSo, I\u0027d suggest to call STREAM_DESTROY in your customized reqbufs callback before calling vb2_reqbufs(). This is what my virtio-vdec driver does.\n\n\u003e As for STREAM_DESTROY, AFAIR as we discussed during the call, when the coded format is set and buffers are queued, the v4l2 spec implies that the user does not change the coded format anymore. \n\nHmm, in my understanding, REQBUFS(0) resets the driver\u0027s internal state, as described in state machines in V4L2 spec. Please see [2] for decoder and [3] for encoder.\nFor example, STREAM_CREATE for a decoder will be called when the state is changed from \"Initialization\" to \"Capture Setup\". This means that STREAM_DESTROY should be called when the state is changed to \"Initialization\". So, REQBUFS(OUTPUT, 0) should send STREAM_DESTROY.\n\n[1] https://github.com/OpenSynergy/linux/blob/virtio-video-draft-v3-pre/drivers/media/virtio/virtio_video_dec.c#L457\n[2] https://linuxtv.org/downloads/v4l-dvb-apis/uapi/v4l/dev-decoder.html#state-machine\n[3] https://hverkuil.home.xs4all.nl/codec-api/uapi/v4l/dev-encoder.html#state-machine (in a maintainer tree)",
+      "parentUuid": "8aef40aa_880bfdec",
+      "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
