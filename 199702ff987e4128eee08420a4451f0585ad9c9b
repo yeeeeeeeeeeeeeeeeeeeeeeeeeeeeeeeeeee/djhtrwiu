@@ -52,6 +52,24 @@
       "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c424d0e5_c85eb96b",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-01-31T11:44:58Z",
+      "side": 1,
+      "message": "\u003e Since we call STREAM_CREATE when REQBUFS is called with a non-zero value, STREAM_DESTROY would be called when REQBUFS(0) is called.\n\nFYI: This is a way I chose in my virtio-vdec driver.\nThe driver sends requests of both creating [1] and destruction [2] in REQBUFS callback.\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1585741/46/drivers/media/pci/virtio-vdec/virtio_vdec.c#1307\n[2] https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1585741/46/drivers/media/pci/virtio-vdec/virtio_vdec.c#1291",
+      "parentUuid": "edaa703d_43ae28b3",
+      "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
