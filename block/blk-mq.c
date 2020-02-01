@@ -37,6 +37,8 @@
 #include "blk-mq-sched.h"
 #include "blk-rq-qos.h"
 
+#define BLK_MQ_DEFAULT_MAX_SCHED_BATCH	100
+
 static bool blk_mq_poll(struct request_queue *q, blk_qc_t cookie);
 static void blk_mq_poll_stats_start(struct request_queue *q);
 static void blk_mq_poll_stats_fn(struct blk_stat_callback *cb);
@@ -2658,6 +2660,8 @@ struct request_queue *blk_mq_init_allocated_queue(struct blk_mq_tag_set *set,
 	 * Default to classic polling
 	 */
 	q->poll_nsec = -1;
+
+	q->max_sched_batch = BLK_MQ_DEFAULT_MAX_SCHED_BATCH;
 
 	if (set->ops->complete)
 		blk_queue_softirq_done(q, set->ops->complete);
