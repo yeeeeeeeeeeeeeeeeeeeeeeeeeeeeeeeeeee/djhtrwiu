@@ -2564,7 +2564,7 @@
                                        "dp_mmss_cc", "qfprom_physical", "dp_pll",
                                        "usb3_dp_com", "hdcp_physical";
 
-                               interrupt-parent = <&mdss>;
+                               interrupt-parent = <&display_subsystem>;
                                interrupts = <12 0>;
 
                                clocks =  <&dispcc DISP_CC_MDSS_DP_AUX_CLK>,
