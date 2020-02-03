@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b960617_e0452d0a",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-02-03T06:24:42Z",
+      "side": 1,
+      "message": "Pls avoid to call this if dump is  triggered after reeving HW error\nto avoid recursive call",
+      "revId": "8409abd38208d84611a60299abb139a67bc2b3f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d434cf_3093b263",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-02-03T06:24:42Z",
+      "side": 1,
+      "message": "test the case to activate this timeout and see del_timer is actually stopping the timer or deleting the timer",
+      "revId": "8409abd38208d84611a60299abb139a67bc2b3f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
