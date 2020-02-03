@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cd09344_54874b67",
+        "filename": "drivers/iommu/mtk_iommu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2020-02-03T19:15:24Z",
+      "side": 1,
+      "message": "Looks this is not 4.19 upstream, also not the 5.x upstream,  or CrOS.\n\nMaybe we need to adopt 4.19 upstream here,\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/diff/drivers/iommu/mtk_iommu.c?id\u003dv4.19.98\u0026id2\u003dv4.19.100",
+      "revId": "9ed8ef4aad67b6b94c496470b2ebb87aacb3c96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

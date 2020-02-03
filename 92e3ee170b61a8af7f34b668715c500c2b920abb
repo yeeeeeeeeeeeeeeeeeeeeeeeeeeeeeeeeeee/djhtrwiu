@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c68dd283_ccb5db2e",
+        "filename": "drivers/platform/x86/wmi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2020-02-03T19:15:24Z",
+      "side": -1,
+      "message": "For the conflicted wmi.c, not this one. \n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/diff/drivers/net/wireless/ath/ath10k/wmi.c?id\u003dv4.19.98\u0026id2\u003dv4.19.100\n\nLooks CrOS is quite different from upstream.  Same for mac.c. \n\nThis looks fine for me since we are using CrOS change.",
+      "revId": "92e3ee170b61a8af7f34b668715c500c2b920abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc56a0b2_052c48f8",
+        "filename": "drivers/rtc/rtc-mt6397.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1379671
+      },
+      "writtenOn": "2020-02-03T19:15:24Z",
+      "side": -1,
+      "message": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/diff/drivers/rtc/rtc-mt6397.c?id\u003dv4.19.98\u0026id2\u003dv4.19.100\n\nI did not see this device is unregistered from the patch.",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 1
+      },
+      "revId": "92e3ee170b61a8af7f34b668715c500c2b920abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
