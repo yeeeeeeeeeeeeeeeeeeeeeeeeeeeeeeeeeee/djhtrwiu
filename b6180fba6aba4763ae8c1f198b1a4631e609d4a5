@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98a725ea_41737702",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-02-04T10:15:54Z",
+      "side": 1,
+      "message": "cancel_work_sync(\u0026qca-\u003ectrl_memdump_evt);\nwhy we skipped the above",
+      "revId": "b6180fba6aba4763ae8c1f198b1a4631e609d4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9d02240_d2c7d6a8",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1268869
+      },
+      "writtenOn": "2020-02-04T10:15:54Z",
+      "side": 1,
+      "message": "What is need of unlocking and locking again",
+      "revId": "b6180fba6aba4763ae8c1f198b1a4631e609d4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
