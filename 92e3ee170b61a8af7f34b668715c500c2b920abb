@@ -39,6 +39,30 @@
       "revId": "92e3ee170b61a8af7f34b668715c500c2b920abb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96d3aa80_ef50cb98",
+        "filename": "drivers/rtc/rtc-mt6397.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1331387
+      },
+      "writtenOn": "2020-02-04T00:29:05Z",
+      "side": -1,
+      "message": "If you check this: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/drivers/rtc/rtc-mt6397.c?h\u003dlinux-4.19.y#n385\nunregister is not there.",
+      "parentUuid": "bc56a0b2_052c48f8",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 1
+      },
+      "revId": "92e3ee170b61a8af7f34b668715c500c2b920abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
