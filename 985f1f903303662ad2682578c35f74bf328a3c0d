@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c454da5_87fec606",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-02-04T21:30:22Z",
+      "side": 1,
+      "message": "Why change it from mutex to spinlock_t? I think this has made your change more complex since you have to unlock during the middle of an operation more often (i.e. since it can block)",
+      "revId": "985f1f903303662ad2682578c35f74bf328a3c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b215b480_429524f4",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-02-04T21:30:22Z",
+      "side": 1,
+      "message": "Missing cancel_work_sync (not sure if intentional but it\u0027s included in qca_wait_for_dump_collection so it should probably be here too)",
+      "revId": "985f1f903303662ad2682578c35f74bf328a3c0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
