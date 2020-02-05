@@ -426,3 +426,17 @@ config SND_SOC_INTEL_CNL_RT274_MACH
 	   with RT274 I2S audio codec.
 	   Say Y if you have such a device.
 	   If unsure select "N".
+
+        config SND_SOC_INTEL_SOF_CML_MAX98390_DA7219_MACH
+                tristate "CML with MAX98390 and DA7219 in I2S Mode"
+                depends on I2C && ACPI
+                depends on MFD_INTEL_LPSS || COMPILE_TEST
+                select SND_SOC_MAX98390
+                select SND_SOC_DA7219
+                select SND_SOC_DMIC
+                select SND_SOC_HDAC_HDMI
+                help
+                   This adds support for ASoC machine driver for SOF platform with
+                   MAX98390 + DA7219 I2S codec.
+                   Say Y if you have such a device.
+                   If unsure select "N".
