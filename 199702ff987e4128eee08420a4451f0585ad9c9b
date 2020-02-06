@@ -123,6 +123,24 @@
       "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "239e913f_02ea27aa",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-02-06T07:22:32Z",
+      "side": 1,
+      "message": "You\u0027re right. We need a struct like this:\n\nstruct virtio_video_query_control_bitrate {\n\t__le32 format; /* One of VIRTIO_VIDEO_FORMAT_* */\n\t__u8 padding[4];\n};\n\nI\u0027ll update this patch later.",
+      "parentUuid": "3fb24b51_94038aea",
+      "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
