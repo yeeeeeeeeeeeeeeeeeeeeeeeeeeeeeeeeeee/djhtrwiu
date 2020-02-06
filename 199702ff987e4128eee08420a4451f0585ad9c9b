@@ -177,6 +177,24 @@
       "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e6f04b_3a536d90",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-02-06T16:52:37Z",
+      "side": 1,
+      "message": "\u003e But then the bitrate should be a member of params.\n\nMaybe.\nHowever, I\u0027m not sure which types of values should be in params and which should be in controls. I guess we need a criteria for this.\nOtherwise, it\u0027s unclear why we don\u0027t have all parameters as control values.\n\nSo, could you have bitrate as a control in the v3 driver? Let\u0027s discuss this in the ML for v4.\n\n\u003e Also, there should be a way to get min and max as v4l2 requires this.\n\nThat\u0027s a good point. I\u0027m not sure why some drivers support QUERYCTRL for V4L2_CID_MPEG_VIDEO_BITRATE. We can ask V4L2 folks this question later.\n\nFor the v3 driver, I guess you have 3 options:\n1. Not support V4L2_QUERYCTRL ioctl for V4L2_CID_MPEG_VIDEO_BITRATE, as it\u0027s not mandatory IIUC.\n2. Have hard-coded values in your driver with a TODO comment.\n3. Implement query_control command for bitrate as a local extension. It\u0027s valid because my v3 spec doesn\u0027t prohibit it.\n\nAny choice is okay for me.",
+      "parentUuid": "0326e0d4_53e96bcc",
+      "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
