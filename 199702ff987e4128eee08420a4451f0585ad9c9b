@@ -141,6 +141,24 @@
       "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b05040_38e903d5",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-02-06T08:16:35Z",
+      "side": 1,
+      "message": "Ah, wait. Please ignore the above comment.\n\nAfter offline discussion with my teammates, I realized it doesn\u0027t make sense to query the supported range of bitrates.\n\nFirst, min value depends on input raw streams. So, we cannot query it here, as query_control should be independent from streams.\n\nNext, max doesn\u0027t make sense because a user can specify any big value as bitrate and encoder will do its best to make better bitstream in the specified bitrate.\nThough there is a theoretical limitation, it depends on a stream.\n(e.g. a user cannot set a super big bitrate for a low entropy input such as a stream with all black frames)\n\nSo, I\u0027d like not to define QUERY_CONTROL for bitrates in the spec and will remove struct virtio_video_query_control_resp_bitrate.",
+      "parentUuid": "239e913f_02ea27aa",
+      "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
