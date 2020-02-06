@@ -159,6 +159,24 @@
       "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0326e0d4_53e96bcc",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-02-06T14:53:43Z",
+      "side": 1,
+      "message": "Ok, fair enough. But then the bitrate should be a member of params. Also, there should be a way to get min and max as v4l2 requires this.",
+      "parentUuid": "74b05040_38e903d5",
+      "revId": "199702ff987e4128eee08420a4451f0585ad9c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
