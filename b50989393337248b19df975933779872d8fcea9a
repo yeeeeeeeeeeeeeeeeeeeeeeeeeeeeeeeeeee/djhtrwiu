@@ -16,6 +16,24 @@
       "revId": "b50989393337248b19df975933779872d8fcea9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c108ef5_8c3c72e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-10T23:45:15Z",
+      "side": 1,
+      "message": "Ack\nSetting the cros_ec_commands.h as ancestors would be cleaner.",
+      "parentUuid": "32f7657b_8e83857f",
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
