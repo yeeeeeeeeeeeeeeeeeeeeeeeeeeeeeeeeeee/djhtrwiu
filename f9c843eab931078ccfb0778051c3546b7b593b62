@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4721415_8fd4732c",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-10T18:36:41Z",
+      "side": 1,
+      "message": "Change these 4 *MUX_TBT* flags to *CTRL* flags to be in sync with EC header file definitions (as suggested by Keith)",
+      "range": {
+        "startLine": 505,
+        "startChar": 33,
+        "endLine": 505,
+        "endChar": 60
+      },
+      "revId": "f9c843eab931078ccfb0778051c3546b7b593b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
