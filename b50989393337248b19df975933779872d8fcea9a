@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32f7657b_8e83857f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1308749
+      },
+      "writtenOn": "2020-02-10T22:04:47Z",
+      "side": 1,
+      "message": "You should either move the cros_ec_commands.h changes as ancestors to this change or you need to add a CQ_DEPEND to this commit message so this doesn\u0027t merge without the required changes to cros_ec_commands.h\n\nCQ-DEPEND\u003dCL:2044497, CL:2044498",
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
