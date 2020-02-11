@@ -60,6 +60,52 @@
     },
     {
       "key": {
+        "uuid": "b439998e_377ed018",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:24:00Z",
+      "side": 1,
+      "message": "looks like incantation, can you please use Macros?",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 44
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18db06ee_3c7d7b68",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:24:00Z",
+      "side": 1,
+      "message": "please do input sanitize.",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 0
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c065e53b_1c0ec8a4",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -94,6 +140,144 @@
       "writtenOn": "2020-02-11T01:00:57Z",
       "side": 1,
       "message": "Same here, can\u0027t we just check for \u003c 0?",
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e9189f_5d795713",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:24:00Z",
+      "side": 1,
+      "message": "Please don\u0027t use this magic. It looks bad, it\u0027s unclear what you were trying to do",
+      "range": {
+        "startLine": 493,
+        "startChar": 5,
+        "endLine": 493,
+        "endChar": 16
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8b091aa_b98903ed",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:24:00Z",
+      "side": 1,
+      "message": "input sanitize",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 29
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e8ab577_e54de7df",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:24:00Z",
+      "side": 1,
+      "message": "meaning this is a success?",
+      "range": {
+        "startLine": 596,
+        "startChar": 2,
+        "endLine": 596,
+        "endChar": 11
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29c58564_dcf1915a",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:24:00Z",
+      "side": 1,
+      "message": "choose one. int or u8",
+      "range": {
+        "startLine": 640,
+        "startChar": 1,
+        "endLine": 640,
+        "endChar": 6
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36780ea6_3ccbffc5",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:24:00Z",
+      "side": 1,
+      "message": "what?!",
+      "range": {
+        "startLine": 643,
+        "startChar": 6,
+        "endLine": 643,
+        "endChar": 54
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a0d2d61_10a5a851",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-02-11T01:24:00Z",
+      "side": 1,
+      "message": "what if info is NULL?",
+      "range": {
+        "startLine": 656,
+        "startChar": 16,
+        "endLine": 656,
+        "endChar": 20
+      },
       "revId": "b50989393337248b19df975933779872d8fcea9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
