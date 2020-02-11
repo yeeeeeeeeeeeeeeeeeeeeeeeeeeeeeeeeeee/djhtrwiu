@@ -34,6 +34,115 @@
       "revId": "b50989393337248b19df975933779872d8fcea9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8898dd31_2963db23",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T01:00:57Z",
+      "side": 1,
+      "message": "I think it is better to just add this function in this commit rather than the previous commit, where it is left unused.",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 1
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c065e53b_1c0ec8a4",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T01:00:57Z",
+      "side": 1,
+      "message": "Why -EIO? Can\u0027t we just check for \u003c 0?",
+      "range": {
+        "startLine": 486,
+        "startChar": 7,
+        "endLine": 486,
+        "endChar": 35
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50688a8d_65152a40",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T01:00:57Z",
+      "side": 1,
+      "message": "Same here, can\u0027t we just check for \u003c 0?",
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69bc173e_f1c14a8b",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T01:00:57Z",
+      "side": 1,
+      "message": "I think it\u0027s better to remove these stubs from the skeleton, and place them here where they are actually called (or have content).",
+      "range": {
+        "startLine": 740,
+        "startChar": 0,
+        "endLine": 743,
+        "endChar": 1
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d85b3a5_fee0a4d6",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-11T01:00:57Z",
+      "side": 1,
+      "message": "Question: Can\u0027t we just cancel the bh_work in the cros_ec_tcss_suspend() and schedule_work() it here? Instead of replicating the same code? It accomplishes a similar effect, yes?",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 0
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
