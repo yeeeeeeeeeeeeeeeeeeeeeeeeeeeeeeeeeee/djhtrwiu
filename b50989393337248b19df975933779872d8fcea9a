@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "1f0aab3c_c1738405",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8898dd31_2963db23",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 1
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b439998e_377ed018",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -80,6 +104,30 @@
       "revId": "b50989393337248b19df975933779872d8fcea9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a7dcbb2_aef5d907",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b439998e_377ed018",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 44
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "5526f61a_12655b63",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "18db06ee_3c7d7b68",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 0
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c065e53b_1c0ec8a4",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -126,6 +198,30 @@
       "revId": "b50989393337248b19df975933779872d8fcea9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82fae9d_e9966e68",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c065e53b_1c0ec8a4",
+      "range": {
+        "startLine": 486,
+        "startChar": 7,
+        "endLine": 486,
+        "endChar": 35
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -169,6 +265,48 @@
     },
     {
       "key": {
+        "uuid": "b113a1be_0e1b1dde",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "54e9189f_5d795713",
+      "range": {
+        "startLine": 493,
+        "startChar": 5,
+        "endLine": 493,
+        "endChar": 16
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b09c8c47_28c98128",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50688a8d_65152a40",
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8b091aa_b98903ed",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -189,6 +327,30 @@
       "revId": "b50989393337248b19df975933779872d8fcea9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a22224a_d3c81066",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8b091aa_b98903ed",
+      "range": {
+        "startLine": 581,
+        "startChar": 0,
+        "endLine": 583,
+        "endChar": 29
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -215,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "b02546f9_6192b1d9",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e8ab577_e54de7df",
+      "range": {
+        "startLine": 596,
+        "startChar": 2,
+        "endLine": 596,
+        "endChar": 11
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29c58564_dcf1915a",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -226,6 +412,30 @@
       "writtenOn": "2020-02-11T01:24:00Z",
       "side": 1,
       "message": "choose one. int or u8",
+      "range": {
+        "startLine": 640,
+        "startChar": 1,
+        "endLine": 640,
+        "endChar": 6
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2991bcc2_805b91b5",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Ack.\ncheckpatch.pl script with --strict recommends u8 where applicable. In cases, where it is not applicable, the code is using int.\nI will reconfirm this.",
+      "parentUuid": "29c58564_dcf1915a",
       "range": {
         "startLine": 640,
         "startChar": 1,
@@ -261,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "68a02b37_3d9c4066",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "checking for success case.\nWill switch to checks against 0.",
+      "parentUuid": "36780ea6_3ccbffc5",
+      "range": {
+        "startLine": 643,
+        "startChar": 6,
+        "endLine": 643,
+        "endChar": 54
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4a0d2d61_10a5a851",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -284,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "180db43a_089833f1",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Will fix this with a sanity check.",
+      "parentUuid": "4a0d2d61_10a5a851",
+      "range": {
+        "startLine": 656,
+        "startChar": 16,
+        "endLine": 656,
+        "endChar": 20
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "152dd45d_e718e4a7",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -295,6 +553,24 @@
       "writtenOn": "2020-02-11T01:28:06Z",
       "side": 1,
       "message": "return -ENOMEM instead?",
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd8a4321_76275cf3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "152dd45d_e718e4a7",
       "revId": "b50989393337248b19df975933779872d8fcea9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -324,6 +600,30 @@
     },
     {
       "key": {
+        "uuid": "8b128a57_49d9e67a",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "69bc173e_f1c14a8b",
+      "range": {
+        "startLine": 740,
+        "startChar": 0,
+        "endLine": 743,
+        "endChar": 1
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d85b3a5_fee0a4d6",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -335,6 +635,30 @@
       "writtenOn": "2020-02-11T01:00:57Z",
       "side": 1,
       "message": "Question: Can\u0027t we just cancel the bh_work in the cros_ec_tcss_suspend() and schedule_work() it here? Instead of replicating the same code? It accomplishes a similar effect, yes?",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 0
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a34b6c9e_b82bff45",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T02:13:25Z",
+      "side": 1,
+      "message": "There\u0027s a slight difference here.\nHaving the code does the cable detection after resume synchronously. If we schedule the work, this cable detection will take place at a later time (when the kernel schedules this work).\nI believe it would be good to check the new Type-C connections as we resume.\n\nVijay, Divya,\nPlease add if you have made any observations around this.",
+      "parentUuid": "5d85b3a5_fee0a4d6",
       "range": {
         "startLine": 747,
         "startChar": 0,
