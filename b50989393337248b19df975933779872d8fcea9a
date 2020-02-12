@@ -131,6 +131,52 @@
     },
     {
       "key": {
+        "uuid": "d4f78819_547b3574",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-12T20:17:19Z",
+      "side": 1,
+      "message": "larger question (not for this particular patch): Are we controlling the polarity (cable orientation?) of only the HSIO (SS) lines in the PMC driver? Or does this configure the cable orientation MUX configuration for the SBU lines too?\n\nI ask because there might be some implicit assumptions here about what the retimer is doing (Burnside Bridge may be configuring SBU/AUX cable orientation, so we don\u0027t need to do it here, but PS8815 might be doing something else).\n\nIf there is discrepancy, we may want to add a bit to the |struct ec_response_usb_pd_mux_info| that tells us whether we need to change the SBU/AUX Mux cable orientation.",
+      "range": {
+        "startLine": 381,
+        "startChar": 7,
+        "endLine": 381,
+        "endChar": 48
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ed470a0_55472116",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-12T20:17:19Z",
+      "side": 1,
+      "message": "Can we rename this to |port_data| or something similar? Calling it |mux_data| is a little misleading, and makes reading the code confusing (since the mux data is actually in mux_data-\u003emux_info).",
+      "range": {
+        "startLine": 479,
+        "startChar": 33,
+        "endLine": 479,
+        "endChar": 41
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18db06ee_3c7d7b68",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -175,6 +221,52 @@
       "revId": "b50989393337248b19df975933779872d8fcea9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b295beda_50324058",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-12T20:17:19Z",
+      "side": 1,
+      "message": "Remove |usb_|. I think it isn\u0027t necessary here, but more usefully, will save us 4 characters and allow some of the later lines to fit within 1 line.",
+      "range": {
+        "startLine": 482,
+        "startChar": 38,
+        "endLine": 482,
+        "endChar": 42
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aede40f_b4146760",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-12T20:17:19Z",
+      "side": 1,
+      "message": "Same comment as L482.",
+      "range": {
+        "startLine": 483,
+        "startChar": 36,
+        "endLine": 483,
+        "endChar": 40
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -304,6 +396,29 @@
       "revId": "b50989393337248b19df975933779872d8fcea9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9bd3901_dd012d68",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-12T20:17:19Z",
+      "side": 1,
+      "message": "Perhaps create a local variable to store the mux_info pointer and then use that instead of dereferencing the |mux_data.mux_info| pointer every time.",
+      "range": {
+        "startLine": 498,
+        "startChar": 1,
+        "endLine": 498,
+        "endChar": 19
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -621,6 +736,46 @@
       "revId": "b50989393337248b19df975933779872d8fcea9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7e5bfd6_7fc653f9",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-12T20:17:19Z",
+      "side": 1,
+      "message": "Can code in the resume_path race with the EC notifier callback? If so, we may want to protect this with a mutex.",
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b44279f_e6de679d",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-12T20:17:19Z",
+      "side": 1,
+      "message": "nit: Can we use |i| for these loops? It\u0027s a well-established idiom IMO (and is being used in other places in the code, so we can make it consistent).",
+      "range": {
+        "startLine": 748,
+        "startChar": 4,
+        "endLine": 748,
+        "endChar": 8
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
