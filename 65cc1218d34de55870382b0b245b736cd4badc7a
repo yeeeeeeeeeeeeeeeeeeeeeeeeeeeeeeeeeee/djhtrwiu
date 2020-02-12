@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "34658a3f_670c15b2",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-12T21:53:57Z",
+      "side": 1,
+      "message": "When we have one of these ports failing, I think it\u0027s serious enough that we should just bail out, instead of allowing partial functionality.",
+      "parentUuid": "a8126393_f7059c7c",
+      "range": {
+        "startLine": 751,
+        "startChar": 3,
+        "endLine": 751,
+        "endChar": 14
+      },
+      "revId": "65cc1218d34de55870382b0b245b736cd4badc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6bf1ce7_e616246e",
         "filename": "include/linux/platform_data/cros_ec_commands.h",
         "patchSetId": 1
