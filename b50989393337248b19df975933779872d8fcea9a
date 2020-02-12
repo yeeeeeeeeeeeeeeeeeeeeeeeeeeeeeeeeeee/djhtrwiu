@@ -624,6 +624,29 @@
     },
     {
       "key": {
+        "uuid": "eb2b4ef0_5bb0d369",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-02-12T02:31:12Z",
+      "side": 1,
+      "message": "pls change to false as Coreboot wont set PMC in Sx transition",
+      "range": {
+        "startLine": 752,
+        "startChar": 40,
+        "endLine": 752,
+        "endChar": 44
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d85b3a5_fee0a4d6",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -659,6 +682,30 @@
       "side": 1,
       "message": "There\u0027s a slight difference here.\nHaving the code does the cable detection after resume synchronously. If we schedule the work, this cable detection will take place at a later time (when the kernel schedules this work).\nI believe it would be good to check the new Type-C connections as we resume.\n\nVijay, Divya,\nPlease add if you have made any observations around this.",
       "parentUuid": "5d85b3a5_fee0a4d6",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 0
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1386d186_556dce14",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-02-12T02:31:12Z",
+      "side": 1,
+      "message": "Hi Raj, yes need to do new set of detection, EC will put PD in low power mode and re-negotiates upon wakeup.",
+      "parentUuid": "a34b6c9e_b82bff45",
       "range": {
         "startLine": 747,
         "startChar": 0,
