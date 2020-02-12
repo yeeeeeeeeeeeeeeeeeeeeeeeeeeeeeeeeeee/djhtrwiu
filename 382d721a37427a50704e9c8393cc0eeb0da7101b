@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64dc6963_e611f097",
+        "filename": "drivers/bluetooth/hci_qca.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-02-12T16:55:33Z",
+      "side": 1,
+      "message": "I think Marcel meant to use `struct delayed_work`",
+      "revId": "382d721a37427a50704e9c8393cc0eeb0da7101b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
