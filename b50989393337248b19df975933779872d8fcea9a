@@ -516,6 +516,29 @@
     },
     {
       "key": {
+        "uuid": "1cc37818_3d3970b7",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-13T02:47:50Z",
+      "side": 1,
+      "message": "ffs() returns 1 if bit 0 is set.\n\n#define TO_REQ(id)\t\t(1 \u003c\u003c (id))\n\nSince TO_REQ is defined as above, to get id / mode, we should substract 1 from the return value of ffs().",
+      "range": {
+        "startLine": 618,
+        "startChar": 32,
+        "endLine": 618,
+        "endChar": 52
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29c58564_dcf1915a",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
