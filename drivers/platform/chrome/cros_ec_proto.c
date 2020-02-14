@@ -1,3 +1,4 @@
+#define DEBUG
 /*
  * ChromeOS EC communication protocol helper functions
  *
@@ -416,8 +417,11 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 		}
 	}
 
+	dev_dbg(ec_dev->dev, "Free/reinit buffers");
 	devm_kfree(dev, ec_dev->din);
 	devm_kfree(dev, ec_dev->dout);
+
+	msleep(5000);
 
 	ec_dev->din = devm_kzalloc(dev, ec_dev->din_size, GFP_KERNEL);
 	if (!ec_dev->din) {
@@ -431,6 +435,7 @@ int cros_ec_query_all(struct cros_ec_device *ec_dev)
 		ret = -ENOMEM;
 		goto exit;
 	}
+	dev_dbg(ec_dev->dev, "Free/reinit buffers Done");
 
 	/* Probe if MKBP event is supported */
 	ret = cros_ec_get_host_command_version_mask(ec_dev,

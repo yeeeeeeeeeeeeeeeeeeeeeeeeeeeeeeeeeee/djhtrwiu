@@ -2,6 +2,7 @@
 //
 // Copyright 2018 Google LLC.
 
+#define DEBUG
 #include <linux/completion.h>
 #include <linux/delay.h>
 #include <linux/kernel.h>
@@ -174,6 +175,7 @@ static int cros_ec_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
 		dev_warn(ec_dev->dev, "rpmsg received empty response");
 		return -EINVAL;
 	}
+	printk(KERN_INFO "Received rpmsg (%d): %*ph", len, len, data);
 
 	resp = data;
 	len -= offsetof(struct cros_ec_rpmsg_response, data);
@@ -250,6 +252,8 @@ static int cros_ec_rpmsg_probe(struct rpmsg_device *rpdev)
 	ec_rpmsg->ept = cros_ec_rpmsg_create_ept(rpdev);
 	if (!ec_rpmsg->ept)
 		return -ENOMEM;
+
+	msleep(5000);
 
 	ret = cros_ec_register(ec_dev);
 	if (ret < 0) {
