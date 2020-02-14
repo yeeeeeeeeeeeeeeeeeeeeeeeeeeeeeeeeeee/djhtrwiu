@@ -16,6 +16,24 @@
       "revId": "bcafa73037f513055194d9835cd3e2ad84df8c96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0eaa58f_cabe47f8",
+        "filename": "drivers/platform/x86/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2020-02-14T01:30:27Z",
+      "side": 1,
+      "message": "Yup. Might have missed while resolving conflicts. Thanks for catching this!",
+      "parentUuid": "57ec5792_ca3289f9",
+      "revId": "bcafa73037f513055194d9835cd3e2ad84df8c96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
