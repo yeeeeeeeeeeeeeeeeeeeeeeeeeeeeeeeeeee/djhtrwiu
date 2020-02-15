@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "5b607986_da17d2c9",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-02-15T19:33:07Z",
+      "side": 1,
+      "message": "right, we need to explicitly have separate variable for \nbool ori_cc;\nbool ori_aux;\nbool ori_hsl; \n\nin probe function we can get flags from EC how these lines behave.\nif (all follow cc line)\n  ori_aux \u003d ori_hsl \u003d ori_cc;\nif (only ori_hsl follows cc line)\n  ori_hsl \u003d ori_cc;\nif (none follow cc line)\n  ori_aux \u003d ori_hsl \u003d 0;\n\netc...",
+      "parentUuid": "d4f78819_547b3574",
+      "range": {
+        "startLine": 381,
+        "startChar": 7,
+        "endLine": 381,
+        "endChar": 48
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ed470a0_55472116",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
