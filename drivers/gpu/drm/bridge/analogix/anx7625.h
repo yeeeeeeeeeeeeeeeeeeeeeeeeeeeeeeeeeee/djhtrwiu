@@ -121,6 +121,10 @@
 
 #define  I2C_ADDR_72_DPTX              0x72
 
+#define HP_MIN			8
+#define HBLANKING_MIN		80
+#define SYNC_LEN_DEF		32
+#define HFP_HBP_DEF		((HBLANKING_MIN - SYNC_LEN_DEF) / 2)
 #define  VIDEO_CONTROL_0  0x08
 
 #define  ACTIVE_LINES_L         0x14
