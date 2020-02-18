@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e5958d1_8e0b47a5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8173.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-02-18T06:21:59Z",
+      "side": 1,
+      "message": "Should this be map2 now?",
+      "revId": "733114a798c883ce75744f225471f6f68b5588c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
