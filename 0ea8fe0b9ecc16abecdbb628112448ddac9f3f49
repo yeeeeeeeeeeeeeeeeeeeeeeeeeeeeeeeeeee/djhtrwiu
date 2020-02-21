@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c905a2f_8466b045",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-02-21T20:23:02Z",
+      "side": 1,
+      "message": "I think you\u0027d need to mutex_destroy() during the platform_driver-\u003eremove codepath too.",
+      "range": {
+        "startLine": 598,
+        "startChar": 1,
+        "endLine": 598,
+        "endChar": 20
+      },
+      "revId": "0ea8fe0b9ecc16abecdbb628112448ddac9f3f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
