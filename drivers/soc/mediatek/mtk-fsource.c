@@ -8,6 +8,7 @@
 #include <linux/module.h>
 #include <linux/of_device.h>
 #include <linux/platform_device.h>
+#include <linux/pm_domain.h>
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 
@@ -36,7 +37,7 @@ static ssize_t reg_set_state(struct device *dev, struct device_attribute *attr,
 			 const char *buf, size_t count)
 {
 	bool enabled;
-	int ret;
+	int ret, ret_pm;
 
 	if (!buck) {
 		dev_err(dev, "not exist\n");
@@ -57,10 +58,15 @@ static ssize_t reg_set_state(struct device *dev, struct device_attribute *attr,
 	}
 
 	if (enabled != regulator_is_enabled(buck)) {
-		if (enabled)
+		if (enabled) {
 			ret = regulator_enable(buck);
-		else
+			dev_pm_domain_attach(dev, true);
+			ret_pm = dev_pm_genpd_set_performance_state(dev, 4);
+		} else {
 			ret = regulator_disable(buck);
+			ret_pm = dev_pm_genpd_set_performance_state(dev, 0);
+			dev_pm_domain_detach(dev, true);
+		}
 
 		if (ret != 0)
 			dev_err(dev, "Failed to configure state: %d\n", ret);
