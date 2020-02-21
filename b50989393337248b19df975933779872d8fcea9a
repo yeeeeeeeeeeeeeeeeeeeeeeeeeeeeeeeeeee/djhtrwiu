@@ -37,6 +37,29 @@
     },
     {
       "key": {
+        "uuid": "c582f83d_6df6ab79",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-21T00:31:51Z",
+      "side": 1,
+      "message": "This is unused and should be removed.",
+      "range": {
+        "startLine": 150,
+        "startChar": 20,
+        "endLine": 150,
+        "endChar": 29
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8898dd31_2963db23",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -166,6 +189,30 @@
       "side": 1,
       "message": "right, we need to explicitly have separate variable for \nbool ori_cc;\nbool ori_aux;\nbool ori_hsl; \n\nin probe function we can get flags from EC how these lines behave.\nif (all follow cc line)\n  ori_aux \u003d ori_hsl \u003d ori_cc;\nif (only ori_hsl follows cc line)\n  ori_hsl \u003d ori_cc;\nif (none follow cc line)\n  ori_aux \u003d ori_hsl \u003d 0;\n\netc...",
       "parentUuid": "d4f78819_547b3574",
+      "range": {
+        "startLine": 381,
+        "startChar": 7,
+        "endLine": 381,
+        "endChar": 48
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "187d73d4_5bab39ec",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-21T00:31:51Z",
+      "side": 1,
+      "message": "Per the review comments from Aaron in CL https://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/2060809, let\u0027s follow a process before proceeding with a solution on this.\n\nI think this can be tracked through a bug and a separate CL, once we arrive at a process around new development.",
+      "parentUuid": "5b607986_da17d2c9",
       "range": {
         "startLine": 381,
         "startChar": 7,
@@ -542,6 +589,29 @@
     },
     {
       "key": {
+        "uuid": "1f5d0995_7f9ec605",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-21T00:31:51Z",
+      "side": 1,
+      "message": "Will add a kernel-doc header for this function (with details on return values)",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 554,
+        "endChar": 47
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8b091aa_b98903ed",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 3
@@ -746,6 +816,29 @@
         "startChar": 6,
         "endLine": 643,
         "endChar": 54
+      },
+      "revId": "b50989393337248b19df975933779872d8fcea9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f26a899_08dd15fb",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-02-21T00:31:51Z",
+      "side": 1,
+      "message": "It\u0027s better to break here after the first failure, so we don\u0027t run into the case of using partial functionality.",
+      "range": {
+        "startLine": 645,
+        "startChar": 2,
+        "endLine": 645,
+        "endChar": 60
       },
       "revId": "b50989393337248b19df975933779872d8fcea9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
