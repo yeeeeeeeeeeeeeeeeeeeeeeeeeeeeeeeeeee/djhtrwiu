@@ -511,6 +511,14 @@ static unsigned int get_dram_data_rate(struct mtk_dramc *dramc)
 	return u4DataRate;
 }
 
+struct mtk_dramc *mtk_dramc_debug;
+
+static ssize_t mtk_mt8183_dram_type_show(struct device_driver *ddp, char *buf)
+{
+        return get_dram_data_rate(mtk_dramc_debug);
+}
+static DRIVER_ATTR_RO(mtk_mt8183_dram_type);
+
 static int update_zqcs_callback_timer(struct timer_list *timer, u32 timeout)
 {
 	return mod_timer(timer, jiffies + msecs_to_jiffies(timeout));
@@ -663,6 +671,7 @@ tx_tracking:
 static int mtk_dramc_probe(struct platform_device *pdev)
 {
 	u32 id;
+	int ret = 0;
 	struct resource *reg;
 	struct device *dev = &pdev->dev;
 	void __iomem *reg_base[DDR_REG_GROPU_CNT] = {NULL};
@@ -673,6 +682,14 @@ static int mtk_dramc_probe(struct platform_device *pdev)
 	if (!dramc)
 		return -ENOMEM;
 	dramc->dev = dev;
+	mtk_dramc_debug = dramc;
+	ret = driver_create_file(pdev->dev.driver,
+		&driver_attr_mtk_mt8183_dram_type);
+
+	if (ret) {
+		pr_warn("fail to create the read dram data rate sysfs files\n");
+		return ret;
+	}
 
 	for (id = 0; id < DDR_REG_GROPU_CNT; id++) {
 		reg = platform_get_resource(pdev, IORESOURCE_MEM, id);
