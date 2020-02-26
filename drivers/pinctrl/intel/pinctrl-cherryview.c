@@ -23,6 +23,9 @@
 #include <linux/pinctrl/pinconf.h>
 #include <linux/pinctrl/pinconf-generic.h>
 #include <linux/platform_device.h>
+#include <linux/sysfs.h>
+#include <linux/interrupt.h>
+#include <linux/irq.h>
 
 #define CHV_INTSTAT			0x300
 #define CHV_INTMASK			0x380
@@ -1343,6 +1346,80 @@ static void chv_gpio_irq_ack(struct irq_data *d)
 	raw_spin_unlock(&chv_lock);
 }
 
+/* count occurrences of INTMASK write failure */
+#define GPIOFAIL_TAB_ENTRIES	32
+#define GPIOFAIL_ENTRY_NAME_LEN 64
+
+struct gpiofail_metrics {
+	char name[GPIOFAIL_ENTRY_NAME_LEN];
+	long int count;
+	int irq;
+
+} gpiofail_metrics_tab[GPIOFAIL_TAB_ENTRIES];
+
+/* add a new entry */
+static void gpiofail_metrics_add(const char *name, int irq)
+{
+	struct gpiofail_metrics *entry;
+	int idx = 0;
+
+	if (name == NULL || strlen(name) == 0)
+		return;
+
+	for (idx = 0; idx < GPIOFAIL_TAB_ENTRIES; idx++) {
+		entry = &gpiofail_metrics_tab[idx];
+		if (entry->count != 0) {
+			if (entry->irq == irq) {
+				/* Entry found - increment count and exit */
+				entry->count++;
+				return;
+			}
+		} else {
+			/* Reached empty slot - add new entry here */
+			strncpy(entry->name, name, GPIOFAIL_ENTRY_NAME_LEN);
+			entry->name[GPIOFAIL_ENTRY_NAME_LEN - 1] = '\0';
+			entry->count = 1;
+			entry->irq = irq;
+			return;
+		}
+	}
+}
+
+static ssize_t gpiomask_failures_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct gpiofail_metrics *entry;
+	int tab_idx = 0;
+	int buf_idx = 0;
+
+	for (tab_idx = 0; tab_idx < GPIOFAIL_TAB_ENTRIES; tab_idx++) {
+		entry = &gpiofail_metrics_tab[tab_idx];
+		if (entry->count == 0)
+			break;
+		buf_idx += sprintf(&buf[buf_idx],
+				"name=%s, irq=%d, count=%d\n",
+				entry->name, entry->irq, entry->count);
+	}
+	return buf_idx;
+}
+
+static DEVICE_ATTR_RO(gpiomask_failures);
+
+static struct attribute *chv_pinctrl_sysfs_entries[] = {
+       &dev_attr_gpiomask_failures.attr,
+       NULL
+};
+
+static const struct attribute_group chv_pinctrl_sysfs_group = {
+       .name = "chv pinctrl group",
+       .attrs = chv_pinctrl_sysfs_entries,
+};
+
+static const struct attribute_group *chv_pinctrl_sysfs_groups[] = {
+       &chv_pinctrl_sysfs_group,
+       NULL
+};
+
 static void chv_gpio_irq_mask_unmask(struct irq_data *d, bool mask)
 {
 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
@@ -1350,6 +1427,7 @@ static void chv_gpio_irq_mask_unmask(struct irq_data *d, bool mask)
 	int pin = irqd_to_hwirq(d);
 	u32 value, intr_line;
 	unsigned long flags;
+	struct irq_desc *desc;
 
 	raw_spin_lock_irqsave(&chv_lock, flags);
 
@@ -1364,6 +1442,15 @@ static void chv_gpio_irq_mask_unmask(struct irq_data *d, bool mask)
 	else
 		value |= BIT(intr_line);
 	chv_writel(value, pctrl->regs + CHV_INTMASK);
+
+	// check if write to INTMASK was successful
+	if (value != readl(pctrl->regs + CHV_INTMASK)) {
+		/* bug occurred - update metrics for that irq */
+		desc = irq_to_desc(d->irq);
+		if (desc && desc->action) {
+			gpiofail_metrics_add(desc->action->name, d->irq);
+		}
+	}
 
 	raw_spin_unlock_irqrestore(&chv_lock, flags);
 }
@@ -1655,6 +1742,9 @@ static int chv_gpio_probe(struct chv_pinctrl *pctrl, int irq)
 
 	gpiochip_set_chained_irqchip(chip, &chv_gpio_irqchip, irq,
 				     chv_gpio_irq_handler);
+
+	ret = sysfs_create_groups(&pctrl->dev->kobj, chv_pinctrl_sysfs_groups);
+
 	return 0;
 }
 
