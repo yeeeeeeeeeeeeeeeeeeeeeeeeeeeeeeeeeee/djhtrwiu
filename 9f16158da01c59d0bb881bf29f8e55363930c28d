@@ -22,6 +22,30 @@
       "revId": "9f16158da01c59d0bb881bf29f8e55363930c28d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb92db56_2633ec23",
+        "filename": "drivers/bluetooth/btusb.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3580,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-02-28T23:37:57Z",
+      "side": 1,
+      "message": "This flag is only used for Realtek boards. It is set above in the probe function.",
+      "parentUuid": "46263ecc_68cf3717",
+      "range": {
+        "startLine": 3578,
+        "startChar": 1,
+        "endLine": 3580,
+        "endChar": 2
+      },
+      "revId": "9f16158da01c59d0bb881bf29f8e55363930c28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
