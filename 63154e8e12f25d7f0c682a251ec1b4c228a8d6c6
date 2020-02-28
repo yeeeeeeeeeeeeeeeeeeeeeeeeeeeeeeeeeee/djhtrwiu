@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7066495_1bbd2650",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-02-28T23:09:45Z",
+      "side": 1,
+      "message": "/__\n\\",
+      "range": {
+        "startLine": 50,
+        "startChar": 25,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "63154e8e12f25d7f0c682a251ec1b4c228a8d6c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd45d18d_576af42e",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-02-28T23:09:45Z",
+      "side": 1,
+      "message": "safe",
+      "range": {
+        "startLine": 85,
+        "startChar": 23,
+        "endLine": 85,
+        "endChar": 52
+      },
+      "revId": "63154e8e12f25d7f0c682a251ec1b4c228a8d6c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2160f86_b8e89e9e",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-02-28T23:09:45Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 87,
+        "startChar": 24,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "63154e8e12f25d7f0c682a251ec1b4c228a8d6c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "242a96df_c1ff99b7",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-02-28T23:09:45Z",
+      "side": 1,
+      "message": "status (10b or 0x2) is retry",
+      "range": {
+        "startLine": 461,
+        "startChar": 1,
+        "endLine": 461,
+        "endChar": 8
+      },
+      "revId": "63154e8e12f25d7f0c682a251ec1b4c228a8d6c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
