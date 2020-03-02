@@ -94,6 +94,30 @@
       "revId": "fea7ff6c9bebf2f26d0ede2485b01adebcfd5c2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65079790_777816e4",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-02T19:40:30Z",
+      "side": 0,
+      "message": "Yeah, I think you can leave it here for the time being.",
+      "parentUuid": "15ecac87_c9ca7a80",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 2
+      },
+      "revId": "fea7ff6c9bebf2f26d0ede2485b01adebcfd5c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
