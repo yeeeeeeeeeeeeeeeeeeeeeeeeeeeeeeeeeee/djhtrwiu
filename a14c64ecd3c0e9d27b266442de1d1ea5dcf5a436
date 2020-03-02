@@ -307,6 +307,24 @@
     },
     {
       "key": {
+        "uuid": "902128a9_7b91447b",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-02T23:42:15Z",
+      "side": 1,
+      "message": "/mnt/host/source/src/third_party/kernel/v5.4/drivers/extcon/extcon-tcss-cros-ec.                                                                                     c:394:15: error: \u0026 has lower precedence than !\u003d; !\u003d will be evaluated first [-We                                                                                     rror,-Wparentheses]\n        if (tcss_res \u0026 PMC_IPC_CONN_RES_REQ_MASK !\u003d req_type)\n                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\ni see this error, will have to keep the original change",
+      "parentUuid": "578cbd13_bf0d7dae",
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f797fef_0e4af3e4",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 5
