@@ -22,6 +22,30 @@
       "revId": "fea7ff6c9bebf2f26d0ede2485b01adebcfd5c2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70113844_a13c7ff6",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-02T19:01:28Z",
+      "side": 0,
+      "message": "pls confirm its okay to Keep static variables in header file.\nsure I can change the format.",
+      "parentUuid": "ce515ac1_46ec8f09",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 2
+      },
+      "revId": "fea7ff6c9bebf2f26d0ede2485b01adebcfd5c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
