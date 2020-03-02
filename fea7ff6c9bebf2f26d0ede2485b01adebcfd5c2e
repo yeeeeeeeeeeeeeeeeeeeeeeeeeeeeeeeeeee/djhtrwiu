@@ -46,6 +46,30 @@
       "revId": "fea7ff6c9bebf2f26d0ede2485b01adebcfd5c2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6ae824_9129bd40",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-02T19:26:47Z",
+      "side": 0,
+      "message": "It isn\u0027t ideal, agreed. But, moving things and making changes to the data structures simultaneously makes the change tough to follow. Let\u0027s make the changes here for now. We can move the array in another CL.",
+      "parentUuid": "70113844_a13c7ff6",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 2
+      },
+      "revId": "fea7ff6c9bebf2f26d0ede2485b01adebcfd5c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
