@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce515ac1_46ec8f09",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-02T18:40:44Z",
+      "side": 0,
+      "message": "Please leave this in the same directory it was earlier. Also, please stick to the same format which was settled on previously (the code in the .c file is reverting to the earlier format which was jettisoned).",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 2
+      },
+      "revId": "fea7ff6c9bebf2f26d0ede2485b01adebcfd5c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
