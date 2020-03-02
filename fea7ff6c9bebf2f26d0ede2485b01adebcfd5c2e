@@ -70,6 +70,30 @@
       "revId": "fea7ff6c9bebf2f26d0ede2485b01adebcfd5c2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ecac87_c9ca7a80",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-02T19:33:53Z",
+      "side": 0,
+      "message": "Ack\nIts not a huge change, so it can go in same CL.\nif you still prefer separate CL I think its redundant effort as this code is not going to be used in future.",
+      "parentUuid": "0d6ae824_9129bd40",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 2
+      },
+      "revId": "fea7ff6c9bebf2f26d0ede2485b01adebcfd5c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
