@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6c00f1ca_26857c7d",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-02T22:19:16Z",
+      "side": 1,
+      "message": "What happens if !mux_data-\u003edp \u0026\u0026 !mux_data-\u003etbt \u0026\u0026 !mux_data-\u003eusb4 ?\n\nIs it intentional to just set tcss_req[4] \u003d MUX_DATA_CONN_INFO(mux_data);",
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d1cd953_7365b47c",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 5
@@ -46,6 +63,29 @@
       "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07badd9b_2a7b8dc9",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-02T22:19:16Z",
+      "side": 1,
+      "message": "Is it safe to assume tcss_req[5] is in a known good state (all-zero or some valid configuration) before this line?",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 13
+      },
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -190,6 +230,40 @@
     },
     {
       "key": {
+        "uuid": "b3d4a7aa_bc9a4bd0",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-02T22:19:16Z",
+      "side": 1,
+      "message": "Operator precedence rules means the inner parentheses are unnecessary.",
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f797fef_0e4af3e4",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-02T22:19:16Z",
+      "side": 1,
+      "message": "Same comment as L394",
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "072ba852_f6f8866b",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 5
@@ -322,6 +396,29 @@
       "range": {
         "startLine": 424,
         "startChar": 0,
+        "endLine": 424,
+        "endChar": 11
+      },
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ac85b21_2a6608c0",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-02T22:19:16Z",
+      "side": 1,
+      "message": "I think you can move this to above L415. Then you can get rid of the \"goto err;\" in line 420 (it will fall through normally) You can probably even combine the two if statements into 1 then.",
+      "range": {
+        "startLine": 423,
+        "startChar": 1,
         "endLine": 424,
         "endChar": 11
       },
