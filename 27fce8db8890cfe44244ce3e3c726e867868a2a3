@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "508cca4e_196970ea",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T02:49:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5bb1570_1487bb59",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 27
+      },
+      "revId": "27fce8db8890cfe44244ce3e3c726e867868a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e914772_2a55b8c0",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "66b5d212_eaf648e9",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T02:49:44Z",
+      "side": 1,
+      "message": "Ack\nassignment is to please print command @469\ni will add it here though",
+      "parentUuid": "9e914772_2a55b8c0",
+      "range": {
+        "startLine": 389,
+        "startChar": 28,
+        "endLine": 389,
+        "endChar": 36
+      },
+      "revId": "27fce8db8890cfe44244ce3e3c726e867868a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60300ebf_9da45839",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 8
@@ -68,6 +116,30 @@
       "revId": "27fce8db8890cfe44244ce3e3c726e867868a2a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278f6b07_8982aea0",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T02:49:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60300ebf_9da45839",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 2
+      },
+      "revId": "27fce8db8890cfe44244ce3e3c726e867868a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
