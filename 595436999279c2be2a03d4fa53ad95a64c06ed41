@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "d9ad7c5b_693c1021",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T21:17:32Z",
+      "side": 1,
+      "message": "i din\u0027t understand this comment.",
+      "parentUuid": "0552f044_11e57623",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9939a1a0_2f05680f",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 9
@@ -321,6 +345,30 @@
       "side": 1,
       "message": "If so, please list the SAS document details. It is not mentioned here at all. If you are referring to a specific document, it should be listed here (along with section information).",
       "parentUuid": "324635b9_630765d6",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ed4a389_58c0db56",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T21:17:32Z",
+      "side": 1,
+      "message": "Its not an open source document so I think its not recommended to list it here.\nif you insist I can check internally and update you.",
+      "parentUuid": "880e00a6_e61d9dd3",
       "range": {
         "startLine": 165,
         "startChar": 0,
