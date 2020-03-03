@@ -402,6 +402,30 @@
       "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "549c89c2_7d35655b",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-03T21:38:38Z",
+      "side": 1,
+      "message": "I think it is fine to provide a link to the bug comment where this was attached. We are adding bug / tags in Commit messages anyway. It\u0027s fine if it is not world visible.",
+      "parentUuid": "9ed4a389_58c0db56",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
