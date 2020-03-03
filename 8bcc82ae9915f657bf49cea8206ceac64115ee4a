@@ -22,6 +22,30 @@
       "revId": "8bcc82ae9915f657bf49cea8206ceac64115ee4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efd18703_9aabc7af",
+        "filename": "drivers/usb/mausb_host/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-03-03T17:18:58Z",
+      "side": 1,
+      "message": "In 4.4, a circular dependency error occurs if module name matches name of any of source files.\nThis will be addressed in the next patch version (will rename mausb_host.c file into mausb_host_mod.c).",
+      "parentUuid": "ca18f037_cfae9d72",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "8bcc82ae9915f657bf49cea8206ceac64115ee4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
