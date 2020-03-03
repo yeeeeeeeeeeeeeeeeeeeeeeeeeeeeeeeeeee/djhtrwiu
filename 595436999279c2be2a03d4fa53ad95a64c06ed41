@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0552f044_11e57623",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-03T21:11:36Z",
+      "side": 1,
+      "message": "Great, thanks. Please add that to the TEST tag. This is not normally required, but given we have *just* merged all the patches, I think it is prudent to include this info.",
+      "parentUuid": "3c585996_625faae2",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9939a1a0_2f05680f",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 9
@@ -273,6 +297,30 @@
       "side": 1,
       "message": "this is derived from SAS document. I dont think anything need to be done here",
       "parentUuid": "fa3909ac_d13f7499",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880e00a6_e61d9dd3",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-03T21:11:36Z",
+      "side": 1,
+      "message": "If so, please list the SAS document details. It is not mentioned here at all. If you are referring to a specific document, it should be listed here (along with section information).",
+      "parentUuid": "324635b9_630765d6",
       "range": {
         "startLine": 165,
         "startChar": 0,
