@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c585996_625faae2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T20:45:42Z",
+      "side": 1,
+      "message": "this is with CPFE coreboot \u0026 EC.\npatch applied on Google TOT v5.4",
+      "parentUuid": "fafefef4_6a8e6203",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9939a1a0_2f05680f",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 9
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "It is not self-evident from looking at the diagram that \"open\", \"usb\", \"alternate\" and \"safe\" are always states. If this code is going to be used for validation (and will exist in the code-base for upwards of 1-2 weeks as looks to be the case), it should be readable to others wishing to look at the code and debug errors, and it would be worthwhile to make it legible. Currently, I cannot discern what the transitions are; earlier this was not the case.\n\nPlease either:\n- Improve the state diagram to make the transitions and states more clear. I think arrows should be possible with the proper spacing.\n\n\u003cor\u003e\n\n- Add comments for each state detailing what the valid transitions are from that state.",
       "parentUuid": "84c55add_37305eb9",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "324635b9_630765d6",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T20:45:42Z",
+      "side": 1,
+      "message": "this is derived from SAS document. I dont think anything need to be done here",
+      "parentUuid": "fa3909ac_d13f7499",
       "range": {
         "startLine": 165,
         "startChar": 0,
