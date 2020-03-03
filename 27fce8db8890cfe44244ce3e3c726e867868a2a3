@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "d5bb1570_1487bb59",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T02:45:02Z",
+      "side": 1,
+      "message": "nit: This affects the inverted triangle format.\nThis line should be moved just after line 344",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 27
+      },
+      "revId": "27fce8db8890cfe44244ce3e3c726e867868a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e914772_2a55b8c0",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T02:45:02Z",
+      "side": 1,
+      "message": "Since this command can be retried, this variable should be set to zero, just before calling this function (and we can remove the initialization when declaring the variable).",
+      "range": {
+        "startLine": 389,
+        "startChar": 28,
+        "endLine": 389,
+        "endChar": 36
+      },
+      "revId": "27fce8db8890cfe44244ce3e3c726e867868a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60300ebf_9da45839",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 8
