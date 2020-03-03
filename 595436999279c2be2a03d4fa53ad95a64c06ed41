@@ -474,6 +474,31 @@
       "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "865caf48_6aaa47e7",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-03T22:23:53Z",
+      "side": 1,
+      "message": "\nI think b/147460168#comment70 resolves correctly internally (and also be\npasted to create partner bug URLs).",
+      "parentUuid": "0b818fcb_b0da407c",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "tag": "mailMessageId\u003d\u003c20200303222350.GB46090@google.com\u003e",
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
