@@ -196,6 +196,52 @@
     },
     {
       "key": {
+        "uuid": "3b706cd3_abd27e43",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T00:42:45Z",
+      "side": 1,
+      "message": "Please maintain inverted triangle format in the variable declarations.",
+      "range": {
+        "startLine": 345,
+        "startChar": 1,
+        "endLine": 345,
+        "endChar": 19
+      },
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aacb7ac_ed22b355",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T00:42:45Z",
+      "side": 1,
+      "message": "Can we use unique names for the bool variable and the goto label?",
+      "range": {
+        "startLine": 345,
+        "startChar": 6,
+        "endLine": 345,
+        "endChar": 12
+      },
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc69a5d2_9f4eb487",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 5
@@ -613,6 +659,52 @@
         "startChar": 0,
         "endLine": 424,
         "endChar": 11
+      },
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dc96108_f72081df",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T00:42:45Z",
+      "side": 1,
+      "message": "Can we stick with the GENMASK() and use *_SHIFT macros (for \u003e\u003e ops) to be consistent with rest of the code?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 64
+      },
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c77b343_1aecd4e8",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T00:42:45Z",
+      "side": 1,
+      "message": "_FAIL instead of _UNSUCCESS?",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 28
       },
       "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

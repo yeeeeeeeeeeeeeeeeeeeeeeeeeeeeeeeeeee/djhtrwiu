@@ -46,6 +46,52 @@
       "revId": "ec3bb25d39c3c4dcdd21d9a109119bd3370d99c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01796379_11dd54a8",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T00:42:45Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be TO_REQ(PMC_IPC_DIS_REQ_RES) | TO_REQ(PMC_IPC_CONN_REQ_RES)?",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 51
+      },
+      "revId": "ec3bb25d39c3c4dcdd21d9a109119bd3370d99c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86df5f34_8a5fdaab",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T00:42:45Z",
+      "side": 1,
+      "message": "Since we don\u0027t have an else clause to follow the if... else if construct, can we lose this else and simply use an if clause in the next line?\n\nThat way we won\u0027t lose a tab space and maintain existing indentation / readability of the code.",
+      "range": {
+        "startLine": 381,
+        "startChar": 3,
+        "endLine": 381,
+        "endChar": 8
+      },
+      "revId": "ec3bb25d39c3c4dcdd21d9a109119bd3370d99c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
