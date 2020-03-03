@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "2d9445b3_b2699ff7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-03T21:35:17Z",
+      "side": 1,
+      "message": "Sorry, let me clarify.\n\nThe TEST tag should be:\n\nTEST\u003dAble to detect USB, DP, TBT \u0026 USB4 on Volteer. Tested using CPFE coreboot and EC images, with patch on top of chromeos-5.4\n\nThe reason I am asking for this is that over the past month a lot of testing for USB4 and TBT has been done on sandbox kernels, so even though TEST tags claimed that a certain functionality worked, that actually wasn\u0027t the case on CPFE images. It is helpful to call it out here to remove the ambiguity.",
+      "parentUuid": "d9ad7c5b_693c1021",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9939a1a0_2f05680f",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 9
