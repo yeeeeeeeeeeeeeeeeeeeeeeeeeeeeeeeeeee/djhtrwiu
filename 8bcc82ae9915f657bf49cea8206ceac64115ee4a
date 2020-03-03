@@ -46,6 +46,30 @@
       "revId": "8bcc82ae9915f657bf49cea8206ceac64115ee4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8184a928_26891476",
+        "filename": "drivers/usb/mausb_host/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-03-03T17:27:49Z",
+      "side": 1,
+      "message": "This is a less than perfect name, since \u003cname\u003e.mod.c is quite similar and used as temporary file name. mausb_host_core.c or even better mausb_core.c might be better choices.",
+      "parentUuid": "efd18703_9aabc7af",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "8bcc82ae9915f657bf49cea8206ceac64115ee4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
