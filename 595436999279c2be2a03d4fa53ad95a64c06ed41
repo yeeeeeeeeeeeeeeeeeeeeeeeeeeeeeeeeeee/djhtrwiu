@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c31ea56_b3b80379",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-03T18:46:00Z",
+      "side": 1,
+      "message": "nit: This line should still have been placed after line 346.",
+      "range": {
+        "startLine": 348,
+        "startChar": 1,
+        "endLine": 348,
+        "endChar": 27
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
