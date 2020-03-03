@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "226083dc_a68bd9ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T22:11:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d9445b3_b2699ff7",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9939a1a0_2f05680f",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 9
@@ -426,6 +450,30 @@
       "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b818fcb_b0da407c",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-03T22:11:13Z",
+      "side": 1,
+      "message": "Ack\n\nsomething like this?\nref: b:147460168#comment70",
+      "parentUuid": "549c89c2_7d35655b",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
