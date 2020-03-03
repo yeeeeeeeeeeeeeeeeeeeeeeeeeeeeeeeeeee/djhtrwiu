@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9939a1a0_2f05680f",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-03T19:50:10Z",
+      "side": 1,
+      "message": "Looks like |tcss_res| is being set to 0 on L390, so this is not required here.",
+      "range": {
+        "startLine": 346,
+        "startChar": 17,
+        "endLine": 346,
+        "endChar": 29
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c31ea56_b3b80379",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 9
@@ -18,6 +41,52 @@
         "startChar": 1,
         "endLine": 348,
         "endChar": 27
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a46aaae_7082e8e4",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-03T19:50:10Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we print a dev_warn() if the attempt failed and we are performing a retry?",
+      "range": {
+        "startLine": 429,
+        "startChar": 1,
+        "endLine": 432,
+        "endChar": 2
+      },
+      "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e378919b_26e2b697",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-03T19:50:10Z",
+      "side": 1,
+      "message": "This diagram seems like a step backwards from the earlier \"comment above each entry\" approach.\n\nSome of the labeling introduces ambiguity:\n- What is \"USB\" v/s \"Safe/USB\"? I know they are two states in |enum pmc_ipc_conn_mode|, but the \"Safe/USB\" leads to confusion regarding which of the two it is, as well as whether it is a state, or an event (\"Connect/Disconnect\" has a similar usage, but it is evidently a request).\n- There are two labels for \"Alternate\"; it is not easy to tell apart what the two mean.\n\n- There are two labels for \"Disconnect\"; if it is a state, there should only be one, and multiple ways to reach it.\n\n- Is \"Open\" a state? How do we reach it? If it is a state, why is not represented in \"enum pmc_ipc_conn_mode\" ?\n\n\nTo clarify, I\u0027m not saying the state transition is wrong. Just that it is tough to parse what is going on from this diagram.\n\nWith the previous state, at least it was able to parse what the valid transitions are.\n\nKindly either revert to using the previous format, or improve the ASCII diagram to address the above issues.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 3
       },
       "revId": "595436999279c2be2a03d4fa53ad95a64c06ed41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
