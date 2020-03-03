@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca18f037_cfae9d72",
+        "filename": "drivers/usb/mausb_host/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1310243
+      },
+      "writtenOn": "2020-03-03T16:52:25Z",
+      "side": 1,
+      "message": "This was causing a build issue for me. The build system was giving me an error because the name of the module was the same as the name of the source file. I was able to resolve it by renaming the source file.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "8bcc82ae9915f657bf49cea8206ceac64115ee4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
