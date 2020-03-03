@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60300ebf_9da45839",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-03-03T02:33:20Z",
+      "side": 1,
+      "message": "this switch has no default case. The fact that the previous switch has for the same variable shouldn\u0027t matter. e.g. other entity (memory corruption, buffer overflow,etc.) changes the valuable. Case switches need default cases.",
+      "range": {
+        "startLine": 402,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 2
+      },
+      "revId": "27fce8db8890cfe44244ce3e3c726e867868a2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
