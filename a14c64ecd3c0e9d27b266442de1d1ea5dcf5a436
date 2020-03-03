@@ -290,6 +290,30 @@
     },
     {
       "key": {
+        "uuid": "75333c73_7a1d7806",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-03-03T00:38:40Z",
+      "side": 1,
+      "message": "why? why would we print every successful transaction?",
+      "parentUuid": "9d3374e4_0941bcac",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 41
+      },
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3d4a7aa_bc9a4bd0",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
         "patchSetId": 5
@@ -395,6 +419,30 @@
       "side": 1,
       "message": "this is already @379, not needed",
       "parentUuid": "072ba852_f6f8866b",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 400,
+        "endChar": 20
+      },
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6645225_a08e9f00",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-03-03T00:38:40Z",
+      "side": 1,
+      "message": "I\u0027m talking about L410",
+      "parentUuid": "975a00c5_1ac33a1f",
       "range": {
         "startLine": 400,
         "startChar": 0,
@@ -545,6 +593,30 @@
       "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec2f0aa0_c4bcee6d",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-03-03T00:38:40Z",
+      "side": 1,
+      "message": "remove the if? seems to me that you can get here only is everything was successful",
+      "parentUuid": "6563314d_3ffcec2a",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 11
+      },
+      "revId": "a14c64ecd3c0e9d27b266442de1d1ea5dcf5a436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
