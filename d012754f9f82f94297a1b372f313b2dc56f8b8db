@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "36b69de8_eef39d7c",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-04T17:54:24Z",
+      "side": 1,
+      "message": "This is the confusion: where to put these? In commit message or code?\na. A link to the bug comment where the diagram is uploaded.\nb. Document version and section information, so that the same can be referenced.\n\nI would prefer ASCI art, as the states sequence in earlier code is not valid anymore. We we need to put a plane text it will become too long, which was similar to array expansion.",
+      "parentUuid": "56fe2e5d_778c70c6",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "d012754f9f82f94297a1b372f313b2dc56f8b8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a35bb48_1a782d01",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
         "patchSetId": 11
