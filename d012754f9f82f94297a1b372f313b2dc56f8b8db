@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "56fe2e5d_778c70c6",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T15:49:32Z",
+      "side": 1,
+      "message": "I don\u0027t think there is any confusion here. Previous comments mentioned that we\u0027d rather prefer just the old style of comments before each array row (which were in the existing code).\nSince you reiterated a preference on keeping the ASCII art, I suggested to at least link to the bug where the diagram is, since this diagram is not decipherable.\n\nIn any case, moving forward let\u0027s just use:\na. A link to the bug comment where the diagram is uploaded.\nb. Document version and section information, so that the same can be referenced.\n\nIf you want, you can upload a new comment with the diagram and the document information there (although it would be better to reference it here).",
+      "parentUuid": "c84ca6d7_1959cc7f",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "d012754f9f82f94297a1b372f313b2dc56f8b8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a35bb48_1a782d01",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
         "patchSetId": 11
