@@ -170,6 +170,30 @@
     },
     {
       "key": {
+        "uuid": "c42fa0dd_36f41ce0",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-04T18:17:32Z",
+      "side": 1,
+      "message": "Ack\ndocument info will be added in crosbug.\ncrosbug comment will be referenced both in commit and this file.\nwill wait for Alex\u0027s comment before uploading new revision.",
+      "parentUuid": "218e6eff_2a550917",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "d012754f9f82f94297a1b372f313b2dc56f8b8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a35bb48_1a782d01",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
         "patchSetId": 11
