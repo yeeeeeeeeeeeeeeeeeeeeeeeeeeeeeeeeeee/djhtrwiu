@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aaa74e82_2def1e54",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T01:54:57Z",
+      "side": 1,
+      "message": "Please use \"/\" instead of \":\". The latter can be copy pasted directly by Googlers.\n\nAlso, please specify:\n- TCSS SAS document version number\n- Section / Figure / Page number for the relevant transition diagram.",
+      "parentUuid": "729997c2_d73035a7",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "d012754f9f82f94297a1b372f313b2dc56f8b8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a35bb48_1a782d01",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
         "patchSetId": 11
