@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c84ca6d7_1959cc7f",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-04T15:21:44Z",
+      "side": 1,
+      "message": "its little confusing, which one to follow Alex\u0027s or Prashant\u0027s suggestion.\ndoc info: I will have to check with IP owners, will get back on this",
+      "parentUuid": "aaa74e82_2def1e54",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "revId": "d012754f9f82f94297a1b372f313b2dc56f8b8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a35bb48_1a782d01",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
         "patchSetId": 11
@@ -60,6 +84,30 @@
       "writtenOn": "2020-03-04T01:43:28Z",
       "side": 1,
       "message": "I suggest removing the ASCI art from here, impressive as it is. This would not land upstream as is and shouldn\u0027t land here.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 2
+      },
+      "revId": "d012754f9f82f94297a1b372f313b2dc56f8b8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fde44ca_a0cdc940",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-04T15:21:44Z",
+      "side": 1,
+      "message": "can you elaborate?\nI see many ASCI arts in Kernel code, this will give good impression on how the states flow.",
+      "parentUuid": "0a35bb48_1a782d01",
       "range": {
         "startLine": 172,
         "startChar": 0,
