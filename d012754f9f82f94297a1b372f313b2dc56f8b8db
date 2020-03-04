@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c37abd16_cae594c7",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1185694
+      },
+      "writtenOn": "2020-03-04T21:54:28Z",
+      "side": 1,
+      "message": "Sorry for the late comment.\n\nDo we know the success rate of the second retry? Why do we need this in the first place?\n\nAlso, please update the commit message with this retry mechanism, as this does more than what the commit message is projecting.",
+      "range": {
+        "startLine": 431,
+        "startChar": 2,
+        "endLine": 431,
+        "endChar": 23
+      },
+      "revId": "d012754f9f82f94297a1b372f313b2dc56f8b8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "729997c2_d73035a7",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
         "patchSetId": 11
