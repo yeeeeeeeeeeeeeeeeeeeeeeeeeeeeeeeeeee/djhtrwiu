@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66f28ed8_2937c592",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-04T22:04:24Z",
+      "side": 1,
+      "message": "Ack\nso far I haven\u0027t seen this error. This is part of the state transition. \ni will add comment saying we retry on unsuccessful retry condition.",
+      "parentUuid": "c37abd16_cae594c7",
+      "range": {
+        "startLine": 431,
+        "startChar": 2,
+        "endLine": 431,
+        "endChar": 23
+      },
+      "revId": "d012754f9f82f94297a1b372f313b2dc56f8b8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "729997c2_d73035a7",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
         "patchSetId": 11
