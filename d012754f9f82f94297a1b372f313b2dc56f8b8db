@@ -145,6 +145,31 @@
     },
     {
       "key": {
+        "uuid": "218e6eff_2a550917",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-03-04T18:13:43Z",
+      "side": 1,
+      "message": "\nIdeally, both. Just mentioning \"TCSS SAS Document\" is not useful.\n\nSince I\u0027m noting a later comment which states Intel is not allowing the\ndocument information to be added to the open source comment, I would\nsuggest the following:\n- Add a new comment to the relevant bug which has both of the following\n  in the same comment:\n  a. The diagram re-uploaded.\n  b. A description of the document with revision number, section number,\n  figure number etc. where the diagram was pulled from.\n\nThat I think would be an adequate work-around. It will allow anyone who\nneeds to see the state diagram easy access, and maintain some sort of\naudit trail regarding the exact document it was pulled from (were it to\nget revised later).\n\n\n\nI\u0027ll defer to Alex\u0027s reasoning here. The ASCII art in its current form is\ntough to parse. If we\u0027re linking diagram anyway, let us just reference\nthat directly.\n",
+      "parentUuid": "36b69de8_eef39d7c",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 49
+      },
+      "tag": "mailMessageId\u003d\u003c20200304181340.GB133748@google.com\u003e",
+      "revId": "d012754f9f82f94297a1b372f313b2dc56f8b8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a35bb48_1a782d01",
         "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
         "patchSetId": 11
