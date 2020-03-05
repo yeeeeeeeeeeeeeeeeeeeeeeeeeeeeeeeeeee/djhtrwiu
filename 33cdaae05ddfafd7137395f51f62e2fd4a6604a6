@@ -16,6 +16,24 @@
       "revId": "33cdaae05ddfafd7137395f51f62e2fd4a6604a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f89bd40c_56449e87",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-05T21:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e5974f8_30ac6033",
+      "revId": "33cdaae05ddfafd7137395f51f62e2fd4a6604a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
