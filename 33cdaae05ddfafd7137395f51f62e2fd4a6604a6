@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e5974f8_30ac6033",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-03-05T20:58:39Z",
+      "side": 1,
+      "message": "Sorry for being vague. Please keep:\n\n/*\n * TCSS state transition diagram\n * Ref: TCSS SAS document (b:147460168#comment70)\n *\n * USB-C Port modes: Open, USB, Safe, Alternate\n * TCSS Requests: Connect, Disconnect, Safe, Altenate, HPD\n*/",
+      "revId": "33cdaae05ddfafd7137395f51f62e2fd4a6604a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
