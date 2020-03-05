@@ -53,6 +53,12 @@ pp1200_brij: &pp1200_l3c {};
 	vcc-supply = <&pp1200_brij>;
 };
 
+/* Make all rev0s wifi-only. */
+&mss_pil {
+	firmware-name = "sc7180-mss/google-trogdor-nolte/mba.mbn",
+			"sc7180-mss/google-trogdor-nolte/modem.mdt";
+};
+
 /* PINCTRL - modifications to sc7180-trogdor.dtsi */
 
 &ap_suspend_l_neuter {

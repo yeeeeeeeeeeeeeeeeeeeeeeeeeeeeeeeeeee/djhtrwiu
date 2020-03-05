@@ -631,6 +631,11 @@ hp_i2c: &i2c9 {
 	status = "okay";
 };
 
+&mss_pil {
+	firmware-name = "sc7180-mss/google-trogdor/mba.mbn",
+			"sc7180-mss/google-trogdor/modem.mdt";
+};
+
 &pm6150_pwrkey {
 	status = "disabled";
 };
