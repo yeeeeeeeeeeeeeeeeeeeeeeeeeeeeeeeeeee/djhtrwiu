@@ -285,6 +285,30 @@
       "revId": "d012754f9f82f94297a1b372f313b2dc56f8b8db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34ae67d0_f056eaa2",
+        "filename": "drivers/extcon/extcon-tcss-cros-ec.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1296157
+      },
+      "writtenOn": "2020-03-05T19:53:57Z",
+      "side": 1,
+      "message": "Discussed with Alex:removing ASCI art , keeping only bug reference",
+      "parentUuid": "7fde44ca_a0cdc940",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 2
+      },
+      "revId": "d012754f9f82f94297a1b372f313b2dc56f8b8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
