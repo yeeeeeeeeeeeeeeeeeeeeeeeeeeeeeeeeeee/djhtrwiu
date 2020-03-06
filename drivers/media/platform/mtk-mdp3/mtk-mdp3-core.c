@@ -207,6 +207,16 @@ static int mdp_remove(struct platform_device *pdev)
 
 static int __maybe_unused mdp_pm_suspend(struct device *dev)
 {
+	return 0;
+}
+
+static int __maybe_unused mdp_pm_resume(struct device *dev)
+{
+	return 0;
+}
+
+static int __maybe_unused mdp_suspend(struct device *dev)
+{
 	struct mdp_dev *mdp = dev_get_drvdata(dev);
 	int ret;
 
@@ -227,29 +237,13 @@ static int __maybe_unused mdp_pm_suspend(struct device *dev)
 	return 0;
 }
 
-static int __maybe_unused mdp_pm_resume(struct device *dev)
+static int __maybe_unused mdp_resume(struct device *dev)
 {
 	struct mdp_dev *mdp = dev_get_drvdata(dev);
 
 	atomic_set(&mdp->suspended, 0);
 
 	return 0;
-}
-
-static int __maybe_unused mdp_suspend(struct device *dev)
-{
-	if (pm_runtime_suspended(dev))
-		return 0;
-
-	return mdp_pm_suspend(dev);
-}
-
-static int __maybe_unused mdp_resume(struct device *dev)
-{
-	if (pm_runtime_suspended(dev))
-		return 0;
-
-	return mdp_pm_resume(dev);
 }
 
 static const struct dev_pm_ops mdp_pm_ops = {
