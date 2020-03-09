@@ -137,7 +137,7 @@
 #define GCC_MSS_NAV_AXI_CBCR					127
 #define GCC_MSS_Q6_MEMNOC_AXI_CBCR				128
 #define GCC_MSS_SNOC_AXI_CBCR					129
-
+#define GCC_LPASS_CFG_NOC_SWAY_CLK				130
 /* GCC resets */
 #define GCC_QUSB2PHY_PRIM_BCR					0
 #define GCC_QUSB2PHY_SEC_BCR					1
