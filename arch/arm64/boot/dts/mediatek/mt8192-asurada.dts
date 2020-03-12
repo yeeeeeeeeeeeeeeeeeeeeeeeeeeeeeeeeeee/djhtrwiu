@@ -53,25 +53,6 @@
 	        regulator-always-on;
 	};
 
-	mt6360_ldo3_reg: regulator@0 {
-	        compatible = "regulator-fixed";
-	        regulator-name = "mmc1_io";
-		/* TODO: This should be adjustable. */
-	        regulator-min-microvolt = <3300000>;
-	        regulator-max-microvolt = <3300000>;
-	        enable-active-high;
-	        regulator-always-on;
-	};
-
-	mt6360_ldo5_reg: regulator@0 {
-	        compatible = "regulator-fixed";
-	        regulator-name = "mmc1_power";
-	        regulator-min-microvolt = <3300000>;
-	        regulator-max-microvolt = <3300000>;
-	        enable-active-high;
-	        regulator-always-on;
-	};
-
 	panel: panel {
 		compatible = "auo,b116xw03";
 		power-supply = <&pp3300_panel>;
@@ -651,6 +632,24 @@
 			compatible = "google,extcon-usbc-cros-ec";
 			google,usb-port-id = <0>;
 			#extcon-cells = <0>;
+		};
+
+		mt6360_ldo3_reg: regulator@0 {
+			compatible = "regulator-cros-ec";
+			regulator-name = "mmc1_io";
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <3300000>;
+			index = <0>;
+			states = <1800000 3300000>;
+		};
+
+		mt6360_ldo5_reg: regulator@1 {
+			compatible = "regulator-cros-ec";
+			regulator-name = "mmc1_power";
+			regulator-min-microvolt = <3300000>;
+			regulator-max-microvolt = <3300000>;
+			index = <1>;
+			states = <3300000>;
 		};
 	};
 };
