@@ -5116,7 +5116,11 @@ int ext4_group_add_blocks(handle_t *handle, struct super_block *sb,
 
 	if (sbi->s_log_groups_per_flex) {
 		ext4_group_t flex_group = ext4_flex_group(sbi, block_group);
+<<<<<<< HEAD   (f095ad UPSTREAM: ext4: potential crash on allocation error in ext4_)
 		atomic64_add(clusters_freed,
+=======
+		atomic64_add(EXT4_NUM_B2C(sbi, blocks_freed),
+>>>>>>> BRANCH (12cd84 Linux 4.14.173)
 			     &sbi_array_rcu_deref(sbi, s_flex_groups,
 						  flex_group)->free_clusters);
 	}

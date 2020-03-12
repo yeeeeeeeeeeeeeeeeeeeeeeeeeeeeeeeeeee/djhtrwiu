@@ -4122,7 +4122,11 @@ static int ext4_fill_super(struct super_block *sb, void *data, int silent)
 		}
 	}
 	rcu_assign_pointer(sbi->s_group_desc,
+<<<<<<< HEAD   (f095ad UPSTREAM: ext4: potential crash on allocation error in ext4_)
 			   kvmalloc(db_count*
+=======
+			   kvmalloc_array(db_count,
+>>>>>>> BRANCH (12cd84 Linux 4.14.173)
 					  sizeof(struct buffer_head *),
 					  GFP_KERNEL));
 	if (sbi->s_group_desc == NULL) {
