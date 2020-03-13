@@ -379,9 +379,14 @@ static int ion_alloc(size_t len, unsigned int heap_id_mask, unsigned int flags)
 
 	down_read(&dev->lock);
 	plist_for_each_entry(heap, &dev->heaps, node) {
+		pr_info("ion HEAP: id:%d type:%d (mask: %08x)\n",
+			heap->id, heap->type, heap_id_mask);
+
 		/* if the caller didn't specify this heap id */
 		if (!((1 << heap->id) & heap_id_mask))
 			continue;
+		pr_info("creating...\n");
+
 		buffer = ion_buffer_create(heap, dev, len, flags);
 		if (!IS_ERR(buffer))
 			break;

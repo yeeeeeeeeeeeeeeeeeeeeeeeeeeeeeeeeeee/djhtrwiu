@@ -39,6 +39,9 @@ static int ion_cma_allocate(struct ion_heap *heap, struct ion_buffer *buffer,
 	if (align > CONFIG_CMA_ALIGNMENT)
 		align = CONFIG_CMA_ALIGNMENT;
 
+		pr_info("%s\n", __func__);
+
+
 	pages = cma_alloc(cma_heap->cma, nr_pages, align, false);
 	if (!pages)
 		return -ENOMEM;
@@ -119,6 +122,8 @@ static struct ion_heap *__ion_cma_heap_create(struct cma *cma)
 static int __ion_add_cma_heaps(struct cma *cma, void *data)
 {
 	struct ion_heap *heap;
+		pr_info("%s\n", __func__);
+
 
 	heap = __ion_cma_heap_create(cma);
 	if (IS_ERR(heap))
@@ -126,12 +131,17 @@ static int __ion_add_cma_heaps(struct cma *cma, void *data)
 
 	heap->name = cma_get_name(cma);
 
+		pr_info("%s %s\n", __func__, heap->name);
+
+
 	ion_device_add_heap(heap);
 	return 0;
 }
 
 static int ion_add_cma_heaps(void)
 {
+		pr_info("%s\n", __func__);
+
 	cma_for_each_area(__ion_add_cma_heaps, NULL);
 	return 0;
 }
