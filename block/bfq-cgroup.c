@@ -861,9 +861,11 @@ static void bfq_reparent_leaf_entity(struct bfq_data *bfqd,
 		struct rb_root *child_active = &child_st->active;
 
 		child_entity = bfq_entity_of(rb_first(child_active));
+		BFQ_BUG_ON(!child_entity);
 	}
 
 	bfqq = bfq_entity_to_bfqq(child_entity);
+	BFQ_BUG_ON(!bfqq);
 	bfq_bfqq_move(bfqd, bfqq, bfqd->root_group);
 }
 
