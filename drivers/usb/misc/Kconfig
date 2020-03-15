@@ -265,3 +265,16 @@ config USB_CHAOSKEY
 
 	  To compile this driver as a module, choose M here: the
 	  module will be called chaoskey.
+
+config USB_HUB_PWR
+	tristate "Reduce power consumption of onboard USB hubs during system suspend"
+	depends on PM
+	help
+	  Say Y here if you want to support switching off power of onboard
+	  USB hubs during system suspend. This may reduce power consumption
+	  on battery powered devices with supported hubs. To keep supporting
+	  wakeup from USB devices the hub power is only turned off when no
+	  wakeup capable devices are connected to the hub.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called usb_hub_pwr.
