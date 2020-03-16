@@ -856,11 +856,15 @@ static void bfq_reparent_leaf_entity(struct bfq_data *bfqd,
 	struct bfq_entity *child_entity = entity;
 
 	while (child_entity->my_sched_data) { /* leaf not reached yet */
-		struct bfq_service_tree *child_st =
-			child_entity->sched_data->service_tree + ioprio_class;
+		struct bfq_sched_data *child_sd = child_entity->my_sched_data;
+		struct bfq_service_tree *child_st = child_sd->service_tree +
+			ioprio_class;
 		struct rb_root *child_active = &child_st->active;
 
 		child_entity = bfq_entity_of(rb_first(child_active));
+
+		if (!child_entity)
+			child_entity = child_sd->in_service_entity;
 		BFQ_BUG_ON(!child_entity);
 	}
 
