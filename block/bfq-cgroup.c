@@ -939,6 +939,7 @@ static void bfq_pd_offline(struct blkg_policy_data *pd)
 		 * cgroup from the one being destroyed now.
 		 */
 		bfq_flush_idle_tree(st);
+		BFQ_BUG_ON(!RB_EMPTY_ROOT(&st->idle));
 
 		/*
 		 * It may happen that some queues are still active
