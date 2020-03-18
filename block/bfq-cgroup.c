@@ -935,14 +935,6 @@ static void bfq_pd_offline(struct blkg_policy_data *pd)
 		st = bfqg->sched_data.service_tree + i;
 
 		/*
-		 * The idle tree may still contain bfq_queues belonging
-		 * to exited task because they never migrated to a different
-		 * cgroup from the one being destroyed now.
-		 */
-		bfq_flush_idle_tree(st);
-		BFQ_BUG_ON(!RB_EMPTY_ROOT(&st->idle));
-
-		/*
 		 * It may happen that some queues are still active
 		 * (busy) upon group destruction (if the corresponding
 		 * processes have been forced to terminate). We move
@@ -956,7 +948,20 @@ static void bfq_pd_offline(struct blkg_policy_data *pd)
 		 */
 		bfq_reparent_active_queues(bfqd, bfqg, st, i);
 		BFQ_BUG_ON(!RB_EMPTY_ROOT(&st->active));
+
+		/*
+		 * The idle tree may still contain bfq_queues
+		 * belonging to exited task because they never
+		 * migrated to a different cgroup from the one being
+		 * destroyed now. In addition, even
+		 * bfq_reparent_active_queues may happen to add some
+		 * entities to the idle tree, if, in some of the calls
+		 * to bfq_bfqq_move the expiration path happens to be
+		 * followed, and the queue happens to be empty.
+		 */
+		bfq_flush_idle_tree(st);
 		BFQ_BUG_ON(!RB_EMPTY_ROOT(&st->idle));
+
 	}
 	BFQ_BUG_ON(bfqg->sched_data.next_in_service);
 	BFQ_BUG_ON(bfqg->sched_data.in_service_entity);
