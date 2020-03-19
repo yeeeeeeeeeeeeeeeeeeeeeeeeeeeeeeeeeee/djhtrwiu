@@ -7193,6 +7193,7 @@ static int bfq_init_queue(struct request_queue *q, struct elevator_type *e)
 		return -ENOMEM;
 	}
 	eq->elevator_data = bfqd;
+	pr_info("DOUG: bfqd=%px, q=%px, e=%px, eq=%px\n", bfqd, q, e, eq);
 
 	spin_lock_irq(&q->queue_lock);
 	q->elevator = eq;
