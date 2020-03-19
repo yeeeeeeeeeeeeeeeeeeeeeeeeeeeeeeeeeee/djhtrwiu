@@ -1455,6 +1455,7 @@ static void scsi_softirq_done(struct request *rq)
 	unsigned long wait_for = (cmd->allowed + 1) * rq->timeout;
 	int disposition;
 
+	trace_printk("done rq=%px\n", rq);
 	INIT_LIST_HEAD(&cmd->eh_entry);
 
 	atomic_inc(&cmd->device->iodone_cnt);
@@ -1652,6 +1653,8 @@ static blk_status_t scsi_queue_rq(struct blk_mq_hw_ctx *hctx,
 	blk_status_t ret;
 	int reason;
 
+	trace_printk("hctx=%px, bd=%px\n", hctx, bd);
+
 	/*
 	 * If the device is not in running state we will reject some or all
 	 * commands.
@@ -1694,14 +1697,18 @@ static blk_status_t scsi_queue_rq(struct blk_mq_hw_ctx *hctx,
 		goto out_dec_host_busy;
 	}
 
+	trace_printk("BLK_STS_OK\n");
 	return BLK_STS_OK;
 
 out_dec_host_busy:
+	trace_printk("out_dec_host_busy\n");
 	scsi_dec_host_busy(shost);
 out_dec_target_busy:
+	trace_printk("out_dec_target_busy\n");
 	if (scsi_target(sdev)->can_queue > 0)
 		atomic_dec(&scsi_target(sdev)->target_busy);
 out_put_budget:
+	trace_printk("out_put_budget\n");
 	scsi_mq_put_budget(hctx);
 	switch (ret) {
 	case BLK_STS_OK:
@@ -1731,6 +1738,7 @@ out_put_budget:
 static enum blk_eh_timer_return scsi_timeout(struct request *req,
 		bool reserved)
 {
+	trace_printk("timeout req=%px\n", req);
 	if (reserved)
 		return BLK_EH_RESET_TIMER;
 	return scsi_times_out(req);
@@ -2699,7 +2707,7 @@ static int scsi_internal_device_block(struct scsi_device *sdev)
 
 	return err;
 }
- 
+
 void scsi_start_queue(struct scsi_device *sdev)
 {
 	struct request_queue *q = sdev->request_queue;

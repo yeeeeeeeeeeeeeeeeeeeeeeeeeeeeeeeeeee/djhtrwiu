@@ -206,6 +206,7 @@ void blk_mq_sched_dispatch_requests(struct blk_mq_hw_ctx *hctx)
 	hctx->run++;
 
 again:
+	trace_printk("restarted=%d, hctx=%px\n", restarted, hctx);
 	run_again = false;
 
 	/*
