@@ -354,6 +354,9 @@ void scsi_device_unbusy(struct scsi_device *sdev)
 	if (starget->can_queue > 0)
 		atomic_dec(&starget->target_busy);
 
+	/* Other mechanisms have already kicked queues */
+	atomic_set(&sdev->budget_contention, 0);
+
 	atomic_dec(&sdev->device_busy);
 }
 
@@ -1626,6 +1629,10 @@ static void scsi_mq_put_budget(struct blk_mq_hw_ctx *hctx)
 	struct scsi_device *sdev = q->queuedata;
 
 	atomic_dec(&sdev->device_busy);
+
+	/* Schedule the queue if there was budget contention */
+	if (atomic_xchg(&sdev->budget_contention, 0))
+		blk_mq_run_hw_queues(sdev->request_queue, true);
 }
 
 static bool scsi_mq_get_budget(struct blk_mq_hw_ctx *hctx)
@@ -1633,8 +1640,11 @@ static bool scsi_mq_get_budget(struct blk_mq_hw_ctx *hctx)
 	struct request_queue *q = hctx->queue;
 	struct scsi_device *sdev = q->queuedata;
 
-	if (scsi_dev_queue_ready(q, sdev))
+	atomic_inc(&sdev->budget_contention);
+	if (scsi_dev_queue_ready(q, sdev)) {
+		atomic_dec(&sdev->budget_contention);
 		return true;
+	}
 
 	if (atomic_read(&sdev->device_busy) == 0 && !scsi_device_blocked(sdev))
 		blk_mq_delay_run_hw_queue(hctx, SCSI_QUEUE_DELAY);
