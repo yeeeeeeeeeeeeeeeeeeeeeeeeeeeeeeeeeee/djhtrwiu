@@ -1821,6 +1821,9 @@ EXPORT_SYMBOL(blkdev_get_by_dev);
 static int blkdev_open(struct inode * inode, struct file * filp)
 {
 	struct block_device *bdev;
+	char name[BDEVNAME_SIZE];
+	int ret;
+	ktime_t start, end;
 
 	/*
 	 * Preserve backwards compatibility and allow large file access
@@ -1846,15 +1849,25 @@ static int blkdev_open(struct inode * inode, struct file * filp)
 	filp->f_mapping = bdev->bd_inode->i_mapping;
 	filp->f_wb_err = filemap_sample_wb_err(filp->f_mapping);
 
-	return blkdev_get(bdev, filp->f_mode, filp);
+	trace_printk("DOUG: blkdev_open start\n");
+	start = ktime_get();
+	ret = blkdev_get(bdev, filp->f_mode, filp);
+	end = ktime_get();
+	bdevname(bdev, name);
+	trace_printk("DOUG: blkdev_open end for %s - %d ms\n", name, (int)ktime_to_ms(ktime_sub(end, start)));
+
+	return ret;
 }
 
 static void __blkdev_put(struct block_device *bdev, fmode_t mode, int for_part)
 {
 	struct gendisk *disk = bdev->bd_disk;
 	struct block_device *victim = NULL;
+	char name[BDEVNAME_SIZE];
+	ktime_t start, end;
 
 	mutex_lock_nested(&bdev->bd_mutex, for_part);
+	bdevname(bdev, name);
 	if (bdev->bd_openers == 1) {
 		/*
 		 * Sync early if it looks like we're the last one.  If someone
@@ -1865,7 +1878,11 @@ static void __blkdev_put(struct block_device *bdev, fmode_t mode, int for_part)
 		 * mutex.
 		 */
 		mutex_unlock(&bdev->bd_mutex);
+		trace_printk("DOUG: __blkdev_put unlocked start for %s\n", name);
+		start = ktime_get();
 		sync_blockdev(bdev);
+		end = ktime_get();
+		trace_printk("DOUG: __blkdev_put unlocked end for %s - %d ms\n", name, (int)ktime_to_ms(ktime_sub(end, start)));
 		mutex_lock_nested(&bdev->bd_mutex, for_part);
 	}
 
@@ -1874,7 +1891,11 @@ static void __blkdev_put(struct block_device *bdev, fmode_t mode, int for_part)
 
 	if (!--bdev->bd_openers) {
 		WARN_ON_ONCE(bdev->bd_holders);
+		trace_printk("DOUG: __blkdev_put LOCKED start for %s\n", name);
+		start = ktime_get();
 		sync_blockdev(bdev);
+		end = ktime_get();
+		trace_printk("DOUG: __blkdev_put LOCKED end for %s - %d ms\n", name, (int)ktime_to_ms(ktime_sub(end, start)));
 		kill_bdev(bdev);
 
 		bdev_write_inode(bdev);
