@@ -86,6 +86,8 @@ static int msr_write_allowed(u32 reg)
 	case 0x610:
 	case 0x64c:
 		/* Allowed: i915 thermal controls. */
+	case 0x774:
+		/* Allowed: HWP EPP control. */
 		return 0;
 	default:
 		break;
