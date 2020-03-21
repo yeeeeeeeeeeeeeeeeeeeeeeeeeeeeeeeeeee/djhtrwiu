@@ -1840,6 +1840,15 @@ static int dcc_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static void dcc_shutdown(struct platform_device *pdev)
+{
+	int ret;
+
+	ret = dcc_remove(pdev);
+	if (ret)
+		dev_err(&pdev->dev, "failed to shutdown\n");
+}
+
 static const struct of_device_id msm_dcc_match[] = {
 	{ .compatible = "qcom,dcc-v2"},
 	{}
@@ -1848,6 +1857,7 @@ static const struct of_device_id msm_dcc_match[] = {
 static struct platform_driver dcc_driver = {
 	.probe          = dcc_probe,
 	.remove         = dcc_remove,
+	.shutdown       = dcc_shutdown,
 	.driver         = {
 		.name   = "msm-dcc",
 		.owner	= THIS_MODULE,
