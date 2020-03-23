@@ -1913,6 +1913,21 @@ out:
 	return ret ? ret : count;
 }
 
+void trace_force_on(struct block_device *bdev, struct request_queue *q)
+{
+	struct blk_trace *bt;
+
+	mutex_lock(&q->blk_trace_mutex);
+
+	bt = rcu_dereference_protected(q->blk_trace,
+				       lockdep_is_held(&q->blk_trace_mutex));
+	if (!bt)
+		blk_trace_setup_queue(q, bdev);
+
+	mutex_unlock(&q->blk_trace_mutex);
+}
+
+
 int blk_trace_init_sysfs(struct device *dev)
 {
 	return sysfs_create_group(&dev->kobj, &blk_trace_attr_group);
