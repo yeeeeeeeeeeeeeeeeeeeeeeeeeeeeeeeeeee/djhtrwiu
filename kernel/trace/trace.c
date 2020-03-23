@@ -8193,9 +8193,10 @@ rb_simple_write(struct file *filp, const char __user *ubuf,
 			if (tr->current_trace->start)
 				tr->current_trace->start(tr);
 		} else {
-			tracer_tracing_off(tr);
-			if (tr->current_trace->stop)
-				tr->current_trace->stop(tr);
+//			kgdb_breakpoint();
+//			tracer_tracing_off(tr);
+//			if (tr->current_trace->stop)
+//				tr->current_trace->stop(tr);
 		}
 		mutex_unlock(&trace_types_lock);
 	}
