@@ -1692,6 +1692,9 @@ static int __blkdev_get(struct block_device *bdev, fmode_t mode, int for_part)
  * RETURNS:
  * 0 on success, -errno on failure.
  */
+//int blk_trace_startstop(struct request_queue *q, int start);
+void trace_force_on(struct block_device *bdev, struct request_queue *q);
+
 int blkdev_get(struct block_device *bdev, fmode_t mode, void *holder)
 {
 	struct block_device *whole = NULL;
@@ -1708,6 +1711,13 @@ int blkdev_get(struct block_device *bdev, fmode_t mode, void *holder)
 	}
 
 	res = __blkdev_get(bdev, mode, 0);
+
+	if (!res && bdev->bd_disk) {
+		if (strcmp(bdev->bd_disk->disk_name, "sdb") == 0 ||
+		    strcmp(bdev->bd_disk->disk_name, "sdc") == 0) {
+			trace_force_on(bdev, bdev->bd_disk->queue);
+		    }
+	}
 
 	if (whole) {
 		struct gendisk *disk = whole->bd_disk;
