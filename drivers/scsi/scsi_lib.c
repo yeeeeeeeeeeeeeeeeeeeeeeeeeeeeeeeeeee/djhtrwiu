@@ -2223,6 +2223,7 @@ scsi_test_unit_ready(struct scsi_device *sdev, int timeout, int retries,
 
 	/* try to eat the UNIT_ATTENTION if there are enough retries */
 	do {
+		trace_printk("scsi_test_unit_ready loop, retries=%d\n", retries);
 		result = scsi_execute_req(sdev, cmd, DMA_NONE, NULL, 0, sshdr,
 					  timeout, 1, NULL);
 		if (sdev->removable && scsi_sense_valid(sshdr) &&
@@ -2230,6 +2231,8 @@ scsi_test_unit_ready(struct scsi_device *sdev, int timeout, int retries,
 			sdev->changed = 1;
 	} while (scsi_sense_valid(sshdr) &&
 		 sshdr->sense_key == UNIT_ATTENTION && --retries);
+
+	trace_printk("scsi_test_unit_ready done, result=%d\n", result);
 
 	return result;
 }

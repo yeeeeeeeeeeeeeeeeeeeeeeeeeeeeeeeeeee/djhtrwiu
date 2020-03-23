@@ -206,7 +206,8 @@ void blk_mq_sched_dispatch_requests(struct blk_mq_hw_ctx *hctx)
 	hctx->run++;
 
 again:
-	trace_printk("restarted=%d, hctx=%px\n", restarted, hctx);
+	trace_printk("restarted=%d, hctx=%px, has_sched_dispatch=%d, hctx->dispatch_busy=%d\n",
+		     restarted, hctx, has_sched_dispatch, hctx->dispatch_busy);
 	run_again = false;
 
 	/*
@@ -215,8 +216,10 @@ again:
 	 */
 	if (!list_empty_careful(&hctx->dispatch)) {
 		spin_lock(&hctx->lock);
-		if (!list_empty(&hctx->dispatch))
+		if (!list_empty(&hctx->dispatch)) {
+			trace_printk("spliced from hctx->dispatch to rq_list\n");
 			list_splice_init(&hctx->dispatch, &rq_list);
+		}
 		spin_unlock(&hctx->lock);
 	}
 
@@ -253,10 +256,12 @@ again:
 
 	if (run_again) {
 		if (!restarted) {
+			trace_printk("run_again going to again\n");
 			restarted = true;
 			goto again;
 		}
 
+		trace_printk("run_again calling blk_mq_run_hw_queue\n");
 		blk_mq_run_hw_queue(hctx, true);
 	}
 }
