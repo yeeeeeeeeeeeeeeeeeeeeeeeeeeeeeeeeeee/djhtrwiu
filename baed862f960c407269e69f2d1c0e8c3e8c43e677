@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7731e44d_13518a04",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-03-24T13:51:38Z",
+      "side": 1,
+      "message": "The spec is missing\n\nstruct virtio_video_query_control_resp_bitrate {\n\tstruct virtio_video_format_range bitrate;\n};\n\nIt is needed to get bitrates on startup and be able not to call stream_create from open.",
+      "revId": "baed862f960c407269e69f2d1c0e8c3e8c43e677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
