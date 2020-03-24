@@ -16,6 +16,24 @@
       "revId": "baed862f960c407269e69f2d1c0e8c3e8c43e677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfeb4f5b_29e77b3c",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2020-03-24T14:10:17Z",
+      "side": 1,
+      "message": "We decided not to have this struct because querying bitrate doesn\u0027t make sense.\n\nSee this thread. The 3rd comment is the one:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1981512/23/include/uapi/linux/virtio_video.h#382\n\nI think you agreed this at that time.",
+      "parentUuid": "7731e44d_13518a04",
+      "revId": "baed862f960c407269e69f2d1c0e8c3e8c43e677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
