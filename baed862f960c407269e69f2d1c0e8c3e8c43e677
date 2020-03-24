@@ -34,6 +34,24 @@
       "revId": "baed862f960c407269e69f2d1c0e8c3e8c43e677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc3eb82_5e736068",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-03-24T15:42:34Z",
+      "side": 1,
+      "message": "I didn\u0027t realize the implications. I mean, we can keep it is as it is now and say it makes no sense, but it means we cannot setup controls correctly and we cannot move stream_create from open(). Or we provide some random max value and make min\u003d1, then device try to make it best effort?",
+      "parentUuid": "cfeb4f5b_29e77b3c",
+      "revId": "baed862f960c407269e69f2d1c0e8c3e8c43e677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
