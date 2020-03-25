@@ -1166,44 +1166,13 @@ static int mtk_mdp_m2m_release(struct file *file)
 	return 0;
 }
 
-static unsigned int mtk_mdp_m2m_poll(struct file *file,
-				     struct poll_table_struct *wait)
-{
-	struct mtk_mdp_ctx *ctx = fh_to_ctx(file->private_data);
-	struct mtk_mdp_dev *mdp = ctx->mdp_dev;
-	int ret;
-
-	if (mutex_lock_interruptible(&mdp->lock))
-		return -ERESTARTSYS;
-
-	ret = v4l2_m2m_poll(file, ctx->m2m_ctx, wait);
-	mutex_unlock(&mdp->lock);
-
-	return ret;
-}
-
-static int mtk_mdp_m2m_mmap(struct file *file, struct vm_area_struct *vma)
-{
-	struct mtk_mdp_ctx *ctx = fh_to_ctx(file->private_data);
-	struct mtk_mdp_dev *mdp = ctx->mdp_dev;
-	int ret;
-
-	if (mutex_lock_interruptible(&mdp->lock))
-		return -ERESTARTSYS;
-
-	ret = v4l2_m2m_mmap(file, ctx->m2m_ctx, vma);
-	mutex_unlock(&mdp->lock);
-
-	return ret;
-}
-
 static const struct v4l2_file_operations mtk_mdp_m2m_fops = {
 	.owner		= THIS_MODULE,
 	.open		= mtk_mdp_m2m_open,
 	.release	= mtk_mdp_m2m_release,
-	.poll		= mtk_mdp_m2m_poll,
+	.poll		= v4l2_m2m_fop_poll,
 	.unlocked_ioctl	= video_ioctl2,
-	.mmap		= mtk_mdp_m2m_mmap,
+	.mmap		= v4l2_m2m_fop_mmap,
 };
 
 static struct v4l2_m2m_ops mtk_mdp_m2m_ops = {
