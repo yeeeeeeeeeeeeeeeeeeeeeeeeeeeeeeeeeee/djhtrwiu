@@ -22,6 +22,30 @@
       "revId": "6ad975cad05fdc40a8e20d6ea05b9ea90c2d3f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c94d20b4_ce5d027b",
+        "filename": "drivers/devfreq/mt8183-cci-devfreq.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1397611
+      },
+      "writtenOn": "2020-03-25T10:28:01Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi,\n\nFor regulator usage, we won\u0027t assume there is another module which also turn on it, and skip enable function.\n\nActually, the buck is enable by SSPM when hotplug on CPU.\nBut this information won\u0027t pass to mt8183.\n\nThis is regulator_enable() is used to give information to regulator framework and then it can record the request (min, max).",
+      "parentUuid": "a2e0e35c_eff0006d",
+      "range": {
+        "startLine": 125,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 2
+      },
+      "revId": "6ad975cad05fdc40a8e20d6ea05b9ea90c2d3f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
