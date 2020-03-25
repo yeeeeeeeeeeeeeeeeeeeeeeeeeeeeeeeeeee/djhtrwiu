@@ -52,6 +52,24 @@
       "revId": "baed862f960c407269e69f2d1c0e8c3e8c43e677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9df5678_fe0e83b7",
+        "filename": "include/uapi/linux/virtio_video.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1388674
+      },
+      "writtenOn": "2020-03-25T09:55:37Z",
+      "side": 1,
+      "message": "Ahem... probably it is possible to add controls later even after the control handler has been already initialized... I need to recheck.",
+      "parentUuid": "bbc3eb82_5e736068",
+      "revId": "baed862f960c407269e69f2d1c0e8c3e8c43e677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
