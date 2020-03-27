@@ -14,10 +14,12 @@
 #include <linux/reboot.h>
 #include <linux/pm.h>
 
+#define SC7180_SDI_DISABLE	0x1ffa000
+
 static void __iomem *msm_ps_hold;
 
-void __iomem *msm_reset_debug;
-EXPORT_SYMBOL_GPL(msm_reset_debug);
+void __iomem *msm_sdi_disable;
+EXPORT_SYMBOL_GPL(msm_sdi_disable);
 
 #ifdef CONFIG_RANDOMIZE_BASE
 #define KASLR_OFFSET_PROP "qcom,msm-imem-kaslr_offset"
@@ -100,8 +102,8 @@ static int msm_restart_probe(struct platform_device *pdev)
 	if (IS_ERR(msm_ps_hold))
 		return PTR_ERR(msm_ps_hold);
 
-	msm_reset_debug = ioremap(0x01ffa000, 0x4);
-	if (!msm_reset_debug)
+	msm_sdi_disable = ioremap(SC7180_SDI_DISABLE, 0x4);
+	if (!msm_sdi_disable)
 		return -ENXIO;
 
 	register_restart_handler(&restart_nb);
