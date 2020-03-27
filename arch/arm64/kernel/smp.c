@@ -45,7 +45,6 @@
 #include <asm/pgalloc.h>
 #include <asm/processor.h>
 #include <asm/smp_plat.h>
-#include <asm/system_misc.h>
 #include <asm/sections.h>
 #include <asm/tlbflush.h>
 #include <asm/ptrace.h>
@@ -832,29 +831,9 @@ static void local_cpu_stop(void)
 {
 	set_cpu_online(smp_processor_id(), false);
 
-	flush_cache_all();
 	local_daif_mask();
 	sdei_mask_local_cpu();
 	cpu_park_loop();
-}
-
-static DEFINE_RAW_SPINLOCK(stop_lock);
-
-DEFINE_PER_CPU(struct pt_regs, regs_before_stop);
-
-static void __local_cpu_stop(unsigned int cpu, struct pt_regs *regs)
-{
-	if (system_state == SYSTEM_BOOTING ||
-	    system_state == SYSTEM_RUNNING) {
-		per_cpu(regs_before_stop, cpu) = *regs;
-		raw_spin_lock(&stop_lock);
-		pr_crit("CPU%u: stopping\n", cpu);
-		__show_regs(regs);
-		dump_stack();
-		raw_spin_unlock(&stop_lock);
-	}
-
-	local_cpu_stop();
 }
 
 /*
@@ -917,7 +896,7 @@ void handle_IPI(int ipinr, struct pt_regs *regs)
 
 	case IPI_CPU_STOP:
 		irq_enter();
-		__local_cpu_stop(cpu, regs);
+		local_cpu_stop();
 		irq_exit();
 		break;
 
