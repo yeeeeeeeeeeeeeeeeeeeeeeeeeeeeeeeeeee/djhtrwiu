@@ -164,21 +164,36 @@ static int qcom_wdt_set_pretimeout(struct watchdog_device *wdd,
 
 void qcom_wdt_bite(void)
 {
+	u32 timeout;
+
 	if (!wdata)
 		return;
 
-	/* Trigger watchdog bite */
+	pr_info("Causing a watchdog bite!");
 
-	writel(1, wdt_addr(wdata, WDT_BITE_TIME));
+	/*
+	 * Trigger watchdog bite:
+	 *    Setup BITE_TIME to be 128ms, and enable WDT.
+	 */
+	timeout = 128 * wdata->rate / 1000;
+
+	writel(0, wdt_addr(wdata, WDT_EN));
 	writel(1, wdt_addr(wdata, WDT_RST));
+	writel(timeout, wdt_addr(wdata, WDT_BARK_TIME));
+	writel(timeout, wdt_addr(wdata, WDT_BITE_TIME));
+	writel(1, wdt_addr(wdata, WDT_EN));
 
 	/*
 	 * Actually make sure the above sequence hits hardware before sleeping.
 	 */
 	wmb();
 
-	/* Delay to make sure bite occurs */
-	msleep(10000);
+	msleep(150);
+	pr_err("Wdog - STS: 0x%x, CTL: 0x%x, BARK TIME: 0x%x, BITE TIME: 0x%x",
+		__raw_readl(wdt_addr(wdata, WDT_STS)),
+		__raw_readl(wdt_addr(wdata, WDT_EN)),
+		__raw_readl(wdt_addr(wdata, WDT_BARK_TIME)),
+		__raw_readl(wdt_addr(wdata, WDT_BITE_TIME)));
 }
 
 static int qcom_wdt_restart(struct watchdog_device *wdd, unsigned long action,

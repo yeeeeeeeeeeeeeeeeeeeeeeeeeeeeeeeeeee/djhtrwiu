@@ -32,7 +32,6 @@
 #include <linux/ratelimit.h>
 #include <linux/debugfs.h>
 #include <asm/sections.h>
-#include <soc/qcom/watchdog.h>
 
 #define PANIC_TIMER_STEP 100
 #define PANIC_BLINK_SPD 18
@@ -315,9 +314,6 @@ void panic(const char *fmt, ...)
 			mdelay(PANIC_TIMER_STEP);
 		}
 	}
-
-	qcom_wdt_bite();
-
 	if (panic_timeout != 0) {
 		/*
 		 * This will not be a clean reboot, with everything
