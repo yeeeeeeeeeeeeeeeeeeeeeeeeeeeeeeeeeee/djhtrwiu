@@ -1365,8 +1365,12 @@ bool blk_mq_dispatch_rq_list(struct request_queue *q, struct list_head *list,
 			blk_mq_run_hw_queue(hctx, true);
 		} else if (needs_restart && (ret == BLK_STS_RESOURCE ||
 					     no_budget_avail)) {
-			d_trace("call blk_mq_delay_run_hw_queue, hctx=%px, ret=%d, nba=%d\n", hctx, ret, no_budget_avail);
-			blk_mq_delay_run_hw_queue(hctx, BLK_MQ_RESOURCE_DELAY);
+			if (no_budget_avail && ret != BLK_STS_RESOURCE) {
+				d_trace("SKIPPING no_budget_avail fix hctx=%px, ret=%d\n", hctx, ret);
+			} else {
+				d_trace("call blk_mq_delay_run_hw_queue, hctx=%px, ret=%d, nba=%d\n", hctx, ret, no_budget_avail);
+				blk_mq_delay_run_hw_queue(hctx, BLK_MQ_RESOURCE_DELAY);
+			}
 		}
 
 		d_trace("call blk_mq_update_dispatch_busy(true), hctx=%px\n", hctx);

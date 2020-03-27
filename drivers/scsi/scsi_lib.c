@@ -1649,8 +1649,8 @@ static void scsi_mq_put_budget(struct blk_mq_hw_ctx *hctx)
 
 	/* Schedule the queue if there was budget contention */
 	if (atomic_xchg(&sdev->budget_contention, 0)) {
-		trace_printk("detected race, kicking the queue, my hctx=%px\n", hctx);
-		blk_mq_run_hw_queues(sdev->request_queue, true);
+		trace_printk("detected race, but NOT kicking the queue, my hctx=%px\n", hctx);
+		//blk_mq_run_hw_queues(sdev->request_queue, true);
 	}
 }
 
@@ -2753,7 +2753,7 @@ static int scsi_internal_device_block(struct scsi_device *sdev)
 
 	return err;
 }
- 
+
 void scsi_start_queue(struct scsi_device *sdev)
 {
 	struct request_queue *q = sdev->request_queue;
