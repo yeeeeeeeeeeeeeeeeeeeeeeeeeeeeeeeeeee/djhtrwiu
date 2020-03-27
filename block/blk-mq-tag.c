@@ -138,13 +138,17 @@ unsigned int blk_mq_get_tag(struct blk_mq_alloc_data *data)
 	ws = bt_wait_ptr(bt, data->hctx);
 	do {
 		struct sbitmap_queue *bt_prev;
+		bool needed_run;
 
+		trace_printk("DOUG: blk_mq_get_tag out of tags; running hw queue\n");
 		/*
 		 * We're out of tags on this hardware queue, kick any
 		 * pending IO submits before going to sleep waiting for
 		 * some to complete.
 		 */
-		blk_mq_run_hw_queue(data->hctx, false);
+		needed_run = blk_mq_run_hw_queue(data->hctx, false);
+
+		trace_printk("DOUG: blk_mq_get_tag done, returned %d\n", needed_run);
 
 		/*
 		 * Retry tag allocation after running the hardware queue,

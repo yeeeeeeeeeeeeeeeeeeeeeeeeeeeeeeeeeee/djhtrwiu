@@ -764,10 +764,14 @@ ssize_t elv_iosched_store(struct request_queue *q, const char *name,
 {
 	int ret;
 
+	trace_printk("DOUG: %s %d, name=%s\n", __func__, __LINE__, name);
+
 	if (!queue_is_mq(q) || !elv_support_iosched(q))
 		return count;
 
+	trace_printk("DOUG: %s %d, name=%s\n", __func__, __LINE__, name);
 	ret = __elevator_change(q, name);
+	trace_printk("DOUG: %s %d, name=%s, ret=%d\n", __func__, __LINE__, name, ret);
 	if (!ret)
 		return count;
 

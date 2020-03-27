@@ -1205,6 +1205,9 @@ static void blk_mq_update_dispatch_busy(struct blk_mq_hw_ctx *hctx, bool busy)
 
 #define BLK_MQ_RESOURCE_DELAY	3		/* ms units */
 
+// Ugly hack to only trace SCSI block calls.
+#define d_trace if (q->mq_ops->get_budget) trace_printk
+
 /*
  * Returns true if we did some work AND can potentially do more.
  */
@@ -1218,8 +1221,10 @@ bool blk_mq_dispatch_rq_list(struct request_queue *q, struct list_head *list,
 	blk_status_t ret = BLK_STS_OK;
 	bool no_budget_avail = false;
 
-	if (list_empty(list))
+	if (list_empty(list)) {
+		d_trace("q empty\n");
 		return false;
+	}
 
 	WARN_ON(!list_is_singular(list) && got_budget);
 
@@ -1233,11 +1238,14 @@ bool blk_mq_dispatch_rq_list(struct request_queue *q, struct list_head *list,
 		rq = list_first_entry(list, struct request, queuelist);
 
 		hctx = rq->mq_hctx;
+		d_trace("Going to process hctx=%px, got_budget=%d\n", hctx, got_budget);
 		if (!got_budget && !blk_mq_get_dispatch_budget(hctx)) {
+			d_trace("no budget hctx=%px\n", hctx);
 			no_budget_avail = true;
 			break;
 		}
 
+		d_trace("got budget hctx=%px\n", hctx);
 		if (!blk_mq_get_driver_tag(rq)) {
 			/*
 			 * The initial allocation attempt failed, so we need to
@@ -1273,7 +1281,9 @@ bool blk_mq_dispatch_rq_list(struct request_queue *q, struct list_head *list,
 			bd.last = !blk_mq_get_driver_tag(nxt);
 		}
 
+		d_trace("gonna queue hctx=%px\n", hctx);
 		ret = q->mq_ops->queue_rq(hctx, &bd);
+		d_trace("did queue hctx=%px, ret=%d\n", hctx, ret);
 		if (ret == BLK_STS_RESOURCE || ret == BLK_STS_DEV_RESOURCE) {
 			/*
 			 * If an I/O scheduler has been configured and we got a
@@ -1291,6 +1301,7 @@ bool blk_mq_dispatch_rq_list(struct request_queue *q, struct list_head *list,
 
 		if (unlikely(ret != BLK_STS_OK)) {
 			errors++;
+			d_trace("IO error hctx=%px\n", hctx);
 			blk_mq_end_request(rq, BLK_STS_IOERR);
 			continue;
 		}
@@ -1298,6 +1309,7 @@ bool blk_mq_dispatch_rq_list(struct request_queue *q, struct list_head *list,
 		queued++;
 	} while (!list_empty(list));
 
+	d_trace("done with loop\n");
 	hctx->dispatched[queued_to_index(queued)]++;
 
 	/*
@@ -1307,6 +1319,7 @@ bool blk_mq_dispatch_rq_list(struct request_queue *q, struct list_head *list,
 	if (!list_empty(list)) {
 		bool needs_restart;
 
+		d_trace("list not empty, hctx=%px\n", hctx);
 		/*
 		 * If we didn't flush the entire list, we could have told
 		 * the driver there was more coming, but that turned out to
@@ -1345,25 +1358,35 @@ bool blk_mq_dispatch_rq_list(struct request_queue *q, struct list_head *list,
 		 * similar if we couldn't get budget and SCHED_RESTART is set.
 		 */
 		needs_restart = blk_mq_sched_needs_restart(hctx);
+		d_trace("needs_restart=%d, hctx=%px\n", needs_restart, hctx);
 		if (!needs_restart ||
-		    (no_tag && list_empty_careful(&hctx->dispatch_wait.entry)))
+		    (no_tag && list_empty_careful(&hctx->dispatch_wait.entry))) {
+			d_trace("call blk_mq_run_hw_queue, hctx=%px\n", hctx);
 			blk_mq_run_hw_queue(hctx, true);
-		else if (needs_restart && (ret == BLK_STS_RESOURCE ||
-					   no_budget_avail)) {
+		} else if (needs_restart && (ret == BLK_STS_RESOURCE ||
+					     no_budget_avail)) {
+			d_trace("call blk_mq_delay_run_hw_queue, hctx=%px, ret=%d, nba=%d\n", hctx, ret, no_budget_avail);
 			blk_mq_delay_run_hw_queue(hctx, BLK_MQ_RESOURCE_DELAY);
+		}
 
+		d_trace("call blk_mq_update_dispatch_busy(true), hctx=%px\n", hctx);
 		blk_mq_update_dispatch_busy(hctx, true);
 		return false;
-	} else
+	} else {
+		d_trace("call blk_mq_update_dispatch_busy(false), hctx=%px\n", hctx);
 		blk_mq_update_dispatch_busy(hctx, false);
+	}
 
 	/*
 	 * If the host/device is unable to accept more work, inform the
 	 * caller of that.
 	 */
-	if (ret == BLK_STS_RESOURCE || ret == BLK_STS_DEV_RESOURCE)
+	if (ret == BLK_STS_RESOURCE || ret == BLK_STS_DEV_RESOURCE) {
+		d_trace("ret false, hctx=%px\n", hctx);
 		return false;
+	}
 
+	d_trace("ret false %d + %d, hctx=%px\n", queued, errors, hctx);
 	return (queued + errors) != 0;
 }
 

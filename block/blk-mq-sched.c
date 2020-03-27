@@ -80,6 +80,9 @@ void blk_mq_sched_restart(struct blk_mq_hw_ctx *hctx)
 	blk_mq_run_hw_queue(hctx, true);
 }
 
+// Ugly hack to only trace SCSI block calls.
+#define d_trace if (q->mq_ops->get_budget) trace_printk
+
 /*
  * Only SCSI implements .get_budget and .put_budget, and SCSI restarts
  * its queue by itself in its completion handler, so we don't need to
@@ -99,22 +102,30 @@ static bool blk_mq_do_dispatch_sched(struct blk_mq_hw_ctx *hctx)
 	do {
 		struct request *rq;
 
+		d_trace("loop start, hctx=%px\n", hctx);
 		if (!list_empty_careful(&hctx->dispatch)) {
 			ret = true;
 			break;
 		}
 
+		d_trace("going to check for has_work, hctx==%px\n", hctx);
 		if (e->type->ops.has_work && !e->type->ops.has_work(hctx))
 			break;
 
-		if (!blk_mq_get_dispatch_budget(hctx))
+		d_trace("getting budget, hctx=%px\n", hctx);
+		if (!blk_mq_get_dispatch_budget(hctx)) {
+			d_trace("no budget, hctx=%px\n", hctx);
 			break;
+		}
+		d_trace("got budget, hctx=%px, d_r=%pf\n", hctx, e->type->ops.dispatch_request);
 
 		rq = e->type->ops.dispatch_request(hctx);
 		if (!rq) {
+			d_trace("putting budget, hctx=%px\n", hctx);
 			blk_mq_put_dispatch_budget(hctx);
 			break;
 		}
+		d_trace("dispatched, adding to rq_list, hctx=%px\n", hctx);
 
 		/*
 		 * Now this rq owns the budget which has to be released
@@ -157,22 +168,30 @@ static bool blk_mq_do_dispatch_ctx(struct blk_mq_hw_ctx *hctx)
 	do {
 		struct request *rq;
 
+		d_trace("loop start, hctx=%px\n", hctx);
 		if (!list_empty_careful(&hctx->dispatch)) {
 			ret = true;
 			break;
 		}
 
+		d_trace("going to check ctx_map, hctx==%px\n", hctx);
 		if (!sbitmap_any_bit_set(&hctx->ctx_map))
 			break;
 
-		if (!blk_mq_get_dispatch_budget(hctx))
+		d_trace("getting budget, hctx=%px\n", hctx);
+		if (!blk_mq_get_dispatch_budget(hctx)) {
+			d_trace("no budget, hctx=%px\n", hctx);
 			break;
+		}
+		d_trace("got budget, hctx=%px\n", hctx);
 
 		rq = blk_mq_dequeue_from_ctx(hctx, ctx);
 		if (!rq) {
+			d_trace("putting budget, hctx=%px\n", hctx);
 			blk_mq_put_dispatch_budget(hctx);
 			break;
 		}
+		d_trace("dispatched, adding to rq_list, hctx=%px\n", hctx);
 
 		/*
 		 * Now this rq owns the budget which has to be released
@@ -206,6 +225,8 @@ void blk_mq_sched_dispatch_requests(struct blk_mq_hw_ctx *hctx)
 	hctx->run++;
 
 again:
+	trace_printk("restarted=%d, hctx=%px, has_sched_dispatch=%d, hctx->dispatch_busy=%d\n",
+		     restarted, hctx, has_sched_dispatch, hctx->dispatch_busy);
 	run_again = false;
 
 	/*
@@ -214,8 +235,10 @@ again:
 	 */
 	if (!list_empty_careful(&hctx->dispatch)) {
 		spin_lock(&hctx->lock);
-		if (!list_empty(&hctx->dispatch))
+		if (!list_empty(&hctx->dispatch)) {
+			trace_printk("spliced from hctx->dispatch to rq_list\n");
 			list_splice_init(&hctx->dispatch, &rq_list);
+		}
 		spin_unlock(&hctx->lock);
 	}
 
@@ -252,10 +275,12 @@ again:
 
 	if (run_again) {
 		if (!restarted) {
+			trace_printk("run_again going to again\n");
 			restarted = true;
 			goto again;
 		}
 
+		trace_printk("run_again calling blk_mq_run_hw_queue\n");
 		blk_mq_run_hw_queue(hctx, true);
 	}
 }
