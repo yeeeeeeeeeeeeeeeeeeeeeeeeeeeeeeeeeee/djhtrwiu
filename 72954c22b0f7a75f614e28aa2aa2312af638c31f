@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5306f3ae_7dcc8309",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2020-03-30T21:26:45Z",
+      "side": 1,
+      "message": "I assume cmdq mbox uses mmsys registers, so that\u0027s right.",
+      "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "304adcf8_9404c73e",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2020-03-30T21:26:45Z",
+      "side": 1,
+      "message": "However, parsing mmsys properties inside drm driver is weird. It could work as a hack but I don\u0027t think is the upstream way to solve this. We should probably do the parsing in the drivers/soc/mtk-mmsys.c driver.",
+      "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c81e6b4_56092521",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2020-03-30T21:26:45Z",
+      "side": 1,
+      "message": "So yes, with latest changes the mmsys device is the parent of the drm driver, so as a quick fix when you need to handle with the mmsys device you can pass the drm-\u003eparent.",
+      "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
