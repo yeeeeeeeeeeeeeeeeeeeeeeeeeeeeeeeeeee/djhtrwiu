@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "91c76ddd_7813ff43",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-03-31T04:38:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5306f3ae_7dcc8309",
+      "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "304adcf8_9404c73e",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-03-30T21:26:45Z",
       "side": 1,
       "message": "However, parsing mmsys properties inside drm driver is weird. It could work as a hack but I don\u0027t think is the upstream way to solve this. We should probably do the parsing in the drivers/soc/mtk-mmsys.c driver.",
+      "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ee906f_a8c6b2d9",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-03-31T04:38:47Z",
+      "side": 1,
+      "message": "How about in drivers/soc/mediatek/mtk-cmdq-helper.c, same as cmdq_dev_get_client_reg() to get mediatek,gce-client-reg",
+      "parentUuid": "304adcf8_9404c73e",
       "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52684e60_96139e00",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-03-31T04:38:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c81e6b4_56092521",
+      "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
