@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "11c767d5_cfe9c065",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-03-31T06:27:52Z",
+      "side": 1,
+      "message": "Compare with mt8183[1], I think this is more like a drm property. But we have to pass the mmsys dev to be able to parse the arg\n\n[1] https://patchwork.kernel.org/patch/11127109/",
+      "parentUuid": "b4ee906f_a8c6b2d9",
+      "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c81e6b4_56092521",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
         "patchSetId": 1
