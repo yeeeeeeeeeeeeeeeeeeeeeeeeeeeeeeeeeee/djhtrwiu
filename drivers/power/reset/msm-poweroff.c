@@ -47,6 +47,11 @@ static struct notifier_block restart_nb = {
 
 static void do_msm_poweroff(void)
 {
+#if IS_ENABLED(CONFIG_POWER_RESET_MSM_DOWNLOAD_MODE)
+	writel(0, dload_imem_addr);
+	iounmap(dload_imem_addr);
+#endif
+	writel(1, msm_sdi_disable);
 	deassert_pshold(&restart_nb, 0, NULL);
 }
 
