@@ -29,7 +29,7 @@
 
 	/* chosen */
 	chosen: chosen {
-		bootargs = "console=tty0 console=ttyS0,921600n1 root=/dev/ram vmalloc=400M slub_debug=OFZPU swiotlb=noforce firmware_class.path=/vendor/firmware page_owner=on loop.max_part=7";
+		bootargs = "console=tty0 console=ttyS0,921600n1 root=/dev/mmcblk0p43 rootwait earlycon=mtk8250,mmio32,0x11002000 earlyprintk=ttyS0,921600n8 ";
 		kaslr-seed = <0 0>;
 	};
 
@@ -325,6 +325,7 @@
 			compatible = "mediatek,mt8192-scp_adsp", "syscon";
 			reg = <0 0x10720000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		uart0: serial@11002000 {
@@ -341,12 +342,14 @@
 			compatible = "mediatek,mt8192-imp_iic_wrap_c", "syscon";
 			reg = <0 0x11007000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		audsys: audsys@11210000 {
 			compatible = "mediatek,mt8192-audsys", "syscon";
 			reg = <0 0x11210000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		ufshci@11270000 {
@@ -370,48 +373,57 @@
 			/* Reference clock control mode */
 			/* SW mode: 0, Half-HW mode: 1, HW mode: 2 */
 			mediatek,refclk_ctrl = <1>;
+			status = "disabled";
 		};
 
 		imp_iic_wrap_e: imp_iic_wrap_e@11cb1000 {
 			compatible = "mediatek,mt8192-imp_iic_wrap_e", "syscon";
 			reg = <0 0x11cb1000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		imp_iic_wrap_s: imp_iic_wrap_s@11d03000 {
 			compatible = "mediatek,mt8192-imp_iic_wrap_s", "syscon";
 			reg = <0 0x11d03000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		imp_iic_wrap_ws: imp_iic_wrap_ws@11d23000 {
 			compatible = "mediatek,mt8192-imp_iic_wrap_ws", "syscon";
 			reg = <0 0x11d23000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		imp_iic_wrap_w: imp_iic_wrap_w@11e01000 {
 			compatible = "mediatek,mt8192-imp_iic_wrap_w", "syscon";
 			reg = <0 0x11e01000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		imp_iic_wrap_n: imp_iic_wrap_n@11f02000 {
 			compatible = "mediatek,mt8192-imp_iic_wrap_n", "syscon";
 			reg = <0 0x11f02000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		msdc_top: msdc_top@11f10000 {
 			compatible = "mediatek,mt8192-msdc_top", "syscon";
 			reg = <0 0x11f10000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_MSDC>;
 		};
 
+		/* Why is this duplicated?! */
 		msdc: msdc@11f60000 {
 			compatible = "mediatek,mt8192-msdc", "syscon";
 			reg = <0 0x11f60000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		mmc0: mmc@11f60000 {
@@ -421,6 +433,7 @@
 			interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>, <&clk26m>;
 			clock-names = "source", "hclk";
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_MSDC>;
 		};
 
 		mmc1: mmc@11f70000 {
@@ -441,6 +454,7 @@
 			clocks = <&infracfg CLK_INFRA_UNIPRO_SYS>,
 				 <&infracfg CLK_INFRA_UFS_MP_SAP_B>;
 			clock-names = "unipro", "mp";
+			status = "disabled";
 		};
 
 		gpu: mali@13000000 {
@@ -800,36 +814,42 @@
 			/* TODO */
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_IPE>;
 			#iommu-cells = <1>;
+			status = "disabled";
 		};
 
 		apu_conn: apu_conn@19020000 {
 			compatible = "mediatek,mt8192-apu_conn", "syscon";
 			reg = <0 0x19020000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		apu_vcore: apu_vcore@19029000 {
 			compatible = "mediatek,mt8192-apu_vcore", "syscon";
 			reg = <0 0x19029000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		apu0: apu0@19030000 {
 			compatible = "mediatek,mt8192-apu0", "syscon";
 			reg = <0 0x19030000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		apu1: apu1@19031000 {
 			compatible = "mediatek,mt8192-apu1", "syscon";
 			reg = <0 0x19031000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		apu_mdla0: apu_mdla0@19034000 {
 			compatible = "mediatek,mt8192-apu_mdla0", "syscon";
 			reg = <0 0x19034000 0 0x1000>;
 			#clock-cells = <1>;
+			status = "disabled";
 		};
 
 		camsys: camsys@1a000000 {
@@ -1132,6 +1152,7 @@
 				<&mmsys CLK_MM_DPI_DPI0>,
 				<&apmixedsys CLK_APMIXED_TVDPLL>;
 			clock-names = "pixel", "engine", "pll";
+			status = "disabled";
 		};
 
 		ssusb: usb@11201000 {
