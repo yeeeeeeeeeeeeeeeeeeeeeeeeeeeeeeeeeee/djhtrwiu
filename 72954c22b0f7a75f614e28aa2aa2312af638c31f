@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7f401810_c62f207a",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2020-04-01T21:31:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91c76ddd_7813ff43",
+      "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "304adcf8_9404c73e",
         "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Compare with mt8183[1], I think this is more like a drm property. But we have to pass the mmsys dev to be able to parse the arg\n\n[1] https://patchwork.kernel.org/patch/11127109/",
       "parentUuid": "b4ee906f_a8c6b2d9",
+      "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9d956f5_5c4eb2e2",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_crtc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1254319
+      },
+      "writtenOn": "2020-04-01T21:31:59Z",
+      "side": 1,
+      "message": "Well it is already done that way, and seems to be documented in the bindings. So let\u0027s try to do the minimum changes required. I am fine with the change.",
+      "parentUuid": "11c767d5_cfe9c065",
       "revId": "72954c22b0f7a75f614e28aa2aa2312af638c31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
