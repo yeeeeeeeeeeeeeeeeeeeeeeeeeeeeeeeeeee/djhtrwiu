@@ -16,7 +16,7 @@
 
 	/* chosen */
 	chosen: chosen {
-		bootargs = "console=tty0 console=ttyS0,921600n1 root=/dev/sdc43 rootwait ";
+		bootargs = "console=tty0 console=ttyS0,921600n1 root=/dev/mmcblk0p43 rootwait ";
 		kaslr-seed = <0 0>;
 	};
 
