@@ -73,8 +73,10 @@ static struct ufs_mtk_phy *get_ufs_mtk_phy(struct phy *generic_phy)
 
 static int ufs_mtk_phy_clk_init(struct ufs_mtk_phy *phy)
 {
+#if 0
 	struct device *dev = phy->dev;
 
+	//ccf not ready
 	phy->unipro_clk = devm_clk_get(dev, "unipro");
 	if (IS_ERR(phy->unipro_clk)) {
 		dev_err(dev, "failed to get clock: unipro");
@@ -86,7 +88,7 @@ static int ufs_mtk_phy_clk_init(struct ufs_mtk_phy *phy)
 		dev_err(dev, "failed to get clock: mp");
 		return PTR_ERR(phy->mp_clk);
 	}
-
+#endif
 	return 0;
 }
 
@@ -148,6 +150,7 @@ static void ufs_mtk_phy_set_deep_hibern(struct ufs_mtk_phy *phy)
 static int ufs_mtk_phy_power_on(struct phy *generic_phy)
 {
 	struct ufs_mtk_phy *phy = get_ufs_mtk_phy(generic_phy);
+#if 0 //ccf not ready
 	int ret;
 
 	ret = clk_prepare_enable(phy->unipro_clk);
@@ -170,6 +173,11 @@ out_unprepare_unipro_clk:
 	clk_disable_unprepare(phy->unipro_clk);
 out:
 	return ret;
+#else
+	ufs_mtk_phy_set_active(phy);
+
+	return 0;
+#endif
 }
 
 static int ufs_mtk_phy_power_off(struct phy *generic_phy)
@@ -177,10 +185,10 @@ static int ufs_mtk_phy_power_off(struct phy *generic_phy)
 	struct ufs_mtk_phy *phy = get_ufs_mtk_phy(generic_phy);
 
 	ufs_mtk_phy_set_deep_hibern(phy);
-
+#if 0 //ccf not ready
 	clk_disable_unprepare(phy->unipro_clk);
 	clk_disable_unprepare(phy->mp_clk);
-
+#endif
 	return 0;
 }
 
