@@ -1488,6 +1488,7 @@
 			reg = <0 0x010a2000 0 0x1000>,
 			      <0 0x010ae000 0 0x2000>;
 			reg-names = "dcc-base", "dcc-ram-base";
+			iommus = <&apps_smmu 0x0500 0>;
 			dcc-ram-offset = <0x6000>;
 
 			qcom,curr-link-list = <3>;
