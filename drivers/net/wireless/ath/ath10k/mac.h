@@ -27,6 +27,15 @@ struct rfc1042_hdr {
 	u8 snap_oui[3];
 	__be16 snap_type;
 } __packed;
+void ath10k_mac_get_rate_flags(struct ath10k *ar, u32 rate,
+			       enum ath10k_phy_mode mode, u8 nss, u8 mcs,
+			       u8 *flags, u8 *bw);
+void ath10k_mac_get_rate_flags_vht(struct ath10k *ar, u32 rate, u8 nss, u8 mcs,
+				   u8 *flags, u8 *bw);
+void ath10k_mac_get_rate_flags_ht(struct ath10k *ar, u32 rate, u8 nss, u8 mcs,
+				  u8 *flags, u8 *bw);
+void ath10k_mac_parse_bitrate(struct ath10k *ar, u32 rate_code,
+			      u32 bitrate_kbps, struct rate_info *rate);
 
 bool ath10k_mac_bitrate_is_cck(int bitrate);
 struct ath10k *ath10k_mac_create(size_t priv_size);
