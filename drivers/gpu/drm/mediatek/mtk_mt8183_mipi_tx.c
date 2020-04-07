@@ -47,6 +47,8 @@ static int mtk_mipi_tx_pll_enable(struct clk_hw *hw)
 
 	dev_dbg(mipi_tx->dev, "enable: %u bps\n", mipi_tx->data_rate);
 
+	pr_err("%s enable: %u bps\n", __func__, mipi_tx->data_rate);
+
 	if (mipi_tx->data_rate >= 2000000000) {
 		txdiv = 1;
 		txdiv0 = 0;
@@ -85,6 +87,8 @@ static void mtk_mipi_tx_pll_disable(struct clk_hw *hw)
 {
 	struct mtk_mipi_tx *mipi_tx = mtk_mipi_tx_from_clk_hw(hw);
 
+	pr_err("%s \n", __func__);
+
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_PLL_CON1, RG_DSI_PLL_EN);
 
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_PLL_PWR, AD_DSI_PLL_SDM_ISO_EN);
@@ -109,6 +113,8 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
 
+	pr_err("%s \n", __func__);
+
 	/* BG_LPF_EN / BG_CORE_EN */
 	writel(RG_DSI_PAD_TIEL_SEL | RG_DSI_BG_CORE_EN,
 	       mipi_tx->regs + MIPITX_LANE_CON);
@@ -129,6 +135,8 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 static void mtk_mipi_tx_power_off_signal(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
+
+	pr_err("%s \n", __func__);
 
 	/* Switch ON each Lane */
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_D0_SW_CTL_EN, DSI_SW_CTL_EN);
