@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c8405f3_61a7cd9a",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T15:24:35Z",
+      "side": 1,
+      "message": "rpmh.c already does this check.  Why would we double-check this one thing but not the others?  Specifically:\n\nIn __fill_rpmh_msg(), which is used for async and batch:\n\n  if (!cmd || !n || n \u003e MAX_RPMH_PAYLOAD)\n\nIn rpmh_write():\n\n  if (!cmd || !n || n \u003e MAX_RPMH_PAYLOAD)",
+      "parentUuid": "180c55e3_68c2eb38",
+      "range": {
+        "startLine": 660,
+        "startChar": 5,
+        "endLine": 660,
+        "endChar": 8
+      },
+      "revId": "d5178d856b656845957f63bc76703ba82b7bad91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbe314ed_addb21f3",
         "filename": "drivers/soc/qcom/rpmh-rsc.c",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "My bad, here also we should keep only this check.\n\nif (msg-\u003enum_cmds \u003e MAX_RPMH_PAYLOAD)",
       "parentUuid": "fbe314ed_addb21f3",
+      "range": {
+        "startLine": 730,
+        "startChar": 1,
+        "endLine": 730,
+        "endChar": 5
+      },
+      "revId": "d5178d856b656845957f63bc76703ba82b7bad91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20fac837_cb0b6c1e",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-04-07T15:24:35Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "51d05e2a_b64c128b",
       "range": {
         "startLine": 730,
         "startChar": 1,
