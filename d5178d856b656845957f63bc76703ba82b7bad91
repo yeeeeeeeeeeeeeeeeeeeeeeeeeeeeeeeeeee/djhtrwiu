@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "180c55e3_68c2eb38",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T05:26:05Z",
+      "side": 1,
+      "message": "Lets keep only one condition for ACTIVE requests, since we always grab a free TCS and it has limit of 16 commands at a time to send.\n\nif (msg-\u003enum_cmds \u003e MAX_RPMH_PAYLOAD)",
+      "range": {
+        "startLine": 660,
+        "startChar": 5,
+        "endLine": 660,
+        "endChar": 8
+      },
+      "revId": "d5178d856b656845957f63bc76703ba82b7bad91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe314ed_addb21f3",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T05:26:05Z",
+      "side": 1,
+      "message": "Agree to remove entire check since, even if payload is of 20 commands, we may fit it in two sleep TCSes, each command back-to-back.",
+      "range": {
+        "startLine": 730,
+        "startChar": 1,
+        "endLine": 730,
+        "endChar": 5
+      },
+      "revId": "d5178d856b656845957f63bc76703ba82b7bad91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
