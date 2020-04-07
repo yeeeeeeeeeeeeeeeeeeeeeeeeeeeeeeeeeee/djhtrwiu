@@ -45,6 +45,30 @@
       "revId": "d5178d856b656845957f63bc76703ba82b7bad91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d05e2a_b64c128b",
+        "filename": "drivers/soc/qcom/rpmh-rsc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1363511
+      },
+      "writtenOn": "2020-04-07T06:27:13Z",
+      "side": 1,
+      "message": "My bad, here also we should keep only this check.\n\nif (msg-\u003enum_cmds \u003e MAX_RPMH_PAYLOAD)",
+      "parentUuid": "fbe314ed_addb21f3",
+      "range": {
+        "startLine": 730,
+        "startChar": 1,
+        "endLine": 730,
+        "endChar": 5
+      },
+      "revId": "d5178d856b656845957f63bc76703ba82b7bad91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
