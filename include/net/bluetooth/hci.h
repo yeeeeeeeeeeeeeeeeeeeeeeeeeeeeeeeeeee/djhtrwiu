@@ -304,8 +304,12 @@ enum {
 	HCI_VENDOR_DIAG,
 	HCI_FORCE_BREDR_SMP,
 	HCI_FORCE_STATIC_ADDR,
+<<<<<<< HEAD   (baff07 BACKPORT: ALSA: usb-audio: add startech usb audio dock name)
 	HCI_LL_RPA_RESOLUTION,
 	HCI_CMD_PENDING,
+=======
+	HCI_FORCE_NO_MITM,
+>>>>>>> CHANGE (296339 UPSTREAM: Bluetooth: debugfs option to unset MITM flag)
 
 	__HCI_NUM_FLAGS,
 };
