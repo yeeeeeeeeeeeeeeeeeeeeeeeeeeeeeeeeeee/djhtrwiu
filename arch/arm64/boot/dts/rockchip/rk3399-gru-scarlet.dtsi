@@ -190,6 +190,18 @@
 			wakeup-source;
 		};
 	};
+
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		wifi_mem_reserved: wifi_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x50000000 0 0x4000000>;
+			no-map;
+		};
+	};
 };
 
 /* pp900_s0 aliases */
@@ -424,6 +436,16 @@ camera: &i2c7 {
 
 	vpcie3v3-supply = <&wlan_3v3>;
 	vpcie1v8-supply = <&pp1800_pcie>;
+};
+
+&pci_rootport {
+	qca_wifi: qca_wifi@0,0 {
+		compatibles = "qcom,ath10k";
+		reg = <0x83010000 0x0 0x00000000 0x0 0x00100000
+		       0x83010000 0x0 0x00100000 0x0 0x00100000>;
+		memory-region = <&wifi_mem_reserved>;
+		dma-bounced;
+	};
 };
 
 &sdmmc {
