@@ -9,6 +9,7 @@
 #include <linux/interrupt.h>
 #include <linux/spinlock.h>
 #include <linux/bitops.h>
+#include <linux/of_reserved_mem.h>
 
 #include "core.h"
 #include "debug.h"
@@ -3350,6 +3351,11 @@ static int ath10k_pci_claim(struct ath10k *ar)
 		ath10k_err(ar, "failed to request region BAR%d: %d\n", BAR_NUM,
 			   ret);
 		goto err_device;
+	}
+
+	ret = of_reserved_mem_device_init(ar->dev);
+	if (ret) {
+		ath10k_err(ar, "of_reserved_mem_device_init: %d\n", ret);
 	}
 
 	/* Target expects 32 bit DMA. Enforce it. */

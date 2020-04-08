@@ -57,6 +57,9 @@ static int dma_init_coherent_memory(phys_addr_t phys_addr,
 		ret = -EINVAL;
 		goto out;
 	}
+
+	printk("%s phys_addr: 0x%llX, vaddr: 0x%llX\n", __func__, phys_addr, (u64)mem_base);
+
 	dma_mem = kzalloc(sizeof(struct dma_coherent_mem), GFP_KERNEL);
 	if (!dma_mem) {
 		ret = -ENOMEM;
