@@ -291,6 +291,12 @@ void __init setup_arch(char **cmdline_p)
 	setup_machine_fdt(__fdt_pointer);
 
 	/*
+	 * kgdb could get enabled in parse_early_param() so let's get
+	 * breakpoints setup.
+	 */
+	debug_traps_init();
+
+	/*
 	 * Initialise the static keys early as they may be enabled by the
 	 * cpufeature code and early parameters.
 	 */
