@@ -5,6 +5,8 @@
 #ifndef __MAUSB_UTILS_H__
 #define __MAUSB_UTILS_H__
 
+#include "hpal.h"
+
 #if defined(MAUSB_NO_LOGS)
 #define mausb_pr_logs(...)
 #else
@@ -36,5 +38,8 @@
 
 int mausb_create_dev(void);
 void mausb_cleanup_dev(int device_created);
+void mausb_notify_completed_user_events(struct mausb_ring_buffer *ring_buffer);
+void mausb_notify_ring_events(struct mausb_ring_buffer *ring_buffer);
+void mausb_stop_ring_events(void);
 
 #endif /* __MAUSB_UTILS_H__ */
