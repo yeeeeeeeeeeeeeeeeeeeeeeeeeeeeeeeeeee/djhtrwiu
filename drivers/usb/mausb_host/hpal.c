@@ -11,6 +11,7 @@
 #include <linux/uio.h>
 
 #include "hcd.h"
+#include "hpal_data.h"
 #include "hpal_events.h"
 #include "utils.h"
 
@@ -819,6 +820,7 @@ mausb_create_madev(struct mausb_device_address dev_addr, u8 madev_address,
 	setup_timer(&dev->connection_timer, mausb_connection_timer_func,
 		    (unsigned long)dev);
 
+
 	dev->dev_addr = dev_addr;
 	dev->madev_addr = madev_address;
 	dev->net_ns = get_net(current->nsproxy->net_ns);
@@ -1387,6 +1389,7 @@ int mausb_send_transfer_ack(struct mausb_device *dev, struct mausb_event *event)
 int mausb_send_data_msg(struct mausb_device *dev, struct mausb_event *event)
 {
 	struct mausb_urb_ctx *urb_ctx;
+	int status = 0;
 
 	if (event->status != 0) {
 		mausb_pr_err("Event %d failed with status %d",
@@ -1401,9 +1404,22 @@ int mausb_send_data_msg(struct mausb_device *dev, struct mausb_event *event)
 		/* Transfer will be deleted from dequeue task */
 		mausb_pr_warn("Urb is already cancelled for event=%d",
 			      event->type);
+		return status;
 	}
 
-	return 0;
+	if (mausb_isoch_data_event(event)) {
+		if (event->data.direction == MAUSB_DATA_MSG_DIRECTION_IN)
+			status = mausb_send_isoch_in_msg(dev, event);
+		else
+			status = mausb_send_isoch_out_msg(dev, event, urb_ctx);
+	} else {
+		if (event->data.direction == MAUSB_DATA_MSG_DIRECTION_IN)
+			status = mausb_send_in_data_msg(dev, event);
+		else
+			status = mausb_send_out_data_msg(dev, event, urb_ctx);
+	}
+
+	return status;
 }
 
 int mausb_receive_data_msg(struct mausb_device *dev, struct mausb_event *event)
@@ -1422,10 +1438,22 @@ int mausb_receive_data_msg(struct mausb_device *dev, struct mausb_event *event)
 	}
 
 	urb_ctx = mausb_find_urb_in_tree((struct urb *)event->data.urb);
-
 	if (!urb_ctx) {
 		/* Transfer will be deleted from dequeue task */
 		mausb_pr_warn("Urb is already cancelled");
+		goto cleanup;
+	}
+
+	if (mausb_isoch_data_event(event)) {
+		if (event->data.direction == MAUSB_DATA_MSG_DIRECTION_IN)
+			mausb_receive_isoch_in_data(dev, event, urb_ctx);
+		else
+			mausb_receive_isoch_out(event);
+	} else {
+		if (event->data.direction == MAUSB_DATA_MSG_DIRECTION_IN)
+			mausb_receive_in_data(event, urb_ctx);
+		else
+			mausb_receive_out_data(event, urb_ctx);
 	}
 
 cleanup:
@@ -1593,7 +1621,6 @@ static void mausb_handle_receive_event(struct mausb_device *dev,
 	status = mausb_msg_received_event(&event,
 					  (struct ma_usb_hdr_common *)data,
 					  channel);
-
 	if (status == 0)
 		status = mausb_enqueue_event_to_user(dev, &event);
 
