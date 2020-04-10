@@ -5,6 +5,7 @@
  */
 /dts-v1/;
 #include "mt8192.dtsi"
+#include "mt6359p.dtsi"
 
 / {
 	model = "MediaTek MT8192 evaluation board";
@@ -29,6 +30,11 @@
 			 <&infracfg CLK_INFRA_SSPM>,
 			 <&infracfg CLK_INFRA_MCUPM>;
 	};
+};
+
+&pmic {
+	interrupt-parent = <&pio>;
+	interrupts = <214 IRQ_TYPE_LEVEL_HIGH>;
 };
 
 &uart0 {
