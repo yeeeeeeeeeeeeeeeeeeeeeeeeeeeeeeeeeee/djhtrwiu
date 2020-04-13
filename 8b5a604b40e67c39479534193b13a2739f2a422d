@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b758b10_6402a604",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "I thought you need to check whether codec work in master mode or slave mode ?",
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90dfaad8_c63b1def",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "This table is different from datasheet page 48 as 320 comes after 256. Could you please confirm ?",
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b6d4ad_458f397b",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "This is only used in slave mode. Don\u0027t you need to support master mode ?",
+      "range": {
+        "startLine": 217,
+        "startChar": 11,
+        "endLine": 217,
+        "endChar": 32
+      },
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bd8b527_df6e11b9",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "should use DSM_NORMAL_MODE",
+      "range": {
+        "startLine": 441,
+        "startChar": 28,
+        "endLine": 441,
+        "endChar": 29
+      },
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f650bcbf_6931640a",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "I am a bit confused why we want to do dsm_work here.\nAre you sure it will not conflict with the dsm request from mixer control ?",
+      "range": {
+        "startLine": 442,
+        "startChar": 3,
+        "endLine": 442,
+        "endChar": 16
+      },
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1e5e90_3357729b",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "not sure why you want to return dsm_mode.\nDon\u0027t you think returning an error code is better ?",
+      "range": {
+        "startLine": 829,
+        "startChar": 2,
+        "endLine": 829,
+        "endChar": 28
+      },
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d946a1c2_64307f65",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "Not sure why not return an error code or 0 on success.",
+      "range": {
+        "startLine": 859,
+        "startChar": 1,
+        "endLine": 859,
+        "endChar": 27
+      },
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5249480f_5ef8bbeb",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "What is the expected behavior when there is no device property ?",
+      "range": {
+        "startLine": 1001,
+        "startChar": 12,
+        "endLine": 1001,
+        "endChar": 13
+      },
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf8a9d2_8a7c5c7f",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "not sure what is default here",
+      "range": {
+        "startLine": 1010,
+        "startChar": 12,
+        "endLine": 1010,
+        "endChar": 13
+      },
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355d94eb_b2d5028c",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "what is the usage of uid ?",
+      "range": {
+        "startLine": 1013,
+        "startChar": 43,
+        "endLine": 1013,
+        "endChar": 53
+      },
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6153741e_9d2997f5",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "not sure what is default here",
+      "range": {
+        "startLine": 1020,
+        "startChar": 12,
+        "endLine": 1020,
+        "endChar": 13
+      },
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ff85d1_deeaca3a",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1038,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-04-13T16:54:20Z",
+      "side": 1,
+      "message": "based on previous experience, if fail to read ID, trying to read again can help",
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
