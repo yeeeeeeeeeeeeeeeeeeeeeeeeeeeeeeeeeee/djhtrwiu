@@ -77,6 +77,16 @@ config DMA_DIRECT_REMAP
 	bool
 	select DMA_REMAP
 
+config DMA_BOUNCED
+	bool "DMA Bounced"
+	depends on !HIGHMEM
+	select OF_RESERVED_MEM
+	help
+	  This enables the Bounced DMA which mitigates the lack of IOMMU.
+
+	  For more information see <kernel/dma/bounced.c>.
+	  If unsure, say "n".
+
 config DMA_CMA
 	bool "DMA Contiguous Memory Allocator"
 	depends on HAVE_DMA_CONTIGUOUS && CMA
