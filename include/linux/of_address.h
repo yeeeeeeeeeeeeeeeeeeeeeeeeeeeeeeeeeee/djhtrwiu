@@ -57,6 +57,7 @@ extern struct of_pci_range *of_pci_range_parser_one(
 					struct of_pci_range *range);
 extern int of_dma_get_range(struct device_node *np, u64 *dma_addr,
 				u64 *paddr, u64 *size);
+extern int of_dma_set_bounce_buffer(struct device *dev);
 extern bool of_dma_is_coherent(struct device_node *np);
 #else /* CONFIG_OF_ADDRESS */
 static inline void __iomem *of_io_request_and_map(struct device_node *device,
@@ -106,6 +107,11 @@ static inline struct of_pci_range *of_pci_range_parser_one(
 
 static inline int of_dma_get_range(struct device_node *np, u64 *dma_addr,
 				u64 *paddr, u64 *size)
+{
+	return -ENODEV;
+}
+
+static inline int of_dma_get_bounce_buffer(struct device *dev)
 {
 	return -ENODEV;
 }

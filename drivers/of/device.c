@@ -168,7 +168,13 @@ int of_dma_configure(struct device *dev, struct device_node *np, bool force_dma)
 
 	arch_setup_dma_ops(dev, dma_addr, size, iommu, coherent);
 
-	return 0;
+	if (!iommu) {
+		ret = of_dma_set_bounce_buffer(dev);
+		if (ret < 0)
+			dev_err(dev, "Can't get dma bounce buffer: %d\n", ret);
+	}
+
+	return ret;
 }
 EXPORT_SYMBOL_GPL(of_dma_configure);
 
