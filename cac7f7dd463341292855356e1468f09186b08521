@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3445f09_310f0a68",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-15T18:57:58Z",
+      "side": 1,
+      "message": "nit: If ret is not printed in dev_warn() for debug, we may do away with this variable.",
+      "range": {
+        "startLine": 286,
+        "startChar": 6,
+        "endLine": 286,
+        "endChar": 10
+      },
+      "revId": "cac7f7dd463341292855356e1468f09186b08521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5775bb84_2bb1bc29",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2020-04-15T18:57:58Z",
+      "side": 1,
+      "message": "From extcon_cros_ec_event() in drivers/extcon/extcon-usbc-cros-ec.c, I notice that NOTIFY_OK and NOTIFY_DONE are being used depending on whether this is an event that is targeted to this driver. You may want to see if this is something that we should pay attention.",
+      "range": {
+        "startLine": 290,
+        "startChar": 8,
+        "endLine": 290,
+        "endChar": 17
+      },
+      "revId": "cac7f7dd463341292855356e1468f09186b08521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
