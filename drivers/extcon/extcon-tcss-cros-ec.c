@@ -346,11 +346,57 @@ static void cros_ec_tcss_altmode_req(struct tcss_mux *mux_data, u8 *tcss_req)
 			PMC_IPC_ALTMODE_REQ_MODE_CABLE_GEN_SHIFT);
 }
 
-static bool cros_ec_tcss_port_connected(u8 port, void __iomem *status_reg)
+static void cros_ec_tcss_init_port_status(struct cros_ec_tcss_info *info,
+					  u8 port)
 {
-	void __iomem *reg = status_reg + (IOM_REG_LEN * port);
+	struct cros_ec_tcss_data *tcss_info = &info->tcss[port];
+	u8 activity_type, hpd_status;
+	struct tcss_mux *mux_info;
+	void __iomem *reg;
+	u32 status;
 
-	return !!(ioread32(reg) & IOM_PORT_STATUS_CONNECTED);
+	reg = info->iom_port_status +
+	      (IOM_REG_LEN * (tcss_info->usb3_port - 1));
+
+	status = ioread32(reg);
+	if (!(status & IOM_PORT_STATUS_CONNECTED))
+		return;
+
+	mux_info = &tcss_info->mux_info;
+
+	activity_type = (status & IOM_PORT_STATUS_ACTIVITY_TYPE_MASK) >>
+			IOM_PORT_STATUS_ACTIVITY_TYPE_SHIFT;
+
+	mux_info->dp = activity_type == IOM_PORT_STATUS_ACTIVITY_TYPE_DP ||
+		       activity_type == IOM_PORT_STATUS_ACTIVITY_TYPE_DP_MFD;
+	mux_info->usb = activity_type == IOM_PORT_STATUS_ACTIVITY_TYPE_USB;
+	mux_info->tbt = activity_type == IOM_PORT_STATUS_ACTIVITY_TYPE_TBT ||
+			activity_type ==
+			IOM_PORT_STATUS_ACTIVITY_TYPE_ALT_MODE_TBT_USB;
+	mux_info->usb4 = activity_type ==
+			 IOM_PORT_STATUS_ACTIVITY_TYPE_ALT_MODE_USB ||
+			 activity_type ==
+			 IOM_PORT_STATUS_ACTIVITY_TYPE_ALT_MODE_TBT_USB;
+	mux_info->ufp = !!(status & IOM_PORT_STATUS_UFP);
+
+	hpd_status = (status & IOM_PORT_STATUS_DHPD_HPD_STATUS_MASK) >>
+	       IOM_PORT_STATUS_DHPD_HPD_STATUS_SHIFT;
+
+	mux_info->hpd_lvl = (!(status & IOM_PORT_STATUS_DHPD_HPD_SOURCE_TBT)) &&
+			    hpd_status ==
+			    IOM_PORT_STATUS_DHPD_HPD_STATUS_ASSERT;
+
+	if (activity_type == IOM_PORT_STATUS_ACTIVITY_TYPE_SAFE_MODE)
+		tcss_info->conn_mode = PMC_IPC_SAFE_MODE;
+	else if (mux_info->dp || mux_info->tbt || mux_info->usb4)
+		tcss_info->conn_mode = PMC_IPC_ALT_MODE;
+	else if (mux_info->usb)
+		tcss_info->conn_mode = PMC_IPC_USB_MODE;
+	else
+		tcss_info->conn_mode = PMC_IPC_DISCONNECT_MODE;
+
+	dev_dbg(info->dev, "init Port=%d, Connection mode = %s\n", port,
+		cros_ec_conn_mode_to_string(tcss_info));
 }
 
 static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
@@ -361,26 +407,7 @@ static int cros_ec_tcss_req(struct cros_ec_tcss_info *info, int req_type,
 	struct device *dev = info->dev;
 	u32 write_size, tcss_res = 0;
 	u8 tcss_req[8] = { 0 };
-	bool connected;
 	int ret;
-
-	/*
-	 * Duplicate connect (e.g firmware does TCSS mux configuration during
-	 * boot with devices connected to Type-C ports and kernel tries to
-	 * configure again) and disconnect requests are not supported in
-	 * TCSS mux configuration by IOM. Hence, bail out on duplicate
-	 * requests with success.
-	 */
-	connected = cros_ec_tcss_port_connected(port, info->iom_port_status);
-	dev_dbg(info->dev, "port %u connected status %u\n", port, connected);
-
-	if (req_type == PMC_IPC_DIS_REQ_RES && !connected) {
-		dev_dbg(info->dev, "port %u already disconnected\n", port);
-		return 0;
-	} else if (req_type == PMC_IPC_CONN_REQ_RES && connected) {
-		dev_dbg(info->dev, "port %u already connected\n", port);
-		return 0;
-	}
 
 	tcss_req[0] = req_type | tcss_info->usb3_port << EC_USB3_PORT_SHIFT;
 
@@ -581,13 +608,41 @@ static int cros_ec_tcss_remove(struct platform_device *pdev)
 	return 0;
 }
 
+static int cros_ec_tcss_initial_detect(struct cros_ec_tcss_info *info)
+{
+	struct device *dev = info->dev;
+	int ret;
+	u8 i;
+
+	mutex_lock(&info->lock);
+	/* Perform initial detection */
+	for (i = 0; i < info->num_ports; i++) {
+		ret = cros_ec_pd_get_port_info(info, i);
+		if (ret < 0) {
+			dev_err(dev, "failed getting USB port info! ret = %d\n",
+				ret);
+			goto err;
+		}
+
+		cros_ec_tcss_init_port_status(info, i);
+
+		ret = cros_ec_tcss_detect_cable(info, i);
+		if (ret < 0) {
+			dev_err(dev, "port %u init cable detect failed\n", i);
+			goto err;
+		}
+	}
+err:
+	mutex_unlock(&info->lock);
+	return ret;
+}
+
 static int cros_ec_tcss_probe(struct platform_device *pdev)
 {
 	struct cros_ec_tcss_info *info;
 	struct cros_ec_device *ec;
 	struct device *dev;
 	int ret;
-	u8 i;
 
 	if (!pdev || !pdev->dev.parent)
 		return -ENODEV;
@@ -641,28 +696,13 @@ static int cros_ec_tcss_probe(struct platform_device *pdev)
 		goto iom_iounmap;
 	}
 
-	mutex_lock(&info->lock);
-	/* Perform initial detection */
-	for (i = 0; i < info->num_ports; i++) {
-		ret = cros_ec_pd_get_port_info(info, i);
-		if (ret < 0) {
-			dev_err(dev, "failed getting USB port info! ret = %d\n",
-				ret);
-			goto remove_tcss;
-		}
-
-		ret = cros_ec_tcss_detect_cable(info, i);
-		if (ret < 0) {
-			dev_err(dev, "failed to detect initial cable state\n");
-			goto remove_tcss;
-		}
-	}
-	mutex_unlock(&info->lock);
+	ret = cros_ec_tcss_initial_detect(info);
+	if (ret < 0)
+		goto remove_tcss;
 
 	return 0;
 
 remove_tcss:
-	mutex_unlock(&info->lock);
 	cros_usbpd_unregister_notify(&info->notifier);
 	cancel_work_sync(&info->bh_work);
 iom_iounmap:
@@ -678,18 +718,10 @@ static int cros_ec_tcss_resume(struct device *dev)
 {
 	struct cros_ec_tcss_info *info = dev_get_drvdata(dev);
 	int ret;
-	u8 i;
 
-	mutex_lock(&info->lock);
-	for (i = 0; i < info->num_ports; i++) {
-		ret = cros_ec_tcss_detect_cable(info, i);
-		if (ret < 0) {
-			dev_err(dev, "cable detection failed on resume\n");
-			mutex_unlock(&info->lock);
-			return ret;
-		}
-	}
-	mutex_unlock(&info->lock);
+	ret = cros_ec_tcss_initial_detect(info);
+	if (ret < 0)
+		return ret;
 
 	return 0;
 }
