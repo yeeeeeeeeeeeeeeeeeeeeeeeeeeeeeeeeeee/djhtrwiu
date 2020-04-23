@@ -129,6 +129,11 @@ struct mtk_mdp_variant {
 	u16				v_scale_down_max;
 };
 
+struct mtk_mdp_comp_rec {
+	struct list_head node;
+        struct mtk_mdp_comp *comp;
+};
+
 /**
  * struct mtk_mdp_dev - abstraction for image processor entity
  * @lock:	the mutex protecting this data structure
@@ -154,7 +159,8 @@ struct mtk_mdp_dev {
 	struct platform_device		*pdev;
 	struct mtk_mdp_variant		*variant;
 	u16				id;
-	struct mtk_mdp_comp		*comp[MTK_MDP_COMP_ID_MAX];
+	//struct mtk_mdp_comp		*comp[MTK_MDP_COMP_ID_MAX];
+	struct list_head		comp_rec_list;
 	struct v4l2_m2m_dev		*m2m_dev;
 	struct list_head		ctx_list;
 	struct video_device		*vdev;
@@ -222,8 +228,11 @@ struct mtk_mdp_ctx {
 extern int mtk_mdp_dbg_level;
 
 extern int mtk_mdp_register_component(struct mtk_mdp_dev *mdp,
-				       struct mtk_mdp_comp *comp,
-				       int comp_id);
+				      struct mtk_mdp_comp *comp,
+				      int comp_id);
+
+int mtk_mdp_unregister_component(struct mtk_mdp_dev *mdp,
+				 struct mtk_mdp_comp *comp);
 
 #if defined(DEBUG)
 

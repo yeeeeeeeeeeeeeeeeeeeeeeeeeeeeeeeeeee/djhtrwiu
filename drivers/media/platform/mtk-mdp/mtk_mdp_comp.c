@@ -200,6 +200,7 @@ static int mtk_mdp_comp_bind(struct device *dev, struct device *master,
 		dev_err(dev, "could not init mdp component\n");
 		return status;
 	}
+	dev_set_drvdata(dev, comp);
 
 	status = mtk_mdp_register_component(mdp, comp, comp_id);
 	if (status) {
@@ -216,8 +217,18 @@ static int mtk_mdp_comp_bind(struct device *dev, struct device *master,
 static void mtk_mdp_comp_unbind(struct device *dev, struct device *master,
 			   void *data)
 {
+	struct mtk_mdp_comp *comp;
+	struct mtk_mdp_dev *mdp;
+	int status;
+
 	dev_info(dev, "%s()\n", __func__);
+	mdp = data;
+	comp = dev_get_drvdata(dev);
 	pm_runtime_disable(dev);
+	status = mtk_mdp_unregister_component(mdp, comp);
+	if (status)
+		dev_err(dev, "error unregistering component: %d\n", status);
+	mtk_mdp_comp_deinit(dev, comp);
 }
 
 static const struct component_ops mtk_mdp_component_ops = {
