@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7bc42624_58f1456c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1310296
+      },
+      "writtenOn": "2020-04-23T09:13:41Z",
+      "side": 1,
+      "message": "this is new device, and upstreaming is working on, meanwhile, We want to nightfury is working though.",
+      "parentUuid": "2fdf9310_bbf66b2d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "8b5a604b40e67c39479534193b13a2739f2a422d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f879742_fcde7702",
         "filename": "sound/soc/codecs/max98390.c",
         "patchSetId": 2
