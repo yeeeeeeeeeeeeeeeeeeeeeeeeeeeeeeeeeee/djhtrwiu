@@ -987,6 +987,9 @@
 			power-domains = <&scpsys MT8173_POWER_DOMAIN_MM>;
 			iommus = <&iommu M4U_PORT_MDP_RDMA0>;
 			mediatek,vpu = <&vpu>;
+			mediatek,mdp-comps = <&mdp_rdma1 &mdp_rsz0 &mdp_rsz1
+					      &mdp_rsz2 &mdp_wdma0 &mdp_wrot0
+					      &mdp_wrot1>;
 		};
 
 		mdp_rdma1: rdma@14002000 {

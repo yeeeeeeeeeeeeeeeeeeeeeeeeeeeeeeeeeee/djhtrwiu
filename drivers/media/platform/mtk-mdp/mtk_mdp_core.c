@@ -151,8 +151,7 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 {
 	struct mtk_mdp_dev *mdp;
 	struct device *dev = &pdev->dev;
-	struct device_node *node, *parent;
-	int i, ret = 0;
+	int i, num_comps, ret = 0;
 	struct component_match *match = NULL;
 
 	mdp = devm_kzalloc(dev, sizeof(*mdp), GFP_KERNEL);
@@ -167,41 +166,27 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	mutex_init(&mdp->lock);
 	mutex_init(&mdp->vpulock);
 
-	/* Old dts had the components as child nodes */
-	node = of_get_next_child(dev->of_node, NULL);
-	if (node) {
-		of_node_put(node);
-		parent = dev->of_node;
-		dev_warn(dev, "device tree is out of date\n");
-	} else {
-		parent = dev->of_node->parent;
-	}
-
 	/* Iterate over sibling MDP function blocks */
-	i = 0;
-	for_each_child_of_node(parent, node) {
-		struct platform_device *pdev;
+	num_comps = of_count_phandle_with_args(dev->of_node,
+					       "mediatek,mdp-comps", NULL);
+	if (num_comps < 0)
+		return num_comps;
 
-		pdev = of_find_device_by_node(node);
-		if (!pdev) {
-			dev_warn(dev, "Unable to find comp device %s\n",
-				 node->full_name);
+	for (i = 0; i < num_comps; i++) {
+		struct device_node *compnode;
+
+		compnode = of_parse_phandle(dev->of_node, "mediatek,mdp-comps", i);
+		if (!compnode)
+			return -EINVAL;
+
+		if (!of_device_is_available(compnode)) {
+			of_node_put(compnode);
 			continue;
 		}
 
-		if (!of_match_node(mtk_mdp_comp_dt_ids, node)) {
-			continue;
-		}
-
-		if (!of_device_is_available(node)) {
-			continue;
-		}
-
-		if (&pdev->dev != dev) {
-			dev_dbg(dev, "adding match %d for: %pOF\n", i++, node);
-			component_match_add_release(dev, &match, release_of,
-						    compare_of, of_node_get(node));
-		}
+		dev_dbg(dev, "adding match %d for: %pOF\n", i++, compnode);
+		component_match_add_release(dev, &match, release_of,
+					    compare_of, compnode);
 	}
 
 	mdp->job_wq = create_singlethread_workqueue(MTK_MDP_MODULE_NAME);
