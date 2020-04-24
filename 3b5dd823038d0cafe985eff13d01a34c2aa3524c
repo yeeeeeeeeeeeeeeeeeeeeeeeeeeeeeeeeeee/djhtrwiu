@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae9aff48_3c6047a0",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2020-04-24T04:08:29Z",
+      "side": 1,
+      "message": "Would need to set \u0026max98390-\u003eambient_temp_value to 0 before regmap_bulk_read.",
+      "range": {
+        "startLine": 616,
+        "startChar": 13,
+        "endLine": 616,
+        "endChar": 31
+      },
+      "revId": "3b5dd823038d0cafe985eff13d01a34c2aa3524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "869a186b_8a6ee25e",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2020-04-24T04:08:29Z",
+      "side": 1,
+      "message": "Would need to set \u0026max98390-\u003ethermal_limit_threshold_value to 0 before regmap_bulk_read.",
+      "revId": "3b5dd823038d0cafe985eff13d01a34c2aa3524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
