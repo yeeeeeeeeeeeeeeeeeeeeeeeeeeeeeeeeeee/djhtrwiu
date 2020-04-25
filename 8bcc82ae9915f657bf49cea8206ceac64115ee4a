@@ -70,6 +70,30 @@
       "revId": "8bcc82ae9915f657bf49cea8206ceac64115ee4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4af36ab_f2e6047a",
+        "filename": "drivers/usb/mausb_host/Makefile",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-04-25T15:00:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8184a928_26891476",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "8bcc82ae9915f657bf49cea8206ceac64115ee4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
