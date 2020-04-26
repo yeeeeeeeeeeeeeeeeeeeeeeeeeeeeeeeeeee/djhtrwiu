@@ -55,6 +55,10 @@
 #define MT8183_RDMA1_SOUT_DSI0				0x1
 
 #define MT8192_MMSYS_OVL_MOUT_EN		0xf04
+#define DISP_OVL0_GO_BLEND				BIT(0)
+#define DISP_OVL0_GO_BG					BIT(1)
+#define DISP_OVL0_2L_GO_BLEND				BIT(2)
+#define DISP_OVL0_2L_GO_BG				BIT(3)
 #define MT8192_DISP_OVL0_2L_MOUT_EN		0xf18
 #define MT8192_DISP_OVL0_MOUT_EN		0xf1c
 #define OVL0_MOUT_EN_DISP_RDMA0				BIT(0)
@@ -93,7 +97,8 @@
 #define MT8192_MUTEX_MOD_DISP_CCORR0		5
 #define MT8192_MUTEX_MOD_DISP_AAL0		6
 #define MT8192_MUTEX_MOD_DISP_GAMMA0		7
-#define MT8192_MUTEX_MOD_DISP_DITHER0		8
+#define MT8192_MUTEX_MOD_DISP_POSTMASK0		8
+#define MT8192_MUTEX_MOD_DISP_DITHER0		9
 #define MT8192_MUTEX_MOD_DISP_OVL2_2L		16
 #define MT8192_MUTEX_MOD_DISP_RDMA4		17
 
@@ -332,6 +337,7 @@ static const unsigned int mt8192_mutex_mod[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_COLOR0] = MT8192_MUTEX_MOD_DISP_COLOR0,
 	[DDP_COMPONENT_DITHER] = MT8192_MUTEX_MOD_DISP_DITHER0,
 	[DDP_COMPONENT_GAMMA] = MT8192_MUTEX_MOD_DISP_GAMMA0,
+	[DDP_COMPONENT_POSTMASK0] = MT8192_MUTEX_MOD_DISP_POSTMASK0,
 	[DDP_COMPONENT_OVL0] = MT8192_MUTEX_MOD_DISP_OVL0,
 	[DDP_COMPONENT_OVL_2L0] = MT8192_MUTEX_MOD_DISP_OVL0_2L,
 	[DDP_COMPONENT_OVL_2L2] = MT8192_MUTEX_MOD_DISP_OVL2_2L,
@@ -498,29 +504,30 @@ static unsigned int mtk_ddp_mout_en(const struct mtk_mmsys_reg_data *data,
 	return value;
 }
 
-static void mtk_mmsys_ovl_mout_en(void __iomem *config_regs,
-				  const struct mtk_mmsys_reg_data *data,
-				  enum mtk_ddp_comp_id cur,
-				  enum mtk_ddp_comp_id next)
+static int mtk_mmsys_ovl_mout_en(const struct mtk_mmsys_reg_data *data,
+				 enum mtk_ddp_comp_id cur,
+				 enum mtk_ddp_comp_id next,
+				 unsigned int *addr)
 {
-	u32 value = 0;
-	u32 addr = data->mmsys_ovl_con;
+	int value = -1;
 
-	if (!addr)
-		return;
+	*addr = data->mmsys_ovl_con;
 
-	value = readl_relaxed(config_regs + addr);
+	if (!*addr)
+		return value;
 
 	if (cur == DDP_COMPONENT_OVL0 && next == DDP_COMPONENT_OVL_2L0)
-		value |= 2;
+		value = DISP_OVL0_GO_BG;
 	else if (cur == DDP_COMPONENT_OVL_2L0 && next == DDP_COMPONENT_OVL0)
-		value |= (2 << 2);
+		value = DISP_OVL0_2L_GO_BG;
 	else if (cur == DDP_COMPONENT_OVL0)
-		value |= 1;
+		value = DISP_OVL0_GO_BLEND;
 	else if (cur == DDP_COMPONENT_OVL_2L0)
-		value |= (1 << 2);
+		value = DISP_OVL0_2L_GO_BLEND;
+	else
+		value = -1;
 
-	writel_relaxed(value, config_regs + addr);
+	return value;
 }
 
 
@@ -675,7 +682,10 @@ void mtk_ddp_add_comp_to_path(void __iomem *config_regs,
 			      enum mtk_ddp_comp_id cur,
 			      enum mtk_ddp_comp_id next)
 {
-	unsigned int addr, value, reg;
+	unsigned int addr, reg;
+	int value;
+
+	pr_info("%s connect %d->%d\n", __func__, cur, next);
 
 	value = mtk_ddp_mout_en(reg_data, cur, next, &addr);
 	if (value) {
@@ -693,7 +703,11 @@ void mtk_ddp_add_comp_to_path(void __iomem *config_regs,
 		writel_relaxed(reg, config_regs + addr);
 	}
 
-	mtk_mmsys_ovl_mout_en(config_regs, reg_data, cur, next);
+	value = mtk_mmsys_ovl_mout_en(reg_data, cur, next, &addr);
+	if (value >= 0) {
+		reg = readl_relaxed(config_regs + addr) | value;
+		writel_relaxed(reg, config_regs + addr);
+	}
 }
 
 void mtk_ddp_remove_comp_from_path(void __iomem *config_regs,
