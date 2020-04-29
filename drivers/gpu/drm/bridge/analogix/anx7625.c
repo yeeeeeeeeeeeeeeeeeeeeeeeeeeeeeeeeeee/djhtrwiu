@@ -1622,11 +1622,17 @@ static void anx7625_bridge_detach(struct drm_bridge *bridge)
 		drm_connector_unregister(&ctx->connector);
 }
 
-static int anx7625_bridge_attach(struct drm_bridge *bridge)
+static int anx7625_bridge_attach(struct drm_bridge *bridge,
+				 enum drm_bridge_attach_flags flags)
 {
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
 	int err;
 	struct device *dev = &ctx->client->dev;
+
+	if (flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR) {
+		DRM_ERROR("Fix bridge driver to make connector optional!");
+		return -EINVAL;
+	}
 
 	DRM_DEV_DEBUG_DRIVER(dev, "drm attach\n");
 	if (!bridge->encoder) {
