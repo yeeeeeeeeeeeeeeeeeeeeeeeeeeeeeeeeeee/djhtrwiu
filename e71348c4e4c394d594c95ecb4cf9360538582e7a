@@ -1,0 +1,475 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "803d21b9_3ea5801f",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "i am wondering if you don\u0027t need this variable\n\nthe function gets `params`",
+      "range": {
+        "startLine": 260,
+        "startChar": 47,
+        "endLine": 260,
+        "endChar": 65
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2b96904_3e3a8310",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "review the usage of max98390-\u003ech_size\n\ncouldn\u0027t you inline `snd_pcm_format_width(params_format(params));` in max98390_set_clock()?",
+      "range": {
+        "startLine": 326,
+        "startChar": 1,
+        "endLine": 326,
+        "endChar": 65
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dfaf56e_0d6f9f4a",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "either:\n- move to the top of the file (after include)\n- move to exactly point before using them",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 453,
+        "endChar": 51
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ac115f_7a92e854",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "remove the array\n\nsee how other codec drivers declare SOC_ENUM_SINGLE",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 2
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf748e60_7baf83a5",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "this block looks weird: if first regmap_read failed but second one success\n\nremove ret; suppose regmap_read() always success; return 0",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 632,
+        "endChar": 12
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b68caa9_c85d4f15",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "remove the array, use a specific name",
+      "range": {
+        "startLine": 661,
+        "startChar": 22,
+        "endLine": 661,
+        "endChar": 38
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e570b537_08e41609",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "would be better if you can leave a comment for this magic sleep",
+      "range": {
+        "startLine": 768,
+        "startChar": 1,
+        "endLine": 768,
+        "endChar": 12
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccbe4e17_a21e3ff5",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "you don\u0027t need this, max98390 is kzalloc()",
+      "range": {
+        "startLine": 771,
+        "startChar": 1,
+        "endLine": 771,
+        "endChar": 24
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d34abc3c_8d34c8fe",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "in the case, insert a blank line after",
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e4cf2ce_852aaaf3",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "2 choices:\n- use goto at line 778\n- return 0 here",
+      "range": {
+        "startLine": 792,
+        "startChar": 8,
+        "endLine": 792,
+        "endChar": 11
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c11b45f_a58f9d4c",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "remove a blank line",
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "734f2173_e9e3f215",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "you don\u0027t need this\n\nno other usage of max98390-\u003ecomponent",
+      "range": {
+        "startLine": 840,
+        "startChar": 1,
+        "endLine": 840,
+        "endChar": 33
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89cb55da_2e07b193",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "i would like to call the function to something similar to \"max98390_dsm_init\"",
+      "range": {
+        "startLine": 844,
+        "startChar": 1,
+        "endLine": 844,
+        "endChar": 26
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213a501f_4fa5b630",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "fix the indent, either:\n- align\n- 2 tabs at second line",
+      "range": {
+        "startLine": 956,
+        "startChar": 0,
+        "endLine": 958,
+        "endChar": 33
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c39d7e71_c5f26808",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "nit: looks like your latest patchset reverted the {}  { } changes",
+      "range": {
+        "startLine": 1018,
+        "startChar": 0,
+        "endLine": 1034,
+        "endChar": 4
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da384193_bced784c",
+        "filename": "sound/soc/codecs/max98390.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "nit: space instead of tab",
+      "range": {
+        "startLine": 132,
+        "startChar": 7,
+        "endLine": 132,
+        "endChar": 8
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "151e33da_8fb3bc73",
+        "filename": "sound/soc/codecs/max98390.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "dsm_flag is either 0 or 1 now\n\nthe enum is not required anymore",
+      "range": {
+        "startLine": 672,
+        "startChar": 0,
+        "endLine": 676,
+        "endChar": 2
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ed6429a_75d8c854",
+        "filename": "sound/soc/codecs/max98390.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "can be removed",
+      "range": {
+        "startLine": 680,
+        "startChar": 27,
+        "endLine": 680,
+        "endChar": 36
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c04d98_43b8b361",
+        "filename": "sound/soc/codecs/max98390.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 681,
+        "startChar": 20,
+        "endLine": 681,
+        "endChar": 28
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb00a86c_32f414be",
+        "filename": "sound/soc/codecs/max98390.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 684,
+        "startChar": 14,
+        "endLine": 684,
+        "endChar": 22
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfcd51f9_b05cfcbe",
+        "filename": "sound/soc/codecs/max98390.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-04-29T03:30:37Z",
+      "side": 1,
+      "message": "remove them if used",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 692,
+        "endChar": 33
+      },
+      "revId": "e71348c4e4c394d594c95ecb4cf9360538582e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
