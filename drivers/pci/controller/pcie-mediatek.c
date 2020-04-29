@@ -13,6 +13,7 @@
 #include <linux/irq.h>
 #include <linux/irqchip/chained_irq.h>
 #include <linux/irqdomain.h>
+#include <linux/interrupt.h>
 #include <linux/kernel.h>
 #include <linux/msi.h>
 #include <linux/module.h>
@@ -79,6 +80,7 @@
 #define PCIE_INT_MASK		0x420
 #define INTX_MASK		GENMASK(19, 16)
 #define INTX_SHIFT		16
+#define INTX_NUM		4
 #define PCIE_INT_STATUS		0x424
 #define MSI_STATUS		BIT(23)
 #define PCIE_IMSI_STATUS	0x42c
@@ -137,13 +139,144 @@
 #define PCIE_LINK_STATUS_V2	0x804
 #define PCIE_PORT_LINKUP_V2	BIT(10)
 
+/* PCIe V3 CfgWr/CfgRd registers */
+#define PCIE_CFGNUM			0x140
+#define CFG_DEVFN(devfn)	((devfn) & GENMASK(7, 0))
+#define CFG_BUS(busno)		(((busno) << 8) & GENMASK(15, 8))
+#define CFG_BYTE_EN			GENMASK(19, 16)
+#define CFG_FORCE_BYTE_EN	0
+
+#define CFG_HEADER(devfn, busno) \
+	(CFG_DEVFN(devfn) | CFG_BUS(busno) | CFG_BYTE_EN | CFG_FORCE_BYTE_EN)
+
+/* PCI Interrupt registers */
+#define PCIE_INT_MASK_V3	0x180
+#define MSI_MASK_V3			BIT(8)
+#define L2_ENTRY_WAKE_MASK_V3	BIT(23)
+#define INTA_MASK_V3		BIT(24)
+#define INTB_MASK_V3		BIT(25)
+#define INTC_MASK_V3		BIT(26)
+#define	INTD_MASK_V3		BIT(27)
+#define INTX_MASK_V3		(INTA_MASK_V3 | \
+				INTB_MASK_V3 | INTC_MASK_V3 | INTD_MASK_V3)
+#define MTK_PCIE_INTX_SHIFT_V3	24
+#define LTR_HP_EVENT_MASK_V3	BIT(28)
+#define PM_EVENT_MASK_V3	BIT(30)
+
+#define PCIE_INT_STATUS_V3	0x184
+#define MSI_STATUS_V3		BIT(8)
+#define L2_ENTRY_WAKE_STATUS_V3	BIT(23)
+#define INTA_STATUS_V3		BIT(24)
+#define INTB_STATUS_V3		BIT(25)
+#define INTC_STATUS_V3		BIT(26)
+#define INTD_STATUS_V3		BIT(27)
+#define LTR_HP_EVENT_STATUS_V3	BIT(28)
+#define AER_EVENT_STATUS_V3	BIT(29)
+#define PM_EVENT_STATUS_V3	BIT(30)
+
+/* PCI settings */
+#define PCIE_IF_TIMEOUT		0x344
+#define PTX_TIMEOUT_DISABLE	BIT(7)
+#define PCIE_MISC_CTRL		0x348
+#define PCIE_SETTING		0x80
+#define PCIE_RC_MODE		BIT(0)
+
+/* PCI MAC registers */
+#define PCIE_IDS2			0x9c
+#define PCI_CLASS(class)	(class << 8)
+#define PCIE_IREG_PEX_SPC	0xd4
+#define SLOT_REG_IMPL		BIT(12)
+#define PCIE_PEX_LINK		0xc8
+#define ASPM_L1_TIMER_RECOUNT	BIT(21)
+#define PCIE_RST_CTRL_V3	0x148
+#define PCIE_MAC_RSTB_V3	BIT(0)
+#define PCIE_PHY_RSTB_V3	BIT(1)
+#define PCIE_BRG_RSTB_V3	BIT(2)
+#define PCIE_PE_RSTB_V3		BIT(3)
+
+#define PCIE_ICMD_PM		0x198
+#define Turn_Off_Link		BIT(4)
+
+#define PCIE_LINK_STATUS_V3	0x150
+#define PCIE_PORT_LINKUP_V3	BIT(4)
+
+#define PCIE_DATA_LINK_STATUS_V3	0x154
+#define PCIE_DATA_LINKUP_V3	BIT(8)
+
+#define PCIE_INT_STATUS_V3	0x184
+#define MSI_GRP_STATUS(x)	BIT(8 + (x))
+
+#define PCIE_MSI_GRP_EN		0x190
+#define MSI_GRP_ENABLE(x)	BIT(x)
+
+#define PCIE_MSI_ADDR_GRP(x)	(0xC00 + 0x10 * (x))
+#define PCIE_MSI_STATUS_GRP(x)	(0xC04 + 0x10 * (x))
+#define PCIE_MSI_ENABLE_GRP(x)	(0xC08 + 0x10 * (x))
+
+#define MSI_ENABLE		0x190
+#define MSI_VECTOR		0xC00
+#define MSI_VECTOR_MASK		(~0x3fff)
+#define IMSI_STATUS		0xC04
+#define MSI_INT_MASK	0xC08
+#define MSI_IRQS		32
+#define PCIE_PORT_MSI_BIT	32
+#define MAX_MSI_IRQS	(MSI_IRQS + 1)
+#define INTX_IRQ_NUM	5
+
+#define AXI_SLV0_T0_BASE	0x800
+#define AXI_SLV0_T0_PAR_SRC_LSB	(AXI_SLV0_T0_BASE + 0x00)
+#define AXI_SLV0_T0_SRC_MSB	(AXI_SLV0_T0_BASE + 0x04)
+#define AXI_SLV0_T0_TRSL_LSB	(AXI_SLV0_T0_BASE + 0x08)
+#define AXI_SLV0_T0_TRSL_MSB	(AXI_SLV0_T0_BASE + 0x0c)
+#define AXI_SLV0_T0_TRSL_PAR	(AXI_SLV0_T0_BASE + 0x10)
+#define ATR_IMPL		BIT(0)
+
+#define AXI_SLV0_T1_BASE	0x820
+#define AXI_SLV0_T1_PAR_SRC_LSB	(AXI_SLV0_T1_BASE + 0x00)
+#define AXI_SLV0_T1_SRC_MSB		(AXI_SLV0_T1_BASE + 0x04)
+#define AXI_SLV0_T1_TRSL_LSB	(AXI_SLV0_T1_BASE + 0x08)
+#define AXI_SLV0_T1_TRSL_MSB	(AXI_SLV0_T1_BASE + 0x0c)
+#define AXI_SLV0_T1_TRSL_PAR	(AXI_SLV0_T1_BASE + 0x10)
+
+#define ATR_SIZE(size)		((size & 0x3f) << 1)
+#define ATR_SRC_ADDR_L(base)	(base & GENMASK(31, 12))
+#define ATR_ID(id)		(id & 0xf)
+#define ATR_PARAM(param)	((param & 0xfff) << 16)
+
+#define CFG_OFFSET_ADDR		0x1000
+
+#define PCI_VENDOR_ID_MEDIATEK	0x14c3
+
 struct mtk_pcie_port;
+
+/**
+ * struct mtk_pcie_irq_info - interrupts related register information
+ * @int_status: interrupt status register
+ * @int_mask: interrupt mask register
+ * @msi_status: MSI status register
+ * @msi_addr: MSI address register
+ * @intx_shift: INTx offset bit on interrupt status register
+ * @msi_mask_bit: MSI mask bit on interrupt mask register
+ * @intx_mask_bit: INTx mask bit on interrupt mask register
+ * @enable_msi_group: pointer to MSI group select functions
+ */
+struct mtk_pcie_irq_info {
+	u32 int_status;
+	u32 int_mask;
+	u32 msi_status;
+	u32 msi_addr;
+	int intx_shift;
+	int msi_mask_bit;
+	int intx_mask_bit;
+	void (*enable_msi_group)(struct mtk_pcie_port *port, int group);
+};
 
 /**
  * struct mtk_pcie_soc - differentiate between host generations
  * @need_fix_class_id: whether this host's class ID needed to be fixed or not
  * @need_fix_device_id: whether this host's device ID needed to be fixed or not
  * @device_id: device ID which this host need to be fixed
+ * @pm_support: whether the host's MTCMOS will be off when suspend
  * @ops: pointer to configuration access functions
  * @startup: pointer to controller setting functions
  * @setup_irq: pointer to initialize IRQ functions
@@ -152,9 +285,11 @@ struct mtk_pcie_soc {
 	bool need_fix_class_id;
 	bool need_fix_device_id;
 	unsigned int device_id;
+	bool pm_support;
 	struct pci_ops *ops;
 	int (*startup)(struct mtk_pcie_port *port);
 	int (*setup_irq)(struct mtk_pcie_port *port, struct device_node *node);
+	struct mtk_pcie_irq_info *irq_info;
 };
 
 /**
@@ -172,6 +307,7 @@ struct mtk_pcie_soc {
  * @obff_ck: pointer to OBFF functional block operating clock
  * @pipe_ck: pointer to LTSSM and PHY/MAC layer operating clock
  * @phy: pointer to PHY control block
+ * @lane: lane count
  * @slot: port slot
  * @irq: GIC irq
  * @irq_domain: legacy INTx IRQ domain
@@ -192,6 +328,7 @@ struct mtk_pcie_port {
 	struct clk *obff_ck;
 	struct clk *pipe_ck;
 	struct phy *phy;
+	u32 lane;
 	u32 slot;
 	int irq;
 	struct irq_domain *irq_domain;
@@ -206,20 +343,29 @@ struct mtk_pcie_port {
  * @dev: pointer to PCIe device
  * @base: IO mapped register base
  * @free_ck: free-run reference clock
+ * @io: IO resource
+ * @pio: PIO resource
  * @mem: non-prefetchable memory resource
+ * @busn: bus range
+ * @offset: IO / Memory offset
  * @ports: pointer to PCIe port information
  * @soc: pointer to SoC-dependent operations
- * @busnr: root bus number
  */
 struct mtk_pcie {
 	struct device *dev;
 	void __iomem *base;
 	struct clk *free_ck;
 
+	struct resource io;
+	struct resource pio;
 	struct resource mem;
+	struct resource busn;
+	struct {
+		resource_size_t mem;
+		resource_size_t io;
+	} offset;
 	struct list_head ports;
 	const struct mtk_pcie_soc *soc;
-	unsigned int busnr;
 };
 
 static void mtk_pcie_subsys_powerdown(struct mtk_pcie *pcie)
@@ -228,8 +374,10 @@ static void mtk_pcie_subsys_powerdown(struct mtk_pcie *pcie)
 
 	clk_disable_unprepare(pcie->free_ck);
 
-	pm_runtime_put_sync(dev);
-	pm_runtime_disable(dev);
+	if (dev->pm_domain) {
+		pm_runtime_put_sync(dev);
+		pm_runtime_disable(dev);
+	}
 }
 
 static void mtk_pcie_port_free(struct mtk_pcie_port *port)
@@ -339,20 +487,22 @@ static struct mtk_pcie_port *mtk_pcie_find_port(struct pci_bus *bus,
 	struct mtk_pcie *pcie = bus->sysdata;
 	struct mtk_pcie_port *port;
 	struct pci_dev *dev = NULL;
+	struct pci_bus *pbus;
 
-	/*
-	 * Walk the bus hierarchy to get the devfn value
-	 * of the port in the root bus.
-	 */
-	while (bus && bus->number) {
-		dev = bus->self;
-		bus = dev->bus;
-		devfn = dev->devfn;
-	}
-
-	list_for_each_entry(port, &pcie->ports, list)
-		if (port->slot == PCI_SLOT(devfn))
+	list_for_each_entry(port, &pcie->ports, list) {
+		if (bus->number == 0 && port->slot == PCI_SLOT(devfn)) {
 			return port;
+		} else if (bus->number != 0) {
+			pbus = bus;
+			do {
+				dev = pbus->self;
+				if (port->slot == PCI_SLOT(dev->devfn))
+					return port;
+
+				pbus = dev->bus;
+			} while (dev->bus->number != 0);
+		}
+	}
 
 	return NULL;
 }
@@ -398,10 +548,11 @@ static struct pci_ops mtk_pcie_ops_v2 = {
 static void mtk_compose_msi_msg(struct irq_data *data, struct msi_msg *msg)
 {
 	struct mtk_pcie_port *port = irq_data_get_irq_chip_data(data);
+	struct mtk_pcie_irq_info *irq_info = port->pcie->soc->irq_info;
 	phys_addr_t addr;
 
 	/* MT2712/MT7622 only support 32-bit MSI addresses */
-	addr = virt_to_phys(port->base + PCIE_MSI_VECTOR);
+	addr = readl(port->base + irq_info->msi_addr);
 	msg->address_hi = 0;
 	msg->address_lo = lower_32_bits(addr);
 
@@ -414,15 +565,16 @@ static void mtk_compose_msi_msg(struct irq_data *data, struct msi_msg *msg)
 static int mtk_msi_set_affinity(struct irq_data *irq_data,
 				const struct cpumask *mask, bool force)
 {
-	 return -EINVAL;
+	return -EINVAL;
 }
 
 static void mtk_msi_ack_irq(struct irq_data *data)
 {
 	struct mtk_pcie_port *port = irq_data_get_irq_chip_data(data);
+	struct mtk_pcie_irq_info *irq_info = port->pcie->soc->irq_info;
 	u32 hwirq = data->hwirq;
 
-	writel(1 << hwirq, port->base + PCIE_IMSI_STATUS);
+	writel(1 << hwirq, port->base + irq_info->msi_status);
 }
 
 static struct irq_chip mtk_msi_bottom_irq_chip = {
@@ -432,8 +584,9 @@ static struct irq_chip mtk_msi_bottom_irq_chip = {
 	.irq_ack		= mtk_msi_ack_irq,
 };
 
-static int mtk_pcie_irq_domain_alloc(struct irq_domain *domain, unsigned int virq,
-				     unsigned int nr_irqs, void *args)
+static int mtk_pcie_irq_domain_alloc(struct irq_domain *domain,
+				     unsigned int virq, unsigned int nr_irqs,
+				     void *args)
 {
 	struct mtk_pcie_port *port = domain->host_data;
 	unsigned long bit;
@@ -497,10 +650,11 @@ static struct msi_domain_info mtk_msi_domain_info = {
 
 static int mtk_pcie_allocate_msi_domains(struct mtk_pcie_port *port)
 {
-	struct fwnode_handle *fwnode = of_node_to_fwnode(port->pcie->dev->of_node);
+	struct fwnode_handle *fwnode;
 
 	mutex_init(&port->lock);
 
+	fwnode = of_node_to_fwnode(port->pcie->dev->of_node);
 	port->inner_domain = irq_domain_create_linear(fwnode, MTK_MSI_IRQS_NUM,
 						      &msi_domain_ops, port);
 	if (!port->inner_domain) {
@@ -508,7 +662,8 @@ static int mtk_pcie_allocate_msi_domains(struct mtk_pcie_port *port)
 		return -ENOMEM;
 	}
 
-	port->msi_domain = pci_msi_create_irq_domain(fwnode, &mtk_msi_domain_info,
+	port->msi_domain = pci_msi_create_irq_domain(fwnode,
+						     &mtk_msi_domain_info,
 						     port->inner_domain);
 	if (!port->msi_domain) {
 		dev_err(port->pcie->dev, "failed to create MSI domain\n");
@@ -523,19 +678,27 @@ static void mtk_pcie_enable_msi(struct mtk_pcie_port *port)
 {
 	u32 val;
 	phys_addr_t msg_addr;
+	struct mtk_pcie_irq_info *irq_info = port->pcie->soc->irq_info;
 
-	msg_addr = virt_to_phys(port->base + PCIE_MSI_VECTOR);
-	val = lower_32_bits(msg_addr);
-	writel(val, port->base + PCIE_IMSI_ADDR);
+	msg_addr = virt_to_phys(port->base);
+	val = lower_32_bits(msg_addr) & MSI_VECTOR_MASK;
+	writel(val, port->base + irq_info->msi_addr);
 
-	val = readl(port->base + PCIE_INT_MASK);
-	val &= ~MSI_MASK;
-	writel(val, port->base + PCIE_INT_MASK);
+	if (irq_info->enable_msi_group) {
+		irq_info->enable_msi_group(port, 0);
+	} else {
+		val = readl(port->base + irq_info->int_mask);
+		val |= irq_info->msi_mask_bit;
+		writel(val, port->base + irq_info->int_mask);
+	}
 }
 
 static void mtk_pcie_irq_teardown(struct mtk_pcie *pcie)
 {
 	struct mtk_pcie_port *port, *tmp;
+
+	if (list_empty(&pcie->ports))
+		return;
 
 	list_for_each_entry_safe(port, tmp, &pcie->ports, list) {
 		irq_set_chained_handler_and_data(port->irq, NULL, NULL);
@@ -581,9 +744,8 @@ static int mtk_pcie_init_irq_domain(struct mtk_pcie_port *port,
 		return -ENODEV;
 	}
 
-	port->irq_domain = irq_domain_add_linear(pcie_intc_node, PCI_NUM_INTX,
+	port->irq_domain = irq_domain_add_linear(pcie_intc_node, INTX_NUM,
 						 &intx_domain_ops, port);
-	of_node_put(pcie_intc_node);
 	if (!port->irq_domain) {
 		dev_err(dev, "failed to get INTx IRQ domain\n");
 		return -ENODEV;
@@ -601,41 +763,82 @@ static int mtk_pcie_init_irq_domain(struct mtk_pcie_port *port,
 static void mtk_pcie_intr_handler(struct irq_desc *desc)
 {
 	struct mtk_pcie_port *port = irq_desc_get_handler_data(desc);
+	struct mtk_pcie_irq_info *irq_info = port->pcie->soc->irq_info;
 	struct irq_chip *irqchip = irq_desc_get_chip(desc);
 	unsigned long status;
-	u32 virq;
-	u32 bit = INTX_SHIFT;
+	u32 virq, val, mask;
+	u32 bit = irq_info->intx_shift;
 
 	chained_irq_enter(irqchip, desc);
 
-	status = readl(port->base + PCIE_INT_STATUS);
-	if (status & INTX_MASK) {
-		for_each_set_bit_from(bit, &status, PCI_NUM_INTX + INTX_SHIFT) {
+	val = readl(port->base + irq_info->int_status);
+	mask = readl(port->base + irq_info->int_mask);
+	status = val & mask;
+
+	if (status & irq_info->intx_mask_bit) {
+		for_each_set_bit_from(bit, &status, INTX_NUM +
+					 irq_info->intx_shift) {
 			/* Clear the INTx */
-			writel(1 << bit, port->base + PCIE_INT_STATUS);
+			writel(1 << bit, port->base + irq_info->int_status);
 			virq = irq_find_mapping(port->irq_domain,
-						bit - INTX_SHIFT);
+					 bit - irq_info->intx_shift);
 			generic_handle_irq(virq);
 		}
 	}
 
 	if (IS_ENABLED(CONFIG_PCI_MSI)) {
-		if (status & MSI_STATUS){
+		if (status & irq_info->msi_mask_bit) {
 			unsigned long imsi_status;
 
-			while ((imsi_status = readl(port->base + PCIE_IMSI_STATUS))) {
-				for_each_set_bit(bit, &imsi_status, MTK_MSI_IRQS_NUM) {
-					virq = irq_find_mapping(port->inner_domain, bit);
+			while ((imsi_status = readl(port->base +
+						    irq_info->msi_status))) {
+				for_each_set_bit(bit, &imsi_status,
+						 MTK_MSI_IRQS_NUM) {
+					virq = irq_find_mapping(
+						port->inner_domain, bit);
 					generic_handle_irq(virq);
 				}
 			}
 			/* Clear MSI interrupt status */
-			writel(MSI_STATUS, port->base + PCIE_INT_STATUS);
+			writel(irq_info->msi_mask_bit, port->base +
+			       irq_info->int_status);
 		}
 	}
 
 	chained_irq_exit(irqchip, desc);
 }
+
+struct mtk_pcie_irq_info irq_info_v2 = {
+	.int_status = PCIE_INT_STATUS,
+	.msi_status = PCIE_IMSI_STATUS,
+	.msi_addr = PCIE_IMSI_ADDR,
+	.int_mask = PCIE_INT_MASK,
+	.intx_shift = INTX_SHIFT,
+	.intx_mask_bit = INTX_MASK,
+	.msi_mask_bit = MSI_MASK,
+};
+
+static void mtk_enable_msi_group(struct mtk_pcie_port *port, int group)
+{
+	int val;
+
+	writel(MSI_GRP_ENABLE(group), port->base + PCIE_MSI_GRP_EN);
+
+	val = readl(port->base + PCIE_INT_MASK_V3);
+	writel(MSI_GRP_STATUS(group) | val, port->base + PCIE_INT_MASK_V3);
+	writel(~0, port->base + PCIE_MSI_ENABLE_GRP(group));
+}
+
+struct mtk_pcie_irq_info irq_info_v3 = {
+	.int_status = PCIE_INT_STATUS_V3,
+	.msi_status = IMSI_STATUS,
+	.msi_addr = MSI_VECTOR,
+	.int_mask = PCIE_INT_MASK_V3,
+	.intx_shift = MTK_PCIE_INTX_SHIFT_V3,
+	.intx_mask_bit = INTX_MASK_V3,
+	.msi_mask_bit = MSI_MASK_V3,
+	.enable_msi_group = mtk_enable_msi_group,
+};
 
 static int mtk_pcie_setup_irq(struct mtk_pcie_port *port,
 			      struct device_node *node)
@@ -728,6 +931,92 @@ static int mtk_pcie_startup_port_v2(struct mtk_pcie_port *port)
 	/* Set PCIe to AXI translation memory space.*/
 	val = PCIE2AHB_SIZE | WIN_ENABLE;
 	writel(val, port->base + PCIE_AXI_WINDOW0);
+
+	return 0;
+}
+
+static void __iomem *mtk_pcie_map_bus_v3(struct pci_bus *bus,
+				      unsigned int devfn, int where)
+{
+	struct mtk_pcie_port *port;
+
+	port = mtk_pcie_find_port(bus, devfn);
+	if (!port)
+		return NULL;
+
+	writel(CFG_HEADER(devfn, bus->number), port->base + PCIE_CFGNUM);
+
+	return port->base + CFG_OFFSET_ADDR + where;
+}
+
+static struct pci_ops mtk_pcie_ops_v3 = {
+	.map_bus = mtk_pcie_map_bus_v3,
+	.read	 = pci_generic_config_read,
+	.write	 = pci_generic_config_write,
+};
+
+static int mtk_pcie_startup_port_v3(struct mtk_pcie_port *port)
+{
+	int size, val, err;
+	struct resource *mem = &port->pcie->mem;
+	const struct mtk_pcie_soc *soc = port->pcie->soc;
+
+	/* disable PCIe TX completion timeout */
+	val = readl(port->base + PCIE_IF_TIMEOUT);
+	writel(val | PTX_TIMEOUT_DISABLE, port->base + PCIE_IF_TIMEOUT);
+
+	/* disable hw trapping and set as RC mode */
+	writel(BIT(31), port->base + PCIE_MISC_CTRL);
+	val = readl(port->base + PCIE_SETTING);
+	writel(val | PCIE_RC_MODE, port->base + PCIE_SETTING);
+
+	/* assert all reset signals */
+	val = readl(port->base + PCIE_RST_CTRL_V3);
+	val |= PCIE_MAC_RSTB_V3 | PCIE_PHY_RSTB_V3 | PCIE_BRG_RSTB_V3|
+	       PCIE_PE_RSTB_V3;
+	writel(val, port->base + PCIE_RST_CTRL_V3);
+	usleep_range(500, 1000);
+
+	/* de-assert reset signals*/
+	val &= ~(PCIE_MAC_RSTB_V3 | PCIE_PHY_RSTB_V3 | PCIE_BRG_RSTB_V3);
+	writel(val, port->base + PCIE_RST_CTRL_V3);
+
+	usleep_range(100 * 1000, 120 * 1000);
+
+	/* de-assert pe reset signals*/
+	val &= ~PCIE_PE_RSTB_V3;
+	writel(val, port->base + PCIE_RST_CTRL_V3);
+
+	/* Set up vendor ID and class code */
+	if (soc->need_fix_class_id) {
+		val = readl(port->base + PCIE_IDS2) & 0xff;
+		writel(val | PCI_CLASS(PCI_CLASS_BRIDGE_PCI << 8),
+		       port->base + PCIE_IDS2);
+	}
+
+	/* 100ms timeout value should be enough for Gen1/2 training */
+	err = readl_poll_timeout(port->base + PCIE_DATA_LINK_STATUS_V3, val,
+			!!(val & PCIE_DATA_LINKUP_V3), 20,
+			200 * USEC_PER_MSEC);
+	if (err)
+		return -ETIMEDOUT;
+
+	/* set INT mask */
+	writel(INTX_MASK_V3, port->base + PCIE_INT_MASK_V3);
+
+	if (IS_ENABLED(CONFIG_PCI_MSI))
+		mtk_pcie_enable_msi(port);
+
+	/* Set AHB to PCIe translation windows */
+	size = fls(mem->end - mem->start) - 1;
+	writel(ATR_SRC_ADDR_L(mem->start) | ATR_SIZE(size) | ATR_IMPL,
+	       port->base + AXI_SLV0_T0_PAR_SRC_LSB);
+	writel(upper_32_bits(mem->start), port->base + AXI_SLV0_T0_SRC_MSB);
+
+	writel(ATR_SRC_ADDR_L(mem->start), port->base + AXI_SLV0_T0_TRSL_LSB);
+	writel(upper_32_bits(mem->start), port->base + AXI_SLV0_T0_TRSL_MSB);
+
+	writel(ATR_ID(0) | ATR_PARAM(0), port->base + AXI_SLV0_T0_TRSL_PAR);
 
 	return 0;
 }
@@ -851,8 +1140,11 @@ static void mtk_pcie_enable_port(struct mtk_pcie_port *port)
 		goto err_pipe_clk;
 	}
 
-	reset_control_assert(port->reset);
-	reset_control_deassert(port->reset);
+	err = reset_control_reset(port->reset);
+	if (err) {
+		dev_info(dev, "failed to enable phy software reset\n");
+		goto err_phy_rst;
+	}
 
 	err = phy_init(port->phy);
 	if (err) {
@@ -866,8 +1158,10 @@ static void mtk_pcie_enable_port(struct mtk_pcie_port *port)
 		goto err_phy_on;
 	}
 
-	if (!pcie->soc->startup(port))
+	if (!pcie->soc->startup(port)) {
+		dev_info(dev, "Port%d link up success!\n", port->slot);
 		return;
+	}
 
 	dev_info(dev, "Port%d link down\n", port->slot);
 
@@ -888,6 +1182,8 @@ err_ahb_clk:
 	clk_disable_unprepare(port->sys_ck);
 err_sys_clk:
 	mtk_pcie_port_free(port);
+err_phy_rst:
+	reset_control_put(port->reset);
 }
 
 static int mtk_pcie_parse_port(struct mtk_pcie *pcie,
@@ -905,6 +1201,12 @@ static int mtk_pcie_parse_port(struct mtk_pcie *pcie,
 	if (!port)
 		return -ENOMEM;
 
+	err = of_property_read_u32(node, "num-lanes", &port->lane);
+	if (err) {
+		pr_notice("missing num-lanes property\n");
+		return err;
+	}
+
 	snprintf(name, sizeof(name), "port%d", slot);
 	regs = platform_get_resource_byname(pdev, IORESOURCE_MEM, name);
 	port->base = devm_ioremap_resource(dev, regs);
@@ -916,46 +1218,73 @@ static int mtk_pcie_parse_port(struct mtk_pcie *pcie,
 	snprintf(name, sizeof(name), "sys_ck%d", slot);
 	port->sys_ck = devm_clk_get(dev, name);
 	if (IS_ERR(port->sys_ck)) {
-		dev_err(dev, "failed to get sys_ck%d clock\n", slot);
-		return PTR_ERR(port->sys_ck);
+		if (PTR_ERR(port->sys_ck) == -EPROBE_DEFER)
+			return -EPROBE_DEFER;
+
+		port->sys_ck = NULL;
 	}
 
 	/* sys_ck might be divided into the following parts in some chips */
 	snprintf(name, sizeof(name), "ahb_ck%d", slot);
-	port->ahb_ck = devm_clk_get_optional(dev, name);
-	if (IS_ERR(port->ahb_ck))
-		return PTR_ERR(port->ahb_ck);
+	port->ahb_ck = devm_clk_get(dev, name);
+	if (IS_ERR(port->ahb_ck)) {
+		if (PTR_ERR(port->ahb_ck) == -EPROBE_DEFER)
+			return -EPROBE_DEFER;
+
+		port->ahb_ck = NULL;
+	}
 
 	snprintf(name, sizeof(name), "axi_ck%d", slot);
-	port->axi_ck = devm_clk_get_optional(dev, name);
-	if (IS_ERR(port->axi_ck))
-		return PTR_ERR(port->axi_ck);
+	port->axi_ck = devm_clk_get(dev, name);
+	if (IS_ERR(port->axi_ck)) {
+		if (PTR_ERR(port->axi_ck) == -EPROBE_DEFER)
+			return -EPROBE_DEFER;
+
+		port->axi_ck = NULL;
+	}
 
 	snprintf(name, sizeof(name), "aux_ck%d", slot);
-	port->aux_ck = devm_clk_get_optional(dev, name);
-	if (IS_ERR(port->aux_ck))
-		return PTR_ERR(port->aux_ck);
+	port->aux_ck = devm_clk_get(dev, name);
+	if (IS_ERR(port->aux_ck)) {
+		if (PTR_ERR(port->aux_ck) == -EPROBE_DEFER)
+			return -EPROBE_DEFER;
+
+		port->aux_ck = NULL;
+	}
 
 	snprintf(name, sizeof(name), "obff_ck%d", slot);
-	port->obff_ck = devm_clk_get_optional(dev, name);
-	if (IS_ERR(port->obff_ck))
-		return PTR_ERR(port->obff_ck);
+	port->obff_ck = devm_clk_get(dev, name);
+	if (IS_ERR(port->obff_ck)) {
+		if (PTR_ERR(port->obff_ck) == -EPROBE_DEFER)
+			return -EPROBE_DEFER;
+
+		port->obff_ck = NULL;
+	}
 
 	snprintf(name, sizeof(name), "pipe_ck%d", slot);
-	port->pipe_ck = devm_clk_get_optional(dev, name);
-	if (IS_ERR(port->pipe_ck))
-		return PTR_ERR(port->pipe_ck);
+	port->pipe_ck = devm_clk_get(dev, name);
+	if (IS_ERR(port->pipe_ck)) {
+		if (PTR_ERR(port->pipe_ck) == -EPROBE_DEFER)
+			return -EPROBE_DEFER;
 
-	snprintf(name, sizeof(name), "pcie-rst%d", slot);
-	port->reset = devm_reset_control_get_optional_exclusive(dev, name);
-	if (PTR_ERR(port->reset) == -EPROBE_DEFER)
-		return PTR_ERR(port->reset);
+		port->pipe_ck = NULL;
+	}
+
+	port->reset = devm_reset_control_get_optional(dev, "phy_rst");
+	if (IS_ERR(port->reset)) {
+		if (PTR_ERR(port->reset) == -EPROBE_DEFER) {
+			dev_info(dev, "cannot get phy_rst reset\n");
+			return -EPROBE_DEFER;
+		}
+
+		port->reset = NULL;
+	}
 
 	/* some platforms may use default PHY setting */
 	snprintf(name, sizeof(name), "pcie-phy%d", slot);
 	port->phy = devm_phy_optional_get(dev, name);
 	if (IS_ERR(port->phy))
-		return PTR_ERR(port->phy);
+		port->phy = NULL;
 
 	port->slot = slot;
 	port->pcie = pcie;
@@ -997,8 +1326,10 @@ static int mtk_pcie_subsys_powerup(struct mtk_pcie *pcie)
 		pcie->free_ck = NULL;
 	}
 
-	pm_runtime_enable(dev);
-	pm_runtime_get_sync(dev);
+	if (dev->pm_domain) {
+		pm_runtime_enable(dev);
+		pm_runtime_get_sync(dev);
+	}
 
 	/* enable top level clock */
 	err = clk_prepare_enable(pcie->free_ck);
@@ -1010,8 +1341,10 @@ static int mtk_pcie_subsys_powerup(struct mtk_pcie *pcie)
 	return 0;
 
 err_free_ck:
-	pm_runtime_put_sync(dev);
-	pm_runtime_disable(dev);
+	if (dev->pm_domain) {
+		pm_runtime_put_sync(dev);
+		pm_runtime_disable(dev);
+	}
 
 	return err;
 }
@@ -1020,41 +1353,53 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
 {
 	struct device *dev = pcie->dev;
 	struct device_node *node = dev->of_node, *child;
+	struct of_pci_range_parser parser;
+	struct of_pci_range range;
+	struct resource res;
 	struct mtk_pcie_port *port, *tmp;
-	struct pci_host_bridge *host = pci_host_bridge_from_priv(pcie);
-	struct list_head *windows = &host->windows;
-	struct resource_entry *win, *tmp_win;
-	resource_size_t io_base;
 	int err;
 
-	err = devm_of_pci_get_host_bridge_resources(dev, 0, 0xff,
-						    windows, &io_base);
-	if (err)
-		return err;
+	if (of_pci_range_parser_init(&parser, node)) {
+		pr_notice("missing \"ranges\" property\n");
+		return -EINVAL;
+	}
 
-	err = devm_request_pci_bus_resources(dev, windows);
-	if (err < 0)
-		return err;
+	for_each_of_pci_range(&parser, &range) {
+		err = of_pci_range_to_resource(&range, node, &res);
+		if (err < 0)
+			return err;
 
-	/* Get the I/O and memory ranges from DT */
-	resource_list_for_each_entry_safe(win, tmp_win, windows) {
-		switch (resource_type(win->res)) {
+		switch (res.flags & IORESOURCE_TYPE_BITS) {
 		case IORESOURCE_IO:
-			err = devm_pci_remap_iospace(dev, win->res, io_base);
-			if (err) {
-				dev_warn(dev, "error %d: failed to map resource %pR\n",
-					 err, win->res);
-				resource_list_destroy_entry(win);
-			}
+			pcie->offset.io = res.start - range.pci_addr;
+
+			memcpy(&pcie->pio, &res, sizeof(res));
+			pcie->pio.name = node->full_name;
+
+			pcie->io.start = range.cpu_addr;
+			pcie->io.end = range.cpu_addr + range.size - 1;
+			pcie->io.flags = IORESOURCE_MEM;
+			pcie->io.name = "I/O";
+
+			memcpy(&res, &pcie->io, sizeof(res));
 			break;
+
 		case IORESOURCE_MEM:
-			memcpy(&pcie->mem, win->res, sizeof(*win->res));
+			pcie->offset.mem = res.start - range.pci_addr;
+
+			memcpy(&pcie->mem, &res, sizeof(res));
 			pcie->mem.name = "non-prefetchable";
 			break;
-		case IORESOURCE_BUS:
-			pcie->busnr = win->res->start;
-			break;
 		}
+	}
+
+	err = of_pci_parse_bus_range(node, &pcie->busn);
+	if (err < 0) {
+		pr_notice("failed to parse bus ranges property: %d\n", err);
+		pcie->busn.name = node->name;
+		pcie->busn.start = 0;
+		pcie->busn.end = 0xff;
+		pcie->busn.flags = IORESOURCE_BUS;
 	}
 
 	for_each_available_child_of_node(node, child) {
@@ -1088,6 +1433,54 @@ static int mtk_pcie_setup(struct mtk_pcie *pcie)
 	return 0;
 }
 
+static int mtk_pcie_request_resources(struct mtk_pcie *pcie)
+{
+	struct pci_host_bridge *host = pci_host_bridge_from_priv(pcie);
+	struct list_head *windows = &host->windows;
+	struct device *dev = pcie->dev;
+	int err;
+
+	pci_add_resource_offset(windows, &pcie->pio, pcie->offset.io);
+	pci_add_resource_offset(windows, &pcie->mem, pcie->offset.mem);
+	pci_add_resource(windows, &pcie->busn);
+
+	err = devm_request_pci_bus_resources(dev, windows);
+	if (err < 0)
+		return err;
+
+	pci_remap_iospace(&pcie->pio, pcie->io.start);
+
+	return 0;
+}
+
+static int mtk_pcie_register_host(struct pci_host_bridge *host)
+{
+	struct mtk_pcie *pcie = pci_host_bridge_priv(host);
+	struct pci_bus *child;
+	int err;
+
+	host->busnr = pcie->busn.start;
+	host->dev.parent = pcie->dev;
+	host->ops = pcie->soc->ops;
+	host->map_irq = of_irq_parse_and_map_pci;
+	host->swizzle_irq = pci_common_swizzle;
+	host->sysdata = pcie;
+
+	err = pci_scan_root_bus_bridge(host);
+	if (err < 0)
+		return err;
+
+	pci_bus_size_bridges(host->bus);
+	pci_bus_assign_resources(host->bus);
+
+	list_for_each_entry(child, &host->bus->children, node)
+		pcie_bus_configure_settings(child);
+
+	pci_bus_add_devices(host->bus);
+
+	return 0;
+}
+
 static int mtk_pcie_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -1110,14 +1503,11 @@ static int mtk_pcie_probe(struct platform_device *pdev)
 	if (err)
 		return err;
 
-	host->busnr = pcie->busnr;
-	host->dev.parent = pcie->dev;
-	host->ops = pcie->soc->ops;
-	host->map_irq = of_irq_parse_and_map_pci;
-	host->swizzle_irq = pci_common_swizzle;
-	host->sysdata = pcie;
+	err = mtk_pcie_request_resources(pcie);
+	if (err)
+		goto put_resources;
 
-	err = pci_host_probe(host);
+	err = mtk_pcie_register_host(host);
 	if (err)
 		goto put_resources;
 
@@ -1136,6 +1526,7 @@ static void mtk_pcie_free_resources(struct mtk_pcie *pcie)
 	struct pci_host_bridge *host = pci_host_bridge_from_priv(pcie);
 	struct list_head *windows = &host->windows;
 
+	pci_unmap_iospace(&pcie->pio);
 	pci_free_resource_list(windows);
 }
 
@@ -1148,19 +1539,23 @@ static int mtk_pcie_remove(struct platform_device *pdev)
 	pci_remove_root_bus(host->bus);
 	mtk_pcie_free_resources(pcie);
 
-	mtk_pcie_irq_teardown(pcie);
+	if (IS_ENABLED(CONFIG_PCI_MSI))
+		mtk_pcie_irq_teardown(pcie);
 
-	mtk_pcie_put_resources(pcie);
+	if (!list_empty(&pcie->ports))
+		mtk_pcie_put_resources(pcie);
 
 	return 0;
 }
 
-static int __maybe_unused mtk_pcie_suspend_noirq(struct device *dev)
+#ifdef CONFIG_PM_SLEEP
+static int mtk_pcie_suspend_noirq(struct device *dev)
 {
 	struct mtk_pcie *pcie = dev_get_drvdata(dev);
+	const struct mtk_pcie_soc *soc = pcie->soc;
 	struct mtk_pcie_port *port;
 
-	if (list_empty(&pcie->ports))
+	if (!soc->pm_support)
 		return 0;
 
 	list_for_each_entry(port, &pcie->ports, list) {
@@ -1179,25 +1574,42 @@ static int __maybe_unused mtk_pcie_suspend_noirq(struct device *dev)
 	return 0;
 }
 
-static int __maybe_unused mtk_pcie_resume_noirq(struct device *dev)
+static int mtk_pcie_resume_noirq(struct device *dev)
 {
 	struct mtk_pcie *pcie = dev_get_drvdata(dev);
-	struct mtk_pcie_port *port, *tmp;
+	const struct mtk_pcie_soc *soc = pcie->soc;
+	struct mtk_pcie_port *port;
+	int ret;
 
-	if (list_empty(&pcie->ports))
+	if (!soc->pm_support)
 		return 0;
 
-	clk_prepare_enable(pcie->free_ck);
+	list_for_each_entry(port, &pcie->ports, list) {
+		phy_power_on(port->phy);
+		clk_prepare_enable(port->sys_ck);
+		clk_prepare_enable(port->ahb_ck);
 
-	list_for_each_entry_safe(port, tmp, &pcie->ports, list)
-		mtk_pcie_enable_port(port);
+		ret = soc->startup(port);
+		if (ret) {
+			pr_notice("Port%d link down\n", port->slot);
+			phy_power_off(port->phy);
+			clk_disable_unprepare(port->sys_ck);
+			clk_disable_unprepare(port->ahb_ck);
+			clk_disable_unprepare(port->pipe_ck);
+			clk_disable_unprepare(port->obff_ck);
+			clk_disable_unprepare(port->axi_ck);
+			clk_disable_unprepare(port->aux_ck);
 
-	/* In case of EP was removed while system suspend. */
-	if (list_empty(&pcie->ports))
-		clk_disable_unprepare(pcie->free_ck);
+			return ret;
+		}
+
+		if (IS_ENABLED(CONFIG_PCI_MSI))
+			mtk_pcie_enable_msi(port);
+	}
 
 	return 0;
 }
+#endif
 
 static const struct dev_pm_ops mtk_pcie_pm_ops = {
 	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(mtk_pcie_suspend_noirq,
@@ -1210,9 +1622,11 @@ static const struct mtk_pcie_soc mtk_pcie_soc_v1 = {
 };
 
 static const struct mtk_pcie_soc mtk_pcie_soc_mt2712 = {
+	.pm_support = true,
 	.ops = &mtk_pcie_ops_v2,
 	.startup = mtk_pcie_startup_port_v2,
 	.setup_irq = mtk_pcie_setup_irq,
+	.irq_info = &irq_info_v2,
 };
 
 static const struct mtk_pcie_soc mtk_pcie_soc_mt7622 = {
@@ -1220,6 +1634,7 @@ static const struct mtk_pcie_soc mtk_pcie_soc_mt7622 = {
 	.ops = &mtk_pcie_ops_v2,
 	.startup = mtk_pcie_startup_port_v2,
 	.setup_irq = mtk_pcie_setup_irq,
+	.irq_info = &irq_info_v2,
 };
 
 static const struct mtk_pcie_soc mtk_pcie_soc_mt7629 = {
@@ -1229,6 +1644,15 @@ static const struct mtk_pcie_soc mtk_pcie_soc_mt7629 = {
 	.ops = &mtk_pcie_ops_v2,
 	.startup = mtk_pcie_startup_port_v2,
 	.setup_irq = mtk_pcie_setup_irq,
+	.irq_info = &irq_info_v2,
+};
+
+static const struct mtk_pcie_soc mtk_pcie_soc_v3 = {
+	.need_fix_class_id = false,
+	.ops = &mtk_pcie_ops_v3,
+	.startup = mtk_pcie_startup_port_v3,
+	.setup_irq = mtk_pcie_setup_irq,
+	.irq_info = &irq_info_v3,
 };
 
 static const struct of_device_id mtk_pcie_ids[] = {
@@ -1237,6 +1661,7 @@ static const struct of_device_id mtk_pcie_ids[] = {
 	{ .compatible = "mediatek,mt2712-pcie", .data = &mtk_pcie_soc_mt2712 },
 	{ .compatible = "mediatek,mt7622-pcie", .data = &mtk_pcie_soc_mt7622 },
 	{ .compatible = "mediatek,mt7629-pcie", .data = &mtk_pcie_soc_mt7629 },
+	{ .compatible = "mediatek,margaux-pcie", .data = &mtk_pcie_soc_v3 },
 	{},
 };
 
@@ -1250,5 +1675,6 @@ static struct platform_driver mtk_pcie_driver = {
 		.pm = &mtk_pcie_pm_ops,
 	},
 };
+
 module_platform_driver(mtk_pcie_driver);
 MODULE_LICENSE("GPL v2");
