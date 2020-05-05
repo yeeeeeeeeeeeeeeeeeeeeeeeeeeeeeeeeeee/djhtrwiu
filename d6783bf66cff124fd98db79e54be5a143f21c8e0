@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf90bdfb_9426a758",
+        "filename": "drivers/usb/mausb_host/Kconfig",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-05-05T13:56:59Z",
+      "side": 1,
+      "message": "Uh, no, this is unacceptable, sorry. It would enable the driver by default everywhere.",
+      "revId": "d6783bf66cff124fd98db79e54be5a143f21c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
