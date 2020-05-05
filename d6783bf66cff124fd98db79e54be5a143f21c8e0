@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e81f3b56_485d5115",
+        "filename": "MAINTAINERS",
+        "patchSetId": 13
+      },
+      "lineNbr": 6905,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-05-05T14:27:36Z",
+      "side": 1,
+      "message": "Correct, for the purpose of this submission into chromeos-4.4.",
+      "parentUuid": "2889956a_fd1cae7c",
+      "revId": "d6783bf66cff124fd98db79e54be5a143f21c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf90bdfb_9426a758",
         "filename": "drivers/usb/mausb_host/Kconfig",
         "patchSetId": 13
