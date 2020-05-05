@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2889956a_fd1cae7c",
+        "filename": "MAINTAINERS",
+        "patchSetId": 13
+      },
+      "lineNbr": 6905,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-05-05T14:26:15Z",
+      "side": 1,
+      "message": "Ok. So, MAINTAINERS should stay as is, right?",
+      "parentUuid": "1b321483_c0ba0540",
+      "revId": "d6783bf66cff124fd98db79e54be5a143f21c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf90bdfb_9426a758",
         "filename": "drivers/usb/mausb_host/Kconfig",
         "patchSetId": 13
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-05T13:56:59Z",
       "side": 1,
       "message": "Uh, no, this is unacceptable, sorry. It would enable the driver by default everywhere.",
+      "revId": "d6783bf66cff124fd98db79e54be5a143f21c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27c7eed_a5551d6e",
+        "filename": "drivers/usb/mausb_host/Kconfig",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-05-05T14:26:15Z",
+      "side": 1,
+      "message": "Understood. Will be removed with next patchset.",
+      "parentUuid": "bf90bdfb_9426a758",
       "revId": "d6783bf66cff124fd98db79e54be5a143f21c8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
