@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "af1e0909_c15a4b78",
+        "filename": "MAINTAINERS",
+        "patchSetId": 13
+      },
+      "lineNbr": 6905,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-05-06T13:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e81f3b56_485d5115",
+      "revId": "d6783bf66cff124fd98db79e54be5a143f21c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf90bdfb_9426a758",
         "filename": "drivers/usb/mausb_host/Kconfig",
         "patchSetId": 13
@@ -87,6 +105,24 @@
       "revId": "d6783bf66cff124fd98db79e54be5a143f21c8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64b5fb3_a14065bb",
+        "filename": "drivers/usb/mausb_host/Kconfig",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1386026
+      },
+      "writtenOn": "2020-05-06T13:30:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d27c7eed_a5551d6e",
+      "revId": "d6783bf66cff124fd98db79e54be5a143f21c8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
