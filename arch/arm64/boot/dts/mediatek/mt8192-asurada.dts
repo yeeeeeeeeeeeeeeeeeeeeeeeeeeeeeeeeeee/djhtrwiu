@@ -195,7 +195,7 @@
 };
 
 &mmc0 {
-	status = "okay";
+	status = "disabled";
 	bus-width = <8>;
 	max-frequency = <1000000>;
 	cap-mmc-highspeed;

@@ -61,7 +61,15 @@
 			enable-method = "psci";
 			clock-frequency = <1701000000>;
 		};
+		cpu-map {
+			cluster0 {
+				core0 {
+					cpu = <&cpu0>;
+				};
+			};
+		};
 
+/*
 		cpu1: cpu@001 {
 			device_type = "cpu";
 			compatible = "arm,cortex-a55";
@@ -149,6 +157,7 @@
 				};
 			};
 		};
+*/
 	};
 
 	gic: interrupt-controller {
@@ -165,11 +174,16 @@
 
 		ppi-partitions {
 			ppi_cluster0: interrupt-partition-0 {
+				affinity = <&cpu0>;
+			};
+/*
+			ppi_cluster0: interrupt-partition-0 {
 				affinity = <&cpu0 &cpu1 &cpu2 &cpu3>;
 			};
 			ppi_cluster1: interrupt-partition-1 {
 				affinity = <&cpu4 &cpu5 &cpu6 &cpu7>;
 			};
+*/
 		};
 	};
 
@@ -178,12 +192,13 @@
 		interrupt-parent = <&gic>;
 		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster0>;
 	};
-
+/*
 	pmu-a76 {
 		compatible = "arm,cortex-a76-pmu";
 		interrupt-parent = <&gic>;
 		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster1>;
 	};
+*/
 
 	psci {
 		compatible = "arm,psci-1.0";
