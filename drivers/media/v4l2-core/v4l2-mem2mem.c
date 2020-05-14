@@ -195,13 +195,17 @@ EXPORT_SYMBOL_GPL(v4l2_m2m_buf_remove);
 void v4l2_m2m_buf_remove_by_buf(struct v4l2_m2m_queue_ctx *q_ctx,
 				struct vb2_v4l2_buffer *vbuf)
 {
-	struct v4l2_m2m_buffer *b;
+	struct v4l2_m2m_buffer *b, *tmp;
 	unsigned long flags;
 
 	spin_lock_irqsave(&q_ctx->rdy_spinlock, flags);
-	b = container_of(vbuf, struct v4l2_m2m_buffer, vb);
-	list_del(&b->list);
-	q_ctx->num_rdy--;
+	list_for_each_entry_safe(b, tmp, &q_ctx->rdy_queue, list) {
+		if (vbuf == &b->vb) {
+			list_del(&b->list);
+                        q_ctx->num_rdy--;
+			break;
+		}
+	}
 	spin_unlock_irqrestore(&q_ctx->rdy_spinlock, flags);
 }
 EXPORT_SYMBOL_GPL(v4l2_m2m_buf_remove_by_buf);
