@@ -91,6 +91,34 @@ static void opp_translate(struct kbase_device *kbdev, unsigned long freq,
 	}
 }
 
+static void voltage_range_check(struct kbase_device *kbdev,
+				unsigned long *voltages)
+{
+	if (kbdev->devfreq_ops.voltage_range_check)
+		kbdev->devfreq_ops.voltage_range_check(kbdev, voltages);
+}
+
+static int set_frequency(struct kbase_device *kbdev, unsigned long freq)
+{
+	int err, i;
+	if (kbdev->devfreq_ops.set_frequency)
+		return kbdev->devfreq_ops.set_frequency(kbdev, freq);
+
+	for (i = 0; i < kbdev->nr_clocks; i++) {
+		if (kbdev->clocks[i]) {
+
+			err = clk_set_rate(kbdev->clocks[i], freq);
+			if (!err) {
+				kbdev->current_freqs[i] = freq;
+			} else {
+				return err;
+			}
+		}
+	}
+	return err;
+}
+
+
 static int
 kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 {
@@ -101,6 +129,7 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	unsigned long volts[BASE_MAX_NR_CLOCKS_REGULATORS] = {0};
 	unsigned int i;
 	u64 core_mask;
+	int err;
 
 	nominal_freq = *target_freq;
 
@@ -128,6 +157,7 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	}
 
 	opp_translate(kbdev, nominal_freq, &core_mask, freqs, volts);
+	voltage_range_check(kbdev, volts);
 
 #ifdef CONFIG_REGULATOR
 	/* Regulators and clocks work in pairs: every clock has a regulator,
@@ -162,19 +192,11 @@ kbase_devfreq_target(struct device *dev, unsigned long *target_freq, u32 flags)
 	}
 #endif
 
-	for (i = 0; i < kbdev->nr_clocks; i++) {
-		if (kbdev->clocks[i]) {
-			int err;
-
-			err = clk_set_rate(kbdev->clocks[i], freqs[i]);
-			if (!err) {
-				kbdev->current_freqs[i] = freqs[i];
-			} else {
-				dev_err(dev, "Failed to set clock %lu (target %lu)\n",
-					freqs[i], *target_freq);
-				return err;
-			}
-		}
+	err = set_frequency(kbdev, freqs[0]);
+	if (err) {
+		dev_err(dev, "Failed to set clock %lu (target %lu)\n",
+				freqs[0], *target_freq);
+		return err;
 	}
 
 #ifdef CONFIG_REGULATOR
