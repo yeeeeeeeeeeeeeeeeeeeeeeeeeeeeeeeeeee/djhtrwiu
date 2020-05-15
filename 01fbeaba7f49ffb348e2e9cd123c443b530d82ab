@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3f3bff4_fac1f57f",
+        "filename": "sound/soc/codecs/max98390.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1001485
+      },
+      "writtenOn": "2020-05-15T05:25:06Z",
+      "side": 1,
+      "message": "please use snprintf to avoid any unreasonable value from DMI.",
+      "range": {
+        "startLine": 774,
+        "startChar": 2,
+        "endLine": 774,
+        "endChar": 9
+      },
+      "revId": "01fbeaba7f49ffb348e2e9cd123c443b530d82ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
