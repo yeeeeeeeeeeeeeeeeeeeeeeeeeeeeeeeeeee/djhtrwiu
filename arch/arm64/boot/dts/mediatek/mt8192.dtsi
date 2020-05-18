@@ -1682,6 +1682,8 @@
 				 <&gce 1 CMDQ_THR_PRIO_HIGHEST 1>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
 			#clock-cells = <1>;
+			assigned-clocks = <&topckgen CLK_TOP_DISP_SEL>;
+			assigned-clock-parents = <&topckgen CLK_TOP_MAINPLL_D4>;
 		};
 
                 mutex: mutex@14001000 {
