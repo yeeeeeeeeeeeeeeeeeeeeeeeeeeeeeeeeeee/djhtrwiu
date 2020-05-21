@@ -89,7 +89,8 @@ struct discovery_state {
 	unsigned long		scan_duration;
 };
 
-#define SUSPEND_NOTIFIER_TIMEOUT	msecs_to_jiffies(2000) /* 2 seconds */
+#define SUSPEND_NOTIFIER_TIMEOUT	msecs_to_jiffies(2000)	/* 2 seconds */
+#define DEVCOREDUMP_TIMEOUT		msecs_to_jiffies(100000)	/* 100 seconds */
 
 enum suspend_tasks {
 	SUSPEND_PAUSE_DISCOVERY,
@@ -112,6 +113,31 @@ enum suspended_state {
 	BT_RUNNING = 0,
 	BT_SUSPEND_DISCONNECT,
 	BT_SUSPEND_CONFIGURE_WAKE,
+};
+
+/* struct hci_devcoredump - Devcoredump state
+ *
+ * @state: Current state
+ * @alloc_size: Total size of the dump
+ * @head: Start of dump.
+ * @tail: Pointer to current end of dump
+ * @end: head + alloc_size for easy comparisons
+ *
+ * @notify_change: Notify driver when devcoredump state has changed.
+ */
+struct hci_devcoredump {
+	enum devcoredump_state {
+		HCI_DEVCOREDUMP_IDLE,
+		HCI_DEVCOREDUMP_ACTIVE,
+		HCI_DEVCOREDUMP_DONE,
+		HCI_DEVCOREDUMP_TIMEOUT
+	} state;
+	u32		alloc_size;
+	char		*head;
+	char		*tail;
+	char		*end;
+
+	void (*notify_change)(struct hci_dev *, int state);
 };
 
 struct hci_conn_hash {
@@ -526,6 +552,12 @@ struct hci_dev {
 	const char		*fw_info;
 	struct dentry		*debugfs;
 
+	struct hci_devcoredump	dump;
+	struct sk_buff_head	dump_q;
+	struct work_struct	dump_rx;
+	struct delayed_work	dump_timeout;
+  
+
 	struct device		dev;
 
 	struct rfkill		*rfkill;
@@ -582,6 +614,7 @@ struct hci_dev {
 	int (*set_bdaddr)(struct hci_dev *hdev, const bdaddr_t *bdaddr);
 	void (*cmd_timeout)(struct hci_dev *hdev);
 	bool (*prevent_wake)(struct hci_dev *hdev);
+	int  (*dmp_hdr)(struct hci_dev *hdev, char *buf, size_t size);
 };
 
 #define HCI_PHY_HANDLE(handle)	(handle & 0xff)
@@ -1217,6 +1250,12 @@ static inline void hci_set_msft_opcode(struct hci_dev *hdev, __u16 opcode)
 	hdev->msft_opcode = opcode;
 #endif
 }
+
+int hci_devcoredump_init(struct hci_dev *hdev, u32 dmp_size);
+int hci_devcoredump_append(struct hci_dev *hdev, struct sk_buff *skb);
+int hci_devcoredump_append_pattern(struct hci_dev *hdev, u8 pattern, u32 len);
+int hci_devcoredump_complete(struct hci_dev *hdev);
+int hci_devcoredump_abort(struct hci_dev *hdev);
 
 int hci_dev_open(__u16 dev);
 int hci_dev_close(__u16 dev);

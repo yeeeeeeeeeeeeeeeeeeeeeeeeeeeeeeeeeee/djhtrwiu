@@ -28,6 +28,7 @@
 #include <linux/export.h>
 #include <linux/rfkill.h>
 #include <linux/debugfs.h>
+#include <linux/devcoredump.h>
 #include <linux/crypto.h>
 #include <linux/property.h>
 #include <linux/suspend.h>
@@ -1464,6 +1465,9 @@ static int hci_dev_do_open(struct hci_dev *hdev)
 		ret = -EIO;
 		goto done;
 	}
+
+	/* TODO - Figure out a cleaner way to do reset devcoredump state */
+	hdev->dump.state = HCI_DEVCOREDUMP_IDLE;
 
 	set_bit(HCI_RUNNING, &hdev->flags);
 	hci_sock_dev_event(hdev, HCI_DEV_OPEN);
@@ -3585,6 +3589,347 @@ done:
 	return NOTIFY_STOP;
 }
 
+enum hci_devcoredump_pkt_type {
+	HCI_DEVCOREDUMP_PKT_INIT,
+	HCI_DEVCOREDUMP_PKT_SKB,
+	HCI_DEVCOREDUMP_PKT_PATTERN,
+	HCI_DEVCOREDUMP_PKT_COMPLETE,
+	HCI_DEVCOREDUMP_PKT_ABORT,
+};
+
+struct hci_devcoredump_skb_cb {
+	u16 pkt_type;
+};
+
+struct hci_devcoredump_skb_pattern {
+	u8 pattern;
+	u32 len;
+} __packed;
+
+#define hci_dmp_cb(skb)	((struct hci_devcoredump_skb_cb *)((skb)->cb))
+
+#define MAX_DEVCOREDUMP_HDR_SIZE	512
+
+static int hci_devcoredump_mkheader(struct hci_dev *hdev, char *buf,
+				    size_t buf_size)
+{
+	char *ptr = buf;
+	size_t rem = buf_size;
+	size_t read = 0;
+
+	read = snprintf(ptr, rem, "Bluetooth devcoredump\n");
+	rem -= read;
+	ptr += read;
+
+	if (hdev->dmp_hdr) {
+		read = hdev->dmp_hdr(hdev, ptr, rem);
+		rem -= read;
+		ptr += read;
+        }
+
+	read = snprintf(ptr, rem, "----Start dump----\n");
+	rem -= read;
+	ptr += read;
+
+	return buf_size - rem;
+}
+
+/* Do not call with hci_dev_lock. */
+static void hci_devcoredump_notify(struct hci_dev *hdev, int state)
+{
+	if (hdev->dump.notify_change)
+		hdev->dump.notify_change(hdev, state);
+}
+
+
+/* Call with hci_dev_lock only. */
+static void hci_devcoredump_clear(struct hci_dev *hdev, int state)
+{
+	hdev->dump.state = state;
+	hdev->dump.head = NULL;
+	hdev->dump.tail = NULL;
+	hdev->dump.alloc_size = 0;
+
+	skb_queue_purge(&hdev->dump_q);
+	cancel_delayed_work(&hdev->dump_timeout);
+}
+
+/* Call with hci_dev_lock only. */
+static void hci_devcoredump_free(struct hci_dev *hdev, int state)
+{
+	char *vmem = hdev->dump.head;
+
+	hci_devcoredump_clear(hdev, state);
+	vfree(vmem);
+}
+
+/* Call with hci_dev_lock only. */
+static int hci_devcoredump_alloc(struct hci_dev *hdev, u32 size)
+{
+	hdev->dump.head = vmalloc(size);
+	if (!hdev->dump.head)
+		return -ENOMEM;
+
+	hdev->dump.alloc_size = size;
+	hdev->dump.tail = hdev->dump.head;
+	hdev->dump.end = hdev->dump.head + size;
+	hdev->dump.state = HCI_DEVCOREDUMP_ACTIVE;
+	return 0;
+}
+
+static bool hci_devcoredump_copy(struct hci_dev *hdev, char *buf, u32 size)
+{
+	if (hdev->dump.tail + size > hdev->dump.end)
+		return false;
+
+	memcpy(hdev->dump.tail, buf, size);
+	hdev->dump.tail += size;
+
+	return true;
+}
+
+static bool hci_devcoredump_memset(struct hci_dev *hdev, u8 pattern, u32 len)
+{
+	if(hdev->dump.tail + len > hdev->dump.end)
+		return false;
+
+	memset(hdev->dump.tail, pattern, len);
+	hdev->dump.tail += len;
+
+	return true;
+}
+
+static void hci_devcoredump_rx(struct work_struct *work)
+{
+	struct hci_dev *hdev =
+		container_of(work, struct hci_dev, dump_rx);
+	struct sk_buff *skb;
+	struct hci_devcoredump_skb_pattern *pattern;
+	char *dev_hdr = NULL;
+	int dev_hdr_size;
+	u32 dump_size;
+	int start_state;
+
+#define DBG_UNEXPECTED_STATE() \
+		bt_dev_dbg(hdev, \
+			   "Unexpected packet (%d) for state (%d). ", \
+			   hdev->dump.state, hci_dmp_cb(skb)->pkt_type)
+
+	while((skb = skb_dequeue(&hdev->dump_q))) {
+		hci_dev_lock(hdev);
+		start_state = hdev->dump.state;
+
+		switch (hci_dmp_cb(skb)->pkt_type) {
+		case HCI_DEVCOREDUMP_PKT_INIT:
+			if (hdev->dump.state == HCI_DEVCOREDUMP_ACTIVE) {
+				DBG_UNEXPECTED_STATE();
+				goto loop_continue;
+			}
+
+			if(skb->len != sizeof(dump_size)) {
+				bt_dev_dbg(hdev, "Invalid init pkt");
+				goto loop_continue;
+			}
+
+			dump_size = *((u32*)skb->data);
+			if (!dump_size) {
+				bt_dev_err(hdev, "Zero size dump init pkt");
+				goto loop_continue;
+			}
+
+			if (!dev_hdr) {
+				dev_hdr = vmalloc(MAX_DEVCOREDUMP_HDR_SIZE);
+			}
+
+			dev_hdr_size = hci_devcoredump_mkheader(
+				hdev, dev_hdr, MAX_DEVCOREDUMP_HDR_SIZE);
+			if (dev_hdr_size <= 0) {
+				bt_dev_err(hdev, "Header generation failed: %d",
+					   dev_hdr_size);
+				goto loop_continue;
+			}
+
+			hci_devcoredump_alloc(hdev, dev_hdr_size + dump_size);
+			queue_delayed_work(hdev->workqueue, &hdev->dump_timeout,
+					   DEVCOREDUMP_TIMEOUT);
+
+			/* Insert the device header */
+			if (!hci_devcoredump_copy(hdev, dev_hdr, dev_hdr_size)) {
+				bt_dev_err(hdev, "Failed to insert header");
+				hci_devcoredump_free(hdev,
+						     HCI_DEVCOREDUMP_IDLE);
+				goto loop_continue;
+			}
+
+			break;
+		case HCI_DEVCOREDUMP_PKT_COMPLETE:
+			if (hdev->dump.state != HCI_DEVCOREDUMP_ACTIVE) {
+				DBG_UNEXPECTED_STATE();
+				goto loop_continue;
+			}
+
+			dump_size = hdev->dump.alloc_size;
+
+			if (hdev->dump.end != hdev->dump.tail) {
+				bt_dev_info(hdev,
+					    "Devcoredump complete with "
+					    "less than allocated size. Expect "
+					    "0x%x vs actual 0x%x",
+					    hdev->dump.alloc_size,
+					    hdev->dump.tail - hdev->dump.head);
+				dump_size -= hdev->dump.end - hdev->dump.tail;
+			}
+
+			dev_coredumpv(&hdev->dev, hdev->dump.head, dump_size,
+				      GFP_KERNEL);
+
+			/* Cleaned up to Done state. */
+			hci_devcoredump_clear(hdev, HCI_DEVCOREDUMP_DONE);
+			break;
+		case HCI_DEVCOREDUMP_PKT_SKB:
+			if (hdev->dump.state != HCI_DEVCOREDUMP_ACTIVE) {
+				DBG_UNEXPECTED_STATE();
+				goto loop_continue;
+			}
+
+			if (!hci_devcoredump_copy(hdev, skb->data, skb->len))
+				bt_dev_dbg(hdev, "Failed to insert skb");
+			break;
+		case HCI_DEVCOREDUMP_PKT_PATTERN:
+			if (hdev->dump.state != HCI_DEVCOREDUMP_ACTIVE) {
+				DBG_UNEXPECTED_STATE();
+				goto loop_continue;
+			}
+			if (skb->len != sizeof(*pattern)) {
+				bt_dev_dbg(hdev, "Invalid pattern skb");
+				goto loop_continue;
+			}
+
+			pattern = (void *)skb->data;
+
+			if (!hci_devcoredump_memset(hdev, pattern->pattern,
+						    pattern->len))
+				bt_dev_dbg(hdev, "Failed to set pattern");
+			break;
+		default:
+			bt_dev_dbg(hdev, "Unknown packet type: %d",
+				   hci_dmp_cb(skb)->pkt_type);
+			break;
+		};
+
+loop_continue:
+		kfree_skb(skb);
+		hci_dev_unlock(hdev);
+
+		if (start_state != hdev->dump.state)
+			hci_devcoredump_notify(hdev, hdev->dump.state);
+	}
+
+	if (dev_hdr)
+		vfree(dev_hdr);
+}
+
+static void hci_devcoredump_timeout(struct work_struct *work)
+{
+	struct hci_dev *hdev =
+		container_of(work, struct hci_dev, dump_timeout.work);
+
+	hci_dev_lock(hdev);
+	hci_devcoredump_free(hdev, HCI_DEVCOREDUMP_TIMEOUT);
+	cancel_work_sync(&hdev->dump_rx);
+	hci_dev_unlock(hdev);
+
+	hci_devcoredump_notify(hdev, HCI_DEVCOREDUMP_TIMEOUT);
+}
+
+int hci_devcoredump_init(struct hci_dev *hdev, u32 dmp_size)
+{
+	struct sk_buff *skb = alloc_skb(sizeof(dmp_size), GFP_ATOMIC);
+
+	if (!skb) {
+		bt_dev_err(hdev, "Failed to allocate devcoredump init");
+		return -ENOMEM;
+	}
+
+	hci_dmp_cb(skb)->pkt_type = HCI_DEVCOREDUMP_PKT_INIT;
+	skb_put_data(skb, &dmp_size, sizeof(dmp_size));
+
+	skb_queue_tail(&hdev->dump_q, skb);
+	queue_work(hdev->workqueue, &hdev->dump_rx);
+	return 0;
+}
+EXPORT_SYMBOL(hci_devcoredump_init);
+
+int hci_devcoredump_append(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	if (!skb)
+		return -ENOMEM;
+
+	hci_dmp_cb(skb)->pkt_type = HCI_DEVCOREDUMP_PKT_SKB;
+
+	skb_queue_tail(&hdev->dump_q, skb);
+	queue_work(hdev->workqueue, &hdev->dump_rx);
+	return 0;
+}
+EXPORT_SYMBOL(hci_devcoredump_append);
+
+int hci_devcoredump_append_pattern(struct hci_dev *hdev, u8 pattern, u32 len)
+{
+	struct hci_devcoredump_skb_pattern p;
+	struct sk_buff *skb = alloc_skb(sizeof(p), GFP_ATOMIC);
+
+	if (!skb) {
+		bt_dev_err(hdev, "Failed to allocate devcoredump pattern");
+		return -ENOMEM;
+	}
+
+	p.pattern = pattern;
+	p.len = len;
+
+	hci_dmp_cb(skb)->pkt_type = HCI_DEVCOREDUMP_PKT_PATTERN;
+	skb_put_data(skb, &p, sizeof(p));
+
+	skb_queue_tail(&hdev->dump_q, skb);
+	queue_work(hdev->workqueue, &hdev->dump_rx);
+	return 0;
+}
+EXPORT_SYMBOL(hci_devcoredump_append_pattern);
+
+int hci_devcoredump_complete(struct hci_dev *hdev)
+{
+	/* TODO potential problem of zero alloc */
+	struct sk_buff *skb = alloc_skb(0, GFP_ATOMIC);
+
+	if (!skb) {
+		bt_dev_err(hdev, "Failed to allocate devcoredump complete");
+		return -ENOMEM;
+	}
+
+	hci_dmp_cb(skb)->pkt_type = HCI_DEVCOREDUMP_PKT_COMPLETE;
+	skb_queue_tail(&hdev->dump_q, skb);
+	queue_work(hdev->workqueue, &hdev->dump_rx);
+	return 0;
+
+}
+EXPORT_SYMBOL(hci_devcoredump_complete);
+
+int hci_devcoredump_abort(struct hci_dev *hdev)
+{
+	/* TODO potential zero alloc problem */
+	struct sk_buff *skb = alloc_skb(0, GFP_ATOMIC);
+
+	if (!skb) {
+		bt_dev_err(hdev, "Failed to allocate devcoredump abort");
+		return -ENOMEM;
+	}
+
+	hci_dmp_cb(skb)->pkt_type = HCI_DEVCOREDUMP_PKT_ABORT;
+	skb_queue_tail(&hdev->dump_q, skb);
+	queue_work(hdev->workqueue, &hdev->dump_rx);
+	return 0;
+}
+EXPORT_SYMBOL(hci_devcoredump_abort);
+
 /* Alloc HCI device */
 struct hci_dev *hci_alloc_dev(void)
 {
@@ -3682,12 +4027,15 @@ struct hci_dev *hci_alloc_dev(void)
 	INIT_WORK(&hdev->power_on, hci_power_on);
 	INIT_WORK(&hdev->error_reset, hci_error_reset);
 	INIT_WORK(&hdev->suspend_prepare, hci_prepare_suspend);
+	INIT_WORK(&hdev->dump_rx, hci_devcoredump_rx);
 
 	INIT_DELAYED_WORK(&hdev->power_off, hci_power_off);
+	INIT_DELAYED_WORK(&hdev->dump_timeout, hci_devcoredump_timeout);
 
 	skb_queue_head_init(&hdev->rx_q);
 	skb_queue_head_init(&hdev->cmd_q);
 	skb_queue_head_init(&hdev->raw_q);
+	skb_queue_head_init(&hdev->dump_q);
 
 	init_waitqueue_head(&hdev->req_wait_q);
 	init_waitqueue_head(&hdev->suspend_wait_q);
