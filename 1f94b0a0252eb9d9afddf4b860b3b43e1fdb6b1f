@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "141842f0_42f88913",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1386300
+      },
+      "writtenOn": "2020-05-22T05:55:44Z",
+      "side": 1,
+      "message": "also check for processor thermal driver entry under lspci as below.\n$ lspci -vvv | grep thermal \n        Kernel driver in use: proc_thermal",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "1f94b0a0252eb9d9afddf4b860b3b43e1fdb6b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
