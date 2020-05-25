@@ -39,6 +39,23 @@
 	        enable-active-high;
 	        regulator-always-on;
 	};
+
+	usb_vbus_5v0: fixedregulator@0 {
+		compatible = "regulator-fixed";
+		regulator-name = "vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		regulator-type = "voltage";
+		regulator-always-on;
+	};
+
+	usb_vbus_3v3: fixedregulator@1 {
+		compatible = "regulator-fixed";
+		regulator-name = "usb vbus";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+	};
 };
 
 &uart0 {
@@ -54,4 +71,82 @@
 	vmmc-supply = <&mmc_fixed_3v3>;
 	vqmmc-supply = <&mmc_fixed_1v8_io>;
 	non-removable;
+};
+
+&ssusb {
+	vusb33-supply = <&usb_vbus_3v3>;
+	vbus-supply = <&usb_vbus_5v0>;
+	dr_mode = "host";
+
+	maximum-speed = "high-speed";
+
+	/* TODO: Check all these parameters. */
+	/*usb3-lpm-capable;*/
+
+	/* wakeup-source; */
+	/* mediatek,u3p-dis-msk = <0x1>; */
+
+	/*mediatek,usb3-drd;*/
+
+	enable-manual-drd;
+	/*usb-role-switch;*/
+	/*extcon = <&extcon_usb>;*/
+
+	status = "okay";
+};
+
+&pio {
+	i2c1_pins: i2c1 {
+		pins_bus {
+			pinmux = <PINMUX_GPIO118__FUNC_SCL1>,
+				 <PINMUX_GPIO119__FUNC_SDA1>;
+			bias-pull-up;
+		};
+	};
+};
+
+&i2c1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c1_pins>;
+	status = "okay";
+	clock-frequency = <100000>;
+
+	rt5682@1a {
+		compatible = "realtek,rt5682i";
+		reg = <0x1a>;
+		interrupt-parent = <&pio>;
+		interrupts = <18 IRQ_TYPE_LEVEL_LOW>;
+/*
+		realtek,ldo1-en-gpios =
+			<&gpio TEGRA_GPIO(R, 2) GPIO_ACTIVE_HIGH>;
+		realtek,dmic1-data-pin = <1>;
+		realtek,dmic1-clk-pin = <1>;
+		realtek,jd-src = <1>;
+		realtek,btndet-delay = <16>;
+
+		#clock-cells = <1>;
+		clock-output-names = "rt5682-dai-wclk", "rt5682-dai-bclk";
+
+		clocks = <&osc>;
+		clock-names = "mclk";
+*/
+	};
+
+	rt1015@28 {
+		compatible = "realtek,rt1015";
+		reg = <0x28>;
+	};
+
+	rt1015@29 {
+		compatible = "realtek,rt1015";
+		reg = <0x29>;
+	};
+
+	ts3a227e@3b {
+		compatible = "ti,ts3a227e";
+		reg = <0x3b>;
+		interrupt-parent = <&pio>;
+		interrupts = <20 IRQ_TYPE_LEVEL_LOW>;
+		status = "disabled";
+	};
 };

@@ -17,6 +17,9 @@
 #include "../../codecs/mt6359.h"
 #include "../common/mtk-sp-spk-amp.h"
 #include "../common/mtk-afe-platform-driver.h"
+
+#include "../../codecs/rt1015.h"
+
 /*
  * if need additional control for the ext spk amp that is connected
  * after Lineout Buffer / HP Buffer on the codec, put the control in
@@ -144,9 +147,11 @@ static const struct snd_soc_dapm_widget mt6873_mt6359_widgets[] = {
 };
 
 static const struct snd_soc_dapm_route mt6873_mt6359_routes[] = {
+#if 0
 	{EXT_SPK_AMP_W_NAME, NULL, "LINEOUT L"},
 	{EXT_SPK_AMP_W_NAME, NULL, "Headphone L Ext Spk Amp"},
 	{EXT_SPK_AMP_W_NAME, NULL, "Headphone R Ext Spk Amp"},
+#endif
 };
 
 static const struct snd_kcontrol_new mt6873_mt6359_controls[] = {
@@ -172,6 +177,27 @@ static int mt6873_mt6359_i2s_hw_params(struct snd_pcm_substream *substream,
 	unsigned int rate = params_rate(params);
 	unsigned int mclk_fs_ratio = 128;
 	unsigned int mclk_fs = rate * mclk_fs_ratio;
+	struct snd_soc_card *card = rtd->card;
+	struct snd_soc_dai *codec_dai;
+	int ret, i;
+
+	for_each_rtd_codec_dais(rtd, i, codec_dai) {
+		ret = snd_soc_dai_set_pll(codec_dai, 0, RT1015_PLL_S_BCLK,
+				params_rate(params) * 50,
+				params_rate(params) * 256);
+		if (ret < 0) {
+			dev_err(card->dev, "failed to set pll\n");
+			return ret;
+		}
+		/* Configure sysclk for codec */
+		ret = snd_soc_dai_set_sysclk(codec_dai, RT1015_SCLK_S_PLL,
+				params_rate(params) * 256,
+				SND_SOC_CLOCK_IN);
+		if (ret < 0) {
+			dev_err(card->dev, "failed to set sysclk\n");
+			return ret;
+		}
+	}
 
 	return snd_soc_dai_set_sysclk(rtd->cpu_dai,
 				      0, mclk_fs, SND_SOC_CLOCK_OUT);
@@ -360,11 +386,13 @@ static int mt6873_i2s_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
 {
 	dev_info(rtd->dev, "%s(), fix format to 32bit\n", __func__);
 
+#if 0
 	/* fix BE i2s format to 32bit, clean param mask first */
 	snd_mask_reset_range(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
 			     0, SNDRV_PCM_FORMAT_LAST);
 
 	params_set_format(params, SNDRV_PCM_FORMAT_S32_LE);
+#endif
 	return 0;
 }
 
@@ -522,12 +550,14 @@ SND_SOC_DAILINK_DEFS(hostless_src_bargein,
 /* BE */
 SND_SOC_DAILINK_DEFS(primary_codec,
 	DAILINK_COMP_ARRAY(COMP_CPU("ADDA")),
-	DAILINK_COMP_ARRAY(COMP_CODEC("mt6359-sound", "mt6359-snd-codec-aif1")),
+	DAILINK_COMP_ARRAY(COMP_DUMMY()),
+	//DAILINK_COMP_ARRAY(COMP_CODEC("mt6359-sound", "mt6359-snd-codec-aif1")),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
 SND_SOC_DAILINK_DEFS(primary_codec_ch34,
 	DAILINK_COMP_ARRAY(COMP_CPU("ADDA_CH34")),
-	DAILINK_COMP_ARRAY(COMP_CODEC("mt6359-sound", "mt6359-snd-codec-aif2")),
+	DAILINK_COMP_ARRAY(COMP_DUMMY()),
+	//DAILINK_COMP_ARRAY(COMP_CODEC("mt6359-sound", "mt6359-snd-codec-aif2")),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
 SND_SOC_DAILINK_DEFS(ap_dmic,
@@ -542,7 +572,7 @@ SND_SOC_DAILINK_DEFS(ap_dmic_ch34,
 
 SND_SOC_DAILINK_DEFS(i2s3,
 	DAILINK_COMP_ARRAY(COMP_CPU("I2S3")),
-	DAILINK_COMP_ARRAY(COMP_CODEC("rt1015", "rt1015-aif")),
+	DAILINK_COMP_ARRAY(COMP_CODEC("rt1015.1-0028", "rt1015-aif")),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
 SND_SOC_DAILINK_DEFS(i2s0,
@@ -655,16 +685,19 @@ SND_SOC_DAILINK_DEFS(hostless_hw_gain_aaudio,
 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
+#if 0
 SND_SOC_DAILINK_DEFS(hostless_src_aaudio,
 	DAILINK_COMP_ARRAY(COMP_CPU("Hostless_SRC_AAudio DAI")),
 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
+#endif
 
 SND_SOC_DAILINK_DEFS(btcvsd,
 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
 
+#if 0
 SND_SOC_DAILINK_DEFS(offload_playback,
 	DAILINK_COMP_ARRAY(COMP_CPU("audio_task_offload_dai")),
 	DAILINK_COMP_ARRAY(COMP_DUMMY()),
@@ -724,6 +757,7 @@ static const struct snd_pcm_hardware mt6873_mt6359_vow_hardware = {
 	.periods_max = 4,
 	.buffer_bytes_max = 2 * 2 * 1024,
 };
+#endif
 
 static struct snd_soc_dai_link mt6873_mt6359_dai_links[] = {
 	/* Front End DAI links */
@@ -1051,6 +1085,7 @@ static struct snd_soc_dai_link mt6873_mt6359_dai_links[] = {
 		.ignore_suspend = 1,
 		.be_hw_params_fixup = mt6873_i2s_hw_params_fixup,
 		SND_SOC_DAILINK_REG(i2s3),
+		.ops = &mt6873_mt6359_i2s_ops,
 	},
 	{
 		.name = "I2S0",
@@ -1224,6 +1259,7 @@ static struct snd_soc_dai_link mt6873_mt6359_dai_links[] = {
 		.ignore_suspend = 1,
 		SND_SOC_DAILINK_REG(hostless_hw_gain_aaudio),
 	},
+#if 0
 	{
 		.name = "Hostless_SRC_AAudio",
 		.stream_name = "Hostless_SRC_AAudio",
@@ -1235,12 +1271,14 @@ static struct snd_soc_dai_link mt6873_mt6359_dai_links[] = {
 		.ignore_suspend = 1,
 		SND_SOC_DAILINK_REG(hostless_src_aaudio),
 	},
+#endif
 	/* BTCVSD */
 	{
 		.name = "BTCVSD",
 		.stream_name = "BTCVSD",
 		SND_SOC_DAILINK_REG(btcvsd),
 	},
+#if 0
 	{
 		.name = "Offload_Playback",
 		.stream_name = "Offload_Playback",
@@ -1291,6 +1329,7 @@ static struct snd_soc_dai_link mt6873_mt6359_dai_links[] = {
 		.stream_name = "SCP_SPK_Playback",
 		SND_SOC_DAILINK_REG(scp_spk_playback),
 	},
+#endif
 };
 
 static struct snd_soc_card mt6873_mt6359_soc_card = {
@@ -1311,7 +1350,8 @@ static int mt6873_mt6359_dev_probe(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = &mt6873_mt6359_soc_card;
 	struct device_node *platform_node, *codec_node;
-	int ret;
+	int ret, i;
+	struct snd_soc_dai_link *dai_link;
 
 //	ret = mtk_spk_update_dai_link(card, pdev, &mt6873_mt6359_i2s_ops);
 	//if (ret) {
@@ -1333,6 +1373,13 @@ static int mt6873_mt6359_dev_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev,
 			"Property 'audio-codec' missing or invalid\n");
 		return -EINVAL;
+	}
+
+	for_each_card_prelinks(card, i, dai_link) {
+		if (!dai_link->platforms->name)
+			dai_link->platforms->of_node = platform_node;
+		if (!dai_link->codecs->name)
+			dai_link->codecs->of_node = codec_node;
 	}
 
 	card->dev = &pdev->dev;

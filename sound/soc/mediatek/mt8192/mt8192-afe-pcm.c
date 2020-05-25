@@ -3021,7 +3021,7 @@ static bool mt6873_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_APLL1_TUNER_CFG:	/* [20:31] is monitor */
 	case AFE_APLL2_TUNER_CFG:	/* [20:31] is monitor */
 		return true;
-#if defined(CONFIG_SND_SOC_MTK_AUDIO_DSP)
+//#if defined(CONFIG_SND_SOC_MTK_AUDIO_DSP)
 	/* these control in dsp */
 	case AFE_DAC_CON0:
 	case AFE_IRQ_MCU_CON0:
@@ -3029,7 +3029,7 @@ static bool mt6873_is_volatile_reg(struct device *dev, unsigned int reg)
 	case AFE_IRQ_MCU_DSP_EN:
 	case AFE_IRQ_MCU_SCP_EN:
 		return true;
-#endif
+//#endif
 	default:
 		return false;
 	};

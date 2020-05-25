@@ -7,6 +7,7 @@
 // Author: Jack Yu <jack.yu@realtek.com>
 //
 //
+#define DEBUG
 
 #include <linux/fs.h>
 #include <linux/module.h>
@@ -623,6 +624,7 @@ static int rt1015_hw_params(struct snd_pcm_substream *substream,
 	unsigned int val_len = 0;
 
 	rt1015->lrck = params_rate(params);
+	dev_err(component->dev, "sysclk=%d, lrck=%d\n", rt1015->sysclk, rt1015->lrck);
 	pre_div = rl6231_get_clk_info(rt1015->sysclk, rt1015->lrck);
 	if (pre_div < 0) {
 		dev_err(component->dev, "Unsupported clock rate\n");

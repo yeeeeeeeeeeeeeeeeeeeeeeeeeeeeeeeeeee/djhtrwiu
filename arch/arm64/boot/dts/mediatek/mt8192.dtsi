@@ -26,6 +26,7 @@
 		ovl_2l2 = &ovl_2l2;
 		rdma0 = &rdma0;
 		rdma4 = &rdma4;
+		i2c1 = &i2c1;
 	};
 
 	/* chosen */
@@ -364,7 +365,7 @@
 		compatible = "mediatek,mtk-btcvsd-snd";
 		reg=<0 0x18050000 0 0x1000>, /*PKV_PHYSICAL_BASE*/
 		    <0 0x18080000 0 0x14000>; /*SRAM_BANK2*/
-		interrupts = <GIC_SPI 374 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_SPI 374 IRQ_TYPE_LEVEL_HIGH 0>;
 		mediatek,infracfg = <&infracfg_ao>;
 		mediatek,offset =<0xf00 0x800 0x140 0x144 0x148>;
 		/*INFRA MISC, conn_bt_cvsd_mask*/
@@ -374,7 +375,7 @@
 	afe: mt6873-afe-pcm@11210000 {
 		compatible = "mediatek,mt6873-sound";
 		reg = <0 0x11210000 0 0x2000>;
-		interrupts = <GIC_SPI 202 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_SPI 202 IRQ_TYPE_LEVEL_HIGH 0>;
 		topckgen = <&topckgen>;
 		apmixed = <&apmixed>;
 		infracfg_ao = <&infracfg_ao>;
