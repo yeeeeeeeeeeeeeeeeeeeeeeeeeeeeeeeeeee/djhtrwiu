@@ -2282,6 +2282,10 @@ static void hci_conn_complete_evt(struct hci_dev *hdev, struct sk_buff *skb)
 			hci_send_cmd(hdev, HCI_OP_CHANGE_CONN_PTYPE, sizeof(cp),
 				     &cp);
 		}
+
+		if (hci_dev_test_flag(hdev, HCI_QUEUE_OOO_PACKET))
+			hci_process_pending_acl(hdev);
+
 	} else {
 		conn->state = BT_CLOSED;
 		if (conn->type == ACL_LINK)
@@ -4782,6 +4786,9 @@ static void hci_le_conn_complete_evt(struct hci_dev *hdev, struct sk_buff *skb)
 
 	hci_debugfs_create_conn(conn);
 	hci_conn_add_sysfs(conn);
+
+	if (hci_dev_test_flag(hdev, HCI_QUEUE_OOO_PACKET))
+		hci_process_pending_acl(hdev);
 
 	if (!ev->status) {
 		/* The remote features procedure is defined for master

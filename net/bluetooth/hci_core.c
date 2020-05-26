@@ -1693,6 +1693,7 @@ int hci_dev_do_close(struct hci_dev *hdev)
 	skb_queue_purge(&hdev->rx_q);
 	skb_queue_purge(&hdev->cmd_q);
 	skb_queue_purge(&hdev->raw_q);
+	skb_queue_purge(&hdev->ooo_q);
 
 	/* Drop last sent command */
 	if (hdev->sent_cmd) {
@@ -3187,6 +3188,37 @@ done:
 	return NOTIFY_STOP;
 }
 
+static bool hci_add_pending_acl(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	if (bt_cb(skb)->hci.ooo)
+		return false;
+
+	bt_cb(skb)->hci.ooo = true;
+	skb_queue_tail(&hdev->ooo_q, skb);
+
+	queue_delayed_work(hdev->workqueue, &hdev->remove_pending_acl,
+			   PENDING_ACL_TIMEOUT);
+
+	return true;
+}
+
+void hci_process_pending_acl(struct hci_dev *hdev)
+{
+	struct sk_buff *skb;
+
+	while ((skb = skb_dequeue(&hdev->ooo_q)))
+		skb_queue_tail(&hdev->rx_q, skb);
+}
+
+static void hci_remove_pending_acl(struct work_struct *work)
+{
+	struct hci_dev *hdev = container_of(work, struct hci_dev,
+					    remove_pending_acl.work);
+
+	/* This will effectively remove the pending acls */
+	hci_process_pending_acl(hdev);
+}
+
 /* Alloc HCI device */
 struct hci_dev *hci_alloc_dev(void)
 {
@@ -3277,10 +3309,12 @@ struct hci_dev *hci_alloc_dev(void)
 	INIT_WORK(&hdev->suspend_prepare, hci_prepare_suspend);
 
 	INIT_DELAYED_WORK(&hdev->power_off, hci_power_off);
+	INIT_DELAYED_WORK(&hdev->remove_pending_acl, hci_remove_pending_acl);
 
 	skb_queue_head_init(&hdev->rx_q);
 	skb_queue_head_init(&hdev->cmd_q);
 	skb_queue_head_init(&hdev->raw_q);
+	skb_queue_head_init(&hdev->ooo_q);
 
 	init_waitqueue_head(&hdev->req_wait_q);
 	init_waitqueue_head(&hdev->suspend_wait_q);
@@ -4329,8 +4363,6 @@ static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
 	struct hci_conn *conn;
 	__u16 handle, flags;
 
-	skb_pull(skb, HCI_ACL_HDR_SIZE);
-
 	handle = __le16_to_cpu(hdr->handle);
 	flags  = hci_flags(handle);
 	handle = hci_handle(handle);
@@ -4345,16 +4377,22 @@ static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
 	hci_dev_unlock(hdev);
 
 	if (conn) {
+		skb_pull(skb, HCI_ACL_HDR_SIZE);
+
 		hci_conn_enter_active_mode(conn, BT_POWER_FORCE_ACTIVE_OFF);
 
 		/* Send to upper protocol */
 		l2cap_recv_acldata(conn, skb, flags);
 		return;
-	} else {
-		bt_dev_err(hdev, "ACL packet for unknown connection handle %d",
-			   handle);
+	} else if (hci_dev_test_flag(hdev, HCI_QUEUE_OOO_PACKET)) {
+		if (hci_add_pending_acl(hdev, skb)) {
+			bt_dev_warn(hdev, "Queuing OOO ACL packet handle %d",
+				    handle);
+			return;
+		}
 	}
 
+	bt_dev_err(hdev, "ACL packet for unknown connection handle %d", handle);
 	kfree_skb(skb);
 }
 

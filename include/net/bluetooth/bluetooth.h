@@ -348,6 +348,7 @@ struct hci_ctrl {
 	u16 opcode;
 	u8 req_flags;
 	u8 req_event;
+	u8 ooo:1;
 	union {
 		hci_req_complete_t req_complete;
 		hci_req_complete_skb_t req_complete_skb;

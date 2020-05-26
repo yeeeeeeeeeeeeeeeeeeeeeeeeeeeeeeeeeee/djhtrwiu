@@ -221,6 +221,9 @@ struct adv_info {
 #define DEFAULT_CONN_INFO_MIN_AGE	1000
 #define DEFAULT_CONN_INFO_MAX_AGE	3000
 
+/* Time to keep ACL packets without a corresponding handle queued (1s) */
+#define PENDING_ACL_TIMEOUT		msecs_to_jiffies(1000)
+
 struct amp_assoc {
 	__u16	len;
 	__u16	offset;
@@ -404,6 +407,7 @@ struct hci_dev {
 	struct sk_buff_head	rx_q;
 	struct sk_buff_head	raw_q;
 	struct sk_buff_head	cmd_q;
+	struct sk_buff_head	ooo_q;
 
 	struct sk_buff		*sent_cmd;
 
@@ -480,6 +484,8 @@ struct hci_dev {
 	__u32			rpa_timeout;
 	struct delayed_work	rpa_expired;
 	bdaddr_t		rpa;
+
+	struct delayed_work	remove_pending_acl;
 
 #if IS_ENABLED(CONFIG_BT_LEDS)
 	struct led_trigger	*power_led;
@@ -1635,6 +1641,8 @@ void hci_le_start_enc(struct hci_conn *conn, __le16 ediv, __le64 rand,
 
 void hci_copy_identity_address(struct hci_dev *hdev, bdaddr_t *bdaddr,
 			       u8 *bdaddr_type);
+
+void hci_process_pending_acl(struct hci_dev *hdev);
 
 #define SCO_AIRMODE_MASK       0x0003
 #define SCO_AIRMODE_CVSD       0x0000
