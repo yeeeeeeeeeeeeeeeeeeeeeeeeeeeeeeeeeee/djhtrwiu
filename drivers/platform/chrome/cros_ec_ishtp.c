@@ -13,6 +13,7 @@
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/intel-ish-client-if.h>
+#include <linux/intel-ish-client-if.h>
 
 /*
  * ISH TX/RX ring buffer pool size
