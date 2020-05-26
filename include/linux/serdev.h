@@ -327,4 +327,8 @@ static inline int serdev_tty_port_unregister(struct tty_port *port)
 }
 #endif /* CONFIG_SERIAL_DEV_CTRL_TTYPORT */
 
+#ifdef CONFIG_ACPI
+int serdev_acpi_get_irq(struct serdev_device *serdev);
+#endif /*_CONFIG_ACPI */
+
 #endif /*_LINUX_SERDEV_H */
