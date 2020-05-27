@@ -182,24 +182,26 @@
 &mmc0 {
 	status = "okay";
 	bus-width = <8>;
-	max-frequency = <1000000>;
-//	cap-mmc-highspeed;
+	max-frequency = <192000000>;
+	cap-mmc-highspeed;
+	mmc-ddr-1_8v;
+	mmc-hs200-1_8v;
+	//mmc-hs400-1_8v;
 	no-sdio;
 	no-sd;
 	vmmc-supply = <&mmc_fixed_3v3>;
 	vqmmc-supply = <&mmc_fixed_1v8_io>;
 	non-removable;
-#if 0
-	pinctrl-names = "default";//, "state_uhs";
+	pinctrl-names = "default", "state_uhs";
 	pinctrl-0 = <&mmc0_pins_default>;
-#endif
+	pinctrl-1 = <&mmc0_pins_uhs>;
 };
 
 &mmc1 {
 	status = "okay";
-	pinctrl-names = "default";//, "state_uhs";
+	pinctrl-names = "default", "state_uhs";
 	pinctrl-0 = <&mmc1_pins_default>;
-//	pinctrl-1 = <&mmc1_pins_uhs>;
+	pinctrl-1 = <&mmc1_pins_default>;
 	bus-width = <4>;
 	max-frequency = <50000000>;
 //	cap-sd-highspeed;
@@ -281,7 +283,7 @@
 		};
 	};
 
-	mmc0_pins_default: mmc1default {
+	mmc0_pins_default: mmc0default {
 		pins_cmd_dat {
 			pinmux = <PINMUX_GPIO184__FUNC_MSDC0_DAT0>,
 				 <PINMUX_GPIO188__FUNC_MSDC0_DAT1>,
@@ -307,6 +309,41 @@
 			pinmux = <PINMUX_GPIO194__FUNC_MSDC0_RSTB>;
 			drive-strength = <MTK_DRIVE_14mA>;
 			mediatek,pull-down-adv = <01>;
+		};
+	};
+
+	mmc0_pins_uhs: mmc0uhs{
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO184__FUNC_MSDC0_DAT0>,
+				 <PINMUX_GPIO188__FUNC_MSDC0_DAT1>,
+				 <PINMUX_GPIO185__FUNC_MSDC0_DAT2>,
+				 <PINMUX_GPIO193__FUNC_MSDC0_DAT3>,
+				 <PINMUX_GPIO186__FUNC_MSDC0_DAT4>,
+				 <PINMUX_GPIO189__FUNC_MSDC0_DAT5>,
+				 <PINMUX_GPIO187__FUNC_MSDC0_DAT6>,
+				 <PINMUX_GPIO190__FUNC_MSDC0_DAT7>,
+				 <PINMUX_GPIO183__FUNC_MSDC0_CMD>;
+			input-enable;
+			drive-strength = <MTK_DRIVE_4mA>;
+			mediatek,pull-up-adv = <2>;
+		};
+
+		pins_clk {
+			pinmux = <PINMUX_GPIO192__FUNC_MSDC0_CLK>;
+			drive-strength = <MTK_DRIVE_4mA>;
+			mediatek,pull-down-adv = <2>;
+		};
+
+		pins_rst {
+			pinmux = <PINMUX_GPIO194__FUNC_MSDC0_RSTB>;
+			drive-strength = <MTK_DRIVE_14mA>;
+			mediatek,pull-down-adv = <01>;
+		};
+
+		pins_ds {
+			pinmux = <PINMUX_GPIO191__FUNC_MSDC0_DSL>;
+			drive-strength = <MTK_DRIVE_14mA>;
+			mediatek,pull-down-adv = <2>;
 		};
 	};
 

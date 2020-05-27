@@ -475,20 +475,14 @@
 			reg = <0 0x11f60000 0 0x1000>,
 			      <0 0x11f50000 0 0x1000>;
 			interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH 0>;
-			clocks = <&clk26m>, <&clk26m>;
-			clock-names = "source", "hclk";
+			clocks = <&topckgen CLK_TOP_MSDC50_0_SEL>,
+				 <&infracfg CLK_INFRA_MSDC0>,
+				 <&infracfg CLK_INFRA_MSDC0_SRC>;
+			clock-names = "source", "hclk", "source_cg";
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_MSDC>;
 
-			assigned-clocks = <&topckgen CLK_TOP_MSDC50_0_SEL>,
-					  <&topckgen CLK_TOP_MSDC30_1_SEL>,
-					  <&topckgen CLK_TOP_MSDC30_2_SEL>;
-/*					  <&topckgen CLK_TOP_MSDC50_0_H_SEL>,
-					  <&topckgen CLK_TOP_AES_MSDCFDE_SEL>;*/
-			assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL>,
-						 <&topckgen CLK_TOP_MSDCPLL_D2>,
-						 <&topckgen CLK_TOP_MSDCPLL_D2>;
-/*					  	 <&topckgen CLK_TOP_MAINPLL_D4_D2>,
-						 <&topckgen CLK_TOP_UNIVPLL_D6>;*/
+			assigned-clocks = <&topckgen CLK_TOP_MSDC50_0_SEL>;
+			assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL>;
 		};
 
 		mmc1: mmc@11f70000 {
@@ -496,9 +490,14 @@
 			reg = <0 0x11f70000 0 0x1000>,
 			      <0 0x11c70000 0 0x1000>;
 			interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH 0>;
-			clocks = <&clk26m>, <&clk26m>;
-			clock-names = "source", "hclk";
+			clocks = <&topckgen CLK_TOP_MSDC30_1_SEL>,
+				 <&infracfg CLK_INFRA_MSDC1>,
+				 <&infracfg CLK_INFRA_MSDC1_SRC>;
+			clock-names = "source", "hclk", "source_cg";
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_MSDC>;
+
+			assigned-clocks = <&topckgen CLK_TOP_MSDC30_1_SEL>;
+			assigned-clock-parents = <&topckgen CLK_TOP_MSDCPLL_D2>;
 		};
 
 		ufsphy: phy@11fa0000 {

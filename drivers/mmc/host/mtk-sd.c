@@ -1396,12 +1396,10 @@ static int msdc_ops_switch_volt(struct mmc_host *mmc, struct mmc_ios *ios)
 				ret, ios->signal_voltage);
 		} else {
 			/* Apply different pinctrl settings for different signal voltage */
-#if 0
 			if (ios->signal_voltage == MMC_SIGNAL_VOLTAGE_180)
 				pinctrl_select_state(host->pinctrl, host->pins_uhs);
 			else
 				pinctrl_select_state(host->pinctrl, host->pins_default);
-#endif
 		}
 	}
 	return ret;
@@ -2293,7 +2291,6 @@ static int msdc_drv_probe(struct platform_device *pdev)
 		goto host_free;
 	}
 
-#if 0
 	host->pinctrl = devm_pinctrl_get(&pdev->dev);
 	if (IS_ERR(host->pinctrl)) {
 		ret = PTR_ERR(host->pinctrl);
@@ -2314,7 +2311,6 @@ static int msdc_drv_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "Cannot find pinctrl uhs!\n");
 		goto host_free;
 	}
-#endif
 
 	msdc_of_property_parse(pdev, host);
 
