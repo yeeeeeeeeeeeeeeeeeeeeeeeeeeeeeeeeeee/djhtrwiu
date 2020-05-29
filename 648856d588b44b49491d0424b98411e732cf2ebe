@@ -52,6 +52,24 @@
       "revId": "648856d588b44b49491d0424b98411e732cf2ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ae53e3e_ad044f65",
+        "filename": "arch/x86/entry/vdso/vclock_gettime.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-05-29T21:01:49Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand why it\u0027s necessary to -1 things the CQ is catching already?",
+      "parentUuid": "08b68f1b_190c1dac",
+      "revId": "648856d588b44b49491d0424b98411e732cf2ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
