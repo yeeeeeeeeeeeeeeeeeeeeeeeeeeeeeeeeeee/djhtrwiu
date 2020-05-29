@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ea8af56_4a94d9e2",
+        "filename": "arch/x86/entry/vdso/vclock_gettime.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-05-29T20:49:58Z",
+      "side": 1,
+      "message": "Same error as with other kernel branches.",
+      "revId": "648856d588b44b49491d0424b98411e732cf2ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
