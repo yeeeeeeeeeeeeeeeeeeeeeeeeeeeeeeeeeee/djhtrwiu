@@ -3272,10 +3272,23 @@ enum drm_connector_status drm_dp_mst_detect_port(struct drm_connector *connector
 {
 	enum drm_connector_status status = connector_status_disconnected;
 
+	/*
+	 * Take the destroy_connector_lock to avoid freeing the port/connector
+	 * while we do our EDID read.
+	 */
+	mutex_lock(&mgr->destroy_connector_lock);
+
 	/* we need to search for the port in the mgr in case its gone */
+<<<<<<< HEAD   (832984 Revert "CHROMIUM: MALI: Fix the suspend power issue")
 	port = drm_dp_mst_topology_get_port_validated(mgr, port);
 	if (!port)
+=======
+	port = drm_dp_get_validated_port_ref(mgr, port);
+	if (!port) {
+		mutex_unlock(&mgr->destroy_connector_lock);
+>>>>>>> CHANGE (46fb8f CHROMIUM: drm/mst: "Fix" the race between detect and connect)
 		return connector_status_disconnected;
+	}
 
 	if (!port->ddps)
 		goto out;
@@ -3298,7 +3311,12 @@ enum drm_connector_status drm_dp_mst_detect_port(struct drm_connector *connector
 		break;
 	}
 out:
+<<<<<<< HEAD   (832984 Revert "CHROMIUM: MALI: Fix the suspend power issue")
 	drm_dp_mst_topology_put_port(port);
+=======
+	drm_dp_put_port(port);
+	mutex_unlock(&mgr->destroy_connector_lock);
+>>>>>>> CHANGE (46fb8f CHROMIUM: drm/mst: "Fix" the race between detect and connect)
 	return status;
 }
 EXPORT_SYMBOL(drm_dp_mst_detect_port);
@@ -3951,8 +3969,16 @@ static void drm_dp_destroy_connector_work(struct work_struct *work)
 			break;
 		}
 		list_del(&port->next);
-		mutex_unlock(&mgr->destroy_connector_lock);
 
+<<<<<<< HEAD   (832984 Revert "CHROMIUM: MALI: Fix the suspend power issue")
+=======
+		/*
+		 * If you are here, you're experiencing a race where something
+		 * else is using this port. Try wrapping the racing code with
+		 * destroy_connector_lock like we did in drm_dp_mst_detect_port
+		 */
+		WARN_ON(kref_read(&port->kref) != 1);
+>>>>>>> CHANGE (46fb8f CHROMIUM: drm/mst: "Fix" the race between detect and connect)
 		INIT_LIST_HEAD(&port->next);
 
 		mgr->cbs->destroy_connector(mgr, port->connector);
@@ -3962,6 +3988,7 @@ static void drm_dp_destroy_connector_work(struct work_struct *work)
 
 		drm_dp_mst_put_port_malloc(port);
 		send_hotplug = true;
+		mutex_unlock(&mgr->destroy_connector_lock);
 	}
 	if (send_hotplug)
 		(*mgr->cbs->hotplug)(mgr);
