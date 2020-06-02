@@ -1155,7 +1155,10 @@
 			interrupts = <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH 0>;
 			phys = <&u2port0 PHY_TYPE_USB2>,
 			       <&u3port0 PHY_TYPE_USB3>;
-			clocks = <&clk26m>, <&clk26m>, <&clk26m>, <&clk26m>;
+			clocks = <&infracfg CLK_INFRA_SSUSB>,
+				 <&infracfg CLK_INFRA_SSUSB_XHCI>,
+				 <&infracfg CLK_INFRA_SSUSB_XHCI>,
+				 <&infracfg CLK_INFRA_SSUSB_XHCI>;
 			clock-names = "sys_ck", "ref_ck", "mcu_ck", "dma_ck";
 			mediatek,syscon-wakeup = <&pericfg 0x420 2>;
 			#address-cells = <2>;
@@ -1168,9 +1171,11 @@
 				reg = <0 0x11200000 0 0x1000>;
 				reg-names = "mac";
 				interrupts = <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH 0>;
-				clocks = <&clk26m>,
-					 <&clk26m>, <&clk26m>,
-					 <&clk26m>, <&clk26m>;
+				clocks = <&infracfg CLK_INFRA_SSUSB>,
+					 <&infracfg CLK_INFRA_SSUSB_XHCI>,
+					 <&infracfg CLK_INFRA_SSUSB_XHCI>,
+					 <&infracfg CLK_INFRA_SSUSB_XHCI>,
+					 <&infracfg CLK_INFRA_SSUSB_XHCI>;
 				clock-names = "sys_ck",
 					      "xhci_ck", "ref_ck",
 					      "mcu_ck", "dma_ck";
