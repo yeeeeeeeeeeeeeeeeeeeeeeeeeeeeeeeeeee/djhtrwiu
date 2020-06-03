@@ -92,7 +92,6 @@
 		pinctrl-0 = <&pp1000_mipibrdg_en>;
 
 		enable-active-high;
-		regulator-always-on;
 
 		gpio = <&pio 129 GPIO_ACTIVE_HIGH>;
 	};
@@ -104,7 +103,6 @@
 		pinctrl-0 = <&pp1800_mipibrdg_en>;
 
 		enable-active-high;
-		regulator-always-on;
 
 		gpio = <&pio 128 GPIO_ACTIVE_HIGH>;
 	};
@@ -131,7 +129,6 @@
 		pinctrl-0 = <&pp3300_mipibrdg_en>;
 
 		enable-active-high;
-		regulator-always-on;
 
 		gpio = <&pio 127 GPIO_ACTIVE_HIGH>;
 	};

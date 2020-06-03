@@ -957,6 +957,42 @@ static int sp_tx_edid_read(struct anx7625_data *ctx,
 	return (blocks_num + 1);
 }
 
+static void anx7625_regulator_enable(struct anx7625_data *ctx)
+{
+	struct device *dev = &ctx->client->dev;
+	int ret;
+
+	if (!ctx->has_regulator)
+		return;
+
+	ret = regulator_bulk_enable(ARRAY_SIZE(ctx->supplies),
+				    ctx->supplies);
+	if (ret < 0)
+		DRM_DEV_ERROR(dev, "enable regulators failed: %d\n", ret);
+	else
+		DRM_DEV_DEBUG_DRIVER(dev, "enable regulators success\n");
+
+	usleep_range(15000, 16000);
+
+	return;
+}
+
+static void anx7625_regulator_disable(struct anx7625_data *ctx)
+{
+	struct device *dev = &ctx->client->dev;
+	int ret;
+
+	if (!ctx->has_regulator)
+		return;
+
+	ret = regulator_bulk_disable(ARRAY_SIZE(ctx->supplies),
+				     ctx->supplies);
+	if (ret < 0)
+		DRM_DEV_ERROR(dev, "disable regulators failed: %d\n", ret);
+	else
+		DRM_DEV_DEBUG_DRIVER(dev, "disable regulators success\n");
+}
+
 static void anx7625_power_on(struct anx7625_data *ctx)
 {
 	struct device *dev = &ctx->client->dev;
@@ -965,6 +1001,8 @@ static void anx7625_power_on(struct anx7625_data *ctx)
 		DRM_DEV_DEBUG_DRIVER(dev, "not low power mode!\n");
 		return;
 	}
+
+	anx7625_regulator_enable(ctx);
 
 	/* Power on pin enable */
 	gpiod_set_value(ctx->pdata.gpio_p_on, 1);
@@ -989,6 +1027,9 @@ static void anx7625_power_standby(struct anx7625_data *ctx)
 	usleep_range(1000, 1100);
 	gpiod_set_value(ctx->pdata.gpio_p_on, 0);
 	usleep_range(1000, 1100);
+
+	anx7625_regulator_disable(ctx);
+
 	DRM_DEV_DEBUG_DRIVER(dev, "power down\n");
 }
 
@@ -1144,12 +1185,12 @@ static int anx7625_init_regulator(struct anx7625_data *platform)
 	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(platform->supplies),
 				      platform->supplies);
 	if (ret) {
-		DRM_DEV_DEBUG_DRIVER(dev, "no need to control regulator\n");
+		DRM_DEV_ERROR(dev, "no need to control regulator ret=%d\n", ret);
 		return ret;
 	}
 
 	platform->has_regulator = 1;
-	DRM_DEV_DEBUG_DRIVER(dev, "found regulator control\n");
+	DRM_DEV_ERROR(dev, "found regulator control\n");
 
 	return 0;
 }
@@ -1426,44 +1467,6 @@ static inline struct anx7625_data *bridge_to_anx7625(struct drm_bridge *bridge)
 	return container_of(bridge, struct anx7625_data, bridge);
 }
 
-static void anx7625_regulator_enable(struct drm_bridge *bridge)
-{
-	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
-	struct device *dev = &ctx->client->dev;
-	int ret;
-
-	if (!ctx->has_regulator)
-		return;
-
-	ret = regulator_bulk_enable(ARRAY_SIZE(ctx->supplies),
-				    ctx->supplies);
-	if (ret < 0)
-		DRM_DEV_ERROR(dev, "enable regulators failed: %d\n", ret);
-	else
-		DRM_DEV_DEBUG_DRIVER(dev, "enable regulators success\n");
-
-	usleep_range(15000, 16000);
-
-	return;
-}
-
-static void anx7625_regulator_disable(struct drm_bridge *bridge)
-{
-	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
-	struct device *dev = &ctx->client->dev;
-	int ret;
-
-	if (!ctx->has_regulator)
-		return;
-
-	ret = regulator_bulk_disable(ARRAY_SIZE(ctx->supplies),
-				     ctx->supplies);
-	if (ret < 0)
-		DRM_DEV_ERROR(dev, "disable regulators failed: %d\n", ret);
-	else
-		DRM_DEV_DEBUG_DRIVER(dev, "disable regulators success\n");
-}
-
 static void anx7625_post_disable(struct drm_bridge *bridge)
 {
 	struct anx7625_data *ctx = bridge_to_anx7625(bridge);
@@ -1480,8 +1483,6 @@ static void anx7625_post_disable(struct drm_bridge *bridge)
 		DRM_DEV_ERROR(dev, "fail to unprepare panel: %d\n", ret);
 	else
 		DRM_DEV_DEBUG_DRIVER(dev, "backlight unprepared.\n");
-
-	anx7625_regulator_disable(bridge);
 
 	atomic_set(&ctx->panel_power, 0);
 }
@@ -1502,8 +1503,6 @@ static void anx7625_pre_enable(struct drm_bridge *bridge)
 		DRM_DEV_ERROR(dev, "fail to prepare panel: %d\n", ret);
 	else
 		DRM_DEV_DEBUG_DRIVER(dev, "backlight prepared.\n");
-
-	anx7625_regulator_enable(bridge);
 
 	atomic_set(&ctx->panel_power, 1);
 }
