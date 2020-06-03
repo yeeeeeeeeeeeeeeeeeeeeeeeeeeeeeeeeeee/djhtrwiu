@@ -723,13 +723,13 @@ static const char * const mcu_bus_parents[] = {
 	"armpll_div_pll2"
 };
 
-static struct mtk_composite mcu_muxes[] = {
+static struct mtk_mux mcu_muxes[] = {
 	/* mp0_pll_divider_cfg */
-	MUX(CLK_MCU_MP0_SEL, "mcu_mp0_sel", mcu_mp0_parents, 0x7A0, 9, 2),
+	MUX_SIMPLE(CLK_MCU_MP0_SEL, "mcu_mp0_sel", mcu_mp0_parents, 0x7A0, 9, 2),
 	/* mp2_pll_divider_cfg */
-	MUX(CLK_MCU_MP2_SEL, "mcu_mp2_sel", mcu_mp2_parents, 0x7A8, 9, 2),
+	MUX_SIMPLE(CLK_MCU_MP2_SEL, "mcu_mp2_sel", mcu_mp2_parents, 0x7A8, 9, 2),
 	/* bus_pll_divider_cfg */
-	MUX(CLK_MCU_BUS_SEL, "mcu_bus_sel", mcu_bus_parents, 0x7C0, 9, 2),
+	MUX_SIMPLE(CLK_MCU_BUS_SEL, "mcu_bus_sel", mcu_bus_parents, 0x7C0, 9, 2),
 };
 
 static struct mtk_composite top_aud_divs[] = {
@@ -1261,16 +1261,10 @@ static int clk_mt8183_mcu_probe(struct platform_device *pdev)
 {
 	struct clk_onecell_data *clk_data;
 	struct device_node *node = pdev->dev.of_node;
-	void __iomem *base;
-	struct resource *res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-
-	base = devm_ioremap_resource(&pdev->dev, res);
-	if (IS_ERR(base))
-		return PTR_ERR(base);
 
 	clk_data = mtk_alloc_clk_data(CLK_MCU_NR_CLK);
 
-	mtk_clk_register_composites(mcu_muxes, ARRAY_SIZE(mcu_muxes), base,
+	mtk_clk_register_muxes(mcu_muxes, ARRAY_SIZE(mcu_muxes), node,
 			&mt8183_clk_lock, clk_data);
 
 	return of_clk_add_provider(node, of_clk_src_onecell_get, clk_data);
