@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd4cd906_134a8cb6",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-05T22:08:03Z",
+      "side": 1,
+      "message": "Should be `__u8 parameters[]`. See commit 14a81bf021fb428 for more info.",
+      "revId": "e90a741e4710836054357c7ea014d824e167c399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcfb5926_e966894c",
+        "filename": "include/net/bluetooth/mgmt.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2020-06-05T22:08:03Z",
+      "side": 1,
+      "message": "Same as above. `__u8 parameters[]`.",
+      "revId": "e90a741e4710836054357c7ea014d824e167c399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
