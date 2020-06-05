@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7e71bc8_c6ae4cf1",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-06-05T21:24:01Z",
+      "side": 1,
+      "message": "this is a bad merge when I tried to am the upstream patch I had prepared.  I\u0027ll get this fixed in the next iteration.",
+      "range": {
+        "startLine": 2966,
+        "startChar": 2,
+        "endLine": 2966,
+        "endChar": 45
+      },
+      "revId": "3c669ad8c17c1de1c50527f9c568bd91797c42b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
