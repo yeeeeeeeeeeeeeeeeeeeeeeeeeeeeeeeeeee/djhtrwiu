@@ -725,9 +725,9 @@ static const char * const mcu_bus_parents[] = {
 
 static struct mtk_mux mcu_muxes[] = {
 	/* mp0_pll_divider_cfg */
-	MUX_SIMPLE(CLK_MCU_MP0_SEL, "mcu_mp0_sel", mcu_mp0_parents, 0x7A0, 9, 2),
+	MUX_SIMPLE_STEP(CLK_MCU_MP0_SEL, "mcu_mp0_sel", mcu_mp0_parents, 2, 0x7A0, 9, 2),
 	/* mp2_pll_divider_cfg */
-	MUX_SIMPLE(CLK_MCU_MP2_SEL, "mcu_mp2_sel", mcu_mp2_parents, 0x7A8, 9, 2),
+	MUX_SIMPLE_STEP(CLK_MCU_MP2_SEL, "mcu_mp2_sel", mcu_mp2_parents, 2, 0x7A8, 9, 2),
 	/* bus_pll_divider_cfg */
 	MUX_SIMPLE(CLK_MCU_BUS_SEL, "mcu_bus_sel", mcu_bus_parents, 0x7C0, 9, 2),
 };

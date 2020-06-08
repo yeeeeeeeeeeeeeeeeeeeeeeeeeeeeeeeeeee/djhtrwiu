@@ -4,6 +4,7 @@
  * Author: Owen Chen <owen.chen@mediatek.com>
  */
 
+#include <linux/clk.h>
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/slab.h>
@@ -16,7 +17,9 @@ struct mtk_clk_mux {
 	struct clk_hw hw;
 	struct regmap *regmap;
 	const struct mtk_mux *data;
-
+	struct notifier_block nb;
+	u8 step_parent_idx;
+	u8 main_parent_idx;
 	spinlock_t *lock;
 };
 
@@ -41,6 +44,8 @@ static u8 get_parent(struct mtk_clk_mux *mux)
 static void set_parent(struct mtk_clk_mux *mux, u8 index)
 {
 	u32 val, orig, mask = GENMASK(mux->data->mux_width - 1, 0);
+
+	pr_info("clk: %s set_parent %u\n", clk_hw_get_name(&mux->hw), index);
 
 	if (is_simple_type(mux)) {
 		regmap_update_bits(mux->regmap, mux->data->mux_ofs,
@@ -113,6 +118,8 @@ static int mtk_clk_mux_set_parent_lock(struct clk_hw *hw, u8 index)
 	struct mtk_clk_mux *mux = to_mtk_clk_mux(hw);
 	unsigned long flags = 0;
 
+	pr_info("clk: %s set_parent_lock %u\n", clk_hw_get_name(hw), index);
+
 	if (mux->lock)
 		spin_lock_irqsave(mux->lock, flags);
 	else
@@ -126,6 +133,25 @@ static int mtk_clk_mux_set_parent_lock(struct clk_hw *hw, u8 index)
 		__release(mux->lock);
 
 	return 0;
+}
+
+static int mtk_clk_mux_notifier_cb(struct notifier_block *nb,
+				   unsigned long event, void *data)
+{
+	struct mtk_clk_mux *mux = container_of(nb, struct mtk_clk_mux, nb);
+	struct clk_notifier_data *cnd = (struct clk_notifier_data *)data;
+
+	pr_info("clk: %s noti: %lu %lu --> %lu\n", clk_hw_get_name(&mux->hw), event,
+			cnd->old_rate, cnd->new_rate);
+
+	if (event == PRE_RATE_CHANGE && cnd->parent &&
+	    __clk_get_hw(cnd->parent) == clk_hw_get_parent_by_index(&mux->hw, mux->main_parent_idx))
+			set_parent(mux, mux->data->step_parent);
+	else if (event == POST_RATE_CHANGE && cnd->parent &&
+	         __clk_get_hw(cnd->parent) == clk_hw_get_parent_by_index(&mux->hw, mux->main_parent_idx))
+			set_parent(mux, mux->main_parent_idx);
+
+	return NOTIFY_OK;
 }
 
 static const struct clk_ops mtk_mux_ops = {
@@ -172,6 +198,28 @@ struct clk *mtk_clk_register_mux(const struct mtk_mux *mux,
 	if (IS_ERR(clk)) {
 		kfree(clk_mux);
 		return clk;
+	}
+
+	if (mux->step_parent >= 0) {
+		u8 main_parent = get_parent(clk_mux);
+		u8 step_parent = mux->step_parent;
+
+		if (main_parent == step_parent ||
+		    step_parent >= mux->num_parents ||
+		    main_parent >= mux->num_parents) {
+			pr_err("clk: failed to register step-mux clock %s\n",
+				mux->name);
+			return ERR_PTR(-EINVAL);
+		}
+
+		clk_mux->step_parent_idx = step_parent;
+		clk_mux->main_parent_idx = main_parent;
+
+		clk_mux->nb.notifier_call = mtk_clk_mux_notifier_cb;
+		clk_notifier_register(clk, &clk_mux->nb);
+
+		pr_info("clk: step_rate %s: step-parent=%d main-parent=%d\n",
+				mux->name, step_parent, main_parent);
 	}
 
 	return clk;

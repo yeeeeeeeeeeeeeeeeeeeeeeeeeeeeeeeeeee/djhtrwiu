@@ -211,6 +211,7 @@ static int mtk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
 	mtk_pll_calc_values(pll, &pcw, &postdiv, rate, parent_rate);
 	mtk_pll_set_rate_regs(pll, pcw, postdiv);
 
+	pr_info("clk: %s set_rate %lu\n", clk_hw_get_name(hw), rate);
 	return 0;
 }
 
