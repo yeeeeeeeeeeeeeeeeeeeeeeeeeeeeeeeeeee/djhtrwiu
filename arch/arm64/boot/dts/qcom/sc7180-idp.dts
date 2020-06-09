@@ -336,6 +336,11 @@
 	status = "okay";
 };
 
+&ipa {
+	status = "okay";
+	modem-init;
+};
+
 &mdp {
 	status = "okay";
 };
