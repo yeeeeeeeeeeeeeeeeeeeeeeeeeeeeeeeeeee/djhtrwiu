@@ -513,6 +513,9 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	struct resource *mem;
 	int ret;
 
+	pr_info("%s\n", __func__);
+	pr_err("%s\n", __func__);
+
 	mmsys_priv = devm_kzalloc(dev, sizeof(*mmsys_priv), GFP_KERNEL);
 	if (!mmsys_priv)
 		return -ENOMEM;
@@ -539,6 +542,8 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 					    PLATFORM_DEVID_AUTO, NULL, 0);
 	if (IS_ERR(drm))
 		return PTR_ERR(drm);
+
+	pr_info("%s done\n", __func__);
 
 	return 0;
 }

@@ -62,8 +62,8 @@ static void td4330_dcs_write(struct td4330 *ctx, const void *data, size_t len)
 	ret = mipi_dsi_dcs_write_buffer(dsi, data, len);
 	if (ret < 0) {
 		dev_err(ctx->dev,
-			"error 0x%x writing dcs seq: 0x%x data(0x%p)\n",
-			(unsigned int)ret, (unsigned int)len, data);
+			"error %d writing dcs seq: 0x%x data(0x%p)\n",
+			ret, (unsigned int)len, data);
 		ctx->error = ret;
 	}
 }

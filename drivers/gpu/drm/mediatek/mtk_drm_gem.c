@@ -4,6 +4,7 @@
  */
 
 #include <linux/dma-buf.h>
+#include <linux/pm_runtime.h>
 #include <drm/mediatek_drm.h>
 
 #include <drm/drm.h>
@@ -55,6 +56,12 @@ struct mtk_drm_gem_obj *mtk_drm_gem_create(struct drm_device *dev,
 
 	if (!alloc_kmap)
 		mtk_gem->dma_attrs |= DMA_ATTR_NO_KERNEL_MAPPING;
+
+	ret = pm_runtime_get_sync(priv->dma_dev);
+	if (ret < 0)
+		DRM_DEV_ERROR(priv->dma_dev, "Failed to enable power domain: %d\n",
+			      ret);
+	pr_err("%s %s size %d ret %d\n", __func__, dev_name(priv->dma_dev), obj->size, ret);
 
 	mtk_gem->cookie = dma_alloc_attrs(priv->dma_dev, obj->size,
 					  &mtk_gem->dma_addr, GFP_KERNEL,

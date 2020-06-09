@@ -41,6 +41,8 @@ int mtk_mipi_tx_pll_set_rate(struct clk_hw *hw, unsigned long rate,
 
 	dev_dbg(mipi_tx->dev, "set rate: %lu Hz\n", rate);
 
+	pr_err("%s \n", __func__);
+
 	mipi_tx->data_rate = rate;
 
 	return 0;
@@ -59,6 +61,8 @@ static int mtk_mipi_tx_power_on(struct phy *phy)
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
 	int ret;
 
+	pr_err("%s \n", __func__);
+
 	/* Power up core and enable PLL */
 	ret = clk_prepare_enable(mipi_tx->pll);
 	if (ret < 0)
@@ -72,6 +76,8 @@ static int mtk_mipi_tx_power_on(struct phy *phy)
 static int mtk_mipi_tx_power_off(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
+
+	pr_err("%s \n", __func__);
 
 	/* Enable pad tie low, disable DSI Lane LDO outputs */
 	mipi_tx->driver_data->mipi_tx_disable_signal(phy);
@@ -117,6 +123,8 @@ static int mtk_mipi_tx_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to get memory resource: %d\n", ret);
 		return ret;
 	}
+
+	pr_err("%s regs 0x%px 0x%X\n", __func__, mipi_tx->regs, mem->start);
 
 	ref_clk = devm_clk_get(dev, NULL);
 	if (IS_ERR(ref_clk)) {

@@ -3,6 +3,8 @@
  * Copyright (c) 2015 MediaTek Inc.
  */
 
+#include <drm/drmP.h>
+
 #include <drm/drm_fourcc.h>
 
 #include <linux/clk.h>
@@ -147,6 +149,11 @@ static void mtk_ovl_config(struct mtk_ddp_comp *comp, unsigned int w,
 		mtk_ddp_write_relaxed(cmdq_pkt, h << 16 | w, comp,
 				      DISP_REG_OVL_ROI_SIZE);
 	mtk_ddp_write_relaxed(cmdq_pkt, 0x0, comp, DISP_REG_OVL_ROI_BGCLR);
+
+	DRM_DEBUG_DRIVER("cmdq_pkt %px 0x%X %d comp_id %d reg %px bgclr 0x%X\n",
+			cmdq_pkt, cmdq_pkt, cmdq_pkt?1:0,
+			comp->id, comp->regs,
+			readl(comp->regs + DISP_REG_OVL_ROI_BGCLR));
 
 	mtk_ddp_write(cmdq_pkt, 0x1, comp, DISP_REG_OVL_RST);
 	mtk_ddp_write(cmdq_pkt, 0x0, comp, DISP_REG_OVL_RST);

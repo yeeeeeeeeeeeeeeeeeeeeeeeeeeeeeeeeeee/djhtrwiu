@@ -469,6 +469,12 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 		writel(vm->vactive << 16 | vm->hactive,
 		       dsi->regs + DSI_SIZE_CON);
 
+	pr_err("%s 0x%px %dx%d 0x%X\n",
+		__func__,
+		dsi->regs,
+		vm->hactive, vm->vactive,
+		readl(dsi->regs + DSI_SIZE_CON));
+
 	horizontal_sync_active_byte = (vm->hsync_len * dsi_tmp_buf_bpp - 10);
 
 	if (dsi->mode_flags & MIPI_DSI_MODE_VIDEO_SYNC_PULSE)
@@ -619,8 +625,12 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 	int ret;
 	u32 bit_per_pixel;
 
-	if (++dsi->refcount != 1)
+	if (++dsi->refcount != 1) {
+		pr_warn("%s aready power on %d\n", __func__, dsi->refcount);
 		return 0;
+	}
+
+	DRM_DEBUG_DRIVER("%s\n", __func__);
 
 	switch (dsi->format) {
 	case MIPI_DSI_FMT_RGB565:
@@ -645,7 +655,9 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		goto err_refcount;
 	}
 
-	phy_power_on(dsi->phy);
+	ret = phy_power_on(dsi->phy);
+
+	dev_err(dev, "phy_power_on %d\n", ret);
 
 	ret = clk_prepare_enable(dsi->engine_clk);
 	if (ret < 0) {
@@ -665,6 +677,11 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 		writel(FORCE_COMMIT | BYPASS_SHADOW,
 		       dsi->regs + DSI_SHADOW_DEBUG);
 
+	pr_err("%s 0x%px shadow 0x%X\n",
+			__func__,
+			dsi->regs,
+			readl(dsi->regs + DSI_SHADOW_DEBUG));
+
 	mtk_dsi_reset_engine(dsi);
 	mtk_dsi_phy_timconfig(dsi);
 
@@ -682,6 +699,7 @@ static int mtk_dsi_poweron(struct mtk_dsi *dsi)
 
 	if (dsi->panel) {
 		if (drm_panel_prepare(dsi->panel)) {
+			dump_stack();
 			DRM_ERROR("failed to prepare the panel\n");
 			goto err_disable_digital_clk;
 		}
@@ -741,8 +759,12 @@ static void mtk_output_dsi_enable(struct mtk_dsi *dsi)
 {
 	int ret;
 
-	if (dsi->enabled)
+	if (dsi->enabled) {
+		pr_warn("%s aready enable %d\n", __func__, dsi->enabled);
 		return;
+	}
+
+	DRM_DEBUG_DRIVER("%s\n", __func__);
 
 	ret = mtk_dsi_poweron(dsi);
 	if (ret < 0) {
@@ -822,6 +844,8 @@ static void mtk_dsi_encoder_disable(struct drm_encoder *encoder)
 static void mtk_dsi_encoder_enable(struct drm_encoder *encoder)
 {
 	struct mtk_dsi *dsi = encoder_to_dsi(encoder);
+
+	DRM_DEBUG_DRIVER("%s\n", __func__);
 
 	mtk_output_dsi_enable(dsi);
 }
@@ -936,6 +960,8 @@ static void mtk_dsi_destroy_conn_enc(struct mtk_dsi *dsi)
 static void mtk_dsi_ddp_start(struct mtk_ddp_comp *comp)
 {
 	struct mtk_dsi *dsi = container_of(comp, struct mtk_dsi, ddp_comp);
+
+	DRM_DEBUG_DRIVER("%s\n", __func__);
 
 	mtk_dsi_poweron(dsi);
 }
@@ -1223,6 +1249,8 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to ioremap memory: %d\n", ret);
 		goto err_unregister_host;
 	}
+
+	pr_err("%s regs 0x%px 0x%X\n", __func__, dsi->regs, regs->start);
 
 	dsi->phy = devm_phy_get(dev, "dphy");
 	if (IS_ERR(dsi->phy)) {
