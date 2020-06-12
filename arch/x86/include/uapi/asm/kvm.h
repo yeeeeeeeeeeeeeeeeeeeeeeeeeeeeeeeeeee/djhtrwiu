@@ -80,13 +80,12 @@ struct kvm_pic_state {
 	__u8 elcr_mask;
 };
 
-#define KVM_IOAPIC_NUM_PINS  24
+#define KVM_IOAPIC_NUM_PINS  64
 struct kvm_ioapic_state {
 	__u64 base_address;
 	__u32 ioregsel;
 	__u32 id;
-	__u32 irr;
-	__u32 pad;
+	__u64 irr;
 	union {
 		__u64 bits;
 		struct {
