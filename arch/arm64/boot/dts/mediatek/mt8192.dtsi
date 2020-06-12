@@ -40,7 +40,7 @@
 
 	/* chosen */
 	chosen: chosen {
-		bootargs = "console=tty0 console=ttyS0,921600n1 root=/dev/ram vmalloc=400M slub_debug=OFZPU swiotlb=noforce firmware_class.path=/vendor/firmware page_owner=on loop.max_part=7";
+		bootargs = "console=tty0 console=ttyS0,921600n1 root=/dev/mmcblk0p43 rootwait earlycon=mtk8250,mmio32,0x11002000 earlyprintk=ttyS0,921600n8 ";
 		kaslr-seed = <0 0>;
 	};
 
@@ -388,7 +388,6 @@
 			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH 0>;
 			clocks = <&clk26m>, <&infracfg CLK_INFRA_UART0>;
 			clock-names = "baud", "bus";
-			status = "disabled";
 		};
 
 		uart1: serial@11003000 {
@@ -470,6 +469,7 @@
 			compatible = "mediatek,mt8192-msdc_top", "syscon";
 			reg = <0 0x11f10000 0 0x1000>;
 			#clock-cells = <1>;
+			power-domains = <&scpsys MT8192_POWER_DOMAIN_MSDC>;
 		};
 
 		mmc0: mmc@11f60000 {
@@ -1330,7 +1330,6 @@
 			#address-cells = <2>;
 			#size-cells = <2>;
 			ranges;
-			status = "disabled";
 
 			usb_host0: xhci@11200000 {
 				compatible = "mediatek,mt6873-xhci",
