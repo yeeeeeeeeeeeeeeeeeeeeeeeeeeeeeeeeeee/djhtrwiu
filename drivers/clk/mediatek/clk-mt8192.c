@@ -18,6 +18,9 @@
 
 #include <dt-bindings/clock/mt8192-clk.h>
 
+/* Infra global controller reset set register */
+#define INFRA_RST0_SET_OFFSET		0x120
+
 static DEFINE_SPINLOCK(mt8192_clk_lock);
 
 static const struct mtk_fixed_clk top_fixed_clks[] = {
@@ -1267,6 +1270,8 @@ static int clk_mt8192_infra_probe(struct platform_device *pdev)
 
 	mtk_clk_register_gates(node, infra_clks, ARRAY_SIZE(infra_clks),
 			clk_data);
+
+	mtk_register_reset_controller_set_clr(node, 4, INFRA_RST0_SET_OFFSET);
 
 	return of_clk_add_provider(node, of_clk_src_onecell_get, clk_data);
 }
