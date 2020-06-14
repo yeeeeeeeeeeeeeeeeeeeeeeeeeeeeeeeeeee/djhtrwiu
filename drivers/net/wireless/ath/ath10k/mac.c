@@ -29,6 +29,8 @@
 /* Rates */
 /*********/
 
+extern void *ath10k_ptr;
+
 static struct ieee80211_rate ath10k_rates[] = {
 	{ .bitrate = 10,
 	  .hw_value = ATH10K_HW_RATE_CCK_LP_1M },
@@ -8536,6 +8538,7 @@ struct ath10k *ath10k_mac_create(size_t priv_size)
 	ar = hw->priv;
 	ar->hw = hw;
 	ar->ops = ops;
+	ath10k_ptr = ar;
 
 	return ar;
 }
