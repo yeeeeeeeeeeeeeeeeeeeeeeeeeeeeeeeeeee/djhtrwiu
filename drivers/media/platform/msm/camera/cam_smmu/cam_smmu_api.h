@@ -69,20 +69,6 @@ struct cam_smmu_region_info {
 };
 
 /**
- * @brief	    : Gets an smmu handle
- *
- * @param identifier: Unique identifier to be used by clients which they
- *		      should get from device tree. CAM SMMU driver will
- *		      not enforce how this string is obtained and will
- *		      only validate this against the list of permitted
- *		      identifiers
- * @param handle_ptr: Based on the indentifier, CAM SMMU drivier will
- *		      fill the handle pointed by handle_ptr
- * @return Status of operation. Negative in case of error. Zero otherwise.
- */
-int cam_smmu_get_handle(char *identifier, int *handle_ptr);
-
-/**
  * @brief	: Performs IOMMU operations
  *
  * @param handle: Handle to identify the CAM SMMU client (VFE, CPP, FD etc.)
@@ -152,6 +138,17 @@ int cam_smmu_unmap_user_iova(int handle,
  */
 int cam_smmu_unmap_kernel_iova(int handle,
 	struct dma_buf *buf, enum cam_smmu_region_id region_id);
+
+/**
+ * @brief	    : Create an smmu handle
+ *
+ * @param identifier: Unique identifier to be used by clients which they
+ *		      should get from device tree.
+ * @param handle_ptr: Based on the indentifier, CAM SMMU drivier will
+ *		      fill the handle pointed by handle_ptr
+ * @return Status of operation. Negative in case of error. Zero otherwise.
+ */
+int cam_smmu_create_handle(char *identifier, int *handle_ptr);
 
 /**
  *@brief	: Destroys an smmu handle

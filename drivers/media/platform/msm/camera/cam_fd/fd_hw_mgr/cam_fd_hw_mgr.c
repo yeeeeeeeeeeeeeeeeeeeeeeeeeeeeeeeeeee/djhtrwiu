@@ -1996,8 +1996,7 @@ int cam_fd_hw_mgr_init(struct device_node *of_node,
 	g_fd_hw_mgr.cdm_iommu.non_secure = -1;
 	g_fd_hw_mgr.cdm_iommu.secure = -1;
 
-	rc = cam_smmu_get_handle("fd",
-		&g_fd_hw_mgr.device_iommu.non_secure);
+	rc = cam_smmu_create_handle("fd", &g_fd_hw_mgr.device_iommu.non_secure);
 	if (rc) {
 		CAM_ERR(CAM_FD, "Get iommu handle failed, rc=%d", rc);
 		goto destroy_mutex;
