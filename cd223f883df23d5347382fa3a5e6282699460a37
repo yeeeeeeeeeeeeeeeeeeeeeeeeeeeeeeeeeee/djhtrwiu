@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8221bcd1_bbc0da79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-16T07:19:27Z",
+      "side": 1,
+      "message": "Thanks, but I meant add to both mediatek and arm64 generic ,-)",
+      "revId": "cd223f883df23d5347382fa3a5e6282699460a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
