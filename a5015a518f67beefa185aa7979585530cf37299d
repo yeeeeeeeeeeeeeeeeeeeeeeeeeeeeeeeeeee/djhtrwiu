@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40ec0cf5_538b46bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-16T07:06:20Z",
+      "side": 1,
+      "message": "Please use the standard \"echo \u003e\u003e ... ; renorm\" comment, and also enable the option on the arm64 generic config.",
+      "revId": "a5015a518f67beefa185aa7979585530cf37299d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
