@@ -1689,7 +1689,7 @@ int cam_jpeg_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 		goto smmu_get_failed;
 	}
 
-	rc = cam_smmu_get_handle("jpeg", &g_jpeg_hw_mgr.iommu_hdl);
+	rc = cam_smmu_create_handle("jpeg", &g_jpeg_hw_mgr.iommu_hdl);
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "jpeg get iommu handle failed %d", rc);
 		goto smmu_get_failed;

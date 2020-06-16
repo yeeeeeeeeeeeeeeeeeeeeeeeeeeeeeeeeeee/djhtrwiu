@@ -941,7 +941,8 @@ int cam_hw_cdm_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, cdm_hw_intf);
 
-	rc = cam_smmu_get_handle("cpas-cdm0", &cdm_core->iommu_hdl.non_secure);
+	rc = cam_smmu_create_handle("cpas-cdm0",
+				    &cdm_core->iommu_hdl.non_secure);
 	if (rc < 0) {
 		CAM_ERR(CAM_CDM, "cpas-cdm get iommu handle failed");
 		goto unlock_release_mem;

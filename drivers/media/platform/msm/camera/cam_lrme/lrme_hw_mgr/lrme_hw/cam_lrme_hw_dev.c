@@ -154,7 +154,8 @@ static int cam_lrme_hw_dev_probe(struct platform_device *pdev)
 		goto deinit_platform_res;
 	}
 
-	rc = cam_smmu_get_handle("lrme", &lrme_core->device_iommu.non_secure);
+	rc = cam_smmu_create_handle("lrme",
+				    &lrme_core->device_iommu.non_secure);
 	if (rc) {
 		CAM_ERR(CAM_LRME, "Get iommu handle failed");
 		goto release_cdm;
