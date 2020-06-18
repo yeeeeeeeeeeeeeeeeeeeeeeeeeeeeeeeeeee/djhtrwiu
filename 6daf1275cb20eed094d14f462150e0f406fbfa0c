@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bebde602_0689c0de",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-18T00:52:47Z",
+      "side": 1,
+      "message": "Do we really need 3 compatibles?\n\nAt least on the schematics they are the same part numbers (6 and 7), so I think these regulators can be described in device tree instead.",
+      "revId": "6daf1275cb20eed094d14f462150e0f406fbfa0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
