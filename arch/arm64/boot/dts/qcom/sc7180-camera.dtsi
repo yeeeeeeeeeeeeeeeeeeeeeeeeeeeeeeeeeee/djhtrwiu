@@ -13,6 +13,12 @@
  */
 
 &soc {
+
+	qcom,sync {
+		compatible = "qcom,cam-sync";
+		status = "ok";
+	};
+
 	qcom,cam-req-mgr {
 		compatible = "qcom,cam-req-mgr";
 		status = "ok";
