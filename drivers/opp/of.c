@@ -428,9 +428,9 @@ int dev_pm_opp_of_find_icc_paths(struct device *dev,
 	if (opp_table) {
 		opp_table->paths = paths;
 		opp_table->path_count = num_paths;
+		of_node_put(np);
 		return 0;
 	}
-	of_node_put(np);
 
 err:
 	while (i--)
