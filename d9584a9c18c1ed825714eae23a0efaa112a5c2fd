@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30c2e1d7_3e77db5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2020-06-20T21:32:37Z",
+      "side": 1,
+      "message": "This should be a chromeos-specific bug.",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "d9584a9c18c1ed825714eae23a0efaa112a5c2fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
