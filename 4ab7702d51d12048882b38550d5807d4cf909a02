@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "364caa09_ca3b40cc",
+        "filename": "include/linux/kernel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-06-22T13:47:45Z",
+      "side": 1,
+      "message": "Why not use BUILD_BUG_ON() or BUILD_BUG_ON_MSG() ?",
+      "revId": "4ab7702d51d12048882b38550d5807d4cf909a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa89a42e_c5d56339",
+        "filename": "include/linux/kernel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-06-22T13:47:45Z",
+      "side": 1,
+      "message": "I don\u0027t think this is warranted. The point of CONFIG_TRACING\u003dn is to disable tracing, including trace_printk(). That doesn\u0027t mean that affected code should fail to compile.",
+      "revId": "4ab7702d51d12048882b38550d5807d4cf909a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a9918d_1723d32a",
+        "filename": "include/linux/kernel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-06-22T13:47:45Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "4ab7702d51d12048882b38550d5807d4cf909a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
