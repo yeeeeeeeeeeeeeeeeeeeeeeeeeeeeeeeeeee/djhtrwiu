@@ -2958,6 +2958,12 @@ ath10k_wmi_tlv_op_gen_mgmt_tx_send(struct ath10k *ar, struct sk_buff *msdu,
 	arvif = (void *)cb->vif->drv_priv;
 	vdev_id = arvif->vdev_id;
 
+	if (ar->free_vdev_map & (1LL << vdev_id)) {
+		ath10k_err(ar, "Drop management frame for deleted vdev: %d\n",
+			   vdev_id);
+		return ERR_PTR(-EINVAL);
+	}
+
 	if (WARN_ON_ONCE(!ieee80211_is_mgmt(hdr->frame_control) &&
 			 (!(ieee80211_is_nullfunc(hdr->frame_control) ||
 			 ieee80211_is_qos_nullfunc(hdr->frame_control)))))
