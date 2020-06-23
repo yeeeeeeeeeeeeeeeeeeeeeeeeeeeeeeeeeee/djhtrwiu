@@ -16,6 +16,24 @@
       "revId": "4645ab765aca0f66f71717913a6d89d6af1d69ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab8e43b6_d99412a5",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-06-23T12:39:16Z",
+      "side": 1,
+      "message": "One for coherent(dma_alloc_coherent) and the other one for non-coherent(dma_map_single).\n\nThe coherent one (with compatible \u003d \"shared-dma-pool\" and no-map) will be remapped with MEMREMAP_WC.\nhttps://elixir.bootlin.com/linux/v5.4/source/kernel/dma/coherent.c#L55\n\nThe non-coherent one (with compatible \u003d \"bounced-dma-pool\" and **without** no-map) will be remapped with MEMREMAP_WB\nhttps://crrev.com/c/2153196/2 kernel/dma/bounced.c\n\n\nIf the driver only uses coherent (or only uses non-coherent) mapping, we can only have one corresponding pool.\n\nAs for ath10k, it uses both.",
+      "parentUuid": "35385528_c9cd18eb",
+      "revId": "4645ab765aca0f66f71717913a6d89d6af1d69ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
