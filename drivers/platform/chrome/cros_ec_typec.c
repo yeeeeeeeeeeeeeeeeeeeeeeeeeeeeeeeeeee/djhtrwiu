@@ -478,7 +478,6 @@ unregister_ports:
 static struct platform_driver cros_typec_driver = {
 	.driver	= {
 		.name = DRV_NAME,
-		.acpi_match_table = ACPI_PTR(cros_typec_acpi_id),
 		.of_match_table = of_match_ptr(cros_typec_of_match),
 	},
 	.probe = cros_typec_probe,
