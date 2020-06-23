@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "35133d41_e4193b8c",
+        "filename": "include/linux/kernel.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-06-23T11:56:54Z",
+      "side": 1,
+      "message": "With my hack:\n/mnt/host/source/src/third_party/kernel/v4.19/kernel/sched/fair.c:563:2: error: invalid operands to binary expression (\u0027char [64]\u0027 and \u0027int\u0027)\n        trace_printk(\"picked %s/%d %s: %Ld %Ld %Ld\\n\", p-\u003ecomm, p-\u003epid,\n        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v4.19/include/linux/kernel.h:727:2: note: expanded from macro \u0027trace_printk\u0027\n        trace_printk_allowed();                         \\\n        ^~~~~~~~~~~~~~~~~~~~~~\n/mnt/host/source/src/third_party/kernel/v4.19/include/linux/kernel.h:720:68: note: expanded from macro \u0027trace_printk_allowed\u0027\n        \"trace_printk called, please enable CONFIG_TRACING_ALLOW_PRINTK.\" / 0\n        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~\n1 error generated.\n\nWith this test, that looks a lot more proper:\n        BUILD_BUG_ON_MSG(!IS_ENABLED(CONFIG_TRACING_ALLOW_PRINTK), \"trace_printk called, please enable CONFIG_TRACING_ALLOW_PRINTK.\");\n\nld.lld: error: undefined symbol: __compiletime_assert_154\n\u003e\u003e\u003e referenced by fair.c:563 (/mnt/host/source/src/third_party/kernel/v4.19/kernel/sched/fair.c:563)\n\u003e\u003e\u003e               kernel/sched/fair.o:(cfs_prio_less) in archive built-in.a\nmake[1]: *** [/mnt/host/source/src/third_party/kernel/v4.19/Makefile:1058: vmlinux] Error 1\n\nWith USE\u003d\"-clang -lld\", much better:\n\nIn file included from /mnt/host/source/src/third_party/kernel/v4.19/arch/arm64/include/asm/current.h:5:0,\n                 from /mnt/host/source/src/third_party/kernel/v4.19/include/linux/sched.h:12,\n                 from /mnt/host/source/src/third_party/kernel/v4.19/kernel/sched/sched.h:5,\n                 from /mnt/host/source/src/third_party/kernel/v4.19/kernel/sched/fair.c:23:\n/mnt/host/source/src/third_party/kernel/v4.19/kernel/sched/fair.c: In function \u0027cfs_prio_less\u0027:\n/mnt/host/source/src/third_party/kernel/v4.19/include/linux/compiler.h:348:38: error: call to \u0027__compiletime_assert_154\u0027 declared with attribute error: trace_printk called, \nplease enable CONFIG_TRACING_ALLOW_PRINTK.\n  _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)\n                                      ^\n/mnt/host/source/src/third_party/kernel/v4.19/include/linux/compiler.h:329:4: note: in definition of macro \u0027__compiletime_assert\u0027\n    prefix ## suffix();    \\\n    ^\n/mnt/host/source/src/third_party/kernel/v4.19/include/linux/compiler.h:348:2: note: in expansion of macro \u0027_compiletime_assert\u0027\n  _compiletime_assert(condition, msg, __compiletime_assert_, __COUNTER__)\n  ^\n/mnt/host/source/src/third_party/kernel/v4.19/include/linux/build_bug.h:45:37: note: in expansion of macro \u0027compiletime_assert\u0027\n #define BUILD_BUG_ON_MSG(cond, msg) compiletime_assert(!(cond), msg)\n                                     ^\n/mnt/host/source/src/third_party/kernel/v4.19/include/linux/kernel.h:727:2: note: in expansion of macro \u0027BUILD_BUG_ON_MSG\u0027\n  BUILD_BUG_ON_MSG(!IS_ENABLED(CONFIG_TRACING_ALLOW_PRINTK), \"trace_printk called, please enable CONFIG_TRACING_ALLOW_PRINTK.\"); \\\n  ^\n/mnt/host/source/src/third_party/kernel/v4.19/kernel/sched/fair.c:563:2: note: in expansion of macro \u0027trace_printk\u0027\n  trace_printk(\"picked %s/%d %s: %Ld %Ld %Ld\\n\", p-\u003ecomm, p-\u003epid,\n  ^\n\nWith USE\u003d\"-lld\", same as normal clang.\n\nSo it looks like a clang issue.\n\nFiled https://b.corp.google.com/issues/159690374 .",
+      "parentUuid": "40ecb799_234fa9e8",
+      "revId": "4ab7702d51d12048882b38550d5807d4cf909a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa89a42e_c5d56339",
         "filename": "include/linux/kernel.h",
         "patchSetId": 1
