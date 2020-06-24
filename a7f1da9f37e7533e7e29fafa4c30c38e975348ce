@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49007660_18710d8f",
+        "filename": "mm/memory.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2923,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2020-06-24T20:22:20Z",
+      "side": 1,
+      "message": "nitpick: remove line folding.",
+      "range": {
+        "startLine": 2922,
+        "startChar": 0,
+        "endLine": 2923,
+        "endChar": 19
+      },
+      "revId": "a7f1da9f37e7533e7e29fafa4c30c38e975348ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e0c294_c34d577e",
+        "filename": "mm/memory.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2928,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2020-06-24T20:22:20Z",
+      "side": 1,
+      "message": "nitpick: remove line folding.",
+      "range": {
+        "startLine": 2927,
+        "startChar": 0,
+        "endLine": 2928,
+        "endChar": 19
+      },
+      "revId": "a7f1da9f37e7533e7e29fafa4c30c38e975348ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
