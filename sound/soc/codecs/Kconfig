@@ -1618,8 +1618,16 @@ config SND_SOC_MT6351
 
 config SND_SOC_MT6358
 	tristate "MediaTek MT6358 Codec"
+	depends on MTK_PMIC_WRAP
 	help
 	  Enable support for the platform which uses MT6358 as
+	  external codec device.
+
+config SND_SOC_MT6359
+	tristate "MediaTek MT6359 Codec"
+	depends on MTK_PMIC_WRAP
+	help
+	  Enable support for the platform which uses MT6359 as
 	  external codec device.
 
 config SND_SOC_NAU8540
