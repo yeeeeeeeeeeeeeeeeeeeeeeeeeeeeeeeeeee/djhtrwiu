@@ -46,6 +46,30 @@
       "revId": "8b59c403a5e849bbd0edb9284c737d08f16cb231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2274e65_96335572",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3509,
+      "author": {
+        "id": 1000153
+      },
+      "writtenOn": "2020-06-24T18:32:48Z",
+      "side": 1,
+      "message": "You can ignore the presubmit for UPSTREAM and BACKPORT stuff.  Generally, I think it\u0027s more important to preserve the original patch because it makes it easier to apply later patches and to diff vs upstream.",
+      "parentUuid": "ec0243bd_ba475e3d",
+      "range": {
+        "startLine": 3509,
+        "startChar": 0,
+        "endLine": 3509,
+        "endChar": 0
+      },
+      "revId": "8b59c403a5e849bbd0edb9284c737d08f16cb231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
