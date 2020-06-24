@@ -109,6 +109,9 @@ struct mtk_base_afe {
 	int (*release_dram_resource)(struct device *dev);
 
 	void *platform_priv;
+
+	struct dentry *debugfs;
+	const struct mtk_afe_debug_cmd *debug_cmds;
 };
 
 struct mtk_base_afe_memif {
