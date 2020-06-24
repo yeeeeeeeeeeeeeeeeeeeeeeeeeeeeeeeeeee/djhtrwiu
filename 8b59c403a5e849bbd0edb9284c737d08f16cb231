@@ -70,6 +70,30 @@
       "revId": "8b59c403a5e849bbd0edb9284c737d08f16cb231",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c7b906_e065beee",
+        "filename": "mm/swapfile.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3509,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2020-06-24T18:53:21Z",
+      "side": 1,
+      "message": "Sure thing, I\u0027ll update the patch and send a new series in a few minutes.",
+      "parentUuid": "a2274e65_96335572",
+      "range": {
+        "startLine": 3509,
+        "startChar": 0,
+        "endLine": 3509,
+        "endChar": 0
+      },
+      "revId": "8b59c403a5e849bbd0edb9284c737d08f16cb231",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
