@@ -1817,7 +1817,7 @@ static void ath10k_snoc_shutdown(struct platform_device *pdev)
 	struct ath10k *ar = platform_get_drvdata(pdev);
 
 	ath10k_dbg(ar, ATH10K_DBG_SNOC, "snoc shutdown\n");
-	ath10k_snoc_free_resources(ar);
+	ath10k_snoc_remove(pdev);
 }
 
 static struct platform_driver ath10k_snoc_driver = {
