@@ -20,13 +20,15 @@
 #include <linux/delay.h>
 #include <linux/device.h>
 #include <linux/iio/common/cros_ec_sensors_core.h>
+#include <linux/iio/events.h>
 #include <linux/iio/iio.h>
+#include <linux/iio/trigger_consumer.h>
 #include <linux/kernel.h>
 #include <linux/mfd/cros_ec.h>
 #include <linux/mfd/cros_ec_commands.h>
 #include <linux/module.h>
-#include <linux/slab.h>
 #include <linux/platform_device.h>
+#include <linux/slab.h>
 
 #define DRV_NAME "cros-ec-activity"
 
@@ -38,6 +40,8 @@ struct cros_ec_sensors_state {
 	struct iio_chan_spec *channels;
 	unsigned nb_activities;
 };
+
+static int body_detection_channel_index;
 
 static const struct iio_event_spec cros_ec_activity_single_shot[] = {
 	{
@@ -89,6 +93,10 @@ static int cros_ec_read_event_config(struct iio_dev *indio_dev,
 			ret = !!(st->core.resp->list_activities.enabled &
 				 (1 << MOTIONSENSE_ACTIVITY_DOUBLE_TAP));
 			break;
+		case IIO_MOD_BODY_DETECTION:
+			ret = !!(st->core.resp->list_activities.enabled &
+				 (1 << MOTIONSENSE_ACTIVITY_BODY_DETECTION));
+			break;
 		default:
 			dev_warn(&indio_dev->dev, "Unknown activity: %d\n",
 				 chan->channel2);
@@ -123,6 +131,10 @@ static int cros_ec_write_event_config(struct iio_dev *indio_dev,
 		st->core.param.set_activity.activity =
 			MOTIONSENSE_ACTIVITY_DOUBLE_TAP;
 		break;
+	case IIO_MOD_BODY_DETECTION:
+		st->core.param.set_activity.activity =
+			MOTIONSENSE_ACTIVITY_BODY_DETECTION;
+		break;
 	default:
 		dev_warn(&indio_dev->dev, "Unknown activity: %d\n",
 			 chan->channel2);
@@ -133,6 +145,31 @@ static int cros_ec_write_event_config(struct iio_dev *indio_dev,
 
 	mutex_unlock(&st->core.cmd_lock);
 	return ret;
+}
+
+static void push_body_detection_events(struct iio_dev *indio_dev, uint8_t state)
+{
+	int dir;
+	u64 ev;
+
+	pm_wakeup_event(indio_dev->dev.parent, 0);
+	dir = state ? IIO_EV_DIR_FALLING : IIO_EV_DIR_RISING;
+	ev = IIO_UNMOD_EVENT_CODE(IIO_PROXIMITY, body_detection_channel_index,
+				  IIO_EV_TYPE_THRESH, dir);
+	iio_push_event(indio_dev, ev, iio_get_time_ns(indio_dev));
+}
+
+static int cros_ec_activity_push_data(
+		struct iio_dev *indio_dev,
+		s16 *data,
+		s64 timestamp)
+{
+	uint8_t activity = data[0] & 0xFF;
+	uint8_t state = data[0] >> 8;
+
+	if (activity & MOTIONSENSE_ACTIVITY_BODY_DETECTION)
+		push_body_detection_events(indio_dev, state);
+	return 0;
 }
 
 /* Not implemented */
@@ -189,7 +226,7 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	ret = cros_ec_sensors_core_init(pdev, indio_dev, true,
-			cros_ec_sensors_capture, cros_ec_sensors_push_data);
+			cros_ec_sensors_capture, cros_ec_activity_push_data);
 	if (ret)
 		return ret;
 
@@ -235,6 +272,10 @@ static int cros_ec_sensors_probe(struct platform_device *pdev)
 			break;
 		case MOTIONSENSE_ACTIVITY_DOUBLE_TAP:
 			channel->channel2 = IIO_MOD_DOUBLE_TAP;
+			break;
+		case MOTIONSENSE_ACTIVITY_BODY_DETECTION:
+			dev_warn(&pdev->dev, "IIO_MOD_BODY_DETECTION\n");
+			channel->channel2 = IIO_MOD_BODY_DETECTION;
 			break;
 		default:
 			dev_warn(&pdev->dev, "Unknown activity: %d\n", i);

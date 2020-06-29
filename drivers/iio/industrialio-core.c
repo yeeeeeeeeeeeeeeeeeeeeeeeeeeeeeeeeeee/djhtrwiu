@@ -125,6 +125,7 @@ static const char * const iio_modifier_names[] = {
 	[IIO_MOD_CO2] = "co2",
 	[IIO_MOD_VOC] = "voc",
 	[IIO_MOD_DOUBLE_TAP] = "double_tap",
+	[IIO_MOD_BODY_DETECTION] = "body_detection",
 };
 
 /* relies on pairs of these shared then separate */

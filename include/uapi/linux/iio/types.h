@@ -85,6 +85,7 @@ enum iio_modifier {
 	IIO_MOD_VOC,
 	IIO_MOD_LIGHT_UV,
 	IIO_MOD_DOUBLE_TAP,
+	IIO_MOD_BODY_DETECTION,
 };
 
 enum iio_event_type {
