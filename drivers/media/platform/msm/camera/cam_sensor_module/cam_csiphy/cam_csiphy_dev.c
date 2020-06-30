@@ -195,6 +195,9 @@ static int32_t cam_csiphy_platform_probe(struct platform_device *pdev)
 		cpas_parms.client_handle);
 	new_csiphy_dev->cpas_handle = cpas_parms.client_handle;
 
+	CAM_INFO(CAM_CSIPHY, "CSIPHY%d probe complete",
+		 new_csiphy_dev->soc_info.index);
+
 	return rc;
 csiphy_no_resource:
 	mutex_destroy(&new_csiphy_dev->mutex);

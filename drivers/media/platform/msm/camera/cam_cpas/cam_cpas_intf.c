@@ -593,12 +593,12 @@ static int cam_cpas_dev_probe(struct platform_device *pdev)
 		goto error_hw_remove;
 
 	g_cpas_intf->probe_done = true;
-	CAM_DBG(CAM_CPAS,
-		"CPAS INTF Probe success %d, %d.%d.%d, %d.%d.%d, 0x%x",
-		hw_caps->camera_family, hw_caps->camera_version.major,
-		hw_caps->camera_version.minor, hw_caps->camera_version.incr,
-		hw_caps->cpas_version.major, hw_caps->cpas_version.minor,
-		hw_caps->cpas_version.incr, hw_caps->camera_capability);
+
+	CAM_INFO(CAM_CPAS, "Probe success %d, %d.%d.%d, %d.%d.%d, 0x%x",
+		 hw_caps->camera_family, hw_caps->camera_version.major,
+		 hw_caps->camera_version.minor, hw_caps->camera_version.incr,
+		 hw_caps->cpas_version.major, hw_caps->cpas_version.minor,
+		 hw_caps->cpas_version.incr, hw_caps->camera_capability);
 
 	return rc;
 

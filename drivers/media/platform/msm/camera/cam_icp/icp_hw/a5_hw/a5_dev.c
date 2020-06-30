@@ -185,8 +185,7 @@ int cam_a5_probe(struct platform_device *pdev)
 	spin_lock_init(&a5_dev->hw_lock);
 	init_completion(&a5_dev->hw_complete);
 
-	CAM_DBG(CAM_ICP, "A5%d probe successful",
-		a5_dev_intf->hw_idx);
+	CAM_INFO(CAM_ICP, "A5.%d probe successful", a5_dev_intf->hw_idx);
 	return 0;
 
 cpas_reg_failed:

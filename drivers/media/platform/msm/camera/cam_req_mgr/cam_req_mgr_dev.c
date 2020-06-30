@@ -725,6 +725,8 @@ static int cam_req_mgr_probe(struct platform_device *pdev)
 #endif
 	}
 
+	CAM_INFO(CAM_CRM, "Camera CRM probe complete");
+
 	return rc;
 
 req_mgr_core_fail:

@@ -626,6 +626,7 @@ int cam_node_init(struct cam_node *node, struct cam_hw_mgr_intf *hw_mgr_intf,
 
 	if (!node || !hw_mgr_intf ||
 		sizeof(node->hw_mgr_intf) != sizeof(*hw_mgr_intf)) {
+		CAM_ERR(CAM_CORE, "Invalid arguments");
 		return -EINVAL;
 	}
 
