@@ -25,6 +25,11 @@ config HID
 
 if HID
 
+config HID_VIVALDI
+  tristate "HID vivaldi keyboard driver"
+  depends on HID
+  default y
+
 config HID_BATTERY_STRENGTH
 	bool "Battery level reporting for HID devices"
 	depends on HID
