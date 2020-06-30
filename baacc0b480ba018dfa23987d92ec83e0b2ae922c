@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1209713d_39e6a511",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-30T17:59:24Z",
+      "side": 1,
+      "message": "Please follow the subject pattern found in the corresponding subsystem directory, i.e. drivers/media/i2c in this case. git log --oneline \u003cpath\u003e can be useful for checking that.",
+      "revId": "baacc0b480ba018dfa23987d92ec83e0b2ae922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89cd71e4_6ccee672",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-30T17:59:24Z",
+      "side": 1,
+      "message": "The imperative form is preferred in kernel commit messages, i.e. \"Add a V4L2 sub-device driver for...\". Please check [1] for more guidelines for Linux patch submissions.\n\n[1] https://www.kernel.org/doc/html/latest/process/submitting-patches.html",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "baacc0b480ba018dfa23987d92ec83e0b2ae922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e6b9a0c_15695fe1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-30T17:59:24Z",
+      "side": 1,
+      "message": "Would it be possible to use your native company domain for the submission?",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 61
+      },
+      "revId": "baacc0b480ba018dfa23987d92ec83e0b2ae922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d11191a_da55d9ab",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-kodama.dtsi",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-30T17:59:24Z",
+      "side": 1,
+      "message": "Please split dts changes into a separate patch, which should be placed in the series after the ones that add the DT bindings and the driver.",
+      "revId": "baacc0b480ba018dfa23987d92ec83e0b2ae922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1183d108_122c7549",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-30T17:59:24Z",
+      "side": 1,
+      "message": "Please split chromeos/config changes into a separate patch, last in the series.",
+      "revId": "baacc0b480ba018dfa23987d92ec83e0b2ae922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13ac6235_c45736af",
+        "filename": "drivers/media/i2c/Kconfig",
+        "patchSetId": 25
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-30T17:59:24Z",
+      "side": 1,
+      "message": "This entry should be in the \"Camera sensor devices\" section higher in the file. Also please add it in a place that keeps the config names within section sorted alphabetically.",
+      "revId": "baacc0b480ba018dfa23987d92ec83e0b2ae922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603b1e07_f9f2a636",
+        "filename": "drivers/media/i2c/gc5035.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-30T17:59:24Z",
+      "side": 1,
+      "message": "Please define macros for the numeric constants above and any other that are used outside of register arrays.",
+      "revId": "baacc0b480ba018dfa23987d92ec83e0b2ae922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59e49b28_7b07dfa8",
+        "filename": "drivers/media/i2c/gc5035.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-30T17:59:24Z",
+      "side": 1,
+      "message": "The custom loop could be replaced by using the readx_poll_timeout() helper.",
+      "revId": "baacc0b480ba018dfa23987d92ec83e0b2ae922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ffdc0d2_079d35df",
+        "filename": "drivers/media/i2c/gc5035.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-30T17:59:24Z",
+      "side": 1,
+      "message": "Please avoid mdelay(), because it just keeps spinning the CPU for the given time, wasting power. Instead, I\u0027d consider using msleep(), if it\u0027s really necessary to delay for such a long time here.",
+      "revId": "baacc0b480ba018dfa23987d92ec83e0b2ae922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b52696_78af6301",
+        "filename": "drivers/media/i2c/gc5035.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-06-30T17:59:24Z",
+      "side": 1,
+      "message": "We can depend on this in the Kconfig entry and then assume that it\u0027s enabled in the driver.",
+      "revId": "baacc0b480ba018dfa23987d92ec83e0b2ae922c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
