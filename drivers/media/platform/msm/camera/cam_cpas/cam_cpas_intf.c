@@ -437,6 +437,26 @@ static int cam_cpas_subdev_close(struct v4l2_subdev *sd,
 	return 0;
 }
 
+static int cam_cpas_subdev_querycap(struct v4l2_subdev *sd, void *arg)
+{
+	struct v4l2_capability *cap = (struct v4l2_capability *)arg;
+
+	CAM_DBG(CAM_CPAS, "Query device capabilities");
+
+	if (!cap) {
+		CAM_ERR(CAM_CPAS, "Invalid arguments");
+		return -EINVAL;
+	}
+
+	strscpy(cap->driver, "qcom-camera-cpas", sizeof(cap->driver));
+	strscpy(cap->card, "Qualcomm CPAS driver", sizeof(cap->card));
+	strscpy(cap->bus_info, "platform:qcom,cpas", sizeof(cap->bus_info));
+	cap->device_caps = (V4L2_CAP_VIDEO_CAPTURE | V4L2_CAP_VIDEO_M2M);
+	cap->capabilities = cap->device_caps | V4L2_CAP_DEVICE_CAPS;
+
+	return 0;
+}
+
 static long cam_cpas_subdev_ioctl(struct v4l2_subdev *sd,
 	unsigned int cmd, void *arg)
 {
@@ -451,6 +471,13 @@ static long cam_cpas_subdev_ioctl(struct v4l2_subdev *sd,
 	switch (cmd) {
 	case VIDIOC_CAM_CONTROL:
 		rc = cam_cpas_subdev_cmd(cpas_intf, (struct cam_control *) arg);
+		break;
+	case VIDIOC_QUERYCAP:
+		rc = cam_cpas_subdev_querycap(sd, arg);
+		if (rc != 0) {
+			CAM_ERR(CAM_CCI, "V4L2 Query capability failed");
+			return rc;
+		}
 		break;
 	default:
 		CAM_ERR(CAM_CPAS, "Invalid command %d for CPAS!", cmd);
