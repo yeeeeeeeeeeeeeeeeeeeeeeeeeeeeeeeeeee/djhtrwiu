@@ -9789,6 +9789,11 @@ enum skl_power_gate {
 #define  DDI_BUF_BALANCE_LEG_ENABLE	(1 << 31)
 #define DDI_BUF_TRANS_HI(port, i)	_MMIO(_PORT(port, _DDI_BUF_TRANS_A, _DDI_BUF_TRANS_B) + (i) * 8 + 4)
 
+/* EHL/JSL DP compliance control */
+#define _EHL_DDI_DP_COMP_CTL_A                      0x640F0
+#define _EHL_DDI_DP_COMP_CTL_B                      0x641F0
+#define EHL_DDI_DP_COMP_CTL(port)                   _MMIO_PORT(port, _EHL_DDI_DP_COMP_CTL_A, _EHL_DDI_DP_COMP_CTL_B)
+
 /* DDI DP Compliance Control */
 #define _DDI_DP_COMP_CTL_A			0x605F0
 #define _DDI_DP_COMP_CTL_B			0x615F0
@@ -9801,6 +9806,11 @@ enum skl_power_gate {
 #define   DDI_DP_COMP_CTL_HBR2			(4 << 28)
 #define   DDI_DP_COMP_CTL_SCRAMBLED_1		(5 << 28)
 #define   DDI_DP_COMP_CTL_HBR2_RESET		(0xFC << 0)
+
+/* EHL */
+#define _EHL_DDI_DP_COMP_PAT_A			0x640F4
+#define _EHL_DDI_DP_COMP_PAT_B			0x641F4
+#define EHL_DDI_DP_COMP_PAT(port, i)		_MMIO(_PORT(port, _EHL_DDI_DP_COMP_PAT_A, _EHL_DDI_DP_COMP_PAT_B) + (i) * 4)
 
 /* DDI DP Compliance Pattern */
 #define _DDI_DP_COMP_PAT_A			0x605F4
