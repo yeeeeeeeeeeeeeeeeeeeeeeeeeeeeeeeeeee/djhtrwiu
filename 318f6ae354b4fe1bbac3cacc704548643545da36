@@ -16,6 +16,24 @@
       "revId": "318f6ae354b4fe1bbac3cacc704548643545da36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a302f8cb_19798c70",
+        "filename": "arch/x86/kvm/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2020-07-01T23:06:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c740b8c_ceb7268e",
+      "revId": "318f6ae354b4fe1bbac3cacc704548643545da36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
