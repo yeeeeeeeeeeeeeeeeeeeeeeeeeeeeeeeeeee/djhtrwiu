@@ -121,11 +121,22 @@ static int cam_isp_dev_remove(struct platform_device *pdev)
 
 static int cam_isp_dev_probe(struct platform_device *pdev)
 {
+	struct device_node *cdm_intf;
+	struct platform_device *cdm_dev;
 	int rc = -1;
 	int i;
 	struct cam_hw_mgr_intf         hw_mgr_intf;
 	struct cam_node               *node;
 	int iommu_hdl = -1;
+
+	/* Check, that the CDM interface is available */
+	cdm_intf = of_parse_phandle(pdev->dev.of_node, "cdm_intf", 0);
+	cdm_dev = of_find_device_by_node(cdm_intf);
+	if (!cdm_dev) {
+		CAM_WARN(CAM_ISP, "Probe deferred, until CDM become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&cdm_dev->dev);
 
 	g_isp_dev.sd.internal_ops = &cam_isp_subdev_internal_ops;
 	/* Initialize the v4l2 subdevice first. (create cam_node) */
@@ -136,6 +147,9 @@ static int cam_isp_dev_probe(struct platform_device *pdev)
 		goto err;
 	}
 	node = (struct cam_node *) g_isp_dev.sd.token;
+
+	/* Probe child nodes, before the call of "cam_icp_hw_mgr_init" */
+	devm_of_platform_populate(&pdev->dev);
 
 	memset(&hw_mgr_intf, 0, sizeof(hw_mgr_intf));
 	rc = cam_isp_hw_mgr_init(pdev->dev.of_node, &hw_mgr_intf, &iommu_hdl);

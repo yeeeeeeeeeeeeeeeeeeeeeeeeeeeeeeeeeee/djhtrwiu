@@ -18,6 +18,7 @@
 #include <linux/kernel.h>
 #include <linux/iommu.h>
 #include <linux/timer.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <linux/videodev2.h>
 #include <media/v4l2-fh.h>
@@ -157,11 +158,22 @@ static int cam_icp_probe(struct platform_device *pdev)
 	struct cam_node *node;
 	struct cam_hw_mgr_intf *hw_mgr_intf;
 	int iommu_hdl = -1;
+	struct device_node *cdm_intf;
+	struct platform_device *cdm_dev;
 
 	if (!pdev) {
 		CAM_ERR(CAM_ICP, "pdev is NULL");
 		return -EINVAL;
 	}
+
+	/* Check, that the CPAS interface is available */
+	cdm_intf = of_parse_phandle(pdev->dev.of_node, "cdm_intf", 0);
+	cdm_dev = of_find_device_by_node(cdm_intf);
+	if (!cdm_dev) {
+		CAM_DBG(CAM_ICP, "Probe deferred, until CDM Intf become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&cdm_dev->dev);
 
 	g_icp_dev.sd.pdev = pdev;
 	g_icp_dev.sd.internal_ops = &cam_icp_subdev_internal_ops;
@@ -180,8 +192,11 @@ static int cam_icp_probe(struct platform_device *pdev)
 		goto hw_alloc_fail;
 	}
 
+	/* Probe child nodes, before the call of "cam_icp_hw_mgr_init" */
+	devm_of_platform_populate(&pdev->dev);
+
 	rc = cam_icp_hw_mgr_init(pdev->dev.of_node, (uint64_t *)hw_mgr_intf,
-		&iommu_hdl);
+				 &iommu_hdl);
 	if (rc) {
 		CAM_ERR(CAM_ICP, "ICP HW manager init failed: %d", rc);
 		goto hw_init_fail;

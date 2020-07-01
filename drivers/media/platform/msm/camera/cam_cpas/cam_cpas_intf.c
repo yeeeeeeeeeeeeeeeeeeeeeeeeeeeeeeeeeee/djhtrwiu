@@ -14,6 +14,7 @@
 #include <linux/of.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
+#include <linux/of_platform.h>
 #include <linux/platform_device.h>
 #include <media/v4l2-event.h>
 #include <media/v4l2-ioctl.h>
@@ -552,9 +553,20 @@ static int cam_cpas_subdev_register(struct platform_device *pdev)
 
 static int cam_cpas_dev_probe(struct platform_device *pdev)
 {
+	struct device_node *crm_intf;
+	struct platform_device *crm_dev;
 	struct cam_cpas_hw_caps *hw_caps;
 	struct cam_hw_intf *hw_intf;
 	int rc;
+
+	/* Check, that the CRM interface is available */
+	crm_intf = of_parse_phandle(pdev->dev.of_node, "crm_intf", 0);
+	crm_dev = of_find_device_by_node(crm_intf);
+	if (!crm_dev) {
+		CAM_WARN(CAM_CPAS, "Probe deferred, until CRM become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&crm_dev->dev);
 
 	if (g_cpas_intf) {
 		CAM_ERR(CAM_CPAS, "cpas dev proble already done");
@@ -599,6 +611,8 @@ static int cam_cpas_dev_probe(struct platform_device *pdev)
 		 hw_caps->camera_version.minor, hw_caps->camera_version.incr,
 		 hw_caps->cpas_version.major, hw_caps->cpas_version.minor,
 		 hw_caps->cpas_version.incr, hw_caps->camera_capability);
+
+	devm_of_platform_populate(&pdev->dev);
 
 	return rc;
 

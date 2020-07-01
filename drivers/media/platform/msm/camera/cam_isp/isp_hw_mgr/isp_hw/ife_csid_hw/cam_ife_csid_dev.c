@@ -89,8 +89,8 @@ int cam_ife_csid_probe(struct platform_device *pdev)
 		goto free_dev;
 
 	platform_set_drvdata(pdev, csid_dev);
-	CAM_DBG(CAM_ISP, "CSID:%d probe successful",
-		csid_hw_intf->hw_idx);
+	CAM_INFO(CAM_ISP, "CSID:%d probe successful",
+		 csid_hw_intf->hw_idx);
 
 
 	if (csid_hw_intf->hw_idx < CAM_IFE_CSID_HW_RES_MAX)

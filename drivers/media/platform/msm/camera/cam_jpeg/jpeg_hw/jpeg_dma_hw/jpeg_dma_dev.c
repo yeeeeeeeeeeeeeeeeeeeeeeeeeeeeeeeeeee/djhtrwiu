@@ -188,7 +188,8 @@ static int cam_jpeg_dma_probe(struct platform_device *pdev)
 	spin_lock_init(&jpeg_dma_dev->hw_lock);
 	init_completion(&jpeg_dma_dev->hw_complete);
 
-	CAM_DBG(CAM_JPEG, " hwidx %d", jpeg_dma_dev_intf->hw_idx);
+	CAM_INFO(CAM_JPEG, "Camera JPEG DMA.%d probe complete",
+		 jpeg_dma_dev_intf->hw_idx);
 
 	return rc;
 

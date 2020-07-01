@@ -121,11 +121,25 @@ static int cam_jpeg_dev_remove(struct platform_device *pdev)
 
 static int cam_jpeg_dev_probe(struct platform_device *pdev)
 {
+	struct device_node *cdm_intf;
+	struct platform_device *cdm_dev;
 	int rc;
 	int i;
 	struct cam_hw_mgr_intf hw_mgr_intf;
 	struct cam_node *node;
 	int iommu_hdl = -1;
+
+	/* Check, that the CPAS interface is available */
+	cdm_intf = of_parse_phandle(pdev->dev.of_node, "cdm_intf", 0);
+	cdm_dev = of_find_device_by_node(cdm_intf);
+	if (!cdm_dev) {
+		CAM_DBG(CAM_JPEG, "Probe deferred, until CDM become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&cdm_dev->dev);
+
+	/* Probe child nodes, before the call of "cam_subdev_probe" */
+	devm_of_platform_populate(&pdev->dev);
 
 	g_jpeg_dev.sd.internal_ops = &cam_jpeg_subdev_internal_ops;
 	rc = cam_subdev_probe(&g_jpeg_dev.sd, pdev, CAM_JPEG_DEV_NAME,

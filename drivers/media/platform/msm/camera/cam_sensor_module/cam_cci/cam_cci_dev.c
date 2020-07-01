@@ -373,10 +373,21 @@ static long cam_cci_subdev_fops_compat_ioctl(struct file *file,
 
 static int cam_cci_platform_probe(struct platform_device *pdev)
 {
+	struct device_node *cdm_intf;
+	struct platform_device *cdm_dev;
 	struct cam_cpas_register_params cpas_parms;
 	struct cci_device *new_cci_dev;
 	struct cam_hw_soc_info *soc_info = NULL;
 	int rc = 0;
+
+	/* Check, that the CDM interface is available */
+	cdm_intf = of_parse_phandle(pdev->dev.of_node, "cdm_intf", 0);
+	cdm_dev = of_find_device_by_node(cdm_intf);
+	if (!cdm_dev) {
+		CAM_WARN(CAM_CCI, "Probe deferred, until CDM become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&cdm_dev->dev);
 
 	new_cci_dev = kzalloc(sizeof(struct cci_device),
 		GFP_KERNEL);

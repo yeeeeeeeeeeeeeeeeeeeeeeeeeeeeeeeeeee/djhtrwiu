@@ -16,6 +16,7 @@
 #include <linux/slab.h>
 #include <linux/module.h>
 #include <linux/kernel.h>
+#include <linux/of_platform.h>
 
 #include "cam_subdev.h"
 #include "cam_node.h"
@@ -120,10 +121,21 @@ static const struct v4l2_subdev_internal_ops cam_lrme_subdev_internal_ops = {
 
 static int cam_lrme_dev_probe(struct platform_device *pdev)
 {
+	struct device_node *cdm_intf;
+	struct platform_device *cdm_dev;
 	int rc;
 	int i;
 	struct cam_hw_mgr_intf hw_mgr_intf;
 	struct cam_node *node;
+
+	/* Check, that the CPAS interface is available */
+	cdm_intf = of_parse_phandle(pdev->dev.of_node, "cdm_intf", 0);
+	cdm_dev = of_find_device_by_node(cdm_intf);
+	if (!cdm_dev) {
+		CAM_DBG(CAM_LRME, "Probe deferred, until CDM become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&cdm_dev->dev);
 
 	g_lrme_dev = kzalloc(sizeof(struct cam_lrme_dev), GFP_KERNEL);
 	if (!g_lrme_dev) {
@@ -133,6 +145,9 @@ static int cam_lrme_dev_probe(struct platform_device *pdev)
 	g_lrme_dev->sd.internal_ops = &cam_lrme_subdev_internal_ops;
 
 	mutex_init(&g_lrme_dev->lock);
+
+	/* Probe child nodes, before the call of "cam_subdev_probe" */
+	devm_of_platform_populate(&pdev->dev);
 
 	rc = cam_subdev_probe(&g_lrme_dev->sd, pdev, CAM_LRME_DEV_NAME,
 		CAM_LRME_DEVICE_TYPE);
@@ -165,7 +180,7 @@ static int cam_lrme_dev_probe(struct platform_device *pdev)
 		goto deinit_ctx;
 	}
 
-	CAM_DBG(CAM_LRME, "%s probe complete", g_lrme_dev->sd.name);
+	CAM_INFO(CAM_LRME, "%s probe complete", g_lrme_dev->sd.name);
 
 	return 0;
 

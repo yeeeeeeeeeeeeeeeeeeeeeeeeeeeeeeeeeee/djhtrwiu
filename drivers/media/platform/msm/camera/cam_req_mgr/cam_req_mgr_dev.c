@@ -678,6 +678,27 @@ static int cam_req_mgr_probe(struct platform_device *pdev)
 {
 	int rc;
 
+	struct device_node *smmu_intf, *sync_intf;
+	struct platform_device *smmu_dev, *sync_dev;
+
+	/* Check, that the SYNC interface is available */
+	sync_intf = of_parse_phandle(pdev->dev.of_node, "sync_intf", 0);
+	sync_dev = of_find_device_by_node(sync_intf);
+	if (!sync_dev) {
+		CAM_WARN(CAM_CRM, "Probe deferred, until SYNC become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&sync_dev->dev);
+
+	/* Check, that the SMMU interface is available */
+	smmu_intf = of_parse_phandle(pdev->dev.of_node, "smmu_intf", 0);
+	smmu_dev = of_find_device_by_node(smmu_intf);
+	if (!smmu_dev) {
+		CAM_WARN(CAM_CRM, "Probe deferred, until SMMU become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&smmu_dev->dev);
+
 	rc = cam_v4l2_device_setup(&pdev->dev);
 	if (rc)
 		return rc;

@@ -187,6 +187,9 @@ static int cam_jpeg_enc_probe(struct platform_device *pdev)
 	spin_lock_init(&jpeg_enc_dev->hw_lock);
 	init_completion(&jpeg_enc_dev->hw_complete);
 
+	CAM_INFO(CAM_JPEG, "Camera JPEG ENC.%d probe complete",
+		 jpeg_enc_dev_intf->hw_idx);
+
 	return rc;
 
 error_reg_cpas:
