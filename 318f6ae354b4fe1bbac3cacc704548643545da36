@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c740b8c_ceb7268e",
+        "filename": "arch/x86/kvm/Kconfig",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1137924
+      },
+      "writtenOn": "2020-07-01T20:45:27Z",
+      "side": 1,
+      "message": "I am relying on the fact that -\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.4/arch/x86/include/asm/vmx.h;l\u003d583?q\u003dVMENTER_L1D_FLUSH_COND\u0026ss\u003dpiper%2FGoogle%2Fchromeos_public:src%2Fthird_party%2Fkernel%2Fv5.4%2F\n\nenum values fit nicely in the range 1-3. If they were 1, 4, 7 I would need more code. This is brittle but not sure what the kernel guideline here is? I could write another function that translates my KConfig to a value in that enum rather than using the KConfig directly.",
+      "revId": "318f6ae354b4fe1bbac3cacc704548643545da36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
