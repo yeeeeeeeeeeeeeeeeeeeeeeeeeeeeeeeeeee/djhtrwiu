@@ -256,6 +256,7 @@ int ath10k_core_reg_access_history_init(struct ath10k *ar, u32 max_entries);
 int ath10k_core_wmi_cmd_history_init(struct ath10k *ar, u32 max_entries);
 int ath10k_core_wmi_event_history_init(struct ath10k *ar, u32 max_entries);
 int ath10k_core_ce_event_history_init(struct ath10k *ar, u32 max_entries);
+int ath10k_core_ce_ring_history_init(struct ath10k *ar, u32 max_entries);
 
 /* ========== History record APIs =========== */
 void ath10k_record_reg_access(struct ath10k *ar, u32 offset, u32 val,
@@ -265,6 +266,9 @@ void ath10k_record_wmi_event(struct ath10k *ar, enum ath10k_wmi_type type,
 void ath10k_record_ce_event(struct ath10k *ar,
 			    enum ath10k_ce_event event_type,
 			    int ce_id);
+void ath10k_record_ce_ring_event(struct ath10k *ar,
+				 enum ath10k_ce_ring_event type, u32 ce_id,
+				 u32 wr_idx, void *vaddr, dma_addr_t paddr);
 
 static inline u64 ath10k_core_get_timestamp(void)
 {
@@ -322,6 +326,12 @@ static inline int ath10k_core_ce_event_history_init(struct ath10k *ar,
 	return 0;
 }
 
+static inline int ath10k_core_ce_ring_history_init(struct ath10k *ar,
+						   u32 max_entries)
+{
+	return 0;
+}
+
 static inline void ath10k_record_reg_access(struct ath10k *ar, u32 offset,
 					    u32 val, bool write)
 {
@@ -339,6 +349,12 @@ static inline void ath10k_record_ce_event(struct ath10k *ar,
 {
 }
 
+static inline void
+ath10k_record_ce_ring_event(struct ath10k *ar,
+			    enum ath10k_ce_ring_event type, u32 ce_id,
+			    u32 wr_idx, void *vaddr, dma_addr_t paddr)
+{
+}
 #endif /* CONFIG_ATH10K_DEBUG */
 
 /* Avoid calling __ath10k_dbg() if debug_mask is not set and tracing

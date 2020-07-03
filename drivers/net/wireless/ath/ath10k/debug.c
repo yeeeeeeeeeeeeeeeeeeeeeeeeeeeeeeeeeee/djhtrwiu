@@ -2782,6 +2782,20 @@ int ath10k_core_ce_event_history_init(struct ath10k *ar, u32 max_entries)
 }
 EXPORT_SYMBOL(ath10k_core_ce_event_history_init);
 
+int ath10k_core_ce_ring_history_init(struct ath10k *ar, u32 max_entries)
+{
+	ar->ce_ring_history.record = vmalloc(max_entries * sizeof(struct ath10k_ce_ring_event_entry));
+	if (!ar->ce_ring_history.record)
+		return -ENOMEM;
+
+	ar->ce_ring_history.max_entries = max_entries;
+	atomic_set(&ar->ce_ring_history.index, 0);
+	spin_lock_init(&ar->ce_ring_history.hist_lock);
+
+	return 0;
+}
+EXPORT_SYMBOL(ath10k_core_ce_ring_history_init);
+
 void ath10k_record_reg_access(struct ath10k *ar, u32 offset, u32 val, bool write)
 {
 	struct ath10k_reg_access_entry *entry;
@@ -2855,5 +2869,28 @@ void ath10k_record_ce_event(struct ath10k *ar, enum ath10k_ce_event event_type,
 	entry->ce_id = ce_id;
 }
 EXPORT_SYMBOL(ath10k_record_ce_event);
+
+void ath10k_record_ce_ring_event(struct ath10k *ar,
+				 enum ath10k_ce_ring_event type, u32 ce_id,
+				 u32 wr_idx, void *vaddr, dma_addr_t paddr)
+{
+	struct ath10k_ce_ring_event_entry *entry;
+	u32 idx;
+
+	if (!ar->ce_ring_history.record)
+		return;
+
+	idx = ath10k_core_get_next_idx(&ar->ce_ring_history.index,
+				       ar->ce_ring_history.max_entries);
+	entry = &ar->ce_ring_history.record[idx];
+
+	entry->timestamp = ath10k_core_get_timestamp();
+	entry->event_type = type;
+	entry->ce_id = ce_id;
+	entry->index = wr_idx;
+	entry->vaddr = vaddr;
+	entry->paddr = paddr;
+}
+EXPORT_SYMBOL(ath10k_record_ce_ring_event);
 
 #endif /* CONFIG_ATH10K_DEBUG */
