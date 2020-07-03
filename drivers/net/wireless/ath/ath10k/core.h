@@ -949,6 +949,7 @@ struct ath10k_bus_params {
 #define ATH10K_CE_EVENT_HISTORY_MAX	1024
 #define ATH10K_WMI_EVENT_HISTORY_MAX	512
 #define ATH10K_WMI_CMD_HISTORY_MAX	256
+#define ATH10K_CE_RING_HISTORY_MAX	1024
 
 #define ATH10K_WMI_DATA_LEN	16
 
@@ -970,12 +971,27 @@ enum ath10k_wmi_type {
 	ATH10K_WMI_TX_COMPL,
 };
 
+enum ath10k_ce_ring_event {
+	ATH10K_CE_BUFFER_POST,
+	ATH10K_CE_BUFFER_TX_DONE,
+	ATH10K_CE_BUFFER_UNMAP,
+};
+
 struct ath10k_reg_access_entry {
 	bool write;
 	u32 cpu_id;
 	u32 offset;
 	u32 val;
 	u64 timestamp;
+};
+
+struct ath10k_ce_ring_event_entry {
+	enum ath10k_ce_ring_event event_type;
+	u32 ce_id;
+	u64 timestamp;
+	u32 index;
+	void *vaddr;
+	dma_addr_t paddr;
 };
 
 struct ath10k_wmi_event_entry {
@@ -991,6 +1007,13 @@ struct ath10k_ce_event_entry {
 	u32 cpu_id;
 	u32 ce_id;
 	u64 timestamp;
+};
+
+struct ath10k_ce_ring_event_history {
+	struct ath10k_ce_ring_event_entry *record;
+	u32 max_entries;
+	atomic_t index;
+	spinlock_t hist_lock;
 };
 
 struct ath10k_wmi_event_history {
@@ -1312,6 +1335,7 @@ struct ath10k {
 	struct ath10k_ce_event_history ce_event_history;
 	struct ath10k_wmi_event_history wmi_event_history;
 	struct ath10k_wmi_event_history wmi_cmd_history;
+	struct ath10k_ce_ring_event_history ce_ring_history;
 
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));

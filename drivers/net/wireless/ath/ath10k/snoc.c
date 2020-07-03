@@ -1682,6 +1682,7 @@ static int ath10k_snoc_probe(struct platform_device *pdev)
 	ath10k_core_wmi_event_history_init(ar, ATH10K_WMI_EVENT_HISTORY_MAX);
 	ath10k_core_wmi_cmd_history_init(ar, ATH10K_WMI_CMD_HISTORY_MAX);
 	ath10k_core_ce_event_history_init(ar, ATH10K_CE_EVENT_HISTORY_MAX);
+	ath10k_core_ce_ring_history_init(ar, ATH10K_CE_RING_HISTORY_MAX);
 
 	ath10k_snoc_quirks_init(ar);
 
