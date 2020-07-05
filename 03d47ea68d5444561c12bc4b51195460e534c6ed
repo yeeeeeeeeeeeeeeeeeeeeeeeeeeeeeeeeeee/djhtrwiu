@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1897ee3_a1d01dd6",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-07-05T13:53:23Z",
+      "side": 1,
+      "message": "It looks like this list is ordered alphabetically, please insert in the correct order.",
+      "revId": "03d47ea68d5444561c12bc4b51195460e534c6ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
