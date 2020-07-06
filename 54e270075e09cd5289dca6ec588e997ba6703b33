@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d794a59_b8b8fed7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360086
+      },
+      "writtenOn": "2020-07-06T22:45:40Z",
+      "side": 1,
+      "message": "This driver is needed for the CEC controller on endeavour.",
+      "revId": "54e270075e09cd5289dca6ec588e997ba6703b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
