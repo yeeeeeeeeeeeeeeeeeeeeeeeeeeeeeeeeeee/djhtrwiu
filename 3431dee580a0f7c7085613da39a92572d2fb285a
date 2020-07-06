@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb5c5ac1_cabf1705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-07-06T23:45:48Z",
+      "side": 1,
+      "message": "https://www.spinics.net/lists/netdev/msg664686.html",
+      "revId": "3431dee580a0f7c7085613da39a92572d2fb285a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
