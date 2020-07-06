@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be6c048d_979028e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-06T05:52:14Z",
+      "side": 1,
+      "message": "We\u0027re not merging FROMLIST patches yet on asurada, but I don\u0027t mind if we pull in the patches in asurada ToT that is managed by MTK.",
+      "revId": "ad32d982b5d88a5824a810b04493b6963aa80eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
