@@ -248,9 +248,9 @@ int kbase_device_init(struct kbase_device *kbdev)
 
 	for (i = 0; i < ARRAY_SIZE(dev_init); i++) {
 		err = dev_init[i].init(kbdev);
-		if (err) {
+		if (err && err != -EPROBE_DEFER) {
 			dev_err(kbdev->dev, "%s error = %d\n",
-						dev_init[i].err_mes, err);
+					dev_init[i].err_mes, err);
 			kbase_device_term_partial(kbdev, i);
 			break;
 		}
