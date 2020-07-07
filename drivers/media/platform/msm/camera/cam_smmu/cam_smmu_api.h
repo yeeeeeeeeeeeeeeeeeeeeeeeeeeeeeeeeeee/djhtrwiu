@@ -168,24 +168,6 @@ int cam_smmu_destroy_handle(int handle);
 int cam_smmu_find_index_by_handle(int hdl);
 
 /**
- * @brief	: Registers smmu fault handler for client
- *
- * @param handle: Handle to identify the CAM SMMU client (VFE, CPP, FD etc.)
- * @param handler_cb: It is triggered in IOMMU page fault
- * @param token: It is input param when trigger page fault handler
- */
-void cam_smmu_set_client_page_fault_handler(int handle,
-	cam_smmu_client_page_fault_handler handler_cb, void *token);
-
-/**
- * @brief	: Unregisters smmu fault handler for client
- *
- * @param handle: Handle to identify the CAM SMMU client (VFE, CPP, FD etc.)
- * @param token: It is input param when trigger page fault handler
- */
-void cam_smmu_unset_client_page_fault_handler(int handle, void *token);
-
-/**
  * @brief Maps memory from an buf fd into IOVA space
  *
  * @param handle: SMMU handle identifying the context bank to map to

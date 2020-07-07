@@ -29,25 +29,6 @@
 
 static struct cam_isp_dev g_isp_dev;
 
-static void cam_isp_dev_iommu_fault_handler(
-	struct iommu_domain *domain, struct device *dev, unsigned long iova,
-	int flags, void *token, uint32_t buf_info)
-{
-	int i = 0;
-	struct cam_node *node = NULL;
-
-	if (!token) {
-		CAM_ERR(CAM_ISP, "invalid token in page handler cb");
-		return;
-	}
-
-	node = (struct cam_node *)token;
-
-	for (i = 0; i < node->ctx_size; i++)
-		cam_context_dump_pf_info(&(node->ctx_list[i]), iova,
-			buf_info);
-}
-
 static const struct of_device_id cam_isp_dt_match[] = {
 	{
 		.compatible = "qcom,cam-isp"
@@ -176,9 +157,6 @@ static int cam_isp_dev_probe(struct platform_device *pdev)
 		CAM_ERR(CAM_ISP, "ISP node init failed!");
 		goto unregister;
 	}
-
-	cam_smmu_set_client_page_fault_handler(iommu_hdl,
-		cam_isp_dev_iommu_fault_handler, node);
 
 	mutex_init(&g_isp_dev.isp_mutex);
 

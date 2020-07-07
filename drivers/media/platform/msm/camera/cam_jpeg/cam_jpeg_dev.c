@@ -28,25 +28,6 @@
 
 static struct cam_jpeg_dev g_jpeg_dev;
 
-static void cam_jpeg_dev_iommu_fault_handler(
-	struct iommu_domain *domain, struct device *dev, unsigned long iova,
-	int flags, void *token, uint32_t buf_info)
-{
-	int i = 0;
-	struct cam_node *node = NULL;
-
-	if (!token) {
-		CAM_ERR(CAM_JPEG, "invalid token in page handler cb");
-		return;
-	}
-
-	node = (struct cam_node *)token;
-
-	for (i = 0; i < node->ctx_size; i++)
-		cam_context_dump_pf_info(&(node->ctx_list[i]), iova,
-			buf_info);
-}
-
 static const struct of_device_id cam_jpeg_dt_match[] = {
 	{
 		.compatible = "qcom,cam-jpeg"
@@ -175,9 +156,6 @@ static int cam_jpeg_dev_probe(struct platform_device *pdev)
 		CAM_ERR(CAM_JPEG, "JPEG node init failed %d", rc);
 		goto ctx_init_fail;
 	}
-
-	cam_smmu_set_client_page_fault_handler(iommu_hdl,
-		cam_jpeg_dev_iommu_fault_handler, node);
 
 	mutex_init(&g_jpeg_dev.jpeg_mutex);
 

@@ -56,16 +56,6 @@ struct firmware_alloc_info {
 
 struct firmware_alloc_info icp_fw;
 
-struct cam_smmu_work_payload {
-	int idx;
-	struct iommu_domain *domain;
-	struct device *dev;
-	unsigned long iova;
-	int flags;
-	void *token;
-	struct list_head list;
-};
-
 enum cam_iommu_type {
 	CAM_SMMU_INVALID,
 	CAM_QSMMU,
@@ -157,8 +147,6 @@ struct cam_context_bank_info {
 	int handle;
 	enum cam_smmu_ops_param state;
 
-	cam_smmu_client_page_fault_handler handler[CAM_SMMU_CB_MAX];
-	void *token[CAM_SMMU_CB_MAX];
 	int cb_count;
 	int pf_count;
 };
@@ -201,103 +189,6 @@ static struct cam_iommu_cb_set iommu_cb_set;
 static struct dentry *smmu_dentry;
 
 static bool smmu_fatal_flag = true;
-
-static uint32_t _smmu_find_closest_mapping(int idx, void *vaddr)
-{
-	struct cam_dma_buff_info *mapping, *closest_mapping =  NULL;
-	unsigned long start_addr, end_addr, current_addr;
-	uint32_t buf_handle = 0;
-
-	long delta = 0, lowest_delta = 0;
-
-	current_addr = (unsigned long)vaddr;
-	list_for_each_entry(mapping,
-			&iommu_cb_set.cb_info[idx].buf_list, list) {
-		start_addr = (unsigned long)mapping->paddr;
-		end_addr = (unsigned long)mapping->paddr + mapping->len;
-
-		if (start_addr <= current_addr && current_addr <= end_addr) {
-			closest_mapping = mapping;
-			CAM_INFO(CAM_SMMU,
-				"Found va 0x%lx in:0x%lx-0x%lx, fd %d cb:%s",
-				current_addr, start_addr,
-				end_addr, mapping->dma_fd,
-				iommu_cb_set.cb_info[idx].name);
-			goto end;
-		} else {
-			if (start_addr > current_addr)
-				delta =  start_addr - current_addr;
-			else
-				delta = current_addr - end_addr - 1;
-
-			if (delta < lowest_delta || lowest_delta == 0) {
-				lowest_delta = delta;
-				closest_mapping = mapping;
-			}
-			CAM_DBG(CAM_SMMU,
-				"approx va %lx not in range: %lx-%lx fd = %0x",
-				current_addr, start_addr,
-				end_addr, mapping->dma_fd);
-		}
-	}
-
-end:
-	if (closest_mapping) {
-		buf_handle = GET_MEM_HANDLE(idx, closest_mapping->dma_fd);
-		CAM_INFO(CAM_SMMU,
-			"Closest map fd %d 0x%lx 0x%lx-0x%lx buf=%pK mem %0x",
-			closest_mapping->dma_fd, current_addr,
-			(unsigned long)closest_mapping->paddr,
-			(unsigned long)closest_mapping->paddr + mapping->len,
-			closest_mapping->buf,
-			buf_handle);
-	} else
-		CAM_INFO(CAM_SMMU,
-			"Cannot find vaddr:%lx in SMMU %s virt address",
-			current_addr, iommu_cb_set.cb_info[idx].name);
-
-	return buf_handle;
-}
-
-static void _smmu_page_fault_work(struct work_struct *work)
-{
-	int j;
-	int idx;
-	struct cam_smmu_work_payload *payload;
-	uint32_t buf_info;
-
-	mutex_lock(&iommu_cb_set.payload_list_lock);
-	if (list_empty(&iommu_cb_set.payload_list)) {
-		CAM_ERR(CAM_SMMU, "Payload list empty");
-		mutex_unlock(&iommu_cb_set.payload_list_lock);
-		return;
-	}
-
-	payload = list_first_entry(&iommu_cb_set.payload_list,
-		struct cam_smmu_work_payload,
-		list);
-	list_del(&payload->list);
-	mutex_unlock(&iommu_cb_set.payload_list_lock);
-
-	/* Dereference the payload to call the handler */
-	idx = payload->idx;
-	buf_info = _smmu_find_closest_mapping(idx, (void *)payload->iova);
-	if (buf_info != 0)
-		CAM_INFO(CAM_SMMU, "closest buf 0x%x idx %d", buf_info, idx);
-
-	for (j = 0; j < CAM_SMMU_CB_MAX; j++) {
-		if ((iommu_cb_set.cb_info[idx].handler[j])) {
-			iommu_cb_set.cb_info[idx].handler[j](
-				payload->domain,
-				payload->dev,
-				payload->iova,
-				payload->flags,
-				iommu_cb_set.cb_info[idx].token[j],
-				buf_info);
-		}
-	}
-	kfree(payload);
-}
 
 static int _smmu_create_debugfs_entry(void)
 {
@@ -363,63 +254,6 @@ static void _smmu_print_table(void)
 			   (void *)iommu_cb_set.cb_info[i].name);
 		CAM_ERR(CAM_SMMU, "dev = %pK", iommu_cb_set.cb_info[i].dev);
 	}
-}
-
-static int _smmu_iommu_fault_handler(struct iommu_domain *domain,
-				     struct device *dev, unsigned long iova,
-				     int flags, void *token)
-{
-	char *cb_name;
-	int idx;
-	struct cam_smmu_work_payload *payload;
-
-	if (!token) {
-		CAM_ERR(CAM_SMMU, "Error: token is NULL");
-		CAM_ERR(CAM_SMMU, "Error: domain = %pK, device = %pK",
-			domain, dev);
-		CAM_ERR(CAM_SMMU, "iova = %lX, flags = %d", iova, flags);
-		return -EINVAL;
-	}
-
-	cb_name = (char *)token;
-	/* Check whether it is in the table */
-	for (idx = 0; idx < iommu_cb_set.cb_num; idx++) {
-		if (!strcmp(iommu_cb_set.cb_info[idx].name, cb_name))
-			break;
-	}
-
-	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
-		CAM_ERR(CAM_SMMU,
-			"Error: index is not valid, index = %d, token = %s",
-			idx, cb_name);
-		return -EINVAL;
-	}
-
-	if (++iommu_cb_set.cb_info[idx].pf_count > g_num_pf_handled) {
-		CAM_INFO_RATE_LIMIT(CAM_SMMU, "PF already handled %d %d %d",
-			g_num_pf_handled, idx,
-			iommu_cb_set.cb_info[idx].pf_count);
-		return -EINVAL;
-	}
-
-	payload = kzalloc(sizeof(struct cam_smmu_work_payload), GFP_ATOMIC);
-	if (!payload)
-		return -EINVAL;
-
-	payload->domain = domain;
-	payload->dev = dev;
-	payload->iova = iova;
-	payload->flags = flags;
-	payload->token = token;
-	payload->idx = idx;
-
-	mutex_lock(&iommu_cb_set.payload_list_lock);
-	list_add_tail(&payload->list, &iommu_cb_set.payload_list);
-	mutex_unlock(&iommu_cb_set.payload_list_lock);
-
-	_smmu_page_fault_work(&iommu_cb_set.smmu_work);
-
-	return -EINVAL;
 }
 
 static int _smmu_attach(int idx)
@@ -1195,7 +1029,6 @@ end:
 static void _smmu_cbanks_init(enum cam_smmu_init_dir ops)
 {
 	unsigned int i;
-	int j = 0;
 
 	for (i = 0; i < iommu_cb_set.cb_num; i++) {
 		iommu_cb_set.cb_info[i].handle = HANDLE_INIT;
@@ -1205,10 +1038,7 @@ static void _smmu_cbanks_init(enum cam_smmu_init_dir ops)
 		iommu_cb_set.cb_info[i].dev = NULL;
 		iommu_cb_set.cb_info[i].cb_count = 0;
 		iommu_cb_set.cb_info[i].pf_count = 0;
-		for (j = 0; j < CAM_SMMU_CB_MAX; j++) {
-			iommu_cb_set.cb_info[i].token[j] = NULL;
-			iommu_cb_set.cb_info[i].handler[j] = NULL;
-		}
+
 		if (ops == CAM_SMMU_TABLE_INIT)
 			mutex_init(&iommu_cb_set.cb_info[i].lock);
 		else
@@ -1431,16 +1261,7 @@ static int _smmu_cbanks_populate(struct device *dev, enum cam_iommu_type type)
 		CAM_ERR(CAM_SMMU, "Error: failed to setup cb : %s", cb->name);
 		goto cb_init_fail;
 	}
-	if (cb->support.io && cb->mapping)
-#if defined(CONFIG_ARCH_SM6150)
-		iommu_set_fault_handler(cb->mapping->domain,
-			_smmu_iommu_fault_handler,
-			(void *)cb->name);
-#else
-		iommu_set_fault_handler(NULL,
-			_smmu_iommu_fault_handler,
-			(void *)cb->name);
-#endif
+
 	/* increment count to next bank */
 	iommu_cb_set.cb_init_count++;
 
@@ -1448,112 +1269,6 @@ static int _smmu_cbanks_populate(struct device *dev, enum cam_iommu_type type)
 
 cb_init_fail:
 	return rc;
-}
-
-void cam_smmu_set_client_page_fault_handler(int handle,
-				cam_smmu_client_page_fault_handler handler_cb,
-				void *token)
-{
-	int idx, i = 0;
-
-	if (!token || (handle == HANDLE_INIT)) {
-		CAM_ERR(CAM_SMMU, "Error: token is NULL or invalid handle");
-		return;
-	}
-
-	idx = GET_SMMU_TABLE_IDX(handle);
-	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
-		CAM_ERR(CAM_SMMU,
-			"Error: handle or index invalid. idx = %d hdl = %x",
-			idx, handle);
-		return;
-	}
-
-	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
-	if (iommu_cb_set.cb_info[idx].handle != handle) {
-		CAM_ERR(CAM_SMMU,
-			"Error: hdl is not valid, table_hdl = %x, hdl = %x",
-			iommu_cb_set.cb_info[idx].handle, handle);
-		mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
-		return;
-	}
-
-	if (handler_cb) {
-		if (iommu_cb_set.cb_info[idx].cb_count == CAM_SMMU_CB_MAX) {
-			CAM_ERR(CAM_SMMU,
-				"%s Should not regiester more handlers",
-				iommu_cb_set.cb_info[idx].name);
-			mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
-			return;
-		}
-
-		iommu_cb_set.cb_info[idx].cb_count++;
-
-		for (i = 0; i < iommu_cb_set.cb_info[idx].cb_count; i++) {
-			if (iommu_cb_set.cb_info[idx].token[i] == NULL) {
-				iommu_cb_set.cb_info[idx].token[i] = token;
-				iommu_cb_set.cb_info[idx].handler[i] =
-					handler_cb;
-				break;
-			}
-		}
-	} else {
-		for (i = 0; i < CAM_SMMU_CB_MAX; i++) {
-			if (iommu_cb_set.cb_info[idx].token[i] == token) {
-				iommu_cb_set.cb_info[idx].token[i] = NULL;
-				iommu_cb_set.cb_info[idx].handler[i] =
-					NULL;
-				iommu_cb_set.cb_info[idx].cb_count--;
-				break;
-			}
-		}
-		if (i == CAM_SMMU_CB_MAX)
-			CAM_ERR(CAM_SMMU,
-				"Error: hdl %x no matching tokens: %s",
-				handle, iommu_cb_set.cb_info[idx].name);
-	}
-	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
-}
-
-void cam_smmu_unset_client_page_fault_handler(int handle, void *token)
-{
-	int idx, i = 0;
-
-	if (!token || (handle == HANDLE_INIT)) {
-		CAM_ERR(CAM_SMMU, "Error: token is NULL or invalid handle");
-		return;
-	}
-
-	idx = GET_SMMU_TABLE_IDX(handle);
-	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
-		CAM_ERR(CAM_SMMU,
-			"Error: handle or index invalid. idx = %d hdl = %x",
-			idx, handle);
-		return;
-	}
-
-	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
-	if (iommu_cb_set.cb_info[idx].handle != handle) {
-		CAM_ERR(CAM_SMMU,
-			"Error: hdl is not valid, table_hdl = %x, hdl = %x",
-			iommu_cb_set.cb_info[idx].handle, handle);
-		mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
-		return;
-	}
-
-	for (i = 0; i < CAM_SMMU_CB_MAX; i++) {
-		if (iommu_cb_set.cb_info[idx].token[i] == token) {
-			iommu_cb_set.cb_info[idx].token[i] = NULL;
-			iommu_cb_set.cb_info[idx].handler[i] =
-				NULL;
-			iommu_cb_set.cb_info[idx].cb_count--;
-			break;
-		}
-	}
-	if (i == CAM_SMMU_CB_MAX)
-		CAM_ERR(CAM_SMMU, "Error: hdl %x no matching tokens: %s",
-			handle, iommu_cb_set.cb_info[idx].name);
-	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 }
 
 int cam_smmu_get_io_region_info(int32_t smmu_hdl, dma_addr_t *iova, size_t *len)
@@ -2562,10 +2277,6 @@ static int cam_smmu_probe(struct platform_device *pdev)
 				NULL, &pdev->dev);
 	if (rc < 0) {
 		CAM_ERR(CAM_SMMU, "Error: populating devices");
-	} else {
-		INIT_WORK(&iommu_cb_set.smmu_work, _smmu_page_fault_work);
-		mutex_init(&iommu_cb_set.payload_list_lock);
-		INIT_LIST_HEAD(&iommu_cb_set.payload_list);
 	}
 
 	return rc;
