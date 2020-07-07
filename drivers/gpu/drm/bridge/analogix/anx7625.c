@@ -1264,12 +1264,12 @@ static int anx7625_hpd_change_detect(struct anx7625_data *ctx)
 	struct device *dev = &ctx->client->dev;
 
 	/* Change force on */
-	if (1) {
+	/*if (1) {
 		DRM_DEV_INFO(dev, "Fake hpd\n");
 		dp_hpd_change_handler(ctx, 0);
 		dp_hpd_change_handler(ctx, 1);
 		return 0;
-	}
+	}*/
 
 	dev_info(dev, "power_status=%d\n",
 			     (u32)atomic_read(&ctx->power_status));
@@ -1333,6 +1333,7 @@ static irqreturn_t anx7625_intr_hpd_isr(int irq, void *data)
 {
 	struct anx7625_data *ctx = (struct anx7625_data *)data;
 
+	dev_info(&ctx->client->dev, "irq! %s", __func__);
 	if (atomic_read(&ctx->power_status) != 1)
 		return IRQ_NONE;
 
@@ -1527,8 +1528,8 @@ anx7625_connector_mode_valid(struct drm_connector *connector,
 	if (mode->clock > SUPPORT_PIXEL_CLOCK)
 		return MODE_CLOCK_HIGH;
 
-	if (!ctx->pdata.dsi_supported && mode->clock > 77000)
-		return MODE_CLOCK_HIGH;
+//	if (!ctx->pdata.dsi_supported && mode->clock > 77000)
+//		return MODE_CLOCK_HIGH;
 
 	return MODE_OK;
 }
@@ -1686,6 +1687,11 @@ static int anx7625_bridge_attach(struct drm_bridge *bridge,
 	}
 
 	ctx->bridge_attached = 1;
+
+	if (!ctx->pdata.dsi_supported) {
+		dev_info(dev, "Fake power on!");
+		anx7625_chip_control(ctx, 1);
+	}
 
 	return 0;
 }
@@ -2078,7 +2084,10 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	mutex_init(&platform->lock);
 
 	platform->pdata.intp_irq = client->irq;
+	dev_info(dev, "IRQ=%d", client->irq);
 	if (platform->pdata.intp_irq) {
+		dev_info(dev, "Requesting IRQ");
+
 		INIT_WORK(&platform->work, anx7625_work_func);
 		platform->workqueue = create_workqueue("anx7625_work");
 		if (!platform->workqueue) {

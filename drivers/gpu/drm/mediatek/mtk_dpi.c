@@ -137,7 +137,7 @@ static void mtk_dpi_enable(struct mtk_dpi *dpi)
 {
 	pr_info("%s", __func__);
 	/* BIST mode */
-	writel(0x41, dpi->regs + 0xF00);
+	//writel(0x41, dpi->regs + 0xF00);
 	mtk_dpi_mask(dpi, DPI_EN, EN, EN);
 }
 

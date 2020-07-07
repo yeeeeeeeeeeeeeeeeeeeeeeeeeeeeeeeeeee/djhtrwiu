@@ -775,7 +775,8 @@
 		panel_flags = <2>;
 		enable-gpios = <&pio 8 GPIO_ACTIVE_HIGH>;
 		reset-gpios = <&pio 9 GPIO_ACTIVE_HIGH>;
-		interrupts = <0 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-parent = <&pio>;
+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
 		vdd10-supply = <&pp1000_dpbrdg>;
 		vdd18-supply = <&pp1800_dpbrdg>;
 		vdd33-supply = <&pp3300_dpbrdg>;
