@@ -930,6 +930,7 @@ ap_spi_fp: &spi10 {
 	vdd-3.3-ch0-supply = <&pp3300_l10c>;
 	vdd-3.3-ch1-supply = <&pp3300_l11c>;
 
+	qcom,msa-fixed-perm;
 	wifi-firmware {
 		iommus = <&apps_smmu 0xc2 0x1>;
 	};
