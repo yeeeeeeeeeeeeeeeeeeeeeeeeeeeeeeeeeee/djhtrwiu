@@ -557,6 +557,14 @@ static bool need_bw_sch(struct usb_host_endpoint *ep,
 	if (is_fs_or_ls(speed) && !has_tt)
 		return false;
 
+	/*
+	 * For special device, maybe its wMaxPacketSize equals ZERO
+	 * in endpoint Descriptor.
+	 * Not to allocate any bit bandwidth for this Endpoint.
+	 */
+	if (usb_endpoint_maxp(&ep->desc) == 0)
+		return false;
+
 	return true;
 }
 
