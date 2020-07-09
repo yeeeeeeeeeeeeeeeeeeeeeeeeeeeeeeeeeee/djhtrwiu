@@ -62,4 +62,8 @@ config PREEMPT_COUNT
 config SCHED_CORE
 	bool
 	default y
+<<<<<<< HEAD
 	depends on SCHED_SMT && FAIR_GROUP_SCHED && CGROUP_SCHED
+=======
+	depends on SCHED_SMT
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610

@@ -33,6 +33,7 @@
 struct backing_dev_info;
 struct bio_list;
 struct blk_plug;
+struct capture_control;
 struct cfs_rq;
 struct fs_struct;
 struct futex_pi_state;
@@ -1930,6 +1931,7 @@ int sched_trace_rq_cpu(struct rq *rq);
 const struct cpumask *sched_trace_rd_span(struct root_domain *rd);
 
 #ifdef CONFIG_SCHED_CORE
+<<<<<<< HEAD
 int task_set_core_sched(int set, struct task_struct *tsk);
 void sched_core_irq_enter(void);
 void sched_core_irq_exit(void);
@@ -1937,6 +1939,11 @@ void sched_core_irq_exit(void);
 #define task_set_core_sched(set, tsk) (-ENOTSUPP)
 #define sched_core_irq_enter(void) do { } while (0)
 #define sched_core_irq_exit(void) do { } while (0)
+=======
+int task_set_core_sched(int set);
+#else
+int task_set_core_sched(int set) { return -ENOTSUPP; }
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 #endif
 
 #endif

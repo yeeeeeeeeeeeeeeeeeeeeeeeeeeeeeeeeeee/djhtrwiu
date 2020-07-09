@@ -1744,16 +1744,23 @@ static void start_hrtick_dl(struct rq *rq, struct task_struct *p)
 }
 #endif
 
+<<<<<<< HEAD
 static void set_next_task_dl(struct rq *rq, struct task_struct *p, bool first)
+=======
+static void set_next_task_dl(struct rq *rq, struct task_struct *p)
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 {
 	p->se.exec_start = rq_clock_task(rq);
 
 	/* You can't push away the running task */
 	dequeue_pushable_dl_task(rq, p);
 
+<<<<<<< HEAD
 	if (!first)
 		return;
 
+=======
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 	if (hrtick_enabled(rq))
 		start_hrtick_dl(rq, p);
 
@@ -1774,8 +1781,11 @@ static struct sched_dl_entity *pick_next_dl_entity(struct rq *rq,
 	return rb_entry(left, struct sched_dl_entity, rb_node);
 }
 
+<<<<<<< HEAD
 #ifdef CONFIG_SCHED_CORE
 
+=======
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 static void for_each_dl_task(struct rq *rq,
                              void (*fn)(struct rq *rq, struct task_struct *p))
 {
@@ -1793,6 +1803,7 @@ static void for_each_dl_task(struct rq *rq,
 	}
 }
 
+<<<<<<< HEAD
 static void core_sched_activate_dl(struct rq *rq)
 {
 	for_each_dl_task(rq, sched_core_add);
@@ -1805,6 +1816,22 @@ static void core_sched_deactivate_dl(struct rq *rq)
 
 #endif
 
+=======
+#ifdef CONFIG_SCHED_CORE
+
+static void core_sched_activate_dl(struct rq *rq)
+{
+	for_each_dl_task(rq, sched_core_add);
+}
+
+static void core_sched_deactivate_dl(struct rq *rq)
+{
+	for_each_dl_task(rq, sched_core_remove);
+}
+
+#endif
+
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 static struct task_struct *pick_task_dl(struct rq *rq)
 {
 	struct sched_dl_entity *dl_se;
@@ -1831,7 +1858,11 @@ pick_next_task_dl(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
 
 	p = pick_task_dl(rq);
 	if (p)
+<<<<<<< HEAD
 		set_next_task_dl(rq, p, true);
+=======
+		set_next_task_dl(rq, p);
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 
 	return p;
 }

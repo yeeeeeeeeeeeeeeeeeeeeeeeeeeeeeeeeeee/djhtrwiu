@@ -1519,16 +1519,23 @@ static void check_preempt_curr_rt(struct rq *rq, struct task_struct *p, int flag
 #endif
 }
 
+<<<<<<< HEAD
 static inline void set_next_task_rt(struct rq *rq, struct task_struct *p, bool first)
+=======
+static inline void set_next_task_rt(struct rq *rq, struct task_struct *p)
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 {
 	p->se.exec_start = rq_clock_task(rq);
 
 	/* The running task is never eligible for pushing */
 	dequeue_pushable_task(rq, p);
 
+<<<<<<< HEAD
 	if (!first)
 		return;
 
+=======
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 	/*
 	 * If prev task was rt, put_prev_task() has already updated the
 	 * utilization. We only care of the case where we start to schedule a
@@ -1571,8 +1578,11 @@ static struct task_struct *_pick_next_task_rt(struct rq *rq)
 	return rt_task_of(rt_se);
 }
 
+<<<<<<< HEAD
 #ifdef CONFIG_SCHED_CORE
 
+=======
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 static void for_each_rt_task(struct rq *rq,
 			     void (*fn)(struct rq *rq, struct task_struct *p))
 {
@@ -1580,8 +1590,13 @@ static void for_each_rt_task(struct rq *rq,
 	struct rt_prio_array *array;
 	struct list_head *queue;
 	int i;
+<<<<<<< HEAD
 	struct rt_rq *rt_rq;
 	struct sched_rt_entity *rt_se;
+=======
+	struct rt_rq *rt_rq = &rq->rt;
+	struct sched_rt_entity *rt_se = NULL;
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 	struct task_struct *task;
 
 	for_each_rt_rq(rt_rq, iter, rq) {
@@ -1598,11 +1613,21 @@ static void for_each_rt_task(struct rq *rq,
 	}
 }
 
+<<<<<<< HEAD
 static void core_sched_activate_rt(struct rq *rq)
 {
 	for_each_rt_task(rq, sched_core_add);
 }
 
+=======
+#ifdef CONFIG_SCHED_CORE
+
+static void core_sched_activate_rt(struct rq *rq)
+{
+	for_each_rt_task(rq, sched_core_add);
+}
+
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 static void core_sched_deactivate_rt(struct rq *rq)
 {
 	for_each_rt_task(rq, sched_core_remove);
@@ -1631,7 +1656,11 @@ pick_next_task_rt(struct rq *rq, struct task_struct *prev, struct rq_flags *rf)
 
 	p = pick_task_rt(rq);
 	if (p)
+<<<<<<< HEAD
 		set_next_task_rt(rq, p, true);
+=======
+		set_next_task_rt(rq, p);
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 
 	return p;
 }

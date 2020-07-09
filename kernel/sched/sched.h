@@ -974,14 +974,20 @@ struct rq {
 	unsigned int		core_sched_seq;
 	struct rb_root		core_tree;
 	bool			core_forceidle;
+<<<<<<< HEAD
 	unsigned char		core_pause_pending;
 	unsigned int		core_this_irq_nest;
+=======
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 
 	/* shared state */
 	unsigned int		core_task_seq;
 	unsigned int		core_pick_seq;
 	unsigned long		core_cookie;
+<<<<<<< HEAD
 	unsigned int		core_irq_nest;
+=======
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 #endif
 };
 
@@ -1026,6 +1032,7 @@ static inline raw_spinlock_t *rq_lockp(struct rq *rq)
 	return &rq->__lock;
 }
 
+<<<<<<< HEAD
 /*
  * Helper to check if the CPU's core cookie matches with the task's cookie
  * when core scheduling is enabled.
@@ -1055,6 +1062,8 @@ static inline bool sched_core_cookie_match(struct rq *rq, struct task_struct *p)
 	return idle_core || rq->core->core_cookie == p->core_cookie;
 }
 
+=======
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 extern void queue_core_balance(struct rq *rq);
 
 void sched_core_add(struct rq *rq, struct task_struct *p);
@@ -1812,11 +1821,19 @@ struct sched_class {
 	/*
 	 * Both @prev and @rf are optional and may be NULL, in which case the
 	 * caller must already have invoked put_prev_task(rq, prev, rf).
+<<<<<<< HEAD
 	 *
 	 * Otherwise it is the responsibility of the pick_next_task() to call
 	 * put_prev_task() on the @prev task or something equivalent, IFF it
 	 * returns a next task.
 	 *
+=======
+	 *
+	 * Otherwise it is the responsibility of the pick_next_task() to call
+	 * put_prev_task() on the @prev task or something equivalent, IFF it
+	 * returns a next task.
+	 *
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 	 * In that case (@rf != NULL) it may return RETRY_TASK when it finds a
 	 * higher prio class has runnable tasks.
 	 */
@@ -1824,7 +1841,11 @@ struct sched_class {
 					       struct task_struct *prev,
 					       struct rq_flags *rf);
 	void (*put_prev_task)(struct rq *rq, struct task_struct *p);
+<<<<<<< HEAD
 	void (*set_next_task)(struct rq *rq, struct task_struct *p, bool first);
+=======
+	void (*set_next_task)(struct rq *rq, struct task_struct *p);
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 
 #ifdef CONFIG_SMP
 	int (*balance)(struct rq *rq, struct task_struct *prev, struct rq_flags *rf);
@@ -1882,7 +1903,11 @@ static inline void put_prev_task(struct rq *rq, struct task_struct *prev)
 
 static inline void set_next_task(struct rq *rq, struct task_struct *next)
 {
+<<<<<<< HEAD
 	next->sched_class->set_next_task(rq, next, false);
+=======
+	next->sched_class->set_next_task(rq, next);
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 }
 
 #ifdef CONFIG_SMP

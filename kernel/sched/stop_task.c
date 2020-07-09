@@ -30,7 +30,11 @@ check_preempt_curr_stop(struct rq *rq, struct task_struct *p, int flags)
 	/* we're never preempted */
 }
 
+<<<<<<< HEAD
 static void set_next_task_stop(struct rq *rq, struct task_struct *stop, bool first)
+=======
+static void set_next_task_stop(struct rq *rq, struct task_struct *stop)
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 {
 	stop->se.exec_start = rq_clock_task(rq);
 }
@@ -53,7 +57,11 @@ pick_next_task_stop(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
 
 	p = pick_task_stop(rq);
 	if (p)
+<<<<<<< HEAD
 		set_next_task_stop(rq, p, true);
+=======
+		set_next_task_stop(rq, p);
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 
 	return p;
 }

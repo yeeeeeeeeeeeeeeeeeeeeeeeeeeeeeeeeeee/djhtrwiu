@@ -401,7 +401,11 @@ static void put_prev_task_idle(struct rq *rq, struct task_struct *prev)
 {
 }
 
+<<<<<<< HEAD
 static void set_next_task_idle(struct rq *rq, struct task_struct *next, bool first)
+=======
+static void set_next_task_idle(struct rq *rq, struct task_struct *next)
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 {
 	update_idle_core(rq);
 	schedstat_inc(rq->sched_goidle);
@@ -422,7 +426,11 @@ pick_next_task_idle(struct rq *rq, struct task_struct *prev, struct rq_flags *rf
 		put_prev_task(rq, prev);
 
 	next = pick_task_idle(rq);
+<<<<<<< HEAD
 	set_next_task_idle(rq, next, true);
+=======
+	set_next_task_idle(rq, next);
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 
 	return next;
 }

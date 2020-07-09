@@ -2646,7 +2646,13 @@ int ksys_prctl(int option, unsigned long arg2, unsigned long arg3,
 		error = prctl_set_vma(arg2, arg3, arg4, arg5);
 		break;
 	case PR_SET_CORE_SCHED:
+<<<<<<< HEAD
 		error = task_set_core_sched(arg2, NULL);
+=======
+		trace_printk("Setting prctl for core sched\n");
+		error = task_set_core_sched(arg2);
+		trace_printk("prctl set, return %d\n", (int)error);
+>>>>>>> b8dffb146f07918b2cb49e251ccbdefc1e90f610
 		break;
 	default:
 		error = -EINVAL;
