@@ -751,7 +751,7 @@ static int start_streaming(struct vb2_queue *q, unsigned int count)
 			goto out_stream_start;
 		} else if (rval < 0) {
 			dev_dbg(&av->isys->adev->dev,
-				"no request available --- postponing streamon\n");
+				"no request available, postponing streamon\n");
 			goto out;
 		}
 	}
@@ -826,18 +826,18 @@ get_sof_sequence_by_timestamp(struct ipu_isys_pipeline *ip,
 	u64 time = (u64)info->timestamp[1] << 32 | info->timestamp[0];
 	unsigned int i;
 
-#if defined(CONFIG_VIDEO_INTEL_IPU6) || defined(CONFIG_VIDEO_INTEL_IPU6SE)
 	/*
 	 * The timestamp is invalid as no TSC in some FPGA platform,
 	 * so get the sequence from pipeline directly in this case.
 	 */
+#ifdef CONFIG_VIDEO_INTEL_IPU6
 	if (time == 0)
 		return atomic_read(&ip->sequence) - 1;
 #endif
 	for (i = 0; i < IPU_ISYS_MAX_PARALLEL_SOF; i++)
 		if (time == ip->seq[i].timestamp) {
 			dev_dbg(&isys->adev->dev,
-				"sof: using sequence number %u for timestamp 0x%16.16llx\n",
+				"sof: using seq nr %u for ts 0x%16.16llx\n",
 				ip->seq[i].sequence, time);
 			return ip->seq[i].sequence;
 		}
@@ -949,7 +949,7 @@ void ipu_isys_queue_buf_ready(struct ipu_isys_pipeline *ip,
 		if (info->pin.addr != addr) {
 			if (first)
 				dev_err(&isys->adev->dev,
-					"WARNING: buffer address %pad expected!\n",
+					"WARN: buffer address %pad expected!\n",
 					&addr);
 			first = false;
 			continue;

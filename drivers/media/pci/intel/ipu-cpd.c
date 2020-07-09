@@ -37,8 +37,14 @@
 #define CPD_METADATA_IDX	1
 #define CPD_MODULEDATA_IDX	2
 
-#define ipu_cpd_get_entries(cpd) ((struct ipu_cpd_ent *) \
-				  ((struct ipu_cpd_hdr *)(cpd) + 1))
+static inline struct ipu_cpd_ent *ipu_cpd_get_entries(const void *cpd)
+{
+	const struct ipu_cpd_hdr *cpd_hdr = cpd;
+	u8 len = cpd_hdr->hdr_len;
+
+	return (struct ipu_cpd_ent *)((u8 *)cpd + len);
+}
+
 #define ipu_cpd_get_entry(cpd, idx) (&ipu_cpd_get_entries(cpd)[idx])
 #define ipu_cpd_get_manifest(cpd) ipu_cpd_get_entry(cpd, CPD_MANIFEST_IDX)
 #define ipu_cpd_get_metadata(cpd) ipu_cpd_get_entry(cpd, CPD_METADATA_IDX)
@@ -95,6 +101,57 @@ static int ipu_cpd_metadata_get_cmpnt_id(struct ipu_device *isp,
 	return cmpnt->id;
 }
 
+static const struct ipu6_cpd_metadata_cmpnt *
+ipu6_cpd_metadata_get_cmpnt(struct ipu_device *isp,
+			    const void *metadata,
+			    unsigned int metadata_size,
+			    u8 idx)
+{
+	const struct ipu_cpd_metadata_extn *extn;
+	const struct ipu6_cpd_metadata_cmpnt *cmpnts;
+	int cmpnt_count;
+
+	extn = metadata;
+	cmpnts = metadata + sizeof(*extn);
+	cmpnt_count = (metadata_size - sizeof(*extn)) / sizeof(*cmpnts);
+
+	if (idx > MAX_COMPONENT_ID || idx >= cmpnt_count) {
+		dev_err(&isp->pdev->dev, "Component index out of range (%d)\n",
+			idx);
+		return ERR_PTR(-EINVAL);
+	}
+
+	return &cmpnts[idx];
+}
+
+static u32 ipu6_cpd_metadata_cmpnt_version(struct ipu_device *isp,
+					   const void *metadata,
+					   unsigned int metadata_size, u8 idx)
+{
+	const struct ipu6_cpd_metadata_cmpnt *cmpnt =
+	    ipu6_cpd_metadata_get_cmpnt(isp, metadata,
+					metadata_size, idx);
+
+	if (IS_ERR(cmpnt))
+		return PTR_ERR(cmpnt);
+
+	return cmpnt->ver;
+}
+
+static int ipu6_cpd_metadata_get_cmpnt_id(struct ipu_device *isp,
+					  const void *metadata,
+					  unsigned int metadata_size, u8 idx)
+{
+	const struct ipu6_cpd_metadata_cmpnt *cmpnt =
+	    ipu6_cpd_metadata_get_cmpnt(isp, metadata,
+					metadata_size, idx);
+
+	if (IS_ERR(cmpnt))
+		return PTR_ERR(cmpnt);
+
+	return cmpnt->id;
+}
+
 static int ipu_cpd_parse_module_data(struct ipu_device *isp,
 				     const void *module_data,
 				     unsigned int module_data_size,
@@ -107,13 +164,15 @@ static int ipu_cpd_parse_module_data(struct ipu_device *isp,
 	const struct ipu_cpd_hdr *dir_hdr;
 	const struct ipu_cpd_ent *dir_ent;
 	int i;
+	u8 len;
 
 	if (!module_data)
 		return -EINVAL;
 
 	module_data_hdr = module_data;
 	dir_hdr = module_data + module_data_hdr->hdr_len;
-	dir_ent = (struct ipu_cpd_ent *)(dir_hdr + 1);
+	len = dir_hdr->hdr_len;
+	dir_ent = (struct ipu_cpd_ent *)(((u8 *)dir_hdr) + len);
 
 	pkg_dir[0] = PKG_DIR_HDR_MARK;
 	/* pkg_dir entry count = component count + pkg_dir header */
@@ -125,15 +184,26 @@ static int ipu_cpd_parse_module_data(struct ipu_device *isp,
 
 		*p++ = dma_addr_module_data + dir_ent->offset;
 
-		id = ipu_cpd_metadata_get_cmpnt_id(isp, metadata,
-						   metadata_size, i);
+		if (is_intel_ipu6())
+			id = ipu6_cpd_metadata_get_cmpnt_id(isp, metadata,
+							    metadata_size, i);
+		else
+			id = ipu_cpd_metadata_get_cmpnt_id(isp, metadata,
+							   metadata_size, i);
+
 		if (id < 0 || id > MAX_COMPONENT_ID) {
 			dev_err(&isp->pdev->dev,
 				"Failed to parse component id\n");
 			return -EINVAL;
 		}
-		ver = ipu_cpd_metadata_cmpnt_version(isp, metadata,
-						     metadata_size, i);
+
+		if (is_intel_ipu6())
+			ver = ipu6_cpd_metadata_cmpnt_version(isp, metadata,
+							      metadata_size, i);
+		else
+			ver = ipu_cpd_metadata_cmpnt_version(isp, metadata,
+							     metadata_size, i);
+
 		if (ver < 0 || ver > MAX_COMPONENT_VERSION) {
 			dev_err(&isp->pdev->dev,
 				"Failed to parse component version\n");
@@ -235,21 +305,24 @@ static int ipu_cpd_validate_cpd(struct ipu_device *isp,
 	const struct ipu_cpd_hdr *cpd_hdr = cpd;
 	struct ipu_cpd_ent *ent;
 	unsigned int i;
+	u8 len;
+
+	len = cpd_hdr->hdr_len;
 
 	/* Ensure cpd hdr is within moduledata */
-	if (cpd_size < sizeof(*cpd_hdr)) {
+	if (cpd_size < len) {
 		dev_err(&isp->pdev->dev, "Invalid CPD moduledata size\n");
 		return -EINVAL;
 	}
 
 	/* Sanity check for CPD header */
-	if ((cpd_size - sizeof(*cpd_hdr)) / sizeof(*ent) < cpd_hdr->ent_cnt) {
+	if ((cpd_size - len) / sizeof(*ent) < cpd_hdr->ent_cnt) {
 		dev_err(&isp->pdev->dev, "Invalid CPD header\n");
 		return -EINVAL;
 	}
 
 	/* Ensure that all entries are within moduledata */
-	ent = (struct ipu_cpd_ent *)(cpd_hdr + 1);
+	ent = (struct ipu_cpd_ent *)(((u8 *)cpd_hdr) + len);
 	for (i = 0; i < cpd_hdr->ent_cnt; i++, ent++) {
 		if (data_size < ent->offset ||
 		    data_size - ent->offset < ent->len) {
@@ -292,6 +365,7 @@ static int ipu_cpd_validate_metadata(struct ipu_device *isp,
 				     const void *metadata, u32 meta_size)
 {
 	const struct ipu_cpd_metadata_extn *extn = metadata;
+	unsigned int size;
 
 	/* Sanity check for metadata size */
 	if (meta_size < sizeof(*extn) || meta_size > MAX_METADATA_SIZE) {
@@ -309,8 +383,12 @@ static int ipu_cpd_validate_metadata(struct ipu_device *isp,
 	}
 
 	/* Validate metadata size multiple of metadata components */
-	if ((meta_size - sizeof(*extn)) %
-	    sizeof(struct ipu_cpd_metadata_cmpnt)) {
+	if (is_intel_ipu6())
+		size = sizeof(struct ipu6_cpd_metadata_cmpnt);
+	else
+		size = sizeof(struct ipu_cpd_metadata_cmpnt);
+
+	if ((meta_size - sizeof(*extn)) % size) {
 		dev_err(&isp->pdev->dev, "%s: Invalid metadata size\n",
 			__func__);
 		return -EINVAL;

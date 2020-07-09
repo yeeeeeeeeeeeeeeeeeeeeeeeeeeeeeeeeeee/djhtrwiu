@@ -329,9 +329,6 @@ void *ipu_fw_com_prepare(struct ipu_fw_com_cfg *cfg,
 	fw_cfg->output_queue = ctx->output_queue_vied_addr;
 	fw_cfg->specific_addr = ctx->specific_vied_addr;
 	fw_cfg->specific_size = cfg->specific_size;
-
-	clflush_cache_range(ctx->dma_buffer, sizeall);
-
 	return ctx;
 }
 EXPORT_SYMBOL_GPL(ipu_fw_com_prepare);
@@ -451,10 +448,6 @@ void ipu_send_put_token(struct ipu_fw_com_context *ctx, int q_nbr)
 	struct ipu_fw_sys_queue *q = &ctx->input_queue[q_nbr];
 	void __iomem *q_dmem = ctx->dmem_addr + q->wr_reg * 4;
 	int index = curr_index(q_dmem, DIR_SEND);
-	void *addr = (void *)(unsigned long)q->host_address +
-				(index * q->token_size);
-
-	clflush_cache_range(addr, q->token_size);
 
 	/* Increment index */
 	index = inc_index(q_dmem, q, DIR_SEND);
@@ -483,7 +476,6 @@ void *ipu_recv_get_token(struct ipu_fw_com_context *ctx, int q_nbr)
 		return NULL;
 
 	addr = (void *)(unsigned long)q->host_address + (rd * q->token_size);
-	clflush_cache_range(addr, q->token_size);
 
 	return addr;
 }

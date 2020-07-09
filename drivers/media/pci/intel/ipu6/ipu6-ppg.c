@@ -17,10 +17,10 @@ ipu_psys_ppg_get_kcmd(struct ipu_psys_ppg *kppg, enum ipu_psys_cmd_state state)
 {
 	struct ipu_psys_kcmd *kcmd;
 
-	if (list_empty(&kppg->kcmds_drv_list))
+	if (list_empty(&kppg->kcmds_new_list))
 		return NULL;
 
-	list_for_each_entry(kcmd, &kppg->kcmds_drv_list, list) {
+	list_for_each_entry(kcmd, &kppg->kcmds_new_list, list) {
 		if (kcmd->state == state)
 			return kcmd;
 	}
@@ -33,8 +33,8 @@ struct ipu_psys_kcmd *ipu_psys_ppg_get_stop_kcmd(struct ipu_psys_ppg *kppg)
 	struct ipu_psys_kcmd *kcmd;
 
 	mutex_lock(&kppg->mutex);
-	if (!list_empty(&kppg->kcmds_fw_list)) {
-		list_for_each_entry(kcmd, &kppg->kcmds_fw_list, list) {
+	if (!list_empty(&kppg->kcmds_processing_list)) {
+		list_for_each_entry(kcmd, &kppg->kcmds_processing_list, list) {
 			if (kcmd->state == KCMD_STATE_PPG_STOP) {
 				mutex_unlock(&kppg->mutex);
 				return kcmd;
@@ -70,7 +70,7 @@ __get_buf_set(struct ipu_psys_fh *fh, size_t buf_set_size)
 
 	kbuf_set->kaddr = dma_alloc_attrs(&fh->psys->adev->dev,
 					  buf_set_size, &kbuf_set->dma_addr,
-					  GFP_KERNEL, DMA_ATTR_NON_CONSISTENT);
+					  GFP_KERNEL, 0);
 	if (!kbuf_set->kaddr) {
 		kfree(kbuf_set);
 		return NULL;
@@ -153,13 +153,6 @@ int ipu_psys_ppg_get_bufset(struct ipu_psys_kcmd *kcmd,
 			goto error;
 		}
 	}
-
-	/*
-	 * Be sure the lastest change flushed to memory as buf_set content
-	 * was changed when creating, such as terminal enable bitmap,
-	 * ipu_address, etc.
-	 */
-	clflush_cache_range(kbuf_set->buf_set, buf_set_size);
 
 	return 0;
 
@@ -273,13 +266,16 @@ int ipu_psys_ppg_start(struct ipu_psys_ppg *kppg)
 	}
 
 	ret = ipu_psys_kcmd_start(psys, kcmd);
-	if (ret)
+	if (ret) {
+		list_move_tail(&kcmd->list, &kppg->kcmds_finished_list);
+		ipu_psys_kcmd_complete(psys, kcmd, -EIO);
 		return ret;
+	}
 
 	dev_dbg(&psys->adev->dev, "s_change:%s: %p %d -> %d\n",
 		__func__, kppg, kppg->state, PPG_STATE_STARTED);
 	kppg->state = PPG_STATE_STARTED;
-	list_move_tail(&kcmd->list, &kppg->kcmds_fw_list);
+	list_move_tail(&kcmd->list, &kppg->kcmds_finished_list);
 	ipu_psys_kcmd_complete(psys, kcmd, 0);
 
 	return 0;
@@ -358,7 +354,7 @@ int ipu_psys_ppg_stop(struct ipu_psys_ppg *kppg)
 	int ppg_id, ret = 0;
 
 	if (kcmd) {
-		list_move_tail(&kcmd->list, &kppg->kcmds_fw_list);
+		list_move_tail(&kcmd->list, &kppg->kcmds_processing_list);
 	} else {
 		dev_dbg(&psys->adev->dev, "Exceptional stop happened!\n");
 		kcmd_temp.kpg = kppg->kpg;
@@ -386,6 +382,7 @@ int ipu_psys_ppg_stop(struct ipu_psys_ppg *kppg)
 			ipu_psys_free_cmd_queue_resource(
 				&psys->resource_pool_running,
 				ipu_fw_psys_ppg_get_base_queue_id(kcmd));
+			list_move_tail(&kcmd->list, &kppg->kcmds_finished_list);
 			ipu_psys_kcmd_complete(psys, kcmd, 0);
 			spin_lock_irqsave(&psys->pgs_lock, flags);
 			kppg->kpg->pg_size = 0;
@@ -436,7 +433,7 @@ int ipu_psys_ppg_suspend(struct ipu_psys_ppg *kppg)
 
 static bool ipu_psys_ppg_is_bufset_existing(struct ipu_psys_ppg *kppg)
 {
-	return !list_empty(&kppg->kcmds_drv_list);
+	return !list_empty(&kppg->kcmds_new_list);
 }
 
 /*
@@ -457,7 +454,7 @@ bool ipu_psys_ppg_enqueue_bufsets(struct ipu_psys_ppg *kppg)
 			   PPG_STATE_RUNNING)) {
 		if (ipu_psys_ppg_is_bufset_existing(kppg)) {
 			list_for_each_entry_safe(kcmd, kcmd0,
-						 &kppg->kcmds_drv_list, list) {
+						 &kppg->kcmds_new_list, list) {
 				int ret;
 
 				if (kcmd->state != KCMD_STATE_PPG_ENQUEUE) {
@@ -473,7 +470,7 @@ bool ipu_psys_ppg_enqueue_bufsets(struct ipu_psys_ppg *kppg)
 					break;
 				}
 				list_move_tail(&kcmd->list,
-					       &kppg->kcmds_fw_list);
+					       &kppg->kcmds_processing_list);
 				dev_dbg(&psys->adev->dev,
 					"kppg %d %p queue kcmd 0x%p fh 0x%p\n",
 					ipu_fw_psys_pg_get_id(kcmd),

@@ -48,11 +48,8 @@
 #define CSI_PORT_REG_BASE_IRQ_ENABLE_OFFSET	0x10
 #define CSI_PORT_REG_BASE_IRQ_LEVEL_NOT_PULSE_OFFSET	0x14
 
-#ifdef CONFIG_VIDEO_INTEL_IPU6SE
-#define IPU_CSI_RX_ERROR_IRQ_MASK		0x7ffff
-#else
-#define IPU_CSI_RX_ERROR_IRQ_MASK		0xfffff
-#endif
+#define IPU6SE_CSI_RX_ERROR_IRQ_MASK		0x7ffff
+#define IPU6_CSI_RX_ERROR_IRQ_MASK		0xfffff
 
 #define CSI_RX_NUM_ERRORS_IN_IRQ		20
 #define CSI_RX_NUM_IRQ				32
@@ -246,8 +243,6 @@ enum CSI_PORT_CLK_GATING_SWITCH {
 #define IPU_NUM_OF_DLANE_REG_PORT6      4
 #define IPU_NUM_OF_DLANE_REG_PORT7      2
 
-#if defined(CONFIG_VIDEO_INTEL_IPU6SE)
-
 /* ipu6se support 2 SIPs, 2 port per SIP, 4 ports 0..3
  * sip0 - 0, 1
  * sip1 - 2, 3
@@ -278,6 +273,5 @@ enum CSI_PORT_CLK_GATING_SWITCH {
 #define CSI2_SIP_TOP_CSI_RX_DLY_CNT_SETTLE_CLANE	(0x8)
 #define CSI2_SIP_TOP_CSI_RX_DLY_CNT_TERMEN_DLANE(lane)	(0xc + (lane) * 8)
 #define CSI2_SIP_TOP_CSI_RX_DLY_CNT_SETTLE_DLANE(lane)	(0x10 + (lane) * 8)
-#endif
 
 #endif /* IPU6_ISYS_CSI2_REG_H */

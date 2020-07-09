@@ -26,6 +26,23 @@
 #include "ipu-trace.h"
 
 #define IPU_PCI_BAR		0
+enum ipu_version {
+	INTEL_IPU6 = 0,
+	INTEL_IPU6SE,
+};
+
+static int ipu_version = -1;
+bool is_intel_ipu6(void)
+{
+	return ipu_version == INTEL_IPU6;
+}
+EXPORT_SYMBOL(is_intel_ipu6);
+
+bool is_intel_ipu6se(void)
+{
+	return ipu_version == INTEL_IPU6SE;
+}
+EXPORT_SYMBOL(is_intel_ipu6se);
 
 static struct ipu_bus_device *ipu_isys_init(struct pci_dev *pdev,
 					    struct device *parent,
@@ -404,7 +421,21 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 	pci_set_drvdata(pdev, isp);
 	pci_set_master(pdev);
 
-	isp->cpd_fw_name = IPU_CPD_FIRMWARE_NAME;
+	switch (id->device) {
+	case IPU6_PCI_ID:
+		ipu_version = INTEL_IPU6;
+		isp->cpd_fw_name = IPU6_FIRMWARE_NAME;
+		ipu6_internal_pdata_init();
+		break;
+	case IPU6SE_PCI_ID:
+		ipu_version = INTEL_IPU6SE;
+		isp->cpd_fw_name = IPU6SE_FIRMWARE_NAME;
+		ipu6se_internal_pdata_init();
+		break;
+	default:
+		WARN(1, "Unsupported IPU device");
+		return -ENODEV;
+	}
 
 	isys_base = isp->base + isys_ipdata.hw_variant.offset;
 	psys_base = isp->base + psys_ipdata.hw_variant.offset;
@@ -717,7 +748,8 @@ static const struct dev_pm_ops ipu_pm_ops = {
 #endif
 
 static const struct pci_device_id ipu_pci_tbl[] = {
-	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU_PCI_ID)},
+	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU6_PCI_ID)},
+	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU6SE_PCI_ID)},
 	{0,}
 };
 MODULE_DEVICE_TABLE(pci, ipu_pci_tbl);

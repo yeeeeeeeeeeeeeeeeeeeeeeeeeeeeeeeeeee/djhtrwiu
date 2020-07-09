@@ -50,8 +50,9 @@ struct ipu_psys_ppg {
 	u64 token;
 	void *manifest;
 	struct mutex mutex;     /* Protects kcmd and ppg state field */
-	struct list_head kcmds_drv_list;
-	struct list_head kcmds_fw_list;
+	struct list_head kcmds_new_list;
+	struct list_head kcmds_processing_list;
+	struct list_head kcmds_finished_list;
 	enum ipu_psys_ppg_state state;
 	u32 pri_base;
 	int pri_dynamic;

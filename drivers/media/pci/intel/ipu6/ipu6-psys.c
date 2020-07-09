@@ -332,10 +332,6 @@ static struct ipu_psys_kcmd *ipu_psys_copy_cmd(struct ipu_psys_command *cmd,
 			continue;
 
 		prevfd = kcmd->buffers[i].base.fd;
-		dma_sync_sg_for_device(&psys->adev->dev,
-				       kcmd->kbufs[i]->sgt->sgl,
-				       kcmd->kbufs[i]->sgt->orig_nents,
-				       DMA_BIDIRECTIONAL);
 	}
 
 	if (kcmd->state != KCMD_STATE_PPG_START)
@@ -447,7 +443,6 @@ int ipu_psys_kcmd_start(struct ipu_psys *psys, struct ipu_psys_kcmd *kcmd)
 	int ret;
 
 	if (psys->adev->isp->flr_done) {
-		ipu_psys_kcmd_complete(psys, kcmd, -EIO);
 		return -EIO;
 	}
 
@@ -462,12 +457,6 @@ int ipu_psys_kcmd_start(struct ipu_psys *psys, struct ipu_psys_kcmd *kcmd)
 
 	ipu_fw_psys_pg_dump(psys, kcmd, "run");
 
-	/*
-	 * Starting from scci_master_20151228_1800, pg start api is split into
-	 * two different calls, making driver responsible to flush pg between
-	 * start and disown library calls.
-	 */
-	clflush_cache_range(kcmd->kpg->pg, kcmd->kpg->pg_size);
 	ret = ipu_fw_psys_pg_disown(kcmd);
 	if (ret) {
 		dev_err(&psys->adev->dev, "failed to start kcmd!\n");
@@ -478,7 +467,6 @@ int ipu_psys_kcmd_start(struct ipu_psys *psys, struct ipu_psys_kcmd *kcmd)
 
 error:
 	dev_err(&psys->adev->dev, "failed to start process group\n");
-	ipu_psys_kcmd_complete(psys, kcmd, -EIO);
 	return ret;
 }
 
@@ -534,8 +522,9 @@ static int ipu_psys_kcmd_send_to_ppg(struct ipu_psys_kcmd *kcmd)
 		INIT_LIST_HEAD(&kppg->list);
 
 		mutex_init(&kppg->mutex);
-		INIT_LIST_HEAD(&kppg->kcmds_drv_list);
-		INIT_LIST_HEAD(&kppg->kcmds_fw_list);
+		INIT_LIST_HEAD(&kppg->kcmds_new_list);
+		INIT_LIST_HEAD(&kppg->kcmds_processing_list);
+		INIT_LIST_HEAD(&kppg->kcmds_finished_list);
 		INIT_LIST_HEAD(&kppg->sched_list);
 
 		kppg->manifest = kzalloc(kcmd->pg_manifest_size, GFP_KERNEL);
@@ -567,7 +556,7 @@ static int ipu_psys_kcmd_send_to_ppg(struct ipu_psys_kcmd *kcmd)
 		mutex_unlock(&fh->mutex);
 
 		mutex_lock(&kppg->mutex);
-		list_add(&kcmd->list, &kppg->kcmds_drv_list);
+		list_add(&kcmd->list, &kppg->kcmds_new_list);
 		mutex_unlock(&kppg->mutex);
 
 		dev_dbg(&psys->adev->dev,
@@ -604,7 +593,7 @@ static int ipu_psys_kcmd_send_to_ppg(struct ipu_psys_kcmd *kcmd)
 				"kppg 0x%p  stopped!\n", kppg);
 			id = ipu_fw_psys_ppg_get_base_queue_id(kcmd);
 			ipu_psys_free_cmd_queue_resource(rpr, id);
-			list_add(&kcmd->list, &kppg->kcmds_fw_list);
+			list_add(&kcmd->list, &kppg->kcmds_finished_list);
 			ipu_psys_kcmd_complete(psys, kcmd, 0);
 			spin_lock_irqsave(&psys->pgs_lock, flags);
 			kppg->kpg->pg_size = 0;
@@ -612,7 +601,7 @@ static int ipu_psys_kcmd_send_to_ppg(struct ipu_psys_kcmd *kcmd)
 			pm_runtime_put(&psys->adev->dev);
 			resche = false;
 		} else {
-			list_add(&kcmd->list, &kppg->kcmds_drv_list);
+			list_add(&kcmd->list, &kppg->kcmds_new_list);
 		}
 		mutex_unlock(&kppg->mutex);
 	} else {
@@ -623,7 +612,7 @@ static int ipu_psys_kcmd_send_to_ppg(struct ipu_psys_kcmd *kcmd)
 			return ret;
 
 		mutex_lock(&kppg->mutex);
-		list_add_tail(&kcmd->list, &kppg->kcmds_drv_list);
+		list_add_tail(&kcmd->list, &kppg->kcmds_new_list);
 		mutex_unlock(&kppg->mutex);
 	}
 
@@ -704,7 +693,9 @@ static bool ipu_psys_kcmd_is_valid(struct ipu_psys *psys,
 		}
 		list_for_each_entry(kppg, &sched->ppgs, list) {
 			mutex_lock(&kppg->mutex);
-			list_for_each_entry(kcmd0, &kppg->kcmds_fw_list, list) {
+			list_for_each_entry(kcmd0,
+					    &kppg->kcmds_processing_list,
+					    list) {
 				if (kcmd0 == kcmd) {
 					mutex_unlock(&kppg->mutex);
 					mutex_unlock(&fh->mutex);
@@ -808,6 +799,9 @@ void ipu_psys_handle_events(struct ipu_psys *psys)
 			res = (status == IPU_PSYS_EVENT_CMD_COMPLETE ||
 			       status == IPU_PSYS_EVENT_FRAGMENT_COMPLETE) ?
 				0 : -EIO;
+			mutex_lock(&kppg->mutex);
+			list_move_tail(&kcmd->list, &kppg->kcmds_finished_list);
+			mutex_unlock(&kppg->mutex);
 			ipu_psys_kcmd_complete(psys, kcmd, res);
 		}
 	} while (1);
@@ -833,7 +827,7 @@ int ipu_psys_fh_init(struct ipu_psys_fh *fh)
 						  IPU_PSYS_BUF_SET_MAX_SIZE,
 						  &kbuf_set->dma_addr,
 						  GFP_KERNEL,
-						  DMA_ATTR_NON_CONSISTENT);
+						  0);
 		if (!kbuf_set->kaddr) {
 			kfree(kbuf_set);
 			goto out_free_buf_sets;
@@ -849,7 +843,7 @@ out_free_buf_sets:
 				 &sched->buf_sets, list) {
 		dma_free_attrs(&psys->adev->dev,
 			       kbuf_set->size, kbuf_set->kaddr,
-			       kbuf_set->dma_addr, DMA_ATTR_NON_CONSISTENT);
+			       kbuf_set->dma_addr, 0);
 		list_del(&kbuf_set->list);
 		kfree(kbuf_set);
 	}
@@ -900,13 +894,21 @@ int ipu_psys_fh_deinit(struct ipu_psys_fh *fh)
 			mutex_unlock(&kppg->mutex);
 
 			list_for_each_entry_safe(kcmd, kcmd0,
-						 &kppg->kcmds_drv_list, list) {
+						 &kppg->kcmds_new_list, list) {
 				kcmd->pg_user = NULL;
 				ipu_psys_kcmd_free(kcmd);
 			}
 
 			list_for_each_entry_safe(kcmd, kcmd0,
-						 &kppg->kcmds_fw_list, list) {
+						 &kppg->kcmds_processing_list,
+						 list) {
+				kcmd->pg_user = NULL;
+				ipu_psys_kcmd_free(kcmd);
+			}
+
+			list_for_each_entry_safe(kcmd, kcmd0,
+						 &kppg->kcmds_finished_list,
+						 list) {
 				kcmd->pg_user = NULL;
 				ipu_psys_kcmd_free(kcmd);
 			}
@@ -927,7 +929,7 @@ int ipu_psys_fh_deinit(struct ipu_psys_fh *fh)
 	list_for_each_entry_safe(kbuf_set, kbuf_set0, &sched->buf_sets, list) {
 		dma_free_attrs(&psys->adev->dev,
 			       kbuf_set->size, kbuf_set->kaddr,
-			       kbuf_set->dma_addr, DMA_ATTR_NON_CONSISTENT);
+			       kbuf_set->dma_addr, 0);
 		list_del(&kbuf_set->list);
 		kfree(kbuf_set);
 	}
@@ -951,16 +953,18 @@ struct ipu_psys_kcmd *ipu_get_completed_kcmd(struct ipu_psys_fh *fh)
 
 	list_for_each_entry(kppg, &sched->ppgs, list) {
 		mutex_lock(&kppg->mutex);
-		list_for_each_entry(kcmd, &kppg->kcmds_fw_list, list) {
-			if (kcmd->state == KCMD_STATE_PPG_COMPLETE) {
-				mutex_unlock(&kppg->mutex);
-				mutex_unlock(&fh->mutex);
-				dev_dbg(&fh->psys->adev->dev,
-					"get completed kcmd 0x%p\n", kcmd);
-				return kcmd;
-			}
+		if (list_empty(&kppg->kcmds_finished_list)) {
+			mutex_unlock(&kppg->mutex);
+			continue;
 		}
+
+		kcmd = list_first_entry(&kppg->kcmds_finished_list,
+					struct ipu_psys_kcmd, list);
+		mutex_unlock(&fh->mutex);
 		mutex_unlock(&kppg->mutex);
+		dev_dbg(&fh->psys->adev->dev,
+			"get completed kcmd 0x%p\n", kcmd);
+		return kcmd;
 	}
 	mutex_unlock(&fh->mutex);
 

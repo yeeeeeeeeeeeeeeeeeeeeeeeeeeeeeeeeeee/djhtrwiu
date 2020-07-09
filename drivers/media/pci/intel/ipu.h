@@ -15,9 +15,8 @@
 #include "ipu-trace.h"
 
 #if defined(CONFIG_VIDEO_INTEL_IPU6)
-#define IPU_PCI_ID	0x9a19
-#elif defined(CONFIG_VIDEO_INTEL_IPU6SE)
-#define IPU_PCI_ID	0x4e19
+#define IPU6_PCI_ID	0x9a19
+#define IPU6SE_PCI_ID	0x4e19
 #endif
 
 /*
@@ -99,4 +98,9 @@ void ipu_configure_spc(struct ipu_device *isp,
 		       dma_addr_t pkg_dir_dma_addr);
 int request_cpd_fw(const struct firmware **firmware_p, const char *name,
 		   struct device *device);
+bool is_intel_ipu6(void);
+bool is_intel_ipu6se(void);
+void ipu6_internal_pdata_init(void);
+void ipu6se_internal_pdata_init(void);
+
 #endif /* IPU_H */

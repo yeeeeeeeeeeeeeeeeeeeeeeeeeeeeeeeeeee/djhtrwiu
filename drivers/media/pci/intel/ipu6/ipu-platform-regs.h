@@ -29,11 +29,10 @@
 #define IPU_MMU_INFO_OFFSET		0x8
 
 #define IPU_ISYS_SPC_OFFSET		0x210000
-#if defined(CONFIG_VIDEO_INTEL_IPU6SE)
-#define IPU_PSYS_SPC_OFFSET		0x110000
-#else
-#define IPU_PSYS_SPC_OFFSET		0x118000
-#endif
+
+#define IPU6SE_PSYS_SPC_OFFSET		0x110000
+#define IPU6_PSYS_SPC_OFFSET		0x118000
+
 #define IPU_ISYS_DMEM_OFFSET		0x200000
 #define IPU_PSYS_DMEM_OFFSET		0x100000
 
@@ -80,16 +79,10 @@
 /* CDC Burst collector thresholds for isys - 3 FIFOs i = 0..2 */
 #define IPU_REG_ISYS_CDC_THRESHOLD(i)		(0x27c400 + ((i) * 4))
 
-#if defined(CONFIG_VIDEO_INTEL_IPU6SE)
-#define IPU_ISYS_CSI_PORT_NUM				4
-#define IPU_CSI_PIPE_NUM_PER_TOP			2
-#else
-#define IPU_ISYS_CSI_PORT_NUM				8
 #define IPU_ISYS_CSI_PHY_NUM				2
-#define IPU_CSI_PIPE_NUM_PER_TOP			4
-#endif
 #define IPU_CSI_IRQ_NUM_PER_PIPE			4
-#define IPU_ISYS_TPG_PORT_NUM			IPU_ISYS_CSI_PORT_NUM
+#define IPU6SE_ISYS_CSI_PORT_NUM			4
+#define IPU6_ISYS_CSI_PORT_NUM				8
 
 #define IPU_ISYS_CSI_PORT_IRQ(irq_num)		(1 << (irq_num))
 

@@ -51,16 +51,14 @@ struct ipu_resource_alloc {
  * (ie. those PGs which are not yet being run and which don't
  * yet reserve real IPU resources).
  */
-#define IPU_PSYS_RESOURCE_OVERALLOC 2	/* Some room for ABI / ext lib delta */
+
+/* resource size may need expand for new resource model */
 struct ipu_psys_resource_pool {
 	u32 cells;	/* Bitmask of cells allocated */
-	struct ipu_resource dev_channels[IPU_FW_PSYS_N_DEV_CHN_ID +
-					 IPU_PSYS_RESOURCE_OVERALLOC];
-	struct ipu_resource ext_memory[IPU_FW_PSYS_N_MEM_ID +
-				       IPU_PSYS_RESOURCE_OVERALLOC];
-	struct ipu_resource dfms[IPU_FW_PSYS_N_DEV_DFM_ID +
-				 IPU_PSYS_RESOURCE_OVERALLOC];
-	DECLARE_BITMAP(cmd_queues, IPU_FW_PSYS_N_PSYS_CMD_QUEUE_ID);
+	struct ipu_resource dev_channels[16];
+	struct ipu_resource ext_memory[32];
+	struct ipu_resource dfms[16];
+	DECLARE_BITMAP(cmd_queues, 32);
 };
 
 /*

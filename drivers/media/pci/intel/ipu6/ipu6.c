@@ -51,7 +51,6 @@ struct ipu_cell_program_t {
 	unsigned int dummy[2];
 };
 
-#if defined(CONFIG_VIDEO_INTEL_IPU6SE)
 static unsigned int ipu6se_csi_offsets[] = {
 	IPU_CSI_PORT_A_ADDR_OFFSET,
 	IPU_CSI_PORT_B_ADDR_OFFSET,
@@ -66,7 +65,6 @@ static unsigned int ipu6se_tpg_offsets[] = {
 	IPU_CSI_PORT_D_PIXGEN_ADDR_OFFSET,
 };
 
-#else
 static unsigned int ipu6_csi_offsets[] = {
 	IPU_CSI_PORT_A_ADDR_OFFSET,
 	IPU_CSI_PORT_B_ADDR_OFFSET,
@@ -89,30 +87,7 @@ static unsigned int ipu6_tpg_offsets[] = {
 	IPU_CSI_PORT_H_PIXGEN_ADDR_OFFSET
 };
 
-#endif
-
-const struct ipu_isys_internal_pdata isys_ipdata = {
-#if defined(CONFIG_VIDEO_INTEL_IPU6SE)
-	.csi2 = {
-		 .nports = ARRAY_SIZE(ipu6se_csi_offsets),
-		 .offsets = ipu6se_csi_offsets,
-	},
-	.tpg = {
-		.ntpgs = ARRAY_SIZE(ipu6se_tpg_offsets),
-		.offsets = ipu6se_tpg_offsets,
-		.sels = NULL,	/* there is no TPG selcetion control on IPU6 */
-	},
-#else
-	.csi2 = {
-		 .nports = ARRAY_SIZE(ipu6_csi_offsets),
-		 .offsets = ipu6_csi_offsets,
-	},
-	.tpg = {
-		.ntpgs = ARRAY_SIZE(ipu6_tpg_offsets),
-		.offsets = ipu6_tpg_offsets,
-		.sels = NULL,	/* there is no TPG selcetion control on IPU6 */
-	},
-#endif
+struct ipu_isys_internal_pdata isys_ipdata = {
 	.hw_variant = {
 		       .offset = IPU_UNIFIED_OFFSET,
 		       .nr_mmus = 3,
@@ -171,11 +146,10 @@ const struct ipu_isys_internal_pdata isys_ipdata = {
 		       .dmem_offset = IPU_ISYS_DMEM_OFFSET,
 		       .spc_offset = IPU_ISYS_SPC_OFFSET,
 	},
-	.num_parallel_streams = IPU_ISYS_NUM_STREAMS,
 	.isys_dma_overshoot = IPU_ISYS_OVERALLOC_MIN,
 };
 
-const struct ipu_psys_internal_pdata psys_ipdata = {
+struct ipu_psys_internal_pdata psys_ipdata = {
 	.hw_variant = {
 		       .offset = IPU_UNIFIED_OFFSET,
 		       .nr_mmus = 4,
@@ -254,7 +228,6 @@ const struct ipu_psys_internal_pdata psys_ipdata = {
 				},
 		},
 	       .dmem_offset = IPU_PSYS_DMEM_OFFSET,
-	       .spc_offset = IPU_PSYS_SPC_OFFSET,
 	},
 };
 
@@ -387,4 +360,27 @@ int ipu_buttress_isys_freq_get(void *data, u64 *val)
 	    (reg_val & IPU_BUTTRESS_IS_FREQ_CTL_DIVISOR_MASK);
 
 	return 0;
+}
+
+void ipu6se_internal_pdata_init(void)
+{
+	isys_ipdata.csi2.nports = ARRAY_SIZE(ipu6se_csi_offsets);
+	isys_ipdata.csi2.offsets = ipu6se_csi_offsets;
+	isys_ipdata.tpg.ntpgs = ARRAY_SIZE(ipu6se_tpg_offsets);
+	isys_ipdata.tpg.offsets = ipu6se_tpg_offsets;
+	isys_ipdata.tpg.sels = NULL;
+	isys_ipdata.num_parallel_streams = IPU6SE_ISYS_NUM_STREAMS;
+	psys_ipdata.hw_variant.spc_offset = IPU6SE_PSYS_SPC_OFFSET;
+}
+
+void ipu6_internal_pdata_init(void)
+{
+	isys_ipdata.csi2.nports = ARRAY_SIZE(ipu6_csi_offsets);
+	isys_ipdata.csi2.offsets = ipu6_csi_offsets;
+	isys_ipdata.tpg.ntpgs = ARRAY_SIZE(ipu6_tpg_offsets);
+	isys_ipdata.tpg.offsets = ipu6_tpg_offsets;
+	isys_ipdata.tpg.sels = NULL;
+	isys_ipdata.num_parallel_streams = IPU6_ISYS_NUM_STREAMS;
+	psys_ipdata.hw_variant.spc_offset = IPU6_PSYS_SPC_OFFSET;
+
 }

@@ -21,13 +21,8 @@
 #define IPU_BUTTRESS_PS_FREQ_CTL_DIVISOR_MASK	0xff
 
 /* should be tuned for real silicon */
-#ifdef CONFIG_VIDEO_INTEL_IPU6SE
-#define IPU_IS_FREQ_CTL_DEFAULT_RATIO	0x10
-#define IPU_PS_FREQ_CTL_DEFAULT_RATIO	0x12
-#else
 #define IPU_IS_FREQ_CTL_DEFAULT_RATIO	0x08
 #define IPU_PS_FREQ_CTL_DEFAULT_RATIO	0x10
-#endif
 
 #define IPU_IS_FREQ_CTL_DEFAULT_QOS_FLOOR_RATIO	0x10
 #define IPU_PS_FREQ_CTL_DEFAULT_QOS_FLOOR_RATIO	0x0708
@@ -299,7 +294,6 @@ enum {
 				 BUTTRESS_ISR_IS_IRQ |			\
 				 BUTTRESS_ISR_PS_IRQ)
 
-#ifdef CONFIG_VIDEO_INTEL_IPU6SE
 #define IPU6SE_ISYS_PHY_0_BASE		0x10000
 
 /* only use BB0, BB2, BB4, and BB6 on PHY0 */
@@ -316,6 +310,5 @@ enum {
 #define PHY_CPHY_RX_CONTROL2(x)		(0x114 + 0x100 * (x))
 #define PHY_DPHY_CFG(x)			(0x148 + 0x100 * (x))
 #define PHY_BB_AFE_CONFIG(x)		(0x174 + 0x100 * (x))
-#endif
 
 #endif /* IPU_PLATFORM_BUTTRESS_REGS_H */

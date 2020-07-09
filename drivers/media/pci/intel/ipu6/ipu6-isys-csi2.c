@@ -54,7 +54,6 @@ static struct ipu6_csi2_error dphy_rx_errors[] = {
 	{"HSIDLE detected", false}
 };
 
-#if !defined(CONFIG_VIDEO_INTEL_IPU6SE)
 static refcount_t phy_power_ref_count[IPU_ISYS_CSI_PHY_NUM];
 
 static int ipu6_csi2_phy_power_set(struct ipu_isys *isys,
@@ -64,6 +63,7 @@ static int ipu6_csi2_phy_power_set(struct ipu_isys *isys,
 	unsigned int port, phy_id;
 	refcount_t *ref;
 	void __iomem *isys_base = isys->pdata->base;
+	unsigned int nr;
 
 	port = cfg->port;
 	phy_id = port / 4;
@@ -71,7 +71,11 @@ static int ipu6_csi2_phy_power_set(struct ipu_isys *isys,
 	dev_dbg(&isys->adev->dev, "for phy %d port %d, lanes: %d\n",
 		phy_id, port, cfg->nlanes);
 
-	if (!isys_base || port >= IPU_ISYS_CSI_PORT_NUM) {
+	nr = IPU6SE_ISYS_CSI_PORT_NUM;
+	if (is_intel_ipu6())
+		nr = IPU6_ISYS_CSI_PORT_NUM;
+
+	if (!isys_base || port >= nr) {
 		dev_warn(&isys->adev->dev, "invalid port ID %d\n", port);
 		return -EINVAL;
 	}
@@ -119,17 +123,23 @@ static int ipu6_csi2_phy_power_set(struct ipu_isys *isys,
 
 	return ret;
 }
-#endif
 
 static void ipu6_isys_register_errors(struct ipu_isys_csi2 *csi2)
 {
+	u32 mask = 0;
 	u32 irq = readl(csi2->base + CSI_PORT_REG_BASE_IRQ_CSI +
 			CSI_PORT_REG_BASE_IRQ_STATUS_OFFSET);
 
-	writel(irq & IPU_CSI_RX_ERROR_IRQ_MASK,
+	if (is_intel_ipu6se())
+		mask = IPU6SE_CSI_RX_ERROR_IRQ_MASK;
+
+	if (is_intel_ipu6())
+		mask = IPU6_CSI_RX_ERROR_IRQ_MASK;
+
+	writel(irq & mask,
 	       csi2->base + CSI_PORT_REG_BASE_IRQ_CSI +
 	       CSI_PORT_REG_BASE_IRQ_CLEAR_OFFSET);
-	csi2->receiver_errors |= irq & IPU_CSI_RX_ERROR_IRQ_MASK;
+	csi2->receiver_errors |= irq & mask;
 }
 
 void ipu_isys_csi2_error(struct ipu_isys_csi2 *csi2)
@@ -153,7 +163,6 @@ void ipu_isys_csi2_error(struct ipu_isys_csi2 *csi2)
 	}
 }
 
-#if defined(CONFIG_VIDEO_INTEL_IPU6SE)
 const unsigned int csi2_port_cfg[][3] = {
 	{0, 0, 0x1f}, /* no link */
 	{4, 0, 0x10}, /* x4 + x4 config */
@@ -332,7 +341,6 @@ static void ipu_isys_csi2_set_timing(struct v4l2_subdev *sd,
 		writel(timing.dsettle, reg);
 	}
 }
-#endif
 
 int ipu_isys_csi2_set_stream(struct v4l2_subdev *sd,
 			     struct ipu_isys_csi2_timing timing,
@@ -348,9 +356,17 @@ int ipu_isys_csi2_set_stream(struct v4l2_subdev *sd,
 					 (ip->external->entity));
 	unsigned int port;
 	int ret;
+	u32 mask = 0;
 
 	port = cfg->port;
 	dev_dbg(&isys->adev->dev, "for port %u\n", port);
+
+	if (is_intel_ipu6se())
+		mask = IPU6SE_CSI_RX_ERROR_IRQ_MASK;
+
+	if (is_intel_ipu6())
+		mask = IPU6_CSI_RX_ERROR_IRQ_MASK;
+
 	if (!enable) {
 		ipu_isys_csi2_error(csi2);
 		writel(0, csi2->base + CSI_REG_CSI_FE_ENABLE);
@@ -360,7 +376,7 @@ int ipu_isys_csi2_set_stream(struct v4l2_subdev *sd,
 		writel(0,
 		       csi2->base + CSI_PORT_REG_BASE_IRQ_CSI +
 		       CSI_PORT_REG_BASE_IRQ_ENABLE_OFFSET);
-		writel(IPU_CSI_RX_ERROR_IRQ_MASK,
+		writel(mask,
 		       csi2->base + CSI_PORT_REG_BASE_IRQ_CSI +
 		       CSI_PORT_REG_BASE_IRQ_CLEAR_OFFSET);
 		writel(0,
@@ -376,23 +392,23 @@ int ipu_isys_csi2_set_stream(struct v4l2_subdev *sd,
 		writel(0, isys->pdata->base +
 		       CSI_REG_HUB_DRV_ACCESS_PORT(port));
 
-#if defined(CONFIG_VIDEO_INTEL_IPU6)
+		if (is_intel_ipu6se())
+			return 0;
+
 		/* power down */
 		return ipu6_csi2_phy_power_set(isys, cfg, false);
-#else
-		return 0;
-#endif
 	}
 
-#if defined(CONFIG_VIDEO_INTEL_IPU6)
-	/* Enable DPHY power */
-	ret = ipu6_csi2_phy_power_set(isys, cfg, true);
-	if (ret) {
-		dev_err(&isys->adev->dev, "CSI-%d PHY power up failed %d\n",
-			cfg->port, ret);
-		return ret;
+	if (is_intel_ipu6()) {
+		/* Enable DPHY power */
+		ret = ipu6_csi2_phy_power_set(isys, cfg, true);
+		if (ret) {
+			dev_err(&isys->adev->dev,
+				"CSI-%d PHY power up failed %d\n",
+				cfg->port, ret);
+			return ret;
+		}
 	}
-#endif
 
 	/* reset port reset */
 	dev_dbg(&isys->adev->dev, "csi port reset assert\n");
@@ -405,35 +421,36 @@ int ipu_isys_csi2_set_stream(struct v4l2_subdev *sd,
 	writel(1, isys->pdata->base + CSI_REG_HUB_DRV_ACCESS_PORT(port));
 	writel(1, isys->pdata->base + CSI_REG_HUB_FW_ACCESS_PORT(port));
 
-#if defined(CONFIG_VIDEO_INTEL_IPU6SE)
-	ipu_isys_csi2_phy_config_by_port(isys, port, nlanes);
+	if (is_intel_ipu6se()) {
+		ipu_isys_csi2_phy_config_by_port(isys, port, nlanes);
 
-	/* 9'b00010.1000 for 400Mhz isys freqency */
-	writel(0x28, isys->pdata->base + CSI2_HUB_GPREG_DPHY_TIMER_INCR);
-	/* set port cfg and rx timing */
-	ipu_isys_csi2_set_timing(sd, timing, port, nlanes);
+		/* 9'b00010.1000 for 400Mhz isys freqency */
+		writel(0x28,
+		       isys->pdata->base + CSI2_HUB_GPREG_DPHY_TIMER_INCR);
+		/* set port cfg and rx timing */
+		ipu_isys_csi2_set_timing(sd, timing, port, nlanes);
 
-	ret = ipu_isys_csi2_set_port_cfg(sd, port, nlanes);
-	if (ret)
-		return ret;
+		ret = ipu_isys_csi2_set_port_cfg(sd, port, nlanes);
+		if (ret)
+			return ret;
 
-	ipu_isys_csi2_rx_control(isys);
-#endif
+		ipu_isys_csi2_rx_control(isys);
+	}
 
 	/* enable all error related irq */
-	writel(IPU_CSI_RX_ERROR_IRQ_MASK,
+	writel(mask,
 	       csi2->base + CSI_PORT_REG_BASE_IRQ_CSI +
 	       CSI_PORT_REG_BASE_IRQ_STATUS_OFFSET);
-	writel(IPU_CSI_RX_ERROR_IRQ_MASK,
+	writel(mask,
 	       csi2->base + CSI_PORT_REG_BASE_IRQ_CSI +
 	       CSI_PORT_REG_BASE_IRQ_MASK_OFFSET);
-	writel(IPU_CSI_RX_ERROR_IRQ_MASK,
+	writel(mask,
 	       csi2->base + CSI_PORT_REG_BASE_IRQ_CSI +
 	       CSI_PORT_REG_BASE_IRQ_CLEAR_OFFSET);
-	writel(IPU_CSI_RX_ERROR_IRQ_MASK,
+	writel(mask,
 	       csi2->base + CSI_PORT_REG_BASE_IRQ_CSI +
 	       CSI_PORT_REG_BASE_IRQ_LEVEL_NOT_PULSE_OFFSET);
-	writel(IPU_CSI_RX_ERROR_IRQ_MASK,
+	writel(mask,
 	       csi2->base + CSI_PORT_REG_BASE_IRQ_CSI +
 	       CSI_PORT_REG_BASE_IRQ_ENABLE_OFFSET);
 
@@ -462,9 +479,11 @@ int ipu_isys_csi2_set_stream(struct v4l2_subdev *sd,
 	writel(1, csi2->base + CSI_REG_PPI2CSI_ENABLE);
 	writel(1, csi2->base + CSI_REG_CSI_FE_ENABLE);
 
-#if defined(CONFIG_VIDEO_INTEL_IPU6)
+	if (is_intel_ipu6se())
+		return 0;
+
 	ipu6_isys_phy_ppi_tinit_done(isys, cfg);
-#endif
+
 	return 0;
 }
 

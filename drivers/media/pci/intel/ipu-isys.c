@@ -1011,12 +1011,21 @@ static int isys_probe(struct ipu_bus_device *adev)
 	isys->pdata = adev->pdata;
 
 	/* initial streamID for different sensor types */
-	isys->sensor_types[IPU_FW_ISYS_VC1_SENSOR_DATA] =
-				IPU_FW_ISYS_VC1_SENSOR_DATA_START;
-	isys->sensor_types[IPU_FW_ISYS_VC1_SENSOR_PDAF] =
-				IPU_FW_ISYS_VC1_SENSOR_PDAF_START;
-	isys->sensor_types[IPU_FW_ISYS_VC0_SENSOR_DATA] =
-				IPU_FW_ISYS_VC0_SENSOR_DATA_START;
+	if (is_intel_ipu6()) {
+		isys->sensor_types[IPU_FW_ISYS_VC1_SENSOR_DATA] =
+			IPU6_FW_ISYS_VC1_SENSOR_DATA_START;
+		isys->sensor_types[IPU_FW_ISYS_VC1_SENSOR_PDAF] =
+			IPU6_FW_ISYS_VC1_SENSOR_PDAF_START;
+		isys->sensor_types[IPU_FW_ISYS_VC0_SENSOR_DATA] =
+			IPU6_FW_ISYS_VC0_SENSOR_DATA_START;
+	} else if (is_intel_ipu6se()) {
+		isys->sensor_types[IPU_FW_ISYS_VC1_SENSOR_DATA] =
+			IPU6SE_FW_ISYS_VC1_SENSOR_DATA_START;
+		isys->sensor_types[IPU_FW_ISYS_VC1_SENSOR_PDAF] =
+			IPU6SE_FW_ISYS_VC1_SENSOR_PDAF_START;
+		isys->sensor_types[IPU_FW_ISYS_VC0_SENSOR_DATA] =
+			IPU6SE_FW_ISYS_VC0_SENSOR_DATA_START;
+	}
 
 	INIT_LIST_HEAD(&isys->requests);
 
@@ -1303,7 +1312,7 @@ int isys_isr_one(struct ipu_bus_device *adev)
 		    % IPU_ISYS_MAX_PARALLEL_SOF;
 		break;
 	case IPU_FW_ISYS_RESP_TYPE_FRAME_EOF:
-#if defined(CONFIG_VIDEO_INTEL_IPU6) || defined(CONFIG_VIDEO_INTEL_IPU6SE)
+#if defined(CONFIG_VIDEO_INTEL_IPU6)
 		if (pipe->csi2)
 			ipu_isys_csi2_eof_event(pipe->csi2);
 
@@ -1375,7 +1384,8 @@ static struct ipu_bus_driver isys_driver = {
 module_ipu_bus_driver(isys_driver);
 
 static const struct pci_device_id ipu_pci_tbl[] = {
-	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU_PCI_ID)},
+	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU6_PCI_ID)},
+	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU6SE_PCI_ID)},
 	{0,}
 };
 MODULE_DEVICE_TABLE(pci, ipu_pci_tbl);

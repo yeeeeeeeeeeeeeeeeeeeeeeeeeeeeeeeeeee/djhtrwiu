@@ -84,10 +84,14 @@ void isys_setup_hw(struct ipu_isys *isys)
 	void __iomem *base = isys->pdata->base;
 	const u8 *thd = isys->pdata->ipdata->hw_variant.cdc_fifo_threshold;
 	u32 irqs = 0;
-	unsigned int i;
+	unsigned int i, nr;
+
+	nr = IPU6SE_ISYS_CSI_PORT_NUM;
+	if (is_intel_ipu6())
+		nr = IPU6_ISYS_CSI_PORT_NUM;
 
 	/* Enable irqs for all MIPI ports */
-	for (i = 0; i < IPU_ISYS_CSI_PORT_NUM; i++)
+	for (i = 0; i < nr; i++)
 		irqs |= IPU_ISYS_UNISPART_IRQ_CSI2(i);
 
 	writel(irqs, base + IPU_REG_ISYS_CSI_TOP_CTRL0_IRQ_EDGE);
@@ -178,11 +182,15 @@ void ipu_isys_tpg_sof_event(struct ipu_isys_tpg *tpg)
 	};
 	struct video_device *vdev = tpg->asd.sd.devnode;
 	unsigned long flags;
-	unsigned int i;
+	unsigned int i, nr;
 
 	spin_lock_irqsave(&tpg->isys->lock, flags);
 
-	for (i = 0; i < IPU_ISYS_TPG_PORT_NUM; i++) {
+	nr = IPU6SE_ISYS_CSI_PORT_NUM;
+	if (is_intel_ipu6())
+		nr = IPU6_ISYS_CSI_PORT_NUM;
+
+	for (i = 0; i < nr; i++) {
 		if (tpg->isys->pipes[i] && tpg->isys->pipes[i]->tpg == tpg) {
 			ip = tpg->isys->pipes[i];
 			break;
@@ -210,12 +218,15 @@ void ipu_isys_tpg_eof_event(struct ipu_isys_tpg *tpg)
 {
 	struct ipu_isys_pipeline *ip = NULL;
 	unsigned long flags;
-	unsigned int i;
+	unsigned int i, nr;
 	u32 frame_sequence;
 
-	spin_lock_irqsave(&tpg->isys->lock, flags);
+	nr = IPU6SE_ISYS_CSI_PORT_NUM;
+	if (is_intel_ipu6())
+		nr = IPU6_ISYS_CSI_PORT_NUM;
 
-	for (i = 0; i < IPU_ISYS_TPG_PORT_NUM; i++) {
+	spin_lock_irqsave(&tpg->isys->lock, flags);
+	for (i = 0; i < nr; i++) {
 		if (tpg->isys->pipes[i] && tpg->isys->pipes[i]->tpg == tpg) {
 			ip = tpg->isys->pipes[i];
 			break;

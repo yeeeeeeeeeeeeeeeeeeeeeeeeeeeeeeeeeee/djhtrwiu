@@ -34,14 +34,5 @@ config VIDEO_INTEL_IPU6
 	  To compile this driver, say Y here! Please select the proper option,
 	  it conflicts with other choice.
 
-config VIDEO_INTEL_IPU6SE
-        bool "Compile for IPU6SE driver"
-        help
-	  Slim enhanced sixth generation Intel imaging processing unit found
-	  in Intel SoC.
-
-	  To compile this driver, say Y here! Please select the proper option,
-	  it conflicts with other choice.
-
 endchoice
 

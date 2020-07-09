@@ -32,10 +32,6 @@
 /* use max resolution pixel rate by default */
 #define DEFAULT_PIXEL_RATE	(360000000ULL * 2 * 4 / 10)
 
-static unsigned int num_stream_support = IPU_ISYS_NUM_STREAMS;
-module_param(num_stream_support, uint, 0660);
-MODULE_PARM_DESC(num_stream_support, "IPU project support number of stream");
-
 static bool use_stream_stop;
 module_param(use_stream_stop, bool, 0660);
 MODULE_PARM_DESC(use_stream_stop, "Use STOP command if running in CSI capture mode");
@@ -141,6 +137,7 @@ static int video_open(struct file *file)
 	struct ipu_bus_device *adev = to_ipu_bus_device(&isys->adev->dev);
 	struct ipu_device *isp = adev->isp;
 	int rval;
+	const struct ipu_isys_internal_pdata *ipdata;
 
 	mutex_lock(&isys->mutex);
 
@@ -173,8 +170,9 @@ static int video_open(struct file *file)
 		return 0;
 	}
 
+	ipdata = isys->pdata->ipdata;
 	ipu_configure_spc(adev->isp,
-			  &isys->pdata->ipdata->hw_variant,
+			  &ipdata->hw_variant,
 			  IPU_CPD_PKG_DIR_ISYS_SERVER_IDX,
 			  isys->pdata->base, isys->pkg_dir,
 			  isys->pkg_dir_dma_addr);
@@ -194,7 +192,7 @@ static int video_open(struct file *file)
 		ipu_fw_isys_cleanup(isys);
 	}
 
-	rval = ipu_fw_isys_init(av->isys, num_stream_support);
+	rval = ipu_fw_isys_init(av->isys, ipdata->num_parallel_streams);
 	if (rval < 0)
 		goto out_lib_init;
 
@@ -752,8 +750,11 @@ csi_short_packet_prepare_fw_cfg(struct ipu_isys_pipeline *ip,
 	    S2M_PIXEL_SOC_PIXEL_REMAPPING_FLAG_NO_REMAPPING;
 	output_info->csi_be_soc_pixel_remapping =
 	    CSI_BE_SOC_PIXEL_REMAPPING_FLAG_NO_REMAPPING;
+	if (is_intel_ipu6())
+		output_info->sensor_type = IPU6_FW_ISYS_SENSOR_METADATA;
+	else if (is_intel_ipu6se())
+		output_info->sensor_type = IPU6SE_FW_ISYS_SENSOR_METADATA;
 	output_info->snoopable = true;
-	output_info->sensor_type = IPU_FW_ISYS_SENSOR_METADATA;
 	output_info->error_handling_enable = false;
 }
 
@@ -766,7 +767,7 @@ ipu_isys_prepare_fw_cfg_default(struct ipu_isys_video *av,
 	struct ipu_isys_queue *aq = &av->aq;
 	struct ipu_fw_isys_output_pin_info_abi *pin_info;
 	struct ipu_isys *isys = av->isys;
-	unsigned int type_index;
+	unsigned int type_index, type;
 	int pin = cfg->nof_output_pins++;
 
 	aq->fw_output = pin;
@@ -803,16 +804,26 @@ ipu_isys_prepare_fw_cfg_default(struct ipu_isys_video *av,
 		pin_info->sensor_type = isys->sensor_types[type_index]++;
 		pin_info->snoopable = false;
 		pin_info->error_handling_enable = false;
-		if (isys->sensor_types[type_index] >
-				IPU_FW_ISYS_VC1_SENSOR_DATA_END)
-			isys->sensor_types[type_index] =
-				IPU_FW_ISYS_VC1_SENSOR_DATA_START;
+		type = isys->sensor_types[type_index];
+		if (is_intel_ipu6()) {
+			if (type > IPU6_FW_ISYS_VC1_SENSOR_DATA_END)
+				isys->sensor_types[type_index] =
+					IPU6_FW_ISYS_VC1_SENSOR_DATA_START;
+		} else if (is_intel_ipu6se()) {
+			if (type > IPU6SE_FW_ISYS_VC1_SENSOR_DATA_END)
+				isys->sensor_types[type_index] =
+					IPU6SE_FW_ISYS_VC1_SENSOR_DATA_START;
+		}
 
 		break;
 	/* snoopable META/Stats data to CPU */
 	case IPU_FW_ISYS_PIN_TYPE_METADATA_0:
 	case IPU_FW_ISYS_PIN_TYPE_METADATA_1:
-		pin_info->sensor_type = IPU_FW_ISYS_SENSOR_METADATA;
+		if (is_intel_ipu6())
+			pin_info->sensor_type = IPU6_FW_ISYS_SENSOR_METADATA;
+		else if (is_intel_ipu6se())
+			pin_info->sensor_type = IPU6SE_FW_ISYS_SENSOR_METADATA;
+
 		pin_info->snoopable = true;
 		pin_info->error_handling_enable = false;
 		break;
@@ -823,17 +834,26 @@ ipu_isys_prepare_fw_cfg_default(struct ipu_isys_video *av,
 		pin_info->sensor_type = isys->sensor_types[type_index]++;
 		pin_info->snoopable = true;
 		pin_info->error_handling_enable = false;
-		if (isys->sensor_types[type_index] >
-				IPU_FW_ISYS_VC0_SENSOR_DATA_END)
-			isys->sensor_types[type_index] =
-				IPU_FW_ISYS_VC0_SENSOR_DATA_START;
+		type = isys->sensor_types[type_index];
+		if (is_intel_ipu6()) {
+			if (type > IPU6_FW_ISYS_VC0_SENSOR_DATA_END)
+				isys->sensor_types[type_index] =
+					IPU6_FW_ISYS_VC0_SENSOR_DATA_START;
+		} else if (is_intel_ipu6se()) {
+			if (type > IPU6SE_FW_ISYS_VC0_SENSOR_DATA_END)
+				isys->sensor_types[type_index] =
+					IPU6SE_FW_ISYS_VC0_SENSOR_DATA_START;
+		}
 
 		break;
 	default:
 		dev_err(&av->isys->adev->dev,
 			"Unknown pin type, use metadata type as default\n");
 
-		pin_info->sensor_type = IPU_FW_ISYS_SENSOR_METADATA;
+		if (is_intel_ipu6())
+			pin_info->sensor_type = IPU6_FW_ISYS_SENSOR_METADATA;
+		else if (is_intel_ipu6se())
+			pin_info->sensor_type = IPU6SE_FW_ISYS_SENSOR_METADATA;
 		pin_info->snoopable = true;
 		pin_info->error_handling_enable = false;
 	}

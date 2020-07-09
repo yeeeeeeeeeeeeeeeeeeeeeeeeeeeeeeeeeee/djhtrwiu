@@ -378,7 +378,7 @@ static void ipu_psys_update_ppg_state_by_kcmd(struct ipu_psys *psys,
 	    kppg->state == PPG_STATE_RUNNING) {
 		if (kcmd->state == KCMD_STATE_PPG_START) {
 			dev_dbg(&psys->adev->dev, "ppg %p started!\n", kppg);
-			list_move_tail(&kcmd->list, &kppg->kcmds_fw_list);
+			list_move_tail(&kcmd->list, &kppg->kcmds_finished_list);
 			ipu_psys_kcmd_complete(psys, kcmd, 0);
 		} else if (kcmd->state == KCMD_STATE_PPG_STOP) {
 			kppg->state = PPG_STATE_STOP;
@@ -386,7 +386,7 @@ static void ipu_psys_update_ppg_state_by_kcmd(struct ipu_psys *psys,
 	} else if (kppg->state == PPG_STATE_SUSPENDED) {
 		if (kcmd->state == KCMD_STATE_PPG_START) {
 			dev_dbg(&psys->adev->dev, "ppg %p started!\n", kppg);
-			list_move_tail(&kcmd->list, &kppg->kcmds_fw_list);
+			list_move_tail(&kcmd->list, &kppg->kcmds_finished_list);
 			ipu_psys_kcmd_complete(psys, kcmd, 0);
 		} else if (kcmd->state == KCMD_STATE_PPG_STOP) {
 			/*
@@ -402,11 +402,11 @@ static void ipu_psys_update_ppg_state_by_kcmd(struct ipu_psys *psys,
 			kppg->state = PPG_STATE_START;
 		} else if (kcmd->state == KCMD_STATE_PPG_STOP) {
 			dev_dbg(&psys->adev->dev, "ppg %p stopped!\n", kppg);
-			list_move_tail(&kcmd->list, &kppg->kcmds_fw_list);
+			list_move_tail(&kcmd->list, &kppg->kcmds_finished_list);
 			ipu_psys_kcmd_complete(psys, kcmd, 0);
 		} else if (kcmd->state == KCMD_STATE_PPG_ENQUEUE) {
 			dev_err(&psys->adev->dev, "ppg %p stopped!\n", kppg);
-			list_move_tail(&kcmd->list, &kppg->kcmds_fw_list);
+			list_move_tail(&kcmd->list, &kppg->kcmds_finished_list);
 			ipu_psys_kcmd_complete(psys, kcmd, -EIO);
 		}
 	}
@@ -433,12 +433,12 @@ static void ipu_psys_scheduler_kcmd_set(struct ipu_psys *psys)
 
 		list_for_each_entry(kppg, &sched->ppgs, list) {
 			mutex_lock(&kppg->mutex);
-			if (list_empty(&kppg->kcmds_drv_list)) {
+			if (list_empty(&kppg->kcmds_new_list)) {
 				mutex_unlock(&kppg->mutex);
 				continue;
 			};
 
-			kcmd = list_first_entry(&kppg->kcmds_drv_list,
+			kcmd = list_first_entry(&kppg->kcmds_new_list,
 						struct ipu_psys_kcmd, list);
 			ipu_psys_update_ppg_state_by_kcmd(psys, kppg, kcmd);
 			mutex_unlock(&kppg->mutex);
@@ -463,8 +463,8 @@ static bool is_ready_to_enter_power_gating(struct ipu_psys *psys)
 
 		list_for_each_entry(kppg, &sched->ppgs, list) {
 			mutex_lock(&kppg->mutex);
-			if (!list_empty(&kppg->kcmds_drv_list) ||
-			    !list_empty(&kppg->kcmds_fw_list)) {
+			if (!list_empty(&kppg->kcmds_new_list) ||
+			    !list_empty(&kppg->kcmds_processing_list)) {
 				mutex_unlock(&kppg->mutex);
 				mutex_unlock(&fh->mutex);
 				return false;
@@ -500,8 +500,8 @@ static bool has_pending_kcmd(struct ipu_psys *psys)
 
 		list_for_each_entry(kppg, &sched->ppgs, list) {
 			mutex_lock(&kppg->mutex);
-			if (!list_empty(&kppg->kcmds_drv_list) ||
-			    !list_empty(&kppg->kcmds_fw_list)) {
+			if (!list_empty(&kppg->kcmds_new_list) ||
+			    !list_empty(&kppg->kcmds_processing_list)) {
 				mutex_unlock(&kppg->mutex);
 				mutex_unlock(&fh->mutex);
 				return true;

@@ -90,8 +90,7 @@ struct ipu_psys_pg *__get_pg_buf(struct ipu_psys *psys, size_t pg_size)
 		return NULL;
 
 	kpg->pg = dma_alloc_attrs(&psys->adev->dev, pg_size,
-				  &kpg->pg_dma_addr, GFP_KERNEL,
-				  DMA_ATTR_NON_CONSISTENT);
+				  &kpg->pg_dma_addr, GFP_KERNEL, 0);
 	if (!kpg->pg) {
 		kfree(kpg);
 		return NULL;
@@ -992,7 +991,7 @@ static int cpd_fw_reload(struct ipu_device *isp)
 			      &isp->pdev->dev);
 	if (rval) {
 		dev_err(&isp->pdev->dev, "Requesting firmware(%s) failed\n",
-			IPU_CPD_FIRMWARE_NAME);
+			isp->cpd_fw_name);
 		return rval;
 	}
 
@@ -1181,8 +1180,8 @@ static int query_sp(struct ipu_bus_device *adev)
 
 static int ipu_psys_fw_init(struct ipu_psys *psys)
 {
-	struct ipu_fw_syscom_queue_config
-		fw_psys_cmd_queue_cfg[IPU_FW_PSYS_N_PSYS_CMD_QUEUE_ID];
+	unsigned int size;
+	struct ipu_fw_syscom_queue_config *queue_cfg;
 	struct ipu_fw_syscom_queue_config fw_psys_event_queue_cfg[] = {
 		{
 			IPU_FW_PSYS_EVENT_QUEUE_SIZE,
@@ -1197,7 +1196,6 @@ static int ipu_psys_fw_init(struct ipu_psys *psys)
 		.icache_prefetch_isp = psys->icache_prefetch_isp,
 	};
 	struct ipu_fw_com_cfg fwcom = {
-		.num_input_queues = IPU_FW_PSYS_N_PSYS_CMD_QUEUE_ID,
 		.num_output_queues = IPU_FW_PSYS_N_PSYS_EVENT_QUEUE_ID,
 		.output = fw_psys_event_queue_cfg,
 		.specific_addr = &server_init,
@@ -1208,15 +1206,22 @@ static int ipu_psys_fw_init(struct ipu_psys *psys)
 	};
 	int i;
 
-	for (i = 0; i < IPU_FW_PSYS_N_PSYS_CMD_QUEUE_ID; i++) {
-		fw_psys_cmd_queue_cfg[i].queue_size =
-			IPU_FW_PSYS_CMD_QUEUE_SIZE;
-		fw_psys_cmd_queue_cfg[i].token_size =
-			sizeof(struct ipu_fw_psys_cmd);
+	size = IPU6_FW_PSYS_N_PSYS_CMD_QUEUE_ID;
+	if (is_intel_ipu6se())
+		size = IPU6SE_FW_PSYS_N_PSYS_CMD_QUEUE_ID;
+
+	queue_cfg = devm_kzalloc(&psys->adev->dev, sizeof(*queue_cfg) * size,
+				 GFP_KERNEL);
+	if (!queue_cfg)
+		return -ENOMEM;
+
+	for (i = 0; i < size; i++) {
+		queue_cfg[i].queue_size = IPU_FW_PSYS_CMD_QUEUE_SIZE;
+		queue_cfg[i].token_size = sizeof(struct ipu_fw_psys_cmd);
 	}
 
-	fwcom.input = fw_psys_cmd_queue_cfg;
-
+	fwcom.input = queue_cfg;
+	fwcom.num_input_queues = size;
 	fwcom.dmem_addr = psys->pdata->ipdata->hw_variant.dmem_offset;
 
 	psys->fwcom = ipu_fw_com_prepare(&fwcom, psys->adev, psys->pdata->base);
@@ -1335,6 +1340,7 @@ static int ipu_psys_probe(struct ipu_bus_device *adev)
 		goto out_resources_started_free;
 	}
 
+	ipu6_psys_hw_res_variant_init();
 	psys->pkg_dir = isp->pkg_dir;
 	psys->pkg_dir_dma_addr = isp->pkg_dir_dma_addr;
 	psys->pkg_dir_size = isp->pkg_dir_size;
@@ -1348,7 +1354,7 @@ static int ipu_psys_probe(struct ipu_bus_device *adev)
 		kpg->pg = dma_alloc_attrs(&adev->dev,
 					  IPU_PSYS_PG_MAX_SIZE,
 					  &kpg->pg_dma_addr,
-					  GFP_KERNEL, DMA_ATTR_NON_CONSISTENT);
+					  GFP_KERNEL, 0);
 		if (!kpg->pg) {
 			kfree(kpg);
 			goto out_free_pgs;
@@ -1415,7 +1421,7 @@ out_release_fw_com:
 out_free_pgs:
 	list_for_each_entry_safe(kpg, kpg0, &psys->pgs, list) {
 		dma_free_attrs(&adev->dev, kpg->size, kpg->pg,
-			       kpg->pg_dma_addr, DMA_ATTR_NON_CONSISTENT);
+			       kpg->pg_dma_addr, 0);
 		kfree(kpg);
 	}
 
@@ -1464,7 +1470,7 @@ static void ipu_psys_remove(struct ipu_bus_device *adev)
 
 	list_for_each_entry_safe(kpg, kpg0, &psys->pgs, list) {
 		dma_free_attrs(&adev->dev, kpg->size, kpg->pg,
-			       kpg->pg_dma_addr, DMA_ATTR_NON_CONSISTENT);
+			       kpg->pg_dma_addr, 0);
 		kfree(kpg);
 	}
 
@@ -1583,7 +1589,8 @@ static void __exit ipu_psys_exit(void)
 }
 
 static const struct pci_device_id ipu_pci_tbl[] = {
-	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU_PCI_ID)},
+	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU6_PCI_ID)},
+	{PCI_DEVICE(PCI_VENDOR_ID_INTEL, IPU6SE_PCI_ID)},
 	{0,}
 };
 MODULE_DEVICE_TABLE(pci, ipu_pci_tbl);
