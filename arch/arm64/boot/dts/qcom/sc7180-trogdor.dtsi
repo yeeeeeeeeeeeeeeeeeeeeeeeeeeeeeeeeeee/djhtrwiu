@@ -172,6 +172,11 @@
 			max-brightness = <1023>;
 		};
 	};
+
+	hub_regulator {
+		compatible = "hub_regulator";
+		vdd-supply = <&pp3300_hub>;
+	};
 };
 
 &qspi {
