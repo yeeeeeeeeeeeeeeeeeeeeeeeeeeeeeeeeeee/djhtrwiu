@@ -34,6 +34,23 @@
       "revId": "d266f8fdfd0d870485ee66f026feb146153c6fa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2520ab9e_ee88243f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127987
+      },
+      "writtenOn": "2020-07-10T17:03:38Z",
+      "side": 1,
+      "message": "Posting a -1 since a DMIC regression was found.\nOnce the issue is fixed, we can +1 this CL.",
+      "revId": "d266f8fdfd0d870485ee66f026feb146153c6fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
