@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "782da179_bde76a27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2020-07-10T03:13:13Z",
+      "side": 1,
+      "message": "This should be ready for review, I only expect to rebase it once i respin the parent.",
+      "revId": "ca73e053d077caf6169978c7680a3763f7e25a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
