@@ -439,7 +439,7 @@
 			regulator-max-microvolt = <3304000>;
 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
 			/* TODO: Implement hub driver to turn this off */
-			regulator-always-on;
+			// regulator-always-on;
 			regulator-boot-on;
 		};
 
