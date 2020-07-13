@@ -30,6 +30,7 @@
 
 struct mtk_mfg {
 	struct device *dev;
+	struct device_dma_parameters dma_parms;
 
 	struct clk **top_clk;
 	void __iomem *reg_base;

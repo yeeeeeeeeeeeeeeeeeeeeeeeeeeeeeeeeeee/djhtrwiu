@@ -412,6 +412,8 @@ PVRSRV_ERROR SysDevInit(void *pvOSDevice, PVRSRV_DEVICE_CONFIG **ppsDevConfig)
 			return PVRSRV_ERROR_INIT_FAILURE;
 	}
 
+	dev->dma_parms = &mfg->dma_parms;
+	dma_set_max_seg_size(dev, SZ_1G);
 	dma_set_mask(dev, DMA_BIT_MASK(33));
 
 	/* Make sure everything we don't care about is set to 0 */
