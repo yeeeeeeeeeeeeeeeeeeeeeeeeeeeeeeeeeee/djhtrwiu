@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cfda9a4_f10c6ac2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2020-07-13T11:26:37Z",
+      "side": 1,
+      "message": "This is how the warning mentioned in b/160960955 was fixed by Frank in our tree",
+      "revId": "244a5def05d1b1f5a06bcb23afac2b828b2c0de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
