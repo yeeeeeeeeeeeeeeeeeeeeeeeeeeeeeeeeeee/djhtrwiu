@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1f0665f5_a764fb8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1165921
+      },
+      "writtenOn": "2020-07-14T13:29:22Z",
+      "side": 1,
+      "message": "Awaiting merge approval.\n\nWhat happened with the list comments? Can we actually get this applied upstream?",
+      "revId": "8a573200201a6e173353c7597345ee72f99928f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "961408d9_3cae815a",
         "filename": "drivers/power/supply/wilco-charger.c",
         "patchSetId": 1
