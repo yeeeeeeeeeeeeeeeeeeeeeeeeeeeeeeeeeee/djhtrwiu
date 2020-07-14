@@ -16,6 +16,23 @@
       "revId": "244a5def05d1b1f5a06bcb23afac2b828b2c0de9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39a3683d_25f390cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-14T03:59:50Z",
+      "side": 1,
+      "message": "Hi Frank and Luigi, I can still see the mapping sg segment longer... error when applying this patch to hana.",
+      "revId": "244a5def05d1b1f5a06bcb23afac2b828b2c0de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
