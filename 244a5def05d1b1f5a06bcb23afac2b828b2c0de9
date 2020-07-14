@@ -33,6 +33,24 @@
       "revId": "244a5def05d1b1f5a06bcb23afac2b828b2c0de9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc393aa4_fc104333",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-07-14T04:07:55Z",
+      "side": 1,
+      "message": "Different error: should be \"mapping sg segment across boundary\"\n\n[   28.310842] pvrsrvkm_1_10 13000000.mfgsys-gpu: DMA-API: mapping sg segment across boundary [start\u003d0x000000007a600000] [end\u003d0x000000007a7fffff] [boundary\u003d0x6b6b6b6b6b6b6b6b]                                                                               \n[   28.328323] WARNING: CPU: 1 PID: 1665 at kernel/dma/debug.c:1312 debug_dma_map_sg+0x260/0x2c4                               \n[   28.336855] Modules linked in: iio_trig_sysfs cros_ec_sensors cros_ec_sensors_core industrialio_triggered_buffer cros_ec_sensors_ring kfifo_buf cros_ec_sensorhub lzo_rle lzo_compress zram r8152 mii mwifiex_sdio mwifiex cfg80211 joydev                 \n[   28.357655] CPU: 1 PID: 1665 Comm: chrome Tainted: G        W         4.19.131 #171                                                                                                                                                                        \n[   28.365307] Hardware name: Google Hana (DT)\n[   28.369490] pstate: 60000005 (nZCv daif -PAN -UAO)\n[   28.374283] pc : debug_dma_map_sg+0x260/0x2c4\n[   28.378641] lr : debug_dma_map_sg+0x260/0x2c4\n[   28.382994] sp : ffffffc0421af820\n[   28.386305] x29: ffffffc0421af830 x28: 000000007a600000 \n[   28.391620] x27: 6b6b6b6b6b6b6b6b x26: ffffffc06be43c80 \n[   28.396932] x25: ffffff900a380000 x24: 000000007a7fffff \n[   28.402242] x23: ffffffc03a585e80 x22: ffffffc068ae6490 \n[   28.407553] x21: 0000000000000003 x20: 0000000000000003 \n[   28.412864] x19: 0000000000000003 x18: 0000000000000000 \n[   28.418173] x17: 000000000137ff1c x16: 00000000000077a3 \n[   28.423482] x15: 000000000000013a x14: 000000000000b67e \n[   28.428791] x13: 0000000000000000 x12: 00000000000112c8 \n[   28.434102] x11: 0000000000000000 x10: 0000000000000002 \n[   28.439412] x9 : 42d92db9783a0700 x8 : 42d92db9783a0700 \n[   28.444723] x7 : ffffff9008125944 x6 : 0000000000000000 \n[   28.450033] x5 : 0000000000000080 x4 : 0000000000000001 \n[   28.455342] x3 : ffffffc0421af418 x2 : ffffffc06d1b55d8 \n[   28.460653] x1 : ffffff900903b7e3 x0 : 00000000000000a0 \n[   28.465964] Call trace:\n[   28.468413]  debug_dma_map_sg+0x260/0x2c4\n[   28.472423]  drm_gem_map_dma_buf+0xe8/0x160\n[   28.476606]  dma_buf_map_attachment+0x4c/0x7c\n[   28.480962]  PhysmemCreateNewDmaBufBackedPMR+0x1c4/0x4b4",
+      "parentUuid": "39a3683d_25f390cc",
+      "revId": "244a5def05d1b1f5a06bcb23afac2b828b2c0de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
