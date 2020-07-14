@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9d0b30c_6f440f6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2020-07-14T13:05:03Z",
+      "side": 1,
+      "message": "Giving credit to Frank again - boundary\u003d0x6b6b6b6b6b6b6b6b suggested we were not zero-ing the allocation. I have tried locally and `kzalloc` seems to fix the warning",
+      "revId": "3606a152d5aa11316ea583ff2e38657dab7870ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
