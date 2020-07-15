@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f209fdbd_0bc4ff66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374736
+      },
+      "writtenOn": "2020-07-15T09:42:38Z",
+      "side": 1,
+      "message": "Found lack of this CL for factory",
+      "revId": "5c7c6a3d5fabe850df1a0541fb0f5b01ab18c3e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
