@@ -14,6 +14,7 @@
 #include <dt-bindings/power/mt8192-power.h>
 #include <dt-bindings/reset/ti-syscon.h>
 #include <dt-bindings/soc/mtk,dvfsrc.h>
+#include <dt-bindings/interconnect/mtk,mt6873-emi.h>
 
 / {
 	compatible = "mediatek,mt6873";
@@ -436,6 +437,7 @@
 		ddr_emi: dvfsrc@10012000 {
 			compatible = "mediatek,mt8192-dvfsrc";
 			reg = <0 0x10012000 0 0x1000>;
+			#interconnect-cells = <1>;
 		};
 
 		systimer: timer@10017000 {
