@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c972f0ba_e28174ba",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-07-16T15:36:31Z",
+      "side": 1,
+      "message": "It\u0027s a bit late here and I haven\u0027t looked into the details. But. In general this looks a bit suspicious.\n\nIs devm_nvmem_register() supposed to be done after we done configuring nve? This looks to me, like here we register the device, and we set -\u003eread() hook, which *may* depend on not yet initialized data. Namely, if -\u003eread() can be called right at this stage then, effectively, it will do \n\n      memcpy(val, NULL + off, count)\n\nbecause nvm-\u003envm_buffer is not allocated yet. It\u0027s getting allocated later on, on line 1848.",
+      "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf504b51_73a24b0a",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-07-16T15:36:31Z",
+      "side": 1,
+      "message": "If this last step fails (for whatever reason) then we still have registered nvm device, with -\u003eread() hook set to ov2740_nvmem_read() and so on. Is this OK? Do you want to disable it on error? (e.g. unregister nvm device?)",
+      "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
