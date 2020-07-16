@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f50afc45_0d3fd7c5",
+        "filename": "net/mac80211/mesh_plink.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-07-16T02:55:03Z",
+      "side": 1,
+      "message": "Can you add a comment saying that the function returns with rcu_read_lock ?",
+      "range": {
+        "startLine": 581,
+        "startChar": 1,
+        "endLine": 581,
+        "endChar": 48
+      },
+      "revId": "893facdb633fcdfd58d69a3e4772fbdf3d791119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da5ea87_33f14be6",
+        "filename": "net/mac80211/mesh_plink.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-07-16T02:55:03Z",
+      "side": 1,
+      "message": "why is this hard coded to 3 ? 3 should be replaced by beacon miss count set in vif via debug fs. correct ?",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 37
+      },
+      "revId": "893facdb633fcdfd58d69a3e4772fbdf3d791119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
