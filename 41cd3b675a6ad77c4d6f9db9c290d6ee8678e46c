@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "7cb6940c_9b6efa86",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-07-16T15:50:10Z",
+      "side": 1,
+      "message": "If this step fails, then -\u003ereq_read() will do\n\n    memcpy(val, NULL + off, count)\n\nthat\u0027s probably not what we want.",
+      "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf504b51_73a24b0a",
         "filename": "drivers/media/i2c/ov2740.c",
         "patchSetId": 4
