@@ -1,0 +1,40 @@
+Mediatek AFE PCM controller for mt8192
+
+Required properties:
+- compatible:		"mediatek,mt68192-audio";
+- interrupts:		should contain AFE interrupt
+- resets:		Must contain an entry for each entry in reset-names
+			See ../reset/reset.txt for details.
+- reset-names:		should have these reset names:
+			"audiosys";
+- power-domains:	should define the power domain
+- clocks:		Must contain an entry for each entry in clock-names
+- clock-names:		should have these clock names:
+			"aud_infra_clk",
+			"aud_infra_26m_clk",
+			"top_mux_audio",
+			"top_mux_audio_int",
+			"top_mainpll_d4_d4",
+			"top_clk26m_clk";
+
+Example:
+
+	afe: mt8192-afe-pcm@11210000  {
+		compatible = "mediatek,mt8192-audio";
+		interrupts = <GIC_SPI 202 IRQ_TYPE_LEVEL_HIGH 0>;
+		resets = <&watchdog MT8192_TOPRGU_AUDIO_SW_RST>;
+		reset-names = "audiosys";
+		power-domains = <&scpsys MT8192_POWER_DOMAIN_AUDIO>;
+		clocks = <&infracfg CLK_INFRA_AUDIO>,
+			 <&infracfg CLK_INFRA_AUDIO_26M_B>,
+			 <&topckgen CLK_TOP_AUDIO_SEL>,
+			 <&topckgen CLK_TOP_AUD_INTBUS_SEL>,
+			 <&topckgen CLK_TOP_MAINPLL_D4_D4>,
+			 <&clk26m>;
+		clock-names = "aud_infra_clk",
+			      "aud_infra_26m_clk",
+			      "top_mux_audio",
+			      "top_mux_audio_int",
+			      "top_mainpll_d4_d4",
+			      "top_clk26m_clk";
+	};
