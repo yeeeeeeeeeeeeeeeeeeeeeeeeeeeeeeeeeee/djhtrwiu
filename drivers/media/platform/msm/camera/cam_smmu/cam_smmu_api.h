@@ -68,6 +68,56 @@ struct cam_smmu_region_info {
 	size_t iova_len;
 };
 
+struct cam_cbank_sheap_desc {
+	enum cam_smmu_region_id id;
+	struct cam_smmu_region_info info;
+	bool is_allocated;
+	struct {
+		struct dma_buf *dma_buf;
+		struct dma_buf_attachment *attach;
+		struct sg_table *table;
+	} buf;
+};
+
+struct cam_cbank_qdss_desc {
+	enum cam_smmu_region_id id;
+	struct cam_smmu_region_info info;
+	bool is_allocated;
+	dma_addr_t phy_addr;
+};
+
+struct cam_cbank_io_desc {
+	enum cam_smmu_region_id id;
+	struct cam_smmu_region_info info;
+	size_t mapping_size;
+	dma_addr_t discard_iova_start;
+	size_t discard_iova_len;
+};
+
+struct cam_cbank_shared_desc {
+	enum cam_smmu_region_id id;
+	struct cam_smmu_region_info info;
+	size_t mapping_size;
+	struct gen_pool *mem_pool;
+};
+
+struct cam_cbank_firmware_desc {
+	enum cam_smmu_region_id id;
+	struct cam_smmu_region_info info;
+	bool is_allocated;
+	struct device *dev;
+	struct {
+		union {
+			uintptr_t  cpuva;
+			void	  *fw_kva;
+		};
+		union {
+			phys_addr_t paddr;
+			dma_addr_t  dma_handle;
+		};
+	} setup;
+};
+
 /**
  * @brief	: Performs IOMMU operations
  *

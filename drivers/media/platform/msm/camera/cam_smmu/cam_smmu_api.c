@@ -83,39 +83,26 @@ enum cam_smmu_init_dir {
 	CAM_SMMU_TABLE_DEINIT,
 };
 
-struct secheap_buf_info {
-	struct dma_buf *buf;
-	struct dma_buf_attachment *attach;
-	struct sg_table *table;
-};
-
 struct cam_context_bank_info {
 	struct device *dev;
 	struct dma_iommu_mapping *mapping;
-	dma_addr_t va_start;
-	size_t va_len;
 	const char *name;
-	uint8_t firmware_support;
-	uint8_t shared_support;
-	uint8_t io_support;
-	uint8_t secheap_support;
-	uint8_t qdss_support;
-	dma_addr_t qdss_phy_addr;
-	bool is_fw_allocated;
-	bool is_secheap_allocated;
-	bool is_qdss_allocated;
+	struct {
+		uint8_t fw	:1;
+		uint8_t shared	:1;
+		uint8_t io	:1;
+		uint8_t qdss	:1;
+		uint8_t sheap	:1;
+	} support;
 
-	struct gen_pool *shared_mem_pool;
+	struct cam_cbank_firmware_desc	fw;
+	struct cam_cbank_shared_desc	shared;
+	struct cam_cbank_io_desc	io;
+	struct cam_cbank_sheap_desc	sheap;
+	struct cam_cbank_qdss_desc	qdss;
 
-	struct cam_smmu_region_info firmware_info;
-	struct cam_smmu_region_info shared_info;
-	struct cam_smmu_region_info io_info;
-	struct cam_smmu_region_info secheap_info;
-	struct cam_smmu_region_info qdss_info;
-	struct secheap_buf_info secheap_buf;
-
-	struct list_head smmu_buf_list;
-	struct list_head smmu_buf_kernel_list;
+	struct list_head buf_list;
+	struct list_head kbuf_list;
 	struct mutex lock;
 	int handle;
 	enum cam_smmu_ops_param state;
@@ -175,7 +162,7 @@ static uint32_t _smmu_find_closest_mapping(int idx, void *vaddr)
 
 	current_addr = (unsigned long)vaddr;
 	list_for_each_entry(mapping,
-			&iommu_cb_set.cb_info[idx].smmu_buf_list, list) {
+			&iommu_cb_set.cb_info[idx].buf_list, list) {
 		start_addr = (unsigned long)mapping->paddr;
 		end_addr = (unsigned long)mapping->paddr + mapping->len;
 
@@ -292,7 +279,7 @@ static void _smmu_print_user_list(int idx)
 
 	CAM_ERR(CAM_SMMU, "index = %d", idx);
 	list_for_each_entry(mapping,
-		&iommu_cb_set.cb_info[idx].smmu_buf_list, list) {
+		&iommu_cb_set.cb_info[idx].buf_list, list) {
 		CAM_ERR(CAM_SMMU,
 			"dma_fd = %d, paddr= 0x%pK, len = %u, region = %d",
 			 mapping->dma_fd, (void *)mapping->paddr,
@@ -307,7 +294,7 @@ static void _smmu_print_kernel_list(int idx)
 
 	CAM_ERR(CAM_SMMU, "index = %d", idx);
 	list_for_each_entry(mapping,
-		&iommu_cb_set.cb_info[idx].smmu_buf_kernel_list, list) {
+		&iommu_cb_set.cb_info[idx].kbuf_list, list) {
 		CAM_ERR(CAM_SMMU,
 			"dma_buf = %pK, paddr= 0x%pK, len = %u, region = %d",
 			 mapping->buf, (void *)mapping->paddr,
@@ -492,7 +479,7 @@ static struct cam_dma_buff_info *_smmu_get_info_by_fd(int idx, int dma_fd)
 	}
 
 	list_for_each_entry(mapping,
-			&iommu_cb_set.cb_info[idx].smmu_buf_list,
+			&iommu_cb_set.cb_info[idx].buf_list,
 			list) {
 		if (mapping->dma_fd == dma_fd) {
 			CAM_DBG(CAM_SMMU, "find dma_fd %d", dma_fd);
@@ -516,7 +503,7 @@ static struct cam_dma_buff_info *_smmu_get_info_by_buf(int idx,
 	}
 
 	list_for_each_entry(mapping,
-			&iommu_cb_set.cb_info[idx].smmu_buf_kernel_list,
+			&iommu_cb_set.cb_info[idx].kbuf_list,
 			list) {
 		if (mapping->buf == buf) {
 			CAM_DBG(CAM_SMMU, "find dma_buf %pK", buf);
@@ -559,7 +546,7 @@ static int _smmu_alloc_iova(size_t size, int32_t smmu_hdl, uint32_t *iova)
 		goto get_addr_end;
 	}
 
-	if (!iommu_cb_set.cb_info[idx].shared_support) {
+	if (!iommu_cb_set.cb_info[idx].support.shared) {
 		CAM_ERR(CAM_SMMU,
 			"Error: Shared memory not supported for hdl = %X",
 			smmu_hdl);
@@ -567,7 +554,7 @@ static int _smmu_alloc_iova(size_t size, int32_t smmu_hdl, uint32_t *iova)
 		goto get_addr_end;
 	}
 
-	vaddr = gen_pool_alloc(iommu_cb_set.cb_info[idx].shared_mem_pool, size);
+	vaddr = gen_pool_alloc(iommu_cb_set.cb_info[idx].shared.mem_pool, size);
 	if (!vaddr)
 		return -ENOMEM;
 
@@ -603,7 +590,7 @@ static int _smmu_free_iova(uint32_t addr, size_t size, int32_t smmu_hdl)
 		goto get_addr_end;
 	}
 
-	gen_pool_free(iommu_cb_set.cb_info[idx].shared_mem_pool, addr, size);
+	gen_pool_free(iommu_cb_set.cb_info[idx].shared.mem_pool, addr, size);
 
 get_addr_end:
 	return rc;
@@ -681,7 +668,7 @@ static void _smmu_clean_ubuf_list(int idx)
 	struct cam_dma_buff_info *mapping_info, *temp;
 
 	list_for_each_entry_safe(mapping_info, temp,
-			&iommu_cb_set.cb_info[idx].smmu_buf_list, list) {
+			&iommu_cb_set.cb_info[idx].buf_list, list) {
 		CAM_DBG(CAM_SMMU, "Free mapping address %pK, i = %d, fd = %d",
 			(void *)mapping_info->paddr, idx,
 			mapping_info->dma_fd);
@@ -712,7 +699,7 @@ static void _smmu_clean_kbuf_list(int idx)
 	struct cam_dma_buff_info *mapping_info, *temp;
 
 	list_for_each_entry_safe(mapping_info, temp,
-			&iommu_cb_set.cb_info[idx].smmu_buf_kernel_list, list) {
+			&iommu_cb_set.cb_info[idx].kbuf_list, list) {
 		CAM_DBG(CAM_SMMU,
 			"Free mapping address %pK, i = %d, dma_buf = %pK",
 			(void *)mapping_info->paddr, idx,
@@ -929,7 +916,7 @@ static int _smmu_map_ubuf_and_add(int idx, int dma_fd,
 	mapping_info->dma_fd = dma_fd;
 	/* add to the list */
 	list_add(&mapping_info->list,
-		&iommu_cb_set.cb_info[idx].smmu_buf_list);
+		&iommu_cb_set.cb_info[idx].buf_list);
 
 	return 0;
 }
@@ -954,7 +941,7 @@ static int _smmu_map_kbuf_and_add(int idx, struct dma_buf *buf,
 
 	/* add to the list */
 	list_add(&mapping_info->list,
-		&iommu_cb_set.cb_info[idx].smmu_buf_kernel_list);
+		&iommu_cb_set.cb_info[idx].kbuf_list);
 
 	return 0;
 }
@@ -966,7 +953,7 @@ static enum cam_smmu_buf_state _smmu_get_state_by_fd(int idx, int dma_fd,
 	struct cam_dma_buff_info *mapping;
 
 	list_for_each_entry(mapping,
-		&iommu_cb_set.cb_info[idx].smmu_buf_list, list) {
+		&iommu_cb_set.cb_info[idx].buf_list, list) {
 		if (mapping->dma_fd == dma_fd) {
 			*paddr_ptr = mapping->paddr;
 			*len_ptr = mapping->len;
@@ -985,7 +972,7 @@ static enum cam_smmu_buf_state _smmu_get_state_by_buf(int idx,
 	struct cam_dma_buff_info *mapping;
 
 	list_for_each_entry(mapping,
-		&iommu_cb_set.cb_info[idx].smmu_buf_kernel_list, list) {
+		&iommu_cb_set.cb_info[idx].kbuf_list, list) {
 		if (mapping->buf == buf) {
 			*paddr_ptr = mapping->paddr;
 			*len_ptr = mapping->len;
@@ -1055,14 +1042,14 @@ static void _smmu_cbanks_deinit(struct cam_context_bank_info *cb)
 #if defined(CONFIG_ARCH_SM6150)
 	arm_iommu_detach_device(cb->dev);
 
-	if (cb->io_support && cb->mapping) {
+	if (cb->support.io && cb->mapping) {
 		arm_iommu_release_mapping(cb->mapping);
 		cb->mapping = NULL;
 	}
 
-	if (cb->shared_support) {
-		gen_pool_destroy(cb->shared_mem_pool);
-		cb->shared_mem_pool = NULL;
+	if (cb->support.shared) {
+		gen_pool_destroy(cb->shared.mem_pool);
+		cb->shared.mem_pool = NULL;
 	}
 #endif
 }
@@ -1089,40 +1076,40 @@ static int _smmu_cbanks_setup(struct cam_context_bank_info *cb,
 	}
 
 	cb->dev = dev;
-	cb->is_fw_allocated = false;
-	cb->is_secheap_allocated = false;
+	cb->fw.is_allocated = false;
+	cb->sheap.is_allocated = false;
 
 	/* Create a pool with 64K granularity for supporting shared memory */
-	if (cb->shared_support) {
-		cb->shared_mem_pool = gen_pool_create(
+	if (cb->support.shared) {
+		cb->shared.mem_pool = gen_pool_create(
 			SHARED_MEM_POOL_GRANULARITY, -1);
 
-		if (!cb->shared_mem_pool)
+		if (!cb->shared.mem_pool)
 			return -ENOMEM;
 
-		rc = gen_pool_add(cb->shared_mem_pool,
-			cb->shared_info.iova_start,
-			cb->shared_info.iova_len,
+		rc = gen_pool_add(cb->shared.mem_pool,
+			cb->shared.info.iova_start,
+			cb->shared.info.iova_len,
 			-1);
 
 		CAM_DBG(CAM_SMMU, "Shared mem start->%lX",
-			(unsigned long)cb->shared_info.iova_start);
+			(unsigned long)cb->shared.info.iova_start);
 		CAM_DBG(CAM_SMMU, "Shared mem len->%zu",
-			cb->shared_info.iova_len);
+			cb->shared.info.iova_len);
 
 		if (rc) {
 			CAM_ERR(CAM_SMMU, "Genpool chunk creation failed");
-			gen_pool_destroy(cb->shared_mem_pool);
-			cb->shared_mem_pool = NULL;
+			gen_pool_destroy(cb->shared.mem_pool);
+			cb->shared.mem_pool = NULL;
 			return rc;
 		}
 	}
 
 	/* create a virtual mapping */
-	if (cb->io_support) {
+	if (cb->support.io) {
 #if defined(CONFIG_ARCH_SM6150)
 		cb->mapping = arm_iommu_create_mapping(&platform_bus_type,
-			cb->io_info.iova_start, cb->io_info.iova_len);
+			cb->io.info.iova_start, cb->io.info.iova_len);
 #endif
 		if (IS_ERR(cb->mapping)) {
 			CAM_ERR(CAM_SMMU, "Error: create mapping Failed");
@@ -1147,9 +1134,9 @@ static int _smmu_cbanks_setup(struct cam_context_bank_info *cb,
 
 	return rc;
 end:
-	if (cb->shared_support) {
-		gen_pool_destroy(cb->shared_mem_pool);
-		cb->shared_mem_pool = NULL;
+	if (cb->support.shared) {
+		gen_pool_destroy(cb->shared.mem_pool);
+		cb->shared.mem_pool = NULL;
 	}
 
 	return rc;
@@ -1162,8 +1149,8 @@ static void _smmu_cbanks_init(enum cam_smmu_init_dir ops)
 
 	for (i = 0; i < iommu_cb_set.cb_num; i++) {
 		iommu_cb_set.cb_info[i].handle = HANDLE_INIT;
-		INIT_LIST_HEAD(&iommu_cb_set.cb_info[i].smmu_buf_list);
-		INIT_LIST_HEAD(&iommu_cb_set.cb_info[i].smmu_buf_kernel_list);
+		INIT_LIST_HEAD(&iommu_cb_set.cb_info[i].buf_list);
+		INIT_LIST_HEAD(&iommu_cb_set.cb_info[i].kbuf_list);
 		iommu_cb_set.cb_info[i].state = CAM_SMMU_DETACH;
 		iommu_cb_set.cb_info[i].dev = NULL;
 		iommu_cb_set.cb_info[i].cb_count = 0;
@@ -1295,30 +1282,30 @@ static int _smmu_cbanks_parse_dts(struct device_node *of_node,
 
 		switch (region_id) {
 		case CAM_SMMU_REGION_FIRMWARE:
-			cb->firmware_support = 1;
-			cb->firmware_info.iova_start = region_start;
-			cb->firmware_info.iova_len = region_len;
+			cb->support.fw = 1;
+			cb->fw.info.iova_start = region_start;
+			cb->fw.info.iova_len = region_len;
 			break;
 		case CAM_SMMU_REGION_SHARED:
-			cb->shared_support = 1;
-			cb->shared_info.iova_start = region_start;
-			cb->shared_info.iova_len = region_len;
+			cb->support.shared = 1;
+			cb->shared.info.iova_start = region_start;
+			cb->shared.info.iova_len = region_len;
 			break;
 		case CAM_SMMU_REGION_IO:
-			cb->io_support = 1;
-			cb->io_info.iova_start = region_start;
-			cb->io_info.iova_len = region_len;
+			cb->support.io = 1;
+			cb->io.info.iova_start = region_start;
+			cb->io.info.iova_len = region_len;
 			break;
 		case CAM_SMMU_REGION_SECHEAP:
-			cb->secheap_support = 1;
-			cb->secheap_info.iova_start = region_start;
-			cb->secheap_info.iova_len = region_len;
+			cb->support.sheap = 1;
+			cb->sheap.info.iova_start = region_start;
+			cb->sheap.info.iova_len = region_len;
 			break;
 		case CAM_SMMU_REGION_QDSS:
-			cb->qdss_support = 1;
-			cb->qdss_info.iova_start = region_start;
-			cb->qdss_info.iova_len = region_len;
-			cb->qdss_phy_addr = qdss_region_phy_addr;
+			cb->support.qdss = 1;
+			cb->qdss.info.iova_start = region_start;
+			cb->qdss.info.iova_len = region_len;
+			cb->qdss.phy_addr = qdss_region_phy_addr;
 			break;
 		default:
 			CAM_ERR(CAM_SMMU,
@@ -1394,7 +1381,7 @@ static int _smmu_cbanks_populate(struct device *dev, enum cam_iommu_type type)
 		CAM_ERR(CAM_SMMU, "Error: failed to setup cb : %s", cb->name);
 		goto cb_init_fail;
 	}
-	if (cb->io_support && cb->mapping)
+	if (cb->support.io && cb->mapping)
 #if defined(CONFIG_ARCH_SM6150)
 		iommu_set_fault_handler(cb->mapping->domain,
 			_smmu_iommu_fault_handler,
@@ -1536,15 +1523,15 @@ int cam_smmu_get_io_region_info(int32_t smmu_hdl, dma_addr_t *iova, size_t *len)
 		return -EINVAL;
 	}
 
-	if (!iommu_cb_set.cb_info[idx].io_support) {
+	if (!iommu_cb_set.cb_info[idx].support.io) {
 		CAM_ERR(CAM_SMMU,
 			"I/O memory not supported for this SMMU handle");
 		return -EINVAL;
 	}
 
 	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
-	*iova = iommu_cb_set.cb_info[idx].io_info.iova_start;
-	*len = iommu_cb_set.cb_info[idx].io_info.iova_len;
+	*iova = iommu_cb_set.cb_info[idx].io.info.iova_start;
+	*len = iommu_cb_set.cb_info[idx].io.info.iova_len;
 
 	CAM_DBG(CAM_SMMU,
 		"I/O area for hdl = %x start addr = %pK len = %zu",
@@ -1578,7 +1565,7 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl, dma_addr_t *iova,
 		goto end;
 	}
 
-	if (!iommu_cb_set.cb_info[idx].firmware_support) {
+	if (!iommu_cb_set.cb_info[idx].support.fw) {
 		CAM_ERR(CAM_SMMU,
 			"Firmware memory not supported for this SMMU handle");
 		rc = -EINVAL;
@@ -1586,14 +1573,14 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl, dma_addr_t *iova,
 	}
 
 	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
-	if (iommu_cb_set.cb_info[idx].is_fw_allocated) {
+	if (iommu_cb_set.cb_info[idx].fw.is_allocated) {
 		CAM_ERR(CAM_SMMU, "Trying to allocate twice");
 		rc = -ENOMEM;
 		goto unlock_and_end;
 	}
 
-	firmware_len = iommu_cb_set.cb_info[idx].firmware_info.iova_len;
-	firmware_start = iommu_cb_set.cb_info[idx].firmware_info.iova_start;
+	firmware_len = iommu_cb_set.cb_info[idx].fw.info.iova_len;
+	firmware_start = iommu_cb_set.cb_info[idx].fw.info.iova_start;
 	CAM_DBG(CAM_SMMU, "Firmware area len from DT = %zu", firmware_len);
 
 	icp_fw.fw_kva = dma_alloc_coherent(icp_fw.fw_dev,
@@ -1620,9 +1607,9 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl, dma_addr_t *iova,
 		goto alloc_fail;
 	}
 
-	iommu_cb_set.cb_info[idx].is_fw_allocated = true;
+	iommu_cb_set.cb_info[idx].fw.is_allocated = true;
 
-	*iova = iommu_cb_set.cb_info[idx].firmware_info.iova_start;
+	*iova = iommu_cb_set.cb_info[idx].fw.info.iova_start;
 	*cpuva = (uintptr_t)icp_fw.fw_kva;
 	*len = firmware_len;
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
@@ -1663,7 +1650,7 @@ int cam_smmu_dealloc_firmware(int32_t smmu_hdl)
 		goto end;
 	}
 
-	if (!iommu_cb_set.cb_info[idx].firmware_support) {
+	if (!iommu_cb_set.cb_info[idx].support.fw) {
 		CAM_ERR(CAM_SMMU,
 			"Firmware memory not supported for this SMMU handle");
 		rc = -EINVAL;
@@ -1671,15 +1658,15 @@ int cam_smmu_dealloc_firmware(int32_t smmu_hdl)
 	}
 
 	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
-	if (!iommu_cb_set.cb_info[idx].is_fw_allocated) {
+	if (!iommu_cb_set.cb_info[idx].fw.is_allocated) {
 		CAM_ERR(CAM_SMMU,
 			"Trying to deallocate firmware that is not allocated");
 		rc = -ENOMEM;
 		goto unlock_and_end;
 	}
 
-	firmware_len = iommu_cb_set.cb_info[idx].firmware_info.iova_len;
-	firmware_start = iommu_cb_set.cb_info[idx].firmware_info.iova_start;
+	firmware_len = iommu_cb_set.cb_info[idx].fw.info.iova_len;
+	firmware_start = iommu_cb_set.cb_info[idx].fw.info.iova_start;
 #if defined(CONFIG_ARCH_SM6150)
 	domain = iommu_cb_set.cb_info[idx].mapping->domain;
 #endif
@@ -1702,7 +1689,7 @@ int cam_smmu_dealloc_firmware(int32_t smmu_hdl)
 	icp_fw.fw_kva = 0;
 	icp_fw.fw_dma_hdl = 0;
 
-	iommu_cb_set.cb_info[idx].is_fw_allocated = false;
+	iommu_cb_set.cb_info[idx].fw.is_allocated = false;
 
 unlock_and_end:
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
@@ -1735,7 +1722,7 @@ int cam_smmu_alloc_qdss(int32_t smmu_hdl, dma_addr_t *iova, size_t *len)
 		goto end;
 	}
 
-	if (!iommu_cb_set.cb_info[idx].qdss_support) {
+	if (!iommu_cb_set.cb_info[idx].support.qdss) {
 		CAM_ERR(CAM_SMMU,
 			"QDSS memory not supported for this SMMU handle");
 		rc = -EINVAL;
@@ -1743,15 +1730,15 @@ int cam_smmu_alloc_qdss(int32_t smmu_hdl, dma_addr_t *iova, size_t *len)
 	}
 
 	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
-	if (iommu_cb_set.cb_info[idx].is_qdss_allocated) {
+	if (iommu_cb_set.cb_info[idx].qdss.is_allocated) {
 		CAM_ERR(CAM_SMMU, "Trying to allocate twice");
 		rc = -ENOMEM;
 		goto unlock_and_end;
 	}
 
-	qdss_len = iommu_cb_set.cb_info[idx].qdss_info.iova_len;
-	qdss_start = iommu_cb_set.cb_info[idx].qdss_info.iova_start;
-	qdss_phy_addr = iommu_cb_set.cb_info[idx].qdss_phy_addr;
+	qdss_len = iommu_cb_set.cb_info[idx].qdss.info.iova_len;
+	qdss_start = iommu_cb_set.cb_info[idx].qdss.info.iova_start;
+	qdss_phy_addr = iommu_cb_set.cb_info[idx].qdss.phy_addr;
 	CAM_DBG(CAM_SMMU, "QDSS area len from DT = %zu", qdss_len);
 
 #if defined(CONFIG_ARCH_SM6150)
@@ -1767,9 +1754,9 @@ int cam_smmu_alloc_qdss(int32_t smmu_hdl, dma_addr_t *iova, size_t *len)
 		goto unlock_and_end;
 	}
 
-	iommu_cb_set.cb_info[idx].is_qdss_allocated = true;
+	iommu_cb_set.cb_info[idx].qdss.is_allocated = true;
 
-	*iova = iommu_cb_set.cb_info[idx].qdss_info.iova_start;
+	*iova = iommu_cb_set.cb_info[idx].qdss.info.iova_start;
 	*len = qdss_len;
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 
@@ -1804,7 +1791,7 @@ int cam_smmu_dealloc_qdss(int32_t smmu_hdl)
 		goto end;
 	}
 
-	if (!iommu_cb_set.cb_info[idx].qdss_support) {
+	if (!iommu_cb_set.cb_info[idx].support.qdss) {
 		CAM_ERR(CAM_SMMU,
 			"QDSS memory not supported for this SMMU handle");
 		rc = -EINVAL;
@@ -1812,15 +1799,15 @@ int cam_smmu_dealloc_qdss(int32_t smmu_hdl)
 	}
 
 	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
-	if (!iommu_cb_set.cb_info[idx].is_qdss_allocated) {
+	if (!iommu_cb_set.cb_info[idx].qdss.is_allocated) {
 		CAM_ERR(CAM_SMMU,
 			"Trying to deallocate qdss that is not allocated");
 		rc = -ENOMEM;
 		goto unlock_and_end;
 	}
 
-	qdss_len = iommu_cb_set.cb_info[idx].qdss_info.iova_len;
-	qdss_start = iommu_cb_set.cb_info[idx].qdss_info.iova_start;
+	qdss_len = iommu_cb_set.cb_info[idx].qdss.info.iova_len;
+	qdss_start = iommu_cb_set.cb_info[idx].qdss.info.iova_start;
 #if defined(CONFIG_ARCH_SM6150)
 	domain = iommu_cb_set.cb_info[idx].mapping->domain;
 #endif
@@ -1833,7 +1820,7 @@ int cam_smmu_dealloc_qdss(int32_t smmu_hdl)
 		rc = -EINVAL;
 	}
 
-	iommu_cb_set.cb_info[idx].is_qdss_allocated = false;
+	iommu_cb_set.cb_info[idx].qdss.is_allocated = false;
 
 unlock_and_end:
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
@@ -1875,40 +1862,40 @@ int cam_smmu_get_region_info(int32_t smmu_hdl,
 
 	switch (region_id) {
 	case CAM_SMMU_REGION_FIRMWARE:
-		if (!cb->firmware_support) {
+		if (!cb->support.fw) {
 			CAM_ERR(CAM_SMMU, "Firmware not supported");
 			mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 			return -ENODEV;
 		}
-		region_info->iova_start = cb->firmware_info.iova_start;
-		region_info->iova_len = cb->firmware_info.iova_len;
+		region_info->iova_start = cb->fw.info.iova_start;
+		region_info->iova_len = cb->fw.info.iova_len;
 		break;
 	case CAM_SMMU_REGION_SHARED:
-		if (!cb->shared_support) {
+		if (!cb->support.shared) {
 			CAM_ERR(CAM_SMMU, "Shared mem not supported");
 			mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 			return -ENODEV;
 		}
-		region_info->iova_start = cb->shared_info.iova_start;
-		region_info->iova_len = cb->shared_info.iova_len;
+		region_info->iova_start = cb->shared.info.iova_start;
+		region_info->iova_len = cb->shared.info.iova_len;
 		break;
 	case CAM_SMMU_REGION_IO:
-		if (!cb->io_support) {
+		if (!cb->support.io) {
 			CAM_ERR(CAM_SMMU, "IO memory not supported");
 			mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 			return -ENODEV;
 		}
-		region_info->iova_start = cb->io_info.iova_start;
-		region_info->iova_len = cb->io_info.iova_len;
+		region_info->iova_start = cb->io.info.iova_start;
+		region_info->iova_len = cb->io.info.iova_len;
 		break;
 	case CAM_SMMU_REGION_SECHEAP:
-		if (!cb->secheap_support) {
+		if (!cb->support.sheap) {
 			CAM_ERR(CAM_SMMU, "Secondary heap not supported");
 			mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 			return -ENODEV;
 		}
-		region_info->iova_start = cb->secheap_info.iova_start;
-		region_info->iova_len = cb->secheap_info.iova_len;
+		region_info->iova_start = cb->sheap.info.iova_start;
+		region_info->iova_len = cb->sheap.info.iova_len;
 		break;
 	default:
 		CAM_ERR(CAM_SMMU, "Invalid region id: %d for smmu hdl: %X",
@@ -1924,7 +1911,7 @@ int cam_smmu_get_region_info(int32_t smmu_hdl,
 int cam_smmu_reserve_sec_heap(int32_t smmu_hdl, struct dma_buf *buf,
 			      dma_addr_t *iova, size_t *request_len)
 {
-	struct secheap_buf_info *secheap_buf = NULL;
+	struct cam_cbank_sheap_desc *secheap_buf = NULL;
 	size_t size = 0;
 	uint32_t sec_heap_iova = 0;
 	size_t sec_heap_iova_len = 0;
@@ -1939,14 +1926,14 @@ int cam_smmu_reserve_sec_heap(int32_t smmu_hdl, struct dma_buf *buf,
 		return -EINVAL;
 	}
 
-	if (!iommu_cb_set.cb_info[idx].secheap_support) {
+	if (!iommu_cb_set.cb_info[idx].support.sheap) {
 		CAM_ERR(CAM_SMMU, "Secondary heap not supported");
 		return -EINVAL;
 	}
 
 	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
 
-	if (iommu_cb_set.cb_info[idx].is_secheap_allocated) {
+	if (iommu_cb_set.cb_info[idx].sheap.is_allocated) {
 		CAM_ERR(CAM_SMMU, "Trying to allocate secheap twice");
 		rc = -ENOMEM;
 		mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
@@ -1960,31 +1947,31 @@ int cam_smmu_reserve_sec_heap(int32_t smmu_hdl, struct dma_buf *buf,
 		goto err_out;
 	}
 
-	secheap_buf = &iommu_cb_set.cb_info[idx].secheap_buf;
-	secheap_buf->buf = buf;
-	secheap_buf->attach = dma_buf_attach(secheap_buf->buf,
+	secheap_buf = &iommu_cb_set.cb_info[idx].sheap;
+	secheap_buf->buf.dma_buf = buf;
+	secheap_buf->buf.attach = dma_buf_attach(secheap_buf->buf.dma_buf,
 		iommu_cb_set.cb_info[idx].dev);
-	if (IS_ERR_OR_NULL(secheap_buf->attach)) {
-		rc = PTR_ERR(secheap_buf->attach);
+	if (IS_ERR_OR_NULL(secheap_buf->buf.attach)) {
+		rc = PTR_ERR(secheap_buf->buf.attach);
 		CAM_ERR(CAM_SMMU, "Error: dma buf attach failed");
 		goto err_put;
 	}
 
-	secheap_buf->table = dma_buf_map_attachment(secheap_buf->attach,
+	secheap_buf->buf.table = dma_buf_map_attachment(secheap_buf->buf.attach,
 		DMA_BIDIRECTIONAL);
-	if (IS_ERR_OR_NULL(secheap_buf->table)) {
-		rc = PTR_ERR(secheap_buf->table);
+	if (IS_ERR_OR_NULL(secheap_buf->buf.table)) {
+		rc = PTR_ERR(secheap_buf->buf.table);
 		CAM_ERR(CAM_SMMU, "Error: dma buf map attachment failed");
 		goto err_detach;
 	}
 
-	sec_heap_iova = iommu_cb_set.cb_info[idx].secheap_info.iova_start;
-	sec_heap_iova_len = iommu_cb_set.cb_info[idx].secheap_info.iova_len;
+	sec_heap_iova = iommu_cb_set.cb_info[idx].sheap.info.iova_start;
+	sec_heap_iova_len = iommu_cb_set.cb_info[idx].sheap.info.iova_len;
 #if defined(CONFIG_ARCH_SM6150)
 	size = iommu_map_sg(iommu_cb_set.cb_info[idx].mapping->domain,
 		sec_heap_iova,
-		secheap_buf->table->sgl,
-		secheap_buf->table->nents,
+		secheap_buf->buf.table->sgl,
+		secheap_buf->buf.table->nents,
 		IOMMU_READ | IOMMU_WRITE);
 #endif
 	if (size != sec_heap_iova_len) {
@@ -1992,7 +1979,7 @@ int cam_smmu_reserve_sec_heap(int32_t smmu_hdl, struct dma_buf *buf,
 		goto err_unmap_sg;
 	}
 
-	iommu_cb_set.cb_info[idx].is_secheap_allocated = true;
+	iommu_cb_set.cb_info[idx].sheap.is_allocated = true;
 	*iova = (uint32_t)sec_heap_iova;
 	*request_len = sec_heap_iova_len;
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
@@ -2000,14 +1987,14 @@ int cam_smmu_reserve_sec_heap(int32_t smmu_hdl, struct dma_buf *buf,
 	return rc;
 
 err_unmap_sg:
-	dma_buf_unmap_attachment(secheap_buf->attach,
-		secheap_buf->table,
+	dma_buf_unmap_attachment(secheap_buf->buf.attach,
+		secheap_buf->buf.table,
 		DMA_BIDIRECTIONAL);
 err_detach:
-	dma_buf_detach(secheap_buf->buf,
-		secheap_buf->attach);
+	dma_buf_detach(secheap_buf->buf.dma_buf,
+		secheap_buf->buf.attach);
 err_put:
-	dma_buf_put(secheap_buf->buf);
+	dma_buf_put(secheap_buf->buf.dma_buf);
 err_out:
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 	return rc;
@@ -2019,7 +2006,7 @@ int cam_smmu_release_sec_heap(int32_t smmu_hdl)
 	size_t size = 0;
 	uint32_t sec_heap_iova = 0;
 	size_t sec_heap_iova_len = 0;
-	struct secheap_buf_info *secheap_buf = NULL;
+	struct cam_cbank_sheap_desc *sheap = NULL;
 
 	idx = GET_SMMU_TABLE_IDX(smmu_hdl);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
@@ -2029,21 +2016,21 @@ int cam_smmu_release_sec_heap(int32_t smmu_hdl)
 		return -EINVAL;
 	}
 
-	if (!iommu_cb_set.cb_info[idx].secheap_support) {
+	if (!iommu_cb_set.cb_info[idx].support.sheap) {
 		CAM_ERR(CAM_SMMU, "Secondary heap not supported");
 		return -EINVAL;
 	}
 	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
 
-	if (!iommu_cb_set.cb_info[idx].is_secheap_allocated) {
+	if (!iommu_cb_set.cb_info[idx].sheap.is_allocated) {
 		CAM_ERR(CAM_SMMU, "Trying to release secheap twice");
 		mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 		return -ENOMEM;
 	}
 
-	secheap_buf = &iommu_cb_set.cb_info[idx].secheap_buf;
-	sec_heap_iova = iommu_cb_set.cb_info[idx].secheap_info.iova_start;
-	sec_heap_iova_len = iommu_cb_set.cb_info[idx].secheap_info.iova_len;
+	sheap = &iommu_cb_set.cb_info[idx].sheap;
+	sec_heap_iova = iommu_cb_set.cb_info[idx].sheap.info.iova_start;
+	sec_heap_iova_len = iommu_cb_set.cb_info[idx].sheap.info.iova_len;
 
 #if defined(CONFIG_ARCH_SM6150)
 	size = iommu_unmap(iommu_cb_set.cb_info[idx].mapping->domain,
@@ -2056,11 +2043,11 @@ int cam_smmu_release_sec_heap(int32_t smmu_hdl)
 			sec_heap_iova_len);
 	}
 
-	dma_buf_unmap_attachment(secheap_buf->attach,
-		secheap_buf->table, DMA_BIDIRECTIONAL);
-	dma_buf_detach(secheap_buf->buf, secheap_buf->attach);
-	dma_buf_put(secheap_buf->buf);
-	iommu_cb_set.cb_info[idx].is_secheap_allocated = false;
+	dma_buf_unmap_attachment(sheap->buf.attach,
+		sheap->buf.table, DMA_BIDIRECTIONAL);
+	dma_buf_detach(sheap->buf.dma_buf, sheap->buf.attach);
+	dma_buf_put(sheap->buf.dma_buf);
+	iommu_cb_set.cb_info[idx].sheap.is_allocated = false;
 	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
 
 	return 0;
@@ -2462,7 +2449,7 @@ int cam_smmu_destroy_handle(int handle)
 		return -EINVAL;
 	}
 
-	if (!list_empty_careful(&iommu_cb_set.cb_info[idx].smmu_buf_list)) {
+	if (!list_empty_careful(&iommu_cb_set.cb_info[idx].buf_list)) {
 		CAM_ERR(CAM_SMMU, "UMD %s buffer list is not clean",
 			iommu_cb_set.cb_info[idx].name);
 		_smmu_print_user_list(idx);
@@ -2470,7 +2457,7 @@ int cam_smmu_destroy_handle(int handle)
 	}
 
 	if (!list_empty_careful(
-		&iommu_cb_set.cb_info[idx].smmu_buf_kernel_list)) {
+		&iommu_cb_set.cb_info[idx].kbuf_list)) {
 		CAM_ERR(CAM_SMMU, "KMD %s buffer list is not clean",
 			iommu_cb_set.cb_info[idx].name);
 		_smmu_print_kernel_list(idx);
