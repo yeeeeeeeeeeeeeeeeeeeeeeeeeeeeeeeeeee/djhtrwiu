@@ -50,6 +50,23 @@
       "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "245940dd_8be4795a",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-07-16T15:52:44Z",
+      "side": 1,
+      "message": "I\u0027m curious if this wants to become a fatal error, not just dev_err(). Or, otherwise, we probably need some sort of rollback/cleanup.",
+      "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
