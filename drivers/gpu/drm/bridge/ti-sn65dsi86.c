@@ -86,6 +86,9 @@
 #define SN_ML_TX_MODE_REG			0x96
 #define  ML_TX_MAIN_LINK_OFF			0
 #define  ML_TX_NORMAL_MODE			BIT(0)
+#define SN_PSR					0xC8
+#define  PSR_TRAIN				BIT(0)
+#define  PSR_EXIT_VIDEO				BIT(1)
 #define SN_AUX_CMD_STATUS_REG			0xF4
 #define  AUX_IRQ_STATUS_AUX_RPLY_TOUT		BIT(3)
 #define  AUX_IRQ_STATUS_AUX_SHORT		BIT(5)
@@ -106,6 +109,13 @@
 #define SN_NUM_GPIOS			4
 #define SN_GPIO_PHYSICAL_OFFSET		1
 
+#define SN_SDP					0x8000
+#define SN_PSR_ENTER_RETRIES			20
+#define SN_PSR_ENTER_STATUS_WAIT_TIMEOUT_MS	16
+#define SN_PSR_EXIT_WORK_DELAY_MS		16
+#define SN_PSR_EXIT_STATUS_WAIT_TIMEOUT_MS	10
+#define SN_PSR_EXIT_MAX_TRIES			50
+
 /**
  * struct ti_sn_bridge - Platform data for ti-sn65dsi86 driver.
  * @dev:          Pointer to our device.
@@ -119,10 +129,14 @@
  * @refclk:       Our reference clock.
  * @panel:        Our panel.
  * @enable_gpio:  The GPIO we toggle to enable the bridge.
+ * @suspend_gpio: The GPIO we toggle to suspend the bridge during PSR.
  * @supplies:     Data for bulk enabling/disabling our regulators.
  * @dp_lanes:     Count of dp_lanes we're using.
  * @ln_assign:    Value to program to the LN_ASSIGN register.
  * @ln_polrs:     Value for the 4-bit LN_POLRS field of SN_ENH_FRAME_REG.
+ * @psr_enabled:  True if panel supports PSR and it's been initialized
+ * @psr_active:   True if the panel is currently refreshing itself
+ * @psr_work:     Delayed work struct to take the panel out of PSR
  *
  * @gchip:        If we expose our GPIOs, this is used.
  * @gchip_output: A cache of whether we've set GPIOs to output.  This
@@ -146,10 +160,14 @@ struct ti_sn_bridge {
 	struct clk			*refclk;
 	struct drm_panel		*panel;
 	struct gpio_desc		*enable_gpio;
+	struct gpio_desc		*suspend_gpio;
 	struct regulator_bulk_data	supplies[SN_REGULATOR_SUPPLY_NUM];
 	int				dp_lanes;
 	u8				ln_assign;
 	u8				ln_polrs;
+	bool				psr_enabled;
+	bool				psr_active;
+	struct delayed_work		psr_work;
 
 #if defined(CONFIG_OF_GPIO)
 	struct gpio_chip		gchip;
@@ -406,10 +424,193 @@ err_dsi_host:
 	return ret;
 }
 
+static void ti_sn_output_psr_errors(struct ti_sn_bridge *pdata)
+{
+	struct drm_device *dev = pdata->bridge.dev;
+	u8 psr_status, err_status, esi, debug[2];
+	u32 ti_sn_mode;
+
+	regmap_read(pdata->regmap, SN_ML_TX_MODE_REG, &ti_sn_mode);
+	drm_dp_dpcd_readb(&pdata->aux, DP_PSR_STATUS, &psr_status);
+	drm_dp_dpcd_readb(&pdata->aux, DP_PSR_ERROR_STATUS, &err_status);
+	drm_dp_dpcd_readb(&pdata->aux, DP_PSR_ESI, &esi);
+	drm_dp_dpcd_readb(&pdata->aux, DP_SYNCHRONIZATION_LATENCY_IN_SINK, &debug[0]);
+	drm_dp_dpcd_readb(&pdata->aux, DP_LAST_RECEIVED_PSR_SDP, &debug[1]);
+	drm_err(dev,"sn_mode=%04x psr=%02x err=%02x esi=%02x latency=%02x last_sdp=%02x\n",
+		ti_sn_mode, psr_status, err_status, esi, debug[0], debug[1]);
+}
+
+static ssize_t ti_sn_bridge_get_psr_status(struct ti_sn_bridge *pdata)
+{
+	struct drm_device *dev = pdata->bridge.dev;
+	ssize_t ret;
+	u8 status;
+
+	ret = drm_dp_dpcd_readb(&pdata->aux, DP_PSR_STATUS, &status);
+	if (ret < 0) {
+		drm_err(dev, "PSR_STATUS read failed (%zd)", ret);
+		return ret;
+	} else if (ret != 1) {
+		drm_err(dev, "PSR_STATUS unexpected result (%zd)", ret);
+		return -EIO;
+	}
+	return status;
+}
+
+struct ti_sn_bridge_sdp {
+	u16 addr;
+	struct dp_sdp sdp;
+} __packed;
+
+static size_t ti_sn_bridge_build_psr_sdp(struct ti_sn_bridge_sdp *psr_sdp,
+					 bool enter_psr)
+{
+	/*
+	 * Secondary Data Packets (SDP) are wrapped in a DSI generic long write
+	 * to the bridge.
+	 *
+	 * The bridge uses the first 2 bytes of the long write as an ADDR field
+	 * which either refers to a register offset for bridge configuration
+	 * (CFR) or if the most-significant bit is 1, it tells the bridge to
+	 * treat the payload as an SDP and forward it to the panel.
+	 *
+	 * The SDP is encoded as follows (from SN65DSI86 datasheet, pg 38):
+	 *    1. 4 Bytes of Header (HB0 through HB3)
+	 *    2. 4 Bytes of Header parity (PB0 through PB3)
+	 *    3. 8 Bytes of Data (DB0 through DB7)
+	 *    4. 2 Bytes of Data parity (PB4 and PB5)
+	 */
+	psr_sdp->addr = SN_SDP;
+
+	/* SDP header as specified in eDP spec 1.3, section 3.5, table 3-9 */
+	psr_sdp->sdp.sdp_header.HB0 = 0;			/* SDP ID */
+	psr_sdp->sdp.sdp_header.HB1 = DP_SDP_VSC;		/* SDP Type */
+	psr_sdp->sdp.sdp_header.HB2 = 2; 			/* Revision number */
+	psr_sdp->sdp.sdp_header.HB3 = 8; 			/* Number valid bytes */
+
+	/* Parity bytes (PB0->PB3) accounting for the header bytes HB0-HB3 */
+	psr_sdp->sdp.db[0] = 0x10;
+	psr_sdp->sdp.db[1] = 0x06;
+	psr_sdp->sdp.db[2] = 0x5E;
+	psr_sdp->sdp.db[3] = 0xCD;
+
+	/* Data bytes (DB0-DB7) as specified in eDP spec 1.3, section 3.5, table 3-11 */
+	psr_sdp->sdp.db[4] = 0; 				/* No stereo information */
+	if (enter_psr)
+		psr_sdp->sdp.db[5] = EDP_VSC_PSR_STATE_ACTIVE;	/* PSR Active */
+	else
+		psr_sdp->sdp.db[5] = 0;				/* PSR Inactive */
+	psr_sdp->sdp.db[6] = 0;					/* R/Cr CRC */
+	psr_sdp->sdp.db[7] = 0;					/* G/Y CRC */
+	psr_sdp->sdp.db[8] = 0;					/* B/Cb CRC */
+	psr_sdp->sdp.db[9] = 0;					/* Reserved */
+	psr_sdp->sdp.db[10] = 0;				/* Padding for TI SN */
+	psr_sdp->sdp.db[11] = 0;				/* Padding for TI SN */
+
+	/* Parity bytes (PB4->PB5) accounting for the data bytes DB0-DB7 */
+	if (enter_psr) {
+		psr_sdp->sdp.db[12] = 0x06;
+		psr_sdp->sdp.db[13] = 0x70;
+	} else {
+		psr_sdp->sdp.db[12] = 0x0;
+		psr_sdp->sdp.db[13] = 0x0;
+	}
+
+	/*
+	 * Return value is the number of bytes to send in the generic write
+	 * operation.
+	 * 	- 2 bytes for the ADDR
+	 * 	- 4 bytes for the header (HB0-HB3)
+	 * 	- 4 bytes for header parity (PB0-PB3)
+	 * 	- 8 bytes for data bytes (DB0-DB7)
+	 * 	- 2 bytes for data parity (PB4-PB5)
+	 */
+	return sizeof(psr_sdp->addr) + sizeof(psr_sdp->sdp.sdp_header) + 14;
+}
+
+static int ti_sn_bridge_enter_psr(struct ti_sn_bridge *pdata)
+{
+	struct drm_device *dev = pdata->bridge.dev;
+	struct ti_sn_bridge_sdp psr_sdp;
+	size_t sdp_size;
+	ssize_t tx_ret;
+	int ret, i;
+
+	sdp_size = ti_sn_bridge_build_psr_sdp(&psr_sdp, true);
+
+	for (i = 0; i < SN_PSR_ENTER_RETRIES; i++) {
+		tx_ret = mipi_dsi_generic_write(pdata->dsi, &psr_sdp, sdp_size);
+		if (tx_ret < 0) {
+			drm_err(dev, "Writing PSR SDP failed (%zd)\n", tx_ret);
+			return tx_ret;
+		}
+
+		ret = readx_poll_timeout(ti_sn_bridge_get_psr_status, pdata,
+					 tx_ret, tx_ret == DP_PSR_SINK_ACTIVE_RFB, 100,
+					 SN_PSR_ENTER_STATUS_WAIT_TIMEOUT_MS * 1000);
+		if (!ret)
+			break;
+	}
+	if (ret) {
+		drm_err(dev, "Failed to apply PSR %d\n", ret);
+		ti_sn_output_psr_errors(pdata);
+		return ret;
+	}
+
+	regmap_update_bits(pdata->regmap, SN_ENH_FRAME_REG, VSTREAM_ENABLE, 0);
+	regmap_write(pdata->regmap, SN_ML_TX_MODE_REG, 0);
+
+	return 0;
+}
+
+static bool ti_sn_bridge_enter_psr_commit(struct ti_sn_bridge *pdata,
+					  struct drm_bridge_state *old_bridge_state)
+{
+	struct drm_atomic_state *state = old_bridge_state->base.state;
+	struct drm_connector *connector = &pdata->connector;
+	struct drm_connector_state *conn_state;
+	struct drm_crtc_state *crtc_state;
+
+	conn_state = drm_atomic_get_new_connector_state(state, connector);
+	if (unlikely(WARN_ON(!conn_state)) || !conn_state->crtc)
+		return false;
+
+	crtc_state = drm_atomic_get_new_crtc_state(state, conn_state->crtc);
+	if (unlikely(WARN_ON(!crtc_state)))
+		return false;
+
+	return crtc_state->self_refresh_active;
+}
+
 static void ti_sn_bridge_atomic_disable(struct drm_bridge *bridge,
 				struct drm_bridge_state *old_bridge_state)
 {
 	struct ti_sn_bridge *pdata = bridge_to_ti_sn_bridge(bridge);
+	int ret;
+
+	/*
+	 * Ensures there aren't any transitions while we're enabling psr. The
+	 * mode config locks guarantee we won't schedule the worker until the
+	 * bridge is fully disabled/in psr so we don't need further locking
+	 */
+	cancel_delayed_work_sync(&pdata->psr_work);
+
+	if (ti_sn_bridge_enter_psr_commit(pdata, old_bridge_state)) {
+		/*
+		 * If the psr exit worker was canceled without completing, PSR
+		 * will still be active. So no work to do, just exit.
+		 */
+		if (pdata->psr_active)
+			return;
+
+		ret = ti_sn_bridge_enter_psr(pdata);
+		if (ret)
+			drm_err(bridge->dev, "PSR entry failed, expect artifacts\n");
+
+		return;
+	}
+
+	pdata->psr_enabled = false;
 
 	drm_panel_disable(pdata->panel);
 
@@ -618,6 +819,61 @@ static void ti_sn_bridge_read_valid_rates(struct ti_sn_bridge *pdata,
 	}
 }
 
+static int ti_sn_bridge_initialize_psr(struct ti_sn_bridge *pdata)
+{
+	struct drm_device *dev = pdata->bridge.dev;
+	int ret;
+	u8 val;
+
+	pdata->psr_enabled = false;
+
+	ret = drm_dp_dpcd_readb(&pdata->aux, DP_EDP_DPCD_REV, &val);
+	if (ret != 1) {
+		drm_err(dev, "Can't read eDP rev (%d)\n", ret);
+		return ret;
+	}
+	if (val < DP_EDP_13) {
+		drm_dbg_kms(dev, "eDP version (0x%02x) doesn't support PSR\n",
+			    val);
+		return 0;
+	}
+
+	ret = drm_dp_dpcd_readb(&pdata->aux, DP_PSR_SUPPORT, &val);
+	if (ret != 1) {
+		drm_err(dev, "Can't read PSR support (%d)\n", ret);
+		return ret;
+	}
+	if (!(val & DP_PSR_IS_SUPPORTED)) {
+		drm_dbg_kms(dev, "PSR is not supported (0x%02x)\n", val);
+		return 0;
+	}
+
+	ret = drm_dp_dpcd_readb(&pdata->aux, DP_PSR_CAPS, &val);
+	if (ret != 1) {
+		drm_err(dev, "Can't read PSR capabilities (%d)\n", ret);
+		return ret;
+	}
+
+	/*
+	 * Options here are to come out of suspend with:
+	 *  - video enabled (PSR_EXIT_VIDEO)
+	 *  - in training mode (PSR_TRAIN)
+	 *
+	 * I haven't observed any difference playing around with this, so keep it
+	 * empty and do training/video enable manually.
+	 */
+	regmap_write(pdata->regmap, SN_PSR, 0);
+
+	ret = drm_dp_dpcd_writeb(&pdata->aux, DP_PSR_EN_CFG, DP_PSR_ENABLE);
+	if (ret != 1) {
+		drm_err(dev, "Write PSR_EN_CFG failed (%d)\n", ret);
+		return ret;
+	}
+
+	pdata->psr_enabled = true;
+	return 0;
+}
+
 static void ti_sn_bridge_set_video_timings(struct ti_sn_bridge *pdata)
 {
 	struct drm_display_mode *mode =
@@ -714,16 +970,104 @@ exit:
 	return ret;
 }
 
+static void ti_sn_bridge_exit_psr_work(struct work_struct *work)
+{
+	struct ti_sn_bridge *pdata = container_of(work, struct ti_sn_bridge,
+						  psr_work.work);
+	struct drm_device *dev = pdata->bridge.dev;
+	struct ti_sn_bridge_sdp psr_sdp;
+	size_t sdp_size;
+	ssize_t tx_ret;
+	int ret = 0, i;
+
+	/*
+	 * We don't need any locking here since this work can only be scheduled
+	 * under the mode config lock, and we flush this work in .disable to
+	 * ensure that it's not running when psr is not enabled.
+	 */
+
+	sdp_size = ti_sn_bridge_build_psr_sdp(&psr_sdp, false);
+
+	regmap_update_bits(pdata->regmap, SN_ENH_FRAME_REG, VSTREAM_ENABLE,
+		VSTREAM_ENABLE);
+
+	for (i = 0; i < SN_PSR_EXIT_MAX_TRIES; i++) {
+		tx_ret = mipi_dsi_generic_write(pdata->dsi, &psr_sdp, sdp_size);
+		if (tx_ret < 0) {
+			drm_err(dev, "Writing PSR SDP failed (%zd)\n", tx_ret);
+			return;
+		}
+
+		ret = readx_poll_timeout(ti_sn_bridge_get_psr_status, pdata,
+					 tx_ret, tx_ret == 0, 1000, SN_PSR_EXIT_STATUS_WAIT_TIMEOUT_MS * 1000);
+		if (!ret)
+			break;
+	}
+	if (ret) {
+		drm_err(dev, "Failed to exit PSR ret=%d\n", ret);
+		ti_sn_output_psr_errors(pdata);
+		return;
+	}
+
+	pdata->psr_active = false;
+}
+
+static int ti_sn_do_link_training(struct ti_sn_bridge *pdata)
+{
+	bool rate_valid[ARRAY_SIZE(ti_sn_bridge_dp_rate_lut)] = { };
+	const char *last_err_str = "No supported DP rate";
+	int dp_rate_idx;
+	int ret;
+
+	ti_sn_bridge_read_valid_rates(pdata, rate_valid);
+
+	/* Train until we run out of rates */
+	for (dp_rate_idx = ti_sn_bridge_calc_min_dp_rate_idx(pdata);
+	dp_rate_idx < ARRAY_SIZE(ti_sn_bridge_dp_rate_lut);
+	dp_rate_idx++) {
+		if (!rate_valid[dp_rate_idx])
+			continue;
+
+		ret = ti_sn_link_training(pdata, dp_rate_idx, &last_err_str);
+		if (!ret)
+			break;
+	}
+	if (ret)
+		DRM_DEV_ERROR(pdata->dev, "%s (%d)\n", last_err_str, ret);
+	return ret;
+}
+
+static bool ti_sn_bridge_exit_psr_commit(struct ti_sn_bridge *pdata,
+					 struct drm_bridge_state *old_bridge_state)
+{
+	struct drm_atomic_state *state = old_bridge_state->base.state;
+	struct drm_connector *connector = &pdata->connector;
+	struct drm_connector_state *conn_state;
+	struct drm_crtc_state *crtc_state;
+
+	conn_state = drm_atomic_get_new_connector_state(state, connector);
+	if (unlikely(WARN_ON(!conn_state)) || !conn_state->crtc)
+		return false;
+
+	crtc_state = drm_atomic_get_old_crtc_state(state, conn_state->crtc);
+
+	return crtc_state && crtc_state->self_refresh_active;
+}
+
 static void ti_sn_bridge_atomic_enable(struct drm_bridge *bridge,
 				struct drm_bridge_state *old_bridge_state)
 {
 	struct ti_sn_bridge *pdata = bridge_to_ti_sn_bridge(bridge);
-	bool rate_valid[ARRAY_SIZE(ti_sn_bridge_dp_rate_lut)] = { };
-	const char *last_err_str = "No supported DP rate";
-	int dp_rate_idx;
 	unsigned int val;
 	int ret = -EINVAL;
 	int max_dp_lanes;
+
+	if (ti_sn_bridge_exit_psr_commit(pdata, old_bridge_state)) {
+		ti_sn_do_link_training(pdata);
+		schedule_delayed_work(&pdata->psr_work,
+				      msecs_to_jiffies(SN_PSR_EXIT_WORK_DELAY_MS));
+		return;
+	}
 
 	max_dp_lanes = ti_sn_get_max_lanes(pdata);
 	pdata->dp_lanes = min(pdata->dp_lanes, max_dp_lanes);
@@ -758,23 +1102,9 @@ static void ti_sn_bridge_atomic_enable(struct drm_bridge *bridge,
 	regmap_update_bits(pdata->regmap, SN_SSC_CONFIG_REG, DP_NUM_LANES_MASK,
 			   val);
 
-	ti_sn_bridge_read_valid_rates(pdata, rate_valid);
-
-	/* Train until we run out of rates */
-	for (dp_rate_idx = ti_sn_bridge_calc_min_dp_rate_idx(pdata);
-	     dp_rate_idx < ARRAY_SIZE(ti_sn_bridge_dp_rate_lut);
-	     dp_rate_idx++) {
-		if (!rate_valid[dp_rate_idx])
-			continue;
-
-		ret = ti_sn_link_training(pdata, dp_rate_idx, &last_err_str);
-		if (!ret)
-			break;
-	}
-	if (ret) {
-		DRM_DEV_ERROR(pdata->dev, "%s (%d)\n", last_err_str, ret);
+	ret = ti_sn_do_link_training(pdata);
+	if (ret)
 		return;
-	}
 
 	/* config video parameters */
 	ti_sn_bridge_set_video_timings(pdata);
@@ -784,17 +1114,67 @@ static void ti_sn_bridge_atomic_enable(struct drm_bridge *bridge,
 			   VSTREAM_ENABLE);
 
 	drm_panel_enable(pdata->panel);
+
+	ret = ti_sn_bridge_initialize_psr(pdata);
+	if (ret) {
+		DRM_DEV_ERROR(pdata->dev, "probe psr caps failed (%d), skip\n",
+			ret);
+		ret = 0;
+	}
+}
+
+static unsigned long ti_sn_bridge_get_refclk_ns(struct ti_sn_bridge *pdata)
+{
+	if (!pdata->refclk)
+		return 84; /* Using max t(refclk) from datasheet */
+
+	return DIV_ROUND_UP(1000 * 1000 * 1000, clk_get_rate(pdata->refclk));
 }
 
 static void ti_sn_bridge_atomic_pre_enable(struct drm_bridge *bridge,
 				struct drm_bridge_state *old_bridge_state)
 {
 	struct ti_sn_bridge *pdata = bridge_to_ti_sn_bridge(bridge);
+	int ret;
+
+	if (ti_sn_bridge_exit_psr_commit(pdata, old_bridge_state)) {
+		unsigned long td6_us;
+
+		if (pdata->refclk)
+			clk_prepare_enable(pdata->refclk);
+
+		/* SUSPEND timing td4 (100 ns) */
+		usleep_range(1, 10);
+
+		ret = drm_dp_dpcd_writeb(&pdata->aux, DP_SET_POWER,
+					 DP_SET_POWER_D0);
+		if (ret != 1)
+			drm_err(bridge->dev, "Failed to set power->D0 ret=%d\n",
+				ret);
+
+		if (pdata->suspend_gpio)
+			gpiod_set_value(pdata->suspend_gpio, 0);
+
+		/* SUSPEND timing td6 (20 + (1155 * t(refclk)) us) */
+		td6_us = 20 + ((1155 * ti_sn_bridge_get_refclk_ns(pdata)) / 1000);
+		usleep_range(td6_us, td6_us + 5);
+		return;
+	}
 
 	pm_runtime_get_sync(pdata->dev);
 
 	/* configure bridge ref_clk */
 	ti_sn_bridge_set_refclk_freq(pdata);
+
+	if (pdata->suspend_gpio)
+		gpiod_set_value(pdata->suspend_gpio, 0);
+
+	/* TODO: Do this the right way... */
+	ret = regmap_update_bits(pdata->regmap, SN_GPIO_CTRL_REG, SN_GPIO_MUX_MASK, 0x10);
+	if (ret) {
+		DRM_ERROR("failed to configure SUSPEND gpio\n");
+		return;
+	}
 
 	/*
 	 * HPD on this bridge chip is a bit useless.  This is an eDP bridge
@@ -823,14 +1203,50 @@ static void ti_sn_bridge_atomic_post_disable(struct drm_bridge *bridge,
 {
 	struct ti_sn_bridge *pdata = bridge_to_ti_sn_bridge(bridge);
 
+	if (ti_sn_bridge_enter_psr_commit(pdata, old_bridge_state)) {
+		unsigned long refclk_ns = ti_sn_bridge_get_refclk_ns(pdata);
+		unsigned long td_us;
+
+		if (pdata->psr_active)
+			return;
+
+		/* SUSPEND timing td1 (200ns) and td2 (2*t(refclk) */
+		td_us = DIV_ROUND_UP(200 + 2 * refclk_ns, 1000);
+		usleep_range(td_us, td_us + 5);
+		if (pdata->suspend_gpio)
+			gpiod_set_value(pdata->suspend_gpio, 1);
+
+		/* SUSPEND timing td3 (4*t(refclk) */
+		td_us = DIV_ROUND_UP(4 * refclk_ns, 1000);
+		usleep_range(td_us, td_us + 5);
+		if (pdata->refclk)
+			clk_disable_unprepare(pdata->refclk);
+
+		pdata->psr_active = true;
+		return;
+	}
+
 	if (pdata->refclk)
 		clk_disable_unprepare(pdata->refclk);
 
 	pm_runtime_put_sync(pdata->dev);
 }
 
+static int ti_sn_bridge_atomic_check(struct drm_bridge *bridge,
+				     struct drm_bridge_state *bridge_state,
+				     struct drm_crtc_state *crtc_state,
+				     struct drm_connector_state *conn_state)
+{
+	struct ti_sn_bridge *pdata = bridge_to_ti_sn_bridge(bridge);
+
+	conn_state->self_refresh_aware = pdata->psr_enabled;
+
+	return 0;
+}
+
 static const struct drm_bridge_funcs ti_sn_bridge_funcs = {
 	.attach = ti_sn_bridge_attach,
+	.atomic_check = ti_sn_bridge_atomic_check,
 	.atomic_pre_enable = ti_sn_bridge_atomic_pre_enable,
 	.atomic_enable = ti_sn_bridge_atomic_enable,
 	.atomic_disable = ti_sn_bridge_atomic_disable,
@@ -1208,6 +1624,15 @@ static int ti_sn_bridge_probe(struct i2c_client *client,
 		return ret;
 	}
 
+	pdata->suspend_gpio = devm_gpiod_get(pdata->dev, "suspend",
+					     GPIOD_OUT_LOW);
+	if (IS_ERR(pdata->suspend_gpio)) {
+		pdata->suspend_gpio = NULL;
+		DRM_ERROR("failed to get suspend gpio from DT\n");
+		//ret = PTR_ERR(pdata->suspend_gpio);
+		//return ret;
+	}
+
 	ti_sn_bridge_parse_lanes(pdata, client->dev.of_node);
 
 	ret = ti_sn_bridge_parse_regulators(pdata);
@@ -1248,6 +1673,9 @@ static int ti_sn_bridge_probe(struct i2c_client *client,
 	pdata->bridge.of_node = client->dev.of_node;
 
 	drm_bridge_add(&pdata->bridge);
+
+	pdata->psr_active = false;
+	INIT_DELAYED_WORK(&pdata->psr_work, ti_sn_bridge_exit_psr_work);
 
 	ti_sn_debugfs_init(pdata);
 
