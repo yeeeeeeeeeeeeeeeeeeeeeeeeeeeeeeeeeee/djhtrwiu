@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2e5e8141_b711b513",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1240222
+      },
+      "writtenOn": "2020-07-17T08:36:26Z",
+      "side": 1,
+      "message": "nvm_buffer will be moved before devm_nvmem_register",
+      "parentUuid": "c972f0ba_e28174ba",
+      "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7cb6940c_9b6efa86",
         "filename": "drivers/media/i2c/ov2740.c",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24ec097e_7992aeec",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1240222
+      },
+      "writtenOn": "2020-07-17T08:36:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cb6940c_9b6efa86",
+      "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "886fd4e1_59ac9212",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1240222
+      },
+      "writtenOn": "2020-07-17T08:36:26Z",
+      "side": 1,
+      "message": "will call unregister nvm device",
+      "parentUuid": "cf504b51_73a24b0a",
+      "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "245940dd_8be4795a",
         "filename": "drivers/media/i2c/ov2740.c",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2020-07-16T15:52:44Z",
       "side": 1,
       "message": "I\u0027m curious if this wants to become a fatal error, not just dev_err(). Or, otherwise, we probably need some sort of rollback/cleanup.",
+      "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6753fb6b_270850e6",
+        "filename": "drivers/media/i2c/ov2740.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1110,
+      "author": {
+        "id": 1240222
+      },
+      "writtenOn": "2020-07-17T08:36:26Z",
+      "side": 1,
+      "message": "Registering nvm device shouldn\u0027t be a fatal error, for ov2740 sensor still can be used.",
+      "parentUuid": "245940dd_8be4795a",
       "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
