@@ -1402,7 +1402,7 @@
 			assigned-clock-parents = <&topckgen CLK_TOP_VCODECPLL_370P5>,
 						 <&topckgen CLK_TOP_UNIVPLL_D2>,
 						 <&topckgen CLK_TOP_VCODECPLL>;
-			assigned-clock-rates = <0>, <0>, <0>, <1482000000>, <800000000>;
+			assigned-clock-rates = <0>, <0>, <0>, <1104000000>, <800000000>;
 		};
 
 		larb1: larb@16010000 {
