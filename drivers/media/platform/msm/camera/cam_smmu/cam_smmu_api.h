@@ -250,19 +250,6 @@ int cam_smmu_get_iova(int handle, int dma_fd,
 	dma_addr_t *paddr_ptr, size_t *len_ptr);
 
 /**
- * @brief Maps memory from an buf fd into IOVA space
- *
- * @param handle: SMMU handle identifying the secure context bank to map to
- * @param dma_fd: buf fd of memory to map to
- * @param paddr_ptr: Pointer IOVA address that will be returned
- * @param len_ptr: Length of memory mapped
- *
- * @return Status of operation. Negative in case of error. Zero otherwise.
- */
-int cam_smmu_get_stage2_iova(int handle, int dma_fd,
-	dma_addr_t *paddr_ptr, size_t *len_ptr);
-
-/**
  * @brief Unmaps memory from context bank
  *
  * @param handle: SMMU handle identifying the context bank
@@ -270,32 +257,7 @@ int cam_smmu_get_stage2_iova(int handle, int dma_fd,
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_smmu_put_iova(int handle, int dma_fd);
-
-/**
- * @brief Maps secure memory for SMMU handle
- *
- * @param handle: SMMU handle identifying secure context bank
- * @param dma_fd: buf fd to map securely
- * @param dir: DMA Direction for the mapping
- * @param dma_addr: Returned IOVA address after mapping
- * @param len_ptr: Length of memory mapped
- *
- * @return Status of operation. Negative in case of error. Zero otherwise.
- */
-int cam_smmu_map_stage2_iova(int handle,
-	int dma_fd, enum dma_data_direction dir, dma_addr_t *dma_addr,
-	size_t *len_ptr);
-
-/**
- * @brief Unmaps secure memopry for SMMU handle
- *
- * @param handle: SMMU handle identifying secure context bank
- * @param dma_fd: buf fd to unmap
- *
- * @return Status of operation. Negative in case of error. Zero otherwise.
- */
-int cam_smmu_unmap_stage2_iova(int handle, int dma_fd);
+int cam_smmu_put_iova(int handle, int ion_fd);
 
 /**
  * @brief Allocates firmware for context bank
