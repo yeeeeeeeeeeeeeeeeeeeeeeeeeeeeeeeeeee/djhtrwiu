@@ -97,7 +97,7 @@ int cam_smmu_ops(int handle, enum cam_smmu_ops_param op);
  * @brief	: Maps user space IOVA for calling driver
  *
  * @param handle: Handle to identify the CAM SMMU client (VFE, CPP, FD etc.)
- * @param ion_fd: ION handle identifying the memory buffer.
+ * @param dma_fd: buf handle identifying the memory buffer.
  * @dir		: Mapping direction: which will traslate toDMA_BIDIRECTIONAL,
  *		  DMA_TO_DEVICE or DMA_FROM_DEVICE
  * @dma_addr	: Pointer to physical address where mapped address will be
@@ -108,7 +108,7 @@ int cam_smmu_ops(int handle, enum cam_smmu_ops_param op);
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
 int cam_smmu_map_user_iova(int handle,
-	int ion_fd, enum dma_data_direction dir,
+	int dma_fd, enum dma_data_direction dir,
 	dma_addr_t *dma_addr, size_t *len_ptr,
 	enum cam_smmu_region_id region_id);
 
@@ -135,12 +135,12 @@ int cam_smmu_map_kernel_iova(int handle,
  * @brief	: Unmaps user space IOVA for calling driver
  *
  * @param handle: Handle to identify the CAMSMMU client (VFE, CPP, FD etc.)
- * @param ion_fd: ION handle identifying the memory buffer.
+ * @param dma_fd: buf handle identifying the memory buffer.
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
 int cam_smmu_unmap_user_iova(int handle,
-	int ion_fd, enum cam_smmu_region_id region_id);
+	int dma_fd, enum cam_smmu_region_id region_id);
 
 /**
  * @brief	: Unmaps kernel IOVA for calling driver
@@ -237,46 +237,46 @@ void cam_smmu_set_client_page_fault_handler(int handle,
 void cam_smmu_unset_client_page_fault_handler(int handle, void *token);
 
 /**
- * @brief Maps memory from an ION fd into IOVA space
+ * @brief Maps memory from an buf fd into IOVA space
  *
  * @param handle: SMMU handle identifying the context bank to map to
- * @param ion_fd: ION fd of memory to map to
+ * @param dma_fd: buf fd of memory to map to
  * @param paddr_ptr: Pointer IOVA address that will be returned
  * @param len_ptr: Length of memory mapped
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_smmu_get_iova(int handle, int ion_fd,
+int cam_smmu_get_iova(int handle, int dma_fd,
 	dma_addr_t *paddr_ptr, size_t *len_ptr);
 
 /**
- * @brief Maps memory from an ION fd into IOVA space
+ * @brief Maps memory from an buf fd into IOVA space
  *
  * @param handle: SMMU handle identifying the secure context bank to map to
- * @param ion_fd: ION fd of memory to map to
+ * @param dma_fd: buf fd of memory to map to
  * @param paddr_ptr: Pointer IOVA address that will be returned
  * @param len_ptr: Length of memory mapped
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_smmu_get_stage2_iova(int handle, int ion_fd,
+int cam_smmu_get_stage2_iova(int handle, int dma_fd,
 	dma_addr_t *paddr_ptr, size_t *len_ptr);
 
 /**
  * @brief Unmaps memory from context bank
  *
  * @param handle: SMMU handle identifying the context bank
- * @param ion_fd: ION fd of memory to unmap
+ * @param dma_fd: buf fd of memory to unmap
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_smmu_put_iova(int handle, int ion_fd);
+int cam_smmu_put_iova(int handle, int dma_fd);
 
 /**
  * @brief Maps secure memory for SMMU handle
  *
  * @param handle: SMMU handle identifying secure context bank
- * @param ion_fd: ION fd to map securely
+ * @param dma_fd: buf fd to map securely
  * @param dir: DMA Direction for the mapping
  * @param dma_addr: Returned IOVA address after mapping
  * @param len_ptr: Length of memory mapped
@@ -284,18 +284,18 @@ int cam_smmu_put_iova(int handle, int ion_fd);
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
 int cam_smmu_map_stage2_iova(int handle,
-	int ion_fd, enum dma_data_direction dir, dma_addr_t *dma_addr,
+	int dma_fd, enum dma_data_direction dir, dma_addr_t *dma_addr,
 	size_t *len_ptr);
 
 /**
  * @brief Unmaps secure memopry for SMMU handle
  *
  * @param handle: SMMU handle identifying secure context bank
- * @param ion_fd: ION fd to unmap
+ * @param dma_fd: buf fd to unmap
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_smmu_unmap_stage2_iova(int handle, int ion_fd);
+int cam_smmu_unmap_stage2_iova(int handle, int dma_fd);
 
 /**
  * @brief Allocates firmware for context bank
