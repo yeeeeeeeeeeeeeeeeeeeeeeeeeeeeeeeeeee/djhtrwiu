@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "09da621c_2e6fbdb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1240222
+      },
+      "writtenOn": "2020-07-20T08:51:36Z",
+      "side": 1,
+      "message": "Comments have been addressed in patch https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2306934, please help to review, thanks.",
+      "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c972f0ba_e28174ba",
         "filename": "drivers/media/i2c/ov2740.c",
         "patchSetId": 4
