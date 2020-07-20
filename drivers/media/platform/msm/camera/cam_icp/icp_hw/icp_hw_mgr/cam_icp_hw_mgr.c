@@ -5498,12 +5498,6 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 		goto icp_attach_failed;
 	}
 
-	rc = cam_smmu_get_handle("cam-secure", &icp_hw_mgr.iommu_sec_hdl);
-	if (rc) {
-		CAM_ERR(CAM_ICP, "get secure mmu handle failed: %d", rc);
-		goto secure_hdl_failed;
-	}
-
 	rc = cam_icp_mgr_create_wq();
 	if (rc)
 		goto icp_wq_create_failed;
@@ -5515,9 +5509,6 @@ int cam_icp_hw_mgr_init(struct device_node *of_node, uint64_t *hw_mgr_hdl,
 	return rc;
 
 icp_wq_create_failed:
-	cam_smmu_destroy_handle(icp_hw_mgr.iommu_sec_hdl);
-	icp_hw_mgr.iommu_sec_hdl = -1;
-secure_hdl_failed:
 	cam_smmu_ops(icp_hw_mgr.iommu_hdl, CAM_SMMU_DETACH);
 icp_attach_failed:
 	cam_smmu_destroy_handle(icp_hw_mgr.iommu_hdl);
