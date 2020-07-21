@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "639d6091_868b3a5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-07-21T02:00:24Z",
+      "side": 1,
+      "message": "Looks good to me. Can we land the fixup patch upstream?",
+      "parentUuid": "09da621c_2e6fbdb6",
+      "revId": "41cd3b675a6ad77c4d6f9db9c290d6ee8678e46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c972f0ba_e28174ba",
         "filename": "drivers/media/i2c/ov2740.c",
         "patchSetId": 4
