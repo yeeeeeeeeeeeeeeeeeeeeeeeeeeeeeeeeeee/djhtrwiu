@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ae6a8263_298fb9e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-07-21T21:25:58Z",
+      "side": 1,
+      "message": "Not a real review. Rubber-stamping.",
+      "revId": "c27023bf1dfdaf1d7a0cff3e258a4874a889d99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a8e256_2e7a8633",
         "filename": "drivers/usb/host/mausb/Kconfig",
         "patchSetId": 18
