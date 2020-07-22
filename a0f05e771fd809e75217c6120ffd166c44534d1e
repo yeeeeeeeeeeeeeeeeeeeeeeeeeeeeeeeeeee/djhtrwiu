@@ -17,6 +17,23 @@
       "revId": "a0f05e771fd809e75217c6120ffd166c44534d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5aee5c4_89577701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-07-22T09:21:05Z",
+      "side": 1,
+      "message": "Hi CK,\n\nThis CL can be dropped in next rebase since a duplicated CL(https://crrev.com/c/2305535) is landed.\n\nThanks!",
+      "revId": "a0f05e771fd809e75217c6120ffd166c44534d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
