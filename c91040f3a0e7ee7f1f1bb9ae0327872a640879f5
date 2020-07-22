@@ -33,6 +33,23 @@
       "revId": "c91040f3a0e7ee7f1f1bb9ae0327872a640879f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7840709f_b49dd24b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2020-07-22T20:05:48Z",
+      "side": 1,
+      "message": "How is it that our syncobj code does not match upstream? It looks like it was removed in backport because the original cherry-picked commit has the syncobj lookup coming from idr_remove.\nMy preferred solution would be to update idr first but it may be a big backport.",
+      "revId": "c91040f3a0e7ee7f1f1bb9ae0327872a640879f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
