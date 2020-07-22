@@ -16,6 +16,23 @@
       "revId": "c91040f3a0e7ee7f1f1bb9ae0327872a640879f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e361df49_e36e7a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-07-22T17:25:19Z",
+      "side": 1,
+      "message": "Looks ok to me.\n\nPerhaps add something along the lines of:\n\n```\nThis patch is CHROMIUM since upstream uses a version of idr_remove\nwhich returns the object being deleted. This version was introduced\nin d3e709e63e97e (\"idr: Return the deleted entry from idr_remove\")\nand is not present in 4.4 kernel. Backporting this change would be\ntoo disruptive.\n```\n\nto the commit description so others don\u0027t have to go looking for why this doesn\u0027t just match upstream.",
+      "revId": "c91040f3a0e7ee7f1f1bb9ae0327872a640879f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
