@@ -35,15 +35,7 @@
 
 #define SHARED_MEM_POOL_GRANULARITY 16
 
-#define BYTE_SIZE 8
-#define COOKIE_NUM_BYTE 2
-#define COOKIE_SIZE (BYTE_SIZE*COOKIE_NUM_BYTE)
-#define COOKIE_MASK ((1<<COOKIE_SIZE)-1)
-#define HANDLE_INIT (-1)
 #define CAM_SMMU_CB_MAX 5
-
-#define GET_SMMU_HDL(x, y) (((x) << COOKIE_SIZE) | ((y) & COOKIE_MASK))
-#define GET_SMMU_TABLE_IDX(x) (((x) >> COOKIE_SIZE) & COOKIE_MASK)
 
 static int g_num_pf_handled = 4;
 module_param(g_num_pf_handled, int, 0644);
@@ -94,7 +86,10 @@ struct cam_context_bank_info {
 	struct list_head buf_list;
 	struct list_head kbuf_list;
 	struct mutex lock;
-	int handle;
+	union {
+		int handle;
+		void *client;
+	};
 	enum cam_smmu_ops_param state;
 
 	int cb_count;
@@ -164,46 +159,17 @@ err:
 	return rc;
 }
 
-static void _smmu_print_user_list(int idx)
+static int _smmu_get_table_idx(int hdl)
 {
-	struct cam_dma_buff_info *mapping;
-
-	CAM_ERR(CAM_SMMU, "index = %d", idx);
-	list_for_each_entry(mapping,
-		&iommu_cb_set.cb_info[idx].buf_list, list) {
-		CAM_ERR(CAM_SMMU,
-			"dma_fd = %d, paddr= 0x%pK, len = %u, region = %d",
-			 mapping->dma_fd, (void *)mapping->paddr,
-			 (unsigned int)mapping->len,
-			 mapping->region_id);
-	}
-}
-
-static void _smmu_print_kernel_list(int idx)
-{
-	struct cam_dma_buff_info *mapping;
-
-	CAM_ERR(CAM_SMMU, "index = %d", idx);
-	list_for_each_entry(mapping,
-		&iommu_cb_set.cb_info[idx].kbuf_list, list) {
-		CAM_ERR(CAM_SMMU,
-			"dma_buf = %pK, paddr= 0x%pK, len = %u, region = %d",
-			 mapping->buf, (void *)mapping->paddr,
-			 (unsigned int)mapping->len,
-			 mapping->region_id);
-	}
-}
-
-static void _smmu_print_table(void)
-{
+	static struct cam_iommu_cb_set *mmu_cbanks = &iommu_cb_set;
 	int i;
 
-	for (i = 0; i < iommu_cb_set.cb_num; i++) {
-		CAM_ERR(CAM_SMMU, "i= %d, handle= %d, name_addr=%pK", i,
-			   (int)iommu_cb_set.cb_info[i].handle,
-			   (void *)iommu_cb_set.cb_info[i].name);
-		CAM_ERR(CAM_SMMU, "dev = %pK", iommu_cb_set.cb_info[i].dev);
+	for (i = 0; i < mmu_cbanks->cb_num; i++) {
+		if (mmu_cbanks->cb_info[i].handle == hdl)
+			return i;
 	}
+
+	return -1;
 }
 
 static int _smmu_attach(int idx)
@@ -267,43 +233,8 @@ static int _smmu_detach_device(int idx)
 	return 0;
 }
 
-static int _smmu_check_handle_unique(int hdl)
-{
-	int i;
-
-	if (hdl == HANDLE_INIT) {
-		CAM_DBG(CAM_SMMU,
-			"iommu handle is init number. Need to try again");
-		return 1;
-	}
-
-	for (i = 0; i < iommu_cb_set.cb_num; i++) {
-		if (iommu_cb_set.cb_info[i].handle == HANDLE_INIT)
-			continue;
-
-		if (iommu_cb_set.cb_info[i].handle == hdl) {
-			CAM_DBG(CAM_SMMU, "iommu handle %d conflicts",
-				(int)hdl);
-			return 1;
-		}
-	}
-	return 0;
-}
-
-/**
- *  use low 2 bytes for handle cookie
- */
-static int _smmu_create_iommu_handle(int idx)
-{
-	int rand, hdl = 0;
-
-	get_random_bytes(&rand, COOKIE_NUM_BYTE);
-	hdl = GET_SMMU_HDL(idx, rand);
-	CAM_DBG(CAM_SMMU, "create handle value = %x", (int)hdl);
-	return hdl;
-}
-
-static struct cam_dma_buff_info *_smmu_get_info_by_fd(int idx, int dma_fd)
+static struct cam_dma_buff_info *_smmu_get_info_by_fd(int idx,
+	int dma_fd)
 {
 	struct cam_dma_buff_info *mapping;
 
@@ -356,7 +287,7 @@ static int _smmu_alloc_iova(size_t size, int32_t smmu_hdl, uint32_t *iova)
 	int idx;
 	uint32_t vaddr = 0;
 
-	if (!iova || !size || (smmu_hdl == HANDLE_INIT)) {
+	if (!iova || !size) {
 		CAM_ERR(CAM_SMMU, "Error: Input args are invalid");
 		return -EINVAL;
 	}
@@ -364,7 +295,7 @@ static int _smmu_alloc_iova(size_t size, int32_t smmu_hdl, uint32_t *iova)
 	CAM_DBG(CAM_SMMU, "Allocating iova size = %zu for smmu hdl=%X",
 		size, smmu_hdl);
 
-	idx = GET_SMMU_TABLE_IDX(smmu_hdl);
+	idx = _smmu_get_table_idx(smmu_hdl);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -403,12 +334,12 @@ static int _smmu_free_iova(uint32_t addr, size_t size, int32_t smmu_hdl)
 	int rc = 0;
 	int idx;
 
-	if (!size || (smmu_hdl == HANDLE_INIT)) {
+	if (!size) {
 		CAM_ERR(CAM_SMMU, "Error: Input args are invalid");
 		return -EINVAL;
 	}
 
-	idx = GET_SMMU_TABLE_IDX(smmu_hdl);
+	idx = _smmu_get_table_idx(smmu_hdl);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -830,17 +761,12 @@ static int _smmu_map_iova_validate_params(int handle,
 		return -EINVAL;
 	}
 
-	if (handle == HANDLE_INIT) {
-		CAM_ERR(CAM_SMMU, "Invalid handle");
-		return -EINVAL;
-	}
-
 	/* clean the content from clients */
 	*paddr_ptr = (dma_addr_t)NULL;
 	if (region_id != CAM_SMMU_REGION_SHARED)
 		*len_ptr = (size_t)0;
 
-	idx = GET_SMMU_TABLE_IDX(handle);
+	idx = _smmu_get_table_idx(handle);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU, "handle or index invalid. idx = %d hdl = %x",
 			idx, handle);
@@ -854,13 +780,8 @@ static int _smmu_unmap_validate_params(int handle)
 {
 	int idx;
 
-	if (handle == HANDLE_INIT) {
-		CAM_ERR(CAM_SMMU, "Error: Invalid handle");
-		return -EINVAL;
-	}
-
 	/* find index in the iommu_cb_set.cb_info */
-	idx = GET_SMMU_TABLE_IDX(handle);
+	idx = _smmu_get_table_idx(handle);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -981,7 +902,6 @@ static void _smmu_cbanks_init(enum cam_smmu_init_dir ops)
 	unsigned int i;
 
 	for (i = 0; i < iommu_cb_set.cb_num; i++) {
-		iommu_cb_set.cb_info[i].handle = HANDLE_INIT;
 		INIT_LIST_HEAD(&iommu_cb_set.cb_info[i].buf_list);
 		INIT_LIST_HEAD(&iommu_cb_set.cb_info[i].kbuf_list);
 		iommu_cb_set.cb_info[i].state = CAM_SMMU_DETACH;
@@ -1225,12 +1145,12 @@ int cam_smmu_get_io_region_info(int32_t smmu_hdl, dma_addr_t *iova, size_t *len)
 {
 	int32_t idx;
 
-	if (!iova || !len || (smmu_hdl == HANDLE_INIT)) {
+	if (!iova || !len) {
 		CAM_ERR(CAM_SMMU, "Error: Input args are invalid");
 		return -EINVAL;
 	}
 
-	idx = GET_SMMU_TABLE_IDX(smmu_hdl);
+	idx = _smmu_get_table_idx(smmu_hdl);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -1266,12 +1186,12 @@ int cam_smmu_alloc_firmware(int32_t smmu_hdl, dma_addr_t *iova,
 #if defined(CONFIG_ARCH_SM6150)
 	struct iommu_domain *domain;
 #endif
-	if (!iova || !len || !cpuva || (smmu_hdl == HANDLE_INIT)) {
+	if (!iova || !len || !cpuva) {
 		CAM_ERR(CAM_SMMU, "Error: Input args are invalid");
 		return -EINVAL;
 	}
 
-	idx = GET_SMMU_TABLE_IDX(smmu_hdl);
+	idx = _smmu_get_table_idx(smmu_hdl);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -1351,12 +1271,7 @@ int cam_smmu_dealloc_firmware(int32_t smmu_hdl)
 	struct iommu_domain *domain = NULL;
 	size_t unmapped = 0;
 
-	if (smmu_hdl == HANDLE_INIT) {
-		CAM_ERR(CAM_SMMU, "Error: Invalid handle");
-		return -EINVAL;
-	}
-
-	idx = GET_SMMU_TABLE_IDX(smmu_hdl);
+	idx = _smmu_get_table_idx(smmu_hdl);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -1423,12 +1338,12 @@ int cam_smmu_alloc_qdss(int32_t smmu_hdl, dma_addr_t *iova, size_t *len)
 	struct iommu_domain *domain;
 #endif
 
-	if (!iova || !len || (smmu_hdl == HANDLE_INIT)) {
+	if (!iova || !len) {
 		CAM_ERR(CAM_SMMU, "Error: Input args are invalid");
 		return -EINVAL;
 	}
 
-	idx = GET_SMMU_TABLE_IDX(smmu_hdl);
+	idx = _smmu_get_table_idx(smmu_hdl);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -1492,12 +1407,7 @@ int cam_smmu_dealloc_qdss(int32_t smmu_hdl)
 	struct iommu_domain *domain = NULL;
 	size_t unmapped = 0;
 
-	if (smmu_hdl == HANDLE_INIT) {
-		CAM_ERR(CAM_SMMU, "Error: Invalid handle");
-		return -EINVAL;
-	}
-
-	idx = GET_SMMU_TABLE_IDX(smmu_hdl);
+	idx = _smmu_get_table_idx(smmu_hdl);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -1555,12 +1465,7 @@ int cam_smmu_get_region_info(int32_t smmu_hdl,
 		return -EINVAL;
 	}
 
-	if (smmu_hdl == HANDLE_INIT) {
-		CAM_ERR(CAM_SMMU, "Invalid handle");
-		return -EINVAL;
-	}
-
-	idx = GET_SMMU_TABLE_IDX(smmu_hdl);
+	idx = _smmu_get_table_idx(smmu_hdl);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU, "Handle or index invalid. idx = %d hdl = %x",
 			idx, smmu_hdl);
@@ -1633,7 +1538,7 @@ int cam_smmu_reserve_sec_heap(int32_t smmu_hdl, struct dma_buf *buf,
 	int idx;
 	int rc = 0;
 
-	idx = GET_SMMU_TABLE_IDX(smmu_hdl);
+	idx = _smmu_get_table_idx(smmu_hdl);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -1723,7 +1628,7 @@ int cam_smmu_release_sec_heap(int32_t smmu_hdl)
 	size_t sec_heap_iova_len = 0;
 	struct cam_cbank_sheap_desc *sheap = NULL;
 
-	idx = GET_SMMU_TABLE_IDX(smmu_hdl);
+	idx = _smmu_get_table_idx(smmu_hdl);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -1772,12 +1677,7 @@ int cam_smmu_ops(int handle, enum cam_smmu_ops_param ops)
 {
 	int ret = 0, idx;
 
-	if (handle == HANDLE_INIT) {
-		CAM_ERR(CAM_SMMU, "Error: Invalid handle");
-		return -EINVAL;
-	}
-
-	idx = GET_SMMU_TABLE_IDX(handle);
+	idx = _smmu_get_table_idx(handle);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU, "Error: Index invalid. idx = %d hdl = %x",
 			idx, handle);
@@ -1828,7 +1728,7 @@ int cam_smmu_map_user_iova(int handle, int dma_fd, enum dma_data_direction dir,
 	}
 
 	dma_dir = (enum dma_data_direction)dir;
-	idx = GET_SMMU_TABLE_IDX(handle);
+	idx = _smmu_get_table_idx(handle);
 	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
 	if (iommu_cb_set.cb_info[idx].handle != handle) {
 		CAM_ERR(CAM_SMMU,
@@ -1882,7 +1782,7 @@ int cam_smmu_map_kernel_iova(int handle, struct dma_buf *buf,
 		return rc;
 	}
 
-	idx = GET_SMMU_TABLE_IDX(handle);
+	idx = _smmu_get_table_idx(handle);
 	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
 	if (iommu_cb_set.cb_info[idx].handle != handle) {
 		CAM_ERR(CAM_SMMU, "hdl is not valid, table_hdl = %x, hdl = %x",
@@ -1930,7 +1830,7 @@ int cam_smmu_unmap_user_iova(int handle, int dma_fd,
 		return rc;
 	}
 
-	idx = GET_SMMU_TABLE_IDX(handle);
+	idx = _smmu_get_table_idx(handle);
 	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
 	if (iommu_cb_set.cb_info[idx].handle != handle) {
 		CAM_ERR(CAM_SMMU,
@@ -1974,7 +1874,7 @@ int cam_smmu_unmap_kernel_iova(int handle, struct dma_buf *buf,
 		return rc;
 	}
 
-	idx = GET_SMMU_TABLE_IDX(handle);
+	idx = _smmu_get_table_idx(handle);
 	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
 	if (iommu_cb_set.cb_info[idx].handle != handle) {
 		CAM_ERR(CAM_SMMU,
@@ -2017,16 +1917,11 @@ int cam_smmu_get_iova(int handle, int dma_fd, dma_addr_t *paddr_ptr,
 		return -EINVAL;
 	}
 
-	if (handle == HANDLE_INIT) {
-		CAM_ERR(CAM_SMMU, "Error: Invalid handle");
-		return -EINVAL;
-	}
-
 	/* clean the content from clients */
 	*paddr_ptr = (dma_addr_t)NULL;
 	*len_ptr = (size_t)0;
 
-	idx = GET_SMMU_TABLE_IDX(handle);
+	idx = _smmu_get_table_idx(handle);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -2061,13 +1956,8 @@ int cam_smmu_put_iova(int handle, int dma_fd)
 	int rc = 0;
 	struct cam_dma_buff_info *mapping_info;
 
-	if (handle == HANDLE_INIT) {
-		CAM_ERR(CAM_SMMU, "Error: Invalid handle");
-		return -EINVAL;
-	}
-
 	/* find index in the iommu_cb_set.cb_info */
-	idx = GET_SMMU_TABLE_IDX(handle);
+	idx = _smmu_get_table_idx(handle);
 	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
 		CAM_ERR(CAM_SMMU,
 			"Error: handle or index invalid. idx = %d hdl = %x",
@@ -2098,90 +1988,46 @@ put_addr_end:
 	return rc;
 }
 
-int cam_smmu_create_handle(char *name, int *hdl)
+int cam_smmu_create_handle(char *identifier, int *hdl)
 {
+	static struct cam_iommu_cb_set *mmu_cbanks = &iommu_cb_set;
 	int i;
-	int handle;
 
 	/* create handle and add in the iommu hardware table */
-	for (i = 0; i < iommu_cb_set.cb_num; i++) {
-		if (!strcmp(iommu_cb_set.cb_info[i].name, name)) {
-			mutex_lock(&iommu_cb_set.cb_info[i].lock);
-			if (iommu_cb_set.cb_info[i].handle != HANDLE_INIT) {
-				mutex_unlock(&iommu_cb_set.cb_info[i].lock);
-				CAM_ERR(CAM_SMMU,
-					"Error: %s already got handle 0x%x",
-					name, iommu_cb_set.cb_info[i].handle);
-
-				return -EINVAL;
-			}
-
-			/* make sure handle is unique */
-			do {
-				handle = _smmu_create_iommu_handle(i);
-			} while (_smmu_check_handle_unique(handle));
-
-			/* put handle in the table */
-			iommu_cb_set.cb_info[i].handle = handle;
-			iommu_cb_set.cb_info[i].cb_count = 0;
-			*hdl = handle;
-			CAM_DBG(CAM_SMMU, "%s creates handle 0x%x",
-				name, handle);
-			mutex_unlock(&iommu_cb_set.cb_info[i].lock);
+	for (i = 0; i < mmu_cbanks->cb_num; i++) {
+		if (!strcmp(mmu_cbanks->cb_info[i].name, identifier)) {
+			mutex_lock(&mmu_cbanks->cb_info[i].lock);
+			mmu_cbanks->cb_info[i].client = identifier;
+			*hdl = mmu_cbanks->cb_info[i].handle;
+			mutex_unlock(&mmu_cbanks->cb_info[i].lock);
 			return 0;
 		}
 	}
 
-	CAM_ERR(CAM_SMMU, "Error: Cannot find name %s or all handle exist",
-		name);
-	_smmu_print_table();
+	CAM_ERR(CAM_SMMU, "Cannot find identifier %s", identifier);
+
 	return -EINVAL;
 }
 
 int cam_smmu_destroy_handle(int handle)
 {
+	static struct cam_iommu_cb_set *mmu_cbanks = &iommu_cb_set;
 	int idx;
 
-	if (handle == HANDLE_INIT) {
-		CAM_ERR(CAM_SMMU, "Error: Invalid handle");
+	idx = _smmu_get_table_idx(handle);
+	if (idx < 1)
 		return -EINVAL;
-	}
 
-	idx = GET_SMMU_TABLE_IDX(handle);
-	if (idx < 0 || idx >= iommu_cb_set.cb_num) {
-		CAM_ERR(CAM_SMMU,
-			"Error: handle or index invalid. idx = %d hdl = %x",
-			idx, handle);
-		return -EINVAL;
-	}
-
-	mutex_lock(&iommu_cb_set.cb_info[idx].lock);
-	if (iommu_cb_set.cb_info[idx].handle != handle) {
-		CAM_ERR(CAM_SMMU,
-			"Error: hdl is not valid, table_hdl = %x, hdl = %x",
-			iommu_cb_set.cb_info[idx].handle, handle);
-		mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
-		return -EINVAL;
-	}
-
-	if (!list_empty_careful(&iommu_cb_set.cb_info[idx].buf_list)) {
-		CAM_ERR(CAM_SMMU, "UMD %s buffer list is not clean",
-			iommu_cb_set.cb_info[idx].name);
-		_smmu_print_user_list(idx);
+	mutex_lock(&mmu_cbanks->cb_info[idx].lock);
+	if (!list_empty_careful(&mmu_cbanks->cb_info[idx].buf_list))
 		_smmu_clean_ubuf_list(idx);
-	}
 
-	if (!list_empty_careful(
-		&iommu_cb_set.cb_info[idx].kbuf_list)) {
-		CAM_ERR(CAM_SMMU, "KMD %s buffer list is not clean",
-			iommu_cb_set.cb_info[idx].name);
-		_smmu_print_kernel_list(idx);
+	if (!list_empty_careful(&mmu_cbanks->cb_info[idx].kbuf_list))
 		_smmu_clean_kbuf_list(idx);
-	}
 
-	iommu_cb_set.cb_info[idx].cb_count = 0;
-	iommu_cb_set.cb_info[idx].handle = HANDLE_INIT;
-	mutex_unlock(&iommu_cb_set.cb_info[idx].lock);
+	mmu_cbanks->cb_info[idx].client = NULL;
+	mutex_unlock(&mmu_cbanks->cb_info[idx].lock);
+
 	return 0;
 }
 
