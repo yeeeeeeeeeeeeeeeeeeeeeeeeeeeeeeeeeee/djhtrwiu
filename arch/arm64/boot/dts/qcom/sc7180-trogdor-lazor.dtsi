@@ -29,6 +29,20 @@ ap_h1_spi: &spi0 {};
 	};
 };
 
+&ap_sar_sensor_i2c {
+	proximity@28 {
+		compatible = "semtech,sx9310";
+		reg = <0x28>;
+		#io-channel-cells = <1>;
+		label = "proximity-wifi";
+		interrupt-parent = <&tlmm>;
+		interrupts = <24 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&p_sensor_int_l>;
+		svdd-supply = <&pp1800_prox>;
+	};
+};
+
 ap_ts_pen_1v8: &i2c4 {
 	status = "okay";
 	clock-frequency = <400000>;
