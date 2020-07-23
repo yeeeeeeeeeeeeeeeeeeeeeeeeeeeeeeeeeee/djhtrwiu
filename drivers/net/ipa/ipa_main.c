@@ -917,6 +917,8 @@ static int ipa_suspend(struct device *dev)
 {
 	struct ipa *ipa = dev_get_drvdata(dev);
 
+	ipa_endpoint_suspend(ipa);
+
 	ipa_clock_put(ipa);
 	if (!atomic_xchg(&ipa->suspend_ref, 0))
 		dev_err(dev, "suspend: missing suspend clock reference\n");
@@ -942,6 +944,8 @@ static int ipa_resume(struct device *dev)
 	if (atomic_xchg(&ipa->suspend_ref, 1))
 		dev_err(dev, "resume: duplicate suspend clock reference\n");
 	ipa_clock_get(ipa);
+
+	ipa_endpoint_resume(ipa);
 
 	return 0;
 }
