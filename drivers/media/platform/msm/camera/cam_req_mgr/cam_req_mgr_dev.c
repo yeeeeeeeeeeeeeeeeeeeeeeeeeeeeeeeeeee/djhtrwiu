@@ -128,7 +128,7 @@ static int cam_req_mgr_open(struct file *filep)
 	spin_unlock_bh(&g_dev.cam_eventq_lock);
 
 	g_dev.open_cnt++;
-	rc = cam_mem_mgr_init();
+	rc = cam_mem_mgr_init(&g_dev.video->dev);
 	if (rc) {
 		g_dev.open_cnt--;
 		CAM_ERR(CAM_CRM, "mem mgr init failed");
@@ -194,7 +194,7 @@ static int cam_req_mgr_close(struct file *filep)
 	spin_unlock_bh(&g_dev.cam_eventq_lock);
 
 	cam_req_mgr_util_free_hdls();
-	cam_mem_mgr_exit();
+	cam_mem_mgr_exit(&g_dev.video->dev);
 	mutex_unlock(&g_dev.cam_lock);
 
 	return 0;
