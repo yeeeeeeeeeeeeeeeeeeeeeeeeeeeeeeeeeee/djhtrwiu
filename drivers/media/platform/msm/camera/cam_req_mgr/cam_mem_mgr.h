@@ -76,6 +76,17 @@ struct cam_mem_table {
 };
 
 /**
+ * struct cam_mm_context - the metadata of device node
+ * @dev : the actual misc device
+ * @ops : dma ops
+ */
+struct cam_mm_context {
+	struct device *dev;
+	struct dma_buf_ops *ops;
+	struct cam_mem_table tbl;
+};
+
+/**
  * @brief: Allocates and maps buffer
  *
  * @cmd:   Allocation information
@@ -114,15 +125,19 @@ int cam_mm_ioctl_cmd_cache(struct cam_mem_cache_ops_cmd *cmd);
 /**
  * @brief: Initializes the memory manager
  *
+ * @dev:   Request manager device context
+ *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_mgr_init(void);
+int cam_mem_mgr_init(struct device *dev);
 
 /**
- * @brief:  Tears down the memory manager
+ * @brief: Tears down the memory manager
+ *
+ * @dev:   Request manager device context
  *
  * @return None
  */
-void cam_mem_mgr_exit(void);
+void cam_mem_mgr_exit(struct device *dev);
 
 #endif /* _CAM_MEM_MGR_H_ */

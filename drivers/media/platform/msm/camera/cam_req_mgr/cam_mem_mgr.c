@@ -29,7 +29,7 @@
 #include "cam_debug_util.h"
 #include "cam_mem_mgr.h"
 
-static struct cam_mem_table tbl;
+static struct cam_mm_context cmm_ctx;
 
 static int _mm_get_dma_dir(uint32_t flags)
 {
@@ -257,6 +257,7 @@ multi_map_fail:
 static int _mm_unmap_hw_va(int32_t idx, enum cam_smmu_region_id region,
 			   enum cam_smmu_mapping_client client)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int i;
 	uint32_t flags;
 	int32_t *mmu_hdls;
@@ -269,10 +270,10 @@ static int _mm_unmap_hw_va(int32_t idx, enum cam_smmu_region_id region,
 		return -EINVAL;
 	}
 
-	flags = tbl.bufq[idx].flags;
-	mmu_hdls = tbl.bufq[idx].hdls;
-	num_hdls = tbl.bufq[idx].num_hdl;
-	fd = tbl.bufq[idx].fd;
+	flags = tbl->bufq[idx].flags;
+	mmu_hdls = tbl->bufq[idx].hdls;
+	num_hdls = tbl->bufq[idx].num_hdl;
+	fd = tbl->bufq[idx].fd;
 
 	CAM_DBG(CAM_MEM, "idx=%d, fd=%x, flags=0x%x, num_hdls=%d, client=%d",
 		idx, fd, flags, num_hdls, client);
@@ -282,7 +283,7 @@ static int _mm_unmap_hw_va(int32_t idx, enum cam_smmu_region_id region,
 			rc = cam_smmu_unmap_user_iova(mmu_hdls[i], fd, region);
 		} else if (client == CAM_SMMU_MAPPING_KERNEL) {
 			rc = cam_smmu_unmap_kernel_iova(mmu_hdls[i],
-							tbl.bufq[idx].dma_buf,
+							tbl->bufq[idx].dma_buf,
 							region);
 		} else {
 			CAM_ERR(CAM_MEM, "Invalid caller for unmapping : %d",
@@ -306,6 +307,7 @@ unmap_end:
 
 static int _mm_unmap(int32_t idx, enum cam_smmu_mapping_client client)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int rc = 0;
 	enum cam_smmu_region_id region = CAM_SMMU_REGION_SHARED;
 
@@ -314,81 +316,84 @@ static int _mm_unmap(int32_t idx, enum cam_smmu_mapping_client client)
 		return -EINVAL;
 	}
 
-	CAM_DBG(CAM_MEM, "Flags = %X idx %d", tbl.bufq[idx].flags, idx);
+	CAM_DBG(CAM_MEM, "Flags = %X idx %d", tbl->bufq[idx].flags, idx);
 
-	mutex_lock(&tbl.m_lock);
-	if ((!tbl.bufq[idx].active) && (tbl.bufq[idx].vaddr) == 0) {
+	mutex_lock(&tbl->m_lock);
+	if ((!tbl->bufq[idx].active) && (tbl->bufq[idx].vaddr) == 0) {
 		CAM_WARN(CAM_MEM, "Buffer at idx=%d is already unmapped,", idx);
-		mutex_unlock(&tbl.m_lock);
+		mutex_unlock(&tbl->m_lock);
 		return 0;
 	}
 
-	if (tbl.bufq[idx].flags & CAM_MEM_FLAG_KMD_ACCESS) {
-		if (tbl.bufq[idx].dma_buf && tbl.bufq[idx].kmdvaddr) {
-			rc = _mm_unmap_cpu_va(tbl.bufq[idx].dma_buf,
-					      tbl.bufq[idx].kmdvaddr);
+	if (tbl->bufq[idx].flags & CAM_MEM_FLAG_KMD_ACCESS) {
+		if (tbl->bufq[idx].dma_buf && tbl->bufq[idx].kmdvaddr) {
+			rc = _mm_unmap_cpu_va(tbl->bufq[idx].dma_buf,
+					      tbl->bufq[idx].kmdvaddr);
 			if (rc)
 				CAM_ERR(CAM_MEM,
 					"Failed, dmabuf=%pK, kmdvaddr=%lxK",
-					tbl.bufq[idx].dma_buf,
-					tbl.bufq[idx].kmdvaddr);
+					tbl->bufq[idx].dma_buf,
+					tbl->bufq[idx].kmdvaddr);
 		}
 	}
 
 	/* SHARED flag gets precedence, all other flags after it */
-	if (tbl.bufq[idx].flags & CAM_MEM_FLAG_HW_SHARED_ACCESS) {
+	if (tbl->bufq[idx].flags & CAM_MEM_FLAG_HW_SHARED_ACCESS) {
 		region = CAM_SMMU_REGION_SHARED;
 	} else {
-		if (tbl.bufq[idx].flags & CAM_MEM_FLAG_HW_READ_WRITE)
+		if (tbl->bufq[idx].flags & CAM_MEM_FLAG_HW_READ_WRITE)
 			region = CAM_SMMU_REGION_IO;
 	}
 
-	if ((tbl.bufq[idx].flags & CAM_MEM_FLAG_HW_READ_WRITE) ||
-	    (tbl.bufq[idx].flags & CAM_MEM_FLAG_HW_SHARED_ACCESS) ||
-	    (tbl.bufq[idx].flags & CAM_MEM_FLAG_PROTECTED_MODE)) {
+	if ((tbl->bufq[idx].flags & CAM_MEM_FLAG_HW_READ_WRITE) ||
+	    (tbl->bufq[idx].flags & CAM_MEM_FLAG_HW_SHARED_ACCESS) ||
+	    (tbl->bufq[idx].flags & CAM_MEM_FLAG_PROTECTED_MODE)) {
 		if (_mm_unmap_hw_va(idx, region, client))
 			CAM_ERR(CAM_MEM, "Failed, dmabuf=%pK",
-				tbl.bufq[idx].dma_buf);
+				tbl->bufq[idx].dma_buf);
 		if (client == CAM_SMMU_MAPPING_KERNEL)
-			tbl.bufq[idx].dma_buf = NULL;
+			tbl->bufq[idx].dma_buf = NULL;
 	}
 
-	mutex_lock(&tbl.bufq[idx].q_lock);
-	tbl.bufq[idx].flags = 0;
-	tbl.bufq[idx].buf_handle = -1;
-	tbl.bufq[idx].vaddr = 0;
-	memset(tbl.bufq[idx].hdls, 0, sizeof(int32_t) * CAM_MEM_MMU_MAX_HANDLE);
+	mutex_lock(&tbl->bufq[idx].q_lock);
+	tbl->bufq[idx].flags = 0;
+	tbl->bufq[idx].buf_handle = -1;
+	tbl->bufq[idx].vaddr = 0;
+	memset(tbl->bufq[idx].hdls, 0,
+	       sizeof(int32_t) * CAM_MEM_MMU_MAX_HANDLE);
 
 	CAM_DBG(CAM_MEM,
 		"Buf at idx = %d freeing fd = %d, imported %d, dma_buf %pK",
-		idx, tbl.bufq[idx].fd, tbl.bufq[idx].is_imported,
-		tbl.bufq[idx].dma_buf);
+		idx, tbl->bufq[idx].fd, tbl->bufq[idx].is_imported,
+		tbl->bufq[idx].dma_buf);
 
-	if (tbl.bufq[idx].dma_buf)
-		dma_buf_put(tbl.bufq[idx].dma_buf);
+	if (tbl->bufq[idx].dma_buf)
+		dma_buf_put(tbl->bufq[idx].dma_buf);
 
-	tbl.bufq[idx].fd = -1;
-	tbl.bufq[idx].dma_buf = NULL;
-	tbl.bufq[idx].is_imported = false;
-	tbl.bufq[idx].len = 0;
-	tbl.bufq[idx].num_hdl = 0;
-	tbl.bufq[idx].active = false;
-	tbl.bufq[idx].kmdvaddr = 0;
-	mutex_unlock(&tbl.bufq[idx].q_lock);
-	mutex_destroy(&tbl.bufq[idx].q_lock);
-	clear_bit(idx, tbl.bitmap);
-	mutex_unlock(&tbl.m_lock);
+	tbl->bufq[idx].fd = -1;
+	tbl->bufq[idx].dma_buf = NULL;
+	tbl->bufq[idx].is_imported = false;
+	tbl->bufq[idx].len = 0;
+	tbl->bufq[idx].num_hdl = 0;
+	tbl->bufq[idx].active = false;
+	tbl->bufq[idx].kmdvaddr = 0;
+	mutex_unlock(&tbl->bufq[idx].q_lock);
+	mutex_destroy(&tbl->bufq[idx].q_lock);
+	clear_bit(idx, tbl->bitmap);
+	mutex_unlock(&tbl->m_lock);
 
 	return rc;
 }
 
 static void _mm_unmap_active_buf(int idx)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
+
 	enum cam_smmu_region_id region = CAM_SMMU_REGION_SHARED;
 
-	if (tbl.bufq[idx].flags & CAM_MEM_FLAG_HW_SHARED_ACCESS)
+	if (tbl->bufq[idx].flags & CAM_MEM_FLAG_HW_SHARED_ACCESS)
 		region = CAM_SMMU_REGION_SHARED;
-	else if (tbl.bufq[idx].flags & CAM_MEM_FLAG_HW_READ_WRITE)
+	else if (tbl->bufq[idx].flags & CAM_MEM_FLAG_HW_READ_WRITE)
 		region = CAM_SMMU_REGION_IO;
 
 	_mm_unmap_hw_va(idx, region, CAM_SMMU_MAPPING_USER);
@@ -396,11 +401,12 @@ static void _mm_unmap_active_buf(int idx)
 
 static int _mm_bufq_table_cleanup(void)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int i;
 
-	mutex_lock(&tbl.m_lock);
+	mutex_lock(&tbl->m_lock);
 	for (i = 1; i < CAM_MEM_BUFQ_MAX; i++) {
-		if (!tbl.bufq[i].active) {
+		if (!tbl->bufq[i].active) {
 			CAM_DBG(CAM_MEM,
 				"Buffer inactive at idx=%d, continuing", i);
 			continue;
@@ -410,62 +416,65 @@ static int _mm_bufq_table_cleanup(void)
 			_mm_unmap_active_buf(i);
 		}
 
-		mutex_lock(&tbl.bufq[i].q_lock);
-		if (tbl.bufq[i].dma_buf) {
-			dma_buf_put(tbl.bufq[i].dma_buf);
-			tbl.bufq[i].dma_buf = NULL;
+		mutex_lock(&tbl->bufq[i].q_lock);
+		if (tbl->bufq[i].dma_buf) {
+			dma_buf_put(tbl->bufq[i].dma_buf);
+			tbl->bufq[i].dma_buf = NULL;
 		}
-		tbl.bufq[i].fd = -1;
-		tbl.bufq[i].flags = 0;
-		tbl.bufq[i].buf_handle = -1;
-		tbl.bufq[i].vaddr = 0;
-		tbl.bufq[i].len = 0;
-		memset(tbl.bufq[i].hdls, 0,
-			sizeof(int32_t) * tbl.bufq[i].num_hdl);
-		tbl.bufq[i].num_hdl = 0;
-		tbl.bufq[i].dma_buf = NULL;
-		tbl.bufq[i].active = false;
-		tbl.bufq[i].kmdvaddr = 0;
-		mutex_unlock(&tbl.bufq[i].q_lock);
-		mutex_destroy(&tbl.bufq[i].q_lock);
+		tbl->bufq[i].fd = -1;
+		tbl->bufq[i].flags = 0;
+		tbl->bufq[i].buf_handle = -1;
+		tbl->bufq[i].vaddr = 0;
+		tbl->bufq[i].len = 0;
+		memset(tbl->bufq[i].hdls, 0,
+			sizeof(int32_t) * tbl->bufq[i].num_hdl);
+		tbl->bufq[i].num_hdl = 0;
+		tbl->bufq[i].dma_buf = NULL;
+		tbl->bufq[i].active = false;
+		tbl->bufq[i].kmdvaddr = 0;
+		mutex_unlock(&tbl->bufq[i].q_lock);
+		mutex_destroy(&tbl->bufq[i].q_lock);
 	}
 
-	bitmap_zero(tbl.bitmap, tbl.bits);
+	bitmap_zero(tbl->bitmap, tbl->bits);
 	/* We need to reserve slot 0 because 0 is invalid */
-	set_bit(0, tbl.bitmap);
-	mutex_unlock(&tbl.m_lock);
+	set_bit(0, tbl->bitmap);
+	mutex_unlock(&tbl->m_lock);
 
 	return 0;
 }
 
 static int32_t _mm_bufq_acquire_slot(void)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int32_t idx;
 
-	mutex_lock(&tbl.m_lock);
-	idx = find_first_zero_bit(tbl.bitmap, tbl.bits);
+	mutex_lock(&tbl->m_lock);
+	idx = find_first_zero_bit(tbl->bitmap, tbl->bits);
 	if (idx >= CAM_MEM_BUFQ_MAX || idx <= 0) {
-		mutex_unlock(&tbl.m_lock);
+		mutex_unlock(&tbl->m_lock);
 		return -ENOMEM;
 	}
 
-	set_bit(idx, tbl.bitmap);
-	tbl.bufq[idx].active = true;
-	mutex_init(&tbl.bufq[idx].q_lock);
-	mutex_unlock(&tbl.m_lock);
+	set_bit(idx, tbl->bitmap);
+	tbl->bufq[idx].active = true;
+	mutex_init(&tbl->bufq[idx].q_lock);
+	mutex_unlock(&tbl->m_lock);
 
 	return idx;
 }
 
 static void _mm_bufq_release_slot(int32_t idx)
 {
-	mutex_lock(&tbl.m_lock);
-	mutex_lock(&tbl.bufq[idx].q_lock);
-	tbl.bufq[idx].active = false;
-	mutex_unlock(&tbl.bufq[idx].q_lock);
-	mutex_destroy(&tbl.bufq[idx].q_lock);
-	clear_bit(idx, tbl.bitmap);
-	mutex_unlock(&tbl.m_lock);
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
+
+	mutex_lock(&tbl->m_lock);
+	mutex_lock(&tbl->bufq[idx].q_lock);
+	tbl->bufq[idx].active = false;
+	mutex_unlock(&tbl->bufq[idx].q_lock);
+	mutex_destroy(&tbl->bufq[idx].q_lock);
+	clear_bit(idx, tbl->bitmap);
+	mutex_unlock(&tbl->m_lock);
 }
 
 static int _mm_check_cmd_flags(struct cam_mem_mgr_alloc_cmd *cmd)
@@ -516,6 +525,7 @@ static int _mm_check_map_flags(struct cam_mem_mgr_map_cmd *cmd)
 int cam_mm_get_io_buf(int32_t buf_handle, int32_t mmu_handle,
 		      uint64_t *iova_ptr, size_t *len_ptr)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int rc = 0, idx;
 
 	*len_ptr = 0;
@@ -524,33 +534,35 @@ int cam_mm_get_io_buf(int32_t buf_handle, int32_t mmu_handle,
 	if (idx >= CAM_MEM_BUFQ_MAX || idx <= 0)
 		return -EINVAL;
 
-	if (!tbl.bufq[idx].active)
+	if (!tbl->bufq[idx].active)
 		return -EINVAL;
 
-	mutex_lock(&tbl.bufq[idx].q_lock);
-	if (buf_handle != tbl.bufq[idx].buf_handle) {
+	mutex_lock(&tbl->bufq[idx].q_lock);
+	if (buf_handle != tbl->bufq[idx].buf_handle) {
 		rc = -EINVAL;
 		goto handle_mismatch;
 	}
 
-	rc = cam_smmu_get_iova(mmu_handle, tbl.bufq[idx].fd, iova_ptr, len_ptr);
+	rc = cam_smmu_get_iova(mmu_handle, tbl->bufq[idx].fd, iova_ptr,
+			       len_ptr);
 	if (rc) {
 		CAM_ERR(CAM_MEM,
 			"fail to map buf_hdl:0x%x, mmu_hdl: 0x%x for fd:%d",
-			buf_handle, mmu_handle, tbl.bufq[idx].fd);
+			buf_handle, mmu_handle, tbl->bufq[idx].fd);
 		goto handle_mismatch;
 	}
 
 	CAM_DBG(CAM_MEM,
 		"handle:0x%x fd:%d iova_ptr:%pK len_ptr:%llu",
-		mmu_handle, tbl.bufq[idx].fd, iova_ptr, *len_ptr);
+		mmu_handle, tbl->bufq[idx].fd, iova_ptr, *len_ptr);
 handle_mismatch:
-	mutex_unlock(&tbl.bufq[idx].q_lock);
+	mutex_unlock(&tbl->bufq[idx].q_lock);
 	return rc;
 }
 
 int cam_mm_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr, size_t *len)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int rc = 0;
 	int idx;
 	struct dma_buf *dmabuf = NULL;
@@ -562,29 +574,29 @@ int cam_mm_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr, size_t *len)
 	if (idx >= CAM_MEM_BUFQ_MAX || idx <= 0)
 		return -EINVAL;
 
-	mutex_lock(&tbl.bufq[idx].q_lock);
-	if (!tbl.bufq[idx].active) {
+	mutex_lock(&tbl->bufq[idx].q_lock);
+	if (!tbl->bufq[idx].active) {
 		CAM_ERR(CAM_MEM, "idx: %d not active", idx);
 		rc = -EPERM;
 		goto end;
 	}
 
-	if (buf_handle != tbl.bufq[idx].buf_handle) {
+	if (buf_handle != tbl->bufq[idx].buf_handle) {
 		CAM_ERR(CAM_MEM, "idx: %d Invalid buf handle %d", idx,
 			buf_handle);
 		rc = -EINVAL;
 		goto end;
 	}
 
-	if (!(tbl.bufq[idx].flags & CAM_MEM_FLAG_KMD_ACCESS)) {
+	if (!(tbl->bufq[idx].flags & CAM_MEM_FLAG_KMD_ACCESS)) {
 		CAM_ERR(CAM_MEM, "idx: %d Invalid flag 0x%x", idx,
-			tbl.bufq[idx].flags);
+			tbl->bufq[idx].flags);
 		rc = -EINVAL;
 		goto end;
 	}
 
-	if (tbl.bufq[idx].kmdvaddr) {
-		dmabuf = tbl.bufq[idx].dma_buf;
+	if (tbl->bufq[idx].kmdvaddr) {
+		dmabuf = tbl->bufq[idx].dma_buf;
 		if (!dmabuf) {
 			CAM_ERR(CAM_MEM, "Invalid DMA buffer pointer");
 			rc = -EINVAL;
@@ -601,16 +613,17 @@ int cam_mm_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr, size_t *len)
 		goto end;
 	}
 
-	*vaddr_ptr = tbl.bufq[idx].kmdvaddr;
-	*len = tbl.bufq[idx].len;
+	*vaddr_ptr = tbl->bufq[idx].kmdvaddr;
+	*len = tbl->bufq[idx].len;
 
 end:
-	mutex_unlock(&tbl.bufq[idx].q_lock);
+	mutex_unlock(&tbl->bufq[idx].q_lock);
 	return rc;
 }
 
 int cam_mm_put_cpu_buf(int32_t buf_handle)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int rc = 0;
 	int idx;
 	struct dma_buf *dmabuf = NULL;
@@ -622,29 +635,29 @@ int cam_mm_put_cpu_buf(int32_t buf_handle)
 	if (idx >= CAM_MEM_BUFQ_MAX || idx <= 0)
 		return -EINVAL;
 
-	mutex_lock(&tbl.bufq[idx].q_lock);
-	if (!tbl.bufq[idx].active) {
+	mutex_lock(&tbl->bufq[idx].q_lock);
+	if (!tbl->bufq[idx].active) {
 		CAM_ERR(CAM_MEM, "idx: %d not active", idx);
 		rc = -EPERM;
 		goto end;
 	}
 
-	if (buf_handle != tbl.bufq[idx].buf_handle) {
+	if (buf_handle != tbl->bufq[idx].buf_handle) {
 		CAM_ERR(CAM_MEM, "idx: %d Invalid buf handle %d", idx,
 			buf_handle);
 		rc = -EINVAL;
 		goto end;
 	}
 
-	dmabuf = tbl.bufq[idx].dma_buf;
+	dmabuf = tbl->bufq[idx].dma_buf;
 	if (!dmabuf) {
 		CAM_ERR(CAM_CRM, "Invalid DMA buffer pointer");
 		rc = -EINVAL;
 		goto end;
 	}
 
-	if ((tbl.bufq[idx].flags & CAM_MEM_FLAG_KMD_ACCESS) &&
-	    (tbl.bufq[idx].kmdvaddr)) {
+	if ((tbl->bufq[idx].flags & CAM_MEM_FLAG_KMD_ACCESS) &&
+	    (tbl->bufq[idx].kmdvaddr)) {
 
 		rc = dma_buf_end_cpu_access(dmabuf, DMA_BIDIRECTIONAL);
 		if (rc)
@@ -654,12 +667,13 @@ int cam_mm_put_cpu_buf(int32_t buf_handle)
 		rc = -EINVAL;
 	}
 end:
-	mutex_unlock(&tbl.bufq[idx].q_lock);
+	mutex_unlock(&tbl->bufq[idx].q_lock);
 	return rc;
 }
 
 int cam_mm_ioctl_cmd_alloc_map(struct cam_mem_mgr_alloc_cmd *cmd)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int rc;
 	int32_t idx;
 	struct dma_buf *dmabuf = NULL;
@@ -724,11 +738,11 @@ int cam_mm_ioctl_cmd_alloc_map(struct cam_mem_mgr_alloc_cmd *cmd)
 		}
 	}
 
-	mutex_lock(&tbl.bufq[idx].q_lock);
-	tbl.bufq[idx].fd = fd;
-	tbl.bufq[idx].dma_buf = NULL;
-	tbl.bufq[idx].flags = cmd->flags;
-	tbl.bufq[idx].buf_handle = GET_MEM_HANDLE(idx, fd);
+	mutex_lock(&tbl->bufq[idx].q_lock);
+	tbl->bufq[idx].fd = fd;
+	tbl->bufq[idx].dma_buf = NULL;
+	tbl->bufq[idx].flags = cmd->flags;
+	tbl->bufq[idx].buf_handle = GET_MEM_HANDLE(idx, fd);
 
 	if (cmd->flags & CAM_MEM_FLAG_KMD_ACCESS) {
 		rc = _mm_map_cpu_va(dmabuf, &kvaddr, &klen);
@@ -739,28 +753,28 @@ int cam_mm_ioctl_cmd_alloc_map(struct cam_mem_mgr_alloc_cmd *cmd)
 		}
 	}
 
-	tbl.bufq[idx].kmdvaddr = kvaddr;
-	tbl.bufq[idx].vaddr = hw_vaddr;
-	tbl.bufq[idx].dma_buf = dmabuf;
-	tbl.bufq[idx].len = cmd->len;
-	tbl.bufq[idx].num_hdl = cmd->num_hdl;
-	memcpy(tbl.bufq[idx].hdls, cmd->mmu_hdls,
+	tbl->bufq[idx].kmdvaddr = kvaddr;
+	tbl->bufq[idx].vaddr = hw_vaddr;
+	tbl->bufq[idx].dma_buf = dmabuf;
+	tbl->bufq[idx].len = cmd->len;
+	tbl->bufq[idx].num_hdl = cmd->num_hdl;
+	memcpy(tbl->bufq[idx].hdls, cmd->mmu_hdls,
 				   sizeof(int32_t) * cmd->num_hdl);
-	tbl.bufq[idx].is_imported = false;
-	mutex_unlock(&tbl.bufq[idx].q_lock);
+	tbl->bufq[idx].is_imported = false;
+	mutex_unlock(&tbl->bufq[idx].q_lock);
 
-	cmd->out.buf_handle = tbl.bufq[idx].buf_handle;
-	cmd->out.fd = tbl.bufq[idx].fd;
+	cmd->out.buf_handle = tbl->bufq[idx].buf_handle;
+	cmd->out.fd = tbl->bufq[idx].fd;
 	cmd->out.vaddr = 0;
 
 	CAM_DBG(CAM_MEM, "fd=%d, flags=0x%x, hdls=%d, idx=%d, hdl=%x, len=%zu",
 		cmd->out.fd, cmd->flags, cmd->num_hdl, idx, cmd->out.buf_handle,
-		tbl.bufq[idx].len);
+		tbl->bufq[idx].len);
 
 	return rc;
 
 map_kernel_fail:
-	mutex_unlock(&tbl.bufq[idx].q_lock);
+	mutex_unlock(&tbl->bufq[idx].q_lock);
 map_hw_fail:
 	_mm_bufq_release_slot(idx);
 slot_fail:
@@ -770,6 +784,7 @@ slot_fail:
 
 int cam_mm_ioctl_cmd_map(struct cam_mem_mgr_map_cmd *cmd)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int32_t idx;
 	int rc;
 	struct dma_buf *dmabuf;
@@ -821,32 +836,32 @@ int cam_mm_ioctl_cmd_map(struct cam_mem_mgr_map_cmd *cmd)
 		goto map_fail;
 	}
 
-	mutex_lock(&tbl.bufq[idx].q_lock);
-	tbl.bufq[idx].fd = cmd->fd;
-	tbl.bufq[idx].dma_buf = NULL;
-	tbl.bufq[idx].flags = cmd->flags;
-	tbl.bufq[idx].buf_handle = GET_MEM_HANDLE(idx, cmd->fd);
-	tbl.bufq[idx].kmdvaddr = 0;
+	mutex_lock(&tbl->bufq[idx].q_lock);
+	tbl->bufq[idx].fd = cmd->fd;
+	tbl->bufq[idx].dma_buf = NULL;
+	tbl->bufq[idx].flags = cmd->flags;
+	tbl->bufq[idx].buf_handle = GET_MEM_HANDLE(idx, cmd->fd);
+	tbl->bufq[idx].kmdvaddr = 0;
 
 	if (cmd->num_hdl > 0)
-		tbl.bufq[idx].vaddr = hw_vaddr;
+		tbl->bufq[idx].vaddr = hw_vaddr;
 	else
-		tbl.bufq[idx].vaddr = 0;
+		tbl->bufq[idx].vaddr = 0;
 
-	tbl.bufq[idx].dma_buf = dmabuf;
-	tbl.bufq[idx].len = len;
-	tbl.bufq[idx].num_hdl = cmd->num_hdl;
-	memcpy(tbl.bufq[idx].hdls, cmd->mmu_hdls,
+	tbl->bufq[idx].dma_buf = dmabuf;
+	tbl->bufq[idx].len = len;
+	tbl->bufq[idx].num_hdl = cmd->num_hdl;
+	memcpy(tbl->bufq[idx].hdls, cmd->mmu_hdls,
 		sizeof(int32_t) * cmd->num_hdl);
-	tbl.bufq[idx].is_imported = true;
-	mutex_unlock(&tbl.bufq[idx].q_lock);
+	tbl->bufq[idx].is_imported = true;
+	mutex_unlock(&tbl->bufq[idx].q_lock);
 
-	cmd->out.buf_handle = tbl.bufq[idx].buf_handle;
+	cmd->out.buf_handle = tbl->bufq[idx].buf_handle;
 	cmd->out.vaddr = 0;
 
 	CAM_DBG(CAM_MEM, "fd=%d, flags=0x%x, hdls=%d, idx=%d, hdl=%x, len=%zu",
 		cmd->fd, cmd->flags, cmd->num_hdl, idx, cmd->out.buf_handle,
-		tbl.bufq[idx].len);
+		tbl->bufq[idx].len);
 
 	return rc;
 
@@ -857,6 +872,7 @@ map_fail:
 
 int cam_mm_ioctl_cmd_cache(struct cam_mem_cache_ops_cmd *cmd)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int rc = 0, idx;
 	uint32_t cache_dir = DMA_BIDIRECTIONAL;
 	unsigned long dmabuf_flag = 0;
@@ -868,19 +884,19 @@ int cam_mm_ioctl_cmd_cache(struct cam_mem_cache_ops_cmd *cmd)
 	if (idx >= CAM_MEM_BUFQ_MAX || idx <= 0)
 		return -EINVAL;
 
-	mutex_lock(&tbl.bufq[idx].q_lock);
+	mutex_lock(&tbl->bufq[idx].q_lock);
 
-	if (!tbl.bufq[idx].active) {
+	if (!tbl->bufq[idx].active) {
 		rc = -EINVAL;
 		goto end;
 	}
 
-	if (cmd->buf_handle != tbl.bufq[idx].buf_handle) {
+	if (cmd->buf_handle != tbl->bufq[idx].buf_handle) {
 		rc = -EINVAL;
 		goto end;
 	}
 
-	rc = dma_buf_get_flags(tbl.bufq[idx].dma_buf, &dmabuf_flag);
+	rc = dma_buf_get_flags(tbl->bufq[idx].dma_buf, &dmabuf_flag);
 	if (rc) {
 		CAM_ERR(CAM_MEM, "cache get flags failed %d", rc);
 		goto end;
@@ -910,29 +926,30 @@ int cam_mm_ioctl_cmd_cache(struct cam_mem_cache_ops_cmd *cmd)
 	}
 #endif
 	if (cmd->mem_cache_ops == CAM_MEM_CLEAN_INV_CACHE)
-		rc = dma_buf_begin_cpu_access(tbl.bufq[idx].dma_buf,
+		rc = dma_buf_begin_cpu_access(tbl->bufq[idx].dma_buf,
 					      DMA_BIDIRECTIONAL);
 	else
-		rc = dma_buf_begin_cpu_access(tbl.bufq[idx].dma_buf,
+		rc = dma_buf_begin_cpu_access(tbl->bufq[idx].dma_buf,
 					      DMA_TO_DEVICE);
 	if (rc) {
 		CAM_ERR(CAM_MEM, "dma begin access failed rc=%d", rc);
 		goto end;
 	}
 
-	rc = dma_buf_end_cpu_access(tbl.bufq[idx].dma_buf, cache_dir);
+	rc = dma_buf_end_cpu_access(tbl->bufq[idx].dma_buf, cache_dir);
 	if (rc) {
 		CAM_ERR(CAM_MEM, "dma end access failed rc=%d", rc);
 		goto end;
 	}
 
 end:
-	mutex_unlock(&tbl.bufq[idx].q_lock);
+	mutex_unlock(&tbl->bufq[idx].q_lock);
 	return rc;
 }
 
 int cam_mm_ioctl_cmd_release(struct cam_mem_mgr_release_cmd *cmd)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int idx;
 	int rc;
 
@@ -948,14 +965,14 @@ int cam_mm_ioctl_cmd_release(struct cam_mem_mgr_release_cmd *cmd)
 		return -EINVAL;
 	}
 
-	if (!tbl.bufq[idx].active) {
+	if (!tbl->bufq[idx].active) {
 		CAM_ERR(CAM_MEM, "Released buffer state should be active");
 		return -EINVAL;
 	}
 
-	if (tbl.bufq[idx].buf_handle != cmd->buf_handle) {
+	if (tbl->bufq[idx].buf_handle != cmd->buf_handle) {
 		CAM_ERR(CAM_MEM, "Buf handle %d not matching, table %d, idx=%d",
-			cmd->buf_handle, tbl.bufq[idx].buf_handle, idx);
+			cmd->buf_handle, tbl->bufq[idx].buf_handle, idx);
 		return -EINVAL;
 	}
 
@@ -968,6 +985,7 @@ int cam_mm_ioctl_cmd_release(struct cam_mem_mgr_release_cmd *cmd)
 int cam_mm_request_memory(struct cam_mem_mgr_request_desc *inp,
 			  struct cam_mem_mgr_memory_desc *out)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	struct dma_buf *buf = NULL;
 	int ion_fd = -1;
 	int rc = 0;
@@ -1053,21 +1071,21 @@ int cam_mm_request_memory(struct cam_mem_mgr_request_desc *inp,
 		goto slot_fail;
 	}
 
-	mutex_lock(&tbl.bufq[idx].q_lock);
+	mutex_lock(&tbl->bufq[idx].q_lock);
 	mem_handle = GET_MEM_HANDLE(idx, ion_fd);
-	tbl.bufq[idx].dma_buf = buf;
-	tbl.bufq[idx].fd = -1;
-	tbl.bufq[idx].flags = inp->flags;
-	tbl.bufq[idx].buf_handle = mem_handle;
-	tbl.bufq[idx].kmdvaddr = kvaddr;
+	tbl->bufq[idx].dma_buf = buf;
+	tbl->bufq[idx].fd = -1;
+	tbl->bufq[idx].flags = inp->flags;
+	tbl->bufq[idx].buf_handle = mem_handle;
+	tbl->bufq[idx].kmdvaddr = kvaddr;
 
-	tbl.bufq[idx].vaddr = iova;
+	tbl->bufq[idx].vaddr = iova;
 
-	tbl.bufq[idx].len = inp->size;
-	tbl.bufq[idx].num_hdl = num_hdl;
-	memcpy(tbl.bufq[idx].hdls, &smmu_hdl, sizeof(int32_t));
-	tbl.bufq[idx].is_imported = false;
-	mutex_unlock(&tbl.bufq[idx].q_lock);
+	tbl->bufq[idx].len = inp->size;
+	tbl->bufq[idx].num_hdl = num_hdl;
+	memcpy(tbl->bufq[idx].hdls, &smmu_hdl, sizeof(int32_t));
+	tbl->bufq[idx].is_imported = false;
+	mutex_unlock(&tbl->bufq[idx].q_lock);
 
 	out->kva = kvaddr;
 	out->iova = (uint32_t)iova;
@@ -1089,6 +1107,7 @@ ion_fail:
 
 int cam_mm_release_memory(struct cam_mem_mgr_memory_desc *inp)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int32_t idx;
 	int rc;
 
@@ -1103,8 +1122,8 @@ int cam_mm_release_memory(struct cam_mem_mgr_memory_desc *inp)
 		return -EINVAL;
 	}
 
-	if (!tbl.bufq[idx].active) {
-		if (tbl.bufq[idx].vaddr == 0) {
+	if (!tbl->bufq[idx].active) {
+		if (tbl->bufq[idx].vaddr == 0) {
 			CAM_ERR(CAM_MEM, "buffer is released already");
 			return 0;
 		}
@@ -1112,7 +1131,7 @@ int cam_mm_release_memory(struct cam_mem_mgr_memory_desc *inp)
 		return -EINVAL;
 	}
 
-	if (tbl.bufq[idx].buf_handle != inp->mem_handle) {
+	if (tbl->bufq[idx].buf_handle != inp->mem_handle) {
 		CAM_ERR(CAM_MEM,
 			"Released buf handle not matching within table");
 		return -EINVAL;
@@ -1128,6 +1147,7 @@ int cam_mm_acquire_mem_region(struct cam_mem_mgr_request_desc *inp,
 			      enum cam_smmu_region_id region,
 			      struct cam_mem_mgr_memory_desc *out)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	struct dma_buf *buf = NULL;
 	int rc = 0;
 	int ion_fd = -1;
@@ -1181,21 +1201,21 @@ int cam_mm_acquire_mem_region(struct cam_mem_mgr_request_desc *inp,
 		goto slot_fail;
 	}
 
-	mutex_lock(&tbl.bufq[idx].q_lock);
+	mutex_lock(&tbl->bufq[idx].q_lock);
 	mem_handle = GET_MEM_HANDLE(idx, ion_fd);
-	tbl.bufq[idx].fd = -1;
-	tbl.bufq[idx].dma_buf = buf;
-	tbl.bufq[idx].flags = inp->flags;
-	tbl.bufq[idx].buf_handle = mem_handle;
-	tbl.bufq[idx].kmdvaddr = 0;
+	tbl->bufq[idx].fd = -1;
+	tbl->bufq[idx].dma_buf = buf;
+	tbl->bufq[idx].flags = inp->flags;
+	tbl->bufq[idx].buf_handle = mem_handle;
+	tbl->bufq[idx].kmdvaddr = 0;
 
-	tbl.bufq[idx].vaddr = iova;
+	tbl->bufq[idx].vaddr = iova;
 
-	tbl.bufq[idx].len = request_len;
-	tbl.bufq[idx].num_hdl = num_hdl;
-	memcpy(tbl.bufq[idx].hdls, &smmu_hdl, sizeof(int32_t));
-	tbl.bufq[idx].is_imported = false;
-	mutex_unlock(&tbl.bufq[idx].q_lock);
+	tbl->bufq[idx].len = request_len;
+	tbl->bufq[idx].num_hdl = num_hdl;
+	memcpy(tbl->bufq[idx].hdls, &smmu_hdl, sizeof(int32_t));
+	tbl->bufq[idx].is_imported = false;
+	mutex_unlock(&tbl->bufq[idx].q_lock);
 
 	out->kva = 0;
 	out->iova = (uint32_t)iova;
@@ -1216,6 +1236,7 @@ ion_fail:
 
 int cam_mm_release_mem_region(struct cam_mem_mgr_memory_desc *inp)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int32_t idx;
 	int rc;
 	int32_t smmu_hdl;
@@ -1236,8 +1257,8 @@ int cam_mm_release_mem_region(struct cam_mem_mgr_memory_desc *inp)
 		return -EINVAL;
 	}
 
-	if (!tbl.bufq[idx].active) {
-		if (tbl.bufq[idx].vaddr == 0) {
+	if (!tbl->bufq[idx].active) {
+		if (tbl->bufq[idx].vaddr == 0) {
 			CAM_ERR(CAM_MEM, "buffer is released already");
 			return 0;
 		}
@@ -1245,19 +1266,19 @@ int cam_mm_release_mem_region(struct cam_mem_mgr_memory_desc *inp)
 		return -EINVAL;
 	}
 
-	if (tbl.bufq[idx].buf_handle != inp->mem_handle) {
+	if (tbl->bufq[idx].buf_handle != inp->mem_handle) {
 		CAM_ERR(CAM_MEM,
 			"Released buf handle not matching within table");
 		return -EINVAL;
 	}
 
-	if (tbl.bufq[idx].num_hdl != 1) {
+	if (tbl->bufq[idx].num_hdl != 1) {
 		CAM_ERR(CAM_MEM,
 			"Sec heap region should have only one smmu hdl");
 		return -ENODEV;
 	}
 
-	memcpy(&smmu_hdl, tbl.bufq[idx].hdls,
+	memcpy(&smmu_hdl, tbl->bufq[idx].hdls,
 		sizeof(int32_t));
 	if (inp->smmu_hdl != smmu_hdl) {
 		CAM_ERR(CAM_MEM,
@@ -1280,39 +1301,46 @@ int cam_mm_release_mem_region(struct cam_mem_mgr_memory_desc *inp)
 	return rc;
 }
 
-int cam_mem_mgr_init(void)
+int cam_mem_mgr_init(struct device *dev)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
 	int i;
 	int bitmap_size;
 
-	memset(tbl.bufq, 0, sizeof(tbl.bufq));
+	memset(&cmm_ctx, 0, sizeof(cmm_ctx));
+
+	cmm_ctx.dev = dev;
 
 	bitmap_size = BITS_TO_LONGS(CAM_MEM_BUFQ_MAX) * sizeof(long);
-	tbl.bitmap = kzalloc(bitmap_size, GFP_KERNEL);
-	if (!tbl.bitmap)
+	tbl->bitmap = kzalloc(bitmap_size, GFP_KERNEL);
+	if (!tbl->bitmap)
 		return -ENOMEM;
 
-	tbl.bits = bitmap_size * BITS_PER_BYTE;
-	bitmap_zero(tbl.bitmap, tbl.bits);
+	tbl->bits = bitmap_size * BITS_PER_BYTE;
+	bitmap_zero(tbl->bitmap, tbl->bits);
 	/* We need to reserve slot 0 because 0 is invalid */
-	set_bit(0, tbl.bitmap);
+	set_bit(0, tbl->bitmap);
 
 	for (i = 1; i < CAM_MEM_BUFQ_MAX; i++) {
-		tbl.bufq[i].fd = -1;
-		tbl.bufq[i].buf_handle = -1;
+		tbl->bufq[i].fd = -1;
+		tbl->bufq[i].buf_handle = -1;
 	}
-	mutex_init(&tbl.m_lock);
+	mutex_init(&tbl->m_lock);
 
 	return 0;
 }
 
-void cam_mem_mgr_exit(void)
+void cam_mem_mgr_exit(struct device *dev)
 {
+	struct cam_mem_table *tbl = &cmm_ctx.tbl;
+
 	_mm_bufq_table_cleanup();
-	mutex_lock(&tbl.m_lock);
-	bitmap_zero(tbl.bitmap, tbl.bits);
-	kfree(tbl.bitmap);
-	tbl.bitmap = NULL;
-	mutex_unlock(&tbl.m_lock);
-	mutex_destroy(&tbl.m_lock);
+	mutex_lock(&tbl->m_lock);
+	bitmap_zero(tbl->bitmap, tbl->bits);
+	kfree(tbl->bitmap);
+	tbl->bitmap = NULL;
+	mutex_unlock(&tbl->m_lock);
+	mutex_destroy(&tbl->m_lock);
+
+	cmm_ctx.dev = NULL;
 }

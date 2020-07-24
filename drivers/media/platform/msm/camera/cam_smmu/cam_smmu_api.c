@@ -546,7 +546,7 @@ static int _smmu_map_buf(struct dma_buf *buf, int idx,
 
 		if (rc < 0) {
 			CAM_ERR(CAM_SMMU,
-				"IOVA alloc failed for shared memory, size=%zu, idx=%d, handle=%d",
+				"IOVA alloc fail, size=%zu, idx=%d, handle=%d",
 				*len_ptr, idx,
 				iommu_cb_set.cb_info[idx].handle);
 			goto err_unmap_sg;
