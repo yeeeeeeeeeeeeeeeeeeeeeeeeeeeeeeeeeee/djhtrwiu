@@ -27,6 +27,7 @@
 #include "cam_req_mgr_util.h"
 #include "cam_smmu_api.h"
 #include "cam_debug_util.h"
+#include "cam_buf_mgr.h"
 #include "cam_mem_mgr.h"
 
 static struct cam_mm_context cmm_ctx;
@@ -1310,6 +1311,7 @@ int cam_mem_mgr_init(struct device *dev)
 	memset(&cmm_ctx, 0, sizeof(cmm_ctx));
 
 	cmm_ctx.dev = dev;
+	cam_buf_mgr_init(&cmm_ctx);
 
 	bitmap_size = BITS_TO_LONGS(CAM_MEM_BUFQ_MAX) * sizeof(long);
 	tbl->bitmap = kzalloc(bitmap_size, GFP_KERNEL);
@@ -1342,5 +1344,6 @@ void cam_mem_mgr_exit(struct device *dev)
 	mutex_unlock(&tbl->m_lock);
 	mutex_destroy(&tbl->m_lock);
 
+	cam_buf_mgr_exit(&cmm_ctx);
 	cmm_ctx.dev = NULL;
 }
