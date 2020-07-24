@@ -483,7 +483,6 @@ static int _ops_dmabuf_beg_cpu_access(struct dma_buf *dmabuf,
 				      enum dma_data_direction direction)
 {
 	struct cam_buf_desc *dsc = dmabuf->priv;
-	struct cam_buffer *cbuf;
 	void *vaddr = NULL;
 
 	if (!dsc || !dsc->cbuf) {
@@ -491,7 +490,7 @@ static int _ops_dmabuf_beg_cpu_access(struct dma_buf *dmabuf,
 		return -EIO;
 	}
 
-	vaddr = cbuf->vaddr;
+	vaddr = dsc->cbuf->vaddr;
 
 	return PTR_ERR_OR_ZERO(vaddr);
 }

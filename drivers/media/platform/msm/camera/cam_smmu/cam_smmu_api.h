@@ -278,21 +278,6 @@ int cam_smmu_get_region_info(int32_t smmu_hdl,
 	struct cam_smmu_region_info *region_info);
 
 /**
- * @brief Reserves secondary heap
- *
- * @param smmu_hdl: SMMU handle identifying the context bank
- * @param iova: IOVA of secondary heap after reservation has completed
- * @param buf: Allocated dma_buf for secondary heap
- * @param request_len: Length of secondary heap after reservation has completed
- *
- * @return Status of operation. Negative in case of error. Zero otherwise.
- */
-int cam_smmu_reserve_sec_heap(int32_t smmu_hdl,
-	struct dma_buf *buf,
-	dma_addr_t *iova,
-	size_t *request_len);
-
-/**
  * @brief Releases secondary heap
  *
  * @param smmu_hdl: SMMU handle identifying the context bank
