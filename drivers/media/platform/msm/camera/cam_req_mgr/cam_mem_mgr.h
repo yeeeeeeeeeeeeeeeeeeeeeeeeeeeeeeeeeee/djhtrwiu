@@ -22,7 +22,7 @@
 #define CAM_MEM_BUFQ_MAX 1024
 
 /* Enum for possible mem mgr states */
-enum cam_mem_mgr_state {
+enum _mem_mgr_state {
 	CAM_MEM_MGR_UNINITIALIZED,
 	CAM_MEM_MGR_INITIALIZED,
 };
@@ -88,7 +88,7 @@ struct cam_mem_table {
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd);
+int cam_mm_ioctl_cmd_alloc_map(struct cam_mem_mgr_alloc_cmd *cmd);
 
 /**
  * @brief: Releases a buffer reference
@@ -97,7 +97,7 @@ int cam_mem_mgr_alloc_and_map(struct cam_mem_mgr_alloc_cmd *cmd);
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_mgr_release(struct cam_mem_mgr_release_cmd *cmd);
+int cam_mm_ioctl_cmd_release(struct cam_mem_mgr_release_cmd *cmd);
 
 /**
  * @brief Maps a buffer
@@ -106,7 +106,7 @@ int cam_mem_mgr_release(struct cam_mem_mgr_release_cmd *cmd);
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_mgr_map(struct cam_mem_mgr_map_cmd *cmd);
+int cam_mm_ioctl_cmd_map(struct cam_mem_mgr_map_cmd *cmd);
 
 /**
  * @brief: Perform cache ops on the buffer
@@ -115,7 +115,7 @@ int cam_mem_mgr_map(struct cam_mem_mgr_map_cmd *cmd);
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_mgr_cache_ops(struct cam_mem_cache_ops_cmd *cmd);
+int cam_mm_ioctl_cmd_cache(struct cam_mem_cache_ops_cmd *cmd);
 
 /**
  * @brief: Initializes the memory manager
@@ -129,6 +129,6 @@ int cam_mem_mgr_init(void);
  *
  * @return None
  */
-void cam_mem_mgr_deinit(void);
+void cam_mem_mgr_exit(void);
 
 #endif /* _CAM_MEM_MGR_H_ */

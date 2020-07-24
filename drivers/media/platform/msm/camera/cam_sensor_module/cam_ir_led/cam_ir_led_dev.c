@@ -166,7 +166,7 @@ static int32_t cam_ir_led_config(struct cam_ir_led_ctrl *ictrl,
 		return rc;
 	}
 
-	rc = cam_mem_get_cpu_buf(config.packet_handle,
+	rc = cam_mm_get_cpu_buf(config.packet_handle,
 		(uintptr_t *)&generic_ptr, &len_of_buffer);
 	if (rc) {
 		CAM_ERR(CAM_IR_LED, "Failed in getting the buffer : %d", rc);
@@ -187,7 +187,7 @@ static int32_t cam_ir_led_config(struct cam_ir_led_ctrl *ictrl,
 	offset = (uint32_t *)((uint8_t *)&csl_packet->payload +
 		csl_packet->cmd_buf_offset);
 	cmd_desc = (struct cam_cmd_buf_desc *)(offset);
-	rc = cam_mem_get_cpu_buf(cmd_desc->mem_handle,
+	rc = cam_mm_get_cpu_buf(cmd_desc->mem_handle,
 		(uintptr_t *)&generic_ptr, &len_of_buffer);
 	if (rc < 0) {
 		CAM_ERR(CAM_IR_LED, "Failed to get the command Buffer");

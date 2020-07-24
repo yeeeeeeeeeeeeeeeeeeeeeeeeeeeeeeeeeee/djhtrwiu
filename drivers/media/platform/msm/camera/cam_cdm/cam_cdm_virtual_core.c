@@ -100,7 +100,7 @@ int cam_virtual_cdm_submit_bl(struct cam_hw_info *cdm_hw,
 			break;
 		}
 		if (req->data->type == CAM_CDM_BL_CMD_TYPE_MEM_HANDLE) {
-			rc = cam_mem_get_cpu_buf(
+			rc = cam_mm_get_cpu_buf(
 				cdm_cmd->cmd[i].bl_addr.mem_handle, &vaddr_ptr,
 				&len);
 		} else if (req->data->type ==

@@ -75,7 +75,7 @@ static int cam_icp_dump_io_cfg(struct cam_icp_hw_ctx_data *ctx_data,
 	char      buf[512];
 	int       used = 0;
 
-	rc = cam_mem_get_cpu_buf(buf_handle, &vaddr_ptr, &len);
+	rc = cam_mm_get_cpu_buf(buf_handle, &vaddr_ptr, &len);
 	if (rc) {
 		CAM_ERR(CAM_ICP, "Unable to get io_cfg buf address for %d",
 			ctx_data->ctx_id);
@@ -2215,16 +2215,16 @@ static void cam_icp_free_hfi_mem(void)
 	int rc;
 
 	cam_smmu_dealloc_firmware(icp_hw_mgr.iommu_hdl);
-	rc = cam_mem_mgr_free_memory_region(&icp_hw_mgr.hfi_mem.sec_heap);
+	rc = cam_mm_release_mem_region(&icp_hw_mgr.hfi_mem.sec_heap);
 	if (rc)
 		CAM_ERR(CAM_ICP, "failed to unreserve sec heap");
 
 	cam_smmu_dealloc_qdss(icp_hw_mgr.iommu_hdl);
-	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.qtbl);
-	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.cmd_q);
-	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.msg_q);
-	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.dbg_q);
-	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.sfr_buf);
+	cam_mm_release_memory(&icp_hw_mgr.hfi_mem.qtbl);
+	cam_mm_release_memory(&icp_hw_mgr.hfi_mem.cmd_q);
+	cam_mm_release_memory(&icp_hw_mgr.hfi_mem.msg_q);
+	cam_mm_release_memory(&icp_hw_mgr.hfi_mem.dbg_q);
+	cam_mm_release_memory(&icp_hw_mgr.hfi_mem.sfr_buf);
 }
 
 static int cam_icp_alloc_secheap_mem(struct cam_mem_mgr_memory_desc *secheap)
@@ -2249,7 +2249,7 @@ static int cam_icp_alloc_secheap_mem(struct cam_mem_mgr_memory_desc *secheap)
 	alloc.align = 0;
 	alloc.flags = 0;
 	alloc.smmu_hdl = icp_hw_mgr.iommu_hdl;
-	rc = cam_mem_mgr_reserve_memory_region(&alloc,
+	rc = cam_mm_acquire_mem_region(&alloc,
 		CAM_SMMU_REGION_SECHEAP,
 		&out);
 	if (rc) {
@@ -2278,7 +2278,7 @@ static int cam_icp_alloc_sfr_mem(struct cam_mem_mgr_memory_desc *sfr)
 		CAM_MEM_FLAG_HW_SHARED_ACCESS;
 
 	alloc.smmu_hdl = icp_hw_mgr.iommu_hdl;
-	rc = cam_mem_mgr_request_mem(&alloc, &out);
+	rc = cam_mm_request_memory(&alloc, &out);
 	if (rc)
 		return rc;
 
@@ -2302,7 +2302,7 @@ static int cam_icp_alloc_shared_mem(struct cam_mem_mgr_memory_desc *qtbl)
 	alloc.flags = CAM_MEM_FLAG_HW_READ_WRITE |
 		CAM_MEM_FLAG_HW_SHARED_ACCESS;
 	alloc.smmu_hdl = icp_hw_mgr.iommu_hdl;
-	rc = cam_mem_mgr_request_mem(&alloc, &out);
+	rc = cam_mm_request_memory(&alloc, &out);
 	if (rc)
 		return rc;
 
@@ -2443,17 +2443,17 @@ static int cam_icp_allocate_hfi_mem(void)
 
 	return rc;
 get_io_mem_failed:
-	cam_mem_mgr_free_memory_region(&icp_hw_mgr.hfi_mem.sec_heap);
+	cam_mm_release_mem_region(&icp_hw_mgr.hfi_mem.sec_heap);
 sec_heap_alloc_failed:
-	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.sfr_buf);
+	cam_mm_release_memory(&icp_hw_mgr.hfi_mem.sfr_buf);
 sfr_buf_alloc_failed:
-	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.dbg_q);
+	cam_mm_release_memory(&icp_hw_mgr.hfi_mem.dbg_q);
 dbg_q_alloc_failed:
-	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.msg_q);
+	cam_mm_release_memory(&icp_hw_mgr.hfi_mem.msg_q);
 msg_q_alloc_failed:
-	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.cmd_q);
+	cam_mm_release_memory(&icp_hw_mgr.hfi_mem.cmd_q);
 cmd_q_alloc_failed:
-	cam_mem_mgr_release_mem(&icp_hw_mgr.hfi_mem.qtbl);
+	cam_mm_release_memory(&icp_hw_mgr.hfi_mem.qtbl);
 qtbl_alloc_failed:
 	cam_smmu_dealloc_qdss(icp_hw_mgr.iommu_hdl);
 fw_alloc_failed:
@@ -3560,7 +3560,7 @@ static int cam_icp_mgr_put_cmd_buf(struct cam_packet *packet)
 
 	for (i = 0; i < packet->num_cmd_buf; i++) {
 		if (cmd_desc[i].type == CAM_CMD_BUF_FW) {
-			if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle))
+			if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle))
 				CAM_WARN(CAM_ICP, "put cmd buf failed: 0x%x",
 					cmd_desc[i].mem_handle);
 		}
@@ -3591,7 +3591,7 @@ static int cam_icp_mgr_process_cmd_desc(struct cam_icp_hw_mgr *hw_mgr,
 	*fw_cmd_buf_iova_addr = 0;
 	for (i = 0; i < packet->num_cmd_buf; i++, num_cmd_buf++) {
 		if (cmd_desc[i].type == CAM_CMD_BUF_FW) {
-			rc = cam_mem_get_io_buf(cmd_desc[i].mem_handle,
+			rc = cam_mm_get_io_buf(cmd_desc[i].mem_handle,
 				hw_mgr->iommu_hdl, &addr, &len);
 			if (rc) {
 				CAM_ERR(CAM_ICP, "get cmd buf failed %x",
@@ -3617,7 +3617,7 @@ static int cam_icp_mgr_process_cmd_desc(struct cam_icp_hw_mgr *hw_mgr,
 
 			*fw_cmd_buf_iova_addr =
 				(*fw_cmd_buf_iova_addr + cmd_desc[i].offset);
-			rc = cam_mem_get_cpu_buf(cmd_desc[i].mem_handle,
+			rc = cam_mm_get_cpu_buf(cmd_desc[i].mem_handle,
 				&cpu_addr, &len);
 			if (rc || !cpu_addr) {
 				CAM_ERR(CAM_ICP, "get cmd buf failed %x",
@@ -3693,7 +3693,7 @@ static int cam_icp_mgr_process_cmd_desc(struct cam_icp_hw_mgr *hw_mgr,
 rel_cmd_buf:
 	for (i = num_cmd_buf; i >= 0; i--) {
 		if (cmd_desc[i].type == CAM_CMD_BUF_FW) {
-			if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle)) {
+			if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle)) {
 				CAM_WARN(CAM_ICP, "put cmd buf failed 0x%x",
 					cmd_desc[i].mem_handle);
 			}
@@ -3794,7 +3794,7 @@ static int cam_icp_process_stream_settings(
 		return -ENOMEM;
 
 	for (i = 0; i < cmd_mem_regions->num_regions; i++) {
-		rc = cam_mem_get_io_buf(
+		rc = cam_mm_get_io_buf(
 			cmd_mem_regions->map_info_array[i].mem_handle,
 			icp_hw_mgr.iommu_hdl, &iova, &len);
 		if (rc) {
@@ -3918,7 +3918,7 @@ static int cam_icp_packet_generic_blob_handler(void *user_data,
 		}
 		CAM_DBG(CAM_ICP, "buf handle %d",
 			ctx_data->icp_dev_io_info.io_config_cmd_handle);
-		rc = cam_mem_get_io_buf(
+		rc = cam_mm_get_io_buf(
 			ctx_data->icp_dev_io_info.io_config_cmd_handle,
 			icp_hw_mgr.iommu_hdl,
 			blob->io_buf_addr, &io_buf_size);
@@ -4116,7 +4116,7 @@ static void cam_icp_mgr_print_io_bufs(struct cam_packet *packet,
 			mmu_hdl = cam_mem_is_secure_buf(
 				io_cfg[i].mem_handle[j]) ? sec_mmu_hdl :
 				iommu_hdl;
-			rc = cam_mem_get_io_buf(io_cfg[i].mem_handle[j],
+			rc = cam_mm_get_io_buf(io_cfg[i].mem_handle[j],
 				mmu_hdl, &iova_addr, &src_buf_size);
 			if (rc < 0) {
 				CAM_ERR(CAM_UTIL, "get src buf address fail");
@@ -4493,7 +4493,7 @@ hw_dump:
 		frm_process->submit_timestamp[i].tv_usec,
 		cur_time.tv_sec,
 		cur_time.tv_usec);
-	rc  = cam_mem_get_cpu_buf(dump_args->buf_handle,
+	rc  = cam_mm_get_cpu_buf(dump_args->buf_handle,
 		&icp_dump_args.cpu_addr, &icp_dump_args.buf_len);
 	if (!icp_dump_args.cpu_addr || !icp_dump_args.buf_len || rc) {
 		CAM_ERR(CAM_ICP,
@@ -4531,7 +4531,7 @@ hw_dump:
 		sizeof(struct cam_icp_hw_dump_args));
 	dump_args->offset = icp_dump_args.offset;
 end:
-	rc  = cam_mem_put_cpu_buf(dump_args->buf_handle);
+	rc  = cam_mm_put_cpu_buf(dump_args->buf_handle);
 	return rc;
 }
 
@@ -4881,7 +4881,7 @@ static int cam_icp_mgr_acquire_hw(void *hw_mgr_priv, void *acquire_hw_args)
 
 	CAM_DBG(CAM_ICP, "acquire io buf handle %d",
 		icp_dev_acquire_info->io_config_cmd_handle);
-	rc = cam_mem_get_io_buf(
+	rc = cam_mm_get_io_buf(
 		icp_dev_acquire_info->io_config_cmd_handle,
 		hw_mgr->iommu_hdl,
 		&io_buf_addr, &io_buf_size);
@@ -5311,7 +5311,7 @@ static int cam_icp_util_dump_frame_data(struct cam_packet *packet,
 
 	for (i = 0; i < packet->num_cmd_buf; i++, num_cmd_buf++) {
 		if (cmd_desc[i].type == CAM_CMD_BUF_FW) {
-			rc = cam_mem_get_cpu_buf(cmd_desc[i].mem_handle,
+			rc = cam_mm_get_cpu_buf(cmd_desc[i].mem_handle,
 				&cpu_addr, &len);
 			if (rc || !cpu_addr) {
 				CAM_ERR(CAM_ICP, "get cmd buf failed %x",

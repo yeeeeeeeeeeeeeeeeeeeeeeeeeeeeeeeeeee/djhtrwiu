@@ -183,7 +183,7 @@ static int cam_isp_update_dual_config(
 	}
 
 put_buf:
-	if (cam_mem_put_cpu_buf(cmd_desc->mem_handle))
+	if (cam_mm_put_cpu_buf(cmd_desc->mem_handle))
 		CAM_WARN(CAM_UTIL, "Failed to put buf: 0x%x",
 			cmd_desc->mem_handle);
 
@@ -619,7 +619,7 @@ int cam_isp_add_io_buffers(
 					return -EINVAL;
 				}
 
-				rc = cam_mem_get_io_buf(
+				rc = cam_mm_get_io_buf(
 					io_cfg[i].mem_handle[plane_id],
 					mmu_hdl, &io_addr[plane_id], &size);
 				if (rc) {
@@ -754,7 +754,7 @@ int cam_isp_add_io_buffers(
 					return -EINVAL;
 				}
 
-				rc = cam_mem_get_io_buf(
+				rc = cam_mm_get_io_buf(
 					io_cfg[i].mem_handle[plane_id],
 					mmu_hdl, &io_addr[plane_id], &size);
 				if (rc) {

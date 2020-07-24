@@ -194,7 +194,7 @@ static int cam_req_mgr_close(struct file *filep)
 	spin_unlock_bh(&g_dev.cam_eventq_lock);
 
 	cam_req_mgr_util_free_hdls();
-	cam_mem_mgr_deinit();
+	cam_mem_mgr_exit();
 	mutex_unlock(&g_dev.cam_lock);
 
 	return 0;
@@ -397,7 +397,7 @@ static long cam_private_ioctl(struct file *file, void *fh,
 			break;
 		}
 
-		rc = cam_mem_mgr_alloc_and_map(&cmd);
+		rc = cam_mm_ioctl_cmd_alloc_map(&cmd);
 		if (!rc)
 			if (copy_to_user(
 				u64_to_user_ptr(k_ioctl->handle),
@@ -420,7 +420,7 @@ static long cam_private_ioctl(struct file *file, void *fh,
 			break;
 		}
 
-		rc = cam_mem_mgr_map(&cmd);
+		rc = cam_mm_ioctl_cmd_map(&cmd);
 		if (!rc)
 			if (copy_to_user(
 				u64_to_user_ptr(k_ioctl->handle),
@@ -443,7 +443,7 @@ static long cam_private_ioctl(struct file *file, void *fh,
 			break;
 		}
 
-		rc = cam_mem_mgr_release(&cmd);
+		rc = cam_mm_ioctl_cmd_release(&cmd);
 		}
 		break;
 	case CAM_REQ_MGR_CACHE_OPS: {
@@ -459,7 +459,7 @@ static long cam_private_ioctl(struct file *file, void *fh,
 			break;
 		}
 
-		rc = cam_mem_mgr_cache_ops(&cmd);
+		rc = cam_mm_ioctl_cmd_cache(&cmd);
 		if (rc)
 			rc = -EINVAL;
 		}

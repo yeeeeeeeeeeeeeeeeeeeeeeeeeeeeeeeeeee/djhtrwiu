@@ -485,7 +485,7 @@ int cam_hw_cdm_submit_bl(struct cam_hw_info *cdm_hw,
 		}
 
 		if (req->data->type == CAM_CDM_BL_CMD_TYPE_MEM_HANDLE) {
-			rc = cam_mem_get_io_buf(
+			rc = cam_mm_get_io_buf(
 				cdm_cmd->cmd[i].bl_addr.mem_handle,
 				core->iommu_hdl.non_secure, &hw_vaddr_ptr,
 				&len);
@@ -721,7 +721,7 @@ int cam_hw_cdm_alloc_genirq_mem(void *hw_priv)
 	genirq_alloc_cmd.size = (8 * CAM_CDM_HWFIFO_SIZE);
 	genirq_alloc_cmd.smmu_hdl = cdm_core->iommu_hdl.non_secure;
 	genirq_alloc_cmd.flags = CAM_MEM_FLAG_HW_READ_WRITE;
-	rc = cam_mem_mgr_request_mem(&genirq_alloc_cmd,
+	rc = cam_mm_request_memory(&genirq_alloc_cmd,
 		&genirq_alloc_out);
 	if (rc) {
 		CAM_ERR(CAM_CDM, "Failed to get genirq cmd space rc=%d", rc);
@@ -748,7 +748,7 @@ int cam_hw_cdm_release_genirq_mem(void *hw_priv)
 
 	cdm_core = (struct cam_cdm *)cdm_hw->core_info;
 	genirq_release_cmd.mem_handle = cdm_core->gen_irq.handle;
-	rc = cam_mem_mgr_release_mem(&genirq_release_cmd);
+	rc = cam_mm_release_memory(&genirq_release_cmd);
 	if (rc)
 		CAM_ERR(CAM_CDM, "Failed to put genirq cmd space for hw");
 

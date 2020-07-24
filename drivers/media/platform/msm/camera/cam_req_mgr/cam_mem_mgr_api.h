@@ -60,7 +60,7 @@ struct cam_mem_mgr_memory_desc {
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
+int cam_mm_request_memory(struct cam_mem_mgr_request_desc *inp,
 	struct cam_mem_mgr_memory_desc *out);
 
 /**
@@ -70,7 +70,7 @@ int cam_mem_mgr_request_mem(struct cam_mem_mgr_request_desc *inp,
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_mgr_release_mem(struct cam_mem_mgr_memory_desc *inp);
+int cam_mm_release_memory(struct cam_mem_mgr_memory_desc *inp);
 
 /**
  * @brief: Returns IOVA information about buffer
@@ -82,7 +82,7 @@ int cam_mem_mgr_release_mem(struct cam_mem_mgr_memory_desc *inp);
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_get_io_buf(int32_t buf_handle, int32_t mmu_handle,
+int cam_mm_get_io_buf(int32_t buf_handle, int32_t mmu_handle,
 	uint64_t *iova_ptr, size_t *len_ptr);
 
 /**
@@ -95,7 +95,7 @@ int cam_mem_get_io_buf(int32_t buf_handle, int32_t mmu_handle,
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr,
+int cam_mm_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr,
 	size_t *len);
 
 /**
@@ -105,7 +105,7 @@ int cam_mem_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr,
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_put_cpu_buf(int32_t buf_handle);
+int cam_mm_put_cpu_buf(int32_t buf_handle);
 
 static inline bool cam_mem_is_secure_buf(int32_t buf_handle)
 {
@@ -121,7 +121,7 @@ static inline bool cam_mem_is_secure_buf(int32_t buf_handle)
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_mgr_reserve_memory_region(struct cam_mem_mgr_request_desc *inp,
+int cam_mm_acquire_mem_region(struct cam_mem_mgr_request_desc *inp,
 		enum cam_smmu_region_id region,
 		struct cam_mem_mgr_memory_desc *out);
 
@@ -132,6 +132,6 @@ int cam_mem_mgr_reserve_memory_region(struct cam_mem_mgr_request_desc *inp,
  *
  * @return Status of operation. Negative in case of error. Zero otherwise.
  */
-int cam_mem_mgr_free_memory_region(struct cam_mem_mgr_memory_desc *inp);
+int cam_mm_release_mem_region(struct cam_mem_mgr_memory_desc *inp);
 
 #endif /* _CAM_MEM_MGR_API_H_ */

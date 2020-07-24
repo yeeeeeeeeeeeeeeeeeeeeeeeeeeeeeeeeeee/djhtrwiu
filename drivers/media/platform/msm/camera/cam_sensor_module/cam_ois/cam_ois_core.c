@@ -449,7 +449,7 @@ static int cam_ois_pkt_parse(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 		u64_to_user_ptr(ioctl_ctrl->handle),
 		sizeof(dev_config)))
 		return -EFAULT;
-	rc = cam_mem_get_cpu_buf(dev_config.packet_handle,
+	rc = cam_mm_get_cpu_buf(dev_config.packet_handle,
 		&generic_pkt_addr, &pkt_len);
 	if (rc) {
 		CAM_ERR(CAM_OIS,
@@ -492,7 +492,7 @@ static int cam_ois_pkt_parse(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 			if (!total_cmd_buf_in_bytes)
 				continue;
 
-			rc = cam_mem_get_cpu_buf(cmd_desc[i].mem_handle,
+			rc = cam_mm_get_cpu_buf(cmd_desc[i].mem_handle,
 				&generic_ptr, &len_of_buff);
 			if (rc < 0) {
 				CAM_ERR(CAM_OIS, "Failed to get cpu buf : 0x%x",
@@ -579,7 +579,7 @@ static int cam_ois_pkt_parse(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 			}
 			break;
 			}
-			if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle))
+			if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle))
 				CAM_WARN(CAM_OIS, "Failed to put cpu buf: 0x%x",
 					cmd_desc[i].mem_handle);
 		}
@@ -675,13 +675,13 @@ static int cam_ois_pkt_parse(struct cam_ois_ctrl_t *o_ctrl, void *arg)
 		goto rel_pkt;
 
 rel_cmd_buf:
-	if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle))
+	if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle))
 		CAM_WARN(CAM_OIS, "Failed to put cpu buf: 0x%x",
 			cmd_desc[i].mem_handle);
 pwr_dwn:
 	cam_ois_power_down(o_ctrl);
 rel_pkt:
-	if (cam_mem_put_cpu_buf(dev_config.packet_handle))
+	if (cam_mm_put_cpu_buf(dev_config.packet_handle))
 		CAM_WARN(CAM_OIS, "Fail in put buffer: 0x%llx",
 			dev_config.packet_handle);
 

@@ -296,7 +296,7 @@ int32_t cam_context_config_dev_to_hw(
 		return rc;
 	}
 
-	rc = cam_mem_get_cpu_buf((int32_t) cmd->packet_handle,
+	rc = cam_mm_get_cpu_buf((int32_t) cmd->packet_handle,
 		&packet_addr, &len);
 	if (rc) {
 		CAM_ERR(CAM_CTXT, "[%s][%d] Can not get packet address",
@@ -378,7 +378,7 @@ int32_t cam_context_prepare_dev_to_hw(struct cam_context *ctx,
 
 	/* for config dev, only memory handle is supported */
 	/* map packet from the memhandle */
-	rc = cam_mem_get_cpu_buf((int32_t) cmd->packet_handle,
+	rc = cam_mm_get_cpu_buf((int32_t) cmd->packet_handle,
 		&packet_addr, &len);
 	if (rc != 0) {
 		CAM_ERR(CAM_CTXT, "[%s][%d] Can not get packet address",
@@ -501,7 +501,7 @@ int32_t cam_context_prepare_dev_to_hw(struct cam_context *ctx,
 		}
 	}
 
-	if (cam_mem_put_cpu_buf((int32_t) cmd->packet_handle))
+	if (cam_mm_put_cpu_buf((int32_t) cmd->packet_handle))
 		CAM_WARN(CAM_CTXT, "[%s][%d] Can not put packet address",
 			ctx->dev_name, ctx->ctx_id);
 
@@ -514,7 +514,7 @@ put_ref:
 				req->out_map_entries[i].sync_id);
 	}
 free_cpu_buf:
-	if (cam_mem_put_cpu_buf((int32_t) cmd->packet_handle))
+	if (cam_mm_put_cpu_buf((int32_t) cmd->packet_handle))
 		CAM_WARN(CAM_CTXT, "[%s][%d] Can not put packet address",
 			ctx->dev_name, ctx->ctx_id);
 free_req:
@@ -1064,7 +1064,7 @@ static int cam_context_dump_context(struct cam_context *ctx,
 			ctx->dev_name, ctx->ctx_id);
 		return -EIO;
 	}
-	rc  = cam_mem_get_cpu_buf(dump_args->buf_handle,
+	rc  = cam_mm_get_cpu_buf(dump_args->buf_handle,
 		&cpu_addr, &buf_len);
 	if (!cpu_addr || !buf_len || rc) {
 		CAM_ERR(CAM_CTXT,
@@ -1105,7 +1105,7 @@ static int cam_context_dump_context(struct cam_context *ctx,
 	dump_args->offset += hdr->size +
 		sizeof(struct cam_context_dump_header);
 end:
-	rc  = cam_mem_put_cpu_buf(dump_args->buf_handle);
+	rc  = cam_mm_put_cpu_buf(dump_args->buf_handle);
 	if (rc)
 		CAM_ERR(CAM_CTXT, "Cpu put failed handle %u",
 			dump_args->buf_handle);

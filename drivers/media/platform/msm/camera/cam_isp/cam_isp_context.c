@@ -307,7 +307,7 @@ static void cam_isp_ctx_dump_req(struct cam_isp_ctx_req *req_isp,
 			}
 put:
 			if (need_put) {
-				if (cam_mem_put_cpu_buf(req_isp->cfg[i].handle))
+				if (cam_mm_put_cpu_buf(req_isp->cfg[i].handle))
 					CAM_WARN(CAM_ISP,
 						"Failed to put cpu buf: 0x%x",
 						req_isp->cfg[i].handle);
@@ -334,7 +334,7 @@ put:
 			} else {
 				cam_cdm_util_dump_cmd_buf(buf_start, buf_end);
 			}
-			if (cam_mem_put_cpu_buf(req_isp->cfg[i].handle))
+			if (cam_mm_put_cpu_buf(req_isp->cfg[i].handle))
 				CAM_WARN(CAM_ISP, "Failed to put cpu buf: 0x%x",
 					req_isp->cfg[i].handle);
 		}
@@ -2242,7 +2242,7 @@ hw_dump:
 			is_dump_only_event_record = true;
 		}
 		ctx_isp = (struct cam_isp_context *) ctx->ctx_priv;
-		rc  = cam_mem_get_cpu_buf(dump_info->buf_handle,
+		rc  = cam_mm_get_cpu_buf(dump_info->buf_handle,
 			&cpu_addr, &buf_len);
 		if (!cpu_addr || !buf_len || rc) {
 			CAM_ERR(CAM_ISP,
@@ -2300,7 +2300,7 @@ hw_dump:
 			dump_info->offset = dump_args.offset;
 		}
 end:
-		rc  = cam_mem_put_cpu_buf(dump_info->buf_handle);
+		rc  = cam_mm_put_cpu_buf(dump_info->buf_handle);
 		if (rc)
 			CAM_ERR(CAM_ISP, "Cpu put failed handle %u",
 				dump_info->buf_handle);
@@ -3222,7 +3222,7 @@ static int __cam_isp_ctx_config_dev_in_top_state(
 
 	/* for config dev, only memory handle is supported */
 	/* map packet from the memhandle */
-	rc = cam_mem_get_cpu_buf((int32_t) cmd->packet_handle,
+	rc = cam_mm_get_cpu_buf((int32_t) cmd->packet_handle,
 		&packet_addr, &len);
 	if (rc != 0) {
 		CAM_ERR(CAM_ISP, "Can not get packet address");
@@ -3342,7 +3342,7 @@ static int __cam_isp_ctx_config_dev_in_top_state(
 	if (rc)
 		goto put_ref;
 
-	if (cam_mem_put_cpu_buf((int32_t) cmd->packet_handle))
+	if (cam_mm_put_cpu_buf((int32_t) cmd->packet_handle))
 		CAM_WARN(CAM_ISP, "Can not put packet address : 0x%llx",
 			cmd->packet_handle);
 
@@ -3359,7 +3359,7 @@ put_ref:
 				req_isp->fence_map_out[i].sync_id);
 	}
 free_cpu_buf:
-	if (cam_mem_put_cpu_buf((int32_t) cmd->packet_handle))
+	if (cam_mm_put_cpu_buf((int32_t) cmd->packet_handle))
 		CAM_WARN(CAM_ISP, "Can not put packet address: 0x%llx",
 			cmd->packet_handle);
 free_req:
