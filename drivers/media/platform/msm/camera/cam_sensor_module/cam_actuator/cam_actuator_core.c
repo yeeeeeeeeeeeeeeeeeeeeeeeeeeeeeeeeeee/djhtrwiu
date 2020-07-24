@@ -445,7 +445,7 @@ int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 		u64_to_user_ptr(ioctl_ctrl->handle),
 		sizeof(config)))
 		return -EFAULT;
-	rc = cam_mem_get_cpu_buf(config.packet_handle,
+	rc = cam_mm_get_cpu_buf(config.packet_handle,
 		&generic_pkt_ptr, &len_of_buff);
 	if (rc < 0) {
 		CAM_ERR(CAM_ACTUATOR, "Error in converting command Handle %d",
@@ -502,7 +502,7 @@ int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 			total_cmd_buf_in_bytes = cmd_desc[i].length;
 			if (!total_cmd_buf_in_bytes)
 				continue;
-			rc = cam_mem_get_cpu_buf(cmd_desc[i].mem_handle,
+			rc = cam_mm_get_cpu_buf(cmd_desc[i].mem_handle,
 					&generic_ptr, &len_of_buff);
 			if (rc < 0) {
 				CAM_ERR(CAM_ACTUATOR, "Failed to get cpu buf");
@@ -573,7 +573,7 @@ int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 				}
 				break;
 			}
-			if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle))
+			if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle))
 				CAM_WARN(CAM_ACTUATOR,
 					"Failed to put cpu buf: 0x%x",
 					cmd_desc[i].mem_handle);
@@ -682,18 +682,18 @@ int32_t cam_actuator_i2c_pkt_parse(struct cam_actuator_ctrl_t *a_ctrl,
 		goto rel_pkt_buf;
 	}
 
-	if (cam_mem_put_cpu_buf(config.packet_handle))
+	if (cam_mm_put_cpu_buf(config.packet_handle))
 		CAM_WARN(CAM_ACTUATOR, "Fail to put cmd buffer: 0x%llx",
 			config.packet_handle);
 
 	return rc;
 
 rel_cmd_buf:
-	if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle))
+	if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle))
 		CAM_WARN(CAM_ACTUATOR, "Fail to put cmd buffer: 0x%x",
 			cmd_desc[i].mem_handle);
 rel_pkt_buf:
-	if (cam_mem_put_cpu_buf(config.packet_handle))
+	if (cam_mm_put_cpu_buf(config.packet_handle))
 		CAM_WARN(CAM_ACTUATOR, "Fail to put cmd buffer: 0x%llx",
 			config.packet_handle);
 

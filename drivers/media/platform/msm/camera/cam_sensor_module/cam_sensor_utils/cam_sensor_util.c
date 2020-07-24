@@ -319,7 +319,7 @@ int cam_sensor_i2c_command_parser(
 		if (!cmd_desc[i].length)
 			continue;
 
-		rc = cam_mem_get_cpu_buf(cmd_desc[i].mem_handle,
+		rc = cam_mm_get_cpu_buf(cmd_desc[i].mem_handle,
 			&generic_ptr, &len_of_buff);
 		if (rc < 0) {
 			CAM_ERR(CAM_SENSOR,
@@ -510,7 +510,7 @@ int cam_sensor_i2c_command_parser(
 			}
 		}
 		i2c_reg_settings->is_settings_valid = 1;
-		if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle))
+		if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle))
 			CAM_WARN(CAM_SENSOR, "put failed for buffer :0x%x",
 				cmd_desc[i].mem_handle);
 	}
@@ -518,7 +518,7 @@ int cam_sensor_i2c_command_parser(
 	return rc;
 
 rel_buf:
-	if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle))
+	if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle))
 		CAM_WARN(CAM_SENSOR, "put failed for buffer :0x%x",
 			cmd_desc[i].mem_handle);
 	return rc;

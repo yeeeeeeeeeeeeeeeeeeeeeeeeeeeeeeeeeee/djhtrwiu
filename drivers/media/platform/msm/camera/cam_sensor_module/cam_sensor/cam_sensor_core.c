@@ -114,7 +114,7 @@ static int32_t cam_sensor_i2c_pkt_parse(struct cam_sensor_ctrl_t *s_ctrl,
 		sizeof(config)))
 		return -EFAULT;
 
-	rc = cam_mem_get_cpu_buf(
+	rc = cam_mm_get_cpu_buf(
 		config.packet_handle,
 		&generic_ptr,
 		&len_of_buff);
@@ -261,7 +261,7 @@ static int32_t cam_sensor_i2c_pkt_parse(struct cam_sensor_ctrl_t *s_ctrl,
 	}
 
 rel_pkt_buf:
-	if (cam_mem_put_cpu_buf(config.packet_handle))
+	if (cam_mm_put_cpu_buf(config.packet_handle))
 		CAM_WARN(CAM_SENSOR, "Failed in put the buffer: 0x%llx",
 			config.packet_handle);
 
@@ -446,7 +446,7 @@ int32_t cam_handle_mem_ptr(uint64_t handle, struct cam_sensor_ctrl_t *s_ctrl)
 	uintptr_t packet = 0;
 	size_t    remain_len = 0;
 
-	rc = cam_mem_get_cpu_buf(handle,
+	rc = cam_mm_get_cpu_buf(handle,
 		&packet, &len);
 	if (rc < 0) {
 		CAM_ERR(CAM_SENSOR, "Failed to get the command Buffer");
@@ -484,7 +484,7 @@ int32_t cam_handle_mem_ptr(uint64_t handle, struct cam_sensor_ctrl_t *s_ctrl)
 	for (i = 0; i < pkt->num_cmd_buf; i++) {
 		if (!(cmd_desc[i].length))
 			continue;
-		rc = cam_mem_get_cpu_buf(cmd_desc[i].mem_handle,
+		rc = cam_mm_get_cpu_buf(cmd_desc[i].mem_handle,
 			&cmd_buf1, &len);
 		if (rc < 0) {
 			CAM_ERR(CAM_SENSOR,
@@ -516,24 +516,24 @@ int32_t cam_handle_mem_ptr(uint64_t handle, struct cam_sensor_ctrl_t *s_ctrl)
 			goto rel_cmd_buf;
 		}
 
-		if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle))
+		if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle))
 			CAM_WARN(CAM_SENSOR,
 				"Failed to put command Buffer : 0x%x",
 				cmd_desc[i].mem_handle);
 	}
 
-	if (cam_mem_put_cpu_buf(handle))
+	if (cam_mm_put_cpu_buf(handle))
 		CAM_WARN(CAM_SENSOR, "Failed to put the command Buffer: 0x%llx",
 			handle);
 
 	return rc;
 
 rel_cmd_buf:
-	if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle))
+	if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle))
 		CAM_WARN(CAM_SENSOR, "Failed to put command Buffer : 0x%x",
 			cmd_desc[i].mem_handle);
 rel_pkt_buf:
-	if (cam_mem_put_cpu_buf(handle))
+	if (cam_mm_put_cpu_buf(handle))
 		CAM_WARN(CAM_SENSOR, "Failed to put the command Buffer: 0x%llx",
 			handle);
 

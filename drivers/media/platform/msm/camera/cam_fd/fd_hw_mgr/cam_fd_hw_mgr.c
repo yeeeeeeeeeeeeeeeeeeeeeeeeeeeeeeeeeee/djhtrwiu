@@ -585,7 +585,7 @@ static int cam_fd_mgr_util_prepare_io_buf_info(int32_t iommu_hdl,
 			cpu_addr[plane] = 0x0;
 
 			if (need_io_map) {
-				rc = cam_mem_get_io_buf(
+				rc = cam_mm_get_io_buf(
 					io_cfg[i].mem_handle[plane],
 					iommu_hdl, &io_addr[plane], &size);
 				if (rc) {
@@ -610,7 +610,7 @@ static int cam_fd_mgr_util_prepare_io_buf_info(int32_t iommu_hdl,
 			}
 
 			if (need_cpu_map) {
-				rc = cam_mem_get_cpu_buf(
+				rc = cam_mm_get_cpu_buf(
 					io_cfg[i].mem_handle[plane],
 					&cpu_addr[plane], &size);
 				if (rc || ((io_addr[plane] & 0xFFFFFFFF)
@@ -683,7 +683,7 @@ static int cam_fd_mgr_util_prepare_io_buf_info(int32_t iommu_hdl,
 
 		for (j = 0; j < plane; j++) {
 			if (need_cpu_map) {
-				if (cam_mem_put_cpu_buf(
+				if (cam_mm_put_cpu_buf(
 					io_cfg[i].mem_handle[j]))
 					CAM_WARN(CAM_FD,
 						"Invalid cpu buf %d %d %d",
@@ -699,7 +699,7 @@ static int cam_fd_mgr_util_prepare_io_buf_info(int32_t iommu_hdl,
 
 rel_cpu_buf:
 	for (j = plane - 1; j >= 0; j--) {
-		if (cam_mem_put_cpu_buf(io_cfg[i].mem_handle[j]))
+		if (cam_mm_put_cpu_buf(io_cfg[i].mem_handle[j]))
 			CAM_WARN(CAM_FD, "Fail to put cpu buf %d %d %d",
 				io_cfg[i].direction,
 				io_cfg[i].resource_type, j);
@@ -1580,7 +1580,7 @@ hw_dump:
 		frame_req->submit_timestamp.tv_usec,
 		cur_time.tv_sec,
 		cur_time.tv_usec);
-	rc  = cam_mem_get_cpu_buf(dump_args->buf_handle,
+	rc  = cam_mm_get_cpu_buf(dump_args->buf_handle,
 		&fd_dump_args.cpu_addr, &fd_dump_args.buf_len);
 	if (!fd_dump_args.cpu_addr || !fd_dump_args.buf_len || rc) {
 		CAM_ERR(CAM_FD,
@@ -1629,7 +1629,7 @@ hw_dump:
 	}
 	dump_args->offset = fd_dump_args.offset;
 end:
-	rc  = cam_mem_put_cpu_buf(dump_args->buf_handle);
+	rc  = cam_mm_put_cpu_buf(dump_args->buf_handle);
 	if (rc)
 		CAM_ERR(CAM_FD, "Cpu put failed handle %u",
 			dump_args->buf_handle);

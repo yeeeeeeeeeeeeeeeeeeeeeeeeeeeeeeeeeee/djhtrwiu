@@ -179,7 +179,7 @@ int32_t cam_cmd_buf_parser(struct csiphy_device *csiphy_dev,
 		return -EINVAL;
 	}
 
-	rc = cam_mem_get_cpu_buf((int32_t) cfg_dev->packet_handle,
+	rc = cam_mm_get_cpu_buf((int32_t) cfg_dev->packet_handle,
 		&generic_pkt_ptr, &len);
 	if (rc < 0) {
 		CAM_ERR(CAM_CSIPHY, "Failed to get packet Mem address: %d", rc);
@@ -211,7 +211,7 @@ int32_t cam_cmd_buf_parser(struct csiphy_device *csiphy_dev,
 		((uint32_t *)&csl_packet->payload +
 		csl_packet->cmd_buf_offset / 4);
 
-	rc = cam_mem_get_cpu_buf(cmd_desc->mem_handle,
+	rc = cam_mm_get_cpu_buf(cmd_desc->mem_handle,
 		&generic_ptr, &len);
 	if (rc < 0) {
 		CAM_ERR(CAM_CSIPHY,
@@ -254,12 +254,12 @@ int32_t cam_cmd_buf_parser(struct csiphy_device *csiphy_dev,
 		cam_csiphy_update_secure_info(csiphy_dev,
 			cam_cmd_csiphy_info, cfg_dev);
 
-	if (cam_mem_put_cpu_buf(cmd_desc->mem_handle))
+	if (cam_mm_put_cpu_buf(cmd_desc->mem_handle))
 		CAM_WARN(CAM_CSIPHY, "Failed to put cmd buffer: 0x%x",
 			cmd_desc->mem_handle);
 
 rel_pkt_buf:
-	if (cam_mem_put_cpu_buf((int32_t) cfg_dev->packet_handle))
+	if (cam_mm_put_cpu_buf((int32_t) cfg_dev->packet_handle))
 		CAM_WARN(CAM_CSIPHY, "Failed to put packet Mem address: 0x%llx",
 			 cfg_dev->packet_handle);
 

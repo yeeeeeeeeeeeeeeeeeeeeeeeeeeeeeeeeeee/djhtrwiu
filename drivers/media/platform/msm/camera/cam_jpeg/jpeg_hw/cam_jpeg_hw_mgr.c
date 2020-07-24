@@ -149,7 +149,7 @@ static int cam_jpeg_mgr_process_irq(void *priv, void *data)
 
 	mem_hdl =
 		p_cfg_req->hw_cfg_args.hw_update_entries[CAM_JPEG_PARAM].handle;
-	rc = cam_mem_get_cpu_buf(mem_hdl, &kaddr, &cmd_buf_len);
+	rc = cam_mm_get_cpu_buf(mem_hdl, &kaddr, &cmd_buf_len);
 	if (rc) {
 		CAM_ERR(CAM_JPEG, "unable to get info for cmd buf: %x %d",
 			hw_mgr->iommu_hdl, rc);
@@ -186,7 +186,7 @@ static int cam_jpeg_mgr_process_irq(void *priv, void *data)
 
 	list_add_tail(&p_cfg_req->list, &hw_mgr->free_req_list);
 
-	if (cam_mem_put_cpu_buf(mem_hdl))
+	if (cam_mm_put_cpu_buf(mem_hdl))
 		CAM_WARN(CAM_JPEG, "unable to put info for cmd buf: 0x%x",
 			mem_hdl);
 	return rc;
@@ -278,7 +278,7 @@ static int cam_jpeg_insert_cdm_change_base(
 	uint32_t *ch_base_iova_addr;
 	size_t ch_base_len;
 
-	rc = cam_mem_get_cpu_buf(
+	rc = cam_mm_get_cpu_buf(
 		config_args->hw_update_entries[CAM_JPEG_CHBASE].handle,
 		&iova_addr, &ch_base_len);
 	if (rc) {
@@ -494,7 +494,7 @@ static int cam_jpeg_mgr_process_cmd(void *priv, void *data)
 		goto rel_cpu_buf;
 	}
 	cam_common_util_get_curr_timestamp(&p_cfg_req->submit_timestamp);
-	if (cam_mem_put_cpu_buf(
+	if (cam_mm_put_cpu_buf(
 		config_args->hw_update_entries[CAM_JPEG_CHBASE].handle))
 		CAM_WARN(CAM_JPEG, "unable to put info for cmd buf: 0x%x",
 			config_args->hw_update_entries[CAM_JPEG_CHBASE].handle);
@@ -503,7 +503,7 @@ static int cam_jpeg_mgr_process_cmd(void *priv, void *data)
 	return rc;
 
 rel_cpu_buf:
-	if (cam_mem_put_cpu_buf(
+	if (cam_mm_put_cpu_buf(
 		config_args->hw_update_entries[CAM_JPEG_CHBASE].handle))
 		CAM_WARN(CAM_JPEG, "unable to put info for cmd buf: 0x%x",
 			config_args->hw_update_entries[CAM_JPEG_CHBASE].handle);
@@ -676,7 +676,7 @@ static void cam_jpeg_mgr_print_io_bufs(struct cam_packet *packet,
 			mmu_hdl = cam_mem_is_secure_buf(
 				io_cfg[i].mem_handle[j]) ? sec_mmu_hdl :
 				iommu_hdl;
-			rc = cam_mem_get_io_buf(io_cfg[i].mem_handle[j],
+			rc = cam_mm_get_io_buf(io_cfg[i].mem_handle[j],
 				mmu_hdl, &iova_addr, &src_buf_size);
 			if (rc < 0) {
 				CAM_ERR(CAM_UTIL, "get src buf address fail");
@@ -1104,7 +1104,7 @@ hw_dump:
 		p_cfg_req->submit_timestamp.tv_usec,
 		cur_time.tv_sec,
 		cur_time.tv_usec);
-	rc  = cam_mem_get_cpu_buf(dump_args->buf_handle,
+	rc  = cam_mm_get_cpu_buf(dump_args->buf_handle,
 		&jpeg_dump_args.cpu_addr, &jpeg_dump_args.buf_len);
 	if (!jpeg_dump_args.cpu_addr || !jpeg_dump_args.buf_len || rc) {
 		CAM_ERR(CAM_JPEG,
@@ -1146,7 +1146,7 @@ hw_dump:
 	}
 	dump_args->offset = jpeg_dump_args.offset;
 end:
-	rc  = cam_mem_put_cpu_buf(dump_args->buf_handle);
+	rc  = cam_mm_put_cpu_buf(dump_args->buf_handle);
 	if (rc)
 		CAM_ERR(CAM_JPEG, "Cpu put failed handle %u",
 			dump_args->buf_handle);

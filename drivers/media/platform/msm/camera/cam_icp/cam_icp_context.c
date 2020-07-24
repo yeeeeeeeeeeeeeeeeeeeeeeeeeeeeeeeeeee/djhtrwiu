@@ -147,7 +147,7 @@ static int __cam_icp_config_dev_in_ready(struct cam_context *ctx,
 	uintptr_t packet_addr;
 	struct cam_packet *packet;
 
-	rc = cam_mem_get_cpu_buf((int32_t) cmd->packet_handle,
+	rc = cam_mm_get_cpu_buf((int32_t) cmd->packet_handle,
 		&packet_addr, &len);
 	if (rc) {
 		CAM_ERR(CAM_ICP, "[%s][%d] Can not get packet address",

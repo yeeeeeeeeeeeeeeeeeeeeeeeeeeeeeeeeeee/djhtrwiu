@@ -601,7 +601,7 @@ static int32_t cam_eeprom_init_pkt_parser(struct cam_eeprom_ctrl_t *e_ctrl,
 		processed_cmd_buf_in_bytes = 0;
 		if (!total_cmd_buf_in_bytes)
 			continue;
-		rc = cam_mem_get_cpu_buf(cmd_desc[i].mem_handle,
+		rc = cam_mm_get_cpu_buf(cmd_desc[i].mem_handle,
 			&generic_pkt_addr, &pkt_len);
 		if (rc) {
 			CAM_ERR(CAM_EEPROM, "Failed to get cpu buf");
@@ -693,7 +693,7 @@ static int32_t cam_eeprom_init_pkt_parser(struct cam_eeprom_ctrl_t *e_ctrl,
 			}
 		}
 		e_ctrl->cal_data.num_map = num_map + 1;
-		if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle))
+		if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle))
 			CAM_WARN(CAM_EEPROM, "Failed to put cpu buf: 0x%x",
 				cmd_desc[i].mem_handle);
 	}
@@ -701,7 +701,7 @@ static int32_t cam_eeprom_init_pkt_parser(struct cam_eeprom_ctrl_t *e_ctrl,
 	return rc;
 
 rel_cmd_buf:
-	if (cam_mem_put_cpu_buf(cmd_desc[i].mem_handle))
+	if (cam_mm_put_cpu_buf(cmd_desc[i].mem_handle))
 		CAM_WARN(CAM_EEPROM, "Failed to put cpu buf: 0x%x",
 			cmd_desc[i].mem_handle);
 
@@ -737,7 +737,7 @@ static int32_t cam_eeprom_get_cal_data(struct cam_eeprom_ctrl_t *e_ctrl,
 	for (i = 0; i < csl_packet->num_io_configs; i++) {
 		CAM_DBG(CAM_EEPROM, "Direction: %d:", io_cfg->direction);
 		if (io_cfg->direction == CAM_BUF_OUTPUT) {
-			rc = cam_mem_get_cpu_buf(io_cfg->mem_handle[0],
+			rc = cam_mm_get_cpu_buf(io_cfg->mem_handle[0],
 				&buf_addr, &buf_size);
 			if (rc) {
 				CAM_ERR(CAM_EEPROM, "Fail in get buffer: %d",
@@ -774,7 +774,7 @@ static int32_t cam_eeprom_get_cal_data(struct cam_eeprom_ctrl_t *e_ctrl,
 				e_ctrl->cal_data.num_data);
 			memcpy(read_buffer, e_ctrl->cal_data.mapdata,
 					e_ctrl->cal_data.num_data);
-			if (cam_mem_put_cpu_buf(io_cfg->mem_handle[0]))
+			if (cam_mm_put_cpu_buf(io_cfg->mem_handle[0]))
 				CAM_WARN(CAM_EEPROM, "Fail in put buffer: 0x%x",
 					io_cfg->mem_handle[0]);
 		} else {
@@ -786,7 +786,7 @@ static int32_t cam_eeprom_get_cal_data(struct cam_eeprom_ctrl_t *e_ctrl,
 	return rc;
 
 rel_cmd_buf:
-	if (cam_mem_put_cpu_buf(io_cfg->mem_handle[0]))
+	if (cam_mm_put_cpu_buf(io_cfg->mem_handle[0]))
 		CAM_WARN(CAM_EEPROM, "Fail in put buffer : 0x%x",
 			io_cfg->mem_handle[0]);
 
@@ -819,7 +819,7 @@ static int32_t cam_eeprom_pkt_parse(struct cam_eeprom_ctrl_t *e_ctrl, void *arg)
 		u64_to_user_ptr(ioctl_ctrl->handle),
 		sizeof(dev_config)))
 		return -EFAULT;
-	rc = cam_mem_get_cpu_buf(dev_config.packet_handle,
+	rc = cam_mm_get_cpu_buf(dev_config.packet_handle,
 		&generic_pkt_addr, &pkt_len);
 	if (rc) {
 		CAM_ERR(CAM_EEPROM,
@@ -915,7 +915,7 @@ static int32_t cam_eeprom_pkt_parse(struct cam_eeprom_ctrl_t *e_ctrl, void *arg)
 		break;
 	}
 
-	if (cam_mem_put_cpu_buf(dev_config.packet_handle))
+	if (cam_mm_put_cpu_buf(dev_config.packet_handle))
 		CAM_WARN(CAM_EEPROM, "Put cpu buffer failed : 0x%llx",
 			dev_config.packet_handle);
 
@@ -935,7 +935,7 @@ error:
 	e_ctrl->cal_data.num_map = 0;
 	e_ctrl->cam_eeprom_state = CAM_EEPROM_ACQUIRE;
 release_buf:
-	if (cam_mem_put_cpu_buf(dev_config.packet_handle))
+	if (cam_mm_put_cpu_buf(dev_config.packet_handle))
 		CAM_WARN(CAM_EEPROM, "Put cpu buffer failed : 0x%llx",
 			dev_config.packet_handle);
 

@@ -948,7 +948,7 @@ int cam_flash_i2c_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 		return -EFAULT;
 	}
 
-	rc = cam_mem_get_cpu_buf(config.packet_handle,
+	rc = cam_mm_get_cpu_buf(config.packet_handle,
 		&generic_ptr, &len_of_buffer);
 	if (rc) {
 		CAM_ERR(CAM_FLASH, "Failed in getting the packet : %d", rc);
@@ -1000,7 +1000,7 @@ int cam_flash_i2c_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 			processed_cmd_buf_in_bytes = 0;
 			if (!total_cmd_buf_in_bytes)
 				continue;
-			rc = cam_mem_get_cpu_buf(cmd_desc[i].mem_handle,
+			rc = cam_mm_get_cpu_buf(cmd_desc[i].mem_handle,
 				&generic_ptr, &len_of_buffer);
 			if (rc < 0) {
 				CAM_ERR(CAM_FLASH, "Failed to get cpu buf");
@@ -1301,7 +1301,7 @@ int cam_flash_pmic_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 		return rc;
 	}
 
-	rc = cam_mem_get_cpu_buf(config.packet_handle,
+	rc = cam_mm_get_cpu_buf(config.packet_handle,
 		&generic_ptr, &len_of_buffer);
 	if (rc) {
 		CAM_ERR(CAM_FLASH, "Failed in getting the packet: %d", rc);
@@ -1350,7 +1350,7 @@ int cam_flash_pmic_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 		offset = (uint32_t *)((uint8_t *)&csl_packet->payload +
 			csl_packet->cmd_buf_offset);
 		cmd_desc = (struct cam_cmd_buf_desc *)(offset);
-		rc = cam_mem_get_cpu_buf(cmd_desc->mem_handle,
+		rc = cam_mm_get_cpu_buf(cmd_desc->mem_handle,
 			&cmd_buf_ptr, &len_of_buffer);
 		if (rc) {
 			CAM_ERR(CAM_FLASH, "Fail in get buffer: %d", rc);
@@ -1441,7 +1441,7 @@ int cam_flash_pmic_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 			goto rel_cmd_buf;
 		}
 
-		if (cam_mem_put_cpu_buf(cmd_desc->mem_handle))
+		if (cam_mm_put_cpu_buf(cmd_desc->mem_handle))
 			CAM_WARN(CAM_FLASH, "Fail in put buffer: 0x%x",
 				cmd_desc->mem_handle);
 		break;
@@ -1463,7 +1463,7 @@ int cam_flash_pmic_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 		flash_data->cmn_attr.request_id = csl_packet->header.request_id;
 		flash_data->cmn_attr.is_settings_valid = true;
 		cmd_desc = (struct cam_cmd_buf_desc *)(offset);
-		rc = cam_mem_get_cpu_buf(cmd_desc->mem_handle,
+		rc = cam_mm_get_cpu_buf(cmd_desc->mem_handle,
 			&cmd_buf_ptr, &len_of_buffer);
 		if (rc) {
 			CAM_ERR(CAM_FLASH, "Fail in get buffer: 0x%x",
@@ -1538,7 +1538,7 @@ int cam_flash_pmic_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 			rc = -EINVAL;
 			goto rel_cmd_buf;
 		}
-		if (cam_mem_put_cpu_buf(cmd_desc->mem_handle))
+		if (cam_mm_put_cpu_buf(cmd_desc->mem_handle))
 			CAM_WARN(CAM_FLASH, "Fail in put buffer: 0x%x",
 				cmd_desc->mem_handle);
 		break;
@@ -1548,7 +1548,7 @@ int cam_flash_pmic_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 			csl_packet->cmd_buf_offset);
 		fctrl->nrt_info.cmn_attr.is_settings_valid = true;
 		cmd_desc = (struct cam_cmd_buf_desc *)(offset);
-		rc = cam_mem_get_cpu_buf(cmd_desc->mem_handle,
+		rc = cam_mm_get_cpu_buf(cmd_desc->mem_handle,
 			&cmd_buf_ptr, &len_of_buffer);
 		if (rc) {
 			CAM_ERR(CAM_FLASH, "Fail in get buffer: %d", rc);
@@ -1690,7 +1690,7 @@ int cam_flash_pmic_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 			rc = -EINVAL;
 			goto rel_cmd_buf;
 		}
-		if (cam_mem_put_cpu_buf(cmd_desc->mem_handle))
+		if (cam_mm_put_cpu_buf(cmd_desc->mem_handle))
 			CAM_WARN(CAM_FLASH, "Fail in put buffer: 0x%x",
 				cmd_desc->mem_handle);
 		break;
@@ -1741,18 +1741,18 @@ int cam_flash_pmic_pkt_parser(struct cam_flash_ctrl *fctrl, void *arg)
 		CAM_DBG(CAM_FLASH, "add req to req_mgr= %lld", add_req.req_id);
 	}
 
-	if (cam_mem_put_cpu_buf(config.packet_handle))
+	if (cam_mm_put_cpu_buf(config.packet_handle))
 		CAM_WARN(CAM_FLASH, "Failed in put the buffer: 0x%llx ",
 			config.packet_handle);
 
 	return 0;
 
 rel_cmd_buf:
-	if (cam_mem_put_cpu_buf(cmd_desc->mem_handle))
+	if (cam_mm_put_cpu_buf(cmd_desc->mem_handle))
 		CAM_WARN(CAM_FLASH, "Fail in put buffer: 0x%x",
 			cmd_desc->mem_handle);
 rel_pkt_buf:
-	if (cam_mem_put_cpu_buf(config.packet_handle))
+	if (cam_mm_put_cpu_buf(config.packet_handle))
 		CAM_WARN(CAM_FLASH, "Failed in put the buffer: 0x%llx ",
 			config.packet_handle);
 

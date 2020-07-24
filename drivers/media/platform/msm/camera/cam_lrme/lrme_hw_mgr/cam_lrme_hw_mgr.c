@@ -173,7 +173,7 @@ static int cam_lrme_mgr_util_prepare_io_buffer(int32_t iommu_hdl,
 			if (!io_cfg[i].mem_handle[plane])
 				break;
 
-			rc = cam_mem_get_io_buf(io_cfg[i].mem_handle[plane],
+			rc = cam_mm_get_io_buf(io_cfg[i].mem_handle[plane],
 				iommu_hdl, &io_addr[plane], &size);
 			if (rc) {
 				CAM_ERR(CAM_LRME, "Cannot get io buf for %d %d",
@@ -333,7 +333,7 @@ static int cam_lrme_mgr_util_prepare_hw_update_entries(
 			CAM_ERR(CAM_LRME, "Exceed max num of entry");
 			return -EINVAL;
 		}
-		rc = cam_mem_get_cpu_buf(cmd_desc[i].mem_handle,
+		rc = cam_mm_get_cpu_buf(cmd_desc[i].mem_handle,
 			 &vaddr_ptr, &len);
 
 		if (rc || (!vaddr_ptr) || (!len)) {
@@ -696,7 +696,7 @@ static int cam_lrme_mgr_hw_dump(void *hw_mgr_priv, void *hw_dump_args)
 		CAM_ERR(CAM_LRME, "Failed to get hw device");
 		return rc;
 	}
-	rc  = cam_mem_get_cpu_buf(dump_args->buf_handle,
+	rc  = cam_mm_get_cpu_buf(dump_args->buf_handle,
 		&lrme_dump_args.cpu_addr,
 		&lrme_dump_args.buf_len);
 	if (!lrme_dump_args.cpu_addr || !lrme_dump_args.buf_len || rc) {
@@ -715,7 +715,7 @@ static int cam_lrme_mgr_hw_dump(void *hw_mgr_priv, void *hw_dump_args)
 		sizeof(struct cam_lrme_hw_dump_args));
 	dump_args->offset = lrme_dump_args.offset;
 
-	rc  = cam_mem_put_cpu_buf(dump_args->buf_handle);
+	rc  = cam_mm_put_cpu_buf(dump_args->buf_handle);
 	if (rc)
 		CAM_ERR(CAM_LRME, "Cpu put failed handle %u",
 			dump_args->buf_handle);

@@ -4534,7 +4534,7 @@ static void cam_ife_mgr_print_io_bufs(struct cam_packet *packet,
 			mmu_hdl = cam_mem_is_secure_buf(
 				io_cfg[i].mem_handle[j]) ? sec_mmu_hdl :
 				iommu_hdl;
-			rc = cam_mem_get_io_buf(io_cfg[i].mem_handle[j],
+			rc = cam_mm_get_io_buf(io_cfg[i].mem_handle[j],
 				mmu_hdl, &iova_addr, &src_buf_size);
 			if (rc < 0) {
 				CAM_ERR(CAM_ISP,
@@ -4674,7 +4674,7 @@ static int cam_ife_mgr_dump(void *hw_mgr_priv, void *args)
 	int i;
 	int rc = 0;
 
-	rc  = cam_mem_get_cpu_buf(dump_args->buf_handle,
+	rc  = cam_mm_get_cpu_buf(dump_args->buf_handle,
 		&isp_hw_dump_args.cpu_addr,
 		&isp_hw_dump_args.buf_len);
 	if (!isp_hw_dump_args.cpu_addr ||
@@ -4764,7 +4764,7 @@ static int cam_ife_mgr_dump(void *hw_mgr_priv, void *args)
 		}
 	}
 	dump_args->offset = isp_hw_dump_args.offset;
-	rc  = cam_mem_put_cpu_buf(dump_args->buf_handle);
+	rc  = cam_mm_put_cpu_buf(dump_args->buf_handle);
 	if (rc)
 		CAM_ERR(CAM_FD, "Cpu put failed handle %u",
 			dump_args->buf_handle);
