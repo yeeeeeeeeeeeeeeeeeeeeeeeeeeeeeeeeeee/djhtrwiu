@@ -30,7 +30,6 @@
 #include "cam_mem_mgr.h"
 
 static struct cam_mem_table tbl;
-static atomic_t _mem_mgr_state = ATOMIC_INIT(CAM_MEM_MGR_UNINITIALIZED);
 
 static int _mm_get_dma_dir(uint32_t flags)
 {
@@ -521,11 +520,6 @@ int cam_mm_get_io_buf(int32_t buf_handle, int32_t mmu_handle,
 
 	*len_ptr = 0;
 
-	if (!atomic_read(&_mem_mgr_state)) {
-		CAM_ERR(CAM_MEM, "failed. mem_mgr not initialized");
-		return -EINVAL;
-	}
-
 	idx = CAM_MEM_MGR_GET_HDL_IDX(buf_handle);
 	if (idx >= CAM_MEM_BUFQ_MAX || idx <= 0)
 		return -EINVAL;
@@ -560,11 +554,6 @@ int cam_mm_get_cpu_buf(int32_t buf_handle, uintptr_t *vaddr_ptr, size_t *len)
 	int rc = 0;
 	int idx;
 	struct dma_buf *dmabuf = NULL;
-
-	if (!atomic_read(&_mem_mgr_state)) {
-		CAM_ERR(CAM_MEM, "failed. mem_mgr not initialized");
-		return -EINVAL;
-	}
 
 	if (!buf_handle || !vaddr_ptr || !len)
 		return -EINVAL;
@@ -626,11 +615,6 @@ int cam_mm_put_cpu_buf(int32_t buf_handle)
 	int idx;
 	struct dma_buf *dmabuf = NULL;
 
-	if (!atomic_read(&_mem_mgr_state)) {
-		CAM_ERR(CAM_MEM, "failed. mem_mgr not initialized");
-		return -EINVAL;
-	}
-
 	if (!buf_handle)
 		return -EINVAL;
 
@@ -684,11 +668,6 @@ int cam_mm_ioctl_cmd_alloc_map(struct cam_mem_mgr_alloc_cmd *cmd)
 	size_t len;
 	uintptr_t kvaddr = 0;
 	size_t klen;
-
-	if (!atomic_read(&_mem_mgr_state)) {
-		CAM_ERR(CAM_MEM, "failed. mem_mgr not initialized");
-		return -EINVAL;
-	}
 
 	if (!cmd) {
 		CAM_ERR(CAM_MEM, " Invalid argument");
@@ -797,11 +776,6 @@ int cam_mm_ioctl_cmd_map(struct cam_mem_mgr_map_cmd *cmd)
 	dma_addr_t hw_vaddr = 0;
 	size_t len = 0;
 
-	if (!atomic_read(&_mem_mgr_state)) {
-		CAM_ERR(CAM_MEM, "failed. mem_mgr not initialized");
-		return -EINVAL;
-	}
-
 	if (!cmd || (cmd->fd < 0)) {
 		CAM_ERR(CAM_MEM, "Invalid argument");
 		return -EINVAL;
@@ -887,11 +861,6 @@ int cam_mm_ioctl_cmd_cache(struct cam_mem_cache_ops_cmd *cmd)
 	uint32_t cache_dir = DMA_BIDIRECTIONAL;
 	unsigned long dmabuf_flag = 0;
 
-	if (!atomic_read(&_mem_mgr_state)) {
-		CAM_ERR(CAM_MEM, "failed. mem_mgr not initialized");
-		return -EINVAL;
-	}
-
 	if (!cmd)
 		return -EINVAL;
 
@@ -967,11 +936,6 @@ int cam_mm_ioctl_cmd_release(struct cam_mem_mgr_release_cmd *cmd)
 	int idx;
 	int rc;
 
-	if (!atomic_read(&_mem_mgr_state)) {
-		CAM_ERR(CAM_MEM, "failed. mem_mgr not initialized");
-		return -EINVAL;
-	}
-
 	if (!cmd) {
 		CAM_ERR(CAM_MEM, "Invalid argument");
 		return -EINVAL;
@@ -1018,11 +982,6 @@ int cam_mm_request_memory(struct cam_mem_mgr_request_desc *inp,
 	int32_t num_hdl = 0;
 
 	enum cam_smmu_region_id region = CAM_SMMU_REGION_SHARED;
-
-	if (!atomic_read(&_mem_mgr_state)) {
-		CAM_ERR(CAM_MEM, "failed. mem_mgr not initialized");
-		return -EINVAL;
-	}
 
 	if (!inp || !out) {
 		CAM_ERR(CAM_MEM, "Invalid params");
@@ -1133,11 +1092,6 @@ int cam_mm_release_memory(struct cam_mem_mgr_memory_desc *inp)
 	int32_t idx;
 	int rc;
 
-	if (!atomic_read(&_mem_mgr_state)) {
-		CAM_ERR(CAM_MEM, "failed. mem_mgr not initialized");
-		return -EINVAL;
-	}
-
 	if (!inp) {
 		CAM_ERR(CAM_MEM, "Invalid argument");
 		return -EINVAL;
@@ -1184,11 +1138,6 @@ int cam_mm_acquire_mem_region(struct cam_mem_mgr_request_desc *inp,
 	int32_t idx;
 	int32_t smmu_hdl = 0;
 	int32_t num_hdl = 0;
-
-	if (!atomic_read(&_mem_mgr_state)) {
-		CAM_ERR(CAM_MEM, "failed. mem_mgr not initialized");
-		return -EINVAL;
-	}
 
 	if (!inp || !out) {
 		CAM_ERR(CAM_MEM, "Invalid param(s)");
@@ -1270,11 +1219,6 @@ int cam_mm_release_mem_region(struct cam_mem_mgr_memory_desc *inp)
 	int32_t idx;
 	int rc;
 	int32_t smmu_hdl;
-
-	if (!atomic_read(&_mem_mgr_state)) {
-		CAM_ERR(CAM_MEM, "failed. mem_mgr not initialized");
-		return -EINVAL;
-	}
 
 	if (!inp) {
 		CAM_ERR(CAM_MEM, "Invalid argument");
@@ -1359,14 +1303,11 @@ int cam_mem_mgr_init(void)
 	}
 	mutex_init(&tbl.m_lock);
 
-	atomic_set(&_mem_mgr_state, CAM_MEM_MGR_INITIALIZED);
-
 	return 0;
 }
 
 void cam_mem_mgr_exit(void)
 {
-	atomic_set(&_mem_mgr_state, CAM_MEM_MGR_UNINITIALIZED);
 	_mm_bufq_table_cleanup();
 	mutex_lock(&tbl.m_lock);
 	bitmap_zero(tbl.bitmap, tbl.bits);
