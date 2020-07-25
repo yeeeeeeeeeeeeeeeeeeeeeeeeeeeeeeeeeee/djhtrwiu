@@ -68,6 +68,30 @@
       "revId": "4a5e8eb84c8a7746cdeb5cbbdee0a7ca1124bc25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c35fc82b_12bddd19",
+        "filename": "net/mac80211/mesh_plink.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-07-25T16:44:47Z",
+      "side": 1,
+      "message": "Never mind. looks like you have addressed this in later patch. ignore this comment.",
+      "parentUuid": "740320a5_db7463c4",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 592,
+        "endChar": 0
+      },
+      "revId": "4a5e8eb84c8a7746cdeb5cbbdee0a7ca1124bc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
