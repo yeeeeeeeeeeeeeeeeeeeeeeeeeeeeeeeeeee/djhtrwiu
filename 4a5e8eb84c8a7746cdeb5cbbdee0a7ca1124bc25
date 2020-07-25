@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be081ea8_6bea9dbe",
+        "filename": "net/mac80211/iface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-07-25T16:36:00Z",
+      "side": 1,
+      "message": "default value should 0 so that the feature is disabled by default.",
+      "range": {
+        "startLine": 1440,
+        "startChar": 0,
+        "endLine": 1440,
+        "endChar": 58
+      },
+      "revId": "4a5e8eb84c8a7746cdeb5cbbdee0a7ca1124bc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6c84bdc_1ba4a2da",
+        "filename": "net/mac80211/iface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-07-25T16:36:00Z",
+      "side": 1,
+      "message": "default value should 0 so that the feature is disabled by default.",
+      "range": {
+        "startLine": 1462,
+        "startChar": 2,
+        "endLine": 1462,
+        "endChar": 58
+      },
+      "revId": "4a5e8eb84c8a7746cdeb5cbbdee0a7ca1124bc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740320a5_db7463c4",
+        "filename": "net/mac80211/mesh_plink.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2020-07-25T16:36:00Z",
+      "side": 1,
+      "message": "I still dont understand this logic. why is this so complicated ?\nIt should be very simple. correct ?\nwhy does the timer 3 * beacon_int ?\nThe timer should be sta-\u003emesh-\u003ebeacon_int * sta-\u003esdata-\u003evif.bmiss_threshold . when the timer fires, you just need to log a message saying beacon. something like this .\n\nmesh_bmiss_update()\n{\n   /* if bmiss_threshold is not set the entire feature is disabled */\n    if (sta-\u003esdata-\u003evif.bmiss_threshold \u003d\u003d 0 ) return ; \n   timeout \u003d sta-\u003emesh-\u003ebeacon_int * sta-\u003esdata-\u003evif.bmiss_threshold;\n  \n\tmod_timer(\u0026sta-\u003emesh-\u003ebmiss_timer,\n\t\t  (jiffies + msecs_to_jiffies(timeout)));\n}\n\nvoid mesh_bmiss_event(struct timer_list *t)\n{\n\n  sdata_info(sta-\u003esdata, \"Beacon miss count %u from %pM\\n\",\n\t\t\t   mesh-\u003ebmiss_count, sta-\u003esta.addr);\n \n  timeout \u003d sta-\u003emesh-\u003ebeacon_int * sta-\u003esdata-\u003evif.bmiss_threshold;\n\n\tmod_timer(\u0026sta-\u003emesh-\u003ebmiss_timer,\n\t\t  (jiffies + msecs_to_jiffies(timeout))); \n}",
+      "range": {
+        "startLine": 588,
+        "startChar": 0,
+        "endLine": 592,
+        "endChar": 0
+      },
+      "revId": "4a5e8eb84c8a7746cdeb5cbbdee0a7ca1124bc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
