@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24f5668b_9a6e7217",
+        "filename": "net/mac80211/iface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2020-07-26T06:49:37Z",
+      "side": 1,
+      "message": "Srini, I think we have another control to disable the feature. Please refer to the change https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2295381/2/",
+      "parentUuid": "be081ea8_6bea9dbe",
+      "range": {
+        "startLine": 1440,
+        "startChar": 0,
+        "endLine": 1440,
+        "endChar": 58
+      },
+      "revId": "4a5e8eb84c8a7746cdeb5cbbdee0a7ca1124bc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6c84bdc_1ba4a2da",
         "filename": "net/mac80211/iface.c",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "4a5e8eb84c8a7746cdeb5cbbdee0a7ca1124bc25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e47e988d_9828fd0e",
+        "filename": "net/mac80211/iface.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2020-07-26T06:49:37Z",
+      "side": 1,
+      "message": "Srini, I think we have another control to disable the feature. Please refer to the change https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2295381/2/",
+      "parentUuid": "a6c84bdc_1ba4a2da",
+      "range": {
+        "startLine": 1462,
+        "startChar": 2,
+        "endLine": 1462,
+        "endChar": 58
+      },
+      "revId": "4a5e8eb84c8a7746cdeb5cbbdee0a7ca1124bc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,29 @@
         "startChar": 0,
         "endLine": 592,
         "endChar": 0
+      },
+      "revId": "4a5e8eb84c8a7746cdeb5cbbdee0a7ca1124bc25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b4ad6c_87e5afe6",
+        "filename": "net/mac80211/mesh_plink.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1124334
+      },
+      "writtenOn": "2020-07-26T06:49:37Z",
+      "side": 1,
+      "message": "Yes this if check would be removed Srini",
+      "range": {
+        "startLine": 608,
+        "startChar": 11,
+        "endLine": 608,
+        "endChar": 22
       },
       "revId": "4a5e8eb84c8a7746cdeb5cbbdee0a7ca1124bc25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
