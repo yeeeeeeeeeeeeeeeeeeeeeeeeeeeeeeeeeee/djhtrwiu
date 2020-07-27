@@ -34,6 +34,24 @@
       "revId": "a0f05e771fd809e75217c6120ffd166c44534d1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49822aa5_0a317d5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126649
+      },
+      "writtenOn": "2020-07-27T09:34:00Z",
+      "side": 1,
+      "message": "ToT is rebased and this patch is dropped out of ToT.",
+      "parentUuid": "b5aee5c4_89577701",
+      "revId": "a0f05e771fd809e75217c6120ffd166c44534d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
