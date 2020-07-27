@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51f62dec_ebf8764e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-07-27T21:12:12Z",
+      "side": 1,
+      "message": "Huh, I didn\u0027t realize how much advantage #1 affected the subsequent points. On first glance, a \"SPI\" driver that can only support 6-byte messages seems extremely limited, but it does make sense that the \"generic\" support can still augment flash-specific support for miscellaneous things. Glad to see this evolved upstream.",
+      "revId": "e57a66d9796862c131ced038e0506dfc448aa7d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
