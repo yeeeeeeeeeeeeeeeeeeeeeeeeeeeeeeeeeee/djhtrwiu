@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d10bbbe7_ab9a1dd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2020-07-27T17:26:23Z",
+      "side": 1,
+      "message": "Part of a series leading to a patch reviewed in 4.19. Self +2\u0027ing.",
+      "revId": "4813cf67ba11f87261154b9994864d1b32f56c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
