@@ -126,6 +126,14 @@ config ARM_MEDIATEK_MCUPM_CPUFREQ
 	select PM_OPP
 	help
 	  This adds the CPUFreq driver support for MediaTek SoCs.
+	  This use coprocessor to handle voltage/frequency scaling
+
+config ARM_MEDIATEK_CPUFREQ
+	tristate "CPU Frequency scaling support for MediaTek SoCs"
+	depends on ARCH_MEDIATEK && REGULATOR
+	select PM_OPP
+	help
+	  This adds the CPUFreq driver support for MediaTek SoCs.
 
 config ARM_OMAP2PLUS_CPUFREQ
 	bool "TI OMAP2+"
