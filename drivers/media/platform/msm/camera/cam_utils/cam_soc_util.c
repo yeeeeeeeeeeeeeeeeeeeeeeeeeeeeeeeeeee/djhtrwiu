@@ -1232,8 +1232,6 @@ int cam_soc_util_get_dt_properties(struct cam_hw_soc_info *soc_info)
 	if (!soc_info || !soc_info->dev)
 		return -EINVAL;
 
-	CAM_INFO(CAM_UTIL, "#### %d", __LINE__);
-
 	of_node = soc_info->dev->of_node;
 
 	rc = of_property_read_u32(of_node, "cell-index", &soc_info->index);
@@ -1300,12 +1298,10 @@ int cam_soc_util_get_dt_properties(struct cam_hw_soc_info *soc_info)
 	if (rc)
 		return rc;
 
-	CAM_INFO(CAM_UTIL, "#### %d", __LINE__);
 	rc = cam_soc_util_get_dt_power_domain_info(soc_info);
 	if (rc)
 		return rc;
 
-	CAM_INFO(CAM_UTIL, "#### %d", __LINE__);
 	rc = cam_soc_util_get_dt_clk_info(soc_info);
 	if (rc)
 		return rc;
