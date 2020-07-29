@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db671dc3_a635e3b1",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-29T12:19:30Z",
+      "side": 1,
+      "message": "set this to zero since it\u0027s always overriden?",
+      "range": {
+        "startLine": 246,
+        "startChar": 24,
+        "endLine": 246,
+        "endChar": 27
+      },
+      "revId": "ed20af91c691c50b9004d811a10ef883c5a83000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12455ac0_cca58789",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-29T12:19:30Z",
+      "side": 1,
+      "message": "Sorry, maybe I wasn\u0027t clear (but I think your change is ok nevertheless ,-P)\n\nWhat I had in mind is to use mt6315ss (or whatever 2-letter code) as compatible string, so it\u0027s easier to reference the schematics (I\u0027m not sure where the 6 comes from, looking at the datasheet).",
+      "revId": "ed20af91c691c50b9004d811a10ef883c5a83000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f63dc237_8686bbd0",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-29T12:19:30Z",
+      "side": 1,
+      "message": "nit: no blank line",
+      "revId": "ed20af91c691c50b9004d811a10ef883c5a83000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
