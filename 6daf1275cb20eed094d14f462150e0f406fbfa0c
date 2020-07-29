@@ -34,6 +34,24 @@
       "revId": "6daf1275cb20eed094d14f462150e0f406fbfa0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8e8931_d3109093",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-29T10:42:05Z",
+      "side": 1,
+      "message": "Oh, ok, I think I missed the difference:\n - MT6315SP/B for GPU\n - MT6315PP/B for CPU\n\nSo why not use that as device tree compatible?",
+      "parentUuid": "37aa7c5f_3663d132",
+      "revId": "6daf1275cb20eed094d14f462150e0f406fbfa0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
