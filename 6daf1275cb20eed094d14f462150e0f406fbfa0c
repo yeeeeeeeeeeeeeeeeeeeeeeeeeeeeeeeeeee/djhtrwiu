@@ -16,6 +16,24 @@
       "revId": "6daf1275cb20eed094d14f462150e0f406fbfa0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37aa7c5f_3663d132",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1299975
+      },
+      "writtenOn": "2020-07-29T07:49:23Z",
+      "side": 1,
+      "message": "HI, Nicolas\nThe bucks for S6 and S7 are different. They use different default voltage and the modeset_mask is different, too.",
+      "parentUuid": "bebde602_0689c0de",
+      "revId": "6daf1275cb20eed094d14f462150e0f406fbfa0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
