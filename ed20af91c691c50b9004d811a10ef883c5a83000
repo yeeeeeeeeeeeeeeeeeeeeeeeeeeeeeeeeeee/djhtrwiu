@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "89a90f87_9d27ab2b",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-30T02:29:19Z",
+      "side": 1,
+      "message": "I wouldn\u0027t mind having the datasheet for that register, all I see is a blank description ,-P",
+      "revId": "ed20af91c691c50b9004d811a10ef883c5a83000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db671dc3_a635e3b1",
         "filename": "drivers/regulator/mt6315-regulator.c",
         "patchSetId": 13
@@ -78,6 +95,24 @@
       "side": 1,
       "message": "For other mtk projects, we use different slave id to distinguish the usage of mt6315.\nSlave id 0x3 is used for modem related power including MT6315TP/MT6315RP.\nSlave id 0x6 is used for cpu related power including MT6315PP.\nSlave id 0x7 is used for gpu related power including MT6315QP/MT6315SP.\nI think it is better to reference the schematics with slave id.\nPlease let me know if there is a better naming rule. 😊",
       "parentUuid": "12455ac0_cca58789",
+      "revId": "ed20af91c691c50b9004d811a10ef883c5a83000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375374b9_6fc5a407",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-07-30T02:29:19Z",
+      "side": 1,
+      "message": "Ok, let\u0027s take a step back here.\n\nThe device tree compatible should only focus on actual hardware differences, _not_ the way the device is used.\n\nI\u0027m looking at the datasheet, and it seems like all 5 PMICs have the same number of VBUCKs, just with different default voltages, Imax, and sequencing. Since the regulator range is the same, I don\u0027t think you need to care about any of this, so I\u0027d have a single compatible mediatek,mt6315.\n\nThe one thing that is a special here, though, is that you want to combine regulators for BUCK1, right?\n\nThat is, for MT6315PP (6), you want to combine BUCK1/2/4 to power the big cores (hence 0xb \u003d \"1011\"), and for MT6315SP (7), you want to combine BUCK1/2 (hence 0x3 \u003d 0011).\n\nSo, instead of a table here, what I\u0027d do is to figure out a way to indicate, in device tree, that bucks 1, 2, 4 need to be combined.\n\nI think the upstream way to handle this is to add a `regulator-coupled-with` property. That is you\u0027d have a device tree that looks like this:\n\n\tmt6315_6: mt6315@6 {\n\t\tcompatible \u003d \"mediatek,mt6315-regulator\";\n\t\treg \u003d \u003c0x6 0 0xb 1\u003e;\n\n\t\tmt6315_6_vbuck1: vbuck1 {\n\t\t\tregulator-compatible \u003d \"vbuck1\";\n\t\t\t...\n\t\t\tregulator-coupled-with \u003d \u003c\u0026mt6315_6_vbuck2, mt6315_6_vbuck4\u003e;\n\t\t};\n\n\t\tmt6315_6_vbuck2: vbuck2 {\n\t\t\tregulator-compatible \u003d \"vbuck2\";\n\t\t\t...\n\t\t};\n\n\t\tmt6315_6_vbuck3: vbuck3 {\n\t\t\tregulator-compatible \u003d \"vbuck3\";\n\t\t\t...\n\t\t};\n\n\t\tmt6315_6_vbuck4: vbuck4 {\n\t\t\tregulator-compatible \u003d \"vbuck4\";\n\t\t\t...\n\t\t};\n\t};\n\nAnother, simpler way (and we can see what upstream says), is to do this:\n\n\tmt6315_6: mt6315@6 {\n\t\tcompatible \u003d \"mediatek,mt6315-regulator\";\n\t\treg \u003d \u003c0x6 0 0xb 1\u003e;\n\n\t\tmt6315_6_vbuck1: vbuck1 {\n\t\t\tregulator-compatible \u003d \"vbuck1\";\n\t\t\tregulator-mask \u003d \u003c0xb\u003e;\n\t\t};\n\n\t\tmt6315_6_vbuck3: vbuck3 {\n\t\t\tregulator-compatible \u003d \"vbuck3\";\n                        regulator-mask \u003d \u003c0x8\u003e;\n\t\t};\n\t};\n\nBut then it\u0027s a bit weird, because 0x8 \u003d 1 \u003c\u003c 3, which we can already infer from \"vbuck3\" compatible...",
+      "parentUuid": "780da9f9_4e5f6b17",
       "revId": "ed20af91c691c50b9004d811a10ef883c5a83000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
