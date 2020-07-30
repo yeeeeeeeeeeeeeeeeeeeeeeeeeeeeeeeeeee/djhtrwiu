@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "185baba8_0d555465",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1299975
+      },
+      "writtenOn": "2020-07-30T01:44:17Z",
+      "side": 1,
+      "message": "ok, I will update it, thanks.",
+      "parentUuid": "db671dc3_a635e3b1",
+      "range": {
+        "startLine": 246,
+        "startChar": 24,
+        "endLine": 246,
+        "endChar": 27
+      },
+      "revId": "ed20af91c691c50b9004d811a10ef883c5a83000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12455ac0_cca58789",
         "filename": "drivers/regulator/mt6315-regulator.c",
         "patchSetId": 13
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "780da9f9_4e5f6b17",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1299975
+      },
+      "writtenOn": "2020-07-30T01:44:17Z",
+      "side": 1,
+      "message": "For other mtk projects, we use different slave id to distinguish the usage of mt6315.\nSlave id 0x3 is used for modem related power including MT6315TP/MT6315RP.\nSlave id 0x6 is used for cpu related power including MT6315PP.\nSlave id 0x7 is used for gpu related power including MT6315QP/MT6315SP.\nI think it is better to reference the schematics with slave id.\nPlease let me know if there is a better naming rule. 😊",
+      "parentUuid": "12455ac0_cca58789",
+      "revId": "ed20af91c691c50b9004d811a10ef883c5a83000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f63dc237_8686bbd0",
         "filename": "drivers/regulator/mt6315-regulator.c",
         "patchSetId": 13
@@ -53,6 +95,24 @@
       "writtenOn": "2020-07-29T12:19:30Z",
       "side": 1,
       "message": "nit: no blank line",
+      "revId": "ed20af91c691c50b9004d811a10ef883c5a83000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcccf318_18cedef2",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1299975
+      },
+      "writtenOn": "2020-07-30T01:44:17Z",
+      "side": 1,
+      "message": "thanks for the review, I will update it.",
+      "parentUuid": "f63dc237_8686bbd0",
       "revId": "ed20af91c691c50b9004d811a10ef883c5a83000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
