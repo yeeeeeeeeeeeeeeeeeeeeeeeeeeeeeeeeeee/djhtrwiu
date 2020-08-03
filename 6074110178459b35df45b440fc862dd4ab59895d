@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d162ffe9_b542053b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-03T16:35:26Z",
+      "side": 1,
+      "message": "chromeos-kernel-5_4-5.4.54-r948: Kernel: arch/x86/boot/bzImage is ready  (#1)\nchromeos-kernel-5_4-5.4.54-r948: ERROR: \"sched_core_user_enter\" [arch/x86/kvm/kvm-intel.ko] undefined!",
+      "revId": "6074110178459b35df45b440fc862dd4ab59895d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
