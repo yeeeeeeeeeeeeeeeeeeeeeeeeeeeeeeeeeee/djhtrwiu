@@ -200,15 +200,15 @@ static struct mtk_iommu_domain *to_mtk_domain(struct iommu_domain *dom)
 
 static int mtk_iommu_rpm_get(struct device *dev)
 {
-	if (pm_runtime_enabled(dev))
-		return pm_runtime_get_sync(dev);
+	//if (pm_runtime_enabled(dev))
+	//		return pm_runtime_get_sync(dev);
 	return 0;
 }
 
 static void mtk_iommu_rpm_put(struct device *dev)
 {
-	if (pm_runtime_enabled(dev))
-		pm_runtime_put_autosuspend(dev);
+	//if (pm_runtime_enabled(dev))
+	//	pm_runtime_put_autosuspend(dev);
 }
 
 static void mtk_iommu_tlb_flush_all(void *cookie)
@@ -863,12 +863,11 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 	if (dev->pm_domain)
 		pm_runtime_enable(dev);
 
-	ret = mtk_iommu_rpm_get(dev);
+	ret = pm_runtime_get_sync(dev);
 	if (ret < 0)
 		return ret;
 
 	ret = mtk_iommu_hw_init(data);
-	mtk_iommu_rpm_put(dev);
 	if (ret)
 		return ret;
 
