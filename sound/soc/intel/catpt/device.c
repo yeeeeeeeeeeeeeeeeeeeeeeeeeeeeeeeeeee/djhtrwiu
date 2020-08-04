@@ -240,6 +240,7 @@ static void catpt_dev_init(struct catpt_dev *cdev, struct device *dev)
 
 static int catpt_acpi_probe(struct platform_device *pdev)
 {
+	const struct acpi_device_id *id;
 	struct device *dev = &pdev->dev;
 	struct catpt_dev *cdev;
 	struct resource *res;
@@ -249,9 +250,10 @@ static int catpt_acpi_probe(struct platform_device *pdev)
 	if (!cdev)
 		return -ENOMEM;
 
-	cdev->spec = device_get_match_data(dev);
-	if (!cdev->spec)
+	id = acpi_match_device(dev->driver->acpi_match_table, dev);
+	if (!id)
 		return -ENODEV;
+	cdev->spec = (struct catpt_spec *)id->driver_data;
 
 	catpt_dev_init(cdev, dev);
 

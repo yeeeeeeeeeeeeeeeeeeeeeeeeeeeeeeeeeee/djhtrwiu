@@ -7,6 +7,7 @@
 
 #include <linux/dma-mapping.h>
 #include <linux/firmware.h>
+#include <linux/slab.h>
 #include "core.h"
 #include "registers.h"
 #include "trace.h"

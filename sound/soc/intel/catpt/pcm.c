@@ -12,6 +12,8 @@
 #include "core.h"
 #include "messages.h"
 
+#define DRV_NAME "catpt-platform"
+
 struct catpt_stream_template {
 	enum catpt_path_id path_id;
 	enum catpt_stream_type type;
@@ -75,7 +77,7 @@ static struct catpt_stream_template *
 catpt_get_stream_template(struct snd_pcm_substream *substream)
 {
 	struct snd_soc_pcm_runtime *rtm = substream->private_data;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtm, 0);
+	struct snd_soc_dai *cpu_dai = rtm->cpu_dai;
 	enum catpt_stream_type type;
 
 	type = cpu_dai->driver->id;
@@ -351,6 +353,10 @@ static int catpt_dai_hw_params(struct snd_pcm_substream *substream,
 	afmt.channel_map = catpt_get_channel_map(afmt.channel_config);
 	afmt.interleaving = CATPT_INTERLEAVING_PER_CHANNEL;
 
+	ret = snd_pcm_lib_malloc_pages(substream, params_buffer_bytes(params));
+	if (ret < 0)
+		return ret;
+
 	dmab = snd_pcm_get_dma_buf(substream);
 	catpt_arrange_page_table(substream, &stream->pgtbl);
 
@@ -389,6 +395,7 @@ static int catpt_dai_hw_free(struct snd_pcm_substream *substream,
 	catpt_ipc_reset_stream(cdev, stream->info.stream_hw_id);
 	catpt_ipc_free_stream(cdev, stream->info.stream_hw_id);
 
+	snd_pcm_lib_free_pages(substream);
 	stream->allocated = false;
 	return 0;
 }
@@ -498,7 +505,7 @@ static int catpt_dai_trigger(struct snd_pcm_substream *substream, int cmd,
 					      pos, false, false);
 		if (ret)
 			return CATPT_IPC_ERROR(ret);
-		fallthrough;
+		/* fallthrough */
 	case SNDRV_PCM_TRIGGER_RESUME:
 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
 	resume_stream:
@@ -510,7 +517,7 @@ static int catpt_dai_trigger(struct snd_pcm_substream *substream, int cmd,
 	case SNDRV_PCM_TRIGGER_STOP:
 		stream->prepared = false;
 		catpt_dsp_update_lpclock(cdev);
-		fallthrough;
+		/* fallthrough */
 	case SNDRV_PCM_TRIGGER_SUSPEND:
 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
 		ret = catpt_ipc_pause_stream(cdev, stream->info.stream_hw_id);
@@ -581,21 +588,24 @@ static const struct snd_pcm_hardware catpt_pcm_hardware = {
 	.buffer_bytes_max	= CATPT_BUFFER_MAX_SIZE,
 };
 
-static int catpt_component_pcm_construct(struct snd_soc_component *component,
-					 struct snd_soc_pcm_runtime *rtd)
+static int catpt_component_pcm_new(struct snd_soc_pcm_runtime *rtd)
 {
+	struct snd_soc_component *component =
+		snd_soc_rtdcom_lookup(rtd, DRV_NAME);
 	struct catpt_dev *cdev = dev_get_drvdata(component->dev);
 
-	snd_pcm_set_managed_buffer_all(rtd->pcm, SNDRV_DMA_TYPE_DEV_SG,
-				       cdev->dev,
+	return snd_pcm_lib_preallocate_pages_for_all(rtd->pcm,
+				       SNDRV_DMA_TYPE_DEV_SG, cdev->dev,
 				       catpt_pcm_hardware.buffer_bytes_max,
 				       catpt_pcm_hardware.buffer_bytes_max);
-
-	return 0;
 }
 
-static int catpt_component_open(struct snd_soc_component *component,
-				struct snd_pcm_substream *substream)
+static void catpt_component_pcm_free(struct snd_pcm *pcm)
+{
+	snd_pcm_lib_preallocate_free_for_all(pcm);
+}
+
+static int catpt_component_open(struct snd_pcm_substream *substream)
 {
 	struct snd_soc_pcm_runtime *rtm = substream->private_data;
 
@@ -606,13 +616,14 @@ static int catpt_component_open(struct snd_soc_component *component,
 }
 
 static snd_pcm_uframes_t
-catpt_component_pointer(struct snd_soc_component *component,
-			struct snd_pcm_substream *substream)
+catpt_component_pointer(struct snd_pcm_substream *substream)
 {
+	struct snd_soc_pcm_runtime *rtm = substream->private_data;
+	struct snd_soc_component *component =
+		snd_soc_rtdcom_lookup(rtm, DRV_NAME);
+	struct snd_soc_dai *cpu_dai = rtm->cpu_dai;
 	struct catpt_dev *cdev = dev_get_drvdata(component->dev);
 	struct catpt_stream_runtime *stream;
-	struct snd_soc_pcm_runtime *rtm = substream->private_data;
-	struct snd_soc_dai *cpu_dai = asoc_rtd_to_cpu(rtm, 0);
 	u32 pos;
 
 	if (rtm->dai_link->no_pcm)
@@ -636,7 +647,7 @@ static const struct snd_soc_dai_ops catpt_fe_dai_ops = {
 static int catpt_dai_pcm_new(struct snd_soc_pcm_runtime *rtd,
 			     struct snd_soc_dai *dai)
 {
-	struct snd_soc_dai *codec_dai = asoc_rtd_to_codec(rtd, 0);
+	struct snd_soc_dai *codec_dai = rtd->codec_dai;
 	struct catpt_dev *cdev = dev_get_drvdata(dai->dev);
 	struct catpt_ssp_device_format devfmt;
 	int ret;
@@ -1138,12 +1149,19 @@ static const struct snd_soc_dapm_route component_routes[] = {
 	{"Bluetooth Capture", NULL, "SSP1 BT IN"},
 };
 
-static const struct snd_soc_component_driver catpt_comp_driver = {
-	.name = "catpt-platform",
-
-	.pcm_construct = catpt_component_pcm_construct,
+static const struct snd_pcm_ops catpt_pcm_ops = {
 	.open = catpt_component_open,
+	.ioctl = snd_pcm_lib_ioctl,
 	.pointer = catpt_component_pointer,
+	.page = snd_pcm_sgbuf_ops_page,
+};
+
+static const struct snd_soc_component_driver catpt_comp_driver = {
+	.name = DRV_NAME,
+
+	.pcm_new = catpt_component_pcm_new,
+	.pcm_free = catpt_component_pcm_free,
+	.ops = &catpt_pcm_ops,
 
 	.controls = component_kcontrols,
 	.num_controls = ARRAY_SIZE(component_kcontrols),
@@ -1206,7 +1224,11 @@ int catpt_register_plat_component(struct catpt_dev *cdev)
 	if (ret < 0)
 		return ret;
 
-	component->name = catpt_comp_driver.name;
+	kfree(component->name);
+	component->name = kstrdup(catpt_comp_driver.name, GFP_KERNEL);
+	if (!component->name)
+		return -ENOMEM;
+
 	return snd_soc_add_component(component, dai_drivers,
 				     ARRAY_SIZE(dai_drivers));
 }

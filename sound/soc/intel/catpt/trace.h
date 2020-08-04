@@ -67,11 +67,11 @@ TRACE_EVENT_CONDITION(catpt_ipc_payload,
 		memcpy(__get_dynamic_array(buf), data, size);
 	),
 
-	TP_printk("%u byte(s)%s",
-		  __get_dynamic_array_len(buf),
+	TP_printk("%u byte(s)",//%s",
+		  __get_dynamic_array_len(buf))/*
 		  __print_hex_dump("", DUMP_PREFIX_NONE, 16, 4,
 				   __get_dynamic_array(buf),
-				   __get_dynamic_array_len(buf), false))
+				   __get_dynamic_array_len(buf), false))*/
 );
 
 #endif /* __SND_SOC_INTEL_CATPT_TRACE_H */
