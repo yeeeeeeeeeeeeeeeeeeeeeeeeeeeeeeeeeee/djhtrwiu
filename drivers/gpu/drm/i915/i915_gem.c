@@ -1702,6 +1702,7 @@ i915_gem_set_domain_ioctl(struct drm_device *dev, void *data,
 			  struct drm_file *file)
 {
 	struct drm_i915_gem_set_domain *args = data;
+	struct drm_i915_private *dev_priv = to_i915(dev);
 	struct drm_i915_gem_object *obj;
 	uint32_t read_domains = args->read_domains;
 	uint32_t write_domain = args->write_domain;
@@ -1773,9 +1774,13 @@ i915_gem_set_domain_ioctl(struct drm_device *dev, void *data,
 
 	mutex_unlock(&dev->struct_mutex);
 
-	if (write_domain != 0)
-		intel_fb_obj_invalidate(obj,
-					fb_write_origin(obj, write_domain));
+	if (write_domain != 0) {
+		if (dev_priv->psr.active)
+			intel_fb_obj_flush(obj, ORIGIN_DIRTYFB);
+		else
+			intel_fb_obj_invalidate(obj,
+						fb_write_origin(obj, write_domain));
+	}
 
 out_unpin:
 	i915_gem_object_unpin_pages(obj);
