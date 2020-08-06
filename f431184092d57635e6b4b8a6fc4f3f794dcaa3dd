@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "983afe72_a1952701",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-08-06T10:24:54Z",
+      "side": 1,
+      "message": "(I think) this is the alternate change to https://crrev.com/c/2332293",
+      "revId": "f431184092d57635e6b4b8a6fc4f3f794dcaa3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
