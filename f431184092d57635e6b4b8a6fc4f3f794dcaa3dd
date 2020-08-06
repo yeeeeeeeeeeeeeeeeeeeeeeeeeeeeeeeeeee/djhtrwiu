@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "42729076_29ba4b55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-06T12:04:18Z",
+      "side": 1,
+      "message": "before calling\n\n(and then calling a call is a tad redundant, just \"calling SYSTEM_SUSPEND PSCI\")?",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "f431184092d57635e6b4b8a6fc4f3f794dcaa3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1b4163_280055fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-06T12:04:18Z",
+      "side": 1,
+      "message": "easy to miss the not in that sentence.\n\nI\u0027d reword as \"we have found that some of the other ... may not have been\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 30,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "f431184092d57635e6b4b8a6fc4f3f794dcaa3dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "983afe72_a1952701",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
