@@ -103,6 +103,24 @@
       "revId": "f1453eb8f111be57573896eadd750551d3daf22e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e027471f_75a9ad89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003276
+      },
+      "writtenOn": "2020-08-07T21:34:55Z",
+      "side": 1,
+      "message": "and, by chance, do you have CONFIG_DEBUG_WW_MUTEX_SLOWPATH\u003dy ?  (And if you do, I assume it goes away if you disable that?)",
+      "parentUuid": "a10e2986_c087dffc",
+      "revId": "f1453eb8f111be57573896eadd750551d3daf22e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
