@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31ca46c5_adc493b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-07T18:19:40Z",
+      "side": 1,
+      "message": "The kill the sideband patch is being reverted and re-introduced in this set: crosreview.com/2333024\n\nI think this patch will land before that set lands, so we\u0027ll just have to make sure we don\u0027t drop this patch on the floor when re-introducing kill the sideband.",
+      "revId": "dfc87a739d6791a1cf656cded76e0b8d6b6bd0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
