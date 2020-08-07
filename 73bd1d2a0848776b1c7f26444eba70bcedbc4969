@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "4fad5579_868a2068",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-08-07T00:24:41Z",
+      "side": 1,
+      "message": "CHROMIUM:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "73bd1d2a0848776b1c7f26444eba70bcedbc4969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00516b23_b683ca5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-08-07T00:24:41Z",
+      "side": 1,
+      "message": "hang when trying to enter ...",
+      "range": {
+        "startLine": 14,
+        "startChar": 41,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "73bd1d2a0848776b1c7f26444eba70bcedbc4969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "552b46b3_67493b04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-08-07T00:24:41Z",
+      "side": 1,
+      "message": "The kernel disables non-boot CPUs by calling PSCI CPU_OFF, and then  polls the CPU status by calling PSCI AFFINITY_INFO.  However, AFFINITY_INFO only indicates the logical state of the CPU, and not the full power off state as required to ensure a successful SYSTEM_SUSPEND on MT8173.  The delay has been inserted to give the hardware time to fully reach power off state.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 50
+      },
+      "revId": "73bd1d2a0848776b1c7f26444eba70bcedbc4969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49d426c9_806d17a9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -13,6 +82,23 @@
       "writtenOn": "2020-08-06T23:46:07Z",
       "side": 1,
       "message": "LGTM. Dan, any further comment?",
+      "revId": "73bd1d2a0848776b1c7f26444eba70bcedbc4969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7e58d65_e7d8ed76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-08-07T00:24:41Z",
+      "side": 1,
+      "message": "nitted to death.",
       "revId": "73bd1d2a0848776b1c7f26444eba70bcedbc4969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
