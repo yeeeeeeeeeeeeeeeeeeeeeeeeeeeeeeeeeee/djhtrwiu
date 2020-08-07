@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "499bbb01_3b0e74de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2020-08-07T20:15:25Z",
+      "side": 1,
+      "message": "Yeah, this patch will most likely conflict (functionally) with the ODM patch. I am changing the scale (while 0% and 100% are still the same, the middle doesn\u0027t follow the same path).\n\nAlright, given that there\u0027s no patches yet from their side, we\u0027ll try to resolve any functional merge conflicts when we have both (or maybe the ODM will notice the presence of this patch).\n\nIf the default brightens patch gets updated without any minding of this patch, it\u0027s easy to temporarily revert this patch, see what the EC things the percentage is, then after reapplying this patch to adjust the default setting in the manifest to compensate.",
+      "revId": "90001d44e07e48150b0b84b63d60804423aa1029",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6ad862f_230ac0c8",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 4
