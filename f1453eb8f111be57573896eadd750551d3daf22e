@@ -16,6 +16,23 @@
       "revId": "f1453eb8f111be57573896eadd750551d3daf22e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bce32a3e_9c222953",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-07T19:54:54Z",
+      "side": 1,
+      "message": "Should I mark V+1 and assume that Kalyan tested this, or does anyone on the CC list want to verify?",
+      "revId": "f1453eb8f111be57573896eadd750551d3daf22e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
