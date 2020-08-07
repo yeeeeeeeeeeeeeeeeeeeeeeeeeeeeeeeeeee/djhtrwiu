@@ -16,6 +16,23 @@
       "revId": "b281b134ef99332e4ee621e02f5385e16dd751a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e0a260e_86e394c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2020-08-07T22:37:37Z",
+      "side": 1,
+      "message": "I have verified changes and need just CR+2 for patch series",
+      "revId": "b281b134ef99332e4ee621e02f5385e16dd751a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
