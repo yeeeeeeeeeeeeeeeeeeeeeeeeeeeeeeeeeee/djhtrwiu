@@ -67,6 +67,24 @@
       "revId": "f1453eb8f111be57573896eadd750551d3daf22e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a10e2986_c087dffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003276
+      },
+      "writtenOn": "2020-08-07T21:30:43Z",
+      "side": 1,
+      "message": "is that only on resolution change?  I have that patch, and I\u0027m not seeing that.. but also I\u0027ve no way to change resolution",
+      "parentUuid": "3fe6a450_5494be63",
+      "revId": "f1453eb8f111be57573896eadd750551d3daf22e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
