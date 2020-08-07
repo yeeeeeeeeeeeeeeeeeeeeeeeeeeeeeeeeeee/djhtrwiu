@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "378d5cb6_5a2809d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-07T16:12:56Z",
+      "side": 1,
+      "message": "Moving forward. The next release is waiting, and it fixes a security bug.",
+      "revId": "424529e852a6ae96ab417ab186be56c10a18d318",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
