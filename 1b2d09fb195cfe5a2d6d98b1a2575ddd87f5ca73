@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3afe62a2_c4779b05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-07T18:18:04Z",
+      "side": 1,
+      "message": "You will probably also need to revert/re-introduce crosreview.com/2342444",
+      "revId": "1b2d09fb195cfe5a2d6d98b1a2575ddd87f5ca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
