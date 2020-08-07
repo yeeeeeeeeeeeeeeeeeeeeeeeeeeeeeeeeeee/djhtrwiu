@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2fc0bdff_c9c5323f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-08-07T01:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fad5579_868a2068",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "73bd1d2a0848776b1c7f26444eba70bcedbc4969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00516b23_b683ca5f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "311a507e_7bbf317f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-08-07T01:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00516b23_b683ca5f",
+      "range": {
+        "startLine": 14,
+        "startChar": 41,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "73bd1d2a0848776b1c7f26444eba70bcedbc4969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "552b46b3_67493b04",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "73bd1d2a0848776b1c7f26444eba70bcedbc4969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b1276cb_36a672b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2020-08-07T01:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "552b46b3_67493b04",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 50
+      },
+      "revId": "73bd1d2a0848776b1c7f26444eba70bcedbc4969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
