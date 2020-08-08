@@ -317,6 +317,7 @@ struct mtk_vcodec_ctx {
 enum mtk_chip {
 	MTK_MT8173,
 	MTK_MT8183,
+	MTK_MT8192,
 };
 
 enum mtk_vdec_hw_arch {
@@ -391,6 +392,7 @@ struct mtk_vcodec_dec_pdata {
  * @output_formats: array of supported output formats
  * @num_output_formats: number of entries in output_formats
  * @core_id: start offset of the core registers
+ * @support_4k: whether the encoder support 4k
  */
 struct mtk_vcodec_enc_pdata {
 	enum mtk_chip chip;
@@ -404,6 +406,7 @@ struct mtk_vcodec_enc_pdata {
 	const struct mtk_video_fmt *output_formats;
 	size_t num_output_formats;
 	int core_id;
+	bool support_4k;
 };
 
 #define MTK_ENC_CTX_IS_EXT(ctx) ((ctx)->dev->venc_pdata->uses_ext)
