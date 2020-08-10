@@ -664,6 +664,7 @@ static int isys_runtime_pm_resume(struct device *dev)
 	if (!isys)
 		return 0;
 
+	dev_info(dev, "%s\n", __func__);
 	ret = ipu_mmu_hw_init(adev->mmu);
 	if (ret)
 		return ret;
@@ -700,6 +701,7 @@ static int isys_runtime_pm_suspend(struct device *dev)
 	if (!isys)
 		return 0;
 
+	dev_info(dev, "%s\n", __func__);
 	spin_lock_irqsave(&isys->power_lock, flags);
 	isys->power = 0;
 	spin_unlock_irqrestore(&isys->power_lock, flags);
@@ -752,7 +754,7 @@ static void isys_remove(struct ipu_bus_device *adev)
 	struct ipu_device *isp = adev->isp;
 	struct isys_fw_msgs *fwmsg, *safe;
 
-	dev_info(&adev->dev, "removed\n");
+	dev_info(&adev->dev, "%s\n", __func__);
 #ifdef CONFIG_DEBUG_FS
 	if (isp->ipu_dir)
 		debugfs_remove_recursive(isys->debugfsdir);
@@ -1074,7 +1076,7 @@ static int isys_probe(struct ipu_bus_device *adev)
 	INIT_LIST_HEAD(&isys->framebuflist);
 	INIT_LIST_HEAD(&isys->framebuflist_fw);
 
-	dev_dbg(&adev->dev, "isys probe %p %p\n", adev, &adev->dev);
+	dev_info(&adev->dev, "isys probe %p %p\n", adev, &adev->dev);
 	ipu_bus_set_drvdata(adev, isys);
 
 	isys->line_align = IPU_ISYS_2600_MEM_LINE_ALIGN;
@@ -1122,6 +1124,7 @@ static int isys_probe(struct ipu_bus_device *adev)
 
 	ipu_mmu_hw_cleanup(adev->mmu);
 
+	dev_info(&adev->dev, "isys probe done\n");
 	trace_printk("E|%d|TMWK\n", rval);
 	return 0;
 

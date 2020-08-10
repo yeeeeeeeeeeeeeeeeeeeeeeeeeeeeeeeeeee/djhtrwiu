@@ -524,6 +524,7 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 		goto out_ipu_bus_del_devices;
 	}
 
+	dev_info(&isp->psys->dev, "pm_runtime_get_sync\n");
 	rval = pm_runtime_get_sync(&isp->psys->dev);
 	if (rval < 0) {
 		dev_err(&isp->psys->dev, "Failed to get runtime PM\n");
@@ -610,6 +611,8 @@ static void ipu_pci_remove(struct pci_dev *pdev)
 #ifdef CONFIG_DEBUG_FS
 	ipu_remove_debugfs(isp);
 #endif
+
+	dev_info(&pdev->dev, "%s\n", __func__);
 	ipu_trace_release(isp);
 
 	ipu_bus_del_devices(pdev);

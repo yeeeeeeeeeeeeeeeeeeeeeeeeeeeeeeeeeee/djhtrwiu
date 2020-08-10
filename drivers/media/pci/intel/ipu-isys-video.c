@@ -144,6 +144,8 @@ static int video_open(struct file *file)
 	}
 	mutex_unlock(&isys->mutex);
 
+	dev_info(&isys->adev->dev, "isys video open %s\n",
+		 av->vdev.entity.name);
 	rval = pm_runtime_get_sync(&isys->adev->dev);
 	if (rval < 0) {
 		pm_runtime_put_noidle(&isys->adev->dev);
@@ -212,7 +214,11 @@ out_power_down:
 static int video_release(struct file *file)
 {
 	struct ipu_isys_video *av = video_drvdata(file);
+	struct ipu_isys *isys = av->isys;
 	int ret = 0;
+
+	dev_info(&isys->adev->dev, "isys video release %s\n",
+		 av->vdev.entity.name);
 
 	vb2_fop_release(file);
 

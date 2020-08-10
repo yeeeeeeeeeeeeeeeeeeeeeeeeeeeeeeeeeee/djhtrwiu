@@ -28,7 +28,7 @@ static int bus_pm_runtime_suspend(struct device *dev)
 		return rval;
 
 	rval = ipu_buttress_power(dev, adev->ctrl, false);
-	dev_dbg(dev, "%s: buttress power down %d\n", __func__, rval);
+	dev_info(dev, "%s: buttress power down\n", __func__);
 	if (!rval)
 		return 0;
 
@@ -48,12 +48,12 @@ static int bus_pm_runtime_resume(struct device *dev)
 	int rval;
 
 	rval = ipu_buttress_power(dev, adev->ctrl, true);
-	dev_dbg(dev, "%s: buttress power up %d\n", __func__, rval);
+	dev_info(dev, "%s: buttress power up\n", __func__);
 	if (rval)
 		return rval;
 
 	rval = pm_generic_runtime_resume(dev);
-	dev_dbg(dev, "%s: resume %d\n", __func__, rval);
+	dev_info(dev, "%s: resume %d\n", __func__, rval);
 	if (rval)
 		goto out_err;
 
@@ -79,8 +79,8 @@ static int ipu_bus_match(struct device *dev, struct device_driver *drv)
 {
 	struct ipu_bus_driver *adrv = to_ipu_bus_driver(drv);
 
-	dev_dbg(dev, "bus match: \"%s\" --- \"%s\"\n", dev_name(dev),
-		adrv->wanted);
+	dev_info(dev, "bus match: \"%s\" --- \"%s\"\n", dev_name(dev),
+		 adrv->wanted);
 
 	return !strncmp(dev_name(dev), adrv->wanted, strlen(adrv->wanted));
 }
@@ -91,13 +91,14 @@ static int ipu_bus_probe(struct device *dev)
 	struct ipu_bus_driver *adrv = to_ipu_bus_driver(dev->driver);
 	int rval;
 
-	dev_dbg(dev, "bus probe dev %s\n", dev_name(dev));
 
 	adev->adrv = adrv;
 	if (!adrv->probe) {
 		rval = -ENODEV;
 		goto out_err;
 	}
+
+	dev_info(dev, "bus probe dev %s\n", dev_name(dev));
 	rval = pm_runtime_get_sync(&adev->dev);
 	if (rval < 0) {
 		dev_err(&adev->dev, "Failed to get runtime PM\n");
@@ -124,6 +125,7 @@ static int ipu_bus_remove(struct device *dev)
 	struct ipu_bus_device *adev = to_ipu_bus_device(dev);
 	struct ipu_bus_driver *adrv = to_ipu_bus_driver(dev->driver);
 
+	dev_info(&adev->dev, "%s\n", __func__);
 	if (adrv->remove)
 		adrv->remove(adev);
 
@@ -140,6 +142,10 @@ static struct bus_type ipu_bus = {
 
 static struct mutex ipu_bus_mutex;
 
+static void ipu_bus_release(struct device *dev)
+{
+}
+
 struct ipu_bus_device *ipu_bus_add_device(struct pci_dev *pdev,
 					  struct device *parent, void *pdata,
 					  struct ipu_buttress_ctrl *ctrl,
@@ -155,6 +161,7 @@ struct ipu_bus_device *ipu_bus_add_device(struct pci_dev *pdev,
 
 	adev->dev.parent = parent;
 	adev->dev.bus = &ipu_bus;
+	adev->dev.release = ipu_bus_release;
 	adev->dev.dma_ops = &ipu_dma_ops;
 	adev->dma_mask = DMA_BIT_MASK(isp->secure_mode ?
 				      IPU_MMU_ADDRESS_BITS :
@@ -191,6 +198,7 @@ void ipu_bus_del_devices(struct pci_dev *pdev)
 	mutex_lock(&ipu_bus_mutex);
 
 	list_for_each_entry_safe(adev, save, &isp->devices, list) {
+		pm_runtime_disable(&adev->dev);
 		list_del(&adev->list);
 		device_unregister(&adev->dev);
 	}
