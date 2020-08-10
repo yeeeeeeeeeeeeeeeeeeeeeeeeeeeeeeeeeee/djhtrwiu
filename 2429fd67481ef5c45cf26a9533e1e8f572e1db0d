@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ab958dc_4814e1da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-08-10T22:41:51Z",
+      "side": 1,
+      "message": "Please make sure to create an upstream tracking bug (go/trogdor:needsupstream) for this series. You may also opt to land the series as FROMGIT or UPSTREAM instead, if landing it now isn\u0027t important. ",
+      "revId": "2429fd67481ef5c45cf26a9533e1e8f572e1db0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
