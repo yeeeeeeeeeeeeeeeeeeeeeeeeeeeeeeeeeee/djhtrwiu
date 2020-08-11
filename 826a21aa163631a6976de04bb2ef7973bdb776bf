@@ -34,6 +34,24 @@
       "revId": "826a21aa163631a6976de04bb2ef7973bdb776bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "635618e8_a3116a72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-11T05:27:16Z",
+      "side": 1,
+      "message": "Sigh. No, guess I\u0027ll have to deal with it in the rebase scripts. Others will, after all, do the same.",
+      "parentUuid": "1afa8885_a7e15bd7",
+      "revId": "826a21aa163631a6976de04bb2ef7973bdb776bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
