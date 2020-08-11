@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2d9e21f_6397c5df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-11T20:01:19Z",
+      "side": 1,
+      "message": "Comment from patchset 4 unaddressed.",
+      "revId": "d3fb88a9ad4ead86f6adcf9fa99092b31f34d23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
