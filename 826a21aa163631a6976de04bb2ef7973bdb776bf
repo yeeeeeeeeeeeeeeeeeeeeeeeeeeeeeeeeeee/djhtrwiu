@@ -87,6 +87,23 @@
       "revId": "826a21aa163631a6976de04bb2ef7973bdb776bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a25af40_279bb90f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349498
+      },
+      "writtenOn": "2020-08-11T19:46:17Z",
+      "side": 1,
+      "message": "It seems that this patch (to remove mdelay) broke our platform - we need revert it. \nRevert first is the chosen way forward and we discussed it several times. \n\nWe can later do it correctly/upstream/whatnot, but for the time being - if it breaks something - it has to be reverted.\n\n",
+      "revId": "826a21aa163631a6976de04bb2ef7973bdb776bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
