@@ -70,6 +70,23 @@
       "revId": "826a21aa163631a6976de04bb2ef7973bdb776bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9b3b709_d6c1a58e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-08-11T15:51:45Z",
+      "side": 1,
+      "message": "Let\u0027s admit that this is a hack. Something is wrong in our implementation of acpi_reboot(), we don\u0027t know what it is, and we need to work around it. It should be identified as such in the commit message. Also, the commit message needs to be be self-contained and not simply point to some bug as explanation.\n",
+      "revId": "826a21aa163631a6976de04bb2ef7973bdb776bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
