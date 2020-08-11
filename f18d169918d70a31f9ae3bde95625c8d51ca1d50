@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "194c5b60_22d8e2cf",
+        "filename": "drivers/regulator/da9211-regulator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-11T10:27:48Z",
+      "side": 1,
+      "message": "At least this register MUST NOT be cached, as it is updated by the HW.\n\ntfiga was saying there is a way to setup a denylist of regs that must not be cached (or allowlist of cached regs).\n\nCan you collect a list of registers from the datasheet? (happy to go through it with you)",
+      "range": {
+        "startLine": 339,
+        "startChar": 33,
+        "endLine": 339,
+        "endChar": 51
+      },
+      "revId": "f18d169918d70a31f9ae3bde95625c8d51ca1d50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
