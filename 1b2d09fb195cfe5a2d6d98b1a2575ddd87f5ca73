@@ -16,6 +16,24 @@
       "revId": "1b2d09fb195cfe5a2d6d98b1a2575ddd87f5ca73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fcb34dc_9f62f283",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-11T06:05:12Z",
+      "side": 1,
+      "message": "Seems crosreview.com/2342444 did not merge yet. Do you think we have to include the patch in this series?",
+      "parentUuid": "3afe62a2_c4779b05",
+      "revId": "1b2d09fb195cfe5a2d6d98b1a2575ddd87f5ca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
