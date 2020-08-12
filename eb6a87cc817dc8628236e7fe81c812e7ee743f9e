@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af6001e6_f94d3b44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-12T08:54:46Z",
+      "side": 1,
+      "message": "We went through the datasheet together and that looks good.\n\nThanks!\n\nAlso, let\u0027s upstream?",
+      "revId": "eb6a87cc817dc8628236e7fe81c812e7ee743f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
