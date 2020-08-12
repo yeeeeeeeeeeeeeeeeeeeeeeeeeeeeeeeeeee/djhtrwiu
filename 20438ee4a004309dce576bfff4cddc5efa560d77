@@ -34,6 +34,24 @@
       "revId": "20438ee4a004309dce576bfff4cddc5efa560d77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43132382_e1f144dd",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-08-12T16:49:18Z",
+      "side": 1,
+      "message": "Ok, I think it\u0027d be better if you ordered it like it\u0027s ordered upstream",
+      "parentUuid": "82108f46_4f92a81c",
+      "revId": "20438ee4a004309dce576bfff4cddc5efa560d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
