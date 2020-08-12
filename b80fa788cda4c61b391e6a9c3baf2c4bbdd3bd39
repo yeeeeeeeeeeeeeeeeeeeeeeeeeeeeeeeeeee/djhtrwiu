@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aaa15ba_2e570176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1199365
+      },
+      "writtenOn": "2020-08-12T02:44:20Z",
+      "side": 1,
+      "message": "I\u0027m not able to trigger the commit-queue. might need googler\u0027s helps.\nthanks.",
+      "revId": "b80fa788cda4c61b391e6a9c3baf2c4bbdd3bd39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
