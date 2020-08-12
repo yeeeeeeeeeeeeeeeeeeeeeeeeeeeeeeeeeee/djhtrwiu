@@ -34,6 +34,24 @@
       "revId": "b80fa788cda4c61b391e6a9c3baf2c4bbdd3bd39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a1a71c0_bf7f0127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2020-08-12T03:12:53Z",
+      "side": 1,
+      "message": "BTW, please let me know if it is not working in the future. I have CQ+2 just now.",
+      "parentUuid": "a83ff258_a0ac2aa9",
+      "revId": "b80fa788cda4c61b391e6a9c3baf2c4bbdd3bd39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
