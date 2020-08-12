@@ -16,6 +16,24 @@
       "revId": "20438ee4a004309dce576bfff4cddc5efa560d77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82108f46_4f92a81c",
+        "filename": "drivers/gpu/drm/drm_dp_mst_topology.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1127960
+      },
+      "writtenOn": "2020-08-12T02:21:10Z",
+      "side": 1,
+      "message": "Refer to https://patchwork.freedesktop.org/patch/337015/. It seems git insert these lines before \"#include \u003cdrm/drm_atomic.h\u003e\" automatically.",
+      "parentUuid": "d94e9eca_3666804f",
+      "revId": "20438ee4a004309dce576bfff4cddc5efa560d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
