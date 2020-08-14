@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14e6e9d9_e4af3705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2020-08-14T07:02:42Z",
+      "side": 1,
+      "message": "Partially reverting:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/317520\n\nhelps with IMG 1.13 uprev",
+      "revId": "37c806146711d0fc267644179f0cf35ba8e5c782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
