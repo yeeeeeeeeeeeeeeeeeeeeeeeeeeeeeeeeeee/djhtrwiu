@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89368b3d_10ac18c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-08-14T07:01:32Z",
+      "side": 1,
+      "message": "Sorry, this needs \"df5c21002cf4 mtd: spi-nor: use spi-mem dirmap API\" backported\nI think it\u0027s better to upload all related chains altogether when its verified to work.\n\nIt\u0027s safe to apply this alone as there\u0027s no compile errors and disabled by kconfig but better to keep the order to reduce BACKPORTs",
+      "revId": "bcc297161461ebf1f1fcb9eee4797155c5034ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
