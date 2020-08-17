@@ -16,6 +16,24 @@
       "revId": "15ceb7eedef6ae0c18c73c27d533b3691e0f6db5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39a465f1_19552606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2020-08-17T11:27:00Z",
+      "side": 1,
+      "message": "That\u0027s a good point.\n\nI thought vsock would be slower than a dedicated virtio driver, but locally they performed almost at the same level (~500 microseconds for roundtrip).\nThat may be because of the inefficient virtio code written by me who is not so familiar with the technology, but if we can achieve the desired precision with vsock, then that should be much simpler.",
+      "parentUuid": "d4a0eec6_d0d47330",
+      "revId": "15ceb7eedef6ae0c18c73c27d533b3691e0f6db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
