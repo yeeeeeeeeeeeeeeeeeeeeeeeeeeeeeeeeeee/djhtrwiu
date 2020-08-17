@@ -210,6 +210,7 @@ struct mtk_vpu {
 	bool fw_loaded;
 	bool enable_4GB;
 	struct mutex vpu_mutex; /* for protecting vpu data data structure */
+	struct mutex enc_mutex; /* for protecting encoder IPIs */
 	u32 wdt_refcnt;
 	wait_queue_head_t ack_wq;
 	bool ipi_id_ack[IPI_MAX];
@@ -259,6 +260,33 @@ static int vpu_clock_enable(struct mtk_vpu *vpu)
 	mutex_unlock(&vpu->vpu_mutex);
 
 	return ret;
+}
+
+static void vpu_lock_ipi(struct mtk_vpu *vpu, enum ipi_id id)
+{
+	switch (id) {
+	case IPI_VENC_H264:
+	case IPI_VENC_VP8:
+		mutex_lock(&vpu->enc_mutex);
+		break;
+	default:
+		/* Do nothing. mtk-vcodec-dec already prevents multiple decoders
+		 * from trying to send a message at the same time.
+		 */
+		break;
+	}
+}
+
+static void vpu_unlock_ipi(struct mtk_vpu *vpu, enum ipi_id id)
+{
+	switch (id) {
+	case IPI_VENC_H264:
+	case IPI_VENC_VP8:
+		mutex_unlock(&vpu->enc_mutex);
+		break;
+	default:
+		break;
+	}
 }
 
 int vpu_ipi_register(struct platform_device *pdev,
@@ -313,6 +341,7 @@ int vpu_ipi_send(struct platform_device *pdev,
 		goto clock_disable;
 	}
 
+	vpu_lock_ipi(vpu, id);
 	mutex_lock(&vpu->vpu_mutex);
 
 	 /* Wait until VPU receives the last command */
@@ -339,6 +368,8 @@ int vpu_ipi_send(struct platform_device *pdev,
 	timeout = msecs_to_jiffies(IPI_TIMEOUT_MS);
 	ret = wait_event_timeout(vpu->ack_wq, vpu->ipi_id_ack[id], timeout);
 	vpu->ipi_id_ack[id] = false;
+	vpu_unlock_ipi(vpu, id);
+
 	if (ret == 0) {
 		dev_err(vpu->dev, "vpu ipi %d ack time out !", id);
 		ret = -EIO;
@@ -350,6 +381,7 @@ int vpu_ipi_send(struct platform_device *pdev,
 
 mut_unlock:
 	mutex_unlock(&vpu->vpu_mutex);
+	vpu_unlock_ipi(vpu, id);
 clock_disable:
 	vpu_clock_disable(vpu);
 
@@ -814,6 +846,7 @@ static int mtk_vpu_probe(struct platform_device *pdev)
 	}
 	INIT_WORK(&vpu->wdt.ws, vpu_wdt_reset_func);
 	mutex_init(&vpu->vpu_mutex);
+	mutex_init(&vpu->enc_mutex);
 
 	ret = vpu_clock_enable(vpu);
 	if (ret) {
