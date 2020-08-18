@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fff1690_bc10af5a",
+        "filename": "Documentation/devicetree/bindings/spi/mediatek,spi-mtk-nor.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-18T08:10:06Z",
+      "side": 1,
+      "message": "why is this one not a const? (I have no idea...)",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "ec194e02e246fcab5ceb20091875fab1b5e6317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
