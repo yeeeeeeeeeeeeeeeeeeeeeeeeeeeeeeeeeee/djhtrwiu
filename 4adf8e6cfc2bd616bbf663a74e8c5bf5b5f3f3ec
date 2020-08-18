@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d155124_02bdfa9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-18T20:18:05Z",
+      "side": 1,
+      "message": "In case someone stumbles upon this CL because they\u0027re seeing warnings at shutdown now, see b:165341963",
+      "revId": "4adf8e6cfc2bd616bbf663a74e8c5bf5b5f3f3ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
