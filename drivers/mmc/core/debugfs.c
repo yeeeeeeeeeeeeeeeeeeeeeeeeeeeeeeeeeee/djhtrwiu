@@ -222,6 +222,38 @@ static int mmc_clock_opt_set(void *data, u64 val)
 DEFINE_SIMPLE_ATTRIBUTE(mmc_clock_fops, mmc_clock_opt_get, mmc_clock_opt_set,
 	"%llu\n");
 
+static int mmc_tuning_opt_get(void *data, u64 *val)
+{
+	struct mmc_host *host = data;
+
+	*val = host->doing_retune;
+
+	return 0;
+}
+
+static int mmc_tuning_opt_set(void *data, u64 val)
+{
+	struct mmc_host *host = data;
+	int err;
+
+	if (!host->can_retune)
+		return -EPERM;
+
+	if (!val)
+		return -EINVAL;
+
+	mmc_claim_host(host);
+	host->need_retune = 1;
+	host->retune_now = 1;
+	err = mmc_retune(host);
+	mmc_release_host(host);
+
+	return err;
+}
+
+DEFINE_SIMPLE_ATTRIBUTE(mmc_tuning_fops, mmc_tuning_opt_get, mmc_tuning_opt_set,
+	"%llu\n");
+
 void mmc_add_host_debugfs(struct mmc_host *host)
 {
 	struct dentry *root;
@@ -234,6 +266,8 @@ void mmc_add_host_debugfs(struct mmc_host *host)
 	debugfs_create_x32("caps2", S_IRUSR, root, &host->caps2);
 	debugfs_create_file("clock", S_IRUSR | S_IWUSR, root, host,
 			    &mmc_clock_fops);
+	debugfs_create_file("tuning", S_IRUSR | S_IWUSR, root, host,
+			    &mmc_tuning_fops);
 
 #ifdef CONFIG_FAIL_MMC_REQUEST
 	if (fail_request)
