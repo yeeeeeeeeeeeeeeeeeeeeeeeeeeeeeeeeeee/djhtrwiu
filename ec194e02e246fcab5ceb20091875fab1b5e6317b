@@ -22,6 +22,30 @@
       "revId": "ec194e02e246fcab5ceb20091875fab1b5e6317b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09299ec3_05eb4eb2",
+        "filename": "Documentation/devicetree/bindings/spi/mediatek,spi-mtk-nor.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2020-08-18T08:21:46Z",
+      "side": 1,
+      "message": "well, I\u0027m not so confident of json schema but I\u0027m just using same type in one list. \nhttps://www.kernel.org/doc/Documentation/devicetree/bindings/example-schema.yaml",
+      "parentUuid": "7fff1690_bc10af5a",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "ec194e02e246fcab5ceb20091875fab1b5e6317b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
