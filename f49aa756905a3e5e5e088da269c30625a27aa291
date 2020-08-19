@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "368b48d7_b3cb5ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-19T20:28:53Z",
+      "side": 1,
+      "message": "Throwing this one in on its own to avoid the big chain.",
+      "revId": "f49aa756905a3e5e5e088da269c30625a27aa291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
