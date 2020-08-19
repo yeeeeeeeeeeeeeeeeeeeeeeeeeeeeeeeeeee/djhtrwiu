@@ -622,8 +622,30 @@ static struct cpufreq_governor *find_governor(const char *str_governor)
 	return NULL;
 }
 
+<<<<<<< HEAD   (97fcc5 UPSTREAM: drm/i915/display/ehl: Add HBR2 and HBR3 voltage sw)
 static int cpufreq_parse_policy(char *str_governor,
 				struct cpufreq_policy *policy)
+=======
+static struct cpufreq_governor *get_governor(const char *str_governor)
+{
+	struct cpufreq_governor *t;
+
+	mutex_lock(&cpufreq_governor_mutex);
+	t = find_governor(str_governor);
+	if (!t)
+		goto unlock;
+
+	if (!try_module_get(t->owner))
+		t = NULL;
+
+unlock:
+	mutex_unlock(&cpufreq_governor_mutex);
+
+	return t;
+}
+
+static unsigned int cpufreq_parse_policy(char *str_governor)
+>>>>>>> BRANCH (f61e1c Linux 5.4.59)
 {
 	if (!strncasecmp(str_governor, "performance", CPUFREQ_NAME_LEN)) {
 		policy->policy = CPUFREQ_POLICY_PERFORMANCE;
@@ -644,12 +666,14 @@ static int cpufreq_parse_governor(char *str_governor,
 {
 	struct cpufreq_governor *t;
 
-	mutex_lock(&cpufreq_governor_mutex);
+	t = get_governor(str_governor);
+	if (t)
+		return t;
 
-	t = find_governor(str_governor);
-	if (!t) {
-		int ret;
+	if (request_module("cpufreq_%s", str_governor))
+		return NULL;
 
+<<<<<<< HEAD   (97fcc5 UPSTREAM: drm/i915/display/ehl: Add HBR2 and HBR3 voltage sw)
 		mutex_unlock(&cpufreq_governor_mutex);
 
 		ret = request_module("cpufreq_%s", str_governor);
@@ -671,6 +695,9 @@ static int cpufreq_parse_governor(char *str_governor,
 	}
 
 	return -EINVAL;
+=======
+	return get_governor(str_governor);
+>>>>>>> BRANCH (f61e1c Linux 5.4.59)
 }
 
 /**
@@ -819,12 +846,14 @@ static ssize_t show_scaling_available_governors(struct cpufreq_policy *policy,
 		goto out;
 	}
 
+	mutex_lock(&cpufreq_governor_mutex);
 	for_each_governor(t) {
 		if (i >= (ssize_t) ((PAGE_SIZE / sizeof(char))
 		    - (CPUFREQ_NAME_LEN + 2)))
-			goto out;
+			break;
 		i += scnprintf(&buf[i], CPUFREQ_NAME_PLEN, "%s ", t->name);
 	}
+	mutex_unlock(&cpufreq_governor_mutex);
 out:
 	i += sprintf(&buf[i], "\n");
 	return i;
@@ -1059,22 +1088,41 @@ __weak struct cpufreq_governor *cpufreq_default_governor(void)
 
 static int cpufreq_init_policy(struct cpufreq_policy *policy)
 {
+<<<<<<< HEAD   (97fcc5 UPSTREAM: drm/i915/display/ehl: Add HBR2 and HBR3 voltage sw)
 	struct cpufreq_governor *gov = NULL, *def_gov = NULL;
 	struct cpufreq_policy new_policy;
 
 	memcpy(&new_policy, policy, sizeof(*policy));
 
 	def_gov = cpufreq_default_governor();
+=======
+	struct cpufreq_governor *def_gov = cpufreq_default_governor();
+	struct cpufreq_governor *gov = NULL;
+	unsigned int pol = CPUFREQ_POLICY_UNKNOWN;
+	int ret;
+>>>>>>> BRANCH (f61e1c Linux 5.4.59)
 
 	if (has_target()) {
+<<<<<<< HEAD   (97fcc5 UPSTREAM: drm/i915/display/ehl: Add HBR2 and HBR3 voltage sw)
 		/*
 		 * Update governor of new_policy to the governor used before
 		 * hotplug
 		 */
 		gov = find_governor(policy->last_governor);
+=======
+		/* Update policy governor to the one used before hotplug. */
+		gov = get_governor(policy->last_governor);
+>>>>>>> BRANCH (f61e1c Linux 5.4.59)
 		if (gov) {
 			pr_debug("Restoring governor %s for cpu %d\n",
+<<<<<<< HEAD   (97fcc5 UPSTREAM: drm/i915/display/ehl: Add HBR2 and HBR3 voltage sw)
 				policy->governor->name, policy->cpu);
+=======
+				 policy->governor->name, policy->cpu);
+		} else if (def_gov) {
+			gov = def_gov;
+			__module_get(gov->owner);
+>>>>>>> BRANCH (f61e1c Linux 5.4.59)
 		} else {
 			if (!def_gov)
 				return -ENODATA;
@@ -1092,7 +1140,15 @@ static int cpufreq_init_policy(struct cpufreq_policy *policy)
 		}
 	}
 
+<<<<<<< HEAD   (97fcc5 UPSTREAM: drm/i915/display/ehl: Add HBR2 and HBR3 voltage sw)
 	return cpufreq_set_policy(policy, &new_policy);
+=======
+	ret = cpufreq_set_policy(policy, gov, pol);
+	if (gov)
+		module_put(gov->owner);
+
+	return ret;
+>>>>>>> BRANCH (f61e1c Linux 5.4.59)
 }
 
 static int cpufreq_add_policy_cpu(struct cpufreq_policy *policy, unsigned int cpu)

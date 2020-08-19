@@ -1802,11 +1802,14 @@ static void uclamp_fork(struct task_struct *p)
 	}
 }
 
+<<<<<<< HEAD   (97fcc5 UPSTREAM: drm/i915/display/ehl: Add HBR2 and HBR3 voltage sw)
 static void uclamp_post_fork(struct task_struct *p)
 {
 	uclamp_update_util_min_rt_default(p);
 }
 
+=======
+>>>>>>> BRANCH (f61e1c Linux 5.4.59)
 static void __init init_uclamp_rq(struct rq *rq)
 {
 	enum uclamp_id clamp_id;

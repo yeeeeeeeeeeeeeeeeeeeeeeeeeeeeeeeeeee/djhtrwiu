@@ -925,8 +925,13 @@ int a6xx_gmu_resume(struct a6xx_gpu *a6xx_gpu)
 	gmu_write(gmu, REG_A6XX_GMU_GMU2HOST_INTR_MASK, ~A6XX_HFI_IRQ_MASK);
 	enable_irq(gmu->hfi_irq);
 
+<<<<<<< HEAD   (97fcc5 UPSTREAM: drm/i915/display/ehl: Add HBR2 and HBR3 voltage sw)
 	/* Set the GPU to the current freq */
 	a6xx_gmu_set_initial_freq(gpu, gmu);
+=======
+	/* Set the GPU to the highest power frequency */
+	__a6xx_gmu_set_freq(gmu, gmu->nr_gpu_freqs - 1);
+>>>>>>> BRANCH (f61e1c Linux 5.4.59)
 
 out:
 	/* On failure, shut down the GMU to leave it in a good state */
