@@ -503,6 +503,8 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 				struct ec_response_usb_pd_control_v2 *pd_ctrl)
 {
 	struct cros_typec_port *port = typec->ports[port_num];
+	struct ec_response_usb_pd_mux_info mux_resp;
+	struct ec_params_usb_pd_mux_info mux_req;
 	enum typec_orientation orientation;
 	int ret;
 
@@ -542,6 +544,17 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 			 mux_flags);
 		ret = -ENOTSUPP;
 	}
+
+	/* Sending Acknowledgment to EC */
+	mux_req.port = port_num;
+	mux_req.subcmd = USB_PD_MUX_RESPONSE;
+
+	if (cros_typec_ec_command(typec, 0, EC_CMD_USB_PD_MUX_INFO,
+				     &mux_req, sizeof(mux_req),
+				     &mux_resp, sizeof(mux_resp)) < 0)
+		dev_warn(typec->dev,
+			 "Failed to send Mux ACK to EC for port: %d\n",
+			 port_num);
 
 	return ret;
 }
@@ -608,6 +621,7 @@ static int cros_typec_get_mux_info(struct cros_typec_data *typec, int port_num,
 {
 	struct ec_params_usb_pd_mux_info req = {
 		.port = port_num,
+		.subcmd = USB_PD_MUX_REQUEST,
 	};
 
 	return cros_typec_ec_command(typec, 0, EC_CMD_USB_PD_MUX_INFO, &req,
