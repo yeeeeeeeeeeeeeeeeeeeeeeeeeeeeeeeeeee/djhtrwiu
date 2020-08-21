@@ -16,6 +16,24 @@
       "revId": "3943d8309cfc0aa6cf0813254e633b568375c9d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46668cb3_fadaad98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2020-08-21T10:39:56Z",
+      "side": 1,
+      "message": "Hi Sergey \u0026 Tomasz,\nIf so, referring to the driver of dw9714, the magic is dw9714 driver has the id_table defined. Then i2c core will not do of-matching, which is not implemented with CONFIG_OF off. Can we add the id table in dw9768 driver as well? dw9768 driver is up-streamed without id_table. After back porting it to chromium 5.4 kernel, we need another patch to fix it.",
+      "parentUuid": "fe7cc370_e3198fe6",
+      "revId": "3943d8309cfc0aa6cf0813254e633b568375c9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
