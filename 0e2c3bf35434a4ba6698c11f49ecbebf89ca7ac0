@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "575ed2ee_76ee6ece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442981
+      },
+      "writtenOn": "2020-08-21T09:50:24Z",
+      "side": 1,
+      "message": "Upload the upstream gc5035 V3 version here.",
+      "revId": "0e2c3bf35434a4ba6698c11f49ecbebf89ca7ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
