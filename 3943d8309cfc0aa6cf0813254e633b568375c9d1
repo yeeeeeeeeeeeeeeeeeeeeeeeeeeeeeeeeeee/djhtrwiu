@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe7cc370_e3198fe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-08-21T10:28:26Z",
+      "side": 1,
+      "message": "Revoking my +2. As Tomasz has pointed out - x86 doesn\u0027t really have OF.\nSo it seems that the driver needs to be reworked. ",
+      "revId": "3943d8309cfc0aa6cf0813254e633b568375c9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
