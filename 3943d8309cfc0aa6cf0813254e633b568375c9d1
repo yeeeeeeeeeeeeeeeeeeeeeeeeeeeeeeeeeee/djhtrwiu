@@ -34,6 +34,24 @@
       "revId": "3943d8309cfc0aa6cf0813254e633b568375c9d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04687876_6b6298cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-08-22T06:06:35Z",
+      "side": 1,
+      "message": "That magic deserves some clarification.\n\nIf we don\u0027t do i2c_acpi_match_device() nor i2c_of_match_device() for devices with .id_table, then how do we match the device? It\u0027s not in\n\n     driver-\u003eprobe(client, i2c_match_id(driver-\u003eid_table, client))\n\nbecause dw9768 provides driver-\u003eprobe_new() hook, which we end calling for probing.\n\nThe answer is:\n\nbus_add_driver()\n  bus_for_each_dev()\n    __driver_attach()\n      i2c_device_match()\n        acpi_driver_match_device()\n\nWhich looks sort of unexpected, because the driver doesn\u0027t ACPI match table.\nThe trick is that acpi_driver_match_device() does OF matching:\n\n     acpi_driver_match_device()\n       acpi_of_match_device()\n\nIOW, ACPI does contain some bits of OF matching, we match dw9768 as\n\n     \"dongwoon,dw9768\"\n\nNow, if we match the device using the ACPI-\u003eOF matching, why does dw9768 probing does not occur when we don\u0027t have device .id_table? It doesn\u0027t happen because i2c_acpi_match_device()-\u003eacpi_match_device() doesn\u0027t do the ACPI-\u003eOF, unlike acpi_match_device(). and of_match_device() is CONFIG_OF dependent and is not implemented otherwise.\n\nWhen we have .id_table we do driver matching (via ACPI-\u003eOF) and then jump over extra matching in i2c_device_probe() to driver-\u003eprobe_new().\n\nSo there are several things here:\n\n1) Yes, if we provide .id_table then we endup probing dw9768, which we don\u0027t do otherwise.\n2) A question why doesn\u0027t i2c_device_probe() call acpi_match_device() and doesn\u0027t do the ACPI-\u003eOF is still valid. And maybe i2c_device_probe() can be improved instead. But, on the other hand, we already do matching (ACPI-\u003eOF) so doing it once more time is probably not really needed.\n\nPersonally, I\u0027m OK with (1) as a quick solution since we need to fix dw9768 probing right now. While getting more info from upstream maintainers on (2) might be done in background.\n\nOne way or another, that .id_table thing uncovered some surprising things.",
+      "parentUuid": "46668cb3_fadaad98",
+      "revId": "3943d8309cfc0aa6cf0813254e633b568375c9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
