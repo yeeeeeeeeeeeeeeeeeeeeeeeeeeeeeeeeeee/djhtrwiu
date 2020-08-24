@@ -33,6 +33,24 @@
       "revId": "0e2c3bf35434a4ba6698c11f49ecbebf89ca7ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "432f9bb1_8169d47c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-08-24T13:15:47Z",
+      "side": 1,
+      "message": "Hi Xiaoyu. Landing code that hasn\u0027t been upstreamed poses a risk for the long term maintenance if the code doesn\u0027t get upstreamed in the end, so we generally try to avoid doing that. Also, we rely on upstream for help with code review. If a change is not upstreamed, we need to put more effort into reviewing the code ourselves.\n\nHowever, if there is a good justification, we can land code that has been posted upstream, but not approved yet, as FROMLIST patches. Please check the guidelines at https://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md#upstream_backport_fromlist_and-you.\n\nCould you provide more details on what\u0027s the current status of upstreaming and why you think it\u0027s not possible to upstream it? Thanks.",
+      "parentUuid": "6f6b0568_84622230",
+      "revId": "0e2c3bf35434a4ba6698c11f49ecbebf89ca7ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
