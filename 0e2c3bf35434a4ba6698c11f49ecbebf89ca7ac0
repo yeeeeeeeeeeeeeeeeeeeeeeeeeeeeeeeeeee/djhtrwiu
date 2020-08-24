@@ -16,6 +16,23 @@
       "revId": "0e2c3bf35434a4ba6698c11f49ecbebf89ca7ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f6b0568_84622230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442981
+      },
+      "writtenOn": "2020-08-24T09:31:56Z",
+      "side": 1,
+      "message": "Hi Tomasz and Nicolas,\nThere were not any Galaxycore\u0027s image sensor drivers have been submitted to upstream kernel before,B company did not have enough confidence to merge this driver to upstream kerne,so can we merge this driver to chromium OS once the schedule is delay for upstream? ",
+      "revId": "0e2c3bf35434a4ba6698c11f49ecbebf89ca7ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
