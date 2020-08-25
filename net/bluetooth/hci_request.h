@@ -119,6 +119,7 @@ static inline void hci_update_background_scan(struct hci_dev *hdev)
 
 void hci_request_setup(struct hci_dev *hdev);
 void hci_request_cancel_all(struct hci_dev *hdev);
+void hci_request_cancel_interleave_scan(struct hci_dev *hdev);
 
 u8 append_local_name(struct hci_dev *hdev, u8 *ptr, u8 ad_len);
 

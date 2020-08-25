@@ -378,6 +378,41 @@ void __hci_req_write_fast_connectable(struct hci_request *req, bool enable)
 		hci_req_add(req, HCI_OP_WRITE_PAGE_SCAN_TYPE, 1, &type);
 }
 
+static void start_interleave_scan(struct hci_dev *hdev)
+{
+	hdev->interleave_scan_state = INTERLEAVE_SCAN_NO_FILTER;
+	queue_delayed_work(hdev->req_workqueue,
+			   &hdev->interleave_passive_scan, 0);
+}
+
+static bool is_interleave_scanning(struct hci_dev *hdev)
+
+{
+	return hdev->interleave_scan_state != INTERLEAVE_SCAN_NONE;
+}
+
+static void update_interleave_scan_state(struct hci_dev *hdev)
+{
+	if (is_interleave_scanning(hdev)) {
+		if (list_empty(&hdev->pend_le_conns) &&
+		    list_empty(&hdev->pend_le_reports)) {
+		    /* If the interleave condition no longer holds, cancel the
+		     * existed interleave scan.
+		     */
+			hci_request_cancel_interleave_scan(hdev);
+		}
+	} else if (!list_empty(&hdev->pend_le_conns) ||
+		   !list_empty(&hdev->pend_le_reports)) {
+		/* If there is at least one ADV monitors and one pending LE
+		 * connection or one device to be scanned for, we should
+		 * alternate between allowlist scan and one without any filters
+		 * to save power.
+		 */
+		start_interleave_scan(hdev);
+		BT_DBG("%s starting interleave scan", hdev->name);
+	}
+}
+
 /* This function controls the background scanning based on hdev->pend_le_conns
  * list. If there are pending LE connection we start the background scanning,
  * otherwise we stop it.
@@ -449,9 +484,15 @@ static void __hci_update_background_scan(struct hci_request *req)
 		if (hci_dev_test_flag(hdev, HCI_LE_SCAN))
 			hci_req_add_le_scan_disable(req);
 
-		hci_req_add_le_passive_scan(req);
+		if (hci_is_adv_monitoring(hdev))
+			update_interleave_scan_state(hdev);
+		else if (is_interleave_scanning(hdev))
+			hci_request_cancel_interleave_scan(hdev);
 
-		BT_DBG("%s starting background scanning", hdev->name);
+		if (!is_interleave_scanning(hdev)) {
+			hci_req_add_le_passive_scan(req);
+			BT_DBG("%s starting background scanning", hdev->name);
+		}
 	}
 }
 
@@ -816,7 +857,8 @@ static u8 update_white_list(struct hci_request *req)
 	 * support. If suspend is ongoing, whitelist should be the default to
 	 * prevent waking by random advertisements.
 	 */
-	if (!idr_is_empty(&hdev->adv_monitors_idr) && !hdev->suspended)
+	if (!hdev->suspended && !idr_is_empty(&hdev->adv_monitors_idr) &&
+	    hdev->interleave_scan_state != INTERLEAVE_SCAN_ALLOWLIST)
 		return 0x00;
 
 	/* Select filter policy to use white list */
@@ -954,6 +996,7 @@ void hci_req_add_le_passive_scan(struct hci_request *req)
 				      &own_addr_type))
 		return;
 
+	BT_DBG("interleave state %d", hdev->interleave_scan_state);
 	/* Adding or removing entries from the white list must
 	 * happen before enabling scanning. The controller does
 	 * not allow white list modification while scanning.
@@ -1746,6 +1789,64 @@ static void adv_timeout_expire(struct work_struct *work)
 
 unlock:
 	hci_dev_unlock(hdev);
+}
+
+static int add_le_interleave_passive_scan(struct hci_request *req,
+					  unsigned long opt)
+{
+	struct hci_dev *hdev = req->hdev;
+
+	hci_dev_lock(hdev);
+
+	if (hci_dev_test_flag(hdev, HCI_LE_SCAN))
+		hci_req_add_le_scan_disable(req);
+	hci_req_add_le_passive_scan(req);
+
+	switch (hdev->interleave_scan_state) {
+	case INTERLEAVE_SCAN_ALLOWLIST:
+		BT_DBG("next state: allowlist");
+		hdev->interleave_scan_state = INTERLEAVE_SCAN_NO_FILTER;
+		break;
+	case INTERLEAVE_SCAN_NO_FILTER:
+		BT_DBG("next state: no filter");
+		hdev->interleave_scan_state = INTERLEAVE_SCAN_ALLOWLIST;
+		break;
+	case INTERLEAVE_SCAN_NONE:
+		/* Fall through */
+	default:
+		BT_ERR("unexpected error");
+		return -1;
+	}
+
+	hci_dev_unlock(hdev);
+
+	return 0;
+}
+
+static void interleave_passive_scan_work(struct work_struct *work)
+{
+	struct hci_dev *hdev = container_of(work, struct hci_dev,
+					    interleave_passive_scan.work);
+	u8 status;
+	unsigned long timeout;
+
+	if (hdev->interleave_scan_state == INTERLEAVE_SCAN_ALLOWLIST) {
+		timeout = msecs_to_jiffies(hdev->interleave_allowlist_duration);
+	} else if (hdev->interleave_scan_state == INTERLEAVE_SCAN_NO_FILTER) {
+		timeout = msecs_to_jiffies(hdev->interleave_no_filter_duration);
+	} else {
+		BT_ERR("unexpected error");
+		return;
+	}
+
+	hci_req_sync(hdev, add_le_interleave_passive_scan, 0,
+		     HCI_CMD_TIMEOUT, &status);
+
+	/* Don't continue interleaving if it was canceled */
+	if (is_interleave_scanning(hdev)) {
+		queue_delayed_work(hdev->req_workqueue,
+				   &hdev->interleave_passive_scan, timeout);
+	}
 }
 
 int hci_get_random_address(struct hci_dev *hdev, bool require_privacy,
@@ -3183,6 +3284,17 @@ void hci_request_setup(struct hci_dev *hdev)
 	INIT_DELAYED_WORK(&hdev->le_scan_disable, le_scan_disable_work);
 	INIT_DELAYED_WORK(&hdev->le_scan_restart, le_scan_restart_work);
 	INIT_DELAYED_WORK(&hdev->adv_instance_expire, adv_timeout_expire);
+	INIT_DELAYED_WORK(&hdev->interleave_passive_scan,
+			  interleave_passive_scan_work);
+}
+
+void hci_request_cancel_interleave_scan(struct hci_dev *hdev)
+{
+	BT_DBG("");
+
+	cancel_delayed_work_sync(&hdev->interleave_passive_scan);
+
+	hdev->interleave_scan_state = INTERLEAVE_SCAN_NONE;
 }
 
 void hci_request_cancel_all(struct hci_dev *hdev)
@@ -3203,4 +3315,6 @@ void hci_request_cancel_all(struct hci_dev *hdev)
 		cancel_delayed_work_sync(&hdev->adv_instance_expire);
 		hdev->adv_instance_timeout = 0;
 	}
+
+	hci_request_cancel_interleave_scan(hdev);
 }
