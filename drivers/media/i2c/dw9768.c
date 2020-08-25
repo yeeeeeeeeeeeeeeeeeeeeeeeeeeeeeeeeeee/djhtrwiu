@@ -525,6 +525,12 @@ static int dw9768_remove(struct i2c_client *client)
 	return 0;
 }
 
+static const struct i2c_device_id dw9768_id_table[] = {
+	{ DW9768_NAME, 0 },
+	{}
+};
+MODULE_DEVICE_TABLE(i2c, dw9768_id_table);
+
 static const struct of_device_id dw9768_of_table[] = {
 	{ .compatible = "dongwoon,dw9768" },
 	{ .compatible = "giantec,gt9769" },
@@ -546,6 +552,7 @@ static struct i2c_driver dw9768_i2c_driver = {
 	},
 	.probe_new  = dw9768_probe,
 	.remove = dw9768_remove,
+	.id_table = dw9768_id_table,
 };
 module_i2c_driver(dw9768_i2c_driver);
 
