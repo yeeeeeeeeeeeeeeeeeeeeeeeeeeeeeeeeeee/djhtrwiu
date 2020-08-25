@@ -70,6 +70,24 @@
       "revId": "3943d8309cfc0aa6cf0813254e633b568375c9d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a3e7e29_54e7c5dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2020-08-25T05:54:56Z",
+      "side": 1,
+      "message": "OK, thanks Tomasz and Sergey, I will currently submit a new patch based on the upstream version of dw9768 and add the id_table.",
+      "parentUuid": "4ddee54a_95e48dc0",
+      "revId": "3943d8309cfc0aa6cf0813254e633b568375c9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
