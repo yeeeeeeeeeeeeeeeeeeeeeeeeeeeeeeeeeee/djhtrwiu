@@ -88,6 +88,24 @@
       "revId": "3943d8309cfc0aa6cf0813254e633b568375c9d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98d317cb_9211c66b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177999
+      },
+      "writtenOn": "2020-08-25T11:12:19Z",
+      "side": 1,
+      "message": "Patch submitted to add id_table for dw9768.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2374945",
+      "parentUuid": "8a3e7e29_54e7c5dc",
+      "revId": "3943d8309cfc0aa6cf0813254e633b568375c9d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
