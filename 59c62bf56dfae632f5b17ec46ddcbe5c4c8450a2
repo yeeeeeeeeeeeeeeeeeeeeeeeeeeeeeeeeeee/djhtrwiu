@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef98836d_3a48a5f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-26T10:03:06Z",
+      "side": 1,
+      "message": "Thanks! It\u0027s much clearer now. The mt76 changes are totally ok, but I\u0027m a little bit worried about these core changes, and changes in other drivers...\n\nIs there a way to merge these changes separately, so that we can review them one by one?",
+      "revId": "59c62bf56dfae632f5b17ec46ddcbe5c4c8450a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
