@@ -16,6 +16,24 @@
       "revId": "59c62bf56dfae632f5b17ec46ddcbe5c4c8450a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2465c2a0_d9e8c0c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-08-26T12:23:07Z",
+      "side": 1,
+      "message": "Since we have the individual patches on gerrit too: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2351196/3\n\nWe can do this:\n$ git log --oneline cros/chromeos-5.4..HEAD $(find drivers/net/wireless/ -mindepth 1 -maxdepth 1 -type d | grep -v mediatek) include/ net/mac80211/\n\n1b05ddea157cd06 (HEAD) UPSTREAM: mac80211: mlme: remove duplicate AID bookkeeping\n32e768be37ca578 UPSTREAM: mac80211: Import airtime calculation code from mt76\n99c0df97917262b UPSTREAM: net/wireless: Delete unnecessary checks before the macro call “dev_kfree_skb”\n8aceb41e145f0f3 UPSTREAM: mac80211: simplify TX aggregation start\n\nOk, so it\u0027s not so bad, actually, just 4 CLs.\n\nClaire will be OOO for the next few days, I\u0027ll let her figure out if we can drop them, or if we just want to review them carefully.",
+      "parentUuid": "ef98836d_3a48a5f0",
+      "revId": "59c62bf56dfae632f5b17ec46ddcbe5c4c8450a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
