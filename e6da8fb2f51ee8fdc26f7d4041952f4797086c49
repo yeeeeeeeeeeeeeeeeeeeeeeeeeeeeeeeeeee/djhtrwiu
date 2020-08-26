@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0be13f7f_ad460687",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-26T20:38:41Z",
+      "side": 1,
+      "message": "proximity",
+      "range": {
+        "startLine": 7,
+        "startChar": 52,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "e6da8fb2f51ee8fdc26f7d4041952f4797086c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8ea5e93_008dcb75",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -16,6 +39,29 @@
       "revId": "e6da8fb2f51ee8fdc26f7d4041952f4797086c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "def4288c_03c17e2a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-26T20:38:41Z",
+      "side": 1,
+      "message": "Please remove this. This is already enabled in trogdor.dtsi file",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "e6da8fb2f51ee8fdc26f7d4041952f4797086c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
