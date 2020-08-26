@@ -60,6 +60,24 @@
     },
     {
       "key": {
+        "uuid": "e0d96995_12269b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148900
+      },
+      "writtenOn": "2020-08-26T20:53:39Z",
+      "side": 1,
+      "message": "I mean, for a DT change like this one, do we usually merge upstream first and then cherry pick to Chromium?",
+      "parentUuid": "331c1d3f_e4e62d19",
+      "revId": "e6da8fb2f51ee8fdc26f7d4041952f4797086c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "def4288c_03c17e2a",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dts",
         "patchSetId": 1
