@@ -140,6 +140,30 @@
       "revId": "e6da8fb2f51ee8fdc26f7d4041952f4797086c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37658ffc_088ec076",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-08-27T05:19:24Z",
+      "side": 1,
+      "message": "Ah Ok. I find it odd that this file includes trogdor-r1.dts instead of a dtsi file (the \"i\" means \"include\"). I\u0027ll defer to dianders@ about the reasoning there.",
+      "parentUuid": "ecd4a9cf_f93e39dd",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "e6da8fb2f51ee8fdc26f7d4041952f4797086c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
