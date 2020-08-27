@@ -164,6 +164,30 @@
       "revId": "e6da8fb2f51ee8fdc26f7d4041952f4797086c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f81f0782_82a80f00",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-27T18:20:07Z",
+      "side": 1,
+      "message": "It is allowed to include a \".dts\" file and then override it like this (it didn\u0027t used to be), but I tend to only use it if the amount of changes we\u0027re making are really small and it would be a waste to add a whole different layer.\n\n...but in any case, we\u0027re going to be due for a cleanup to:\n* Resolve with Rob\u0027s submission upstream.\n* Finally get rid of the eMMC hack, which will simplify a lot of our structure.\n\nFor now this seems fine.",
+      "parentUuid": "37658ffc_088ec076",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "e6da8fb2f51ee8fdc26f7d4041952f4797086c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

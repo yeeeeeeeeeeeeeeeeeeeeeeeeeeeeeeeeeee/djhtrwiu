@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2388c90_a5e10b3a",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-pompom.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-08-27T18:20:07Z",
+      "side": 1,
+      "message": "Theoretically these should have been alphabetical, but I\u0027ll clean it up when I reorganize.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 2
+      },
+      "revId": "059ebb95a3f069af6408238f035cfe77527ee26e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
