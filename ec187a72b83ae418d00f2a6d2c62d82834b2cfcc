@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acfd0f83_791faf16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273388
+      },
+      "writtenOn": "2020-08-27T04:29:32Z",
+      "side": 1,
+      "message": "\u003e Patch Set 1: Code-Review-2\n\u003e \n\u003e For the record, this breaks tests until we land something like this:\n\u003e \n\u003e https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1830498/\n\u003e \n\u003e CR-2 for now, so that doesn\u0027t get lost.\n\nBrian,\n\nall have upstream, please remove -2",
+      "revId": "ec187a72b83ae418d00f2a6d2c62d82834b2cfcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
