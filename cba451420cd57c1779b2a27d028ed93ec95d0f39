@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8ba6f6d_3e8738d2",
+        "filename": "drivers/gpu/drm/msm/adreno/a6xx_gmu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1161469
+      },
+      "writtenOn": "2020-08-29T18:44:27Z",
+      "side": 1,
+      "message": "Jeez...",
+      "revId": "cba451420cd57c1779b2a27d028ed93ec95d0f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
