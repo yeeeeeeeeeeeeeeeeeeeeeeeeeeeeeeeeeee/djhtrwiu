@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0
-// Copyright (c) 2019 MediaTek Inc.
+// Copyright (c) 2020 MediaTek Inc.
 
 #include <linux/clk.h>
 #include <linux/delay.h>
@@ -12,13 +12,13 @@
 #include <media/media-entity.h>
 #include <media/v4l2-async.h>
 #include <media/v4l2-ctrls.h>
-#include <media/v4l2-subdev.h>
 #include <media/v4l2-fwnode.h>
+#include <media/v4l2-subdev.h>
 
-#define CHIP_ID						0x2509
-#define OV02A10_REG_CHIP_ID_H				0x02
-#define OV02A10_REG_CHIP_ID_L				0x03
-#define OV02A10_ID(_msb, _lsb)				((_msb) << 8 | (_lsb))
+#define OV02A10_ID					0x2509
+#define OV02A10_ID_MASK					0xffff
+
+#define OV02A10_REG_CHIP_ID				0x02
 
 /* Bit[1] vertical upside down */
 /* Bit[0] horizontal mirror */
@@ -27,23 +27,13 @@
 /* Orientation */
 #define REG_MIRROR_FLIP_ENABLE				0x03
 
-/* Bit[7] clock HS mode enable
- * 0: Clock continue
- * 1: Clock HS
- * Bit[6:2] HS VOD adjust
- * Bit[1:0] P VHI adjust
- */
-#define REG_HS_MODE_BLC					0x9d
-
-#define CLOCK_HS_MODE_ENABLE				BIT(7)
-
 /* Bit[2:0] MIPI transmission speed select */
 #define TX_SPEED_AREA_SEL				0xa1
+#define OV02A10_MIPI_TX_SPEED_DEFAULT			0x04
 
 #define REG_PAGE_SWITCH					0xfd
 #define REG_GLOBAL_EFFECTIVE				0x01
 #define REG_ENABLE					BIT(0)
-#define OV02A10_MASK_8_BITS				0xff
 
 #define REG_SC_CTRL_MODE				0xac
 #define SC_CTRL_MODE_STANDBY				0x00
@@ -60,7 +50,6 @@
 #define OV02A10_REG_VTS_H				0x05
 #define OV02A10_REG_VTS_L				0x06
 #define OV02A10_VTS_MAX					0x209f
-#define OV02A10_VTS_MIN					0x04cf
 #define OV02A10_BASIC_LINE				1224
 
 #define OV02A10_REG_GAIN				0x24
@@ -71,10 +60,11 @@
 
 /* Test pattern control */
 #define OV02A10_REG_TEST_PATTERN			0xb6
-#define OV02A10_TEST_PATTERN_ENABLE			BIT(0)
 
-#define OV02A10_LINK_FREQ_390MHZ			390000000ULL
-#define OV02A10_ECLK_FREQ				24000000
+#define HZ_PER_KHZ					1000L
+#define HZ_PER_MHZ					1000000L
+#define OV02A10_LINK_FREQ_390MHZ			(390 * HZ_PER_MHZ)
+#define OV02A10_ECLK_FREQ				(24 * HZ_PER_MHZ)
 #define OV02A10_DATA_LANES				1
 #define OV02A10_BITS_PER_SAMPLE				10
 
@@ -83,8 +73,6 @@ static const char * const ov02a10_supply_names[] = {
 	"avdd",		/* Analog power */
 	"dvdd",		/* Digital core power */
 };
-
-#define OV02A10_NUM_SUPPLIES ARRAY_SIZE(ov02a10_supply_names)
 
 struct ov02a10_reg {
 	u8 addr;
@@ -106,32 +94,30 @@ struct ov02a10_mode {
 };
 
 struct ov02a10 {
-	u32			eclk_freq;
-	u32                     mipi_clock_tx_speed;
+	u32 eclk_freq;
+	/* Indication of MIPI transmission speed select */
+	u32 mipi_clock_voltage;
+	/* Index of link frequency config to be used */
+	u32 freq_index;
 
-	struct clk		*eclk;
-	struct gpio_desc	*pd_gpio;
-	struct gpio_desc	*n_rst_gpio;
-	struct regulator_bulk_data supplies[OV02A10_NUM_SUPPLIES];
+	struct clk *eclk;
+	struct gpio_desc *pd_gpio;
+	struct gpio_desc *rst_gpio;
+	struct regulator_bulk_data supplies[ARRAY_SIZE(ov02a10_supply_names)];
 
-	bool			streaming;
-	bool			upside_down;
-	bool			mipi_clock_hs_mode_enable;
+	bool streaming;
+	bool upside_down;
 
 	/*
 	 * Serialize control access, get/set format, get selection
 	 * and start streaming.
 	 */
-	struct mutex		mutex;
-	struct v4l2_subdev	subdev;
-	struct media_pad	pad;
-	struct v4l2_ctrl	*anal_gain;
-	struct v4l2_ctrl	*exposure;
-	struct v4l2_ctrl	*hblank;
-	struct v4l2_ctrl	*vblank;
-	struct v4l2_ctrl	*test_pattern;
-	struct v4l2_mbus_framefmt	fmt;
+	struct mutex mutex;
+	struct v4l2_subdev subdev;
+	struct media_pad pad;
+	struct v4l2_mbus_framefmt fmt;
 	struct v4l2_ctrl_handler ctrl_handler;
+	struct v4l2_ctrl *exposure;
 
 	const struct ov02a10_mode *cur_mode;
 };
@@ -218,7 +204,7 @@ static const struct ov02a10_reg ov02a10_1600x1200_regs[] = {
 	{0xfd, 0x01},
 	{0x9d, 0x16},
 	{0xa0, 0x29},
-	{0xa1, 0x03},
+	{0xa1, 0x04},
 	{0xad, 0x62},
 	{0xae, 0x00},
 	{0xaf, 0x85},
@@ -249,11 +235,11 @@ static const struct ov02a10_reg ov02a10_1600x1200_regs[] = {
 
 static const char * const ov02a10_test_pattern_menu[] = {
 	"Disabled",
-	"Color Bar",
+	"Eight Vertical Colour Bars",
 };
 
 static const s64 link_freq_menu_items[] = {
-	OV02A10_LINK_FREQ_390MHZ
+	OV02A10_LINK_FREQ_390MHZ,
 };
 
 static u64 to_pixel_rate(u32 f_index)
@@ -287,46 +273,13 @@ static int ov02a10_write_array(struct ov02a10 *ov02a10,
 	int ret;
 
 	for (i = 0; i < r_list->num_of_regs; i++) {
-		ret = i2c_smbus_write_byte_data(client,
-						r_list->regs[i].addr,
+		ret = i2c_smbus_write_byte_data(client, r_list->regs[i].addr,
 						r_list->regs[i].val);
 		if (ret < 0)
 			return ret;
 	}
 
 	return 0;
-}
-
-static int ov02a10_read_smbus(struct ov02a10 *ov02a10, unsigned char reg,
-			      unsigned char *val)
-{
-	struct i2c_client *client = v4l2_get_subdevdata(&ov02a10->subdev);
-	int ret;
-
-	ret = i2c_smbus_read_byte_data(client, reg);
-	if (ret >= 0) {
-		*val = (unsigned char)ret;
-		ret = 0;
-	}
-
-	return ret;
-}
-
-static int ov02a10_mod_reg(struct ov02a10 *ov02a10, u8 reg, u8 mask, u8 val)
-{
-	struct i2c_client *client = v4l2_get_subdevdata(&ov02a10->subdev);
-	u8 readval;
-	int ret;
-
-	ret = ov02a10_read_smbus(ov02a10, reg, &readval);
-	if (ret)
-		return ret;
-
-	readval &= ~mask;
-	val &= mask;
-	val |= readval;
-
-	return i2c_smbus_write_byte_data(client, reg, val);
 }
 
 static void ov02a10_fill_fmt(const struct ov02a10_mode *mode,
@@ -343,22 +296,30 @@ static int ov02a10_set_fmt(struct v4l2_subdev *sd,
 {
 	struct ov02a10 *ov02a10 = to_ov02a10(sd);
 	struct v4l2_mbus_framefmt *mbus_fmt = &fmt->format;
+	struct v4l2_mbus_framefmt *frame_fmt;
+	int ret = 0;
 
 	mutex_lock(&ov02a10->mutex);
 
-	if (ov02a10->streaming) {
-		mutex_unlock(&ov02a10->mutex);
-		return -EBUSY;
+	if (ov02a10->streaming && fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE) {
+		ret = -EBUSY;
+		goto out_unlock;
 	}
 
 	/* Only one sensor mode supported */
 	mbus_fmt->code = ov02a10->fmt.code;
 	ov02a10_fill_fmt(ov02a10->cur_mode, mbus_fmt);
-	ov02a10->fmt = fmt->format;
 
+	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
+		frame_fmt = v4l2_subdev_get_try_format(sd, cfg, 0);
+	else
+		frame_fmt = &ov02a10->fmt;
+
+	*frame_fmt = *mbus_fmt;
+
+out_unlock:
 	mutex_unlock(&ov02a10->mutex);
-
-	return 0;
+	return ret;
 }
 
 static int ov02a10_get_fmt(struct v4l2_subdev *sd,
@@ -370,9 +331,13 @@ static int ov02a10_get_fmt(struct v4l2_subdev *sd,
 
 	mutex_lock(&ov02a10->mutex);
 
-	fmt->format = ov02a10->fmt;
-	mbus_fmt->code = ov02a10->fmt.code;
-	ov02a10_fill_fmt(ov02a10->cur_mode, mbus_fmt);
+	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
+		fmt->format = *v4l2_subdev_get_try_format(sd, cfg, fmt->pad);
+	} else {
+		fmt->format = ov02a10->fmt;
+		mbus_fmt->code = ov02a10->fmt.code;
+		ov02a10_fill_fmt(ov02a10->cur_mode, mbus_fmt);
+	}
 
 	mutex_unlock(&ov02a10->mutex);
 
@@ -385,7 +350,7 @@ static int ov02a10_enum_mbus_code(struct v4l2_subdev *sd,
 {
 	struct ov02a10 *ov02a10 = to_ov02a10(sd);
 
-	if (code->index >= ARRAY_SIZE(supported_modes))
+	if (code->index != 0)
 		return -EINVAL;
 
 	code->code = ov02a10->fmt.code;
@@ -411,40 +376,33 @@ static int ov02a10_enum_frame_sizes(struct v4l2_subdev *sd,
 static int ov02a10_check_sensor_id(struct ov02a10 *ov02a10)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&ov02a10->subdev);
-	u16 id;
-	u8 pid = 0;
-	u8 ver = 0;
+	u16 chip_id;
 	int ret;
 
-	/* Check sensor revision */
-	ret = ov02a10_read_smbus(ov02a10, OV02A10_REG_CHIP_ID_H, &pid);
-	if (ret)
+	/* Validate the chip ID */
+	ret = i2c_smbus_read_word_swapped(client, OV02A10_REG_CHIP_ID);
+	if (ret < 0)
 		return ret;
 
-	ret = ov02a10_read_smbus(ov02a10, OV02A10_REG_CHIP_ID_L, &ver);
-	if (ret)
-		return ret;
+	chip_id = le16_to_cpu(ret);
 
-	id = OV02A10_ID(pid, ver);
-	if (id != CHIP_ID) {
-		dev_err(&client->dev, "Unexpected sensor id(%04x)\n", id);
+	if ((chip_id & OV02A10_ID_MASK) != OV02A10_ID) {
+		dev_err(&client->dev, "unexpected sensor id(0x%04x)\n", chip_id);
 		return -EINVAL;
 	}
-
-	dev_dbg(&client->dev, "Detected OV%04X sensor\n", id);
 
 	return 0;
 }
 
-static int __maybe_unused ov02a10_power_on(struct device *dev)
+static int ov02a10_power_on(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct ov02a10 *ov02a10 = to_ov02a10(sd);
 	int ret;
 
-	gpiod_set_value_cansleep(ov02a10->n_rst_gpio, GPIOD_OUT_LOW);
-	gpiod_set_value_cansleep(ov02a10->pd_gpio, GPIOD_OUT_HIGH);
+	gpiod_set_value_cansleep(ov02a10->rst_gpio, 1);
+	gpiod_set_value_cansleep(ov02a10->pd_gpio, 1);
 
 	ret = clk_prepare_enable(ov02a10->eclk);
 	if (ret < 0) {
@@ -452,17 +410,18 @@ static int __maybe_unused ov02a10_power_on(struct device *dev)
 		return ret;
 	}
 
-	ret = regulator_bulk_enable(OV02A10_NUM_SUPPLIES, ov02a10->supplies);
+	ret = regulator_bulk_enable(ARRAY_SIZE(ov02a10_supply_names),
+				    ov02a10->supplies);
 	if (ret < 0) {
 		dev_err(dev, "failed to enable regulators\n");
 		goto disable_clk;
 	}
 	usleep_range(5000, 6000);
 
-	gpiod_set_value_cansleep(ov02a10->pd_gpio, GPIOD_OUT_LOW);
+	gpiod_set_value_cansleep(ov02a10->pd_gpio, 0);
 	usleep_range(5000, 6000);
 
-	gpiod_set_value_cansleep(ov02a10->n_rst_gpio, GPIOD_OUT_HIGH);
+	gpiod_set_value_cansleep(ov02a10->rst_gpio, 0);
 	usleep_range(5000, 6000);
 
 	ret = ov02a10_check_sensor_id(ov02a10);
@@ -472,23 +431,25 @@ static int __maybe_unused ov02a10_power_on(struct device *dev)
 	return 0;
 
 disable_regulator:
-	regulator_bulk_disable(OV02A10_NUM_SUPPLIES, ov02a10->supplies);
+	regulator_bulk_disable(ARRAY_SIZE(ov02a10_supply_names),
+			       ov02a10->supplies);
 disable_clk:
 	clk_disable_unprepare(ov02a10->eclk);
 
 	return ret;
 }
 
-static int __maybe_unused ov02a10_power_off(struct device *dev)
+static int ov02a10_power_off(struct device *dev)
 {
 	struct i2c_client *client = to_i2c_client(dev);
 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
 	struct ov02a10 *ov02a10 = to_ov02a10(sd);
 
-	gpiod_set_value_cansleep(ov02a10->n_rst_gpio, GPIOD_OUT_LOW);
+	gpiod_set_value_cansleep(ov02a10->rst_gpio, 1);
 	clk_disable_unprepare(ov02a10->eclk);
-	gpiod_set_value_cansleep(ov02a10->pd_gpio, GPIOD_OUT_HIGH);
-	regulator_bulk_disable(OV02A10_NUM_SUPPLIES, ov02a10->supplies);
+	gpiod_set_value_cansleep(ov02a10->pd_gpio, 1);
+	regulator_bulk_disable(ARRAY_SIZE(ov02a10_supply_names),
+			       ov02a10->supplies);
 
 	return 0;
 }
@@ -524,22 +485,16 @@ static int __ov02a10_start_stream(struct ov02a10 *ov02a10)
 			return ret;
 	}
 
-	/* Set clock lane transmission mode according to DT property */
-	ret = ov02a10_mod_reg(ov02a10, REG_HS_MODE_BLC, CLOCK_HS_MODE_ENABLE,
-			      ov02a10->mipi_clock_hs_mode_enable ?
-			      CLOCK_HS_MODE_ENABLE : 0);
-	if (ret < 0)
-		return ret;
-
-	/* Set mipi TX speed according to DT property */
-	ret = i2c_smbus_write_byte_data(client, TX_SPEED_AREA_SEL,
-					ov02a10->mipi_clock_tx_speed);
-	if (ret < 0)
-		return ret;
+	/* Set MIPI TX speed according to DT property */
+	if (ov02a10->mipi_clock_voltage != OV02A10_MIPI_TX_SPEED_DEFAULT) {
+		ret = i2c_smbus_write_byte_data(client, TX_SPEED_AREA_SEL,
+						ov02a10->mipi_clock_voltage);
+		if (ret < 0)
+			return ret;
+	}
 
 	/* Set stream on register */
-	return i2c_smbus_write_byte_data(client,
-					 REG_SC_CTRL_MODE,
+	return i2c_smbus_write_byte_data(client, REG_SC_CTRL_MODE,
 					 SC_CTRL_MODE_STREAMING);
 }
 
@@ -547,19 +502,20 @@ static int __ov02a10_stop_stream(struct ov02a10 *ov02a10)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&ov02a10->subdev);
 
-	return i2c_smbus_write_byte_data(client,
-				 REG_SC_CTRL_MODE, SC_CTRL_MODE_STANDBY);
+	return i2c_smbus_write_byte_data(client, REG_SC_CTRL_MODE,
+					 SC_CTRL_MODE_STANDBY);
 }
 
 static int ov02a10_entity_init_cfg(struct v4l2_subdev *sd,
 				   struct v4l2_subdev_pad_config *cfg)
 {
-	struct ov02a10 *ov02a10 = to_ov02a10(sd);
-	struct v4l2_subdev_format fmt = { 0 };
-
-	fmt.which = cfg ? V4L2_SUBDEV_FORMAT_TRY : V4L2_SUBDEV_FORMAT_ACTIVE;
-	fmt.format.width = ov02a10->cur_mode->width;
-	fmt.format.height = ov02a10->cur_mode->width;
+	struct v4l2_subdev_format fmt = {
+		.which = V4L2_SUBDEV_FORMAT_TRY,
+		.format = {
+			.width = 1600,
+			.height = 1200,
+		}
+	};
 
 	ov02a10_set_fmt(sd, cfg, &fmt);
 
@@ -570,9 +526,8 @@ static int ov02a10_s_stream(struct v4l2_subdev *sd, int on)
 {
 	struct ov02a10 *ov02a10 = to_ov02a10(sd);
 	struct i2c_client *client = v4l2_get_subdevdata(&ov02a10->subdev);
-	int ret = 0;
+	int ret;
 
-	dev_dbg(&client->dev, "ov02a10 s_stream (%d)\n", on);
 	mutex_lock(&ov02a10->mutex);
 
 	if (ov02a10->streaming == on)
@@ -599,7 +554,7 @@ static int ov02a10_s_stream(struct v4l2_subdev *sd, int on)
 	ov02a10->streaming = on;
 	mutex_unlock(&ov02a10->mutex);
 
-	return ret;
+	return 0;
 
 err_rpm_put:
 	pm_runtime_put(&client->dev);
@@ -634,13 +589,11 @@ static int ov02a10_set_exposure(struct ov02a10 *ov02a10, int val)
 		return ret;
 
 	ret = i2c_smbus_write_byte_data(client, OV02A10_REG_EXPOSURE_H,
-					((val >> OV02A10_EXP_SHIFT) &
-					OV02A10_MASK_8_BITS));
+					val >> OV02A10_EXP_SHIFT);
 	if (ret < 0)
 		return ret;
 
-	ret = i2c_smbus_write_byte_data(client, OV02A10_REG_EXPOSURE_L,
-					(val & OV02A10_MASK_8_BITS));
+	ret = i2c_smbus_write_byte_data(client, OV02A10_REG_EXPOSURE_L, val);
 	if (ret < 0)
 		return ret;
 
@@ -657,8 +610,7 @@ static int ov02a10_set_gain(struct ov02a10 *ov02a10, int val)
 	if (ret < 0)
 		return ret;
 
-	ret = i2c_smbus_write_byte_data(client, OV02A10_REG_GAIN,
-					(val & OV02A10_MASK_8_BITS));
+	ret = i2c_smbus_write_byte_data(client, OV02A10_REG_GAIN, val);
 	if (ret < 0)
 		return ret;
 
@@ -669,6 +621,7 @@ static int ov02a10_set_gain(struct ov02a10 *ov02a10, int val)
 static int ov02a10_set_vblank(struct ov02a10 *ov02a10, int val)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&ov02a10->subdev);
+	u32 vts = val + ov02a10->cur_mode->height - OV02A10_BASIC_LINE;
 	int ret;
 
 	ret = i2c_smbus_write_byte_data(client, REG_PAGE_SWITCH, REG_ENABLE);
@@ -676,17 +629,11 @@ static int ov02a10_set_vblank(struct ov02a10 *ov02a10, int val)
 		return ret;
 
 	ret = i2c_smbus_write_byte_data(client, OV02A10_REG_VTS_H,
-					(((val + ov02a10->cur_mode->height -
-					OV02A10_BASIC_LINE) >>
-					OV02A10_VTS_SHIFT) &
-					OV02A10_MASK_8_BITS));
+					vts >> OV02A10_VTS_SHIFT);
 	if (ret < 0)
 		return ret;
 
-	ret = i2c_smbus_write_byte_data(client, OV02A10_REG_VTS_L,
-					((val + ov02a10->cur_mode->height -
-					OV02A10_BASIC_LINE) &
-					OV02A10_MASK_8_BITS));
+	ret = i2c_smbus_write_byte_data(client, OV02A10_REG_VTS_L, vts);
 	if (ret < 0)
 		return ret;
 
@@ -698,9 +645,6 @@ static int ov02a10_set_test_pattern(struct ov02a10 *ov02a10, int pattern)
 {
 	struct i2c_client *client = v4l2_get_subdevdata(&ov02a10->subdev);
 	int ret;
-
-	if (pattern)
-		pattern = OV02A10_TEST_PATTERN_ENABLE;
 
 	ret = i2c_smbus_write_byte_data(client, REG_PAGE_SWITCH, REG_ENABLE);
 	if (ret < 0)
@@ -726,7 +670,7 @@ static int ov02a10_set_ctrl(struct v4l2_ctrl *ctrl)
 					       struct ov02a10, ctrl_handler);
 	struct i2c_client *client = v4l2_get_subdevdata(&ov02a10->subdev);
 	s64 max_expo;
-	int ret = 0;
+	int ret;
 
 	/* Propagate change of current control to all related controls */
 	if (ctrl->id == V4L2_CID_VBLANK) {
@@ -755,6 +699,9 @@ static int ov02a10_set_ctrl(struct v4l2_ctrl *ctrl)
 		break;
 	case V4L2_CID_TEST_PATTERN:
 		ret = ov02a10_set_test_pattern(ov02a10, ctrl->val);
+		break;
+	default:
+		ret = -EINVAL;
 		break;
 	};
 
@@ -794,8 +741,10 @@ static int ov02a10_initialize_controls(struct ov02a10 *ov02a10)
 	const struct ov02a10_mode *mode;
 	struct v4l2_ctrl_handler *handler;
 	struct v4l2_ctrl *ctrl;
-	u64 exposure_max;
-	u32 pixel_rate, h_blank;
+	s64 exposure_max;
+	s64 vblank_def;
+	s64 pixel_rate;
+	s64 h_blank;
 	int ret;
 
 	handler = &ov02a10->ctrl_handler;
@@ -806,26 +755,23 @@ static int ov02a10_initialize_controls(struct ov02a10 *ov02a10)
 
 	handler->lock = &ov02a10->mutex;
 
-	ctrl = v4l2_ctrl_new_int_menu(handler, NULL, V4L2_CID_LINK_FREQ,
-				      0, 0, link_freq_menu_items);
+	ctrl = v4l2_ctrl_new_int_menu(handler, NULL, V4L2_CID_LINK_FREQ, 0, 0,
+				      link_freq_menu_items);
 	if (ctrl)
 		ctrl->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
 	pixel_rate = to_pixel_rate(0);
-	v4l2_ctrl_new_std(handler, NULL, V4L2_CID_PIXEL_RATE,
-			  0, pixel_rate, 1, pixel_rate);
+	v4l2_ctrl_new_std(handler, NULL, V4L2_CID_PIXEL_RATE, 0, pixel_rate, 1,
+			  pixel_rate);
 
 	h_blank = mode->hts_def - mode->width;
-	ov02a10->hblank = v4l2_ctrl_new_std(handler, NULL, V4L2_CID_HBLANK,
-					    h_blank, h_blank, 1, h_blank);
-	if (ov02a10->hblank)
-		ov02a10->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
+	v4l2_ctrl_new_std(handler, NULL, V4L2_CID_HBLANK, h_blank, h_blank, 1,
+			  h_blank);
 
-	ov02a10->vblank = v4l2_ctrl_new_std(handler, &ov02a10_ctrl_ops,
-					    V4L2_CID_VBLANK, mode->vts_def -
-					    mode->height,
-					    OV02A10_VTS_MAX - mode->height, 1,
-					    mode->vts_def - mode->height);
+	vblank_def = mode->vts_def - mode->height;
+	v4l2_ctrl_new_std(handler, &ov02a10_ctrl_ops, V4L2_CID_VBLANK,
+			  vblank_def, OV02A10_VTS_MAX - mode->height, 1,
+			  vblank_def);
 
 	exposure_max = mode->vts_def - 4;
 	ov02a10->exposure = v4l2_ctrl_new_std(handler, &ov02a10_ctrl_ops,
@@ -835,20 +781,15 @@ static int ov02a10_initialize_controls(struct ov02a10 *ov02a10)
 					      OV02A10_EXPOSURE_STEP,
 					      mode->exp_def);
 
-	ov02a10->anal_gain = v4l2_ctrl_new_std(handler, &ov02a10_ctrl_ops,
-					       V4L2_CID_ANALOGUE_GAIN,
-					       OV02A10_GAIN_MIN,
-					       OV02A10_GAIN_MAX,
-					       OV02A10_GAIN_STEP,
-					       OV02A10_GAIN_DEFAULT);
+	v4l2_ctrl_new_std(handler, &ov02a10_ctrl_ops,
+			  V4L2_CID_ANALOGUE_GAIN, OV02A10_GAIN_MIN,
+			  OV02A10_GAIN_MAX, OV02A10_GAIN_STEP,
+			  OV02A10_GAIN_DEFAULT);
 
-	ov02a10->test_pattern =
-		v4l2_ctrl_new_std_menu_items(handler,
-					     &ov02a10_ctrl_ops,
-					     V4L2_CID_TEST_PATTERN,
-					     ARRAY_SIZE(ov02a10_test_pattern_menu) -
-					     1, 0, 0,
-					     ov02a10_test_pattern_menu);
+	v4l2_ctrl_new_std_menu_items(handler, &ov02a10_ctrl_ops,
+				     V4L2_CID_TEST_PATTERN,
+				     ARRAY_SIZE(ov02a10_test_pattern_menu) - 1,
+				     0, 0, ov02a10_test_pattern_menu);
 
 	if (handler->error) {
 		ret = handler->error;
@@ -871,13 +812,13 @@ static int ov02a10_check_hwcfg(struct device *dev, struct ov02a10 *ov02a10)
 	struct fwnode_handle *ep;
 	struct fwnode_handle *fwnode = dev_fwnode(dev);
 	struct v4l2_fwnode_endpoint bus_cfg = {
-		.bus_type = V4L2_MBUS_CSI2_DPHY
+		.bus_type = V4L2_MBUS_CSI2_DPHY,
 	};
 	unsigned int i, j;
 	int ret;
 
 	if (!fwnode)
-		return -ENXIO;
+		return -EINVAL;
 
 	ep = fwnode_graph_get_next_endpoint(fwnode, NULL);
 	if (!ep)
@@ -888,32 +829,23 @@ static int ov02a10_check_hwcfg(struct device *dev, struct ov02a10 *ov02a10)
 	if (ret)
 		return ret;
 
-	/* Optional indication of mipi clock lane mode */
-	if (bus_cfg.bus.mipi_csi2.flags & V4L2_MBUS_CSI2_NONCONTINUOUS_CLOCK)
-		ov02a10->mipi_clock_hs_mode_enable = true;
-
-	if (!bus_cfg.nr_of_link_frequencies) {
-		dev_err(dev, "no link frequencies defined");
-		ret = -EINVAL;
-		goto check_hwcfg_error;
-	}
-
 	for (i = 0; i < ARRAY_SIZE(link_freq_menu_items); i++) {
 		for (j = 0; j < bus_cfg.nr_of_link_frequencies; j++) {
 			if (link_freq_menu_items[i] ==
-				bus_cfg.link_frequencies[j])
+				bus_cfg.link_frequencies[j]) {
+				ov02a10->freq_index = i;
 				break;
+			}
 		}
 
 		if (j == bus_cfg.nr_of_link_frequencies) {
-			dev_err(dev, "no link frequency %lld supported",
+			dev_err(dev, "no link frequency %lld supported\n",
 				link_freq_menu_items[i]);
 			ret = -EINVAL;
-			goto check_hwcfg_error;
+			break;
 		}
 	}
 
-check_hwcfg_error:
 	v4l2_fwnode_endpoint_free(&bus_cfg);
 
 	return ret;
@@ -923,9 +855,10 @@ static int ov02a10_probe(struct i2c_client *client)
 {
 	struct device *dev = &client->dev;
 	struct ov02a10 *ov02a10;
-	unsigned int rotation;
-	unsigned int clock_lane_tx_speed;
+	unsigned int cnt;
 	unsigned int i;
+	unsigned int num_freq_clk_volt;
+	unsigned int rotation;
 	int ret;
 
 	ov02a10 = devm_kzalloc(dev, sizeof(*ov02a10), GFP_KERNEL);
@@ -934,46 +867,63 @@ static int ov02a10_probe(struct i2c_client *client)
 
 	ret = ov02a10_check_hwcfg(dev, ov02a10);
 	if (ret) {
-		dev_err(dev, "failed to check HW configuration: %d", ret);
+		dev_err(dev, "failed to check HW configuration: %d\n", ret);
 		return ret;
 	}
 
 	v4l2_i2c_subdev_init(&ov02a10->subdev, client, &ov02a10_subdev_ops);
+
+	ov02a10->mipi_clock_voltage = OV02A10_MIPI_TX_SPEED_DEFAULT;
 	ov02a10->fmt.code = MEDIA_BUS_FMT_SBGGR10_1X10;
 
 	/* Optional indication of physical rotation of sensor */
-	ret = fwnode_property_read_u32(dev_fwnode(dev), "rotation",
-				       &rotation);
-	if (!ret) {
-		switch (rotation) {
-		case 180:
-			ov02a10->upside_down = true;
-			ov02a10->fmt.code = MEDIA_BUS_FMT_SRGGB10_1X10;
-			break;
-		case 0:
-			break;
-		default:
-			dev_warn(dev, "%u degrees rotation is not supported, ignoring...\n",
-				 rotation);
+	rotation = 0;
+	fwnode_property_read_u32(dev_fwnode(dev), "rotation", &rotation);
+	if (rotation == 180) {
+		ov02a10->upside_down = true;
+		ov02a10->fmt.code = MEDIA_BUS_FMT_SRGGB10_1X10;
+	}
+
+	/* Optional indication of MIPI clock voltage unit */
+	cnt = 0;
+	num_freq_clk_volt = 2 * ARRAY_SIZE(link_freq_menu_items);
+	ret = fwnode_property_count_u32(dev_fwnode(dev),
+					"ovti,mipi-clock-voltage");
+	if (ret > 0 && ret % 2 == 0) {
+		u32 freq_clk_volt[ret];
+
+		fwnode_property_read_u32_array(dev_fwnode(dev),
+					       "ovti,mipi-clock-voltage",
+					       freq_clk_volt,
+					       ARRAY_SIZE(freq_clk_volt));
+
+		while (num_freq_clk_volt) {
+			unsigned long freq;
+			unsigned long volt;
+
+			if (cnt >= ARRAY_SIZE(freq_clk_volt)) {
+				dev_warn(dev, "mismatched link frequency\n");
+				break;
+			}
+
+			freq = freq_clk_volt[cnt++] * HZ_PER_KHZ;
+			volt = freq_clk_volt[cnt++];
+
+			/* Get clock voltage unit value from DT */
+			if (freq == link_freq_menu_items[ov02a10->freq_index]) {
+				ov02a10->mipi_clock_voltage = volt;
+				break;
+			}
+
+			num_freq_clk_volt -= 2;
 		}
 	}
 
-	/* Optional indication of mipi TX speed */
-	ret = fwnode_property_read_u32(dev_fwnode(dev),
-				       "ovti,mipi-tx-speed",
-				       &clock_lane_tx_speed);
-
-	if (!ret)
-		ov02a10->mipi_clock_tx_speed = clock_lane_tx_speed;
-	else
-		dev_warn(dev, "failed to get mipi tx speed, using default\n");
-
 	/* Get system clock (eclk) */
 	ov02a10->eclk = devm_clk_get(dev, "eclk");
-	if (IS_ERR(ov02a10->eclk)) {
-		dev_err(dev, "failed to get eclk\n");
-		return -EINVAL;
-	}
+	if (IS_ERR(ov02a10->eclk))
+		return dev_err_probe(dev, PTR_ERR(ov02a10->eclk),
+				     "failed to get eclk\n");
 
 	ret = fwnode_property_read_u32(dev_fwnode(dev), "clock-frequency",
 				       &ov02a10->eclk_freq);
@@ -989,35 +939,31 @@ static int ov02a10_probe(struct i2c_client *client)
 	}
 
 	if (clk_get_rate(ov02a10->eclk) != OV02A10_ECLK_FREQ) {
-		dev_warn(dev, "wrong eclk frequency %d Hz, expected: %d Hz\n",
-			 ov02a10->eclk_freq, OV02A10_ECLK_FREQ);
+		dev_warn(dev, "eclk mismatched, mode is based on 24MHz\n");
 		return -EINVAL;
 	}
 
 	ov02a10->pd_gpio = devm_gpiod_get(dev, "powerdown", GPIOD_OUT_HIGH);
-	if (IS_ERR(ov02a10->pd_gpio)) {
-		dev_err(dev, "failed to get powerdown-gpios\n");
-		return -EINVAL;
-	}
+	if (IS_ERR(ov02a10->pd_gpio))
+		return dev_err_probe(dev, PTR_ERR(ov02a10->pd_gpio),
+				     "failed to get powerdown-gpios\n");
 
-	ov02a10->n_rst_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
-	if (IS_ERR(ov02a10->n_rst_gpio)) {
-		dev_err(dev, "failed to get reset-gpios\n");
-		return -EINVAL;
-	}
+	ov02a10->rst_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
+	if (IS_ERR(ov02a10->rst_gpio))
+		return dev_err_probe(dev, PTR_ERR(ov02a10->rst_gpio),
+				     "failed to get reset-gpios %d\n");
 
-	for (i = 0; i < OV02A10_NUM_SUPPLIES; i++)
+	for (i = 0; i < ARRAY_SIZE(ov02a10_supply_names); i++)
 		ov02a10->supplies[i].supply = ov02a10_supply_names[i];
 
-	ret = devm_regulator_bulk_get(dev, OV02A10_NUM_SUPPLIES,
+	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(ov02a10_supply_names),
 				      ov02a10->supplies);
-	if (ret) {
-		dev_err(dev, "failed to get regulators\n");
-		return ret;
-	}
+	if (ret)
+		return dev_err_probe(dev, ret, "failed to get regulators\n");
 
 	mutex_init(&ov02a10->mutex);
 	ov02a10->cur_mode = &supported_modes[0];
+
 	ret = ov02a10_initialize_controls(ov02a10);
 	if (ret) {
 		dev_err(dev, "failed to initialize controls\n");
@@ -1028,22 +974,35 @@ static int ov02a10_probe(struct i2c_client *client)
 	ov02a10->subdev.entity.ops = &ov02a10_subdev_entity_ops;
 	ov02a10->subdev.entity.function = MEDIA_ENT_F_CAM_SENSOR;
 	ov02a10->pad.flags = MEDIA_PAD_FL_SOURCE;
+
 	ret = media_entity_pads_init(&ov02a10->subdev.entity, 1, &ov02a10->pad);
 	if (ret < 0) {
 		dev_err(dev, "failed to init entity pads: %d", ret);
 		goto err_free_handler;
 	}
 
-	ret = v4l2_async_register_subdev(&ov02a10->subdev);
-	if (ret) {
-		dev_err(dev, "failed to register V4L2 subdev: %d", ret);
-		goto err_clean_entity;
+	pm_runtime_enable(dev);
+	if (!pm_runtime_enabled(dev)) {
+		ret = ov02a10_power_on(dev);
+		if (ret < 0) {
+			dev_err(dev, "failed to power on: %d\n", ret);
+			goto err_clean_entity;
+		}
 	}
 
-	pm_runtime_enable(dev);
+	ret = v4l2_async_register_subdev(&ov02a10->subdev);
+	if (ret) {
+		dev_err(dev, "failed to register V4L2 subdev: %d\n", ret);
+		goto err_power_off;
+	}
 
 	return 0;
 
+err_power_off:
+	if (pm_runtime_enabled(dev))
+		pm_runtime_disable(dev);
+	else
+		ov02a10_power_off(dev);
 err_clean_entity:
 	media_entity_cleanup(&ov02a10->subdev.entity);
 err_free_handler:
@@ -1086,10 +1045,8 @@ static struct i2c_driver ov02a10_i2c_driver = {
 	.probe_new	= &ov02a10_probe,
 	.remove		= &ov02a10_remove,
 };
-
 module_i2c_driver(ov02a10_i2c_driver);
 
 MODULE_AUTHOR("Dongchun Zhu <dongchun.zhu@mediatek.com>");
 MODULE_DESCRIPTION("OmniVision OV02A10 sensor driver");
 MODULE_LICENSE("GPL v2");
-

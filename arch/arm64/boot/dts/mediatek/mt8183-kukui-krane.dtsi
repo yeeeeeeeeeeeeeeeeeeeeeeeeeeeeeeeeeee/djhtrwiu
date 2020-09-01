@@ -149,15 +149,15 @@
 		clock-names = "eclk", "freq_mux";
 		clock-frequency = <24000000>;
 		rotation = <180>;
-		ovti,mipi-tx-speed = <3>;
+		ovti,mipi-clock-voltage = <390000 4>;
 
 		assigned-clocks = <&topckgen CLK_TOP_MUX_CAMTG2>,
 				  <&topckgen CLK_TOP_UNIVP_192M_D8>;
 		assigned-clock-parents = <&topckgen CLK_TOP_UNIVP_192M_D8>;
 		assigned-clock-rates = <0>, <24000000>;
 
-		powerdown-gpios = <&pio 107 1>;
-		reset-gpios = <&pio 109 0>;
+		powerdown-gpios = <&pio 107 GPIO_ACTIVE_HIGH>;
+		reset-gpios = <&pio 109 GPIO_ACTIVE_LOW>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&camera_pins_cam1>;
 

@@ -1373,6 +1373,9 @@ struct device_link *device_link_add(struct device *consumer,
 void device_link_del(struct device_link *link);
 void device_link_remove(void *consumer, struct device *supplier);
 
+extern __printf(3, 4)
+int dev_err_probe(const struct device *dev, int err, const char *fmt, ...);
+
 #ifndef dev_fmt
 #define dev_fmt(fmt) fmt
 #endif
