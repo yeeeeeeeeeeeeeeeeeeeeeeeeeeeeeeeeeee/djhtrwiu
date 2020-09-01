@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20d86585_e01e8849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2020-09-01T21:55:17Z",
+      "side": 1,
+      "message": "this patch does not change anything the original patch did",
+      "revId": "1bbf43af23296b1f7f3be2dff1cdb12cbd40d53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
