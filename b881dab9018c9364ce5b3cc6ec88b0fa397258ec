@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "74528a1f_efe3a243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438432
+      },
+      "writtenOn": "2020-09-02T10:05:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3dad031_dbd86522",
+      "revId": "b881dab9018c9364ce5b3cc6ec88b0fa397258ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "535eb7da_2ff279c9",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-fennel.dts",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "809e1da4_1d0a541c",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-fennel.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1438432
+      },
+      "writtenOn": "2020-09-02T10:05:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "535eb7da_2ff279c9",
+      "revId": "b881dab9018c9364ce5b3cc6ec88b0fa397258ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a410105_52ff8107",
         "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-fennel14.dts",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "b881dab9018c9364ce5b3cc6ec88b0fa397258ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "888c0a79_35686425",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-fennel14.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1438432
+      },
+      "writtenOn": "2020-09-02T10:05:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a410105_52ff8107",
+      "revId": "b881dab9018c9364ce5b3cc6ec88b0fa397258ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
