@@ -34,6 +34,24 @@
       "revId": "59c62bf56dfae632f5b17ec46ddcbe5c4c8450a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e1a8dd3_f343ee0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-09-02T08:23:53Z",
+      "side": 1,
+      "message": "Dropped -\nCL/2347427: UPSTREAM: mac80211: simplify TX aggregation start\nCL/2347502: UPSTREAM: mt76: fix fix ampdu locking\n\nCL/2347428: UPSTREAM: net/wireless: Delete unnecessary checks before the macro call “dev_kfree_skb”\n\nCL/2347583: UPSTREAM: mt76: rely on mac80211 utility routines to compute airtime\nCL/2351195: UPSTREAM: mac80211: Import airtime calculation code from mt76\n\nCL/2351196: UPSTREAM: mac80211: mlme: remove duplicate AID bookkeeping\n\nNow we don\u0027t have any change in core.",
+      "parentUuid": "2465c2a0_d9e8c0c0",
+      "revId": "59c62bf56dfae632f5b17ec46ddcbe5c4c8450a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
