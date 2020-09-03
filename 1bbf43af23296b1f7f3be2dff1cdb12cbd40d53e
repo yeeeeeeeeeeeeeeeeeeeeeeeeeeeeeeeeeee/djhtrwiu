@@ -34,6 +34,23 @@
       "revId": "1bbf43af23296b1f7f3be2dff1cdb12cbd40d53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c24d3cb4_0ed014e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1185750
+      },
+      "writtenOn": "2020-09-03T19:12:39Z",
+      "side": 1,
+      "message": "Mike, please abandon this patch",
+      "revId": "1bbf43af23296b1f7f3be2dff1cdb12cbd40d53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
