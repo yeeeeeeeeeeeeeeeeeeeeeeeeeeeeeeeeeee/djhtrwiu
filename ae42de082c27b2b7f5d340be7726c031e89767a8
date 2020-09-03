@@ -22,6 +22,30 @@
       "revId": "ae42de082c27b2b7f5d340be7726c031e89767a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e255e2_ba387619",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1155964
+      },
+      "writtenOn": "2020-09-03T17:47:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure why the script didn\u0027t catch anything, but it was because of the Apple PCI quirks patch as to why this conflicted. I\u0027ll add a \"Conflicts:\" line to outline the conflicting file.\n\ndiff --git a/drivers/thunderbolt/nhi.c b/drivers/thunderbolt/nhi.c\nindex e499fe78756b..bd24e8254336 100644\n--- a/drivers/thunderbolt/nhi.c\n+++ b/drivers/thunderbolt/nhi.c\n@@ -1199,6 +1199,7 @@  static int nhi_probe(struct pci_dev *pdev, const struct pci_device_id *id)\n \t}\n \n \ttb_apple_add_links(nhi);  \u003c-- Conflict\n+\ttb_acpi_add_links(nhi);\n \n \ttb \u003d icm_probe(nhi);\n \tif (!tb)",
+      "parentUuid": "35ca28c7_ff6b102c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "ae42de082c27b2b7f5d340be7726c031e89767a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
