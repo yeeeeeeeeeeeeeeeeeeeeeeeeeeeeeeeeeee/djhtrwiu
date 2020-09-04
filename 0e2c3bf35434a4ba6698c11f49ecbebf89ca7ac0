@@ -69,6 +69,24 @@
       "revId": "0e2c3bf35434a4ba6698c11f49ecbebf89ca7ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56e1ae29_91464d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-04T15:52:01Z",
+      "side": 1,
+      "message": "I\u0027m aware of v3. I took it, addressed the review comments, improved other things (see the changelog) and posted v4:\nhttps://lore.kernel.org/linux-devicetree/20200902224813.14283-4-tfiga@chromium.org/\n\nI also applied it to chromeos-4.19 and is available on Gerrit:\nhttps://chromium-review.googlesource.com/q/hashtag:%22gc5035-v4%22+(status:open%20OR%20status:merged)\n\nPlease switch any further development on top of that series as that will be the version used by Chrome OS.",
+      "parentUuid": "f58f2dcc_4be2db22",
+      "revId": "0e2c3bf35434a4ba6698c11f49ecbebf89ca7ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
