@@ -51,6 +51,24 @@
       "revId": "0e2c3bf35434a4ba6698c11f49ecbebf89ca7ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f58f2dcc_4be2db22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1442981
+      },
+      "writtenOn": "2020-09-04T11:40:38Z",
+      "side": 1,
+      "message": "Hi Tomasz,\nAs we know,B company hasn\u0027t produced any chrome devices since July because some reasons,and some of the chrome engineers have resigned,but they give me a promise that they will continue to upstream this patch,fortunately,some people from Linux kernel today responded to the v3 version they submitted,indicating that the Linux kernel is working for this patch now.\nThanks.",
+      "parentUuid": "432f9bb1_8169d47c",
+      "revId": "0e2c3bf35434a4ba6698c11f49ecbebf89ca7ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
