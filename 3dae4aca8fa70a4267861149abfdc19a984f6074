@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e4a5f68_e149f941",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-07T06:20:18Z",
+      "side": 1,
+      "message": "Rebased and added proper BUG/TEST lines, so that we can push the upstream patches.",
+      "revId": "3dae4aca8fa70a4267861149abfdc19a984f6074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
