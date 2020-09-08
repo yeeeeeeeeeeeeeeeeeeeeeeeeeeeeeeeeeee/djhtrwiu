@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfdc768e_cf9a3efc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371981
+      },
+      "writtenOn": "2020-09-08T03:44:57Z",
+      "side": 1,
+      "message": "note: some implicit fixes in crrev.com/c/2374577.",
+      "revId": "1f5dc9fefb3bb2c8b7481a48e118399016fdceb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
