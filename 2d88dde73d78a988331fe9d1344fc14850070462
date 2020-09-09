@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe33cc88_d6e2a685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T21:57:16Z",
+      "side": 1,
+      "message": "I don\u0027t see this patch posted to linux-media. In general, I don\u0027t understand why the driver depends on any IOMMU config at all, because any IOMMU integration details are handled in a way transparent to the driver by the videobuf2 and DMA mapping frameworks.",
+      "revId": "2d88dde73d78a988331fe9d1344fc14850070462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
