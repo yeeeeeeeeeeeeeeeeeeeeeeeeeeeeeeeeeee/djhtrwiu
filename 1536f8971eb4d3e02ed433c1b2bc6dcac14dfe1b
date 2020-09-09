@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "120e3f33_f77d7f23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371981
+      },
+      "writtenOn": "2020-09-09T03:02:31Z",
+      "side": 1,
+      "message": "Fix Cq-Depend (must be in last paragraph) and add Cq-Depend of crrev.com/c/2375026 so that this chain of CLs can be merged together.",
+      "revId": "1536f8971eb4d3e02ed433c1b2bc6dcac14dfe1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
