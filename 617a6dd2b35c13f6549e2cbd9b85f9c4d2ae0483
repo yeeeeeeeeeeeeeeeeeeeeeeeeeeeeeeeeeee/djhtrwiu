@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6e52dc9_842ea2c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-09-09T14:30:05Z",
+      "side": 1,
+      "message": "Do we need to pick this patch?\n\n !!  0aa32f8e572e drm_dp_cec: drop use of drmP.h",
+      "revId": "617a6dd2b35c13f6549e2cbd9b85f9c4d2ae0483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
