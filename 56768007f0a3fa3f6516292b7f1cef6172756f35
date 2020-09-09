@@ -16,6 +16,23 @@
       "revId": "56768007f0a3fa3f6516292b7f1cef6172756f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d7f6c91_bd4fe697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001880
+      },
+      "writtenOn": "2020-09-09T20:54:17Z",
+      "side": 1,
+      "message": "It looks like the conflict was just with the context? LGTM",
+      "revId": "56768007f0a3fa3f6516292b7f1cef6172756f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
