@@ -16,6 +16,24 @@
       "revId": "2a32b8805144567f7381b471c4541496212ae8eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea85a99d_6ae59c20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-09-09T21:42:51Z",
+      "side": 1,
+      "message": "This patch is already there in our Chrome v5.4:\nc5dde41fb14d UPSTREAM: drm/i915/ehl: Update port clock voltage level requirements [Matt Roper   Mon Jun 8 11:29:24 2020 -0700]",
+      "parentUuid": "16f28620_6eb845ad",
+      "revId": "2a32b8805144567f7381b471c4541496212ae8eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
