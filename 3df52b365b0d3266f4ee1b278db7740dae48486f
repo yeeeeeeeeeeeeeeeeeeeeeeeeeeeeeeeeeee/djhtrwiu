@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac7c5f90_bbba6c97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-09T14:23:59Z",
+      "side": 1,
+      "message": "You can\u0027t do that. After the tpm chip was shut down, it is shut down. I thought the idea was to send a command to the EC to cause a reset. I don\u0027t think it is possible to use the tpm chip for that purpose.\n",
+      "revId": "3df52b365b0d3266f4ee1b278db7740dae48486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14469495_e66396e1",
+        "filename": "drivers/char/tpm/tpm-chip.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-09T14:23:59Z",
+      "side": 1,
+      "message": "You can not communicate with the tpm chip anymore at this point. It was, after all, shut down and stopped in the code above.",
+      "revId": "3df52b365b0d3266f4ee1b278db7740dae48486f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
