@@ -762,8 +762,19 @@ void msm_gem_move_to_inactive(struct drm_gem_object *obj)
 	struct drm_device *dev = obj->dev;
 	struct msm_drm_private *priv = dev->dev_private;
 	struct msm_gem_object *msm_obj = to_msm_bo(obj);
+	struct msm_gem_vma *vma;
 
 	WARN_ON(!mutex_is_locked(&dev->struct_mutex));
+
+	mutex_lock(&msm_obj->lock);
+	list_for_each_entry(vma, &msm_obj->vmas, list) {
+		if ((vma->aspace == priv->gpu->aspace) && vma->inuse) {
+			mutex_unlock(&msm_obj->lock);
+			return;
+		}
+	}
+
+	mutex_unlock(&msm_obj->lock);
 
 	msm_obj->gpu = NULL;
 	list_del_init(&msm_obj->mm_list);
