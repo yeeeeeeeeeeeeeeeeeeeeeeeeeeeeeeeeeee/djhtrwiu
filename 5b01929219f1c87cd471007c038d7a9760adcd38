@@ -46,6 +46,30 @@
       "revId": "5b01929219f1c87cd471007c038d7a9760adcd38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1045c980_01c25ed4",
+        "filename": "drivers/media/i2c/gc5035.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-09T20:09:04Z",
+      "side": 1,
+      "message": "Added the fix to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2391148/2 .",
+      "parentUuid": "c96c8845_d3282549",
+      "range": {
+        "startLine": 1081,
+        "startChar": 18,
+        "endLine": 1081,
+        "endChar": 19
+      },
+      "revId": "5b01929219f1c87cd471007c038d7a9760adcd38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
