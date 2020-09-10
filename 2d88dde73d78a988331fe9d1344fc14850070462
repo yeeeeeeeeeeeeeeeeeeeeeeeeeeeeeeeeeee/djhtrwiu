@@ -34,6 +34,24 @@
       "revId": "2d88dde73d78a988331fe9d1344fc14850070462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ab0a2ba_96ec2c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-10T02:15:16Z",
+      "side": 1,
+      "message": "In theory, you are right.(Jpeg is ok go though or bypass iommu).\n\nBut for simplify the code flow, we assume all the engines always enable the IOMMU(there is no non-iommu case, I think.).\nthe HW default value for all the engines are enable the iommu, And we never disable the iommu setting.",
+      "parentUuid": "ae5c1b9d_3a348535",
+      "revId": "2d88dde73d78a988331fe9d1344fc14850070462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
