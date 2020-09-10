@@ -16,6 +16,24 @@
       "revId": "2d88dde73d78a988331fe9d1344fc14850070462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5c1b9d_3a348535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1371043
+      },
+      "writtenOn": "2020-09-10T01:57:34Z",
+      "side": 1,
+      "message": "hi,the relate patch has been merged,\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2120083\n\nso,the current patch should be abandoned?",
+      "parentUuid": "fe33cc88_d6e2a685",
+      "revId": "2d88dde73d78a988331fe9d1344fc14850070462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
