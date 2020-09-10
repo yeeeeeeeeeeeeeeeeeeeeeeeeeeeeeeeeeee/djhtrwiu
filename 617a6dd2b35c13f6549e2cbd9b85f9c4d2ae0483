@@ -16,6 +16,24 @@
       "revId": "617a6dd2b35c13f6549e2cbd9b85f9c4d2ae0483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce7a3e9b_059bba13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1246256
+      },
+      "writtenOn": "2020-09-10T05:10:24Z",
+      "side": 1,
+      "message": "It would make sense to do so.\n\nThis CL pulled in drmP.h into drm_dp_cec.c. drmP.h is deprecated so 0aa32f8e572e replaced drmP.h with non-deprecated drm_device.h.",
+      "parentUuid": "e6e52dc9_842ea2c2",
+      "revId": "617a6dd2b35c13f6549e2cbd9b85f9c4d2ae0483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
