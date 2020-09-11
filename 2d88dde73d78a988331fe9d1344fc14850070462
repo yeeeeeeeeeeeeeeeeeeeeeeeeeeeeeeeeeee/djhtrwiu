@@ -70,6 +70,24 @@
       "revId": "2d88dde73d78a988331fe9d1344fc14850070462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d5a8627_61f4dde5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-11T00:53:03Z",
+      "side": 1,
+      "message": "It\u0027s here:\nhttps://elixir.bootlin.com/linux/v5.9-rc1/source/drivers/memory/mtk-smi.c#L170\n\nIt always enable the MMU_EN bit, but never disable the MMU_EN bit.",
+      "parentUuid": "69d0f5e4_4fcd6a1f",
+      "revId": "2d88dde73d78a988331fe9d1344fc14850070462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
