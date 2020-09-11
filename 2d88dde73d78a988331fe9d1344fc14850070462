@@ -88,6 +88,24 @@
       "revId": "2d88dde73d78a988331fe9d1344fc14850070462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1340da60_cf16b271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-09-11T12:09:39Z",
+      "side": 1,
+      "message": "Perhaps it shouldn\u0027t enable the MMU_EN bit if MTK_IOMMU* is disabled? What\u0027s the SoC reset default?\n\nI guess it\u0027s fine to keep it as is, but IMHO it actually complicates the code, because:\n - now all drivers need to explicitly have a Kconfig dependency on IOMMU,\n - it also complicates the kernel configuration, because one can\u0027t see the media drivers in menuconfig until they explicitly enable the IOMMU config option.\n\nThe use case with IOMMU disabled, while in theory possible, it\u0027s quite unlikely, so I agree that it\u0027s not a major argument here.",
+      "parentUuid": "7d5a8627_61f4dde5",
+      "revId": "2d88dde73d78a988331fe9d1344fc14850070462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
