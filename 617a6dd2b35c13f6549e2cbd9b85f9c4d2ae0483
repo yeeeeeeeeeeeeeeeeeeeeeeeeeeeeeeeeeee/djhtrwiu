@@ -34,6 +34,24 @@
       "revId": "617a6dd2b35c13f6549e2cbd9b85f9c4d2ae0483",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e3afb32_7eafcfe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116026
+      },
+      "writtenOn": "2020-09-11T08:39:05Z",
+      "side": 1,
+      "message": "Added https://crrev.com/c/2405062 to the series.",
+      "parentUuid": "ce7a3e9b_059bba13",
+      "revId": "617a6dd2b35c13f6549e2cbd9b85f9c4d2ae0483",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
