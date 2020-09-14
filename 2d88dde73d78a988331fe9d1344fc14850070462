@@ -106,6 +106,24 @@
       "revId": "2d88dde73d78a988331fe9d1344fc14850070462",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e4e79ad_904f5bce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399200
+      },
+      "writtenOn": "2020-09-14T02:08:11Z",
+      "side": 1,
+      "message": "1) The reset default value for all the engines are *enable* the iommu.\n\n2) From the SMI code above, we could support the master which don\u0027t need IOMMU_EN.\nThe only issue I concern is that someone who don\u0027t add his full ports in its dtsi, then it\u0027s path will fail.(Example, If mdp need write 5 ports in this dtsi, but it only used 4 ports in its node, at this case it will fail.)\n\n3) for kconfig, From the HW point, the mm(jpeg) don\u0027t need depend on IOMMU, But it should depend on CONFIG_MTK_SMI.  the SMI is a HW in the path of mm-\u003edram. it always need smi\u0027s power/clock no matter mm(jpeg) enable/disable iommu.\n(The SMI don\u0027t support MM disable iommu, it could be a issue of SMI)",
+      "parentUuid": "1340da60_cf16b271",
+      "revId": "2d88dde73d78a988331fe9d1344fc14850070462",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
