@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08b3bc98_28bbb7ff",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-14T16:19:03Z",
+      "side": 1,
+      "message": "This seems terribly generic and invasive to solve a problem presumably seen on one product. Are you going to test this code on all Chromebooks, and on all variants of those Chromebooks ? How do you plan to do that ? Are you sure this is going to be the preferred reset method for all Chromebooks ?\nI think this code should be implemented as separate driver in drivers/power/reset/ and only be instantiated if known to be working and needed/preferred.",
+      "revId": "17aa532d70aa95a81f7705961cbf71dea98a333b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a28332d_b7006b71",
+        "filename": "drivers/platform/chrome/cros_ec_spi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-09-14T16:19:03Z",
+      "side": 1,
+      "message": "I guess you know that this is a non-starter. Maybe the problem can be solved by detecting the system status and not calling cros_ec_xfer_high_pri() if a context switch is not possible,\nand calling do_cros_ec_{pkt,cmd}_xfer_spi directly. That would, however, not solve potentially similar problems on non-SPI systems.",
+      "revId": "17aa532d70aa95a81f7705961cbf71dea98a333b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
