@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1e58a6ad_522373aa",
+        "filename": "drivers/mfd/cros_ec_dev.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-15T06:19:30Z",
+      "side": 1,
+      "message": "Good idea, I\u0027ll move it to a separate driver.",
+      "parentUuid": "08b3bc98_28bbb7ff",
+      "revId": "17aa532d70aa95a81f7705961cbf71dea98a333b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a28332d_b7006b71",
         "filename": "drivers/platform/chrome/cros_ec_spi.c",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-09-14T16:19:03Z",
       "side": 1,
       "message": "I guess you know that this is a non-starter. Maybe the problem can be solved by detecting the system status and not calling cros_ec_xfer_high_pri() if a context switch is not possible,\nand calling do_cros_ec_{pkt,cmd}_xfer_spi directly. That would, however, not solve potentially similar problems on non-SPI systems.",
+      "revId": "17aa532d70aa95a81f7705961cbf71dea98a333b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b67e442d_4e72de83",
+        "filename": "drivers/platform/chrome/cros_ec_spi.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2020-09-15T06:19:30Z",
+      "side": 1,
+      "message": "Yes this is merely an hack patch and not intended to be commited in the current form.\n\nEven with the current patch, there\u0027s still some warning on reboot (attached in the associated bug).\nI\u0027m still trying to figure out what causes the warning, but I feel that generally kernel doesn\u0027t expect spi transfers after systems are almost going to reboot. I\u0027m also thinking if there\u0027s other simpler way for the original issue (ensure EC reset on next reboot/shutdown).",
+      "parentUuid": "7a28332d_b7006b71",
       "revId": "17aa532d70aa95a81f7705961cbf71dea98a333b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
