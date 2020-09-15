@@ -51,6 +51,24 @@
       "revId": "79aca740e7db15fe2a7a57d4fda79fc0603dd235",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed6b25f_647fea25",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-rt1015p.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-15T08:14:51Z",
+      "side": 1,
+      "message": "huh... do we want to move krane to use fragments as well? May be a little bit more consistent, overall...",
+      "parentUuid": "a9e9ef3a_0b529457",
+      "revId": "79aca740e7db15fe2a7a57d4fda79fc0603dd235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
