@@ -662,6 +662,7 @@ static const struct panel_desc auo_b116xw03 = {
 		.height = 144,
 	},
 	.delay = {
+		.prepare = 250,
 		.enable = 400,
 	},
 };
