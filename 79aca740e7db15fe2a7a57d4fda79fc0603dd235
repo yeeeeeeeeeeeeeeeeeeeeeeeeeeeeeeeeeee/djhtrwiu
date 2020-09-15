@@ -33,6 +33,24 @@
       "revId": "79aca740e7db15fe2a7a57d4fda79fc0603dd235",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9e9ef3a_0b529457",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-rt1015p.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-09-15T08:12:17Z",
+      "side": 1,
+      "message": "We have a minimal set of combination (on Krane):\nwith max98357a\nwithout ts3a227e\n\n\nThe derivatives are based on the minimal set to add/replace components (ts3a227e/da7219/rt1015/rt1015p/max98357b).",
+      "parentUuid": "f3173ab6_23fe3335",
+      "revId": "79aca740e7db15fe2a7a57d4fda79fc0603dd235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
