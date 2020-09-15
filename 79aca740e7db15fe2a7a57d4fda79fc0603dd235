@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5760b32_c1aa2f6b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-rt1015p.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-15T08:05:08Z",
+      "side": 1,
+      "message": "This is so little content that I wonder if we aren\u0027t better off copy-pasting it in the relevant  *-rt1015.dtsi files.",
+      "revId": "79aca740e7db15fe2a7a57d4fda79fc0603dd235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3173ab6_23fe3335",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183-kukui-audio-rt1015p.dtsi",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-15T08:05:08Z",
+      "side": 1,
+      "message": "Wait, why aren\u0027t we moving the maxim node to mt8183-kukui-audio-da7219-max98357a.dtsi?\n\n(or to a specific dtsi file?)",
+      "revId": "79aca740e7db15fe2a7a57d4fda79fc0603dd235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
