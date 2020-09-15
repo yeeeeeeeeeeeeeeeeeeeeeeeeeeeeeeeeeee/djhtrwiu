@@ -16,6 +16,23 @@
       "revId": "887fa03233ee54c224635be799848f4756be7440",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56800336_8aae62e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-15T23:06:02Z",
+      "side": 1,
+      "message": "* All 3 patches in upstream series.\n* Nothing else super relevant landed nearby.\n* Picking seems nice to make future picks easier\n",
+      "revId": "887fa03233ee54c224635be799848f4756be7440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
