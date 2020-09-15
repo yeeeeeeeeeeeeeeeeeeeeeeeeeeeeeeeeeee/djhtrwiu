@@ -176,6 +176,9 @@ static ssize_t brightness_show(struct device *dev,
 	return sprintf(buf, "%d\n", bd->props.brightness);
 }
 
+u32 mipitx_drive_current = 46;
+extern void test_only_change_mipitx_current(void);
+
 int backlight_device_set_brightness(struct backlight_device *bd,
 				    unsigned long brightness)
 {
@@ -192,6 +195,12 @@ int backlight_device_set_brightness(struct backlight_device *bd,
 		}
 	}
 	mutex_unlock(&bd->ops_lock);
+
+	if ((brightness > 900) && (brightness < 1000)) {
+		mipitx_drive_current = brightness - 900;
+		test_only_change_mipitx_current();
+	}
+
 
 	backlight_generate_event(bd, BACKLIGHT_UPDATE_SYSFS);
 

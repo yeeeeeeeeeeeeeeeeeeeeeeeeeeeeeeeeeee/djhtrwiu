@@ -129,9 +129,16 @@ static void mtk_mipi_tx_config_calibration_data(struct mtk_mipi_tx *mipi_tx)
 	}
 }
 
+extern u32 mipitx_drive_current;
+struct mtk_mipi_tx *test_only_mipi_tx;
+
 static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 {
 	struct mtk_mipi_tx *mipi_tx = phy_get_drvdata(phy);
+
+
+	if (test_only_mipi_tx == NULL)
+		test_only_mipi_tx = mipi_tx;
 
 	/* BG_LPF_EN / BG_CORE_EN */
 	writel(RG_DSI_PAD_TIEL_SEL | RG_DSI_BG_CORE_EN,
@@ -147,6 +154,13 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_D3_SW_CTL_EN, DSI_SW_CTL_EN);
 	mtk_mipi_tx_clear_bits(mipi_tx, MIPITX_CK_SW_CTL_EN, DSI_SW_CTL_EN);
 
+
+	mipi_tx->mipitx_drive = mipitx_drive_current * 100;
+
+
+	dev_info(mipi_tx->dev, "[test only]mipi_tx->mipitx_drive = %d\n", mipi_tx->mipitx_drive);
+	dev_info(mipi_tx->dev, "[test only]mipitx_drive_current = %d\n", mipitx_drive_current);
+
 	mtk_mipi_tx_update_bits(mipi_tx, MIPITX_VOLTAGE_SEL,
 				RG_DSI_HSTX_LDO_REF_SEL,
 				(mipi_tx->mipitx_drive - 3000) / 200 << 6);
@@ -154,6 +168,15 @@ static void mtk_mipi_tx_power_on_signal(struct phy *phy)
 	mtk_mipi_tx_config_calibration_data(mipi_tx);
 
 	mtk_mipi_tx_set_bits(mipi_tx, MIPITX_CK_CKMODE_EN, DSI_CK_CKMODE_EN);
+}
+
+void test_only_change_mipitx_current(void)
+{
+	test_only_mipi_tx->mipitx_drive = mipitx_drive_current * 100;
+
+	mtk_mipi_tx_update_bits(test_only_mipi_tx, MIPITX_VOLTAGE_SEL,
+				RG_DSI_HSTX_LDO_REF_SEL,
+				(test_only_mipi_tx->mipitx_drive - 3000) / 200 << 6);
 }
 
 static void mtk_mipi_tx_power_off_signal(struct phy *phy)
