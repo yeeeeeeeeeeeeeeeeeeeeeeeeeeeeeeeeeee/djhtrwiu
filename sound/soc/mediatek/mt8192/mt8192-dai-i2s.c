@@ -5,11 +5,11 @@
 // Copyright (c) 2020 MediaTek Inc.
 // Author: Shane Chien <shane.chien@mediatek.com>
 //
-
+extern cnt;
 #include <linux/bitops.h>
 #include <linux/regmap.h>
 #include <sound/pcm_params.h>
-
+#include <linux/sched/clock.h>
 #include "mt8192-afe-clk.h"
 #include "mt8192-afe-common.h"
 #include "mt8192-afe-gpio.h"
@@ -68,6 +68,7 @@ static unsigned int get_i2s_wlen(snd_pcm_format_t format)
 #define MTK_AFE_I2S7_KCONTROL_NAME "I2S7_HD_Mux"
 #define MTK_AFE_I2S8_KCONTROL_NAME "I2S8_HD_Mux"
 #define MTK_AFE_I2S9_KCONTROL_NAME "I2S9_HD_Mux"
+#define MTK_AFE_CLK_KCONTROL_NAME "time_get"
 
 #define I2S0_HD_EN_W_NAME "I2S0_HD_EN"
 #define I2S1_HD_EN_W_NAME "I2S1_HD_EN"
@@ -155,6 +156,30 @@ static int mt8192_i2s_hd_get(struct snd_kcontrol *kcontrol,
 	return 0;
 }
 
+static int mt8192_time_get(struct snd_kcontrol *kcontrol,
+			     struct snd_ctl_elem_value *ucontrol)
+{
+	struct snd_soc_component *cmpnt = snd_soc_kcontrol_component(kcontrol);
+	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
+	unsigned int reg_value;
+	u64 time;
+
+	time = sched_clock();
+	regmap_read(afe->regmap, AFE_IRQ0_MCU_CNT_MON, &reg_value);
+	dev_warn(afe->dev, "%s(), time = %lu, irq_cnt = %lu, cnt = %lu",
+		 __func__, time, reg_value & 0xFFFF, cnt);
+
+	ucontrol->value.integer.value[0] = 0;
+
+	return 0;
+}
+
+static int mt8192_time_set(struct snd_kcontrol *kcontrol,
+			     struct snd_ctl_elem_value *ucontrol)
+{
+	return 0;
+}
+
 static int mt8192_i2s_hd_set(struct snd_kcontrol *kcontrol,
 			     struct snd_ctl_elem_value *ucontrol)
 {
@@ -203,6 +228,8 @@ static const struct snd_kcontrol_new mtk_dai_i2s_controls[] = {
 		     mt8192_i2s_hd_get, mt8192_i2s_hd_set),
 	SOC_ENUM_EXT(MTK_AFE_I2S9_KCONTROL_NAME, mt8192_i2s_enum[0],
 		     mt8192_i2s_hd_get, mt8192_i2s_hd_set),
+	SOC_ENUM_EXT(MTK_AFE_CLK_KCONTROL_NAME, mt8192_i2s_enum[0],
+		     mt8192_time_get, mt8192_time_set),
 };
 
 /* dai component */

@@ -5,7 +5,7 @@
 // Copyright (c) 2020 MediaTek Inc.
 // Author: Shane Chien <shane.chien@mediatek.com>
 //
-
+unsigned int cnt = 0;
 #include <linux/delay.h>
 #include <linux/dma-mapping.h>
 #include <linux/module.h>
@@ -865,8 +865,10 @@ static const struct mtk_base_memif_data memif_data[MT8192_MEMIF_NUM] = {
 		.hd_align_mshift = DL1_HALIGN_SFT,
 		.pbuf_reg = AFE_DL1_CON0,
 		.pbuf_shift = DL1_PBUF_SIZE_SFT,
+		.pbuf_mask = DL1_PBUF_SIZE_MASK,
 		.minlen_reg = AFE_DL1_CON0,
 		.minlen_shift = DL1_MINLEN_SFT,
+		.minlen_mask = DL1_MINLEN_MASK,
 	},
 	[MT8192_MEMIF_DL12] = {
 		.name = "DL12",
@@ -2010,6 +2012,7 @@ static irqreturn_t mt8192_afe_irq_handler(int irq_id, void *dev)
 	int ret;
 	int i;
 
+	cnt++;
 	/* get irq that is sent to MCU */
 	regmap_read(afe->regmap, AFE_IRQ_MCU_EN, &mcu_en);
 
