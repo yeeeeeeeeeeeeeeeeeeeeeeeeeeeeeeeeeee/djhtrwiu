@@ -39,6 +39,30 @@
       "revId": "ee6d49e2a0ece4a03018253cba3df739ca9b29de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a58c842d_5c1dae64",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3858,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2020-09-16T13:03:07Z",
+      "side": 1,
+      "message": "From a high level, it seems fine to put into hci_conn_check_link_mode, but I admit I\u0027m not 100% confident since it\u0027s also use in AMP.  Let\u0027s leave it here and see if upstream has feedback.",
+      "parentUuid": "fc49221f_e0c9442a",
+      "range": {
+        "startLine": 3858,
+        "startChar": 6,
+        "endLine": 3858,
+        "endChar": 30
+      },
+      "revId": "ee6d49e2a0ece4a03018253cba3df739ca9b29de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
