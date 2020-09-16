@@ -986,8 +986,7 @@
 		};
 
 		mdp_rdma0: rdma@14001000 {
-			compatible = "mediatek,mt8173-mdp-rdma",
-				     "mediatek,mt8173-mdp";
+			compatible = "mediatek,mt8173-mdp-rdma";
 			reg = <0 0x14001000 0 0x1000>;
 			clocks = <&mmsys CLK_MM_MDP_RDMA0>,
 				 <&mmsys CLK_MM_MUTEX_32K>;

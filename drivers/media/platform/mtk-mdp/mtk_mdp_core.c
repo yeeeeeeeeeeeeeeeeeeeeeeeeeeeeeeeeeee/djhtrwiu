@@ -44,7 +44,7 @@ static const struct of_device_id mtk_mdp_comp_dt_ids[] = {
 };
 
 static const struct of_device_id mtk_mdp_of_ids[] = {
-	{ .compatible = "mediatek,mt8173-mdp", },
+	{ .compatible = "mediatek,mt8173-mdp-rdma", },
 	{ },
 };
 MODULE_DEVICE_TABLE(of, mtk_mdp_of_ids);
@@ -175,8 +175,21 @@ static int mtk_mdp_probe(struct platform_device *pdev)
 	struct mtk_mdp_dev *mdp;
 	struct device *dev = &pdev->dev;
 	struct device_node *node, *parent;
+	struct device_node *vpu_node;
 	int i, ret = 0;
 	struct component_match *match = NULL;
+
+	vpu_node = of_parse_phandle(dev->of_node, "mediatek,vpu", 0);
+	if (!vpu_node) {
+		/*
+		 * The device tree node with a mediatek,vpu property is deemed
+		 * the MDP "master" device. There may be other rdma nodes but
+		 * we don't want to probe those.
+		 */
+		dev_info(dev, "vpu node not found, not probing\n");
+		return -ENODEV;
+	}
+	of_node_put(vpu_node);
 
 	mdp = devm_kzalloc(dev, sizeof(*mdp), GFP_KERNEL);
 	if (!mdp)
