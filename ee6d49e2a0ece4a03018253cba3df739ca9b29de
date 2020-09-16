@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05eba37f_2dbb8e45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-09-16T12:55:13Z",
+      "side": 1,
+      "message": "Hi Alain, please check this CL, thanks~!\n\nI found that the DUT running v4.14 kernel actually rejects the connection (for different reasons which I didn\u0027t look into), but not with kernel v4.19. Therefore the peer device can set encryption key size to 1 and could still connect.",
+      "revId": "ee6d49e2a0ece4a03018253cba3df739ca9b29de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc49221f_e0c9442a",
+        "filename": "net/bluetooth/l2cap_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3858,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2020-09-16T12:55:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether it is better to put the check inside hci_conn_check_link_mode()",
+      "range": {
+        "startLine": 3858,
+        "startChar": 6,
+        "endLine": 3858,
+        "endChar": 30
+      },
+      "revId": "ee6d49e2a0ece4a03018253cba3df739ca9b29de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
