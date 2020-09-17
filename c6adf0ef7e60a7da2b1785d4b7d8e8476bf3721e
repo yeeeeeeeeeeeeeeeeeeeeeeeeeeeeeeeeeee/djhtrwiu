@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ecbcdda_baf92f3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-17T19:40:26Z",
+      "side": 1,
+      "message": "* It\u0027s 1-line change.\n* It\u0027s very safe.\n* Jimmy already saw it in his comment in CL:2386604 where he said \"Thanks for finding the cause!\"\n\n...so not going to bother waiting for the +2 from Jimmy and just gonna send this in.",
+      "revId": "c6adf0ef7e60a7da2b1785d4b7d8e8476bf3721e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
