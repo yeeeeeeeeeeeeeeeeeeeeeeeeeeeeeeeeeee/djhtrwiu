@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bdbad83_ce1757d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-18T21:59:04Z",
+      "side": 1,
+      "message": "* Singleton patch upstream fixing another patch we\u0027re taking.\n* Nothing else landed upstream nearby this patch that looks related.\n* No other upstream patches in the net/qrtr look needed.",
+      "revId": "8dc0b23fa972941481ae998fcc6c4ccd1bf19ce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
