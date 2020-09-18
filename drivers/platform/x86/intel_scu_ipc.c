@@ -492,6 +492,11 @@ int intel_scu_ipc_dev_command_with_size(struct intel_scu_ipc_dev *scu, int cmd,
 		return -ENODEV;
 	}
 
+	printk("SCU IPC input buffer is: ");
+	for (i = 0; i < inlen; i++)
+		printk("%x ", ((uint8_t *)in)[i]);
+	printk("\n");
+
 	memcpy(inbuf, in, inlen);
 	for (i = 0; i < inbuflen; i++)
 		ipc_data_writel(scu, inbuf[i], 4 * i);
@@ -508,6 +513,11 @@ int intel_scu_ipc_dev_command_with_size(struct intel_scu_ipc_dev *scu, int cmd,
 
 		memcpy(out, outbuf, outlen);
 	}
+
+	printk("SCU IPC output buffer is: ");
+	for (i = 0; i < outlen; i++)
+		printk("%x ", ((uint8_t *)out)[i]);
+	printk("\n");
 
 	mutex_unlock(&ipclock);
 	if (err)
