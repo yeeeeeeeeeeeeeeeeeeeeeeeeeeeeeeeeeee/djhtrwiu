@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60f30e30_98899151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121654
+      },
+      "writtenOn": "2020-09-21T22:00:05Z",
+      "side": 1,
+      "message": "Tested this series on Volteer EVT SKU 4\n  Board: volteer\n     OS: 13473.0.2020_09_16_1332 (Test Build - mdolke) developer-build volteer\n Chrome: Google Chrome 87.0.4262.0 unknown\n     FW: Google_Volteer2.13406.0.0\n     EC: volteer_v2.0.5090-20b44a3f5\n\n* Suspend to idle (suspend_stress_test --suspend_min 15 --suspend_max 15 --wake_min 15 --wake_max 15 --wake_early_margin 5) passed 100 iterations.\n\n* TBT NVE drive un/plug detected successfully on port 1 several times after `echo 1 \u003e /sys/bus/thunderbolt/devices/0-3/authorized.\n\n* TBT Dell dock un/plug detected successfully on port 1 several times after `echo 1 \u003e /sys/bus/thunderbolt/devices/0-3/authorized.\n\n* USB 3.0 pen drive was detected through TBT dock.\n\n* Single hotplug of 1k (HDMI) and 4k (DP) monitors successful.",
+      "revId": "bff121902d862ac08394edffef798d5fcbd38bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
