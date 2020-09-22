@@ -16,6 +16,23 @@
       "revId": "b3c381247760d52a51295e33080d29e6cb0ac544",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a00facd_e15215bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1179424
+      },
+      "writtenOn": "2020-09-22T07:02:32Z",
+      "side": 1,
+      "message": "This backport is cherry-picked from Android.",
+      "revId": "b3c381247760d52a51295e33080d29e6cb0ac544",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
