@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19341c64_6a0ea445",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-09-23T02:07:26Z",
+      "side": 1,
+      "message": "notifier-\u003easd_list is a private member of v4l2_async_subdev, it should not be accessed from the code which is not part of v4l2.\n\nv4l2_async_notifier_register() iterates the list, so if it\u0027s empty then we won\u0027t add anything to the notifier-.waiting list.\n\nv4l2_async_notifier_cleanup() bails out if the list is empty.",
+      "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d64a43_63687006",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-09-23T02:07:26Z",
+      "side": 1,
+      "message": "\"notifier init failed\" error is printed in isys_notifier_init(). This one is not really informative, it just repeats the error message, I think.",
+      "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
