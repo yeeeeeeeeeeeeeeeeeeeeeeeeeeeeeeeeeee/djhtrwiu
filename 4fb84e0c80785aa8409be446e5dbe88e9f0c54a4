@@ -70,6 +70,24 @@
       "revId": "4fb84e0c80785aa8409be446e5dbe88e9f0c54a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5015c5d4_67ae79c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-24T22:38:17Z",
+      "side": 1,
+      "message": "Presumably on some old ECs it didn\u0027t, otherwise someone wouldn\u0027t have added that property?",
+      "parentUuid": "f79cdd3e_cfbc29c9",
+      "revId": "4fb84e0c80785aa8409be446e5dbe88e9f0c54a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
