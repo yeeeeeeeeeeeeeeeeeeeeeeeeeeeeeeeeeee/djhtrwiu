@@ -16,6 +16,24 @@
       "revId": "b7cf6677a0bccaf4f5bd698efbe74ea813321423",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "133f4bd8_a38055b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-09-24T09:44:27Z",
+      "side": 1,
+      "message": "We can ask Enric. He plan to move connector part to drv.",
+      "parentUuid": "f3e6bcc6_0f1fd4e2",
+      "revId": "b7cf6677a0bccaf4f5bd698efbe74ea813321423",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
