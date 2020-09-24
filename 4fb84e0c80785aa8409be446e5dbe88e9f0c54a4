@@ -16,6 +16,24 @@
       "revId": "4fb84e0c80785aa8409be446e5dbe88e9f0c54a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4458f94_33fdb1d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-24T22:18:02Z",
+      "side": 1,
+      "message": "\u003e * In theory we should remove the \u0027google,needs-ghost-filter;\u0027 if the EC is doing the ghost detection.\n\nFiled b/169359585 for it.",
+      "parentUuid": "b3d4366d_08a615c4",
+      "revId": "4fb84e0c80785aa8409be446e5dbe88e9f0c54a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
