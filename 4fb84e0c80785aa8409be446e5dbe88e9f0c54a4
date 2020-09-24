@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3d4366d_08a615c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-24T21:59:49Z",
+      "side": 1,
+      "message": "Seems fine, but obviously should go upstream.\n\nNOTE: this actually could have a small negative effect, but I think we\u0027re already taking the hit and maybe we don\u0027t care?.  Specifically adding another key like this makes us more likely to trip the ghost detection.  As one example, without defining this key here we\u0027d be able to detect when these three keys are pressed together:\n* KEY_GRAVE\n* KEY_TAB\n* KEY_LEFTCTRL\n\nOnce we\u0027ve added KEY_LEFTMETA as this patch does we\u0027d no longer be able to reliably do that.  That\u0027s because when keys are pressed in 3 corners of a rectangle in the matrix it looks as if the 4th key in the rectangle is also pressed.  If we know nothing is mapped where the 4th key would live then there\u0027s no problem--we can report the 3 keys.  ...but if something is in the 4th key location then we can\u0027t because we don\u0027t know which 3 of the 4 keys are pressed (or if all 4 are).\n\nI don\u0027t think we\u0027ve overly worried about this in the past but it occurred to me while reviewing this change.\n\nNOTE: I tried to confirm this by enabling the printout in cros_ec_keyb_process() and it turns out that I couldn\u0027t get it to print!  I also couldn\u0027t successfully detect the above 3 keys (with evtest) even without your change.  I might have just done something stupid, but my belief is that we\u0027re actually doing the ghost detection on the EC these days.  That means:\n* In theory we ought to have the EC know which keys are actually present on the keyboard so that it doesn\u0027t overdo it on the ghost detection.\n* In theory we should remove the \u0027google,needs-ghost-filter;\u0027 if the EC is doing the ghost detection.",
+      "revId": "4fb84e0c80785aa8409be446e5dbe88e9f0c54a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
