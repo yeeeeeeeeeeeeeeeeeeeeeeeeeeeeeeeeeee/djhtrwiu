@@ -88,6 +88,24 @@
       "revId": "4fb84e0c80785aa8409be446e5dbe88e9f0c54a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7575ba77_354e64d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-24T22:43:25Z",
+      "side": 1,
+      "message": "Also: created b/169361784 for the question of whether the EC is overdoing its ghost detection...",
+      "parentUuid": "5015c5d4_67ae79c2",
+      "revId": "4fb84e0c80785aa8409be446e5dbe88e9f0c54a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
