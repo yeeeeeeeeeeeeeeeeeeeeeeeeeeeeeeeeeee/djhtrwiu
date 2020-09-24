@@ -34,6 +34,42 @@
       "revId": "4fb84e0c80785aa8409be446e5dbe88e9f0c54a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b17bd736_b30917ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2020-09-24T22:23:05Z",
+      "side": 1,
+      "message": "EC always does the ghost key detection.",
+      "parentUuid": "e4458f94_33fdb1d8",
+      "revId": "4fb84e0c80785aa8409be446e5dbe88e9f0c54a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f79cdd3e_cfbc29c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000407
+      },
+      "writtenOn": "2020-09-24T22:23:05Z",
+      "side": 1,
+      "message": "EC always does the ghost key detection.",
+      "parentUuid": "e4458f94_33fdb1d8",
+      "revId": "4fb84e0c80785aa8409be446e5dbe88e9f0c54a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
