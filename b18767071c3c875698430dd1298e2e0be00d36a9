@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb8624a8_353857ee",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-24T08:28:14Z",
+      "side": 1,
+      "message": "orig_gpu_id sounds a little better?",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8691f8ef_46b1870e",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-24T08:28:14Z",
+      "side": 1,
+      "message": "Can we use macros to generate this? (I was lazy to figure those out when I implemented ,-P)",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35510382_7112f487",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-24T08:28:14Z",
+      "side": 1,
+      "message": "registers.gpu_id \u003d new_id;",
+      "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf324d49_0a1b7d73",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-24T08:28:14Z",
+      "side": 1,
+      "message": "registers.orig_gpu_id, registers.gpu_id",
+      "range": {
+        "startLine": 52,
+        "startChar": 49,
+        "endLine": 52,
+        "endChar": 55
+      },
+      "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a21555d_0ca92509",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-24T08:28:14Z",
+      "side": 1,
+      "message": "Can we use the raw gpu id here, instead, for matching, and add a new base_hw_issues_tNAx_mtk or something?",
+      "range": {
+        "startLine": 258,
+        "startChar": 22,
+        "endLine": 258,
+        "endChar": 28
+      },
+      "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
