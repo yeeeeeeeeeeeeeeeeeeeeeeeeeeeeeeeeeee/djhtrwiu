@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93165350_1fc7eedd",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-25T05:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb8624a8_353857ee",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 21
+      },
+      "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8691f8ef_46b1870e",
         "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3032ab63_eef831ae",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-25T05:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8691f8ef_46b1870e",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35510382_7112f487",
         "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e65124_fb18215b",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-25T05:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35510382_7112f487",
+      "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "57ce72a0_9dfc821b",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-25T05:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf324d49_0a1b7d73",
+      "range": {
+        "startLine": 52,
+        "startChar": 49,
+        "endLine": 52,
+        "endChar": 55
+      },
+      "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a21555d_0ca92509",
         "filename": "drivers/gpu/arm/valhall/mali_kbase_hw.c",
         "patchSetId": 2
@@ -108,6 +198,30 @@
       "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26d8e3c2_74c45e6c",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_hw.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-25T05:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a21555d_0ca92509",
+      "range": {
+        "startLine": 258,
+        "startChar": 22,
+        "endLine": 258,
+        "endChar": 28
+      },
+      "revId": "b18767071c3c875698430dd1298e2e0be00d36a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
