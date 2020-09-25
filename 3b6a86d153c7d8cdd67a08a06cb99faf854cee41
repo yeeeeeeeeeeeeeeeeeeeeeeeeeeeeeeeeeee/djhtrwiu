@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "822406b2_8d859e49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-25T00:52:08Z",
+      "side": 1,
+      "message": "Otherwise, LGTM!",
+      "revId": "3b6a86d153c7d8cdd67a08a06cb99faf854cee41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ab8a639_8fe8ef0b",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-25T00:52:08Z",
+      "side": 1,
+      "message": "We should confirm with ARM if the list of issues is correct.",
+      "revId": "3b6a86d153c7d8cdd67a08a06cb99faf854cee41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3009fd91_9e62b237",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-25T00:52:08Z",
+      "side": 1,
+      "message": "To reduce possible conflicts in the future, I\u0027d recommend keeping the gpu_id variable name.",
+      "range": {
+        "startLine": 251,
+        "startChar": 5,
+        "endLine": 251,
+        "endChar": 16
+      },
+      "revId": "3b6a86d153c7d8cdd67a08a06cb99faf854cee41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
