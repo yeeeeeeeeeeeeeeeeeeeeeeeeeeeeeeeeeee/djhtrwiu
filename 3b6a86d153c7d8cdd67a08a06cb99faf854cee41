@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "f708828b_8b627367",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-25T05:14:44Z",
+      "side": 1,
+      "message": "+Anders to help confirm.  (reference: CL:2276356)",
+      "parentUuid": "9ab8a639_8fe8ef0b",
+      "revId": "3b6a86d153c7d8cdd67a08a06cb99faf854cee41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3009fd91_9e62b237",
         "filename": "drivers/gpu/arm/valhall/mali_kbase_hw.c",
         "patchSetId": 5
@@ -56,6 +74,30 @@
       "revId": "3b6a86d153c7d8cdd67a08a06cb99faf854cee41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c78ed7_9c50c1c0",
+        "filename": "drivers/gpu/arm/valhall/mali_kbase_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-09-25T05:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3009fd91_9e62b237",
+      "range": {
+        "startLine": 251,
+        "startChar": 5,
+        "endLine": 251,
+        "endChar": 16
+      },
+      "revId": "3b6a86d153c7d8cdd67a08a06cb99faf854cee41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
