@@ -34,6 +34,23 @@
       "revId": "64939fcb1e9d698495fb9e57588d3f33aaf05c34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f22a7e2_95f6e6de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-09-26T01:11:29Z",
+      "side": 1,
+      "message": "chromeos-bmpblk-1.0.1-r223: make: *** No rule to make target \u0027arm-generic\u0027.  Stop.",
+      "revId": "64939fcb1e9d698495fb9e57588d3f33aaf05c34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
