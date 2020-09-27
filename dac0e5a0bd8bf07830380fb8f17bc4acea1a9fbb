@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3ae62a8_160fe8a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-27T23:55:01Z",
+      "side": 1,
+      "message": "Please always add this to your commit message for such changes (and actually run it):\n\n    cat \u003c\u003cEOF | tee -a \\\n       chromeos/config/arm64/chromiumos-arm64.flavour.config \\\n       chromeos/config/arm64/chromiumos-mediatek.flavour.config\n    \n    CONFIG_XXX\u003dy\n    \n    EOF\n    \n    ./chromeos/scripts/kernelconfig olddefconfig\n\n(we also want the option in chromiumos-arm64.flavour.config)\n",
+      "revId": "dac0e5a0bd8bf07830380fb8f17bc4acea1a9fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
