@@ -52,6 +52,24 @@
       "revId": "dac0e5a0bd8bf07830380fb8f17bc4acea1a9fbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c2e5c3c_cbd431d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1265046
+      },
+      "writtenOn": "2020-09-28T03:13:58Z",
+      "side": 1,
+      "message": "ok, let me split to the other patch.",
+      "parentUuid": "23b42237_0a347e84",
+      "revId": "dac0e5a0bd8bf07830380fb8f17bc4acea1a9fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
