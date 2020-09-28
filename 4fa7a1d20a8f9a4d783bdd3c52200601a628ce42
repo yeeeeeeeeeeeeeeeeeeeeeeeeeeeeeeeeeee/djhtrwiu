@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b647953d_a3e5f752",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-09-28T15:15:27Z",
+      "side": 1,
+      "message": "Hi Stephane, this needs CR+2. Thx.",
+      "revId": "4fa7a1d20a8f9a4d783bdd3c52200601a628ce42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
