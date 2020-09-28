@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c329032_5fac2df1",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-28T02:08:53Z",
+      "side": 0,
+      "message": "This change doesn\u0027t belong here... (somebody didn\u0027t update the config properly)\n\nThe solution is to first run the normalization script, commit that change, then add your changes on top.",
+      "revId": "ac24ae4c0739059fc35f9d84c76600eeca6615c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

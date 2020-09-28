@@ -34,6 +34,24 @@
       "revId": "dac0e5a0bd8bf07830380fb8f17bc4acea1a9fbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23b42237_0a347e84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-09-28T02:08:53Z",
+      "side": 1,
+      "message": "Please add those lines in the commit message, too (that\u0027s how almost all updates in chromeos/config look like ,-P)",
+      "parentUuid": "ff81955e_b89d3159",
+      "revId": "dac0e5a0bd8bf07830380fb8f17bc4acea1a9fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
