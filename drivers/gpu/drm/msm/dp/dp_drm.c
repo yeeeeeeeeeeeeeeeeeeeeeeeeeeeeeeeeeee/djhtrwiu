@@ -26,6 +26,11 @@ struct dp_connector {
 };
 #define to_dp_connector(x) container_of(x, struct dp_connector, base)
 
+struct msm_dp *msm_dp_from_connector(struct drm_connector *connector)
+{
+	return to_dp_connector(connector)->dp_display;
+}
+
 /**
  * dp_connector_detect - callback to determine if connector is connected
  * @conn: Pointer to drm connector structure
@@ -185,12 +190,13 @@ void dp_drm_atomic_commit(struct drm_connector *connector,
 	if (!dp_state->hdcp_transition)
 		return;
 
-	dp_disp = to_dp_connector(connector)->dp_display;
+	dp_disp = msm_dp_from_connector(connector);
 
-	drm_err(connector->dev, "sphdcp: cp=%d\n", conn_state->content_protection);
+	drm_err(connector->dev, "sphdcp: %s:%d cp=%d\n", connector->name,
+		connector->base.id, conn_state->content_protection);
 	if (conn_state->crtc &&
 	    conn_state->content_protection == DRM_MODE_CONTENT_PROTECTION_DESIRED)
-		dp_display_hdcp_enable(dp_disp);
+		dp_display_hdcp_enable(dp_disp, conn_state->content_type);
 	else
 		dp_display_hdcp_disable(dp_disp);
 }

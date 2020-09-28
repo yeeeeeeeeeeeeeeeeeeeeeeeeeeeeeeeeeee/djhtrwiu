@@ -7,10 +7,11 @@
  */
 
 #include "dp_display.h"
+#include "dp_drm.h"
 #include "dp_hdcp.h"
 #include "dp_reg.h"
 
-/* XXX: WIP */
+/* TODO: WIP */
 #include "dp_hdcp_testkey.h"
 
 #include <drm/drm_connector.h>
@@ -41,13 +42,6 @@
 #define DP_HDCP_KEY_VALID			0x170
 #define  DP_HDCP_SW_KEY_VALID			BIT(0)
 
-struct drm_hdcp_ksv {
-	union {
-		u32 words[2];
-		u8 bytes[DRM_HDCP_KSV_LEN];
-	};
-};
-
 /*
  * dp_hdcp_key - structure which contains an HDCP key set
  * @ksv: The key selection vector
@@ -68,7 +62,7 @@ struct dp_hdcp {
 	struct drm_dp_aux *aux;
 	struct dp_parser *parser;
 
-	bool key_loaded;
+	struct drm_hdcp_helper_data *helper_data;
 };
 
 static inline void dp_hdcp_write_dp(struct dp_hdcp *hdcp, u32 offset, u32 val)
@@ -131,10 +125,39 @@ static inline u32 dp_hdcp_read_tz(struct dp_hdcp *hdcp, u32 offset)
 	return val;
 }
 
-static int dp_hdcp_load_key(struct dp_hdcp *hdcp, const struct dp_hdcp_key *key)
+static void dp_hdcp_ingest_key(const u8 *raw, struct dp_hdcp_key *key)
 {
-	int ret, i;
+	int i;
+	const u8 *ptr = raw;
+
+	memcpy(key->ksv.bytes, ptr, DRM_HDCP_KSV_LEN);
+	ptr += DRM_HDCP_KSV_LEN;
+	for (i = 0; i < HDCP_NUM_KEYS; i++) {
+		memcpy(key->keys[i].bytes, ptr, HDCP_KEY_LEN);
+		ptr += HDCP_KEY_LEN;
+	}
+}
+
+static bool dp_hdcp_are_keys_valid(struct drm_connector *connector)
+{
+	struct dp_hdcp *hdcp = dp_display_connector_to_hdcp(connector);
 	u32 val;
+
+	val = dp_hdcp_read_dp(hdcp, DP_HDCP_STATUS);
+	return FIELD_GET(DP_HDCP_KEY_STATUS, val) == DP_HDCP_KEY_STATUS_VALID;
+}
+
+static int dp_hdcp_load_keys(struct drm_connector *connector)
+{
+	struct dp_hdcp *hdcp = dp_display_connector_to_hdcp(connector);
+	struct dp_hdcp_key *key;
+	int i;
+
+	key = kzalloc(sizeof(*key), GFP_KERNEL);
+	if (!key)
+		return -ENOMEM;
+
+	dp_hdcp_ingest_key(test_key, key);
 
 	dp_hdcp_write_dp(hdcp, 0x200 + DP_HDCP_SW_LOWER_AKSV, key->ksv.words[0]);
 	dp_hdcp_write_dp(hdcp, 0x200 + DP_HDCP_SW_UPPER_AKSV, key->ksv.words[1]);
@@ -151,42 +174,49 @@ static int dp_hdcp_load_key(struct dp_hdcp *hdcp, const struct dp_hdcp_key *key)
 	dp_hdcp_write_hdcp(hdcp, DP_HDCP_KEY_VALID, DP_HDCP_SW_KEY_VALID);
 	wmb();
 
-	/* XXX: What's the offset here? */
+	/* TODO: What's the offset here? */
 	dp_hdcp_write_dp(hdcp, 0x400 + DP_HDCP_ENTROPY_CTRL0, get_random_u32());
 	dp_hdcp_write_dp(hdcp, 0x400 + DP_HDCP_ENTROPY_CTRL1, get_random_u32());
 	wmb();
 
+	kfree(key);
+	return 0;
+}
+
+static int dp_hdcp_hdcp2_capable(struct drm_connector *connector, bool *capable)
+{
+	*capable = false;
+	return 0;
+}
+
+static int dp_hdcp_hdcp1_read_an_aksv(struct drm_connector *connector,
+				      u32 *an, u32 *aksv)
+{
+	struct dp_hdcp *hdcp = dp_display_connector_to_hdcp(connector);
+	bool keys_valid;
+	int ret;
+	u32 val;
+
 	dp_hdcp_write_dp(hdcp, DP_HDCP_CTRL, 1);
 
-	ret = read_poll_timeout(dp_hdcp_read_dp, val,
-				FIELD_GET(DP_HDCP_KEY_STATUS, val) == DP_HDCP_KEY_STATUS_VALID,
-				20 * 1000, 10 * 1000, true, hdcp, DP_HDCP_STATUS);
+	ret = read_poll_timeout(dp_hdcp_are_keys_valid, keys_valid, keys_valid,
+				20 * 1000, 10 * 1000, false, connector);
 	if (ret) {
-		drm_err(hdcp->dev, "HDCP keys invalid %x/%d\n", val, ret);
+		drm_err(hdcp->dev, "HDCP keys invalid %d\n", ret);
 		return ret;
 	}
 
 	/* Clear AInfo */
 	dp_hdcp_write_dp(hdcp, 0x200 + DP_HDCP_RCVPORT_DATA4, 0);
 
-	return 0;
-}
-
-static int dp_hdcp_write_source_data(struct dp_hdcp *hdcp)
-{
-	union {
-		u32 words[2];
-		u8 bytes[DRM_HDCP_AN_LEN];
-	} an = { { 0 } };
-	struct drm_hdcp_ksv aksv;
-	ssize_t ret;
-	u32 val;
+	aksv[0] = dp_hdcp_read_dp(hdcp, 0x200 + DP_HDCP_RCVPORT_DATA3);
+	aksv[1] = GENMASK(7, 0) & dp_hdcp_read_dp(hdcp, 0x200 + DP_HDCP_RCVPORT_DATA4);
 
 	ret = read_poll_timeout(dp_hdcp_read_dp, val,
 				(val & DP_HDCP_AN_READY_MASK) == DP_HDCP_AN_READY_MASK,
 				100, 10 * 1000, false, hdcp, DP_HDCP_STATUS);
 	if (ret) {
-		drm_err(hdcp->dev, "HDCP keys invalid %x/%d\n", val, ret);
+		drm_err(hdcp->dev, "AN failed to become ready %x/%d\n", val, ret);
 		return ret;
 	}
 
@@ -195,115 +225,50 @@ static int dp_hdcp_write_source_data(struct dp_hdcp *hdcp)
 	 * twice to get valid data.
 	 */
 	dp_hdcp_read_dp(hdcp, DP_HDCP_RCVPORT_DATA5);
-	an.words[0] = dp_hdcp_read_dp(hdcp, DP_HDCP_RCVPORT_DATA5);
-	drm_err(hdcp->dev, "sphdcp: read An_lsb=%08x\n", an.words[0]);
+	an[0] = dp_hdcp_read_dp(hdcp, DP_HDCP_RCVPORT_DATA5);
 
 	dp_hdcp_read_dp(hdcp, DP_HDCP_RCVPORT_DATA6);
-	an.words[1] = dp_hdcp_read_dp(hdcp, DP_HDCP_RCVPORT_DATA6);
-	drm_err(hdcp->dev, "sphdcp: read An_msb=%08x\n", an.words[1]);
-
-	drm_err(hdcp->dev, "sphdcp: an=%*ph\n", DRM_HDCP_AN_LEN, an.bytes);
-
-	aksv.words[0] = dp_hdcp_read_dp(hdcp, 0x200 + DP_HDCP_RCVPORT_DATA3);
-	aksv.words[1] = GENMASK(7, 0) & dp_hdcp_read_dp(hdcp, 0x200 + DP_HDCP_RCVPORT_DATA4);
+	an[1] = dp_hdcp_read_dp(hdcp, DP_HDCP_RCVPORT_DATA6);
 
 	drm_err(hdcp->dev, "READBACK AKSV %08lx %08lx %*ph\n",
-		aksv.words[0], aksv.words[1], 5, aksv.bytes);
-
-	ret = drm_dp_dpcd_write(hdcp->aux, DP_AUX_HDCP_AN, an.bytes,
-				DRM_HDCP_AN_LEN);
-	if (ret != DRM_HDCP_AN_LEN) {
-		drm_err(hdcp->dev, "Failed to write An %d\n", ret);
-		if (ret > 0)
-			ret = -EIO;
-		return ret;
-	}
-
-	ret = drm_dp_dpcd_write(hdcp->aux, DP_AUX_HDCP_AKSV, aksv.bytes,
-				DRM_HDCP_KSV_LEN);
-	if (ret != DRM_HDCP_KSV_LEN) {
-		drm_err(hdcp->dev, "Failed to write Aksv %d\n", ret);
-		if (ret > 0)
-			ret = -EIO;
-		return ret;
-	}
+		aksv[0], aksv[1], 5, aksv);
+	drm_err(hdcp->dev, "sphdcp: read An_lsb=%08x\n", an[0]);
+	drm_err(hdcp->dev, "sphdcp: read An_msb=%08x\n", an[1]);
 
 	return 0;
 }
 
-static int dp_hdcp_read_sink_data(struct dp_hdcp *hdcp)
+static int dp_hdcp_hdcp1_store_receiver_info(struct drm_connector *connector,
+					     u32 *ksv, u32 status, u8 bcaps)
 {
-	union {
-		u32 word;
-		u8 bytes[1 + DRM_HDCP_BSTATUS_LEN];
-	} bcaps_binfo = { 0 };
-	struct drm_hdcp_ksv bksv = { { 0 } };
-	ssize_t ret;
-	unsigned hweight = 0;
+	struct dp_hdcp *hdcp = dp_display_connector_to_hdcp(connector);
+	u32 val;
 
-	ret = drm_dp_dpcd_read(hdcp->aux, DP_AUX_HDCP_BKSV, &bksv.bytes,
-			       DRM_HDCP_KSV_LEN);
-	drm_err(hdcp->dev, "sphdcp: bksv=%*ph\n", 5, bksv.bytes);
-	if (ret != DRM_HDCP_KSV_LEN) {
-		drm_err(hdcp->dev, "Failed to read Bksv %zd\n", ret);
-		if (ret > 0)
-			ret = -EIO;
-		return ret;
-	}
-
-	hweight += hweight32(bksv.words[0]);
-	drm_err(hdcp->dev, "sphdcp: data0=%08x\n", bksv.words[0]);
 	dp_hdcp_write_tz(hdcp, HDCP_SEC_DP_TZ_HV_HLOS_HDCP_RCVPORT_DATA0,
-			 bksv.words[0]);
-
-	hweight += hweight32(bksv.words[1]);
-	drm_err(hdcp->dev, "sphdcp: data1=%08x\n", bksv.words[1]);
+			 ksv[0]);
 	dp_hdcp_write_tz(hdcp, HDCP_SEC_DP_TZ_HV_HLOS_HDCP_RCVPORT_DATA1,
-			 bksv.words[1]);
+			 ksv[1]);
 
-	/* Valid Ksv has 20 0's and 20 1's */
-	if (hweight != 20) {
-		drm_err(hdcp->dev, "Invalid bksv received %*ph, weight %d\n",
-			DRM_HDCP_KSV_LEN, bksv.bytes, hweight);
-		return -EINVAL;
-	}
+	val = ((status & GENMASK(15, 0)) << 8) | (bcaps & GENMASK(7, 0));
 
-	ret = drm_dp_dpcd_readb(hdcp->aux, DP_AUX_HDCP_BCAPS,
-				&bcaps_binfo.bytes[0]);
-	drm_err(hdcp->dev, "sphdcp: bcaps=%02x\n", bcaps_binfo.bytes[0]);
-	if (ret != 1) {
-		drm_err(hdcp->dev, "Failed to read Bcaps %zd\n", ret);
-		if (ret == 0)
-			ret = -EIO;
-		return ret;
-	}
+	dp_hdcp_write_tz(hdcp, HDCP_SEC_DP_TZ_HV_HLOS_HDCP_RCVPORT_DATA12, val);
 
-	ret = drm_dp_dpcd_read(hdcp->aux, DP_AUX_HDCP_BINFO,
-			       &bcaps_binfo.bytes[1], DRM_HDCP_BSTATUS_LEN);
-	drm_err(hdcp->dev, "sphdcp: binfo=%*ph\n", 2, &bcaps_binfo.bytes[1]);
-	if (ret != DRM_HDCP_BSTATUS_LEN) {
-		drm_err(hdcp->dev, "Failed to read Binfo %zd\n", ret);
-		if (ret > 0)
-			ret = -EIO;
-		return ret;
-	}
 
-	drm_err(hdcp->dev, "sphdcp: data12=%08x\n", bcaps_binfo.word);
-	dp_hdcp_write_tz(hdcp, HDCP_SEC_DP_TZ_HV_HLOS_HDCP_RCVPORT_DATA12,
-			 bcaps_binfo.word);
-
+	drm_err(hdcp->dev, "sphdcp: data0=%08x\n", ksv[0]);
+	drm_err(hdcp->dev, "sphdcp: data1=%08x\n", ksv[1]);
+	drm_err(hdcp->dev, "sphdcp: data12=%08x\n", val);
 	return 0;
 }
 
-static int dp_hdcp_wait_for_r0(struct dp_hdcp *hdcp)
+static int dp_hdcp_hdcp1_enable_encryption(struct drm_connector *connector)
 {
-	union {
-		u32 word;
-		u8 bytes[DRM_HDCP_RI_LEN];
-	} r0_prime = { 0 };
-	ssize_t dp_ret;
-	int ret, i;
-	u8 bstatus;
+	return 0;
+}
+
+static int dp_hdcp_hdcp1_wait_for_r0(struct drm_connector *connector)
+{
+	struct dp_hdcp *hdcp = dp_display_connector_to_hdcp(connector);
+	int ret;
 	u32 val;
 
 	ret = read_poll_timeout(dp_hdcp_read_dp, val, (val & DP_HDCP_R0_READY),
@@ -314,122 +279,132 @@ static int dp_hdcp_wait_for_r0(struct dp_hdcp *hdcp)
 		return ret;
 	}
 
-	ret = read_poll_timeout(drm_dp_dpcd_readb, dp_ret,
-				dp_ret == 1 &&
-				(bstatus & DP_BSTATUS_R0_PRIME_READY),
-				200, 300 * 1000, false, hdcp->aux,
-				DP_AUX_HDCP_BSTATUS, &bstatus);
-	drm_err(hdcp->dev, "sphdcp: ret=%d bstatus=%02x\n", ret, bstatus);
-	if (ret) {
-		drm_err(hdcp->dev, "R0' Failed to become ready %d/%02x\n", ret,
-			bstatus);
-		return ret;
-	}
-
-	for (i = 0; i < 5; i++) {
-		ret = drm_dp_dpcd_read(hdcp->aux, DP_AUX_HDCP_RI_PRIME,
-				       r0_prime.bytes, DRM_HDCP_RI_LEN);
-		if (ret != DRM_HDCP_RI_LEN) {
-			drm_err(hdcp->dev, "Read R0' from DP/AUX failed %zd\n",
-				ret);
-			return ret >= 0 ? -EIO : ret;
-		}
-		drm_err(hdcp->dev, "Read R0' val=%*ph", 2, r0_prime.bytes);
-
-		drm_err(hdcp->dev, "R0' packed=%08x", r0_prime.word);
-		dp_hdcp_write_dp(hdcp, DP_HDCP_RCVPORT_DATA2_0, r0_prime.word);
-
-		ret = read_poll_timeout(dp_hdcp_read_dp, val, (val & DP_HDCP_RI_MATCH),
-					20 * 1000, 100 * 1000, false, hdcp,
-					DP_HDCP_STATUS);
-		if (!ret)
-			break;
-	}
-	if (ret) {
-		drm_err(hdcp->dev, "Failed to match R0' %d/%x\n", ret,
-			val);
-		return ret;
-	}
-
 	return 0;
 }
 
-static int dp_hdcp_authenticate(struct dp_hdcp *hdcp)
+static int dp_hdcp_hdcp1_match_ri(struct drm_connector *connector, u32 ri_prime)
 {
+	struct dp_hdcp *hdcp = dp_display_connector_to_hdcp(connector);
 	int ret;
+	u32 val;
 
-	ret = dp_hdcp_write_source_data(hdcp);
+	drm_err(hdcp->dev, "Ri' word=%08x\n", ri_prime);
+	dp_hdcp_write_dp(hdcp, DP_HDCP_RCVPORT_DATA2_0, ri_prime);
+
+	ret = read_poll_timeout(dp_hdcp_read_dp, val, (val & DP_HDCP_RI_MATCH),
+				20 * 1000, 100 * 1000, false, hdcp,
+				DP_HDCP_STATUS);
 	if (ret) {
-		drm_err(hdcp->dev, "Failed to write source data %d\n", ret);
+		drm_err(hdcp->dev, "Failed to match Ri and Ri` (%08x) %08x/%d\n",
+			ri_prime, val, ret);
 		return ret;
 	}
-
-	ret = dp_hdcp_read_sink_data(hdcp);
-	if (ret) {
-		drm_err(hdcp->dev, "Failed to read sink data %d\n", ret);
-		return ret;
-	}
-
-	ret = dp_hdcp_wait_for_r0(hdcp);
-	if (ret) {
-		drm_err(hdcp->dev, "Failed to acquire R0 %d\n", ret);
-		return ret;
-	}
-
-	drm_dbg_kms(hdcp->dev, "HDCP part1 authenticated\n");
-	drm_hdcp_update_content_protection(hdcp->connector,
-					   DRM_MODE_CONTENT_PROTECTION_ENABLED);
 	return 0;
 }
 
-static void dp_hdcp_ingest_key(const u8 *raw, struct dp_hdcp_key *key)
+static int dp_hdcp_hdcp1_store_ksv_fifo(struct drm_connector *connector,
+					u8 *ksv_fifo, u8 num_downstream,
+					u8 *bstatus)
 {
-	int i;
-	const u8 *ptr = raw;
+	struct dp_hdcp *hdcp = dp_display_connector_to_hdcp(connector);
+	int num_bytes = (num_downstream * DRM_HDCP_KSV_LEN);
+	int ret, i;
+	u32 val;
 
-	memcpy(key->ksv.bytes, ptr, DRM_HDCP_KSV_LEN);
-	ptr += DRM_HDCP_KSV_LEN;
-	for (i = 0; i < HDCP_NUM_KEYS; i++) {
-		memcpy(key->keys[i].bytes, ptr, HDCP_KEY_LEN);
-		ptr += HDCP_KEY_LEN;
+	/* Reset the SHA computation block */
+	dp_hdcp_write_tz(hdcp, HDCP_SEC_DP_TZ_HV_HLOS_HDCP_SHA_CTRL,
+			 DP_HDCP_SHA_CTRL_RESET);
+	dp_hdcp_write_tz(hdcp, HDCP_SEC_DP_TZ_HV_HLOS_HDCP_SHA_CTRL, 0);
+
+	/*
+	 * KSV info gets written a byte at a time in the same order it was
+	 * received. Every 64 bytes, we need to wait for the SHA_BLOCK_DONE
+	 * bit to be set in SHA_CTRL.
+	 */
+	for (i = 0; i < num_bytes; i++) {
+		val = FIELD_PREP(DP_HDCP_SHA_DATA_MASK, ksv_fifo[i]);
+
+		if (i == (num_bytes - 1))
+			val |= DP_HDCP_SHA_DATA_DONE;
+
+		dp_hdcp_write_tz(hdcp, HDCP_SEC_DP_TZ_HV_HLOS_HDCP_SHA_DATA,
+				 val);
+
+		if (((i + 1) % 64) != 0)
+			continue;
+
+		ret = read_poll_timeout(dp_hdcp_read_dp, val,
+					(val & DP_HDCP_SHA_DONE), 100,
+					100 * 1000, false, hdcp,
+					DP_HDCP_SHA_STATUS);
+		if (ret) {
+			drm_err(hdcp->dev, "SHA block incomplete %d\n", ret);
+			return ret;
+		}
 	}
-}
 
-int dp_hdcp_enable(struct dp_hdcp *hdcp)
-{
-	int ret, i, tries = 5;
-	struct dp_hdcp_key *key;
-
-	key = kzalloc(sizeof(*key), GFP_KERNEL);
-	if (!key)
-		return -ENOMEM;
-
-	dp_hdcp_ingest_key(test_key, key);
-
-	drm_err(hdcp->dev, "ENABLING HDCP!\n");
-	ret = dp_hdcp_load_key(hdcp, key);
-	kfree(key);
+	ret = read_poll_timeout(dp_hdcp_read_dp, val,
+				(val & DP_HDCP_SHA_COMP_DONE), 100, 100 * 1000,
+				false, hdcp, DP_HDCP_SHA_STATUS);
 	if (ret) {
-		drm_err(hdcp->dev, "Could not load keys, %d\n", ret);
+		drm_err(hdcp->dev, "SHA computation incomplete %d\n", ret);
 		return ret;
 	}
 
-	for (i = 0; i < tries; i++) {
-		ret = dp_hdcp_authenticate(hdcp);
-		if (!ret)
-			break;
-	}
-	return ret;
+	return 0;
+}
+
+static int dp_hdcp_hdcp1_disable(struct drm_connector *connector)
+{
+	struct dp_hdcp *hdcp = dp_display_connector_to_hdcp(connector);
+	u32 val;
+
+	val = dp_hdcp_read_dp(hdcp, REG_DP_SW_RESET);
+	dp_hdcp_write_dp(hdcp, REG_DP_SW_RESET, val | DP_HDCP_SW_RESET);
+
+	/* Disable encryption and disable the HDCP block */
+	dp_hdcp_write_dp(hdcp, DP_HDCP_CTRL, 0);
+
+	dp_hdcp_write_dp(hdcp, REG_DP_SW_RESET, val);
+
+	return 0;
+}
+
+int dp_hdcp_enable(struct dp_hdcp *hdcp, unsigned int content_type)
+{
+	drm_err(hdcp->dev, "sphdcp: hdcp=%p\n", hdcp);
+	drm_err(hdcp->dev, "sphdcp: %s:%d\n", hdcp->connector->name,
+		hdcp->connector->base.id);
+
+	return drm_hdcp_helper_enable_hdcp(hdcp->helper_data, content_type);
 }
 
 int dp_hdcp_disable(struct dp_hdcp *hdcp)
 {
-	return 0;
+	drm_err(hdcp->dev, "sphdcp: hdcp=%p\n", hdcp);
+	drm_err(hdcp->dev, "sphdcp: %s:%d\n", hdcp->connector->name,
+		hdcp->connector->base.id);
+
+	return drm_hdcp_helper_disable_hdcp(hdcp->helper_data);
 }
+
+static const struct drm_hdcp_helper_funcs dp_hdcp_funcs = {
+	.are_keys_valid = dp_hdcp_are_keys_valid,
+	.load_keys = dp_hdcp_load_keys,
+	.hdcp2_capable = dp_hdcp_hdcp2_capable,
+	.hdcp1_read_an_aksv = dp_hdcp_hdcp1_read_an_aksv,
+	.hdcp1_store_receiver_info = dp_hdcp_hdcp1_store_receiver_info,
+	.hdcp1_enable_encryption = dp_hdcp_hdcp1_enable_encryption,
+	.hdcp1_wait_for_r0 = dp_hdcp_hdcp1_wait_for_r0,
+	.hdcp1_match_ri = dp_hdcp_hdcp1_match_ri,
+	.hdcp1_store_ksv_fifo = dp_hdcp_hdcp1_store_ksv_fifo,
+	.hdcp1_disable = dp_hdcp_hdcp1_disable,
+};
 
 int dp_hdcp_attach(struct dp_hdcp *hdcp, struct drm_connector *connector)
 {
 	struct drm_device *dev = connector->dev;
+	struct drm_hdcp_helper_data *helper_data;
 	int ret;
 
 	/* HDCP is not configured for this device */
@@ -438,14 +413,24 @@ int dp_hdcp_attach(struct dp_hdcp *hdcp, struct drm_connector *connector)
 		return 0;
 	}
 
+	helper_data = drm_hdcp_helper_initialize_dp(connector, hdcp->aux,
+						    &dp_hdcp_funcs);
+	if (IS_ERR_OR_NULL(helper_data))
+		return PTR_ERR(helper_data);
+
 	ret = drm_connector_attach_content_protection_property(connector, false);
 	if (ret) {
+		drm_hdcp_helper_destroy(helper_data);
 		drm_err(dev, "Failed to attach content protection prop %d\n", ret);
 		return ret;
 	}
 
+	drm_err(connector->dev, "sphdcp: hdcp_attach %s:%d hdcp=%p\n",
+		connector->name, connector->base.id, hdcp);
+
 	hdcp->dev = connector->dev;
 	hdcp->connector = connector;
+	hdcp->helper_data = helper_data;
 
 	return 0;
 }
@@ -462,4 +447,9 @@ struct dp_hdcp *dp_hdcp_get(struct dp_parser *parser, struct drm_dp_aux *aux)
 	hdcp->aux = aux;
 
 	return hdcp;
+}
+
+void dp_hdcp_put(struct dp_hdcp *hdcp)
+{
+	//drm_hdcp_helper_destroy(hdcp->helper_data);
 }

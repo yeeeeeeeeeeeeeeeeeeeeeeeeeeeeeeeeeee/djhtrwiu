@@ -690,7 +690,7 @@ static int intel_hdcp_auth(struct intel_connector *connector)
 	const struct intel_hdcp_shim *shim = hdcp->shim;
 	enum transcoder cpu_transcoder = connector->hdcp.cpu_transcoder;
 	enum port port = dig_port->base.port;
-	unsigned long r0_prime_gen_start;
+	unsigned long tmp, r0_prime_timeout, r0_wait_remaining_us;
 	int ret, i, tries = 2;
 	union {
 		u32 reg[2];
@@ -747,7 +747,16 @@ static int intel_hdcp_auth(struct intel_connector *connector)
 	if (ret)
 		return ret;
 
-	r0_prime_gen_start = jiffies;
+	/*
+	 * Timeout for R0' to become available. The spec says 100ms from Aksv,
+	 * but some monitors can take longer than this. We'll set the timeout at
+	 * 300ms just to be sure.
+	 *
+	 * On DP, there's an R0_READY bit available but no such bit
+	 * exists on HDMI. Since the upper-bound is the same, we'll just do
+	 * the stupid thing instead of polling on one and not the other.
+	 */
+	r0_prime_timeout = jiffies + msecs_to_jiffies(300);
 
 	memset(&bksv, 0, sizeof(bksv));
 
@@ -786,15 +795,7 @@ static int intel_hdcp_auth(struct intel_connector *connector)
 		return -ETIMEDOUT;
 	}
 
-	/*
-	 * Wait for R0' to become available. The spec says 100ms from Aksv, but
-	 * some monitors can take longer than this. We'll set the timeout at
-	 * 300ms just to be sure.
-	 *
-	 * On DP, there's an R0_READY bit available but no such bit
-	 * exists on HDMI. Since the upper-bound is the same, we'll just do
-	 * the stupid thing instead of polling on one and not the other.
-	 */
+	tmp = r0_prime_gen
 	wait_remaining_ms_from_jiffies(r0_prime_gen_start, 300);
 
 	tries = 3;
