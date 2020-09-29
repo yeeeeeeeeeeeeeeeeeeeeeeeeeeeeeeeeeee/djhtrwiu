@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f274f3e2_612a0cd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-09-29T17:21:14Z",
+      "side": 1,
+      "message": "* Landed in phy tree and sane to pick.  \n* All the patches are here.\n* patches have a Link tag, so even if phy tree rebases (not sure if it does) we still have as much info about where the patches came from as if we had FROMLIST.",
+      "revId": "2c240da457c9b0eabd261af7bbb4ffda8efa6285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
