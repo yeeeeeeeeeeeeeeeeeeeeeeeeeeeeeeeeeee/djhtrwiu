@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd243e7f_3768997d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2020-09-29T05:00:19Z",
+      "side": 1,
+      "message": "Can confirm, CoachZ carries on booting with this fix (despite https://b.corp.google.com/issues/158527696)",
+      "revId": "f116e01c36ac6316362004a15be8b14d3df45180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
