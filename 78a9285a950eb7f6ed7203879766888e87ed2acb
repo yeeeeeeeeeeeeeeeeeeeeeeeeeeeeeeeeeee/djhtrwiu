@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf473a40_389e5d6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-01T16:27:05Z",
+      "side": 1,
+      "message": "* Part of a 7-part series.  We have all 7 patches.\n* Patches landed all together upstream.\n* Seems sane to pick.\n* From the description this seems like an isolated change w/ no dependencies.\n* I see no obvious dependencies in upstream in related code.\n",
+      "revId": "78a9285a950eb7f6ed7203879766888e87ed2acb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
