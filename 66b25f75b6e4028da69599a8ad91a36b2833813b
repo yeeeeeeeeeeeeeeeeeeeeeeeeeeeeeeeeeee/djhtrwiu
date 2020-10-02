@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac96e55c_189cbd94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2020-10-02T00:25:20Z",
+      "side": 1,
+      "message": "Looks good enough for the manatee branch. Are we planning on upstreaming this?",
+      "revId": "66b25f75b6e4028da69599a8ad91a36b2833813b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
