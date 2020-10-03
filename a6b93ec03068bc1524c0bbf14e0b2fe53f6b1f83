@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37b83fae_b15fdded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-10-03T18:47:29Z",
+      "side": 1,
+      "message": "this seems to be the patch that is enabling the workaround for the bug that uses the memory it\u0027s not supposed to -- which leads to artifacts -- which leads to our flashing bug in question?\n",
+      "revId": "a6b93ec03068bc1524c0bbf14e0b2fe53f6b1f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03b9a320_dbecb919",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-10-03T18:47:29Z",
+      "side": 1,
+      "message": "when will this part get fixed?",
+      "revId": "a6b93ec03068bc1524c0bbf14e0b2fe53f6b1f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ddf4597_70d46446",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_gmc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-10-03T18:47:29Z",
+      "side": 1,
+      "message": "given that we defined 9*1024*1024 before, why are using a non-defined verison here?",
+      "revId": "a6b93ec03068bc1524c0bbf14e0b2fe53f6b1f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
