@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "b647953d_a3e5f752",
         "filename": "/PATCHSET_LEVEL",
@@ -14,8 +15,24 @@
       "side": 1,
       "message": "Hi Stephane, this needs CR+2. Thx.",
       "revId": "4fa7a1d20a8f9a4d783bdd3c52200601a628ce42",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e782667_93f019bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150364
+      },
+      "writtenOn": "2020-10-07T17:14:56Z",
+      "side": 1,
+      "message": "If I could get a +2 on this patch, I can go ahead and merge this series. Thanks!",
+      "revId": "4fa7a1d20a8f9a4d783bdd3c52200601a628ce42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
