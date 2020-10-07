@@ -33,6 +33,23 @@
       "message": "If I could get a +2 on this patch, I can go ahead and merge this series. Thanks!",
       "revId": "4fa7a1d20a8f9a4d783bdd3c52200601a628ce42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85822adc_843f97a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2020-10-07T17:51:33Z",
+      "side": 1,
+      "message": "Gentle reminder - please help to do CR+2.",
+      "revId": "4fa7a1d20a8f9a4d783bdd3c52200601a628ce42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
