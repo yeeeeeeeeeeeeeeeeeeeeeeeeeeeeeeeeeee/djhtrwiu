@@ -33,6 +33,24 @@
       "message": "Can we make progress on this? I think this change, combined with https://crrev.com/c/2440144 might work around an mfg_2d power off failure (http://b/168839892) while we try and determine the root cause.",
       "revId": "37c806146711d0fc267644179f0cf35ba8e5c782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed87f942_247c518a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2020-10-08T10:01:34Z",
+      "side": 1,
+      "message": "as a side note - the only writel that seems relevant for the domain issue seems `0x00, mfg-\u003ereg_base + 0xec` (for what I could see). Do you happen to have documentation for those registers? Thanks",
+      "parentUuid": "f0bfedba_139aa8d1",
+      "revId": "37c806146711d0fc267644179f0cf35ba8e5c782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
