@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "14e6e9d9_e4af3705",
         "filename": "/PATCHSET_LEVEL",
@@ -14,8 +15,24 @@
       "side": 1,
       "message": "Partially reverting:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/317520\n\nhelps with IMG 1.13 uprev",
       "revId": "37c806146711d0fc267644179f0cf35ba8e5c782",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0bfedba_139aa8d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2020-10-08T01:55:29Z",
+      "side": 1,
+      "message": "Can we make progress on this? I think this change, combined with https://crrev.com/c/2440144 might work around an mfg_2d power off failure (http://b/168839892) while we try and determine the root cause.",
+      "revId": "37c806146711d0fc267644179f0cf35ba8e5c782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
