@@ -17,3 +17,5 @@ obj-$(CONFIG_VFIO_PLATFORM_QCOM_GPU_RESET) += vfio_platform_qcom_gpu.o
 obj-$(CONFIG_VFIO_PLATFORM_QCOM_GMU_RESET) += vfio_platform_qcom_gmu.o
 obj-$(CONFIG_VFIO_PLATFORM_QCOM_MDSS_RESET) += vfio_platform_qcom_mdss.o
 obj-$(CONFIG_VFIO_PLATFORM_QCOM_DSI_PHY_RESET) += vfio_platform_qcom_dsi_phy.o
+obj-$(CONFIG_VFIO_PLATFORM_QCOM_MDP_RESET) += vfio_platform_qcom_mdp.o
+obj-$(CONFIG_VFIO_PLATFORM_QCOM_DSI_RESET) += vfio_platform_qcom_dsi.o

@@ -95,3 +95,19 @@ config VFIO_PLATFORM_QCOM_DSI_PHY_RESET
 	  Enables the VFIO platform driver to handle reset for DSI PHY
 
 	  If you don't know what to do here, say N.
+
+config VFIO_PLATFORM_QCOM_MDP_RESET
+	tristate "VFIO support for Qualcomm MDP reset"
+	depends on VFIO_PLATFORM
+	help
+	  Enables the VFIO platform driver to handle reset for MDP
+
+	  If you don't know what to do here, say N.
+
+config VFIO_PLATFORM_QCOM_DSI_RESET
+	tristate "VFIO support for Qualcomm DSI reset"
+	depends on VFIO_PLATFORM
+	help
+	  Enables the VFIO platform driver to handle reset for DSI
+
+	  If you don't know what to do here, say N.
