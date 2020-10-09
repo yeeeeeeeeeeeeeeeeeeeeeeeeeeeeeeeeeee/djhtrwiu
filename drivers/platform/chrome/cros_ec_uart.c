@@ -2,17 +2,15 @@
 /*
  * UART interface for ChromeOS Embedded Controller
  *
- * Copyright 2020 Google LLC.
+ * Copyright 2020-2022 Google LLC.
  */
 
+#include <linux/acpi.h>
 #include <linux/delay.h>
 #include <linux/errno.h>
 #include <linux/init.h>
 #include <linux/kernel.h>
 #include <linux/module.h>
-#include <linux/acpi.h>
-#include <linux/of.h>
-#include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/serdev.h>
 #include <linux/slab.h>
@@ -49,25 +47,25 @@
  *			used to accumulate byte count with response is received
  *			in dma chunks.
  * @exp_len:		Expected bytes of response from EC including header.
- * @error:		0 for success, negative error code for a failure.
- * @received:		Set to true on receiving a valid EC response.
- * @wait_queue:		Wait queue EC response where the cros_ec sends request
+ * @status:		Re-init to 0 before sending a cmd. Updated to 1 when
+ *			a response is successfully received, or an error number
+ *			on failure.
+ * @wait_queue:	Wait queue EC response where the cros_ec sends request
  *			to EC and waits
  */
 struct response_info {
 	void *data;
 	size_t max_size;
 	size_t size;
-	int error;
 	size_t exp_len;
-	bool received;
+	int status;
 	wait_queue_head_t wait_queue;
 };
 
 /**
  * struct cros_ec_uart - information about a uart-connected EC
  *
- * @serdev_device:	serdev uart device we are connected to.
+ * @serdev:		serdev uart device we are connected to.
  * @baudrate:		UART baudrate of attached EC device.
  * @flowcontrol:	UART flowcontrol of attached device.
  * @irq:		Linux IRQ number of associated serial device.
@@ -77,7 +75,7 @@ struct response_info {
 struct cros_ec_uart {
 	struct serdev_device *serdev;
 	u32 baudrate;
-	u8  flowcontrol;
+	u8 flowcontrol;
 	u32 irq;
 	struct response_info response;
 };
@@ -91,55 +89,39 @@ static int cros_ec_uart_rx_bytes(struct serdev_device *serdev,
 	struct cros_ec_uart *ec_uart = ec_dev->priv;
 
 	/* Check if bytes were sent out of band */
-	if (!ec_uart->response.data)
+	if (!ec_uart->response.data) {
 		/* Discard all bytes */
+		dev_warn(ec_dev->dev, "Bytes received out of band, dropping them.\n");
 		return count;
+	}
 
 	/*
-	 * Check if incoming bytes + response.size are less than allocated
+	 * Check if incoming bytes + response.size is greater than allocated
 	 * buffer in din by cros_ec. This will ensure that if EC sends more
 	 * bytes than max_size, waiting process will be notified with an error.
 	 */
-	if (ec_uart->response.size + count <= ec_uart->response.max_size) {
-		/* Copy bytes in data in buffer */
-		memcpy((void *)ec_uart->response.data + ec_uart->response.size,
-		       (void *)data, count);
+	if (ec_uart->response.size + count > ec_uart->response.max_size) {
+		ec_uart->response.status = -EMSGSIZE;
+		wake_up(&ec_uart->response.wait_queue);
+		return count;
+	}
 
-		/* Add incoming bytes in size */
-		ec_uart->response.size += count;
+	memcpy(ec_uart->response.data + ec_uart->response.size, data, count);
 
-		/*
-		 * Read data_len if we received response header and if exp_len
-		 * was not read before.
-		 */
-		if (ec_uart->response.size >= sizeof(*response) &&
-		    ec_uart->response.exp_len == 0) {
-			/* Get expected response length from response header */
-			response = (struct ec_host_response *)
-							ec_uart->response.data;
+	ec_uart->response.size += count;
 
-			ec_uart->response.exp_len = response->data_len +
-				sizeof(*response);
-		}
+	/* Read data_len if we received response header and if exp_len was not read before. */
+	if (ec_uart->response.size >= sizeof(*response) &&
+	    ec_uart->response.exp_len == 0) {
+		response = (struct ec_host_response *) ec_uart->response.data;
+		ec_uart->response.exp_len = response->data_len + sizeof(*response);
+	}
 
-		/*
-		 * If driver received response header and payload from EC,
-		 * Wake up the wait queue.
-		 */
-		if (ec_uart->response.size >= sizeof(*response) &&
-		    ec_uart->response.size == ec_uart->response.exp_len) {
-			/* Set flag before waking up the caller */
-			ec_uart->response.received = true;
-
-			/* Wake the calling thread */
-			wake_up_interruptible(&ec_uart->response.wait_queue);
-		}
-	} else {
-		/* Received bytes are more the allocated buffer*/
-		ec_uart->response.error = -EMSGSIZE;
-
-		/* Wake the calling thread */
-		wake_up_interruptible(&ec_uart->response.wait_queue);
+	/* If driver received response header and payload from EC, wake up the wait queue. */
+	if (ec_uart->response.size >= sizeof(*response) &&
+	    ec_uart->response.size == ec_uart->response.exp_len) {
+		ec_uart->response.status = 1;
+		wake_up(&ec_uart->response.wait_queue);
 	}
 
 	return count;
@@ -155,7 +137,6 @@ static int cros_ec_uart_pkt_xfer(struct cros_ec_device *ec_dev,
 	int ret, i;
 	u8 sum = 0;
 
-	/* Prepare an outgoing message in the output buffer */
 	len = cros_ec_prepare_tx(ec_dev, ec_msg);
 	dev_dbg(ec_dev->dev, "Prepared len=%d\n", len);
 
@@ -163,88 +144,58 @@ static int cros_ec_uart_pkt_xfer(struct cros_ec_device *ec_dev,
 	ec_uart->response.data = ec_dev->din;
 	ec_uart->response.max_size = ec_dev->din_size;
 	ec_uart->response.size = 0;
-	ec_uart->response.error = 0;
 	ec_uart->response.exp_len = 0;
-	ec_uart->response.received = false;
+	ec_uart->response.status = 0;
 
-	/* Write serial device buffer */
 	ret = serdev_device_write_buf(serdev, ec_dev->dout, len);
 	if (ret < len) {
-		dev_err(&serdev->dev,
-			"Unable to write data to serial device %s",
-			dev_name(&serdev->dev));
-
-		/* Return EIO as controller had issues writing buffer */
+		dev_err(ec_dev->dev, "Unable to write data\n");
 		ret = -EIO;
 		goto exit;
 	}
 
-	/* Once request is successfully sent to EC, wait to wait_queue */
-	wait_event_interruptible_timeout(ec_uart->response.wait_queue,
-					 ec_uart->response.received,
-					 msecs_to_jiffies(EC_MSG_DEADLINE_MS));
-
-	/* Check if wait_queue was interrupted due to an error */
-	if (ec_uart->response.error < 0) {
-		dev_warn(&serdev->dev, "Response error detected.\n");
-
-		ret = ec_uart->response.error;
-		goto exit;
-	}
-
-	/* Check if valid response was received or there was a timeout */
-	if (!ec_uart->response.received) {
-		dev_warn(&serdev->dev, "EC failed to respond in time.\n");
-
+	ret = wait_event_timeout(ec_uart->response.wait_queue,
+				 ec_uart->response.status,
+				 msecs_to_jiffies(EC_MSG_DEADLINE_MS));
+	if (ret == 0) {
+		dev_warn(ec_dev->dev, "Timed out waiting for response.\n");
 		ret = -ETIMEDOUT;
 		goto exit;
 	}
 
-	/* Check response error code */
+	if (ec_uart->response.status < 0) {
+		dev_warn(ec_dev->dev, "Error response received: %d\n", ec_uart->response.status);
+		ret = ec_uart->response.status;
+		goto exit;
+	}
+
 	response = (struct ec_host_response *)ec_dev->din;
 	ec_msg->result = response->result;
 
-	/* Check if received response is longer than expected */
 	if (response->data_len > ec_msg->insize) {
-		dev_err(ec_dev->dev, "Resp too long (%d bytes, expected %d)",
-			response->data_len,
+		dev_err(ec_dev->dev, "Resp too long (%d bytes, expected %d)\n", response->data_len,
 			ec_msg->insize);
 		ret = -ENOSPC;
 		goto exit;
 	}
 
-	/* Copy response packet to ec_msg data buffer */
-	memcpy(ec_msg->data,
-	       ec_dev->din + sizeof(*response),
-	       response->data_len);
-
-	/* Add all response header bytes for checksum calculation */
-	for (i = 0; i < sizeof(*response); i++)
+	/* Validate checksum */
+	for (i = 0; i < sizeof(*response) + response->data_len; i++)
 		sum += ec_dev->din[i];
 
-	/* Copy response packet payload and compute checksum */
-	for (i = 0; i < response->data_len; i++)
-		sum += ec_msg->data[i];
-
 	if (sum) {
-		dev_err(ec_dev->dev,
-			"Bad packet checksum calculated %x\n",
-			sum);
+		dev_err(ec_dev->dev, "Bad packet checksum calculated %x\n", sum);
 		ret = -EBADMSG;
 		goto exit;
 	}
 
-	/* Return data_len to cros_ec */
+	memcpy(ec_msg->data, ec_dev->din + sizeof(*response), response->data_len);
+
 	ret = response->data_len;
 
 exit:
-	/* Reset ec_uart */
+	/* Invalidate response buffer to guard against out of band rx data */
 	ec_uart->response.data = NULL;
-	ec_uart->response.max_size = 0;
-	ec_uart->response.size = 0;
-	ec_uart->response.error = 0;
-	ec_uart->response.exp_len = 0;
-	ec_uart->response.received = false;
 
 	if (ec_msg->command == EC_CMD_REBOOT_EC)
 		msleep(EC_REBOOT_DELAY_MS);
@@ -255,23 +206,15 @@ exit:
 static int cros_ec_uart_resource(struct acpi_resource *ares, void *data)
 {
 	struct cros_ec_uart *ec_uart = data;
-	struct acpi_resource_uart_serialbus *sb;
+	struct acpi_resource_uart_serialbus *sb = &ares->data.uart_serial_bus;
 
-	switch (ares->type) {
-	case ACPI_RESOURCE_TYPE_SERIAL_BUS:
-		sb = &ares->data.uart_serial_bus;
-		if (sb->type == ACPI_RESOURCE_SERIAL_TYPE_UART) {
-			ec_uart->baudrate = sb->default_baud_rate;
-			dev_dbg(&ec_uart->serdev->dev, "Baudrate %d\n",
-				ec_uart->baudrate);
+	if (ares->type == ACPI_RESOURCE_TYPE_SERIAL_BUS &&
+	    sb->type == ACPI_RESOURCE_SERIAL_TYPE_UART) {
+		ec_uart->baudrate = sb->default_baud_rate;
+		dev_dbg(&ec_uart->serdev->dev, "Baudrate %d\n", ec_uart->baudrate);
 
-			ec_uart->flowcontrol = sb->flow_control;
-			dev_dbg(&ec_uart->serdev->dev, "Flow control %d\n",
-				ec_uart->flowcontrol);
-		}
-		break;
-	default:
-		break;
+		ec_uart->flowcontrol = sb->flow_control;
+		dev_dbg(&ec_uart->serdev->dev, "Flow control %d\n", ec_uart->flowcontrol);
 	}
 
 	return 0;
@@ -279,13 +222,11 @@ static int cros_ec_uart_resource(struct acpi_resource *ares, void *data)
 
 static int cros_ec_uart_acpi_probe(struct cros_ec_uart *ec_uart)
 {
+	int ret;
 	LIST_HEAD(resources);
 	struct acpi_device *adev = ACPI_COMPANION(&ec_uart->serdev->dev);
-	int ret;
 
-	/* Retrieve UART ACPI info */
-	ret = acpi_dev_get_resources(adev, &resources,
-				     cros_ec_uart_resource, ec_uart);
+	ret = acpi_dev_get_resources(adev, &resources, cros_ec_uart_resource, ec_uart);
 	if (ret < 0)
 		return ret;
 
@@ -323,17 +264,14 @@ static int cros_ec_uart_probe(struct serdev_device *serdev)
 
 	ec_uart->serdev = serdev;
 
-	/* Open the serial device */
 	ret = devm_serdev_device_open(dev, ec_uart->serdev);
 	if (ret) {
-		dev_err(dev, "Unable to open UART device %s",
-			dev_name(&serdev->dev));
+		dev_err(dev, "Unable to open UART device");
 		return ret;
 	}
 
 	serdev_device_set_drvdata(serdev, ec_dev);
-
-	/* Initialize wait queue */
+	serdev_device_set_client_ops(serdev, &cros_ec_uart_client_ops);
 	init_waitqueue_head(&ec_uart->response.wait_queue);
 
 	ret = cros_ec_uart_acpi_probe(ec_uart);
@@ -342,18 +280,16 @@ static int cros_ec_uart_probe(struct serdev_device *serdev)
 		return ret;
 	}
 
-	/* Set baud rate of serial device */
 	ret = serdev_device_set_baudrate(serdev, ec_uart->baudrate);
 	if (ret < 0) {
 		dev_err(dev, "Failed to set up host baud rate (%d)", ret);
 		return ret;
 	}
 
-	/* Set flow control of serial device */
 	serdev_device_set_flow_control(serdev, ec_uart->flowcontrol);
 
 	/* Initialize ec_dev for cros_ec  */
-	ec_dev->phys_name = dev_name(&ec_uart->serdev->dev);
+	ec_dev->phys_name = dev_name(dev);
 	ec_dev->dev = dev;
 	ec_dev->priv = ec_uart;
 	ec_dev->irq = ec_uart->irq;
@@ -363,9 +299,6 @@ static int cros_ec_uart_probe(struct serdev_device *serdev)
 			   sizeof(struct ec_response_get_protocol_info);
 	ec_dev->dout_size = sizeof(struct ec_host_request);
 
-	serdev_device_set_client_ops(serdev, &cros_ec_uart_client_ops);
-
-	/* Register a new cros_ec device */
 	return cros_ec_register(ec_dev);
 }
 
@@ -393,15 +326,19 @@ static int __maybe_unused cros_ec_uart_resume(struct device *dev)
 static SIMPLE_DEV_PM_OPS(cros_ec_uart_pm_ops, cros_ec_uart_suspend,
 			 cros_ec_uart_resume);
 
-static const struct of_device_id cros_ec_uart_of_match[] = {
-	{ .compatible = "google,cros-ec-uart" },
+#ifdef CONFIG_ACPI
+static const struct acpi_device_id cros_ec_uart_acpi_id[] = {
+	{ "GOOG0019", 0 },
 	{}
 };
+
+MODULE_DEVICE_TABLE(acpi, cros_ec_uart_acpi_id);
+#endif
 
 static struct serdev_device_driver cros_ec_uart_driver = {
 	.driver	= {
 		.name	= "cros-ec-uart",
-		.of_match_table = cros_ec_uart_of_match,
+		.acpi_match_table = ACPI_PTR(cros_ec_uart_acpi_id),
 		.pm	= &cros_ec_uart_pm_ops,
 	},
 	.probe		= cros_ec_uart_probe,
@@ -410,6 +347,6 @@ static struct serdev_device_driver cros_ec_uart_driver = {
 
 module_serdev_device_driver(cros_ec_uart_driver);
 
-MODULE_LICENSE("GPL v2");
+MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("UART interface for ChromeOS Embedded Controller");
 MODULE_AUTHOR("Bhanu Prakash Maiya <bhanumaiya@chromium.org>");
