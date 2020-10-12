@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245c9c17_42f946c1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-12T18:39:38Z",
+      "side": 1,
+      "message": "BTW, maybe we should have done /delete-prop/ instead?",
+      "revId": "29857289464ea65a3f62f13c7e5520c3b7e8f332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
