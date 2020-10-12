@@ -16,6 +16,24 @@
       "message": "BTW, maybe we should have done /delete-prop/ instead?",
       "revId": "29857289464ea65a3f62f13c7e5520c3b7e8f332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717a8876_79ab2b24",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-12T18:43:36Z",
+      "side": 1,
+      "message": "Yeah, though it doesn\u0027t hurt to be explicit?  I can do a follow-up with that if you want...",
+      "parentUuid": "245c9c17_42f946c1",
+      "revId": "29857289464ea65a3f62f13c7e5520c3b7e8f332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
