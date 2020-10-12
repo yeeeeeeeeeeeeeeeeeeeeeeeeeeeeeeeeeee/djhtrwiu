@@ -34,6 +34,24 @@
       "parentUuid": "245c9c17_42f946c1",
       "revId": "29857289464ea65a3f62f13c7e5520c3b7e8f332",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2271bfd1_038bb9f5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dts",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-10-12T18:49:22Z",
+      "side": 1,
+      "message": "Yeah this is less lines so it\u0027s OK to leave as is for me.",
+      "parentUuid": "717a8876_79ab2b24",
+      "revId": "29857289464ea65a3f62f13c7e5520c3b7e8f332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
