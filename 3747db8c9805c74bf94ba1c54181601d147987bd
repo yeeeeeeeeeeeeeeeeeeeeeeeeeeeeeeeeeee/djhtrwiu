@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e7057c_90dee4cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-10-13T16:20:15Z",
+      "side": 1,
+      "message": "You want a circular dependency so that the whole pile goes in together.\n\n Cq-Depend: chromium:2467081",
+      "revId": "3747db8c9805c74bf94ba1c54181601d147987bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
