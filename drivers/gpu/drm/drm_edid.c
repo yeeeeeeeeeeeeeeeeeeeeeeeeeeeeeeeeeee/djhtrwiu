@@ -4920,8 +4920,8 @@ drm_hdmi_extract_vsdbs_info(struct drm_connector *connector,
 						connector, db);
 				}
 				/* HDMI Forum Vendor-Specific Data Block */
-				else if (cea_db_is_hdmi_forum_vsdb(db))
-					parse_hdmi_hf_vsdb(connector, db);
+				if (cea_db_is_hdmi_forum_vsdb(db))
+					drm_parse_hdmi_forum_vsdb(connector, db);
 			}
 		}
 	}
