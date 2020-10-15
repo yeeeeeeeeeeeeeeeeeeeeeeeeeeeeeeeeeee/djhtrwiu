@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a53830a2_d35c3428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-15T03:22:09Z",
+      "side": 1,
+      "message": "Just a nit I didn\u0027t see earlier.",
+      "revId": "41c56072727d2d73254ae3eabdfd565464d4dda1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777496cd_5315238d",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-15T03:22:09Z",
+      "side": 1,
+      "message": "dev_info is ok",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "revId": "41c56072727d2d73254ae3eabdfd565464d4dda1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
