@@ -1,7 +1,3 @@
-// SPDX-License-Identifier: GPL-2.0
-//
-// Copyright (c) 2020 MediaTek Inc.
-
 #include <linux/device.h>
 #include <linux/io.h>
 #include <linux/of_device.h>
@@ -38,21 +34,6 @@ struct mmsys_path_sel {
 	u32 val;
 };
 
-static struct mmsys_path_sel mmsys_mout_en[] = {
-	{
-		DDP_COMPONENT_OVL_2L0, DDP_COMPONENT_RDMA0,
-		MT8192_DISP_OVL0_MOUT_EN, OVL0_MOUT_EN_DISP_RDMA0,
-	},
-	{
-		DDP_COMPONENT_OVL_2L2, DDP_COMPONENT_RDMA4,
-		MT8192_DISP_OVL2_2L_MOUT_EN, MT8192_OVL2_2L_MOUT_RDMA4,
-	},
-	{
-		DDP_COMPONENT_DITHER, DDP_COMPONENT_DSI0,
-		MT8192_DISP_DITHER0_MOUT_EN, MT8192_DITHER0_MOUT_DSI0,
-	},
-};
-
 static struct mmsys_path_sel mmsys_sel_in[] = {
 	{
 		DDP_COMPONENT_OVL_2L0, DDP_COMPONENT_RDMA0,
@@ -79,24 +60,6 @@ static struct mmsys_path_sel mmsys_sout_sel[] = {
 	}
 };
 
-static unsigned int mtk_mmsys_ddp_mout_en(enum mtk_ddp_comp_id cur,
-					  enum mtk_ddp_comp_id next,
-					  unsigned int *addr)
-{
-	u32 i;
-	struct mmsys_path_sel *path;
-
-	for (i = 0; i < ARRAY_SIZE(mmsys_mout_en); i++) {
-		path = &mmsys_mout_en[i];
-		if (cur == path->cur && next == path->next) {
-			*addr = path->addr;
-			return path->val;
-		}
-	}
-
-	return 0;
-}
-
 static unsigned int mtk_mmsys_ddp_sel_in(enum mtk_ddp_comp_id cur,
 					 enum mtk_ddp_comp_id next,
 					 unsigned int *addr)
@@ -120,7 +83,6 @@ static void mtk_mmsys_ddp_sout_sel(void __iomem *config_regs,
 				   enum mtk_ddp_comp_id next)
 {
 	u32 i;
-	u32 val = 0;
 	u32 addr = 0;
 	struct mmsys_path_sel *path;
 
@@ -157,7 +119,6 @@ static int mtk_mmsys_ovl_mout_en(enum mtk_ddp_comp_id cur,
 }
 
 static struct mtk_mmsys_conn_funcs mmsys_funcs = {
-	.mout_en = mtk_mmsys_ddp_mout_en,
 	.sel_in = mtk_mmsys_ddp_sel_in,
 	.sout_sel = mtk_mmsys_ddp_sout_sel,
 	.ovl_mout_en = mtk_mmsys_ovl_mout_en,
