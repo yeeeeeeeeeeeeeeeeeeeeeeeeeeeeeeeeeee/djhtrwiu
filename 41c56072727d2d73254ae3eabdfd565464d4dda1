@@ -39,6 +39,30 @@
       },
       "revId": "41c56072727d2d73254ae3eabdfd565464d4dda1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce6516e_90770663",
+        "filename": "drivers/gpu/arm/valhall/backend/gpu/mali_kbase_gpuprops_backend.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2020-10-15T12:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "777496cd_5315238d",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 10
+      },
+      "revId": "41c56072727d2d73254ae3eabdfd565464d4dda1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
