@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49cc8432_f6a458f7",
+        "filename": "sound/soc/codecs/mt6359.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-16T03:55:18Z",
+      "side": 1,
+      "message": "insert a blank line above",
+      "revId": "98ecbaa4ac0dd029ada21f14b81277acbdd3530e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e73d477_1467e8ca",
+        "filename": "sound/soc/codecs/mt6359.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1412,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-16T03:55:18Z",
+      "side": 1,
+      "message": "new line",
+      "range": {
+        "startLine": 1412,
+        "startChar": 60,
+        "endLine": 1412,
+        "endChar": 61
+      },
+      "revId": "98ecbaa4ac0dd029ada21f14b81277acbdd3530e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5966fd4b_72a6d8d8",
+        "filename": "sound/soc/codecs/mt6359.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2366,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-16T03:55:18Z",
+      "side": 1,
+      "message": "delete the line",
+      "revId": "98ecbaa4ac0dd029ada21f14b81277acbdd3530e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
