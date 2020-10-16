@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7554a2e1_c55dd3bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-16T15:14:31Z",
+      "side": 1,
+      "message": "(a blank line)\nMerges the following because they are the only usage of the widget:\n- DAPM widget UL_SRC to UL_SRC_DMIC.\n- DAPM widget UL_SRC_34 to UL_SRC_34_DMIC.",
+      "revId": "89ca68dd4523c948838033bd663b7471c27efbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "07d8db6b_81250a9e",
@@ -14,6 +31,23 @@
       "writtenOn": "2020-10-16T15:01:02Z",
       "side": 1,
       "message": "This version looks even better.\n\nI guess we need to add some more descriptions about the \"merge\".",
+      "revId": "89ca68dd4523c948838033bd663b7471c27efbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc45d51_e60e1818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-16T15:14:31Z",
+      "side": 1,
+      "message": "Use \"-\" to replace the bullet points (Gerrit replaces them automatically).",
       "revId": "89ca68dd4523c948838033bd663b7471c27efbd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
