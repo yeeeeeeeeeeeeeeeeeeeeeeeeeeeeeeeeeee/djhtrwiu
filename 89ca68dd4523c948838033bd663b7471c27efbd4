@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d8db6b_81250a9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-16T15:01:02Z",
+      "side": 1,
+      "message": "This version looks even better.\n\nI guess we need to add some more descriptions about the \"merge\".",
+      "revId": "89ca68dd4523c948838033bd663b7471c27efbd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
