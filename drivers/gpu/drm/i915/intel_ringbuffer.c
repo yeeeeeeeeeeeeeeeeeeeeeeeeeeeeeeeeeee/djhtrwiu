@@ -854,10 +854,49 @@ static int chv_init_workarounds(struct intel_engine_cs *engine)
 	return 0;
 }
 
+u32 intel_calculate_mcr_s_ss_select(struct drm_i915_private *dev_priv)
+{
+	struct intel_device_info *info = mkwrite_device_info(dev_priv);
+	unsigned int slice = fls(info->slice_total) - 1;
+	unsigned int subslice;
+	u32 mcr_s_ss_select;
+
+	subslice = fls(info->subslice_total);
+	GEM_BUG_ON(!subslice);
+	subslice--;
+
+	if (INTEL_GEN(dev_priv) >= 8 && INTEL_GEN(dev_priv) < 11)
+		mcr_s_ss_select = GEN8_MCR_SLICE(slice) |
+				  GEN8_MCR_SUBSLICE(subslice);
+	else if (INTEL_GEN(dev_priv) >= 11)
+		mcr_s_ss_select = GEN11_MCR_SLICE(slice) |
+				  GEN11_MCR_SUBSLICE(subslice);
+	else
+		mcr_s_ss_select = 0;
+
+	DRM_DEBUG_DRIVER("mcr_s_ss_select=0x%x slice=%d subslice=%d\n", mcr_s_ss_select, slice, subslice);
+	return mcr_s_ss_select;
+}
+
 static int gen9_init_workarounds(struct intel_engine_cs *engine)
 {
 	struct drm_i915_private *dev_priv = engine->i915;
 	int ret;
+
+	/*
+	 * WaProgramMgsrForCorrectSliceSpecificMmioReads:gen9, cnl,icl
+	 * Before any MMIO read into slice/subslice specific registers, MCR
+	 * packet control register needs to be programmed to point to any
+	 * enabled s/ss pair. Otherwise, incorrect values will be returned.
+	 * This means each subsequent MMIO read will be forwarded to an
+	 * specific s/ss combination, but this is OK since these registers
+	 * are consistent across s/ss in almost all cases. In the rare
+	 * occasions, such as INSTDONE, where this value is dependent
+	 * on s/ss combo, the read should be done with read_subslice_reg.
+	 */
+	I915_WRITE(GEN8_MCR_SELECTOR, (I915_READ(GEN8_MCR_SELECTOR) &
+		   ~(GEN8_MCR_SLICE_MASK | GEN8_MCR_SUBSLICE_MASK)) |
+		   intel_calculate_mcr_s_ss_select(dev_priv));
 
 	/* WaConextSwitchWithConcurrentTLBInvalidate:skl,bxt,kbl */
 	I915_WRITE(GEN9_CSFE_CHICKEN1_RCS, _MASKED_BIT_ENABLE(GEN9_PREEMPT_GPGPU_SYNC_SWITCH_DISABLE));

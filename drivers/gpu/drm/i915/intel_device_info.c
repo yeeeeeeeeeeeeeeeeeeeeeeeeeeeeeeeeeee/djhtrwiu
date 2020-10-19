@@ -129,6 +129,7 @@ static void gen9_sseu_info_init(struct drm_i915_private *dev_priv)
 	fuse2 = I915_READ(GEN8_FUSE2);
 	s_enable = (fuse2 & GEN8_F2_S_ENA_MASK) >> GEN8_F2_S_ENA_SHIFT;
 	ss_disable = (fuse2 & GEN9_F2_SS_DIS_MASK) >> GEN9_F2_SS_DIS_SHIFT;
+	DRM_DEBUG_DRIVER("fuse2=0x%x ss_disable=0x%x\n", fuse2, ss_disable);
 
 	info->slice_total = hweight32(s_enable);
 	/*
