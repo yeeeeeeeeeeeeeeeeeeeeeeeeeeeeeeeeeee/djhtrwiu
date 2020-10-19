@@ -69,6 +69,24 @@
       "parentUuid": "75d64a43_63687006",
       "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1881b1f_06f6851e",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-10-19T12:30:58Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we still undo the earlier init steps if this fails?",
+      "parentUuid": "3dd27549_146362b3",
+      "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
