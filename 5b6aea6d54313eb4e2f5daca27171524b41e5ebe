@@ -16,6 +16,24 @@
       "message": "Is this a typo of \"compatible\"?",
       "revId": "5b6aea6d54313eb4e2f5daca27171524b41e5ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5773efcb_1fd4fb79",
+        "filename": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet.dtsi",
+        "patchSetId": 17
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-10-20T09:22:12Z",
+      "side": 1,
+      "message": "oh right. Thanks for pointing out. I\u0027ll correct this in next patchset.\nath10k pci use the reg property to find the dts entry and the compatible string here is for readability only (I believe). https://elixir.bootlin.com/linux/v5.4/source/Documentation/devicetree/bindings/net/wireless/qcom,ath10k.txt#L9",
+      "parentUuid": "d864dba6_b245be15",
+      "revId": "5b6aea6d54313eb4e2f5daca27171524b41e5ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
