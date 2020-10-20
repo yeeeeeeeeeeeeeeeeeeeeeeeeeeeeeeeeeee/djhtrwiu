@@ -87,6 +87,24 @@
       "parentUuid": "3dd27549_146362b3",
       "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96d7f33_83002626",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-10-20T03:15:05Z",
+      "side": 1,
+      "message": "Tomasz, Thanks.\nYes, it is also a concern for me to how to handle such case.\n\nCould we confirm the crash will not happen with this change? If so, currently we cannot consider it\u0027s a failure for sub device endpoint not-found.",
+      "parentUuid": "e1881b1f_06f6851e",
+      "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
