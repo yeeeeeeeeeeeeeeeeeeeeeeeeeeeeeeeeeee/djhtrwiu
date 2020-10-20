@@ -2718,7 +2718,7 @@ xlog(__func__, 1,0,0,0,qphy->index);
 
 	writel(0x00, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG0);
 	writel(0x13, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG1);
-	writel(0x24, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG2);
+	writel(0xa4, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG2);
 	writel(0x00, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG3);
 	writel(0x0a, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG4);
 	writel(0x26, qphy->pcs + QSERDES_V3_DP_PHY_AUX_CFG5);
