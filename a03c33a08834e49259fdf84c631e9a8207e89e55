@@ -16,6 +16,23 @@
       "message": "Raul is OOO",
       "revId": "a03c33a08834e49259fdf84c631e9a8207e89e55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c1a3b4_6f81a6f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1250954
+      },
+      "writtenOn": "2020-10-20T00:51:07Z",
+      "side": 1,
+      "message": "hi reviewers,\ncould you please review this change?\nthank you!",
+      "revId": "a03c33a08834e49259fdf84c631e9a8207e89e55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
