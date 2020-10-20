@@ -51,6 +51,24 @@
       "parentUuid": "f0bfedba_139aa8d1",
       "revId": "37c806146711d0fc267644179f0cf35ba8e5c782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b5987a_792c99ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2020-10-20T22:42:56Z",
+      "side": 1,
+      "message": "I\u0027ve found I can turn the mfg domain on/off independently with just that one register, so it might be enough.",
+      "parentUuid": "ed87f942_247c518a",
+      "revId": "37c806146711d0fc267644179f0cf35ba8e5c782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
