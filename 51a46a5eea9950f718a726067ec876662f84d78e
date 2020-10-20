@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b9ad367_82ce76c1",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-10-20T10:03:44Z",
+      "side": 1,
+      "message": "Perhaps your intention was to make this return 0, so that we don\u0027t handle missing entities as error, but we still handle other errors properly?",
+      "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75d64a43_63687006",
         "filename": "drivers/media/pci/intel/ipu-isys.c",
         "patchSetId": 3
@@ -103,6 +120,24 @@
       "side": 1,
       "message": "Tomasz, Thanks.\nYes, it is also a concern for me to how to handle such case.\n\nCould we confirm the crash will not happen with this change? If so, currently we cannot consider it\u0027s a failure for sub device endpoint not-found.",
       "parentUuid": "e1881b1f_06f6851e",
+      "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2c3366_f3db6907",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-10-20T10:03:44Z",
+      "side": 1,
+      "message": "Well, the crash wouldn\u0027t happen, but we\u0027re not cleaning up properly, so there is no chance for a use after free to happen. But it isn\u0027t correct to keep the driver probed if there was an initialization error.",
+      "parentUuid": "c96d7f33_83002626",
       "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
