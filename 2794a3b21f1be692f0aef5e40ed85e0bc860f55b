@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c865be8_3b3847ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333825
+      },
+      "writtenOn": "2020-10-21T10:41:03Z",
+      "side": 1,
+      "message": "Hi Shane \u0026\u0026 Tzung-Bi\n\nPlease help to review the Patchset8.",
+      "revId": "2794a3b21f1be692f0aef5e40ed85e0bc860f55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
