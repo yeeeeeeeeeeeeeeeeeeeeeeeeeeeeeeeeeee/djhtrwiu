@@ -1184,7 +1184,10 @@ static const struct panel_desc boe_nv110wtm_n61 = {
 	},
 	.delay = {
 		.hpd_absent_delay = 200,
-		.unprepare = 500,
+	},
+	.timing_constraints = {
+		.prepare_to_enable_ms = 80,
+		.unprepare_to_prepare_ms = 500,
 	},
 	.bus_format = MEDIA_BUS_FMT_RGB888_1X24,
 	.bus_flags = DRM_BUS_FLAG_DATA_MSB_TO_LSB,
