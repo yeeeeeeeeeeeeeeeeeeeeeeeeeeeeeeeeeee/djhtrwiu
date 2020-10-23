@@ -1149,27 +1149,27 @@ static const struct panel_desc boe_nv101wxmn51 = {
 
 static const struct drm_display_mode boe_nv110wtm_n61_modes[] = {
 	{
-		.clock = 214200,
+		.clock = 207800,
 		.hdisplay = 2160,
 		.hsync_start = 2160 + 48,
 		.hsync_end = 2160 + 48 + 32,
-		.htotal = 2160 + 48 + 32 + 140,
+		.htotal = 2160 + 48 + 32 + 100,
 		.vdisplay = 1440,
 		.vsync_start = 1440 + 3,
 		.vsync_end = 1440 + 3 + 6,
-		.vtotal = 1440 + 3 + 6 + 51,
+		.vtotal = 1440 + 3 + 6 + 31,
 		.vrefresh = 60,
 	},
 	{
-		.clock = 142800,
+		.clock = 138500,
 		.hdisplay = 2160,
 		.hsync_start = 2160 + 48,
 		.hsync_end = 2160 + 48 + 32,
-		.htotal = 2160 + 48 + 32 + 140,
+		.htotal = 2160 + 48 + 32 + 100,
 		.vdisplay = 1440,
 		.vsync_start = 1440 + 3,
 		.vsync_end = 1440 + 3 + 6,
-		.vtotal = 1440 + 3 + 6 + 51,
+		.vtotal = 1440 + 3 + 6 + 31,
 		.vrefresh = 40,
 	},
 };
