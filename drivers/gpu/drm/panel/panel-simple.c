@@ -306,6 +306,9 @@ static int panel_simple_prepare(struct drm_panel *panel)
 		return err;
 	}
 
+	if (!device_property_read_u32(panel->dev, "backlight-enable-delay-ms",
+				     &delay))
+		msleep(delay);
 	gpiod_set_value_cansleep(p->enable_gpio, 1);
 
 	delay = p->desc->delay.prepare;
