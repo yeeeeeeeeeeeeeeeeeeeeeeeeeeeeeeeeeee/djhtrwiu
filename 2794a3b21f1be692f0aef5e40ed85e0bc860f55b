@@ -16,6 +16,138 @@
       "message": "Hi Shane \u0026\u0026 Tzung-Bi\n\nPlease help to review the Patchset8.",
       "revId": "2794a3b21f1be692f0aef5e40ed85e0bc860f55b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7a53a6_d85af700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-23T02:50:18Z",
+      "side": 1,
+      "message": "TODO:\n1. you need to separate the DT changes to a CHROMIUM CL\n2. you need a dt-binding document for the newly introduced property",
+      "revId": "2794a3b21f1be692f0aef5e40ed85e0bc860f55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8234fb42_ed822f45",
+        "filename": "sound/soc/codecs/mt6359.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2699,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-23T02:50:18Z",
+      "side": 1,
+      "message": "ul-delay-ms",
+      "range": {
+        "startLine": 2699,
+        "startChar": 42,
+        "endLine": 2699,
+        "endChar": 53
+      },
+      "revId": "2794a3b21f1be692f0aef5e40ed85e0bc860f55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2507b679_16a0c5c3",
+        "filename": "sound/soc/codecs/mt6359.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2700,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-23T02:50:18Z",
+      "side": 1,
+      "message": "ul_delay_ms",
+      "range": {
+        "startLine": 2700,
+        "startChar": 14,
+        "endLine": 2700,
+        "endChar": 25
+      },
+      "revId": "2794a3b21f1be692f0aef5e40ed85e0bc860f55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff81199_a397f6d3",
+        "filename": "sound/soc/codecs/mt6359.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2702,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-23T02:50:18Z",
+      "side": 1,
+      "message": "ul-delay-ms",
+      "range": {
+        "startLine": 2702,
+        "startChar": 43,
+        "endLine": 2702,
+        "endChar": 54
+      },
+      "revId": "2794a3b21f1be692f0aef5e40ed85e0bc860f55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa3f27a_1b7eb239",
+        "filename": "sound/soc/codecs/mt6359.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2704,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-23T02:50:18Z",
+      "side": 1,
+      "message": "ul_delay_ms",
+      "range": {
+        "startLine": 2704,
+        "startChar": 8,
+        "endLine": 2704,
+        "endChar": 19
+      },
+      "revId": "2794a3b21f1be692f0aef5e40ed85e0bc860f55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85611610_78ebae40",
+        "filename": "sound/soc/codecs/mt6359.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2628,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-10-23T02:50:18Z",
+      "side": 1,
+      "message": "ul_delay_ms",
+      "range": {
+        "startLine": 2628,
+        "startChar": 14,
+        "endLine": 2628,
+        "endChar": 25
+      },
+      "revId": "2794a3b21f1be692f0aef5e40ed85e0bc860f55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
