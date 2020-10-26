@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3311a9e3_bb53692c",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-26T03:42:56Z",
+      "side": 1,
+      "message": "subtle change here from in to unsigned nit. It\u0027s fine. But wondering if it belongs in a small preparatory patch.",
+      "range": {
+        "startLine": 653,
+        "startChar": 1,
+        "endLine": 653,
+        "endChar": 20
+      },
+      "revId": "237c9361428f28bfb43a483a567c5ab61d49d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1fbf473_1931848c",
         "filename": "kernel/dma/swiotlb.c",
         "patchSetId": 2
