@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a807fb8_2a8c68ec",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-10-26T03:43:23Z",
+      "side": 1,
+      "message": "*int to unsigned int",
+      "parentUuid": "3311a9e3_bb53692c",
+      "range": {
+        "startLine": 653,
+        "startChar": 1,
+        "endLine": 653,
+        "endChar": 20
+      },
+      "revId": "237c9361428f28bfb43a483a567c5ab61d49d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1fbf473_1931848c",
         "filename": "kernel/dma/swiotlb.c",
         "patchSetId": 2
