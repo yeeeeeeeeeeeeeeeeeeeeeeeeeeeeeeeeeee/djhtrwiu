@@ -140,6 +140,24 @@
       "parentUuid": "c96d7f33_83002626",
       "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa169f42_edee2aa3",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-10-27T04:23:33Z",
+      "side": 1,
+      "message": "Tomasz, whether the sub-devices registration should block the whole IPU probe?",
+      "parentUuid": "1f2c3366_f3db6907",
+      "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
