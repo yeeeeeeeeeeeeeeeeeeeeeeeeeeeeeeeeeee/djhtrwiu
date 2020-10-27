@@ -109,6 +109,24 @@
       "message": "Hi Luigi, while waiting from Nick@MTK to provide info on regs, can we merge these CLs first? If so, can you move the config CL(CHROMIUM: config..) after the driver CL(CHROMIUM: drm/img-rogue...)? Thanks",
       "revId": "37c806146711d0fc267644179f0cf35ba8e5c782",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a891d6c7_29e1f384",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2020-10-27T11:09:10Z",
+      "side": 1,
+      "message": "Hi Hsin-Yi, okay I\u0027ll swap them. Can we land this change before landing the other two? So we can see how it works independently from the ddk 1.13 uprev? If that is okay, I can re-order this series of changes. Also, do we need it on 3.18 as well? I have seen a number of bugs related on the MFG power domain on 3.18 as well",
+      "parentUuid": "2449a02c_7f15a982",
+      "revId": "37c806146711d0fc267644179f0cf35ba8e5c782",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
