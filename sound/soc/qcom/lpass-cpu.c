@@ -292,6 +292,7 @@ static int lpass_cpu_daiops_trigger(struct snd_pcm_substream *substream,
 	struct lpaif_i2sctl *i2sctl = drvdata->i2sctl;
 	unsigned int id = dai->driver->id;
 	int ret = -EINVAL;
+	unsigned int val = 0;
 
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
@@ -332,6 +333,10 @@ static int lpass_cpu_daiops_trigger(struct snd_pcm_substream *substream,
 		clk_disable(drvdata->mi2s_bit_clk[dai->driver->id]);
 		break;
 	}
+	regmap_read(drvdata->lpaif_map,
+                        LPAIF_I2SCTL_REG(drvdata->variant, dai->driver->id), &val);
+
+	dev_err(dai->dev, "%s: RTTT i2sctl reg: %X, cmd = %d, id =%d \n", __func__, val, cmd, id);
 
 	return ret;
 }

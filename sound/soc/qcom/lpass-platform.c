@@ -110,6 +110,7 @@ static int lpass_platform_pcmops_open(struct snd_soc_component *component,
 	struct regmap *map;
 	unsigned int dai_id = cpu_dai->driver->id;
 
+	component->id = dai_id;
 	data = kzalloc(sizeof(*data), GFP_KERNEL);
 	if (!data)
 		return -ENOMEM;
@@ -461,6 +462,7 @@ static int lpass_platform_pcmops_trigger(struct snd_soc_component *component,
 		id = pcm_data->dma_ch - v->wrdma_channel_start;
 	}
 
+	pr_err("%s RTTT: cmd= %d, dai_id=%d \n", __func__, cmd, dai_id);
 	switch (cmd) {
 	case SNDRV_PCM_TRIGGER_START:
 	case SNDRV_PCM_TRIGGER_RESUME:
@@ -819,6 +821,41 @@ static void lpass_platform_pcm_free(struct snd_soc_component *component,
 	}
 }
 
+int lpass_platform_pcmops_suspend(struct snd_soc_component *component)
+{
+	struct lpass_data *drvdata = snd_soc_component_get_drvdata(component);
+
+	pr_err("%s: RTTT: id = %d\n", __func__, component->id);
+
+	clk_unprepare(drvdata->mi2s_bit_clk[component->id]);
+	clk_disable_unprepare(drvdata->mi2s_osr_clk[component->id]);
+
+	return 0;
+}
+
+int lpass_platform_pcmops_resume(struct snd_soc_component *component)
+{
+	struct lpass_data *drvdata = snd_soc_component_get_drvdata(component);
+
+	int ret = -EINVAL;
+
+	pr_err("%s: RTTT: id = %d\n", __func__, component->id);
+
+	ret = clk_prepare_enable(drvdata->mi2s_osr_clk[component->id]);
+	if (ret) {
+		dev_err(component->dev, "error in enabling mi2s osr clk: %d\n", ret);
+		return ret;
+	}
+	ret = clk_prepare(drvdata->mi2s_bit_clk[component->id]);
+	if (ret) {
+		dev_err(component->dev, "error in enabling mi2s bit clk: %d\n", ret);
+		clk_disable_unprepare(drvdata->mi2s_osr_clk[component->id]);
+		return ret;
+	}
+
+	return 0;
+}
+
 static const struct snd_soc_component_driver lpass_component_driver = {
 	.name		= DRV_NAME,
 	.open		= lpass_platform_pcmops_open,
@@ -831,6 +868,8 @@ static const struct snd_soc_component_driver lpass_component_driver = {
 	.mmap		= lpass_platform_pcmops_mmap,
 	.pcm_construct	= lpass_platform_pcm_new,
 	.pcm_destruct	= lpass_platform_pcm_free,
+	.suspend = lpass_platform_pcmops_suspend,
+	.resume  = lpass_platform_pcmops_resume,
 
 };
 
