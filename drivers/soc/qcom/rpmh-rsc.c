@@ -794,6 +794,9 @@ static bool rpmh_rsc_ctrlr_is_busy(struct rsc_drv *drv)
  *
  * Return: See cpu_pm_register_notifier()
  */
+
+extern int doug;
+
 static int rpmh_rsc_cpu_pm_callback(struct notifier_block *nfb,
 				    unsigned long action, void *v)
 {
@@ -837,6 +840,15 @@ static int rpmh_rsc_cpu_pm_callback(struct notifier_block *nfb,
 	 * we release the lock we're still OK because we're no longer the last
 	 * CPU.
 	 */
+
+	if (doug) {
+		int i;
+		pr_info("Delaying for 5000");
+		for (i = 0; i < 5000; i++)
+			udelay(1000);
+		pr_info("Done for 5000");
+		doug = 0;
+	}
 	if (spin_trylock(&drv->lock)) {
 		if (rpmh_rsc_ctrlr_is_busy(drv) || rpmh_flush(&drv->client))
 			ret = NOTIFY_BAD;

@@ -86,9 +86,13 @@ static void s2idle_begin(void)
 	s2idle_state = S2IDLE_STATE_NONE;
 }
 
+int doug;
+
 static int s2idle_enter(void)
 {
 	int error = 0;
+
+	doug = 1;
 
 	trace_suspend_resume(TPS("machine_suspend"), PM_SUSPEND_TO_IDLE, true);
 
@@ -146,6 +150,7 @@ static int s2idle_loop(void)
 		pm_wakeup_clear(false);
 
 		ret = s2idle_enter();
+		pr_info("DOUG: s2idle_enter returned %d\n", ret);
 		if (ret < 0)
 			break;
 	}
