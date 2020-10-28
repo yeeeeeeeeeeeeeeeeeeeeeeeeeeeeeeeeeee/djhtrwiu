@@ -16,6 +16,24 @@
       "message": "What is this hack about?",
       "revId": "18ec8c74cc6ed1fd0e9a232e5b955ec363c6d1eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b08ac8f_7e9abb8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 72
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1298261
+      },
+      "writtenOn": "2020-10-28T03:50:11Z",
+      "side": 1,
+      "message": "for v5.4 kernel, dts interrupt changed like this\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2131650/139/arch/arm64/boot/dts/mediatek/mt8192.dtsi#1048\n\nthe 3rd parameter is IRQ_TYPE_LEVEL_HIGH , not low anymore.\n\nand we need modify this patch, or else dsi will probe fail here.",
+      "parentUuid": "2e2fd67e_410c56f4",
+      "revId": "18ec8c74cc6ed1fd0e9a232e5b955ec363c6d1eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
