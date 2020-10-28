@@ -98,6 +98,7 @@
 #include <linux/log2.h>
 
 #include <mali_kbase_config.h>
+#include <mali_kbase_dummy_job_wa.h>
 
 
 #if (KERNEL_VERSION(3, 13, 0) <= LINUX_VERSION_CODE)
@@ -623,6 +624,11 @@ static int kbase_open(struct inode *inode, struct file *filp)
 
 	if (!kbdev)
 		return -ENODEV;
+
+	/* Defer WA FW loading until the device is opened. */
+	ret = kbase_dummy_job_wa_load(kbdev);
+	if (ret)
+		goto out;
 
 	kfile = kbase_file_new(kbdev, filp);
 	if (!kfile) {

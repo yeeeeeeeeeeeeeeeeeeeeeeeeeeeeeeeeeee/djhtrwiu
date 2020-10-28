@@ -282,6 +282,10 @@ int kbase_dummy_job_wa_load(struct kbase_device *kbdev)
 	int err;
 	struct kbase_context *kctx;
 
+	/* WA firmware already loaded. */
+	if (kbdev->dummy_job_wa.ctx)
+		return 0;
+
 	if (!wa_blob_load_needed(kbdev))
 		return 0;
 
