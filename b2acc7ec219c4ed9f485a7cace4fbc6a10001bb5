@@ -16,6 +16,24 @@
       "message": "The list patch doesn\u0027t delete this line.",
       "revId": "b2acc7ec219c4ed9f485a7cace4fbc6a10001bb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd13f011_11574d2a",
+        "filename": "drivers/thermal/qcom/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1354861
+      },
+      "writtenOn": "2020-10-28T08:11:12Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "267a4dc9_89de31f6",
+      "revId": "b2acc7ec219c4ed9f485a7cace4fbc6a10001bb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
