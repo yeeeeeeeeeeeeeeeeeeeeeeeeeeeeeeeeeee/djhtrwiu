@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fe78bb_1a565288",
+        "filename": "drivers/media/i2c/ov5675.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-10-28T05:34:13Z",
+      "side": 1,
+      "message": "ret \u003d ov5675_set_ctrl_hflip(ov5675, ctrl-\u003eval);?",
+      "range": {
+        "startLine": 709,
+        "startChar": 2,
+        "endLine": 709,
+        "endChar": 43
+      },
+      "revId": "82081338970822194416b4eaec5b2524e9a6c941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ad08b7_0ba67c5e",
+        "filename": "drivers/media/i2c/ov5675.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-10-28T05:34:13Z",
+      "side": 1,
+      "message": "ret \u003d ov5675_set_ctrl_vflip(ov5675, ctrl-\u003eval);?",
+      "range": {
+        "startLine": 713,
+        "startChar": 2,
+        "endLine": 713,
+        "endChar": 43
+      },
+      "revId": "82081338970822194416b4eaec5b2524e9a6c941",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
