@@ -158,6 +158,24 @@
       "parentUuid": "1f2c3366_f3db6907",
       "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275be5d4_d1c5b162",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-10-29T14:26:02Z",
+      "side": 1,
+      "message": "I\u0027d say that:\n - if there are no sub-devices listed in the firmware data (graph), the driver could still probe fine,\n - if there are some sub-devices, but they somehow fail being initialized, the driver should fail.\n\nIt\u0027s exactly what I suggested in my comment to line 581.",
+      "parentUuid": "aa169f42_edee2aa3",
+      "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
