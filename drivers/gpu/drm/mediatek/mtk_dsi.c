@@ -447,6 +447,8 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 	u32 horizontal_sync_active_byte;
 	u32 horizontal_backporch_byte;
 	u32 horizontal_frontporch_byte;
+	u32 horizontal_front_back_byte;
+	u32 data_phy_cycles_byte;
 	u32 dsi_tmp_buf_bpp, data_phy_cycles;
 	u32 delta;
 	struct mtk_phy_timing *timing = &dsi->phy_timing;
@@ -481,23 +483,18 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 
 	delta = (dsi->mode_flags & MIPI_DSI_MODE_VIDEO_BURST) ? 18 : 12;
 
-	if ((vm->hfront_porch * dsi_tmp_buf_bpp + horizontal_backporch_byte) >
-	    data_phy_cycles * dsi->lanes + delta) {
-		horizontal_frontporch_byte =
-			vm->hfront_porch * dsi_tmp_buf_bpp -
-			(data_phy_cycles * dsi->lanes + delta) *
-			vm->hfront_porch /
-			(vm->hfront_porch + vm->hback_porch);
+	horizontal_frontporch_byte = vm->hfront_porch * dsi_tmp_buf_bpp;
+	horizontal_front_back_byte = horizontal_frontporch_byte + horizontal_backporch_byte;
+	data_phy_cycles_byte = data_phy_cycles * dsi->lanes + delta;
 
-		horizontal_backporch_byte =
-			horizontal_backporch_byte -
-			(data_phy_cycles * dsi->lanes + delta) *
-			vm->hback_porch /
-			(vm->hfront_porch + vm->hback_porch);
+	if (horizontal_front_back_byte > data_phy_cycles_byte) {
+		horizontal_frontporch_byte -= data_phy_cycles_byte *
+			horizontal_frontporch_byte / horizontal_front_back_byte;
+
+		horizontal_backporch_byte -= data_phy_cycles_byte *
+			horizontal_backporch_byte / horizontal_front_back_byte;
 	} else {
 		DRM_WARN("HFP + HBP less than d-phy, FPS will under 60Hz\n");
-		horizontal_frontporch_byte = vm->hfront_porch *
-					     dsi_tmp_buf_bpp;
 	}
 
 	writel(horizontal_sync_active_byte, dsi->regs + DSI_HSA_WC);
