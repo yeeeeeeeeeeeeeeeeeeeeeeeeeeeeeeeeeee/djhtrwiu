@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a28c94_a7da00d9",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-10-29T06:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc4cd1ce_41966675",
+      "range": {
+        "startLine": 479,
+        "startChar": 5,
+        "endLine": 479,
+        "endChar": 27
+      },
+      "revId": "237c9361428f28bfb43a483a567c5ab61d49d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f4d5af5_fa9821fc",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-26T03:40:06Z",
       "side": 1,
       "message": "I know this is just copy-pasted code, but I don\u0027t think this is very common coding style, I\u0027d just remove it as most of this function protected by that spinlock so the confusion is less likely.",
+      "range": {
+        "startLine": 569,
+        "startChar": 0,
+        "endLine": 569,
+        "endChar": 2
+      },
+      "revId": "237c9361428f28bfb43a483a567c5ab61d49d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "225b5ea2_a3bec397",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-10-29T06:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f4d5af5_fa9821fc",
       "range": {
         "startLine": 569,
         "startChar": 0,
@@ -111,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bfebbef_07357fe2",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-10-29T06:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a807fb8_2a8c68ec",
+      "range": {
+        "startLine": 653,
+        "startChar": 1,
+        "endLine": 653,
+        "endChar": 20
+      },
+      "revId": "237c9361428f28bfb43a483a567c5ab61d49d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1fbf473_1931848c",
@@ -124,6 +196,24 @@
       "writtenOn": "2020-10-26T03:40:06Z",
       "side": 1,
       "message": "{} in the else branch please (since the if branch has them).",
+      "revId": "237c9361428f28bfb43a483a567c5ab61d49d95d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17073c39_0c5749bb",
+        "filename": "kernel/dma/swiotlb.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-10-29T06:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1fbf473_1931848c",
       "revId": "237c9361428f28bfb43a483a567c5ab61d49d95d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
