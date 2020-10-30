@@ -176,6 +176,24 @@
       "parentUuid": "aa169f42_edee2aa3",
       "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e144f4_c57b7fa6",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-10-30T04:09:27Z",
+      "side": 1,
+      "message": "I see, I had some misunderstanding about your comment on Line 581, thanks.",
+      "parentUuid": "275be5d4_d1c5b162",
+      "revId": "51a46a5eea9950f718a726067ec876662f84d78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
