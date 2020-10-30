@@ -16,6 +16,24 @@
       "message": "hm, dunno what happened with the diff, supposedly I only updated the indentation in the Makefile ...",
       "revId": "5a228d5b4924ec6f6760f493703ad608b023091b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6803fbb_3e016b0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-30T16:43:53Z",
+      "side": 1,
+      "message": "I reverted the patch and re-applied it again with fromupstream.py, there are no differences.",
+      "parentUuid": "9ae0bbc4_a987f949",
+      "revId": "5a228d5b4924ec6f6760f493703ad608b023091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
