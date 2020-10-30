@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae0bbc4_a987f949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-10-30T16:09:12Z",
+      "side": 1,
+      "message": "hm, dunno what happened with the diff, supposedly I only updated the indentation in the Makefile ...",
+      "revId": "5a228d5b4924ec6f6760f493703ad608b023091b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
