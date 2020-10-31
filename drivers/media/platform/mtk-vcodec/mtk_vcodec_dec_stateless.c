@@ -55,6 +55,11 @@ static const struct mtk_stateless_control mtk_stateless_controls[] = {
 		.type = V4L2_CTRL_TYPE_VP9_FRAME_DECODE_PARAMS,
 		.codec_type = V4L2_PIX_FMT_VP9_FRAME,
 	},
+	{
+		.id = V4L2_CID_MPEG_VIDEO_VP8_FRAME_HEADER,
+		.type = V4L2_CTRL_TYPE_VP8_FRAME_HEADER,
+		.codec_type = V4L2_PIX_FMT_VP8_FRAME,
+	},
 };
 
 #define NUM_CTRLS ARRAY_SIZE(mtk_stateless_controls)
@@ -71,6 +76,11 @@ static const struct mtk_video_fmt mtk_video_formats[] = {
 		.num_planes = 1,
 	},
 	{
+		.fourcc = V4L2_PIX_FMT_VP8_FRAME,
+		.type = MTK_FMT_DEC,
+		.num_planes = 1,
+	},
+	{
 		.fourcc = V4L2_PIX_FMT_NV12,
 		.type = MTK_FMT_FRAME,
 		.num_planes = 1,
@@ -79,7 +89,7 @@ static const struct mtk_video_fmt mtk_video_formats[] = {
 
 #define NUM_FORMATS ARRAY_SIZE(mtk_video_formats)
 #define DEFAULT_OUT_FMT_IDX    0
-#define DEFAULT_CAP_FMT_IDX    2
+#define DEFAULT_CAP_FMT_IDX    3
 
 static const struct mtk_codec_framesizes mtk_vdec_framesizes[] = {
 	{
@@ -89,6 +99,11 @@ static const struct mtk_codec_framesizes mtk_vdec_framesizes[] = {
 	},
 	{
 		.fourcc	= V4L2_PIX_FMT_VP9_FRAME,
+		.stepwise = {  MTK_VDEC_MIN_W, MTK_VDEC_MAX_W, 16,
+				MTK_VDEC_MIN_H, MTK_VDEC_MAX_H, 16 },
+	},
+	{
+		.fourcc	= V4L2_PIX_FMT_VP8_FRAME,
 		.stepwise = {  MTK_VDEC_MIN_W, MTK_VDEC_MAX_W, 16,
 				MTK_VDEC_MIN_H, MTK_VDEC_MAX_H, 16 },
 	},
@@ -433,6 +448,19 @@ static int mtk_vcodec_dec_ctrls_setup(struct mtk_vcodec_ctx *ctx)
 			V4L2_MPEG_VIDEO_VP9_PROFILE_0);
 	if (ctx->ctrl_hdl.error) {
 		mtk_v4l2_err("Adding VP9 profile control failed %d",
+				ctx->ctrl_hdl.error);
+		return ctx->ctrl_hdl.error;
+	}
+
+	/* register VP8 profile ctrl */
+	v4l2_ctrl_new_std_menu(&ctx->ctrl_hdl,
+			&mtk_vcodec_dec_ctrl_ops,
+			V4L2_CID_MPEG_VIDEO_VP8_PROFILE,
+			V4L2_MPEG_VIDEO_VP8_PROFILE_3,
+			0,
+			V4L2_MPEG_VIDEO_VP8_PROFILE_0);
+	if (ctx->ctrl_hdl.error) {
+		mtk_v4l2_err("Adding VP8 profile control failed %d",
 				ctx->ctrl_hdl.error);
 		return ctx->ctrl_hdl.error;
 	}
