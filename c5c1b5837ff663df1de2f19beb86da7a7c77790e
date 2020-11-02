@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019b1d50_257b936b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339295
+      },
+      "writtenOn": "2020-11-02T22:44:48Z",
+      "side": 1,
+      "message": "Associated BUG is missing M-XX and/or Merge-Approved Hotlist: Bug should have Merge Approval before it can be submitted.\n\nTo get TPM approval add M-XX and Merge-Requested Hotlists on the bug.\n\n\nPlease refer to “CL reviews, Cherrypick and Branch Maintenance” section in Zork Care and Feeding Document to read more.\n(https://docs.google.com/document/d/1s8ki2tmazpYPEY83BUrIz6MUmROk640E82I2Xq1W8yU/edit#heading\u003dh.ef1874mvjbha)\n",
+      "revId": "c5c1b5837ff663df1de2f19beb86da7a7c77790e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
