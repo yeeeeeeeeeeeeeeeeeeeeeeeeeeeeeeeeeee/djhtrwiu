@@ -2874,6 +2874,9 @@ static int rt5682_suspend(struct snd_soc_component *component)
 
 	regcache_cache_only(rt5682->regmap, true);
 	regcache_mark_dirty(rt5682->regmap);
+
+	rt5682_reset(rt5682);
+
 	return 0;
 }
 
