@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "65904b1f_9a171533",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-11-02T07:01:56Z",
+      "side": 1,
+      "message": "https://elixir.bootlin.com/linux/latest/source/drivers/tty/serial/8250/8250_mtk.c#L322",
+      "parentUuid": "5ace3ec0_2313eb5e",
+      "range": {
+        "startLine": 13,
+        "startChar": 38,
+        "endLine": 14,
+        "endChar": 50
+      },
+      "revId": "d8ccf8c5005458cbece8686ae2f92bc49ceff1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "706e7ae4_b87fba2f",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-11-02T07:00:04Z",
       "side": 1,
       "message": "TBH I\u0027m not sure to understand but I think you can just upstream and see what maintainers say.",
+      "revId": "d8ccf8c5005458cbece8686ae2f92bc49ceff1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0d52dd_44d51fb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2020-11-02T07:01:56Z",
+      "side": 1,
+      "message": "okay",
+      "parentUuid": "706e7ae4_b87fba2f",
       "revId": "d8ccf8c5005458cbece8686ae2f92bc49ceff1cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
