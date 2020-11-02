@@ -33,6 +33,24 @@
       "message": "Is it safe to call this even if v4l2_async_notifier_register() wasn\u0027t called before, i.e. in the case where there are no subdevs?",
       "revId": "d6d843f1ede9401028ad92f1478addddeb4e7986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c36650_ede91e8a",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-11-02T03:06:27Z",
+      "side": 1,
+      "message": "I see that in v4l2_async_notifier_unregister() will check the notifier and notifier-\u003ev4l2_dev and just return for such case.\n\tif (!notifier || (!notifier-\u003ev4l2_dev \u0026\u0026 !notifier-\u003esd))\n\t\treturn;",
+      "parentUuid": "d1b33465_88f59627",
+      "revId": "d6d843f1ede9401028ad92f1478addddeb4e7986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
