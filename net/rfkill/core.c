@@ -21,6 +21,7 @@
 #include <linux/poll.h>
 #include <linux/fs.h>
 #include <linux/slab.h>
+#include <linux/delay.h>
 
 #include "rfkill.h"
 
@@ -1079,9 +1080,11 @@ void rfkill_unregister(struct rfkill *rfkill)
 	cancel_work_sync(&rfkill->uevent_work);
 	cancel_work_sync(&rfkill->sync_work);
 
+	msleep(5000);
 	rfkill->registered = false;
 
 	device_del(&rfkill->dev);
+	msleep(3000);
 
 	mutex_lock(&rfkill_global_mutex);
 	rfkill_send_events(rfkill, RFKILL_OP_DEL);

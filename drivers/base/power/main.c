@@ -18,6 +18,7 @@
 #define pr_fmt(fmt) "PM: " fmt
 
 #include <linux/device.h>
+#include <linux/delay.h>
 #include <linux/export.h>
 #include <linux/mutex.h>
 #include <linux/pm.h>
@@ -977,6 +978,9 @@ static int device_resume(struct device *dev, pm_message_t state, bool async)
 
 	if (!dpm_wait_for_superior(dev, async))
 		goto Complete;
+
+	if (strncmp("rfkill", dev_name(dev), 6) == 0 && strcmp("rfkill0", dev_name(dev)) != 0)
+		msleep(5000);
 
 	dpm_watchdog_set(&wd, dev);
 	device_lock(dev);

@@ -388,6 +388,7 @@ void hci_uart_unregister_device(struct hci_uart *hu)
 	if (test_bit(HCI_UART_REGISTERED, &hu->flags))
 		hci_unregister_dev(hdev);
 	hci_free_dev(hdev);
+	msleep(5000);
 
 	cancel_work_sync(&hu->write_work);
 
