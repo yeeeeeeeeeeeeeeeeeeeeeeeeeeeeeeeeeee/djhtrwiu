@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ace3ec0_2313eb5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-02T07:00:04Z",
+      "side": 1,
+      "message": "where?",
+      "range": {
+        "startLine": 13,
+        "startChar": 38,
+        "endLine": 14,
+        "endChar": 50
+      },
+      "revId": "d8ccf8c5005458cbece8686ae2f92bc49ceff1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706e7ae4_b87fba2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-02T07:00:04Z",
+      "side": 1,
+      "message": "TBH I\u0027m not sure to understand but I think you can just upstream and see what maintainers say.",
+      "revId": "d8ccf8c5005458cbece8686ae2f92bc49ceff1cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
