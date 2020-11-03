@@ -87,6 +87,24 @@
       "parentUuid": "a6a4e58a_6f7fe260",
       "revId": "c43367211764166d8924133bdc478165e54298e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5aca38_b00484b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-11-03T08:43:00Z",
+      "side": 1,
+      "message": "Usually you can use `git log --oneline Documentation/devicetree/bindings/sound/google,sc7180-trogdor.yaml` to see what prefix has been used in history.",
+      "parentUuid": "8b1f996c_e276c675",
+      "revId": "c43367211764166d8924133bdc478165e54298e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
