@@ -16,6 +16,24 @@
       "message": "Luigi, can you please apply this change to the IMG repository, so it is part of future releases. This block would need to be modified anyway when porting forward to a newer kernel version, since the min/max_freq fields don\u0027t exist anymore.",
       "revId": "b1b5665b308091ba0eb8964d702f320d36f13a8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7594229_992027fb",
+        "filename": "drivers/gpu/drm/img-rogue/1.10/pvr_dvfs_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1188659
+      },
+      "writtenOn": "2020-11-03T09:46:38Z",
+      "side": 0,
+      "message": "I\u0027ll have a look - thanks for the fix!",
+      "parentUuid": "d20204ab_e1b171bd",
+      "revId": "b1b5665b308091ba0eb8964d702f320d36f13a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
