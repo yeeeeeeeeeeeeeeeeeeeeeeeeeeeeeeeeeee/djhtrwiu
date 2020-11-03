@@ -51,6 +51,24 @@
       "parentUuid": "99be75eb_cfc7e29d",
       "revId": "c43367211764166d8924133bdc478165e54298e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a4e58a_6f7fe260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-11-03T08:25:52Z",
+      "side": 1,
+      "message": "E.g.\n\nASoC: google: dt-bindings: add new compatible for sc7180-coachz",
+      "parentUuid": "4dc3c58a_290b36c6",
+      "revId": "c43367211764166d8924133bdc478165e54298e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
