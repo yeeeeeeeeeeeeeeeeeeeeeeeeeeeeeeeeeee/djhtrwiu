@@ -16,6 +16,23 @@
       "message": "Dear all \nplease help me review ,then i can make patch",
       "revId": "c43367211764166d8924133bdc478165e54298e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99be75eb_cfc7e29d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2020-11-03T08:08:26Z",
+      "side": 1,
+      "message": "I am mostly okay with the change.  But I am not specifically familiar to DT-binding (yaml).\n\nI guess you need to have better patch title before sending to upstream.",
+      "revId": "c43367211764166d8924133bdc478165e54298e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
