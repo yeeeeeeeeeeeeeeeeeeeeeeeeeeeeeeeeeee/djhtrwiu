@@ -33,6 +33,24 @@
       "message": "Please file a new bug for this series.  This will help is in dealing with merges (deciding whether we should merge this series, requesting, a merge, etc).",
       "revId": "ae0a3862b624088f5cad96ab4411bdc4c9df216a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3edeef9b_0c9f0044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413538
+      },
+      "writtenOn": "2020-11-04T17:37:54Z",
+      "side": 1,
+      "message": "Sure, I will create a new bug for this. Would it be better to create separate bugs for each IPA patch series going forward?",
+      "parentUuid": "6d608c01_6b8ff691",
+      "revId": "ae0a3862b624088f5cad96ab4411bdc4c9df216a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
