@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5201e5dc_4ab84078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-04T21:10:46Z",
+      "side": 1,
+      "message": "Thanks!  That other bug was getting unwieldly.",
+      "revId": "7fda2e799a9872328602a0b21c3e7e3efb7b0ea5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
