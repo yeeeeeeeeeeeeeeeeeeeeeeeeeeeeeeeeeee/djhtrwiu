@@ -16,6 +16,24 @@
       "message": "Associated BUG is missing M-XX and/or Merge-Approved Hotlist: Bug should have Merge Approval before it can be submitted.\n\nTo get TPM approval add M-XX and Merge-Requested Hotlists on the bug.\n\n\nPlease refer to “CL reviews, Cherrypick and Branch Maintenance” section in Zork Care and Feeding Document to read more.\n(https://docs.google.com/document/d/1s8ki2tmazpYPEY83BUrIz6MUmROk640E82I2Xq1W8yU/edit#heading\u003dh.ef1874mvjbha)\n",
       "revId": "c5c1b5837ff663df1de2f19beb86da7a7c77790e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76be3ca6_dfa1ab7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455808
+      },
+      "writtenOn": "2020-11-04T00:34:06Z",
+      "side": 1,
+      "message": "Hi Bhanu,\nI can\u0027t add the M86xx/Merge-Requested Hotlists on that bug,could you help on this?",
+      "parentUuid": "019b1d50_257b936b",
+      "revId": "c5c1b5837ff663df1de2f19beb86da7a7c77790e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
