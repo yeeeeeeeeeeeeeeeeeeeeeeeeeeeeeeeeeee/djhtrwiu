@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8787659b_d752b18b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111649
+      },
+      "writtenOn": "2020-11-04T16:34:07Z",
+      "side": 1,
+      "message": "Verified PM QoS by compiling, pushing the kernel to a delbin, and running the TEST\u003d lines. \n\nmake ARCH\u003darm allmodconfig \u0026\u0026 ARCH\u003darm CROSS_COMPILE\u003darm-linux-gnueabi- make -j$(nproc) all\nmake ARCH\u003darm64 allmodconfig \u0026\u0026 ARCH\u003darm64 CROSS_COMPILE\u003daarch64-linux-gnu- make -j$(nproc) all\nmake ARCH\u003dx86_64 allmodconfig \u0026\u0026 ARCH\u003dx86_64 make -j$(nproc) all\n",
+      "revId": "eec8322d258f04b7f3f81652325a96e930fcf0bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
