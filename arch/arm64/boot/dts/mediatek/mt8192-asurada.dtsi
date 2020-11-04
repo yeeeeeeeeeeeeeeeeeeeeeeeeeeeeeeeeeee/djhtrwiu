@@ -373,7 +373,7 @@
 };
 
 &mmc1 {
-	status = "okay";
+	status = "disabled";
 	pinctrl-names = "default", "state_uhs";
 	pinctrl-0 = <&mmc1_pins_default>;
 	pinctrl-1 = <&mmc1_pins_uhs>;
@@ -384,7 +384,6 @@
 	sd-uhs-sdr104;
 	cd-gpios = <&pio 17 GPIO_ACTIVE_LOW>;
 	vmmc-supply = <&mt6360_ldo5_reg>;
-	vqmmc-supply = <&mt6360_ldo3_reg>;
 	no-mmc;
 	no-sdio;
 	assigned-clocks = <&topckgen CLK_TOP_MSDC30_1_SEL>;
@@ -1291,13 +1290,6 @@
 			compatible = "google,extcon-usbc-cros-ec";
 			google,usb-port-id = <0>;
 			#extcon-cells = <0>;
-		};
-
-		mt6360_ldo3_reg: regulator@0 {
-			compatible = "google,cros-ec-regulator";
-			regulator-min-microvolt = <1800000>;
-			regulator-max-microvolt = <3300000>;
-			reg = <0>;
 		};
 
 		mt6360_ldo5_reg: regulator@1 {
