@@ -15,3 +15,20 @@
 &panel {
 	compatible = "starry,QFH032011_53G";
 };
+
+&i2c0 {
+	status = "okay";
+
+	touchscreen1: touchscreen@5D {
+		compatible = "hid-over-i2c";
+		reg = <0x5D>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&open_touch>;
+
+		interrupt-parent = <&pio>;
+		interrupts = <155 IRQ_TYPE_EDGE_FALLING>;
+
+		post-power-on-delay-ms = <10>;
+		hid-descr-addr = <0x0001>;
+	};
+};
