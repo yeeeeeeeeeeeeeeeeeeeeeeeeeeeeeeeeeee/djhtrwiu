@@ -51,6 +51,24 @@
       "parentUuid": "6d608c01_6b8ff691",
       "revId": "ae0a3862b624088f5cad96ab4411bdc4c9df216a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86eb01c_6cd84575",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-11-04T21:11:18Z",
+      "side": 1,
+      "message": "\u003e Sure, I will create a new bug for this. Would it be better to create separate bugs for each IPA patch series going forward?\n\nYes, in general.  Ideally the bug should talk about what the problems were that are being addressed.",
+      "parentUuid": "3edeef9b_0c9f0044",
+      "revId": "ae0a3862b624088f5cad96ab4411bdc4c9df216a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
