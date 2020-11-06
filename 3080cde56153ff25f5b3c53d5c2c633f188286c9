@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c296f5e0_1d2e2f37",
+        "filename": "drivers/regulator/core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5731,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-11-06T01:21:40Z",
+      "side": 1,
+      "message": "This kind of conflicts with the comment above:\n\"If we can\u0027t read the status assume it\u0027s on.\"\n\nSo maybe adding a comment is warranted?\n\nI\u0027ll let you take it upstream from here, see what they say.",
+      "revId": "3080cde56153ff25f5b3c53d5c2c633f188286c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
