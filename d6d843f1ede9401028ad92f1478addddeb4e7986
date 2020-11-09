@@ -51,6 +51,24 @@
       "parentUuid": "d1b33465_88f59627",
       "revId": "d6d843f1ede9401028ad92f1478addddeb4e7986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b0f83e_ef22cd55",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-11-09T04:16:37Z",
+      "side": 1,
+      "message": "Tomasz and Sergey, thanks for your review.\nDo you any more comments? I am trying to land it into next squash patch soon as it is related 2 bugs.",
+      "parentUuid": "27c36650_ede91e8a",
+      "revId": "d6d843f1ede9401028ad92f1478addddeb4e7986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
