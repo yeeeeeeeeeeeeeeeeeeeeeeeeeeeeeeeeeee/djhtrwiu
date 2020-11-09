@@ -4812,6 +4812,8 @@ static int ath10k_start(struct ieee80211_hw *hw)
 
 	ath10k_spectral_start(ar);
 	ath10k_thermal_set_throttling(ar);
+	/* ANI is enabled by default in target */
+	ar->ani_enabled = true;
 
 	mutex_unlock(&ar->conf_mutex);
 	return 0;

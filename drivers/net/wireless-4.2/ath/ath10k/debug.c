@@ -3055,6 +3055,105 @@ static const struct file_operations fops_ps_state_enable = {
 	.llseek = default_llseek,
 };
 
+#define ATH10K_ANI_CAP_SHIFT	16
+#define ATH10K_ANI_CAP_MASK	0x80000000
+#define ATH10K_ANI_LEVEL_MAX	9
+#define ATH10K_ANI_LEVEL_AUTO	255
+
+static ssize_t ath10k_write_ani_level(struct file *file,
+				      const char __user *user_buf,
+				      size_t count, loff_t *ppos)
+{
+	struct ath10k *ar = file->private_data;
+	char buf[32] = {0};
+	ssize_t rc;
+	u32 cap_enable, ofdm_param = 0, cck_param = 0;
+	u32 ofdm_level, cck_level;
+	int ret;
+
+	rc = simple_write_to_buffer(buf, sizeof(buf) - 1,
+				    ppos, user_buf, count);
+	if (rc < 0)
+		return rc;
+
+	buf[*ppos - 1] = '\0';
+
+	ret = sscanf(buf, "%u %u %u", &cap_enable, &ofdm_level, &cck_level);
+
+	if (ret != 3)
+		return -EINVAL;
+
+	mutex_lock(&ar->conf_mutex);
+
+	if (ar->state != ATH10K_STATE_ON &&
+	    ar->state != ATH10K_STATE_RESTARTED) {
+		ret = -ENETDOWN;
+		goto exit;
+	}
+
+	if (!(ar->phy_capability & WHAL_WLAN_11G_CAPABILITY)) {
+		if (ofdm_level > ATH10K_ANI_LEVEL_MAX &&
+		    ofdm_level != ATH10K_ANI_LEVEL_AUTO) {
+			ret = -EINVAL;
+			goto exit;
+		}
+
+		ofdm_param = ar->wmi.pdev_param->ani_ofdm_level;
+		if (cck_level <= ATH10K_ANI_LEVEL_MAX) {
+			ret = -EINVAL;
+			goto exit;
+		}
+	} else {
+		if (cck_level <= ATH10K_ANI_LEVEL_MAX ||
+		    cck_level == ATH10K_ANI_LEVEL_AUTO)
+			cck_param = ar->wmi.pdev_param->ani_cck_level;
+
+		if (ofdm_level <= ATH10K_ANI_LEVEL_MAX ||
+		    ofdm_level == ATH10K_ANI_LEVEL_AUTO)
+			ofdm_param = ar->wmi.pdev_param->ani_ofdm_level;
+	}
+
+	if (cap_enable) {
+		if (ofdm_level <= ATH10K_ANI_LEVEL_MAX) {
+			ofdm_level <<= ATH10K_ANI_CAP_SHIFT;
+			ofdm_level |= ATH10K_ANI_CAP_MASK;
+		}
+		if (cck_level <= ATH10K_ANI_LEVEL_MAX) {
+			cck_level <<= ATH10K_ANI_CAP_SHIFT;
+			cck_level |= ATH10K_ANI_CAP_MASK;
+		}
+	}
+
+	if (ofdm_param) {
+		ret = ath10k_wmi_pdev_set_param(ar, ofdm_param, ofdm_level);
+		if (ret) {
+			ath10k_warn(ar, "failed to set ANI level :%d\n", ret);
+			goto exit;
+		}
+	}
+
+	if (cck_param) {
+		ret = ath10k_wmi_pdev_set_param(ar, cck_param, cck_level);
+		if (ret) {
+			ath10k_warn(ar, "failed to set ANI level :%d\n", ret);
+			goto exit;
+		}
+	}
+
+	ret = count;
+
+exit:
+	mutex_unlock(&ar->conf_mutex);
+	return ret;
+}
+
+static const struct file_operations fops_ani_level = {
+	.write = ath10k_write_ani_level,
+	.open = simple_open,
+	.owner = THIS_MODULE,
+	.llseek = default_llseek,
+};
+
 static int ath10k_debug_tpc_stats_final_request(struct ath10k *ar)
 {
 	int ret;
@@ -3736,6 +3835,9 @@ int ath10k_debug_register(struct ath10k *ar)
 	debugfs_create_file("adjacent_wlan_interfrc", S_IRUGO | S_IWUSR,
 			    ar->debug.debugfs_phy, ar,
 			    &fops_adjacent_wlan_interfrc);
+
+	debugfs_create_file("ani_level", 0600, ar->debug.debugfs_phy, ar,
+			    &fops_ani_level);
 
 	debugfs_create_file("ps_state_enable", S_IRUSR | S_IWUSR,
 			    ar->debug.debugfs_phy, ar, &fops_ps_state_enable);
