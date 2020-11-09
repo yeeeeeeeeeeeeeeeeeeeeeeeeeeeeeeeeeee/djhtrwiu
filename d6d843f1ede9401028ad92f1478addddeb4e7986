@@ -123,6 +123,24 @@
       "parentUuid": "b11537fd_b89a0a42",
       "revId": "d6d843f1ede9401028ad92f1478addddeb4e7986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bb33ec_d97a41f0",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2020-11-09T06:14:59Z",
+      "side": 1,
+      "message": "Yes, you are right. I mean update the IPU6 CL. My internal patches are ready, let me talk with Tian Shu when he plan to release next.",
+      "parentUuid": "9c6f7a9b_02d31167",
+      "revId": "d6d843f1ede9401028ad92f1478addddeb4e7986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
