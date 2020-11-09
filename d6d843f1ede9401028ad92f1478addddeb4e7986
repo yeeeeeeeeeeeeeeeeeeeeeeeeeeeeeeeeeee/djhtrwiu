@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e21edf84_bd5d1589",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-11-09T04:46:03Z",
+      "side": 1,
+      "message": "Tomasz, I don\u0027t see .num_subdevs member in struct v4l2_async_notifier",
+      "parentUuid": "aa2f4b57_9c6ef3cb",
+      "revId": "d6d843f1ede9401028ad92f1478addddeb4e7986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1b33465_88f59627",
         "filename": "drivers/media/pci/intel/ipu-isys.c",
         "patchSetId": 5
