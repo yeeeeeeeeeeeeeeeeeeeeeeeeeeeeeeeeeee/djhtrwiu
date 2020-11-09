@@ -105,6 +105,24 @@
       "parentUuid": "d8b0f83e_ef22cd55",
       "revId": "d6d843f1ede9401028ad92f1478addddeb4e7986",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6f7a9b_02d31167",
+        "filename": "drivers/media/pci/intel/ipu-isys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-11-09T05:54:57Z",
+      "side": 1,
+      "message": "Bingbu, I think the next time we can skip squash updates, since we are heading toward the merge and squash patches (overlay volteer and overlay dedede) are about to get removed.\n\nCL 2519687 and CL 2519688. So only the IPU6 CL needs to be updated.\n\nDo you have any estimates when you\u0027ll update IPU6 code?",
+      "parentUuid": "b11537fd_b89a0a42",
+      "revId": "d6d843f1ede9401028ad92f1478addddeb4e7986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
