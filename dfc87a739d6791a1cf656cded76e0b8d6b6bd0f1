@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "31ca46c5_adc493b4",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "The kill the sideband patch is being reverted and re-introduced in this set: crosreview.com/2333024\n\nI think this patch will land before that set lands, so we\u0027ll just have to make sure we don\u0027t drop this patch on the floor when re-introducing kill the sideband.",
       "revId": "dfc87a739d6791a1cf656cded76e0b8d6b6bd0f1",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "6832459e_d28d4fa9",
         "filename": "/PATCHSET_LEVEL",
@@ -31,8 +32,24 @@
       "side": 1,
       "message": "I\u0027ll hold this back for now per comments.",
       "revId": "dfc87a739d6791a1cf656cded76e0b8d6b6bd0f1",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e66129c_2a69ce3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269501
+      },
+      "writtenOn": "2020-11-11T04:02:27Z",
+      "side": 1,
+      "message": "Pinging back, as I am unclear what Sean meant in an earlier comment.\n\nAre we free to commit this, now that the other patch has landed?\nOr do we still need to wait for something else to land?",
+      "revId": "dfc87a739d6791a1cf656cded76e0b8d6b6bd0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
