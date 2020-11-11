@@ -16,6 +16,23 @@
       "message": "Cherry-picking advertising pause/resume to 4.14, PTAL.",
       "revId": "237a6378b4d086b179a68c195e314793179b54a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a9a259_0b5f2920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2020-11-11T21:30:06Z",
+      "side": 1,
+      "message": "Thanks for the quick review!",
+      "revId": "237a6378b4d086b179a68c195e314793179b54a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
