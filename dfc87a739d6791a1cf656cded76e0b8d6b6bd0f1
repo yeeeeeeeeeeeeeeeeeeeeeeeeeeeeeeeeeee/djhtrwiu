@@ -50,6 +50,24 @@
       "message": "Pinging back, as I am unclear what Sean meant in an earlier comment.\n\nAre we free to commit this, now that the other patch has landed?\nOr do we still need to wait for something else to land?",
       "revId": "dfc87a739d6791a1cf656cded76e0b8d6b6bd0f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045d9bb7_29c97639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2020-11-11T16:14:39Z",
+      "side": 1,
+      "message": "It\u0027s already landed as part of the other set:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2390581/4",
+      "parentUuid": "4e66129c_2a69ce3b",
+      "revId": "dfc87a739d6791a1cf656cded76e0b8d6b6bd0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
