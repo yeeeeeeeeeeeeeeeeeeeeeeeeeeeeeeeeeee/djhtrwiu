@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55f6f08_80d78047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2020-11-12T17:25:05Z",
+      "side": 1,
+      "message": "Thanks for the patches Casey. Please feel free to V+1 and CQ+2 whenever you\u0027re ready.",
+      "revId": "b154368f1f85bcb0979aad369ad3c610d9cd617b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
