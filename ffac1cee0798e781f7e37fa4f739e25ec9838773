@@ -16,6 +16,24 @@
       "message": "Has this config been normalized? You can ensure that is the case by running the following (note: the below is only an example, please modify it according to your requirements):\n\ncat \u003c\u003cEND | tee -a \\\n\tchromeos/config/x86_64/chromeos-intel-pineview.flavour.config \\\n\tchromeos/config/x86_64/chromiumos-x86_64.flavour.config \\\nCONFIG_OF\u003dn\nCONFIG_EXTCON\u003dn\nCONFIG_EXTCON_TCSS_CROS_EC\u003dn\nEND\n./chromeos/scripts/kernelconfig olddefconfig\n\nAlso, please add the normalization invocation to your commit message.\n\nThanks!",
       "revId": "ffac1cee0798e781f7e37fa4f739e25ec9838773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f236111_4b38c469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294768
+      },
+      "writtenOn": "2020-11-17T03:54:14Z",
+      "side": 1,
+      "message": "Thanks for the reminder.\nI have run the \"./chromeos/scripts/kernelconfig olddefconfig\" and updated commit message as well.",
+      "parentUuid": "98399810_bbdb8209",
+      "revId": "ffac1cee0798e781f7e37fa4f739e25ec9838773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
