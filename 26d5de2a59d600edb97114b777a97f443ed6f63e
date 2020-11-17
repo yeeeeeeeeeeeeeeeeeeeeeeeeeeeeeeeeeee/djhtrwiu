@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde603ea_0940f60a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-11-17T15:40:13Z",
+      "side": 1,
+      "message": "can you provide a little bit more insight into why the fclk adjustment fixed this and how it was related to the battery mode? I assume we didn\u0027t have a high enough clk frequency to support 4k when we were on battery mode?\n\nWhy is 2% sufficient here? Is the SMU setting to the next higher clock frequency, or is it just 2%?\n\nWould we need a larger adjustment for a 5k display?",
+      "revId": "26d5de2a59d600edb97114b777a97f443ed6f63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
