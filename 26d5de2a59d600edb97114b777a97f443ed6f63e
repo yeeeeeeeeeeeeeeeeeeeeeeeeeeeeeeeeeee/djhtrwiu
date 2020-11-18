@@ -34,6 +34,24 @@
       "parentUuid": "fde603ea_0940f60a",
       "revId": "26d5de2a59d600edb97114b777a97f443ed6f63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8050c85c_c643f813",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1380689
+      },
+      "writtenOn": "2020-11-18T22:42:18Z",
+      "side": 1,
+      "message": "To the last point of larger adjustment for a 5k display - I was thinking if someone connected an external display (5k) while on battery... Is this something that we need to consider fixing at a lower priority?\n\nexample display. Wish I had it.\nhttps://www.amazon.com/LG-27MD5KL-B-Ultrafine-Display-Thunderbolt/dp/B082BK7ZGK/ref\u003dsr_1_8?dchild\u003d1\u0026keywords\u003d5k+display\u0026qid\u003d1605717390\u0026sr\u003d8-8",
+      "parentUuid": "7282d19b_7a37ca02",
+      "revId": "26d5de2a59d600edb97114b777a97f443ed6f63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
