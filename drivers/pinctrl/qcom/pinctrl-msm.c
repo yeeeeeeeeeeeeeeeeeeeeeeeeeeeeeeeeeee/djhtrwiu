@@ -166,6 +166,7 @@ static int msm_pinmux_set_mux(struct pinctrl_dev *pctldev,
 	const struct msm_pingroup *g;
 	unsigned long flags;
 	u32 val, mask;
+	u32 oldval;
 	int i;
 
 	g = &pctrl->soc->groups[group];
@@ -180,13 +181,33 @@ static int msm_pinmux_set_mux(struct pinctrl_dev *pctldev,
 		return -EINVAL;
 
 	raw_spin_lock_irqsave(&pctrl->lock, flags);
-
-	val = msm_readl_ctl(pctrl, g);
+	oldval = val = msm_readl_ctl(pctrl, g);
 	val &= ~mask;
 	val |= i << g->mux_bit;
 	msm_writel_ctl(val, pctrl, g);
-
 	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+
+	/*
+	 * If we weren't in GPIO mode and switched to GPIO, clear any irqs.
+	 * Note that this assumes that mux function 0 is GPIO because, as
+	 * per comments in msm_pinmux_request_gpio(), it always is.
+	 */
+	if ((oldval & mask) && i == 0) {
+		struct gpio_chip *gc = &pctrl->chip;
+		int irq = irq_find_mapping(gc->irq.domain, group);
+		struct irq_data *d = irq_get_irq_data(irq);
+
+		if (d) {
+			if (d->parent_data)
+				irq_chip_set_parent_state(d, IRQCHIP_STATE_PENDING, 0);
+
+			raw_spin_lock_irqsave(&pctrl->lock, flags);
+			val = msm_readl_intr_status(pctrl, g);
+			val &= ~BIT(g->intr_status_bit);
+			msm_writel_intr_status(val, pctrl, g);
+			raw_spin_unlock_irqrestore(&pctrl->lock, flags);
+		}
+	}
 
 	return 0;
 }
@@ -753,7 +774,7 @@ static void msm_gpio_irq_mask(struct irq_data *d)
 	raw_spin_unlock_irqrestore(&pctrl->lock, flags);
 }
 
-static void msm_gpio_irq_clear_unmask(struct irq_data *d, bool status_clear)
+static void msm_gpio_irq_unmask(struct irq_data *d)
 {
 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
 	struct msm_pinctrl *pctrl = gpiochip_get_data(gc);
@@ -771,17 +792,6 @@ static void msm_gpio_irq_clear_unmask(struct irq_data *d, bool status_clear)
 
 	raw_spin_lock_irqsave(&pctrl->lock, flags);
 
-	if (status_clear) {
-		/*
-		 * clear the interrupt status bit before unmask to avoid
-		 * any erroneous interrupts that would have got latched
-		 * when the interrupt is not in use.
-		 */
-		val = msm_readl_intr_status(pctrl, g);
-		val &= ~BIT(g->intr_status_bit);
-		msm_writel_intr_status(val, pctrl, g);
-	}
-
 	val = msm_readl_intr_cfg(pctrl, g);
 	val |= BIT(g->intr_raw_status_bit);
 	val |= BIT(g->intr_enable_bit);
@@ -794,21 +804,10 @@ static void msm_gpio_irq_clear_unmask(struct irq_data *d, bool status_clear)
 
 static void msm_gpio_irq_enable(struct irq_data *d)
 {
-	/*
-	 * Clear the interrupt that may be pending before we enable
-	 * the line.
-	 * This is especially a problem with the GPIOs routed to the
-	 * PDC. These GPIOs are direct-connect interrupts to the GIC.
-	 * Disabling the interrupt line at the PDC does not prevent
-	 * the interrupt from being latched at the GIC. The state at
-	 * GIC needs to be cleared before enabling.
-	 */
-	if (d->parent_data) {
-		irq_chip_set_parent_state(d, IRQCHIP_STATE_PENDING, 0);
+	if (d->parent_data)
 		irq_chip_enable_parent(d);
-	}
 
-	msm_gpio_irq_clear_unmask(d, true);
+	msm_gpio_irq_unmask(d);
 }
 
 static void msm_gpio_irq_disable(struct irq_data *d)
@@ -821,11 +820,6 @@ static void msm_gpio_irq_disable(struct irq_data *d)
 
 	if (!test_bit(d->hwirq, pctrl->skip_wake_irqs))
 		msm_gpio_irq_mask(d);
-}
-
-static void msm_gpio_irq_unmask(struct irq_data *d)
-{
-	msm_gpio_irq_clear_unmask(d, false);
 }
 
 /**
