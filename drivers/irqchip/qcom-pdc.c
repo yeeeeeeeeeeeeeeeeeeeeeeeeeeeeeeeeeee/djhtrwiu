@@ -159,6 +159,8 @@ static int qcom_pdc_gic_set_type(struct irq_data *d, unsigned int type)
 {
 	int pin_out = d->hwirq;
 	enum pdc_irq_config_bits pdc_type;
+	enum pdc_irq_config_bits old_pdc_type;
+	int ret;
 
 	if (pin_out == GPIO_NO_WAKE_IRQ)
 		return 0;
@@ -187,9 +189,43 @@ static int qcom_pdc_gic_set_type(struct irq_data *d, unsigned int type)
 		return -EINVAL;
 	}
 
+	old_pdc_type = pdc_reg_read(IRQ_i_CFG, pin_out);
 	pdc_reg_write(IRQ_i_CFG, pin_out, pdc_type);
 
-	return irq_chip_set_type_parent(d, type);
+	ret = irq_chip_set_type_parent(d, type);
+
+	/*
+	 * When we change types from falling to rising or rising to falling
+	 * then PDC can give a phantom interrupt.  Clear it.  Specifically
+	 * the phantom shows up if a line is already high and we change from
+	 * falling to rising or if a line is already low and we change from
+	 * rising to falling.
+	 *
+	 * Doing this works because we have IRQCHIP_SET_TYPE_MASKED so the
+	 * interrupt will be cleared before the rest of the system sees it.
+	 *
+	 * NOTE: it is possible that this could cause problems for a client
+	 * with very specific needs, but there's not much we can do with this
+	 * hardware.  As an example, let's say the interrupt signal is
+	 * currently high and the client is looking for falling edges.  The
+	 * client now changes to look for rising edges.  The client could
+	 * possibly expect that if the line has a short pulse low (and back
+	 * high) that it would always be detected.  Specifically no matter
+	 * when the pulse happened, it should either have tripped the (old)
+	 * falling edge trigger or the (new) rising edge trigger.  We will
+	 * simply not trip it.  We could narrow down the race a bit by polling
+	 * our parent before changing types, but no matter what we do there
+	 * will still be a period of time where we can't tell the difference
+	 * between a real transition (or more than one transition) and the
+	 * phantom.
+	 */
+	if ((old_pdc_type == PDC_EDGE_FALLING && pdc_type == PDC_EDGE_RISING) ||
+	    (old_pdc_type == PDC_EDGE_RISING && pdc_type == PDC_EDGE_FALLING)) {
+		irq_chip_set_parent_state(d, IRQCHIP_STATE_PENDING, 0);
+	}
+
+
+	return ret;
 }
 
 static struct irq_chip qcom_pdc_gic_chip = {
