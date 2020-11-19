@@ -16,6 +16,24 @@
       "message": "Evan/Justin - we need to cherry-pick this change to R87 branch.",
       "revId": "fca0030b124993032818283eaf32a64f1ba25a04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1060d405_4a6621fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115020
+      },
+      "writtenOn": "2020-11-19T00:37:33Z",
+      "side": 1,
+      "message": "that happened here:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2547634",
+      "parentUuid": "bc3536fc_a0c2bbf9",
+      "revId": "fca0030b124993032818283eaf32a64f1ba25a04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
