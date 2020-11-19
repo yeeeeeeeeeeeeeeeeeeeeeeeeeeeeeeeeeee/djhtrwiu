@@ -52,6 +52,24 @@
       "parentUuid": "7282d19b_7a37ca02",
       "revId": "26d5de2a59d600edb97114b777a97f443ed6f63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5021e7bf_17ffdd81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1178407
+      },
+      "writtenOn": "2020-11-19T04:19:49Z",
+      "side": 1,
+      "message": "Sorry I was not clear. This applies to local display only not for external display.",
+      "parentUuid": "8050c85c_c643f813",
+      "revId": "26d5de2a59d600edb97114b777a97f443ed6f63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
