@@ -126,7 +126,6 @@ static ssize_t
 drivers_allowlist_lockdown_store(struct bus_type *bus, const char *buf,
 				 size_t count)
 {
-	int ret = 0;
 	bool lockdown;
 	struct pci_dev *dev = NULL;
 
@@ -136,13 +135,11 @@ drivers_allowlist_lockdown_store(struct bus_type *bus, const char *buf,
 	down_write(&lockdown_sem);
 
 	if (lockdown == drivers_allowlist_lockdown) {
-		pr_err("%s: PID:%d [%.20s]: writing same val (%u) again?\n",
-		       __func__, current->pid, current->comm, lockdown);
-		ret = -EINVAL;
+		pr_warn("%s: PID:%d [%.20s]: writing same val (%u) again?\n",
+			__func__, current->pid, current->comm, lockdown);
 		goto out;
 	}
 
-	ret = count;
 	if (lockdown) {
 		/* Lock the drivers */
 		drivers_allowlist_lockdown = true;
@@ -159,10 +156,10 @@ drivers_allowlist_lockdown_store(struct bus_type *bus, const char *buf,
 		if (dev->untrusted && !device_attach(&dev->dev))
 			pci_dbg(dev, "No driver\n");
 	}
-	return ret;
+	return count;
 out:
 	up_write(&lockdown_sem);
-	return ret;
+	return count;
 }
 static BUS_ATTR_RW(drivers_allowlist_lockdown);
 
