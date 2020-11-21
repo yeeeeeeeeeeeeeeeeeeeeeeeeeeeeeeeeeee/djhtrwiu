@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afadd435_e7a67c02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2020-11-21T05:21:04Z",
+      "side": 1,
+      "message": "crostini again\n\n``` * ERROR: chromeos-base/tast-local-tests-crosint-0.0.1-r4146::chromeos-partner failed (test phase):```",
+      "revId": "7f60396ef69af85f0dd672ad749978498f47cd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
