@@ -85,6 +85,7 @@ static const struct mfd_cell cros_ec_sensorhub_cells[] = {
 static const struct mfd_cell cros_usbpd_charger_cells[] = {
 	{ .name = "cros-usbpd-charger", },
 	{ .name = "cros-usbpd-logger", },
+	{ .name = "cros-pchg", },
 };
 
 static const struct mfd_cell cros_usbpd_notify_cells[] = {

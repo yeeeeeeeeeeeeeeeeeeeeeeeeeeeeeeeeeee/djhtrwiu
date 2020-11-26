@@ -667,6 +667,15 @@ config CHARGER_CROS_USBPD
 	  what is connected to USB PD ports from the EC and converts
 	  that into power_supply properties.
 
+config CHARGER_CROS_PCHG
+	tristate "ChromeOS EC based peripheral charger"
+	default n
+	help
+	  Say Y here to enable ChromeOS EC based peripheral charger
+	  driver. This driver gets various bits of information about
+	  what is connected to peripheral charge ports from the EC
+	  and converts that into power_supply properties.
+
 config CHARGER_SC2731
 	tristate "Spreadtrum SC2731 charger driver"
 	depends on MFD_SC27XX_PMIC || COMPILE_TEST
