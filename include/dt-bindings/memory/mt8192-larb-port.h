@@ -18,6 +18,11 @@
  * domain 3: CCU0: larb13 - port9/10.
  * domain 4: CCU1: larb14 - port4/5.
  *
+ * APUSYS is a new iommu HW.
+ * domain 0: APU CODE: fake larb22, port0.
+ * domain 1: APU DATA: fake larb22, port1.
+ * domain 2: APU VLM: fake larb22, port2.
+ *
  * larb3/6/8/10/12/15 is null.
  */
 
@@ -235,5 +240,11 @@
 #define M4U_PORT_L20_IPE_FDVT_WRB		MTK_M4U_DOM_ID(2, 20, 3)
 #define M4U_PORT_L20_IPE_RSC_RDMA0		MTK_M4U_DOM_ID(2, 20, 4)
 #define M4U_PORT_L20_IPE_RSC_WDMA		MTK_M4U_DOM_ID(2, 20, 5)
+
+
+/* fake larb22 */
+#define M4U_PORT_L22_APU_DATA			MTK_M4U_DOM_ID(0, 22, 0)
+#define M4U_PORT_L22_APU_VLM			MTK_M4U_DOM_ID(1, 22, 0)
+#define M4U_PORT_L22_APU_VPU			MTK_M4U_DOM_ID(2, 22, 0)
 
 #endif

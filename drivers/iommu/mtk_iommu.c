@@ -159,6 +159,7 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data);
 #define MTK_IOMMU_4GB_MODE_REMAP_BASE	 0x140000000UL
 
 static LIST_HEAD(m4ulist);	/* List all the M4U HWs */
+static LIST_HEAD(apulist);
 
 #define for_each_m4u(data, head)  list_for_each_entry(data, head, list)
 
@@ -179,6 +180,13 @@ static const struct mtk_iommu_iova_region mt8192_multi_dom[] = {
 	{ .iova_base = 0x240000000ULL,	.size = 0x4000000},	/* CCU0 */
 	{ .iova_base = 0x244000000ULL,	.size = 0x4000000},	/* CCU1 */
 	#endif
+};
+
+static const struct mtk_iommu_iova_region mt8192_multi_dom_apu[] = {
+	{ .iova_base = 0x0,		.size = SZ_4G},		/* APU DATA */
+	{ .iova_base = 0x4000000ULL,	.size = 0x4000000},	/* APU VLM */
+	{ .iova_base = 0x10000000ULL,	.size = 0x10000000},	/* APU VPU */
+	/* { .iova_base = 0x70000000ULL, .size = 0x12600000},	APU REG */
 };
 
 static struct mtk_iommu_data *tmp_domain_alloc_data; /* Only for domain_alloc */
@@ -323,6 +331,9 @@ static void mtk_iommu_config(struct mtk_iommu_data *data,
 	struct iommu_fwspec *fwspec = dev_iommu_fwspec_get(dev);
 	const struct mtk_iommu_iova_region *region;
 	int i;
+
+	if (data->plat_data->is_apu)
+		return;
 
 	for (i = 0; i < fwspec->num_ids; ++i) {
 		larbid = MTK_M4U_TO_LARB(fwspec->ids[i]);
@@ -533,13 +544,15 @@ static struct iommu_device *mtk_iommu_probe_device(struct device *dev)
 
 	data = dev_iommu_priv_get(dev);
 
-	/* Link the consumer device with the smi-larb device(supplier) */
-	larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
-	larbdev = data->larb_imu[larbid].dev;
-	link = device_link_add(dev, larbdev,
-			       DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
-	if (!link)
-		dev_err(dev, "Unable to link %s\n", dev_name(larbdev));
+	if (!data->plat_data->is_apu) {
+		/* Link the consumer device with the smi-larb device(supplier)*/
+		larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
+		larbdev = data->larb_imu[larbid].dev;
+		link = device_link_add(dev, larbdev,
+				DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
+		if (!link)
+			dev_err(dev, "Unable to link %s\n", dev_name(larbdev));
+	}
 	return &data->iommu;
 }
 
@@ -554,9 +567,12 @@ static void mtk_iommu_release_device(struct device *dev)
 		return;
 
 	data = dev_iommu_priv_get(dev);
-	larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
-	larbdev = data->larb_imu[larbid].dev;
-	device_link_remove(dev, larbdev);
+
+	if (!data->plat_data->is_apu) {
+		larbid = MTK_M4U_TO_LARB(fwspec->ids[0]);
+		larbdev = data->larb_imu[larbid].dev;
+		device_link_remove(dev, larbdev);
+	}
 
 	iommu_fwspec_free(dev);
 }
@@ -728,7 +744,8 @@ static int mtk_iommu_hw_init(const struct mtk_iommu_data *data)
 		regval = 0;
 	} else {
 		regval = readl_relaxed(data->base + REG_MMU_MISC_CTRL);
-		regval &= ~F_MMU_STANDARD_AXI_MODE_MASK;
+		if (!data->plat_data->is_apu)
+			regval &= ~F_MMU_STANDARD_AXI_MODE_MASK;
 		if (MTK_IOMMU_HAS_FLAG(data->plat_data, OUT_ORDER_WR_EN))
 			regval &= ~F_MMU_IN_ORDER_WR_EN_MASK;
 	}
@@ -793,6 +810,37 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 			return PTR_ERR(data->bclk);
 	}
 
+	if (data->plat_data->is_apu) {
+		struct device_node *apupower_node;
+		struct platform_device *apudev;
+		struct device_link *link;
+
+		apupower_node = of_find_compatible_node(
+					NULL, NULL, "mediatek,apusys_power");
+		if (!apupower_node) {
+			dev_warn(dev, "Can't find apu power node!\n");
+			return -EINVAL;
+		}
+
+		if (!of_device_is_available(apupower_node)) {
+			of_node_put(apupower_node);
+			goto skip_smi;
+		}
+
+		apudev = of_find_device_by_node(apupower_node);
+		if (!apudev) {
+			of_node_put(apupower_node);
+			return -EPROBE_DEFER;
+		}
+		link = device_link_add(&apudev->dev, dev,
+				       DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
+		if (!link)
+			dev_err(dev, "Unable link %s.\n", apudev->name);
+
+		of_node_put(apupower_node);
+		goto skip_smi;
+	}
+
 	larb_nr = of_count_phandle_with_args(dev->of_node,
 					     "mediatek,larbs", NULL);
 	if (larb_nr < 0)
@@ -842,17 +890,21 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		}
 	}
 
+skip_smi:
 	if (dev->pm_domain) {
 		struct device_link *link;
 
 		pm_runtime_enable(dev);
 
-		link = device_link_add(data->smicomm_dev, dev,
-				       DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
-		if (!link) {
-			dev_err(dev, "Unable link %s.\n", dev_name(data->smicomm_dev));
-			pm_runtime_disable(dev);
-			return -EINVAL;
+		if (data->smicomm_dev) {
+			link = device_link_add(data->smicomm_dev, dev,
+					DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
+			if (!link) {
+				dev_err(dev, "Unable link %s.\n",
+					dev_name(data->smicomm_dev));
+				pm_runtime_disable(dev);
+				return -EINVAL;
+			}
 		}
 	}
 
@@ -876,6 +928,8 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 	if (!iommu_present(&platform_bus_type))
 		bus_set_iommu(&platform_bus_type, &mtk_iommu_ops);
 
+	if (data->plat_data->is_apu)
+		return 0;
 	return component_master_add_with_match(dev, &mtk_iommu_com_ops, match);
 out:
 	if (dev->pm_domain) {
@@ -1025,12 +1079,24 @@ static const struct mtk_iommu_plat_data mt8192_data = {
 			   {0, 14, 16}, {0, 13, 18, 17}},
 };
 
+static const struct mtk_iommu_plat_data mt8192_data_apu = {
+	.m4u_plat       = M4U_MT8192,
+	.flags          = HAS_BCLK,
+	.is_apu         = true,
+	.hw_list        = &apulist,
+	.inv_sel_reg    = REG_MMU_INV_SEL_GEN2,
+	.iova_region    = mt8192_multi_dom_apu,
+	.iova_region_nr = ARRAY_SIZE(mt8192_multi_dom_apu),
+	.larbid_remap   = {{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}},
+};
+
 static const struct of_device_id mtk_iommu_of_ids[] = {
 	{ .compatible = "mediatek,mt2712-m4u", .data = &mt2712_data},
 	{ .compatible = "mediatek,mt6779-m4u", .data = &mt6779_data},
 	{ .compatible = "mediatek,mt8173-m4u", .data = &mt8173_data},
 	{ .compatible = "mediatek,mt8183-m4u", .data = &mt8183_data},
 	{ .compatible = "mediatek,mt8192-m4u", .data = &mt8192_data},
+	{ .compatible = "mediatek,mt8192-iommu-apu", .data = &mt8192_data_apu},
 	{}
 };
 
