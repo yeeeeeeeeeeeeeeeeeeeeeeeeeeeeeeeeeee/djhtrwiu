@@ -1414,6 +1414,7 @@ static void ieee80211_setup_sdata(struct ieee80211_sub_if_data *sdata,
 			  ieee80211_request_smps_ap_work);
 		sdata->vif.bss_conf.bssid = sdata->vif.addr;
 		sdata->u.ap.req_smps = IEEE80211_SMPS_OFF;
+		sdata->vif.bmiss_threshold = IEEE80211_MESH_BMIIS_THOLD;
 		break;
 	case NL80211_IFTYPE_P2P_CLIENT:
 		type = NL80211_IFTYPE_STATION;
@@ -1435,6 +1436,7 @@ static void ieee80211_setup_sdata(struct ieee80211_sub_if_data *sdata,
 	case NL80211_IFTYPE_MESH_POINT:
 		if (ieee80211_vif_is_mesh(&sdata->vif))
 			ieee80211_mesh_init_sdata(sdata);
+		sdata->vif.bmiss_threshold = IEEE80211_MESH_BMIIS_THOLD;
 		break;
 	case NL80211_IFTYPE_MONITOR:
 		sdata->dev->type = ARPHRD_IEEE80211_RADIOTAP;

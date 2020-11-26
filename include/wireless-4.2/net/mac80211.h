@@ -1420,6 +1420,7 @@ struct ieee80211_vif {
 #ifdef CONFIG_MAC80211_DEBUGFS
 	struct dentry *debugfs_dir;
 #endif
+	u8 bmiss_threshold;
 
 	/* must be last */
 	u8 drv_priv[0] __aligned(sizeof(void *));
@@ -1975,6 +1976,12 @@ enum ieee80211_hw_flags {
 	NUM_IEEE80211_HW_FLAGS
 };
 
+enum ieee80211_dbg_mask {
+	IEEE80211_HW_DBG_BMISS_LOG = 0x00000001,
+	IEEE80211_HW_DBG_DRIVER_LOG = 0x00000002,
+	IEEE80211_HW_MAX_DBG_MASK = 0x00000004,
+};
+
 /**
  * struct ieee80211_hw - hardware information and state
  *
@@ -2106,6 +2113,7 @@ struct ieee80211_hw {
 	u32 rx_clear_count;
 	u32 cycle_count;
 	u8 medium_busy;
+	u32 dbg_mask;
 };
 
 static inline bool _ieee80211_hw_check(struct ieee80211_hw *hw,

@@ -305,6 +305,7 @@ struct ieee80211_fast_tx {
  */
 struct mesh_sta {
 	struct timer_list plink_timer;
+	struct sta_info *link_sta;
 
 	s64 t_offset;
 	s64 t_offset_setpoint;
@@ -328,6 +329,10 @@ struct mesh_sta {
 	u32 fail_cnt;
 	u32 tx_fail_cnt[MAX_TX_FAIL_CNT];
 	u8 tx_fail_log;
+
+	struct timer_list bmiss_timer;
+	u32 bmiss_count;
+	u32 beacon_int;
 
 	/* moving percentage of failed MSDUs */
 	struct ewma fail_avg;
