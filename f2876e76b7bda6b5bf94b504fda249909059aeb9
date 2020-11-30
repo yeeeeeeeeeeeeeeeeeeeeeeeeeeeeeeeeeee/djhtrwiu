@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c24e74_5896b062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-30T17:22:58Z",
+      "side": 1,
+      "message": "Hi Vidya, \nCan you fix the issue SeanBot is complaining about? Pro tip, if you use ~/trunk/src/platform/dev/contrib/fromupstream.py inside the chroot, this all gets added automatically for you.",
+      "revId": "f2876e76b7bda6b5bf94b504fda249909059aeb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
