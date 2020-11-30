@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d9a23a_b4ca1739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2020-11-30T22:13:01Z",
+      "side": 1,
+      "message": "Hooray for getting rid of this spammy print!\n\nGot both patches of the series at: https://lore.kernel.org/lkml/20201112121157.19784-1-elder@linaro.org/",
+      "revId": "d8aabf4a89c680425fca72d04cfa13c9ae58bdc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
