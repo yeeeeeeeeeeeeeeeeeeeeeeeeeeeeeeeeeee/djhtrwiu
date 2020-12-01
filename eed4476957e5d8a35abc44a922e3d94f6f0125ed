@@ -67,6 +67,24 @@
       "message": "approved by TPM",
       "revId": "eed4476957e5d8a35abc44a922e3d94f6f0125ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdac95c4_4b470827",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2020-12-01T11:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14371578_351ba700",
+      "revId": "eed4476957e5d8a35abc44a922e3d94f6f0125ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
