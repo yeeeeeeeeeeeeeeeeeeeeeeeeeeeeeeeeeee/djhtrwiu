@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8f0e0d3_ea3e0048",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-02T07:03:51Z",
+      "side": 1,
+      "message": "Also, I think we end up with 2 copies of the driver, so it\u0027s just because of luck that the correct one is selected?\n\n[    2.449251] Error: Driver \u0027mtk-svs\u0027 is already registered, aborting...\n[    2.449258] [mtk_svs] svs platform driver register failed: -16",
+      "parentUuid": "21e786ad_46bbd1f4",
+      "revId": "714c2e932980969090c84a732e6350c18d4e7c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef4af712_f3f8173d",
         "filename": "drivers/soc/mediatek/mtk-svs.c",
         "patchSetId": 7
