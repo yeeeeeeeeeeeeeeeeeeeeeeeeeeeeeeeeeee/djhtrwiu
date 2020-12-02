@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e786ad_46bbd1f4",
+        "filename": "drivers/soc/mediatek/Kconfig",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2020-12-02T06:27:00Z",
+      "side": 1,
+      "message": "This conflict with MTK_SVS in drivers/power/avs/Kconfig .",
+      "revId": "714c2e932980969090c84a732e6350c18d4e7c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
