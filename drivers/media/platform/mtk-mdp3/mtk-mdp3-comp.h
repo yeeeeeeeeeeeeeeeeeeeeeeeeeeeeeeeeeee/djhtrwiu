@@ -118,6 +118,8 @@ struct mdp_comp {
 	enum mdp_comp_id		id;
 	u32				alias_id;
 	const struct mdp_comp_ops	*ops;
+	atomic_t			*power_ref_cnt;
+	atomic_t			*clk_ref_cnt[2];
 };
 
 struct mdp_comp_ctx {

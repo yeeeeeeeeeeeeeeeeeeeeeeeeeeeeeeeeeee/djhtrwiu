@@ -10,6 +10,7 @@
 #include <linux/pm_runtime.h>
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
+#include "mtk-mdp3-debug.h"
 #include "mtk-mdp3-regs.h"
 
 #include "mdp-platform.h"
@@ -1038,6 +1039,9 @@ static int mdp_comp_get_id(struct device *dev, struct device_node *node,
 void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 {
 	int i, err;
+#ifdef MDP_DEBUG
+	u32 check_cg;
+#endif
 
 	if (comp->comp_dev) {
 		err = pm_runtime_get_sync(comp->comp_dev);
@@ -1045,16 +1049,37 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 			dev_err(dev,
 				"Failed to get larb, err %d. type:%d id:%d\n",
 				err, comp->type, comp->id);
+#ifdef MDP_DEBUG
+		else
+			atomic_inc(comp->power_ref_cnt);
+#endif
 	}
 
 	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
 		if (IS_ERR(comp->clks[i]))
 			break;
 		err = clk_prepare_enable(comp->clks[i]);
-		if (err)
+		if (err) {
 			dev_err(dev,
 				"Failed to enable clock %d, err %d. type:%d id:%d\n",
 				i, err, comp->type, comp->id);
+#ifdef MDP_DEBUG
+		} else {
+			atomic_inc(comp->clk_ref_cnt[i]);
+			if (comp->id == MDP_COMP_WROT0) {
+				check_cg = mdp_check_mmsys_cg(comp->id);
+				WARN(check_cg,
+				     "%s:comp:%d clock is not enabled\n",
+				     __func__, comp->id);
+				if (check_cg) {
+					dev_err(dev,
+					"clk_ref_cnt=%d, power_ref_cnt=%d\n",
+					atomic_read(comp->clk_ref_cnt[i]),
+					atomic_read(comp->power_ref_cnt));
+				}
+			}
+#endif
+		}
 	}
 }
 
@@ -1066,10 +1091,17 @@ void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp)
 		if (IS_ERR(comp->clks[i]))
 			break;
 		clk_disable_unprepare(comp->clks[i]);
+#ifdef MDP_DEBUG
+		atomic_dec(comp->clk_ref_cnt[i]);
+#endif
 	}
 
-	if (comp->comp_dev)
+	if (comp->comp_dev) {
 		pm_runtime_put(comp->comp_dev);
+#ifdef MDP_DEBUG
+		atomic_dec(comp->power_ref_cnt);
+#endif
+	}
 }
 
 static int mdp_get_subsys_id(struct device *dev, struct device_node *node,
@@ -1166,6 +1198,15 @@ static int mdp_comp_init(struct device *dev, struct mdp_dev *mdp,
 	comp->id = id;
 	comp->alias_id = mdp_comp_matches[id].alias_id;
 	comp->ops = mdp_comp_ops[comp->type];
+#ifdef MDP_DEBUG
+	for (i = 0; i < ARRAY_SIZE(comp->clk_ref_cnt); i++) {
+		comp->clk_ref_cnt[i] = devm_kzalloc(dev,
+						sizeof(*comp->clk_ref_cnt[i]),
+						GFP_KERNEL);
+	}
+	comp->power_ref_cnt = devm_kzalloc(dev, sizeof(*comp->power_ref_cnt),
+					   GFP_KERNEL);
+#endif
 
 	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
 		comp->clks[i] = of_clk_get(node, i);

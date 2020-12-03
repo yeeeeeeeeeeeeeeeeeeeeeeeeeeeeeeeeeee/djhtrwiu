@@ -225,6 +225,11 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 {
 	struct mdp_dev *mdp = dev_get_drvdata(dev);
 	int ret;
+#ifdef MDP_DEBUG
+	struct mdp_comp *comp;
+	int i, id, clk_ref_count;
+#endif
+
 
 	atomic_set(&mdp->suspended, 1);
 
@@ -239,6 +244,21 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 			return -EBUSY;
 		}
 	}
+#ifdef MDP_DEBUG
+	for (id = 0; id < MDP_MAX_COMP_COUNT; id++) {
+		if (!mdp->comp[id])
+			continue;
+
+		comp = mdp->comp[id];
+		for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
+			if (IS_ERR(comp->clks[i]))
+				break;
+			clk_ref_count = atomic_read(comp->clk_ref_cnt[i]);
+			WARN(clk_ref_count, "%s:comp:%d clk_ref_count=%d\n",
+			     __func__, comp->id, clk_ref_count);
+		}
+	}
+#endif
 
 	return 0;
 }

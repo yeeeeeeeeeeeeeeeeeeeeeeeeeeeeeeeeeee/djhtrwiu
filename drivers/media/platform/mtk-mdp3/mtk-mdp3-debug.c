@@ -355,6 +355,24 @@ static void mdp_dump_mmsys_config(void)
 	}
 }
 
+uint32_t mdp_check_mmsys_cg(enum mdp_comp_id comp_id)
+{
+	uint32_t value;
+	uint32_t comp_cg_mask = 0;
+
+	switch (comp_id) {
+	case MDP_COMP_WROT0:
+		comp_cg_mask = 1 << 17;
+		break;
+	default:
+		return 0;
+	}
+
+	value = MDP_REG_GET32(MMSYS_CONFIG_BASE + 0x100);
+
+	return value & comp_cg_mask;
+}
+
 static const char *mdp_get_rdma_state(uint32_t state)
 {
 	switch (state) {

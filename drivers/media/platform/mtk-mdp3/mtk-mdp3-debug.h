@@ -33,6 +33,7 @@ void mdp_debug_init(struct platform_device *pDevice);
 void mdp_debug_deinit(void);
 struct mdp_func_struct *mdp_get_func(void);
 int32_t mdp_dump_info(uint64_t comp_flag, int log_level);
+uint32_t mdp_check_mmsys_cg(enum mdp_comp_id comp_id);
 
 
 #endif  /* __MTK_MDP3_DEBUG_H__ */
