@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72189f6e_e5d90222",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T03:10:32Z",
+      "side": 1,
+      "message": "Maybe Tomasz has one?",
+      "parentUuid": "93d2d2c2_6c4a4e26",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "1d2f5eba1d42fbe132cb8a2ca9257bae0dd1ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba9c4740_df6668eb",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
         "patchSetId": 1
@@ -179,6 +203,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c5c1c5d_f513835f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T03:10:32Z",
+      "side": 1,
+      "message": "I think we can drop a bunch of pinconfs that set to gpio function because when a gpio is requested it should be put into that mode now. I don\u0027t really care to do a hog so I\u0027ll just leave it as is.",
+      "parentUuid": "07175f52_3462be38",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "1d2f5eba1d42fbe132cb8a2ca9257bae0dd1ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "328c6669_c3ecd79c",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
         "patchSetId": 1
@@ -247,6 +295,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "643ffc46_dadc2696",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T03:10:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62bd99ae_59862d13",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 4
+      },
+      "revId": "1d2f5eba1d42fbe132cb8a2ca9257bae0dd1ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de32de35_646127af",
@@ -260,6 +332,30 @@
       "writtenOn": "2020-12-03T17:34:51Z",
       "side": 1,
       "message": "Comment about why",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 4
+      },
+      "revId": "1d2f5eba1d42fbe132cb8a2ca9257bae0dd1ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5437f2d_04cdc15d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T03:10:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de32de35_646127af",
       "range": {
         "startLine": 124,
         "startChar": 0,
