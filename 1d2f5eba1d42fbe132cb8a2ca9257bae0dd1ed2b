@@ -41,6 +41,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee290135_eef16a75",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T00:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba9c4740_df6668eb",
+      "revId": "1d2f5eba1d42fbe132cb8a2ca9257bae0dd1ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9abdd74_dd384285",
@@ -54,6 +72,30 @@
       "writtenOn": "2020-12-03T17:34:51Z",
       "side": 1,
       "message": "Worth giving it the extra names too since it doesn\u0027t hurt?\n\n  pp1800_ec:\n  pp1800_sensors:\n\nThis is also common to all trogdor devices, so should it go in the main trogdor dtsi file?  I guess we don\u0027t reference it for anything there, but it still sorta belongs there.",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "1d2f5eba1d42fbe132cb8a2ca9257bae0dd1ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fc32df1_29f69368",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T00:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9abdd74_dd384285",
       "range": {
         "startLine": 17,
         "startChar": 1,
@@ -89,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a1a4bb1_86208bd0",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T00:34:50Z",
+      "side": 1,
+      "message": "Sorry should have marked this as WIP. I was hoping that the pinctrl config wasn\u0027t needed at all actually. Or maybe we can move it to be a hog?",
+      "parentUuid": "4502af5b_05190247",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "1d2f5eba1d42fbe132cb8a2ca9257bae0dd1ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "328c6669_c3ecd79c",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
         "patchSetId": 1
@@ -100,6 +166,30 @@
       "writtenOn": "2020-12-03T17:34:51Z",
       "side": 1,
       "message": "Do I have old schematics?  I don\u0027t see this on 11/21 ones...",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "1d2f5eba1d42fbe132cb8a2ca9257bae0dd1ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eaafe93_a9393a65",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-04T00:34:50Z",
+      "side": 1,
+      "message": "It\u0027s a copy/paste mistake!",
+      "parentUuid": "328c6669_c3ecd79c",
       "range": {
         "startLine": 66,
         "startChar": 0,
