@@ -1363,6 +1363,8 @@
 		efuse: efuse@11c10000 {
 			compatible = "mediatek,efuse";
 			reg = <0 0x11c10000 0 0x1000>;
+			#address-cells = <1>;
+			#size-cells = <1>;
 
 			lvts_e_data1: data1 {
 				reg = <0x1C0 0x58>;
