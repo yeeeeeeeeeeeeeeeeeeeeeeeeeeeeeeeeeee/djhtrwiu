@@ -100,7 +100,7 @@ static int cbas_ec_notify(struct notifier_block *nb,
 	if (ec->event_data.event_type == EC_MKBP_EVENT_SWITCH) {
 		base_present = cbas_parse_base_state(
 					&ec->event_data.data.switches);
-		dev_dbg(cbas_ec.dev,
+		dev_info(cbas_ec.dev,
 			"%s: base: %d\n", __func__, base_present);
 
 		if (device_may_wakeup(cbas_ec.dev) ||
@@ -117,7 +117,9 @@ static int cbas_ec_notify(struct notifier_block *nb,
 			 * report changes, as we assume that on attach the base
 			 * is not folded.
 			 */
+			pr_info("%s base %d ec %d\n", __func__, base_present, cbas_ec.base_present);
 			if (base_present != cbas_ec.base_present) {
+				pr_info("%s report %d\n", __func__, !base_present);
 				input_report_switch(cbas_ec.input,
 						    SW_TABLET_MODE,
 						    !base_present);
@@ -147,12 +149,14 @@ static __maybe_unused int cbas_ec_resume(struct device *dev)
 
 		cbas_ec.base_present = base_present;
 
+		pr_info("%s ec: %d\n", __func__, cbas_ec.base_present);
 		/*
 		 * Only report if base is disconnected. If base is connected,
 		 * it will resend its state on resume, and we'll update it
 		 * in hammer_event().
 		 */
 		if (!cbas_ec.base_present) {
+			pr_info("%s reporting 1\n", __func__);
 			input_report_switch(cbas_ec.input, SW_TABLET_MODE, 1);
 			input_sync(cbas_ec.input);
 		}
@@ -213,7 +217,7 @@ static int __cbas_ec_probe(struct platform_device *pdev)
 	if (!cbas_ec.base_present)
 		cbas_ec.base_folded = false;
 
-	dev_dbg(&pdev->dev, "%s: base: %d, folded: %d\n", __func__,
+	dev_info(&pdev->dev, "%s: base: %d, folded: %d\n", __func__,
 		cbas_ec.base_present, cbas_ec.base_folded);
 
 	input_report_switch(input, SW_TABLET_MODE,
@@ -402,30 +406,34 @@ static int hammer_input_mapping(struct hid_device *hdev, struct hid_input *hi,
 	return 0;
 }
 
+static void hammer_folded_event(bool folded) {
+	unsigned long flags;
+
+	spin_lock_irqsave(&cbas_ec_lock, flags);
+
+	/*
+	* If we are getting events from Whiskers that means that it
+	* is attached to the lid.
+	*/
+	cbas_ec.base_present = true;
+	cbas_ec.base_folded = folded;
+	pr_info("%s: base: %d, folded: %d\n", __func__,
+		cbas_ec.base_present, cbas_ec.base_folded);
+
+	if (cbas_ec.input) {
+		input_report_switch(cbas_ec.input,
+					SW_TABLET_MODE, folded);
+		input_sync(cbas_ec.input);
+	}
+
+	spin_unlock_irqrestore(&cbas_ec_lock, flags);
+}
+
 static int hammer_event(struct hid_device *hid, struct hid_field *field,
 			struct hid_usage *usage, __s32 value)
 {
-	unsigned long flags;
-
 	if (usage->hid == HID_USAGE_KBD_FOLDED) {
-		spin_lock_irqsave(&cbas_ec_lock, flags);
-
-		/*
-		 * If we are getting events from Whiskers that means that it
-		 * is attached to the lid.
-		 */
-		cbas_ec.base_present = true;
-		cbas_ec.base_folded = value;
-		hid_dbg(hid, "%s: base: %d, folded: %d\n", __func__,
-			cbas_ec.base_present, cbas_ec.base_folded);
-
-		if (cbas_ec.input) {
-			input_report_switch(cbas_ec.input,
-					    SW_TABLET_MODE, value);
-			input_sync(cbas_ec.input);
-		}
-
-		spin_unlock_irqrestore(&cbas_ec_lock, flags);
+		hammer_folded_event(value);
 		return 1; /* We handled this event */
 	}
 
@@ -465,6 +473,49 @@ static bool hammer_has_backlight_control(struct hid_device *hdev)
 {
 	return hammer_has_usage(hdev, HID_OUTPUT_REPORT,
 				HID_GD_KEYBOARD, HID_AD_BRIGHTNESS);
+}
+
+/* HACK: I first tried to put this in hammer_probe function, and that also fails
+ * because of the lock issue. */
+static int hammer_input_configured(struct hid_device *hdev, struct hid_input *hi)
+{
+	struct hid_report *report;
+	char *buf;
+	u32 len;
+	int a;
+
+	hid_warn(hdev, "%s\n", __func__);
+
+	if (!hammer_has_folded_event(hdev))
+		return 0;
+
+	report = hdev->report_enum[HID_INPUT_REPORT].report_id_hash[0x0];
+
+	hid_warn(hdev, "Report: %p\n", report);
+	if (!report || report->maxfield < 1)
+		return -EINVAL;
+
+	buf = hid_alloc_report_buf(report, GFP_KERNEL);
+	if (!buf)
+		return -ENOMEM;
+
+	len = hid_report_len(report);
+
+	hid_warn(hdev, "Getting report\n");
+	hid_hw_raw_request(hdev, report->id, buf, len, report->type, HID_REQ_GET_REPORT);
+	for (a = 0; a < report->maxfield; a++) {
+		struct hid_field *field = report->field[a];
+		if (field->usage->hid == HID_USAGE_KBD_FOLDED) {
+			u32 value = hid_field_extract(hdev, buf+1, field->report_offset, field->report_size);
+			hid_warn(hdev, "Value is %d\n", value);
+			hammer_folded_event(value);
+		}
+	}
+	hid_warn(hdev, "Done\n");
+
+	kfree(buf);
+
+	return 0;
 }
 
 static int hammer_probe(struct hid_device *hdev,
@@ -523,6 +574,7 @@ static void hammer_remove(struct hid_device *hdev)
 		 */
 		spin_lock_irqsave(&cbas_ec_lock, flags);
 		if (cbas_ec.input && cbas_ec.base_present) {
+			pr_info("%s forcing to 1\n", __func__);
 			input_report_switch(cbas_ec.input, SW_TABLET_MODE, 1);
 			input_sync(cbas_ec.input);
 		}
@@ -559,6 +611,7 @@ static struct hid_driver hammer_driver = {
 	.id_table = hammer_devices,
 	.probe = hammer_probe,
 	.remove = hammer_remove,
+	.input_configured = hammer_input_configured,
 	.input_mapping = hammer_input_mapping,
 	.event = hammer_event,
 };

@@ -483,6 +483,8 @@ static void hid_ctrl(struct urb *urb)
 	unsigned long flags;
 	int unplug = 0, status = urb->status;
 
+	pr_warn("%s %d", __func__, status);
+
 	switch (status) {
 	case 0:			/* success */
 		if (usbhid->ctrl[usbhid->ctrltail].dir == USB_DIR_IN)
@@ -529,9 +531,13 @@ static void __usbhid_submit_report(struct hid_device *hid, struct hid_report *re
 	int head;
 	struct usbhid_device *usbhid = hid->driver_data;
 
+	hid_warn(hid, "%s", __func__);
+
 	if (((hid->quirks & HID_QUIRK_NOGET) && dir == USB_DIR_IN) ||
-		test_bit(HID_DISCONNECTED, &usbhid->iofl))
+		test_bit(HID_DISCONNECTED, &usbhid->iofl)) {
+		hid_warn(hid, "%s early exit", __func__);
 		return;
+	}
 
 	if (usbhid->urbout && dir == USB_DIR_OUT && report->type == HID_OUTPUT_REPORT) {
 		if ((head = (usbhid->outhead + 1) & (HID_OUTPUT_FIFO_SIZE - 1)) == usbhid->outtail) {

@@ -1727,7 +1727,7 @@ int __hid_request(struct hid_device *hid, struct hid_report *report,
 	ret = hid->ll_driver->raw_request(hid, report->id, buf, len,
 					  report->type, reqtype);
 	if (ret < 0) {
-		dbg_hid("unable to complete request: %d\n", ret);
+		pr_err("unable to complete request: %d\n", ret);
 		goto out;
 	}
 
@@ -1816,21 +1816,27 @@ int hid_input_report(struct hid_device *hid, int type, u8 *data, u32 size, int i
 	struct hid_report *report;
 	int ret = 0;
 
+	hid_warn(hid, "%s", __func__);
+
 	if (!hid)
 		return -ENODEV;
 
-	if (down_trylock(&hid->driver_input_lock))
+	if (down_trylock(&hid->driver_input_lock)) {
+		hid_warn(hid, "%s can't lock?", __func__);
 		return -EBUSY;
+	}
 
 	if (!hid->driver) {
+		hid_warn(hid, "%s nodriver", __func__);
 		ret = -ENODEV;
 		goto unlock;
 	}
+	hid_warn(hid, "%s type %d", __func__, type);
 	report_enum = hid->report_enum + type;
 	hdrv = hid->driver;
 
 	if (!size) {
-		dbg_hid("empty report\n");
+		hid_warn(hid, "empty report\n");
 		ret = -1;
 		goto unlock;
 	}
@@ -1842,15 +1848,20 @@ int hid_input_report(struct hid_device *hid, int type, u8 *data, u32 size, int i
 	report = hid_get_report(report_enum, data);
 
 	if (!report) {
+		hid_warn(hid, "%s can't get report [0]=%d", __func__, *data);
 		ret = -1;
 		goto unlock;
 	}
 
 	if (hdrv && hdrv->raw_event && hid_match_report(hid, report)) {
+		hid_warn(hid, "%s => driver raw_event", __func__);
+
 		ret = hdrv->raw_event(hid, report, data, size);
 		if (ret < 0)
 			goto unlock;
 	}
+
+	hid_warn(hid, "%s => hid_report_raw_event", __func__);
 
 	ret = hid_report_raw_event(hid, type, data, size, interrupt);
 
