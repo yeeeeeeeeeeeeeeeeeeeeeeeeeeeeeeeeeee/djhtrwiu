@@ -140,7 +140,7 @@ struct mtk_pcie_port {
 	struct clk_bulk_data *clks;
 	int num_clks;
 	unsigned int busnr;
-
+	unsigned int flag_irq_affinity;
 	int irq;
 	struct irq_domain *intx_domain;
 	struct irq_domain *msi_domain;
@@ -336,12 +336,15 @@ static int mtk_pcie_set_affinity(struct irq_data *data,
 	struct mtk_pcie_port *port = irq_data_get_irq_chip_data(data);
 	int ret;
 
-	ret = irq_set_affinity_hint(port->irq, mask);
-	if (ret)
-		return ret;
+	if (port->flag_irq_affinity)
+	{
+		ret = irq_set_affinity_hint(port->irq, mask);
+		if (ret)
+			return ret;
 
-	irq_data_update_effective_affinity(data, mask);
-
+		irq_data_update_effective_affinity(data, mask);
+	}
+	port->flag_irq_affinity = 1;
 	return 0;
 }
 
