@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761437f1_0a94d656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2020-12-10T15:34:09Z",
+      "side": 1,
+      "message": "Good catch. Given the proboem is only seen if dobj-\u003etype !\u003d SND_SOC_DOBJ_ENUM, I suspect that upstream maintainers may ask for moving the if statement ahead if the assignments instead, and drop the kcontrol NULL check. Or maybe not. Either case, for us the patch should fix the problem as-is. Thanks a lot for looking into it!\n",
+      "revId": "d89eaf290deb4660d96e5a17cd5f923274991a56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
