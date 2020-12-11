@@ -175,13 +175,14 @@ static void drop_tt(struct mu3h_sch_ep_info *sch_ep)
 static bool tt_budget_check(struct mu3h_sch_ep_info *sch_ep, u32 offset)
 {
 	int i, j;
+	u32 bw = sch_ep->bw_cost_per_microframe;
 
 	if (!sch_ep->sch_tt)
 		return true;
 
 	for (i = offset; i < XHCI_MTK_MAX_ESIT; i += sch_ep->esit)
-		for (j = 0; j < sch_ep->num_budget_microframes; j++)
-			if (test_bit(i + j, sch_ep->sch_tt->split_bit_map))
+		for (j = 0; j < sch_ep->budget_low; j++)
+			if ((sch_ep->sch_tt->budget[i + j + 1] + bw) > FS_PAYLOAD_MAX)
 				return false;
 	return true;
 }
@@ -189,13 +190,14 @@ static bool tt_budget_check(struct mu3h_sch_ep_info *sch_ep, u32 offset)
 static void tt_budget_load(struct mu3h_sch_ep_info *sch_ep)
 {
 	int i, j;
+	u32 bw = sch_ep->bw_cost_per_microframe;
 
 	if (!sch_ep->sch_tt)
 		return;
 
 	for (i = sch_ep->offset; i < XHCI_MTK_MAX_ESIT; i += sch_ep->esit)
-		for (j = 0; j < sch_ep->num_budget_microframes; j++)
-			set_bit(i + j, sch_ep->sch_tt->split_bit_map);
+		for (j = 0; j < sch_ep->budget_low; j++)
+			sch_ep->sch_tt->budget[i + j + 1] += bw;
 
 	list_add_tail(&sch_ep->tt_endpoint, &sch_ep->sch_tt->ep_list);
 }
@@ -203,13 +205,14 @@ static void tt_budget_load(struct mu3h_sch_ep_info *sch_ep)
 static void tt_budget_unload(struct mu3h_sch_ep_info *sch_ep)
 {
 	int i, j;
+	u32 bw = sch_ep->bw_cost_per_microframe;
 
 	if (!sch_ep->sch_tt)
 		return;
 
 	for (i = sch_ep->offset; i < XHCI_MTK_MAX_ESIT; i += sch_ep->esit)
-		for (j = 0; j < sch_ep->num_budget_microframes; j++)
-			clear_bit(i + j, sch_ep->sch_tt->split_bit_map);
+		for (j = 0; j < sch_ep->budget_low; j++)
+			sch_ep->sch_tt->budget[i + j + 1] -= bw;
 
 	list_del(&sch_ep->tt_endpoint);
 	drop_tt(sch_ep);
@@ -341,6 +344,7 @@ static void setup_sch_info(struct usb_device *udev,
 		 */
 		sch_ep->cs_count = DIV_ROUND_UP(maxpkt, FS_PAYLOAD_MAX);
 		sch_ep->num_budget_microframes = sch_ep->cs_count;
+		sch_ep->budget_low = sch_ep->cs_count;
 		sch_ep->bw_cost_per_microframe =
 			(maxpkt < FS_PAYLOAD_MAX) ? maxpkt : FS_PAYLOAD_MAX;
 
