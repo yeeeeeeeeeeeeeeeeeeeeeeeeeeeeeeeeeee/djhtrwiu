@@ -20,16 +20,16 @@
 #define XHCI_MTK_MAX_ESIT	64
 
 /**
- * @split_bit_map: used to avoid split microframes overlay
  * @ep_list: Endpoints using this TT
  * @usb_tt: usb TT related
  * @tt_port: TT port number
+ * @budget: allocated budget for lower speed bus
  */
 struct mu3h_sch_tt {
-	DECLARE_BITMAP(split_bit_map, XHCI_MTK_MAX_ESIT);
 	struct list_head ep_list;
 	struct usb_tt *usb_tt;
 	int tt_port;
+	u8 budget[XHCI_MTK_MAX_ESIT];
 };
 
 /**
@@ -52,6 +52,8 @@ struct mu3h_sch_bw_info {
  * @esit: unit is 125us, equal to 2 << Interval field in ep-context
  * @num_budget_microframes: number of continuous uframes
  *		(@repeat==1) scheduled within the interval
+ * @budget_low : minimum number of uframes for fs/ls transactions
+ * 		 budgeted into TT.
  * @bw_cost_per_microframe: bandwidth cost per microframe
  * @endpoint: linked into bandwidth domain which it belongs to
  * @tt_endpoint: linked into mu3h_sch_tt's list which it belongs to
@@ -79,6 +81,7 @@ struct mu3h_sch_bw_info {
 struct mu3h_sch_ep_info {
 	u32 esit;
 	u32 num_budget_microframes;
+	u32 budget_low;
 	u32 bw_cost_per_microframe;
 	struct list_head endpoint;
 	struct list_head tt_endpoint;
