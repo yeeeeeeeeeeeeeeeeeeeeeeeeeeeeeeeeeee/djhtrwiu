@@ -1923,6 +1923,27 @@ struct pxp_tee_io_message_params {
 	__u32 msg_out_buf_size; /* in - message output buffer size */
 };
 
+/**
+ * struct pxp_sm_mmio_reg_params - Params to read/write MMIO.
+ */
+struct pxp_sm_mmio_reg_params {
+	union {
+		/** @in: prarms in for write the mmio */
+		struct {
+			u64 pavp_reg_value_write;
+			u32 reg_offset;
+			/** @special_handling_req: If i915 needs to calculate register offset */
+			u32 special_handling_req;
+		} in;
+		/** @out: prarms out for read the mmio */
+		struct {
+			u64 pavp_reg_value_read;
+			u32 rsvd1;
+			u32 rsvd2;
+		} out;
+	};
+};
+
 /*
  * struct pxp_info - Params for PXP operation.
  */
@@ -1937,6 +1958,8 @@ struct pxp_info {
 		struct pxp_set_session_status_params set_session_status;
 		/* in - action params to send TEE commands */
 		struct pxp_tee_io_message_params tee_io_message;
+
+		struct pxp_sm_mmio_reg_params mmio_reg;
 
 		/* in - action params to set user space context */
 		__u32 set_user_ctx;

@@ -19,7 +19,9 @@
 enum pxp_ioctl_action {
 	PXP_ACTION_QUERY_PXP_TAG = 0,
 	PXP_ACTION_SET_SESSION_STATUS = 1,
+	PXP_ACTION_READ_MMIO_REG = 2,
 	PXP_ACTION_TEE_IO_MESSAGE = 4,
+	PXP_ACTION_SET_R3_CONTEXT = 5,
 };
 
 enum pxp_session_req {
@@ -251,6 +253,29 @@ int i915_pxp_ops_ioctl(struct drm_device *dev, void *data, struct drm_file *drmf
 			drm_err(&i915->drm, "Failed to send TEE IO message\n");
 			ret = -EFAULT;
 		}
+		break;
+	}
+	case PXP_ACTION_SET_R3_CONTEXT:
+	{
+		/**
+		* FIXME this is a dummy handler to make the current UMD happy,
+		* need to remove this. In the next UMD version, UMD won't call
+		* PXP_ACTION_SET_R3_CONTEXT and PXP_ACTION_READ_MMIO_REG */
+		ret = 0;
+		break;
+	}
+	case PXP_ACTION_READ_MMIO_REG:
+	{
+		struct pxp_sm_mmio_reg_params *params = &pxp_info.mmio_reg;
+		intel_wakeref_t wakeref;
+
+		with_intel_runtime_pm(&i915->runtime_pm, wakeref) {
+			i915_reg_t reg_offset = {params->in.reg_offset};
+
+			params->out.pavp_reg_value_read =
+				intel_uncore_read(&i915->uncore, reg_offset);
+		}
+		ret = 0;
 		break;
 	}
 	default:
