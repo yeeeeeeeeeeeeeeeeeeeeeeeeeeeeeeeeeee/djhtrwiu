@@ -2184,9 +2184,11 @@
 			reg = <0 0x190f0000 0 0x1000>;
 			power-domains = <&scpsys MT8192_POWER_DOMAIN_APU>;
 			clocks = <&topckgen CLK_TOP_DSP_SEL>,	    /* CONN */
-				<&topckgen CLK_TOP_IPU_IF_SEL>;	        /* VCORE */
+				<&topckgen CLK_TOP_IPU_IF_SEL>,	        /* VCORE */
+				<&infracfg CLK_INFRA_DEBUGSYS>;            /* INFRA DEBUG */				
 			clock-names = "clk_top_dsp_sel",
-				"clk_top_ipu_if_sel";
+				"clk_top_ipu_if_sel",
+				"clk_infra_debugsys";
 		};
 
 		apusys_power: apusys_power@0x190f1000 {
