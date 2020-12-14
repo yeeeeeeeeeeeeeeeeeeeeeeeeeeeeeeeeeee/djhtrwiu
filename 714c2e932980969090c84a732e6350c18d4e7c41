@@ -69,6 +69,24 @@
       "message": "Do not print errors on EPROBE_DEFER. Easiest is to use dev_err_probe .",
       "revId": "714c2e932980969090c84a732e6350c18d4e7c41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8307ff60_7f6bcce5",
+        "filename": "drivers/soc/mediatek/mtk-svs.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1191160
+      },
+      "writtenOn": "2020-12-14T08:02:51Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll use dev_err_probe and upstream with it.",
+      "parentUuid": "ef4af712_f3f8173d",
+      "revId": "714c2e932980969090c84a732e6350c18d4e7c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
