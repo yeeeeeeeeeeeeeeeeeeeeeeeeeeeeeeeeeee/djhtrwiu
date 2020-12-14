@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33467b63_70566ab3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2020-12-14T04:17:46Z",
+      "side": 1,
+      "message": "I think we might want to verify that this doesn\u0027t conflict or break the camera code that we have there to avoid blocking the people working on cameras, especially given that the temporary vendor drivers seem to follow some very specific practices around their resource management... Is this something that should be landed asap or could wait some time?",
+      "parentUuid": "259910b6_8f6f2131",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "1d2f5eba1d42fbe132cb8a2ca9257bae0dd1ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba9c4740_df6668eb",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
         "patchSetId": 1
