@@ -194,6 +194,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "025bb1af_1ec728f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-15T22:29:02Z",
+      "side": 1,
+      "message": "\u003e Is this something that should be landed asap or could wait some time?\n\nI guess it can wait. It would be nice to make sure the regulators are off, but I think they are off by default so it\u0027s not a big deal.",
+      "parentUuid": "7eb8e471_e7f6b298",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "1d2f5eba1d42fbe132cb8a2ca9257bae0dd1ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba9c4740_df6668eb",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
         "patchSetId": 1
