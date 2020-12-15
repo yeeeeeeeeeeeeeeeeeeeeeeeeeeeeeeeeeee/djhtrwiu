@@ -24,6 +24,7 @@
 
 #include "mtk_drm_crtc.h"
 #include "mtk_drm_ddp_comp.h"
+#include "mtk_drm_debug.h"
 
 #define DISP_REG_OVL_INTEN			0x0004
 #define OVL_FME_CPL_INT					BIT(1)
@@ -269,7 +270,8 @@ static void mtk_ovl_layer_config(struct mtk_ddp_comp *comp, unsigned int idx,
 	unsigned int src_size = (pending->height << 16) | pending->width;
 	unsigned int con;
 
-	if (!pending->enable) {
+	if (!pending->enable ||
+	    (mtk_ovl_bg_clr_enable && comp->id == DDP_COMPONENT_OVL0)) {
 		mtk_ovl_layer_off(comp, idx, cmdq_pkt);
 		return;
 	}
