@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6803557_171f4fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-15T12:43:01Z",
+      "side": 1,
+      "message": "A few nits. I think you also need a patch for adding properties in binding",
+      "revId": "b84bb4cde6264056bc6eb37730a1e71e3a890dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc3c5e3_61e7a585",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-15T12:43:01Z",
+      "side": 1,
+      "message": "add info about error index:",
+      "range": {
+        "startLine": 1498,
+        "startChar": 41,
+        "endLine": 1498,
+        "endChar": 46
+      },
+      "revId": "b84bb4cde6264056bc6eb37730a1e71e3a890dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62f3fad0_a0f5a1fb",
+        "filename": "drivers/gpu/drm/bridge/analogix/anx7625.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2020-12-15T12:43:01Z",
+      "side": 1,
+      "message": "Is it better to use an inner loop to prevent duplicated code?\n\nfor (i\u003d0;i\u003cnum_regs;i++)\n  for(j\u003d0;j\u003c2;j++)\n     start_pos \u003d 2*i+j;",
+      "range": {
+        "startLine": 1493,
+        "startChar": 3,
+        "endLine": 1509,
+        "endChar": 4
+      },
+      "revId": "b84bb4cde6264056bc6eb37730a1e71e3a890dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
