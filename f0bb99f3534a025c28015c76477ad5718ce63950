@@ -33,6 +33,24 @@
       "message": "dtor@ may be better suited to review hid driver patches.\n\nI assume this is needed for Google Meet hardware (hotrod) ?\n",
       "revId": "f0bb99f3534a025c28015c76477ad5718ce63950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed1f52f_6dfd1ba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310243
+      },
+      "writtenOn": "2020-12-15T17:03:21Z",
+      "side": 1,
+      "message": "Yes, this sensor driver will be used by a CfM device.",
+      "parentUuid": "b1348457_c60d21ab",
+      "revId": "f0bb99f3534a025c28015c76477ad5718ce63950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
