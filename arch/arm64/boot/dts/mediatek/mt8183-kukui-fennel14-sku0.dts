@@ -34,3 +34,7 @@
 		wakeup-source;
 	};
 };
+
+&mipi_tx0 {
+	drive-strength-microamp = <4200>;
+};
