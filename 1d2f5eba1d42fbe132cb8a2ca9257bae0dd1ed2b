@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d471a4d6_45ec93b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2020-12-15T00:59:17Z",
+      "side": 1,
+      "message": "\u003e But actually, looking at the patch now, I don\u0027t see anything actually being added to the coachz dtsi, besides some comments or lines that actually disable some nodes. Should the description be updated?\n\nThere are 120 lines added to the coachz file.",
+      "parentUuid": "7336063d_e40738c2",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "1d2f5eba1d42fbe132cb8a2ca9257bae0dd1ed2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba9c4740_df6668eb",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
         "patchSetId": 1
