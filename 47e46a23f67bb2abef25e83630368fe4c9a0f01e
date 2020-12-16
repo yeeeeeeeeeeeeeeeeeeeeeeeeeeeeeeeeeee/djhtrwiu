@@ -16,6 +16,41 @@
       "message": "Seems OK, but it would be good to confirm that this doesn\u0027t actually mess up our resetting.  Brian: do you happen to know if this would be caught by our automated tests if it breaks things?  I could try to manually test too if needed...",
       "revId": "47e46a23f67bb2abef25e83630368fe4c9a0f01e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e71a8d_a3639593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-16T19:23:31Z",
+      "side": 1,
+      "message": "Tests will exercise it, but Marvell is so flaky in this area still that new failures might be ignored in the noise. We should definitely give it a test.\n\nFeel free to give it a spin yourself. I\u0027ll try to do the same.",
+      "parentUuid": "804b7ff5_67c8b494",
+      "revId": "47e46a23f67bb2abef25e83630368fe4c9a0f01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f6893b_727ec695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-16T19:23:31Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused by this patch, actually. Normally, FLR is done when firmware is already dead, so sending it a \"shutdown\" command won\u0027t do anything, and might instead by actively harmful... I *think* we\u0027ll hit the error cases in mwifiex_send_cmd() in that case, so it won\u0027t actually be harmful (but will instead do nothing). Would be good to confirm that though.\n\nCQ+1 just to get a build for easy testing.",
+      "revId": "47e46a23f67bb2abef25e83630368fe4c9a0f01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
