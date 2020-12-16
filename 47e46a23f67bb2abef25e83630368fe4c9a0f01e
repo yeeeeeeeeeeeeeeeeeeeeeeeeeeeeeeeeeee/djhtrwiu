@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "804b7ff5_67c8b494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2020-12-16T15:57:27Z",
+      "side": 1,
+      "message": "Seems OK, but it would be good to confirm that this doesn\u0027t actually mess up our resetting.  Brian: do you happen to know if this would be caught by our automated tests if it breaks things?  I could try to manually test too if needed...",
+      "revId": "47e46a23f67bb2abef25e83630368fe4c9a0f01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
