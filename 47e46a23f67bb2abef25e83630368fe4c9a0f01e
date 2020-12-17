@@ -51,6 +51,23 @@
       "message": "I\u0027m a bit confused by this patch, actually. Normally, FLR is done when firmware is already dead, so sending it a \"shutdown\" command won\u0027t do anything, and might instead by actively harmful... I *think* we\u0027ll hit the error cases in mwifiex_send_cmd() in that case, so it won\u0027t actually be harmful (but will instead do nothing). Would be good to confirm that though.\n\nCQ+1 just to get a build for easy testing.",
       "revId": "47e46a23f67bb2abef25e83630368fe4c9a0f01e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3055df48_a8c1efc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2020-12-17T01:02:33Z",
+      "side": 1,
+      "message": "and the builds are useless... grumble, grumble https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1159624",
+      "revId": "47e46a23f67bb2abef25e83630368fe4c9a0f01e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
