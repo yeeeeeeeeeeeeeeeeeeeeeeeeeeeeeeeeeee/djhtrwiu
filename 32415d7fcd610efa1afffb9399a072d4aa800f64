@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ed2616_12930974",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2020-12-25T02:25:44Z",
+      "side": 1,
+      "message": "please refer to this doc:\nhttps://chromium.googlesource.com/chromiumos/docs/+/master/kernel_development.md\n\nYou should upsteram this CL to kernel.org first, then cherry-pick it chromium-os tree.",
+      "revId": "32415d7fcd610efa1afffb9399a072d4aa800f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
