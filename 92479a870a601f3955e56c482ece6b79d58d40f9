@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84204a30_94b16d8e",
+        "filename": "drivers/acpi/sleep.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2020-12-28T22:09:12Z",
+      "side": 1,
+      "message": "Would be nice to some how clean up all these AMD specific branches.",
+      "range": {
+        "startLine": 1034,
+        "startChar": 3,
+        "endLine": 1034,
+        "endChar": 4
+      },
+      "revId": "92479a870a601f3955e56c482ece6b79d58d40f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
