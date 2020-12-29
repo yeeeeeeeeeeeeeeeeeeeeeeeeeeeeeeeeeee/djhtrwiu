@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dfd0fda_5dfc68ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-12-29T00:45:53Z",
+      "side": 1,
+      "message": "LGTM to land, but maybe Alex could send a floo",
+      "revId": "d4116fc73b2fb149d012b708e31fe3205d9a7476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee748e5_9d044f16",
+        "filename": "drivers/net/ipa/gsi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2020-12-29T00:45:53Z",
+      "side": 1,
+      "message": "I was going to asks to send a follow up to remove these assignments, just saw that they already exist and are part of this stack :)",
+      "range": {
+        "startLine": 380,
+        "startChar": 1,
+        "endLine": 380,
+        "endChar": 7
+      },
+      "revId": "d4116fc73b2fb149d012b708e31fe3205d9a7476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
