@@ -13,6 +13,8 @@ struct apu_ipi_config {
 
 struct vpu_init_info {
 	uint32_t vpu_num;
+	uint32_t cfg_addr;
+	uint32_t cfg_size;
 	uint32_t algo_info_ptr[3 * 2];
 	uint32_t rst_vec[3];
 	uint32_t dmem_addr[3];
