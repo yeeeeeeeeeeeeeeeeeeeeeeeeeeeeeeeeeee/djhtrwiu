@@ -51,7 +51,8 @@
 #define SX932X_REG_STAT3		0x04
 #define SX932X_REG_IRQ_MSK		0x05
 #define SX932X_REG_IRQ_CFG0		0x06
-#define SX932X_REG_IRQ_CFG2		0x07
+#define SX932X_REG_IRQ_CFG1		0x07
+#define SX932X_REG_IRQ_CFG2		0x08
 
 #define SX932X_REG_GNRL_CTRL0		0x10
 #define SX932X_REG_GNRL_CTRL1		0x11
@@ -1100,34 +1101,102 @@ static const struct iio_buffer_setup_ops sx932x_buffer_setup_ops = {
 			},                                                     \
 			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl10",      \
 					  ADV_CTRL10, (5 << 4) | 12),          \
+			SX932X_REG_CONFIG(_property_prefix, "afe_ctrl0",       \
+                                          AFE_CTRL0, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "afe_ctrl1",       \
+                                          AFE_CTRL1, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "afe_ctrl2",       \
+                                          AFE_CTRL2, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "afe_ctrl3",       \
+                                          AFE_CTRL3, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "afe_ctrl5",       \
+                                          AFE_CTRL5, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "afe_ctrl6",       \
+                                          AFE_CTRL6, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "afe_ctrl8",       \
+                                          AFE_CTRL8, 0x01),                    \
 			SX932X_REG_CONFIG(_property_prefix, "afe_ctrl4",       \
-					  AFE_CTRL4, 7),                       \
+					  AFE_CTRL4, 0x01),                    \
 			SX932X_REG_CONFIG(_property_prefix, "afe_ctrl7",       \
-					  AFE_CTRL7, 7),                       \
+					  AFE_CTRL7, 0x01),                    \
 			SX932X_REG_CONFIG(_property_prefix, "afe_ctrl9",       \
-					  AFE_CTRL9, 15),                      \
+					  AFE_CTRL9, 0x01),                    \
 			SX932X_REG_CONFIG(_property_prefix, "prox_ctrl0",      \
-					  PROX_CTRL0, (2 << 3) | 2),           \
+					  PROX_CTRL0, 0x01),                   \
 			SX932X_REG_CONFIG(_property_prefix, "prox_ctrl1",      \
-					  PROX_CTRL1, (2 << 3) | 2),           \
+					  PROX_CTRL1, 0x01),                   \
 			SX932X_REG_CONFIG(_property_prefix, "prox_ctrl2",      \
-					  PROX_CTRL2, 0x80 | 16),              \
+					  PROX_CTRL2, 0x01),                   \
+			SX932X_REG_CONFIG(_property_prefix, "prox_ctrl3",      \
+                                          PROX_CTRL3, 0x01),                   \
 			SX932X_REG_CONFIG(_property_prefix, "prox_ctrl4",      \
-					  PROX_CTRL4, (1 << 3) | 4),           \
+					  PROX_CTRL4, 0x01),                   \
 			SX932X_REG_CONFIG(_property_prefix, "prox_ctrl5",      \
-					  PROX_CTRL5, (1 << 4) | 2),           \
+					  PROX_CTRL5, 0x01),                   \
 			SX932X_REG_CONFIG(_property_prefix, "prox_ctrl6",      \
-					  PROX_CTRL6, 60),                     \
+					  PROX_CTRL6, 0x01),                   \
 			SX932X_REG_CONFIG(_property_prefix, "prox_ctrl7",      \
-					  PROX_CTRL7, 88),                     \
+					  PROX_CTRL7, 0x01),                   \
 			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl16",      \
-					  ADV_CTRL16, (3 << 4) | (2 << 2)),    \
+					  ADV_CTRL16, 0x01),                   \
 			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl17",      \
-					  ADV_CTRL17, (5 << 4) | 6),           \
+					  ADV_CTRL17, 0x01),                   \
 			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl18",      \
-					  ADV_CTRL18, (3 << 4) | 3),           \
+					  ADV_CTRL18, 0x01),                   \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl0",       \
+                                          ADV_CTRL0, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl1",       \
+                                          ADV_CTRL1, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl2",       \
+                                          ADV_CTRL2, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl3",       \
+                                          ADV_CTRL3, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl4",       \
+                                          ADV_CTRL4, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl5",       \
+                                          ADV_CTRL5, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl6",       \
+                                          ADV_CTRL6, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl7",       \
+                                          ADV_CTRL7, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl8",       \
+                                          ADV_CTRL8, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl9",       \
+                                          ADV_CTRL9, 0x01),                    \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl11",      \
+                                          ADV_CTRL11, 0x01),                   \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl12",      \
+                                          ADV_CTRL12, 0x01),                   \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl13",      \
+                                          ADV_CTRL13, 0x01),                   \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl14",      \
+                                          ADV_CTRL14, 0x01),                   \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl15",      \
+                                          ADV_CTRL15, 0x01),                   \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl19",      \
+                                          ADV_CTRL19, 0x01),                   \
+			SX932X_REG_CONFIG(_property_prefix, "adv_ctrl20",      \
+                                          ADV_CTRL20, 0x01),                   \
 			SX932X_REG_CONFIG(_property_prefix, "gnrl_ctrl1",      \
-					  GNRL_CTRL1, 0x2f),                   \
+					  GNRL_CTRL1, 0x01),                   \
+			SX932X_REG_CONFIG(_property_prefix, "afe_ph0",         \
+					  AFE_PH0, 0x01),                      \
+			SX932X_REG_CONFIG(_property_prefix, "afe_ph1",         \
+                                          AFE_PH1, 0x01),                      \
+			SX932X_REG_CONFIG(_property_prefix, "afe_ph2",         \
+                                          AFE_PH2, 0x01),                      \
+			SX932X_REG_CONFIG(_property_prefix, "afe_ph3",         \
+                                          AFE_PH3, 0x01),                      \
+			SX932X_REG_CONFIG(_property_prefix, "irq_msk",         \
+                                          IRQ_MSK, 0x01),                      \
+			SX932X_REG_CONFIG(_property_prefix, "irq_cfg0",        \
+                                          IRQ_CFG0, 0x01),                     \
+			SX932X_REG_CONFIG(_property_prefix, "irq_cfg1",        \
+                                          IRQ_CFG1, 0x01),                     \
+			SX932X_REG_CONFIG(_property_prefix, "irq_cfg2",        \
+                                          IRQ_CFG2, 0x01),                     \
+			SX932X_REG_CONFIG(_property_prefix, "gnrl_ctrl0",      \
+                                          GNRL_CTRL0, 0x01),                   \
 			{                                                      \
 				.property = NULL,                              \
 				.reg_addr = 0,                                 \
