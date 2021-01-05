@@ -81,9 +81,9 @@ static const struct mtk_video_fmt mtk_video_formats[] = {
 		.num_planes = 1,
 	},
 	{
-		.fourcc = V4L2_PIX_FMT_MM21,
+		.fourcc = V4L2_PIX_FMT_NV12,
 		.type = MTK_FMT_FRAME,
-		.num_planes = 2,
+		.num_planes = 1,
 	},
 };
 
