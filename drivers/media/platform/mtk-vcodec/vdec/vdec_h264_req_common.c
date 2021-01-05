@@ -6,6 +6,7 @@
 
 #include "vdec_h264_req_common.h"
 
+static int poc = 0;
 void *get_ctrl_ptr(struct mtk_vcodec_ctx *ctx, int id)
 {
 	struct v4l2_ctrl *ctrl = v4l2_ctrl_find(&ctx->ctrl_hdl, id);
@@ -160,6 +161,12 @@ void get_h264_decode_params(struct slice_api_h264_decode_param *dst_params,
 {
 	int i;
 
+	src_params->top_field_order_cnt = 2 * poc;
+	src_params->bottom_field_order_cnt = 2 * poc;
+	poc++;
+
+	if (poc == 632)
+		poc = 0;
 	for (i = 0; i < ARRAY_SIZE(dst_params->dpb); i++) {
 		struct slice_h264_dpb_entry *dst_entry = &dst_params->dpb[i];
 		const struct v4l2_h264_dpb_entry *src_entry =
