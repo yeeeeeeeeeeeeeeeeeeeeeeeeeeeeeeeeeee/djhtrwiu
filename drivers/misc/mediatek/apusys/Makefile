@@ -27,4 +27,5 @@ obj-$(CONFIG_MTK_APUSYS_SUPPORT) += sw_logger/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys_rv/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += ipi/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += midware/
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += reviser/
 
