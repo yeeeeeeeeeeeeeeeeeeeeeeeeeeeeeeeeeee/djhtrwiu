@@ -34,6 +34,23 @@
       "parentUuid": "90bb022f_4a1f65e1",
       "revId": "bb31cc004defdfd00f3f634a55f1d8cac1286228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7705bca5_8e77a81a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-11T23:59:32Z",
+      "side": 1,
+      "message": "The dry run failure was not cause by this change, so CQ+2 this. The builder failed at uprev packages phase.",
+      "revId": "bb31cc004defdfd00f3f634a55f1d8cac1286228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
