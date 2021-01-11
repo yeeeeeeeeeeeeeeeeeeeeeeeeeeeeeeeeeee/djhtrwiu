@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b1a747_666b4ad3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2021-01-11T20:25:43Z",
+      "side": 1,
+      "message": "This ABI breakage is motivated by\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003deda3e1018f786f8f3db93001fb2da757b193ed1a\n\nThe upstream change repurposed drm_virtgpu_resource_info::stride for drm_virtgpu_resource_info::blob_mem, while our stack does make use of stride.\n\nThis CL intentionally breaks chromeos-5.4 ABI, such that it can have the same ABI as chromeos-5.10 does.  For crostini and borealis, this means that vm_kernel and vm_rootfs must be updated at the same time.  I am not sure about the implication for arcvm.\n\nIt should also be possible for userspace to deal with two ABIs at build time or at runtime.  I can do that if preferred.  Any suggestion if we want to go this route?",
+      "revId": "d3db1bef4b572849d3a51166a3fcd12d637f8683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
