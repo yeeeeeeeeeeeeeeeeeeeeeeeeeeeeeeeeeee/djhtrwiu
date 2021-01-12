@@ -16,6 +16,23 @@
       "message": "v2 is ABI-compatible with both chromeos-5.4 and chromeos-5.10, by abusing the fact that drm_virtgpu_resource_info is always zeroed by userspace.  The first CL is a rename for clarity.  The second CL turns stride into an in/out.\n\nI believe this gives us\n\n  old userspace + old chromeos-5.4: working\n  old userspace + new chromeos-5.4: working\n  new userspace + old chromeos-5.4: working\n  new userspace + new chromeos-5.4: working\n\n  old userspace + old chromeos-5.10: not working\n  old userspace + new chromeos-5.10: not working\n  new userspace + old chromeos-5.10: not working\n  new userspace + new chromeos-5.10: working\n\nThis is an RFC and is only compile-tested.  I will verify the combinations once I am given a go.",
       "revId": "1eb9baf456b1fc4f37ee05af4d2018be19c7a5bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc3a2d9_d39feab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2021-01-12T21:45:08Z",
+      "side": 1,
+      "message": "My only concern is that this might make codeserach a bit more difficult, but I\u0027m okay with it.",
+      "revId": "1eb9baf456b1fc4f37ee05af4d2018be19c7a5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
