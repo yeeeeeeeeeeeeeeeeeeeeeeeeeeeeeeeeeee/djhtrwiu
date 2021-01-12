@@ -33,6 +33,24 @@
       "message": "Flashed two Voxel EVTs (SKU1 \u0026 SKU3) with firware/os R89-13705.0.0. Replaced the kernel with one built containing this patch. Changing the backlight setting did not recreate the panel jitter. I Also attempted a few other things known to cause jitter (like scrolling in a spreadsheet) and have not seen the image shake. Checked for PSR regressions and did not observe any.",
       "revId": "0bd6e4dcb0842ba7201a0270d86fd8bacb079af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeadf33b_98bb7b3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2021-01-12T18:39:04Z",
+      "side": 1,
+      "message": "Hi Alex, Here is a patch for Chrome-5.10: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2625067",
+      "parentUuid": "243eb554_cab21566",
+      "revId": "0bd6e4dcb0842ba7201a0270d86fd8bacb079af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
