@@ -945,10 +945,53 @@ static int reloc_gpu_chain(struct reloc_cache *cache)
 	if (IS_ERR(pool))
 		return PTR_ERR(pool);
 
+<<<<<<< HEAD   (3ce125 UPSTREAM: drm/i915/gt: Wait for CSB entries on Tigerlake)
 	batch = i915_vma_instance(pool->obj, rq->context->vm, NULL);
 	if (IS_ERR(batch)) {
 		err = PTR_ERR(batch);
 		goto out_pool;
+=======
+	i915_gem_object_flush_map(obj);
+	i915_gem_object_unpin_map(obj);
+
+	intel_gt_chipset_flush(cache->rq->engine->gt);
+
+	i915_request_add(cache->rq);
+	cache->rq = NULL;
+}
+
+static void reloc_cache_reset(struct reloc_cache *cache)
+{
+	void *vaddr;
+
+	if (cache->rq)
+		reloc_gpu_flush(cache);
+
+	if (!cache->vaddr)
+		return;
+
+	vaddr = unmask_page(cache->vaddr);
+	if (cache->vaddr & KMAP) {
+		if (cache->vaddr & CLFLUSH_AFTER)
+			mb();
+
+		kunmap_atomic(vaddr);
+		i915_gem_object_finish_access((struct drm_i915_gem_object *)cache->node.mm);
+	} else {
+		struct i915_ggtt *ggtt = cache_to_ggtt(cache);
+
+		intel_gt_flush_ggtt_writes(ggtt->vm.gt);
+		io_mapping_unmap_atomic((void __iomem *)vaddr);
+
+		if (cache->node.allocated) {
+			ggtt->vm.clear_range(&ggtt->vm,
+					     cache->node.start,
+					     cache->node.size);
+			drm_mm_remove_node(&cache->node);
+		} else {
+			i915_vma_unpin((struct i915_vma *)cache->node.mm);
+		}
+>>>>>>> BRANCH (a82914 Linux 5.4.89)
 	}
 
 	err = i915_vma_pin(batch, 0, 0, PIN_USER | PIN_NONBLOCK);
@@ -1087,7 +1130,13 @@ static int __reloc_gpu_alloc(struct i915_execbuffer *eb,
 		goto out_pool;
 	}
 
+<<<<<<< HEAD   (3ce125 UPSTREAM: drm/i915/gt: Wait for CSB entries on Tigerlake)
 	batch = i915_vma_instance(pool->obj, eb->context->vm, NULL);
+=======
+	memset32(cmd, 0, pool->obj->base.size / sizeof(u32));
+
+	batch = i915_vma_instance(pool->obj, vma->vm, NULL);
+>>>>>>> BRANCH (a82914 Linux 5.4.89)
 	if (IS_ERR(batch)) {
 		err = PTR_ERR(batch);
 		goto err_unmap;
