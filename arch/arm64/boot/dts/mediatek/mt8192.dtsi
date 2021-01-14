@@ -279,6 +279,19 @@
 		clock-frequency = <13000000>;
 	};
 
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		vpu_reserve_memory: vpu_reserve_memory {
+			compatible = "mediatek,vpu_reserve_memory";
+			size = <0 0x1400000>; //20 MB
+			alignment = <0 0x10000>;
+			reg = <0 0x50000000 0 0x1400000>;
+		};
+	};
+
 	thermal-zones {
 		soc_max {
 			polling-delay = <1000>; /* milliseconds */
@@ -2179,6 +2192,7 @@
 
 		vpu_core0: vpu_core0@19030000 {
 			compatible = "mediatek,mt8192-vpu_core0";
+			memory-region = <&vpu_reserve_memory>;
 			reg = <0 0x19030000 0 0x1000>,
 				<0 0x1d100000 0 0x40000>,
 				<0 0x1d140000 0 0x30000>,
@@ -2195,6 +2209,7 @@
 
 		vpu_core1: vpu_core1@19031000 {
 			compatible = "mediatek,mt8192-vpu_core1";
+			memory-region = <&vpu_reserve_memory>;
 			reg = <0 0x19031000 0 0x1000>,
 				<0 0x1d200000 0 0x40000>,
 				<0 0x1d240000 0 0x30000>,
