@@ -527,12 +527,25 @@ static int cros_typec_enable_usb4(struct cros_typec_data *typec,
 	return typec_mux_set(port->mux, &port->state);
 }
 
+static void cros_typec_send_ack(struct cros_typec_data *typec, int port_num)
+{
+	struct ec_params_usb_pd_mux_ack mux_ack;
+
+	/* Sending Acknowledgment to EC */
+	mux_ack.port = port_num;
+
+	if (cros_typec_ec_command(typec, 0, EC_CMD_USB_PD_MUX_ACK, &mux_ack,
+				  sizeof(mux_ack), NULL, 0) < 0)
+		dev_warn(typec->dev,
+				"Failed to send Mux ACK to EC for port: %d\n",
+				port_num);
+}
+
 static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 				uint8_t mux_flags,
 				struct ec_response_usb_pd_control_v2 *pd_ctrl)
 {
 	struct cros_typec_port *port = typec->ports[port_num];
-	struct ec_params_usb_pd_mux_ack mux_ack;
 	enum typec_orientation orientation;
 	int ret;
 
@@ -574,15 +587,8 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 
 	if (!typec->needs_mux_ack)
 		return ret;
-
-	/* Sending Acknowledgment to EC */
-	mux_ack.port = port_num;
-
-	if (cros_typec_ec_command(typec, 0, EC_CMD_USB_PD_MUX_ACK, &mux_ack,
-				  sizeof(mux_ack), NULL, 0) < 0)
-		dev_warn(typec->dev,
-			 "Failed to send Mux ACK to EC for port: %d\n",
-			 port_num);
+	else
+		cros_typec_send_ack(typec, port_num);
 
 	return ret;
 }
@@ -641,6 +647,8 @@ static void cros_typec_set_port_params_v1(struct cros_typec_data *typec,
 		if (!typec->ports[port_num]->partner)
 			return;
 		cros_typec_remove_partner(typec, port_num);
+
+		cros_typec_send_ack(typec, port_num);
 
 		if (typec->ports[port_num]->cable)
 			cros_typec_remove_cable(typec, port_num);
