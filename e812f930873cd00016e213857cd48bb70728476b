@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca2c92e_a67d7aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2021-01-14T06:11:07Z",
+      "side": 1,
+      "message": "[as in email] System stuck on PC3 after boot(expected PC10). After suspend/resume the system can enter PC10(as expected).\nPlease looks for additional changes.",
+      "revId": "e812f930873cd00016e213857cd48bb70728476b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
