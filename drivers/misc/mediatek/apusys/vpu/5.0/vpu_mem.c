@@ -450,6 +450,9 @@ static void vpu_unmap_iova_from_sg(struct device *dev, struct vpu_iova *i)
 
 int vpu_mem_init(void)
 {
+	if (vpu_drv->ab.b)
+		return 0;
+
 	vpu_drv->ab.au = PAGE_SIZE;
 	vpu_drv->ab.start = VPU_IOVA_START;
 	vpu_drv->ab.end = VPU_IOVA_END;

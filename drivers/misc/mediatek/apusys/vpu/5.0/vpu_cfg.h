@@ -22,7 +22,7 @@ bool vpu_is_disabled(struct vpu_device *vd);
 #define VPU_IOVA_BANK (0x0ULL)
 #endif
 
-#define VPU_IOVA_START (0x7DA00000)
+#define VPU_IOVA_START (0x70000000)
 #define VPU_IOVA_END   (0x82600000)
 #define VPU_IOVA_HEAP  (0x80000000)
 

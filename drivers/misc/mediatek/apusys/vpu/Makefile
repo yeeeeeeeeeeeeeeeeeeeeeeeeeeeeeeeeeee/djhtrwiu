@@ -46,3 +46,4 @@ vpu-y += $(VDIR)/vpu_mem.o
 vpu-y += $(VDIR)/vpu_cfg.o
 vpu-y += $(VDIR)/vpu_algo.o
 vpu-y += $(VDIR)/vpu_hw.o
+vpu-y += $(VDIR)/vpu_loadimage.o

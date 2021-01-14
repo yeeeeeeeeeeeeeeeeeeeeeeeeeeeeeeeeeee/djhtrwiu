@@ -46,6 +46,18 @@ struct vpu_probe_info {
 	int bound; // device is bound
 };
 
+// data for load image
+struct prop_params {
+	u64 dsp_num;
+	u64 mblock;
+	u64 aligned_size;
+	u64 head_offset;
+	u64 preload_offset;
+	u64 iram_off;
+	u64 alg_offset;
+	u64 total_alg_sz;
+};
+
 // driver data
 struct vpu_driver {
 	void *bin_va;
@@ -81,6 +93,11 @@ struct vpu_driver {
 
 	/* device references */
 	struct kref ref;
+
+	/*vpu fw image*/
+	bool vpu_load_image;
+	const struct firmware *fw[VPU_NUMS_IMAGE_HEADER];
+	struct prop_params prop;
 };
 
 enum vpu_state {

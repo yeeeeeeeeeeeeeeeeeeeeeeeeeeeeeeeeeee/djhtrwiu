@@ -19,6 +19,7 @@
 /* internal headers */
 #include "vpu_cmn.h"
 #include "vpu_debug.h"
+#include "vpu_loadimage.h"
 
 /* Test code, should modify */
 #include "apu.h"
@@ -305,7 +306,9 @@ static int vpu_init_bin(void)
 		of_property_read_u32(node, "img-head", &bin_head_ofs) ||
 		of_property_read_u32(node, "pre-bin", &bin_preload_ofs)) {
 		pr_info("%s: unable to get vpu firmware.\n", __func__);
-		return -ENODEV;
+		//return -ENODEV;
+		vpu_drv->vpu_load_image = true;
+		return 0;
 	}
 
 	/* map vpu firmware to kernel virtual address */
@@ -362,8 +365,8 @@ static int vpu_shared_get(struct platform_device *pdev,
 	kref_init(&vpu_drv->iova_ref);
 
 	if (!vpu_drv->mva_algo) {
-		if (vpu_iova_dts(pdev, "algo", &vpu_drv->iova_algo))
-			goto error;
+		/*if (vpu_iova_dts(pdev, "algo", &vpu_drv->iova_algo))
+			goto error;*/
 		iova = vpu_iova_alloc(pdev, &vpu_drv->iova_algo);
 		if (!iova)
 			goto error;
@@ -452,7 +455,7 @@ static int vpu_init_dev_mem(struct platform_device *pdev,
 	if (vpu_iova_dts(pdev, "reset-vector", &vd->iova_reset) ||
 		vpu_iova_dts(pdev, "main-prog", &vd->iova_main) ||
 		vpu_iova_dts(pdev, "kernel-lib", &vd->iova_kernel) ||
-		vpu_iova_dts(pdev, "iram-data", &vd->iova_iram) ||
+		//vpu_iova_dts(pdev, "iram-data", &vd->iova_iram) ||
 		vpu_iova_dts(pdev, "work-buf", &vd->iova_work)) {
 		goto error;
 	}
@@ -527,6 +530,21 @@ static int vpu_probe(struct platform_device *pdev)
 							vd->pd.dev_type, ret);
 
 	snprintf(vd->name, sizeof(vd->name), "vpu%d", vd->id);
+
+	if (list_empty(&vpu_drv->devs) && vd->id != 0) {
+		ret = -EPROBE_DEFER;
+		if (ret){
+			pr_info("%s: wait for vpu_core0 %d\n", __func__, ret);
+			goto out;
+		}
+	}
+	if (vpu_drv->vpu_load_image) {
+		ret = vpu_lk(vd, pdev);
+		if (ret){
+			pr_info("%s: probe_error: vpu_load_image with error %d\n", __func__, ret);
+			goto out;
+		}
+	}
 
 	ret = vpu_init_dev_plat(pdev, vd);
 	if (ret)
