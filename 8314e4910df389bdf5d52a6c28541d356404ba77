@@ -16,6 +16,23 @@
       "message": "Affected by CQ issue, http://crbug.com/1166454.",
       "revId": "8314e4910df389bdf5d52a6c28541d356404ba77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7195ace2_5bc7a2be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2021-01-14T17:25:48Z",
+      "side": 1,
+      "message": "Potential CQ fix (crrev.com/c/2628698) has landed.  Let\u0027s try again.",
+      "revId": "8314e4910df389bdf5d52a6c28541d356404ba77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
