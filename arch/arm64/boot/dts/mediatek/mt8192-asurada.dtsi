@@ -1083,6 +1083,27 @@
 			output-low;
 		};
 	};
+
+	bt_pins_sleep: bt-pins-sleep {
+		uart_pins {
+			pinmux = <PINMUX_GPIO94__FUNC_URXD1>,
+				 <PINMUX_GPIO95__FUNC_GPIO95>,
+				 <PINMUX_GPIO166__FUNC_UCTS1>,
+				 <PINMUX_GPIO167__FUNC_URTS1>;
+		};
+		bt_kill_sleep: bt_kill {
+			pinmux = <PINMUX_GPIO144__FUNC_GPIO144>; /* BT_KILL_L */
+			output-low;
+		};
+		bt_wake_sleep: bt_wake {
+			pinmux = <PINMUX_GPIO22__FUNC_GPIO22>;  /* bt to wake ap */
+			bias-pull-up;
+		};
+		ap_wake_bt_sleep: ap_wake_bt {
+			pinmux = <PINMUX_GPIO168__FUNC_GPIO168>; /* AP_WAKE_BT_L */
+			output-low;
+		};
+	};
 };
 
 &pwm0 {
@@ -1425,8 +1446,11 @@
 
 &uart1 {
 	status = "okay";
-	pinctrl-names = "default";
+	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&bt_pins>;
+	pinctrl-1 = <&bt_pins_sleep>;
+	interrupts-extended = <&gic GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH 0>,
+			      <&pio 95 IRQ_TYPE_EDGE_FALLING>;
 
 	bluetooth: bluetooth {
                 compatible = "realtek,rtl8822cs-bt";
