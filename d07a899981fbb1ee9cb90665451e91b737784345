@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e18263c_7a51b696",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T05:21:19Z",
+      "side": 1,
+      "message": "!lat_buf",
+      "range": {
+        "startLine": 243,
+        "startChar": 6,
+        "endLine": 243,
+        "endChar": 21
+      },
+      "revId": "d07a899981fbb1ee9cb90665451e91b737784345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
