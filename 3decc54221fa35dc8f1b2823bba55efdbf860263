@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eddc17d_3b9fcb61",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T08:13:19Z",
+      "side": 1,
+      "message": "What is the purpose of this variable?  Are you intentionally making the size of struct align to something?",
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889f85e6_d99dd571",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T08:13:19Z",
+      "side": 1,
+      "message": "*(uint32_t *)msg  appears in the function too many times.\n\nCan save to some local variable.",
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b54a5d1_fd22559b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T08:13:19Z",
+      "side": 1,
+      "message": "Would need some explanation if you change the timeout value.",
+      "range": {
+        "startLine": 121,
+        "startChar": 14,
+        "endLine": 121,
+        "endChar": 19
+      },
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9380768_f58836d0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-19T08:13:19Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 14
+      },
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
