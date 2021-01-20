@@ -1245,7 +1245,6 @@ static void anx7625_chip_control(struct anx7625_data *ctx, int state)
 		atomic_inc(&ctx->power_status);
 		if (atomic_read(&ctx->power_status) == 1) {
 			anx7625_power_on_init(ctx);
-			check_hdcp_support(ctx);
 		}
 	} else {
 		if (atomic_read(&ctx->power_status)) {
