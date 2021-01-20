@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52fd17f_c645229a",
+        "filename": "kernel/sched/sched.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-01-20T17:16:20Z",
+      "side": 1,
+      "message": "Update this.  We got things in different orders than upstream so we have to update this manually.  Some history in CL:2392005",
+      "range": {
+        "startLine": 2485,
+        "startChar": 3,
+        "endLine": 2485,
+        "endChar": 19
+      },
+      "revId": "3b192ea760b4df7c9b4e7204fd12a55b57033f5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
