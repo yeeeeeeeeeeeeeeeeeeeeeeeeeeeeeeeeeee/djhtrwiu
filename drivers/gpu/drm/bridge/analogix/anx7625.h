@@ -7,6 +7,8 @@
 #ifndef __ANX7625_H__
 #define __ANX7625_H__
 
+#include <sound/hdmi-codec.h>
+
 #define ANX7625_DRV_VERSION "0.1.04"
 
 /* Loading OCM re-trying times */
@@ -422,6 +424,8 @@ struct anx7625_data {
 	struct drm_bridge bridge;
 	u8 bridge_attached;
 	struct mipi_dsi_device *dsi;
+	hdmi_codec_plugged_cb plugged_cb;
+	struct device *codec_dev;
 	struct delayed_work audio_dwork;
 
 	struct anx7625_port_data typec_ports[2];
