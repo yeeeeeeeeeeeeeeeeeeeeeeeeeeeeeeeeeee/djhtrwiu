@@ -16,6 +16,24 @@
       "message": "Should this be sent upstream to stable?",
       "revId": "d956cf4146aa8e72f9c6bb67a36a325c1b5faa34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a51b84a_827ac2a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1342022
+      },
+      "writtenOn": "2021-01-20T23:03:16Z",
+      "side": 1,
+      "message": "This issue seems to only happen on a Chrome OS builder with special config so I wasn\u0027t sure if the patch would help others. But seeing a similar patch (upstream 070bd3a8ac55) has been included in 5.4 stable, I think it makes sense to send this one as well. Will do that, thanks.",
+      "parentUuid": "fe8621f4_309e7196",
+      "revId": "d956cf4146aa8e72f9c6bb67a36a325c1b5faa34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
