@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78d2940b_94540aec",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:37:43Z",
+      "side": 1,
+      "message": "There are just two hardware (lat and core) in kernel, in order to separate different codec (vp9/h264), need to add codec type to separate these two codecs. This is just make sure all struct is 64bit align in case of data error between different os.",
+      "parentUuid": "1eddc17d_3b9fcb61",
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "889f85e6_d99dd571",
         "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-19T08:13:19Z",
       "side": 1,
       "message": "*(uint32_t *)msg  appears in the function too many times.\n\nCan save to some local variable.",
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79d4dad_d237d8ee",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:37:43Z",
+      "side": 1,
+      "message": "Using param msgid \u003d *(uint32_t *)msg;",
+      "parentUuid": "889f85e6_d99dd571",
       "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b2bb83_f1e29220",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:37:43Z",
+      "side": 1,
+      "message": "Should be changed to 2000, 10000 is used for debug. When dump register setting, the time will be much longer.",
+      "parentUuid": "0b54a5d1_fd22559b",
+      "range": {
+        "startLine": 121,
+        "startChar": 14,
+        "endLine": 121,
+        "endChar": 19
+      },
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9380768_f58836d0",
@@ -71,6 +131,30 @@
       "writtenOn": "2021-01-19T08:13:19Z",
       "side": 1,
       "message": "Remove.",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 14
+      },
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "974483b0_d64216a9",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-22T07:37:43Z",
+      "side": 1,
+      "message": "In face, this is upstream code. Of course, I can change is also.",
+      "parentUuid": "e9380768_f58836d0",
       "range": {
         "startLine": 171,
         "startChar": 9,
