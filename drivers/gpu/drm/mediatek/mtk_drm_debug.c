@@ -11,12 +11,15 @@
  * GNU General Public License for more details.
  */
 #include <drm/drmP.h>
+#include <linux/debugfs.h>
 #include <linux/of_address.h>
 #include <linux/of_device.h>
 #include <linux/uaccess.h>
 #include <video/videomode.h>
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_debug.h"
+
+#define BUF_SIZE 4096
 
 #define MTK_DRM_DBG_CHK_PTR(ptr, msg)			\
 	if (unlikely(!ptr)) {				\
@@ -35,6 +38,29 @@
 	.offset = _offset,		\
 	.name = _name,			\
 }
+
+#ifndef DDP_STR_CONVERT
+#define DDP_STR_CONVERT(p, val, base, action)			\
+do {								\
+	int ret = 0;						\
+	const char *tmp;					\
+	tmp = strsep(p, ",");					\
+	if (tmp == NULL)					\
+		break;						\
+	if (strcmp(#base, "int") == 0)				\
+		ret = kstrtoint(tmp, 0, (int *)val);		\
+	else if (strcmp(#base, "uint") == 0)			\
+		ret = kstrtouint(tmp, 0, (u32 *)val);	\
+	else if (strcmp(#base, "ul") == 0)			\
+		ret = kstrtoul(tmp, 0, (unsigned long *)val);	\
+	if (ret != 0) {						\
+		pr_info("[ERROR] strtoul return error: %d\n"	\
+			"  file : %s, line : %d\n",		\
+			ret, __FILE__, __LINE__);		\
+		action;						\
+	}							\
+} while (0)
+#endif
 
 struct mtk_drm_dbg_reg_def {
 	u32 offset;
@@ -55,6 +81,25 @@ struct mtk_drm_dbg_data {
 	struct platform_device *pdev;
 	u32 size;
 };
+
+char read_buf[BUF_SIZE];
+u32 mtk_ovl_bg_clr_enable;
+
+static char STR_HELP[] =
+	"\n"
+	"USAGE\n"
+	"        echo [ACTION]... > mtkdrm\n"
+	"\n"
+	"ACTION\n"
+	"\n"
+	"        dump:\n"
+	"             dump all hw registers\n"
+	"\n"
+	"        regw:addr=val\n"
+	"             write hw register\n"
+	"\n"
+	"        regr:addr\n"
+	"             read hw register\n";
 
 static struct mtk_drm_dbg_reg_def mt8173_mmsys_reg[] = {
 	INIT_REG(0x40, "DISP_OVL0_MOUT_EN"),
@@ -311,6 +356,289 @@ static void mtk_drm_dbg_dump_comp(struct mtk_drm_dbg_table *comp)
 	}
 }
 
+static struct mtk_drm_dbg_table *mtk_drm_dbg_find_comp(char *name)
+{
+	struct mtk_drm_dbg_data *data = dbg_data;
+	struct mtk_drm_dbg_table *table = data->table;
+	u32 size = data->size;
+	u32 i;
+
+	for (i = 0; i < size; i++) {
+		if (!strcmp(name, table[i].name))
+			return &table[i];
+	}
+
+	mtk_drm_err("can not find out comp %s\n", name);
+
+	return 0;
+}
+
+static struct mtk_drm_dbg_table *mtk_drm_dbg_find_comp_with_pa(u32 addr)
+{
+	struct mtk_drm_dbg_data *data = dbg_data;
+	struct mtk_drm_dbg_table *table = data->table;
+	u32 size = data->size;
+	u32 i;
+
+	for (i = 0; i < size; i++) {
+		if (table[i].reg_pa == (addr & 0xfffff000))
+			return &table[i];
+	}
+
+	mtk_drm_err("can not find out comp with addr 0x%x\n", addr);
+
+	return 0;
+}
+
+static int mtk_drm_dbg_open(struct inode *inode, struct file *file)
+{
+	file->private_data = inode->i_private;
+	return 0;
+}
+
+static u32 mtk_drm_dbg_read_reg(u32 addr)
+{
+	u32 value = 0;
+	u32 offset;
+	struct mtk_drm_dbg_table *table;
+
+	table = mtk_drm_dbg_find_comp_with_pa(addr);
+	if (!table || !table->reg_va)
+		return value;
+
+	offset = addr - table->reg_pa;
+
+	value = readl(table->reg_va + offset);
+
+	mtk_drm_dbg(
+		"read comp %s 0x%X = 0x%X done\n",
+		table->name,
+		addr,
+		value);
+
+	return value;
+}
+
+static void mtk_drm_dbg_write_reg(u32 addr, u32 value)
+{
+	struct mtk_drm_dbg_table *table;
+	u32 offset;
+	u32 org_val;
+
+	table = mtk_drm_dbg_find_comp_with_pa(addr);
+	if (!table || !table->reg_va)
+		return;
+
+	offset = addr - table->reg_pa;
+
+	org_val = readl(table->reg_va + offset);
+
+	writel(value, table->reg_va + offset);
+
+	mtk_drm_dbg("write comp %s 0x%X = 0x%X -> 0x%X(0x%X) done\n",
+		table->name,
+		addr,
+		org_val,
+		value,
+		readl(table->reg_va + offset));
+}
+
+static void mtk_drm_dbg_enable_dsi_pattern(u32 enable, u32 pattern)
+{
+	struct mtk_drm_dbg_table *table;
+	u32 reg_pa;
+	u32 val = 0x200040;
+	u32 pat_val_offset = 0x178;
+	u32 pat_en_offset = 0x17c;
+
+	table = mtk_drm_dbg_find_comp("disp_dsi0");
+	if (!table || !table->reg_va)
+		return;
+
+	mtk_drm_dbg("enable %d pattern 0x%x\n", enable, pattern);
+
+	reg_pa = table->reg_pa;
+
+	mtk_drm_dbg_write_reg(reg_pa + pat_val_offset, pattern);
+
+	if (!enable)
+		val = 0x200000;
+	mtk_drm_dbg_write_reg(reg_pa + pat_en_offset, val);
+}
+
+static void mtk_drm_dbg_ovl_reset(u32 id)
+{
+	u32 reg_pa;
+	u32 reset_offset = 0x14;
+	struct mtk_drm_dbg_table *table;
+	char *name;
+
+	if (id == 0)
+		name = "disp_ovl0";
+	else if (id == 1)
+		name = "disp_ovl0_2l";
+
+	table = mtk_drm_dbg_find_comp(name);
+	if (!table || !table->reg_va)
+		return;
+
+	reg_pa = table->reg_pa;
+
+	mtk_drm_dbg("reset ovl %s\n", name);
+
+	mtk_drm_dbg_write_reg(reg_pa + reset_offset, 1);
+	mtk_drm_dbg_write_reg(reg_pa + reset_offset, 0);
+}
+
+static void mtk_drm_dbg_set_ovl_bg_clr(u32 clr)
+{
+	struct mtk_drm_dbg_table *table;
+	u32 reg_pa;
+	u32 pat_val_offset = 0x28;
+	u32 layer_en_offset = 0x2c;
+
+	table = mtk_drm_dbg_find_comp("disp_ovl0");
+	if (!table || !table->reg_va)
+		return;
+
+	reg_pa = table->reg_pa;
+
+	mtk_drm_dbg("set bg clr 0x%X\n", clr);
+
+	mtk_drm_dbg_write_reg(reg_pa + pat_val_offset, clr);
+
+	if (clr >= 1)
+		mtk_ovl_bg_clr_enable = 1;
+	else
+		mtk_ovl_bg_clr_enable = 0;
+
+	mtk_drm_dbg_write_reg(reg_pa + layer_en_offset, !mtk_ovl_bg_clr_enable);
+
+	mtk_drm_dbg_ovl_reset(0);
+}
+
+static int mtk_drm_dbg_process_cmd(char *cmd)
+{
+	char *np, *opt;
+
+	printk("dbg cmd: %s\n", cmd);
+	opt = strsep(&cmd, " ");
+
+	memset(read_buf, 0, BUF_SIZE);
+
+	if (strncmp(opt, "regr:", 5) == 0) {
+		char *p = (char *)opt + 5;
+		u32 addr;
+
+		DDP_STR_CONVERT(&p, &addr, uint, goto errcode);
+
+		mtk_drm_dbg_read_reg(addr);
+	} else if (strncmp(opt, "regw:", 5) == 0) {
+		char *p = (char *)opt + 5;
+		u32 addr, val;
+
+		DDP_STR_CONVERT(&p, &addr, uint, goto errcode);
+
+		DDP_STR_CONVERT(&p, &val, uint, goto errcode);
+
+		mtk_drm_dbg_write_reg(addr, val);
+	} else if (strncmp(opt, "dump_comp:", 10) == 0) {
+		char *p = (char *)opt + 10;
+		char name[16];
+		u32 len = 0x100;
+		u32 offset = 0x0;
+		struct mtk_drm_dbg_table *comp;
+
+		np = strsep(&p, ",");
+		sscanf(np, "%s", name);
+
+		DDP_STR_CONVERT(&p, &len, uint, goto errcode);
+
+		DDP_STR_CONVERT(&p, &offset, uint, goto errcode);
+
+		comp = mtk_drm_dbg_find_comp(name);
+
+		mtk_drm_dbg_dump_comp_reg(comp, len, offset);
+
+	} else if (strncmp(opt, "dump_path:", 10) == 0) {
+		char *p = (char *)opt + 10;
+		u32 pipe = 0;
+
+		DDP_STR_CONVERT(&p, &pipe, uint, goto errcode);
+
+		mtk_drm_dbg_dump_path(pipe);
+
+	} else if (strncmp(opt, "dsi_pt:", 7) == 0) {
+		char *p = (char *)opt + 7;
+		u32 enable, pattern = 0;
+
+		DDP_STR_CONVERT(&p, &enable, uint, goto errcode);
+
+		if (enable)
+			DDP_STR_CONVERT(&p, &pattern, uint, goto errcode);
+
+		mtk_drm_dbg_enable_dsi_pattern(enable, pattern);
+
+	} else if (strncmp(opt, "ovl_bg:", 7) == 0) {
+		char *p = (char *)opt + 7;
+		u32 clr;
+
+		DDP_STR_CONVERT(&p, &clr, uint, goto errcode);
+
+		mtk_drm_dbg_set_ovl_bg_clr(clr);
+
+	} else {
+		goto errcode;
+	}
+
+	return 0;
+
+errcode:
+	printk("opt %s cmd %s ", opt, cmd);
+	printk("invalid dbg command %s\n", STR_HELP);
+	return -1;
+}
+
+static ssize_t mtk_drm_dbg_write(struct file *file, const char __user *ubuf,
+				    size_t count, loff_t *ppos)
+{
+	char str_buf[64];
+	size_t ret;
+
+	ret = count;
+	memset(str_buf, 0, sizeof(str_buf));
+
+	if (count > sizeof(str_buf))
+		count = sizeof(str_buf);
+
+	if (copy_from_user(str_buf, ubuf, count))
+		return -EFAULT;
+
+	str_buf[count] = 0;
+
+	mtk_drm_dbg_process_cmd(str_buf);
+
+	return ret;
+}
+
+static const struct file_operations mtk_drm_dbg_fops = {
+	.write = mtk_drm_dbg_write,
+	.open = mtk_drm_dbg_open,
+};
+
+static void mtk_drm_dbg_create_node(void)
+{
+	struct dentry *dbgfs =
+	    debugfs_create_file("mtkdrm", S_IFREG | S_IRUGO |
+				S_IWUSR | S_IWGRP, NULL, NULL,
+				&mtk_drm_dbg_fops);
+
+	if (IS_ERR(dbgfs))
+		return;
+
+	return;
+}
+
 void mtk_drm_dbg_dump_path(u32 pipe)
 {
 	struct mtk_drm_dbg_data *data = dbg_data;
@@ -366,6 +694,8 @@ void mtk_drm_dbg_init(struct platform_device *pdev)
 	dbg_data = (struct mtk_drm_dbg_data *)of_id->data;
 
 	mtk_drm_dbg_init_table(pdev);
+
+	mtk_drm_dbg_create_node();
 
 	mtk_drm_dbg_dump_info();
 }

@@ -14,6 +14,8 @@
 #ifndef MTK_DRM_DEBUG_H
 #define MTK_DRM_DEBUG_H
 
+extern u32 mtk_ovl_bg_clr_enable;
+
 void mtk_drm_dbg_init(struct platform_device *pdev);
 void mtk_drm_dbg_dump_path(u32 pipe);
 

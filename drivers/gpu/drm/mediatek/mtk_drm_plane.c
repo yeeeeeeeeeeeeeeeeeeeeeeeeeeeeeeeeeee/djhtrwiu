@@ -25,6 +25,7 @@
 #include "mtk_drm_fb.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
+#include "mtk_drm_debug.h"
 
 static const u32 formats[] = {
 	DRM_FORMAT_XRGB8888,
@@ -212,7 +213,10 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	addr += (plane->state->src.x1 >> 16) * fb->format->cpp[0];
 	addr += (plane->state->src.y1 >> 16) * pitch;
 
-	state->pending.enable = true;
+	if (mtk_ovl_bg_clr_enable)
+		state->pending.enable = false;
+	else
+		state->pending.enable = true;
 	state->pending.pitch = pitch;
 	state->pending.format = format;
 	state->pending.addr = addr;
