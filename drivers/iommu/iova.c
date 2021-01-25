@@ -649,6 +649,28 @@ __adjust_overlap_range(struct iova *iova,
 		*pfn_lo = iova->pfn_hi + 1;
 }
 
+int iova_dump_all(struct iova_domain *iovad)
+{
+	struct rb_node *node;
+	unsigned long flags;
+	struct iova *iova;
+	unsigned int shift = iova_shift(iovad);
+	dma_addr_t start, end;
+
+	spin_lock_irqsave(&iovad->iova_rbtree_lock, flags);
+	for (node = rb_first(&iovad->rbroot); node; node = rb_next(node)) {
+		iova = rb_entry(node, struct iova, node);
+
+		start = iova->pfn_lo << shift;
+		end = iova->pfn_hi << shift;
+		pr_info("this iova %pad - %pad.", &start, &end);
+	}
+	spin_unlock_irqrestore(&iovad->iova_rbtree_lock, flags);
+	pr_info("iova dump all done.");
+
+	return 0;
+}
+
 /**
  * reserve_iova - reserves an iova in the given range
  * @iovad: - iova domain pointer
