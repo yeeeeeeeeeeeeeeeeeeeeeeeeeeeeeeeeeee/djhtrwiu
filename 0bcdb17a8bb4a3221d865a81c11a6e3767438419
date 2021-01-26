@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e3c5f9_7d0a8720",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-26T00:15:31Z",
+      "side": 1,
+      "message": "Should the comment be the same for both of these functions?",
+      "revId": "0bcdb17a8bb4a3221d865a81c11a6e3767438419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
