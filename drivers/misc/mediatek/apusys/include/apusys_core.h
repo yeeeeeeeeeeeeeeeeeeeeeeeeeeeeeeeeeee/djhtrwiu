@@ -16,8 +16,8 @@ int power_wrapper_init(struct apusys_core_info *apu_core_info);
 void power_wrapper_uninit(void);
 int mdw_init(struct apusys_core_info *info);
 void mdw_exit(void);
-int mem_alloc_init(struct apusys_core_info *info);
-void mem_alloc_exit(void);
+int dma_buf_init(struct apusys_core_info *info);
+void dma_buf_exit(void);
 int reviser_remote_init(struct apusys_core_info *info);
 void reviser_remote_exit(void);
 int mdla_init(struct apusys_core_info *info);
@@ -29,7 +29,7 @@ void mdla_exit(void);
  */
 static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
 	power_wrapper_init,
-	mem_alloc_init,
+	dma_buf_init,
 	mdw_init,
 	reviser_remote_init,
 	mdla_init,
@@ -43,7 +43,7 @@ static void (*apusys_post_exit_func[])(void) = {
 	mdla_exit,
 	reviser_remote_exit,
 	mdw_exit,
-	mem_alloc_exit,
+	dma_buf_exit,
 	power_wrapper_uninit,
 };
 

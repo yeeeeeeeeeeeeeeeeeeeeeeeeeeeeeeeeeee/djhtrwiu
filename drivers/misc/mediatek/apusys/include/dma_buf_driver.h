@@ -12,15 +12,15 @@
  * GNU General Public License for more details.
  */
 
-#ifndef __MEM_ALLOC_IOCTL_H__
-#define __MEM_ALLOC_IOCTL_H__
+#ifndef __DMA_BUF_DRIVER_H__
+#define __DMA_BUF_DRIVER_H__
 
-enum vbuf_alloc_type {
-	VBUF_TYPE_ALLOC,
-	VBUF_TYPE_IMPORT,
+enum dbuf_alloc_type {
+	DBUF_TYPE_ALLOC,
+	DBUF_TYPE_IMPORT,
 };
 
-struct vbuf_alloc {
+struct dbuf_alloc {
 	uint32_t type;		/* alloc or import */
 	uint32_t req_size;	/* Type: alloc */
 	uint32_t cache_flag;	/* Type: alloc, to enable cache */
@@ -35,14 +35,28 @@ struct vbuf_alloc {
 	uint64_t kva;		/* output */
 };
 
-struct vbuf_free {
+struct dbuf_free {
 	uint64_t handle;
 };
 
-#define MEM_ALLOC_MAGICNO			'v'
-#define MEM_ALLOC_IOCTL_ALLOC					_IOWR(MEM_ALLOC_MAGICNO,  0,\
-					struct vbuf_alloc)
-#define MEM_ALLOC_IOCTL_FREE					_IOWR(MEM_ALLOC_MAGICNO,  1,\
-					struct vbuf_alloc)
+struct dbuf_map_iova {
+	uint64_t handle;	/* output */
+	uint32_t iova_addr;	/* output */
+	uint32_t iova_size;	/* output */
+};
 
-#endif /* __MEM_ALLOC_IOCTL_H__ */
+struct dbuf_map_kva {
+	uint64_t handle;	/* output */
+	uint64_t kva;		/* output */
+};
+
+int dbuf_alloc(struct dbuf_alloc *alloc_ctx);
+int dbuf_free(struct dbuf_free *free_ctx);
+int dbuf_map_iova(int fd, struct dbuf_map_iova *iova_ctx);
+int dbuf_map_kva(int fd, struct dbuf_map_kva *kva_ctx);
+int dbuf_ummap_iova(struct dbuf_map_iova *iova_ctx);
+int dbuf_ummap_kva(struct dbuf_map_kva *kva_ctx);
+
+struct device *dbuf_get_dev(void);
+
+#endif /* __DMA_BUF_DRIVER_H__ */

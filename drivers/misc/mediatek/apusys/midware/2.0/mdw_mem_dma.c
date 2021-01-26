@@ -5,7 +5,7 @@
 
 #include <linux/slab.h>
 
-
+#include <linux/dma-buf.h>
 #include <linux/dma-mapping.h>
 #include <asm/mman.h>
 #include <linux/slab.h>
@@ -15,7 +15,7 @@
 
 #include "mdw_cmn.h"
 #include "mdw_mem_cmn.h"
-#include "vpubuf-core.h"
+#include "dma_buf_driver.h"
 
 #define APUSYS_DMA_PAGE_SIZE PAGE_SIZE
 
@@ -25,7 +25,6 @@ struct mdw_mem_dev {
 
 static struct mdw_mem_dev md;
 
-#if 0
 
 static int check_arg(struct apusys_kmem *mem)
 {
@@ -52,31 +51,49 @@ static int check_arg(struct apusys_kmem *mem)
 
 	return ret;
 }
-#endif
+
+
 static int mdw_mem_dma_map_kva(struct apusys_kmem *mem)
 {
-
+	void *buffer = NULL;
+	struct dma_buf *d = NULL;
 	int ret = 0;
-	struct vbuf_alloc alloc_buf = {0};
-	unsigned char* data;
 
-	mdw_mem_debug("+\n");
+	if (!md.dev)
+		return -ENODEV;
 
-	alloc_buf.type = VBUF_TYPE_IMPORT;
-	alloc_buf.req_size = mem->size;
-	alloc_buf.imp_fd = mem->fd;
-	vbuf_std_alloc(&alloc_buf);
+	if (!mem)
+		return -EINVAL;
 
-	mem->iova = alloc_buf.iova_addr;
-	mem->iova_size = alloc_buf.iova_size;
-	mem->fd = (int) alloc_buf.exp_fd;
-	mem->khandle = alloc_buf.handle;
-	mem->kva = alloc_buf.kva;
+	d = dma_buf_get(mem->fd);
+	if (IS_ERR_OR_NULL(d)) {
+		ret = PTR_ERR(d);
+		mdw_drv_err("dma_buf_get(%d) failed: %d\n", mem->fd, ret);
+		return -EBADF;
+	}
 
+	ret = dma_buf_begin_cpu_access(d, DMA_FROM_DEVICE);
+	if (ret) {
+		mdw_drv_err("dma_buf_begin_cpu_access fail(%p)\n", d);
+		goto err;
+	}
+	/* map kernel va*/
+	//buffer = dma_buf_kmap(d, 0);
+
+	buffer = dma_buf_vmap(d);
+	if (IS_ERR_OR_NULL(buffer)) {
+		mdw_drv_err("map kernel va fail(%p)\n",	d);
+		ret = -ENOMEM;
+		goto err;
+	}
+
+	mem->d = d;
+	mem->kva = (uint64_t)buffer;
 	apu_mem_dbg(mem);
 
-	data = (unsigned char*)mem->kva;
-	mdw_mem_debug("[%x][%x][%x]\n", data[0], data[1], data[2] );
+err:
+	if (ret)
+		dma_buf_put(d);
 
 	return ret;
 }
@@ -84,63 +101,95 @@ static int mdw_mem_dma_map_kva(struct apusys_kmem *mem)
 static int mdw_mem_dma_map_iova(struct apusys_kmem *mem)
 {
 	int ret = 0;
-	struct vbuf_alloc alloc_buf = {0};
-	unsigned char* data;
+	struct dma_buf_attachment *attach;
+	struct sg_table *sgt;
+	struct dma_buf *d = NULL;
 
-	mdw_mem_debug("+\n");
+	if (!md.dev)
+		return -ENODEV;
 
-	alloc_buf.type = VBUF_TYPE_IMPORT;
-	alloc_buf.req_size = mem->size;
-	alloc_buf.imp_fd = mem->fd;
-	vbuf_std_alloc(&alloc_buf);
+	/* check argument */
+	if (check_arg(mem))
+		return -EINVAL;
 
-	mem->iova = alloc_buf.iova_addr;
-	mem->iova_size = alloc_buf.iova_size;
-	mem->fd = (int) alloc_buf.exp_fd;
-	mem->khandle = alloc_buf.handle;
-	mem->kva = alloc_buf.kva;
+	d = dma_buf_get(mem->fd);
 
-	data = (unsigned char*)mem->kva;
-	mdw_mem_debug("[%x][%x][%x]\n", data[0], data[1], data[2] );
+	if (IS_ERR_OR_NULL(d)) {
+		ret = PTR_ERR(d);
+		mdw_drv_err("dma_buf_get(%d) failed: %d\n", mem->fd, ret);
+		return -EBADF;
+	}
+
+	attach = dma_buf_attach(d, md.dev);
+	if (IS_ERR(attach)) {
+		ret = PTR_ERR(attach);
+		mdw_drv_err("dma_buf_attach failed: %d\n", ret);
+		goto free_import;
+	}
+
+	sgt = dma_buf_map_attachment(attach, DMA_BIDIRECTIONAL);
+	if (IS_ERR(sgt)) {
+		ret = PTR_ERR(sgt);
+		mdw_drv_err("dma_buf_map_attachment failed: %d\n", ret);
+		goto free_attach;
+	}
+
+	mem->iova = sg_dma_address(sgt->sgl);
+	mem->iova_size = sg_dma_len(sgt->sgl);
+	mem->attach = attach;
+	mem->sgt = sgt;
+	mem->d = d;
 
 	apu_mem_dbg(mem);
 
+	return ret;
+
+free_attach:
+	dma_buf_detach(d, attach);
+free_import:
+	dma_buf_put(d);
 	return ret;
 
 }
 
 static int mdw_mem_dma_unmap_iova(struct apusys_kmem *mem)
 {
-	int ret = 0;
-	struct vbuf_free free_buf = {0};
+	if (!md.dev)
+		return -ENODEV;
 
-	free_buf.handle = mem->khandle;
+	if (check_arg(mem) || (IS_ERR_OR_NULL(mem->d)) ||
+		IS_ERR_OR_NULL(mem->attach) ||
+		IS_ERR_OR_NULL(mem->sgt))
+		return -EINVAL;
 
-	vbuf_std_free(&free_buf);
-
-	mdw_mem_debug("+\n");
-
-
+	dma_buf_unmap_attachment(mem->attach, mem->sgt, DMA_BIDIRECTIONAL);
+	dma_buf_detach(mem->d, mem->attach);
+	dma_buf_put(mem->d);
 	apu_mem_dbg(mem);
+	mem->sgt = NULL;
+	mem->attach = NULL;
 
 
-	return ret;
+	return 0;
 }
 
 static int mdw_mem_dma_unmap_kva(struct apusys_kmem *mem)
 {
 	int ret = 0;
-	struct vbuf_free free_buf = {0};
 
+	if (!md.dev)
+		return -ENODEV;
 
+	if (check_arg(mem) || IS_ERR_OR_NULL(mem->d))
+		return -EINVAL;
 
-	free_buf.handle = mem->khandle;
-
-	vbuf_std_free(&free_buf);
-
-	mdw_mem_debug("+\n");
-
-
+	//dma_buf_kunmap(mem->d, 0, (void *)mem->kva);
+	dma_buf_vunmap(mem->d, (void *)mem->kva);
+	ret = dma_buf_end_cpu_access(mem->d, DMA_FROM_DEVICE);
+	if (ret)
+		mdw_drv_err("dma_buf_end_cpu_access fail(%p): %d\n",
+			mem->d, ret);
+	dma_buf_put(mem->d);
 	apu_mem_dbg(mem);
 
 	return ret;
@@ -149,7 +198,7 @@ static int mdw_mem_dma_unmap_kva(struct apusys_kmem *mem)
 
 static int mdw_mem_dma_alloc(struct apusys_kmem *mem)
 {
-	struct vbuf_alloc alloc_buf = {0};
+	struct dbuf_alloc alloc_buf = {0};
 	int ret = 0;
 
 	/* check argument */
@@ -157,12 +206,10 @@ static int mdw_mem_dma_alloc(struct apusys_kmem *mem)
 		mdw_drv_err("invalid argument\n");
 		return -EINVAL;
 	}
-
-	mdw_mem_debug("+alloc\n");
-	alloc_buf.type = VBUF_TYPE_ALLOC;
+	alloc_buf.type = DBUF_TYPE_ALLOC;
 	alloc_buf.req_size = mem->size;
 	alloc_buf.exp_flag = 1;
-	vbuf_std_alloc(&alloc_buf);
+	dbuf_alloc(&alloc_buf);
 
 
 
@@ -187,13 +234,11 @@ static int mdw_mem_dma_alloc(struct apusys_kmem *mem)
 
 static int mdw_mem_dma_free(struct apusys_kmem *mem)
 {
-	struct vbuf_free free_buf = {0};
+	struct dbuf_free free_buf = {0};
 
 	free_buf.handle = mem->khandle;
 
-	vbuf_std_free(&free_buf);
-
-	mdw_mem_debug("+free\n");
+	dbuf_free(&free_buf);
 
 	apu_mem_dbg(mem);
 	return 0;
@@ -215,7 +260,7 @@ static int mdw_mem_dma_init(void)
 {
 	mdw_mem_debug("+\n");
 
-	md.dev = vbuf_std_get_dev();
+	md.dev = dbuf_get_dev();
 	if (!md.dev) {
 		mdw_drv_err("get dma device null\n");
 		return -ENODEV;

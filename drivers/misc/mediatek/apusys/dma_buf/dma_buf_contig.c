@@ -19,11 +19,11 @@
 #include <linux/slab.h>
 #include <linux/dma-mapping.h>
 
-#include "vpubuf-core.h"
-#include "vpubuf-dma-contig.h"
-#include "vpubuf-memops.h"
+#include "dma_buf_core.h"
+#include "dma_buf_contig.h"
+#include "dma_buf_memops.h"
 
-struct vpu_dc_buf {
+struct dma_dc_buf {
 	struct device *dev;
 	void *vaddr;
 	unsigned long size;
@@ -34,7 +34,7 @@ struct vpu_dc_buf {
 	struct sg_table *remap_sgt;
 
 	/* MMAP related */
-	struct vpu_vmarea_handler handler;
+	struct dma_vmarea_handler handler;
 	atomic_t refcount;
 	struct sg_table *sgt_base;
 
@@ -49,7 +49,7 @@ struct vpu_dc_buf {
 /*         callbacks for all buffers         */
 /*********************************************/
 
-static struct sg_table *vpu_dc_get_base_sgt(struct vpu_dc_buf *buf)
+static struct sg_table *dma_dc_get_base_sgt(struct dma_dc_buf *buf)
 {
 	int ret;
 	struct sg_table *sgt;
@@ -69,16 +69,16 @@ static struct sg_table *vpu_dc_get_base_sgt(struct vpu_dc_buf *buf)
 	return sgt;
 }
 
-void *vpu_dc_cookie(void *buf_priv)
+void *dma_dc_cookie(void *buf_priv)
 {
-	struct vpu_dc_buf *buf = buf_priv;
+	struct dma_dc_buf *buf = buf_priv;
 
 	return &buf->dma_addr;
 }
 
-void *vpu_dc_vaddr(void *buf_priv)
+void *dma_dc_vaddr(void *buf_priv)
 {
-	struct vpu_dc_buf *buf = buf_priv;
+	struct dma_dc_buf *buf = buf_priv;
 
 	if (!buf->vaddr && buf->db_attach)
 		buf->vaddr = dma_buf_vmap(buf->db_attach->dmabuf);
@@ -86,16 +86,16 @@ void *vpu_dc_vaddr(void *buf_priv)
 	return buf->vaddr;
 }
 
-unsigned int vpu_dc_num_users(void *buf_priv)
+unsigned int dma_dc_num_users(void *buf_priv)
 {
-	struct vpu_dc_buf *buf = buf_priv;
+	struct dma_dc_buf *buf = buf_priv;
 
 	return atomic_read(&buf->refcount);
 }
 
-void vpu_dc_prepare(void *buf_priv)
+void dma_dc_prepare(void *buf_priv)
 {
-	struct vpu_dc_buf *buf = buf_priv;
+	struct dma_dc_buf *buf = buf_priv;
 	struct sg_table *sgt = buf->dma_sgt;
 
 	/* DMABUF exporter will flush the cache for us */
@@ -107,9 +107,9 @@ void vpu_dc_prepare(void *buf_priv)
 				       buf->dma_dir);
 }
 
-void vpu_dc_finish(void *buf_priv)
+void dma_dc_finish(void *buf_priv)
 {
-	struct vpu_dc_buf *buf = buf_priv;
+	struct dma_dc_buf *buf = buf_priv;
 	struct sg_table *sgt = buf->dma_sgt;
 
 	/* DMABUF exporter will flush the cache for us */
@@ -125,9 +125,9 @@ void vpu_dc_finish(void *buf_priv)
 /*        callbacks for MMAP buffers         */
 /*********************************************/
 
-void vpu_dc_put(void *buf_priv)
+void dma_dc_put(void *buf_priv)
 {
-	struct vpu_dc_buf *buf = buf_priv;
+	struct dma_dc_buf *buf = buf_priv;
 
 	if (!atomic_dec_and_test(&buf->refcount))
 		return;
@@ -146,11 +146,11 @@ void vpu_dc_put(void *buf_priv)
 	kfree(buf);
 }
 
-void *vpu_dc_alloc(struct device *dev, unsigned long size,
+void *dma_dc_alloc(struct device *dev, unsigned long size,
 			  enum dma_data_direction dma_dir, gfp_t gfp_flags,
 			  unsigned int is_cached)
 {
-	struct vpu_dc_buf *buf;
+	struct dma_dc_buf *buf;
 
 	buf = kzalloc(sizeof(*buf), GFP_KERNEL);
 	if (!buf)
@@ -173,23 +173,23 @@ void *vpu_dc_alloc(struct device *dev, unsigned long size,
 	buf->is_cached = is_cached;
 
 	buf->handler.refcount = &buf->refcount;
-	buf->handler.put = vpu_dc_put;
+	buf->handler.put = dma_dc_put;
 	buf->handler.arg = buf;
 
 	if (!buf->dma_sgt)
-		buf->dma_sgt = vpu_dc_get_base_sgt(buf);
+		buf->dma_sgt = dma_dc_get_base_sgt(buf);
 
 	atomic_inc(&buf->refcount);
 
 	return buf;
 }
 
-int vpu_dc_mmap(void *buf_priv, struct vm_area_struct *vma)
+int dma_dc_mmap(void *buf_priv, struct vm_area_struct *vma)
 {
-	struct vpu_dc_buf *buf = buf_priv;
+	struct dma_dc_buf *buf = buf_priv;
 	int ret;
 
-	LOG_INF("vpu_dc_mmap!!!!\n");
+	LOG_INF("dma_dc_mmap!!!!\n");
 
 	if (!buf)
 		return -EINVAL;
@@ -221,7 +221,7 @@ int vpu_dc_mmap(void *buf_priv, struct vm_area_struct *vma)
 
 	vma->vm_flags |= VM_DONTEXPAND | VM_DONTDUMP;
 	vma->vm_private_data = &buf->handler;
-	vma->vm_ops = &vpu_common_vm_ops;
+	vma->vm_ops = &dma_common_vm_ops;
 
 	vma->vm_ops->open(vma);
 
@@ -236,19 +236,19 @@ int vpu_dc_mmap(void *buf_priv, struct vm_area_struct *vma)
 /*         DMABUF ops for exporters          */
 /*********************************************/
 
-struct vpu_dc_attachment {
+struct dma_dc_attachment {
 	struct sg_table sgt;
 	enum dma_data_direction dma_dir;
 };
 
-static int vpu_dc_dmabuf_ops_attach(struct dma_buf *dbuf,
+static int dma_dc_dmabuf_ops_attach(struct dma_buf *dbuf,
 				    struct dma_buf_attachment *dbuf_attach)
 {
-	struct vpu_dc_attachment *attach;
+	struct dma_dc_attachment *attach;
 	unsigned int i;
 	struct scatterlist *rd, *wr;
 	struct sg_table *sgt;
-	struct vpu_dc_buf *buf = dbuf->priv;
+	struct dma_dc_buf *buf = dbuf->priv;
 	int ret;
 
 	attach = kzalloc(sizeof(*attach), GFP_KERNEL);
@@ -279,10 +279,10 @@ static int vpu_dc_dmabuf_ops_attach(struct dma_buf *dbuf,
 	return 0;
 }
 
-static void vpu_dc_dmabuf_ops_detach(struct dma_buf *dbuf,
+static void dma_dc_dmabuf_ops_detach(struct dma_buf *dbuf,
 				     struct dma_buf_attachment *db_attach)
 {
-	struct vpu_dc_attachment *attach = db_attach->priv;
+	struct dma_dc_attachment *attach = db_attach->priv;
 	struct sg_table *sgt;
 
 	if (!attach)
@@ -299,11 +299,11 @@ static void vpu_dc_dmabuf_ops_detach(struct dma_buf *dbuf,
 	db_attach->priv = NULL;
 }
 
-static struct sg_table *vpu_dc_dmabuf_ops_map(struct dma_buf_attachment
+static struct sg_table *dma_dc_dmabuf_ops_map(struct dma_buf_attachment
 					      *db_attach,
 					      enum dma_data_direction dma_dir)
 {
-	struct vpu_dc_attachment *attach = db_attach->priv;
+	struct dma_dc_attachment *attach = db_attach->priv;
 	/* stealing dmabuf mutex to serialize map/unmap operations */
 	struct mutex *lock = &db_attach->dmabuf->lock;
 	struct sg_table *sgt;
@@ -340,60 +340,60 @@ static struct sg_table *vpu_dc_dmabuf_ops_map(struct dma_buf_attachment
 	return sgt;
 }
 
-static void vpu_dc_dmabuf_ops_unmap(struct dma_buf_attachment *db_attach,
+static void dma_dc_dmabuf_ops_unmap(struct dma_buf_attachment *db_attach,
 				    struct sg_table *sgt,
 				    enum dma_data_direction dma_dir)
 {
 	/* nothing to be done here */
 }
 
-static void vpu_dc_dmabuf_ops_release(struct dma_buf *dbuf)
+static void dma_dc_dmabuf_ops_release(struct dma_buf *dbuf)
 {
-	/* drop reference obtained in vpu_dc_get_dmabuf */
-	vpu_dc_put(dbuf->priv);
+	/* drop reference obtained in dma_dc_get_dmabuf */
+	dma_dc_put(dbuf->priv);
 }
 
-static void *vpu_dc_dmabuf_ops_vmap(struct dma_buf *dbuf)
+static void *dma_dc_dmabuf_ops_vmap(struct dma_buf *dbuf)
 {
-	struct vpu_dc_buf *buf = dbuf->priv;
+	struct dma_dc_buf *buf = dbuf->priv;
 
 	return buf->vaddr;
 }
 
-static int vpu_dc_dmabuf_ops_mmap(struct dma_buf *dbuf,
+static int dma_dc_dmabuf_ops_mmap(struct dma_buf *dbuf,
 				  struct vm_area_struct *vma)
 {
-	return vpu_dc_mmap(dbuf->priv, vma);
+	return dma_dc_mmap(dbuf->priv, vma);
 }
 
-static struct dma_buf_ops vpu_dc_dmabuf_ops = {
-	.attach = vpu_dc_dmabuf_ops_attach,
-	.detach = vpu_dc_dmabuf_ops_detach,
-	.map_dma_buf = vpu_dc_dmabuf_ops_map,
-	.unmap_dma_buf = vpu_dc_dmabuf_ops_unmap,
-	.vmap = vpu_dc_dmabuf_ops_vmap,
-	.mmap = vpu_dc_dmabuf_ops_mmap,
-	.release = vpu_dc_dmabuf_ops_release,
+static struct dma_buf_ops dma_dc_dmabuf_ops = {
+	.attach = dma_dc_dmabuf_ops_attach,
+	.detach = dma_dc_dmabuf_ops_detach,
+	.map_dma_buf = dma_dc_dmabuf_ops_map,
+	.unmap_dma_buf = dma_dc_dmabuf_ops_unmap,
+	.vmap = dma_dc_dmabuf_ops_vmap,
+	.mmap = dma_dc_dmabuf_ops_mmap,
+	.release = dma_dc_dmabuf_ops_release,
 };
 
 
 
-struct dma_buf *vpu_dc_get_dmabuf(void *buf_priv, unsigned long flags)
+struct dma_buf *dma_dc_get_dmabuf(void *buf_priv, unsigned long flags)
 {
-	struct vpu_dc_buf *buf = buf_priv;
+	struct dma_dc_buf *buf = buf_priv;
 	struct dma_buf *dbuf;
 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
 
 	/* coherent memory is suitable for export */
 	buf->is_cached = 0;
 
-	exp_info.ops = &vpu_dc_dmabuf_ops;
+	exp_info.ops = &dma_dc_dmabuf_ops;
 	exp_info.size = buf->size;
 	exp_info.flags = flags;
 	exp_info.priv = buf;
 
 	if (!buf->sgt_base)
-		buf->sgt_base = vpu_dc_get_base_sgt(buf);
+		buf->sgt_base = dma_dc_get_base_sgt(buf);
 
 	if (WARN_ON(!buf->sgt_base))
 		return NULL;
@@ -402,45 +402,12 @@ struct dma_buf *vpu_dc_get_dmabuf(void *buf_priv, unsigned long flags)
 	if (IS_ERR(dbuf))
 		return NULL;
 
-	/* dmabuf keeps reference to vpu buffer */
+	/* dmabuf keeps reference to dma buffer */
 	atomic_inc(&buf->refcount);
 
 	return dbuf;
 }
 
-/*********************************************/
-/*       callbacks for USERPTR buffers       */
-/*********************************************/
-#if 0	/* to do */
-static void vpu_dc_put_userptr(void *buf_priv)
-{
-	struct vpu_dc_buf *buf = buf_priv;
-	struct sg_table *sgt = buf->dma_sgt;
-	int i;
-	struct page **pages;
-
-	if (sgt) {
-		DEFINE_DMA_ATTRS(attrs);
-
-		dma_set_attr(DMA_ATTR_SKIP_CPU_SYNC, &attrs);
-		/*
-		 * No need to sync to CPU, it's already synced to the CPU
-		 * since the finish() memop will have been called before this.
-		 */
-		dma_unmap_sg_attrs(buf->dev, sgt->sgl, sgt->orig_nents,
-				   buf->dma_dir, &attrs);
-		pages = frame_vector_pages(buf->vec);
-		/* sgt should exist only if vector contains pages... */
-		WARN_ON(IS_ERR(pages));
-		for (i = 0; i < frame_vector_count(buf->vec); i++)
-			set_page_dirty_lock(pages[i]);
-		sg_free_table(sgt);
-		kfree(sgt);
-	}
-	vpu_destroy_framevec(buf->vec);
-	kfree(buf);
-}
-#endif
 /*
  * For some kind of reserved memory there might be no struct page available,
  * so all that can be done to support such 'pages' is to try to convert
@@ -450,25 +417,25 @@ static void vpu_dc_put_userptr(void *buf_priv)
  */
 
 #ifdef __arch_pfn_to_dma
-static inline dma_addr_t vpu_dc_pfn_to_dma(struct device *dev,
+static inline dma_addr_t dma_dc_pfn_to_dma(struct device *dev,
 					   unsigned long pfn)
 {
 	return (dma_addr_t)__arch_pfn_to_dma(dev, pfn);
 }
 #elif defined(__pfn_to_bus)
-static inline dma_addr_t vpu_dc_pfn_to_dma(struct device *dev,
+static inline dma_addr_t dma_dc_pfn_to_dma(struct device *dev,
 					   unsigned long pfn)
 {
 	return (dma_addr_t)__pfn_to_bus(pfn);
 }
 #elif defined(__pfn_to_phys)
-static inline dma_addr_t vpu_dc_pfn_to_dma(struct device *dev,
+static inline dma_addr_t dma_dc_pfn_to_dma(struct device *dev,
 					   unsigned long pfn)
 {
 	return (dma_addr_t)__pfn_to_phys(pfn);
 }
 #else
-static inline dma_addr_t vpu_dc_pfn_to_dma(struct device *dev,
+static inline dma_addr_t dma_dc_pfn_to_dma(struct device *dev,
 					   unsigned long pfn)
 {
 	/* really, we cannot do anything better at this point */
@@ -479,7 +446,7 @@ static inline dma_addr_t vpu_dc_pfn_to_dma(struct device *dev,
 /*********************************************/
 /*       callbacks for DMABUF buffers        */
 /*********************************************/
-static struct sg_table *vpu_dup_sg_table(struct sg_table *table)
+static struct sg_table *dma_dup_sg_table(struct sg_table *table)
 {
 	struct sg_table *new_table;
 	int ret, i;
@@ -504,15 +471,15 @@ static struct sg_table *vpu_dup_sg_table(struct sg_table *table)
 	return new_table;
 }
 
-static void vpu_del_dup_sg_table(struct sg_table *table)
+static void dma_del_dup_sg_table(struct sg_table *table)
 {
 	sg_free_table(table);
 	kfree(table);
 }
 
-int vpu_dc_map_dmabuf(void *mem_priv)
+int dma_dc_map_dmabuf(void *mem_priv)
 {
-	struct vpu_dc_buf *buf = mem_priv;
+	struct dma_dc_buf *buf = mem_priv;
 	struct sg_table *sgt, *dup_sgt;
 
 	if (WARN_ON(!buf->db_attach)) {
@@ -533,7 +500,7 @@ int vpu_dc_map_dmabuf(void *mem_priv)
 	}
 
 	/* dup sgt */
-	dup_sgt = vpu_dup_sg_table(sgt);
+	dup_sgt = dma_dup_sg_table(sgt);
 
 	/* use dup_sgt to do remap */
 	dup_sgt->nents = dma_map_sg(buf->dev, dup_sgt->sgl,
@@ -541,7 +508,7 @@ int vpu_dc_map_dmabuf(void *mem_priv)
 						DMA_BIDIRECTIONAL);
 	if (!dup_sgt->nents) {
 		pr_err("failed to map scatterlist\n");
-		vpu_del_dup_sg_table(dup_sgt);
+		dma_del_dup_sg_table(dup_sgt);
 		return -EIO;
 	}
 
@@ -553,9 +520,9 @@ int vpu_dc_map_dmabuf(void *mem_priv)
 	return 0;
 }
 
-void vpu_dc_unmap_dmabuf(void *mem_priv)
+void dma_dc_unmap_dmabuf(void *mem_priv)
 {
-	struct vpu_dc_buf *buf = mem_priv;
+	struct dma_dc_buf *buf = mem_priv;
 	struct sg_table *sgt = buf->dma_sgt;
 	struct sg_table *dup_sgt = buf->remap_sgt;
 
@@ -578,7 +545,7 @@ void vpu_dc_unmap_dmabuf(void *mem_priv)
 	dma_unmap_sg(buf->dev, dup_sgt->sgl, dup_sgt->orig_nents, DMA_BIDIRECTIONAL);
 
 	/* del dup_sgt */
-	vpu_del_dup_sg_table(dup_sgt);
+	dma_del_dup_sg_table(dup_sgt);
 
 	dma_buf_unmap_attachment(buf->db_attach, sgt, buf->dma_dir);
 
@@ -586,25 +553,25 @@ void vpu_dc_unmap_dmabuf(void *mem_priv)
 	buf->dma_sgt = NULL;
 }
 
-void vpu_dc_detach_dmabuf(void *mem_priv)
+void dma_dc_detach_dmabuf(void *mem_priv)
 {
-	struct vpu_dc_buf *buf = mem_priv;
+	struct dma_dc_buf *buf = mem_priv;
 
-	/* if vpu works correctly you should never detach mapped buffer */
+	/* if dma works correctly you should never detach mapped buffer */
 	if (WARN_ON(buf->dma_addr))
-		vpu_dc_unmap_dmabuf(buf);
+		dma_dc_unmap_dmabuf(buf);
 
 	/* detach this attachment */
 	dma_buf_detach(buf->db_attach->dmabuf, buf->db_attach);
 	kfree(buf);
 }
 
-void *vpu_dc_attach_dmabuf(struct device *dev,
+void *dma_dc_attach_dmabuf(struct device *dev,
 				  struct dma_buf *dbuf,
 				  unsigned long size,
 				  enum dma_data_direction dma_dir)
 {
-	struct vpu_dc_buf *buf;
+	struct dma_dc_buf *buf;
 	struct dma_buf_attachment *dba;
 
 	if (dbuf->size < size)
@@ -631,24 +598,3 @@ void *vpu_dc_attach_dmabuf(struct device *dev,
 	return buf;
 }
 
-/*********************************************/
-/*       DMA CONTIG exported functions       */
-/*********************************************/
-
-const struct vpu_mem_ops vpu_dma_contig_memops = {
-	.alloc = vpu_dc_alloc,
-	.put = vpu_dc_put,
-	.get_dmabuf = vpu_dc_get_dmabuf,
-	.cookie = vpu_dc_cookie,
-	.vaddr = vpu_dc_vaddr,
-	.mmap = vpu_dc_mmap,
-	.get_userptr = NULL,	/* vpu_dc_get_userptr, */
-	.put_userptr = NULL,	/* vpu_dc_put_userptr, */
-	.prepare = vpu_dc_prepare,
-	.finish = vpu_dc_finish,
-	.map_dmabuf = vpu_dc_map_dmabuf,
-	.unmap_dmabuf = vpu_dc_unmap_dmabuf,
-	.attach_dmabuf = vpu_dc_attach_dmabuf,
-	.detach_dmabuf = vpu_dc_detach_dmabuf,
-	.num_users = vpu_dc_num_users,
-};

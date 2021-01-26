@@ -96,6 +96,7 @@ int mdw_mem_unmap_kva(struct apusys_kmem *km);
 int mdw_mem_init(void);
 void mdw_mem_exit(void);
 
+
 unsigned int mdw_mem_get_support(void);
 void mdw_mem_get_vlm(unsigned int *start, unsigned int *size);
 

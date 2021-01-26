@@ -20,11 +20,11 @@
 #include <linux/sched.h>
 #include <linux/file.h>
 
-#include "vpubuf-core.h"
-#include "vpubuf-memops.h"
+#include "dma_buf_core.h"
+#include "dma_buf_memops.h"
 #if 0	/* to do */
 /**
- * vpu_create_framevec() - map virtual addresses to pfns
+ * dma_create_framevec() - map virtual addresses to pfns
  * @start:	Virtual user address where we start mapping
  * @length:	Length of a range to map
  * @write:	Should we map for writing into the area
@@ -33,9 +33,9 @@
  * virtual address range passed in arguments. If pfns have corresponding pages,
  * page references are also grabbed to pin pages in memory. The function
  * returns pointer to the vector on success and error pointer in case of
- * failure. Returned vector needs to be freed via vpu_destroy_pfnvec().
+ * failure. Returned vector needs to be freed via dma_destroy_pfnvec().
  */
-struct frame_vector *vpu_create_framevec(unsigned long start,
+struct frame_vector *dma_create_framevec(unsigned long start,
 					 unsigned long length, bool write)
 {
 	int ret;
@@ -66,28 +66,28 @@ out_destroy:
 }
 
 /**
- * vpu_destroy_framevec() - release vector of mapped pfns
+ * dma_destroy_framevec() - release vector of mapped pfns
  * @vec:	vector of pfns / pages to release
  *
  * This releases references to all pages in the vector @vec (if corresponding
  * pfns are backed by pages) and frees the passed vector.
  */
-void vpu_destroy_framevec(struct frame_vector *vec)
+void dma_destroy_framevec(struct frame_vector *vec)
 {
 	put_vaddr_frames(vec);
 	frame_vector_destroy(vec);
 }
 #endif
 /**
- * vpu_common_vm_open() - increase refcount of the vma
+ * dma_common_vm_open() - increase refcount of the vma
  * @vma:	virtual memory region for the mapping
  *
  * This function adds another user to the provided vma. It expects
- * struct vpu_vmarea_handler pointer in vma->vm_private_data.
+ * struct dma_vmarea_handler pointer in vma->vm_private_data.
  */
-static void vpu_common_vm_open(struct vm_area_struct *vma)
+static void dma_common_vm_open(struct vm_area_struct *vma)
 {
-	struct vpu_vmarea_handler *h = vma->vm_private_data;
+	struct dma_vmarea_handler *h = vma->vm_private_data;
 
 	pr_debug("%s: %p, refcount: %d, vma: %08lx-%08lx\n",
 		 __func__, h, atomic_read(h->refcount), vma->vm_start,
@@ -97,15 +97,15 @@ static void vpu_common_vm_open(struct vm_area_struct *vma)
 }
 
 /**
- * vpu_common_vm_close() - decrease refcount of the vma
+ * dma_common_vm_close() - decrease refcount of the vma
  * @vma:	virtual memory region for the mapping
  *
  * This function releases the user from the provided vma. It expects
- * struct vpu_vmarea_handler pointer in vma->vm_private_data.
+ * struct dma_vmarea_handler pointer in vma->vm_private_data.
  */
-static void vpu_common_vm_close(struct vm_area_struct *vma)
+static void dma_common_vm_close(struct vm_area_struct *vma)
 {
-	struct vpu_vmarea_handler *h = vma->vm_private_data;
+	struct dma_vmarea_handler *h = vma->vm_private_data;
 
 	pr_debug("%s: %p, refcount: %d, vma: %08lx-%08lx\n",
 		 __func__, h, atomic_read(h->refcount), vma->vm_start,
@@ -115,10 +115,10 @@ static void vpu_common_vm_close(struct vm_area_struct *vma)
 }
 
 /**
- * vpu_common_vm_ops - common vm_ops used for tracking refcount of mmaped
+ * dma_common_vm_ops - common vm_ops used for tracking refcount of mmaped
  * video buffers
  */
-const struct vm_operations_struct vpu_common_vm_ops = {
-	.open = vpu_common_vm_open,
-	.close = vpu_common_vm_close,
+const struct vm_operations_struct dma_common_vm_ops = {
+	.open = dma_common_vm_open,
+	.close = dma_common_vm_close,
 };

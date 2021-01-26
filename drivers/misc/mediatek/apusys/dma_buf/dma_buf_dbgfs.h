@@ -12,10 +12,10 @@
  * GNU General Public License for more details.
  */
 
-#ifndef __MEM_ALLOC_DBGFS_H__
-#define __MEM_ALLOC_DBGFS_H__
+#ifndef __DMA_BUF_DBGFS_H__
+#define __DMA_BUF_DBGFS_H__
 
-int mem_alloc_create_sysfs(struct device *dev);
-void mem_alloc_remove_sysfs(struct device *dev);
+int dma_buf_create_sysfs(struct device *dev);
+void dma_buf_remove_sysfs(struct device *dev);
 
-#endif /* __MEM_ALLOC_DBGFS_H__ */
+#endif /* __DMA_BUF_DBGFS_H__ */
