@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb2817a_7493344f",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000886
+      },
+      "writtenOn": "2021-01-26T00:22:04Z",
+      "side": 1,
+      "message": "is this comment correct?  it looks the same as |core_id|.  in the other locations this was called out as fourcc, is that the case here?  if not the name should probably be changed.",
+      "revId": "5f12c9987afe82b2ab5f781bbb6c2d47d7ccded8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
