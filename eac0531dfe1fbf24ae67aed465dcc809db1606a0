@@ -16,6 +16,24 @@
       "message": "are these functions necessary?  they look to only be called from |mtk_vcodec_core_thread|",
       "revId": "eac0531dfe1fbf24ae67aed465dcc809db1606a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28586be5_bb0663e9",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-26T10:20:13Z",
+      "side": 1,
+      "message": "Remove",
+      "parentUuid": "e377f33a_095dbfa9",
+      "revId": "eac0531dfe1fbf24ae67aed465dcc809db1606a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
