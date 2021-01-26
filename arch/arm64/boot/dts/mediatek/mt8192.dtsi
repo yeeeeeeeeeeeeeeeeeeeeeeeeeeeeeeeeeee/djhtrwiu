@@ -2368,8 +2368,8 @@
 				"clk_apmixed_npupll_rate";
 		};
 
-		apu_mem_alloc {
-			compatible = "mediatek,apu_mem_alloc";
+		apu_dma_buf {
+			compatible = "mediatek,apu_dma_buf";
 			iommus = <&iommu_apu M4U_PORT_L22_APU_DATA>;
 		};
 
