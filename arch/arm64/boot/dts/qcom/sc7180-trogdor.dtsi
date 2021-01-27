@@ -559,6 +559,28 @@
 			#size-cells = <0>;
 		};
 
+		// TODO: revisit
+		usbpd_charger: usbpd-charger {
+			compatible = "google,cros-ec-usbpd-charger";
+			// #address-cells = <1>;
+			// #size-cells = <0>;
+			#cooling-cells = <2>;
+
+			/*
+			// usbpd_charger_0: charger@0 {
+			usbpd_charger_0: charger0 {
+				reg = <0>;
+				#cooling-cells = <2>;
+			};
+
+			// usbpd_charger_1: charger@1 {
+			usbpd_charger_1: charger1 {
+				reg = <1>;
+				#cooling-cells = <2>;
+			};
+			*/
+		};
+
 		typec {
 			compatible = "google,cros-ec-typec";
 			#address-cells = <1>;

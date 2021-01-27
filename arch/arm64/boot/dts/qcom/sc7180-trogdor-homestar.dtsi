@@ -124,6 +124,27 @@ ap_ts_pen_1v8: &i2c4 {
 	status = "okay";
 };
 
+&charger_thermal {
+	// TODO
+	polling-delay-passive = <1000>;
+	polling-delay = <1000>;
+
+	trips {
+		charger_alert0: trip-point0 {
+			temperature = <50000>;
+			hysteresis = <2000>;
+			type = "passive";
+		};
+	};
+
+	cooling-maps {
+		map0 {
+			trip = <&charger_alert0>;
+			cooling-device = <&usbpd_charger THERMAL_NO_LIMIT 20>;
+		};
+	};
+};
+
 &panel {
 	compatible = "samsung,atna33xc20";
 	enable-gpios = <&tlmm 12 GPIO_ACTIVE_HIGH>;
