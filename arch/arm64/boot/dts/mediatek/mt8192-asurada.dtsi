@@ -231,6 +231,12 @@
 			compatible = "restricted-dma-pool";
 			reg = <0 0xC0000000 0 0x4000000>;
 		};
+
+		scp_mem_reserved: scp_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0 0x50000000 0 0x2900000>;
+			no-map;
+		};
 	};
 
 	usb_vbus_5v0: fixedregulator@0 {
@@ -1690,6 +1696,7 @@
 };
 
 &scp {
+	memory-region = <&scp_mem_reserved>;
 	status = "okay";
 
 	cros_ec {
