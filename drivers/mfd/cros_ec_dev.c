@@ -82,11 +82,12 @@ static const struct mfd_cell cros_ec_rtc_cells[] = {
 static const struct mfd_cell cros_ec_sensorhub_cells[] = {
 	{ .name = "cros-ec-sensorhub", },
 };
-
+/*
 static const struct mfd_cell cros_usbpd_charger_cells[] = {
 	{ .name = "cros-usbpd-charger", },
 	{ .name = "cros-usbpd-logger", },
 };
+*/
 
 static const struct mfd_cell cros_usbpd_notify_cells[] = {
 	{ .name = "cros-usbpd-notify", },
@@ -103,11 +104,13 @@ static const struct cros_feature_to_cells cros_subdevices[] = {
 		.mfd_cells	= cros_ec_rtc_cells,
 		.num_cells	= ARRAY_SIZE(cros_ec_rtc_cells),
 	},
+	/*
 	{
 		.id		= EC_FEATURE_USB_PD,
 		.mfd_cells	= cros_usbpd_charger_cells,
 		.num_cells	= ARRAY_SIZE(cros_usbpd_charger_cells),
 	},
+	*/
 };
 
 static const struct mfd_cell cros_ec_platform_cells[] = {
