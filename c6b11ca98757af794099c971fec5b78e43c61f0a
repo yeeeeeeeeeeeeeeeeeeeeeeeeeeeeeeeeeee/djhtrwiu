@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa2d555e_d8b64b63",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-27T05:42:49Z",
+      "side": 1,
+      "message": "Sounds good to me. Now I see the changes needed for either way.",
+      "parentUuid": "3971155d_f4a91db2",
+      "range": {
+        "startLine": 1557,
+        "startChar": 1,
+        "endLine": 1557,
+        "endChar": 21
+      },
+      "revId": "c6b11ca98757af794099c971fec5b78e43c61f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5854dec_1277eece",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "msft_power_off needs to be called when the adapter is powered off. In go/croscl/2643054, msft_do_close is moved from this location so we can no longer call msft_power_off inside msft_do_close.",
       "parentUuid": "a5854dec_1277eece",
+      "range": {
+        "startLine": 1754,
+        "startChar": 1,
+        "endLine": 1754,
+        "endChar": 22
+      },
+      "revId": "c6b11ca98757af794099c971fec5b78e43c61f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d494d1c_8c6f139e",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-27T05:42:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "07619d79_46dde56c",
       "range": {
         "startLine": 1754,
         "startChar": 1,
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "Correct observation. The controller remove all monitors when adapter is powered off (without telling the host), and we need to explicitly re-add those on adapter power-on.",
       "parentUuid": "4bc106ab_f371e1b7",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 49
+      },
+      "revId": "c6b11ca98757af794099c971fec5b78e43c61f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e422c29e_823fa431",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-01-27T05:42:49Z",
+      "side": 1,
+      "message": "If there hasn\u0027t been comments about this, can we add one here?",
+      "parentUuid": "dbef0476_1532f3a6",
       "range": {
         "startLine": 242,
         "startChar": 2,
