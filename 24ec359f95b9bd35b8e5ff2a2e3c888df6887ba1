@@ -16,6 +16,24 @@
       "message": "is this ordering correct?  would you want to set the ctx, before enabling the hardware?",
       "revId": "24ec359f95b9bd35b8e5ff2a2e3c888df6887ba1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daeedf95_1850d4bd",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-27T06:56:13Z",
+      "side": 1,
+      "message": "No need to set ctx. ctx is just used for interrupt. Core is not work at now. Only set ctx is ok before core_decode.",
+      "parentUuid": "26dd4f1e_8d02bed1",
+      "revId": "24ec359f95b9bd35b8e5ff2a2e3c888df6887ba1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
