@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "ac96e55c_189cbd94",
         "filename": "/PATCHSET_LEVEL",
@@ -14,8 +15,24 @@
       "side": 1,
       "message": "Looks good enough for the manatee branch. Are we planning on upstreaming this?",
       "revId": "66b25f75b6e4028da69599a8ad91a36b2833813b",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83e1975_0a134967",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345866
+      },
+      "writtenOn": "2021-01-27T18:47:35Z",
+      "side": 1,
+      "message": "moving this change into a local patch files for chromeos-5.4-manatee.\nhttps://chromium-review.googlesource.com/c/chromiumos/overlays/board-overlays/+/2653168",
+      "revId": "66b25f75b6e4028da69599a8ad91a36b2833813b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
