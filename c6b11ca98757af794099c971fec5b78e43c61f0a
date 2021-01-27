@@ -229,6 +229,30 @@
       },
       "revId": "c6b11ca98757af794099c971fec5b78e43c61f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2eca31a_0a884e92",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-27T05:46:17Z",
+      "side": 1,
+      "message": "Ok, will do",
+      "parentUuid": "e422c29e_823fa431",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 49
+      },
+      "revId": "c6b11ca98757af794099c971fec5b78e43c61f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
