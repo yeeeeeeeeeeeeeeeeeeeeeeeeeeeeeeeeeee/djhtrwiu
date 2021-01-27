@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3971155d_f4a91db2",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-27T01:09:50Z",
+      "side": 1,
+      "message": "Because in go/croscl/2643054, we do an early return on msft_do_open() if msft is already instantiated. We need to do power_on everytime regardless msft of whether msft was instantiated before.\nOf course we can put them into the same function but then some modifying of the if condition is needed. I think this way leads to less potential conflict.\nWDYT?",
+      "parentUuid": "18a5ff7a_281275ea",
+      "range": {
+        "startLine": 1557,
+        "startChar": 1,
+        "endLine": 1557,
+        "endChar": 21
+      },
+      "revId": "c6b11ca98757af794099c971fec5b78e43c61f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5854dec_1277eece",
         "filename": "net/bluetooth/hci_core.c",
         "patchSetId": 2
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07619d79_46dde56c",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-27T01:09:50Z",
+      "side": 1,
+      "message": "msft_power_off needs to be called when the adapter is powered off. In go/croscl/2643054, msft_do_close is moved from this location so we can no longer call msft_power_off inside msft_do_close.",
+      "parentUuid": "a5854dec_1277eece",
+      "range": {
+        "startLine": 1754,
+        "startChar": 1,
+        "endLine": 1754,
+        "endChar": 22
+      },
+      "revId": "c6b11ca98757af794099c971fec5b78e43c61f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bc106ab_f371e1b7",
         "filename": "net/bluetooth/msft.c",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2021-01-26T18:49:15Z",
       "side": 1,
       "message": "Q: It looks like we simply reset the monitor-\u003estate rather than remove the patterns from the controller during powering off. I wonder if the controller automatically remove its pattern monitors in your experiments? Otherwise upon msft_power_on(), reregister_monitor_on_restart() would trigger the adding of all existing pattern monitors.",
+      "range": {
+        "startLine": 242,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 49
+      },
+      "revId": "c6b11ca98757af794099c971fec5b78e43c61f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbef0476_1532f3a6",
+        "filename": "net/bluetooth/msft.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-01-27T01:09:50Z",
+      "side": 1,
+      "message": "Correct observation. The controller remove all monitors when adapter is powered off (without telling the host), and we need to explicitly re-add those on adapter power-on.",
+      "parentUuid": "4bc106ab_f371e1b7",
       "range": {
         "startLine": 242,
         "startChar": 2,
