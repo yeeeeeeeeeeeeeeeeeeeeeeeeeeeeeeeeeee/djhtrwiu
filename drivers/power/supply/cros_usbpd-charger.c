@@ -6,6 +6,7 @@
  */
 
 #include <linux/module.h>
+#include <linux/of.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_data/cros_usbpd_notify.h>
@@ -581,8 +582,11 @@ static void cros_usbpd_charger_unregister_notifier(void *data)
 
 static int cros_usbpd_charger_probe(struct platform_device *pd)
 {
-	struct cros_ec_dev *ec_dev = dev_get_drvdata(pd->dev.parent);
-	struct cros_ec_device *ec_device = ec_dev->ec_dev;
+	// struct cros_ec_dev *ec_dev = dev_get_drvdata(pd->dev.parent);
+	// struct cros_ec_device *ec_device = ec_dev->ec_dev;
+	struct cros_ec_device *ec_device = dev_get_drvdata(pd->dev.parent);
+	struct cros_ec_dev *ec_dev = dev_get_drvdata(&ec_device->ec->dev);
+
 	struct power_supply_desc *psy_desc;
 	struct device *dev = &pd->dev;
 	struct charger_data *charger;
@@ -757,9 +761,18 @@ static int cros_usbpd_charger_resume(struct device *dev)
 static SIMPLE_DEV_PM_OPS(cros_usbpd_charger_pm_ops, NULL,
 			 cros_usbpd_charger_resume);
 
+#ifdef CONFIG_OF
+static const struct of_device_id cros_usbpd_charger_of_match[] = {
+	{ .compatible = "google,cros-ec-usbpd-charger" },
+	{},
+};
+MODULE_DEVICE_TABLE(of, cros_usbpd_charger_of_match);
+#endif
+
 static struct platform_driver cros_usbpd_charger_driver = {
 	.driver = {
 		.name = DRV_NAME,
+		.of_match_table = of_match_ptr(cros_usbpd_charger_of_match),
 		.pm = &cros_usbpd_charger_pm_ops,
 	},
 	.probe = cros_usbpd_charger_probe
