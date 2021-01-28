@@ -16,6 +16,24 @@
       "message": "I don\u0027t understand the purpose of this change.  But if you want to separate it, you also need to separate the DT bindings patch (https://crrev.com/c/2597244/12).",
       "revId": "afebd71e02b45c9f6fe6ac7aba30b5e333f2d139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180ff2b9_397d6105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415045
+      },
+      "writtenOn": "2021-01-28T08:23:29Z",
+      "side": 1,
+      "message": "Fritz reviewed  CL#2342825:\nThis looks to be unrelated to adding the encoder, can this be split out into it\u0027s own patch?\n\nI don\u0027t think this change need to be separated, I will take the modification back, and remove this change.\n\nThanks",
+      "parentUuid": "9814e4ca_b5faba4c",
+      "revId": "afebd71e02b45c9f6fe6ac7aba30b5e333f2d139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
