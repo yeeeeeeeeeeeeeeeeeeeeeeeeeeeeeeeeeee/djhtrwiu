@@ -13,6 +13,7 @@
 #include <linux/platform_device.h>
 #include <linux/power_supply.h>
 #include <linux/slab.h>
+#include <linux/thermal.h>
 
 #define CHARGER_USBPD_DIR_NAME			"CROS_USBPD_CHARGER%d"
 #define CHARGER_DEDICATED_DIR_NAME		"CROS_DEDICATED_CHARGER"
@@ -24,6 +25,19 @@
 #define CHARGER_MANUFACTURER_MODEL_LENGTH	32
 
 #define DRV_NAME "cros-usbpd-charger"
+
+struct usb_pd_2_0_power_range {
+	int mv;
+	int ma_min;
+	int ma_max;
+};
+
+static const struct usb_pd_2_0_power_range usb_pd_2_0_power_ranges[] = {
+	{ .mv = 20000, .ma_min = 2250, .ma_max = 3000 },
+	{ .mv = 15000, .ma_min = 1800, .ma_max = 3000 },
+	{ .mv = 9000, .ma_min = 1700, .ma_max = 3000 },
+	{ .mv = 5000, .ma_min = 0, .ma_max = 3000 },
+};
 
 struct port_data {
 	int port_number;
@@ -43,6 +57,11 @@ struct port_data {
 	unsigned long last_update;
 };
 
+struct input_limits {
+	u16 sysfs;
+	u16 cdev;
+};
+
 struct charger_data {
 	struct device *dev;
 	struct cros_ec_dev *ec_dev;
@@ -52,6 +71,11 @@ struct charger_data {
 	int num_registered_psy;
 	struct port_data *ports[EC_USB_PD_MAX_PORTS];
 	struct notifier_block notifier;
+
+	// TODO
+	struct input_limits input_current_limit;
+	struct input_limits input_voltage_limit;
+	int charge_power_limit;
 };
 
 static enum power_supply_property cros_usbpd_charger_props[] = {
@@ -63,6 +87,8 @@ static enum power_supply_property cros_usbpd_charger_props[] = {
 	POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN,
 	POWER_SUPPLY_PROP_VOLTAGE_NOW,
 	POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT_MAX,
+	POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT,
+	POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT_MAX,
 	POWER_SUPPLY_PROP_MODEL_NAME,
 	POWER_SUPPLY_PROP_MANUFACTURER,
 	POWER_SUPPLY_PROP_USB_TYPE
@@ -85,6 +111,7 @@ static enum power_supply_usb_type cros_usbpd_charger_usb_types[] = {
 	POWER_SUPPLY_USB_TYPE_APPLE_BRICK_ID
 };
 
+// TODO: get rid of these
 /* Input voltage/current limit in mV/mA. Default to none. */
 static u16 input_voltage_limit = EC_POWER_LIMIT_NONE;
 static u16 input_current_limit = EC_POWER_LIMIT_NONE;
@@ -364,7 +391,10 @@ static int cros_usbpd_charger_set_ext_power_limit(struct charger_data *charger,
 	req.current_lim = current_lim;
 	req.voltage_lim = voltage_lim;
 
-	ret = cros_usbpd_charger_ec_command(charger, 0,
+	// TODO: can we change this without breaking things?
+	// ectool doesn't support v0
+	// ret = cros_usbpd_charger_ec_command(charger, 0,
+	ret = cros_usbpd_charger_ec_command(charger, 1,
 					    EC_CMD_EXTERNAL_POWER_LIMIT,
 					    &req, sizeof(req), NULL, 0);
 	if (ret < 0)
@@ -382,6 +412,27 @@ static void cros_usbpd_charger_power_changed(struct power_supply *psy)
 
 	for (i = 0; i < charger->num_registered_psy; i++)
 		cros_usbpd_charger_get_port_status(charger->ports[i], false);
+}
+
+static int __maybe_unused cros_usbpd_charger_get_charge_power_limits(int max_mw, u16 *max_mv,
+								     u16 *max_ma)
+{
+	int i;
+
+	for (i = 0; i < ARRAY_SIZE(usb_pd_2_0_power_ranges); i++) {
+		const struct usb_pd_2_0_power_range *pr = &usb_pd_2_0_power_ranges[i];
+
+		u16 min = (pr->mv * pr->ma_min) / 1000;
+		u16 max = (pr->mv * pr->ma_max) / 1000;
+
+		if (max_mw >= min && max_mw <= max) {
+			*max_mv = pr->mv;
+			*max_ma = max_mw * 1000 / *max_mv;
+			return 0;
+		}
+	}
+
+	return -1;
 }
 
 static int cros_usbpd_charger_get_prop(struct power_supply *psy,
@@ -417,6 +468,7 @@ static int cros_usbpd_charger_get_prop(struct power_supply *psy,
 	case POWER_SUPPLY_PROP_VOLTAGE_MAX_DESIGN:
 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
 	case POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT_MAX:
+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT_MAX: // TODO: really?
 		ret = cros_usbpd_charger_get_port_status(port, true);
 		if (ret < 0) {
 			dev_err(dev, "Failed to get port status (err:0x%x)\n",
@@ -444,8 +496,27 @@ static int cros_usbpd_charger_get_prop(struct power_supply *psy,
 	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
 		val->intval = port->psy_voltage_now * 1000;
 		break;
+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT:
+		if (charger->charge_power_limit == EC_POWER_LIMIT_NONE)
+			val->intval = -1;
+		else
+			// TODO: nope
+			val->intval = charger->charge_power_limit;
+		break;
 	case POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT_MAX:
 		val->intval = 0;
+		break;
+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT:
+		if (charger->charge_power_limit == EC_POWER_LIMIT_NONE)
+			val->intval = -1;
+		else
+			val->intval = charger->charge_power_limit * 1000;
+		break;
+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT_MAX:
+		// TODO
+		// val->intval = port->psy_power_max;
+		// val->intval = 100000; // 100W, could the EC provide a DUT specific max?
+		val->intval = 45000000; // 45W, could the EC provide a DUT specific max?
 		break;
 	case POWER_SUPPLY_PROP_USB_TYPE:
 		val->intval = port->psy_usb_type;
@@ -469,6 +540,7 @@ static int cros_usbpd_charger_get_prop(struct power_supply *psy,
 		val->strval = port->manufacturer;
 		break;
 	default:
+		dev_err(dev, "DBG: arggggg: %d\n", psp);
 		return -EINVAL;
 	}
 
@@ -483,7 +555,8 @@ static int cros_usbpd_charger_set_prop(struct power_supply *psy,
 	struct charger_data *charger = port->charger;
 	struct device *dev = charger->dev;
 	int port_number, ret;
-	u16 intval;
+	u16 intval, abs_limit;
+	u16 current_limit, voltage_limit;
 
 	/* U16_MAX in mV/mA is the maximum supported value */
 	if (val->intval >= U16_MAX * 1000)
@@ -506,12 +579,42 @@ static int cros_usbpd_charger_set_prop(struct power_supply *psy,
 			port_number = port->port_number;
 		ret = cros_usbpd_set_override_ports(charger, port_number);
 		break;
-	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
-		ret = cros_usbpd_charger_set_ext_power_limit(charger, intval,
-							input_voltage_limit);
+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT:
+		// TODO: check against max
+
+		// TODO: take separate voltage/current limits into account
+		if (cros_usbpd_charger_get_charge_power_limits(intval, &voltage_limit,
+							       &current_limit))
+			return -EINVAL;
+
+		dev_warn(dev, "DBG: charge power limits for %dmW: %dmV, %dmA\n",
+			 intval, voltage_limit, current_limit);
+
+		ret = cros_usbpd_charger_set_ext_power_limit(charger, current_limit,
+							     voltage_limit);
 		if (ret < 0)
 			break;
 
+		charger->charge_power_limit = intval;
+		break;
+
+	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
+		abs_limit = min(intval, charger->input_current_limit.cdev);
+
+
+		dev_warn(dev, "DBG: current limit: %dmA, voltage limit: %d\n",
+			 intval , input_voltage_limit);
+
+		/*
+		  ret = cros_usbpd_charger_set_ext_power_limit(charger, abs_limit,
+							input_voltage_limit);
+		*/
+		ret = cros_usbpd_charger_set_ext_power_limit(charger, intval,
+							     input_voltage_limit);
+		if (ret < 0)
+			break;
+
+		charger->input_current_limit.sysfs = intval; // TODO
 		input_current_limit = intval;
 		if (input_current_limit == EC_POWER_LIMIT_NONE)
 			dev_info(dev,
@@ -522,12 +625,15 @@ static int cros_usbpd_charger_set_prop(struct power_supply *psy,
 			  input_current_limit);
 		break;
 	case POWER_SUPPLY_PROP_INPUT_VOLTAGE_LIMIT:
+		abs_limit = min(intval, charger->input_voltage_limit.cdev);
+
 		ret = cros_usbpd_charger_set_ext_power_limit(charger,
 							input_current_limit,
-							intval);
+						        abs_limit);
 		if (ret < 0)
 			break;
 
+		charger->input_voltage_limit.sysfs = intval; // TODO
 		input_voltage_limit = intval;
 		if (input_voltage_limit == EC_POWER_LIMIT_NONE)
 			dev_info(dev,
@@ -551,6 +657,7 @@ static int cros_usbpd_charger_property_is_writeable(struct power_supply *psy,
 
 	switch (psp) {
 	case POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT_MAX:
+	case POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT:
 	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
 	case POWER_SUPPLY_PROP_INPUT_VOLTAGE_LIMIT:
 		ret = 1;
@@ -605,6 +712,13 @@ static int cros_usbpd_charger_probe(struct platform_device *pd)
 	charger->ec_device = ec_device;
 
 	platform_set_drvdata(pd, charger);
+
+	charger->input_current_limit.sysfs =				\
+		charger->input_current_limit.cdev = EC_POWER_LIMIT_NONE;
+	charger->input_voltage_limit.sysfs =				\
+		charger->input_voltage_limit.cdev = EC_POWER_LIMIT_NONE;
+
+	charger->charge_power_limit = EC_POWER_LIMIT_NONE;
 
 	/*
 	 * We need to know the number of USB PD ports in order to know whether
@@ -676,6 +790,9 @@ static int cros_usbpd_charger_probe(struct platform_device *pd)
 		psy_desc->external_power_changed =
 					cros_usbpd_charger_power_changed;
 		psy_cfg.drv_data = port;
+
+		if (dev->of_node)
+			psy_cfg.of_node = dev->of_node;
 
 		if (cros_usbpd_charger_port_is_dedicated(port)) {
 			sprintf(port->name, CHARGER_DEDICATED_DIR_NAME);
