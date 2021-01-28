@@ -34,6 +34,24 @@
       "parentUuid": "9814e4ca_b5faba4c",
       "revId": "afebd71e02b45c9f6fe6ac7aba30b5e333f2d139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f2d994_3437c10b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-28T08:25:36Z",
+      "side": 1,
+      "message": "I saw Fritz\u0027s review comment.  If you want to put it back, probably you need to explain what does the dma_set_mask_and_coherent() for and is it directly related to the MT8192 support.",
+      "parentUuid": "180ff2b9_397d6105",
+      "revId": "afebd71e02b45c9f6fe6ac7aba30b5e333f2d139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
