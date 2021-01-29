@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc6365f_6c910d56",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T05:42:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78d2940b_94540aec",
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "889f85e6_d99dd571",
@@ -118,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d440e70a_0f4b9262",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T05:42:58Z",
+      "side": 1,
+      "message": "It is okay to put them into a \"TEST-ONLY\" hack patch for your testing.",
+      "parentUuid": "15b2bb83_f1e29220",
+      "range": {
+        "startLine": 121,
+        "startChar": 14,
+        "endLine": 121,
+        "endChar": 19
+      },
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9380768_f58836d0",
@@ -155,6 +197,30 @@
       "side": 1,
       "message": "In face, this is upstream code. Of course, I can change is also.",
       "parentUuid": "e9380768_f58836d0",
+      "range": {
+        "startLine": 171,
+        "startChar": 9,
+        "endLine": 171,
+        "endChar": 14
+      },
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00bdc637_aefdf324",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-01-29T05:42:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "974483b0_d64216a9",
       "range": {
         "startLine": 171,
         "startChar": 9,
