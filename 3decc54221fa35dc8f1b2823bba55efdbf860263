@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58507afd_fdec4a6b",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:22:14Z",
+      "side": 1,
+      "message": "Fix it",
+      "parentUuid": "d440e70a_0f4b9262",
+      "range": {
+        "startLine": 121,
+        "startChar": 14,
+        "endLine": 121,
+        "endChar": 19
+      },
+      "revId": "3decc54221fa35dc8f1b2823bba55efdbf860263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9380768_f58836d0",
