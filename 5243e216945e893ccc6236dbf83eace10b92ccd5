@@ -16,6 +16,24 @@
       "message": "Just feel mtk_vcodec_core_thead() shouldn\u0027t put into\n\ndrivers/media/platform/mtk-vcodec/mtk_vcodec_msg_queue.c",
       "revId": "5243e216945e893ccc6236dbf83eace10b92ccd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b565466f_970147db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:20:46Z",
+      "side": 1,
+      "message": "Core thread just get lat buffer message to decode, Maybe chang the file name?",
+      "parentUuid": "d2bbadd4_252844ff",
+      "revId": "5243e216945e893ccc6236dbf83eace10b92ccd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
