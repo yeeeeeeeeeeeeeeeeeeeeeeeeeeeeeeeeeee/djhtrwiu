@@ -16,6 +16,24 @@
       "message": "Curious about:\n\nYou are adding something to drivers/media/platform/mtk-vcodec/vdec_vpu_if.h.  Per *VPU*, I think MT8192 doesn\u0027t use it?",
       "revId": "1d0e038375cf9e68e0af616e6b38bb9fb4e8ac5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9dbd60_56531ede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319018
+      },
+      "writtenOn": "2021-01-30T02:22:06Z",
+      "side": 1,
+      "message": "mt8192 not only use : vpu_dec_start/end, also need to use : vpu_dec_core/vpu_dec_core_end",
+      "parentUuid": "651858ca_c5d772e5",
+      "revId": "1d0e038375cf9e68e0af616e6b38bb9fb4e8ac5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
