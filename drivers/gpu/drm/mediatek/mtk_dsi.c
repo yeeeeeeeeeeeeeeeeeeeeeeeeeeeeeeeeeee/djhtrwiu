@@ -559,6 +559,10 @@ static void mtk_dsi_config_vdo_timing(struct mtk_dsi *dsi)
 		horizontal_backporch_byte = MIN_HBP_BYTE;
 	}
 
+	horizontal_sync_active_byte = ((horizontal_sync_active_byte + dsi->lanes - 1) / dsi->lanes) * dsi->lanes - 2;
+	horizontal_backporch_byte = ((horizontal_backporch_byte + dsi->lanes - 1) / dsi->lanes) * dsi->lanes - 2;
+	horizontal_frontporch_byte = ((horizontal_frontporch_byte + dsi->lanes - 1) / dsi->lanes) * dsi->lanes - 2;
+
 	writel(horizontal_sync_active_byte, dsi->regs + DSI_HSA_WC);
 	writel(horizontal_backporch_byte, dsi->regs + DSI_HBP_WC);
 	writel(horizontal_frontporch_byte, dsi->regs + DSI_HFP_WC);
