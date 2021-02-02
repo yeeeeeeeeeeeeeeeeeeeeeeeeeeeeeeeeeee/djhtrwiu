@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b33906c_f11f82a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-02-02T23:12:03Z",
+      "side": 1,
+      "message": "confusing commit message, but it is explained by the bug, thanks.",
+      "revId": "b35327b0da75dd78a72afc1c2ebc8ffebc89f342",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
