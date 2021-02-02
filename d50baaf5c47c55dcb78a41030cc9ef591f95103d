@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8dd81a_8904c85e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-02-02T16:39:52Z",
+      "side": 1,
+      "message": "When I apply this patch together with the prior one my lazor devices have no audio at all.",
+      "revId": "d50baaf5c47c55dcb78a41030cc9ef591f95103d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
