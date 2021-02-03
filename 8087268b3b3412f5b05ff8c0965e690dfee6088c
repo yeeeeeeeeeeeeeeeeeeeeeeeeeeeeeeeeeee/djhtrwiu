@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42856f9_872e812b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-02-03T00:33:32Z",
+      "side": 1,
+      "message": "removing myself from the attention set, pending updates from Realtek on this series",
+      "revId": "8087268b3b3412f5b05ff8c0965e690dfee6088c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
