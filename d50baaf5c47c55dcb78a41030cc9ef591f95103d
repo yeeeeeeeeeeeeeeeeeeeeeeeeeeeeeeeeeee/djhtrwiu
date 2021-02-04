@@ -16,6 +16,24 @@
       "message": "When I apply this patch together with the prior one my lazor devices have no audio at all.",
       "revId": "d50baaf5c47c55dcb78a41030cc9ef591f95103d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb781bc5_a574f8f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-02-04T06:07:09Z",
+      "side": 1,
+      "message": "Asked qcom to upload a patch to fix:\nhttps://source.corp.google.com/chromeos_public/src/third_party/kernel/v5.4/arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi;l\u003d322?q\u003dsc7180-trogdor.dtsi\u0026sq\u003dpackage:chromeos_public%20\n\nto\n\n```\nsound-dai \u003d \u003c\u0026lpass_cpu LPASS_DP_RX\u003e;\n```\nand some other hard-coded ids.",
+      "parentUuid": "4e8dd81a_8904c85e",
+      "revId": "d50baaf5c47c55dcb78a41030cc9ef591f95103d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
