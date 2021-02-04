@@ -52,6 +52,24 @@
       "parentUuid": "eb781bc5_a574f8f1",
       "revId": "d50baaf5c47c55dcb78a41030cc9ef591f95103d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b54ddcc_93c5bb00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-02-04T19:21:59Z",
+      "side": 1,
+      "message": "So we\u0027re waiting for qcom to send a patch upstream to fix the LPASS_DP_RX number? Can we fix that ourselves? As far as I know the DP audio stuff isn\u0027t upstream so it\u0027s all FROMLIST/CHROMIUM CLs right now.",
+      "parentUuid": "67cf4c5f_d2848ad9",
+      "revId": "d50baaf5c47c55dcb78a41030cc9ef591f95103d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
