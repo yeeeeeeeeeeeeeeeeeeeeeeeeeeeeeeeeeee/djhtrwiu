@@ -16,6 +16,63 @@
       "message": "Not sure how I can make kernel/dma/direct.c prettier.",
       "revId": "8eac8b985e4518e962b3a9cbd40fc1fdb098c70b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757cef02_669524ed",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-04T22:42:29Z",
+      "side": 1,
+      "message": "You mean those? Yes, it\u0027s not awesome...\n\nI didn\u0027t look into the details (so I don\u0027t know what this is about exactly)\n\nMaybe you can create a wrapper since you are using this pattern 3 times in the file?\n\nstatic void __dma_free_contiguous(dev, page, size) {\n#ifdef CONFIG_DMA_RESTRICTED_POOL\n   if (dev_swiotlb_free(dev, page, size))\n      return;\n#endif\n\n   dma_free_contiguous(dev, page, size);\n}\n\n(not sure what the function name should be...)\n\nOr have dma_free_contiguous itself call dev_swiotlb_free? (or are there use cases for dma_free_contiguous where calling dev_swiotlb_free is not ok?)\n\n[I realize this may not work because the condition is inverted sometimes? Simpler advise below]",
+      "revId": "8eac8b985e4518e962b3a9cbd40fc1fdb098c70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c3c159_23e940ce",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-04T22:42:29Z",
+      "side": 1,
+      "message": "Actually since you are always in the last lines of the function, you can just:\n\n  #ifdef CONFIG_DMA_RESTRICTED_POOL\n    if (dev_swiotlb_free(dev, page, size))\n      return NULL;\n  #endif\n    dma_free_contiguous(dev, page, size);\n    return NULL;",
+      "revId": "8eac8b985e4518e962b3a9cbd40fc1fdb098c70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e46957_640b7216",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-04T22:42:29Z",
+      "side": 1,
+      "message": "why is there no PAGE_ALIGN here? (or why is there a PAGE_ALIGN above?)",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 293,
+        "endChar": 12
+      },
+      "revId": "8eac8b985e4518e962b3a9cbd40fc1fdb098c70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
