@@ -161,6 +161,17 @@
 
 #define  I2C_ADDR_7E_FLASH_CONTROLLER  0x7E
 
+#define R_RAM_CTRL              0x05
+/* bit positions */
+#define FLASH_DONE              BIT(7)
+#define BOOT_LOAD_DONE          BIT(6)
+#define CRC_OK                  BIT(5)
+#define LOAD_DONE               BIT(4)
+#define O_RW_DONE               BIT(3)
+#define FUSE_BUSY               BIT(2)
+#define DECRYPT_EN              BIT(1)
+#define LOAD_START              BIT(0)
+
 #define FLASH_SRAM_SEL          0x00
 #define SRAM_ADDR_HIGH          0x01
 #define SRAM_ADDR_LOW           0x02
@@ -169,10 +180,25 @@
 #define FLASH_LOAD_STA          0x05
 #define FLASH_LOAD_STA_CHK	BIT(7)
 
-#define FLASH_ADDR_LOW          0x0F
-#define FLASH_ADDR_HIGH         0x10
+#define FLASH_ADDR_HIGH         0x0F
+#define FLASH_ADDR_LOW          0x10
 #define FLASH_LEN_HIGH          0x31
 #define FLASH_LEN_LOW           0x32
+
+#define R_FLASH_RW_CTRL         0x33
+/* bit positions */
+#define READ_DELAY_SELECT       BIT(7)
+#define GENERAL_INSTRUCTION_EN  BIT(6)
+#define FLASH_ERASE_EN          BIT(5)
+#define RDID_READ_EN            BIT(4)
+#define REMS_READ_EN            BIT(3)
+#define WRITE_STATUS_EN         BIT(2)
+#define FLASH_READ              BIT(1)
+#define FLASH_WRITE             BIT(0)
+
+#define FLASH_BUF_BASE_ADDR     0x60
+#define FLASH_BUF_LEN           0x20
+#define FLASH_KEY_OFFSET        0x8000
 
 #define  XTAL_FRQ_SEL    0x3F
 /* bit field positions */
@@ -408,8 +434,8 @@ struct anx7625_data {
 	atomic_t power_status;
 	int hpd_status;
 	int hpd_high_cnt;
-	int hdcp_support;
 	int hdcp_en;
+	int dp_en;
 	/* Lock for work queue */
 	struct mutex lock;
 	struct i2c_client *client;
@@ -427,6 +453,7 @@ struct anx7625_data {
 	hdmi_codec_plugged_cb plugged_cb;
 	struct device *codec_dev;
 	struct delayed_work audio_dwork;
+	struct drm_connector connector;
 
 	struct anx7625_port_data typec_ports[2];
 };
