@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4317b6_de3d0533",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-02-05T07:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "757cef02_669524ed",
+      "revId": "8eac8b985e4518e962b3a9cbd40fc1fdb098c70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98c3c159_23e940ce",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a8261ca_31e026b3",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-02-05T07:03:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98c3c159_23e940ce",
+      "revId": "8eac8b985e4518e962b3a9cbd40fc1fdb098c70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15e46957_640b7216",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-02-04T22:42:29Z",
       "side": 1,
       "message": "why is there no PAGE_ALIGN here? (or why is there a PAGE_ALIGN above?)",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 293,
+        "endChar": 12
+      },
+      "revId": "8eac8b985e4518e962b3a9cbd40fc1fdb098c70b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650876bf_a3792903",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-02-05T07:03:00Z",
+      "side": 1,
+      "message": "I\u0027m not sure actually. Maybe dma_free_contiguous doesn\u0027t require PAGE_ALIGN? The dma_free_from_pool above also has PAGE_ALIGN though.",
+      "parentUuid": "15e46957_640b7216",
       "range": {
         "startLine": 293,
         "startChar": 8,
