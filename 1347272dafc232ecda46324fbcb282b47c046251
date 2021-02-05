@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998733ea_9d5f0096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-02-05T19:53:51Z",
+      "side": 1,
+      "message": "One-off patch here: https://patchwork.kernel.org/project/netdevbpf/patch/YBjpTU2oejkNIULT@mwanda/",
+      "revId": "1347272dafc232ecda46324fbcb282b47c046251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
