@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839c676d_f7adf2cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-05T05:36:02Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "0e94d6b7b5c8243bc1851d1ae216c981826b1b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d2ff06_8f144d3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-05T05:36:02Z",
+      "side": 1,
+      "message": "Core thread:\n1. Gets lat_buf from core msg queue.\n2. Proceeds core decode.\n3. Puts the lat_buf back to lat msg queue.\n\nBoth H264 and VP9 rely on the core thread.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "0e94d6b7b5c8243bc1851d1ae216c981826b1b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e0fb02_411e2e31",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_drv.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-05T05:36:02Z",
+      "side": 1,
+      "message": "Both VP9 and H264 use it, right?",
+      "range": {
+        "startLine": 488,
+        "startChar": 21,
+        "endLine": 488,
+        "endChar": 33
+      },
+      "revId": "0e94d6b7b5c8243bc1851d1ae216c981826b1b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
