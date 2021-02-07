@@ -60,7 +60,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 	u32 mutex_sof = 0;
 	int mdp_color = 0;
 	int index;
-	u8 subsys_id = path->mdp_dev->mm_mutex.subsys_id;
+	u16 subsys_id = path->mdp_dev->mm_mutex.subsys_id;
 
 	/* Default value */
 	memset(subfrm, 0, sizeof(*subfrm));
@@ -70,65 +70,98 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		if (is_output_disable(ctx->param, count))
 			continue;
 		switch (ctx->comp->id) {
-		/**********************************************
-		 * Name            MSB LSB
-		 * DISP_MUTEX_MOD   23   0
-		 *
-		 * Specifies which modules are in this mutex.
-		 * Every bit denotes a module. Bit definition:
-		 *  2 mdp_rdma0
-		 *  4 mdp_rsz0
-		 *  5 mdp_rsz1
-		 *  6 mdp_tdshp
-		 *  7 mdp_wrot0
-		 *  8 mdp_wdma
-		 *  13 mdp_color
-		 *  23 mdp_aal
-		 *  24 mdp_ccorr
-		 **********************************************/
-		case MDP_AAL0:
-			subfrm->mutex_mod |= 1 << 23;
+        /**********************************************
+             * Name            MSB LSB
+             * MDP_MUTEX_MOD0   31   0
+             * MDP_MUTEX_MOD1    1   0
+             *
+             * Specifies which modules are in this mutex.
+             * Every bit denotes a module. Bit definition:
+             *  0 mdp_rdma0
+             *  1 mdp_rdma1
+             *  2 mdp_aal0
+             *  3 mdp_aal1
+             *  4 mdp_hdr0
+             *  5 mdp_hdr1
+             *  6 mdp_rsz0
+             *  7 mdp_rsz1
+             *  8 mdp_wrot0
+             *  9 mdp_wrot1
+             * 10 mdp_tdshp0
+             * 11 mdp_tdshp1
+             * 12 isp_relay0
+             * 13 isp_relay1
+             * 14 mdp_color0
+             * 15 mdp_color1
+             **********************************************/
+        case MDP_IMGI:
+			mutex_id = 0;
 			break;
-		case MDP_CCORR0:
-			subfrm->mutex_mod |= 1 << 24;
+		case MDP_WPEI:
+			mutex_id = 1;
+			break;
+	    case MDP_WPEI2:
+			mutex_id = 2; 
+			break;
+		case MDP_RDMA0:
+		    mutex_id = 3;
+			subfrm->mutex_mod |= 1 << 0;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_RDMA0;
+			break;
+		case MDP_RDMA1:
+		    mutex_id = 4;
+			subfrm->mutex_mod |= 1 << 1;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_RDMA1;
+			break;
+		case MDP_AAL0:
+			subfrm->mutex_mod |= 1 << 2;
+			break;
+		case MDP_AAL1:
+			subfrm->mutex_mod |= 1 << 3;
+			break;
+		case MDP_HDR0:
+			subfrm->mutex_mod |= 1 << 4;
+			break;
+		case MDP_HDR1:
+			subfrm->mutex_mod |= 1 << 5;
+			break;
+		case MDP_SCL0:
+			subfrm->mutex_mod |= 1 << 6;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_SCL0;
+			break;
+		case MDP_SCL1:
+			subfrm->mutex_mod |= 1 << 7;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_SCL1;
+			break;
+		case MDP_WROT0:
+			subfrm->mutex_mod |= 1 << 8;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_WROT0;
+			break;
+		case MDP_WROT1:
+			subfrm->mutex_mod |= 1 << 9;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_WROT1;
+			break;
+		case MDP_TDSHP0:
+			subfrm->mutex_mod |= 1 << 10;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_TDSHP0;
+			break;
+		case MDP_TDSHP1:
+			subfrm->mutex_mod |= 1 << 11;
+			subfrm->sofs[subfrm->num_sofs++] = MDP_TDSHP1;
+			break;
+		case MDP_CAMIN:
+			subfrm->mutex_mod |= 1 << 12;
+			break;
+		case MDP_CAMIN2:
+			subfrm->mutex_mod |= 1 << 13;
 			break;
 		case MDP_COLOR0:
 			if (mdp_color)
-				subfrm->mutex_mod |= 1 << 13;
+				subfrm->mutex_mod |= 1 << 14;
 			break;
-		case MDP_WDMA:
-			subfrm->mutex_mod |= 1 << 8;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_WDMA;
-			break;
-		case MDP_WROT0:
-			subfrm->mutex_mod |= 1 << 7;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_WROT0;
-			break;
-		case MDP_TDSHP0:
-			subfrm->mutex_mod |= 1 << 6;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_TDSHP0;
-			break;
-		case MDP_SCL1:
-			subfrm->mutex_mod |= 1 << 5;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_SCL1;
-			break;
-		case MDP_SCL0:
-			subfrm->mutex_mod |= 1 << 4;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_SCL0;
-			break;
-		case MDP_RDMA0:
-			mutex_id = DISP_MUTEX_MDP_FIRST + 1;
-			subfrm->mutex_mod |= 1 << 2;
-			subfrm->sofs[subfrm->num_sofs++] = MDP_RDMA0;
-			break;
-		case MDP_IMGI:
-			mutex_id = DISP_MUTEX_MDP_FIRST;
-			break;
-		case MDP_WPEI:
-			mutex_id = DISP_MUTEX_MDP_FIRST + 3;
-			break;
-		case MDP_WPEI2:
-			mutex_id = DISP_MUTEX_MDP_FIRST + 4;
+		case MDP_COLOR1:
+			if (mdp_color)
+				subfrm->mutex_mod |= 1 << 15;
 			break;
 		default:
 			break;
@@ -143,9 +176,9 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 
 	if (subfrm->mutex_mod) {
 		/* Set mutex modules */
-		MM_REG_WRITE(cmd, subsys_id, mm_mutex, MM_MUTEX_MOD,
+		MM_REG_WRITE_S(cmd, subsys_id, mm_mutex, MM_MUTEX_MOD,
 			     subfrm->mutex_mod, 0x07FFFFFF);
-		MM_REG_WRITE(cmd, subsys_id, mm_mutex, MM_MUTEX_SOF,
+		MM_REG_WRITE_S(cmd, subsys_id, mm_mutex, MM_MUTEX_SOF,
 			     mutex_sof, 0x00000007);
 	}
 	return 0;
@@ -157,7 +190,7 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 {
 	phys_addr_t mm_mutex = path->mdp_dev->mm_mutex.reg_base;
 	s32 mutex_id = subfrm->mutex_id;
-	u8 subsys_id = path->mdp_dev->mm_mutex.subsys_id;
+	u16 subsys_id = path->mdp_dev->mm_mutex.subsys_id;
 
 	if (-1 == mutex_id) {
 		mdp_err("Incorrect mutex id");
@@ -174,23 +207,14 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			case MDP_RDMA0:
 				MM_REG_CLEAR(cmd, RDMA0_SOF);
 				break;
-			case MDP_TDSHP0:
-				MM_REG_CLEAR(cmd, TDSHP0_SOF);
-				break;
-			case MDP_SCL0:
-				MM_REG_CLEAR(cmd, RSZ0_SOF);
-				break;
-			case MDP_SCL1:
-				MM_REG_CLEAR(cmd, RSZ1_SOF);
-				break;
-			case MDP_WDMA:
-				MM_REG_CLEAR(cmd, WDMA0_SOF);
+			case MDP_RDMA1:
+				MM_REG_CLEAR(cmd, RDMA1_SOF);
 				break;
 			case MDP_WROT0:
-#if WROT0_DISP_SRAM_SHARING
-				MM_REG_WAIT_NO_CLEAR(cmd, WROT0_SRAM_READY);
-#endif
 				MM_REG_CLEAR(cmd, WROT0_SOF);
+				break;
+			case MDP_WROT1:
+				MM_REG_CLEAR(cmd, WROT1_SOF);
 				break;
 			default:
 				break;
@@ -198,7 +222,7 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		}
 
 		/* Enable the mutex */
-		MM_REG_WRITE(cmd, subsys_id, mm_mutex, MM_MUTEX_EN, 0x1,
+		MM_REG_WRITE_S(cmd, subsys_id, mm_mutex, MM_MUTEX_EN, 0x1,
 			     0x00000001);
 
 		/* Wait SOF events and clear mutex modules (optional) */
@@ -207,20 +231,14 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			case MDP_RDMA0:
 				MM_REG_WAIT(cmd, RDMA0_SOF);
 				break;
-			case MDP_TDSHP0:
-				MM_REG_WAIT(cmd, TDSHP0_SOF);
-				break;
-			case MDP_SCL0:
-				MM_REG_WAIT(cmd, RSZ0_SOF);
-				break;
-			case MDP_SCL1:
-				MM_REG_WAIT(cmd, RSZ1_SOF);
-				break;
-			case MDP_WDMA:
-				MM_REG_WAIT(cmd, WDMA0_SOF);
+			case MDP_RDMA1:
+				MM_REG_WAIT(cmd, RDMA1_SOF);
 				break;
 			case MDP_WROT0:
 				MM_REG_WAIT(cmd, WROT0_SOF);
+				break;
+			case MDP_WROT1:
+				MM_REG_WAIT(cmd, WROT1_SOF);
 				break;
 			default:
 				break;
@@ -240,7 +258,7 @@ static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
 	struct mdp_comp_ctx *ctx;
 	phys_addr_t mmsys = path->mdp_dev->mmsys.reg_base;
 	int index, ret;
-	u8 subsys_id = path->mdp_dev->mmsys.subsys_id;
+	u16 subsys_id = path->mdp_dev->mmsys.subsys_id;
 
 	/* Acquire components */
 	ret = mdp_path_subfrm_require(&subfrm, path, cmd, count);
@@ -249,7 +267,7 @@ static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
 	/* Enable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
-		MM_REG_WRITE_MASK(cmd, subsys_id, mmsys, set->reg, set->value,
+		MM_REG_WRITE_S(cmd, subsys_id, mmsys, set->reg, set->value,
 				  0xFFFFFFFF);
 	}
 	/* Config sub-frame information */
@@ -284,7 +302,7 @@ static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
 	/* Disable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
-		MM_REG_WRITE_MASK(cmd, subsys_id, mmsys, set->reg, 0,
+		MM_REG_WRITE_S(cmd, subsys_id, mmsys, set->reg, 0,
 				  0xFFFFFFFF);
 	}
 	return 0;
