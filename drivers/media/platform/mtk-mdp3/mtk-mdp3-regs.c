@@ -160,7 +160,7 @@ static const struct mdp_format mdp_formats[] = {
 		.flags		= MDP_FMT_FLAG_OUTPUT,
 	}, {
 		.pixelformat	= V4L2_PIX_FMT_MT21C,
-		.mdp_color	= MDP_COLOR_420_BLK_UFO,
+		.mdp_color	= MDP_COLOR_420_BLKP_UFO,
 		.depth		= { 8, 4 },
 		.row_depth	= { 8, 8 },
 		.num_planes	= 2,
@@ -169,7 +169,7 @@ static const struct mdp_format mdp_formats[] = {
 		.flags		= MDP_FMT_FLAG_OUTPUT,
 	}, {
 		.pixelformat	= V4L2_PIX_FMT_MM21,
-		.mdp_color	= MDP_COLOR_420_BLK,
+		.mdp_color	= MDP_COLOR_420_BLKP,
 		.depth		= { 8, 4 },
 		.row_depth	= { 8, 8 },
 		.num_planes	= 2,
