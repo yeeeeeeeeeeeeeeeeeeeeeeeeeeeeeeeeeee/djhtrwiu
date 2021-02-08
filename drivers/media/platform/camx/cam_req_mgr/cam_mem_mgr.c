@@ -46,30 +46,15 @@ static int cam_mem_util_map_cpu_va(struct dma_buf *dmabuf,
 	uintptr_t *vaddr,
 	size_t *len)
 {
-	int i, j;
 	void *addr;
 
-	*vaddr = (uintptr_t)dma_buf_vmap(dmabuf);
-
-	/*
-	 * The alloc returns a virtually contiguous memory region, so
-	 * we just map each individual page and then only use the
-	 * virtual address of the first page.
-	 */
-	for (i = 0; i < PAGE_ALIGN(dmabuf->size) / PAGE_SIZE; i++) {
-		addr = dma_buf_kmap(dmabuf, i);
-		if (IS_ERR_OR_NULL(addr)) {
-			CAM_ERR(CAM_MEM, "kernel map fail");
-			for (j = 0; j < i; j++)
-				dma_buf_kunmap(dmabuf,
-					j,
-					(void *)(*vaddr + (j * PAGE_SIZE)));
-			*vaddr = 0;
-			*len = 0;
-			return -ENOSPC;
-		}
+	addr = dma_buf_vmap(dmabuf);
+	if (IS_ERR_OR_NULL(addr)) {
+		CAM_ERR(CAM_MEM, "Mapping failed");
+		return PTR_ERR(addr);
 	}
 
+	*vaddr = (uintptr_t)addr;
 	*len = dmabuf->size;
 
 	return 0;
@@ -77,20 +62,6 @@ static int cam_mem_util_map_cpu_va(struct dma_buf *dmabuf,
 static int cam_mem_util_unmap_cpu_va(struct dma_buf *dmabuf,
 	uint64_t vaddr)
 {
-	int i, page_num;
-
-	if (!dmabuf || !vaddr) {
-		CAM_ERR(CAM_MEM, "Invalid input args %pK %llX", dmabuf, vaddr);
-		return -EINVAL;
-	}
-
-	page_num = PAGE_ALIGN(dmabuf->size) / PAGE_SIZE;
-
-	for (i = 0; i < page_num; i++) {
-		dma_buf_kunmap(dmabuf, i,
-			(void *)(vaddr + (i * PAGE_SIZE)));
-	}
-
 	dma_buf_vunmap(dmabuf, (void *)vaddr);
 
 	return 0;
