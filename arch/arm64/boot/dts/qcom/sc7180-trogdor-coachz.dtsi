@@ -27,10 +27,6 @@ ap_h1_spi: &spi0 {};
 	};
 };
 
-&ap_spi_fp {
-	status = "okay";
-};
-
 &backlight {
 	pwms = <&cros_ec_pwm 0>;
 };
@@ -87,6 +83,23 @@ i2c_wlc: &i2c5 {
 	status = "okay";
 };
 
+ap_spi_fp: &spi10 {
+	status = "okay";
+
+	pinctrl-0 = <&qup_spi10_cs_gpio>;
+	cs-gpios = <&tlmm 89 GPIO_ACTIVE_LOW>;
+
+	cros_ec_fp: ec@0 {
+		compatible = "google,cros-ec-spi";
+		reg = <0>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <4 IRQ_TYPE_LEVEL_LOW>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&fp_to_ap_irq_l>;
+		spi-max-frequency = <3000000>;
+	};
+};
+
 &sn65dsi86_out {
 	data-lanes = <0 1 2 3>;
 };
@@ -135,6 +148,13 @@ i2c_wlc: &i2c5 {
 /* PINCTRL - board-specific pinctrl */
 
 &tlmm {
+	/*
+	 * pinctrl settings for pins that have no real owners.
+	 */
+	pinctrl-names = "default";
+	pinctrl-0 = <&bios_flash_wp_l>, <&ap_suspend_l_neuter>,
+		<&en_fp_rails>, <&fpmcu_boot0>, <&fp_rst_l>;
+
 	gpio-line-names = "HUB_RST_L",
 			  "AP_RAM_ID0",
 			  "AP_SKU_ID2",
@@ -213,7 +233,7 @@ i2c_wlc: &i2c5 {
 			  "",
 			  "",
 			  "",
-			  "FPMCU_SEL",
+			  "EN_FP_RAILS",
 			  "UIM2_DATA",
 			  "UIM2_CLK",
 			  "UIM2_RST",
@@ -258,4 +278,61 @@ i2c_wlc: &i2c5 {
 			  "AP_TS_PEN_I2C_SCL",
 			  "DP_HOT_PLUG_DET",
 			  "EC_IN_RW_ODL";
+
+	en_fp_rails: en-fp-rails {
+		pinmux {
+			pins = "gpio74";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio74";
+			bias-disable;
+			drive-strength = <2>;
+			output-high;
+		};
+	};
+
+	fpmcu_boot0: fpmcu-boot0 {
+		pinmux {
+			pins = "gpio10";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio10";
+			bias-disable;
+			drive-strength = <2>;
+			output-low;
+		};
+	};
+
+	fp_rst_l: fp-rst-l {
+		pinmux {
+			pins = "gpio22";
+			function = "gpio";
+		};
+
+		pinconf {
+			pins = "gpio22";
+			bias-disable;
+			drive-strength = <2>;
+			output-high;
+		};
+	};
+
+	fp_to_ap_irq_l: fp-to-ap-irq-l {
+		pinmux {
+			pins = "gpio4";
+			function = "gpio";
+			input-enable;
+		};
+
+		pinconf {
+			pins = "gpio4";
+
+			/* Has external pullup */
+			bias-disable;
+		};
+	};
 };
