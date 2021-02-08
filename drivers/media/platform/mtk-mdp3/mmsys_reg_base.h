@@ -20,23 +20,35 @@
 #define CMDQ_THR_SPR_2	(2)
 #define CMDQ_THR_SPR_3	(3)
 #define GCE_GPR_R11     (11)
+/* CMDQ: P7: debug */
+#define GCE_GPR_R14		0x0E
+#define GCE_GPR_R15		0x0F
+
 
 #define MM_REG_WRITE_MASK(cmd, id, base, ofst, val, mask, ...) \
+do { \
+	pr_info("[mdp] error %s %d unused macro\n", __func__, __LINE__); \
 	cmdq_pkt_write_mask(cmd->pkt, id, \
-		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
+		(base) + (ofst), (val), (mask), ##__VA_ARGS__); \
+} while (0)
+
 #define MM_REG_WRITE(cmd, id, base, ofst, val, mask, ...) \
+do { \
+	pr_info("[mdp] error %s %d unused macro\n", __func__, __LINE__); \
 	MM_REG_WRITE_MASK(cmd, id, base, ofst, val, \
 		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \
-			(0xffffffff) : (mask), ##__VA_ARGS__)
+			(0xffffffff) : (mask), ##__VA_ARGS__); \
+} while (0)
 
 #define MM_REG_WRITE_S(cmd, id, base, ofst, val, mask, ...) \
 do{ \
-    UNUSED(id); \
-    cmdq_pkt_assign(cmd->pkt, CMDQ_THR_SPR_0, \
-        CMDQ_ADDR_HIGH(base+ofst)); \
-	cmdq_pkt_write_s_mask_value(cmd->pkt, CMDQ_THR_SPR_0, \
-		CMDQ_ADDR_LOW(base+ofst), (val), (mask), ##__VA_ARGS__); \
-}while(0)
+	UNUSED(id); \
+	pr_info("%s base 0x%08x idx 0x%08x write addr 0x%08x val 0x%08x mask 0x%08x\n", \
+		__func__, cmd->pkt->pa_base, cmd->pkt->cmd_buf_size, \
+		((base) + (ofst)), val, mask); \
+	cmdq_pkt_assign(cmd->pkt, CMDQ_THR_SPR_0, CMDQ_ADDR_HIGH(base+ofst)); \
+	cmdq_pkt_write_s_mask_value(cmd->pkt, CMDQ_THR_SPR_0, CMDQ_ADDR_LOW(base+ofst), (val), (mask)); \
+} while (0)
 
 #define MM_REG_WAIT(cmd, evt) \
 	cmdq_pkt_wfe(cmd->pkt, cmd->event[(evt)])
@@ -51,18 +63,29 @@ do{ \
 	cmdq_pkt_set_event(cmd->pkt, cmd->event[(evt)])
 
 #define MM_REG_POLL_MASK(cmd, id, base, ofst, val, mask, ...) \
+do { \
+	pr_info("[mdp] error %s %d unused macro\n", __func__, __LINE__); \
 	cmdq_pkt_poll_mask(cmd->pkt, id, \
-		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
+		(base) + (ofst), (val), (mask), ##__VA_ARGS__); \
+} while (0)
+
 #define MM_REG_POLL(cmd, id, base, ofst, val, mask, ...) \
+do { \
 	MM_REG_POLL_MASK(cmd, id, base, ofst, val, \
 		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \
-			(0xffffffff) : (mask), ##__VA_ARGS__)
+			(0xffffffff) : (mask), ##__VA_ARGS__); \
+}while (0)
 
 #define MM_REG_POLL_S(cmd, id, base, ofst, val, mask, ...) \
 do{ \
-    UNUSED(id); \
-    cmdq_pkt_poll_addr(cmd->pkt, val, ((base) + (ofst)), mask, GCE_GPR_R11, ##__VA_ARGS__); \
-}while(0)
+	UNUSED(id); \
+	pr_info("%s base 0x%08x idx 0x%08x poll addr 0x%08x val 0x%08x mask 0x%08x\n", \
+		__func__, cmd->pkt->pa_base, cmd->pkt->cmd_buf_size, \
+		((base) + (ofst)), val, mask); \
+	cmdq_pkt_poll_addr(cmd->pkt, val, ((base) + (ofst)), mask, GCE_GPR_R14); \
+} while(0)
 
+#define MDP_REG_GET32(addr)	(readl((void *)addr) & 0xffffffff)
+#define MDP_REG_SET32(addr, val)	writel(val, addr)
 
 #endif  // __MM_REG_BASE_H__

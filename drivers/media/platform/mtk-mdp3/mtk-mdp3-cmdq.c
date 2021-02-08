@@ -5,6 +5,7 @@
  */
 
 #include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
 #include "mtk-mdp3-cmdq.h"
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
@@ -308,12 +309,10 @@ static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
 	return 0;
 }
 
-static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmd *cmd,
-			   struct mdp_path *path)
+static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 {
 	const struct img_config *config = path->config;
-	struct mdp_comp_ctx *ctx;
-	int index, count, ret;
+	int index, ret;
 
 	for (index = 0; index < config->num_components; index++) {
 		ret = mdp_comp_ctx_init(mdp, &path->comps[index],
@@ -323,6 +322,25 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmd *cmd,
 			return ret;
 	}
 
+	return 0;
+}
+
+static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmd *cmd,
+			   struct mdp_path *path)
+{
+	const struct img_config *config = path->config;
+	struct mdp_comp_ctx *ctx;
+	int index, count, ret;
+
+#if 0
+	for (index = 0; index < config->num_components; index++) {
+		ret = mdp_comp_ctx_init(mdp, &path->comps[index],
+					&config->components[index],
+					path->param);
+		if (ret)
+			return ret;
+	}
+#endif
 	/* Config path frame */
 	/* Reset components */
 	for (index = 0; index < config->num_components; index++) {
@@ -451,6 +469,20 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		path.composes[i] = param->composes[i] ?
 			param->composes[i] : &path.bounds[i];
 	}
+
+	ret = mdp_path_ctx_init(mdp, &path);
+	if (ret) {
+		pr_info("%s mdp_path_ctx_init error\n", __func__);
+	}
+
+	/* TODO: engine conflict dispatch */
+	pr_info("%s %s\n", __func__, dev_name(&mdp->pdev->dev));
+	pm_runtime_get_sync(&mdp->pdev->dev);
+	mdp_comp_clock_on(&mdp->pdev->dev, &mdp->mm_mutex);
+
+	for (i = 0; i < param->config->num_components; i++)
+		mdp_comp_clock_on(&mdp->pdev->dev, path.comps[i].comp);
+
 	ret = mdp_path_config(mdp, &cmd, &path);
 	if (ret) {
 		atomic_dec(&mdp->job_count);
@@ -458,18 +490,14 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		return ret;
 	}
 
-	// TODO: engine conflict dispatch
-	for (i = 0; i < param->config->num_components; i++)
-		mdp_comp_clock_on(&mdp->pdev->dev, path.comps[i].comp);
-
 	if (param->wait) {
 		ret = cmdq_pkt_flush(cmd.pkt);
 #ifdef MDP_DEBUG
-		if (ret) {
+		if (1) {
 			struct mdp_func_struct *p_func = mdp_get_func();
 
 			p_func->mdp_dump_mmsys_config();
-			mdp_dump_info(~0, 1);
+			mdp_dump_info((1LL << MDP_COMP_RDMA0) | (1LL << MDP_COMP_WROT0), 1);
 		}
 #endif
 		if (!ret) { /* error handle in mdp_m2m_worker */

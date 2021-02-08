@@ -405,13 +405,9 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	task->thread = thread;
 	task->pkt = pkt;
 
-	pr_info("[cmdq] %s pkt 0x%px size %d\n", __func__, pkt, pkt->cmd_buf_size);
-
 	if (list_empty(&thread->task_busy_list)) {
 		WARN_ON(clk_enable(cmdq->clock) < 0);
 		WARN_ON(cmdq_thread_reset(cmdq, thread) < 0);
-
-		pr_info("[cmdq] %s clk enable\n", __func__);
 
 		writel(task->pa_base >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_CURR_ADDR);
