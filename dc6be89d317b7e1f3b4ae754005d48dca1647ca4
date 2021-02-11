@@ -22,6 +22,30 @@
       },
       "revId": "dc6be89d317b7e1f3b4ae754005d48dca1647ca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b2383b_c7b69c23",
+        "filename": "drivers/spi/spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-02-11T18:42:10Z",
+      "side": 1,
+      "message": "This is an upstream patch so can\u0027t fix it here. It was fixed in commit be73e323aee4e10eccef2b0f862c0196f392f012 so I can pick that to 4.19 if you really want but it doesn\u0027t seem like it\u0027s necessary or worth it.\n\nCan you +2 this CL so it can land on 4.19?",
+      "parentUuid": "a338c40f_5b263445",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "dc6be89d317b7e1f3b4ae754005d48dca1647ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
