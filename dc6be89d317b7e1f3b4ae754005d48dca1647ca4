@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a338c40f_5b263445",
+        "filename": "drivers/spi/spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-02-11T08:09:11Z",
+      "side": 1,
+      "message": "Empty",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "dc6be89d317b7e1f3b4ae754005d48dca1647ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
