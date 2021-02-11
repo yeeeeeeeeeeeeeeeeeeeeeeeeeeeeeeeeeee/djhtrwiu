@@ -46,6 +46,30 @@
       },
       "revId": "dc6be89d317b7e1f3b4ae754005d48dca1647ca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8760dcd0_c0e5724b",
+        "filename": "drivers/spi/spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2021-02-11T19:58:55Z",
+      "side": 1,
+      "message": "Oh, doh, idk why i read it as FROMLIST. Was wondering why there\u0027s no email thread.\n\nYeah, it\u0027s probably not necessary to cherry-pick more.",
+      "parentUuid": "78b2383b_c7b69c23",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "dc6be89d317b7e1f3b4ae754005d48dca1647ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
