@@ -951,23 +951,103 @@ static int ps_set_cur_charge_cntl_limit(struct thermal_cooling_device *tcd,
 	return ret;
 }
 
-static const struct thermal_cooling_device_ops psy_tcd_ops = {
+static const struct thermal_cooling_device_ops psy_charge_current_tcd_ops = {
 	.get_max_state = ps_get_max_charge_cntl_limit,
 	.get_cur_state = ps_get_cur_charge_cntl_limit,
 	.set_cur_state = ps_set_cur_charge_cntl_limit,
 };
 
-static int psy_register_cooler(struct power_supply *psy)
+static int psy_get_max_charge_cntl_power_limit(struct thermal_cooling_device *tcd,
+					       unsigned long *state)
 {
-	/* Register for cooling device if psy can control charging */
-	if (psy_has_property(psy->desc, POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT)) {
-		psy->tcd = thermal_cooling_device_register(
-			(char *)psy->desc->name,
-			psy, &psy_tcd_ops);
-		return PTR_ERR_OR_ZERO(psy->tcd);
+	*state = 100; // TODO: use constant
+
+	return 0;
+}
+
+static int psy_get_charge_cntl_power_limit(struct thermal_cooling_device *tcd,
+					   unsigned long *state)
+{
+	struct power_supply *psy;
+	union power_supply_propval val, max_val;
+	int ret;
+	int percent;
+
+	psy = tcd->devdata;
+	ret = power_supply_get_property(psy,
+					POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT, &val);
+	if (ret)
+		return ret;
+
+	if (val.intval < 0) {
+		/* no limit */
+		*state = 0;
+	} else {
+		ret = power_supply_get_property(psy,
+				POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT_MAX, &max_val);
+		if (ret)
+			return ret;
+
+		/* convert to mW */
+		val.intval /= 1000;
+		max_val.intval /= 1000;
+
+		printk("DBG: val = %d, max = %d\n", val.intval, max_val.intval);
+
+		percent = (val.intval * 100) / max_val.intval;
+
+		// *state = (max_val.intval - val.intval) / 1000;
+		*state = 100 - percent;
 	}
 
 	return 0;
+}
+
+static int psy_set_charge_cntl_power_limit(struct thermal_cooling_device *tcd,
+					   unsigned long state)
+{
+	struct power_supply *psy;
+	union power_supply_propval val, max_val;
+	int ret;
+
+	psy = tcd->devdata;
+
+	ret = power_supply_get_property(psy,
+					POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT_MAX, &max_val);
+	if (ret)
+		return ret;
+
+	// val.intval = max_val.intval - (state * 1000);
+	val.intval = max_val.intval - (state * (max_val.intval / 100));
+
+	ret = psy->desc->set_property(psy,
+				      POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT, &val);
+
+	return ret;
+}
+
+static const struct thermal_cooling_device_ops psy_charge_power_tcd_ops = {
+	.get_max_state = psy_get_max_charge_cntl_power_limit,
+	.get_cur_state = psy_get_charge_cntl_power_limit,
+	.set_cur_state = psy_set_charge_cntl_power_limit,
+};
+
+static int psy_register_cooler(struct power_supply *psy)
+{
+	const struct thermal_cooling_device_ops *ops = NULL;
+
+	if (psy_has_property(psy->desc, POWER_SUPPLY_PROP_CHARGE_CONTROL_POWER_LIMIT))
+		ops = &psy_charge_power_tcd_ops;
+	else if (psy_has_property(psy->desc, POWER_SUPPLY_PROP_CHARGE_CONTROL_LIMIT))
+		ops = &psy_charge_current_tcd_ops;
+	else
+		return 0;
+
+	/* Register for cooling device if psy can control charging */
+	psy->tcd = thermal_of_cooling_device_register(psy->of_node,
+						      (char *)psy->desc->name,
+						      psy, ops);
+	return PTR_ERR_OR_ZERO(psy->tcd);
 }
 
 static void psy_unregister_cooler(struct power_supply *psy)
