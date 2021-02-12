@@ -16,6 +16,24 @@
       "message": "nit: If you move this before CL:2420402, the latter can become UPSTREAM.",
       "revId": "e6387ccf1d5b2ff3aade6bfe9ee74b921274197f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf69d9b7_01fa1821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-02-12T13:00:13Z",
+      "side": 1,
+      "message": "Actually the  CL:2420402 is dupped CL:2517847",
+      "parentUuid": "951d7231_2c50960d",
+      "revId": "e6387ccf1d5b2ff3aade6bfe9ee74b921274197f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
