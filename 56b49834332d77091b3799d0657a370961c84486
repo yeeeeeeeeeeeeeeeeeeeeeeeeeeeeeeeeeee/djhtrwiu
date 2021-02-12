@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9374092d_0435d94f",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2021-02-12T01:55:54Z",
+      "side": 1,
+      "message": "it seems to me there should be some kind of a mutex or other protection around this array access?",
+      "revId": "56b49834332d77091b3799d0657a370961c84486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
