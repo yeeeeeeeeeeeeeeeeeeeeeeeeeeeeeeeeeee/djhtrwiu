@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674e4097_8c168ee7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T09:31:02Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "bef71bd60b8fa6b678f7b91ccf2027555c2c0333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba06ae9_2734deed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T09:31:02Z",
+      "side": 1,
+      "message": "this commit subject is too generic. Please use something which describes better what part of the CL is doing.\n\ne.g \u0027thunderbolt: optimize PD suspend in tb_start_retimer_io()\u0027\n\nor soemthing which refers to one of the other major fixes in the CL",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "bef71bd60b8fa6b678f7b91ccf2027555c2c0333",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
