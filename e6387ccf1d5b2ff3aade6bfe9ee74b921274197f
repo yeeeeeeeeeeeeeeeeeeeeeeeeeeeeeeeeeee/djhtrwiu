@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "951d7231_2c50960d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-12T12:33:27Z",
+      "side": 1,
+      "message": "nit: If you move this before CL:2420402, the latter can become UPSTREAM.",
+      "revId": "e6387ccf1d5b2ff3aade6bfe9ee74b921274197f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
