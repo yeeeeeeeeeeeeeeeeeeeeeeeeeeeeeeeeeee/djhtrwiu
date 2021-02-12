@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1cdc48_2e8ebacf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-02-12T10:09:52Z",
+      "side": 1,
+      "message": "Again, can we avoid the BACKPORT and also pull in whatever lead to OSC_SB_GENERIC_INITIATOR_SUPPORT being added?",
+      "revId": "5f8881714b1e6ee26d399dabdf008df2394463fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
