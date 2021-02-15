@@ -16,6 +16,24 @@
       "message": "it seems to me there should be some kind of a mutex or other protection around this array access?",
       "revId": "56b49834332d77091b3799d0657a370961c84486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f52e34_e320ac7c",
+        "filename": "drivers/gpu/drm/evdi/evdi_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1144694
+      },
+      "writtenOn": "2021-02-15T10:52:58Z",
+      "side": 1,
+      "message": "Good point.\nGenerally creation of new devices is single threaded, but with this new code there might be conncurent access caused by usb device removal callback.\n\nI have added extra commit on top of this patchset with evdi_context structure locking.",
+      "parentUuid": "9374092d_0435d94f",
+      "revId": "56b49834332d77091b3799d0657a370961c84486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
