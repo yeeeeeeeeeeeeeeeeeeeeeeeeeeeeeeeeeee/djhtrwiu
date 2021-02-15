@@ -163,8 +163,10 @@ static int ppgtt_bind_vma(struct i915_vma *vma,
 	int err;
 
 	if (flags & I915_VMA_ALLOC) {
+		GEM_BUG_ON(vma->size > i915_vma_size(vma));
 		err = vma->vm->allocate_va_range(vma->vm,
-						 vma->node.start, vma->size);
+						 i915_vma_offset(vma),
+						 vma->size);
 		if (err)
 			return err;
 
