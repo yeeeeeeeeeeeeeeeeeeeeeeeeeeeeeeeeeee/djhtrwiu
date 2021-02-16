@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aff8421_fe092bec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341715
+      },
+      "writtenOn": "2021-02-16T23:31:53Z",
+      "side": 1,
+      "message": "changes verified on top of R89\n13672.62 EC/CB \n\nThe change https://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/2683334 \nhas not been merged yet in R89 yet so we did not include in the validation builds.\n\nwe will pick remaining pending EC changes to R89 and continue the validation of this series",
+      "revId": "fee74bfcef9e4217144e82c683bc54bf33730e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
