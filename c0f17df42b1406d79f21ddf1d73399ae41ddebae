@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5d6bb5_eb735601",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-18T03:10:30Z",
+      "side": 1,
+      "message": "The CONFIG_OF maybe not a big deal if they (\"mt6315\") are only in OF world.",
+      "revId": "c0f17df42b1406d79f21ddf1d73399ae41ddebae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12a3dd4_8252ba56",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-18T03:10:30Z",
+      "side": 1,
+      "message": "Should guarded by \"CONFIG_OF\".",
+      "range": {
+        "startLine": 206,
+        "startChar": 33,
+        "endLine": 206,
+        "endChar": 48
+      },
+      "revId": "c0f17df42b1406d79f21ddf1d73399ae41ddebae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ac35ba_f8257655",
+        "filename": "drivers/regulator/mt6315-regulator.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-02-18T03:10:30Z",
+      "side": 1,
+      "message": "Use of_match_ptr().",
+      "range": {
+        "startLine": 289,
+        "startChar": 20,
+        "endLine": 289,
+        "endChar": 35
+      },
+      "revId": "c0f17df42b1406d79f21ddf1d73399ae41ddebae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
