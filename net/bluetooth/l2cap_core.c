@@ -474,10 +474,7 @@ static void l2cap_chan_destroy(struct kref *kref)
 	struct l2cap_chan *chan = container_of(kref, struct l2cap_chan, kref);
 
 	BT_DBG("chan %p", chan);
-
-	write_lock(&chan_list_lock);
 	list_del(&chan->global_l);
-	write_unlock(&chan_list_lock);
 
 	kfree(chan);
 }
@@ -491,9 +488,21 @@ void l2cap_chan_hold(struct l2cap_chan *c)
 
 void l2cap_chan_put(struct l2cap_chan *c)
 {
-	BT_DBG("chan %p orig refcnt %d", c, kref_read(&c->kref));
+	struct l2cap_chan *cc;
 
-	kref_put(&c->kref, l2cap_chan_destroy);
+	/* This l2cap_chan could have been freed by another thread. Make sure
+	 * it is in the global list before deref.
+	 */
+	write_lock(&chan_list_lock);
+	list_for_each_entry(cc, &chan_list, global_l) {
+		if (cc == c) {
+			BT_DBG("chan %p orig refcnt %d", c,
+			       kref_read(&c->kref));
+			kref_put(&c->kref, l2cap_chan_destroy);
+			break;
+		}
+	}
+	write_unlock(&chan_list_lock);
 }
 EXPORT_SYMBOL_GPL(l2cap_chan_put);
 
