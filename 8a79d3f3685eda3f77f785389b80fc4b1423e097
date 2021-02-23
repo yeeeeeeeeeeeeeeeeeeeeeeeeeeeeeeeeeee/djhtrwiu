@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2dd7c10_379bf24b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487622
+      },
+      "writtenOn": "2021-02-23T04:21:24Z",
+      "side": 1,
+      "message": "Hi, let me know if this is a suitable fix. I wasn\u0027t sure whether or not to move it outside the physical_device if statement as well as the EC_FEATURE_MOTION_SENSE_FIFO one.",
+      "revId": "8a79d3f3685eda3f77f785389b80fc4b1423e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
