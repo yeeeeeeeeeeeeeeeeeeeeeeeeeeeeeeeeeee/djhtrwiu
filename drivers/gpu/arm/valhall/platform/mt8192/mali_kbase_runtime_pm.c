@@ -19,6 +19,8 @@
 #include <mali_kbase.h>
 #include "mali_kbase_config_platform.h"
 #include <mali_kbase_defs.h>
+#include <backend/gpu/mali_kbase_device_internal.h>
+
 
 enum gpu_clk_idx {main, sub, mux, cg};
 /* list of clocks required by GPU */
@@ -147,7 +149,7 @@ static int pm_callback_power_on(struct kbase_device *kbdev)
 	struct mfg_base *mfg = kbdev->platform_context;
 
 	if (mfg->is_powered) {
-		dev_dbg(kbdev->dev, "mali_device is already powered\n");
+		dev_err(kbdev->dev, "mali_device is already powered\n");
 		return 0;
 	}
 
@@ -190,7 +192,7 @@ static void pm_callback_power_off(struct kbase_device *kbdev)
 	int error, i;
 
 	if (!mfg->is_powered) {
-		dev_dbg(kbdev->dev, "mali_device is already powered off\n");
+		dev_err(kbdev->dev, "mali_device is already powered off\n");
 		return;
 	}
 
@@ -241,12 +243,33 @@ static void pm_callback_runtime_off(struct kbase_device *kbdev)
 
 static void pm_callback_resume(struct kbase_device *kbdev)
 {
-	pm_callback_power_on(kbdev);
+	int result;
+	result = pm_callback_power_on(kbdev);
+	dev_err(kbdev->dev, "mali is resume result: %d\n", result);
+	dev_err(kbdev->dev, "GPU IRQ status: %u raw stat: %u\n"
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(GPU_IRQ_STATUS))
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(GPU_IRQ_RAWSTAT)));
+	dev_err(kbdev->dev, "JOB IRQ status: %u raw stat: %u\n"
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(JOB_IRQ_STATUS))
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(JOB_IRQ_RAWSTAT)));
+	dev_err(kbdev->dev, "MMU IRQ status: %u raw stat: %u\n"
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(MMU_IRQ_STATUS))
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(MMU_IRQ_RAWSTAT)));
 }
 
 static void pm_callback_suspend(struct kbase_device *kbdev)
 {
 	pm_callback_power_off(kbdev);
+	dev_err(kbdev->dev, "mali is suspend\n");
+	dev_err(kbdev->dev, "GPU IRQ status: %u raw stat: %u\n"
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(GPU_IRQ_STATUS))
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(GPU_IRQ_RAWSTAT)));
+	dev_err(kbdev->dev, "JOB IRQ status: %u raw stat: %u\n"
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(JOB_IRQ_STATUS))
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(JOB_IRQ_RAWSTAT)));
+	dev_err(kbdev->dev, "MMU IRQ status: %u raw stat: %u\n"
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(MMU_IRQ_STATUS))
+			, kbase_reg_read(kbdev, GPU_CONTROL_REG(MMU_IRQ_RAWSTAT)));
 }
 
 struct kbase_pm_callback_conf pm_callbacks = {

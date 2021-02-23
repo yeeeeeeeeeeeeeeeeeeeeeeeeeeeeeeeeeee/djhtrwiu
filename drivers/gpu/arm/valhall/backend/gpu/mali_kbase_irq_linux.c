@@ -54,10 +54,12 @@ static irqreturn_t kbase_job_irq_handler(int irq, void *data)
 	if (!kbdev->pm.backend.gpu_powered) {
 		/* GPU is turned off - IRQ is not for us */
 		spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+		dev_err(kbdev->dev, "JOB IRQ handler\n");
 		return IRQ_NONE;
 	}
 
 	val = kbase_reg_read(kbdev, JOB_CONTROL_REG(JOB_IRQ_STATUS));
+	dev_err(kbdev->dev, "%s: irq %d irqstatus 0x%x\n", __func__, irq, val);
 
 #ifdef CONFIG_MALI_VALHALL_DEBUG
 	if (!kbdev->pm.backend.driver_ready_for_irqs)
@@ -92,12 +94,14 @@ static irqreturn_t kbase_mmu_irq_handler(int irq, void *data)
 	if (!kbdev->pm.backend.gpu_powered) {
 		/* GPU is turned off - IRQ is not for us */
 		spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+		dev_err(kbdev->dev, "MMU IRQ handler\n");
 		return IRQ_NONE;
 	}
 
 	atomic_inc(&kbdev->faults_pending);
 
 	val = kbase_reg_read(kbdev, MMU_REG(MMU_IRQ_STATUS));
+	dev_err(kbdev->dev, "%s: irq %d irqstatus 0x%x\n", __func__, irq, val);
 
 #ifdef CONFIG_MALI_VALHALL_DEBUG
 	if (!kbdev->pm.backend.driver_ready_for_irqs)
@@ -131,10 +135,12 @@ static irqreturn_t kbase_gpu_irq_handler(int irq, void *data)
 	if (!kbdev->pm.backend.gpu_powered) {
 		/* GPU is turned off - IRQ is not for us */
 		spin_unlock_irqrestore(&kbdev->hwaccess_lock, flags);
+		dev_err(kbdev->dev, "GPU IRQ handler\n");
 		return IRQ_NONE;
 	}
 
 	val = kbase_reg_read(kbdev, GPU_CONTROL_REG(GPU_IRQ_STATUS));
+	dev_err(kbdev->dev, "%s: irq %d irqstatus 0x%x\n", __func__, irq, val);
 
 #ifdef CONFIG_MALI_VALHALL_DEBUG
 	if (!kbdev->pm.backend.driver_ready_for_irqs)
