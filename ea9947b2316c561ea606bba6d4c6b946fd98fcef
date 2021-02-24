@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2f75c0_4366051a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-02-24T03:53:32Z",
+      "side": 1,
+      "message": "Hi Chen-Tsung,\n\nThe root cause is that there is a problem with the order of my cherry-pick. Another CL[1] of my cherry-pick has already merged the part of the CL that needs to be modified (mtk_drm_crtc.c #252), so this CL is in Conflict occurs when merged.\n\nI have solved it through git rebase,please help to double review.\n\n[1]https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2712045",
+      "revId": "ea9947b2316c561ea606bba6d4c6b946fd98fcef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
