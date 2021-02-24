@@ -16,6 +16,23 @@
       "message": "Any takers ? This is holding up the next stable release merge. I can squash the change into the merge, but I would prefer to avoid that.\n",
       "revId": "51a8f1fe19d094d33db599defa6fd53cdf370b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ed1ed1_44843dd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-24T15:36:36Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "51a8f1fe19d094d33db599defa6fd53cdf370b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
