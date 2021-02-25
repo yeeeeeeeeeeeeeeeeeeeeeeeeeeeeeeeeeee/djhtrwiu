@@ -16,6 +16,24 @@
       "message": "Hi Guenter, the wbs_pkt_len is used in the patch \"BACKPORT: UPSTREAM: Bluetooth: sco: new getsockopt options BT_SNDMTU/BT_RCVMTU\"\n\ndiff --git a/net/bluetooth/sco.c b/net/bluetooth/sco.c \n+       sco_pi(sk)-\u003ewbs_pkt_len \u003d hdev-\u003ewbs_pkt_len; \n+               if (put_user(sco_pi(sk)-\u003ewbs_pkt_len, (u32 __user *)optval)) \n\nIf the patch is reverted, the audio server, cras, would not be able to derive the wbs_pkt_len used for setting up the Wideband speech.\n",
       "revId": "900908729caf31cce7f23454dedc983ba670c56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6fe04a8_1a4ce7fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-25T02:45:32Z",
+      "side": 1,
+      "message": "That patch does not appear to be in chromeos-5.10:\n\n$ git describe \nv5.10.17-1926-gaa048d28e695\n$ git grep wbs_pkt_len\n$",
+      "parentUuid": "b25e2cfa_ab0bb49b",
+      "revId": "900908729caf31cce7f23454dedc983ba670c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
