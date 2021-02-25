@@ -69,6 +69,24 @@
       "parentUuid": "eabdc420_3ff83217",
       "revId": "50a4d7316961486bbae86f632f7747fb9882dd74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac33bb7b_419c6ab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-02-25T16:53:04Z",
+      "side": 1,
+      "message": "Thanks for testing. It looks like the camera driver needs some changes then. I\u0027m not going to be able to work on this for about a month but if it\u0027s still open then I\u0027ll take a look.",
+      "parentUuid": "b0136bda_2e113d28",
+      "revId": "50a4d7316961486bbae86f632f7747fb9882dd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
