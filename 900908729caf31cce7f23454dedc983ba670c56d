@@ -34,6 +34,24 @@
       "parentUuid": "b25e2cfa_ab0bb49b",
       "revId": "900908729caf31cce7f23454dedc983ba670c56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cdd2fe7_3efbed65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-02-25T05:26:05Z",
+      "side": 1,
+      "message": "We need both patches so that cras can derive the value to set up wideband speech.",
+      "parentUuid": "c6fe04a8_1a4ce7fa",
+      "revId": "900908729caf31cce7f23454dedc983ba670c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
