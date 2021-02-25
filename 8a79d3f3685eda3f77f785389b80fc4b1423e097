@@ -33,6 +33,23 @@
       "message": "I suggest sending this change upstream since the bug is upstream and not due to a local patch.",
       "revId": "8a79d3f3685eda3f77f785389b80fc4b1423e097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daed2f30_615538a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487622
+      },
+      "writtenOn": "2021-02-25T00:14:10Z",
+      "side": 1,
+      "message": "After a closer look, it seems this may not be a bug after all. The distinction between software and hardware FIFOs seems intentional, so possibly it is our tests which need to be updated.\n\nAbandoning this CL for now, I\u0027ll look into it further.",
+      "revId": "8a79d3f3685eda3f77f785389b80fc4b1423e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
