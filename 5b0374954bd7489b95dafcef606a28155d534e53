@@ -50,6 +50,24 @@
       "message": "why do we need this in the factory?",
       "revId": "5b0374954bd7489b95dafcef606a28155d534e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca602bd_0613113b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294768
+      },
+      "writtenOn": "2021-02-25T02:12:16Z",
+      "side": 1,
+      "message": "ODM needs below 3 CLs in factory branch for RunIn hang issue\nhttps://chromium-review.googlesource.com/q/hashtag:r89_dmc_fix+(status:open%20OR%20status:merged)\n\nWe need to cherry-pick this CL first to avoid the conflicts.\nhttps://chromium.googlesource.com/chromiumos/third_party/kernel/+/5e7c17c0ecdc5fd85580718a281e19207d6c5bb4",
+      "parentUuid": "74daf3ba_39f08db1",
+      "revId": "5b0374954bd7489b95dafcef606a28155d534e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
