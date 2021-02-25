@@ -52,6 +52,24 @@
       "parentUuid": "c6fe04a8_1a4ce7fa",
       "revId": "900908729caf31cce7f23454dedc983ba670c56d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d2c657_e17d5f3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-25T17:22:52Z",
+      "side": 1,
+      "message": "Possibly, but as it turns out \"Bluetooth: sco: new getsockopt options BT_SNDMTU/BT_RCVMTU\" _is_ available in chromeos-5.10, and with it the BT_SNDMTU and  BT_RCVMTU sco socket options. However, it reports something completely different (AFAICS the connection MTU). Its \"BACKPORT\" into chromeos-5.4 is completely different to the upstream code and changes the semantics of BT_SNDMTU/BT_RCVMTU.\nOverall, if the code in chromeos-5.10 (and upstream) does not meet our requirements, it should be re-implemented (if possible after the merge of v5.10.18 is complete). It should be clearly tagged as CHROMIUM: and not claim to originate from an upstream submission. After all, it does not _implement_ BT_SNDMTU/BT_RCVMTU, it changes its semantics.\nIn general, I would suggest not to use \"BACKPORT/UPSTREAM\" if an implementation effectively replaces upstream code and does not just fix conflicts. With a different subject, we would not have dropped the patch during the rebase.",
+      "parentUuid": "8cdd2fe7_3efbed65",
+      "revId": "900908729caf31cce7f23454dedc983ba670c56d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
