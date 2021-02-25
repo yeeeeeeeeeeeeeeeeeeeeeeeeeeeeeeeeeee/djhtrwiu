@@ -51,6 +51,24 @@
       "parentUuid": "a20945e5_7e9a3ef2",
       "revId": "50a4d7316961486bbae86f632f7747fb9882dd74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0136bda_2e113d28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-25T11:55:23Z",
+      "side": 1,
+      "message": "Sorry, I was buried with a lot of stuff and forgot about this. Just tested this CL and it indeed breaks the camera:\n\n  [   10.835010] gpio-399 (pp2800-vcm-wf-cam-regulator): gpiod_request: status -16\n  [   10.835018] CAM_ERR: CAM: cam_res_mgr_gpio_request: 429 gpio 399:CAM_STANDBY1 request fails\n  [   10.835031] CAM_ERR: CAM-SENSOR: cam_sensor_util_request_gpio_table: 828 gpio 399:CAM_STANDBY1 request fails\n  [   10.835069] sc7180-pinctrl 3500000.pinctrl: pin GPIO_7 already requested by pp2800-vcm-wf-cam-regulator; cannot claim for ac4a000.qcom,cci:qcom,cam-sensor@0\n  [   10.835076] sc7180-pinctrl 3500000.pinctrl: pin-7 (ac4a000.qcom,cci:qcom,cam-sensor@0) status -22\n  [   10.835083] sc7180-pinctrl 3500000.pinctrl: could not request pin 7 (GPIO_7) from group gpio7  on device 3500000.pinctrl\n  [   10.835090] qcom,camera ac4a000.qcom,cci:qcom,cam-sensor@0: Error applying setting, reverse things back\n  [   10.835096] CAM_ERR: CAM-SENSOR: cam_sensor_core_power_up: 1587 cannot set pin to active state",
+      "parentUuid": "eabdc420_3ff83217",
+      "revId": "50a4d7316961486bbae86f632f7747fb9882dd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
