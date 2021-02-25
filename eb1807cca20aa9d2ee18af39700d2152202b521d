@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ed7eb9_ef0a3210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-25T01:10:38Z",
+      "side": 1,
+      "message": "This is really harmless so I don\u0027t mind, but you can technically drop this by accepting another conflict.",
+      "revId": "eb1807cca20aa9d2ee18af39700d2152202b521d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
