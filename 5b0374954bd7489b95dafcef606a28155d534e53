@@ -16,6 +16,23 @@
       "message": "Test with local build factory image..",
       "revId": "5b0374954bd7489b95dafcef606a28155d534e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26628582_5fbea31e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1160139
+      },
+      "writtenOn": "2021-02-25T00:10:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the change be cherry-picked from main (or perhaps release branch)?",
+      "revId": "5b0374954bd7489b95dafcef606a28155d534e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
