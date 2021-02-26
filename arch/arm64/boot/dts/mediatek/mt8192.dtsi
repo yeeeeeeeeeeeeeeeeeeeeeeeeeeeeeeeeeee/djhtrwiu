@@ -2179,6 +2179,9 @@
 			apu_ctrl {
 				compatible = "mediatek,apu-ctrl-rpmsg";
 				mtk,rpmsg-name = "apu-ctrl-rpmsg";
+				apusys_core: apusys_core{
+					compatible = "mediatek,mt8192-apusys-core";
+				};
 			};
 		};
 
