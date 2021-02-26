@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49cdbd2f_611105af",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-02-26T20:04:54Z",
+      "side": 1,
+      "message": "Sorry, I seem to be missing something. Those functions _are_ called from tb_retimer_scan() if CONFIG_ACPI is not declared. I can not just remove them because technically they are called even if the code is optimized away. \nI did not understand (nor try to understand) why so many functions are marked __maybe_unused, but that is a different problem which does not cause compile warnings or errors. That can and should be handled with a separate patch.",
+      "parentUuid": "e22361b4_f0644d34",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 0
+      },
+      "revId": "7d389460351f3ef0fede5b8a40568e35888c580c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a14b8790_8ef2bede",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 1
