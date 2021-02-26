@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22361b4_f0644d34",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-26T16:40:10Z",
+      "side": 1,
+      "message": "I had to add \"__maybe_unused\" to make sure every patch in the series, compile fine. If that\u0027s preventing these dummy functions to be removed, feel free to remove the __maybe_unused as well as this and 2 other dummy functions (below).",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 0
+      },
+      "revId": "7d389460351f3ef0fede5b8a40568e35888c580c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14b8790_8ef2bede",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-02-26T16:40:10Z",
+      "side": 1,
+      "message": "Referred by the previous comment.",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 476,
+        "endChar": 1
+      },
+      "revId": "7d389460351f3ef0fede5b8a40568e35888c580c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
