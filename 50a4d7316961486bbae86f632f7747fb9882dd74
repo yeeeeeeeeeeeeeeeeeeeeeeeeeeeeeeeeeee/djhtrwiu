@@ -110,6 +110,30 @@
       },
       "revId": "50a4d7316961486bbae86f632f7747fb9882dd74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c22a299_ad9dfa4d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-02-28T21:03:08Z",
+      "side": 1,
+      "message": "I think it works. The software doesn\u0027t really know that both are enabled when only one is enabled, but otherwise this is how the hardware is designed so enabling the gpio will enable both regulators in hardware. If that needs to be separated into two distinct enables for power sequencing requirements then we\u0027ll need to change the hardware design.",
+      "parentUuid": "bc05d59a_cf4fbd39",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "50a4d7316961486bbae86f632f7747fb9882dd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
