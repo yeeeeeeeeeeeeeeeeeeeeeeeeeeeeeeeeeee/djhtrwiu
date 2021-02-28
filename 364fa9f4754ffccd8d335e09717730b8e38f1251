@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8688afa0_6537a551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-02-28T09:49:10Z",
+      "side": 1,
+      "message": " chromeos-kernel-5_4-5.4.100-r1890: /build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.100-r1890/work/chromeos-kernel-5_4-5.4.100/drivers/media/platform/sunxi/sun4i-csi/sun4i_csi.c:276:2: error: implicit declaration of function \u0027vb2_video_unregister_device\u0027 [-Werror,-Wimplicit-function-declaration]\n chromeos-kernel-5_4-5.4.100-r1890:         vb2_video_unregister_device(\u0026csi-\u003evdev);\n chromeos-kernel-5_4-5.4.100-r1890:         ^\n chromeos-kernel-5_4-5.4.100-r1890: /build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.100-r1890/work/chromeos-kernel-5_4-5.4.100/drivers/media/platform/sunxi/sun4i-csi/sun4i_csi.c:276:2: note: did you mean \u0027video_unregister_device\u0027?\n chromeos-kernel-5_4-5.4.100-r1890: /build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.100-r1890/work/chromeos-kernel-5_4-5.4.100/include/media/v4l2-dev.h:414:6: note: \u0027video_unregister_device\u0027 declared here\n chromeos-kernel-5_4-5.4.100-r1890: void video_unregister_device(struct video_device *vdev);\n chromeos-kernel-5_4-5.4.100-r1890:      ^\n chromeos-kernel-5_4-5.4.100-r1890: 1 error generated.\n chromeos-kernel-5_4-5.4.100-r1890: make[6]: *** [/build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.100-r1890/work/chromeos-kernel-5_4-5.4.100/scripts/Makefile.build:261: drivers/media/platform/sunxi/sun4i-csi/sun4i_csi.o] Error 1\n chromeos-kernel-5_4-5.4.100-r1890:   CC [M]  drivers/scsi/aacraid/commsup.o\n chromeos-kernel-5_4-5.4.100-r1890:   CC [M]  drivers/scsi/aic7xxx/aic79xx_osm.o\n chromeos-kernel-5_4-5.4.100-r1890:   CC [M]  drivers/media/platform/sunxi/sun6i-csi/sun6i_video.o\n chromeos-kernel-5_4-5.4.100-r1890: /build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.100-r1890/work/chromeos-kernel-5_4-5.4.100/drivers/media/platform/sunxi/sun6i-csi/sun6i_video.c:676:2: error: implicit declaration of function \u0027vb2_video_unregister_device\u0027 [-Werror,-Wimplicit-function-declaration]\n chromeos-kernel-5_4-5.4.100-r1890:         vb2_video_unregister_device(\u0026video-\u003evdev);\n chromeos-kernel-5_4-5.4.100-r1890:         ^\n chromeos-kernel-5_4-5.4.100-r1890: /build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.100-r1890/work/chromeos-kernel-5_4-5.4.100/drivers/media/platform/sunxi/sun6i-csi/sun6i_video.c:676:2: note: did you mean \u0027video_unregister_device\u0027?\n chromeos-kernel-5_4-5.4.100-r1890: /build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.100-r1890/work/chromeos-kernel-5_4-5.4.100/include/media/v4l2-dev.h:414:6: note: \u0027video_unregister_device\u0027 declared here\n chromeos-kernel-5_4-5.4.100-r1890: void video_unregister_device(struct video_device *vdev);\n chromeos-kernel-5_4-5.4.100-r1890:      ^\n chromeos-kernel-5_4-5.4.100-r1890: 1 error generated.",
+      "revId": "364fa9f4754ffccd8d335e09717730b8e38f1251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
