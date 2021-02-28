@@ -87,6 +87,29 @@
       "parentUuid": "b0136bda_2e113d28",
       "revId": "50a4d7316961486bbae86f632f7747fb9882dd74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc05d59a_cf4fbd39",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-02-28T05:16:04Z",
+      "side": 1,
+      "message": "Is it fine to have two regulators share the same GPIO? What\u0027s the behavior when both want to drive it to a different value?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "50a4d7316961486bbae86f632f7747fb9882dd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
