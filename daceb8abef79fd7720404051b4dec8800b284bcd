@@ -46,6 +46,30 @@
       },
       "revId": "daceb8abef79fd7720404051b4dec8800b284bcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "137b6970_dcc2d61b",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-03-02T09:28:16Z",
+      "side": 1,
+      "message": "Sorry, I was talking specifically about this hunk.\n\nYour FROMLIST has this:\n+#ifdef CONFIG_DMA_RESTRICTED_POOL\n+\tpage \u003d dev_swiotlb_alloc(dev, size, gfp);\n+\tif (page)\n+\t\treturn page;\n+#endif\n\nThere\u0027s a lot of added logic in your backport.",
+      "parentUuid": "e837062a_c65e8571",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 2
+      },
+      "revId": "daceb8abef79fd7720404051b4dec8800b284bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
