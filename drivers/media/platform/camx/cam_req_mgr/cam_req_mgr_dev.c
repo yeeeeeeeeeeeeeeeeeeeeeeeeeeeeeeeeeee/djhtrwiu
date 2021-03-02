@@ -180,12 +180,11 @@ static int cam_req_mgr_close(struct file *filep)
 
 	g_dev.open_cnt--;
 	v4l2_fh_release(filep);
-
 	spin_lock_bh(&g_dev.cam_eventq_lock);
 	g_dev.cam_eventq = NULL;
 	spin_unlock_bh(&g_dev.cam_eventq_lock);
-
 	cam_req_mgr_util_free_hdls();
+	cam_mem_mgr_close();
 	mutex_unlock(&g_dev.cam_lock);
 
 	return 0;
