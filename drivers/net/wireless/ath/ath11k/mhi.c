@@ -253,8 +253,7 @@ static int ath11k_mhi_get_msi(struct ath11k_pci *ab_pci)
 	int ret, num_vectors, i;
 	int *irq;
 
-	ret = ath11k_pci_get_user_msi_assignment(ab_pci,
-						 "MHI", &num_vectors,
+	ret = ath11k_pci_get_user_msi_assignment(ab, "MHI", &num_vectors,
 						 &user_base_data, &base_vector);
 	if (ret)
 		return ret;
