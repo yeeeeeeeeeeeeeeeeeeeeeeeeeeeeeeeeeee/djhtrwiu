@@ -47,4 +47,5 @@ int ath11k_get_user_msi_assignment(struct ath11k_base *ab, char *user_name,
 				   int *num_vectors, u32 *user_base_data,
 				   u32 *base_vector);
 void ath11k_pci_aspm_restore(struct ath11k_pci *ab_pci);
+int ath11k_pci_get_msi_config(struct ath11k_base *ab);
 #endif
