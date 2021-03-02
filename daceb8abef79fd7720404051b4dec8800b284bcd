@@ -70,6 +70,30 @@
       },
       "revId": "daceb8abef79fd7720404051b4dec8800b284bcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a913aab2_4c4f0f37",
+        "filename": "kernel/dma/direct.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-02T09:48:59Z",
+      "side": 1,
+      "message": "Removed them.",
+      "parentUuid": "137b6970_dcc2d61b",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 2
+      },
+      "revId": "daceb8abef79fd7720404051b4dec8800b284bcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
