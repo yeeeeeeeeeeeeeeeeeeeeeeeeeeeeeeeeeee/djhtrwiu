@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd92d03_bf842294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1129199
+      },
+      "writtenOn": "2021-03-02T23:09:38Z",
+      "side": 1,
+      "message": "Looks like a real error:\n\n chromeos-kernel-5_4-5.4.101-r1896: /build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.101-r1896/work/chromeos-kernel-5_4-5.4.101/kernel/dma/swiotlb.c:884:32: error: use of undeclared identifier \u0027reme\u0027; did you mean \u0027rmem\u0027?\n chromeos-kernel-5_4-5.4.101-r1896:                 unsigned long pfn \u003d PHYS_PFN(reme-\u003ebase);\n chromeos-kernel-5_4-5.4.101-r1896:                                              ^~~~\n chromeos-kernel-5_4-5.4.101-r1896:                                              rmem\n chromeos-kernel-5_4-5.4.101-r1896: /build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.101-r1896/work/chromeos-kernel-5_4-5.4.101/include/linux/pfn.h:22:39: note: expanded from macro \u0027PHYS_PFN\u0027\n chromeos-kernel-5_4-5.4.101-r1896: #define PHYS_PFN(x)     ((unsigned long)((x) \u003e\u003e PAGE_SHIFT))\n chromeos-kernel-5_4-5.4.101-r1896:                                           ^\n chromeos-kernel-5_4-5.4.101-r1896: /build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.101-r1896/work/chromeos-kernel-5_4-5.4.101/kernel/dma/swiotlb.c:866:58: note: \u0027rmem\u0027 declared here\n chromeos-kernel-5_4-5.4.101-r1896: static int rmem_swiotlb_device_init(struct reserved_mem *rmem,\n chromeos-kernel-5_4-5.4.101-r1896:                                                          ^\n chromeos-kernel-5_4-5.4.101-r1896: /build/arm-generic/tmp/portage/sys-kernel/chromeos-kernel-5_4-5.4.101-r1896/work/chromeos-kernel-5_4-5.4.101/kernel/dma/swiotlb.c:884:17: warning: ISO C90 forbids mixing declarations and code [-Wdeclaration-after-statement]\n chromeos-kernel-5_4-5.4.101-r1896:                 unsigned long pfn \u003d PHYS_PFN(reme-\u003ebase);",
+      "revId": "e8d9392f5fd7e83fcca99efd7baaade06ca1568a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
