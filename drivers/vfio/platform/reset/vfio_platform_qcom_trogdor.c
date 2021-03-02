@@ -185,6 +185,17 @@ int vfio_platform_qcom_panel(struct vfio_platform_device *vdev)
 	return 0;
 }
 module_vfio_reset_handler("boe,nv133fhm-n62", vfio_platform_qcom_panel);
+
+/****************************************************************/
+/* AUDIO CODEC */
+
+int vfio_platform_qcom_audio_codec(struct vfio_platform_device *vdev)
+{
+
+	return 0;
+}
+module_vfio_reset_handler("maxim,max98357a", vfio_platform_qcom_audio_codec);
+
 /* MDSS children */
 
 int vfio_platform_qcom_dpu(struct vfio_platform_device *vdev)
