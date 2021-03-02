@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee97ae15_1c86b27a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-03-02T22:52:25Z",
+      "side": 1,
+      "message": "Hi all, this series is a quick update (revert and replace) of a CHROMIUM patch in response to a minor quirk I have discovered on RTL chipsets (please see b/181049961 for context). I have added a comment in this patch to indicate what is new in this version. Once I have a LGTM, I will CP it to 5.4 and 5.10. Thanks in advance!",
+      "revId": "d347a297267a216d894f2e90817009ccca4f90be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fdb96d5_a424f98b",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5317,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-03-02T22:52:25Z",
+      "side": 1,
+      "message": "FYI, this special case is new in this patch.",
+      "range": {
+        "startLine": 5307,
+        "startChar": 0,
+        "endLine": 5317,
+        "endChar": 49
+      },
+      "revId": "d347a297267a216d894f2e90817009ccca4f90be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
