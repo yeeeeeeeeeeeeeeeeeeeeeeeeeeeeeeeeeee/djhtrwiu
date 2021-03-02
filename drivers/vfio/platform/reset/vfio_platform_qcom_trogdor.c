@@ -101,6 +101,28 @@ module_vfio_reset_handler("snps,dwc3", vfio_platform_qcom_xhci_reset);
 /****************************************************************/
 /* GENIQUP */
 
+/* EC + SPI */
+int vfio_platform_geni_ec_reset(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+module_vfio_reset_handler("google,cros-ec-spi", vfio_platform_geni_ec_reset);
+
+/* GENIQUP SPI */
+
+int vfio_platform_geni_spi_reset(struct vfio_platform_device *vdev)
+{
+	return devm_of_platform_populate(vdev->device);
+}
+module_vfio_reset_handler("qcom,geni-spi", vfio_platform_geni_spi_reset);
+
+/* MDSS DSI bridge + I2C */
+int vfio_platform_geni_dsi_bridge_reset(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+module_vfio_reset_handler("ti,sn65dsi86", vfio_platform_geni_dsi_bridge_reset);
+
 /* touchscreen + I2C */
 int vfio_platform_geni_touchscreen_reset(struct vfio_platform_device *vdev)
 {
@@ -146,6 +168,195 @@ int vfio_platform_qcom_geniqup_reset(struct vfio_platform_device *vdev)
 }
 
 module_vfio_reset_handler("qcom,geni-se-qup", vfio_platform_qcom_geniqup_reset);
+
+/****************************************************************/
+/* GPU PANEL + BACKLIGHT */
+
+int vfio_platform_qcom_backlight(struct vfio_platform_device *vdev)
+{
+
+	return 0;
+}
+module_vfio_reset_handler("pwm-backlight", vfio_platform_qcom_backlight);
+
+int vfio_platform_qcom_panel(struct vfio_platform_device *vdev)
+{
+
+	return 0;
+}
+module_vfio_reset_handler("boe,nv133fhm-n62", vfio_platform_qcom_panel);
+/* MDSS children */
+
+int vfio_platform_qcom_dpu(struct vfio_platform_device *vdev)
+{
+
+	return 0;
+}
+module_vfio_reset_handler("qcom,sc7180-dpu", vfio_platform_qcom_dpu);
+
+int vfio_platform_qcom_dsi(struct vfio_platform_device *vdev)
+{
+
+	return 0;
+}
+module_vfio_reset_handler("qcom,mdss-dsi-ctrl", vfio_platform_qcom_dsi);
+
+int vfio_platform_qcom_dsi_phy(struct vfio_platform_device *vdev)
+{
+
+	return 0;
+}
+module_vfio_reset_handler("qcom,dsi-phy-10nm", vfio_platform_qcom_dsi_phy);
+
+int vfio_platform_qcom_dp(struct vfio_platform_device *vdev)
+{
+
+	return 0;
+}
+module_vfio_reset_handler("qcom,sc7180-dp", vfio_platform_qcom_dp);
+
+/* MDSS parent */
+
+int vfio_platform_qcom_mdss(struct vfio_platform_device *vdev)
+{
+	struct device *dev = vdev->device;
+	int ret;
+
+	ret = of_platform_populate(dev->of_node, NULL, NULL, dev);
+	if (ret)
+		dev_err(dev, "failed to populate - %d\n", ret);
+
+	return 0;
+}
+
+module_vfio_reset_handler("qcom,sc7180-mdss", vfio_platform_qcom_mdss);
+
+/* DISPLAY clocks */
+
+int vfio_platform_qcom_disp_clk(struct vfio_platform_device *vdev)
+{
+
+	return 0;
+}
+module_vfio_reset_handler("qcom,sc7180-dispcc", vfio_platform_qcom_disp_clk);
+
+/* GPU and GMU */
+
+int vfio_platform_qcom_gmu(struct vfio_platform_device *vdev)
+{
+
+	return 0;
+}
+module_vfio_reset_handler("qcom,adreno-gmu-618.0", vfio_platform_qcom_gmu);
+
+int vfio_platform_qcom_gpu(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+module_vfio_reset_handler("qcom,adreno-618.0", vfio_platform_qcom_gpu);
+
+/* QFPROM */
+int vfio_platform_qcom_qfprom(struct vfio_platform_device *vdev)
+{
+	struct device *dev = vdev->device;
+	int ret;
+
+	ret = of_platform_populate_fake_dev(dev->of_node, NULL, NULL, dev);
+	if (ret)
+		dev_err(dev, "failed to populate - %d\n", ret);
+
+	return 0;
+}
+module_vfio_reset_handler("qcom,sc7180-qfprom", vfio_platform_qcom_qfprom);
+
+int vfio_platform_qcom_qfprom_child(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+module_vfio_reset_handler("hstx-trim-primary", vfio_platform_qcom_qfprom_child);
+
+/* USB and DP phys */
+int vfio_platform_qcom_usb2_phy(struct vfio_platform_device *vdev)
+{
+	struct device *dev = vdev->device;
+	struct reset_control *phy_reset;
+	int ret;
+
+	phy_reset = devm_reset_control_get_by_index(dev, 0);
+	if (IS_ERR(phy_reset)) {
+		dev_err(dev, "failed to get phy core reset\n");
+		return 0;
+	}
+
+	/* Perform phy reset */
+	ret = reset_control_assert(phy_reset);
+	if (ret) {
+		dev_err(dev, "failed to assert phy_reset, %d\n", ret);
+		return 0;
+	}
+
+	/* 100 us delay to keep PHY in reset mode */
+	usleep_range(100, 150);
+
+	ret = reset_control_deassert(phy_reset);
+	if (ret) {
+		dev_err(dev, "failed to de-assert phy_reset, %d\n", ret);
+		return 0;
+	}
+
+	return 0;
+}
+module_vfio_reset_handler("qcom,sc7180-qusb2-phy", vfio_platform_qcom_usb2_phy);
+
+int vfio_platform_qcom_usb3_phy(struct vfio_platform_device *vdev)
+{
+	struct device *dev = vdev->device;
+	struct reset_control *phy_reset[2];
+	int i, ret;
+
+	phy_reset[0] = devm_reset_control_get_by_index(dev, 0);
+	if (IS_ERR(phy_reset)) {
+		dev_err(dev, "failed to get phy[0] core reset\n");
+	}
+	phy_reset[1] = devm_reset_control_get_by_index(dev, 1);
+	if (IS_ERR(phy_reset)) {
+		dev_err(dev, "failed to get phy[1] core reset\n");
+	}
+
+	for (i = 0; i < 2; i++) {
+		ret = reset_control_assert(phy_reset[i]);
+		if (ret) {
+			dev_err(dev, "%s phy[%d] assert failed\n", i);
+		}
+	}
+
+	for (i = 2 - 1; i >= 0; i--) {
+		ret = reset_control_deassert(phy_reset[i]);
+		if (ret) {
+			dev_err(dev, "%s phy[%d] deassert failed\n", i);
+		}
+	}
+
+	ret = of_platform_populate_fake_dev(dev->of_node, NULL, NULL, dev);
+	if (ret)
+		dev_err(dev, "failed to populate - %d\n", ret);
+
+	return 0;
+}
+module_vfio_reset_handler("qcom,sc7180-qmp-usb3-dp-phy", vfio_platform_qcom_usb3_phy);
+
+int vfio_platform_qcom_usb3_usb3(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+module_vfio_reset_handler("usb3-phy", vfio_platform_qcom_usb3_usb3);
+
+int vfio_platform_qcom_usb3_dp(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+module_vfio_reset_handler("dp-phy", vfio_platform_qcom_usb3_dp);
+
 MODULE_VERSION(DRIVER_VERSION);
 MODULE_LICENSE("GPL v2");
 MODULE_AUTHOR(DRIVER_AUTHOR);
