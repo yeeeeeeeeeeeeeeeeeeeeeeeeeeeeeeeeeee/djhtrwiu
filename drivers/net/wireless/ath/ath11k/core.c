@@ -356,6 +356,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
 		.supports_sta_ps = true,
 		.cold_boot_calib = false,
 		.supports_suspend = false,
+		.hal_desc_sz = sizeof(struct hal_rx_desc_qcn9074),
 		.supports_regdb = true,
 		.supports_cc_ext = true,
 		.fix_l1ss = true,
