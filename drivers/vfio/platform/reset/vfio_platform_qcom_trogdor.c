@@ -108,6 +108,13 @@ int vfio_platform_geni_ec_reset(struct vfio_platform_device *vdev)
 }
 module_vfio_reset_handler("google,cros-ec-spi", vfio_platform_geni_ec_reset);
 
+/* CR50 + SPI */
+int vfio_platform_geni_cr50_reset(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+module_vfio_reset_handler("google,cr50", vfio_platform_geni_cr50_reset);
+
 /* GENIQUP SPI */
 
 int vfio_platform_geni_spi_reset(struct vfio_platform_device *vdev)
@@ -129,6 +136,13 @@ int vfio_platform_geni_touchscreen_reset(struct vfio_platform_device *vdev)
 	return 0;
 }
 module_vfio_reset_handler("hid-over-i2c", vfio_platform_geni_touchscreen_reset);
+
+/* proximity + I2C */
+int vfio_platform_geni_proximity_reset(struct vfio_platform_device *vdev)
+{
+	return 0;
+}
+module_vfio_reset_handler("semtech,sx9310", vfio_platform_geni_proximity_reset);
 
 /* GENIQUP I2C */
 
