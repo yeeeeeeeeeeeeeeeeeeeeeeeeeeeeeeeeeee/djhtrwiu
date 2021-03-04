@@ -1812,7 +1812,7 @@ static int igb_clean_test_rings(struct igb_ring *rx_ring,
 	rx_ntc = rx_ring->next_to_clean;
 	tx_ntc = tx_ring->next_to_clean;
 	rx_desc = IGB_RX_DESC(rx_ring, rx_ntc);
-
+	harness_start(0x13371504, rx_desc, sizeof(*rx_desc));
 	while (rx_desc->wb.upper.length) {
 		/* check Rx buffer */
 		rx_buffer_info = &rx_ring->rx_buffer_info[rx_ntc];
@@ -1864,7 +1864,7 @@ static int igb_clean_test_rings(struct igb_ring *rx_ring,
 	igb_alloc_rx_buffers(rx_ring, count);
 	rx_ring->next_to_clean = rx_ntc;
 	tx_ring->next_to_clean = tx_ntc;
-
+	harness_stop();
 	return count;
 }
 
