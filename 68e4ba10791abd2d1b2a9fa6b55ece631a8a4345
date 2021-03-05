@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9fb7d7_da9de574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-03-05T05:08:22Z",
+      "side": 1,
+      "message": "Another solution is to revert 2e2366c2d141 (\"iio: cros_ec: unify hw fifo attributes into the core file\") and unconditionally call iio_buffer_set_attrs() when sensor is a harware one and EC support FIFO: legacy accelerometer is on only present on EC without FIFO.\n\nHowever it will break the CHROMIUM only sync sensor that is a hardware sensor but does not have fifo attributes (you can not change the frequency, events come from the camera).\n\nFor 5.10, we can remove that sensors (it was added for ARCore, but this is not supported anymore), and in any case I will uprev it once count subsystem stabilize.",
+      "revId": "68e4ba10791abd2d1b2a9fa6b55ece631a8a4345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
