@@ -10,7 +10,7 @@
 
 #include <uapi/misc/gna.h>
 
-#include "gna_hw.h"
+#include "gna_mem.h"
 
 struct gna_drv_info {
 	u32 hwid;
@@ -45,6 +45,15 @@ struct gna_private {
 	struct gna_pci_bar bar0;
 	struct gna_drv_info info;
 	struct gna_hw_info hw_info;
+
+	struct gna_mmu_object mmu;
+	/* lock protecting mmu structure */
+	struct mutex mmu_lock;
+
+	/* memory objects */
+	struct idr memory_idr;
+	/* lock protecting memory_idr */
+	struct mutex memidr_lock;
 };
 
 int gna_probe(struct pci_dev *dev, const struct pci_device_id *id);
