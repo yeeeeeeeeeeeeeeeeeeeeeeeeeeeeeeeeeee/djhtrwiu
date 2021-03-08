@@ -715,7 +715,8 @@ struct kvm_vcpu_arch {
 
 	bool				preempt_count_enabled;
 	bool				boost_vcpu;
-	struct ratelimit_state		boost_rs;
+	struct ratelimit_state		task_boost_rs;
+	struct ratelimit_state		atomic_boost_rs;
 	struct gfn_to_hva_cache		preempt_count_g2h;
 
 	/*
@@ -943,9 +944,12 @@ struct kvm_vcpu_stat {
 	u64 nmi_injections;
 	u64 req_event;
 
-	u64 pause_exit;
-	u64 pause_exit_preempt;
-	u64 pause_exit_preempt_nested;
+	u64 ss_pc_exit;
+	u64 ss_pc_in_task_exit;
+	u64 ss_pc_in_irq_exit;
+	u64 ss_pc_disabled_IF_exit;
+	u64 ss_pc_boosted_re_exit;
+	u64 ss_pc_boosted_num;
 };
 
 struct x86_instruction_info;

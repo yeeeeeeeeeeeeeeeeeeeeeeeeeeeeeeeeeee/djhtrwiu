@@ -8036,26 +8036,55 @@ static int vcpu_preempt_count(struct kvm_vcpu *vcpu)
 	return 0;
 }
 
-static bool should_boost_vcpu(struct kvm_vcpu *vcpu)
+static inline bool vcpu_in_task(int pc)
 {
-	int pc = vcpu_preempt_count(vcpu);
+	return !(pc & (NMI_MASK | HARDIRQ_MASK | SOFTIRQ_OFFSET));
+}
 
-	++vcpu->stat.pause_exit;
+static inline bool vcpu_in_irq(int pc)
+{
+	return pc & (HARDIRQ_MASK | SOFTIRQ_MASK | NMI_MASK);
+}
+
+static inline bool vcpu_irq_disabled(struct kvm_vcpu *vcpu)
+{
+	return !vmx_interrupt_allowed(vcpu);
+}
+
+static void handle_vcpu_boost_hint(struct kvm_vcpu *vcpu)
+{
+	struct ratelimit_state *rs = NULL;
+	int pc = vcpu_preempt_count(vcpu);
 
 	if (pc) {
 		if (vcpu->arch.boost_vcpu)
-			++vcpu->stat.pause_exit_preempt_nested;
+			++vcpu->stat.ss_pc_boosted_re_exit;
 		else
-			++vcpu->stat.pause_exit_preempt;
+			++vcpu->stat.ss_pc_exit;
 
-		if (__ratelimit(&vcpu->arch.boost_rs)) {
+		if (vcpu_in_task(pc)) {
+			++vcpu->stat.ss_pc_in_task_exit;
+			rs = &vcpu->arch.task_boost_rs;
+		}
+
+		if (vcpu_in_irq(pc)) {
+			++vcpu->stat.ss_pc_in_irq_exit;
+			rs = &vcpu->arch.atomic_boost_rs;
+		}
+
+		if (vcpu_irq_disabled(vcpu)) {
+			++vcpu->stat.ss_pc_disabled_IF_exit;
+			rs = &vcpu->arch.atomic_boost_rs;
+		}
+
+		if (__ratelimit(rs)) {
+			++vcpu->stat.ss_pc_boosted_num;
 			vcpu->arch.boost_vcpu = true;
-			return true;
+			return;
 		}
 	}
 
 	vcpu->arch.boost_vcpu = false;
-	return false;
 }
 
 /*
@@ -8067,7 +8096,7 @@ static int handle_pause(struct kvm_vcpu *vcpu)
 	if (!kvm_pause_in_guest(vcpu->kvm))
 		grow_ple_window(vcpu);
 
-	if (!should_boost_vcpu(vcpu)) {
+	if (!vcpu->arch.boost_vcpu) {
 		/*
 		 * Intel sdm vol3 ch-25.1.3 says: The "PAUSE-loop exiting"
 		 * VM-execution control is ignored if CPL > 0. OTOH, KVM
@@ -10206,9 +10235,10 @@ static int vmx_handle_exit(struct kvm_vcpu *vcpu)
 	}
 
 	if (exit_reason < kvm_vmx_max_exit_handlers
-	    && kvm_vmx_exit_handlers[exit_reason])
+	    && kvm_vmx_exit_handlers[exit_reason]) {
+		handle_vcpu_boost_hint(vcpu);
 		return kvm_vmx_exit_handlers[exit_reason](vcpu);
-	else {
+	} else {
 		vcpu_unimpl(vcpu, "vmx: unexpected exit reason 0x%x\n",
 				exit_reason);
 		kvm_queue_exception(vcpu, UD_VECTOR);

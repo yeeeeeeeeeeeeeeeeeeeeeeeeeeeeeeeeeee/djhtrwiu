@@ -213,9 +213,12 @@ struct kvm_stats_debugfs_item debugfs_entries[] = {
 	{ "max_mmu_page_hash_collisions",
 		VM_STAT(max_mmu_page_hash_collisions) },
 
-	{ "pause_exit", VCPU_STAT(pause_exit) },
-	{ "pause_exit_preempt", VCPU_STAT(pause_exit_preempt) },
-	{ "pause_exit_preempt__nested", VCPU_STAT(pause_exit_preempt_nested) },
+	{ "ss_pc_exit", VCPU_STAT(ss_pc_exit) },
+	{ "ss_pc_in_task_exit", VCPU_STAT(ss_pc_in_task_exit) },
+	{ "ss_pc_in_irq_exit", VCPU_STAT(ss_pc_in_irq_exit) },
+	{ "ss_pc_disabled_IF_exit", VCPU_STAT(ss_pc_disabled_IF_exit) },
+	{ "ss_pc_boosted_re_exit", VCPU_STAT(ss_pc_boosted_re_exit) },
+	{ "ss_pc_boosted_num", VCPU_STAT(ss_pc_boosted_num) },
 
 	{ NULL }
 };
@@ -7958,8 +7961,8 @@ static int vcpu_run(struct kvm_vcpu *vcpu)
 		if (kvm_vcpu_running(vcpu)) {
 			r = vcpu_enter_guest(vcpu);
 		} else {
-			r = vcpu_block(kvm, vcpu);
 			vcpu->arch.boost_vcpu = false;
+			r = vcpu_block(kvm, vcpu);
 		}
 
 		if (r <= 0)
@@ -9042,8 +9045,12 @@ int kvm_arch_vcpu_init(struct kvm_vcpu *vcpu)
 	vcpu->arch.pending_external_vector = -1;
 	vcpu->arch.preempted_in_kernel = false;
 
-	ratelimit_state_init(&vcpu->arch.boost_rs, HZ / 200, 42 >> 3);
-	vcpu->arch.boost_rs.flags = RATELIMIT_MSG_ON_RELEASE;
+	/* rocket science done wrong */
+	ratelimit_state_init(&vcpu->arch.task_boost_rs, HZ / 200, 3);
+	ratelimit_state_init(&vcpu->arch.atomic_boost_rs, HZ / 100, 7);
+	vcpu->arch.task_boost_rs.flags = RATELIMIT_MSG_ON_RELEASE;
+	vcpu->arch.atomic_boost_rs.flags = RATELIMIT_MSG_ON_RELEASE;
+
 	kvm_hv_vcpu_init(vcpu);
 
 	return 0;
