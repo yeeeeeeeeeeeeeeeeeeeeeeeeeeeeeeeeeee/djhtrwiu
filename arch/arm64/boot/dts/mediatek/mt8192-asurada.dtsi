@@ -449,7 +449,7 @@
 		};
 
 		anx_mux0 {
-			compatible = "typec-mode-switch";
+			compatible = "mode-switch";
 			reg = <0>;
 
 			port {
@@ -460,7 +460,7 @@
 		};
 
 		anx_mux1 {
-			compatible = "typec-mode-switch";
+			compatible = "mode-switch";
 			reg = <1>;
 
 			port {
