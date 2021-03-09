@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1eb488_50d0faf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-09T17:39:02Z",
+      "side": 1,
+      "message": "Unnecessary Cq-Depend",
+      "revId": "232665bdd08f8705a50224dc6ba6c9f42c8aaf6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
