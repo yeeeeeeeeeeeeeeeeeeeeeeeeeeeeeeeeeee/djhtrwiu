@@ -16,6 +16,24 @@
       "message": "Unnecessary Cq-Depend",
       "revId": "232665bdd08f8705a50224dc6ba6c9f42c8aaf6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd76989_e7ce213e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2021-03-09T19:50:14Z",
+      "side": 1,
+      "message": "Removed as suggested. Kindly review.",
+      "parentUuid": "4a1eb488_50d0faf6",
+      "revId": "232665bdd08f8705a50224dc6ba6c9f42c8aaf6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
