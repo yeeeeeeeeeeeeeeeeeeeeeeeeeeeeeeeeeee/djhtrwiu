@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e801289a_36c307f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-09T19:17:02Z",
+      "side": 1,
+      "message": "dbehr@ for drivers/gpu/drm/virtio/virtgpu_vq.c\n  Conflict:\n    1b97d9e2ba90c (\"UPSTREAM: drm/virtio: add iommu support\")\n  against:\n    676c8e5a1bf44 (\"drm/virtio: use kvmalloc for large allocations\")\n  [combine the two patches]",
+      "revId": "458ea3498b3ebe85ff49fa124f676834fa8fc5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
