@@ -2904,6 +2904,7 @@ int soc_new_pcm(struct snd_soc_pcm_runtime *rtd, int num)
 	if (capture)
 		snd_pcm_set_ops(pcm, SNDRV_PCM_STREAM_CAPTURE, &rtd->ops);
 
+	printk(KERN_ERR "judy %s, snd_pcm_set_ops", __FUNCTION__);
 	ret = snd_soc_pcm_component_new(rtd);
 	if (ret < 0) {
 		dev_err(rtd->dev, "ASoC: pcm %s constructor failed for dailink %s: %d\n",
