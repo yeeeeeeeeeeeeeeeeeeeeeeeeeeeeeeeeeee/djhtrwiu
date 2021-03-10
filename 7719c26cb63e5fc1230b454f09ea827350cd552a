@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3666d2a2_bcdd7605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103584
+      },
+      "writtenOn": "2021-03-10T15:15:47Z",
+      "side": 1,
+      "message": "Hi Joe,\nThis is our ma-usb host driver for the v4.19 kernel.  It is extremely similar to what is already in the v4.4 branch, with modifications for kernel header changes.\n\nI have made a chromiumos hatch board build with this (and the other components - evdi, dlm, mausb_host_client) and tested it on an asus-chromebox-3.  A full build for endevour would allow us to verify it more completely.",
+      "revId": "7719c26cb63e5fc1230b454f09ea827350cd552a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
