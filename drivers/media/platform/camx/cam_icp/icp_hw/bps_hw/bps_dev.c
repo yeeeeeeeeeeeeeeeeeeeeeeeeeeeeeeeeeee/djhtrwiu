@@ -113,14 +113,16 @@ int cam_bps_probe(struct platform_device *pdev)
 	}
 	put_device(&cpas_pdev->dev);
 
-	bps_dev_intf = kzalloc(sizeof(struct cam_hw_intf), GFP_KERNEL);
+	bps_dev_intf = devm_kzalloc(&pdev->dev, sizeof(struct cam_hw_intf),
+				    GFP_KERNEL);
 	if (!bps_dev_intf)
 		return -ENOMEM;
 
 	of_property_read_u32(pdev->dev.of_node,
 		"cell-index", &bps_dev_intf->hw_idx);
 
-	bps_dev = kzalloc(sizeof(struct cam_hw_info), GFP_KERNEL);
+	bps_dev = devm_kzalloc(&pdev->dev, sizeof(struct cam_hw_info),
+			       GFP_KERNEL);
 	if (!bps_dev) {
 		kfree(bps_dev_intf);
 		return -ENOMEM;
@@ -139,22 +141,18 @@ int cam_bps_probe(struct platform_device *pdev)
 	bps_dev_intf->hw_ops.process_cmd = cam_bps_process_cmd;
 	bps_dev_intf->hw_type = CAM_ICP_DEV_BPS;
 	platform_set_drvdata(pdev, bps_dev_intf);
-	bps_dev->core_info = kzalloc(sizeof(struct cam_bps_device_core_info),
-					GFP_KERNEL);
-	if (!bps_dev->core_info) {
-		kfree(bps_dev);
-		kfree(bps_dev_intf);
+	bps_dev->core_info = devm_kzalloc(&pdev->dev,
+					  sizeof(*bps_dev->core_info),
+					  GFP_KERNEL);
+	if (!bps_dev->core_info)
 		return -ENOMEM;
-	}
+
 	core_info = (struct cam_bps_device_core_info *)bps_dev->core_info;
 
 	match_dev = of_match_device(pdev->dev.driver->of_match_table,
 		&pdev->dev);
 	if (!match_dev) {
 		CAM_ERR(CAM_ICP, "No bps hardware info");
-		kfree(bps_dev->core_info);
-		kfree(bps_dev);
-		kfree(bps_dev_intf);
 		rc = -EINVAL;
 		return rc;
 	}
@@ -163,11 +161,8 @@ int cam_bps_probe(struct platform_device *pdev)
 
 	rc = cam_bps_init_soc_resources(&bps_dev->soc_info, cam_bps_irq,
 		bps_dev);
-	if (rc < 0) {
+	if (rc) {
 		CAM_ERR(CAM_ICP, "failed to init_soc");
-		kfree(bps_dev->core_info);
-		kfree(bps_dev);
-		kfree(bps_dev_intf);
 		return rc;
 	}
 	CAM_DBG(CAM_ICP, "soc info : %pK",
@@ -175,10 +170,8 @@ int cam_bps_probe(struct platform_device *pdev)
 
 	rc = cam_bps_register_cpas(&bps_dev->soc_info,
 			core_info, bps_dev_intf->hw_idx);
-	if (rc < 0) {
-		kfree(bps_dev->core_info);
-		kfree(bps_dev);
-		kfree(bps_dev_intf);
+	if (rc) {
+		cam_bps_deinit_soc_resources(&bps_dev->soc_info);
 		return rc;
 	}
 	bps_dev->hw_state = CAM_HW_STATE_POWER_DOWN;
@@ -192,6 +185,17 @@ int cam_bps_probe(struct platform_device *pdev)
 	return rc;
 }
 
+static int cam_bps_remove(struct platform_device *pdev)
+{
+	struct cam_hw_intf *bps_dev_intf = platform_get_drvdata(pdev);
+	struct cam_hw_info *bps_dev = bps_dev_intf->hw_priv;
+
+	mutex_destroy(&bps_dev->hw_mutex);
+	cam_bps_deinit_soc_resources(&bps_dev->soc_info);
+
+	return 0;
+}
+
 static const struct of_device_id cam_bps_dt_match[] = {
 	{
 		.compatible = "qcom,cam-bps",
@@ -203,6 +207,7 @@ MODULE_DEVICE_TABLE(of, cam_bps_dt_match);
 
 static struct platform_driver cam_bps_driver = {
 	.probe = cam_bps_probe,
+	.remove = cam_bps_remove,
 	.driver = {
 		.name = "cam-bps",
 		.owner = THIS_MODULE,
