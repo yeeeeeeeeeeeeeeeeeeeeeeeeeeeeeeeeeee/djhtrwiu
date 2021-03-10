@@ -1156,16 +1156,16 @@ static void anx7625_chip_control(struct anx7625_data *ctx, int state)
 		return;
 
 	if (state) {
-		atomic_inc(&ctx->power_status);
-		if (atomic_read(&ctx->power_status) == 1) {
+		DRM_DEV_DEBUG_DRIVER(dev, "power_state++");
+		if (atomic_inc_return(&ctx->power_status) == 1) {
+			DRM_DEV_DEBUG_DRIVER(dev, "power on");
 			anx7625_power_on_init(ctx);
 		}
 	} else {
-		if (atomic_read(&ctx->power_status)) {
-			atomic_dec(&ctx->power_status);
-
-			if (atomic_read(&ctx->power_status) == 0)
-				anx7625_power_standby(ctx);
+		DRM_DEV_DEBUG_DRIVER(dev, "power_state--");
+		if (atomic_dec_if_positive(&ctx->power_status) == 0) {
+			DRM_DEV_DEBUG_DRIVER(dev, "power off");
+			anx7625_power_standby(ctx);
 		}
 	}
 
@@ -1253,7 +1253,7 @@ static void anx7625_hpd_polling(struct anx7625_data *ctx)
 	if (ctx->pdata.intp_irq)
 		return;
 
-	if (atomic_read(&ctx->power_status) != 1) {
+	if (!atomic_read(&ctx->power_status)) {
 		DRM_DEV_DEBUG_DRIVER(dev, "No need to poling HPD status.\n");
 		return;
 	}
@@ -1482,20 +1482,30 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 {
 	struct anx7625_port_data *data = typec_mux_get_drvdata(mux);
 	struct anx7625_data *ctx = data->ctx;
+	struct device *dev = &ctx->client->dev;
 
-	data->has_dp = (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
-			state->alt->mode == USB_TYPEC_DP_MODE);
+	bool new_has_dp = (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
+			   state->alt->mode == USB_TYPEC_DP_MODE);
 
-	// dp on, power on first
-	if (!atomic_read(&ctx->power_status) && data->has_dp) {
-		anx7625_chip_control(ctx, data->has_dp);
+	if (new_has_dp != data->has_dp) {
+		DRM_DEV_DEBUG_DRIVER(dev, "old state, %d %d", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
+		DRM_DEV_DEBUG_DRIVER(dev, "Setting port%d to %d", data - ctx->typec_ports, new_has_dp);
+
+		data->has_dp = new_has_dp;
+
+		DRM_DEV_DEBUG_DRIVER(dev, "new state, %d %d", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
+
+		// dp on, power on first
+		if (data->has_dp) {
+			anx7625_chip_control(ctx, true);
+		}
+
+		anx7625_usb_two_ports_update(ctx);
+
+		// dp off, power off last
+		if (!data->has_dp)
+			anx7625_chip_control(ctx, false);
 	}
-
-	anx7625_usb_two_ports_update(ctx);
-
-	// dp off, power off last
-	if (atomic_read(&ctx->power_status) > 1 && !data->has_dp)
-		anx7625_chip_control(ctx, data->has_dp);
 
 	ctx->power_handled = true;
 	wake_up(&ctx->queue);
