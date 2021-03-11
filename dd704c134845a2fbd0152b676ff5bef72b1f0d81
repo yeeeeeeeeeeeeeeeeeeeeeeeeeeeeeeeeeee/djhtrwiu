@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b77cafa_ea0a729d",
+        "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1299839
+      },
+      "writtenOn": "2021-03-11T05:58:17Z",
+      "side": 1,
+      "message": "remove the line",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 0
+      },
+      "revId": "dd704c134845a2fbd0152b676ff5bef72b1f0d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
