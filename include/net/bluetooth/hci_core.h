@@ -466,6 +466,7 @@ struct hci_dev {
 	struct work_struct	power_on;
 	struct delayed_work	power_off;
 	struct work_struct	error_reset;
+	struct work_struct	ncmd_reset;
 
 	__u16			discov_timeout;
 	struct delayed_work	discov_off;
