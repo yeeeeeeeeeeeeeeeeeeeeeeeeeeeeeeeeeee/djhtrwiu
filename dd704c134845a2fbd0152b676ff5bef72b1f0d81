@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cbc6b20_92cd93e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1299839
+      },
+      "writtenOn": "2021-03-11T05:59:28Z",
+      "side": 1,
+      "message": "add lock in mtk_rmw function",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "dd704c134845a2fbd0152b676ff5bef72b1f0d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b77cafa_ea0a729d",
         "filename": "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c",
         "patchSetId": 6
