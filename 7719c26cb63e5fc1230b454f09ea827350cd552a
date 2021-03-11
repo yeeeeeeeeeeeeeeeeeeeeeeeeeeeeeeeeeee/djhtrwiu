@@ -67,6 +67,23 @@
       "message": "Hey kernel friends, as I believe you are aware, Synaptics (DisplayLink) put together a 4.19 port of the FROMLIST patchset in 4.4 [1]. Upstreaming work is still ongoing. Mind giving us a hand in guiding this review? Feel free to reach out to any of us directly with questions.\n\n[1] https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/1991900/19",
       "revId": "7719c26cb63e5fc1230b454f09ea827350cd552a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d05a1b_edebfd07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-03-11T02:48:52Z",
+      "side": 1,
+      "message": "Just looking at various global and static variables (eg mhcd, mausb_device, mausb_host_dev) I would expect some serious pushback by the upstream community if the driver is indeed (re-)submitted upstream as-is.\nOn top of that, the existence of dev_info messages in functions like mausb_hcd_urb_dequeue() as well as the sprinkling of dev_warn() and dev_err() messages throughout the code strongly suggest that the driver is not ready for production use.\nAs such, sure, we can rubber-stamp the driver, but I don\u0027t think a serious review is even possible at this point without a serious time commitment.",
+      "revId": "7719c26cb63e5fc1230b454f09ea827350cd552a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
