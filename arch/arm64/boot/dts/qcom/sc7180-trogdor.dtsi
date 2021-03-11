@@ -295,9 +295,9 @@
 
 		dai-link@0 {
 			link-name = "MultiMedia0";
-			reg = <0>;
+			reg = <MI2S_PRIMARY>;
 			cpu {
-				sound-dai = <&lpass_cpu 0>;
+				sound-dai = <&lpass_cpu MI2S_PRIMARY>;
 			};
 
 			codec {
@@ -307,9 +307,9 @@
 
 		dai-link@1 {
 			link-name = "MultiMedia1";
-			reg = <1>;
+			reg = <MI2S_SECONDARY>;
 			cpu {
-				sound-dai = <&lpass_cpu 1>;
+				sound-dai = <&lpass_cpu MI2S_SECONDARY>;
 			};
 
 			codec {
@@ -319,9 +319,9 @@
 
 		dai-link@2 {
 			link-name = "MultiMedia2";
-			reg = <2>;
+			reg = <LPASS_DP_RX>;
 			cpu {
-				sound-dai = <&lpass_cpu 2>;
+				sound-dai = <&lpass_cpu LPASS_DP_RX>;
 			};
 
 			codec {
