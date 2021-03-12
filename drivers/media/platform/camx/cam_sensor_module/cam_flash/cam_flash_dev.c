@@ -453,7 +453,7 @@ static int32_t cam_flash_platform_probe(struct platform_device *pdev)
 			CAM_ERR(CAM_FLASH,
 				"failed: cam_flash_init_default_params rc %d",
 				rc);
-			return rc;
+			goto release_flash_dt_data;
 		}
 
 		fctrl->i2c_data.per_frame = (struct i2c_settings_array *)
@@ -462,7 +462,7 @@ static int32_t cam_flash_platform_probe(struct platform_device *pdev)
 		if (fctrl->i2c_data.per_frame == NULL) {
 			CAM_ERR(CAM_FLASH, "No Memory");
 			rc = -ENOMEM;
-			goto free_cci_resource;
+			goto release_resources_init_default_params;
 		}
 
 		INIT_LIST_HEAD(&(fctrl->i2c_data.init_settings.list_head));
@@ -477,6 +477,7 @@ static int32_t cam_flash_platform_probe(struct platform_device *pdev)
 		fctrl->func_tbl.flush_req = cam_flash_i2c_flush_request;
 	} else {
 		/* PMIC Flash */
+		fctrl->i2c_data.per_frame = null;
 		fctrl->func_tbl.parser = cam_flash_pmic_pkt_parser;
 		fctrl->func_tbl.apply_setting = cam_flash_pmic_apply_setting;
 		fctrl->func_tbl.power_ops = cam_flash_pmic_power_ops;
@@ -484,12 +485,8 @@ static int32_t cam_flash_platform_probe(struct platform_device *pdev)
 	}
 
 	rc = cam_flash_init_subdev(fctrl);
-	if (rc) {
-		if (fctrl->io_master_info.cci_client != NULL)
-			goto free_cci_resource;
-		else
-			goto free_resource;
-	}
+	if (rc)
+		goto free_resource;
 
 	fctrl->bridge_intf.device_hdl = -1;
 	fctrl->bridge_intf.link_hdl = -1;
@@ -505,17 +502,15 @@ static int32_t cam_flash_platform_probe(struct platform_device *pdev)
 	CAM_DBG(CAM_FLASH, "Probe success");
 	return rc;
 
-free_cci_resource:
-	kfree(fctrl->io_master_info.cci_client);
-	fctrl->io_master_info.cci_client = NULL;
 free_resource:
-	kfree(fctrl->i2c_data.per_frame);
-	kfree(fctrl->soc_info.soc_private);
-	cam_soc_util_release_platform_resource(&fctrl->soc_info);
-	fctrl->i2c_data.per_frame = NULL;
-	fctrl->soc_info.soc_private = NULL;
+	if (fctrl->i2c_data.per_frame)
+		kfree(fctrl->i2c_data.per_frame);
+release_resources_init_default_params:
+	if (fctrl->io_master_info.cci_client)
+		kfree(fctrl->io_master_info.cci_client);
+release_flash_dt_data:
+	cam_flash_release_dt_data(fctrl, &fctrl->soc_info);
 	kfree(fctrl);
-	fctrl = NULL;
 	return rc;
 }
 
@@ -551,13 +546,13 @@ static int32_t cam_flash_i2c_driver_probe(struct i2c_client *client,
 
 	rc = cam_flash_get_dt_data(fctrl, &fctrl->soc_info);
 	if (rc) {
-		CAM_ERR(CAM_FLASH, "failed: cam_sensor_parse_dt rc %d", rc);
+		CAM_ERR(CAM_FLASH, "failed: cam_flash_get_dt_data rc %d", rc);
 		goto free_ctrl;
 	}
 
 	rc = cam_flash_init_subdev(fctrl);
 	if (rc)
-		goto free_ctrl;
+		goto release_flash_dt_data;
 
 	fctrl->i2c_data.per_frame =
 		(struct i2c_settings_array *)
@@ -593,9 +588,10 @@ static int32_t cam_flash_i2c_driver_probe(struct i2c_client *client,
 
 unreg_subdev:
 	cam_unregister_subdev(&(fctrl->v4l2_dev_str));
+release_flash_dt_data:
+	cam_flash_release_dt_data(fctrl, &fctrl->soc_info);
 free_ctrl:
 	kfree(fctrl);
-	fctrl = NULL;
 	return rc;
 }
 

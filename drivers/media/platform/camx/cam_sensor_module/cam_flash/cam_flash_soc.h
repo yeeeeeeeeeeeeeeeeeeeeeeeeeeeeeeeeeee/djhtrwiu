@@ -16,6 +16,8 @@
 
 #include "cam_flash_dev.h"
 
+void cam_flash_release_dt_data(struct cam_flash_ctrl *fctrl,
+			       struct cam_hw_soc_info *soc_info);
 int cam_flash_get_dt_data(struct cam_flash_ctrl *fctrl,
 	struct cam_hw_soc_info *soc_info);
 

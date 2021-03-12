@@ -59,12 +59,13 @@ static int32_t cam_get_source_node_info(
 
 		if (count > CAM_FLASH_MAX_LED_TRIGGERS) {
 			CAM_ERR(CAM_FLASH, "Invalid LED count: %d", count);
-			return -EINVAL;
+			rc = -EINVAL;
+			goto switch_trigger_unregister;
 		}
 
 		fctrl->flash_num_sources = count;
 
-		for (i = 0; i < count; i++) {
+		for (i = 0; i < fctrl->flash_num_sources; i++) {
 			flash_src_node = of_parse_phandle(of_node,
 				"flash-source", i);
 			if (!flash_src_node) {
@@ -146,14 +147,15 @@ static int32_t cam_get_source_node_info(
 		count /= sizeof(uint32_t);
 		if (count > CAM_FLASH_MAX_LED_TRIGGERS) {
 			CAM_ERR(CAM_FLASH, "Invalid LED count : %d", count);
-			return -EINVAL;
+			rc = -EINVAL;
+			goto flash_trigger_unregister;
 		}
 
 		fctrl->torch_num_sources = count;
 
 		CAM_DBG(CAM_FLASH, "torch_num_sources = %d",
 			fctrl->torch_num_sources);
-		for (i = 0; i < count; i++) {
+		for (i = 0; i < fctrl->torch_num_sources; i++) {
 			torch_src_node = of_parse_phandle(of_node,
 				"torch-source", i);
 			if (!torch_src_node) {
@@ -222,6 +224,47 @@ static int32_t cam_get_source_node_info(
 	}
 
 	return rc;
+
+flash_trigger_unregister:
+	for (i = 0; i < fctrl->flash_num_source; i++) {
+		if (fctrl->switch_trigger)
+			cam_res_mgr_led_trigger_unregister(fctrl->flash_trigger[i]);
+switch_trigger_unregister:
+	if (fctrl->switch_trigger)
+		cam_res_mgr_led_trigger_unregister(fctrl->switch_trigger);
+
+	return rc;
+}
+
+void cam_flash_release_dt_data(struct cam_flash_ctrl *fctrl,
+			       struct cam_hw_soc_info *soc_info)
+{
+	int i;
+
+	if (!fctrl) {
+		CAM_ERR(CAM_FLASH, "Flash ctrl is NULL!");
+		return;
+	}
+	for (i = 0; i < fctrl->torch_num_source; i++) {
+		if (fctrl->switch_trigger)
+			cam_res_mgr_led_trigger_unregister(fctrl->torch_trigger[i]);
+
+	for (i = 0; i < fctrl->flash_num_source; i++) {
+		if (fctrl->switch_trigger)
+			cam_res_mgr_led_trigger_unregister(fctrl->flash_trigger[i]);
+
+	if (fctrl->switch_trigger)
+		cam_res_mgr_led_trigger_unregister(fctrl->switch_trigger);
+
+	if (!soc_info) {
+		CAM_ERR(CAM_FLASH, "SoC info is NULL!");
+		return;
+	}
+
+	cam_soc_util_release_dt_properties(soc_info);
+
+	kfree(soc_info->soc_private);
+	soc_info->soc_private = NULL;
 }
 
 int cam_flash_get_dt_data(struct cam_flash_ctrl *fctrl,
@@ -238,8 +281,7 @@ int cam_flash_get_dt_data(struct cam_flash_ctrl *fctrl,
 	soc_info->soc_private =
 		kzalloc(sizeof(struct cam_flash_private_soc), GFP_KERNEL);
 	if (!soc_info->soc_private) {
-		rc = -ENOMEM;
-		goto release_soc_res;
+		return -ENOMEM;
 	}
 	of_node = fctrl->pdev->dev.of_node;
 
@@ -253,14 +295,15 @@ int cam_flash_get_dt_data(struct cam_flash_ctrl *fctrl,
 	if (rc) {
 		CAM_ERR(CAM_FLASH,
 			"cam_flash_get_pmic_source_info failed rc %d", rc);
-		goto free_soc_private;
+		goto release_dt_prop_resources;
 	}
-	return rc;
 
+	return 0;
+
+release_dt_prop_resources:
+	cam_soc_util_release_dt_properties(soc_info);
 free_soc_private:
 	kfree(soc_info->soc_private);
 	soc_info->soc_private = NULL;
-release_soc_res:
-	cam_soc_util_release_platform_resource(soc_info);
 	return rc;
 }
