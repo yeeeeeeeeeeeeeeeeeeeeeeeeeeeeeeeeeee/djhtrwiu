@@ -20,5 +20,7 @@ int cam_eeprom_spi_parse_of(struct cam_sensor_spi_client *client);
 int cam_eeprom_parse_dt_memory_map(struct device_node *of,
 	struct cam_eeprom_memory_block_t *data);
 
+void cam_eeprom_release_dt_resources(struct cam_eeprom_ctrl_t *e_ctrl);
+
 int cam_eeprom_parse_dt(struct cam_eeprom_ctrl_t *e_ctrl);
 #endif/* _CAM_EEPROM_SOC_H_ */

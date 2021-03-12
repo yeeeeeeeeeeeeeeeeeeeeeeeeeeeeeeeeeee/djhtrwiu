@@ -201,6 +201,21 @@ ERROR:
 /**
  * @e_ctrl: ctrl structure
  *
+ * Releases the resources aquired on parsing the eeprom dt
+ */
+static void cam_eeprom_release_dt_data(struct cam_eeprom_ctrl_t *e_ctrl)
+{
+	struct cam_eeprom_soc_private  *soc_private =
+		(struct cam_eeprom_soc_private *)e_ctrl->soc_info.soc_private;
+
+	cam_sensor_util_release_gpio_pin_tbl(soc_private->power_info.gpio_num_info);
+	if (e_ctrl->userspace_probe == false)
+		cam_release_dt_power_setting_data(&soc_private->power_info);
+}
+
+/**
+ * @e_ctrl: ctrl structure
+ *
  * Parses eeprom dt
  */
 static int cam_eeprom_get_dt_data(struct cam_eeprom_ctrl_t *e_ctrl)
@@ -230,15 +245,23 @@ static int cam_eeprom_get_dt_data(struct cam_eeprom_ctrl_t *e_ctrl)
 
 	if (!soc_info->gpio_data->cam_gpio_common_tbl_size) {
 		CAM_INFO(CAM_EEPROM, "No GPIO found");
-		return -EINVAL;
+		rc = -EINVAL;
+		goto release_power_settings_data;
 	}
 
 	rc = cam_sensor_util_init_gpio_pin_tbl(soc_info,
 		&power_info->gpio_num_info);
 	if ((rc < 0) || (!power_info->gpio_num_info)) {
 		CAM_ERR(CAM_EEPROM, "No/Error EEPROM GPIOs");
-		return -EINVAL;
+		rc = -EINVAL;
+		goto release_power_settings_data;
 	}
+
+	return 0;
+
+release_power_settings_data:
+	if (e_ctrl->userspace_probe == false)
+		cam_release_dt_power_setting_data(power_info);
 
 	return rc;
 }
@@ -284,6 +307,17 @@ static int cam_eeprom_cmm_dts(struct cam_eeprom_soc_private *eb_info,
 /**
  * @e_ctrl: ctrl structure
  *
+ * This function releases the acquired resources during dt parsing.
+ */
+void cam_eeprom_release_dt_resources(struct cam_eeprom_ctrl_t *e_ctrl)
+{
+	cam_eeprom_release_dt_data(e_ctrl);
+	cam_soc_util_release_dt_properties(&e_ctrl->soc_info);
+}
+
+/**
+ * @e_ctrl: ctrl structure
+ *
  * This function is called from cam_eeprom_platform/i2c/spi_driver_probe
  * it parses the eeprom dt node and decides for userspace or kernel probe.
  */
@@ -310,7 +344,7 @@ int cam_eeprom_parse_dt(struct cam_eeprom_ctrl_t *e_ctrl)
 	of_node = soc_info->dev->of_node;
 
 	rc = of_property_read_string(of_node, "eeprom-name",
-		&soc_private->eeprom_name);
+				     &soc_private->eeprom_name);
 	if (rc < 0) {
 		CAM_DBG(CAM_EEPROM, "kernel probe is not enabled");
 		e_ctrl->userspace_probe = true;
@@ -322,7 +356,7 @@ int cam_eeprom_parse_dt(struct cam_eeprom_ctrl_t *e_ctrl)
 		if (rc < 0 || (e_ctrl->cci_i2c_master >= MASTER_MAX)) {
 			CAM_DBG(CAM_EEPROM, "failed rc %d", rc);
 			rc = -EFAULT;
-			return rc;
+			goto release_dt_prop_resources;
 		}
 
 		rc = of_property_read_u32(of_node, "cci-device",
@@ -378,9 +412,16 @@ int cam_eeprom_parse_dt(struct cam_eeprom_ctrl_t *e_ctrl)
 			CAM_ERR(CAM_EEPROM, "get failed for %s",
 				soc_info->clk_name[i]);
 			rc = -ENOENT;
-			return rc;
+			goto release_eeprom_dt_data;
 		}
 	}
+
+	return 0;
+
+release_eeprom_dt_data:
+	cam_eeprom_release_dt_data(e_ctrl);
+release_dt_prop_resources:
+	cam_soc_util_release_dt_properties(soc_info);
 
 	return rc;
 }
