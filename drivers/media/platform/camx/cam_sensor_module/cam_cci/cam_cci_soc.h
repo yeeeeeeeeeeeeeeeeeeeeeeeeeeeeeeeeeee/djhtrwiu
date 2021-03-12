@@ -34,6 +34,13 @@ int cam_cci_init(struct v4l2_subdev *sd,
 int cam_cci_soc_release(struct cci_device *cci_dev);
 
 /**
+ * @new_cci_dev: CCI device structure
+ *
+ * This API releases resources acquired on device tree parsing
+ */
+void cam_cci_release_dt_info_resources(struct cci_device *new_cci_dev);
+
+/**
  * @pdev: Platform device
  * @new_cci_dev: CCI device structure
  *

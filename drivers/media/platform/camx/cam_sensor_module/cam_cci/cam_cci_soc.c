@@ -340,6 +340,24 @@ static void cam_cci_init_clk_params(struct cci_device *cci_dev)
 	}
 }
 
+void cam_cci_release_dt_info_resources(struct cci_device *new_cci_dev)
+{
+	int i, rc;
+
+	WARN(!new_cci_dev, "CCI device is NULL!\n");
+
+	for (i = 0; i < MASTER_MAX; i++) {
+		if (new_cci_dev->write_wq[i])
+			flush_workqueue(new_cci_dev->write_wq[i]);
+	}
+
+	rc = cam_soc_util_release_platform_resource(&new_cci_dev->soc_info);
+	if (rc)
+		CAM_ERR(CAM_ICP, "Error on releasing platform resources rc=%d!", rc);
+
+	cam_soc_util_release_dt_properties(&new_cci_dev->soc_info);
+}
+
 int cam_cci_parse_dt_info(struct platform_device *pdev,
 	struct cci_device *new_cci_dev)
 {
@@ -358,6 +376,7 @@ int cam_cci_parse_dt_info(struct platform_device *pdev,
 	rc = cam_soc_util_request_platform_resource(soc_info,
 		cam_cci_irq, new_cci_dev);
 	if (rc < 0) {
+		cam_soc_util_release_dt_properties(soc_info);
 		CAM_ERR(CAM_CCI, "requesting platform resources failed:%d", rc);
 		return -EINVAL;
 	}

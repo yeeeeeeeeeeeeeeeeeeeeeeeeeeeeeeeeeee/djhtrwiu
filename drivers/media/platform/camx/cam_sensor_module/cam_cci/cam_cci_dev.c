@@ -423,7 +423,7 @@ static int cam_cci_platform_probe(struct platform_device *pdev)
 	rc = cam_register_subdev(&new_cci_dev->v4l2_dev_str);
 	if (rc < 0) {
 		CAM_ERR(CAM_CCI, "Fail with cam_register_subdev");
-		goto cci_no_resource;
+		goto cci_release_dt_info;
 	}
 
 	platform_set_drvdata(pdev, &(new_cci_dev->v4l2_dev_str.sd));
@@ -431,7 +431,7 @@ static int cam_cci_platform_probe(struct platform_device *pdev)
 	if (soc_info->index >= MAX_CCI) {
 		CAM_ERR(CAM_CCI, "Invalid index: %d max supported:%d",
 			soc_info->index, MAX_CCI-1);
-		goto cci_no_resource;
+		goto unregister_subdev;
 	}
 
 	sd = &new_cci_dev->v4l2_dev_str.sd;
@@ -449,7 +449,7 @@ static int cam_cci_platform_probe(struct platform_device *pdev)
 
 	if (!sd || !sd->devnode) {
 		CAM_ERR(CAM_CCI, "Invalid sub-device node");
-		goto cci_no_resource;
+		goto cci_mutex_destroy;
 	}
 
 	sd->devnode->fops = &cci_v4l2_subdev_fops;
@@ -464,7 +464,7 @@ static int cam_cci_platform_probe(struct platform_device *pdev)
 	rc = cam_cpas_register_client(&cpas_parms);
 	if (rc) {
 		CAM_ERR(CAM_CCI, "CPAS registration failed");
-		goto cci_no_resource;
+		goto cci_mutex_destroy;
 	}
 	CAM_DBG(CAM_CCI, "CPAS registration successful handle=%d",
 		cpas_parms.client_handle);
@@ -474,6 +474,13 @@ static int cam_cci_platform_probe(struct platform_device *pdev)
 		cpas_parms.client_handle);
 
 	return rc;
+
+cci_mutex_destroy:
+	mutex_destroy(&new_cci_dev->init_mutex);
+unregister_subdev:
+	cam_unregister_subdev(&new_cci_dev->v4l2_dev_str);
+cci_release_dt_info:
+	cam_cci_release_dt_info_resources(new_cci_dev);
 cci_no_resource:
 	kfree(new_cci_dev);
 	return rc;
