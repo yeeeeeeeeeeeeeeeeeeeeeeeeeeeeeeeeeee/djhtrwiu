@@ -195,10 +195,16 @@ int iwl_pcie_ctxt_info_gen3_init(struct iwl_trans *trans,
 	trans_pcie->prph_scratch = prph_scratch;
 
 	/* Allocate IML */
+<<<<<<< HEAD   (acee49 CHROMIUM: iwl7000: Fix softirq/hardirq disabling in iwl_pcie)
 	trans_pcie->iml = dma_alloc_coherent(trans->dev, trans->iml_len,
 					     &trans_pcie->iml_dma_addr,
 					     GFP_KERNEL);
 	if (!trans_pcie->iml) {
+=======
+	iml_img = dma_alloc_coherent(trans->dev, trans->iml_len,
+				     &trans_pcie->iml_dma_addr, GFP_KERNEL);
+	if (!iml_img) {
+>>>>>>> BRANCH (5d8310 Merge "CHROMIUM: Merge 'v5.10.21' into chromeos-5.10" into c)
 		ret = -ENOMEM;
 		goto err_free_ctxt_info;
 	}

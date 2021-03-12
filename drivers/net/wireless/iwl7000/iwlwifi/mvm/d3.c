@@ -2030,10 +2030,13 @@ static int __iwl_mvm_resume(struct iwl_mvm *mvm, bool test)
 
 	mutex_lock(&mvm->mutex);
 
+<<<<<<< HEAD   (acee49 CHROMIUM: iwl7000: Fix softirq/hardirq disabling in iwl_pcie)
 #ifdef CPTCFG_IWLWIFI_WIFI_6_SUPPORT
 	mvm->last_reset_or_resume_time_jiffies = jiffies;
 #endif /* CPTCFG_IWLWIFI_WIFI_6_SUPPORT */
 
+=======
+>>>>>>> BRANCH (5d8310 Merge "CHROMIUM: Merge 'v5.10.21' into chromeos-5.10" into c)
 	/* get the BSS vif pointer again */
 	vif = iwl_mvm_get_bss_vif(mvm);
 	if (IS_ERR_OR_NULL(vif))
