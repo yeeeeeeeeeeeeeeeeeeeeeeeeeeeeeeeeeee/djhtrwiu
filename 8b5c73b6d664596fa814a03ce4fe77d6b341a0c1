@@ -16,6 +16,24 @@
       "message": "Do we want to add this in the common config across all arches? (base.config)",
       "revId": "8b5c73b6d664596fa814a03ce4fe77d6b341a0c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51bd9bc3_d18092be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1359554
+      },
+      "writtenOn": "2021-03-15T04:17:20Z",
+      "side": 1,
+      "message": "x86 have CONFIG_MTD\u003dn by default, only x86_64/chromeos-intel-denverton.flavour.config has CONFIG_MTD\u003dm",
+      "parentUuid": "0ff2ef13_92131aa4",
+      "revId": "8b5c73b6d664596fa814a03ce4fe77d6b341a0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
