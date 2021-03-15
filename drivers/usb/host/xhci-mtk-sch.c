@@ -41,6 +41,51 @@
 #define EP_BOFFSET(p)	((p) & 0x3fff)
 #define EP_BREPEAT(p)	(((p) & 0x7fff) << 16)
 
+static const char* eptype(unsigned int t)
+{
+	const char* types[] = {
+		"??",
+		"ISOC_OUT",
+		"BULK_OUT",
+		"INT_OUT ",
+		"CTRL",
+		"ISOC_IN ",
+		"BULK_IN ",
+		"INT_IN  ",
+	};
+	return types[t & 7];
+}
+static void dump_sch_tt(struct mu3h_sch_bw_info *sch_bw,
+			struct mu3h_sch_ep_info *sch_ep)
+{
+	struct mu3h_sch_tt *tt = sch_ep->sch_tt;
+	int i;
+
+	pr_info("----- Upper bw -----\n");
+	for (i = 0; i < XHCI_MTK_MAX_ESIT; i++) {
+		pr_cont("%4u ", sch_bw->bus_bw[i]);
+		if (!((i + 1) & 7))
+			pr_cont("\n");
+	}
+
+	if (!tt)
+		return;
+
+	pr_info("----- Lower bw -----\n");
+	for (i = 0; i < XHCI_MTK_MAX_ESIT; i++) {
+		pr_cont("%4u ", tt->fs_bus_bw[i]);
+		if (!((i + 1) & 7))
+			pr_cont("\n");
+	}
+
+	pr_info("tt %p <-- ep %p: %s offset=%u nr_budget=%u cs_count=%u cost_per_uframe=%u\n",
+			tt, sch_ep,
+			eptype(sch_ep->ep_type),
+			sch_ep->offset, sch_ep->num_budget_microframes,
+			sch_ep->cs_count,
+			sch_ep->bw_cost_per_microframe);
+}
+
 static char *sch_error_string(int err_num)
 {
 	switch (err_num) {
@@ -558,6 +603,7 @@ static int load_ep_bw(struct mu3h_sch_bw_info *sch_bw,
 	update_bus_bw(sch_bw, sch_ep, loaded);
 	sch_ep->allocated = loaded;
 
+	dump_sch_tt(sch_bw, sch_ep);
 	return 0;
 }
 
