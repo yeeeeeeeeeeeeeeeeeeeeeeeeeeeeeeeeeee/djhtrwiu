@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16737929_574b0e8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498980
+      },
+      "writtenOn": "2021-03-16T13:23:45Z",
+      "side": 1,
+      "message": "Update commit message\n\n - add tag\n - add bug id",
+      "revId": "2d4a7d12ba1b980d069cbd61bc8365ff77642cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
