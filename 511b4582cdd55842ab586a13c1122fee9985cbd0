@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e59e899_6bb10123",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T23:46:29Z",
+      "side": 1,
+      "message": "In general, I am paranoid about calling undo() functions, if I did not make a call to its do() counterpart. It does not mean that there are other bugs.\n\nRE: why are there doubts regarding the implementation of cancel_delayed_work_sync()\nI haven\u0027t looked into the implementation details of this function, hence doubts.\n\nHaving said that, let me know if you want me to remove those checks.",
+      "parentUuid": "5ea56db1_57015512",
+      "range": {
+        "startLine": 1046,
+        "startChar": 1,
+        "endLine": 1047,
+        "endChar": 11
+      },
+      "revId": "511b4582cdd55842ab586a13c1122fee9985cbd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25a7998a_e64fdc7f",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 3
