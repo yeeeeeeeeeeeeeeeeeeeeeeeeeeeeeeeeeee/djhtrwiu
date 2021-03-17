@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e36ea001_d6865a35",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-17T21:26:44Z",
+      "side": 1,
+      "message": "Let\u0027s not invert the clause. Ordinarily I\u0027d be OK with it. But this is a CHROMIUM only change, and I want to minimize the diff between upstream *as much as possible* so that the later reverts are easier.\n\nAnd why don\u0027t we just call cancel_delayed_work_sync unconditionally?\n\n\nso :\n  if (rt \u0026\u0026 rt-\u003eport \u003d\u003d port) {\n    cancel_delayed_work_sync(\u0026rt-\u003eport-\u003eretimer_scan_work);\n    if (tb_route(port-\u003esw))\n        tb_retimer_remove(rt);\n  }\n  return 0;",
+      "range": {
+        "startLine": 1046,
+        "startChar": 1,
+        "endLine": 1047,
+        "endChar": 11
+      },
+      "revId": "511b4582cdd55842ab586a13c1122fee9985cbd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a7998a_e64fdc7f",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-17T21:26:44Z",
+      "side": 1,
+      "message": "Why are you checking for tb_route(port-\u003esw)? Should onboard retimers not be removed?\n\nFWIU onboard retimers have rt \u003d\u003d NULL anyway right?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 5,
+        "endLine": 1049,
+        "endChar": 23
+      },
+      "revId": "511b4582cdd55842ab586a13c1122fee9985cbd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
