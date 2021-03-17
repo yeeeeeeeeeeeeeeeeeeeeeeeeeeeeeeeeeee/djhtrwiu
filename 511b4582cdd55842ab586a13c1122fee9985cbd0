@@ -217,6 +217,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63b237e0_f8fa4d4e",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-17T23:53:12Z",
+      "side": 1,
+      "message": "Yes, let\u0027s please remove the check. I\u0027d much rather run into the issue of other retimer_scan_work() being waited on, as that is a clearer indication that something is wrong.",
+      "parentUuid": "6e59e899_6bb10123",
+      "range": {
+        "startLine": 1046,
+        "startChar": 1,
+        "endLine": 1047,
+        "endChar": 11
+      },
+      "revId": "511b4582cdd55842ab586a13c1122fee9985cbd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25a7998a_e64fdc7f",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 3
