@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b4cf5a_60f84086",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-03-17T12:41:26Z",
+      "side": 1,
+      "message": "Might be nice to say it\u0027s context only here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "f043fbfde9aaa8025a7403996a48393c77ff00a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
