@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c09f6ed5_7a50b4b0",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T22:19:11Z",
+      "side": 1,
+      "message": "Was trying to reduce the indentation.\nAck. Calling this unconditionally looks to be better, as the check doesn\u0027t add value.\n\nso:\n\n  if (rt \u0026\u0026 rt-\u003eport \u003d\u003d port) {\n    if (!tb_route(port-\u003esw))\n        cancel_delayed_work_sync(\u0026rt-\u003eport-\u003eretimer_scan_work);\n    tb_retimer_remove(rt);\n  }\n  return 0;",
+      "parentUuid": "e36ea001_d6865a35",
+      "range": {
+        "startLine": 1046,
+        "startChar": 1,
+        "endLine": 1047,
+        "endChar": 11
+      },
+      "revId": "511b4582cdd55842ab586a13c1122fee9985cbd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25a7998a_e64fdc7f",
         "filename": "drivers/thunderbolt/retimer.c",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-17T21:26:44Z",
       "side": 1,
       "message": "Why are you checking for tb_route(port-\u003esw)? Should onboard retimers not be removed?\n\nFWIU onboard retimers have rt \u003d\u003d NULL anyway right?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 5,
+        "endLine": 1049,
+        "endChar": 23
+      },
+      "revId": "511b4582cdd55842ab586a13c1122fee9985cbd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca86b5b1_df106941",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T22:19:11Z",
+      "side": 1,
+      "message": "This check is to ensure we cancel the work only for onboard retimers.\nrt is NULL or otherwise, depending on whether we are dealing a non-retimer device (switch) or a retimer device.",
+      "parentUuid": "25a7998a_e64fdc7f",
       "range": {
         "startLine": 1049,
         "startChar": 5,
