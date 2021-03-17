@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee6bebf_155831d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T23:13:58Z",
+      "side": 1,
+      "message": "Yes, for the first part.\nBug is https://partnerissuetracker.corp.google.com/u/1/issues/182828088.\nOnce I upload the patches, will send you an email with the details shortly.",
+      "parentUuid": "e1c8b33e_a38cfc60",
+      "revId": "511b4582cdd55842ab586a13c1122fee9985cbd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e36ea001_d6865a35",
@@ -79,6 +97,30 @@
       "side": 1,
       "message": "\u003e Was trying to reduce the indentation.\n\u003e Ack. Calling this unconditionally looks to be better, as the check doesn\u0027t add value.\n\u003e \n\u003e so:\n\u003e \n\u003e   if (rt \u0026\u0026 rt-\u003eport \u003d\u003d port) {\n\u003e     if (!tb_route(port-\u003esw))\n\u003e         cancel_delayed_work_sync(\u0026rt-\u003eport-\u003eretimer_scan_work);\n\u003e     tb_retimer_remove(rt);\n\u003e   }\n\u003e   return 0;\n\nThis looks much better.\n\nWhy do we need to bother with the check for tb_route(port-\u003esw)? You can unconditionally call cancel_delayed_work_sync(); for non-board retimers there won\u0027t be any work pending so it\u0027ll just return immediately.",
       "parentUuid": "c09f6ed5_7a50b4b0",
+      "range": {
+        "startLine": 1046,
+        "startChar": 1,
+        "endLine": 1047,
+        "endChar": 11
+      },
+      "revId": "511b4582cdd55842ab586a13c1122fee9985cbd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "420502b6_e720c016",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-17T23:13:58Z",
+      "side": 1,
+      "message": "I don\u0027t want to leave it to the implementation of cancel_delayed_work_sync() to come back safely, for cases where the work is not even set. This way, we have control and feels safe.",
+      "parentUuid": "c4f1adc0_22220921",
       "range": {
         "startLine": 1046,
         "startChar": 1,
