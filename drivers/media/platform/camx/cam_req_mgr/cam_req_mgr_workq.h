@@ -78,6 +78,7 @@ struct crm_workq_task {
  * task -
  * @lock_bh    : lock for task structs
  * @in_irq     : set true if workque can be used in irq context
+ * @is_allocated : flag to indicate type of memory used by queue
  * @free_cnt   : num of free/available tasks
  * @empty_head : list  head of available taska which can be used
  *               or acquired in order to enqueue a task to workq
@@ -90,6 +91,7 @@ struct cam_req_mgr_core_workq {
 	struct workqueue_struct   *job;
 	spinlock_t                 lock_bh;
 	uint32_t                   in_irq;
+	bool                       is_allocated;
 
 	/* tasks */
 	struct {

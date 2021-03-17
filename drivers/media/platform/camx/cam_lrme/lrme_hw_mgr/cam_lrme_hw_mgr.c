@@ -1125,6 +1125,8 @@ int cam_lrme_mgr_register_device(
 		hw_device->work->task.pool[i].payload =
 			&hw_device->work_data[i];
 
+	hw_device->work->is_allocated = false;
+
 	if (hw_device->hw_intf.hw_ops.process_cmd) {
 		struct cam_lrme_hw_cmd_set_cb cb_args;
 

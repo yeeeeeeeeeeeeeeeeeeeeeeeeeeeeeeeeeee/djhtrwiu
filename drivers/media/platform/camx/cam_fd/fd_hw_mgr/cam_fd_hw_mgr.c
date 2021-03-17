@@ -2053,6 +2053,7 @@ int cam_fd_hw_mgr_init(struct device_node *of_node,
 	for (i = 0; i < CAM_FD_WORKQ_NUM_TASK; i++)
 		g_fd_hw_mgr.work->task.pool[i].payload =
 			&g_fd_hw_mgr.work_data[i];
+	g_fd_hw_mgr->work->is_allocated = false;
 
 	/* Setup hw cap so that we can just return the info when requested */
 	memset(&g_fd_hw_mgr.fd_caps, 0, sizeof(g_fd_hw_mgr.fd_caps));

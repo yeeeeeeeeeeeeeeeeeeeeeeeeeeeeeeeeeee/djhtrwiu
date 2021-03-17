@@ -1464,9 +1464,13 @@ static int cam_jpeg_setup_workqs(void)
 		g_jpeg_hw_mgr.work_process_irq_cb->task.pool[i].payload =
 			&g_jpeg_hw_mgr.process_irq_cb_work_data[i];
 
+	g_jpeg_hw_mgr.work_process_irq_cb->is_allocated = true;
+
 	for (i = 0; i < CAM_JPEG_WORKQ_NUM_TASK; i++)
 		g_jpeg_hw_mgr.work_process_frame->task.pool[i].payload =
 			&g_jpeg_hw_mgr.process_frame_work_data[i];
+
+	g_jpeg_hw_mgr.work_process_frame->is_allocated = true;
 
 	INIT_LIST_HEAD(&g_jpeg_hw_mgr.hw_config_req_list);
 	INIT_LIST_HEAD(&g_jpeg_hw_mgr.free_req_list);

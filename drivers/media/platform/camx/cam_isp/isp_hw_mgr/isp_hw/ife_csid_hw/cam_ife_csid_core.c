@@ -4262,6 +4262,7 @@ int cam_ife_csid_hw_probe_init(struct cam_hw_intf  *csid_hw_intf,
 	for (i = 0; i < CAM_CSID_WORKQ_NUM_TASK; i++)
 		ife_csid_hw->work->task.pool[i].payload =
 			&ife_csid_hw->work_data[i];
+	ife_csid_hw->work->is_allocated = false;
 
 	/* Check if ppi bridge is present or not? */
 	ife_csid_hw->ppi_enable = of_property_read_bool(

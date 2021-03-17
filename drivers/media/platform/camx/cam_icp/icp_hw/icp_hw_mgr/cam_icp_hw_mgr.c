@@ -5330,17 +5330,23 @@ static int cam_icp_mgr_create_wq(void)
 	if (!icp_hw_mgr.cmd_work_data)
 		goto cmd_work_data_failed;
 
+	icp_hw_mgr.cmd_work->is_allocated = true;
+
 	icp_hw_mgr.msg_work_data = (struct hfi_msg_work_data *)
 		kzalloc(sizeof(struct hfi_msg_work_data) * ICP_WORKQ_NUM_TASK,
 		GFP_KERNEL);
 	if (!icp_hw_mgr.msg_work_data)
 		goto msg_work_data_failed;
 
+	icp_hw_mgr.msg_work->is_allocated = true;
+
 	icp_hw_mgr.timer_work_data = (struct hfi_msg_work_data *)
 		kzalloc(sizeof(struct hfi_msg_work_data) * ICP_WORKQ_NUM_TASK,
 		GFP_KERNEL);
 	if (!icp_hw_mgr.timer_work_data)
 		goto timer_work_data_failed;
+
+	icp_hw_mgr.timer_work->is_allocated = true;
 
 	rc = cam_icp_hw_mgr_create_debugfs_entry();
 	if (rc)

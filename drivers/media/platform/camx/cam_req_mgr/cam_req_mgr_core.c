@@ -85,6 +85,7 @@ static int __cam_req_mgr_setup_payload(struct cam_req_mgr_core_workq *workq)
 	} else {
 		for (i = 0; i < workq->task.num_task; i++)
 			workq->task.pool[i].payload = &task_data[i];
+		workq->is_allocated = true;
 	}
 
 	return rc;

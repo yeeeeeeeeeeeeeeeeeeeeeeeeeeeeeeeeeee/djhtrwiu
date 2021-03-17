@@ -130,6 +130,7 @@ static int cam_lrme_hw_dev_probe(struct platform_device *pdev)
 	for (i = 0; i < CAM_LRME_HW_WORKQ_NUM_TASK; i++)
 		lrme_core->work->task.pool[i].payload =
 			&lrme_core->work_data[i];
+	lrme_core->work->is_allocated = false;
 
 	match_dev = of_match_device(pdev->dev.driver->of_match_table,
 		&pdev->dev);

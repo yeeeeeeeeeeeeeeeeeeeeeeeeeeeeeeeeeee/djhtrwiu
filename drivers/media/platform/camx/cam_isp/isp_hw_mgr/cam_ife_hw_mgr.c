@@ -6452,6 +6452,7 @@ int cam_ife_hw_mgr_init(struct cam_hw_mgr_intf *hw_mgr_intf, int *iommu_hdl)
 		CAM_ERR(CAM_ISP, "Unable to create worker");
 		goto end;
 	}
+	g_ife_hw_mgr.workq->is_allocated = false;
 
 	/* fill return structure */
 	hw_mgr_intf->hw_mgr_priv = &g_ife_hw_mgr;
