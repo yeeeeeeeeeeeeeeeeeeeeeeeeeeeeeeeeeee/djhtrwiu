@@ -16,6 +16,24 @@
       "message": "Please drop a 1-line comment on why you\u0027re doing this; it\u0027ll help future debug, as well as revert + replace.",
       "revId": "766ff74f2e4e15c8f71f34f7d000fad2e58e52da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa21903_af98d642",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-18T20:32:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0f59bd0_851451d3",
+      "revId": "766ff74f2e4e15c8f71f34f7d000fad2e58e52da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
