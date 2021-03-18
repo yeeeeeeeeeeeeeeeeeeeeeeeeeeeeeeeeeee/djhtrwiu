@@ -16,6 +16,24 @@
       "message": "Raj, are these two patches your latest submission? Wanted to check before I create the tryjob\n",
       "revId": "cfaf5228e3f531acfc79a758c3d218ae253c3955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e7a6d0_2387644a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-18T22:07:37Z",
+      "side": 1,
+      "message": "Yes Prashant. We just got the validation data that cold boot cycles are running fine. I also sent an email just now.",
+      "parentUuid": "2db18024_fdf2a879",
+      "revId": "cfaf5228e3f531acfc79a758c3d218ae253c3955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
