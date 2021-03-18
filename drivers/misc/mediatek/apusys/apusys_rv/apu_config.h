@@ -36,11 +36,6 @@ struct logger_init_info {
 	uint32_t iova;
 } __attribute__((__packed__));
 
-struct reviser_init_info {
-	uint32_t boundary;
-	uint64_t dram[32];
-} __attribute__ ((__packed__));
-
 
 struct config {
 	u32 ramdump_offset;
@@ -50,7 +45,6 @@ struct config {
 	struct vpu_init_info st_vpu_init_info;
 	struct apusys_chip_data chip_data;
 	struct logger_init_info st_logger_init_info;
-	struct reviser_init_info reviser_init_info;
 } __attribute__((__packed__));
 
 void apu_ipi_config_remove(struct mtk_apu *apu);

@@ -15,7 +15,7 @@
 
 //#define APUSYS_OPTIONS_MEM_ION
 #define APUSYS_OPTIONS_MEM_DMA
-#define APUSYS_OPTIONS_MEM_VLM
+//#define APUSYS_OPTIONS_MEM_VLM
 
 #define APUSYS_VLM_START 0x1D800000
 #define APUSYS_VLM_SIZE 0x100000
@@ -439,8 +439,13 @@ unsigned int mdw_mem_get_support(void)
 
 void mdw_mem_get_vlm(unsigned int *start, unsigned int *size)
 {
+#ifdef APUSYS_OPTIONS_MEM_VLM
 	*start = APUSYS_VLM_START;
 	*size = APUSYS_VLM_SIZE;
+#else
+	*start = 0;
+	*size = 0;
+#endif
 }
 
 int mdw_mem_init(void)
