@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6337f296_a6446c8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-03-18T10:18:51Z",
+      "side": 1,
+      "message": "Hi Reviewer,\n\nBased on this CL, we have verified the pass, please check comment#12 for verification data ",
+      "revId": "bcc71a1aeb70d9586659bde63c984ee5c894eebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
