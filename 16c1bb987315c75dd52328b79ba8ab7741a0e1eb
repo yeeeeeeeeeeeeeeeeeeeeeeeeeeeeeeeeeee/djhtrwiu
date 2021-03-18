@@ -70,6 +70,30 @@
       },
       "revId": "16c1bb987315c75dd52328b79ba8ab7741a0e1eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6d492ba_cdfe162b",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-03-18T19:55:07Z",
+      "side": 1,
+      "message": "Ack\n\nBTW, I\u0027m thinking about this more, and I don\u0027t believe this  (L1046) is the right check for this cancellation.\n\nThe retimer_scan_work is only queued when tb_route(sw) \u003d\u003d 0. So it should only be cancelled when tb_route(sw) \u003d\u003d 0 too (see L571 in tb.c)\n\nLet\u0027s be symmetric in our handling of the conditions, otherwise we risk introducing further subtle bugs that are difficult to track.",
+      "parentUuid": "fb1cf17d_8002649f",
+      "range": {
+        "startLine": 1047,
+        "startChar": 2,
+        "endLine": 1047,
+        "endChar": 57
+      },
+      "revId": "16c1bb987315c75dd52328b79ba8ab7741a0e1eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
