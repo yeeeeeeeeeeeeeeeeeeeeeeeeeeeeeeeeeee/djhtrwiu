@@ -46,6 +46,30 @@
       },
       "revId": "16c1bb987315c75dd52328b79ba8ab7741a0e1eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb1cf17d_8002649f",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-18T19:35:55Z",
+      "side": 1,
+      "message": "Also, calling this unconditionally without checking for the work to be pending, results in the following kernel message when it tries to cancel a work that was never set.\nWill guard the cancel call with a pending check.\n\n[ 1027.215138] ------------[ cut here ]------------\n[ 1027.215143] WARNING: CPU: 2 PID: 7 at kernel/workqueue.c:3039 __flush_work+0x1d6/0x1df\n[ 1027.215145] Modules linked in: nls_iso8859_1 nls_cp437 vfat fat snd_seq_dummy snd_seq snd_seq_device bridge stp llc veth tun nf_nat_tftp nf_conntrack_tftp nf_nat_ftp nf_conntrack_ftp esp6 ah6 ip6t_REJECT ip6t_ipv6header vhost_vsock vhost vmw_vsock_virtio_transport_common vsock rfcomm cmac algif_hash algif_skcipher af_alg uinput xt_cgroup xt_MASQUERADE snd_soc_sof_rt5682 snd_soc_hdac_hdmi snd_hda_codec_hdmi snd_soc_dmic rtsx_pci_sdmmc snd_sof_pci snd_sof_intel_hda_common snd_sof_xtensa_dsp snd_sof_intel_hda soundwire_intel soundwire_generic_allocation soundwire_cadence snd_sof snd_soc_hdac_hda snd_soc_acpi_intel_match snd_soc_acpi snd_hda_ext_core snd_hda_intel snd_intel_dspcfg snd_hda_codec snd_hwdep rtsx_pci snd_hda_core mei_hdcp iwlwifi snd_soc_max98373_sdw regmap_sdw soundwire_bus cros_ec_typec snd_soc_max98373_i2c snd_soc_max98373 acpi_als snd_soc_rt5682_i2c snd_soc_rt5682 snd_soc_rl6231 intel_pmc_mux sx9310 roles typec fuse iio_trig_sysfs cfg80211 cros_ec_lid_angle cros_ec_sensors\n[ 1027.215167]  cros_ec_sensors_core cros_ec_sensors_ring industrialio_triggered_buffer kfifo_buf industrialio cros_ec_sensorhub lzo_rle lzo_compress zram btusb btrtl btintel btbcm bluetooth uvcvideo asix ecdh_generic usbnet ecc mii videobuf2_vmalloc videobuf2_v4l2 videobuf2_common videobuf2_memops joydev\n[ 1027.215182] CPU: 2 PID: 7 Comm: kworker/u16:0 Tainted: G     U  W         5.4.105 #231\n[ 1027.215185] Hardware name: Google Voxel/Voxel, BIOS Google_Voxel.13672.102.0 03/11/2021\n[ 1027.215188] Workqueue: thunderbolt0 tb_handle_hotplug\n[ 1027.215193] RIP: 0010:__flush_work+0x1d6/0x1df\n[ 1027.215196] Code: 48 8b 0c 25 28 00 00 00 48 3b 4d d0 75 20 48 83 c4 60 5b 41 5c 41 5d 41 5e 41 5f 5d c3 4c 8b 6b 20 e9 e3 fe ff ff 0f 0b eb 95 \u003c0f\u003e 0b eb 91 e8 87 60 fe ff 0f 1f 44 00 00 55 48 89 e5 31 f6 5d eb\n[ 1027.215199] RSP: 0018:ffffa40a0004fcd0 EFLAGS: 00010246\n[ 1027.215202] RAX: aaaaaaaaaaaaaaaa RBX: ffff9a4f372fefd0 RCX: 0000000000000000\n[ 1027.215205] RDX: ffffa40a0004fda0 RSI: 0000000000000001 RDI: ffffa40a0004fd28\n[ 1027.215207] RBP: ffffa40a0004fd58 R08: 0000000000000000 R09: ffffa40a0686bd80\n[ 1027.215210] R10: ffffa40a0705bd80 R11: ffffa40a0686bd80 R12: 0000000000000001\n[ 1027.215213] R13: aaaaaaaaaaaaaaaa R14: 0000000000000000 R15: ffff9a4f372fefd0\n[ 1027.215216] FS:  0000000000000000(0000) GS:ffff9a4ff7e80000(0000) knlGS:0000000000000000\n[ 1027.215218] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033\n[ 1027.215221] CR2: 00007ffe8cd93390 CR3: 0000000064c14005 CR4: 0000000000760ee0\n[ 1027.215223] PKRU: 55555554\n[ 1027.215226] Call Trace:\n[ 1027.215231]  __cancel_work_timer+0x11f/0x199\n[ 1027.215236]  ? __pm_runtime_barrier+0x3a/0x163\n[ 1027.215239]  ? ktime_get_mono_fast_ns+0x35/0x8c\n[ 1027.215243]  tb_retimer_remove_all+0x3b/0x9c\n[ 1027.215247]  tb_switch_remove+0xda/0x17f\n[ 1027.215251]  tb_handle_hotplug+0x1d3/0x463\n[ 1027.215255]  process_one_work+0x1db/0x396\n[ 1027.215259]  worker_thread+0x216/0x375\n[ 1027.215262]  ? pr_cont_work+0x58/0x58\n[ 1027.215267]  kthread+0x150/0x158\n[ 1027.215270]  ? pr_cont_work+0x58/0x58\n[ 1027.215275]  ? kthread_blkcg+0x2e/0x2e\n[ 1027.215280]  ret_from_fork+0x1f/0x40\n[ 1027.215283] ---[ end trace 458a844c2e5067b5 ]---",
+      "parentUuid": "ce81783f_454d0752",
+      "range": {
+        "startLine": 1047,
+        "startChar": 2,
+        "endLine": 1047,
+        "endChar": 57
+      },
+      "revId": "16c1bb987315c75dd52328b79ba8ab7741a0e1eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
