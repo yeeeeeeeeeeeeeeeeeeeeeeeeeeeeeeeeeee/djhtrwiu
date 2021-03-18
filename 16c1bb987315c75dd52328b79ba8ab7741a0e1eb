@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce81783f_454d0752",
+        "filename": "drivers/thunderbolt/retimer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1109344
+      },
+      "writtenOn": "2021-03-18T19:29:04Z",
+      "side": 1,
+      "message": "We find moving this cancel work call to tb_retimer_remove_all() is actually working, while it is not here as such.\nI am trying to figure out why this is the case.\nIn the meanwhile, let me update this patch and other patch in retimer NDA series to have the call moved to tb_retimer_remove_all(), to get the validation data and confirm that it actually works.",
+      "range": {
+        "startLine": 1047,
+        "startChar": 2,
+        "endLine": 1047,
+        "endChar": 57
+      },
+      "revId": "16c1bb987315c75dd52328b79ba8ab7741a0e1eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
