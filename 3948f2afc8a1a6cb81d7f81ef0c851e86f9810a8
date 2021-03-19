@@ -16,6 +16,24 @@
       "message": "The missing commit results in a large number of regressions reported by 0-day.",
       "revId": "3948f2afc8a1a6cb81d7f81ef0c851e86f9810a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1223678_28df967d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-19T16:18:33Z",
+      "side": 1,
+      "message": "Thanks! is there an easy way to test these things locally to avoid wasting your time?",
+      "parentUuid": "1a63a9cb_50b7e184",
+      "revId": "3948f2afc8a1a6cb81d7f81ef0c851e86f9810a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
