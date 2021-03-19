@@ -52,6 +52,24 @@
       "parentUuid": "f1223678_28df967d",
       "revId": "3948f2afc8a1a6cb81d7f81ef0c851e86f9810a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b4c178_21982f13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-03-19T16:36:59Z",
+      "side": 1,
+      "message": "I do care ;). Would it be too complicated to make it opt-in? \n\nI am interested in my messages but all of them is probably too much.",
+      "parentUuid": "60e3fd3b_4a147681",
+      "revId": "3948f2afc8a1a6cb81d7f81ef0c851e86f9810a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
