@@ -16,6 +16,23 @@
       "message": "Hi Reviewer,\n\nBased on this CL, we have verified the pass, please check comment#12 for verification data ",
       "revId": "bcc71a1aeb70d9586659bde63c984ee5c894eebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd7a091_aaf29bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-19T06:36:44Z",
+      "side": 1,
+      "message": "Hi,\n\n- Did you use `fromupstream.py` to cherry-pick the patch?  As you see what Seanbot said, your commit message is not conform to CrOS kernel convention.\n\n- Per https://lore.kernel.org/patchwork/patch/1393938/#1593947, do you have v2?",
+      "revId": "bcc71a1aeb70d9586659bde63c984ee5c894eebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
