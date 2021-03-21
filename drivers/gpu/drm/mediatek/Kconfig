@@ -49,4 +49,11 @@ config DRM_MEDIATEK_HDMI_SUSPEND_LOW_POWER
 	  clock and power domain when platform enter suspend,
 	  and this config depends on DRM_MEDIATEK_HDMI.
 
+config MTK_DPTX_SUPPORT
+	tristate "DRM DPTX Support for Mediatek SoCs"
+	depends on DRM_MEDIATEK
+	select GENERIC_PHY
+	help
+	  DRM/KMS DPTX driver for Mediatek SoCs
+
 source "drivers/gpu/drm/mediatek/mediatek_v2/Kconfig"
