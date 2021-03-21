@@ -357,6 +357,13 @@ static const struct mtk_ddp_comp_funcs ddp_ovl_adaptor = {
 	.disable_vblank = mtk_ovl_adaptor_disable_vblank,
 };
 
+#ifdef CONFIG_MTK_DPTX_SUPPORT
+static const struct mtk_ddp_comp_funcs ddp_dp_intf = {
+	.start = mtk_dpintf_start,
+	.stop = mtk_dpintf_stop,
+};
+#endif
+
 static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
 	[MTK_DISP_AAL] = "aal",
 	[MTK_DISP_BLS] = "bls",
@@ -364,6 +371,7 @@ static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
 	[MTK_DISP_COLOR] = "color",
 	[MTK_DISP_DITHER] = "dither",
 	[MTK_DISP_DSC] = "dsc",
+	[MTK_DISP_DPTX] = "dptx",
 	[MTK_DISP_GAMMA] = "gamma",
 	[MTK_DISP_MERGE] = "merge",
 	[MTK_DISP_MUTEX] = "mutex",
@@ -375,8 +383,10 @@ static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
 	[MTK_DISP_RDMA] = "rdma",
 	[MTK_DISP_UFOE] = "ufoe",
 	[MTK_DISP_WDMA] = "wdma",
+	[MTK_DP_INTF] = "dp-intf",
 	[MTK_DPI] = "dpi",
 	[MTK_DSI] = "dsi",
+	[MTK_DISP_PWM] = "pwm",
 };
 
 struct mtk_ddp_comp_match {
@@ -424,6 +434,10 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_UFOE]	= { MTK_DISP_UFOE,	0, &ddp_ufoe },
 	[DDP_COMPONENT_WDMA0]	= { MTK_DISP_WDMA,	0, NULL },
 	[DDP_COMPONENT_WDMA1]	= { MTK_DISP_WDMA,	1, NULL },
+#ifdef CONFIG_MTK_DPTX_SUPPORT
+	[DDP_COMPONENT_DP_INTF0] = { MTK_DP_INTF, 0, &ddp_dp_intf },
+	[DDP_COMPONENT_DP_INTF1] = { MTK_DP_INTF, 1, &ddp_dp_intf },
+#endif
 };
 
 static bool mtk_drm_find_comp_in_ddp(struct device *dev,
@@ -506,11 +520,13 @@ int mtk_ddp_comp_init(struct device_node *node, struct mtk_ddp_comp *comp,
 	    type == MTK_DISP_COLOR ||
 	    type == MTK_DISP_GAMMA ||
 	    type == MTK_DISP_MERGE ||
+	    type == MTK_DISP_DPTX ||
 	    type == MTK_DISP_OVL ||
 	    type == MTK_DISP_OVL_2L ||
 	    type == MTK_DISP_OVL_ADAPTOR ||
 	    type == MTK_DISP_PWM ||
 	    type == MTK_DISP_RDMA ||
+	    type == MTK_DP_INTF ||
 	    type == MTK_DPI ||
 	    type == MTK_DSI)
 		return 0;
