@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87170cd_c4c565fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2021-03-22T00:52:29Z",
+      "side": 1,
+      "message": "Hi Tzung,\n\nMaybe need your double review.",
+      "revId": "3ee2b024ccd1d5c3477d791bf4901765cd2bbcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
