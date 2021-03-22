@@ -16,6 +16,24 @@
       "message": "Hi Tzung,\n\nMaybe need your double review.",
       "revId": "3ee2b024ccd1d5c3477d791bf4901765cd2bbcb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a859ca9b_388a58f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-03-22T01:48:18Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you\n\n\nUPSTREAM: this tag should be used exclusively for patches that have actually landed in Linus\u0027 tree, not for cherry-picks from maintainer trees.\n\nBACKPORT: follow the same rules as UPSTREAM, except that if you have to make changes to the patch, you should label it with BACKPORT and document what you had to change.",
+      "parentUuid": "e87170cd_c4c565fb",
+      "revId": "3ee2b024ccd1d5c3477d791bf4901765cd2bbcb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
