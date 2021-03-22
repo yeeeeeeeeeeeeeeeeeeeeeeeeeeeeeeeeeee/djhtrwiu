@@ -137,19 +137,19 @@ static int cros_typec_get_switch_handles(struct cros_typec_port *port,
 {
 	port->mux = fwnode_typec_mux_get(fwnode, NULL);
 	if (IS_ERR(port->mux)) {
-		dev_dbg(dev, "Mux handle not found.\n");
+		dev_warn(dev, "Mux handle not found.\n");
 		goto mux_err;
 	}
 
 	port->ori_sw = fwnode_typec_switch_get(fwnode);
 	if (IS_ERR(port->ori_sw)) {
-		dev_dbg(dev, "Orientation switch handle not found.\n");
+		dev_warn(dev, "Orientation switch handle not found.\n");
 		goto ori_sw_err;
 	}
 
 	port->role_sw = fwnode_usb_role_switch_get(fwnode);
 	if (IS_ERR(port->role_sw)) {
-		dev_dbg(dev, "USB role switch handle not found.\n");
+		dev_warn(dev, "USB role switch handle not found.\n");
 		goto role_sw_err;
 	}
 
@@ -333,7 +333,7 @@ static int cros_typec_init_ports(struct cros_typec_data *typec)
 			goto unregister_ports;
 		}
 
-		dev_dbg(dev, "Registering port %d\n", port_num);
+		dev_warn(dev, "Registering port %d\n", port_num);
 
 		cros_port = devm_kzalloc(dev, sizeof(*cros_port), GFP_KERNEL);
 		if (!cros_port) {
@@ -357,7 +357,7 @@ static int cros_typec_init_ports(struct cros_typec_data *typec)
 
 		ret = cros_typec_get_switch_handles(cros_port, fwnode, dev);
 		if (ret)
-			dev_dbg(dev, "No switch control for port %d\n",
+			dev_warn(dev, "No switch control for port %d\n",
 				port_num);
 
 		cros_typec_register_port_altmodes(typec, port_num);
@@ -584,7 +584,7 @@ static int cros_typec_configure_mux(struct cros_typec_data *typec, int port_num,
 		port->state.mode = TYPEC_STATE_USB;
 		ret = typec_mux_set(port->mux, &port->state);
 	} else {
-		dev_dbg(typec->dev,
+		dev_warn(typec->dev,
 			"Unrecognized mode requested, mux flags: %x\n",
 			mux_flags);
 	}
@@ -989,10 +989,10 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 	if (ret < 0)
 		return ret;
 
-	dev_dbg(typec->dev, "Enabled %d: 0x%hhx\n", port_num, resp.enabled);
-	dev_dbg(typec->dev, "Role %d: 0x%hhx\n", port_num, resp.role);
-	dev_dbg(typec->dev, "Polarity %d: 0x%hhx\n", port_num, resp.polarity);
-	dev_dbg(typec->dev, "State %d: %s\n", port_num, resp.state);
+	dev_warn(typec->dev, "Enabled %d: 0x%hhx\n", port_num, resp.enabled);
+	dev_warn(typec->dev, "Role %d: 0x%hhx\n", port_num, resp.role);
+	dev_warn(typec->dev, "Polarity %d: 0x%hhx\n", port_num, resp.polarity);
+	dev_warn(typec->dev, "State %d: %s\n", port_num, resp.state);
 
 	if (typec->pd_ctrl_ver != 0)
 		cros_typec_set_port_params_v1(typec, port_num,
@@ -1013,6 +1013,8 @@ static int cros_typec_port_update(struct cros_typec_data *typec, int port_num)
 		return 0;
 	}
 
+	dev_warn(typec->dev,
+		 "mux_flag old = %08x, new = %08x", typec->ports[port_num]->mux_flags, mux_resp.flags);
 	/* No change needs to be made, let's exit early. */
 	if (typec->ports[port_num]->mux_flags == mux_resp.flags &&
 	    typec->ports[port_num]->role == resp.role)
@@ -1048,7 +1050,7 @@ static int cros_typec_get_cmd_version(struct cros_typec_data *typec)
 	else
 		typec->pd_ctrl_ver = 0;
 
-	dev_dbg(typec->dev, "PD Control has version mask 0x%hhx\n",
+	dev_warn(typec->dev, "PD Control has version mask 0x%hhx\n",
 		typec->pd_ctrl_ver);
 
 	return 0;
