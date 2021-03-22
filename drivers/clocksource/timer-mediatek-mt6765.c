@@ -51,10 +51,10 @@
 #define SYST_CON_IRQ_EN          BIT(1)
 #define SYST_CON_IRQ_CLR         BIT(4)
 
-static void mtk_syst_ack_irq(struct timer_of *to)
+static void mtk_syst_disable(struct timer_of *to)
 {
-	/* Clear and disable interrupt */
-	writel(SYST_CON_IRQ_CLR | SYST_CON_EN, SYST_CON_REG(to));
+	/* Ack and disable interrupt and timer*/
+	writel(SYST_CON_IRQ_CLR, SYST_CON_REG(to));
 }
 
 static irqreturn_t mtk_syst_handler(int irq, void *dev_id)
@@ -62,7 +62,7 @@ static irqreturn_t mtk_syst_handler(int irq, void *dev_id)
 	struct clock_event_device *clkevt = dev_id;
 	struct timer_of *to = to_timer_of(clkevt);
 
-	mtk_syst_ack_irq(to);
+	mtk_syst_ack_disable_irq(to);
 	clkevt->event_handler(clkevt);
 
 	return IRQ_HANDLED;
@@ -90,8 +90,7 @@ static int mtk_syst_clkevt_next_event(unsigned long ticks,
 
 static int mtk_syst_clkevt_shutdown(struct clock_event_device *clkevt)
 {
-	/* Disable timer */
-	writel(0, SYST_CON_REG(to_timer_of(clkevt)));
+	mtk_syst_disable(to_timer_of(clkevt));
 
 	return 0;
 }
