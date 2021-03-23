@@ -435,10 +435,16 @@ static struct intel_vgpu *__intel_gvt_create_vgpu(struct intel_gvt *gvt,
 	if (ret)
 		goto out_clean_sched_policy;
 
+<<<<<<< HEAD   (514cd2 FIXUP: FROMLIST: of: Add plumbing for restricted DMA pool)
 	if (IS_BROADWELL(dev_priv))
 		ret = intel_gvt_hypervisor_set_edid(vgpu, PORT_B);
 	/* FixMe: Re-enable APL/BXT once vfio_edid enabled */
 	else if (!IS_BROXTON(dev_priv))
+=======
+	if (IS_BROADWELL(gvt->dev_priv) || IS_BROXTON(gvt->dev_priv))
+		ret = intel_gvt_hypervisor_set_edid(vgpu, PORT_B);
+	else
+>>>>>>> BRANCH (a65e78 Linux 5.4.107)
 		ret = intel_gvt_hypervisor_set_edid(vgpu, PORT_D);
 	if (ret)
 		goto out_clean_sched_policy;
