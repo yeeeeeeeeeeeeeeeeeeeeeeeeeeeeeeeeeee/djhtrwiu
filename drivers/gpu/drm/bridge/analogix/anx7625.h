@@ -388,6 +388,7 @@ struct anx7625_platform_data {
 	u32 low_power_mode;
 	struct device_node *mipi_host_node;
 	bool tx_rx_to_two_ports;
+	bool s0_always_on;
 };
 
 struct anx7625_i2c_client {

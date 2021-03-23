@@ -1605,16 +1605,19 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 	DRM_DEV_DEBUG_DRIVER(dev, "new state, %d %d", ctx->typec_ports[0].has_dp, ctx->typec_ports[1].has_dp);
 
 	/* dp on, power on first */
-	if (!old_has_dp && new_has_dp) {
-		anx7625_chip_control(ctx, true);
-		anx7625_hpd_checking(ctx);
+	if (!ctx->pdata.s0_always_on) {
+		if (!old_has_dp && new_has_dp) {
+			anx7625_chip_control(ctx, true);
+			anx7625_hpd_checking(ctx);
+		}
 	}
 
 	anx7625_usb_two_ports_update(ctx);
 
 	/* dp off, power off last */
-	if (old_has_dp && !new_has_dp)
-		anx7625_chip_control(ctx, false);
+	if (!ctx->pdata.s0_always_on)
+		if (old_has_dp && !new_has_dp)
+			anx7625_chip_control(ctx, false);
 
 	ctx->power_handled = true;
 	wake_up(&ctx->queue);
@@ -1718,6 +1721,9 @@ static int anx7625_parse_dt(struct device *dev,
 
 	pdata->tx_rx_to_two_ports =
 		of_property_read_bool(dev->of_node, "anx,tx-rx-to-two-ports");
+
+	pdata->s0_always_on =
+		of_property_read_bool(dev->of_node, "anx,s0-always-on");
 
 	ret = drm_of_find_panel_or_bridge(np, 1, 0, &panel, NULL);
 	if (ret < 0) {
@@ -2557,15 +2563,6 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 		goto free_wq;
 	}
 
-	if (platform->pdata.low_power_mode == 0) {
-		anx7625_disable_pd_protocol(platform);
-		atomic_set(&platform->power_status, 1);
-	}
-
-	/* Add work function */
-	if (platform->pdata.intp_irq)
-		queue_work(platform->workqueue, &platform->work);
-
 #if IS_ENABLED(CONFIG_TYPEC)
 	if (!platform->pdata.panel_bridge && platform->pdata.tx_rx_to_two_ports)
 		anx7625_register_usb_two_ports(dev, platform);
@@ -2582,8 +2579,19 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 				    DRM_MODE_CONNECTOR_DisplayPort;
 	drm_bridge_add(&platform->bridge);
 
+	if (!platform->pdata.low_power_mode) {
+		anx7625_disable_pd_protocol(platform);
+		atomic_set(&platform->power_status, 1);
+	} else if (platform->pdata.s0_always_on) {
+		anx7625_chip_control(platform, true);
+	}
+
 	if (platform->pdata.is_dpi)
 		anx7625_register_audio(dev, platform);
+
+	/* Add work function */
+	if (platform->pdata.intp_irq)
+		queue_work(platform->workqueue, &platform->work);
 
 	DRM_DEV_DEBUG_DRIVER(dev, "probe done\n");
 
