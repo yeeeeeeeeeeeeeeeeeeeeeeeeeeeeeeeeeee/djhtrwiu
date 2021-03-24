@@ -1072,6 +1072,19 @@
 			};
 		};
 
+		nor_flash: nor_flash@0x1132C0000 {
+			compatible = "mediatek,mt8192-nor";
+			reg = <0 0x1132C000 0 0x1000>;
+			clocks = <&topckgen CLK_TOP_SPINOR_SEL>,
+				 <&pericfg_ao CLK_PERI_AO_FLASHIF_FLASH>,
+				 <&pericfg_ao CLK_PERI_AO_FLASHIF_BUS>;
+			clock-names = "spi", "sf", "axi";
+			interrupts = <GIC_SPI 825 IRQ_TYPE_LEVEL_HIGH 0>;
+			#address-cells = <1>;
+			#size-celli = <0>;
+			status = "disabled";
+		};
+
 		i2c5: i2c5@11d00000 {
 			compatible = "mediatek,mt8195-i2c",
 				"mediatek,mt8192-i2c";
