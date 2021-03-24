@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8f75e07_6f435082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1385893
+      },
+      "writtenOn": "2021-03-24T15:27:02Z",
+      "side": 1,
+      "message": "5 DUT passed 2500 cycles. 3 DUT passed 2500 warmboot cycles.",
+      "revId": "57cef6f5b8de5eb73c6c487858f60f2586337c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
