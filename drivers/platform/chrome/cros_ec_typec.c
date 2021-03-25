@@ -1044,14 +1044,26 @@ static void cros_typec_port_work(struct work_struct *work)
 }
 
 static int cros_ec_typec_event(struct notifier_block *nb,
-			       unsigned long host_event, void *_notify)
+			       unsigned long queued_during_suspend, void *data)
 {
 	struct cros_typec_data *typec = container_of(nb, struct cros_typec_data, nb);
+	struct cros_ec_device *ec_dev = (struct cros_ec_device *)data;
+	u32 host_event = cros_ec_get_host_event(ec_dev);
 
-	flush_work(&typec->port_work);
-	schedule_work(&typec->port_work);
+	if (!host_event)
+		return NOTIFY_DONE;
 
-	return NOTIFY_OK;
+	printk(KERN_ERR "HERE %s host_event = %08x", __func__, host_event);
+	if (host_event & (EC_HOST_EVENT_MASK(EC_HOST_EVENT_PD_MCU) |
+			  EC_HOST_EVENT_MASK(EC_HOST_EVENT_USB_MUX))) {
+		printk(KERN_ERR "%s", __func__);
+
+		flush_work(&typec->port_work);
+		schedule_work(&typec->port_work);
+
+		return NOTIFY_OK;
+	}
+	return NOTIFY_DONE;
 }
 
 #ifdef CONFIG_ACPI
@@ -1126,7 +1138,10 @@ static int cros_typec_probe(struct platform_device *pdev)
 	}
 
 	typec->nb.notifier_call = cros_ec_typec_event;
-	ret = cros_usbpd_register_notify(&typec->nb);
+
+	ret = blocking_notifier_chain_register(&typec->ec->event_notifier,
+					       &typec->nb);
+	/* ret = cros_usbpd_register_notify(&typec->nb); */
 	if (ret < 0)
 		goto unregister_ports;
 
