@@ -36,5 +36,6 @@ obj-$(CONFIG_PCI_ENDPOINT)	+= endpoint/
 
 obj-y				+= controller/
 obj-y				+= switch/
+obj-y				+= manatee/
 
 ccflags-$(CONFIG_PCI_DEBUG) := -DDEBUG
