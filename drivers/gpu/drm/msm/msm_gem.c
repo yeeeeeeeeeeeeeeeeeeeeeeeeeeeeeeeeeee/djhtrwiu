@@ -671,8 +671,11 @@ void msm_gem_put_vaddr(struct drm_gem_object *obj)
 int msm_gem_madvise(struct drm_gem_object *obj, unsigned madv)
 {
 	struct msm_gem_object *msm_obj = to_msm_bo(obj);
+	unsigned prev_madv;
 
 	msm_gem_lock(obj);
+
+	prev_madv = msm_obj->madv;
 
 	if (msm_obj->madv != __MSM_MADV_PURGED)
 		msm_obj->madv = madv;
@@ -776,6 +779,7 @@ void msm_gem_active_get(struct drm_gem_object *obj, struct msm_gpu *gpu)
 	might_sleep();
 	WARN_ON(!msm_gem_is_locked(obj));
 	WARN_ON(msm_obj->madv != MSM_MADV_WILLNEED);
+	WARN_ON(msm_obj->dontneed);
 
 	if (msm_obj->active_count++ == 0) {
 		mutex_lock(&priv->mm_lock);
@@ -804,11 +808,19 @@ static void update_inactive(struct msm_gem_object *msm_obj)
 	mutex_lock(&priv->mm_lock);
 	WARN_ON(msm_obj->active_count != 0);
 
+	if (msm_obj->dontneed) {
+		msm_obj->dontneed = false;
+		priv->shrinkable_count -= msm_obj->base.size >> PAGE_SHIFT;
+	}
+
 	list_del_init(&msm_obj->mm_list);
-	if (msm_obj->madv == MSM_MADV_WILLNEED)
+	if (msm_obj->madv == MSM_MADV_WILLNEED) {
 		list_add_tail(&msm_obj->mm_list, &priv->inactive_willneed);
-	else
+	} else {
 		list_add_tail(&msm_obj->mm_list, &priv->inactive_dontneed);
+		msm_obj->dontneed = true;
+		priv->shrinkable_count += msm_obj->base.size >> PAGE_SHIFT;
+	}
 
 	mutex_unlock(&priv->mm_lock);
 }
@@ -957,6 +969,8 @@ void msm_gem_free_object(struct drm_gem_object *obj)
 	struct msm_drm_private *priv = dev->dev_private;
 
 	mutex_lock(&priv->mm_lock);
+	if (msm_obj->dontneed)
+		priv->shrinkable_count -= msm_obj->base.size >> PAGE_SHIFT;
 	list_del(&msm_obj->mm_list);
 	mutex_unlock(&priv->mm_lock);
 
