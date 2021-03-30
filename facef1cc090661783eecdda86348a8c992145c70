@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c16cb36f_5706a369",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-03-30T15:00:45Z",
+      "side": 1,
+      "message": "Is this reverting a previous CHROMIUM patch? Or is this reverting an upstream patch? Why do we no longer need this? Is this patch going upstream?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "facef1cc090661783eecdda86348a8c992145c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
