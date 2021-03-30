@@ -396,9 +396,9 @@ void free_pgtables(struct mmu_gather *tlb, struct vm_area_struct *vma,
 		 * Hide vma from rmap and truncate_pagecache before freeing
 		 * pgtables
 		 */
-		vm_write_begin(vma);
+		vm_raw_write_begin(vma);
 		unlink_anon_vmas(vma);
-		vm_write_end(vma);
+		vm_raw_write_end(vma);
 		unlink_file_vma(vma);
 
 		if (is_vm_hugetlb_page(vma)) {
