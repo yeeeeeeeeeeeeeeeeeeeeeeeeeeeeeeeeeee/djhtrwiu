@@ -16,6 +16,24 @@
       "message": "How is this not causing us problems? I\u0027m pretty sure we have patches to always init all stack memory (go/initialize for Googlers). Were we always getting \"true\"? Was something broken? ",
       "revId": "91862b692b692f309e257e102e671a273070dcc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45634cd7_f58d24ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-03-30T22:13:48Z",
+      "side": 1,
+      "message": "This fixes ubsan warnings (see TEST). It certainly feels like it should be picked to wherever b/169651793 was picked.",
+      "parentUuid": "90c99741_dcbf6291",
+      "revId": "91862b692b692f309e257e102e671a273070dcc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
