@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2401ec9_c7430ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-30T20:17:47Z",
+      "side": 1,
+      "message": "Revert / repick is just to get patches robot able to find commits. Confirmed that new patches are identical.",
+      "revId": "774809a6eb27ec67d911d13f8b27c3ffa4aa3f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
