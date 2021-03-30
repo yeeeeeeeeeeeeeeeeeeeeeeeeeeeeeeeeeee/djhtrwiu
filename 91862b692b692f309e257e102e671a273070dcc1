@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c99741_dcbf6291",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-30T22:09:47Z",
+      "side": 1,
+      "message": "How is this not causing us problems? I\u0027m pretty sure we have patches to always init all stack memory (go/initialize for Googlers). Were we always getting \"true\"? Was something broken? ",
+      "revId": "91862b692b692f309e257e102e671a273070dcc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
