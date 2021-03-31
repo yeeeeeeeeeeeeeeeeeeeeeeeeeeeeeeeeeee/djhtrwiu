@@ -22,6 +22,30 @@
       },
       "revId": "facef1cc090661783eecdda86348a8c992145c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5d60a9_a15928ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1288277
+      },
+      "writtenOn": "2021-03-31T01:09:09Z",
+      "side": 1,
+      "message": "No, we need previous patch and also having this one.this change will to reverting the xhci sparse mode bit clear but for now, we need keep xhci mode enabled to mitigate the xhci dead issue. and it will not go to upstream until we have a final fix.",
+      "parentUuid": "c16cb36f_5706a369",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "facef1cc090661783eecdda86348a8c992145c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
