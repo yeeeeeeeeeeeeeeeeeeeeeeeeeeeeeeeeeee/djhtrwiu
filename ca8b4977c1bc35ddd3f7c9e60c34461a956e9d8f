@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b590aab5_f3b054d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-03-31T19:03:01Z",
+      "side": 1,
+      "message": "Hi all, this change prevents us from setting hdev-\u003ecur_adv_instance too early in the pipeline, which should prevent the race condition of b/182382092 from being possible. PTAL, thanks!",
+      "revId": "ca8b4977c1bc35ddd3f7c9e60c34461a956e9d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
