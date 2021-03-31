@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9ea85a_1a374da1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-03-31T20:22:46Z",
+      "side": 1,
+      "message": "FYI: upstream series posted at \u003chttps://lore.kernel.org/dri-devel/20210316140707.RFC.1.I3a21995726282f1e9fcb70da5eb96f19ed96634f@changeid/\u003e\n\nStill waiting for some resolution there.",
+      "revId": "2da1546ba3dd507308de2c43cfa2aff19b297ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
