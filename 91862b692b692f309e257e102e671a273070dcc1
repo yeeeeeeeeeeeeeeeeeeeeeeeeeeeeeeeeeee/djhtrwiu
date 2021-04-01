@@ -70,6 +70,24 @@
       "parentUuid": "cecc553d_dbf06637",
       "revId": "91862b692b692f309e257e102e671a273070dcc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21ff1eb_1c7c9f50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-01T15:02:57Z",
+      "side": 1,
+      "message": "\u003e I was curious so I compiled with and without this patch and saw that the assembly didn\u0027t change. Looking closer it seems that the compiler decided to assign the result of the of_device_is_compatible() check to the boolean variable and thus it is always initialized to either true or false depending on the result of the compatible check. Basically code is optimized from\n\u003e \n\u003e  bool no_headphone;\n\u003e  if (of_device_is_compatible(\"coachz\"))\n\u003e       no_headphone \u003d true;\n\u003e  if (no_headphone)\n\u003e \n\u003e to\n\u003e \n\u003e  bool no_headphone;\n\u003e  no_headphone \u003d of_device_is_compatible(\"coachz\");\n\u003e  if (no_headphone)\n\u003e \n\u003e and then no_headphone is always initialized.\n\nThat\u0027s unexpected and definitely not something to rely on long term, but I suppose that we can rely on it for the branch and not worry about picking this pack anywhere. Thanks for digging!",
+      "parentUuid": "9f0d6369_6945e6d4",
+      "revId": "91862b692b692f309e257e102e671a273070dcc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
