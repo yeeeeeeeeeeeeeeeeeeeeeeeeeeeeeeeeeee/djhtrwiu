@@ -22,6 +22,30 @@
       },
       "revId": "4bc679fd9ac44a90aa4c37b094b30326e8c87c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b6f219_773b7e25",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7947,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-04-05T19:45:42Z",
+      "side": 0,
+      "message": "Yes Miao, that is correct. In this way, the new extended MGMT commands will set cur_adv_instance at the same time in the pipeline as the non-extended MGMT commands do.",
+      "parentUuid": "d41c66bc_20974ba3",
+      "range": {
+        "startLine": 7947,
+        "startChar": 1,
+        "endLine": 7947,
+        "endChar": 38
+      },
+      "revId": "4bc679fd9ac44a90aa4c37b094b30326e8c87c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
