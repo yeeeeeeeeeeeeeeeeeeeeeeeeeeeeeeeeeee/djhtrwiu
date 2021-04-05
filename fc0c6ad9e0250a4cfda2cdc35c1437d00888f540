@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f04c42_b82be153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-05T17:33:54Z",
+      "side": 1,
+      "message": "Same change as what was submitted for chromeos-5.4",
+      "revId": "fc0c6ad9e0250a4cfda2cdc35c1437d00888f540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
