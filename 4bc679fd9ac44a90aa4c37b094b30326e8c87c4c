@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41c66bc_20974ba3",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7947,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-04-05T19:40:27Z",
+      "side": 0,
+      "message": "I suppose the intention is to set |hdev-\u003ecur_adv_instance| in __hci_req_schedule_adv_instance() which is invoked by add_ext_adv_data()?",
+      "range": {
+        "startLine": 7947,
+        "startChar": 1,
+        "endLine": 7947,
+        "endChar": 38
+      },
+      "revId": "4bc679fd9ac44a90aa4c37b094b30326e8c87c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
