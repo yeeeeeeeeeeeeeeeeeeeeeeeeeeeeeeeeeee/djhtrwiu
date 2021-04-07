@@ -16,6 +16,24 @@
       "message": "Please also help upstream this so the anx7625 driver can be loaded as module.",
       "revId": "932ff8e33f3dcf5b23c246de6cf1ac329752faf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2819ae_d668c7a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003214
+      },
+      "writtenOn": "2021-04-07T10:02:15Z",
+      "side": 1,
+      "message": "(Upstream this together with other anx7625 driver patches, doesn\u0027t need to be a separate patch.)",
+      "parentUuid": "e23988a2_e9041860",
+      "revId": "932ff8e33f3dcf5b23c246de6cf1ac329752faf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
