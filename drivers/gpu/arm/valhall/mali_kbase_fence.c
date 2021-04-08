@@ -74,12 +74,29 @@ kbase_fence_fence_value_str(struct dma_fence *fence, char *str, int size)
 #endif
 }
 
+signed long
+kbase_fence_wait_workaround(struct dma_fence *fence,
+			    bool intr,
+			    signed long timeout)
+{
+	/* TODO: b:175656896: sometimes the screen hangs because the DMA fence
+	 * won't get signaled. Hooking a manual wait function with short
+	 * timeout to workaround that temporarily.
+	 */
+	signed long ret;
+
+	ret = dma_fence_default_wait(fence, intr, msecs_to_jiffies(100));
+	if (ret == 0)
+		pr_err("%s: dma fence wait timed out.", __func__);
+	return ret;
+}
+
 #if (LINUX_VERSION_CODE < KERNEL_VERSION(4, 10, 0))
 const struct fence_ops kbase_fence_ops = {
 	.wait = fence_default_wait,
 #else
 const struct dma_fence_ops kbase_fence_ops = {
-	.wait = dma_fence_default_wait,
+	.wait = kbase_fence_wait_workaround,
 #endif
 	.get_driver_name = kbase_fence_get_driver_name,
 	.get_timeline_name = kbase_fence_get_timeline_name,
@@ -211,4 +228,3 @@ kbase_fence_add_callback(struct kbase_jd_atom *katom,
 
 	return err;
 }
-
