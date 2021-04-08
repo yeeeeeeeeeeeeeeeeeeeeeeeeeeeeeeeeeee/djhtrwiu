@@ -34,6 +34,24 @@
       "parentUuid": "e23988a2_e9041860",
       "revId": "932ff8e33f3dcf5b23c246de6cf1ac329752faf1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "498b1a69_de504e53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291180
+      },
+      "writtenOn": "2021-04-08T02:16:49Z",
+      "side": 1,
+      "message": "Hi Pi-Hsun, OK, I\u0027ll upstream it in v7, after finished HDCP patch.\nThanks,\nXin",
+      "parentUuid": "ce2819ae_d668c7a0",
+      "revId": "932ff8e33f3dcf5b23c246de6cf1ac329752faf1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
