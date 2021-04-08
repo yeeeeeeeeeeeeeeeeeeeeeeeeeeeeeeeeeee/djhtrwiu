@@ -443,6 +443,9 @@
 					0x20 0x60 0x3c 0x25
 					0x60 0x2c 0x40 0x60>;
 		anx,tx-rx-to-two-ports;
+
+		analogix,audio-enable;
+
 		#address-cells = <1>;
 		#size-cells = <0>;
 
