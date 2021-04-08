@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37fb095b_614a5acf",
+        "filename": "drivers/net/wireless/mediatek/mt76/usb.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-04-08T08:07:22Z",
+      "side": 1,
+      "message": "I think we don\u0027t want to keep this? Because this will be dropped eventually.",
+      "range": {
+        "startLine": 1041,
+        "startChar": 1,
+        "endLine": 1041,
+        "endChar": 38
+      },
+      "revId": "86d533a5f1c10c5f0a1ddb66edb96f4badee17c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3853ab9d_f0fd0739",
+        "filename": "drivers/net/wireless/mediatek/mt76/usb.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-04-08T08:07:22Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 1085,
+        "startChar": 1,
+        "endLine": 1085,
+        "endChar": 37
+      },
+      "revId": "86d533a5f1c10c5f0a1ddb66edb96f4badee17c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
