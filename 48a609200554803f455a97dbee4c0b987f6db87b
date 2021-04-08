@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8220e9c1_fbd518e3",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_msg_queue.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T04:38:42Z",
+      "side": 1,
+      "message": "This change looks like it should be in https://crrev.com/c/2614324, or is there a reason to keep it here?",
+      "revId": "48a609200554803f455a97dbee4c0b987f6db87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3299f6e2_f8775d96",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_msg_queue.c",
+        "patchSetId": 28
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T04:38:42Z",
+      "side": 1,
+      "message": "Is the message queue used before this CL? If not, I think we can probably merge this CL into crrev.com/c/2614324 as they seem to be interdependent.",
+      "revId": "48a609200554803f455a97dbee4c0b987f6db87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
