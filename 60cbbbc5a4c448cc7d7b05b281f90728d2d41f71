@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8164d4b_f1920ad0",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_ipi_msg.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T04:45:59Z",
+      "side": 1,
+      "message": "We are also using IPI with MT8173 and MT8183, can we change the size of commands without breaking compatibility?",
+      "revId": "60cbbbc5a4c448cc7d7b05b281f90728d2d41f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3706a0e1_7ca7bff4",
+        "filename": "drivers/media/platform/mtk-vcodec/vdec_vpu_if.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-04-08T04:45:59Z",
+      "side": 1,
+      "message": "This change is not related to this CL, and I think we can drop it anyway.",
+      "revId": "60cbbbc5a4c448cc7d7b05b281f90728d2d41f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
