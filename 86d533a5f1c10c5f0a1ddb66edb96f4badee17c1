@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7f9139_c03cb892",
+        "filename": "drivers/net/wireless/mediatek/mt76/usb.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2021-04-10T00:07:00Z",
+      "side": 1,
+      "message": "I kept the patch as the upstream one",
+      "parentUuid": "37fb095b_614a5acf",
+      "range": {
+        "startLine": 1041,
+        "startChar": 1,
+        "endLine": 1041,
+        "endChar": 38
+      },
+      "revId": "86d533a5f1c10c5f0a1ddb66edb96f4badee17c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3853ab9d_f0fd0739",
