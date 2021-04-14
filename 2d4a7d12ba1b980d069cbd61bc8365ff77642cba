@@ -33,6 +33,23 @@
       "message": "I can\u0027t really do much more than \"it compiles and doesn\u0027t cause checkpatch warnings\" type of review. The architecture of this code seems to be all wrong. On top of that, I am told it has a userspace component, making it a no-go for the upstream kernel. I don\u0027t claim to understand ma-usb, but this should be implemented as in-kernel encapsulation layer which, if necessary, is configured using netlink or similar. A detailed core review only makes sense if at least the architecture is acceptable for upstreaming.\n\nMarking CR+1 for now. Unless there is further feedback I\u0027ll mark it CR+2 later.",
       "revId": "2d4a7d12ba1b980d069cbd61bc8365ff77642cba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c1cfb6_f97a35d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115641
+      },
+      "writtenOn": "2021-04-14T11:05:36Z",
+      "side": 1,
+      "message": "+1 rubber stamp from me as well. +jsbarnes@ may I ask for final +2 from you based on offline discussions and upstreaming plans?\n\nI\u0027ll separately cherry-pick this into our FSI branch for further testing.",
+      "revId": "2d4a7d12ba1b980d069cbd61bc8365ff77642cba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
