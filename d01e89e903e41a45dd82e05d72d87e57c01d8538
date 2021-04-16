@@ -16,6 +16,23 @@
       "message": "The fix looks reasonable to me.\n\nFor verification, ODM/OEM verified with their tests in b/184284030#comment36 and I also verified wifi_matfunc on a dirinboz DUT, so this is likely safe.\n\nGiven b/184284030 is Blocks-FSI. I\u0027ll send it to CQ now.",
       "revId": "d01e89e903e41a45dd82e05d72d87e57c01d8538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bae2869_da5e85b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-04-16T07:54:27Z",
+      "side": 1,
+      "message": "add cros-wifi-reviewers to cc",
+      "revId": "d01e89e903e41a45dd82e05d72d87e57c01d8538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
