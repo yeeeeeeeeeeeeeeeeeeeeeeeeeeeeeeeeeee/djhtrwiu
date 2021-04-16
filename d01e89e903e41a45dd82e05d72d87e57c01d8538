@@ -33,6 +33,24 @@
       "message": "add cros-wifi-reviewers to cc",
       "revId": "d01e89e903e41a45dd82e05d72d87e57c01d8538",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362bd1ff_ebe131eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-04-16T12:14:12Z",
+      "side": 1,
+      "message": "For next time, please assign cros-wifi-reviews as a reviewer rather than on cc.",
+      "parentUuid": "3bae2869_da5e85b2",
+      "revId": "d01e89e903e41a45dd82e05d72d87e57c01d8538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
