@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "732f5b6f_d4ffc927",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-19T19:26:49Z",
+      "side": 1,
+      "message": "When is Brya planning to switch to software connection manager? Or is it already switched?",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 11,
+        "endChar": 7
+      },
+      "revId": "e94af7fffa0e6071198ee3481fc3fadb6fa0bdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
