@@ -748,7 +748,7 @@ static void vdec_vp9_slice_setup_hdr(
 	uh->intra_only = HDR_FLAG(INTRA_ONLY);
 	if (hdr->reset_frame_context == V4L2_VP9_RESET_FRAME_CTX_SPEC)
 		uh->reset_frame_context = 2;
-	else if (hdr->reset_frame_context == V4L2_VP9_RESET_FRAME_CTX_SPEC)
+	else if (hdr->reset_frame_context == V4L2_VP9_RESET_FRAME_CTX_ALL)
 		uh->reset_frame_context = 3;
 	else
 		uh->reset_frame_context = 0;
