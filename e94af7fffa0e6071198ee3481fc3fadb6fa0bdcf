@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "963fb59f_cd11b986",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-04-21T02:31:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b13895f3_26fedfb2",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 11,
+        "endChar": 7
+      },
+      "revId": "e94af7fffa0e6071198ee3481fc3fadb6fa0bdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7d7e063d_df6522a1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -85,6 +109,24 @@
       "writtenOn": "2021-04-21T01:28:05Z",
       "side": 1,
       "message": "Azhar, can we submit this?",
+      "revId": "e94af7fffa0e6071198ee3481fc3fadb6fa0bdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc4cd50_949c7ad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-04-21T02:31:31Z",
+      "side": 1,
+      "message": "There is one concern. This will load the tbt driver, but we will not be able to detect/enumerate any tbt/usb4 or any typec device. Reason the IOM port offset is different for ADL. For now in the private overlays we have hard coded it. Will start working on a patch to post upstream. But I think we should submit that patch too as a CHROMIUM patch and then revert to have the full functionality for now. Let me know your view on this.",
+      "parentUuid": "7d7e063d_df6522a1",
       "revId": "e94af7fffa0e6071198ee3481fc3fadb6fa0bdcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
