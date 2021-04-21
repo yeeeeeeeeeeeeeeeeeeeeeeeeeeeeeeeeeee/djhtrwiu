@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d12bae56_f2126125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-04-21T21:38:34Z",
+      "side": 1,
+      "message": "Yet a third stabilize branch, apparently the old new branch was not a good build.",
+      "revId": "b16ad53cf66e13f89978ab0732708d3bba4ccc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
