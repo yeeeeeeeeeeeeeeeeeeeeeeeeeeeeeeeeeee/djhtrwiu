@@ -1592,9 +1592,19 @@ const struct file_operations proc_pagemap_operations = {
 
 #ifdef CONFIG_PROCESS_RECLAIM
 enum reclaim_type {
-	RECLAIM_FILE,
+	RECLAIM_FILE = 1,
 	RECLAIM_ANON,
 	RECLAIM_ALL,
+	/*
+	 * For safety and backwards compatability, shmem reclaim mode
+	 * is only possible by directly using 'shmem', 'all' does not
+	 * inlcude shmem.
+	 */
+	RECLAIM_SHMEM,
+};
+
+struct walk_data {
+	enum reclaim_type type;
 };
 
 static int deactivate_pte_range(pmd_t *pmd, unsigned long addr,
@@ -1677,8 +1687,13 @@ static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 	int isolated = 0;
 	struct vm_area_struct *vma = walk->vma;
 	unsigned long next = pmd_addr_end(addr, end);
+	struct walk_data *data = (struct walk_data*)walk->private;
+	enum reclaim_type type = 0;
 
 	if (pmd_trans_huge_lock(pmd, vma, &ptl) == 1) {
+		if (data)
+			type = data->type;
+
 		if (!pmd_present(*pmd))
 			goto huge_unlock;
 
@@ -1686,7 +1701,7 @@ static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 			goto huge_unlock;
 
 		page = pmd_page(*pmd);
-		if (page_mapcount(page) > 1)
+		if (type != RECLAIM_SHMEM && page_mapcount(page) > 1)
 			goto huge_unlock;
 
 		if (next - addr != HPAGE_PMD_SIZE) {
@@ -1729,7 +1744,7 @@ regular_page:
 
 		VM_BUG_ON_PAGE(PageTransCompound(page), page);
 
-		if (page_mapcount(page) > 1)
+		if (type != RECLAIM_SHMEM && page_mapcount(page) > 1)
 			continue;
 
 		if (isolate_lru_page(page))
@@ -1776,6 +1791,10 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 		type = RECLAIM_FILE;
 	else if (!strcmp(type_buf, "anon"))
 		type = RECLAIM_ANON;
+#ifdef CONFIG_SHMEM
+	else if (!strcmp(type_buf, "shmem"))
+		type = RECLAIM_SHMEM;
+#endif
 	else if (!strcmp(type_buf, "all"))
 		type = RECLAIM_ALL;
 	else
@@ -1787,9 +1806,14 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 
 	mm = get_task_mm(task);
 	if (mm) {
+		struct walk_data reclaim_data = {
+			.type = type,
+		};
+
 		struct mm_walk reclaim_walk = {
 			.pmd_entry = reclaim_pte_range,
 			.mm = mm,
+			.private = &reclaim_data,
 		};
 
 		down_read(&mm->mmap_sem);
@@ -1803,12 +1827,17 @@ static ssize_t reclaim_write(struct file *file, const char __user *buf,
 
 			if (type == RECLAIM_ANON && !vma_is_anonymous(vma))
 				continue;
-			if (type == RECLAIM_FILE && vma_is_anonymous(vma))
+			if ((type == RECLAIM_FILE || type == RECLAIM_SHMEM)
+					&& vma_is_anonymous(vma)) {
 				continue;
+			}
 
-			if (vma_is_anonymous(vma))
+			if (vma_is_anonymous(vma) || shmem_file(vma->vm_file)) {
+				if (shmem_file(vma->vm_file) && type != RECLAIM_SHMEM) {
+					continue;
+				}
 				reclaim_walk.pmd_entry = reclaim_pte_range;
-			else
+			} else
 				reclaim_walk.pmd_entry = deactivate_pte_range;
 
 			walk_page_range(vma->vm_start, vma->vm_end,
