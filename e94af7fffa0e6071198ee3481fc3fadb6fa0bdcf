@@ -129,6 +129,24 @@
       "parentUuid": "7d7e063d_df6522a1",
       "revId": "e94af7fffa0e6071198ee3481fc3fadb6fa0bdcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7673ff_08fe296b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-21T04:16:14Z",
+      "side": 1,
+      "message": "Thanks for the context.\n\nI think we should use whatever version Intel plans to push upstream. We can carry it as a CHROMIUM patch (and revert + replace later), since I\u0027m guessing Intel won\u0027t be pushing it for the current (5.13) development cycle.",
+      "parentUuid": "6cc4cd50_949c7ad0",
+      "revId": "e94af7fffa0e6071198ee3481fc3fadb6fa0bdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
