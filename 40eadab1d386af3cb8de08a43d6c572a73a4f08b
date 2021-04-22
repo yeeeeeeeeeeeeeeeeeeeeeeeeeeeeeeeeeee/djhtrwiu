@@ -22,6 +22,30 @@
       },
       "revId": "40eadab1d386af3cb8de08a43d6c572a73a4f08b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fe2662_deddb16a",
+        "filename": "include/linux/swiotlb.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2021-04-22T06:45:17Z",
+      "side": 1,
+      "message": "No, because memory allocation in https://crrev.com/c/2843554/ also uses this. By adding (swiotlb_force \u003d\u003d SWIOTLB_FORCE), we\u0027ll change the default swiotlb behavior. Will add this in the comment message.",
+      "parentUuid": "0aed2f04_8d4ff30c",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 13
+      },
+      "revId": "40eadab1d386af3cb8de08a43d6c572a73a4f08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
