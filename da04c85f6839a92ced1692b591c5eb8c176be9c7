@@ -16,6 +16,24 @@
       "message": "I think we should enable this on CPFE even while we are waiting on a response from Heikki for the PMC Mux patch.",
       "revId": "da04c85f6839a92ced1692b591c5eb8c176be9c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bd629b_0baa0779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-04-22T20:56:50Z",
+      "side": 1,
+      "message": "Ok, but docks will not enumerate. It will be like a broken functionality.",
+      "parentUuid": "44430556_ad44bb1e",
+      "revId": "da04c85f6839a92ced1692b591c5eb8c176be9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
