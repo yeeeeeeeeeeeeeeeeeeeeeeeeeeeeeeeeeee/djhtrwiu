@@ -52,6 +52,24 @@
       "parentUuid": "10bd629b_0baa0779",
       "revId": "da04c85f6839a92ced1692b591c5eb8c176be9c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ed7c52_bca82de0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148694
+      },
+      "writtenOn": "2021-04-22T21:09:36Z",
+      "side": 1,
+      "message": "Fair enough. Will do CQ +2.",
+      "parentUuid": "b0d9064a_21264b4e",
+      "revId": "da04c85f6839a92ced1692b591c5eb8c176be9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
