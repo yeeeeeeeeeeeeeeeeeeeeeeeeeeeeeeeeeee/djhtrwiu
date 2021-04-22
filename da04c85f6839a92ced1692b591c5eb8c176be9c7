@@ -34,6 +34,24 @@
       "parentUuid": "44430556_ad44bb1e",
       "revId": "da04c85f6839a92ced1692b591c5eb8c176be9c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d9064a_21264b4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2021-04-22T20:59:26Z",
+      "side": 1,
+      "message": "Right, and that\u0027s the case on CPFE right now anyway. With this, at least we will have the host controller enumerate. That will allow the \"normal\" boot flow to proceed.",
+      "parentUuid": "10bd629b_0baa0779",
+      "revId": "da04c85f6839a92ced1692b591c5eb8c176be9c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
