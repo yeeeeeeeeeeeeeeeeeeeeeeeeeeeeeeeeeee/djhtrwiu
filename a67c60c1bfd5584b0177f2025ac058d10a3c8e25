@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "badca30d_03a339a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-23T15:11:25Z",
+      "side": 1,
+      "message": "Without tons of understanding of the scheduler, I would have expected that patches #1 and #2 in the series would have been picked too. The cover letter [1] describes patch #3 as the \"important\" one, but if it was important and didn\u0027t rely on patch #1 and #2 then why was it patch #3 in the series.\n\nJoel: feel free to override me if you think patch #3 is all we want, but I suspect that we want all 3 anyway and I\u0027d be more comfortable if they were all picked in order.\n\n[1] https://lore.kernel.org/lkml/20210407220628.3798191-1-valentin.schneider@arm.com/",
+      "revId": "a67c60c1bfd5584b0177f2025ac058d10a3c8e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
