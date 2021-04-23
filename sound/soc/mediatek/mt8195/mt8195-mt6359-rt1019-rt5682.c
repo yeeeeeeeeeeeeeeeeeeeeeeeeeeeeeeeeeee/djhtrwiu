@@ -21,38 +21,26 @@
 #include "../common/mtk-afe-platform-driver.h"
 #include "mt8195-afe-common.h"
 
+#define RT1019_CODEC_DAI	"HiFi"
+#define RT1019_DEV0_NAME	"rt1015p"
+
 #define RT5682_CODEC_DAI	"rt5682-aif1"
 #define RT5682_DEV0_NAME	"rt5682.2-001a"
 
 struct mt8195_mt6359_rt1019_rt5682_priv {
 	struct snd_soc_jack headset_jack;
-	struct gpio_desc *gpio;
 };
-
-static int rt1019_codec_spk_event(struct snd_soc_dapm_widget *w,
-				 struct snd_kcontrol *k, int event)
-{
-	struct mt8195_mt6359_rt1019_rt5682_priv *priv =
-		snd_soc_card_get_drvdata(w->dapm->card);
-
-	if (SND_SOC_DAPM_EVENT_ON(event))
-		gpiod_set_value(priv->gpio, 1);
-	else
-		gpiod_set_value(priv->gpio, 0);
-
-	return 0;
-}
 
 static const struct snd_soc_dapm_widget
 mt8195_mt6359_rt1019_rt5682_widgets[] = {
-	SND_SOC_DAPM_SPK("Codec Spk", rt1019_codec_spk_event),
+	SND_SOC_DAPM_SPK("Speakers", NULL),
 	SND_SOC_DAPM_HP("Headphone Jack", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
 };
 
 static const struct snd_soc_dapm_route mt8195_mt6359_rt1019_rt5682_routes[] = {
 	/* speaker */
-	{ "Codec Spk", NULL, "ETDM_OUTPUT" },
+	{ "Speakers", NULL, "Speaker" },
 	/* headset */
 	{ "Headphone Jack", NULL, "HPOL" },
 	{ "Headphone Jack", NULL, "HPOR" },
@@ -60,7 +48,7 @@ static const struct snd_soc_dapm_route mt8195_mt6359_rt1019_rt5682_routes[] = {
 };
 
 static const struct snd_kcontrol_new mt8195_mt6359_rt1019_rt5682_controls[] = {
-	SOC_DAPM_PIN_SWITCH("Codec Spk"),
+	SOC_DAPM_PIN_SWITCH("Speakers"),
 	SOC_DAPM_PIN_SWITCH("Headphone Jack"),
 	SOC_DAPM_PIN_SWITCH("Headset Mic"),
 };
@@ -319,7 +307,7 @@ static int mt8195_etdm_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
 	snd_mask_reset_range(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
 			     0, SNDRV_PCM_FORMAT_LAST);
 
-	params_set_format(params, SNDRV_PCM_FORMAT_S32_LE);
+	params_set_format(params, SNDRV_PCM_FORMAT_S24_LE);
 
 	return 0;
 }
@@ -337,18 +325,18 @@ static int mt8195_dptx_hw_params(struct snd_pcm_substream *substream,
 				      SND_SOC_CLOCK_OUT);
 }
 
-static struct snd_soc_ops mt8195_evb_dptx_ops = {
+static struct snd_soc_ops mt8195_dptx_ops = {
 	.hw_params = mt8195_dptx_hw_params,
 };
 
-static int mt8195_evb_dptx_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
+static int mt8195_dptx_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
 					   struct snd_pcm_hw_params *params)
 {
 	/* fix BE i2s format to 32bit, clean param mask first */
 	snd_mask_reset_range(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
 			     0, SNDRV_PCM_FORMAT_LAST);
 
-	params_set_format(params, SNDRV_PCM_FORMAT_S32_LE);
+	params_set_format(params, SNDRV_PCM_FORMAT_S24_LE);
 
 	return 0;
 }
@@ -494,9 +482,9 @@ SND_SOC_DAILINK_DEFS(ETDM1_OUT_BE,
 
 SND_SOC_DAILINK_DEFS(ETDM2_OUT_BE,
 		     DAILINK_COMP_ARRAY(COMP_CPU("ETDM2_OUT")),
-		     DAILINK_COMP_ARRAY(COMP_DUMMY()),
+		     DAILINK_COMP_ARRAY(COMP_CODEC(RT1019_DEV0_NAME,
+						   RT1019_CODEC_DAI)),
 		     DAILINK_COMP_ARRAY(COMP_EMPTY()));
-
 
 SND_SOC_DAILINK_DEFS(ETDM3_OUT_BE,
 		     DAILINK_COMP_ARRAY(COMP_CPU("ETDM3_OUT")),
@@ -712,8 +700,8 @@ static struct snd_soc_dai_link mt8195_mt6359_rt1019_rt5682_dai_links[] = {
 		.name = "DPTX_BE",
 		.no_pcm = 1,
 		.dpcm_playback = 1,
-		.ops = &mt8195_evb_dptx_ops,
-		.be_hw_params_fixup = mt8195_evb_dptx_hw_params_fixup,
+		.ops = &mt8195_dptx_ops,
+		.be_hw_params_fixup = mt8195_dptx_hw_params_fixup,
 		SND_SOC_DAILINK_REG(DPTX_BE),
 	},
 	[DAI_LINK_ETDM1_IN_BE] = {
@@ -723,7 +711,6 @@ static struct snd_soc_dai_link mt8195_mt6359_rt1019_rt5682_dai_links[] = {
 			SND_SOC_DAIFMT_NB_NF |
 			SND_SOC_DAIFMT_CBS_CFS,
 		.dpcm_capture = 1,
-		.be_hw_params_fixup = mt8195_etdm_hw_params_fixup,
 		SND_SOC_DAILINK_REG(ETDM1_IN_BE),
 	},
 	[DAI_LINK_ETDM2_IN_BE] = {
@@ -756,7 +743,6 @@ static struct snd_soc_dai_link mt8195_mt6359_rt1019_rt5682_dai_links[] = {
 			SND_SOC_DAIFMT_NB_NF |
 			SND_SOC_DAIFMT_CBS_CFS,
 		.dpcm_playback = 1,
-		.be_hw_params_fixup = mt8195_etdm_hw_params_fixup,
 		SND_SOC_DAILINK_REG(ETDM2_OUT_BE),
 	},
 	[DAI_LINK_ETDM3_OUT_BE] = {
@@ -830,15 +816,6 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 	priv = devm_kzalloc(&pdev->dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
 		return -ENOMEM;
-
-	/* Initialise GPIOs used by amplifiers */
-	priv->gpio = devm_gpiod_get(&pdev->dev, NULL, GPIOD_OUT_LOW);
-
-	if (IS_ERR(priv->gpio)) {
-		dev_err(&pdev->dev, "Failed to get GPIO\n");
-		ret = PTR_ERR(priv->gpio);
-		return ret;
-	}
 
 	snd_soc_card_set_drvdata(card, priv);
 
