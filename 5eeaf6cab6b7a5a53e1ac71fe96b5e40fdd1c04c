@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e5f7300_d4bdbb67",
+        "filename": "drivers/gpu/drm/i915/display/intel_bios.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2021-04-27T20:17:57Z",
+      "side": 1,
+      "message": "There should be an empty line on either side of this to match upstream.",
+      "revId": "5eeaf6cab6b7a5a53e1ac71fe96b5e40fdd1c04c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
