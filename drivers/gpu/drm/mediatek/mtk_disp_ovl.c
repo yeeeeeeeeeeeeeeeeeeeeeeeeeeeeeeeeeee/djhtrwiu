@@ -32,7 +32,11 @@
 #define DISP_REG_OVL_CON(n)			(0x0030 + 0x20 * (n))
 #define DISP_REG_OVL_SRC_SIZE(n)		(0x0038 + 0x20 * (n))
 #define DISP_REG_OVL_OFFSET(n)			(0x003c + 0x20 * (n))
+#define DISP_REG_OVL_PITCH_MSB(n)			(0x0040 + 0x20 * (n))
 #define DISP_REG_OVL_PITCH(n)			(0x0044 + 0x20 * (n))
+#define DISP_REG_OVL_CLIP(n)			(0x04c + 0x20 * (n))
+#define OVL_L_CLIP_FLD_LEFT			REG_FLD_MSB_LSB(7, 0)
+#define OVL_L_CLIP_FLD_RIGHT			REG_FLD_MSB_LSB(15, 8)
 #define DISP_REG_OVL_RDMA_CTRL(n)		(0x00c0 + 0x20 * (n))
 #define DISP_REG_OVL_RDMA_GMC(n)		(0x00c8 + 0x20 * (n))
 #define DISP_REG_OVL_ADDR_MT2701		0x0040
@@ -167,6 +171,10 @@ void mtk_ovl_config(struct device *dev, unsigned int w,
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
+#ifdef CONFIG_MTK_DUAL_DISP_PIPE_SUPPORT
+	w /= 2;
+#endif
+
 	if (w != 0 && h != 0)
 		mtk_ddp_write_relaxed(cmdq_pkt, h << 16 | w, &ovl->cmdq_reg, ovl->regs,
 				      DISP_REG_OVL_ROI_SIZE);
@@ -289,48 +297,100 @@ static unsigned int ovl_fmt_convert(struct mtk_disp_ovl *ovl, unsigned int fmt)
 	}
 }
 
+/* config addr, pitch, src_size */
+static void _ovl_common_config(struct mtk_disp_ovl *ovl, unsigned int idx,
+			       struct mtk_plane_state *state,
+			       struct cmdq_pkt *handle)
+{
+	struct mtk_plane_pending_state *pending = &state->pending;
+	unsigned int addr = pending->addr;
+	unsigned int fmt = pending->format;
+	unsigned int pitch = pending->pitch & 0xffff;
+	unsigned int pitch_msb = ((pending->pitch >> 16) & 0xf);
+	unsigned int dst_h = pending->height;
+	unsigned int dst_w = pending->width;
+	unsigned int src_x = pending->src_x;
+	unsigned int src_y = pending->src_y;
+	unsigned int src_size = (dst_h << 16) | dst_w;
+	unsigned int clip = 0;
+
+	if (pending->rotation & DRM_MODE_REFLECT_Y) {
+		addr += (pending->height - 1) * pending->pitch;
+	}
+	if (pending->rotation & DRM_MODE_REFLECT_X) {
+		addr += pending->pitch - 1;
+	}
+
+	if (fmt == DRM_FORMAT_YUYV || fmt == DRM_FORMAT_YVYU ||
+	    fmt == DRM_FORMAT_UYVY || fmt == DRM_FORMAT_VYUY) {
+		if (src_x % 2) {
+			src_x -= 1;
+			dst_w += 1;
+			clip |= REG_FLD_VAL(OVL_L_CLIP_FLD_LEFT, 1);
+		}
+		if ((src_x + dst_w) % 2) {
+			dst_w += 1;
+			clip |= REG_FLD_VAL(OVL_L_CLIP_FLD_RIGHT, 1);
+		}
+	}
+
+	addr += src_x * drm_format_info(fmt)->cpp[0] + src_y * pitch;
+	src_size = (dst_h << 16) | dst_w;
+
+	mtk_ddp_write_relaxed(handle, pitch_msb, &ovl->cmdq_reg, ovl->regs,
+		DISP_REG_OVL_PITCH_MSB(idx));
+
+	mtk_ddp_write_relaxed(handle, pitch, &ovl->cmdq_reg, ovl->regs,
+		DISP_REG_OVL_PITCH(idx));
+
+	mtk_ddp_write_relaxed(handle, addr, &ovl->cmdq_reg, ovl->regs,
+		DISP_REG_OVL_ADDR(ovl, idx));
+
+	mtk_ddp_write_relaxed(handle, src_size, &ovl->cmdq_reg, ovl->regs,
+			DISP_REG_OVL_SRC_SIZE(idx));
+
+	mtk_ddp_write_relaxed(handle, clip, &ovl->cmdq_reg, ovl->regs,
+			DISP_REG_OVL_CLIP(idx));
+}
+
 void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 			  struct mtk_plane_state *state,
 			  struct cmdq_pkt *cmdq_pkt)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 	struct mtk_plane_pending_state *pending = &state->pending;
-	unsigned int addr = pending->addr;
-	unsigned int pitch = pending->pitch & 0xffff;
 	unsigned int fmt = pending->format;
-	unsigned int offset = (pending->y << 16) | pending->x;
-	unsigned int src_size = (pending->height << 16) | pending->width;
-	unsigned int con;
+	unsigned int offset = (pending->dst_y  << 16) | pending->dst_x;
+	unsigned int con = 0;
 
 	if (!pending->enable) {
 		mtk_ovl_layer_off(dev, idx, cmdq_pkt);
 		return;
 	}
 
+	/*
+	 * Config common register which would be different according
+	 * with this layer is compressed or not, i.e.: addr, pitch...
+	 */
+	_ovl_common_config(ovl, idx, state, cmdq_pkt);
+
 	con = ovl_fmt_convert(ovl, fmt);
 	if (state->base.fb && state->base.fb->format->has_alpha)
 		con |= OVL_CON_AEN | OVL_CON_ALPHA;
-
 	if (pending->rotation & DRM_MODE_REFLECT_Y) {
 		con |= OVL_CON_VIRT_FLIP;
-		addr += (pending->height - 1) * pending->pitch;
 	}
-
 	if (pending->rotation & DRM_MODE_REFLECT_X) {
 		con |= OVL_CON_HORZ_FLIP;
-		addr += pending->pitch - 1;
 	}
+	if (!pending->addr)
+		con |= BIT(28);
 
 	mtk_ddp_write_relaxed(cmdq_pkt, con, &ovl->cmdq_reg, ovl->regs,
 			      DISP_REG_OVL_CON(idx));
-	mtk_ddp_write_relaxed(cmdq_pkt, pitch, &ovl->cmdq_reg, ovl->regs,
-			      DISP_REG_OVL_PITCH(idx));
-	mtk_ddp_write_relaxed(cmdq_pkt, src_size, &ovl->cmdq_reg, ovl->regs,
-			      DISP_REG_OVL_SRC_SIZE(idx));
+
 	mtk_ddp_write_relaxed(cmdq_pkt, offset, &ovl->cmdq_reg, ovl->regs,
 			      DISP_REG_OVL_OFFSET(idx));
-	mtk_ddp_write_relaxed(cmdq_pkt, addr, &ovl->cmdq_reg, ovl->regs,
-			      DISP_REG_OVL_ADDR(ovl, idx));
 
 	mtk_ovl_layer_on(dev, idx, cmdq_pkt);
 }

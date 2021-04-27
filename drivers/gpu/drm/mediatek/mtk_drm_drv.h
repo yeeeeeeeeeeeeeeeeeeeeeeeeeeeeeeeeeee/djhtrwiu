@@ -8,6 +8,7 @@
 
 #include <linux/io.h>
 #include "mtk_drm_ddp_comp.h"
+#include "mtk_drm_crtc.h"
 
 #define MAX_CRTC	3
 #define MAX_CONNECTOR	2
@@ -21,12 +22,9 @@ struct drm_property;
 struct regmap;
 
 struct mtk_mmsys_driver_data {
-	const enum mtk_ddp_comp_id *main_path;
-	unsigned int main_len;
-	const enum mtk_ddp_comp_id *ext_path;
-	unsigned int ext_len;
-	const enum mtk_ddp_comp_id *third_path;
-	unsigned int third_len;
+	const struct mtk_crtc_path_data *main_path_data;
+	const struct mtk_crtc_path_data *ext_path_data;
+	const struct mtk_crtc_path_data *third_path_data;
 
 	bool shadow_register;
 };

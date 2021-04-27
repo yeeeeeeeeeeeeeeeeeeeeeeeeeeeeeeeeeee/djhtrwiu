@@ -90,6 +90,10 @@ void mtk_gamma_config(struct device *dev, unsigned int w,
 {
 	struct mtk_disp_gamma *gamma = dev_get_drvdata(dev);
 
+#ifdef CONFIG_MTK_DUAL_DISP_PIPE_SUPPORT
+	w /= 2;
+#endif
+
 	mtk_ddp_write(cmdq_pkt, h << 16 | w, &gamma->cmdq_reg, gamma->regs,
 		      DISP_GAMMA_SIZE);
 	if (gamma->data && gamma->data->has_dither)

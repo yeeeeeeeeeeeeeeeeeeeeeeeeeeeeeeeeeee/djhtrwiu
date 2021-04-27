@@ -31,6 +31,18 @@ static const u32 formats[] = {
 	DRM_FORMAT_YUYV,
 };
 
+unsigned int to_crtc_plane_index(unsigned int plane_index)
+{
+	if ((plane_index >= 0) && (plane_index < OVL_LAYER_NR))
+		return plane_index;
+	else if (plane_index < (OVL_LAYER_NR + EXTERNAL_INPUT_LAYER_NR))
+		return plane_index - OVL_LAYER_NR;
+	else if (plane_index < MAX_PLANE_NR)
+		return plane_index - OVL_LAYER_NR - EXTERNAL_INPUT_LAYER_NR;
+	else
+		return 0;
+}
+
 static void mtk_plane_reset(struct drm_plane *plane)
 {
 	struct mtk_plane_state *state;
@@ -65,6 +77,8 @@ static struct drm_plane_state *mtk_plane_duplicate_state(struct drm_plane *plane
 	WARN_ON(state->base.plane != plane);
 
 	state->pending = old_state->pending;
+	state->comp_state = old_state->comp_state;
+	state->crtc = old_state->crtc;
 
 	return &state->base;
 }
@@ -179,13 +193,18 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 {
 	struct mtk_plane_state *state = to_mtk_plane_state(plane->state);
 	struct drm_crtc *crtc = plane->state->crtc;
+	struct mtk_crtc_state *crtc_state;
 	struct drm_framebuffer *fb = plane->state->fb;
+	int src_w, src_h, dst_x, dst_y, dst_w, dst_h;
 	struct drm_gem_object *gem;
 	struct mtk_drm_gem_obj *mtk_gem;
-	unsigned int pitch, format;
-	dma_addr_t addr;
 
 	if (!crtc || WARN_ON(!fb))
+		return;
+
+	crtc_state = to_mtk_crtc_state(crtc->state);
+
+	if (!fb)
 		return;
 
 	if (!plane->state->visible) {
@@ -195,24 +214,46 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 
 	gem = fb->obj[0];
 	mtk_gem = to_mtk_gem_obj(gem);
-	addr = mtk_gem->dma_addr;
-	pitch = fb->pitches[0];
-	format = fb->format->format;
+	src_w = drm_rect_width(&plane->state->src) >> 16;
+	src_h = drm_rect_height(&plane->state->src) >> 16;
+	dst_x = plane->state->dst.x1;
+	dst_y = plane->state->dst.y1;
+	dst_w = drm_rect_width(&plane->state->dst);
+	dst_h = drm_rect_height(&plane->state->dst);
 
-	addr += (plane->state->src.x1 >> 16) * fb->format->cpp[0];
-	addr += (plane->state->src.y1 >> 16) * pitch;
+	if (src_w < dst_w || src_h < dst_h) {
+		dst_x = ((dst_x * src_w * 10) / dst_w + 5) / 10
+			- crtc_state->rsz_src_roi.x;
+		dst_y = ((dst_y * src_h * 10) / dst_h + 5) / 10
+			- crtc_state->rsz_src_roi.y;
+		dst_w = src_w;
+		dst_h = src_h;
+	}
 
 	state->pending.enable = true;
-	state->pending.pitch = pitch;
-	state->pending.format = format;
-	state->pending.addr = addr;
-	state->pending.x = plane->state->dst.x1;
-	state->pending.y = plane->state->dst.y1;
-	state->pending.width = drm_rect_width(&plane->state->dst);
-	state->pending.height = drm_rect_height(&plane->state->dst);
+	state->pending.pitch = fb->pitches[0];
+	state->pending.format = fb->format->format;
+	state->pending.addr = mtk_gem->dma_addr;
+	state->pending.src_x = (plane->state->src.x1 >> 16);
+	state->pending.src_y = (plane->state->src.y1 >> 16);
+	state->pending.dst_x = dst_x;
+	state->pending.dst_y = dst_y;
+	state->pending.width = dst_w;
+	state->pending.height = dst_h;
 	state->pending.rotation = plane->state->rotation;
+
 	wmb(); /* Make sure the above parameters are set before update */
 	state->pending.dirty = true;
+
+	DRM_DEBUG_DRIVER("[%s:%d] enable:%d, pitch:%d, format:%d\n",
+			__func__, __LINE__, (unsigned int)state->pending.enable,
+			state->pending.pitch, state->pending.format);
+	DRM_DEBUG_DRIVER("[%s:%d] addr:0x%lx, x:%d, y:%d, width:%d, height:%d\n",
+			__func__, __LINE__, (unsigned long)state->pending.addr,
+			state->pending.dst_x, state->pending.dst_y,
+			state->pending.width, state->pending.height);
+
+	mtk_drm_crtc_plane_update(crtc, plane, state);
 }
 
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {

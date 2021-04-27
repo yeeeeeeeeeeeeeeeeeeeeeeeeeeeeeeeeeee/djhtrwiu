@@ -64,6 +64,10 @@ void mtk_color_config(struct device *dev, unsigned int w,
 {
 	struct mtk_disp_color *color = dev_get_drvdata(dev);
 
+#ifdef CONFIG_MTK_DUAL_DISP_PIPE_SUPPORT
+	w /= 2;
+#endif
+
 	mtk_ddp_write(cmdq_pkt, w, &color->cmdq_reg, color->regs, DISP_COLOR_WIDTH(color));
 	mtk_ddp_write(cmdq_pkt, h, &color->cmdq_reg, color->regs, DISP_COLOR_HEIGHT(color));
 }

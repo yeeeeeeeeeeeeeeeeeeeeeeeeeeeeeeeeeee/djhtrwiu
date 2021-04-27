@@ -152,6 +152,10 @@ void mtk_rdma_config(struct device *dev, unsigned int width,
 	struct mtk_disp_rdma *rdma = dev_get_drvdata(dev);
 	u32 rdma_fifo_size;
 
+#ifdef CONFIG_MTK_DUAL_DISP_PIPE_SUPPORT
+	width /= 2;
+#endif
+
 	mtk_ddp_write_mask(cmdq_pkt, width, &rdma->cmdq_reg, rdma->regs,
 			   DISP_REG_RDMA_SIZE_CON_0, 0xfff);
 	mtk_ddp_write_mask(cmdq_pkt, height, &rdma->cmdq_reg, rdma->regs,

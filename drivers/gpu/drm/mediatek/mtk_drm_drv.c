@@ -126,7 +126,7 @@ static const enum mtk_ddp_comp_id mt8173_mtk_ddp_main[] = {
 static const enum mtk_ddp_comp_id mt8173_mtk_ddp_ext[] = {
 	DDP_COMPONENT_OVL1,
 	DDP_COMPONENT_COLOR1,
-	DDP_COMPONENT_GAMMA,
+	DDP_COMPONENT_GAMMA1,
 	DDP_COMPONENT_RDMA1,
 	DDP_COMPONENT_DPI0,
 };
@@ -136,10 +136,10 @@ static const enum mtk_ddp_comp_id mt8183_mtk_ddp_main[] = {
 	DDP_COMPONENT_OVL_2L0,
 	DDP_COMPONENT_RDMA0,
 	DDP_COMPONENT_COLOR0,
-	DDP_COMPONENT_CCORR,
+	DDP_COMPONENT_CCORR0,
 	DDP_COMPONENT_AAL0,
-	DDP_COMPONENT_GAMMA,
-	DDP_COMPONENT_DITHER,
+	DDP_COMPONENT_GAMMA0,
+	DDP_COMPONENT_DITHER0,
 	DDP_COMPONENT_DSI0,
 };
 
@@ -153,10 +153,10 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_main[] = {
 	DDP_COMPONENT_OVL0,
 	DDP_COMPONENT_RDMA0,
 	DDP_COMPONENT_COLOR0,
-	DDP_COMPONENT_CCORR,
+	DDP_COMPONENT_CCORR0,
 	DDP_COMPONENT_AAL0,
-	DDP_COMPONENT_GAMMA,
-	DDP_COMPONENT_DITHER,
+	DDP_COMPONENT_GAMMA0,
+	DDP_COMPONENT_DITHER0,
 #ifdef CONFIG_MTK_DPTX_SUPPORT
 	DDP_COMPONENT_DSC0,
 	DDP_COMPONENT_MERGE0,
@@ -164,58 +164,127 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_main[] = {
 #else
 	DDP_COMPONENT_DSI0,
 #endif
+};
 
+static const enum mtk_ddp_comp_id mt8195_mtk_ddp_dual_main[] = {
+#ifdef CONFIG_MTK_DUAL_DISP_PIPE_SUPPORT
+	DDP_COMPONENT_OVL1,
+	DDP_COMPONENT_RDMA1,
+	DDP_COMPONENT_COLOR1,
+	DDP_COMPONENT_CCORR1,
+	DDP_COMPONENT_AAL1,
+	DDP_COMPONENT_GAMMA1,
+	DDP_COMPONENT_DITHER1,
+#ifdef CONFIG_MTK_DPTX_SUPPORT
+	DDP_COMPONENT_DSC1_VIRTUAL0,
+	DDP_COMPONENT_MERGE0,
+	DDP_COMPONENT_DP_INTF0,
+#else
+	DDP_COMPONENT_DSI1,
+#endif
+#endif
 };
 
 static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] = {
 
 };
 
+static const struct mtk_crtc_path_data mt2701_mtk_main_path_data = {
+	.path = mt2701_mtk_ddp_main,
+	.path_len = ARRAY_SIZE(mt2701_mtk_ddp_main),
+};
+
+static const struct mtk_crtc_path_data mt2701_mtk_ext_path_data = {
+	.path = mt2701_mtk_ddp_ext,
+	.path_len = ARRAY_SIZE(mt2701_mtk_ddp_ext),
+};
+
+static const struct mtk_crtc_path_data mt7623_mtk_main_path_data = {
+	.path = mt7623_mtk_ddp_main,
+	.path_len = ARRAY_SIZE(mt7623_mtk_ddp_main),
+};
+
+static const struct mtk_crtc_path_data mt7623_mtk_ext_path_data = {
+	.path = mt7623_mtk_ddp_ext,
+	.path_len = ARRAY_SIZE(mt7623_mtk_ddp_ext),
+};
+
+static const struct mtk_crtc_path_data mt2712_mtk_main_path_data = {
+	.path = mt2712_mtk_ddp_main,
+	.path_len = ARRAY_SIZE(mt2712_mtk_ddp_main),
+};
+
+static const struct mtk_crtc_path_data mt2712_mtk_ext_path_data = {
+	.path = mt2712_mtk_ddp_ext,
+	.path_len = ARRAY_SIZE(mt2712_mtk_ddp_ext),
+};
+
+static const struct mtk_crtc_path_data mt2712_mtk_third_path_data = {
+	.path = mt2712_mtk_ddp_third,
+	.path_len = ARRAY_SIZE(mt2712_mtk_ddp_third),
+};
+
+static const struct mtk_crtc_path_data mt8173_mtk_main_path_data = {
+	.path = mt8173_mtk_ddp_main,
+	.path_len = ARRAY_SIZE(mt8173_mtk_ddp_main),
+};
+
+static const struct mtk_crtc_path_data mt8173_mtk_ext_path_data = {
+	.path = mt8173_mtk_ddp_ext,
+	.path_len = ARRAY_SIZE(mt8173_mtk_ddp_ext),
+};
+
+static const struct mtk_crtc_path_data mt8183_mtk_main_path_data = {
+	.path = mt8183_mtk_ddp_main,
+	.path_len = ARRAY_SIZE(mt8183_mtk_ddp_main),
+};
+
+static const struct mtk_crtc_path_data mt8183_mtk_ext_path_data = {
+	.path = mt8183_mtk_ddp_ext,
+	.path_len = ARRAY_SIZE(mt8183_mtk_ddp_ext),
+};
+
+static const struct mtk_crtc_path_data mt8195_mtk_main_path_data = {
+	.path = mt8195_mtk_ddp_main,
+	.path_len = ARRAY_SIZE(mt8195_mtk_ddp_main),
+	.dual_path = mt8195_mtk_ddp_dual_main,
+	.dual_path_len = ARRAY_SIZE(mt8195_mtk_ddp_dual_main),
+};
+
+static const struct mtk_crtc_path_data mt8195_mtk_ext_path_data = {
+	.path = mt8195_mtk_ddp_ext,
+	.path_len = ARRAY_SIZE(mt8195_mtk_ddp_ext),
+};
+
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
-	.main_path = mt2701_mtk_ddp_main,
-	.main_len = ARRAY_SIZE(mt2701_mtk_ddp_main),
-	.ext_path = mt2701_mtk_ddp_ext,
-	.ext_len = ARRAY_SIZE(mt2701_mtk_ddp_ext),
-	.shadow_register = true,
+	.main_path_data = &mt2701_mtk_main_path_data,
+	.ext_path_data = &mt2701_mtk_ext_path_data,
 };
 
 static const struct mtk_mmsys_driver_data mt7623_mmsys_driver_data = {
-	.main_path = mt7623_mtk_ddp_main,
-	.main_len = ARRAY_SIZE(mt7623_mtk_ddp_main),
-	.ext_path = mt7623_mtk_ddp_ext,
-	.ext_len = ARRAY_SIZE(mt7623_mtk_ddp_ext),
-	.shadow_register = true,
+	.main_path_data = &mt7623_mtk_main_path_data,
+	.ext_path_data = &mt7623_mtk_ext_path_data,
 };
 
 static const struct mtk_mmsys_driver_data mt2712_mmsys_driver_data = {
-	.main_path = mt2712_mtk_ddp_main,
-	.main_len = ARRAY_SIZE(mt2712_mtk_ddp_main),
-	.ext_path = mt2712_mtk_ddp_ext,
-	.ext_len = ARRAY_SIZE(mt2712_mtk_ddp_ext),
-	.third_path = mt2712_mtk_ddp_third,
-	.third_len = ARRAY_SIZE(mt2712_mtk_ddp_third),
+	.main_path_data = &mt2712_mtk_main_path_data,
+	.ext_path_data = &mt2712_mtk_ext_path_data,
+	.third_path_data = &mt2712_mtk_third_path_data,
 };
 
 static const struct mtk_mmsys_driver_data mt8173_mmsys_driver_data = {
-	.main_path = mt8173_mtk_ddp_main,
-	.main_len = ARRAY_SIZE(mt8173_mtk_ddp_main),
-	.ext_path = mt8173_mtk_ddp_ext,
-	.ext_len = ARRAY_SIZE(mt8173_mtk_ddp_ext),
+	.main_path_data = &mt8173_mtk_main_path_data,
+	.ext_path_data = &mt8173_mtk_ext_path_data,
 };
 
 static const struct mtk_mmsys_driver_data mt8183_mmsys_driver_data = {
-	.main_path = mt8183_mtk_ddp_main,
-	.main_len = ARRAY_SIZE(mt8183_mtk_ddp_main),
-	.ext_path = mt8183_mtk_ddp_ext,
-	.ext_len = ARRAY_SIZE(mt8183_mtk_ddp_ext),
+	.main_path_data = &mt8183_mtk_main_path_data,
+	.ext_path_data = &mt8183_mtk_ext_path_data,
 };
 
 static const struct mtk_mmsys_driver_data mt8195_mmsys_driver_data = {
-	.main_path = mt8195_mtk_ddp_main,
-	.main_len = ARRAY_SIZE(mt8195_mtk_ddp_main),
-	.ext_path = mt8195_mtk_ddp_ext,
-	.ext_len = ARRAY_SIZE(mt8195_mtk_ddp_ext),
-	.shadow_register = true,
+	.main_path_data = &mt8195_mtk_main_path_data,
+	.ext_path_data = &mt8195_mtk_ext_path_data,
 };
 
 static int mtk_drm_kms_init(struct drm_device *drm)
@@ -264,24 +333,21 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	 * and each statically assigned to a crtc:
 	 * OVL0 -> COLOR0 -> AAL -> OD -> RDMA0 -> UFOE -> DSI0 ...
 	 */
-	ret = mtk_drm_crtc_create(drm, private->data->main_path,
-				  private->data->main_len);
+	ret = mtk_drm_crtc_create(drm, private->data->main_path_data);
 	if (ret < 0)
 		goto err_component_unbind;
 	/* ... and OVL1 -> COLOR1 -> GAMMA -> RDMA1 -> DPI0. */
-	ret = mtk_drm_crtc_create(drm, private->data->ext_path,
-				  private->data->ext_len);
+	ret = mtk_drm_crtc_create(drm, private->data->ext_path_data);
 	if (ret < 0)
 		goto err_component_unbind;
 
-	ret = mtk_drm_crtc_create(drm, private->data->third_path,
-				  private->data->third_len);
+	ret = mtk_drm_crtc_create(drm, private->data->third_path_data);
 	if (ret < 0)
 		goto err_component_unbind;
 
 	/* Use OVL device for all DMA memory allocations */
-	np = private->comp_node[private->data->main_path[0]] ?:
-	     private->comp_node[private->data->ext_path[0]];
+	np = private->comp_node[private->data->main_path_data->path[0]] ?:
+	     private->comp_node[private->data->ext_path_data->path[0]];
 	pdev = of_find_device_by_node(np);
 	if (!pdev) {
 		ret = -ENODEV;
