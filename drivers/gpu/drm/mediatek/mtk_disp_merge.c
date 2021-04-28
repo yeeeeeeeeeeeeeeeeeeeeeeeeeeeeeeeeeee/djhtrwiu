@@ -110,6 +110,9 @@
 #define DISP_REG_MERGE_DGB1 (0x014)
 	#define FLD_LINE_CNT REG_FLD_MSB_LSB(15, 0)
 
+#define DISP_REG_MERGE_CFG2_0 (0x160)
+#define DISP_REG_MERGE_CFG2_2 (0x168)
+
 struct mtk_disp_merge_data {
 	bool need_golden_setting;
 	enum mtk_ddp_comp_id gs_comp_id;
@@ -131,6 +134,9 @@ struct mtk_disp_merge {
 	struct clk *async_clk;
 	void __iomem *regs;
 	struct cmdq_client_reg		cmdq_reg;
+	int irq;
+	void (*vblank_cb)(void *data);
+	void *vblank_cb_data;
 	const struct mtk_disp_merge_data *data;
 };
 
@@ -143,13 +149,8 @@ static inline struct mtk_disp_merge *comp_to_merge(struct mtk_ddp_comp *comp)
 
 void mtk_merge_start(struct device *dev)
 {
-	int ret = 0;
 	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
 	pr_info("%s\n", __func__);
-
-	ret = pm_runtime_get_sync(dev);
-	if (ret < 0)
-		pr_err("Failed to enable power domain: %d\n", ret);
 
 #if defined(CONFIG_MACH_MT8195)
 	mtk_ddp_write_mask(NULL, 0x1, &priv->cmdq_reg, priv->regs, MT8195_DISP_MERGE_ENABLE, ~0);
@@ -160,7 +161,6 @@ void mtk_merge_start(struct device *dev)
 
 void mtk_merge_stop(struct device *dev)
 {
-	int ret;
 	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
 	pr_info("%s\n", __func__);
 
@@ -169,10 +169,6 @@ void mtk_merge_stop(struct device *dev)
 #else
 	mtk_ddp_write_mask(NULL, 0x0, &priv->cmdq_reg, priv->regs, DISP_REG_MERGE_CTRL, ~0);
 #endif
-
-	ret = pm_runtime_put(dev);
-	if (ret < 0)
-		pr_err("Failed to disable power domain: %d\n", ret);
 }
 
 static int mtk_merge_check_params(struct mtk_merge_config_struct *merge_config)
@@ -425,39 +421,47 @@ void mtk_merge_config(struct device *dev, unsigned int w,
 			&priv->cmdq_reg, priv->regs,
 			MT8195_DISP_MERGE_CFG_10, 0x1f);
 	break;
-	/*case 18:
-		cmdq_pkt_write(handle, priv->cmdq_reg.subsys,
-		priv->cmdq_reg.offset + MT8195_DISP_MERGE_CFG_0,
-		(merge_config.height << 16 | merge_config.width_left),
-		~0);
-		cmdq_pkt_write(handle, priv->cmdq_reg.subsys,
-		priv->cmdq_reg.offset + MT8195_DISP_MERGE_CFG_1,
-		(merge_config.height << 16 | merge_config.width_right),
-		~0);
-		cmdq_pkt_write(handle, priv->cmdq_reg.subsys,
-		priv->cmdq_reg.offset + MT8195_DISP_MERGE_CFG_4,
-		(merge_config.height << 16 | w),
-		~0);
-		cmdq_pkt_write(handle, priv->cmdq_reg.subsys,
-		priv->cmdq_reg.offset + MT8195_DISP_MERGE_CFG_24,
-		(merge_config.height << 16 | merge_config.width_left),
-		~0);
-		cmdq_pkt_write(handle, priv->cmdq_reg.subsys,
-		priv->cmdq_reg.offset + MT8195_DISP_MERGE_CFG_25,
-		(merge_config.height << 16 | merge_config.width_right),
-		~0);
-		cmdq_pkt_write(handle, priv->cmdq_reg.subsys,
-		priv->cmdq_reg.offset + MT8195_DISP_MERGE_CFG_26,
-		(merge_config.height << 16 | merge_config.width_left),
-		~0);
-		cmdq_pkt_write(handle, priv->cmdq_reg.subsys,
-		priv->cmdq_reg.offset + MT8195_DISP_MERGE_CFG_27,
-		(merge_config.height << 16 | merge_config.width_right),
-		~0);
-		cmdq_pkt_write(handle, priv->cmdq_reg.subsys,
-		priv->cmdq_reg.offset + MT8195_DISP_MERGE_CFG_10,
-		merge_config.swap, 0x1f);
-	break;*/
+	case 18:
+		mtk_ddp_write_mask(handle,
+			(merge_config.height << 16 | merge_config.width_left),
+			&priv->cmdq_reg, priv->regs,
+			MT8195_DISP_MERGE_CFG_0, ~0);
+
+		mtk_ddp_write_mask(handle,
+			(merge_config.height << 16 | merge_config.width_right),
+			&priv->cmdq_reg, priv->regs,
+			MT8195_DISP_MERGE_CFG_1, ~0);
+
+		mtk_ddp_write_mask(handle,
+			(merge_config.height << 16 | w),
+			&priv->cmdq_reg, priv->regs,
+			MT8195_DISP_MERGE_CFG_4, ~0);
+
+		mtk_ddp_write_mask(handle,
+			(merge_config.height << 16 | merge_config.width_left),
+			&priv->cmdq_reg, priv->regs,
+			MT8195_DISP_MERGE_CFG_24, ~0);
+
+		mtk_ddp_write_mask(handle,
+			(merge_config.height << 16 | merge_config.width_right),
+			&priv->cmdq_reg, priv->regs,
+			MT8195_DISP_MERGE_CFG_25, ~0);
+
+		mtk_ddp_write_mask(handle,
+			(merge_config.height << 16 | merge_config.width_left),
+			&priv->cmdq_reg, priv->regs,
+			MT8195_DISP_MERGE_CFG_26, ~0);
+
+		mtk_ddp_write_mask(handle,
+			(merge_config.height << 16 | merge_config.width_right),
+			&priv->cmdq_reg, priv->regs,
+			MT8195_DISP_MERGE_CFG_27, ~0);
+
+		mtk_ddp_write_mask(handle,
+			merge_config.swap,
+			&priv->cmdq_reg, priv->regs,
+			MT8195_DISP_MERGE_CFG_10, 0x1f);
+	break;
 	default:
 	break;
 	}
@@ -474,8 +478,16 @@ int mtk_merge_clk_enable(struct device *dev)
 
 	pr_info("%s\n", __func__);
 
+	ret = pm_runtime_get_sync(dev);
+
 	if (priv->clk != NULL) {
 		ret = clk_prepare_enable(priv->clk);
+		if (ret)
+			pr_err("merge clk prepare enable failed\n");
+	}
+
+	if (priv->async_clk != NULL) {
+		ret = clk_prepare_enable(priv->async_clk);
 		if (ret)
 			pr_err("async clk prepare enable failed\n");
 	}
@@ -489,8 +501,39 @@ void mtk_merge_clk_disable(struct device *dev)
 
 	pr_info("%s\n", __func__);
 
+	if (priv->async_clk != NULL)
+		clk_disable_unprepare(priv->async_clk);
+
 	if (priv->clk != NULL)
 		clk_disable_unprepare(priv->clk);
+
+	pm_runtime_put_sync(dev);
+}
+
+void mtk_merge_enable_vblank(struct device *dev,
+			    void (*vblank_cb)(void *),
+			    void *vblank_cb_data)
+{
+	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
+
+	pr_info("s\n", __func__);
+
+	priv->vblank_cb = vblank_cb;
+	priv->vblank_cb_data = vblank_cb_data;
+
+	writel(0x10000, priv->regs+ DISP_REG_MERGE_CFG2_0);
+}
+
+void mtk_merge_disable_vblank(struct device *dev)
+{
+	struct mtk_disp_merge *priv = dev_get_drvdata(dev);
+
+	pr_info("%s\n", __func__);
+
+	priv->vblank_cb = NULL;
+	priv->vblank_cb_data = NULL;
+
+	writel(0x0, priv->regs+ DISP_REG_MERGE_CFG2_0);
 }
 
 static int mtk_disp_merge_bind(struct device *dev, struct device *master,
@@ -505,6 +548,22 @@ static void mtk_disp_merge_unbind(struct device *dev, struct device *master,
 				  void *data)
 {
 	pr_info("%s\n", __func__);
+}
+
+static irqreturn_t mtk_disp_merge_irq_handler(int irq, void *dev_id)
+{
+	struct mtk_disp_merge *priv = dev_id;
+
+	/* Clear frame completion interrupt */
+	writel(0x1, priv->regs + DISP_REG_MERGE_CFG2_2);
+	writel(0x0, priv->regs + DISP_REG_MERGE_CFG2_2);
+
+	if (!priv->vblank_cb)
+		return IRQ_NONE;
+
+	priv->vblank_cb(priv->vblank_cb_data);
+
+	return IRQ_HANDLED;
 }
 
 static const struct component_ops mtk_disp_merge_component_ops = {
@@ -531,11 +590,8 @@ static int mtk_disp_merge_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to identify by alias: %d\n", comp_id);
 		return comp_id;
 	}
-	ret = mtk_ddp_comp_init(dev->of_node, &priv->ddp_comp, comp_id);
-	if (ret != 0) {
-		dev_err(dev, "Failed to initialize component: %d\n", ret);
-		return ret;
-	}
+
+	priv->ddp_comp.id = comp_id;
 
 	if (comp_id == DDP_COMPONENT_MERGE5)
 		_Merge5Comp = &priv->ddp_comp;
@@ -559,7 +615,27 @@ static int mtk_disp_merge_probe(struct platform_device *pdev)
 			dev_dbg(dev, "get mediatek,gce-client-reg fail!\n");
 #endif
 
+	priv->irq = platform_get_irq(pdev, 0);
+	if (priv->irq < 0)
+		priv->irq = 0;
+
+	priv->async_clk = of_clk_get(dev->of_node, 1);
+	if (IS_ERR(priv->async_clk)) {
+		ret = PTR_ERR(priv->async_clk);
+		dev_dbg(dev, "No merge async clock: %d\n", ret);
+		priv->async_clk = NULL;
+	}
+
 	priv->data = of_device_get_match_data(dev);
+
+	if (priv->irq) {
+		ret = devm_request_irq(dev, priv->irq, mtk_disp_merge_irq_handler,
+				       IRQF_TRIGGER_NONE, dev_name(dev), priv);
+		if (ret < 0) {
+			dev_err(dev, "Failed to request irq %d: %d\n", priv->irq, ret);
+			return ret;
+		}
+	}
 
 	platform_set_drvdata(pdev, priv);
 
