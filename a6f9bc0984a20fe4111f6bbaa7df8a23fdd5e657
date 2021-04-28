@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "162f351d_0ef22aae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2021-04-28T16:17:01Z",
+      "side": 1,
+      "message": "You want to revisit this w.r.t upstream kernel. We have to bring upstream equivalent changes here. ",
+      "revId": "a6f9bc0984a20fe4111f6bbaa7df8a23fdd5e657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
