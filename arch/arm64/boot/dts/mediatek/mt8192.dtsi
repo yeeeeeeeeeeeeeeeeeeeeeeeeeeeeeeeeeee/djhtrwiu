@@ -2126,10 +2126,10 @@
 			mediatek,mm-mutex = <&mdp_mutex>;
 			mediatek,imgsys = <&imgsys>;
 			mediatek,mailbox-gce = <&gce>;
-			mboxes = <&gce 19 CMDQ_THR_PRIO_1 0>,
-					<&gce 20 CMDQ_THR_PRIO_1 0>,
-					<&gce 21 CMDQ_THR_PRIO_1 0>,
-					<&gce 22 CMDQ_THR_PRIO_1 0>;
+			mboxes = <&gce 19 CMDQ_THR_PRIO_1 5>,
+					<&gce 20 CMDQ_THR_PRIO_1 5>,
+					<&gce 21 CMDQ_THR_PRIO_1 5>,
+					<&gce 22 CMDQ_THR_PRIO_1 5>;
 			mdp_rdma1  = <&mdp_rdma1>;
 			mdp_rsz0   = <&mdp_rsz0>;
 			mdp_rsz1   = <&mdp_rsz1>;

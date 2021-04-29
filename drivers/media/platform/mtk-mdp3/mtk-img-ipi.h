@@ -161,7 +161,7 @@ struct img_comp_subfrm {
 	s16 out_horizontal; /* Output horizontal index */
 } __attribute__ ((__packed__));
 
-#define IMG_MAX_SUBFRAMES	14
+#define IMG_MAX_SUBFRAMES	18
 
 struct mdp_rdma_subfrm {
 	u32 offset[IMG_MAX_PLANES];

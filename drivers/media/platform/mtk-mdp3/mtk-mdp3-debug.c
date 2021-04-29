@@ -549,7 +549,7 @@ static const char *mdp_get_rsz_state(const uint32_t state)
 
 static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 {
-	uint32_t value[18];
+	uint32_t value[19];
 	uint32_t state;
 	uint32_t grep;
 
@@ -579,6 +579,7 @@ static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 	value[15] = MDP_REG_GET32(base + 0x4D0);
 	value[16] = MDP_REG_GET32(base + 0x0);
 	value[17] = MDP_REG_GET32(base + 0x038);
+	value[18] = MDP_REG_GET32(base + 0x18);
 
 	mdp_err("=============== [MDP] %s Status ===============\n",
 		label);
@@ -602,6 +603,8 @@ static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 		 value[14], value[15]);
 	mdp_err("RDMA_EN: 0x%08x, MDP_RDMA_COMP_CON: 0x%08x\n",
 		 value[16], value[17]);
+	mdp_err("RDMA_ITR_STATUS: 0x%08x\n",
+		 value[18]);
 
 	/* parse state */
 	mdp_err("RDMA ack:%d req:%d\n", (value[9] & (1 << 11)) >> 11,
