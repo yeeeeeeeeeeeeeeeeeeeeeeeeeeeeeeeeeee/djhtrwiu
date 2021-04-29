@@ -1092,6 +1092,7 @@ int xhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
 	int max_ports;
 	unsigned long flags;
 	u32 temp, status;
+	int timeout_pdis;
 	int retval = 0;
 	int slot_id;
 	struct xhci_bus_state *bus_state;
@@ -1381,9 +1382,15 @@ int xhci_hub_control(struct usb_hcd *hcd, u16 typeReq, u16 wValue,
 			xhci_set_port_power(xhci, hcd, wIndex, true, &flags);
 			break;
 		case USB_PORT_FEAT_RESET:
+			temp = readl(ports[wIndex]->addr);
+			if (xhci->quirks & XHCI_SNPS_PDIS_BEFORE_PRESET) {
+			    writel(temp | PORT_PE, ports[wIndex]->addr);
+			    timeout_pdis = xhci_handshake(ports[wIndex]->addr, PORT_PE, 0, 100 * 1000);
+			    if (timeout_pdis)
+				xhci_dbg(xhci, "timeout waiting for port disable\n");
+			}
 			temp = (temp | PORT_RESET);
 			writel(temp, ports[wIndex]->addr);
-
 			temp = readl(ports[wIndex]->addr);
 			xhci_dbg(xhci, "set port reset, actual port %d status  = 0x%x\n", wIndex, temp);
 			break;
