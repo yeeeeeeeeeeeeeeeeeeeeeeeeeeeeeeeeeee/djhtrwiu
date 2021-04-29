@@ -651,6 +651,7 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 	            exsize = (exsize + 15) & (~15);
 	        }
 	        b->format.plane_fmt[i].size += exsize;
+	        printk("moudy 1 pre buf. exsize %x\n", exsize);
 	    }
 
 		b->iova[i] = vb2_dma_contig_plane_dma_addr(vb, i) +
@@ -676,6 +677,7 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 	            exsize = (exsize + 15) & (~15);
 	        }
 	        b->format.plane_fmt[i].size += exsize;
+	        printk("moudy 2 pre buf. exsize %x\n", exsize);
 	    }
 		b->iova[i] = b->iova[i - 1] + b->format.plane_fmt[i - 1].size;
 	}
