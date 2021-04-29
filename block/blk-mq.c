@@ -674,7 +674,7 @@ bool blk_mq_complete_request_remote(struct request *rq)
 		rq->csd.func = __blk_mq_complete_request_remote;
 		rq->csd.info = rq;
 		rq->csd.flags = 0;
-		smp_call_function_single_async(rq->mq_ctx->cpu, &rq->csd);
+		smp_call_function_single_async(rq->mq_ctx->cpu, (call_single_data_t *)&rq->csd);
 	} else {
 		if (rq->q->nr_hw_queues > 1)
 			return false;

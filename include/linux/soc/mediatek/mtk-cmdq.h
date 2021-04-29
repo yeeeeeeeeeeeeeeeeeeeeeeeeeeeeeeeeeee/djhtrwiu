@@ -187,7 +187,7 @@ int cmdq_pkt_write_s_mask_value(struct cmdq_pkt *pkt, u8 high_addr_reg_idx,
  *
  * Return: 0 for success; else the error code is returned
  */
-int cmdq_pkt_wfe(struct cmdq_pkt *pkt, u16 event, bool clear);
+int cmdq_pkt_wfe(struct cmdq_pkt *pkt, u16 event);
 
 /**
  * cmdq_pkt_clear_event() - append clear event command to the CMDQ packet
@@ -206,6 +206,8 @@ int cmdq_pkt_clear_event(struct cmdq_pkt *pkt, u16 event);
  * Return: 0 for success; else the error code is returned
  */
 int cmdq_pkt_set_event(struct cmdq_pkt *pkt, u16 event);
+
+s32 cmdq_pkt_poll_addr(struct cmdq_pkt *pkt, u32 value, u32 addr, u32 mask, u8 reg_gpr);
 
 /**
  * cmdq_pkt_poll() - Append polling command to the CMDQ packet, ask GCE to

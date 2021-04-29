@@ -316,16 +316,15 @@ int cmdq_pkt_write_s_mask_value(struct cmdq_pkt *pkt, u8 high_addr_reg_idx,
 }
 EXPORT_SYMBOL(cmdq_pkt_write_s_mask_value);
 
-int cmdq_pkt_wfe(struct cmdq_pkt *pkt, u16 event, bool clear)
+int cmdq_pkt_wfe(struct cmdq_pkt *pkt, u16 event)
 {
 	struct cmdq_instruction inst = { {0} };
-	u32 clear_option = clear ? CMDQ_WFE_UPDATE : 0;
 
 	if (event >= CMDQ_MAX_EVENT)
 		return -EINVAL;
 
 	inst.op = CMDQ_CODE_WFE;
-	inst.value = CMDQ_WFE_OPTION | clear_option;
+	inst.value = CMDQ_WFE_OPTION;
 	inst.event = event;
 
 	return cmdq_pkt_append_command(pkt, inst);
@@ -361,6 +360,46 @@ int cmdq_pkt_set_event(struct cmdq_pkt *pkt, u16 event)
 	return cmdq_pkt_append_command(pkt, inst);
 }
 EXPORT_SYMBOL(cmdq_pkt_set_event);
+
+s32 cmdq_pkt_poll_addr(struct cmdq_pkt *pkt, u32 value, u32 addr, u32 mask,
+        u8 reg_gpr)
+{
+        struct cmdq_instruction inst = { {0} };
+
+        s32 err;
+
+        if (mask != 0xffffffff) {
+                inst.op = CMDQ_CODE_MASK;
+                inst.mask = ~mask;
+                err = cmdq_pkt_append_command(pkt, inst);
+                if (err != 0)
+                        return err;
+
+                addr = addr | 0x1;
+        }
+
+        /* Move extra handle APB address to GPR */
+        inst.op = CMDQ_CODE_MOVE;
+        inst.value = addr;
+        inst.sop = reg_gpr;
+        inst.dst_t = 1;
+        err = cmdq_pkt_append_command(pkt, inst);
+        if (err != 0)
+                pr_err("%s fail append command move addr to reg err:%d",
+                        __func__, err);
+
+        inst.op = CMDQ_CODE_POLL;
+        inst.value = value;
+        inst.sop = reg_gpr;
+        inst.dst_t = 1;
+        err = cmdq_pkt_append_command(pkt, inst);
+        if (err != 0)
+                pr_err("%s fail append command poll err:%d",
+                        __func__, err);
+
+        return err;
+}
+EXPORT_SYMBOL(cmdq_pkt_poll_addr);
 
 int cmdq_pkt_poll(struct cmdq_pkt *pkt, u8 subsys,
 		  u16 offset, u32 value)
@@ -463,7 +502,7 @@ static void cmdq_pkt_flush_async_cb(struct cmdq_cb_data data)
 
 	dma_sync_single_for_cpu(client->chan->mbox->dev, pkt->pa_base,
 				pkt->cmd_buf_size, DMA_TO_DEVICE);
-	if (cb->cb) {
+	if ((cb) && (cb->cb)) {
 		data.data = cb->data;
 		cb->cb(data);
 	}

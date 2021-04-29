@@ -77,6 +77,7 @@ struct cmdq {
 	struct clk		*clock1;
 	bool			suspended;
 	u8			shift_pa;
+    bool        id;
 };
 
 struct gce_plat {
@@ -188,10 +189,12 @@ static void cmdq_task_exec_done(struct cmdq_task *task, enum cmdq_cb_status sta)
 	struct cmdq_task_cb *cb = &task->pkt->async_cb;
 	struct cmdq_cb_data data;
 
-	WARN_ON(cb->cb == (cmdq_async_flush_cb)NULL);
-	data.sta = sta;
-	data.data = cb->data;
-	cb->cb(data);
+	//WARN_ON(cb->cb == (cmdq_async_flush_cb)NULL);
+    if(cb->cb) {
+    	data.sta = sta;
+    	data.data = cb->data;
+    	cb->cb(data);
+    }
 
 	list_del(&task->list_entry);
 }
@@ -220,6 +223,11 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 	bool err;
 
 	irq_flag = readl(thread->base + CMDQ_THR_IRQ_STATUS);
+
+if(cmdq->id == 0){
+    pr_info("!!!!! irq_flag=0x%x", irq_flag);
+}
+
 	writel(~irq_flag, thread->base + CMDQ_THR_IRQ_STATUS);
 
 	/*
@@ -339,6 +347,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	struct cmdq_thread *thread = (struct cmdq_thread *)chan->con_priv;
 	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
 	struct cmdq_task *task;
+    int i = 0;
 	unsigned long curr_pa, end_pa;
 
 	/* Client should not flush new tasks if suspended. */
@@ -365,12 +374,31 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		 */
 		WARN_ON(cmdq_thread_reset(cmdq, thread) < 0);
 
+
+if(cmdq->id == 0){
+pr_info("=================DUMP CMD BUFFER START=================\n");
+
+for(i = 0; i < task->pkt->cmd_buf_size; i+=8){
+    pr_info("cmd_buf[%d]=0x%08x%08x\n", (i/8), readl((void*)(task->pkt->va_base+i+4)), readl((void *)task->pkt->va_base+i));
+}
+pr_info("=================DUMP CMD BUFFER END===================\n");
+}
 		writel(task->pa_base >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_CURR_ADDR);
+if(cmdq->id == 0){
+pr_info("PC ADDR=0x%x", readl(thread->base + CMDQ_THR_CURR_ADDR));
+}
+
 		writel((task->pa_base + pkt->cmd_buf_size) >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_END_ADDR);
+if(cmdq->id == 0){
+pr_info("END ADDR=0x%x", readl(thread->base + CMDQ_THR_END_ADDR));
+}
 
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
+if(cmdq->id == 0){
+pr_info("PRIORITY=0x%x", readl(thread->base + CMDQ_THR_PRIORITY));
+}
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
 		writel(CMDQ_THR_ENABLED, thread->base + CMDQ_THR_ENABLE_TASK);
 	} else {
@@ -382,6 +410,16 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		/* check boundary */
 		if (curr_pa == end_pa - CMDQ_INST_SIZE ||
 		    curr_pa == end_pa) {
+
+if(cmdq->base == 0){
+pr_info("=================DUMP CMD BUFFER START=================\n");
+
+for(i = 0; i < task->pkt->cmd_buf_size; i+=8){
+    pr_info("~cmd_buf[%d]=0x%08x%08x\n", i, readl((void *)task->pkt->va_base),readl((void*)(task->pkt->va_base+4)));
+}
+pr_info("=================DUMP CMD BUFFER END===================\n");
+}
+
 			/* set to this task directly */
 			writel(task->pa_base >> cmdq->shift_pa,
 			       thread->base + CMDQ_THR_CURR_ADDR);
@@ -529,6 +567,22 @@ static int cmdq_probe(struct platform_device *pdev)
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	cmdq->base = devm_ioremap_resource(dev, res);
+
+    if(res->start == 0x10320000)
+    {
+        pr_info("cmdq_probe set id 0\n");
+        cmdq->id = 0;
+    }
+    else if(res->start == 0x10330000)
+    {
+        pr_info("cmdq_probe set id 1\n");
+        cmdq->id = 1;
+    }
+    else
+    {
+    }
+
+
 	if (IS_ERR(cmdq->base)) {
 		dev_err(dev, "failed to ioremap gce\n");
 		return PTR_ERR(cmdq->base);
