@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84465bb2_879c76c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-04-30T17:23:14Z",
+      "side": 1,
+      "message": "* All 13 patches in the 13-patch series that landed upstream.\n* Don\u0027t see anything obvious in the venus driver that landed before this that would be a prereq.\n* Nothing else landed nearby that seems realted.\n* Patches seem isolated to this driver; we\u0027re actively working with / testing this driver so taking nearly all patches to it makes sense.\n* Patches seem sane overall.\n",
+      "revId": "7c244e88e9a80172b2d4281b7467943e827e724b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
