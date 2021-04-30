@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0e2986_63d9997a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351360
+      },
+      "writtenOn": "2021-04-30T17:22:40Z",
+      "side": 1,
+      "message": "Per connectivity team, this CL is not to be used with devices other than Boten. Reverting so this branch can be used to build for other devices.",
+      "revId": "28e2c8e6570043dab157c7eec3b9510280f775d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
