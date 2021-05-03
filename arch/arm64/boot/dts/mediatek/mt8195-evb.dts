@@ -307,7 +307,7 @@
 };
 
 &mmc1 {
-	status = "okay";
+	status = "disabled";
 	pinctrl-names = "default", "state_uhs";
 	pinctrl-0 = <&mmc1_pins_default>;
 	pinctrl-1 = <&mmc1_pins_uhs>;
@@ -319,8 +319,8 @@
 	no-mmc;
 	no-sdio;
 	cd-gpios = <&pio 54 GPIO_ACTIVE_LOW>;
-	vmmc-supply = <&mt_pmic_vmch_ldo_reg>;
-	vqmmc-supply = <&mt_pmic_vmc_ldo_reg>;
+	/* vmmc-supply = <&mt_pmic_vmch_ldo_reg>; */
+	/* vqmmc-supply = <&mt_pmic_vmc_ldo_reg>; */
 };
 
 &pcie0 {
@@ -846,20 +846,20 @@
 				regulator-max-microvolt = <3600000>;
 				regulator-allowed-modes = <0 2>;
 			};
-			mt_pmic_vmc_ldo_reg: ldo3 {
-				regulator-compatible = "LDO3";
-				regulator-name = "mt6360,ldo3";
-				regulator-min-microvolt = <1200000>;
-				regulator-max-microvolt = <3600000>;
-				regulator-allowed-modes = <0 2>;
-			};
-			mt_pmic_vmch_ldo_reg: ldo5 {
-				regulator-compatible = "LDO5";
-				regulator-name = "mt6360,ldo5";
-				regulator-min-microvolt = <2700000>;
-				regulator-max-microvolt = <3600000>;
-				regulator-allowed-modes = <0 2>;
-			};
+			/* mt_pmic_vmc_ldo_reg: ldo3 { */
+				/* regulator-compatible = "LDO3"; */
+				/* regulator-name = "mt6360,ldo3"; */
+				/* regulator-min-microvolt = <1200000>; */
+				/* regulator-max-microvolt = <3600000>; */
+				/* regulator-allowed-modes = <0 2>; */
+			/* }; */
+			/* mt_pmic_vmch_ldo_reg: ldo5 { */
+				/* regulator-compatible = "LDO5"; */
+				/* regulator-name = "mt6360,ldo5"; */
+				/* regulator-min-microvolt = <2700000>; */
+				/* regulator-max-microvolt = <3600000>; */
+				/* regulator-allowed-modes = <0 2>; */
+			/* }; */
 		};
 	};
 };
