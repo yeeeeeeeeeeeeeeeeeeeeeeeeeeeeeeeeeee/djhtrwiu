@@ -491,7 +491,7 @@
 	status = "okay";
 	pinctrl-names = "default", "state_uhs";
 	pinctrl-0 = <&mmc1_pins_default>;
-	pinctrl-1 = <&mmc1_pins_uhs>;
+	/* pinctrl-1 = <&mmc1_pins_uhs>; */
 	bus-width = <4>;
 	max-frequency = <200000000>;
 	cap-sd-highspeed;
@@ -500,8 +500,8 @@
 	no-mmc;
 	no-sdio;
 	cd-gpios = <&pio 54 GPIO_ACTIVE_LOW>;
-	vmmc-supply = <&mt_pmic_vmch_ldo_reg>;
-	vqmmc-supply = <&mt_pmic_vmc_ldo_reg>;
+	/* vmmc-supply = <&mt_pmic_vmch_ldo_reg>; */
+	/* vqmmc-supply = <&mt_pmic_vmc_ldo_reg>; */
 };
 
 &pcie0 {
@@ -880,20 +880,20 @@
 
 	mmc1_pins_default: mmc1-pins-default {
 		pins_cmd_dat {
-			pinmux = <PINMUX_GPIO110__FUNC_MSDC1_CMD>,
-				 <PINMUX_GPIO112__FUNC_MSDC1_DAT0>,
-				 <PINMUX_GPIO113__FUNC_MSDC1_DAT1>,
-				 <PINMUX_GPIO114__FUNC_MSDC1_DAT2>,
+			pinmux = <PINMUX_GPIO110__FUNC_JTMS_SEL3>,
+				 <PINMUX_GPIO112__FUNC_JTDI_SEL3>,
+				 <PINMUX_GPIO113__FUNC_JTDO_SEL3>,
+				 <PINMUX_GPIO114__FUNC_JTRSTn_SEL3>,
 				 <PINMUX_GPIO115__FUNC_MSDC1_DAT3>;
 			input-enable;
 			drive-strength = <MTK_DRIVE_8mA>;
-			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
+			/* bias-pull-up = <MTK_PUPD_SET_R1R0_01>; */
 		};
 
 		pins_clk {
-			pinmux = <PINMUX_GPIO111__FUNC_MSDC1_CLK>;
+			pinmux = <PINMUX_GPIO111__FUNC_JTCK_SEL3>;
 			drive-strength = <MTK_DRIVE_8mA>;
-			bias-pull-down = <MTK_PUPD_SET_R1R0_10>;
+			/* bias-pull-down = <MTK_PUPD_SET_R1R0_10>; */
 		};
 
 		pins_insert {
