@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "132f2067_2cc891b6",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-05-05T06:48:01Z",
+      "side": 1,
+      "message": "mtk_drm_crtc_hw_config() {\n  if (shadow_register)\n      mtk_mutex_acquire() // results in lots of \"could not acquire mutex 0\" in dmesg.\n}",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 25
+      },
+      "revId": "1659f343e1ebf7b7b1062d56a7a388784307e870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
