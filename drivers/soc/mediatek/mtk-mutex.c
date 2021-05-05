@@ -529,7 +529,7 @@ void mtk_mutex_acquire(struct mtk_mutex *mutex)
 	writel(1, mtx->regs + DISP_REG_MUTEX(mutex->id));
 	if (readl_poll_timeout_atomic(mtx->regs + DISP_REG_MUTEX(mutex->id),
 				      tmp, tmp & INT_MUTEX, 1, 10000))
-		pr_err("could not acquire mutex %d\n", mutex->id);
+		pr_debug("could not acquire mutex %d\n", mutex->id);
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_acquire);
 
