@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6256256_e80c8bc7",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8195/mali_kbase_runtime_pm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-05-05T10:36:02Z",
+      "side": 1,
+      "message": "Set is_powered to true after everything is set?\n(This is different from MT8192\u0027s)",
+      "revId": "609ec55803a89be32e4c03b1f5fd875691c7be40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0baf1644_1b4054d7",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8195/mali_kbase_runtime_pm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-05-05T10:36:02Z",
+      "side": 1,
+      "message": "Do we need to disable power domains/regulators on failure?",
+      "revId": "609ec55803a89be32e4c03b1f5fd875691c7be40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
