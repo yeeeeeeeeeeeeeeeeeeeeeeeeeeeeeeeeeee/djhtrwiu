@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf655a0a_adb3b513",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8195/mali_kbase_runtime_pm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2021-05-06T10:09:11Z",
+      "side": 1,
+      "message": "Please check CL: 2875079 thanks",
+      "parentUuid": "a6256256_e80c8bc7",
+      "revId": "609ec55803a89be32e4c03b1f5fd875691c7be40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0baf1644_1b4054d7",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-05T10:36:02Z",
       "side": 1,
       "message": "Do we need to disable power domains/regulators on failure?",
+      "revId": "609ec55803a89be32e4c03b1f5fd875691c7be40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a9ca80_997b0b22",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8195/mali_kbase_runtime_pm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2021-05-06T10:09:11Z",
+      "side": 1,
+      "message": "We did not expect to fail on clock prepare enable.\nIf so we might need to debug on this.\n\nHowever, the clk_bulk_prepare_enable should have already handle the fail enable case.\n\nIf you think it still require a error handling on pm domain and regulator, I can fixup in CL.\n\nThanks",
+      "parentUuid": "0baf1644_1b4054d7",
       "revId": "609ec55803a89be32e4c03b1f5fd875691c7be40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
