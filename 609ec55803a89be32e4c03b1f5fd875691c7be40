@@ -69,6 +69,24 @@
       "parentUuid": "0baf1644_1b4054d7",
       "revId": "609ec55803a89be32e4c03b1f5fd875691c7be40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea68998_7540e9d7",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8195/mali_kbase_runtime_pm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-05-06T10:39:14Z",
+      "side": 1,
+      "message": "It just came to my mind that why there\u0027s no error handling on this since mt8192.\n\nThis is not only about clk_bulk_prepare_enable, I mean the previous instructions should be reverted whenever we receives an error:\n\n  for (...) {\n    err \u003d regulator_enable();\n    if (err \u003c 0)\n      goto reg_enable_err;\n  }\n\n  for (...) {\n    err \u003d pm_runtime_get_sync();\n    if (err \u003c 0)\n      goto get_sync_err;\n  }\n  \n  ...\n  \nclk_prepare_err:\n  ...  \nget_sync_err:\n  ...\nreg_enable_err:\n  ...\n\nI think it worth a fixup but not urgent (at least we haven\u0027t had issue related to this)",
+      "parentUuid": "b8a9ca80_997b0b22",
+      "revId": "609ec55803a89be32e4c03b1f5fd875691c7be40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
