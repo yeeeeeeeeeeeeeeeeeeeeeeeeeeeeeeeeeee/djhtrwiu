@@ -22,6 +22,30 @@
       },
       "revId": "1659f343e1ebf7b7b1062d56a7a388784307e870",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f38cf4d_5f99af0f",
+        "filename": "drivers/gpu/drm/mediatek/mtk_drm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1490677
+      },
+      "writtenOn": "2021-05-06T05:45:43Z",
+      "side": 1,
+      "message": "It will be fixed in these patch:\nhttps://chromium-review.googlesource.com/q/topic:%22support+gce+on+mt8195%22",
+      "parentUuid": "132f2067_2cc891b6",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 218,
+        "endChar": 25
+      },
+      "revId": "1659f343e1ebf7b7b1062d56a7a388784307e870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
