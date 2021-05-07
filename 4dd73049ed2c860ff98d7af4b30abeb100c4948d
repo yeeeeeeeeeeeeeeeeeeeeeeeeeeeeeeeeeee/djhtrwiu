@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "343baf3a_1ff1b3da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-05-07T03:46:35Z",
+      "side": 1,
+      "message": "Refresh it to UPSTREAM.",
+      "revId": "4dd73049ed2c860ff98d7af4b30abeb100c4948d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
