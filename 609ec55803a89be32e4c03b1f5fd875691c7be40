@@ -87,6 +87,24 @@
       "parentUuid": "b8a9ca80_997b0b22",
       "revId": "609ec55803a89be32e4c03b1f5fd875691c7be40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad905247_ba96c6c6",
+        "filename": "drivers/gpu/arm/valhall/platform/mt8195/mali_kbase_runtime_pm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1296958
+      },
+      "writtenOn": "2021-05-07T07:39:03Z",
+      "side": 1,
+      "message": "Please help to review on CL: 2875079 Thanks",
+      "parentUuid": "4ea68998_7540e9d7",
+      "revId": "609ec55803a89be32e4c03b1f5fd875691c7be40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
