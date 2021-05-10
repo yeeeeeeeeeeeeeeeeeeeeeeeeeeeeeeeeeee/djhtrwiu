@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "706ff10c_ce32c8e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-05-10T05:48:00Z",
+      "side": 1,
+      "message": "For reference, this will be replaced by CL:2873330 as hsinyi@ tries to integrate the platform code usage for all the MTK SoCs. I\u0027ll cherry-pick the fixup to where on top of CL:2873330.\n\nLet\u0027s drop this one from ToT after the corresponding CLs landed.",
+      "revId": "e1a842230954532f8e1874965070900aba63dc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
