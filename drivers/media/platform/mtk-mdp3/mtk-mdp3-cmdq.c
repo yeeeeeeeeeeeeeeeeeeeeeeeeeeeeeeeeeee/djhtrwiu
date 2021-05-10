@@ -406,6 +406,43 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	}
 }
 
+struct cmdq_flush_completion {
+	struct completion cmplt;
+	bool err;
+};
+
+static void cmdq_pkt_flush_cb(struct cmdq_cb_data data)
+{
+	struct cmdq_flush_completion *cmplt;
+
+	cmplt = (struct cmdq_flush_completion *)data.data;
+	if (data.sta != CMDQ_CB_NORMAL)
+		cmplt->err = true;
+	else
+		cmplt->err = false;
+	complete(&cmplt->cmplt);
+}
+
+static int cmdq_pkt_flush(struct cmdq_pkt *pkt)
+{
+	struct cmdq_flush_completion cmplt;
+	int err;
+	struct cmdq_client *client = (struct cmdq_client *)pkt->cl;
+
+	init_completion(&cmplt.cmplt);
+	err = cmdq_pkt_flush_async(pkt, cmdq_pkt_flush_cb, &cmplt);
+	if (err < 0)
+		return err;
+	err = wait_for_completion_timeout(&cmplt.cmplt,
+					  msecs_to_jiffies(client->timeout_ms *
+							   client->pkt_cnt));
+	WARN(err == 0, "cmdq pkt %d %d flush timed out!\n",
+			client->pkt_cnt,
+			client->timeout_ms);
+
+	return cmplt.err ? -EFAULT : 0;
+}
+
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 {
 	struct mdp_cmd cmd;
