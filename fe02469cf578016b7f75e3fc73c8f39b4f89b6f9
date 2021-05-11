@@ -34,6 +34,24 @@
       "parentUuid": "859c86c8_a256a7ba",
       "revId": "fe02469cf578016b7f75e3fc73c8f39b4f89b6f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef2923f4_dba1bbbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1328396
+      },
+      "writtenOn": "2021-05-11T14:32:06Z",
+      "side": 1,
+      "message": "Perfect! yeah it will be great to confirm it\u0027s the right fix and we\u0027ll grab it from upstream right away as soon as it\u0027s merged.",
+      "parentUuid": "525121b0_43935a56",
+      "revId": "fe02469cf578016b7f75e3fc73c8f39b4f89b6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
