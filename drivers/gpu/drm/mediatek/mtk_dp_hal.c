@@ -72,7 +72,7 @@ void mtk_dp_write_byte(struct mtk_dp *mtk_dp,
 
 static unsigned long mtk_dp_atf_call(unsigned int cmd, unsigned int para)
 {
-#if 1
+#if 0
 	struct arm_smccc_res res;
 
 #define MTK_SIP_DP_CONTROL_AARCH32 0x82000523
@@ -2253,22 +2253,32 @@ void mhal_DPTx_VideoMute(struct mtk_dp *mtk_dp, bool bENABLE)
 			BIT3|BIT2,
 			BIT3|BIT2); //Video mute enable
 
-		if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp)
-			mtk_dp_atf_call(DP_ATF_EDP_VIDEO_UNMUTE, 1);
-		else
-			mtk_dp_atf_call(DP_ATF_VIDEO_UNMUTE, 1);
+		if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp) {
+			msWriteByteMask(mtk_dp, 0x402c, BIT4|BIT3, BIT4|BIT3); //Video mute enable
+			/*mtk_dp_atf_call(DP_ATF_EDP_VIDEO_UNMUTE, 1);*/
+		} else {
+			msWriteByteMask(mtk_dp, 0x602c, BIT4|BIT3, BIT4|BIT3); //Video mute enable
+			/*mtk_dp_atf_call(DP_ATF_VIDEO_UNMUTE, 1);*/
+		}
 	} else {
 		msWriteByteMask(mtk_dp,
 			REG_3000_DP_ENCODER0_P0,
 			BIT3,
 			BIT3|BIT2);// [3] Sw ov Mode [2] mute value
 
-		if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp)
-			mtk_dp_atf_call(DP_ATF_EDP_VIDEO_UNMUTE, 0);
-		else
-			mtk_dp_atf_call(DP_ATF_VIDEO_UNMUTE, 0);
+		if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp) {
+			msWriteByteMask(mtk_dp, 0x402c, BIT3, BIT4|BIT3);
+			/*mtk_dp_atf_call(DP_ATF_EDP_VIDEO_UNMUTE, 0);*/
+		} else {
+			msWriteByteMask(mtk_dp, 0x602c, BIT3, BIT4|BIT3);
+			/*mtk_dp_atf_call(DP_ATF_VIDEO_UNMUTE, 0);*/
+		}
 	}
-	pr_info("mute = 0x%x\n", readl(mtk_dp->regs + 0x402c));
+
+	if (mtk_dp->driver_data && mtk_dp->driver_data->is_edp)
+		pr_info("mute = 0x%x\n", readl(mtk_dp->regs + 0x402c));
+	else
+		pr_info("mute = 0x%x\n", readl(mtk_dp->regs + 0x602c));
 }
 
 void mhal_DPTx_VideoMuteSW(struct mtk_dp *mtk_dp, bool bENABLE)

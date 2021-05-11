@@ -2296,6 +2296,9 @@ static int mtk_drm_dp_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, mtk_dp);
 
+	pm_runtime_enable(dev);
+	pm_runtime_get_sync(dev);
+
 	dev_err(&pdev->dev, "probe done\n");
 
 	return 0;

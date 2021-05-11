@@ -59,6 +59,7 @@
 
 	/* chosen */
 	chosen: chosen {
+		bootargs = "console=tty0 console=ttyS0,921600n1 root=/dev/ram vmalloc=400M slub_debug=OFZPU swiotlb=noforce firmware_class.path=/vendor/firmware page_owner=on loop.max_part=7 loglevel=8 earlycon=uart8250,mmio32,0x11001100, has_battery_removed=0 androidboot.boot_devices=bootdevice,soc/11230000.mmc,11230000.mmc androidboot.fstab_suffix=emmc bootopt=64S3,32N2,64N2 buildvariant=userdebug root=/dev/mmcblk0p30 androidboot.verifiedbootstate=orange androidboot.selinux=permissive androidboot.atm=disabled androidboot.meta_log_disable=0 nokaslr mtk_printk_ctrl.disable_uart=0 ddebug_query=\"file *mediatek* +p ; file *gpu* =_\" androidboot.serialno=0123456789ABCDEF androidboot.bootreason=usb gpt=1 initcall_debug=1 usb2jtag_mode=0";
 		kaslr-seed = <0 0>;
 	};
 
@@ -206,6 +207,12 @@
 	psci {
 		compatible = "arm,psci-1.0";
 		method = "smc";
+	};
+
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
 	};
 
 	cec: cec@10014000 {
@@ -2629,14 +2636,12 @@
 			status = "disabled";
 			compatible = "mediatek,mt8195-edp_tx";
 			reg = <0 0x1c500000 0 0x8000>;
-			power-domains = <&spm MT8195_POWER_DOMAIN_EPD_TX>;
 			interrupts = <GIC_SPI 676 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 
 		dp_tx: dp_tx@1c600000 {
 			compatible = "mediatek,mt8195-dp_tx";
 			reg = <0 0x1c600000 0 0x8000>;
-			power-domains = <&spm MT8195_POWER_DOMAIN_DP_TX>;
 			interrupts = <GIC_SPI 458 IRQ_TYPE_LEVEL_HIGH 0>;
 			status = "disabled";
 		};
