@@ -1273,7 +1273,10 @@ int qxl_modeset_init(struct qxl_device *qdev)
 void qxl_modeset_fini(struct qxl_device *qdev)
 {
 	if (qdev->dumb_shadow_bo) {
+<<<<<<< HEAD   (4c30e2 FROMGIT: HID: i2c-hid: Skip ELAN power-on command after rese)
 		qxl_bo_unpin(qdev->dumb_shadow_bo);
+=======
+>>>>>>> BRANCH (72bb63 Linux 5.10.36)
 		drm_gem_object_put(&qdev->dumb_shadow_bo->tbo.base);
 		qdev->dumb_shadow_bo = NULL;
 	}

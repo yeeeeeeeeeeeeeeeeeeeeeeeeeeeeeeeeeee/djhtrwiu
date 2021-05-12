@@ -66,7 +66,10 @@ struct dc_plane_state;
 struct common_irq_params {
 	struct amdgpu_device *adev;
 	enum dc_irq_source irq_src;
+<<<<<<< HEAD   (4c30e2 FROMGIT: HID: i2c-hid: Skip ELAN power-on command after rese)
 	atomic64_t previous_timestamp;
+=======
+>>>>>>> BRANCH (72bb63 Linux 5.10.36)
 };
 
 /**

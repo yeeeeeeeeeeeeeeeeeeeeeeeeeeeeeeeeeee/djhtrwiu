@@ -313,7 +313,11 @@ static ssize_t dp_link_settings_write(struct file *f, const char __user *buf,
 	prefer_link_settings.lane_count = param[0];
 	prefer_link_settings.link_rate = param[1];
 
+<<<<<<< HEAD   (4c30e2 FROMGIT: HID: i2c-hid: Skip ELAN power-on command after rese)
 	dp_retrain_link_dp_test(link, &prefer_link_settings, false);
+=======
+	dc_link_set_preferred_training_settings(dc, &prefer_link_settings, NULL, link, true);
+>>>>>>> BRANCH (72bb63 Linux 5.10.36)
 
 	kfree(wr_buf);
 	return size;

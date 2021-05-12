@@ -815,9 +815,14 @@ ast_cursor_plane_helper_atomic_update(struct drm_plane *plane,
 	u8 __iomem *sig;
 	const u8 *src;
 
+<<<<<<< HEAD   (4c30e2 FROMGIT: HID: i2c-hid: Skip ELAN power-on command after rese)
 	src = src_map.vaddr; /* TODO: Use mapping abstraction properly */
 	dst = dst_map.vaddr_iomem; /* TODO: Use mapping abstraction properly */
 	sig = dst + AST_HWC_SIZE; /* TODO: Use mapping abstraction properly */
+=======
+	offset_x = AST_MAX_HWC_WIDTH - fb->width;
+	offset_y = AST_MAX_HWC_HEIGHT - fb->height;
+>>>>>>> BRANCH (72bb63 Linux 5.10.36)
 
 	/*
 	 * Do data transfer to HW cursor BO. If a new cursor image was installed,

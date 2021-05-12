@@ -1540,6 +1540,7 @@ static int pmc_core_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	mutex_init(&pmcdev->lock);
+<<<<<<< HEAD   (4c30e2 FROMGIT: HID: i2c-hid: Skip ELAN power-on command after rese)
 
 	pmcdev->pmc_xram_read_bit = pmc_core_check_read_lock_bit(pmcdev);
 	pmc_core_get_low_power_modes(pmcdev);
@@ -1547,6 +1548,11 @@ static int pmc_core_probe(struct platform_device *pdev)
 
 	if (pmcdev->map == &tgl_reg_map)
 		pmc_core_get_tgl_lpm_reqs(pdev);
+=======
+	platform_set_drvdata(pdev, pmcdev);
+	pmcdev->pmc_xram_read_bit = pmc_core_check_read_lock_bit();
+	pmc_core_do_dmi_quirks(pmcdev);
+>>>>>>> BRANCH (72bb63 Linux 5.10.36)
 
 	/*
 	 * On TGL, due to a hardware limitation, the GBE LTR blocks PC10 when

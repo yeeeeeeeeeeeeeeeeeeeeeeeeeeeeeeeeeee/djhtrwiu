@@ -572,7 +572,13 @@ static void amdgpu_dm_irq_schedule_work(struct amdgpu_device *adev,
 		return;
 
 	list_for_each_entry (handler_data, handler_list, list) {
+<<<<<<< HEAD   (4c30e2 FROMGIT: HID: i2c-hid: Skip ELAN power-on command after rese)
 		if (queue_work(system_highpri_wq, &handler_data->work)) {
+=======
+		if (!queue_work(system_highpri_wq, &handler_data->work)) {
+			continue;
+		} else {
+>>>>>>> BRANCH (72bb63 Linux 5.10.36)
 			work_queued = true;
 			break;
 		}
