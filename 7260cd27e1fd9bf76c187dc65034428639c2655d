@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3dee57f_215e0fb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-05-12T22:37:31Z",
+      "side": 1,
+      "message": "that\u0027s not the only diff. we\u0027re also missing |fill_crypt_header|, and it\u0027s not super obvious whether that\u0027s critical to this patch or now",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "7260cd27e1fd9bf76c187dc65034428639c2655d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
