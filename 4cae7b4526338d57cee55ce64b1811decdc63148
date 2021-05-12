@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436ce844_ebfd6514",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1487074
+      },
+      "writtenOn": "2021-05-12T02:59:23Z",
+      "side": 1,
+      "message": "Oops..., this seems to be already merged in crrev.com/c/2879071.",
+      "revId": "4cae7b4526338d57cee55ce64b1811decdc63148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
