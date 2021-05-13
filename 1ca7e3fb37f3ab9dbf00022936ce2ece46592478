@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e6c8c7_c2dc55bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-05-13T22:27:57Z",
+      "side": 1,
+      "message": "Thanks for sharing, I was not able deep dive into it yest. due to too many patches that I had to release. I looked at the patch that you shared.\nIIUC correctly, the missing flag fill_crypt_header is being handled through frag flags for 4.4 (In Wen\u0027s patch).\nIn line 1508, I see that the flags RX_FLAG_IV_STRIPPED RX_FLAG_MMIC_STRIPPED are handled and in Wen\u0027s patch, basically in both upstream and this backport patches, the idea is to modify the set flags RX_FLAG_IV_STRIPPED RX_FLAG_MMIC_STRIPPED on certain conditions. And since similar to Upstream the flag setting are still adjusted,the change without fill_crypt_header flag seems harmless ...\nI will let you have a second look ...",
+      "parentUuid": "2b605949_9d33b423",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "1ca7e3fb37f3ab9dbf00022936ce2ece46592478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1d837044_9667953f",
