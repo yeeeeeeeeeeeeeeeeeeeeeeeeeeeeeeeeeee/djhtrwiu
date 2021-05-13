@@ -297,6 +297,13 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 			kfree(task);
 		}
 
+		pr_info("curr_task 0x%p curr_pa 0x%X task_end_pa 0x%X cmd_buf_size 0x%X irq_flag 0x%X\n",
+			curr_task,
+			curr_pa,
+			task_end_pa,
+			task->pkt->cmd_buf_size,
+			irq_flag);
+
 		if (curr_task)
 			break;
 	}
