@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "658f6277_3c2e3981",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-05-14T06:23:09Z",
+      "side": 1,
+      "message": "@Wen, can you reply to Brian\u0027s comment ...",
+      "parentUuid": "60e6c8c7_c2dc55bf",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "1ca7e3fb37f3ab9dbf00022936ce2ece46592478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1d837044_9667953f",
