@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fc063d_2eea6b9f",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/bps_hw/bps_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-18T10:32:04Z",
+      "side": 1,
+      "message": "There is no .remove?",
+      "revId": "917dd88b052f7a4c8fffe72a233193d41b4c399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176ea7c3_dc29a2c1",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/bps_hw/bps_soc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-05-18T10:32:04Z",
+      "side": 1,
+      "message": "maybe:\n  if (WARN(!soc_info))\n    return",
+      "revId": "917dd88b052f7a4c8fffe72a233193d41b4c399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
