@@ -16,6 +16,24 @@
       "message": "Hi Azhar,\nDoes Intel have an ETA regarding when this patch will be upstreamed?",
       "revId": "930bdcea3e532fb824e42a7eaf413cf3db74c920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3edaf4e8_32015f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177294
+      },
+      "writtenOn": "2021-05-20T13:45:19Z",
+      "side": 1,
+      "message": "Hi Prashant,\n\nThe patch is in internal review. Once done will post it for upstream review.\nETA to post to upstream 2 weeks from today. Also will need to have the corresponding ACPI ID change in coreboot. Working internally on that too.",
+      "parentUuid": "0520776a_62a43450",
+      "revId": "930bdcea3e532fb824e42a7eaf413cf3db74c920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
