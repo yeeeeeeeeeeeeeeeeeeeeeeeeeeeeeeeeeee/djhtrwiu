@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c3cb56_4d7c5188",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/bps_hw/bps_dev.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-05-21T10:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3fc063d_2eea6b9f",
+      "revId": "917dd88b052f7a4c8fffe72a233193d41b4c399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "176ea7c3_dc29a2c1",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-18T10:32:04Z",
       "side": 1,
       "message": "maybe:\n  if (WARN(!soc_info))\n    return",
+      "revId": "917dd88b052f7a4c8fffe72a233193d41b4c399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2094022a_c5ebdf94",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/bps_hw/bps_soc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2021-05-21T10:41:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "176ea7c3_dc29a2c1",
       "revId": "917dd88b052f7a4c8fffe72a233193d41b4c399d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
