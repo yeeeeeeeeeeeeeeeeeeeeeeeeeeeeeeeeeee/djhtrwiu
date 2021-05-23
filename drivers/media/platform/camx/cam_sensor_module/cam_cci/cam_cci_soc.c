@@ -344,7 +344,8 @@ void cam_cci_release_dt_info_resources(struct cci_device *new_cci_dev)
 {
 	int i, rc;
 
-	WARN(!new_cci_dev, "CCI device is NULL!\n");
+	if (WARN(!new_cci_dev, "CCI device is NULL!\n"))
+		return;
 
 	for (i = 0; i < MASTER_MAX; i++) {
 		if (new_cci_dev->write_wq[i])
