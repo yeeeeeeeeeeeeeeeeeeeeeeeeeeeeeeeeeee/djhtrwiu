@@ -247,7 +247,7 @@ void mtk_hdmi_clk_disable(struct mtk_hdmi *hdmi);
 void mtk_hdmi_AV_mute(struct mtk_hdmi *hdmi);
 void mtk_hdmi_AV_unmute(struct mtk_hdmi *hdmi);
 bool mtk_hdmi_tmds_over_340M(struct mtk_hdmi *hdmi);
-//extern void mtk_dpi_pattern_en(bool enable);
+extern void mtk_dpi_pattern_en(bool enable);
 struct mtk_hdmi_ddc *hdmi_ddc_ctx_from_mtk_hdmi(struct mtk_hdmi *hdmi);
 void mtk_hdmi_colorspace_setting(struct mtk_hdmi *hdmi);
 int mtk_hdmi_setup_h14b_vsif(struct mtk_hdmi *hdmi, struct drm_display_mode *mode);

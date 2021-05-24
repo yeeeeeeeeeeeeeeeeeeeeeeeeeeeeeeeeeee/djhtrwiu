@@ -1802,7 +1802,7 @@ enum HDMI_HPD_STATE mtk_hdmi_hpd_pord_status(struct mtk_hdmi *hdmi)
 	hpd_status = mtk_hdmi_read(hdmi, HPD_DDC_STATUS);
 	if ((hpd_status & (HPD_PIN_STA | PORD_PIN_STA)) == (HPD_PIN_STA | PORD_PIN_STA))
 		hpd = HDMI_PLUG_IN_AND_SINK_POWER_ON;
-	else if ((hpd_status & (HPD_PIN_STA | PORD_PIN_STA)) == HPD_PIN_STA)
+	else if ((hpd_status & (HPD_PIN_STA | PORD_PIN_STA)) == PORD_PIN_STA)
 		hpd = HDMI_PLUG_IN_ONLY;
 	else
 		hpd = HDMI_PLUG_OUT;
@@ -1999,8 +1999,9 @@ static enum drm_connector_status hdmi_conn_detect(struct drm_connector *conn,
 
 	if (hdmi->hpd == HDMI_PLUG_IN_AND_SINK_POWER_ON) {
 		HDMI_LOG("HPD High\n");
+	} else if (hdmi->hpd == HDMI_PLUG_IN_ONLY) {
+		HDMI_LOG("Plug In only\n");
 	} else {
-		/* Plug out or Plug in Only, clear all the edid info */
 		HDMI_LOG("HPD low\n");
 		vClearEdidInfo();
 		mtk_hdmi_update_hdmi_info_property(hdmi);
@@ -2025,7 +2026,7 @@ static enum drm_connector_status hdmi_conn_detect(struct drm_connector *conn,
 			; //not clear valid physical address
 	}
 
-	return (hdmi->hpd == HDMI_PLUG_IN_AND_SINK_POWER_ON) ?
+	return (hdmi->hpd != HDMI_PLUG_OUT) ?
 		connector_status_connected : connector_status_disconnected;
 }
 
