@@ -164,14 +164,14 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_main[] = {
 #else
 	DDP_COMPONENT_DSI0,
 #endif
-
 };
 
 static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] = {
 	DDP_COMPONENT_PSEUDO_OVL,
 	DDP_COMPONENT_ETHDR,
 	DDP_COMPONENT_MERGE5,
-	DDP_COMPONENT_DP_INTF1,
+	//DDP_COMPONENT_DP_INTF1,
+	DDP_COMPONENT_DPI1,
 };
 
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
@@ -233,6 +233,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	struct device *dma_dev;
 	int ret;
 
+	pr_notice("[huijuan] %s +++\n", __func__);
+
 	if (!iommu_present(&platform_bus_type))
 		return -EPROBE_DEFER;
 
@@ -262,6 +264,8 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	drm->mode_config.funcs = &mtk_drm_mode_config_funcs;
 	drm->mode_config.helper_private = &mtk_drm_mode_config_helpers;
 
+	pr_notice("[huijuan] %s will call component_bind_all\n");
+
 	ret = component_bind_all(drm->dev, drm);
 	if (ret)
 		goto put_mutex_dev;
@@ -271,6 +275,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	 * and each statically assigned to a crtc:
 	 * OVL0 -> COLOR0 -> AAL -> OD -> RDMA0 -> UFOE -> DSI0 ...
 	 */
+	pr_notice("[huijuan] %s will call mtk_drm_crtc_create\n");
 	ret = mtk_drm_crtc_create(drm, private->data->main_path,
 				  private->data->main_len);
 	if (ret < 0)
@@ -321,6 +326,7 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 
 	drm_kms_helper_poll_init(drm);
 	drm_mode_config_reset(drm);
+	pr_notice("[huijuan] %s ---\n", __func__);
 
 	return 0;
 
@@ -405,12 +411,15 @@ static int mtk_drm_bind(struct device *dev)
 	struct drm_device *drm;
 	int ret;
 
+	pr_notice("[huijuan] %s +++\n", __func__);
+
 	drm = drm_dev_alloc(&mtk_drm_driver, dev);
 	if (IS_ERR(drm))
 		return PTR_ERR(drm);
 
 	drm->dev_private = private;
 	private->drm = drm;
+	pr_notice("[huijuan] %s will call mtk_drm_kms_init\n");
 
 	ret = mtk_drm_kms_init(drm);
 	if (ret < 0)
@@ -421,6 +430,7 @@ static int mtk_drm_bind(struct device *dev)
 		goto err_deinit;
 
 	drm_fbdev_generic_setup(drm, 32);
+	pr_notice("[huijuan] %s ---\n", __func__);
 
 	return 0;
 
@@ -513,6 +523,8 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	{ .compatible = "mediatek,mt8173-dpi",
 	  .data = (void *)MTK_DPI },
 	{ .compatible = "mediatek,mt8183-dpi",
+	  .data = (void *)MTK_DPI },
+	{ .compatible = "mediatek,mt8195-dpi",
 	  .data = (void *)MTK_DPI },
 #endif
 	{ .compatible = "mediatek,mt2701-disp-mutex",

@@ -540,7 +540,7 @@ void mtk_merge_disable_vblank(struct device *dev)
 static int mtk_disp_merge_bind(struct device *dev, struct device *master,
 			       void *data)
 {
-	pr_info("%s\n", __func__);
+	pr_notice("%s\n", __func__);
 
 	return 0;
 }

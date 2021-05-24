@@ -15,6 +15,7 @@
 #include "mtk_hdmi.h"
 #include "mtk_hdmi_regs.h"
 #include "mtk_hdmi_hdr.h"
+#include "mtk_hdmi_debug.h"
 
 unsigned char mtk_hdmi_debug_log = 1;
 
@@ -496,18 +497,27 @@ static unsigned int set_abist_pattern(
 
 void set_dpi_pattern(struct mtk_hdmi *hdmi, char *str_p)
 {
-	const struct drm_encoder_helper_funcs *funcs;
-	struct drm_bridge *bridge;
-	struct drm_encoder *dpi_encoder;
 	struct drm_display_mode *mode;
 	unsigned int OnOff, mode_num;
 	int ret;
+	struct device_node *dpi_node;
+	struct drm_bridge *hdmi_bridge = &hdmi->bridge;
+	struct drm_bridge *dpi_bridge;
+
+	dpi_node = of_find_compatible_node(NULL, NULL, "mediatek,mt8195-dpi");
+	if (dpi_node == NULL) {
+		HDMI_DEBUG_LOG("cannot find dpi node\n");
+		return;
+	}
+	HDMI_DEBUG_LOG("dpi_node.name=%s, dpi_node.full_name=%s\n",
+		dpi_node->name, dpi_node->full_name);
+	dpi_bridge = of_drm_find_bridge(dpi_node);
+	if (dpi_bridge == NULL) {
+		HDMI_DEBUG_LOG("cannot find dpi bridge\n");
+		return;
+	}
 
 	ret = sscanf(str_p, "0x%x/0x%x", &OnOff, &mode_num);
-
-	bridge = &hdmi->bridge;
-	dpi_encoder = bridge->encoder;
-	funcs = dpi_encoder->helper_private;
 
 	switch (mode_num) {
 	case 0x2:
@@ -552,24 +562,25 @@ void set_dpi_pattern(struct mtk_hdmi *hdmi, char *str_p)
 	}
 
 	if (hdmi->enabled == true)
-		drm_bridge_chain_disable(&hdmi->bridge);
+		hdmi_bridge->funcs->disable(&hdmi->bridge);
 	if (hdmi->powered == true)
-		drm_bridge_chain_post_disable(&hdmi->bridge);
+		hdmi_bridge->funcs->post_disable(&hdmi->bridge);
 
 	msleep(50);
 
-	funcs->mode_set(dpi_encoder, NULL, mode);
-	drm_bridge_chain_mode_set(bridge, NULL, mode);
+	dpi_bridge->funcs->mode_set(dpi_bridge, NULL, mode);
+	hdmi_bridge->funcs->mode_set(hdmi_bridge, NULL, mode);
 
-	drm_bridge_chain_pre_enable(bridge);
-	funcs->enable(dpi_encoder);
-/*
- *	if (OnOff != 0)
- *		mtk_dpi_pattern_en(true);
- *	else
- *		mtk_dpi_pattern_en(false);
- */
-	drm_bridge_chain_enable(bridge);
+	hdmi_bridge->funcs->pre_enable(hdmi_bridge);
+	dpi_bridge->funcs->enable(dpi_bridge);
+
+	if (OnOff != 0)
+		mtk_dpi_pattern_en(true);
+	else
+		mtk_dpi_pattern_en(false);
+
+	hdmi_bridge->funcs->enable(hdmi_bridge);
+
 	mtk_hdmi_mask(hdmi, TOP_CFG00, (0x0 << 31), ABIST_ENABLE);
 }
 
@@ -653,9 +664,9 @@ static void process_dbg_cmd(char *opt)
 		pm_runtime_enable(hdmi->dev);
 		mtk_hdmi_enable_disable(hdmi, true);
 	} else if (strncmp(opt, "color_bar_on", 12) == 0)
-		; //mtk_dpi_pattern_en(true);
+		mtk_dpi_pattern_en(true);
 	else if (strncmp(opt, "color_bar_off", 13) == 0)
-		; //mtk_dpi_pattern_en(false);
+		mtk_dpi_pattern_en(false);
 	else if (strncmp(opt, "power_clock_on", 14) == 0)
 		mtk_hdmi_power_clock_enable(hdmi, true);
 	else if (strncmp(opt, "power_clock_off", 15) == 0)

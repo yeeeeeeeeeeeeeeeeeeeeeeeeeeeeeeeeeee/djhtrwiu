@@ -22,14 +22,6 @@
 	#address-cells = <2>;
 	#size-cells = <2>;
 
-	disp_dpi1: disp_dpi1@1c112000 {
-		compatible = "mediatek,mt8195-dpi";
-		reg = <0 0x1c112000 0 0x1000>;
-		interrupts = <GIC_SPI 512 IRQ_TYPE_LEVEL_HIGH>;
-		clock-names = "pixel", "engine";
-		status = "disabled";
-	};
-
 	hdmi0: hdmi@1c300000 {
 		compatible = "mediatek,mt8195-hdmi";
 		reg = <0 0x1c300000 0 0x1000>;
@@ -2797,6 +2789,18 @@
 			clock-names = "merge5","merge5_async";
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
 			mediatek,gce-client-reg = <&gce1 SUBSYS_1c11XXXX 0x0000 0x1000>;
+		};
+
+		disp_dpi1: disp_dpi1@1c112000 {
+			compatible = "mediatek,mt8195-dpi";
+			reg = <0 0x1c112000 0 0x1000>;
+			mediatek,vdosys1-dpi = <&vdosys1 0x0>;
+			interrupts = <GIC_SPI 512 IRQ_TYPE_LEVEL_HIGH 0>;
+			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
+			clocks = <&vdosys1 CLK_VDO1_DPI1>,
+				 <&vdosys1 CLK_VDO1_DPI1_MM>;
+			clock-names = "pixel", "engine";
+			status = "disabled";
 		};
 
 		dp_intf1: dp_intf1@1c113000 {
