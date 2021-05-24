@@ -16,6 +16,24 @@
       "message": "Has this been reverted upstream?",
       "revId": "10403bc07de84e23dbb70d446fe9d3cb2eb54ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdef2448_5267d464",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2021-05-24T21:09:19Z",
+      "side": 1,
+      "message": "No, this would be a temporary CrOS specific revert until media driver supports softpin.",
+      "parentUuid": "c21cd57b_28d09bd4",
+      "revId": "10403bc07de84e23dbb70d446fe9d3cb2eb54ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
