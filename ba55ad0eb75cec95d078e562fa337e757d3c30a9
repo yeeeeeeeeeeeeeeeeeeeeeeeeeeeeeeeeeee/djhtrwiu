@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d49aef_de73d656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2021-05-25T18:58:39Z",
+      "side": 1,
+      "message": "A clean cherry pick from the 4.19 branch.",
+      "revId": "ba55ad0eb75cec95d078e562fa337e757d3c30a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
