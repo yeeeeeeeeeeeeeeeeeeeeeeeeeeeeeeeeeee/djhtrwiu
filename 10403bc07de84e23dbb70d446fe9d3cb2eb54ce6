@@ -52,6 +52,24 @@
       "parentUuid": "fdef2448_5267d464",
       "revId": "10403bc07de84e23dbb70d446fe9d3cb2eb54ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7d6156_78227d13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2021-05-25T18:09:16Z",
+      "side": 1,
+      "message": "It landed recently in upstream main, slated for 21.2 Q2 release.\nhttps://github.com/intel/media-driver/commit/144020c37770083974bedf59902b70b8f444c799\nIt\u0027s quite a large change so not recommended to backport.\n\nAdded CHROMIUM tag, details in commit msg and bug to track revert.",
+      "parentUuid": "a806122a_9dfd97ec",
+      "revId": "10403bc07de84e23dbb70d446fe9d3cb2eb54ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
