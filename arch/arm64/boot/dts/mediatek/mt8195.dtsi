@@ -2984,6 +2984,18 @@
 		clock-names = "ddc-i2c";
 	};
 
+	reserved_memory: reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		adsp_mem_reserved: adsp_mem_region {
+			compatible = "mediatek,adsp-reserved-memory";
+			no-map;
+			reg = <0 0x60000000 0 0x1000000>;
+		};
+	};
+
 	sound: mt8195-sound {
 		compatible = "mediatek,mt8195_mt6359_rt1019_rt5682";
 		mediatek,platform = <&afe>;
@@ -3135,6 +3147,43 @@
 			polling-delay = <0>; /* milliseconds */
 			polling-delay-passive = <0>; /* milliseconds */
 			thermal-sensors = <&lvts 17>;
+		};
+	};
+
+	adsp: adsp@10803000 {
+		compatible = "mediatek,mt8195-audio_dsp";
+		reg = <0 0x10803000 0 0x1000>,
+		      <0 0x10840000 0 0x40000>,
+		      <0 0x10816000 0 0x1000>,
+		      <0 0x10817000 0 0x1000>,
+			  <0 0x10818000 0 0x1000>;
+		reg-names = "cfg", "sram", "mbox0", "mbox1", "mbox2";
+		interrupts = <GIC_SPI 694 IRQ_TYPE_LEVEL_HIGH 0>,
+			     <GIC_SPI 702 IRQ_TYPE_LEVEL_HIGH 0>,
+			     <GIC_SPI 703 IRQ_TYPE_LEVEL_HIGH 0>,
+			     <GIC_SPI 704 IRQ_TYPE_LEVEL_HIGH 0>;
+		interrupt-names = "wdt", "mbox0", "mbox1", "mbox2";
+		clocks = <&topckgen CLK_TOP_DSP_SEL>,
+			 <&clk26m>,
+			 <&topckgen CLK_TOP_AUDIO_LOCAL_BUS_SEL>,
+			 <&topckgen CLK_TOP_MAINPLL_D7_D2>,
+			 <&scp_adsp CLK_SCP_ADSP_AUDIODSP>,
+			 <&topckgen CLK_TOP_AUDIO_H_SEL>;
+		clock-names = "dsp_sel",
+			 "clk26m_ck",
+			 "audio_local_bus",
+			 "mainpll_d7_d2",
+			 "scp_adsp_audiodsp",
+			 "audio_h_sel";
+		memory-region = <&adsp_mem_reserved>;
+		power-domains = <&spm MT8195_POWER_DOMAIN_ADSP>;
+		#mbox-cells = <1>;
+		mboxes = <&adsp 0>, <&adsp 1>, <&adsp 2>;
+		status = "disabled";
+
+		sound {
+			mediatek,dptx-codec = <&dp_tx>;
+			mediatek,platform = <&afe>;
 		};
 	};
 
