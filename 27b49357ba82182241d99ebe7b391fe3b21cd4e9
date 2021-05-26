@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3100eb_718da133",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-26T21:28:10Z",
+      "side": 1,
+      "message": "* Upstream landed as: git log --oneline e71d2b957ee4^..e71d2b957ee4\n* We already have CL:2586090: FROMGIT: net: ipa: reverse logic on escape buffer use\n* We don\u0027t need the v4.5 stuff for sc7180, but keeping IPA matching upstream makes it easier / safer to pick bugfixes that we _do_ need.\n",
+      "revId": "27b49357ba82182241d99ebe7b391fe3b21cd4e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
