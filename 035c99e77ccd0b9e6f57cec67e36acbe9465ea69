@@ -46,6 +46,30 @@
       },
       "revId": "035c99e77ccd0b9e6f57cec67e36acbe9465ea69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5e2308_abbed21f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-05-27T06:45:44Z",
+      "side": 1,
+      "message": "Cool. Would be good to show `tast run $DUT platform.PerfETM` in the test line too. Also, can that test be made critical?",
+      "parentUuid": "7255d3ec_f9360d05",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "035c99e77ccd0b9e6f57cec67e36acbe9465ea69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
