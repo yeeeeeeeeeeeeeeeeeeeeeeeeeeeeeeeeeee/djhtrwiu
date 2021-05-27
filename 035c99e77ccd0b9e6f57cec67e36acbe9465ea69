@@ -22,6 +22,30 @@
       },
       "revId": "035c99e77ccd0b9e6f57cec67e36acbe9465ea69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7255d3ec_f9360d05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-05-27T06:35:56Z",
+      "side": 1,
+      "message": "Yes, https://tastboard.corp.google.com/test/platform.PerfETM.\nThe test was recently added to CQ. So all patches will be verified.",
+      "parentUuid": "50cc2456_81b9b253",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "035c99e77ccd0b9e6f57cec67e36acbe9465ea69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
