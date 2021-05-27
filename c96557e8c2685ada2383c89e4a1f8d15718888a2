@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46721a3_9529ec69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-05-27T17:13:39Z",
+      "side": 1,
+      "message": "This was part 2 of a 2-patch series, but it looks like it was applied without patch #1 so it\u0027s effectively a singleton fix.\n\nhttps://lore.kernel.org/linux-arm-kernel/011321608e06db0a2797d3a0418b81c75438c571.1601292571.git.saiprakash.ranjan@codeaurora.org/\n\nLooks good to take.",
+      "revId": "c96557e8c2685ada2383c89e4a1f8d15718888a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
