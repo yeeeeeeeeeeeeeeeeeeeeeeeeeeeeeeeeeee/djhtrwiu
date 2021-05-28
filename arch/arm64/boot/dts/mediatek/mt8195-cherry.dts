@@ -41,13 +41,6 @@
 		reg = <0 0x40000000 0 0x80000000>;
 	};
 
-	rt1015p {
-		pinctrl-names = "default";
-		pinctrl-0 = <&rt1019p_pins_default>;
-		compatible = "realtek,rt1019p";
-		sdb-gpios = <&pio 100 GPIO_ACTIVE_HIGH>;
-	};
-
 	usb_p0_vbus: regulator@2 {
 		compatible = "regulator-fixed";
 		regulator-name = "vbus0";
@@ -258,6 +251,7 @@
 };
 
 &sound {
+	compatible = "mediatek,mt8195_mt6359_rt1011_rt5682";
 	pinctrl-names = "default";
 	pinctrl-0 = <&aud_pins_default>;
 	status = "okay";
@@ -697,10 +691,11 @@
 		};
 	};
 
-	rt1019p_pins_default: rt1019p_pins {
-		pins {
-			pinmux = <PINMUX_GPIO100__FUNC_GPIO100>;
-			output-low;
+	rt1011_pins_default: rt1011default {
+		pins_spk {
+			pinmux = <PINMUX_GPIO94__FUNC_GPIO94>,
+			     <PINMUX_GPIO100__FUNC_GPIO100>;
+			output-high;
 		};
 	};
 
@@ -823,7 +818,19 @@
                interrupts = <89 IRQ_TYPE_EDGE_BOTH>;
                realtek,jd-src = <1>;
                realtek,btndet-delay = <16>;
-       };
+    };
+
+	rt1011@38 {
+		compatible = "realtek,rt1011";
+		reg = <0x38>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&rt1011_pins_default>;
+	};
+
+	rt1011@39 {
+		compatible = "realtek,rt1011";
+		reg = <0x39>;
+	};
 };
 
 &i2c3 {
