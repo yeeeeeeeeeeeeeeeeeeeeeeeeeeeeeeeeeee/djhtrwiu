@@ -1765,7 +1765,9 @@ struct v4l2_vp8_entropy_coder_state {
 #define V4L2_VP8_FRAME_IS_KEY_FRAME(hdr) \
 	(!!((hdr)->flags & V4L2_VP8_FRAME_FLAG_KEY_FRAME))
 
-#define V4L2_CID_STATELESS_VP8_FRAME (V4L2_CID_CODEC_STATELESS_BASE + 200)
+/* XXX Hack this to match old staging VP8 stateless API */
+#define V4L2_CID_STATELESS_VP8_FRAME (V4L2_CID_CODEC_BASE + 2000)
+
 /**
  * struct v4l2_vp8_frame - VP8 frame parameters
  *

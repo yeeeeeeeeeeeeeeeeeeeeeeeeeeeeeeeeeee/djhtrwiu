@@ -1804,7 +1804,8 @@ enum v4l2_ctrl_type {
 
 	V4L2_CTRL_TYPE_FWHT_PARAMS	    = 0x0220,
 
-	V4L2_CTRL_TYPE_VP8_FRAME            = 0x0240,
+	/* XXX Hack this to match old staging VP8 stateless API */
+	V4L2_CTRL_TYPE_VP8_FRAME            = 0x301,
 };
 
 /*  Used in the VIDIOC_QUERYCTRL ioctl for querying controls */
