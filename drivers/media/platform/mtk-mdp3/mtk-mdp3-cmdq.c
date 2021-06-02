@@ -389,9 +389,11 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	if (cb_param->mdp_ctx)
 		mdp_m2m_job_finish(cb_param->mdp_ctx);
 #ifdef MDP_DEBUG
-	if (data.sta == CMDQ_CB_ERROR) {
+	//if (data.sta == CMDQ_CB_ERROR) {
+	{
 		struct mdp_func_struct *p_func = mdp_get_func();
 
+		printk("moudy debug after flush \n");
 		p_func->mdp_dump_mmsys_config();
 		mdp_dump_info(~0, 1);
 	}
@@ -551,7 +553,13 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		cb_param->comps = comps;
 		cb_param->num_comps = param->config->num_components;
 		cb_param->mdp_ctx = param->mdp_ctx;
+printk("moudy debug before flush \n");
+{
+	struct mdp_func_struct *p_func = mdp_get_func();
 
+			p_func->mdp_dump_mmsys_config();
+			mdp_dump_info(~0, 1);
+}
 		cmdq_pkt_finalize(cmd.pkt);
 		ret = cmdq_pkt_flush_async(cmd.pkt,
 					   mdp_handle_cmdq_callback,

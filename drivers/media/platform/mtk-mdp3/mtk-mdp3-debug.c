@@ -21,6 +21,8 @@
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-debug.h"
 #include "mtk-mdp3-regs.h"
+#include "mdp_reg_rsz.h"
+#include "mdp_reg_wrot.h"
 
 struct mdp_module_base_va {
 	void __iomem *MDP_RDMA0;
@@ -506,6 +508,8 @@ static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 		value[15] & 0xFFF, (value[15] >> 16) & 0xFFF);
 
 	mdp_err("RDMA grep:%d => suggest to ask SMI help:%d\n", grep, grep);
+
+	printk("moudy debug RDMA offset %x, %x ,%x \n", MDP_REG_GET32(base + 0x118), MDP_REG_GET32(base + 0x120), MDP_REG_GET32(base + 0x128));
 }
 
 static void mdp_dump_rot_common(void __iomem *base, const char *label)
@@ -651,6 +655,9 @@ static void mdp_dump_rot_common(void __iomem *base, const char *label)
 		value[43], value[44]);
 	mdp_err("VIDO_SOFT_RST: 0x%08x, VIDO_SOFT_RST_STAT: 0x%08x\n",
 		value[45], value[46]);
+	printk("moudy debug WROT (%x, %x, %x), (%x, %x, %x), buff %x \n",
+	  MDP_REG_GET32(base + VIDO_OFST_ADDR), MDP_REG_GET32(base + VIDO_OFST_ADDR_C), MDP_REG_GET32(base + VIDO_OFST_ADDR_V),
+	  MDP_REG_GET32(base + VIDO_IN_SIZE), MDP_REG_GET32(base + VIDO_TAR_SIZE), MDP_REG_GET32(base + VIDO_CROP_OFST), MDP_REG_GET32(base + VIDO_MAIN_BUF_SIZE));
 }
 
 static void mdp_dump_color_common(void __iomem *base, const char *label)
@@ -821,6 +828,13 @@ static void mdp_dump_rsz(void __iomem *base, const char *label)
 	mdp_err("RSZ inRdy,inRsq,outRdy,outRsq: %d,%d,%d,%d (%s)\n",
 		request[3], request[2], request[1], request[0],
 		mdp_get_rsz_state(state));
+
+
+	printk("moudy debug RSZ size %x, (%d, %d, %d, %d), (%d, %d), %x\n", MDP_REG_GET32(base + PRZ_INPUT_IMAGE),
+		MDP_REG_GET32(base + PRZ_LUMA_HORIZONTAL_INTEGER_OFFSET), MDP_REG_GET32(base + PRZ_LUMA_HORIZONTAL_SUBPIXEL_OFFSET),
+		MDP_REG_GET32(base + PRZ_LUMA_VERTICAL_INTEGER_OFFSET), MDP_REG_GET32(base + PRZ_LUMA_VERTICAL_SUBPIXEL_OFFSET),
+		MDP_REG_GET32(base + PRZ_CHROMA_HORIZONTAL_INTEGER_OFFSET), MDP_REG_GET32(base + PRZ_CHROMA_HORIZONTAL_SUBPIXEL_OFFSET),
+		MDP_REG_GET32(base + PRZ_OUTPUT_IMAGE));
 }
 
 static void mdp_dump_tdshp(void __iomem *base, const char *label)

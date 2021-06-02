@@ -165,6 +165,7 @@ static int config_rdma_subfrm(struct mdp_comp_ctx *ctx,
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_RDMA_MF_OFFSET_1,
 		     subfrm->clip_ofst, 0x003F001F);
 
+	printk("moudy debug RDMA subframe %d. (%x, %x, %x), %x, %x, %x \n", index, subfrm->offset[0], subfrm->offset[1], subfrm->offset[2], subfrm->src, subfrm->clip, subfrm->clip_ofst);
 #if RDMA_UPSAMPLE_REPEAT_ONLY
 	if ((csf->in.right - csf->in.left + 1) > 320)
 		MM_REG_WRITE(cmd, subsys_id, base, MDP_RDMA_RESV_DUMMY_0,
@@ -279,6 +280,11 @@ static int config_rsz_subfrm(struct mdp_comp_ctx *ctx,
 
 	MM_REG_WRITE(cmd, subsys_id, base, PRZ_OUTPUT_IMAGE, subfrm->clip,
 		     0xFFFFFFFF);
+		  printk("moudy debug subsys %d, base %x \n", subsys_id, base);
+	printk("moudy debug RSZ subframe %d. (%x), %d, %d, %d, %d, (%d, %d), %x\n", index, subfrm->src,
+		csf->luma.left, csf->luma.left_subpix, csf->luma.top, csf->luma.top_subpix,
+		csf->chroma.left, csf->chroma.left_subpix,
+		subfrm->clip);
 
 	return 0;
 }
@@ -404,6 +410,8 @@ static int config_wrot_subfrm(struct mdp_comp_ctx *ctx,
 		     0x1FFF1FFF);
 	MM_REG_WRITE(cmd, subsys_id, base, VIDO_CROP_OFST, subfrm->clip_ofst,
 		     0x1FFF1FFF);
+
+	printk("moudy debug WROT subframe %d. (%x, %x, %x), %x, %x, %x \n", index, subfrm->offset[0], subfrm->offset[1], subfrm->offset[2], subfrm->src, subfrm->clip, subfrm->clip_ofst);
 
 	MM_REG_WRITE(cmd, subsys_id, base, VIDO_MAIN_BUF_SIZE,
 		     subfrm->main_buf, 0x1FFF7F00);
@@ -580,6 +588,7 @@ static int config_ccorr_subfrm(struct mdp_comp_ctx *ctx,
 	vsize = csf->in.bottom - csf->in.top + 1;
 	MM_REG_WRITE(cmd, subsys_id, base, MDP_CCORR_SIZE,
 		     (hsize << 16) + (vsize <<  0), 0x1FFF1FFF);
+	printk("moudy debug CCOIRR subframe %d. (%d, %d)\n", index, hsize, vsize);
 	return 0;
 }
 
