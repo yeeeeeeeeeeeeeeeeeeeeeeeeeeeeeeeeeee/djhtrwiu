@@ -24,3 +24,5 @@ config
 mt8195.dtsi
 mt8195-cherry.dtsi
 cherry TOT
+
+Do-NOT-SUBMIT: mt8195 apusys ToT
