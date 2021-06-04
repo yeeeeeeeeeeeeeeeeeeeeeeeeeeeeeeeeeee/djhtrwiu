@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b736e02a_68f163b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-06-04T07:46:43Z",
+      "side": 1,
+      "message": "This looks like a valid fix, and not just a hack.\n\nI suggest just squashing this into https://crrev.com/c/2913337",
+      "revId": "dfcfa914ce6841ada58189aff17ff62e20dd2991",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
