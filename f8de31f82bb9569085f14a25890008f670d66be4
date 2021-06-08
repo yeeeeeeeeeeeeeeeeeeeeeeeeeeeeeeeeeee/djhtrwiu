@@ -16,6 +16,23 @@
       "message": "* Patch 4/26 of the series https://lists.linaro.org/pipermail/coresight/2020-October/005059.html.\n* We need this patch to apply \"f5bd52 coresight: etm4x: Convert all register accesses\" cleanly.",
       "revId": "f8de31f82bb9569085f14a25890008f670d66be4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32dd37d9_c03127e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-08T18:48:47Z",
+      "side": 1,
+      "message": "* As you said, this was part of a 26-part series originally, but that series didn\u0027t really land all together. The first 5 (all of which are here) landed together. You can see that they were dropped in v4 of the series and v4-patch1 is the same title as v3-patch6.\n* No obvious missing dependencies. The patch (\"coresight: etm4x: Skip setting LPOVERRIDE bit for qcom, skip-power-up\") landed soon before this one, but we already got it in CL:2930673 and it\u0027s unrelated anyway.\n* Looks fine to merge, especially if they help with taking future patches.\n",
+      "revId": "f8de31f82bb9569085f14a25890008f670d66be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
