@@ -16,6 +16,23 @@
       "message": "* Patch 12/28 of the series \"coresight: etm4x: Support for system instructions\".\n* We need the patch series to apply future ETM patches cleanly.",
       "revId": "f410df1254080e1a9f370e4da439ededfe3edb76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e90101_0756cc26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-08T18:50:01Z",
+      "side": 1,
+      "message": "* Patch 12 of a 28-part series posted to lists.\n* We\u0027ve already landed 1-5; 6+ are in this series and in order.\n* No obvious missing dependencies.\n* I don\u0027t think we have a burning need for this series, but if it makes future patches that we care about easier to pick then it should be fine.\n",
+      "revId": "f410df1254080e1a9f370e4da439ededfe3edb76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
