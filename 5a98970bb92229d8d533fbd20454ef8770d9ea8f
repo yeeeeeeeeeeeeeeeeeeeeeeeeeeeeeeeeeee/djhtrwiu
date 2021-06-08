@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc761218_6ce82b3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440403
+      },
+      "writtenOn": "2021-06-08T09:30:08Z",
+      "side": 1,
+      "message": "The patch looks good as it\u0027s already merged here: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2936783/-1..1/drivers/misc/mei/interrupt.c\n",
+      "revId": "5a98970bb92229d8d533fbd20454ef8770d9ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
