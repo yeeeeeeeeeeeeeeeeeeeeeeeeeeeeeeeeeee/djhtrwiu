@@ -74,9 +74,11 @@ static const struct snd_soc_dapm_widget mtk_dai_pcm_widgets[] = {
 	SND_SOC_DAPM_MIXER("I002", SND_SOC_NOPM, 0, 0, NULL, 0),
 	SND_SOC_DAPM_MIXER("I003", SND_SOC_NOPM, 0, 0, NULL, 0),
 	SND_SOC_DAPM_MIXER("O000", SND_SOC_NOPM, 0, 0,
-		mtk_dai_pcm_o000_mix, ARRAY_SIZE(mtk_dai_pcm_o000_mix)),
+			   mtk_dai_pcm_o000_mix,
+			   ARRAY_SIZE(mtk_dai_pcm_o000_mix)),
 	SND_SOC_DAPM_MIXER("O001", SND_SOC_NOPM, 0, 0,
-		mtk_dai_pcm_o001_mix, ARRAY_SIZE(mtk_dai_pcm_o001_mix)),
+			   mtk_dai_pcm_o001_mix,
+			   ARRAY_SIZE(mtk_dai_pcm_o001_mix)),
 
 	SND_SOC_DAPM_INPUT("PCM1_INPUT"),
 	SND_SOC_DAPM_OUTPUT("PCM1_OUTPUT"),
@@ -102,17 +104,17 @@ static const struct snd_soc_dapm_route mtk_dai_pcm_routes[] = {
 static void mtk_dai_pcm_enable(struct mtk_base_afe *afe)
 {
 	regmap_update_bits(afe->regmap, PCM_INTF_CON1,
-		PCM_INTF_CON1_PCM_EN, PCM_INTF_CON1_PCM_EN);
+			   PCM_INTF_CON1_PCM_EN, PCM_INTF_CON1_PCM_EN);
 }
 
 static void mtk_dai_pcm_disable(struct mtk_base_afe *afe)
 {
 	regmap_update_bits(afe->regmap, PCM_INTF_CON1,
-		PCM_INTF_CON1_PCM_EN, 0x0);
+			   PCM_INTF_CON1_PCM_EN, 0x0);
 }
 
 static int mtk_dai_pcm_configure(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+				 struct snd_soc_dai *dai)
 {
 	struct snd_pcm_runtime * const runtime = substream->runtime;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
@@ -206,15 +208,13 @@ static int mtk_dai_pcm_configure(struct snd_pcm_substream *substream,
 
 /* dai ops */
 static int mtk_dai_pcm_startup(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+			       struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 
 	if (dai->component->active)
 		return 0;
-
-	mt8195_afe_enable_main_clock(afe);
 
 	mt8195_afe_enable_clk(afe, afe_priv->clk[MT8195_CLK_AUD_ASRC11]);
 	mt8195_afe_enable_clk(afe, afe_priv->clk[MT8195_CLK_AUD_ASRC12]);
@@ -224,7 +224,7 @@ static int mtk_dai_pcm_startup(struct snd_pcm_substream *substream,
 }
 
 static void mtk_dai_pcm_shutdown(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+				 struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
@@ -237,21 +237,16 @@ static void mtk_dai_pcm_shutdown(struct snd_pcm_substream *substream,
 	mt8195_afe_disable_clk(afe, afe_priv->clk[MT8195_CLK_AUD_PCMIF]);
 	mt8195_afe_disable_clk(afe, afe_priv->clk[MT8195_CLK_AUD_ASRC12]);
 	mt8195_afe_disable_clk(afe, afe_priv->clk[MT8195_CLK_AUD_ASRC11]);
-
-	mt8195_afe_disable_main_clock(afe);
 }
 
 static int mtk_dai_pcm_prepare(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+			       struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	int ret = 0;
 
-	/*if (dai->playback_active && dai->capture_active)
-		return 0;*/
-
 	if (snd_soc_dai_stream_active(dai, SNDRV_PCM_STREAM_PLAYBACK) &&
-		snd_soc_dai_stream_active(dai, SNDRV_PCM_STREAM_CAPTURE))
+	    snd_soc_dai_stream_active(dai, SNDRV_PCM_STREAM_CAPTURE))
 		return 0;
 
 	ret = mtk_dai_pcm_configure(substream, dai);
@@ -364,7 +359,7 @@ static int init_pcmif_priv_data(struct mtk_base_afe *afe)
 	struct mtk_dai_pcmif_priv *pcmif_priv;
 
 	pcmif_priv = devm_kzalloc(afe->dev, sizeof(struct mtk_dai_pcmif_priv),
-				 GFP_KERNEL);
+				  GFP_KERNEL);
 	if (!pcmif_priv)
 		return -ENOMEM;
 

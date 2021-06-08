@@ -64,7 +64,7 @@ struct mtk_dai_adda_priv {
 };
 
 static unsigned int afe_adda_dl_rate_transform(struct mtk_base_afe *afe,
-	unsigned int rate)
+					       unsigned int rate)
 {
 	switch (rate) {
 	case 8000:
@@ -97,7 +97,7 @@ static unsigned int afe_adda_dl_rate_transform(struct mtk_base_afe *afe,
 }
 
 static unsigned int afe_adda_ul_rate_transform(struct mtk_base_afe *afe,
-	unsigned int rate)
+					       unsigned int rate)
 {
 	switch (rate) {
 	case 8000:
@@ -190,14 +190,14 @@ static int mt8195_adda_mtkaif_init(struct mtk_base_afe *afe)
 }
 
 static int mtk_adda_mtkaif_cfg_event(struct snd_soc_dapm_widget *w,
-				  struct snd_kcontrol *kcontrol,
-				  int event)
+				     struct snd_kcontrol *kcontrol,
+				     int event)
 {
 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
 
 	dev_dbg(afe->dev, "%s(), name %s, event 0x%x\n",
-		 __func__, w->name, event);
+		__func__, w->name, event);
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
@@ -218,7 +218,7 @@ static int mtk_adda_dl_event(struct snd_soc_dapm_widget *w,
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
 
 	dev_dbg(afe->dev, "%s(), name %s, event 0x%x\n",
-		 __func__, w->name, event);
+		__func__, w->name, event);
 
 	switch (event) {
 	case SND_SOC_DAPM_POST_PMD:
@@ -260,10 +260,9 @@ static void mtk_adda_ul_mictype(struct mtk_base_afe *afe, int adda, bool dmic)
 	regmap_update_bits(afe->regmap, reg, mask, val);
 }
 
-
 static int mtk_adda_ul_event(struct snd_soc_dapm_widget *w,
-				  struct snd_kcontrol *kcontrol,
-				  int event)
+			     struct snd_kcontrol *kcontrol,
+			     int event)
 {
 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
@@ -271,7 +270,7 @@ static int mtk_adda_ul_event(struct snd_soc_dapm_widget *w,
 	struct mtkaif_param *param = &afe_priv->mtkaif_params;
 
 	dev_dbg(afe->dev, "%s(), name %s, event 0x%x\n",
-		 __func__, w->name, event);
+		__func__, w->name, event);
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
@@ -289,8 +288,8 @@ static int mtk_adda_ul_event(struct snd_soc_dapm_widget *w,
 }
 
 static int mtk_adda6_ul_event(struct snd_soc_dapm_widget *w,
-				  struct snd_kcontrol *kcontrol,
-				  int event)
+			      struct snd_kcontrol *kcontrol,
+			      int event)
 {
 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
@@ -299,7 +298,7 @@ static int mtk_adda6_ul_event(struct snd_soc_dapm_widget *w,
 	unsigned int val;
 
 	dev_dbg(afe->dev, "%s(), name %s, event 0x%x\n",
-		 __func__, w->name, event);
+		__func__, w->name, event);
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
@@ -309,9 +308,9 @@ static int mtk_adda6_ul_event(struct snd_soc_dapm_widget *w,
 			ADDA6_MTKAIF_RX_SYNC_WORD2_DISABLE : 0);
 
 		regmap_update_bits(afe->regmap,
-			AFE_ADDA_MTKAIF_SYNCWORD_CFG,
-			ADDA6_MTKAIF_RX_SYNC_WORD2_DISABLE,
-			val);
+				   AFE_ADDA_MTKAIF_SYNCWORD_CFG,
+				   ADDA6_MTKAIF_RX_SYNC_WORD2_DISABLE,
+				   val);
 		break;
 	case SND_SOC_DAPM_POST_PMD:
 		/* should delayed 1/fs(smallest is 8k) = 125us before afe off */
@@ -324,67 +323,30 @@ static int mtk_adda6_ul_event(struct snd_soc_dapm_widget *w,
 	return 0;
 }
 
-
 static int mtk_audio_hires_event(struct snd_soc_dapm_widget *w,
-				   struct snd_kcontrol *kcontrol,
-				   int event)
+				 struct snd_kcontrol *kcontrol,
+				 int event)
 {
 	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
+	struct clk *clk = afe_priv->clk[MT8195_CLK_TOP_AUDIO_H_SEL];
+	struct clk *clk_parent;
 
 	dev_dbg(afe->dev, "%s(), name %s, event 0x%x\n",
-		 __func__, w->name, event);
+		__func__, w->name, event);
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
-		mt8195_afe_set_clk_parent(afe,
-			afe_priv->clk[MT8195_CLK_TOP_AUDIO_H_SEL],
-			afe_priv->clk[MT8195_CLK_TOP_APLL1]);
+		clk_parent = afe_priv->clk[MT8195_CLK_TOP_APLL1];
 		break;
 	case SND_SOC_DAPM_POST_PMD:
-		mt8195_afe_set_clk_parent(afe,
-			afe_priv->clk[MT8195_CLK_TOP_AUDIO_H_SEL],
-			afe_priv->clk[MT8195_CLK_XTAL_26M]);
+		clk_parent = afe_priv->clk[MT8195_CLK_XTAL_26M];
 		break;
 	default:
-		break;
+		return 0;
 	}
-
-	return 0;
-}
-
-static int mtk_adda_hires_event(struct snd_soc_dapm_widget *w,
-				   struct snd_kcontrol *kcontrol,
-				   int event)
-{
-	struct snd_soc_component *cmpnt = snd_soc_dapm_to_component(w->dapm);
-	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(cmpnt);
-	struct mt8195_afe_private *afe_priv = afe->platform_priv;
-	int clk_id;
-
-	dev_dbg(afe->dev, "%s(), name %s, event 0x%x\n",
-		 __func__, w->name, event);
-
-	if (strstr(w->name, "ADDA_UL"))
-		clk_id = MT8195_CLK_AUD_ADC_HIRES;
-	else if (strstr(w->name, "ADDA6_UL"))
-		clk_id = MT8195_CLK_AUD_ADDA6_ADC_HIRES;
-	else if (strstr(w->name, "ADDA_DL"))
-		clk_id = MT8195_CLK_AUD_DAC_HIRES;
-	else
-		return -EINVAL;
-
-	switch (event) {
-	case SND_SOC_DAPM_PRE_PMU:
-		mt8195_afe_enable_clk(afe, afe_priv->clk[clk_id]);
-		break;
-	case SND_SOC_DAPM_POST_PMD:
-		mt8195_afe_disable_clk(afe, afe_priv->clk[clk_id]);
-		break;
-	default:
-		break;
-	}
+	mt8195_afe_set_clk_parent(afe, clk, clk_parent);
 
 	return 0;
 }
@@ -395,11 +357,11 @@ static struct mtk_dai_adda_priv *get_adda_priv_by_name(struct mtk_base_afe *afe,
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	int dai_id;
 
-	if (strstr(name, "ADDA_UL"))
+	if (strstr(name, "aud_adc_hires"))
 		dai_id = MT8195_AFE_IO_UL_SRC1;
-	else if (strstr(name, "ADDA6_UL"))
+	else if (strstr(name, "aud_adda6_adc_hires"))
 		dai_id = MT8195_AFE_IO_UL_SRC2;
-	else if (strstr(name, "ADDA_DL"))
+	else if (strstr(name, "aud_dac_hires"))
 		dai_id = MT8195_AFE_IO_DL_SRC;
 	else
 		return NULL;
@@ -452,7 +414,6 @@ static SOC_ENUM_SINGLE_DECL(adda_dlgain_mux_map_enum,
 static const struct snd_kcontrol_new adda_dlgain_mux_control =
 	SOC_DAPM_ENUM("DL_GAIN_MUX", adda_dlgain_mux_map_enum);
 
-
 static const struct snd_soc_dapm_widget mtk_dai_adda_widgets[] = {
 	SND_SOC_DAPM_MIXER("I168", SND_SOC_NOPM, 0, 0, NULL, 0),
 	SND_SOC_DAPM_MIXER("I169", SND_SOC_NOPM, 0, 0, NULL, 0),
@@ -460,9 +421,11 @@ static const struct snd_soc_dapm_widget mtk_dai_adda_widgets[] = {
 	SND_SOC_DAPM_MIXER("I171", SND_SOC_NOPM, 0, 0, NULL, 0),
 
 	SND_SOC_DAPM_MIXER("O176", SND_SOC_NOPM, 0, 0,
-		mtk_dai_adda_o176_mix, ARRAY_SIZE(mtk_dai_adda_o176_mix)),
+			   mtk_dai_adda_o176_mix,
+			   ARRAY_SIZE(mtk_dai_adda_o176_mix)),
 	SND_SOC_DAPM_MIXER("O177", SND_SOC_NOPM, 0, 0,
-		mtk_dai_adda_o177_mix, ARRAY_SIZE(mtk_dai_adda_o177_mix)),
+			   mtk_dai_adda_o177_mix,
+			   ARRAY_SIZE(mtk_dai_adda_o177_mix)),
 
 	SND_SOC_DAPM_SUPPLY_S("ADDA Enable", SUPPLY_SEQ_ADDA_AFE_ON,
 			      AFE_ADDA_UL_DL_CON0,
@@ -488,24 +451,6 @@ static const struct snd_soc_dapm_widget mtk_dai_adda_widgets[] = {
 			      mtk_adda6_ul_event,
 			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
 
-	SND_SOC_DAPM_SUPPLY_S("ADDA_UL_HIRES", SUPPLY_SEQ_CLOCK_ON,
-			      SND_SOC_NOPM,
-			      0, 0,
-			      mtk_adda_hires_event,
-			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-
-	SND_SOC_DAPM_SUPPLY_S("ADDA6_UL_HIRES", SUPPLY_SEQ_CLOCK_ON,
-			      SND_SOC_NOPM,
-			      0, 0,
-			      mtk_adda_hires_event,
-			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-
-	SND_SOC_DAPM_SUPPLY_S("ADDA_DL_HIRES", SUPPLY_SEQ_CLOCK_ON,
-			      SND_SOC_NOPM,
-			      0, 0,
-			      mtk_adda_hires_event,
-			      SND_SOC_DAPM_PRE_PMU | SND_SOC_DAPM_POST_PMD),
-
 	SND_SOC_DAPM_SUPPLY_S("AUDIO_HIRES", SUPPLY_SEQ_CLOCK_SEL,
 			      SND_SOC_NOPM,
 			      0, 0,
@@ -526,17 +471,30 @@ static const struct snd_soc_dapm_widget mtk_dai_adda_widgets[] = {
 
 	SND_SOC_DAPM_INPUT("ADDA_INPUT"),
 	SND_SOC_DAPM_OUTPUT("ADDA_OUTPUT"),
+
+	SND_SOC_DAPM_CLOCK_SUPPLY("aud_dac"),
+	SND_SOC_DAPM_CLOCK_SUPPLY("aud_adc"),
+	SND_SOC_DAPM_CLOCK_SUPPLY("aud_adda6_adc"),
+	SND_SOC_DAPM_CLOCK_SUPPLY("aud_dac_hires"),
+	SND_SOC_DAPM_CLOCK_SUPPLY("aud_adc_hires"),
+	SND_SOC_DAPM_CLOCK_SUPPLY("aud_adda6_adc_hires"),
 };
 
 static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 	{"ADDA Capture", NULL, "ADDA Enable"},
 	{"ADDA Capture", NULL, "ADDA Capture Enable"},
 	{"ADDA Capture", NULL, "ADDA_MTKAIF_CFG"},
-	{"ADDA Capture", NULL, "ADDA_UL_HIRES", mtk_afe_adda_hires_connect},
+	{"ADDA Capture", NULL, "aud_adc"},
+	{"ADDA Capture", NULL, "aud_adc_hires", mtk_afe_adda_hires_connect},
+	{"aud_adc_hires", NULL, "AUDIO_HIRES"},
+
 	{"ADDA6 Capture", NULL, "ADDA Enable"},
 	{"ADDA6 Capture", NULL, "ADDA6 Capture Enable"},
 	{"ADDA6 Capture", NULL, "ADDA_MTKAIF_CFG"},
-	{"ADDA6 Capture", NULL, "ADDA6_UL_HIRES", mtk_afe_adda_hires_connect},
+	{"ADDA6 Capture", NULL, "aud_adda6_adc"},
+	{"ADDA6 Capture", NULL, "aud_adda6_adc_hires",
+	mtk_afe_adda_hires_connect},
+	{"aud_adda6_adc_hires", NULL, "AUDIO_HIRES"},
 
 	{"I168", NULL, "ADDA Capture"},
 	{"I169", NULL, "ADDA Capture"},
@@ -545,7 +503,9 @@ static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 
 	{"ADDA Playback", NULL, "ADDA Enable"},
 	{"ADDA Playback", NULL, "ADDA Playback Enable"},
-	{"ADDA Playback", NULL, "ADDA_DL_HIRES", mtk_afe_adda_hires_connect},
+	{"ADDA Playback", NULL, "aud_dac"},
+	{"ADDA Playback", NULL, "aud_dac_hires", mtk_afe_adda_hires_connect},
+	{"aud_dac_hires", NULL, "AUDIO_HIRES"},
 
 	{"DL_GAIN", NULL, "O176"},
 	{"DL_GAIN", NULL, "O177"},
@@ -571,17 +531,13 @@ static const struct snd_soc_dapm_route mtk_dai_adda_routes[] = {
 	{"O176", "I070 Switch", "I070"},
 	{"O177", "I071 Switch", "I071"},
 
-	{"ADDA_UL_HIRES", NULL, "AUDIO_HIRES"},
-	{"ADDA6_UL_HIRES", NULL, "AUDIO_HIRES"},
-	{"ADDA_DL_HIRES", NULL, "AUDIO_HIRES"},
-
 	{"ADDA Capture", NULL, "ADDA_INPUT"},
 	{"ADDA6 Capture", NULL, "ADDA_INPUT"},
 	{"ADDA_OUTPUT", NULL, "ADDA Playback"},
 };
 
 static int mt8195_adda_dl_gain_put(struct snd_kcontrol *kcontrol,
-				     struct snd_ctl_elem_value *ucontrol)
+				   struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
@@ -594,7 +550,7 @@ static int mt8195_adda_dl_gain_put(struct snd_kcontrol *kcontrol,
 }
 
 static int mt8195_adda_dl_gain_get(struct snd_kcontrol *kcontrol,
-				     struct snd_ctl_elem_value *ucontrol)
+				   struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
@@ -664,7 +620,7 @@ static int mt8195_adda_dmic_set(struct snd_kcontrol *kcontrol,
 	dmic_on = ucontrol->value.integer.value[0];
 
 	dev_dbg(afe->dev, "%s(), kcontrol name %s, dmic_on %d\n",
-		 __func__, kcontrol->id.name, dmic_on);
+		__func__, kcontrol->id.name, dmic_on);
 
 	param->mtkaif_dmic_on = dmic_on;
 	return 0;
@@ -672,8 +628,7 @@ static int mt8195_adda_dmic_set(struct snd_kcontrol *kcontrol,
 
 static const struct snd_kcontrol_new mtk_dai_adda_controls[] = {
 	SOC_SINGLE_EXT("ADDA_DL_Gain", SND_SOC_NOPM, 0, 65535, 0,
-			    mt8195_adda_dl_gain_get,
-			    mt8195_adda_dl_gain_put),
+		       mt8195_adda_dl_gain_get, mt8195_adda_dl_gain_put),
 	SOC_SINGLE_BOOL_EXT("MTKAIF_DMIC", 0,
 			    mt8195_adda_dmic_get, mt8195_adda_dmic_set),
 	SOC_SINGLE_BOOL_EXT("MTKAIF_ADDA6_ONLY", 0,
@@ -681,59 +636,8 @@ static const struct snd_kcontrol_new mtk_dai_adda_controls[] = {
 			    mt8195_adda6_only_set),
 };
 
-/* dai ops */
-static int mtk_dai_adda_startup(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
-{
-	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-	struct mt8195_afe_private *afe_priv = afe->platform_priv;
-
-	dev_dbg(dai->dev, "%s id %d\n", __func__, dai->id);
-
-	mt8195_afe_enable_clk(afe,
-		afe_priv->clk[MT8195_CLK_INFRA_AO_AUDIO_26M_B]);
-
-	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-		mt8195_afe_enable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_DAC]);
-
-	} else {
-		if (dai->id == MT8195_AFE_IO_UL_SRC1)
-			mt8195_afe_enable_clk(afe,
-				afe_priv->clk[MT8195_CLK_AUD_ADC]);
-		else if (dai->id == MT8195_AFE_IO_UL_SRC2)
-			mt8195_afe_enable_clk(afe,
-				afe_priv->clk[MT8195_CLK_AUD_ADDA6_ADC]);
-	}
-	return 0;
-}
-
-static void mtk_dai_adda_shutdown(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
-{
-	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-	struct mt8195_afe_private *afe_priv = afe->platform_priv;
-
-	dev_dbg(dai->dev, "%s id %d\n", __func__, dai->id);
-
-	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-		mt8195_afe_disable_clk(afe,
-			afe_priv->clk[MT8195_CLK_AUD_DAC]);
-	} else {
-		if (dai->id == MT8195_AFE_IO_UL_SRC1)
-			mt8195_afe_disable_clk(afe,
-				afe_priv->clk[MT8195_CLK_AUD_ADC]);
-		else if (dai->id == MT8195_AFE_IO_UL_SRC2)
-			mt8195_afe_disable_clk(afe,
-				afe_priv->clk[MT8195_CLK_AUD_ADDA6_ADC]);
-		}
-
-	mt8195_afe_disable_clk(afe,
-		afe_priv->clk[MT8195_CLK_INFRA_AO_AUDIO_26M_B]);
-}
-
 static int mtk_dai_da_configure(struct mtk_base_afe *afe,
-	unsigned int rate, int id)
+				unsigned int rate, int id)
 {
 	unsigned int val = 0;
 	unsigned int mask = 0;
@@ -771,7 +675,7 @@ static int mtk_dai_da_configure(struct mtk_base_afe *afe,
 }
 
 static int mtk_dai_ad_configure(struct mtk_base_afe *afe,
-	unsigned int rate, int id)
+				unsigned int rate, int id)
 {
 	unsigned int val = 0;
 	unsigned int mask = 0;
@@ -795,7 +699,8 @@ static int mtk_dai_ad_configure(struct mtk_base_afe *afe,
 }
 
 static int mtk_dai_adda_hw_params(struct snd_pcm_substream *substream,
-	struct snd_pcm_hw_params *params, struct snd_soc_dai *dai)
+				  struct snd_pcm_hw_params *params,
+				  struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
@@ -805,7 +710,7 @@ static int mtk_dai_adda_hw_params(struct snd_pcm_substream *substream,
 	int ret = 0;
 
 	dev_dbg(afe->dev, "%s(), id %d, stream %d, rate %d\n",
-		 __func__, id, substream->stream, rate);
+		__func__, id, substream->stream, rate);
 
 	if (rate > ADDA_HIRES_THRES)
 		adda_priv->hires_required = 1;
@@ -821,8 +726,6 @@ static int mtk_dai_adda_hw_params(struct snd_pcm_substream *substream,
 }
 
 static const struct snd_soc_dai_ops mtk_dai_adda_ops = {
-	.startup = mtk_dai_adda_startup,
-	.shutdown = mtk_dai_adda_shutdown,
 	.hw_params = mtk_dai_adda_hw_params,
 };
 

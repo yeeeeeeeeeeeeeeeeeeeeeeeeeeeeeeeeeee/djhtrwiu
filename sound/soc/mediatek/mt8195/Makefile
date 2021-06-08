@@ -2,6 +2,7 @@
 
 # platform driver
 snd-soc-mt8195-afe-objs := \
+	mt8195-audsys-clk.o \
 	mt8195-afe-clk.o \
 	mt8195-afe-pcm.o \
 	mt8195-dai-adda.o \

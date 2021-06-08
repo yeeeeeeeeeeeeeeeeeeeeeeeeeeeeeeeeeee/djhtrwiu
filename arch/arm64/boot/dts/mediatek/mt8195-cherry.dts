@@ -123,8 +123,8 @@
 };
 
 &afe {
-	etdm-in2-cowork-source = <2>;
-	etdm-out2-cowork-source = <0>;
+	mediatek,etdm-in2-cowork-source = <2>;
+	mediatek,etdm-out2-cowork-source = <0>;
 	status = "okay";
 };
 

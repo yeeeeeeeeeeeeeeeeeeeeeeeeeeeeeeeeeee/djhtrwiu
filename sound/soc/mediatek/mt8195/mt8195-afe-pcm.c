@@ -108,7 +108,7 @@ static int mt8195_memif_fs(struct snd_pcm_substream *substream,
 }
 
 static int mt8195_irq_fs(struct snd_pcm_substream *substream,
-	unsigned int rate)
+			 unsigned int rate)
 {
 	int fs = mt8195_memif_fs(substream, rate);
 
@@ -202,8 +202,8 @@ static int mt8195_afe_memif_is_ul(int id)
 		return 0;
 }
 
-static const struct mt8195_afe_channel_merge *mt8195_afe_found_cm(
-	struct snd_soc_dai *dai)
+static const struct mt8195_afe_channel_merge*
+mt8195_afe_found_cm(struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	int id = -EINVAL;
@@ -227,7 +227,7 @@ static const struct mt8195_afe_channel_merge *mt8195_afe_found_cm(
 
 	if (id < 0) {
 		dev_dbg(afe->dev, "%s, memif %d cannot find CM!\n",
-			 __func__, dai->id);
+			__func__, dai->id);
 		return NULL;
 	}
 
@@ -235,98 +235,110 @@ static const struct mt8195_afe_channel_merge *mt8195_afe_found_cm(
 }
 
 static int mt8195_afe_config_cm(struct mtk_base_afe *afe,
-	const struct mt8195_afe_channel_merge *cm, unsigned int channels)
+				const struct mt8195_afe_channel_merge *cm,
+				unsigned int channels)
 {
-	if (cm == NULL)
+	if (!cm)
 		return -EINVAL;
 
 	regmap_update_bits(afe->regmap,
-		cm->reg,
-		cm->sel_maskbit << cm->sel_shift,
-		cm->sel_default << cm->sel_shift);
+			   cm->reg,
+			   cm->sel_maskbit << cm->sel_shift,
+			   cm->sel_default << cm->sel_shift);
 
 	regmap_update_bits(afe->regmap,
-		cm->reg,
-		cm->ch_num_maskbit << cm->ch_num_shift,
-		(channels - 1) << cm->ch_num_shift);
+			   cm->reg,
+			   cm->ch_num_maskbit << cm->ch_num_shift,
+			   (channels - 1) << cm->ch_num_shift);
 
 	regmap_update_bits(afe->regmap,
-		cm->reg,
-		cm->update_cnt_maskbit << cm->update_cnt_shift,
-		cm->update_cnt_default << cm->update_cnt_shift);
+			   cm->reg,
+			   cm->update_cnt_maskbit << cm->update_cnt_shift,
+			   cm->update_cnt_default << cm->update_cnt_shift);
 
 	return 0;
 }
 
 static int mt8195_afe_enable_cm(struct mtk_base_afe *afe,
-	const struct mt8195_afe_channel_merge *cm, bool enable)
+				const struct mt8195_afe_channel_merge *cm,
+				bool enable)
 {
-	if (cm == NULL)
+	if (!cm)
 		return -EINVAL;
 
 	regmap_update_bits(afe->regmap,
-		cm->reg,
-		cm->en_maskbit << cm->en_shift,
-		enable << cm->en_shift);
+			   cm->reg,
+			   cm->en_maskbit << cm->en_shift,
+			   enable << cm->en_shift);
 
 	return 0;
 }
 
-static int mt8195_afe_paired_memif_clk_prepare(
-	struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai,
-	int enable)
+static int
+mt8195_afe_paired_memif_clk_prepare(struct snd_pcm_substream *substream,
+				    struct snd_soc_dai *dai,
+				    int enable)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	int id = asoc_rtd_to_cpu(rtd, 0)->id;
+	int clk_id;
 
-	if ((id != MT8195_AFE_MEMIF_DL8) && (id != MT8195_AFE_MEMIF_DL10))
+	if (id != MT8195_AFE_MEMIF_DL8 && id != MT8195_AFE_MEMIF_DL10)
 		return 0;
 
 	if (enable) {
-		mt8195_afe_prepare_clk(afe, afe_priv->clk[MT8195_CLK_AUD_MEMIF_DL10]);
-		mt8195_afe_prepare_clk(afe, afe_priv->clk[MT8195_CLK_AUD_MEMIF_DL8]);
+		clk_id = MT8195_CLK_AUD_MEMIF_DL10;
+		mt8195_afe_prepare_clk(afe, afe_priv->clk[clk_id]);
+		clk_id = MT8195_CLK_AUD_MEMIF_DL8;
+		mt8195_afe_prepare_clk(afe, afe_priv->clk[clk_id]);
 	} else {
-		mt8195_afe_unprepare_clk(afe, afe_priv->clk[MT8195_CLK_AUD_MEMIF_DL8]);
-		mt8195_afe_unprepare_clk(afe, afe_priv->clk[MT8195_CLK_AUD_MEMIF_DL10]);
+		clk_id = MT8195_CLK_AUD_MEMIF_DL8;
+		mt8195_afe_unprepare_clk(afe, afe_priv->clk[clk_id]);
+		clk_id = MT8195_CLK_AUD_MEMIF_DL10;
+		mt8195_afe_unprepare_clk(afe, afe_priv->clk[clk_id]);
 	}
 
 	return 0;
 }
 
-static int mt8195_afe_paired_memif_clk_enable(
-	struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai,
-	int enable)
+static int
+mt8195_afe_paired_memif_clk_enable(struct snd_pcm_substream *substream,
+				   struct snd_soc_dai *dai,
+				   int enable)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 	int id = asoc_rtd_to_cpu(rtd, 0)->id;
+	int clk_id;
 
-	if ((id != MT8195_AFE_MEMIF_DL8) && (id != MT8195_AFE_MEMIF_DL10))
+	if (id != MT8195_AFE_MEMIF_DL8 && id != MT8195_AFE_MEMIF_DL10)
 		return 0;
 
 	if (enable) {
 		/* DL8_DL10_MEM */
-		mt8195_afe_clk_enable(afe, afe_priv->clk[MT8195_CLK_AUD_MEMIF_DL10]);
+		clk_id = MT8195_CLK_AUD_MEMIF_DL10;
+		mt8195_afe_enable_clk_atomic(afe, afe_priv->clk[clk_id]);
 		udelay(1);
 		/* DL8_DL10_AGENT */
-		mt8195_afe_clk_enable(afe, afe_priv->clk[MT8195_CLK_AUD_MEMIF_DL8]);
+		clk_id = MT8195_CLK_AUD_MEMIF_DL8;
+		mt8195_afe_enable_clk_atomic(afe, afe_priv->clk[clk_id]);
 	} else {
 		/* DL8_DL10_AGENT */
-		mt8195_afe_clk_disable(afe, afe_priv->clk[MT8195_CLK_AUD_MEMIF_DL8]);
+		clk_id = MT8195_CLK_AUD_MEMIF_DL8;
+		mt8195_afe_disable_clk_atomic(afe, afe_priv->clk[clk_id]);
 		/* DL8_DL10_MEM */
-		mt8195_afe_clk_disable(afe, afe_priv->clk[MT8195_CLK_AUD_MEMIF_DL10]);
+		clk_id = MT8195_CLK_AUD_MEMIF_DL10;
+		mt8195_afe_disable_clk_atomic(afe, afe_priv->clk[clk_id]);
 	}
 
 	return 0;
 }
 
 static int mt8195_afe_fe_startup(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+				 struct snd_soc_dai *dai)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct snd_pcm_runtime *runtime = substream->runtime;
@@ -334,42 +346,39 @@ static int mt8195_afe_fe_startup(struct snd_pcm_substream *substream,
 	int id = asoc_rtd_to_cpu(rtd, 0)->id;
 	int ret = 0;
 
-	mt8195_afe_enable_main_clock(afe);
-
 	mt8195_afe_paired_memif_clk_prepare(substream, dai, 1);
 
 	ret = mtk_afe_fe_startup(substream, dai);
 
 	snd_pcm_hw_constraint_step(runtime, 0,
-		SNDRV_PCM_HW_PARAM_BUFFER_BYTES,
-		MT8195_MEMIF_BUFFER_BYTES_ALIGN);
+				   SNDRV_PCM_HW_PARAM_BUFFER_BYTES,
+				   MT8195_MEMIF_BUFFER_BYTES_ALIGN);
 
-	if (id == MT8195_AFE_MEMIF_DL7) {
-		ret = snd_pcm_hw_constraint_minmax(runtime,
-			SNDRV_PCM_HW_PARAM_PERIOD_SIZE, 1,
-			MT8195_MEMIF_DL7_MAX_PERIOD_SIZE);
-		if (ret < 0) {
-			dev_dbg(afe->dev, "hw_constraint_minmax failed\n");
-			return ret;
-		}
-	}
+	if (id != MT8195_AFE_MEMIF_DL7)
+		goto out;
 
+	ret = snd_pcm_hw_constraint_minmax(runtime,
+					   SNDRV_PCM_HW_PARAM_PERIOD_SIZE,
+					   1,
+					   MT8195_MEMIF_DL7_MAX_PERIOD_SIZE);
+	if (ret < 0)
+		dev_dbg(afe->dev, "hw_constraint_minmax failed\n");
+out:
 	return ret;
 }
 
 static void mt8195_afe_fe_shutdown(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+				   struct snd_soc_dai *dai)
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 
 	mtk_afe_fe_shutdown(substream, dai);
 	mt8195_afe_paired_memif_clk_prepare(substream, dai, 0);
-	mt8195_afe_disable_main_clock(afe);
 }
 
 static int mt8195_afe_fe_hw_params(struct snd_pcm_substream *substream,
-	struct snd_pcm_hw_params *params,
-	struct snd_soc_dai *dai)
+				   struct snd_pcm_hw_params *params,
+				   struct snd_soc_dai *dai)
 {
 	struct snd_soc_pcm_runtime *rtd = substream->private_data;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
@@ -377,32 +386,33 @@ static int mt8195_afe_fe_hw_params(struct snd_pcm_substream *substream,
 	struct mtk_base_afe_memif *memif = &afe->memif[id];
 	const struct mtk_base_memif_data *data = memif->data;
 	const struct mt8195_afe_channel_merge *cm = mt8195_afe_found_cm(dai);
+	unsigned int ch_num = params_channels(params);
 
 	mt8195_afe_config_cm(afe, cm, params_channels(params));
 
 	if (data->ch_num_reg >= 0) {
 		regmap_update_bits(afe->regmap, data->ch_num_reg,
-			data->ch_num_maskbit << data->ch_num_shift,
-			params_channels(params) << data->ch_num_shift);
+				   data->ch_num_maskbit << data->ch_num_shift,
+				   ch_num << data->ch_num_shift);
 	}
 
 	return mtk_afe_fe_hw_params(substream, params, dai);
 }
 
 static int mt8195_afe_fe_hw_free(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+				 struct snd_soc_dai *dai)
 {
 	return mtk_afe_fe_hw_free(substream, dai);
 }
 
 static int mt8195_afe_fe_prepare(struct snd_pcm_substream *substream,
-	struct snd_soc_dai *dai)
+				 struct snd_soc_dai *dai)
 {
 	return mtk_afe_fe_prepare(substream, dai);
 }
 
 static int mt8195_afe_fe_trigger(struct snd_pcm_substream *substream, int cmd,
-	struct snd_soc_dai *dai)
+				 struct snd_soc_dai *dai)
 {
 	int ret = 0;
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
@@ -455,11 +465,11 @@ static const struct snd_soc_dai_ops mt8195_afe_fe_dai_ops = {
 };
 
 #define MTK_PCM_RATES (SNDRV_PCM_RATE_8000_48000 |\
-		       SNDRV_PCM_RATE_88200|\
-		       SNDRV_PCM_RATE_96000|\
-		       SNDRV_PCM_RATE_176400|\
-		       SNDRV_PCM_RATE_192000|\
-		       SNDRV_PCM_RATE_352800|\
+		       SNDRV_PCM_RATE_88200 |\
+		       SNDRV_PCM_RATE_96000 |\
+		       SNDRV_PCM_RATE_176400 |\
+		       SNDRV_PCM_RATE_192000 |\
+		       SNDRV_PCM_RATE_352800 |\
 		       SNDRV_PCM_RATE_384000)
 
 #define MTK_PCM_FORMATS (SNDRV_PCM_FMTBIT_S16_LE |\
@@ -972,8 +982,7 @@ static SOC_ENUM_SINGLE_DECL(dl8_dl11_data_sel_mux_enum,
 	AFE_DAC_CON2, 0, dl8_dl11_data_sel_mux_text);
 
 static const struct snd_kcontrol_new dl8_dl11_data_sel_mux =
-	SOC_DAPM_ENUM("DL8_DL11 Sink",
-		dl8_dl11_data_sel_mux_enum);
+	SOC_DAPM_ENUM("DL8_DL11 Sink", dl8_dl11_data_sel_mux_enum);
 
 static const struct snd_soc_dapm_widget mt8195_memif_widgets[] = {
 	/* DL6 */
@@ -1041,113 +1050,113 @@ static const struct snd_soc_dapm_widget mt8195_memif_widgets[] = {
 	SND_SOC_DAPM_MIXER("I071", SND_SOC_NOPM, 0, 0, NULL, 0),
 
 	SND_SOC_DAPM_MUX("DL8_DL11 Mux",
-		SND_SOC_NOPM, 0, 0, &dl8_dl11_data_sel_mux),
+			 SND_SOC_NOPM, 0, 0, &dl8_dl11_data_sel_mux),
 
 	/* UL9 */
 	SND_SOC_DAPM_MIXER("O002", SND_SOC_NOPM, 0, 0,
-		o002_mix, ARRAY_SIZE(o002_mix)),
+			   o002_mix, ARRAY_SIZE(o002_mix)),
 	SND_SOC_DAPM_MIXER("O003", SND_SOC_NOPM, 0, 0,
-		o003_mix, ARRAY_SIZE(o003_mix)),
+			   o003_mix, ARRAY_SIZE(o003_mix)),
 	SND_SOC_DAPM_MIXER("O004", SND_SOC_NOPM, 0, 0,
-		o004_mix, ARRAY_SIZE(o004_mix)),
+			   o004_mix, ARRAY_SIZE(o004_mix)),
 	SND_SOC_DAPM_MIXER("O005", SND_SOC_NOPM, 0, 0,
-		o005_mix, ARRAY_SIZE(o005_mix)),
+			   o005_mix, ARRAY_SIZE(o005_mix)),
 	SND_SOC_DAPM_MIXER("O006", SND_SOC_NOPM, 0, 0,
-		o006_mix, ARRAY_SIZE(o006_mix)),
+			   o006_mix, ARRAY_SIZE(o006_mix)),
 	SND_SOC_DAPM_MIXER("O007", SND_SOC_NOPM, 0, 0,
-		o007_mix, ARRAY_SIZE(o007_mix)),
+			   o007_mix, ARRAY_SIZE(o007_mix)),
 	SND_SOC_DAPM_MIXER("O008", SND_SOC_NOPM, 0, 0,
-		o008_mix, ARRAY_SIZE(o008_mix)),
+			   o008_mix, ARRAY_SIZE(o008_mix)),
 	SND_SOC_DAPM_MIXER("O009", SND_SOC_NOPM, 0, 0,
-		o009_mix, ARRAY_SIZE(o009_mix)),
+			   o009_mix, ARRAY_SIZE(o009_mix)),
 	SND_SOC_DAPM_MIXER("O010", SND_SOC_NOPM, 0, 0,
-		o010_mix, ARRAY_SIZE(o010_mix)),
+			   o010_mix, ARRAY_SIZE(o010_mix)),
 	SND_SOC_DAPM_MIXER("O011", SND_SOC_NOPM, 0, 0,
-		o011_mix, ARRAY_SIZE(o011_mix)),
+			   o011_mix, ARRAY_SIZE(o011_mix)),
 	SND_SOC_DAPM_MIXER("O012", SND_SOC_NOPM, 0, 0,
-		o012_mix, ARRAY_SIZE(o012_mix)),
+			   o012_mix, ARRAY_SIZE(o012_mix)),
 	SND_SOC_DAPM_MIXER("O013", SND_SOC_NOPM, 0, 0,
-		o013_mix, ARRAY_SIZE(o013_mix)),
+			   o013_mix, ARRAY_SIZE(o013_mix)),
 	SND_SOC_DAPM_MIXER("O014", SND_SOC_NOPM, 0, 0,
-		o014_mix, ARRAY_SIZE(o014_mix)),
+			   o014_mix, ARRAY_SIZE(o014_mix)),
 	SND_SOC_DAPM_MIXER("O015", SND_SOC_NOPM, 0, 0,
-		o015_mix, ARRAY_SIZE(o015_mix)),
+			   o015_mix, ARRAY_SIZE(o015_mix)),
 	SND_SOC_DAPM_MIXER("O016", SND_SOC_NOPM, 0, 0,
-		o016_mix, ARRAY_SIZE(o016_mix)),
+			   o016_mix, ARRAY_SIZE(o016_mix)),
 	SND_SOC_DAPM_MIXER("O017", SND_SOC_NOPM, 0, 0,
-		o017_mix, ARRAY_SIZE(o017_mix)),
+			   o017_mix, ARRAY_SIZE(o017_mix)),
 	SND_SOC_DAPM_MIXER("O018", SND_SOC_NOPM, 0, 0,
-		o018_mix, ARRAY_SIZE(o018_mix)),
+			   o018_mix, ARRAY_SIZE(o018_mix)),
 	SND_SOC_DAPM_MIXER("O019", SND_SOC_NOPM, 0, 0,
-		o019_mix, ARRAY_SIZE(o019_mix)),
+			   o019_mix, ARRAY_SIZE(o019_mix)),
 	SND_SOC_DAPM_MIXER("O020", SND_SOC_NOPM, 0, 0,
-		o020_mix, ARRAY_SIZE(o020_mix)),
+			   o020_mix, ARRAY_SIZE(o020_mix)),
 	SND_SOC_DAPM_MIXER("O021", SND_SOC_NOPM, 0, 0,
-		o021_mix, ARRAY_SIZE(o021_mix)),
+			   o021_mix, ARRAY_SIZE(o021_mix)),
 	SND_SOC_DAPM_MIXER("O022", SND_SOC_NOPM, 0, 0,
-		o022_mix, ARRAY_SIZE(o022_mix)),
+			   o022_mix, ARRAY_SIZE(o022_mix)),
 	SND_SOC_DAPM_MIXER("O023", SND_SOC_NOPM, 0, 0,
-		o023_mix, ARRAY_SIZE(o023_mix)),
+			   o023_mix, ARRAY_SIZE(o023_mix)),
 	SND_SOC_DAPM_MIXER("O024", SND_SOC_NOPM, 0, 0,
-		o024_mix, ARRAY_SIZE(o024_mix)),
+			   o024_mix, ARRAY_SIZE(o024_mix)),
 	SND_SOC_DAPM_MIXER("O025", SND_SOC_NOPM, 0, 0,
-		o025_mix, ARRAY_SIZE(o025_mix)),
+			   o025_mix, ARRAY_SIZE(o025_mix)),
 	SND_SOC_DAPM_MIXER("O026", SND_SOC_NOPM, 0, 0,
-		o026_mix, ARRAY_SIZE(o026_mix)),
+			   o026_mix, ARRAY_SIZE(o026_mix)),
 	SND_SOC_DAPM_MIXER("O027", SND_SOC_NOPM, 0, 0,
-		o027_mix, ARRAY_SIZE(o027_mix)),
+			   o027_mix, ARRAY_SIZE(o027_mix)),
 	SND_SOC_DAPM_MIXER("O028", SND_SOC_NOPM, 0, 0,
-		o028_mix, ARRAY_SIZE(o028_mix)),
+			   o028_mix, ARRAY_SIZE(o028_mix)),
 	SND_SOC_DAPM_MIXER("O029", SND_SOC_NOPM, 0, 0,
-		o029_mix, ARRAY_SIZE(o029_mix)),
+			   o029_mix, ARRAY_SIZE(o029_mix)),
 	SND_SOC_DAPM_MIXER("O030", SND_SOC_NOPM, 0, 0,
-		o030_mix, ARRAY_SIZE(o030_mix)),
+			   o030_mix, ARRAY_SIZE(o030_mix)),
 	SND_SOC_DAPM_MIXER("O031", SND_SOC_NOPM, 0, 0,
-		o031_mix, ARRAY_SIZE(o031_mix)),
+			   o031_mix, ARRAY_SIZE(o031_mix)),
 	SND_SOC_DAPM_MIXER("O032", SND_SOC_NOPM, 0, 0,
-		o032_mix, ARRAY_SIZE(o032_mix)),
+			   o032_mix, ARRAY_SIZE(o032_mix)),
 	SND_SOC_DAPM_MIXER("O033", SND_SOC_NOPM, 0, 0,
-		o033_mix, ARRAY_SIZE(o033_mix)),
+			   o033_mix, ARRAY_SIZE(o033_mix)),
 
 	/* UL4 */
 	SND_SOC_DAPM_MIXER("O034", SND_SOC_NOPM, 0, 0,
-		o034_mix, ARRAY_SIZE(o034_mix)),
+			   o034_mix, ARRAY_SIZE(o034_mix)),
 	SND_SOC_DAPM_MIXER("O035", SND_SOC_NOPM, 0, 0,
-		o035_mix, ARRAY_SIZE(o035_mix)),
+			   o035_mix, ARRAY_SIZE(o035_mix)),
 
 	/* UL5 */
 	SND_SOC_DAPM_MIXER("O036", SND_SOC_NOPM, 0, 0,
-		o036_mix, ARRAY_SIZE(o036_mix)),
+			   o036_mix, ARRAY_SIZE(o036_mix)),
 	SND_SOC_DAPM_MIXER("O037", SND_SOC_NOPM, 0, 0,
-		o037_mix, ARRAY_SIZE(o037_mix)),
+			   o037_mix, ARRAY_SIZE(o037_mix)),
 
 	/* UL10 */
 	SND_SOC_DAPM_MIXER("O038", SND_SOC_NOPM, 0, 0,
-		o038_mix, ARRAY_SIZE(o038_mix)),
+			   o038_mix, ARRAY_SIZE(o038_mix)),
 	SND_SOC_DAPM_MIXER("O039", SND_SOC_NOPM, 0, 0,
-		o039_mix, ARRAY_SIZE(o039_mix)),
+			   o039_mix, ARRAY_SIZE(o039_mix)),
 	SND_SOC_DAPM_MIXER("O182", SND_SOC_NOPM, 0, 0,
-		o182_mix, ARRAY_SIZE(o182_mix)),
+			   o182_mix, ARRAY_SIZE(o182_mix)),
 	SND_SOC_DAPM_MIXER("O183", SND_SOC_NOPM, 0, 0,
-		o183_mix, ARRAY_SIZE(o183_mix)),
+			   o183_mix, ARRAY_SIZE(o183_mix)),
 
 	/* UL2 */
 	SND_SOC_DAPM_MIXER("O040", SND_SOC_NOPM, 0, 0,
-		o040_mix, ARRAY_SIZE(o040_mix)),
+			   o040_mix, ARRAY_SIZE(o040_mix)),
 	SND_SOC_DAPM_MIXER("O041", SND_SOC_NOPM, 0, 0,
-		o041_mix, ARRAY_SIZE(o041_mix)),
+			   o041_mix, ARRAY_SIZE(o041_mix)),
 	SND_SOC_DAPM_MIXER("O042", SND_SOC_NOPM, 0, 0,
-		o042_mix, ARRAY_SIZE(o042_mix)),
+			   o042_mix, ARRAY_SIZE(o042_mix)),
 	SND_SOC_DAPM_MIXER("O043", SND_SOC_NOPM, 0, 0,
-		o043_mix, ARRAY_SIZE(o043_mix)),
+			   o043_mix, ARRAY_SIZE(o043_mix)),
 	SND_SOC_DAPM_MIXER("O044", SND_SOC_NOPM, 0, 0,
-		o044_mix, ARRAY_SIZE(o044_mix)),
+			   o044_mix, ARRAY_SIZE(o044_mix)),
 	SND_SOC_DAPM_MIXER("O045", SND_SOC_NOPM, 0, 0,
-		o045_mix, ARRAY_SIZE(o045_mix)),
+			   o045_mix, ARRAY_SIZE(o045_mix)),
 	SND_SOC_DAPM_MIXER("O046", SND_SOC_NOPM, 0, 0,
-		o046_mix, ARRAY_SIZE(o046_mix)),
+			   o046_mix, ARRAY_SIZE(o046_mix)),
 	SND_SOC_DAPM_MIXER("O047", SND_SOC_NOPM, 0, 0,
-		o047_mix, ARRAY_SIZE(o047_mix)),
+			   o047_mix, ARRAY_SIZE(o047_mix)),
 };
 
 static const struct snd_soc_dapm_route mt8195_memif_routes[] = {
@@ -1448,9 +1457,8 @@ static const unsigned int mt8195_afe_1x_en_sel_values[] = {
 	0, 1, 2,
 };
 
-static int mt8195_memif_1x_en_sel_put(
-	struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
+static int mt8195_memif_1x_en_sel_put(struct snd_kcontrol *kcontrol,
+				      struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_component *component =
 		snd_soc_kcontrol_component(kcontrol);
@@ -1473,9 +1481,8 @@ static int mt8195_memif_1x_en_sel_put(
 	return ret;
 }
 
-static int mt8195_asys_irq_1x_en_sel_put(
-	struct snd_kcontrol *kcontrol,
-	struct snd_ctl_elem_value *ucontrol)
+static int mt8195_asys_irq_1x_en_sel_put(struct snd_kcontrol *kcontrol,
+					 struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_component *component =
 		snd_soc_kcontrol_component(kcontrol);
@@ -1627,165 +1634,165 @@ static SOC_VALUE_ENUM_SINGLE_DECL(asys_irq16_1x_en_sel_enum,
 
 static const struct snd_kcontrol_new mt8195_memif_controls[] = {
 	MT8195_SOC_ENUM_EXT("dl2_1x_en_sel",
-		dl2_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_DL2),
+			    dl2_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_DL2),
 	MT8195_SOC_ENUM_EXT("dl3_1x_en_sel",
-		dl3_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_DL3),
+			    dl3_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_DL3),
 	MT8195_SOC_ENUM_EXT("dl6_1x_en_sel",
-		dl6_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_DL6),
+			    dl6_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_DL6),
 	MT8195_SOC_ENUM_EXT("dl7_1x_en_sel",
-		dl7_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_DL7),
+			    dl7_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_DL7),
 	MT8195_SOC_ENUM_EXT("dl8_1x_en_sel",
-		dl8_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_DL8),
+			    dl8_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_DL8),
 	MT8195_SOC_ENUM_EXT("dl10_1x_en_sel",
-		dl10_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_DL10),
+			    dl10_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_DL10),
 	MT8195_SOC_ENUM_EXT("dl11_1x_en_sel",
-		dl11_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_DL11),
+			    dl11_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_DL11),
 	MT8195_SOC_ENUM_EXT("ul1_1x_en_sel",
-		ul1_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_UL1),
+			    ul1_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_UL1),
 	MT8195_SOC_ENUM_EXT("ul2_1x_en_sel",
-		ul2_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_UL2),
+			    ul2_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_UL2),
 	MT8195_SOC_ENUM_EXT("ul3_1x_en_sel",
-		ul3_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_UL3),
+			    ul3_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_UL3),
 	MT8195_SOC_ENUM_EXT("ul4_1x_en_sel",
-		ul4_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_UL4),
+			    ul4_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_UL4),
 	MT8195_SOC_ENUM_EXT("ul5_1x_en_sel",
-		ul5_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_UL5),
+			    ul5_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_UL5),
 	MT8195_SOC_ENUM_EXT("ul6_1x_en_sel",
-		ul6_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_UL6),
+			    ul6_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_UL6),
 	MT8195_SOC_ENUM_EXT("ul8_1x_en_sel",
-		ul8_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_UL8),
+			    ul8_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_UL8),
 	MT8195_SOC_ENUM_EXT("ul9_1x_en_sel",
-		ul9_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_UL9),
+			    ul9_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_UL9),
 	MT8195_SOC_ENUM_EXT("ul10_1x_en_sel",
-		ul10_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_memif_1x_en_sel_put,
-		MT8195_AFE_MEMIF_UL10),
+			    ul10_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_memif_1x_en_sel_put,
+			    MT8195_AFE_MEMIF_UL10),
 	MT8195_SOC_ENUM_EXT("asys_irq1_1x_en_sel",
-		asys_irq1_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_13),
+			    asys_irq1_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_13),
 	MT8195_SOC_ENUM_EXT("asys_irq2_1x_en_sel",
-		asys_irq2_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_14),
+			    asys_irq2_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_14),
 	MT8195_SOC_ENUM_EXT("asys_irq3_1x_en_sel",
-		asys_irq3_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_15),
+			    asys_irq3_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_15),
 	MT8195_SOC_ENUM_EXT("asys_irq4_1x_en_sel",
-		asys_irq4_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_16),
+			    asys_irq4_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_16),
 	MT8195_SOC_ENUM_EXT("asys_irq5_1x_en_sel",
-		asys_irq5_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_17),
+			    asys_irq5_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_17),
 	MT8195_SOC_ENUM_EXT("asys_irq6_1x_en_sel",
-		asys_irq6_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_18),
+			    asys_irq6_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_18),
 	MT8195_SOC_ENUM_EXT("asys_irq7_1x_en_sel",
-		asys_irq7_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_19),
+			    asys_irq7_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_19),
 	MT8195_SOC_ENUM_EXT("asys_irq8_1x_en_sel",
-		asys_irq8_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_20),
+			    asys_irq8_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_20),
 	MT8195_SOC_ENUM_EXT("asys_irq9_1x_en_sel",
-		asys_irq9_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_21),
+			    asys_irq9_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_21),
 	MT8195_SOC_ENUM_EXT("asys_irq10_1x_en_sel",
-		asys_irq10_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_22),
+			    asys_irq10_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_22),
 	MT8195_SOC_ENUM_EXT("asys_irq11_1x_en_sel",
-		asys_irq11_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_23),
+			    asys_irq11_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_23),
 	MT8195_SOC_ENUM_EXT("asys_irq12_1x_en_sel",
-		asys_irq12_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_24),
+			    asys_irq12_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_24),
 	MT8195_SOC_ENUM_EXT("asys_irq13_1x_en_sel",
-		asys_irq13_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_25),
+			    asys_irq13_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_25),
 	MT8195_SOC_ENUM_EXT("asys_irq14_1x_en_sel",
-		asys_irq14_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_26),
+			    asys_irq14_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_26),
 	MT8195_SOC_ENUM_EXT("asys_irq15_1x_en_sel",
-		asys_irq15_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_27),
+			    asys_irq15_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_27),
 	MT8195_SOC_ENUM_EXT("asys_irq16_1x_en_sel",
-		asys_irq16_1x_en_sel_enum,
-		snd_soc_get_enum_double,
-		mt8195_asys_irq_1x_en_sel_put,
-		MT8195_AFE_IRQ_28),
+			    asys_irq16_1x_en_sel_enum,
+			    snd_soc_get_enum_double,
+			    mt8195_asys_irq_1x_en_sel_put,
+			    MT8195_AFE_IRQ_28),
 };
 
 static const struct snd_soc_component_driver mt8195_afe_pcm_dai_component = {
@@ -2562,6 +2569,12 @@ static bool mt8195_is_volatile_reg(struct device *dev, unsigned int reg)
 	/* these auto-gen reg has read-only bit, so put it as volatile */
 	/* volatile reg cannot be cached, so cannot be set when power off */
 	switch (reg) {
+	case AUDIO_TOP_CON0:
+	case AUDIO_TOP_CON1:
+	case AUDIO_TOP_CON3:
+	case AUDIO_TOP_CON4:
+	case AUDIO_TOP_CON5:
+	case AUDIO_TOP_CON6:
 	case ASYS_IRQ_CLR:
 	case ASYS_IRQ_STATUS:
 	case ASYS_IRQ_MON1:
@@ -2830,7 +2843,7 @@ static const struct regmap_config mt8195_afe_regmap_config = {
 	.val_bits = 32,
 	.volatile_reg = mt8195_is_volatile_reg,
 	.max_register = AFE_MAX_REGISTER,
-	.num_reg_defaults_raw = ((AFE_MAX_REGISTER/4)+1),
+	.num_reg_defaults_raw = ((AFE_MAX_REGISTER / 4) + 1),
 	.cache_type = REGCACHE_FLAT,
 };
 
@@ -2906,10 +2919,10 @@ static int mt8195_afe_runtime_suspend(struct device *dev)
 	struct mtk_base_afe *afe = dev_get_drvdata(dev);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 
-	dev_dbg(dev, "%s\n", __func__);
-
 	if (!afe->regmap || afe_priv->pm_runtime_bypass_reg_ctl)
 		goto skip_regmap;
+
+	mt8195_afe_disable_main_clock(afe);
 
 	regcache_cache_only(afe->regmap, true);
 	regcache_mark_dirty(afe->regmap);
@@ -2925,8 +2938,6 @@ static int mt8195_afe_runtime_resume(struct device *dev)
 	struct mtk_base_afe *afe = dev_get_drvdata(dev);
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 
-	dev_dbg(dev, "%s\n", __func__);
-
 	mt8195_afe_enable_reg_rw_clk(afe);
 
 	if (!afe->regmap || afe_priv->pm_runtime_bypass_reg_ctl)
@@ -2934,21 +2945,9 @@ static int mt8195_afe_runtime_resume(struct device *dev)
 
 	regcache_cache_only(afe->regmap, false);
 	regcache_sync(afe->regmap);
+
+	mt8195_afe_enable_main_clock(afe);
 skip_regmap:
-	return 0;
-}
-
-static int mt8195_afe_suspend(struct device *dev)
-{
-	dev_dbg(dev, "%s\n", __func__);
-
-	return 0;
-}
-
-static int mt8195_afe_resume(struct device *dev)
-{
-	dev_dbg(dev, "%s\n", __func__);
-
 	return 0;
 }
 
@@ -3029,6 +3028,11 @@ static const struct reg_sequence mt8195_afe_reg_defaults[] = {
 	{ ETDM_IN2_CON4, 0x12000100 },
 };
 
+static const struct reg_sequence mt8195_cg_patch[] = {
+	{ AUDIO_TOP_CON0, 0xfffffffb },
+	{ AUDIO_TOP_CON1, 0xfffffffa },
+};
+
 static int mt8195_afe_init_registers(struct mtk_base_afe *afe)
 {
 	return regmap_multi_reg_write(afe->regmap,
@@ -3037,16 +3041,16 @@ static int mt8195_afe_init_registers(struct mtk_base_afe *afe)
 }
 
 static void mt8195_afe_parse_of(struct mtk_base_afe *afe,
-	struct device_node *np)
+				struct device_node *np)
 {
+#if IS_ENABLED(CONFIG_SND_SOC_MT6359)
 	struct mt8195_afe_private *afe_priv = afe->platform_priv;
 
-#if IS_ENABLED(CONFIG_SND_SOC_MT6359)
 	afe_priv->topckgen = syscon_regmap_lookup_by_phandle(afe->dev->of_node,
-							     "topckgen");
+							     "mediatek,topckgen");
 	if (IS_ERR(afe_priv->topckgen)) {
 		dev_info(afe->dev, "%s() Cannot find topckgen controller: %ld\n",
-			__func__, PTR_ERR(afe_priv->topckgen));
+			 __func__, PTR_ERR(afe_priv->topckgen));
 	}
 #endif
 }
@@ -3055,26 +3059,31 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 {
 	struct mtk_base_afe *afe;
 	struct mt8195_afe_private *afe_priv;
-	struct device *dev;
+	struct resource *res;
+	struct device *dev = &pdev->dev;
 	int i, irq_id, ret;
 	struct snd_soc_component *component;
 
-	ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(33));
+	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(33));
 	if (ret)
 		return ret;
 
-	afe = devm_kzalloc(&pdev->dev, sizeof(*afe), GFP_KERNEL);
+	afe = devm_kzalloc(dev, sizeof(*afe), GFP_KERNEL);
 	if (!afe)
 		return -ENOMEM;
 
-	afe->platform_priv = devm_kzalloc(&pdev->dev, sizeof(*afe_priv),
+	afe->platform_priv = devm_kzalloc(dev, sizeof(*afe_priv),
 					  GFP_KERNEL);
 	if (!afe->platform_priv)
 		return -ENOMEM;
 
 	afe_priv = afe->platform_priv;
 	afe->dev = &pdev->dev;
-	dev = afe->dev;
+
+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	afe->base_addr = devm_ioremap_resource(&pdev->dev, res);
+	if (IS_ERR(afe->base_addr))
+		return PTR_ERR(afe->base_addr);
 
 	/* initial audio related clock */
 	ret = mt8195_afe_init_clock(afe);
@@ -3084,17 +3093,6 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 	}
 
 	spin_lock_init(&afe_priv->afe_ctrl_lock);
-
-	/* regmap init */
-	afe->regmap = syscon_node_to_regmap(dev->parent->of_node);
-	if (IS_ERR(afe->regmap))
-		return PTR_ERR(afe->regmap);
-
-	ret = regmap_attach_dev(dev, afe->regmap, &mt8195_afe_regmap_config);
-	if (ret) {
-		dev_err(dev, "regmap_attach_dev fail, ret %d\n", ret);
-		return ret;
-	}
 
 	mutex_init(&afe->irq_alloc_lock);
 
@@ -3142,7 +3140,7 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 	for (i = 0; i < ARRAY_SIZE(dai_register_cbs); i++) {
 		ret = dai_register_cbs[i](afe);
 		if (ret) {
-			dev_warn(afe->dev, "dai register i %d fail, ret %d\n",
+			dev_warn(dev, "dai register i %d fail, ret %d\n",
 				 i, ret);
 			return ret;
 		}
@@ -3151,7 +3149,7 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 	/* init dai_driver and component_driver */
 	ret = mtk_afe_combine_sub_dai(afe);
 	if (ret) {
-		dev_warn(afe->dev, "mtk_afe_combine_sub_dai fail, ret %d\n",
+		dev_warn(dev, "mtk_afe_combine_sub_dai fail, ret %d\n",
 			 ret);
 		return ret;
 	}
@@ -3165,56 +3163,68 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, afe);
 
+	mt8195_afe_parse_of(afe, pdev->dev.of_node);
+
 	pm_runtime_enable(dev);
 	if (!pm_runtime_enabled(dev)) {
 		ret = mt8195_afe_runtime_resume(dev);
 		if (ret)
-			goto err_pm_disable;
+			return ret;
 	}
 
 	/* enable clock for regcache get default value from hw */
 	afe_priv->pm_runtime_bypass_reg_ctl = true;
-	pm_runtime_get_sync(&pdev->dev);
+	pm_runtime_get_sync(dev);
 
-	ret = regmap_reinit_cache(afe->regmap, &mt8195_afe_regmap_config);
-	if (ret) {
-		dev_dbg(dev, "regmap_reinit_cache fail, ret %d\n", ret);
-		return ret;
+	afe->regmap = devm_regmap_init_mmio(&pdev->dev, afe->base_addr,
+					    &mt8195_afe_regmap_config);
+	if (IS_ERR(afe->regmap)) {
+		ret = PTR_ERR(afe->regmap);
+		goto err_pm_put;
 	}
-	mt8195_afe_parse_of(afe, pdev->dev.of_node);
 
-	mt8195_afe_enable_reg_rw_clk(afe);
+	ret = regmap_register_patch(afe->regmap, mt8195_cg_patch,
+				    ARRAY_SIZE(mt8195_cg_patch));
+	if (ret < 0) {
+		dev_err(dev, "Failed to apply cg patch\n");
+		goto err_pm_put;
+	}
 
 	/* register component */
 	ret = devm_snd_soc_register_component(dev, &mt8195_afe_component,
 					      NULL, 0);
 	if (ret) {
 		dev_warn(dev, "err_platform\n");
-		goto err_platform;
+		goto err_pm_put;
 	}
 
-	component = devm_kzalloc(&pdev->dev, sizeof(*component), GFP_KERNEL);
-	if (!component)
-		return -ENOMEM;
+	component = devm_kzalloc(dev, sizeof(*component), GFP_KERNEL);
+	if (!component) {
+		ret = -ENOMEM;
+		goto err_pm_put;
+	}
+
+	ret = snd_soc_component_initialize(component,
+					   &mt8195_afe_pcm_dai_component,
+					   dev);
+	if (ret)
+		goto err_pm_put;
 
 #ifdef CONFIG_DEBUG_FS
 	component->debugfs_prefix = "pcm";
 #endif
 
-	ret = devm_snd_soc_register_component(&pdev->dev,
-					      &mt8195_afe_pcm_dai_component,
-					      afe->dai_drivers,
-					      afe->num_dai_drivers);
+	ret = snd_soc_add_component(component,
+				    afe->dai_drivers,
+				    afe->num_dai_drivers);
 	if (ret) {
 		dev_warn(dev, "err_dai_component\n");
-		goto err_dai_component;
+		goto err_pm_put;
 	}
 
 	mt8195_afe_init_registers(afe);
 
-	mt8195_afe_disable_reg_rw_clk(afe);
-
-	pm_runtime_put_sync(&pdev->dev);
+	pm_runtime_put_sync(dev);
 	afe_priv->pm_runtime_bypass_reg_ctl = false;
 
 	regcache_cache_only(afe->regmap, true);
@@ -3222,11 +3232,8 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
 
 	return 0;
 
-err_dai_component:
-err_platform:
-	mt8195_afe_disable_reg_rw_clk(afe);
+err_pm_put:
 	pm_runtime_put_sync(dev);
-err_pm_disable:
 	pm_runtime_disable(dev);
 
 	return ret;
@@ -3234,10 +3241,15 @@ err_pm_disable:
 
 static int mt8195_afe_pcm_dev_remove(struct platform_device *pdev)
 {
+	struct mtk_base_afe *afe = platform_get_drvdata(pdev);
+
+	snd_soc_unregister_component(&pdev->dev);
+
 	pm_runtime_disable(&pdev->dev);
 	if (!pm_runtime_status_suspended(&pdev->dev))
 		mt8195_afe_runtime_suspend(&pdev->dev);
 
+	mt8195_afe_deinit_clock(afe);
 	return 0;
 }
 
@@ -3250,7 +3262,6 @@ MODULE_DEVICE_TABLE(of, mt8195_afe_pcm_dt_match);
 static const struct dev_pm_ops mt8195_afe_pm_ops = {
 	SET_RUNTIME_PM_OPS(mt8195_afe_runtime_suspend,
 			   mt8195_afe_runtime_resume, NULL)
-	SET_SYSTEM_SLEEP_PM_OPS(mt8195_afe_suspend, mt8195_afe_resume)
 };
 
 static struct platform_driver mt8195_afe_pcm_driver = {
