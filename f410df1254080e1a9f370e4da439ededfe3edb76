@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4998b4_32f13d78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-08T08:17:51Z",
+      "side": 1,
+      "message": "* Patch 12/28 of the series \"coresight: etm4x: Support for system instructions\".\n* We need the patch series to apply future ETM patches cleanly.",
+      "revId": "f410df1254080e1a9f370e4da439ededfe3edb76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
