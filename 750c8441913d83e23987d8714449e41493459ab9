@@ -33,6 +33,23 @@
       "message": "Thanks!!",
       "revId": "750c8441913d83e23987d8714449e41493459ab9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a051ff_3b1b1309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2021-06-09T01:25:21Z",
+      "side": 1,
+      "message": "Hi YH, could you help to set CQ+2 ? Thanks.",
+      "revId": "750c8441913d83e23987d8714449e41493459ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
