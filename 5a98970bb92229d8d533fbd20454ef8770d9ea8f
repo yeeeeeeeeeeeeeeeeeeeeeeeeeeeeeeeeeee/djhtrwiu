@@ -33,6 +33,24 @@
       "message": "Can you point to the bug and tag it with R92 merge request if not yet been done?\nOr file a new bug if in need.\nThanks.",
       "revId": "5a98970bb92229d8d533fbd20454ef8770d9ea8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "622443db_1bcfdf5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187639
+      },
+      "writtenOn": "2021-06-09T01:02:29Z",
+      "side": 1,
+      "message": "Done. Thanks.",
+      "parentUuid": "bfcc82d1_fae96cb8",
+      "revId": "5a98970bb92229d8d533fbd20454ef8770d9ea8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
