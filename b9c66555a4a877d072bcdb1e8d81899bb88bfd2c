@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8908358_e0393502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156626
+      },
+      "writtenOn": "2021-06-09T15:58:34Z",
+      "side": 1,
+      "message": "Thank You Alex for prompt respond and merging this patches!",
+      "revId": "b9c66555a4a877d072bcdb1e8d81899bb88bfd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
