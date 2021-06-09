@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fef212d_d79d1350",
+        "filename": "drivers/platform/x86/intel_pmc_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1003000
+      },
+      "writtenOn": "2021-06-09T02:12:16Z",
+      "side": 1,
+      "message": "There are some comments on the list: https://lore.kernel.org/patchwork/patch/1406069/\n\nCan you please ensure they get addressed and the updated changes cherry-picked to chromium tree?",
+      "range": {
+        "startLine": 625,
+        "startChar": 2,
+        "endLine": 625,
+        "endChar": 15
+      },
+      "revId": "d453a1259b4cfd396a216c127e2dd3c348809e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
