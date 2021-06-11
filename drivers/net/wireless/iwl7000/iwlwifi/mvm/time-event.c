@@ -695,7 +695,12 @@ static bool __iwl_mvm_remove_time_event(struct iwl_mvm *mvm,
 			/* Session protection is still ongoing. Cancel it */
 			iwl_mvm_cancel_session_protection(mvm, mvmvif, id);
 			if (iftype == NL80211_IFTYPE_P2P_DEVICE) {
+<<<<<<< HEAD   (f77055 CHROMIUM: iwl7000: chromeOS: fix backport version for cfg802)
 				iwl_mvm_p2p_roc_finished(mvm);
+=======
+				set_bit(IWL_MVM_STATUS_NEED_FLUSH_P2P, &mvm->status);
+				iwl_mvm_roc_finished(mvm);
+>>>>>>> BRANCH (450442 FROMLIST: HID: input: add mapping for KEY_KBD_LAYOUT_NEXT)
 			}
 		}
 		return false;
@@ -1023,7 +1028,11 @@ void iwl_mvm_stop_roc(struct iwl_mvm *mvm, struct ieee80211_vif *vif)
 		if (vif->type == NL80211_IFTYPE_P2P_DEVICE) {
 			iwl_mvm_cancel_session_protection(mvm, mvmvif,
 							  mvmvif->time_event_data.id);
+<<<<<<< HEAD   (f77055 CHROMIUM: iwl7000: chromeOS: fix backport version for cfg802)
 			iwl_mvm_p2p_roc_finished(mvm);
+=======
+			set_bit(IWL_MVM_STATUS_NEED_FLUSH_P2P, &mvm->status);
+>>>>>>> BRANCH (450442 FROMLIST: HID: input: add mapping for KEY_KBD_LAYOUT_NEXT)
 		} else {
 			iwl_mvm_remove_aux_roc_te(mvm, mvmvif,
 						  &mvmvif->time_event_data);

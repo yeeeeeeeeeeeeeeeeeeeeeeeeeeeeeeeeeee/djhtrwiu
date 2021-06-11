@@ -2581,9 +2581,27 @@ static inline void dev_sw_netstats_rx_add(struct net_device *dev, unsigned int l
 
 #endif /* < 5.10 */
 
+<<<<<<< HEAD   (f77055 CHROMIUM: iwl7000: chromeOS: fix backport version for cfg802)
 #if CFG80211_VERSION < KERNEL_VERSION(5,11,0) &&     \
 	(CFG80211_VERSION < KERNEL_VERSION(5,4,0) || \
 	 CFG80211_VERSION >= KERNEL_VERSION(5,5,0))
+=======
+#if CFG80211_VERSION < KERNEL_VERSION(5,13,0)
+#define ieee80211_data_to_8023_exthdr iwl7000_ieee80211_data_to_8023_exthdr
+int ieee80211_data_to_8023_exthdr(struct sk_buff *skb, struct ethhdr *ehdr,
+				  const u8 *addr, enum nl80211_iftype iftype,
+				  u8 data_offset, bool is_amsdu);
+
+#define ieee80211_data_to_8023 iwl7000_ieee80211_data_to_8023
+static inline int ieee80211_data_to_8023(struct sk_buff *skb, const u8 *addr,
+					 enum nl80211_iftype iftype)
+{
+	return ieee80211_data_to_8023_exthdr(skb, NULL, addr, iftype, 0, false);
+}
+#endif /* CFG80211_VERSION < KERNEL_VERSION(5,13,0) */
+
+#if CFG80211_VERSION < KERNEL_VERSION(5,4,0)
+>>>>>>> BRANCH (450442 FROMLIST: HID: input: add mapping for KEY_KBD_LAYOUT_NEXT)
 enum nl80211_sar_type {
 	NL80211_SAR_TYPE_NONE,
 };

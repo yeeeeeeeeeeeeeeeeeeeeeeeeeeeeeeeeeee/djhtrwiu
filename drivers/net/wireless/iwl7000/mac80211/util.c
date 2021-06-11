@@ -1962,8 +1962,12 @@ static int ieee80211_build_preq_ies_band(struct ieee80211_sub_if_data *sdata,
 		*offset = noffset;
 	}
 
+<<<<<<< HEAD   (f77055 CHROMIUM: iwl7000: chromeOS: fix backport version for cfg802)
 	iftype = ieee80211_vif_type_p2p(&sdata->vif);
 	he_cap = ieee80211_get_he_iftype_cap(sband, iftype);
+=======
+	he_cap = ieee80211_get_he_sta_cap(sband);
+>>>>>>> BRANCH (450442 FROMLIST: HID: input: add mapping for KEY_KBD_LAYOUT_NEXT)
 	if (he_cap &&
 	    cfg80211_any_usable_channels(local->hw.wiphy, BIT(sband->band),
 					 IEEE80211_CHAN_NO_HE)) {
