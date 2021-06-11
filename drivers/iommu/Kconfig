@@ -500,6 +500,7 @@ config VIRTIO_IOMMU
 config IOMMU_IO_BUFFER
 	bool "Use IOMMU bounce buffers"
 	depends on IOMMU_DMA
+	default y
 	help
 	  Use bounce buffers for small, streaming DMA operations. This may
 	  have performance benefits on systems where establishing IOMMU mappings
