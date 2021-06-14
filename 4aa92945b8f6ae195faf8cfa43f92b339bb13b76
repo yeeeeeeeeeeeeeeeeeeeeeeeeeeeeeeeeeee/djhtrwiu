@@ -16,6 +16,24 @@
       "message": "There\u0027s a series on the lists that purports to \"fix\" this one. I didn\u0027t dig into the discussion, so I\u0027m not sure if it\u0027s a concern or not: https://lore.kernel.org/linux-nvme/20210417023323.852530-1-damien.lemoal@wdc.com/T/\n",
       "revId": "4aa92945b8f6ae195faf8cfa43f92b339bb13b76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5c881d_71fefc1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-14T20:48:42Z",
+      "side": 1,
+      "message": "Looking also at https://patchwork.kernel.org/project/linux-block/cover/20210416030528.757513-1-damien.lemoal@wdc.com/.\nThese patches have not landed upstream and we are not sing zoned devices anyway [aka shingle drives]",
+      "parentUuid": "ba28a071_49778999",
+      "revId": "4aa92945b8f6ae195faf8cfa43f92b339bb13b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
