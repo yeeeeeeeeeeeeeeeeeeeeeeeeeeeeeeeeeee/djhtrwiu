@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28f5371_df018dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260470
+      },
+      "writtenOn": "2021-06-14T21:12:39Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure what zoned devices were, so I just wanted someone to confirm that the series on the list wasn\u0027t fixing some important bug for our use cases. Thanks!",
+      "revId": "95c2b9c1d6d2d6a3cb923ea541fc110b7ef7e6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
