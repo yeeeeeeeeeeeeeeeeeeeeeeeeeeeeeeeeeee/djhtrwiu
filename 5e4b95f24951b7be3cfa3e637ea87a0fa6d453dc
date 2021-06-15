@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "749edc51_85aed616",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347075
+      },
+      "writtenOn": "2021-06-15T06:46:44Z",
+      "side": 1,
+      "message": "* Patch 1/20 of the series \"coresight: Add support for ETE and TRBE\" https://lore.kernel.org/lkml/20210405164307.1720226-1-suzuki.poulose@arm.com/;\n* We don\u0027t use ETE and TRBE on Chrome OS arm devices but we need the patches to apply ETM strobing cleanly;\n* We can skip 4 patches with documentations, 3 KVM patches and the TRBE driver from the series.",
+      "revId": "5e4b95f24951b7be3cfa3e637ea87a0fa6d453dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
