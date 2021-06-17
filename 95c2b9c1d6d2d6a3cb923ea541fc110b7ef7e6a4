@@ -16,6 +16,23 @@
       "message": "I wasn\u0027t sure what zoned devices were, so I just wanted someone to confirm that the series on the list wasn\u0027t fixing some important bug for our use cases. Thanks!",
       "revId": "95c2b9c1d6d2d6a3cb923ea541fc110b7ef7e6a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a24307b_953d418d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-06-17T15:05:02Z",
+      "side": 1,
+      "message": "This patch is causing the CQ to fail\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/cq/amd64-generic-kernel-v5_4-buildtest-cq/b8844236045839957728/overview\n\namd64-generic is compiled with CONFIG_BLK_DEV_ZONED and failed to compiled.\n\nI need to include\nd41003513e61d block: rework zone reporting, but then it includes more zoned patch.\nSince we are not using that feature, I remove that patch.",
+      "revId": "95c2b9c1d6d2d6a3cb923ea541fc110b7ef7e6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
