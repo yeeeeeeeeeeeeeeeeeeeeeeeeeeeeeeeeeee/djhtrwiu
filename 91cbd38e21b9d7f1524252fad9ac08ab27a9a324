@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d6aa17_a0c492fb",
+        "filename": "drivers/gpu/arm/valhall/device/mali_kbase_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-06-17T11:31:54Z",
+      "side": 1,
+      "message": "nit: remove the space\n\nQQ: why CL:1905194 don\u0027t need to cast the type?",
+      "range": {
+        "startLine": 202,
+        "startChar": 17,
+        "endLine": 202,
+        "endChar": 18
+      },
+      "revId": "91cbd38e21b9d7f1524252fad9ac08ab27a9a324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
