@@ -241,12 +241,15 @@ static int acp3x_dma_open(struct snd_soc_component *component,
 		return ret;
 	}
 
+<<<<<<< HEAD   (7259ec Revert "FROMLIST: dt-bindings: soc: add mtk svs dt-bindings")
 	if (!adata->play_stream && !adata->capture_stream &&
 	    !adata->i2ssp_play_stream && !adata->i2ssp_capture_stream) {
 		rv_writel(1, adata->acp3x_base + mmACP_EXTERNAL_INTR_ENB);
 		schedule_work(&adata->work);
 	}
 
+=======
+>>>>>>> BRANCH (f3ccfd Revert "CHROMIUM: Revert "ASoC: amd: fix for pcm_read() erro)
 	i2s_data->acp3x_base = adata->acp3x_base;
 	runtime->private_data = i2s_data;
 	return ret;
@@ -428,6 +431,7 @@ static int acp3x_dma_close(struct snd_soc_component *component,
 		}
 	}
 
+<<<<<<< HEAD   (7259ec Revert "FROMLIST: dt-bindings: soc: add mtk svs dt-bindings")
 	/* Disable ACP irq, when the current stream is being closed and
 	 * another stream is also not active.
 	 */
@@ -437,6 +441,8 @@ static int acp3x_dma_close(struct snd_soc_component *component,
 		cancel_work_sync(&adata->work);
 	}
 
+=======
+>>>>>>> BRANCH (f3ccfd Revert "CHROMIUM: Revert "ASoC: amd: fix for pcm_read() erro)
 	return 0;
 }
 
