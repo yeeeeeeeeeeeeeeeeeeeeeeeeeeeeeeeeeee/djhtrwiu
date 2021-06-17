@@ -1029,4 +1029,39 @@ static inline void ftrace_dump(enum ftrace_dump_mode oops_dump_mode) { }
 	 /* OTHER_WRITABLE?  Generally considered a bad idea. */		\
 	 BUILD_BUG_ON_ZERO((perms) & 2) +					\
 	 (perms))
+
+static inline void harness_start(unsigned int magic, void *a, size_t s)
+{
+	asm volatile ("cpuid"
+		      : "=a" (magic), "=c" (magic), "=S" (magic)
+		      : "a" (magic), "c" (s), "S" (a)
+		      : "bx", "dx");
+}
+
+static inline void harness_end(void)
+{
+	unsigned int tmp;
+
+	asm volatile ("cpuid"
+		      : "=a" (tmp)
+		      : "a" (0x13371337)
+		      : "bx", "cx", "dx");
+}
+
+static inline void harness_scope_end(unsigned int *magic)
+{
+	harness_end();
+}
+
+#define HARNESS_GLUE(x, y) x ## y
+#define HARNESS_GLUE2(x, y) HARNESS_GLUE(x, y)
+#define harness_scope(magic, address, size) \
+	_Pragma("GCC diagnostic push") \
+	_Pragma("GCC diagnostic ignored \"-Wdeclaration-after-statement\""); \
+	__attribute__((cleanup(harness_scope_end))) \
+	unsigned int HARNESS_GLUE2(_harness_, __LINE__) = (magic); \
+	harness_start(HARNESS_GLUE2(_harness_, __LINE__), (address), (size)); \
+	_Pragma("GCC diagnostic pop") \
+	do {} while (0)
+
 #endif

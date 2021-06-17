@@ -694,6 +694,8 @@ static int hw_atl_b0_hw_ring_rx_receive(struct aq_hw_s *self,
 		unsigned int pkt_type = 0U;
 		u8 rx_stat = 0U;
 
+		// harness_scope(0x13375490, rxd_wb, sizeof(*rxd_wb));
+
 		if (!(rxd_wb->status & 0x1U)) { /* RxD is not done */
 			break;
 		}

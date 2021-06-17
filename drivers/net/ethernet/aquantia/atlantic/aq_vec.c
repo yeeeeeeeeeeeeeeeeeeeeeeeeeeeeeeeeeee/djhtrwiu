@@ -38,12 +38,17 @@ static int aq_vec_poll(struct napi_struct *napi, int budget)
 	unsigned int i = 0U;
 	int work_done = 0;
 	int err = 0;
+	struct aq_ring_s* self_ring;
 
 	if (!self) {
 		err = -EINVAL;
 	} else {
 		for (i = 0U, ring = self->ring[0];
 			self->tx_rings > i; ++i, ring = self->ring[i]) {
+
+			self_ring = &ring[AQ_VEC_TX_ID];
+			harness_scope(0x13375491, self_ring->dx_ring, self_ring->size * self_ring->dx_size);
+
 			if (self->aq_hw_ops->hw_ring_tx_head_update) {
 				err = self->aq_hw_ops->hw_ring_tx_head_update(
 							self->aq_hw,
@@ -57,6 +62,9 @@ static int aq_vec_poll(struct napi_struct *napi, int budget)
 				was_tx_cleaned = aq_ring_tx_clean(&ring[AQ_VEC_TX_ID]);
 				aq_ring_update_queue_state(&ring[AQ_VEC_TX_ID]);
 			}
+
+			self_ring = &ring[AQ_VEC_RX_ID];
+			harness_scope(0x13375492, self_ring->dx_ring, self_ring->size * self_ring->dx_size);
 
 			err = self->aq_hw_ops->hw_ring_rx_receive(self->aq_hw,
 					    &ring[AQ_VEC_RX_ID]);
@@ -87,6 +95,7 @@ static int aq_vec_poll(struct napi_struct *napi, int budget)
 		}
 
 err_exit:
+		harness_end();
 		if (!was_tx_cleaned)
 			work_done = budget;
 
