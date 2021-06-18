@@ -22,6 +22,30 @@
       },
       "revId": "91cbd38e21b9d7f1524252fad9ac08ab27a9a324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be7715d_6b922603",
+        "filename": "drivers/gpu/arm/valhall/device/mali_kbase_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-18T07:22:34Z",
+      "side": 1,
+      "message": "Done.\n\nI guess 4.19 kernel didn\u0027t enable the one or both of the \u0027-Werror\u0027 and \u0027-Wconstant-conversion\u0027, so I only get the following error on 5.4:\n  \n/mnt/host/source/src/third_party/kernel/v5.4/drivers/gpu/arm/valhall/device/mali_kbase_device.c:202:4: error: implicit conversion from \u0027unsigned long long\u0027 to \u0027unsigned int\n\u0027 changes value from 18446744073709551615 to 4294967295 [-Werror,-Wconstant-conversion]",
+      "parentUuid": "d0d6aa17_a0c492fb",
+      "range": {
+        "startLine": 202,
+        "startChar": 17,
+        "endLine": 202,
+        "endChar": 18
+      },
+      "revId": "91cbd38e21b9d7f1524252fad9ac08ab27a9a324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
