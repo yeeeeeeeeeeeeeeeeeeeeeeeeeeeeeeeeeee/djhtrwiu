@@ -32,24 +32,20 @@ static struct mdw_mem *mdw_cmd_get_mem(struct mdw_fpriv *mpriv, uint64_t handle)
 	struct mdw_mem *m = NULL;
 
 	m = mdw_mem_get(mpriv, handle);
-	if (!m)
+	if (m == NULL)
 		return NULL;
 
-	/* inc ref cnt */
-	if (mdw_mem_dma_map(mpriv, m))
-		return NULL;
-
-	mdw_cmd_debug("u(%p) get cmdbuf(%llu)\n", mpriv, handle);
+	mdw_mem_dma_map(m);
+	mdw_cmd_debug("u(%p) get cmdbuf(%p/%llu)(%p/0x%llx)\n",
+		mpriv, m, handle, m->vaddr, m->device_va);
 
 	return m;
 }
 
 static int mdw_cmd_put_mem(struct mdw_fpriv *mpriv, struct mdw_mem *m)
 {
-	mdw_cmd_debug("u(%p) put cmdbuf(%p/%llu)\n", mpriv, m, m->handle);
-
-	/* dec ref cnf */
-	return mdw_mem_dma_unmap(mpriv, m);
+	mdw_mem_dma_unmap(m);
+	return 0;
 }
 
 static void mdw_cmd_put_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
@@ -73,7 +69,7 @@ static void mdw_cmd_put_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 			}
 		}
 	}
-	mdw_mem_dma_unmap(mpriv, c->cmdbufs);
+
 	mdw_mem_free(mpriv, c->cmdbufs);
 	c->cmdbufs = NULL;
 }
@@ -90,18 +86,12 @@ static int mdw_cmd_get_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 
 	/* alloc cmdbuf by dmabuf */
 	c->cmdbufs = mdw_mem_alloc(mpriv, c->size_cmdbufs, MDW_DEFAULT_ALIGN,
-		(1ULL << MDW_MEM_IOCTL_ALLOC_CACHEABLE));
+		(1ULL << MDW_MEM_IOCTL_ALLOC_CACHEABLE), MDW_MEM_TYPE_INTERNAL);
 	if (!c->cmdbufs) {
 		mdw_drv_err("cmd(%p.%d) alloc buffer for duplicate fail\n",
 			mpriv, c->id);
 		ret = -ENOMEM;
 		goto out;
-	}
-	ret = mdw_mem_dma_map(mpriv, c->cmdbufs);
-	if (ret) {
-		mdw_drv_err("cmd(%p.%d) map buffer for duplicate fail\n",
-			mpriv, c->id);
-		goto free_cmdbufs;
 	}
 
 	mdw_cmd_debug("alloc internal cmdbuf(%p)\n", c->cmdbufs);
