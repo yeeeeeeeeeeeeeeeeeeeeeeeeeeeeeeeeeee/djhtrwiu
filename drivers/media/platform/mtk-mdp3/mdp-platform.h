@@ -54,5 +54,8 @@
 #define MM_MUTEX_MOD_OFFSET	0x30
 #define MM_MUTEX_SOF_OFFSET	0x2c
 
+#define MM_RDMA0_CLK_NUM 2
+#define MM_DIRECT_LINK_CLK_NUM 4
+
 #endif  /* __MDP_PLATFORM_H__ */
 
