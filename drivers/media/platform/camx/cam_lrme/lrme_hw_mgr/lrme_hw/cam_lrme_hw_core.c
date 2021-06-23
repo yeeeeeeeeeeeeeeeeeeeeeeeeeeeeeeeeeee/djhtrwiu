@@ -78,8 +78,7 @@ static int cam_lrme_hw_dump(struct cam_hw_info *lrme_hw,
 	struct cam_lrme_core *lrme_core =
 		(struct cam_lrme_core *)lrme_hw->core_info;
 	struct cam_lrme_frame_request *req = NULL;
-	struct timeval cur_time;
-	uint64_t diff = 0;
+	ktime_t cur_time;
 	char *dst;
 	uint64_t *addr, *start;
 	uint32_t min_len, remain_len;
@@ -103,25 +102,23 @@ static int cam_lrme_hw_dump(struct cam_hw_info *lrme_hw,
 		mutex_unlock(&lrme_hw->hw_mutex);
 		return 0;
 	}
-	cam_common_util_get_curr_timestamp(&cur_time);
-	diff = cam_common_util_get_time_diff(&cur_time,
-		&req->submit_timestamp);
-	if (diff < CAM_LRME_RESPONSE_TIME_THRESHOLD) {
+	cur_time = cam_common_util_get_curr_timestamp();
+	if (ktime_us_delta(cur_time, req->submit_timestamp) < CAM_LRME_RESPONSE_TIME_THRESHOLD) {
 		CAM_INFO(CAM_LRME, "No error req %lld %ld:%06ld %ld:%06ld",
 			dump_args->request_id,
-			req->submit_timestamp.tv_sec,
-			req->submit_timestamp.tv_usec,
-			cur_time.tv_sec,
-			cur_time.tv_usec);
+			ktime_to_timespec64(req->submit_timestamp).tv_sec,
+			ktime_to_timespec64(req->submit_timestamp).tv_nsec / NSEC_PER_USEC,
+			ktime_to_timespec64(cur_time).tv_sec,
+			ktime_to_timespec64(cur_time).tv_nsec / NSEC_PER_USEC);
 		mutex_unlock(&lrme_hw->hw_mutex);
 		return 0;
 	}
 	CAM_INFO(CAM_LRME, "Error req %lld %ld:%06ld %ld:%06ld",
 		dump_args->request_id,
-		req->submit_timestamp.tv_sec,
-		req->submit_timestamp.tv_usec,
-		cur_time.tv_sec,
-		cur_time.tv_usec);
+		ktime_to_timespec64(req->submit_timestamp).tv_sec,
+		ktime_to_timespec64(req->submit_timestamp).tv_nsec / NSEC_PER_USEC,
+		ktime_to_timespec64(cur_time).tv_sec,
+		ktime_to_timespec64(cur_time).tv_nsec / NSEC_PER_USEC);
 	remain_len = dump_args->buf_len - dump_args->offset;
 	min_len =  2 * (sizeof(struct cam_lrme_hw_dump_header) +
 		    CAM_LRME_HW_DUMP_TAG_MAX_LEN);
@@ -139,10 +136,10 @@ static int cam_lrme_hw_dump(struct cam_hw_info *lrme_hw,
 	addr = (uint64_t *)(dst + sizeof(struct cam_lrme_hw_dump_header));
 	start = addr;
 	*addr++ = req->req_id;
-	*addr++ = req->submit_timestamp.tv_sec;
-	*addr++ = req->submit_timestamp.tv_usec;
-	*addr++ = cur_time.tv_sec;
-	*addr++ = cur_time.tv_usec;
+	*addr++ = ktime_to_timespec64(req->submit_timestamp).tv_sec;
+	*addr++ = ktime_to_timespec64(req->submit_timestamp).tv_nsec / NSEC_PER_USEC;
+	*addr++ = ktime_to_timespec64(cur_time).tv_sec;
+	*addr++ = ktime_to_timespec64(cur_time).tv_nsec / NSEC_PER_USEC;
 	hdr->size = hdr->word_size * (addr - start);
 	dump_args->offset += hdr->size +
 		sizeof(struct cam_lrme_hw_dump_header);
@@ -1069,7 +1066,7 @@ int cam_lrme_hw_submit_req(void *hw_priv, void *hw_submit_args,
 		CAM_ERR(CAM_LRME, "Submit req failed");
 		goto error;
 	}
-	cam_common_util_get_curr_timestamp(&frame_req->submit_timestamp);
+	frame_req->submit_timestamp = cam_common_util_get_curr_timestamp();
 	switch (lrme_core->state) {
 	case CAM_LRME_CORE_STATE_PROCESSING:
 		lrme_core->state = CAM_LRME_CORE_STATE_REQ_PROC_PEND;

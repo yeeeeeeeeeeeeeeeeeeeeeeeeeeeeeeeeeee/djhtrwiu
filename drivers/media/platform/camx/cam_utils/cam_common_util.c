@@ -57,21 +57,13 @@ uint32_t cam_common_util_remove_duplicate_arr(int32_t *arr, uint32_t num)
 	return wr_idx;
 }
 
-uint64_t cam_common_util_get_time_diff(struct timeval *t1, struct timeval *t2)
+ktime_t cam_common_util_get_time_diff(ktime_t t1, ktime_t t2)
 {
-	uint64_t diff = 0;
-
-	diff = (t1->tv_sec - t2->tv_sec) * 1000000 +
-		    (t1->tv_usec - t2->tv_usec);
-	return diff;
+	return ktime_sub(t1, t2);
 }
 
-void cam_common_util_get_curr_timestamp(struct timeval *time_stamp)
+ktime_t cam_common_util_get_curr_timestamp(void)
 {
-	struct timespec64 ts;
-
-	ts = ktime_to_timespec64(ktime_get_boottime());
-	time_stamp->tv_sec    = ts.tv_sec;
-	time_stamp->tv_usec   = ts.tv_nsec/1000;
+	return ktime_get_boottime();
 }
 
