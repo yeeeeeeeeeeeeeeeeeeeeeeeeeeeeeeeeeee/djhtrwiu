@@ -855,7 +855,7 @@ static long vfio_platform_ioctl(void *device_data,
 						-EFAULT : -ENOSPC;
 		}
 
-		return = copy_to_user((void __user *)(arg + minsz), supply, sz) ?
+		return copy_to_user((void __user *)(arg + minsz), supply, sz) ?
 				-EFAULT : 0;
 
 	} else if (cmd == VFIO_DEVICE_GET_GPIO_INFO) {
