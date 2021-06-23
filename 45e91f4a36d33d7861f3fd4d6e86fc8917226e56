@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a541de_f8942dd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2021-06-23T05:08:09Z",
+      "side": 1,
+      "message": "Built kernel again just in case, since this is not a clean cherry-pick.",
+      "revId": "45e91f4a36d33d7861f3fd4d6e86fc8917226e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
