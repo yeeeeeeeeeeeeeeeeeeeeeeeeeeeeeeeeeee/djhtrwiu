@@ -2026,6 +2026,11 @@
 				compatible = "mediatek,apu-ctrl-rpmsg";
 				mtk,rpmsg-name = "apu-ctrl-rpmsg";
 			};
+
+			apu_mdw {
+				compatible = "mediatek,apu-mdw-rpmsg";
+				mtk,rpmsg-name = "apu-mdw-rpmsg";
+			};
 		};
 
 		vpu_core0: vpu_core0@19030000 {
@@ -2100,13 +2105,6 @@
 			compatible = "mediatek,mt8192-apu1", "syscon";
 			reg = <0 0x19031000 0 0x1000>;
 			#clock-cells = <1>;
-		};
-
-                mtk_apu_mdw: mtk_apu_mdw {
-                        compatible = "mediatek, apu_mdw";
-                        version = <2>;
-                        dsp_mask = <0xff>;
-                        dla_mask = <0xff>;
 		};
 
 		mtk_apu_mem_code: mtk_apu_mem_code {

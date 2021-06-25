@@ -11,11 +11,12 @@
 #include "mtk_apu_rpmsg.h"
 
 enum {
-	APU_IPI_INIT = 0,
-	APU_IPI_NS_SERVICE = 1,
-	APU_IPI_POWER_ON_DUMMY = 2,
-	APU_IPI_CTRL_RPMSG = 3,
-	APU_IPI_MAX = 4,
+        APU_IPI_INIT = 0,
+	APU_IPI_NS_SERVICE,
+        APU_IPI_POWER_ON_DUMMY,
+        APU_IPI_CTRL_RPMSG,
+        APU_IPI_MIDDLEWARE,
+        APU_IPI_MAX,
 };
 
 struct apu_ipi_desc {

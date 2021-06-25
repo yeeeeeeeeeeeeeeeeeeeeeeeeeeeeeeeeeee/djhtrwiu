@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2020 MediaTek Inc.
  */
 
 #include <linux/mutex.h>
@@ -15,6 +15,7 @@
 #include <linux/list.h>
 #include <linux/kthread.h>
 #include <linux/uaccess.h>
+#include <linux/vmalloc.h>
 #include <linux/atomic.h>
 #if IS_ENABLED(CONFIG_PM_SLEEP)
 #include <linux/device.h>
@@ -22,12 +23,15 @@
 #endif
 
 #include "mdw_cmn.h"
-#include "mdw_ap.h"
+#include "mdw_rsc.h"
+#include "mdw_sched.h"
+#include "mdw_cmd.h"
+
 
 struct mdw_rsc_mgr {
-	unsigned long dev_sup_bmp[BITS_TO_LONGS(MDW_DEV_MAX)];
-	unsigned long dev_avl_bmp[BITS_TO_LONGS(MDW_DEV_MAX)];
-	unsigned long cmd_avl_bmp[BITS_TO_LONGS(MDW_DEV_MAX)];
+	unsigned long dev_sup_bmp[BITS_TO_LONGS(APUSYS_DEVICE_MAX)];
+	unsigned long dev_avl_bmp[BITS_TO_LONGS(APUSYS_DEVICE_MAX)];
+	unsigned long cmd_avl_bmp[BITS_TO_LONGS(APUSYS_DEVICE_MAX)];
 	struct mdw_rsc_tab **tabs;
 
 	uint32_t preempt_policy;
@@ -55,7 +59,7 @@ static struct mutex ws_mtx;
 //----------------------------------------
 static void mdw_rsc_ws_init(void)
 {
-#if defined CONFIG_PM_SLEEP
+#if IS_ENABLED(CONFIG_PM_SLEEP)
 	char ws_name[16];
 
 	if (snprintf(ws_name, sizeof(ws_name)-1, "apusys_secure") < 0) {
@@ -74,7 +78,7 @@ static void mdw_rsc_ws_init(void)
 
 static void mdw_rsc_ws_destroy(void)
 {
-#if defined CONFIG_PM_SLEEP
+#if IS_ENABLED(CONFIG_PM_SLEEP)
 	ws_cnt = 0;
 	wakeup_source_unregister(mdw_rsc_ws);
 #else
@@ -148,7 +152,7 @@ static struct mdw_rsc_tab *mdw_rsc_add_tab(int type)
 	struct mdw_rsc_tab *tab = NULL;
 	char name[32];
 
-	tab = vzalloc(sizeof(*tab));
+	tab = vzalloc(sizeof(struct mdw_rsc_tab));
 	if (!tab)
 		return NULL;
 
@@ -189,7 +193,7 @@ init_queue:
 
 struct mdw_rsc_tab *mdw_rsc_get_tab(int type)
 {
-	if (type >= MDW_DEV_MAX || type < 0)
+	if (type >= MDW_RSC_MAX_NUM || type < 0)
 		return NULL;
 
 	return rsc_mgr.tabs[type];
@@ -219,15 +223,15 @@ struct mdw_queue *mdw_rsc_get_queue(int type)
 
 uint64_t mdw_rsc_get_avl_bmp(void)
 {
-	unsigned long bmp[BITS_TO_LONGS(MDW_DEV_MAX)];
+	unsigned long bmp[BITS_TO_LONGS(APUSYS_DEVICE_MAX)];
 	uint64_t b = 0;
 
 	memset(&bmp, 0, sizeof(unsigned long) *
-		BITS_TO_LONGS(MDW_DEV_MAX));
+		BITS_TO_LONGS(APUSYS_DEVICE_MAX));
 
 	bitmap_and(bmp, rsc_mgr.cmd_avl_bmp,
-		rsc_mgr.dev_avl_bmp, MDW_DEV_MAX);
-	bitmap_to_arr32((uint32_t *)&b, bmp, MDW_DEV_MAX);
+		rsc_mgr.dev_avl_bmp, APUSYS_DEVICE_MAX);
+	bitmap_to_arr32((uint32_t *)&b, bmp, APUSYS_DEVICE_MAX);
 	mdw_flw_debug("bmp(0x%llx)\n", b);
 
 	return b;
@@ -262,9 +266,9 @@ void mdw_rsc_update_avl_bmp(int type)
 		bitmap_clear(rsc_mgr.cmd_avl_bmp, type, 1);
 
 	bitmap_to_arr32((uint32_t *)&cb,
-		rsc_mgr.cmd_avl_bmp, MDW_DEV_MAX);
+		rsc_mgr.cmd_avl_bmp, APUSYS_DEVICE_MAX);
 	bitmap_to_arr32((uint32_t *)&db,
-		rsc_mgr.dev_avl_bmp, MDW_DEV_MAX);
+		rsc_mgr.dev_avl_bmp, APUSYS_DEVICE_MAX);
 
 	mdw_flw_debug("bmp: dev(0x%llx) cmd(0x%llx)\n", db, cb);
 
@@ -282,7 +286,7 @@ static void mdw_rsc_dump_tab(struct seq_file *s, struct mdw_rsc_tab *tab)
 {
 	int j = 0;
 	struct mdw_dev_info *d = NULL;
-	struct mdw_ap_sc *sc = NULL;
+	struct mdw_apu_sc *sc = NULL;
 
 	mutex_lock(&tab->mtx);
 	for (j = 0; j < tab->dev_num; j++) {
@@ -291,7 +295,7 @@ static void mdw_rsc_dump_tab(struct seq_file *s, struct mdw_rsc_tab *tab)
 			continue;
 
 		mutex_lock(&d->mtx);
-		sc = (struct mdw_ap_sc *)d->sc;
+		sc = (struct mdw_apu_sc *)d->sc;
 		if (j == 0) {
 			/* print tab info at dev #0 */
 			mdw_con_info(s, "|%-14s(%7s) |%-9s#%-4d>%46s|\n",
@@ -305,11 +309,11 @@ static void mdw_rsc_dump_tab(struct seq_file *s, struct mdw_rsc_tab *tab)
 				tab->type,
 				" device idx",
 				d->idx);
-			mdw_con_info(s, "|%-14s(%7d) |%-18s= 0x%-39x|\n",
+			mdw_con_info(s, "|%-14s(%7d) |%-18s= 0x%-39llx|\n",
 				" core num ",
 				tab->dev_num,
 				" cmd id",
-				sc == NULL ? 0 : sc->parent->c->id);
+				sc == NULL ? 0 : sc->parent->kid);
 			mdw_con_info(s, "|%-14s(%7u) |%-18s= 0x%-39d|\n",
 				" available",
 				tab->avl_num,
@@ -331,10 +335,10 @@ static void mdw_rsc_dump_tab(struct seq_file *s, struct mdw_rsc_tab *tab)
 				"",
 				" device idx",
 				d->idx);
-			mdw_con_info(s, "|%-24s|%-18s= 0x%-39x|\n",
+			mdw_con_info(s, "|%-24s|%-18s= 0x%-39llx|\n",
 				"",
 				" cmd id",
-				sc == NULL ? 0 : sc->parent->c->id);
+				sc == NULL ? 0 : sc->parent->kid);
 			mdw_con_info(s, "|%-24s|%-18s= 0x%-39d|\n",
 				"",
 				" subcmd idx",
@@ -370,7 +374,7 @@ void mdw_rsc_dump(struct seq_file *s)
 	mutex_lock(&rsc_mgr.mtx);
 
 	/* query list to find apusys device table by type */
-	for (i = 0; i < MDW_DEV_MAX; i++) {
+	for (i = 0; i < APUSYS_DEVICE_MAX; i++) {
 		tab = mdw_rsc_get_tab(i);
 		if (!tab)
 			continue;
@@ -443,8 +447,6 @@ static int mdw_rsc_ucmd(struct mdw_dev_info *d,
 	h.kva = kva;
 	h.iova = iova;
 	h.size = size;
-	mdw_flw_debug("dev(%d-#%d) ucmd(0x%llx/%u)\n",
-		d->type, d->idx, kva, size);
 
 	return d->dev->send_cmd(APUSYS_CMD_USER, &h, d->dev);
 }
@@ -500,23 +502,7 @@ static int mdw_rsc_sec_off(struct mdw_dev_info *d)
 
 static int mdw_rsc_suspend(struct mdw_dev_info *d)
 {
-	struct mdw_rsc_tab *t = mdw_rsc_get_tab(d->type);
-	int ret = 0;
-
-	if (!t)
-		return -ENODEV;
-
-	mutex_lock(&t->mtx);
-	if (d->state != MDW_DEV_INFO_STATE_IDLE) {
-		mdw_drv_warn("dev(%s%d) busy(%d)\n", d->name, d->idx, d->state);
-		ret = -EBUSY;
-		goto out;
-	}
-
-	ret = d->dev->send_cmd(APUSYS_CMD_SUSPEND, NULL, d->dev);
-out:
-	mutex_unlock(&t->mtx);
-	return ret;
+	return d->dev->send_cmd(APUSYS_CMD_SUSPEND, NULL, d->dev);
 }
 
 static int mdw_rsc_resume(struct mdw_dev_info *d)
@@ -582,7 +568,7 @@ static int mdw_rsc_add_dev(struct apusys_device *dev)
 	char name[32], thd_name[32];
 	int ret = 0;
 
-	if (dev->dev_type >= MDW_DEV_MAX) {
+	if (dev->dev_type >= APUSYS_DEVICE_MAX) {
 		mdw_drv_err("invalid device idx(%d)\n", dev->dev_type);
 		return -ENODEV;
 	}
@@ -606,7 +592,7 @@ static int mdw_rsc_add_dev(struct apusys_device *dev)
 	mutex_lock(&tab->mtx);
 
 	/* new dev info */
-	d = vzalloc(sizeof(*d));
+	d = vzalloc(sizeof(struct mdw_dev_info));
 	if (!d) {
 		ret = -ENOMEM;
 		goto out;
@@ -673,7 +659,7 @@ static int mdw_rsc_delete_dev(struct mdw_dev_info *d)
 {
 	struct mdw_rsc_tab *tab = NULL;
 
-	if (d->type >= MDW_DEV_MAX || d->type < 0 ||
+	if (d->type >= APUSYS_DEVICE_MAX || d->type < 0 ||
 		d->idx >= MDW_RSC_TAB_DEV_MAX || d->idx < 0)
 		return -EINVAL;
 
@@ -761,11 +747,8 @@ static int mdw_rsc_get_norm_prio(struct mdw_dev_info *in)
 {
 	struct mdw_rsc_tab *tab = NULL;
 	struct mdw_dev_info *d = NULL;
-	struct mdw_ap_sc *sc = NULL;
+	struct mdw_apu_sc *sc = NULL;
 	int type = 0, prio = -ENOENT;
-
-	if (in->idx >= MDW_RSC_TAB_DEV_MAX || in->idx < 0)
-		return -EINVAL;
 
 	type = in->type % APUSYS_DEVICE_RT;
 	tab = mdw_rsc_get_tab(type);
@@ -778,8 +761,8 @@ static int mdw_rsc_get_norm_prio(struct mdw_dev_info *in)
 
 	mutex_lock(&d->mtx);
 	if (d->sc) {
-		sc = (struct mdw_ap_sc *)d->sc;
-		prio = sc->parent->c->priority;
+		sc = (struct mdw_apu_sc *)d->sc;
+		prio = sc->parent->hdr->priority;
 	}
 	mutex_unlock(&d->mtx);
 
@@ -844,27 +827,6 @@ lock_dev:
 	return d;
 }
 
-static void mdw_rsc_req_add(struct mdw_rsc_req *req)
-{
-	list_add_tail(&req->r_item, &rsc_mgr.r_list);
-}
-
-static void mdw_rsc_req_delete(struct mdw_rsc_req *req)
-{
-	struct list_head *tmp = NULL, *list_ptr = NULL;
-	struct mdw_rsc_req *tmp_req = NULL;
-
-	list_for_each_safe(list_ptr, tmp, &rsc_mgr.r_list) {
-		tmp_req = list_entry(list_ptr, struct mdw_rsc_req, r_item);
-		if (tmp_req == req) {
-			list_del(&req->r_item);
-			return;
-		}
-	}
-	mdw_drv_warn("req(%u/0x%llx) not in list\n",
-		req->num[APUSYS_DEVICE_VPU], req->acq_bmp);
-}
-
 static void mdw_rsc_req_done(struct kref *ref)
 {
 	struct mdw_rsc_req *req =
@@ -875,7 +837,7 @@ static void mdw_rsc_req_done(struct kref *ref)
 
 	mdw_flw_debug("req(%p)\n", req);
 
-	mdw_rsc_req_delete(req);
+	list_del(&req->r_item);
 	complete(&req->complt);
 
 	if (req->cb_async)
@@ -884,7 +846,7 @@ static void mdw_rsc_req_done(struct kref *ref)
 
 static int mdw_rsc_req_add_dev(struct mdw_dev_info *d, struct mdw_rsc_req *req)
 {
-	if (d->type >= MDW_DEV_MAX || d->type < 0)
+	if (d->type >= APUSYS_DEVICE_MAX || d->type < 0)
 		return -EINVAL;
 
 	mutex_lock(&req->mtx);
@@ -938,9 +900,9 @@ int mdw_rsc_get_dev(struct mdw_rsc_req *req)
 
 	while (1) {
 		type = find_next_bit((unsigned long *)&req->acq_bmp,
-			MDW_DEV_MAX, type + 1);
+			APUSYS_DEVICE_MAX, type + 1);
 		mdw_flw_debug("dev(%d) bmp(0x%llx)\n", type, req->acq_bmp);
-		if (type >= MDW_DEV_MAX || type < 0)
+		if (type >= APUSYS_DEVICE_MAX || type < 0)
 			break;
 
 		tab = mdw_rsc_get_tab(type);
@@ -982,24 +944,18 @@ int mdw_rsc_get_dev(struct mdw_rsc_req *req)
 	if (req->mode == MDW_DEV_INFO_GET_MODE_TRY) {
 		if (!get_total)
 			ret = -ENODEV;
-		mutex_unlock(&rsc_mgr.mtx);
 		goto out;
 	}
 
 	if (req->acq_bmp) {
 		/* add to rsc list */
 		req->in_list = true;
-		mdw_rsc_req_add(req);
+		list_add_tail(&req->r_item, &rsc_mgr.r_list);
 		/* wait if sync mode */
 		if (req->mode == MDW_DEV_INFO_GET_MODE_SYNC) {
 			mutex_unlock(&rsc_mgr.mtx);
-			ret = wait_for_completion_interruptible(&req->complt);
+			wait_for_completion_interruptible(&req->complt);
 			mutex_lock(&rsc_mgr.mtx);
-			if (ret) {
-				mdw_drv_warn("wait sync completion(%d)\n", ret);
-				mdw_rsc_req_delete(req);
-				goto fail_wait_sync;
-			}
 		}
 		if (req->mode == MDW_DEV_INFO_GET_MODE_ASYNC)
 			ret = -EAGAIN;
@@ -1009,20 +965,18 @@ int mdw_rsc_get_dev(struct mdw_rsc_req *req)
 			req->cb_async(req);
 	}
 
-	mutex_unlock(&rsc_mgr.mtx);
 	goto out;
 
-fail_wait_sync:
 fail_first_get:
 fail_check_num:
 fail_get_tab:
-	mutex_unlock(&rsc_mgr.mtx);
 	list_for_each_safe(list_ptr, tmp, &req->d_list) {
 		d = list_entry(list_ptr, struct mdw_dev_info, r_item);
 		list_del(&d->r_item);
 		mdw_rsc_put_dev(d);
 	}
 out:
+	mutex_unlock(&rsc_mgr.mtx);
 	mdw_rsc_update_avl_bmp(type);
 	return ret;
 }
@@ -1134,11 +1088,11 @@ int mdw_rsc_init(void)
 {
 	memset(&rsc_mgr, 0, sizeof(rsc_mgr));
 	rsc_mgr.tabs = vzalloc
-		(sizeof(struct mdw_rsc_tab *) * MDW_DEV_MAX);
+		(sizeof(struct mdw_rsc_tab *) * APUSYS_DEVICE_MAX);
 
-	bitmap_zero(rsc_mgr.cmd_avl_bmp, MDW_DEV_MAX);
-	bitmap_zero(rsc_mgr.dev_avl_bmp, MDW_DEV_MAX);
-	bitmap_zero(rsc_mgr.dev_sup_bmp, MDW_DEV_MAX);
+	bitmap_zero(rsc_mgr.cmd_avl_bmp, APUSYS_DEVICE_MAX);
+	bitmap_zero(rsc_mgr.dev_avl_bmp, APUSYS_DEVICE_MAX);
+	bitmap_zero(rsc_mgr.dev_sup_bmp, APUSYS_DEVICE_MAX);
 	INIT_LIST_HEAD(&rsc_mgr.r_list);
 	rsc_mgr.preempt_policy = MDW_PREEMPT_PLCY_RR_SIMPLE;
 	mutex_init(&rsc_mgr.mtx);
@@ -1147,15 +1101,15 @@ int mdw_rsc_init(void)
 	return mdw_sched_init();
 }
 
-void mdw_rsc_deinit(void)
+void mdw_rsc_exit(void)
 {
 	int type = 0, idx = 0;
 	struct mdw_dev_info *d = NULL;
 	struct mdw_rsc_tab *tab = NULL;
 
-	mdw_sched_deinit();
+	mdw_sched_exit();
 
-	for (type = 0; type < MDW_DEV_MAX; type++) {
+	for (type = 0; type < APUSYS_DEVICE_MAX; type++) {
 		for (idx = 0; idx < mdw_rsc_get_dev_num(type); idx++) {
 			d = mdw_rsc_get_dinfo(type, idx);
 			if (!d)
@@ -1182,7 +1136,7 @@ int apusys_register_device(struct apusys_device *dev)
 		return -EINVAL;
 
 	if (dev->dev_type > APUSYS_DEVICE_NONE &&
-		dev->dev_type < MDW_DEV_MAX)
+		dev->dev_type < APUSYS_DEVICE_MAX)
 		ret = mdw_rsc_add_dev(dev);
 
 	return ret;
@@ -1194,7 +1148,7 @@ int apusys_unregister_device(struct apusys_device *dev)
 	struct list_head *tmp = NULL, *list_ptr = NULL;
 	struct mdw_dev_info *d = NULL;
 
-	mdw_flw_debug("dev(%d-#%d)\n", dev->dev_type, dev->idx);
+	mdw_flw_debug("\n");
 
 	tab = mdw_rsc_get_tab(dev->dev_type);
 	if (!tab)
