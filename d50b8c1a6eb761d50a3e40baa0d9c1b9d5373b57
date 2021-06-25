@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3db18c_0c1e97d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-06-25T19:58:27Z",
+      "side": 1,
+      "message": "Looks to be a singleton patch upstream.",
+      "revId": "d50b8c1a6eb761d50a3e40baa0d9c1b9d5373b57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
