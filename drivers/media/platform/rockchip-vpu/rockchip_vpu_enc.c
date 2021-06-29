@@ -1207,6 +1207,10 @@ static int rockchip_vpu_queue_setup(struct vb2_queue *vq,
 		ret = -EINVAL;
 	}
 
+	for (i = 0; i < *plane_count; ++i)
+		if (!psize[0])
+			ret = -EINVAL;
+
 	vpu_debug_leave();
 
 	return ret;
