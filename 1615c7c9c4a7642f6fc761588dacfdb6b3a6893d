@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6967ec90_8a371030",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1379411
+      },
+      "writtenOn": "2021-06-30T12:40:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "128947e5_fc649860",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "1615c7c9c4a7642f6fc761588dacfdb6b3a6893d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "229731ee_da5f583a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-24T21:13:31Z",
       "side": 1,
       "message": "Don\u0027t use this tree to pick patches. Pick them from the maintainer tree.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 68
+      },
+      "revId": "1615c7c9c4a7642f6fc761588dacfdb6b3a6893d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff73c3b5_ac40ecb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1379411
+      },
+      "writtenOn": "2021-06-30T12:40:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "229731ee_da5f583a",
       "range": {
         "startLine": 16,
         "startChar": 1,
