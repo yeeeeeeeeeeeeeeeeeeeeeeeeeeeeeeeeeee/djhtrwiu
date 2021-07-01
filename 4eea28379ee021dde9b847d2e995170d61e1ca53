@@ -16,6 +16,24 @@
       "message": "Will this be upstream to kernel 4.19 later? Or this function is factory only feature?",
       "revId": "4eea28379ee021dde9b847d2e995170d61e1ca53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94cb163a_498498cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299975
+      },
+      "writtenOn": "2021-07-01T07:28:25Z",
+      "side": 1,
+      "message": "This function is factory only feature.\nThanks.",
+      "parentUuid": "d21a5acd_eb89214c",
+      "revId": "4eea28379ee021dde9b847d2e995170d61e1ca53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
