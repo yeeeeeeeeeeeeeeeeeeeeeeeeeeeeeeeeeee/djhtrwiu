@@ -5,4 +5,6 @@ ccflags-y += -I$(srctree)/drivers/misc/mediatek/apusys/include/
 
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += power/
 obj-$(CONFIG_MTK_APUSYS_SUPPORT) += debug/
-
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += sw_logger/
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += apusys_rv/
+obj-$(CONFIG_MTK_APUSYS_SUPPORT) += ipi/
