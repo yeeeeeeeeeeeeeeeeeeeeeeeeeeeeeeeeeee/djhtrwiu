@@ -25,3 +25,5 @@ config
 mt8195.dtsi
 mt8195-cherry.dtsi
 cherry TOT
+display upstream patch
+display upstream TOT
