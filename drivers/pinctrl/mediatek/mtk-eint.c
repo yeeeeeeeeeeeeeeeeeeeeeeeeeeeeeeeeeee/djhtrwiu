@@ -383,9 +383,18 @@ static void mtk_eint_irq_handler(struct irq_desc *desc)
 	chained_irq_exit(chip, desc);
 }
 
+#define read_reg(reg)  (*((volatile unsigned int *)(reg)))
 int mtk_eint_do_suspend(struct mtk_eint *eint)
 {
+	unsigned int i;
+	void __iomem *cirq_mask = NULL;
 	mtk_eint_chip_write_mask(eint, eint->base, eint->wake_mask);
+	for(i = 0; i < 14; i++) {
+		cirq_mask = ioremap((0x10204100 + i * 4), 0x10);
+		pr_err("CIRQ: eint suspend cirq %d mask %x\n", i, read_reg(cirq_mask));
+	}
+
+	
 
 	return 0;
 }
