@@ -16,6 +16,24 @@
       "message": "Hi Vitaly, could you send this patch to upstream alsa-devel for review? Then this patch can be labeled FROMLIST instead of CHROMIUM.\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you\n",
       "revId": "7ac66ae82a0cdc1d24411cfa76d0582d02a1a2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e03b6978_963d5850",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289009
+      },
+      "writtenOn": "2021-07-06T01:31:00Z",
+      "side": 1,
+      "message": "Hi Ben,\nThe CL is same workaround solution as octopus.\nThe long term solution will be in SOF\u0026machine driver and it\u0027s under processing(including kernel v4.14\u0026v5.4)\nThis CL will be reverted when L/T solution is ready.\n\nReference:\nL/T solution\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/2967913/7",
+      "parentUuid": "a83e6505_6df2ba98",
+      "revId": "7ac66ae82a0cdc1d24411cfa76d0582d02a1a2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
