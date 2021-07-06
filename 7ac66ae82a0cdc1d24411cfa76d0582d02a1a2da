@@ -34,6 +34,24 @@
       "parentUuid": "a83e6505_6df2ba98",
       "revId": "7ac66ae82a0cdc1d24411cfa76d0582d02a1a2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac05ac2_50aed803",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-07-06T06:59:21Z",
+      "side": 1,
+      "message": "It would take some time to merge the solution in SOF main branch then backport to JSL branch. We will revert this commit by then.",
+      "parentUuid": "e03b6978_963d5850",
+      "revId": "7ac66ae82a0cdc1d24411cfa76d0582d02a1a2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
