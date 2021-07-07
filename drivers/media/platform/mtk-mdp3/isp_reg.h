@@ -23,7 +23,7 @@ enum ISP_DIP_CQ {
 	ISP_DRV_DIP_CQ_NUM,
 	ISP_DRV_DIP_CQ_NONE,
 	/* we only need 12 CQ threads in this chip,
-	 *so we move the following enum behind ISP_DRV_DIP_CQ_NUM
+	 * so we move the following enum behind ISP_DRV_DIP_CQ_NUM
 	 */
 	ISP_DRV_DIP_CQ_THRE12,
 	ISP_DRV_DIP_CQ_THRE13,

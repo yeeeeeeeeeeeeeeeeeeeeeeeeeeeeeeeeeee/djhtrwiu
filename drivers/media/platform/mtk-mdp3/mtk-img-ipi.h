@@ -24,21 +24,20 @@
 #define IMG_IPI_DEBUG   4
 
 struct img_addr {
-	u64 va; /* Used by Linux OS access */
-	u32 pa; /* Used by CM4 access */
-	u32 iova; /* Used by IOMMU HW access */
+	u64 va; /* Used for Linux OS access */
+	u32 pa; /* Used for CM4 access */
+	u32 iova; /* Used for IOMMU HW access */
 } __attribute__ ((__packed__));
 
 struct tuning_addr {
 	u64	present;
-	u32	pa;	/* Used by CM4 access */
-	u32	iova;	/* Used by IOMMU HW access */
+	u32	pa;	/* Used for CM4 access */
+	u32	iova;	/* Used for IOMMU HW access */
 } __attribute__ ((__packed__));
 
-
 struct img_sw_addr {
-	u64 va; /* Used by APMCU access */
-	u32 pa; /* Used by CM4 access */
+	u64 va; /* Used for APMCU access */
+	u32 pa; /* Used for CM4 access */
 } __attribute__ ((__packed__));
 
 struct img_plane_format {
@@ -110,8 +109,8 @@ struct img_ipi_frameparam {
 } __attribute__ ((__packed__));
 
 struct img_sw_buffer {
-	u64	handle;		/* Used by APMCU access */
-	u32	scp_addr;	/* Used by CM4 access */
+	u64	handle;		/* Used for APMCU access */
+	u32	scp_addr;	/* Used for CM4 access */
 } __attribute__ ((__packed__));
 
 struct img_ipi_param {
