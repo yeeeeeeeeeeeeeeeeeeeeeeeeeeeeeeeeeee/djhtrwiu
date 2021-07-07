@@ -16,6 +16,23 @@
       "message": "Thanks Tzung-Bi for coding style.",
       "revId": "1065aa2745703fed54947b20856af995f5a8f158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b25e93_d7888d6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-07-07T03:51:28Z",
+      "side": 1,
+      "message": "LGTM. On the off chance that `ioremap()` does fail, it would result in suspend aborting with an error message, which is acceptable I think.",
+      "revId": "1065aa2745703fed54947b20856af995f5a8f158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
