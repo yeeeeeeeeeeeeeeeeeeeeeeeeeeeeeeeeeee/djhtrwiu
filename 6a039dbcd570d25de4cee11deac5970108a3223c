@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b763e41a_180d8b5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-07-07T05:27:03Z",
+      "side": 1,
+      "message": "LGTM after nit.",
+      "revId": "6a039dbcd570d25de4cee11deac5970108a3223c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1430dab_d62a92b2",
+        "filename": "drivers/media/virtio/virtio_video_helpers.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-07-07T05:27:03Z",
+      "side": 1,
+      "message": "Since we are using ARRAY_SIZE below, why do we need this terminal value in the array?",
+      "revId": "6a039dbcd570d25de4cee11deac5970108a3223c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
