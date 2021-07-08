@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ea2cb1_cc800ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-08T18:38:08Z",
+      "side": 1,
+      "message": "* Set of 11 patches that landed together.\n* git log --oneline 0d155170d6ee^..0d155170d6ee; git show 0d155170d6ee\n* Seem fine to take to smooth future picks.\n",
+      "revId": "9c6f302e28373c83a2898c8fa73fafce3a77647a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
