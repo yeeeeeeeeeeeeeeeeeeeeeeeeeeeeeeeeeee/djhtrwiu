@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde8a08e_173da00c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311397
+      },
+      "writtenOn": "2021-07-08T17:55:48Z",
+      "side": 1,
+      "message": "@Sean Paul\nAny concerns with letting this revert go in?",
+      "revId": "039599ca6a9208e5771f0d37308a4ce263e9554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
