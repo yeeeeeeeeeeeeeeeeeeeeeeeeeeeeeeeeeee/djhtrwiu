@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026f9c1b_09304acf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-07-08T19:35:56Z",
+      "side": 1,
+      "message": "* Set of 3 patches that landed together.\n* git log --oneline 1f1aa3fe0214^..1f1aa3fe0214; git show 1f1aa3fe0214\n* We actually want the sysfs one to get the info exposed there.\n",
+      "revId": "19d3946296611a91e8af6417b793dce9fe17399d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
