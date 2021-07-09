@@ -18,6 +18,25 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 16 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n",
       "revId": "694b7c9fd6c2732a088ddfb63294b4d90d2376bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "96c5ee1b_8681ecc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T12:42:34Z",
+      "side": 1,
+      "message": "scripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --syncconfig Kconfig\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  CHECK   drivers/media/platform/camx/cam_icp/icp_hw/a5_hw/a5_core.c\n  CC      drivers/media/platform/camx/cam_icp/icp_hw/a5_hw/a5_core.o\n  AR      drivers/media/platform/camx/cam_icp/icp_hw/a5_hw/built-in.a\n  AR      drivers/media/platform/camx/cam_icp/icp_hw/built-in.a\n  AR      drivers/media/platform/camx/cam_icp/built-in.a\n  AR      drivers/media/platform/camx/built-in.a\n  AR      drivers/media/platform/built-in.a\n  AR      drivers/media/built-in.a\n  AR      drivers/built-in.a\n  GEN     .version\n  CHK     include/generated/compile.h\n  UPD     include/generated/compile.h\n  CHECK   init/version.c\n  CC      init/version.o\n  AR      init/built-in.a\n  LD      vmlinux.o\n  MODPOST vmlinux.o\n  MODINFO modules.builtin.modinfo\n  LD      .tmp_vmlinux.kallsyms1\n  KSYM    .tmp_vmlinux.kallsyms1.o\n  LD      .tmp_vmlinux.kallsyms2\n  KSYM    .tmp_vmlinux.kallsyms2.o\n  LD      vmlinux\n  SORTEX  vmlinux\n  SYSMAP  System.map\n  Building modules, stage 2.\n  MODPOST 263 modules\n  OBJCOPY arch/arm64/boot/Image\n  GZIP    arch/arm64/boot/Image.gz\n",
+      "revId": "694b7c9fd6c2732a088ddfb63294b4d90d2376bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
