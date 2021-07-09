@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3df21f64_e9ea4993",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T12:26:11Z",
+      "side": 1,
+      "message": "CHECK:SPACING: No space is necessary after a cast\n#33: FILE: drivers/media/platform/camx/cam_icp/icp_hw/a5_hw/a5_core.c:275:\n+\tsrc \u003d (void __iomem *) core_info-\u003efw_kva_addr;\n\ntotal: 0 errors, 0 warnings, 1 checks, 16 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: GERRIT_CHANGE_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "5962d5bc730df4b6fce3d4d817960c8b0dfb974f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "41806ac9_7112233a",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/a5_hw/a5_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-07-09T12:26:11Z",
+      "side": 1,
+      "message": "CHECK:SPACING: No space is necessary after a cast",
+      "revId": "5962d5bc730df4b6fce3d4d817960c8b0dfb974f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
