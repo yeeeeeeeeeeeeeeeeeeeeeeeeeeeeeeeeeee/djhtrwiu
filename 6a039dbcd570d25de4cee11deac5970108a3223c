@@ -86,6 +86,24 @@
       "parentUuid": "d1430dab_d62a92b2",
       "revId": "6a039dbcd570d25de4cee11deac5970108a3223c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d47530_af5eb54e",
+        "filename": "drivers/media/virtio/virtio_video_helpers.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2021-07-13T06:08:33Z",
+      "side": 1,
+      "message": "This looks like a mistake in the original code, there is no need for a terminal value in these arrays. I think you can safely remove it.",
+      "parentUuid": "9e91146d_25f29732",
+      "revId": "6a039dbcd570d25de4cee11deac5970108a3223c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
