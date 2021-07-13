@@ -339,6 +339,8 @@ static const struct mtk_ddp_comp_funcs ddp_merge = {
 	.start = mtk_merge_start,
 	.stop = mtk_merge_stop,
 	.config = mtk_merge_config,
+	.enable_vblank = mtk_merge_enable_vblank,
+	.disable_vblank = mtk_merge_disable_vblank,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_dsc = {
@@ -362,6 +364,24 @@ static const struct mtk_ddp_comp_funcs ddp_dp_intf = {
 };
 #endif
 
+static const struct mtk_ddp_comp_funcs ddp_pseudo_ovl = {
+	.clk_enable = mtk_pseudo_ovl_clk_enable,
+	.clk_disable = mtk_pseudo_ovl_clk_disable,
+	.config = mtk_pseudo_ovl_config,
+	.start = mtk_pseudo_ovl_start,
+	.stop = mtk_pseudo_ovl_stop,
+	.layer_nr = mtk_pseudo_ovl_layer_nr,
+	.layer_config = mtk_pseudo_ovl_layer_config,
+};
+
+static const struct mtk_ddp_comp_funcs ddp_ethdr = {
+	.clk_enable = mtk_ethdr_clk_enable,
+	.clk_disable = mtk_ethdr_clk_disable,
+	.config = mtk_ethdr_config,
+	.start = mtk_ethdr_start,
+	.stop = mtk_ethdr_stop,
+};
+
 static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
 	[MTK_DISP_OVL] = "ovl",
 	[MTK_DISP_OVL_2L] = "ovl-2l",
@@ -383,6 +403,8 @@ static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
 	[MTK_DISP_DSC] = "dsc",
 	[MTK_DISP_DPTX] = "dptx",
 	[MTK_DP_INTF] = "dp-intf",
+	[MTK_DISP_PSEUDO_OVL] = "pseudo_ovl",
+	[MTK_DISP_ETHDR] = "ethdr",
 };
 
 struct mtk_ddp_comp_match {
@@ -434,6 +456,8 @@ static const struct mtk_ddp_comp_match mtk_ddp_matches[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_DP_INTF0] = { MTK_DP_INTF, 0, &ddp_dp_intf },
 	[DDP_COMPONENT_DP_INTF1] = { MTK_DP_INTF, 1, &ddp_dp_intf },
 #endif
+	[DDP_COMPONENT_PSEUDO_OVL] = { MTK_DISP_PSEUDO_OVL, 0, &ddp_pseudo_ovl },
+	[DDP_COMPONENT_ETHDR] = { MTK_DISP_ETHDR, 0, &ddp_ethdr},
 };
 
 static bool mtk_drm_find_comp_in_ddp(struct device *dev,
@@ -489,6 +513,43 @@ unsigned int mtk_drm_find_possible_crtc_by_comp(struct drm_device *drm,
 	return ret;
 }
 
+struct device *mtk_drm_find_next_comp(struct drm_device *drm, struct device *dev)
+{
+	struct mtk_drm_private *private = drm->dev_private;
+	const enum mtk_ddp_comp_id *path;
+	unsigned int path_len = 0;
+	int i;
+
+	if (mtk_drm_find_comp_in_ddp(dev, private->data->main_path,
+				     private->data->main_len,
+				     private->ddp_comp)) {
+		path_len = private->data->main_len;
+		path = private->data->main_path;
+	} else if (mtk_drm_find_comp_in_ddp(dev, private->data->ext_path,
+					    private->data->ext_len,
+					    private->ddp_comp)) {
+		path_len = private->data->ext_len;
+		path = private->data->ext_path;
+	} else if (mtk_drm_find_comp_in_ddp(dev, private->data->third_path,
+					    private->data->third_len,
+					    private->ddp_comp)) {
+		path_len = private->data->third_len;
+		path = private->data->third_path;
+	}
+
+	if (!path_len)
+		return NULL;
+
+	for (i = 0U; i < path_len; i++)
+		if (dev == private->ddp_comp[path[i]].dev)
+			break;
+
+	if (i < (path_len - 1))
+		return private->ddp_comp[path[i + 1]].dev;
+	else
+		return NULL;
+}
+
 int mtk_ddp_comp_init(struct device_node *node, struct mtk_ddp_comp *comp,
 		      enum mtk_ddp_comp_id comp_id)
 {
@@ -523,7 +584,9 @@ int mtk_ddp_comp_init(struct device_node *node, struct mtk_ddp_comp *comp,
 	    type == MTK_DISP_OVL ||
 	    type == MTK_DISP_OVL_2L ||
 	    type == MTK_DISP_PWM ||
-	    type == MTK_DISP_RDMA)
+	    type == MTK_DISP_RDMA ||
+	    type == MTK_DISP_PSEUDO_OVL ||
+	    type == MTK_DISP_ETHDR)
 		return 0;
 
 	priv = devm_kzalloc(comp->dev, sizeof(*priv), GFP_KERNEL);
