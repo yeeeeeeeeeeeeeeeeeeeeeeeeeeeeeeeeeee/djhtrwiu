@@ -720,6 +720,11 @@
 			#clock-cells = <1>;
 		};
 
+		dbgtop: dbgtop@1000d000 {
+			compatible = "mediatek,dbgtop";
+			reg = <0 0x1000d000 0 0x1000>;
+		};
+
 		systimer: timer@10017000 {
 			compatible = "mediatek,mt8192-timer",
 				     "mediatek,mt6765-timer";

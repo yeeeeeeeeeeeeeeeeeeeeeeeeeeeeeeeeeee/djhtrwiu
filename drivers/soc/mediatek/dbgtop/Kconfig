@@ -1,0 +1,15 @@
+config MTK_DBGTOP
+	bool "MTK DBGTOP driver"
+	help
+	  This config enable/disable the dbgtop module,
+	  which controls the reset flow of debugging
+	  features, including DDR reserve mode, DFD,
+	  and data latch.
+
+config MTK_PLATFORM
+        string "Platform name"
+        default "devicetree"
+        help
+          Enter the name of the desired platform configuration directory to
+          include in the build.
+
