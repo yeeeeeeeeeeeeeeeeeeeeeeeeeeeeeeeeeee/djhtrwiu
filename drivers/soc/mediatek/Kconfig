@@ -74,4 +74,5 @@ config MTK_SVS
 	  driver could apply SVS bank voltage to PMIC/Buck.
 
 source "drivers/soc/mediatek/dbgtop/Kconfig"
+source "drivers/soc/mediatek/dfd/Kconfig"
 endmenu

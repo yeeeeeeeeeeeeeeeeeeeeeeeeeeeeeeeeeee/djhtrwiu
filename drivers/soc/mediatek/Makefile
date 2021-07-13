@@ -8,3 +8,4 @@ obj-$(CONFIG_MTK_MMSYS) += mmsys/
 obj-$(CONFIG_MTK_MMSYS) += mtk-mutex.o
 obj-$(CONFIG_MTK_SVS) += mtk-svs.o
 obj-$(CONFIG_MTK_DBGTOP) += dbgtop/
+obj-$(CONFIG_MTK_DFD) += dfd/

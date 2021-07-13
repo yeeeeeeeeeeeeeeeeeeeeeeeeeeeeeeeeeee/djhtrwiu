@@ -1,0 +1,9 @@
+config MTK_DFD
+	bool "Enable MediaTek DFD internal dump"
+	default n
+	help
+	  DFD (Design for Debug) is a debugging tool,
+	  which scans flip-flops and dumps to internal
+	  RAM on the WDT reset. After system reboots,
+	  those values could be showed in exception db
+	  for debugging.

@@ -21,6 +21,7 @@
 #include <linux/moduleparam.h>
 #include <linux/of.h>
 #include <linux/of_device.h>
+#include <linux/of_address.h>
 #include <linux/platform_device.h>
 #include <linux/reset-controller.h>
 #include <linux/types.h>
@@ -219,6 +220,7 @@ static int mtk_wdt_start(struct watchdog_device *wdt_dev)
 	u32 reg;
 	struct mtk_wdt_dev *mtk_wdt = watchdog_get_drvdata(wdt_dev);
 	void __iomem *wdt_base = mtk_wdt->wdt_base;
+
 	int ret;
 
 	ret = mtk_wdt_set_timeout(wdt_dev, wdt_dev->timeout);
@@ -229,6 +231,21 @@ static int mtk_wdt_start(struct watchdog_device *wdt_dev)
 	reg &= ~(WDT_MODE_IRQ_EN | WDT_MODE_DUAL_EN);
 	reg |= (WDT_MODE_EN | WDT_MODE_KEY);
 	iowrite32(reg, wdt_base + WDT_MODE);
+
+	{
+		struct device_node *drm_node;
+		void __iomem *drm_base;
+		drm_node = of_find_compatible_node(NULL, NULL, "mediatek,dbgtop");
+		drm_base = of_iomap(drm_node, 0);
+
+		writel(0x95021e71, wdt_base + 0x44);
+		writel(0x9503ffff, wdt_base + 0x48);
+		writel(0x2200007d, wdt_base);
+		writel(0x66000fff, wdt_base + 0x10);
+		writel(0x950203e8, drm_base + 0x44);
+		writel(0x22000001, drm_base);
+		writel(0x95027e71, drm_base + 0x40);
+	}
 
 	return 0;
 }

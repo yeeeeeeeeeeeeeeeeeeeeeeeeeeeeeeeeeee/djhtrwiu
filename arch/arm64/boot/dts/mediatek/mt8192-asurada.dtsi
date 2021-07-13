@@ -298,6 +298,12 @@
 			no-map;
 		};
 
+		dfd-buffer{
+			compatible = "mediatek,dfd-buffer";
+			reg = <0 0x6A000000 0 0x100000>;
+			no-map;
+		};
+
 		wifi_restricted_dma_region: wifi_restricted_dma_region {
 			compatible = "restricted-dma-pool";
 			reg = <0 0xC0000000 0 0x4000000>;
