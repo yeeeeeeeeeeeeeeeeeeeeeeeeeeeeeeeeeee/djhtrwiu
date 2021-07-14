@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a824b3e4_f6fed206",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116530
+      },
+      "writtenOn": "2021-07-14T02:58:04Z",
+      "side": 1,
+      "message": "Hi, Curtis, Ben, Jimmy,\n\nTeam has checked all possibilities in fixing the mentioned GH issue and concluded on this CHROMIUM patch. We need your help to review and request to allow this to go this to 5.4 kernel.\nPnP impact also mentioned in partner comment #126.\n\n\n",
+      "revId": "e758e26ae88339cde5b51c5aaf04e142a97412c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
