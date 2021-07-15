@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1323a5_93a4d573",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-07-15T09:44:00Z",
+      "side": 1,
+      "message": "Remove.",
+      "revId": "c1183e19d2a8e329ceb7cdec05f93cc8210c0e5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
