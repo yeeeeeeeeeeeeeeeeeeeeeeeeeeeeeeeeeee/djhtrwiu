@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9b8e8b_99377749",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1423279
+      },
+      "writtenOn": "2021-07-15T07:45:11Z",
+      "side": 1,
+      "message": "Done， Thanks",
+      "parentUuid": "db720fdf_dbdc1d33",
+      "range": {
+        "startLine": 7,
+        "startChar": 42,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "4a7695dc7d40825a62e1847124eef8be819ff9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a5f54ae_8d9aada0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-15T06:53:09Z",
       "side": 1,
       "message": "\"It should be reverted when the RTL8822 official fix (https://crrev.com/c/3026232) is ready.\"",
+      "range": {
+        "startLine": 11,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "4a7695dc7d40825a62e1847124eef8be819ff9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "024d67f3_c4a39214",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1423279
+      },
+      "writtenOn": "2021-07-15T07:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a5f54ae_8d9aada0",
       "range": {
         "startLine": 11,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2594a74_0e2b8408",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1423279
+      },
+      "writtenOn": "2021-07-15T07:45:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b811e420_8530a7bd",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "4a7695dc7d40825a62e1847124eef8be819ff9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd3591f3_476d0f73",
@@ -83,6 +155,24 @@
       "writtenOn": "2021-07-15T06:53:09Z",
       "side": 1,
       "message": "Need to rebase to 5.4 ToT for merging.",
+      "revId": "4a7695dc7d40825a62e1847124eef8be819ff9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f660246f_2553bd6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423279
+      },
+      "writtenOn": "2021-07-15T07:45:11Z",
+      "side": 1,
+      "message": "I don\u0027t know how to do this.\nMy approach: checkout latest TOT 2120817 and cherry-pick 3004458, push the patch after fix comment.",
+      "parentUuid": "cd3591f3_476d0f73",
       "revId": "4a7695dc7d40825a62e1847124eef8be819ff9a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
