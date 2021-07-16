@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b8be78_eb16f3e0",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1292633
+      },
+      "writtenOn": "2021-07-16T06:44:31Z",
+      "side": 1,
+      "message": "the new upstream version already removed this\nhttps://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/drivers/soc/mediatek/mtk-cmdq-helper.c?h\u003dnext-20210708\u0026id\u003da69dcdfc2dd21f86cb1f79f98fc94c52f96cff64",
+      "range": {
+        "startLine": 459,
+        "startChar": 33,
+        "endLine": 461,
+        "endChar": 27
+      },
+      "revId": "88e03b08a148a5a5741b8da64263b38f78587f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0cef5f_698d3230",
+        "filename": "drivers/soc/mediatek/mtk-cmdq-helper.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1292633
+      },
+      "writtenOn": "2021-07-16T06:44:31Z",
+      "side": 1,
+      "message": "the new upstream version already removed this\nhttps://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/drivers/soc/mediatek/mtk-cmdq-helper.c?h\u003dnext-20210708\u0026id\u003da69dcdfc2dd21f86cb1f79f98fc94c52f96cff64",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 2
+      },
+      "revId": "88e03b08a148a5a5741b8da64263b38f78587f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
