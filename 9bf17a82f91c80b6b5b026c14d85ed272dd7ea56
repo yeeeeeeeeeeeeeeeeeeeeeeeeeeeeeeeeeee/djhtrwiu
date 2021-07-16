@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d73512_c0ac44ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-07-16T22:43:36Z",
+      "side": 1,
+      "message": "Looking at https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket.appspot.com/8841511593155848032/+/u/check_for_merge_conflicts/git-test-submit/stderr, it looks like the failure is from crrev/c/3022634:\n\n```\n*\n* Checking change chromium-review.googlesource.com:3022634\n*\n2021/07/16 15:37:50 running git fetch --depth\u003d2 https://chromium-review.googlesource.com/chromiumos/third_party/kernel refs/changes/34/3022634/2\n...\n2021/07/16 15:37:54 running git apply --3way --ignore-whitespace 0001-UPSTREAM-mt76-mt7915-get-rid-of-dbdc-debugfs-knob.patch\n2021/07/16 15:37:54 stdout\n2021/07/16 15:37:54 stderr\nerror: patch failed: drivers/net/wireless/mediatek/mt76/mt7915/init.c:1\nFalling back to three-way merge...\n...\nApplied patch to \u0027drivers/net/wireless/mediatek/mt76/mt7915/init.c\u0027 with conflicts.\nU drivers/net/wireless/mediatek/mt76/mt7915/init.c\n```",
+      "revId": "9bf17a82f91c80b6b5b026c14d85ed272dd7ea56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
