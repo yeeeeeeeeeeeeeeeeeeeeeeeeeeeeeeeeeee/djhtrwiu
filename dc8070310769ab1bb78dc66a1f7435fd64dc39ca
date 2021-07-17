@@ -16,6 +16,24 @@
       "message": "Is this the work around for the ENABLE_CORE crash?",
       "revId": "dc8070310769ab1bb78dc66a1f7435fd64dc39ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3676ebe1_70fce1c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180724
+      },
+      "writtenOn": "2021-07-17T02:20:12Z",
+      "side": 1,
+      "message": "Upon D0ix, DSP core 1 is blocked to process IPC which results in \"ASoC: hw_params BE failed -62\"",
+      "parentUuid": "3feabb77_072673ae",
+      "revId": "dc8070310769ab1bb78dc66a1f7435fd64dc39ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
