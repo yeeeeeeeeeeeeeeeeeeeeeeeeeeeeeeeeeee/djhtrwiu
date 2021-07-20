@@ -486,6 +486,11 @@ static ssize_t status_show(struct device *dev, struct device_attribute *attr,
 	struct hid_field *field;
 	int f, u, ret, len = 0, len_left = PAGE_SIZE;
 
+	if (td->mt_status_report_id == -1) {
+		dev_err(&hdev->dev, "No status report, nothing to read.\n");
+		return -EINVAL;
+	}
+
 	/* Mutex is not need as sysfs has one for reads and writes. */
 	ret = hid_hw_raw_request(hdev, td->mt_status_report_id,
 				 td->mt_status_buf, td->mt_status_report_len,
@@ -527,6 +532,11 @@ static ssize_t status_store(struct device *dev, struct device_attribute *attr,
 	struct hid_report *report = td->mt_status_report;
 	struct hid_field *field;
 	int f, u, ret;
+
+	if (td->mt_status_report_id == -1) {
+		dev_err(&hdev->dev, "No status report, nothing to write.\n");
+		return -EINVAL;
+	}
 
 	/* Mutex is not need as sysfs has one for reads and writes.
 	 * Ignore what is written, just erase the status fields.
@@ -2084,14 +2094,12 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 				"cannot allocate debug sysfs group for %s\n",
 				hdev->name);
 		mt_setup_status(hdev, td);
-		if (td->mt_status_report_id != -1) {
-			ret = sysfs_create_group(&hdev->dev.kobj,
-						 &mt_status_attribute_group);
-			if (ret)
-				dev_warn(&hdev->dev,
-					"cannot allocate status sysfs group for %s\n",
-					hdev->name);
-		}
+		ret = sysfs_create_group(&hdev->dev.kobj,
+					 &mt_status_attribute_group);
+		if (ret)
+			dev_warn(&hdev->dev,
+				"cannot allocate status sysfs group for %s\n",
+				hdev->name);
 	}
 
 	ret = hid_hw_start(hdev, HID_CONNECT_DEFAULT);
@@ -2135,13 +2143,12 @@ static void mt_remove(struct hid_device *hdev)
 	del_timer_sync(&td->release_timer);
 
 	if (td->mtclass.quirks & MT_QUIRK_VENDOR_DEBUG) {
-		sysfs_remove_group(&hdev->dev.kobj, &mt_debug_attribute_group);
-		if (td->mt_status_report_id != -1) {
-			sysfs_remove_group(&hdev->dev.kobj,
-					   &mt_status_attribute_group);
-			kfree(td->mt_status_buf);
-			td->mt_status_buf = NULL;
-		}
+		sysfs_remove_group(&hdev->dev.kobj,
+				   &mt_debug_attribute_group);
+		sysfs_remove_group(&hdev->dev.kobj,
+				   &mt_status_attribute_group);
+		kfree(td->mt_status_buf);
+		td->mt_status_buf = NULL;
 	}
 
 	sysfs_remove_group(&hdev->dev.kobj, &mt_attribute_group);
