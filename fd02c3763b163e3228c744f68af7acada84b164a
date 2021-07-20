@@ -16,6 +16,24 @@
       "message": "What about the first patch in this series, was this already applied?",
       "revId": "fd02c3763b163e3228c744f68af7acada84b164a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb99d712_bcde3784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-07-20T22:19:58Z",
+      "side": 1,
+      "message": "We picked the original revert in https://crrev.com/c/3026084. But the re-enable hasn\u0027t been picked (I don\u0027t even see it on the list), so this second revert isn\u0027t needed.",
+      "parentUuid": "8b882e9c_b0830c1e",
+      "revId": "fd02c3763b163e3228c744f68af7acada84b164a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
