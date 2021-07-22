@@ -117,6 +117,20 @@ enum mtk_vdec_hw_id {
 	MTK_VDEC_HW_MAX,
 };
 
+enum mtk_venc_hw_id {
+       MTK_VENC_CORE0 = 0,
+       MTK_VENC_CORE1 = 1,
+       MTK_VENC_HW_MAX,
+};
+
+/**
+ * enmu mtk_venc_hw_mode - Used to indicate different encode mode
+ */
+enum mtk_venc_hw_mode {
+	VENC_SINGLE_CORE_MODE = 0,
+	VENC_FRAME_RACING_MODE = 1,
+};
+
 /**
  * struct mtk_video_fmt - Structure used to store information about pixelformats
  */
@@ -435,6 +449,7 @@ struct mtk_vcodec_dec_pdata {
  * @output_formats: array of supported output formats
  * @num_output_formats: number of entries in output_formats
  * @core_id: stand for h264 or vp8 encode index
+ * @hw_mode: indicate encode mode
  */
 struct mtk_vcodec_enc_pdata {
 	enum mtk_chip chip;
@@ -447,6 +462,7 @@ struct mtk_vcodec_enc_pdata {
 	const struct mtk_video_fmt *output_formats;
 	size_t num_output_formats;
 	int core_id;
+	enum mtk_venc_hw_mode hw_mode;
 };
 
 #define MTK_ENC_CTX_IS_EXT(ctx) ((ctx)->dev->venc_pdata->uses_ext)
@@ -500,6 +516,8 @@ struct mtk_vcodec_enc_pdata {
  *
  * @vdec_inter_in_scp: hardwate irq handler in scp or not
  * @hardware_bitmap: used to record hardware is exist
+ * @enc_comp_node: used to store venc component node
+ * @enc_comp_dev: used to store venc component device
  */
 struct mtk_vcodec_dev {
 	struct v4l2_device v4l2_dev;
@@ -551,6 +569,9 @@ struct mtk_vcodec_dev {
 
 	int vdec_inter_in_scp;
 	DECLARE_BITMAP(hardware_bitmap, MTK_VDEC_HW_MAX);
+
+	struct device_node *enc_comp_node[MTK_VENC_HW_MAX];
+	void *enc_comp_dev[MTK_VENC_HW_MAX];
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)
