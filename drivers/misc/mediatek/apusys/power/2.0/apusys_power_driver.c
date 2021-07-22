@@ -839,6 +839,11 @@ static int apu_power_probe(struct platform_device *pdev)
 	#endif
 
 	platform_set_drvdata(pdev, init_power_data.dev);
+
+	ret = devm_of_platform_populate(&pdev->dev);
+	if (ret  < 0)
+		dev_err(&pdev->dev, "Fail to populate child nodes: %d\n", ret);
+
 	return 0;
 
 err_exit:

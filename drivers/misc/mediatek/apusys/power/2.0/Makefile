@@ -58,3 +58,6 @@ endif
 
 #obj-y += mdla_dummy_driver.o
 #mdla_dummy_driver-objs:= $(PDIR)/dummy_mdla_driver.o
+
+obj-y  += apu_combo_iommu.o
+
