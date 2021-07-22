@@ -301,6 +301,7 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 	void __iomem *base = bank->base;
 	u64 fault_iova, fault_pa;
 	bool layer, write;
+	phys_addr_t pa11;
 
 	/* Read error info from registers */
 	int_state = readl_relaxed(base + REG_MMU_FAULT_ST1);
@@ -339,10 +340,14 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 
 	if (report_iommu_fault(&dom->domain, bank->pdev, fault_iova,
 			       write ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ)) {
+		pa11 = iommu_iova_to_phys(&dom->domain, fault_iova);
+
 		dev_err_ratelimited(
 			bank->pdev,
-			"fault type=0x%x iova=0x%llx pa=0x%llx master=0x%x(larb=%d port=%d) layer=%d %s\n",
-			int_state, fault_iova, fault_pa, regval, fault_larb, fault_port,
+			"fault type=0x%x iova=0x%llx pa=0x%llx(%pad) master=0x%x(larb=%d port=%d) layer=%d Yong mdom %px. pgt %x %s\n",
+			int_state, fault_iova, fault_pa, &pa11,
+			regval, fault_larb, fault_port,
+			dom, readl_relaxed(base + REG_MMU_PT_BASE_ADDR),
 			layer, write ? "write" : "read");
 	}
 
@@ -430,7 +435,7 @@ static int mtk_iommu_config(struct mtk_iommu_data *data, struct device *dev,
 			region = data->plat_data->iova_region + regionid;
 			larb_mmu->bank[portid] = upper_32_bits(region->iova_base);
 
-			dev_dbg(dev, "%s iommu for larb(%s) port %d region %d bank %d.\n",
+			dev_dbg(dev, "%s iommu for larb(%s) port %d region %d rgn_bank %d.\n",
 				enable ? "enable" : "disable", dev_name(larb_mmu->dev),
 				portid, regionid, larb_mmu->bank[portid]);
 
@@ -472,6 +477,7 @@ static int mtk_iommu_domain_finalise(struct mtk_iommu_domain *dom,
 	 */
 	for_each_m4u(tmpdata, head) {
 		tmpm4udom = tmpdata->bank[0].m4u_dom;
+		dev_info(data->dev, "try domain iommudev %s. dom %px.\n", dev_name(tmpdata->dev), tmpm4udom);
 		if (!tmpm4udom)
 			continue;
 
@@ -545,27 +551,40 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 	struct mtk_iommu_domain *dom = to_mtk_domain(domain);
 	struct mtk_iommu_bank_data *bank;
 	struct device *m4udev = data->dev;
+	struct list_head *head = data->hw_list;
 	unsigned int bankid;
 	int ret, region_id;
 
+	dev_info(dev, "%s enter.\n", __func__);
 	region_id = mtk_iommu_get_iova_region_id(dev, data->plat_data);
 	if (region_id < 0)
 		return region_id;
 
 	bankid = mtk_iommu_get_bank_id(dev, data->plat_data);
+
 	bank = &data->bank[bankid];
+	dev_info(dev, "%s %s rgn %d bank %d. dom->bank %px. bank->m-dom %px.\n",
+		 __func__, dev_name(data->dev), region_id, bankid, dom->bank, bank->m4u_dom);
 	if (!dom->bank) {
 		if (mtk_iommu_domain_finalise(dom, data, region_id))
 			return -ENODEV;
 		dom->bank = bank;
+		dev_info(dev, "attach to iommu: %s domain %px..pg %x. rgnid %d. bankid %d.\n",
+			 dev_name(data->dev), dom,
+			 dom->cfg.arm_v7s_cfg.ttbr,
+			 region_id, bankid);
 	}
 
+	dev_info(dev, "%s %s 2 rgn %d bank %d. dom->bank %px. bank->m-dom %px.\n",
+		 __func__, dev_name(data->dev), region_id, bankid, dom->bank, bank->m4u_dom);
 	if (!bank->m4u_dom) { /* Initialize the M4U HW for each a BANK */
 		ret = pm_runtime_resume_and_get(m4udev);
 		if (ret < 0)
 			return ret;
 
 		ret = mtk_iommu_hw_init(data, bankid);
+		dev_info(dev, "hw initsuc %s to pg: %x.ret %d. bank %d.\n", dev_name(data->dev),
+			 dom->cfg.arm_v7s_cfg.ttbr, ret, bankid);
 		if (ret) {
 			pm_runtime_put(m4udev);
 			return ret;
@@ -577,7 +596,15 @@ static int mtk_iommu_attach_device(struct iommu_domain *domain,
 		pm_runtime_put(m4udev);
 	}
 
-	return mtk_iommu_config(data, dev, true, region_id);
+	ret = mtk_iommu_config(data, dev, true, region_id);
+
+	/* only log */
+	for_each_m4u(data, head) {
+		dev_info(dev, "%s %s=%s bank base %px.\n", __func__, dev_name(data->dev), dev_name(bank->pdev), bank->base);
+	}
+
+	dev_info(dev, "%s exit.\n", __func__);
+	return ret;
 }
 
 static void mtk_iommu_detach_device(struct iommu_domain *domain,
@@ -1065,6 +1092,7 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		spin_lock_init(&bank->tlb_lock);
 	} while (++i < data->plat_data->bank_nr);
 
+
 	if (MTK_IOMMU_HAS_FLAG(data->plat_data, HAS_BCLK)) {
 		data->bclk = devm_clk_get(dev, "bclk");
 		if (IS_ERR(data->bclk))
@@ -1135,6 +1163,8 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 		}
 		#endif
 	}
+
+	dev_info(dev, "%s probe done bank0 base %px.\n", __func__, data->bank[0].base);
 	return ret;
 
 out_bus_set_null:
