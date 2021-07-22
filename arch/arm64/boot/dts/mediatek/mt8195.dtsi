@@ -2563,6 +2563,16 @@
 				      "clk_apupll_apupll1",
 				      "clk_apupll_apupll2";
 			apusys,thermal-zones = "vpu1", "vpu2";
+
+			apu_combo_iommu0 {
+				compatible = "mediatek,apu_combo_iommu0";
+				iommus = <&iommu_apu0 IOMMU_PORT_APU_DATA>;
+			};
+
+			apu_combo_iommu1 {
+				compatible = "mediatek,apu_combo_iommu1";
+				iommus = <&iommu_apu1 IOMMU_PORT_APU_DATA>;
+			};
 		};
 
 		apu_ao_ctrl: syscon@190f2000 {
