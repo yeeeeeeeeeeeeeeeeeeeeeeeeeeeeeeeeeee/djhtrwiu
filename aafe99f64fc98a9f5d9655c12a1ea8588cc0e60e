@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f99ec8e_2f3ea307",
+        "filename": "chromeos/config/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-23T20:54:05Z",
+      "side": 1,
+      "message": "RIP Cheza",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 21
+      },
+      "revId": "aafe99f64fc98a9f5d9655c12a1ea8588cc0e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
