@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5cd58f1_7aa4566e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2021-07-23T21:46:39Z",
+      "side": 1,
+      "message": "Normalizing the config due to recent commits.\n\nCONFIG_SND_SOC_INTEL_SOF_CS42L42_MACH was added in commit c8f42e7b7de0 (\"CHROMIUM: config: enable sof-cs42l42 as module\")\n\nCONFIG_VIDEO_AK7375 was added in commit e7693bb961da (\"CHROMIUM: config: Enable IMX319, IMX355 and AK7375\")\n\n",
+      "revId": "6bea74dee7b3ea60be91cd1551b63cf458eb8bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
