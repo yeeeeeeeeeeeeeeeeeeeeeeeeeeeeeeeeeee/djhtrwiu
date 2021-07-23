@@ -16,6 +16,23 @@
       "message": "Hi Daniel,\nI rechecked this on linus tree and can\u0027t seem to find the error mentioned by Sean Paul. Can you please help check this ?\nThanks\n-Dinesh",
       "revId": "3b23b70ff2e68765506848f79b702cb75cde7522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b6a68d_0f09d94e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363139
+      },
+      "writtenOn": "2021-07-23T16:33:06Z",
+      "side": 1,
+      "message": "Hi Dinesh, this patch says \"(cherry picked from commit fa588eba632df14d296436995e6bbea0c146ae77)\", but it looks like that commit hash points to \"net: Add Qcom WWAN control driver\", so the contents do not match here. I am guessing the hash you should be referencing in the (cherry picked from ) clause is probably c230035c2f2f6371739f29e56eeb2611172225c8, but please double check on your side.\n\ni.e.\n(cherry picked from c230035c2f2f6371739f29e56eeb2611172225c8)",
+      "revId": "3b23b70ff2e68765506848f79b702cb75cde7522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
