@@ -17,6 +17,8 @@
 #include "mtk_vcodec_enc_pm.h"
 #include "mtk_vcodec_enc_hw.h"
 
+#define MTK_VENC_HW_TIMEOUT_MSEC 1000
+
 int venc_if_init(struct mtk_vcodec_ctx *ctx, unsigned int fourcc)
 {
 	int ret = 0;
@@ -93,6 +95,7 @@ int venc_encode_prepare(struct mtk_vcodec_ctx *ctx,
 {
 	unsigned long flags;
 	struct mtk_venc_comp_dev *venc;
+	unsigned long timeout;
 
 	if (ctx->dev->venc_pdata->hw_mode == VENC_FRAME_RACING_MODE) {
 		if (ctx->enc_idx & 0x01)
@@ -116,6 +119,11 @@ int venc_encode_prepare(struct mtk_vcodec_ctx *ctx,
 		}
 
 		venc->curr_ctx = ctx;
+		if (opt == VENC_START_OPT_ENCODE_FRAME) {
+			timeout = msecs_to_jiffies(MTK_VENC_HW_TIMEOUT_MSEC);
+			schedule_delayed_work(&venc->enc_timeout_worker,
+					      timeout);
+		}
 	} else {
 		ctx->dev->curr_ctx = ctx;
 	}
