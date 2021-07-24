@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1211b569_ee0e2d54",
+        "filename": "arch/x86/configs/chromiumos-borealis-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2021-07-24T03:48:30Z",
+      "side": 0,
+      "message": "Automatically deleted. Unsure of the reason.",
+      "revId": "397162ddf1b13af2da79d09c5fe0165dcf188d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

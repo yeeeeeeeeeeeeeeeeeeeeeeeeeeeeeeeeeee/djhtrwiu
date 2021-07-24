@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb68a5a_98bb0ada",
+        "filename": "arch/x86/configs/chromiumos-borealis-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2021-07-24T03:48:30Z",
+      "side": 1,
+      "message": "Required for CONFIG_BPF_JIT",
+      "revId": "d062314cf46469e8510706428e6d69f738236f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a781c465_91731a3e",
+        "filename": "arch/x86/configs/chromiumos-borealis-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2021-07-24T03:48:30Z",
+      "side": 1,
+      "message": "Automatically enabled upon enabling one or both of CONFIG_BPF_JIT and CONFIG_MODULES",
+      "revId": "d062314cf46469e8510706428e6d69f738236f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bcbbdd9_c697893a",
+        "filename": "arch/x86/configs/chromiumos-borealis-vm-x86_64_defconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1515643
+      },
+      "writtenOn": "2021-07-24T03:48:30Z",
+      "side": 1,
+      "message": "This config was automatically enabled just like CONFIG_HW_RANDOM but after investigating it, it really seemed unnecessary so I manually disabled it in the menuconfig.",
+      "revId": "d062314cf46469e8510706428e6d69f738236f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
