@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14b8e967_10cbc934",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-07-27T17:34:26Z",
+      "side": 1,
+      "message": "Probably want the pinctrl bits to get the bias disabling. And then we can move them to the toplevel dtsi file instead of the camx one. Should I rebase this CL?",
+      "parentUuid": "3866bda9_ec0ff415",
+      "revId": "50a4d7316961486bbae86f632f7747fb9882dd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc05d59a_cf4fbd39",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
         "patchSetId": 2
