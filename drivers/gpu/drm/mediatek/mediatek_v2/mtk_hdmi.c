@@ -3103,24 +3103,25 @@ struct ipi_cmd_s {
 #ifdef CONFIG_PM_SLEEP
 static int mtk_hdmi_suspend(struct device *dev)
 {
-#ifdef CONFIG_DRM_MEDIATEK_HDMI_SUSPEND_LOW_POWER
-
 	struct mtk_hdmi *hdmi = dev_get_drvdata(dev);
-	struct mtk_cec *cec = mtk_global_cec;
+#ifdef CONFIG_DRM_MEDIATEK_HDMI_SUSPEND_LOW_POWER
+	//struct mtk_cec *cec = mtk_global_cec;
 
 	HDMI_FUNC();
 	if (hdmi->power_clk_enabled == true) {
 		mtk_hdmi_clk_disable(hdmi);
 		pm_runtime_put_sync(hdmi->dev);
+		HDMI_LOG("[pm]Power Domain Off\n");
 		hdmi->power_clk_enabled = false;
 	} else
 		HDMI_LOG("Power and clock already Off\n");
-	if (cec->cec_enabled == true) {
-		mtk_cec_clk_enable(cec, false);
-		cec->cec_enabled = false;
-	}
+	//if (cec->cec_enabled == true) {
+	//	mtk_cec_clk_enable(cec, false);
+	//	cec->cec_enabled = false;
+	//}
 
 	dev_dbg(dev, "hdmi suspend success!\n");
+	HDMI_LOG("%s done\n", __func__);
 
 	return 0;
 
@@ -3150,7 +3151,7 @@ static int mtk_hdmi_resume(struct device *dev)
 {
 	struct mtk_hdmi *hdmi = dev_get_drvdata(dev);
 #ifdef CONFIG_DRM_MEDIATEK_HDMI_SUSPEND_LOW_POWER
-	struct mtk_cec *cec = mtk_global_cec;
+	//struct mtk_cec *cec = mtk_global_cec;
 
 	HDMI_FUNC();
 	if (hdmi->power_clk_enabled == false) {
@@ -3161,12 +3162,13 @@ static int mtk_hdmi_resume(struct device *dev)
 	} else
 		HDMI_LOG("Power and clock already On\n");
 
-	if (cec->cec_enabled == false) {
-		mtk_cec_clk_enable(cec, true);
-		cec->cec_enabled = true;
-	}
+	//if (cec->cec_enabled == false) {
+	//	mtk_cec_clk_enable(cec, true);
+	//	cec->cec_enabled = true;
+	//}
 
 	dev_dbg(dev, "hdmi resume success!\n");
+	HDMI_LOG("%s done\n", __func__);
 	return 0;
 
 #else
