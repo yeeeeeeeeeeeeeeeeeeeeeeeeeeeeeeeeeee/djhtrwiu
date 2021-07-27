@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3866bda9_ec0ff415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2021-07-27T01:31:23Z",
+      "side": 1,
+      "message": "We now have a part of this handled by the camera nodes, because MMS reworked the code to use the regulator framework:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.4/arch/arm64/boot/dts/qcom/sc7180-trogdor-mipi-camera.dtsi;drc\u003d35865fff6fb63ffaf210a500bf591a9dd66969fa;l\u003d231\n\nThe pinctrl bits are still missing. Is it something strictly necessary or the GPIO code would handle it implicitly anyway?",
+      "parentUuid": "ee09d6bd_0c74e754",
+      "revId": "50a4d7316961486bbae86f632f7747fb9882dd74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc05d59a_cf4fbd39",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-coachz.dtsi",
         "patchSetId": 2
