@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 //
-// Copyright 2021 Mediatek
+// Copyright(c) 2021 Mediatek Inc. All rights reserved.
 //
 // Author: YC Hung <yc.hung@mediatek.com>
 //
-// Hardware interface for audio DSP on mt8195
+
+/*
+ * Hardware interface for audio DSP on mt8195
+ */
 
 #include <linux/firmware.h>
 #include <linux/of_platform.h>
@@ -64,24 +67,6 @@ void __iomem *get_mbox_reg_base(u32 id)
 	return adsp->va_mboxreg[id];
 }
 EXPORT_SYMBOL(get_mbox_reg_base);
-
-static int adsp_must_setting_early(struct device *dev)
-{
-	void __iomem *vaddr_scp_con;
-	/* support adsp-power at 'probe' phase */
-	adsp_pm_register_early(dev);
-
-	vaddr_scp_con = ioremap(SYS_CTRL, 0x4);
-	writel((readl(vaddr_scp_con) | (1 << AUTO_BUS_REG)), vaddr_scp_con);
-	iounmap(vaddr_scp_con);
-	return 0;
-}
-
-static int adsp_must_setting_late(struct device *dev)
-{
-	adsp_pm_unregister_last(dev);
-	return 0;
-}
 
 static int mt8195_get_mailbox_offset(struct snd_sof_dev *sdev)
 {
@@ -326,7 +311,7 @@ static int adsp_memory_remap_init(struct device *dev)
 		 offset);
 	WARN_ON(offset < 0);
 	writel(offset, vaddr_emi_map);
-	dev_info(dev, "After  vaddr_emi_map 0x%x\n", readl(vaddr_emi_map));
+	dev_info(dev, "After vaddr_emi_map 0x%x\n", readl(vaddr_emi_map));
 
 	return err;
 }
@@ -364,13 +349,10 @@ static int mt8195_run(struct snd_sof_dev *sdev)
 	u32 adsp_bootup_addr;
 	int ret = 0;
 
-	// TODO : parse boot address from DSP rimage
 	adsp_bootup_addr = SRAM_PHYS_BASE_FROM_DSP_VIEW;
-	dev_dbg(sdev->dev, "[ADSP] HIFIxDSP boot from base : 0x%08X\n",
+	dev_info(sdev->dev, "[ADSP] HIFIxDSP boot from base : 0x%08X\n",
 		adsp_bootup_addr);
 	hifixdsp_boot_sequence(adsp_bootup_addr);
-
-	// TODO : register watchdog timer handler here
 
 	return ret;
 }
@@ -396,7 +378,7 @@ static u32 dram_remap_to_ap(u32 dram_addr)
 	return dsp_dram_addr;
 }
 
-static int mt8195_probe(struct snd_sof_dev *sdev)
+static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 {
 	struct platform_device *pdev =
 		container_of(sdev->dev, struct platform_device, dev);
@@ -412,13 +394,6 @@ static int mt8195_probe(struct snd_sof_dev *sdev)
 	priv->dev = sdev->dev;
 	priv->sdev = sdev;
 	dev_info(sdev->dev, "%s\n", __func__);
-
-	/* power up device associated power domains */
-	/*MTK_TODO*/
-	priv->pd_dev = devm_kmalloc_array(&pdev->dev, priv->num_domains,
-					  sizeof(*priv->pd_dev), GFP_KERNEL);
-	if (!priv->pd_dev)
-		return -ENOMEM;
 
 	priv->adsp = devm_kzalloc(&pdev->dev, sizeof(struct adsp_chip_info),
 				  GFP_KERNEL);
@@ -440,34 +415,35 @@ static int mt8195_probe(struct snd_sof_dev *sdev)
 		return -EINVAL;
 	}
 
-	ret = adsp_must_setting_early(&pdev->dev);
-	if (ret) {
-		dev_err(sdev->dev, "adsp_must_setting_early failed\n");
-		return -EINVAL;
-	}
+	pm_runtime_enable(&pdev->dev);
+	pm_runtime_get_sync(&pdev->dev);
 
-	ret = adsp_clock_power_on(&pdev->dev);
+	ret = adsp_clock_on(&pdev->dev);
 	if (ret) {
-		dev_err(sdev->dev, "adsp_clock_power_on fail!\n");
-		return -EINVAL;
+		dev_err(sdev->dev, "adsp_clock_on fail!\n");
+		goto err_pm_disable;
+
 	}
 
 	ret = adsp_sram_power_on(sdev->dev, true);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_sram_power_on fail!\n");
-		return -EINVAL;
+		ret = -EINVAL;
+		goto err_pm_disable;
 	}
 
 	ret =  adsp_memory_remap_init(&pdev->dev);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_memory_remap_init fail!\n");
-		return -EINVAL;
+		ret = -EINVAL;
+		goto err_pm_disable;
 	}
 
 	ret = mt8195_ipi_init(sdev);
 	if (ret < 0) {
 		dev_err(sdev->dev, "error: failed to init adsp ipi:%d\n", ret);
-		return ret;
+		goto err_pm_disable;
+
 	}
 
 	sdev->bar[SOF_FW_BLK_TYPE_IRAM] = devm_ioremap(sdev->dev,
@@ -476,7 +452,8 @@ static int mt8195_probe(struct snd_sof_dev *sdev)
 	if (!sdev->bar[SOF_FW_BLK_TYPE_IRAM]) {
 		dev_err(sdev->dev, "failed to ioremap base %pa size 0x%x\n",
 			&priv->adsp->pa_sram, priv->adsp->srammsize);
-		return -EINVAL;
+		ret = -EINVAL;
+		goto err_pm_disable;
 	}
 
 #ifdef ADSP_USE_DRAM
@@ -486,7 +463,8 @@ static int mt8195_probe(struct snd_sof_dev *sdev)
 	if (!sdev->bar[SOF_FW_BLK_TYPE_SRAM]) {
 		dev_err(sdev->dev, "failed to ioremap base %pa size 0x%x\n",
 			&priv->adsp->pa_dram, priv->adsp->dramsize);
-		return -EINVAL;
+		ret = -EINVAL;
+		goto err_pm_disable;
 	}
 	adsp_info->va_dram = sdev->bar[SOF_FW_BLK_TYPE_SRAM];
 	mailbox_type = SOF_FW_BLK_TYPE_SRAM;
@@ -497,7 +475,8 @@ static int mt8195_probe(struct snd_sof_dev *sdev)
 	ret = adsp_shared_base_ioremap(pdev, adsp_info);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_shared_base_ioremap fail!\n");
-		return -EINVAL;
+		ret = -EINVAL;
+		goto err_pm_disable;
 	}
 
 	sdev->mmio_bar = mailbox_type;
@@ -517,32 +496,32 @@ static int mt8195_probe(struct snd_sof_dev *sdev)
 	ret = adsp_genpool_create(&priv->mem_pool, &share_dram);
 	if (ret) {
 		dev_err(sdev->dev, "adsp_genpool_create fail!\n");
-		return -ENOMEM;
+		ret = -ENOMEM;
+		goto err_pm_disable;
 	}
 
-	// init value;
-	trace_boot_event = 0xffff;
+err_pm_disable:
+	pm_runtime_disable(&pdev->dev);
 
-	return 0;
+	return ret;
 }
 
-static int mt8195_remove(struct snd_sof_dev *sdev)
+static int mt8195_dsp_remove(struct snd_sof_dev *sdev)
 {
 	struct platform_device *pdev =
 		container_of(sdev->dev, struct platform_device, dev);
 	struct adsp_priv *priv = sdev->pdata->hw_pdata;
-	int ret;
 
 	dev_info(sdev->dev, "%s\n", __func__);
 
-	adsp_clock_power_off(&pdev->dev);
+	adsp_clock_off(&pdev->dev);
 	adsp_sram_power_on(&pdev->dev, false);
-	adsp_must_setting_late(&pdev->dev);
+	pm_runtime_put_sync(&pdev->dev);
 	adsp_genpool_destroy(&priv->mem_pool);
 	return 0;
 }
 
-static int mt8195_dsp_runtime_suspend(struct snd_sof_dev *sdev)
+static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
 {
 	struct platform_device *pdev =
 		container_of(sdev->dev, struct platform_device, dev);
@@ -551,16 +530,17 @@ static int mt8195_dsp_runtime_suspend(struct snd_sof_dev *sdev)
 
 	/*stall and reset dsp*/
 	hifixdsp_shutdown();
-	adsp_clock_power_off(&pdev->dev);
+
+	/*turn off adsp clock*/
+	adsp_clock_off(&pdev->dev);
+
+	/*power down adsp sram*/
 	adsp_sram_power_on(&pdev->dev, false);
-	adsp_must_setting_late(&pdev->dev);
+
+	/* power down DSP */
+	pm_runtime_put_sync(&pdev->dev);
 
 	return 0;
-}
-
-static int mt8195_dsp_suspend(struct snd_sof_dev *sdev, u32 target_state)
-{
-	return mt8195_dsp_runtime_suspend(sdev);
 }
 
 static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
@@ -569,29 +549,22 @@ static int mt8195_dsp_resume(struct snd_sof_dev *sdev)
 		container_of(sdev->dev, struct platform_device, dev);
 	int ret = 0;
 
-	dev_info(sdev->dev, "%s\n", __func__);
+	dev_info(sdev->dev, "%s pm_runtime_enable\n", __func__);
 
-	ret = adsp_must_setting_early(&pdev->dev);
+	/* power on DSP */
+	pm_runtime_get_sync(&pdev->dev);
+
+	/*turn on adsp clock*/
+	ret = adsp_clock_on(&pdev->dev);
 	if (ret) {
-		dev_err(sdev->dev, "adsp_must_setting_early failed\n");
+		dev_err(sdev->dev, "adsp_clock_on fail!\n");
 		return -EINVAL;
 	}
 
-	ret = adsp_clock_power_on(&pdev->dev);
-	if (ret) {
-		dev_err(sdev->dev, "adsp_clock_power_on fail!\n");
-		return -EINVAL;
-	}
-
+	/*power on adsp sram*/
 	ret = adsp_sram_power_on(sdev->dev, true);
 	if (ret) {
 		dev_err(sdev->dev, "[ADSP] adsp_sram_power_on fail!\n");
-		return -EINVAL;
-	}
-
-	ret = adsp_memory_remap_init(&pdev->dev);
-	if (ret) {
-		dev_err(sdev->dev, "adsp_memory_remap_init fail!\n");
 		return -EINVAL;
 	}
 
@@ -676,8 +649,8 @@ static struct snd_soc_dai_driver mt8195_dai[] = {
 /* mt8195 ops */
 struct snd_sof_dsp_ops sof_mt8195_ops = {
 	/* probe and remove */
-	.probe		= mt8195_probe,
-	.remove		= mt8195_remove,
+	.probe		= mt8195_dsp_probe,
+	.remove		= mt8195_dsp_remove,
 	/* DSP core boot */
 	.run		= mt8195_run,
 
@@ -700,7 +673,6 @@ struct snd_sof_dsp_ops sof_mt8195_ops = {
 	/* machine driver */
 	.machine_select = mt8195_machine_select,
 	.machine_register = sof_machine_register,
-	//.machine_unregister = sof_machine_unregister,
 
 	/* module loading */
 	.load_module	= snd_sof_parse_module_memcpy,
@@ -708,17 +680,16 @@ struct snd_sof_dsp_ops sof_mt8195_ops = {
 	/* firmware loading */
 	.load_firmware	= snd_sof_load_firmware_memcpy,
 
+	/* dsp core power up/down */
+	//.core_power_up = mt8195_dsp_power_up,
+	//.core_power_down = mt8195_dsp_power_down,
+
 	/* Debug information */
 	//.dbg_dump = mt8195_dump,
 
 	/* stream callbacks */
-
-	//.pcm_open	= adsp_pcm_open,
-	//.pcm_close	= adsp_pcm_close,
 	.pcm_hw_params	= adsp_pcm_hw_params,
 	.pcm_hw_free	= adsp_pcm_hw_free,
-	//.pcm_trigger	= adsp_pcm_trigger,
-	//.pcm_pointer	= adsp_pcm_pointer,
 
 	/* Firmware ops */
 	.arch_ops = &sof_xtensa_arch_ops,
@@ -730,8 +701,6 @@ struct snd_sof_dsp_ops sof_mt8195_ops = {
 	/* PM */
 	.suspend		= mt8195_dsp_suspend,
 	.resume			= mt8195_dsp_resume,
-	.runtime_suspend	= mt8195_dsp_runtime_suspend,
-	.runtime_resume	= mt8195_dsp_resume,
 
 	/* ALSA HW info flags */
 	.hw_info =	SNDRV_PCM_INFO_MMAP |

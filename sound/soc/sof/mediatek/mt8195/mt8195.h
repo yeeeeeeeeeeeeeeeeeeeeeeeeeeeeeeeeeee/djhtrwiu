@@ -131,10 +131,6 @@ void __iomem *get_mbox_reg_base(u32 id);
 #define DSP_SRAM_POOL_PD_MASK 0xf
 #define DSP_EMI_MAP_ADDR		(DSP_SYSAO_BASE + 0x81c)
 
-/*SCP register*/
-#define SYS_CTRL		(SCP_CFGREG_BASE + 0)
-	#define AUTO_BUS_REG	11
-
 /* DSP memories */
 #ifdef ADSP_USE_DRAM
 #define MBOX_OFFSET	0x800000 // DRAM

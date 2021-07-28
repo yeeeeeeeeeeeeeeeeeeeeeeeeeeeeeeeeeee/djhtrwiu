@@ -24,7 +24,7 @@ int platform_parse_clock(struct device *dev);
 int adsp_default_clk_init(struct device *dev, int enable);
 int adsp_enable_clock(struct device *dev);
 void adsp_disable_clock(struct device *dev);
-int adsp_clock_power_on(struct device *dev);
-int adsp_clock_power_off(struct device *dev);
+int adsp_clock_on(struct device *dev);
+int adsp_clock_off(struct device *dev);
 int adsp_sram_power_on(struct device *dev, bool val);
 #endif

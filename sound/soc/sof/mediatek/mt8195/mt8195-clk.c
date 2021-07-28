@@ -167,65 +167,37 @@ TAIL:
 	return ret;
 }
 
-int adsp_clock_power_on(struct device *dev)
+int adsp_clock_on(struct device *dev)
 {
 	int ret = 0;
-	void __iomem *va_scpreg, *va_dspsysreg;
-	u32 base;
 
-	/* Enable ADSP always on */
-	ret = device_init_wakeup(dev, true);
-	if (ret) {
-		dev_err(dev, "%s [ADSP] device_init_wakeup fail ret : %d\n",
-			__func__, ret);
-		goto TAIL;
-	}
-
-	/* Open ADSP power */
-	adsp_power_enable(dev);
+	dev_info(dev, "%s\n", __func__);
 
 	/* Open ADSP clock */
 	ret = adsp_default_clk_init(dev, 1);
 	if (ret) {
 		dev_err(dev, "%s [ADSP] adsp_default_clk_init fail ret : %d\n",
 			__func__, ret);
-		goto err_clk_init;
+		return ret;
 	}
 
-	/* Allow ICE to access DSP register */
-	va_scpreg = devm_ioremap(dev, SYS_CTRL, 0x4);
-	writel((readl(va_scpreg) | (1 << AUTO_BUS_REG)), va_scpreg);
-
-err_clk_init:
-	device_init_wakeup(dev, false);
-TAIL:
 	return ret;
 }
 
-int adsp_clock_power_off(struct device *dev)
+int adsp_clock_off(struct device *dev)
 {
 	int ret = 0;
+
+	dev_info(dev, "%s\n", __func__);
 
 	/* Close ADSP clock */
 	ret = adsp_default_clk_init(dev, 0);
 	if (ret) {
 		dev_err(dev, "%s [ADSP] adsp_default_clk_init fail ret : %d\n",
 			__func__, ret);
-		goto TAIL;
+		return ret;
 	}
 
-	/* Close ADSP power-domains */
-	adsp_power_disable(dev);
-
-	/* Disable ADSP always on */
-	ret = device_init_wakeup(dev, false);
-	if (ret) {
-		dev_err(dev, "%s [ADSP] device_init_wakeup fail ret : %d\n",
-			__func__, ret);
-		goto TAIL;
-	}
-
-TAIL:
 	return ret;
 }
 

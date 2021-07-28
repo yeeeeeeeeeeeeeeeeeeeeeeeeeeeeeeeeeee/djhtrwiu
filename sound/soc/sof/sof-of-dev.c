@@ -73,10 +73,7 @@ static void sof_of_probe_complete(struct device *dev)
 	pm_runtime_enable(dev);
 
 	pm_runtime_mark_last_busy(dev);
-#if !IS_ENABLED(CONFIG_SND_SOC_SOF_MT8195)
-	/*TODO: MTK : stop aplay error if there is no such patch */
 	pm_runtime_put_autosuspend(dev);
-#endif
 }
 
 static int sof_of_probe(struct platform_device *pdev)
