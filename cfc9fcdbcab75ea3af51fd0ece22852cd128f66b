@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8803e767_7abfd777",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-fw-resources.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2021-08-03T03:46:10Z",
+      "side": 1,
+      "message": "BTW, do we really need CONFIG_DEBUG here?",
+      "parentUuid": "eca66611_75bb0008",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 56
+      },
+      "revId": "cfc9fcdbcab75ea3af51fd0ece22852cd128f66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cb901aa_6e71504e",
         "filename": "drivers/media/pci/intel/ipu6/ipu6-fw-resources.c",
         "patchSetId": 2
