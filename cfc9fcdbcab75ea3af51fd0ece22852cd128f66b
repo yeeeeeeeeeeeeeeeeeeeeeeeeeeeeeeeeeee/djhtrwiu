@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca66611_75bb0008",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-fw-resources.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2021-08-03T03:42:55Z",
+      "side": 1,
+      "message": "better with parentheses around here",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 56
+      },
+      "revId": "cfc9fcdbcab75ea3af51fd0ece22852cd128f66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb901aa_6e71504e",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-fw-resources.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2021-08-03T03:42:55Z",
+      "side": 1,
+      "message": "A nit: save 1 line. :)\n\n    if (ipu_ver \u003d\u003d IPU_VER_6SE || ipu_ver \u003d\u003d IPU_VER_6 ||\n\tipu_ver \u003d\u003d IPU_VER_6EP)",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 28
+      },
+      "revId": "cfc9fcdbcab75ea3af51fd0ece22852cd128f66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
