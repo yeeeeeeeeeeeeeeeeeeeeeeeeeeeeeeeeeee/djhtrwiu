@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d2d359_97b592d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-03T06:46:02Z",
+      "side": 1,
+      "message": "Hi Mark, thanks for the patch!\nI think Michael has cherry-picked your patch:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3067966",
+      "revId": "b8549415edf338bba8fb9f27b8629da19d858494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
