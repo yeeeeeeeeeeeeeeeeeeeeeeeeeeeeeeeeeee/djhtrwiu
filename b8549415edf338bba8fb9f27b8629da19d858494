@@ -16,6 +16,24 @@
       "message": "Hi Mark, thanks for the patch!\nI think Michael has cherry-picked your patch:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3067966",
       "revId": "b8549415edf338bba8fb9f27b8629da19d858494",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33524104_463e6dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1449899
+      },
+      "writtenOn": "2021-08-03T06:55:16Z",
+      "side": 1,
+      "message": "Thanks for your info. sharing, I will abandon the CL.",
+      "parentUuid": "c2d2d359_97b592d1",
+      "revId": "b8549415edf338bba8fb9f27b8629da19d858494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
