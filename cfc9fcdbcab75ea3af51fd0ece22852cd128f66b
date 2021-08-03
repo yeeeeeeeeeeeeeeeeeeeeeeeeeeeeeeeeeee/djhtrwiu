@@ -48,6 +48,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fb3d7fe_61a0cd8d",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-fw-resources.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-03T04:14:45Z",
+      "side": 1,
+      "message": "The conditions missing DYNAMIC_DEBUG_MODULE and CONFIG_DYNAMIC_DEBUG_CORE.\n\nSo we need\n\n```\n#if defined(CONFIG_DYNAMIC_DEBUG) || (defined(CONFIG_DYNAMIC_DEBUG_CORE) \u0026\u0026 defined(DYNAMIC_DEBUG_MODULE)) || defined(DEBUG)\n```",
+      "parentUuid": "8803e767_7abfd777",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 56
+      },
+      "revId": "cfc9fcdbcab75ea3af51fd0ece22852cd128f66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db78781d_d7468777",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-fw-resources.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-03T04:14:45Z",
+      "side": 1,
+      "message": "dev_dbg() is implemented for CONFIG_DYNAMIC_DEBUG and DEBUG differently. It\u0027s a no-op only if none of those is set.\n\nI need to copy-paste here the exact #ifdef-s from the recent kernel - include/linux/dev_printk.h",
+      "parentUuid": "8803e767_7abfd777",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 56
+      },
+      "revId": "cfc9fcdbcab75ea3af51fd0ece22852cd128f66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cb901aa_6e71504e",
@@ -61,6 +109,30 @@
       "writtenOn": "2021-08-03T03:42:55Z",
       "side": 1,
       "message": "A nit: save 1 line. :)\n\n    if (ipu_ver \u003d\u003d IPU_VER_6SE || ipu_ver \u003d\u003d IPU_VER_6 ||\n\tipu_ver \u003d\u003d IPU_VER_6EP)",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 28
+      },
+      "revId": "cfc9fcdbcab75ea3af51fd0ece22852cd128f66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd93d3c7_4583cc19",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-fw-resources.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-03T04:14:45Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "3cb901aa_6e71504e",
       "range": {
         "startLine": 601,
         "startChar": 0,
