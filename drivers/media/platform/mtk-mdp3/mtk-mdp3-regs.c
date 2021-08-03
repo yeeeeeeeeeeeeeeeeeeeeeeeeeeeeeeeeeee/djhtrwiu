@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2018 MediaTek Inc.
+ * Copyright (c) 2021 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -310,8 +310,8 @@ enum mdp_ycbcr_profile mdp_map_ycbcr_prof_mplane(struct v4l2_format *f,
 
 static void mdp_bound_align_image(u32 *w, unsigned int wmin, unsigned int wmax,
 				  unsigned int walign,
-				u32 *h, unsigned int hmin, unsigned int hmax,
-				unsigned int halign, unsigned int salign)
+				  u32 *h, unsigned int hmin, unsigned int hmax,
+				  unsigned int halign, unsigned int salign)
 {
 	unsigned int org_w, org_h, wstep, hstep;
 
@@ -385,11 +385,11 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 	if (!fmt)
 		fmt = mdp_find_fmt_by_index(0, f->type);
 	if (!fmt) {
-		mdp_dbg(0, "[%d] pixelformat %c%c%c%c invalid", ctx_id,
-			(pix_mp->pixelformat & 0xff),
-			(pix_mp->pixelformat >>  8) & 0xff,
-			(pix_mp->pixelformat >> 16) & 0xff,
-			(pix_mp->pixelformat >> 24) & 0xff);
+		pr_err("[%s:%d] pixelformat %c%c%c%c invalid", __func__, ctx_id,
+		       (pix_mp->pixelformat & 0xff),
+		       (pix_mp->pixelformat >>  8) & 0xff,
+		       (pix_mp->pixelformat >> 16) & 0xff,
+		       (pix_mp->pixelformat >> 24) & 0xff);
 		return NULL;
 	}
 
@@ -415,14 +415,14 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 
 	mdp_bound_align_image(&pix_mp->width, wmin, wmax, fmt->walign,
 			      &pix_mp->height, hmin, hmax, fmt->halign,
-				fmt->salign);
+			      fmt->salign);
 	if (org_w != pix_mp->width || org_h != pix_mp->height)
-		mdp_dbg(1, "[%d] size change: %ux%u to %ux%u", ctx_id,
-			org_w, org_h, pix_mp->width, pix_mp->height);
+		pr_err("[%s:%d] size change: %ux%u to %ux%u", __func__, ctx_id,
+		       org_w, org_h, pix_mp->width, pix_mp->height);
 
 	if (pix_mp->num_planes && pix_mp->num_planes != fmt->num_planes)
-		mdp_dbg(1, "[%d] num of planes change: %u to %u", ctx_id,
-			pix_mp->num_planes, fmt->num_planes);
+		pr_err("[%s:%d] num of planes change: %u to %u", __func__,
+		       ctx_id, pix_mp->num_planes, fmt->num_planes);
 	pix_mp->num_planes = fmt->num_planes;
 
 	for (i = 0; i < pix_mp->num_planes; ++i) {
@@ -439,8 +439,9 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 			pix_mp->plane_fmt[i].sizeimage = si;
 		memset(pix_mp->plane_fmt[i].reserved, 0,
 		       sizeof(pix_mp->plane_fmt[i].reserved));
-		mdp_dbg(2, "[%d] p%u, bpl:%u (%u), sizeimage:%u (%u)", ctx_id,
-			i, bpl, min_bpl, pix_mp->plane_fmt[i].sizeimage, si);
+		pr_info("[%s:%d] p%u, bpl:%u (%u), sizeimage:%u (%u)", __func__,
+			ctx_id, i, bpl, min_bpl, pix_mp->plane_fmt[i].sizeimage,
+			si);
 	}
 
 	return fmt;
@@ -473,8 +474,8 @@ int mdp_try_crop(struct v4l2_rect *r, const struct v4l2_selection *s,
 	u32 framew, frameh, walign, halign;
 	int ret;
 
-	mdp_dbg(2, "[%d] target:%d, set:(%d,%d) %ux%u", ctx_id, s->target,
-		s->r.left, s->r.top, s->r.width, s->r.height);
+	pr_info("[%s:%d] target:%d, set:(%d,%d) %ux%u", __func__, ctx_id,
+		s->target, s->r.left, s->r.top, s->r.width, s->r.height);
 
 	left = s->r.left;
 	top = s->r.top;
@@ -491,7 +492,7 @@ int mdp_try_crop(struct v4l2_rect *r, const struct v4l2_selection *s,
 		halign = frame->mdp_fmt->halign;
 	}
 
-	mdp_dbg(2, "[%d] align:%u,%u, bound:%ux%u", ctx_id,
+	pr_info("[%s:%d] align:%u,%u, bound:%ux%u", __func__, ctx_id,
 		walign, halign, framew, frameh);
 
 	ret = mdp_clamp_start(&left, 0, right, walign, s->flags);
@@ -512,7 +513,7 @@ int mdp_try_crop(struct v4l2_rect *r, const struct v4l2_selection *s,
 	r->width = right - left;
 	r->height = bottom - top;
 
-	mdp_dbg(2, "[%d] crop:(%d,%d) %ux%u", ctx_id,
+	pr_info("[%s:%d] crop:(%d,%d) %ux%u", __func__, ctx_id,
 		r->left, r->top, r->width, r->height);
 	return 0;
 }
@@ -743,4 +744,3 @@ int mdp_frameparam_init(struct mdp_frameparam *param)
 
 	return 0;
 }
-

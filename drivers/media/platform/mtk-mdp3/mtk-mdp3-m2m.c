@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: GPL-2.0
+// SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2018 MediaTek Inc.
+ * Copyright (c) 2021 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -196,6 +196,7 @@ static int mdp_m2m_queue_setup(struct vb2_queue *q,
 {
 	struct mdp_m2m_ctx *ctx = vb2_get_drv_priv(q);
 	struct v4l2_pix_format_mplane *pix_mp;
+	struct device *dev = &ctx->mdp_dev->pdev->dev;
 	u32 i;
 
 	pix_mp = &ctx_get_frame(ctx, q->type)->format.fmt.pix_mp;
@@ -213,7 +214,7 @@ static int mdp_m2m_queue_setup(struct vb2_queue *q,
 			sizes[i] = pix_mp->plane_fmt[i].sizeimage;
 	}
 
-	mdp_dbg(2, "[%d] type:%d, planes:%u, buffers:%u, size:%u,%u,%u",
+	dev_info(dev, "[%d] type:%d, planes:%u, buffers:%u, size:%u,%u,%u",
 		ctx->id, q->type, *num_planes, *num_buffers,
 		sizes[0], sizes[1], sizes[2]);
 	return 0;
@@ -273,9 +274,9 @@ static int mdp_m2m_querycap(struct file *file, void *fh,
 {
 	struct mdp_m2m_ctx *ctx = fh_to_ctx(fh);
 
-	strlcpy(cap->driver, MDP_MODULE_NAME, sizeof(cap->driver));
-	strlcpy(cap->card, ctx->mdp_dev->pdev->name, sizeof(cap->card));
-	strlcpy(cap->bus_info, "platform:mtk-mdp3", sizeof(cap->bus_info));
+	strscpy(cap->driver, MDP_MODULE_NAME, sizeof(cap->driver));
+	strscpy(cap->card, ctx->mdp_dev->pdev->name, sizeof(cap->card));
+	strscpy(cap->bus_info, "platform:mtk-mdp3", sizeof(cap->bus_info));
 	cap->capabilities = V4L2_CAP_VIDEO_M2M_MPLANE | V4L2_CAP_STREAMING |
 			V4L2_CAP_DEVICE_CAPS; /* | V4L2_CAP_META_OUTPUT */
 	cap->device_caps = V4L2_CAP_VIDEO_M2M_MPLANE | V4L2_CAP_STREAMING;
@@ -294,6 +295,7 @@ static int mdp_m2m_g_fmt_mplane(struct file *file, void *fh,
 	struct mdp_m2m_ctx *ctx = fh_to_ctx(fh);
 	struct mdp_frame *frame;
 	struct v4l2_pix_format_mplane *pix_mp;
+	struct device *dev = &ctx->mdp_dev->pdev->dev;
 
 	frame = ctx_get_frame(ctx, f->type);
 	*f = frame->format;
@@ -303,9 +305,9 @@ static int mdp_m2m_g_fmt_mplane(struct file *file, void *fh,
 	pix_mp->ycbcr_enc = ctx->curr_param.ycbcr_enc;
 	pix_mp->quantization = ctx->curr_param.quant;
 
-	mdp_dbg(2, "[%d] type:%d, frame:%ux%u colorspace=%d", ctx->id, f->type,
-		f->fmt.pix_mp.width, f->fmt.pix_mp.height,
-		f->fmt.pix_mp.colorspace);
+	dev_info(dev, "[%d] type:%d, frame:%ux%u colorspace=%d", ctx->id, f->type,
+		 f->fmt.pix_mp.width, f->fmt.pix_mp.height,
+		 f->fmt.pix_mp.colorspace);
 	return 0;
 }
 
@@ -317,12 +319,13 @@ static int mdp_m2m_s_fmt_mplane(struct file *file, void *fh,
 	struct mdp_frame *capture;
 	const struct mdp_format *fmt;
 	struct vb2_queue *vq;
+	struct device *dev = &ctx->mdp_dev->pdev->dev;
 
-	mdp_dbg(2, "[%d] type:%d", ctx->id, f->type);
+	dev_info(dev, "[%d] type:%d", ctx->id, f->type);
 
 	fmt = mdp_try_fmt_mplane(f, &ctx->curr_param, ctx->id);
 	if (!fmt) {
-		mdp_err("[%d] try_fmt failed, type:%d", ctx->id, f->type);
+		dev_info(dev, "[%d] try_fmt failed, type:%d", ctx->id, f->type);
 		return -EINVAL;
 	}
 
@@ -357,8 +360,8 @@ static int mdp_m2m_s_fmt_mplane(struct file *file, void *fh,
 
 	ctx->frame_count = 0;
 
-	mdp_dbg(2, "[%d] type:%d, frame:%ux%u", ctx->id, f->type,
-		f->fmt.pix_mp.width, f->fmt.pix_mp.height);
+	dev_info(dev, "[%d] type:%d, frame:%ux%u", ctx->id, f->type,
+		 f->fmt.pix_mp.width, f->fmt.pix_mp.height);
 	return 0;
 }
 
@@ -430,6 +433,7 @@ static int mdp_m2m_g_selection(struct file *file, void *fh,
 {
 	struct mdp_m2m_ctx *ctx = fh_to_ctx(fh);
 	struct mdp_frame *frame;
+	struct device *dev = &ctx->mdp_dev->pdev->dev;
 	bool valid = false;
 
 	if (s->type <= V4L2_BUF_TYPE_META_OUTPUT) {
@@ -440,8 +444,8 @@ static int mdp_m2m_g_selection(struct file *file, void *fh,
 	}
 
 	if (!valid) {
-		mdp_dbg(1, "[%d] invalid type:%u target:%u", ctx->id, s->type,
-			s->target);
+		dev_info(dev, "[%d] invalid type:%u target:%u", ctx->id, s->type,
+			 s->target);
 		return -EINVAL;
 	}
 
@@ -475,6 +479,7 @@ static int mdp_m2m_s_selection(struct file *file, void *fh,
 	struct mdp_frame *frame = ctx_get_frame(ctx, s->type);
 	struct mdp_frame *capture;
 	struct v4l2_rect r;
+	struct device *dev = &ctx->mdp_dev->pdev->dev;
 	bool valid = false;
 	int ret;
 
@@ -485,7 +490,7 @@ static int mdp_m2m_s_selection(struct file *file, void *fh,
 			valid = (s->target == V4L2_SEL_TGT_COMPOSE);
 	}
 	if (!valid) {
-		mdp_dbg(1, "[%d] invalid type:%u target:%u", ctx->id, s->type,
+		dev_err(dev, "[%d] invalid type:%u target:%u", ctx->id, s->type,
 			s->target);
 		return -EINVAL;
 	}
@@ -620,6 +625,7 @@ static int mdp_m2m_open(struct file *file)
 	struct video_device *vdev = video_devdata(file);
 	struct mdp_dev *mdp = video_get_drvdata(vdev);
 	struct mdp_m2m_ctx *ctx;
+	struct device *dev = &mdp->pdev->dev;
 	int ret;
 	struct v4l2_format default_format;
 
@@ -648,7 +654,7 @@ static int mdp_m2m_open(struct file *file)
 
 	ctx->m2m_ctx = v4l2_m2m_ctx_init(mdp->m2m_dev, ctx, mdp_m2m_queue_init);
 	if (IS_ERR(ctx->m2m_ctx)) {
-		dev_err(&mdp->pdev->dev, "Failed to initialize m2m context\n");
+		dev_err(dev, "Failed to initialize m2m context\n");
 		ret = PTR_ERR(ctx->m2m_ctx);
 		goto err_release_handler;
 	}
@@ -658,8 +664,7 @@ static int mdp_m2m_open(struct file *file)
 
 	ret = mdp_frameparam_init(&ctx->curr_param);
 	if (ret) {
-		dev_err(&mdp->pdev->dev,
-			"Failed to initialize mdp parameter\n");
+		dev_err(dev, "Failed to initialize mdp parameter\n");
 		goto err_release_m2m_ctx;
 	}
 
@@ -675,7 +680,7 @@ static int mdp_m2m_open(struct file *file)
 	default_format.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE;
 	mdp_m2m_s_fmt_mplane(file, &ctx->fh, &default_format);
 
-	mdp_dbg(1, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
+	dev_dbg(dev, "%s:[%d]", __func__, ctx->id);
 
 	return 0;
 
@@ -697,6 +702,7 @@ static int mdp_m2m_release(struct file *file)
 {
 	struct mdp_m2m_ctx *ctx = fh_to_ctx(file->private_data);
 	struct mdp_dev *mdp = video_drvdata(file);
+	struct device *dev = &mdp->pdev->dev;
 
 	mutex_lock(&mdp->m2m_lock);
 	v4l2_m2m_ctx_release(ctx->m2m_ctx);
@@ -711,7 +717,7 @@ static int mdp_m2m_release(struct file *file)
 	ida_free(&mdp->mdp_ida, ctx->id);
 	mutex_unlock(&mdp->m2m_lock);
 
-	mdp_dbg(1, "%s [%d]", dev_name(&mdp->pdev->dev), ctx->id);
+	dev_info(dev, "%s:[%d]", __func__, ctx->id);
 	kfree(ctx);
 
 	return 0;
@@ -793,4 +799,3 @@ void mdp_m2m_job_finish(struct mdp_m2m_ctx *ctx)
 
 	mdp_m2m_process_done(ctx, vb_state);
 }
-

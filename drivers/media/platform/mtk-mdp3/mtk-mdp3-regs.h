@@ -1,6 +1,6 @@
-/* SPDX-License-Identifier: GPL-2.0 */
+/* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * Copyright (c) 2018 MediaTek Inc.
+ * Copyright (c) 2021 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -370,4 +370,3 @@ void mdp_set_dst_config(struct img_output *out,
 int mdp_frameparam_init(struct mdp_frameparam *param);
 
 #endif  /* __MTK_MDP3_REGS_H__ */
-
