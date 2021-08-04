@@ -34,9 +34,10 @@ struct adsp_mbox_ch_info {
 	struct adsp_priv *priv;
 };
 
+#define DSP_MBOX_NUM	  3
+
 #define ADSP_IPI_MBOX_REQ 0
 #define ADSP_IPI_MBOX_RSP 1
-
 #define ADSP_IPI_OP_REQ 0x1
 #define ADSP_IPI_OP_RSP 0x2
 

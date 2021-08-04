@@ -120,11 +120,16 @@ void __iomem *get_mbox_reg_base(u32 id);
 /* dsp wdt */
 #define DSP_WDT_MODE         (DSP_REG_BASE + 0x0400)
 
-#define DSP_MBOX_NUM			3
+/* dsp mbox */
 #define DSP_MBOX_IN_CMD(x)		(DSP_MBOX_REG_BASE(x) + 0x0)
 #define DSP_MBOX_IN_CMD_CLR(x)		(DSP_MBOX_REG_BASE(x) + 0x04)
 #define DSP_MBOX_OUT_CMD(x)		(DSP_MBOX_REG_BASE(x) + 0x1c)
 #define DSP_MBOX_OUT_CMD_CLR(x)		(DSP_MBOX_REG_BASE(x) + 0x20)
+
+#define DSP_MBOX_IN_MSG0(x)		(DSP_MBOX_REG_BASE(x) + 0x08)
+#define DSP_MBOX_IN_MSG1(x)		(DSP_MBOX_REG_BASE(x) + 0x0C)
+#define DSP_MBOX_OUT_MSG0(x)		(DSP_MBOX_REG_BASE(x) + 0x24)
+#define DSP_MBOX_OUT_MSG1(x)		(DSP_MBOX_REG_BASE(x) + 0x28)
 
 /*dsp sys ao*/
 #define ADSP_SRAM_POOL_CON   (DSP_SYSAO_BASE + 0x30)

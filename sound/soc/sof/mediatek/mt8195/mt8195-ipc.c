@@ -17,7 +17,7 @@
 #include "../adsp_ipc.h"
 #include "../adsp_helper.h"
 #include "mt8195-ipc.h"
-#include "mt8195-reg.h"
+#include "mt8195.h"
 
 int trace_boot_event;
 
