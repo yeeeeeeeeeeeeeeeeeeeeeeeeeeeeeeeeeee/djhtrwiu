@@ -4270,7 +4270,6 @@ static void wait_oob_link_list_ready(struct r8152 *tp)
 static void r8152b_exit_oob(struct r8152 *tp)
 {
 	u32 ocp_data;
-
 	ocp_data = ocp_read_dword(tp, MCU_TYPE_PLA, PLA_RCR);
 	ocp_data &= ~RCR_ACPT_ALL;
 	ocp_write_dword(tp, MCU_TYPE_PLA, PLA_RCR, ocp_data);
