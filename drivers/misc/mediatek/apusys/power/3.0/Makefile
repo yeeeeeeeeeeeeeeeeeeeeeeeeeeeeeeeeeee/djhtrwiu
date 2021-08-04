@@ -18,4 +18,5 @@ apusys_power-y += apusys_power_driver.o \
 		$(PDIR)/apu_power_table.o \
 		$(PDIR)/apusys_power_clock.o \
 		$(PDIR)/apusys_power_regulator.o \
+		$(PDIR)/apusys_power_remote_ex.o \
 		$(PDIR)/apusys_power_debug.o

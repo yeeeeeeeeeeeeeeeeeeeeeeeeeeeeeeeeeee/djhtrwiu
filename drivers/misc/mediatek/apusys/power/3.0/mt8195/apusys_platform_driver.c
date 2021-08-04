@@ -20,6 +20,7 @@
 #include "apusys_dvfs_table.h"
 #include "apusys_power_table.h"
 #include "apusys_power_debug.h"
+#include "apusys_power_remote_ex.h"
 
 static uint8_t apu_power_status[APUSYS_DVFS_USER_NUM];
 static uint8_t apu_power_status_prev[APUSYS_DVFS_USER_NUM];
@@ -396,11 +397,17 @@ void _uninit_platform_resource(struct platform_device *pdev)
 
 int32_t _apusys_thermal_en_throttle(enum DVFS_USER user, enum APU_OPP_INDEX opp)
 {
+	update_thermal_opp_by_reg(user, (int)opp);
+	power_notify_uP_opp_limit(OPP_LIMIT_THERM);
+
 	return 0;
 }
 
 int32_t _apusys_thermal_dis_throttle(enum DVFS_USER user)
 {
+	update_thermal_opp_by_reg(user, (int)0);
+	power_notify_uP_opp_limit(OPP_LIMIT_THERM);
+
 	return 0;
 }
 

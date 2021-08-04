@@ -26,7 +26,7 @@ void mdla_exit(void);
  * call init function in order at apusys.ko init stage
  */
 static int (*apusys_post_init_func[])(struct apusys_core_info *) = {
-	//power_wrapper_init,
+	power_wrapper_init,
 	//dma_buf_init,
 	//mdw_init,
 	//mdla_init,
@@ -40,7 +40,7 @@ static void (*apusys_post_exit_func[])(void) = {
 	//mdla_exit,
 	//mdw_exit,
 	//dma_buf_exit,
-	//power_wrapper_uninit,
+	power_wrapper_uninit,
 };
 
 #endif

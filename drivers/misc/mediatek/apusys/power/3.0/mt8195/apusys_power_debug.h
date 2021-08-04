@@ -6,6 +6,7 @@
 #ifndef _APUSYS_POWER_DEBUG_H_
 #define _APUSYS_POWER_DEBUG_H_
 
+#include "apusys_core.h"
 #include "apusys_power_internal.h"
 
 enum APUSYS_POWER_PARAM {

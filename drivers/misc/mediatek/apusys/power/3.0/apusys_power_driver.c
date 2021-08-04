@@ -22,6 +22,8 @@
 #include "apusys_dvfs_table.h"
 #include "apusys_power_table.h"
 #include "apusys_platform_driver.h"
+#include "apusys_power_remote_ex.h"
+#include "apusys_core.h"
 
 #define MAX(a, b)       ((a) > (b) ? (a) : (b))
 #define MIN(a, b)       ((a) < (b) ? (a) : (b))

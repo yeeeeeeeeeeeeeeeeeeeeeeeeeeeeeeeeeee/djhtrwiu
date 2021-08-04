@@ -18,6 +18,7 @@
 #include "apusys_power_debug.h"
 #include "apusys_power_internal.h"
 #include "apusys_power_reg.h"
+#include "apusys_power_remote_ex.h"
 #include "apusys_power_user.h"
 #include "apusys_power_driver.h"
 
@@ -389,6 +390,10 @@ int apu_power_power_stress(struct apusys_power_device *apusys_power,
 		break;
 
 	case 5: // debug power wrapper
+		if (opp == 0)
+			debug_power_wrapper(0);
+		else
+			debug_power_wrapper(1);
 		break;
 
 	default:
@@ -408,6 +413,7 @@ static void change_log_level(int new_level)
 static void change_ulog_level(int new_level)
 {
 	g_pwr_ulog_level = new_level;
+	change_log_level_remote(new_level);
 	LOG_INF("%s, new ulog level = %d\n", __func__, g_pwr_ulog_level);
 }
 
@@ -447,8 +453,16 @@ static int apusys_set_power_parameter(
 
 	switch (param) {
 	case POWER_PARAM_FIX_OPP:
+		if (args[0] == 0) {
+			update_fixed_opp_by_reg(apusys_power, 0xffffffff);
+			power_notify_uP_opp_limit(OPP_LIMIT_FIX_OPP);
+		}
 		break;
 	case POWER_PARAM_DVFS_DEBUG:
+		if (args[0] >= 0 && args[0] <= 0xffffffff) {
+			update_fixed_opp_by_reg(apusys_power, args[0]);
+			power_notify_uP_opp_limit(OPP_LIMIT_DVFS_DEBUG);
+		}
 		break;
 	case POWER_PARAM_GET_POWER_REG:
 		break;
