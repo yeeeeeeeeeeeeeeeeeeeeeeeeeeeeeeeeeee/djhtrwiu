@@ -341,10 +341,27 @@ static struct attribute_group cros_ec_attr_group = {
 	.is_visible = cros_ec_ctrl_visible,
 };
 
-static const struct attribute_group *cros_ec_attr_groups[] = {
-	&cros_ec_attr_group,
-	NULL,
-};
+static int cros_ec_sysfs_probe(struct platform_device *pd)
+{
+	struct cros_ec_dev *ec_dev = dev_get_drvdata(pd->dev.parent);
+	struct device *dev = &pd->dev;
+	int ret;
+
+	ret = sysfs_create_group(&ec_dev->class_dev.kobj, &cros_ec_attr_group);
+	if (ret < 0)
+		dev_err(dev, "failed to create attributes. err=%d\n", ret);
+
+	return ret;
+}
+
+static int cros_ec_sysfs_remove(struct platform_device *pd)
+{
+	struct cros_ec_dev *ec_dev = dev_get_drvdata(pd->dev.parent);
+
+	sysfs_remove_group(&ec_dev->class_dev.kobj, &cros_ec_attr_group);
+
+	return 0;
+}
 
 static int cros_ec_sysfs_probe(struct platform_device *pd)
 {
@@ -358,9 +375,12 @@ static int cros_ec_sysfs_probe(struct platform_device *pd)
 static struct platform_driver cros_ec_sysfs_driver = {
 	.driver = {
 		.name = DRV_NAME,
-		.dev_groups = cros_ec_attr_groups,
 	},
 	.probe = cros_ec_sysfs_probe,
+<<<<<<< HEAD   (a84eea CHROMIUM: arm64: dts: qcom: Add homestar-rev19 as an alias f)
+=======
+	.remove = cros_ec_sysfs_remove,
+>>>>>>> CHANGE (6e0645 Revert "FROMLIST: platform/chrome: Use dev_groups to set dev)
 };
 
 module_platform_driver(cros_ec_sysfs_driver);
