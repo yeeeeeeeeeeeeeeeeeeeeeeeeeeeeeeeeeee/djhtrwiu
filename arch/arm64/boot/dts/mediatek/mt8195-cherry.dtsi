@@ -1068,18 +1068,6 @@
 	};
 };
 
-&scp {
-	memory-region = <&scp_mem_reserved>;
-	status = "okay";
-	pinctrl-names = "default";
-	pinctrl-0 = <&scp_pins>;
-
-	cros_ec {
-		compatible = "google,cros-ec-rpmsg";
-		mtk,rpmsg-name = "cros-ec-rpmsg";
-	};
-};
-
 &xhci {
 	vusb33-supply = <&mt6359_vusb_ldo_reg>;
 	vbus-supply = <&usb_p0_vbus>;
