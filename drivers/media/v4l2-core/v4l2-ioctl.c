@@ -1258,6 +1258,14 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
 	case V4L2_PIX_FMT_YVYU:		descr = "YVYU 4:2:2"; break;
 	case V4L2_PIX_FMT_UYVY:		descr = "UYVY 4:2:2"; break;
 	case V4L2_PIX_FMT_VYUY:		descr = "VYUY 4:2:2"; break;
+	case V4L2_PIX_FMT_YUYV10:	descr = "YUYV 4:2:2 10 bits"; break;
+	case V4L2_PIX_FMT_YVYU10:	descr = "YVYU 4:2:2 10 bits"; break;
+	case V4L2_PIX_FMT_UYVY10:	descr = "UYVY 4:2:2 10 bits"; break;
+	case V4L2_PIX_FMT_VYUY10:	descr = "VYUY 4:2:2 10 bits"; break;
+	case V4L2_PIX_FMT_YUYV12:	descr = "YUYV 4:2:2 12 bits"; break;
+	case V4L2_PIX_FMT_YVYU12:	descr = "YVYU 4:2:2 12 bits"; break;
+	case V4L2_PIX_FMT_UYVY12:	descr = "UYVY 4:2:2 12 bits"; break;
+	case V4L2_PIX_FMT_VYUY12:	descr = "VYUY 4:2:2 12 bits"; break;
 	case V4L2_PIX_FMT_YUV422P:	descr = "Planar YUV 4:2:2"; break;
 	case V4L2_PIX_FMT_YUV411P:	descr = "Planar YUV 4:1:1"; break;
 	case V4L2_PIX_FMT_Y41P:		descr = "YUV 4:1:1 (Packed)"; break;
@@ -1280,6 +1288,14 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
 	case V4L2_PIX_FMT_NV61:		descr = "Y/CrCb 4:2:2"; break;
 	case V4L2_PIX_FMT_NV24:		descr = "Y/CbCr 4:4:4"; break;
 	case V4L2_PIX_FMT_NV42:		descr = "Y/CrCb 4:4:4"; break;
+	case V4L2_PIX_FMT_NV12_10:	descr = "Y/CbCr 4:2:0 10 bits"; break;
+	case V4L2_PIX_FMT_NV21_10:	descr = "Y/CrCb 4:2:0 10 bits"; break;
+	case V4L2_PIX_FMT_NV16_10:	descr = "Y/CbCr 4:2:2 10 bits"; break;
+	case V4L2_PIX_FMT_NV61_10:	descr = "Y/CrCb 4:2:2 10 bits"; break;
+	case V4L2_PIX_FMT_NV12_12:	descr = "Y/CbCr 4:2:0 12 bits"; break;
+	case V4L2_PIX_FMT_NV21_12:	descr = "Y/CrCb 4:2:0 12 bits"; break;
+	case V4L2_PIX_FMT_NV16_12:	descr = "Y/CbCr 4:2:2 12 bits"; break;
+	case V4L2_PIX_FMT_NV61_12:	descr = "Y/CrCb 4:2:2 12 bits"; break;
 	case V4L2_PIX_FMT_NV12_UBWC:	descr = "Y/CbCr 4:2:0 UBWC"; break;
 	case V4L2_PIX_FMT_NV12M:	descr = "Y/CbCr 4:2:0 (N-C)"; break;
 	case V4L2_PIX_FMT_NV21M:	descr = "Y/CrCb 4:2:0 (N-C)"; break;
@@ -1380,6 +1396,22 @@ static void v4l_fill_fmtdesc(struct v4l2_fmtdesc *fmt)
 	case V4L2_PIX_FMT_MTISP_SGBRG14F: descr = "14-bit Full-G Bayer GBRG Packed"; break;
 	case V4L2_PIX_FMT_MTISP_SGRBG14F: descr = "14-bit Full-G Bayer GRBG Packed"; break;
 	case V4L2_PIX_FMT_MTISP_SRGGB14F: descr = "14-bit Full-G Bayer RGGB Packed"; break;
+	case V4L2_PIX_FMT_MTISP_NV12_10P: descr = "Y/CbCr 4:2:0 10 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_NV21_10P: descr = "Y/CrCb 4:2:0 10 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_NV16_10P: descr = "Y/CbCr 4:2:2 10 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_NV61_10P: descr = "Y/CrCb 4:2:2 10 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_YUYV10P: descr = "YUYV 4:2:2 10 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_YVYU10P: descr = "YVYU 4:2:2 10 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_UYVY10P: descr = "UYVY 4:2:2 10 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_VYUY10P: descr = "VYUY 4:2:2 10 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_NV12_12P: descr = "Y/CbCr 4:2:0 12 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_NV21_12P: descr = "Y/CrCb 4:2:0 12 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_NV16_12P: descr = "Y/CbCr 4:2:2 12 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_NV61_12P: descr = "Y/CrCb 4:2:2 12 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_YUYV12P: descr = "YUYV 4:2:2 12 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_YVYU12P: descr = "YVYU 4:2:2 12 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_UYVY12P: descr = "UYVY 4:2:2 12 bits packed"; break;
+	case V4L2_PIX_FMT_MTISP_VYUY12P: descr = "VYUY 4:2:2 12 bits packed"; break;
 	case V4L2_SDR_FMT_CU8:		descr = "Complex U8"; break;
 	case V4L2_SDR_FMT_CU16LE:	descr = "Complex U16LE"; break;
 	case V4L2_SDR_FMT_CS8:		descr = "Complex S8"; break;
@@ -1670,7 +1702,7 @@ static int v4l_s_fmt(const struct v4l2_ioctl_ops *ops,
 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
 		if (unlikely(!ops->vidioc_s_fmt_vid_cap_mplane))
 			break;
-		CLEAR_AFTER_FIELD(p, fmt.pix_mp.xfer_func);
+		CLEAR_AFTER_FIELD(p, fmt.pix_mp.request_fd);
 		for (i = 0; i < p->fmt.pix_mp.num_planes; i++)
 			CLEAR_AFTER_FIELD(&p->fmt.pix_mp.plane_fmt[i],
 					  bytesperline);
@@ -1701,7 +1733,7 @@ static int v4l_s_fmt(const struct v4l2_ioctl_ops *ops,
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
 		if (unlikely(!ops->vidioc_s_fmt_vid_out_mplane))
 			break;
-		CLEAR_AFTER_FIELD(p, fmt.pix_mp.xfer_func);
+		CLEAR_AFTER_FIELD(p, fmt.pix_mp.request_fd);
 		for (i = 0; i < p->fmt.pix_mp.num_planes; i++)
 			CLEAR_AFTER_FIELD(&p->fmt.pix_mp.plane_fmt[i],
 					  bytesperline);
@@ -1772,7 +1804,7 @@ static int v4l_try_fmt(const struct v4l2_ioctl_ops *ops,
 	case V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE:
 		if (unlikely(!ops->vidioc_try_fmt_vid_cap_mplane))
 			break;
-		CLEAR_AFTER_FIELD(p, fmt.pix_mp.xfer_func);
+		CLEAR_AFTER_FIELD(p, fmt.pix_mp.request_fd);
 		for (i = 0; i < p->fmt.pix_mp.num_planes; i++)
 			CLEAR_AFTER_FIELD(&p->fmt.pix_mp.plane_fmt[i],
 					  bytesperline);
@@ -1803,7 +1835,7 @@ static int v4l_try_fmt(const struct v4l2_ioctl_ops *ops,
 	case V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE:
 		if (unlikely(!ops->vidioc_try_fmt_vid_out_mplane))
 			break;
-		CLEAR_AFTER_FIELD(p, fmt.pix_mp.xfer_func);
+		CLEAR_AFTER_FIELD(p, fmt.pix_mp.request_fd);
 		for (i = 0; i < p->fmt.pix_mp.num_planes; i++)
 			CLEAR_AFTER_FIELD(&p->fmt.pix_mp.plane_fmt[i],
 					  bytesperline);
