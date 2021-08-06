@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2408596b_661d558a",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-fw-resources.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-06T12:26:45Z",
+      "side": 1,
+      "message": "Are you sure about DYNAMIC_DEBUG_CORE and DYNAMIC_DEBUG_MODULE ?\n\nribalda@alco:~/work/linux ((b7bd405b8a0d...) %)$ git grep DYNAMIC_DEBUG_CORE\ndrivers/media/pci/intel/ipu6/ipu6-fw-resources.c:       (defined(CONFIG_DYNAMIC_DEBUG_CORE) \u0026\u0026 defined(DYNAMIC_DEBUG_MODULE))\nribalda@alco:~/work/linux ((b7bd405b8a0d...) %)$ git grep DYNAMIC_DEBUG_MODULE\ndrivers/media/pci/intel/ipu6/ipu6-fw-resources.c:       (defined(CONFIG_DYNAMIC_DEBUG_CORE) \u0026\u0026 defined(DYNAMIC_DEBUG_MODULE))",
+      "revId": "3b58ded4ef502c9e48416c79eb21c662c953422f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
