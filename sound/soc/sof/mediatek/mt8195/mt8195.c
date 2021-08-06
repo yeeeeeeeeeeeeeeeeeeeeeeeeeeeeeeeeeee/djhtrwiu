@@ -15,6 +15,7 @@
 #include <linux/of_irq.h>
 #include <linux/pm_domain.h>
 #include <linux/delay.h>
+#include <linux/of_reserved_mem.h>
 
 #include <linux/module.h>
 #include <sound/sof.h>
@@ -118,6 +119,30 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
 		dev_info(dev, "no 'memory-region' phandle\n");
 		return -ENODEV;
 	}
+
+	ret = of_address_to_resource(mem_region, 0, res);
+	if (ret) {
+		dev_info(dev, "of_address_to_resource failed\n");
+		return ret;
+	}
+
+	dev_info(dev, "[ADSP][DMA] pbase=0x%x, size=0x%x\n",
+		 (phys_addr_t)res->start,
+		 resource_size(res));
+
+	ret = of_reserved_mem_device_init(dev);
+
+	if (ret) {
+		dev_info(dev, "of_reserved_mem_device_init failed\n");
+		return ret;
+	}
+
+	mem_region = of_parse_phandle(dev->of_node, "memory-region", 1);
+	if (!mem_region) {
+		dev_info(dev, "no 'memory-region' phandle\n");
+		return -ENODEV;
+	}
+
 	ret = of_address_to_resource(mem_region, 0, res);
 	if (ret) {
 		dev_info(dev, "of_address_to_resource failed\n");
