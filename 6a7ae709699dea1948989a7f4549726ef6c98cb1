@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e9ea6ce_1a4a3781",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-08-07T16:54:42Z",
+      "side": 1,
+      "message": "Change SOF_RT5682_SSP_AMP(2) to SOF_RT5682_SSP_AMP(1)",
+      "parentUuid": "438761e6_3f6e0b1e",
+      "revId": "6a7ae709699dea1948989a7f4549726ef6c98cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f97bfa9f_c8680e5f",
         "filename": "sound/soc/intel/boards/sof_rt5682.c",
         "patchSetId": 3
