@@ -16,6 +16,24 @@
       "message": "Are you sure about DYNAMIC_DEBUG_CORE and DYNAMIC_DEBUG_MODULE ?\n\nribalda@alco:~/work/linux ((b7bd405b8a0d...) %)$ git grep DYNAMIC_DEBUG_CORE\ndrivers/media/pci/intel/ipu6/ipu6-fw-resources.c:       (defined(CONFIG_DYNAMIC_DEBUG_CORE) \u0026\u0026 defined(DYNAMIC_DEBUG_MODULE))\nribalda@alco:~/work/linux ((b7bd405b8a0d...) %)$ git grep DYNAMIC_DEBUG_MODULE\ndrivers/media/pci/intel/ipu6/ipu6-fw-resources.c:       (defined(CONFIG_DYNAMIC_DEBUG_CORE) \u0026\u0026 defined(DYNAMIC_DEBUG_MODULE))",
       "revId": "3b58ded4ef502c9e48416c79eb21c662c953422f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4313717f_3211d117",
+        "filename": "drivers/media/pci/intel/ipu6/ipu6-fw-resources.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-07T00:20:18Z",
+      "side": 1,
+      "message": "Yes.\n\nDYNAMIC_DEBUG_CORE and DYNAMIC_DEBUG_MODULE aer recent thing (e.g. 5.10 have those). I want to be able to cherry pick this commit for 5.10  without editing it, so this is why I use extra CONFIG_FOO that do no exist in 5.4, but do exist in 5.10",
+      "parentUuid": "2408596b_661d558a",
+      "revId": "3b58ded4ef502c9e48416c79eb21c662c953422f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
