@@ -220,6 +220,12 @@
 			reg = <0 0x50000000 0 0x2900000>;
 			no-map;
 		};
+
+		dfd-buffer{
+			compatible = "mediatek,dfd-buffer";
+			reg = <0 0x6A000000 0 0x100000>;
+			no-map;
+		};
 	};
 };
 

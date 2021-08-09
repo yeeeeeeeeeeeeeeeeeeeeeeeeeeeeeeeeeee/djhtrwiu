@@ -310,6 +310,16 @@
 			};
 		};
 
+
+		dfd@0c600000 {
+			compatible = "mediatek,dfd";
+			mediatek,enabled = <1>;
+			mediatek,chain_length = <0xbe29>;
+			mediatek,rg_dfd_timeout = <0xc8>;
+			dfd,base_addr_msb = <0x6A000000>;
+			dfd,base_addr = <0x6A000000>;
+		};
+
 		topckgen: syscon@10000000 {
 			compatible = "mediatek,mt8195-topckgen", "syscon";
 			reg = <0 0x10000000 0 0x1000>;

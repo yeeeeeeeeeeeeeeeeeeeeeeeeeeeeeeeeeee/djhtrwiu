@@ -72,5 +72,10 @@ config MTK_SVS
 	  voltage to different power domains(CPU/GPU/CCI) according to
 	  chip process corner, temperatures and other factors. Then DVFS
 	  driver could apply SVS bank voltage to PMIC/Buck.
+	  
+	  
+source "drivers/soc/mediatek/dfd/Kconfig"
 
 endmenu
+
+
