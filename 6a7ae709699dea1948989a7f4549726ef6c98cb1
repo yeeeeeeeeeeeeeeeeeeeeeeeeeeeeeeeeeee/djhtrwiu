@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac28412c_281963fc",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1178051
+      },
+      "writtenOn": "2021-08-09T04:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50507ba1_17822ef6",
+      "revId": "6a7ae709699dea1948989a7f4549726ef6c98cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f97bfa9f_c8680e5f",
@@ -67,6 +85,24 @@
       "writtenOn": "2021-08-07T16:53:18Z",
       "side": 1,
       "message": "no need to add module_alias since there is MODULE_DEVICE_TABLE. Please remove it.",
+      "revId": "6a7ae709699dea1948989a7f4549726ef6c98cb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ff1fbb_34b8c596",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1178051
+      },
+      "writtenOn": "2021-08-09T04:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f97bfa9f_c8680e5f",
       "revId": "6a7ae709699dea1948989a7f4549726ef6c98cb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
