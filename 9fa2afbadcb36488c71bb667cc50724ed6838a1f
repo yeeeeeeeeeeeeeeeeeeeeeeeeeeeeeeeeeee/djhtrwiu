@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67fcf29c_127ec88a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-08-10T07:46:15Z",
+      "side": 1,
+      "message": "chromiuM",
+      "revId": "9fa2afbadcb36488c71bb667cc50724ed6838a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
