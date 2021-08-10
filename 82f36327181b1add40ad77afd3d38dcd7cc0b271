@@ -16,6 +16,24 @@
       "message": "just want to double check that speaker amp is connected to SSP2?",
       "revId": "82f36327181b1add40ad77afd3d38dcd7cc0b271",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7ecf37_42a94f97",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1178051
+      },
+      "writtenOn": "2021-08-10T08:18:30Z",
+      "side": 1,
+      "message": "The speaker amp is connected to SSP2.",
+      "parentUuid": "e1def81c_283dd7cd",
+      "revId": "82f36327181b1add40ad77afd3d38dcd7cc0b271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
