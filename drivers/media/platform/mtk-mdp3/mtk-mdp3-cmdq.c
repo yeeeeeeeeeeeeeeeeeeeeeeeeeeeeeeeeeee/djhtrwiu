@@ -45,7 +45,7 @@ static bool is_output_disable(const struct img_compparam *param, u32 count)
 		true;
 }
 
-static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
+static int mdp_path_subfrm_require(struct mdp_dev *mdp, struct mdp_path_subfrm *subfrm,
 				   const struct mdp_path *path,
 				   struct mdp_cmd *cmd, u32 count)
 {
@@ -56,6 +56,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 	s32 mutex_id = -1;
 	u32 mutex_sof = 0;
 	int index;
+	enum mtk_mdp_comp_id mtk_comp_id = MDP_COMP_NONE;
 
 	/* Default value */
 	memset(subfrm, 0, sizeof(*subfrm));
@@ -64,7 +65,9 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		ctx = &path->comps[index];
 		if (is_output_disable(ctx->param, count))
 			continue;
-		switch (ctx->comp->id) {
+
+		mtk_comp_id = mdp->data->comp_match[ctx->comp->id].public_id;
+		switch (mtk_comp_id) {
 		/**********************************************
 		 * Name            MSB LSB
 		 * DISP_MUTEX_MOD   23   0
@@ -81,44 +84,44 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		 *  23 mdp_aal
 		 *  24 mdp_ccorr
 		 **********************************************/
-		case MDP_COMP_AAL0:
+		case MT8183_MDP_COMP_AAL0:
 			subfrm->mutex_mod |= 1 << 23;
 			break;
-		case MDP_COMP_CCORR0:
+		case MT8183_MDP_COMP_CCORR0:
 			subfrm->mutex_mod |= 1 << 24;
 			break;
-		case MDP_COMP_WDMA:
+		case MT8183_MDP_COMP_WDMA:
 			subfrm->mutex_mod |= 1 << 8;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_WDMA;
 			break;
-		case MDP_COMP_WROT0:
+		case MT8183_MDP_COMP_WROT0:
 			subfrm->mutex_mod |= 1 << 7;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_WROT0;
 			break;
-		case MDP_COMP_TDSHP0:
+		case MT8183_MDP_COMP_TDSHP0:
 			subfrm->mutex_mod |= 1 << 6;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_TDSHP0;
 			break;
-		case MDP_COMP_RSZ1:
+		case MT8183_MDP_COMP_RSZ1:
 			subfrm->mutex_mod |= 1 << 5;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RSZ1;
 			break;
-		case MDP_COMP_RSZ0:
+		case MT8183_MDP_COMP_RSZ0:
 			subfrm->mutex_mod |= 1 << 4;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RSZ0;
 			break;
-		case MDP_COMP_RDMA0:
+		case MT8183_MDP_COMP_RDMA0:
 			mutex_id = MDP_PIPE_RDMA0;
 			subfrm->mutex_mod |= 1 << 2;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RDMA0;
 			break;
-		case MDP_COMP_ISP_IMGI:
+		case MT8183_MDP_COMP_ISP_IMGI:
 			mutex_id = MDP_PIPE_IMGI;
 			break;
-		case MDP_COMP_WPEI:
+		case MT8183_MDP_COMP_WPEI:
 			mutex_id = MDP_PIPE_WPEI;
 			break;
-		case MDP_COMP_WPEI2:
+		case MT8183_MDP_COMP_WPEI2:
 			mutex_id = MDP_PIPE_WPEI2;
 			break;
 		default:
@@ -159,22 +162,22 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		/* Clear SOF event for each engine */
 		for (index = 0; index < subfrm->num_sofs; index++) {
 			switch (subfrm->sofs[index]) {
-			case MDP_COMP_RDMA0:
+			case MT8183_MDP_COMP_RDMA0:
 				MM_REG_CLEAR(cmd, RDMA0_SOF);
 				break;
-			case MDP_COMP_TDSHP0:
+			case MT8183_MDP_COMP_TDSHP0:
 				MM_REG_CLEAR(cmd, TDSHP0_SOF);
 				break;
-			case MDP_COMP_RSZ0:
+			case MT8183_MDP_COMP_RSZ0:
 				MM_REG_CLEAR(cmd, RSZ0_SOF);
 				break;
-			case MDP_COMP_RSZ1:
+			case MT8183_MDP_COMP_RSZ1:
 				MM_REG_CLEAR(cmd, RSZ1_SOF);
 				break;
-			case MDP_COMP_WDMA:
+			case MT8183_MDP_COMP_WDMA:
 				MM_REG_CLEAR(cmd, WDMA0_SOF);
 				break;
-			case MDP_COMP_WROT0:
+			case MT8183_MDP_COMP_WROT0:
 				MM_REG_CLEAR(cmd, WROT0_SOF);
 				break;
 			default:
@@ -188,22 +191,22 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		/* Wait SOF events and clear mutex modules (optional) */
 		for (index = 0; index < subfrm->num_sofs; index++) {
 			switch (subfrm->sofs[index]) {
-			case MDP_COMP_RDMA0:
+			case MT8183_MDP_COMP_RDMA0:
 				MM_REG_WAIT(cmd, RDMA0_SOF);
 				break;
-			case MDP_COMP_TDSHP0:
+			case MT8183_MDP_COMP_TDSHP0:
 				MM_REG_WAIT(cmd, TDSHP0_SOF);
 				break;
-			case MDP_COMP_RSZ0:
+			case MT8183_MDP_COMP_RSZ0:
 				MM_REG_WAIT(cmd, RSZ0_SOF);
 				break;
-			case MDP_COMP_RSZ1:
+			case MT8183_MDP_COMP_RSZ1:
 				MM_REG_WAIT(cmd, RSZ1_SOF);
 				break;
-			case MDP_COMP_WDMA:
+			case MT8183_MDP_COMP_WDMA:
 				MM_REG_WAIT(cmd, WDMA0_SOF);
 				break;
-			case MDP_COMP_WROT0:
+			case MT8183_MDP_COMP_WROT0:
 				MM_REG_WAIT(cmd, WROT0_SOF);
 				break;
 			default:
@@ -234,8 +237,8 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 	return 0;
 }
 
-static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
-				  u32 count)
+static int mdp_path_config_subfrm(struct mdp_dev *mdp, struct mdp_cmd *cmd,
+				  struct mdp_path *path, u32 count)
 {
 	struct mdp_path_subfrm subfrm;
 	const struct img_config *config = path->config;
@@ -248,7 +251,7 @@ static int mdp_path_config_subfrm(struct mdp_cmd *cmd, struct mdp_path *path,
 	//u8 subsys_id = path->mdp_dev->mmsys.subsys_id;
 
 	/* Acquire components */
-	ret = mdp_path_subfrm_require(&subfrm, path, cmd, count);
+	ret = mdp_path_subfrm_require(mdp, &subfrm, path, cmd, count);
 	if (ret)
 		return ret;
 	/* Enable mux settings */
@@ -327,7 +330,7 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmd *cmd,
 
 	/* Config path sub-frames */
 	for (count = 0; count < config->num_subfrms; count++) {
-		ret = mdp_path_config_subfrm(cmd, path, count);
+		ret = mdp_path_config_subfrm(mdp, cmd, path, count);
 		if (ret)
 			return ret;
 	}

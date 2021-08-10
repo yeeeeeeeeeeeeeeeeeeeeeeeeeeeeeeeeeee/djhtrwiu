@@ -52,6 +52,17 @@ struct mdp_dev {
 	struct mutex		m2m_lock;
 	atomic_t		suspended;
 	atomic_t		job_count;
+	const struct mtk_mdp_driver_data *data;
+};
+
+struct mtk_mdp_driver_data {
+	const enum mdp_comp_event *event;
+	unsigned int event_len;
+	const struct mdp_comp_list *comp_list;
+	const struct mdp_comp_match *comp_match;
+	unsigned int comp_match_len;
+	const struct mdp_comp_info *comp_info;
+	unsigned int comp_info_len;
 };
 
 int mdp_vpu_get_locked(struct mdp_dev *mdp);

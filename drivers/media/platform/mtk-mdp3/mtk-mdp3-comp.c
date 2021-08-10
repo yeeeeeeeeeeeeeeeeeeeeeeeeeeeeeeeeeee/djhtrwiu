@@ -20,13 +20,60 @@
 #include "mdp_reg_wdma.h"
 #include "isp_reg.h"
 
+static struct mdp_comp_list comp_list;
+
+enum mdp_comp_id get_comp_camin(void)
+{
+	return comp_list.camin;
+}
+enum mdp_comp_id get_comp_camin2(void)
+{
+	return comp_list.camin2;
+}
+enum mdp_comp_id get_comp_rdma0(void)
+{
+	return comp_list.rdma0;
+}
+enum mdp_comp_id get_comp_aal0(void)
+{
+	return comp_list.aal0;
+}
+enum mdp_comp_id get_comp_ccorr0(void)
+{
+	return comp_list.ccorr0;
+}
+enum mdp_comp_id get_comp_rsz0(void)
+{
+	return comp_list.rsz0;
+}
+enum mdp_comp_id get_comp_rsz1(void)
+{
+	return comp_list.rsz1;
+}
+enum mdp_comp_id get_comp_tdshp0(void)
+{
+	return comp_list.tdshp0;
+}
+enum mdp_comp_id get_comp_color0(void)
+{
+	return comp_list.color0;
+}
+enum mdp_comp_id get_comp_wrot0(void)
+{
+	return comp_list.wrot0;
+}
+enum mdp_comp_id get_comp_wdma(void)
+{
+	return comp_list.wdma;
+}
+
 static s64 get_comp_flag(const struct mdp_comp_ctx *ctx)
 {
 	const struct mdp_rdma_data *rdma = &ctx->param->rdma;
 
 	if (rdma->sram_sharing_to_rsz1)
-		if (ctx->comp->id == MDP_COMP_RDMA0)
-			return (1 << MDP_COMP_RDMA0) | (1 << MDP_COMP_RSZ1);
+		if (ctx->comp->id == MDP_RDMA0)
+			return (1 << MDP_RDMA0) | (1 << MDP_RSZ1);
 
 	return 1 << ctx->comp->id;
 }
@@ -38,10 +85,10 @@ static int init_rdma(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 	u8 subsys_id = ctx->comp->subsys_id;
 
 	if (rdma->sram_sharing_to_rsz1) {
-		struct mdp_comp *prz1 = ctx->comp->mdp_dev->comp[MDP_COMP_RSZ1];
+		struct mdp_comp *prz1 = ctx->comp->mdp_dev->comp[MDP_RSZ1];
 
 		/* Disable RSZ1 */
-		if (ctx->comp->id == MDP_COMP_RDMA0 && prz1)
+		if (ctx->comp->id == MDP_RDMA0 && prz1)
 			MM_REG_WRITE(cmd, subsys_id, prz1->reg_base, PRZ_ENABLE,
 				     0x00000000, 0x00000001);
 	}
@@ -603,7 +650,7 @@ static int init_isp(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 	u8 subsys_id = ctx->comp->mdp_dev->mmsys.subsys_id;
 
 	/* Direct link */
-	if (isp->dl_flags & (1 << MDP_COMP_CAMIN)) {
+	if (isp->dl_flags & (1 << MDP_CAMIN)) {
 		dev_info(dev, "SW_RST ASYNC");
 		/* Reset MDP_DL_ASYNC_TX */
 		/* Bit  3: MDP_DL_ASYNC_TX / MDP_RELAY */
@@ -623,7 +670,7 @@ static int init_isp(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 			     0x80000000);
 	}
 
-	if (isp->dl_flags & (1 << MDP_COMP_CAMIN2)) {
+	if (isp->dl_flags & (1 << MDP_CAMIN2)) {
 		dev_info(dev, "SW_RST ASYNC2");
 		/* Reset MDP_DL_ASYNC2_TX */
 		/* Bit  4: MDP_DL_ASYNC2_TX / MDP_RELAY2 */
@@ -751,11 +798,11 @@ static int wait_isp_event(struct mdp_comp_ctx *ctx, struct mdp_cmd *cmd)
 	u8 subsys_id = ctx->comp->subsys_id;
 
 	/* MDP_DL_SEL: select MDP_CROP */
-	if (isp->dl_flags & (1 << MDP_COMP_CAMIN))
+	if (isp->dl_flags & (1 << MDP_CAMIN))
 		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x0030, 0x00000000,
 				  0x00000200);
 	/* MDP2_DL_SEL: select MDP_CROP2 */
-	if (isp->dl_flags & (1 << MDP_COMP_CAMIN2))
+	if (isp->dl_flags & (1 << MDP_CAMIN2))
 		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x0030, 0x00000000,
 				  0x00000C00);
 
@@ -901,61 +948,47 @@ static const struct mdp_comp_ops *mdp_comp_ops[MDP_COMP_TYPE_COUNT] = {
 	[MDP_COMP_TYPE_DL_PATH2] =	&camin_ops,
 };
 
-struct mdp_comp_match {
-	enum mdp_comp_type	type;
-	u32			alias_id;
-};
-
-static const struct mdp_comp_match mdp_comp_matches[MDP_MAX_COMP_COUNT] = {
-	[MDP_COMP_WPEI] =	{ MDP_COMP_TYPE_WPEI, 0 },
-	[MDP_COMP_WPEO] =	{ MDP_COMP_TYPE_EXTO, 2 },
-	[MDP_COMP_WPEI2] =	{ MDP_COMP_TYPE_WPEI, 1 },
-	[MDP_COMP_WPEO2] =	{ MDP_COMP_TYPE_EXTO, 3 },
-	[MDP_COMP_ISP_IMGI] =	{ MDP_COMP_TYPE_IMGI, 0 },
-	[MDP_COMP_ISP_IMGO] =	{ MDP_COMP_TYPE_EXTO, 0 },
-	[MDP_COMP_ISP_IMG2O] =	{ MDP_COMP_TYPE_EXTO, 1 },
-
-	[MDP_COMP_CAMIN] =	{ MDP_COMP_TYPE_DL_PATH1, 0 },
-	[MDP_COMP_CAMIN2] =	{ MDP_COMP_TYPE_DL_PATH2, 1 },
-	[MDP_COMP_RDMA0] =	{ MDP_COMP_TYPE_RDMA, 0 },
-	[MDP_COMP_CCORR0] =	{ MDP_COMP_TYPE_CCORR, 0 },
-	[MDP_COMP_RSZ0] =	{ MDP_COMP_TYPE_RSZ, 0 },
-	[MDP_COMP_RSZ1] =	{ MDP_COMP_TYPE_RSZ, 1 },
-	[MDP_COMP_PATH0_SOUT] =	{ MDP_COMP_TYPE_PATH1, 0 },
-	[MDP_COMP_PATH1_SOUT] =	{ MDP_COMP_TYPE_PATH2, 1 },
-	[MDP_COMP_WROT0] =	{ MDP_COMP_TYPE_WROT, 0 },
-	[MDP_COMP_WDMA] =	{ MDP_COMP_TYPE_WDMA, 0 },
-};
-
 static const char * const gce_event_names[MDP_MAX_EVENT_COUNT] = {
-	[RDMA0_SOF] =	"rdma0_sof",
-	[RDMA0_DONE] =	"rdma0_done",
-	[RSZ0_SOF] =	"rsz0_sof",
-	[RSZ1_SOF] =	"rsz1_sof",
-	[TDSHP0_SOF] =	"tdshp0_sof",
-	[WROT0_SOF] =	"wrot0_sof",
-	[WROT0_DONE] =	"wrot0_done",
-	[WDMA0_SOF] =	"wdma0_sof",
-	[WDMA0_DONE] =	"wdma0_done",
+	[RDMA0_SOF]			= "rdma0_sof",
+	[RDMA0_DONE]		= "rdma0_done",
+	[RSZ0_SOF]			= "rsz0_sof",
+	[RSZ1_SOF]			= "rsz1_sof",
+	[TDSHP0_SOF]		= "tdshp0_sof",
+	[WROT0_SOF]			= "wrot0_sof",
+	[WROT0_DONE]		= "wrot0_done",
+	[WDMA0_SOF]			= "wdma0_sof",
+	[WDMA0_DONE]		= "wdma0_done",
+	[RDMA1_SOF]			= "rdma1_sof",
+	[RDMA2_SOF]			= "rdma2_sof",
+	[RDMA3_SOF]			= "rdma3_sof",
+	[WROT1_SOF]			= "wrot1_sof",
+	[WROT2_SOF]			= "wrot1_sof",
+	[WROT3_SOF]			= "wrot1_sof",
+	[RDMA1_FRAME_DONE]	= "rdma1_frame_done",
+	[RDMA2_FRAME_DONE]	= "rdma2_frame_done",
+	[RDMA3_FRAME_DONE]	= "rdma3_frame_done",
+	[WROT1_FRAME_DONE]	= "wrot1_frame_done",
+	[WROT2_FRAME_DONE]	= "wrot2_frame_done",
+	[WROT3_FRAME_DONE]	= "wrot3_frame_done",
 
-	[ISP_P2_0_DONE] = "isp_p2_0_done",
-	[ISP_P2_1_DONE] = "isp_p2_1_done",
-	[ISP_P2_2_DONE] = "isp_p2_2_done",
-	[ISP_P2_3_DONE] = "isp_p2_3_done",
-	[ISP_P2_4_DONE] = "isp_p2_4_done",
-	[ISP_P2_5_DONE] = "isp_p2_5_done",
-	[ISP_P2_6_DONE] = "isp_p2_6_done",
-	[ISP_P2_7_DONE] = "isp_p2_7_done",
-	[ISP_P2_8_DONE] = "isp_p2_8_done",
-	[ISP_P2_9_DONE] = "isp_p2_9_done",
-	[ISP_P2_10_DONE] = "isp_p2_10_done",
-	[ISP_P2_11_DONE] = "isp_p2_11_done",
-	[ISP_P2_12_DONE] = "isp_p2_12_done",
-	[ISP_P2_13_DONE] = "isp_p2_13_done",
-	[ISP_P2_14_DONE] = "isp_p2_14_done",
+	[ISP_P2_0_DONE]		= "isp_p2_0_done",
+	[ISP_P2_1_DONE]		= "isp_p2_1_done",
+	[ISP_P2_2_DONE]		= "isp_p2_2_done",
+	[ISP_P2_3_DONE]		= "isp_p2_3_done",
+	[ISP_P2_4_DONE]		= "isp_p2_4_done",
+	[ISP_P2_5_DONE]		= "isp_p2_5_done",
+	[ISP_P2_6_DONE]		= "isp_p2_6_done",
+	[ISP_P2_7_DONE]		= "isp_p2_7_done",
+	[ISP_P2_8_DONE]		= "isp_p2_8_done",
+	[ISP_P2_9_DONE]		= "isp_p2_9_done",
+	[ISP_P2_10_DONE]	= "isp_p2_10_done",
+	[ISP_P2_11_DONE]	= "isp_p2_11_done",
+	[ISP_P2_12_DONE]	= "isp_p2_12_done",
+	[ISP_P2_13_DONE]	= "isp_p2_13_done",
+	[ISP_P2_14_DONE]	= "isp_p2_14_done",
 
-	[WPE_DONE] =	"wpe_done",
-	[WPE_B_DONE] =	"wpe_b_done",
+	[WPE_DONE]			= "wpe_done",
+	[WPE_B_DONE]		= "wpe_b_done",
 };
 
 static const struct of_device_id mdp_comp_dt_ids[] = {
@@ -974,6 +1007,48 @@ static const struct of_device_id mdp_comp_dt_ids[] = {
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-wdma",
 		.data = (void *)MDP_COMP_TYPE_WDMA,
+	}, {
+		.compatible = "mediatek,mt8195-mdp-rdma",
+		.data = (void *)MDP_COMP_TYPE_RDMA,
+	}, {
+		.compatible = "mediatek,mt8195-mdp-split",
+		.data = (void *)MDP_COMP_TYPE_SPLIT,
+	}, {
+	    .compatible = "mediatek,mt8195-mdp-stitch",
+		.data = (void *)MDP_COMP_TYPE_STITCH,
+	}, {
+		.compatible = "mediatek,mt8195-mdp-fg",
+		.data = (void *)MDP_COMP_TYPE_FG,
+	}, {
+	    .compatible = "mediatek,mt8195-mdp-hdr",
+		.data = (void *)MDP_COMP_TYPE_HDR,
+	}, {
+	    .compatible = "mediatek,mt8195-mdp-aal",
+		.data = (void *)MDP_COMP_TYPE_AAL,
+	}, {
+		.compatible = "mediatek,mt8195-mdp-rsz",
+		.data = (void *)MDP_COMP_TYPE_RSZ,
+	},  {
+		.compatible = "mediatek,mt8195-mdp-merge",
+		.data = (void *)MDP_COMP_TYPE_MERGE,
+	}, {
+		.compatible = "mediatek,mt8195-mdp-tdshp",
+		.data = (void *)MDP_COMP_TYPE_TDSHP,
+	}, {
+		.compatible = "mediatek,mt8195-mdp-color",
+		.data = (void *)MDP_COMP_TYPE_COLOR,
+	},{
+		.compatible = "mediatek,mt8195-mdp-ovl",
+		.data = (void *)MDP_COMP_TYPE_OVL,
+	}, {
+		.compatible = "mediatek,mt8195-mdp-pad",
+		.data = (void *)MDP_COMP_TYPE_PAD,
+	}, {
+		.compatible = "mediatek,mt8195-mdp-tcc",
+		.data = (void *)MDP_COMP_TYPE_TCC,
+	}, {
+		.compatible = "mediatek,mt8195-mdp-wrot",
+		.data = (void *)MDP_COMP_TYPE_WROT,
 	},
 	{}
 };
@@ -997,38 +1072,20 @@ static const struct of_device_id mdp_sub_comp_dt_ids[] = {
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-dl2",
 		.data = (void *)MDP_COMP_TYPE_DL_PATH2,
+	}, {
+		.compatible = "mediatek,mt8195-mdp-dl",
+		.data = (void *)MDP_COMP_TYPE_DL_PATH1,
 	},
 	{}
 };
 
-/* Used to describe the item order in MDP property */
-struct mdp_comp_info {
-	u32	clk_num;
-	u32	clk_ofst;
-	u32	dts_reg_ofst;
-};
-
-static const struct mdp_comp_info mdp_comp_dt_info[MDP_COMP_TYPE_COUNT] = {
-	[MDP_COMP_TYPE_RDMA]		= {2, 0, 0},
-	[MDP_COMP_TYPE_RSZ]		= {1, 0, 0},
-	[MDP_COMP_TYPE_WROT]		= {1, 0, 0},
-	[MDP_COMP_TYPE_WDMA]		= {1, 0, 0},
-	[MDP_COMP_TYPE_PATH1]		= {0, 0, 2},
-	[MDP_COMP_TYPE_PATH1]		= {0, 0, 3},
-	[MDP_COMP_TYPE_CCORR]		= {1, 0, 0},
-	[MDP_COMP_TYPE_IMGI]		= {0, 0, 4},
-	[MDP_COMP_TYPE_EXTO]		= {0, 0, 4},
-	[MDP_COMP_TYPE_DL_PATH1]	= {2, 2, 1},
-	[MDP_COMP_TYPE_DL_PATH2]	= {2, 4, 1},
-};
-
-static int mdp_comp_get_id(enum mdp_comp_type type, u32 alias_id)
+static int mdp_comp_get_id(struct mdp_dev *mdp, enum mdp_comp_type type, u32 alias_id)
 {
 	int i;
 
-	for (i = 0; i < ARRAY_SIZE(mdp_comp_matches); i++)
-		if (mdp_comp_matches[i].type == type &&
-		    mdp_comp_matches[i].alias_id == alias_id)
+	for (i = 0; i < mdp->data->comp_match_len; i++)
+		if (mdp->data->comp_match[i].type == type &&
+		    mdp->data->comp_match[i].alias_id == alias_id)
 			return i;
 	return -ENODEV;
 }
@@ -1086,8 +1143,8 @@ void mdp_comp_clocks_off(struct device *dev, struct mdp_comp *comps, int num)
 		mdp_comp_clock_off(dev, &comps[i]);
 }
 
-static int mdp_get_subsys_id(struct device *dev, struct device_node *node,
-			     struct mdp_comp *comp)
+static int mdp_get_subsys_id(struct mdp_dev *mdp, struct device *dev,
+	struct device_node *node, struct mdp_comp *comp)
 {
 	struct platform_device *comp_pdev;
 	struct cmdq_client_reg  *cmdq_reg;
@@ -1109,7 +1166,7 @@ static int mdp_get_subsys_id(struct device *dev, struct device_node *node,
 	if (!cmdq_reg)
 		return -ENOMEM;
 
-	index = mdp_comp_dt_info[comp->type].dts_reg_ofst;
+	index = mdp->data->comp_info[comp->type].dts_reg_ofst;
 	ret = cmdq_dev_get_client_reg(&comp_pdev->dev, cmdq_reg, index);
 	if (ret != 0) {
 		dev_err(&comp_pdev->dev,
@@ -1131,7 +1188,7 @@ static void __mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 {
 	struct resource res;
 	phys_addr_t base;
-	int index = mdp_comp_dt_info[comp->type].dts_reg_ofst;
+	int index = mdp->data->comp_info[comp->type].dts_reg_ofst;
 
 	if (of_address_to_resource(node, index, &res) < 0)
 		base = 0L;
@@ -1144,7 +1201,7 @@ static void __mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 }
 
 static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
-			 struct mdp_comp *comp, enum mtk_mdp_comp_id id)
+			 struct mdp_comp *comp, enum mdp_comp_id id)
 {
 	struct device *dev = &mdp->pdev->dev;
 	int clk_num;
@@ -1156,14 +1213,14 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 		return -EINVAL;
 	}
 
-	comp->type = mdp_comp_matches[id].type;
+	comp->type = mdp->data->comp_match[id].type;
 	comp->id = id;
-	comp->alias_id = mdp_comp_matches[id].alias_id;
+	comp->alias_id = mdp->data->comp_match[id].alias_id;
 	comp->ops = mdp_comp_ops[comp->type];
 	__mdp_comp_init(mdp, node, comp);
 
-	clk_num = mdp_comp_dt_info[comp->type].clk_num;
-	clk_ofst = mdp_comp_dt_info[comp->type].clk_ofst;
+	clk_num = mdp->data->comp_info[comp->type].clk_num;
+	clk_ofst = mdp->data->comp_info[comp->type].clk_ofst;
 
 	for (i = 0; i < clk_num; i++) {
 		comp->clks[i] = of_clk_get(node, i + clk_ofst);
@@ -1171,14 +1228,14 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 			break;
 	}
 
-	mdp_get_subsys_id(dev, node, comp);
+	mdp_get_subsys_id(mdp, dev, node, comp);
 
 	return 0;
 }
 
 static struct mdp_comp *mdp_comp_create(struct mdp_dev *mdp,
 					struct device_node *node,
-					enum mtk_mdp_comp_id id)
+					enum mdp_comp_id id)
 {
 	struct device *dev = &mdp->pdev->dev;
 	struct mdp_comp *comp;
@@ -1213,7 +1270,7 @@ static int mdp_sub_comps_create(struct mdp_dev *mdp, struct device_node *node)
 
 	of_property_for_each_string(node, "mdp3-comps", prop, name) {
 		const struct of_device_id *matches = mdp_sub_comp_dt_ids;
-		enum mdp_comp_type type = MDP_COMP_NONE;
+		enum mdp_comp_type type = MDP_COMP_INVALID;
 		u32 alias_id;
 		int id, ret;
 		struct mdp_comp *comp;
@@ -1233,7 +1290,7 @@ static int mdp_sub_comps_create(struct mdp_dev *mdp, struct device_node *node)
 			return ret;
 		}
 
-		id = mdp_comp_get_id(type, alias_id);
+		id = mdp_comp_get_id(mdp, type, alias_id);
 		if (id < 0) {
 			dev_err(dev, "Failed to get component id: %s type %d, alias %d\n",
 					name, type, alias_id);
@@ -1287,7 +1344,7 @@ static int mdp_mm_init(struct mdp_dev *mdp, struct mdp_comp *comp,
 			mdp->mdp_mutex[i] = mtk_mutex_mdp_get(&pdev->dev, i);
 
 	__mdp_comp_init(mdp, node, comp);
-	mdp_get_subsys_id(dev, node, comp);
+	mdp_get_subsys_id(mdp, dev, node, comp);
 	of_node_put(node);
 	if (!comp->reg_base) {
 		dev_err(dev, "Failed to init %s base\n", ref_name);
@@ -1320,7 +1377,9 @@ int mdp_component_init(struct mdp_dev *mdp)
 	u32 alias_id;
 	int i, ret;
 
-	for (i = RDMA0_SOF; i < MDP_MAX_EVENT_COUNT; i++) {
+	memcpy(&comp_list, mdp->data->comp_list, sizeof(struct mdp_comp_list));
+
+	for (i = 0; i < mdp->data->event_len; i++) {
 		s32 event_id;
 
 		if (!dev)
@@ -1335,7 +1394,7 @@ int mdp_component_init(struct mdp_dev *mdp)
 		}
 		mdp->event[i] = (event_id < 0) ? -i : event_id;
 		dev_info(dev, "Get event %s id:%d\n",
-			 gce_event_names[i], mdp->event[i]);
+			 gce_event_names[mdp->data->event[i]], mdp->event[i]);
 	}
 
 	ret = mdp_mm_init(mdp, &mdp->mmsys, "mediatek,mmsys");
@@ -1371,7 +1430,7 @@ int mdp_component_init(struct mdp_dev *mdp)
 				 node);
 			continue;
 		}
-		id = mdp_comp_get_id(type, alias_id);
+		id = mdp_comp_get_id(mdp, type, alias_id);
 		if (id < 0) {
 			dev_err(dev,
 				"Fail to get component id: type %d alias %d\n",
