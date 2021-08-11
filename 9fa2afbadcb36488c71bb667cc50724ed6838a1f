@@ -34,6 +34,24 @@
       "parentUuid": "67fcf29c_127ec88a",
       "revId": "9fa2afbadcb36488c71bb667cc50724ed6838a1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb8eee14_87221f2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-08-11T00:14:40Z",
+      "side": 1,
+      "message": "Ricardo, +2?",
+      "parentUuid": "f0b197d8_30aa66b5",
+      "revId": "9fa2afbadcb36488c71bb667cc50724ed6838a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
