@@ -27,3 +27,6 @@
 		regulator-allowed-modes = <0 2>;
 	};
 };
+
+//#include "mt8195_cherry_camera_v4l2.dtsi"
+
