@@ -16,6 +16,23 @@
       "message": "Hi, please review this CL, thanks~!",
       "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0088b2e0_5df5e70c",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5350,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-13T16:55:32Z",
+      "side": 1,
+      "message": "I am sorry if this has been discussed and I am just adding noise here. If this is only RTK violating the Spec, we should raise this against RTK to have it fix on the firmware side.\n\nI am not against landing the Chromium fix for passing the test, but driving RTL fix this may have long term benefits.",
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
