@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74730f5_4831f325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-13T17:04:29Z",
+      "side": 1,
+      "message": "LGTM. Need a second pair of eyes. ",
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0088b2e0_5df5e70c",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "This has not been discussed before :)\n\nFiled bug for RTK to follow-up: b/196524964\n\nThis condition already exists in the current codebase, I just tried to move them around so it fixes some issues we have.",
       "parentUuid": "0088b2e0_5df5e70c",
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4b628f3_71d6953d",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5350,
+      "author": {
+        "id": 1356010
+      },
+      "writtenOn": "2021-08-13T17:04:29Z",
+      "side": 1,
+      "message": "Great. So once RTK fix this on the controller side we can remove this block to be more aligned with upstream code.",
+      "parentUuid": "250ba55d_269096db",
       "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
