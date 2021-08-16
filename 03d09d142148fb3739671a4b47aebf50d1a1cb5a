@@ -16,6 +16,24 @@
       "message": "lgtm assuming the configs have been normalized",
       "revId": "03d09d142148fb3739671a4b47aebf50d1a1cb5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc322ec_0a6a9124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1492926
+      },
+      "writtenOn": "2021-08-16T18:09:57Z",
+      "side": 1,
+      "message": "I applied this on tip of tree and ran olddefconfig, yes.",
+      "parentUuid": "0805e110_55539551",
+      "revId": "03d09d142148fb3739671a4b47aebf50d1a1cb5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
