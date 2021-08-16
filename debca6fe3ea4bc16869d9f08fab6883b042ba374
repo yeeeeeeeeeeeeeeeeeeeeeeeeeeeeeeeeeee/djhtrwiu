@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65c8612_a5579664",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2021-08-16T07:36:00Z",
+      "side": 1,
+      "message": "It seemed that Archie submitted this patch with some reason. So I will let Archie to make the decision. Thanks.",
+      "revId": "debca6fe3ea4bc16869d9f08fab6883b042ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
