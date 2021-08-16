@@ -51,6 +51,23 @@
       "parentUuid": "e1def81c_283dd7cd",
       "revId": "82f36327181b1add40ad77afd3d38dcd7cc0b271",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc955d7_595a5582",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1066,
+      "author": {
+        "id": 1360892
+      },
+      "writtenOn": "2021-08-16T03:14:14Z",
+      "side": 1,
+      "message": "We plan to add BT offload configuration here. please follow the board adl_max98373_rt5682",
+      "revId": "82f36327181b1add40ad77afd3d38dcd7cc0b271",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
