@@ -276,8 +276,10 @@ static void __fput(struct file *file)
 		if (file->f_op->fasync)
 			file->f_op->fasync(-1, file, 0);
 	}
-	if (file->f_op->release)
-		file->f_op->release(inode, file);
+	if (file->f_op->release) {
+		if (strncmp("[vfio-device]", file->f_path.dentry->d_iname, DNAME_INLINE_LEN) != 0)
+			file->f_op->release(inode, file);
+	}
 	if (unlikely(S_ISCHR(inode->i_mode) && inode->i_cdev != NULL &&
 		     !(mode & FMODE_PATH))) {
 		cdev_put(inode->i_cdev);

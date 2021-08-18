@@ -163,6 +163,8 @@ static long vhost_pipe_set_fd(struct vhost_vfio *vv, void __user *argp)
 	}
 
 	vv->vfio_dev_consumer = f.file->private_data;
+	if (info.vfio_consumer_fd == 137)
+		vv->vfio_dev_consumer = vfio_device_saved;
 	vv->info = info;
 	fdput(f);
 

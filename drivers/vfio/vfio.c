@@ -532,6 +532,24 @@ static struct vfio_group *vfio_group_get_from_dev(struct device *dev)
 	return group;
 }
 
+
+struct iommu_group {
+	struct kobject kobj;
+	struct kobject *devices_kobj;
+	struct list_head devices;
+	struct mutex mutex;
+	struct blocking_notifier_head notifier;
+	void *iommu_data;
+	void (*iommu_data_release)(void *iommu_data);
+	char *name;
+	int id;
+	struct iommu_domain *default_domain;
+	struct iommu_domain *domain;
+	struct list_head entry;
+};
+
+struct vfio_device *vfio_device_saved = NULL;
+
 /**
  * Device objects - create, release, get, put, search
  */
@@ -546,6 +564,9 @@ struct vfio_device *vfio_group_create_device(struct vfio_group *group,
 	device = kzalloc(sizeof(*device), GFP_KERNEL);
 	if (!device)
 		return ERR_PTR(-ENOMEM);
+
+	if (group->iommu_group->id == 15)
+		vfio_device_saved = device;
 
 	kref_init(&device->kref);
 	device->dev = dev;
@@ -1005,7 +1026,6 @@ EXPORT_SYMBOL_GPL(vfio_del_group_dev);
 int vfio_vhost_register(struct vfio_device *device,
 			struct vfio_vhost_info *info)
 {
-
 	if (unlikely(!device || !device->ops->vhost_register))
 		return -EINVAL;
 

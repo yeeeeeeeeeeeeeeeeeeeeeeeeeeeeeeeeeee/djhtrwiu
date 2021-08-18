@@ -15,6 +15,8 @@
 #include <linux/poll.h>
 #include <uapi/linux/vfio.h>
 
+extern struct vfio_device *vfio_device_saved;
+
 struct vfio_vhost_req;
 struct vfio_vhost_info;
 /**

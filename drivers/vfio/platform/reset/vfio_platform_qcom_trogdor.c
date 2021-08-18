@@ -113,7 +113,7 @@ int vfio_platform_geni_cr50_reset(struct vfio_platform_device *vdev)
 {
 	return 0;
 }
-module_vfio_reset_handler("google,cr50", vfio_platform_geni_cr50_reset);
+module_vfio_reset_handler("xxxgoogle,cr50", vfio_platform_geni_cr50_reset);
 
 /* GENIQUP SPI */
 
@@ -121,7 +121,7 @@ int vfio_platform_geni_spi_reset(struct vfio_platform_device *vdev)
 {
 	return devm_of_platform_populate(vdev->device);
 }
-module_vfio_reset_handler("qcom,geni-spi", vfio_platform_geni_spi_reset);
+module_vfio_reset_handler("xxxqcom,geni-spi", vfio_platform_geni_spi_reset);
 
 /* MDSS DSI bridge + I2C */
 int vfio_platform_geni_dsi_bridge_reset(struct vfio_platform_device *vdev)
@@ -135,7 +135,7 @@ int vfio_platform_geni_touchscreen_reset(struct vfio_platform_device *vdev)
 {
 	return 0;
 }
-module_vfio_reset_handler("hid-over-i2c", vfio_platform_geni_touchscreen_reset);
+module_vfio_reset_handler("xxxhid-over-i2c", vfio_platform_geni_touchscreen_reset);
 
 /* proximity + I2C */
 int vfio_platform_geni_proximity_reset(struct vfio_platform_device *vdev)
@@ -157,14 +157,14 @@ int vfio_platform_geni_i2c_reset(struct vfio_platform_device *vdev)
 {
 	return devm_of_platform_populate(vdev->device);
 }
-module_vfio_reset_handler("qcom,geni-i2c", vfio_platform_geni_i2c_reset);
+module_vfio_reset_handler("xxxqcom,geni-i2c", vfio_platform_geni_i2c_reset);
 
 /* bluetooth + UART */
 int vfio_platform_geni_bluetooth_reset(struct vfio_platform_device *vdev)
 {
 	return 0;
 }
-module_vfio_reset_handler("qcom,wcn3991-bt", vfio_platform_geni_bluetooth_reset);
+module_vfio_reset_handler("xxxqcom,wcn3991-bt", vfio_platform_geni_bluetooth_reset);
 
 /* GENIQUP UART */
 
@@ -172,7 +172,7 @@ int vfio_platform_geni_uart_reset(struct vfio_platform_device *vdev)
 {
 	return devm_of_platform_populate(vdev->device);
 }
-module_vfio_reset_handler("qcom,geni-uart", vfio_platform_geni_uart_reset);
+module_vfio_reset_handler("xxxqcom,geni-uart", vfio_platform_geni_uart_reset);
 
 int vfio_platform_geni_debug_uart_reset(struct vfio_platform_device *vdev)
 {
@@ -190,11 +190,10 @@ int vfio_platform_qcom_geniqup_reset(struct vfio_platform_device *vdev)
 	ret = of_platform_populate(dev->of_node, NULL, NULL, dev);
 	if (ret)
 		dev_err(dev, "failed to populate - %d\n", ret);
-
 	return 0;
 }
 
-module_vfio_reset_handler("qcom,geni-se-qup", vfio_platform_qcom_geniqup_reset);
+module_vfio_reset_handler("xxxqcom,geni-se-qup", vfio_platform_qcom_geniqup_reset);
 
 /****************************************************************/
 /* GPU PANEL + BACKLIGHT */

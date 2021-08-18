@@ -609,7 +609,7 @@
 &ap_h1_spi {
 	status = "okay";
 	cr50: tpm@0 {
-		compatible = "google,cr50";
+		compatible = "xxxgoogle,cr50";
 		reg = <0>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&h1_ap_int_odl>;
@@ -911,7 +911,7 @@ ap_spi_fp: &spi10 {
 	pinctrl-1 = <&qup_uart3_sleep>;
 
 	bluetooth: bluetooth {
-		compatible = "qcom,wcn3991-bt";
+		compatible = "xxxqcom,wcn3991-bt";
 		vddio-supply = <&pp1800_l10a>;
 		vddxo-supply = <&pp1800_l1c>;
 		vddrf-supply = <&pp1300_l2c>;

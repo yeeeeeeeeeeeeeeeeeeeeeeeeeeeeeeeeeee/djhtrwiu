@@ -755,7 +755,7 @@
 		};
 
 		qupv3_id_0: geniqup@8c0000 {
-			compatible = "qcom,geni-se-qup";
+			compatible = "xxxqcom,geni-se-qup";
 			reg = <0 0x008c0000 0 0x6000>;
 			clock-names = "m-ahb", "s-ahb";
 			clocks = <&gcc GCC_QUPV3_WRAP_0_M_AHB_CLK>,
@@ -787,7 +787,7 @@
 			};
 
 			spi0: spi@880000 {
-				compatible = "qcom,geni-spi";
+				compatible = "xxxqcom,geni-spi";
 				reg = <0 0x00880000 0 0x4000>;
 				clock-names = "se";
 				clocks = <&gcc GCC_QUPV3_WRAP0_S0_CLK>;
@@ -873,7 +873,7 @@
 			};
 
 			i2c2: i2c@888000 {
-				compatible = "qcom,geni-i2c";
+				compatible = "xxxqcom,geni-i2c";
 				reg = <0 0x00888000 0 0x4000>;
 				clock-names = "se";
 				clocks = <&gcc GCC_QUPV3_WRAP0_S2_CLK>;
@@ -943,7 +943,7 @@
 			};
 
 			uart3: serial@88c000 {
-				compatible = "qcom,geni-uart";
+				compatible = "xxxqcom,geni-uart";
 				reg = <0 0x0088c000 0 0x4000>;
 				clock-names = "se";
 				clocks = <&gcc GCC_QUPV3_WRAP0_S3_CLK>;
@@ -959,7 +959,7 @@
 			};
 
 			i2c4: i2c@890000 {
-				compatible = "qcom,geni-i2c";
+				compatible = "xxxqcom,geni-i2c";
 				reg = <0 0x00890000 0 0x4000>;
 				clock-names = "se";
 				clocks = <&gcc GCC_QUPV3_WRAP0_S4_CLK>;
@@ -993,7 +993,7 @@
 			};
 
 			i2c5: i2c@894000 {
-				compatible = "qcom,geni-i2c";
+				compatible = "xxxqcom,geni-i2c";
 				reg = <0 0x00894000 0 0x4000>;
 				clock-names = "se";
 				clocks = <&gcc GCC_QUPV3_WRAP0_S5_CLK>;
