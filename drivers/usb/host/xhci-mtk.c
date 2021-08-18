@@ -72,6 +72,8 @@
 
 /* mt8195 */
 #define PERI_WK_CTRL2	0x20
+#define WC1_IS_EN_P1	BIT(24)
+#define WC1_IS_EN_P3	BIT(26)
 
 /* mt8192 */
 #define WC0_SSUSB0_CDEN		BIT(6)
@@ -108,6 +110,8 @@ enum ssusb_uwk_vers {
 	SSUSB_UWK_V1_1 = 101,	/* specific revision 1.01 */
 	SSUSB_UWK_V1_2,		/* specific revision 1.2 */
 	SSUSB_UWK_V1_3,
+	SSUSB_UWK_V1_4,
+	SSUSB_UWK_V1_5,
 };
 
 void xhci_quirks_set(struct xhci_hcd_mtk *mtk)
@@ -308,6 +312,16 @@ static void usb_wakeup_ip_sleep_set(struct xhci_hcd_mtk *mtk, bool enable)
 		reg = mtk->uwk_reg_base + PERI_WK_CTRL2;
 		msk = WC0_IS_EN | WC0_IS_C(0xf) | WC0_IS_P;
 		val = enable ? (WC0_IS_EN | WC0_IS_C(0x8)) : 0;
+		break;
+	case SSUSB_UWK_V1_4:
+		reg = mtk->uwk_reg_base + PERI_WK_CTRL1;
+		msk = WC1_IS_EN_P1 | WC1_IS_C(0xf) | WC1_IS_P;
+		val = enable ? (WC1_IS_EN | WC1_IS_C(0x8)) : 0;
+		break;
+	case SSUSB_UWK_V1_5:
+		reg = mtk->uwk_reg_base + PERI_WK_CTRL1;
+		msk = WC1_IS_EN_P3 | WC1_IS_C(0xf) | WC1_IS_P;
+		val = enable ? (WC1_IS_EN | WC1_IS_C(0x8)) : 0;
 		break;
 
 	case SSUSB_UWK_V2:
