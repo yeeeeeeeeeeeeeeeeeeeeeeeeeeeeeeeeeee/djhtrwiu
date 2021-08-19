@@ -2561,9 +2561,19 @@
 				mtk,rpmsg-name = "apupwr-rx-rpmsg";
 			};
 
-			apu_mdw {
+			apu_mdw_rpmsg {
 				compatible = "mediatek,apu-mdw-rpmsg";
 				mtk,rpmsg-name = "apu-mdw-rpmsg";
+			};
+
+			mdla_tx_rpmsg {
+			    compatible = "mediatek,mdla-tx-rpmsg";
+			    mtk,rpmsg-name = "mdla-tx-rpmsg";
+			};
+
+			mdla_rx_rpmsg {
+			    compatible = "mediatek,mdla-rx-rpmsg";
+			    mtk,rpmsg-name = "mdla-rx-rpmsg";
 			};
 		};
 
@@ -2667,8 +2677,12 @@
 			iommus = <&iommu_apu0 IOMMU_PORT_APU_DATA>;
 		};
 
-		mtk_mdla {
-			compatible = "mediatek,rv";
+		mdla {
+		    compatible = "mediatek, mdla-rv";
+		    core_num = <1>;
+		    version = <0x68790200>;
+		    dma-ranges = <0x0 0x0 0x0 0x0 0x1 0x0>;
+		    iommus = <&iommu_apu0 IOMMU_PORT_APU_DATA>;
 		};
 
 		vencsys: syscon@1a000000 {
