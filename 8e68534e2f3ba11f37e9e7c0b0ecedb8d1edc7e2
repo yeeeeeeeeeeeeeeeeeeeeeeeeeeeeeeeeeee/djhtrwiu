@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "50943958_9ee0b01f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-19T13:52:37Z",
+      "side": 1,
+      "message": "Presumably we want to land this sooner rather than later. Filed b/197209882 to track upstreaming.",
+      "revId": "8e68534e2f3ba11f37e9e7c0b0ecedb8d1edc7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "34c442a3_1ba1b708",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 1
