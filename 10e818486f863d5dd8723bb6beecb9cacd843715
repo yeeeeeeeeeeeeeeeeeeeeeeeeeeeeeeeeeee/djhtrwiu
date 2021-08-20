@@ -1,6 +1,75 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5c6f90_bcf3c3b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-08-20T17:34:14Z",
+      "side": 1,
+      "message": "Aside from this change, can we sort out why the dependency chain didn\u0027t get upstreamed and if there is a need to create a task to handle the back log? Thanks.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2379de_90dce13a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-08-20T17:34:14Z",
+      "side": 1,
+      "message": "Please refer to the corresponding section in the spec.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3aeb967_cab76790",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-08-20T17:34:14Z",
+      "side": 1,
+      "message": "Good job explaining!",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 56
+      },
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "538cba41_29b05578",
@@ -101,6 +170,24 @@
       "side": 1,
       "message": "Great. So once RTK fix this on the controller side we can remove this block to be more aligned with upstream code.",
       "parentUuid": "250ba55d_269096db",
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5251f7a6_408eef59",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5350,
+      "author": {
+        "id": 1111839
+      },
+      "writtenOn": "2021-08-20T17:34:14Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "d4b628f3_71d6953d",
       "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
