@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80031a5e_da418fcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-22T21:45:49Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "bd5c6f90_bcf3c3b0",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c2379de_90dce13a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-20T17:34:14Z",
       "side": 1,
       "message": "Please refer to the corresponding section in the spec.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 66
+      },
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b76631c_445aafbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-22T21:45:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c2379de_90dce13a",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-20T17:34:14Z",
       "side": 1,
       "message": "Good job explaining!",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 56
+      },
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5a9776_659c9236",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-22T21:45:49Z",
+      "side": 1,
+      "message": "Thanks, Done.",
+      "parentUuid": "a3aeb967_cab76790",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -188,6 +260,24 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "d4b628f3_71d6953d",
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4b3a05_08b52df4",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5350,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-08-22T21:45:49Z",
+      "side": 1,
+      "message": "RTK doesn\u0027t really want to fix this since apparently RTL8822 supports core spec v5.0, and the spec was ambiguous about that point on v5.0.\nThe newer gen RTL8852 supports core spec v5.2 and the issue isn\u0027t observed there.\n\nrefer to b/196524964",
+      "parentUuid": "5251f7a6_408eef59",
       "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
