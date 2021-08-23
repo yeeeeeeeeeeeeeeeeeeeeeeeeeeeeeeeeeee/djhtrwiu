@@ -22,6 +22,30 @@
       },
       "revId": "629a0517669155f56a67771036d48b25b7e3bb17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f5b1e9_452fed45",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-23T18:06:21Z",
+      "side": 0,
+      "message": "I think everything is glink now. Let me double check.",
+      "parentUuid": "17877062_0089a144",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "629a0517669155f56a67771036d48b25b7e3bb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
