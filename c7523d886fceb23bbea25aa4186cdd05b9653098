@@ -16,6 +16,52 @@
       "message": "Removing the qcom-smd driver breaks modem so I need to upstream a patch to the Kconfig language if that works properly.",
       "revId": "c7523d886fceb23bbea25aa4186cdd05b9653098",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f91ff078_252276d2",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-23T20:53:21Z",
+      "side": 1,
+      "message": "Right, we don\u0027t have any of the compatibles listed in this driver.",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 27
+      },
+      "revId": "c7523d886fceb23bbea25aa4186cdd05b9653098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64526634_79a33c9d",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-08-23T20:53:21Z",
+      "side": 1,
+      "message": "We don\u0027t have Infrared remote control stuff hooked up via i2c, right.",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 21
+      },
+      "revId": "c7523d886fceb23bbea25aa4186cdd05b9653098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
