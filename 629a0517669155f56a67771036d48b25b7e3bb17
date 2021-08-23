@@ -46,6 +46,30 @@
       },
       "revId": "629a0517669155f56a67771036d48b25b7e3bb17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c44aea6_b4d8c14c",
+        "filename": "chromeos/config/arm64/chromiumos-qualcomm.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-23T18:15:38Z",
+      "side": 0,
+      "message": "I see\n\n/sys/bus/platform/drivers/qcom-smd\n/sys/bus/platform/drivers/qcom-smsm\n\non Lazor. But that is differnet from qrtr. Still digging.",
+      "parentUuid": "10f5b1e9_452fed45",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 17
+      },
+      "revId": "629a0517669155f56a67771036d48b25b7e3bb17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
