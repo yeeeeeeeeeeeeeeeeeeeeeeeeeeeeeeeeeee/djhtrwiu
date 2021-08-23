@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8098da_702736ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-23T19:03:14Z",
+      "side": 1,
+      "message": "Removing the qcom-smd driver breaks modem so I need to upstream a patch to the Kconfig language if that works properly.",
+      "revId": "c7523d886fceb23bbea25aa4186cdd05b9653098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
