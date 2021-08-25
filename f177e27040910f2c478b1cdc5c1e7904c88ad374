@@ -34,6 +34,24 @@
       "parentUuid": "6807151c_b6997c74",
       "revId": "f177e27040910f2c478b1cdc5c1e7904c88ad374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836a02cc_c1fa5673",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1189530
+      },
+      "writtenOn": "2021-08-25T06:34:20Z",
+      "side": 1,
+      "message": "please also update it to https://lore.kernel.org/lkml/20210824132109.1392-1-mark_hsieh@wistron.corp-partner.google.com/ and https://patches.linaro.org/patch/501808/ to align where it comes from and meet fromlist tag definition.",
+      "parentUuid": "a4fe4757_28fef19c",
+      "revId": "f177e27040910f2c478b1cdc5c1e7904c88ad374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
