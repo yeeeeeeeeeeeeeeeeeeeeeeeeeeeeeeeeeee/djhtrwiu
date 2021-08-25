@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f00004_3416b1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124994
+      },
+      "writtenOn": "2021-08-25T19:19:22Z",
+      "side": 1,
+      "message": "Dheeraj, please do V+1 once the CL is verified.",
+      "revId": "a3650891201168eacb2dad3fa3bba075a4abcf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
