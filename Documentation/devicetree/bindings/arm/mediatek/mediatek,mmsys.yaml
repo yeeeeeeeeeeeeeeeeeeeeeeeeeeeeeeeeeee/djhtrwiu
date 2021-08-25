@@ -66,6 +66,9 @@ properties:
   "#clock-cells":
     const: 1
 
+  '#reset-cells':
+    const: 1
+
 required:
   - compatible
   - reg
@@ -80,6 +83,7 @@ examples:
         reg = <0 0x14000000 0 0x1000>;
         power-domains = <&spm MT8173_POWER_DOMAIN_MM>;
         #clock-cells = <1>;
+        #reset-cells = <1>;
         mboxes = <&gce 0 CMDQ_THR_PRIO_HIGHEST>,
                  <&gce 1 CMDQ_THR_PRIO_HIGHEST>;
         mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0 0x1000>;
