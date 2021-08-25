@@ -59,6 +59,7 @@ EXPORT_SYMBOL_GPL(regulator_is_enabled_regmap);
 int regulator_enable_regmap(struct regulator_dev *rdev)
 {
 	unsigned int val;
+	int ret;
 
 	if (rdev->desc->enable_is_inverted) {
 		val = rdev->desc->disable_val;
@@ -68,8 +69,12 @@ int regulator_enable_regmap(struct regulator_dev *rdev)
 			val = rdev->desc->enable_mask;
 	}
 
-	return regmap_update_bits(rdev->regmap, rdev->desc->enable_reg,
+	ret = regmap_update_bits(rdev->regmap, rdev->desc->enable_reg,
 				  rdev->desc->enable_mask, val);
+  if (ret < 0)
+    dump_stack();
+
+  return ret;
 }
 EXPORT_SYMBOL_GPL(regulator_enable_regmap);
 
