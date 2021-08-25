@@ -24,3 +24,11 @@
 		reg = <1>;
 	};
 };
+
+&sound {
+	compatible = "mediatek,mt8195_mt6359_rt1019_rt5682";
+};
+
+&rt1019p {
+	status = "okay";
+};
