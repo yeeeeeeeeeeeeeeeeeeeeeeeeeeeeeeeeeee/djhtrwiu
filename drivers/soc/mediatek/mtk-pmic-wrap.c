@@ -1197,8 +1197,12 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 	timeout = jiffies + usecs_to_jiffies(10000);
 
 	do {
-		if (time_after(jiffies, timeout))
-			return fp(wrp) ? 0 : -ETIMEDOUT;
+		if (time_after(jiffies, timeout)) {
+      if (fp(wrp) == 0) {
+        dev_err(wrp->dev, "[PWRAP] FSM Timeout\n");
+      }
+ 			return fp(wrp) ? 0 : -ETIMEDOUT;
+		}
 		if (fp(wrp))
 			return 0;
 	} while (1);

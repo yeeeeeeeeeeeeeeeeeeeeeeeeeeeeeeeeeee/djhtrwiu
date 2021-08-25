@@ -2713,6 +2713,9 @@ int regulator_enable(struct regulator *regulator)
 	ret = _regulator_enable(regulator);
 	regulator_unlock_dependent(rdev, &ww_ctx);
 
+  if (ret < 0)
+    dump_stack();
+
 	return ret;
 }
 EXPORT_SYMBOL_GPL(regulator_enable);
