@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2018 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -9,6 +9,17 @@
 #include <media/videobuf2-dma-contig.h>
 #include "mtk-mdp3-core.h"
 #include "mtk-mdp3-regs.h"
+
+#define BYTE_PER_MB_Y				(4)
+#define BYTE_PER_MB_C				(2)
+#define DMA_HYFBC_HWPATCH_DUMP			(0)
+
+#define CEIL(a, b) ((a%b==0)? (a/b): (a/b+1))
+#define ALIGN_UP(val, a)						\
+({												\
+	typeof(val) _a = (a);						\
+	(_a==0)? val : ((val+(_a-1))/(_a)*(_a));	\
+})
 
 static const struct mdp_format mdp_formats[] = {
 	{
@@ -160,16 +171,16 @@ static const struct mdp_format mdp_formats[] = {
 		.flags		= MDP_FMT_FLAG_OUTPUT,
 	}, {
 		.pixelformat	= V4L2_PIX_FMT_MT21C,
-		.mdp_color	= MDP_COLOR_420_BLK_UFO,
+		.mdp_color	= MDP_COLOR_NV12_HYFBC,
 		.depth		= { 8, 4 },
 		.row_depth	= { 8, 8 },
-		.num_planes	= 2,
+		.num_planes	= 1,
 		.walign		= 4,
-		.halign		= 5,
+		.halign		= 4,
 		.flags		= MDP_FMT_FLAG_OUTPUT,
 	}, {
 		.pixelformat	= V4L2_PIX_FMT_MM21,
-		.mdp_color	= MDP_COLOR_420_BLK,
+		.mdp_color	= MDP_COLOR_420_BLKP,
 		.depth		= { 8, 4 },
 		.row_depth	= { 8, 8 },
 		.num_planes	= 2,
@@ -310,8 +321,8 @@ enum mdp_ycbcr_profile mdp_map_ycbcr_prof_mplane(struct v4l2_format *f,
 
 static void mdp_bound_align_image(u32 *w, unsigned int wmin, unsigned int wmax,
 				  unsigned int walign,
-				  u32 *h, unsigned int hmin, unsigned int hmax,
-				  unsigned int halign, unsigned int salign)
+				u32 *h, unsigned int hmin, unsigned int hmax,
+				unsigned int halign, unsigned int salign)
 {
 	unsigned int org_w, org_h, wstep, hstep;
 
@@ -368,6 +379,49 @@ int mdp_enum_fmt_mplane(struct v4l2_fmtdesc *f)
 	return 0;
 }
 
+static u32 mdp_fmt_get_hyfbc_plane_size(u32 width, u32 height, u32 color)
+{
+	u32 yDataSize = 0;
+	u32 cDataSize = 0;
+	u32 yHeaderSize = 0;
+	u32 cHeaderSize = 0;
+	u32 yDataOfst = 0;
+	u32 yHdrOfst = 0;
+	u32 cDataOfst = 0;
+	u32 cHdrOfst = 0;
+
+	yDataSize = (((width + 63) >> 6) << 6) * (((height + 63) >> 6) << 6);
+	yHeaderSize = yDataSize >> 6;
+	if (MDP_COLOR_IS_10BIT_PACKED(color))
+	{
+		yDataSize = (yDataSize * 6) >> 2;
+	}
+	cDataSize = yDataSize >> 1;
+	cHeaderSize = (((yHeaderSize >> 1) + 63) >> 6) << 6;
+
+	// Setup source buffer base
+	yDataOfst = ((yHeaderSize + 4095) >> 12) << 12; // align 4k
+	yHdrOfst = yDataOfst - yHeaderSize;
+	cDataOfst = ((yDataOfst + yDataSize + cHeaderSize + 4095) >> 12) << 12; // align 4k
+	cHdrOfst = cDataOfst - cHeaderSize;
+
+	return (cDataOfst + cDataSize);
+}
+
+static u32 mdp_fmt_get_afbc_plane_size(u32 width, u32 height, u32 color)
+{
+	u32 align_w = ((width + 31) >> 5) << 5;
+	u32 align_h = ((height + 31) >> 5) << 5;
+	if(MDP_COLOR_IS_10BIT_PACKED(color))
+	{
+		return ((align_w >> 4) * (align_h >> 4) * (16+512));
+	}
+	else
+	{
+		return ((align_w >> 4) * (align_h >> 4) * (16+384));
+	}
+}
+
 const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 					    struct mdp_frameparam *param,
 					    u32 ctx_id)
@@ -377,6 +431,8 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 	const struct mdp_pix_limit *pix_limit;
 	u32 wmin, wmax, hmin, hmax, org_w, org_h;
 	unsigned int i;
+	u32 ysize;
+	u32 exsize;
 
 	if (!V4L2_TYPE_IS_MULTIPLANAR(f->type))
 		return NULL;
@@ -385,11 +441,11 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 	if (!fmt)
 		fmt = mdp_find_fmt_by_index(0, f->type);
 	if (!fmt) {
-		pr_err("[%s:%d] pixelformat %c%c%c%c invalid", __func__, ctx_id,
-		       (pix_mp->pixelformat & 0xff),
-		       (pix_mp->pixelformat >>  8) & 0xff,
-		       (pix_mp->pixelformat >> 16) & 0xff,
-		       (pix_mp->pixelformat >> 24) & 0xff);
+		mdp_dbg(0, "[%d] pixelformat %c%c%c%c invalid", ctx_id,
+			(pix_mp->pixelformat & 0xff),
+			(pix_mp->pixelformat >>  8) & 0xff,
+			(pix_mp->pixelformat >> 16) & 0xff,
+			(pix_mp->pixelformat >> 24) & 0xff);
 		return NULL;
 	}
 
@@ -415,14 +471,15 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 
 	mdp_bound_align_image(&pix_mp->width, wmin, wmax, fmt->walign,
 			      &pix_mp->height, hmin, hmax, fmt->halign,
-			      fmt->salign);
+				fmt->salign);
 	if (org_w != pix_mp->width || org_h != pix_mp->height)
-		pr_err("[%s:%d] size change: %ux%u to %ux%u", __func__, ctx_id,
-		       org_w, org_h, pix_mp->width, pix_mp->height);
+		mdp_dbg(1, "[%d] size change: %ux%u to %ux%u", ctx_id,
+			org_w, org_h, pix_mp->width, pix_mp->height);
 
 	if (pix_mp->num_planes && pix_mp->num_planes != fmt->num_planes)
-		pr_err("[%s:%d] num of planes change: %u to %u", __func__,
-		       ctx_id, pix_mp->num_planes, fmt->num_planes);
+		mdp_dbg(1, "[%d] num of planes change: %u to %u", ctx_id,
+			pix_mp->num_planes, fmt->num_planes);
+
 	pix_mp->num_planes = fmt->num_planes;
 
 	for (i = 0; i < pix_mp->num_planes; ++i) {
@@ -434,19 +491,43 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 			bpl = min_bpl;
 		si = (bpl * pix_mp->height * fmt->depth[i]) / fmt->row_depth[i];
 
+		if(MDP_COLOR_IS_HYFBC_COMPRESS(fmt->mdp_color))
+		{
+			si = mdp_fmt_get_hyfbc_plane_size(pix_mp->width,
+				pix_mp->height,fmt->mdp_color);
+		}
+		else if(MDP_COLOR_IS_COMPRESS(fmt->mdp_color))
+		{
+			si = mdp_fmt_get_afbc_plane_size(pix_mp->width,
+				pix_mp->height,fmt->mdp_color);
+		}
+		else if(MDP_COLOR_IS_UFP(fmt->mdp_color))
+		{
+			if(i == 0)
+				ysize = si;
+
+			exsize = (((ysize + 255) >> 8) + 128);
+			exsize = ((exsize + 63) >> 6) << 6;
+
+			if(i == 1)
+			{
+				exsize = exsize / 2 + 128;
+				exsize = ((exsize + 15) >> 4) << 4;
+			}
+			si += exsize;
+		}
+
 		pix_mp->plane_fmt[i].bytesperline = bpl;
 		if (pix_mp->plane_fmt[i].sizeimage < si)
 			pix_mp->plane_fmt[i].sizeimage = si;
 		memset(pix_mp->plane_fmt[i].reserved, 0,
 		       sizeof(pix_mp->plane_fmt[i].reserved));
-		pr_info("[%s:%d] p%u, bpl:%u (%u), sizeimage:%u (%u)", __func__,
-			ctx_id, i, bpl, min_bpl, pix_mp->plane_fmt[i].sizeimage,
-			si);
+		mdp_dbg(2, "[%d] p%u, bpl:%u (%u), sizeimage:%u (%u)", ctx_id,
+			i, bpl, min_bpl, pix_mp->plane_fmt[i].sizeimage, si);
 	}
 
 	return fmt;
 }
-
 static int mdp_clamp_start(s32 *x, int min, int max, unsigned int align,
 			   u32 flags)
 {
@@ -474,8 +555,8 @@ int mdp_try_crop(struct v4l2_rect *r, const struct v4l2_selection *s,
 	u32 framew, frameh, walign, halign;
 	int ret;
 
-	pr_info("[%s:%d] target:%d, set:(%d,%d) %ux%u", __func__, ctx_id,
-		s->target, s->r.left, s->r.top, s->r.width, s->r.height);
+	mdp_dbg(2, "[%d] target:%d, set:(%d,%d) %ux%u", ctx_id, s->target,
+		s->r.left, s->r.top, s->r.width, s->r.height);
 
 	left = s->r.left;
 	top = s->r.top;
@@ -492,7 +573,7 @@ int mdp_try_crop(struct v4l2_rect *r, const struct v4l2_selection *s,
 		halign = frame->mdp_fmt->halign;
 	}
 
-	pr_info("[%s:%d] align:%u,%u, bound:%ux%u", __func__, ctx_id,
+	mdp_dbg(2, "[%d] align:%u,%u, bound:%ux%u", ctx_id,
 		walign, halign, framew, frameh);
 
 	ret = mdp_clamp_start(&left, 0, right, walign, s->flags);
@@ -513,7 +594,7 @@ int mdp_try_crop(struct v4l2_rect *r, const struct v4l2_selection *s,
 	r->width = right - left;
 	r->height = bottom - top;
 
-	pr_info("[%s:%d] crop:(%d,%d) %ux%u", __func__, ctx_id,
+	mdp_dbg(2, "[%d] crop:(%d,%d) %ux%u", ctx_id,
 		r->left, r->top, r->width, r->height);
 	return 0;
 }
@@ -549,8 +630,16 @@ static u32 mdp_fmt_get_stride(const struct mdp_format *fmt,
 	enum mdp_color c = fmt->mdp_color;
 	u32 stride;
 
-	stride = (bytesperline * MDP_COLOR_BITS_PER_PIXEL(c))
-		/ fmt->row_depth[0];
+	if(MDP_COLOR_IS_COMPRESS(c)) {
+		bytesperline = ((bytesperline + 31) >> 5) << 5;
+		stride = (bytesperline * MDP_COLOR_BITS_PER_PIXEL(c))
+			/ fmt->row_depth[0];
+	}
+	else {
+		stride = (bytesperline * MDP_COLOR_BITS_PER_PIXEL(c))
+			/ fmt->row_depth[0];
+	}
+
 	if (plane == 0)
 		return stride;
 	if (plane < MDP_COLOR_GET_PLANE_COUNT(c)) {
@@ -599,11 +688,172 @@ static u32 mdp_fmt_get_plane_size(const struct mdp_format *fmt,
 	return 0;
 }
 
+void mdp_set_scenario(struct img_ipi_frameparam *param,
+			struct mdp_frame *frame)
+{
+	u32 width = frame->format.fmt.pix_mp.width;
+	u32 height = frame->format.fmt.pix_mp.height;
+
+	if((width * height) >= (1920 * 1080))
+	{
+		param->type = MDP_STREAM_TYPE_DUAL_BITBLT;
+	}
+	mdp_dbg(2, "Scenario: %d\n",param->type);
+}
+
+static void mdp_set_hyfbc_patch(struct img_image_buffer *b,
+			       struct mdp_frame *frame, struct vb2_buffer *vb)
+{
+#define _DUMP_BUFF(st, sz) \
+do \
+{ \
+	uint8_t *_stva = (uint8_t *)st; \
+	uint8_t *_edva = (uint8_t *)(_stva+sz); \
+	mdp_dbg(0, "dump range[%p][%p] \n",_stva,_edva); \
+	while(_stva < _edva) { \
+		mdp_dbg(0, "[%p] [%02x][%02x][%02x][%02x][%02x][%02x][%02x][%02x] [%02x][%02x][%02x][%02x][%02x][%02x][%02x][%02x] \n", \
+			_stva, \
+			*(_stva+0), *(_stva+1), *(_stva+2), *(_stva+3), \
+			*(_stva+4), *(_stva+5), *(_stva+6), *(_stva+7), \
+			*(_stva+8), *(_stva+9), *(_stva+10), *(_stva+11),   \
+			*(_stva+12), *(_stva+13), *(_stva+14), *(_stva+15)); \
+		_stva+=16; \
+	} \
+}while(0)
+
+	uint32_t src_width;
+	uint32_t src_height;
+	uint32_t src_width_stride;
+	uint32_t src_height_stride;
+	uint32_t pitch_in_mb;
+	uint32_t pic_width_in_mb;
+	uint32_t pic_height_in_mb;
+	uint32_t byte_per_mb_row;
+	uint32_t yDataSize;
+	uint32_t yHeaderSize;
+	uint32_t cDataSize;
+	uint32_t cHeaderSize;
+	uint32_t srcBufSize;
+	uint32_t srcDataSize;
+	uintptr_t yDataAddr;
+	uintptr_t yHeaderAddr;
+	uintptr_t cDataAddr;
+	uintptr_t cHeaderAddr;
+	uintptr_t init_start_byte;
+
+	int i;
+	void *va_base;
+	uint32_t va_size = b->format.plane_fmt[0].size;
+
+	src_width = frame->format.fmt.pix_mp.width;
+	src_height = frame->format.fmt.pix_mp.height;
+	src_width_stride = frame->stride.width;
+	src_height_stride = frame->stride.height;
+
+	if (MDP_COLOR_IS_HYFBC_COMPRESS(frame->mdp_fmt->mdp_color) &&
+		src_width % 32 != 0)
+	{
+		mdp_dbg(1, "src[%d %d] stride[%d %d] f[%x] 10b[%d] 10bPack[%d] \n",
+			src_width,
+			src_height,
+			src_width_stride,
+			src_height_stride,
+			frame->mdp_fmt->mdp_color,
+			MDP_COLOR_IS_10BIT(frame->mdp_fmt->mdp_color),
+			MDP_COLOR_IS_10BIT_PACKED(frame->mdp_fmt->mdp_color));
+
+		/* Addressing */
+		va_base = vb2_plane_vaddr(vb, 0);
+		if(!va_base)
+		{
+			mdp_dbg(0, "[%s] Error: vb2_plane_vaddr\n",__FUNCTION__);
+			return;
+		}
+
+		/* Calculate Offset */
+		yDataSize = (((src_width_stride + 63) >> 6) << 6) * (((src_height_stride + 63) >> 6) << 6);
+		yHeaderSize = yDataSize >> 6;
+		if (MDP_COLOR_IS_10BIT_PACKED(frame->mdp_fmt->mdp_color))
+		{
+			yDataSize = (yDataSize * 6) >> 2;
+		}
+		cDataSize = yDataSize >> 1;
+		cHeaderSize = (((yHeaderSize >> 1) + 63) >> 6) << 6;
+		yDataAddr = (((uintptr_t)va_base + yHeaderSize + 4095) >> 12) << 12;
+		yHeaderAddr = yDataAddr - yHeaderSize;
+		cDataAddr = ((yDataAddr + yDataSize + cHeaderSize + 4095) >> 12) << 12;
+		cHeaderAddr = cDataAddr - cHeaderSize;
+
+		mdp_dbg(1, "Y: HdrAddr[0x%08x] HdrSz[0x%08x] DataAddr[0x%08x] DataSz[0x%08x] \n",
+				yHeaderAddr, yHeaderSize, yDataAddr, yDataSize);
+		mdp_dbg(1, "C: HdrAddr[0x%08x] HdrSz[0x%08x] DataAddr[0x%08x] DataSz[0x%08x] \n",
+				cHeaderAddr, cHeaderSize, cDataAddr, cDataSize);
+		mdp_dbg(1, "SrcBuf Base[0x%08x], Sz[0x%08x]\n",
+				va_base, va_size);
+
+		return;
+
+		srcBufSize = va_size;
+		srcDataSize = yHeaderSize + yDataSize + cHeaderSize + cDataSize;
+		if(srcDataSize > srcBufSize)
+		{
+			mdp_dbg(1, "Warning !! buffer size not match. Data[%x] Src[%x]\n",
+				srcDataSize, srcBufSize);
+		}
+
+		/* Fill in Y header */
+		pic_width_in_mb = CEIL(src_width , 16);
+		pic_height_in_mb = CEIL(src_height, 16);
+
+		pitch_in_mb = CEIL(ALIGN_UP(src_width_stride, 32), 16);
+		byte_per_mb_row = pitch_in_mb * BYTE_PER_MB_Y;
+
+		mdp_dbg(1, "width_in_mb[%d] height_in_mb[%d] pitch_in_mb[%d] byte_per_mb_row[%d]\n",
+			pic_width_in_mb, pic_height_in_mb, pitch_in_mb, byte_per_mb_row);
+
+		for (i=0 ; i<pic_height_in_mb ; i++) // loop of MB row
+		{
+			init_start_byte = yHeaderAddr + (pic_width_in_mb*BYTE_PER_MB_Y) + (i*byte_per_mb_row);
+			if (MDP_COLOR_IS_10BIT(frame->mdp_fmt->mdp_color))
+				*(uint32_t *)init_start_byte = 0xcf27cf27;
+			else
+				*(uint32_t *)init_start_byte = 0x1fbf1fbf;
+		}
+
+		/* Fill in C header */
+		pitch_in_mb = CEIL(ALIGN_UP(src_width_stride, 32), 16);
+		byte_per_mb_row = pitch_in_mb * BYTE_PER_MB_C;
+
+		mdp_dbg(1, "width_in_mb[%d] height_in_mb[%d] pitch_in_mb[%d] byte_per_mb_row[%d]\n",
+				pic_width_in_mb, pic_height_in_mb, pitch_in_mb, byte_per_mb_row);
+
+		for (i=0 ; i<pic_height_in_mb ; i++) // loop of MB row
+		{
+			init_start_byte = cHeaderAddr + (pic_width_in_mb*BYTE_PER_MB_C) + (i*byte_per_mb_row);
+			if (MDP_COLOR_IS_10BIT(frame->mdp_fmt->mdp_color))
+				*(uint16_t *)init_start_byte = 0xcf27;
+			else
+				*(uint16_t *)init_start_byte = 0x1fbf;
+		}
+
+#if DMA_HYFBC_HWPATCH_DUMP
+		/* Dump New Header */
+		mdp_dbg(0, "Dump Y hdr [%x][%x]\n", yHeaderAddr, yHeaderSize);
+		_DUMP_BUFF(yHeaderAddr, yHeaderSize);
+
+		mdp_dbg(0, "Dump C hdr [%x][%x]\n", cHeaderAddr, cHeaderSize);
+		_DUMP_BUFF(cHeaderAddr, cHeaderSize);
+#endif
+    }
+
+}
+
 static void mdp_prepare_buffer(struct img_image_buffer *b,
 			       struct mdp_frame *frame, struct vb2_buffer *vb)
 {
 	struct v4l2_pix_format_mplane *pix_mp = &frame->format.fmt.pix_mp;
 	unsigned int i;
+	u32 exsize;
 
 	b->format.colorformat = frame->mdp_fmt->mdp_color;
 	b->format.ycbcr_prof = frame->ycbcr_prof;
@@ -613,8 +863,8 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 
 		b->format.plane_fmt[i].stride = stride;
 		/*
-		 * TODO : The way to pass an offset within a DMA-buf
-		 * is not defined in V4L2 specification, so we abuse
+		 * TODO(crbug.com/901264): The way to pass an offset within a
+		 * DMA-buf is not defined in V4L2 specification, so we abuse
 		 * data_offset for now. Fix it when we have the right interface,
 		 * including any necessary validation and potential alignment
 		 * issues.
@@ -623,6 +873,32 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 			mdp_fmt_get_plane_size(frame->mdp_fmt, stride,
 					       pix_mp->height, i) -
 					       vb->planes[i].data_offset;
+
+		if(MDP_COLOR_IS_HYFBC_COMPRESS(b->format.colorformat))
+		{
+			b->format.plane_fmt[i].size =
+				mdp_fmt_get_hyfbc_plane_size(pix_mp->width,
+					pix_mp->height, b->format.colorformat);
+		}
+		else if(MDP_COLOR_IS_COMPRESS(b->format.colorformat))
+		{
+			b->format.plane_fmt[i].size =
+				mdp_fmt_get_afbc_plane_size(pix_mp->width,
+					pix_mp->height, b->format.colorformat);
+		}
+		else if(MDP_COLOR_IS_UFP(b->format.colorformat))
+		{
+			exsize = (((b->format.plane_fmt[0].size + 255)>>8) + 128);
+			exsize = ((exsize + 63) >> 6) << 6;
+
+			if(i == 1)
+			{
+				exsize = exsize / 2 + 128;
+				exsize = ((exsize + 15) >> 4) << 4;
+			}
+			b->format.plane_fmt[i].size += exsize;
+		}
+
 		b->iova[i] = vb2_dma_contig_plane_dma_addr(vb, i) +
 			     vb->planes[i].data_offset;
 	}
@@ -634,6 +910,31 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 		b->format.plane_fmt[i].size =
 			mdp_fmt_get_plane_size(frame->mdp_fmt, stride,
 					       pix_mp->height, i);
+
+		if(MDP_COLOR_IS_HYFBC_COMPRESS(b->format.colorformat))
+		{
+			b->format.plane_fmt[i].size =
+				mdp_fmt_get_hyfbc_plane_size(pix_mp->width,
+					pix_mp->height, b->format.colorformat);
+		}
+		else if(MDP_COLOR_IS_COMPRESS(b->format.colorformat))
+		{
+			b->format.plane_fmt[i].size =
+				mdp_fmt_get_afbc_plane_size(pix_mp->width,
+					pix_mp->height, b->format.colorformat);
+		}
+		else if(MDP_COLOR_IS_UFP(b->format.colorformat))
+		{
+			exsize = (((b->format.plane_fmt[0].size + 255)>>8) + 128);
+			exsize = ((exsize + 63) >> 6) << 6;
+
+			if(i == 1)
+			{
+				exsize = exsize / 2 + 128;
+				exsize = ((exsize + 15) >> 4) << 4;
+			}
+			b->format.plane_fmt[i].size += exsize;
+		}
 		b->iova[i] = b->iova[i - 1] + b->format.plane_fmt[i - 1].size;
 	}
 	b->usage = frame->usage;
@@ -645,6 +946,9 @@ void mdp_set_src_config(struct img_input *in,
 	in->buffer.format.width = frame->format.fmt.pix_mp.width;
 	in->buffer.format.height = frame->format.fmt.pix_mp.height;
 	mdp_prepare_buffer(&in->buffer, frame, vb);
+	mdp_set_hyfbc_patch(&in->buffer, frame, vb);
+
+	/* in->flags |= ; */	/* HDR, DRE, dither */
 }
 
 static u32 mdp_to_fixed(u32 *r, struct v4l2_fract *f)
@@ -704,6 +1008,7 @@ void mdp_set_dst_config(struct img_output *out,
 	out->buffer.format.height = frame->compose.height;
 	mdp_prepare_buffer(&out->buffer, frame, vb);
 	mdp_set_src_crop(&out->crop, &frame->crop);
+
 	mdp_set_orientation(out, frame->rotation, frame->hflip, frame->vflip);
 
 	/* out->flags |= ; */	/* sharpness, dither */
@@ -744,3 +1049,4 @@ int mdp_frameparam_init(struct mdp_frameparam *param)
 
 	return 0;
 }
+

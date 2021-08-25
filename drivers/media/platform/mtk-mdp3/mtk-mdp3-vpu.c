@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2018 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -10,7 +10,7 @@
 #include "mtk-mdp3-core.h"
 
 #define MDP_VPU_MESSAGE_TIMEOUT 500U
-#define vpu_alloc_size		0x600000
+#define vpu_alloc_size         0x7F8000
 
 static inline struct mdp_dev *vpu_to_mdp(struct mdp_vpu_dev *vpu)
 {
@@ -126,21 +126,21 @@ static int mdp_vpu_sendmsg(struct mdp_vpu_dev *vpu, enum scp_ipi_id id,
 			   void *buf, unsigned int len)
 {
 	struct mdp_dev *mdp = vpu_to_mdp(vpu);
-	unsigned int t = MDP_VPU_MESSAGE_TIMEOUT;
 	int ret;
 
 	if (!vpu->scp) {
 		dev_dbg(&mdp->pdev->dev, "vpu scp is NULL");
 		return -EINVAL;
 	}
+
 	ret = scp_ipi_send(vpu->scp, id, buf, len, 2000);
 
 	if (ret) {
 		dev_err(&mdp->pdev->dev, "scp_ipi_send failed %d\n", ret);
 		return -EPERM;
 	}
-	ret = wait_for_completion_timeout(&vpu->ipi_acked,
-					  msecs_to_jiffies(t));
+	ret = wait_for_completion_timeout(
+		&vpu->ipi_acked, msecs_to_jiffies(MDP_VPU_MESSAGE_TIMEOUT));
 	if (!ret)
 		ret = -ETIME;
 	else if (vpu->status)
@@ -308,6 +308,8 @@ int mdp_vpu_process(struct mdp_vpu_ctx *ctx, struct img_ipi_frameparam *param)
 	memcpy((void *)ctx->vpu_dev->work, param, sizeof(*param));
 	addr.pa = ctx->vpu_dev->work_addr;
 	addr.va = (phys_addr_t)ctx->vpu_dev->work;
+
 	return mdp_vpu_sendmsg(ctx->vpu_dev, SCP_IPI_MDP_FRAME,
 		&addr, sizeof(addr));
 }
+

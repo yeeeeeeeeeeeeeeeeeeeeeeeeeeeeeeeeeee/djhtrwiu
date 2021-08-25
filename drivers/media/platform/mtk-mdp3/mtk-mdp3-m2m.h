@@ -1,6 +1,6 @@
-/* SPDX-License-Identifier: GPL-2.0-only */
+/* SPDX-License-Identifier: GPL-2.0 */
 /*
- * Copyright (c) 2021 MediaTek Inc.
+ * Copyright (c) 2018 MediaTek Inc.
  * Author: Ping-Hsun Wu <ping-hsun.wu@mediatek.com>
  */
 
@@ -39,3 +39,4 @@ void mdp_m2m_device_unregister(struct mdp_dev *mdp);
 void mdp_m2m_job_finish(struct mdp_m2m_ctx *ctx);
 
 #endif  /* __MTK_MDP3_M2M_H__ */
+
