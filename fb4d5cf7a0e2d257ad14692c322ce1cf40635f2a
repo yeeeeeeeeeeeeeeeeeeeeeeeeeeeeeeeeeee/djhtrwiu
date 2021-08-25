@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d9fd914_9fcc6d84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-25T19:43:56Z",
+      "side": 1,
+      "message": "what branch did you target? only branch this patch matches is 5.13? I was expecting a backport for the BIT definitons",
+      "revId": "fb4d5cf7a0e2d257ad14692c322ce1cf40635f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
