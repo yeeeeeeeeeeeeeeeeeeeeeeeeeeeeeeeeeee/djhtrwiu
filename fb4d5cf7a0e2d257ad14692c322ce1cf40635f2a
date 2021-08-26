@@ -34,6 +34,24 @@
       "parentUuid": "1d9fd914_9fcc6d84",
       "revId": "fb4d5cf7a0e2d257ad14692c322ce1cf40635f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baeaa1f0_b5c8ed1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2021-08-26T21:59:10Z",
+      "side": 1,
+      "message": "Ah you targetted Linus\u0027 tree. You can see if Mark will take it, but from what I can tell it won\u0027t apply based on context issues to the latest kernel branches 5.14+. Also you will have to do v3 anyways as I can see Pierre left some comments.",
+      "parentUuid": "2b3a85e2_4f22d1a3",
+      "revId": "fb4d5cf7a0e2d257ad14692c322ce1cf40635f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
