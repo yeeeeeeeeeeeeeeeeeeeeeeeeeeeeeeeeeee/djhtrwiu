@@ -16,6 +16,24 @@
       "message": "what branch did you target? only branch this patch matches is 5.13? I was expecting a backport for the BIT definitons",
       "revId": "fb4d5cf7a0e2d257ad14692c322ce1cf40635f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3a85e2_4f22d1a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1422826
+      },
+      "writtenOn": "2021-08-26T03:23:31Z",
+      "side": 1,
+      "message": "Hi Curtis,\n\n1. The project Gimble used kernel v5.10.\n2. We git clone this kernel code \"git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git\" and used master branch.\n3. After downloading kernel code, Do we need git checkout to tag v5.10?  If yes, we will base on tag v5.10 and upstream [v3] to kernel.org.",
+      "parentUuid": "1d9fd914_9fcc6d84",
+      "revId": "fb4d5cf7a0e2d257ad14692c322ce1cf40635f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
