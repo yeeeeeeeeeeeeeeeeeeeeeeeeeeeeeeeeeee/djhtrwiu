@@ -52,6 +52,24 @@
       "parentUuid": "2b3a85e2_4f22d1a3",
       "revId": "fb4d5cf7a0e2d257ad14692c322ce1cf40635f2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3aa631_4f1b6ce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1422826
+      },
+      "writtenOn": "2021-08-27T03:30:02Z",
+      "side": 1,
+      "message": "Hi Curtis,\n\nI have sent [v3] patch to kernel.org and backport from (https://patches.linaro.org/patch/502923/) to Chromium code base\n\nPleae help to review it, thanks.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3122915",
+      "parentUuid": "baeaa1f0_b5c8ed1a",
+      "revId": "fb4d5cf7a0e2d257ad14692c322ce1cf40635f2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
