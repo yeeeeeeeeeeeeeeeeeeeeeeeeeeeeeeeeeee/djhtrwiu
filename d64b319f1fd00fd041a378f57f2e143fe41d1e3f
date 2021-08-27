@@ -16,6 +16,24 @@
       "message": "Should we also add b:162602229 to these DPU devcoredump patches?",
       "revId": "d64b319f1fd00fd041a378f57f2e143fe41d1e3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60ee8b7_a1192949",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-08-27T03:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f532539_18465892",
+      "revId": "d64b319f1fd00fd041a378f57f2e143fe41d1e3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
