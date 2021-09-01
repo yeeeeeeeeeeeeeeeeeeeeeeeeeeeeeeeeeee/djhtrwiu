@@ -16,6 +16,8 @@
 #include <linux/mailbox_controller.h>
 #include <linux/mailbox/mtk-cmdq-mailbox.h>
 #include <linux/of_device.h>
+#include <linux/ktime.h>
+#include <linux/iommu.h>
 
 #define CMDQ_OP_CODE_MASK		(0xff << CMDQ_OP_CODE_SHIFT)
 #define CMDQ_NUM_CMD(t)			(t->cmd_buf_size / CMDQ_INST_SIZE)
@@ -54,7 +56,7 @@
 
 #define CMDQ_JUMP_BY_OFFSET		0x10000000
 #define CMDQ_JUMP_BY_PA			0x10000001
-
+#define CMDQ_GET_TIME_US	(ktime_to_ns(ktime_get())/1000)
 /*
  * instruction time-out
  * cycles to issue instruction time-out interrupt for wait and poll instructions
@@ -82,6 +84,7 @@ struct cmdq_task {
 struct cmdq {
 	struct mbox_controller	mbox;
 	void __iomem		*base;
+	u32			base_pa;
 	int			irq;
 	u32			thread_nr;
 	u32			irq_mask;
@@ -92,6 +95,7 @@ struct cmdq {
 	bool			control_by_sw;
 	u32			gce_num;
 	spinlock_t		lock;	/* for gce clock */
+	struct iommu_domain *domain;
 };
 
 struct gce_plat {
@@ -99,6 +103,11 @@ struct gce_plat {
 	u8 shift;
 	bool control_by_sw;
 	u32 gce_num;
+};
+
+static const struct of_device_id ovl_of_ids[] = {
+	{.compatible = "mediatek,mt8183-disp-ovl"},
+	{}
 };
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan)
@@ -139,6 +148,59 @@ static void cmdq_clk_disable(struct cmdq *cmdq)
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
 
 	spin_unlock_irqrestore(&cmdq->lock, flags);
+}
+
+static void *cmdq_map_va_from_iova(struct cmdq *cmdq,
+    unsigned long iova)
+{
+    phys_addr_t pa;
+    void __iomem *va = NULL;
+
+	if (cmdq->domain && iova) {
+	    pa = iommu_iova_to_phys(cmdq->domain, iova);
+	    va = phys_to_virt(pa);
+		pr_info("%s: pa:0x%x, va0x%lx", __func__, (u32)pa, (unsigned long)va);
+	}
+
+    return va;
+}
+
+static void cmdq_dump_pkt_buffer(struct cmdq *cmdq, struct cmdq_task *task)
+{
+	int i;
+
+	for (i = 0; i < task->pkt->cmd_buf_size; i+=8) {
+
+		//pr_info("cmd_buf[%d]=0x%08x %08x,", i/8, readl(task->pkt->va_base+i+4), readl(task->pkt->va_base+i));
+
+		// check the instruction offset is MDP_RDMA_UFO_DEC_LENGTH_BASE_Y
+		if (((readl(task->pkt->va_base+i+4) & 0x00000fff) == 0xf20) ||
+			((readl(task->pkt->va_base+i+4) & 0x00000fff) == 0xf40)) {
+			unsigned long iova = readl(task->pkt->va_base+i);
+			void *va = NULL;
+			unsigned char *buf = NULL;
+
+			if (iova)
+				pr_info("[%s]: iova=0x%lx", (cmdq->base_pa == 0x10320000)?"DISP":"MDP", iova);
+
+			if (cmdq->base_pa == 0x10320000) {
+				va = cmdq_map_va_from_iova(cmdq, iova);
+				buf = (unsigned char *)va;
+				if (va) {
+					if (!(buf+15)) {
+						pr_info("the 16 byte of va:0x%lx is NULL", (unsigned long)va);
+					} else {
+						pr_info("va: 0x%lx, dump first 16 bytes of RDMA output buffer:", (unsigned long)va);
+						pr_info("0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x, 0x%x",
+							*buf, *(buf+1), *(buf+2), *(buf+3), *(buf+4), *(buf+5), *(buf+6), *(buf+7),
+							*(buf+8), *(buf+9), *(buf+10), *(buf+11), *(buf+12), *(buf+13), *(buf+14), *(buf+15));
+					}
+				} else {
+					pr_info("failed to cmdq_map_va_from_iova(iova=0x%lx, va=0x%lx)", iova, (unsigned long)va);
+				}
+			}
+		}
+	}
 }
 
 static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
@@ -228,6 +290,8 @@ static void cmdq_task_exec_done(struct cmdq_task *task, enum cmdq_cb_status sta)
 	WARN_ON(cb->cb == (cmdq_async_flush_cb)NULL);
 	data.sta = sta;
 	data.data = cb->data;
+	((struct cmdq_pkt*)data.data)->gce_id = (task->cmdq->base_pa == 0x10320000)?0:1;
+	((struct cmdq_pkt*)data.data)->rec_irq = CMDQ_GET_TIME_US;
 	cb->cb(data);
 
 	list_del(&task->list_entry);
@@ -402,6 +466,8 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		writel((task->pa_base + pkt->cmd_buf_size) >> cmdq->shift_pa,
 		       thread->base + CMDQ_THR_END_ADDR);
 
+		cmdq_dump_pkt_buffer(cmdq, task);
+
 		writel(CMDQ_INSTN_TIMEOUT_CYCLES, thread->base + CMDQ_THR_INSTN_TIMEOUT_CYCLES);
 		writel(thread->priority, thread->base + CMDQ_THR_PRIORITY);
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
@@ -413,6 +479,8 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 			cmdq->shift_pa;
 		end_pa = readl(thread->base + CMDQ_THR_END_ADDR) <<
 			cmdq->shift_pa;
+
+		cmdq_dump_pkt_buffer(cmdq, task);
 		/* check boundary */
 		if (curr_pa == end_pa - CMDQ_INST_SIZE ||
 		    curr_pa == end_pa) {
@@ -428,12 +496,43 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		cmdq_thread_resume(thread);
 	}
 	list_move_tail(&task->list_entry, &thread->task_busy_list);
+	pkt->rec_trigger = CMDQ_GET_TIME_US;
 
 	return 0;
 }
 
 static int cmdq_mbox_startup(struct mbox_chan *chan)
 {
+	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
+	struct device_node *phandle = chan->mbox->dev->of_node;
+	struct device_node *node;
+	struct iommu_domain *domain;
+
+	if (cmdq->base_pa == 0x10320000) {
+		for_each_child_of_node(phandle->parent, node) {
+			struct platform_device *pio_dev;
+			const struct of_device_id *of_id;
+
+			of_id = of_match_node(ovl_of_ids, node);
+
+			if (!of_id)
+				continue;
+
+			pio_dev = of_find_device_by_node(node);
+			if (!pio_dev)
+				continue;
+
+			domain = iommu_get_domain_for_dev(&pio_dev->dev);
+			if (!domain)
+			    pr_err("pa: 0x%x Could not gce iommu domain", cmdq->base_pa);
+			else {
+				if(!cmdq->domain)
+					cmdq->domain = domain;
+				pr_info("GCE get iommu domain success!");
+			}
+		}
+	}
+
 	return 0;
 }
 
@@ -563,6 +662,7 @@ static int cmdq_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	cmdq->base_pa = res->start;
 	cmdq->base = devm_ioremap_resource(dev, res);
 	if (IS_ERR(cmdq->base)) {
 		dev_err(dev, "failed to ioremap gce\n");

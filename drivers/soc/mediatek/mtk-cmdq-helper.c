@@ -8,12 +8,14 @@
 #include <linux/module.h>
 #include <linux/mailbox_controller.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
+#include <linux/ktime.h>
 
 #define CMDQ_WRITE_ENABLE_MASK	BIT(0)
 #define CMDQ_POLL_ENABLE_MASK	BIT(0)
 #define CMDQ_EOC_IRQ_EN		BIT(0)
 #define CMDQ_REG_TYPE		1
 #define CMDQ_JUMP_RELATIVE	1
+#define CMDQ_GET_TIME_US	(ktime_to_ns(ktime_get())/1000)
 
 struct cmdq_instruction {
 	union {
@@ -437,6 +439,13 @@ static void cmdq_pkt_flush_async_cb(struct cmdq_cb_data data)
 		data.data = cb->data;
 		cb->cb(data);
 	}
+	pkt->rec_done = CMDQ_GET_TIME_US;
+	pr_info("%s: pkt:%p, [%s]: time-line[submit=%llu us -> trigger=%llu us -> irq=%llu us -> done=%llu us], hw cost(%llu us), total cost(%llu us)",
+		__func__, pkt, ((pkt->gce_id == 0)?"DISP":"MDP"),
+		pkt->rec_submit, pkt->rec_trigger,
+		pkt->rec_irq, pkt->rec_done,
+		(pkt->rec_irq - pkt->rec_trigger),
+		(pkt->rec_done - pkt->rec_submit));
 }
 
 int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
@@ -452,6 +461,9 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
 
 	dma_sync_single_for_device(client->chan->mbox->dev, pkt->pa_base,
 				   pkt->cmd_buf_size, DMA_TO_DEVICE);
+
+	pkt->rec_submit = CMDQ_GET_TIME_US;
+	pr_info("%s: pkt:%p, submit_time:%llu us", __func__, pkt, pkt->rec_submit);
 
 	err = mbox_send_message(client->chan, pkt);
 	if (err < 0)
