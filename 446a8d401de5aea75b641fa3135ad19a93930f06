@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3025d2d9_757014c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178051
+      },
+      "writtenOn": "2021-09-01T02:32:47Z",
+      "side": 1,
+      "message": "Hi Curtis, Brent,\nPlease help review, if there are no any concern, I will submit to kernel.org, thanks. ",
+      "revId": "446a8d401de5aea75b641fa3135ad19a93930f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
