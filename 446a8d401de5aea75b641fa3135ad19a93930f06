@@ -16,6 +16,24 @@
       "message": "Hi Curtis, Brent,\nPlease help review, if there are no any concern, I will submit to kernel.org, thanks. ",
       "revId": "446a8d401de5aea75b641fa3135ad19a93930f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8722c5_8bdefef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-01T16:23:35Z",
+      "side": 1,
+      "message": "the code does not look working. you can based on another commit chain to add your DMI quirk in machine driver and sound/soc/sof/sof-pci-dev.c\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3090485/3\n\nyou need a DMI quirk in machine driver to overwrite the driver quirk and another DMI quirk in sof-pci-dev.c to overwrite topology since your board is using SSP2 for speaker ampilfier",
+      "parentUuid": "3025d2d9_757014c6",
+      "revId": "446a8d401de5aea75b641fa3135ad19a93930f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
