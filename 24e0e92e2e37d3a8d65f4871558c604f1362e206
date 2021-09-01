@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25de72b_720cc07e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev2.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366047
+      },
+      "writtenOn": "2021-09-01T08:54:40Z",
+      "side": 1,
+      "message": "How did you do the cherry-pick? I think this file is not added in the original CL.",
+      "revId": "24e0e92e2e37d3a8d65f4871558c604f1362e206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
