@@ -16,6 +16,24 @@
       "message": "How did you do the cherry-pick? I think this file is not added in the original CL.",
       "revId": "24e0e92e2e37d3a8d65f4871558c604f1362e206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa9a410_6ab751f3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev2.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-09-02T01:39:33Z",
+      "side": 1,
+      "message": "The cherry-pick cl is form TOT,and  the current factory branch is without the board id rev2 dts.\nAdd the file manually and updated patch in the CL.",
+      "parentUuid": "b25de72b_720cc07e",
+      "revId": "24e0e92e2e37d3a8d65f4871558c604f1362e206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
