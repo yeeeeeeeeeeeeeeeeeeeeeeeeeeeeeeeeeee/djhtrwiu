@@ -37,6 +37,44 @@
       "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email name mismatch: \u0027From: Allen-kh Cheng \u003callen-kh.cheng@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Allen-KH Cheng \u003callen-kh.cheng@mediatek.corp-partner.google.com\u003e\u0027",
       "revId": "9ab2659397e5a7a4fe76eef771854ed2651ec292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "25632cc8_2fc63736",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:51:56Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "9ab2659397e5a7a4fe76eef771854ed2651ec292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "df75ca14_937f238a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T02:51:56Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n.\n",
+      "revId": "9ab2659397e5a7a4fe76eef771854ed2651ec292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
