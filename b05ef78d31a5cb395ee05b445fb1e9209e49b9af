@@ -18,6 +18,44 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 63 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "b05ef78d31a5cb395ee05b445fb1e9209e49b9af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ed737a2b_91ba847c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T11:50:20Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n.\n  CC [M]  drivers/net/wireless/realtek/rtw88/wow.o\n  CHECK   drivers/net/wireless/realtek/rtw88/wow.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.o\n  MODPOST modules-only.symvers\n  GEN     Module.symvers\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.ko\n",
+      "revId": "b05ef78d31a5cb395ee05b445fb1e9209e49b9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3eb3deca_51a2f034",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T11:50:20Z",
+      "side": 1,
+      "message": "stderr:\n",
+      "revId": "b05ef78d31a5cb395ee05b445fb1e9209e49b9af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
