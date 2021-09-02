@@ -52,6 +52,24 @@
       "parentUuid": "6aa9a410_6ab751f3",
       "revId": "24e0e92e2e37d3a8d65f4871558c604f1362e206",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b154dd78_c36a1c44",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev2.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-09-02T02:36:40Z",
+      "side": 1,
+      "message": "The Cl is rev2 dts (cherry-pick)\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3139157",
+      "parentUuid": "2c1a4e7d_71d7d9b3",
+      "revId": "24e0e92e2e37d3a8d65f4871558c604f1362e206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
