@@ -20,6 +20,63 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d19c2e4b_b29178ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:36Z",
+      "side": 1,
+      "message": "stdout:\n#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n.\n  CC [M]  drivers/bluetooth/hci_ldisc.o\n  CC [M]  drivers/bluetooth/btusb.o\n  CC [M]  drivers/bluetooth/btintel.o\n  CHECK   drivers/bluetooth/hci_ldisc.c\n  CHECK   drivers/bluetooth/btintel.c\n  LD [M]  drivers/bluetooth/hci_uart.o\n  CHECK   drivers/bluetooth/btusb.c\n  MODPOST modules-only.symvers\n  GEN     Module.symvers\n  CC [M]  drivers/bluetooth/btintel.mod.o\n  LD [M]  drivers/bluetooth/btusb.ko\n  LD [M]  drivers/bluetooth/hci_uart.ko\n  LD [M]  drivers/bluetooth/btintel.ko\n",
+      "revId": "19184cddaf0d4385a436744d016b0dc68b7f962d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "017089fe_91336879",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:36Z",
+      "side": 1,
+      "message": "stderr:\ndrivers/bluetooth/hci_ldisc.c: note: in included file (through arch/arm64/include/asm/smp.h, include/linux/smp.h, arch/arm64/include/asm/arch_timer.h, arch/arm64/include/asm/timex.h, include/linux/timex.h, include/linux/time32.h, ...):\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ff)\n./arch/arm64/include/asm/percpu.h:126:1: warning: cast truncates bits from constant value (ffffffff becomes ffff)\ndrivers/bluetooth/btintel.c:1109:25: warning: cast to restricted __le32\ndrivers/bluetooth/btusb.c:1920:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1924:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1928:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1932:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1936:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1942:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2137:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2146:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2147:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2148:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:3135:21: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3135:21:    expected unsigned int [usertype] section_num\ndrivers/bluetooth/btusb.c:3135:21:    got restricted __le32 [usertype] section_num\ndrivers/bluetooth/btusb.c:3143:32: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3143:32:    expected unsigned int [usertype] section_offset\ndrivers/bluetooth/btusb.c:3143:32:    got restricted __le32 [usertype] secoffset\ndrivers/bluetooth/btusb.c:3144:25: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3144:25:    expected unsigned int [usertype] dl_size\ndrivers/bluetooth/btusb.c:3144:25:    got restricted __le32 [usertype] dlsize\ndrivers/bluetooth/btusb.c:3964:28: warning: cast to restricted __le32\n",
+      "revId": "19184cddaf0d4385a436744d016b0dc68b7f962d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "393ab5bb_92da8aeb",
+        "filename": "drivers/bluetooth/btintel.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1109,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:02:36Z",
+      "side": 1,
+      "message": "drivers/bluetooth/btintel.c:1109:25: warning: cast to restricted __le32\ndrivers/bluetooth/btusb.c:1920:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1924:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1928:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1932:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1936:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:1942:18: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2137:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2146:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2147:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:2148:25: warning: cast to restricted __le16\ndrivers/bluetooth/btusb.c:3135:21: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3135:21:    expected unsigned int [usertype] section_num\ndrivers/bluetooth/btusb.c:3135:21:    got restricted __le32 [usertype] section_num\ndrivers/bluetooth/btusb.c:3143:32: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3143:32:    expected unsigned int [usertype] section_offset\ndrivers/bluetooth/btusb.c:3143:32:    got restricted __le32 [usertype] secoffset\ndrivers/bluetooth/btusb.c:3144:25: warning: incorrect type in assignment (different base types)\ndrivers/bluetooth/btusb.c:3144:25:    expected unsigned int [usertype] dl_size\ndrivers/bluetooth/btusb.c:3144:25:    got restricted __le32 [usertype] dlsize\ndrivers/bluetooth/btusb.c:3964:28: warning: cast to restricted __le32\n",
+      "revId": "19184cddaf0d4385a436744d016b0dc68b7f962d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "robotId": "ChiefOfProtocol_checkpatch",
       "robotRunId": "0xdeadbeef",
       "fixSuggestions": [],
