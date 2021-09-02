@@ -18,6 +18,25 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 4 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "73d7baac35c3b462072ce18d2bc75ceb0a1aa410",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8a33ce92_423d6412",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 76
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:13:52Z",
+      "side": 1,
+      "message": "\n  CC [M]  drivers/net/wireless/realtek/rtw88/regd.o\n  CHECK   drivers/net/wireless/realtek/rtw88/mac.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/wow.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822b.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822b_table.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822be.o\n  CHECK   drivers/net/wireless/rndis_wlan.c\n  CHECK   drivers/net/wireless/realtek/rtw88/efuse.c\n  CHECK   drivers/net/wireless/realtek/rtw88/sec.c\n  CHECK   drivers/net/wireless/realtek/rtw88/ps.c\n  CHECK   drivers/net/wireless/realtek/rtw88/phy.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822c.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822be.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822c_table.o\n  CHECK   drivers/net/wireless/realtek/rtw88/bf.c\n  CHECK   drivers/net/wireless/realtek/rtw88/vndcmd.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822ce.o\n  CHECK   drivers/net/wireless/realtek/rtw88/regd.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/pci.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822be.o\n  CHECK   drivers/net/wireless/realtek/rtw88/coex.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822b_table.c\n  CHECK   drivers/net/wireless/realtek/rtw88/fw.c\n  CHECK   drivers/net/wireless/realtek/rtw88/wow.c\n  CHECK   drivers/net/wireless/mac80211_hwsim.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822b.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822ce.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822ce.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c_table.c\n  CHECK   drivers/net/wireless/realtek/rtw88/pci.c\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2800lib.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.o\n  AR      drivers/net/wireless/built-in.a\n  AR      drivers/net/built-in.a\n",
+      "revId": "73d7baac35c3b462072ce18d2bc75ceb0a1aa410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
