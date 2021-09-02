@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78f3a5f_c1b22baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-09-02T06:46:09Z",
+      "side": 1,
+      "message": "updated Patchset 4\nfollow crrev/c/3139175 to fix the conflict.\ngot pass by local-build ",
+      "revId": "2638e7ae02d7d2fa8d625f339b5317a6feda6a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
