@@ -69,6 +69,24 @@
       "parentUuid": "71b5afa0_75553d7d",
       "revId": "446a8d401de5aea75b641fa3135ad19a93930f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2caf6d08_72dec309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178051
+      },
+      "writtenOn": "2021-09-02T01:35:05Z",
+      "side": 1,
+      "message": "In the next version of the hardware design, speaker amp is moved to ssp1, and bt offload is added.\nDo I still need to add DMI quirk?",
+      "parentUuid": "1e8722c5_8bdefef5",
+      "revId": "446a8d401de5aea75b641fa3135ad19a93930f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
