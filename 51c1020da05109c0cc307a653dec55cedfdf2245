@@ -1,0 +1,2835 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8aafa0b3_1a0eeacc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "05b41d6d_043dcef5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "09f2aee3_56bccc86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a7d18eee_92ed8863",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0866681c_9c99fb74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fa728415_6ecb2ba8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "90bbfb02_8d77998b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#15: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c\n\nERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)\n#25: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:49:\n+\tint i\u003d0;\n \t     ^\n\nWARNING:LINE_SPACING: Missing a blank line after declarations\n#26: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:50:\n+\tint i\u003d0;\n+\tfor(i\u003d0; i\u003cdata-\u003epipe_info_len; i++) {\n\nERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)\n#26: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:50:\n+\tfor(i\u003d0; i\u003cdata-\u003epipe_info_len; i++) {\n \t     ^\n\nERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:VxV)\n#26: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:50:\n+\tfor(i\u003d0; i\u003cdata-\u003epipe_info_len; i++) {\n \t          ^\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#26: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:50:\n+\tfor(i\u003d0; i\u003cdata-\u003epipe_info_len; i++) {\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#27: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:51:\n+\t\tif(pipe_id \u003d\u003d data-\u003epipe_info[i].pipe_id)\n\nERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)\n#36: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:60:\n+\tint i\u003d0;\n \t     ^\n\nWARNING:LINE_SPACING: Missing a blank line after declarations\n#37: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:61:\n+\tint i\u003d0;\n+\tfor(i\u003d0; i\u003cmdp-\u003emdp_data-\u003eevent_len; i++) {\n\nERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)\n#37: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:61:\n+\tfor(i\u003d0; i\u003cmdp-\u003emdp_data-\u003eevent_len; i++) {\n \t     ^\n\nERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:VxV)\n#37: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:61:\n+\tfor(i\u003d0; i\u003cmdp-\u003emdp_data-\u003eevent_len; i++) {\n \t          ^\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#37: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:61:\n+\tfor(i\u003d0; i\u003cmdp-\u003emdp_data-\u003eevent_len; i++) {\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#38: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:62:\n+\t\tif(event \u003d\u003d mdp-\u003emdp_data-\u003eevent[i])\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#85: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:93:\n+\t\t\tsubfrm-\u003emutex_mod |\u003d path-\u003emdp_dev-\u003emdp_data-\u003ecomp_data[ctx-\u003ecomp-\u003eid].mutex.mod;\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#89: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:96:\n+\t\t\tsubfrm-\u003emutex_mod |\u003d path-\u003emdp_dev-\u003emdp_data-\u003ecomp_data[ctx-\u003ecomp-\u003eid].mutex.mod;\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#93: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:99:\n+\t\t\tsubfrm-\u003emutex_mod |\u003d path-\u003emdp_dev-\u003emdp_data-\u003ecomp_data[ctx-\u003ecomp-\u003eid].mutex.mod;\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#98: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:103:\n+\t\t\tsubfrm-\u003emutex_mod |\u003d path-\u003emdp_dev-\u003emdp_data-\u003ecomp_data[ctx-\u003ecomp-\u003eid].mutex.mod;\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#103: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:107:\n+\t\t\tsubfrm-\u003emutex_mod |\u003d path-\u003emdp_dev-\u003emdp_data-\u003ecomp_data[ctx-\u003ecomp-\u003eid].mutex.mod;\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#108: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:111:\n+\t\t\tsubfrm-\u003emutex_mod |\u003d path-\u003emdp_dev-\u003emdp_data-\u003ecomp_data[ctx-\u003ecomp-\u003eid].mutex.mod;\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#113: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:115:\n+\t\t\tsubfrm-\u003emutex_mod |\u003d path-\u003emdp_dev-\u003emdp_data-\u003ecomp_data[ctx-\u003ecomp-\u003eid].mutex.mod;\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#121: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:121:\n+\t\t\tsubfrm-\u003emutex_mod |\u003d path-\u003emdp_dev-\u003emdp_data-\u003ecomp_data[ctx-\u003ecomp-\u003eid].mutex.mod;\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#133: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:131:\n+\t\t\tsubfrm-\u003emutex_mod |\u003d path-\u003emdp_dev-\u003emdp_data-\u003ecomp_data[ctx-\u003ecomp-\u003eid].mutex.mod;\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#139: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:136:\n+\t\t\tsubfrm-\u003emutex_mod |\u003d path-\u003emdp_dev-\u003emdp_data-\u003ecomp_data[ctx-\u003ecomp-\u003eid].mutex.mod;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#151: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:152:\n+\t\tmtk_mutex_add_mdp_mod(mutex[mutex_id], subfrm-\u003emutex_mod,\n+\t\t\t0, mutex_sof, cmd);\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#195: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:200:\n+\t\t\tif(evt \u003e 0) {\n\nWARNING:BRACES: braces {} are not necessary for single statement blocks\n#195: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:200:\n+\t\t\tif(evt \u003e 0) {\n+\t\t\t\tMM_REG_CLEAR(cmd, evt);\n+\t\t\t}\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#232: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:233:\n+\t\t\tif(evt \u003e 0) {\n\nWARNING:BRACES: braces {} are not necessary for single statement blocks\n#232: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:233:\n+\t\t\tif(evt \u003e 0) {\n+\t\t\t\tMM_REG_WAIT(cmd, evt);\n+\t\t\t}\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#253: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:277:\n+\t\tnext \u003d path-\u003ecomps[index+1].comp-\u003eid;\n \t\t                        ^\n\nCHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)\n#271: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c:315:\n+\t\tnext \u003d path-\u003ecomps[index+1].comp-\u003eid;\n \t\t                        ^\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#339: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#353: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:28:\n+}\n+enum mdp_comp_id get_comp_camin2(void)\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#357: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:32:\n+}\n+enum mdp_comp_id get_comp_rdma0(void)\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#361: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:36:\n+}\n+enum mdp_comp_id get_comp_aal0(void)\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#365: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:40:\n+}\n+enum mdp_comp_id get_comp_ccorr0(void)\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#369: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:44:\n+}\n+enum mdp_comp_id get_comp_rsz0(void)\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#373: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:48:\n+}\n+enum mdp_comp_id get_comp_rsz1(void)\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#377: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:52:\n+}\n+enum mdp_comp_id get_comp_tdshp0(void)\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#381: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:56:\n+}\n+enum mdp_comp_id get_comp_color0(void)\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#385: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:60:\n+}\n+enum mdp_comp_id get_comp_wrot0(void)\n\nCHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\n#389: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:64:\n+}\n+enum mdp_comp_id get_comp_wdma(void)\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#443: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:264:\n+\tif(evt \u003e 0)\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#460: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:508:\n+\tif(evt \u003e 0)\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#474: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:619:\n+\tif(evt \u003e 0)\n\nERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)\n#762: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1223:\n+\tfor(i\u003d0; i\u003cmdp-\u003emdp_data-\u003epipe_info_len; i++)\n \t     ^\n\nERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:VxV)\n#762: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1223:\n+\tfor(i\u003d0; i\u003cmdp-\u003emdp_data-\u003epipe_info_len; i++)\n \t          ^\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#762: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c:1223:\n+\tfor(i\u003d0; i\u003cmdp-\u003emdp_data-\u003epipe_info_len; i++)\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#786: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.h\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#1055: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1064: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:34:\n+^I.wpei ^I^I\u003d MT8183_MDP_COMP_WPEI,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1065: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:35:\n+^I.wpeo ^I^I\u003d MT8183_MDP_COMP_WPEO,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1066: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:36:\n+^I.wpei2 ^I^I\u003d MT8183_MDP_COMP_WPEI2,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1067: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:37:\n+^I.wpeo2 ^I^I\u003d MT8183_MDP_COMP_WPEO2,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1068: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:38:\n+^I.camin ^I^I\u003d MT8183_MDP_COMP_CAMIN,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1069: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:39:\n+^I.camin2 ^I\u003d MT8183_MDP_COMP_CAMIN2,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1070: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:40:\n+^I.split ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1071: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:41:\n+^I.split2 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1072: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:42:\n+^I.rdma0 ^I^I\u003d MT8183_MDP_COMP_RDMA0,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1073: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:43:\n+^I.rdma1 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1074: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:44:\n+^I.rdma2 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1075: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:45:\n+^I.rdma3 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1076: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:46:\n+^I.stitch ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1077: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:47:\n+^I.fg0 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1078: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:48:\n+^I.fg1 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1079: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:49:\n+^I.fg2 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1080: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:50:\n+^I.fg3 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1081: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:51:\n+^I.hdr0 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1082: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:52:\n+^I.hdr1 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1083: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:53:\n+^I.hdr2 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1084: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:54:\n+^I.hdr3 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1085: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:55:\n+^I.aal0 ^I^I\u003d MT8183_MDP_COMP_AAL0,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1086: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:56:\n+^I.aal1 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1087: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:57:\n+^I.aal2 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1088: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:58:\n+^I.aal3 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1089: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:59:\n+^I.rsz0 ^I^I\u003d MT8183_MDP_COMP_RSZ0,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1090: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:60:\n+^I.rsz1 ^I^I\u003d MT8183_MDP_COMP_RSZ1,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1091: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:61:\n+^I.rsz2 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1092: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:62:\n+^I.rsz3 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1093: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:63:\n+^I.tdshp0 ^I\u003d MT8183_MDP_COMP_TDSHP0,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1094: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:64:\n+^I.tdshp1 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1095: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:65:\n+^I.tdshp2 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1096: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:66:\n+^I.tdshp3 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1097: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:67:\n+^I.color0 ^I\u003d MT8183_MDP_COMP_COLOR0,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1098: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:68:\n+^I.color1 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1099: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:69:\n+^I.color2 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1100: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:70:\n+^I.color3 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1101: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:71:\n+^I.ccorr0 ^I\u003d MT8183_MDP_COMP_CCORR0,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1102: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:72:\n+^I.ovl0 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1103: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:73:\n+^I.ovl1 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1104: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:74:\n+^I.pad0 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1105: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:75:\n+^I.pad1 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1106: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:76:\n+^I.pad2 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1107: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:77:\n+^I.pad3 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1108: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:78:\n+^I.tcc0 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1109: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:79:\n+^I.tcc1 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1110: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:80:\n+^I.wrot0 ^I^I\u003d MT8183_MDP_COMP_WROT0,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1111: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:81:\n+^I.wrot1 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1112: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:82:\n+^I.wrot2 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1113: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:83:\n+^I.wrot3 ^I^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1114: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:84:\n+^I.merge2 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1115: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:85:\n+^I.merge3 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1116: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:86:\n+^I.wdma ^I^I\u003d MT8183_MDP_COMP_WDMA,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1117: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:87:\n+^I.vdo0dl0 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1118: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:88:\n+^I.vdo1dl0 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1119: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:89:\n+^I.vdo0dl1 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1120: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:90:\n+^I.vdo1dl1 ^I\u003d MDP_COMP_INVALID,$\n\nWARNING:LONG_LINE: line length of 104 exceeds 100 columns\n#1126: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:96:\n+\t[MT8183_MDP_COMP_WPEI]\t\t\t\u003d { {MDP_COMP_TYPE_WPEI, 0, MDP_COMP_WPEI}, {0, 0, 0} },\n\nWARNING:LONG_LINE: line length of 104 exceeds 100 columns\n#1127: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:97:\n+\t[MT8183_MDP_COMP_WPEO]\t\t\t\u003d { {MDP_COMP_TYPE_EXTO, 2, MDP_COMP_WPEO}, {0, 0, 0} },\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#1128: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:98:\n+\t[MT8183_MDP_COMP_WPEI2]\t\t\t\u003d { {MDP_COMP_TYPE_WPEI, 1, MDP_COMP_WPEI2}, {0, 0, 0} },\n\nWARNING:LONG_LINE: line length of 105 exceeds 100 columns\n#1129: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:99:\n+\t[MT8183_MDP_COMP_WPEO2]\t\t\t\u003d { {MDP_COMP_TYPE_EXTO, 3, MDP_COMP_WPEO2}, {0, 0, 0} },\n\nWARNING:LONG_LINE: line length of 108 exceeds 100 columns\n#1130: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:100:\n+\t[MT8183_MDP_COMP_ISP_IMGI]\t\t\u003d { {MDP_COMP_TYPE_IMGI, 0, MDP_COMP_ISP_IMGI}, {0, 0, 0} },\n\nWARNING:LONG_LINE: line length of 108 exceeds 100 columns\n#1131: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:101:\n+\t[MT8183_MDP_COMP_ISP_IMGO]\t\t\u003d { {MDP_COMP_TYPE_EXTO, 0, MDP_COMP_ISP_IMGO}, {0, 0, 0} },\n\nWARNING:LONG_LINE: line length of 109 exceeds 100 columns\n#1132: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:102:\n+\t[MT8183_MDP_COMP_ISP_IMG2O]\t\t\u003d { {MDP_COMP_TYPE_EXTO, 1, MDP_COMP_ISP_IMG2O}, {0, 0, 0} },\n\nWARNING:LONG_LINE: line length of 109 exceeds 100 columns\n#1134: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:104:\n+\t[MT8183_MDP_COMP_CAMIN]\t\t\t\u003d { {MDP_COMP_TYPE_DL_PATH1, 0, MDP_COMP_CAMIN}, {0, 0, 0} },\n\nWARNING:LONG_LINE: line length of 110 exceeds 100 columns\n#1135: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:105:\n+\t[MT8183_MDP_COMP_CAMIN2]\t\t\u003d { {MDP_COMP_TYPE_DL_PATH2, 1, MDP_COMP_CAMIN2}, {0, 0, 0} },\n\nWARNING:LONG_LINE: line length of 110 exceeds 100 columns\n#1136: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:106:\n+\t[MT8183_MDP_COMP_RDMA0]\t\t\t\u003d { {MDP_COMP_TYPE_RDMA, 0, MDP_COMP_RDMA0}, {0, BIT(2), 0} },\n\nWARNING:LONG_LINE: line length of 109 exceeds 100 columns\n#1137: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:107:\n+\t[MT8183_MDP_COMP_AAL0]\t\t\t\u003d { {MDP_COMP_TYPE_AAL, 0, MDP_COMP_AAL0}, {0, BIT(23), 0} },\n\nWARNING:LONG_LINE: line length of 113 exceeds 100 columns\n#1138: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:108:\n+\t[MT8183_MDP_COMP_CCORR0]\t\t\u003d { {MDP_COMP_TYPE_CCORR, 0, MDP_COMP_CCORR0}, {0, BIT(24), 0} },\n\nWARNING:LONG_LINE: line length of 108 exceeds 100 columns\n#1139: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:109:\n+\t[MT8183_MDP_COMP_RSZ0]\t\t\t\u003d { {MDP_COMP_TYPE_RSZ, 0, MDP_COMP_RSZ0}, {0, BIT(4), 0} },\n\nWARNING:LONG_LINE: line length of 108 exceeds 100 columns\n#1140: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:110:\n+\t[MT8183_MDP_COMP_RSZ1]\t\t\t\u003d { {MDP_COMP_TYPE_RSZ, 1, MDP_COMP_RSZ1}, {0, BIT(5), 0} },\n\nWARNING:LONG_LINE: line length of 112 exceeds 100 columns\n#1141: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:111:\n+\t[MT8183_MDP_COMP_TDSHP0]\t\t\u003d { {MDP_COMP_TYPE_TDSHP, 0, MDP_COMP_TDSHP0}, {0, BIT(6), 0} },\n\nWARNING:LONG_LINE: line length of 103 exceeds 100 columns\n#1142: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:112:\n+\t[MT8183_MDP_COMP_PATH0_SOUT] \t\u003d { {MDP_COMP_TYPE_PATH1, 0, MDP_COMP_PATH0_SOUT}, {0, 0, 0} },\n\nWARNING:SPACE_BEFORE_TAB: please, no space before tabs\n#1142: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:112:\n+^I[MT8183_MDP_COMP_PATH0_SOUT] ^I\u003d { {MDP_COMP_TYPE_PATH1, 0, MDP_COMP_PATH0_SOUT}, {0, 0, 0} },$\n\nWARNING:LONG_LINE: line length of 103 exceeds 100 columns\n#1143: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:113:\n+\t[MT8183_MDP_COMP_PATH1_SOUT]\t\u003d { {MDP_COMP_TYPE_PATH2, 1, MDP_COMP_PATH1_SOUT}, {0, 0, 0} },\n\nWARNING:LONG_LINE: line length of 110 exceeds 100 columns\n#1144: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:114:\n+\t[MT8183_MDP_COMP_WROT0]\t\t\t\u003d { {MDP_COMP_TYPE_WROT, 0, MDP_COMP_WROT0}, {0, BIT(7), 0} },\n\nWARNING:LONG_LINE: line length of 109 exceeds 100 columns\n#1145: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:115:\n+\t[MT8183_MDP_COMP_WDMA]\t\t\t\u003d { {MDP_COMP_TYPE_WDMA, 0, MDP_COMP_WDMA}, {0, BIT(8), 0} },\n\nERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)\n#1460: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:541:\n+\tfor(i\u003d0; i\u003cmdp-\u003emdp_data-\u003epipe_info_len; i++) {\n \t     ^\n\nERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:VxV)\n#1460: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:541:\n+\tfor(i\u003d0; i\u003cmdp-\u003emdp_data-\u003epipe_info_len; i++) {\n \t          ^\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#1460: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:541:\n+\tfor(i\u003d0; i\u003cmdp-\u003emdp_data-\u003epipe_info_len; i++) {\n\nERROR:SPACING: space required before the open parenthesis \u0027(\u0027\n#1462: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:543:\n+\t\tif(mdp-\u003emdp_mutex[mutex_id])\n\nWARNING:LONG_LINE: line length of 113 exceeds 100 columns\n#1465: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c:546:\n+\t\tmdp-\u003emdp_mutex[mutex_id] \u003d mtk_mutex_mdp_get(\u0026mm_pdev-\u003edev, mdp-\u003emdp_data-\u003epipe_info[i].pipe_id);\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#1473: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-core.h\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#1512: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-debug.c\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#1664: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-m2m.c\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#1679: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.c\n\nERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files\n#1943: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues\n#1965: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:26:\n+#define MDP_COLOR_IS_HYFBC_COMPRESS(c)  ((0x40000000 \u0026 c) \u003e\u003e 30)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues\n#1966: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:27:\n+#define MDP_COLOR_IS_COMPRESS(c)        ((0x20000000 \u0026 c) \u003e\u003e 29)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues\n#1967: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:28:\n+#define MDP_COLOR_IS_10BIT_PACKED(c)    ((0x10000000 \u0026 c) \u003e\u003e 28)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues\n#1968: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:29:\n+#define MDP_COLOR_IS_10BIT_LOOSE(c)     (((0x18000000 \u0026 c) \u003e\u003e 27) \u003d\u003d 1)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues\n#1969: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:30:\n+#define MDP_COLOR_IS_10BIT_TILE(c)      (((0x18000000 \u0026 c) \u003e\u003e 27) \u003d\u003d 3)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues\n#1970: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:31:\n+#define MDP_COLOR_IS_10BIT_JUMP(c)      ((0x04000000 \u0026 c) \u003e\u003e 26)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues\n#1971: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:32:\n+#define MDP_COLOR_IS_UFP(c)             ((0x02000000 \u0026 c) \u003e\u003e 25)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues\n#1972: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:33:\n+#define MDP_COLOR_IS_INTERLACED(c)      ((0x01000000 \u0026 c) \u003e\u003e 24)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues\n#1973: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:34:\n+#define MDP_COLOR_IS_BLOCK_MODE(c)      ((0x00800000 \u0026 c) \u003e\u003e 23)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues\n#1974: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:35:\n+#define MDP_COLOR_GET_PLANE_COUNT(c)    ((0x00600000 \u0026 c) \u003e\u003e 21)\n\nCHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues\n#1982: FILE: drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h:48:\n+#define MDP_COLOR_IS_10BIT(c)            (((0x18000000 \u0026 c) \u003e\u003e 27) !\u003d 0)\n\nERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)\n\ntotal: 32 errors, 92 warnings, 24 checks, 2103 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e980ce8b_1f05232b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9d467bde_d04c5971",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7739d2c3_f72dea6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c0e3c897_f3c7f514",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:EXECUTE_PERMISSIONS: do not set execute permissions for source files",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "30d47eea_75ea5610",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b5e3038e_885ef68d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6a49a28b_10b2f114",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ba6f519c_5be92805",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LINE_SPACING: Missing a blank line after declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7c5b5f16_40632e9f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2db130c6_77c30d5e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e09452d8_69178df6",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8f5b34e8_c386d7bc",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f3d318cd_4f5c7d61",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "496543fb_7ded6a39",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f702308a_4e03d91c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LINE_SPACING: Missing a blank line after declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a9fce410_8f21a62c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2b86b199_de07be85",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f38878c0_e4d56a1f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c9864400_6525b8bc",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fdef8bf2_134f1fab",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e86797d1_c15d2d99",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f789f1ae_0003898f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3a84912c_12dfdb60",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6ccb4784_6e70464d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9ffdf568_a1ad394d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2d4c88bb_61e6174d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f808213b_63828343",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5444c815_2a4245dd",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:BRACES: braces {} are not necessary for single statement blocks",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9a2e676b_788bd10f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "40677c0f_47d6075a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:BRACES: braces {} are not necessary for single statement blocks",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "59b30bcd_94208132",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "06705d2b_3b885690",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "73aa2126_25584532",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027+\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1c156d46_01efb10e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "089dd0a7_2a0d50bb",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "117952f5_4e927231",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f71584ea_be098788",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5d7f9c31_66274883",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4e1ce9b6_65bd8a0e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b8ac16d3_62fa24e5",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4da695e6_af1e6a59",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bc5e3b29_46680b27",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e6fa4834_83938835",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e0a915f5_27138fea",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f9bed732_9e4e510e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "48fa6898_dd254378",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "eeb58b6b_93796973",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c2b86f55_83f1cf1a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "26e200cf_bdfc345f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-comp.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c40c4286_2090bcb4",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "65f775b6_701e6603",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f37a4529_3c3beeb2",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5007ab9b_ae54585b",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2f85f6bc_91d5971e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2f8e0be5_6e373b44",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1f1068fe_af5312e2",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0d6b3f8d_db94140e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2b2f9914_8f35d568",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "147d8fd5_7fe1b989",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "83167d78_0d3118e7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6c71aa74_cd6c6640",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bded61a7_ceb81cca",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8d508438_0f5b2be3",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c49643e3_648166f5",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "82a9b646_f91eff29",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4847b42c_55f7e29a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "30192868_7b35892f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "49cb29d0_64a85fdf",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "389724fd_37faaf8d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5bd52aa2_c9e10672",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a290f10f_f45e3201",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "feadac06_3f8593b0",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9e92405f_87224f58",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9918b82c_ae2358c0",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fb89f7b3_632b8a30",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f0fbcbf8_d6931e90",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4a43b33d_35f8f4b3",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8e1f170d_8ca95a92",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dff4b9e3_23cdfd3b",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8f546c3b_7854297a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "95b56981_38adc3d3",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f7cb17e5_6a21dc96",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "08364251_ec4784ed",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "caddb3fa_4028c00d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9a2e9c93_bf5e9442",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "60a5fa10_34d453e8",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1c235b02_f1b93ced",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b29fae9b_fbe808eb",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1fd8cb01_473d800c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6265d40a_4b52c2d7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "eab704e2_dbd63dc2",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f224748f_efc9add0",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "181adb55_bf69bee1",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9d9d4fd8_679ce6b8",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0ecfcb14_17a65e7f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a44a1a08_ee4e49f0",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f08c4785_2afe7c43",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fb1ea600_ba81c2ec",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7d4572b6_13afeb84",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "484f4b39_65f0a2dc",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9f3f8b26_cfe77d2f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "881d6471_f22824d6",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1a29bd08_ed62e240",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6a54fcb8_0d99322f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6dd47b43_bcdd7c18",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f581dcd5_41e1e359",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c3f314fc_0a337356",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 104 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "286f9a43_4ae18f87",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 104 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5fa975cc_09ee3c9d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8d876384_51c9be20",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 105 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "215942bc_ec8275de",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 108 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e2b6cce2_9c2bb4ef",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 108 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0c3d5b6f_78828c9c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 109 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f041f6e7_6d00eb8b",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 109 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f7847168_7f1573e3",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 110 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "51b41cf3_d3850344",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 110 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3f4bd6ad_5dea8f2b",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 109 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f6f7c039_a11b0807",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 113 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "215ca704_85cd88fe",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 108 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0c2e2017_47d2c734",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 108 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f4be9d5e_0d3d210d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 112 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7cd351b1_527603a7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:SPACE_BEFORE_TAB: please, no space before tabs",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "09bd997d_6aa4894f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 103 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "66ae6560_de3f338c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 103 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c701a5fc_bec40f86",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 110 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "053d42db_afd3046a",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 109 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1ff29ea5_e7cd31cc",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "010c4843_0b9088a8",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "83c068fa_62119b51",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:VxV)",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "69f9e0b4_03266a13",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "ERROR:SPACING: space required before the open parenthesis \u0027(\u0027",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e88e1dc5_e2f5bcc4",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line length of 113 exceeds 100 columns",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ca539be4_f1dff4c9",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e9790f19_ea203f0d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8922ea65_1d69d956",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f8e5aa31_7735c91f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b0780341_d4c0eff0",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8b030428_cb2f524f",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "954a604a_4346905c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "af387707_7e235581",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "18f87cb0_191c82c7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3c67de42_13c60f57",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5f0c3645_8274217c",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-regs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T09:19:01Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_PRECEDENCE: Macro argument \u0027c\u0027 may be better as \u0027(c)\u0027 to avoid precedence issues",
+      "revId": "51c1020da05109c0cc307a653dec55cedfdf2245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
