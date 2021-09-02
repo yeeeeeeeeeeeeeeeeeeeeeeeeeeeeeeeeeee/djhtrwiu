@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7ddd8f68_13b5d7d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:17Z",
+      "side": 1,
+      "message": "ERROR:COMPLEX_MACRO: Macros with complex values should be enclosed in parentheses\n#56: FILE: drivers/gpu/drm/i915/i915_drv.h:1816:\n+#define HAS_PXP(dev_priv) (IS_ENABLED(CONFIG_DRM_I915_PXP) \u0026\u0026 \\\n+\t\t\t   INTEL_INFO(dev_priv)-\u003ehas_pxp) \u0026\u0026 \\\n+\t\t\t   VDBOX_MASK(\u0026dev_priv-\u003egt)\n\nCHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027dev_priv\u0027 - possible side-effects?\n#56: FILE: drivers/gpu/drm/i915/i915_drv.h:1816:\n+#define HAS_PXP(dev_priv) (IS_ENABLED(CONFIG_DRM_I915_PXP) \u0026\u0026 \\\n+\t\t\t   INTEL_INFO(dev_priv)-\u003ehas_pxp) \u0026\u0026 \\\n+\t\t\t   VDBOX_MASK(\u0026dev_priv-\u003egt)\n\ntotal: 1 errors, 0 warnings, 1 checks, 33 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "9262b2813b928093283daf717437d65269ecbf19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "20ca0c13_41858827",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:17Z",
+      "side": 1,
+      "message": "ERROR:COMPLEX_MACRO: Macros with complex values should be enclosed in parentheses",
+      "revId": "9262b2813b928093283daf717437d65269ecbf19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1cebfb6c_078de129",
+        "filename": "drivers/gpu/drm/i915/i915_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:06:17Z",
+      "side": 1,
+      "message": "CHECK:MACRO_ARG_REUSE: Macro argument reuse \u0027dev_priv\u0027 - possible side-effects?",
+      "revId": "9262b2813b928093283daf717437d65269ecbf19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
