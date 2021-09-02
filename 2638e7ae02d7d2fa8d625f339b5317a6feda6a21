@@ -1,6 +1,42 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0ae0d4_36b46f08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-09-02T06:48:06Z",
+      "side": 1,
+      "message": "\u003e WARNING:LONG_LINE: line over 80 characters\n\u003e #44: FILE: arch/arm64/boot/dts/mediatek/mt8192-spherion-rev3.dts:11:\n\u003e +\tcompatible \u003d \"google,spherion-rev3\", \"google,spherion\", \"mediatek,mt8192\";\n\u003e \n\u003e total: 0 errors, 1 warnings, 0 checks, 92 lines checked\n\u003e \n\u003e NOTE: For some of the reported defects, checkpatch may be able to\n\u003e       mechanically convert to the typical style using --fix or --fix-inplace.\n\u003e \n\u003e change.patch has style problems, please review.\n\u003e \n\u003e NOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\u003e \n\u003e NOTE: If any of the errors are false positives, please report\n\u003e       them to the maintainer, see CHECKPATCH in MAINTAINERS.\n\u003e \n\nPlease fix.",
+      "parentUuid": "24a2009f_1bd39a5e",
+      "revId": "2638e7ae02d7d2fa8d625f339b5317a6feda6a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c317d7_6cf939cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-09-02T06:48:06Z",
+      "side": 1,
+      "message": "\u003e WARNING:LONG_LINE: line over 80 characters\n\u003e #44: FILE: arch/arm64/boot/dts/mediatek/mt8192-spherion-rev3.dts:11:\n\u003e +\tcompatible \u003d \"google,spherion-rev3\", \"google,spherion\", \"mediatek,mt8192\";\n\u003e \n\u003e total: 0 errors, 1 warnings, 0 checks, 92 lines checked\n\u003e \n\u003e NOTE: For some of the reported defects, checkpatch may be able to\n\u003e       mechanically convert to the typical style using --fix or --fix-inplace.\n\u003e \n\u003e change.patch has style problems, please review.\n\u003e \n\u003e NOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\u003e \n\u003e NOTE: If any of the errors are false positives, please report\n\u003e       them to the maintainer, see CHECKPATCH in MAINTAINERS.\n\u003e \n\nPlease fix.",
+      "parentUuid": "24a2009f_1bd39a5e",
+      "revId": "2638e7ae02d7d2fa8d625f339b5317a6feda6a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d78f3a5f_c1b22baa",
@@ -14,6 +50,42 @@
       "writtenOn": "2021-09-02T06:46:09Z",
       "side": 1,
       "message": "updated Patchset 4\nfollow crrev/c/3139175 to fix the conflict.\ngot pass by local-build ",
+      "revId": "2638e7ae02d7d2fa8d625f339b5317a6feda6a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "113de6f5_da4b730e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev3.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-09-02T06:48:06Z",
+      "side": 1,
+      "message": "\u003e WARNING:LONG_LINE: line over 80 characters\n\nPlease fix.",
+      "parentUuid": "f48720d7_e5a5873f",
+      "revId": "2638e7ae02d7d2fa8d625f339b5317a6feda6a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080b484d_e368ff39",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev3.dts",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1189324
+      },
+      "writtenOn": "2021-09-02T06:48:06Z",
+      "side": 1,
+      "message": "\u003e WARNING:LONG_LINE: line over 80 characters\n\nPlease fix.",
+      "parentUuid": "f48720d7_e5a5873f",
       "revId": "2638e7ae02d7d2fa8d625f339b5317a6feda6a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
