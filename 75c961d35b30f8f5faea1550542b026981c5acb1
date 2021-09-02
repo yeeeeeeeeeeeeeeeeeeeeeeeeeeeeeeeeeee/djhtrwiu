@@ -1,0 +1,3405 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "647b3ccc_356b5a49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "256c5ce4_f67dd6e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:GIT_COMMIT_ID: Please use git commit description style \u0027commit \u003c12+ chars of sha1\u003e (\"\u003ctitle line\u003e\")\u0027 - ie: \u0027commit 0123456789ab (\"commit description\")\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e82d8abc_b79d1d15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:GIT_COMMIT_ID: Please use git commit description style \u0027commit \u003c12+ chars of sha1\u003e (\"\u003ctitle line\u003e\")\u0027 - ie: \u0027commit 0123456789ab (\"commit description\")\u0027\n#20: \n(cherry picked from commit b8ae5ea3ccf2917c48029526a2110e1ec78182f1)\n\nERROR:GIT_COMMIT_ID: Please use git commit description style \u0027commit \u003c12+ chars of sha1\u003e (\"\u003ctitle line\u003e\")\u0027 - ie: \u0027commit 0123456789ab (\"commit description\")\u0027\n#29: \n(cherry picked from commit c32eb0f7c6dfa5a9399f15fa68d10627ecbb8d59)\n\nCHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027\n#63: FILE: drivers/hid/usbhid/hid-core.c:293:\n+\t\t\t\tstruct usb_device *parent \u003d interface_to_usbdev(\n\nWARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n\nWARNING:LONG_LINE: line over 80 characters\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n\nWARNING:SPACING: space prohibited between function name and open parenthesis \u0027(\u0027\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:ExO)\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n   ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n     ^\n\nERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:OxW)\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n       ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n                                ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n                                           ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n                                                  ^\n\nCHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxB)\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n                                                                                   ^\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cAvoid\u003e\n#80: FILE: drivers/hid/usbhid/hid-quirks.c:1:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n\nERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:ExO)\n#81: FILE: drivers/hid/usbhid/hid-quirks.c:2:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n ^\n\nERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)\n#81: FILE: drivers/hid/usbhid/hid-quirks.c:2:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n   ^\n\nERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)\n#81: FILE: drivers/hid/usbhid/hid-quirks.c:2:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n     ^\n\nERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:OxE)\n#81: FILE: drivers/hid/usbhid/hid-quirks.c:2:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n       ^\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cidVendor\u003e\n#110: FILE: drivers/hid/usbhid/hid-quirks.c:31:\n+\t__u16 idVendor;\n\nCHECK:CAMELCASE: Avoid CamelCase: \u003cidProduct\u003e\n#111: FILE: drivers/hid/usbhid/hid-quirks.c:32:\n+\t__u16 idProduct;\n\nWARNING:LONG_LINE: line over 80 characters\n#114: FILE: drivers/hid/usbhid/hid-quirks.c:35:\n+\t{ USB_VENDOR_ID_AASHIMA, USB_DEVICE_ID_AASHIMA_GAMEPAD, HID_QUIRK_BADPAD },\n\nWARNING:LONG_LINE: line over 80 characters\n#115: FILE: drivers/hid/usbhid/hid-quirks.c:36:\n+\t{ USB_VENDOR_ID_AASHIMA, USB_DEVICE_ID_AASHIMA_PREDATOR, HID_QUIRK_BADPAD },\n\nWARNING:LONG_LINE: line over 80 characters\n#118: FILE: drivers/hid/usbhid/hid-quirks.c:39:\n+\t{ USB_VENDOR_ID_DWAV, USB_DEVICE_ID_EGALAX_TOUCHCONTROLLER, HID_QUIRK_MULTI_INPUT | HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#119: FILE: drivers/hid/usbhid/hid-quirks.c:40:\n+\t{ USB_VENDOR_ID_MOJO, USB_DEVICE_ID_RETRO_ADAPTER, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#120: FILE: drivers/hid/usbhid/hid-quirks.c:41:\n+\t{ USB_VENDOR_ID_HAPP, USB_DEVICE_ID_UGCI_DRIVING, HID_QUIRK_BADPAD | HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#121: FILE: drivers/hid/usbhid/hid-quirks.c:42:\n+\t{ USB_VENDOR_ID_HAPP, USB_DEVICE_ID_UGCI_FLYING, HID_QUIRK_BADPAD | HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#122: FILE: drivers/hid/usbhid/hid-quirks.c:43:\n+\t{ USB_VENDOR_ID_HAPP, USB_DEVICE_ID_UGCI_FIGHTING, HID_QUIRK_BADPAD | HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#125: FILE: drivers/hid/usbhid/hid-quirks.c:46:\n+\t{ USB_VENDOR_ID_NEXTWINDOW, USB_DEVICE_ID_NEXTWINDOW_TOUCHSCREEN, HID_QUIRK_MULTI_INPUT},\n\nWARNING:LONG_LINE: line over 80 characters\n#126: FILE: drivers/hid/usbhid/hid-quirks.c:47:\n+\t{ USB_VENDOR_ID_SAITEK, USB_DEVICE_ID_SAITEK_RUMBLEPAD, HID_QUIRK_BADPAD },\n\nWARNING:LONG_LINE: line over 80 characters\n#127: FILE: drivers/hid/usbhid/hid-quirks.c:48:\n+\t{ USB_VENDOR_ID_TOPMAX, USB_DEVICE_ID_TOPMAX_COBRAPAD, HID_QUIRK_BADPAD },\n\nWARNING:LONG_LINE: line over 80 characters\n#129: FILE: drivers/hid/usbhid/hid-quirks.c:50:\n+\t{ USB_VENDOR_ID_AFATECH, USB_DEVICE_ID_AFATECH_AF9016, HID_QUIRK_FULLSPEED_INTERVAL },\n\nWARNING:LONG_LINE: line over 80 characters\n#131: FILE: drivers/hid/usbhid/hid-quirks.c:52:\n+\t{ USB_VENDOR_ID_EMS, USB_DEVICE_ID_EMS_TRIO_LINKER_PLUS_II, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#132: FILE: drivers/hid/usbhid/hid-quirks.c:53:\n+\t{ USB_VENDOR_ID_ETURBOTOUCH, USB_DEVICE_ID_ETURBOTOUCH, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#133: FILE: drivers/hid/usbhid/hid-quirks.c:54:\n+\t{ USB_VENDOR_ID_ETURBOTOUCH, USB_DEVICE_ID_ETURBOTOUCH_2968, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#134: FILE: drivers/hid/usbhid/hid-quirks.c:55:\n+\t{ USB_VENDOR_ID_GREENASIA, USB_DEVICE_ID_GREENASIA_DUAL_USB_JOYPAD, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#135: FILE: drivers/hid/usbhid/hid-quirks.c:56:\n+\t{ USB_VENDOR_ID_PANTHERLORD, USB_DEVICE_ID_PANTHERLORD_TWIN_USB_JOYSTICK, HID_QUIRK_MULTI_INPUT | HID_QUIRK_SKIP_OUTPUT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#136: FILE: drivers/hid/usbhid/hid-quirks.c:57:\n+\t{ USB_VENDOR_ID_TOUCHPACK, USB_DEVICE_ID_TOUCHPACK_RTS, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#148: FILE: drivers/hid/usbhid/hid-quirks.c:69:\n+\t{ USB_VENDOR_ID_CH, USB_DEVICE_ID_CH_FLIGHT_SIM_ECLIPSE_YOKE, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#152: FILE: drivers/hid/usbhid/hid-quirks.c:73:\n+\t{ USB_VENDOR_ID_CH, USB_DEVICE_ID_CH_3AXIS_5BUTTON_STICK, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#154: FILE: drivers/hid/usbhid/hid-quirks.c:75:\n+\t{ USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_PIXART_USB_OPTICAL_MOUSE, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#155: FILE: drivers/hid/usbhid/hid-quirks.c:76:\n+\t{ USB_VENDOR_ID_CREATIVELABS, USB_DEVICE_ID_CREATIVE_SB_OMNI_SURROUND_51, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#156: FILE: drivers/hid/usbhid/hid-quirks.c:77:\n+\t{ USB_VENDOR_ID_DELL, USB_DEVICE_ID_DELL_PIXART_USB_OPTICAL_MOUSE, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#158: FILE: drivers/hid/usbhid/hid-quirks.c:79:\n+\t{ USB_VENDOR_ID_DRAGONRISE, USB_DEVICE_ID_DRAGONRISE_WIIU, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#161: FILE: drivers/hid/usbhid/hid-quirks.c:82:\n+\t{ USB_VENDOR_ID_FORMOSA, USB_DEVICE_ID_FORMOSA_IR_RECEIVER, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#162: FILE: drivers/hid/usbhid/hid-quirks.c:83:\n+\t{ USB_VENDOR_ID_FREESCALE, USB_DEVICE_ID_FREESCALE_MX28, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#163: FILE: drivers/hid/usbhid/hid-quirks.c:84:\n+\t{ USB_VENDOR_ID_HP, USB_PRODUCT_ID_HP_LOGITECH_OEM_USB_OPTICAL_MOUSE_0A4A, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#164: FILE: drivers/hid/usbhid/hid-quirks.c:85:\n+\t{ USB_VENDOR_ID_HP, USB_PRODUCT_ID_HP_LOGITECH_OEM_USB_OPTICAL_MOUSE_0B4A, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#165: FILE: drivers/hid/usbhid/hid-quirks.c:86:\n+\t{ USB_VENDOR_ID_HP, USB_PRODUCT_ID_HP_PIXART_OEM_USB_OPTICAL_MOUSE, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#166: FILE: drivers/hid/usbhid/hid-quirks.c:87:\n+\t{ USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_C077, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#167: FILE: drivers/hid/usbhid/hid-quirks.c:88:\n+\t{ USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_KEYBOARD_G710_PLUS, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#168: FILE: drivers/hid/usbhid/hid-quirks.c:89:\n+\t{ USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_MOUSE_C01A, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#169: FILE: drivers/hid/usbhid/hid-quirks.c:90:\n+\t{ USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_MOUSE_C05A, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#170: FILE: drivers/hid/usbhid/hid-quirks.c:91:\n+\t{ USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_MOUSE_C06A, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#172: FILE: drivers/hid/usbhid/hid-quirks.c:93:\n+\t{ USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_SURFACE_PRO_2, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#173: FILE: drivers/hid/usbhid/hid-quirks.c:94:\n+\t{ USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_TYPE_COVER_2, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#174: FILE: drivers/hid/usbhid/hid-quirks.c:95:\n+\t{ USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_TOUCH_COVER_2, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#175: FILE: drivers/hid/usbhid/hid-quirks.c:96:\n+\t{ USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_TYPE_COVER_PRO_3, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#176: FILE: drivers/hid/usbhid/hid-quirks.c:97:\n+\t{ USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_TYPE_COVER_PRO_3_2, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#177: FILE: drivers/hid/usbhid/hid-quirks.c:98:\n+\t{ USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_TYPE_COVER_PRO_3_JP, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#178: FILE: drivers/hid/usbhid/hid-quirks.c:99:\n+\t{ USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_TYPE_COVER_3, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#179: FILE: drivers/hid/usbhid/hid-quirks.c:100:\n+\t{ USB_VENDOR_ID_MICROSOFT, USB_DEVICE_ID_MS_POWER_COVER, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#180: FILE: drivers/hid/usbhid/hid-quirks.c:101:\n+\t{ USB_VENDOR_ID_MIMO, USB_DEVICE_ID_MIMO_PLANKTON, HID_QUIRK_RESET_MIMO },\n\nWARNING:LONG_LINE: line over 80 characters\n#181: FILE: drivers/hid/usbhid/hid-quirks.c:102:\n+\t{ USB_VENDOR_ID_MSI, USB_DEVICE_ID_MSI_GT683R_LED_PANEL, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#182: FILE: drivers/hid/usbhid/hid-quirks.c:103:\n+\t{ USB_VENDOR_ID_NEXIO, USB_DEVICE_ID_NEXIO_MULTITOUCH_PTI0750, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#183: FILE: drivers/hid/usbhid/hid-quirks.c:104:\n+\t{ USB_VENDOR_ID_NOVATEK, USB_DEVICE_ID_NOVATEK_MOUSE, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#184: FILE: drivers/hid/usbhid/hid-quirks.c:105:\n+\t{ USB_VENDOR_ID_PENMOUNT, USB_DEVICE_ID_PENMOUNT_1610, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#185: FILE: drivers/hid/usbhid/hid-quirks.c:106:\n+\t{ USB_VENDOR_ID_PENMOUNT, USB_DEVICE_ID_PENMOUNT_1640, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#186: FILE: drivers/hid/usbhid/hid-quirks.c:107:\n+\t{ USB_VENDOR_ID_PIXART, USB_DEVICE_ID_PIXART_USB_OPTICAL_MOUSE, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#187: FILE: drivers/hid/usbhid/hid-quirks.c:108:\n+\t{ USB_VENDOR_ID_KYE, USB_DEVICE_ID_PIXART_USB_OPTICAL_MOUSE_ID2, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#188: FILE: drivers/hid/usbhid/hid-quirks.c:109:\n+\t{ USB_VENDOR_ID_PIXART, USB_DEVICE_ID_PIXART_OPTICAL_TOUCH_SCREEN, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#189: FILE: drivers/hid/usbhid/hid-quirks.c:110:\n+\t{ USB_VENDOR_ID_PIXART, USB_DEVICE_ID_PIXART_OPTICAL_TOUCH_SCREEN1, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#190: FILE: drivers/hid/usbhid/hid-quirks.c:111:\n+\t{ USB_VENDOR_ID_PIXART, USB_DEVICE_ID_PIXART_OPTICAL_TOUCH_SCREEN2, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#191: FILE: drivers/hid/usbhid/hid-quirks.c:112:\n+\t{ USB_VENDOR_ID_PRIMAX, USB_DEVICE_ID_PRIMAX_MOUSE_4D22, HID_QUIRK_ALWAYS_POLL },\n\nWARNING:LONG_LINE: line over 80 characters\n#192: FILE: drivers/hid/usbhid/hid-quirks.c:113:\n+\t{ USB_VENDOR_ID_PRODIGE, USB_DEVICE_ID_PRODIGE_CORDLESS, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#193: FILE: drivers/hid/usbhid/hid-quirks.c:114:\n+\t{ USB_VENDOR_ID_QUANTA, USB_DEVICE_ID_QUANTA_OPTICAL_TOUCH_3001, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#194: FILE: drivers/hid/usbhid/hid-quirks.c:115:\n+\t{ USB_VENDOR_ID_QUANTA, USB_DEVICE_ID_QUANTA_OPTICAL_TOUCH_3008, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#195: FILE: drivers/hid/usbhid/hid-quirks.c:116:\n+\t{ USB_VENDOR_ID_REALTEK, USB_DEVICE_ID_REALTEK_READER, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#196: FILE: drivers/hid/usbhid/hid-quirks.c:117:\n+\t{ USB_VENDOR_ID_SENNHEISER, USB_DEVICE_ID_SENNHEISER_BTD500USB, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#197: FILE: drivers/hid/usbhid/hid-quirks.c:118:\n+\t{ USB_VENDOR_ID_SIGMATEL, USB_DEVICE_ID_SIGMATEL_STMP3780, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#198: FILE: drivers/hid/usbhid/hid-quirks.c:119:\n+\t{ USB_VENDOR_ID_SIS_TOUCH, USB_DEVICE_ID_SIS9200_TOUCH, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#199: FILE: drivers/hid/usbhid/hid-quirks.c:120:\n+\t{ USB_VENDOR_ID_SIS_TOUCH, USB_DEVICE_ID_SIS817_TOUCH, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#200: FILE: drivers/hid/usbhid/hid-quirks.c:121:\n+\t{ USB_VENDOR_ID_SIS_TOUCH, USB_DEVICE_ID_SIS_TS, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#201: FILE: drivers/hid/usbhid/hid-quirks.c:122:\n+\t{ USB_VENDOR_ID_SIS_TOUCH, USB_DEVICE_ID_SIS1030_TOUCH, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#202: FILE: drivers/hid/usbhid/hid-quirks.c:123:\n+\t{ USB_VENDOR_ID_SUN, USB_DEVICE_ID_RARITAN_KVM_DONGLE, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#203: FILE: drivers/hid/usbhid/hid-quirks.c:124:\n+\t{ USB_VENDOR_ID_SYMBOL, USB_DEVICE_ID_SYMBOL_SCANNER_1, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#204: FILE: drivers/hid/usbhid/hid-quirks.c:125:\n+\t{ USB_VENDOR_ID_SYMBOL, USB_DEVICE_ID_SYMBOL_SCANNER_2, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#205: FILE: drivers/hid/usbhid/hid-quirks.c:126:\n+\t{ USB_VENDOR_ID_TPV, USB_DEVICE_ID_TPV_OPTICAL_TOUCHSCREEN_8882, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#206: FILE: drivers/hid/usbhid/hid-quirks.c:127:\n+\t{ USB_VENDOR_ID_TPV, USB_DEVICE_ID_TPV_OPTICAL_TOUCHSCREEN_8883, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#207: FILE: drivers/hid/usbhid/hid-quirks.c:128:\n+\t{ USB_VENDOR_ID_TURBOX, USB_DEVICE_ID_TURBOX_KEYBOARD, HID_QUIRK_NOGET },\n\nWARNING:LONG_LINE: line over 80 characters\n#208: FILE: drivers/hid/usbhid/hid-quirks.c:129:\n+\t{ USB_VENDOR_ID_UCLOGIC, USB_DEVICE_ID_UCLOGIC_TABLET_KNA5, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#209: FILE: drivers/hid/usbhid/hid-quirks.c:130:\n+\t{ USB_VENDOR_ID_UCLOGIC, USB_DEVICE_ID_UCLOGIC_TABLET_TWA60, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#210: FILE: drivers/hid/usbhid/hid-quirks.c:131:\n+\t{ USB_VENDOR_ID_WALTOP, USB_DEVICE_ID_WALTOP_MEDIA_TABLET_10_6_INCH, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#211: FILE: drivers/hid/usbhid/hid-quirks.c:132:\n+\t{ USB_VENDOR_ID_WALTOP, USB_DEVICE_ID_WALTOP_MEDIA_TABLET_14_1_INCH, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#212: FILE: drivers/hid/usbhid/hid-quirks.c:133:\n+\t{ USB_VENDOR_ID_WALTOP, USB_DEVICE_ID_WALTOP_SIRIUS_BATTERY_FREE_TABLET, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#213: FILE: drivers/hid/usbhid/hid-quirks.c:134:\n+\t{ USB_VENDOR_ID_WISEGROUP, USB_DEVICE_ID_QUAD_USB_JOYPAD, HID_QUIRK_NOGET | HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#215: FILE: drivers/hid/usbhid/hid-quirks.c:136:\n+\t{ USB_VENDOR_ID_WISEGROUP_LTD2, USB_DEVICE_ID_SMARTJOY_DUAL_PLUS, HID_QUIRK_NOGET | HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#217: FILE: drivers/hid/usbhid/hid-quirks.c:138:\n+\t{ USB_VENDOR_ID_PI_ENGINEERING, USB_DEVICE_ID_PI_ENGINEERING_VEC_USB_FOOTPEDAL, HID_QUIRK_HIDINPUT_FORCE },\n\nWARNING:LONG_LINE: line over 80 characters\n#219: FILE: drivers/hid/usbhid/hid-quirks.c:140:\n+\t{ USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_MULTI_TOUCH, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#220: FILE: drivers/hid/usbhid/hid-quirks.c:141:\n+\t{ USB_VENDOR_ID_CHICONY, USB_DEVICE_ID_CHICONY_WIRELESS, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#221: FILE: drivers/hid/usbhid/hid-quirks.c:142:\n+\t{ USB_VENDOR_ID_SIGMA_MICRO, USB_DEVICE_ID_SIGMA_MICRO_KEYBOARD, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#222: FILE: drivers/hid/usbhid/hid-quirks.c:143:\n+\t{ USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_MOUSEPEN_I608X, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#223: FILE: drivers/hid/usbhid/hid-quirks.c:144:\n+\t{ USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_MOUSEPEN_I608X_2, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#224: FILE: drivers/hid/usbhid/hid-quirks.c:145:\n+\t{ USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_EASYPEN_M610X, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#225: FILE: drivers/hid/usbhid/hid-quirks.c:146:\n+\t{ USB_VENDOR_ID_KYE, USB_DEVICE_ID_KYE_PENSKETCH_M912, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#226: FILE: drivers/hid/usbhid/hid-quirks.c:147:\n+\t{ USB_VENDOR_ID_NTRIG, USB_DEVICE_ID_NTRIG_DUOSENSE, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#227: FILE: drivers/hid/usbhid/hid-quirks.c:148:\n+\t{ USB_VENDOR_ID_SEMICO, USB_DEVICE_ID_SEMICO_USB_KEYKOARD, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#228: FILE: drivers/hid/usbhid/hid-quirks.c:149:\n+\t{ USB_VENDOR_ID_SYNAPTICS, USB_DEVICE_ID_SYNAPTICS_LTS1, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#229: FILE: drivers/hid/usbhid/hid-quirks.c:150:\n+\t{ USB_VENDOR_ID_SYNAPTICS, USB_DEVICE_ID_SYNAPTICS_LTS2, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#230: FILE: drivers/hid/usbhid/hid-quirks.c:151:\n+\t{ USB_VENDOR_ID_SYNAPTICS, USB_DEVICE_ID_SYNAPTICS_HD, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#231: FILE: drivers/hid/usbhid/hid-quirks.c:152:\n+\t{ USB_VENDOR_ID_SYNAPTICS, USB_DEVICE_ID_SYNAPTICS_QUAD_HD, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#232: FILE: drivers/hid/usbhid/hid-quirks.c:153:\n+\t{ USB_VENDOR_ID_SYNAPTICS, USB_DEVICE_ID_SYNAPTICS_TP_V103, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#233: FILE: drivers/hid/usbhid/hid-quirks.c:154:\n+\t{ USB_VENDOR_ID_HOLTEK_ALT, USB_DEVICE_ID_HOLTEK_ALT_KEYBOARD_A096, HID_QUIRK_NO_INIT_REPORTS },\n\nWARNING:LONG_LINE: line over 80 characters\n#234: FILE: drivers/hid/usbhid/hid-quirks.c:155:\n+\t{ USB_VENDOR_ID_MULTIPLE_1781, USB_DEVICE_ID_RAPHNET_4NES4SNES_OLD, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#235: FILE: drivers/hid/usbhid/hid-quirks.c:156:\n+\t{ USB_VENDOR_ID_DRACAL_RAPHNET, USB_DEVICE_ID_RAPHNET_2NES2SNES, HID_QUIRK_MULTI_INPUT },\n\nWARNING:LONG_LINE: line over 80 characters\n#236: FILE: drivers/hid/usbhid/hid-quirks.c:157:\n+\t{ USB_VENDOR_ID_DRACAL_RAPHNET, USB_DEVICE_ID_RAPHNET_4NES4SNES, HID_QUIRK_MULTI_INPUT },\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#265: FILE: drivers/hid/usbhid/hid-quirks.c:186:\n+static struct hid_blacklist *usbhid_exists_dquirk(const u16 idVendor,\n+\t\tconst u16 idProduct)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#272: FILE: drivers/hid/usbhid/hid-quirks.c:193:\n+\t\tif (q-\u003ehid_bl_item.idVendor \u003d\u003d idVendor \u0026\u0026\n+\t\t\t\tq-\u003ehid_bl_item.idProduct \u003d\u003d idProduct) {\n\nCHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"bl_entry\"\n#278: FILE: drivers/hid/usbhid/hid-quirks.c:199:\n+\tif (bl_entry !\u003d NULL)\n\nWARNING:LONG_LINE_STRING: line over 80 characters\n#279: FILE: drivers/hid/usbhid/hid-quirks.c:200:\n+\t\tdbg_hid(\"Found dynamic quirk 0x%x for USB HID vendor 0x%hx prod 0x%hx\\n\",\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#280: FILE: drivers/hid/usbhid/hid-quirks.c:201:\n+\t\tdbg_hid(\"Found dynamic quirk 0x%x for USB HID vendor 0x%hx prod 0x%hx\\n\",\n+\t\t\t\tbl_entry-\u003equirks, bl_entry-\u003eidVendor,\n\nCHECK:LINE_SPACING: Please don\u0027t use multiple blank lines\n#286: FILE: drivers/hid/usbhid/hid-quirks.c:207:\n+\n+\n\nCHECK:ALLOC_SIZEOF_STRUCT: Prefer kmalloc(sizeof(*q_new)...) over kmalloc(sizeof(struct quirks_list_struct)...)\n#311: FILE: drivers/hid/usbhid/hid-quirks.c:232:\n+\tq_new \u003d kmalloc(sizeof(struct quirks_list_struct), GFP_KERNEL);\n\nCHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027\n#324: FILE: drivers/hid/usbhid/hid-quirks.c:245:\n+\tlist_for_each_entry(q, \u0026dquirks_list, node) {\n+\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#326: FILE: drivers/hid/usbhid/hid-quirks.c:247:\n+\t\tif (q-\u003ehid_bl_item.idVendor \u003d\u003d idVendor \u0026\u0026\n+\t\t\t\tq-\u003ehid_bl_item.idProduct \u003d\u003d idProduct) {\n\nCHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027\n#327: FILE: drivers/hid/usbhid/hid-quirks.c:248:\n+\t\t\t\tq-\u003ehid_bl_item.idProduct \u003d\u003d idProduct) {\n+\n\nCHECK:BRACES: Blank lines aren\u0027t necessary before a close brace \u0027}\u0027\n#333: FILE: drivers/hid/usbhid/hid-quirks.c:254:\n+\n+\t\t}\n\nCHECK:BRACES: Blank lines aren\u0027t necessary before a close brace \u0027}\u0027\n#335: FILE: drivers/hid/usbhid/hid-quirks.c:256:\n+\n+\t}\n\nCHECK:BRACES: Blank lines aren\u0027t necessary before a close brace \u0027}\u0027\n#364: FILE: drivers/hid/usbhid/hid-quirks.c:285:\n+\n+}\n\nERROR:TRAILING_WHITESPACE: trailing whitespace\n#366: FILE: drivers/hid/usbhid/hid-quirks.c:287:\n+/** $\n\nCHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027\n#376: FILE: drivers/hid/usbhid/hid-quirks.c:297:\n+\tfor (; n \u003c MAX_USBHID_BOOT_QUIRKS \u0026\u0026 quirks_param[n]; n++) {\n+\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#378: FILE: drivers/hid/usbhid/hid-quirks.c:299:\n+\t\tm \u003d sscanf(quirks_param[n], \"0x%hx:0x%hx:0x%x\",\n+\t\t\t\t\u0026idVendor, \u0026idProduct, \u0026quirks);\n\nWARNING:LONG_LINE: line over 80 characters\n#381: FILE: drivers/hid/usbhid/hid-quirks.c:302:\n+\t\t\t\tusbhid_modify_dquirk(idVendor, idProduct, quirks) !\u003d 0) {\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#381: FILE: drivers/hid/usbhid/hid-quirks.c:302:\n+\t\tif (m !\u003d 3 ||\n+\t\t\t\tusbhid_modify_dquirk(idVendor, idProduct, quirks) !\u003d 0) {\n\nWARNING:PREFER_PR_LEVEL: Prefer [subsystem eg: netdev]_warn([subsystem]dev, ... then dev_warn(dev, ... then pr_warn(...  to printk(KERN_WARNING ...\n#382: FILE: drivers/hid/usbhid/hid-quirks.c:303:\n+\t\t\tprintk(KERN_WARNING\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#417: FILE: drivers/hid/usbhid/hid-quirks.c:338:\n+static const struct hid_blacklist *usbhid_exists_squirk(const u16 idVendor,\n+\t\tconst u16 idProduct)\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#424: FILE: drivers/hid/usbhid/hid-quirks.c:345:\n+\t\tif (hid_blacklist[n].idVendor \u003d\u003d idVendor \u0026\u0026\n+\t\t\t(hid_blacklist[n].idProduct \u003d\u003d (__u16) HID_ANY_ID ||\n\nCHECK:SPACING: No space is necessary after a cast\n#424: FILE: drivers/hid/usbhid/hid-quirks.c:345:\n+\t\t\t(hid_blacklist[n].idProduct \u003d\u003d (__u16) HID_ANY_ID ||\n\nCHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"bl_entry\"\n#428: FILE: drivers/hid/usbhid/hid-quirks.c:349:\n+\tif (bl_entry !\u003d NULL)\n\nWARNING:LONG_LINE_STRING: line over 80 characters\n#429: FILE: drivers/hid/usbhid/hid-quirks.c:350:\n+\t\tdbg_hid(\"Found squirk 0x%x for USB HID vendor 0x%hx prod 0x%hx\\n\",\n\nERROR:TRAILING_WHITESPACE: trailing whitespace\n#430: FILE: drivers/hid/usbhid/hid-quirks.c:351:\n+^I^I^I^Ibl_entry-\u003equirks, bl_entry-\u003eidVendor, $\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#430: FILE: drivers/hid/usbhid/hid-quirks.c:351:\n+\t\tdbg_hid(\"Found squirk 0x%x for USB HID vendor 0x%hx prod 0x%hx\\n\",\n+\t\t\t\tbl_entry-\u003equirks, bl_entry-\u003eidVendor, \n\nWARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (8, 24)\n#452: FILE: drivers/hid/usbhid/hid-quirks.c:373:\n+\tif (idVendor \u003d\u003d USB_VENDOR_ID_NCR \u0026\u0026\n[...]\n+\t\t\treturn HID_QUIRK_NO_INIT_REPORTS;\n\nCHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis\n#453: FILE: drivers/hid/usbhid/hid-quirks.c:374:\n+\tif (idVendor \u003d\u003d USB_VENDOR_ID_NCR \u0026\u0026\n+\t\t\tidProduct \u003e\u003d USB_DEVICE_ID_NCR_FIRST \u0026\u0026\n\nWARNING:EXPORT_SYMBOL: EXPORT_SYMBOL(foo); should immediately follow its function/variable\n#468: FILE: drivers/hid/usbhid/hid-quirks.c:389:\n+EXPORT_SYMBOL_GPL(usbhid_lookup_quirk);\n\nWARNING:SPACING: space prohibited between function name and open parenthesis \u0027(\u0027\n#469: FILE: drivers/hid/usbhid/hid-quirks.c:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:ExO)\n#469: FILE: drivers/hid/usbhid/hid-quirks.c:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)\n#469: FILE: drivers/hid/usbhid/hid-quirks.c:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n   ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)\n#469: FILE: drivers/hid/usbhid/hid-quirks.c:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n     ^\n\nERROR:SPACING: spaces required around that \u0027\u003e\u0027 (ctx:OxW)\n#469: FILE: drivers/hid/usbhid/hid-quirks.c:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n       ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#469: FILE: drivers/hid/usbhid/hid-quirks.c:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n                            ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#469: FILE: drivers/hid/usbhid/hid-quirks.c:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n                                      ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#469: FILE: drivers/hid/usbhid/hid-quirks.c:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n                                           ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#469: FILE: drivers/hid/usbhid/hid-quirks.c:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n                                                   ^\n\nWARNING:LONG_LINE: line over 80 characters\n#478: FILE: include/linux/hid.h:347:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n\nWARNING:SPACING: space prohibited between function name and open parenthesis \u0027(\u0027\n#478: FILE: include/linux/hid.h:347:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:ExO)\n#478: FILE: include/linux/hid.h:347:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)\n#478: FILE: include/linux/hid.h:347:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n   ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)\n#478: FILE: include/linux/hid.h:347:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n     ^\n\nERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:OxW)\n#478: FILE: include/linux/hid.h:347:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n       ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#478: FILE: include/linux/hid.h:347:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n                                ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#478: FILE: include/linux/hid.h:347:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n                                           ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#478: FILE: include/linux/hid.h:347:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n                                                  ^\n\nCHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxB)\n#478: FILE: include/linux/hid.h:347:\n+\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD   (63c536 UPSTREAM: regulator: vctrl: Avoid lockdep warning in enable/)\n                                                                                   ^\n\nERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:ExO)\n#486: FILE: include/linux/hid.h:370:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n ^\n\nERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)\n#486: FILE: include/linux/hid.h:370:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n   ^\n\nERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)\n#486: FILE: include/linux/hid.h:370:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n     ^\n\nERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:OxE)\n#486: FILE: include/linux/hid.h:370:\n+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n       ^\n\nWARNING:SPACING: space prohibited between function name and open parenthesis \u0027(\u0027\n#506: FILE: include/linux/hid.h:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n\nCHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:ExO)\n#506: FILE: include/linux/hid.h:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)\n#506: FILE: include/linux/hid.h:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n   ^\n\nCHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)\n#506: FILE: include/linux/hid.h:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n     ^\n\nERROR:SPACING: spaces required around that \u0027\u003e\u0027 (ctx:OxW)\n#506: FILE: include/linux/hid.h:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n       ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#506: FILE: include/linux/hid.h:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n                            ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#506: FILE: include/linux/hid.h:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n                                      ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#506: FILE: include/linux/hid.h:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n                                           ^\n\nERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)\n#506: FILE: include/linux/hid.h:390:\n+\u003e\u003e\u003e\u003e\u003e\u003e\u003e CHANGE (c32eb0 HACK: CHROMIUM: HID: usbhid: add quirk to reset MIMO)\n                                                   ^\n\nERROR:MISSING_SIGN_OFF: Missing Signed-off-by: line(s)\n\ntotal: 31 errors, 108 warnings, 39 checks, 456 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nNOTE: Whitespace errors detected.\n      You may wish to use scripts/cleanpatch or scripts/cleanfile\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "38c533c3_5fbeb8b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:GIT_COMMIT_ID: Please use git commit description style \u0027commit \u003c12+ chars of sha1\u003e (\"\u003ctitle line\u003e\")\u0027 - ie: \u0027commit 0123456789ab (\"commit description\")\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8f01af61_4a06c7ae",
+        "filename": "drivers/hid/usbhid/hid-core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:OPEN_ENDED_LINE: Lines should not end with a \u0027(\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4f5dc083_72e103d6",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fc8db135_00697f18",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "423f1dcc_8d67690e",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:SPDX_LICENSE_TAG: Missing or malformed SPDX-License-Identifier tag in line 1",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "99b7b890_34423672",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4988d608_882665c6",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cAvoid\u003e",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3b0d84a2_daa564e5",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6dae0c0a_17f47a4a",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:SPACING: space prohibited between function name and open parenthesis \u0027(\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b890c6db_6900ff49",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:ExO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e12445c3_2d990612",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "402ddf6c_34081341",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "deb0d726_55007e96",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:OxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e0514e43_e8020783",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxB)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7cb4a614_1531f41e",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:OxE)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b9808f60_e7bfc03a",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5cefbef6_443efb5b",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1a6334e3_f3142988",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:ExO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "da5ae4e0_b959656e",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cidVendor\u003e",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cfdd07c7_127746b5",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:CAMELCASE: Avoid CamelCase: \u003cidProduct\u003e",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "69fee082_6de4ded1",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "addb4bbb_99d52d3b",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9785e701_d9e101ce",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e33fcc85_9adf632e",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0b260b66_c2eec0fb",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "126d1db5_cb8d283d",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9192821e_69a97dfc",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2b544cc4_88ff6240",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "11640c86_23a2c102",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d34ffb0a_bb227900",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b4a35e45_4793947d",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "de4e5fb8_661e493a",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "adf757f4_cf76150d",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4b3c45c4_64379a8b",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "279ba956_11e8093e",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "be51b803_c59739d8",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d879a47e_5722e43b",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "287e9236_724a05b8",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a748e40a_64428a54",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4897f41c_cc132d4a",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7e376060_4731ab5d",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d591097f_10ae90a0",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3a064923_858b3500",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4fcc5e11_3f803af9",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e1905a28_6381f61b",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5fc783df_7f9a5596",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5f6df2c0_c2fb8ff4",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "42f47566_bee6b082",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "81c1edb4_31a414fc",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3c2c31a3_899fbf99",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "51d32f3c_40ae5618",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1ce35f02_83df151a",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "109a7362_1deff51e",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "44f9bac8_df6562dc",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a4e866ec_bffc6620",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "05a47fe5_67d390a9",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a1cd8e51_b5a04fa0",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0f2c6aec_89bcdc36",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3921ce70_1a5bd2b7",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "63c6afa5_0b94de23",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "988e15d2_a5692583",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "878c5271_6e937988",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fb588545_6233c595",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e604c3f9_aa9a92ca",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3f90008e_5e735745",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ce1341af_aff93188",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7683ac22_6b768ab0",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "50185257_6b951253",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0bcb648d_22ce871c",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "93ba966e_77e3625f",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aae53190_fa43c079",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b2ebd8c1_aff8b6b8",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f4d6e2e4_20895086",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "291377f7_66151a50",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b9c830b6_2b04c2e2",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1de39fca_21a00bc6",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c52a0244_8f6ef867",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cc3fd875_7d5c4ff8",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "52e71562_1dade990",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "317d3edf_646d87a1",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1656e6c7_5fe94dde",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cfe15b4f_c0fc534d",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4be32a8f_f347b00d",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f253eb87_3226b354",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d19c01fa_ea11d6ae",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "518b5083_38d291be",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e8c8a40b_9d1b06c0",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b7b3795b_f38ea84e",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a4baf5ce_c93d661f",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "584af750_b4d7cdf5",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9d19e5c1_9d97f1a2",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e10a5d2b_571b5e53",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cd07d3a6_ae5cdc0c",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d084bdfd_29900165",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cff0c304_8ccc83be",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1ccb5dac_f0cdf27a",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a3662999_a6c2385a",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2caff145_fa636a8a",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "565ac2a2_01e55fd3",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cd63abe4_feb333a3",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2cb4dc0a_9550daf6",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3e77993b_fe5b0bd8",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "329ff14a_3c1fe646",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6a144a55_36cd4b7c",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "562ffc67_2def912f",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4ec45cfc_560f9b1d",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "34d5f591_42d2e419",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3fb6e0ca_55f4f40e",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d54801e7_332372ea",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cf709b16_742f9342",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b1720e60_0fba2ba8",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "36eb3e6e_646e30cf",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1c66a3c0_d3af4691",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "322b5eb6_461079a0",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "58c3b6c3_4bb18f30",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "263a111a_6d503784",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7e7060cc_24933943",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e6dc4cbd_13fa95a7",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"bl_entry\"",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "95e33336_ec63e258",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_STRING: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b54e58d2_29bee682",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4513aba7_7f03e384",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:LINE_SPACING: Please don\u0027t use multiple blank lines",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "64bdd7c9_5ac3a0cc",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:ALLOC_SIZEOF_STRUCT: Prefer kmalloc(sizeof(*q_new)...) over kmalloc(sizeof(struct quirks_list_struct)...)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0663095a_b0fbe05d",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f6f2943c_3aad97f1",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ffa927fe_04769692",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "785464c4_7e29de6b",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Blank lines aren\u0027t necessary before a close brace \u0027}\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e1a0564b_f16d7a29",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Blank lines aren\u0027t necessary before a close brace \u0027}\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c3cf8a03_ec63f690",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Blank lines aren\u0027t necessary before a close brace \u0027}\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9cef123e_8c4fbd1d",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_WHITESPACE: trailing whitespace",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "706052f3_be459fda",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:BRACES: Blank lines aren\u0027t necessary after an open brace \u0027{\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f236ede4_a5232e6d",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "65a2b52e_dd38fbab",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d863f00a_a2310a6d",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "de26b4ef_9c761138",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:PREFER_PR_LEVEL: Prefer [subsystem eg: netdev]_warn([subsystem]dev, ... then dev_warn(dev, ... then pr_warn(...  to printk(KERN_WARNING ...",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c746c911_a26719b1",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b5f1200f_e57294cb",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "258d0163_47b669f4",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: No space is necessary after a cast",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cc63222a_3a9ef503",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:COMPARISON_TO_NULL: Comparison to NULL could be written \"bl_entry\"",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f7b96054_5b48d590",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE_STRING: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "03701bae_22e43093",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:TRAILING_WHITESPACE: trailing whitespace",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "53edfb80_fd3d60e5",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aaef2950_0ba2e896",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:SUSPECT_CODE_INDENT: suspect code indent for conditional statements (8, 24)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "12403134_2a52632c",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:PARENTHESIS_ALIGNMENT: Alignment should match open parenthesis",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ebc6e1e4_3ae111c0",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:EXPORT_SYMBOL: EXPORT_SYMBOL(foo); should immediately follow its function/variable",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4e99d6f7_5e9af187",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "54e51576_f905797c",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ce441274_65f92481",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3e5cdf17_ef09ca56",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003e\u0027 (ctx:OxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e0c05e21_b64b5aed",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:SPACING: space prohibited between function name and open parenthesis \u0027(\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9c6c9a05_2567f19b",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "91bbfbba_a2e1c919",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2e4aedda_9e84b512",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:ExO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "02c62b45_369214b6",
+        "filename": "drivers/hid/usbhid/hid-quirks.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0e1af2b5_40a50688",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d8864e86_af8d5cdb",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c2e78a17_95fa2871",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "950ee3da_ce5a7b14",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003c\u0027 (ctx:OxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "129f13ab_27e5bc01",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:ExO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e1ef8785_89924c41",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027/\u0027 (ctx:VxB)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d730c412_b66917c9",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b438c217_87311d18",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:SPACING: space prohibited between function name and open parenthesis \u0027(\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b563c63f_90c798a0",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003c\u003c\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "dd3f4304_10326d46",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4ac79f4e_b4a92192",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:ExO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c8bdcf97_9fa6b2ee",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u0027 (ctx:OxE)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a334cd87_bba3cea8",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d7e2efee_d58af7eb",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003d\u003d\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "802cf840_afde984a",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9885d576_bbab181d",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:OxO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c6ca30fd_cd9946dc",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "62aa0a51_d11febbc",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "WARNING:SPACING: space prohibited between function name and open parenthesis \u0027(\u0027",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e1d0f26f_2d56e746",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027\u003e\u0027 (ctx:OxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2530a6da_2ee0d17c",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "90f9266f_6f0adf34",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c90daf23_379aa52d",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "ERROR:SPACING: spaces required around that \u0027:\u0027 (ctx:VxW)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "16bba374_fd1e90d0",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T00:00:26Z",
+      "side": 1,
+      "message": "CHECK:SPACING: spaces preferred around that \u0027\u003e\u003e\u0027 (ctx:ExO)",
+      "revId": "75c961d35b30f8f5faea1550542b026981c5acb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
