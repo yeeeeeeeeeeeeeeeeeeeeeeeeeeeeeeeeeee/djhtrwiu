@@ -37,6 +37,25 @@
       "message": "WARNING:FROM_SIGN_OFF_MISMATCH: From:/Signed-off-by: email address mismatch: \u0027From: Yunfei Dong \u003cyunfei.dong@mediatek.corp-partner.google.com\u003e\u0027 !\u003d \u0027Signed-off-by: Yunfei Dong \u003cyunfei.dong@mediatek.com\u003e\u0027\n\ntotal: 0 errors, 1 warnings, 0 checks, 67 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
       "revId": "b97a0481a1aed060898fee493218e23a660e6380",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1f2d5a71_7b843c4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T03:04:22Z",
+      "side": 1,
+      "message": "[M]  drivers/net/wireless/realtek/rtw88/regd.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rx.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/wow.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822b.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822b_table.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822be.o\n  CHECK   drivers/net/wireless/realtek/rtw88/mac.c\n  CHECK   drivers/net/wireless/realtek/rtw88/efuse.c\n  CHECK   drivers/net/wireless/realtek/rtw88/ps.c\n  CHECK   drivers/net/wireless/realtek/rtw88/sec.c\n  CHECK   drivers/net/wireless/mac80211_hwsim.c\n  CHECK   drivers/net/wireless/realtek/rtw88/vndcmd.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822c.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822be.c\n  CHECK   drivers/net/wireless/realtek/rtw88/regd.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822c_table.o\n  CC [M]  drivers/net/wireless/realtek/rtw88/rtw8822ce.o\n  CHECK   drivers/net/wireless/realtek/rtw88/bf.c\n  CHECK   drivers/net/wireless/realtek/rtw88/phy.c\n  CC [M]  drivers/net/wireless/realtek/rtw88/pci.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822be.o\n  CHECK   drivers/net/wireless/realtek/rtw88/fw.c\n  CHECK   drivers/net/wireless/realtek/rtw88/wow.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822b_table.c\n  CHECK   drivers/net/wireless/realtek/rtw88/coex.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822ce.c\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822b.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822ce.o\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_core.o\n  CHECK   drivers/net/wireless/ralink/rt2x00/rt2800lib.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822b.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c_table.c\n  CHECK   drivers/net/wireless/realtek/rtw88/pci.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_pci.o\n  CHECK   drivers/net/wireless/realtek/rtw88/rtw8822c.c\n  LD [M]  drivers/net/wireless/realtek/rtw88/rtw88_8822c.o\n  AR      drivers/net/wireless/built-in.a\n  AR      drivers/net/built-in.a\n",
+      "revId": "b97a0481a1aed060898fee493218e23a660e6380",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
