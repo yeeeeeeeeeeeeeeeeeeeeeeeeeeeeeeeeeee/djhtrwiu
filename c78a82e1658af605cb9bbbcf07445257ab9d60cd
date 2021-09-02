@@ -37,6 +37,44 @@
       "message": "ERROR:NO_AUTHOR_SIGN_OFF: Missing Signed-off-by: line by nominal patch author \u0027Tinghan Shen \u003ctinghan.shen@mediatek.com\u003e\u0027",
       "revId": "c78a82e1658af605cb9bbbcf07445257ab9d60cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "623c51da_5d187704",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 61
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:41:10Z",
+      "side": 1,
+      "message": "Error: arch/arm64/boot/dts/mediatek/mt8195.dtsi:578.16-17 syntax error\nFATAL ERROR: Unable to parse input tree\nmake[2]: *** [scripts/Makefile.lib:326: arch/arm64/boot/dts/mediatek/mt8195-evb.dtb] Error 1\nmake[1]: *** [scripts/Makefile.build:497: arch/arm64/boot/dts/mediatek] Error 2\nmake: *** [Makefile:1363: dtbs] Error 2\nmake: *** Waiting for unfinished jobs....\n",
+      "revId": "c78a82e1658af605cb9bbbcf07445257ab9d60cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "25072bbc_8d89f23f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 61
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T04:41:10Z",
+      "side": 1,
+      "message": "#\n# configuration written to .config\n#\n  SYNC    include/config/auto.conf.cmd\n  DTC     arch/arm64/boot/dts/mediatek/mt8195-evb.dtb\n  CALL    scripts/atomic/check-atomics.sh\n  CALL    scripts/checksyscalls.sh\n",
+      "revId": "c78a82e1658af605cb9bbbcf07445257ab9d60cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
