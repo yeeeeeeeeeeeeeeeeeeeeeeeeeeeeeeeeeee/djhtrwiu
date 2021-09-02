@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e5d46201_b5b83cbf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:42:31Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters\n#46: FILE: arch/arm64/boot/dts/mediatek/mt8192-spherion-rev2.dts:11:\n+\tcompatible \u003d \"google,spherion-rev2\", \"google,spherion\", \"mediatek,mt8192\";\n\nWARNING:LONG_LINE: line over 80 characters\n#140: FILE: arch/arm64/boot/dts/mediatek/mt8192-spherion-rev3.dts:11:\n+\tcompatible \u003d \"google,spherion-rev3\", \"google,spherion\", \"mediatek,mt8192\";\n\ntotal: 0 errors, 2 warnings, 0 checks, 181 lines checked\n\nNOTE: For some of the reported defects, checkpatch may be able to\n      mechanically convert to the typical style using --fix or --fix-inplace.\n\nchange.patch has style problems, please review.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n\nNOTE: If any of the errors are false positives, please report\n      them to the maintainer, see CHECKPATCH in MAINTAINERS.\n",
+      "revId": "24e0e92e2e37d3a8d65f4871558c604f1362e206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "88a880a7_c4b002f7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev2.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:42:31Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "24e0e92e2e37d3a8d65f4871558c604f1362e206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_checkpatch",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "42dd523e_65bca95d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8192-spherion-rev3.dts",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T01:42:31Z",
+      "side": 1,
+      "message": "WARNING:LONG_LINE: line over 80 characters",
+      "revId": "24e0e92e2e37d3a8d65f4871558c604f1362e206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
