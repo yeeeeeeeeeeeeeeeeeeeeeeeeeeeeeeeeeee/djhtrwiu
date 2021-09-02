@@ -18,6 +18,44 @@
       "message": "total: 0 errors, 0 warnings, 0 checks, 8 lines checked\n\nchange.patch has no obvious style problems and is ready for submission.\n\nNOTE: Ignored message types: COMMIT_LOG_LONG_LINE FILE_PATH_CHANGES GERRIT_CHANGE_ID UNKNOWN_COMMIT_ID\n",
       "revId": "6fd77c677dd7ba00ee72b361b4162e8c95941c1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f8db15e2_f7e3cc2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T05:52:09Z",
+      "side": 1,
+      "message": "/usr/bin/ld: scripts/dtc/dtc-parser.tab.o:(.bss+0x10): multiple definition of `yylloc\u0027; scripts/dtc/dtc-lexer.lex.o:(.bss+0x0): first defined here\ncollect2: error: ld returned 1 exit status\nmake[2]: *** [scripts/Makefile.host:99: scripts/dtc/dtc] Error 1\nmake[1]: *** [scripts/Makefile.build:544: scripts/dtc] Error 2\nmake[1]: *** Waiting for unfinished jobs....\nmake: *** [Makefile:1071: scripts] Error 2\n",
+      "revId": "6fd77c677dd7ba00ee72b361b4162e8c95941c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9cfc422a_b47e56f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-09-02T05:52:09Z",
+      "side": 1,
+      "message": "  HOSTCC  scripts/basic/fixdep\n  HOSTCC  scripts/kconfig/conf.o\n  YACC    scripts/kconfig/zconf.tab.c\n  LEX     scripts/kconfig/zconf.lex.c\n  HOSTCC  scripts/kconfig/zconf.tab.o\n  HOSTLD  scripts/kconfig/conf\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\n  WRAP    arch/arm64/include/generated/uapi/asm/errno.h\n  WRAP    arch/arm64/include/generated/uapi/asm/ioctl.h\n  WRAP    arch/arm64/include/generated/uapi/asm/ioctls.h\n  WRAP    arch/arm64/include/generated/uapi/asm/ipcbuf.h\n  WRAP    arch/arm64/include/generated/uapi/asm/kvm_para.h\n  WRAP    arch/arm64/include/generated/uapi/asm/mman.h\n  WRAP    arch/arm64/include/generated/uapi/asm/msgbuf.h\n  WRAP    arch/arm64/include/generated/uapi/asm/poll.h\n  WRAP    arch/arm64/include/generated/uapi/asm/resource.h\n  WRAP    arch/arm64/include/generated/uapi/asm/sembuf.h\n  UPD     include/generated/uapi/linux/version.h\n  WRAP    arch/arm64/include/generated/uapi/asm/shmbuf.h\n  WRAP    arch/arm64/include/generated/uapi/asm/socket.h\n  WRAP    arch/arm64/include/generated/uapi/asm/sockios.h\n  WRAP    arch/arm64/include/generated/uapi/asm/swab.h\n  WRAP    arch/arm64/include/generated/uapi/asm/termbits.h\n  WRAP    arch/arm64/include/generated/uapi/asm/termios.h\n  WRAP    arch/arm64/include/generated/uapi/asm/types.h\n  UPD     include/config/kernel.release\n  WRAP    arch/arm64/include/generated/asm/bugs.h\n  WRAP    arch/arm64/include/generated/asm/delay.h\n  WRAP    arch/arm64/include/generated/asm/div64.h\n  WRAP    arch/arm64/include/generated/asm/dma.h\n  WRAP    arch/arm64/include/generated/asm/dma-contiguous.h\n  WRAP    arch/arm64/include/generated/asm/early_ioremap.h\n  WRAP    arch/arm64/include/generated/asm/emergency-restart.h\n  WRAP    arch/arm64/include/generated/asm/hw_irq.h\n  WRAP    arch/arm64/include/generated/asm/irq_regs.h\n  WRAP    arch/arm64/include/generated/asm/kdebug.h\n  WRAP    arch/arm64/include/generated/asm/kmap_types.h\n  WRAP    arch/arm64/include/generated/asm/local.h\n  UPD     include/generated/utsrelease.h\n  WRAP    arch/arm64/include/generated/asm/local64.h\n  WRAP    arch/arm64/include/generated/asm/mcs_spinlock.h\n  WRAP    arch/arm64/include/generated/asm/mm-arch-hooks.h\n  WRAP    arch/arm64/include/generated/asm/msi.h\n  WRAP    arch/arm64/include/generated/asm/preempt.h\n  WRAP    arch/arm64/include/generated/asm/qrwlock.h\n  WRAP    arch/arm64/include/generated/asm/qspinlock.h\n  WRAP    arch/arm64/include/generated/asm/rwsem.h\n  WRAP    arch/arm64/include/generated/asm/segment.h\n  WRAP    arch/arm64/include/generated/asm/serial.h\n  WRAP    arch/arm64/include/generated/asm/set_memory.h\n  WRAP    arch/arm64/include/generated/asm/sizes.h\n  WRAP    arch/arm64/include/generated/asm/switch_to.h\n  WRAP    arch/arm64/include/generated/asm/trace_clock.h\n  WRAP    arch/arm64/include/generated/asm/unaligned.h\n  WRAP    arch/arm64/include/generated/asm/user.h\n  WRAP    arch/arm64/include/generated/asm/vga.h\n  WRAP    arch/arm64/include/generated/asm/xor.h\n  HOSTCC  scripts/dtc/dtc.o\n  HOSTCC  scripts/bin2c\n  HOSTCC  scripts/kallsyms\n  CHECK   scripts/mod/empty.c\n  HOSTCC  scripts/selinux/genheaders/genheaders\n  HOSTCC  scripts/mod/mk_elfconfig\n  HOSTCC  scripts/conmakehash\n  CC      scripts/mod/empty.o\n  HOSTCC  scripts/recordmcount\n  HOSTCC  scripts/sortextable\n  CC      scripts/mod/devicetable-offsets.s\n  HOSTCC  scripts/selinux/mdp/mdp\n  HOSTCC  scripts/asn1_compiler\n  HOSTCC  scripts/extract-cert\n  HOSTCC  scripts/dtc/flattree.o\n  MKELF   scripts/mod/elfconfig.h\n  UPD     scripts/mod/devicetable-offsets.h\n  HOSTCC  scripts/mod/modpost.o\n  HOSTCC  scripts/mod/sumversion.o\n  CC      kernel/bounds.s\n  HOSTCC  scripts/dtc/fstree.o\n  UPD     include/generated/timeconst.h\n  HOSTCC  scripts/dtc/data.o\n  HOSTCC  scripts/dtc/livetree.o\n  HOSTCC  scripts/dtc/treesource.o\n  HOSTCC  scripts/dtc/srcpos.o\n  UPD     include/generated/bounds.h\n  HOSTCC  scripts/dtc/checks.o\n  CC      arch/arm64/kernel/asm-offsets.s\n  HOSTCC  scripts/dtc/util.o\n  LEX     scripts/dtc/dtc-lexer.lex.c\n  YACC    scripts/dtc/dtc-parser.tab.h\n  YACC    scripts/dtc/dtc-parser.tab.c\n  HOSTCC  scripts/mod/file2alias.o\n  HOSTCC  scripts/dtc/dtc-lexer.lex.o\n  HOSTCC  scripts/dtc/dtc-parser.tab.o\n  UPD     include/generated/asm-offsets.h\n  CALL    scripts/checksyscalls.sh\n  LDS     arch/arm64/kernel/vdso/vdso.lds\n  VDSOA   arch/arm64/kernel/vdso/gettimeofday.o\n  VDSOA   arch/arm64/kernel/vdso/note.o\n  VDSOA   arch/arm64/kernel/vdso/sigreturn.o\n  VDSOL   arch/arm64/kernel/vdso/vdso.so.dbg\n  VDSOSYM include/generated/vdso-offsets.h\n  HOSTLD  scripts/dtc/dtc\n  HOSTLD  scripts/mod/modpost\n",
+      "revId": "6fd77c677dd7ba00ee72b361b4162e8c95941c1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
