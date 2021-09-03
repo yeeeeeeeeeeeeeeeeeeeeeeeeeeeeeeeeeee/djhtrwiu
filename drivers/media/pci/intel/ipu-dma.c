@@ -13,7 +13,6 @@
 #include <linux/scatterlist.h>
 #include <linux/version.h>
 #include <linux/vmalloc.h>
-#include <linux/dma-map-ops.h>
 
 #include "ipu-dma.h"
 #include "ipu-bus.h"
