@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23045448_1d772538",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-09-03T05:15:28Z",
+      "side": 1,
+      "message": "add \nMODULE_ALIAS(\"platform:adl_max98360a_rt5682\");",
+      "revId": "2eed425f0d200f5a23b99900ceafec034d56d883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99511611_a6ab8dae",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1108451
+      },
+      "writtenOn": "2021-09-03T05:15:28Z",
+      "side": 1,
+      "message": "Hi Malik,\n  Enter a new line above.",
+      "revId": "2eed425f0d200f5a23b99900ceafec034d56d883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
