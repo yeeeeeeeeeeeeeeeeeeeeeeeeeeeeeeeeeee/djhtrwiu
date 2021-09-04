@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfa3183_005bed94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302987
+      },
+      "writtenOn": "2021-09-04T05:10:54Z",
+      "side": 1,
+      "message": "Recently located \u003clocal\u003e vdosys_USB on my desktop computer inside System.Automation.Management.dll \nCurrently, the unstable condition of my Homegroup is not connected. The most recent network which the Homegroup enlisted is: 3188203111-PC \n\n\nI have no idea what I\u0027m doing really. I follow Scheme.org and read through the .git to keep up with my definitions. \n\nLet me know what or if there is anything the group needs for me to shift or compose?\n\nAnd.... This is awkward... :/\n\nChris",
+      "revId": "7f169094788acbc3362e2a1fb60494aeb125ec33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
