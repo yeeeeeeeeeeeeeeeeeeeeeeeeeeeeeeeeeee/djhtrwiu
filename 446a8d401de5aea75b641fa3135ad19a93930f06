@@ -140,6 +140,24 @@
       "parentUuid": "590fef3e_ea6fb197",
       "revId": "446a8d401de5aea75b641fa3135ad19a93930f06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77205863_3cda78a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178051
+      },
+      "writtenOn": "2021-09-06T08:42:43Z",
+      "side": 1,
+      "message": "I have tried these three commits on my dut. Just fill in a 360a tplg file and it will work.",
+      "parentUuid": "5450e578_06d80d0d",
+      "revId": "446a8d401de5aea75b641fa3135ad19a93930f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
