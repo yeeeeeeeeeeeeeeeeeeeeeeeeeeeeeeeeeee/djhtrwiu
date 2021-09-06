@@ -100,6 +100,8 @@ struct mdw_device {
 	struct device *dev;
 	struct miscdevice *misc_dev;
 
+	bool inited;
+
 	uint64_t vlm_start;
 	uint32_t vlm_size;
 
@@ -177,6 +179,9 @@ struct mdw_cmd {
 	struct mutex mtx;
 	struct list_head u_item;
 
+	struct timespec64 start_ts;
+	struct timespec64 end_ts;
+
 	struct mdw_fpriv *mpriv;
 	int (*complete)(struct mdw_cmd *c, int ret);
 
@@ -200,6 +205,8 @@ struct mdw_dev_func {
 	uint32_t (*get_info)(struct mdw_device *mdev, enum mdw_info_type type);
 };
 
+#define mdw_exception(format, args...)
+
 void mdw_ap_set_func(struct mdw_device *mdev);
 void mdw_rv_set_func(struct mdw_device *mdev);
 
@@ -212,19 +219,22 @@ int mdw_util_ioctl(struct mdw_fpriv *mpriv, void *data);
 void mdw_cmd_mpriv_release(struct mdw_fpriv *mpriv);
 void mdw_mem_mpriv_release(struct mdw_fpriv *mpriv);
 
+void mdw_mem_all_print(struct mdw_fpriv *mpriv);
+
 struct mdw_mem *mdw_mem_get(struct mdw_fpriv *mpriv, int handle);
 struct mdw_mem *mdw_mem_alloc(struct mdw_fpriv *mpriv, uint32_t size,
 	uint32_t align, uint64_t flags, enum mdw_mem_type type);
 int mdw_mem_free(struct mdw_fpriv *mpriv, struct mdw_mem *m);
 int mdw_mem_map(struct mdw_fpriv *mpriv, struct mdw_mem *m);
 int mdw_mem_unmap(struct mdw_fpriv *mpriv, struct mdw_mem *m);
+int mdw_mem_flush(struct mdw_fpriv *mpriv, struct mdw_mem *m);
+int mdw_mem_invalidate(struct mdw_fpriv *mpriv, struct mdw_mem *m);
 
 int mdw_sysfs_init(struct mdw_device *mdev);
 void mdw_sysfs_deinit(struct mdw_device *mdev);
 
 int mdw_dbg_init(struct apusys_core_info *info);
 void mdw_dbg_deinit(void);
-void mdw_dbg_aee(char *name);
 
 int mdw_dev_init(struct mdw_device *mdev);
 void mdw_dev_deinit(struct mdw_device *mdev);

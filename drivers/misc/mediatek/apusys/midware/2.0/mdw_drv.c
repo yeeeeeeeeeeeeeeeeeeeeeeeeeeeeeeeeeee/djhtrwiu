@@ -24,19 +24,19 @@ static void mdw_drv_priv_delete(struct kref *ref)
 	struct mdw_fpriv *mpriv =
 			container_of(ref, struct mdw_fpriv, ref);
 
-	mdw_drv_debug("mpriv(%p) free\n", mpriv);
+	mdw_drv_debug("mpriv(%llx) free\n", (uint64_t) mpriv);
 	kfree(mpriv);
 }
 
 static void mdw_drv_priv_get(struct mdw_fpriv *mpriv)
 {
-	mdw_flw_debug("mpriv(%p) ref(%u)\n", mpriv, kref_read(&mpriv->ref));
+	mdw_flw_debug("mpriv(%llx) ref(%u)\n", (uint64_t) mpriv, kref_read(&mpriv->ref));
 	kref_get(&mpriv->ref);
 }
 
 static void mdw_drv_priv_put(struct mdw_fpriv *mpriv)
 {
-	mdw_flw_debug("mpriv(%p) ref(%u)\n", mpriv, kref_read(&mpriv->ref));
+	mdw_flw_debug("mpriv(%llx) ref(%u)\n", (uint64_t) mpriv, kref_read(&mpriv->ref));
 	kref_put(&mpriv->ref, mdw_drv_priv_delete);
 }
 
@@ -45,8 +45,15 @@ static int mdw_drv_open(struct inode *inode, struct file *filp)
 	struct mdw_fpriv *mpriv = NULL;
 	int ret = 0;
 
-	if (!mdw_dev)
+	if (!mdw_dev) {
+		pr_info("apusys/mdw: apu mdw no dev\n");
 		return -ENODEV;
+	}
+
+	if (mdw_dev->inited == false) {
+		mdw_drv_warn("apu mdw dev not init");
+		return -EBUSY;
+	}
 
 	mpriv = kzalloc(sizeof(*mpriv), GFP_KERNEL);
 	if (!mpriv)
@@ -70,7 +77,7 @@ static int mdw_drv_open(struct inode *inode, struct file *filp)
 	mpriv->get = mdw_drv_priv_get;
 	mpriv->put = mdw_drv_priv_put;
 	kref_init(&mpriv->ref);
-	mdw_flw_debug("mpriv(%p)\n", mpriv);
+	mdw_flw_debug("mpriv(0x%llx)\n", mpriv);
 
 out:
 	return ret;
@@ -81,7 +88,7 @@ static int mdw_drv_close(struct inode *inode, struct file *filp)
 	struct mdw_fpriv *mpriv = NULL;
 
 	mpriv = filp->private_data;
-	mdw_flw_debug("mpriv(%p)\n", mpriv);
+	mdw_flw_debug("mpriv(%llx)\n", (uint64_t) mpriv);
 	mutex_lock(&mpriv->mtx);
 	mdw_cmd_mpriv_release(mpriv);
 	mdw_mem_mpriv_release(mpriv);
@@ -131,14 +138,9 @@ static int mdw_platform_probe(struct platform_device *pdev)
 	mdw_dev = mdev;
 	platform_set_drvdata(pdev, mdev);
 
-	/* init mdw device */
-	ret = mdw_dev_init(mdev);
-	if (ret)
-		goto delete_mdw_dev;
-
 	ret = mdw_mem_init(mdev);
 	if (ret)
-		goto deinit_mdev;
+		goto delete_mdw_dev;
 
 	ret = mdw_sysfs_init(mdev);
 	if (ret)
@@ -146,14 +148,19 @@ static int mdw_platform_probe(struct platform_device *pdev)
 
 	mdw_dbg_init(g_info);
 
+	ret = mdw_dev_init(mdev);
+	if (ret)
+		goto deinit_dbg;
+
 	pr_info("%s done\n", __func__);
 
 	goto out;
 
+deinit_dbg:
+	mdw_dbg_deinit();
+	mdw_sysfs_deinit(mdev);
 deinit_mem:
 	mdw_mem_deinit(mdev);
-deinit_mdev:
-	mdw_dev_deinit(mdev);
 delete_mdw_dev:
 	kfree(mdev);
 	mdw_dev = NULL;
@@ -166,10 +173,10 @@ static int mdw_platform_remove(struct platform_device *pdev)
 	struct mdw_device *mdev = platform_get_drvdata(pdev);
 
 	mdev->dev_funcs->sw_deinit(mdev);
+	mdw_dev_deinit(mdev);
 	mdw_dbg_deinit();
 	mdw_sysfs_deinit(mdev);
 	mdw_mem_deinit(mdev);
-	mdw_dev_deinit(mdev);
 	kfree(mdev);
 	mdw_dev = NULL;
 	pr_info("%s done\n", __func__);
@@ -221,14 +228,9 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 	mdw_dev = mdev;
 	dev_set_drvdata(dev, mdev);
 
-	/* init mdw device */
-	ret = mdw_dev_init(mdev);
-	if (ret)
-		goto delete_mdw_dev;
-
 	ret = mdw_mem_init(mdev);
 	if (ret)
-		goto deinit_mdev;
+		goto delete_mdw_dev;
 
 	ret = mdw_sysfs_init(mdev);
 	if (ret)
@@ -236,14 +238,19 @@ static int mdw_rpmsg_probe(struct rpmsg_device *rpdev)
 
 	mdw_dbg_init(g_info);
 
+	ret = mdw_dev_init(mdev);
+	if (ret)
+		goto deinit_dbg;
+
 	pr_info("%s done\n", __func__);
 
 	goto out;
 
+deinit_dbg:
+	mdw_dbg_deinit();
+	mdw_sysfs_deinit(mdev);
 deinit_mem:
 	mdw_mem_deinit(mdev);
-deinit_mdev:
-	mdw_dev_deinit(mdev);
 delete_mdw_dev:
 	kfree(mdev);
 	mdw_dev = NULL;
@@ -256,10 +263,10 @@ static void mdw_rpmsg_remove(struct rpmsg_device *rpdev)
 	struct mdw_device *mdev = dev_get_drvdata(&rpdev->dev);
 
 	mdev->dev_funcs->sw_deinit(mdev);
+	mdw_dev_deinit(mdev);
 	mdw_dbg_deinit();
 	mdw_sysfs_deinit(mdev);
 	mdw_mem_deinit(mdev);
-	mdw_dev_deinit(mdev);
 	kfree(mdev);
 	mdw_dev = NULL;
 	pr_info("%s done\n", __func__);

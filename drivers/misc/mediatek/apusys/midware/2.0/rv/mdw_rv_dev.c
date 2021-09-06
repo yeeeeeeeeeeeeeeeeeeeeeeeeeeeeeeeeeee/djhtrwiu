@@ -5,6 +5,7 @@
 
 #include <linux/rpmsg.h>
 #include "mdw_cmn.h"
+#include "mdw_trace.h"
 #include "mdw_rv.h"
 #include "mdw_rv_msg.h"
 #include "mdw_rv_tag.h"
@@ -51,18 +52,36 @@ static struct mdw_ipi_msg_sync *mdw_rv_dev_get_msg(struct mdw_rv_dev *mrdev, uin
 static int mdw_rv_dev_send_msg(struct mdw_rv_dev *mrdev, struct mdw_ipi_msg_sync *s_msg)
 {
 	int ret = 0;
+	uint32_t cnt = 50, i = 0;
 
 	s_msg->msg.sync_id = (uint64_t)s_msg;
 	mdw_drv_debug("sync id(0x%llx)\n", s_msg->msg.sync_id);
 
+	/* insert to msg list */
 	mutex_lock(&mrdev->msg_mtx);
 	list_add_tail(&s_msg->ud_item, &mrdev->s_list);
 	mutex_unlock(&mrdev->msg_mtx);
 
-	/* send */
+	/* send & retry */
+	for (i = 0; i < cnt; i++) {
+		mdw_trace_begin("%s ipi", __func__);
 	ret = rpmsg_send(mrdev->ept, &s_msg->msg, sizeof(s_msg->msg));
+		mdw_trace_end("%s ipi", __func__);
+
+		/* send busy, retry */
+		if (ret == -EBUSY) {
+			if (!(i % 5))
+				mdw_drv_info("re-send ipi(%u/%u)\n", i, cnt);
+			msleep(20);
+			continue;
+		}
+
+		break;
+	}
+
 	if (ret) {
-		mdw_drv_err("send msg(0x%llx) fail\n", s_msg->msg.sync_id);
+		mdw_drv_err("send ipi msg(0x%llx) fail(%d)\n",
+			s_msg->msg.sync_id, ret);
 		mutex_lock(&mrdev->msg_mtx);
 		list_del(&s_msg->ud_item);
 		mutex_unlock(&mrdev->msg_mtx);
@@ -129,17 +148,29 @@ static void mdw_rv_ipi_cmplt_cmd(struct mdw_ipi_msg_sync *s_msg)
 	int ret = 0;
 	struct mdw_rv_cmd *rc =
 		container_of(s_msg, struct mdw_rv_cmd, s_msg);
+	struct mdw_cmd *c = rc->c;
 
 	switch (s_msg->msg.ret) {
 	case MDW_IPI_MSG_STATUS_BUSY:
 		ret = -EBUSY;
 		break;
+
 	case MDW_IPI_MSG_STATUS_ERR:
 		ret = -EREMOTEIO;
 		break;
+
+	case MDW_IPI_MSG_STATUS_TIMEOUT:
+		ret = -ETIME;
+		break;
+
 	default:
 		break;
 	}
+
+	if (ret)
+		mdw_drv_err("cmd(%p/0x%llx) ret(%d/0x%llx) time(%llu) pid(%d/%d)\n",
+			c->mpriv, c->kid, ret, c->einfos->c.sc_rets,
+			c->einfos->c.total_us, c->pid, c->tgid);
 
 	mdw_rv_dev_trace(rc, true);
 	mdw_rv_cmd_done(rc, ret);
@@ -174,93 +205,26 @@ int mdw_rv_dev_run_cmd(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 	struct mdw_rv_dev *mrdev = (struct mdw_rv_dev *)mpriv->mdev->dev_specific;
 	struct mdw_rv_cmd *rc = NULL;
 	int ret = 0;
+	uint64_t kid = c->kid, uid = c->uid;
+
+	mdw_trace_begin("%s|cmd(0x%llx/0x%llx)", __func__, kid, uid);
 
 	rc = mdw_rv_cmd_create(mpriv, c);
-	if (!rc)
-		return -EINVAL;
+	if (!rc) {
+		ret = -EINVAL;
+		goto out;
+	}
 
 	mdw_drv_debug("run rc(0%llx)\n", (uint64_t)rc);
 	mutex_lock(&mrdev->mtx);
-	if (atomic_read(&mrdev->clock_flag))
-		list_add_tail(&rc->d_item, &mrdev->c_list);
-	else {
 		ret = mdw_rv_dev_send_cmd(mrdev, rc);
 		if (ret)
 			mdw_rv_cmd_delete(rc);
-	}
 	mutex_unlock(&mrdev->mtx);
-
-	return ret;
-}
-
-int mdw_rv_dev_lock(struct mdw_rv_dev *mrdev)
-{
-	int ret = 0;
-
-	mutex_lock(&mrdev->mtx);
-	/* check flag */
-	if (atomic_read(&mrdev->clock_flag)) {
-		mdw_drv_err("md_msg lock twice\n");
-		ret = -EINVAL;
-		goto out;
-	}
-
-	/* check msg list empty */
-	mutex_lock(&mrdev->msg_mtx);
-	if (!list_empty_careful(&mrdev->s_list))
-		ret = -EBUSY;
-	else
-		atomic_set(&mrdev->clock_flag, 1);
-	mutex_unlock(&mrdev->msg_mtx);
 
 out:
-	mutex_unlock(&mrdev->mtx);
+	mdw_trace_end("%s|cmd(0x%llx/0x%llx)", __func__, kid, uid);
 	return ret;
-}
-
-int mdw_rv_dev_unlock(struct mdw_rv_dev *mrdev)
-{
-	int ret = 0;
-
-	mutex_lock(&mrdev->mtx);
-	/* check flag */
-	if (!atomic_read(&mrdev->clock_flag)) {
-		mdw_drv_err("md msg unlock twice\n");
-		ret = -EINVAL;
-		goto out;
-	}
-
-	atomic_set(&mrdev->clock_flag, 0);
-	schedule_work(&(mrdev->c_wk));
-
-out:
-	mutex_unlock(&mrdev->mtx);
-	return ret;
-}
-
-static void mdw_rv_dev_unlock_func(struct work_struct *wk)
-{
-	struct mdw_rv_cmd *rc = NULL;
-	struct mdw_rv_dev *mrdev = container_of(wk, struct mdw_rv_dev, c_wk);
-	struct list_head *tmp = NULL, *list_ptr = NULL;
-
-	mutex_lock(&mrdev->mtx);
-
-	if (atomic_read(&mrdev->clock_flag))
-		goto out;
-
-	list_for_each_safe(list_ptr, tmp, &mrdev->c_list) {
-		rc = list_entry(list_ptr, struct mdw_rv_cmd, d_item);
-
-		mdw_flw_debug("re-trigger cmd(0x%llx)\n", rc->c->kid);
-		if (mdw_rv_dev_send_cmd(mrdev, rc))
-			mdw_drv_err("send cmd(0x%llx) fail\n", rc->c->kid);
-		else
-			list_del(&rc->d_item);
-	}
-
-out:
-	mutex_unlock(&mrdev->mtx);
 }
 
 static int mdw_rv_callback(struct rpmsg_device *rpdev, void *data,
@@ -274,7 +238,7 @@ static int mdw_rv_callback(struct rpmsg_device *rpdev, void *data,
 
 	s_msg = mdw_rv_dev_get_msg(mrdev, msg->sync_id);
 	if (!s_msg) {
-		mdw_drv_err("get msg fail(0x%llx)\n", msg->sync_id);
+		mdw_exception("get msg fail(0x%llx)", msg->sync_id);
 	} else {
 		memcpy(&s_msg->msg, msg, sizeof(*msg));
 		mutex_lock(&mrdev->msg_mtx);
@@ -407,6 +371,23 @@ out:
 	return ret;
 }
 
+static void mdw_rv_dev_init_func(struct work_struct *wk)
+{
+	struct mdw_rv_dev *mrdev = container_of(wk, struct mdw_rv_dev, init_wk);
+	struct mdw_device *mdev = mrdev->mdev;
+	int ret = 0;
+
+	ret = mdw_rv_dev_handshake(mrdev);
+	if (ret) {
+		mdw_drv_err("handshake fail(%d)\n", ret);
+		return;
+	}
+
+	memcpy(mdev->dev_mask, mrdev->dev_mask, sizeof(mrdev->dev_mask));
+	mdev->inited = true;
+	mdw_drv_info("late init done\n");
+}
+
 int mdw_rv_dev_init(struct mdw_device *mdev)
 {
 	struct rpmsg_channel_info chinfo = {};
@@ -441,22 +422,13 @@ int mdw_rv_dev_init(struct mdw_device *mdev)
 	/* init up dev */
 	mutex_init(&mrdev->msg_mtx);
 	mutex_init(&mrdev->mtx);
-	atomic_set(&mrdev->clock_flag, 0);
 	INIT_LIST_HEAD(&mrdev->s_list);
-	INIT_LIST_HEAD(&mrdev->c_list);
-	INIT_WORK(&(mrdev->c_wk), &mdw_rv_dev_unlock_func);
+	INIT_WORK(&mrdev->init_wk, &mdw_rv_dev_init_func);
 
-	ret = mdw_rv_dev_handshake(mrdev);
-	if (ret) {
-		mdw_drv_err("handshake fail(%d)\n", ret);
-		goto destroy_ept;
-	}
+	schedule_work(&mrdev->init_wk);
 
-	memcpy(mdev->dev_mask, mrdev->dev_mask, sizeof(mrdev->dev_mask));
 	goto out;
 
-destroy_ept:
-	rpmsg_destroy_ept(mrdev->ept);
 free_mrdev:
 	kvfree(mrdev);
 	mdev->dev_specific = NULL;

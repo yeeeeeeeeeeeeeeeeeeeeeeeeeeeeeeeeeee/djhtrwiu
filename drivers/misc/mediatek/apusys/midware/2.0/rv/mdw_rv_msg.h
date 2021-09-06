@@ -26,6 +26,7 @@ enum {
 	MDW_IPI_MSG_STATUS_OK,
 	MDW_IPI_MSG_STATUS_BUSY,
 	MDW_IPI_MSG_STATUS_ERR,
+	MDW_IPI_MSG_STATUS_TIMEOUT,
 };
 
 struct mdw_ipi_ucmd {
@@ -39,7 +40,6 @@ struct mdw_ipi_apu_cmd {
 	uint64_t start_ts_ns; // cmd time
 	uint64_t iova;
 	uint32_t size;
-	uint32_t status;
 };
 
 struct mdw_ipi_handshake {
