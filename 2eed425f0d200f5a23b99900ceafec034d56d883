@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34404ac6_384fb489",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1178051
+      },
+      "writtenOn": "2021-09-06T08:43:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23045448_1d772538",
+      "revId": "2eed425f0d200f5a23b99900ceafec034d56d883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99511611_a6ab8dae",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-09-03T05:15:28Z",
       "side": 1,
       "message": "Hi Malik,\n  Enter a new line above.",
+      "revId": "2eed425f0d200f5a23b99900ceafec034d56d883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7215381e_d29d930a",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1178051
+      },
+      "writtenOn": "2021-09-06T08:43:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99511611_a6ab8dae",
       "revId": "2eed425f0d200f5a23b99900ceafec034d56d883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
