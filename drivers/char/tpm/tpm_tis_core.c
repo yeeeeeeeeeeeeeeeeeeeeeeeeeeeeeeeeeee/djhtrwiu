@@ -946,7 +946,7 @@ static struct attribute *tpm_tis_attrs[] = {
 	NULL,
 };
 
-static const struct attribute_group tpm_tis_group = {
+const struct attribute_group tpm_tis_group = {
 	.attrs = tpm_tis_attrs,
 };
 
@@ -1033,9 +1033,6 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
 	dev_info(dev, "%s TPM (device-id 0x%X, rev-id %d)\n",
 		 (chip->flags & TPM_CHIP_FLAG_TPM2) ? "2.0" : "1.2",
 		 vendor >> 16, rid);
-
-	/* Expose the DID_VID information to userspace */
-	chip->groups[chip->groups_cnt++] = &tpm_tis_group;
 
 	probe = probe_itpm(chip);
 	if (probe < 0) {
