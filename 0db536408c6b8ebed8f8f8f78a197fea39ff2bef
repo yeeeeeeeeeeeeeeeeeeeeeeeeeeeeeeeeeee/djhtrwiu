@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d578be_a6c186b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-07T18:16:24Z",
+      "side": 1,
+      "message": "I have no objection here as long as everyone agrees with the SKU ID provisioning in the b/198548221.\n",
+      "revId": "0db536408c6b8ebed8f8f8f78a197fea39ff2bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
