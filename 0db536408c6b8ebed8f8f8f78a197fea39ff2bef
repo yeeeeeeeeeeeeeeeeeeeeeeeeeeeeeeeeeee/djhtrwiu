@@ -33,6 +33,24 @@
       "message": "Hi Bob\nJulius suggests that we set the GPIO of panel ID as tristate check, so we may also need to change skuid.",
       "revId": "0db536408c6b8ebed8f8f8f78a197fea39ff2bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9446fe86_7ae06a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-08T13:36:01Z",
+      "side": 1,
+      "message": "OK, holding off in sending this in then.",
+      "parentUuid": "4c2b04fd_4a8e0ced",
+      "revId": "0db536408c6b8ebed8f8f8f78a197fea39ff2bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
