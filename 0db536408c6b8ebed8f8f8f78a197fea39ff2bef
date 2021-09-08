@@ -16,6 +16,23 @@
       "message": "I have no objection here as long as everyone agrees with the SKU ID provisioning in the b/198548221.\n",
       "revId": "0db536408c6b8ebed8f8f8f78a197fea39ff2bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c2b04fd_4a8e0ced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2021-09-08T13:26:13Z",
+      "side": 1,
+      "message": "Hi Bob\nJulius suggests that we set the GPIO of panel ID as tristate check, so we may also need to change skuid.",
+      "revId": "0db536408c6b8ebed8f8f8f78a197fea39ff2bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
