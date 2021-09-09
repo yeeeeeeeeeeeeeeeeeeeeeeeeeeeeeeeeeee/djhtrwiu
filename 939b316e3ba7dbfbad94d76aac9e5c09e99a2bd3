@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09697f17_e601fd90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-09T07:31:03Z",
+      "side": 1,
+      "message": "please update \"TEST\" with the device you test against",
+      "revId": "939b316e3ba7dbfbad94d76aac9e5c09e99a2bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3bba05_cdbbcd20",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-09T07:31:03Z",
+      "side": 1,
+      "message": "rename to \"adl_mx98360a_rt5682\"",
+      "revId": "939b316e3ba7dbfbad94d76aac9e5c09e99a2bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88ef2fe_b5113908",
+        "filename": "sound/soc/intel/boards/sof_rt5682.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-09T07:31:03Z",
+      "side": 1,
+      "message": "remove this line",
+      "revId": "939b316e3ba7dbfbad94d76aac9e5c09e99a2bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d4ad04_e3c3ec91",
+        "filename": "sound/soc/intel/common/soc-acpi-intel-adl-match.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-09-09T07:31:03Z",
+      "side": 1,
+      "message": "rename to \"adl_mx98360a_rt5682\"",
+      "revId": "939b316e3ba7dbfbad94d76aac9e5c09e99a2bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
