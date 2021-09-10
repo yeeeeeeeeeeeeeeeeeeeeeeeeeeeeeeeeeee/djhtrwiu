@@ -215,7 +215,7 @@ static struct sg_table *mdw_dmabuf_map_dma(struct dma_buf_attachment *attach,
 {
 	struct mdw_mem_dma_attachment *a = attach->priv;
 	struct sg_table *table = NULL;
-	int attr = attach->dma_map_attrs;
+	int attr = 0; //attach->dma_map_attrs;
 	int ret = 0;
 
 	table = a->sgt;
@@ -236,7 +236,7 @@ static void mdw_dmabuf_unmap_dma(struct dma_buf_attachment *attach,
 				    enum dma_data_direction dir)
 {
 	struct mdw_mem_dma_attachment *a = attach->priv;
-	int attr = attach->dma_map_attrs;
+	int attr = 0; //attach->dma_map_attrs;
 
 	if (a->uncached)
 		attr |= DMA_ATTR_SKIP_CPU_SYNC;
