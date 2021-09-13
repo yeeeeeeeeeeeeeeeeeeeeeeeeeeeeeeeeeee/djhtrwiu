@@ -5,6 +5,10 @@
  */
 
 #include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
+#include <linux/pm_domain.h>
+#include <linux/ktime.h>
+#include <linux/iommu.h>
 #include "mtk-mdp3-cmdq.h"
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
@@ -27,6 +31,27 @@ struct mdp_path {
 	const struct v4l2_rect	*composes[IMG_MAX_HW_OUTPUTS];
 	struct v4l2_rect	bounds[IMG_MAX_HW_OUTPUTS];
 };
+
+static u32 dump_iova = 0;
+static u32 dump_w = 0;
+static u32 dump_h = 0;
+#define _DUMP_BUFF(st, sz) \
+do \
+{ \
+    uint8_t *_stva = (uint8_t *)st; \
+    uint8_t *_edva = (uint8_t *)(_stva+sz); \
+    while(_stva < _edva) { \
+        mdp_dbg(0, "[0x%x] [%02x][%02x][%02x][%02x][%02x][%02x][%02x][%02x] [%02x][%02x][%02x][%02x][%02x][%02x][%02x][%02x] \n", \
+            dump_iova, \
+            *(_stva+0), *(_stva+1), *(_stva+2), *(_stva+3), \
+            *(_stva+4), *(_stva+5), *(_stva+6), *(_stva+7), \
+            *(_stva+8), *(_stva+9), *(_stva+10), *(_stva+11),   \
+            *(_stva+12), *(_stva+13), *(_stva+14), *(_stva+15)); \
+        _stva+=16; \
+    } \
+}while(0)
+#define CMDQ_GET_TIME_US    (ktime_get_boottime_ns()/1000)
+
 
 #define has_op(ctx, op) \
 	((ctx)->comp->ops && (ctx)->comp->ops->op)
@@ -722,6 +747,7 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 	const struct img_config *config = path->config;
 	struct mdp_comp_ctx *ctx;
 	int index, count, ret;
+	const struct mdp_rdma_data *rdma;
 
 	/* Config path frame */
 	/* Reset components */
@@ -747,6 +773,13 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 		if (ret)
 			return ret;
 	}
+
+	ctx = &path->comps[0];
+	rdma = &ctx->param->rdma;
+	dump_iova = (rdma->ufo_dec_y) ? rdma->ufo_dec_y : rdma->iova[0];
+	dump_w = ctx->input->buffer.format.width;
+	dump_h = ctx->input->buffer.format.height;
+
 
 	/* Config path sub-frames */
 	for (count = 0; count < config->num_subfrms; count++) {
@@ -868,8 +901,21 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 {
 	struct mdp_cmdq_cb_param *cb_param;
 	struct mdp_dev *mdp;
+
 	struct device *dev;
 	int i;
+
+	struct mdp_m2m_ctx *ctx;
+	struct vb2_v4l2_buffer *src_vb;
+	void *va;
+	uint32_t yDataSize;
+	uint32_t yHeaderSize;
+	uintptr_t yDataAddr;
+	uintptr_t yHeaderAddr;
+	unsigned long data_frame;
+
+	struct iommu_domain *domain;
+
 
 	if (!data.data) {
 		pr_info("%s:no callback data\n", __func__);
@@ -881,6 +927,33 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	dev = &mdp->pdev->dev;
 
 	cb_param->finalize = (atomic_dec_and_test(&mdp->cmdq_count));
+
+	if(cb_param->finalize) {
+		domain = iommu_get_domain_for_dev(&cb_param->mdp->pdev->dev);
+		if (!domain) {
+			pr_err("Could not get iommu domain");
+		}
+
+		ctx = (struct mdp_m2m_ctx *)cb_param->mdp_ctx;
+		src_vb = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
+
+		va = vb2_plane_vaddr(&src_vb->vb2_buf, 0);
+
+
+		//dst_vb = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);
+		//va_dst = vb2_plane_vaddr(&dst_vb->vb2_buf, 0);
+		//pa = iommu_iova_to_phys(domain, ctx->iova);
+
+		yDataSize = (((dump_w + 63) >> 6) << 6) * (((dump_h + 63) >> 6) << 6);
+		yHeaderSize = yDataSize >> 6;
+		yDataAddr = (((uintptr_t)(va) + yHeaderSize + 4095) >> 12) << 12;
+		yHeaderAddr = yDataAddr - yHeaderSize;
+
+		//_DUMP_BUFF(yHeaderAddr, 16);
+		data_frame = *((unsigned long*)((unsigned long)yHeaderAddr));
+		pr_info("MDP now time: %lld data : 0x%lx\n", CMDQ_GET_TIME_US, data_frame);
+		_DUMP_BUFF(ctx->va_dst, 16);
+	}
 
 	if (cb_param->finalize && cb_param->mdp_ctx)
 		mdp_m2m_job_finish(cb_param->mdp_ctx);

@@ -36,6 +36,7 @@ struct mdp_m2m_ctx {
 	struct mdp_vpu_ctx		vpu;
 	struct work_struct		work;
 	u32				frame_count[MDP_M2M_MAX];
+	void* 			va_dst;
 
 	struct mdp_frameparam		curr_param;
 	/* synchronization protect for mdp m2m context */
