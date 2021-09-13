@@ -30,6 +30,7 @@ struct mdp_m2m_ctx {
 	struct mdp_vpu_ctx		vpu;
 	struct work_struct		work;
 	u32				frame_count;
+	void* 			va_dst;
 
 	struct mdp_frameparam		curr_param;
 };

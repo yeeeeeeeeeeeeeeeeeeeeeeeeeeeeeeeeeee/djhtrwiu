@@ -5,6 +5,7 @@
  */
 
 #include <linux/platform_device.h>
+#include <linux/iommu.h>
 #include <media/v4l2-ioctl.h>
 #include <media/v4l2-event.h>
 #include <media/videobuf2-dma-contig.h>
@@ -91,6 +92,7 @@ static void mdp_m2m_process_done(void *priv, int vb_state)
 	ctx->curr_param.frame_no = ctx->frame_count++;
 }
 
+#define CMDQ_GET_TIME_US    (ktime_to_ns(ktime_get())/1000)
 static void mdp_m2m_worker(struct work_struct *work)
 {
 	struct mdp_m2m_ctx *ctx = container_of(work, struct mdp_m2m_ctx, work);
@@ -101,6 +103,17 @@ static void mdp_m2m_worker(struct work_struct *work)
 	struct mdp_framechange_param cur_frame = {0};
 	enum vb2_buffer_state vb_state = VB2_BUF_STATE_ERROR;
 	int ret;
+	uint32_t yDataSize;
+	uint32_t yHeaderSize;
+	uintptr_t yDataAddr;
+	uintptr_t yHeaderAddr;
+	unsigned long data_frame;
+	void *va;
+	u32 time;
+	struct iommu_domain *domain;
+	phys_addr_t pa;
+
+	time = CMDQ_GET_TIME_US;
 
 	if (mdp_m2m_ctx_is_state_set(ctx, MDP_M2M_CTX_ERROR)) {
 		dev_err(&ctx->mdp_dev->pdev->dev,
@@ -135,6 +148,27 @@ static void mdp_m2m_worker(struct work_struct *work)
 	if (param.frame_change)
 		dev_info(&ctx->mdp_dev->pdev->dev,
 			 "MDP Scenario: %d\n", param.type);
+
+	domain = iommu_get_domain_for_dev(&ctx->mdp_dev->pdev->dev);
+	if (!domain) {
+		pr_err("Could not get iommu domain");
+	}
+
+	va = vb2_plane_vaddr(&src_vb->vb2_buf, 0);
+
+	yDataSize = ((((frame->format.fmt.pix_mp.width) + 63) >> 6) << 6) *
+		((((frame->format.fmt.pix_mp.height) + 63) >> 6) << 6);
+	yHeaderSize = yDataSize >> 6;
+	yDataAddr = (((uintptr_t)(va) + yHeaderSize + 4095) >> 12) << 12;
+	yHeaderAddr = yDataAddr - yHeaderSize;
+
+
+	pa = iommu_iova_to_phys(domain, param.inputs[0].buffer.iova[0]);
+	data_frame = *((unsigned long*)((unsigned long)yHeaderAddr));
+	pr_info("MDP start time: %lld data : 0x%lx, pa:0x%x\n", time, data_frame, pa);
+
+	va = vb2_plane_vaddr(&dst_vb->vb2_buf, 0);
+	ctx->va_dst = va;
 
 	dst_vb->vb2_buf.timestamp = src_vb->vb2_buf.timestamp;
 	param.timestamp = src_vb->vb2_buf.timestamp;
