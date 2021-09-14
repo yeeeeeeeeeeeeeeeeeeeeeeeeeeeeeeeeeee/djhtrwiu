@@ -51,6 +51,24 @@
       "parentUuid": "4c2b04fd_4a8e0ced",
       "revId": "0db536408c6b8ebed8f8f8f78a197fea39ff2bef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a85469_0e716ffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2021-09-14T17:29:07Z",
+      "side": 1,
+      "message": "There was a meeting of the minds here.  Marking resolved.",
+      "parentUuid": "9446fe86_7ae06a71",
+      "revId": "0db536408c6b8ebed8f8f8f78a197fea39ff2bef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
