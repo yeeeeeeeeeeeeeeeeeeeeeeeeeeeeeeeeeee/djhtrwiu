@@ -302,6 +302,13 @@
 			compatible = "restricted-dma-pool";
 			reg = <0 0xC0000000 0 0x4000000>;
 		};
+
+		vpu_reserve_memory: vpu_reserve_memory {
+			compatible = "mediatek,vpu_reserve_memory";
+			size = <0 0x1400000>; //20 MB
+			alignment = <0 0x10000>;
+			reg = <0 0x53000000 0 0x1400000>;
+		};
 	};
 };
 
@@ -319,6 +326,14 @@
 &apusys_power {
 	vvpu-supply = <&mt6359_vproc1_buck_reg>;
 	vmdla-supply = <&mt6359_vproc2_buck_reg>;
+};
+
+&vpu_core0 {
+	memory-region = <&vpu_reserve_memory>;
+};
+
+&vpu_core1 {
+	memory-region = <&vpu_reserve_memory>;
 };
 
 &dpi0 {
