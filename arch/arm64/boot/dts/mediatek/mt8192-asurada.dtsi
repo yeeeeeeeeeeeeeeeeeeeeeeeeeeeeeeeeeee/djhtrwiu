@@ -302,6 +302,13 @@
 			compatible = "restricted-dma-pool";
 			reg = <0 0xC0000000 0 0x4000000>;
 		};
+
+		vpu_reserve_memory: vpu_reserve_memory {
+			compatible = "mediatek,vpu_reserve_memory";
+			size = <0 0x1400000>; //20 MB
+			alignment = <0 0x10000>;
+			reg = <0 0x53000000 0 0x1400000>;
+		};
 	};
 };
 
@@ -600,6 +607,14 @@
 
 &mt6359_vrf12_ldo_reg {
 	regulator-always-on;
+};
+
+&vpu_core0 {
+	memory-region = <&vpu_reserve_memory>;
+};
+
+&vpu_core1 {
+	memory-region = <&vpu_reserve_memory>;
 };
 
 &apusys_power {
