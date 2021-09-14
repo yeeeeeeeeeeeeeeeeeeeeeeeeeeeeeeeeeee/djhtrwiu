@@ -436,6 +436,14 @@ static int apu_config_setup(struct mtk_apu *apu)
 		goto out;
 	}
 
+#if IS_ENABLED(CONFIG_MTK_APU_VPU)
+	ret = vpu_set_init_info(apu);
+	if (ret) {
+		dev_err(apu->dev, "apu vpu config init failed\n");
+		goto out;
+	}
+#endif
+
 	ret = sw_logger_config_init(apu);
 	if (ret) {
 		dev_err(dev, "sw logger config init failed\n");
@@ -453,6 +461,9 @@ out:
 static void apu_config_remove(struct mtk_apu *apu)
 {
 	sw_logger_config_remove(apu);
+#if IS_ENABLED(CONFIG_MTK_APU_VPU)
+	vpu_init_info_remove(apu);
+#endif
 	apu_ipi_config_remove(apu);
 	dma_free_coherent(apu->dev, CONFIG_SIZE,
 			  apu->conf_buf, apu->conf_da);

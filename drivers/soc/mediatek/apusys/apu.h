@@ -272,5 +272,10 @@ int apu_coredump_init(struct mtk_apu *apu);
 void apu_coredump_remove(struct mtk_apu *apu);
 #endif
 
+#if IS_ENABLED(CONFIG_MTK_APU_VPU)
+int vpu_set_init_info(struct mtk_apu *apu);
+int vpu_init_info_remove(struct mtk_apu *apu);
+#endif
+
 extern const struct mtk_apu_platdata mt8192_platdata;
 #endif /* APU_H */

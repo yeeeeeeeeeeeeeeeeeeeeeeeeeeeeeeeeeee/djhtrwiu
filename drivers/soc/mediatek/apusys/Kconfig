@@ -30,4 +30,11 @@ config MTK_APU_DEBUG
 	  Say yes here to enalbe debug on APUSYS.
 	  Disable it if you don't need them.
 
+config MTK_APU_VPU
+	tristate "VPU Hardware in MediaTek APUSYS"
+	help
+	  Support image processing using VPU hardware in APUSYS.
+	  In order to use the driver, the MediaTek AI
+	  Processing Unit Subsystem (APUSYS) shall be enabled.
+
 endif # MTK_APUSYS
