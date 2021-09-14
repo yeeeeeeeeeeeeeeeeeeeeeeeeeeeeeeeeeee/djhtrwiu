@@ -13,6 +13,15 @@
 #include "mtk_vcodec_dec_hw.h"
 #include "mtk_vcodec_dec_pm.h"
 #include "mtk_vcodec_util.h"
+#include <linux/ktime.h>
+
+unsigned long mtk_vdec_get_time(void)
+{
+	ktime_t start_time;
+
+	start_time = ktime_get();
+	return ktime_to_ns(start_time) / 1000;
+}
 
 int mtk_vcodec_init_dec_pm(struct platform_device *pdev,
 	struct mtk_vcodec_pm *pm)

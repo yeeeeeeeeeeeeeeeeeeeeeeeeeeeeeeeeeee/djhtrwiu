@@ -241,6 +241,27 @@ struct vdec_pic_info {
 	unsigned int reserved;
 };
 
+struct vdec_time {
+	unsigned long time0[1000];
+	unsigned long time1[1000];
+	unsigned long time2[1000];
+	unsigned long time3[1000];
+	int time_count;
+};
+
+struct vdec_single_time {
+	unsigned long time0;
+	unsigned long time1;
+	unsigned long time2;
+	unsigned long time3;
+	unsigned long time4;
+	int time0_count;
+	int time1_count;
+	int time2_count;
+	int time3_count;
+	int time4_count;
+};
+
 /**
  * struct mtk_vcodec_ctx - Context (instance) private data.
  *
@@ -352,6 +373,24 @@ struct mtk_vcodec_ctx {
 	atomic_t dec_active_cnt;
 	__u32 vdec_racing_info[68];
 	struct mutex dec_racing_info_mutex;
+	unsigned long time[1000];
+	unsigned long data[1000];
+	int data_count;
+	int time_count;
+	unsigned long output_time[1000];
+	int output_time_count;
+
+	struct vdec_time core_time;
+	struct vdec_time lat_time;
+
+	unsigned long allocate_buffer_time;
+
+	struct vdec_single_time first_pic_time;
+	int first_pic_time_count;
+
+	unsigned long start_time;
+	unsigned long start_time_2;
+	unsigned long end_time;
 };
 
 enum mtk_chip {
@@ -557,6 +596,8 @@ struct mtk_vcodec_dev {
 
 	int vdec_inter_in_scp;
 	DECLARE_BITMAP(hardware_bitmap, MTK_VDEC_HW_MAX);
+
+	struct iommu_domain *vdec_domain;
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)

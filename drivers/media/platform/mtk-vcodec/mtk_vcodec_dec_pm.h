@@ -17,5 +17,6 @@ void mtk_vcodec_dec_enable_hardware(struct mtk_vcodec_ctx *ctx,
 	int comp_idx);
 void mtk_vcodec_dec_disable_hardware(struct mtk_vcodec_ctx *ctx,
 	int comp_idx);
+unsigned long mtk_vdec_get_time(void);
 
 #endif /* _MTK_VCODEC_DEC_PM_H_ */
