@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29bfb4ca_4f391503",
+        "filename": "net/bluetooth/hci_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-15T14:31:29Z",
+      "side": 1,
+      "message": "same as in chromeos-5.10: Duplicates code in line 1735+",
+      "revId": "fad4fbe429330e56169e44a5d86064a28b84a1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
