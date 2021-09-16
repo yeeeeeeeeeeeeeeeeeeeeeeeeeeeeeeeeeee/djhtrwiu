@@ -16,6 +16,23 @@
       "message": "dedede-cq is broken hard. See b/200060732. Retries won\u0027t help until that problem has been fixed.\n\n",
       "revId": "fbcbf4044b700cd7bc43da1ed8d90bf2c2a39235",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94db04fa_b60bdd2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-16T23:20:44Z",
+      "side": 1,
+      "message": "CQ+2 ... rinse ... repeat",
+      "revId": "fbcbf4044b700cd7bc43da1ed8d90bf2c2a39235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
