@@ -528,11 +528,9 @@ static int boe_panel_unprepare(struct drm_panel *panel)
 
 	if (!boe->desc->discharge_on_disable) {
 		ret = boe_panel_enter_sleep_mode(boe);
-		if (ret < 0) {
+		if (ret < 0)
 			dev_err(panel->dev, "failed to set panel off: %d\n",
 				ret);
-			return ret;
-		}
 	}
 
 	boe->prepared = false;
