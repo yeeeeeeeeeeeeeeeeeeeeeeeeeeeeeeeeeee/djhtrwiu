@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eebeccb_3776a7c5",
+        "filename": "drivers/gpu/drm/msm/dp/dp_link.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-09-17T23:01:32Z",
+      "side": 1,
+      "message": "I really wanted to remove this whole check (since it\u0027s all pointless) but that feels like it should happen in a different change along with other similar ones. Maybe can squeeze that in too before upstreaming?",
+      "range": {
+        "startLine": 1189,
+        "startChar": 0,
+        "endLine": 1192,
+        "endChar": 2
+      },
+      "revId": "c29a4de0f637df708fd9876f5af710a03ff1c988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
