@@ -1186,7 +1186,7 @@ struct dp_link *dp_link_get(struct device *dev, struct drm_dp_aux *aux)
 	struct dp_link_private *link;
 	struct dp_link *dp_link;
 
-	if (!dev || !aux) {
+	if (!dev) {
 		DRM_ERROR("invalid input\n");
 		return ERR_PTR(-EINVAL);
 	}

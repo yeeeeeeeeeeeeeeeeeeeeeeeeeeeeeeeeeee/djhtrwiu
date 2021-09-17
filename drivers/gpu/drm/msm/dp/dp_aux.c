@@ -391,11 +391,6 @@ void dp_aux_isr(struct drm_dp_aux *dp_aux)
 	u32 isr;
 	struct dp_aux_private *aux;
 
-	if (!dp_aux) {
-		DRM_ERROR("invalid input\n");
-		return;
-	}
-
 	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
 
 	isr = dp_catalog_aux_get_irq(aux->catalog);
@@ -433,11 +428,6 @@ void dp_aux_init(struct drm_dp_aux *dp_aux)
 {
 	struct dp_aux_private *aux;
 	int ret;
-
-	if (!dp_aux) {
-		DRM_ERROR("invalid input\n");
-		return;
-	}
 
 	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
 
@@ -489,9 +479,6 @@ struct drm_dp_aux *dp_aux_get(struct device *dev, struct dp_catalog *catalog)
 void dp_aux_put(struct drm_dp_aux *dp_aux)
 {
 	struct dp_aux_private *aux;
-
-	if (!dp_aux)
-		return;
 
 	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
 

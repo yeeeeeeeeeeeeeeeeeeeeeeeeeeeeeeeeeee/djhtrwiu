@@ -807,7 +807,6 @@ static int dp_init_sub_modules(struct dp_display_private *dp)
 	if (IS_ERR(dp->aux)) {
 		rc = PTR_ERR(dp->aux);
 		DRM_ERROR("failed to initialize aux, rc = %d\n", rc);
-		dp->aux = NULL;
 		goto error;
 	}
 
