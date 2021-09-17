@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d9761b_b3380e0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-09-17T22:19:26Z",
+      "side": 1,
+      "message": "Reviewers: If this patch is not wanted/needed, please add CR-2.",
+      "revId": "15eb006b7fe5c971335fa2d8f257355c1ed08ce2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
