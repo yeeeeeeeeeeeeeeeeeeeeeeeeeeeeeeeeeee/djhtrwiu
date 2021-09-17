@@ -21,6 +21,7 @@ enum msm_dp_aux_err {
 
 struct dp_aux_private {
 	struct device *dev;
+	struct drm_device *drm_dev;
 	struct dp_catalog *catalog;
 
 	struct mutex mutex;
@@ -420,9 +421,18 @@ void dp_aux_reconfig(struct drm_dp_aux *dp_aux)
 	dp_catalog_aux_reset(aux->catalog);
 }
 
+void dp_aux_bind(struct drm_dp_aux *dp_aux, struct drm_device *drm_dev)
+{
+	struct dp_aux_private *aux;
+
+	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
+	aux->drm_dev = drm_dev;
+}
+
 void dp_aux_init(struct drm_dp_aux *dp_aux)
 {
 	struct dp_aux_private *aux;
+	int ret;
 
 	if (!dp_aux) {
 		DRM_ERROR("invalid input\n");
@@ -433,6 +443,13 @@ void dp_aux_init(struct drm_dp_aux *dp_aux)
 
 	dp_catalog_aux_enable(aux->catalog, true);
 	aux->retry_cnt = 0;
+	aux->dp_aux.drm_dev = aux->drm_dev;
+	aux->dp_aux.name = "dpu_dp_aux";
+	aux->dp_aux.dev = aux->dev;
+	aux->dp_aux.transfer = dp_aux_transfer;
+	ret = drm_dp_aux_register(&aux->dp_aux);
+	if (ret)
+		DRM_ERROR("failed to register drm aux: %d\n", ret);
 }
 
 void dp_aux_deinit(struct drm_dp_aux *dp_aux)
@@ -441,37 +458,8 @@ void dp_aux_deinit(struct drm_dp_aux *dp_aux)
 
 	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
 
-	dp_catalog_aux_enable(aux->catalog, false);
-}
-
-int dp_aux_register(struct drm_dp_aux *dp_aux)
-{
-	struct dp_aux_private *aux;
-	int ret;
-
-	if (!dp_aux) {
-		DRM_ERROR("invalid input\n");
-		return -EINVAL;
-	}
-
-	aux = container_of(dp_aux, struct dp_aux_private, dp_aux);
-
-	aux->dp_aux.name = "dpu_dp_aux";
-	aux->dp_aux.dev = aux->dev;
-	aux->dp_aux.transfer = dp_aux_transfer;
-	ret = drm_dp_aux_register(&aux->dp_aux);
-	if (ret) {
-		DRM_ERROR("%s: failed to register drm aux: %d\n", __func__,
-				ret);
-		return ret;
-	}
-
-	return 0;
-}
-
-void dp_aux_unregister(struct drm_dp_aux *dp_aux)
-{
 	drm_dp_aux_unregister(dp_aux);
+	dp_catalog_aux_enable(aux->catalog, false);
 }
 
 struct drm_dp_aux *dp_aux_get(struct device *dev, struct dp_catalog *catalog)

@@ -222,12 +222,7 @@ static int dp_display_bind(struct device *dev, struct device *master,
 		goto end;
 	}
 
-	dp->aux->drm_dev = drm;
-	rc = dp_aux_register(dp->aux);
-	if (rc) {
-		DRM_ERROR("DRM DP AUX register failed\n");
-		goto end;
-	}
+	dp_aux_bind(dp->aux, drm);
 
 	rc = dp_power_client_init(dp->power);
 	if (rc) {
@@ -258,7 +253,6 @@ static void dp_display_unbind(struct device *dev, struct device *master,
 	}
 
 	dp_power_client_deinit(dp->power);
-	dp_aux_unregister(dp->aux);
 	priv->dp = NULL;
 }
 
