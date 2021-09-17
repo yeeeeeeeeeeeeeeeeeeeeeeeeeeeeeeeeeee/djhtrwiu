@@ -16,6 +16,23 @@
       "message": "Dheeraj, please do V+1 once the CL is verified.",
       "revId": "a3650891201168eacb2dad3fa3bba075a4abcf7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9085d69_57f999d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1230817
+      },
+      "writtenOn": "2021-09-17T06:03:19Z",
+      "side": 1,
+      "message": "We have verified the test case with the setup having Mistral and Vento\u0027s and did not observe the issue on the Primary stations over 36+ hrs, here is the ref link https://b.corp.google.com/issues/181758870#comment102",
+      "revId": "a3650891201168eacb2dad3fa3bba075a4abcf7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
