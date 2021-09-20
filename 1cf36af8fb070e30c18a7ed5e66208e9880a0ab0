@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82a4600_ef2192a1",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1123598
+      },
+      "writtenOn": "2021-09-20T00:01:35Z",
+      "side": 0,
+      "message": "Can you take a look at why the changes here are present. It\u0027s a bit suspicious that these have become disabled on ARM.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 26
+      },
+      "revId": "1cf36af8fb070e30c18a7ed5e66208e9880a0ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
