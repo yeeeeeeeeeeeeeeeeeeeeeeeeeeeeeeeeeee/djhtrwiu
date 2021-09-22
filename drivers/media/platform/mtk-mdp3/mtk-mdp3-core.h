@@ -11,6 +11,7 @@
 #include <media/v4l2-mem2mem.h>
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-vpu.h"
+#include "mtk-mdp3-cmdq.h"
 
 #define MDP_MODULE_NAME	"mtk-mdp3"
 
@@ -39,7 +40,7 @@ struct mdp_dev {
 	s32			vpu_count;
 	u32			id_count;
 	struct ida		mdp_ida;
-	struct cmdq_client	*cmdq_clt;
+	struct cmdq_client	*cmdq_clt[MDP_DUAL_PIPE];
 	wait_queue_head_t	callback_wq;
 
 	struct v4l2_device	v4l2_dev;
@@ -49,6 +50,7 @@ struct mdp_dev {
 	struct mutex		m2m_lock;
 	atomic_t		suspended;
 	atomic_t		job_count;
+	atomic_t		cmdq_count;
 };
 
 int mdp_vpu_get_locked(struct mdp_dev *mdp);

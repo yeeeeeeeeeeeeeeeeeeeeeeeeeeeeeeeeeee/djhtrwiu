@@ -681,6 +681,20 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 	b->usage = frame->usage;
 }
 
+void mdp_set_scenario(struct mdp_dev *mdp,
+			struct img_ipi_frameparam *param,
+			struct mdp_frame *frame)
+{
+	u32 width = frame->format.fmt.pix_mp.width;
+	u32 height = frame->format.fmt.pix_mp.height;
+
+	if (!mdp)
+		return;
+
+	if ((width * height) >= (2560 * 1440))
+		param->type = MDP_STREAM_TYPE_DUAL_BITBLT;
+}
+
 void mdp_set_src_config(struct img_input *in,
 			struct mdp_frame *frame, struct vb2_buffer *vb)
 {

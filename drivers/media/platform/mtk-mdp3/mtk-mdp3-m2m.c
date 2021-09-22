@@ -9,6 +9,7 @@
 #include <media/v4l2-event.h>
 #include <media/videobuf2-dma-contig.h>
 #include "mtk-mdp3-m2m.h"
+#include "mdp-platform.h"
 
 static inline struct mdp_m2m_ctx *fh_to_ctx(struct v4l2_fh *fh)
 {
@@ -115,6 +116,10 @@ static void mdp_m2m_worker(struct work_struct *work)
 	frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
 	src_vb = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
 	mdp_set_src_config(&param.inputs[0], frame, &src_vb->vb2_buf);
+#if MDP_DUAL_PIPE_SUPPORT
+	mdp_set_scenario(ctx->mdp_dev, &param, frame);
+#endif
+	dev_info(&ctx->mdp_dev->pdev->dev, "MDP Scenario: %d\n", param.type);
 
 	frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 	dst_vb = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);
@@ -345,7 +350,6 @@ static int mdp_m2m_s_fmt_mplane(struct file *file, void *fh,
 	frame->ycbcr_prof = mdp_map_ycbcr_prof_mplane(f, fmt->mdp_color);
 	frame->usage = V4L2_TYPE_IS_OUTPUT(f->type) ?
 		MDP_BUFFER_USAGE_HW_READ : MDP_BUFFER_USAGE_MDP;
-
 	capture = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 	if (V4L2_TYPE_IS_OUTPUT(f->type)) {
 		capture->crop.c.left = 0;

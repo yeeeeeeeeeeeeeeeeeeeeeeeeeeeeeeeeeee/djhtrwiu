@@ -43,7 +43,7 @@ struct img_sw_addr {
 
 struct img_plane_format {
 	u32 size;
-	u16 stride;
+	u32 stride;
 } __attribute__ ((__packed__));
 
 struct img_pix_format {
@@ -161,7 +161,7 @@ struct img_comp_subfrm {
 	s16 out_horizontal; /* Output horizontal index */
 } __attribute__ ((__packed__));
 
-#define IMG_MAX_SUBFRAMES	14
+#define IMG_MAX_SUBFRAMES	20
 
 struct mdp_rdma_subfrm {
 	u32 offset[IMG_MAX_PLANES];
@@ -316,7 +316,7 @@ struct img_compparam {
 	};
 } __attribute__ ((__packed__));
 
-#define IMG_MAX_COMPONENTS	20
+#define IMG_MAX_COMPONENTS	16
 
 struct img_mux {
 	u32 reg;
