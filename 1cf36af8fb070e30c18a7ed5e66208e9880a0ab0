@@ -22,6 +22,30 @@
       },
       "revId": "1cf36af8fb070e30c18a7ed5e66208e9880a0ab0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9c65f6_fab7f8dd",
+        "filename": "chromeos/config/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381813
+      },
+      "writtenOn": "2021-09-22T07:32:54Z",
+      "side": 0,
+      "message": "It\u0027s not clear to me. That line originally came from commit 1a8d635c498ec69 (\"kernel 5.4: Explicitly build kernel with -gdwarf-4.\") in chromeos-kernel-5_4.\n\nAnyway, I did a repo sync and reran `kernelconfig olddefconfig` and the diff is much smaller now.",
+      "parentUuid": "f82a4600_ef2192a1",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 26
+      },
+      "revId": "1cf36af8fb070e30c18a7ed5e66208e9880a0ab0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
