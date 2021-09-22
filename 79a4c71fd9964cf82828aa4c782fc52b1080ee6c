@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c323d2_72b67dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522767
+      },
+      "writtenOn": "2021-09-22T01:39:02Z",
+      "side": 1,
+      "message": "Accidentally sent as WIP, this is ready to review.",
+      "revId": "79a4c71fd9964cf82828aa4c782fc52b1080ee6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
