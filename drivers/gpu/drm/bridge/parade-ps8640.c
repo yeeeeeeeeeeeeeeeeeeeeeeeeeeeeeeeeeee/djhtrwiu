@@ -14,6 +14,7 @@
 #include <linux/regulator/consumer.h>
 
 #include <drm/drm_bridge.h>
+#include <drm/drm_dp_aux_bus.h>
 #include <drm/drm_dp_helper.h>
 #include <drm/drm_mipi_dsi.h>
 #include <drm/drm_of.h>
@@ -630,6 +631,8 @@ static int ps8640_probe(struct i2c_client *client)
 	ps_bridge->aux.dev = dev;
 	ps_bridge->aux.transfer = ps8640_aux_transfer;
 	drm_dp_aux_init(&ps_bridge->aux);
+	devm_of_dp_aux_populate_ep_devices(&ps_bridge->aux);
+	wait_for_device_probe();
 
 	drm_bridge_add(&ps_bridge->bridge);
 
