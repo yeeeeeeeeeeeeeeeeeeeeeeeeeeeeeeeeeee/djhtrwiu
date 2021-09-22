@@ -22,6 +22,30 @@
       },
       "revId": "4ac7c623ae23f8576ebb71ebf0c3e79a7d243216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0b74c3_795050ee",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_enc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1359717
+      },
+      "writtenOn": "2021-09-22T01:12:37Z",
+      "side": 1,
+      "message": "it\u0027s a max target bitrate range，60Mbps, encoder hardware may cannot encode such a bitrate bitstream， but we are suggested to set the range here",
+      "parentUuid": "297366ef_4f7a121b",
+      "range": {
+        "startLine": 394,
+        "startChar": 16,
+        "endLine": 394,
+        "endChar": 24
+      },
+      "revId": "4ac7c623ae23f8576ebb71ebf0c3e79a7d243216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
