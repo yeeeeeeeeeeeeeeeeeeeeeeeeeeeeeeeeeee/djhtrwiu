@@ -809,7 +809,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		struct device_node *node;
 
 		node = priv->comp_node[comp_id];
-		if (!node) {
+		if (!node && !priv->ddp_comp[comp_id].dev) {
 			dev_info(dev,
 				 "Not creating crtc %d because component %d is disabled or missing\n",
 				 crtc_i, comp_id);

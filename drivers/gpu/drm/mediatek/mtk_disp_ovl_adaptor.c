@@ -4,6 +4,7 @@
  */
 
 #include <drm/drm_fourcc.h>
+#include <drm/drm_of.h>
 #include <linux/clk.h>
 #include <linux/component.h>
 #include <linux/of_device.h>
@@ -26,6 +27,7 @@
 enum mtk_ovl_adaptor_comp_type {
 	OVL_ADAPTOR_TYPE_RDMA = 0,
 	OVL_ADAPTOR_TYPE_MERGE,
+	OVL_ADAPTOR_TYPE_ETHDR,
 	OVL_ADAPTOR_TYPE_NUM,
 };
 
@@ -42,6 +44,7 @@ enum mtk_ovl_adaptor_comp_id {
 	OVL_ADAPTOR_MERGE1,
 	OVL_ADAPTOR_MERGE2,
 	OVL_ADAPTOR_MERGE3,
+	OVL_ADAPTOR_ETHDR0,
 	OVL_ADAPTOR_ID_MAX
 };
 
@@ -68,12 +71,14 @@ static const char * const ovl_adaptor_comp_str[] = {
 	"OVL_ADAPTOR_MERGE1",
 	"OVL_ADAPTOR_MERGE2",
 	"OVL_ADAPTOR_MERGE3",
+	"OVL_ADAPTOR_ETHDR",
 	"OVL_ADAPTOR_ID_MAX"
 };
 
 static const char * const private_comp_stem[OVL_ADAPTOR_TYPE_NUM] = {
 	[OVL_ADAPTOR_TYPE_RDMA] = "vdo1_rdma",
 	[OVL_ADAPTOR_TYPE_MERGE] = "merge",
+	[OVL_ADAPTOR_TYPE_ETHDR] = "ethdr",
 };
 
 static const struct ovl_adaptor_comp_match comp_matches[OVL_ADAPTOR_ID_MAX] = {
@@ -89,24 +94,20 @@ static const struct ovl_adaptor_comp_match comp_matches[OVL_ADAPTOR_ID_MAX] = {
 	[OVL_ADAPTOR_MERGE1] =	{ OVL_ADAPTOR_TYPE_MERGE, 2 },
 	[OVL_ADAPTOR_MERGE2] =	{ OVL_ADAPTOR_TYPE_MERGE, 3 },
 	[OVL_ADAPTOR_MERGE3] =	{ OVL_ADAPTOR_TYPE_MERGE, 4 },
+	[OVL_ADAPTOR_ETHDR0] =	{ OVL_ADAPTOR_TYPE_ETHDR, 0 },
 };
-
-static struct device *get_ovl_adaptor(struct device *parent)
-{
-	return device_find_child_by_name(parent, "mediatek-disp-ovl-adaptor");
-}
 
 void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 				  struct mtk_plane_state *state,
 				  struct cmdq_pkt *cmdq_pkt)
 {
-	struct device *ovl_adaptor_dev = get_ovl_adaptor(dev);
-	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(ovl_adaptor_dev);
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
 	struct mtk_plane_pending_state *pending = &state->pending;
 	struct mtk_mdp_rdma_cfg rdma_config = {0};
 	struct device *rdma_l;
 	struct device *rdma_r;
 	struct device *merge;
+	struct device *ethdr;
 	const struct drm_format_info *fmt_info = drm_format_info(pending->format);
 	bool use_dual_pipe = false;
 	unsigned int l_w = 0;
@@ -121,12 +122,13 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 	rdma_l = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_MDP_RDMA0 + 2 * idx];
 	rdma_r = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_MDP_RDMA0 + 2 * idx + 1];
 	merge = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_MERGE0 + idx];
+	ethdr = ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0];
 
 	if (!pending->enable) {
 		mtk_merge_disable(merge, cmdq_pkt);
 		mtk_mdp_rdma_stop(rdma_l, cmdq_pkt);
 		mtk_mdp_rdma_stop(rdma_r, cmdq_pkt);
-		mtk_ethdr_layer_config(dev, idx, state, cmdq_pkt);
+		mtk_ethdr_layer_config(ethdr, idx, state, cmdq_pkt);
 		return;
 	}
 
@@ -172,25 +174,29 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 	else
 		mtk_mdp_rdma_stop(rdma_r, cmdq_pkt);
 
-	mtk_ethdr_layer_config(dev, idx, state, cmdq_pkt);
+	mtk_ethdr_layer_config(ethdr, idx, state, cmdq_pkt);
 }
 
 void mtk_ovl_adaptor_config(struct device *dev, unsigned int w,
 			    unsigned int h, unsigned int vrefresh,
 			    unsigned int bpc, struct cmdq_pkt *cmdq_pkt)
 {
-	mtk_ethdr_config(dev, w, h, vrefresh, bpc, cmdq_pkt);
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
+
+	mtk_ethdr_config(ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0], w, h,
+			 vrefresh, bpc, cmdq_pkt);
 }
 
 void mtk_ovl_adaptor_start(struct device *dev)
 {
-	mtk_ethdr_start(dev);
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
+
+	mtk_ethdr_start(ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0]);
 }
 
 void mtk_ovl_adaptor_stop(struct device *dev)
 {
-	struct device *ovl_adaptor_dev = get_ovl_adaptor(dev);
-	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(ovl_adaptor_dev);
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
 	struct device *rdma_l;
 	struct device *rdma_r;
 	struct device *merge;
@@ -206,13 +212,12 @@ void mtk_ovl_adaptor_stop(struct device *dev)
 		mtk_merge_stop(merge);
 	}
 
-	mtk_ethdr_stop(dev);
+	mtk_ethdr_stop(ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0]);
 }
 
 int mtk_ovl_adaptor_clk_enable(struct device *dev)
 {
-	struct device *ovl_adaptor_dev = get_ovl_adaptor(dev);
-	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(ovl_adaptor_dev);
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
 	struct device *comp;
 	int ret;
 	int i;
@@ -222,8 +227,10 @@ int mtk_ovl_adaptor_clk_enable(struct device *dev)
 
 		if (i < OVL_ADAPTOR_MERGE0)
 			ret = mtk_mdp_rdma_clk_enable(comp);
-		else
+		else if (i < OVL_ADAPTOR_ETHDR0)
 			ret = mtk_merge_clk_enable(comp);
+		else
+			ret = mtk_ethdr_clk_enable(comp);
 		if (ret) {
 			dev_err(dev,
 				"Failed to enable clock %d, err %d-%s\n",
@@ -232,7 +239,6 @@ int mtk_ovl_adaptor_clk_enable(struct device *dev)
 		}
 	}
 
-	mtk_ethdr_clk_enable(dev);
 	return ret;
 
 clk_err:
@@ -240,16 +246,17 @@ clk_err:
 		comp = ovl_adaptor->ovl_adaptor_comp[i];
 		if (i < OVL_ADAPTOR_MERGE0)
 			mtk_mdp_rdma_clk_disable(comp);
-		else
+		else if (i < OVL_ADAPTOR_ETHDR0)
 			mtk_merge_clk_disable(comp);
+		else
+			mtk_ethdr_clk_disable(comp);
 	}
 	return ret;
 }
 
 void mtk_ovl_adaptor_clk_disable(struct device *dev)
 {
-	struct device *ovl_adaptor_dev = get_ovl_adaptor(dev);
-	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(ovl_adaptor_dev);
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
 	struct device *comp;
 	int i;
 
@@ -258,10 +265,11 @@ void mtk_ovl_adaptor_clk_disable(struct device *dev)
 
 		if (i < OVL_ADAPTOR_MERGE0)
 			mtk_mdp_rdma_clk_disable(comp);
-		else
+		else if (i < OVL_ADAPTOR_ETHDR0)
 			mtk_merge_clk_disable(comp);
+		else
+			mtk_ethdr_clk_disable(comp);
 	}
-	mtk_ethdr_clk_disable(dev);
 }
 
 unsigned int mtk_ovl_adaptor_layer_nr(struct device *dev)
@@ -272,12 +280,17 @@ unsigned int mtk_ovl_adaptor_layer_nr(struct device *dev)
 void mtk_ovl_adaptor_enable_vblank(struct device *dev, void (*vblank_cb)(void *),
 				   void *vblank_cb_data)
 {
-	mtk_ethdr_enable_vblank(dev, vblank_cb, vblank_cb_data);
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
+
+	mtk_ethdr_enable_vblank(ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0],
+				vblank_cb, vblank_cb_data);
 }
 
 void mtk_ovl_adaptor_disable_vblank(struct device *dev)
 {
-	mtk_ethdr_disable_vblank(dev);
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
+
+	mtk_ethdr_disable_vblank(ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_ETHDR0]);
 }
 
 static int ovl_adaptor_comp_get_id(struct device *dev, struct device_node *node,
@@ -303,18 +316,26 @@ static const struct of_device_id mtk_ovl_adaptor_comp_dt_ids[] = {
 	}, {
 		.compatible = "mediatek,mt8195-disp-merge",
 		.data = (void *)OVL_ADAPTOR_TYPE_MERGE,
+	},{
+		.compatible = "mediatek,mt8195-disp-ethdr",
+		.data = (void *)OVL_ADAPTOR_TYPE_ETHDR,
 	},
 	{},
 };
 
-static int ovl_adaptor_comp_init(struct device *dev)
+static int compare_of(struct device *dev, void *data)
+{
+	return dev->of_node == data;
+}
+
+static int ovl_adaptor_comp_init(struct device *dev, struct component_match **match)
 {
 	struct mtk_disp_ovl_adaptor *priv = dev_get_drvdata(dev);
 	struct device_node *node, *parent;
 	struct platform_device *comp_pdev;
 	int i, ret;
 
-	parent = dev->parent->of_node->parent;
+	parent = dev->parent->parent->of_node->parent;
 
 	for_each_child_of_node(parent, node) {
 		const struct of_device_id *of_id;
@@ -332,6 +353,7 @@ static int ovl_adaptor_comp_init(struct device *dev)
 		}
 
 		type = (enum mtk_ovl_adaptor_comp_type)of_id->data;
+
 		id = ovl_adaptor_comp_get_id(dev, node, type);
 		if (id < 0) {
 			dev_warn(dev, "Skipping unknown component %pOF\n",
@@ -347,33 +369,96 @@ static int ovl_adaptor_comp_init(struct device *dev)
 		}
 		priv->ovl_adaptor_comp[id] = &comp_pdev->dev;
 
-		dev_info(dev, "[DRM]dev:%s, node:%s\n", dev_name(priv->ovl_adaptor_comp[id]),
-			 ovl_adaptor_comp_str[id]);
+		drm_of_component_match_add(dev, match, compare_of, node);
+		dev_info(dev, "Adding component match for %pOF\n", node);
 	}
 
 	return 0;
 }
 
-static const struct of_device_id ovl_adaptor_driver_dt_match[] = {
-	{ .compatible = "mediatek,mt8195-disp-ethdr"},
-	{},
+static int mtk_disp_ovl_adaptor_comp_bind(struct device *dev, struct device *master,
+			       void *data)
+{
+	return 0;
+}
+
+static void mtk_disp_ovl_adaptor_comp_unbind(struct device *dev, struct device *master,
+				  void *data)
+{
+}
+
+static const struct component_ops mtk_disp_ovl_adaptor_comp_ops = {
+	.bind	= mtk_disp_ovl_adaptor_comp_bind,
+	.unbind = mtk_disp_ovl_adaptor_comp_unbind,
 };
-MODULE_DEVICE_TABLE(of, mtk_disp_ovl_adaptor_driver_dt_match);
+
+static int mtk_disp_ovl_adaptor_master_bind(struct device *dev)
+{
+	struct mtk_disp_ovl_adaptor *priv = dev_get_drvdata(dev);
+
+	dev_info(dev, "%s-%d", __func__, __LINE__);
+
+	component_bind_all(dev, priv->mmsys_dev);
+	return 0;
+}
+
+static void mtk_disp_ovl_adaptor_master_unbind(struct device *dev)
+{
+}
+
+static const struct component_master_ops mtk_disp_ovl_adaptor_master_ops = {
+	.bind		= mtk_disp_ovl_adaptor_master_bind,
+	.unbind		= mtk_disp_ovl_adaptor_master_unbind,
+};
+
+static int mtk_disp_ovl_adaptor_check_comp(struct device *dev)
+{
+	struct device_node *node;
+
+	for_each_child_of_node(dev->parent->parent->of_node->parent, node) {
+		const struct of_device_id *of_id;
+		struct platform_device *comp_pdev;
+		enum mtk_ovl_adaptor_comp_type type;
+		int id;
+
+		of_id = of_match_node(mtk_ovl_adaptor_comp_dt_ids, node);
+		if (!of_id)
+			continue;
+
+		if (!of_device_is_available(node)) {
+			dev_info(dev, "Skipping disabled component %pOF\n",
+				 node);
+			continue;
+		}
+
+		type = (enum mtk_ovl_adaptor_comp_type)of_id->data;
+
+		id = ovl_adaptor_comp_get_id(dev, node, type);
+		if (id < 0)
+			continue;
+
+		comp_pdev = of_find_device_by_node(node);
+		if (!comp_pdev)
+			return -EPROBE_DEFER;
+
+		if (!platform_get_drvdata(comp_pdev))
+			return -EPROBE_DEFER;
+	}
+	return 0;
+}
 
 static int mtk_disp_ovl_adaptor_probe(struct platform_device *pdev)
 {
 	struct mtk_disp_ovl_adaptor *priv;
 	struct device *dev = &pdev->dev;
-	struct device_node *phandle = dev->parent->of_node;
-	const struct of_device_id *of_id;
+	struct component_match *match = NULL;
 	int ret;
-	int i;
 
 	dev_info(dev, "%s+\n", __func__);
 
-	of_id = of_match_node(ovl_adaptor_driver_dt_match, phandle);
-	if (!of_id)
-		return -ENODEV;
+	ret = mtk_disp_ovl_adaptor_check_comp(dev);
+	if (ret < 0)
+		return ret;
 
 	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
 	if (!priv)
@@ -383,18 +468,26 @@ static int mtk_disp_ovl_adaptor_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, priv);
 
-	ret = ovl_adaptor_comp_init(dev);
+	ret = ovl_adaptor_comp_init(dev, &match);
 	if (ret) {
 		dev_notice(dev, "ovl_adaptor comp init fail\n");
 		return ret;
 	}
+	component_master_add_with_match(dev, &mtk_disp_ovl_adaptor_master_ops, match);
 
-	dev_info(dev, "%s-\n", __func__);
+	ret = component_add(dev, &mtk_disp_ovl_adaptor_comp_ops);
+	if (ret != 0)
+		dev_err(dev, "Failed to add component: %d\n", ret);
+
+	pm_runtime_enable(dev);
+	dev_info(dev, "%s-%d\n", __func__, __LINE__);
 	return ret;
 }
 
 static int mtk_disp_ovl_adaptor_remove(struct platform_device *pdev)
 {
+	component_del(&pdev->dev, &mtk_disp_ovl_adaptor_comp_ops);
+	pm_runtime_disable(&pdev->dev);
 	return 0;
 }
 

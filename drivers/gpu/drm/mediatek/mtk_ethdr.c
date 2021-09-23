@@ -9,7 +9,6 @@
 #include <linux/component.h>
 #include <linux/of_device.h>
 #include <linux/of_address.h>
-#include <linux/pm_runtime.h>
 #include <linux/platform_device.h>
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
@@ -76,7 +75,6 @@ struct mtk_ethdr_comp {
 struct mtk_ethdr {
 	struct mtk_ethdr_comp ethdr_comp[ETHDR_ID_MAX];
 	struct clk_bulk_data ethdr_clk[ETHDR_CLK_NUM];
-	struct device *ovl_adaptor_dev;
 	struct device *mmsys_dev;
 	spinlock_t lock; /* protects vblank_cb and vblank_cb_data */
 	void (*vblank_cb)(void *data);
@@ -313,21 +311,8 @@ static int mtk_ethdr_bind(struct device *dev, struct device *master,
 			  void *data)
 {
 	struct mtk_ethdr *priv = dev_get_drvdata(dev);
-	struct platform_device *ovl_adaptor;
-	struct drm_device *drm_dev = data;
-	struct mtk_drm_private *drm_private = drm_dev->dev_private;
 
-	priv->mmsys_dev = drm_private->mmsys_dev;
-
-	/* Bring up ovl adaptor rdma and merge */
-	ovl_adaptor = platform_device_register_data(dev, "mediatek-disp-ovl-adaptor",
-						    PLATFORM_DEVID_NONE, (void *)priv->mmsys_dev,
-						    sizeof(*priv->mmsys_dev));
-	if (IS_ERR(ovl_adaptor))
-		return PTR_ERR(ovl_adaptor);
-
-	priv->ovl_adaptor_dev = &ovl_adaptor->dev;
-
+	priv->mmsys_dev = data;
 	return 0;
 }
 
@@ -393,15 +378,12 @@ static int mtk_ethdr_probe(struct platform_device *pdev)
 		dev_notice(dev, "Failed to add component: %d\n", ret);
 
 	dev_info(dev, "%s-\n", __func__);
-	pm_runtime_enable(dev);
-
 	return ret;
 }
 
 static int mtk_ethdr_remove(struct platform_device *pdev)
 {
 	component_del(&pdev->dev, &mtk_ethdr_component_ops);
-	pm_runtime_disable(&pdev->dev);
 	return 0;
 }
 
