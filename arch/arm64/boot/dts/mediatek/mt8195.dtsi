@@ -3203,6 +3203,26 @@
 			power-domains = <&spm MT8195_POWER_DOMAIN_DIP>;
 		};
 
+		aie: aie@15310000 {
+		  compatible = "mediatek,mt8195-aie", "mediatek,aie-hw3.0";
+		  reg = <0 0x15310000 0 0x1000>;
+		  interrupts = <GIC_SPI 787 IRQ_TYPE_LEVEL_HIGH 0>;
+		  iommus = <&iommu_vpp M4U_PORT_L12_IMG_FDVT_RDA>,
+		    <&iommu_vpp M4U_PORT_L12_IMG_FDVT_RDB>,
+		    <&iommu_vpp M4U_PORT_L12_IMG_FDVT_WRA>,
+		    <&iommu_vpp M4U_PORT_L12_IMG_FDVT_WRB>;
+		  power-domains = <&spm MT8195_POWER_DOMAIN_IPE>;
+		  clocks = <&imgsys CLK_IMG_IPE>,
+		    <&ipesys CLK_IPE_FDVT>,
+		    <&ipesys CLK_IPE_SMI_LARB12>,
+		    <&ipesys CLK_IPE_TOP>;
+		  clock-names = "IMG_IPE",
+		    "IPE_FDVT",
+		    "IPE_SMI_LARB12",
+		    "IPE_TOP";
+		  dma-ranges = <0x2 0x0 0x0 0x40000000 0x1 0x0>;
+		};
+
 		ipesys: clock-controller@15330000 {
 			compatible = "mediatek,mt8195-ipesys";
 			reg = <0 0x15330000 0 0x1000>;
