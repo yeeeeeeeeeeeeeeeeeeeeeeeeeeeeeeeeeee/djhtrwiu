@@ -325,6 +325,10 @@
 			};
 		};
 
+		dbgtop: dbgtop@1000d000 {
+                       compatible = "mediatek,dbgtop";
+                       reg = <0 0x1000d000 0 0x1000>;
+		};
 
 		dfd@0c600000 {
 			compatible = "mediatek,dfd";
