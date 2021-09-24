@@ -75,6 +75,7 @@ config MTK_SVS
 	  
 	  
 source "drivers/soc/mediatek/dfd/Kconfig"
+source "drivers/soc/mediatek/dbgtop/Kconfig"
 
 endmenu
 
