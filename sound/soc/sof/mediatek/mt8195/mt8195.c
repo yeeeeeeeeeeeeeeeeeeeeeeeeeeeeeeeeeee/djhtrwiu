@@ -23,7 +23,6 @@
 #include <sound/sof/xtensa.h>
 #include "mt8195.h"
 #include "mt8195-clk.h"
-#include "mt8195-ipc.h"
 #include "../adsp_helper.h"
 #include "../../ops.h"
 #include "../../sof-audio.h"
@@ -43,19 +42,88 @@ static int mt8195_get_window_offset(struct snd_sof_dev *sdev, u32 id)
 	return MBOX_OFFSET;
 }
 
-static int mt8195_ipi_init(struct snd_sof_dev *sdev)
-{
-	return mt8195_mbox_init(sdev);
-}
-
 static int mt8195_send_msg(struct snd_sof_dev *sdev,
 			   struct snd_sof_ipc_msg *msg)
 {
+	struct adsp_priv *priv = sdev->pdata->hw_pdata;
 	sof_mailbox_write(sdev, sdev->host_box.offset, msg->msg_data,
 			  msg->msg_size);
 
-	return adsp_ipi_send(sdev, ADSP_IPI_MBOX_REQ, ADSP_IPI_OP_REQ);;
+	return adsp_ipc_send(priv->dsp_ipc, MTK_ADSP_IPC_REQ, MTK_ADSP_IPC_OP_REQ);
 }
+
+static void mt8195_get_reply(struct snd_sof_dev *sdev)
+{
+	struct snd_sof_ipc_msg *msg = sdev->msg;
+	struct sof_ipc_reply reply;
+	int ret = 0;
+
+	if (!msg) {
+		dev_warn(sdev->dev, "unexpected ipc interrupt\n");
+		return;
+	}
+
+	/* get reply */
+	sof_mailbox_read(sdev, sdev->host_box.offset, &reply, sizeof(reply));
+
+	if (reply.error < 0) {
+		memcpy(msg->reply_data, &reply, sizeof(reply));
+		ret = reply.error;
+	} else {
+		/* reply has correct size? */
+		if (reply.hdr.size != msg->reply_size) {
+			dev_err(sdev->dev, "error: reply expected %zu got %u bytes\n",
+				msg->reply_size, reply.hdr.size);
+			ret = -EINVAL;
+		}
+
+		/* read the message */
+		if (msg->reply_size > 0)
+			sof_mailbox_read(sdev, sdev->host_box.offset,
+					 msg->reply_data, msg->reply_size);
+	}
+
+	msg->reply_error = ret;
+}
+
+static void mt8195_dsp_handle_reply(struct mtk_adsp_ipc *ipc)
+{
+	struct adsp_priv *priv = adsp_ipc_get_data(ipc);
+	unsigned long flags;
+
+	spin_lock_irqsave(&priv->sdev->ipc_lock, flags);
+	mt8195_get_reply(priv->sdev);
+	snd_sof_ipc_reply(priv->sdev, 0);
+	spin_unlock_irqrestore(&priv->sdev->ipc_lock, flags);
+}
+
+static void mt8195_dsp_handle_request(struct mtk_adsp_ipc *ipc)
+{
+	struct adsp_priv *priv = adsp_ipc_get_data(ipc);
+	u32 p; /* panic code */
+	int ret;
+
+	/* Read the message from the debug box. */
+	sof_mailbox_read(priv->sdev, priv->sdev->debug_box.offset + 4,
+			 &p, sizeof(p));
+
+	/* Check to see if the message is a panic code 0x0dead*** */
+	if ((p & SOF_IPC_PANIC_MAGIC_MASK) == SOF_IPC_PANIC_MAGIC) {
+		snd_sof_dsp_panic(priv->sdev, p);
+	} else {
+		snd_sof_ipc_msgs_rx(priv->sdev);
+
+		/* tell DSP cmd is done */
+		ret = adsp_ipc_send(priv->dsp_ipc, MTK_ADSP_IPC_RSP, MTK_ADSP_IPC_OP_RSP);
+		if (ret)
+			dev_err(priv->dev, "request send ipc failed");
+	}
+}
+
+static struct mtk_adsp_ipc_ops dsp_ops = {
+	.handle_reply		= mt8195_dsp_handle_reply,
+	.handle_request		= mt8195_dsp_handle_request,
+};
 
 static int platform_parse_resource(struct platform_device *pdev, void *data)
 {
@@ -149,23 +217,6 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
 	}
 
 	dev_dbg(dev, "[ADSP] sram pbase=%pa,0x%x\n", &adsp->pa_sram, adsp->sramsize);
-
-	/* Parse MBOX base */
-	for (i = 0; i < DSP_MBOX_NUM; i++) {
-		mmio = platform_get_resource(pdev, IORESOURCE_MEM, 2 + i);
-		if (!mmio) {
-			dev_err(dev, "no MBOX resource %d\n", i);
-			return -ENXIO;
-		}
-
-		adsp->pa_mboxreg[i] = (phys_addr_t)mmio->start;
-		adsp->va_mboxreg[i] = devm_ioremap_resource(dev, mmio);
-		if (IS_ERR(adsp->va_mboxreg[i]))
-			return PTR_ERR(adsp->va_mboxreg[i]);
-
-		dev_dbg(dev, "[ADSP]MBOX%d pa_mboxreg:%pa, va_mboxreg:%p\n",
-			i, &adsp->pa_mboxreg[i], adsp->va_mboxreg[i]);
-	}
 
 	return ret;
 }
@@ -329,15 +380,31 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 		goto err_pm_disable;
 	}
 
-	ret = mt8195_ipi_init(sdev);
-	if (ret < 0) {
-		dev_err(sdev->dev, "error: failed to init adsp ipi:%d\n", ret);
+	priv->ipc_dev = platform_device_register_data(&pdev->dev, "mtk-adsp-ipc",
+						      PLATFORM_DEVID_NONE,
+						      pdev, sizeof(*pdev));
+
+	if (IS_ERR(priv->ipc_dev)) {
+		ret = PTR_ERR(priv->ipc_dev);
+		dev_err(sdev->dev, "Failed to register ipc device\n");
 		goto err_pm_disable;
 	}
+
+	priv->dsp_ipc = dev_get_drvdata(&priv->ipc_dev->dev);
+
+	if (!priv->dsp_ipc) {
+		ret = -EPROBE_DEFER;
+		dev_err(sdev->dev, "Failed to get drvdata\n");
+		goto exit_pdev_unregister;
+	}
+
+	adsp_ipc_set_data(priv->dsp_ipc, priv);
+	priv->dsp_ipc->ops = &dsp_ops;
 
 	sdev->bar[SOF_FW_BLK_TYPE_IRAM] = devm_ioremap(sdev->dev,
 						       priv->adsp->pa_sram,
 						       priv->adsp->sramsize);
+
 	if (!sdev->bar[SOF_FW_BLK_TYPE_IRAM]) {
 		dev_err(sdev->dev, "failed to ioremap base %pa size 0x%x\n",
 			&priv->adsp->pa_sram, priv->adsp->sramsize);
@@ -348,12 +415,14 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	sdev->bar[SOF_FW_BLK_TYPE_SRAM] = devm_ioremap_wc(sdev->dev,
 							  priv->adsp->pa_dram,
 							  priv->adsp->dramsize);
+
 	if (!sdev->bar[SOF_FW_BLK_TYPE_SRAM]) {
 		dev_err(sdev->dev, "failed to ioremap base %pa size 0x%x\n",
 			&priv->adsp->pa_dram, priv->adsp->dramsize);
 		ret = -EINVAL;
 		goto err_pm_disable;
 	}
+
 	priv->adsp->va_dram = sdev->bar[SOF_FW_BLK_TYPE_SRAM];
 
 	ret = adsp_shared_base_ioremap(pdev, priv->adsp);
@@ -364,9 +433,6 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 	}
 
 	sdev->bar[DSP_REG_BAR] = priv->adsp->va_cfgreg;
-	sdev->bar[DSP_MBOX0_BAR] =  priv->adsp->va_mboxreg[0];
-	sdev->bar[DSP_MBOX1_BAR] =  priv->adsp->va_mboxreg[1];
-	sdev->bar[DSP_MBOX2_BAR] =  priv->adsp->va_mboxreg[2];
 
 	sdev->mmio_bar = SOF_FW_BLK_TYPE_SRAM;
 	sdev->mailbox_bar = SOF_FW_BLK_TYPE_SRAM;
@@ -388,6 +454,10 @@ static int mt8195_dsp_probe(struct snd_sof_dev *sdev)
 		goto err_pm_disable;
 	}
 
+	return 0;
+
+exit_pdev_unregister:
+	platform_device_unregister(priv->ipc_dev);
 err_pm_disable:
 	pm_runtime_disable(&pdev->dev);
 
