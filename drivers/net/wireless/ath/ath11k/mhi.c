@@ -266,8 +266,7 @@ static int ath11k_mhi_get_msi(struct ath11k_pci *ab_pci)
 		return -ENOMEM;
 
 	for (i = 0; i < num_vectors; i++)
-		irq[i] = ath11k_pci_get_msi_irq(ab->dev,
-						base_vector + i);
+		irq[i] = ath11k_pci_get_msi_irq(ab, base_vector + i);
 
 	ab_pci->mhi_ctrl->irq = irq;
 	ab_pci->mhi_ctrl->nr_irqs = num_vectors;
