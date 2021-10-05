@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04389903_530f6409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-10-05T08:21:05Z",
+      "side": 1,
+      "message": "You might as well cherry pick \nhttps://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/?id\u003d21dd118f8de318df2bebfcd44a722168bb705be7\n\nThis exists in the PRE-UPSTREAM patch but is missing here. \nFurthermore the TEST section needs to be updated since it doesn\u0027t correctly test this patch.\n\nTip: use the same Change-Id for the same CL in a different kernel branch. Gerrit will be able to detect this and shows \"Cherry-picks\" section in the top-right section.",
+      "revId": "84c278c1c8ffa4a83356276ef8c29b1491be7ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
