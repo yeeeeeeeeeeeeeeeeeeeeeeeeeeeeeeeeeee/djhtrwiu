@@ -16,6 +16,24 @@
       "message": "still no chance this is FROMLIST or FROMGIT?",
       "revId": "d07d69fcb02121d13655e727b87128624f03da2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2beb2351_885b7dbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360899
+      },
+      "writtenOn": "2021-10-05T15:06:41Z",
+      "side": 1,
+      "message": "I saw the patches are sent to alsa-dev today. Suggest postponing the merge and review of this patch series. We may still need to keep this one CHROMIUM but we can replace other 5 patches with FROMGIT.",
+      "parentUuid": "8fa67fa3_e04dd299",
+      "revId": "d07d69fcb02121d13655e727b87128624f03da2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
