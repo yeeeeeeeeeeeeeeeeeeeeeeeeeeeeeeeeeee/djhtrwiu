@@ -34,6 +34,24 @@
       "parentUuid": "04389903_530f6409",
       "revId": "84c278c1c8ffa4a83356276ef8c29b1491be7ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7402a2a6_0f77b05d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-10-06T06:40:18Z",
+      "side": 1,
+      "message": "Thanks for the tips. Will take care next time.\n\n\n`You might as well cherry pick `\nThis patch is only missing in v4.19, I just cherry-picked it in v4.19 branch, please check, thanks.\n\n\n`Furthermore the TEST section needs to be updated since it doesn\u0027t correctly test this patch.`\nTEST section has been updated.",
+      "parentUuid": "e0ff56e9_52f190d1",
+      "revId": "84c278c1c8ffa4a83356276ef8c29b1491be7ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
