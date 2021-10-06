@@ -26,6 +26,7 @@
 #include <linux/vgaarb.h>
 #include <linux/nospec.h>
 #include <linux/sched/mm.h>
+#include <linux/acpi.h>
 
 #include <linux/vfio_pci_core.h>
 
@@ -672,6 +673,230 @@ int vfio_pci_register_dev_region(struct vfio_pci_core_device *vdev,
 }
 EXPORT_SYMBOL_GPL(vfio_pci_register_dev_region);
 
+/* Free the memory allocated with vfio_create_acpi_objs() */
+static void vfio_free_acpi_objs(union acpi_object *objs, u32 objs_cnt)
+{
+	u32 i;
+
+	for (i = 0; i < objs_cnt; i++) {
+		switch (objs[i].type) {
+		case ACPI_TYPE_STRING:
+			kfree(objs[i].string.pointer);
+			break;
+
+		case ACPI_TYPE_BUFFER:
+			kfree(objs[i].buffer.pointer);
+			break;
+
+		case ACPI_TYPE_PACKAGE:
+			vfio_free_acpi_objs(objs[i].package.elements,
+					    objs[i].package.count);
+			break;
+		}
+	}
+
+	kfree(objs);
+}
+
+/*
+ * Parse the vfio_acpi_object passed by user and make the array of acpi_object.
+ * This method will internally do the memory allocation for strings, buffer
+ * and package objects. Once ACPI call is done, then the free the memory
+ * with vfio_free_acpi_objs() method.
+ */
+static int vfio_create_acpi_objs(union vfio_acpi_object __user *user_vfio_objs,
+				 u32 objs_cnt, union acpi_object **out_objs)
+{
+	union vfio_acpi_object *vfio_objs = NULL;
+	union acpi_object *objs = NULL;
+	u32 i;
+	int ret = 0;
+
+	vfio_objs = kcalloc(objs_cnt, sizeof(*vfio_objs), GFP_KERNEL);
+	if (!vfio_objs)
+		return -ENOMEM;
+
+	if (copy_from_user(vfio_objs, user_vfio_objs,
+			   objs_cnt * sizeof(*vfio_objs))) {
+		kfree(vfio_objs);
+		return -EFAULT;
+	}
+
+	objs = kcalloc(objs_cnt, sizeof(*objs), GFP_KERNEL);
+	if (!objs) {
+		kfree(vfio_objs);
+		return -ENOMEM;
+	}
+
+	for (i = 0; i < objs_cnt; i++) {
+		switch (vfio_objs[i].type) {
+		case VFIO_ACPI_OBJECT_TYPE_INTEGER:
+			objs[i].integer.value = vfio_objs[i].integer.value;
+			objs[i].type = ACPI_TYPE_INTEGER;
+			break;
+
+		case VFIO_ACPI_OBJECT_TYPE_STRING:
+			objs[i].type = ACPI_TYPE_STRING;
+			objs[i].string.length = vfio_objs[i].string.length;
+			objs[i].string.pointer =
+				strndup_user((const char __user *)vfio_objs[i].string.pointer,
+					     vfio_objs[i].string.length + 1);
+			if (IS_ERR(objs[i].string.pointer)) {
+				ret = PTR_ERR(objs[i].string.pointer);
+				goto free_objects;
+			}
+			break;
+
+		case VFIO_ACPI_OBJECT_TYPE_BUFFER:
+			objs[i].type = ACPI_TYPE_BUFFER;
+			objs[i].buffer.length =  vfio_objs[i].buffer.length;
+			objs[i].buffer.pointer =
+				memdup_user((const char __user *)vfio_objs[i].buffer.pointer,
+					    vfio_objs[i].buffer.length);
+			if (IS_ERR(objs[i].buffer.pointer)) {
+				ret = PTR_ERR(objs[i].buffer.pointer);
+				goto free_objects;
+			}
+			break;
+
+		case VFIO_ACPI_OBJECT_TYPE_PACKAGE: {
+			union acpi_object *package_objects = NULL;
+
+			objs[i].type = ACPI_TYPE_PACKAGE;
+			objs[i].package.count =  vfio_objs[i].package.count;
+
+			ret = vfio_create_acpi_objs(vfio_objs[i].package.elements,
+						    vfio_objs[i].package.count,
+						    &package_objects);
+			if (ret)
+				goto free_objects;
+
+			objs[i].package.elements = package_objects;
+			break;
+		}
+		}
+	}
+
+	kfree(vfio_objs);
+	*out_objs = objs;
+	return 0;
+
+free_objects:
+	vfio_free_acpi_objs(objs, i);
+	kfree(vfio_objs);
+	return ret;
+}
+
+/*
+ * Parse the kernel level acpi_object and fill the result in vfio_acpi_object.
+ * This method will internally do the memory allocation for strings, buffer
+ * and package objects from the memory pointed with 'buf'. Once this method
+ * returns, then it will update the 'buf' pointer to the starting of unused
+ * buffer and 'buf_len' for the current free buffer space.
+ */
+static int vfio_create_user_acpi_objs(union acpi_object const *objs,
+				      union vfio_acpi_object *out_vfio_objs,
+				      u8 __user **buf, u64 *buf_len)
+{
+	u8 __user *cur_buf = *buf;
+	u64 cur_buf_len = *buf_len;
+
+	switch (objs->type) {
+	case ACPI_TYPE_INTEGER:
+		out_vfio_objs->type = VFIO_ACPI_OBJECT_TYPE_INTEGER;
+		out_vfio_objs->integer.value = objs->integer.value;
+		break;
+
+	case ACPI_TYPE_STRING:
+		out_vfio_objs->type = VFIO_ACPI_OBJECT_TYPE_STRING;
+		if (objs->string.length + 1 > cur_buf_len)
+			return -ENOBUFS;
+
+		if (copy_to_user((void __user *)cur_buf, objs->string.pointer,
+				 objs->string.length + 1))
+			return -EFAULT;
+
+		out_vfio_objs->string.length = objs->string.length;
+		out_vfio_objs->string.pointer = cur_buf;
+		cur_buf += objs->string.length + 1;
+		cur_buf_len -= objs->string.length + 1;
+		break;
+
+	case ACPI_TYPE_BUFFER:
+		out_vfio_objs->type = VFIO_ACPI_OBJECT_TYPE_BUFFER;
+		if (objs->buffer.length > cur_buf_len)
+			return -ENOBUFS;
+
+		if (copy_to_user((void __user *)cur_buf, objs->buffer.pointer,
+				 objs->buffer.length))
+			return -EFAULT;
+
+		out_vfio_objs->buffer.length = objs->buffer.length;
+		out_vfio_objs->buffer.pointer = cur_buf;
+		cur_buf += objs->buffer.length;
+		cur_buf_len -= objs->buffer.length;
+		break;
+
+	case ACPI_TYPE_PACKAGE: {
+		/* The package elements memory should be aligned to 8 bytes */
+		union vfio_acpi_object __user *elements =
+			(union vfio_acpi_object __user *)PTR_ALIGN(cur_buf, sizeof(u64));
+		union vfio_acpi_object *tmp_elements;
+		u64 actual_len;
+		u32 i;
+
+		/*
+		 * The actual buffer length including the space used for
+		 * alignment.
+		 */
+		actual_len = (u8 __user *)elements - cur_buf +
+			     sizeof(*elements) * objs->package.count;
+
+		if (cur_buf_len < actual_len)
+			return -ENOBUFS;
+
+		cur_buf += actual_len;
+		cur_buf_len -= actual_len;
+
+		tmp_elements = kcalloc(objs->package.count, sizeof(*tmp_elements), GFP_KERNEL);
+		if (!tmp_elements)
+			return -ENOBUFS;
+
+		for (i = 0; i < objs->package.count; i++) {
+			int ret;
+
+			ret = vfio_create_user_acpi_objs(&objs->package.elements[i],
+							 &tmp_elements[i],
+							 &cur_buf, &cur_buf_len);
+			if (ret) {
+				kfree(tmp_elements);
+				return ret;
+			}
+		}
+
+		if (copy_to_user((void __user *)elements, tmp_elements,
+				 objs->package.count * sizeof(*elements))) {
+			kfree(tmp_elements);
+			return -EFAULT;
+		}
+
+		out_vfio_objs->type = VFIO_ACPI_OBJECT_TYPE_PACKAGE;
+		out_vfio_objs->package.count = objs->package.count;
+		out_vfio_objs->package.elements = elements;
+		kfree(tmp_elements);
+		break;
+	}
+
+	default:
+		return -EINVAL;
+	}
+
+	*buf = cur_buf;
+	*buf_len = cur_buf_len;
+
+	return 0;
+}
+
 static long vfio_pci_core_ioctl_internal(struct vfio_device *core_vdev,
 					 unsigned int cmd, unsigned long arg)
 {
@@ -1283,6 +1508,100 @@ hot_reset_release:
 		if (request_resume)
 			pm_runtime_resume(&pdev->dev);
 
+		return 0;
+	} else if (cmd == VFIO_DEVICE_ACPI) {
+		struct vfio_device_acpi vfio_acpi;
+		struct acpi_object_list params, *params_ptr = NULL;
+		union acpi_object *objs = NULL;
+		acpi_handle handle = ACPI_HANDLE(&vdev->pdev->dev);
+		char *pathname = NULL;
+		int ret = 0;
+
+		if (!handle)
+			return -ENODEV;
+
+		minsz = offsetofend(struct vfio_device_acpi, pathname);
+
+		if (copy_from_user(&vfio_acpi, (void __user *)arg, minsz))
+			return -EFAULT;
+
+		if (vfio_acpi.argsz < minsz ||
+		    (vfio_acpi.out_buffer_size != 0 && !vfio_acpi.out_buffer))
+			return -EINVAL;
+
+		if (vfio_acpi.pathname) {
+			pathname = strndup_user((const char __user *)vfio_acpi.pathname,
+						PAGE_SIZE);
+			if (IS_ERR(pathname))
+				return -ENOMEM;
+		}
+
+		/*
+		 * If parameter count is non-zero then create the ACPI objects
+		 * parameter list from VFIO ACPI parameters.
+		 */
+		if (vfio_acpi.count > 0) {
+			ret =  vfio_create_acpi_objs((void __user *)(arg + minsz),
+						     vfio_acpi.count, &objs);
+			if (ret)
+				goto free_pathname;
+
+			params.count = vfio_acpi.count;
+			params.pointer = objs;
+			params_ptr = &params;
+		}
+
+		/*
+		 * If out buffer is provided that means the user is expecting
+		 * result from this ACPI call. After ACPI call result will be
+		 * returned back in acpi_object and same needs to converted to
+		 * vfio_acpi_object. Since the result can contain string,
+		 * buffer and package so for this we need user-space buffer.
+		 * These buffers will be allocated from the buffer provided by
+		 * user and its pointer will be filled in the vfio_acpi_object
+		 * fields. The error -ENOBUFS will be returned if this buffer
+		 * space is not sufficient.
+		 */
+		if (vfio_acpi.out_buffer_size != 0) {
+			struct acpi_buffer out_buffer = {
+					ACPI_ALLOCATE_BUFFER, NULL
+				};
+			union acpi_object const *out_obj;
+			u8 __user *cur_buf = vfio_acpi.out_buffer;
+			u64 cur_buf_len = vfio_acpi.out_buffer_size;
+
+			if (ACPI_FAILURE(acpi_evaluate_object(handle, pathname,
+							      params_ptr,
+							      &out_buffer)) ||
+			    !out_buffer.pointer) {
+				ret = -ENODEV;
+				goto free_objs;
+			}
+
+			out_obj = (union acpi_object const *)out_buffer.pointer;
+			ret = vfio_create_user_acpi_objs(out_obj,
+							 &vfio_acpi.out_acpi_object,
+							 &cur_buf, &cur_buf_len);
+			kfree(out_buffer.pointer);
+
+			if (ret)
+				goto free_objs;
+
+			if (copy_to_user((void __user *)arg, &vfio_acpi, minsz))
+				ret = -EFAULT;
+
+		} else if (ACPI_FAILURE(acpi_evaluate_object(handle,
+						pathname, params_ptr,
+						NULL))) {
+			ret = -ENODEV;
+		}
+
+free_objs:
+		if (objs)
+			vfio_free_acpi_objs(objs, vfio_acpi.count);
+free_pathname:
+		kfree(pathname);
+
 		return ret;
 	}
 
@@ -1307,6 +1626,7 @@ long vfio_pci_core_ioctl(struct vfio_device *core_vdev, unsigned int cmd,
 	case VFIO_DEVICE_POWER_MANAGEMENT:
 	case VFIO_DEVICE_GET_INFO:
 	case VFIO_DEVICE_FEATURE:
+	case VFIO_DEVICE_ACPI:
 		skip_runtime_resume = true;
 		break;
 
