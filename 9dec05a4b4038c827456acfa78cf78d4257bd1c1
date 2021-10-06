@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb3e2b9d_6fc5628c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-10-06T15:44:09Z",
+      "side": 1,
+      "message": "Proper fixing of issue mentioned b:197836367 requires proper locking rather than solution proposed in this patch.",
+      "revId": "9dec05a4b4038c827456acfa78cf78d4257bd1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77c945e7_f369ba6f",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-09-29T08:41:43Z",
       "side": 1,
       "message": "The result type of \"dev_get_drvdata(dev);\" may not be \"struct tpm_tis_data*\" on none TIS interface TPM devices. Accessing the did_vid on those devices would let the kernel crash. (For example: on the CR50_SPI interface TPM devices.)",
+      "range": {
+        "startLine": 931,
+        "startChar": 1,
+        "endLine": 931,
+        "endChar": 50
+      },
+      "revId": "9dec05a4b4038c827456acfa78cf78d4257bd1c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d6c5bc_7153a424",
+        "filename": "drivers/char/tpm/tpm_tis_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-10-06T15:44:09Z",
+      "side": 1,
+      "message": "Some comment from me.\nYi point is probably that after this change, \"tpm_tis_group\" will be exposed even \"tpm_tis_core_init()\" is not called, which is done exclusively from tpm_tis_init(), tpm_tis_spi_init() and tpm_tis_synquacer_init() (I assume those are the only entry points for device registration with TIS interface).\nWe simply cannot register this sysfs attr group if device does not have TIS interface.\n\nTechnically there are two loops that check for NON NULL condition iterating over group array in tpm_add_legacy_sysfs() and tpm_del_legacy_sysfs().\n\nThe WARN_ON() mentioned in b:197836367 is probably remainder of FIXME explained line above. Proper fix should \"explicitly lock chip-\u003eops for TPM 2.0\"",
+      "parentUuid": "77c945e7_f369ba6f",
       "range": {
         "startLine": 931,
         "startChar": 1,
