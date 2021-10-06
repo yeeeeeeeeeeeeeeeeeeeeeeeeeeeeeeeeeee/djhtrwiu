@@ -16,6 +16,41 @@
       "message": "!!retry-bot-review!!",
       "revId": "8b0a9617503daec975b3bd44769b0cf136dd2da8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d779ca58_8659fee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-10-06T09:19:59Z",
+      "side": 1,
+      "message": "CR+2 after you make Seanbot happy again 😊",
+      "revId": "8b0a9617503daec975b3bd44769b0cf136dd2da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91aca9d1_557df7bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-10-06T09:19:59Z",
+      "side": 1,
+      "message": "The maintainers rebased the bluetooth-next branch, your commit is assigned a different commit hash now: 4139ff0083302692d44037dd38ca9894979a2bb6",
+      "parentUuid": "5fc66487_61a57d7e",
+      "revId": "8b0a9617503daec975b3bd44769b0cf136dd2da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
