@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab38f42_5792e653",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-10-07T07:38:34Z",
+      "side": 1,
+      "message": "return ret?",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 24
+      },
+      "revId": "a45c9e4a3fd623a7ffc3bc331abf493179e14b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e23eb8_6187f78c",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2021-10-07T07:38:34Z",
+      "side": 1,
+      "message": "goto exit_clk_disable?",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 25
+      },
+      "revId": "a45c9e4a3fd623a7ffc3bc331abf493179e14b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
