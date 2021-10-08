@@ -70,6 +70,24 @@
       "parentUuid": "7402a2a6_0f77b05d",
       "revId": "84c278c1c8ffa4a83356276ef8c29b1491be7ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86141614_a86c123e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2021-10-08T04:50:27Z",
+      "side": 1,
+      "message": "\u003e \u003e This patch is only missing in v4.19, I just cherry-picked it in v4.19 branch, please check, thanks.\n\u003e I don\u0027t see this patch on both v5.4 and v5.10, is that because cs/ have problems?\n\nNo. I was confused about my local branch. Now it\u0027s cherry-picked.\n\u003e \n\u003e \u003e TEST section has been updated.\n\u003e It\u0027s not updated. Forgot to repo upload?\n\nYou are right. Now is updated.",
+      "parentUuid": "adc5c105_f25ed0bc",
+      "revId": "84c278c1c8ffa4a83356276ef8c29b1491be7ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
