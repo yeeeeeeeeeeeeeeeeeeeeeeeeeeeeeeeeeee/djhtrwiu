@@ -868,6 +868,9 @@ error:
 static const struct v4l2_subdev_core_ops imgsensor_core_ops = {
 	.s_power = imgsensor_set_power,
 	.ioctl = adaptor_ioctl,
+#ifdef CONFIG_COMPAT
+	.compat_ioctl32 = adaptor_compat_ioctl,
+#endif
 };
 
 static const struct v4l2_subdev_video_ops imgsensor_video_ops = {
