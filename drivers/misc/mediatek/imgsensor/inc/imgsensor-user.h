@@ -83,6 +83,13 @@ struct mtk_base_gain_iso_n_step {
 	__u32 gain_type;
 };
 
+#if defined(CONFIG_COMPAT)
+struct mtk_crop_by_scenario_compat {
+	__u32 scenario_id;
+	compat_uptr_t p_winsize;
+};
+#endif
+
 struct mtk_crop_by_scenario {
 	__u32 scenario_id;
 	struct SENSOR_WINSIZE_INFO_STRUCT *p_winsize;
@@ -234,6 +241,15 @@ struct mtk_min_max_fps {
 	__u32 max_fps;
 };
 
+#if defined(CONFIG_COMPAT)
+struct mtk_feature_info_compat {
+	__u32 scenario_id;
+	compat_uptr_t p_info;
+	compat_uptr_t p_config;
+	compat_uptr_t p_resolution;
+};
+#endif
+
 struct mtk_feature_info {
 	__u32 scenario_id;
 	struct ACDK_SENSOR_INFO_STRUCT *p_info;
@@ -265,6 +281,13 @@ struct mtk_stagger_target_scenario {
 	__u32 target_scenario_id;
 };
 
+#if defined(CONFIG_COMPAT)
+struct mtk_seamless_target_scenarios_compat {
+	__u32 scenario_id;
+	__u32 count;
+	compat_uptr_t *target_scenario_ids;
+};
+#endif
 struct mtk_seamless_target_scenarios {
 	__u32 scenario_id;
 	__u32 count;

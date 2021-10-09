@@ -1213,3 +1213,317 @@ long adaptor_ioctl(struct v4l2_subdev *sd, unsigned int cmd, void *arg)
 	return ret;
 }
 
+/* =================================================*/
+/* =================================================*/
+#if defined(CONFIG_COMPAT)
+static int g_def_fps_by_scenario_compat(struct adaptor_ctx *ctx, void *arg)
+{
+	struct mtk_fps_by_scenario info;
+	struct mtk_fps_by_scenario __user *p_user_info = arg;
+	union feature_para para;
+	u32 len;
+
+	if (copy_from_user(&info, p_user_info, sizeof(info))) {
+		dev_err(ctx->dev, "Failed to copy from user_ptr=%p, size=%zu",
+			p_user_info, sizeof(info));
+		return -EFAULT;
+	}
+
+	para.u64[0] = info.scenario_id;
+	para.u64[1] = (u64)&info.fps;
+
+	subdrv_call(ctx, feature_control,
+		SENSOR_FEATURE_GET_DEFAULT_FRAME_RATE_BY_SCENARIO,
+		para.u8, &len);
+
+	if (copy_to_user(p_user_info, &info, sizeof(info))) {
+		dev_err(ctx->dev,
+			"Failed to copy to user_ptr=%p, size=%zu",
+			p_user_info, sizeof(info));
+		return -EFAULT;
+	}
+
+	return 0;
+}
+
+static int g_crop_by_scenario_compat(struct adaptor_ctx *ctx, void *arg)
+{
+	struct mtk_crop_by_scenario_compat crop_info;
+	struct mtk_crop_by_scenario_compat __user *p_crop_info = arg;
+	union feature_para para;
+	u32 len;
+	struct SENSOR_WINSIZE_INFO_STRUCT winsize;
+
+	if (copy_from_user(&crop_info, p_crop_info, sizeof(crop_info))) {
+		dev_err(ctx->dev, "Failed to copy from user_ptr=%p, size=%zu",
+			p_crop_info, sizeof(crop_info));
+		return -EFAULT;
+	}
+
+	para.u64[0] = crop_info.scenario_id;
+	para.u64[1] = (u64)&winsize;
+
+	memset(&winsize, 0, sizeof(winsize));
+
+	subdrv_call(ctx, feature_control,
+		SENSOR_FEATURE_GET_CROP_INFO,
+		para.u8, &len);
+
+	if (copy_to_user(compat_ptr(crop_info.p_winsize), &winsize, sizeof(winsize)))
+		return -EFAULT;
+
+	return 0;
+}
+
+static int g_feature_info_compat(struct adaptor_ctx *ctx, void *arg)
+{
+	struct mtk_feature_info_compat feature_info;
+	struct mtk_feature_info_compat __user *p_feature_info = arg;
+	struct workbuf workbuf1, workbuf2;
+	int ret;
+
+	if (copy_from_user(&feature_info, p_feature_info, sizeof(feature_info))) {
+		dev_err(ctx->dev, "Failed to copy from user_ptr=%p, size=%zu",
+			p_feature_info, sizeof(feature_info));
+		return -EFAULT;
+	}
+
+	ret = workbuf_get(&workbuf1, compat_ptr(feature_info.p_info),
+			sizeof(struct ACDK_SENSOR_INFO_STRUCT),
+			F_ZERO | F_WRITE);
+	if (ret)
+		return ret;
+
+	ret = workbuf_get(&workbuf2, compat_ptr(feature_info.p_config),
+			sizeof(struct ACDK_SENSOR_CONFIG_STRUCT),
+			F_ZERO | F_WRITE);
+	if (ret) {
+		workbuf_put(&workbuf1);
+		return ret;
+	}
+
+	subdrv_call(ctx, get_info,
+		feature_info.scenario_id, workbuf1.kbuf, workbuf2.kbuf);
+
+	ret = workbuf_put(&workbuf1);
+
+	ret = workbuf_put(&workbuf2);
+
+	if (ret)
+		return ret;
+
+	if (compat_ptr(feature_info.p_resolution))
+		ret = g_resolution(ctx, compat_ptr(feature_info.p_resolution));
+
+	return ret;
+}
+
+static int g_scenario_combo_info_compat(struct adaptor_ctx *ctx, void *arg)
+{
+	int ret;
+	struct mtk_scenario_combo_info *info = arg;
+
+	if (info->p_timing) {
+		struct sensor_mode *mode;
+		struct mtk_scenario_timing timing;
+
+		mode = find_sensor_mode_by_scenario(ctx, info->scenario_id);
+		if (!mode)
+			return -EINVAL;
+		timing.llp = mode->llp;
+		timing.fll = mode->fll;
+		timing.width = mode->width;
+		timing.height = mode->height;
+		timing.mipi_pixel_rate = mode->mipi_pixel_rate;
+		timing.max_framerate = mode->max_framerate;
+		timing.pclk = mode->pclk;
+		timing.linetime_in_ns = mode->linetime_in_ns;
+		if (copy_to_user(info->p_timing, &timing, sizeof(timing)))
+			return -EFAULT;
+	}
+
+	if (info->p_vcinfo) {
+		struct mtk_vcinfo_by_scenario vcinfo = {
+			.scenario_id = info->scenario_id,
+			.p_vcinfo = info->p_vcinfo,
+		};
+		ret = g_vcinfo_by_scenario(ctx, &vcinfo);
+		if (ret)
+			return ret;
+	}
+
+	if (info->p_winsize) {
+		struct mtk_crop_by_scenario_compat crop = {
+			.scenario_id = info->scenario_id,
+			.p_winsize = ptr_to_compat(info->p_winsize),
+		};
+		ret = g_crop_by_scenario_compat(ctx, &crop);
+		if (ret)
+			return ret;
+	}
+
+	if (info->p_pd) {
+		struct mtk_pdaf_info_by_scenario pdaf = {
+			.scenario_id = info->scenario_id,
+			.p_pd = info->p_pd,
+		};
+		ret = g_pdaf_info_by_scenario(ctx, &pdaf);
+		if (ret)
+			return ret;
+	}
+
+	return 0;
+}
+
+static int g_sensor_info_compat(struct adaptor_ctx *ctx, void *arg)
+{
+	struct mtk_sensor_info sensor_info;
+	struct mtk_sensor_info __user *p_user_info = arg;
+
+	if (copy_from_user(&sensor_info, p_user_info, sizeof(sensor_info))) {
+		dev_err(ctx->dev, "Failed to copy from user_ptr=%p, size=%zu",
+			p_user_info, sizeof(sensor_info));
+		return -EFAULT;
+	}
+
+	snprintf(sensor_info.name, sizeof(sensor_info.name), "%s", ctx->subdrv->name);
+	sensor_info.id = ctx->subdrv->id;
+
+	/* read property */
+	of_property_read_u32(ctx->dev->of_node, "dir", &sensor_info.dir);
+	of_property_read_u32(ctx->dev->of_node, "orientation",
+			&sensor_info.orientation);
+	of_property_read_u32(ctx->dev->of_node, "h_fov", &sensor_info.horizontalFov);
+	of_property_read_u32(ctx->dev->of_node, "v_fov", &sensor_info.verticalFov);
+
+
+	if (copy_to_user(p_user_info, &sensor_info, sizeof(sensor_info))) {
+		dev_err(ctx->dev,
+			"Failed to copy to user_ptr=%p, size=%zu",
+			p_user_info, sizeof(sensor_info));
+		return -EFAULT;
+	}
+
+	return 0;
+}
+
+static int g_seamless_switch_scenario_compat(struct adaptor_ctx *ctx, void *arg)
+{
+	struct mtk_seamless_target_scenarios_compat target_info;
+	struct mtk_seamless_target_scenarios_compat __user *p_target = arg;
+
+	u32 target_scenario_ids[SENSOR_SCENARIO_ID_MAX];
+	int ret = 0, i = 0;
+	union feature_para para;
+	u32 len, count = 0;
+
+	if (!ctx || !p_target)
+		return -EINVAL;
+
+	if (copy_from_user(&target_info, p_target, sizeof(target_info))) {
+		dev_err(ctx->dev, "Failed to copy from user_ptr=%p, size=%zu",
+			p_target, sizeof(target_info));
+		return -EFAULT;
+	}
+
+
+	dev_info(ctx->dev, "[%s]scenario %u\n", __func__, target_info.scenario_id);
+
+	for (i = 0; i < SENSOR_SCENARIO_ID_MAX; ++i)
+		target_scenario_ids[i] = SENSOR_SCENARIO_ID_NONE;
+
+	para.u64[0] = target_info.scenario_id;
+	para.u64[1] = (uintptr_t)target_scenario_ids;
+
+	subdrv_call(ctx, feature_control,
+		SENSOR_FEATURE_GET_SEAMLESS_SCENARIOS,
+		para.u8, &len);
+
+	while (count < SENSOR_SCENARIO_ID_MAX &&
+		target_scenario_ids[count] != SENSOR_SCENARIO_ID_NONE) {
+		dev_info(ctx->dev, "%s target %u\n", __func__,
+				target_scenario_ids[count]);
+		++count;
+	}
+
+	if(!copy_to_user(p_target->target_scenario_ids,
+				 target_scenario_ids, sizeof(target_scenario_ids)))
+		dev_err(ctx->dev, "copy_to_user failed\n");
+
+	p_target->count = count;
+
+	return ret;
+}
+
+
+static const struct ioctl_entry compat_ioctl_list[] = {
+	/* GET */
+	{VIDIOC_MTK_G_DEF_FPS_BY_SCENARIO, g_def_fps_by_scenario_compat},
+	{VIDIOC_MTK_G_PCLK_BY_SCENARIO, g_pclk_by_scenario},
+	{VIDIOC_MTK_G_LLP_FLL_BY_SCENARIO, g_llp_fll_by_scenario},
+	{VIDIOC_MTK_G_GAIN_RANGE_BY_SCENARIO, g_gain_range_by_scenario},
+	{VIDIOC_MTK_G_MIN_SHUTTER_BY_SCENARIO, g_min_shutter_by_scenario},
+	{VIDIOC_MTK_G_CROP_BY_SCENARIO, g_crop_by_scenario_compat},
+	{VIDIOC_MTK_G_VCINFO_BY_SCENARIO, g_vcinfo_by_scenario},
+	{VIDIOC_MTK_G_PDAF_INFO_BY_SCENARIO, g_pdaf_info_by_scenario},
+	{VIDIOC_MTK_G_LLP_FLL, g_llp_fll},
+	{VIDIOC_MTK_G_PCLK, g_pclk},
+	{VIDIOC_MTK_G_BINNING_TYPE, g_binning_type},
+	{VIDIOC_MTK_G_TEST_PATTERN_CHECKSUM, g_test_pattern_checksum},
+	{VIDIOC_MTK_G_BASE_GAIN_ISO_N_STEP, g_base_gain_iso_n_step},
+	{VIDIOC_MTK_G_OFFSET_TO_START_OF_EXPOSURE,
+		g_offset_to_start_of_exposure},
+	{VIDIOC_MTK_G_ANA_GAIN_TABLE_SIZE, g_ana_gain_table_size},
+	{VIDIOC_MTK_G_ANA_GAIN_TABLE, g_ana_gain_table},
+	{VIDIOC_MTK_G_PDAF_DATA, g_pdaf_data},
+	{VIDIOC_MTK_G_PDAF_CAP, g_pdaf_cap},
+	{VIDIOC_MTK_G_PDAF_REGS, g_pdaf_regs},
+	{VIDIOC_MTK_G_MIPI_PIXEL_RATE, g_mipi_pixel_rate},
+	{VIDIOC_MTK_G_HDR_CAP, g_hdr_cap},
+	{VIDIOC_MTK_G_DELAY_INFO, g_delay_info},
+	{VIDIOC_MTK_G_FEATURE_INFO, g_feature_info_compat},
+	{VIDIOC_MTK_G_4CELL_DATA, g_4cell_data},
+	{VIDIOC_MTK_G_AE_FRAME_MODE_FOR_LE, g_ae_frame_mode_for_le},
+	{VIDIOC_MTK_G_AE_EFFECTIVE_FRAME_FOR_LE, g_ae_effective_frame_for_le},
+	{VIDIOC_MTK_G_SCENARIO_COMBO_INFO, g_scenario_combo_info_compat},
+	{VIDIOC_MTK_G_SENSOR_INFO, g_sensor_info_compat},
+	{VIDIOC_MTK_G_EXPOSURE_MARGIN_BY_SCENARIO, g_exposure_margin_by_scenario},
+	{VIDIOC_MTK_G_SEAMLESS_SCENARIO, g_seamless_switch_scenario_compat},
+	{VIDIOC_MTK_G_CUSTOM_READOUT_BY_SCENARIO, g_custom_readout},
+	/* SET */
+	{VIDIOC_MTK_S_VIDEO_FRAMERATE, s_video_framerate},
+	{VIDIOC_MTK_S_MAX_FPS_BY_SCENARIO, s_max_fps_by_scenario},
+	{VIDIOC_MTK_S_FRAMERATE, s_framerate},
+	{VIDIOC_MTK_S_HDR, s_hdr},
+	{VIDIOC_MTK_S_PDAF_REGS, s_pdaf_regs},
+	{VIDIOC_MTK_S_PDAF, s_pdaf},
+	{VIDIOC_MTK_S_MIN_MAX_FPS, s_min_max_fps},
+	{VIDIOC_MTK_S_LSC_TBL, s_lsc_tbl},
+	{VIDIOC_MTK_S_CONTROL, s_control},
+	{VIDIOC_MTK_S_TG, s_tg},
+};
+
+long compat_ioctl(struct v4l2_subdev *sd, unsigned int cmd, void *arg)
+{
+	int i, ret = -ENOIOCTLCMD;
+	struct adaptor_ctx *ctx = sd_to_ctx(sd);
+
+	/* dispatch ioctl request */
+	for (i = 0; i < ARRAY_SIZE(compat_ioctl_list); i++) {
+		if (compat_ioctl_list[i].cmd == cmd) {
+			ret = compat_ioctl_list[i].func(ctx, arg);
+			break;
+		}
+	}
+
+	return ret;
+}
+
+long adaptor_compat_ioctl(struct v4l2_subdev *sd, unsigned int cmd, unsigned long ularg)
+{
+	int ret = compat_ioctl(sd, cmd, (void *)ularg);
+
+	return ret;
+}
+#endif
+

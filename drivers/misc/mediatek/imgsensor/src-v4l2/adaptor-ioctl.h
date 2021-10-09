@@ -5,5 +5,7 @@
 #define __ADAPTOR_IOCTL_H__
 
 long adaptor_ioctl(struct v4l2_subdev *sd, unsigned int cmd, void *arg);
-
+#if defined(CONFIG_COMPAT)
+long adaptor_compat_ioctl(struct v4l2_subdev *sd, unsigned int cmd, unsigned long ularg);
+#endif
 #endif
