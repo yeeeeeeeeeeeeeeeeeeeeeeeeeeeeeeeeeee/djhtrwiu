@@ -9,21 +9,8 @@
 #include "adaptor-ioctl.h"
 #include "adaptor-i2c.h"
 
-#define GAIN_TBL_SIZE 4096
-#define sd_to_ctx(__sd) container_of(__sd, struct adaptor_ctx, sd)
 
-#define F_READ 1
-#define F_ZERO 2
-#define F_WRITE 4
-
-struct workbuf {
-	void *kbuf;
-	void __user *ubuf;
-	int size;
-	int flags;
-};
-
-static inline struct sensor_mode *
+inline struct sensor_mode *
 find_sensor_mode_by_scenario(struct adaptor_ctx *ctx, int scenario_id)
 {
 	int i;
@@ -36,7 +23,7 @@ find_sensor_mode_by_scenario(struct adaptor_ctx *ctx, int scenario_id)
 	return NULL;
 }
 
-static int workbuf_get(struct workbuf *workbuf, void *ubuf, int size, int flags)
+int workbuf_get(struct workbuf *workbuf, void *ubuf, int size, int flags)
 {
 	void *kbuf;
 
@@ -67,7 +54,7 @@ static int workbuf_get(struct workbuf *workbuf, void *ubuf, int size, int flags)
 	return 0;
 }
 
-static int workbuf_put(struct workbuf *workbuf)
+int workbuf_put(struct workbuf *workbuf)
 {
 	if (workbuf->flags & F_WRITE) {
 		if (copy_to_user(workbuf->ubuf, workbuf->kbuf, workbuf->size)) {
@@ -124,7 +111,7 @@ static enum VC_FEATURE fd_desc_to_vc_feature(
 	return ret;
 }
 
-static void frame_desc_to_vcinfo2(
+void frame_desc_to_vcinfo2(
 		struct v4l2_mbus_frame_desc *fd,
 		struct SENSOR_VC_INFO2_STRUCT *vcinfo2)
 {
@@ -230,7 +217,7 @@ static void vcinfo_to_vcinfo2(
 }
 #endif /* IMGSENSOR_VC_ROUTING */
 
-static void vcinfo2_fill_output_format(
+void vcinfo2_fill_output_format(
 		struct SENSOR_VC_INFO2_STRUCT *vcinfo2,
 		enum ACDK_SENSOR_OUTPUT_DATA_FORMAT_ENUM fmt)
 {
@@ -1145,10 +1132,7 @@ static int s_tg(struct adaptor_ctx *ctx, void *arg)
 	return 0;
 }
 
-struct ioctl_entry {
-	unsigned int cmd;
-	int (*func)(struct adaptor_ctx *ctx, void *arg);
-};
+
 
 static const struct ioctl_entry ioctl_list[] = {
 	/* GET */
@@ -1212,4 +1196,6 @@ long adaptor_ioctl(struct v4l2_subdev *sd, unsigned int cmd, void *arg)
 
 	return ret;
 }
+
+
 

@@ -20,7 +20,8 @@ imgsensor-objs := \
 	adaptor-i2c.o \
 	adaptor-ctrls.o \
 	adaptor-ioctl.o \
-
+	adaptor-ioctl-compat.o \
+	
 define FILTER_DRV
 ifeq ($(wildcard $(IMGSENSOR_DRIVER_PATH)/camera_project/$(IMGSENSOR_PROJECT)/$(1)),)
 ifeq ($(wildcard $(IMGSENSOR_DRIVER_PATH)/common/$(1)),)
