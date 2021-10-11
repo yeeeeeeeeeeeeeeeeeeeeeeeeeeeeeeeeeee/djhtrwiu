@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9f2dc0_d52f0b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2021-10-11T20:56:36Z",
+      "side": 1,
+      "message": "rust obviously does what its name promises to do.",
+      "revId": "1192861c3d3f7e8b2b2f6fa3f2e7ba8bba3cf882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
