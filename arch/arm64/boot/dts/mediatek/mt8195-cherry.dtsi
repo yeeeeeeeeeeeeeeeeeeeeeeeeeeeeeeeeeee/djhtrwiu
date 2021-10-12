@@ -226,6 +226,13 @@
 			reg = <0 0x6A000000 0 0x100000>;
 			no-map;
 		};
+
+                vpu_reserve_memory: vpu_reserve_memory {
+			compatible = "mediatek,vpu_reserve_memory";
+			size = <0 0x1400000>; //20 MB
+			alignment = <0 0x10000>;
+			reg = <0 0x53000000 0 0x1400000>;
+		};
 	};
 };
 
@@ -244,6 +251,14 @@
 	apu_top: power-domain@0 {
 		domain-supply = <&mt6359_vproc1_buck_reg>;
 	};
+};
+
+&vpu_core0 {
+	memory-region = <&vpu_reserve_memory>;
+};
+
+&vpu_core1 {
+	memory-region = <&vpu_reserve_memory>;
 };
 
 &apusys_power {
