@@ -7,9 +7,24 @@
 #define QCOM_MDT_TYPE_MASK	(7 << 24)
 #define QCOM_MDT_TYPE_HASH	(2 << 24)
 #define QCOM_MDT_RELOCATABLE	BIT(27)
+#define MDT_IMAGE_ID_WCNSS	0
+#define MDT_IMAGE_ID_MODEM	1
+#define MDT_IMAGE_ID_MBA	2
+
+
+struct pil_mdt_image_info {
+	char name[8];
+	__le64 start;
+	__le32 size;
+} __attribute__((__packed__));
 
 struct device;
 struct firmware;
+
+bool is_timeout_disabled(void);
+int pil_mdt_write_image_info(struct device *dev,
+		struct pil_mdt_image_info *info,
+		unsigned int pil_mdt_image_id);
 
 #if IS_ENABLED(CONFIG_QCOM_MDT_LOADER)
 

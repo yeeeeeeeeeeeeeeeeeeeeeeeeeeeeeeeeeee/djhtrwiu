@@ -134,7 +134,7 @@ void machine_power_off(void)
  * to use. Implementing such co-ordination would be essentially impossible.
  */
 void machine_restart(char *cmd)
-{
+{	pr_info("vince machine_restart\n");
 	local_irq_disable();
 	smp_send_stop();
 

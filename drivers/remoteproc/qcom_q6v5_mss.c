@@ -116,6 +116,10 @@
 #define QDSP6SS_BOOT_CMD                0x404
 #define BOOT_FSM_TIMEOUT                10000
 
+/* Debug Timeout Timeout */
+#define QDSP6SS_COMPLETION_TIMEOUT	((is_timeout_disabled()) ? \
+							100000000 : 5000)
+
 struct reg_info {
 	struct regulator *reg;
 	int uV;
@@ -444,6 +448,8 @@ static int q6v5_load(struct rproc *rproc, const struct firmware *fw)
 
 	memcpy(mba_region, fw->data, fw->size);
 	q6v5_debug_policy_load(qproc, mba_region);
+	pil_mdt_write_image_info(qproc->dev, NULL,
+                               	 MDT_IMAGE_ID_MODEM);
 	memunmap(mba_region);
 
 	return 0;
@@ -512,7 +518,7 @@ static int q6v5_rmb_pbl_wait(struct q6v5 *qproc, int ms)
 		if (val)
 			break;
 
-		if (time_after(jiffies, timeout))
+		if (time_after(jiffies, timeout) && (!is_timeout_disabled()))
 			return -ETIMEDOUT;
 
 		msleep(1);
@@ -538,7 +544,7 @@ static int q6v5_rmb_mba_wait(struct q6v5 *qproc, u32 status, int ms)
 		else if (status && val == status)
 			break;
 
-		if (time_after(jiffies, timeout))
+		if (time_after(jiffies, timeout) && (!is_timeout_disabled()))
 			return -ETIMEDOUT;
 
 		msleep(1);
@@ -655,6 +661,9 @@ static int q6v5proc_reset(struct q6v5 *qproc)
 			q6v5_reset_deassert(qproc);
 			return ret;
 		}
+
+		dev_info(qproc->dev, "QDSP6SS out of reset.\n");
+
 		goto pbl_wait;
 	} else if (qproc->version == MSS_MSM8996 ||
 		   qproc->version == MSS_MSM8998) {
@@ -892,6 +901,8 @@ static int q6v5_mba_load(struct q6v5 *qproc)
 {
 	int ret;
 	int xfermemop_ret;
+	char mba_dev_name[8] = "mba";
+	struct pil_mdt_image_info mba_info;
 	bool mba_load_err = false;
 
 	qcom_q6v5_prepare(&qproc->q6v5);
@@ -976,6 +987,10 @@ static int q6v5_mba_load(struct q6v5 *qproc)
 		goto disable_active_clks;
 	}
 
+	strlcpy(mba_info.name, mba_dev_name, ARRAY_SIZE(mba_info.name));
+	mba_info.start = qproc->mba_phys;
+	mba_info.size =  SZ_4K;
+	pil_mdt_write_image_info(qproc->dev, &mba_info, MDT_IMAGE_ID_MBA);
 	writel(qproc->mba_phys, qproc->rmb_base + RMB_MBA_IMAGE_REG);
 	if (qproc->dp_size) {
 		writel(qproc->mba_phys + SZ_1M, qproc->rmb_base + RMB_PMI_CODE_START_REG);
@@ -1135,6 +1150,8 @@ static int q6v5_mpss_load(struct q6v5 *qproc)
 	void *ptr;
 	int ret;
 	int i;
+	char mpss_dev_name[8] = "modem";
+	struct pil_mdt_image_info mpss_info;
 
 	fw_name_len = strlen(qproc->hexagon_mdt_image);
 	if (fw_name_len <= 4)
@@ -1283,6 +1300,12 @@ static int q6v5_mpss_load(struct q6v5 *qproc)
 		dev_err(qproc->dev, "MPSS authentication failed: %d\n", ret);
 
 	qcom_pil_info_store("modem", qproc->mpss_phys, qproc->mpss_size);
+	
+	strlcpy(mpss_info.name, mpss_dev_name, ARRAY_SIZE(mpss_info.name));
+	mpss_info.start = qproc->mpss_phys;
+	mpss_info.size =  size;
+	pil_mdt_write_image_info(qproc->dev, &mpss_info,
+				 MDT_IMAGE_ID_MODEM);
 
 release_firmware:
 	release_firmware(fw);
@@ -1355,7 +1378,8 @@ static int q6v5_start(struct rproc *rproc)
 	if (ret)
 		goto reclaim_mpss;
 
-	ret = qcom_q6v5_wait_for_start(&qproc->q6v5, msecs_to_jiffies(5000));
+	ret = qcom_q6v5_wait_for_start(&qproc->q6v5,
+			msecs_to_jiffies(QDSP6SS_COMPLETION_TIMEOUT));
 	if (ret == -ETIMEDOUT) {
 		dev_err(qproc->dev, "start timed out\n");
 		goto reclaim_mpss;
@@ -1438,11 +1462,19 @@ static int qcom_q6v5_register_dump_segments(struct rproc *rproc,
 	return ret;
 }
 
+static unsigned long q6v5_panic(struct rproc *rproc)
+{
+	struct q6v5 *qproc = (struct q6v5 *)rproc->priv;
+
+	return qcom_q6v5_panic(&qproc->q6v5);
+}
+
 static const struct rproc_ops q6v5_ops = {
 	.start = q6v5_start,
 	.stop = q6v5_stop,
 	.parse_fw = qcom_q6v5_register_dump_segments,
 	.load = q6v5_load,
+	.panic = q6v5_panic,
 };
 
 static void qcom_msa_handover(struct qcom_q6v5 *q6v5)

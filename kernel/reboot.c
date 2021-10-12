@@ -520,6 +520,9 @@ EXPORT_SYMBOL_GPL(orderly_reboot);
 
 static int __init reboot_setup(char *str)
 {
+	
+	
+	pr_warn("QC-dump: reboot_setup entry reboot=*str=%s \n", str);
 	for (;;) {
 		enum reboot_mode *mode;
 
@@ -540,6 +543,7 @@ static int __init reboot_setup(char *str)
 		switch (*str) {
 		case 'w':
 			*mode = REBOOT_WARM;
+			pr_warn("QC-dump: reboot_setup  *mode = REBOOT_WARM;\n");
 			break;
 
 		case 'c':
