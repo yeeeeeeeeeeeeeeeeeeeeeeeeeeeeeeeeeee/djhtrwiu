@@ -2453,20 +2453,35 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
 #ifdef CONFIG_PM
 static int mt_suspend(struct hid_device *hdev, pm_message_t state)
 {
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct mt_haptic_device *haptic = &td->haptic;
+
 	/* High latency is desirable for power savings during S3/S0ix */
 	mt_set_modes(hdev, HID_LATENCY_HIGH, true, true);
+	if (td->is_haptic_touchpad && haptic->press_ordinal_cur &&
+	    haptic->release_ordinal_cur)
+		switch_ff_mode(hdev, haptic, MT_HAPTIC_MODE_DEVICE);
 	return 0;
 }
 
 static int mt_reset_resume(struct hid_device *hdev)
 {
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct mt_haptic_device *haptic = &td->haptic;
+
 	mt_release_contacts(hdev);
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+	if (td->is_haptic_touchpad && haptic->press_ordinal_cur &&
+	    haptic->release_ordinal_cur)
+		switch_ff_mode(hdev, haptic, MT_HAPTIC_MODE_KERNEL);
 	return 0;
 }
 
 static int mt_resume(struct hid_device *hdev)
 {
+	struct mt_device *td = hid_get_drvdata(hdev);
+	struct mt_haptic_device *haptic = &td->haptic;
+
 	/* Some Elan legacy devices require SET_IDLE to be set on resume.
 	 * It should be safe to send it to other devices too.
 	 * Tested on 3M, Stantum, Cypress, Zytronic, eGalax, and Elan panels. */
@@ -2474,6 +2489,9 @@ static int mt_resume(struct hid_device *hdev)
 	hid_hw_idle(hdev, 0, 0, HID_REQ_SET_IDLE);
 
 	mt_set_modes(hdev, HID_LATENCY_NORMAL, true, true);
+	if (td->is_haptic_touchpad && haptic->press_ordinal_cur &&
+	    haptic->release_ordinal_cur)
+		switch_ff_mode(hdev, haptic, MT_HAPTIC_MODE_KERNEL);
 
 	return 0;
 }
