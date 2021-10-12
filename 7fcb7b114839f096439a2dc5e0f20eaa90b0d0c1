@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877133de_f5573a64",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 9458,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-12T07:19:52Z",
+      "side": 1,
+      "message": "make this logic arch independent",
+      "revId": "7fcb7b114839f096439a2dc5e0f20eaa90b0d0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
