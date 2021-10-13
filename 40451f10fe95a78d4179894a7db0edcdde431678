@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae90cd4_f43e7adb",
+        "filename": "include/linux/kvm_host.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-13T01:35:33Z",
+      "side": 1,
+      "message": "A nit: maybe virt suspend handling can be moved to vcpu-\u003ekvm.`arch` \u003c- here.\n\nSo that arch specific vsuspend time code will be in `struct kvm_vcpu_arch` in `arch/x86/include/asm/kvm_host.h` and you don\u0027t need to add arch dependent code to arch independent part of KVM.",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 6
+      },
+      "revId": "40451f10fe95a78d4179894a7db0edcdde431678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c246d3d9_358c28f8",
+        "filename": "virt/kvm/kvm_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-13T01:35:33Z",
+      "side": 1,
+      "message": "A nit: maybe virt suspend init can be moved to arch specific code.",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 6
+      },
+      "revId": "40451f10fe95a78d4179894a7db0edcdde431678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

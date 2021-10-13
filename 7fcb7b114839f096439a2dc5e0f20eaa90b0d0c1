@@ -16,6 +16,24 @@
       "message": "make this logic arch independent",
       "revId": "7fcb7b114839f096439a2dc5e0f20eaa90b0d0c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d322c5c_0d24059c",
+        "filename": "arch/x86/kvm/x86.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 9458,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-10-13T01:35:33Z",
+      "side": 1,
+      "message": "Isn\u0027t this x86 specific?\n\nDifferent archs handle suspend differently and it seems that some of them don\u0027t need any trickery - e.g. arm64.",
+      "parentUuid": "877133de_f5573a64",
+      "revId": "7fcb7b114839f096439a2dc5e0f20eaa90b0d0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
