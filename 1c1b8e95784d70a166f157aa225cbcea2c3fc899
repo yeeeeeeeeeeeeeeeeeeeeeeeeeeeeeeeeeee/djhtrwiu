@@ -16,6 +16,23 @@
       "message": "I think it is alright to push this patch, but it will not work.  Please note, we need BDF with variant \"GO_MRBLAND\" ... Can you push new board file as well ?",
       "revId": "1c1b8e95784d70a166f157aa225cbcea2c3fc899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469f7a72_3dc54c28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-10-13T17:29:05Z",
+      "side": 1,
+      "message": "giving a temporary -1 for the BDF patch to come along.",
+      "revId": "1c1b8e95784d70a166f157aa225cbcea2c3fc899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
