@@ -350,7 +350,9 @@ void mdp_set_src_config(struct img_input *in,
 			struct mdp_frame *frame, struct vb2_buffer *vb);
 void mdp_set_dst_config(struct img_output *out,
 			struct mdp_frame *frame, struct vb2_buffer *vb);
-
+void mdp_set_scenario(struct mdp_dev *mdp,
+			struct img_ipi_frameparam *param,
+			struct mdp_frame *frame);
 int mdp_frameparam_init(struct mdp_frameparam *param);
 
 #endif  /* __MTK_MDP3_REGS_H__ */
