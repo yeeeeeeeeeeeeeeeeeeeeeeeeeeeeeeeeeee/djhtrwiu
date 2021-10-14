@@ -472,6 +472,7 @@ struct sta_info *sta_info_alloc(struct ieee80211_sub_if_data *sdata,
 		sta->cparams[i].target = local->cparams[i].target;
 		sta->cparams[i].interval = local->cparams[i].interval;
 		sta->cparams[i].ecn = local->cparams[i].ecn;
+		sta->cparams[i].ce_threshold_ect1 = false;
 	}
 
 	sta_dbg(sdata, "Allocated STA %pM\n", sta->sta.addr);
