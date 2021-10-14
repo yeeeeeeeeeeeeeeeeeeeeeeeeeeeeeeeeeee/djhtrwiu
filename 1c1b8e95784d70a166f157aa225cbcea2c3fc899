@@ -33,6 +33,24 @@
       "message": "giving a temporary -1 for the BDF patch to come along.",
       "revId": "1c1b8e95784d70a166f157aa225cbcea2c3fc899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b49160c_a16465b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-10-14T01:03:57Z",
+      "side": 1,
+      "message": "New board-2.bin Qualcomm is preparing. If the local verification is successful, he will upstream POC.",
+      "parentUuid": "2b5d60d3_8bc74a07",
+      "revId": "1c1b8e95784d70a166f157aa225cbcea2c3fc899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
