@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61f8393_c23b070e",
+        "filename": "include/linux/kvm_host.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1412469
+      },
+      "writtenOn": "2021-10-15T09:23:37Z",
+      "side": 1,
+      "message": "Remove this junk",
+      "range": {
+        "startLine": 1754,
+        "startChar": 6,
+        "endLine": 1754,
+        "endChar": 48
+      },
+      "revId": "42076aa185c4efebbbb6ac26e339fcd2ced1f842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
