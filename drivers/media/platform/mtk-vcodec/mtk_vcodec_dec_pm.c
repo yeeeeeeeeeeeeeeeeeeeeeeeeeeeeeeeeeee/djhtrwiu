@@ -173,6 +173,35 @@ static void mtk_vcodec_dec_clock_off(struct mtk_vcodec_dev *vdec_dev, int comp_i
 		clk_disable_unprepare(dec_clk->clk_info[i].vcodec_clk);
 }
 
+void mtk_vcodec_set_racing_info(struct mtk_vcodec_ctx *ctx)
+{
+	void __iomem *vdec_racing_addr;
+	int j;
+
+	mutex_lock(&ctx->dec_racing_info_mutex);
+	if (atomic_inc_return(&ctx->dec_active_cnt) == 1) {
+		vdec_racing_addr = ctx->dev->reg_base[1] + 0x100;
+		for (j = 0; j < 68; j++)
+			writel(ctx->vdec_racing_info[j],
+				vdec_racing_addr + j * 4);
+	}
+	mutex_unlock(&ctx->dec_racing_info_mutex);
+}
+
+void mtk_vcodec_get_racing_info(struct mtk_vcodec_ctx *ctx)
+{
+	void __iomem *vdec_racing_addr;
+	int j;
+
+	mutex_lock(&ctx->dec_racing_info_mutex);
+	if (atomic_dec_and_test(&ctx->dec_active_cnt)) {
+		vdec_racing_addr = ctx->dev->reg_base[1] + 0x100;
+		for (j = 0; j < 68; j++)
+			ctx->vdec_racing_info[j] = readl(vdec_racing_addr + j * 4);
+	}
+	mutex_unlock(&ctx->dec_racing_info_mutex);
+}
+
 static void mtk_vcodec_dec_enable_irq(struct mtk_vcodec_dev *vdec_dev,
 	int comp_idx)
 {
@@ -242,11 +271,13 @@ void mtk_vcodec_dec_enable_hardware(struct mtk_vcodec_ctx *ctx,
 		mtk_vcodec_dec_pw_on(ctx->dev, MTK_VDEC_LAT_SOC);
 		mtk_vcodec_dec_clock_on(ctx->dev, MTK_VDEC_LAT_SOC);
 	}
+	mtk_vcodec_set_racing_info(ctx);
 }
 
 void mtk_vcodec_dec_disable_hardware(struct mtk_vcodec_ctx *ctx,
 	int comp_idx)
 {
+	mtk_vcodec_get_racing_info(ctx);
 	mtk_vcodec_dec_disable_irq(ctx->dev, comp_idx);
 
 	if (VDEC_LAT_ARCH(ctx->dev->vdec_pdata->hw_arch) &&

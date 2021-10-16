@@ -36,6 +36,9 @@ struct vdec_lat_buf {
 	core_decode_cb_t core_decode;
 	struct list_head lat_list;
 	struct list_head core_list;
+
+	int core_is_done;
+	unsigned int read_ptr;
 };
 
 /**
