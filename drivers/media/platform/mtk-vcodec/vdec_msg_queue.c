@@ -21,7 +21,7 @@ static int vde_msg_queue_get_trans_size(int width, int height)
 	if (width > 1920 || height > 1088)
 		return (30 * 1024 * 1024);
 	else
-		return 6 * 1024 * 1024;
+		return 30 * 1024 * 1024;
 }
 
 int vdec_msg_queue_init(
@@ -83,6 +83,7 @@ int vdec_msg_queue_init(
 
 		lat_buf->ctx = ctx;
 		lat_buf->core_decode = core_decode;
+		lat_buf->core_is_done = 0;
 		vdec_msg_queue_buf_to_lat(lat_buf);
 	}
 

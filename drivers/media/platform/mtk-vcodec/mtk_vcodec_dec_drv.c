@@ -328,6 +328,9 @@ static int fops_vcodec_open(struct file *file)
 	}
 
 	list_add(&ctx->list, &dev->ctx_list);
+	atomic_set(&ctx->dec_active_cnt, 0);
+	memset(ctx->vdec_racing_info, 0 , sizeof(ctx->vdec_racing_info));
+	mutex_init(&ctx->dec_racing_info_mutex);
 
 	mutex_unlock(&dev->dev_mutex);
 	mtk_v4l2_debug(0, "%s decoder [%d]", dev_name(&dev->plat_dev->dev),

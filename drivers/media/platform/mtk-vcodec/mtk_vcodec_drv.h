@@ -348,6 +348,10 @@ struct mtk_vcodec_ctx {
 	unsigned int max_width;
 	unsigned int max_height;
 	struct vdec_msg_queue msg_queue;
+
+	atomic_t dec_active_cnt;
+	__u32 vdec_racing_info[68];
+	struct mutex dec_racing_info_mutex;
 };
 
 enum mtk_chip {
