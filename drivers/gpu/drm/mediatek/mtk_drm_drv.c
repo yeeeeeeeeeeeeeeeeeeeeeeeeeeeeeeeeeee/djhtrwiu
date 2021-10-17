@@ -165,8 +165,7 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_main[] = {
 static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] = {
 	DDP_COMPONENT_OVL_ADAPTOR,
 	DDP_COMPONENT_MERGE5,
-	//DDP_COMPONENT_DP_INTF1,
-	DDP_COMPONENT_DPI1,
+	DDP_COMPONENT_DP_INTF1,
 };
 
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
@@ -741,8 +740,6 @@ static const struct of_device_id mtk_ddp_comp_dt_ids[] = {
 	  .data = (void *)MTK_DPI },
 	{ .compatible = "mediatek,mt8183-dpi",
 	  .data = (void *)MTK_DPI },
-	{ .compatible = "mediatek,mt8195-dpi",
-          .data = (void *)MTK_DPI },
 	{ .compatible = "mediatek,mt2701-dsi",
 	  .data = (void *)MTK_DSI },
 	{ .compatible = "mediatek,mt8173-dsi",
