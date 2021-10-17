@@ -344,6 +344,10 @@ static irqreturn_t apu_wdt_isr(int irq, void *private_data)
 	spin_unlock_irqrestore(&apu->reg_lock, flags);
 	disable_irq_nosync(apu->wdt_irq_number);
 
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+	schedule_work(&apu->coredump_work);
+#endif
+
 	return IRQ_HANDLED;
 }
 
@@ -653,6 +657,16 @@ static int apu_probe(struct platform_device *pdev)
 	if (ret)
 		goto remove_apu_timesync;
 
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+	ret = apu_coredump_init(apu);
+	if (ret)
+		goto remove_apu_coredump;
+
+	ret = apu_procfs_init(pdev);
+	if (ret)
+		goto remove_apu_procfs;
+#endif
+
 	ret = apu_excep_init(apu);
 	if (ret < 0)
 		goto remove_apu_excep;
@@ -692,6 +706,14 @@ del_rproc:
 
 remove_apu_excep:
 	apu_excep_remove(apu);
+
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+remove_apu_procfs:
+	apu_procfs_remove(pdev);
+
+remove_apu_coredump:
+	apu_coredump_remove(apu);
+#endif
 
 remove_apu_timesync:
 	apu_timesync_remove(apu);
@@ -737,6 +759,10 @@ static int apu_remove(struct platform_device *pdev)
 	rproc_del(apu->rproc);
 	apu_deepidle_exit(apu);
 	apu_excep_remove(apu);
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+	apu_procfs_remove(pdev);
+	apu_coredump_remove(apu);
+#endif
 	apu_timesync_remove(apu);
 	apu_ipi_remove(apu);
 	apu_dram_boot_remove(apu);

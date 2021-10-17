@@ -289,11 +289,34 @@ static int mt8192_apu_memmap_init(struct mtk_apu *apu)
 		return -ENOMEM;
 	}
 
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+	apu->md32_debug_apb = ioremap(0x0d19c000, 0x1000);
+	if (IS_ERR((void const *)apu->md32_debug_apb)) {
+		dev_info(dev, "%s: md32_debug_apb remap base fail\n", __func__);
+		return -ENOMEM;
+	}
+
+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "md32_tcm");
+	if (!res) {
+		dev_info(dev, "%s: md32_tcm get resource fail\n", __func__);
+		return -ENODEV;
+	}
+	apu->md32_tcm = ioremap_wc(res->start, res->end - res->start + 1);
+	if (IS_ERR((void const *)apu->md32_tcm)) {
+		dev_info(dev, "%s: md32_tcm remap base fail\n", __func__);
+		return -ENOMEM;
+	}
+#endif
+
 	return 0;
 }
 
 static void mt8192_apu_memmap_remove(struct mtk_apu *apu)
 {
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+	iounmap(apu->md32_tcm);
+	iounmap(apu->md32_debug_apb);
+#endif
 	iounmap(apu->apu_wdt);
 	iounmap(apu->md32_sysctrl);
 	iounmap(apu->apu_mbox);

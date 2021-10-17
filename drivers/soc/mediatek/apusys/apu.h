@@ -220,6 +220,15 @@ struct mtk_apu {
 	spinlock_t sw_logger_spinlock; /* logger status update lock */
 	struct sw_logger_seq_data pseqdata_lock;
 	struct sw_logger_seq_data *pseqdata;
+
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+	/* exception and coredump */
+	void __iomem *md32_tcm;
+	void __iomem *md32_debug_apb;
+	void *coredump_buf;
+	dma_addr_t coredump_da;
+	struct work_struct coredump_work;
+#endif
 };
 
 struct apu_coredump {
@@ -254,6 +263,13 @@ static inline int sw_logger_config_init(struct mtk_apu *apu) { return 0; }
 static inline void sw_logger_config_remove(struct mtk_apu *apu) { }
 static inline int apu_sw_logger_init(struct mtk_apu *apu) { return 0; }
 static inline void apu_sw_logger_remove(struct mtk_apu *apu) { }
+#endif
+
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+int apu_procfs_init(struct platform_device *pdev);
+void apu_procfs_remove(struct platform_device *pdev);
+int apu_coredump_init(struct mtk_apu *apu);
+void apu_coredump_remove(struct mtk_apu *apu);
 #endif
 
 extern const struct mtk_apu_platdata mt8192_platdata;
