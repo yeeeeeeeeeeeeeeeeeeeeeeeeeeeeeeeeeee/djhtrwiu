@@ -18,10 +18,6 @@ mediatek-drm-y := mtk_disp_aal.o \
 		  mtk_drm_plane.o \
 		  mtk_dsi.o \
 		  mtk_dpi.o \
-		  mtk_dp_intf.o \
-		  mtk_dp.o \
-		  mtk_dp_hal.o \
-		  mtk_dp_debug.o \
 		  mtk_ethdr.o \
 		  mtk_mdp_rdma.o
 
