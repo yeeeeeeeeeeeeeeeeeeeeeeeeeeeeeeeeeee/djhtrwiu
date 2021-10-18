@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c56e39e_86366d41",
+        "filename": "drivers/soc/mediatek/apusys/mdw_hs.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-18T01:48:32Z",
+      "side": 1,
+      "message": "can we just put the function to stay with mdw_ioctl.c?",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "753c244a834aea25f22e8ff6de55e8047e118cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9978381b_a0b22ec0",
+        "filename": "drivers/soc/mediatek/apusys/mdw_mem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-18T01:48:32Z",
+      "side": 1,
+      "message": "u32 ?",
+      "range": {
+        "startLine": 79,
+        "startChar": 55,
+        "endLine": 79,
+        "endChar": 63
+      },
+      "revId": "753c244a834aea25f22e8ff6de55e8047e118cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2bdaa9_d21df7d4",
+        "filename": "drivers/soc/mediatek/apusys/mdw_mem.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-18T01:48:32Z",
+      "side": 1,
+      "message": "do you think we can moove the ioctl interface into stay with mdw_ioctl.c ?",
+      "range": {
+        "startLine": 341,
+        "startChar": 4,
+        "endLine": 341,
+        "endChar": 17
+      },
+      "revId": "753c244a834aea25f22e8ff6de55e8047e118cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
