@@ -16,6 +16,23 @@
       "message": "Marking Realtek\u0027s verified after rebase.",
       "revId": "9d2c56a335d7fd3d929fd8685ecb5330316e43de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe436ec_0e4a91f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-10-18T18:17:44Z",
+      "side": 1,
+      "message": "Brian, can you +2 this. After I rebase, I am marked as uploader and approval needed from non-uploader, same for the others.",
+      "revId": "9d2c56a335d7fd3d929fd8685ecb5330316e43de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
