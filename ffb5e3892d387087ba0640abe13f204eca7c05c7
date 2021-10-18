@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c46d28a_4278eb62",
+        "filename": "drivers/soc/mediatek/apusys/apu-device.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-18T01:34:07Z",
+      "side": 1,
+      "message": "Remove unused code?",
+      "revId": "ffb5e3892d387087ba0640abe13f204eca7c05c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83c00d0_cba5526b",
+        "filename": "drivers/soc/mediatek/apusys/apusys_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-18T01:34:07Z",
+      "side": 1,
+      "message": "Remove unused code?",
+      "revId": "ffb5e3892d387087ba0640abe13f204eca7c05c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
