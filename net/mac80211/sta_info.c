@@ -472,7 +472,8 @@ struct sta_info *sta_info_alloc(struct ieee80211_sub_if_data *sdata,
 		sta->cparams[i].target = local->cparams[i].target;
 		sta->cparams[i].interval = local->cparams[i].interval;
 		sta->cparams[i].ecn = local->cparams[i].ecn;
-		sta->cparams[i].ce_threshold_ect1 = false;
+		sta->cparams[i].ce_threshold_selector = 0;
+		sta->cparams[i].ce_threshold_mask = 0;
 	}
 
 	sta_dbg(sdata, "Allocated STA %pM\n", sta->sta.addr);
@@ -2464,6 +2465,8 @@ static void sta_update_codel_params(struct sta_info *sta, u32 thr)
 			sta->cparams[i].target = local->cparams[i].target;
 			sta->cparams[i].interval = local->cparams[i].interval;
 			sta->cparams[i].ecn = local->cparams[i].ecn;
+			sta->cparams[i].ce_threshold_selector = 0;
+			sta->cparams[i].ce_threshold_mask = 0;
 		}
 	}
 }
