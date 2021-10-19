@@ -1,0 +1,42 @@
+{
+  "comments": [
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3f37bc65_149593cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-19T01:07:46Z",
+      "side": 1,
+      "message": "stdout:\nscripts/kconfig/conf  --olddefconfig Kconfig\n#\n# configuration written to .config\n#\nscripts/kconfig/conf  --silentoldconfig Kconfig\n  CHK     include/config/kernel.release\n  CHK     include/generated/uapi/linux/version.h\n  CHK     include/generated/utsrelease.h\n  CHK     scripts/mod/devicetable-offsets.h\n  CHK     include/generated/timeconst.h\n  CHK     include/generated/bounds.h\n  CHK     include/generated/asm-offsets.h\n  CALL    scripts/checksyscalls.sh\n  CHK     include/generated/compile.h\n  GZIP    kernel/config_data.gz\n  CHK     kernel/config_data.h\n  CHECK   drivers/net/usb/r8152.c\n  CC [M]  drivers/net/usb/r8152.o\n  Building modules, stage 2.\n  MODPOST 222 modules\n  CC      drivers/net/usb/r8152.mod.o\n  LD [M]  drivers/net/usb/r8152.ko\n",
+      "revId": "783ea8824afb22c54005a3522f3d2b56b5910b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "robotId": "ChiefOfProtocol_buildW1",
+      "robotRunId": "0xdeadbeef",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "afe9f52d_3a587620",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518193
+      },
+      "writtenOn": "2021-10-19T01:07:46Z",
+      "side": 1,
+      "message": "stderr:\nIn file included from ./include/linux/workqueue.h:9,\n                 from ./include/linux/srcu.h:34,\n                 from ./include/linux/notifier.h:16,\n                 from ./include/linux/memory_hotplug.h:7,\n                 from ./include/linux/mmzone.h:913,\n                 from ./include/linux/gfp.h:6,\n                 from ./include/linux/slab.h:15,\n                 from drivers/net/usb/r8152.c:11:\n./include/linux/timer.h: In function ‘timer_setup’:\n./include/linux/timer.h:179:23: warning: cast between incompatible function types from ‘void (*)(struct timer_list *)’ to ‘void (*)(long unsigned int)’ [-Wcast-function-type]\n  179 |  __setup_timer(timer, (TIMER_FUNC_TYPE)callback,\n      |                       ^\n./include/linux/timer.h:144:25: note: in definition of macro ‘__setup_timer’\n  144 |   (_timer)-\u003efunction \u003d (_fn);    \\\n      |                         ^~~\nIn file included from ./include/linux/workqueue.h:9,\n                 from ./include/linux/rhashtable.h:26,\n                 from ./include/linux/ipc.h:7,\n                 from ./include/uapi/linux/sem.h:5,\n                 from ./include/linux/sem.h:9,\n                 from ./include/linux/sched.h:15,\n                 from ./arch/arm64/include/asm/compat.h:25,\n                 from ./arch/arm64/include/asm/stat.h:23,\n                 from ./include/linux/stat.h:6,\n                 from ./include/linux/module.h:10,\n                 from drivers/net/usb/r8152.mod.c:1:\n./include/linux/timer.h: In function ‘timer_setup’:\n./include/linux/timer.h:179:23: warning: cast between incompatible function types from ‘void (*)(struct timer_list *)’ to ‘void (*)(long unsigned int)’ [-Wcast-function-type]\n  179 |  __setup_timer(timer, (TIMER_FUNC_TYPE)callback,\n      |                       ^\n./include/linux/timer.h:144:25: note: in definition of macro ‘__setup_timer’\n  144 |   (_timer)-\u003efunction \u003d (_fn);    \\\n      |                         ^~~\n",
+      "revId": "783ea8824afb22c54005a3522f3d2b56b5910b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
