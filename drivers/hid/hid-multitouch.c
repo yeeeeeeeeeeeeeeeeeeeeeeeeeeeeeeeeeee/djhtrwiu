@@ -1946,10 +1946,48 @@ static void mt_ff_fill_effect_buf(struct mt_haptic_device *haptic,
 	spin_unlock_irqrestore(&haptic->manual_trigger_lock, flags);
 }
 
+static void switch_ff_mode(struct hid_device *hdev,
+			   struct mt_haptic_device *haptic, int mode)
+{
+	struct hid_report *rep = haptic->auto_trigger_report;
+	struct hid_field *field;
+	unsigned long flags;
+	s32 value;
+	int i, j;
+
+	if (mode == MT_HAPTIC_MODE_KERNEL) {
+		value = HID_MT_FF_ORDINAL_WAVEFORMSTOP;
+		input_mt_pressure_toggle(haptic->input_dev, 0);
+	} else {
+		value = haptic->default_auto_trigger;
+		input_mt_pressure_toggle(haptic->input_dev, 1);
+	}
+
+	/* Is some kind of deadlock with manual lock possible? */
+	spin_lock_irqsave(&haptic->auto_trigger_lock, flags);
+	for (i = 0; i < rep->maxfield; i++) {
+		field = rep->field[i];
+		/* Ignore if report count is out of bounds. */
+		if (field->report_count < 1)
+			continue;
+
+		for (j = 0; j < field->maxusage; j++) {
+			if (field->usage[j].hid == HID_HP_AUTOTRIGGER)
+				field->value[j] = value;
+		}
+	}
+
+	/* send the report */
+	hid_hw_request(hdev, rep, HID_REQ_SET_REPORT);
+	spin_unlock_irqrestore(&haptic->auto_trigger_lock, flags);
+	haptic->mode = mode;
+}
+
 static int hid_mt_ff_upload_effect(struct input_dev *dev,
 				   struct ff_effect *effect,
 				   struct ff_effect *old)
 {
+	struct hid_device *hdev = input_get_drvdata(dev);
 	struct ff_device *ff = dev->ff;
 	struct mt_haptic_device *haptic = ff->private;
 	int i, ordinal = 0;
@@ -1971,6 +2009,20 @@ static int hid_mt_ff_upload_effect(struct input_dev *dev,
 	/* Fill the buffer for the efect id */
 	mt_ff_fill_effect_buf(haptic, &effect->u.hid,
 			      &haptic->effect[effect->id], ordinal);
+
+	if (effect->id == RELEASE_HID_EFFECT_ID) {
+		if (haptic->press_ordinal_cur &&
+		    haptic->mode == MT_HAPTIC_MODE_DEVICE) {
+			switch_ff_mode(hdev, haptic, MT_HAPTIC_MODE_KERNEL);
+		}
+		haptic->release_ordinal_cur = ordinal;
+	} else if (effect->id == PRESS_HID_EFFECT_ID) {
+		if (haptic->release_ordinal_cur &&
+		    haptic->mode == MT_HAPTIC_MODE_DEVICE) {
+			switch_ff_mode(hdev, haptic, MT_HAPTIC_MODE_KERNEL);
+		}
+		haptic->press_ordinal_cur = ordinal;
+	}
 
 	return 0;
 }
@@ -2073,6 +2125,7 @@ static void ff_hid_effect_default(struct ff_effect *effect)
 static int hid_mt_ff_erase(struct input_dev *dev, int effect_id)
 {
 	struct mt_haptic_device *haptic = dev->ff->private;
+	struct hid_device *hdev = input_get_drvdata(dev);
 	struct ff_effect effect;
 	int ordinal;
 
@@ -2080,22 +2133,32 @@ static int hid_mt_ff_erase(struct input_dev *dev, int effect_id)
 	switch (effect_id) {
 	case RELEASE_HID_EFFECT_ID:
 		ordinal = haptic->release_ordinal_orig;
-		if (!ordinal)
+		haptic->release_ordinal_cur = ordinal;
+		if (!ordinal) {
 			ordinal = HID_MT_FF_ORDINAL_WAVEFORMNONE;
-		else
+			if (haptic->mode == MT_HAPTIC_MODE_KERNEL)
+				switch_ff_mode(hdev, haptic,
+					       MT_HAPTIC_MODE_DEVICE);
+		} else {
 			effect.u.hid.hid_usage = HID_HP_WAVEFORMRELEASE &
 				HID_USAGE;
+		}
 		mt_ff_fill_effect_buf(haptic, &effect.u.hid,
 				      &haptic->effect[effect_id],
 				      ordinal);
 		break;
 	case PRESS_HID_EFFECT_ID:
 		ordinal = haptic->press_ordinal_orig;
-		if (!ordinal)
+		haptic->press_ordinal_cur = ordinal;
+		if (!ordinal) {
 			ordinal = HID_MT_FF_ORDINAL_WAVEFORMNONE;
-		else
+			if (haptic->mode == MT_HAPTIC_MODE_KERNEL)
+				switch_ff_mode(hdev, haptic,
+					       MT_HAPTIC_MODE_DEVICE);
+		} else {
 			effect.u.hid.hid_usage = HID_HP_WAVEFORMPRESS &
 				HID_USAGE;
+		}
 		mt_ff_fill_effect_buf(haptic, &effect.u.hid,
 				      &haptic->effect[effect_id],
 				      ordinal);
@@ -2179,6 +2242,7 @@ static int mt_ff_init(struct hid_device *hdev)
 	haptic->hid_usage_map[HID_MT_FF_ORDINAL_WAVEFORMSTOP] =
 		HID_HP_WAVEFORMSTOP & HID_USAGE;
 
+	spin_lock_init(&haptic->auto_trigger_lock);
 	for (r = 0; r < haptic->auto_trigger_report->maxfield; r++) {
 		mt_parse_auto_trigger_field(haptic,
 					    haptic->auto_trigger_report->field[r]);
@@ -2220,7 +2284,6 @@ static int mt_ff_init(struct hid_device *hdev)
 			      HID_MT_FF_ORDINAL_WAVEFORMSTOP);
 
 
-	/* switch to kernel mode? */
 	haptic->mode = MT_HAPTIC_MODE_DEVICE;
 	/* convert units... */
 	haptic->press_threshold = convert_force_to_logical(haptic,
@@ -2246,6 +2309,7 @@ static int mt_ff_init(struct hid_device *hdev)
 		goto stop_buffer_free;
 	}
 
+	haptic->input_dev = dev;
 	ff = dev->ff;
 	ff->private = haptic;
 	ff->upload = hid_mt_ff_upload_effect;
