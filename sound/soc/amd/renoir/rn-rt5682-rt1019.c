@@ -393,6 +393,30 @@ SND_SOC_DAILINK_DEF(rt1019_1,
 	DAILINK_COMP_ARRAY(COMP_CODEC("i2c-10EC1019:01", "rt1019-aif"),
 			COMP_CODEC("i2c-10EC1019:02", "rt1019-aif")));
 
+static int max_event_int_spk(struct snd_soc_dapm_widget *w,
+                                       struct snd_kcontrol *k, int event)
+{
+        struct snd_soc_dapm_context *dapm = w->dapm;
+        struct snd_soc_card *card = dapm->card;
+        struct acp3x_platform_info *machine = snd_soc_card_get_drvdata(card);
+
+        switch (event) {
+        case SND_SOC_DAPM_POST_PMU:
+		if (gpio_is_valid(machine->spk_en))
+			gpio_set_value(machine->spk_en, 1);
+		break;
+       case SND_SOC_DAPM_PRE_PMD:
+		if (gpio_is_valid(machine->spk_en))
+			gpio_set_value(machine->spk_en, 0);
+		break;
+        default:
+                return -EINVAL;
+        }
+
+
+        return 0;
+}
+
 static struct snd_soc_codec_conf rt1019_conf[] = {
 	{
 		.dlc = COMP_CODEC_CONF("i2c-10EC1019:00"),
@@ -418,8 +442,8 @@ static struct snd_soc_codec_conf rt1019_conf_1[] = {
 static const struct snd_soc_dapm_widget acp3x_rn_1019_widgets[] = {
 	SND_SOC_DAPM_HP("Headphone Jack", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
-	SND_SOC_DAPM_SPK("Left Spk", NULL),
-	SND_SOC_DAPM_SPK("Right Spk", NULL),
+	SND_SOC_DAPM_SPK("Left Spk", max_event_int_spk),
+	SND_SOC_DAPM_SPK("Right Spk", max_event_int_spk),
 };
 
 static const struct snd_soc_dapm_widget acp3x_rn_5682_max_widgets[] = {
@@ -712,6 +736,20 @@ static int acp3x_rn_probe(struct platform_device *pdev)
 	card->dev = &pdev->dev;
 	platform_set_drvdata(pdev, card);
 	snd_soc_card_set_drvdata(card, machine);
+
+	ret = device_property_read_u32(&pdev->dev, "enspkr-gpio",
+					 &machine->spk_en);
+	if (ret) {
+		pr_err("spk_en gpio pin not defined %d\n",ret);
+        }
+	if (gpio_is_valid(machine->spk_en)) {
+		ret = devm_gpio_request(&pdev->dev, machine->spk_en, "spken");
+		if (ret < 0) {
+			pr_err("Cannot request GPIO Int_N, ret=%d\n", ret);
+			return ret;
+		}
+		gpio_direction_output(machine->spk_en, 0);
+	}
 
 	ret = acp_card_dai_links_create(card);
 	if (ret)

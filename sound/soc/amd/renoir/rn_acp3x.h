@@ -124,6 +124,7 @@ struct acp3x_platform_info {
 	u16 play_i2s_instance;
 	u16 cap_i2s_instance;
 	u16 capture_channel;
+	unsigned int spk_en;
 };
 
 struct i2s_dev_data {
