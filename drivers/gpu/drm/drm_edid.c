@@ -5065,6 +5065,8 @@ drm_parse_hdmi_vsdb_video(struct drm_connector *connector, const u8 *db)
 		      info->dvi_dual,
 		      info->max_tmds_clock);
 
+	return;
+
 	drm_parse_hdmi_deep_color_info(connector, db);
 }
 

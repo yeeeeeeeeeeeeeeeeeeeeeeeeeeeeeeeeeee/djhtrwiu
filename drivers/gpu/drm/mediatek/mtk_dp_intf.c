@@ -492,6 +492,8 @@ static void mtk_dpintf_config_color_format(struct mtk_dpintf *dpintf,
 		   (format == MTK_DPINTF_COLOR_FORMAT_YCBCR_422_FULL)) {
 		mtk_dpintf_config_yuv422_enable(dpintf, true);
 		mtk_dpintf_config_channel_swap(dpintf, MTK_DPINTF_OUT_CHANNEL_SWAP_RGB);
+		mtk_dpintf_mask(dpintf, DPINTF_CON, MATRIX_EN, MATRIX_EN);
+		mtk_dpintf_mask(dpintf, DPINTF_MATRIX_SET, RGB_TO_BT709, INT_MATRIX_SEL_MASK);
 	} else {
 		mtk_dpintf_config_yuv422_enable(dpintf, false);
 		mtk_dpintf_config_channel_swap(dpintf, MTK_DPINTF_OUT_CHANNEL_SWAP_RGB);
@@ -571,6 +573,8 @@ static int mtk_dpintf_power_on(struct mtk_dpintf *dpintf)
 	return ret;
 }
 
+extern bool force422;
+
 static int mtk_dpintf_set_display_mode(struct mtk_dpintf *dpintf,
 				    struct drm_display_mode *mode)
 {
@@ -590,6 +594,13 @@ static int mtk_dpintf_set_display_mode(struct mtk_dpintf *dpintf,
 	limit.c_top = 0xFFF;
 	limit.y_bottom = 0x0000;
 	limit.y_top = 0xFFF;
+
+	if (mode->clock > 540000) {
+		if (force422)
+			dpintf->color_format = MTK_DPINTF_COLOR_FORMAT_YCBCR_422;
+		else
+			dpintf->color_format = MTK_DPINTF_COLOR_FORMAT_RGB;
+	}
 
 	dpintf_pol.ck_pol = MTK_DPINTF_POLARITY_FALLING;
 	dpintf_pol.de_pol = MTK_DPINTF_POLARITY_RISING;

@@ -189,6 +189,8 @@ static bool mdrv_DPTx_AuxRead_DPCD(struct mtk_dp *mtk_dp, u8 ubCmd,
 	return bRet;
 }
 
+bool force422 = false;
+
 static void mdrv_DPTx_InitVariable(struct mtk_dp *mtk_dp)
 {
 	mtk_dp->training_info.ubDPSysVersion = DP_VERSION_14;
@@ -209,6 +211,14 @@ static void mdrv_DPTx_InitVariable(struct mtk_dp *mtk_dp)
 	mtk_dp->info.input_src = DPTX_SRC_DPINTF;
 	mtk_dp->info.format = DP_COLOR_FORMAT_RGB_444;
 	mtk_dp->info.depth = DP_COLOR_DEPTH_8BIT;
+
+	if (mtk_dp->mode.clock > 540000) {
+		if (force422)
+			mtk_dp->info.format = DP_COLOR_FORMAT_YUV_422;
+		else
+			mtk_dp->info.format = DP_COLOR_FORMAT_RGB_444;
+	}
+
 	if (!mtk_dp->info.bPatternGen)
 		mtk_dp->info.resolution = SINK_3840_2160;
 	mtk_dp->info.bSetAudioMute = false;
@@ -355,6 +365,8 @@ static void mdrv_DPTx_Set_MISC(struct mtk_dp *mtk_dp)
 {
 	u8 format, depth;
 	union MISC_T DPTX_MISC;
+
+	dev_info(mtk_dp->dev, "%s mtk_dp->info.format = 0x%d\n", __func__, mtk_dp->info.format);
 
 	format = mtk_dp->info.format;
 	depth = mtk_dp->info.depth;
@@ -1465,6 +1477,9 @@ static void mdrv_DPTx_Set_Color_Format(struct mtk_dp *mtk_dp, u8 ucColorFormat)
 	dev_info(mtk_dp->dev, "Set Color Format = 0x%x\n", ucColorFormat);
 
 	mtk_dp->info.format = ucColorFormat;
+
+	dev_info(mtk_dp->dev, "%s mtk_dp->info.format = 0x%x, ucColorFormat = 0x%x\n", __func__, mtk_dp->info.format, ucColorFormat);
+
 	mhal_DPTx_SetColorFormat(mtk_dp, ucColorFormat);
 }
 
@@ -2107,6 +2122,8 @@ static void mtk_dp_bridge_disable(struct drm_bridge *bridge)
 	if (!mtk_dp->enabled)
 		return;
 
+	force422 = false;
+
 	if (mhal_DPTx_GetHPDPinLevel(mtk_dp)) {
 		bTempBuffer = 0x2;
 		drm_dp_dpcd_write(&mtk_dp->aux, DPCD_00600, &bTempBuffer, 0x1);
@@ -2140,6 +2157,15 @@ static void mtk_dp_bridge_mode_set(struct drm_bridge *bridge,
 				     const struct drm_display_mode *adjusted_mode)
 {
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
+
+	if (mode->clock > 540000) {
+		if (force422)
+			mtk_dp->info.format = DP_COLOR_FORMAT_YUV_422;
+		else
+			mtk_dp->info.format = DP_COLOR_FORMAT_RGB_444;
+	}
+
+	dev_info(mtk_dp->dev, "%s mtk_dp->info.format = 0x%x\n", __func__, mtk_dp->info.format);
 
 	drm_mode_copy(&mtk_dp->mode, adjusted_mode);
 }
@@ -2201,12 +2227,27 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 			  const struct drm_display_mode *mode)
 {
 	struct mtk_dp *mtk_dp = dp_from_bridge(bridge);
-	u32 rx_linkrate;
+	u32 rx_linkrate, bpp = 24;
 
 	rx_linkrate = (u32)mtk_dp->training_info.ubLinkRate * 27000;
 
-	if (rx_linkrate * mtk_dp->training_info.ubLinkLaneCount < mode->clock * 24 / 8)
+	dev_info(mtk_dp->dev, "%s info->color_formats = 0x%x\n", __func__, info->color_formats);
+
+	if (info->color_formats & DRM_COLOR_FORMAT_YCRCB422)
+		bpp = 18;
+
+	dev_info(mtk_dp->dev, "%s %d mode->clock = %d, bpp = %d\n", __func__, __LINE__, mode->clock, bpp);
+
+	if (rx_linkrate * mtk_dp->training_info.ubLinkLaneCount < mode->clock * bpp / 8) {
+		dev_info(mtk_dp->dev, "%s %d mode->clock = %d, CLOCK HIGH\n", __func__, __LINE__,mode->clock);
 		return MODE_CLOCK_HIGH;
+	}
+
+	if (mode->clock > 540000) {
+		force422 = true;
+		dev_info(mtk_dp->dev, "%s force422 = true\n", __func__);
+		dev_info(mtk_dp->dev, "%s %d mode->clock = %d\n", __func__, __LINE__, mode->clock);
+	}
 
 	if (mode->clock > 600000)
 		return MODE_CLOCK_HIGH;
