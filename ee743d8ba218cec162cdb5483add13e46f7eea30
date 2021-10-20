@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee6d227_53feb63a",
+        "filename": "drivers/soc/mediatek/apusys/mdw_mem.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2021-10-20T14:19:35Z",
+      "side": 1,
+      "message": "H, JB, \nI pick the upstream patch in. I just remove the lines.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3233672/1\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3233673/1",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "ee743d8ba218cec162cdb5483add13e46f7eea30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
