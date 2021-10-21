@@ -9,6 +9,7 @@
 #include <media/v4l2-event.h>
 #include <media/videobuf2-dma-contig.h>
 #include "mtk-mdp3-m2m.h"
+#include "mdp-platform.h"
 
 static inline struct mdp_m2m_ctx *fh_to_ctx(struct v4l2_fh *fh)
 {
@@ -115,6 +116,9 @@ static void mdp_m2m_worker(struct work_struct *work)
 	frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE);
 	src_vb = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
 	mdp_set_src_config(&param.inputs[0], frame, &src_vb->vb2_buf);
+#if MDP_DUAL_PIPE_SUPPORT
+	mdp_set_scenario(ctx->mdp_dev, &param, frame);
+#endif
 
 	frame = ctx_get_frame(ctx, V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE);
 	dst_vb = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);
