@@ -25,7 +25,7 @@
 #define DITHER_EN				BIT(0)
 #define DISP_REG_DITHER_CFG			0x0020
 #define DITHER_RELAY_MODE			BIT(0)
-#define DITHER_ENGINE_EN			BIT(1)
+#define DITHER_ENGINE_EN			(BIT(1) | BIT(28)) // temp enable checksum
 #define DISP_DITHERING				BIT(2)
 #define DISP_REG_DITHER_SIZE			0x0030
 #define DISP_REG_DITHER_5			0x0114
@@ -59,12 +59,6 @@
 
 #define DISP_REG_UFO_START			0x0000
 #define UFO_BYPASS				BIT(2)
-
-struct mtk_ddp_comp_dev {
-	struct clk *clk;
-	void __iomem *regs;
-	struct cmdq_client_reg cmdq_reg;
-};
 
 void mtk_ddp_write(struct cmdq_pkt *cmdq_pkt, unsigned int value,
 		   struct cmdq_client_reg *cmdq_reg, void __iomem *regs,

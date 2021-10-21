@@ -10,6 +10,7 @@
 #include <linux/soc/mediatek/mtk-cmdq.h>
 #include <linux/soc/mediatek/mtk-mmsys.h>
 #include <linux/soc/mediatek/mtk-mutex.h>
+#include <linux/ktime.h>
 
 #include <asm/barrier.h>
 
@@ -24,6 +25,8 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_gem.h"
 #include "mtk_drm_plane.h"
+
+#define CMDQ_GET_TIME_US	(ktime_get_boottime_ns()/1000)
 
 /*
  * struct mtk_drm_crtc - MediaTek specific crtc structure.
@@ -281,10 +284,27 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	struct cmdq_client *cmdq_cl = container_of(cl, struct cmdq_client, client);
 	struct mtk_drm_crtc *mtk_crtc = container_of(cmdq_cl, struct mtk_drm_crtc, cmdq_client);
 	struct mtk_crtc_state *state;
-	unsigned int i;
+	unsigned int i = 0, checksum = 0;
 
 	if (data->sta < 0)
 		return;
+
+	for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+		if (mtk_crtc->ddp_comp[i]->id == DDP_COMPONENT_DITHER) {
+			struct mtk_ddp_comp_dev *priv = dev_get_drvdata(mtk_crtc->ddp_comp[i]->dev);
+
+			checksum = readl(priv->regs + 0x2c);
+			break;
+		}
+	}
+
+	data->pkt->rec_done = CMDQ_GET_TIME_US;
+	pr_info("%s: pkt:%p, [%s]: checksum=0x%x, submit=%llu, trigger=%llu, irq=%llu, done=%llu, hw cost=%llu, total cost=%llu",
+		__func__, data->pkt, ((data->pkt->gce_id == 0)?"DISP":"MDP"), checksum,
+		data->pkt->rec_submit, data->pkt->rec_trigger,
+		data->pkt->rec_irq, data->pkt->rec_done,
+		(data->pkt->rec_irq - data->pkt->rec_trigger),
+		(data->pkt->rec_done - data->pkt->rec_submit));
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
@@ -585,6 +605,7 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 		 */
 		mtk_crtc->cmdq_vblank_cnt = 3;
 
+		cmdq_handle->rec_submit = CMDQ_GET_TIME_US;
 		mbox_send_message(mtk_crtc->cmdq_client.chan, cmdq_handle);
 		mbox_client_txdone(mtk_crtc->cmdq_client.chan, 0);
 	}
