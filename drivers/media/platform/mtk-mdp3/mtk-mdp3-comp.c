@@ -213,15 +213,17 @@ static int config_rdma_frame(struct mdp_comp_ctx *ctx,
 			/* Setup Compression Control */
 			MM_REG_WRITE(cmd, subsys_id, base, MDP_RDMA_COMP_CON,
 				     rdma->comp_ctrl, write_mask);
-		}
-
-		if (mdp_cfg->rdma_support_afbc &&
-		    (MDP_COLOR_IS_COMPRESS(colorformat))) {
+		} else if (mdp_cfg->rdma_support_afbc &&
+			   (MDP_COLOR_IS_COMPRESS(colorformat))) {
 			MM_REG_WRITE(cmd, subsys_id, base, MDP_RDMA_MF_BKGD_SIZE_IN_PXL,
 				     ((width + 31) >> 5) << 5, 0x001FFFFF);
 			MM_REG_WRITE(cmd, subsys_id, base, MDP_RDMA_MF_BKGD_H_SIZE_IN_PXL,
 				     ((height + 7) >> 3) << 3, 0x001FFFFF);
 
+			/* Setup Compression Control */
+			MM_REG_WRITE(cmd, subsys_id, base, MDP_RDMA_COMP_CON,
+				     rdma->comp_ctrl, write_mask);
+		} else {
 			/* Setup Compression Control */
 			MM_REG_WRITE(cmd, subsys_id, base, MDP_RDMA_COMP_CON,
 				     rdma->comp_ctrl, write_mask);
