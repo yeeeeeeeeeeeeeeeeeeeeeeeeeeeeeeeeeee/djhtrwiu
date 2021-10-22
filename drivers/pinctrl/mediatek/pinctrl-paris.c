@@ -14,6 +14,7 @@
 #include <dt-bindings/pinctrl/mt65xx.h>
 #include "pinctrl-paris.h"
 
+struct mtk_pinctrl *pg_hw;
 #define PINCTRL_PINCTRL_DEV	KBUILD_MODNAME
 
 /* Custom pinconf parameters */
@@ -650,6 +651,40 @@ ssize_t mtk_pctrl_show_one_pin(struct mtk_pinctrl *hw,
 	return len;
 }
 EXPORT_SYMBOL_GPL(mtk_pctrl_show_one_pin);
+
+ 
+void gpio_dump_regs_range(int start, int end)
+{
+	struct gpio_chip *chip = NULL;
+	struct mtk_pinctrl *hw;
+	char buf[96];
+	int i;
+
+	hw = pg_hw;
+	chip = &hw->chip;
+
+	if (start < 0) {
+		start = 0;
+		end = chip->ngpio - 1;
+	}
+	if (end > chip->ngpio - 1)
+		end = chip->ngpio - 1;
+
+	pr_err("PIN: (MODE)(DIR)(DOUT)(DIN)(DRIVE)(SMT)(IES)(PULL_EN)(PULL_SEL)(R1 R0)\n");
+
+	for (i = start; i < end; i++) {
+		(void)mtk_pctrl_show_one_pin(hw, i, buf, 96);
+		pr_err("%s", buf);
+	}
+}
+EXPORT_SYMBOL_GPL(gpio_dump_regs_range);
+
+void gpio_dump_regs(void)
+{
+	gpio_dump_regs_range(-1, -1);
+}
+EXPORT_SYMBOL_GPL(gpio_dump_regs);
+
 
 #define PIN_DBG_BUF_SZ 96
 static void mtk_pctrl_dbg_show(struct pinctrl_dev *pctldev, struct seq_file *s,
@@ -1763,7 +1798,7 @@ int mtk_paris_pinctrl_probe(struct platform_device *pdev,
 	}
 
 	platform_set_drvdata(pdev, hw);
-
+    pg_hw = hw;
 #if defined(CONFIG_PINCTRL_MTK_DEBUG)
 		err = mtk_gpio_create_attr(&pdev->dev);
 		if (err < 0)
@@ -1777,7 +1812,8 @@ EXPORT_SYMBOL_GPL(mtk_paris_pinctrl_probe);
 static int mtk_paris_pinctrl_suspend(struct device *device)
 {
 	struct mtk_pinctrl *pctl = dev_get_drvdata(device);
-
+    gpio_dump_regs();
+	
 	return mtk_eint_do_suspend(pctl->eint);
 }
 
