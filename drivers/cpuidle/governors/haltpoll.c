@@ -20,7 +20,7 @@
 #include <linux/module.h>
 #include <linux/kvm_para.h>
 
-static unsigned int guest_halt_poll_ns __read_mostly = 200000;
+static unsigned int guest_halt_poll_ns __read_mostly = 160000;
 module_param(guest_halt_poll_ns, uint, 0644);
 
 /* division factor to shrink halt_poll_ns */
@@ -100,6 +100,8 @@ static void adjust_poll_limit(struct cpuidle_device *dev, u64 block_ns)
 			val = 0;
 		else
 			val /= shrink;
+		if (val < guest_halt_poll_grow_start)
+			val = 0;
 		dev->poll_limit_ns = val;
 	}
 }
