@@ -491,9 +491,7 @@ static void tpm_del_legacy_sysfs(struct tpm_chip *chip)
 	if (chip->flags & TPM_CHIP_FLAG_VIRTUAL)
 		return;
 
-	sysfs_remove_link(&chip->dev.parent->kobj, "ppi");
-
-	for (i = chip->groups[0]->attrs; *i != NULL; ++i)
+	for (i = chip->groups[0]->attrs; *i != NULL; i++)
 		sysfs_remove_link(&chip->dev.parent->kobj, (*i)->name);
 }
 
@@ -509,13 +507,7 @@ static int tpm_add_legacy_sysfs(struct tpm_chip *chip)
 	if (chip->flags & TPM_CHIP_FLAG_VIRTUAL)
 		return 0;
 
-	rc = compat_only_sysfs_link_entry_to_kobj(
-		    &chip->dev.parent->kobj, &chip->dev.kobj, "ppi", NULL);
-	if (rc && rc != -ENOENT)
-		return rc;
-
-	/* All the names from tpm-sysfs */
-	for (i = chip->groups[0]->attrs; *i != NULL; ++i) {
+	for (i = chip->groups[0]->attrs; *i != NULL; i++) {
 		rc = compat_only_sysfs_link_entry_to_kobj(
 		    &chip->dev.parent->kobj, &chip->dev.kobj, (*i)->name, NULL);
 		if (rc) {
