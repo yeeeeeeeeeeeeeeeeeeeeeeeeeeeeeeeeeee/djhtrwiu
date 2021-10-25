@@ -11,6 +11,8 @@
 
 #include <linux/gpio/driver.h>
 
+#define CONFIG_PINCTRL_MTK_DEBUG
+
 #define MTK_INPUT      0
 #define MTK_OUTPUT     1
 #define MTK_DISABLE    0
@@ -296,6 +298,9 @@ struct mtk_pinctrl {
 	struct mtk_eint			*eint;
 	struct mtk_pinctrl_group	*groups;
 	const char          **grp_names;
+#if defined(CONFIG_PINCTRL_MTK_DEBUG)
+	u32 dbg_start;
+#endif
 	/* lock pin's register resource to avoid multiple threads issue*/
 	spinlock_t lock;
 	/* identify rsel setting by si unit or rsel define in dts node */
