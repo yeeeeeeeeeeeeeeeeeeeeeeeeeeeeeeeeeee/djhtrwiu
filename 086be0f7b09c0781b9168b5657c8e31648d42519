@@ -16,6 +16,24 @@
       "message": "@Tzung-Bi,\ncould we push this patch into merge queue?\nI think this patch is ready for being merged.",
       "revId": "086be0f7b09c0781b9168b5657c8e31648d42519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f47a432_8b5e18f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-10-26T03:54:02Z",
+      "side": 1,
+      "message": "See http://issuetracker.google.com/issues/188612925#comment15\n\nLet\u0027s discuss in the issue.",
+      "parentUuid": "dfb2db58_65229a5b",
+      "revId": "086be0f7b09c0781b9168b5657c8e31648d42519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
