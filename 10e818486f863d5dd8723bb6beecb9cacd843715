@@ -280,6 +280,24 @@
       "parentUuid": "5251f7a6_408eef59",
       "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44665ded_6b0d1e92",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5350,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-10-26T13:39:54Z",
+      "side": 1,
+      "message": "Has this been posted upstream?  This will ultimately conflict with landing https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/net/bluetooth?id\u003d102793136ce9dacae77c2d1f8dd6878b480f4b95.\n\nIt would be great to be able to pull a commit that merges cleanly on top of upstream.",
+      "parentUuid": "be4b3a05_08b52df4",
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
