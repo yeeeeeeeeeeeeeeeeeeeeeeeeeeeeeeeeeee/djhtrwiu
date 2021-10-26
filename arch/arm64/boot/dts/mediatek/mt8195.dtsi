@@ -3314,8 +3314,8 @@
 		vdosys1: syscon@1c100000 {
 			compatible = "mediatek,mt8195-vdosys1", "syscon";
 			reg = <0 0x1c100000 0 0x1000>;
-			mboxes = <&gce1 1 CMDQ_THR_PRIO_4>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0x0000 0x1000>;
+			mboxes = <&gce0 1 CMDQ_THR_PRIO_4>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0x0000 0x1000>;
 			#clock-cells = <1>;
 			#reset-cells = <1>;
 		};
@@ -3362,7 +3362,7 @@
 			clocks = <&vdosys1 CLK_VDO1_MDP_RDMA0>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
 			iommus = <&iommu_vdo M4U_PORT_L2_MDP_RDMA0>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0x4000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0x4000 0x1000>;
 		};
 
 		vdo1_rdma1: vdo1_rdma@1c105000 {
@@ -3372,7 +3372,7 @@
 			clocks = <&vdosys1 CLK_VDO1_MDP_RDMA1>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
 			iommus = <&iommu_vpp M4U_PORT_L3_MDP_RDMA1>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0x5000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0x5000 0x1000>;
 		};
 
 		vdo1_rdma2: vdo1_rdma@1c106000 {
@@ -3382,7 +3382,7 @@
 			clocks = <&vdosys1 CLK_VDO1_MDP_RDMA2>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
 			iommus = <&iommu_vdo M4U_PORT_L2_MDP_RDMA2>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0x6000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0x6000 0x1000>;
 		};
 
 		vdo1_rdma3: vdo1_rdma@1c107000 {
@@ -3392,7 +3392,7 @@
 			clocks = <&vdosys1 CLK_VDO1_MDP_RDMA3>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
 			iommus = <&iommu_vpp M4U_PORT_L3_MDP_RDMA3>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0x7000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0x7000 0x1000>;
 		};
 
 		vdo1_rdma4: vdo1_rdma@1c108000 {
@@ -3402,7 +3402,7 @@
 			clocks = <&vdosys1 CLK_VDO1_MDP_RDMA4>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
 			iommus = <&iommu_vdo M4U_PORT_L2_MDP_RDMA4>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0x8000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0x8000 0x1000>;
 		};
 
 		vdo1_rdma5: vdo1_rdma@1c109000 {
@@ -3412,7 +3412,7 @@
 			clocks = <&vdosys1 CLK_VDO1_MDP_RDMA5>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
 			iommus = <&iommu_vpp M4U_PORT_L3_MDP_RDMA5>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0x9000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0x9000 0x1000>;
 		};
 
 		vdo1_rdma6: vdo1_rdma@1c10a000 {
@@ -3422,7 +3422,7 @@
 			clocks = <&vdosys1 CLK_VDO1_MDP_RDMA6>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
 			iommus = <&iommu_vdo M4U_PORT_L2_MDP_RDMA6>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0xa000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0xa000 0x1000>;
 		};
 
 		vdo1_rdma7: vdo1_rdma@1c10b000 {
@@ -3432,7 +3432,7 @@
 			clocks = <&vdosys1 CLK_VDO1_MDP_RDMA7>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
 			iommus = <&iommu_vpp M4U_PORT_L3_MDP_RDMA7>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0xb000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0xb000 0x1000>;
 		};
 
 		merge1: disp_vpp_merge@1c10c000 {
@@ -3443,7 +3443,7 @@
 				 <&vdosys1 CLK_VDO1_MERGE0_DL_ASYNC>;
 			clock-names = "merge","merge_async";
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0xc000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0xc000 0x1000>;
 			mediatek,merge-mute = <1>;
 			resets = <&vdosys1 MT8195_VDOSYS1_SW0_RST_B_MERGE0_DL_ASYNC>;
 		};
@@ -3456,7 +3456,7 @@
 				 <&vdosys1 CLK_VDO1_MERGE1_DL_ASYNC>;
 			clock-names = "merge","merge_async";
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0xd000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0xd000 0x1000>;
 			mediatek,merge-mute = <1>;
 			resets = <&vdosys1 MT8195_VDOSYS1_SW0_RST_B_MERGE1_DL_ASYNC>;
 		};
@@ -3469,7 +3469,7 @@
 				 <&vdosys1 CLK_VDO1_MERGE2_DL_ASYNC>;
 			clock-names = "merge","merge_async";
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0xe000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0xe000 0x1000>;
 			mediatek,merge-mute = <1>;
 			resets = <&vdosys1 MT8195_VDOSYS1_SW0_RST_B_MERGE2_DL_ASYNC>;
 		};
@@ -3482,7 +3482,7 @@
 				 <&vdosys1 CLK_VDO1_MERGE3_DL_ASYNC>;
 			clock-names = "merge","merge_async";
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c10XXXX 0xf000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0xf000 0x1000>;
 			mediatek,merge-mute = <1>;
 			resets = <&vdosys1 MT8195_VDOSYS1_SW0_RST_B_MERGE3_DL_ASYNC>;
 		};
@@ -3495,7 +3495,7 @@
 				 <&vdosys1 CLK_VDO1_MERGE4_DL_ASYNC>;
 			clock-names = "merge","merge_async";
 			power-domains = <&spm MT8195_POWER_DOMAIN_VDOSYS1>;
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c11XXXX 0x0000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c11XXXX 0x0000 0x1000>;
 			mediatek,merge-fifo-en = <1>;
 			resets = <&vdosys1 MT8195_VDOSYS1_SW0_RST_B_MERGE4_DL_ASYNC>;
 		};
@@ -3547,13 +3547,13 @@
 			      <0 0x1c11C000 0 0x1000>;
 			reg-names = "mixer", "vdo_fe0", "vdo_fe1", "gfx_fe0", "gfx_fe1",
 				    "vdo_be", "adl_ds";
-			mediatek,gce-client-reg = <&gce1 SUBSYS_1c11XXXX 0x4000 0x1000>,
-						  <&gce1 SUBSYS_1c11XXXX 0x5000 0x1000>,
-						  <&gce1 SUBSYS_1c11XXXX 0x7000 0x1000>,
-						  <&gce1 SUBSYS_1c11XXXX 0x9000 0x1000>,
-						  <&gce1 SUBSYS_1c11XXXX 0xA000 0x1000>,
-						  <&gce1 SUBSYS_1c11XXXX 0xB000 0x1000>,
-						  <&gce1 SUBSYS_1c11XXXX 0xC000 0x1000>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c11XXXX 0x4000 0x1000>,
+						  <&gce0 SUBSYS_1c11XXXX 0x5000 0x1000>,
+						  <&gce0 SUBSYS_1c11XXXX 0x7000 0x1000>,
+						  <&gce0 SUBSYS_1c11XXXX 0x9000 0x1000>,
+						  <&gce0 SUBSYS_1c11XXXX 0xA000 0x1000>,
+						  <&gce0 SUBSYS_1c11XXXX 0xB000 0x1000>,
+						  <&gce0 SUBSYS_1c11XXXX 0xC000 0x1000>;
 			clocks = <&vdosys1 CLK_VDO1_DISP_MIXER>,
 				 <&vdosys1 CLK_VDO1_HDR_VDO_FE0>,
 				 <&vdosys1 CLK_VDO1_HDR_VDO_FE1>,
