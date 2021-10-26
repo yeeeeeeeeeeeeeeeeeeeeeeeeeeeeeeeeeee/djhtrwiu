@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb2db58_65229a5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2021-10-26T02:17:43Z",
+      "side": 1,
+      "message": "@Tzung-Bi,\ncould we push this patch into merge queue?\nI think this patch is ready for being merged.",
+      "revId": "086be0f7b09c0781b9168b5657c8e31648d42519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
