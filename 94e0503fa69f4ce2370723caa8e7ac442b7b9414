@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91981b2_ef3ef1b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340962
+      },
+      "writtenOn": "2021-10-27T22:29:19Z",
+      "side": 1,
+      "message": "LGTM after conflict resolution 😐",
+      "revId": "94e0503fa69f4ce2370723caa8e7ac442b7b9414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
