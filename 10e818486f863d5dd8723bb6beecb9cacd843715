@@ -298,6 +298,24 @@
       "parentUuid": "be4b3a05_08b52df4",
       "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8388968_2275b9cb",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5350,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-10-27T06:57:57Z",
+      "side": 1,
+      "message": "No, it\u0027s not yet posted upstream.\nDo you think we should do that?\n\nFrom previous discussion:\nWe only observe this on RTL8822 chips which supports spec v5.0, and that spec is ambiguous about this error code.\nHowever, this was fixed in core spec v5.2 (or was it v5.1?), so chips supporting newer spec (such as RTL8852) doesn\u0027t have this issue.",
+      "parentUuid": "44665ded_6b0d1e92",
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
