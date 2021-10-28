@@ -16,6 +16,23 @@
       "message": "@Joshua, r98 will be branched out on 11/4 so we would like to merge all of the patches from the upstream to make the code consistent to develop mt7921s and mt7921e on the mt8195 simultaneously.",
       "revId": "46178e24f759c04c168c33252e0a7c3d2d536f54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b929d9d_7556c05d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497757
+      },
+      "writtenOn": "2021-10-28T21:09:47Z",
+      "side": 1,
+      "message": "For mt7921s work, please make frankgor@ and jsiuda@ reviewers. They\u0027re the point of contact, and should be tracking these changes. I\u0027ve done so for this changeset; please do so going forward.",
+      "revId": "46178e24f759c04c168c33252e0a7c3d2d536f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
