@@ -316,6 +316,24 @@
       "parentUuid": "44665ded_6b0d1e92",
       "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d912b741_555dfb9a",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5350,
+      "author": {
+        "id": 1380476
+      },
+      "writtenOn": "2021-10-29T15:44:48Z",
+      "side": 1,
+      "message": "Yes, I believe it should.  This will help avoid uprev\u0027ing problems down the road for platforms with this chip (merge conflicts, with LL privacy in particular).",
+      "parentUuid": "a8388968_2275b9cb",
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
