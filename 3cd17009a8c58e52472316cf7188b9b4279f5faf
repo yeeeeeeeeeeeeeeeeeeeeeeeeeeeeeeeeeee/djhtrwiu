@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8fbdd08_14d8801b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-11-01T15:43:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "370f6018_af536f17",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "3cd17009a8c58e52472316cf7188b9b4279f5faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78d20db1_d759f6e2",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "in general when the goto refers only to error status, throughout the driver our convention is to use err (e.g. iwl_pcie_tx_alloc).\nout can be used for mixed cases (not only err), such as iwl_mvm_vendor_get_geo_profile_info or iwl_dump_ini_txf_iter.\n\nYou are correct that for most of the functions in vendor-cmd.c the err/out usage is not coherent (and for other places in the driver as well), but since all goto\u0027s are error states in iwl_vendor_rfim_get_table, I think the right approach is to use err, and fix out usage when we cleanup the code in other functions.",
       "parentUuid": "78d20db1_d759f6e2",
+      "range": {
+        "startLine": 492,
+        "startChar": 0,
+        "endLine": 492,
+        "endChar": 3
+      },
+      "revId": "3cd17009a8c58e52472316cf7188b9b4279f5faf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c31f6d_f4b7626e",
+        "filename": "drivers/net/wireless/iwl7000/iwlwifi/mvm/vendor-cmd.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2021-11-01T15:43:51Z",
+      "side": 1,
+      "message": "Using |err| here and cleaning up other instances in a separate CL sounds reasonable, thanks!",
+      "parentUuid": "99696e63_75ebffdf",
       "range": {
         "startLine": 492,
         "startChar": 0,
