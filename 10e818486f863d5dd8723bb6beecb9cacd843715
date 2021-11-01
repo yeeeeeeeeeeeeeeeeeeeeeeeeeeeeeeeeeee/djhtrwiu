@@ -334,6 +334,24 @@
       "parentUuid": "a8388968_2275b9cb",
       "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f02ca2a_732e91bb",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 5350,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-11-01T04:26:23Z",
+      "side": 1,
+      "message": "Ack. Let me create a PRE-UPSTREAM patch for this.",
+      "parentUuid": "d912b741_555dfb9a",
+      "revId": "10e818486f863d5dd8723bb6beecb9cacd843715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
