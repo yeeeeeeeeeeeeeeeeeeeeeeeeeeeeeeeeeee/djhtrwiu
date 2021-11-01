@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fcf912c_440418a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2021-11-01T17:04:37Z",
+      "side": 1,
+      "message": "FYI, those were real failures:\n    - reven-vmtest-cq.tast_vm.tast_vm_default: [wifi.HostapHwsim.validity](https://cr-buildbucket.appspot.com/build/8832022226144496817)\n\n\nYou\u0027re adding new kernel warnings, and those tests were complaining :(",
+      "revId": "a05b00678f50c0d428fe4a448933b6ad8c5c5c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
