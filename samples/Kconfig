@@ -120,6 +120,15 @@ config SAMPLE_CONNECTOR
 	  with it.
 	  See also Documentation/driver-api/connector.rst
 
+config SAMPLE_SIMPLE_HAPTIC
+	bool "simple haptic sample"
+	depends on CC_CAN_LINK && HEADERS_INSTALL
+	help
+	  When enabled, this builds a simple haptic sample to test new IOCTLS.
+	  line 1
+	  line 2
+	  line 3
+
 config SAMPLE_HIDRAW
 	bool "hidraw sample"
 	depends on CC_CAN_LINK && HEADERS_INSTALL
