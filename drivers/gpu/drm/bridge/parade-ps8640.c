@@ -429,6 +429,12 @@ static void ps8640_pre_enable(struct drm_bridge *bridge)
 	ps_bridge->pre_enabled = true;
 }
 
+static void ps8640_enable(struct drm_bridge *bridge)
+{
+	/* TODO: Explain why we need the delay and how the number is picked. */
+	msleep(50);
+}
+
 static void ps8640_post_disable(struct drm_bridge *bridge)
 {
 	struct ps8640 *ps_bridge = bridge_to_ps8640(bridge);
@@ -559,6 +565,7 @@ static const struct drm_bridge_funcs ps8640_bridge_funcs = {
 	.get_edid = ps8640_bridge_get_edid,
 	.post_disable = ps8640_post_disable,
 	.pre_enable = ps8640_pre_enable,
+	.enable = ps8640_enable,
 };
 
 static int ps8640_probe(struct i2c_client *client)
