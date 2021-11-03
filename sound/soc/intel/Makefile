@@ -3,6 +3,7 @@
 obj-$(CONFIG_SND_SOC) += common/
 
 # Platform Support
+obj-$(CONFIG_SND_SOC_INTEL_ARRIA10) += arria10/
 obj-$(CONFIG_SND_SST_ATOM_HIFI2_PLATFORM) += atom/
 obj-$(CONFIG_SND_SOC_INTEL_CATPT) += catpt/
 obj-$(CONFIG_SND_SOC_INTEL_SKYLAKE_COMMON) += skylake/

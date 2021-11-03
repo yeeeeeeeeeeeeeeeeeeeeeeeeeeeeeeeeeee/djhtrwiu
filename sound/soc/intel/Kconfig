@@ -209,5 +209,21 @@ config SND_SOC_INTEL_KEEMBAY
 	  If you have a Intel Keembay platform then enable this option
 	  by saying Y or m.
 
+config SND_SOC_INTEL_ARRIA10
+	tristate "Arria10 Platforms"
+
+if SND_SOC_INTEL_ARRIA10
+
+config SND_SOC_INTEL_ARRIA10_CHV3
+	tristate "Arria10 Chameleonv3 ALSA sound card"
+	depends on OF
+
+config SND_SOC_INTEL_ARRIA10_CHV3_DEBUG
+	bool "Arria10 Chameleonv3 enable debugfs"
+	depends on SND_SOC_INTEL_ARRIA10_CHV3 && DEBUG_FS
+	default y if DEBUG_FS
+
+endif ## SND_SOC_INTEL_ARRIA10
+
 # ASoC codec drivers
 source "sound/soc/intel/boards/Kconfig"
