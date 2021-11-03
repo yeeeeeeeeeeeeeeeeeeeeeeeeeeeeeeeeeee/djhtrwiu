@@ -29,3 +29,4 @@ config
 mt8195.dtsi
 mt8195-cherry.dtsi
 board-dts
+cherry TOT
