@@ -2549,10 +2549,23 @@ void hci_req_clear_adv_instance(struct hci_dev *hdev, struct sock *sk,
 						false);
 }
 
+static void __hci_req_le_scan_enable(struct hci_request *req)
+{
+	struct hci_dev *hdev = req->hdev;
+	struct hci_cp_le_set_scan_enable cp;
+
+	memset(&cp, 0, sizeof(cp));
+	cp.enable = LE_SCAN_ENABLE;
+	cp.filter_dup = hci_is_adv_monitoring(hdev) ?
+			LE_SCAN_FILTER_DUP_ENABLE : LE_SCAN_FILTER_DUP_DISABLE;
+	hci_req_add(req, HCI_OP_LE_SET_SCAN_ENABLE, sizeof(cp), &cp);
+}
+
 static void set_random_addr(struct hci_request *req, bdaddr_t *rpa)
 {
 	struct hci_dev *hdev = req->hdev;
 	bool adv_enabled = hci_dev_test_flag(hdev, HCI_LE_ADV);
+	bool scan_disabled = false;
 
 	/* If we're initiating an LE connection or actively scanning, we can't
 	 * go ahead and change the random address at this time. This is because
@@ -2580,11 +2593,25 @@ static void set_random_addr(struct hci_request *req, bdaddr_t *rpa)
 		hci_dev_clear_flag(hdev, HCI_LE_ADV);
 	}
 
+	/* For some controller, ex. Intel ThP2, it is not allowed to set random
+	 * address while passive scan is enabled. Pause LE scan for updating
+	 * random address.
+	 */
+	if (hci_dev_test_flag(hdev, HCI_LE_SCAN)) {
+		scan_disabled = true;
+		hci_req_add_le_scan_disable(req);
+		cancel_interleave_scan(hdev);
+	}
+
 	hci_req_add(req, HCI_OP_LE_SET_RANDOM_ADDR, 6, rpa);
 
 	/* Re-enable previously-active advertisements */
 	if (adv_enabled)
 		__hci_req_enable_paused_adv(req);
+
+	/* Re-enable passive scan */
+	if (scan_disabled)
+		__hci_req_le_scan_enable(req);
 }
 
 int hci_update_random_address(struct hci_request *req, bool require_privacy,
