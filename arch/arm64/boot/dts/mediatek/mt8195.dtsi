@@ -1355,7 +1355,9 @@
 			reg = <0 0x11c10000 0 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <1>;
-
+			dp_calibration: dp_data {
+				reg = <0x1ac 0x10>;
+			};
 			lvts_e_data1: data1 {
 				reg = <0x1bc 0x14>;
 			};
@@ -3228,19 +3230,19 @@
 			clocks = <&vdosys0  CLK_VDO0_DP_INTF0>,
 				<&vdosys0 CLK_VDO0_DP_INTF0_DP_INTF>,
 				<&topckgen CLK_TOP_EDP>,
+				<&apmixedsys CLK_APMIXED_TVDPLL1>,
 				<&topckgen CLK_TOP_TVDPLL1_D2>,
 				<&topckgen CLK_TOP_TVDPLL1_D4>,
 				<&topckgen CLK_TOP_TVDPLL1_D8>,
-				<&topckgen CLK_TOP_TVDPLL1_D16>,
-				<&apmixedsys CLK_APMIXED_TVDPLL1>;
-			clock-names = "hf_fmm_ck",
-				      "hf_fdp_ck",
-				      "MUX_DP",
+				<&topckgen CLK_TOP_TVDPLL1_D16>;
+			clock-names = "engine",
+				      "ck_cg",
+				      "pixel",
+				      "pll",
 				      "TVDPLL_D2",
 				      "TVDPLL_D4",
 				      "TVDPLL_D8",
-				      "TVDPLL_D16",
-				      "DPI_CK";
+				      "TVDPLL_D16";
 		};
 
 		mutex: disp_mutex0@1c016000 {
@@ -3521,19 +3523,19 @@
 			clocks = <&vdosys1 CLK_VDO1_DP_INTF0_MM>,
 				 <&vdosys1 CLK_VDO1_DPINTF>,
 				 <&topckgen CLK_TOP_DP>,
+				 <&apmixedsys CLK_APMIXED_TVDPLL2>,
 				 <&topckgen CLK_TOP_TVDPLL2_D2>,
 				 <&topckgen CLK_TOP_TVDPLL2_D4>,
 				 <&topckgen CLK_TOP_TVDPLL2_D8>,
-				 <&topckgen CLK_TOP_TVDPLL2_D16>,
-				 <&apmixedsys CLK_APMIXED_TVDPLL2>;
-			clock-names = "hf_fmm_ck",
-				      "hf_fdp_ck",
-				      "MUX_DP",
+				 <&topckgen CLK_TOP_TVDPLL2_D16>;
+			clock-names = "engine",
+				      "ck_cg",
+				      "pixel",
+				      "pll",
 				      "TVDPLL_D2",
 				      "TVDPLL_D4",
 				      "TVDPLL_D8",
-				      "TVDPLL_D16",
-				      "DPI_CK";
+				      "TVDPLL_D16";
 			status = "disabled";
 		};
 
@@ -3611,15 +3613,19 @@
 
 		edp_tx: edp_tx@1c500000 {
 			status = "disabled";
-			compatible = "mediatek,mt8195-edp_tx";
+			compatible = "mediatek,mt8195-dp-tx";
 			reg = <0 0x1c500000 0 0x8000>;
+			nvmem-cells = <&dp_calibration>;
+			nvmem-cell-names = "dp_calibration_data";
 			power-domains = <&spm MT8195_POWER_DOMAIN_EPD_TX>;
 			interrupts = <GIC_SPI 676 IRQ_TYPE_LEVEL_HIGH 0>;
 		};
 
 		dp_tx: dp_tx@1c600000 {
-			compatible = "mediatek,mt8195-dp_tx";
+			compatible = "mediatek,mt8195-dp-tx";
 			reg = <0 0x1c600000 0 0x8000>;
+			nvmem-cells = <&dp_calibration>;
+			nvmem-cell-names = "dp_calibration_data";
 			power-domains = <&spm MT8195_POWER_DOMAIN_DP_TX>;
 			interrupts = <GIC_SPI 458 IRQ_TYPE_LEVEL_HIGH 0>;
 			status = "disabled";
