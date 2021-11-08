@@ -16,6 +16,23 @@
       "message": "We need to merge this also to M97 release branch as we crossed the branch date 4 Nov. Otherwise we would release M97 with a bug.",
       "revId": "a9d905634184866e9d63bdee93bf750a882c926f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a6ee0f_945600e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-11-08T17:48:37Z",
+      "side": 1,
+      "message": "Please do not merge before we get permission on https://buganizer.corp.google.com/issues/203378940",
+      "revId": "a9d905634184866e9d63bdee93bf750a882c926f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
