@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1afe332f_78a67533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2021-11-08T17:35:31Z",
+      "side": 1,
+      "message": "We need to merge this also to M97 release branch as we crossed the branch date 4 Nov. Otherwise we would release M97 with a bug.",
+      "revId": "a9d905634184866e9d63bdee93bf750a882c926f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
