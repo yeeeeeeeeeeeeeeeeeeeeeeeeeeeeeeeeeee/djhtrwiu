@@ -669,7 +669,7 @@ EXPORT_SYMBOL(cam_subdev_notify_message);
 
 
 static int cam_req_mgr_ordered_list_cmp(void *priv,
-	struct list_head *head_1, struct list_head *head_2)
+	const struct list_head *head_1, const struct list_head *head_2)
 {
 	struct cam_subdev *entry_1 =
 		list_entry(head_1, struct cam_subdev, list);
@@ -786,16 +786,38 @@ int cam_unregister_subdev(struct cam_subdev *csd)
 }
 EXPORT_SYMBOL(cam_unregister_subdev);
 
-static int cam_req_mgr_component_master_bind(struct device *dev)
+static int cam_req_mgr_probe(struct platform_device *pdev)
 {
-	int rc = 0;
+	int rc;
 
-	CAM_DBG(CAM_CRM, "Master bind called");
-	rc = cam_v4l2_device_setup(dev);
+	struct device_node *smmu_intf, *sync_intf;
+	struct platform_device *smmu_pdev, *sync_pdev;
+
+	CAM_DBG(CAM_CRM, "Probe called");
+
+	/* Check, that the SYNC interface is available */
+	sync_intf = of_parse_phandle(pdev->dev.of_node, "sync_intf", 0);
+	sync_pdev = of_find_device_by_node(sync_intf);
+	if (!sync_pdev || !sync_pdev->dev.driver) {
+		CAM_DBG(CAM_CRM, "Probe deferred, until SYNC become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&sync_pdev->dev);
+
+	/* Check, that the SMMU interface is available */
+	smmu_intf = of_parse_phandle(pdev->dev.of_node, "smmu_intf", 0);
+	smmu_pdev = of_find_device_by_node(smmu_intf);
+	if (!smmu_pdev || !smmu_pdev->dev.driver) {
+		CAM_DBG(CAM_CRM, "Probe deferred, until SMMU become ready");
+		return -EPROBE_DEFER;
+	}
+	put_device(&smmu_pdev->dev);
+
+	rc = cam_v4l2_device_setup(&pdev->dev);
 	if (rc)
 		return rc;
 
-	rc = cam_media_device_setup(dev);
+	rc = cam_media_device_setup(&pdev->dev);
 	if (rc)
 		goto media_setup_fail;
 
@@ -837,17 +859,7 @@ static int cam_req_mgr_component_master_bind(struct device *dev)
 				g_cam_req_mgr_timer_cachep->name);
 	}
 
-	CAM_INFO(CAM_CRM, "All probes done, binding slave components");
-	rc = component_bind_all(dev, NULL);
-	if (rc) {
-		CAM_ERR(CAM_CRM,
-			"Error in binding all components rc: %d, Camera initialization failed!",
-			rc);
-		goto req_mgr_device_deinit;
-	}
-
-	CAM_DBG(CAM_CRM, "All camera components bound successfully");
-	rc = sysfs_create_file(&dev->kobj, &camera_debug_sysfs_attr.attr);
+	rc = sysfs_create_file(&pdev->dev.kobj, &camera_debug_sysfs_attr.attr);
 	if (rc < 0) {
 		CAM_ERR(CAM_CPAS,
 			"Failed to create debug attribute, rc=%d\n", rc);
@@ -857,7 +869,7 @@ static int cam_req_mgr_component_master_bind(struct device *dev)
 	return rc;
 
 sysfs_fail:
-	sysfs_remove_file(&dev->kobj, &camera_debug_sysfs_attr.attr);
+	sysfs_remove_file(&pdev->dev.kobj, &camera_debug_sysfs_attr.attr);
 req_mgr_device_deinit:
 	cam_req_mgr_core_device_deinit();
 req_mgr_core_fail:
@@ -871,16 +883,14 @@ video_setup_fail:
 media_setup_fail:
 	cam_v4l2_device_cleanup();
 	g_dev.state = false;
+
 	return rc;
 }
 
-static void cam_req_mgr_component_master_unbind(struct device *dev)
+static int cam_req_mgr_remove(struct platform_device *pdev)
 {
-	/* Unbinding all slave components first */
-	component_unbind_all(dev, NULL);
-
 	/* Now proceed with unbinding master */
-	sysfs_remove_file(&dev->kobj, &camera_debug_sysfs_attr.attr);
+	sysfs_remove_file(&pdev->dev.kobj, &camera_debug_sysfs_attr.attr);
 	cam_req_mgr_core_device_deinit();
 	cam_req_mgr_util_deinit();
 	cam_media_device_cleanup();
@@ -888,47 +898,8 @@ static void cam_req_mgr_component_master_unbind(struct device *dev)
 	cam_v4l2_device_cleanup();
 	mutex_destroy(&g_dev.dev_lock);
 	g_dev.state = false;
-}
 
-static const struct component_master_ops cam_req_mgr_component_master_ops = {
-	.bind = cam_req_mgr_component_master_bind,
-	.unbind = cam_req_mgr_component_master_unbind,
-};
-
-static int cam_req_mgr_remove(struct platform_device *pdev)
-{
-	component_master_del(&pdev->dev, &cam_req_mgr_component_master_ops);
 	return 0;
-}
-
-static int cam_req_mgr_probe(struct platform_device *pdev)
-{
-	int rc = 0;
-#if 0
-	struct component_match *match_list = NULL;
-	struct device *dev = &pdev->dev;
-
-	rc = camera_component_match_add_drivers(dev, &match_list);
-	if (rc) {
-		CAM_ERR(CAM_CRM,
-			"Unable to match components, probe failed rc: %d",
-			rc);
-		goto end;
-	}
-
-	/* Supply match_list to master for handing over control */
-	rc = component_master_add_with_match(dev,
-		&cam_req_mgr_component_master_ops, match_list);
-	if (rc) {
-		CAM_ERR(CAM_CRM,
-			"Unable to add master, probe failed rc: %d",
-			rc);
-		goto end;
-	}
-
-end:
-#endif
-	return rc;
 }
 
 static const struct of_device_id cam_req_mgr_dt_match[] = {
@@ -937,7 +908,7 @@ static const struct of_device_id cam_req_mgr_dt_match[] = {
 };
 MODULE_DEVICE_TABLE(of, cam_req_mgr_dt_match);
 
-struct platform_driver cam_req_mgr_driver = {
+static struct platform_driver cam_req_mgr_driver = {
 	.probe = cam_req_mgr_probe,
 	.remove = cam_req_mgr_remove,
 	.driver = {
@@ -948,16 +919,7 @@ struct platform_driver cam_req_mgr_driver = {
 	},
 };
 
-int cam_req_mgr_init(void)
-{
-	return platform_driver_register(&cam_req_mgr_driver);
-}
-EXPORT_SYMBOL(cam_req_mgr_init);
-
-void cam_req_mgr_exit(void)
-{
-	platform_driver_unregister(&cam_req_mgr_driver);
-}
+module_platform_driver(cam_req_mgr_driver);
 
 MODULE_DESCRIPTION("Camera Request Manager");
 MODULE_LICENSE("GPL v2");

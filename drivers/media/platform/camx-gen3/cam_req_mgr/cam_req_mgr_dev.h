@@ -45,15 +45,4 @@ int cam_req_mgr_notify_message(struct cam_req_mgr_message *msg,
 	uint32_t id,
 	uint32_t type);
 
-/**
- * @brief : API to register REQ_MGR to platform framework.
- * @return struct platform_device pointer on on success, or ERR_PTR() on error.
- */
-int cam_req_mgr_init(void);
-
-/**
- * @brief : API to remove REQ_MGR from platform framework.
- */
-void cam_req_mgr_exit(void);
-
 #endif /* _CAM_REQ_MGR_DEV_H_ */
