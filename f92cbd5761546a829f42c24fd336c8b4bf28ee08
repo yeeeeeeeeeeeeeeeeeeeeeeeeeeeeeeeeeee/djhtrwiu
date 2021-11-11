@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd09f91_bfd9d3f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2021-11-11T02:01:01Z",
+      "side": 1,
+      "message": "Daniel, your +2 is required as I uploaded the change",
+      "revId": "f92cbd5761546a829f42c24fd336c8b4bf28ee08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
