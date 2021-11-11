@@ -16,6 +16,166 @@
       "message": "Sorry for the long delay. I haven\u0027t tested this yet but early review is appreciated.",
       "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ddb8bad_01d427a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-11T17:38:41Z",
+      "side": 1,
+      "message": "I guess the trogdor part of this is intended to go upstream?",
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a3714e_09036fc7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-11T17:38:41Z",
+      "side": 1,
+      "message": "Doesn\u0027t it turn it on with `HIBERNATE_L` ?",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe9576d_ed709ee4",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-11T17:38:41Z",
+      "side": 1,
+      "message": "pp1800_h1 comes from PP3300_A which we do model, so in theory you could make that your parent?",
+      "range": {
+        "startLine": 132,
+        "startChar": 17,
+        "endLine": 132,
+        "endChar": 26
+      },
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6082bb4_19ecbab7",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-11T17:38:41Z",
+      "side": 1,
+      "message": "Does this need:\n\n```\nregulator-enable-ramp-delay \u003d \u003c1000\u003e;\n```\n\nSince the old regulator controlling gpio 6 did?",
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735e47d3_f40bf9cf",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-11T17:38:41Z",
+      "side": 1,
+      "message": "pinctrl, or a comment about why it\u0027s not here?",
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cecf0044_e302a05c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-11T17:38:41Z",
+      "side": 1,
+      "message": "Does this need:\n\n```\nregulator-enable-ramp-delay \u003d \u003c1000\u003e;\n```\n\nSince the old regulator controlling gpio 7 did?",
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c283ef_5bb27bd5",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-11T17:38:41Z",
+      "side": 1,
+      "message": "2.8, or 2.85? Old code had it at 2.85 for both. You have it at 2.8 for one and 2.85 for the other.",
+      "range": {
+        "startLine": 198,
+        "startChar": 29,
+        "endLine": 198,
+        "endChar": 36
+      },
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a700ca75_33359eec",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-11T17:38:41Z",
+      "side": 1,
+      "message": "I thought that two devices couldn\u0027t claim the same pinctrl?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 27
+      },
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
