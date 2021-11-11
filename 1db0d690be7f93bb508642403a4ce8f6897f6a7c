@@ -16,6 +16,23 @@
       "message": "Probably can\u0027t rubber stamp these ones since it\u0027s been too long...",
       "revId": "1db0d690be7f93bb508642403a4ce8f6897f6a7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a15fa23_b02e40d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-11T16:40:09Z",
+      "side": 1,
+      "message": "I think I\u0027m going to ingore the Sean-bot this time around. It should be fine to leave them as FROMGIT to match 5.4.",
+      "revId": "1db0d690be7f93bb508642403a4ce8f6897f6a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
