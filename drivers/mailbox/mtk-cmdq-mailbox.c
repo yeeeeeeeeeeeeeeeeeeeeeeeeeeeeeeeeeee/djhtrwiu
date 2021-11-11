@@ -90,6 +90,7 @@ struct cmdq {
 	bool			suspended;
 	u8			shift_pa;
 	bool			control_by_sw;
+	u32			slot_cycles;
 	u32			gce_num;
 	spinlock_t		lock;	/* for gce clock */
 };
@@ -98,6 +99,7 @@ struct gce_plat {
 	u32 thread_nr;
 	u8 shift;
 	bool control_by_sw;
+	u32 slot_cycles;
 	u32 gce_num;
 };
 
@@ -109,6 +111,18 @@ u8 cmdq_get_shift_pa(struct mbox_chan *chan)
 }
 EXPORT_SYMBOL(cmdq_get_shift_pa);
 
+static void cmdq_init(struct cmdq *cmdq)
+{
+	int i;
+
+	if (cmdq->control_by_sw)
+		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
+	if (cmdq->slot_cycles)
+		writel(cmdq->slot_cycles, cmdq->base + CMDQ_THR_SLOT_CYCLES);
+	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
+		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+}
+
 static void cmdq_clk_enable(struct cmdq *cmdq)
 {
 	unsigned long flags;
@@ -116,6 +130,7 @@ static void cmdq_clk_enable(struct cmdq *cmdq)
 	spin_lock_irqsave(&cmdq->lock, flags);
 
 	WARN_ON(clk_bulk_enable(cmdq->gce_num, cmdq->clocks));
+	cmdq_init(cmdq);
 
 	spin_unlock_irqrestore(&cmdq->lock, flags);
 }
@@ -154,17 +169,6 @@ static int cmdq_thread_suspend(struct cmdq *cmdq, struct cmdq_thread *thread)
 static void cmdq_thread_resume(struct cmdq_thread *thread)
 {
 	writel(CMDQ_THR_RESUME, thread->base + CMDQ_THR_SUSPEND_TASK);
-}
-
-static void cmdq_init(struct cmdq *cmdq)
-{
-	int i;
-
-	if (cmdq->control_by_sw)
-		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
-	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
-	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
-		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
 }
 
 static int cmdq_thread_reset(struct cmdq *cmdq, struct cmdq_thread *thread)
@@ -591,6 +595,9 @@ static int cmdq_probe(struct platform_device *pdev)
 	cmdq->thread_nr = plat_data->thread_nr;
 	cmdq->shift_pa = plat_data->shift;
 	cmdq->control_by_sw = plat_data->control_by_sw;
+	/* Temp set slot_cycles for gce0 */
+	cmdq->slot_cycles = (res->start == 0x10320000) ? plat_data->slot_cycles : 0;
+	dev_info(dev, "cmdq->slot_cycles = 0x%x\n", cmdq->slot_cycles);
 	cmdq->gce_num = plat_data->gce_num;
 	cmdq->irq_mask = GENMASK(cmdq->thread_nr - 1, 0);
 	err = devm_request_irq(dev, cmdq->irq, cmdq_irq_handler, IRQF_SHARED,
@@ -678,6 +685,7 @@ static const struct gce_plat gce_plat_v2 = {
 	.thread_nr = 16,
 	.shift = 0,
 	.control_by_sw = false,
+	.slot_cycles = 0,
 	.gce_num = 1
 };
 
@@ -685,6 +693,7 @@ static const struct gce_plat gce_plat_v3 = {
 	.thread_nr = 24,
 	.shift = 0,
 	.control_by_sw = false,
+	.slot_cycles = 0,
 	.gce_num = 1
 };
 
@@ -692,6 +701,7 @@ static const struct gce_plat gce_plat_v4 = {
 	.thread_nr = 24,
 	.shift = 3,
 	.control_by_sw = false,
+	.slot_cycles = 0,
 	.gce_num = 1
 };
 
@@ -699,6 +709,7 @@ static const struct gce_plat gce_plat_v5 = {
 	.thread_nr = 24,
 	.shift = 3,
 	.control_by_sw = true,
+	.slot_cycles = 0,
 	.gce_num = 2
 };
 
@@ -706,6 +717,16 @@ static const struct gce_plat gce_plat_v6 = {
 	.thread_nr = 24,
 	.shift = 3,
 	.control_by_sw = false,
+	/*
+	 * infra AXI clock of gce bus is 156MHz
+	 * The experient value of GCE thread slot cycles changed:
+	 * 1/156M * 0x3200 = 82.05us
+	 *
+	 * GCE clock frequency is 26MHz (0.0385us/per instruction)
+	 * GCE will change thread slot cycles for each
+	 * 82.05 / 0.0385 = 2133.33 instructions.
+	 */
+	.slot_cycles = 0x3200,
 	.gce_num = 2
 };
 
