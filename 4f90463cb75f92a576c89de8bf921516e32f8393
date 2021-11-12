@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e12ce01_07ee0330",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-12T03:54:05Z",
+      "side": 1,
+      "message": "Somewhere in the subject you need to mention the board!",
+      "revId": "4f90463cb75f92a576c89de8bf921516e32f8393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e52ca9_eab4d138",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-12T03:54:05Z",
+      "side": 1,
+      "message": "This doesn\u0027t really make sense in the context of this patch. You\u0027d want something more like:\n\n```\nWhen powering up the ps8640, we need to deassert PD right\nafter we turn on the vdd33 regulator. Unfortunately, the vdd33\nregulator takes some time (~4ms) to turn on. Add in the delay\nfor the vdd33 regulator so that when the driver deasserts PD\nthat the regulator has had time to ramp.\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 65
+      },
+      "revId": "4f90463cb75f92a576c89de8bf921516e32f8393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "aa9de7e2_9437bec6",
@@ -14,6 +54,23 @@
       "writtenOn": "2021-11-12T02:40:18Z",
       "side": 1,
       "message": "LGTM",
+      "revId": "4f90463cb75f92a576c89de8bf921516e32f8393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0bcb4f_6e0f8d48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-12T03:54:05Z",
+      "side": 1,
+      "message": "This needs to be posted upstream and then picked back FROMLIST since the -r4 dts was already posted upstream by Philip.\n\nOther than that and the commit message, this looks sane to me.",
       "revId": "4f90463cb75f92a576c89de8bf921516e32f8393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
