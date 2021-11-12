@@ -77,6 +77,72 @@
 			bias-pull-up = <MTK_PUPD_SET_R1R0_01>;
 		};
 	};
+
+	spi_pins_0: spi0@0 {
+		pins_spi {
+			pinmux = <PINMUX_GPIO36__FUNC_SPI0_CLK_A>,
+                                 <PINMUX_GPIO37__FUNC_SPI0_CSB_A>,
+                                 <PINMUX_GPIO38__FUNC_SPI0_MO_A>,
+                                 <PINMUX_GPIO39__FUNC_SPI0_MI_A>;
+                        bias-disable;
+                        input-enable;
+                };
+        };
+
+        spi_pins_1: spi1@0 {
+                pins_spi {
+                        pinmux = <PINMUX_GPIO40__FUNC_SPI1_CLK_A>,
+                                 <PINMUX_GPIO41__FUNC_SPI1_CSB_A>,
+                                 <PINMUX_GPIO42__FUNC_SPI1_MO_A>,
+                                 <PINMUX_GPIO43__FUNC_SPI1_MI_A>;
+                        bias-disable;
+                        input-enable;
+                };
+        };
+
+        spi_pins_2: spi2@0 {
+                pins_spi {
+                        pinmux = <PINMUX_GPIO44__FUNC_SPI2_CLK_A>,
+                                 <PINMUX_GPIO45__FUNC_SPI2_CSB_A>,
+                                 <PINMUX_GPIO46__FUNC_SPI2_MO_A>,
+                                 <PINMUX_GPIO47__FUNC_SPI2_MI_A>;
+                        bias-disable;
+                        input-enable;
+                };
+        };
+
+        spi_pins_3: spi3@0 {
+                pins_spi {
+                        pinmux = <PINMUX_GPIO48__FUNC_SPI3_CLK>,
+                                 <PINMUX_GPIO49__FUNC_SPI3_CSB>,
+                                 <PINMUX_GPIO50__FUNC_SPI3_MO>,
+                                 <PINMUX_GPIO51__FUNC_SPI3_MI>;
+                        bias-disable;
+                        input-enable;
+                };
+        };
+
+        spi_pins_4: spi4@0 {
+                pins_spi {
+                        pinmux = <PINMUX_GPIO10__FUNC_SPI4_CLK_A>,
+                                 <PINMUX_GPIO11__FUNC_SPI4_CSB_A>,
+                                 <PINMUX_GPIO12__FUNC_SPI4_MO_A>,
+                                 <PINMUX_GPIO13__FUNC_SPI4_MI_A>;
+                        bias-disable;
+                        input-enable;
+                };
+        };
+
+        spi_pins_5: spi5@0 {
+                pins_spi {
+                        pinmux = <PINMUX_GPIO52__FUNC_SPI5_CLK>,
+                                 <PINMUX_GPIO53__FUNC_SPI5_CSB>,
+                                 <PINMUX_GPIO54__FUNC_SPI5_MO>,
+                                 <PINMUX_GPIO55__FUNC_SPI5_MI>;
+                        bias-disable;
+                        input-enable;
+                };
+        };
 };
 
 &mmc0 {
@@ -98,4 +164,76 @@
 	mediatek,hs400-ds-dly3 = <0x14>;
 	vmmc-supply = <&mt6358_vemc_reg>;
 	vqmmc-supply = <&mt6358_vio18_reg>;
+};
+
+&spi0 {
+        pinctrl-names = "default";
+        pinctrl-0 = <&spi_pins_0>;
+        mediatek,pad-select = <0>;
+        status = "disabled";
+        spidev0: spi@0 {
+                compatible = "mediatek,spi-mt65xx-test";
+                reg = <0>;
+                spi-max-frequency = <1000000>;
+        };
+};
+
+&spi1 {
+        pinctrl-names = "default";
+        pinctrl-0 = <&spi_pins_1>;
+        mediatek,pad-select = <0>;
+        status = "disabled";
+        spidev1: spi@0 {
+                compatible = "mediatek,spi-mt65xx-test";
+                reg = <0>;
+                spi-max-frequency = <1000000>;
+        };
+};
+
+&spi2 {
+        pinctrl-names = "default";
+        pinctrl-0 = <&spi_pins_2>;
+        mediatek,pad-select = <0>;
+        status = "disabled";
+        spidev2: spi@0 {
+                compatible = "mediatek,spi-mt65xx-test";
+                reg = <0>;
+                spi-max-frequency = <1000000>;
+        };
+};
+
+&spi3 {
+        pinctrl-names = "default";
+        pinctrl-0 = <&spi_pins_3>;
+        mediatek,pad-select = <0>;
+        status = "disabled";
+        spidev3: spi@0 {
+                compatible = "mediatek,spi-mt65xx-test";
+                reg = <0>;
+                spi-max-frequency = <1000000>;
+        };
+};
+
+&spi4 {
+        pinctrl-names = "default";
+        pinctrl-0 = <&spi_pins_4>;
+        mediatek,pad-select = <0>;
+        status = "disabled";
+        spidev4: spi@0 {
+                compatible = "mediatek,spi-mt65xx-test";
+                reg = <0>;
+                spi-max-frequency = <1000000>;
+        };
+};
+
+&spi5 {
+        pinctrl-names = "default";
+        pinctrl-0 = <&spi_pins_5>;
+        mediatek,pad-select = <0>;
+        status = "disabled";
+        spidev5: spi@0 {
+                compatible = "mediatek,spi-mt65xx-test";
+                reg = <0>;
+                spi-max-frequency = <1000000>;
+        };
 };
