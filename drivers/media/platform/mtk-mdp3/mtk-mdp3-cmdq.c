@@ -5,6 +5,7 @@
  */
 
 #include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
 #include "mtk-mdp3-cmdq.h"
 #include "mtk-mdp3-comp.h"
 #include "mtk-mdp3-core.h"
@@ -244,6 +245,8 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 					path->param);
 		if (ret)
 			return ret;
+
+		mdp->comp[config->components[index].type]->occupied = true;
 	}
 
 	return 0;
@@ -360,8 +363,7 @@ static void mdp_auto_release_work(struct work_struct *work)
 				auto_release_work);
 	mdp = cb_param->mdp;
 
-	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-			    cb_param->num_comps);
+	pm_runtime_put(&mdp->pdev->dev);
 
 	kfree(cb_param->comps);
 	kfree(cb_param);
@@ -407,8 +409,8 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	INIT_WORK(&cb_param->auto_release_work, mdp_auto_release_work);
 	if (!queue_work(mdp->clock_wq, &cb_param->auto_release_work)) {
 		mdp_err("%s:queue_work fail!\n", __func__);
-		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-				    cb_param->num_comps);
+
+		pm_runtime_put(&mdp->pdev->dev);
 
 		kfree(cb_param->comps);
 		kfree(cb_param);
@@ -459,26 +461,29 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		goto err_destroy_pkt;
 	}
 
-	for (i = 0; i < param->config->num_components; i++)
-			mdp_comp_clock_on(&mdp->pdev->dev, path.comps[i].comp);
+	ret = pm_runtime_resume_and_get(&mdp->pdev->dev);
+	if (ret) {
+		pr_info("%s PM resume fail\n", __func__);
+		goto err_destroy_pkt;
+	}
 
 	ret = mdp_path_config(mdp, &cmd, &path);
 	if (ret) {
 		pr_info("%s mdp_path_config error\n", __func__);
-		goto err_destroy_pkt;
+		goto err_clock_off;
 	}
 
 	cb_param = kzalloc(sizeof(*cb_param), GFP_KERNEL);
 	if (!cb_param) {
 		ret = -ENOMEM;
-		goto err_destroy_pkt;
+		goto err_clock_off;
 	}
 
 	comps = kcalloc(param->config->num_components, sizeof(*comps),
 			GFP_KERNEL);
 	if (!comps) {
 		ret = -ENOMEM;
-		goto err_destroy_pkt;
+		goto err_clock_off;
 	}
 
 	for (i = 0; i < param->config->num_components; i++)
@@ -503,8 +508,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	return 0;
 
 err_clock_off:
-	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-						cb_param->num_comps);
+	pm_runtime_put(&mdp->pdev->dev);
 err_destroy_pkt:
 	cmdq_pkt_destroy(cmd.pkt);
 	atomic_dec(&mdp->job_count);
