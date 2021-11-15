@@ -18,6 +18,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2780f0_7ad7727f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-11-15T03:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e12ce01_07ee0330",
+      "revId": "4f90463cb75f92a576c89de8bf921516e32f8393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4026a268_93b6b256",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-11-15T03:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e12ce01_07ee0330",
+      "revId": "4f90463cb75f92a576c89de8bf921516e32f8393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3e52ca9_eab4d138",
@@ -31,6 +67,30 @@
       "writtenOn": "2021-11-12T03:54:05Z",
       "side": 1,
       "message": "This doesn\u0027t really make sense in the context of this patch. You\u0027d want something more like:\n\n```\nWhen powering up the ps8640, we need to deassert PD right\nafter we turn on the vdd33 regulator. Unfortunately, the vdd33\nregulator takes some time (~4ms) to turn on. Add in the delay\nfor the vdd33 regulator so that when the driver deasserts PD\nthat the regulator has had time to ramp.\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 65
+      },
+      "revId": "4f90463cb75f92a576c89de8bf921516e32f8393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5846bdd_8936c1f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2021-11-15T03:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3e52ca9_eab4d138",
       "range": {
         "startLine": 10,
         "startChar": 44,
