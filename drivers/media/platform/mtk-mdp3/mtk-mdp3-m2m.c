@@ -5,6 +5,7 @@
  */
 
 #include <linux/platform_device.h>
+#include <linux/pm_runtime.h>
 #include <media/v4l2-ioctl.h>
 #include <media/v4l2-event.h>
 #include <media/videobuf2-dma-contig.h>
@@ -160,8 +161,19 @@ static void mdp_m2m_device_run(void *priv)
 static int mdp_m2m_start_streaming(struct vb2_queue *q, unsigned int count)
 {
 	struct mdp_m2m_ctx *ctx = vb2_get_drv_priv(q);
+	u32 i;
+	int ret;
 
 	ctx->frame_count = 0;
+
+	for (i = 0; i < MDP_MAX_COMP_COUNT; i++)
+		if (ctx->mdp_dev->comp[i])
+			ctx->mdp_dev->comp[i]->occupied = false;
+
+	ret = pm_runtime_resume_and_get(&ctx->mdp_dev->pdev->dev);
+	if (ret < 0)
+		dev_err(&ctx->mdp_dev->pdev->dev,
+				"pm_runtime_resume_and_get failed:%d", ret);
 
 	return 0;
 }
@@ -187,6 +199,8 @@ static void mdp_m2m_stop_streaming(struct vb2_queue *q)
 		v4l2_m2m_buf_done(vb, VB2_BUF_STATE_ERROR);
 		vb = mdp_m2m_buf_remove(ctx, q->type);
 	}
+
+	pm_runtime_put(&ctx->mdp_dev->pdev->dev);
 }
 
 static int mdp_m2m_queue_setup(struct vb2_queue *q,

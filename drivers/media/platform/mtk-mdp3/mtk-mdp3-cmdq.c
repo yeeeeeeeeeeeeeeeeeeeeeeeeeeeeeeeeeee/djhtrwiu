@@ -244,7 +244,13 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 					path->param);
 		if (ret)
 			return ret;
+
+		mdp->comp[config->components[index].type]->occupied = true;
 	}
+
+	for (index = 0; index < MDP_MAX_COMP_COUNT; index++)
+		if (mdp->comp[index] && !mdp->comp[index]->occupied)
+			mdp_comp_clock_off(&mdp->pdev->dev, mdp->comp[index]);
 
 	return 0;
 }
@@ -360,9 +366,6 @@ static void mdp_auto_release_work(struct work_struct *work)
 				auto_release_work);
 	mdp = cb_param->mdp;
 
-	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-			    cb_param->num_comps);
-
 	kfree(cb_param->comps);
 	kfree(cb_param);
 
@@ -407,8 +410,6 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 	INIT_WORK(&cb_param->auto_release_work, mdp_auto_release_work);
 	if (!queue_work(mdp->clock_wq, &cb_param->auto_release_work)) {
 		mdp_err("%s:queue_work fail!\n", __func__);
-		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-				    cb_param->num_comps);
 
 		kfree(cb_param->comps);
 		kfree(cb_param);
@@ -459,9 +460,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		goto err_destroy_pkt;
 	}
 
-	for (i = 0; i < param->config->num_components; i++)
-			mdp_comp_clock_on(&mdp->pdev->dev, path.comps[i].comp);
-
 	ret = mdp_path_config(mdp, &cmd, &path);
 	if (ret) {
 		pr_info("%s mdp_path_config error\n", __func__);
@@ -498,13 +496,10 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 				   (void *)cb_param);
 	if (ret) {
 		mdp_err("%s:cmdq_pkt_flush_async fail!\n", __func__);
-		goto err_clock_off;
+		goto err_destroy_pkt;
 	}
 	return 0;
 
-err_clock_off:
-	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-						cb_param->num_comps);
 err_destroy_pkt:
 	cmdq_pkt_destroy(cmd.pkt);
 	atomic_dec(&mdp->job_count);

@@ -1054,11 +1054,13 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 	int i, err;
 
 	if (comp->comp_dev) {
-		err = pm_runtime_get_sync(comp->comp_dev);
-		if (err < 0)
-			dev_err(dev,
-				"Failed to get power, err %d. type:%d id:%d\n",
-				err, comp->type, comp->id);
+		if (comp->id != MDP_COMP_RDMA0) {
+			err = pm_runtime_get_sync(comp->comp_dev);
+			if (err < 0)
+				dev_err(dev,
+					"Failed to get power, err %d. type:%d id:%d\n",
+					err, comp->type, comp->id);
+		}
 	}
 
 	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
@@ -1083,23 +1085,8 @@ void mdp_comp_clock_off(struct device *dev, struct mdp_comp *comp)
 	}
 
 	if (comp->comp_dev)
-		pm_runtime_put(comp->comp_dev);
-}
-
-void mdp_comp_clocks_on(struct device *dev, struct mdp_comp *comps, int num)
-{
-	int i;
-
-	for (i = 0; i < num; i++)
-		mdp_comp_clock_on(dev, &comps[i]);
-}
-
-void mdp_comp_clocks_off(struct device *dev, struct mdp_comp *comps, int num)
-{
-	int i;
-
-	for (i = 0; i < num; i++)
-		mdp_comp_clock_off(dev, &comps[i]);
+		if (comp->id != MDP_COMP_RDMA0)
+			pm_runtime_put(comp->comp_dev);
 }
 
 static int mdp_get_subsys_id(struct device *dev, struct device_node *node,
@@ -1306,6 +1293,7 @@ void mdp_component_deinit(struct mdp_dev *mdp)
 	mdp_comp_deinit(&mdp->mm_mutex);
 	for (i = 0; i < ARRAY_SIZE(mdp->comp); i++) {
 		if (mdp->comp[i]) {
+			pm_runtime_disable(mdp->comp[i]->comp_dev);
 			mdp_comp_deinit(mdp->comp[i]);
 			kfree(mdp->comp[i]);
 		}
