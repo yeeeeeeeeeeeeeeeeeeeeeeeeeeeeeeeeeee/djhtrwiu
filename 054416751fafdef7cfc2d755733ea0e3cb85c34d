@@ -33,6 +33,57 @@
       "message": "ping?",
       "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d981460e_18e2af7b",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2021-11-16T11:05:28Z",
+      "side": 1,
+      "message": "trying to map more than actual buffer allocation",
+      "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c44b7d_11c28eec",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2021-11-16T11:05:28Z",
+      "side": 1,
+      "message": "buffer_size can be higher if the requested client doesn\u0027t consider alignment or assumed wrong alignment value.",
+      "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d616f8d_2e471df2",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2021-11-16T11:05:28Z",
+      "side": 1,
+      "message": "Could you please remove this condition and check once?",
+      "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
