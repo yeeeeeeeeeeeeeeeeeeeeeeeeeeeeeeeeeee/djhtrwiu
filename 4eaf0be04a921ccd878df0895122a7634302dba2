@@ -34,6 +34,24 @@
       "parentUuid": "151822ad_85f927d2",
       "revId": "4eaf0be04a921ccd878df0895122a7634302dba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d52c5d6_0bb96320",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-11-17T06:58:32Z",
+      "side": 1,
+      "message": "My personal preference would be to remove 4.4-specific hacks from the login script. I guess. But then we have to address the issue on the 4.4 side, even thought we will throw 4.4 away soon.",
+      "parentUuid": "87df34ab_947c4aba",
+      "revId": "4eaf0be04a921ccd878df0895122a7634302dba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
