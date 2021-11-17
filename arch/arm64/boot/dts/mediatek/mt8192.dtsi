@@ -2000,10 +2000,12 @@
 			compatible = "mediatek,mt8192-apusys-rv";
 			reg = <0 0x19000000 0 0x1000>,
 			      <0 0x19001000 0 0x1000>,
-			      <0 0x19002000 0 0x10>;
+			      <0 0x19002000 0 0x10>,
+			      <0 0x1d700000 0 0x20000>;
 			reg-names = "apu_mbox",
 				    "md32_sysctrl",
-				    "apu_wdt";
+				    "apu_wdt",
+				    "md32_tcm";
 			mediatek,apusys-power = <&apusys_power>;
 			power-domains = <&apuspm 0>;
 			iommus = <&iommu_apu IOMMU_PORT_APU_DATA>;
