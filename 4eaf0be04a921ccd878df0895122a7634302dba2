@@ -88,6 +88,24 @@
       "parentUuid": "352bb807_83d56776",
       "revId": "4eaf0be04a921ccd878df0895122a7634302dba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c474ea15_66ed082c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-11-17T07:05:55Z",
+      "side": 1,
+      "message": "IOW, login script hacks can be a minor technical debt (not right now, but will become so after rammus uprev). Nothing critical; we can clean it up once we are with the uprev.\n\nWell, assuming that no other DUTs use 4.4 or older kernels.",
+      "parentUuid": "0df5635f_442e58e3",
+      "revId": "4eaf0be04a921ccd878df0895122a7634302dba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
