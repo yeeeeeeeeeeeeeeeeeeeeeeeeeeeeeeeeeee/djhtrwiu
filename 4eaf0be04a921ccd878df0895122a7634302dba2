@@ -124,6 +124,24 @@
       "parentUuid": "c474ea15_66ed082c",
       "revId": "4eaf0be04a921ccd878df0895122a7634302dba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cdc9575_0c9485d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-11-17T07:47:40Z",
+      "side": 1,
+      "message": "In my view, it\u0027s better to have a small hacky workaround in a script than risk making kernel changes on machines that are already shipping, for something that isn\u0027t actually relevant on those machines.\n\nI\u0027ll let you make the final call. If you feel like the kernel changes are better, I can +2.",
+      "parentUuid": "988becf7_96d75ff2",
+      "revId": "4eaf0be04a921ccd878df0895122a7634302dba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
