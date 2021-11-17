@@ -142,6 +142,24 @@
       "parentUuid": "988becf7_96d75ff2",
       "revId": "4eaf0be04a921ccd878df0895122a7634302dba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacf5f4e_4316d8ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-11-17T08:38:37Z",
+      "side": 1,
+      "message": "If we land login script CL and if we are not going to release rammus-arc-r with 4.4 then we have no reasons to land this series. I agree.\n\nI thought that rammus-arc-r would be released with 4.4, that\u0027s probably why we test it in CQ.",
+      "parentUuid": "6cdc9575_0c9485d3",
+      "revId": "4eaf0be04a921ccd878df0895122a7634302dba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
