@@ -52,6 +52,24 @@
       "parentUuid": "87df34ab_947c4aba",
       "revId": "4eaf0be04a921ccd878df0895122a7634302dba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "352bb807_83d56776",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2021-11-17T06:59:13Z",
+      "side": 1,
+      "message": "I think making the script aware is better than making kernel changes.",
+      "parentUuid": "87df34ab_947c4aba",
+      "revId": "4eaf0be04a921ccd878df0895122a7634302dba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
