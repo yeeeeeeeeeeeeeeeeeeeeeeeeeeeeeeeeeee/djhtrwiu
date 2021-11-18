@@ -16,6 +16,52 @@
       "message": "Getting feedback here before sending upstream. ",
       "revId": "8f25338f2733f0583107d353119e08cc6f88a29c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0245f0ec_3fd54305",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-11-18T22:57:18Z",
+      "side": 1,
+      "message": "Is this actually required?",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 18
+      },
+      "revId": "8f25338f2733f0583107d353119e08cc6f88a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790b3838_5f6d5e83",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-11-18T22:57:18Z",
+      "side": 1,
+      "message": "Hrmm, it looks like this is the only place this flag gets checked. Maybe we just unset this flag when the acpi property is enabled? Or maybe we call the acpi flag `firmware-power-managed`?\n\n```\nval \u003d 0;\n\nret \u003d device_property_read_u8(dev, \"firmware-power-managed\", \u0026val);\n\nif (ret \u003c 0 || val)\n    chip-\u003eflags |\u003d TPM_CHIP_FLAG_ALWAYS_SHUTDOWN_ON_SUSPEND;\n```\n\nThis would keep our change limited to the cr50 code.",
+      "range": {
+        "startLine": 405,
+        "startChar": 20,
+        "endLine": 405,
+        "endChar": 56
+      },
+      "revId": "8f25338f2733f0583107d353119e08cc6f88a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
