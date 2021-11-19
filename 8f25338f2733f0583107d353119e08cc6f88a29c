@@ -110,6 +110,30 @@
       },
       "revId": "8f25338f2733f0583107d353119e08cc6f88a29c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5c522a_019faaed",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-11-19T18:21:53Z",
+      "side": 1,
+      "message": "True, how about `not-firmware-power-managed`? Having the negative int the flag is confusing. Or maybe we leave the ACPI property named `firmware-power-managed`, but the coreboot flag can be named something slightly different?",
+      "parentUuid": "a4971496_bb5bbb58",
+      "range": {
+        "startLine": 405,
+        "startChar": 20,
+        "endLine": 405,
+        "endChar": 56
+      },
+      "revId": "8f25338f2733f0583107d353119e08cc6f88a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
