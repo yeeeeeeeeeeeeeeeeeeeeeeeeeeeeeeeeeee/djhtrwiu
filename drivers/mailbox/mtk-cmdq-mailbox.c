@@ -350,6 +350,9 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	if (list_empty(&thread->task_busy_list)) {
 		cmdq_clk_enable(cmdq);
 
+		/* Temp solution for b:198254721, need to find root cause */
+		udelay(3);
+
 		/*
 		 * The thread reset will clear thread related register to 0,
 		 * including pc, end, priority, irq, suspend and enable. Thus
