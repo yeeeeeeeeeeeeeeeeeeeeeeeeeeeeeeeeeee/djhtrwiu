@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "055e4942_80198f42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-11-22T01:16:08Z",
+      "side": 1,
+      "message": "\u003e Seems like the size parameter is not always initialized\n\nSo it\u0027s either 0 or set to a proper size?",
+      "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d981460e_18e2af7b",
@@ -65,6 +82,29 @@
       "writtenOn": "2021-11-16T11:05:28Z",
       "side": 1,
       "message": "buffer_size can be higher if the requested client doesn\u0027t consider alignment or assumed wrong alignment value.",
+      "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c438f264_21876cfe",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2021-11-22T01:16:08Z",
+      "side": 1,
+      "message": "Can we still use WARN_ON_ONCE()?",
+      "range": {
+        "startLine": 1262,
+        "startChar": 1,
+        "endLine": 1262,
+        "endChar": 39
+      },
       "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
