@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b3c3c9_2760e751",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-11-23T15:28:50Z",
+      "side": 1,
+      "message": "Yes, that is what I believe, but waiting for qcom to confirm. It comes from userspace",
+      "parentUuid": "055e4942_80198f42",
+      "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d981460e_18e2af7b",
@@ -111,6 +129,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffd2ced0_9179754a",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-11-23T15:28:50Z",
+      "side": 1,
+      "message": "I rather use WARN_ON, to be as verbose as possible in case of errors.",
+      "parentUuid": "c438f264_21876cfe",
+      "range": {
+        "startLine": 1262,
+        "startChar": 1,
+        "endLine": 1262,
+        "endChar": 39
+      },
+      "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d616f8d_2e471df2",
         "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
         "patchSetId": 1
@@ -122,6 +164,24 @@
       "writtenOn": "2021-11-16T11:05:28Z",
       "side": 1,
       "message": "Could you please remove this condition and check once?",
+      "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8f92a94_2a2fc455",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-11-23T15:28:50Z",
+      "side": 1,
+      "message": "With this change of top of the CL. I am getting a storm of \n\n[ 1243.191143] WARNING: CPU: 2 PID: 13410 at drivers/media/platform/camx/cam_smmu/cam_smmu_api.c:1262\n\n\n--- a/drivers/media/platform/camx/cam_smmu/cam_smmu_api.c\n+++ b/drivers/media/platform/camx/cam_smmu/cam_smmu_api.c\n@@ -1259,7 +1259,7 @@ static int cam_smmu_map_to_pool(struct iommu_domain *domain,\n         * as the user-space might set the size to zero when it does\n         * not want to calculate it.\n         */\n-       WARN_ON(*size \u0026\u0026 buffer_size \u003e *size);\n+       WARN_ON(buffer_size \u003e *size);\n \n        *iova \u003d gen_pool_alloc(pool, buffer_size);\n        if (!*iova)\n@@ -1631,8 +1631,8 @@ static int cam_smmu_map_iova_validate_params(int handle,\n \n        /* clean the content from clients */\n        *paddr_ptr \u003d (dma_addr_t)NULL;\n-       if (region_id !\u003d CAM_SMMU_REGION_SHARED)\n-               *len_ptr \u003d (size_t)0;\n+       /*if (region_id !\u003d CAM_SMMU_REGION_SHARED)\n+               *len_ptr \u003d (size_t)0;*/\n \n        idx \u003d GET_SMMU_TABLE_IDX(handle);\n        if (idx \u003c 0 || idx \u003e\u003d iommu_cb_set.cb_num) {",
+      "parentUuid": "9d616f8d_2e471df2",
       "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
