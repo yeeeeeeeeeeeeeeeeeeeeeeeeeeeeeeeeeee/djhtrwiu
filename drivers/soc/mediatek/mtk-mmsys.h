@@ -92,6 +92,15 @@ struct mtk_mmsys_driver_data {
 	const char *clk_driver;
 	const struct mtk_mmsys_routes *routes;
 	const unsigned int num_routes;
+<<<<<<< HEAD   (bee64f UPSTREAM: drm/i915/pxp: Hold RPM wakelock during PXP unbind)
+=======
+	const struct mtk_mmsys_config *config;
+	const unsigned int num_configs;
+	u32 sw_reset_start;
+	u32 num_resets;
+	const struct mtk_mmsys_routes *mdp_routes;
+	const unsigned int mdp_num_routes;
+>>>>>>> CHANGE (6e6798 BACKPORT: FROMLIST: soc: mediatek: mmsys: add support for MD)
 };
 
 /*
