@@ -449,7 +449,7 @@ static const struct snd_soc_dapm_widget acp3x_rn_1019_widgets[] = {
 static const struct snd_soc_dapm_widget acp3x_rn_5682_max_widgets[] = {
 	SND_SOC_DAPM_HP("Headphone Jack", NULL),
 	SND_SOC_DAPM_MIC("Headset Mic", NULL),
-	SND_SOC_DAPM_SPK("Spk", NULL),
+	SND_SOC_DAPM_SPK("Spk", max_event_int_spk),
 };
 
 static const struct snd_soc_dapm_route acp3x_rn_1019_route[] = {
