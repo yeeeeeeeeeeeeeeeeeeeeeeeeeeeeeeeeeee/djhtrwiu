@@ -215,6 +215,15 @@ static int vidioc_vdec_qbuf(struct file *file, void *priv,
 		return -EIO;
 	}
 
+	if (ctx->first_pic_time.time0_count == 0) {
+		ctx->first_pic_time.time0 = mtk_vdec_get_time();
+		ctx->first_pic_time.time0_count++;
+	}
+
+	if (buf->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+		ctx->start_time = mtk_vdec_get_time();
+		mtk_v4l2_err("get output buffer %d timestamp: %ld", ctx->core_time.time_count, ctx->start_time);
+	}
 	return v4l2_m2m_qbuf(file, ctx->m2m_ctx, buf);
 }
 
@@ -913,6 +922,25 @@ static void m2mops_vdec_device_run(void *priv)
 	struct mtk_vcodec_dev *dev = ctx->dev;
 
 	queue_work(dev->decode_workqueue, &ctx->decode_work);
+}
+
+enum hrtimer_restart hrtimer_test_timer_poll(struct hrtimer *timer)
+{
+	struct mtk_vcodec_ctx *ctx = container_of(timer, struct mtk_vcodec_ctx, timer);
+	struct mtk_vcodec_dev *dev = ctx->dev;
+	struct vb2_v4l2_buffer *vb2_v4l2_src;
+
+	vb2_v4l2_src = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
+	if (vb2_v4l2_src == NULL) {
+		hrtimer_forward_now(&ctx->timer, ns_to_ktime(1000000));
+		return HRTIMER_RESTART;
+	}
+
+	queue_work(dev->decode_workqueue, &ctx->decode_work);
+	hrtimer_forward_now(&ctx->timer, ns_to_ktime(16670000));
+
+	mtk_v4l2_err("dyf start to decode frame: %d", ctx->lat_decoded_frame_cnt);
+	return HRTIMER_RESTART;
 }
 
 static int m2mops_vdec_job_ready(void *m2m_priv)

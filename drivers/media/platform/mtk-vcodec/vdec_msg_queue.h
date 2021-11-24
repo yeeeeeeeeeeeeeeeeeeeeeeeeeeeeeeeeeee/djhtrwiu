@@ -36,6 +36,9 @@ struct vdec_lat_buf {
 	core_decode_cb_t core_decode;
 	struct list_head lat_list;
 	struct list_head core_list;
+
+	int core_is_done;
+	unsigned int read_ptr;
 };
 
 /**
@@ -133,5 +136,6 @@ void vdec_msg_queue_deinit(
  * @data: private data used for each codec
  */
 int vdec_msg_queue_core_thead(void *data);
-
+int mtk_vdec_dump_buffer(unsigned char *buffer, unsigned int size, unsigned char *filename);
+int mtk_vdec_get_buffer(unsigned char *buffer, unsigned int size, unsigned char *filename);
 #endif

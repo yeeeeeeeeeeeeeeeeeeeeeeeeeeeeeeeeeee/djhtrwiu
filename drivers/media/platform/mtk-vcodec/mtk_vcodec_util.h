@@ -28,7 +28,7 @@ struct mtk_vcodec_dev;
 extern int mtk_v4l2_dbg_level;
 extern bool mtk_vcodec_dbg;
 
-#define DEBUG	1
+extern int mtk_v4l2_begin_test;
 
 #define mtk_v4l2_err(fmt, args...)                \
 	pr_err("[MTK_V4L2][ERROR] %s:%d: " fmt "\n", __func__, __LINE__, \
@@ -39,7 +39,7 @@ extern bool mtk_vcodec_dbg;
 	       ((struct mtk_vcodec_ctx *)h->ctx)->id, __func__, ##args)
 
 
-#if defined(DEBUG)
+#if 1
 
 #define mtk_v4l2_debug(level, fmt, args...)				 \
 	do {								 \

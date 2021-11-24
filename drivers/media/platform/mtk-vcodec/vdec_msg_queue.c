@@ -32,7 +32,9 @@ int vdec_msg_queue_init(
 {
 	struct vdec_lat_buf *lat_buf;
 	int i, err;
+	unsigned long time_start, time_end;
 
+	time_start = mtk_vdec_get_time();
 	init_waitqueue_head(&msg_queue->lat_read);
 	INIT_LIST_HEAD(&msg_queue->lat_queue);
 	spin_lock_init(&msg_queue->lat_lock);
@@ -83,10 +85,13 @@ int vdec_msg_queue_init(
 
 		lat_buf->ctx = ctx;
 		lat_buf->core_decode = core_decode;
+		lat_buf->core_is_done = 0;
 		vdec_msg_queue_buf_to_lat(lat_buf);
 	}
 
 	msg_queue->init_done = true;
+	time_end = mtk_vdec_get_time();
+	ctx->allocate_buffer_time = time_end - time_start;
 	return 0;
 }
 
@@ -277,8 +282,58 @@ int vdec_msg_queue_core_thead(void *data)
 		mtk_vcodec_set_curr_ctx(dev, NULL, MTK_VDEC_CORE);
 		mtk_vcodec_dec_disable_hardware(ctx, MTK_VDEC_CORE);
 		vdec_msg_queue_buf_to_lat(lat_buf);
+		if(ctx->output_time_count < 1000)
+			ctx->output_time[ctx->output_time_count++] = mtk_vdec_get_time();
 	}
 
 	mtk_v4l2_debug(3, "Video Capture Thread End");
+	return 0;
+}
+
+int mtk_vdec_get_buffer(unsigned char *buffer, unsigned int size, unsigned char *filename)
+{
+	struct file *file_path = NULL;
+	mm_segment_t old_fs;
+	long long int u4Begin_size = 0;
+
+	file_path = filp_open(filename, O_RDONLY, 0644);
+	if (IS_ERR(file_path)) {
+		printk("error open file name(%s)\n", filename);
+		return 0;
+	}
+
+	old_fs = get_fs();
+	set_fs(KERNEL_DS);
+
+	mtk_v4l2_err("read (%s) sizeof = %d\n", filename, sizeof(buffer));
+	vfs_read(file_path, buffer, size, &u4Begin_size);
+
+	set_fs(old_fs);
+	filp_close(file_path, NULL);
+	file_path = NULL;
+	return 0;
+}
+
+int mtk_vdec_dump_buffer(unsigned char *buffer, unsigned int size, unsigned char *filename)
+{
+	struct file *file_path = NULL;
+	mm_segment_t old_fs;
+	long long int u4Begin_size = 0;
+
+	file_path = filp_open(filename, O_RDWR | O_CREAT, 0644);
+	if (IS_ERR(file_path)) {
+		printk("error open file name(%s)\n", filename);
+		return 0;
+	}
+
+	old_fs = get_fs();
+	set_fs(KERNEL_DS);
+
+	mtk_v4l2_err("open file name(%s) sizeof = %d\n", filename, sizeof(buffer));
+	vfs_write(file_path, buffer, size, &u4Begin_size);
+
+	set_fs(old_fs);
+	filp_close(file_path, NULL);
+	file_path = NULL;
 	return 0;
 }

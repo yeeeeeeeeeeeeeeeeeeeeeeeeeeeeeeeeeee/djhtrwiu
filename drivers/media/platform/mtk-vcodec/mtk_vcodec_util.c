@@ -23,6 +23,9 @@ EXPORT_SYMBOL(mtk_vcodec_dbg);
 int mtk_v4l2_dbg_level;
 EXPORT_SYMBOL(mtk_v4l2_dbg_level);
 
+int mtk_v4l2_begin_test;
+EXPORT_SYMBOL(mtk_v4l2_begin_test);
+
 void __iomem *mtk_vcodec_get_reg_addr(struct mtk_vcodec_ctx *data,
 					unsigned int reg_idx)
 {

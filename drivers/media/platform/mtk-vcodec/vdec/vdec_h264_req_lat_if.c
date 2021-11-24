@@ -18,6 +18,19 @@
 #include "vdec_h264_req_common.h"
 #include "../vdec_msg_queue.h"
 #include "../vdec_vpu_if.h"
+#include <linux/ktime.h>
+#include <linux/iommu.h>
+
+unsigned char *y_buffer_data = NULL, *c_buffer_data = NULL;
+unsigned char *y_buffer_data_b = NULL, *c_buffer_data_b = NULL;
+
+#define Y_BUFFER_SIZE 2334720
+#define C_BUFFER_SIZE 1167360
+
+static unsigned long mtk_vdec_get_time(void)
+{
+	return ktime_get_boottime_ns() / 1000;
+}
 
 /**
  * enum vdec_h264_dec_err_type  - core decode error type
@@ -144,9 +157,19 @@ struct vdec_h264_slice_inst {
 	unsigned int resolution_changed;
 	unsigned int realloc_mv_buf;
 	unsigned int cap_num_planes;
+	bool is_inner_facing;
 
 	struct v4l2_h264_dpb_entry dpb[16];
 };
+
+static phys_addr_t vdec_h264_map_va_from_iova(struct mtk_vcodec_ctx *ctx,
+	unsigned long iova)
+{
+	phys_addr_t pa;
+
+	pa = iommu_iova_to_phys(ctx->dev->vdec_domain, iova);
+	return pa;
+}
 
 static void vdec_h264_slice_fill_decode_parameters(
 	struct vdec_h264_slice_inst *inst,
@@ -308,6 +331,7 @@ static int vdec_h264_slice_init(struct mtk_vcodec_ctx *ctx)
 {
 	struct vdec_h264_slice_inst *inst;
 	int err, vsi_size;
+	unsigned char file_name[128];
 
 	inst = kzalloc(sizeof(*inst), GFP_KERNEL);
 	if (!inst)
@@ -344,7 +368,27 @@ static int vdec_h264_slice_init(struct mtk_vcodec_ctx *ctx)
 	mtk_vcodec_debug(inst, "lat H264 instance >> %p, codec_type = 0x%x",
 		inst, inst->vpu.codec_type);
 
+	inst->is_inner_facing = true;
+	mtk_vcodec_err(inst, "is_inner_facing=%d", inst->is_inner_facing);
 	ctx->drv_handle = inst;
+
+	if (y_buffer_data == NULL) {
+		sprintf(file_name, "/lib/firmware/dump_frame_y.bin");
+		y_buffer_data = kzalloc(Y_BUFFER_SIZE, GFP_KERNEL);
+		mtk_vdec_get_buffer(y_buffer_data, Y_BUFFER_SIZE, file_name);
+
+		sprintf(file_name, "/lib/firmware/dump_frame_c.bin");
+		c_buffer_data = kzalloc(C_BUFFER_SIZE, GFP_KERNEL);
+		mtk_vdec_get_buffer(c_buffer_data, C_BUFFER_SIZE, file_name);
+
+		sprintf(file_name, "/lib/firmware/dump_frame_y_b.bin");
+		y_buffer_data_b = kzalloc(Y_BUFFER_SIZE, GFP_KERNEL);
+		mtk_vdec_get_buffer(y_buffer_data_b, Y_BUFFER_SIZE, file_name);
+
+		sprintf(file_name, "/lib/firmware/dump_frame_c_b.bin");
+		c_buffer_data_b = kzalloc(C_BUFFER_SIZE, GFP_KERNEL);
+		mtk_vdec_get_buffer(c_buffer_data_b, C_BUFFER_SIZE, file_name);
+	}
 	return 0;
 
 error_free_inst:
@@ -365,6 +409,24 @@ static void vdec_h264_slice_deinit(void *h_vdec)
 	kfree(inst);
 }
 
+int get_hyfbc_header_size(int align_width, int align_height)
+{
+	unsigned int pic_sz_y, y_header_offset;
+	unsigned int y_header_size, c_header_size, y_data_offset;
+
+	align_width = (align_width + 63) & ~63;
+	align_height = (align_height + 63) & ~63;
+
+	pic_sz_y = align_width * align_height;
+	y_header_size = pic_sz_y >> 6;
+	c_header_size = ((y_header_size >> 1) + 63) & ~63;
+
+	y_data_offset = (y_header_size + 4095) & ~4095;
+	y_header_offset = y_data_offset - y_header_size;
+
+	return y_header_offset;
+}
+
 static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 {
 	struct vdec_fb *fb;
@@ -378,7 +440,13 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 	struct vb2_v4l2_buffer *vb2_v4l2;
 	struct vdec_h264_slice_share_info *share_info = lat_buf->private_data;
 	struct mtk_vcodec_mem *mem;
+	int header_size;
+	unsigned long time_start, time_end;
+	phys_addr_t phy_addr;
+	unsigned long header_data;
+	char file_name[128];
 
+	time_start = mtk_vdec_get_time();
 	mtk_vcodec_debug(inst, "[h264-core] vdec_h264 core decode");
 	memcpy(&inst->vsi_core->h264_slice_params, &share_info->h264_slice_params,
 		sizeof(share_info->h264_slice_params));
@@ -428,6 +496,10 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 
 	vdec_h264_slice_fill_decode_reflist(inst,
 		&inst->vsi_core->h264_slice_params, share_info);
+	time_end = mtk_vdec_get_time();
+	if (inst->ctx->core_time.time_count < 999)
+		inst->ctx->core_time.time0[inst->ctx->core_time.time_count] = time_end - time_start;
+	time_start = mtk_vdec_get_time();
 
 	err = vpu_dec_core(vpu);
 	if (err) {
@@ -437,6 +509,10 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 	} else {
 		dec_err = 0;
 	}
+	time_end = mtk_vdec_get_time();
+	if (inst->ctx->core_time.time_count < 999)
+		inst->ctx->core_time.time1[inst->ctx->core_time.time_count] = time_end - time_start;
+	time_start = mtk_vdec_get_time();
 
 	/* wait decoder done interrupt */
 	timeout = mtk_vcodec_wait_for_comp_done_ctx(
@@ -446,10 +522,14 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 		mtk_vcodec_err(inst, "core decode timeout: pic_%d",
 			ctx->decoded_frame_cnt);
 	inst->vsi_core->dec.timeout = !!timeout;
+		time_end = mtk_vdec_get_time();
+		if (inst->ctx->core_time.time_count < 999)
+			inst->ctx->core_time.time2[inst->ctx->core_time.time_count] = time_end - time_start;
+		time_start = mtk_vdec_get_time();
 
 	vpu_dec_core_end(vpu);
 
-	mtk_vcodec_debug(inst, "y_crc: 0x%x 0x%x 0x%x 0x%x",
+	mtk_vcodec_err(inst, "y_crc: 0x%x 0x%x 0x%x 0x%x",
 		inst->vsi_core->dec.crc[0],
 		inst->vsi_core->dec.crc[1],
 		inst->vsi_core->dec.crc[2],
@@ -461,12 +541,74 @@ static int vdec_h264_slice_core_decode(struct vdec_lat_buf *lat_buf)
 		inst->vsi_core->dec.crc[6],
 		inst->vsi_core->dec.crc[7]);
 
+	ctx->end_time = mtk_vdec_get_time();
+	header_size = get_hyfbc_header_size(ctx->picinfo.buf_w, ctx->picinfo.buf_h);
+	header_data = *((unsigned long*)((unsigned long)fb->base_y.va + header_size));
+
+	phy_addr = vdec_h264_map_va_from_iova(ctx, fb->base_y.dma_addr);
+	mtk_vcodec_err(inst, "VDEC core num: %d iova: 0x%lx pa: 0x%lx data: 0x%lx time: %ld %ld %ld",
+		inst->ctx->core_time.time_count,
+		fb->base_y.dma_addr,
+		phy_addr,
+		header_data,
+		ctx->start_time, ctx->start_time_2, ctx->end_time);
+
+	if (ctx->data_count < 999) {
+		ctx->data[ctx->data_count++] = header_data;
+	}
+
+	if (inst->ctx->picinfo.buf_w == 1920 && inst->ctx->picinfo.buf_h == 1216) {
+		if (mtk_v4l2_begin_test == 3) {
+			if (inst->ctx->core_time.time_count % 10 == 0) {
+				mtk_vcodec_err(inst, "repleace buffer num: %d", inst->ctx->core_time.time_count);
+				memcpy((unsigned char*)fb->base_y.va, y_buffer_data, Y_BUFFER_SIZE);
+				memcpy((unsigned char*)fb->base_c.va, c_buffer_data, C_BUFFER_SIZE);
+			} else {
+				mtk_vcodec_err(inst, "black buffer num: %d", inst->ctx->core_time.time_count);
+				memcpy((unsigned char*)fb->base_y.va, y_buffer_data_b, Y_BUFFER_SIZE);
+				memcpy((unsigned char*)fb->base_c.va, c_buffer_data_b, C_BUFFER_SIZE);
+			}
+		}
+		if (mtk_v4l2_begin_test == 3)
+			mtk_vcodec_err(inst, "Begin to test cloud game");
+		if (mtk_v4l2_begin_test == 4)
+			mtk_vcodec_err(inst, "End to test cloud game");
+		inst->ctx->show_pic_number++;
+	} else {
+		mtk_v4l2_err("dyf pic :%d %d", inst->ctx->picinfo.buf_w, inst->ctx->picinfo.buf_h);
+	}
+
+	if (inst->ctx->decoded_frame_cnt < 0) {
+		sprintf(file_name, "/lib/firmware/dump_frame_y_%d_0x%x_0x%x.bin",
+			ctx->decoded_frame_cnt,
+			y_fb_dma,
+			inst->ctx->picinfo.fb_sz[0]);
+		mtk_vdec_dump_buffer((unsigned char*)fb->base_y.va,
+			inst->ctx->picinfo.fb_sz[0], file_name);
+
+		sprintf(file_name, "/lib/firmware/dump_frame_c_%d_0x%x_0x%x.bin",
+			ctx->decoded_frame_cnt,
+			c_fb_dma,
+			inst->ctx->picinfo.fb_sz[1]);
+		mtk_vdec_dump_buffer((unsigned char*)((unsigned long)fb->base_c.va),
+			inst->ctx->picinfo.fb_sz[1], file_name);
+	}
+
 vdec_dec_end:
-	vdec_msg_queue_update_ube_rptr(&lat_buf->ctx->msg_queue,
-		inst->vsi_core->trans_end);
+	if (lat_buf->core_is_done) {
+		lat_buf->core_is_done = 0;
+		vdec_msg_queue_update_ube_rptr(&lat_buf->ctx->msg_queue,
+			lat_buf->read_ptr);
+	} else
+		vdec_msg_queue_update_ube_rptr(&lat_buf->ctx->msg_queue,
+			inst->vsi_core->trans_end);
 	ctx->dev->vdec_pdata->cap_to_disp(ctx, fb, dec_err);
 	mtk_vcodec_debug(inst, "core decode done err=%d", err);
 	ctx->decoded_frame_cnt++;
+	time_end = mtk_vdec_get_time();
+	if (inst->ctx->core_time.time_count < 999)
+		inst->ctx->core_time.time3[inst->ctx->core_time.time_count] = time_end - time_start;
+	inst->ctx->core_time.time_count++;
 
 	return 0;
 }
@@ -483,13 +625,21 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	struct vdec_h264_slice_share_info *share_info;
 	unsigned char *buf;
 	struct mtk_vcodec_mem *mem;
+	unsigned long time_start, time_end;
 
 	mtk_vcodec_debug(inst, "+ [%d] ", ++inst->num_nalu);
-
+	if (inst->ctx->first_pic_time.time2_count == 0) {
+		inst->ctx->first_pic_time.time2 = mtk_vdec_get_time();
+		inst->ctx->first_pic_time.time2_count++;
+	}
 	if (!inst->ctx->msg_queue.init_done) {
 		if (vdec_msg_queue_init(inst->ctx, &inst->ctx->msg_queue,
 			vdec_h264_slice_core_decode, sizeof(*share_info)))
 		return -ENOMEM;
+	}
+	if (inst->ctx->first_pic_time.time3_count == 0) {
+		inst->ctx->first_pic_time.time3 = mtk_vdec_get_time();
+		inst->ctx->first_pic_time.time3_count++;
 	}
 
 	/* bs NULL means flush decoder */
@@ -503,6 +653,7 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		mtk_vcodec_err(inst, "failed to get lat buffer");
 		return -EINVAL;
 	}
+
 	share_info = lat_buf->private_data;
 	src_buf_info = container_of(bs, struct mtk_video_dec_buf, bs_buffer);
 
@@ -527,7 +678,7 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	vdec_h264_slice_fill_decode_parameters(inst, share_info);
 	*res_chg = inst->resolution_changed;
 	if (inst->resolution_changed) {
-		mtk_vcodec_debug(inst, "- resolution changed -");
+		mtk_vcodec_err(inst, "- resolution changed -");
 		if (inst->realloc_mv_buf) {
 			err = vdec_h264_slice_alloc_mv_buf(inst, &inst->ctx->picinfo);
 			inst->realloc_mv_buf = false;
@@ -560,11 +711,36 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		inst->vsi->slice_bc_end_addr,
 		inst->vsi->trans_start,
 		inst->vsi->trans_end);
+	if (inst->ctx->lat_time.time_count < 999) {
+		time_end = mtk_vdec_get_time();
+		inst->ctx->lat_time.time0[inst->ctx->lat_time.time_count] =
+			time_end - inst->ctx->time[inst->ctx->lat_time.time_count];
+
+		time_start = mtk_vdec_get_time();
+	}
+	if (inst->ctx->first_pic_time.time4_count == 0) {
+		inst->ctx->first_pic_time.time4 = mtk_vdec_get_time();
+		inst->ctx->first_pic_time.time4_count++;
+	}
 	err = vpu_dec_start(vpu, data, 2);
 	if (err) {
 		mtk_vcodec_debug(inst, "lat decode err: %d", err);
 		goto err_free_fb_out;
 	}
+
+	if (inst->is_inner_facing) {
+		share_info->trans_end = inst->ctx->msg_queue.wdma_rptr_addr;
+		share_info->trans_start = inst->ctx->msg_queue.wdma_wptr_addr;
+		share_info->nal_info = inst->vsi->dec.nal_info;
+		memcpy(&share_info->h264_slice_params, &inst->vsi->h264_slice_params,
+			sizeof(share_info->h264_slice_params));
+		vdec_msg_queue_buf_to_core(inst->ctx->dev, lat_buf);
+	}
+	
+	time_end = mtk_vdec_get_time();
+	if (inst->ctx->lat_time.time_count < 999)
+		inst->ctx->lat_time.time1[inst->ctx->lat_time.time_count] = time_end - time_start;
+	time_start = mtk_vdec_get_time();
 
 	if (nal_type == NAL_NON_IDR_SLICE || nal_type == NAL_IDR_SLICE) {
 		/* wait decoder done interrupt */
@@ -573,6 +749,11 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 			WAIT_INTR_TIMEOUT_MS, MTK_VDEC_LAT0);
 		inst->vsi->dec.timeout = !!timeout;
 	}
+		time_end = mtk_vdec_get_time();
+		if (inst->ctx->lat_time.time_count< 999)
+			inst->ctx->lat_time.time2[inst->ctx->lat_time.time_count] = time_end - time_start;
+		time_start = mtk_vdec_get_time();
+
 	err = vpu_dec_end(vpu);
 	if (err == SLICE_HEADER_FULL || timeout || (err == TRANS_BUFFER_FULL &&
 		inst->ctx->msg_queue.wdma_rptr_addr ==
@@ -583,18 +764,39 @@ static int vdec_h264_slice_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 		goto err_free_fb_out;
 	}
 
-	share_info->trans_end = inst->ctx->msg_queue.wdma_addr.dma_addr +
-		inst->vsi->wdma_end_addr_offset;
-	share_info->trans_start = inst->ctx->msg_queue.wdma_wptr_addr;
-	share_info->nal_info = inst->vsi->dec.nal_info;
-	vdec_msg_queue_update_ube_wptr(&lat_buf->ctx->msg_queue,
-		share_info->trans_end);
+	if (!inst->is_inner_facing) {
+		share_info->trans_end = inst->ctx->msg_queue.wdma_addr.dma_addr +
+			inst->vsi->wdma_end_addr_offset;
+		share_info->trans_start = inst->ctx->msg_queue.wdma_wptr_addr;
+		share_info->nal_info = inst->vsi->dec.nal_info;
+		vdec_msg_queue_update_ube_wptr(&lat_buf->ctx->msg_queue,
+			share_info->trans_end);
 
-	memcpy(&share_info->h264_slice_params, &inst->vsi->h264_slice_params,
-		sizeof(share_info->h264_slice_params));
-	vdec_msg_queue_buf_to_core(inst->ctx->dev, lat_buf);
+		memcpy(&share_info->h264_slice_params, &inst->vsi->h264_slice_params,
+			sizeof(share_info->h264_slice_params));
+		vdec_msg_queue_buf_to_core(inst->ctx->dev, lat_buf);
+	} else
+		vdec_msg_queue_update_ube_wptr(&lat_buf->ctx->msg_queue,
+			inst->ctx->msg_queue.wdma_addr.dma_addr +
+			inst->vsi->wdma_end_addr_offset);
+
+	lat_buf->read_ptr = inst->ctx->msg_queue.wdma_addr.dma_addr +
+			inst->vsi->wdma_end_addr_offset;
+	lat_buf->core_is_done = 1;
+
+	mtk_vcodec_debug(inst, "lat crc: 0x%x 0x%x 0x%x",
+		inst->vsi->dec.crc[0],
+		inst->vsi->dec.crc[1],
+		inst->vsi->dec.crc[2]);
+
 	mtk_vcodec_debug(inst, "- NALU[%d] type=%d -\n", inst->num_nalu,
 			 nal_type);
+	time_end = mtk_vdec_get_time();
+	if (inst->ctx->lat_time.time_count < 999)
+		inst->ctx->lat_time.time3[inst->ctx->lat_time.time_count] = time_end - time_start;
+
+	inst->ctx->lat_time.time_count++;
+	inst->ctx->lat_decoded_frame_cnt++;
 	return 0;
 
 err_free_fb_out:

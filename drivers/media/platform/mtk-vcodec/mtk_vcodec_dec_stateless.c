@@ -264,6 +264,19 @@ static void mtk_vdec_worker(struct work_struct *work)
 	bool res_chg = false;
 	int ret;
 
+	if (ctx->time_count == 0) {
+		ctx->time_count++;
+		ctx->time[0] = mtk_vdec_get_time();
+	} else if(ctx->time_count < 1000)
+		ctx->time[ctx->time_count++] = mtk_vdec_get_time();
+
+	ctx->start_time_2 = mtk_vdec_get_time();
+
+	if (ctx->first_pic_time.time1_count == 0) {
+		ctx->first_pic_time.time1 = mtk_vdec_get_time();
+		ctx->first_pic_time.time1_count++;
+	}
+
 	vb2_v4l2_src = v4l2_m2m_next_src_buf(ctx->m2m_ctx);
 	if (vb2_v4l2_src == NULL) {
 		v4l2_m2m_job_finish(dev->m2m_dev_dec, ctx->m2m_ctx);

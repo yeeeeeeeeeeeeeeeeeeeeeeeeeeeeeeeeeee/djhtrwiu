@@ -17,6 +17,7 @@
 #include <media/v4l2-ioctl.h>
 #include <media/v4l2-mem2mem.h>
 #include <media/videobuf2-core.h>
+#include <linux/hrtimer.h>
 
 #include "mtk_vcodec_util.h"
 #include "vdec_msg_queue.h"
@@ -239,6 +240,27 @@ struct vdec_pic_info {
 	unsigned int reserved;
 };
 
+struct vdec_time {
+	unsigned long time0[1000];
+	unsigned long time1[1000];
+	unsigned long time2[1000];
+	unsigned long time3[1000];
+	int time_count;
+};
+
+struct vdec_single_time {
+	unsigned long time0;
+	unsigned long time1;
+	unsigned long time2;
+	unsigned long time3;
+	unsigned long time4;
+	int time0_count;
+	int time1_count;
+	int time2_count;
+	int time3_count;
+	int time4_count;
+};
+
 /**
  * struct mtk_vcodec_ctx - Context (instance) private data.
  *
@@ -340,12 +362,39 @@ struct mtk_vcodec_ctx {
 	enum v4l2_xfer_func xfer_func;
 
 	int decoded_frame_cnt;
+	int lat_decoded_frame_cnt;
 	struct mutex lock;
 	int hw_id;
 
 	unsigned int max_width;
 	unsigned int max_height;
 	struct vdec_msg_queue msg_queue;
+
+	atomic_t dec_active_cnt;
+	__u32 vdec_racing_info[68];
+	struct mutex dec_racing_info_mutex;
+	unsigned long time[1000];
+	unsigned long data[1000];
+	int data_count;
+	int time_count;
+	unsigned long output_time[1000];
+	int output_time_count;
+
+	struct vdec_time core_time;
+	struct vdec_time lat_time;
+
+	unsigned long allocate_buffer_time;
+
+	struct vdec_single_time first_pic_time;
+	int first_pic_time_count;
+
+	unsigned long start_time;
+	unsigned long start_time_2;
+	unsigned long end_time;
+	ktime_t kt;
+	struct hrtimer timer;
+
+	unsigned int show_pic_number;
 };
 
 enum mtk_chip {
@@ -548,6 +597,8 @@ struct mtk_vcodec_dev {
 	spinlock_t core_lock;
 	int num_core;
 	DECLARE_BITMAP(hardware_bitmap, MTK_VDEC_HW_MAX);
+
+	struct iommu_domain *vdec_domain;
 };
 
 static inline struct mtk_vcodec_ctx *fh_to_ctx(struct v4l2_fh *fh)
