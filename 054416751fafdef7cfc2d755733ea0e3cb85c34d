@@ -177,6 +177,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4426349_e345d2a2",
+        "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2021-11-24T08:04:00Z",
+      "side": 1,
+      "message": "Good point, I always consider the user a good person :P. Let me fix and resubmit",
+      "parentUuid": "c5803b48_15967c81",
+      "range": {
+        "startLine": 1262,
+        "startChar": 1,
+        "endLine": 1262,
+        "endChar": 39
+      },
+      "revId": "054416751fafdef7cfc2d755733ea0e3cb85c34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d616f8d_2e471df2",
         "filename": "drivers/media/platform/camx/cam_smmu/cam_smmu_api.c",
         "patchSetId": 1
