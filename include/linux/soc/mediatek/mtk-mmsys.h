@@ -49,8 +49,6 @@ enum mtk_ddp_comp_id {
 	DDP_COMPONENT_ID_MAX,
 };
 
-<<<<<<< HEAD   (bee64f UPSTREAM: drm/i915/pxp: Hold RPM wakelock during PXP unbind)
-=======
 enum mtk_mmsys_config_type {
 	MMSYS_CONFIG_MERGE_ASYNC_WIDTH,
 	MMSYS_CONFIG_MERGE_ASYNC_HEIGHT,
@@ -104,7 +102,29 @@ enum mtk_mdp_comp_id {
 	MDP_MAX_COMP_COUNT	/* ALWAYS keep at the end */
 };
 
->>>>>>> CHANGE (6e6798 BACKPORT: FROMLIST: soc: mediatek: mmsys: add support for MD)
+enum mtk_mdp_pipe_id {
+	MDP_PIPE_RDMA0,
+	MDP_PIPE_IMGI,
+	MDP_PIPE_WPEI,
+	MDP_PIPE_WPEI2,
+	MDP_PIPE_MAX
+};
+
+enum mtk_isp_ctrl {
+	ISP_REG_MMSYS_SW0_RST_B,
+	ISP_REG_MMSYS_SW1_RST_B,
+	ISP_REG_MDP_ASYNC_CFG_WD,
+	ISP_REG_MDP_ASYNC_IPU_CFG_WD,
+	ISP_REG_ISP_RELAY_CFG_WD,
+	ISP_REG_IPU_RELAY_CFG_WD,
+	ISP_BIT_MDP_DL_ASYNC_TX,
+	ISP_BIT_MDP_DL_ASYNC_TX2,
+	ISP_BIT_MDP_DL_ASYNC_RX,
+	ISP_BIT_MDP_DL_ASYNC_RX2,
+	ISP_BIT_NO_SOF_MODE,
+	ISP_CTRL_MAX
+};
+
 void mtk_mmsys_ddp_connect(struct device *dev,
 			   enum mtk_ddp_comp_id cur,
 			   enum mtk_ddp_comp_id next);
@@ -113,8 +133,6 @@ void mtk_mmsys_ddp_disconnect(struct device *dev,
 			      enum mtk_ddp_comp_id cur,
 			      enum mtk_ddp_comp_id next);
 
-<<<<<<< HEAD   (bee64f UPSTREAM: drm/i915/pxp: Hold RPM wakelock during PXP unbind)
-=======
 void mtk_mmsys_ddp_config(struct device *dev, enum mtk_mmsys_config_type config,
 			  u32 id, u32 val, struct cmdq_pkt *cmdq_pkt);
 
@@ -128,5 +146,11 @@ void mtk_mmsys_mdp_disconnect(struct device *dev,
 			      enum mtk_mdp_comp_id cur,
 			      enum mtk_mdp_comp_id next);
 
->>>>>>> CHANGE (6e6798 BACKPORT: FROMLIST: soc: mediatek: mmsys: add support for MD)
+void mtk_mmsys_mdp_isp_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
+			    enum mtk_mdp_comp_id id);
+
+void mtk_mmsys_mdp_camin_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
+			      enum mtk_mdp_comp_id id,
+			      u32 camin_w, u32 camin_h);
+
 #endif /* __MTK_MMSYS_H */
