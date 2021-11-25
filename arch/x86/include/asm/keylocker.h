@@ -38,7 +38,7 @@ extern bool valid_keylocker(void);
 #define setup_keylocker(c) do { } while (0)
 #define destroy_keylocker_data() do { } while (0)
 #define restore_keylocker() do { } while (0)
-static inline bool valid_keylocker { return false; }
+static inline bool valid_keylocker() { return false; }
 #endif
 
 #endif /*__ASSEMBLY__ */

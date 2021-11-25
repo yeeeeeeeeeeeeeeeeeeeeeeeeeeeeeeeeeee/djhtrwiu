@@ -44,10 +44,6 @@
 #ifdef __x86_64__
 
 # constants in mergeable sections, linker can reorder and merge
-.section	.rodata.cst16.gf128mul_x_ble_mask, "aM", @progbits, 16
-.align 16
-.Lgf128mul_x_ble_mask:
-	.octa 0x00000000000000010000000000000087
 .section	.rodata.cst16.POLY, "aM", @progbits, 16
 .align 16
 POLY:   .octa 0xC2000000000000000000000000000001
@@ -2843,4 +2839,3 @@ SYM_FUNC_START(_aesni_xts_decrypt)
 	ret
 SYM_FUNC_END(_aesni_xts_decrypt)
 
-#endif
