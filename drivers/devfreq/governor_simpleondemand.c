@@ -38,30 +38,41 @@ static int devfreq_simple_ondemand_func(struct devfreq *df,
 			dfso_downdifferential = data->downdifferential;
 	}
 	if (dfso_upthreshold > 100 ||
-	    dfso_upthreshold < dfso_downdifferential)
+	    dfso_upthreshold < dfso_downdifferential) {
+		pr_err("MALI: invalid upthreshold");
 		return -EINVAL;
+	}
 
 	/* Assume MAX if it is going to be divided by zero */
 	if (stat->total_time == 0) {
+		pr_warn("MALI: stat->total_time is 0");
 		*freq = DEVFREQ_MAX_FREQ;
 		return 0;
 	}
 
 	/* Prevent overflow */
 	if (stat->busy_time >= (1 << 24) || stat->total_time >= (1 << 24)) {
+		pr_warn("MALI: time may overflow, so time >>= 7");
 		stat->busy_time >>= 7;
 		stat->total_time >>= 7;
 	}
 
+	if (stat->busy_time)
+		pr_warn("MALI: busy time %lu, total time %lu => %lu%%",
+			stat->busy_time, stat->total_time,
+			div_u64(stat->busy_time * 100, stat->total_time));
+
 	/* Set MAX if it's busy enough */
 	if (stat->busy_time * 100 >
 	    stat->total_time * dfso_upthreshold) {
+		pr_warn("MALI: so busy, set to MAX FREQ");
 		*freq = DEVFREQ_MAX_FREQ;
 		return 0;
 	}
 
 	/* Set MAX if we do not know the initial frequency */
 	if (stat->current_frequency == 0) {
+		pr_warn("MALI: no initial freq, set to MAX FREQ");
 		*freq = DEVFREQ_MAX_FREQ;
 		return 0;
 	}
@@ -69,6 +80,8 @@ static int devfreq_simple_ondemand_func(struct devfreq *df,
 	/* Keep the current frequency */
 	if (stat->busy_time * 100 >
 	    stat->total_time * (dfso_upthreshold - dfso_downdifferential)) {
+		pr_warn("MALI: loading is just good, keep the current freq as %lu",
+			stat->current_frequency);
 		*freq = stat->current_frequency;
 		return 0;
 	}
@@ -80,6 +93,9 @@ static int devfreq_simple_ondemand_func(struct devfreq *df,
 	b *= 100;
 	b = div_u64(b, (dfso_upthreshold - dfso_downdifferential / 2));
 	*freq = (unsigned long) b;
+
+	/* if (stat->busy_time) */
+	/*         pr_warn("MALI: GPU idling, lowering target freq to %lu", *freq); */
 
 	return 0;
 }
