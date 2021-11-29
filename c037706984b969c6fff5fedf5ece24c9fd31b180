@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b053d14_5f9e893d",
+        "filename": "drivers/char/tpm/cr50_i2c.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2021-11-29T20:22:22Z",
+      "side": 1,
+      "message": "This will return `\u003c 0` if the property is not found. So you could remove the `device_property_present` above. If anything you should check the return value: https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/drivers/base/property.c;l\u003d78",
+      "range": {
+        "startLine": 558,
+        "startChar": 1,
+        "endLine": 558,
+        "endChar": 24
+      },
+      "revId": "c037706984b969c6fff5fedf5ece24c9fd31b180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
