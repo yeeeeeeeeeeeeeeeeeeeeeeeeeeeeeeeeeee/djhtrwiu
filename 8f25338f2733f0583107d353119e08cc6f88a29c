@@ -134,6 +134,30 @@
       },
       "revId": "8f25338f2733f0583107d353119e08cc6f88a29c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5ec581_0a4d6d19",
+        "filename": "drivers/char/tpm/tpm-interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2021-11-29T20:00:08Z",
+      "side": 1,
+      "message": "Switched to `firmware-power-managed` and used an enum in devicetree to keep it unset by default.",
+      "parentUuid": "af5c522a_019faaed",
+      "range": {
+        "startLine": 405,
+        "startChar": 20,
+        "endLine": 405,
+        "endChar": 56
+      },
+      "revId": "8f25338f2733f0583107d353119e08cc6f88a29c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
