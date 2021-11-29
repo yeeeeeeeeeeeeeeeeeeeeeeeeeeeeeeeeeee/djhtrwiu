@@ -46,6 +46,7 @@ struct mt8195_mt6359_rt1019_rt5682_priv {
 	struct device_node *platform_node;
 	struct device_node *hdmi_node;
 	struct device_node *dp_node;
+	struct device_node *adsp_node;
 	struct snd_soc_jack headset_jack;
 	struct snd_soc_jack dp_jack;
 	struct snd_soc_jack hdmi_jack;
@@ -761,12 +762,6 @@ static const struct sof_conn_stream g_sof_conn_streams[] = {
 	{ "ETDM2_IN_BE", "AFE_SOF_UL5", SOF_DMA_UL5, SNDRV_PCM_STREAM_CAPTURE},
 };
 
-static inline bool snd_soc_of_sof_parent(struct device *dev)
-{
-	return dev->parent && dev->parent->driver && dev->parent->driver->name &&
-		!strcmp(dev->parent->driver->name, "sof-audio-of");
-}
-
 /* fixup the BE DAI link to match any values from topology */
 static int mt8195_dai_link_fixup(struct snd_soc_pcm_runtime *rtd,
 				 struct snd_pcm_hw_params *params)
@@ -1258,34 +1253,16 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 	struct snd_soc_card *card = &mt8195_mt6359_rt1019_rt5682_soc_card;
 	struct snd_soc_dai_link *dai_link;
 	struct mt8195_mt6359_rt1019_rt5682_priv *priv;
-	struct device_node *mach_node;
-	struct snd_soc_acpi_mach *mach;
 	int is5682s = 0;
 	int init6359 = 0;
 	int ret, i;
-	int sof_on;
+	int sof_on = 0;
 
 	card->dev = &pdev->dev;
-	sof_on = snd_soc_of_sof_parent(&pdev->dev);
-	if (sof_on) {
-		mach = pdev->dev.platform_data;
-		mach_node = mach->pdata;
-	} else {
-		mach_node = pdev->dev.of_node;
-	}
-
-	ret = of_property_read_string_index(mach_node, "model",
-					    0, &card->name);
-	/*
-	 * EINVAL means the property does not exist. This is fine providing
-	 * card->name was previously set, which is checked later in
-	 * snd_soc_register_card.
-	 */
-	if (ret < 0 && ret != -EINVAL) {
-		dev_err(card->dev,
-			"ASoC: Property 'model' could not be read: %d\n",
-			ret);
-		return ret;
+	ret = snd_soc_of_parse_card_name(card, "model");
+	if (ret) {
+		dev_err(&pdev->dev, "%s new card name parsing error %d\n",
+			__func__, ret);
 	}
 
 	if (strstr(card->name, "_5682s"))
@@ -1295,7 +1272,7 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 	if (!priv)
 		return -ENOMEM;
 
-	priv->platform_node = of_parse_phandle(mach_node,
+	priv->platform_node = of_parse_phandle(pdev->dev.of_node,
 					       "mediatek,platform", 0);
 	if (!priv->platform_node) {
 		dev_dbg(&pdev->dev, "Property 'platform' missing or invalid\n");
@@ -1303,26 +1280,34 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 	}
 
 	/* dai link */
-	if (of_property_read_bool(mach_node, "mediatek,dai-link")) {
-		ret = mt8195_dailink_parse_of(card, mach_node, "mediatek,dai-link");
-		if (ret) {
-			dev_dbg(&pdev->dev, "Parse dai-link fail\n");
-			return -EINVAL;
+	priv->adsp_node = of_parse_phandle(pdev->dev.of_node,
+					   "mediatek,adsp", 0);
+	if (priv->adsp_node) {
+		sof_on = 1;
+		if (of_property_read_bool(priv->adsp_node, "mediatek,dai-link")) {
+			ret = mt8195_dailink_parse_of(card, priv->adsp_node,
+						      "mediatek,dai-link");
+			if (ret) {
+				dev_dbg(&pdev->dev, "Parse dai-link fail\n");
+				return -EINVAL;
+			}
 		}
+	} else {
+		dev_dbg(&pdev->dev, "Property 'adsp' missing or invalid\n");
 	}
 
 	for_each_card_prelinks(card, i, dai_link) {
 		if (!dai_link->platforms->name)
 		{
 			if (!strncmp(dai_link->name, "AFE_SOF", strlen("AFE_SOF")) && sof_on)
-				dai_link->platforms->of_node = mach_node;
+				dai_link->platforms->of_node = priv->adsp_node;
 			else
 				dai_link->platforms->of_node = priv->platform_node;
 		}
 
 		if (strcmp(dai_link->name, "DPTX_BE") == 0) {
 			priv->dp_node =
-				of_parse_phandle(mach_node,
+				of_parse_phandle(pdev->dev.of_node,
 						 "mediatek,dptx-codec", 0);
 			if (!priv->dp_node) {
 				dev_dbg(&pdev->dev, "No property 'dptx-codec'\n");
@@ -1334,7 +1319,7 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 			}
 		} else if (strcmp(dai_link->name, "ETDM3_OUT_BE") == 0) {
 			priv->hdmi_node =
-				of_parse_phandle(mach_node,
+				of_parse_phandle(pdev->dev.of_node,
 						 "mediatek,hdmi-codec", 0);
 			if (!priv->hdmi_node) {
 				dev_dbg(&pdev->dev, "No property 'hdmi-codec'\n");
@@ -1376,6 +1361,7 @@ static int mt8195_mt6359_rt1019_rt5682_dev_probe(struct platform_device *pdev)
 		of_node_put(priv->hdmi_node);
 		of_node_put(priv->dp_node);
 		of_node_put(priv->platform_node);
+		of_node_put(priv->adsp_node);
 	}
 
 	return ret;
@@ -1390,6 +1376,7 @@ static int mt8195_mt6359_rt1019_rt5682_dev_remove(struct platform_device *pdev)
 	of_node_put(priv->hdmi_node);
 	of_node_put(priv->dp_node);
 	of_node_put(priv->platform_node);
+	of_node_put(priv->adsp_node);
 
 	return 0;
 }
