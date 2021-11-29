@@ -895,6 +895,10 @@ static int cam_cpas_dev_probe(struct platform_device *pdev)
 		goto error_hw_remove;
 	}
 
+	rc = devm_of_platform_populate(&pdev->dev);
+	if (rc)
+		goto error_hw_remove;
+
 	rc = cam_cpas_subdev_register(pdev);
 	if (rc)
 		goto error_hw_remove;
