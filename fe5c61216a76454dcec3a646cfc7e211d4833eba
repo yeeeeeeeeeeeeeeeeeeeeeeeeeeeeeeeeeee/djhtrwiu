@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79273542_64f1efd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-11-30T17:46:43Z",
+      "side": 1,
+      "message": "R96 finally is moving to stable. I think this can land on the factory even if mostly people moved to strongbad-factory.",
+      "revId": "fe5c61216a76454dcec3a646cfc7e211d4833eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
