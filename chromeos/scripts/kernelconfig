@@ -87,9 +87,6 @@ build_one() {
 		CXX="${cross}-g++" \
 		CROSS_COMPILE="${cross}-"
 
-	local O="${tmpdir}/build/${arch}"
-	mkdir -p "${O}"
-
 	local config
 	local archconfdir="${confdir}/${arch}"
 	local flavourconfigs=( $(cd "${archconfdir}" && echo *.flavour.config) )
@@ -97,7 +94,12 @@ build_one() {
 	# Merge configs
 	# We merge base.config + common.config + <flavour>.flavour.config
 
+	# Subshell, so we can wait for only our child jobs.
+	(
 	for config in "${flavourconfigs[@]}"; do
+		local O="${tmpdir}/build/${arch}/${config}"
+		mkdir -p "${O}"
+
 		cat \
 			"${base_conf}" \
 			"${archconfdir}/common.config" \
@@ -108,12 +110,15 @@ build_one() {
 		oldconfig|olddefconfig)
 			# Weed out incorrect config parameters
 			echo "* Run ${mode} on ${arch}/${config} ..."
-			make -j O="${O}" ARCH=${kernarch} "$@" "${mode}"
+			make -j O="${O}" ARCH=${kernarch} "$@" "${mode}" &
 			;;
 		editconfig)
 			# Interactively edit config parameters
 			if [[ -z "${filter}" || \
 			      "${arch}/${config}" == *"${filter}"* ]]; then
+				# Wait for background jobs before prompting further.
+				wait
+
 				if [[ ${prompt} == "true" ]]; then
 					echo "* ${arch}/${config}: press <Enter> to edit, S to skip"
 					read -s -n 1
@@ -127,7 +132,7 @@ build_one() {
 			case ${REPLY} in
 			s|S)
 				echo "* Skip: running olddefconfig"
-				make -j O="${O}" ARCH=${kernarch} "$@" olddefconfig
+				make -j O="${O}" ARCH=${kernarch} "$@" olddefconfig &
 				;;
 			*)
 				echo "* Running menuconfig"
@@ -139,10 +144,16 @@ build_one() {
 			die "invalid mode ${mode}"
 			;;
 		esac
+	done
+	wait
+	)
 
+	for config in "${flavourconfigs[@]}"; do (
+		local O="${tmpdir}/build/${arch}/${config}"
 		make -j O="${O}" ARCH=${kernarch} "$@" savedefconfig
 		mv "${O}/defconfig" "${archconfdir}/${config}"
-	done
+	) & done
+	wait
 
 	echo "Running splitconfig for ${arch}"
 	echo
@@ -220,8 +231,16 @@ main() {
 	echo "running ${mode} for ${archs[*]}"
 	echo ""
 	for arch in "${archs[@]}"; do
-		build_one "${arch}"
+		case ${mode} in
+		editconfig)
+			build_one "${arch}"
+			;;
+		*)
+			build_one "${arch}" &
+			;;
+		esac
 	done
+	wait
 
 	# Now run splitconfig on all the <arch>.common.config copied to $tmpdir.
 	pushd "${tmpdir}" >/dev/null
