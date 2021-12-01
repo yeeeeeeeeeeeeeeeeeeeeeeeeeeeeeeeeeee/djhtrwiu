@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3579b2fd_4de65c8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-12-01T18:44:13Z",
+      "side": 1,
+      "message": "Why is this needed? Userspace can see if device supports force feedback by looking at its capabilities.",
+      "revId": "48dc03cf61e95ec27b6860e51d0779c03eeb1c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
