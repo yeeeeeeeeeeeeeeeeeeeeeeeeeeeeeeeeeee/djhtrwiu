@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8c3af5_f2a254d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2021-12-01T18:46:40Z",
+      "side": 1,
+      "message": "I\u0027d like to understand the motivation here better. Typically the the entity loading effects is the one that plays them. We also have an option of passing a file descriptor if we need to.",
+      "revId": "14f4ab3c7efecc7b727a5996805729f9478ac386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
