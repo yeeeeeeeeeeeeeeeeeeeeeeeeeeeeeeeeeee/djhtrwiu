@@ -16,6 +16,24 @@
       "message": "I\u0027d like to understand the motivation here better. Typically the the entity loading effects is the one that plays them. We also have an option of passing a file descriptor if we need to.",
       "revId": "14f4ab3c7efecc7b727a5996805729f9478ac386",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b44359_5ef891d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-02T14:33:55Z",
+      "side": 1,
+      "message": "The reason is we want to have to predefined ids, 0 for release and 1 for press, that are created by the kernel driver, but which can be updated by the user space.\nThe kernel is intended to generate haptic feedback if press and release events are detected, however, any user space application can override both 0 and 1 effect ids. Another thing is that the user space may want to take control over generating haptic feedback and having shared ids allows us to notify kernel to stop generating press and release haptic feedback effects on its own.\nSean, let us know if there is anything else that should be added or the reason for shared IDs is something more than allowing having predefined IDs.\nDmitry, if you have any other idea to solve this issue, let me know.",
+      "parentUuid": "ae8c3af5_f2a254d1",
+      "revId": "14f4ab3c7efecc7b727a5996805729f9478ac386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
