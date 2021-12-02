@@ -16,6 +16,23 @@
       "message": "Needs to upstream the dts patch to https://git.kernel.org/pub/scm/linux/kernel/git/qcom/linux.git as well.",
       "revId": "3afc34a67fb5c41d0e349bd40b9b003b4a6df8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37d4039_a2580699",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358673
+      },
+      "writtenOn": "2021-12-02T06:06:35Z",
+      "side": 1,
+      "message": "Hi Doug, do we need to upstream the dts file and cherry-pick it FROMGIT? or we can submit CHROMIUM patch for dst file?\n\nThanks!",
+      "revId": "3afc34a67fb5c41d0e349bd40b9b003b4a6df8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
