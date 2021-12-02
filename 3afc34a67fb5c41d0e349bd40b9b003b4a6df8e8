@@ -33,6 +33,70 @@
       "message": "Hi Doug, do we need to upstream the dts file and cherry-pick it FROMGIT? or we can submit CHROMIUM patch for dst file?\n\nThanks!",
       "revId": "3afc34a67fb5c41d0e349bd40b9b003b4a6df8e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a7b8f3_8a1758bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-02T14:58:03Z",
+      "side": 1,
+      "message": "\u003e Hi Doug, do we need to upstream the dts file and cherry-pick it FROMGIT? or we can submit CHROMIUM patch for dst file?\n\nIt\u0027s probably OK if this lands soonish. We are planning to post the non-upstream dts files shortly.",
+      "parentUuid": "c37d4039_a2580699",
+      "revId": "3afc34a67fb5c41d0e349bd40b9b003b4a6df8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8536a13_b015727c",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev1-boe-rt5682s.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-02T14:58:03Z",
+      "side": 1,
+      "message": "Add something to the model indicating codec too? You probably don\u0027t need `board`, so you could just do:\n\n```\nmodel \u003d \"Google Wormdingler rev1+ (BOE, rt5682s)\";\n```",
+      "range": {
+        "startLine": 16,
+        "startChar": 50,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "3afc34a67fb5c41d0e349bd40b9b003b4a6df8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3940ae15_8855a311",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev1-inx-rt5682s.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-02T14:58:03Z",
+      "side": 1,
+      "message": "Add something to the model indicating codec too?",
+      "range": {
+        "startLine": 16,
+        "startChar": 50,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "3afc34a67fb5c41d0e349bd40b9b003b4a6df8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
