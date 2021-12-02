@@ -16,6 +16,24 @@
       "message": "Why is this needed? Userspace can see if device supports force feedback by looking at its capabilities.",
       "revId": "48dc03cf61e95ec27b6860e51d0779c03eeb1c1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e55d0e0_01c3fe4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2021-12-02T14:33:22Z",
+      "side": 1,
+      "message": "Sean, do you see any advantage of using this property?\nI am actually setting capabilities so that user space should be able to recognize devices allowing FF_HID events (as Dmitry suggests).\nI suppose it indeed should be enough to check for the capabilities to know that the pressure unit used by the device is correct.\nShould this property mean something else? Perhaps I should rewrite some pieces of source then.",
+      "parentUuid": "3579b2fd_4de65c8b",
+      "revId": "48dc03cf61e95ec27b6860e51d0779c03eeb1c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
