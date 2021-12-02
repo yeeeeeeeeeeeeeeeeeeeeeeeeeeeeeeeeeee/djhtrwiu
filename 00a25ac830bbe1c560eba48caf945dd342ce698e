@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8fe0c1_438649be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2021-12-02T07:09:01Z",
+      "side": 1,
+      "message": "Hi, this revert a CL series because it makes DUT not wakeable by peer.\nPlease review, thanks!\n\nIf everything is OK, please +2:\nfor cl in 3312542 3312543 3312544 3312545 3312546 3312547 3312548 3312699 3312700 3312701 3312702 3312703 3312704 3312705 3312778 3312779 3312780 3312781 3312782 3312783 3312784; do gerrit label-cr $cl 2; done",
+      "revId": "00a25ac830bbe1c560eba48caf945dd342ce698e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
