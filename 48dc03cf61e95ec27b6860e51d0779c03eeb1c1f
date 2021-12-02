@@ -34,6 +34,24 @@
       "parentUuid": "3579b2fd_4de65c8b",
       "revId": "48dc03cf61e95ec27b6860e51d0779c03eeb1c1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22c70e0_551c9ad4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2021-12-02T16:41:43Z",
+      "side": 1,
+      "message": "This property was recommended by Benjamin Tissoires and Peter Hutterer when we discussed this proposal in 2019.  I originally proposed using the pressure unit to determine if it is a haptic pad, but they thought that would not be reliable.  INPUT_PROP_HAPTIC_TOUCHPAD becomes a clean label for a device that follows the MS spec for input devices, supports simple haptic table, and reports correct pressure units.\n\nThat being said- for our purposes it should be enough to check FF_HID.",
+      "parentUuid": "9e55d0e0_01c3fe4c",
+      "revId": "48dc03cf61e95ec27b6860e51d0779c03eeb1c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
