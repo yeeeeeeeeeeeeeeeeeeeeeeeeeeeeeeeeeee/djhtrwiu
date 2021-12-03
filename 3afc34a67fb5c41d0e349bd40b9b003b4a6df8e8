@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be8eeca_4b5ac0e9",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev1-boe-rt5682s.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2021-12-03T09:14:17Z",
+      "side": 1,
+      "message": "Ok, done",
+      "parentUuid": "e8536a13_b015727c",
+      "range": {
+        "startLine": 16,
+        "startChar": 50,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "3afc34a67fb5c41d0e349bd40b9b003b4a6df8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3940ae15_8855a311",
@@ -89,6 +113,30 @@
       "writtenOn": "2021-12-02T14:58:03Z",
       "side": 1,
       "message": "Add something to the model indicating codec too?",
+      "range": {
+        "startLine": 16,
+        "startChar": 50,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "3afc34a67fb5c41d0e349bd40b9b003b4a6df8e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8167bd92_1006f640",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor-wormdingler-rev1-inx-rt5682s.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1451515
+      },
+      "writtenOn": "2021-12-03T09:14:17Z",
+      "side": 1,
+      "message": "Ok, done",
+      "parentUuid": "3940ae15_8855a311",
       "range": {
         "startLine": 16,
         "startChar": 50,
