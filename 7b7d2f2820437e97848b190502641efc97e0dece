@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2056f79e_c5929c34",
+        "filename": "drivers/hid/hid-input.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2021-12-03T20:53:56Z",
+      "side": 1,
+      "message": "Can you please update this comment?",
+      "revId": "7b7d2f2820437e97848b190502641efc97e0dece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
