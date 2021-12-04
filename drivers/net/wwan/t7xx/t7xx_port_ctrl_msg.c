@@ -2,6 +2,14 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/kthread.h>
@@ -29,7 +37,7 @@ static void fsm_ee_message_handler(struct sk_buff *skb)
 		return;
 	}
 
-	switch (ctrl_msg_h->ctrl_msg_id) {
+	switch (le32_to_cpu(ctrl_msg_h->ctrl_msg_id)) {
 	case CTL_ID_MD_EX:
 		if (ctrl_msg_h->reserved != MD_EX_CHK_ID) {
 			dev_err(dev, "receive invalid MD_EX %x\n", ctrl_msg_h->reserved);
@@ -63,19 +71,25 @@ static void control_msg_handler(struct t7xx_port *port, struct sk_buff *skb)
 	struct ccci_fsm_ctl *ctl;
 	int ret = 0;
 
+	if (!skb) {
+		pr_err("No SKB to read");
+		return;
+	}
+
 	skb_pull(skb, sizeof(struct ccci_header));
 	ctrl_msg_h = (struct ctrl_msg_header *)skb->data;
 	ctl = fsm_get_entry();
 
-	switch (ctrl_msg_h->ctrl_msg_id) {
+	switch (le32_to_cpu(ctrl_msg_h->ctrl_msg_id)) {
 	case CTL_ID_HS2_MSG:
-		skb_pull(skb, sizeof(struct ctrl_msg_header));
+		skb_pull(skb, sizeof(*ctrl_msg_h));
 		if (port->rx_ch == CCCI_CONTROL_RX)
 			fsm_append_event(ctl, CCCI_EVENT_MD_HS2,
-					 skb->data, ctrl_msg_h->data_length);
+					 skb->data, le32_to_cpu(ctrl_msg_h->data_length));
+
 		if (port->rx_ch == CCCI_SAP_CONTROL_RX)
-                        fsm_append_event(ctl, CCCI_EVENT_SAP_HS2, \
-                                        skb->data, ctrl_msg_h->data_length);
+			fsm_append_event(ctl, CCCI_EVENT_SAP_HS2,
+					 skb->data, ctrl_msg_h->data_length);
 
 		ccci_free_skb(&port->mtk_dev->pools, skb);
 		break;
@@ -89,7 +103,7 @@ static void control_msg_handler(struct t7xx_port *port, struct sk_buff *skb)
 		break;
 
 	case CTL_ID_PORT_ENUM:
-		skb_pull(skb, sizeof(struct ctrl_msg_header));
+		skb_pull(skb, sizeof(*ctrl_msg_h));
 		ret = port_proxy_node_control(port->dev, (struct port_msg *)skb->data);
 		if (!ret)
 			port_proxy_send_msg_to_md(CCCI_CONTROL_TX, CTL_ID_PORT_ENUM, 0);
@@ -101,7 +115,7 @@ static void control_msg_handler(struct t7xx_port *port, struct sk_buff *skb)
 
 	default:
 		dev_err(port->dev, "unknown control message ID to FSM %x\n",
-			ctrl_msg_h->ctrl_msg_id);
+			le32_to_cpu(ctrl_msg_h->ctrl_msg_id));
 		break;
 	}
 
@@ -111,6 +125,8 @@ static void control_msg_handler(struct t7xx_port *port, struct sk_buff *skb)
 
 static int port_ctl_init(struct t7xx_port *port)
 {
+	pr_info("%s called for port->name = %s \n", __func__, port->name);
+
 	port->skb_handler = &control_msg_handler;
 	port->thread = kthread_run(port_kthread_handler, port, "%s", port->name);
 	if (IS_ERR(port->thread)) {

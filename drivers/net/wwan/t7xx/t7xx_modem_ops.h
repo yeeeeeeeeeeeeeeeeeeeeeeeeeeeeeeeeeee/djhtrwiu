@@ -2,6 +2,14 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_MODEM_OPS_H__
@@ -41,8 +49,7 @@ struct mtk_runtime_feature {
 	u8 feature_id;
 	u8 support_info;
 	u8 reserved[2];
-	u32 data_len;
-	u8 data[];
+	__le32 data_len;
 };
 
 enum md_event_id {

@@ -2,6 +2,14 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_HIF_CLDMA_H__
@@ -114,25 +122,25 @@ struct cldma_ctrl {
 
 struct cldma_tgpd {
 	u8 gpd_flags;
-	u16 non_used;
+	__le16 non_used;
 	u8 debug_id;
-	u32 next_gpd_ptr_h;
-	u32 next_gpd_ptr_l;
-	u32 data_buff_bd_ptr_h;
-	u32 data_buff_bd_ptr_l;
-	u16 data_buff_len;
-	u16 non_used1;
+	__le32 next_gpd_ptr_h;
+	__le32 next_gpd_ptr_l;
+	__le32 data_buff_bd_ptr_h;
+	__le32 data_buff_bd_ptr_l;
+	__le16 data_buff_len;
+	__le16 non_used1;
 } __packed;
 
 struct cldma_rgpd {
 	u8 gpd_flags;
 	u8 non_used;
-	u16 data_allow_len;
-	u32 next_gpd_ptr_h;
-	u32 next_gpd_ptr_l;
-	u32 data_buff_bd_ptr_h;
-	u32 data_buff_bd_ptr_l;
-	u16 data_buff_len;
+	__le16 data_allow_len;
+	__le32 next_gpd_ptr_h;
+	__le32 next_gpd_ptr_l;
+	__le32 data_buff_bd_ptr_h;
+	__le32 data_buff_bd_ptr_l;
+	__le16 data_buff_len;
 	u8 non_used1;
 	u8 debug_id;
 } __packed;

@@ -1,0 +1,3683 @@
+-----------------------------------------------------
+LKML Feedback
+-----------------------------------------------------
+
+===============================================================================
+Reviewer: Denis Kirjanov
+Re: [PATCH v2 00/14] net: wwan: t7xx: PCIe driver for MediaTek M.2 modem
+
+===============================================================================
+> t7xx is the PCIe host device driver for Intel 5G 5000 M.2 solution
+> which is based on MediaTek's T700 modem to provide WWAN connectivity.
+> The driver uses the WWAN framework infrastructure to create the
+> following control ports and network interfaces:
+> * /dev/wwan0mbim0 - Interface conforming to the MBIM protocol.
+>    Applications like libmbim [1] or Modem Manager [2] from v1.16 onwards
+>    with [3][4] can use it to enable data communication towards WWAN.
+> * /dev/wwan0at0 - Interface that supports AT commands.
+> * wwan0 - Primary network interface for IP traffic.
+
+That should be prefixed with net-next
+
+Assignee: Ricardo
+Status: TODO-patch-scheme
+
+===============================================================================
+Reviewer: Andy Shevchenko
+Re: [PATCH v2 02/14] net: wwan: t7xx: Add control DMA interface
+
+===============================================================================
+
+On Sun, Oct 31, 2021 at 08:56:23PM -0700, Ricardo Martinez wrote:
+> From: Haijun Lio <haijun.liu@mediatek.com>
+>
+> Cross Layer DMA (CLDMA) Hardware interface (HIF) enables the control
+> path of Host-Modem data transfers. CLDMA HIF layer provides a common
+> interface to the Port Layer.
+>
+> CLDMA manages 8 independent RX/TX physical channels with data flow
+> control in HW queues. CLDMA uses ring buffers of General Packet
+> Descriptors (GPD) for TX/RX. GPDs can represent multiple or single
+> data buffers (DB).
+>
+> CLDMA HIF initializes GPD rings, registers ISR handlers for CLDMA
+> interrupts, and initializes CLDMA HW registers.
+>
+> CLDMA TX flow:
+> 1. Port Layer write
+> 2. Get DB address
+> 3. Configure GPD
+> 4. Triggering processing via HW register write
+>
+> CLDMA RX flow:
+> 1. CLDMA HW sends a RX "done" to host
+> 2. Driver starts thread to safely read GPD 3. DB is sent to Port layer
+> 4. Create a new buffer for GPD ring
+
+> Signed-off-by: Haijun Lio <haijun.liu@mediatek.com>
+> Signed-off-by: Chandrashekar Devegowda
+> <chandrashekar.devegowda@intel.com>
+> Co-developed-by: Ricardo Martinez <ricardo.martinez@linux.intel.com>
+> Signed-off-by: Ricardo Martinez <ricardo.martinez@linux.intel.com>
+
+This...
+
+> + * Authors: Haijun Lio <haijun.liu@mediatek.com>
+
+(singular form?)
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> + * Contributors: Amir Hanania <amir.hanania@intel.com>
+> + *               Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> + *               Moises Veleta <moises.veleta@intel.com>
+> + *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+> + *               Sreehari Kancharla <sreehari.kancharla@intel.com>
+
+...doesn't correlate with the above.
+
+At least Ricardo seems to be the (co-)author of the code according to the tag block above.
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+Also consider to start list(s) from the new line:
+
+Autors:
+ A B <>
+ X Y <>
+
+etc.
+
+...
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> +#include <linux/delay.h>
+> +#include <linux/io.h>
+> +#include <linux/io-64-nonatomic-lo-hi.h>
+
+You may play with iwyu and amend this (including for headers and the rest of the C-files).
+
+[1]: https://include-what-you-use.org/
+
+Status: TODO-global
+------------------------------
+
+> +#include "t7xx_cldma.h"
+> +
+> +void cldma_clear_ip_busy(struct cldma_hw_info *hw_info) {
+> +	/* write 1 to clear IP busy register wake up CPU case */
+> +	iowrite32(ioread32(hw_info->ap_pdn_base + REG_CLDMA_IP_BUSY) | IP_BUSY_WAKEUP,
+> +		  hw_info->ap_pdn_base + REG_CLDMA_IP_BUSY);
+
+Much easier to read in the standard pattern, i.e.
+
+	u32 val;
+
+	val = ioread32(hw_info->ap_pdn_base + REG_CLDMA_IP_BUSY);
+	val |= IP_BUSY_WAKEUP;
+	iowrite32(val, hw_info->ap_pdn_base + REG_CLDMA_IP_BUSY);
+
+Status: Done in CLDMA
+Status: TODO-global
+------------------------------
+> +}
+> +
+> +/**
+> + * cldma_hw_restore() - Restore CLDMA HW registers
+> + * @hw_info: Pointer to struct cldma_hw_info
+> + *
+> + * Restore HW after resume. Writes uplink configuration for CLDMA HW.
+
+> + *
+
+Redundant blank line. Check again your code for unneeded redundant lines.
+
+[SK] removed unwanted blank line from all functions comments section.
+this is applicable globally.
+
+[RM] blank lines needed after:
+        'break;' in case statements
+        end of 'if' block
+        end of variable definition block
+        end of #define block
+        
+     No new line needed before for/while/if statements,
+     but use your judgment, readability is the main priority.
+
+Status: Done in CLDMA
+Status: TODO-Global
+------------------------------
+> + */
+
+...
+
+> +void cldma_hw_reset(void __iomem *ao_base) {
+> +	iowrite32(ioread32(ao_base + REG_INFRA_RST4_SET) | RST4_CLDMA1_SW_RST_SET,
+> +		  ao_base + REG_INFRA_RST4_SET);
+> +	iowrite32(ioread32(ao_base + REG_INFRA_RST2_SET) | RST2_CLDMA1_AO_SW_RST_SET,
+> +		  ao_base + REG_INFRA_RST2_SET);
+> +	udelay(1);
+> +	iowrite32(ioread32(ao_base + REG_INFRA_RST4_CLR) | RST4_CLDMA1_SW_RST_CLR,
+> +		  ao_base + REG_INFRA_RST4_CLR);
+> +	iowrite32(ioread32(ao_base + REG_INFRA_RST2_CLR) | RST2_CLDMA1_AO_SW_RST_CLR,
+> +		  ao_base + REG_INFRA_RST2_CLR);
+
+Setting and clearing are in the same order, is it okay?
+Can we do it rather symmetrical?
+
+[RM] Changed order to make this symmetrical.
+ALPS06337198: Order does not matter as long as SET is done before CLR.
+
+Status: Done
+------------------------------
+> +}
+
+...
+
+> +	mb(); /* prevents outstanding GPD updates */
+
+Is there any counterpart of this barrier?
+
+...
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> +	ch_id = ioread32(hw_info->ap_pdn_base + REG_CLDMA_L2TISAR0) &
+> +bitmask;
+
+	ch_id = ioread32(hw_info->ap_pdn_base + REG_CLDMA_L2TISAR0);
+	ch_id &= bitmask;
+
+Consider to use this pattern everywhere in the similar cases.
+
+...
+
+Assignee: Ricardo
+Status: Done in CLDMA
+Status: TODO-global
+------------------------------
+> +	/* ack interrupt */
+
+Is it useful? If so it sounds to me like half said phrase, perhaps needs more elaboration?
+
+...
+
+Status: Done
+------------------------------
+> +	/* enable interrupt */
+
+> +	/* mask wakeup signal */
+
+> +	/* disable TX and RX invalid address check */
+
+Diito to all of these and more.
+
+You shouldn't describe what code is doing, you should put why it's doing it.
+
+Assignee: Ricardo
+Status: Done in CLDMA
+Status: TODO-global
+------------------------------
+...
+
+> +/* interrupt status bit meaning, bitmask */
+> +#define EMPTY_STATUS_BITMASK		0xff00
+> +#define TXRX_STATUS_BITMASK		0x00ff
+
+GENMASK()
+
+Status: Done
+------------------------------
+> +/* L2RISAR0 */
+> +#define TQ_ERR_INT_BITMASK		0x00ff0000
+> +#define TQ_ACTIVE_START_ERR_INT_BITMASK	0xff000000
+> +
+> +#define RQ_ERR_INT_BITMASK		0x00ff0000
+> +#define RQ_ACTIVE_START_ERR_INT_BITMASK	0xff000000
+
+GENMASK()
+
+What exactly BIT means in all of them when they are _not_ bit masks?
+
+Status: Done
+------------------------------
+...
+
+> +static struct cldma_request *cldma_ring_step_forward(struct cldma_ring *ring,
+> +						     struct cldma_request *req) {
+> +	struct cldma_request *next_req;
+> +
+> +	if (req->entry.next == &ring->gpd_ring)
+> +		next_req = list_first_entry(&ring->gpd_ring, struct cldma_request, entry);
+> +	else
+> +		next_req = list_entry(req->entry.next, struct cldma_request,
+> +entry);
+
+list_next_entry()
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> +
+> +	return next_req;
+> +}
+> +
+> +static struct cldma_request *cldma_ring_step_backward(struct cldma_ring *ring,
+> +						      struct cldma_request *req) {
+> +	struct cldma_request *prev_req;
+> +
+> +	if (req->entry.prev == &ring->gpd_ring)
+> +		prev_req = list_last_entry(&ring->gpd_ring, struct cldma_request, entry);
+> +	else
+> +		prev_req = list_entry(req->entry.prev, struct cldma_request,
+> +entry);
+
+list_prev_entry()
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> +
+> +	return prev_req;
+> +}
+
+...
+
+> +static int cldma_gpd_rx_from_queue(struct cldma_queue *queue, int
+> +budget, bool *over_budget) {
+> +	unsigned char hwo_polling_count = 0;
+> +	struct cldma_hw_info *hw_info;
+> +	struct cldma_ctrl *md_ctrl;
+> +	struct cldma_request *req;
+> +	struct cldma_rgpd *rgpd;
+> +	struct sk_buff *new_skb;
+> +	bool rx_done = false;
+> +	struct sk_buff *skb;
+> +	int count = 0;
+
+> +	int ret = 0;
+
+How exactly is this assignment being used?
+You need to revisit all of them in the driver.
+
+Status: Done
+------------------------------
+> +	md_ctrl = md_cd_get(queue->hif_id);
+> +	hw_info = &md_ctrl->hw_info;
+
+> +	while (!rx_done) {
+
+do {
+
+Status: Done
+------------------------------
+> +		req = queue->tr_done;
+> +		if (!req) {
+> +			dev_err(md_ctrl->dev, "RXQ was released\n");
+> +			return -ENODATA;
+> +		}
+> +
+> +		rgpd = req->gpd;
+> +		if ((rgpd->gpd_flags & GPD_FLAGS_HWO) || !req->skb) {
+> +			u64 gpd_addr;
+> +
+> +			/* current 64 bit address is in a table by Q index */
+> +			gpd_addr = ioread64(hw_info->ap_pdn_base +
+> +					    REG_CLDMA_DL_CURRENT_ADDRL_0 +
+> +					    queue->index * sizeof(u64));
+
+> +			if (gpd_addr == GENMASK_ULL(63, 0)) {
+> +				dev_err(md_ctrl->dev, "PCIe Link disconnected\n");
+> +				return -ENODATA;
+> +			}
+
+I'm wondering if PCI core provides some common method for that (like
+pci_dev_is_present() or so) and if it can be used here.
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> +			if ((u64)queue->tr_done->gpd_addr != gpd_addr &&
+> +			    hwo_polling_count++ < 100) {
+> +				udelay(1);
+> +				continue;
+> +			}
+> +
+> +			break;
+
+I would rather expect
+
+	if (...)
+		break;
+	...
+	continue;
+
+Status: Done
+------------------------------
+> +		}
+> +
+> +		hwo_polling_count = 0;
+> +		skb = req->skb;
+> +
+> +		if (req->mapped_buff) {
+> +			dma_unmap_single(md_ctrl->dev, req->mapped_buff,
+> +					 skb_data_size(skb), DMA_FROM_DEVICE);
+> +			req->mapped_buff = 0;
+> +		}
+> +
+> +		/* init skb struct */
+> +		skb->len = 0;
+> +		skb_reset_tail_pointer(skb);
+> +		skb_put(skb, rgpd->data_buff_len);
+> +
+> +		/* consume skb */
+> +		if (md_ctrl->recv_skb) {
+> +			ret = md_ctrl->recv_skb(queue, skb);
+> +		} else {
+> +			ccci_free_skb(&md_ctrl->mtk_dev->pools, skb);
+> +			ret = -ENETDOWN;
+> +		}
+
+> +		new_skb = NULL;
+
+Would be better to put it to else branch...
+
+Status: Done
+------------------------------
+> +		if (ret >= 0 || ret == -ENETDOWN)
+> +			new_skb = ccci_alloc_skb_from_pool(&md_ctrl->mtk_dev->pools,
+> +							   queue->tr_ring->pkt_size,
+> +							   GFS_BLOCKING);
+
+> +
+
+...and drop this empty line.
+
+Status: Done
+------------------------------
+> +		if (!new_skb) {
+> +			/* either the port was busy or the skb pool was empty */
+> +			usleep_range(5000, 10000);
+> +			return -EAGAIN;
+
+Neither comment, nor function name suggests this error code.
+Why not -EBUSY nor -ENOMEM?
+
+Status: Done
+------------------------------
+> +		}
+> +
+> +		/* mark cldma_request as available */
+> +		req->skb = NULL;
+> +		cldma_rgpd_set_data_ptr(rgpd, 0);
+> +		queue->tr_done = cldma_ring_step_forward(queue->tr_ring, req);
+> +
+> +		req = queue->rx_refill;
+> +		rgpd = req->gpd;
+> +		req->mapped_buff = dma_map_single(md_ctrl->dev, new_skb->data,
+> +						  skb_data_size(new_skb), DMA_FROM_DEVICE);
+> +		if (dma_mapping_error(md_ctrl->dev, req->mapped_buff)) {
+> +			dev_err(md_ctrl->dev, "DMA mapping failed\n");
+> +			req->mapped_buff = 0;
+> +			ccci_free_skb(&md_ctrl->mtk_dev->pools, new_skb);
+> +			return -ENOMEM;
+> +		}
+> +
+> +		cldma_rgpd_set_data_ptr(rgpd, req->mapped_buff);
+> +		rgpd->data_buff_len = 0;
+> +		/* set HWO, no need to hold ring_lock */
+> +		rgpd->gpd_flags = GPD_FLAGS_IOC | GPD_FLAGS_HWO;
+> +		/* mark cldma_request as available */
+> +		req->skb = new_skb;
+> +		queue->rx_refill = cldma_ring_step_forward(queue->tr_ring, req);
+
+> +		if (++count >= budget && need_resched()) {
+> +			*over_budget = true;
+> +			rx_done = true;
+> +		}
+
+	} while (...);
+
+	*over_budget = true;
+
+Status: Done
+------------------------------
+> +	}
+> +
+> +	return 0;
+> +}
+
+...
+
+> +		ret = cldma_gpd_rx_from_queue(queue, budget, &over_budget);
+> +		if (ret == -ENODATA)
+> +			return 0;
+> +
+> +		if (ret)
+> +			return ret;
+
+Drop redundant blank line
+
+[SK] after single line if block we are adding blank line consistantly.
+it is required right?
+
+[RM] Need to reply to Andy
+
+Status: TODO-Reply
+------------------------------
+> +			/* greedy mode */
+> +			l2_rx_int = cldma_hw_int_status(hw_info, BIT(queue->index), true);
+
+> +
+
+Redundant blank line. I think you may shrink your driver by 100+ LOCs due to these...
+
+> +			if (l2_rx_int) {
+
+> +			}
+> +		}
+
+...
+
+[SK] Adding blank line before if block is not consistent in our driver.
+is blank line required before if block?
+
+Status: Done in CLDMA
+Status: TODO-Global
+------------------------------
+> +	struct cldma_ctrl *md_ctrl;
+> +	struct cldma_queue *queue;
+> +	int value;
+> +
+> +	queue = container_of(work, struct cldma_queue, cldma_rx_work);
+> +	md_ctrl = md_cd_get(queue->hif_id);
+
+These assignments seem easily can be unified with the definitions.
+
+Status: Done in CLDMA
+Assignee: Ricardo
+Status: TODO-Global
+------------------------------
+> +	value = queue->tr_ring->handle_rx_done(queue, queue->budget);
+
+> +
+
+Redundant.
+
+Status: Done
+------------------------------
+> +	if (value && md_ctrl->rxq_active & BIT(queue->index)) {
+> +		queue_work(queue->worker, &queue->cldma_rx_work);
+> +		return;
+> +	}
+
+...
+
+> +		spin_lock_irqsave(&queue->ring_lock, flags);
+> +		req = queue->tr_done;
+> +		if (!req) {
+
+> +			dev_err(md_ctrl->dev, "TXQ was released\n");
+
+Under spin lock?! Why?
+
+[RM] Removed
+Assignee: Ricardo
+Status: Done
+------------------------------
+> +			spin_unlock_irqrestore(&queue->ring_lock, flags);
+> +			break;
+> +		}
+
+...
+
+> +		/* restore IOC setting */
+> +		if (req->ioc_override & GPD_FLAGS_IOC) {
+> +			if (req->ioc_override & GPD_FLAGS_HWO)
+> +				tgpd->gpd_flags |= GPD_FLAGS_IOC;
+> +			else
+> +				tgpd->gpd_flags &= ~GPD_FLAGS_IOC;
+
+> +			dev_notice(md_ctrl->dev,
+> +				   "qno%u, req->ioc_override=0x%x,tgpd->gpd_flags=0x%x\n",
+> +				   queue->index, req->ioc_override, tgpd->gpd_flags);
+
+Why so high level of the message without baling out?
+
+[RM] Legacy debug message, removed
+Status: Done
+------------------------------
+> +		}
+
+...
+
+> +		ul_curr_addr = ioread64(hw_info->ap_pdn_base +
+> +					REG_CLDMA_UL_CURRENT_ADDRL_0 +
+> +					queue->index * sizeof(u64));
+> +		if (req->gpd_addr != ul_curr_addr)
+> +			dev_err(md_ctrl->dev,
+> +				"CLDMA%d Q%d TGPD addr, SW:%pad, HW:%pad\n", md_ctrl->hif_id,
+> +				queue->index, &req->gpd_addr, &ul_curr_addr);
+
+Why error level without bailing out?
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> +		else
+> +			/* retry */
+> +			cldma_hw_resume_queue(&md_ctrl->hw_info, queue->index, false);
+
+...
+
+> +	struct cldma_hw_info *hw_info;
+> +	struct cldma_ctrl *md_ctrl;
+> +	struct cldma_queue *queue;
+> +	unsigned int l2_tx_int;
+> +	unsigned long flags;
+> +
+> +	queue = container_of(work, struct cldma_queue, cldma_tx_work);
+> +	md_ctrl = md_cd_get(queue->hif_id);
+> +	hw_info = &md_ctrl->hw_info;
+
+Can be unified with definitions above.
+Same to all similar cases.
+
+...
+
+Status: Done
+------------------------------
+> +	item->gpd = dma_pool_alloc(md_ctrl->gpd_dmapool, GFP_KERNEL | __GFP_ZERO,
+> +				   &item->gpd_addr);
+
+dma_pool_zalloc()
+
+Status: Done
+------------------------------
+> +	if (!item->gpd)
+> +		goto err_gpd_alloc;
+
+...
+
+> +	item->gpd = dma_pool_alloc(md_ctrl->gpd_dmapool, GFP_KERNEL | __GFP_ZERO,
+> +				   &item->gpd_addr);
+
+Ditto.
+
+Status: Done
+------------------------------
+> +	if (!item->gpd) {
+> +		kfree(item);
+> +		return NULL;
+> +	}
+
+...
+
+> +			for (i = 0; i < CLDMA_TXQ_NUM; i++) {
+> +				if (l2_tx_int & BIT(i)) {
+
+NIH for_each_set_bit()
+
+> +				}
+
+...
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> +			for (i = 0; i < CLDMA_RXQ_NUM; i++) {
+> +				if (l2_rx_int & (BIT(i) | EQ_STA_BIT(i))) {
+
+Ditto.
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> +				}
+
+...
+
+
+> +	return ((tx_active || rx_active) && tx_active != CLDMA_ALL_Q &&
+> +rx_active != CLDMA_ALL_Q);
+
+Too many parentheses.
+
+[RM] There seems to be a refactoring bug.
+CLDMA_ALL_Q is 0xff but the code should check against 0xffffffff
+MTK ticket submitted, to get more information and apply the proper fix.
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> +	if (read_poll_timeout(queues_active, active, !active, CHECK_Q_STOP_STEP_US,
+> +			      CHECK_Q_STOP_TIMEOUT_US, true, hw_info)) {
+> +		dev_err(md_ctrl->dev, "Could not stop CLDMA%d queues", hif_id);
+
+> +		return -EAGAIN;
+
+Why shadowing error code?
+
+Status: Done
+------------------------------
+> +	}
+
+> +static void cldma_late_release(struct cldma_ctrl *md_ctrl) {
+> +	int i;
+
+> +	if (md_ctrl->is_late_init) {
+
+	if (!...)
+		 return;
+Status: Done
+------------------------------
+> +	}
+> +}
+
+> +		/* wait write done */
+> +		wmb();
+
+This requires also elaboration on where is the counterpart of this barrier.
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> +static void clear_txq(struct cldma_ctrl *md_ctrl, int qnum) {
+> +	struct cldma_request *req;
+> +	struct cldma_queue *txq;
+> +	struct cldma_tgpd *tgpd;
+> +	unsigned long flags;
+
+> +	txq = &md_ctrl->txq[qnum];
+
+To the definition block.
+
+Status: Done
+------------------------------
+> +	spin_lock_irqsave(&txq->ring_lock, flags);
+
+> +	req = list_first_entry(&txq->tr_ring->gpd_ring, struct cldma_request, entry);
+> +	txq->tr_done = req;
+> +	txq->tx_xmit = req;
+> +	txq->budget = txq->tr_ring->length;
+
+I'm wondering what the magic is behind these lines...
+
+Assignee: Ricardo
+Status: TODO
+------------------------------
+> +	list_for_each_entry(req, &txq->tr_ring->gpd_ring, entry) {
+> +		tgpd = req->gpd;
+> +		tgpd->gpd_flags &= ~GPD_FLAGS_HWO;
+> +		cldma_tgpd_set_data_ptr(tgpd, 0);
+> +		tgpd->data_buff_len = 0;
+> +		if (req->skb) {
+> +			ccci_free_skb(&md_ctrl->mtk_dev->pools, req->skb);
+> +			req->skb = NULL;
+> +		}
+> +	}
+> +
+> +	spin_unlock_irqrestore(&txq->ring_lock, flags); }
+
+> +	tx_req->mapped_buff = dma_map_single(md_ctrl->dev, skb->data,
+> +					     skb->len, DMA_TO_DEVICE);
+
+In one case you have a long line, in many others you have doing this.
+A bit of consistency is required. If you use 100, use it everywhere, or otherwise go for 80 everywhere (with possible exceptions as written in the documentation).
+
+...
+
+[SK] used 100 as line length globally.
+Status: Done
+
+------------------------------
+> +	if (queue->budget > (MAX_TX_BUDGET - 1))
+
+	if (queue->budget >= MAX_TX_BUDGET)
+
+Status: Done
+
+------------------------------
+> +		return queue->budget;
+
+...
+
+> + * Return: 0 on success, -ENOMEM on allocation failure, -EINVAL on invalid queue request, or
+> + *         -EBUSY on resource lock failure.
+
+* Return: 0 on success,
+	  -ENOMEM on allocation failure,
+	  -EINVAL on invalid queue request, or
+	  -EBUSY on resource lock failure.
+
+?
+
+Status: TODO-Global
+------------------------------
+> +	do {
+> +		spin_lock_irqsave(&queue->ring_lock, flags);
+> +		tx_req = queue->tx_xmit;
+> +		if (queue->budget > 0 && !tx_req->skb) {
+> +			queue->budget--;
+> +			queue->tr_ring->handle_tx_request(queue, tx_req, skb, ioc_override);
+> +			queue->tx_xmit = cldma_ring_step_forward(queue->tr_ring, tx_req);
+> +			spin_unlock_irqrestore(&queue->ring_lock, flags);
+
+Since these are two different locks, how you guarantee that below will be run correctly? (Perhaps some explanation is needed)
+
+Status: TODO
+------------------------------
+> +			spin_lock_irqsave(&md_ctrl->cldma_lock, flags);
+> +			cldma_hw_start_send(md_ctrl, qno);
+> +			spin_unlock_irqrestore(&md_ctrl->cldma_lock, flags);
+> +			break;
+> +		}
+
+...
+
+> +		ret = wait_event_interruptible_exclusive(queue->req_wq, queue->budget > 0);
+> +		if (ret == -ERESTARTSYS)
+> +			ret = -EINTR;
+
+Why overriding?
+
+...
+
+Status: TODO
+------------------------------
+> +exit:
+
+Seems useless.
+
+Status: TODO
+------------------------------
+> +	return ret;
+
+...
+
+> +/* this function contains longer duration initializations */
+
+Useless.
+
+You must really revisit all the comments over the driver and change them to explain why rather than what.
+
+Above, of course, maybe converted to kernel doc that actually describes what the API is doing in more verbose way.
+
+...
+
+Status: TODO
+------------------------------
+> +	snprintf(dma_pool_name, 32, "cldma_request_dma_hif%d",
+> +md_ctrl->hif_id);
+
+sizeof()
+
+...
+
+					       sizeof(struct cldma_tgpd), 16, 0);
+
+16 is magic.
+
+...
+
+Status: TODO
+------------------------------
+> +	for (i = 0; i < CLDMA_TXQ_NUM; i++)
+> +		cldma_tx_queue_init(&md_ctrl->txq[i]);
+> +
+> +	for (i = 0; i < CLDMA_RXQ_NUM; i++)
+> +		cldma_rx_queue_init(&md_ctrl->rxq[i]);
+> +	mutex_unlock(&ctl_cfg_mutex);
+> +
+> +	md_ctrl->is_late_init = true;
+> +	return 0;
+> +
+> +err_rx_ring:
+> +	while (i--)
+> +		cldma_ring_free(md_ctrl, &md_ctrl->rx_ring[i], DMA_FROM_DEVICE);
+
+> +	i = CLDMA_TXQ_NUM;
+
+I would rather provide i,j and drop this line for good.
+
+Status: TODO
+------------------------------
+> +err_tx_ring:
+> +	while (i--)
+> +		cldma_ring_free(md_ctrl, &md_ctrl->tx_ring[i], DMA_TO_DEVICE);
+
+...
+
+> +/**
+> + * cldma_exception() - CLDMA exception handler
+> + * @hif_id: CLDMA ID (ID_CLDMA0 or ID_CLDMA1)
+> + * @stage: exception stage
+> + *
+> + * disable/flush/stop/start CLDMA/queues based on exception stage.
+
+Please, elaborate state machine here with the (ASCII) chart of the (possible) state changes.
+
+Status: TODO
+------------------------------
+> + *
+
+Redundant.
+
+Status: TODO
+------------------------------
+> + */
+
+...
+
+------------------------------
+> +/**
+> + * cldma_init() - Initialize CLDMA
+> + * @hif_id: CLDMA ID (ID_CLDMA0 or ID_CLDMA1)
+
+> + * initialize HIF TX/RX queue structure
+> + * register CLDMA callback isr with PCIe driver
+
+You need to revisit all descriptions in order to amend English grammar and punctuation. E.g. here you lost capitalization and period.
+
+Status: TODO
+------------------------------
+> + * Return: 0 on success, a negative error code on failure */
+
+...
+
+> +			alloc_workqueue("md_hif%d_tx%d_worker",
+> +					WQ_UNBOUND | WQ_MEM_RECLAIM | (!i ? WQ_HIGHPRI : 0),
+
+What is the idea behind redundant negation?
+
+Status: TODO
+------------------------------
+> +					1, hif_id, i);
+
+...
+
+> +#ifndef __T7XX_HIF_CLDMA_H__
+> +#define __T7XX_HIF_CLDMA_H__
+> +
+> +#include <linux/pci.h>
+> +#include <linux/sched.h>
+> +#include <linux/spinlock.h>
+> +#include <linux/wait.h>
+> +#include <linux/workqueue.h>
+> +#include <linux/types.h>
+> +
+> +#include "t7xx_cldma.h"
+> +#include "t7xx_common.h"
+> +#include "t7xx_modem_ops.h"
+> +#include "t7xx_pci.h"
+
+All of these headers are needed and used here?
+Really?!
+
+But bits.h is missed...
+
+...
+
+Status: TODO
+------------------------------
+> +/* cldma_ring is quite light, most of ring buffer operations require queue struct. */
+> +struct cldma_ring {
+> +	struct list_head gpd_ring;	/* ring of struct cldma_request */
+> +	int length;			/* number of struct cldma_request */
+> +	int pkt_size;			/* size of each packet in ring */
+> +
+> +	int (*handle_tx_request)(struct cldma_queue *queue, struct cldma_request *req,
+> +				 struct sk_buff *skb, unsigned int ioc_override);
+> +	int (*handle_rx_done)(struct cldma_queue *queue, int budget);
+> +	int (*handle_tx_done)(struct cldma_queue *queue);
+
+Perhaps convert comments to proper kernel doc.
+
+> +};
+
+...
+
+Status: TODO
+------------------------------
+> +struct cldma_tgpd {
+> +	u8 gpd_flags;
+> +	u16 non_used;
+> +	u8 debug_id;
+> +	u32 next_gpd_ptr_h;
+> +	u32 next_gpd_ptr_l;
+> +	u32 data_buff_bd_ptr_h;
+> +	u32 data_buff_bd_ptr_l;
+> +	u16 data_buff_len;
+> +	u16 non_used1;
+> +} __packed;
+
+What useful does __packed here?
+
+Status: TODO
+------------------------------
+> +struct cldma_rgpd {
+> +	u8 gpd_flags;
+> +	u8 non_used;
+> +	u16 data_allow_len;
+> +	u32 next_gpd_ptr_h;
+> +	u32 next_gpd_ptr_l;
+> +	u32 data_buff_bd_ptr_h;
+> +	u32 data_buff_bd_ptr_l;
+> +	u16 data_buff_len;
+> +	u8 non_used1;
+> +	u8 debug_id;
+> +} __packed;
+
+Ditto.
+
+(If it's about unaligned addresses, then you have to mention it somewhere)
+
+Status: TODO
+------------------------------
+
+===============================================================================
+Reviewer: Andy Shevchenko
+Re: [PATCH v2 03/14] net: wwan: t7xx: Add core components
+
+===============================================================================
+
+On Sun, Oct 31, 2021 at 08:56:24PM -0700, Ricardo Martinez wrote:
+> From: Haijun Lio <haijun.liu@mediatek.com>
+>
+> Registers the t7xx device driver with the kernel. Setup all the core
+> components: PCIe layer, Modem Host Cross Core Interface (MHCCIF),
+> modem control operations, modem state machine, and build
+> infrastructure.
+>
+> * PCIe layer code implements driver probe and removal.
+> * MHCCIF provides interrupt channels to communicate events
+>   such as handshake, PM and port enumeration.
+> * Modem control implements the entry point for modem init,
+>   reset and exit.
+> * The modem status monitor is a state machine used by modem control
+>   to complete initialization and stop. It is used also to propagate
+>   exception events reported by other components.
+
+I will assume that the comments given against previous patch will be applied to this and the rest of the patches where it makes sense or appropriate.
+
+Below only new comments.
+
+Status: TODO
+------------------------------
+
+> +config MTK_T7XX
+> +	tristate "MediaTek PCIe 5G WWAN modem T7XX device"
+
+T77xx is easier to read by human beings.
+
+> +	depends on PCI
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+
+> +struct ccci_header {
+> +	/* do not assume data[1] is data length in rx */
+
+To understand this comment you need to elaborate the content of the header.
+
+Status: TODO
+------------------------------
+> +	u32 data[2];
+> +	u32 status;
+> +	u32 reserved;
+> +};
+
+...
+
+> +#define CCCI_HEADER_NO_DATA	0xffffffff
+
+Is this internal value to Linux or something which is given by hardware?
+
+Status: TODO
+------------------------------
+
+> +/* Modem exception check identification number */
+> +#define MD_EX_CHK_ID		0x45584350
+> +/* Modem exception check acknowledge identification number */
+> +#define MD_EX_CHK_ACK_ID	0x45524543
+
+To me both looks like fourcc. Can you add their ASCII values into comments?
+
+Status: TODO
+------------------------------
+
+> +	/* Use 1*4 bits to avoid low power bits*/
+
+What does "1*4 bits" mean?
+
+> +	iowrite32(L1_1_DISABLE_BIT(1) | L1_2_DISABLE_BIT(1),
+> +		  IREG_BASE(mtk_dev) + DIS_ASPM_LOWPWR_SET_0);
+
+[SK] L1_1_DISABLE_BIT(1) -> BIT(6) and L1_2_DISABLE_BIT(1) -> BIT(7).
+here it is skipping least 4 significant bits. the caluculation
+in macro define is self explanatory. so removing this comment.
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+
+> +int mtk_pci_mhccif_isr(struct mtk_pci_dev *mtk_dev) {
+> +	struct md_sys_info *md_info;
+> +	struct ccci_fsm_ctl *ctl;
+> +	struct mtk_modem *md;
+> +	unsigned int int_sta;
+> +	unsigned long flags;
+> +	u32 mask;
+> +
+> +	md = mtk_dev->md;
+> +	ctl = fsm_get_entry();
+> +	if (!ctl) {
+
+> +		dev_err(&mtk_dev->pdev->dev,
+> +			"process MHCCIF interrupt before modem monitor was
+> +initialized\n");
+
+Can this potentially flood the logs? If so, needs to be rate limited.
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+> +		return -EINVAL;
+> +	}
+
+> +	md_info = md->md_info;
+
+> +	spin_lock_irqsave(&md_info->exp_spinlock, flags);
+
+Can it be called outside of IRQ context?
+
+Status: TODO
+------------------------------
+> +	int_sta = get_interrupt_status(mtk_dev);
+> +	md_info->exp_id |= int_sta;
+> +
+> +	if (md_info->exp_id & D2H_INT_PORT_ENUM) {
+> +		md_info->exp_id &= ~D2H_INT_PORT_ENUM;
+> +		if (ctl->curr_state == CCCI_FSM_INIT ||
+> +		    ctl->curr_state == CCCI_FSM_PRE_START ||
+> +		    ctl->curr_state == CCCI_FSM_STOPPED)
+> +			ccci_fsm_recv_md_interrupt(MD_IRQ_PORT_ENUM);
+> +	}
+> +
+> +	if (md_info->exp_id & D2H_INT_EXCEPTION_INIT) {
+> +		if (ctl->md_state == MD_STATE_INVALID ||
+> +		    ctl->md_state == MD_STATE_WAITING_FOR_HS1 ||
+> +		    ctl->md_state == MD_STATE_WAITING_FOR_HS2 ||
+> +		    ctl->md_state == MD_STATE_READY) {
+> +			md_info->exp_id &= ~D2H_INT_EXCEPTION_INIT;
+> +			ccci_fsm_recv_md_interrupt(MD_IRQ_CCIF_EX);
+> +		}
+> +	} else if (ctl->md_state == MD_STATE_WAITING_FOR_HS1) {
+> +		/* start handshake if MD not assert */
+> +		mask = mhccif_mask_get(mtk_dev);
+> +		if ((md_info->exp_id & D2H_INT_ASYNC_MD_HK) && !(mask & D2H_INT_ASYNC_MD_HK)) {
+> +			md_info->exp_id &= ~D2H_INT_ASYNC_MD_HK;
+> +			queue_work(md->handshake_wq, &md->handshake_work);
+> +		}
+> +	}
+> +
+> +	spin_unlock_irqrestore(&md_info->exp_spinlock, flags);
+> +
+> +	return 0;
+> +}
+
+...
+
+> +static int mtk_acpi_reset(struct mtk_pci_dev *mtk_dev, char *fn_name)
+> +{ #ifdef CONFIG_ACPI
+> +	struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
+> +	acpi_status acpi_ret;
+> +	struct device *dev;
+> +	acpi_handle handle;
+> +
+> +	dev = &mtk_dev->pdev->dev;
+
+> +	if (acpi_disabled) {
+> +		dev_err(dev, "acpi function isn't enabled\n");
+> +		return -EFAULT;
+> +	}
+
+Why this check?
+
+Status: TODO
+------------------------------
+> +	handle = ACPI_HANDLE(dev);
+> +	if (!handle) {
+> +		dev_err(dev, "acpi handle isn't found\n");
+
+acpi --> ACPI
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+> +		return -EFAULT;
+> +	}
+> +
+> +	if (!acpi_has_method(handle, fn_name)) {
+> +		dev_err(dev, "%s method isn't found\n", fn_name);
+> +		return -EFAULT;
+> +	}
+> +
+> +	acpi_ret = acpi_evaluate_object(handle, fn_name, NULL, &buffer);
+> +	if (ACPI_FAILURE(acpi_ret)) {
+> +		dev_err(dev, "%s method fail: %s\n", fn_name, acpi_format_exception(acpi_ret));
+> +		return -EFAULT;
+> +	}
+> +#endif
+> +	return 0;
+> +}
+
+...
+
+> +	msleep(RGU_RESET_DELAY_US);
+
+DELAY in microseconds while msleep() takes milliseconds.
+Something is wrong here.
+
+Also, delays such as 10ms+ should be explained. Esp. when they are in the threaded IRQ handler.
+
+[SK] it seems in most of the msleep functions we are using 10ms+.
+so need to add explanation globally.
+changed the constant name from _US to _MS. explanation for 10ms+ is pending.
+
+Status: TODO-Global
+------------------------------
+
+> +void mtk_md_exception_handshake(struct mtk_modem *md) {
+> +	struct mtk_pci_dev *mtk_dev;
+
+	struct device *dev = &mtk_dev->pdev->dev;
+
+will help a lot to make below code cleaner.
+
+[SK] done in this specific case.
+
+Status: TODO-Global
+------------------------------
+> +	int ret;
+
+> +	mtk_dev = md->mtk_dev;
+> +	md_exception(md, HIF_EX_INIT);
+> +	ret = wait_hif_ex_hk_event(md, D2H_INT_EXCEPTION_INIT_DONE);
+> +
+> +	if (ret)
+> +		dev_err(&mtk_dev->pdev->dev, "EX CCIF HS timeout, RCH 0x%lx\n",
+> +			D2H_INT_EXCEPTION_INIT_DONE);
+> +
+> +	md_exception(md, HIF_EX_INIT_DONE);
+> +	ret = wait_hif_ex_hk_event(md, D2H_INT_EXCEPTION_CLEARQ_DONE);
+> +	if (ret)
+> +		dev_err(&mtk_dev->pdev->dev, "EX CCIF HS timeout, RCH 0x%lx\n",
+> +			D2H_INT_EXCEPTION_CLEARQ_DONE);
+> +
+> +	md_exception(md, HIF_EX_CLEARQ_DONE);
+> +	ret = wait_hif_ex_hk_event(md, D2H_INT_EXCEPTION_ALLQ_RESET);
+> +	if (ret)
+> +		dev_err(&mtk_dev->pdev->dev, "EX CCIF HS timeout, RCH 0x%lx\n",
+> +			D2H_INT_EXCEPTION_ALLQ_RESET);
+> +
+> +	md_exception(md, HIF_EX_ALLQ_RESET); }
+
+...
+
+> +err_fsm_init:
+> +	ccci_fsm_uninit();
+> +err_alloc:
+> +	destroy_workqueue(md->handshake_wq);
+
+Labels should explain what will be done when goto, and not what was done.
+
+
+Status: TODO
+------------------------------
+
+> +/* Modem feature query identification number */
+> +#define MD_FEATURE_QUERY_ID	0x49434343
+
+All fourcc:s should be represented as ASCII in the comments.
+
+
+Status: TODO
+------------------------------
+
+> +#ifndef __T7XX_MONITOR_H__
+> +#define __T7XX_MONITOR_H__
+
+> +#include <linux/sched.h>
+
+Who is the user of this?
+[SK] no user for this header. so removed it.
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+
+> +static int mtk_request_irq(struct pci_dev *pdev) {
+> +	struct mtk_pci_dev *mtk_dev;
+> +	int ret, i;
+> +
+> +	mtk_dev = pci_get_drvdata(pdev);
+> +
+> +	for (i = 0; i < EXT_INT_NUM; i++) {
+> +		const char *irq_descr;
+> +		int irq_vec;
+> +
+> +		if (!mtk_dev->intr_handler[i])
+> +			continue;
+> +
+> +		irq_descr = devm_kasprintf(&pdev->dev, GFP_KERNEL, "%s_%d",
+> +					   dev_driver_string(&pdev->dev), i);
+> +		if (!irq_descr)
+
+Resource leak is here.
+
+[SK] here error is propagated till probe. and probe will fail if it fails here .
+devm_kasprintf will take care of freeing allocated memory.
+I am not sure how resource leak is possible here. need to discuss with team.
+
+Status: TODO
+------------------------------
+> +			return -ENOMEM;
+> +
+> +		irq_vec = pci_irq_vector(pdev, i);
+> +		ret = request_threaded_irq(irq_vec, mtk_dev->intr_handler[i],
+> +					   mtk_dev->intr_thread[i], 0, irq_descr,
+> +					   mtk_dev->callback_param[i]);
+> +		if (ret) {
+> +			dev_err(&pdev->dev, "Failed to request_irq: %d, int: %d, ret: %d\n",
+> +				irq_vec, i, ret);
+> +			while (i--) {
+> +				if (!mtk_dev->intr_handler[i])
+> +					continue;
+> +
+> +				free_irq(pci_irq_vector(pdev, i), mtk_dev->callback_param[i]);
+> +			}
+> +
+> +			return ret;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+
+...
+
+> +	ret = pci_alloc_irq_vectors(mtk_dev->pdev, EXT_INT_NUM, EXT_INT_NUM, PCI_IRQ_MSIX);
+> +	if (ret < 0) {
+> +		dev_err(&mtk_dev->pdev->dev, "Failed to allocate MSI-X entry,
+> +errno: %d\n", ret);
+
+', errno' is redundant.
+
+Status: TODO
+------------------------------
+> +		return ret;
+> +	}
+> +
+> +	ret = mtk_request_irq(mtk_dev->pdev);
+> +	if (ret) {
+> +		pci_free_irq_vectors(mtk_dev->pdev);
+> +		return ret;
+> +	}
+> +
+> +	/* Set MSIX merge config */
+> +	mtk_pcie_mac_msix_cfg(mtk_dev, EXT_INT_NUM);
+> +	return 0;
+> +}
+
+...
+
+> +	ret = pci_set_dma_mask(pdev, DMA_BIT_MASK(64));
+
+This API is absoleted, use corresponding DMA API directly.
+On top of that, 64-bit setting never fail...
+
+Status: Done
+------------------------------
+> +	if (ret) {
+
+> +		ret = pci_set_dma_mask(pdev, DMA_BIT_MASK(32));
+> +		if (ret) {
+> +			dev_err(&pdev->dev, "Could not set PCI DMA mask, err: %d\n", ret);
+> +			return ret;
+> +		}
+
+...so this attempt is almost a dead code.
+
+[SK] from dma-api-howto.rst
+
+These calls usually return zero to indicated your device can perform DMA
+properly on the machine given the address mask you provided, but they might
+return an error if the mask is too small to be supportable on the given
+system.  If it returns non-zero, your device cannot perform DMA properly on
+this platform, and attempting to do so will result in undefined behavior.
+You must not use DMA on this device unless the dma_set_mask family of
+functions has returned success.
+
+so i am not sure whether we can remove 32 bit_mask calls.
+
+Status: TODO
+------------------------------
+> +	}
+
+...
+
+> +	ret = pci_set_consistent_dma_mask(pdev, DMA_BIT_MASK(64));
+> +	if (ret) {
+> +		ret = pci_set_consistent_dma_mask(pdev, DMA_BIT_MASK(32));
+> +		if (ret) {
+> +			dev_err(&pdev->dev, "Could not set consistent PCI DMA mask, err: %d\n",
+> +				ret);
+> +			return ret;
+> +		}
+> +	}
+
+Ditto.
+
+
+Status: TODO
+------------------------------
+
+> +	mtk_pcie_mac_set_int(mtk_dev, MHCCIF_INT);
+> +	mtk_pcie_mac_interrupts_en(mtk_dev);
+
+> +	pci_set_master(pdev);
+
+It's too late for this call. Are you sure it's needed here? Why?
+
+Status: TODO
+------------------------------
+> +
+> +	return 0;
+
+...
+
+> +err:
+
+Meaningless label name. Try your best to make it better.
+
+Status: TODO
+------------------------------
+> +	ccci_skb_pool_free(&mtk_dev->pools);
+
+Does it free IRQ handlers? If so, the function naming is not good enough.
+
+Status: TODO
+------------------------------
+> +	return ret;
+
+...
+
+> +static int __init mtk_pci_init(void)
+> +{
+> +	return pci_register_driver(&mtk_pci_driver);
+> +}
+> +module_init(mtk_pci_init);
+> +
+> +static void __exit mtk_pci_cleanup(void) {
+> +	pci_unregister_driver(&mtk_pci_driver);
+> +}
+> +module_exit(mtk_pci_cleanup);
+
+NIH module_pci_driver().
+
+Status: Done
+------------------------------
+
+> + * @pdev: pci device
+
+pci --> PCI
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+
+> +#include <linux/io-64-nonatomic-lo-hi.h>
+
+> +#include <linux/msi.h>
+
+Wondering what the APIs you are using from there.
+[SK] no users so removed it.
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+
+> +	for (i = 0; i < ATR_TABLE_NUM_PER_ATR; i++) {
+> +		offset = (ATR_PORT_OFFSET * port) + (ATR_TABLE_OFFSET * i);
+
+Too many parentheses.
+
+Status: TODO
+------------------------------
+> +		/* Disable table by SRC_ADDR */
+> +		reg = pbase + ATR_PCIE_WIN0_T0_ATR_PARAM_SRC_ADDR + offset;
+> +		iowrite64(0, reg);
+> +	}
+
+...
+
+> +		pos = ffs(lower_32_bits(cfg->size));
+> +		if (!pos)
+> +			pos = ffs(upper_32_bits(cfg->size)) + 32;
+
+NIH __ffs64() ?
+
+[SK]
+ffs() starts count from 1.
+__ffs64() starts count from 0 in BRYA.
+
+Status: Done
+------------------------------
+...
+
+> +static void mtk_pcie_mac_enable_disable_int(struct mtk_pci_dev
+> +*mtk_dev, bool enable) {
+> +	u32 value;
+> +
+> +	value = ioread32(IREG_BASE(mtk_dev) + ISTAT_HST_CTRL);
+
+Either add...
+
+> +	if (enable)
+> +		value &= ~ISTAT_HST_CTRL_DIS;
+> +	else
+> +		value |= ISTAT_HST_CTRL_DIS;
+
+> +
+
+...or remove blank line for the sake of consistency.
+
+[SK] added blank line after ioread32 call.
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+> +	iowrite32(value, IREG_BASE(mtk_dev) + ISTAT_HST_CTRL); }
+
+...
+
+> +#include <linux/bitops.h>
+
+Who is the user of this?
+
+[SK] changed it to bits.h
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+...
+
+> +#ifndef __T7XX_REG_H__
+> +#define __T7XX_REG_H__
+> +
+> +#include <linux/bits.h>
+
+...
+
+> +#define EXP_BAR0				0x0c
+> +#define EXP_BAR2				0x04
+> +#define EXP_BAR4				0x0c
+
+BAR0 and BAR4 have the same value. Either explain or fix accordingly.
+
+[SK] Amir removed these unused constants.
+
+Assignee: Amir
+Status: Done
+------------------------------
+...
+
+> +#define MSIX_MSK_SET_ALL			GENMASK(31, 24)
+
+Missed blank line ?
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+> +enum pcie_int {
+> +	DPMAIF_INT = 0,
+> +	CLDMA0_INT,
+> +	CLDMA1_INT,
+> +	CLDMA2_INT,
+> +	MHCCIF_INT,
+> +	DPMAIF2_INT,
+> +	SAP_RGU_INT,
+> +	CLDMA3_INT,
+> +};
+
+...
+
+> +static struct sk_buff *alloc_skb_from_pool(struct skb_pools *pools,
+> +size_t size) {
+> +	if (size > MTK_SKB_4K)
+> +		return ccci_skb_dequeue(pools->reload_work_queue, &pools->skb_pool_64k);
+> +	else if (size > MTK_SKB_16)
+> +		return ccci_skb_dequeue(pools->reload_work_queue, &pools->skb_pool_4k);
+> +	else if (size > 0)
+> +		return ccci_skb_dequeue(pools->reload_work_queue,
+> +&pools->skb_pool_16);
+
+Redundant 'else'. Recommend to read again our internal Wiki about typical issues with the code.
+
+Status: TODO
+------------------------------
+> +	return NULL;
+> +}
+
+...
+
+> +static struct sk_buff *alloc_skb_from_kernel(size_t size, gfp_t
+> +gfp_mask) {
+> +	if (size > MTK_SKB_4K)
+> +		return __dev_alloc_skb(MTK_SKB_64K, gfp_mask);
+> +	else if (size > MTK_SKB_1_5K)
+> +		return __dev_alloc_skb(MTK_SKB_4K, gfp_mask);
+> +	else if (size > MTK_SKB_16)
+> +		return __dev_alloc_skb(MTK_SKB_1_5K, gfp_mask);
+> +	else if (size > 0)
+> +		return __dev_alloc_skb(MTK_SKB_16, gfp_mask);
+
+Ditto.
+
+Status: TODO
+------------------------------
+> +	return NULL;
+> +}
+
+...
+
+> +		for (i = 0; i < queue->max_len; i++) {
+> +			struct sk_buff *skb;
+> +
+> +			skb = alloc_skb_from_kernel(skb_size, GFP_KERNEL);
+
+> +
+
+Redundant.
+
+Status: TODO
+------------------------------
+> +			if (!skb) {
+> +				while ((skb = skb_dequeue(&queue->skb_list)))
+> +					dev_kfree_skb_any(skb);
+> +				return -ENOMEM;
+> +			}
+> +
+> +			skb_queue_tail(&queue->skb_list, skb);
+> +		}
+
+...
+
+> +/**
+> + * ccci_alloc_skb_from_pool() - allocate memory for skb from
+> +pre-allocated pools
+> + * @pools: skb pools
+> + * @size: allocation size
+> + * @blocking : true for blocking operation
+
+Extra white space.
+
+Again, revisit _all_ comments in your series and make them consistent in _all_ possible aspects (style, grammar, ...).
+
+[SK] fixed it here. need to fix it globally.
+Status: TODO-Global
+------------------------------
+> + *
+> + * Returns pointer to skb on success, NULL on failure.
+> + */
+
+...
+
+> +	if (blocking) {
+
+> +		might_sleep();
+
+might_sleep_if() at the top of the function?
+
+Status: TODO
+------------------------------
+> +		skb = alloc_skb_from_kernel(size, GFP_KERNEL);
+> +	} else {
+> +		for (count = 0; count < ALLOC_SKB_RETRY; count++) {
+> +			skb = alloc_skb_from_kernel(size, GFP_ATOMIC);
+> +			if (skb)
+> +				return skb;
+> +		}
+> +	}
+
+...
+
+> +	while (queue->skb_list.qlen < SKB_64K_POOL_SIZE) {
+> +		skb = alloc_skb_from_kernel(MTK_SKB_64K, GFP_KERNEL);
+> +		if (skb)
+> +			skb_queue_tail(&queue->skb_list, skb);
+> +	}
+
+May it become an infinite loop?
+
+Status: TODO
+------------------------------
+...
+
+> +	while (queue->skb_list.qlen < SKB_4K_POOL_SIZE) {
+> +		skb = alloc_skb_from_kernel(MTK_SKB_4K, GFP_KERNEL);
+> +		if (skb)
+> +			skb_queue_tail(&queue->skb_list, skb);
+> +	}
+
+Ditto.
+
+Status: TODO
+------------------------------
+...
+
+> +	while (queue->skb_list.qlen < SKB_16_POOL_SIZE) {
+> +		skb = alloc_skb_from_kernel(MTK_SKB_16, GFP_KERNEL);
+> +		if (skb)
+> +			skb_queue_tail(&queue->skb_list, skb);
+> +	}
+
+Ditto.
+
+Status: TODO
+------------------------------
+...
+
+> +	pools->reload_work_queue = alloc_workqueue("pool_reload_work",
+> +						   WQ_UNBOUND | WQ_MEM_RECLAIM | WQ_HIGHPRI,
+> +						   1);
+
+	... wqflags = WQ_UNBOUND | WQ_MEM_RECLAIM | WQ_HIGHPRI;
+
+	pools->reload_work_queue = alloc_workqueue("pool_reload_work", wqflags, 1);
+
+Status: TODO
+------------------------------
+> +	if (!pools->reload_work_queue) {
+> +		ret = -ENOMEM;
+> +		goto err_wq;
+> +	}
+
+...
+
+> +	list_for_each_entry_safe(notifier_cur, notifier_next,
+> +				 &ctl->notifier_list, entry) {
+
+Out of a sudden this is two lines...
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+> +		if (notifier_cur == notifier)
+> +			list_del(&notifier->entry);
+> +	}
+
+...
+
+> +			if (!list_empty(&ctl->event_queue)) {
+> +				event = list_first_entry(&ctl->event_queue,
+> +							 struct ccci_fsm_event, entry);
+
+	event = list_first_entry_or_null();
+	if (event) {
+
+Status: TODO
+------------------------------
+> +				if (event->event_id == CCCI_EVENT_MD_EX) {
+> +					fsm_finish_event(ctl, event);
+> +				} else if (event->event_id == CCCI_EVENT_MD_EX_REC_OK) {
+> +					rec_ok = true;
+> +					fsm_finish_event(ctl, event);
+> +				}
+> +			}
+
+...
+
+> +			if (!list_empty(&ctl->event_queue)) {
+> +				event = list_first_entry(&ctl->event_queue,
+> +							 struct ccci_fsm_event, entry);
+> +				if (event->event_id == CCCI_EVENT_MD_EX_PASS)
+> +					fsm_finish_event(ctl, event);
+> +			}
+
+Ditto
+
+Status: TODO
+------------------------------
+...
+
+> +	if (!atomic_read(&ctl->md->rgu_irq_asserted)) {
+
+It may be set exactly here, what's the point in atomicity of the above check?
+
+Status: TODO
+------------------------------
+> +		/* disable DRM before FLDR */
+> +		mhccif_h2d_swint_trigger(mtk_dev, H2D_CH_DRM_DISABLE_AP);
+> +		msleep(FSM_DRM_DISABLE_DELAY_MS);
+> +		/* try FLDR first */
+> +		err = mtk_acpi_fldr_func(mtk_dev);
+> +		if (err)
+> +			mhccif_h2d_swint_trigger(mtk_dev, H2D_CH_DEVICE_RESET);
+> +	}
+
+...
+
+> +	wait_event_interruptible_timeout(ctl->async_hk_wq,
+> +					 atomic_read(&md->core_md.ready) ||
+> +					 atomic_read(&ctl->exp_flg), HZ * 60);
+
+Are you sure you understand what you are doing with the atomics?
+
+Status: TODO
+------------------------------
+> +	if (atomic_read(&ctl->exp_flg))
+> +		dev_err(dev, "MD exception is captured during handshake\n");
+> +
+> +	if (!atomic_read(&md->core_md.ready)) {
+> +		dev_err(dev, "MD handshake timeout\n");
+> +		fsm_routine_exception(ctl, NULL, EXCEPTION_HS_TIMEOUT);
+> +	} else {
+> +		fsm_routine_ready(ctl);
+> +	}
+
+...
+
+> +	read_poll_timeout(ioread32, dev_status, (dev_status & MISC_STAGE_MASK) == LINUX_STAGE,
+> +			  20000, 2000000, false, IREG_BASE(md->mtk_dev) +
+> +PCIE_MISC_DEV_STATUS);
+
+Why ignoring an error is fine here?
+
+Status: TODO
+------------------------------
+...
+
+> +	cmd = kmalloc(sizeof(*cmd),
+> +		      (in_irq() || in_softirq() || irqs_disabled()) ? GFP_ATOMIC :
+> +GFP_KERNEL);
+
+Hmm...
+
+Status: TODO
+------------------------------
+> +	if (!cmd)
+> +		return -ENOMEM;
+
+> +	if (in_irq() || irqs_disabled())
+> +		flag &= ~FSM_CMD_FLAG_WAITING_TO_COMPLETE;
+
+Even more hmm...
+
+Status: TODO
+------------------------------
+> +	if (flag & FSM_CMD_FLAG_WAITING_TO_COMPLETE) {
+> +		wait_event(cmd->complete_wq, cmd->result !=
+> +FSM_CMD_RESULT_PENDING);
+
+Is it okay in IRQ context?
+
+Status: TODO
+------------------------------
+> +		if (cmd->result != FSM_CMD_RESULT_OK)
+> +			result = -EINVAL;
+
+> +		spin_lock_irqsave(&ctl->cmd_complete_lock, flags);
+> +		kfree(cmd);
+> +		spin_unlock_irqrestore(&ctl->cmd_complete_lock, flags);
+
+While this is under spin lock?
+
+Status: TODO
+------------------------------
+> +	}
+
+...
+
+> +enum md_state ccci_fsm_get_md_state(void) {
+> +	struct ccci_fsm_ctl *ctl;
+> +
+> +	ctl = ccci_fsm_entry;
+> +	if (ctl)
+> +		return ctl->md_state;
+> +	else
+> +		return MD_STATE_INVALID;
+> +}
+> +
+> +unsigned int ccci_fsm_get_current_state(void) {
+> +	struct ccci_fsm_ctl *ctl;
+> +
+> +	ctl = ccci_fsm_entry;
+> +	if (ctl)
+> +		return ctl->curr_state;
+> +	else
+> +		return CCCI_FSM_STOPPED;
+> +}
+
+Redundant 'else' everywhere.
+
+Status: TODO
+------------------------------
+...
+
+> +int ccci_fsm_init(struct mtk_modem *md) {
+> +	struct ccci_fsm_ctl *ctl;
+
+	struct device *dev = &md->mtk_dev->pdev->dev;
+
+...
+
+> +	ctl->fsm_thread = kthread_run(fsm_main_thread, ctl, "ccci_fsm");
+> +	if (IS_ERR(ctl->fsm_thread)) {
+> +		dev_err(&md->mtk_dev->pdev->dev, "failed to start monitor
+> +thread\n");
+
+> +		return PTR_ERR(ctl->fsm_thread);
+> +	}
+> +
+> +	return 0;
+
+	return PTR_ERR_OR_ZERO(...);
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+> +}
+
+===============================================================================
+Reviewer: Andy Shevchenko
+Re: [PATCH v2 04/14] net: wwan: t7xx: Add port proxy infrastructure
+
+===============================================================================
+
+On Sun, Oct 31, 2021 at 08:56:25PM -0700, Ricardo Martinez wrote:
+> From: Haijun Lio <haijun.liu@mediatek.com>
+>
+> Port-proxy provides a common interface to interact with different
+> types of ports. Ports export their configuration via `struct
+> t7xx_port` and operate as defined by `struct port_ops`.
+
+Same here, assuming that the comments from the previous patches are applied here as well, only unique are given.
+
+Status: TODO
+------------------------------
+...
+
+> -	if (stage == HIF_EX_CLEARQ_DONE)
+> +	if (stage == HIF_EX_CLEARQ_DONE) {
+>  		/* give DHL time to flush data.
+>  		 * this is an empirical value that assure
+>  		 * that DHL have enough time to flush all the date.
+>  		 */
+>  		msleep(PORT_RESET_DELAY_US);
+
+> +	}
+
+These curly brackets should be part of previous patch. Try to minimize (ideally avoid) ping-pong style of changes in the same series.
+
+Status: TODO
+------------------------------
+...
+
+> +#define CCCI_MAX_CH_ID		0xff /* RX channel ID should NOT be >= this!! */
+
+I haven't got the details behind the comment. Is the Rx channel ID predefined somewhere? If so, use static_assert() instead of this comment.
+
+Status: done
+------------------------------
+...
+
+> +enum ccci_ch {
+> +	/* to MD */
+> +	CCCI_CONTROL_RX = 0x2000,
+> +	CCCI_CONTROL_TX = 0x2001,
+> +	CCCI_SYSTEM_RX = 0x2002,
+> +	CCCI_SYSTEM_TX = 0x2003,
+> +	CCCI_UART1_RX = 0x2006,		/* META */
+> +	CCCI_UART1_RX_ACK = 0x2007,
+> +	CCCI_UART1_TX = 0x2008,
+> +	CCCI_UART1_TX_ACK = 0x2009,
+> +	CCCI_UART2_RX = 0x200a,		/* AT */
+> +	CCCI_UART2_RX_ACK = 0x200b,
+> +	CCCI_UART2_TX = 0x200c,
+> +	CCCI_UART2_TX_ACK = 0x200d,
+> +	CCCI_MD_LOG_RX = 0x202a,	/* MD logging */
+> +	CCCI_MD_LOG_TX = 0x202b,
+> +	CCCI_LB_IT_RX = 0x203e,		/* loop back test */
+> +	CCCI_LB_IT_TX = 0x203f,
+> +	CCCI_STATUS_RX = 0x2043,	/* status polling */
+> +	CCCI_STATUS_TX = 0x2044,
+> +	CCCI_MIPC_RX = 0x20ce,		/* MIPC */
+> +	CCCI_MIPC_TX = 0x20cf,
+> +	CCCI_MBIM_RX = 0x20d0,
+> +	CCCI_MBIM_TX = 0x20d1,
+> +	CCCI_DSS0_RX = 0x20d2,
+> +	CCCI_DSS0_TX = 0x20d3,
+> +	CCCI_DSS1_RX = 0x20d4,
+> +	CCCI_DSS1_TX = 0x20d5,
+> +	CCCI_DSS2_RX = 0x20d6,
+> +	CCCI_DSS2_TX = 0x20d7,
+> +	CCCI_DSS3_RX = 0x20d8,
+> +	CCCI_DSS3_TX = 0x20d9,
+> +	CCCI_DSS4_RX = 0x20da,
+> +	CCCI_DSS4_TX = 0x20db,
+> +	CCCI_DSS5_RX = 0x20dc,
+> +	CCCI_DSS5_TX = 0x20dd,
+> +	CCCI_DSS6_RX = 0x20de,
+> +	CCCI_DSS6_TX = 0x20df,
+> +	CCCI_DSS7_RX = 0x20e0,
+> +	CCCI_DSS7_TX = 0x20e1,
+
+> +	CCCI_MAX_CH_NUM,
+
+Not sure about meaning of this and even needfulness. It's obvious you don't care about actual value here.
+
+Status: done
+------------------------------
+> +	CCCI_MONITOR_CH_ID = GENMASK(31, 28), /* for MD init */
+> +	CCCI_INVALID_CH_ID = GENMASK(15, 0), };
+
+...
+
+> +#define MTK_DEV_NAME				"MTK_WWAN_M80"
+
+DEV?
+
+...
+
+Status: done
+------------------------------
+> +/* port->minor is configured in-sequence, but when we use it in code
+> + * it should be unique among all ports for addressing.
+> + */
+> +#define TTY_IPC_MINOR_BASE			100
+> +#define TTY_PORT_MINOR_BASE			250
+> +#define TTY_PORT_MINOR_INVALID			-1
+
+Why it's not automatically allocated?
+
+...
+
+Status: TODO
+------------------------------
+> +static struct t7xx_port md_ccci_ports[] = {
+> +	{0, 0, 0, 0, 0, 0, ID_CLDMA1, 0, &dummy_port_ops, 0xff,
+> +"dummy_port",},
+
+Use C99 initializers.
+
+Status: done
+------------------------------
+> +};
+
+...
+
+> +	nlh = nlmsg_put(nl_skb, 0, 1, NLMSG_DONE, len, 0);
+> +	if (!nlh) {
+
+> +		dev_err(port->dev, "could not release netlink\n");
+
+I'm wondering why you are not using net_err() / netdev_err() / netif_err() where it's appropriate.
+
+Status: TODO
+------------------------------
+> +		nlmsg_free(nl_skb);
+> +		return -EFAULT;
+> +	}
+
+...
+
+> +	return netlink_broadcast(pprox->netlink_sock, nl_skb,
+> +				 0, grp, GFP_KERNEL);
+
+One line?
+
+Status: done
+------------------------------
+...
+
+> +static int port_netlink_init(void)
+> +{
+> +	port_prox->netlink_sock = netlink_kernel_create(&init_net,
+> +PORT_NOTIFY_PROTOCOL, NULL);
+> +
+> +	if (!port_prox->netlink_sock) {
+> +		dev_err(port_prox->dev, "failed to create netlink socket\n");
+> +		return -ENOMEM;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static void port_netlink_uninit(void) {
+> +	if (port_prox->netlink_sock) {
+
+if (!->netlink_sock) ?
+
+> +		netlink_kernel_release(port_prox->netlink_sock);
+> +		port_prox->netlink_sock = NULL;
+> +	}
+> +}
+
+...
+
+Status: done
+------------------------------
+> +static struct t7xx_port *proxy_get_port(int minor, enum ccci_ch ch) {
+> +	struct t7xx_port *port;
+> +	int i;
+> +
+> +	if (!port_prox)
+> +		return NULL;
+> +
+> +	for_each_proxy_port(i, port, port_prox) {
+> +		if (minor >= 0 && port->minor == minor)
+> +			return port;
+> +
+> +		if (ch != CCCI_INVALID_CH_ID && (port->rx_ch == ch || port->tx_ch == ch))
+> +			return port;
+> +	}
+> +
+> +	return NULL;
+> +}
+> +
+> +struct t7xx_port *port_proxy_get_port(int major, int minor) {
+> +	if (port_prox && port_prox->major == major)
+> +		return proxy_get_port(minor, CCCI_INVALID_CH_ID);
+> +
+> +	return NULL;
+> +}
+
+Looking into the second one I would definitely refactor the first one
+
+
+static struct t7xx_port *do_proxy_get_port(int minor, enum ccci_ch ch) {
+	struct t7xx_port *port;
+	int i;
+
+	for_each_proxy_port(i, port, port_prox) {
+		if (minor >= 0 && port->minor == minor)
+			return port;
+
+		if (ch != CCCI_INVALID_CH_ID && (port->rx_ch == ch || port->tx_ch == ch))
+			return port;
+	}
+
+	return NULL;
+}
+
+// If it's even needed at all... Perhaps you may move NULL check to the (single?) caller static struct t7xx_port *proxy_get_port(int minor, enum ccci_ch ch) {
+	if (port_prox)
+		return do_proxy_get_port(minor, ch);
+
+	return NULL;
+}
+
+struct t7xx_port *port_proxy_get_port(int major, int minor) {
+	if (port_prox && port_prox->major == major)
+		return do_proxy_get_port(minor, CCCI_INVALID_CH_ID);
+
+	return NULL;
+}
+
+
+Status: done
+------------------------------
+> +static inline struct t7xx_port *port_get_by_ch(enum ccci_ch ch) {
+> +	return proxy_get_port(TTY_PORT_MINOR_INVALID, ch); }
+
+...
+
+> +	ccci_h = (struct ccci_header *)skb->data;
+
+Do you need casting?
+
+Status: yes - need casting
+------------------------------
+...
+
+> +	if (port->flags & PORT_F_USER_HEADER) { /* header provide by user */
+
+Is it proper English in the comment?
+
+Status: done
+------------------------------
+> +		/* CCCI_MON_CH should fall in here, as header must be
+> +		 * send to md_init.
+> +		 */
+> +		if (ccci_h->data[0] == CCCI_HEADER_NO_DATA) {
+> +			if (skb->len > sizeof(struct ccci_header)) {
+> +				dev_err_ratelimited(port->dev,
+> +						    "recv unexpected data for %s, skb->len=%d\n",
+> +						    port->name, skb->len);
+> +				skb_trim(skb, sizeof(struct ccci_header));
+> +			}
+> +		}
+> +	} else {
+> +		/* remove CCCI header */
+> +		skb_pull(skb, sizeof(struct ccci_header));
+> +	}
+
+...
+
+> +int port_proxy_send_skb(struct t7xx_port *port, struct sk_buff *skb,
+> +bool from_pool) {
+> +	struct ccci_header *ccci_h;
+> +	unsigned char tx_qno;
+> +	int ret;
+> +
+> +	ccci_h = (struct ccci_header *)(skb->data);
+> +	tx_qno = port_get_queue_no(port);
+> +	port_proxy_set_seq_num(port, (struct ccci_header *)ccci_h);
+> +	ret = cldma_send_skb(port->path_id, tx_qno, skb, from_pool, true);
+> +	if (ret) {
+> +		dev_err(port->dev, "failed to send skb, error: %d\n", ret);
+> +	} else {
+> +		/* Record the port seq_num after the data is sent to HIF.
+> +		 * Only bits 0-14 are used, thus negating overflow.
+> +		 */
+> +		port->seq_nums[MTK_OUT]++;
+> +	}
+> +
+> +	return ret;
+
+The density of the characters is a bit high. Why not refactor this?
+
+	...blank line here...
+	ret = cldma_send_skb(port->path_id, tx_qno, skb, from_pool, true);
+	if (ret) {
+		dev_err(port->dev, "failed to send skb, error: %d\n", ret);
+		return ret;
+	}
+
+	...
+
+Status: done
+------------------------------
+> +}
+
+...
+
+> +	port_list = &port_prox->rx_ch_ports[channel & CCCI_CH_ID_MASK];
+> +	list_for_each_entry(port, port_list, entry) {
+> +		if (queue->hif_id != port->path_id || channel != port->rx_ch)
+> +			continue;
+> +
+> +		/* Multi-cast is not supported, because one port may be freed
+> +		 * and can modify this request before another port can process it.
+> +		 * However we still can use req->state to achieve some kind of
+> +		 * multi-cast if needed.
+> +		 */
+> +		if (port->ops->recv_skb) {
+> +			seq_num = port_check_rx_seq_num(port, ccci_h);
+> +			ret = port->ops->recv_skb(port, skb);
+> +			/* If the packet is stored to RX buffer
+> +			 * successfully or drop, the sequence
+> +			 * num will be updated.
+> +			 */
+> +			if (ret == -ENOBUFS)
+
+Why you don't need to free SKB here?
+
+Status: done
+------------------------------
+> +				return ret;
+> +
+> +			port->seq_nums[MTK_IN] = seq_num;
+> +		}
+> +
+> +		break;
+> +	}
+> +
+> +err_exit:
+> +	if (ret < 0) {
+> +		struct skb_pools *pools;
+> +
+> +		pools = &queue->md->mtk_dev->pools;
+> +		ccci_free_skb(pools, skb);
+> +		return -ENETDOWN;
+> +	}
+> +
+> +	return 0;
+
+Why not simply split this to
+
+	return 0;
+
+// pay attention to the label naming
+err_free_skb:
+	ccci_free_skb(&queue->md->mtk_dev->pools, skb);
+	return -ENETDOWN;
+
+I suspect that this may be part of something bigger which is coming, so try to minimize both weirdness here and additional shuffling somewhere else in that case.
+
+...
+
+Status: done
+------------------------------
+> +	for_each_proxy_port(i, port, port_prox)
+> +		if (port->ops->md_state_notify)
+> +			port->ops->md_state_notify(port, state);
+
+Perhaps {} ?
+
+Status: done
+------------------------------
+...
+
+> +	for_each_proxy_port(i, port, port_prox)
+> +		if (!strncmp(port->name, port_name, strlen(port->name)))
+> +			return port;
+
+Ditto.
+
+Status: done
+------------------------------
+...
+
+> +	switch (state) {
+> +	case MTK_PORT_STATE_ENABLE:
+> +		snprintf(msg, PORT_NETLINK_MSG_MAX_PAYLOAD, "enable %s",
+> +port->name);
+
+sizeof(msg) is much shorter and flexible.
+
+Status: done
+------------------------------
+> +		break;
+> +
+> +	case MTK_PORT_STATE_DISABLE:
+> +		snprintf(msg, PORT_NETLINK_MSG_MAX_PAYLOAD, "disable %s", port->name);
+> +		break;
+> +
+> +	default:
+> +		snprintf(msg, PORT_NETLINK_MSG_MAX_PAYLOAD, "invalid operation");
+> +		break;
+> +	}
+
+...
+
+> +struct ctrl_msg_header {
+> +	u32			ctrl_msg_id;
+> +	u32			reserved;
+> +	u32			data_length;
+> +	u8			data[0];
+
+We don't allow VLAs.
+
+Status: done
+------------------------------
+> +};
+> +
+> +struct port_msg {
+> +	u32			head_pattern;
+> +	u32			info;
+> +	u32			tail_pattern;
+> +	u8			data[0]; /* port set info */
+
+Ditto.
+
+Status: done
+------------------------------
+> +};
+
+...
+
+> -				if (event->event_id == CCCI_EVENT_MD_EX_PASS)
+> +				if (event->event_id == CCCI_EVENT_MD_EX_PASS) {
+> +					pass = true;
+>  					fsm_finish_event(ctl, event);
+> +				}
+
+Make curly braces to go to the previous patch despite checkpatch warnings.
+
+Status: TODO
+------------------------------
+===============================================================================
+Reviewer: Sergey Ryazanov
+Re: [LKML PATCH v2 00/14] net: wwan: t7xx: PCIe driver for MediatTek M.2 modem
+
+===============================================================================
+Nice work! The driver generally looks good for me. But at the same
+time the driver looks a bit raw, needs some style and functionality
+improvements, and a lot of cleanup. Please find general thoughts below
+and per-patch comments.
+
+A one nitpick that is common for the entire series. Please consider
+using a common prefix for all driver function names (e.g. t7xx_) to
+make them more specific. This should improve the code readability.
+Thus, any reader will know for sure that the called functions belong
+to the driver, and not to a generic kernel API. E.g. use the
+t7xx_cldma_hw_init() name for the  CLDMA initialization function
+instead of the too generic cldma_hw_init() name, etc.
+
+Interestingly, that you are using the common 't7xx_' prefix for all
+driver file names. This is Ok, but it does not add to the specifics as
+all driver files are already located in a common directory with the
+specific name. But function names at the same time lack a common
+prefix.
+
+Assignee:
+Status: TODO
+------------------------------
+Another common drawback is that the driver should break as soon as two
+modems are connected simultaneously. This should happen due to the use
+of multiple _global_ variables that keeps pointers to a modem runtime
+state. Out of curiosity, did you test the driver with two or more
+modems connected simultaneously?
+
+Assignee:
+Status: TODO-reply
+------------------------------
+Next, the driver entirely lacks the multibyte field endians handling.
+Looks like it will be unable to run on a big-endians CPU. To fix this,
+it is needed to find all the structures that are passed to the modem
+and replace the multibyte fields of types u16/u32 with __le16/__le32.
+Then examine all the field accesses and use
+cpu_to_le{16,32}()/le{16,32}_to_cpu() to update/read field contents.
+As soon as you change the types to __le16/__le32, sparse (a static
+analyzing utility) will warn you about every unsafe field access. Just
+build your kernel with make C=1.
+
+Assignee:
+Status: TODO
+------------------------------
+Ricardo, please consider submitting at the next iteration a patch
+series with the driver that will be cleaned from debug stuff and
+questionable optimizations. Just a bare minimum functional: AT/MBIM
+control ports and network interface for data communications. This will
+cut the code in half. What will greatly facilitate the reviewing
+process. And then extend the driver functionality with follow up
+patches.
+
+Assignee: Ricardo
+Status: TODO-patch_scheme
+------------------------------
+===============================================================================
+Reviewer: Sergey Ryazanov
+Re: [LKML PATCH v2 01/14] net: wwan: t7xx: Add default MTU size
+
+===============================================================================
+> +/*
+> + * Default WWAN interface MTU value
+> + */
+> +#define WWAN_DEFAULT_MTU       1500
+
+Why do you need another one macro for the 1500 bytes default MTU?
+Consider using ETH_DATA_LEN macro.
+
+Assignee: Amir
+Status: Done
+------------------------------
+===============================================================================
+Reviewer: Sergey Ryazanov
+Re: [LKML PATCH v2 02/14] net: wwan: t7xx: Add control DMA interface
+
+===============================================================================
+> diff --git a/drivers/net/wwan/t7xx/t7xx_hif_cldma.c b/drivers/net/wwan/t7xx/t7xx_hif_cldma.c
+> ...
+> +static struct cldma_ctrl *cldma_md_ctrl[CLDMA_NUM];
+
+Place this pointers array to a private _device_ state structure.
+Otherwise, with these global pointers, the driver will break as soon
+as a second modem is connected to the host.
+
+Assignee: Moises
+Status: Done-cldma_md_ctrl
+------------------------------
+
+Also all corresponding functions should be reworked to be able to
+accept a modem state container pointer.
+
+Assignee: Moises
+Status: Done
+------------------------------
+
+> +static DEFINE_MUTEX(ctl_cfg_mutex); /* protects CLDMA late init config */
+
+Place this mutex to a private device state structure as well to avoid
+useless inter-device locking and possible deadlocks.
+If these arrays could be shared between modem instances (i.e. if this
+is a some kind of static configuration) then initialize them
+statically or in the module_init(). Otherwise, if these arrays are
+part of the runtime state, then place them in a device state
+container.
+
+Assignee: Moises
+Status: TODO
+------------------------------
+===============================================================================
+Reviewer: Sergey Ryazanov
+Re: [LKML PATCH v2 03/14] net: wwan: t7xx: Add core components
+
+===============================================================================
+
+>  drivers/net/wwan/t7xx/t7xx_monitor.h       | 144 +++++
+> ...
+>  drivers/net/wwan/t7xx/t7xx_state_monitor.c | 598 +++++++++++++++++++++
+
+Out of curiosity, why is this file called t7xx_state_monitor.c, while
+the corresponding header file is called simply t7xx_monitor.h? Are any
+other monitors planed?
+
+Assignee: Ricardo
+Status: TODO-reply
+------------------------------
+
+> diff --git a/drivers/net/wwan/Kconfig b/drivers/net/wwan/Kconfig
+> ...
+> +config MTK_T7XX
+> +       tristate "MediaTek PCIe 5G WWAN modem T7XX device"
+
+As already suggested by Andy, using "T7xx" (lowercase x) in the title
+to make it more readable.
+
+Assignee: Ricardo
+Status: TODO-patch_scheme
+------------------------------
+
+> +       depends on PCI
+> +       help
+> +         Enables MediaTek PCIe based 5G WWAN modem (T700 series) device.
+
+Maybe use the term "T7xx series" here too? Otherwise, it sounds like a
+driver for the smartphone chipset only.
+
+Assignee: Ricardo
+Status: TODO-patch_scheme
+------------------------------
+
+> diff --git a/drivers/net/wwan/t7xx/t7xx_common.h b/drivers/net/wwan/t7xx/t7xx_common.h
+> ...
+> +struct ccci_header {
+> +       /* do not assume data[1] is data length in rx */
+> +       u32 data[2];
+
+If these fields have different meaning on Tx and Rx you could define
+them using a union. E.g.
+
+        union {
+                struct {
+                       __le32 idx;
+                       __le32 type;
+                } rx;
+                struct {
+                       __le32 idx;
+                      __le32 len;
+                } tx;
+        };
+        __le32 status;
+
+or even like this:
+
+        __le32 idx;
+        union {
+                __le32 rx_type;
+                __le32 tx_len;
+        };
+        __le32 status;
+
+Such definition better documents code then the comment above the field.
+
+> +       u32 status;
+> +       u32 reserved;
+> +};
+
+All these fields should have a type of __le32 since the structure
+passed to the modem as is.
+
+Assignee: Amir
+Status: TODO
+------------------------------
+
+> diff --git a/drivers/net/wwan/t7xx/t7xx_pci.c b/drivers/net/wwan/t7xx/t7xx_pci.c
+> ...
+> +static int __init mtk_pci_init(void)
+> +{
+> +       return pci_register_driver(&mtk_pci_driver);
+> +}
+> +module_init(mtk_pci_init);
+> +
+> +static void __exit mtk_pci_cleanup(void)
+> +{
+> +       pci_unregister_driver(&mtk_pci_driver);
+> +}
+> +module_exit(mtk_pci_cleanup);
+
+Since the module does not do anything specific on (de-)initialization
+use the module_pci_driver() macro instead of this boilerplate code.
+
+Assignee: Sreehari
+Status: Done
+------------------------------
+
+> diff --git a/drivers/net/wwan/t7xx/t7xx_skb_util.c b/drivers/net/wwan/t7xx/t7xx_skb_util.c
+> ...
+> +static struct sk_buff *alloc_skb_from_pool(struct skb_pools *pools, size_t size)
+> +{
+> +       if (size > MTK_SKB_4K)
+> +               return ccci_skb_dequeue(pools->reload_work_queue, &pools->skb_pool_64k);
+> +       else if (size > MTK_SKB_16)
+> +               return ccci_skb_dequeue(pools->reload_work_queue, &pools->skb_pool_4k);
+> +       else if (size > 0)
+> +               return ccci_skb_dequeue(pools->reload_work_queue, &pools->skb_pool_16);
+> +
+> +       return NULL;
+> +}
+> +
+> +static struct sk_buff *alloc_skb_from_kernel(size_t size, gfp_t gfp_mask)
+> +{
+> +       if (size > MTK_SKB_4K)
+> +               return __dev_alloc_skb(MTK_SKB_64K, gfp_mask);
+> +       else if (size > MTK_SKB_1_5K)
+> +               return __dev_alloc_skb(MTK_SKB_4K, gfp_mask);
+> +       else if (size > MTK_SKB_16)
+> +               return __dev_alloc_skb(MTK_SKB_1_5K, gfp_mask);
+> +       else if (size > 0)
+> +               return __dev_alloc_skb(MTK_SKB_16, gfp_mask);
+> +
+> +       return NULL;
+> +}
+
+I am wondering what performance gains have you achieved with these skb
+pools? Can we see any numbers?
+
+I do not think the control path performance is worth the complexity of
+the multilayer skb allocation. In the data packet Rx path, you need to
+allocate skb anyway as soon as the driver passes them to the stack. So
+what is the gain?
+
+Assignee:
+Status: TODO-reply
+------------------------------
+
+> diff --git a/drivers/net/wwan/t7xx/t7xx_state_monitor.c b/drivers/net/wwan/t7xx/t7xx_state_monitor.c
+> ...
+> +static struct ccci_fsm_ctl *ccci_fsm_entry;
+
+Place this pointer at least to the mtk_modem structure. Otherwise,
+with this global pointer, the driver will break as soon as a second
+modem will be connected to the host.
+
+Also all functions in this file also should be reworked to be able to
+accept modem state container pointer, e.g. mtk_modem or some other
+related structure.
+
+Assignee:
+Status: TODO
+------------------------------
+===============================================================================
+Reviewer: Sergey Ryazanov
+Re: [LKML PATCH v2 04/14] net: wwan: t7xx: Add port proxy infrastructure
+
+===============================================================================
+> diff --git a/drivers/net/wwan/t7xx/t7xx_port.h b/drivers/net/wwan/t7xx/t7xx_port.h
+> ...
+> +struct t7xx_port {
+> +       /* members used for initialization, do not change the order */
+
+As already suggested by Andy, use C99 initializers to initialize the
+md_ccci_ports array and drop the above comment about the strict order
+requirements.
+
+Assignee:
+Status: TODO
+------------------------------
+
+> +       enum ccci_ch            tx_ch;
+> +       enum ccci_ch            rx_ch;
+> +       unsigned char           txq_index;
+> +       unsigned char           rxq_index;
+> +       unsigned char           txq_exp_index;
+> +       unsigned char           rxq_exp_index;
+> +       enum cldma_id           path_id;
+> +       unsigned int            flags;
+> +       struct port_ops         *ops;
+> +       unsigned int            minor;
+> +       char                    *name;
+
+Why did you need these two fields with the port name and minor number?
+The WWAN subsystem will care about these data for you. It is its
+purpose.
+
+Assignee: Amir
+Status: TODO-reply
+------------------------------
+
+> +       enum wwan_port_type     mtk_port_type;
+> +
+> +       /* members un-initialized in definition */
+> +       struct wwan_port        *mtk_wwan_port;
+> +       struct mtk_pci_dev      *mtk_dev;
+> +       struct device           *dev;
+> +       short                   seq_nums[2];
+> +       struct port_proxy       *port_proxy;
+> +       atomic_t                usage_cnt;
+> +       struct                  list_head entry;
+> +       struct                  list_head queue_entry;
+> +       unsigned int            major;
+> +       unsigned int            minor_base;
+> +       /* TX and RX flows are asymmetric since ports are multiplexed on
+> +        * queues.
+> +        *
+> +        * TX: data blocks are sent directly to a queue. Each port
+> +        * does not maintain a TX list; instead, they only provide
+> +        * a wait_queue_head for blocking writes.
+> +        *
+> +        * RX: Each port uses a RX list to hold packets,
+> +        * allowing the modem to dispatch RX packet as quickly as possible.
+> +        */
+> +       struct sk_buff_head     rx_skb_list;
+> +       bool                    skb_from_pool;
+> +       spinlock_t              port_update_lock; /* protects port configuration */
+> +       wait_queue_head_t       rx_wq;
+> +       int                     rx_length_th;
+> +       port_skb_handler        skb_handler;
+> +       unsigned char           chan_enable;
+> +       unsigned char           chn_crt_stat;
+> +       struct cdev             *cdev;
+> +       struct task_struct      *thread;
+> +       struct mutex            tx_mutex_lock; /* protects the seq number operation */
+> +};
+
+You should split the t7xx_port structure at least for two parts. A
+first part with static configuration can remain in the structure and
+statically initialized in the md_ccci_ports array. All non-shareable
+runtime state fields (e.g. SKB lists, pointers to dynamically
+allocated device instance structures) should be moved to a device
+state container.
+
+Assignee:
+Status: TODO
+------------------------------
+
+> diff --git a/drivers/net/wwan/t7xx/t7xx_port_proxy.c b/drivers/net/wwan/t7xx/t7xx_port_proxy.c
+> ...
+> +#define PORT_NETLINK_MSG_MAX_PAYLOAD           32
+> +#define PORT_NOTIFY_PROTOCOL                   NETLINK_USERSOCK
+
+There is a clear statement in the include/uapi/linux/netlink.h file
+that NETLINK_USERSOCK is reserved for user mode socket protocols.
+Please do not abuse netlink protocol numbers.
+
+If you really need a special Netlink interface to communicate with
+userspace, consider creating a new generic netlink family. But it
+looks like all the Netlink stuff here is a leftover of a debug
+interface that was used at an earlier driver development stage. So I
+suggest to just remove all Netlink usage here and consider using
+dynamic debug logging, or switch to the kernel tracing.
+
+Assignee:
+Status: TODO
+------------------------------
+> ...
+> +static struct port_proxy *port_prox;
+
+This is another one pointer that should be placed into a device
+runtime state structure to avoid driver crash with multiple modems.
+
+Assignee:
+Status: TODO
+------------------------------
+> ...
+> +static struct port_ops dummy_port_ops;
+
+Why do you need this dummy ops structure? You anyway remove it in the
+next patch. If you need it as a placeholder for the md_ccci_ports
+array below, then it is safe to define an empty md_ccci_ports array
+and then just fill it. Please consider removing this structure to
+avoid ping-pong changes.
+
+> +static struct t7xx_port md_ccci_ports[] = {
+> +       {0, 0, 0, 0, 0, 0, ID_CLDMA1, 0, &dummy_port_ops, 0xff, "dummy_port",},
+
+Assignee:
+Status: TODO
+------------------------------
+As already suggested by Andy, use C99 initializers here. E.g.
+
+        {
+                .tx_ch = 0,
+                .rx_ch = 0,
+                .txq_index = 0,
+                .rxq_index = 0,
+                .txq_exp_index = 0,
+                .rxq_exp_index = 0,
+                .path_id = ID_CLDMA1,
+                .ops = &dummy_port_ops,
+                .name = "dummy_port",
+        }, {
+               ...
+       }, {
+               ...
+       }
+
+Assignee: Moises
+Status: Done
+------------------------------
+> +/* Sequence numbering to track for lost packets */
+> +void port_proxy_set_seq_num(struct t7xx_port *port, struct ccci_header *ccci_h)
+> +{
+> +       if (ccci_h && port) {
+> +               ccci_h->status &= ~HDR_FLD_SEQ;
+> +               ccci_h->status |= FIELD_PREP(HDR_FLD_SEQ, port->seq_nums[MTK_OUT]);
+> +               ccci_h->status &= ~HDR_FLD_AST;
+> +               ccci_h->status |= FIELD_PREP(HDR_FLD_AST, 1);
+> +       }
+
+Endians handling required here.
+
+Assignee:
+Status: TODO
+------------------------------
+> +}
+> +
+> +static u16 port_check_rx_seq_num(struct t7xx_port *port, struct ccci_header *ccci_h)
+> +{
+> +       u16 channel, seq_num, assert_bit;
+> +
+> +       channel = FIELD_GET(HDR_FLD_CHN, ccci_h->status);
+> +       seq_num = FIELD_GET(HDR_FLD_SEQ, ccci_h->status);
+> +       assert_bit = FIELD_GET(HDR_FLD_AST, ccci_h->status);
+
+Field endians handling is missed here. Probably you should first
+convert status field data to CPU endians and only then parse it. E.g.
+
+Assignee:
+Status: TODO
+------------------------------
+        u32 status = le32_to_cpu(ccci_h->status);
+
+        channel = FIELD_GET(HDR_FLD_CHN, status);
+        seq_num = FIELD_GET(HDR_FLD_SEQ, status);
+        assert_bit = FIELD_GET(HDR_FLD_AST, status);
+
+> +       if (assert_bit && port->seq_nums[MTK_IN] &&
+> +           ((seq_num - port->seq_nums[MTK_IN]) & CHECK_RX_SEQ_MASK) != 1) {
+> +               dev_err(port->dev, "channel %d seq number out-of-order %d->%d (data: %X, %X)\n",
+> +                       channel, seq_num, port->seq_nums[MTK_IN],
+> +                       ccci_h->data[0], ccci_h->data[1]);
+
+dev_err_ratelimited() ?
+
+Assignee: Moises
+Status: Done
+------------------------------
+> +       }
+> +
+> +       return seq_num;
+> +}
+> ...
+> +int port_recv_skb(struct t7xx_port *port, struct sk_buff *skb)
+> +{
+> ...
+> +       if (port->flags & PORT_F_RX_ALLOW_DROP) {
+> +               dev_err(port->dev, "port %s RX full, drop packet\n", port->name);
+
+Should the ratelimited variant be used here? And why is so high
+message level used?
+
+Assignee:
+Status: TODO
+------------------------------
+
+> +               return -ENETDOWN;
+
+Why ENETDOWN on buffer space exhaustion?
+
+Assignee:
+Status: TODO
+------------------------------
+
+> +       }
+> +
+> +       return -ENOBUFS;
+> +}
+> ...
+> +int port_proxy_send_skb(struct t7xx_port *port, struct sk_buff *skb, bool from_pool)
+> +{
+> +       struct ccci_header *ccci_h;
+> ...
+> +       ccci_h = (struct ccci_header *)(skb->data);
+> ...
+> +       port_proxy_set_seq_num(port, (struct ccci_header *)ccci_h);
+
+ccci_h is already of type ccci_header, no casting is required here.
+
+Assignee:
+Status: TODO
+------------------------------
+> +/* inject CCCI message to modem */
+> +void port_proxy_send_msg_to_md(int ch, unsigned int msg, unsigned int resv)
+
+This function is not called by any code in this patch. Should the
+function be moved to the "net: wwan: t7xx: Add control port" patch
+along with the ctrl_msg_header structure definition?
+
+Assignee: Ricardo
+Status: TODO-patch-scheme
+------------------------------
+> +       skb = ccci_alloc_skb_from_pool(&port->mtk_dev->pools, sizeof(struct ccci_header),
+> +                                      GFS_BLOCKING);
+> +       if (!skb)
+> +               return;
+> +
+> +       if (ch == CCCI_CONTROL_TX) {
+> +               ccci_h = (struct ccci_header *)(skb->data);
+> +               ccci_h->data[0] = CCCI_HEADER_NO_DATA;
+> +               ccci_h->data[1] = sizeof(struct ctrl_msg_header) + CCCI_H_LEN;
+> +               ccci_h->status &= ~HDR_FLD_CHN;
+> +               ccci_h->status |= FIELD_PREP(HDR_FLD_CHN, ch);
+> +               ccci_h->reserved = 0;
+> +               ctrl_msg_h = (struct ctrl_msg_header *)(skb->data + CCCI_H_LEN);
+> +               ctrl_msg_h->data_length = 0;
+> +               ctrl_msg_h->reserved = resv;
+> +               ctrl_msg_h->ctrl_msg_id = msg;
+> +               skb_put(skb, CCCI_H_LEN + sizeof(struct ctrl_msg_header));
+> +       } else {
+> +               ccci_h = skb_put(skb, sizeof(struct ccci_header));
+> +               ccci_h->data[0] = CCCI_HEADER_NO_DATA;
+> +               ccci_h->data[1] = msg;
+> +               ccci_h->status &= ~HDR_FLD_CHN;
+> +               ccci_h->status |= FIELD_PREP(HDR_FLD_CHN, ch);
+> +               ccci_h->reserved = resv;
+> +       }
+
+Endians handling missed here as well.
+
+Assignee:
+Status: TODO
+------------------------------
+> +static int proxy_register_char_dev(void)
+> +{
+> +       dev_t dev = 0;
+> +       int ret;
+> +
+> +       if (port_prox->major) {
+> +               dev = MKDEV(port_prox->major, port_prox->minor_base);
+> +               ret = register_chrdev_region(dev, TTY_IPC_MINOR_BASE, MTK_DEV_NAME);
+> +       } else {
+> +               ret = alloc_chrdev_region(&dev, port_prox->minor_base,
+> +                                         TTY_IPC_MINOR_BASE, MTK_DEV_NAME);
+> +               if (ret)
+> +                       dev_err(port_prox->dev, "failed to alloc chrdev region, ret=%d\n", ret);
+> +
+> +               port_prox->major = MAJOR(dev);
+> +       }
+
+For what do you need these character devices? The WWAN subsystem
+already handle all these tasks.
+
+Assignee: Moises
+Status: Done
+[MV] See LKML Patch v2 13/14. Sergey elaborates.
+------------------------------
+> +static int proxy_alloc(struct mtk_modem *md)
+> +{
+> +       int ret;
+> +
+> +       port_prox = devm_kzalloc(&md->mtk_dev->pdev->dev, sizeof(*port_prox), GFP_KERNEL);
+> +       if (!port_prox)
+> +               return -ENOMEM;
+
+This pointer should be placed into the mtk_modem, not to a global variable.
+
+Assignee:
+Status: TODO
+------------------------------
+> +int port_proxy_broadcast_state(struct t7xx_port *port, int state)
+> +{
+> +       char msg[PORT_NETLINK_MSG_MAX_PAYLOAD];
+> +
+> +       if (state >= MTK_PORT_STATE_INVALID)
+> +               return -EINVAL;
+> +
+> +       switch (state) {
+> +       case MTK_PORT_STATE_ENABLE:
+> +               snprintf(msg, PORT_NETLINK_MSG_MAX_PAYLOAD, "enable %s", port->name);
+> +               break;
+> +
+> +       case MTK_PORT_STATE_DISABLE:
+> +               snprintf(msg, PORT_NETLINK_MSG_MAX_PAYLOAD, "disable %s", port->name);
+> +               break;
+> +
+> +       default:
+> +               snprintf(msg, PORT_NETLINK_MSG_MAX_PAYLOAD, "invalid operation");
+> +               break;
+> +       }
+> +
+> +       return port_netlink_send_msg(port, PORT_STATE_BROADCAST_GROUP, msg, strlen(msg) + 1);
+
+Netlink by nature is a binary protocol. You need to emit messages of
+different types per port state with a port name attribute inside. Or
+emit a single type message with two separate attributes: one to carry
+a port state and a separate attribute to carry a port name.
+
+Or, as I suggested above, just drop this Netlink abuse and switch to
+dynamic debug logging. Or even better, consider switching to the
+kernel tracing API.
+
+Assignee:
+Status: TODO
+------------------------------
+
+> diff --git a/drivers/net/wwan/t7xx/t7xx_port_proxy.h b/drivers/net/wwan/t7xx/t7xx_port_proxy.h
+> ...
+> +struct ctrl_msg_header {
+> +       u32                     ctrl_msg_id;
+> +       u32                     reserved;
+> +       u32                     data_length;
+
+All three of these fields should be of type __be32, since the
+structure is passed to the modem as is.
+
+> +       u8                      data[0];
+> +};
+> +
+> +struct port_msg {
+> +       u32                     head_pattern;
+> +       u32                     info;
+> +       u32                     tail_pattern;
+
+Same here.
+
+Assignee: Amir
+Status: TODO
+------------------------------
+> @@ -202,11 +208,29 @@ static void fsm_routine_exception(struct ccci_fsm_ctl *ctl, struct ccci_fsm_comm
+> ...
+>                         spin_unlock_irqrestore(&ctl->event_lock, flags);
+> +                       if (pass) {
+> +                               log_port = port_get_by_name("ttyCMdLog");
+> +                               if (log_port)
+> +                                       log_port->ops->enable_chl(log_port);
+> +                               else
+> +                                       dev_err(dev, "ttyCMdLog port not found\n");
+> +
+> +                               meta_port = port_get_by_name("ttyCMdMeta");
+> +                               if (meta_port)
+> +                                       meta_port->ops->enable_chl(meta_port);
+> +                               else
+> +                                       dev_err(dev, "ttyCMdMeta port not found\n");
+
+Looks like this change does not belong to this patch. The "ttyCMdLog"
+port entry will be created only by the last patch.
+
+Assignee: Ricardo
+Status: TODO-patch_scheme
+------------------------------
+===============================================================================
+Reviewer: Sergey Ryazanov
+Re: [LKML PATCH v2 05/14] net: wwan: t7xx: Add control port
+
+===============================================================================
+> diff --git a/drivers/net/wwan/t7xx/t7xx_modem_ops.c b/drivers/net/wwan/t7xx/t7xx_modem_ops.c
+> ...
+> +struct feature_query {
+> +       u32 head_pattern;
+
+Looks like this field should be __le32 since it is sent to modem as is.
+
+> +       u8 feature_set[FEATURE_COUNT];
+> +       u32 tail_pattern;
+
+Ditto.
+
+Assignee: Amir
+Status: TODO
+------------------------------
+> +static void prepare_host_rt_data_query(struct core_sys_info *core)
+> +{
+> ...
+> +       ft_query->head_pattern = MD_FEATURE_QUERY_ID;
+
+This should be a
+
+  ft_query->head_pattern = cpu_to_le32(MD_FEATURE_QUERY_ID);
+
+to run on the big-endians CPU. strace will notify you about each
+endians mismatch as soon as you change head_pattern field type to
+__le32.
+
+> +       memcpy(ft_query->feature_set, core->feature_set, FEATURE_COUNT);
+> +       ft_query->tail_pattern = MD_FEATURE_QUERY_ID;
+
+Ditto.
+
+Assignee:
+Status: TODO
+------------------------------
+> diff --git a/drivers/net/wwan/t7xx/t7xx_port_ctrl_msg.c b/drivers/net/wwan/t7xx/t7xx_port_ctrl_msg.c
+> ...
+> +static void fsm_ee_message_handler(struct sk_buff *skb)
+> +{
+> ...
+> +       ctrl_msg_h = (struct ctrl_msg_header *)skb->data;
+> ...
+> +       switch (ctrl_msg_h->ctrl_msg_id) {
+
+This should be:
+
+        switch (le32_to_cpu(ctrl_msg_h->ctrl_msg_id)) {
+
+Assignee: Amir
+Status: TODO
+------------------------------
+> +       case CTL_ID_MD_EX:
+> +               if (ctrl_msg_h->reserved != MD_EX_CHK_ID) {
+
+Why is this field called 'reserved', but used to perform message validation?
+
+Assignee:
+Status: TODO
+------------------------------
+> +static void control_msg_handler(struct t7xx_port *port, struct sk_buff *skb)
+> +{
+> +       struct ctrl_msg_header *ctrl_msg_h;
+> ...
+> +       ctrl_msg_h = (struct ctrl_msg_header *)skb->data;
+> ..
+> +       switch (ctrl_msg_h->ctrl_msg_id) {
+
+This should be something like this:
+
+        switch (le32_to_cpu(ctrl_msg_h->ctrl_msg_id)) {
+
+Assignee:
+Status: TODO
+------------------------------
+===============================================================================
+Reviewer: Sergey Ryazanov
+Re: [LKML PATCH v2 08/14] net: wwan: t7xx: Add data path interface
+
+===============================================================================
+> +static int dpmaif_net_rx_push_thread(void *arg)
+> +{
+> ...
+> +       while (!kthread_should_stop()) {
+> +               if (skb_queue_empty(&q->skb_queue.skb_list)) {
+> +                       if (wait_event_interruptible(q->rx_wq,
+> +                                                    !skb_queue_empty(&q->skb_queue.skb_list) ||
+> +                                                    kthread_should_stop()))
+> +                               continue;
+> +               }
+> +
+> +               if (kthread_should_stop())
+> +                       break;
+
+Looks like the above check is used to recheck thread state after the
+wait_event_interruptible() call, so the check could be moved to the
+skb_queue_empty() code block to avoid odd thread state checks.
+
+Assignee: Moises
+Status: Done
+[MV] We check afterwards to watch for wait_event's error skipping the
+kthread_should_stop check
+------------------------------
+> +static void dpmaif_rx_skb(struct dpmaif_rx_queue *rxq, struct dpmaif_cur_rx_skb_info *rx_skb_info)
+> +{
+> +       struct sk_buff *new_skb;
+> +       u32 *lhif_header;
+> +
+> +       new_skb = rx_skb_info->cur_skb;
+> ...
+> +       /* MD put the ccmni_index to the msg pkt,
+> +        * so we need push it alone. Maybe not needed.
+> +        */
+> +       lhif_header = skb_push(new_skb, sizeof(*lhif_header));
+> +       *lhif_header &= ~LHIF_HEADER_NETIF;
+> +       *lhif_header |= FIELD_PREP(LHIF_HEADER_NETIF, rx_skb_info->cur_chn_idx);
+
+Why is the skb data field used to carry packet control data? Consider
+using the skb control buffer (i.e skb->cb) to carry control data
+between the driver layers to make metadata handling less expensive and
+increase driver performance.
+
+Assignee:
+Status: TODO
+------------------------------
+> +       /* add data to rx thread skb list */
+> +       ccci_skb_enqueue(&rxq->skb_queue, new_skb);
+> +}
+> ...
+> +void dpmaif_rxq_free(struct dpmaif_rx_queue *queue)
+> +{
+> ...
+> +       while ((skb = skb_dequeue(&queue->skb_queue.skb_list)))
+> +               kfree_skb(skb);
+
+skb_queue_purge()
+
+Assignee: Moises
+Status: Done
+------------------------------
+> +static int dpmaif_skb_queue_init_struct(struct dpmaif_ctrl *dpmaif_ctrl,
+> +                                       const unsigned int index)
+> +{
+> ...
+> +       INIT_LIST_HEAD(&queue->skb_list.head);
+> +       spin_lock_init(&queue->skb_list.lock);
+> +       queue->skb_list.qlen = 0;
+
+skb_queue_head_init()
+
+Assignee: Moises
+Status: Defer struct simplification
+[MV] "skb_queue_head_init" requires an struct sk_buff_head*, whereas, this is
+using a "dpmaif_map_skb", which differ enough void this suggestion.
+See skbuff.h & t7xx_hif_dpmaif.h for comparison
+------------------------------
+> diff --git a/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_rx.h b/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_rx.h
+> ...
+> +/* lhif header feilds */
+> +#define LHIF_HEADER_NW_TYPE    GENMASK(31, 29)
+> +#define LHIF_HEADER_NETIF      GENMASK(28, 24)
+> +#define LHIF_HEADER_F          GENMASK(22, 20)
+> +#define LHIF_HEADER_FLOW       GENMASK(19, 16)
+
+Just place control data to the skb control buffer (i.e. skb->cb) and
+define this control data as a structure:
+
+struct rx_pkt_cb {
+        u8 nw_type;
+        u8 netif;
+        u8 flow;
+};
+
+Assignee:
+Status: TODO
+------------------------------
+> diff --git a/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c b/drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c
+> ...
+> +static int dpmaif_tx_send_skb_on_tx_thread(struct dpmaif_ctrl *dpmaif_ctrl,
+> +                                          struct dpmaif_tx_event *event)
+> +{
+> ...
+> +       struct ccci_header ccci_h;
+> ...
+> +       skb = event->skb;
+> ...
+> +       ccci_h = *(struct ccci_header *)skb->data;
+> +       skb_pull(skb, sizeof(struct ccci_header));
+
+Place this metadata to the skb control buffer (i.e. skb->cb) to avoid
+odd skb_push()/skb_pull() calls.
+
+Also this looks like an abuse of ccci_header structure. In fact it
+never passed to the modem along with a data packet, but searching
+through the code show this as a structure usage place.
+
+Assignee:
+Status: TODO
+------------------------------
+> +int dpmaif_tx_send_skb(struct dpmaif_ctrl *dpmaif_ctrl, enum txq_type txqt, struct sk_buff *skb)
+> +{
+> ...
+> +       if (txq->tx_submit_skb_cnt < txq->tx_list_max_len && tx_drb_available) {
+> +               struct dpmaif_tx_event *event;
+> ...
+> +               event = kmalloc(sizeof(*event), GFP_ATOMIC);
+> ...
+> +               INIT_LIST_HEAD(&event->entry);
+> +               event->qno = txqt;
+> +               event->skb = skb;
+> +               event->drb_cnt = send_drb_cnt;
+
+Please, place the packet metadata (dpmaif_tx_event data) in the skb
+control buffer (i.e. skb->cb) and use skb queue API as in Rx path.
+This will allow you to avoid the per-packet metadata memory allocation
+and make code simple.
+
+Assignee:
+Status: TODO
+------------------------------
+> +               spin_lock_irqsave(&txq->tx_event_lock, flags);
+> +               list_add_tail(&event->entry, &txq->tx_event_queue);
+> +               txq->tx_submit_skb_cnt++;
+> +               spin_unlock_irqrestore(&txq->tx_event_lock, flags);
+> +               wake_up(&dpmaif_ctrl->tx_wq);
+> +
+> +               return 0;
+> +       }
+> +
+> +       cb = dpmaif_ctrl->callbacks;
+> +       cb->state_notify(dpmaif_ctrl->mtk_dev, DMPAIF_TXQ_STATE_FULL, txqt);
+> +
+> +       return -EBUSY;
+
+It is better to invert the above condition, handle TXQ full situation
+as a corner case and packet queuing as a normal case. I.e. instead of:
+
+        if (have_queue_space) {
+                /* Enqueue packet */
+                return 0;
+        }
+        /* Queue full notification emitting */
+        return -EBUSY;
+
+handle queuing like this:
+
+        if (unlikely(!have_queue_space)) {
+                /* Queue full notification emitting */
+                return -EBUSY;
+        }
+        /* Enqueue packet */
+	return 0;
+
+This is a matter of taste, but makes code more readable.
+
+Assignee: Moises
+Status: Done
+------------------------------
+===============================================================================
+Reviewer: Sergey Ryazanov
+Re: [LKML PATCH v2 09/14] net: wwan: t7xx: Add WWAN network interface
+
+===============================================================================
+> diff --git a/drivers/net/wwan/t7xx/t7xx_netdev.c b/drivers/net/wwan/t7xx/t7xx_netdev.c
+> ...
+> +static void ccmni_make_etherframe(struct net_device *dev, void *skb_eth_hdr,
+> +                                 u8 *mac_addr, unsigned int packet_type)
+> +{
+> +       struct ethhdr *eth_hdr;
+> +
+> +       eth_hdr = skb_eth_hdr;
+> +       memcpy(eth_hdr->h_dest, mac_addr, sizeof(eth_hdr->h_dest));
+> +       memset(eth_hdr->h_source, 0, sizeof(eth_hdr->h_source));
+> +
+> +       if (packet_type == IPV6_VERSION)
+> +               eth_hdr->h_proto = cpu_to_be16(ETH_P_IPV6);
+> +       else
+> +               eth_hdr->h_proto = cpu_to_be16(ETH_P_IP);
+> +}
+
+If the modem is a pure IP device, you do not need to forge an Ethernet
+header. Moreover this does not make any sense, only odd CPU time
+spending. Just set netdev->type to ARPHRD_NONE and send a pure
+IPv4/IPv6 packet up to the stack.
+
+Assignee:
+Status: TODO
+------------------------------
+> +static enum txq_type get_txq_type(struct sk_buff *skb)
+> +{
+> +       u32 total_len, payload_len, l4_off;
+> +       bool tcp_syn_fin_rst, is_tcp;
+> +       struct ipv6hdr *ip6h;
+> +       struct tcphdr *tcph;
+> +       struct iphdr *ip4h;
+> +       u32 packet_type;
+> +       __be16 frag_off;
+> +
+> +       packet_type = skb->data[0] & SBD_PACKET_TYPE_MASK;
+> +       if (packet_type == IPV6_VERSION) {
+> +               ip6h = (struct ipv6hdr *)skb->data;
+> +               total_len = sizeof(struct ipv6hdr) + ntohs(ip6h->payload_len);
+> +               l4_off = ipv6_skip_exthdr(skb, sizeof(struct ipv6hdr), &ip6h->nexthdr, &frag_off);
+> +               tcph = (struct tcphdr *)(skb->data + l4_off);
+> +               is_tcp = ip6h->nexthdr == IPPROTO_TCP;
+> +               payload_len = total_len - l4_off - (tcph->doff << 2);
+> +       } else if (packet_type == IPV4_VERSION) {
+> +               ip4h = (struct iphdr *)skb->data;
+> +               tcph = (struct tcphdr *)(skb->data + (ip4h->ihl << 2));
+> +               is_tcp = ip4h->protocol == IPPROTO_TCP;
+> +               payload_len = ntohs(ip4h->tot_len) - (ip4h->ihl << 2) - (tcph->doff << 2);
+> +       } else {
+> +               return TXQ_NORMAL;
+> +       }
+> +
+> +       tcp_syn_fin_rst = tcph->syn || tcph->fin || tcph->rst;
+> +       if (is_tcp && !payload_len && !tcp_syn_fin_rst)
+> +               return TXQ_FAST;
+> +
+> +       return TXQ_NORMAL;
+> +}
+
+I am wondering how much modem performance has improved with this
+optimization compared to the performance loss on each packet due to
+the cache miss? Do you have any measurement results?
+
+Assignee:
+Status: TODO-reply
+------------------------------
+
+> +static u16 ccmni_select_queue(struct net_device *dev, struct sk_buff *skb,
+> +                             struct net_device *sb_dev)
+> +{
+> +       struct ccmni_instance *ccmni;
+> +
+> +       ccmni = netdev_priv(dev);
+> +
+> +       if (ccmni->ctlb->capability & NIC_CAP_DATA_ACK_DVD)
+> +               return get_txq_type(skb);
+> +
+> +       return TXQ_NORMAL;
+> +}
+> +
+> +static int ccmni_open(struct net_device *dev)
+> +{
+> +       struct ccmni_instance *ccmni;
+> +
+> +       ccmni = wwan_netdev_drvpriv(dev);
+
+Move this assignment to the variable definition.
+
+> +       netif_carrier_on(dev);
+> +       netif_tx_start_all_queues(dev);
+> +       atomic_inc(&ccmni->usage);
+> +       return 0;
+> +}
+> +
+> +static int ccmni_close(struct net_device *dev)
+> +{
+> +       struct ccmni_instance *ccmni;
+> +
+> +       ccmni = wwan_netdev_drvpriv(dev);
+
+Same here.
+
+Assignee: Moises
+Status: Done
+------------------------------
+> +       if (atomic_dec_return(&ccmni->usage) < 0)
+> +               return -EINVAL;
+> +
+> +       netif_carrier_off(dev);
+> +       netif_tx_disable(dev);
+> +       return 0;
+> +}
+> +
+> +static int ccmni_send_packet(struct ccmni_instance *ccmni, struct sk_buff *skb, enum txq_type txqt)
+> +{
+> +       struct ccmni_ctl_block *ctlb;
+> +       struct ccci_header *ccci_h;
+> +       unsigned int ccmni_idx;
+> +
+> +       skb_push(skb, sizeof(struct ccci_header));
+> +       ccci_h = (struct ccci_header *)skb->data;
+> +       ccci_h->status &= ~HDR_FLD_CHN;
+
+Please do not push control data to the skb data. You anyway will
+remove them during the enqueuing to HW. This approach will cause a
+performance penalty. Also this looks like a ccci_header structure
+abuse.
+
+Use a dedicated structure and the skb control buffer (e.g. skb->cb) to
+preserve control data while the packet stays in an intermediate queue.
+
+Assignee:
+Status: TODO
+------------------------------
+> +       ccmni_idx = ccmni->index;
+> +       ccci_h->data[0] = ccmni_idx;
+> +       ccci_h->data[1] = skb->len;
+> +       ccci_h->reserved = 0;
+> +
+> +       ctlb = ccmni->ctlb;
+> +       if (dpmaif_tx_send_skb(ctlb->hif_ctrl, txqt, skb)) {
+> +               skb_pull(skb, sizeof(struct ccci_header));
+> +               /* we will reserve header again in the next retry */
+> +               return NETDEV_TX_BUSY;
+> +       }
+> +
+> +       return 0;
+> +}
+> +
+> +static int ccmni_start_xmit(struct sk_buff *skb, struct net_device *dev)
+> +{
+> +       struct ccmni_instance *ccmni;
+> +       struct ccmni_ctl_block *ctlb;
+> +       enum txq_type txqt;
+> +       int skb_len;
+> +
+> +       ccmni = wwan_netdev_drvpriv(dev);
+
+Move assignment to the variable definition.
+
+Assignee: Moises
+Status: Done
+------------------------------
+> +       ctlb = ccmni->ctlb;
+> +       txqt = TXQ_NORMAL;
+> +       skb_len = skb->len;
+> +
+> +       /* If MTU changed or there is no headroom, drop the packet */
+> +       if (skb->len > dev->mtu || skb_headroom(skb) < sizeof(struct ccci_header)) {
+> +               dev_kfree_skb(skb);
+> +               dev->stats.tx_dropped++;
+> +               return NETDEV_TX_OK;
+> +       }
+> +
+> +       if (ctlb->capability & NIC_CAP_DATA_ACK_DVD)
+> +               txqt = get_txq_type(skb);
+> +
+> +       if (ccmni_send_packet(ccmni, skb, txqt)) {
+> +               if (!(ctlb->capability & NIC_CAP_TXBUSY_STOP)) {
+> +                       if ((ccmni->tx_busy_cnt[txqt]++) % 100 == 0)
+> +                               netdev_notice(dev, "[TX]CCMNI:%d busy:pkt=%ld(ack=%d) cnt=%ld\n",
+> +                                             ccmni->index, dev->stats.tx_packets,
+> +                                             txqt, ccmni->tx_busy_cnt[txqt]);
+
+What is the purpose of this message?
+
+Assignee:
+Status: TODO-reply
+------------------------------
+> +               } else {
+> +                       ccmni->tx_busy_cnt[txqt]++;
+> +               }
+> +
+> +               return NETDEV_TX_BUSY;
+> +       }
+> +
+> +       dev->stats.tx_packets++;
+> +       dev->stats.tx_bytes += skb_len;
+> +       if (ccmni->tx_busy_cnt[txqt] > 10) {
+> +               netdev_notice(dev, "[TX]CCMNI:%d TX busy:tx_pkt=%ld(ack=%d) retries=%ld\n",
+> +                             ccmni->index, dev->stats.tx_packets,
+> +                             txqt, ccmni->tx_busy_cnt[txqt]);
+> +       }
+> +       ccmni->tx_busy_cnt[txqt] = 0;
+> +
+> +       return NETDEV_TX_OK;
+> +}
+> +
+> +static int ccmni_change_mtu(struct net_device *dev, int new_mtu)
+> +{
+> +       if (new_mtu > CCMNI_MTU_MAX)
+> +               return -EINVAL;
+> +
+> +       dev->mtu = new_mtu;
+> +       return 0;
+> +}
+
+You do not need this function at all. You already specify the max_mtu
+value in the ccmni_wwan_setup(), so the network core code will be
+happy to check a user requested MTU against max_mtu for you.
+
+Assignee: Moises
+Status: Done
+------------------------------
+> +static void ccmni_pre_stop(struct ccmni_ctl_block *ctlb)
+> +{
+> ...
+> +}
+> +
+> +static void ccmni_pos_stop(struct ccmni_ctl_block *ctlb)
+
+Please consider renaming this function to ccmni_post_stop(). It is
+quite hard to figure out what position should be stopped on first code
+reading.
+
+Assignee: Moises
+Status: Done
+------------------------------
+> +static void ccmni_wwan_setup(struct net_device *dev)
+> +{
+> +       dev->header_ops = NULL;
+> +       dev->hard_header_len += sizeof(struct ccci_header);
+> +
+> +       dev->mtu = WWAN_DEFAULT_MTU;
+> +       dev->max_mtu = CCMNI_MTU_MAX;
+> +       dev->tx_queue_len = CCMNI_TX_QUEUE;
+> +       dev->watchdog_timeo = CCMNI_NETDEV_WDT_TO;
+> +       /* ccmni is a pure IP device */
+> +       dev->flags = (IFF_POINTOPOINT | IFF_NOARP)
+> +                    & ~(IFF_BROADCAST | IFF_MULTICAST);
+
+You do not need to reset flags on the initial assignment. Just
+
+        dev->flags = IFF_POINTOPOINT | IFF_NOARP;
+
+would be enough.
+
+Assignee: Moises
+Status: Done
+------------------------------
+> +       /* not supporting VLAN */
+> +       dev->features = NETIF_F_VLAN_CHALLENGED;
+> +
+> +       dev->features |= NETIF_F_SG;
+> +       dev->hw_features |= NETIF_F_SG;
+> +
+> +       /* uplink checksum offload */
+> +       dev->features |= NETIF_F_HW_CSUM;
+> +       dev->hw_features |= NETIF_F_HW_CSUM;
+> +
+> +       /* downlink checksum offload */
+> +       dev->features |= NETIF_F_RXCSUM;
+> +       dev->hw_features |= NETIF_F_RXCSUM;
+> +
+> +       dev->addr_len = ETH_ALEN;
+
+You do not need to configure HW address length as the modem is a pure
+IP device. Just drop the above line or explicitly set address length
+to zero.
+
+Assignee: Moises
+Status: Done
+------------------------------
+> +       /* use kernel default free_netdev() function */
+> +       dev->needs_free_netdev = true;
+> +
+> +       /* no need to free again because of free_netdev() */
+> +       dev->priv_destructor = NULL;
+> +       dev->type = ARPHRD_PPP;
+
+Use ARPHRD_NONE here since the modem is a pure IP device. Or you could
+use ARPHRD_RAWIP depending on how you would like to allocate the link
+IPv6 address. If in doubt then ARPHRD_NONE is a good starting point.
+
+Assignee:
+Status: TODO
+------------------------------
+> +       dev->netdev_ops = &ccmni_netdev_ops;
+> +       eth_random_addr(dev->dev_addr);
+
+You do not need this random address generation.
+
+Assignee: Moises
+Status: Done
+------------------------------
+> +static void ccmni_recv_skb(struct mtk_pci_dev *mtk_dev, int netif_id, struct sk_buff *skb)
+> +{
+> ...
+> +       pkt_type = skb->data[0] & SBD_PACKET_TYPE_MASK;
+> +       ccmni_make_etherframe(dev, skb->data - ETH_HLEN, dev->dev_addr, pkt_type);
+
+As I wrote above, you do not need to forge an Ethernet header for pure
+IP devices.
+
+Assignee:
+Status: TODO
+------------------------------
+> +       skb_set_mac_header(skb, -ETH_HLEN);
+> +       skb_reset_network_header(skb);
+> +       skb->dev = dev;
+> +       if (pkt_type == IPV6_VERSION)
+> +               skb->protocol = htons(ETH_P_IPV6);
+> +       else
+> +               skb->protocol = htons(ETH_P_IP);
+> +
+> +       skb_len = skb->len;
+> +
+> +       netif_rx_any_context(skb);
+
+Did you consider using NAPI for the packet Rx path? This should
+improve Rx performance.
+
+Assignee:
+Status: TODO-reply
+------------------------------
+> diff --git a/drivers/net/wwan/t7xx/t7xx_netdev.h b/drivers/net/wwan/t7xx/t7xx_netdev.h
+> ...
+> +#define CCMNI_TX_QUEUE         1000
+
+Is this a really carefully selected queue depth limit, or just an
+arbitrary value? If the last one, then feel free to use  the
+DEFAULT_TX_QUEUE_LEN macro.
+
+Assignee: Moises
+Status: Done - eService ALPS06349715
+------------------------------
+> +#define IPV4_VERSION           0x40
+> +#define IPV6_VERSION           0x60
+
+Just curious why the _VERSION suffix? Why not, for example, PKT_TYPE_ prefix?
+
+Assignee:
+Status: TODO-reply
+------------------------------
+===============================================================================
+Reviewer: Sergey Ryazanov
+Re: [LKML PATCH v2 13/14] net: wwan: t7xx: Add debug and test ports
+
+===============================================================================
+
+On Mon, Nov 1, 2021 at 6:57 AM Ricardo Martinez
+<ricardo.martinez@linux.intel.com> wrote:
+> Creates char and tty port infrastructure for debug and testing.
+> Those ports support use cases such as:
+> * Modem log collection
+> * Memory dump
+> * Loop-back test
+> * Factory tests
+> * Device Service Streams
+A-ha. The purpose of chardev stuff in previous patches becomes much more clear.
+
+Please do not do this in such a way. This is not an everyday usage
+operation to be supported via the chardev. Also this will require an
+end user to study another one bunch of custom vendor tools for quite
+common development tasks.
+
+The kernel already has a rich set of frameworks for device debugging.
+If you need to update firmware use the devlink firmware updating
+facility, see e.g. Intel iosm driver for reference. For memory dumping
+you could utilize devlink or device coredump facilities (see ath10k
+driver for reference).
+
+For other debugging tasks I recommend you to use debugfs. The WWAN
+subsystem could be extended to provide a driver with a common debugfs
+infrastructure (e.g. create common directory for WWAN devices, etc.).
+
+As for modem logs, you could pipe them to the common kernel log via
+the dynamic debug logging or export them via the debugfs as well.
+
+Loic, Johannes, do you have some other advice on how to facilitate the
+modem debugging/development tasks?
+
+Assignee:
+Status: TODO-patch-scheme
+------------------------------

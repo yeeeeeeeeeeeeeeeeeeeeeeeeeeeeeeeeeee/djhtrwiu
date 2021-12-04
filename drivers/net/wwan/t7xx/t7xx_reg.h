@@ -2,6 +2,15 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_REG_H__
@@ -51,9 +60,6 @@
 
 /* EP part */
 
-/* Device base address offset */
-#define MHCCIF_EP_DEV_BASE			0x10025000
-
 /* Reg base */
 #define INFRACFG_AO_DEV_CHIP			0x10001000
 
@@ -63,13 +69,6 @@
 
 /* RGU */
 #define TOPRGU_CH_PCIE_IRQ_STA			0x1000790c
-
-#define EXP_BAR0				0x0c
-#define EXP_BAR2				0x04
-#define EXP_BAR4				0x0c
-#define EXP_BAR0_SIZE				0x00008000
-#define EXP_BAR2_SIZE				0x00800000
-#define EXP_BAR4_SIZE				0x00800000
 
 #define ATR_PORT_OFFSET				0x100
 #define ATR_TABLE_OFFSET			0x20
@@ -99,6 +98,7 @@
 #define ATR_SRC_ADDR_INVALID			0x007f
 
 #define PCIE_PM_RESUME_STATE			0x0d0c
+
 enum mtk_pm_resume_state {
 	PM_RESUME_REG_STATE_L3,
 	PM_RESUME_REG_STATE_L1,
@@ -112,6 +112,7 @@ enum mtk_pm_resume_state {
 #define MISC_DEV_STATUS_MASK			GENMASK(15, 0)
 #define MISC_STAGE_MASK				GENMASK(2, 0)
 #define BROM_EVENT_MASK 			0x00000070
+#define LK_EVENT_MASK 				0x00000700
 #define MISC_RESET_TYPE_PLDR			BIT(26)
 #define MISC_RESET_TYPE_FLDR			BIT(27)
 #define INIT_STAGE				0
@@ -120,6 +121,7 @@ enum mtk_pm_resume_state {
 #define BROM_STAGE_POST				2
 #define BROM_STAGE_PRE				1
 #define BROM_STAGE_POST				2
+#define LK_STAGE				3
 
 #define PCIE_RESOURCE_STATUS			0x0d28
 #define PCIE_RESOURCE_STATUS_MSK		GENMASK(4, 0)
@@ -140,6 +142,7 @@ enum mtk_pm_resume_state {
 #define EXT_INT_START				24
 #define EXT_INT_NUM				8
 #define MSIX_MSK_SET_ALL			GENMASK(31, 24)
+
 enum pcie_int {
 	DPMAIF_INT = 0,
 	CLDMA0_INT,
@@ -158,6 +161,12 @@ enum brom_event_id_e {
         BROM_EVENT_JUMP_DA = 3,
         BROM_EVENT_CREATE_DL_PORT = 4,
         BROM_EVENT_RESET = 7,
+};
+
+enum lk_event_id_e {
+        LK_EVENT_NORMAL = 0,
+        LK_EVENT_CREATE_PD_PORT = 1,
+        LK_EVENT_RESET = 7,
 };
 
 /* DPMA definitions */

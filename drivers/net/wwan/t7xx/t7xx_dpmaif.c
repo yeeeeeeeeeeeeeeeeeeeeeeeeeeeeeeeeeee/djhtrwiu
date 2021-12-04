@@ -2,6 +2,15 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/bitfield.h>
@@ -33,10 +42,9 @@ static int dpmaif_init_intr(struct dpmaif_hw_info *hw_info)
 	iowrite32(~l2intr_en, hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMSR0);
 
 	/* check mask status */
-	ret = readx_poll_timeout_atomic(ioread32,
-					hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMR0,
-					value, (value & l2intr_en) != l2intr_en,
-					0, DPMAIF_CHECK_INIT_TIMEOUT_US);
+	ret = readx_poll_timeout_atomic(ioread32, hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMR0,
+					value, (value & l2intr_en) != l2intr_en, 0,
+					DPMAIF_CHECK_INIT_TIMEOUT_US);
 	if (ret)
 		return ret;
 
@@ -54,10 +62,9 @@ static int dpmaif_init_intr(struct dpmaif_hw_info *hw_info)
 	iowrite32(~l2intr_en, hw_info->pcie_base + DPMAIF_AO_UL_APDL_L2TIMSR0);
 
 	/* check mask status */
-	ret = readx_poll_timeout_atomic(ioread32,
-					hw_info->pcie_base + DPMAIF_AO_UL_APDL_L2TIMR0,
-					value, (value & l2intr_en) != l2intr_en,
-					0, DPMAIF_CHECK_INIT_TIMEOUT_US);
+	ret = readx_poll_timeout_atomic(ioread32, hw_info->pcie_base + DPMAIF_AO_UL_APDL_L2TIMR0,
+					value, (value & l2intr_en) != l2intr_en, 0,
+					DPMAIF_CHECK_INIT_TIMEOUT_US);
 	if (ret)
 		return ret;
 
@@ -90,10 +97,9 @@ static void dpmaif_mask_ulq_interrupt(struct dpmaif_ctrl *dpmaif_ctrl, unsigned 
 	iowrite32(ul_int_que_done, hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMSR0);
 
 	/* check mask status */
-	ret = readx_poll_timeout_atomic(ioread32,
-					hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMR0,
-					value, (value & ul_int_que_done) == ul_int_que_done,
-					0, DPMAIF_CHECK_TIMEOUT_US);
+	ret = readx_poll_timeout_atomic(ioread32, hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMR0,
+					value, (value & ul_int_que_done) == ul_int_que_done, 0,
+					DPMAIF_CHECK_TIMEOUT_US);
 	if (ret)
 		dev_err(dpmaif_ctrl->dev,
 			"Could not mask the UL interrupt. DPMAIF_AO_UL_AP_L2TIMR0 is 0x%x\n",
@@ -114,10 +120,9 @@ void dpmaif_unmask_ulq_interrupt(struct dpmaif_ctrl *dpmaif_ctrl, unsigned int q
 	iowrite32(ul_int_que_done, hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMCR0);
 
 	/* check mask status */
-	ret = readx_poll_timeout_atomic(ioread32,
-					hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMR0,
-					value, (value & ul_int_que_done) != ul_int_que_done,
-					0, DPMAIF_CHECK_TIMEOUT_US);
+	ret = readx_poll_timeout_atomic(ioread32, hw_info->pcie_base + DPMAIF_AO_UL_AP_L2TIMR0,
+					value, (value & ul_int_que_done) != ul_int_que_done, 0,
+					DPMAIF_CHECK_TIMEOUT_US);
 	if (ret)
 		dev_err(dpmaif_ctrl->dev,
 			"Could not unmask the UL interrupt. DPMAIF_AO_UL_AP_L2TIMR0 is 0x%x\n",
@@ -127,29 +132,25 @@ void dpmaif_unmask_ulq_interrupt(struct dpmaif_ctrl *dpmaif_ctrl, unsigned int q
 static void dpmaif_mask_dl_batcnt_len_err_interrupt(struct dpmaif_hw_info *hw_info)
 {
 	hw_info->isr_en_mask.ap_dl_l2intr_en_msk &= ~DPMAIF_DL_INT_BATCNT_LEN_ERR;
-	iowrite32(DPMAIF_DL_INT_BATCNT_LEN_ERR,
-		  hw_info->pcie_base + DPMAIF_AO_UL_APDL_L2TIMSR0);
+	iowrite32(DPMAIF_DL_INT_BATCNT_LEN_ERR, hw_info->pcie_base + DPMAIF_AO_UL_APDL_L2TIMSR0);
 }
 
 void dpmaif_unmask_dl_batcnt_len_err_interrupt(struct dpmaif_hw_info *hw_info)
 {
 	hw_info->isr_en_mask.ap_dl_l2intr_en_msk |= DPMAIF_DL_INT_BATCNT_LEN_ERR;
-	iowrite32(DPMAIF_DL_INT_BATCNT_LEN_ERR,
-		  hw_info->pcie_base + DPMAIF_AO_UL_APDL_L2TIMCR0);
+	iowrite32(DPMAIF_DL_INT_BATCNT_LEN_ERR, hw_info->pcie_base + DPMAIF_AO_UL_APDL_L2TIMCR0);
 }
 
 static void dpmaif_mask_dl_pitcnt_len_err_interrupt(struct dpmaif_hw_info *hw_info)
 {
 	hw_info->isr_en_mask.ap_dl_l2intr_en_msk &= ~DPMAIF_DL_INT_PITCNT_LEN_ERR;
-	iowrite32(DPMAIF_DL_INT_PITCNT_LEN_ERR,
-		  hw_info->pcie_base + DPMAIF_AO_UL_APDL_L2TIMSR0);
+	iowrite32(DPMAIF_DL_INT_PITCNT_LEN_ERR, hw_info->pcie_base + DPMAIF_AO_UL_APDL_L2TIMSR0);
 }
 
 void dpmaif_unmask_dl_pitcnt_len_err_interrupt(struct dpmaif_hw_info *hw_info)
 {
 	hw_info->isr_en_mask.ap_dl_l2intr_en_msk |= DPMAIF_DL_INT_PITCNT_LEN_ERR;
-	iowrite32(DPMAIF_DL_INT_PITCNT_LEN_ERR,
-		  hw_info->pcie_base + DPMAIF_AO_UL_APDL_L2TIMCR0);
+	iowrite32(DPMAIF_DL_INT_PITCNT_LEN_ERR, hw_info->pcie_base + DPMAIF_AO_UL_APDL_L2TIMCR0);
 }
 
 static u32 update_dlq_interrupt(struct dpmaif_hw_info *hw_info, u32 q_done)
@@ -235,8 +236,7 @@ void dpmaif_clr_dl_all_interrupt(struct dpmaif_hw_info *hw_info)
 /* para->intr_cnt counter is set to zero before this function is called.
  * it is not check for overflow as there is no risk of overflowing intr_types or intr_queues.
  */
-static void dpmaif_hw_check_tx_interrupt(struct dpmaif_ctrl *dpmaif_ctrl,
-					 unsigned int l2_txisar0,
+static void dpmaif_hw_check_tx_interrupt(struct dpmaif_ctrl *dpmaif_ctrl, unsigned int l2_txisar0,
 					 struct dpmaif_hw_intr_st_para *para)
 {
 	unsigned int index;
@@ -294,8 +294,7 @@ static void dpmaif_hw_check_tx_interrupt(struct dpmaif_ctrl *dpmaif_ctrl,
  */
 static void dpmaif_hw_check_rx_interrupt(struct dpmaif_ctrl *dpmaif_ctrl,
 					 unsigned int *pl2_rxisar0,
-					 struct dpmaif_hw_intr_st_para *para,
-					 int qno)
+					 struct dpmaif_hw_intr_st_para *para, int qno)
 {
 	unsigned int l2_rxisar0 = *pl2_rxisar0;
 	struct dpmaif_hw_info *hw_info;
@@ -507,10 +506,9 @@ static int dpmaif_sram_init(struct dpmaif_hw_info *hw_info)
 	value |= DPMAIF_MEM_CLR;
 	iowrite32(value, hw_info->pcie_base + DPMAIF_AP_MEM_CLR);
 
-	return readx_poll_timeout_atomic(ioread32,
-					hw_info->pcie_base + DPMAIF_AP_MEM_CLR,
-					value, !(value & DPMAIF_MEM_CLR),
-					0, DPMAIF_CHECK_INIT_TIMEOUT_US);
+	return readx_poll_timeout_atomic(ioread32, hw_info->pcie_base + DPMAIF_AP_MEM_CLR,
+					value, !(value & DPMAIF_MEM_CLR), 0,
+					DPMAIF_CHECK_INIT_TIMEOUT_US);
 }
 
 static void dpmaif_hw_reset(struct dpmaif_hw_info *hw_info)
@@ -646,10 +644,9 @@ static int dpmaif_dl_bat_init_done(struct dpmaif_ctrl *dpmaif_ctrl,
 	dl_bat_init |= DPMAIF_DL_BAT_INIT_ALLSET;
 	dl_bat_init |= DPMAIF_DL_BAT_INIT_EN;
 
-	ret = readx_poll_timeout_atomic(ioread32,
-					hw_info->pcie_base + DPMAIF_DL_BAT_INIT,
-					value, !(value & DPMAIF_DL_BAT_INIT_NOT_READY),
-					0, DPMAIF_CHECK_INIT_TIMEOUT_US);
+	ret = readx_poll_timeout_atomic(ioread32, hw_info->pcie_base + DPMAIF_DL_BAT_INIT,
+					value, !(value & DPMAIF_DL_BAT_INIT_NOT_READY), 0,
+					DPMAIF_CHECK_INIT_TIMEOUT_US);
 	if (ret) {
 		dev_err(dpmaif_ctrl->dev, "data plane modem DL BAT is not ready\n");
 		return ret;
@@ -657,10 +654,9 @@ static int dpmaif_dl_bat_init_done(struct dpmaif_ctrl *dpmaif_ctrl,
 
 	iowrite32(dl_bat_init, hw_info->pcie_base + DPMAIF_DL_BAT_INIT);
 
-	ret = readx_poll_timeout_atomic(ioread32,
-					hw_info->pcie_base + DPMAIF_DL_BAT_INIT,
-					value, !(value & DPMAIF_DL_BAT_INIT_NOT_READY),
-					0, DPMAIF_CHECK_INIT_TIMEOUT_US);
+	ret = readx_poll_timeout_atomic(ioread32, hw_info->pcie_base + DPMAIF_DL_BAT_INIT,
+					value, !(value & DPMAIF_DL_BAT_INIT_NOT_READY), 0,
+					DPMAIF_CHECK_INIT_TIMEOUT_US);
 	if (ret)
 		dev_err(dpmaif_ctrl->dev, "data plane modem DL BAT initialization failed\n");
 
@@ -685,8 +681,7 @@ static void dpmaif_dl_set_bat_size(struct dpmaif_hw_info *hw_info,
 	iowrite32(value, hw_info->pcie_base + DPMAIF_DL_BAT_INIT_CON1);
 }
 
-static void dpmaif_dl_bat_en(struct dpmaif_hw_info *hw_info,
-			     unsigned char q_num, bool enable)
+static void dpmaif_dl_bat_en(struct dpmaif_hw_info *hw_info, unsigned char q_num, bool enable)
 {
 	unsigned int value;
 
@@ -805,8 +800,7 @@ static void dpmaif_dl_set_ao_frg_bufsz(struct dpmaif_hw_info *hw_info,
 	iowrite32(value, hw_info->pcie_base + DPMAIF_AO_DL_RDY_CHK_FRG_THRES);
 }
 
-static void dpmaif_dl_frg_ao_en(struct dpmaif_hw_info *hw_info,
-				unsigned char q_num, bool enable)
+static void dpmaif_dl_frg_ao_en(struct dpmaif_hw_info *hw_info, unsigned char q_num, bool enable)
 {
 	unsigned int value;
 
@@ -864,8 +858,7 @@ static void dpmaif_dl_set_dlq_pit_size(struct dpmaif_hw_info *hw_info,
 	iowrite32(0, hw_info->pcie_base + DPMAIF_DL_DLQPIT_INIT_CON6);
 }
 
-static void dpmaif_dl_dlq_pit_en(struct dpmaif_hw_info *hw_info,
-				 unsigned char q_num, bool enable)
+static void dpmaif_dl_dlq_pit_en(struct dpmaif_hw_info *hw_info, unsigned char q_num, bool enable)
 {
 	unsigned int value;
 
@@ -891,8 +884,7 @@ static void dpmaif_dl_dlq_pit_init_done(struct dpmaif_ctrl *dpmaif_ctrl,
 	dl_pit_init |= (pit_idx << DPMAIF_DLQPIT_CHAN_OFS);
 	dl_pit_init |= DPMAIF_DL_PIT_INIT_EN;
 
-	timeout = readx_poll_timeout_atomic(ioread32,
-					    hw_info->pcie_base + DPMAIF_DL_DLQPIT_INIT,
+	timeout = readx_poll_timeout_atomic(ioread32, hw_info->pcie_base + DPMAIF_DL_DLQPIT_INIT,
 					    value, !(value & DPMAIF_DL_PIT_INIT_NOT_READY),
 					    DPMAIF_CHECK_DELAY_US, DPMAIF_CHECK_INIT_TIMEOUT_US);
 	if (timeout) {
@@ -902,8 +894,7 @@ static void dpmaif_dl_dlq_pit_init_done(struct dpmaif_ctrl *dpmaif_ctrl,
 
 	iowrite32(dl_pit_init, hw_info->pcie_base + DPMAIF_DL_DLQPIT_INIT);
 
-	timeout = readx_poll_timeout_atomic(ioread32,
-					    hw_info->pcie_base + DPMAIF_DL_DLQPIT_INIT,
+	timeout = readx_poll_timeout_atomic(ioread32, hw_info->pcie_base + DPMAIF_DL_DLQPIT_INIT,
 					    value, !(value & DPMAIF_DL_PIT_INIT_NOT_READY),
 					    DPMAIF_CHECK_DELAY_US, DPMAIF_CHECK_INIT_TIMEOUT_US);
 	if (timeout)

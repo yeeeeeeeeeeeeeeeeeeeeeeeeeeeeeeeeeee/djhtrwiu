@@ -2,6 +2,14 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/delay.h>
@@ -122,7 +130,7 @@ int ccci_skb_queue_alloc(struct ccci_skb_queue *queue, size_t skb_size, size_t m
  * ccci_alloc_skb_from_pool() - allocate memory for skb from pre-allocated pools
  * @pools: skb pools
  * @size: allocation size
- * @blocking : true for blocking operation
+ * @blocking: true for blocking operation
  *
  * Returns pointer to skb on success, NULL on failure.
  */
@@ -152,7 +160,7 @@ struct sk_buff *ccci_alloc_skb_from_pool(struct skb_pools *pools, size_t size, b
 		buf_ctrl->head_magic = CCCI_BUF_MAGIC;
 		buf_ctrl->policy = MTK_SKB_POLICY_RECYCLE;
 		buf_ctrl->ioc_override = 0;
-		skb_pull(skb, sizeof(struct ccci_buffer_ctrl));
+		skb_pull(skb, sizeof(*buf_ctrl));
 	}
 
 	return skb;
@@ -161,7 +169,7 @@ struct sk_buff *ccci_alloc_skb_from_pool(struct skb_pools *pools, size_t size, b
 /**
  * ccci_alloc_skb() - allocate memory for skb from the kernel
  * @size: allocation size
- * @blocking : true for blocking operation
+ * @blocking: true for blocking operation
  *
  * Returns pointer to skb on success, NULL on failure.
  */

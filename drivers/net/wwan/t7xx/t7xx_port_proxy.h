@@ -2,6 +2,14 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_PORT_PROXY_H__
@@ -32,15 +40,20 @@
 #define CCCI_MTU		3568 /* 3.5kB -16 */
 #define CLDMA_TXQ_MTU		MTK_SKB_4K
 
+enum port_cfg_id {
+	PORT_CFG0,
+	PORT_CFG1,
+};
+
 struct port_proxy {
 	int			port_number;
 	unsigned int		major;
+	unsigned char		current_cfg_id;
 	unsigned int		minor_base;
 	struct t7xx_port	*ports;
-	struct t7xx_port	*ctl_port;
 	struct t7xx_port	*dedicated_ports[CLDMA_NUM][MTK_MAX_QUEUE_NUM];
 	/* port list of each RX channel, for RX dispatching */
-	struct list_head	rx_ch_ports[CCCI_MAX_CH_ID];
+	struct list_head	rx_ch_ports[CCCI_CH_ID_MASK];
 	/* port list of each queue for receiving queue status dispatching */
 	struct list_head	queue_ports[CLDMA_NUM][MTK_MAX_QUEUE_NUM];
 	struct sock		*netlink_sock;
@@ -48,17 +61,15 @@ struct port_proxy {
 };
 
 struct ctrl_msg_header {
-	u32			ctrl_msg_id;
-	u32			reserved;
-	u32			data_length;
-	u8			data[0];
+	__le32	ctrl_msg_id;
+	__le32	reserved;
+	__le32	data_length;
 };
 
 struct port_msg {
-	u32			head_pattern;
-	u32			info;
-	u32			tail_pattern;
-	u8			data[0]; /* port set info */
+	__le32	head_pattern;
+	__le32	info;
+	__le32	tail_pattern;
 };
 
 #define PORT_INFO_RSRVD		GENMASK(31, 16)
@@ -85,10 +96,12 @@ void port_proxy_set_seq_num(struct t7xx_port *port, struct ccci_header *ccci_h);
 int port_proxy_node_control(struct device *dev, struct port_msg *port_msg);
 void port_proxy_reset(struct device *dev);
 int port_proxy_broadcast_state(struct t7xx_port *port, int state);
-void port_proxy_send_msg_to_md(int ch, unsigned int msg, unsigned int resv);
+void port_proxy_send_msg_to_md(enum ccci_ch ch, unsigned int msg, unsigned int resv);
 void port_proxy_uninit(void);
 int port_proxy_init(struct mtk_modem *md);
 void port_proxy_md_status_notify(unsigned int state);
 struct t7xx_port *port_proxy_get_port(int major, int minor);
+int port_ee_disable_wwan(void);
+void switch_port_cfg(struct mtk_modem *md, enum port_cfg_id cfg_id);
 
 #endif /* __T7XX_PORT_PROXY_H__ */

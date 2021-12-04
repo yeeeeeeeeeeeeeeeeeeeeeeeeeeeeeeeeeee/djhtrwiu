@@ -2,6 +2,15 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/bitfield.h>
@@ -53,8 +62,8 @@
 
 static inline unsigned int normal_pit_bid(const struct dpmaif_normal_pit *pit_info)
 {
-	return (FIELD_GET(NORMAL_PIT_H_BID, pit_info->pit_footer) << 13) +
-		FIELD_GET(NORMAL_PIT_BUFFER_ID, pit_info->pit_header);
+	return (FIELD_GET(NORMAL_PIT_H_BID, le32_to_cpu(pit_info->pit_footer)) << 13) +
+		FIELD_GET(NORMAL_PIT_BUFFER_ID, le32_to_cpu(pit_info->pit_header));
 }
 
 static void dpmaif_set_skb_cs_type(const unsigned int cs_result, struct sk_buff *skb)
@@ -83,13 +92,12 @@ static int dpmaif_net_rx_push_thread(void *arg)
 						     !skb_queue_empty(&q->skb_queue.skb_list) ||
 						     kthread_should_stop()))
 				continue;
+
+			if (kthread_should_stop())
+				break;
 		}
 
-		if (kthread_should_stop())
-			break;
-
-		skb = ccci_skb_dequeue(hif_ctrl->mtk_dev->pools.reload_work_queue,
-				       &q->skb_queue);
+		skb = ccci_skb_dequeue(hif_ctrl->mtk_dev->pools.reload_work_queue, &q->skb_queue);
 		if (!skb)
 			continue;
 
@@ -367,6 +375,7 @@ static int dpmaifq_release_rx_pit_entry(struct dpmaif_rx_queue *rxq,
 			rxq->pit_release_rd_idx, rel_entry_num, ret);
 		return ret;
 	}
+
 	rxq->pit_release_rd_idx = new_sw_rel_idx;
 	return 0;
 }
@@ -526,12 +535,12 @@ static int dpmaif_set_rx_frag_to_skb(const struct dpmaif_rx_queue *rxq,
 	}
 
 	/* calculate data address && data len. */
-	data_bus_addr = pkt_info->data_addr_ext;
-	data_bus_addr = (data_bus_addr << 32) + pkt_info->p_data_addr;
+	data_bus_addr = le32_to_cpu(pkt_info->data_addr_ext);
+	data_bus_addr = (data_bus_addr << 32) + le32_to_cpu(pkt_info->p_data_addr);
 	data_base_addr = (unsigned long long)cur_page_info->data_bus_addr;
 	data_offset = (int)(data_bus_addr - data_base_addr);
 
-	data_len = FIELD_GET(NORMAL_PIT_DATA_LEN, pkt_info->pit_header);
+	data_len = FIELD_GET(NORMAL_PIT_DATA_LEN, le32_to_cpu(pkt_info->pit_header));
 
 	/* record to skb for user: fragment data to nr_frags */
 	skb_add_rx_frag(base_skb, skb_shinfo(base_skb)->nr_frags, page,
@@ -585,7 +594,7 @@ static inline int bat_cur_bid_check(struct dpmaif_rx_queue *rxq,
 
 static int dpmaif_check_read_pit_seq(const struct dpmaif_normal_pit *pit)
 {
-	return FIELD_GET(NORMAL_PIT_PIT_SEQ, pit->pit_footer);
+	return FIELD_GET(NORMAL_PIT_PIT_SEQ, le32_to_cpu(pit->pit_footer));
 }
 
 static int dpmaif_check_pit_seq(struct dpmaif_rx_queue *rxq,
@@ -749,9 +758,9 @@ static inline void dpmaif_rx_msg_pit(const struct dpmaif_rx_queue *rxq,
 				     const struct dpmaif_msg_pit *msg_pit,
 				     struct dpmaif_cur_rx_skb_info *rx_skb_info)
 {
-	rx_skb_info->cur_chn_idx = FIELD_GET(MSG_PIT_CHANNEL_ID, msg_pit->dword1);
-	rx_skb_info->check_sum = FIELD_GET(MSG_PIT_CHECKSUM, msg_pit->dword1);
-	rx_skb_info->pit_dp = FIELD_GET(MSG_PIT_DP, msg_pit->dword1);
+	rx_skb_info->cur_chn_idx = FIELD_GET(MSG_PIT_CHANNEL_ID, le32_to_cpu(msg_pit->dword1));
+	rx_skb_info->check_sum = FIELD_GET(MSG_PIT_CHECKSUM, le32_to_cpu(msg_pit->dword1));
+	rx_skb_info->pit_dp = FIELD_GET(MSG_PIT_DP, le32_to_cpu(msg_pit->dword1));
 }
 
 static int dpmaif_rx_set_data_to_skb(const struct dpmaif_rx_queue *rxq,
@@ -772,12 +781,12 @@ static int dpmaif_rx_set_data_to_skb(const struct dpmaif_rx_queue *rxq,
 
 	/* calculate data address && data len. */
 	/* cur pkt physical address(in a buffer bid pointed) */
-	data_bus_addr = pkt_info->data_addr_ext;
-	data_bus_addr = (data_bus_addr << 32) + pkt_info->p_data_addr;
+	data_bus_addr = le32_to_cpu(pkt_info->data_addr_ext);
+	data_bus_addr = (data_bus_addr << 32) + le32_to_cpu(pkt_info->p_data_addr);
 	data_base_addr = (unsigned long long)cur_bat_skb->data_bus_addr;
 	data_offset = (int)(data_bus_addr - data_base_addr);
 
-	data_len = FIELD_GET(NORMAL_PIT_DATA_LEN, pkt_info->pit_header);
+	data_len = FIELD_GET(NORMAL_PIT_DATA_LEN, le32_to_cpu(pkt_info->pit_header));
 	/* cur pkt data len */
 	/* record to skb for user: wapper, enqueue */
 	/* get skb which data contained pkt data */
@@ -894,14 +903,15 @@ static int dpmaif_rx_start(struct dpmaif_rx_queue *rxq, const unsigned short pit
 			return -EAGAIN;
 		}
 
-		if (FIELD_GET(NORMAL_PIT_PACKET_TYPE, pkt_info->pit_header) == DES_PT_MSG) {
+		if (FIELD_GET(NORMAL_PIT_PACKET_TYPE, le32_to_cpu(pkt_info->pit_header)) ==
+		    DES_PT_MSG) {
 			if (cur_rx_skb_info->msg_pit_received)
 				dev_err(dev, "dlq%u receive repeat msg_pit err\n", rxq->index);
 			cur_rx_skb_info->msg_pit_received = true;
 			dpmaif_rx_msg_pit(rxq, (struct dpmaif_msg_pit *)pkt_info,
 					  cur_rx_skb_info);
 		} else { /* DES_PT_PD */
-			if (FIELD_GET(NORMAL_PIT_BUFFER_TYPE, pkt_info->pit_header) !=
+			if (FIELD_GET(NORMAL_PIT_BUFFER_TYPE, le32_to_cpu(pkt_info->pit_header)) !=
 			    PKT_BUF_FRAG) {
 				/* skb->data: add to skb ptr && record ptr */
 				ret = dpmaif_get_rx_pkt(rxq, pkt_info, cur_rx_skb_info);
@@ -910,7 +920,8 @@ static int dpmaif_rx_start(struct dpmaif_rx_queue *rxq, const unsigned short pit
 				dev_err(dev,
 					"rxq%d skb_idx < 0 PIT/BAT = %d, %d; buf: %ld; %d, %d\n",
 					rxq->index, cur_pit, normal_pit_bid(pkt_info),
-					FIELD_GET(NORMAL_PIT_BUFFER_TYPE, pkt_info->pit_header),
+					FIELD_GET(NORMAL_PIT_BUFFER_TYPE,
+						  le32_to_cpu(pkt_info->pit_header)),
 					rx_cnt, pit_cnt);
 				ret = -EINVAL;
 			} else {
@@ -924,7 +935,7 @@ static int dpmaif_rx_start(struct dpmaif_rx_queue *rxq, const unsigned short pit
 				dev_err_ratelimited(dev, "rxq%d error payload\n", rxq->index);
 			}
 
-			if (!FIELD_GET(NORMAL_PIT_CONT, pkt_info->pit_header)) {
+			if (!FIELD_GET(NORMAL_PIT_CONT, le32_to_cpu(pkt_info->pit_header))) {
 				if (!cur_rx_skb_info->err_payload) {
 					dpmaif_rx_skb(rxq, cur_rx_skb_info);
 				} else if (cur_rx_skb_info->cur_skb) {
@@ -1158,8 +1169,7 @@ static void unmap_bat_skb(struct device *dev, struct dpmaif_bat_skb *bat_skb_bas
 	bat_skb = bat_skb_base + index;
 
 	if (bat_skb->skb) {
-		dma_unmap_single(dev, bat_skb->data_bus_addr, bat_skb->data_len,
-				 DMA_FROM_DEVICE);
+		dma_unmap_single(dev, bat_skb->data_bus_addr, bat_skb->data_len, DMA_FROM_DEVICE);
 		kfree_skb(bat_skb->skb);
 		bat_skb->skb = NULL;
 	}
@@ -1173,15 +1183,13 @@ static void unmap_bat_page(struct device *dev, struct dpmaif_bat_page *bat_page_
 	bat_page = bat_page_base + index;
 
 	if (bat_page->page) {
-		dma_unmap_page(dev, bat_page->data_bus_addr, bat_page->data_len,
-			       DMA_FROM_DEVICE);
+		dma_unmap_page(dev, bat_page->data_bus_addr, bat_page->data_len, DMA_FROM_DEVICE);
 		put_page(bat_page->page);
 		bat_page->page = NULL;
 	}
 }
 
-void dpmaif_bat_free(const struct dpmaif_ctrl *dpmaif_ctrl,
-		     struct dpmaif_bat_request *bat_req)
+void dpmaif_bat_free(const struct dpmaif_ctrl *dpmaif_ctrl, struct dpmaif_bat_request *bat_req)
 {
 	if (!bat_req)
 		return;
@@ -1274,27 +1282,18 @@ int dpmaif_rxq_alloc(struct dpmaif_rx_queue *queue)
 			     queue->bat_req->pkt_buf_sz, false);
 	queue->rx_thread = kthread_run(dpmaif_net_rx_push_thread,
 				       queue, "dpmaif_rx%d_push", queue->index);
-	if (IS_ERR(queue->rx_thread)) {
-		dev_err(queue->dpmaif_ctrl->dev, "failed to start rx thread\n");
-		return PTR_ERR(queue->rx_thread);
-	}
-
-	return 0;
+	return PTR_ERR_OR_ZERO(queue->rx_thread);
 }
 
 void dpmaif_rxq_free(struct dpmaif_rx_queue *queue)
 {
-	struct sk_buff *skb;
-
 	if (queue->worker)
 		destroy_workqueue(queue->worker);
 
 	if (queue->rx_thread)
 		kthread_stop(queue->rx_thread);
 
-	while ((skb = skb_dequeue(&queue->skb_queue.skb_list)))
-		kfree_skb(skb);
-
+	skb_queue_purge(&queue->skb_queue.skb_list);
 	dpmaif_rx_buf_free(queue);
 }
 
@@ -1478,7 +1477,6 @@ void dpmaif_bat_release_work_free(struct dpmaif_ctrl *dpmaif_ctrl)
  * @dpmaif_ctrl: Pointer to data path control struct dpmaif_ctrl
  *
  * Wait for all the RX work to finish executing and mark the RX queue as paused
- *
  */
 void dpmaif_suspend_rx_sw_stop(struct dpmaif_ctrl *dpmaif_ctrl)
 {

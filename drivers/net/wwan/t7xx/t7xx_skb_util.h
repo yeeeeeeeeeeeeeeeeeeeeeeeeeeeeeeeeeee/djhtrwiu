@@ -2,20 +2,32 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_SKB_UTIL_H__
 #define __T7XX_SKB_UTIL_H__
 
+#include <linux/if_ether.h>
 #include <linux/skbuff.h>
 #include <linux/workqueue.h>
 #include <linux/wwan.h>
 
+#include "t7xx_common.h"
+
 #define MTK_SKB_64K	64528		/* 63kB + CCCI header */
 #define MTK_SKB_4K	3584		/* 3.5kB */
+// #define WWAN_DEFAULT_MTU 1500
 #define MTK_SKB_2K  	2048
-#define MTK_SKB_1_5K	(1500 + 16)	/* net MTU + CCCI_H, for network packet */
-#define MTK_SKB_16	16		/* for struct ccci_header */
+#define MTK_SKB_1_5K	(ETH_DATA_LEN + CCCI_H_LEN)
+#define MTK_SKB_16	CCCI_H_LEN
 #define NET_RX_BUF	MTK_SKB_4K
 
 #define CCCI_BUF_MAGIC	0xFECDBA89
@@ -42,8 +54,8 @@ struct skb_pools {
 
 /**
  * enum data_policy - tells the request free routine how to handle the skb
- * @FREE: free the skb
- * @RECYCLE: put the skb back into our pool
+ * @MTK_SKB_POLICY_FREE: free the skb
+ * @MTK_SKB_POLICY_RECYCLE: put the skb back into our pool
  *
  * The driver request structure will always be recycled, but its skb
  * can have a different policy. The driver request can work as a wrapper

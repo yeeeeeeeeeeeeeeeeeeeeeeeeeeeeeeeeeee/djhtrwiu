@@ -2,6 +2,12 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/atomic.h>
@@ -35,7 +41,7 @@ static int ccci_tty_send_pkt(int tty_port_idx, const void *data, int len)
 		alloc_size = actual_count;
 	} else {
 		/* get skb info */
-		header_len = sizeof(struct ccci_header);
+		header_len = sizeof(*ccci_h);
 		actual_count = len > CCCI_MTU ? CCCI_MTU : len;
 		alloc_size = actual_count + header_len;
 	}
@@ -43,11 +49,11 @@ static int ccci_tty_send_pkt(int tty_port_idx, const void *data, int len)
 	skb = ccci_alloc_skb_from_pool(&port->mtk_dev->pools, alloc_size, GFS_BLOCKING);
 	if (skb) {
 		if (!(port->flags & PORT_F_RAW_DATA)) {
-			ccci_h = skb_put(skb, sizeof(struct ccci_header));
+			ccci_h = skb_put(skb, sizeof(*ccci_h));
 			ccci_h->data[0] = 0;
-			ccci_h->data[1] = actual_count + header_len;
-			ccci_h->status &= ~HDR_FLD_CHN;
-			ccci_h->status |= FIELD_PREP(HDR_FLD_CHN, port->tx_ch);
+			ccci_h->data[1] = cpu_to_le32(actual_count + header_len);
+			ccci_h->status &= cpu_to_le32(~HDR_FLD_CHN);
+			ccci_h->status |= cpu_to_le32(FIELD_PREP(HDR_FLD_CHN, port->tx_ch));
 			ccci_h->reserved = 0;
 		}
 	} else {
@@ -102,7 +108,7 @@ static int port_tty_recv_skb(struct t7xx_port *port, struct sk_buff *skb)
 	if (!(port->flags & PORT_F_RAW_DATA))
 		skb_pull(skb, sizeof(struct ccci_header));
 
-	/* send data to tty driver. */
+	/* send data to tty driver */
 	actual_recv_len = tty_ops.rx_callback(port, skb->data, skb->len);
 
 	if (actual_recv_len != skb->len) {

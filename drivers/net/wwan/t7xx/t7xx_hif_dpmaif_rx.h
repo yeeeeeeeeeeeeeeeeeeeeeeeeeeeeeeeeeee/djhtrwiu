@@ -2,6 +2,13 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_HIF_DPMA_RX_H__
@@ -20,10 +27,10 @@
 
 /* Structure of DL PIT */
 struct dpmaif_normal_pit {
-	unsigned int	pit_header;
-	unsigned int	p_data_addr;
-	unsigned int	data_addr_ext;
-	unsigned int	pit_footer;
+	__le32	pit_header;
+	__le32	p_data_addr;
+	__le32	data_addr_ext;
+	__le32	pit_footer;
 };
 
 /* pit_header fields */
@@ -43,10 +50,10 @@ struct dpmaif_normal_pit {
 #define NORMAL_PIT_PIT_SEQ	GENMASK(7, 0)
 
 struct dpmaif_msg_pit {
-	unsigned int	dword1;
-	unsigned int	dword2;
-	unsigned int	dword3;
-	unsigned int	dword4;
+	__le32	dword1;
+	__le32	dword2;
+	__le32	dword3;
+	__le32	dword4;
 };
 
 /* double word 1 */
@@ -104,7 +111,6 @@ void dpmaif_rxq_free(struct dpmaif_rx_queue *queue);
 void dpmaif_bat_release_work_free(struct dpmaif_ctrl *dpmaif_ctrl);
 int dpmaif_bat_alloc(const struct dpmaif_ctrl *dpmaif_ctrl, struct dpmaif_bat_request *bat_req,
 		     const enum bat_type buf_type);
-void dpmaif_bat_free(const struct dpmaif_ctrl *dpmaif_ctrl,
-		     struct dpmaif_bat_request *bat_req);
+void dpmaif_bat_free(const struct dpmaif_ctrl *dpmaif_ctrl, struct dpmaif_bat_request *bat_req);
 
 #endif /* __T7XX_HIF_DPMA_RX_H__ */

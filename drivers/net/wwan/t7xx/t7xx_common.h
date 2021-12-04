@@ -2,6 +2,13 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_COMMON_H__
@@ -12,9 +19,9 @@
 
 struct ccci_header {
 	/* do not assume data[1] is data length in rx */
-	u32 data[2];
-	u32 status;
-	u32 reserved;
+	__le32 data[2];
+	__le32 status;
+	__le32 reserved;
 };
 
 enum txq_type {

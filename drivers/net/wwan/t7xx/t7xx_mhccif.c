@@ -2,6 +2,12 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/completion.h>
@@ -40,7 +46,6 @@ static irqreturn_t mhccif_isr_thread(int irq, void *data)
 
 	mtk_dev = data;
 
-	/* Use 1*4 bits to avoid low power bits*/
 	iowrite32(L1_1_DISABLE_BIT(1) | L1_2_DISABLE_BIT(1),
 		  IREG_BASE(mtk_dev) + DIS_ASPM_LOWPWR_SET_0);
 
@@ -57,9 +62,7 @@ static irqreturn_t mhccif_isr_thread(int irq, void *data)
 	if (int_sts & D2H_INT_SR_ACK)
 		complete(&mtk_dev->pm_sr_ack);
 
-	/* Use the 1 bits to avoid low power bits */
 	iowrite32(L1_DISABLE_BIT(1), IREG_BASE(mtk_dev) + DIS_ASPM_LOWPWR_CLR_0);
-
 	int_sts = mhccif_read_sw_int_sts(mtk_dev);
 	if (!int_sts)
 		iowrite32(L1_1_DISABLE_BIT(1) | L1_2_DISABLE_BIT(1),

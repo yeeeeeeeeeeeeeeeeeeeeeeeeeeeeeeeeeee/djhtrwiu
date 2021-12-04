@@ -2,6 +2,13 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_PCI_H__
@@ -38,7 +45,7 @@ typedef irqreturn_t (*mtk_intr_callback)(int irq, void *param);
  * @intr_thread: array of thread_fn for request_threaded_irq
  * @callback_param: array of cookie passed back to interrupt functions
  * @mhccif_bitmask: device to host interrupt mask
- * @pdev: pci device
+ * @pdev: PCI device
  * @base_addr: memory base addresses of HW components
  * @md: modem interface
  * @md_pm_entities: list of pm entities
@@ -72,6 +79,7 @@ struct mtk_pci_dev {
 
 	struct ccmni_ctl_block	*ccmni_ctlb;
 	bool			rgu_pci_irq_en;
+	bool			hp_enable;
 	struct skb_pools	pools;
 };
 

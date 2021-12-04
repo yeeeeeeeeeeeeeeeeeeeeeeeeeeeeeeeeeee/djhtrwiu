@@ -2,6 +2,14 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/bitfield.h>
@@ -85,14 +93,14 @@ static unsigned short dpmaif_release_tx_buffer(struct dpmaif_ctrl *dpmaif_ctrl,
 
 	for (i = 0; i < release_cnt; i++) {
 		cur_drb = drb_base + cur_idx;
-		if (FIELD_GET(DRB_PD_DTYP, cur_drb->header) == DES_DTYP_PD) {
+		if (FIELD_GET(DRB_PD_DTYP, le32_to_cpu(cur_drb->header)) == DES_DTYP_PD) {
 			cur_drb_skb = drb_skb_base + cur_idx;
 			if (!(FIELD_GET(DRB_SKB_IS_MSG, cur_drb_skb->config))) {
 				dma_unmap_single(dpmaif_ctrl->dev, cur_drb_skb->bus_addr,
 						 cur_drb_skb->data_len, DMA_TO_DEVICE);
 			}
 
-			if (!FIELD_GET(DRB_PD_CONT, cur_drb->header)) {
+			if (!FIELD_GET(DRB_PD_CONT, le32_to_cpu(cur_drb->header))) {
 				if (!cur_drb_skb->skb) {
 					dev_err(dpmaif_ctrl->dev,
 						"txq%u: DRB check fail, invalid skb\n", q_num);
@@ -114,11 +122,10 @@ static unsigned short dpmaif_release_tx_buffer(struct dpmaif_ctrl *dpmaif_ctrl,
 		spin_unlock_irqrestore(&txq->tx_lock, flags);
 
 		if (atomic_inc_return(&txq->tx_budget) > txq->drb_size_cnt / 8)
-			cb->state_notify(dpmaif_ctrl->mtk_dev,
-					 DMPAIF_TXQ_STATE_IRQ, txq->index);
+			cb->state_notify(dpmaif_ctrl->mtk_dev, DMPAIF_TXQ_STATE_IRQ, txq->index);
 	}
 
-	if (FIELD_GET(DRB_PD_CONT, cur_drb->header))
+	if (FIELD_GET(DRB_PD_CONT, le32_to_cpu(cur_drb->header)))
 		dev_err(dpmaif_ctrl->dev, "txq%u: DRB not marked as the last one\n", q_num);
 
 	return i;
@@ -193,7 +200,7 @@ static void dpmaif_tx_done(struct work_struct *work)
 static void set_drb_msg(struct dpmaif_ctrl *dpmaif_ctrl,
 			unsigned char q_num, unsigned short cur_idx,
 			unsigned int pkt_len, unsigned short count_l,
-			unsigned char channel_id, __be16 network_type)
+			unsigned char channel_id)
 {
 	struct dpmaif_drb_msg *drb_base;
 	struct dpmaif_drb_msg *drb;
@@ -201,13 +208,13 @@ static void set_drb_msg(struct dpmaif_ctrl *dpmaif_ctrl,
 	drb_base = dpmaif_ctrl->txq[q_num].drb_base;
 	drb = drb_base + cur_idx;
 
-	drb->header_dw1 = FIELD_PREP(DRB_MSG_DTYP, DES_DTYP_MSG);
-	drb->header_dw1 |= FIELD_PREP(DRB_MSG_CONT, 1);
-	drb->header_dw1 |= FIELD_PREP(DRB_MSG_PACKET_LEN, pkt_len);
+	drb->header_dw1 = cpu_to_le32(FIELD_PREP(DRB_MSG_DTYP, DES_DTYP_MSG));
+	drb->header_dw1 |= cpu_to_le32(FIELD_PREP(DRB_MSG_CONT, 1));
+	drb->header_dw1 |= cpu_to_le32(FIELD_PREP(DRB_MSG_PACKET_LEN, pkt_len));
 
-	drb->header_dw2 = FIELD_PREP(DRB_MSG_COUNT_L, count_l);
-	drb->header_dw2 |= FIELD_PREP(DRB_MSG_CHANNEL_ID, channel_id);
-	drb->header_dw2 |= FIELD_PREP(DRB_MSG_L4_CHK, 1);
+	drb->header_dw2 = cpu_to_le32(FIELD_PREP(DRB_MSG_COUNT_L, count_l));
+	drb->header_dw2 |= cpu_to_le32(FIELD_PREP(DRB_MSG_CHANNEL_ID, channel_id));
+	drb->header_dw2 |= cpu_to_le32(FIELD_PREP(DRB_MSG_L4_CHK, 1));
 }
 
 static void set_drb_payload(struct dpmaif_ctrl *dpmaif_ctrl, unsigned char q_num,
@@ -220,17 +227,17 @@ static void set_drb_payload(struct dpmaif_ctrl *dpmaif_ctrl, unsigned char q_num
 	drb_base = dpmaif_ctrl->txq[q_num].drb_base;
 	drb = drb_base + cur_idx;
 
-	drb->header &= ~DRB_PD_DTYP;
-	drb->header |= FIELD_PREP(DRB_PD_DTYP, DES_DTYP_PD);
+	drb->header &= cpu_to_le32(~DRB_PD_DTYP);
+	drb->header |= cpu_to_le32(FIELD_PREP(DRB_PD_DTYP, DES_DTYP_PD));
 
-	drb->header &= ~DRB_PD_CONT;
+	drb->header &= cpu_to_le32(~DRB_PD_CONT);
 	if (!last_one)
-		drb->header |= FIELD_PREP(DRB_PD_CONT, 1);
+		drb->header |= cpu_to_le32(FIELD_PREP(DRB_PD_CONT, 1));
 
-	drb->header &= ~DRB_PD_DATA_LEN;
-	drb->header |= FIELD_PREP(DRB_PD_DATA_LEN, pkt_size);
-	drb->p_data_addr = lower_32_bits(data_addr);
-	drb->data_addr_ext = upper_32_bits(data_addr);
+	drb->header &= cpu_to_le32(~DRB_PD_DATA_LEN);
+	drb->header |= cpu_to_le32(FIELD_PREP(DRB_PD_DATA_LEN, pkt_size));
+	drb->p_data_addr = cpu_to_le32(lower_32_bits(data_addr));
+	drb->data_addr_ext = cpu_to_le32(upper_32_bits(data_addr));
 }
 
 static void record_drb_skb(struct dpmaif_ctrl *dpmaif_ctrl, unsigned char q_num,
@@ -305,7 +312,7 @@ static int dpmaif_tx_send_skb_on_tx_thread(struct dpmaif_ctrl *dpmaif_ctrl,
 
 	/* 3 send data. */
 	/* 3.1 a msg drb first, then payload DRB. */
-	set_drb_msg(dpmaif_ctrl, txq->index, cur_idx, skb->len, 0, ccci_h.data[0], skb->protocol);
+	set_drb_msg(dpmaif_ctrl, txq->index, cur_idx, skb->len, 0, le32_to_cpu(ccci_h.data[0]));
 	record_drb_skb(dpmaif_ctrl, txq->index, cur_idx, skb, 1, 0, 0, 0, 0);
 	spin_unlock_irqrestore(&txq->tx_lock, flags);
 
@@ -341,8 +348,7 @@ static int dpmaif_tx_send_skb_on_tx_thread(struct dpmaif_ctrl *dpmaif_ctrl,
 		}
 
 		spin_lock_irqsave(&txq->tx_lock, flags);
-		set_drb_payload(dpmaif_ctrl, txq->index, cur_idx, bus_addr, data_len,
-				is_last_one);
+		set_drb_payload(dpmaif_ctrl, txq->index, cur_idx, bus_addr, data_len, is_last_one);
 		record_drb_skb(dpmaif_ctrl, txq->index, cur_idx, skb, 0, is_frag,
 			       is_last_one, bus_addr, data_len);
 		spin_unlock_irqrestore(&txq->tx_lock, flags);
@@ -439,8 +445,7 @@ static int txq_burst_send_skb(struct dpmaif_tx_queue *txq)
 			spin_lock_irqsave(&txq->tx_lock, flags);
 			drb_remain_cnt = ring_buf_read_write_count(txq->drb_size_cnt,
 								   txq->drb_release_rd_idx,
-								   txq->drb_wr_idx,
-								   false);
+								   txq->drb_wr_idx, false);
 			spin_unlock_irqrestore(&txq->tx_lock, flags);
 			continue;
 		}
@@ -541,10 +546,10 @@ static int dpmaif_tx_hw_push_thread(void *arg)
 						     dpmaif_ctrl->state == DPMAIF_STATE_PWRON) ||
 						     kthread_should_stop()))
 				continue;
-		}
 
-		if (kthread_should_stop())
-			break;
+			if (kthread_should_stop())
+				break;
+		}
 
 		ret = pm_runtime_resume_and_get(dpmaif_ctrl->dev);
 		if (ret < 0 && ret != -EACCES)
@@ -565,12 +570,7 @@ int dpmaif_tx_thread_init(struct dpmaif_ctrl *dpmaif_ctrl)
 	init_waitqueue_head(&dpmaif_ctrl->tx_wq);
 	dpmaif_ctrl->tx_thread = kthread_run(dpmaif_tx_hw_push_thread,
 					     dpmaif_ctrl, "dpmaif_tx_hw_push");
-	if (IS_ERR(dpmaif_ctrl->tx_thread)) {
-		dev_err(dpmaif_ctrl->dev, "failed to start tx thread\n");
-		return PTR_ERR(dpmaif_ctrl->tx_thread);
-	}
-
-	return 0;
+	return PTR_ERR_OR_ZERO(dpmaif_ctrl->tx_thread);
 }
 
 void dpmaif_tx_thread_release(struct dpmaif_ctrl *dpmaif_ctrl)
@@ -611,10 +611,12 @@ static bool check_tx_queue_drb_available(struct dpmaif_tx_queue *txq, unsigned i
  */
 int dpmaif_tx_send_skb(struct dpmaif_ctrl *dpmaif_ctrl, enum txq_type txqt, struct sk_buff *skb)
 {
+	struct dpmaif_tx_event *event;
 	bool tx_drb_available = true;
 	struct dpmaif_tx_queue *txq;
 	struct dpmaif_callbacks *cb;
 	unsigned int send_drb_cnt;
+	unsigned long flags;
 
 	send_drb_cnt = get_drb_cnt_per_skb(skb);
 	txq = &dpmaif_ctrl->txq[txqt];
@@ -623,32 +625,28 @@ int dpmaif_tx_send_skb(struct dpmaif_ctrl *dpmaif_ctrl, enum txq_type txqt, stru
 	if (!(txq->tx_skb_stat++ % DPMAIF_SKB_TX_BURST_CNT))
 		tx_drb_available = check_tx_queue_drb_available(txq, send_drb_cnt);
 
-	if (txq->tx_submit_skb_cnt < txq->tx_list_max_len && tx_drb_available) {
-		struct dpmaif_tx_event *event;
-		unsigned long flags;
-
-		event = kmalloc(sizeof(*event), GFP_ATOMIC);
-		if (!event)
-			return -ENOMEM;
-
-		INIT_LIST_HEAD(&event->entry);
-		event->qno = txqt;
-		event->skb = skb;
-		event->drb_cnt = send_drb_cnt;
-
-		spin_lock_irqsave(&txq->tx_event_lock, flags);
-		list_add_tail(&event->entry, &txq->tx_event_queue);
-		txq->tx_submit_skb_cnt++;
-		spin_unlock_irqrestore(&txq->tx_event_lock, flags);
-		wake_up(&dpmaif_ctrl->tx_wq);
-
-		return 0;
+	if (!tx_drb_available || txq->tx_submit_skb_cnt >= txq->tx_list_max_len) {
+		cb = dpmaif_ctrl->callbacks;
+		cb->state_notify(dpmaif_ctrl->mtk_dev, DMPAIF_TXQ_STATE_FULL, txqt);
+		return -EBUSY;
 	}
 
-	cb = dpmaif_ctrl->callbacks;
-	cb->state_notify(dpmaif_ctrl->mtk_dev, DMPAIF_TXQ_STATE_FULL, txqt);
+	event = kmalloc(sizeof(*event), GFP_ATOMIC);
+	if (!event)
+		return -ENOMEM;
 
-	return -EBUSY;
+	INIT_LIST_HEAD(&event->entry);
+	event->qno = txqt;
+	event->skb = skb;
+	event->drb_cnt = send_drb_cnt;
+
+	spin_lock_irqsave(&txq->tx_event_lock, flags);
+	list_add_tail(&event->entry, &txq->tx_event_queue);
+	txq->tx_submit_skb_cnt++;
+	spin_unlock_irqrestore(&txq->tx_event_lock, flags);
+	wake_up(&dpmaif_ctrl->tx_wq);
+
+	return 0;
 }
 
 void dpmaif_irq_tx_done(struct dpmaif_ctrl *dpmaif_ctrl, unsigned int que_mask)

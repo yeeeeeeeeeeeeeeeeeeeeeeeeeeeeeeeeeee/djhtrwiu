@@ -2,10 +2,16 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/io-64-nonatomic-lo-hi.h>
-#include <linux/msi.h>
 
 #include "t7xx_pci.h"
 #include "t7xx_pcie_mac.h"
@@ -19,8 +25,8 @@
 #define PCIE_DEV_DMA_PORT_START		ATR_SRC_AXIS_0
 #define PCIE_DEV_DMA_PORT_END		ATR_SRC_AXIS_2
 #define PCIE_DEV_DMA_TABLE_NUM		0
-#define PCIE_DEV_DMA_TRSL_ADDR		0x00000000
-#define PCIE_DEV_DMA_SRC_ADDR		0x00000000
+#define PCIE_DEV_DMA_TRSL_ADDR		0
+#define PCIE_DEV_DMA_SRC_ADDR		0
 #define PCIE_DEV_DMA_TRANSPARENT	1
 #define PCIE_DEV_DMA_SIZE		0
 
@@ -92,14 +98,10 @@ static int mtk_pcie_mac_atr_cfg(struct mtk_pci_dev *mtk_dev, struct mtk_atr_conf
 			return -EINVAL;
 		}
 
-		pos = ffs(lower_32_bits(cfg->size));
-		if (!pos)
-			pos = ffs(upper_32_bits(cfg->size)) + 32;
+		pos = __ffs64(cfg->size);
 
-		/* The HW calculates the address translation space as 2^(atr_size + 1)
-		 * but we also need to consider that ffs() starts counting from 1.
-		 */
-		atr_size = pos - 2;
+		/* The HW calculates the address translation space as 2^(atr_size + 1) */
+		atr_size = pos - 1;
 	}
 
 	/* Calculate table offset */
@@ -126,7 +128,6 @@ static int mtk_pcie_mac_atr_cfg(struct mtk_pci_dev *mtk_dev, struct mtk_atr_conf
  * @mtk_dev: MTK device
  *
  * Setup ATR for ports & device.
- *
  */
 void mtk_pcie_mac_atr_init(struct mtk_pci_dev *mtk_dev)
 {
@@ -172,13 +173,13 @@ void mtk_pcie_mac_atr_init(struct mtk_pci_dev *mtk_dev)
  * @enable: enable/disable
  *
  * Enable or disable device interrupts.
- *
  */
 static void mtk_pcie_mac_enable_disable_int(struct mtk_pci_dev *mtk_dev, bool enable)
 {
 	u32 value;
 
 	value = ioread32(IREG_BASE(mtk_dev) + ISTAT_HST_CTRL);
+
 	if (enable)
 		value &= ~ISTAT_HST_CTRL_DIS;
 	else
@@ -204,7 +205,6 @@ void mtk_pcie_mac_interrupts_dis(struct mtk_pci_dev *mtk_dev)
  * @clear: clear/set
  *
  * Clear or set device interrupt by type.
- *
  */
 static void mtk_pcie_mac_clear_set_int(struct mtk_pci_dev *mtk_dev,
 				       enum pcie_int int_type, bool clear)
@@ -242,7 +242,6 @@ void mtk_pcie_mac_set_int(struct mtk_pci_dev *mtk_dev, enum pcie_int int_type)
  * @int_type: interrupt type
  *
  * Enable or disable device interrupts' status by type.
- *
  */
 void mtk_pcie_mac_clear_int_status(struct mtk_pci_dev *mtk_dev, enum pcie_int int_type)
 {
@@ -262,7 +261,6 @@ void mtk_pcie_mac_clear_int_status(struct mtk_pci_dev *mtk_dev, enum pcie_int in
  * @irq_count: number of MSIX IRQ vectors
  *
  * Write IRQ count to device.
- *
  */
 void mtk_pcie_mac_msix_cfg(struct mtk_pci_dev *mtk_dev, unsigned int irq_count)
 {

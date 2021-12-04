@@ -2,6 +2,14 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/kernel.h>
@@ -261,8 +269,10 @@ static int dpmaif_sw_init(struct dpmaif_ctrl *dpmaif_ctrl)
 
 	/* Init TX thread: send skb data to dpmaif HW */
 	ret = dpmaif_tx_thread_init(dpmaif_ctrl);
-	if (ret)
+	if (ret) {
+		dev_err(dpmaif_ctrl->dev, "failed to start tx thread\n");
 		goto tx_thread_err;
+	}
 
 	/* Init the RX skb pool */
 	ret = dpmaif_skb_pool_init(dpmaif_ctrl);

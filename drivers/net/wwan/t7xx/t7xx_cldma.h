@@ -2,6 +2,12 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_CLDMA_H__
@@ -12,23 +18,19 @@
 
 #define CLDMA_TXQ_NUM			8
 #define CLDMA_RXQ_NUM			8
-#define CLDMA_ALL_Q			0xff
+#define CLDMA_ALL_Q			GENMASK(7, 0)
 
-/* interrupt status bit meaning, bitmask */
-#define EMPTY_STATUS_BITMASK		0xff00
-#define TXRX_STATUS_BITMASK		0x00ff
+/* interrupt status bits */
+#define EMPTY_STATUS_BITMASK		GENMASK(15, 8)
+#define TXRX_STATUS_BITMASK		GENMASK(7, 0)
 #define EQ_STA_BIT_OFFSET		8
 #define EQ_STA_BIT(index)		(BIT((index) + EQ_STA_BIT_OFFSET) & EMPTY_STATUS_BITMASK)
 
-/* L2RISAR0 */
-#define TQ_ERR_INT_BITMASK		0x00ff0000
-#define TQ_ACTIVE_START_ERR_INT_BITMASK	0xff000000
+#define TQ_ERR_INT_BITMASK		GENMASK(23, 16)
+#define TQ_ACTIVE_START_ERR_INT_BITMASK	GENMASK(31, 24)
 
-#define RQ_ERR_INT_BITMASK		0x00ff0000
-#define RQ_ACTIVE_START_ERR_INT_BITMASK	0xff000000
-
-/* HW address @sAP view for reference */
-#define RIGHT_CLDMA_OFFSET		0x1000
+#define RQ_ERR_INT_BITMASK		GENMASK(23, 16)
+#define RQ_ACTIVE_START_ERR_INT_BITMASK	GENMASK(31, 24)
 
 #define CLDMA0_AO_BASE			0x10049000
 #define CLDMA0_PD_BASE			0x1021d000
@@ -38,7 +40,7 @@
 #define CLDMA_R_AO_BASE			0x10023000
 #define CLDMA_R_PD_BASE			0x1023d000
 
-/* CLDMA IN(TX) PD */
+/* CLDMA TX */
 #define REG_CLDMA_UL_START_ADDRL_0	0x0004
 #define REG_CLDMA_UL_START_ADDRH_0	0x0008
 #define REG_CLDMA_UL_CURRENT_ADDRL_0	0x0044
@@ -57,14 +59,13 @@
 #define REG_CLDMA_UL_MEM		0x009c
 #define UL_MEM_CHECK_DIS		BIT(0)
 
-/* CLDMA OUT(RX) PD */
+/* CLDMA RX */
 #define REG_CLDMA_DL_START_CMD		0x05bc
 #define REG_CLDMA_DL_RESUME_CMD		0x05c0
 #define REG_CLDMA_DL_STOP_CMD		0x05c4
 #define REG_CLDMA_DL_MEM		0x0508
 #define DL_MEM_CHECK_DIS		BIT(0)
 
-/* CLDMA OUT(RX) AO */
 #define REG_CLDMA_DL_CFG		0x0404
 #define DL_CFG_UP_HW_LAST		BIT(2)
 #define DL_CFG_BIT_MODE_36		BIT(10)
@@ -78,7 +79,7 @@
 #define REG_CLDMA_DL_CURRENT_ADDRH_0	0x04bc
 #define REG_CLDMA_DL_STATUS		0x04f8
 
-/* CLDMA MISC PD */
+/* CLDMA MISC */
 #define REG_CLDMA_L2TISAR0		0x0810
 #define REG_CLDMA_L2TISAR1		0x0814
 #define REG_CLDMA_L2TIMR0		0x0818
@@ -98,7 +99,7 @@
 #define CLDMA_L2TISAR0_ALL_INT_MASK	GENMASK(15, 0)
 #define CLDMA_L2RISAR0_ALL_INT_MASK	GENMASK(15, 0)
 
-/* CLDMA MISC AO */
+/* CLDMA MISC */
 #define REG_CLDMA_L2RIMR0		0x0858
 #define REG_CLDMA_L2RIMR1		0x085c
 #define REG_CLDMA_L2RIMCR0		0x0860
@@ -120,10 +121,10 @@
 #define RST4_CLDMA1_SW_RST_CLR		BIT(20)
 
 #define REG_INFRA_RST2_SET		0x0140
-#define RST2_CLDMA1_AO_SW_RST_SET	BIT(18)
+#define RST2_PMIC_SW_RST_SET		BIT(18)
 
 #define REG_INFRA_RST2_CLR		0x0144
-#define RST2_CLDMA1_AO_SW_RST_CLR	BIT(18)
+#define RST2_PMIC_SW_RST_CLR		BIT(18)
 
 enum hw_mode {
 	MODE_BIT_32,
@@ -141,8 +142,8 @@ struct cldma_hw_info {
 
 void cldma_hw_mask_txrxirq(struct cldma_hw_info *hw_info, unsigned char qno, bool is_rx);
 void cldma_hw_mask_eqirq(struct cldma_hw_info *hw_info, unsigned char qno, bool is_rx);
-void cldma_hw_dismask_txrxirq(struct cldma_hw_info *hw_info, unsigned char qno, bool is_rx);
-void cldma_hw_dismask_eqirq(struct cldma_hw_info *hw_info, unsigned char qno, bool is_rx);
+void cldma_hw_unmask_txrxirq(struct cldma_hw_info *hw_info, unsigned char qno, bool is_rx);
+void cldma_hw_unmask_eqirq(struct cldma_hw_info *hw_info, unsigned char qno, bool is_rx);
 unsigned int cldma_hw_queue_status(struct cldma_hw_info *hw_info, unsigned char qno, bool is_rx);
 void cldma_hw_init(struct cldma_hw_info *hw_info);
 void cldma_hw_resume_queue(struct cldma_hw_info *hw_info, unsigned char qno, bool is_rx);

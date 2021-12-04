@@ -2,6 +2,13 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/bitfield.h>
@@ -19,6 +26,8 @@
 #include "t7xx_pcie_mac.h"
 #include "t7xx_port.h"
 #include "t7xx_port_proxy.h"
+#include "t7xx_pci_rescan.h"
+#include "t7xx_netdev.h"
 
 #define FSM_DRM_DISABLE_DELAY_MS 200
 #define FSM_EX_REASON GENMASK(23, 16)
@@ -50,8 +59,7 @@ void fsm_notifier_unregister(struct fsm_notifier_block *notifier)
 
 	ctl = ccci_fsm_entry;
 	spin_lock_irqsave(&ctl->notifier_lock, flags);
-	list_for_each_entry_safe(notifier_cur, notifier_next,
-				 &ctl->notifier_list, entry) {
+	list_for_each_entry_safe(notifier_cur, notifier_next, &ctl->notifier_list, entry) {
 		if (notifier_cur == notifier)
 			list_del(&notifier->entry);
 	}
@@ -153,7 +161,8 @@ static void fsm_routine_exception(struct ccci_fsm_ctl *ctl, struct ccci_fsm_comm
 	int cnt;
 
 	dev = &ctl->md->mtk_dev->pdev->dev;
-	dev_err(dev, "exception %d, from %ps\n", reason, __builtin_return_address(0));
+	dev_err(dev, "exception %d, from %ps current state = %d\n",
+		reason, __builtin_return_address(0), ctl->curr_state);
 	/* state sanity check */
 	if (ctl->curr_state != CCCI_FSM_READY && ctl->curr_state != CCCI_FSM_STARTING) {
 		if (cmd)
@@ -171,6 +180,7 @@ static void fsm_routine_exception(struct ccci_fsm_ctl *ctl, struct ccci_fsm_comm
 		break;
 
 	case EXCEPTION_EVENT:
+		port_ee_disable_wwan();
 		fsm_broadcast_state(ctl, MD_STATE_EXCEPTION);
 		mtk_pci_pm_exp_detected(ctl->md->mtk_dev);
 		mtk_md_exception_handshake(ctl->md);
@@ -322,6 +332,7 @@ static inline void brom_stage_event_handling(struct ccci_fsm_ctl *ctl,
 			dl_port->ops->disable_chl(dl_port);
 		else
 			dev_err(dev, "can't found DL port\n");
+		start_brom_event_start_timer(ctl);
 		break;
 	case BROM_EVENT_JUMP_DA:
 		dev_info(dev, "jump DA and wait reset signal\n");
@@ -349,6 +360,13 @@ static inline void brom_stage_event_handling(struct ccci_fsm_ctl *ctl,
 		start_brom_event_start_timer(ctl);
 		break;
 	case BROM_EVENT_RESET:
+		dev_info(dev, "BROM event reset received !\n");
+		if (unlikely(!ctl->md)) {
+			pr_err("ccci_modem is null");
+			return;
+		}
+		host_event_notify(ctl->md, 1);
+		mtk_queue_rescan_work(ctl->md->mtk_dev->pdev);
 		break;
 	default:
 		dev_err(dev, "Brom Event region content error\n");
@@ -356,6 +374,42 @@ static inline void brom_stage_event_handling(struct ccci_fsm_ctl *ctl,
 	}
 }
 
+static inline void lk_stage_event_handling(struct ccci_fsm_ctl *ctl,
+        unsigned int dummy_reg)
+{
+        unsigned char lk_event;
+        struct t7xx_port *pd_port = NULL;
+
+        /*get lk event id*/
+        lk_event = (dummy_reg & LK_EVENT_MASK)>>8;
+        switch (lk_event) {
+        case LK_EVENT_NORMAL:
+                pr_info("Device enter next stage from LK stage/n");
+                break;
+        case LK_EVENT_CREATE_PD_PORT:
+                //md = ctl->md;
+                //dump_status_before_mrdump(md->mtk_dev);
+                cldma_hif_hw_init(ID_CLDMA0);
+                cldma_stop(ID_CLDMA0);
+		cldma_switch_cfg(ID_CLDMA0, HIF_CFG2);
+                //switch_port_cfg(ctl->md_id, PORT_CFG1);
+                pd_port = port_get_by_name("ttyDUMP");
+
+                if (pd_port != NULL) {
+			pr_info("creating the ttyDUMP port... \n");
+                        pd_port->ops->enable_chl(pd_port);
+		} else
+                        pr_err("can't find PD port/n");
+                cldma_start(ID_CLDMA0);
+                break;
+        case LK_EVENT_RESET:
+                /*send r&r event to r&r thread*/
+                break;
+        default:
+                pr_err("Brom Event region content error\n");
+                break;
+        }
+}
 
 static void fsm_stopped_handler(struct ccci_fsm_ctl *ctl)
 {
@@ -398,6 +452,7 @@ static void fsm_routine_stopping(struct ccci_fsm_ctl *ctl, struct ccci_fsm_comma
 	fsm_broadcast_state(ctl, MD_STATE_WAITING_TO_STOP);
 	/* stop HW */
 	cldma_stop(ID_CLDMA1);
+	cldma_stop(ID_CLDMA0);
 
 	mtk_dev = ctl->md->mtk_dev;
 	if (!atomic_read(&ctl->md->rgu_irq_asserted)) {
@@ -431,18 +486,21 @@ static void fsm_routine_starting(struct ccci_fsm_ctl *ctl)
 {
 	struct mtk_modem *md;
 	struct device *dev;
+	int ret;
 
 	ctl->last_state = ctl->curr_state;
 	ctl->curr_state = CCCI_FSM_STARTING;
 
-	fsm_broadcast_state(ctl, MD_STATE_WAITING_FOR_HS1);
 	md = ctl->md;
+	switch_port_cfg(md, PORT_CFG0);
+	fsm_broadcast_state(ctl, MD_STATE_WAITING_FOR_HS1);
 	dev = &md->mtk_dev->pdev->dev;
 	mtk_md_event_notify(md, FSM_START);
 
-	wait_event_interruptible_timeout(ctl->async_hk_wq,
-					 atomic_read(&md->core_md.ready) ||
-					 atomic_read(&ctl->exp_flg), HZ * 60);
+	wait_event_interruptible_timeout(ctl->async_hk_wq, 
+					(atomic_read(&md->core_md.ready) && 
+					(atomic_read(&md->core_sap.ready))) ||
+					atomic_read(&ctl->exp_flg), HZ * 60);
 
 	if (atomic_read(&ctl->exp_flg))
 		dev_err(dev, "MD exception is captured during handshake\n");
@@ -455,6 +513,9 @@ static void fsm_routine_starting(struct ccci_fsm_ctl *ctl)
 		fsm_routine_exception(ctl, NULL, EXCEPTION_HS_TIMEOUT);
 	} else {
 		mtk_pci_pm_init_late(md->mtk_dev);
+		ret = ccmni_late_init(md->mtk_dev);
+		if (ret)
+			pr_err("ccmni late init failed.. \n");
 		fsm_routine_ready(ctl);
 	}
 }
@@ -493,6 +554,7 @@ static void fsm_routine_start(struct ccci_fsm_ctl *ctl, struct ccci_fsm_command 
 	ctl->last_state = ctl->curr_state;
 	ctl->curr_state = CCCI_FSM_PRE_START;
 	mtk_md_event_notify(md, FSM_PRE_START);
+	switch_port_cfg(md, PORT_CFG1);
 
 	if (dev_status != ctl->prev_status) {
 		device_stage = dev_status & MISC_STAGE_MASK;
@@ -505,6 +567,11 @@ static void fsm_routine_start(struct ccci_fsm_ctl *ctl, struct ccci_fsm_command 
                         brom_stage_event_handling(ctl,
                                 dev_status);
 			break;
+		case LK_STAGE:
+                        da_down_stage_flag = false;
+                        stop_brom_event_start_timer(ctl);
+                        lk_stage_event_handling(ctl, dev_status);
+                        break;
 		case LINUX_STAGE:
 			da_down_stage_flag = false;
 			stop_brom_event_start_timer(ctl);
@@ -523,6 +590,7 @@ static void fsm_routine_start(struct ccci_fsm_ctl *ctl, struct ccci_fsm_command 
 				count = 0;
 			} else {
 				msleep(100);
+				pr_info("appending the command start ..\n");
 				fsm_append_command(ctl, CCCI_COMMAND_START, 0);
 			}
 		} else {
@@ -552,6 +620,8 @@ static int fsm_main_thread(void *data)
 		cmd = list_first_entry(&ctl->command_queue, struct ccci_fsm_command, entry);
 		list_del(&cmd->entry);
 		spin_unlock_irqrestore(&ctl->command_lock, flags);
+
+		pr_info("%s called with cmd->cmd_id = %d\n", __func__, cmd->cmd_id);
 
 		switch (cmd->cmd_id) {
 		case CCCI_COMMAND_START:
@@ -590,6 +660,8 @@ int fsm_append_command(struct ccci_fsm_ctl *ctl, enum ccci_fsm_cmd_state cmd_id,
 		      (in_irq() || in_softirq() || irqs_disabled()) ? GFP_ATOMIC : GFP_KERNEL);
 	if (!cmd)
 		return -ENOMEM;
+
+	pr_info("%s called from %ps \n", __func__, __builtin_return_address(0));
 
 	INIT_LIST_HEAD(&cmd->entry);
 	init_waitqueue_head(&cmd->complete_wq);
@@ -632,8 +704,7 @@ int fsm_append_event(struct ccci_fsm_ctl *ctl, enum ccci_fsm_event_state event_i
 		return -EINVAL;
 	}
 
-	event = kmalloc(struct_size(event, data, length),
-			in_interrupt() ? GFP_ATOMIC : GFP_KERNEL);
+	event = kmalloc(sizeof(*event) + length, in_interrupt() ? GFP_ATOMIC : GFP_KERNEL);
 	if (!event)
 		return -ENOMEM;
 
@@ -641,7 +712,7 @@ int fsm_append_event(struct ccci_fsm_ctl *ctl, enum ccci_fsm_event_state event_i
 	event->event_id = event_id;
 	event->length = length;
 	if (data && length)
-		memcpy(event->data, data, flex_array_size(event, data, event->length));
+		memcpy((void *)event + sizeof(*event), data, length);
 
 	spin_lock_irqsave(&ctl->event_lock, flags);
 	list_add_tail(&event->entry, &ctl->event_queue);
@@ -715,7 +786,7 @@ void ccci_fsm_recv_md_interrupt(enum md_irq_type type)
 		atomic_set(&ctl->exp_flg, 1);
 		wake_up(&ctl->async_hk_wq);
 		fsm_append_command(ctl, CCCI_COMMAND_EXCEPTION,
-				   FIELD_PREP(FSM_EX_REASON, EXCEPTION_EE));
+				   FIELD_PREP(FSM_EX_REASON, EXCEPTION_EVENT));
 	}
 }
 
@@ -758,12 +829,7 @@ int ccci_fsm_init(struct mtk_modem *md)
 	spin_lock_init(&ctl->notifier_lock);
 
 	ctl->fsm_thread = kthread_run(fsm_main_thread, ctl, "ccci_fsm");
-	if (IS_ERR(ctl->fsm_thread)) {
-		dev_err(&md->mtk_dev->pdev->dev, "failed to start monitor thread\n");
-		return PTR_ERR(ctl->fsm_thread);
-	}
-
-	return 0;
+	return PTR_ERR_OR_ZERO(ctl->fsm_thread);
 }
 
 void ccci_fsm_uninit(void)

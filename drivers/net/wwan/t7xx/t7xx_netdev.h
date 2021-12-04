@@ -2,6 +2,13 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_NETDEV_H__
@@ -24,7 +31,6 @@
 
 /* must be less than DPMAIF_HW_MTU_SIZE (3*1024 + 8) */
 #define CCMNI_MTU_MAX		3000
-#define CCMNI_TX_QUEUE		1000
 #define CCMNI_NETDEV_WDT_TO	(1 * HZ)
 
 #define IPV4_VERSION		0x40
@@ -52,5 +58,6 @@ struct ccmni_ctl_block {
 
 int ccmni_init(struct mtk_pci_dev *mtk_dev);
 void ccmni_exit(struct mtk_pci_dev *mtk_dev);
+int ccmni_late_init(struct mtk_pci_dev *mtk_dev);
 
 #endif /* __T7XX_NETDEV_H__ */

@@ -2,6 +2,14 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/bitfield.h>
@@ -76,7 +84,6 @@ static int port_char_close(struct inode *inode, struct file *file)
 {
 	struct t7xx_port *port;
 	struct sk_buff *skb;
-	int clear_cnt = 0;
 
 	port = file->private_data;
 	/* decrease usage count, so when we ask again,
@@ -86,10 +93,8 @@ static int port_char_close(struct inode *inode, struct file *file)
 
 	/* purge RX request list */
 	spin_lock_irq(&port->rx_wq.lock);
-	while ((skb = __skb_dequeue(&port->rx_skb_list)) != NULL) {
+	while ((skb = __skb_dequeue(&port->rx_skb_list)) != NULL)
 		ccci_free_skb(&port->mtk_dev->pools, skb);
-		clear_cnt++;
-	}
 
 	spin_unlock_irq(&port->rx_wq.lock);
 	return 0;
@@ -218,20 +223,20 @@ static ssize_t port_char_write(struct file *file, const char __user *buf,
 				 */
 				ccci_h = (struct ccci_header *)skb->data;
 				if (actual_count == CCCI_H_LEN)
-					ccci_h->data[0] = CCCI_HEADER_NO_DATA;
+					ccci_h->data[0] = cpu_to_le32(CCCI_HEADER_NO_DATA);
 				else
-					ccci_h->data[1] = actual_count;
+					ccci_h->data[1] = cpu_to_le32(actual_count);
 
-				ccci_h->status &= ~HDR_FLD_CHN;
-				ccci_h->status |= FIELD_PREP(HDR_FLD_CHN, port->tx_ch);
+				ccci_h->status &= cpu_to_le32(~HDR_FLD_CHN);
+				ccci_h->status |= cpu_to_le32(FIELD_PREP(HDR_FLD_CHN, port->tx_ch));
 			}
 		} else {
 			/* ccci_header is provided by driver */
 			ccci_h = skb_put(skb, CCCI_H_LEN);
 			ccci_h->data[0] = 0;
-			ccci_h->data[1] = actual_count + CCCI_H_LEN;
-			ccci_h->status &= ~HDR_FLD_CHN;
-			ccci_h->status |= FIELD_PREP(HDR_FLD_CHN, port->tx_ch);
+			ccci_h->data[1] = cpu_to_le32(actual_count + CCCI_H_LEN);
+			ccci_h->status &= cpu_to_le32(~HDR_FLD_CHN);
+			ccci_h->status |= cpu_to_le32(FIELD_PREP(HDR_FLD_CHN, port->tx_ch));
 			ccci_h->reserved = 0;
 
 			ret = copy_from_user(skb_put(skb, actual_count),

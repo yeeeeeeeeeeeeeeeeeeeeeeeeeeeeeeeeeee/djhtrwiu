@@ -2,12 +2,18 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_MONITOR_H__
 #define __T7XX_MONITOR_H__
 
-#include <linux/sched.h>
 #include <linux/spinlock.h>
 #include <linux/types.h>
 #include <linux/wait.h>
@@ -49,7 +55,6 @@ enum ccci_fsm_cmd_state {
 
 enum ccci_ex_reason {
 	EXCEPTION_HS_TIMEOUT,
-	EXCEPTION_EE,
 	EXCEPTION_EVENT,
 };
 
@@ -109,7 +114,6 @@ struct ccci_fsm_event {
 	struct list_head entry;
 	enum ccci_fsm_event_state event_id;
 	unsigned int length;
-	unsigned char data[];
 };
 
 struct ccci_fsm_command {

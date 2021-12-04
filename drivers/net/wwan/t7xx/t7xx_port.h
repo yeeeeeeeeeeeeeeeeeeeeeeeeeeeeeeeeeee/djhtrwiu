@@ -2,6 +2,14 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+ *               Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
  */
 
 #ifndef __T7XX_PORT_H__
@@ -29,8 +37,8 @@
 #define PORT_F_TX_ACK_FULLED	BIT(8)
 #define PORT_F_RAW_DATA		BIT(9)
 
-#define CCCI_MAX_CH_ID		0xff /* RX channel ID should NOT be >= this!! */
-#define CCCI_CH_ID_MASK		0xff
+#define CCCI_CH_ID_MASK		GENMASK(7, 0)
+#define	CCCI_INVALID_CH_ID	GENMASK(15, 0)
 
 /* Channel ID and Message ID definitions.
  * The channel number consists of peer_id(15:12) , channel_id(11:0)
@@ -54,23 +62,16 @@ enum ccci_ch {
 	/* to MD */
 	CCCI_CONTROL_RX = 0x2000,
 	CCCI_CONTROL_TX = 0x2001,
-	CCCI_SYSTEM_RX = 0x2002,
-	CCCI_SYSTEM_TX = 0x2003,
-	CCCI_UART1_RX = 0x2006,			/* META */
-	CCCI_UART1_RX_ACK = 0x2007,
+	CCCI_UART1_RX = 0x2006,		/* META */
 	CCCI_UART1_TX = 0x2008,
-	CCCI_UART1_TX_ACK = 0x2009,
-	CCCI_UART2_RX = 0x200a,			/* AT */
-	CCCI_UART2_RX_ACK = 0x200b,
+	CCCI_UART2_RX = 0x200a,		/* AT */
 	CCCI_UART2_TX = 0x200c,
-	CCCI_UART2_TX_ACK = 0x200d,
-	CCCI_MD_LOG_RX = 0x202a,		/* MD logging */
+	CCCI_MD_LOG_RX = 0x202a,	/* MD logging */
 	CCCI_MD_LOG_TX = 0x202b,
-	CCCI_LB_IT_RX = 0x203e,			/* loop back test */
+	CCCI_LB_IT_RX = 0x203e,		/* loop back test */
 	CCCI_LB_IT_TX = 0x203f,
-	CCCI_STATUS_RX = 0x2043,		/* status polling */
-	CCCI_STATUS_TX = 0x2044,
-	CCCI_MIPC_RX = 0x20ce,			/* MIPC */
+	CCCI_STATUS_RX = 0x2043,	/* status polling */
+	CCCI_MIPC_RX = 0x20ce,		/* MIPC */
 	CCCI_MIPC_TX = 0x20cf,
 	CCCI_MBIM_RX = 0x20d0,
 	CCCI_MBIM_TX = 0x20d1,
@@ -90,9 +91,7 @@ enum ccci_ch {
 	CCCI_DSS6_TX = 0x20df,
 	CCCI_DSS7_RX = 0x20e0,
 	CCCI_DSS7_TX = 0x20e1,
-	CCCI_MAX_CH_NUM,
-	CCCI_MONITOR_CH_ID = GENMASK(31, 28), /* for MD init */
-	CCCI_INVALID_CH_ID = GENMASK(15, 0),
+	CCCI_MAX_CH_NUM
 };
 
 struct t7xx_port;
@@ -108,7 +107,6 @@ struct port_ops {
 typedef void (*port_skb_handler)(struct t7xx_port *port, struct sk_buff *skb);
 
 struct t7xx_port {
-	/* members used for initialization, do not change the order */
 	enum ccci_ch		tx_ch;
 	enum ccci_ch		rx_ch;
 	unsigned char		txq_index;
@@ -121,11 +119,11 @@ struct t7xx_port {
 	unsigned int		minor;
 	char			*name;
 	enum wwan_port_type	mtk_port_type;
+
+	/* members un-initialized in definition */
 	struct wwan_port	*mtk_wwan_port;
 	struct mtk_pci_dev	*mtk_dev;
 	struct device		*dev;
-
-	/* un-initialized in definition, always put them at the end */
 	short			seq_nums[2];
 	struct port_proxy	*port_proxy;
 	atomic_t		usage_cnt;

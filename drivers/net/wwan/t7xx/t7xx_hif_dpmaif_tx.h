@@ -2,6 +2,14 @@
  *
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #ifndef __T7XX_HIF_DPMA_TX_H__
@@ -15,10 +23,10 @@
 
 /* UL DRB */
 struct dpmaif_drb_pd {
-	unsigned int		header;
-	unsigned int		p_data_addr;
-	unsigned int		data_addr_ext;
-	unsigned int		reserved2;
+	__le32	header;
+	__le32	p_data_addr;
+	__le32	data_addr_ext;
+	__le32	reserved2;
 };
 
 /* header's fields */
@@ -28,10 +36,10 @@ struct dpmaif_drb_pd {
 #define DRB_PD_DTYP		GENMASK(1, 0)
 
 struct dpmaif_drb_msg {
-	unsigned int		header_dw1;
-	unsigned int		header_dw2;
-	unsigned int		reserved4;
-	unsigned int		reserved5;
+	__le32	header_dw1;
+	__le32	header_dw2;
+	__le32	reserved4;
+	__le32	reserved5;
 };
 
 /* first double word header fields */
@@ -61,8 +69,7 @@ struct dpmaif_drb_skb {
 #define DRB_SKB_IS_MSG		BIT(13)
 #define DRB_SKB_DRB_IDX		GENMASK(12, 0)
 
-int dpmaif_tx_send_skb(struct dpmaif_ctrl *dpmaif_ctrl, enum txq_type txqt,
-		       struct sk_buff *skb);
+int dpmaif_tx_send_skb(struct dpmaif_ctrl *dpmaif_ctrl, enum txq_type txqt, struct sk_buff *skb);
 void dpmaif_tx_thread_release(struct dpmaif_ctrl *dpmaif_ctrl);
 int dpmaif_tx_thread_init(struct dpmaif_ctrl *dpmaif_ctrl);
 void dpmaif_txq_free(struct dpmaif_tx_queue *txq);

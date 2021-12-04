@@ -2,12 +2,24 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+ *               Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/bitfield.h>
+#include <linux/if_ether.h>
 #include <linux/ip.h>
 #include <linux/netdevice.h>
 #include <linux/wwan.h>
+#include <net/pkt_sched.h>
 
 #include <net/ipv6.h>
 
@@ -18,8 +30,7 @@
 #define IP_MUX_SESSION_DEFAULT	0
 #define SBD_PACKET_TYPE_MASK	GENMASK(7, 4)
 
-static void ccmni_make_etherframe(struct net_device *dev, void *skb_eth_hdr,
-				  u8 *mac_addr, unsigned int packet_type)
+static void ccmni_make_etherframe(void *skb_eth_hdr, u8 *mac_addr, unsigned int packet_type)
 {
 	struct ethhdr *eth_hdr;
 
@@ -70,9 +81,7 @@ static enum txq_type get_txq_type(struct sk_buff *skb)
 static u16 ccmni_select_queue(struct net_device *dev, struct sk_buff *skb,
 			      struct net_device *sb_dev)
 {
-	struct ccmni_instance *ccmni;
-
-	ccmni = netdev_priv(dev);
+	struct ccmni_instance *ccmni = netdev_priv(dev);
 
 	if (ccmni->ctlb->capability & NIC_CAP_DATA_ACK_DVD)
 		return get_txq_type(skb);
@@ -82,9 +91,8 @@ static u16 ccmni_select_queue(struct net_device *dev, struct sk_buff *skb,
 
 static int ccmni_open(struct net_device *dev)
 {
-	struct ccmni_instance *ccmni;
+	struct ccmni_instance *ccmni = wwan_netdev_drvpriv(dev);
 
-	ccmni = wwan_netdev_drvpriv(dev);
 	netif_carrier_on(dev);
 	netif_tx_start_all_queues(dev);
 	atomic_inc(&ccmni->usage);
@@ -111,18 +119,18 @@ static int ccmni_send_packet(struct ccmni_instance *ccmni, struct sk_buff *skb, 
 	struct ccci_header *ccci_h;
 	unsigned int ccmni_idx;
 
-	skb_push(skb, sizeof(struct ccci_header));
+	skb_push(skb, sizeof(*ccci_h));
 	ccci_h = (struct ccci_header *)skb->data;
-	ccci_h->status &= ~HDR_FLD_CHN;
+	ccci_h->status &= cpu_to_le32(~HDR_FLD_CHN);
 
 	ccmni_idx = ccmni->index;
-	ccci_h->data[0] = ccmni_idx;
-	ccci_h->data[1] = skb->len;
+	ccci_h->data[0] = cpu_to_le32(ccmni_idx);
+	ccci_h->data[1] = cpu_to_le32(skb->len);
 	ccci_h->reserved = 0;
 
 	ctlb = ccmni->ctlb;
 	if (dpmaif_tx_send_skb(ctlb->hif_ctrl, txqt, skb)) {
-		skb_pull(skb, sizeof(struct ccci_header));
+		skb_pull(skb, sizeof(*ccci_h));
 		/* we will reserve header again in the next retry */
 		return NETDEV_TX_BUSY;
 	}
@@ -132,12 +140,11 @@ static int ccmni_send_packet(struct ccmni_instance *ccmni, struct sk_buff *skb, 
 
 static int ccmni_start_xmit(struct sk_buff *skb, struct net_device *dev)
 {
-	struct ccmni_instance *ccmni;
+	struct ccmni_instance *ccmni  = wwan_netdev_drvpriv(dev);
 	struct ccmni_ctl_block *ctlb;
 	enum txq_type txqt;
 	int skb_len;
 
-	ccmni = wwan_netdev_drvpriv(dev);
 	ctlb = ccmni->ctlb;
 	txqt = TXQ_NORMAL;
 	skb_len = skb->len;
@@ -177,15 +184,6 @@ static int ccmni_start_xmit(struct sk_buff *skb, struct net_device *dev)
 	return NETDEV_TX_OK;
 }
 
-static int ccmni_change_mtu(struct net_device *dev, int new_mtu)
-{
-	if (new_mtu > CCMNI_MTU_MAX)
-		return -EINVAL;
-
-	dev->mtu = new_mtu;
-	return 0;
-}
-
 static void ccmni_tx_timeout(struct net_device *dev, unsigned int __always_unused txqueue)
 {
 	struct ccmni_instance *ccmni;
@@ -201,7 +199,6 @@ static const struct net_device_ops ccmni_netdev_ops = {
 	.ndo_stop	  = ccmni_close,
 	.ndo_start_xmit   = ccmni_start_xmit,
 	.ndo_tx_timeout   = ccmni_tx_timeout,
-	.ndo_change_mtu   = ccmni_change_mtu,
 	.ndo_select_queue = ccmni_select_queue,
 };
 
@@ -239,7 +236,7 @@ static void ccmni_pre_stop(struct ccmni_ctl_block *ctlb)
 	}
 }
 
-static void ccmni_pos_stop(struct ccmni_ctl_block *ctlb)
+static void ccmni_post_stop(struct ccmni_ctl_block *ctlb)
 {
 	struct ccmni_instance *ccmni;
 	int i;
@@ -259,14 +256,12 @@ static void ccmni_wwan_setup(struct net_device *dev)
 {
 	dev->header_ops = NULL;
 	dev->hard_header_len += sizeof(struct ccci_header);
-
-	dev->mtu = 1500;
+	dev->mtu = ETH_DATA_LEN;
 	dev->max_mtu = CCMNI_MTU_MAX;
-	dev->tx_queue_len = CCMNI_TX_QUEUE;
+	dev->tx_queue_len = DEFAULT_TX_QUEUE_LEN;
 	dev->watchdog_timeo = CCMNI_NETDEV_WDT_TO;
 	/* ccmni is a pure IP device */
-	dev->flags = (IFF_POINTOPOINT | IFF_NOARP)
-		     & ~(IFF_BROADCAST | IFF_MULTICAST);
+	dev->flags = IFF_POINTOPOINT | IFF_NOARP;
 
 	/* not supporting VLAN */
 	dev->features = NETIF_F_VLAN_CHALLENGED;
@@ -282,8 +277,6 @@ static void ccmni_wwan_setup(struct net_device *dev)
 	dev->features |= NETIF_F_RXCSUM;
 	dev->hw_features |= NETIF_F_RXCSUM;
 
-	dev->addr_len = ETH_ALEN;
-
 	/* use kernel default free_netdev() function */
 	dev->needs_free_netdev = true;
 
@@ -292,7 +285,6 @@ static void ccmni_wwan_setup(struct net_device *dev)
 	dev->type = ARPHRD_PPP;
 
 	dev->netdev_ops = &ccmni_netdev_ops;
-	random_ether_addr((u8 *)dev->dev_addr);
 }
 
 static int ccmni_wwan_newlink(void *ctxt, struct net_device *dev, u32 if_id,
@@ -370,7 +362,7 @@ static int ccmni_md_state_callback(enum md_state state, void *para)
 			dev_err(ctlb->hif_ctrl->dev,
 				"dpmaif md state callback err, md_sta=%d\n", state);
 
-		ccmni_pos_stop(ctlb);
+		ccmni_post_stop(ctlb);
 		break;
 
 	case MD_STATE_WAITING_FOR_HS1:
@@ -415,7 +407,7 @@ static void ccmni_recv_skb(struct mtk_pci_dev *mtk_dev, int netif_id, struct sk_
 	dev = ccmni->dev;
 
 	pkt_type = skb->data[0] & SBD_PACKET_TYPE_MASK;
-	ccmni_make_etherframe(dev, skb->data - ETH_HLEN, dev->dev_addr, pkt_type);
+	ccmni_make_etherframe(skb->data - ETH_HLEN, dev->dev_addr, pkt_type);
 	skb_set_mac_header(skb, -ETH_HLEN);
 	skb_reset_network_header(skb);
 	skb->dev = dev;
@@ -489,7 +481,7 @@ static void ccmni_queue_state_notify(struct mtk_pci_dev *mtk_dev,
 int ccmni_init(struct mtk_pci_dev *mtk_dev)
 {
 	struct ccmni_ctl_block *ctlb;
-	int ret;
+	/*int ret; */
 
 	ctlb = devm_kzalloc(&mtk_dev->pdev->dev, sizeof(*ctlb), GFP_KERNEL);
 	if (!ctlb)
@@ -508,17 +500,34 @@ int ccmni_init(struct mtk_pci_dev *mtk_dev)
 		return -ENOMEM;
 
 	/* WWAN core will create a netdev for the default IP MUX channel */
-	ret = wwan_register_ops(&ctlb->mtk_dev->pdev->dev, &ccmni_wwan_ops, ctlb,
+	/*ret = wwan_register_ops(&ctlb->mtk_dev->pdev->dev, &ccmni_wwan_ops, ctlb,
 				IP_MUX_SESSION_DEFAULT);
 	if (ret)
 		goto error_md;
+	*/
 
 	init_md_status_notifier(ctlb);
 
 	return 0;
-
+/*
 error_md:
 	wwan_unregister_ops(&ctlb->mtk_dev->pdev->dev);
+
+	return ret;*/
+}
+
+int ccmni_late_init(struct mtk_pci_dev *mtk_dev)
+{
+	int ret;
+	struct ccmni_ctl_block *ctlb;
+
+	ctlb = mtk_dev->ccmni_ctlb;
+
+	/* WWAN core will create a netdev for the default IP MUX channel */
+	ret = wwan_register_ops(&ctlb->mtk_dev->pdev->dev, &ccmni_wwan_ops, ctlb,
+				IP_MUX_SESSION_DEFAULT);
+	if (ret)
+		dev_err(&ctlb->mtk_dev->pdev->dev, "WWAN register ops failed..\n");
 
 	return ret;
 }
@@ -528,6 +537,12 @@ void ccmni_exit(struct mtk_pci_dev *mtk_dev)
 	struct ccmni_ctl_block *ctlb;
 
 	ctlb = mtk_dev->ccmni_ctlb;
+
+	if (!mtk_dev) {
+		pr_err("The mtk_dev is NULL err\n");
+		return;
+	}
+
 	/* unregister FSM notifier */
 	fsm_notifier_unregister(&ctlb->md_status_notify);
 	wwan_unregister_ops(&ctlb->mtk_dev->pdev->dev);

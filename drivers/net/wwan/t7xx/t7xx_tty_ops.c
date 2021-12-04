@@ -2,6 +2,11 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/tty.h>
@@ -45,7 +50,7 @@ static int ccci_tty_write(struct tty_struct *tty, const unsigned char *buf, int 
 	return tty_ctlb->ccci_ops->send_pkt(tty->index, buf, count);
 }
 
-static int ccci_tty_write_room(struct tty_struct *tty)
+static unsigned int ccci_tty_write_room(struct tty_struct *tty)
 {
 	return CCCI_MTU;
 }
@@ -100,6 +105,7 @@ static int ccci_tty_port_destroy(struct t7xx_port *port)
 
 	tty_unregister_device(tty_drv, minor);
 	tty_port_destroy(pport);
+	devm_kfree(port->dev, pport);
 	tty_drv->ports[minor] = NULL;
 	return 0;
 }
@@ -111,16 +117,16 @@ static int tty_ccci_init(struct tty_ccci_ops *ccci_info, struct t7xx_port *port)
 	struct tty_ctl_block *ctlb;
 	int ret, port_nr;
 
-	ctlb = devm_kzalloc(port->dev, sizeof(*ctlb), GFP_KERNEL);
+	ctlb = kzalloc(sizeof(*ctlb), GFP_KERNEL);
 	if (!ctlb)
 		return -ENOMEM;
 
-	ctlb->ccci_ops = devm_kzalloc(port->dev, sizeof(*ctlb->ccci_ops), GFP_KERNEL);
+	ctlb->ccci_ops = kzalloc(sizeof(*ctlb->ccci_ops), GFP_KERNEL);
 	if (!ctlb->ccci_ops)
 		return -ENOMEM;
 
 	tty_ctlb = ctlb;
-	memcpy(ctlb->ccci_ops, ccci_info, sizeof(struct tty_ccci_ops));
+	memcpy(ctlb->ccci_ops, ccci_info, sizeof(*ccci_info));
 	port_nr = ctlb->ccci_ops->tty_num;
 
 	tty_drv = tty_alloc_driver(port_nr, 0);
@@ -164,7 +170,13 @@ static void tty_ccci_uninit(void)
 		tty_drv = ctlb->driver;
 		tty_unregister_driver(tty_drv);
 		tty_driver_kref_put(tty_drv);
-		tty_ctlb = NULL;
+
+		/*free memory*/
+		if (tty_ctlb->ccci_ops != NULL) {
+			kfree(tty_ctlb->ccci_ops);
+			tty_ctlb->ccci_ops = NULL;
+		}
+		kfree(tty_ctlb);
 	}
 }
 

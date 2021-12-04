@@ -2,6 +2,16 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+ *          Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/device.h>
@@ -114,20 +124,21 @@ static int mtk_port_ctrl_tx(struct wwan_port *port, struct sk_buff *skb)
 				 */
 				ccci_h = (struct ccci_header *)skb->data;
 				if (actual_count == CCCI_H_LEN)
-					ccci_h->data[0] = CCCI_HEADER_NO_DATA;
+					ccci_h->data[0] = cpu_to_le32(CCCI_HEADER_NO_DATA);
 				else
-					ccci_h->data[1] = actual_count;
+					ccci_h->data[1] = cpu_to_le32(actual_count);
 
-				ccci_h->status &= ~HDR_FLD_CHN;
-				ccci_h->status |= FIELD_PREP(HDR_FLD_CHN, port_ccci->tx_ch);
+				ccci_h->status &= cpu_to_le32(~HDR_FLD_CHN);
+				ccci_h->status |=
+					cpu_to_le32(FIELD_PREP(HDR_FLD_CHN, port_ccci->tx_ch));
 			}
 		} else {
 			/* ccci_header is provided by driver */
 			ccci_h = skb_put(skb_ccci, CCCI_H_LEN);
 			ccci_h->data[0] = 0;
-			ccci_h->data[1] = actual_count + CCCI_H_LEN;
-			ccci_h->status &= ~HDR_FLD_CHN;
-			ccci_h->status |= FIELD_PREP(HDR_FLD_CHN, port_ccci->tx_ch);
+			ccci_h->data[1] = cpu_to_le32(actual_count + CCCI_H_LEN);
+			ccci_h->status &= cpu_to_le32(~HDR_FLD_CHN);
+			ccci_h->status |= cpu_to_le32(FIELD_PREP(HDR_FLD_CHN, port_ccci->tx_ch));
 			ccci_h->reserved = 0;
 
 			memcpy(skb_put(skb_ccci, actual_count),
@@ -175,15 +186,6 @@ static int port_wwan_init(struct t7xx_port *port)
 	if (port->rx_ch == CCCI_UART2_RX)
 		port->flags |= PORT_F_RX_CH_TRAFFIC;
 
-	if (port->mtk_port_type != WWAN_PORT_UNKNOWN) {
-		port->mtk_wwan_port =
-			wwan_create_port(port->dev, port->mtk_port_type, &mtk_wwan_port_ops, port);
-		if (IS_ERR(port->mtk_wwan_port))
-			return PTR_ERR(port->mtk_wwan_port);
-	} else {
-		port->mtk_wwan_port = NULL;
-	}
-
 	return 0;
 }
 
@@ -216,6 +218,15 @@ static int port_wwan_recv_skb(struct t7xx_port *port, struct sk_buff *skb)
 
 static int port_status_update(struct t7xx_port *port)
 {
+	if (port->mtk_port_type != WWAN_PORT_UNKNOWN) {
+		port->mtk_wwan_port =
+			wwan_create_port(port->dev, port->mtk_port_type, &mtk_wwan_port_ops, port);
+		if (IS_ERR(port->mtk_wwan_port))
+			return PTR_ERR(port->mtk_wwan_port);
+	} else {
+		port->mtk_wwan_port = NULL;
+	}
+
 	if (port->flags & PORT_F_RX_CHAR_NODE) {
 		if (port->chan_enable == CCCI_CHAN_ENABLE) {
 			port->flags &= ~PORT_F_RX_ALLOW_DROP;

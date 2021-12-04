@@ -2,6 +2,16 @@
 /*
  * Copyright (c) 2021, MediaTek Inc.
  * Copyright (c) 2021, Intel Corporation.
+ *
+ * Authors: Haijun Lio <haijun.liu@mediatek.com>
+ * Contributors: Amir Hanania <amir.hanania@intel.com>
+ *               Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+ *               Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>
+ *               Chiranjeevi Rapolu <chiranjeevi.rapolu@intel.com>
+ *               Eliot Lee <eliot.lee@intel.com>
+ *               Moises Veleta <moises.veleta@intel.com>
+ *               Ricardo Martinez<ricardo.martinez@linux.intel.com>
+ *               Sreehari Kancharla <sreehari.kancharla@intel.com>
  */
 
 #include <linux/bitfield.h>
@@ -11,6 +21,7 @@
 #include <linux/skbuff.h>
 #include <linux/spinlock.h>
 #include <linux/string.h>
+#include <linux/wwan.h>
 
 #include "t7xx_hif_cldma.h"
 #include "t7xx_modem_ops.h"
@@ -18,7 +29,7 @@
 #include "t7xx_port_proxy.h"
 #include "t7xx_skb_util.h"
 
-#define MTK_DEV_NAME				"MTK_WWAN_M80"
+#define DEVICE_NAME				"MTK_WWAN_M80"
 
 #define PORT_NETLINK_MSG_MAX_PAYLOAD		32
 #define PORT_NOTIFY_PROTOCOL			NETLINK_USERSOCK
@@ -31,7 +42,6 @@
  */
 #define TTY_IPC_MINOR_BASE			100
 #define TTY_PORT_MINOR_BASE			250
-#define TTY_PORT_MINOR_INVALID			-1
 
 static struct port_proxy *port_prox;
 static struct class *dev_class;
@@ -42,54 +52,282 @@ static struct class *dev_class;
 	     i++, (p) = &(proxy)->ports[i])
 
 static struct t7xx_port md_ccci_ports[] = {
-	{CCCI_MD_LOG_TX, CCCI_MD_LOG_RX, 7, 7, 7, 7, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 2, "ttyCMdLog", WWAN_PORT_AT},
-	{CCCI_LB_IT_TX, CCCI_LB_IT_RX, 0, 0, 0xff, 0xff, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 3, "ccci_lb_it",},
-	{CCCI_MIPC_TX, CCCI_MIPC_RX, 2, 2, 0, 0, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &tty_port_ops, 1, "ttyCMIPC0",},
-	{CCCI_MBIM_TX, CCCI_MBIM_RX, 2, 2, 0, 0, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &wwan_sub_port_ops, 10, "ttyCMBIM0", WWAN_PORT_MBIM},
-	/*{CCCI_SAP_GNSS_TX, CCCI_SAP_GNSS_RX, 0, 0, 0, 0, ID_CLDMA0,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 6, "ccci_sap_gnss",},*/
-	{CCCI_SAP_GNSS_TX, CCCI_SAP_GNSS_RX, 0, 0, 0, 0, ID_CLDMA0, 
-	PORT_F_RX_CHAR_NODE, &wwan_sub_port_ops, 0, "ccci_sap_gnss", WWAN_PORT_AT},
-	{CCCI_UART2_TX, CCCI_UART2_RX, DATA_AT_CMD_Q, DATA_AT_CMD_Q, 0xff,
-	 0xff, ID_CLDMA1, PORT_F_RX_CHAR_NODE, &wwan_sub_port_ops, 0, "ttyC0", WWAN_PORT_AT},
-   	{CCCI_SAP_META_TX, CCCI_SAP_META_RX, 1, 1, 0, 0, ID_CLDMA0,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 7, "ccci_sap_meta",},
-	{CCCI_SAP_LOG_TX, CCCI_SAP_LOG_RX, 2, 2, 0, 0, ID_CLDMA0, 
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 8, "ccci_sap_log",},
-    	{CCCI_SAP_ADB_TX, CCCI_SAP_ADB_RX, 3, 3, 0, 0, ID_CLDMA0, 
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 9, "ccci_sap_adb",},
-	{CCCI_UART1_TX, CCCI_UART1_RX, 1, 1, 1, 1, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 11, "ttyCMdMeta",},
-	{CCCI_DSS0_TX, CCCI_DSS0_RX, 3, 3, 3, 3, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 13, "ttyCMBIMDSS0",},
-	{CCCI_DSS1_TX, CCCI_DSS1_RX, 3, 3, 3, 3, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 14, "ttyCMBIMDSS1",},
-	{CCCI_DSS2_TX, CCCI_DSS2_RX, 3, 3, 3, 3, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 15, "ttyCMBIMDSS2",},
-	{CCCI_DSS3_TX, CCCI_DSS3_RX, 3, 3, 3, 3, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 16, "ttyCMBIMDSS3",},
-	{CCCI_DSS4_TX, CCCI_DSS4_RX, 3, 3, 3, 3, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 17, "ttyCMBIMDSS4",},
-	{CCCI_DSS5_TX, CCCI_DSS5_RX, 3, 3, 3, 3, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 18, "ttyCMBIMDSS5",},
-	{CCCI_DSS6_TX, CCCI_DSS6_RX, 3, 3, 3, 3, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 19, "ttyCMBIMDSS6",},
-	{CCCI_DSS7_TX, CCCI_DSS7_RX, 3, 3, 3, 3, ID_CLDMA1,
-	 PORT_F_RX_CHAR_NODE, &char_port_ops, 20, "ttyCMBIMDSS7",},
-	{CCCI_CONTROL_TX, CCCI_CONTROL_RX, 0, 0, 0, 0, ID_CLDMA1,
-	 0, &ctl_port_ops, 0xff, "ccci_ctrl",},
-    	{0xFFFF, 0xFFFF, 0, 0, 0, 0, ID_CLDMA0, PORT_F_RX_CHAR_NODE|PORT_F_RAW_DATA,
-		&char_port_ops, 1, "brom_download",},
-	{CCCI_SAP_CONTROL_TX, CCCI_SAP_CONTROL_RX, 0, 0, 0, 0, ID_CLDMA0, 0,
-                &ctl_port_ops, 0xFF, "ccci_sap_ctrl",},
+	{
+		.tx_ch = CCCI_MD_LOG_TX,
+		.rx_ch = CCCI_MD_LOG_RX,
+		.txq_index = 7,
+		.rxq_index = 7,
+		.txq_exp_index = 7,
+		.rxq_exp_index = 7,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 2,
+		.name = "ttyCMdLog",
+		.mtk_port_type = WWAN_PORT_AT,
+	}, {
+		.tx_ch = CCCI_LB_IT_TX,
+		.rx_ch = CCCI_LB_IT_RX,
+		.txq_index = 0,
+		.rxq_index = 0,
+		.txq_exp_index = 0xff,
+		.rxq_exp_index = 0xff,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 3,
+		.name = "ccci_lb_it",
+	}, {
+		.tx_ch = CCCI_MIPC_TX,
+		.rx_ch = CCCI_MIPC_RX,
+		.txq_index = 2,
+		.rxq_index = 2,
+		.txq_exp_index = 0,
+		.rxq_exp_index = 0,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &tty_port_ops,
+		.minor = 1,
+		.name = "ttyCMIPC0",
+	}, {
+		.tx_ch = CCCI_SAP_GNSS_TX,
+		.rx_ch = CCCI_SAP_GNSS_RX,
+		.txq_index = 0,
+		.rxq_index = 0,
+		.txq_exp_index = 0,
+		.rxq_exp_index = 0,
+		.path_id = ID_CLDMA0,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &wwan_sub_port_ops,
+		.minor = 0,
+		.name = "ccci_sap_gnss",
+		.mtk_port_type = WWAN_PORT_AT,
+	}, {
+		.tx_ch = CCCI_UART2_TX,
+		.rx_ch = CCCI_UART2_RX,
+		.txq_index = DATA_AT_CMD_Q,
+		.rxq_index = DATA_AT_CMD_Q,
+		.txq_exp_index = 0xff,
+		.rxq_exp_index = 0xff,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &wwan_sub_port_ops,
+		.minor = 0,
+		.name = "ttyC0",
+		.mtk_port_type = WWAN_PORT_AT,
+	}, {
+		.tx_ch = CCCI_MBIM_TX,
+		.rx_ch = CCCI_MBIM_RX,
+		.txq_index = 2,
+		.rxq_index = 2,
+		.txq_exp_index = 0,
+		.rxq_exp_index = 0,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &wwan_sub_port_ops,
+		.minor = 10,
+		.name = "ttyCMBIM0",
+		.mtk_port_type = WWAN_PORT_MBIM,
+	}, {
+		.tx_ch = CCCI_SAP_META_TX,
+		.rx_ch = CCCI_SAP_META_RX,
+		.txq_index = 1,
+		.rxq_index = 1,
+		.txq_exp_index = 0,
+		.rxq_exp_index = 0,
+		.path_id = ID_CLDMA0,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 7,
+		.name = "ccci_sap_meta",
+	}, {
+		.tx_ch = CCCI_SAP_LOG_TX,
+		.rx_ch = CCCI_SAP_LOG_RX,
+		.txq_index = 2,
+		.rxq_index = 2,
+		.txq_exp_index = 0,
+		.rxq_exp_index = 0,
+		.path_id = ID_CLDMA0,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 8,
+		.name = "ccci_sap_log",
+	}, {
+		.tx_ch = CCCI_SAP_ADB_TX,
+		.rx_ch = CCCI_SAP_ADB_RX,
+		.txq_index = 3,
+		.rxq_index = 3,
+		.txq_exp_index = 0,
+		.rxq_exp_index = 0,
+		.path_id = ID_CLDMA0,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 9,
+		.name = "ccci_sap_adb",
+	}, {
+		.tx_ch = CCCI_UART1_TX,
+		.rx_ch = CCCI_UART1_RX,
+		.txq_index = 1,
+		.rxq_index = 1,
+		.txq_exp_index = 1,
+		.rxq_exp_index = 1,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 11,
+		.name = "ttyCMdMeta",
+	}, {
+		.tx_ch = CCCI_DSS0_TX,
+		.rx_ch = CCCI_DSS0_RX,
+		.txq_index = 3,
+		.rxq_index = 3,
+		.txq_exp_index = 3,
+		.rxq_exp_index = 3,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 13,
+		.name = "ttyCMBIMDSS0",
+	}, {
+		.tx_ch = CCCI_DSS1_TX,
+		.rx_ch = CCCI_DSS1_RX,
+		.txq_index = 3,
+		.rxq_index = 3,
+		.txq_exp_index = 3,
+		.rxq_exp_index = 3,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 14,
+		.name = "ttyCMBIMDSS1",
+	}, {
+		.tx_ch = CCCI_DSS2_TX,
+		.rx_ch = CCCI_DSS2_RX,
+		.txq_index = 3,
+		.rxq_index = 3,
+		.txq_exp_index = 3,
+		.rxq_exp_index = 3,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 15,
+		.name = "ttyCMBIMDSS2",
+	}, {
+		.tx_ch = CCCI_DSS3_TX,
+		.rx_ch = CCCI_DSS3_RX,
+		.txq_index = 3,
+		.rxq_index = 3,
+		.txq_exp_index = 3,
+		.rxq_exp_index = 3,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 16,
+		.name = "ttyCMBIMDSS3",
+	}, {
+		.tx_ch = CCCI_DSS4_TX,
+		.rx_ch = CCCI_DSS4_RX,
+		.txq_index = 3,
+		.rxq_index = 3,
+		.txq_exp_index = 3,
+		.rxq_exp_index = 3,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 17,
+		.name = "ttyCMBIMDSS4",
+	}, {
+		.tx_ch = CCCI_DSS5_TX,
+		.rx_ch = CCCI_DSS5_RX,
+		.txq_index = 3,
+		.rxq_index = 3,
+		.txq_exp_index = 3,
+		.rxq_exp_index = 3,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 18,
+		.name = "ttyCMBIMDSS5",
+	}, {
+		.tx_ch = CCCI_DSS6_TX,
+		.rx_ch = CCCI_DSS6_RX,
+		.txq_index = 3,
+		.rxq_index = 3,
+		.txq_exp_index = 3,
+		.rxq_exp_index = 3,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 19,
+		.name = "ttyCMBIMDSS6",
+	}, {
+		.tx_ch = CCCI_DSS7_TX,
+		.rx_ch = CCCI_DSS7_RX,
+		.txq_index = 3,
+		.rxq_index = 3,
+		.txq_exp_index = 3,
+		.rxq_exp_index = 3,
+		.path_id = ID_CLDMA1,
+		.flags = PORT_F_RX_CHAR_NODE,
+		.ops = &char_port_ops,
+		.minor = 20,
+		.name = "ttyCMBIMDSS7",
+	}, {
+		.tx_ch = CCCI_CONTROL_TX,
+		.rx_ch = CCCI_CONTROL_RX,
+		.txq_index = 0,
+		.rxq_index = 0,
+		.txq_exp_index = 0,
+		.rxq_exp_index = 0,
+		.path_id = ID_CLDMA1,
+		.flags = 0,
+		.ops = &ctl_port_ops,
+		.minor = 0xff,
+		.name = "ccci_ctrl",
+	},  {
+		.tx_ch = CCCI_SAP_CONTROL_TX,
+		.rx_ch = CCCI_SAP_CONTROL_RX,
+		.txq_index = 0,
+		.rxq_index = 0,
+		.txq_exp_index = 0,
+		.rxq_exp_index = 0,
+		.path_id = ID_CLDMA0,
+		.flags = 0,
+		.ops = &ctl_port_ops,
+		.minor = 0xff,
+		.name = "ccci_sap_ctrl",
+	},
 };
 
-static int port_netlink_send_msg(struct t7xx_port *port, int grp,
-				 const char *buf, size_t len)
+static struct t7xx_port md_ccci_early_ports[] = {
+	{
+		.tx_ch = 0xffff,
+		.rx_ch = 0xffff,
+		.txq_index = 0,
+		.rxq_index = 0,
+		.txq_exp_index = 0,
+		.rxq_exp_index = 0,
+		.path_id = ID_CLDMA0,
+		.flags = PORT_F_RX_CHAR_NODE | PORT_F_RAW_DATA,
+		.ops = &char_port_ops,
+		.minor = 1,
+		.name = "brom_download",
+	}, {
+		.tx_ch = 0xffff,
+		.rx_ch = 0xffff,
+		.txq_index = 1,
+		.rxq_index = 1,
+		.txq_exp_index = 1,
+		.rxq_exp_index = 1,
+		.path_id = ID_CLDMA0,
+		.flags = PORT_F_RX_CHAR_NODE | PORT_F_RAW_DATA,
+		.ops = &char_port_ops,
+		.minor = 21,
+		.name = "ttyDUMP",
+	}, 
+};
+
+static int port_netlink_send_msg(struct t7xx_port *port, int grp, const char *buf, size_t len)
 {
 	struct port_proxy *pprox;
 	struct sk_buff *nl_skb;
@@ -113,8 +351,7 @@ static int port_netlink_send_msg(struct t7xx_port *port, int grp,
 	memcpy(nlmsg_data(nlh), buf, len);
 
 	pprox = port->port_proxy;
-	return netlink_broadcast(pprox->netlink_sock, nl_skb,
-				 0, grp, GFP_KERNEL);
+	return netlink_broadcast(pprox->netlink_sock, nl_skb, 0, grp, GFP_KERNEL);
 }
 
 static int port_netlink_init(void)
@@ -131,13 +368,11 @@ static int port_netlink_init(void)
 
 static void port_netlink_uninit(void)
 {
-	if (port_prox->netlink_sock) {
-		netlink_kernel_release(port_prox->netlink_sock);
-		port_prox->netlink_sock = NULL;
-	}
+	netlink_kernel_release(port_prox->netlink_sock);
+	port_prox->netlink_sock = NULL;
 }
 
-static struct t7xx_port *proxy_get_port(int minor, enum ccci_ch ch)
+static struct t7xx_port *proxy_get_port_by_minor(int minor)
 {
 	struct t7xx_port *port;
 	int i;
@@ -146,10 +381,23 @@ static struct t7xx_port *proxy_get_port(int minor, enum ccci_ch ch)
 		return NULL;
 
 	for_each_proxy_port(i, port, port_prox) {
-		if (minor >= 0 && port->minor == minor)
+		if (port->minor == minor)
 			return port;
+	}
 
-		if (ch != CCCI_INVALID_CH_ID && (port->rx_ch == ch || port->tx_ch == ch))
+	return NULL;
+}
+
+static struct t7xx_port *proxy_get_port_by_ch(enum ccci_ch ch)
+{
+	struct t7xx_port *port;
+	int i;
+
+	if (!port_prox)
+		return NULL;
+
+	for_each_proxy_port(i, port, port_prox) {
+		if (port->rx_ch == ch || port->tx_ch == ch)
 			return port;
 	}
 
@@ -159,24 +407,19 @@ static struct t7xx_port *proxy_get_port(int minor, enum ccci_ch ch)
 struct t7xx_port *port_proxy_get_port(int major, int minor)
 {
 	if (port_prox && port_prox->major == major)
-		return proxy_get_port(minor, CCCI_INVALID_CH_ID);
+		return proxy_get_port_by_minor(minor);
 
 	return NULL;
-}
-
-static inline struct t7xx_port *port_get_by_ch(enum ccci_ch ch)
-{
-	return proxy_get_port(TTY_PORT_MINOR_INVALID, ch);
 }
 
 /* Sequence numbering to track for lost packets */
 void port_proxy_set_seq_num(struct t7xx_port *port, struct ccci_header *ccci_h)
 {
 	if (ccci_h && port) {
-		ccci_h->status &= ~HDR_FLD_SEQ;
-		ccci_h->status |= FIELD_PREP(HDR_FLD_SEQ, port->seq_nums[MTK_OUT]);
-		ccci_h->status &= ~HDR_FLD_AST;
-		ccci_h->status |= FIELD_PREP(HDR_FLD_AST, 1);
+		ccci_h->status &= cpu_to_le32(~HDR_FLD_SEQ);
+		ccci_h->status |= cpu_to_le32(FIELD_PREP(HDR_FLD_SEQ, port->seq_nums[MTK_OUT]));
+		ccci_h->status &= cpu_to_le32(~HDR_FLD_AST);
+		ccci_h->status |= cpu_to_le32(FIELD_PREP(HDR_FLD_AST, 1));
 	}
 }
 
@@ -184,14 +427,14 @@ static u16 port_check_rx_seq_num(struct t7xx_port *port, struct ccci_header *ccc
 {
 	u16 channel, seq_num, assert_bit;
 
-	channel = FIELD_GET(HDR_FLD_CHN, ccci_h->status);
-	seq_num = FIELD_GET(HDR_FLD_SEQ, ccci_h->status);
-	assert_bit = FIELD_GET(HDR_FLD_AST, ccci_h->status);
+	channel = FIELD_GET(HDR_FLD_CHN, le32_to_cpu(ccci_h->status));
+	seq_num = FIELD_GET(HDR_FLD_SEQ, le32_to_cpu(ccci_h->status));
+	assert_bit = FIELD_GET(HDR_FLD_AST, le32_to_cpu(ccci_h->status));
 	if (assert_bit && port->seq_nums[MTK_IN] &&
 	    ((seq_num - port->seq_nums[MTK_IN]) & CHECK_RX_SEQ_MASK) != 1) {
-		dev_err(port->dev, "channel %d seq number out-of-order %d->%d (data: %X, %X)\n",
-			channel, seq_num, port->seq_nums[MTK_IN],
-			ccci_h->data[0], ccci_h->data[1]);
+		dev_err_ratelimited(port->dev, "channel %d seq number out-of-order %d->%d (data: %X, %X)\n",
+				    channel, seq_num, port->seq_nums[MTK_IN],
+				    ccci_h->data[0], le32_to_cpu(ccci_h->data[1]));
 	}
 
 	return seq_num;
@@ -236,21 +479,21 @@ static void port_adjust_skb(struct t7xx_port *port, struct sk_buff *skb)
 	struct ccci_header *ccci_h;
 
 	ccci_h = (struct ccci_header *)skb->data;
-	if (port->flags & PORT_F_USER_HEADER) { /* header provide by user */
+	if (port->flags & PORT_F_USER_HEADER) {
 		/* CCCI_MON_CH should fall in here, as header must be
 		 * send to md_init.
 		 */
-		if (ccci_h->data[0] == CCCI_HEADER_NO_DATA) {
-			if (skb->len > sizeof(struct ccci_header)) {
+		if (le32_to_cpu(ccci_h->data[0]) == CCCI_HEADER_NO_DATA) {
+			if (skb->len > sizeof(*ccci_h)) {
 				dev_err_ratelimited(port->dev,
 						    "recv unexpected data for %s, skb->len=%d\n",
 						    port->name, skb->len);
-				skb_trim(skb, sizeof(struct ccci_header));
+				skb_trim(skb, sizeof(*ccci_h));
 			}
 		}
 	} else {
 		/* remove CCCI header */
-		skb_pull(skb, sizeof(struct ccci_header));
+		skb_pull(skb, sizeof(*ccci_h));
 	}
 }
 
@@ -277,7 +520,7 @@ int port_recv_skb(struct t7xx_port *port, struct sk_buff *skb)
 			port_adjust_skb(port, skb);
 
 		if (!(port->flags & PORT_F_RAW_DATA) &&
-		    FIELD_GET(HDR_FLD_CHN, ccci_h->status) == CCCI_STATUS_RX) {
+		    FIELD_GET(HDR_FLD_CHN, le32_to_cpu(ccci_h->status)) == CCCI_STATUS_RX) {
 			port->skb_handler(port, skb);
 		} else {
 			if (port->mtk_wwan_port)
@@ -358,14 +601,15 @@ int port_proxy_send_skb(struct t7xx_port *port, struct sk_buff *skb, bool from_p
 	ret = cldma_send_skb(port->path_id, tx_qno, skb, from_pool, true);
 	if (ret) {
 		dev_err(port->dev, "failed to send skb, error: %d\n", ret);
-	} else {
-		/* Record the port seq_num after the data is sent to HIF.
-		 * Only bits 0-14 are used, thus negating overflow.
-		 */
-		port->seq_nums[MTK_OUT]++;
+		return ret;
 	}
 
-	return ret;
+	/* Record the port seq_num after the data is sent to HIF.
+	 * Only bits 0-14 are used, thus negating overflow.
+	 */
+	port->seq_nums[MTK_OUT]++;
+
+	return 0;
 }
 
 int port_send_skb_to_md(struct t7xx_port *port, struct sk_buff *skb, bool blocking)
@@ -415,9 +659,10 @@ static void proxy_setup_channel_mapping(void)
 
 	/* setup port mapping */
 	for_each_proxy_port(i, port, port_prox) {
+		u8 ch_id = FIELD_GET(CCCI_CH_ID_MASK, port->rx_ch);
+
 		/* setup RX_CH=>port list mapping */
-		list_add_tail(&port->entry,
-			      &port_prox->rx_ch_ports[port->rx_ch & CCCI_CH_ID_MASK]);
+		list_add_tail(&port->entry, &port_prox->rx_ch_ports[ch_id]);
 		/* setup QUEUE_ID=>port list mapping */
 		list_add_tail(&port->queue_entry,
 			      &port_prox->queue_ports[port->path_id][port->rxq_index]);
@@ -425,7 +670,7 @@ static void proxy_setup_channel_mapping(void)
 }
 
 /* inject CCCI message to modem */
-void port_proxy_send_msg_to_md(int ch, unsigned int msg, unsigned int resv)
+void port_proxy_send_msg_to_md(enum ccci_ch ch, unsigned int msg, unsigned int resv)
 {
 	struct ctrl_msg_header *ctrl_msg_h;
 	struct ccci_header *ccci_h;
@@ -433,33 +678,32 @@ void port_proxy_send_msg_to_md(int ch, unsigned int msg, unsigned int resv)
 	struct sk_buff *skb;
 	int ret;
 
-	port = port_get_by_ch(ch);
+	port = proxy_get_port_by_ch(ch);
 	if (!port)
 		return;
 
-	skb = ccci_alloc_skb_from_pool(&port->mtk_dev->pools, sizeof(struct ccci_header),
-				       GFS_BLOCKING);
+	skb = ccci_alloc_skb_from_pool(&port->mtk_dev->pools, sizeof(*ccci_h), GFS_BLOCKING);
 	if (!skb)
 		return;
 
 	if (ch == CCCI_CONTROL_TX) {
 		ccci_h = (struct ccci_header *)(skb->data);
-		ccci_h->data[0] = CCCI_HEADER_NO_DATA;
-		ccci_h->data[1] = sizeof(struct ctrl_msg_header) + CCCI_H_LEN;
-		ccci_h->status &= ~HDR_FLD_CHN;
-		ccci_h->status |= FIELD_PREP(HDR_FLD_CHN, ch);
+		ccci_h->data[0] = cpu_to_le32(CCCI_HEADER_NO_DATA);
+		ccci_h->data[1] = cpu_to_le32(sizeof(*ctrl_msg_h) + CCCI_H_LEN);
+		ccci_h->status &= cpu_to_le32(~HDR_FLD_CHN);
+		ccci_h->status |= cpu_to_le32(FIELD_PREP(HDR_FLD_CHN, ch));
 		ccci_h->reserved = 0;
 		ctrl_msg_h = (struct ctrl_msg_header *)(skb->data + CCCI_H_LEN);
 		ctrl_msg_h->data_length = 0;
-		ctrl_msg_h->reserved = resv;
-		ctrl_msg_h->ctrl_msg_id = msg;
-		skb_put(skb, CCCI_H_LEN + sizeof(struct ctrl_msg_header));
+		ctrl_msg_h->reserved = cpu_to_le32(resv);
+		ctrl_msg_h->ctrl_msg_id = cpu_to_le32(msg);
+		skb_put(skb, CCCI_H_LEN + sizeof(*ctrl_msg_h));
 	} else {
-		ccci_h = skb_put(skb, sizeof(struct ccci_header));
-		ccci_h->data[0] = CCCI_HEADER_NO_DATA;
-		ccci_h->data[1] = msg;
-		ccci_h->status &= ~HDR_FLD_CHN;
-		ccci_h->status |= FIELD_PREP(HDR_FLD_CHN, ch);
+		ccci_h = skb_put(skb, sizeof(*ccci_h));
+		ccci_h->data[0] = cpu_to_le32(CCCI_HEADER_NO_DATA);
+		ccci_h->data[1] = cpu_to_le32(msg);
+		ccci_h->status &= cpu_to_le32(~HDR_FLD_CHN);
+		ccci_h->status |= cpu_to_le32(FIELD_PREP(HDR_FLD_CHN, ch));
 		ccci_h->reserved = resv;
 	}
 
@@ -514,18 +758,20 @@ static int port_proxy_dispatch_recv_skb(struct cldma_queue *queue, struct sk_buf
 	struct t7xx_port *port;
 	u16 seq_num, channel;
 	int ret = -ENETDOWN;
+	u8 ch_id;
 
 	if (!skb)
 		return -EINVAL;
 
 	ccci_h = (struct ccci_header *)skb->data;
-	channel = FIELD_GET(HDR_FLD_CHN, ccci_h->status);
+	channel = FIELD_GET(HDR_FLD_CHN, le32_to_cpu(ccci_h->status));
+	ch_id = FIELD_GET(CCCI_CH_ID_MASK, channel);
 
 	if (channel >= CCCI_MAX_CH_NUM ||
 	    ccci_fsm_get_md_state() == MD_STATE_INVALID)
-		goto err_exit;
+		goto err_free_skb;
 
-	port_list = &port_prox->rx_ch_ports[channel & CCCI_CH_ID_MASK];
+	port_list = &port_prox->rx_ch_ports[ch_id];
 	list_for_each_entry(port, port_list, entry) {
 		if (queue->hif_id != port->path_id || channel != port->rx_ch)
 			continue;
@@ -542,16 +788,14 @@ static int port_proxy_dispatch_recv_skb(struct cldma_queue *queue, struct sk_buf
 			 * successfully or drop, the sequence
 			 * num will be updated.
 			 */
-			if (ret == -ENOBUFS)
-				return ret;
-
-			port->seq_nums[MTK_IN] = seq_num;
+			if (ret != -ENOBUFS)
+				port->seq_nums[MTK_IN] = seq_num;
 		}
 
 		break;
 	}
 
-err_exit:
+err_free_skb:
 	if (ret < 0) {
 		struct skb_pools *pools;
 
@@ -587,9 +831,10 @@ void port_proxy_md_status_notify(unsigned int state)
 	if (!port_prox)
 		return;
 
-	for_each_proxy_port(i, port, port_prox)
+	for_each_proxy_port(i, port, port_prox) {
 		if (port->ops->md_state_notify)
 			port->ops->md_state_notify(port, state);
+	}
 }
 
 static int proxy_register_char_dev(void)
@@ -599,10 +844,10 @@ static int proxy_register_char_dev(void)
 
 	if (port_prox->major) {
 		dev = MKDEV(port_prox->major, port_prox->minor_base);
-		ret = register_chrdev_region(dev, TTY_IPC_MINOR_BASE, MTK_DEV_NAME);
+		ret = register_chrdev_region(dev, TTY_IPC_MINOR_BASE, DEVICE_NAME);
 	} else {
 		ret = alloc_chrdev_region(&dev, port_prox->minor_base,
-					  TTY_IPC_MINOR_BASE, MTK_DEV_NAME);
+					  TTY_IPC_MINOR_BASE, DEVICE_NAME);
 		if (ret)
 			dev_err(port_prox->dev, "failed to alloc chrdev region, ret=%d\n", ret);
 
@@ -619,10 +864,8 @@ static void proxy_init_all_ports(struct mtk_modem *md)
 
 	for_each_proxy_port(i, port, port_prox) {
 		port_struct_init(port);
-		if (port->tx_ch == CCCI_CONTROL_TX) {
-			port_prox->ctl_port = port;
+		if (port->tx_ch == CCCI_CONTROL_TX)
 			md->core_md.ctl_port = port;
-		}
 
 		if (port->tx_ch == CCCI_SAP_CONTROL_TX) {
                         md->core_sap.ctl_port = port;
@@ -652,7 +895,46 @@ static void proxy_init_all_ports(struct mtk_modem *md)
 	proxy_setup_channel_mapping();
 }
 
-static int proxy_alloc(struct mtk_modem *md)
+static int port_get_cfg(struct t7xx_port **ports, enum port_cfg_id port_cfg_id)
+{
+	int port_number = 0;
+
+	switch (port_cfg_id) {
+	case PORT_CFG0:
+		*ports = md_ccci_ports;
+		port_number = ARRAY_SIZE(md_ccci_ports);
+		break;
+	case PORT_CFG1:
+		*ports = md_ccci_early_ports;
+		port_number = ARRAY_SIZE(md_ccci_early_ports);
+		break;
+	default:
+		*ports = NULL;
+		port_number = 0;
+		break;
+	}
+	return port_number;
+}
+
+void switch_port_cfg(struct mtk_modem *md, enum port_cfg_id cfg_id)
+{
+	int i;
+	struct t7xx_port *port;
+
+	if (port_prox->current_cfg_id != cfg_id) {
+		port_prox->current_cfg_id = cfg_id;
+		for (i = 0; i < port_prox->port_number; i++) {
+			port = port_prox->ports + i;
+			if (port->ops->uninit) {
+				port->ops->uninit(port);}
+		}
+		port_prox->port_number = port_get_cfg(&port_prox->ports, cfg_id);
+		proxy_init_all_ports(md);
+	}
+}
+
+
+static int proxy_alloc(struct mtk_modem *md, enum port_cfg_id cfg_id)
 {
 	int ret;
 
@@ -665,8 +947,8 @@ static int proxy_alloc(struct mtk_modem *md)
 		return ret;
 
 	port_prox->dev = &md->mtk_dev->pdev->dev;
-	port_prox->ports = md_ccci_ports;
-	port_prox->port_number = ARRAY_SIZE(md_ccci_ports);
+	port_prox->current_cfg_id = cfg_id;
+	port_prox->port_number = port_get_cfg(&port_prox->ports, cfg_id);
 	proxy_init_all_ports(md);
 
 	return 0;
@@ -674,7 +956,7 @@ static int proxy_alloc(struct mtk_modem *md)
 
 struct t7xx_port *port_get_by_minor(int minor)
 {
-	return proxy_get_port(minor, CCCI_INVALID_CH_ID);
+	return proxy_get_port_by_minor(minor);
 }
 
 struct t7xx_port *port_get_by_name(char *port_name)
@@ -685,9 +967,10 @@ struct t7xx_port *port_get_by_name(char *port_name)
 	if (!port_prox)
 		return NULL;
 
-	for_each_proxy_port(i, port, port_prox)
+	for_each_proxy_port(i, port, port_prox) {
 		if (!strncmp(port->name, port_name, strlen(port->name)))
 			return port;
+	}
 
 	return NULL;
 }
@@ -698,7 +981,7 @@ int port_register_device(const char *name, int major, int minor)
 
 	dev = device_create(dev_class, NULL, MKDEV(major, minor), NULL, "%s", name);
 
-	return IS_ERR(dev) ? PTR_ERR(dev) : 0;
+	return PTR_ERR_OR_ZERO(dev);
 }
 
 void port_unregister_device(int major, int minor)
@@ -715,15 +998,15 @@ int port_proxy_broadcast_state(struct t7xx_port *port, int state)
 
 	switch (state) {
 	case MTK_PORT_STATE_ENABLE:
-		snprintf(msg, PORT_NETLINK_MSG_MAX_PAYLOAD, "enable %s", port->name);
+		snprintf(msg, sizeof(msg), "enable %s", port->name);
 		break;
 
 	case MTK_PORT_STATE_DISABLE:
-		snprintf(msg, PORT_NETLINK_MSG_MAX_PAYLOAD, "disable %s", port->name);
+		snprintf(msg, sizeof(msg), "disable %s", port->name);
 		break;
 
 	default:
-		snprintf(msg, PORT_NETLINK_MSG_MAX_PAYLOAD, "invalid operation");
+		snprintf(msg, sizeof(msg), "invalid operation");
 		break;
 	}
 
@@ -734,8 +1017,7 @@ int port_proxy_broadcast_state(struct t7xx_port *port, int state)
  * port_proxy_init() - init ports
  * @md: modem
  *
- * Called by CCCI modem,
- * used to create all CCCI port instances.
+ * Create all port instances.
  *
  * Return: 0 for success or error
  */
@@ -747,7 +1029,7 @@ int port_proxy_init(struct mtk_modem *md)
 	if (IS_ERR(dev_class))
 		return PTR_ERR(dev_class);
 
-	ret = proxy_alloc(md);
+	ret = proxy_alloc(md, PORT_CFG1);
 	if (ret)
 		goto err_proxy;
 
@@ -773,9 +1055,10 @@ void port_proxy_uninit(void)
 	struct t7xx_port *port;
 	int i;
 
-	for_each_proxy_port(i, port, port_prox)
+	for_each_proxy_port(i, port, port_prox) {
 		if (port->ops->uninit)
 			port->ops->uninit(port);
+	}
 
 	unregister_chrdev_region(MKDEV(port_prox->major, port_prox->minor_base),
 				 TTY_IPC_MINOR_BASE);
@@ -795,27 +1078,29 @@ void port_proxy_uninit(void)
  */
 int port_proxy_node_control(struct device *dev, struct port_msg *port_msg)
 {
+	u32 *port_info_base = (void *)port_msg + sizeof(*port_msg);
 	struct t7xx_port *port;
 	unsigned int ports, i;
 	unsigned int version;
 
-	version = FIELD_GET(PORT_MSG_VERSION, port_msg->info);
+	version = FIELD_GET(PORT_MSG_VERSION, le32_to_cpu(port_msg->info));
 	if (version != PORT_ENUM_VER ||
-	    port_msg->head_pattern != PORT_ENUM_HEAD_PATTERN ||
-	    port_msg->tail_pattern != PORT_ENUM_TAIL_PATTERN) {
+	    le32_to_cpu(port_msg->head_pattern) != PORT_ENUM_HEAD_PATTERN ||
+	    le32_to_cpu(port_msg->tail_pattern) != PORT_ENUM_TAIL_PATTERN) {
 		dev_err(dev, "port message enumeration invalid %x:%x:%x\n",
-			version, port_msg->head_pattern, port_msg->tail_pattern);
+			version, le32_to_cpu(port_msg->head_pattern),
+			le32_to_cpu(port_msg->tail_pattern));
 		return -EFAULT;
 	}
 
-	ports = FIELD_GET(PORT_MSG_PRT_CNT, port_msg->info);
+	ports = FIELD_GET(PORT_MSG_PRT_CNT, le32_to_cpu(port_msg->info));
 
 	for (i = 0; i < ports; i++) {
-		u32 *port_info = (u32 *)(port_msg->data + sizeof(*port_info) * i);
+		u32 *port_info = port_info_base + i;
 		unsigned int en_flag = FIELD_GET(PORT_INFO_ENFLG, *port_info);
 		unsigned int ch_id = FIELD_GET(PORT_INFO_CH_ID, *port_info);
 
-		port = port_get_by_ch(ch_id);
+		port = proxy_get_port_by_ch(ch_id);
 
 		if (!port) {
 			dev_warn(dev, "Port:%x not found\n", ch_id);
@@ -837,3 +1122,24 @@ int port_proxy_node_control(struct device *dev, struct port_msg *port_msg)
 
 	return 0;
 }
+
+int port_ee_disable_wwan(void)
+{
+	struct t7xx_port *port;
+	int i;
+
+	if (!port_prox) {
+		pr_notice("port_status notify: proxy not initiated\n");
+		return -EFAULT;
+	}
+
+	/* port uninit */
+	for (i = 0; i < port_prox->port_number; i++) {
+		port = port_prox->ports + i;
+		if (port && port->mtk_wwan_port)
+			wwan_port_txoff(port->mtk_wwan_port);
+	}
+
+	return 0;
+}
+
