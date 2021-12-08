@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69827a64_a5d2168d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-08T21:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63a3714e_09036fc7",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbe9576d_ed709ee4",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-11T17:38:41Z",
       "side": 1,
       "message": "pp1800_h1 comes from PP3300_A which we do model, so in theory you could make that your parent?",
+      "range": {
+        "startLine": 132,
+        "startChar": 17,
+        "endLine": 132,
+        "endChar": 26
+      },
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50ee405_d796119d",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-08T21:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbe9576d_ed709ee4",
       "range": {
         "startLine": 132,
         "startChar": 17,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c9eba3_c865737f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-08T21:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6082bb4_19ecbab7",
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "735e47d3_f40bf9cf",
@@ -115,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1ef694_df71fe8f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-08T21:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "735e47d3_f40bf9cf",
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cecf0044_e302a05c",
@@ -128,6 +212,24 @@
       "writtenOn": "2021-11-11T17:38:41Z",
       "side": 1,
       "message": "Does this need:\n\n```\nregulator-enable-ramp-delay \u003d \u003c1000\u003e;\n```\n\nSince the old regulator controlling gpio 7 did?",
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1911efc_a770ab05",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-08T21:23:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cecf0044_e302a05c",
       "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fd1038_7de56881",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-08T21:23:17Z",
+      "side": 1,
+      "message": "I guess it needs to be 2.85 although that doesn\u0027t match the name of the net.",
+      "parentUuid": "73c283ef_5bb27bd5",
+      "range": {
+        "startLine": 198,
+        "startChar": 29,
+        "endLine": 198,
+        "endChar": 36
+      },
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a700ca75_33359eec",
@@ -168,6 +294,30 @@
       "writtenOn": "2021-11-11T17:38:41Z",
       "side": 1,
       "message": "I thought that two devices couldn\u0027t claim the same pinctrl?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 27
+      },
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "099099cd_048da233",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-08T21:23:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a700ca75_33359eec",
       "range": {
         "startLine": 203,
         "startChar": 0,
