@@ -45,8 +45,15 @@
 
 #define GEN12_DMC_MAX_FW_SIZE		ICL_DMC_MAX_FW_SIZE
 
+<<<<<<< HEAD   (f720c5 BACKPORT: FROMGIT: drm/amd/display: Turn global functions in)
 #define ADLP_DMC_PATH			DMC_PATH(adlp, 2, 12)
 #define ADLP_DMC_VERSION_REQUIRED	DMC_VERSION(2, 12)
+=======
+#define GEN13_DMC_MAX_FW_SIZE		0x20000
+
+#define ADLP_DMC_PATH			DMC_PATH(adlp, 2, 14)
+#define ADLP_DMC_VERSION_REQUIRED	DMC_VERSION(2, 14)
+>>>>>>> CHANGE (265ded FROMGIT: drm/i915/dmc: Update DMC to v2.14 on ADL-P)
 MODULE_FIRMWARE(ADLP_DMC_PATH);
 
 #define ADLS_DMC_PATH			DMC_PATH(adls, 2, 01)
