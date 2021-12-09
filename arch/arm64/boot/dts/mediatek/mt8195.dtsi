@@ -3256,6 +3256,8 @@
 			clock-names = "vdo0_mutex";
 			mediatek,gce-events =
 				 <CMDQ_EVENT_VDO0_DISP_STREAM_DONE_0>;
+			mediatek,gce-client-reg =
+				 <&gce0 SUBSYS_1c01XXXX 0x6000 0x1000>;
 		};
 
 		larb0: larb@1c018000 {
@@ -3286,6 +3288,8 @@
 			compatible = "mediatek,mt8195-vdosys0";
 			reg = <0 0x1c01a000 0 0x1000>;
 			mboxes = <&gce0 0 CMDQ_THR_PRIO_4>;
+			mediatek,gce-client-reg =
+				<&gce0 SUBSYS_1c01XXXX 0xa000 0x1000>;
 			#clock-cells = <1>;
 		};
 
@@ -3333,6 +3337,7 @@
 			clocks = <&vdosys1 CLK_VDO1_DISP_MUTEX>;
 			clock-names = "vdo1_mutex";
 			mediatek,gce-events = <CMDQ_EVENT_VDO1_STREAM_DONE_ENG_0>;
+			mediatek,gce-client-reg = <&gce0 SUBSYS_1c10XXXX 0x1000 0x1000>;
 		};
 
 		larb2: larb@1c102000 {
