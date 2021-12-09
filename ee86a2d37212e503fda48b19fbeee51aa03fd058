@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ade2cf7a_85bc0211",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-09T00:28:18Z",
+      "side": 1,
+      "message": "\u003e Did you want me to split this?\n\nYes please.",
+      "parentUuid": "e12bb508_0870c145",
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63a3714e_09036fc7",
         "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
         "patchSetId": 3
@@ -289,6 +307,30 @@
       "side": 1,
       "message": "I guess it needs to be 2.85 although that doesn\u0027t match the name of the net.",
       "parentUuid": "73c283ef_5bb27bd5",
+      "range": {
+        "startLine": 198,
+        "startChar": 29,
+        "endLine": 198,
+        "endChar": 36
+      },
+      "revId": "ee86a2d37212e503fda48b19fbeee51aa03fd058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4480e0_10d0aade",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-09T00:28:18Z",
+      "side": 1,
+      "message": "That\u0027s true for a lot of Qualcomm names. It\u0027s kinda frustrating...",
+      "parentUuid": "82fd1038_7de56881",
       "range": {
         "startLine": 198,
         "startChar": 29,

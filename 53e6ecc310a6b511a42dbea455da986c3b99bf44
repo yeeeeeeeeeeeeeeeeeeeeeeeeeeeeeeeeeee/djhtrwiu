@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e1dcfa_cf2c481b",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2021-12-09T00:28:18Z",
+      "side": 1,
+      "message": "I wish we had a better answer for this, but since this isn\u0027t a very important pinctrl I think the comment is fine. Thanks for adding it.",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 5
+      },
+      "revId": "53e6ecc310a6b511a42dbea455da986c3b99bf44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
