@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "507c9f84_d78d6570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2021-12-10T17:44:56Z",
+      "side": 1,
+      "message": "This is approved by M98 owner: https://buganizer.corp.google.com/issues/202792011#comment60",
+      "revId": "acb55d78056b2bcd083f02a8707ccaabbd323f0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
