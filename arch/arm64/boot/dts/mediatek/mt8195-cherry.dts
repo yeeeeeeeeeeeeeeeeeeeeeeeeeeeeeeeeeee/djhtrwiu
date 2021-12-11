@@ -11,6 +11,7 @@
 };
 
 &subpmic_mtk_regulator {
+/*
 	mt_pmic_vmc_ldo_reg: ldo3 {
 		regulator-compatible = "LDO3";
 		regulator-name = "mt6360,ldo3";
@@ -26,6 +27,7 @@
 		regulator-max-microvolt = <3600000>;
 		regulator-allowed-modes = <0 2>;
 	};
+*/
 };
 
 &sound {

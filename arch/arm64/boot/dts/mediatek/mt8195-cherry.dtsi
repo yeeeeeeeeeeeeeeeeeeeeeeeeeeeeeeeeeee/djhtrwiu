@@ -220,6 +220,12 @@
 			reg = <0 0x50000000 0 0x2900000>;
 			no-map;
 		};
+		
+		flash_mem_reserved: flash_mem_region {
+			compatible = "shared-dma-pool";
+			reg = <0x0 0x90000000 0x0 0x600000>;
+			no-map;
+		};
 	};
 };
 
@@ -1283,7 +1289,7 @@
 	status = "okay";
 	pinctrl-names = "default";
 	pinctrl-0 = <&nor_pins_default>;
-
+	memory-region = <&flash_mem_reserved>;
 	flash@0 {
 		compatible = "jedec,spi-nor";
 		reg = <0>;
