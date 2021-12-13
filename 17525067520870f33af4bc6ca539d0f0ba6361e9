@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f45e59e_8b13b46a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2021-12-13T08:28:48Z",
+      "side": 1,
+      "message": "This CL was moved to after the VP8 encoder corruption fix, which changes a division to multiplication when calculating |mv_size|, which IMO makes more sense and is easier to track. Also visible are replacing `DIV_ROUND_UP(xxx, 16)` with `MV_XXX()`. Otherwise there are no changes.",
+      "revId": "17525067520870f33af4bc6ca539d0f0ba6361e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
