@@ -862,7 +862,12 @@ bool kgd2kfd_device_init(struct kfd_dev *kfd,
 
 	kfd_cwsr_init(kfd);
 
+<<<<<<< HEAD   (33eabe FROMGIT: drm/mediatek: Set the default value of rotation to )
 	svm_migrate_init((struct amdgpu_device *)kfd->kgd);
+=======
+	if(kgd2kfd_resume_iommu(kfd))
+		goto device_iommu_error;
+>>>>>>> BRANCH (e4f2ae Linux 5.10.85)
 
 	if (kfd_resume(kfd))
 		goto kfd_resume_error;
@@ -1009,17 +1014,21 @@ int kgd2kfd_resume(struct kfd_dev *kfd, bool run_pm)
 	return ret;
 }
 
-static int kfd_resume(struct kfd_dev *kfd)
+int kgd2kfd_resume_iommu(struct kfd_dev *kfd)
 {
 	int err = 0;
 
 	err = kfd_iommu_resume(kfd);
-	if (err) {
+	if (err)
 		dev_err(kfd_device,
 			"Failed to resume IOMMU for device %x:%x\n",
 			kfd->pdev->vendor, kfd->pdev->device);
-		return err;
-	}
+	return err;
+}
+
+static int kfd_resume(struct kfd_dev *kfd)
+{
+	int err = 0;
 
 	err = kfd->dqm->ops.start(kfd->dqm);
 	if (err) {
