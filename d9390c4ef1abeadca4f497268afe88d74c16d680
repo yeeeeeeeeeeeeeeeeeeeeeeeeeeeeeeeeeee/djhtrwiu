@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "effe2860_cad7609b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2021-12-15T02:53:46Z",
+      "side": 1,
+      "message": "Add Cq dependency, restoring +verified and +2",
+      "revId": "d9390c4ef1abeadca4f497268afe88d74c16d680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
