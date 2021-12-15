@@ -73,6 +73,7 @@ struct mdp_dev {
 	struct platform_device			*pdev;
 	struct device				*mdp_mmsys;
 	struct device				*mdp_mmsys2;
+	struct mdp_comp				mmsys;
 	struct mtk_mutex			*mdp_mutex[MDP_PIPE_MAX];
 	struct mtk_mutex			*mdp_mutex2[MDP_PIPE_MAX];
 	struct mdp_comp				*comp[MDP_MAX_COMP_COUNT];

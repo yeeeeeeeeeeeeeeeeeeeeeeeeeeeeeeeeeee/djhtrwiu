@@ -633,29 +633,41 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 	enum mdp_comp_id cur, next;
 	enum mtk_mdp_comp_id mtk_cur, mtk_next;
 	int index, ret;
+	phys_addr_t mmsys = path->mdp_dev->mmsys.reg_base;
+	u8 subsys_id = path->mdp_dev->mmsys.subsys_id;
+	const struct img_mmsys_ctrl *ctrl = &config->ctrls[count];
+	const struct img_mux *set;
 
 	/* Acquire components */
 	ret = mdp_path_subfrm_require(&subfrm, path, cmd, count);
 	if (ret)
 		return ret;
 	/* Enable mux settings */
-	for (index = 0; index < (config->num_components - 1); index++) {
-		if (is_dummy_engine(path->mdp_dev, config->components[index].type))
-			cur = config->components[index].type;
-		else
-			cur = path->comps[index].comp->id;
+	if (path->mdp_dev->mdp_data->mdp_cfg->mdp_version_8195) {
+		for (index = 0; index < (config->num_components - 1); index++) {
+			if (is_dummy_engine(path->mdp_dev, config->components[index].type))
+				cur = config->components[index].type;
+			else
+				cur = path->comps[index].comp->id;
 
-		if (is_dummy_engine(path->mdp_dev, config->components[index + 1].type))
-			next = config->components[index + 1].type;
-		else
-			next = path->comps[index + 1].comp->id;
+			if (is_dummy_engine(path->mdp_dev, config->components[index + 1].type))
+				next = config->components[index + 1].type;
+			else
+				next = path->comps[index + 1].comp->id;
 
-		mtk_cur = data->comp_data[cur].match.public_id;
-		mtk_next = data->comp_data[next].match.public_id;
-		if (data->comp_data[cur].mutex.mmsys_id != 0)
-			mtk_mmsys_mdp_connect(mmsys2_dev, cmd, mtk_cur, mtk_next);
-		else
-			mtk_mmsys_mdp_connect(mmsys_dev, cmd, mtk_cur, mtk_next);
+			mtk_cur = data->comp_data[cur].match.public_id;
+			mtk_next = data->comp_data[next].match.public_id;
+			if (data->comp_data[cur].mutex.mmsys_id != 0)
+				mtk_mmsys_mdp_connect(mmsys2_dev, cmd, mtk_cur, mtk_next);
+			else
+				mtk_mmsys_mdp_connect(mmsys_dev, cmd, mtk_cur, mtk_next);
+		}
+	} else {
+		for (index = 0; index < ctrl->num_sets; index++) {
+			set = &ctrl->sets[index];
+			MM_REG_WRITE_MASK(cmd, subsys_id, mmsys, set->reg, set->value,
+					  0xFFFFFFFF);
+		}
 	}
 
 	/* Config sub-frame information */
@@ -697,23 +709,31 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 			return ret;
 	}
 	/* Disable mux settings */
-	for (index = 0; index < (config->num_components - 1); index++) {
-		if (is_dummy_engine(path->mdp_dev, config->components[index].type))
-			cur = config->components[index].type;
-		else
-			cur = path->comps[index].comp->id;
+	if (path->mdp_dev->mdp_data->mdp_cfg->mdp_version_8195) {
+		for (index = 0; index < (config->num_components - 1); index++) {
+			if (is_dummy_engine(path->mdp_dev, config->components[index].type))
+				cur = config->components[index].type;
+			else
+				cur = path->comps[index].comp->id;
 
-		if (is_dummy_engine(path->mdp_dev, config->components[index + 1].type))
-			next = config->components[index + 1].type;
-		else
-			next = path->comps[index + 1].comp->id;
+			if (is_dummy_engine(path->mdp_dev, config->components[index + 1].type))
+				next = config->components[index + 1].type;
+			else
+				next = path->comps[index + 1].comp->id;
 
-		mtk_cur = data->comp_data[cur].match.public_id;
-		mtk_next = data->comp_data[next].match.public_id;
-		if (data->comp_data[cur].mutex.mmsys_id != 0)
-			mtk_mmsys_mdp_disconnect(mmsys2_dev, cmd, mtk_cur, mtk_next);
-		else
-			mtk_mmsys_mdp_disconnect(mmsys_dev, cmd, mtk_cur, mtk_next);
+			mtk_cur = data->comp_data[cur].match.public_id;
+			mtk_next = data->comp_data[next].match.public_id;
+			if (data->comp_data[cur].mutex.mmsys_id != 0)
+				mtk_mmsys_mdp_disconnect(mmsys2_dev, cmd, mtk_cur, mtk_next);
+			else
+				mtk_mmsys_mdp_disconnect(mmsys_dev, cmd, mtk_cur, mtk_next);
+		}
+	}else {
+		for (index = 0; index < ctrl->num_sets; index++) {
+			set = &ctrl->sets[index];
+			MM_REG_WRITE_MASK(cmd, subsys_id, mmsys, set->reg, 0,
+					  0xFFFFFFFF);
+		}
 	}
 
 	return 0;
