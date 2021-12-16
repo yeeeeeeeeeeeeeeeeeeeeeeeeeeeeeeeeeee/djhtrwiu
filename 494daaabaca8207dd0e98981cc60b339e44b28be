@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99572995_17fd46b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-16T04:48:46Z",
+      "side": 1,
+      "message": "One last thing. Do you intend to land this FROMLIST? If so, I suspect we need another bug and then will want to track the upstreaming in b/178022984 still. Putting two bugs here should do the trick, or I\u0027ll assume this can wait until upstream picks it up and it becomes FROMGIT.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "494daaabaca8207dd0e98981cc60b339e44b28be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
