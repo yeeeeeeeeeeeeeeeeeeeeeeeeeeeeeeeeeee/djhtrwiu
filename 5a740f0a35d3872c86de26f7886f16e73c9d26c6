@@ -22,6 +22,30 @@
       },
       "revId": "5a740f0a35d3872c86de26f7886f16e73c9d26c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09098fe5_fdb13c55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2021-12-16T01:12:54Z",
+      "side": 1,
+      "message": "I thought Sean\u0027s comments were enough:\n5.4 needs to populate 2 fields:\n```\n + +\t.postenable \u003d iio_triggered_buffer_postenable,\n + +\t.predisable \u003d iio_triggered_buffer_predisable,\n```\nThat are not needed ToT\n\n5.4 and 5.10 does not have iio_device_id() assessor and trigger parent device must be set.",
+      "parentUuid": "18dd6e3a_8e9a8a83",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "5a740f0a35d3872c86de26f7886f16e73c9d26c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
