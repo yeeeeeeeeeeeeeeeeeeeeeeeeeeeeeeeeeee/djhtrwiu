@@ -46,6 +46,30 @@
       },
       "revId": "5a740f0a35d3872c86de26f7886f16e73c9d26c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8cd6c6_9f20c2af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2021-12-16T01:15:46Z",
+      "side": 1,
+      "message": "Its not as easy to dig through the comments on gerrit. It\u0027s better to say something like\n\nWe don\u0027t have commit f00 \"subject line\" and backporting that isn\u0027t desired because of X\n\nnext to the conflict line.",
+      "parentUuid": "09098fe5_fdb13c55",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "5a740f0a35d3872c86de26f7886f16e73c9d26c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
