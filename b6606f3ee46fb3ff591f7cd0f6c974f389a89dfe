@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebad5d4a_71f2bf6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2021-12-17T16:38:50Z",
+      "side": 1,
+      "message": "I agree it\u0027s the right behavior, but might need to be ready to come up with what to do for anything that was relying upon it and breaks.",
+      "revId": "b6606f3ee46fb3ff591f7cd0f6c974f389a89dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

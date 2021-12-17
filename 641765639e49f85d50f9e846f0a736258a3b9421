@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd94334d_8d7c9c2d",
+        "filename": "drivers/hid/i2c-hid/i2c-hid-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1515362
+      },
+      "writtenOn": "2021-12-17T16:38:50Z",
+      "side": 0,
+      "message": "I guess the only thing to worry about is fallout from any devices that were relying upon this behavior (which would be a BIOS bug IMO).  If that happens, there might need to either be a module parameter / DMI quirks to restore this behavior or firmware changes to fix them.",
+      "revId": "641765639e49f85d50f9e846f0a736258a3b9421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
