@@ -87,6 +87,43 @@
 		status = "okay";
 	};
 
+	/* dp bridge anx7625bh regulators config */
+	pp1200_mipibrdg_dp: pp1200-mipibrdg-dp {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1200_mipibrdg_dp";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp1200_mipibrdg_dp_en>;
+
+		enable-active-high;
+		regulator-boot-on;
+
+		gpio = <&pio 36 GPIO_ACTIVE_HIGH>;
+	};
+
+	pp1800_mipibrdg_dp: pp1800-mipibrdg-dp {
+		compatible = "regulator-fixed";
+		regulator-name = "pp1800_mipibrdg_dp";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp1800_mipibrdg_dp_en>;
+
+		enable-active-high;
+		regulator-boot-on;
+
+		gpio = <&pio 39 GPIO_ACTIVE_HIGH>;
+	};
+
+	pp3300_mipibrdg_dp: pp3300-mipibrdg-dp {
+		compatible = "regulator-fixed";
+		regulator-name = "pp3300_mipibrdg_dp";
+		pinctrl-names = "default";
+		pinctrl-0 = <&pp3300_mipibrdg_dp_en>;
+
+		enable-active-high;
+		regulator-boot-on;
+
+		gpio = <&pio 38 GPIO_ACTIVE_HIGH>;
+	};
+
 	usb_p0_vbus: regulator@0 {
 		compatible = "regulator-fixed";
 		regulator-name = "vbus0";
@@ -116,6 +153,20 @@
 			compatible = "shared-dma-pool";
 			reg = <0 0x50000000 0 0x2900000>;
 			no-map;
+		};
+	};
+};
+
+&disp_dpi {
+	pinctrl-names = "sleep", "default";
+	pinctrl-0 = <&dpi_pin_default>;
+	pinctrl-1 = <&dpi_pin_func>;
+	status = "okay";
+	ports {
+		port {
+			dpi_out: endpoint {
+				remote-endpoint = <&anx7625bh_in>;
+			};
 		};
 	};
 };
@@ -163,6 +214,51 @@
 };
 
 &pio {
+	dpi_pin_default: dpi_pin_default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO103__FUNC_GPIO103>,
+				<PINMUX_GPIO104__FUNC_GPIO104>,
+				<PINMUX_GPIO105__FUNC_GPIO105>,
+				<PINMUX_GPIO106__FUNC_GPIO106>,
+				<PINMUX_GPIO107__FUNC_GPIO107>,
+				<PINMUX_GPIO108__FUNC_GPIO108>,
+				<PINMUX_GPIO109__FUNC_GPIO109>,
+				<PINMUX_GPIO110__FUNC_GPIO110>,
+				<PINMUX_GPIO111__FUNC_GPIO111>,
+				<PINMUX_GPIO112__FUNC_GPIO112>,
+				<PINMUX_GPIO113__FUNC_GPIO113>,
+				<PINMUX_GPIO114__FUNC_GPIO114>,
+				<PINMUX_GPIO101__FUNC_GPIO101>,
+				<PINMUX_GPIO100__FUNC_GPIO100>,
+				<PINMUX_GPIO102__FUNC_GPIO102>,
+				<PINMUX_GPIO99__FUNC_GPIO99>;
+				drive-strength = <MTK_DRIVE_6mA>;
+				output-low;
+		};
+	};
+
+	dpi_pin_func: dpi_pin_func {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO103__FUNC_DPI_DATA0>,
+				<PINMUX_GPIO104__FUNC_DPI_DATA1>,
+				<PINMUX_GPIO105__FUNC_DPI_DATA2>,
+				<PINMUX_GPIO106__FUNC_DPI_DATA3>,
+				<PINMUX_GPIO107__FUNC_DPI_DATA4>,
+				<PINMUX_GPIO108__FUNC_DPI_DATA5>,
+				<PINMUX_GPIO109__FUNC_DPI_DATA6>,
+				<PINMUX_GPIO110__FUNC_DPI_DATA7>,
+				<PINMUX_GPIO111__FUNC_DPI_DATA8>,
+				<PINMUX_GPIO112__FUNC_DPI_DATA9>,
+				<PINMUX_GPIO113__FUNC_DPI_DATA10>,
+				<PINMUX_GPIO114__FUNC_DPI_DATA11>,
+				<PINMUX_GPIO101__FUNC_DPI_HSYNC>,
+				<PINMUX_GPIO100__FUNC_DPI_VSYNC>,
+				<PINMUX_GPIO102__FUNC_DPI_DE>,
+				<PINMUX_GPIO99__FUNC_DPI_PCLK>;
+				drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+
 	mmc0_pins_default: mmc0default {
 		pins_clk {
 			pinmux = <PINMUX_GPIO68__FUNC_MSDC0_CLK>;
@@ -457,6 +553,42 @@
 	pp3300_mipibrdg_en: pp3300-mipibrdg-en {
 		pins1 {
 			pinmux = <PINMUX_GPIO31__FUNC_GPIO31>;
+			output-low;
+		};
+	};
+
+
+	/* dp brigde anx7625bh */
+	anx7625bh_pins: anx7625bh-pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO176__FUNC_GPIO176>,
+				 <PINMUX_GPIO177__FUNC_GPIO177>;
+			output-low;
+		};
+		pins2 {
+			pinmux = <PINMUX_GPIO5__FUNC_GPIO5>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+
+	pp1200_mipibrdg_dp_en: pp1200-mipibrdg-dp-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO36__FUNC_GPIO36>;
+			output-low;
+		};
+	};
+
+	pp1800_mipibrdg_dp_en: pp1800-mipibrdg-dp-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO39__FUNC_GPIO39>;
+			output-low;
+		};
+	};
+
+	pp3300_mipibrdg_dp_en: pp3300-mipibrdg-dp-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO38__FUNC_GPIO38>;
 			output-low;
 		};
 	};

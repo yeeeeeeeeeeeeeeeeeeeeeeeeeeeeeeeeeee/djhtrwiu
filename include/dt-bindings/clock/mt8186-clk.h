@@ -319,9 +319,11 @@
 #define CLK_MM_DISP_FAKE_ENG1		18
 #define CLK_MM_SMI_GALS			19
 #define CLK_MM_SMI_IOMMU		20
-#define CLK_MM_DSI0_DSI_CK_DOMAIN	21
-#define CLK_MM_DISP_26M			22
-#define CLK_MM_NR_CLK			23
+#define CLK_MM_DISP_RDMA1		21
+#define CLK_MM_DISP_DPI			22
+#define CLK_MM_DSI0_DSI_CK_DOMAIN	23
+#define CLK_MM_DISP_26M			24
+#define CLK_MM_NR_CLK			25
 
 /* WPESYS */
 

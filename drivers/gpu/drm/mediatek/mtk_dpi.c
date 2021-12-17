@@ -830,6 +830,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	struct resource *mem;
 	int ret;
 
+	printk("mtk_dpi_probe +");
 	dpi = devm_kzalloc(dev, sizeof(*dpi), GFP_KERNEL);
 	if (!dpi)
 		return -ENOMEM;
@@ -894,13 +895,17 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	}
 
 	dpi->irq = platform_get_irq(pdev, 0);
-	if (dpi->irq <= 0)
+	if (dpi->irq <= 0) {
+		dev_err(dev, "Failed to get irq: %d\n", dpi->irq);
 		return -EINVAL;
+	}
 
 	ret = drm_of_find_panel_or_bridge(dev->of_node, 0, 0,
 					  NULL, &dpi->next_bridge);
-	if (ret)
+	if (ret) {
+		dev_err(dev, "Failed to find panel or bridge: %d\n", ret);
 		return ret;
+	}
 
 	dev_info(dev, "Found bridge node: %pOF\n", dpi->next_bridge->of_node);
 
@@ -918,7 +923,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 		return ret;
 	}
-
+	printk("mtk_dpi_probe -");
 	return 0;
 }
 
@@ -940,6 +945,9 @@ static const struct of_device_id mtk_dpi_of_ids[] = {
 	  .data = &mt8173_conf,
 	},
 	{ .compatible = "mediatek,mt8183-dpi",
+	  .data = &mt8183_conf,
+	},
+	{ .compatible = "mediatek,mt8186-dpi",
 	  .data = &mt8183_conf,
 	},
 	{ .compatible = "mediatek,mt8192-dpi",

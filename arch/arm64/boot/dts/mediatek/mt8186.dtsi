@@ -766,6 +766,33 @@
 			<&infracfg_ao CLK_INFRA_AO_AP_DMA>;
 		clock-names = "main", "dma";
 		clock-div = <1>;
+
+		anx_bridge_dp: anx7625bh@58 {
+			compatible = "analogix,anx7625";
+			reg = <0x58>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&anx7625bh_pins>;
+			panel_flags = <1>;
+			enable-gpios = <&pio 176 0>;
+			reset-gpios = <&pio 177 0>;
+			vdd10-supply = <&pp1200_mipibrdg_dp>;
+			vdd18-supply = <&pp1800_mipibrdg_dp>;
+			vdd33-supply = <&pp3300_mipibrdg_dp>;
+
+			#address-cells = <1>;
+			#size-cells = <0>;
+			ports {
+				#address-cells = <1>;
+				#size-cells = <0>;
+
+				port@0 {
+					reg = <0>;
+					anx7625bh_in: endpoint {
+						remote-endpoint = <&dpi_out>;
+					};
+				};
+			};
+		};
 	};
 
 	i2c4: i2c4@11011000 {
@@ -1275,6 +1302,17 @@
 		clock-names = "bclk";
 		power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 		#iommu-cells = <1>;
+	};
+
+	disp_dpi: dpi@14018000 {
+		compatible = "mediatek,mt8186-dpi";
+		reg = <0 0x14018000 0 0x1000>;
+		interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH>;
+		power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
+		clocks = <&mmsys CLK_MM_DISP_DPI>,
+			<&mmsys CLK_MM_DISP_DPI>,
+			 <&apmixedsys CLK_APMIXED_TVDPLL>;
+		clock-names = "pixel", "engine", "pll";
 	};
 
 	wpesys: clock-controller@14020000 {
