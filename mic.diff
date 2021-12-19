@@ -1,0 +1,89 @@
+diff --git a/arch/arm64/boot/dts/mediatek/mt6366.dtsi b/arch/arm64/boot/dts/mediatek/mt6366.dtsi
+index bc9b4f46380c..51811b659967 100644
+--- a/arch/arm64/boot/dts/mediatek/mt6366.dtsi
++++ b/arch/arm64/boot/dts/mediatek/mt6366.dtsi
+@@ -14,7 +14,7 @@
+ 		mt6358codec: mt6358codec {
+ 			compatible = "mediatek,mt6358-sound";
+ 			Avdd-supply = <&mt6358_vaud28_reg>;
+-			mediatek,dmic-mode = <0>; /* two-wires */
++			mediatek,dmic-mode = <1>; /* one-wires */
+ 		};
+ 
+ 		mt6358regulator: mt6358regulator {
+diff --git a/arch/arm64/boot/dts/mediatek/mt8186-evb.dts b/arch/arm64/boot/dts/mediatek/mt8186-evb.dts
+index a9aa05eabf10..0b8820a1079d 100644
+--- a/arch/arm64/boot/dts/mediatek/mt8186-evb.dts
++++ b/arch/arm64/boot/dts/mediatek/mt8186-evb.dts
+@@ -269,10 +269,6 @@
+ 	};
+ 
+ 	spk_amp_default: spk_amp_default {
+-		pin_amp1 {
+-			pinmux = <PINMUX_GPIO48__FUNC_GPIO48>;
+-			output-low;
+-		};
+ 	};
+ 
+ 	aud_gpio_i2s0_off: aud_gpio_i2s0_off {
+@@ -705,7 +701,6 @@
+ 	domain-supply = <&mt6358_vgpu_reg>;
+ };
+ &sound {
+-	ext_amp1-gpios = <&pio 48 GPIO_ACTIVE_HIGH>;
+ 	pinctrl-names = "default",
+ 			"aud_clk_mosi_off",
+ 			"aud_clk_mosi_on",
+diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-gpio.c b/sound/soc/mediatek/mt8186/mt8186-afe-gpio.c
+index b1512b24083b..46a96bba6951 100755
+--- a/sound/soc/mediatek/mt8186/mt8186-afe-gpio.c
++++ b/sound/soc/mediatek/mt8186/mt8186-afe-gpio.c
+@@ -131,23 +131,27 @@ static int mt8186_afe_gpio_select(struct device *dev,
+ static int mt8186_afe_gpio_adda_dl(struct device *dev, bool enable)
+ {
+ 	if (enable) {
+-		return mt8186_afe_gpio_select(dev,
+-					      MT8186_AFE_GPIO_DAT_MOSI_ON);
++		mt8186_afe_gpio_select(dev, MT8186_AFE_GPIO_CLK_MOSI_ON);
++		mt8186_afe_gpio_select(dev, MT8186_AFE_GPIO_DAT_MOSI_ON);
+ 	} else {
+-		return mt8186_afe_gpio_select(dev,
+-					      MT8186_AFE_GPIO_DAT_MOSI_OFF);
++		mt8186_afe_gpio_select(dev, MT8186_AFE_GPIO_DAT_MOSI_OFF);
++		mt8186_afe_gpio_select(dev, MT8186_AFE_GPIO_CLK_MOSI_OFF);
+ 	}
++
++	return 0;
+ }
+ 
+ static int mt8186_afe_gpio_adda_ul(struct device *dev, bool enable)
+ {
+ 	if (enable) {
+-		return mt8186_afe_gpio_select(dev,
+-					      MT8186_AFE_GPIO_DAT_MISO_ON);
++		mt8186_afe_gpio_select(dev, MT8186_AFE_GPIO_CLK_MISO_ON);
++		mt8186_afe_gpio_select(dev, MT8186_AFE_GPIO_DAT_MISO_ON);
+ 	} else {
+-		return mt8186_afe_gpio_select(dev,
+-					      MT8186_AFE_GPIO_DAT_MISO_OFF);
++		mt8186_afe_gpio_select(dev, MT8186_AFE_GPIO_DAT_MISO_OFF);
++		mt8186_afe_gpio_select(dev, MT8186_AFE_GPIO_CLK_MISO_OFF);
+ 	}
++
++	return 0;
+ }
+ 
+ int mt8186_afe_gpio_request(struct device *dev, bool enable,
+diff --git a/sound/soc/mediatek/mt8186/mt8186-mt6366.c b/sound/soc/mediatek/mt8186/mt8186-mt6366.c
+index 51533726e86a..1c11eaabc1c0 100755
+--- a/sound/soc/mediatek/mt8186/mt8186-mt6366.c
++++ b/sound/soc/mediatek/mt8186/mt8186-mt6366.c
+@@ -457,7 +457,7 @@ SND_SOC_DAILINK_DEFS(i2s2,
+ 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
+ SND_SOC_DAILINK_DEFS(i2s3,
+ 	DAILINK_COMP_ARRAY(COMP_CPU("I2S3")),
+-	DAILINK_COMP_ARRAY(COMP_DUMMY()),
++	DAILINK_COMP_ARRAY(COMP_CODEC("max98357a", "HiFi")),
+ 	DAILINK_COMP_ARRAY(COMP_EMPTY()));
+ SND_SOC_DAILINK_DEFS(hw_gain1,
+ 	DAILINK_COMP_ARRAY(COMP_CPU("HW Gain 1")),

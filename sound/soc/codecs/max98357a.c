@@ -146,7 +146,7 @@ static int max98357a_platform_probe(struct platform_device *pdev)
 	}
 
 	dev_set_drvdata(&pdev->dev, max98357a);
-
+	printk("max98357a");
 	return devm_snd_soc_register_component(&pdev->dev,
 			&max98357a_component_driver,
 			&max98357a_dai_driver, 1);
