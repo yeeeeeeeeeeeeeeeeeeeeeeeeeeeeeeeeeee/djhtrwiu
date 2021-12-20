@@ -77,7 +77,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 	const struct mtk_mdp_driver_data *data = path->mdp_dev->mdp_data;
 	struct device *dev = &path->mdp_dev->pdev->dev;
 	struct mtk_mutex **mutex = path->mdp_dev->mdp_mutex;
-	s32 mutex_id = -1;
+	s32 mutex_id = MDP_PIPE_NONE;
 	u32 mutex_sof = 0;
 	int index, j;
 	enum mtk_mdp_comp_id mtk_comp_id = MDP_COMP_NONE;
@@ -144,7 +144,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 	}
 
 	subfrm->mutex_id = mutex_id;
-	if (-1 == mutex_id) {
+	if (MDP_PIPE_NONE == mutex_id) {
 		dev_err(dev, "No mutex assigned");
 		return -EINVAL;
 	}
@@ -263,10 +263,10 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 {
 	struct mdp_path_subfrm subfrm;
 	const struct img_config *config = path->config;
+	const struct img_mmsys_ctrl *ctrl = &config->ctrls[count];
+	const struct img_mux *set;
 	struct device *mmsys_dev = path->mdp_dev->mdp_mmsys;
-	const struct mtk_mdp_driver_data *data = path->mdp_dev->mdp_data;
 	struct mdp_comp_ctx *ctx;
-	enum mdp_comp_id cur, next;
 	int index, ret;
 
 	/* Acquire components */
@@ -274,12 +274,12 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 	if (ret)
 		return ret;
 	/* Enable mux settings */
-	for (index = 0; index < (config->num_components - 1); index++) {
-		cur = path->comps[index].comp->id;
-		next = path->comps[index + 1].comp->id;
-		mtk_mmsys_mdp_connect(mmsys_dev, cmd,
-				data->comp_data[cur].match.public_id,
-				data->comp_data[next].match.public_id);
+	for (index = 0; index < ctrl->num_sets; index++) {
+		set = &ctrl->sets[index];
+		mmsys_dev = path->mdp_dev->mdp_mmsys;
+
+		mtk_mmsys_write_reg_by_cmdq(mmsys_dev, cmd,
+					    set->reg, set->value, 0xFFFFFFFF);
 	}
 
 	/* Config sub-frame information */
@@ -312,12 +312,12 @@ static int mdp_path_config_subfrm(struct mmsys_cmdq_cmd *cmd,
 			return ret;
 	}
 	/* Disable mux settings */
-	for (index = 0; index < (config->num_components - 1); index++) {
-		cur = path->comps[index].comp->id;
-		next = path->comps[index + 1].comp->id;
-		mtk_mmsys_mdp_disconnect(mmsys_dev, cmd,
-				data->comp_data[cur].match.public_id,
-				data->comp_data[next].match.public_id);
+	for (index = 0; index < ctrl->num_sets; index++) {
+		set = &ctrl->sets[index];
+		mmsys_dev = path->mdp_dev->mdp_mmsys;
+
+		mtk_mmsys_write_reg_by_cmdq(mmsys_dev, cmd,
+					    set->reg, 0, 0xFFFFFFFF);
 	}
 
 	return 0;
@@ -369,6 +369,7 @@ static void mdp_auto_release_work(struct work_struct *work)
 {
 	struct mdp_cmdq_cb_param *cb_param;
 	struct mdp_dev *mdp;
+	u32 mutex_id;
 	int i;
 
 	cb_param = container_of(work, struct mdp_cmdq_cb_param,
@@ -376,7 +377,8 @@ static void mdp_auto_release_work(struct work_struct *work)
 	mdp = cb_param->mdp;
 
 	i = mdp_get_mutex_idx(mdp->mdp_data, MDP_PIPE_RDMA0);
-	mtk_mutex_unprepare(mdp->mdp_mutex[mdp->mdp_data->pipe_info[i].mutex_id]);
+	mutex_id = mdp->mdp_data->pipe_info[i].mutex_id;
+	mtk_mutex_unprepare(mdp->mdp_mutex[mutex_id]);
 	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 			    cb_param->num_comps);
 
@@ -407,12 +409,12 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 		mdp_m2m_job_finish(cb_param->mdp_ctx);
 
 #ifdef MDP_DEBUG
-		if (data.sta < 0) {
-				struct mdp_func_struct *p_func = mdp_get_func();
+	if (data.sta < 0) {
+		struct mdp_func_struct *p_func = mdp_get_func();
 
-				p_func->mdp_dump_mmsys_config();
-				mdp_dump_info(~0, 1);
-		}
+		p_func->mdp_dump_mmsys_config();
+		mdp_dump_info(~0, 1);
+	}
 #endif
 
 	if (cb_param->user_cmdq_cb) {
@@ -523,6 +525,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 	cb_param->comps = comps;
 	cb_param->num_comps = param->config->num_components;
 	cb_param->mdp_ctx = param->mdp_ctx;
+	cb_param->cmdq_user = param->cmdq_user;
 
 	cmdq_pkt_finalize(cmd.pkt);
 	ret = cmdq_pkt_flush_async(cmd.pkt,
@@ -562,6 +565,7 @@ int mdp_cmdq_sendtask(struct platform_device *pdev, struct img_config *config,
 		.composes[0] = compose,
 		.cmdq_cb = cmdq_cb,
 		.cb_data = cb_data,
+		.cmdq_user = MDP_CMDQ_DL,
 	};
 
 	return mdp_cmdq_send(mdp, &task);
