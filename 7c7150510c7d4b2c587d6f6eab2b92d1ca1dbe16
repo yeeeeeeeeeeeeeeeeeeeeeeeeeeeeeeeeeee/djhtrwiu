@@ -1,0 +1,226 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2479595_6ab20a83",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "Use:\n\nif (!mdp-\u003ecmdq_clt[i])\n  continue;  // or break;\n  \nto reduce the indent.",
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a54f7a_81e5d936",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "I guess it doesn\u0027t need the condition check.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 29
+      },
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410c46e5_e52dc1b7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "It should propagate the error if cmdq_pkt_create() failed.",
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "207721b1_f907442d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "Use:\n\nif (!mdp-\u003ecmdq_clt[i])\n  continue;  // or break;\n  \nto reduce the indent.",
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "111ccd23_13414b5e",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "Use:\n\nif (!cmdq_pool[i].pkt[j])\n  continue;  // or break;\n  \nto reduce the indent.",
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8229c701_774d44dc",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "I guess it doesn\u0027t need the line.\n\nIf it does, it should set cmdq_pool[i].clt to NULL too.",
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6950966_2d5167a5",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "It needs to prevent race condition.",
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a952bb19_dcbfb152",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "Use !\u003d to reduce the indent.",
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "104d0490_0ec5c9b5",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "It needs to prevent race condition.",
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db37cb2_ed3fd54d",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "To be symmetric, it should call mdp_cmdq_pkt_put.\n\n\nI don\u0027t like the parameters are not symmetric though.  (But looks like the only way.)",
+      "range": {
+        "startLine": 144,
+        "startChar": 12,
+        "endLine": 144,
+        "endChar": 29
+      },
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb1a1ac0_2e78c7f7",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "Will it help if the variable in \"struct cmdq_pkt\" ?",
+      "range": {
+        "startLine": 151,
+        "startChar": 17,
+        "endLine": 151,
+        "endChar": 25
+      },
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f70bfc_6ec26d33",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-cmdq.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-20T04:36:18Z",
+      "side": 1,
+      "message": "The mbox_flush() looks like for another purpose.\n\nNot for \"Pre-alloc cmdq pkt\".",
+      "revId": "7c7150510c7d4b2c587d6f6eab2b92d1ca1dbe16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
