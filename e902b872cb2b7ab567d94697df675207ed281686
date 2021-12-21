@@ -234,6 +234,30 @@
       },
       "revId": "e902b872cb2b7ab567d94697df675207ed281686",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1aaf26_24db3774",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2021-12-21T06:13:40Z",
+      "side": 1,
+      "message": "If so, why does mdp_vpu_shared_mem_free() use _coherent variants?",
+      "parentUuid": "08d83a88_eb08c426",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "e902b872cb2b7ab567d94697df675207ed281686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
