@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed88120e_980d6975",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:38:39Z",
+      "side": 1,
+      "message": "The third buffer - path buffer which allocated in scp before is used for scp calculation.\nthis buffer need to be clear when frame_change occurs\nhowever it costs lot of time for scp doing memset which decreases performance\nThus we move this buffer to kernel, do memset in ap side to gain performance",
+      "parentUuid": "77fc5105_e8de11f7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "6d98770d0516b88812a8ca26b7cf8eaa9afa86ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a113ad04_56abd8b6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2021-12-20T05:34:43Z",
       "side": 1,
       "message": "Do we really need the patch?  What if we don\u0027t pick it?",
+      "revId": "6d98770d0516b88812a8ca26b7cf8eaa9afa86ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8b94f1f_1e372482",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:38:39Z",
+      "side": 1,
+      "message": "MDP will not able to reach fhd240 if this commit isn\u0027t picked",
+      "parentUuid": "a113ad04_56abd8b6",
       "revId": "6d98770d0516b88812a8ca26b7cf8eaa9afa86ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b572cb0_1dd71cd8",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b2750a5_f33ba64d",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "6d98770d0516b88812a8ca26b7cf8eaa9afa86ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1958b820_c3b0bcd6",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-12-20T05:34:43Z",
       "side": 1,
       "message": "Strange, it doesn\u0027t look like a physical address.",
+      "range": {
+        "startLine": 298,
+        "startChar": 24,
+        "endLine": 298,
+        "endChar": 35
+      },
+      "revId": "6d98770d0516b88812a8ca26b7cf8eaa9afa86ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410d3d2f_9407fd36",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T02:38:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1958b820_c3b0bcd6",
       "range": {
         "startLine": 298,
         "startChar": 24,
