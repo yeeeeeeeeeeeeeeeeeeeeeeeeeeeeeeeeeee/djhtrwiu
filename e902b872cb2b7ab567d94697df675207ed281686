@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4f6f4d4_9d711eda",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T06:06:40Z",
+      "side": 1,
+      "message": "dma_alloc_wc has better performance than dma_alloc_coherent",
+      "parentUuid": "23c455ea_b9aaf23e",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "e902b872cb2b7ab567d94697df675207ed281686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5256813_e705ace2",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-21T03:40:04Z",
       "side": 1,
       "message": "I guess you would still use dma_alloc_coherent()?",
+      "range": {
+        "startLine": 36,
+        "startChar": 15,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "e902b872cb2b7ab567d94697df675207ed281686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4f5a69_0d636ca4",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T06:06:40Z",
+      "side": 1,
+      "message": "dma_alloc_wc has better performance than dma_alloc_coherent",
+      "parentUuid": "d5256813_e705ace2",
       "range": {
         "startLine": 36,
         "startChar": 15,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1829f806_de424777",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T06:06:40Z",
+      "side": 1,
+      "message": "dma_alloc_wc has better performance than dma_alloc_coherent",
+      "parentUuid": "a1cf1705_4fcadcf8",
+      "range": {
+        "startLine": 41,
+        "startChar": 13,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "e902b872cb2b7ab567d94697df675207ed281686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64050c6b_f68a9d16",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
         "patchSetId": 4
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a95b939_b07580fc",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T06:06:40Z",
+      "side": 1,
+      "message": "dma_alloc_wc has better performance than dma_alloc_coherent",
+      "parentUuid": "64050c6b_f68a9d16",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "e902b872cb2b7ab567d94697df675207ed281686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ed9d5d5_e68a50cc",
         "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
         "patchSetId": 4
@@ -106,6 +202,30 @@
       "writtenOn": "2021-12-21T03:40:04Z",
       "side": 1,
       "message": "dma_free_coherent",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "e902b872cb2b7ab567d94697df675207ed281686",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d83a88_eb08c426",
+        "filename": "drivers/media/platform/mtk-mdp3/mtk-mdp3-vpu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1496000
+      },
+      "writtenOn": "2021-12-21T06:06:40Z",
+      "side": 1,
+      "message": "dma_alloc_wc has better performance than dma_alloc_coherent",
+      "parentUuid": "0ed9d5d5_e68a50cc",
       "range": {
         "startLine": 52,
         "startChar": 1,
