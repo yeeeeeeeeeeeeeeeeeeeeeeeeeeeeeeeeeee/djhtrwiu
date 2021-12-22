@@ -801,7 +801,6 @@ static void mdp_handle_cmdq_callback(struct cmdq_cb_data data)
 
 		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
 				    cb_param->num_comps);
-
 		kfree(cb_param->comps);
 		kfree(cb_param);
 
@@ -814,7 +813,7 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 {
 	struct mmsys_cmdq_cmd cmd[MDP_DUAL_PIPE];
 	struct mdp_path *paths = NULL;
-	struct mdp_cmdq_cb_param *cb_param = NULL;
+	struct mdp_cmdq_cb_param *cb_param[MDP_DUAL_PIPE] = {0};
 	struct mdp_comp *comps[MDP_DUAL_PIPE] = {0};
 	struct device *dev = &mdp->pdev->dev;
 
@@ -894,14 +893,13 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		}
 	}
 
-	cb_param = kzalloc(sizeof(struct mdp_cmdq_cb_param) *
-			   MDP_DUAL_PIPE, GFP_KERNEL);
-	if (!cb_param) {
-		ret = -ENOMEM;
-		goto err_destroy_pkt;
-	}
-
 	for (i = 0; i < get_pipe_num(scenario); i++) {
+		cb_param[i] = kzalloc(sizeof(struct mdp_cmdq_cb_param), GFP_KERNEL);
+		if (!cb_param[i]) {
+			ret = -ENOMEM;
+			goto err_destroy_pkt;
+		}
+
 		comps[i] = kcalloc(param->config[i].num_components,
 				   sizeof(struct mdp_comp), GFP_KERNEL);
 		if (!comps[i]) {
@@ -916,28 +914,28 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 			memcpy(&comps[i][j], paths[i].comps[j].comp,
 			       sizeof(struct mdp_comp));
 		}
-		cb_param[i].mdp = mdp;
-		cb_param[i].user_cmdq_cb = param->cmdq_cb;
-		cb_param[i].user_cb_data = param->cb_data;
-		cb_param[i].pkt = cmd[i].pkt;
-		cb_param[i].comps = comps[i];
-		cb_param[i].num_comps = param->config[i].num_components;
-		cb_param[i].mdp_ctx = param->mdp_ctx;
-		cb_param[i].cmdq_user = param->cmdq_user;
-		cb_param[i].dualpipe = (get_pipe_num(scenario) > 1 ? true : false);
+		cb_param[i]->mdp = mdp;
+		cb_param[i]->user_cmdq_cb = param->cmdq_cb;
+		cb_param[i]->user_cb_data = param->cb_data;
+		cb_param[i]->pkt = cmd[i].pkt;
+		cb_param[i]->comps = comps[i];
+		cb_param[i]->num_comps = param->config[i].num_components;
+		cb_param[i]->mdp_ctx = param->mdp_ctx;
+		cb_param[i]->cmdq_user = param->cmdq_user;
+		cb_param[i]->dualpipe = (get_pipe_num(scenario) > 1 ? true : false);
 	}
 
 	if (atomic_read(&mdp->cmdq_count[param->cmdq_user]))
 		dev_dbg(dev, "%s: Warning: cmdq_count:%d !\n", __func__,
 			atomic_read(&mdp->cmdq_count[param->cmdq_user]));
 
+	atomic_set(&mdp->cmdq_count[param->cmdq_user], get_pipe_num(scenario));
 	for (i = 0; i < get_pipe_num(scenario); i++) {
 		cmdq_pkt_finalize(cmd[i].pkt);
-		atomic_inc(&mdp->cmdq_count[param->cmdq_user]);
 
 		ret = cmdq_pkt_flush_async(cmd[i].pkt,
 					   mdp_handle_cmdq_callback,
-					   (void *)&cb_param[i]);
+					   (void *)cb_param[i]);
 		if (ret) {
 			dev_err(dev, "pkt %d cmdq_pkt_flush_async fail!\n", i);
 			goto err_clock_off;
@@ -955,18 +953,18 @@ err_clock_off:
 		mtk_mutex_unprepare(mdp->mdp_mutex2[mdp->mdp_data->pipe_info[i].mutex_id]);
 
 	for (i = 0; i < get_pipe_num(scenario); i++) {
-		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param[i].comps,
-				    cb_param[i].num_comps);
+		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param[i]->comps,
+				    cb_param[i]->num_comps);
 	}
 err_destroy_pkt:
 	atomic_dec(&mdp->job_count);
 	wake_up(&mdp->callback_wq);
 	for (i = 0; i < get_pipe_num(scenario); i++) {
 		cmdq_pkt_destroy(cmd[i].pkt);
-		atomic_dec(&mdp->cmdq_count[cb_param->cmdq_user]);
+		atomic_dec(&mdp->cmdq_count[cb_param[i]->cmdq_user]);
 		kfree(comps[i]);
+		kfree(cb_param[i]);
 	}
-	kfree(cb_param);
 	kfree(paths);
 
 	return ret;
