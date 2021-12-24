@@ -5,6 +5,8 @@
 
 /dts-v1/;
 #include "mt8186-corsola.dtsi"
+#include "mt8186-corsola-audio-max98357a.dtsi"
+#include "mt8186-corsola-audio-da7219.dtsi"
 
 &i2c2 {
 	trackpad@2c {
@@ -19,4 +21,8 @@
 
 		wakeup-source;
 	};
+};
+
+&sound {
+	compatible = "mediatek,mt8186-mt6366-sound";
 };
