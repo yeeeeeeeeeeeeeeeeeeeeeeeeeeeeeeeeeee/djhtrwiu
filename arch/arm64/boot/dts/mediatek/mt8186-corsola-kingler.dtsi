@@ -5,6 +5,8 @@
 
 /dts-v1/;
 #include "mt8186-corsola.dtsi"
+#include "mt8186-corsola-audio-max98357a.dtsi"
+#include "mt8186-corsola-audio-da7219.dtsi"
 
 / {
 	panel: panel {
@@ -80,4 +82,8 @@
 			};
 		};
 	};
+};
+
+&sound {
+	compatible = "mediatek,mt8186_mt6366_da7219_max98357_sound";
 };
