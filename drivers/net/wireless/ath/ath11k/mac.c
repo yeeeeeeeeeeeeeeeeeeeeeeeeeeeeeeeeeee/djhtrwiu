@@ -7290,9 +7290,12 @@ ath11k_mac_vdev_start_restart(struct ath11k_vif *arvif,
 		return ret;
 	}
 
+<<<<<<< HEAD   (504f9a UPSTREAM: wifi: ath11k: use WMI_VDEV_SET_TPC_POWER_CMDID whe)
 	/* TODO: For now we only set TPC power here. However when
 	 * channel changes, say CSA, it should be updated again.
 	 */
+=======
+>>>>>>> CHANGE (8810f4 FROMLIST: ath11k: send TPC power to firmware for 6 GHz stati)
 	if (ath11k_mac_supports_station_tpc(ar, arvif, chandef)) {
 		ath11k_mac_fill_reg_tpc_info(ar, arvif->vif, &arvif->chanctx);
 		ath11k_wmi_send_vdev_set_tpc_power(ar, arvif->vdev_id,
@@ -8116,6 +8119,7 @@ ath11k_mac_op_assign_vif_chanctx(struct ieee80211_hw *hw,
 	    arvif->vdev_type == WMI_VDEV_TYPE_STA) {
 		reg_info = &ab->reg_info_store[ar->pdev_idx];
 		power_type = vif->bss_conf.power_type;
+<<<<<<< HEAD   (504f9a UPSTREAM: wifi: ath11k: use WMI_VDEV_SET_TPC_POWER_CMDID whe)
 
 		ath11k_dbg(ab, ATH11K_DBG_MAC, "chanctx power type %d\n", power_type);
 
@@ -8124,6 +8128,12 @@ ath11k_mac_op_assign_vif_chanctx(struct ieee80211_hw *hw,
 			goto out;
 		}
 
+=======
+		ath11k_dbg(ab, ATH11K_DBG_MAC, "mac chanctx power type %d\n",
+			   power_type);
+		if (power_type == IEEE80211_REG_UNSET_AP)
+			power_type = IEEE80211_REG_LPI_AP;
+>>>>>>> CHANGE (8810f4 FROMLIST: ath11k: send TPC power to firmware for 6 GHz stati)
 		ath11k_reg_handle_chan_list(ab, reg_info, power_type);
 		arvif->chanctx = *ctx;
 		ath11k_mac_parse_tx_pwr_env(ar, vif, ctx);
