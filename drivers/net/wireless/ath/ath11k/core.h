@@ -639,6 +639,7 @@ struct ath11k {
 	struct completion finish_11d_ch_list;
 	bool pending_11d;
 	bool regdom_set_by_user;
+	s8 max_allowed_tx_power;
 	int hw_rate_code;
 	bool nlo_enabled;
 };
