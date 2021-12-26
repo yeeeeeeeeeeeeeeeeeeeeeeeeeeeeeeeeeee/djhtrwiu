@@ -874,6 +874,7 @@ void intel_dp_start_link_train(struct intel_dp *intel_dp,
 	 * HW state readout is added.
 	 */
 	int lttpr_count = intel_dp_init_lttpr_and_dprx_caps(intel_dp);
+	DRM_ERROR("Vidya: Start link train\n");
 
 	if (lttpr_count < 0)
 		/* Still continue with enabling the port and link training. */
