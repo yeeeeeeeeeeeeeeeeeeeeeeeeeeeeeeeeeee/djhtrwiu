@@ -480,9 +480,13 @@ int virtio_video_s_fmt(struct file *file, void *fh, struct v4l2_format *f)
 					 pix_mp->plane_fmt[i].sizeimage;
 	}
 
-	virtio_video_cmd_set_params(vv, stream, &info, queue);
-	virtio_video_cmd_get_params(vv, stream, VIRTIO_VIDEO_QUEUE_TYPE_INPUT);
-	virtio_video_cmd_get_params(vv, stream, VIRTIO_VIDEO_QUEUE_TYPE_OUTPUT);
+	virtio_video_update_params(vv, stream, &info, queue);
+	if (queue == VIRTIO_VIDEO_QUEUE_TYPE_INPUT)
+		virtio_video_cmd_get_params(vv, stream,
+					    VIRTIO_VIDEO_QUEUE_TYPE_OUTPUT);
+	else
+		virtio_video_cmd_get_params(vv, stream,
+					    VIRTIO_VIDEO_QUEUE_TYPE_INPUT);
 
 	if (V4L2_TYPE_IS_OUTPUT(f->type))
 		p_info = &stream->in_info;
@@ -556,14 +560,13 @@ int virtio_video_s_selection(struct file *file, void *fh,
 	stream->out_info.crop.width = sel->r.width;
 	stream->out_info.crop.height = sel->r.height;
 
-	ret = virtio_video_cmd_set_params(vv, stream,  &stream->out_info,
-					   VIRTIO_VIDEO_QUEUE_TYPE_OUTPUT);
-	if (ret < 0)
+	/* Set selection and get actual that was set */
+	ret = virtio_video_update_params(vv, stream, &stream->out_info,
+					 VIRTIO_VIDEO_QUEUE_TYPE_OUTPUT);
+	if (ret)
 		return -EINVAL;
 
-	/* Get actual selection that was set */
-	return virtio_video_cmd_get_params(vv, stream,
-					   VIRTIO_VIDEO_QUEUE_TYPE_OUTPUT);
+	return 0;
 }
 
 int virtio_video_try_fmt(struct virtio_video_stream *stream,
@@ -722,6 +725,23 @@ void virtio_video_queue_res_chg_event(struct virtio_video_stream *stream)
 	};
 
 	v4l2_event_queue_fh(&stream->fh, &ev_src_ch);
+}
+
+int virtio_video_update_params(struct virtio_video *vv,
+			       struct virtio_video_stream *stream,
+			       struct video_format_info *format_info,
+			       uint32_t queue_type)
+{
+	int ret;
+
+	if (format_info) {
+		ret = virtio_video_cmd_set_params(vv, stream, format_info,
+						  queue_type);
+		if (ret)
+			return ret;
+	}
+
+	return virtio_video_cmd_get_params(vv, stream, queue_type);
 }
 
 void virtio_video_buf_done(struct virtio_video_buffer *virtio_vb,
