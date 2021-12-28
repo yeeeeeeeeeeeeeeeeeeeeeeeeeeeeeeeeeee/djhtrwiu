@@ -15,6 +15,8 @@
 #include <linux/pinctrl/consumer.h>
 #include <linux/platform_device.h>
 #include <linux/types.h>
+#include <drm/drm_print.h>
+#include <linux/pm_runtime.h>
 
 #include <video/videomode.h>
 
@@ -386,6 +388,7 @@ static void mtk_dpi_config_color_format(struct mtk_dpi *dpi,
 
 static void mtk_dpi_dual_edge(struct mtk_dpi *dpi)
 {
+	void *clk_reg_base = ioremap(0x14000400,0x4);
 	if ((dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_LE) ||
 	    (dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_BE)) {
 		mtk_dpi_mask(dpi, DPI_DDR_SETTING, DDR_EN | DDR_4PHASE,
@@ -393,6 +396,7 @@ static void mtk_dpi_dual_edge(struct mtk_dpi *dpi)
 		mtk_dpi_mask(dpi, DPI_OUTPUT_SETTING,
 			     dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_LE ?
 			     EDGE_SEL : 0, EDGE_SEL);
+		writel(0x1, clk_reg_base);
 	} else {
 		mtk_dpi_mask(dpi, DPI_DDR_SETTING, DDR_EN | DDR_4PHASE, 0);
 	}
@@ -418,8 +422,13 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 {
 	int ret;
 
+	DRM_DEBUG_DRIVER("+");
+
 	if (++dpi->refcount != 1)
 		return 0;
+	ret = pm_runtime_get_sync(dpi->dev);
+	if (ret < 0)
+		dev_err(dpi->dev, "Failed to enable power domain: %d\n", ret);
 
 	ret = clk_prepare_enable(dpi->engine_clk);
 	if (ret) {
@@ -437,6 +446,8 @@ static int mtk_dpi_power_on(struct mtk_dpi *dpi)
 		pinctrl_select_state(dpi->pinctrl, dpi->pins_dpi);
 
 	mtk_dpi_enable(dpi);
+
+	DRM_DEBUG_DRIVER("-");
 	return 0;
 
 err_pixel:
@@ -465,7 +476,7 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	drm_display_mode_to_videomode(mode, &vm);
 	pll_rate = vm.pixelclock * factor;
 
-	dev_dbg(dpi->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
+	dev_info(dpi->dev, "Want PLL %lu Hz, pixel clock %lu Hz\n",
 		pll_rate, vm.pixelclock);
 
 	clk_set_rate(dpi->tvd_clk, pll_rate);
@@ -481,7 +492,7 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 
 	vm.pixelclock = clk_get_rate(dpi->pixel_clk);
 
-	dev_dbg(dpi->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
+	dev_info(dpi->dev, "Got  PLL %lu Hz, pixel clock %lu Hz\n",
 		pll_rate, vm.pixelclock);
 
 	limit.c_bottom = 0x0010;
@@ -690,8 +701,9 @@ static const struct drm_bridge_funcs mtk_dpi_bridge_funcs = {
 void mtk_dpi_start(struct device *dev)
 {
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);
-
+	DRM_DEBUG_DRIVER("+");
 	mtk_dpi_power_on(dpi);
+	DRM_DEBUG_DRIVER("-");
 }
 
 void mtk_dpi_stop(struct device *dev)
@@ -781,6 +793,15 @@ static unsigned int mt8183_calculate_factor(int clock)
 		return 2;
 }
 
+static unsigned int mt8186_calculate_factor(int clock)
+{
+	if (clock <= 27000)
+		return 8;
+	else if (clock <= 64000)
+		return 4;
+	else
+		return 2;
+}
 static const u32 mt8173_output_fmts[] = {
 	MEDIA_BUS_FMT_RGB888_1X24,
 };
@@ -823,6 +844,14 @@ static const struct mtk_dpi_conf mt8192_conf = {
 	.num_output_fmts = ARRAY_SIZE(mt8173_output_fmts),
 };
 
+static const struct mtk_dpi_conf mt8186_conf = {
+       .cal_factor =  mt8186_calculate_factor,
+       .reg_h_fre_con = 0xe0,
+       .max_clock_khz = 150000,
+       .output_fmts = mt8183_output_fmts,
+       .num_output_fmts = ARRAY_SIZE(mt8183_output_fmts),
+};
+
 static int mtk_dpi_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -830,6 +859,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	struct resource *mem;
 	int ret;
 
+	DRM_DEBUG_DRIVER("+");
 	dpi = devm_kzalloc(dev, sizeof(*dpi), GFP_KERNEL);
 	if (!dpi)
 		return -ENOMEM;
@@ -894,15 +924,21 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 	}
 
 	dpi->irq = platform_get_irq(pdev, 0);
-	if (dpi->irq <= 0)
+	if (dpi->irq <= 0) {
+		dev_err(dev, "Failed to get irq: %d\n", dpi->irq);
 		return -EINVAL;
+	}
 
 	ret = drm_of_find_panel_or_bridge(dev->of_node, 0, 0,
 					  NULL, &dpi->next_bridge);
-	if (ret)
+	if (ret) {
+		dev_err(dev, "Failed to find panel or bridge: %d\n", ret);
 		return ret;
+	}
 
 	dev_info(dev, "Found bridge node: %pOF\n", dpi->next_bridge->of_node);
+
+	pm_runtime_enable(dev);
 
 	platform_set_drvdata(pdev, dpi);
 
@@ -918,7 +954,7 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 		return ret;
 	}
-
+	DRM_DEBUG_DRIVER("-");
 	return 0;
 }
 
@@ -941,6 +977,9 @@ static const struct of_device_id mtk_dpi_of_ids[] = {
 	},
 	{ .compatible = "mediatek,mt8183-dpi",
 	  .data = &mt8183_conf,
+	},
+	{ .compatible = "mediatek,mt8186-dpi",
+	  .data = &mt8186_conf,
 	},
 	{ .compatible = "mediatek,mt8192-dpi",
 	  .data = &mt8192_conf,

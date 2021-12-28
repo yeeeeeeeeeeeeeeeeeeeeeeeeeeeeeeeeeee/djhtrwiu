@@ -84,6 +84,133 @@
 	};
 };
 
+&i2c3 {
+	anx_bridge_dp: anx7625bh@58 {
+		compatible = "analogix,anx7625";
+		reg = <0x58>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&anx7625bh_pins>;
+		panel_flags = <1>;
+		/*
+		enable-gpios = <&pio 176 0>;
+		reset-gpios = <&pio 177 0>;
+		vdd10-supply = <&pp1200_mipibrdg_dp>;
+		vdd18-supply = <&pp1800_mipibrdg_dp>;
+		vdd33-supply = <&pp3300_mipibrdg_dp>;*/
+
+		#address-cells = <1>;
+		#size-cells = <0>;
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				anx7625bh_in: endpoint {
+					remote-endpoint = <&dpi_out>;
+				};
+			};
+		};
+	};
+};
+
+&disp_dpi {
+	pinctrl-names = "sleep", "default";
+	pinctrl-0 = <&dpi_pin_default>;
+	pinctrl-1 = <&dpi_pin_func>;
+	status = "okay";
+	ports {
+		port {
+			dpi_out: endpoint {
+				remote-endpoint = <&anx7625bh_in>;
+			};
+		};
+	};
+};
+
+&pio {
+	dpi_pin_default: dpi_pin_default {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO103__FUNC_GPIO103>,
+				<PINMUX_GPIO104__FUNC_GPIO104>,
+				<PINMUX_GPIO105__FUNC_GPIO105>,
+				<PINMUX_GPIO106__FUNC_GPIO106>,
+				<PINMUX_GPIO107__FUNC_GPIO107>,
+				<PINMUX_GPIO108__FUNC_GPIO108>,
+				<PINMUX_GPIO109__FUNC_GPIO109>,
+				<PINMUX_GPIO110__FUNC_GPIO110>,
+				<PINMUX_GPIO111__FUNC_GPIO111>,
+				<PINMUX_GPIO112__FUNC_GPIO112>,
+				<PINMUX_GPIO113__FUNC_GPIO113>,
+				<PINMUX_GPIO114__FUNC_GPIO114>,
+				<PINMUX_GPIO101__FUNC_GPIO101>,
+				<PINMUX_GPIO100__FUNC_GPIO100>,
+				<PINMUX_GPIO102__FUNC_GPIO102>,
+				<PINMUX_GPIO99__FUNC_GPIO99>;
+				drive-strength = <MTK_DRIVE_6mA>;
+				output-low;
+		};
+	};
+
+	dpi_pin_func: dpi_pin_func {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO103__FUNC_DPI_DATA0>,
+				<PINMUX_GPIO104__FUNC_DPI_DATA1>,
+				<PINMUX_GPIO105__FUNC_DPI_DATA2>,
+				<PINMUX_GPIO106__FUNC_DPI_DATA3>,
+				<PINMUX_GPIO107__FUNC_DPI_DATA4>,
+				<PINMUX_GPIO108__FUNC_DPI_DATA5>,
+				<PINMUX_GPIO109__FUNC_DPI_DATA6>,
+				<PINMUX_GPIO110__FUNC_DPI_DATA7>,
+				<PINMUX_GPIO111__FUNC_DPI_DATA8>,
+				<PINMUX_GPIO112__FUNC_DPI_DATA9>,
+				<PINMUX_GPIO113__FUNC_DPI_DATA10>,
+				<PINMUX_GPIO114__FUNC_DPI_DATA11>,
+				<PINMUX_GPIO101__FUNC_DPI_HSYNC>,
+				<PINMUX_GPIO100__FUNC_DPI_VSYNC>,
+				<PINMUX_GPIO102__FUNC_DPI_DE>,
+				<PINMUX_GPIO99__FUNC_DPI_PCLK>;
+				drive-strength = <MTK_DRIVE_6mA>;
+		};
+	};
+
+	/* dp brigde anx7625bh */
+	anx7625bh_pins: anx7625bh-pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO176__FUNC_GPIO176>,
+				 <PINMUX_GPIO177__FUNC_GPIO177>;
+			/*output-low;*/
+			output-high;
+		};
+		pins2 {
+			pinmux = <PINMUX_GPIO8__FUNC_GPIO8>;
+			input-enable;
+			bias-pull-up;
+		};
+	};
+/*
+	pp1200_mipibrdg_dp_en: pp1200-mipibrdg-dp-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO36__FUNC_GPIO36>;
+			output-low;
+		};
+	};
+
+	pp1800_mipibrdg_dp_en: pp1800-mipibrdg-dp-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO39__FUNC_GPIO39>;
+			output-low;
+		};
+	};
+
+	pp3300_mipibrdg_dp_en: pp3300-mipibrdg-dp-en {
+		pins1 {
+			pinmux = <PINMUX_GPIO38__FUNC_GPIO38>;
+			output-low;
+		};
+	};*/
+};
+
 &sound {
 	compatible = "mediatek,mt8186_mt6366_da7219_max98357_sound";
 };

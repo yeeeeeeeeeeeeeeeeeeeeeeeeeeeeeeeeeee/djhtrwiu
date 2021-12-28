@@ -1190,6 +1190,8 @@
 		reg = <0 0x14001000 0 0x1000>;
 		interrupts = <GIC_SPI 295 IRQ_TYPE_LEVEL_HIGH>;
 		clocks = <&mmsys CLK_MM_DISP_MUTEX0>;
+		mediatek,gce-events = <CMDQ_EVENT_DISP_STREAM_DONE_ENG_EVENT_0>,
+					<CMDQ_EVENT_DISP_STREAM_DONE_ENG_EVENT_1>;
 	};
 
 	smi_common: smi@14002000 {
@@ -1313,7 +1315,7 @@
 			     "mediatek,mt8183-disp-rdma";
 		reg = <0 0x1401f000 0 0x1000>;
 		interrupts = <GIC_SPI 308 IRQ_TYPE_LEVEL_HIGH>;
-		clocks = <&mmsys CLK_MM_DISP_RDMA0>;
+		clocks = <&mmsys CLK_MM_DISP_RDMA1>;
 		mediatek,gce-client-reg = <&gce SUBSYS_1401XXXX 0xf000 0x1000>;
 		iommus = <&iommu_mm IOMMU_PORT_L1_DISP_RDMA1>;
 	};
@@ -1330,6 +1332,17 @@
 		phys = <&mipi_tx_config>;
 		phy-names = "dphy";
 		status = "okay";
+	};
+
+	disp_dpi: dpi@1400a000 {
+		compatible = "mediatek,mt8186-dpi";
+		reg = <0 0x1400a000 0 0x1000>;
+		interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
+		clocks = <&mmsys CLK_MM_DISP_DPI>,
+			<&topckgen CLK_TOP_DPI>,
+			<&topckgen CLK_TOP_DPI>;
+		clock-names = "pixel", "engine", "pll";
 	};
 
 	iommu_mm: iommu@14016000 {
