@@ -1684,7 +1684,11 @@ void bfq_del_bfqq_busy(struct bfq_data *bfqd, struct bfq_queue *bfqq,
 
 	bfq_clear_bfqq_busy(bfqq);
 
+<<<<<<< HEAD   (a53f19 UPSTREAM: r8152: fix the force speed doesn't work for RTL815)
 	bfqd->busy_queues[bfqq->ioprio_class - 1]--;
+=======
+	bfqd->busy_queues--;
+>>>>>>> BRANCH (6c6450 Revert "Input: atmel_mxt_ts - fix double free in mxt_read_in)
 
 	if (bfqq->wr_coeff > 1)
 		bfqd->wr_busy_queues--;
