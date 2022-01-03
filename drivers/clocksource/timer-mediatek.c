@@ -259,6 +259,21 @@ static struct timer_of to = {
 	},
 };
 
+#define CNTCV_L                 (0x08)
+#define CNTCV_H                 (0x0C)
+u64 mtk_timer_get_cnt(u8 timer)
+{
+      u32 val[2];
+      u64 cnt;
+
+      val[0] = readl(timer_of_base(&to) + CNTCV_L);
+      val[1] = readl(timer_of_base(&to) + CNTCV_H);
+      cnt = (((u64)val[1] << 32) | (u64)val[0]);
+
+      return cnt;
+}
+EXPORT_SYMBOL_GPL(mtk_timer_get_cnt);
+
 static int __init mtk_syst_init(struct device_node *node)
 {
 	int ret;

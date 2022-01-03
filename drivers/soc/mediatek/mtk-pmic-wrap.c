@@ -1192,15 +1192,17 @@ static bool pwrap_is_fsm_idle_and_sync_idle(struct pmic_wrapper *wrp)
 static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 		bool (*fp)(struct pmic_wrapper *))
 {
-	unsigned long timeout;
-
-	timeout = jiffies + usecs_to_jiffies(10000);
+	unsigned long cycle_cnt = 0;
 
 	do {
-		if (time_after(jiffies, timeout))
-			return fp(wrp) ? 0 : -ETIMEDOUT;
 		if (fp(wrp))
 			return 0;
+
+		usleep_range(100, 120);
+		++cycle_cnt;
+
+		if (cycle_cnt > 10) /* 1ms */
+			return fp(wrp) ? 0 : -ETIMEDOUT;
 	} while (1);
 }
 
