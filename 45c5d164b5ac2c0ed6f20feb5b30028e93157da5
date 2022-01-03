@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a2655a_d3120398",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-01-03T09:11:35Z",
+      "side": 1,
+      "message": "1. Add CL:3359384 \n2. rebase to chromeos5.10",
+      "revId": "45c5d164b5ac2c0ed6f20feb5b30028e93157da5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
