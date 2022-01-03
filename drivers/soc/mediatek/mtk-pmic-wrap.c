@@ -77,6 +77,7 @@
 #define PWRAP_CAP_INT1_EN	BIT(3)
 #define PWRAP_CAP_WDT_SRC1	BIT(4)
 #define PWRAP_CAP_ARB		BIT(5)
+#define PWRAP_CAP_LCD		BIT(6)
 
 /* defines for slave device wrapper registers */
 enum dew_regs {
@@ -440,6 +441,11 @@ enum pwrap_regs {
 	/* MT8516 only regs */
 	PWRAP_OP_TYPE,
 	PWRAP_MSB_FIRST,
+
+	/* MT8195 only regs */
+	PWRAP_INF_BUSY_STA,
+	PWRAP_OTHER_BUSY_STA_0,
+	PWRAP_OTHER_BUSY_STA_1,
 };
 
 static int mt2701_regs[] = {
@@ -964,6 +970,9 @@ static int mt8183_regs[] = {
 static int mt8195_regs[] = {
 	[PWRAP_INIT_DONE2] =		0x0,
 	[PWRAP_STAUPD_CTRL] =		0x4C,
+	[PWRAP_INF_BUSY_STA] =		0x18,
+	[PWRAP_OTHER_BUSY_STA_0] =	0x1C,
+	[PWRAP_OTHER_BUSY_STA_1] =	0x20,
 	[PWRAP_TIMER_EN] =		0x3E4,
 	[PWRAP_INT_EN] =		0x420,
 	[PWRAP_INT_FLG] =		0x428,
@@ -1152,6 +1161,23 @@ static u32 pwrap_get_fsm_state(struct pmic_wrapper *wrp)
 		return PWRAP_GET_WACS_FSM(val);
 }
 
+static void pwrap_swinf_info(struct pmic_wrapper *wrp)
+{
+	static DEFINE_RATELIMIT_STATE(ratelimit, 1 * HZ, 5);
+
+	if (__ratelimit(&ratelimit)) {
+		dev_info(wrp->dev, "Dump SWINF Info\n");
+		dev_info(wrp->dev, "PWRAP_WACS2_CMD=0x%x\n",
+			pwrap_readl(wrp, PWRAP_WACS2_CMD));
+		dev_info(wrp->dev, "PWRAP_SWINF_2_WDATA_31_0=0x%x\n",
+			pwrap_readl(wrp, PWRAP_SWINF_2_WDATA_31_0));
+		dev_info(wrp->dev, "PWRAP_SWINF_2_RDATA_31_0=0x%x\n",
+			pwrap_readl(wrp, PWRAP_SWINF_2_RDATA_31_0));
+		dev_info(wrp->dev, "PWRAP_WACS2_RDATA=0x%x\n",
+			pwrap_readl(wrp, PWRAP_WACS2_RDATA));
+	}
+}
+
 static bool pwrap_is_fsm_idle(struct pmic_wrapper *wrp)
 {
 	return pwrap_get_fsm_state(wrp) == PWRAP_WACS_FSM_IDLE;
@@ -1193,12 +1219,28 @@ static int pwrap_wait_for_state(struct pmic_wrapper *wrp,
 		bool (*fp)(struct pmic_wrapper *))
 {
 	unsigned long timeout;
+	u32 v1, v2, v3;
 
 	timeout = jiffies + usecs_to_jiffies(10000);
 
 	do {
-		if (time_after(jiffies, timeout))
+		if (time_after(jiffies, timeout)) {
+			v1 = pwrap_readl(wrp, PWRAP_INF_BUSY_STA);
+			v2 = pwrap_readl(wrp, PWRAP_OTHER_BUSY_STA_0);
+			v3 = pwrap_readl(wrp, PWRAP_OTHER_BUSY_STA_1);
+			dev_info(wrp->dev, \
+				"PWRAP_INF_BUSY_STA=0x%x\n \
+				PWRAP_OTHER_BUSY_STA_0=0x%x\n \
+				PWRAP_OTHER_BUSY_STA_1=0x%x\n", \
+				v1, v2, v3);
+
+			if (fp(wrp) == 0) {
+				dev_info(wrp->dev, "[PWRAP] FSM Timeout\n");
+				if (HAS_CAP(wrp->master->caps, PWRAP_CAP_ARB))
+					pwrap_swinf_info(wrp);
+			}
 			return fp(wrp) ? 0 : -ETIMEDOUT;
+		}
 		if (fp(wrp))
 			return 0;
 	} while (1);
@@ -2052,7 +2094,7 @@ static struct pmic_wrapper_type pwrap_mt8195 = {
 	.int1_en_all = 0,
 	.spi_w = PWRAP_MAN_CMD_SPI_WRITE,
 	.wdt_src = PWRAP_WDT_SRC_MASK_ALL,
-	.caps = PWRAP_CAP_INT1_EN | PWRAP_CAP_ARB,
+	.caps = PWRAP_CAP_INT1_EN | PWRAP_CAP_ARB | PWRAP_CAP_LCD,
 	.init_reg_clock = pwrap_common_init_reg_clock,
 	.init_soc_specific = NULL,
 };
@@ -2249,6 +2291,12 @@ static int pwrap_probe(struct platform_device *pdev)
 			       "mt-pmic-pwrap", wrp);
 	if (ret)
 		goto err_out2;
+
+	/* Latency Counter Dowm Function */
+	if (HAS_CAP(wrp->master->caps, PWRAP_CAP_LCD)) {
+		dev_info(wrp->dev, "[pwrap_probe] NO Latency Counter Dowm Function\n");
+		//pwrap_writel(wrp, value, register);
+	}
 
 	wrp->regmap = devm_regmap_init(wrp->dev, NULL, wrp, wrp->slave->regmap);
 	if (IS_ERR(wrp->regmap)) {
