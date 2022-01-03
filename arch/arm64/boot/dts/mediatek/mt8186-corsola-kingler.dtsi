@@ -220,6 +220,10 @@
 	};
 };
 
+&i2c_tunnel {
+	google,remote-bus = <5>;
+};
+
 &pio {
 	/* dp brigde anx7625bh */
 	anx7625_dp_pins: anx7625bh-pins {
