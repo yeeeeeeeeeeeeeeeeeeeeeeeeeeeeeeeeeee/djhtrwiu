@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "172d3ad8_7f9253f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-04T23:11:44Z",
+      "side": 1,
+      "message": "Definitely needs to be posted upstream first. I\u0027d personally suggest just adding the table entries based on panel ID and not the compatible strings since it\u0027s a lot less data to hardcode and it sounds as if you don\u0027t need the compatible strings. Someone can always add it later if they need it. That will save the hassle of having to add device tree bindings.\n\nI looked at some of your numbers too and I think you need to adjust them.",
+      "revId": "8129924086ba6a15fbe986c8f811628f79ddf848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b5ddd2_9cd92aa6",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-04T23:11:44Z",
+      "side": 1,
+      "message": "Technically you only need to add to this table, possibly adding a few more entries similar to `delay_200_500_e50` (unless one of the pre-existing ones work for you). You don\u0027t actually need to add all the stuff above matching on compatible strings.\n\n* I guess you\u0027d need `delay_150_500_e50` for N116WHM-N45, except the datasheet I found shows 200 ms so you\u0027d just use `delay_200_500_e50`.\n* Probably `kingdisplay_kd116n29_30nk_c007` actually needs more delays. I did a bunch of research and tried to describe things in the timing diagram. Enable is, for instance `(T6-min + max(T7-max, T8-min))`. I think that means you need enable to be `80` for your panel. Disable looks like it\u0027s supposed to be 50 (t9-min). Unprepare should be 500 (t12-min).\n* I didn\u0027t look up the starry one--I\u0027ll let you do that.",
+      "range": {
+        "startLine": 1877,
+        "startChar": 36,
+        "endLine": 1877,
+        "endChar": 46
+      },
+      "revId": "8129924086ba6a15fbe986c8f811628f79ddf848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
