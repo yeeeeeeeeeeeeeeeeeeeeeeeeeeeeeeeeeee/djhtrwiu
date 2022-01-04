@@ -46,6 +46,30 @@
       },
       "revId": "494daaabaca8207dd0e98981cc60b339e44b28be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e02cde62_918e027b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-01-04T21:04:26Z",
+      "side": 1,
+      "message": "Ok. So please mark the patches V+1 when you think they\u0027re ready to land in the chromeos kernel tree. Then I\u0027ll take a look and CR+2 them.",
+      "parentUuid": "2f597066_326e5ee1",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "494daaabaca8207dd0e98981cc60b339e44b28be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
