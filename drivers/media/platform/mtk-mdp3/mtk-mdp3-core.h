@@ -75,11 +75,7 @@ struct mtk_mdp_driver_data {
 	const struct mdp_platform_config *mdp_cfg;
 	const enum mdp_comp_event *event;
 	unsigned int event_len;
-	const struct mdp_comp_list *comp_list;
 	const struct mdp_comp_data *comp_data;
-	unsigned int comp_data_len;
-	const struct mdp_comp_info *comp_info;
-	unsigned int comp_info_len;
 	const struct mdp_pipe_info *pipe_info;
 	unsigned int pipe_info_len;
 	const struct mdp_format *format;

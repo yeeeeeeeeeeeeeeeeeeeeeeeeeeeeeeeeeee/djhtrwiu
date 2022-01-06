@@ -115,7 +115,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		if (is_output_disable(ctx->param, count))
 			continue;
 
-		mtk_comp_id = data->comp_data[ctx->comp->id].match.public_id;
+		mtk_comp_id = path->comps[index].comp->public_id;
 		switch (mtk_comp_id) {
 		case MDP_COMP_ISP_IMGI:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_IMGI);
@@ -124,209 +124,209 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		case MDP_COMP_WPEI:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_WPEI);
 			mutex_id = data->pipe_info[j].mutex_id;
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_WPEI2:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_WPEI2);
 			mutex_id = data->pipe_info[j].mutex_id;
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_RDMA0:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_RDMA0);
 			mutex_id = data->pipe_info[j].mutex_id;
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RDMA0;
 			break;
 		case MDP_COMP_VPP1_SOUT:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_VPP1_SOUT);
 			mutex_id = data->pipe_info[j].mutex_id;
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
-			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->id].mutex.mod2;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
+			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->inner_id].mutex.mod2;
 			break;
 		case MDP_COMP_FG0:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_STITCH:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_HDR0:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_AAL0:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_RSZ0:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RSZ0;
 			break;
 		case MDP_COMP_TDSHP0:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_TDSHP0;
 			break;
 		case MDP_COMP_COLOR0:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_OVL0:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_PAD0:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_TCC0:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_CCORR0:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_WDMA:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_WDMA;
 			break;
 		case MDP_COMP_WROT0:
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_WROT0;
 			break;
 		case MDP_COMP_SPLIT:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_SPLIT);
 			mutex2_id = data->pipe_info[j].mutex_id;
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_SPLIT;
 			mutex2_sof = data->pipe_info[j].sof;
 			break;
 		case MDP_COMP_SPLIT2:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_SPLIT2);
 			mutex2_id = data->pipe_info[j].mutex_id;
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_SPLIT2;
 			mutex2_sof = data->pipe_info[j].sof;
 			break;
 		case MDP_COMP_RDMA1:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_RDMA1);
 			mutex2_id = data->pipe_info[j].mutex_id;
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_RDMA1;
 			break;
 		case MDP_COMP_RDMA2:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_RDMA2);
 			mutex2_id = data->pipe_info[j].mutex_id;
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_RDMA2;
 			break;
 		case MDP_COMP_RDMA3:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_RDMA3);
 			mutex2_id = data->pipe_info[j].mutex_id;
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_RDMA3;
 			break;
 		case MDP_COMP_VPP0_SOUT:
 			j = mdp_get_mutex_idx(data, MDP_PIPE_VPP0_SOUT);
 			mutex2_id = data->pipe_info[j].mutex_id;
-			subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
-			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->id].mutex.mod2;
+			subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
+			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->inner_id].mutex.mod2;
 			break;
 		case MDP_COMP_TCC1:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_FG1:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_FG2:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_FG3:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_HDR1:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_HDR2:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_HDR3:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_AAL1:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_AAL2:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_AAL3:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_RSZ1:
-			if (data->comp_data[ctx->comp->id].mutex.mmsys_id) {
-				subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			if (data->comp_data[ctx->comp->inner_id].mutex.mmsys_id) {
+				subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 				subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_RSZ1;
 			} else {
-				subfrm->mutex_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+				subfrm->mutex_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 				subfrm->sofs[subfrm->num_sofs++] = MDP_COMP_RSZ1;
 			}
 			break;
 		case MDP_COMP_RSZ2:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_RSZ2;
 			break;
 		case MDP_COMP_RSZ3:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_RSZ3;
 			break;
 		case MDP_COMP_TDSHP1:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_TDSHP1;
 			break;
 		case MDP_COMP_TDSHP2:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_TDSHP2;
 			break;
 		case MDP_COMP_TDSHP3:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_TDSHP3;
 			break;
 		case MDP_COMP_COLOR1:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_COLOR2:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_COLOR3:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_OVL1:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_PAD1:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_PAD2:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_PAD3:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			break;
 		case MDP_COMP_WROT1:
-			subfrm->mutex2_mod |= data->comp_data[ctx->comp->id].mutex.mod;
+			subfrm->mutex2_mod |= data->comp_data[ctx->comp->inner_id].mutex.mod;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_WROT1;
 			break;
 		case MDP_COMP_WROT2:
-			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->id].mutex.mod2;
+			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->inner_id].mutex.mod2;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_WROT2;
 			break;
 		case MDP_COMP_WROT3:
-			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->id].mutex.mod2;
+			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->inner_id].mutex.mod2;
 			subfrm->sof2s[subfrm->num_sof2s++] = MDP_COMP_WROT3;
 			break;
 		case MDP_COMP_VDO0DL0:
-			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->id].mutex.mod2;
+			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->inner_id].mutex.mod2;
 			break;
 		case MDP_COMP_VDO1DL0:
-			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->id].mutex.mod2;
+			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->inner_id].mutex.mod2;
 			break;
 		case MDP_COMP_VDO0DL1:
-			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->id].mutex.mod2;
+			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->inner_id].mutex.mod2;
 			break;
 		case MDP_COMP_VDO1DL1:
-			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->id].mutex.mod2;
+			subfrm->mutex2_mod2 |= data->comp_data[ctx->comp->inner_id].mutex.mod2;
 			break;
 		default:
 			break;

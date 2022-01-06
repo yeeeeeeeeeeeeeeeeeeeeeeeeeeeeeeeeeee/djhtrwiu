@@ -38,60 +38,7 @@
 		(((mask) & (ofst##_MASK)) == (ofst##_MASK)) ? \
 			(0xffffffff) : (mask), ##__VA_ARGS__)
 
-#define MDP_CAMIN       get_comp_camin()
-#define MDP_CAMIN2      get_comp_camin2()
-#define MDP_RDMA0       get_comp_rdma0()
-#define MDP_AAL0        get_comp_aal0()
-#define MDP_CCORR0      get_comp_ccorr0()
-#define MDP_RSZ0        get_comp_rsz0()
-#define MDP_RSZ1        get_comp_rsz1()
-#define MDP_TDSHP0      get_comp_tdshp0()
-#define MDP_COLOR0      get_comp_color0()
-#define MDP_WROT0       get_comp_wrot0()
-#define MDP_WDMA        get_comp_wdma()
-#define MDP_MERGE2      get_comp_merge2()
-#define MDP_MERGE3      get_comp_merge3()
-
-enum mdp_comp_type {
-	MDP_COMP_TYPE_INVALID = 0,
-
-	MDP_COMP_TYPE_IMGI,
-	MDP_COMP_TYPE_WPEI,
-
-	MDP_COMP_TYPE_RDMA,
-	MDP_COMP_TYPE_RSZ,
-	MDP_COMP_TYPE_WROT,
-	MDP_COMP_TYPE_WDMA,
-	MDP_COMP_TYPE_PATH1,
-	MDP_COMP_TYPE_PATH2,
-	MDP_COMP_TYPE_SPLIT,
-	MDP_COMP_TYPE_STITCH,
-	MDP_COMP_TYPE_FG,
-	MDP_COMP_TYPE_OVL,
-	MDP_COMP_TYPE_PAD,
-	MDP_COMP_TYPE_MERGE,
-
-	MDP_COMP_TYPE_TDSHP,
-	MDP_COMP_TYPE_COLOR,
-	MDP_COMP_TYPE_DRE,
-	MDP_COMP_TYPE_CCORR,
-	MDP_COMP_TYPE_HDR,
-	MDP_COMP_TYPE_AAL,
-	MDP_COMP_TYPE_TCC,
-
-	MDP_COMP_TYPE_EXTO,	/* External path */
-	MDP_COMP_TYPE_DL_PATH1, /* Direct-link path1 */
-	MDP_COMP_TYPE_DL_PATH2, /* Direct-link path2 */
-	MDP_COMP_TYPE_DL_PATH3, /* Direct-link path3 */
-	MDP_COMP_TYPE_DL_PATH4, /* Direct-link path4 */
-	MDP_COMP_TYPE_DL_PATH5, /* Direct-link path5 */
-	MDP_COMP_TYPE_DL_PATH6, /* Direct-link path6 */
-	MDP_COMP_TYPE_DUMMY,
-
-	MDP_COMP_TYPE_COUNT	/* ALWAYS keep at the end */
-};
-
-enum mdp_comp_id {
+			enum mdp_comp_id {
 	MDP_COMP_INVALID = -1,     /* Invalid engine */
 
 	/* MT8183 Comp id */
@@ -128,8 +75,7 @@ enum mdp_comp_id {
 	MT8183_MDP_COMP_RSZ2,           /* 23 */
 	MT8183_MDP_COMP_TDSHP1,         /* 24 */
 	MT8183_MDP_COMP_WROT1,          /* 25 */
-	MT8183_MDP_MAX_COMP_COUNT,
-
+	
 	/* MT8195 Comp id */
 	/* ISP */
 	MT8195_MDP_COMP_WPEI = 0,
@@ -198,9 +144,46 @@ enum mdp_comp_id {
 	MT8195_MDP_COMP_VDO1DL0,        /* 60 */
 	MT8195_MDP_COMP_VDO0DL1,        /* 61 */
 	MT8195_MDP_COMP_VDO1DL1,        /* 62 */
-	MT8195_MDP_MAX_COMP_COUNT,
 
 	MDP_MAX_COMP      /* ALWAYS keep at the end */
+};
+enum mdp_comp_type {
+	MDP_COMP_TYPE_INVALID = 0,
+
+	MDP_COMP_TYPE_IMGI,
+	MDP_COMP_TYPE_WPEI,
+
+	MDP_COMP_TYPE_RDMA,
+	MDP_COMP_TYPE_RSZ,
+	MDP_COMP_TYPE_WROT,
+	MDP_COMP_TYPE_WDMA,
+	MDP_COMP_TYPE_PATH1,
+	MDP_COMP_TYPE_PATH2,
+	MDP_COMP_TYPE_SPLIT,
+	MDP_COMP_TYPE_STITCH,
+	MDP_COMP_TYPE_FG,
+	MDP_COMP_TYPE_OVL,
+	MDP_COMP_TYPE_PAD,
+	MDP_COMP_TYPE_MERGE,
+
+	MDP_COMP_TYPE_TDSHP,
+	MDP_COMP_TYPE_COLOR,
+	MDP_COMP_TYPE_DRE,
+	MDP_COMP_TYPE_CCORR,
+	MDP_COMP_TYPE_HDR,
+	MDP_COMP_TYPE_AAL,
+	MDP_COMP_TYPE_TCC,
+
+	MDP_COMP_TYPE_EXTO,	/* External path */
+	MDP_COMP_TYPE_DL_PATH1, /* Direct-link path1 */
+	MDP_COMP_TYPE_DL_PATH2, /* Direct-link path2 */
+	MDP_COMP_TYPE_DL_PATH3, /* Direct-link path3 */
+	MDP_COMP_TYPE_DL_PATH4, /* Direct-link path4 */
+	MDP_COMP_TYPE_DL_PATH5, /* Direct-link path5 */
+	MDP_COMP_TYPE_DL_PATH6, /* Direct-link path6 */
+	MDP_COMP_TYPE_DUMMY,
+
+	MDP_COMP_TYPE_COUNT	/* ALWAYS keep at the end */
 };
 
 enum mdp_comp_event {
@@ -260,72 +243,10 @@ enum mdp_mmsys_config_id {
 	MDP_MAX_CONFIG_COUNT
 };
 
-struct mdp_comp_list {
-	enum mdp_comp_id wpei;
-	enum mdp_comp_id wpeo;
-	enum mdp_comp_id wpei2;
-	enum mdp_comp_id wpeo2;
-	enum mdp_comp_id camin;
-	enum mdp_comp_id camin2;
-	enum mdp_comp_id split;
-	enum mdp_comp_id split2;
-	enum mdp_comp_id rdma0;
-	enum mdp_comp_id rdma1;
-	enum mdp_comp_id rdma2;
-	enum mdp_comp_id rdma3;
-	enum mdp_comp_id stitch;
-	enum mdp_comp_id fg0;
-	enum mdp_comp_id fg1;
-	enum mdp_comp_id fg2;
-	enum mdp_comp_id fg3;
-	enum mdp_comp_id hdr0;
-	enum mdp_comp_id hdr1;
-	enum mdp_comp_id hdr2;
-	enum mdp_comp_id hdr3;
-	enum mdp_comp_id aal0;
-	enum mdp_comp_id aal1;
-	enum mdp_comp_id aal2;
-	enum mdp_comp_id aal3;
-	enum mdp_comp_id rsz0;
-	enum mdp_comp_id rsz1;
-	enum mdp_comp_id rsz2;
-	enum mdp_comp_id rsz3;
-	enum mdp_comp_id tdshp0;
-	enum mdp_comp_id tdshp1;
-	enum mdp_comp_id tdshp2;
-	enum mdp_comp_id tdshp3;
-	enum mdp_comp_id color0;
-	enum mdp_comp_id color1;
-	enum mdp_comp_id color2;
-	enum mdp_comp_id color3;
-	enum mdp_comp_id ccorr0;
-	enum mdp_comp_id ovl0;
-	enum mdp_comp_id ovl1;
-	enum mdp_comp_id pad0;
-	enum mdp_comp_id pad1;
-	enum mdp_comp_id pad2;
-	enum mdp_comp_id pad3;
-	enum mdp_comp_id tcc0;
-	enum mdp_comp_id tcc1;
-	enum mdp_comp_id wrot0;
-	enum mdp_comp_id wrot1;
-	enum mdp_comp_id wrot2;
-	enum mdp_comp_id wrot3;
-	enum mdp_comp_id merge2;
-	enum mdp_comp_id merge3;
-	enum mdp_comp_id wdma;
-	enum mdp_comp_id vdo0dl0;
-	enum mdp_comp_id vdo1dl0;
-	enum mdp_comp_id vdo0dl1;
-	enum mdp_comp_id vdo1dl1;
-	enum mdp_comp_id path0_sout;
-	enum mdp_comp_id path1_sout;
-};
-
 struct mdp_comp_match {
 	enum mdp_comp_type	type;
 	u32			alias_id;
-	enum mtk_mdp_comp_id public_id;
+	enum mdp_comp_id inner_id;
 };
 
 struct mdp_mutex_info {
@@ -334,16 +255,17 @@ struct mdp_mutex_info {
 	u32 mod2;
 };
 
-struct mdp_comp_data {
-	struct mdp_comp_match match;
-	struct mdp_mutex_info mutex;
-};
-
 /* Used to describe the item order in MDP property */
 struct mdp_comp_info {
 	u32	clk_num;
 	u32 clk_ofst;
 	u32	dts_reg_ofst;
+};
+
+struct mdp_comp_data {
+	struct mdp_comp_match match;
+	struct mdp_comp_info info;
+	struct mdp_mutex_info mutex;
 };
 
 struct hyfbc_init_info {
@@ -366,7 +288,8 @@ struct mdp_comp {
 	struct clk			*clks[6];
 	struct device			*comp_dev;
 	enum mdp_comp_type		type;
-	enum mdp_comp_id		id;
+	enum mdp_comp_id		inner_id;
+	enum mtk_mdp_comp_id		public_id;
 	u32				alias_id;
 	const struct mdp_comp_ops	*ops;
 };
@@ -394,19 +317,7 @@ struct mdp_comp_ops {
 
 struct mdp_dev;
 
-enum mdp_comp_id get_comp_camin(void);
-enum mdp_comp_id get_comp_camin2(void);
-enum mdp_comp_id get_comp_rdma0(void);
-enum mdp_comp_id get_comp_aal0(void);
-enum mdp_comp_id get_comp_ccorr0(void);
-enum mdp_comp_id get_comp_rsz0(void);
-enum mdp_comp_id get_comp_rsz1(void);
-enum mdp_comp_id get_comp_tdshp0(void);
-enum mdp_comp_id get_comp_color0(void);
-enum mdp_comp_id get_comp_wrot0(void);
-enum mdp_comp_id get_comp_wdma(void);
-enum mdp_comp_id get_comp_merge2(void);
-enum mdp_comp_id get_comp_merge3(void);
+enum mdp_comp_id get_comp_inner_id(struct mdp_dev *mdp_dev, enum mtk_mdp_comp_id id);
 
 int mdp_component_init(struct mdp_dev *mdp);
 void mdp_component_deinit(struct mdp_dev *mdp);

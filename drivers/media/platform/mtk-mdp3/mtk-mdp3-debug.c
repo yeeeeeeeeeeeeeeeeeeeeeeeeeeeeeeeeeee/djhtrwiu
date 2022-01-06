@@ -929,23 +929,25 @@ static void mdp_platform_function_setting(void)
 
 int32_t mdp_dump_info(uint64_t comp_flag, int log_level)
 {
-	if (comp_flag & (1LL << MDP_RDMA0))
+	struct mdp_dev *mdp = platform_get_drvdata(g_mdp_debug.mdp_device);
+
+	if (comp_flag & (1LL << get_comp_inner_id(mdp, MDP_COMP_RDMA0)))
 		mdp_dump_rdma_common(MDP_RDMA0_BASE, "RDMA0");
-	if (comp_flag & (1LL << MDP_AAL0))
+	if (comp_flag & (1LL << get_comp_inner_id(mdp, MDP_COMP_AAL0)))
 		mdp_dump_aal(MDP_AAL_BASE, "AAL0");
-	if (comp_flag & (1LL << MDP_CCORR0))
+	if (comp_flag & (1LL << get_comp_inner_id(mdp, MDP_COMP_CCORR0)))
 		mdp_dump_ccorr(MDP_CCORR_BASE, "CCORR0");
-	if (comp_flag & (1LL << MDP_RSZ0))
+	if (comp_flag & (1LL << get_comp_inner_id(mdp, MDP_COMP_RSZ0)))
 		mdp_get_func()->mdp_dump_rsz(MDP_RSZ0_BASE, "RSZ0");
-	if (comp_flag & (1LL << MDP_RSZ1))
+	if (comp_flag & (1LL << get_comp_inner_id(mdp, MDP_COMP_RSZ1)))
 		mdp_get_func()->mdp_dump_rsz(MDP_RSZ1_BASE, "RSZ1");
-	if (comp_flag & (1LL << MDP_TDSHP0))
+	if (comp_flag & (1LL << get_comp_inner_id(mdp, MDP_COMP_TDSHP0)))
 		mdp_get_func()->mdp_dump_tdshp(MDP_TDSHP_BASE, "TDSHP");
-	if (comp_flag & (1LL << MDP_COLOR0))
+	if (comp_flag & (1LL << get_comp_inner_id(mdp, MDP_COMP_COLOR0)))
 		mdp_dump_color_common(MDP_COLOR_BASE, "COLOR0");
-	if (comp_flag & (1LL << MDP_WROT0))
+	if (comp_flag & (1LL << get_comp_inner_id(mdp, MDP_COMP_WROT0)))
 		mdp_dump_rot_common(MDP_WROT0_BASE, "WROT0");
-	if (comp_flag & (1LL << MDP_WDMA))
+	if (comp_flag & (1LL << get_comp_inner_id(mdp, MDP_COMP_WDMA)))
 		mdp_dump_wdma_common(MDP_WDMA_BASE, "WDMA");
 
 	return 0;

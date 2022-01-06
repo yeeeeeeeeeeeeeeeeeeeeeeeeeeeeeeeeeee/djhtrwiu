@@ -31,71 +31,11 @@
 	((mdp)->mdp_data->comp_data[id].match.type == MDP_COMP_TYPE_WROT)
 #define byte2pixel(byte) ((byte) / 2)
 
-static struct mdp_comp_list comp_list;
-
-enum mdp_comp_id get_comp_camin(void)
+enum mdp_comp_id get_comp_inner_id(struct mdp_dev *mdp_dev, enum mtk_mdp_comp_id id)
 {
-	return comp_list.camin;
-}
-
-enum mdp_comp_id get_comp_camin2(void)
-{
-	return comp_list.camin2;
-}
-
-enum mdp_comp_id get_comp_rdma0(void)
-{
-	return comp_list.rdma0;
-}
-
-enum mdp_comp_id get_comp_aal0(void)
-{
-	return comp_list.aal0;
-}
-
-enum mdp_comp_id get_comp_ccorr0(void)
-{
-	return comp_list.ccorr0;
-}
-
-enum mdp_comp_id get_comp_rsz0(void)
-{
-	return comp_list.rsz0;
-}
-
-enum mdp_comp_id get_comp_rsz1(void)
-{
-	return comp_list.rsz1;
-}
-
-enum mdp_comp_id get_comp_tdshp0(void)
-{
-	return comp_list.tdshp0;
-}
-
-enum mdp_comp_id get_comp_color0(void)
-{
-	return comp_list.color0;
-}
-
-enum mdp_comp_id get_comp_wrot0(void)
-{
-	return comp_list.wrot0;
-}
-
-enum mdp_comp_id get_comp_wdma(void)
-{
-	return comp_list.wdma;
-}
-
-enum mdp_comp_id get_comp_merge2(void)
-{
-	return comp_list.merge2;
-}
-
-enum mdp_comp_id get_comp_merge3(void)
-{
-	return comp_list.merge3;
+	if (!mdp_dev)
+		return MDP_COMP_INVALID;
+	return mdp_dev->mdp_data->comp_data[id].match.inner_id;
 }
 
 static const struct mdp_platform_config *__get_plat_cfg(const struct mdp_comp_ctx *ctx)
@@ -109,12 +49,16 @@ static const struct mdp_platform_config *__get_plat_cfg(const struct mdp_comp_ct
 static s64 get_comp_flag(const struct mdp_comp_ctx *ctx)
 {
 	const struct mdp_platform_config *mdp_cfg = __get_plat_cfg(ctx);
+	enum mdp_comp_id rdma0, rsz1;
+
+	rdma0 = get_comp_inner_id(ctx->comp->mdp_dev, MDP_COMP_RDMA0);
+	rsz1 = get_comp_inner_id(ctx->comp->mdp_dev, MDP_COMP_RSZ1);
 
 	if (mdp_cfg && mdp_cfg->rdma_rsz1_sram_sharing)
-		if (ctx->comp->id == MDP_RDMA0)
-			return BIT(MDP_RDMA0) | BIT(MDP_RSZ1);
+		if (ctx->comp->inner_id == rdma0)
+			return BIT(rdma0) | BIT(rsz1);
 
-	return BIT(ctx->comp->id);
+	return BIT(ctx->comp->inner_id);
 }
 
 static int init_rdma(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
@@ -122,12 +66,16 @@ static int init_rdma(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 	const struct mdp_platform_config *mdp_cfg = __get_plat_cfg(ctx);
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
+	enum mdp_comp_id rdma0, rsz1;
+
+	rdma0 = get_comp_inner_id(ctx->comp->mdp_dev, MDP_COMP_RDMA0);
+	rsz1 = get_comp_inner_id(ctx->comp->mdp_dev, MDP_COMP_RSZ1);
 
 	if (mdp_cfg && mdp_cfg->rdma_rsz1_sram_sharing) {
-		struct mdp_comp *prz1 = ctx->comp->mdp_dev->comp[MDP_RSZ1];
+		struct mdp_comp *prz1 = ctx->comp->mdp_dev->comp[rsz1];
 
 		/* Disable RSZ1 */
-		if (ctx->comp->id == MDP_RDMA0 && prz1)
+		if (ctx->comp->inner_id == rdma0 && prz1)
 			MM_REG_WRITE(cmd, subsys_id, prz1->reg_base, PRZ_ENABLE,
 				     0x0, BIT(0));
 	}
@@ -343,11 +291,10 @@ static int config_rdma_subfrm(struct mdp_comp_ctx *ctx,
 static int wait_rdma_event(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 {
 	struct device *dev = &ctx->comp->mdp_dev->pdev->dev;
+	enum mtk_mdp_comp_id id = ctx->comp->public_id;
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
 	int evt = -1;
-	const struct mtk_mdp_driver_data *data = ctx->comp->mdp_dev->mdp_data;
-	enum mtk_mdp_comp_id id = data->comp_data[ctx->comp->id].match.public_id;
 
 	switch (id) {
 	case MDP_COMP_RDMA0:
@@ -528,6 +475,10 @@ static int config_rsz_subfrm(struct mdp_comp_ctx *ctx,
 	const struct mdp_platform_config *mdp_cfg = __get_plat_cfg(ctx);
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
+	enum mdp_comp_id merge2, merge3;
+
+	merge2 = get_comp_inner_id(ctx->comp->mdp_dev, MDP_COMP_MERGE2);
+	merge3 = get_comp_inner_id(ctx->comp->mdp_dev, MDP_COMP_MERGE3);
 
 	MM_REG_WRITE(cmd, subsys_id, base, PRZ_CONTROL_2, subfrm->control2,
 		     0x00003800);
@@ -561,12 +512,12 @@ static int config_rsz_subfrm(struct mdp_comp_ctx *ctx,
 	if (mdp_cfg && mdp_cfg->mdp_version_8195) {
 		struct mdp_comp *merge;
 		const struct mtk_mdp_driver_data *data = ctx->comp->mdp_dev->mdp_data;
-		enum mtk_mdp_comp_id id = data->comp_data[ctx->comp->id].match.public_id;
+		enum mtk_mdp_comp_id id = ctx->comp->public_id;
 		u32 alias_id;
 
 		switch(id) {
 		case MDP_COMP_RSZ2:
-			merge = ctx->comp->mdp_dev->comp[MDP_MERGE2];
+			merge = ctx->comp->mdp_dev->comp[merge2];
 
 			alias_id = data->config_table[CONFIG_SVPP2_BUF_BF_RSZ_SWITCH];
 			mtk_mmsys_mdp_write_config(ctx->comp->mdp_dev->mdp_mmsys2,
@@ -574,7 +525,7 @@ static int config_rsz_subfrm(struct mdp_comp_ctx *ctx,
 						   subfrm->rsz_switch, 0xFFFFFFFF);
 			break;
 		case MDP_COMP_RSZ3:
-			merge = ctx->comp->mdp_dev->comp[MDP_MERGE3];
+			merge = ctx->comp->mdp_dev->comp[merge3];
 
 			alias_id = data->config_table[CONFIG_SVPP3_BUF_BF_RSZ_SWITCH];
 			mtk_mmsys_mdp_write_config(ctx->comp->mdp_dev->mdp_mmsys2,
@@ -1254,11 +1205,10 @@ static int wait_wrot_event(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 {
 	struct device *dev = &ctx->comp->mdp_dev->pdev->dev;
 	const struct mdp_platform_config *mdp_cfg = __get_plat_cfg(ctx);
+	enum mtk_mdp_comp_id id = ctx->comp->public_id;
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
 	int evt = -1;
-	const struct mtk_mdp_driver_data *data = ctx->comp->mdp_dev->mdp_data;
-	enum mtk_mdp_comp_id id = data->comp_data[ctx->comp->id].match.public_id;
 
 	switch (id) {
 	case MDP_COMP_WROT0:
@@ -1450,14 +1400,18 @@ static int init_isp(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 {
 	struct device *dev = ctx->comp->mdp_dev->mdp_mmsys;
 	const struct isp_data *isp = &ctx->param->isp;
+	enum mdp_comp_id camin, camin2;
+
+	camin = get_comp_inner_id(ctx->comp->mdp_dev, MDP_COMP_CAMIN);
+	camin2 = get_comp_inner_id(ctx->comp->mdp_dev, MDP_COMP_CAMIN2);
 
 	/* Direct link */
-	if (isp->dl_flags & BIT(MDP_CAMIN)) {
+	if (isp->dl_flags & BIT(camin)) {
 		dev_dbg(dev, "SW_RST ASYNC");
 		mtk_mmsys_mdp_isp_ctrl(dev, cmd, MDP_COMP_CAMIN);
 	}
 
-	if (isp->dl_flags & BIT(MDP_CAMIN2)) {
+	if (isp->dl_flags & BIT(camin2)) {
 		dev_dbg(dev, "SW_RST ASYNC2");
 		mtk_mmsys_mdp_isp_ctrl(dev, cmd, MDP_COMP_CAMIN2);
 	}
@@ -1570,12 +1524,16 @@ static int wait_isp_event(struct mdp_comp_ctx *ctx, struct mmsys_cmdq_cmd *cmd)
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
 	int evt;
+	enum mdp_comp_id camin, camin2;
+
+	camin = get_comp_inner_id(ctx->comp->mdp_dev, MDP_COMP_CAMIN);
+	camin2 = get_comp_inner_id(ctx->comp->mdp_dev, MDP_COMP_CAMIN2);
 
 	/* MDP_DL_SEL: select MDP_CROP */
-	if (isp->dl_flags & BIT(MDP_CAMIN))
+	if (isp->dl_flags & BIT(camin))
 		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x30, 0x0, BIT(9));
 	/* MDP2_DL_SEL: select MDP_CROP2 */
-	if (isp->dl_flags & BIT(MDP_CAMIN2))
+	if (isp->dl_flags & BIT(camin2))
 		MM_REG_WRITE_MASK(cmd, subsys_id, base, 0x30, 0x0,
 				  BIT(10) | BIT(11));
 
@@ -1708,53 +1666,56 @@ static const struct mdp_comp_ops *mdp_comp_ops[MDP_COMP_TYPE_COUNT] = {
 
 static const struct of_device_id mdp_comp_dt_ids[] = {
 	{
-		.compatible = "mediatek,mt8183-mdp3-rdma",
-		.data = (void *)MDP_COMP_TYPE_RDMA,
+		.compatible = "mediatek,mt8183-mdp3-rdma0",
+		.data = (void *)MDP_COMP_RDMA0,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-ccorr",
-		.data = (void *)MDP_COMP_TYPE_CCORR,
+		.data = (void *)MDP_COMP_CCORR0,
 	}, {
-		.compatible = "mediatek,mt8183-mdp3-rsz",
-		.data = (void *)MDP_COMP_TYPE_RSZ,
+		.compatible = "mediatek,mt8183-mdp3-rsz0",
+		.data = (void *)MDP_COMP_RSZ0,
 	}, {
-		.compatible = "mediatek,mt8183-mdp3-wrot",
-		.data = (void *)MDP_COMP_TYPE_WROT,
+		.compatible = "mediatek,mt8183-mdp3-rsz1",
+		.data = (void *)MDP_COMP_RSZ1,
+	}, {
+		.compatible = "mediatek,mt8183-mdp3-wrot0",
+		.data = (void *)MDP_COMP_WROT0,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-wdma",
-		.data = (void *)MDP_COMP_TYPE_WDMA,
+		.data = (void *)MDP_COMP_WDMA,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-split",
-		.data = (void *)MDP_COMP_TYPE_SPLIT,
+		.data = (void *)MDP_COMP_SPLIT,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-stitch",
-		.data = (void *)MDP_COMP_TYPE_STITCH,
+		.data = (void *)MDP_COMP_STITCH,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-fg",
-		.data = (void *)MDP_COMP_TYPE_FG,
+		.data = (void *)MDP_COMP_FG0,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-hdr",
-		.data = (void *)MDP_COMP_TYPE_HDR,
+		.data = (void *)MDP_COMP_HDR0,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-aal",
-		.data = (void *)MDP_COMP_TYPE_AAL,
+		.data = (void *)MDP_COMP_AAL0,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-merge",
-		.data = (void *)MDP_COMP_TYPE_MERGE,
+		.data = (void *)MDP_COMP_MERGE2,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-tdshp",
-		.data = (void *)MDP_COMP_TYPE_TDSHP,
+		.data = (void *)MDP_COMP_TDSHP0,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-color",
-		.data = (void *)MDP_COMP_TYPE_COLOR,
+		.data = (void *)MDP_COMP_COLOR0,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-ovl",
-		.data = (void *)MDP_COMP_TYPE_OVL,
+		.data = (void *)MDP_COMP_OVL0,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-pad",
-		.data = (void *)MDP_COMP_TYPE_PAD,
+		.data = (void *)MDP_COMP_PAD0,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-tcc",
-		.data = (void *)MDP_COMP_TYPE_TCC,
+		.data = (void *)MDP_COMP_TCC0,
 	},
 	{}
 };
@@ -1762,60 +1723,49 @@ static const struct of_device_id mdp_comp_dt_ids[] = {
 static const struct of_device_id mdp_sub_comp_dt_ids[] = {
 	{
 		.compatible = "mediatek,mt8183-mdp3-path1",
-		.data = (void *)MDP_COMP_TYPE_PATH1,
+		.data = (void *)MDP_COMP_PATH0_SOUT,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-path2",
-		.data = (void *)MDP_COMP_TYPE_PATH2,
+		.data = (void *)MDP_COMP_PATH1_SOUT,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-imgi",
-		.data = (void *)MDP_COMP_TYPE_IMGI,
+		.data = (void *)MDP_COMP_ISP_IMGI,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-exto",
-		.data = (void *)MDP_COMP_TYPE_EXTO,
+		.data = (void *)MDP_COMP_ISP_IMGO,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-path1",
-		.data = (void *)MDP_COMP_TYPE_PATH1,
+		.data = (void *)MDP_COMP_VPP0_SOUT,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-path2",
-		.data = (void *)MDP_COMP_TYPE_PATH2,
+		.data = (void *)MDP_COMP_VPP1_SOUT,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-dl1",
-		.data = (void *)MDP_COMP_TYPE_DL_PATH1,
+		.data = (void *)MDP_COMP_CAMIN,
 	}, {
 		.compatible = "mediatek,mt8183-mdp3-dl2",
-		.data = (void *)MDP_COMP_TYPE_DL_PATH2,
+		.data = (void *)MDP_COMP_CAMIN2,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-dl1",
-		.data = (void *)MDP_COMP_TYPE_DL_PATH1,
+		.data = (void *)MDP_COMP_CAMIN,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-dl2",
-		.data = (void *)MDP_COMP_TYPE_DL_PATH2,
+		.data = (void *)MDP_COMP_CAMIN2,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-dl3",
-		.data = (void *)MDP_COMP_TYPE_DL_PATH3,
+		.data = (void *)MDP_COMP_VDO0DL0,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-dl4",
-		.data = (void *)MDP_COMP_TYPE_DL_PATH4,
+		.data = (void *)MDP_COMP_VDO1DL0,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-dl5",
-		.data = (void *)MDP_COMP_TYPE_DL_PATH5,
+		.data = (void *)MDP_COMP_VDO0DL1,
 	}, {
 		.compatible = "mediatek,mt8195-mdp3-dl6",
-		.data = (void *)MDP_COMP_TYPE_DL_PATH6,
+		.data = (void *)MDP_COMP_VDO1DL1,
 	},
 	{}
 };
-
-static int mdp_comp_get_id(struct mdp_dev *mdp, enum mdp_comp_type type, u32 alias_id)
-{
-	int i;
-
-	for (i = 0; i < mdp->mdp_data->comp_data_len; i++)
-		if (mdp->mdp_data->comp_data[i].match.type == type &&
-		    mdp->mdp_data->comp_data[i].match.alias_id == alias_id)
-			return i;
-	return -ENODEV;
-}
 
 void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 {
@@ -1826,7 +1776,7 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 		if (err < 0)
 			dev_err(dev,
 				"Failed to get power, err %d. type:%d id:%d\n",
-				err, comp->type, comp->id);
+				err, comp->type, comp->inner_id);
 	}
 
 	for (i = 0; i < ARRAY_SIZE(comp->clks); i++) {
@@ -1836,7 +1786,7 @@ void mdp_comp_clock_on(struct device *dev, struct mdp_comp *comp)
 		if (err)
 			dev_err(dev,
 				"Failed to enable clk %d. type:%d id:%d\n",
-				i, comp->type, comp->id);
+				i, comp->type, comp->inner_id);
 	}
 }
 
@@ -1885,11 +1835,11 @@ static int mdp_get_subsys_id(struct mdp_dev *mdp, struct device *dev, struct dev
 
 	if (!comp_pdev) {
 		dev_err(dev, "get comp_pdev fail! comp id=%d type=%d\n",
-			comp->id, comp->type);
+			comp->inner_id, comp->type);
 		return -ENODEV;
 	}
 
-	index = mdp->mdp_data->comp_info[comp->type].dts_reg_ofst;
+	index = mdp->mdp_data->comp_data[comp->inner_id].info.dts_reg_ofst;
 	ret = cmdq_dev_get_client_reg(&comp_pdev->dev, &cmdq_reg, index);
 	if (ret != 0) {
 		dev_err(&comp_pdev->dev, "cmdq_dev_get_subsys fail!\n");
@@ -1907,7 +1857,7 @@ static void __mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 {
 	struct resource res;
 	phys_addr_t base;
-	int index = mdp->mdp_data->comp_info[comp->type].dts_reg_ofst;
+	int index = mdp->mdp_data->comp_data[comp->inner_id].info.dts_reg_ofst;
 
 	if (of_address_to_resource(node, index, &res) < 0)
 		base = 0L;
@@ -1920,26 +1870,27 @@ static void __mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 }
 
 static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
-			 struct mdp_comp *comp, enum mdp_comp_id id)
+			 struct mdp_comp *comp, enum mtk_mdp_comp_id id)
 {
 	struct device *dev = &mdp->pdev->dev;
 	int clk_num;
 	int clk_ofst;
 	int i;
 
-	if (id < 0 || id >= mdp->mdp_data->comp_data_len) {
+	if (id < 0 || id >= MDP_MAX_COMP_COUNT) {
 		dev_err(dev, "Invalid component id %d\n", id);
 		return -EINVAL;
 	}
 
+	comp->public_id = id;
 	comp->type = mdp->mdp_data->comp_data[id].match.type;
-	comp->id = id;
+	comp->inner_id = mdp->mdp_data->comp_data[id].match.inner_id;
 	comp->alias_id = mdp->mdp_data->comp_data[id].match.alias_id;
 	comp->ops = mdp_comp_ops[comp->type];
 	__mdp_comp_init(mdp, node, comp);
 
-	clk_num = mdp->mdp_data->comp_info[comp->type].clk_num;
-	clk_ofst = mdp->mdp_data->comp_info[comp->type].clk_ofst;
+	clk_num = mdp->mdp_data->comp_data[id].info.clk_num;
+	clk_ofst = mdp->mdp_data->comp_data[id].info.clk_ofst;
 
 	for (i = 0; i < clk_num; i++) {
 		comp->clks[i] = of_clk_get(node, i + clk_ofst);
@@ -1954,7 +1905,7 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 
 static struct mdp_comp *mdp_comp_create(struct mdp_dev *mdp,
 					struct device_node *node,
-					enum mdp_comp_id id)
+					enum mtk_mdp_comp_id id)
 {
 	struct device *dev = &mdp->pdev->dev;
 	struct mdp_comp *comp;
@@ -1975,47 +1926,33 @@ static struct mdp_comp *mdp_comp_create(struct mdp_dev *mdp,
 	mdp->comp[id] = comp;
 	mdp->comp[id]->mdp_dev = mdp;
 
-	dev_info(dev, "%s type:%d alias:%d id:%d base:%#x regs:%p\n",
-		 dev->of_node->name, comp->type, comp->alias_id, id,
+	dev_info(dev, "%s type:%d alias:%d public id:%d inner_id:%d base:%#x regs:%p\n",
+		 dev->of_node->name, comp->type, comp->alias_id, id, comp->inner_id,
 		 (u32)comp->reg_base, comp->regs);
 	return comp;
 }
 
 static int mdp_sub_comps_create(struct mdp_dev *mdp, struct device_node *node)
 {
-	struct device *dev = &mdp->pdev->dev;
 	struct property *prop;
 	const char *name;
 	int index = 0;
 
 	of_property_for_each_string(node, "mediatek,mdp3-comps", prop, name) {
 		const struct of_device_id *matches = mdp_sub_comp_dt_ids;
-		enum mdp_comp_type type = MDP_COMP_TYPE_INVALID;
-		u32 alias_id;
-		int id, ret;
+		enum mtk_mdp_comp_id id = MDP_COMP_NONE;
 		struct mdp_comp *comp;
 
 		for (; matches->compatible[0]; matches++) {
 			if (of_compat_cmp(name, matches->compatible,
 					  strlen(matches->compatible)) == 0) {
-				type = (enum mdp_comp_type)matches->data;
+				id = (enum mtk_mdp_comp_id)matches->data;
 				break;
 			}
 		}
 
-		ret = of_property_read_u32_index(node, "mediatek,mdp3-comp-ids",
-						 index, &alias_id);
-		if (ret) {
-			dev_warn(dev, "Skipping unknown component %s\n", name);
-			return ret;
-		}
-
-		id = mdp_comp_get_id(mdp, type, alias_id);
-		if (id < 0) {
-			dev_err(dev, "Failed to get comp id: %s (%d, %d)\n",
-				name, type, alias_id);
+		if (id == MDP_COMP_NONE)
 			return -ENODEV;
-		}
 
 		comp = mdp_comp_create(mdp, node, id);
 		if (IS_ERR(comp))
@@ -2056,16 +1993,13 @@ int mdp_component_init(struct mdp_dev *mdp)
 	struct device *dev = &mdp->pdev->dev;
 	struct device_node *node, *parent;
 	struct platform_device *pdev;
-	u32 alias_id;
 	int ret;
 
-	memcpy(&comp_list, mdp->mdp_data->comp_list, sizeof(struct mdp_comp_list));
 	parent = dev->of_node->parent;
 	/* Iterate over sibling MDP function blocks */
 	for_each_child_of_node(parent, node) {
 		const struct of_device_id *of_id;
-		enum mdp_comp_type type;
-		int id;
+		enum mtk_mdp_comp_id id;
 		struct mdp_comp *comp;
 
 		of_id = of_match_node(mdp_comp_dt_ids, node);
@@ -2077,20 +2011,7 @@ int mdp_component_init(struct mdp_dev *mdp)
 			continue;
 		}
 
-		type = (enum mdp_comp_type)of_id->data;
-		ret = of_property_read_u32(node, "mediatek,mdp3-id", &alias_id);
-		if (ret) {
-			dev_warn(dev, "Skipping unknown component %pOF\n", node);
-			continue;
-		}
-		id = mdp_comp_get_id(mdp, type, alias_id);
-		if (id < 0) {
-			dev_err(dev,
-				"Fail to get component id: type %d alias %d\n",
-				type, alias_id);
-			continue;
-		}
-
+		id = (enum mtk_mdp_comp_id)of_id->data;
 		comp = mdp_comp_create(mdp, node, id);
 		if (IS_ERR(comp))
 			goto err_init_comps;
@@ -2241,7 +2162,7 @@ int mdp_hyfbc_patch(struct mdp_dev *mdp, struct mmsys_cmdq_cmd *cmd,
 	mtk_mmsys_mdp_write_config(mdp->mdp_mmsys, cmd,
 				   alias_id, 0x0, 0xFFFFFFFF);
 
-	mtk_wrot = mdp->mdp_data->comp_data[wrot].match.public_id;
+	mtk_wrot = mdp->comp[wrot]->public_id;
 	/* Set mutex modules */
 	switch (mtk_wrot) {
 	case MDP_COMP_WROT0:
