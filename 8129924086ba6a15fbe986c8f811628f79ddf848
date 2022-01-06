@@ -63,6 +63,30 @@
       },
       "revId": "8129924086ba6a15fbe986c8f811628f79ddf848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98d8c49_0d6e258b",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-06T16:28:03Z",
+      "side": 1,
+      "message": "\u003e Our test results are not satisfactory.\n\u003e If more detailed parameters are added, more experiments may be required.\n\nI\u0027m not really sure what you\u0027re saying here. Are you saying that you tested the numbers you have here and don\u0027t want to re-test with different numbers? IMO you should do the work to make sure the numbers are correct. A few notes:\n* The \"no hpd\" number likely has no effect since we have HPD hooked up. Changing it from 150 to 200 would be more correct but wouldn\u0027t actually affect anything on the products you have in front of you.\n* In pretty much any case where you\u0027re changing a delay from 0 to something non-zero and small then it should be a fine change.",
+      "parentUuid": "0934a399_54e078d4",
+      "range": {
+        "startLine": 1877,
+        "startChar": 36,
+        "endLine": 1877,
+        "endChar": 46
+      },
+      "revId": "8129924086ba6a15fbe986c8f811628f79ddf848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
