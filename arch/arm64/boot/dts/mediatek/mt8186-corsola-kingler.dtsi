@@ -43,6 +43,8 @@
 
 		interrupts-extended = <&pio 11 IRQ_TYPE_LEVEL_LOW>;
 
+		vcc-supply = <&pp3300_s3>;
+
 		wakeup-source;
 	};
 };
