@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c37dd3_81079f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-10T15:56:33Z",
+      "side": 1,
+      "message": "You still haven\u0027t acted on most of the other comments. For instance, this needs to be posted upstream and I suggest that you probably don\u0027t want to add all the compatible string matching.",
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
