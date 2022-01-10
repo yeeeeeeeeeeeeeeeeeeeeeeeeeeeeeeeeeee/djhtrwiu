@@ -87,6 +87,30 @@
       },
       "revId": "8129924086ba6a15fbe986c8f811628f79ddf848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cde97a8_4a262734",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-01-10T02:55:06Z",
+      "side": 1,
+      "message": "I have modified it. \nThe hpd_absent we get from starry is 100.",
+      "parentUuid": "f98d8c49_0d6e258b",
+      "range": {
+        "startLine": 1877,
+        "startChar": 36,
+        "endLine": 1877,
+        "endChar": 46
+      },
+      "revId": "8129924086ba6a15fbe986c8f811628f79ddf848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
