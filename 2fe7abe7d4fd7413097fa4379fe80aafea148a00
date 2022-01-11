@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897d46f1_62a41047",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-11T04:27:16Z",
+      "side": 1,
+      "message": "usually called \u0027MODULE_NAME\u0027",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "2fe7abe7d4fd7413097fa4379fe80aafea148a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb2c139_7c086499",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-11T04:27:16Z",
+      "side": 1,
+      "message": "MODULE_NAME)",
+      "range": {
+        "startLine": 124,
+        "startChar": 39,
+        "endLine": 124,
+        "endChar": 52
+      },
+      "revId": "2fe7abe7d4fd7413097fa4379fe80aafea148a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb31e2a_b2afc5a4",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-01-11T04:27:16Z",
+      "side": 1,
+      "message": "MODULE_NAME",
+      "range": {
+        "startLine": 135,
+        "startChar": 49,
+        "endLine": 135,
+        "endChar": 64
+      },
+      "revId": "2fe7abe7d4fd7413097fa4379fe80aafea148a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
