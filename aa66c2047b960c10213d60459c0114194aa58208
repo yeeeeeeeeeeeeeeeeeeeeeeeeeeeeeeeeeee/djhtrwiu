@@ -16,6 +16,207 @@
       "message": "You still haven\u0027t acted on most of the other comments. For instance, this needs to be posted upstream and I suggest that you probably don\u0027t want to add all the compatible string matching.",
       "revId": "aa66c2047b960c10213d60459c0114194aa58208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec68448_13c58df6",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T17:57:47Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 1176,
+        "startChar": 0,
+        "endLine": 1204,
+        "endChar": 0
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619f5b0a_c8627198",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T17:57:47Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 1439,
+        "startChar": 0,
+        "endLine": 1467,
+        "endChar": 0
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56eb5a5_3c612afe",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T17:57:47Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 1718,
+        "startChar": 0,
+        "endLine": 1745,
+        "endChar": 0
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70587cba_749f31bf",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T17:57:47Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 1778,
+        "startChar": 0,
+        "endLine": 1780,
+        "endChar": 5
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a430c85d_8f989f03",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T17:57:47Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 1808,
+        "startChar": 0,
+        "endLine": 1810,
+        "endChar": 5
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4585b913_2beacc8f",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1843,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T17:57:47Z",
+      "side": 1,
+      "message": "Delete",
+      "range": {
+        "startLine": 1841,
+        "startChar": 0,
+        "endLine": 1843,
+        "endChar": 5
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f03e1d_77912fca",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T17:57:47Z",
+      "side": 1,
+      "message": "Add:\n\n```\nstatic const struct panel_delay delay_200_500_e80_d50 \u003d {\n\t.hpd_absent \u003d 200,\n\t.unprepare \u003d 500,\n\t.enable \u003d 80,\n\t.disable \u003d 50,\n};\n\nstatic const struct panel_delay delay_100_500_e200 \u003d {\n\t.hpd_absent \u003d 100,\n\t.unprepare \u003d 500,\n\t.enable \u003d 200,\n};\n```",
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a9ce93_c0aed48b",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T17:57:47Z",
+      "side": 1,
+      "message": "delay_200_500_e80_d50",
+      "range": {
+        "startLine": 1895,
+        "startChar": 41,
+        "endLine": 1895,
+        "endChar": 77
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98aa0638_d5e5ca72",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-11T17:57:47Z",
+      "side": 1,
+      "message": "delay_100_500_e200",
+      "range": {
+        "startLine": 1897,
+        "startChar": 41,
+        "endLine": 1897,
+        "endChar": 74
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
