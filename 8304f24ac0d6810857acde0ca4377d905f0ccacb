@@ -22,6 +22,30 @@
       },
       "revId": "8304f24ac0d6810857acde0ca4377d905f0ccacb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5cd1fc8_fe036602",
+        "filename": "drivers/phy/mediatek/phy-mtk-mipi-dsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1522255
+      },
+      "writtenOn": "2022-01-11T02:57:44Z",
+      "side": 1,
+      "message": "The new patch at the meeting uses \"mediatek,mt8183-mipi-tx\", and then pulls this modification out of the TOT",
+      "parentUuid": "7ab921ae_520c7c89",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 33
+      },
+      "revId": "8304f24ac0d6810857acde0ca4377d905f0ccacb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
