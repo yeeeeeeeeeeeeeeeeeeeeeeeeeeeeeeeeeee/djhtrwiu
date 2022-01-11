@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2fc124_30533040",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-01-11T03:58:21Z",
+      "side": 1,
+      "message": "I think the \"edp-panel\" method is to match the device by panel_id. \nSo I don\u0027t quite understand what you mean. \nAre you just making an introduction, or are you don\u0027t recommend this modification?",
+      "parentUuid": "172d3ad8_7f9253f0",
+      "revId": "8129924086ba6a15fbe986c8f811628f79ddf848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5b5ddd2_9cd92aa6",
