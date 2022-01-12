@@ -661,19 +661,19 @@
 	};
 
 	nor_flash: spi@11000000 {
-		compatible = "mediatek,mt8169-nor";
+		compatible = "mediatek,mt8186-nor";
 		reg = <0 0x11000000 0 0x1000>;
 		clocks = <&topckgen CLK_TOP_SPINOR>,
 			 <&infracfg_ao CLK_INFRA_AO_SPINOR>,
-			 <&infracfg_ao CLK_INFRA_AO_FLASHIF_133M>;
-		clock-names = "spi", "sf", "axi";
+			 <&infracfg_ao CLK_INFRA_AO_FLASHIF_133M>,
+			 <&infracfg_ao CLK_INFRA_AO_FLASHIF_66M>;
+		clock-names = "spi", "sf", "axi", "axi_s";
 		assigned-clocks = <&topckgen CLK_TOP_SPINOR>;
 		assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D3_D8>;
 		interrupts = <GIC_SPI 293 IRQ_TYPE_LEVEL_HIGH>;
 		#address-cells = <1>;
 		#size-cells = <0>;
 		status = "disabled";
-		need_adjust_sf_cnt;
 	};
 
 	pp1800_alw: regulator5 {
