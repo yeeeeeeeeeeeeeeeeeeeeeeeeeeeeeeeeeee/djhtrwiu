@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a709768_fceb3f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-01-12T03:21:02Z",
+      "side": 1,
+      "message": "PatchSet 15:\nrebase chromeos-5.10",
+      "revId": "48cf664588a97260ef0b2b661f609dfc11895726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
