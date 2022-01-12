@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a54bf04e_a4ec3f6c",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-01-12T11:35:26Z",
+      "side": 1,
+      "message": "I want to use config to separate them originally but it looks like cros define all config. BTW, it looks like mt8195 shouldn\u0027t implement this callback function select machine since mt8195 doesn\u0027t have acpi. There are some discussion in the link  https://github.com/thesofproject/linux/pull/3239/commits/e5c7d595a78be1551d675c8edf90fa4376e6c98d#r777908112 Maybe we should check how to provide a better solution for this in the future.",
+      "parentUuid": "2320af32_1d5bf4b9",
+      "revId": "5cebe6a08f306e30749c48e80a615ac4d1ed2a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efad95cc_33140584",
         "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
         "patchSetId": 11
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-12T03:45:44Z",
       "side": 1,
       "message": "this should not be possible given your above code",
+      "revId": "5cebe6a08f306e30749c48e80a615ac4d1ed2a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6e062c_e8e631b0",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-01-12T11:35:26Z",
+      "side": 1,
+      "message": "Yes, this check could be removed.",
+      "parentUuid": "efad95cc_33140584",
       "revId": "5cebe6a08f306e30749c48e80a615ac4d1ed2a03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
