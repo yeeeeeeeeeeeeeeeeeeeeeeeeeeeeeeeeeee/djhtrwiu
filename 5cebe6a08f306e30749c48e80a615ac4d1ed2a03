@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2320af32_1d5bf4b9",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-01-12T03:45:44Z",
+      "side": 1,
+      "message": "what if you have multiple machine drivers?",
+      "revId": "5cebe6a08f306e30749c48e80a615ac4d1ed2a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efad95cc_33140584",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-01-12T03:45:44Z",
+      "side": 1,
+      "message": "this should not be possible given your above code",
+      "revId": "5cebe6a08f306e30749c48e80a615ac4d1ed2a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
