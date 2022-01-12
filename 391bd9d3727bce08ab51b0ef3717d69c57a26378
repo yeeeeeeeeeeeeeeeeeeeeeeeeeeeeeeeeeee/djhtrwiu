@@ -52,6 +52,24 @@
       "parentUuid": "2662eacf_e0e954c3",
       "revId": "391bd9d3727bce08ab51b0ef3717d69c57a26378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2f1896_29beed6a",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9812,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-12T21:49:04Z",
+      "side": 1,
+      "message": "The added (void) changes existing code as part of a bug fix, which obfuscates the actual change and is a potential for future merge conflicts. The same applies to the change with the continuation line. Whatever reason you may have to make those changes, I only see downsides.",
+      "parentUuid": "3952ff5f_236f3cee",
+      "revId": "391bd9d3727bce08ab51b0ef3717d69c57a26378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
