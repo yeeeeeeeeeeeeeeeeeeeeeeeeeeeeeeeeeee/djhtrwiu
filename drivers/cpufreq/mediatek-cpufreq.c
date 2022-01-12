@@ -39,6 +39,8 @@ struct mtk_cpu_dvfs_info {
 	struct list_head list_head;
 	int intermediate_voltage;
 	bool need_voltage_tracking;
+	bool is_cci_devfreq_bounded;
+	bool is_cci_dvfs_support;
 	int old_vproc;
 	struct mutex lock; /* avoid notify and policy race condition */
 	struct notifier_block opp_nb;
@@ -196,6 +198,50 @@ static int mtk_cpufreq_set_voltage(struct mtk_cpu_dvfs_info *info, int vproc)
 	return ret;
 }
 
+static bool is_cci_devfreq_ready(struct mtk_cpu_dvfs_info *info, const char *node_name)
+{
+	struct platform_device *pdev_sup;
+	struct device_node *np;
+	struct device_link *sup_link;
+
+	if (info->is_cci_devfreq_bounded)
+		return true;
+
+	if (!node_name) {
+		pr_err("cpu%d: node name cannot be null\n", info->opp_cpu);
+		return false;
+	}
+
+	np = of_find_node_by_name(NULL, node_name);
+	if (!np) {
+		pr_err("cpu%d: cannot find %s node\n", info->opp_cpu, node_name);
+		return false;
+	}
+
+	pdev_sup = of_find_device_by_node(np);
+	if (!pdev_sup) {
+		of_node_put(np);
+		pr_err("cpu%d: cannot find pdev by %s\n", info->opp_cpu, node_name);
+		return false;
+	}
+
+	of_node_put(np);
+
+	sup_link = device_link_add(info->cpu_dev, &pdev_sup->dev,
+				   DL_FLAG_AUTOREMOVE_CONSUMER);
+	if (!sup_link) {
+		pr_err("cpu%d: sup_link is NULL\n", info->opp_cpu);
+		return false;
+	}
+
+	if (sup_link->supplier->links.status != DL_DEV_DRIVER_BOUND)
+		return false;
+
+	info->is_cci_devfreq_bounded = true;
+
+	return true;
+}
+
 static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 				  unsigned int index)
 {
@@ -207,6 +253,16 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 	struct dev_pm_opp *opp;
 	long freq_hz, old_freq_hz;
 	int vproc, old_vproc, inter_vproc, target_vproc, ret;
+
+	/*
+	 * To prevent this scenario:
+	 * 1. cpufreq sets armpll/vproc with (500Mhz/600mV)
+	 * 2. cci devfreq not ready and its ccipll needs more than 600mV.
+	 * So, this will cause high freq low voltage issue on cci side
+	 * (system random hung).
+	 */
+	if (info->is_cci_dvfs_support && !is_cci_devfreq_ready(info, "cci"))
+		return 0;
 
 	inter_vproc = info->intermediate_voltage;
 
@@ -390,6 +446,24 @@ static int mtk_cpufreq_set_highest_voltage(struct mtk_cpu_dvfs_info *info)
 	return ret;
 }
 
+static bool is_mt8186_cpu_dvfs_init(void)
+{
+	struct device_node *np;
+
+	np = of_find_node_by_path("/");
+	if (!np)
+		return false;
+
+	if (of_device_is_compatible(np, "mediatek,mt8186")) {
+		of_node_put(np);
+		return true;
+	}
+
+	of_node_put(np);
+
+	return false;
+}
+
 static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 {
 	struct device *cpu_dev;
@@ -400,6 +474,8 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	struct dev_pm_opp *opp;
 	unsigned long rate;
 	int ret;
+
+	info->is_cci_dvfs_support = is_mt8186_cpu_dvfs_init();
 
 	cpu_dev = get_cpu_device(cpu);
 	if (!cpu_dev) {
@@ -509,11 +585,20 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 	info->cpu_clk = cpu_clk;
 	info->inter_clk = inter_clk;
 	info->opp_freq = clk_get_rate(cpu_clk);
-	info->min_volt_shift = 100000;
-	info->max_volt_shift = 250000;
-	info->proc_max_volt = 1118750;
-	info->sram_min_volt = 850000;
-	info->sram_max_volt = 1118750;
+
+	if (info->is_cci_dvfs_support) {
+		info->min_volt_shift = 100000;
+		info->max_volt_shift = 250000;
+		info->proc_max_volt = 1118750;
+		info->sram_min_volt = 850000;
+		info->sram_max_volt = 1118750;
+	} else { /* for old projects */
+		info->min_volt_shift = 100000;
+		info->max_volt_shift = 200000;
+		info->proc_max_volt = 1150000;
+		info->sram_min_volt = 0;
+		info->sram_max_volt = 1150000;
+	}
 
 	/*
 	 * If SRAM regulator is present, software "voltage tracking" is needed
