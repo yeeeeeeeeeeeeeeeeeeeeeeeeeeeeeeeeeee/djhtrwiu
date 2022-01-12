@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e6cb9b_cd523471",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9812,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-12T20:14:50Z",
+      "side": 1,
+      "message": "The \"(void)\" seems unnecessary and pointless, and I don\u0027t see an immediate reason to change the continuation line either. All the patch reaslly does - afaics - is to remove \"flags \u003d 0;\u0027, and I think it should be limited to that change.",
+      "revId": "391bd9d3727bce08ab51b0ef3717d69c57a26378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
