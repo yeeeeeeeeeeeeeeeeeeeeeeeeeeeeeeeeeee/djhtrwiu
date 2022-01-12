@@ -34,6 +34,24 @@
       "parentUuid": "72e6cb9b_cd523471",
       "revId": "391bd9d3727bce08ab51b0ef3717d69c57a26378",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3952ff5f_236f3cee",
+        "filename": "net/bluetooth/mgmt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9812,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-01-12T20:30:31Z",
+      "side": 1,
+      "message": "I mean this can be coded in opposite order (first skb_put() and use the returned pointe). So I marked this was deliberate.\nThere are more places in this file where many fields are put into eir and in that case the pointer might be useful.",
+      "parentUuid": "2662eacf_e0e954c3",
+      "revId": "391bd9d3727bce08ab51b0ef3717d69c57a26378",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
