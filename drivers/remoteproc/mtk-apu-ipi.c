@@ -373,6 +373,16 @@ static void apu_remove_rpmsg_subdev(struct mtk_apu *apu)
 	}
 }
 
+static void apu_ipi_tx_done(struct mbox_client *cl, void *msg, int ret)
+{
+	struct mtk_apu *apu = container_of(cl, struct mtk_apu, cl);
+
+	if (ret < 0)
+		dev_err(apu->dev, "tx not complete: sent:0x%llx, ret:%d\n", msg, ret);
+	else
+		dev_dbg(apu->dev, "tx completed. sent:0x%llx, ret:%d\n", msg, ret);
+}
+
 void apu_ipi_config_remove(struct mtk_apu *apu)
 {
 	dma_free_coherent(apu->dev, IPI_BUF_SIZE,
@@ -453,6 +463,7 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 	cl->tx_tout = 1000; /* timeout 1000ms */
 	cl->knows_txdone = false;
 	cl->rx_callback = apu_ipi_handle_rx;
+	cl->tx_done = apu_ipi_tx_done;
 
 	apu->ch = mbox_request_channel(cl, 0);
 	if (IS_ERR(apu->ch)) {
