@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b90d2a3c_383cba52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-13T21:05:11Z",
+      "side": 1,
+      "message": "To make it a little less generic, how about:\n\n```\ngpu: drm: panel-edp: Add panels planned for sc7180-trogdor-pazquel\n```\n\nThat helps give folks upstream some context.",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "02e75c5960fc9f9e0115ce205d504e701a4ef85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005033af_f99901d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-13T21:05:11Z",
+      "side": 1,
+      "message": "It can\u0027t be upstream until it actually _lands_ in Linus\u0027s tree. See \u003chttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you\u003e.\n\nBasically:\n1. You post this to the mailing list. If it\u0027s urgent we can pick it directly FROMLIST and add a reference to the mailing list post.\n2. If we can wait a little bit for it to land in a maintainer tree then we can pick it FROMGIT from a maintainer tree. In the case of this driver I can personally land it after waiting about a week, so if it\u0027s OK to wait a week this is preferable to FROMLIST.\n3. If you really don\u0027t mind waiting, we can wait a month or two and it\u0027ll end up in Linus Torvalds\u0027 tree and then we can pick it UPSTREAM.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "02e75c5960fc9f9e0115ce205d504e701a4ef85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c735190_3b06a195",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-13T21:05:11Z",
+      "side": 1,
+      "message": "Include the model numbers in this description.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "02e75c5960fc9f9e0115ce205d504e701a4ef85a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
