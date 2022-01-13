@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1766df73_d60bfaef",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-01-13T02:04:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec68448_13c58df6",
+      "range": {
+        "startLine": 1176,
+        "startChar": 0,
+        "endLine": 1204,
+        "endChar": 0
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "619f5b0a_c8627198",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-11T17:57:47Z",
       "side": 1,
       "message": "Delete",
+      "range": {
+        "startLine": 1439,
+        "startChar": 0,
+        "endLine": 1467,
+        "endChar": 0
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f05dcf6f_cb264277",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-01-13T02:04:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "619f5b0a_c8627198",
       "range": {
         "startLine": 1439,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f25c5ce_54a5730e",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-01-13T02:04:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b56eb5a5_3c612afe",
+      "range": {
+        "startLine": 1718,
+        "startChar": 0,
+        "endLine": 1745,
+        "endChar": 0
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70587cba_749f31bf",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-11T17:57:47Z",
       "side": 1,
       "message": "Delete",
+      "range": {
+        "startLine": 1778,
+        "startChar": 0,
+        "endLine": 1780,
+        "endChar": 5
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1a8118_bdf9b760",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-01-13T02:04:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70587cba_749f31bf",
       "range": {
         "startLine": 1778,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3c4d53_3cfefe3f",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-01-13T02:04:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a430c85d_8f989f03",
+      "range": {
+        "startLine": 1808,
+        "startChar": 0,
+        "endLine": 1810,
+        "endChar": 5
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4585b913_2beacc8f",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-01-11T17:57:47Z",
       "side": 1,
       "message": "Delete",
+      "range": {
+        "startLine": 1841,
+        "startChar": 0,
+        "endLine": 1843,
+        "endChar": 5
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c9903e_0901aa8d",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1843,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-01-13T02:04:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4585b913_2beacc8f",
       "range": {
         "startLine": 1841,
         "startChar": 0,
@@ -173,6 +317,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d0fbb6_14e6a097",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-01-13T02:04:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9f03e1d_77912fca",
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6a9ce93_c0aed48b",
@@ -196,6 +358,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd13d87_e343f3a1",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1895,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-01-13T02:04:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6a9ce93_c0aed48b",
+      "range": {
+        "startLine": 1895,
+        "startChar": 41,
+        "endLine": 1895,
+        "endChar": 77
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98aa0638_d5e5ca72",
@@ -209,6 +395,30 @@
       "writtenOn": "2022-01-11T17:57:47Z",
       "side": 1,
       "message": "delay_100_500_e200",
+      "range": {
+        "startLine": 1897,
+        "startChar": 41,
+        "endLine": 1897,
+        "endChar": 74
+      },
+      "revId": "aa66c2047b960c10213d60459c0114194aa58208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2974a9a_7b0d79dd",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-01-13T02:04:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98aa0638_d5e5ca72",
       "range": {
         "startLine": 1897,
         "startChar": 41,
