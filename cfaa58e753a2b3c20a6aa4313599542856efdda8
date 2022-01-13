@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af12435_8dec79d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-13T03:07:43Z",
+      "side": 1,
+      "message": "This looks reasonable to me now (other than the sort order), though I haven\u0027t actually checked against the panel datasheets. \n\nNow you should be posting this upstream.",
+      "revId": "cfaa58e753a2b3c20a6aa4313599542856efdda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2557a8ba_4dba4ef3",
+        "filename": "drivers/gpu/drm/panel/panel-edp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1815,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-01-13T03:07:43Z",
+      "side": 1,
+      "message": "These should be sorted and \u0027T\u0027 sorts after \u0027H\u0027, so this is in the wrong place.",
+      "range": {
+        "startLine": 1815,
+        "startChar": 17,
+        "endLine": 1815,
+        "endChar": 31
+      },
+      "revId": "cfaa58e753a2b3c20a6aa4313599542856efdda8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
