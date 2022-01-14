@@ -34,7 +34,7 @@
 #include <drm/drm_vblank.h>
 #include <drm/drm_dp_mst_helper.h>
 
-#include "drm_crtc_helper_internal.h"
+#include "drm_dp_helper_internal.h"
 
 /**
  * DOC: dp helpers
