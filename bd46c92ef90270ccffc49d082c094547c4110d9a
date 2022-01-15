@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35dbbe8_4e5a32a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-15T17:36:41Z",
+      "side": 1,
+      "message": "You might consider using the merge-kernel script to upload your merges. Gives you a nice(r) commit message.",
+      "revId": "bd46c92ef90270ccffc49d082c094547c4110d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
