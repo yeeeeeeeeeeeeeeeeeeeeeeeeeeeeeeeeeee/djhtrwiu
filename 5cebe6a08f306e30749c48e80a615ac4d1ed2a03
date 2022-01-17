@@ -69,6 +69,24 @@
       "parentUuid": "efad95cc_33140584",
       "revId": "5cebe6a08f306e30749c48e80a615ac4d1ed2a03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f2cf59_147dddee",
+        "filename": "sound/soc/sof/mediatek/mt8195/mt8195.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-01-17T06:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6e062c_e8e631b0",
+      "revId": "5cebe6a08f306e30749c48e80a615ac4d1ed2a03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
