@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f716fd_3030631d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-01-17T02:47:33Z",
+      "side": 1,
+      "message": "Conflict: drivers/bluetooth/btusb.c\n\u0027869e1677a058 Bluetooth: btusb: Add support for Foxconn QCA 0xe0d0\u0027 and \n\u0027c20021ce945f Bluetooth: btusb: Add support for Foxconn MT7922A\u0027 in v5.10.92 conflict with other UPSTREAM/FROMGIT commits in chromeos branch.\nResolution:\nKeep both 869e1677a058 and  c20021ce945f\n",
+      "revId": "fb743b06240cd4e1986834d36afd15feb6a1df8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
