@@ -16,6 +16,24 @@
       "message": "@allen, please help to update CL:3277158, I added a configuration CONFIG_SND_SOC_SOF_MTK_TOPLEVEL for mediatek platforms only. Thanks.",
       "revId": "17bfeebc813356b0935b3f3b81cea61a697079de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed43404b_f6740fdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512478
+      },
+      "writtenOn": "2022-01-17T06:25:40Z",
+      "side": 1,
+      "message": "update CL:3276124 also. thanks",
+      "parentUuid": "2badfff3_6260ef21",
+      "revId": "17bfeebc813356b0935b3f3b81cea61a697079de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
