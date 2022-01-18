@@ -1041,6 +1041,20 @@ static int mtk_dsi_bind(struct device *dev, struct device *master, void *data)
 	struct drm_device *drm = data;
 	struct mtk_dsi *dsi = dev_get_drvdata(dev);
 
+	ret = drm_of_find_panel_or_bridge(dev->of_node, 0, 0,
+					  &dsi->panel, &dsi->next_bridge);
+
+	if (ret)
+		return -EPROBE_DEFER;
+
+	if (dsi->panel) {
+		dsi->next_bridge = devm_drm_panel_bridge_add(dev, dsi->panel);
+		if (IS_ERR(dsi->next_bridge)) {
+			ret = PTR_ERR(dsi->next_bridge);
+			return -EPROBE_DEFER;
+		}
+	}
+
 	ret = mtk_dsi_encoder_init(drm, dsi);
 	if (ret)
 		return ret;
@@ -1079,19 +1093,6 @@ static int mtk_dsi_probe(struct platform_device *pdev)
 	if (ret < 0) {
 		dev_err(dev, "failed to register DSI host: %d\n", ret);
 		return ret;
-	}
-
-	ret = drm_of_find_panel_or_bridge(dev->of_node, 0, 0,
-					  &dsi->panel, &dsi->next_bridge);
-	if (ret)
-		goto err_unregister_host;
-
-	if (dsi->panel) {
-		dsi->next_bridge = devm_drm_panel_bridge_add(dev, dsi->panel);
-		if (IS_ERR(dsi->next_bridge)) {
-			ret = PTR_ERR(dsi->next_bridge);
-			goto err_unregister_host;
-		}
 	}
 
 	dsi->driver_data = of_device_get_match_data(dev);
