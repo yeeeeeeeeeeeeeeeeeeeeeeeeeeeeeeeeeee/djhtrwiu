@@ -71,6 +71,8 @@ static const struct mtk_mmsys_driver_data mt8192_mmsys_driver_data = {
 	.clk_driver = "clk-mt8192-mm",
 	.routes = mmsys_mt8192_routing_table,
 	.num_routes = ARRAY_SIZE(mmsys_mt8192_routing_table),
+	.mdp_isp_ctrl = mmsys_mt8192_mdp_isp_ctrl_table,
+	.has_gce_client_reg = true,
 };
 
 static const struct mtk_mmsys_driver_data mt8195_vdosys0_driver_data = {
@@ -163,37 +165,38 @@ void mtk_mmsys_mdp_isp_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 {
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 	const unsigned int *isp_ctrl = mmsys->data->mdp_isp_ctrl;
-	u32 reg;
+	u32 offset;
 
 	/* Direct link */
 	if (id == MDP_COMP_CAMIN) {
 		/* Reset MDP_DL_ASYNC_TX */
 		if (isp_ctrl[ISP_REG_MMSYS_SW0_RST_B]) {
-			reg = mmsys->addr + isp_ctrl[ISP_REG_MMSYS_SW0_RST_B];
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
-					    0x0,
+			offset = isp_ctrl[ISP_REG_MMSYS_SW0_RST_B];
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+					    offset, 0x0,
 					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_TX]);
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr, offset,
 					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_TX],
 					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_TX]);
 		}
 
 		/* Reset MDP_DL_ASYNC_RX */
 		if (isp_ctrl[ISP_REG_MMSYS_SW1_RST_B]) {
-			reg = mmsys->addr + isp_ctrl[ISP_REG_MMSYS_SW1_RST_B];
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
-					    0x0,
+			offset = isp_ctrl[ISP_REG_MMSYS_SW1_RST_B];
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+					    offset, 0x0,
 					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_RX]);
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+						offset,
 					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_RX],
 					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_RX]);
 		}
 
 		/* Enable sof mode */
 		if (isp_ctrl[ISP_REG_ISP_RELAY_CFG_WD]) {
-			reg = mmsys->addr + isp_ctrl[ISP_REG_ISP_RELAY_CFG_WD];
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
-					    0x0,
+			offset = isp_ctrl[ISP_REG_ISP_RELAY_CFG_WD];
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+					    offset, 0x0,
 					    isp_ctrl[ISP_BIT_NO_SOF_MODE]);
 		}
 	}
@@ -201,31 +204,31 @@ void mtk_mmsys_mdp_isp_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 	if (id == MDP_COMP_CAMIN2) {
 		/* Reset MDP_DL_ASYNC2_TX */
 		if (isp_ctrl[ISP_REG_MMSYS_SW0_RST_B]) {
-			reg = mmsys->addr + isp_ctrl[ISP_REG_MMSYS_SW0_RST_B];
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
-					    0x0,
+			offset = isp_ctrl[ISP_REG_MMSYS_SW0_RST_B];
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+					    offset, 0x0,
 					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_TX2]);
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr, offset,
 					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_TX2],
 					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_TX2]);
 		}
 
 		/* Reset MDP_DL_ASYNC2_RX */
 		if (isp_ctrl[ISP_REG_MMSYS_SW1_RST_B]) {
-			reg = mmsys->addr + isp_ctrl[ISP_REG_MMSYS_SW1_RST_B];
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
-					    0x0,
+			offset = isp_ctrl[ISP_REG_MMSYS_SW1_RST_B];
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+					    offset, 0x0,
 					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_RX2]);
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
-					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_RX2],
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+					    offset, isp_ctrl[ISP_BIT_MDP_DL_ASYNC_RX2],
 					    isp_ctrl[ISP_BIT_MDP_DL_ASYNC_RX2]);
 		}
 
 		/* Enable sof mode */
 		if (isp_ctrl[ISP_REG_IPU_RELAY_CFG_WD]) {
-			reg = mmsys->addr + isp_ctrl[ISP_REG_IPU_RELAY_CFG_WD];
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
-					    0x0,
+			offset = isp_ctrl[ISP_REG_IPU_RELAY_CFG_WD];
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+					    offset, 0x0,
 					    isp_ctrl[ISP_BIT_NO_SOF_MODE]);
 		}
 	}
@@ -237,35 +240,35 @@ void mtk_mmsys_mdp_camin_ctrl(struct device *dev, struct mmsys_cmdq_cmd *cmd,
 {
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 	const unsigned int *isp_ctrl = mmsys->data->mdp_isp_ctrl;
-	u32 reg;
+	u32 offset;
 
 	/* Config for direct link */
 	if (id == MDP_COMP_CAMIN) {
 		if (isp_ctrl[ISP_REG_MDP_ASYNC_CFG_WD]) {
-			reg = mmsys->addr + isp_ctrl[ISP_REG_MDP_ASYNC_CFG_WD];
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
-					    (camin_h << 16) + camin_w,
+			offset = isp_ctrl[ISP_REG_MDP_ASYNC_CFG_WD];
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+					    offset, (camin_h << 16) + camin_w,
 					    0x3FFF3FFF);
 		}
 
 		if (isp_ctrl[ISP_REG_ISP_RELAY_CFG_WD]) {
-			reg = mmsys->addr + isp_ctrl[ISP_REG_ISP_RELAY_CFG_WD];
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
-					    (camin_h << 16) + camin_w,
+			offset = isp_ctrl[ISP_REG_ISP_RELAY_CFG_WD];
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+					    offset, (camin_h << 16) + camin_w,
 					    0x3FFF3FFF);
 		}
 	}
 	if (id == MDP_COMP_CAMIN2) {
 		if (isp_ctrl[ISP_REG_MDP_ASYNC_IPU_CFG_WD]) {
-			reg = mmsys->addr + isp_ctrl[ISP_REG_MDP_ASYNC_IPU_CFG_WD];
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
-					    (camin_h << 16) + camin_w,
+			offset = isp_ctrl[ISP_REG_MDP_ASYNC_IPU_CFG_WD];
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+					    offset, (camin_h << 16) + camin_w,
 					    0x3FFF3FFF);
 		}
 		if (isp_ctrl[ISP_REG_IPU_RELAY_CFG_WD]) {
-			reg = mmsys->addr + isp_ctrl[ISP_REG_IPU_RELAY_CFG_WD];
-			cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys, reg,
-					    (camin_h << 16) + camin_w,
+			offset = isp_ctrl[ISP_REG_IPU_RELAY_CFG_WD];
+			MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+					    offset, (camin_h << 16) + camin_w,
 					    0x3FFF3FFF);
 		}
 	}
@@ -373,8 +376,8 @@ void mtk_mmsys_mdp_write_config(struct device *dev,
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 	const u32 *configs = mmsys->data->mdp_mmsys_configs;
 
-	cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys,
-			    mmsys->addr + configs[alias_id], value, mask);
+	MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+			  configs[alias_id], value, mask);
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_mdp_write_config);
 
@@ -384,8 +387,8 @@ void mtk_mmsys_write_reg_by_cmdq(struct device *dev,
 {
 	struct mtk_mmsys *mmsys = dev_get_drvdata(dev);
 
-	cmdq_pkt_write_mask(cmd->pkt, mmsys->cmdq_base.subsys,
-			    mmsys->addr + offset, value, mask);
+	MM_REG_WRITE_MASK(cmd, mmsys->cmdq_base.subsys, mmsys->addr,
+			  offset, value, mask);
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_write_reg_by_cmdq);
 
@@ -492,6 +495,10 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 	},
 	{
 		.compatible = "mediatek,mt8192-mmsys",
+		.data = &mt8192_mmsys_driver_data,
+	},
+	{
+		.compatible = "mediatek,mt8192-mdpsys",
 		.data = &mt8192_mmsys_driver_data,
 	},
 	{

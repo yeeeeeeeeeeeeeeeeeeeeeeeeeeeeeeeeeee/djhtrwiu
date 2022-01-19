@@ -201,6 +201,12 @@
 #define MT8183_MDP_PIPE_WPEI			(MT8183_MUTEX_MDP_START + 2)
 #define MT8183_MDP_PIPE_WPEI2			(MT8183_MUTEX_MDP_START + 3)
 
+#define MT8192_MUTEX_MDP_START			0
+#define MT8192_MDP_PIPE_IMGI			MT8192_MUTEX_MDP_START
+#define MT8192_MDP_PIPE_RDMA0			(MT8192_MUTEX_MDP_START + 1)
+#define MT8192_MDP_PIPE_WPEI			(MT8192_MUTEX_MDP_START + 2)
+#define MT8192_MDP_PIPE_WPEI2			(MT8192_MUTEX_MDP_START + 3)
+
 #define MT8195_MUTEX_EOF_DSI0			(MT8195_MUTEX_SOF_DSI0 << 7)
 #define MT8195_MUTEX_EOF_DSI1			(MT8195_MUTEX_SOF_DSI1 << 7)
 #define MT8195_MUTEX_EOF_DP_INTF0		(MT8195_MUTEX_SOF_DP_INTF0 << 7)
@@ -424,6 +430,13 @@ static const unsigned int mt8183_mutex_mdp_offset[MDP_PIPE_MAX] = {
 	[MDP_PIPE_WPEI2] = MT8183_MDP_PIPE_WPEI2,
 };
 
+static const unsigned int mt8192_mutex_mdp_offset[MDP_PIPE_MAX] = {
+	[MDP_PIPE_IMGI] = MT8192_MDP_PIPE_IMGI,
+	[MDP_PIPE_RDMA0] = MT8192_MDP_PIPE_RDMA0,
+	[MDP_PIPE_WPEI] = MT8192_MDP_PIPE_WPEI,
+	[MDP_PIPE_WPEI2] = MT8192_MDP_PIPE_WPEI2,
+};
+
 static const unsigned int mt8195_mutex_sof[DDP_MUTEX_SOF_MAX] = {
 	[MUTEX_SOF_SINGLE_MODE] = MUTEX_SOF_SINGLE_MODE,
 	[MUTEX_SOF_DSI0] = MT8195_MUTEX_SOF_DSI0 | MT8195_MUTEX_EOF_DSI0,
@@ -498,6 +511,10 @@ static const struct mtk_mutex_data mt8192_mutex_driver_data = {
 	.mutex_sof = mt8183_mutex_sof,
 	.mutex_mod_reg = MT8183_MUTEX0_MOD0,
 	.mutex_sof_reg = MT8183_MUTEX0_SOF0,
+	.mutex_mdp_offset = mt8192_mutex_mdp_offset,
+	.mutex_mdp_mod_mask = MT8183_MUTEX_MDP_MOD_MASK,
+	.mutex_mdp_sof_mask = MT8183_MUTEX_MDP_SOF_MASK,
+	.has_gce_client_reg = true,
 };
 
 static const struct mtk_mutex_data mt8195_mutex_driver_data = {
@@ -687,25 +704,25 @@ void mtk_mutex_add_mod_by_cmdq(struct mtk_mutex *mutex, u32 mod,
 {
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
 						 mutex[mutex->id]);
-	unsigned int offset;
+	u32 offset;
 
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
 	if (mod != MDP_PIPE_NONE) {
 		offset = DISP_REG_MUTEX_MOD(mtx->data->mutex_mod_reg, mutex->id);
-		cmdq_pkt_write_mask(cmd->pkt, mtx->cmdq_reg.subsys, mtx->addr + offset,
-				    mod, mtx->data->mutex_mdp_mod_mask);
+		MM_REG_WRITE_MASK(cmd, mtx->cmdq_reg.subsys, mtx->addr, offset,
+				  mod, mtx->data->mutex_mdp_mod_mask);
 	}
 
 	if (mod1 != MDP_PIPE_NONE) {
 		offset = DISP_REG_MUTEX_MOD1(mtx->data->mutex_mod_reg, mutex->id);
-		cmdq_pkt_write_mask(cmd->pkt, mtx->cmdq_reg.subsys, mtx->addr + offset,
-				    mod1, mtx->data->mutex_mdp_mod_mask);
+		MM_REG_WRITE_MASK(cmd, mtx->cmdq_reg.subsys, mtx->addr, offset,
+				  mod1, mtx->data->mutex_mdp_mod_mask);
 	}
 
 	offset = DISP_REG_MUTEX_SOF(mtx->data->mutex_sof_reg, mutex->id);
-	cmdq_pkt_write_mask(cmd->pkt, mtx->cmdq_reg.subsys, mtx->addr + offset,
-			    sof, mtx->data->mutex_mdp_sof_mask);
+	MM_REG_WRITE_MASK(cmd, mtx->cmdq_reg.subsys, mtx->addr, offset,
+					sof, mtx->data->mutex_mdp_sof_mask);
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_add_mod_by_cmdq);
 
@@ -725,12 +742,14 @@ void mtk_mutex_enable_by_cmdq(struct mtk_mutex *mutex,
 {
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
 						 mutex[mutex->id]);
+	u32 offset;
 
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
-	cmdq_pkt_write_mask(cmd->pkt, mtx->cmdq_reg.subsys,
-			    mtx->addr + DISP_REG_MUTEX_EN(mutex->id),
-			    MTK_MUTEX_ENABLE, MTK_MUTEX_ENABLE);
+	offset = DISP_REG_MUTEX_EN(mutex->id);
+
+	MM_REG_WRITE_MASK(cmd, mtx->cmdq_reg.subsys, mtx->addr, offset,
+			  MTK_MUTEX_ENABLE, MTK_MUTEX_ENABLE);
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_enable_by_cmdq);
 
@@ -750,12 +769,14 @@ void mtk_mutex_disable_by_cmdq(struct mtk_mutex *mutex,
 {
 	struct mtk_mutex_ctx *mtx = container_of(mutex, struct mtk_mutex_ctx,
 						 mutex[mutex->id]);
+	u32 offset;
 
 	WARN_ON(&mtx->mutex[mutex->id] != mutex);
 
-	cmdq_pkt_write_mask(cmd->pkt, mtx->cmdq_reg.subsys,
-			    mtx->addr + DISP_REG_MUTEX_EN(mutex->id),
-			    0x0, MTK_MUTEX_ENABLE);
+	offset = DISP_REG_MUTEX_EN(mutex->id);
+
+	MM_REG_WRITE_MASK(cmd, mtx->cmdq_reg.subsys, mtx->addr, offset,
+			  0, MTK_MUTEX_ENABLE);
 }
 EXPORT_SYMBOL_GPL(mtk_mutex_disable_by_cmdq);
 
@@ -853,6 +874,8 @@ static const struct of_device_id mutex_driver_dt_match[] = {
 	{ .compatible = "mediatek,mt8183-disp-mutex",
 	  .data = &mt8183_mutex_driver_data},
 	{ .compatible = "mediatek,mt8192-disp-mutex",
+	  .data = &mt8192_mutex_driver_data},
+	{ .compatible = "mediatek,mt8192-mdp-mutex",
 	  .data = &mt8192_mutex_driver_data},
 	{ .compatible = "mediatek,mt8195-disp-mutex",
 	  .data = &mt8195_mutex_driver_data},

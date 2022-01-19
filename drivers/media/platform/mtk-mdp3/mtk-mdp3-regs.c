@@ -192,6 +192,23 @@ static u32 mdp_fmt_get_afbc_plane_size(u32 width, u32 height, u32 color)
 		return ((align_w >> 4) * (align_h >> 4) * (16 + 384));
 }
 
+static u32 mdp_fmt_get_ufo_plane_size(u32 width, u32 height, u32 plane)
+{
+	u32 ysize = width * height;
+	u32 exsize;
+
+	exsize = (((ysize + 255) >> 8) + 128);
+	exsize = ((exsize + 63) >> 6) << 6;
+
+	if (plane == 1) {
+		ysize = ysize >> 1;
+		exsize = (exsize >> 1) + 128;
+		exsize = ((exsize + 15) >> 4) << 4;
+	}
+
+	return (ysize + exsize);
+}
+
 const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 					    struct mdp_frameparam *param,
 					    u32 ctx_id)
@@ -262,6 +279,9 @@ const struct mdp_format *mdp_try_fmt_mplane(struct v4l2_format *f,
 		} else if (MDP_COLOR_IS_COMPRESS(fmt->mdp_color)) {
 			si = mdp_fmt_get_afbc_plane_size(pix_mp->width,
 							 pix_mp->height, fmt->mdp_color);
+		} else if (MDP_COLOR_IS_UFP(fmt->mdp_color)) {
+			si = mdp_fmt_get_ufo_plane_size(pix_mp->width,
+							pix_mp->height, i);
 		}
 
 		pix_mp->plane_fmt[i].bytesperline = bpl;
@@ -501,6 +521,10 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 				mdp_fmt_get_afbc_plane_size(pix_mp->width,
 							    pix_mp->height,
 							    b->format.colorformat);
+		} else if (MDP_COLOR_IS_UFP(b->format.colorformat)) {
+			b->format.plane_fmt[i].size =
+				mdp_fmt_get_ufo_plane_size(pix_mp->width,
+							   pix_mp->height, i);
 		}
 
 		b->iova[i] = vb2_dma_contig_plane_dma_addr(vb, i) +
@@ -525,6 +549,10 @@ static void mdp_prepare_buffer(struct img_image_buffer *b,
 				mdp_fmt_get_afbc_plane_size(pix_mp->width,
 							    pix_mp->height,
 							    b->format.colorformat);
+		} else if (MDP_COLOR_IS_UFP(b->format.colorformat)) {
+			b->format.plane_fmt[i].size =
+				mdp_fmt_get_ufo_plane_size(pix_mp->width,
+							   pix_mp->height, i);
 		}
 		b->iova[i] = b->iova[i - 1] + b->format.plane_fmt[i - 1].size;
 	}

@@ -61,9 +61,13 @@ int cmdq_dev_get_client_reg(struct device *dev,
 		return err;
 	}
 
-	client_reg->subsys = (u8)spec.args[0];
-	client_reg->offset = (u16)spec.args[1];
-	client_reg->size = (u16)spec.args[2];
+	if (spec.args[0] != CMDQ_SUBSYS_NOT_SUPPORT) {
+		client_reg->subsys = (u8)spec.args[0];
+		client_reg->offset = (u16)spec.args[1];
+		client_reg->size = (u16)spec.args[2];
+	} else {
+		client_reg->subsys = CMDQ_SUBSYS_NOT_SUPPORT;
+	}
 	of_node_put(spec.np);
 
 	return 0;
@@ -467,5 +471,46 @@ int cmdq_pkt_flush_async(struct cmdq_pkt *pkt, cmdq_async_flush_cb cb,
 	return 0;
 }
 EXPORT_SYMBOL(cmdq_pkt_flush_async);
+
+
+s32 cmdq_pkt_poll_addr(struct cmdq_pkt *pkt, u32 value, u32 addr, u32 mask,
+	u8 reg_gpr)
+{
+	struct cmdq_instruction inst = { {0} };
+
+	s32 err;
+
+	if (mask != 0xffffffff) {
+		inst.op = CMDQ_CODE_MASK;
+		inst.mask = ~mask;
+		err = cmdq_pkt_append_command(pkt, inst);
+		if (err != 0)
+			return err;
+
+		addr = addr | 0x1;
+	}
+
+	/* Move extra handle APB address to GPR */
+	inst.op = CMDQ_CODE_MOVE;
+	inst.value = addr;
+	inst.sop = reg_gpr;
+	inst.dst_t = 1;
+	err = cmdq_pkt_append_command(pkt, inst);
+	if (err != 0)
+		pr_err("%s fail append command move addr to reg err:%d",
+			__func__, err);
+
+	inst.op = CMDQ_CODE_POLL;
+	inst.value = value;
+	inst.sop = reg_gpr;
+	inst.dst_t = 1;
+	err = cmdq_pkt_append_command(pkt, inst);
+	if (err != 0)
+		pr_err("%s fail append command poll err:%d",
+			__func__, err);
+
+	return err;
+}
+EXPORT_SYMBOL(cmdq_pkt_poll_addr);
 
 MODULE_LICENSE("GPL v2");

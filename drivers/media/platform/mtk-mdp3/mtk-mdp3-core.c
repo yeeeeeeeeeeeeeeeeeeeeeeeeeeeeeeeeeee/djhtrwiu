@@ -16,6 +16,7 @@
 #include "mtk-mdp3-m2m.h"
 #include "mt8183_mdp.h"
 #include "mt8195_mdp.h"
+#include "mt8192_mdp.h"
 #include "mtk-mdp3-debug.h"
 
 /* MDP debug log level (0-3). 3 shows all the logs. */
@@ -46,12 +47,26 @@ static const struct mtk_mdp_driver_data mt8195_mdp_driver_data = {
 	.config_table = mt8195_mdp_mmsys_config_table,
 };
 
+static const struct mtk_mdp_driver_data mt8192_mdp_driver_data = {
+	.mdp_cfg = &mt8192_plat_cfg,
+	.event = mt8192_mdp_event,
+	.event_len = ARRAY_SIZE(mt8192_mdp_event),
+	.comp_data = mt8192_mdp_comp_data,
+	.pipe_info = mt8192_pipe_info,
+	.pipe_info_len = ARRAY_SIZE(mt8192_pipe_info),
+	.format = mt8192_formats,
+	.format_len = ARRAY_SIZE(mt8192_formats),
+};
+
 static const struct of_device_id mdp_of_ids[] = {
 	{ .compatible = "mediatek,mt8183-mdp3",
 	  .data = &mt8183_mdp_driver_data,
 	},
 	{ .compatible = "mediatek,mt8195-mdp3",
 	  .data = &mt8195_mdp_driver_data,
+	},
+	{ .compatible = "mediatek,mt8192-mdp3",
+	  .data = &mt8192_mdp_driver_data,
 	},
 	{},
 };
