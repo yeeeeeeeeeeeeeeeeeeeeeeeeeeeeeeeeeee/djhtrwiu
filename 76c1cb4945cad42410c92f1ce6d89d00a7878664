@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "855878ef_ff9eaa87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-01-19T01:18:22Z",
+      "side": 1,
+      "message": "PatchSet 28 : QA test (rebase to chromeos-5.10)",
+      "revId": "76c1cb4945cad42410c92f1ce6d89d00a7878664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
