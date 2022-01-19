@@ -39,7 +39,7 @@
 #define RETAIN_MEM		BIT(14)
 #define RETAIN_PERIPH		BIT(13)
 
-#define TIMEOUT_US		500
+#define TIMEOUT_US		5000
 
 #define domain_to_gdsc(domain) container_of(domain, struct gdsc, pd)
 
