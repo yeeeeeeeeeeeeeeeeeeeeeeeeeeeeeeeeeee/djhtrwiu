@@ -33,6 +33,12 @@ struct plat_irq_forward_level_triggered {
 	spinlock_t		spinlock;
 };
 
+struct gpe_fwd {
+	struct list_head        list;
+	uint32_t                gpe;
+	struct plat_irq_forward_level_triggered *level;
+};
+
 int plat_irq_forward_irqfd_enable(int (*handler)(int irq, void *data),
 		void *data, struct plat_irq_forward_irqfd **pirqfd, int fd);
 
