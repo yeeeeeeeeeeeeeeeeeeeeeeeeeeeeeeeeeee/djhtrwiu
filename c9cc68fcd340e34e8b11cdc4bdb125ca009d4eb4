@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0772c21_59819ba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1375936
+      },
+      "writtenOn": "2022-01-21T07:05:54Z",
+      "side": 1,
+      "message": "Deepak, pls abandon this FROMLIST patch. \nSame UPSTREAM patch already landed.",
+      "revId": "c9cc68fcd340e34e8b11cdc4bdb125ca009d4eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
