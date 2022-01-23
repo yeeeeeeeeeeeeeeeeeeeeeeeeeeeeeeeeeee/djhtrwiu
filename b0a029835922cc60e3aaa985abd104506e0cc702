@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8124614b_6951b41b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-01-23T21:58:02Z",
+      "side": 1,
+      "message": "I think we can land it as is, but I left a few comments on the upstream patch. We can revert and pick the accepted version later.",
+      "revId": "b0a029835922cc60e3aaa985abd104506e0cc702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
