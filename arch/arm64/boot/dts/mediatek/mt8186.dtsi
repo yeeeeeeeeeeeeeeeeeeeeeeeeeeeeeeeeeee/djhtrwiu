@@ -749,16 +749,6 @@
 			status = "disabled";
 		};
 
-		btsco: bt-sco {
-			compatible = "linux,bt-sco";
-			status = "disabled";
-		};
-
-		sound: sound {
-			mediatek,platform = <&afe>;
-			status = "disabled";
-		};
-
 		mmc0: mmc@11230000 {
 			compatible = "mediatek,mt8186-mmc", "mediatek,mt8183-mmc";
 			reg = <0 0x11230000 0 0x1000>,
