@@ -218,6 +218,69 @@
 		};
 	};
 
+	btsco: bt-sco {
+		compatible = "linux,bt-sco";
+		status = "disabled";
+	};
+
+	dmic_codec: dmic-codec {
+		compatible = "dmic-codec";
+		num-channels = <2>;
+		wakeup-delay-ms = <50>;
+		status = "disabled";
+	};
+
+	max98357a: max98357a {
+		compatible = "maxim,max98357a";
+		sdmode-gpios = <&pio 150 0>;
+		status = "disabled";
+	};
+
+	sound: sound {
+		mediatek,platform = <&afe>;
+		pinctrl-names = "aud_clk_mosi_off",
+				"aud_clk_mosi_on",
+				"aud_clk_miso_off",
+				"aud_clk_miso_on",
+				"aud_dat_miso_off",
+				"aud_dat_miso_on",
+				"aud_dat_mosi_off",
+				"aud_dat_mosi_on",
+				"aud_gpio_i2s0_off",
+				"aud_gpio_i2s0_on",
+				"aud_gpio_i2s1_off",
+				"aud_gpio_i2s1_on",
+				"aud_gpio_i2s2_off",
+				"aud_gpio_i2s2_on",
+				"aud_gpio_i2s3_off",
+				"aud_gpio_i2s3_on",
+				"aud_gpio_tdm_off",
+				"aud_gpio_tdm_on",
+				"aud_gpio_pcm_off",
+				"aud_gpio_pcm_on";
+		pinctrl-0 = <&aud_clk_mosi_off>;
+		pinctrl-1 = <&aud_clk_mosi_on>;
+		pinctrl-2 = <&aud_clk_miso_off>;
+		pinctrl-3 = <&aud_clk_miso_on>;
+		pinctrl-4 = <&aud_dat_miso_off>;
+		pinctrl-5 = <&aud_dat_miso_on>;
+		pinctrl-6 = <&aud_dat_mosi_off>;
+		pinctrl-7 = <&aud_dat_mosi_on>;
+		pinctrl-8 = <&aud_gpio_i2s0_off>;
+		pinctrl-9 = <&aud_gpio_i2s0_on>;
+		pinctrl-10 = <&aud_gpio_i2s1_off>;
+		pinctrl-11 = <&aud_gpio_i2s1_on>;
+		pinctrl-12 = <&aud_gpio_i2s2_off>;
+		pinctrl-13 = <&aud_gpio_i2s2_on>;
+		pinctrl-14 = <&aud_gpio_i2s3_off>;
+		pinctrl-15 = <&aud_gpio_i2s3_on>;
+		pinctrl-16 = <&aud_gpio_tdm_off>;
+		pinctrl-17 = <&aud_gpio_tdm_on>;
+		pinctrl-18 = <&aud_gpio_pcm_off>;
+		pinctrl-19 = <&aud_gpio_pcm_on>;
+		status = "disabled";
+	};
+
 	wifi_pwrseq: wifi-pwrseq {
 		compatible = "mmc-pwrseq-simple";
 		pinctrl-names = "default";
@@ -226,6 +289,12 @@
 		/* Toggle WLAN_MODULE_RST_L to reset the chip */
 		reset-gpios = <&pio 54 0>;
 	};
+};
+
+&afe {
+	i2s0-share = "I2S1";
+	i2s3-share = "I2S2";
+	status = "okay";
 };
 
 &disp_dsi {
@@ -608,6 +677,14 @@
 				 <PINMUX_GPIO116__FUNC_PCM_SYNC>,
 				 <PINMUX_GPIO117__FUNC_PCM_DI>,
 				 <PINMUX_GPIO118__FUNC_PCM_DO>;
+		};
+	};
+
+	da7219_pins: da7219_pins {
+		pins1 {
+			pinmux = <PINMUX_GPIO17__FUNC_GPIO17>;
+			input-enable;
+			bias-pull-up;
 		};
 	};
 
@@ -1121,6 +1198,37 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "okay";
+	da7219: da7219@1a {
+		pinctrl-names = "default";
+		pinctrl-0 = <&da7219_pins>;
+		compatible = "dlg,da7219";
+		reg = <0x1a>;
+		interrupt-parent = <&pio>;
+		interrupts = <17 IRQ_TYPE_LEVEL_LOW 17 0>;
+
+		dlg,micbias-lvl = <2600>;
+		dlg,mic-amp-in-sel = "diff";
+		VDD-supply = <&pp1800_alw>;
+		VDDMIC-supply = <&pp3300_alw>;
+		VDDIO-supply = <&pp1800_alw>;
+
+		status = "disabled";
+
+		da7219_aad {
+			dlg,adc-1bit-rpt = <1>;
+			dlg,btn-avg = <4>;
+			dlg,btn-cfg = <50>;
+			dlg,mic-det-thr = <500>;
+			dlg,jack-ins-deb = <20>;
+			dlg,jack-det-rate = "32ms_64ms";
+			dlg,jack-rem-deb = <1>;
+
+			dlg,a-d-btn-thr = <0xa>;
+			dlg,d-b-btn-thr = <0x16>;
+			dlg,b-c-btn-thr = <0x21>;
+			dlg,c-mic-btn-thr = <0x3E>;
+		};
+	};
 };
 
 &i2c6 {
@@ -1149,54 +1257,6 @@
 
 &mfg0 {
 	domain-supply = <&mt6358_vgpu_reg>;
-};
-
-&btsco {
-	status = "okay";
-};
-
-&sound {
-	pinctrl-names = "aud_clk_mosi_off",
-			"aud_clk_mosi_on",
-			"aud_clk_miso_off",
-			"aud_clk_miso_on",
-			"aud_dat_miso_off",
-			"aud_dat_miso_on",
-			"aud_dat_mosi_off",
-			"aud_dat_mosi_on",
-			"aud_gpio_i2s0_off",
-			"aud_gpio_i2s0_on",
-			"aud_gpio_i2s1_off",
-			"aud_gpio_i2s1_on",
-			"aud_gpio_i2s2_off",
-			"aud_gpio_i2s2_on",
-			"aud_gpio_i2s3_off",
-			"aud_gpio_i2s3_on",
-			"aud_gpio_tdm_off",
-			"aud_gpio_tdm_on",
-			"aud_gpio_pcm_off",
-			"aud_gpio_pcm_on";
-	pinctrl-0 = <&aud_clk_mosi_off>;
-	pinctrl-1 = <&aud_clk_mosi_on>;
-	pinctrl-2 = <&aud_clk_miso_off>;
-	pinctrl-3 = <&aud_clk_miso_on>;
-	pinctrl-4 = <&aud_dat_miso_off>;
-	pinctrl-5 = <&aud_dat_miso_on>;
-	pinctrl-6 = <&aud_dat_mosi_off>;
-	pinctrl-7 = <&aud_dat_mosi_on>;
-	pinctrl-8 = <&aud_gpio_i2s0_off>;
-	pinctrl-9 = <&aud_gpio_i2s0_on>;
-	pinctrl-10 = <&aud_gpio_i2s1_off>;
-	pinctrl-11 = <&aud_gpio_i2s1_on>;
-	pinctrl-12 = <&aud_gpio_i2s2_off>;
-	pinctrl-13 = <&aud_gpio_i2s2_on>;
-	pinctrl-14 = <&aud_gpio_i2s3_off>;
-	pinctrl-15 = <&aud_gpio_i2s3_on>;
-	pinctrl-16 = <&aud_gpio_tdm_off>;
-	pinctrl-17 = <&aud_gpio_tdm_on>;
-	pinctrl-18 = <&aud_gpio_pcm_off>;
-	pinctrl-19 = <&aud_gpio_pcm_on>;
-	status = "okay";
 };
 
 &mmc0 {
@@ -1249,6 +1309,10 @@
 &mt6358_vmc_reg {
 	/* SDIO IO power fixed to 1.8V */
 	regulator-max-microvolt = <1800000>;
+};
+
+&mt6358codec {
+        mediatek,dmic-mode = <1>; /* one-wire */
 };
 
 &nor_flash {
@@ -1347,12 +1411,6 @@
 		reg = <0>;
 		spi-max-frequency = <1000000>;
 	};
-};
-
-&afe {
-	i2s0-share = "I2S1";
-	i2s3-share = "I2S2";
-	status = "okay";
 };
 
 &xhci {

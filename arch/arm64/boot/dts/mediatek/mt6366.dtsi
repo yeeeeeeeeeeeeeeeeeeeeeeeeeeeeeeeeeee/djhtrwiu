@@ -14,7 +14,6 @@
 		mt6358codec: mt6358codec {
 			compatible = "mediatek,mt6358-sound";
 			Avdd-supply = <&mt6358_vaud28_reg>;
-			mediatek,dmic-mode = <1>; /* one-wires */
 		};
 
 		mt6358regulator: mt6358regulator {

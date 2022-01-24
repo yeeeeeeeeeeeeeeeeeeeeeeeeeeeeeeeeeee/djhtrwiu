@@ -5,8 +5,6 @@
 
 /dts-v1/;
 #include "mt8186-corsola.dtsi"
-#include "mt8186-corsola-audio-max98357a.dtsi"
-#include "mt8186-corsola-audio-da7219.dtsi"
 
 &disp_dsi {
 	ports {
@@ -240,6 +238,23 @@
 	};
 };
 
+&btsco {
+	status = "okay";
+};
+
+&da7219 {
+	status = "okay";
+};
+
+&dmic_codec {
+	status = "okay";
+};
+
+&max98357a {
+	status = "okay";
+};
+
 &sound {
 	compatible = "mediatek,mt8186_mt6366_da7219_max98357_sound";
+	status = "okay";
 };
