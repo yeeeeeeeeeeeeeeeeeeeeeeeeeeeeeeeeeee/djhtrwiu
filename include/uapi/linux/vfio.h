@@ -1050,20 +1050,16 @@ union vfio_acpi_object {
  *
  * Return: 0 on success, -errno on failure.
  */
-struct vfio_device_acpi {
+struct vfio_device_acpi_dsm {
 	__u32 argsz;
-	__u32 count; /* number of objects in acpi_objects[] */
-	__u64 out_buffer_size; /* size of buffer pointed by out_buffer */
-	/* user-space buffer for allocating objects for out_acpi_object */
-	__u8 __user *out_buffer;
-	union vfio_acpi_object out_acpi_object; /* ACPI method result */
-	/* pathname relative to ACPI node. Can be NULL */
-	char __user *pathname;
-	 /* list of parameters to pass to method */
-	union vfio_acpi_object acpi_objects[];
+	__u32 padding;
+	__u32 arg0[4];
+	__u64 arg1;
+	__u64 arg2;
+	__u8 arg3[];
 };
 
-#define VFIO_DEVICE_ACPI		_IO(VFIO_TYPE, VFIO_BASE + 19)
+#define VFIO_DEVICE_ACPI_DSM		_IO(VFIO_TYPE, VFIO_BASE + 19)
 
 /*
  * Provide support for setting a PCI VF Token, which is used as a shared
