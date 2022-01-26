@@ -1,0 +1,18 @@
+# Google Chameleon v3 Framebuffer
+
+The Google Chameleon v3 can act like a monitor which can be connected
+to an external device via HDMI or DisplayPort.
+
+Required properties:
+  - compatible:		"google,fb-chameleonv3"
+  - reg:		contains the offset and length of the
+			framebuffer's memory region
+  - interrupts:		the interrupt associated with the framebuffer
+
+Example:
+
+video@c0050000 {
+	compatible = "google,fb-chameleonv3";
+	reg = <0xc0050000 0x1010>;
+	interrupts = <0 19 IRQ_TYPE_LEVEL_HIGH>;
+};
