@@ -1,3 +1,4 @@
+#define DEBUG
 // SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 /*
  * Copyright (c) 2020, The Linux Foundation. All rights reserved.
@@ -290,7 +291,7 @@
 
 /* Vendor option */
 #define HDCP_DESIRED 1
-#define MAX_LANE_COUNT 4
+#define MAX_LANE_COUNT 2
 #define MAX_LINK_RATE HBR
 #define AUTO_TRAIN_RETRY 3
 #define MAX_HDCP_DOWN_STREAM_COUNT 10
@@ -301,7 +302,7 @@
 #define PIXEL_CLK_DELAY 1
 #define PIXEL_CLK_INVERSE 0
 #define ADJUST_PHASE_THRESHOLD 80000
-#define DPI_PIXEL_CLK_MAX 95000
+#define DPI_PIXEL_CLK_MAX 150000
 #define HDCP_SHA1_FIFO_LEN (MAX_HDCP_DOWN_STREAM_COUNT * 5 + 10)
 #define DEFAULT_PWR_ON 0
 #define DEFAULT_DRV_HOLD 0
@@ -2664,6 +2665,7 @@ static void it6505_extcon_work(struct work_struct *work)
 	struct device *dev = &it6505->client->dev;
 	int state = extcon_get_state(it6505->extcon, EXTCON_DISP_DP);
 	unsigned int pwroffretry = 0;
+	int err;
 
 	if (it6505->enable_drv_hold)
 		return;
@@ -2674,7 +2676,10 @@ static void it6505_extcon_work(struct work_struct *work)
 	if (state > 0) {
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power on");
 		msleep(100);
-		it6505_poweron(it6505);
+		err = it6505_poweron(it6505);
+		if (err) {
+			DRM_DEV_DEBUG_DRIVER(dev, "failed to power on: %d", err);
+		}
 	} else {
 		DRM_DEV_DEBUG_DRIVER(dev, "start to power off");
 		while (it6505_poweroff(it6505) && pwroffretry++ < 5) {
