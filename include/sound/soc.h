@@ -1262,6 +1262,8 @@ struct snd_soc_card {
 	u32 pop_time;
 
 	void *drvdata;
+
+	spinlock_t dpcm_lock;
 };
 #define for_each_card_prelinks(card, i, link)				\
 	for ((i) = 0;							\
