@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea50ee32_d9ac17d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463587
+      },
+      "writtenOn": "2022-01-27T08:45:16Z",
+      "side": 1,
+      "message": "upstream patches are merged, please abandon this.",
+      "revId": "b79accb1c0cbb3438bb09b121523ec511dff520a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
