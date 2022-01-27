@@ -16,6 +16,23 @@
       "message": "include/linux/hid.h\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n#define HID_QUIRK_DEVICE_IS_DIGITIZER           BIT(12)\n||||||| 4aa2e7393e14\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n#define HID_QUIRK_X_INVERT                      BIT(12)\n#define HID_QUIRK_Y_INVERT                      BIT(13)\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.4.174\n\n\nchange incoming to 13,14.   13,14,15 are presently unused.\n",
       "revId": "402089483a970f5c236f2264a408871099a1c13f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7925c053_02b1434b",
+        "filename": "include/linux/hid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-01-27T17:46:26Z",
+      "side": 1,
+      "message": "move to bit 14 as discussed",
+      "revId": "402089483a970f5c236f2264a408871099a1c13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
