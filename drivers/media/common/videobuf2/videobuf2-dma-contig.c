@@ -203,7 +203,7 @@ static void *vb2_dc_alloc(struct device *dev, unsigned long attrs,
 	buf->cookie = dma_alloc_attrs(dev, size, &buf->dma_addr,
 					GFP_KERNEL | gfp_flags, buf->attrs);
 	if (!buf->cookie) {
-		dev_err(dev, "dma_alloc_coherent of size %ld failed\n", size);
+		dev_err(dev, "dma_alloc_coherent of size %lu failed\n", size);
 		kfree(buf);
 		return ERR_PTR(-ENOMEM);
 	}
@@ -259,6 +259,7 @@ static int vb2_dc_mmap(void *buf_priv, struct vm_area_struct *vma)
 
 	vma->vm_ops->open(vma);
 
+<<<<<<< HEAD   (2d00ea Revert "CHROMIUM: security: enable VFS link restrictions by )
 	if ((buf->attrs & DMA_ATTR_NO_KERNEL_MAPPING) &&
 	    (buf->attrs & DMA_ATTR_NON_CONSISTENT) &&
 	    !buf->dma_sgt)
@@ -267,6 +268,11 @@ static int vb2_dc_mmap(void *buf_priv, struct vm_area_struct *vma)
 	pr_debug("%s: mapped dma addr 0x%08lx at 0x%08lx, size %ld\n",
 		__func__, (unsigned long)buf->dma_addr, vma->vm_start,
 		buf->size);
+=======
+	pr_debug("%s: mapped dma addr 0x%08lx at 0x%08lx, size %lu\n",
+		 __func__, (unsigned long)buf->dma_addr, vma->vm_start,
+		 buf->size);
+>>>>>>> BRANCH (c8855e Linux 4.19.226)
 
 	return 0;
 }

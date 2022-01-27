@@ -2823,7 +2823,41 @@ EXPORT_SYMBOL_GPL(snd_soc_dai_digital_mute);
 static int snd_soc_bind_card(struct snd_soc_card *card)
 {
 	struct snd_soc_pcm_runtime *rtd;
+<<<<<<< HEAD   (2d00ea Revert "CHROMIUM: security: enable VFS link restrictions by )
 	int ret;
+=======
+
+	if (!card->name || !card->dev)
+		return -EINVAL;
+
+	for (i = 0; i < card->num_links; i++) {
+		struct snd_soc_dai_link *link = &card->dai_link[i];
+
+		ret = soc_init_dai_link(card, link);
+		if (ret) {
+			dev_err(card->dev, "ASoC: failed to init link %s\n",
+				link->name);
+			return ret;
+		}
+	}
+
+	dev_set_drvdata(card->dev, card);
+
+	snd_soc_initialize_card_lists(card);
+
+	INIT_LIST_HEAD(&card->dai_link_list);
+	card->num_dai_links = 0;
+
+	INIT_LIST_HEAD(&card->rtd_list);
+	card->num_rtd = 0;
+
+	INIT_LIST_HEAD(&card->dapm_dirty);
+	INIT_LIST_HEAD(&card->dobj_list);
+	card->instantiated = 0;
+	mutex_init(&card->mutex);
+	mutex_init(&card->dapm_mutex);
+	spin_lock_init(&card->dpcm_lock);
+>>>>>>> BRANCH (c8855e Linux 4.19.226)
 
 	ret = snd_soc_instantiate_card(card);
 	if (ret != 0)
