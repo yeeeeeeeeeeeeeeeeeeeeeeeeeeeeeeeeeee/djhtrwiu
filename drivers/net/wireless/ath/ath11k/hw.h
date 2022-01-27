@@ -186,6 +186,7 @@ struct ath11k_hw_params {
 	bool supports_rssi_stats;
 	bool current_cc_support;
 	bool non_wow_suspend;
+	bool cold_boot_fw_restart;
 };
 
 struct ath11k_hw_ops {
