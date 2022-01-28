@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ffd59b8_22bdb837",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443168
+      },
+      "writtenOn": "2022-01-28T19:22:39Z",
+      "side": 1,
+      "message": "Seanbot\u0027s suggested \"fixes\" patch is already included in this CL series",
+      "revId": "0635dec083819aab1f8f88f25c84277aa295be7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
