@@ -6,6 +6,7 @@
 #include <linux/uaccess.h>
 #include <linux/slab.h>
 #include <linux/sync_file.h>
+#include <linux/sched/clock.h>
 
 #include "mdw.h"
 #include "mdw-mem.h"
@@ -321,7 +322,7 @@ static int mdw_cmd_run(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 	struct mdw_device *mdev = mpriv->mdev;
 	int ret = 0;
 
-	ktime_get_ts64(&c->start_ts);
+	c->start_ts = sched_clock();
 	ret = mdev->dev_funcs->run_cmd(mpriv, c);
 	if (ret) {
 		dev_err(mpriv->mdev->dev, "run cmd(0x%llx/0x%llx) fail(%d)\n",
@@ -356,11 +357,8 @@ static int mdw_cmd_complete(struct mdw_cmd *c, int ret)
 {
 	struct dma_fence *f = &c->fence->base_fence;
 
-	ktime_get_ts64(&c->end_ts);
-	c->einfos->c.total_us =
-		(c->end_ts.tv_sec - c->start_ts.tv_sec) * 1000000;
-	c->einfos->c.total_us +=
-		((c->end_ts.tv_nsec - c->start_ts.tv_nsec) / 1000);
+	c->end_ts = sched_clock();
+	c->einfos->c.total_us = (c->end_ts - c->start_ts) / 1000;
 
 	/* check subcmds return value */
 	if (c->einfos->c.sc_rets)
