@@ -1165,6 +1165,16 @@
 			nvmem-cells = <&lvts_e_data1 &lvts_e_data2>;
 			nvmem-cell-names = "e_data1","e_data2";
 
+		svs: svs@1100b000 {
+			compatible = "mediatek,mt8186-svs";
+			reg = <0 0x1100b000 0 0x1000>;
+			interrupts = <GIC_SPI 142 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&infracfg_ao CLK_INFRA_AO_THERM>;
+			clock-names = "main";
+			nvmem-cells = <&svs_calibration>, <&lvts_e_data1>;
+			nvmem-cell-names = "svs-calibration-data", "t-calibration-data";
+			resets = <&infracfg_rst 1>;
+			reset-names = "svs_rst";
 		};
 
 		disp_pwm: disp_pwm0@1100e000 {
@@ -1461,6 +1471,9 @@
 				reg = <0x2f8 0x14>;
 			};
 
+			svs_calibration: calib {
+				reg = <0xc8 0x50>;
+			};
 		};
 
 		mipi_tx_config: mipi_dphy@11cc0000 {
