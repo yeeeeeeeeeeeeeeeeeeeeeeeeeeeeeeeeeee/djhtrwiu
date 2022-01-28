@@ -52,6 +52,8 @@
 #define VIRTIO_ID_VIDEO_ENC    30 /* virtio video encoder */
 #define VIRTIO_ID_VIDEO_DEC    31 /* virtio video decoder */
 
+#define VIRTIO_ID_FWD          42 /* virtio rendernode forwarder */
+
 /* Chrome OS-specific devices */
 #define VIRTIO_ID_WL           63 /* virtio wayland */
 #define VIRTIO_ID_TPM          62 /* virtio tpm */

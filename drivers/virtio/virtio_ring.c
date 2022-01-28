@@ -2037,14 +2037,19 @@ irqreturn_t vring_interrupt(int irq, void *_vq)
 	struct vring_virtqueue *vq = to_vvq(_vq);
 
 	if (!more_used(vq)) {
-		pr_debug("virtqueue interrupt with no work for %p\n", vq);
+		if (vq->vq.debug)
+			pr_info("virtqueue interrupt with no work for %p (%pF)\n", vq, vq->vq.callback);
 		return IRQ_NONE;
 	}
 
-	if (unlikely(vq->broken))
+	if (unlikely(vq->broken)) {
+		if (vq->vq.debug)
+			pr_info("virtqueue broken for %p (%pF)\n", vq, vq->vq.callback);
 		return IRQ_HANDLED;
+	}
 
-	pr_debug("virtqueue callback for %p (%p)\n", vq, vq->vq.callback);
+	if (vq->vq.debug)
+		pr_info("virtqueue callback for %p (%pF)\n", vq, vq->vq.callback);
 	if (vq->vq.callback)
 		vq->vq.callback(&vq->vq);
 

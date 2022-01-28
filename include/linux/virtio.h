@@ -32,6 +32,7 @@ struct virtqueue {
 	unsigned int index;
 	unsigned int num_free;
 	void *priv;
+	bool debug;
 };
 
 int virtqueue_add_outbuf(struct virtqueue *vq,
@@ -117,6 +118,7 @@ struct virtio_device {
 	struct list_head vqs;
 	u64 features;
 	void *priv;
+	bool debug;
 };
 
 static inline struct virtio_device *dev_to_virtio(struct device *_dev)

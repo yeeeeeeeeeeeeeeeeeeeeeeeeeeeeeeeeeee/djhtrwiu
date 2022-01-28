@@ -88,6 +88,10 @@ static irqreturn_t vp_interrupt(int irq, void *opaque)
 	 * important to save off the value. */
 	isr = ioread8(vp_dev->isr);
 
+	if (vp_dev->vdev.debug) {
+		dev_err(&vp_dev->vdev.dev, "fwd: isr=0x%x\n", isr);
+	}
+
 	/* It's definitely not us if the ISR was not high */
 	if (!isr)
 		return IRQ_NONE;
@@ -132,6 +136,7 @@ static int vp_request_msix_vectors(struct virtio_device *vdev, int nvectors,
 
 	err = pci_alloc_irq_vectors_affinity(vp_dev->pci_dev, nvectors,
 					     nvectors, flags, desc);
+if (vdev->debug) dev_err(&vdev->dev, "%s:%d: err=%d\n", __func__, __LINE__, err);
 	if (err < 0)
 		goto error;
 	vp_dev->msix_enabled = 1;
@@ -143,11 +148,13 @@ static int vp_request_msix_vectors(struct virtio_device *vdev, int nvectors,
 	err = request_irq(pci_irq_vector(vp_dev->pci_dev, v),
 			  vp_config_changed, 0, vp_dev->msix_names[v],
 			  vp_dev);
+if (vdev->debug) dev_err(&vdev->dev, "%s:%d: err=%d\n", __func__, __LINE__, err);
 	if (err)
 		goto error;
 	++vp_dev->msix_used_vectors;
 
 	v = vp_dev->config_vector(vp_dev, v);
+if (vdev->debug) dev_err(&vdev->dev, "%s:%d: v=%x\n", __func__, __LINE__, v);
 	/* Verify we had enough resources to assign the vector */
 	if (v == VIRTIO_MSI_NO_VECTOR) {
 		err = -EBUSY;
@@ -162,6 +169,7 @@ static int vp_request_msix_vectors(struct virtio_device *vdev, int nvectors,
 		err = request_irq(pci_irq_vector(vp_dev->pci_dev, v),
 				  vp_vring_interrupt, 0, vp_dev->msix_names[v],
 				  vp_dev);
+if (vdev->debug) dev_err(&vdev->dev, "%s:%d: err=%d\n", __func__, __LINE__, err);
 		if (err)
 			goto error;
 		++vp_dev->msix_used_vectors;
@@ -201,6 +209,9 @@ static struct virtqueue *vp_setup_vq(struct virtio_device *vdev, unsigned index,
 	}
 
 	vp_dev->vqs[index] = info;
+
+if (vdev->debug) dev_err(&vdev->dev, "%s:%d: setup vq[%s]: msix_vec=%04x\n", __func__, __LINE__, name, msix_vec);
+
 	return vq;
 
 out_info:
@@ -303,6 +314,7 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned nvqs,
 
 	err = vp_request_msix_vectors(vdev, nvectors, per_vq_vectors,
 				      per_vq_vectors ? desc : NULL);
+if (vdev->debug) dev_err(&vdev->dev, "%s:%d: err=%d\n", __func__, __LINE__, err);
 	if (err)
 		goto error_find;
 
@@ -313,6 +325,7 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned nvqs,
 			vqs[i] = NULL;
 			continue;
 		}
+if (vdev->debug) dev_err(&vdev->dev, "%s:%d: callbacks[%d]: %pF\n", __func__, __LINE__, i, callbacks[i]);
 
 		if (!callbacks[i])
 			msix_vec = VIRTIO_MSI_NO_VECTOR;
@@ -373,6 +386,7 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned nvqs,
 			vqs[i] = NULL;
 			continue;
 		}
+if (vdev->debug) dev_err(&vdev->dev, "%s:%d: callbacks[%d]: %pF (MSI_NO_VECTOR)\n", __func__, __LINE__, i, callbacks[i]);
 		vqs[i] = vp_setup_vq(vdev, queue_idx++, callbacks[i], names[i],
 				     ctx ? ctx[i] : false,
 				     VIRTIO_MSI_NO_VECTOR);
