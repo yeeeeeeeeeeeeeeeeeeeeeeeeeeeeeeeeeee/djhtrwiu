@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0fc9bff_a1779d25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1104704
+      },
+      "writtenOn": "2022-02-02T08:39:11Z",
+      "side": 1,
+      "message": "The build failure is due to this patch. I did not fix f2fs.",
+      "revId": "c7b9c13d45d05eceb60d7ab676f1f34c7801fee9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
