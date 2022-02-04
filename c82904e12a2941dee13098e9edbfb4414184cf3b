@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac67dc73_8a220fdf",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-02-04T01:32:59Z",
+      "side": 1,
+      "message": "just fyi, since you are using kzalloc() the heap should already be zeroed.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 32
+      },
+      "revId": "c82904e12a2941dee13098e9edbfb4414184cf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb3f7916_7e04747d",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-02-04T01:32:59Z",
+      "side": 1,
+      "message": "free drv_priv here",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 14
+      },
+      "revId": "c82904e12a2941dee13098e9edbfb4414184cf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dfe304c_8e04e7f0",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-02-04T01:32:59Z",
+      "side": 1,
+      "message": "I *strongly* suggest a goto on all these paths to avoid all the drv_priv leaks.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 14
+      },
+      "revId": "c82904e12a2941dee13098e9edbfb4414184cf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3727643f_082f2ac6",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-02-04T01:32:59Z",
+      "side": 1,
+      "message": "`drv_priv \u003d NULL;` after this line to avoid a so-called \u0027dangling pointer\u0027.",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 18
+      },
+      "revId": "c82904e12a2941dee13098e9edbfb4414184cf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
