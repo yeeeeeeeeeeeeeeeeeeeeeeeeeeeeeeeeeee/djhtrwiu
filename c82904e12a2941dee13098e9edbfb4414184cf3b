@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b358222a_b738330c",
+        "filename": "drivers/pci/skeleton_driver.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1529222
+      },
+      "writtenOn": "2022-02-04T02:29:19Z",
+      "side": 1,
+      "message": "I thought I would leave it in to make it clear and obvious that it is initialised to zero. Should I take it out anyway?",
+      "parentUuid": "ac67dc73_8a220fdf",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 32
+      },
+      "revId": "c82904e12a2941dee13098e9edbfb4414184cf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb3f7916_7e04747d",
         "filename": "drivers/pci/skeleton_driver.c",
         "patchSetId": 9
