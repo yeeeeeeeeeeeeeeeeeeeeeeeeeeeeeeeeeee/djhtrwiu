@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff69c43a_01359608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-02-05T15:31:07Z",
+      "side": 1,
+      "message": "kernel/sched/psi.c\n\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n        struct psi_trigger *t \u003d container_of(ref, struct psi_trigger, refcount);\n        struct psi_group *group \u003d t-\u003egroup;\n        struct task_struct *task_to_destroy \u003d NULL;\n||||||| 2570bb2729c7\n        struct psi_trigger *t \u003d container_of(ref, struct psi_trigger, refcount);\n        struct psi_group *group \u003d t-\u003egroup;\n        struct kthread_worker *kworker_to_destroy \u003d NULL;\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n        struct psi_group *group;\n        struct kthread_worker *kworker_to_destroy \u003d NULL;\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.4.177\n\n\nupstream changes *group to unitiliazed, and removes container_of line.\nso make those mods in our side.\n\n\n\u003c\u003c\u003c\u003c\u003c\u003c\u003c HEAD\n         * Wait for both *trigger_ptr from psi_trigger_replace and\n         * poll_task RCUs to complete their read-side critical sections\n         * before destroying the trigger and optionally the poll_task\n||||||| 2570bb2729c7\n         * Wait for both *trigger_ptr from psi_trigger_replace and\n         * poll_kworker RCUs to complete their read-side critical sections\n         * before destroying the trigger and optionally the poll_kworker\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n         * Wait for psi_schedule_poll_work RCU to complete its read-side\n         * critical section before destroying the trigger and optionally the\n         * poll_task.\n\u003e\u003e\u003e\u003e\u003e\u003e\u003e stable-merge/linux/v5.4.177\n\n\nTake upstream\u0027s comment instead of ours.\n",
+      "revId": "2a0fa05ed50e54b8597cf7a3154517c0b46f9fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
