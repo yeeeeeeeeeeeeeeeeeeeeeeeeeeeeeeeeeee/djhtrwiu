@@ -36,6 +36,10 @@ void memcpy_fromio(void *to, const volatile void __iomem *from, size_t n)
 		movs("w", to, from);
 		n-=2;
 	}
+	if (n > 2 && unlikely(4 & (unsigned long)from)) {
+		movs("d", to, from);
+		n-=4;
+	}
 	rep_movs(to, (const void *)from, n);
 }
 EXPORT_SYMBOL(memcpy_fromio);
@@ -53,6 +57,10 @@ void memcpy_toio(volatile void __iomem *to, const void *from, size_t n)
 	if (n > 1 && unlikely(2 & (unsigned long)to)) {
 		movs("w", to, from);
 		n-=2;
+	}
+	if ( n > 2 && unlikely(4 & (unsigned long)to)) {
+		movs("d", to, from);
+		n-=4;
 	}
 	rep_movs((void *)to, (const void *) from, n);
 }
