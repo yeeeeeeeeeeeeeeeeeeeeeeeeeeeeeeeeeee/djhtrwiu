@@ -12,6 +12,7 @@
 #include <linux/of.h>
 #include <linux/of_address.h>
 #include <linux/pm_runtime.h>
+#include <linux/reset.h>
 #include <sound/soc.h>
 
 #include "../common/mtk-afe-platform-driver.h"
@@ -2810,6 +2811,7 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
 	struct mtk_base_afe *afe;
 	struct mt8186_afe_private *afe_priv;
 	struct resource *res;
+	struct reset_control *rstc;
 	struct device *dev = &pdev->dev;
 	int i, ret, irq_id;
 
@@ -2900,7 +2902,7 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
 	for (i = 0; i < ARRAY_SIZE(dai_register_cbs); i++) {
 		ret = dai_register_cbs[i](afe);
 		if (ret) {
-			dev_info(afe->dev, "dai register i %d fail, ret %d\n",
+			dev_info(dev, "dai register i %d fail, ret %d\n",
 				 i, ret);
 			return ret;
 		}
@@ -2911,8 +2913,22 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
 	/* init dai_driver and component_driver */
 	ret = mtk_afe_combine_sub_dai(afe);
 	if (ret) {
-		dev_info(afe->dev, "mtk_afe_combine_sub_dai fail, ret %d\n",
+		dev_info(dev, "mtk_afe_combine_sub_dai fail, ret %d\n",
 			 ret);
+		return ret;
+	}
+
+	/* reset controller to reset audio regs before regmap cache */
+	rstc = devm_reset_control_get_exclusive(dev, "audiosys");
+	if (IS_ERR(rstc)) {
+		ret = PTR_ERR(rstc);
+		dev_info(dev, "could not get audiosys reset:%d\n", ret);
+		return ret;
+	}
+
+	ret = reset_control_reset(rstc);
+	if (ret) {
+		dev_info(dev, "failed to trigger audio reset:%d\n", ret);
 		return ret;
 	}
 

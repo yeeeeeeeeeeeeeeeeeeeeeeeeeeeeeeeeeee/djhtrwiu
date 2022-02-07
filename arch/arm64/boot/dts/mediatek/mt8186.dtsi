@@ -849,6 +849,7 @@
 			compatible = "mediatek,mt8186-wdt",
 					"mediatek,mt6589-wdt";
 			reg = <0 0x10007000 0 0x1000>;
+			#reset-cells = <1>;
 		};
 
 		apmixedsys: syscon@1000c000 {
@@ -1050,6 +1051,8 @@
 			compatible = "mediatek,mt8186-sound";
 			reg = <0 0x11210000 0 0x2000>;
 			interrupts = <GIC_SPI 169 IRQ_TYPE_LEVEL_HIGH>;
+			resets = <&watchdog 17>;
+			reset-names = "audiosys";
 			mediatek,apmixedsys = <&apmixedsys>;
 			mediatek,infracfg = <&infracfg_ao>;
 			mediatek,topckgen = <&topckgen>;
