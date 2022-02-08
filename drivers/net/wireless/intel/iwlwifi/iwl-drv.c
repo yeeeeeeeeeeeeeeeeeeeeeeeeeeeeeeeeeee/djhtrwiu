@@ -1275,6 +1275,7 @@ static void iwl_req_fw_callback(const struct firmware *ucode_raw, void *context)
 	bool load_module = false;
 	bool usniffer_images = false;
 	bool failure = true;
+	bool freed = false;
 
 	fw->ucode_capa.max_probe_length = IWL_DEFAULT_MAX_PROBE_LENGTH;
 	fw->ucode_capa.standard_phy_calibration_size =
@@ -1511,9 +1512,12 @@ static void iwl_req_fw_callback(const struct firmware *ucode_raw, void *context)
  out_unbind:
 	complete(&drv->request_firmware_complete);
 	device_release_driver(drv->trans->dev);
+	freed = true;
  free:
-	if (failure)
+	if (failure && !freed) {
 		iwl_dealloc_ucode(drv);
+		freed = true;
+	}
 
 	if (pieces) {
 		for (i = 0; i < ARRAY_SIZE(pieces->img); i++)
