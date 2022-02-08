@@ -50,6 +50,24 @@
       "message": "Vendor is missing here",
       "revId": "c47b7092cf76ae86b6e9e615ba49100b15338a16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db42ed7_85242359",
+        "filename": "drivers/gpu/drm/i915/display/intel_opregion.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1413497
+      },
+      "writtenOn": "2022-02-08T21:13:04Z",
+      "side": 1,
+      "message": "Adding comment is a good solution. Nit: Please use non-/drivers/net multiline comment style.",
+      "parentUuid": "f2401349_7b2cba94",
+      "revId": "c47b7092cf76ae86b6e9e615ba49100b15338a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
