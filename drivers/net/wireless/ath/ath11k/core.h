@@ -602,6 +602,7 @@ struct ath11k {
 	bool pending_11d;
 	bool regdom_set_by_user;
 	int hw_rate_code;
+	bool nlo_enabled;
 };
 
 struct ath11k_band_cap {
