@@ -1686,11 +1686,11 @@ cfg80211_crypto_ciphers_group(struct cfg80211_crypto_settings *crypto,
 	return crypto->cipher_group;
 }
 
-static inline void
-cfg80211_assoc_comeback(struct net_device *netdev,
-			struct cfg80211_bss *bss, u32 timeout)
-{
-}
+//static inline void
+//cfg80211_assoc_comeback(struct net_device *netdev,
+//			struct cfg80211_bss *bss, u32 timeout)
+//{
+//}
 
 #else
 static inline int
@@ -2440,7 +2440,7 @@ cfg80211_iftd_set_he_6ghz_capa(struct ieee80211_sband_iftype_data *iftd,
 #define NL80211_SCAN_FLAG_COLOCATED_6GHZ 0
 #endif /* < 5.10 */
 
-#if CFG80211_VERSION < KERNEL_VERSION(5,11,0)
+#if CFG80211_VERSION < KERNEL_VERSION(5,10,0)
 static inline void
 LINUX_BACKPORT(cfg80211_ch_switch_started_notify)(struct net_device *dev,
 						  struct cfg80211_chan_def *chandef,
@@ -2449,7 +2449,7 @@ LINUX_BACKPORT(cfg80211_ch_switch_started_notify)(struct net_device *dev,
 	cfg80211_ch_switch_started_notify(dev, chandef, count);
 }
 #define cfg80211_ch_switch_started_notify LINUX_BACKPORT(cfg80211_ch_switch_started_notify)
-#endif /* < 5.11 */
+#endif /* < 5.10 */
 
 #ifndef ETH_TLEN
 #define ETH_TLEN	2		/* Octets in ethernet type field */
@@ -2657,7 +2657,7 @@ struct cfg80211_sar_specs {
 };
 #endif /* < 5.4.0 */
 
-#if CFG80211_VERSION < KERNEL_VERSION(5,14,0)
+#if CFG80211_VERSION < KERNEL_VERSION(5,10,0)
 #define NL80211_EXT_FEATURE_PROT_RANGE_NEGO_AND_MEASURE -1
 
 static inline bool cfg80211_any_usable_channels(struct wiphy *wiphy,
@@ -2698,7 +2698,7 @@ static inline u64 skb_get_kcov_handle(struct sk_buff *skb)
 }
 #endif
 
-#if LINUX_VERSION_IS_LESS(5,11,00)
+#if LINUX_VERSION_IS_LESS(5,10,00)
 static inline void dev_sw_netstats_tx_add(struct net_device *dev,
 					  unsigned int packets,
 					  unsigned int len)
@@ -2712,7 +2712,7 @@ static inline void dev_sw_netstats_tx_add(struct net_device *dev,
 }
 #endif
 
-#if CFG80211_VERSION < KERNEL_VERSION(5,12,0)
+#if CFG80211_VERSION < KERNEL_VERSION(5,10,0)
 #define wiphy_dereference(w, r) rtnl_dereference(r)
 #define regulatory_set_wiphy_regd_sync(w, r) regulatory_set_wiphy_regd_sync_rtnl(w, r)
 #define lockdep_assert_wiphy(w) ASSERT_RTNL()
@@ -2728,7 +2728,7 @@ static inline void __iwl7000_cfg80211_unregister_wdev(struct wireless_dev *wdev)
 		cfg80211_unregister_wdev(wdev);
 }
 #define cfg80211_unregister_wdev __iwl7000_cfg80211_unregister_wdev
-#endif /* < 5.12 */
+#endif /* < 5.10 */
 
 #if CFG80211_VERSION < KERNEL_VERSION(5,18,0)
 #define ieee80211_data_to_8023_exthdr iwl7000_ieee80211_data_to_8023_exthdr

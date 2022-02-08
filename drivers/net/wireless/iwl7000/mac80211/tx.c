@@ -168,6 +168,7 @@ static __le16 ieee80211_duration(struct ieee80211_tx_data *tx,
 		case NL80211_BAND_S1GHZ:
 			/* keep code in case of fall-through (spatch generated) */
 #endif
+		case NL80211_BAND_LC:
 		case NL80211_BAND_60GHZ:
 			/* TODO, for now fall through */
 		case NUM_NL80211_BANDS:

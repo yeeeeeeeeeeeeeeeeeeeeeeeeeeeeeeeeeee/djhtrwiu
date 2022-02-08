@@ -780,15 +780,15 @@ LINUX_BACKPORT(acpi_evaluate_dsm)(acpi_handle handle, const guid_t *guid,
 		pos = list_entry_rcu(pos->member.next, typeof(*pos), member))
 #endif /* < 5.4 */
 
-#if LINUX_VERSION_IS_LESS(5,11,0)
+#if LINUX_VERSION_IS_LESS(5,10,0)
 
 enum rfkill_hard_block_reasons {
 	RFKILL_HARD_BLOCK_SIGNAL        = 1 << 0,
 	RFKILL_HARD_BLOCK_NOT_OWNER     = 1 << 1,
 };
-#endif /* < v5.11 */
+#endif /* < v5.10 */
 
-#if LINUX_VERSION_IS_LESS(5,13,0)
+#if LINUX_VERSION_IS_LESS(5,10,0)
 /* This will get enum rfkill_hard_block_reasons used below */
 #include <uapi/linux/rfkill.h>
 
@@ -799,7 +799,7 @@ wiphy_rfkill_set_hw_state_reason(struct wiphy *wiphy, bool blocked,
 	wiphy_rfkill_set_hw_state(wiphy, blocked);
 }
 
-#endif /* < v5.13 */
+#endif /* < v5.10 */
 
 #if LINUX_VERSION_IS_LESS(5,14,0)
 /* make this code disappear, rfkill moved from rdev to wiphy */
