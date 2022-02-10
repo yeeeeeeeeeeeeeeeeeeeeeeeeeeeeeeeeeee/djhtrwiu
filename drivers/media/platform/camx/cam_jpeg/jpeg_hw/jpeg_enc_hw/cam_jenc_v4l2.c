@@ -33,11 +33,6 @@
 #define JENC_MEDIA_ENT		MEDIA_ENT_F_PROC_VIDEO_ENCODER
 #define JENC_DEF_TIMER_MS	5
 
-#define JENC_QUALITY_MIN	75
-#define JENC_QUALITY_DEFAULT	95
-#define JENC_QUALITY_MAX	100
-#define JENC_QUALITY_STEP	1
-
 #define JENC_MIN_NUM_BUFS	1
 
 static inline struct jenc_context *jenc_file2ctx(struct file *file)
@@ -52,7 +47,9 @@ static int op_jenc_v4l2_set_ctrls(struct v4l2_ctrl *ctrl)
 
 	switch (ctrl->id) {
 	case V4L2_CID_JPEG_COMPRESSION_QUALITY:
-		jctx->quality = ctrl->val;
+		mutex_lock(&jctx->quality_mutex);
+		jctx->quality_requested = ctrl->val;
+		mutex_unlock(&jctx->quality_mutex);
 		break;
 	default:
 		dev_err(jctx->dev, "%s Ivalid control:0x%x\n", __func__,
@@ -553,7 +550,7 @@ static int op_jenc_file_open(struct file *file)
 					      JENC_QUALITY_MIN,
 					      JENC_QUALITY_MAX,
 					      JENC_QUALITY_STEP,
-					      JENC_QUALITY_DEFAULT);
+					      JENC_QUALITY_DEF);
 	if (jctx->ctrl_hdl.error) {
 		rc = jctx->ctrl_hdl.error;
 		goto err_fh_exit;
@@ -572,6 +569,7 @@ static int op_jenc_file_open(struct file *file)
 	}
 
 	mutex_init(&jctx->vb_mutex);
+	mutex_init(&jctx->quality_mutex);
 	spin_lock_init(&jctx->irqlock);
 
 	v4l2_fh_add(&jctx->fh);
