@@ -1136,6 +1136,7 @@ void pci_update_current_state(struct pci_dev *dev, pci_power_t state)
 		dev->current_state = state;
 	}
 }
+EXPORT_SYMBOL(pci_update_current_state);
 
 /**
  * pci_refresh_power_state - Refresh the given device's power state data

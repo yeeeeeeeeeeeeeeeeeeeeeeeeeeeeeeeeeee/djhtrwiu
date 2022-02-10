@@ -1680,6 +1680,7 @@ pci_release_mem_regions(struct pci_dev *pdev)
 			    pci_select_bars(pdev, IORESOURCE_MEM));
 }
 
+void pci_update_current_state(struct pci_dev *dev, pci_power_t state);
 void pci_l1_pm(bool enter);
 
 #define L0_PREPARE 0
