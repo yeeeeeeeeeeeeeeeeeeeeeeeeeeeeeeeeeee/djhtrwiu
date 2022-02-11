@@ -67,6 +67,24 @@
       "message": "Code LGTM, I\u0027m not sure what the standard is for commit message- since this will not go upstream, I would guess it needs the CHROMIUM: header",
       "revId": "5d4c1f9e00de83ce00ed2d6f2b3fe36321e661bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942e93e3_33691a73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469527
+      },
+      "writtenOn": "2022-02-11T17:39:16Z",
+      "side": 1,
+      "message": "I am not sure myself, but this will definitely be included in the next version of upstream patches, so it is not really Chromium OS specific.\nOn the other hand, I haven\u0027t prepared/sent v3 yet, so it\u0027s not like it has been already shared.\nI would appreciate it if somebody could clarify if \"CHROMIUM\" prefix is indeed necessary.",
+      "parentUuid": "8ccc5adf_06279b02",
+      "revId": "5d4c1f9e00de83ce00ed2d6f2b3fe36321e661bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
