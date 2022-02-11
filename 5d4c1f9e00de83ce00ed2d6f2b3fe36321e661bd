@@ -16,6 +16,23 @@
       "message": "Hi Sean,\n\ncould you please check if that solves the problem with uploading the effect for the last waveform?\nIt seemed to work for me, on the other hand, I couldn\u0027t sense anything when playing it.\n\nDmitry (and others), please let me know if this fixup should be handled differently.\n\nRegards,\nAngela",
       "revId": "5d4c1f9e00de83ce00ed2d6f2b3fe36321e661bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2398e0_497f712a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178142
+      },
+      "writtenOn": "2022-02-11T16:12:30Z",
+      "side": 1,
+      "message": "Thanks Angela, this works for me.",
+      "revId": "5d4c1f9e00de83ce00ed2d6f2b3fe36321e661bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
