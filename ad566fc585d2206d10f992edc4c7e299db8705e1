@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28784be_be567141",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2022-02-11T11:02:43Z",
+      "side": 1,
+      "message": "We are blocked as the tree is broken!\nhttps://chromium-review.googlesource.com/c/chromiumos/platform/ec/+/3451264",
+      "revId": "ad566fc585d2206d10f992edc4c7e299db8705e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
