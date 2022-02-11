@@ -1327,6 +1327,11 @@
 			status = "disabled";
 		};
 
+		kbd-led-backlight {
+			compatible = "google,cros-kbd-led-backlight";
+			status = "okay";
+		};
+
 		i2c_tunnel: i2c-tunnel {
 			compatible = "google,cros-ec-i2c-tunnel";
 			google,remote-bus = <0>;
