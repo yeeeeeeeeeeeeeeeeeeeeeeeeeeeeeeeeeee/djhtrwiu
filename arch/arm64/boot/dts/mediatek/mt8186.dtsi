@@ -13,6 +13,7 @@
 #include <dt-bindings/power/mt8186-power.h>
 #include <dt-bindings/phy/phy.h>
 #include <dt-bindings/reset/ti-syscon.h>
+#include <dt-bindings/thermal/thermal.h>
 
 / {
 	compatible = "mediatek,mt8186";
@@ -418,6 +419,7 @@
 			capacity-dmips-mhz = <382>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l &mcusysoff>;
 			next-level-cache = <&l2_0>;
+			#cooling-cells = <2>;
 		};
 
 		cpu1: cpu@001 {
@@ -434,6 +436,7 @@
 			capacity-dmips-mhz = <382>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l &mcusysoff>;
 			next-level-cache = <&l2_0>;
+			#cooling-cells = <2>;
 		};
 
 		cpu2: cpu@002 {
@@ -450,6 +453,7 @@
 			capacity-dmips-mhz = <382>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l &mcusysoff>;
 			next-level-cache = <&l2_0>;
+			#cooling-cells = <2>;
 		};
 
 		cpu3: cpu@003 {
@@ -466,6 +470,7 @@
 			capacity-dmips-mhz = <382>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l &mcusysoff>;
 			next-level-cache = <&l2_0>;
+			#cooling-cells = <2>;
 		};
 
 		cpu4: cpu@100 {
@@ -482,6 +487,7 @@
 			capacity-dmips-mhz = <382>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l &mcusysoff>;
 			next-level-cache = <&l2_0>;
+			#cooling-cells = <2>;
 		};
 
 		cpu5: cpu@101 {
@@ -498,6 +504,7 @@
 			capacity-dmips-mhz = <382>;
 			cpu-idle-states = <&cpuoff_l &clusteroff_l &mcusysoff>;
 			next-level-cache = <&l2_0>;
+			#cooling-cells = <2>;
 		};
 
 		cpu6: cpu@102 {
@@ -514,6 +521,7 @@
 			capacity-dmips-mhz = <1024>;
 			cpu-idle-states = <&cpuoff_b &clusteroff_b &mcusysoff>;
 			next-level-cache = <&l2_1>;
+			#cooling-cells = <2>;
 		};
 
 		cpu7: cpu@103 {
@@ -530,6 +538,7 @@
 			capacity-dmips-mhz = <1024>;
 			cpu-idle-states = <&cpuoff_b &clusteroff_b &mcusysoff>;
 			next-level-cache = <&l2_1>;
+			#cooling-cells = <2>;
 		};
 
 		cpu_map: cpu-map {
@@ -1120,6 +1129,19 @@
 			status = "disabled";
 		};
 
+		lvts: lvts@1100b000 {
+			compatible = "mediatek,mt8169-lvts";
+			#thermal-sensor-cells = <1>;
+			reg = <0 0x1100b000 0 0x1000>;
+			interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&infracfg_ao CLK_INFRA_AO_THERM>;
+			clock-names = "lvts_clk";
+			resets = <&infracfg_rst 0>;
+			nvmem-cells = <&lvts_e_data1 &lvts_e_data2>;
+			nvmem-cell-names = "e_data1","e_data2";
+
+		};
+
 		svs: svs@1100b000 {
 			compatible = "mediatek,mt8186-svs";
 			reg = <0 0x1100b000 0 0x1000>;
@@ -1417,6 +1439,14 @@
 			reg = <0 0x11cb0000 0 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <1>;
+
+			lvts_e_data1: data1 {
+				reg = <0x1cc 0x14>;
+			};
+
+			lvts_e_data2: data1-1 {
+				reg = <0x2f8 0x14>;
+			};
 
 			svs_calibration: calib {
 				reg = <0xc8 0x50>;
@@ -1965,6 +1995,122 @@
 					      /bits/ 64 <1000000000>;
 				opp-microvolt = <950000>,
 						<1050000>;
+			};
+		};
+
+		thermal_zones: thermal-zones {
+			soc_max {
+				polling-delay = <1000>; /* milliseconds */
+				polling-delay-passive = <100>; /* milliseconds */
+				thermal-sensors = <&lvts 0>;
+				sustainable-power = <1500>;
+
+				trips {
+					threshold: trip-point@0 {
+						temperature = <68000>;
+						hysteresis = <2000>;
+						type = "passive";
+					};
+
+					target: target@1 {
+						temperature = <85000>;
+						hysteresis = <2000>;
+						type = "passive";
+					};
+
+					soc_max_crit: soc_max_crit@0 {
+						temperature = <103000>;
+						hysteresis = <2000>;
+						type = "critical";
+					};
+				};
+
+				cooling_map: cooling-maps {
+					map0 {
+						trip = <&target>;
+						cooling-device = <&cpu0
+							THERMAL_NO_LIMIT
+							THERMAL_NO_LIMIT>,
+								<&cpu1
+							THERMAL_NO_LIMIT
+							THERMAL_NO_LIMIT>,
+								<&cpu2
+							THERMAL_NO_LIMIT
+							THERMAL_NO_LIMIT>,
+								<&cpu3
+							THERMAL_NO_LIMIT
+							THERMAL_NO_LIMIT>,
+								<&cpu4
+							THERMAL_NO_LIMIT
+							THERMAL_NO_LIMIT>;
+						contribution = <1024>;
+					};
+
+					map1 {
+						trip = <&target>;
+						cooling-device = <&cpu6
+							THERMAL_NO_LIMIT
+							THERMAL_NO_LIMIT>,
+								<&cpu7
+							THERMAL_NO_LIMIT
+							THERMAL_NO_LIMIT>;
+						contribution = <3072>;
+					};
+				};
+			};
+
+			cpu_zone0{
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 1>;
+			};
+
+			cpu_zone1{
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 2>;
+			};
+
+			cpu_zone2{
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 3>;
+			};
+
+			cam{
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 4>;
+			};
+
+			nna{
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 5>;
+			};
+
+			adsp{
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 6>;
+			};
+
+			mfg{
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 7>;
+			};
+
+			cpu_big0{
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+				thermal-sensors = <&lvts 8>;
+			};
+
+			cpu_big1{
+				polling-delay = <0>; /* milliseconds */
+				polling-delay-passive = <0>; /* milliseconds */
+                		thermal-sensors = <&lvts 9>;
 			};
 		};
 	};
