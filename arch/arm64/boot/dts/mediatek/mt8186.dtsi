@@ -690,6 +690,7 @@
 				#reset-cells = <1>;
 				ti,reset-bits = <
 					0x120 0 0x124 0 0 0 (ASSERT_SET | DEASSERT_SET | STATUS_NONE)
+					0x130 0 0x134 0 0 0 (ASSERT_SET | DEASSERT_SET | STATUS_NONE)
 				>;
 			};
 		};
@@ -1119,6 +1120,18 @@
 			status = "disabled";
 		};
 
+		svs: svs@1100b000 {
+			compatible = "mediatek,mt8186-svs";
+			reg = <0 0x1100b000 0 0x1000>;
+			interrupts = <GIC_SPI 142 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&infracfg_ao CLK_INFRA_AO_THERM>;
+			clock-names = "main";
+			nvmem-cells = <&svs_calibration>, <&lvts_e_data1>;
+			nvmem-cell-names = "svs-calibration-data", "t-calibration-data";
+			resets = <&infracfg_rst 1>;
+			reset-names = "svs_rst";
+		};
+
 		disp_pwm: disp_pwm0@1100e000 {
 			compatible = "mediatek,mt8186-disp-pwm", "mediatek,mt8183-disp-pwm";
 			reg = <0 0x1100e000 0 0x1000>;
@@ -1404,6 +1417,10 @@
 			reg = <0 0x11cb0000 0 0x1000>;
 			#address-cells = <1>;
 			#size-cells = <1>;
+
+			svs_calibration: calib {
+				reg = <0xc8 0x50>;
+			};
 		};
 
 		mipi_tx_config: mipi_dphy@11cc0000 {
