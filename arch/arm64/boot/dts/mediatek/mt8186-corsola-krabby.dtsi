@@ -25,6 +25,10 @@
 	};
 };
 
+&btsco {
+	status = "okay";
+};
+
 &disp_dpi {
        status = "disabled";
 };
@@ -37,6 +41,10 @@
 			};
 		};
 	};
+};
+
+&dmic_codec {
+	status = "okay";
 };
 
 &i2c0 {
@@ -146,4 +154,18 @@
 			bias-disable;
 		};
 	};
+};
+
+&rt1019p {
+	status = "okay";
+};
+
+&rt5682s {
+	status = "okay";
+};
+
+&sound {
+	compatible = "mediatek,mt8186_mt6366_rt1019_rt5682s_sound";
+	mediatek,hdmi-codec = <&it6505dptx>;
+	status = "okay";
 };
