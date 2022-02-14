@@ -312,12 +312,25 @@ static void ddp_cmdq_cb(struct mbox_client *cl, void *mssg)
 	struct mtk_crtc_state *state;
 	unsigned int i;
 
-	if (data->sta < 0)
+	if (data->sta < 0) {
+
+		if (drm_crtc_index(&mtk_crtc->base) == 1)
+			DRM_ERROR("[crtc%d] cmdq callback error %d!\n",
+				drm_crtc_index(&mtk_crtc->base),
+				data->sta);
 		return;
+	}
 
 	state = to_mtk_crtc_state(mtk_crtc->base.state);
 
 	state->pending_config = false;
+
+	if (drm_crtc_index(&mtk_crtc->base) == 1)
+		DRM_DEBUG_DRIVER("[crtc%d] cmdq_handle 0x%px pending_planes %d %d\n",
+				drm_crtc_index(&mtk_crtc->base),
+				mtk_crtc->cmdq_handle,
+				mtk_crtc->pending_planes,
+				mtk_crtc->pending_async_planes);
 
 	if (mtk_crtc->pending_planes) {
 		for (i = 0; i < mtk_crtc->layer_nr; i++) {
@@ -509,6 +522,12 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 			state->pending_config = false;
 	}
 
+	if (drm_crtc_index(crtc) == 1)
+		DRM_DEBUG_DRIVER("[crtc%d] pending_planes %d %d\n",
+		drm_crtc_index(crtc),
+		mtk_crtc->pending_planes,
+		mtk_crtc->pending_async_planes);
+
 	if (mtk_crtc->pending_planes) {
 		for (i = 0; i < mtk_crtc->layer_nr; i++) {
 			struct drm_plane *plane = &mtk_crtc->planes[i];
@@ -528,6 +547,13 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 							  cmdq_handle);
 			if (!cmdq_handle)
 				plane_state->pending.config = false;
+
+			if (drm_crtc_index(crtc) == 1)
+				DRM_DEBUG_DRIVER("[crtc%d] cmdq_handle 0x%px plane %d addr 0x%x\n",
+				drm_crtc_index(crtc),
+				cmdq_handle,
+				i,
+				plane_state->pending.addr);
 		}
 
 		if (!cmdq_handle)
@@ -541,8 +567,14 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 
 			plane_state = to_mtk_plane_state(plane->state);
 
-			if (!plane_state->pending.async_config)
+			if (!plane_state->pending.async_config) {
+				if (drm_crtc_index(crtc) == 1)
+					DRM_DEBUG_DRIVER("[crtc%d] plane %d async_config false\n",
+					drm_crtc_index(crtc),
+					i,
+					plane->base.id);
 				continue;
+			}
 
 			comp = mtk_drm_ddp_comp_for_plane(crtc, plane,
 							  &local_layer);
@@ -553,6 +585,13 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 							  cmdq_handle);
 			if (!cmdq_handle)
 				plane_state->pending.async_config = false;
+
+			if (drm_crtc_index(crtc) == 1)
+				DRM_DEBUG_DRIVER("[crtc%d] cmdq_handle 0x%px async plane %d addr 0x%x\n",
+				drm_crtc_index(crtc),
+				cmdq_handle,
+				i,
+				plane_state->pending.addr);
 		}
 
 		if (!cmdq_handle)
@@ -568,7 +607,7 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 #endif
 	struct drm_crtc *crtc = &mtk_crtc->base;
 	struct mtk_drm_private *priv = crtc->dev->dev_private;
-	unsigned int pending_planes = 0, pending_async_planes = 0;
+	unsigned int pending_planes = 0, pending_async_planes = 0, async_config = 0;
 	int i;
 
 	mutex_lock(&mtk_crtc->hw_lock);
@@ -589,12 +628,21 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 			plane_state->pending.async_config = true;
 			plane_state->pending.async_dirty = false;
 			pending_async_planes |= BIT(i);
+			async_config |= BIT(i); 
 		}
 	}
 	if (pending_planes)
 		mtk_crtc->pending_planes = true;
 	if (pending_async_planes)
 		mtk_crtc->pending_async_planes = true;
+
+	if (drm_crtc_index(crtc) == 1)
+		DRM_DEBUG_DRIVER("[crtc%d] pending_planes %d %d %d chan 0x%px\n",
+		drm_crtc_index(crtc),
+		pending_planes,
+		pending_async_planes,
+		async_config,
+		mtk_crtc->cmdq_client.chan);
 
 	if (priv->data->shadow_register) {
 		mtk_mutex_acquire(mtk_crtc->mutex);
@@ -640,6 +688,14 @@ static void mtk_crtc_ddp_irq(void *data)
 		DRM_INFO("%s crtc is null\n", __func__);
 	mtk_crtc = to_mtk_crtc(crtc);
 
+	if (drm_crtc_index(crtc) == 1)
+		DRM_DEBUG_DRIVER("[crtc%d] cmdq_handle 0x%px pending_planes %d %d chan 0x%px\n",
+				drm_crtc_index(crtc),
+				mtk_crtc->cmdq_handle,
+				mtk_crtc->pending_planes,
+				mtk_crtc->pending_async_planes,
+				mtk_crtc->cmdq_client.chan);
+
 	if (!crtc->dev)
 		DRM_INFO("%s crtc->dev is null\n", __func__);
 
@@ -665,7 +721,7 @@ static int mtk_drm_crtc_enable_vblank(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 
-	DRM_INFO("%s crtc %d enable vblank\n", __func__, drm_crtc_index(crtc));
+	DRM_INFO("%s [crtc%d] enable vblank\n", __func__, drm_crtc_index(crtc));
 
 	mtk_ddp_comp_enable_vblank(comp, mtk_crtc_ddp_irq, &mtk_crtc->base);
 
@@ -677,7 +733,8 @@ static void mtk_drm_crtc_disable_vblank(struct drm_crtc *crtc)
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 	struct mtk_ddp_comp *comp = mtk_crtc->ddp_comp[0];
 
-	DRM_INFO("%s crtc %d disable vblank\n", __func__, drm_crtc_index(crtc));
+	DRM_INFO("%s [crtc%d] disable vblank\n", 
+		__func__, drm_crtc_index(crtc));
 
 	mtk_ddp_comp_disable_vblank(comp);
 }
@@ -699,8 +756,11 @@ void mtk_drm_crtc_async_update(struct drm_crtc *crtc, struct drm_plane *plane,
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
 
-	if (!mtk_crtc->enabled)
+	if (!mtk_crtc->enabled) {
+		DRM_ERROR("[crtc%d] is disabled\n",
+			  drm_crtc_index(crtc));
 		return;
+	}
 
 	mtk_drm_crtc_update_config(mtk_crtc, false);
 }
@@ -1020,7 +1080,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	mtk_crtc->cmdq_client.chan =
 			mbox_request_channel(&mtk_crtc->cmdq_client.client, i);
 	if (IS_ERR(mtk_crtc->cmdq_client.chan)) {
-		dev_dbg(dev, "mtk_crtc %d failed to create mailbox client, writing register by CPU now\n",
+		dev_warn(dev, "mtk_crtc %d failed to create mailbox client, writing register by CPU now\n",
 			drm_crtc_index(&mtk_crtc->base));
 		mtk_crtc->cmdq_client.chan = NULL;
 	}

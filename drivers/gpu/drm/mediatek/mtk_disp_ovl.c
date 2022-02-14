@@ -434,6 +434,10 @@ static int mtk_disp_ovl_probe(struct platform_device *pdev)
 		dev_err(dev, "Failed to add component: %d\n", ret);
 	}
 
+	pr_info("%s %s smi_id_en %d\n",
+		__func__, dev_name(dev),
+		priv->data->smi_id_en);
+
 	return ret;
 }
 
@@ -464,6 +468,7 @@ static const struct mtk_disp_ovl_data mt8183_ovl_driver_data = {
 	.gmc_bits = 10,
 	.layer_nr = 4,
 	.fmt_rgb565_is_0 = true,
+	.smi_id_en = true,
 };
 
 static const struct mtk_disp_ovl_data mt8183_ovl_2l_driver_data = {
@@ -471,6 +476,7 @@ static const struct mtk_disp_ovl_data mt8183_ovl_2l_driver_data = {
 	.gmc_bits = 10,
 	.layer_nr = 2,
 	.fmt_rgb565_is_0 = true,
+	.smi_id_en = true,
 };
 
 static const struct mtk_disp_ovl_data mt8192_ovl_driver_data = {

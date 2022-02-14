@@ -161,6 +161,11 @@ static void mtk_plane_atomic_async_update(struct drm_plane *plane,
 	mtk_plane_update_new_state(new_state, new_plane_state);
 	wmb(); /* Make sure the above parameters are set before update */
 	new_plane_state->pending.async_dirty = true;
+
+	if (drm_crtc_index(new_state->crtc) == 1)
+		DRM_DEBUG_DRIVER("[crtc%d] plane %d async update\n",
+			drm_crtc_index(new_state->crtc),
+			plane->base.id);
 	mtk_drm_crtc_async_update(new_state->crtc, plane, state);
 }
 
@@ -234,6 +239,10 @@ static void mtk_plane_atomic_update(struct drm_plane *plane,
 	mtk_plane_update_new_state(new_state, mtk_plane_state);
 	wmb(); /* Make sure the above parameters are set before update */
 	mtk_plane_state->pending.dirty = true;
+	if (drm_crtc_index(new_state->crtc) == 1)
+		DRM_DEBUG_DRIVER("[crtc%d] plane %d sync update\n",
+			drm_crtc_index(new_state->crtc),
+			plane->base.id);
 }
 
 static const struct drm_plane_helper_funcs mtk_plane_helper_funcs = {
