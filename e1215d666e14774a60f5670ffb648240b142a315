@@ -33,6 +33,24 @@
       "message": "oh , it is so much hard to push for merging",
       "revId": "e1215d666e14774a60f5670ffb648240b142a315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326bd0e5_ac2f0fe1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-02-15T19:11:55Z",
+      "side": 1,
+      "message": "This CL was submitted when CQ was in a bad state, we can try rebase but we will have to run the whole CQ again",
+      "parentUuid": "07908520_c2daa1e5",
+      "revId": "e1215d666e14774a60f5670ffb648240b142a315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
