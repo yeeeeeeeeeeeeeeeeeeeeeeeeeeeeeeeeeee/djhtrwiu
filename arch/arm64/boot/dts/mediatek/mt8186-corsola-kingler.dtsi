@@ -294,6 +294,7 @@
 
 &sound {
 	compatible = "mediatek,mt8186_mt6366_da7219_max98357_sound";
+	mediatek,adsp = <&adsp>;
 	status = "okay";
 
 	playback-codecs {
