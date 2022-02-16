@@ -351,5 +351,13 @@
 &sound {
 	compatible = "mediatek,mt8186_mt6366_rt1019_rt5682_sound";
 	mediatek,hdmi-codec = <&it6505dptx>;
+	mediatek,adsp = <&adsp>;
+/*
+	mediatek,dai-link = "Playback_1", "Playback_12", "Playback_2", "Playback_3",
+		 "Playback_4", "Playback_5",  "Playback_6", "Playback_7", "Playback_8",
+		 "Capture_1", "Capture_2", "Capture_3", "Capture_4", "Capture_5",
+		 "Capture_6", "Capture_7", "Primary Codec", "I2S3", "I2S0", "I2S1",
+		 "I2S2", "AFE_SOF_DL1", "AFE_SOF_DL2", "AFE_SOF_UL1", "AFE_SOF_UL2";
+*/
 	status = "okay";
 };

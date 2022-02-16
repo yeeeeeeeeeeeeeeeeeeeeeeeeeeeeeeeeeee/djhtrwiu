@@ -24,6 +24,7 @@
 #include "../../sof-of-dev.h"
 #include "../../sof-audio.h"
 #include "../adsp_helper.h"
+#include "../adsp-pcm.h"
 #include "mt8186.h"
 #include "mt8186-clk.h"
 #include <sound/sof/ipc-mtk.h>
@@ -431,6 +432,7 @@ static int mt8186_dsp_probe(struct snd_sof_dev *sdev)
 	mtk_adsp_ipc_set_data(priv->dsp_ipc, priv);
 	priv->dsp_ipc->ops = &dsp_ops;
 
+	mtk_adsp_stream_init(sdev);
 	return 0;
 
 exit_pdev_unregister:
@@ -484,11 +486,46 @@ static int mt8186_get_bar_index(struct snd_sof_dev *sdev, u32 type)
 	return type;
 }
 
+static struct snd_soc_acpi_mach * mt8186_machine_select(struct snd_sof_dev *sdev)
+{
+	struct snd_sof_pdata *sof_pdata = sdev->pdata;
+	const struct sof_dev_desc *desc = sof_pdata->desc;
+	struct snd_soc_acpi_mach *mach;
+
+	for (mach = desc->machines; mach->board; mach++) {
+		int score = of_machine_is_compatible(mach->board);
+		dev_info(sdev->dev, "%s, score:%d, board:%s\n",
+			 __func__, score, mach->board);
+		if(score) {
+			sof_pdata->tplg_filename = mach->sof_tplg_filename;
+			sof_pdata->machine = mach;
+			dev_warn(sdev->dev, "%s ,tplg:%s\n",
+				 __func__, mach->sof_tplg_filename);
+			mach->pdata = sdev->dev->of_node;
+			if (!mach->pdata)
+				dev_warn(sdev->dev, "get of node failed\n");
+			return mach;
+		}
+	}
+
+	return NULL;
+}
+
 static int mt8186_ipc_msg_data(struct snd_sof_dev *sdev,
 			       struct snd_pcm_substream *substream,
 			       void *p, size_t sz)
 {
-	sof_mailbox_read(sdev, sdev->dsp_box.offset, p, sz);
+	if (!substream || !sdev->stream_box.size) {
+		sof_mailbox_read(sdev, sdev->dsp_box.offset, p, sz);
+	} else {
+		struct sof_mtk_adsp_stream *mstream = substream->runtime->private_data;
+
+		/* The stream might already be closed */
+		if (!mstream)
+			return -ESTRPIPE;
+
+		sof_mailbox_read(sdev, mstream->stream.posn_offset, p, sz);
+	}
 
 	return 0;
 }
@@ -497,8 +534,52 @@ static int mt8186_ipc_pcm_params(struct snd_sof_dev *sdev,
 				 struct snd_pcm_substream *substream,
 				 const struct sof_ipc_pcm_params_reply *reply)
 {
+	struct sof_mtk_adsp_stream *mstream = substream->runtime->private_data;
+	size_t posn_offset = reply->posn_offset;
+
+	/* check for unaligned offset or overflow */
+	if (posn_offset > sdev->stream_box.size ||
+	    posn_offset % sizeof(struct sof_ipc_stream_posn) != 0)
+		return -EINVAL;
+
+	mstream->stream.posn_offset = sdev->stream_box.offset + posn_offset;
+
+	dev_dbg(sdev->dev, "pcm: stream dir %d, posn mailbox offset is 0x%x",
+		substream->stream, mstream->stream.posn_offset);
+
 	return 0;
 }
+
+static struct snd_soc_dai_driver mt8186_dai[] = {
+{
+	.name = "SOF_DL1",
+	.playback = {
+		.channels_min = 1,
+		.channels_max = 2,
+	},
+},
+{
+	.name = "SOF_DL2",
+	.playback = {
+		.channels_min = 1,
+		.channels_max = 2,
+	},
+},
+{
+	.name = "SOF_UL1",
+	.capture = {
+		.channels_min = 1,
+		.channels_max = 2,
+	},
+},
+{
+	.name = "SOF_UL2",
+	.capture = {
+		.channels_min = 1,
+		.channels_max = 2,
+	},
+},
+};
 
 /* mt8186 ops */
 static const struct snd_sof_dsp_ops sof_mt8186_ops = {
@@ -531,6 +612,14 @@ static const struct snd_sof_dsp_ops sof_mt8186_ops = {
 	/* misc */
 	.get_bar_index	= mt8186_get_bar_index,
 
+	/* machine driver */
+	.machine_select = mt8186_machine_select,
+
+	/* stream callbacks */
+	.pcm_open = mtk_adsp_pcm_open,
+	.pcm_close = mtk_adsp_pcm_close,
+	.pcm_pointer = mtk_adsp_pcm_pointer,
+
 	/* firmware loading */
 	.load_firmware	= snd_sof_load_firmware_memcpy,
 
@@ -538,6 +627,10 @@ static const struct snd_sof_dsp_ops sof_mt8186_ops = {
 	.load_module	= snd_sof_parse_module_memcpy,
 	/* Firmware ops */
 	.dsp_arch_ops = &sof_xtensa_arch_ops,
+
+	/* DAI drivers */
+	.drv = mt8186_dai,
+	.num_drv = ARRAY_SIZE(mt8186_dai),
 
 	/* PM */
 	.suspend	= mt8186_dsp_suspend,
@@ -551,7 +644,21 @@ static const struct snd_sof_dsp_ops sof_mt8186_ops = {
 			SNDRV_PCM_INFO_NO_PERIOD_WAKEUP,
 };
 
+static struct snd_soc_acpi_mach sof_mt8186_machs[] = {
+	{
+		.board = "google,kingler",
+		.drv_name = "mt8186_mt6366_da7219_max98357",
+		.sof_tplg_filename = "sof-mt8186-mt6366.tplg",
+	},
+	{
+		.board = "google,krabby",
+		.drv_name = "mt8186_mt6366_rt1019_rt5682",
+		.sof_tplg_filename = "sof-mt8186-mt6366.tplg",
+	},
+	{}
+};
 static const struct sof_dev_desc sof_of_mt8186_desc = {
+	.machines = sof_mt8186_machs,
 	.default_fw_path = "mediatek/sof",
 	.default_tplg_path = "mediatek/sof-tplg",
 	.default_fw_filename = "sof-mt8186.ri",
