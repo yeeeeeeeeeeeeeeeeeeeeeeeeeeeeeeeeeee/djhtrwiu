@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "303cabff_fb5cfa83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-02-17T18:49:38Z",
+      "side": 1,
+      "message": "ideally, these cherry-picks if done by vendors itself, then there won\u0027t be sean bot -1 for adding signed-off-by(SOB): same for other cherry-pick CLs\nGiving +2, can you add the SOB as well.",
+      "revId": "0627968b3e050b42f34ea62b33c5360b0bf5d62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
