@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d5fed7_d15291b6",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-02-18T13:03:05Z",
+      "side": 1,
+      "message": "Ack - no worry then, let\u0027s go ahead with this CL.",
+      "parentUuid": "034c4b12_c8f44e1e",
+      "revId": "ee3dd4fb6c4769de8165cfa5215b06230b6f74d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96efd0ec_86f1f831",
