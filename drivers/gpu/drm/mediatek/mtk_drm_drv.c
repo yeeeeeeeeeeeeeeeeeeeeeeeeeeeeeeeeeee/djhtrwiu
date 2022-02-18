@@ -198,8 +198,6 @@ static const enum mtk_ddp_comp_id mt8195_mtk_ddp_ext[] = {
 	DDP_COMPONENT_DP_INTF1,
 };
 
-static const int mt8195_vdosys1_mtk_cmdq_mbox[] = {-1, 0, -1};
-
 static const struct mtk_mmsys_driver_data mt2701_mmsys_driver_data = {
 	.main_path = mt2701_mtk_ddp_main,
 	.main_len = ARRAY_SIZE(mt2701_mtk_ddp_main),
@@ -269,7 +267,6 @@ static const struct mtk_mmsys_driver_data mt8195_vdosys1_driver_data = {
 	.ext_len = ARRAY_SIZE(mt8195_mtk_ddp_ext),
 	.mmsys_id = 1,
 	.mmsys_dev_num = 2,
-	.mbox_index = mt8195_vdosys1_mtk_cmdq_mbox,
 };
 
 static const struct of_device_id mtk_drm_of_ids[] = {

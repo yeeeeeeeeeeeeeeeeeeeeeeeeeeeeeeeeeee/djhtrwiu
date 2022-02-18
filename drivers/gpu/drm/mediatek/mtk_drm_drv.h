@@ -31,7 +31,6 @@ struct mtk_mmsys_driver_data {
 	bool shadow_register;
 	unsigned int mmsys_id;
 	unsigned int mmsys_dev_num;
-	const int *mbox_index;
 };
 
 struct mtk_drm_private {
@@ -47,6 +46,7 @@ struct mtk_drm_private {
 	struct mtk_ddp_comp ddp_comp[DDP_COMPONENT_ID_MAX];
 	const struct mtk_mmsys_driver_data *data;
 	struct drm_atomic_state *suspend_state;
+	unsigned int mbox_index;
 	struct mtk_drm_private **all_drm_private;
 };
 
