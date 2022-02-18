@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8394d3_fa61b6c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-02-18T02:39:25Z",
+      "side": 1,
+      "message": "Sorry, I took way too much time to come back to this.\n\nWow, this member was really bad. CL LGTM, please feel free to merge after addressing (or not if you think it\u0027s not necessary) the inline comments.",
+      "revId": "ee3dd4fb6c4769de8165cfa5215b06230b6f74d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad969b0b_38653ee3",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-02-18T02:39:25Z",
+      "side": 1,
+      "message": "Technically we may support non-MPLANE formats in the future, so if we remove the V4L2_TYPE_IS_OUTPUT check can we also match against the non-MPLANE CAPTURE and OUTPUT buffer types?",
+      "revId": "ee3dd4fb6c4769de8165cfa5215b06230b6f74d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96efd0ec_86f1f831",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1196204
+      },
+      "writtenOn": "2022-02-18T02:39:25Z",
+      "side": 1,
+      "message": "And here as well I guess.",
+      "revId": "ee3dd4fb6c4769de8165cfa5215b06230b6f74d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
