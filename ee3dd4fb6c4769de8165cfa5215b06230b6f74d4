@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "034c4b12_c8f44e1e",
+        "filename": "drivers/media/virtio/virtio_video_device.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1528812
+      },
+      "writtenOn": "2022-02-18T12:54:49Z",
+      "side": 1,
+      "message": "I chose explicitly not to include non-MPLANE formats to avoid potential problems with compliance like CL/3401973 solved.\n\nI think it would be best if these switch cases were added together with the support of non-MPLANE formats, to avoid potential issues with compliance in the meantime :)",
+      "parentUuid": "ad969b0b_38653ee3",
+      "revId": "ee3dd4fb6c4769de8165cfa5215b06230b6f74d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96efd0ec_86f1f831",
         "filename": "drivers/media/virtio/virtio_video_device.c",
         "patchSetId": 2
