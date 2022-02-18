@@ -16,6 +16,24 @@
       "message": "Why?",
       "revId": "f7681cecf7a6529a6396c66547f19b23f4fbb074",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf56213_3da11887",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-02-18T06:58:07Z",
+      "side": 1,
+      "message": "May be this patch is not really needed.\n\nPoll value can be between 0 and `guest_halt_poll_grow_start`, e.g. 1 nanosecond, which is hardly useful. When we grow polling value we use  `guest_halt_poll_grow_start` as the minimum (non-zero) polling value. Which probably suggests that polling values in (0, guest_halt_poll_grow_start) range are not very meaningful.",
+      "parentUuid": "ea15383a_d4af1828",
+      "revId": "f7681cecf7a6529a6396c66547f19b23f4fbb074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
