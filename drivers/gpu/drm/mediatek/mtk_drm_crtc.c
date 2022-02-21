@@ -60,6 +60,7 @@ struct mtk_drm_crtc {
 
 	struct device			*mmsys_dev;
 	struct device			*drm_dev;
+	struct device			*dma_dev;
 	struct mtk_mutex		*mutex;
 	unsigned int			ddp_comp_nr;
 	struct mtk_ddp_comp		**ddp_comp;
@@ -858,6 +859,13 @@ static int mtk_drm_crtc_init_comp_planes(struct drm_device *drm_dev,
 	return 0;
 }
 
+struct device *mtk_drm_crtc_dma_dev_get(struct drm_crtc *crtc)
+{
+	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
+
+	return mtk_crtc->dma_dev;
+}
+
 int mtk_drm_crtc_create(struct drm_device *drm_dev,
 			const enum mtk_ddp_comp_id *path, unsigned int path_len,
 			int priv_data_index)
@@ -865,6 +873,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 	struct mtk_drm_private *priv = drm_dev->dev_private;
 	struct device *dev = drm_dev->dev;
 	struct mtk_drm_crtc *mtk_crtc;
+	struct mtk_ddp_comp *dma_comp;
 	unsigned int num_comp_planes = 0;
 	int ret;
 	int i;
@@ -892,7 +901,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		/* Not all drm components have a DTS device node, such as ovl_adaptor,
 		 * which is the drm bring up sub driver
 		 */
-		if (!node && !comp->dev) {
+		if (!node && comp_id != DDP_COMPONENT_OVL_ADAPTOR) {
 			dev_err(dev,
 				"Not creating crtc %d because component %d is disabled, missing or not initialized\n",
 				crtc_i, comp_id);
@@ -948,6 +957,15 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 		if (ret)
 			return ret;
 	}
+
+	/*
+	 * Default to use the first component as the dma dev.
+	 * In the case of ovl_adaptor sub driver, it needs to use the
+	 * dma_dev_get function to get representative dma dev.
+	 */
+	dma_comp = &priv->ddp_comp[path[0]];
+	mtk_crtc->dma_dev = (dma_comp->funcs && dma_comp->funcs->dma_dev_get) ?
+		dma_comp->funcs->dma_dev_get(dma_comp->dev) : dma_comp->dev;
 
 	ret = mtk_drm_crtc_init(drm_dev, mtk_crtc, crtc_i);
 	if (ret < 0)

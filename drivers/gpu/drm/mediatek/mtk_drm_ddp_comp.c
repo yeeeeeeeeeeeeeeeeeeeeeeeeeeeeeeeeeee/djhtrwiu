@@ -357,6 +357,7 @@ static const struct mtk_ddp_comp_funcs ddp_ovl = {
 	.layer_config = mtk_ovl_layer_config,
 	.bgclr_in_on = mtk_ovl_bgclr_in_on,
 	.bgclr_in_off = mtk_ovl_bgclr_in_off,
+	.dma_dev_get = mtk_ovl_dma_dev_get,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_postmask = {
@@ -377,6 +378,7 @@ static const struct mtk_ddp_comp_funcs ddp_rdma = {
 	.disable_vblank = mtk_rdma_disable_vblank,
 	.layer_nr = mtk_rdma_layer_nr,
 	.layer_config = mtk_rdma_layer_config,
+	.dma_dev_get = mtk_rdma_dma_dev_get,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_ufoe = {
@@ -395,6 +397,7 @@ static const struct mtk_ddp_comp_funcs ddp_ovl_adaptor = {
 	.layer_config = mtk_ovl_adaptor_layer_config,
 	.enable_vblank = mtk_ovl_adaptor_enable_vblank,
 	.disable_vblank = mtk_ovl_adaptor_disable_vblank,
+	.dma_dev_get = mtk_ovl_adaptor_dma_dev_get,
 };
 
 static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {

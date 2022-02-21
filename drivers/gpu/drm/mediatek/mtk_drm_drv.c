@@ -399,14 +399,10 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 	}
 
 	/*
-	 * 1. We currently support two fixed data streams, each optional,
-	 *    and each statically assigned to a crtc:
-	 *    OVL0 -> COLOR0 -> AAL -> OD -> RDMA0 -> UFOE -> DSI0 ...
-	 * 2. For multi mmsys architecture, crtc path data are located in
-	 *    different drm private data structures. Loop through crtc index to
-	 *    create crtc from the main path and then ext_path and finally the
-	 *    third path.
-	 * 3. Use OVL device for all DMA memory allocations
+	 *  For multi mmsys architecture, crtc path data are located in
+	 *  different drm private data structures. Loop through crtc index to
+	 *  create crtc from the main path and then ext_path and finally the
+	 *  third path.
 	 */
 	for (i = 0; i < MAX_CRTC; i++) {
 		for (j = 0; j < private->data->mmsys_dev_num; j++) {
@@ -418,18 +414,12 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 				if (ret)
 					goto err_component_unbind;
 
-				if (!dma_dev)
-					dma_dev = priv_n->ddp_comp[priv_n->data->main_path[0]].dev;
-
 				continue;
 			} else if (i == 1 && priv_n->data->ext_len) {
 				ret = mtk_drm_crtc_create(drm, priv_n->data->ext_path,
 							  priv_n->data->ext_len, j);
 				if (ret)
 					goto err_component_unbind;
-
-				if (!dma_dev)
-					dma_dev = priv_n->ddp_comp[priv_n->data->ext_path[0]].dev;
 
 				continue;
 			} else if (i == 2 && priv_n->data->third_len) {
@@ -438,14 +428,18 @@ static int mtk_drm_kms_init(struct drm_device *drm)
 				if (ret)
 					goto err_component_unbind;
 
-				if (!dma_dev)
-					dma_dev = priv_n->ddp_comp[priv_n->data->third_path[0]].dev;
-
 				continue;
 			}
 		}
 	}
 
+	/*
+	 * 1. We currently support two fixed data streams, each optional,
+	 *    and each statically assigned to a crtc:
+	 *    OVL0 -> COLOR0 -> AAL -> OD -> RDMA0 -> UFOE -> DSI0 ...
+	 * 2. Use OVL device for all DMA memory allocations
+	 */
+	dma_dev = mtk_drm_crtc_dma_dev_get(drm_crtc_from_index(drm, 0));
 	if (!dma_dev) {
 		ret = -ENODEV;
 		dev_err(drm->dev, "Need at least one OVL device\n");
@@ -786,7 +780,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 							    (void *)private->mmsys_dev,
 							    sizeof(*private->mmsys_dev));
 		private->ddp_comp[DDP_COMPONENT_OVL_ADAPTOR].dev = &ovl_adaptor->dev;
-		private->comp_node[DDP_COMPONENT_OVL_ADAPTOR] = ovl_adaptor->dev.of_node;
+		//private->comp_node[DDP_COMPONENT_OVL_ADAPTOR] = NULL;//ovl_adaptor->dev.of_node;
 		mtk_ddp_comp_init(NULL, &private->ddp_comp[DDP_COMPONENT_OVL_ADAPTOR],
 				  DDP_COMPONENT_OVL_ADAPTOR);
 		component_match_add(dev, &match, compare_dev, &ovl_adaptor->dev);

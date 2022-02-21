@@ -260,6 +260,13 @@ unsigned int mtk_ovl_adaptor_layer_nr(struct device *dev)
 	return MTK_OVL_ADAPTOR_LAYER_NUM;
 }
 
+struct device *mtk_ovl_adaptor_dma_dev_get(struct device *dev)
+{
+	struct mtk_disp_ovl_adaptor *ovl_adaptor = dev_get_drvdata(dev);
+
+	return ovl_adaptor->ovl_adaptor_comp[OVL_ADAPTOR_MDP_RDMA0];
+}
+
 void mtk_ovl_adaptor_enable_vblank(struct device *dev, void (*vblank_cb)(void *),
 				   void *vblank_cb_data)
 {

@@ -173,6 +173,11 @@ void mtk_rdma_config(struct device *dev, unsigned int width,
 	mtk_ddp_write(cmdq_pkt, reg, &rdma->cmdq_reg, rdma->regs, DISP_REG_RDMA_FIFO_CON);
 }
 
+struct device *mtk_rdma_dma_dev_get(struct device *dev)
+{
+	return dev;
+}
+
 static unsigned int rdma_fmt_convert(struct mtk_disp_rdma *rdma,
 				     unsigned int fmt)
 {
