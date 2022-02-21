@@ -28,7 +28,6 @@
 #include "mtk_disp_drv.h"
 #include "mtk_dpi_regs.h"
 #include "mtk_drm_ddp_comp.h"
-#include "mtk_drm_drv.h"
 
 enum mtk_dpi_out_bit_num {
 	MTK_DPI_OUT_BIT_NUM_8BITS,
@@ -96,7 +95,6 @@ struct mtk_dpi {
 	struct pinctrl_state *pins_dpi;
 	u32 output_fmt;
 	int refcount;
-	struct device *mmsys_dev;
 };
 
 static inline struct mtk_dpi *bridge_to_dpi(struct drm_bridge *b)
@@ -459,7 +457,6 @@ static void mtk_dpi_dual_edge(struct mtk_dpi *dpi)
 		mtk_dpi_mask(dpi, DPI_OUTPUT_SETTING,
 			     dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_LE ?
 			     EDGE_SEL : 0, EDGE_SEL);
-		mtk_mmsys_ddp_config(dpi->mmsys_dev, MMSYS_CONFIG_DPI, 0, 0x1, NULL);
 	} else {
 		mtk_dpi_mask(dpi, DPI_DDR_SETTING, DDR_EN | DDR_4PHASE, 0);
 	}
@@ -805,10 +802,7 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 {
 	struct mtk_dpi *dpi = dev_get_drvdata(dev);
 	struct drm_device *drm_dev = data;
-	struct mtk_drm_private *priv = drm_dev->dev_private;
 	int ret;
-
-	dpi->mmsys_dev = priv->mmsys_dev;
 
 	ret = drm_simple_encoder_init(drm_dev, &dpi->encoder,
 				      DRM_MODE_ENCODER_TMDS);
@@ -882,14 +876,6 @@ static unsigned int mt8183_calculate_factor(int clock)
 		return 4;
 	else
 		return 2;
-}
-
-static unsigned int mt8186_calculate_factor(int clock)
-{
-       if (clock <= 49000)
-               return 4;
-       else
-               return 2;
 }
 
 static unsigned int mt8195_dpintf_calculate_factor(int clock)
@@ -970,23 +956,6 @@ static const struct mtk_dpi_conf mt8183_conf = {
 	.cal_factor = mt8183_calculate_factor,
 	.reg_h_fre_con = 0xe0,
 	.max_clock_khz = 100000,
-	.output_fmts = mt8183_output_fmts,
-	.num_output_fmts = ARRAY_SIZE(mt8183_output_fmts),
-	.is_ck_de_pol = true,
-	.csc_support = true,
-	.swap_input_support = true,
-	.dimension_mask = HPW_MASK,
-	.hvsize_mask = HSIZE_MASK,
-	.channel_swap_shift = CH_SWAP,
-	.yuv422_en_bit = YUV422_EN,
-	.csc_enable_bit = CSC_ENABLE,
-	.limit = &mtk_dpi_limit,
-};
-
-static const struct mtk_dpi_conf mt8186_conf = {
-	.cal_factor =  mt8186_calculate_factor,
-	.reg_h_fre_con = 0xe0,
-	.max_clock_khz = 150000,
 	.output_fmts = mt8183_output_fmts,
 	.num_output_fmts = ARRAY_SIZE(mt8183_output_fmts),
 	.is_ck_de_pol = true,
@@ -1165,9 +1134,6 @@ static const struct of_device_id mtk_dpi_of_ids[] = {
 	},
 	{ .compatible = "mediatek,mt8183-dpi",
 	  .data = &mt8183_conf,
-	},
-	{ .compatible = "mediatek,mt8186-dpi",
-	  .data = &mt8186_conf,
 	},
 	{ .compatible = "mediatek,mt8192-dpi",
 	  .data = &mt8192_conf,
