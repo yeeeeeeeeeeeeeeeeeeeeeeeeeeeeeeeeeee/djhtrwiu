@@ -1584,14 +1584,18 @@
 		};
 
 		disp_dpi: dpi@1400a000 {
-			compatible = "mediatek,mt8186-dpi";
-			reg = <0 0x1400a000 0 0x1000>;
-			interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_LOW>;
-			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
-			clocks = <&topckgen CLK_TOP_DPI>,
-				<&topckgen CLK_TOP_DPI>,
-				<&mmsys CLK_MM_DISP_DPI>;
-			clock-names = "pixel", "engine", "pll";
+		compatible = "mediatek,mt8186-dpi";
+		reg = <0 0x1400a000 0 0x1000>;
+		interrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_LOW>;
+		power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
+		clocks = <&topckgen CLK_TOP_DPI>,
+			<&mmsys CLK_MM_DISP_DPI>,
+			<&apmixedsys CLK_APMIXED_TVDPLL>,
+			<&topckgen CLK_TOP_TVDPLL_D2>,
+			<&topckgen CLK_TOP_TVDPLL_D4>,
+			<&topckgen CLK_TOP_TVDPLL_D8>,
+			<&topckgen CLK_TOP_TVDPLL_D16>;
+		clock-names = "pixel", "engine", "pll", "tvdpll_d2", "tvdpll_d4", "tvdpll_d8", "tvdpll_d16";
 		};
 
 		ccorr0: ccorr@1400b000 {
