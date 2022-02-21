@@ -63,6 +63,14 @@ enum mtk_dpi_out_color_format {
 	MTK_DPI_COLOR_FORMAT_YCBCR_422_FULL
 };
 
+enum TVDPLL_CLK {
+	TVDPLL_PLL = 0,
+	TVDPLL_D2 = 2,
+	TVDPLL_D4 = 4,
+	TVDPLL_D8 = 8,
+	TVDPLL_D16 = 16,
+};
+
 struct mtk_dpi {
 	struct drm_encoder encoder;
 	struct drm_bridge bridge;
@@ -73,6 +81,7 @@ struct mtk_dpi {
 	struct clk *engine_clk;
 	struct clk *pixel_clk;
 	struct clk *tvd_clk;
+	struct clk *pclk_src[5];
 	int irq;
 	struct drm_display_mode mode;
 	const struct mtk_dpi_conf *conf;
@@ -459,6 +468,7 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 	struct videomode vm = { 0 };
 	unsigned long pll_rate;
 	unsigned int factor;
+	struct clk *clksrc = NULL;
 
 	/* let pll_rate can fix the valid range of tvdpll (1G~2GHz) */
 	factor = dpi->conf->cal_factor(mode->clock);
@@ -473,11 +483,26 @@ static int mtk_dpi_set_display_mode(struct mtk_dpi *dpi,
 
 	vm.pixelclock = pll_rate / factor;
 	if ((dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_LE) ||
-	    (dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_BE))
-		clk_set_rate(dpi->pixel_clk, vm.pixelclock * 2);
-	else
-		clk_set_rate(dpi->pixel_clk, vm.pixelclock);
+	    (dpi->output_fmt == MEDIA_BUS_FMT_RGB888_2X12_BE)) {
+			if (factor == 8)
+				clksrc = dpi->pclk_src[2];
+			else if (factor == 4)
+				clksrc = dpi->pclk_src[1];
+			else
+				clksrc = dpi->pclk_src[1];
+		}
+	else{
+			if (factor == 8)
+				clksrc = dpi->pclk_src[3];
+			else if (factor == 4)
+				clksrc = dpi->pclk_src[2];
+			else
+				clksrc = dpi->pclk_src[2];
+	}
 
+	clk_prepare_enable(dpi->pixel_clk);
+	clk_set_parent(dpi->pixel_clk, clksrc);
+	clk_disable_unprepare(dpi->pixel_clk);
 
 	vm.pixelclock = clk_get_rate(dpi->pixel_clk);
 
@@ -891,6 +916,23 @@ static int mtk_dpi_probe(struct platform_device *pdev)
 			dev_err(dev, "Failed to get tvdpll clock: %d\n", ret);
 
 		return ret;
+	}
+
+	dpi->pclk_src[1] = devm_clk_get_optional(dev, "tvdpll_d2");
+	if (IS_ERR(dpi->pclk_src[1])) {
+		dev_info(dev, "Failed to get TVDPLL_D2 clock\n");
+	}
+	dpi->pclk_src[2] = devm_clk_get_optional(dev, "tvdpll_d4");
+	if (IS_ERR(dpi->pclk_src[2])) {
+		dev_info(dev, "Failed to get TVDPLL_D4 clock\n");
+	}
+	dpi->pclk_src[3] = devm_clk_get_optional(dev, "tvdpll_d8");
+	if (IS_ERR(dpi->pclk_src[3])) {
+		dev_info(dev, "Failed to get TVDPLL_D8 clock\n");
+	}
+	dpi->pclk_src[4] = devm_clk_get_optional(dev, "tvdpll_d16");
+	if (IS_ERR(dpi->pclk_src[4])) {
+		dev_info(dev, "Failed to get TVDPLL_D16 clock\n");
 	}
 
 	dpi->irq = platform_get_irq(pdev, 0);
