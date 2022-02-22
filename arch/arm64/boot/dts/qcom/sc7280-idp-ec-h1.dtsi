@@ -62,7 +62,7 @@ ap_ec_spi: &spi10 {
 #include <arm/cros-ec-sbs.dtsi>
 
 ap_h1_spi: &spi14 {
-	status = "okay";
+	status = "disabled";
 
 	pinctrl-0 = <&qup_spi14_data_clk>, <&qup_spi14_cs_gpio_init_high>, <&qup_spi14_cs_gpio>;
 	cs-gpios = <&tlmm 59 GPIO_ACTIVE_LOW>;
@@ -76,6 +76,20 @@ ap_h1_spi: &spi14 {
 		interrupt-parent = <&tlmm>;
 		interrupts = <104 IRQ_TYPE_EDGE_RISING>;
 	};
+};
+
+ap_h1_i2c: &i2c14 {
+        status = "disabled";
+        clock-frequency = <400000>;
+
+        tpm@50 {
+                compatible = "google,cr50";
+                reg = <0x50>;
+                pinctrl-names = "default";
+                pinctrl-0 = <&h1_ap_int_odl>;
+                interrupt-parent = <&tlmm>;
+                interrupts = <104 IRQ_TYPE_EDGE_RISING>;
+        };
 };
 
 &tlmm {

@@ -21,7 +21,6 @@
 #include <linux/usb/of.h>
 #include <linux/reset.h>
 #include <linux/iopoll.h>
-#include <linux/usb/hcd.h>
 
 #include "core.h"
 
@@ -298,90 +297,32 @@ static void dwc3_qcom_interconnect_exit(struct dwc3_qcom *qcom)
 	icc_put(qcom->icc_path_apps);
 }
 
-static void dwc3_qcom_disable_interrupts(struct dwc3_qcom *qcom)
+static void dwc3_qcom_enable_wakeup_irq(int irq)
 {
-	struct dwc3 *dwc = platform_get_drvdata(qcom->dwc3);
+	if (!irq)
+		return;
 
-	if (qcom->hs_phy_irq) {
-		disable_irq_wake(qcom->hs_phy_irq);
-		disable_irq_nosync(qcom->hs_phy_irq);
-	}
-	if (dwc->hs_phy_flags & PHY_MODE_USB_HOST_LS) {
-		if (qcom->dp_hs_phy_irq) {
-			disable_irq_wake(qcom->dp_hs_phy_irq);
-			disable_irq_nosync(qcom->dp_hs_phy_irq);
-		}
-	} else if (dwc->hs_phy_flags & PHY_MODE_USB_HOST_HS) {
-		if (qcom->dm_hs_phy_irq) {
-			disable_irq_wake(qcom->dm_hs_phy_irq);
-			disable_irq_nosync(qcom->dm_hs_phy_irq);
-		}
-	} else {
-
-		if (qcom->dp_hs_phy_irq) {
-			disable_irq_wake(qcom->dp_hs_phy_irq);
-			disable_irq_nosync(qcom->dp_hs_phy_irq);
-		}
-
-		if (qcom->dm_hs_phy_irq) {
-			disable_irq_wake(qcom->dm_hs_phy_irq);
-			disable_irq_nosync(qcom->dm_hs_phy_irq);
-		}
-	}
-	if (qcom->ss_phy_irq) {
-		disable_irq_wake(qcom->ss_phy_irq);
-		disable_irq_nosync(qcom->ss_phy_irq);
-	}
+	enable_irq(irq);
+	enable_irq_wake(irq);
 }
+
+
 
 static void dwc3_qcom_enable_interrupts(struct dwc3_qcom *qcom)
 {
-	struct dwc3 *dwc = platform_get_drvdata(qcom->dwc3);
+	dwc3_qcom_enable_wakeup_irq(qcom->hs_phy_irq);
 
-	if (qcom->hs_phy_irq) {
-		enable_irq(qcom->hs_phy_irq);
-		enable_irq_wake(qcom->hs_phy_irq);
-	}
-	if (dwc->hs_phy_flags & PHY_MODE_USB_HOST_LS) {
-		if (qcom->dp_hs_phy_irq) {
-			enable_irq(qcom->dp_hs_phy_irq);
-			enable_irq_wake(qcom->dp_hs_phy_irq);
-		}
-	} else if (dwc->hs_phy_flags & PHY_MODE_USB_HOST_HS) {
-		if (qcom->dm_hs_phy_irq) {
-			enable_irq(qcom->dm_hs_phy_irq);
-			enable_irq_wake(qcom->dm_hs_phy_irq);
-		}
-	} else {
+	dwc3_qcom_enable_wakeup_irq(qcom->dp_hs_phy_irq);
 
-		if (qcom->dp_hs_phy_irq) {
-			enable_irq(qcom->dp_hs_phy_irq);
-			enable_irq_wake(qcom->dp_hs_phy_irq);
-		}
+	dwc3_qcom_enable_wakeup_irq(qcom->dm_hs_phy_irq);
 
-		if (qcom->dm_hs_phy_irq) {
-			enable_irq(qcom->dm_hs_phy_irq);
-			enable_irq_wake(qcom->dm_hs_phy_irq);
-		}
-	}
-	if (qcom->ss_phy_irq) {
-		enable_irq(qcom->ss_phy_irq);
-		enable_irq_wake(qcom->ss_phy_irq);
-	}
+	dwc3_qcom_enable_wakeup_irq(qcom->ss_phy_irq);
 }
 
 static int dwc3_qcom_suspend(struct dwc3_qcom *qcom)
 {
 	u32 val;
 	int i, ret;
-	struct dwc3 *dwc = platform_get_drvdata(qcom->dwc3);
-	struct usb_hcd  *hcd = platform_get_drvdata(dwc->xhci);
-	struct generic_pm_domain *genpd;
-
-	genpd = pd_to_genpd(qcom->dev->pm_domain);
-
-	if (genpd && usb_wakeup_enabled_descendants(hcd->self.root_hub))
-		genpd->flags |= GENPD_FLAG_ACTIVE_WAKEUP;
 
 	if (qcom->is_suspended)
 		return 0;
@@ -397,9 +338,6 @@ static int dwc3_qcom_suspend(struct dwc3_qcom *qcom)
 	if (ret)
 		dev_warn(qcom->dev, "failed to disable interconnect: %d\n", ret);
 
-	if (device_may_wakeup(qcom->dev))
-		dwc3_qcom_enable_interrupts(qcom);
-
 	qcom->is_suspended = true;
 
 	return 0;
@@ -409,17 +347,9 @@ static int dwc3_qcom_resume(struct dwc3_qcom *qcom)
 {
 	int ret;
 	int i;
-	struct generic_pm_domain *genpd;
-
-	genpd = pd_to_genpd(qcom->dev->pm_domain);
-	if (genpd)
-		genpd->flags &= ~GENPD_FLAG_ACTIVE_WAKEUP;
 
 	if (!qcom->is_suspended)
 		return 0;
-
-	if (device_may_wakeup(qcom->dev))
-		dwc3_qcom_disable_interrupts(qcom);
 
 	for (i = 0; i < qcom->num_clocks; i++) {
 		ret = clk_prepare_enable(qcom->clks[i]);
@@ -520,7 +450,7 @@ static int dwc3_qcom_setup_irq(struct platform_device *pdev)
 		irq_set_status_flags(irq, IRQ_NOAUTOEN);
 		ret = devm_request_threaded_irq(qcom->dev, irq, NULL,
 					qcom_dwc3_resume_irq,
-					IRQF_TRIGGER_HIGH | IRQF_ONESHOT,
+					IRQF_ONESHOT,
 					"qcom_dwc3 DP_HS", qcom);
 		if (ret) {
 			dev_err(qcom->dev, "dp_hs_phy_irq failed: %d\n", ret);
@@ -535,7 +465,7 @@ static int dwc3_qcom_setup_irq(struct platform_device *pdev)
 		irq_set_status_flags(irq, IRQ_NOAUTOEN);
 		ret = devm_request_threaded_irq(qcom->dev, irq, NULL,
 					qcom_dwc3_resume_irq,
-					IRQF_TRIGGER_HIGH | IRQF_ONESHOT,
+					IRQF_ONESHOT,
 					"qcom_dwc3 DM_HS", qcom);
 		if (ret) {
 			dev_err(qcom->dev, "dm_hs_phy_irq failed: %d\n", ret);
@@ -751,6 +681,7 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
 	struct resource		*res, *parent_res = NULL;
 	int			ret, i;
 	bool			ignore_pipe_clk;
+	struct generic_pm_domain *genpd;
 
 	qcom = devm_kzalloc(&pdev->dev, sizeof(*qcom), GFP_KERNEL);
 	if (!qcom)
@@ -758,6 +689,8 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
 
 	platform_set_drvdata(pdev, qcom);
 	qcom->dev = &pdev->dev;
+
+	genpd = pd_to_genpd(qcom->dev->pm_domain);
 
 	if (has_acpi_companion(dev)) {
 		qcom->acpi_pdata = acpi_device_get_match_data(dev);
@@ -866,7 +799,13 @@ static int dwc3_qcom_probe(struct platform_device *pdev)
 	if (ret)
 		goto interconnect_exit;
 
+	genpd->flags |= GENPD_FLAG_ALWAYS_ON;
+
 	device_init_wakeup(&pdev->dev, 1);
+
+	if (device_may_wakeup(qcom->dev))
+		dwc3_qcom_enable_interrupts(qcom);
+
 	qcom->is_suspended = false;
 	pm_runtime_set_active(dev);
 	pm_runtime_enable(dev);
