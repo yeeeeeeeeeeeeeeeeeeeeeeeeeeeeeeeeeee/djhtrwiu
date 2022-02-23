@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4e58e9_3914afe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-02-23T07:33:42Z",
+      "side": 1,
+      "message": "Verified on sarien (4.19 kernel): wasn\u0027t able to run network_EthernetStressPlug since I\u0027m still working on changes for that. But ethtool now correctly reports link speed for Trendnet 2.5Gbps USB NIC (RTL8156) using cdc_ncm driver.\n\nv5.4 cherry-picks were verified, reviewed, and applied two weeks (Feb 10, 2022) ago. Please review v4.19 and v4.14 cherry-picks this week or let me know that you can\u0027t ASAP.\n\nI have not yet specifically verified v4.14 - depends on if I can find a system which uses v4.14 locally that I can plug in a RTL8156 USB NIC.\n\nGiven we currently do not have RTL8156 devices deployed in the Chrome OS test lab, the changes will not cause harm to the test lab - meaning in the event these changes cause problems, we will be able to fix them easily.",
+      "revId": "9ab7e99ec17c66db79ae0163bebbc30f7e28209d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
