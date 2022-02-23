@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "507feecc_47c5fe8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-02-23T09:11:00Z",
+      "side": 1,
+      "message": "Hi, could you review this CL series (for kernels v4.14, v4.19, v5.10, and v5.15)\nThanks!\n\nThis is a reland of a bugfix that broke nearby sharing.\nv5.4 is a bit different because it\u0027s never been merged before.\n\nIf everything looks good, use this script to massive CR+2\n\n for cl in 3461716 3461717 3463698 3463699 3463782 3463783 3463784 3463785 3468074 3468075 3468076 3468077 3468078 3468079 3468811 3468812; do gerrit label-cr $cl 2; done\n  \n",
+      "revId": "979823355cb3865fdeb564786bcdfb8b0cdb6b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
