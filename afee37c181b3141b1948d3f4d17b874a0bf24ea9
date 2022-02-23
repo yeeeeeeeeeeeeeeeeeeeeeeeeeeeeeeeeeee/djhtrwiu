@@ -16,6 +16,24 @@
       "message": "The recommended way to do this is to revert the old FROMLIST CLs and cherry pick the upstream commits directly.",
       "revId": "afee37c181b3141b1948d3f4d17b874a0bf24ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c7bb32_8452ae62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2022-02-23T04:03:30Z",
+      "side": 1,
+      "message": "Also please see\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#commit-messages-summary-lines-chromium_upstream_fromlist_backport\n\nand \n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream-development\n\nfor more details on how to work with the Chrome OS kernel repository.",
+      "parentUuid": "df195740_2198c5a9",
+      "revId": "afee37c181b3141b1948d3f4d17b874a0bf24ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
