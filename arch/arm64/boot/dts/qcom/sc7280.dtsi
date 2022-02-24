@@ -2189,6 +2189,7 @@
 				 <&lpass_audiocc LPASS_AUDIO_CC_CODEC_MEM0_CLK>,
 				 <&lpass_audiocc LPASS_AUDIO_CC_CODEC_MEM1_CLK>,
 				 <&lpass_audiocc LPASS_AUDIO_CC_CODEC_MEM2_CLK>,
+				 <&lpass_audiocc LPASS_AUDIO_CC_EXT_MCLK0_CLK>,	
 				 <&lpasscore LPASS_CORE_CC_EXT_IF0_IBIT_CLK>,
 				 <&lpasscore LPASS_CORE_CC_EXT_IF1_IBIT_CLK>,
 				 <&lpass_aon LPASS_AON_CC_VA_MEM0_CLK>;
@@ -2198,6 +2199,7 @@
 					  "audio_cc_codec_mem0",
 					  "audio_cc_codec_mem1",
 					  "audio_cc_codec_mem2",
+					  "audio_cc_ext_mclk0",	
 					  "core_cc_ext_if0_ibit",
 					  "core_cc_ext_if1_ibit",
 					  "aon_cc_va_mem0";
