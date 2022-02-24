@@ -52,6 +52,24 @@
       "parentUuid": "95c7bb32_8452ae62",
       "revId": "afee37c181b3141b1948d3f4d17b874a0bf24ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82def215_37733c3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2022-02-24T09:04:58Z",
+      "side": 1,
+      "message": "No need to apologize. Thanks for explaining! It\u0027s fine for a debug patch.\n\nBy the way, our common practice is to add TESTONLY: prefix to the subject of such commits.",
+      "parentUuid": "84f9e748_1215ed02",
+      "revId": "afee37c181b3141b1948d3f4d17b874a0bf24ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
