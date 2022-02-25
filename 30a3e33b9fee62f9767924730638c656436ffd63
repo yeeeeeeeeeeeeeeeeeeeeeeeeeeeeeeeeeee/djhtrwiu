@@ -33,6 +33,24 @@
       "message": "I keep hitting build errors. I am not sure what I am missing. This is on ToT.\n\n```\nchromeos-kernel-5_10-9999:   MODPOST modules-only.symvers\nchromeos-kernel-5_10-9999: ERROR: modpost: \"snd_soc_acpi_codec_list\" [sound/soc/amd/snd-acp-config.ko] undefined!\nchromeos-kernel-5_10-9999: make[2]: *** [/mnt/host/source/src/third_party/kernel/v5.10/scripts/Makefile.modpost:124: modules-only.symvers] Error 1\nchromeos-kernel-5_10-9999: make[2]: *** Deleting file \u0027modules-only.symvers\u0027\nchromeos-kernel-5_10-9999: make[2]: Target \u0027__modpost\u0027 not remade because of errors.\nchromeos-kernel-5_10-9999: make[1]: *** [/mnt/host/source/src/third_party/kernel/v5.10/Makefile:1418: modules] Error 2\nchromeos-kernel-5_10-9999: Kernel: arch/x86/boot/bzImage is ready  (#1)\nchromeos-kernel-5_10-9999: make[1]: Target \u0027__all\u0027 not remade because of errors.\nchromeos-kernel-5_10-9999: make[1]: Leaving directory \u0027/build/guybrush/var/cache/portage/sys-kernel/chromeos-kernel-5_10\u0027\nchromeos-kernel-5_10-9999: make: *** [Makefile:185: __sub-make] Error 2\nchromeos-kernel-5_10-9999: make: Target \u0027__all\u0027 not remade because of errors.\n\n```",
       "revId": "30a3e33b9fee62f9767924730638c656436ffd63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a26597_b562bc12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-02-25T06:43:21Z",
+      "side": 1,
+      "message": "It\u0027s because we recently merged the legacy path support from the upstream, which make us not able to revert the SOF directly. (The build failure should be caused by CL:3383504)\n\nInstead, there is another recommended method to switch between SOF and legacy path. I have uploaded in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3488249/1",
+      "parentUuid": "2f3ae51c_60e928a0",
+      "revId": "30a3e33b9fee62f9767924730638c656436ffd63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
