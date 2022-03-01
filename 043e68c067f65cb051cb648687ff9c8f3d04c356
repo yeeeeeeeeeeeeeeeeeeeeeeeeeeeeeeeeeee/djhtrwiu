@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecfadf34_6b75efaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-03-01T05:27:56Z",
+      "side": 1,
+      "message": "Stephane, could you help to CR+2 if the patch makes sense?",
+      "revId": "043e68c067f65cb051cb648687ff9c8f3d04c356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
