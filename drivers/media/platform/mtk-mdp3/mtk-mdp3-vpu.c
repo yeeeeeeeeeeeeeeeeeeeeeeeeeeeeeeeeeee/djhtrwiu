@@ -161,6 +161,9 @@ static int mdp_vpu_sendmsg(struct mdp_vpu_dev *vpu, enum scp_ipi_id id,
 	unsigned int t = MDP_VPU_MESSAGE_TIMEOUT;
 	int ret;
 
+	ret = 0;
+	return ret;
+
 	if (!vpu->scp) {
 		dev_dbg(&mdp->pdev->dev, "vpu scp is NULL");
 		return -EINVAL;
