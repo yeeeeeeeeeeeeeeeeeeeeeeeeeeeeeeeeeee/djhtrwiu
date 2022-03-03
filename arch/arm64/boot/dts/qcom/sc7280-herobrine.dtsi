@@ -10,7 +10,7 @@
  * part of the reference design but might not exist on child nodes we will
  * follow the lead of the SoC dtsi files and leave their status as "disabled".
  *
- * Copyright 2022 Google LLC.
+ * Copyright 2022 Google LLC. Test
  */
 
 #include <dt-bindings/input/gpio-keys.h>
@@ -107,6 +107,10 @@
 		pinctrl-0 = <&en_pp3300_dx_edp>;
 
 		vin-supply = <&pp3300_z1>;
+
+		/* HACK: until eDP power sequencing is happening properly */
+		regulator-always-on;
+		regulator-boot-on;
 	};
 
 	pp3300_mcu_fp:
