@@ -9,6 +9,9 @@
 
 #include "sc7280-idp.dtsi"
 #include "sc7280-idp-ec-h1.dtsi"
+#include "sc7280-idp2-camera-pinctrl.dtsi"
+#include "sc7280-camera.dtsi"
+#include "sc7280-crd-camera-sensors.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. sc7280 CRD platform (rev3 - 4)";
