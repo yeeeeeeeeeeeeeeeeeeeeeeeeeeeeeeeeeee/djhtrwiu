@@ -21,6 +21,9 @@
 #define MT8183_MUTEX0_MOD0			0x30
 #define MT8183_MUTEX0_SOF0			0x2c
 
+#define MT8186_MUTEX0_MOD0			0x30
+#define MT8186_MUTEX0_SOF0			0x2c
+
 #define MT8195_DISP_MUTEX0_MOD0			0x30
 #define MT8195_DISP_MUTEX0_SOF			0x2c
 
@@ -227,10 +230,24 @@
 #define MT8183_MUTEX_MOD_MDP_AAL0		BIT(23)
 #define MT8183_MUTEX_MOD_MDP_CCORR0		BIT(24)
 
+#define MT8186_MUTEX_MDP_START			0
+#define MT8186_MUTEX_MDP_MOD_MASK		0x07FFFFFF
+#define MT8186_MUTEX_MDP_SOF_MASK		0x00000007
+#define MT8186_MUTEX_MOD_MDP_RDMA0		BIT(1)
+#define MT8186_MUTEX_MOD_MDP_RSZ0		BIT(5)
+#define MT8186_MUTEX_MOD_MDP_RSZ1		BIT(6)
+#define MT8186_MUTEX_MOD_MDP_HDR0		BIT(4)
+#define MT8186_MUTEX_MOD_MDP_TDSHP0		BIT(9)
+#define MT8186_MUTEX_MOD_MDP_WROT0		BIT(7)
+#define MT8186_MUTEX_MOD_MDP_AAL0		BIT(2)
+#define MT8186_MUTEX_MOD_MDP_COLOR0		BIT(14)
+
 #define MT8183_MDP_PIPE_IMGI                   MT8183_MUTEX_MDP_START
 #define MT8183_MDP_PIPE_RDMA0                  (MT8183_MUTEX_MDP_START + 1)
 #define MT8183_MDP_PIPE_WPEI                   (MT8183_MUTEX_MDP_START + 2)
 #define MT8183_MDP_PIPE_WPEI2                  (MT8183_MUTEX_MDP_START + 3)
+
+#define MT8186_MDP_PIPE_RDMA0                  (MT8186_MUTEX_MDP_START + 1)
 
 #define MT8195_MUTEX_MDP_MOD_MASK		0xFFFFFFFF
 #define MT8195_MUTEX_MDP_MOD1_MASK		0x000000FF
@@ -390,6 +407,18 @@ static const unsigned long mt8186_mutex_mod[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_RDMA1] = MT8186_MUTEX_MOD_DISP_RDMA1,
 };
 
+static const unsigned int mt8186_mutex_mdp_mod[MDP_MAX_COMP_COUNT] = {
+	[MDP_COMP_RDMA0] = MT8186_MUTEX_MOD_MDP_RDMA0,
+	[MDP_COMP_RSZ0] = MT8186_MUTEX_MOD_MDP_RSZ0,
+	[MDP_COMP_RSZ1] = MT8186_MUTEX_MOD_MDP_RSZ1,
+	[MDP_COMP_TDSHP0] = MT8186_MUTEX_MOD_MDP_TDSHP0,
+	[MDP_COMP_WROT0] = MT8186_MUTEX_MOD_MDP_WROT0,
+	[MDP_COMP_HDR0] = MT8186_MUTEX_MOD_MDP_HDR0,
+	[MDP_COMP_AAL0] = MT8186_MUTEX_MOD_MDP_AAL0,
+	[MDP_COMP_COLOR0] = MT8186_MUTEX_MOD_MDP_COLOR0,
+};
+
+
 static const unsigned long mt8192_mutex_mod[DDP_COMPONENT_ID_MAX] = {
 	[DDP_COMPONENT_AAL0] = MT8192_MUTEX_MOD_DISP_AAL0,
 	[DDP_COMPONENT_CCORR] = MT8192_MUTEX_MOD_DISP_CCORR0,
@@ -479,6 +508,12 @@ static const unsigned int mt8183_mutex_mdp_offset[MDP_PIPE_MAX] = {
 	[MDP_PIPE_WPEI2] = MT8183_MDP_PIPE_WPEI2,
 };
 
+/* indicate which mutex is used by each pipepline */
+static const unsigned int mt8186_mutex_mdp_offset[MDP_PIPE_MAX] = {
+	[MDP_PIPE_RDMA0] = MT8186_MDP_PIPE_RDMA0,
+
+};
+
 /*
  * To support refresh mode(video mode), DISP_REG_MUTEX_SOF should
  * select the EOF source and configure the EOF plus timing from the
@@ -560,10 +595,13 @@ static const struct mtk_mutex_data mt8183_mutex_driver_data = {
 static const struct mtk_mutex_data mt8186_mutex_driver_data = {
 	.mutex_mod = mt8186_mutex_mod,
 	.mutex_sof = mt8186_mutex_sof,
-	.mutex_mod_reg = MT8183_MUTEX0_MOD0,
-	.mutex_sof_reg = MT8183_MUTEX0_SOF0,
+	.mutex_mod_reg = MT8186_MUTEX0_MOD0,
+	.mutex_sof_reg = MT8186_MUTEX0_SOF0,
+	.mutex_mdp_offset = mt8186_mutex_mdp_offset,
+	.mutex_mdp_mod = mt8186_mutex_mdp_mod,
+	.mutex_mdp_mod_mask = MT8186_MUTEX_MDP_MOD_MASK,
+	.mutex_mdp_sof_mask = MT8186_MUTEX_MDP_SOF_MASK,
 };
-
 
 static const struct mtk_mutex_data mt8192_mutex_driver_data = {
 	.mutex_mod = mt8192_mutex_mod,
@@ -938,6 +976,8 @@ static const struct of_device_id mutex_driver_dt_match[] = {
 	  .data = &mt8195_vpp0_mutex_driver_data},
 	{ .compatible = "mediatek,mt8195-vpp1-mutex",
 	  .data = &mt8195_vpp1_mutex_driver_data},
+	{ .compatible = "mediatek,mt8186-mdp3-mutex0",
+	  .data = &mt8186_mutex_driver_data},
 	{},
 };
 MODULE_DEVICE_TABLE(of, mutex_driver_dt_match);
