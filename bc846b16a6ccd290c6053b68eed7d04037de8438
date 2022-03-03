@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed46db01_9eda9aa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-03-03T17:25:43Z",
+      "side": 1,
+      "message": "This is relevant to the way we want to move forward for eDP support for sc7280, especially since we need to land a solution that will work upstream. Let\u0027s take it. NOTE patch #1 of this series is earlier in the chain because it\u0027s a \"Fix\". Only the first 3 patches in the series landed right now.",
+      "revId": "bc846b16a6ccd290c6053b68eed7d04037de8438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
