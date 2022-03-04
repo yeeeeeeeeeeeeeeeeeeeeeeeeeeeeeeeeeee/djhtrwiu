@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68dd1c46_cfa5e609",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468394
+      },
+      "writtenOn": "2022-03-04T03:43:17Z",
+      "side": 1,
+      "message": "This patch reverts https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3385483.\n",
+      "revId": "5fbebab6572481fdfa88d4c623997a9c4ec56ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
