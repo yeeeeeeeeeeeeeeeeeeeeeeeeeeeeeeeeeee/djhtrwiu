@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55e363b_6e255796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500840
+      },
+      "writtenOn": "2022-03-04T05:40:14Z",
+      "side": 1,
+      "message": "This patch isn\u0027t working possibly because we disabled older legacy driver build in config, if required such switching based on flags we may need to enable below config in chromeos-amd-stoneyridge.flavour.config :\n\n+CONFIG_SND_SOC_AMD_RENOIR\u003dm\n+CONFIG_SND_SOC_AMD_RENOIR_MACH\u003dm\n",
+      "revId": "6c5f760539319aadf435dff44f7e36e1ce74ef01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
