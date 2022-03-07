@@ -704,6 +704,7 @@ ap_ts_i2c: &i2c14 {
 		cros_ec_pwm: ec-pwm {
 			compatible = "google,cros-ec-pwm";
 			#pwm-cells = <1>;
+			google,use_pwm_type;
 		};
 
 		i2c_tunnel: i2c-tunnel {

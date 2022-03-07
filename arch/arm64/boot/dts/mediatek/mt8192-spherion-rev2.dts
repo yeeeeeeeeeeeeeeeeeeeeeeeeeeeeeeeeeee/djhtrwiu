@@ -14,7 +14,7 @@
 		compatible = "pwm-leds";
 		keyboard_backlight: keyboard-backlight {
 			label = "cros_ec::kbd_backlight";
-			pwms = <&cros_ec_pwm 0>;
+			pwms = <&cros_ec_pwm CROS_EC_PWM_DT_DISPLAY_LIGHT>;
 			max-brightness = <1023>;
 		};
 	};

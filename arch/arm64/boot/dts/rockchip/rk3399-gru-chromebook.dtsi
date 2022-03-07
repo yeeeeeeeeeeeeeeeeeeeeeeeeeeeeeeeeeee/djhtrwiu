@@ -194,6 +194,7 @@
 
 	backlight: backlight {
 		compatible = "pwm-backlight";
+		pwms = <&cros_ec_pwm CROS_EC_PWM_DT_DISPLAY_LIGHT>;
 		enable-gpios = <&gpio1 17 GPIO_ACTIVE_HIGH>;
 		power-supply = <&pp3300_disp>;
 		pinctrl-names = "default";
@@ -289,6 +290,7 @@ ap_i2c_tp: &i2c5 {
 	cros_ec_pwm: ec-pwm {
 		compatible = "google,cros-ec-pwm";
 		#pwm-cells = <1>;
+		google,use_pwm_type;
 	};
 
 	usbc_extcon1: extcon@1 {
