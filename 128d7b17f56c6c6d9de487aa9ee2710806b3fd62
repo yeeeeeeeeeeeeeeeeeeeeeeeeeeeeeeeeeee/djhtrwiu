@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb72bfbe_95b78c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-07T22:21:24Z",
+      "side": 1,
+      "message": "To enable HFP on Floss, we\u0027d like to temporarily carry this patch in the kernel until we design a better communication mechanism via the hci socket.",
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
