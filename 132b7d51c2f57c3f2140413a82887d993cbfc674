@@ -16,6 +16,24 @@
       "message": "you\u0027ve got some build issues to fix\n\nAlso, did you figure out how to get Sean-bot to review any of this? As mentioned in chat before, that\u0027s one of the big downsides of merge commits -- seanpaul\u0027s review-o-matic only targets individual UPSTREAM/BACKPORT CLs by default.",
       "revId": "132b7d51c2f57c3f2140413a82887d993cbfc674",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ead72f_3911e9bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2022-03-08T15:06:02Z",
+      "side": 1,
+      "message": "Not yet. Let me ask chromeos-chatty-kernel to see if people have any recommendations.",
+      "parentUuid": "4fd5a93c_f216b06e",
+      "revId": "132b7d51c2f57c3f2140413a82887d993cbfc674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
