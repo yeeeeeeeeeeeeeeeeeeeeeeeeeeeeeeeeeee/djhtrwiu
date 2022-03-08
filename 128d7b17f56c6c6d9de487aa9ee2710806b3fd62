@@ -16,6 +16,126 @@
       "message": "To enable HFP on Floss, we\u0027d like to temporarily carry this patch in the kernel until we design a better communication mechanism via the hci socket.",
       "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1405be4f_f1401581",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6321,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-03-08T08:34:57Z",
+      "side": 1,
+      "message": "unnecessary assignment, you always assign below.",
+      "range": {
+        "startLine": 6321,
+        "startChar": 17,
+        "endLine": 6321,
+        "endChar": 25
+      },
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c615687c_6db87588",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6327,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-03-08T08:34:57Z",
+      "side": 1,
+      "message": "prefer to do this in the corresponding switch case arms.",
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6dc5707_6b726102",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6332,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-03-08T08:34:57Z",
+      "side": 1,
+      "message": "Can we directly assign? There seems to be only two valid link_type according to the BT spec.",
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95e1ba87_5818ebc6",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6346,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-03-08T08:34:57Z",
+      "side": 1,
+      "message": "IIRC the debug func inherently prints the function name, is that not the case?",
+      "range": {
+        "startLine": 6346,
+        "startChar": 8,
+        "endLine": 6346,
+        "endChar": 16
+      },
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c44c44e_3ccf9038",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6358,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-03-08T08:34:57Z",
+      "side": 1,
+      "message": "Are we allowed to hardcode SCO_LINK like this? scc_ev-\u003elink_type could equals to ESCO_LINK.\n\nIf we also put ESCO_LINK here, then when processing HCI_EV_CONN_COMPLETE we also need to check hci_conn_hash_lookup_ba(ESCO_LINK) if ev-\u003elink_type \u003d\u003d SCO_LINK (i.e. what hci_conn_sco_lookup_ba does).\n\nIf not, then we are safe to just call hci_conn_hash_lookup_ba(SCO_LINK) here and don\u0027t need hci_conn_sco_lookup_ba at all.",
+      "range": {
+        "startLine": 6358,
+        "startChar": 30,
+        "endLine": 6358,
+        "endChar": 38
+      },
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63fd1463_510c6f7b",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6376,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-03-08T08:34:57Z",
+      "side": 1,
+      "message": "I don\u0027t think \"peek\" function should free the skb.\nMaybe rename, or just let the caller do the freeing?",
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
