@@ -54,7 +54,7 @@ static const struct mtk_gate mdp_clks[] = {
 	GATE_MDP2(CLK_MDP_IMG_DL_RELAY1_ASYNC1, "mdp_img_dl_rel1_as1", "top_mdp", 8),
 	GATE_MDP2(CLK_MDP_IMG_DL_RELAY2_ASYNC2, "mdp_img_dl_rel2_as2", "top_mdp", 24),
 };
-
+#if 0
 static const struct mtk_clk_desc mdp_desc = {
 	.clks = mdp_clks,
 	.num_clks = ARRAY_SIZE(mdp_clks),
@@ -65,7 +65,7 @@ static const struct of_device_id of_match_clk_mt8186_mdp[] = {
 		.compatible = "mediatek,mt8186-mdpsys",
 		.data = &mdp_desc,
 	}, {
-		/* sentinel */
+		
 	}
 };
 
@@ -77,4 +77,31 @@ static struct platform_driver clk_mt8186_mdp_drv = {
 		.of_match_table = of_match_clk_mt8186_mdp,
 	},
 };
+#endif
+
+static int clk_mt8186_mdp_probe(struct platform_device *pdev)
+{
+	struct device *dev = &pdev->dev;
+	struct device_node *node = dev->parent->of_node;
+	struct clk_onecell_data *clk_data;
+	int r;
+
+	clk_data = mtk_alloc_clk_data(CLK_MDP_NR_CLK);
+	if (!clk_data)
+		return -ENOMEM;
+
+	r = mtk_clk_register_gates(node, mdp_clks, ARRAY_SIZE(mdp_clks), clk_data);
+	if (r)
+		return r;
+
+	return of_clk_add_provider(node, of_clk_src_onecell_get, clk_data);
+}
+
+static struct platform_driver clk_mt8186_mdp_drv = {
+	.probe = clk_mt8186_mdp_probe,
+	.driver = {
+		.name = "clk-mt8186-mdp",
+	},
+};
+
 builtin_platform_driver(clk_mt8186_mdp_drv);
