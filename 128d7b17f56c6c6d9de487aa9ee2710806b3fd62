@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c52e44_09965b5c",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6300,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-08T22:06:13Z",
+      "side": 1,
+      "message": "Actually, since we\u0027re using only SCO for connection tracking, there\u0027s no need for this -- we can only just look up SCO.",
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1405be4f_f1401581",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-03-08T08:34:57Z",
       "side": 1,
       "message": "unnecessary assignment, you always assign below.",
+      "range": {
+        "startLine": 6321,
+        "startChar": 17,
+        "endLine": 6321,
+        "endChar": 25
+      },
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d9cb50_f5a858a0",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6321,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-08T22:06:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1405be4f_f1401581",
       "range": {
         "startLine": 6321,
         "startChar": 17,
@@ -58,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57339d32_5acc6198",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6327,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-08T22:06:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c615687c_6db87588",
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6dc5707_6b726102",
@@ -75,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14260d9_65e3216c",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6332,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-08T22:06:13Z",
+      "side": 1,
+      "message": "Nack. This enforces that we only use ACL and SCO values here. Since the connection tracking only cares about those link types, we don\u0027t have to check for any other link types by enforcing this here.",
+      "parentUuid": "c6dc5707_6b726102",
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e1ba87_5818ebc6",
@@ -88,6 +165,30 @@
       "writtenOn": "2022-03-08T08:34:57Z",
       "side": 1,
       "message": "IIRC the debug func inherently prints the function name, is that not the case?",
+      "range": {
+        "startLine": 6346,
+        "startChar": 8,
+        "endLine": 6346,
+        "endChar": 16
+      },
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384d899e_760db287",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6346,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-08T22:06:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95e1ba87_5818ebc6",
       "range": {
         "startLine": 6346,
         "startChar": 8,
@@ -121,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9cbd0e_9f1c4622",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6358,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-08T22:06:13Z",
+      "side": 1,
+      "message": "To simplify things (and since this is a temporary CHROMIUM patch), I opted to just not ever use ESCO_LINK even if the underlying link is ESCO. You don\u0027t need to know the link type if you\u0027re just doing connection tracking.",
+      "parentUuid": "0c44c44e_3ccf9038",
+      "range": {
+        "startLine": 6358,
+        "startChar": 30,
+        "endLine": 6358,
+        "endChar": 38
+      },
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63fd1463_510c6f7b",
@@ -134,6 +259,24 @@
       "writtenOn": "2022-03-08T08:34:57Z",
       "side": 1,
       "message": "I don\u0027t think \"peek\" function should free the skb.\nMaybe rename, or just let the caller do the freeing?",
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5c5922_3ad6fd65",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6376,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-08T22:06:13Z",
+      "side": 1,
+      "message": "Will rename.",
+      "parentUuid": "63fd1463_510c6f7b",
       "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
