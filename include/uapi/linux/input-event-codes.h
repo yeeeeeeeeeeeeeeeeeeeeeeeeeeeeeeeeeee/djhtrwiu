@@ -278,8 +278,13 @@
 #define KEY_PAUSECD		201
 #define KEY_PROG3		202
 #define KEY_PROG4		203
+<<<<<<< HEAD   (9cf424 FROMGIT: ASoC: ops: Shift tested values in snd_soc_put_volsw)
 #define KEY_DASHBOARD		204	/* AL Dashboard */
 #define KEY_ALL_APPLICATIONS KEY_DASHBOARD
+=======
+#define KEY_ALL_APPLICATIONS	204	/* AC Desktop Show All Applications */
+#define KEY_DASHBOARD		KEY_ALL_APPLICATIONS
+>>>>>>> BRANCH (73293b CHROMIUM: Revert "Input: elan_i2c - move regulator_[en|dis]a)
 #define KEY_SUSPEND		205
 #define KEY_CLOSE		206	/* AC Close */
 #define KEY_PLAY		207
