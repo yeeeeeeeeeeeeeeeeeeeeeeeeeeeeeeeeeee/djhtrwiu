@@ -2,19 +2,25 @@
 /*
  * Copyright 2020 Google LLC
  */
+&rt5682 {
+	status = "okay";
+};
 
-&i2c1 {
-	rt1015@28 {
-		compatible = "realtek,rt1015";
-		reg = <0x28>;
-	};
+&rt1015_l {
+	status = "okay";
+};
 
-	rt1015@29 {
-		compatible = "realtek,rt1015";
-		reg = <0x29>;
-	};
+&rt1015_r {
+	status = "okay";
 };
 
 &sound {
 	compatible = "mediatek,mt8192_mt6359_rt1015_rt5682";
+	mediatek,speaker-codec {
+		sound-dai = <&rt1015_l>,
+			    <&rt1015_r>;
+	};
+	mediatek,headset-codec {
+		sound-dai = <&rt5682>;
+	};
 };

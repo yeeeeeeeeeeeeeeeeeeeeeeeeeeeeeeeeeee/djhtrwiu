@@ -303,6 +303,15 @@
 			reg = <0 0xC0000000 0 0x4000000>;
 		};
 	};
+
+	rt1015p: rt1015p {
+		pinctrl-names = "default";
+		pinctrl-0 = <&rt1015p_pins_default>;
+		compatible = "realtek,rt1015p";
+		sdb-gpios = <&pio 147 GPIO_ACTIVE_HIGH>;
+		#sound-dai-cells = <0>;
+		status = "disabled";
+	};
 };
 
 &afe {
@@ -383,17 +392,46 @@
 	status = "okay";
 	clock-frequency = <400000>;
 
-	rt5682@1a {
+	rt5682: rt5682@1a {
 		compatible = "realtek,rt5682i";
 		reg = <0x1a>;
 		interrupt-parent = <&pio>;
 		interrupts = <18 IRQ_TYPE_LEVEL_LOW>;
 		realtek,jd-src = <1>;
 		realtek,btndet-delay = <16>;
+		#sound-dai-cells = <0>;
 
 		AVDD-supply = <&mt6359_vio18_ldo_reg>;
 		MICVDD-supply = <&pp3300_g>;
 		VBAT-supply = <&pp3300_ldo_z>;
+		status = "disabled";
+	};
+
+        rt5682s: rt5682s@1a {
+               compatible = "realtek,rt5682s";
+                reg = <0x1a>;
+                interrupt-parent = <&pio>;
+                interrupts = <18 IRQ_TYPE_LEVEL_LOW>;
+                realtek,jd-src = <1>;
+		#sound-dai-cells = <0>;
+
+                AVDD-supply = <&mt6359_vio18_ldo_reg>;
+                MICVDD-supply = <&pp3300_g>;
+		status = "disabled";
+        };
+
+	rt1015_l: rt1015@28 {
+		compatible = "realtek,rt1015";
+		reg = <0x28>;
+		#sound-dai-cells = <0>;
+		status = "disabled";
+	};
+
+	rt1015_r: rt1015@29 {
+		compatible = "realtek,rt1015";
+		reg = <0x29>;
+		#sound-dai-cells = <0>;
+		status = "disabled";
 	};
 };
 
@@ -1458,6 +1496,13 @@
 		pins_inhibit {
 			pinmux = <PINMUX_GPIO152__FUNC_GPIO152>;
 			output-high;
+		};
+	};
+
+	rt1015p_pins_default: rt1015p_pins {
+		pins {
+			pinmux = <PINMUX_GPIO147__FUNC_GPIO147>;
+			output-low;
 		};
 	};
 

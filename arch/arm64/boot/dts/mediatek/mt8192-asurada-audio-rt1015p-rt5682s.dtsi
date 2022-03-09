@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2020 Google LLC
+ */
+&rt5682s {
+	status = "okay";
+};
+
+&rt1015p {
+	status = "okay";
+};
+
+&sound {
+	compatible = "mediatek,mt8192_mt6359_rt1015p_rt5682s";
+	mediatek,speaker-codec {
+		sound-dai = <&rt1015p>;
+	};
+	mediatek,headset-codec {
+		sound-dai = <&rt5682s>;
+	};
+};
