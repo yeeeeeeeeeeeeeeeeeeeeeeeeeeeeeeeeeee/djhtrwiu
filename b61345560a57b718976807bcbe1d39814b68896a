@@ -50,6 +50,24 @@
       "message": "nit: add comments telling this is a CHROMIUM only temporary solution",
       "revId": "b61345560a57b718976807bcbe1d39814b68896a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b380e38_6f5a8dc3",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 6300,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-09T01:12:33Z",
+      "side": 1,
+      "message": "Ack. Will update in next patch.",
+      "parentUuid": "439b2406_e83223e6",
+      "revId": "b61345560a57b718976807bcbe1d39814b68896a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

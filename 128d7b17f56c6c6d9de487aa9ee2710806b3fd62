@@ -170,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb155c84_99f7f58e",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6332,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-03-09T01:12:33Z",
+      "side": 1,
+      "message": "The spec defines those two values only but it doesn\u0027t say the controller can only return those 2 values. Plus, you can\u0027t always depend on every controller to do the right thing. \n\nDefensive programming in action here.",
+      "parentUuid": "44cbe6ef_976d21a1",
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e1ba87_5818ebc6",
