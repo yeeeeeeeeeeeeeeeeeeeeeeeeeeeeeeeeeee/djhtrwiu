@@ -16,6 +16,40 @@
       "message": "Verified working with https://chromium-review.googlesource.com/c/chromiumos/third_party/adhd/+/3397962 on zork.",
       "revId": "b61345560a57b718976807bcbe1d39814b68896a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b90d2c_d9dc91a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-03-09T01:08:18Z",
+      "side": 1,
+      "message": "Thanks, overall LGTM except for a few comments.",
+      "revId": "b61345560a57b718976807bcbe1d39814b68896a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "439b2406_e83223e6",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 6300,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-03-09T01:08:18Z",
+      "side": 1,
+      "message": "nit: add comments telling this is a CHROMIUM only temporary solution",
+      "revId": "b61345560a57b718976807bcbe1d39814b68896a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

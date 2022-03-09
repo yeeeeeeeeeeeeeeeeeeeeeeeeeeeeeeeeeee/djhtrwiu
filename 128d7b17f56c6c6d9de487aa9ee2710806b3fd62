@@ -154,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44cbe6ef_976d21a1",
+        "filename": "net/bluetooth/hci_event.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 6332,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-03-09T01:08:18Z",
+      "side": 1,
+      "message": "That\u0027s my point - cc_ev-\u003elink_type can only be ACL_LINK and SCO_LINK in the first place.\nBT spec vol 4 part E sec 7.7.3",
+      "parentUuid": "e14260d9_65e3216c",
+      "revId": "128d7b17f56c6c6d9de487aa9ee2710806b3fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95e1ba87_5818ebc6",
         "filename": "net/bluetooth/hci_event.c",
         "patchSetId": 3
