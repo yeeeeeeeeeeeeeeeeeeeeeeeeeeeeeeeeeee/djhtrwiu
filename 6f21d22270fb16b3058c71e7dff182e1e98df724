@@ -16,6 +16,24 @@
       "message": "I don\u0027t think you should revert this if it\u0027s just that the commit prefix is wrong.",
       "revId": "6f21d22270fb16b3058c71e7dff182e1e98df724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12451117_7d69ea78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526837
+      },
+      "writtenOn": "2022-03-10T17:06:25Z",
+      "side": 1,
+      "message": "Understood, reverting the revert!",
+      "parentUuid": "a3ce4aa3_c3091fe8",
+      "revId": "6f21d22270fb16b3058c71e7dff182e1e98df724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
