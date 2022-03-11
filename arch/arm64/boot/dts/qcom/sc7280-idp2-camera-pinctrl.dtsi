@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
 &tlmm {
 	cam_sensor_active_rst0: cam_sensor_active_rst0 {
 		/* RESET REAR */
