@@ -194,7 +194,7 @@ static void cam_fd_dev_component_unbind(struct device *dev,
 	g_fd_dev.probe_done = false;
 }
 
-const static struct component_ops cam_fd_dev_component_ops = {
+static const struct component_ops cam_fd_dev_component_ops = {
 	.bind = cam_fd_dev_component_bind,
 	.unbind = cam_fd_dev_component_unbind,
 };

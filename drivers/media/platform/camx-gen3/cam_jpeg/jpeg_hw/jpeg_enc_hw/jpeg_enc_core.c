@@ -540,8 +540,10 @@ static int cam_jpeg_enc_dump_camnoc_misr_val(struct cam_jpeg_enc_device_hw_info 
 			hw_info->prev_camnoc_misr_val[index][2],
 			hw_info->prev_camnoc_misr_val[index][1],
 			hw_info->prev_camnoc_misr_val[index][0], pmisr_args->enable_bug);
-		if (pmisr_args->enable_bug)
-			BUG_ON(1);
+		if (pmisr_args->enable_bug) {
+			WARN_ON(1);
+			return -EINVAL;
+		}
 	}
 	CAM_DBG(CAM_JPEG,
 		"CAMNOC ENC MISR req:%d SigData:0x%x %x %x %x",
@@ -606,8 +608,10 @@ static int cam_jpeg_enc_dump_hw_misr_val(struct cam_jpeg_enc_device_hw_info *hw_
 				hw_info->prev_enc_misr_val[i][index][2],
 				hw_info->prev_enc_misr_val[i][index][1],
 				hw_info->prev_enc_misr_val[i][index][0], pmisr_args->enable_bug);
-			if (pmisr_args->enable_bug)
-				BUG_ON(1);
+			if (pmisr_args->enable_bug) {
+				WARN_ON(1);
+				return -EINVAL;
+			}
 		}
 		CAM_DBG(CAM_JPEG, "ENC_MISR RD [req:%d][%d]: 0x%x %x %x %x",
 			pmisr_args->req_id, i,

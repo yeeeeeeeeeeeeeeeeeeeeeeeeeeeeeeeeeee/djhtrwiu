@@ -416,8 +416,10 @@ static int cam_jpeg_dma_dump_camnoc_misr_val(struct cam_jpeg_dma_device_hw_info 
 			hw_info->prev_camnoc_misr_val[index][1],
 			hw_info->prev_camnoc_misr_val[index][0],
 			pmisr_args->enable_bug);
-		if (pmisr_args->enable_bug)
-			BUG_ON(1);
+		if (pmisr_args->enable_bug) {
+			WARN_ON(1);
+			return -EINVAL;
+		}
 	}
 	CAM_DBG(CAM_JPEG,
 		"CAMNOC DMA_MISR req:%d SigData:0x %x %x %x %x",
@@ -486,8 +488,10 @@ static int cam_jpeg_dma_dump_hw_misr_val(struct cam_jpeg_dma_device_hw_info *hw_
 			hw_info->prev_dma_rd_misr_val[index][1],
 			hw_info->prev_dma_rd_misr_val[index][0],
 			pmisr_args->enable_bug);
-		if (pmisr_args->enable_bug)
-			BUG_ON(1);
+		if (pmisr_args->enable_bug) {
+			WARN_ON(1);
+			return -EINVAL;
+		}
 	}
 
 	CAM_DBG(CAM_JPEG,
@@ -523,8 +527,10 @@ static int cam_jpeg_dma_dump_hw_misr_val(struct cam_jpeg_dma_device_hw_info *hw_
 			hw_info->prev_dma_wr_misr_val[index][1],
 			hw_info->prev_dma_wr_misr_val[index][0],
 			pmisr_args->enable_bug);
-		if (pmisr_args->enable_bug)
-			BUG_ON(1);
+		if (pmisr_args->enable_bug) {
+			WARN_ON(1);
+			return -EINVAL;
+		}
 	}
 	CAM_DBG(CAM_JPEG,
 		"CORE JPEG DMA WR MISR: 0x%x %x %x %x",

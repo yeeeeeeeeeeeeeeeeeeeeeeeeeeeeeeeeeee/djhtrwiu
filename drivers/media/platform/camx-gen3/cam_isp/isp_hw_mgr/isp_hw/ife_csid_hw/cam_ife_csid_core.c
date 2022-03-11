@@ -4030,7 +4030,7 @@ static int cam_ife_csid_deinit_hw(void *hw_priv,
 	/* Disable CSID HW */
 	CAM_DBG(CAM_ISP, "Disabling CSID Hw\n");
 	cam_ife_csid_disable_hw(csid_hw);
-	CAM_DBG(CAM_ISP, "%s: Exit\n", __func__);
+	CAM_DBG(CAM_ISP, "Exit\n");
 
 end:
 	mutex_unlock(&csid_hw->hw_info->hw_mutex);
@@ -4247,7 +4247,7 @@ static int cam_ife_csid_stop(void *hw_priv,
 
 	csid_hw->error_irq_count = 0;
 
-	CAM_DBG(CAM_ISP,  "%s: Exit\n", __func__);
+	CAM_DBG(CAM_ISP, "Exit\n");
 
 	return rc;
 

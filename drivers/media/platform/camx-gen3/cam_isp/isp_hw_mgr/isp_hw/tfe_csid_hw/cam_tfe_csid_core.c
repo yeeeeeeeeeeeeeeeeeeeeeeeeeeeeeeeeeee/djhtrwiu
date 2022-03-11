@@ -2336,7 +2336,7 @@ static int cam_tfe_csid_deinit_hw(void *hw_priv,
 	/* Disable CSID HW */
 	CAM_DBG(CAM_ISP, "Disabling CSID Hw");
 	cam_tfe_csid_disable_hw(csid_hw);
-	CAM_DBG(CAM_ISP, "%s: Exit", __func__);
+	CAM_DBG(CAM_ISP, "Exit");
 
 end:
 	mutex_unlock(&csid_hw->hw_info->hw_mutex);
@@ -2498,7 +2498,7 @@ static int cam_tfe_csid_stop(void *hw_priv,
 		res->res_state = CAM_ISP_RESOURCE_STATE_INIT_HW;
 	}
 
-	CAM_DBG(CAM_ISP,  "%s: Exit", __func__);
+	CAM_DBG(CAM_ISP,  "Exit");
 	return rc;
 }
 

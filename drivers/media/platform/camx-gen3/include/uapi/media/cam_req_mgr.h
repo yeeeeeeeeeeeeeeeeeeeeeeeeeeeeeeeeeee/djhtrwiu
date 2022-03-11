@@ -229,7 +229,7 @@ struct cam_req_mgr_sync_mode {
 
 /**
  * struct cam_req_mgr_link_control
- * @ops:                 Link operations: activate/deactive
+ * @ops:                 Link operations: activate/deactivate
  * @session_hdl:         Input param - Identifier for CSL session
  * @num_links:           Input Param - Num of links
  * @reserved:            reserved field

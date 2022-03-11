@@ -262,7 +262,7 @@ static void cam_ope_subdev_component_unbind(struct device *dev,
 	mutex_destroy(&g_ope_dev.ope_lock);
 }
 
-const static struct component_ops cam_ope_subdev_component_ops = {
+static const struct component_ops cam_ope_subdev_component_ops = {
 	.bind = cam_ope_subdev_component_bind,
 	.unbind = cam_ope_subdev_component_unbind,
 };

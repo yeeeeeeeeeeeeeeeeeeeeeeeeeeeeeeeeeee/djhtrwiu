@@ -138,7 +138,7 @@ static void cam_custom_hw_sub_mod_component_unbind(
 	CAM_DBG(CAM_CUSTOM, "Unbinding component: %s", pdev->name);
 }
 
-const static struct component_ops cam_custom_hw_sub_mod_component_ops = {
+static const struct component_ops cam_custom_hw_sub_mod_component_ops = {
 	.bind = cam_custom_hw_sub_mod_component_bind,
 	.unbind = cam_custom_hw_sub_mod_component_unbind,
 };

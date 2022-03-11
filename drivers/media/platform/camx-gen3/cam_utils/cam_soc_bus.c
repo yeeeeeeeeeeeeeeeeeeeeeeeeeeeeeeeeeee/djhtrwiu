@@ -128,7 +128,7 @@ int cam_soc_bus_client_register(struct platform_device *pdev,
 
 	bus_client = kzalloc(sizeof(struct cam_soc_bus_client), GFP_KERNEL);
 	if (!bus_client) {
-		CAM_ERR(CAM_UTIL, "Non Enought Memroy");
+		CAM_ERR(CAM_UTIL, "Non Enough Memory");
 		rc = -ENOMEM;
 		goto end;
 	}

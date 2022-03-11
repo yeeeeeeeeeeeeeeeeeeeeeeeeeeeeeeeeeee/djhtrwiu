@@ -187,7 +187,7 @@ static void cam_custom_component_unbind(struct device *dev,
 	memset(&g_custom_dev, 0, sizeof(g_custom_dev));
 }
 
-const static struct component_ops cam_custom_component_ops = {
+static const struct component_ops cam_custom_component_ops = {
 	.bind = cam_custom_component_bind,
 	.unbind = cam_custom_component_unbind,
 };

@@ -604,7 +604,7 @@ struct cam_isp_bw_config_v2 {
 /**
  * struct cam_fe_config - Fetch Engine configuration
  *
- * @version:                    fetch engine veriosn
+ * @version:                    fetch engine version
  * @min_vbi:                    require min vbi
  * @fs_mode:                    indicates if fs mode enabled
  * @fs_line_sync_en:            frame level sync or line level
