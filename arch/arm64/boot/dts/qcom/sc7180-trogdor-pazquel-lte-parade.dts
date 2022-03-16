@@ -16,3 +16,14 @@
 	model = "Google Pazquel (Parade,LTE)";
 	compatible = "google,pazquel-sku4", "qcom,sc7180";
 };
+<<<<<<< HEAD   (c87bcd CHROMIUM: Bluetooth: allow error when removing from accept l)
+=======
+
+&ap_sar_sensor {
+	status = "okay";
+};
+
+&ap_sar_sensor_i2c {
+	status = "okay";
+};
+>>>>>>> CHANGE (c2ee2c CHROMIUM: arm64: dts: qcom: Fix pazquel sx9324 sensor config)
