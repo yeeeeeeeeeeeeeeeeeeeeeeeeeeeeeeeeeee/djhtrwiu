@@ -17,31 +17,50 @@ static inline struct mdp_dev *vpu_to_mdp(struct mdp_vpu_dev *vpu)
 	return container_of(vpu, struct mdp_dev, vpu);
 }
 
+/* The shared VPU memory is used to communicate between scp and ap.
+ * It will cost lot of time to allocate such large memory (> 480KB)
+ * when every time playback starts which may decrease performance.
+ * So this memory only allocated once and will be freed when mdp device released.
+ * To avoid occupied memory without using, memory will be allocated in streamon().
+ *
+ * These memory is tied to the MDP device.
+ * Although multi-instances scenario do exist, but there is only one v4l2 device
+ * which implies there only exists one work_queue
+ * and frame flip from each instance will be processed one by one.
+ */
 static int mdp_vpu_shared_mem_alloc(struct mdp_vpu_dev *vpu)
 {
-	vpu->work = dma_alloc_wc(scp_get_device(vpu->scp), vpu->work_size,
+	if (!vpu->work) {
+		vpu->work = dma_alloc_wc(scp_get_device(vpu->scp), vpu->work_size,
 				 &vpu->work_addr, GFP_KERNEL);
-	if (!vpu->work)
-		goto err_return;
+		if (!vpu->work)
+			goto err_return;
+	}
 
-	vpu->config = dma_alloc_wc(scp_get_device(vpu->scp), vpu->config_size,
+	if (!vpu->config) {
+		vpu->config = dma_alloc_wc(scp_get_device(vpu->scp), vpu->config_size,
 				   &vpu->config_addr, GFP_KERNEL);
-	if (!vpu->config)
-		goto err_free_work;
+		if (!vpu->config)
+			goto err_free_work;
+	}
 
-	vpu->path = dma_alloc_wc(scp_get_device(vpu->scp), vpu->path_size,
+	if (!vpu->path) {
+		vpu->path = dma_alloc_wc(scp_get_device(vpu->scp), vpu->path_size,
 				 &vpu->path_addr, GFP_KERNEL);
-	if (!vpu->path)
-		goto err_free_config;
+		if (!vpu->path)
+			goto err_free_config;
+	}
 
 	return 0;
 
 err_free_config:
 	dma_free_wc(scp_get_device(vpu->scp), vpu->config_size,
 		    vpu->config, vpu->config_addr);
+	vpu->config = NULL;
 err_free_work:
 	dma_free_wc(scp_get_device(vpu->scp), vpu->work_size,
 		    vpu->work, vpu->work_addr);
+	vpu->work = NULL;
 err_return:
 	return -ENOMEM;
 }
@@ -164,6 +183,7 @@ static int mdp_vpu_sendmsg(struct mdp_vpu_dev *vpu, enum scp_ipi_id id,
 	}
 	ret = wait_for_completion_timeout(&vpu->ipi_acked,
 					  msecs_to_jiffies(t));
+
 	if (!ret)
 		ret = -ETIME;
 	else if (vpu->status)
@@ -223,12 +243,16 @@ err_mem_alloc:
 
 int mdp_vpu_dev_deinit(struct mdp_vpu_dev *vpu)
 {
+	int err;
+
 	struct mdp_ipi_deinit_msg msg = {
 		.drv_data = (unsigned long)vpu,
 		.work_addr = vpu->work_addr,
 	};
 
-	return mdp_vpu_sendmsg(vpu, SCP_IPI_MDP_DEINIT, &msg, sizeof(msg));
+	err = mdp_vpu_sendmsg(vpu, SCP_IPI_MDP_DEINIT, &msg, sizeof(msg));
+
+	return err;
 }
 
 static struct img_config *mdp_config_get(struct mdp_vpu_dev *vpu,
