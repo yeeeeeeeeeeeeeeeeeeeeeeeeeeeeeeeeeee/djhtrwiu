@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad36f1b5_b213cbcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2022-03-17T02:28:08Z",
+      "side": 1,
+      "message": "I heard from Steve, little modification is required because the property name will be changed in upstream version.",
+      "revId": "cac48463c1615b7d873cf4e53da67f0713c54c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
