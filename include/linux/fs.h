@@ -1431,6 +1431,7 @@ struct super_block {
 	struct rw_semaphore	s_umount;
 	int			s_count;
 	atomic_t		s_active;
+	bool s_defunc;
 #ifdef CONFIG_SECURITY
 	void                    *s_security;
 #endif
