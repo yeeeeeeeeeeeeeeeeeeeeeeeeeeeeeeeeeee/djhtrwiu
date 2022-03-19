@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd263ac_52d1aaa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-03-19T00:38:14Z",
+      "side": 1,
+      "message": "sorry for the delay; busy sheriff week. I\u0027ll look next week.\n\nbut, did mr. maintainer put this in a maintainer tree yet? it\u0027s usually preferred to take FROMGIT if we can:\n\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#upstream_backport_fromlist_and-you",
+      "revId": "734ffa5841bfc885228acbdc0a29096c07b37257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
