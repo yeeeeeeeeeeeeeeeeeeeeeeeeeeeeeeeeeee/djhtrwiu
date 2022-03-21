@@ -16,6 +16,24 @@
       "message": "Is this change reflected on upstream? It seems like it\u0027s purely a workaround for our cq.",
       "revId": "6f6c1eff7135f0ad0ff942345171b5f369645fc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac51a0f_c7e740a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-03-21T22:41:29Z",
+      "side": 1,
+      "message": "No, this is not from Upstream and that is the reason it is marked as CHROMIUM. Ideal way would be to backport (cfg80211: avoid holding the RTNL when calling the driver), but this is not exactly applicable for older kernel versions. This is to unblock the CQ and let intel evaluate to either remove using cfg80211: avoid holding the RTNL when calling the driver or fix this in a generic way.",
+      "parentUuid": "470d5760_a00d9400",
+      "revId": "6f6c1eff7135f0ad0ff942345171b5f369645fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
