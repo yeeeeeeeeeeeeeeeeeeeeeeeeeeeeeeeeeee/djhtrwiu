@@ -34,6 +34,23 @@
       "parentUuid": "470d5760_a00d9400",
       "revId": "6f6c1eff7135f0ad0ff942345171b5f369645fc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3338fd34_e3827bc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-03-21T22:42:03Z",
+      "side": 1,
+      "message": "For now, this seems to fix the CQ.",
+      "revId": "6f6c1eff7135f0ad0ff942345171b5f369645fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
