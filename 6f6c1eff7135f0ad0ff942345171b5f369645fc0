@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "470d5760_a00d9400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2022-03-21T22:34:07Z",
+      "side": 1,
+      "message": "Is this change reflected on upstream? It seems like it\u0027s purely a workaround for our cq.",
+      "revId": "6f6c1eff7135f0ad0ff942345171b5f369645fc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
