@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e98a8b_78fe24d8",
+        "filename": "Documentation/userspace-api/media/v4l/vidioc-queryctrl.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-03-22T17:43:18Z",
+      "side": 1,
+      "message": "I think you brought along a little unrelated docs? but I don\u0027t think that\u0027s a big deal",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 500,
+        "endChar": 50
+      },
+      "revId": "6104e6f69d127c7c2ba03e89b92696965f13108e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
