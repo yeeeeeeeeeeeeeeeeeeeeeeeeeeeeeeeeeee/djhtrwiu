@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98980e4_987482f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469103
+      },
+      "writtenOn": "2022-03-22T09:43:44Z",
+      "side": 1,
+      "message": "This commit is related to 3470819.",
+      "revId": "31f5562a5fc302d5d44b516dd352a4adeeabd5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
