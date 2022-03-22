@@ -463,6 +463,26 @@ ap_i2c_tpm: &i2c14 {
 	status = "disabled";
 };
 
+&pri_mi2s_data0 {
+	drive-strength = <6>;
+};
+
+&pri_mi2s_data1 {
+	drive-strength = <6>;
+};
+
+&pri_mi2s_mclk {
+	drive-strength = <6>;
+};
+
+&pri_mi2s_sclk {
+	drive-strength = <6>;
+};
+
+&pri_mi2s_ws {
+	drive-strength = <6>;
+};
+
 &qupv3_id_0 {
 	status = "okay";
 };
@@ -716,6 +736,20 @@ ap_ec_spi: &spi10 {
 
 &pmk8350_gpios {
 	status = "disabled"; /* No GPIOs are connected */
+};
+
+&sec_mi2s_data0 {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&sec_mi2s_sclk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&sec_mi2s_ws {
+	drive-strength = <6>;
 };
 
 &tlmm {
