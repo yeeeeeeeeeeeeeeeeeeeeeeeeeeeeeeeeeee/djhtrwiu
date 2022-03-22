@@ -817,7 +817,8 @@ ap_ec_spi: &spi10 {
 
 		qcom,din-ports = <0>;
 		qcom,dout-ports = <5>;
-		qcom,swrm-hctl-reg = <0x032a90a0>;
+		resets = <&lpass_audiocc LPASS_AUDIO_SWR_RX_CGCR>;
+		reset-names = "swr_audio_cgcr";
 
 		qcom,ports-word-length =	/bits/ 8 <0x01 0x07 0x04 0xFF 0xFF>;
 		qcom,ports-sinterval-low =	/bits/ 8 <0x03 0x3F 0x1F 0x03 0x03>;
@@ -871,7 +872,8 @@ ap_ec_spi: &spi10 {
 
 		qcom,din-ports = <3>;
 		qcom,dout-ports = <0>;
-		qcom,swrm-hctl-reg = <0x032a90a8>;
+		resets = <&lpass_audiocc LPASS_AUDIO_SWR_TX_CGCR>;
+		reset-names = "swr_audio_cgcr";
 
 		qcom,ports-sinterval-low =	/bits/ 8 <0x01 0x03 0x03>;
 		qcom,ports-offset1 =		/bits/ 8 <0x01 0x00 0x02>;
