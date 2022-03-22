@@ -163,6 +163,10 @@ ap_ts_pen_1v8: &i2c13 {
 	};
 };
 
+&wcd938x {
+	us-euro-gpios = <&tlmm 81 GPIO_ACTIVE_HIGH>;
+};
+
 &tlmm {
 	gpio-line-names = "AP_TP_I2C_SDA",		/* 0 */
 			  "AP_TP_I2C_SCL",
