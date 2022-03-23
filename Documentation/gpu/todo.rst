@@ -311,6 +311,7 @@ Contact: Daniel Vetter, Noralf Tronnes
 
 Level: Advanced
 
+<<<<<<< HEAD   (d38e71 CHROMIUM: Merge 'v5.10.98' into release-R96-14268.B-chromeos)
 Garbage collect fbdev scrolling acceleration
 --------------------------------------------
 
@@ -332,6 +333,8 @@ Contact: Daniel Vetter
 
 Level: Intermediate
 
+=======
+>>>>>>> BRANCH (994031 Linux 5.10.108)
 idr_init_base()
 ---------------
 

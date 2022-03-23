@@ -66,7 +66,11 @@
 #define ARM64_HAS_TLB_RANGE			56
 #define ARM64_MTE				57
 #define ARM64_WORKAROUND_1508412		58
+<<<<<<< HEAD   (d38e71 CHROMIUM: Merge 'v5.10.98' into release-R96-14268.B-chromeos)
 #define ARM64_HW_AF				59
+=======
+#define ARM64_SPECTRE_BHB			59
+>>>>>>> BRANCH (994031 Linux 5.10.108)
 
 #define ARM64_NCAPS				60
 

@@ -139,9 +139,12 @@ static void s2idle_loop(void)
 			break;
 		}
 
+<<<<<<< HEAD   (d38e71 CHROMIUM: Merge 'v5.10.98' into release-R96-14268.B-chromeos)
 		pm_wakeup_clear(false);
 		clear_wakeup_reasons();
 
+=======
+>>>>>>> BRANCH (994031 Linux 5.10.108)
 		s2idle_enter();
 	}
 
