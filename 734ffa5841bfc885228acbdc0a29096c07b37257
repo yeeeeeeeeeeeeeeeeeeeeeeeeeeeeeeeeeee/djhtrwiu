@@ -51,6 +51,23 @@
       "message": "looks OK, but prefer FROMGIT\n\nI\u0027m also a little dubious of the value here (but obviously, Steven gets to decide that upstream), since we can just fix user-space. e.g., add to the pre-start block here, if you want to get traces of everything before perfetto tries to take over:\n\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/chromiumos-overlay/chromeos-base/perfetto/files/init/traced.conf\n\ne.g., just throw a `echo 1 \u003e /sys/kernel/tracing/snapshot` in there? Or abstract it into some other service if you want. That would have the bonus of capturing more of boot too.",
       "revId": "734ffa5841bfc885228acbdc0a29096c07b37257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b7c84a5_81904691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2022-03-24T23:59:36Z",
+      "side": 1,
+      "message": "It\u0027s in [Linus\u0027s tree](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d380af29b8d7670c445965bd573ab219aff0c4c11) now too. 😊\n\nHaving this is good for debugging the kernel boot up without having to touch the user space apps. Especially those that are running \"update_kernel.sh\" on their dev boxes. That doesn\u0027t mean that we can\u0027t have that `echo 1 \u003e snapshot` done again later in bootup.",
+      "revId": "734ffa5841bfc885228acbdc0a29096c07b37257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
