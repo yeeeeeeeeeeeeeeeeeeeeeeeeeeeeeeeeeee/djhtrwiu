@@ -389,6 +389,39 @@ void mtk_mmsys_write_reg_by_cmdq(struct device *dev,
 }
 EXPORT_SYMBOL_GPL(mtk_mmsys_write_reg_by_cmdq);
 
+static int mtk_mmsys_mt8195_get_match_data(const struct mtk_mmsys_driver_data** data, const char *clk_name)
+{
+	int len = strlen(clk_name);
+	int i;
+	const char * const clk_names[] = { "vdosys0", "vdosys1", "vppsys0", "vppsys1"};
+
+	for (i = 0; i < ARRAY_SIZE(clk_names); i++) {
+		int min_len = (len < strlen(clk_names[i])) ? len : strlen(clk_names[i]);
+
+		if (strncmp(clk_name, clk_names[i], min_len) == 0)
+			break;
+	}
+
+	switch (i) {
+	case 0:
+		*data = &mt8195_vdosys0_driver_data;
+		break;
+	case 1:
+		*data = &mt8195_vdosys1_driver_data;
+		break;
+	case 2:
+		*data = &mt8195_vppsys0_driver_data;
+		break;
+	case 3:
+		*data = &mt8195_vppsys1_driver_data;
+		break;
+	default:
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
 static int mtk_mmsys_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -397,6 +430,7 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 	struct mtk_mmsys *mmsys;
 	struct resource res;
 	int ret;
+	const char *clk_name;
 
 	mmsys = devm_kzalloc(dev, sizeof(*mmsys), GFP_KERNEL);
 	if (!mmsys)
@@ -411,8 +445,14 @@ static int mtk_mmsys_probe(struct platform_device *pdev)
 
 	mmsys->data = of_device_get_match_data(&pdev->dev);
 	if (!mmsys->data) {
-		dev_err(dev, "Couldn't get match driver data\n");
-		return -EINVAL;
+		of_property_read_string(pdev->dev.of_node, "clock-names", &clk_name);
+		if (clk_name)
+			dev_info(&pdev->dev, "clk_name:%s\n", clk_name);
+
+		if (!clk_name || mtk_mmsys_mt8195_get_match_data(&mmsys->data, clk_name) < 0) {
+			dev_err(dev, "Couldn't get match driver data\n");
+			return -EINVAL;
+		}
 	}
 
 	spin_lock_init(&mmsys->lock);
@@ -494,22 +534,10 @@ static const struct of_device_id of_match_mtk_mmsys[] = {
 		.compatible = "mediatek,mt8192-mmsys",
 		.data = &mt8192_mmsys_driver_data,
 	},
-	{
-		.compatible = "mediatek,mt8195-vppsys0",
-		.data = &mt8195_vppsys0_driver_data,
-	},
-	{
-		.compatible = "mediatek,mt8195-vppsys1",
-		.data = &mt8195_vppsys1_driver_data,
-	},
-	{
-		.compatible = "mediatek,mt8195-vdosys0",
-		.data = &mt8195_vdosys0_driver_data,
-	},
-	{
-		.compatible = "mediatek,mt8195-vdosys1",
-		.data = &mt8195_vdosys1_driver_data,
-	},
+	{	.compatible = "mediatek,mt8195-vppsys0" },
+	{	.compatible = "mediatek,mt8195-vppsys1" },
+	{	.compatible = "mediatek,mt8195-vdosys0" },
+	{	.compatible = "mediatek,mt8195-vdosys1" },
 	{
 		.compatible = "mediatek,mt8365-mmsys",
 		.data = &mt8365_mmsys_driver_data,

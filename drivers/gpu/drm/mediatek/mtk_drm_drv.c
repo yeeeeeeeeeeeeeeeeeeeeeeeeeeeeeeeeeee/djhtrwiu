@@ -287,10 +287,8 @@ static const struct of_device_id mtk_drm_of_ids[] = {
 	  .data = &mt8183_mmsys_driver_data},
 	{ .compatible = "mediatek,mt8192-mmsys",
 	  .data = &mt8192_mmsys_driver_data},
-	{ .compatible = "mediatek,mt8195-vdosys0",
-	  .data = &mt8195_vdosys0_driver_data},
-	{ .compatible = "mediatek,mt8195-vdosys1",
-	  .data = &mt8195_vdosys1_driver_data},
+	{ .compatible = "mediatek,mt8195-vdosys0" },
+	{ .compatible = "mediatek,mt8195-vdosys1" },
 	{ }
 };
 MODULE_DEVICE_TABLE(of, mtk_drm_of_ids);
@@ -749,6 +747,7 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	struct device *dev = &pdev->dev;
 	struct device_node *phandle = dev->parent->of_node;
 	const struct of_device_id *of_id;
+	const char* clk_name;
 	const struct mtk_mmsys_driver_data *drv_data;
 	struct mtk_drm_private *private;
 	struct device_node *node;
@@ -762,6 +761,18 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		return -ENODEV;
 
 	drv_data = of_id->data;
+	if (!drv_data) {
+		of_property_read_string(phandle, "clock-names", &clk_name);
+		if (!clk_name) {
+			dev_err(dev, "Couldn't get match driver data\n");
+			return -EINVAL;
+		}
+		if (clk_name[strlen(clk_name) - 1] == '0')
+			drv_data = &mt8195_vdosys0_driver_data;
+		else if (clk_name[strlen(clk_name) - 1] == '1')
+			drv_data = &mt8195_vdosys1_driver_data;
+	}
+
 	private = devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
 	if (!private)
 		return -ENOMEM;
