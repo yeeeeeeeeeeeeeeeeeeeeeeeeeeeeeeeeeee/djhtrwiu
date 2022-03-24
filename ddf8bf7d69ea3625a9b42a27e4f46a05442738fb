@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89849e07_9c4543c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-03-24T13:53:16Z",
+      "side": 1,
+      "message": "Is the bug_id right?  Is this about CONFIG_WERROR?",
+      "revId": "ddf8bf7d69ea3625a9b42a27e4f46a05442738fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
