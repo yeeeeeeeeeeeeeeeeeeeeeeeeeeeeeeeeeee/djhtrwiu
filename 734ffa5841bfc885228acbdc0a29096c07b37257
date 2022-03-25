@@ -68,6 +68,24 @@
       "message": "It\u0027s in [Linus\u0027s tree](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d380af29b8d7670c445965bd573ab219aff0c4c11) now too. 😊\n\nHaving this is good for debugging the kernel boot up without having to touch the user space apps. Especially those that are running \"update_kernel.sh\" on their dev boxes. That doesn\u0027t mean that we can\u0027t have that `echo 1 \u003e snapshot` done again later in bootup.",
       "revId": "734ffa5841bfc885228acbdc0a29096c07b37257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a82c873_c0b4bc43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-03-25T00:07:46Z",
+      "side": 1,
+      "message": "I may understand your point, but to some extent, that could suggest importing all sorts of user space code into the kernel 😜 Even moreso in Chrome OS, where we have complete control of the OS, and it\u0027s not a sin to touch user space.\n\nAlso, maybe not applicable to this particular command line, but note that kernel command line options have a cost for us:\n\nhttps://source.chromium.org/chromium/chromiumos/platform/crosutils/+/HEAD:build_kernel_image.sh;l\u003d110;drc\u003d15247cd6159acf8692e70c561d8a91899420b366\n\neach one needs to get approved for the signer. That process can take a few weeks. (This would be relevant if we need to collect any field traces for this sort of thing, and not just for developer images.)",
+      "parentUuid": "8b7c84a5_81904691",
+      "revId": "734ffa5841bfc885228acbdc0a29096c07b37257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
