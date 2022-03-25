@@ -86,6 +86,24 @@
       "parentUuid": "8b7c84a5_81904691",
       "revId": "734ffa5841bfc885228acbdc0a29096c07b37257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10344bb3_8218bc86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533087
+      },
+      "writtenOn": "2022-03-25T01:01:45Z",
+      "side": 1,
+      "message": "This isn\u0027t a user space code change being put into the kernel. Note, as I stated above, it\u0027s already in mainline. It\u0027s a way to make sure that the kernel boot up tracing can be saved. You can even add trace_event\u003dprintk to add printk to the log and then save it in case the init process decides to blow away printk buffer (so that you lose it with dmesg). That was the complaint that caused a [blow up between Linus and systemd](https://www.phoronix.com/scan.php?page\u003dnews_item\u0026px\u003dmty1mza).\n\nThis is not a command line option that will ever be sent to users (unless we have an issue with boot up and we need to send it out, which would require a lot of approvals). This is more about quick testing of images that we only want to modify the kernel for.",
+      "parentUuid": "7a82c873_c0b4bc43",
+      "revId": "734ffa5841bfc885228acbdc0a29096c07b37257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
