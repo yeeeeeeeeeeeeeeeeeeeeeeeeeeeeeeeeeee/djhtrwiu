@@ -104,6 +104,24 @@
       "parentUuid": "7a82c873_c0b4bc43",
       "revId": "734ffa5841bfc885228acbdc0a29096c07b37257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecee113_aaff15f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-03-29T17:28:47Z",
+      "side": 1,
+      "message": "I get how one could use it, but IIUC it\u0027s essentially no different to sticking this at the beginning of /sbin/init:\n\n  echo 1 \u003e /sys/kernel/tracing/snapshot\n\nIf I\u0027m understanding right, the only differences are the policy choice of *exactly* where the snapshot happens (technically, ftrace_free_init_mem() happens a few instructions before run_init_process()), and the political control over user space.\n\nThe \"blow up\" is only relevant in a world of non-cooperative kernel/user-space. It\u0027s even mentioned by Linus (\"work around the problems\" [in systemd, which we don\u0027t use]). I\u0027m just reiterating that -- you\u0027re baking policy in the kernel to work around a potential fear of user space.\n\nBut anyway, it doesn\u0027t really matter. It\u0027s a mechanism, and you can use it, and it doesn\u0027t really harm much. You\u0027ve even signed up to maintain it ;)",
+      "parentUuid": "10344bb3_8218bc86",
+      "revId": "734ffa5841bfc885228acbdc0a29096c07b37257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
