@@ -16,6 +16,24 @@
       "message": "I think it should be a FIXUP to this CL instead:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3139420",
       "revId": "79e26709b8f281e8bc06f821392bfd3602684e6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18feec85_dd2c0bb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000337
+      },
+      "writtenOn": "2022-03-29T11:35:11Z",
+      "side": 1,
+      "message": "Ack. Fixed. Thanks for catching this!",
+      "parentUuid": "6953305d_2131ee80",
+      "revId": "79e26709b8f281e8bc06f821392bfd3602684e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
