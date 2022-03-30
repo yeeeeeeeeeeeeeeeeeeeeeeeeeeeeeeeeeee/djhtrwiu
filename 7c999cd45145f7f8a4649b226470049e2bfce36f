@@ -34,6 +34,24 @@
       "parentUuid": "ebc58e13_710e623c",
       "revId": "7c999cd45145f7f8a4649b226470049e2bfce36f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27986dd5_92635c83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416787
+      },
+      "writtenOn": "2022-03-30T03:21:05Z",
+      "side": 1,
+      "message": "Sure, if the final discussion decides to revet the original CL, I will abandon this CL.",
+      "parentUuid": "ab468251_8eabb07d",
+      "revId": "7c999cd45145f7f8a4649b226470049e2bfce36f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
