@@ -1970,8 +1970,10 @@
 		mdp3_rdma0: mdp3_rdma0@1b003000 {
 			compatible = "mediatek,mt8186-mdp3",
 				     "mediatek,mt8186-mdp3-rdma0";
+/*
 			#address-cells = <2>;
 			#size-cells = <2>;
+*/
 			mediatek,scp = <&scp>;
 			mediatek,mdp3-id = <0>;
 			mdp3-comps = "mediatek,mt8186-mdp3-path";
