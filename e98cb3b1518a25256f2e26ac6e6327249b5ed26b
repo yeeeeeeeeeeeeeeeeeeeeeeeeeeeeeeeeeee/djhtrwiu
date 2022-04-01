@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6c50b5_d147e2ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1406728
+      },
+      "writtenOn": "2022-04-01T12:39:58Z",
+      "side": 1,
+      "message": "Verified on chromeos-5.10 Nocturne",
+      "revId": "e98cb3b1518a25256f2e26ac6e6327249b5ed26b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
