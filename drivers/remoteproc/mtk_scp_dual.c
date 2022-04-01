@@ -72,8 +72,7 @@ EXPORT_SYMBOL_GPL(scp_put);
 
 static void scp_wdt_handler(struct mtk_scp *scp)
 {
-	dev_err(scp->dev, "SCP core 1 watchdog timeout!");
-
+	dev_err(scp->dev, "SCP watchdog timeout!");
 	rproc_report_crash(scp->rproc, RPROC_WATCHDOG);
 }
 
@@ -948,7 +947,7 @@ static void *mt8195_scp_dual_da_to_va(struct mtk_scp *scp, u64 da, size_t len)
 
 static void mt8195_scp_dual_stop(struct mtk_scp *scp)
 {
-	/* Disable SRAM clock */
+	/* Power off CPU cache */
 	mt8192_power_off_sram(scp->reg_base + MT8195_CPU1_SRAM_PD);
 
 	/* Disable SCP watchdog */

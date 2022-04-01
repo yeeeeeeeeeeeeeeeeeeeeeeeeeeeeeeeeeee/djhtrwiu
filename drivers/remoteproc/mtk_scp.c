@@ -461,11 +461,8 @@ void *scp_mapping_dm_addr(struct mtk_scp *scp, u32 mem_addr)
 EXPORT_SYMBOL_GPL(scp_mapping_dm_addr);
 
 int scp_register_dual_wdt_handler(struct mtk_scp *scp, struct mtk_scp *sub_scp,
-				  void (*wdt_handler)(struct mtk_scp *scp))
+				  void (*wdt_handler)(struct mtk_scp *sub_scp))
 {
-	if (scp->sub_scp != 0 || scp->scp_dual_wdt_timeout != 0)
-		return -EINVAL;
-
 	scp->scp_dual_wdt_timeout = wdt_handler;
 	scp->sub_scp = sub_scp;
 
