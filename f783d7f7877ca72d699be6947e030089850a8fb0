@@ -45,6 +45,30 @@
       },
       "revId": "f783d7f7877ca72d699be6947e030089850a8fb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f40ed5c_ca91692a",
+        "filename": "drivers/media/platform/camx/cam_jpeg/jpeg_hw/jpeg_enc_hw/cam_jenc_v4l2_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1426063
+      },
+      "writtenOn": "2022-04-06T12:31:25Z",
+      "side": 1,
+      "message": "Yes, Thanks!",
+      "parentUuid": "8fabf53a_4abca654",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1212,
+        "endChar": 11
+      },
+      "revId": "f783d7f7877ca72d699be6947e030089850a8fb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
