@@ -24,5 +24,12 @@ void mtk_ethdr_register_vblank_cb(struct device *dev,
 void mtk_ethdr_unregister_vblank_cb(struct device *dev);
 void mtk_ethdr_enable_vblank(struct device *dev);
 void mtk_ethdr_disable_vblank(struct device *dev);
+void mtk_ethdr_connect(struct device *dev, struct device *mmsys_dev,
+		       enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next);
+void mtk_ethdr_disconnect(struct device *dev, struct device *mmsys_dev,
+		       enum mtk_ddp_comp_id cur, enum mtk_ddp_comp_id next);
+void mtk_ethdr_add_comp(struct device *dev, struct mtk_mutex *mutex);
+void mtk_ethdr_remove_comp(struct device *dev, struct mtk_mutex *mutex);
+
 #endif
 

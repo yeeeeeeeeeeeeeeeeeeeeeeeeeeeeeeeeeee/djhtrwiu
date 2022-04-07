@@ -401,6 +401,10 @@ static const struct mtk_ddp_comp_funcs ddp_ovl_adaptor = {
 	.unregister_vblank_cb = mtk_ovl_adaptor_unregister_vblank_cb,
 	.enable_vblank = mtk_ovl_adaptor_enable_vblank,
 	.disable_vblank = mtk_ovl_adaptor_disable_vblank,
+	.connect = mtk_ovl_adaptor_connect,
+	.disconnect = mtk_ovl_adaptor_disconnect,
+	.add = mtk_ovl_adaptor_add_comp,
+	.remove = mtk_ovl_adaptor_remove_comp,
 };
 
 static const char * const mtk_ddp_comp_stem[MTK_DDP_COMP_TYPE_MAX] = {
