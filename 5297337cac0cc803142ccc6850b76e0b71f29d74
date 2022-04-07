@@ -22,6 +22,30 @@
       },
       "revId": "5297337cac0cc803142ccc6850b76e0b71f29d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54046c0a_61e13edb",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1510134
+      },
+      "writtenOn": "2022-04-07T09:16:05Z",
+      "side": 1,
+      "message": "OK. I will revert mutex multi bit control",
+      "parentUuid": "039ace10_9db0db3c",
+      "range": {
+        "startLine": 120,
+        "startChar": 41,
+        "endLine": 120,
+        "endChar": 47
+      },
+      "revId": "5297337cac0cc803142ccc6850b76e0b71f29d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
