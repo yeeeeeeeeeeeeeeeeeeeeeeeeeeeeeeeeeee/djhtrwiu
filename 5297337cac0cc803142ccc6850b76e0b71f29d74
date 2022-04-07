@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039ace10_9db0db3c",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1336458
+      },
+      "writtenOn": "2022-04-07T08:00:25Z",
+      "side": 1,
+      "message": "This is not necessary to be bit definition.",
+      "range": {
+        "startLine": 120,
+        "startChar": 41,
+        "endLine": 120,
+        "endChar": 47
+      },
+      "revId": "5297337cac0cc803142ccc6850b76e0b71f29d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
