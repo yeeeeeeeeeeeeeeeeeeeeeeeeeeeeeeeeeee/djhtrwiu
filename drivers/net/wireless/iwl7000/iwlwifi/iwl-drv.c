@@ -1716,6 +1716,7 @@ static void iwl_req_fw_callback(const struct firmware *ucode_raw, void *context)
 	bool load_module = false;
 	bool usniffer_images = false;
 	bool failure = true;
+	bool freed = false;
 
 #ifdef CPTCFG_IWLWIFI_SUPPORT_DEBUG_OVERRIDES
 	const struct firmware *fw_dbg_config;
@@ -2027,9 +2028,12 @@ static void iwl_req_fw_callback(const struct firmware *ucode_raw, void *context)
  out_unbind:
 	complete(&drv->request_firmware_complete);
 	device_release_driver(drv->trans->dev);
+	freed = true;
  free:
-	if (failure)
+	if (failure && !freed) {
 		iwl_dealloc_ucode(drv);
+		freed = true;
+	}
 
 	if (pieces) {
 		for (i = 0; i < ARRAY_SIZE(pieces->img); i++)
