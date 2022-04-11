@@ -16,6 +16,24 @@
       "message": "... on Quackingstick.",
       "revId": "60f046623350e3e0fd98bd371f676733a000e729",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887ed87a_5d06df30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-04-11T22:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48c3359a_4ddda465",
+      "revId": "60f046623350e3e0fd98bd371f676733a000e729",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
