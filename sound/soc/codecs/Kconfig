@@ -102,6 +102,7 @@ config SND_SOC_ALL_CODECS
 	imply SND_SOC_ICS43432
 	imply SND_SOC_INNO_RK3036
 	imply SND_SOC_ISABELLE
+	imply SND_SOC_IT68051
 	imply SND_SOC_JZ4740_CODEC
 	imply SND_SOC_JZ4725B_CODEC
 	imply SND_SOC_JZ4760_CODEC
@@ -856,6 +857,9 @@ config SND_SOC_INNO_RK3036
 config SND_SOC_ISABELLE
 	tristate
 	depends on I2C
+
+config SND_SOC_IT68051
+	tristate "IT68051 HDMI codec driver"
 
 config SND_SOC_LM49453
 	tristate

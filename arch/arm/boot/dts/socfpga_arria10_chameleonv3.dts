@@ -19,6 +19,30 @@
 			reg = <0xc0050000 0x1010>;
 			interrupts = <0 19 IRQ_TYPE_LEVEL_HIGH>;
 		};
+
+		i2s0: i2s0@c0060000 {
+			compatible = "google,chv3-i2s";
+			reg = <0xc0060000 0x110>;
+			interrupts = <0 20 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
+		i2s1: i2s1@c0060200 {
+			compatible = "google,chv3-i2s";
+			reg = <0xc0060200 0x110>;
+			interrupts = <0 21 IRQ_TYPE_LEVEL_HIGH>;
+		};
+	};
+
+	sound {
+		compatible = "google,chv3-audio";
+		google,audio-cpu0 = <&i2s1>;
+		google,audio-codec0 = <&ssm2603>;
+		google,audio-cpu1 = <&i2s0>;
+		google,audio-codec1 = <&it68051>;
+	};
+
+	it68051: it68051 {
+		compatible = "ite,it68051";
 	};
 };
 
@@ -29,6 +53,11 @@
 
 &i2c0 {
 	status = "okay";
+
+	ssm2603: ssm2603@1a {
+		compatible = "adi,ssm2603";
+		reg = <0x1a>;
+	};
 };
 
 &i2c1 {
