@@ -55,6 +55,7 @@ struct mtk_cpu_dvfs_info {
 	unsigned long opp_freq;
 	const struct mtk_cpufreq_platform_data *soc_data;
 	bool ccifreq_bound;
+	unsigned long opp_max_volt;
 };
 
 static struct platform_device *cpufreq_pdev;
@@ -209,9 +210,6 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 	long freq_hz, old_freq_hz;
 	int vproc, old_vproc, inter_vproc, target_vproc, ret;
 
-	if (info->soc_data->ccifreq_supported && !is_ccifreq_ready(info))
-		return 0;
-
 	inter_vproc = info->intermediate_voltage;
 
 	old_freq_hz = clk_get_rate(cpu_clk);
@@ -225,14 +223,23 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 
 	freq_hz = freq_table[index].frequency * 1000;
 
-	opp = dev_pm_opp_find_freq_ceil(cpu_dev, &freq_hz);
-	if (IS_ERR(opp)) {
-		dev_err(cpu_dev, "cpu%d: failed to find OPP for %ld\n",
-			policy->cpu, freq_hz);
-		return PTR_ERR(opp);
+	if (info->soc_data->ccifreq_supported && !is_ccifreq_ready(info)) {
+		/*
+		 * if cci is supported but is not ready,
+		 * we will use maximum voltage to prevent
+		 * high freqeuncy low voltage crash.
+		 */
+		vproc = info->opp_max_volt;
+	} else {
+		opp = dev_pm_opp_find_freq_ceil(cpu_dev, &freq_hz);
+		if (IS_ERR(opp)) {
+			dev_err(cpu_dev, "cpu%d: failed to find OPP for %ld\n",
+				policy->cpu, freq_hz);
+			return PTR_ERR(opp);
+		}
+		vproc = dev_pm_opp_get_voltage(opp);
+		dev_pm_opp_put(opp);
 	}
-	vproc = dev_pm_opp_get_voltage(opp);
-	dev_pm_opp_put(opp);
 
 	mutex_lock(&info->reg_lock);
 	/*
@@ -491,6 +498,7 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
 			info->opp_cpu, opp_volt);
 		goto out_disable_inter_clock;
 	}
+	info->opp_max_volt = opp_volt;
 
 	info->opp_cpu = cpu;
 	info->opp_nb.notifier_call = mtk_cpufreq_opp_notifier;
