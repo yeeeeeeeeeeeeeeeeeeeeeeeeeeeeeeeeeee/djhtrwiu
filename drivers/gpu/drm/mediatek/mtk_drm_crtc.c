@@ -553,6 +553,16 @@ static void mtk_crtc_ddp_config(struct drm_crtc *crtc,
 		if (!cmdq_handle)
 			mtk_crtc->pending_async_planes = false;
 	}
+
+	if (crtc->state->color_mgmt_changed) {
+		int i;
+
+		for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
+			mtk_ddp_gamma_set(mtk_crtc->ddp_comp[i], crtc->state,
+					  cmdq_handle);
+			mtk_ddp_ctm_set(mtk_crtc->ddp_comp[i], crtc->state);
+	}
+	}
 }
 
 static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
@@ -598,12 +608,25 @@ static void mtk_drm_crtc_update_config(struct mtk_drm_crtc *mtk_crtc,
 	}
 #if IS_REACHABLE(CONFIG_MTK_CMDQ)
 	if (mtk_crtc->cmdq_client.chan) {
+		int ret = 0;
+
 		mbox_flush(mtk_crtc->cmdq_client.chan, 2000);
 		cmdq_handle->cmd_buf_size = 0;
 		cmdq_pkt_clear_event(cmdq_handle, mtk_crtc->cmdq_event);
 		cmdq_pkt_wfe(cmdq_handle, mtk_crtc->cmdq_event, false);
 		mtk_crtc_ddp_config(crtc, cmdq_handle);
-		cmdq_pkt_finalize(cmdq_handle);
+
+		ret = cmdq_pkt_finalize(cmdq_handle);
+		if (ret < 0) {
+			pr_info("%s cmd_buf_size %d %d overflow\n",
+				__func__,
+				cmdq_handle->cmd_buf_size,
+				cmdq_handle->buf_size);
+			mtk_crtc->config_updating = false;
+			mutex_unlock(&mtk_crtc->hw_lock);
+			return;
+		}
+
 		dma_sync_single_for_device(mtk_crtc->cmdq_client.chan->mbox->dev,
 					   cmdq_handle->pa_base,
 					   cmdq_handle->cmd_buf_size,
@@ -790,13 +813,7 @@ static void mtk_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 				      struct drm_atomic_state *state)
 {
 	struct mtk_drm_crtc *mtk_crtc = to_mtk_crtc(crtc);
-	int i;
 
-	if (crtc->state->color_mgmt_changed)
-		for (i = 0; i < mtk_crtc->ddp_comp_nr; i++) {
-			mtk_ddp_gamma_set(mtk_crtc->ddp_comp[i], crtc->state);
-			mtk_ddp_ctm_set(mtk_crtc->ddp_comp[i], crtc->state);
-		}
 	mtk_drm_crtc_update_config(mtk_crtc, !!mtk_crtc->event);
 }
 
@@ -1046,7 +1063,7 @@ int mtk_drm_crtc_create(struct drm_device *drm_dev,
 
 		ret = mtk_drm_cmdq_pkt_create(&mtk_crtc->cmdq_client,
 					      &mtk_crtc->cmdq_handle,
-					      PAGE_SIZE);
+					      2 * PAGE_SIZE);
 		if (ret) {
 			dev_dbg(dev, "mtk_crtc %d failed to create cmdq packet\n",
 				drm_crtc_index(&mtk_crtc->base));
