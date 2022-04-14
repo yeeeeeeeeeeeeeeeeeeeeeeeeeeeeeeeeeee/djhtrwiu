@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56d2947_53797d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-14T23:21:56Z",
+      "side": 1,
+      "message": "OK with you? People are breaking stuff in here, so I\u0027d rather have an enforcing OWNERS file",
+      "revId": "b78f54e6fba8e09b2c6eeee3bac7bea0f4e85d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
