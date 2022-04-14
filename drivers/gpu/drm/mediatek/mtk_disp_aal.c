@@ -65,8 +65,8 @@ void mtk_aal_gamma_set(struct device *dev, struct drm_crtc_state *state, struct 
 {
 	struct mtk_disp_aal *aal = dev_get_drvdata(dev);
 
-	if (aal->data && aal->data->has_gamma)
-		mtk_gamma_set_common(&aal->cmdq_reg, aal->regs, state, cmdq_pkt);
+	if (aal->data && aal->data->has_gamma && state->gamma_lut)
+		mtk_gamma_set_common(&aal->cmdq_reg, aal->regs, state->gamma_lut->data, cmdq_pkt);
 }
 
 void mtk_aal_start(struct device *dev)
