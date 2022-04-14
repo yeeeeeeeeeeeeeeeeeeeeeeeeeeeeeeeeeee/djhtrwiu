@@ -33,6 +33,24 @@
       "message": "It\u0027s OK with me. Anyone else that should be on here? Seems a little weird that it\u0027s basically: \"hey, I got here first so I\u0027m claiming ownership\" but I can\u0027t think of any better way to do it. I guess I\u0027m signing up for extra review work by being here, but that\u0027s fine.",
       "revId": "b78f54e6fba8e09b2c6eeee3bac7bea0f4e85d0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4a5b64_25239cbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-04-14T23:33:58Z",
+      "side": 1,
+      "message": "I was just looking through people who made legitimate review or legitimate contributions in this directory. There aren\u0027t many.\n\n\"Got here first\" is partly what OWNERS is; it\u0027s those who actually know how it\u0027s supposed to work and care about it for the long term. i.e., not people just driving by with a manatee feature.\n\nI could throw in evgreen@, davidriley@, benzh@ perhaps?",
+      "parentUuid": "ea6151e1_add229d0",
+      "revId": "b78f54e6fba8e09b2c6eeee3bac7bea0f4e85d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
