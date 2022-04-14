@@ -17,7 +17,8 @@ mediatek-drm-y := mtk_disp_aal.o \
 		  mtk_dpi.o \
 		  mtk_dsi.o \
 		  mtk_ethdr.o \
-		  mtk_mdp_rdma.o
+		  mtk_mdp_rdma.o \
+		  mtk_drm_debug.o
 
 obj-$(CONFIG_DRM_MEDIATEK) += mediatek-drm.o
 

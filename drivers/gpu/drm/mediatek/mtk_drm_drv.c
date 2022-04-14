@@ -30,6 +30,7 @@
 #include "mtk_drm_ddp_comp.h"
 #include "mtk_drm_drv.h"
 #include "mtk_drm_gem.h"
+#include "mtk_drm_debug.h"
 
 #define DRIVER_NAME "mediatek"
 #define DRIVER_DESC "Mediatek SoC DRM"
@@ -761,6 +762,8 @@ static int mtk_drm_probe(struct platform_device *pdev)
 	if (!of_id)
 		return -ENODEV;
 
+	mtk_drm_dbg("parent node 0x%px drm device id 0x%px\n", phandle, of_id);
+
 	drv_data = of_id->data;
 	private = devm_kzalloc(dev, sizeof(*private), GFP_KERNEL);
 	if (!private)
@@ -868,6 +871,8 @@ static int mtk_drm_probe(struct platform_device *pdev)
 		ret = -ENODEV;
 		goto err_node;
 	}
+
+	mtk_drm_dbg_init(pdev);
 
 	pm_runtime_enable(dev);
 
