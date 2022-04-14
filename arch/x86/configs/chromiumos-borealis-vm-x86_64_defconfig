@@ -374,6 +374,7 @@ CONFIG_NLS_UTF8=y
 CONFIG_KEYS=y
 CONFIG_SECURITY=y
 CONFIG_SECURITY_PATH=y
+# CONFIG_SECURITY_CHROMIUMOS_READONLY_PROC_SELF_MEM is not set
 # CONFIG_INTEGRITY is not set
 CONFIG_LSM="lockdown,yama,loadpin,safesetid,integrity,chromiumos,selinux,bpf"
 CONFIG_CRYPTO_LRW=y
