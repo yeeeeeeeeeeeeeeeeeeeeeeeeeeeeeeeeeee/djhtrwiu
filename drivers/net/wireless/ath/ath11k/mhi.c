@@ -320,9 +320,14 @@ static void ath11k_mhi_op_status_cb(struct mhi_controller *mhi_cntrl,
 
 	switch (cb) {
 	case MHI_CB_SYS_ERROR:
-		ath11k_warn(ab, "firmware crashed: MHI_CB_SYS_ERROR\n");
+		ath11k_warn(ab, "-------------firmware crashed: MHI_CB_SYS_ERROR, caching sram dump ...---------\n");
+		ath11k_core_cache_sram_dump(ab);
+		ath11k_warn(ab, "---------------------------------sram dump done--------------------------------\n");
 		break;
 	case MHI_CB_EE_RDDM:
+		ath11k_warn(ab, "-----------------------------RDDM, caching sram dump-----------------------------\n");
+		ath11k_core_cache_sram_dump(ab);
+		ath11k_warn(ab, "---------------------------------sram dump done--------------------------------\n");
 		if (!(test_bit(ATH11K_FLAG_UNREGISTERING, &ab->dev_flags)))
 			queue_work(ab->workqueue_aux, &ab->reset_work);
 		break;
