@@ -27,7 +27,7 @@ static int intel_pxp_tee_io_message(struct intel_pxp *pxp,
 	struct drm_i915_private *i915 = pxp_to_gt(pxp)->i915;
 	struct i915_pxp_component *pxp_component = pxp->pxp_component;
 	int ret = 0;
-
+	u8 vtag = 1;
 	mutex_lock(&pxp->tee_mutex);
 
 	/*
@@ -38,17 +38,26 @@ static int intel_pxp_tee_io_message(struct intel_pxp *pxp,
 		ret = -ENODEV;
 		goto unlock;
 	}
+    if (msg_out != NULL) {
+	   if (memcpy(&vtag, msg_out, sizeof(vtag)) == NULL) {
+		drm_dbg(&i915->drm, "Failed to copy_from_user vtag for TEE message - msg_out\n");
+	   }
+          }
+	  else {
+		  drm_dbg(&i915->drm, "msg_out is a null ptr\n");
+	  }
 
+	drm_dbg(&i915->drm, "vtag = %d for TEE message\n", vtag);
 	if (pxp->last_tee_msg_interrupted) {
 		/* read and drop data from the previous iteration */
-		ret = pxp_component->ops->recv(pxp_component->tee_dev, msg_out, msg_out_max_size, 1);
+		ret = pxp_component->ops->recv(pxp_component->tee_dev, msg_out, msg_out_max_size, vtag);
 		if (ret == -EINTR)
 			goto unlock;
 
 		pxp->last_tee_msg_interrupted = false;
 	}
 
-	ret = pxp_component->ops->send(pxp_component->tee_dev, msg_in, msg_in_size, 1);
+	ret = pxp_component->ops->send(pxp_component->tee_dev, msg_in, msg_in_size, vtag);
 	if (ret) {
 		/* flag on next msg to drop interrupted msg */
 		if (ret == -EINTR)
@@ -58,7 +67,7 @@ static int intel_pxp_tee_io_message(struct intel_pxp *pxp,
 		goto unlock;
 	}
 
-	ret = pxp_component->ops->recv(pxp_component->tee_dev, msg_out, msg_out_max_size, 1);
+	ret = pxp_component->ops->recv(pxp_component->tee_dev, msg_out, msg_out_max_size, vtag);
 	if (ret < 0) {
 		/* flag on next msg to drop interrupted msg */
 		if (ret == -EINTR)
@@ -219,6 +228,10 @@ int intel_pxp_tee_ioctl_io_message(struct intel_pxp *pxp,
 		drm_dbg(&i915->drm, "Failed to copy_from_user for TEE message\n");
 		ret = -EFAULT;
 		goto end;
+	}
+
+	if (copy_from_user(msg_out, u64_to_user_ptr(params->msg_out), params->msg_out_buf_size)) {
+		drm_dbg(&i915->drm, "Failed to copy_from_user for TEE message, vtag is sent in params->msg_out by UMD\n");
 	}
 
 	ret = intel_pxp_tee_io_message(pxp,
