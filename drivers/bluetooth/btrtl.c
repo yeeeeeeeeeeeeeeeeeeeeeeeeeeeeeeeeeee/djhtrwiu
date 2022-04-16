@@ -733,11 +733,6 @@ void btrtl_set_quirks(struct hci_dev *hdev, struct btrtl_device_info *btrtl_dev)
 	/* Enable WBS supported for the specific Realtek devices. */
 	switch (btrtl_dev->project_id) {
 	case CHIP_ID_8822C:
-		/* Disallow RTL8822 to remote wakeup, in order to enter
-		 * global suspend and save power.
-		 */
-		set_bit(HCI_QUIRK_DISABLE_REMOTE_WAKE, &hdev->quirks);
-		fallthrough;
 	case CHIP_ID_8852A:
 		set_bit(HCI_QUIRK_VALID_LE_STATES, &hdev->quirks);
 		set_bit(HCI_QUIRK_WIDEBAND_SPEECH_SUPPORTED, &hdev->quirks);
@@ -748,6 +743,18 @@ void btrtl_set_quirks(struct hci_dev *hdev, struct btrtl_device_info *btrtl_dev)
 		rtl_dev_dbg(hdev, "WBS supported not enabled.");
 		break;
 	}
+
+	/* Disallow RTL8822 to remote wakeup, in order to enter
+	 * global suspend and save power.
+	 */
+	if (CHIP_ID_8822C)
+		set_bit(HCI_QUIRK_DISABLE_REMOTE_WAKE, &hdev->quirks);
+
+	/* Forces RTL8852A to enable remote wakeup in order to prevent it from
+	 * resetting itself and took longer to resume from suspend
+	 */
+	if (CHIP_ID_8852A)
+		set_bit(HCI_QUIRK_FORCE_REMOTE_WAKE, &hdev->quirks);
 }
 EXPORT_SYMBOL_GPL(btrtl_set_quirks);
 
