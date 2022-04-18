@@ -13,7 +13,6 @@
 #include <dt-bindings/memory/mt8186-memory-port.h>
 #include <dt-bindings/power/mt8186-power.h>
 #include <dt-bindings/phy/phy.h>
-#include <dt-bindings/reset/ti-syscon.h>
 #include <dt-bindings/thermal/thermal.h>
 
 / {
@@ -677,15 +676,7 @@
 			compatible = "mediatek,mt8186-infracfg_ao", "syscon", "simple-mfd";
 			reg = <0 0x10001000 0 0x1000>;
 			#clock-cells = <1>;
-
-			infracfg_rst: reset-controller {
-				compatible = "ti,syscon-reset";
-				#reset-cells = <1>;
-				ti,reset-bits = <
-					0x120 0 0x124 0 0 0 (ASSERT_SET | DEASSERT_SET | STATUS_NONE)
-					0x130 0 0x134 0 0 0 (ASSERT_SET | DEASSERT_SET | STATUS_NONE)
-				>;
-			};
+			#reset-cells = <2>;
 		};
 
 		pericfg: pericfg@10003000 {
@@ -1159,7 +1150,8 @@
 			interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&infracfg_ao CLK_INFRA_AO_THERM>;
 			clock-names = "lvts_clk";
-			resets = <&infracfg_rst 0>;
+			resets = <&infracfg_ao 0x120 MT8186_INFRA_RST0_THERMAL_CTRL_RST>;
+			reset-names = "ctrl_rst";
 			nvmem-cells = <&lvts_e_data1 &lvts_e_data2>;
 			nvmem-cell-names = "e_data1","e_data2";
 
@@ -1173,7 +1165,7 @@
 			clock-names = "main";
 			nvmem-cells = <&svs_calibration>, <&lvts_e_data1>;
 			nvmem-cell-names = "svs-calibration-data", "t-calibration-data";
-			resets = <&infracfg_rst 1>;
+			resets = <&infracfg_ao 0x130 MT8186_INFRA_RST1_PTP_CTRL>;
 			reset-names = "svs_rst";
 		};
 
