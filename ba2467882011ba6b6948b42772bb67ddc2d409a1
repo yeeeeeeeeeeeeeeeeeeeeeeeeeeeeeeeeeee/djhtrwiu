@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35d17fb_d1eca440",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-04-18T05:34:31Z",
+      "side": 1,
+      "message": "This is not especially useful and will probably be dropped from the series.",
+      "revId": "ba2467882011ba6b6948b42772bb67ddc2d409a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
