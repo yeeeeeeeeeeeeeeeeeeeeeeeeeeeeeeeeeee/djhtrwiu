@@ -6,6 +6,7 @@
 
 #include <linux/bitfield.h>
 #include <linux/debugfs.h>
+#include <linux/firmware.h>
 #include <linux/vmalloc.h>
 
 #include "t7xx_hif_cldma.h"
@@ -414,8 +415,8 @@ static int t7xx_devlink_flash_update(struct devlink *devlink,
 {
 	struct t7xx_devlink *dl = devlink_priv(devlink);
 	const char *component = params->component;
-	const struct firmware *fw = params->fw;
 	char flash_event[T7XX_FB_EVENT_SIZE];
+	const struct firmware *fw = NULL;
 	struct t7xx_port *port;
 	int ret;
 
@@ -432,26 +433,34 @@ static int t7xx_devlink_flash_update(struct devlink *devlink,
 		goto err_out;
 	}
 
-	if (!component || !fw->data) {
+	if (!component) {
 		ret = -EINVAL;
 		goto err_out;
 	}
 
 	set_bit(T7XX_FLASH_STATUS, &dl->status);
+	devlink_flash_update_begin_notify(devlink);
+	ret = request_firmware(&fw, params->file_name, devlink->dev);
+	if (ret) {
+		dev_dbg(port->dev, "requested firmware file not found");
+		return ret;
+	}
+
 	dev_dbg(port->dev, "flash partition name:%s binary size:%zu\n", component, fw->size);
 	ret = t7xx_devlink_fb_flash_partition(component, fw->data, port, fw->size);
 	if (ret) {
 		devlink_flash_update_status_notify(devlink, "flashing failure!",
-						   params->component, 0, 0);
+						   params->component, 1, fw->size);
 		snprintf(flash_event, sizeof(flash_event), "%s for [%s]",
 			 T7XX_UEVENT_FLASHING_FAILURE, params->component);
 	} else {
 		devlink_flash_update_status_notify(devlink, "flashing success!",
-						   params->component, 0, 0);
+						   params->component, 1, fw->size);
 		snprintf(flash_event, sizeof(flash_event), "%s for [%s]",
 			 T7XX_UEVENT_FLASHING_SUCCESS, params->component);
 	}
 
+	devlink_flash_update_end_notify(devlink);
 	t7xx_uevent_send(dl->dev, flash_event);
 
 err_out:
@@ -561,8 +570,7 @@ static struct t7xx_devlink *t7xx_devlink_region_init(struct t7xx_port *port,
 	struct devlink *dl_ctx;
 	int rc, i;
 
-	dl_ctx = devlink_alloc(&devlink_flash_ops, sizeof(struct t7xx_devlink),
-			       &mtk_dev->pdev->dev);
+	dl_ctx = devlink_alloc(&devlink_flash_ops, sizeof(struct t7xx_devlink));
 	if (!dl_ctx) {
 		dev_err(&mtk_dev->pdev->dev, "devlink_alloc failed");
 		return NULL;
@@ -583,6 +591,7 @@ static struct t7xx_devlink *t7xx_devlink_region_init(struct t7xx_port *port,
 	dl->port = port;
 	port->dl = dl;
 
+	devlink_register(dl_ctx, &mtk_dev->pdev->dev);
 	rc = t7xx_devlink_create_region(dl);
 	if (rc) {
 		dev_err(dl->dev, "devlink region creation failed, rc %d", rc);
@@ -590,7 +599,6 @@ static struct t7xx_devlink *t7xx_devlink_region_init(struct t7xx_port *port,
 		return NULL;
 	}
 
-	devlink_register(dl_ctx);
 	return dl;
 }
 
