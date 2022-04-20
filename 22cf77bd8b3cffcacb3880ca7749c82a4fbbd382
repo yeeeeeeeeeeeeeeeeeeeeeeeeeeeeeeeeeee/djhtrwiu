@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37e8a08_574ef344",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-04-20T13:55:30Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nkernel/dma/direct.c\n\nIncoming patch 1:\ndf186b31121e chao.gao@intel.com        2022-04-18  dma-direct: avoid redundant memory sync for swiotlb\n\n\nThis function was moved to a header file, to be inlined, and is now present here:\n\ninclude/linux/dma-direct.h\n\nmoved by this commit:\n\ne0d55dc81fb6 hch@lst.de                2021-04-15  BACKPORT: dma-mapping: inline the fast path dma-direct calls\n\nso did the small flag addition here:\ndiff --git a/include/linux/dma-direct.h b/include/linux/dma-direct.h\nindex 06bff36decc8..7d4b2d04cc12 100644\n--- a/include/linux/dma-direct.h\n+++ b/include/linux/dma-direct.h\n@@ -243,6 +243,7 @@ static inline void dma_direct_unmap_page(struct device *dev, dma_addr_t addr,\n                dma_direct_sync_single_for_cpu(dev, addr, size, dir);\n \n        if (unlikely(is_swiotlb_buffer(dev, phys)))\n-               swiotlb_tbl_unmap_single(dev, phys, size, size, dir, attrs);\n+               swiotlb_tbl_unmap_single(dev, phys, size, size, dir,\n+                                        attrs, DMA_ATTR_SKIP_CPU_SYNC);\n }\n #endif /* _LINUX_DMA_DIRECT_H */\n",
+      "revId": "22cf77bd8b3cffcacb3880ca7749c82a4fbbd382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
