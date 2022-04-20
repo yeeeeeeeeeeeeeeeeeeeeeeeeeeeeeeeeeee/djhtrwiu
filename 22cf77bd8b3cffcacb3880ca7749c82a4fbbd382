@@ -33,6 +33,23 @@
       "message": "This CL required kernel-merge -a, which requires bot mods for pre-merge to work (which is on our radar). So for now merges like this, we do the final steps of pre-merge manually (allowing better engineer scheduling but not saving as much on latency). Interesting how that helpful option has become way more utilized recently.",
       "revId": "22cf77bd8b3cffcacb3880ca7749c82a4fbbd382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb82d68_9f75840e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-04-20T14:13:10Z",
+      "side": 1,
+      "message": "OOOPS.  Ignore the last 2 comments, they were for 5.4.  Looks like I\"m not awake yet, sorry.",
+      "revId": "22cf77bd8b3cffcacb3880ca7749c82a4fbbd382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
