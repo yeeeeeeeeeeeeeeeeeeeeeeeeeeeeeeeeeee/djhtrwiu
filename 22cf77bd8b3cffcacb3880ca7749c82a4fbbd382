@@ -67,6 +67,23 @@
       "message": "comparing with parent one, and then with the incoming patch which I\u0027ve attached here, I think the resolution is correct.\n\nIncoming patch 1:\n68ae52efa132 mwen@igalia.com           2022-04-20  drm/amd/display: don\u0027t ignore alpha property on pre-multiplied mode\n\n\ndiff --git a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c b/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c\nindex 532f6a1145b5..31a13daf4289 100644\n--- a/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c\n+++ b/drivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c\n@@ -2387,14 +2387,18 @@ void dcn10_update_mpcc(struct dc *dc, struct pipe_ctx *pipe_ctx)\n                                \u0026blnd_cfg.black_color);\n        }\n \n-       if (per_pixel_alpha)\n-               blnd_cfg.alpha_mode \u003d MPCC_ALPHA_BLEND_MODE_PER_PIXEL_ALPHA;\n-       else\n-               blnd_cfg.alpha_mode \u003d MPCC_ALPHA_BLEND_MODE_GLOBAL_ALPHA;\n-\n        blnd_cfg.overlap_only \u003d false;\n        blnd_cfg.global_gain \u003d 0xff;\n \n+       if (per_pixel_alpha \u0026\u0026 pipe_ctx-\u003eplane_state-\u003eglobal_alpha) {\n+               blnd_cfg.alpha_mode \u003d MPCC_ALPHA_BLEND_MODE_PER_PIXEL_ALPHA_COMBINED_GLOBAL_GAIN;\n+               blnd_cfg.global_gain \u003d pipe_ctx-\u003eplane_state-\u003eglobal_alpha_value;\n+       } else if (per_pixel_alpha) {\n+               blnd_cfg.alpha_mode \u003d MPCC_ALPHA_BLEND_MODE_PER_PIXEL_ALPHA;\n+       } else {\n+               blnd_cfg.alpha_mode \u003d MPCC_ALPHA_BLEND_MODE_GLOBAL_ALPHA;\n+       }\n+\n        if (pipe_ctx-\u003eplane_state-\u003eglobal_alpha)\n                blnd_cfg.global_alpha \u003d pipe_ctx-\u003eplane_state-\u003eglobal_alpha_value;\n         ",
       "revId": "22cf77bd8b3cffcacb3880ca7749c82a4fbbd382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9117d8_9d40b2d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-04-21T00:15:58Z",
+      "side": 1,
+      "message": "For the record, the resolution comments are as below:\n\ndrivers/gpu/drm/amd/display/dc/dcn10/dcn10_hw_sequencer.c\n(stable) 4546f0414859 drm/amd/display: don\u0027t ignore alpha property on pre-multiplied mode\nconflicts with\n(cros) fd4b9bbbea81 UPSTREAM: drm/amd/display: Refactor visual confirm\nResolution: resolve conflicts to keep both\n\n\n\ndrivers/gpu/drm/amd/display/dc/dcn20/dcn20_hwseq.c\n(stable) 4546f0414859 drm/amd/display: don\u0027t ignore alpha property on pre-multiplied mode\nconflicts with\n(cros) fd4b9bbbea81 UPSTREAM: drm/amd/display: Refactor visual confirm\nResolution: resolve conflicts to keep both\n\nkernel/dma/direct.h\n(stable) a542366303bb dma-direct: avoid redundant memory sync for swiotlb\nConflicts with\n(cros) ddc5c5f2fd81 BACKPORT: UPSTREAM: swiotlb: Update is_swiotlb_buffer to add a struct device argument\n(cros) 29b88afd9e48 BACKPORT: UPSTREAM: swiotlb: remove the alloc_size parameter to swiotlb_tbl_unmap_single\nResolution: resolve conflicts to keep all\n",
+      "revId": "22cf77bd8b3cffcacb3880ca7749c82a4fbbd382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
