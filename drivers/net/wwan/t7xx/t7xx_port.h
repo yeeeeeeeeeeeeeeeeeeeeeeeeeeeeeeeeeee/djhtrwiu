@@ -37,6 +37,8 @@
 
 #define PORT_CH_ID_MASK		GENMASK(7, 0)
 
+#define TTY_IPC_MINOR_BASE                      100
+
 /* Channel ID and Message ID definitions.
  * The channel number consists of peer_id(15:12) , channel_id(11:0)
  * peer_id:
@@ -111,6 +113,9 @@ struct t7xx_port_conf {
 	char			*name;
 	enum wwan_port_type	port_type;
 	bool			is_early_port;
+	int			major;
+	int			minor;
+	int			minor_base;
 };
 
 struct t7xx_port {
@@ -144,6 +149,8 @@ struct t7xx_port {
 	struct dentry		*debugfs_dir;
 #endif
 	struct t7xx_devlink	*dl;
+	bool			chn_crt_stat;
+	struct cdev             *cdev;
 };
 
 struct sk_buff *t7xx_port_alloc_skb(int payload);

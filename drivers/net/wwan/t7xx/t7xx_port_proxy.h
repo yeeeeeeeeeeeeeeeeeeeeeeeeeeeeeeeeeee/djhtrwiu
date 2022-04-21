@@ -45,6 +45,9 @@ struct port_proxy {
 	enum port_cfg_id	cfg_id;
 	struct t7xx_port	*early_ports[CLDMA_NUM][MTK_QUEUES];
 	struct t7xx_port	*ports;
+	//struct t7xx_port_conf	*ports_conf;
+	unsigned int			major;
+	unsigned int			minor_base;
 };
 
 struct ccci_header {
@@ -95,6 +98,7 @@ struct ctrl_msg_header {
 extern struct port_ops wwan_sub_port_ops;
 extern struct port_ops ctl_port_ops;
 extern struct port_ops devlink_port_ops;
+extern struct port_ops char_port_ops;
 
 #ifdef CONFIG_WWAN_DEBUGFS
 extern struct dentry *wwan_get_debugfs_dir(struct device *parent);
@@ -111,5 +115,13 @@ int t7xx_port_proxy_chl_enable_disable(struct port_proxy *port_prox, unsigned in
 void t7xx_port_proxy_ee_disable_wwan(struct port_proxy *port_prox);
 struct t7xx_port *t7xx_port_proxy_get_port_by_name(struct port_proxy *port_prox, char *port_name);
 void t7xx_port_proxy_set_cfg(struct t7xx_modem *md, enum port_cfg_id cfg_id);
+
+/* For Char port ONLY */
+struct t7xx_port *port_proxy_get_port(int major, int minor);
+struct t7xx_port *port_get_by_minor(int minor);
+int t7xx_port_register_device(const char *name, int major, int minor);
+void t7xx_port_unregister_device(int major, int minor);
+int t7xx_cldma_write_room(struct cldma_ctrl *md_ctrl, unsigned char qno);
+int t7xx_port_write_room_to_md(struct t7xx_port *port);
 
 #endif /* __T7XX_PORT_PROXY_H__ */

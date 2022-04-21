@@ -43,6 +43,14 @@
 
 #define INVALID_SEQ_NUM			GENMASK(15, 0)
 
+#define PORT_NOTIFY_PROTOCOL                    NETLINK_USERSOCK
+#define CCCI_NET_MINOR_BASE 200
+#define CCCI_TTY_MINOR_BASE 250
+#define DEVICE_NAME                             "MTK_WWAN_M80"
+#define MAX_TX_BUDGET 16
+static struct port_proxy *global_port_prox;
+static struct class *dev_class;
+
 #define for_each_proxy_port(i, p, proxy)	\
 	for (i = 0, (p) = &(proxy)->ports[i];	\
 	     i < (proxy)->port_number;		\
@@ -91,6 +99,17 @@ static struct t7xx_port_conf t7xx_md_port_conf[] = {
 		.name = "mdlog",
 	}, {
 #endif
+		.tx_ch = PORT_SAP_ADB_TX,
+		.rx_ch = PORT_SAP_ADB_RX,
+		.txq_index = 3,
+		.rxq_index = 3,
+		.txq_exp_index = 0,
+		.rxq_exp_index = 0,
+		.path_id = CLDMA_ID_AP,
+		.ops = &char_port_ops,
+		.minor = 9,
+		.name = "ccci_sap_adb",
+	}, {
 		.tx_ch = PORT_CH_CONTROL_TX,
 		.rx_ch = PORT_CH_CONTROL_RX,
 		.txq_index = Q_IDX_CTRL,
@@ -517,6 +536,8 @@ static void t7xx_proxy_init_all_ports(struct t7xx_modem *md)
 		port->dev = &md->t7xx_dev->pdev->dev;
 		spin_lock_init(&port->port_update_lock);
 		port->chan_enable = false;
+		port_conf->major = port_prox->major;
+		port_conf->minor_base = port_prox->minor_base;
 
 		if (port_conf->ops->init)
 			port_conf->ops->init(port);
@@ -568,14 +589,92 @@ void t7xx_port_proxy_set_cfg(struct t7xx_modem *md, enum port_cfg_id cfg_id)
 	t7xx_proxy_init_all_ports(md);
 }
 
+int t7xx_port_register_device(const char *name, int major, int minor)
+{
+	struct device *dev;
+
+	dev = device_create(dev_class, NULL, MKDEV(major, minor), NULL, "%s", name);
+
+	return PTR_ERR_OR_ZERO(dev);
+}
+
+void t7xx_port_unregister_device(int major, int minor)
+{
+	device_destroy(dev_class, MKDEV(major, minor));
+}
+
+int t7xx_cldma_write_room(struct cldma_ctrl *md_ctrl, unsigned char qno)
+{
+	struct cldma_queue *queue = &md_ctrl->txq[qno];
+
+	if (!queue)
+		return -EINVAL;
+
+	if (queue->budget >= MAX_TX_BUDGET)
+		return queue->budget;
+
+	return 0;
+}
+
+int t7xx_port_write_room_to_md(struct t7xx_port *port)
+{
+	enum cldma_id path_id = port->port_conf->path_id;
+	struct cldma_ctrl *md_ctrl;
+
+	md_ctrl = port->t7xx_dev->md->md_ctrl[path_id];
+	return t7xx_cldma_write_room(md_ctrl, t7xx_port_get_queue_no(port));
+}
+
+static struct t7xx_port *proxy_get_port_by_minor(int minor)
+{
+	struct t7xx_port *port;
+	struct t7xx_port_conf *port_conf;
+	int i;
+
+	for_each_proxy_port(i, port, global_port_prox) {
+		port_conf = port->port_conf;
+		if (port_conf->minor == minor)
+			return port;
+	}
+
+	return NULL;
+}
+
+struct t7xx_port *port_proxy_get_port(int major, int minor)
+{
+	if (global_port_prox && global_port_prox->major == major)
+		return proxy_get_port_by_minor(minor);
+
+	return NULL;
+}
+
+struct t7xx_port *port_get_by_minor(int minor)
+{
+	return proxy_get_port_by_minor(minor);
+}
+
 static int t7xx_proxy_alloc(struct t7xx_modem *md)
 {
 	struct device *dev = &md->t7xx_dev->pdev->dev;
 	struct port_proxy *port_prox;
+	dev_t devt = 0;
+	int ret;
 
 	port_prox = devm_kzalloc(dev, sizeof(*port_prox), GFP_KERNEL);
 	if (!port_prox)
 		return -ENOMEM;
+
+	if (port_prox->major) {
+		devt = MKDEV(port_prox->major, port_prox->minor_base);
+		register_chrdev_region(devt, TTY_IPC_MINOR_BASE, DEVICE_NAME);
+	} else {
+		ret = alloc_chrdev_region(&devt,
+					  port_prox->minor_base, TTY_IPC_MINOR_BASE, DEVICE_NAME);
+		if (ret)
+			return ret;
+
+		port_prox->major = MAJOR(devt);
+	}
 
 	md->port_prox = port_prox;
 	port_prox->dev = dev;
@@ -598,12 +697,18 @@ int t7xx_port_proxy_init(struct t7xx_modem *md)
 {
 	int ret;
 
+	dev_class = class_create(THIS_MODULE, "ccci_node");
+	if (IS_ERR(dev_class))
+		return PTR_ERR(dev_class);
+
 	ret = t7xx_proxy_alloc(md);
 	if (ret)
 		return ret;
 
 	t7xx_cldma_set_recv_skb(md->md_ctrl[CLDMA_ID_AP], t7xx_port_proxy_recv_skb);
 	t7xx_cldma_set_recv_skb(md->md_ctrl[CLDMA_ID_MD], t7xx_port_proxy_recv_skb);
+
+	global_port_prox = md->port_prox;
 	return 0;
 }
 
@@ -618,6 +723,11 @@ void t7xx_port_proxy_uninit(struct port_proxy *port_prox)
 		if (port_conf->ops->uninit)
 			port_conf->ops->uninit(port);
 	}
+
+	unregister_chrdev_region(MKDEV(port_prox->major, port_prox->minor_base),
+				 TTY_IPC_MINOR_BASE);
+
+	class_destroy(dev_class);
 }
 
 int t7xx_port_proxy_chl_enable_disable(struct port_proxy *port_prox, unsigned int ch_id,
