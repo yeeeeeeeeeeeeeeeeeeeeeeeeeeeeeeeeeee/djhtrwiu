@@ -582,7 +582,8 @@ static int dp_hpd_plug_handle(struct dp_display_private *dp, u32 data)
 	 * add fail safe mode outside event_mutex scope
 	 * to avoid potiential circular lock with drm thread
 	 */
-	dp_panel_add_fail_safe_mode(dp->dp_display.connector);
+	if (!dp->dp_display.is_edp)
+		dp_panel_add_fail_safe_mode(dp->dp_display.connector);
 
 	/* uevent will complete connection part */
 	return 0;
