@@ -1588,6 +1588,9 @@ static int svs_start(struct svs_platform *svsp)
 
 	svs_mon_mode(svsp);
 
+	reset_control_assert(svsp->rst);
+	reset_control_deassert(svsp->rst);
+
 	return 0;
 }
 

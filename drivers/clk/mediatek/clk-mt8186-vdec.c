@@ -63,9 +63,16 @@ static const struct mtk_gate vdec_clks[] = {
 	GATE_VDEC3(CLK_VDEC_LARB1_CKEN, "vdec_larb1_cken", "top_vdec", 0),
 };
 
+static struct mtk_clk_rst_desc test_rst_desc = {
+	.version = MTK_RST_SIMPLE,
+	.rst_set_nr = 1,
+	.reg_ofs = 0x0,
+};
+
 static const struct mtk_clk_desc vdec_desc = {
 	.clks = vdec_clks,
 	.num_clks = ARRAY_SIZE(vdec_clks),
+	.rst_desc = &test_rst_desc,
 };
 
 static const struct of_device_id of_match_clk_mt8186_vdec[] = {

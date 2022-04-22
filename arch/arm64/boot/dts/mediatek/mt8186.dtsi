@@ -1165,7 +1165,7 @@
 			clock-names = "main";
 			nvmem-cells = <&svs_calibration>, <&lvts_e_data1>;
 			nvmem-cell-names = "svs-calibration-data", "t-calibration-data";
-			resets = <&infracfg_ao 0x130 MT8186_INFRA_RST1_PTP_CTRL>;
+			resets = <&vdecsys 35>;
 			reset-names = "svs_rst";
 		};
 
@@ -1800,6 +1800,7 @@
 			compatible = "mediatek,mt8186-vdecsys";
 			reg = <0 0x1602f000 0 0x1000>;
 			#clock-cells = <1>;
+			#reset-cells = <1>;
 		};
 
 		vencsys: clock-controller@17000000 {

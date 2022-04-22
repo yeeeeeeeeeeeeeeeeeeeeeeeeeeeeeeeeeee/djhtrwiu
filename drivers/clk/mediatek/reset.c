@@ -21,11 +21,18 @@ static int mtk_reset_update(struct reset_controller_dev *rcdev,
 			    unsigned long id, bool deassert)
 {
 	struct mtk_clk_rst_data *data = to_mtk_clk_rst_data(rcdev);
+
+	pr_err("Rex(simple): ofs(0x%x), bit(%d)",
+		data->desc->reg_ofs + ((id / 32) << 2),
+		id % 32);
+
+	return 0;
+	/*
 	unsigned int val = deassert ? 0 : ~0;
 
 	return regmap_update_bits(data->regmap,
 				  data->desc->reg_ofs + ((id / 32) << 2),
-				  BIT(id % 32), val);
+				  BIT(id % 32), val);*/
 }
 
 static int mtk_reset_assert(struct reset_controller_dev *rcdev,
@@ -57,9 +64,14 @@ static int mtk_reset_update_set_clr(struct reset_controller_dev *rcdev,
 	struct mtk_clk_rst_data *data = to_mtk_clk_rst_data(rcdev);
 	unsigned int deassert_ofs = deassert ? 0x4 : 0;
 
-	return regmap_write(data->regmap,
+	pr_err("Rex(set_clr): ofs(0x%x), bit(%d)",
+		data->desc->reg_ofs + ((id / 32) << 4) + deassert_ofs,
+		id % 32);
+
+	return 0;
+	/*return regmap_write(data->regmap,
 			    data->desc->reg_ofs + ((id / 32) << 4) + deassert_ofs,
-			    BIT(id % 32));
+			    BIT(id % 32));*/
 }
 
 static int mtk_reset_assert_set_clr(struct reset_controller_dev *rcdev,
