@@ -9,6 +9,13 @@
 #include <dt-bindings/input/gpio-keys.h>
 
 / {
+	dmic_codec: dmic-codec {
+		compatible = "dmic-codec";
+		num-channels = <2>;
+		wakeup-delay-ms = <50>;
+		status = "okay";
+	};
+
 	gpio_keys: gpio-keys {
 		compatible = "gpio-keys";
 		pinctrl-names = "default";
@@ -24,6 +31,19 @@
 			wakeup-source;
 		};
 	};
+
+	rt1019p: rt1019p {
+		compatible = "realtek,rt1019p";
+		pinctrl-names = "default";
+		pinctrl-0 = <&rt1019p_pins_default>;
+		sdb-gpios = <&pio 150 GPIO_ACTIVE_HIGH>;
+		#sound-dai-cells = <0>;
+		status = "okay";
+	};
+};
+
+&btsco {
+	status = "okay";
 };
 
 &disp_dpi {
@@ -133,6 +153,19 @@
 	};
 };
 
+&i2c5 {
+	rt5682s: rt5682s@1a {
+		compatible = "realtek,rt5682s";
+		reg = <0x1a>;
+		interrupt-parent = <&pio>;
+		interrupts = <17 IRQ_TYPE_EDGE_BOTH>;
+		realtek,jd-src = <1>;
+		AVDD-supply = <&mt6366_vio18_reg>;
+		MICVDD-supply = <&pp3300_z2>;
+		#sound-dai-cells = <0>;
+	};
+};
+
 &mt6366_vcn33_bt_reg {
         /* ps8640 3.3V power supply */
         regulator-max-microvolt = <3300000>;
@@ -146,5 +179,19 @@
 			/* External pull-up. */
 			bias-disable;
 		};
+	};
+};
+
+&sound {
+	compatible = "mediatek,mt8186_mt6366_rt1019_rt5682s_sound";
+	status = "okay";
+
+	playback-codecs {
+		sound-dai = <&it6505dptx>,
+			    <&rt1019p>;
+	};
+
+	headset-codec {
+		sound-dai = <&rt5682s>;
 	};
 };

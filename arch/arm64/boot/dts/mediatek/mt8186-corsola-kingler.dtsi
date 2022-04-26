@@ -6,6 +6,26 @@
 /dts-v1/;
 #include "mt8186-corsola.dtsi"
 
+/ {
+	dmic_codec: dmic-codec {
+		compatible = "dmic-codec";
+		num-channels = <2>;
+		wakeup-delay-ms = <50>;
+		status = "okay";
+	};
+
+	max98357a: max98357a {
+		compatible = "maxim,max98357a";
+		sdmode-gpios = <&pio 150 0>;
+		status = "okay";
+		#sound-dai-cells = <0>;
+	};
+};
+
+&btsco {
+	status = "okay";
+};
+
 &cros_ec {
 	typec {
 		compatible = "google,cros-ec-typec";
@@ -174,6 +194,7 @@
 		anx,tx-rx-to-two-ports;
 		#address-cells = <1>;
 		#size-cells = <0>;
+		#sound-dai-cells = <0>;
 
 		ports {
 			#address-cells = <1>;
@@ -213,6 +234,37 @@
 	};
 };
 
+&i2c5 {
+	da7219: da7219@1a {
+		pinctrl-names = "default";
+		pinctrl-0 = <&da7219_pins>;
+		compatible = "dlg,da7219";
+		reg = <0x1a>;
+		interrupt-parent = <&pio>;
+		interrupts = <17 IRQ_TYPE_LEVEL_LOW 17 0>;
+		dlg,micbias-lvl = <2600>;
+		dlg,mic-amp-in-sel = "diff";
+		VDD-supply = <&pp1800_alw>;
+		VDDMIC-supply = <&pp3300_alw>;
+		VDDIO-supply = <&pp1800_alw>;
+		#sound-dai-cells = <0>;
+
+		da7219_aad {
+			dlg,adc-1bit-rpt = <1>;
+			dlg,btn-avg = <4>;
+			dlg,btn-cfg = <50>;
+			dlg,mic-det-thr = <500>;
+			dlg,jack-ins-deb = <20>;
+			dlg,jack-det-rate = "32ms_64ms";
+			dlg,jack-rem-deb = <1>;
+			dlg,a-d-btn-thr = <0xa>;
+			dlg,d-b-btn-thr = <0x16>;
+			dlg,b-c-btn-thr = <0x21>;
+			dlg,c-mic-btn-thr = <0x3E>;
+		};
+	};
+};
+
 &i2c_tunnel {
 	google,remote-bus = <5>;
 };
@@ -231,5 +283,19 @@
 			input-enable;
 			bias-pull-up;
 		};
+	};
+};
+
+&sound {
+	compatible = "mediatek,mt8186_mt6366_da7219_max98357_sound";
+	status = "okay";
+
+	playback-codecs {
+		sound-dai = <&anx_bridge_dp>,
+			    <&max98357a>;
+	};
+
+	headset-codec {
+		sound-dai = <&da7219>;
 	};
 };
