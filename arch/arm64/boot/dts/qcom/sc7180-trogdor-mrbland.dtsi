@@ -127,6 +127,11 @@ ap_h1_spi: &spi0 {};
 	};
 };
 
+&keyboard_controller {
+	/delete-property/keypad,num-rows;
+	/delete-property/keypad,num-columns;
+};
+
 &pp1800_uf_cam {
 	status = "okay";
 };
