@@ -1903,6 +1903,7 @@
 		wifi: wifi@17a10040 {
 			compatible = "qcom,wcn6750-wifi";
 			reg = <0 0x17a10040 0 0x0>;
+			reg-names = "msi_addr";
 			iommus = <&apps_smmu 0x1c00 0x1>;
 			interrupts = <GIC_SPI 768 IRQ_TYPE_EDGE_RISING>,
 				     <GIC_SPI 769 IRQ_TYPE_EDGE_RISING>,
