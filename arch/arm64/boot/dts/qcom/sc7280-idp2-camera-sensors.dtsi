@@ -24,8 +24,8 @@
 		regulator-names = "cam_vio", "cam_vana", "cam_vaf", "cam_vdig",
 			"cam_bob";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <1800000 2800000 2960000 1104000 3296000>;
-		rgltr-max-voltage = <1874000 2808000 3000000 1200000 3960000>;
+		rgltr-min-voltage = <1800000 1504000 2960000 1104000 3296000>;
+		rgltr-max-voltage = <1874000 3400000 3000000 1200000 3960000>;
 		rgltr-load-current = <50000 68000 103000 805000 2000000>;
 
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
@@ -61,8 +61,8 @@
 		regulator-names = "cam_vio", "cam_vana", "cam_vaf", "cam_vdig",
 			"cam_bob";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <1800000 2800000 2800000 1600000 3296000>;
-		rgltr-max-voltage = <1800000 2900000 3000000 1600000 3960000>;
+		rgltr-min-voltage = <1504000 1504000 1504000  528000 3296000>;
+		rgltr-max-voltage = <3400000 3400000 3400000 1504000 3960000>;
 		rgltr-load-current = <10000 52000 103000 140000 2000000>;
 
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
@@ -98,8 +98,8 @@
 		regulator-names = "cam_vio", "cam_vana", "cam_vaf", "cam_vdig",
 			"cam_bob";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <1800000 2800000 2960000 1104000 3296000>;
-		rgltr-max-voltage = <1874000 2808000 3000000 1200000 3960000>;
+		rgltr-min-voltage = <1504000 1504000 1504000  528000 3296000>;
+		rgltr-max-voltage = <3400000 3400000 3400000 1504000 3960000>;
 		rgltr-load-current = <50000 68000 103000 805000 2000000>;
 
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
@@ -145,8 +145,8 @@
 		regulator-names = "cam_vio", "cam_vana", "cam_vaf",
 			"cam_vdig", "cam_bob";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <1800000 2800000 2960000 1104000 3296000>;
-		rgltr-max-voltage = <1874000 2808000 3000000 1200000 3960000>;
+		rgltr-min-voltage = <1504000 1504000 1504000  528000 3296000>;
+		rgltr-max-voltage = <3400000 3400000 3400000 1504000 3960000>;
 		rgltr-load-current = <50000 68000 103000 805000 2000000>;
 
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
@@ -193,8 +193,8 @@
 		regulator-names = "cam_vio", "cam_vana", "cam_vaf", "cam_vdig",
 			"cam_bob";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <1800000 2800000 2800000 1600000 3296000>;
-		rgltr-max-voltage = <1800000 2900000 3000000 1600000 3960000>;
+		rgltr-min-voltage = <1504000 1504000 1504000  528000 3296000>;
+		rgltr-max-voltage = <3400000 3400000 3400000 1504000 3960000>;
 		rgltr-load-current = <10000 52000 103000 140000 2000000>;
 
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
@@ -241,8 +241,8 @@
 		regulator-names = "cam_vio", "cam_vana", "cam_vaf", "cam_vdig",
 			"cam_bob";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <1800000 2800000 2960000 1104000 3296000>;
-		rgltr-max-voltage = <1874000 2808000 3000000 1200000 3960000>;
+		rgltr-min-voltage = <1504000 1504000 1504000  528000 3296000>;
+		rgltr-max-voltage = <3400000 3400000 3400000 1504000 3960000>;
 		rgltr-load-current = <50000 68000 103000 805000 2000000>;
 
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
@@ -288,8 +288,8 @@
 		regulator-names = "cam_vio", "cam_vana", "cam_vdig",
 			"cam_bob";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <1800000 2800000 1056000 3296000>;
-		rgltr-max-voltage = <1800000 2900000 1150000 3960000>;
+		rgltr-min-voltage = <1504000 1504000  528000 3296000>;
+		rgltr-max-voltage = <3400000 3400000 1504000 3960000>;
 		rgltr-load-current = <5000 35000 301000 2000000>;
 
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
@@ -332,8 +332,8 @@
 		cam_vdig-supply = <&pm8008_l2>;
 		regulator-names = "cam_vio", "cam_vana", "cam_vdig";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <1800000 2800000 1056000>;
-		rgltr-max-voltage = <1800000 2900000 1150000>;
+		rgltr-min-voltage = <1504000 1504000  528000>;
+		rgltr-max-voltage = <3400000 3400000 1504000>;
 		rgltr-load-current = <3000 52000 257000>;
 
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;

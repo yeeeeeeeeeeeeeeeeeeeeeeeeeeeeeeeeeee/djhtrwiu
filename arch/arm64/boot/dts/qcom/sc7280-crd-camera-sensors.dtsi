@@ -10,8 +10,8 @@
 		cam_bob-supply = <&vreg_bob>;
 		regulator-names = "cam_vdig", "cam_vana", "cam_bob";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2800000 1800000 3296000>;
-		rgltr-max-voltage = <2900000 1800000 3960000>;
+		rgltr-min-voltage = <2800000 1504000 3296000>;
+		rgltr-max-voltage = <2900000 3400000 3960000>;
 		rgltr-load-current = <20000 103000 2000000>;
 
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
@@ -47,8 +47,8 @@
 		cam_bob-supply = <&vreg_bob>;
 		regulator-names = "cam_vdig", "cam_vana", "cam_bob";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2800000 1800000 3296000>;
-		rgltr-max-voltage = <2900000 1800000 3960000>;
+		rgltr-min-voltage = <2800000 1504000 3296000>;
+		rgltr-max-voltage = <2900000 3400000 3960000>;
 		rgltr-load-current = <20000 103000 2000000>;
 
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
@@ -84,8 +84,8 @@
 		cam_bob-supply = <&vreg_bob>;
 		regulator-names = "cam_vdig", "cam_vana", "cam_bob";
 		rgltr-cntrl-support;
-		rgltr-min-voltage = <2800000 1800000 3296000>;
-		rgltr-max-voltage = <2900000 1800000 3960000>;
+		rgltr-min-voltage = <2800000 1504000 3296000>;
+		rgltr-max-voltage = <2900000 3400000 3960000>;
 		rgltr-load-current = <20000 103000 2000000>;
 
 		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
