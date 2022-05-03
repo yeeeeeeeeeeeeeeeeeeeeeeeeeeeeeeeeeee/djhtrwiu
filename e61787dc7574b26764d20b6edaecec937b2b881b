@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fcf4c8c_476be552",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8186_mali_kbase_runtime_pm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-05-03T10:30:55Z",
+      "side": 1,
+      "message": "This is rebased and requires a re-review.",
+      "revId": "e61787dc7574b26764d20b6edaecec937b2b881b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
