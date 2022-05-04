@@ -5,6 +5,8 @@
  * Copyright 2020 Google LLC.
  */
 
+#include <dt-bindings/input/cros-ec-keyboard.h>
+
 #include "sc7180.dtsi"
 
 ap_ec_spi: &spi6 {};
@@ -86,6 +88,20 @@ ap_h1_spi: &spi0 {};
 };
 
 &cros_ec {
+	keyboard-controller {
+		compatible = "google,cros-ec-keyb-switches", "google,cros-ec-keyb";
+		/*
+		 * TODO: Remove below properties and drop google,cros-ec-keyb
+		 * compatible once driver side code has fully baked.
+		 */
+		keypad,num-rows = <8>;
+		keypad,num-columns = <13>;
+		linux,keymap = <
+			CROS_STD_TOP_ROW_KEYMAP
+			CROS_STD_MAIN_KEYMAP
+		>;
+	};
+
 	cros_ec_proximity: proximity {
 		compatible = "google,cros-ec-mkbp-proximity";
 		label = "proximity-wifi";
@@ -117,10 +133,6 @@ ap_ts_pen_1v8: &i2c4 {
 
 &i2c9 {
 	status = "disabled";
-};
-
-&keyboard_controller {
-	compatible = "google,cros-ec-keyb-switches", "google,cros-ec-keyb";
 };
 
 &mdp {
