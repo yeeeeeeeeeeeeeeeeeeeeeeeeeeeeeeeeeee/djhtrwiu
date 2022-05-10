@@ -188,6 +188,7 @@ int ufshcd_hba_init_crypto_capabilities(struct ufs_hba *hba)
 	/* UFS only supports 8 bytes for any DUN */
 	hba->ksm.max_dun_bytes_supported = 8;
 	hba->ksm.dev = hba->dev;
+	hba->ksm.key_types_supported = BLK_CRYPTO_KEY_TYPE_STANDARD;
 
 	/*
 	 * Cache all the UFS crypto capabilities and advertise the supported
