@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6250af_bd1910dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-05-12T12:06:42Z",
+      "side": 1,
+      "message": "Conflict: drivers/mmc/host/rtsx_pci_sdmmc.c\n(stable) 0b1c44205555 mmc: rtsx: add 74 Clocks in power on flow\nConflicts with\n(cros) d50d3b40dd5f UPSTREAM: mmc: rtsx_pci: Add SD Express mode support for RTS526\n(cros) 7167af1cfc8f UPSTREAM: mmc: rtsx: add delay before power on\n\nSolution: These three commits are independent, keep all.\n\n",
+      "revId": "97ceb55e541503ca89d8b1ca96b50e68b6781290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
