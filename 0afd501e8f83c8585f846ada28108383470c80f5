@@ -16,6 +16,24 @@
       "message": "Please add the patchwork url in commit message, thanks!",
       "revId": "0afd501e8f83c8585f846ada28108383470c80f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceba7dd6_b3fe72b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1340323
+      },
+      "writtenOn": "2022-05-12T09:54:51Z",
+      "side": 1,
+      "message": "yeah, just updated. thanks",
+      "parentUuid": "854ec844_f54919cd",
+      "revId": "0afd501e8f83c8585f846ada28108383470c80f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
