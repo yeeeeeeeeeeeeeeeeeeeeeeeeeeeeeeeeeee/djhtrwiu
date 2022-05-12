@@ -1654,7 +1654,7 @@
 				opp-hz = /bits/ 64 <390000000>;
 				opp-hz-real = /bits/ 64 <390000000>,
 					      /bits/ 64 <390000000>;
-				opp-microvolt = <625000>,
+				opp-microvolt = <575000>,
 						<750000>;
 			};
 
@@ -1662,7 +1662,7 @@
 				opp-hz = /bits/ 64 <410000000>;
 				opp-hz-real = /bits/ 64 <410000000>,
 					      /bits/ 64 <410000000>;
-				opp-microvolt = <631250>,
+				opp-microvolt = <581250>,
 						<750000>;
 			};
 
@@ -1670,7 +1670,7 @@
 				opp-hz = /bits/ 64 <431000000>;
 				opp-hz-real = /bits/ 64 <431000000>,
 					      /bits/ 64 <431000000>;
-				opp-microvolt = <631250>,
+				opp-microvolt = <587500>,
 						<750000>;
 			};
 
@@ -1678,7 +1678,7 @@
 				opp-hz = /bits/ 64 <473000000>;
 				opp-hz-real = /bits/ 64 <473000000>,
 					      /bits/ 64 <473000000>;
-				opp-microvolt = <637500>,
+				opp-microvolt = <600000>,
 						<750000>;
 			};
 
@@ -1686,7 +1686,7 @@
 				opp-hz = /bits/ 64 <515000000>;
 				opp-hz-real = /bits/ 64 <515000000>,
 					      /bits/ 64 <515000000>;
-				opp-microvolt = <637500>,
+				opp-microvolt = <612500>,
 						<750000>;
 			};
 
@@ -1694,7 +1694,7 @@
 				opp-hz = /bits/ 64 <556000000>;
 				opp-hz-real = /bits/ 64 <556000000>,
 					      /bits/ 64 <556000000>;
-				opp-microvolt = <643750>,
+				opp-microvolt = <625000>,
 						<750000>;
 			};
 
@@ -1702,7 +1702,7 @@
 				opp-hz = /bits/ 64 <598000000>;
 				opp-hz-real = /bits/ 64 <598000000>,
 					      /bits/ 64 <598000000>;
-				opp-microvolt = <650000>,
+				opp-microvolt = <637500>,
 						<750000>;
 			};
 
