@@ -105,6 +105,25 @@ properties:
       - port@0
       - port@1
 
+  switches:
+    type: object
+    description: Set of switches controlling DP traffic on outgoing
+      RX/TX lanes to Type C ports.
+
+    properties:
+      switch:
+        $ref: /schema/usb/typec-switch.yaml#
+
+        properties:
+          reg:
+            maxItems: 1
+
+        required:
+          - reg
+
+    required:
+      - switch@0
+
 required:
   - compatible
   - reg
@@ -163,6 +182,21 @@ examples:
                     port {
                         panel_in: endpoint {
                             remote-endpoint = <&anx7625_out>;
+                        };
+                    };
+                };
+            };
+            switches {
+                #address-cells = <1>;
+                #size-cells = <0>;
+                switch@0 {
+                    compatible = "typec-switch";
+                    reg = <0>;
+                    mode-switch;
+
+                    port {
+                        anx_typec1: endpoint {
+                          remote-endpoint = <&typec_port1>;
                         };
                     };
                 };
