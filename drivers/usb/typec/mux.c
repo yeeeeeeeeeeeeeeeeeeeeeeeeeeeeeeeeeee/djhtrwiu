@@ -200,9 +200,13 @@ static void *typec_mux_match(struct device_connection *con, int ep, void *data)
 	if (match)
 		goto find_mux;
 
-	/* Accessory Mode muxes */
 	if (!desc) {
-		match = fwnode_property_present(con->fwnode, "accessory");
+		/*
+		 * Accessory Mode muxes & muxes which explictly specify
+		 * the required identifier can avoid SVID matching.
+		 */
+		match = fwnode_property_present(con->fwnode, "accessory") ||
+			fwnode_property_present(con->fwnode, con->id);
 		if (match)
 			goto find_mux;
 		return NULL;
