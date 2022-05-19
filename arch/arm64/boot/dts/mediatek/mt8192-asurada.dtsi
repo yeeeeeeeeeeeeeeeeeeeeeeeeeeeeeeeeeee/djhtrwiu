@@ -502,26 +502,28 @@
 			};
 		};
 
-		anx_mux0 {
-			compatible = "typec-mode-switch";
-			reg = <0>;
-			accessory;
+		switches {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			switch@0 {
+				reg = <0>;
+				mode-switch;
 
-			port {
-				anx_typec0: endpoint {
-					remote-endpoint = <&typec_port0>;
+				port {
+					anx_typec0: endpoint {
+						remote-endpoint = <&typec_port0>;
+					};
 				};
 			};
-		};
 
-		anx_mux1 {
-			compatible = "typec-mode-switch";
-			reg = <1>;
-			accessory;
+			switch@1 {
+				reg = <1>;
+				mode-switch;
 
-			port {
-				anx_typec1: endpoint {
-					remote-endpoint = <&typec_port1>;
+				port {
+					anx_typec1: endpoint {
+						remote-endpoint = <&typec_port1>;
+					};
 				};
 			};
 		};

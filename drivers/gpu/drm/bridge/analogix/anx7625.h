@@ -433,8 +433,8 @@ struct anx7625_data {
 	hdmi_codec_plugged_cb plugged_cb;
 	struct device *codec_dev;
 	struct device_link *link;
-
-	struct anx7625_port_data typec_ports[2];
+	int num_switches;
+	struct anx7625_port_data *typec_ports;
 };
 
 #endif  /* __ANX7625_H__ */

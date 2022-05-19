@@ -1554,61 +1554,6 @@ static int anx7625_usb_mux_set(struct typec_mux *mux,
 	return 0;
 }
 
-static int anx7625_register_usb_two_ports(struct device *device,
-					  struct anx7625_data *ctx)
-{
-	struct typec_mux_desc mux_desc = { };
-	struct fwnode_handle *fwnode;
-	struct anx7625_port_data *port_data;
-	u32 port_num;
-	int ret;
-
-	device_for_each_child_node(device, fwnode) {
-		if (fwnode_property_read_u32(fwnode, "reg", &port_num)) {
-			continue;
-		}
-
-		if (port_num >= 2) {
-			DRM_DEV_ERROR(device, "reg too large for ports.");
-			continue;
-		}
-
-		port_data = &ctx->typec_ports[port_num];
-
-		port_data->ctx = ctx;
-		mux_desc.fwnode = fwnode;
-		mux_desc.drvdata = port_data;
-		mux_desc.name = fwnode_get_name(fwnode);
-		mux_desc.set = anx7625_usb_mux_set;
-
-		port_data->typec_mux =
-			typec_mux_register(device, &mux_desc);
-		if (IS_ERR(port_data->typec_mux)) {
-			ret = PTR_ERR(port_data->typec_mux);
-			DRM_DEV_ERROR(device,
-				      "mux register for port %d failed: %d",
-				      port_num, ret);
-			goto err;
-		}
-	}
-
-	return 0;
-
-err:
-	for (port_num = 0; port_num < 2; port_num++) {
-		typec_mux_unregister(ctx->typec_ports[port_num].typec_mux);
-		ctx->typec_ports[port_num].typec_mux = NULL;
-	}
-	return ret;
-}
-
-static void anx7625_unregister_usb_two_ports(struct anx7625_data *ctx) {
-	int i;
-
-	for (i = 0; i < 2; i++)
-		typec_mux_unregister(ctx->typec_ports[i].typec_mux);
-}
-
 #endif  /* IS_ENABLED(CONFIG_TYPEC) */
 
 static int anx7625_parse_dt(struct device *dev,
@@ -2411,6 +2356,88 @@ static const struct dev_pm_ops anx7625_pm_ops = {
 			   anx7625_runtime_pm_resume, NULL)
 };
 
+static int anx7625_register_mode_switch(struct device *dev, struct device_node *node,
+				        struct anx7625_data *ctx)
+{
+	struct anx7625_port_data *port_data;
+	struct typec_mux_desc mux_desc = {};
+	char name[32];
+	u32 port_num;
+	int ret;
+
+	ret = of_property_read_u32(node, "reg", &port_num);
+	if (ret)
+		return ret;
+
+	dev_dbg(dev, "Processing mode switch for port %u\n", port_num);
+
+	port_data = &ctx->typec_ports[port_num];
+	port_data->ctx = ctx;
+	mux_desc.fwnode = &node->fwnode;
+	mux_desc.drvdata = port_data;
+	snprintf(name, sizeof(name), "%s-%u", node->name, port_num);
+	mux_desc.name = name;
+	mux_desc.set = anx7625_usb_mux_set;
+
+	port_data->typec_mux = typec_mux_register(dev, &mux_desc);
+	if (IS_ERR(port_data->typec_mux)) {
+		ret = PTR_ERR(port_data->typec_mux);
+		DRM_DEV_ERROR(dev,
+			      "mode switch register for port %d failed: %d",
+			      port_num, ret);
+	}
+
+	return ret;
+}
+
+static void anx7625_unregister_typec_switches(struct anx7625_data *ctx)
+{
+	int i;
+	for (i = 0; i < ctx->num_switches; i++)
+		typec_mux_unregister(ctx->typec_ports[i].typec_mux);
+}
+
+static int anx7625_register_typec_switches(struct device *device, struct anx7625_data *ctx)
+{
+	struct device_node *of = NULL;
+	struct device_node *sw = NULL;
+	int ret = 0;
+
+	of = of_find_node_by_name(device->of_node, "switches");
+	if (!of)
+		return -ENODEV;
+
+	ctx->num_switches = of_get_child_count(of);
+	if (ctx->num_switches <= 0)
+		return -ENODEV;
+
+	ctx->typec_ports = devm_kzalloc(device,
+					ctx->num_switches * sizeof(struct anx7625_port_data),
+					GFP_KERNEL);
+	if (!ctx->typec_ports)
+		return -ENOMEM;
+
+
+	/* Register switches for each connector. */
+	sw  = of_get_next_available_child(of, NULL);
+	while (sw) {
+		if (of_property_read_bool(sw, "mode-switch")) {
+			ret = anx7625_register_mode_switch(device, sw, ctx);
+			if (ret) {
+				dev_err(device, "Failed to register mode switch: %d\n", ret);
+				break;
+			}
+		}
+		sw  = of_get_next_available_child(of, sw);
+	}
+	of_node_put(of);
+
+	if (ret)
+		anx7625_unregister_typec_switches(ctx);
+
+	return ret;
+}
+
 static int anx7625_i2c_probe(struct i2c_client *client,
 			     const struct i2c_device_id *id)
 {
@@ -2495,10 +2522,7 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	if (platform->pdata.intp_irq)
 		queue_work(platform->workqueue, &platform->work);
 
-#if IS_ENABLED(CONFIG_TYPEC)
-	if (!platform->pdata.panel_bridge && platform->pdata.tx_rx_to_two_ports)
-		anx7625_register_usb_two_ports(dev, platform);
-#endif  /* IS_ENABLED(CONFIG_TYPEC) */
+	anx7625_register_typec_switches(dev, platform);
 
 	platform->bridge.funcs = &anx7625_bridge_funcs;
 	platform->bridge.of_node = client->dev.of_node;
@@ -2534,10 +2558,7 @@ static int anx7625_i2c_remove(struct i2c_client *client)
 
 	drm_bridge_remove(&platform->bridge);
 
-#if IS_ENABLED(CONFIG_TYPEC)
-	if (!platform->pdata.panel_bridge && platform->pdata.tx_rx_to_two_ports)
-		anx7625_unregister_usb_two_ports(platform);
-#endif /* IS_ENABLED(CONFIG_TYPEC) */
+	anx7625_unregister_typec_switches(platform);
 
 	if (platform->pdata.intp_irq)
 		destroy_workqueue(platform->workqueue);
