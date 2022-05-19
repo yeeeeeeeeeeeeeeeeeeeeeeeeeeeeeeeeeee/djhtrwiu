@@ -22,6 +22,30 @@
       },
       "revId": "327470b6eb6358681faef5f2b2739301ad1774e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a48cb2b_113badaf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1512415
+      },
+      "writtenOn": "2022-05-19T09:57:01Z",
+      "side": 1,
+      "message": "I have test on kingler platform. When boot to shell, the device is registered.",
+      "parentUuid": "2a2e3eb9_becfbe1b",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "327470b6eb6358681faef5f2b2739301ad1774e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
