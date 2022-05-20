@@ -16,6 +16,24 @@
       "message": "Should we delete trogdor-r2 and trogdor-r0 from kernel 5.4, or fix them up in this CL? Right now you\u0027re leaving them stranded without a keyboard, I think.",
       "revId": "d295c2ffc0c805b6afdef9a8ee1734a7041f6e78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea231c3_c1d7b1f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-05-20T22:34:39Z",
+      "side": 1,
+      "message": "Ah I forgot about that. I can roll it into the CHROMIUM CL here.",
+      "parentUuid": "f5308a72_0bab17ad",
+      "revId": "d295c2ffc0c805b6afdef9a8ee1734a7041f6e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
