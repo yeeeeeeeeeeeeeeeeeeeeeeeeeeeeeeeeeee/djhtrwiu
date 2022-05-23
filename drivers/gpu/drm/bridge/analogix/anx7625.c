@@ -15,6 +15,8 @@
 #include <linux/regulator/consumer.h>
 #include <linux/slab.h>
 #include <linux/types.h>
+#include <linux/usb/typec_dp.h>
+#include <linux/usb/typec_mux.h>
 #include <linux/workqueue.h>
 
 #include <linux/of_gpio.h>
@@ -39,6 +41,9 @@
 #include <video/display_timing.h>
 
 #include "anx7625.h"
+
+#define MAX_TYPEC_SWITCHES 2
+#define MAX_ENDPOINTS 4
 
 /*
  * There is a sync issue while access I2C register between AP(CPU) and
@@ -1638,7 +1643,7 @@ static int anx7625_parse_dt(struct device *dev,
 {
 	struct device_node *np = dev->of_node, *ep0, *sw;
 	struct drm_panel *panel;
-	int ret;
+	int ret, i;
 	int bus_type, mipi_lanes;
 
 	anx7625_get_swing_setting(dev, pdata);
@@ -1684,10 +1689,14 @@ static int anx7625_parse_dt(struct device *dev,
 		return 0;
 	}
 
-	ret = drm_of_find_panel_or_bridge(np, 1, 0, &panel, NULL);
-	if (ret < 0) {
+	for (i = 0; i < MAX_ENDPOINTS; i++) {
+		ret = drm_of_find_panel_or_bridge(np, 1, i, &panel, NULL);
+		if (!ret)
+			break;
+
 		if (ret == -ENODEV)
-			return 0;
+			continue;
+
 		return ret;
 	}
 	if (!panel)
@@ -2548,6 +2557,172 @@ static void anx7625_runtime_disable(void *data)
 	pm_runtime_disable(data);
 }
 
+static void anx7625_set_crosspoint_switch(struct anx7625_data *ctx,
+					  enum typec_orientation orientation)
+{
+	if (orientation == TYPEC_ORIENTATION_NORMAL) {
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
+				  SW_SEL1_SSRX_RX1 | SW_SEL1_DPTX0_RX2);
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
+				  SW_SEL2_SSTX_TX1 | SW_SEL2_DPTX1_TX2);
+	} else if (orientation == TYPEC_ORIENTATION_REVERSE) {
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_0,
+				  SW_SEL1_SSRX_RX2 | SW_SEL1_DPTX0_RX1);
+		anx7625_reg_write(ctx, ctx->i2c.tcpc_client, TCPC_SWITCH_1,
+				  SW_SEL2_SSTX_TX2 | SW_SEL2_DPTX1_TX1);
+	}
+}
+
+static void anx7625_typec_two_ports_update(struct anx7625_data *ctx)
+{
+	if (ctx->typec_ports[0].dp_connected && ctx->typec_ports[1].dp_connected)
+		/* Both ports available, do nothing to retain the current one. */
+		return;
+	if (ctx->typec_ports[0].dp_connected)
+		anx7625_set_crosspoint_switch(ctx, TYPEC_ORIENTATION_NORMAL);
+	else if (ctx->typec_ports[1].dp_connected)
+		anx7625_set_crosspoint_switch(ctx, TYPEC_ORIENTATION_REVERSE);
+}
+
+static int anx7625_typec_mux_set(struct typec_mux_dev *mux,
+				 struct typec_mux_state *state)
+{
+	struct anx7625_port_data *data = typec_mux_get_drvdata(mux);
+	struct anx7625_data *ctx = data->ctx;
+	struct device *dev = &ctx->client->dev;
+	bool new_dp_connected, old_dp_connected;
+
+	if (ctx->num_typec_switches == 1)
+		return 0;
+
+	old_dp_connected = ctx->typec_ports[0].dp_connected || ctx->typec_ports[1].dp_connected;
+
+	dev_dbg(dev, "mux_set dp_connected: c0=%d, c1=%d\n",
+		ctx->typec_ports[0].dp_connected, ctx->typec_ports[1].dp_connected);
+
+	data->dp_connected = (state->alt && state->alt->svid == USB_TYPEC_DP_SID &&
+			      state->alt->mode == USB_TYPEC_DP_MODE);
+
+	new_dp_connected = ctx->typec_ports[0].dp_connected || ctx->typec_ports[1].dp_connected;
+
+	/* dp on, power on first */
+	if (!old_dp_connected && new_dp_connected)
+		pm_runtime_get_sync(dev);
+
+	anx7625_typec_two_ports_update(ctx);
+
+	/* dp off, power off last */
+	if (old_dp_connected && !new_dp_connected)
+		pm_runtime_put_sync(dev);
+
+	return 0;
+}
+
+static int anx7625_register_mode_switch(struct device *dev, struct device_node *node,
+					u32 ep_num, struct anx7625_data *ctx)
+{
+	struct anx7625_port_data *port_data;
+	struct typec_mux_desc mux_desc = {};
+	char name[32];
+	/* ep 0,1 and ep 2,3 refers to port 0 and port 1, respectively. */
+	int ret = 0, port_num = ep_num / 2;
+
+	port_data = &ctx->typec_ports[port_num];
+	port_data->ctx = ctx;
+	mux_desc.fwnode = &node->fwnode;
+	mux_desc.drvdata = port_data;
+	snprintf(name, sizeof(name), "%s-%u", node->name, ep_num);
+	mux_desc.name = name;
+	mux_desc.set = anx7625_typec_mux_set;
+
+	port_data->typec_mux = typec_mux_register(dev, &mux_desc);
+	if (IS_ERR(port_data->typec_mux)) {
+		ret = PTR_ERR(port_data->typec_mux);
+		dev_err(dev, "Mode switch register for port %d failed: %d\n", port_num, ret);
+	}
+
+	return ret;
+}
+
+static void anx7625_unregister_typec_switches(struct anx7625_data *ctx)
+{
+	int i;
+
+	for (i = 0; i < ctx->num_typec_switches; i++)
+		typec_mux_unregister(ctx->typec_ports[i].typec_mux);
+}
+
+static int anx7625_register_typec_switches(struct device *dev, struct anx7625_data *ctx)
+{
+	struct device_node *of = dev->of_node;
+	struct device_node *sw;
+	struct device_node *typec_conn[MAX_ENDPOINTS] = {};
+	struct device_node *typec_sw[MAX_ENDPOINTS] = {};
+	int ret, i;
+	u32 ep_num;
+	bool same_typec = true;
+
+	ctx->typec_ports = devm_kcalloc(dev,
+					MAX_TYPEC_SWITCHES, sizeof(struct anx7625_port_data),
+					GFP_KERNEL);
+	if (!ctx->typec_ports)
+		return -ENOMEM;
+
+	/* TODO: orientation-switch is not being handled at present. */
+	for_each_typec_endpoint_of_node(of, sw) {
+		ret = of_property_read_u32(sw, "reg", &ep_num);
+		if (ret) {
+			dev_warn(dev, "reg property is missing in the endpoint.\n");
+			continue;
+		}
+		typec_sw[ep_num] = sw;
+		typec_conn[ep_num] = of_graph_get_remote_port_parent(sw);
+	}
+
+	for (i = 1; i < MAX_ENDPOINTS; i++) {
+		if (typec_conn[i] != typec_conn[i-1]) {
+			same_typec = false;
+			break;
+		}
+	}
+
+	/*
+	 * No need to register mode switches if all the endpoints are connected
+	 * to the same Type-C connector.
+	 */
+	if (same_typec)
+		goto put_typec_conn_of_nodes;
+
+	for (i = 0; i < MAX_ENDPOINTS; i += 2) {
+		if (typec_conn[i] != typec_conn[i+1]) {
+			dev_err(dev,
+				"endpoint@%d and endpoint@%d are connected to different ports.",
+				i, i+1);
+			break;
+		}
+
+		if (!of_property_read_bool(typec_sw[i], "mode-switch")) {
+			dev_warn(dev, "Type-C Endpoint missing mode-switch property\n");
+			continue;
+		}
+
+		ctx->num_typec_switches++;
+		ret = anx7625_register_mode_switch(dev, typec_sw[i], i, ctx);
+		if (ret) {
+			anx7625_unregister_typec_switches(ctx);
+			break;
+		}
+	}
+
+put_typec_conn_of_nodes:
+	for (i = 0; i < MAX_ENDPOINTS; i++) {
+		of_node_put(typec_conn[i]);
+		of_node_put(typec_sw[i]);
+	}
+
+	return ret;
+}
+
 static int anx7625_i2c_probe(struct i2c_client *client,
 			     const struct i2c_device_id *id)
 {
@@ -2622,6 +2797,15 @@ static int anx7625_i2c_probe(struct i2c_client *client,
 	platform->aux.transfer = anx7625_aux_transfer;
 	platform->aux.wait_hpd_asserted = anx7625_wait_hpd_asserted;
 	drm_dp_aux_init(&platform->aux);
+
+	ret = anx7625_register_typec_switches(dev, platform);
+	if (ret && ret != -ENODEV) {
+		DRM_DEV_ERROR(dev, "Didn't register Type C switches, err: %d\n", ret);
+		goto free_wq;
+	}
+	if (ret == -ENODEV)
+		dev_dbg(dev, "No OF nodes for Type C switches.\n");
+
 
 	if (anx7625_register_i2c_dummy_clients(platform, client) != 0) {
 		ret = -ENOMEM;
@@ -2706,6 +2890,8 @@ static int anx7625_i2c_remove(struct i2c_client *client)
 	struct anx7625_data *platform = i2c_get_clientdata(client);
 
 	drm_bridge_remove(&platform->bridge);
+
+	anx7625_unregister_typec_switches(platform);
 
 	if (platform->pdata.intp_irq)
 		destroy_workqueue(platform->workqueue);
