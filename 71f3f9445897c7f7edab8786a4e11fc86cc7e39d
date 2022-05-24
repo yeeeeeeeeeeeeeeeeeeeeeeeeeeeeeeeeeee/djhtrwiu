@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2908fce4_2985c456",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-05-24T12:12:22Z",
+      "side": 1,
+      "message": "Cq-Depend: chromium:3663855 before this line",
+      "revId": "71f3f9445897c7f7edab8786a4e11fc86cc7e39d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
