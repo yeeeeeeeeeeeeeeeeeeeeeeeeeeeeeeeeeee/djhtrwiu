@@ -16,6 +16,24 @@
       "message": "Do you plan to upstream this?",
       "revId": "f0e4fa92b8a8011eb368bd7bc448a07800c0d3d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98591d7a_8c429596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2022-05-24T17:53:10Z",
+      "side": 1,
+      "message": "I plan to upstream this one and the one after but not the MGMT command ones. I\u0027ll send that as an RFC and figure out how it should really be implemented.",
+      "parentUuid": "893c2a3b_eb98c5c6",
+      "revId": "f0e4fa92b8a8011eb368bd7bc448a07800c0d3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
