@@ -16,6 +16,24 @@
       "message": "In ramoops_probe() I see:\n\n        if (pdata-\u003eftrace_size \u0026\u0026 !is_power_of_2(pdata-\u003eftrace_size))\n                pdata-\u003eftrace_size \u003d rounddown_pow_of_two(pdata-\u003eftrace_size);\n \nand similar operations for other memory segments, so how does it happen that it ends up being not power of 2. Or did you mean to say that records may not fill the segment completely and we want to make sure we end up consuming entire area?\n\n\nAlso I think this needs to be posted upstream and picked up as FROMLIST/FROMGIT/UPSTREAM.",
       "revId": "3d5ce5dbf79ecaf2e83c35aa5fe94150d742c680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3dac93_60d03556",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1510622
+      },
+      "writtenOn": "2022-05-24T18:10:29Z",
+      "side": 1,
+      "message": "ftrace_size is a power of two, but when RAMOOPS_FLAG_FTRACE_PER_CPU is set, we allocate a zone per cpu in ramoops_init_przs() and zone size gets calculated by simply dividing the total size by the number of zones (line 512):\n\n\tzone_sz \u003d mem_sz / *cnt;\n\nThis zone size divides the ftrace region evenly only if it\u0027s a power of two.\n\nBut yeah, the important fact here is that it doesn\u0027t fill the region completely, so I\u0027ll reword the commit comment to say that.\n\nCan you point me to instructions for how to use FROMLIST/FROMGIT/UPSTREAM?",
+      "parentUuid": "9ea28bba_5de4e98e",
+      "revId": "3d5ce5dbf79ecaf2e83c35aa5fe94150d742c680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
