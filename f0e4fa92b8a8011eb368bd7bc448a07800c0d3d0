@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "79aac34e_0a8a2a82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1181214
+      },
+      "writtenOn": "2022-05-24T21:10:28Z",
+      "side": 1,
+      "message": "isn\u0027t the crash caused by HCI events that cannot be handled gracefully rather than MGMT events?\n`bluetooth: gd/hci/hci_layer.cc:341 - on_hci_event: assertion \u0027op_code \u003d\u003d OpCode::NONE\u0027 failed - Received COMMAND_COMPLETE event with OpCode 0xc1a (WRITE_SCAN_ENABLE) without a waiting command(is the HAL sending commands, but not handling the events?)`\n\nOr did you mean that checking MGMT event is a way to indicate that those HCI events do not happen also?",
+      "range": {
+        "startLine": 14,
+        "startChar": 37,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "f0e4fa92b8a8011eb368bd7bc448a07800c0d3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "893c2a3b_eb98c5c6",
