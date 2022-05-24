@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea28bba_5de4e98e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-05-24T17:58:15Z",
+      "side": 1,
+      "message": "In ramoops_probe() I see:\n\n        if (pdata-\u003eftrace_size \u0026\u0026 !is_power_of_2(pdata-\u003eftrace_size))\n                pdata-\u003eftrace_size \u003d rounddown_pow_of_two(pdata-\u003eftrace_size);\n \nand similar operations for other memory segments, so how does it happen that it ends up being not power of 2. Or did you mean to say that records may not fill the segment completely and we want to make sure we end up consuming entire area?\n\n\nAlso I think this needs to be posted upstream and picked up as FROMLIST/FROMGIT/UPSTREAM.",
+      "revId": "3d5ce5dbf79ecaf2e83c35aa5fe94150d742c680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
