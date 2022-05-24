@@ -34,6 +34,24 @@
       "parentUuid": "9ea28bba_5de4e98e",
       "revId": "3d5ce5dbf79ecaf2e83c35aa5fe94150d742c680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8cc1fa_be983577",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-05-24T18:38:31Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#picking-patches-from-mailing-lists-upstream",
+      "parentUuid": "4d3dac93_60d03556",
+      "revId": "3d5ce5dbf79ecaf2e83c35aa5fe94150d742c680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
