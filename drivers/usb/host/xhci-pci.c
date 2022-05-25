@@ -635,6 +635,34 @@ static int xhci_pci_resume(struct usb_hcd *hcd, bool hibernated)
 	return retval;
 }
 
+static int xhci_pci_poweroff_late(struct usb_hcd *hcd, bool do_wakeup)
+{
+	struct xhci_hcd		*xhci = hcd_to_xhci(hcd);
+	u32			portsc;
+	int			i;
+
+	/*
+	 * FIXME, this disables all ports if xHC controller does not do_wakeup.
+	 * Instead check individually per port, and  only disable port if it has
+	 * a connected device in U3 link state which is not wakeup capable.
+	 */
+
+	if (!do_wakeup) {
+		for (i = 0; i < HCS_MAX_PORTS(xhci->hcs_params1); i++) {
+			xhci_err(xhci, "S4PORTPOWER disabling hw portnum %d\n", i);
+			portsc = readl(xhci->hw_ports[i].addr);
+			/* FIXME shuold we check for ~0 when reading port */
+
+			portsc = xhci_port_state_to_neutral(portsc);
+			writel(portsc | PORT_PE, xhci->hw_ports[i].addr);
+		}
+	} else {
+		xhci_err(xhci, "S4PORTPOWER Don't disable ports due to wakeup\n");
+	}
+
+	return 0;
+}
+
 static void xhci_pci_shutdown(struct usb_hcd *hcd)
 {
 	struct xhci_hcd		*xhci = hcd_to_xhci(hcd);
@@ -701,6 +729,7 @@ static int __init xhci_pci_init(void)
 #ifdef CONFIG_PM
 	xhci_pci_hc_driver.pci_suspend = xhci_pci_suspend;
 	xhci_pci_hc_driver.pci_resume = xhci_pci_resume;
+	xhci_pci_hc_driver.pci_poweroff_late = xhci_pci_poweroff_late;
 	xhci_pci_hc_driver.shutdown = xhci_pci_shutdown;
 #endif
 	return pci_register_driver(&xhci_pci_driver);
