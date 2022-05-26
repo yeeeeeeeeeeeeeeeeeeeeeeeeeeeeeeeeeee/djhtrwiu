@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65808000_fcead56e",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8183_mali_kbase_runtime_pm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-05-26T07:51:19Z",
+      "side": 0,
+      "message": "Headers should not be dropped while you are still directly using functions or variable declared in them.\n\nDrop them when you drop the last direct references to them.",
+      "revId": "831994de3d9500e8e3b5dc9edb9d4e0cd4e34429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
