@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29277c0a_664ec7d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-05-26T08:31:04Z",
+      "side": 1,
+      "message": "\"... gpu: mali: mediatek: ...\"\n\nto make it clear this is platform code and not Mali core code.",
+      "revId": "5e48565667da2d4031cebdb35ffc4ca703df0dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
