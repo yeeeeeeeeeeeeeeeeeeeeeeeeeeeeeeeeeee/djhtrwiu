@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0abfe95d_27541fb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2022-05-27T15:50:48Z",
+      "side": 1,
+      "message": "this omits part of the commit message of this patch, i.e.:\n\n```\nAdd max98360a codec node for audio use case on all herobrine boards.\n\nSigned-off-by: Srinivasa Rao Mandadapu \u003cquic_srivasam@quicinc.com\u003e\nCo-developed-by: Venkata Prasad Potturu \u003cquic_potturu@quicinc.com\u003e\nSigned-off-by: Venkata Prasad Potturu \u003cquic_potturu@quicinc.com\u003e\nReviewed-by: Matthias Kaehlcke \u003cmka@chromium.org\u003e\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 81
+      },
+      "revId": "b8c78ec73ea2f637b36869aa704d6f867e5b4b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
