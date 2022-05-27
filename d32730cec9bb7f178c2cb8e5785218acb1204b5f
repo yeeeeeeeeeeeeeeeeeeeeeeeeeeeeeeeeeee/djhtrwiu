@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "506ca621_c2666be2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-05-27T21:51:48Z",
+      "side": 1,
+      "message": "Seems like you managed to get most of the CLs to pull with UPSTREAM tag now instead of FROMGIT ... at highlevel ..the order seems to be correct now.  Giving my +2 on the CL chain.",
+      "revId": "d32730cec9bb7f178c2cb8e5785218acb1204b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
