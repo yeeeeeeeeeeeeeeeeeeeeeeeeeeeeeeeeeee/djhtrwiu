@@ -22,6 +22,30 @@
       },
       "revId": "4da916abc1a2ba3320580411f9564c5bc398ce8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c76343a7_3b39c2bb",
+        "filename": "drivers/usb/typec/mux.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-05-31T19:15:00Z",
+      "side": 1,
+      "message": "Ack. Just pasted this to the 5.15 branch. Will update in the next Patchset.",
+      "parentUuid": "5b9044ea_fe4e7d15",
+      "range": {
+        "startLine": 218,
+        "startChar": 27,
+        "endLine": 218,
+        "endChar": 47
+      },
+      "revId": "4da916abc1a2ba3320580411f9564c5bc398ce8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
