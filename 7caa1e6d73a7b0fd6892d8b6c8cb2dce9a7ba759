@@ -22,6 +22,30 @@
       },
       "revId": "7caa1e6d73a7b0fd6892d8b6c8cb2dce9a7ba759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86133ea0_74d1c7a3",
+        "filename": "net/bluetooth/hci_sync.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-06-01T07:45:08Z",
+      "side": 1,
+      "message": "Two lines are added to fix a bug which is fixed in later patches. Can be removed here.",
+      "parentUuid": "e6fa4f52_a895d9fb",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "7caa1e6d73a7b0fd6892d8b6c8cb2dce9a7ba759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
