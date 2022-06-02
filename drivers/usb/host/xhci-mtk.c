@@ -678,8 +678,10 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
 	struct xhci_hcd_mtk *mtk = dev_get_drvdata(dev);
 	struct usb_hcd *hcd = mtk->hcd;
 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
+	struct device_node *of_node = dev->of_node;
 	int ret;
 
+	printk("[%s]%pOF u3 status: 0x%x, u2 status: 0x%x \n",__FUNCTION__,of_node,readl(hcd->regs + 0x430),readl(hcd->regs + 0x420));
 	xhci_dbg(xhci, "%s: stop port polling\n", __func__);
 	clear_bit(HCD_FLAG_POLL_RH, &hcd->flags);
 	del_timer_sync(&hcd->rh_timer);
