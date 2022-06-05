@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "104a5e4e_4cedea1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1534465
+      },
+      "writtenOn": "2022-06-05T22:00:18Z",
+      "side": 1,
+      "message": "Please review the merge commit for v4.19",
+      "revId": "a4f6b570137ca3cbeca3e323144fc96344b1860b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
