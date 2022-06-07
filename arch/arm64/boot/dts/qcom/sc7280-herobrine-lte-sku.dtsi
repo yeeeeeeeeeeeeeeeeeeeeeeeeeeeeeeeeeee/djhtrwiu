@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+  /*
+   * Google Villager dts fragment for LTE SKUs
+   *
+   * Copyright 2020 Google LLC.
+   */
+
+/* Modem setup is different on Chrome setups than typical Qualcomm setup */
+&remoteproc_mpss {
+     firmware-name = "qcom/sc7280-herobrine/modem/mba.mbn",
+             "qcom/sc7280-herobrine/modem/qdsp6sw.mbn";
+};
