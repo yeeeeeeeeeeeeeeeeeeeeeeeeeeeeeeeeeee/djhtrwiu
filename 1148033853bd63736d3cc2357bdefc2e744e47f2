@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d99cfe91_5a6707c1",
+        "filename": "drivers/usb/typec/retimer.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-07T01:05:25Z",
+      "side": 1,
+      "message": "extra space.",
+      "range": {
+        "startLine": 71,
+        "startChar": 43,
+        "endLine": 71,
+        "endChar": 44
+      },
+      "revId": "1148033853bd63736d3cc2357bdefc2e744e47f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
