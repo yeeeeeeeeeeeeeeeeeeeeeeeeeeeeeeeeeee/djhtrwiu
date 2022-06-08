@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1f1459_be0bd341",
+        "filename": "drivers/md/dm-ioctl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-06-08T12:44:38Z",
+      "side": 1,
+      "message": "IMO this is not appropriate as a message. This should be happening as part of dm_swap_table, once the table has been swapped it it should not be allowed to be replaced. There are two paths that seem to call dm_swap-table, dm_early_create and do_resume, both of which appear to pass along ioctl parameters. IMO, we should be modifying the existing ioctls to accept a new parameter called \"finalize\" for this purpose. Any attempt to swap a table after that should fail.\n\nThe specific ioctls paths of interest seem like they would be DM_DEV_SUSPEND_CMD, DM_TABLE_LOAD_CMD, and DM_TABLE_CLEAR_CMD.",
+      "revId": "a49c15039d28f1d4b160b823e31ba3805aa7576c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
