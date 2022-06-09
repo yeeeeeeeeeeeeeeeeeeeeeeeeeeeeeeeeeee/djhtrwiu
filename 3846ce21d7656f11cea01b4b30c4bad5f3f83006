@@ -34,6 +34,24 @@
       "parentUuid": "8450426a_2e820eac",
       "revId": "3846ce21d7656f11cea01b4b30c4bad5f3f83006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4135ba3_f4f2405e",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-09T12:38:40Z",
+      "side": 0,
+      "message": "No. The patch only need to remove the `CONFIG_SND_SOC_INTEL_SOF_AMP_ONLY_MATCH\u003dm` line. All other changes are not needed.",
+      "parentUuid": "ff85fe0e_4745121d",
+      "revId": "3846ce21d7656f11cea01b4b30c4bad5f3f83006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
