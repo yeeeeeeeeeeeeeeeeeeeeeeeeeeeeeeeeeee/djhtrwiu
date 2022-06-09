@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9911a070_e52ebfa5",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1531690
+      },
+      "writtenOn": "2022-06-09T01:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f199874f_19efa34b",
+      "range": {
+        "startLine": 1,
+        "startChar": 4,
+        "endLine": 1,
+        "endChar": 5
+      },
+      "revId": "2ca51e2dd3d3595ce13c3506f4a8e1fb76b273a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b12e1277_6f48a573",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-06-08T13:20:30Z",
       "side": 1,
       "message": "remove this line too.",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 166,
+        "endChar": 7
+      },
+      "revId": "2ca51e2dd3d3595ce13c3506f4a8e1fb76b273a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5c4688_066bc293",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1531690
+      },
+      "writtenOn": "2022-06-09T01:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12e1277_6f48a573",
       "range": {
         "startLine": 166,
         "startChar": 6,
