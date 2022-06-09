@@ -52,6 +52,24 @@
       "parentUuid": "5b8eaf9a_d5d3c646",
       "revId": "ccefdb566089c98a41a4906a4db8004d4a475080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "329c963d_3c22bd6c",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-09T08:23:23Z",
+      "side": 1,
+      "message": "The location is correct. Thanks. After fixing the flags, the patch should be fine.",
+      "parentUuid": "3e180285_11c6bc14",
+      "revId": "ccefdb566089c98a41a4906a4db8004d4a475080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
