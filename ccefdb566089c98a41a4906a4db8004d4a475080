@@ -16,6 +16,24 @@
       "message": "This line also. Please remove this line and relocate this file to `chromeos/config/x86_64/chromeos-intel-pineview.flavour.config`",
       "revId": "ccefdb566089c98a41a4906a4db8004d4a475080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8eaf9a_d5d3c646",
+        "filename": "chromeos/config/chromeos/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1531690
+      },
+      "writtenOn": "2022-06-09T05:27:36Z",
+      "side": 1,
+      "message": "Removed. Is that correct? Please help to confirm. Thank you.",
+      "parentUuid": "80c9155b_ee444a67",
+      "revId": "ccefdb566089c98a41a4906a4db8004d4a475080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
