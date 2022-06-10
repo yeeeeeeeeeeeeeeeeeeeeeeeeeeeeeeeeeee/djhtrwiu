@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd0cc33_5f54c972",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-10T20:01:01Z",
+      "side": 1,
+      "message": "that",
+      "range": {
+        "startLine": 9,
+        "startChar": 58,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "72458fe7996d5ce56eda2784c2a1e86b741c43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3e8266_ef8609ac",
+        "filename": "drivers/usb/typec/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-10T20:01:01Z",
+      "side": 1,
+      "message": "Do we need to add typec_retimer_get() ?",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "72458fe7996d5ce56eda2784c2a1e86b741c43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d2c25c_9a8f77f1",
+        "filename": "include/linux/usb/typec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-10T20:01:01Z",
+      "side": 1,
+      "message": "Leave this out for now.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "72458fe7996d5ce56eda2784c2a1e86b741c43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
