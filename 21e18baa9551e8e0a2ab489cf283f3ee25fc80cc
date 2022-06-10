@@ -142,6 +142,30 @@
       },
       "revId": "21e18baa9551e8e0a2ab489cf283f3ee25fc80cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4bc8b7_56646420",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-10T08:03:34Z",
+      "side": 1,
+      "message": "I see. I fixed the whole chain now, but I don\u0027t think we can rebase those to change the owner for now. Google-side can help landing these patches. Thanks.",
+      "parentUuid": "dc9dd9a0_11e1fd03",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 29
+      },
+      "revId": "21e18baa9551e8e0a2ab489cf283f3ee25fc80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
