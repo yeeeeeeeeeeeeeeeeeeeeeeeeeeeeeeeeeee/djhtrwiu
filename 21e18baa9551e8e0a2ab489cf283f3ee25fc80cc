@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f311a8_b594b111",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1531690
+      },
+      "writtenOn": "2022-06-10T05:42:26Z",
+      "side": 1,
+      "message": "Umm. Sorry, Terry, I am not following you. I click the patches 8, and it shows as follows. #164 \"CONFIG_X86_PKG_TEMP_THERMAL\u003dy\" stay there.(It looks like you refill the line) So, should we modify anything else? \n#117: CONFIG_SND_SOC_INTEL_SOF_AMP_ONLY_MACH\u003dm  removed already.\nCONFIG_VIDEO_OV8856\u003dm\nCONFIG_VIDEO_OV9734\u003dm\nCONFIG_WILCO_EC\u003dm\nCONFIG_WILCO_EC_CHARGE_SCHEDULE\u003dm\nCONFIG_WILCO_EC_DEBUGFS\u003dm\nCONFIG_WILCO_EC_EVENTS\u003dm\nCONFIG_WILCO_EC_TELEMETRY\u003dm\nCONFIG_WWAN\u003dy\nCONFIG_X86_INTEL_LPSS\u003dy\n# CONFIG_X86_MCE_AMD is not set\nCONFIG_X86_PKG_TEMP_THERMAL\u003dy",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 29
+      },
+      "revId": "21e18baa9551e8e0a2ab489cf283f3ee25fc80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
