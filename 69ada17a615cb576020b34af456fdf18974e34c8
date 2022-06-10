@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777e28cc_6585f2f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1108834
+      },
+      "writtenOn": "2022-06-10T20:46:32Z",
+      "side": 1,
+      "message": "Needs CHROMIUM tag.",
+      "revId": "69ada17a615cb576020b34af456fdf18974e34c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
