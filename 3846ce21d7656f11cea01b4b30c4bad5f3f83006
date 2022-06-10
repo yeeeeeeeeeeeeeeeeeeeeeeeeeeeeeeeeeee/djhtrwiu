@@ -70,6 +70,23 @@
       "parentUuid": "e4135ba3_f4f2405e",
       "revId": "3846ce21d7656f11cea01b4b30c4bad5f3f83006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54e516ca_7e2a15f8",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-10T02:16:08Z",
+      "side": 0,
+      "message": "Can we keep this line as well? Thanks.",
+      "revId": "3846ce21d7656f11cea01b4b30c4bad5f3f83006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
