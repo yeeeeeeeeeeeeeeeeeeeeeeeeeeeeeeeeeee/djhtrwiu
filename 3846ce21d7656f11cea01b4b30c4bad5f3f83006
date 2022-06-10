@@ -105,6 +105,24 @@
       "parentUuid": "54e516ca_7e2a15f8",
       "revId": "3846ce21d7656f11cea01b4b30c4bad5f3f83006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f47cf5_884eaa1f",
+        "filename": "chromeos/config/x86_64/chromeos-intel-pineview.flavour.config",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-06-10T05:25:38Z",
+      "side": 0,
+      "message": "Sorry for keep requesting. I don\u0027t want this line to be deleted as this may affect other feature that are not related to audio. This patch should only remove the line `CONFIG_SND_SOC_INTEL_SOF_AMP_ONLY_MACH\u003dm` from the kernel config file.",
+      "parentUuid": "d043b168_c06e13fa",
+      "revId": "3846ce21d7656f11cea01b4b30c4bad5f3f83006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
