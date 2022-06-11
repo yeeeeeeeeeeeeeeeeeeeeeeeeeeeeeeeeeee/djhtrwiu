@@ -16,6 +16,24 @@
       "message": "Needs CHROMIUM tag.",
       "revId": "69ada17a615cb576020b34af456fdf18974e34c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e4518c_7f20f55b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1521618
+      },
+      "writtenOn": "2022-06-11T02:29:54Z",
+      "side": 1,
+      "message": "Fixed. Thanks",
+      "parentUuid": "777e28cc_6585f2f7",
+      "revId": "69ada17a615cb576020b34af456fdf18974e34c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
