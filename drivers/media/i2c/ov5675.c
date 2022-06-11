@@ -20,6 +20,8 @@
 #include <media/v4l2-device.h>
 #include <media/v4l2-fwnode.h>
 
+#define DBG_SENSOR_ID 1
+
 #define OV5675_REG_VALUE_08BIT		1
 #define OV5675_REG_VALUE_16BIT		2
 #define OV5675_REG_VALUE_24BIT		3
@@ -84,15 +86,12 @@
 #define OV5675_REG_FORMAT1		0x3820
 #define OV5675_REG_FORMAT2		0x373d
 
-#if 1
 static const char * const ov5675_supply_names[] = {
 	"dovdd",	/* Digital I/O power */
 	"avdd",		/* Analog power */
 	"dvdd",		/* Digital core power */
 };
 #define OV5675_NUM_SUPPLIES ARRAY_SIZE(ov5675_supply_names)
-#endif
-
 
 #define to_ov5675(_sd)			container_of(_sd, struct ov5675, sd)
 
@@ -503,13 +502,13 @@ static const struct ov5675_mode supported_modes[] = {
 
 
 struct ov5675 {
-  
 	struct i2c_client	*client;
 	struct clk		*xvclk;
+	u32 xvclk_freq;
 
-//	struct clk *eclk;
-	struct gpio_desc *pd_gpio;
 	struct gpio_desc *rst_gpio;
+	struct gpio_desc *pdn_gpio;
+
 	struct regulator_bulk_data supplies[OV5675_NUM_SUPPLIES];
 
 	struct v4l2_subdev sd;
@@ -887,9 +886,9 @@ static int ov5675_identify_module(struct ov5675 *ov5675)
 			OV5675_CHIP_ID, val);
 		return -ENXIO;
 	}
+	dev_info(&client->dev, "sensor_id:%x", val);  
 
 	ov5675->identified = true;
-
 	return 0;
 }
 
@@ -979,20 +978,20 @@ static int ov5675_set_stream(struct v4l2_subdev *sd, int enable)
 
 static int __ov5675_power_on(struct ov5675 *ov5675)
 {
-	//struct i2c_client *client = to_i2c_client(dev);
-	//struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	//struct ov5675 *ov5675 = to_ov5675(sd);
 	int ret;
 	struct device *dev = &ov5675->client->dev;
 
-	gpiod_set_value_cansleep(ov5675->rst_gpio, 1);
-	gpiod_set_value_cansleep(ov5675->pd_gpio, 1);
+	gpiod_set_value_cansleep(ov5675->rst_gpio, 0);
+	usleep_range(5000, 6000);
 
 	ret = clk_prepare_enable(ov5675->xvclk);
 	if (ret < 0) {
 		dev_err(dev, "failed to enable eclk\n");
 		return ret;
 	}
+    
+    // add dvdd gpio 
+	gpiod_set_value_cansleep(ov5675->pdn_gpio, 1);
 
 	ret = regulator_bulk_enable(ARRAY_SIZE(ov5675_supply_names),
 				    ov5675->supplies);
@@ -1002,17 +1001,10 @@ static int __ov5675_power_on(struct ov5675 *ov5675)
 	}
 	usleep_range(5000, 6000);
 
-	gpiod_set_value_cansleep(ov5675->pd_gpio, 0);
+	gpiod_set_value_cansleep(ov5675->rst_gpio, 1);
 	usleep_range(5000, 6000);
 
-	gpiod_set_value_cansleep(ov5675->rst_gpio, 0);
-	usleep_range(5000, 6000);
-
-	//ret = ov5675_check_sensor_id(ov5675);
-	//if (ret)
-	//	goto disable_regulator;
-
-	//return 0;
+	return 0;
 
 //disable_regulator:
 //	regulator_bulk_disable(ARRAY_SIZE(ov5675_supply_names),
@@ -1025,16 +1017,15 @@ disable_clk:
 
 static int __ov5675_power_off(struct ov5675 *ov5675)
 {
-	//struct i2c_client *client = to_i2c_client(dev);
-	//struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	//struct ov5675 *ov5675 = to_ov5675(sd);
+#if DBG_SENSOR_ID
 
-	gpiod_set_value_cansleep(ov5675->rst_gpio, 1);
+#else
+	gpiod_set_value_cansleep(ov5675->rst_gpio, 0);
 	clk_disable_unprepare(ov5675->xvclk);
-	gpiod_set_value_cansleep(ov5675->pd_gpio, 1);
+	gpiod_set_value_cansleep(ov5675->pdn_gpio, 0);
 	regulator_bulk_disable(ARRAY_SIZE(ov5675_supply_names),
 			       ov5675->supplies);
-
+#endif
 	return 0;
 }
 
@@ -1070,17 +1061,15 @@ static int ov5675_configure_regulators(struct ov5675 *ov5675)
 static int ov5675_get_power_cfg(struct ov5675 *ov5675)
 {
 	int ret = 0;
-  struct i2c_client *client = ov5675->client;
+	struct i2c_client *client = ov5675->client;
 	struct device *dev = &client->dev;
 	struct fwnode_handle *fwnode = dev_fwnode(dev);
 	u32 xvclk_rate;
 
-	ret = fwnode_property_read_u32(fwnode, "clock-frequency", &xvclk_rate);
-	if (ret)
-		return ret;
+	dev_err(dev, "---- %s +", __func__);
 
 	if (!is_acpi_node(fwnode)) {
-    
+	
 		ov5675->xvclk = devm_clk_get(dev, "xvclk");
 		if (IS_ERR(ov5675->xvclk)) {
 			dev_err(dev, "could not get xvclk clock (%pe)\n",
@@ -1088,20 +1077,39 @@ static int ov5675_get_power_cfg(struct ov5675 *ov5675)
 			return PTR_ERR(ov5675->xvclk);
 		}
 
-		clk_set_rate(ov5675->xvclk, xvclk_rate);
+		ret = device_property_read_u32(dev, "clock-frequency",
+						   &ov5675->xvclk_freq);
+		if (ret < 0)
+			return dev_err_probe(dev, ret,
+						 "failed to get xvclk frequency\n");
+
+		ret = clk_set_rate(ov5675->xvclk, ov5675->xvclk_freq);
+		if (ret < 0)
+			return dev_err_probe(dev, ret,
+						 "failed to set xvclk frequency(24MHz)\n");
+
 		xvclk_rate = clk_get_rate(ov5675->xvclk);
-    if (xvclk_rate != OV5675_MCLK)
-      dev_warn(dev, "external clock rate %u is unsupported",
-         xvclk_rate);
+		if (xvclk_rate != OV5675_XVCLK_FREQ)
+		  dev_warn(dev, "eclk mismnatched, mode id based on 24MHz");
 
-		ov5675->rst_gpio = devm_gpiod_get_optional(dev, "reset",
-							     GPIOD_OUT_LOW);
+		ov5675->rst_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
 		if (IS_ERR(ov5675->rst_gpio))
-			return PTR_ERR(ov5675->rst_gpio);
+			return dev_err_probe(dev, PTR_ERR(ov5675->rst_gpio),
+						 "failed to get rst_gpio\n");
 
-    ret = ov5675_configure_regulators(ov5675);
+		ov5675->pdn_gpio = devm_gpiod_get(dev, "pdn", GPIOD_OUT_LOW);
+		if (IS_ERR(ov5675->pdn_gpio))
+			return dev_err_probe(dev, PTR_ERR(ov5675->pdn_gpio),
+						 "failed to get pdn_gpio\n");
+
+		ret = ov5675_configure_regulators(ov5675);
+		if (ret)
+			return dev_err_probe(dev, ret,
+						 "failed to get requlators\n");
 	}
-  return ret;
+
+	dev_err(dev, "---- %s -", __func__);
+	return ret;
 
 }
 
@@ -1114,7 +1122,7 @@ static int __maybe_unused ov5675_resume(struct device *dev)
 
 	mutex_lock(&ov5675->mutex);
 
-  ret = __ov5675_power_on(ov5675);
+    ret = __ov5675_power_on(ov5675);
   
 	if (ov5675->streaming) {
 		ret = ov5675_start_streaming(ov5675);
@@ -1263,24 +1271,11 @@ static int ov5675_check_hwcfg(struct device *dev)
 	struct v4l2_fwnode_endpoint bus_cfg = {
 		.bus_type = V4L2_MBUS_CSI2_DPHY
 	};
-	u32 mclk;
 	int ret;
 	unsigned int i, j;
 
 	if (!fwnode)
 		return -ENXIO;
-
-	ret = fwnode_property_read_u32(fwnode, "clock-frequency", &mclk);
-
-	if (ret) {
-		dev_err(dev, "can't get clock frequency");
-		return ret;
-	}
-
-	if (mclk != OV5675_MCLK) {
-		dev_err(dev, "external clock %d is not supported", mclk);
-		return -EINVAL;
-	}
 
 	ep = fwnode_graph_get_next_endpoint(fwnode, NULL);
 	if (!ep)
@@ -1297,6 +1292,7 @@ static int ov5675_check_hwcfg(struct device *dev)
 		ret = -EINVAL;
 		goto check_hwcfg_error;
 	}
+
 
 	if (!bus_cfg.nr_of_link_frequencies) {
 		dev_err(dev, "no link frequencies defined");
@@ -1320,6 +1316,7 @@ static int ov5675_check_hwcfg(struct device *dev)
 	}
 
 check_hwcfg_error:
+
 	v4l2_fwnode_endpoint_free(&bus_cfg);
 
 	return ret;
@@ -1344,6 +1341,8 @@ static int ov5675_probe(struct i2c_client *client)
 	struct ov5675 *ov5675;
 	bool full_power;
 	int ret;
+    
+    dev_info(&client->dev, "---- %s +", __func__);
 
 	ret = ov5675_check_hwcfg(&client->dev);
 	if (ret) {
@@ -1360,24 +1359,24 @@ static int ov5675_probe(struct i2c_client *client)
 
 	v4l2_i2c_subdev_init(&ov5675->sd, client, &ov5675_subdev_ops);
 
-#if 1
-  ret = ov5675_get_power_cfg(ov5675);
-	if (ret) {
-		dev_err(&client->dev, "failed to config power supply: %d", ret);
-		return ret;
-	}
-
-  ret = __ov5675_power_on(ov5675);
-	if (ret) {
-		dev_err(&client->dev, "failed to power on sensor: %d", ret);
-		return ret;
-	}
-#endif
 	full_power = acpi_dev_state_d0(&client->dev);
 	if (full_power) {
+
+        ret = ov5675_get_power_cfg(ov5675);
+        if (ret) {
+            dev_err(&client->dev, "failed to config power supply: %d", ret);
+            return ret;
+        }
+
+        ret = __ov5675_power_on(ov5675);
+        if (ret) {
+            dev_err(&client->dev, "failed to power on sensor: %d", ret);
+            return ret;
+        }
+
 		ret = ov5675_identify_module(ov5675);
 		if (ret) {
-			dev_err(&client->dev, "failed to find sensor: %d", ret);
+            dev_err(&client->dev, "failed to find sensor: %d", ret);
 			return ret;
 		}
 	}
@@ -1419,6 +1418,7 @@ static int ov5675_probe(struct i2c_client *client)
 	pm_runtime_enable(&client->dev);
 	pm_runtime_idle(&client->dev);
 
+    dev_info(&client->dev, "---- %s -", __func__);
 	return 0;
 
 probe_error_media_entity_cleanup:
@@ -1444,11 +1444,20 @@ static const struct acpi_device_id ov5675_acpi_ids[] = {
 MODULE_DEVICE_TABLE(acpi, ov5675_acpi_ids);
 #endif
 
+#if IS_ENABLED(CONFIG_OF)
+static const struct of_device_id ov5675_of_match[] = {
+	{ .compatible = "ovti,ov5675" },
+	{},
+};
+MODULE_DEVICE_TABLE(of, ov5695_of_match);
+#endif
+
 static struct i2c_driver ov5675_i2c_driver = {
 	.driver = {
 		.name = "ov5675",
 		.pm = &ov5675_pm_ops,
 		.acpi_match_table = ACPI_PTR(ov5675_acpi_ids),
+		.of_match_table = of_match_ptr(ov5675_of_match),
 	},
 	.probe_new = ov5675_probe,
 	.remove = ov5675_remove,
