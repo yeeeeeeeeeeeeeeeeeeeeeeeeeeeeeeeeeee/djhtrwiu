@@ -19,6 +19,9 @@
 #include <media/v4l2-ctrls.h>
 #include <media/v4l2-device.h>
 #include <media/v4l2-fwnode.h>
+#include "ov5675.h"
+
+#define DBG_SENSOR_ID 1
 
 #define OV5675_REG_VALUE_08BIT		1
 #define OV5675_REG_VALUE_16BIT		2
@@ -84,15 +87,12 @@
 #define OV5675_REG_FORMAT1		0x3820
 #define OV5675_REG_FORMAT2		0x373d
 
-#if 1
 static const char * const ov5675_supply_names[] = {
 	"dovdd",	/* Digital I/O power */
 	"avdd",		/* Analog power */
 	"dvdd",		/* Digital core power */
 };
 #define OV5675_NUM_SUPPLIES ARRAY_SIZE(ov5675_supply_names)
-#endif
-
 
 #define to_ov5675(_sd)			container_of(_sd, struct ov5675, sd)
 
@@ -132,6 +132,7 @@ struct ov5675_mode {
 
 	/* Link frequency needed for this resolution */
 	u32 link_freq_index;
+	u32 mipi_pixel_rate;
 
 	/* Sensor register settings for this resolution */
 	const struct ov5675_reg_list reg_list;
@@ -486,6 +487,7 @@ static const struct ov5675_mode supported_modes[] = {
 			.regs = mode_2592x1944_regs,
 		},
 		.link_freq_index = OV5675_LINK_FREQ_900MBPS,
+		.mipi_pixel_rate = 174000000,
 	},
 	{
 		.width = 1296,
@@ -498,18 +500,19 @@ static const struct ov5675_mode supported_modes[] = {
 			.regs = mode_1296x972_regs,
 		},
 		.link_freq_index = OV5675_LINK_FREQ_900MBPS,
+    .mipi_pixel_rate = 174000000,
 	}
 };
 
 
 struct ov5675 {
-  
 	struct i2c_client	*client;
 	struct clk		*xvclk;
+	u32 xvclk_freq;
 
-//	struct clk *eclk;
-	struct gpio_desc *pd_gpio;
 	struct gpio_desc *rst_gpio;
+	struct gpio_desc *pdn_gpio;
+
 	struct regulator_bulk_data supplies[OV5675_NUM_SUPPLIES];
 
 	struct v4l2_subdev sd;
@@ -722,6 +725,8 @@ static int ov5675_set_ctrl(struct v4l2_ctrl *ctrl)
 	struct i2c_client *client = v4l2_get_subdevdata(&ov5675->sd);
 	s64 exposure_max;
 	int ret = 0;
+  
+  dev_info(&client->dev, "---- %s +", __func__);
 
 	/* Propagate change of current control to all related controls */
 	if (ctrl->id == V4L2_CID_VBLANK) {
@@ -789,15 +794,175 @@ static int ov5675_set_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
+
+static int ext_ctrl(struct v4l2_ctrl *ctrl)
+{
+	int ret = 0;
+	struct ov5675 *ov5675 = container_of(ctrl->handler,
+					     struct ov5675, ctrl_handler);
+	struct i2c_client *client = v4l2_get_subdevdata(&ov5675->sd);
+
+  dev_info(&client->dev, "---- %s, CMD:0x%x +", __func__,ctrl->id);
+  
+	switch (ctrl->id) {
+#if 0    
+	case V4L2_CID_MTK_SOF_TIMEOUT_VALUE:
+		if (ctx->shutter_for_timeout != 0) {
+			ctrl->val =
+				(mode->linetime_in_ns / 1000) * ctx->shutter_for_timeout;
+		}
+		dev_info(ctx->dev, "[%s] sof timeout value %d|%llu|%d|%d\n",
+			__func__,
+			ctx->shutter_for_timeout,
+			mode->linetime_in_ns,
+			ctrl->val,
+			10000000 / mode->max_framerate);
+
+		if (ctrl->val < (10000000 / mode->max_framerate))
+			ctrl->val = 10000000 / mode->max_framerate;
+		break;
+	case V4L2_CID_VBLANK:
+		ctrl->val = mode->fll - mode->height;
+		break;
+	case V4L2_CID_HBLANK:
+		ctrl->val =
+			(((mode->linetime_in_ns_readout *
+				mode->mipi_pixel_rate)/1000000000) - mode->width);
+
+		if (ctrl->val < 1)
+			ctrl->val = 1;
+		break;
+
+
+	case V4L2_CID_MTK_STAGGER_INFO:
+	{
+		struct mtk_stagger_info *info = ctrl->p_new.p;
+
+		g_stagger_info(ctx, mode->id, info);
+	}
+		break;
+#endif
+
+	case V4L2_CID_MTK_CSI_PARAM:
+	{
+    dev_info(&client->dev, "---- V4L2_CID_MTK_CSI_PARAM:0x%x ",V4L2_CID_MTK_CSI_PARAM);
+    #if 0
+		struct mtk_csi_param *csi_param = ctrl->p_new.p;
+
+		if (csi_param) {
+			csi_param->cphy_settle = mode->csi_param.cphy_settle;
+			csi_param->dphy_clk_settle = mode->csi_param.dphy_clk_settle;
+			csi_param->dphy_data_settle = mode->csi_param.dphy_data_settle;
+			csi_param->dphy_trail = mode->csi_param.dphy_trail;
+		}
+    #endif
+	}
+		break;
+
+	case V4L2_CID_MTK_FRAME_DESC:
+  dev_info(&client->dev, "---- V4L2_CID_MTK_FRAME_DESC:0x%x ",V4L2_CID_MTK_FRAME_DESC);
+  {
+		//struct mtk_mbus_frame_desc *fd = ctrl->p_new.p;
+		//_get_frame_desc(ctx, 0, fd);
+	}
+		break;
+
+	case V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE:
+    dev_info(&client->dev, "---- V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE:0x%x ",V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE);
+		//ctrl->val = ov5675->cur_mode->cust_pixel_rate;
+		break;
+
+	case V4L2_CID_MTK_SENSOR_PIXEL_RATE:
+    dev_info(&client->dev, "---- V4L2_CID_MTK_SENSOR_PIXEL_RATE ");
+    dev_info(&client->dev, "----mipi_pixel_rate: %d ",ov5675->cur_mode->mipi_pixel_rate);
+		ctrl->val = ov5675->cur_mode->mipi_pixel_rate;
+		break;
+
+	default:
+		break;
+	}
+
+	return ret;
+}
+
+static int ov5675_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
+{
+  int ret = 0;
+	struct ov5675 *ov5675 = container_of(ctrl->handler,
+					     struct ov5675, ctrl_handler);
+	struct i2c_client *client = v4l2_get_subdevdata(&ov5675->sd);
+
+  dev_info(&client->dev, "---- %s +", __func__);
+
+
+  switch (ctrl->id) {
+//  case V4L2_CID_MTK_TEMPERATURE:
+//    ret = g_volatile_temperature(ctx, ctrl);
+//    break;
+  default:
+    ret = ext_ctrl(ctrl);
+    break;
+  }
+
+	return ret;
+}
+
 static const struct v4l2_ctrl_ops ov5675_ctrl_ops = {
+	.g_volatile_ctrl = ov5675_g_volatile_ctrl,
 	.s_ctrl = ov5675_set_ctrl,
+};
+
+static const struct v4l2_ctrl_config cfg_mtkcam_pixel_rate = {
+	.ops = &ov5675_ctrl_ops,
+	.id = V4L2_CID_MTK_SENSOR_PIXEL_RATE,
+	.name = "pixel rate",
+	.type = V4L2_CTRL_TYPE_INTEGER,
+	.flags = V4L2_CTRL_FLAG_VOLATILE,
+	.max = 0x7fffffff,
+	.step = 1,
+};
+
+static const struct v4l2_ctrl_config cfg_mtkcam_cust_pixel_rate = {
+	.ops = &ov5675_ctrl_ops,
+	.id = V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE,
+	.name = "customized pixel rate",
+	.type = V4L2_CTRL_TYPE_INTEGER,
+	.flags = V4L2_CTRL_FLAG_VOLATILE,
+	.max = 0x7fffffff,
+	.step = 1,
+};
+
+static struct v4l2_ctrl_config cfg_fd_ctrl = {
+	.ops = &ov5675_ctrl_ops,
+	.id = V4L2_CID_MTK_FRAME_DESC,
+	.name = "frame_des_ctrl",
+	.type = V4L2_CTRL_TYPE_U32,
+	//.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
+	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
+	.max = 0xffffffff,
+	.step = 1,
+	.dims = {sizeof_u32(struct mtk_mbus_frame_desc)},
+};
+
+static struct v4l2_ctrl_config cfg_csi_param_ctrl = {
+	.ops = &ov5675_ctrl_ops,
+	.id = V4L2_CID_MTK_CSI_PARAM,
+	.name = "mtk_csi_param",
+	.type = V4L2_CTRL_TYPE_U32,
+	//.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
+	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
+	.max = 0xffffffff,
+	.step = 1,
+	.dims = {sizeof_u32(struct mtk_csi_param)},
 };
 
 static int ov5675_init_controls(struct ov5675 *ov5675)
 {
+	struct i2c_client *client = v4l2_get_subdevdata(&ov5675->sd);
 	struct v4l2_ctrl_handler *ctrl_hdlr;
 	s64 exposure_max, h_blank;
 	int ret;
+  dev_info(&client->dev, "---- %s +", __func__);
 
 	ctrl_hdlr = &ov5675->ctrl_handler;
 	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 8);
@@ -851,6 +1016,18 @@ static int ov5675_init_controls(struct ov5675 *ov5675)
 	v4l2_ctrl_new_std(ctrl_hdlr, &ov5675_ctrl_ops,
 			  V4L2_CID_VFLIP, 0, 1, 1, 0);
 
+
+  //MTK CMD
+	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_fd_ctrl, NULL);
+
+	/* pixel rate for try control*/
+	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_pixel_rate, NULL);
+
+	/* pixel rate for special output timing*/
+	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_cust_pixel_rate, NULL);
+
+	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_csi_param_ctrl, NULL);
+
 	if (ctrl_hdlr->error)
 		return ctrl_hdlr->error;
 
@@ -887,9 +1064,9 @@ static int ov5675_identify_module(struct ov5675 *ov5675)
 			OV5675_CHIP_ID, val);
 		return -ENXIO;
 	}
+	dev_info(&client->dev, "sensor_id:%x", val);  
 
 	ov5675->identified = true;
-
 	return 0;
 }
 
@@ -898,6 +1075,7 @@ static int ov5675_start_streaming(struct ov5675 *ov5675)
 	struct i2c_client *client = v4l2_get_subdevdata(&ov5675->sd);
 	const struct ov5675_reg_list *reg_list;
 	int link_freq_index, ret;
+  dev_info(&client->dev, "---- %s +", __func__);
 
 	ret = ov5675_identify_module(ov5675);
 	if (ret)
@@ -946,6 +1124,7 @@ static int ov5675_set_stream(struct v4l2_subdev *sd, int enable)
 	struct ov5675 *ov5675 = to_ov5675(sd);
 	struct i2c_client *client = v4l2_get_subdevdata(sd);
 	int ret = 0;
+  dev_info(&client->dev, "---- %s +", __func__);
 
 	if (ov5675->streaming == enable)
 		return 0;
@@ -979,20 +1158,20 @@ static int ov5675_set_stream(struct v4l2_subdev *sd, int enable)
 
 static int __ov5675_power_on(struct ov5675 *ov5675)
 {
-	//struct i2c_client *client = to_i2c_client(dev);
-	//struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	//struct ov5675 *ov5675 = to_ov5675(sd);
 	int ret;
 	struct device *dev = &ov5675->client->dev;
 
-	gpiod_set_value_cansleep(ov5675->rst_gpio, 1);
-	gpiod_set_value_cansleep(ov5675->pd_gpio, 1);
+	gpiod_set_value_cansleep(ov5675->rst_gpio, 0);
+	usleep_range(5000, 6000);
 
 	ret = clk_prepare_enable(ov5675->xvclk);
 	if (ret < 0) {
 		dev_err(dev, "failed to enable eclk\n");
 		return ret;
 	}
+    
+    // add dvdd gpio 
+	gpiod_set_value_cansleep(ov5675->pdn_gpio, 1);
 
 	ret = regulator_bulk_enable(ARRAY_SIZE(ov5675_supply_names),
 				    ov5675->supplies);
@@ -1002,17 +1181,10 @@ static int __ov5675_power_on(struct ov5675 *ov5675)
 	}
 	usleep_range(5000, 6000);
 
-	gpiod_set_value_cansleep(ov5675->pd_gpio, 0);
+	gpiod_set_value_cansleep(ov5675->rst_gpio, 1);
 	usleep_range(5000, 6000);
 
-	gpiod_set_value_cansleep(ov5675->rst_gpio, 0);
-	usleep_range(5000, 6000);
-
-	//ret = ov5675_check_sensor_id(ov5675);
-	//if (ret)
-	//	goto disable_regulator;
-
-	//return 0;
+	return 0;
 
 //disable_regulator:
 //	regulator_bulk_disable(ARRAY_SIZE(ov5675_supply_names),
@@ -1025,16 +1197,15 @@ disable_clk:
 
 static int __ov5675_power_off(struct ov5675 *ov5675)
 {
-	//struct i2c_client *client = to_i2c_client(dev);
-	//struct v4l2_subdev *sd = i2c_get_clientdata(client);
-	//struct ov5675 *ov5675 = to_ov5675(sd);
+#if DBG_SENSOR_ID
 
-	gpiod_set_value_cansleep(ov5675->rst_gpio, 1);
+#else
+	gpiod_set_value_cansleep(ov5675->rst_gpio, 0);
 	clk_disable_unprepare(ov5675->xvclk);
-	gpiod_set_value_cansleep(ov5675->pd_gpio, 1);
+	gpiod_set_value_cansleep(ov5675->pdn_gpio, 0);
 	regulator_bulk_disable(ARRAY_SIZE(ov5675_supply_names),
 			       ov5675->supplies);
-
+#endif
 	return 0;
 }
 
@@ -1070,17 +1241,15 @@ static int ov5675_configure_regulators(struct ov5675 *ov5675)
 static int ov5675_get_power_cfg(struct ov5675 *ov5675)
 {
 	int ret = 0;
-  struct i2c_client *client = ov5675->client;
+	struct i2c_client *client = ov5675->client;
 	struct device *dev = &client->dev;
 	struct fwnode_handle *fwnode = dev_fwnode(dev);
 	u32 xvclk_rate;
 
-	ret = fwnode_property_read_u32(fwnode, "clock-frequency", &xvclk_rate);
-	if (ret)
-		return ret;
+	dev_err(dev, "---- %s +", __func__);
 
 	if (!is_acpi_node(fwnode)) {
-    
+	
 		ov5675->xvclk = devm_clk_get(dev, "xvclk");
 		if (IS_ERR(ov5675->xvclk)) {
 			dev_err(dev, "could not get xvclk clock (%pe)\n",
@@ -1088,20 +1257,39 @@ static int ov5675_get_power_cfg(struct ov5675 *ov5675)
 			return PTR_ERR(ov5675->xvclk);
 		}
 
-		clk_set_rate(ov5675->xvclk, xvclk_rate);
+		ret = device_property_read_u32(dev, "clock-frequency",
+						   &ov5675->xvclk_freq);
+		if (ret < 0)
+			return dev_err_probe(dev, ret,
+						 "failed to get xvclk frequency\n");
+
+		ret = clk_set_rate(ov5675->xvclk, ov5675->xvclk_freq);
+		if (ret < 0)
+			return dev_err_probe(dev, ret,
+						 "failed to set xvclk frequency(24MHz)\n");
+
 		xvclk_rate = clk_get_rate(ov5675->xvclk);
-    if (xvclk_rate != OV5675_MCLK)
-      dev_warn(dev, "external clock rate %u is unsupported",
-         xvclk_rate);
+		if (xvclk_rate != OV5675_XVCLK_FREQ)
+		  dev_warn(dev, "eclk mismnatched, mode id based on 24MHz");
 
-		ov5675->rst_gpio = devm_gpiod_get_optional(dev, "reset",
-							     GPIOD_OUT_LOW);
+		ov5675->rst_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
 		if (IS_ERR(ov5675->rst_gpio))
-			return PTR_ERR(ov5675->rst_gpio);
+			return dev_err_probe(dev, PTR_ERR(ov5675->rst_gpio),
+						 "failed to get rst_gpio\n");
 
-    ret = ov5675_configure_regulators(ov5675);
+		ov5675->pdn_gpio = devm_gpiod_get(dev, "pdn", GPIOD_OUT_LOW);
+		if (IS_ERR(ov5675->pdn_gpio))
+			return dev_err_probe(dev, PTR_ERR(ov5675->pdn_gpio),
+						 "failed to get pdn_gpio\n");
+
+		ret = ov5675_configure_regulators(ov5675);
+		if (ret)
+			return dev_err_probe(dev, ret,
+						 "failed to get requlators\n");
 	}
-  return ret;
+
+	dev_err(dev, "---- %s -", __func__);
+	return ret;
 
 }
 
@@ -1114,7 +1302,7 @@ static int __maybe_unused ov5675_resume(struct device *dev)
 
 	mutex_lock(&ov5675->mutex);
 
-  ret = __ov5675_power_on(ov5675);
+    ret = __ov5675_power_on(ov5675);
   
 	if (ov5675->streaming) {
 		ret = ov5675_start_streaming(ov5675);
@@ -1136,8 +1324,12 @@ static int ov5675_set_format(struct v4l2_subdev *sd,
 			     struct v4l2_subdev_format *fmt)
 {
 	struct ov5675 *ov5675 = to_ov5675(sd);
+	struct i2c_client *client = ov5675->client;
+	struct device *dev = &client->dev;
+
 	const struct ov5675_mode *mode;
 	s32 vblank_def, h_blank;
+  dev_info(dev, "---- %s +", __func__);
 
 	mode = v4l2_find_nearest_size(supported_modes,
 				      ARRAY_SIZE(supported_modes), width,
@@ -1177,6 +1369,9 @@ static int ov5675_get_format(struct v4l2_subdev *sd,
 			     struct v4l2_subdev_format *fmt)
 {
 	struct ov5675 *ov5675 = to_ov5675(sd);
+	struct i2c_client *client = ov5675->client;
+	struct device *dev = &client->dev;
+  dev_info(dev, "---- %s +", __func__);
 
 	mutex_lock(&ov5675->mutex);
 	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
@@ -1194,8 +1389,13 @@ static int ov5675_enum_mbus_code(struct v4l2_subdev *sd,
 				 struct v4l2_subdev_pad_config *cfg,
 				 struct v4l2_subdev_mbus_code_enum *code)
 {
+  struct ov5675 *ov5675 = to_ov5675(sd);
+	struct i2c_client *client = ov5675->client;
+	struct device *dev = &client->dev;
+  
 	if (code->index > 0)
 		return -EINVAL;
+  dev_info(dev, "---- %s +", __func__);
 
 	code->code = MEDIA_BUS_FMT_SGRBG10_1X10;
 
@@ -1206,6 +1406,11 @@ static int ov5675_enum_frame_size(struct v4l2_subdev *sd,
 				  struct v4l2_subdev_pad_config *cfg,
 				  struct v4l2_subdev_frame_size_enum *fse)
 {
+  struct ov5675 *ov5675 = to_ov5675(sd);
+	struct i2c_client *client = ov5675->client;
+	struct device *dev = &client->dev;
+  
+  dev_info(dev, "---- %s +", __func__);
 	if (fse->index >= ARRAY_SIZE(supported_modes))
 		return -EINVAL;
 
@@ -1223,6 +1428,10 @@ static int ov5675_enum_frame_size(struct v4l2_subdev *sd,
 static int ov5675_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 {
 	struct ov5675 *ov5675 = to_ov5675(sd);
+	struct i2c_client *client = ov5675->client;
+	struct device *dev = &client->dev;  
+
+  dev_info(dev, "---- %s +", __func__);
 
 	mutex_lock(&ov5675->mutex);
 	ov5675_update_pad_format(&supported_modes[0],
@@ -1263,24 +1472,11 @@ static int ov5675_check_hwcfg(struct device *dev)
 	struct v4l2_fwnode_endpoint bus_cfg = {
 		.bus_type = V4L2_MBUS_CSI2_DPHY
 	};
-	u32 mclk;
 	int ret;
 	unsigned int i, j;
 
 	if (!fwnode)
 		return -ENXIO;
-
-	ret = fwnode_property_read_u32(fwnode, "clock-frequency", &mclk);
-
-	if (ret) {
-		dev_err(dev, "can't get clock frequency");
-		return ret;
-	}
-
-	if (mclk != OV5675_MCLK) {
-		dev_err(dev, "external clock %d is not supported", mclk);
-		return -EINVAL;
-	}
 
 	ep = fwnode_graph_get_next_endpoint(fwnode, NULL);
 	if (!ep)
@@ -1297,6 +1493,7 @@ static int ov5675_check_hwcfg(struct device *dev)
 		ret = -EINVAL;
 		goto check_hwcfg_error;
 	}
+
 
 	if (!bus_cfg.nr_of_link_frequencies) {
 		dev_err(dev, "no link frequencies defined");
@@ -1320,6 +1517,7 @@ static int ov5675_check_hwcfg(struct device *dev)
 	}
 
 check_hwcfg_error:
+
 	v4l2_fwnode_endpoint_free(&bus_cfg);
 
 	return ret;
@@ -1344,6 +1542,8 @@ static int ov5675_probe(struct i2c_client *client)
 	struct ov5675 *ov5675;
 	bool full_power;
 	int ret;
+    
+    dev_info(&client->dev, "---- %s +", __func__);
 
 	ret = ov5675_check_hwcfg(&client->dev);
 	if (ret) {
@@ -1360,24 +1560,24 @@ static int ov5675_probe(struct i2c_client *client)
 
 	v4l2_i2c_subdev_init(&ov5675->sd, client, &ov5675_subdev_ops);
 
-#if 1
-  ret = ov5675_get_power_cfg(ov5675);
-	if (ret) {
-		dev_err(&client->dev, "failed to config power supply: %d", ret);
-		return ret;
-	}
-
-  ret = __ov5675_power_on(ov5675);
-	if (ret) {
-		dev_err(&client->dev, "failed to power on sensor: %d", ret);
-		return ret;
-	}
-#endif
 	full_power = acpi_dev_state_d0(&client->dev);
 	if (full_power) {
+
+        ret = ov5675_get_power_cfg(ov5675);
+        if (ret) {
+            dev_err(&client->dev, "failed to config power supply: %d", ret);
+            return ret;
+        }
+
+        ret = __ov5675_power_on(ov5675);
+        if (ret) {
+            dev_err(&client->dev, "failed to power on sensor: %d", ret);
+            return ret;
+        }
+
 		ret = ov5675_identify_module(ov5675);
 		if (ret) {
-			dev_err(&client->dev, "failed to find sensor: %d", ret);
+            dev_err(&client->dev, "failed to find sensor: %d", ret);
 			return ret;
 		}
 	}
@@ -1419,6 +1619,7 @@ static int ov5675_probe(struct i2c_client *client)
 	pm_runtime_enable(&client->dev);
 	pm_runtime_idle(&client->dev);
 
+    dev_info(&client->dev, "---- %s -", __func__);
 	return 0;
 
 probe_error_media_entity_cleanup:
@@ -1444,11 +1645,20 @@ static const struct acpi_device_id ov5675_acpi_ids[] = {
 MODULE_DEVICE_TABLE(acpi, ov5675_acpi_ids);
 #endif
 
+#if IS_ENABLED(CONFIG_OF)
+static const struct of_device_id ov5675_of_match[] = {
+	{ .compatible = "ovti,ov5675" },
+	{},
+};
+MODULE_DEVICE_TABLE(of, ov5695_of_match);
+#endif
+
 static struct i2c_driver ov5675_i2c_driver = {
 	.driver = {
 		.name = "ov5675",
 		.pm = &ov5675_pm_ops,
 		.acpi_match_table = ACPI_PTR(ov5675_acpi_ids),
+		.of_match_table = of_match_ptr(ov5675_of_match),
 	},
 	.probe_new = ov5675_probe,
 	.remove = ov5675_remove,

@@ -4,7 +4,8 @@
  */
 /dts-v1/;
 #include "mt8195-cherry.dtsi"
-#include "mt8195_cherry_camera_v4l2.dtsi"
+/*#include "mt8195_cherry_camera_v4l2.dtsi"*/
+#include "mt8195_cherry_camera_v4l2_ups.dtsi"
 
 / {
 	model = "MediaTek Cherry board";
