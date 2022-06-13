@@ -65,10 +65,8 @@ struct mtkcam_ipi_sw_buffer {
 #else
 	__u32 iova;
 #endif
-	union {
-		__u32 ccd_fd;
-		__u32 scp_addr;
-	};
+        __u32 fd;
+        __u32 scp_addr;
 	__u32 size;
 } __attribute__ ((__packed__));
 
@@ -192,6 +190,9 @@ struct mtkcam_ipi_session_cookie {
 struct mtkcam_ipi_session_param {
 	struct mtkcam_ipi_sw_buffer workbuf;
 	struct mtkcam_ipi_sw_buffer msg_buf;
+	struct mtkcam_ipi_sw_buffer raw_workbuf;
+	struct mtkcam_ipi_sw_buffer priv_workbuf;
+	struct mtkcam_ipi_sw_buffer session_buf;
 } __attribute__ ((__packed__));
 
 struct mtkcam_ipi_hw_mapping {
