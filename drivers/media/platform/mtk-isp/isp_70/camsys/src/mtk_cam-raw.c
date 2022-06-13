@@ -4881,11 +4881,7 @@ mtk_cam_dev_node_desc output_queues[] = {
 		.buf_type = V4L2_BUF_TYPE_META_OUTPUT,
 		.link_flags = MEDIA_LNK_FL_ENABLED |  MEDIA_LNK_FL_IMMUTABLE,
 		.image = false,
-#ifdef CONFIG_MTK_SCP
-		.smem_alloc = true,
-#else
 		.smem_alloc = false,
-#endif
 		.need_cache_sync_on_prepare = true,
 		.dma_port = MTKCAM_IPI_RAW_META_STATS_CFG,
 		.default_fmt_idx = 0,

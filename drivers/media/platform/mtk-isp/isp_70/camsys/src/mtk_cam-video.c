@@ -603,7 +603,7 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	case MTKCAM_IPI_RAW_META_STATS_CFG:
 		desc_id = node->desc.id-MTK_RAW_SINK_NUM;
 		meta_in = &frame_param->meta_inputs[desc_id];
-		meta_in->buf.ccd_fd = vb->planes[0].m.fd;
+		meta_in->buf.fd = vb->planes[0].m.fd;
 		/* vb->planes[0].bytesused; todo: vb2_q byteused is zero before stream on */
 		meta_in->buf.size = node->active_fmt.fmt.meta.buffersize;
 		meta_in->buf.iova = buf->daddr;
@@ -616,7 +616,7 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 		pde_cfg = &cam->raw.pipelines[node->uid.pipe_id].pde_config;
 		desc_id = node->desc.id-MTK_RAW_META_OUT_BEGIN;
 		meta_out = &frame_param->meta_outputs[desc_id];
-		meta_out->buf.ccd_fd = vb->planes[0].m.fd;
+		meta_out->buf.fd = vb->planes[0].m.fd;
 		meta_out->buf.size = node->active_fmt.fmt.meta.buffersize;
 		meta_out->buf.iova = buf->daddr;
 		meta_out->uid.id = dma_port;

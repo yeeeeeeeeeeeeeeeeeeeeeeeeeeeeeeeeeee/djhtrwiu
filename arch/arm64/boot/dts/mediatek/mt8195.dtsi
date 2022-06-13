@@ -3365,7 +3365,7 @@
 			compatible = "mediatek,camisp";
 			reg = <0 0x16000000 0 0x1000>;
 			reg-names = "base";
-			mediatek,ccd = <&remoteproc_ccd>;
+			mediatek,scp = <&scp_dual>;
 			power-domains = <&spm MT8195_POWER_DOMAIN_CAM>;
 		};
 

@@ -1,0 +1,489 @@
+  CALL    scripts/atomic/check-atomics.sh
+  CALL    scripts/checksyscalls.sh
+  CHK     include/generated/compile.h
+.
+"ipesys, subdir-ccflags-y = "
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-dev.o
+  CC      drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mem/hcp_videobuf2-memops.o
+  CC      drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mem/hcp_videobuf2-vmalloc.o
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-sys.o
+  CC      drivers/media/platform/mtk-isp/isp_70/mtk-ipesys-me/mtk-ipesys-me.o
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-v4l2.o
+  CC      drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mem/hcp_videobuf2-dma-contig.o
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-cmdq.o
+  CC      drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.o
+  CC      drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp.o
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-worker.o
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-of.o
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-trace.o
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/mtk_imgsys-debug.o
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-dip.o
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-traw.o
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-pqdip.o
+  CC      drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-wpe.o
+framesync_drv: frame-sync
+virt-sensor: virt-sensor
+common_drv : ov5675_mipi_raw
+imgsensor-objs : adaptor-hw.o adaptor-drv.o adaptor-i2c.o adaptor-ctrls.o adaptor-ioctl.o adaptor-ioctl-compat.o adaptor-common-ctrl.o  frame-sync/frame_sync.o frame-sync/frame_sync_algo.o frame-sync/frame_monitor.o frame-sync/frame_sync_util.o frame-sync/frame_sync_console.o frame-sync/hw_sensor_sync_algo.o frame-sync/custom/custom_hw_sync.o  virt-sensor/virt-sensor-drv.o  common/ov5675_mipi_raw/ov5675mipiraw_Sensor.o
+subdir-ccflags-y :  -I./drivers/misc/mediatek/imgsensor/inc -I/mnt/host/source/src/third_party/kernel/v5.10/drivers/misc/mediatek/imgsensor/src-v4l2/ -I./drivers/media/platform/mtk-isp/isp_70/ -I./drivers/media/platform/mtk-isp/isp_70/camsys/src/  -I/mnt/host/source/src/third_party/kernel/v5.10/drivers/misc/mediatek/imgsensor/src-v4l2/frame-sync  -I/mnt/host/source/src/third_party/kernel/v5.10/drivers/misc/mediatek/imgsensor/src-v4l2/virt-sensor  -D'IMGSENSOR_SUBDRVS=E(ov5675_mipi_raw)'
+imgsensor-virt-sensor-objs : imgsensor-glue.o 
+subdir-ccflags-y :  -I./drivers/misc/mediatek/imgsensor/inc -I/mnt/host/source/src/third_party/kernel/v5.10/drivers/misc/mediatek/imgsensor/src-v4l2/imgsensor-glue/ 
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+In file included from drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/mtk_imgsys-debug.c:15:
+drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/mtk_imgsys-debug.h:12:10: fatal error: mtk_imgsys-dev.h: No such file or directory
+   12 | #include "mtk_imgsys-dev.h"
+      |          ^~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/mtk_imgsys-debug.o] Error 1
+make[5]: *** Waiting for unfinished jobs....
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+In file included from drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-wpe.c:31:
+drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-wpe.h:12:10: fatal error: mtk_imgsys-dev.h: No such file or directory
+   12 | #include "mtk_imgsys-dev.h"
+      |          ^~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-wpe.o] Error 1
+cc1: error: ./drivers/misc/mediatek/m4u/2.4: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/m4u/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/mt-plat//include/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/mt-plat/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/: No such file or directory [-Werror=missing-include-dirs]
+cc1: all warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mem/hcp_videobuf2-memops.o] Error 1
+make[5]: *** Waiting for unfinished jobs....
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+In file included from drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-traw.c:26:
+drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-traw.h:17:10: fatal error: mtk_imgsys-dev.h: No such file or directory
+   17 | #include <mtk_imgsys-dev.h>
+      |          ^~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+compilation terminated.
+cc1: error: ./drivers/misc/mediatek/m4u/2.4: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/m4u/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/mt-plat//include/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/mt-plat/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/: No such file or directory [-Werror=missing-include-dirs]
+In file included from drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp.c:35:
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp-support.h:8:10: fatal error: mtk-hcp.h: No such file or directory
+    8 | #include <mtk-hcp.h>
+      |          ^~~~~~~~~~~
+cc1: all warnings being treated as errors
+compilation terminated.
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+In file included from drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-dip.c:15:
+drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-dip.h:12:10: fatal error: mtk_imgsys-dev.h: No such file or directory
+   12 | #include "mtk_imgsys-dev.h"
+      |          ^~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-traw.o] Error 1
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp.o] Error 1
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-dip.o] Error 1
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+In file included from drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-pqdip.c:21:
+drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-pqdip.h:17:10: fatal error: mtk_imgsys-dev.h: No such file or directory
+   17 | #include <mtk_imgsys-dev.h>
+      |          ^~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/platforms/isp_70/modules/mtk_imgsys-pqdip.o] Error 1
+cc1: error: ./drivers/misc/mediatek/m4u/2.4: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/m4u/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/mt-plat//include/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/mt-plat/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/: No such file or directory [-Werror=missing-include-dirs]
+cc1: all warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mem/hcp_videobuf2-vmalloc.o] Error 1
+cc1: error: ./drivers/misc/mediatek/m4u/2.4: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/m4u/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/mt-plat//include/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/mt-plat/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/: No such file or directory [-Werror=missing-include-dirs]
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:341:13: error: no previous prototype for ‘isp70_get_reserve_mem_phys’ [-Werror=missing-prototypes]
+  341 | phys_addr_t isp70_get_reserve_mem_phys(unsigned int id)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:352:7: error: no previous prototype for ‘isp70_get_reserve_mem_virt’ [-Werror=missing-prototypes]
+  352 | void *isp70_get_reserve_mem_virt(unsigned int id)
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:362:13: error: no previous prototype for ‘isp70_get_reserve_mem_dma’ [-Werror=missing-prototypes]
+  362 | phys_addr_t isp70_get_reserve_mem_dma(unsigned int id)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:373:13: error: no previous prototype for ‘isp70_get_reserve_mem_size’ [-Werror=missing-prototypes]
+  373 | phys_addr_t isp70_get_reserve_mem_size(unsigned int id)
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:384:10: error: no previous prototype for ‘isp70_get_reserve_mem_fd’ [-Werror=missing-prototypes]
+  384 | uint32_t isp70_get_reserve_mem_fd(unsigned int id)
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from ./include/linux/printk.h:7,
+                 from ./include/linux/kernel.h:16,
+                 from ./include/asm-generic/bug.h:20,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/mmdebug.h:5,
+                 from ./include/linux/gfp.h:5,
+                 from ./include/linux/slab.h:15,
+                 from drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:5:
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c: In function ‘isp70_allocate_working_buffer’:
+./include/linux/kern_levels.h:5:18: error: format ‘%lld’ expects argument of type ‘long long int’, but argument 2 has type ‘long int’ [-Werror=format=]
+    5 | #define KERN_SOH "\001"  /* ASCII Start Of Header */
+      |                  ^~~~~~
+./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO KERN_SOH "6" /* informational */
+      |                   ^~~~~~~~
+./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’
+  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:443:6: note: in expansion of macro ‘pr_info’
+  443 |      pr_info("dma_heap_buffer_alloc fail :%lld\n",
+      |      ^~~~~~~
+./include/linux/kern_levels.h:5:18: error: format ‘%lld’ expects argument of type ‘long long int’, but argument 2 has type ‘long int’ [-Werror=format=]
+    5 | #define KERN_SOH "\001"  /* ASCII Start Of Header */
+      |                  ^~~~~~
+./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO KERN_SOH "6" /* informational */
+      |                   ^~~~~~~~
+./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’
+  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:454:6: note: in expansion of macro ‘pr_info’
+  454 |      pr_info("dma_buf_attach fail :%lld\n",
+      |      ^~~~~~~
+./include/linux/kern_levels.h:5:18: error: format ‘%lld’ expects argument of type ‘long long int’, but argument 2 has type ‘long int’ [-Werror=format=]
+    5 | #define KERN_SOH "\001"  /* ASCII Start Of Header */
+      |                  ^~~~~~
+./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO KERN_SOH "6" /* informational */
+      |                   ^~~~~~~~
+./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’
+  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:464:6: note: in expansion of macro ‘pr_info’
+  464 |      pr_info("dma_buf_map_attachment fail sgt:%lld\n",
+      |      ^~~~~~~
+./include/linux/kern_levels.h:5:18: error: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 5 has type ‘void *’ [-Werror=format=]
+    5 | #define KERN_SOH "\001"  /* ASCII Start Of Header */
+      |                  ^~~~~~
+./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO KERN_SOH "6" /* informational */
+      |                   ^~~~~~~~
+./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’
+  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:483:5: note: in expansion of macro ‘pr_info’
+  483 |     pr_info("%s:[HCP][%s] phys:0x%llx, virt:0x%llx, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%llx\n",
+      |     ^~~~~~~
+./include/linux/kern_levels.h:5:18: error: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 10 has type ‘struct dma_buf *’ [-Werror=format=]
+    5 | #define KERN_SOH "\001"  /* ASCII Start Of Header */
+      |                  ^~~~~~
+./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO KERN_SOH "6" /* informational */
+      |                   ^~~~~~~~
+./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’
+  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:483:5: note: in expansion of macro ‘pr_info’
+  483 |     pr_info("%s:[HCP][%s] phys:0x%llx, virt:0x%llx, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%llx\n",
+      |     ^~~~~~~
+./include/linux/kern_levels.h:5:18: error: format ‘%lld’ expects argument of type ‘long long int’, but argument 2 has type ‘long int’ [-Werror=format=]
+    5 | #define KERN_SOH "\001"  /* ASCII Start Of Header */
+      |                  ^~~~~~
+./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO KERN_SOH "6" /* informational */
+      |                   ^~~~~~~~
+./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’
+  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:506:6: note: in expansion of macro ‘pr_info’
+  506 |      pr_info("dma_heap_buffer_alloc fail :%lld\n",
+      |      ^~~~~~~
+./include/linux/kern_levels.h:5:18: error: format ‘%lld’ expects argument of type ‘long long int’, but argument 2 has type ‘long int’ [-Werror=format=]
+    5 | #define KERN_SOH "\001"  /* ASCII Start Of Header */
+      |                  ^~~~~~
+./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO KERN_SOH "6" /* informational */
+      |                   ^~~~~~~~
+./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’
+  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:517:6: note: in expansion of macro ‘pr_info’
+  517 |      pr_info("dma_buf_attach fail :%lld\n",
+      |      ^~~~~~~
+./include/linux/kern_levels.h:5:18: error: format ‘%lld’ expects argument of type ‘long long int’, but argument 2 has type ‘long int’ [-Werror=format=]
+    5 | #define KERN_SOH "\001"  /* ASCII Start Of Header */
+      |                  ^~~~~~
+./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO KERN_SOH "6" /* informational */
+      |                   ^~~~~~~~
+./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’
+  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:527:6: note: in expansion of macro ‘pr_info’
+  527 |      pr_info("dma_buf_map_attachment fail sgt:%lld\n",
+      |      ^~~~~~~
+In file included from ./include/linux/kernel.h:16,
+                 from ./include/asm-generic/bug.h:20,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/mmdebug.h:5,
+                 from ./include/linux/gfp.h:5,
+                 from ./include/linux/slab.h:15,
+                 from drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:5:
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:556:4: error: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 6 has type ‘void *’ [-Werror=format=]
+  556 |    "%s: [HCP][mem_reserve-%d] phys:0x%llx, virt:0x%llx, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%llx\n",
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:301:21: note: in definition of macro ‘pr_fmt’
+  301 | #define pr_fmt(fmt) fmt
+      |                     ^~~
+./include/linux/dynamic_debug.h:147:2: note: in expansion of macro ‘__dynamic_func_call’
+  147 |  __dynamic_func_call(__UNIQUE_ID(ddebug), fmt, func, ##__VA_ARGS__)
+      |  ^~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:157:2: note: in expansion of macro ‘_dynamic_func_call’
+  157 |  _dynamic_func_call(fmt, __dynamic_pr_debug,  \
+      |  ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:424:2: note: in expansion of macro ‘dynamic_pr_debug’
+  424 |  dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |  ^~~~~~~~~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:555:3: note: in expansion of macro ‘pr_debug’
+  555 |   pr_debug(
+      |   ^~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:556:54: note: format string is defined here
+  556 |    "%s: [HCP][mem_reserve-%d] phys:0x%llx, virt:0x%llx, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%llx\n",
+      |                                                   ~~~^
+      |                                                      |
+      |                                                      long long unsigned int
+      |                                                   %p
+In file included from ./include/linux/kernel.h:16,
+                 from ./include/asm-generic/bug.h:20,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/mmdebug.h:5,
+                 from ./include/linux/gfp.h:5,
+                 from ./include/linux/slab.h:15,
+                 from drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:5:
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:556:4: error: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 11 has type ‘struct dma_buf *’ [-Werror=format=]
+  556 |    "%s: [HCP][mem_reserve-%d] phys:0x%llx, virt:0x%llx, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%llx\n",
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:301:21: note: in definition of macro ‘pr_fmt’
+  301 | #define pr_fmt(fmt) fmt
+      |                     ^~~
+./include/linux/dynamic_debug.h:147:2: note: in expansion of macro ‘__dynamic_func_call’
+  147 |  __dynamic_func_call(__UNIQUE_ID(ddebug), fmt, func, ##__VA_ARGS__)
+      |  ^~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:157:2: note: in expansion of macro ‘_dynamic_func_call’
+  157 |  _dynamic_func_call(fmt, __dynamic_pr_debug,  \
+      |  ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:424:2: note: in expansion of macro ‘dynamic_pr_debug’
+  424 |  dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |  ^~~~~~~~~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:555:3: note: in expansion of macro ‘pr_debug’
+  555 |   pr_debug(
+      |   ^~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:556:115: note: format string is defined here
+  556 |    "%s: [HCP][mem_reserve-%d] phys:0x%llx, virt:0x%llx, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%llx\n",
+      |                                                                                                                ~~~^
+      |                                                                                                                   |
+      |                                                                                                                   long long unsigned int
+In file included from ./include/linux/printk.h:7,
+                 from ./include/linux/kernel.h:16,
+                 from ./include/asm-generic/bug.h:20,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/mmdebug.h:5,
+                 from ./include/linux/gfp.h:5,
+                 from ./include/linux/slab.h:15,
+                 from drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:5:
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c: In function ‘gce_release’:
+./include/linux/kern_levels.h:5:18: error: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 5 has type ‘void *’ [-Werror=format=]
+    5 | #define KERN_SOH "\001"  /* ASCII Start Of Header */
+      |                  ^~~~~~
+./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO KERN_SOH "6" /* informational */
+      |                   ^~~~~~~~
+./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’
+  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:581:2: note: in expansion of macro ‘pr_info’
+  581 |  pr_info("%s:[HCP][%s] phys:0x%llx, virt:0x%llx, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%llx\n",
+      |  ^~~~~~~
+./include/linux/kern_levels.h:5:18: error: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 10 has type ‘struct dma_buf *’ [-Werror=format=]
+    5 | #define KERN_SOH "\001"  /* ASCII Start Of Header */
+      |                  ^~~~~~
+./include/linux/kern_levels.h:14:19: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO KERN_SOH "6" /* informational */
+      |                   ^~~~~~~~
+./include/linux/printk.h:373:9: note: in expansion of macro ‘KERN_INFO’
+  373 |  printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:581:2: note: in expansion of macro ‘pr_info’
+  581 |  pr_info("%s:[HCP][%s] phys:0x%llx, virt:0x%llx, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d, d_buf:0x%llx\n",
+      |  ^~~~~~~
+In file included from ./include/linux/kernel.h:16,
+                 from ./include/asm-generic/bug.h:20,
+                 from ./arch/arm64/include/asm/bug.h:26,
+                 from ./include/linux/bug.h:5,
+                 from ./include/linux/mmdebug.h:5,
+                 from ./include/linux/gfp.h:5,
+                 from ./include/linux/slab.h:15,
+                 from drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:5:
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c: In function ‘isp70_release_working_buffer’:
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:659:4: error: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 6 has type ‘void *’ [-Werror=format=]
+  659 |    "%s: [HCP][mem_reserve-%d] phys:0x%llx, virt:0x%llx, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d\n",
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:301:21: note: in definition of macro ‘pr_fmt’
+  301 | #define pr_fmt(fmt) fmt
+      |                     ^~~
+./include/linux/dynamic_debug.h:147:2: note: in expansion of macro ‘__dynamic_func_call’
+  147 |  __dynamic_func_call(__UNIQUE_ID(ddebug), fmt, func, ##__VA_ARGS__)
+      |  ^~~~~~~~~~~~~~~~~~~
+./include/linux/dynamic_debug.h:157:2: note: in expansion of macro ‘_dynamic_func_call’
+  157 |  _dynamic_func_call(fmt, __dynamic_pr_debug,  \
+      |  ^~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:424:2: note: in expansion of macro ‘dynamic_pr_debug’
+  424 |  dynamic_pr_debug(fmt, ##__VA_ARGS__)
+      |  ^~~~~~~~~~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:658:3: note: in expansion of macro ‘pr_debug’
+  658 |   pr_debug(
+      |   ^~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:659:54: note: format string is defined here
+  659 |    "%s: [HCP][mem_reserve-%d] phys:0x%llx, virt:0x%llx, dma:0x%llx, size:0x%llx, is_dma_buf:%d, fd:%d\n",
+      |                                                   ~~~^
+      |                                                      |
+      |                                                      long long unsigned int
+      |                                                   %p
+drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.c:611:15: error: variable ‘block_num’ set but not used [-Werror=unused-but-set-variable]
+  611 |  unsigned int block_num;
+      |               ^~~~~~~~~
+cc1: all warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mtk-hcp_isp70.o] Error 1
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+In file included from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-hw.h:14,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-dev.h:27,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-dev.c:15:
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk-img-ipi.h:11:10: fatal error: mtk_header_desc.h: No such file or directory
+   11 | #include <mtk_header_desc.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-dev.o] Error 1
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-trace.c: In function ‘__imgsys_systrace_b’:
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-trace.c:29:2: error: function ‘__imgsys_systrace_b’ might be a candidate for ‘gnu_printf’ format attribute [-Werror=suggest-attribute=format]
+   29 |  len = vsnprintf(log, sizeof(log), fmt, args);
+      |  ^~~
+cc1: all warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-trace.o] Error 1
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+In file included from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-hw.h:14,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-dev.h:27,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-v4l2.c:24:
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk-img-ipi.h:11:10: fatal error: mtk_header_desc.h: No such file or directory
+   11 | #include <mtk_header_desc.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-v4l2.o] Error 1
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+In file included from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-hw.h:14,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-dev.h:27,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-cmdq.h:13,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-cmdq.c:15:
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk-img-ipi.h:11:10: fatal error: mtk_header_desc.h: No such file or directory
+   11 | #include <mtk_header_desc.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-cmdq.o] Error 1
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+In file included from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-hw.h:14,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-dev.h:27,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-of.h:14,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-of.c:10:
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk-img-ipi.h:11:10: fatal error: mtk_header_desc.h: No such file or directory
+   11 | #include <mtk_header_desc.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-of.o] Error 1
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+In file included from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-hw.h:14,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-dev.h:27,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-sys.c:19:
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk-img-ipi.h:11:10: fatal error: mtk_header_desc.h: No such file or directory
+   11 | #include <mtk_header_desc.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+compilation terminated.
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-sys.o] Error 1
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+In file included from ./include/linux/device.h:15,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-worker.c:8:
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-worker.c: In function ‘imgsys_queue_timeout’:
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-worker.c:188:21: error: format ‘%s’ expects a matching ‘char *’ argument [-Werror=format=]
+  188 |  dev_info(que->dev, "%s: stalled work+\n");
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+./include/linux/dev_printk.h:19:22: note: in definition of macro ‘dev_fmt’
+   19 | #define dev_fmt(fmt) fmt
+      |                      ^~~
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-worker.c:188:2: note: in expansion of macro ‘dev_info’
+  188 |  dev_info(que->dev, "%s: stalled work+\n");
+      |  ^~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-worker.c:188:23: note: format string is defined here
+  188 |  dev_info(que->dev, "%s: stalled work+\n");
+      |                      ~^
+      |                       |
+      |                       char *
+In file included from ./include/linux/device.h:15,
+                 from drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-worker.c:8:
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-worker.c:193:21: error: format ‘%s’ expects a matching ‘char *’ argument [-Werror=format=]
+  193 |  dev_info(que->dev, "%s: stalled work-\n");
+      |                     ^~~~~~~~~~~~~~~~~~~~~
+./include/linux/dev_printk.h:19:22: note: in definition of macro ‘dev_fmt’
+   19 | #define dev_fmt(fmt) fmt
+      |                      ^~~
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-worker.c:193:2: note: in expansion of macro ‘dev_info’
+  193 |  dev_info(que->dev, "%s: stalled work-\n");
+      |  ^~~~~~~~
+drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-worker.c:193:23: note: format string is defined here
+  193 |  dev_info(que->dev, "%s: stalled work-\n");
+      |                      ~^
+      |                       |
+      |                       char *
+cc1: all warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/imgsys/mtk_imgsys-worker.o] Error 1
+make[4]: *** [scripts/Makefile.build:497: drivers/media/platform/mtk-isp/isp_70/imgsys] Error 2
+make[4]: *** Waiting for unfinished jobs....
+cc1: error: ./drivers/media/platform/mtk-isp/mtk-hcp: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/mtk-interconnect/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/iommu: No such file or directory [-Werror=missing-include-dirs]
+drivers/media/platform/mtk-isp/isp_70/mtk-ipesys-me/mtk-ipesys-me.c:145:6: error: no previous prototype for ‘ipesys_me_debug_dump_local’ [-Werror=missing-prototypes]
+  145 | void ipesys_me_debug_dump_local(void)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/mtk-ipesys-me/mtk-ipesys-me.o] Error 1
+make[4]: *** [scripts/Makefile.build:497: drivers/media/platform/mtk-isp/isp_70/mtk-ipesys-me] Error 2
+cc1: error: ./drivers/misc/mediatek/m4u/2.4: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/m4u/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/mt-plat//include/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/mt-plat/: No such file or directory [-Werror=missing-include-dirs]
+cc1: error: ./drivers/misc/mediatek/include/: No such file or directory [-Werror=missing-include-dirs]
+cc1: all warnings being treated as errors
+make[5]: *** [scripts/Makefile.build:280: drivers/media/platform/mtk-isp/isp_70/mtk-hcp/mem/hcp_videobuf2-dma-contig.o] Error 1
+make[4]: *** [scripts/Makefile.build:497: drivers/media/platform/mtk-isp/isp_70/mtk-hcp] Error 2
+make[3]: *** [scripts/Makefile.build:497: drivers/media/platform/mtk-isp/isp_70] Error 2
+make[2]: *** [scripts/Makefile.build:497: drivers/media/platform] Error 2
+make[1]: *** [scripts/Makefile.build:497: drivers/media] Error 2
+make: *** [Makefile:1829: drivers] Error 2
