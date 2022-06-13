@@ -81,17 +81,20 @@ struct mtk_raw_pipeline;
 struct mtk_cam_working_buf {
 	void *va;
 	dma_addr_t iova;
+	dma_addr_t scp_addr;
 	int size;
 };
 
 struct mtk_cam_msg_buf {
 	void *va;
+	dma_addr_t scp_addr;
 	int size;
 };
 
 struct mtk_cam_dmao_buf {
 	void *va;
 	dma_addr_t iova;
+	dma_addr_t scp_addr;
 	int size;
 	int fd;
 };
@@ -301,9 +304,9 @@ struct mtk_cam_working_buf_pool {
 	void *working_buf_va;
 	void *msg_buf_va;
 	dma_addr_t working_buf_iova;
-	int working_buf_fd;
+	dma_addr_t working_buf_scp_addr;
 	int working_buf_size;
-	int msg_buf_fd;
+	dma_addr_t msg_buf_scp_addr;
 	int msg_buf_size;
 
 	struct mtk_cam_working_buf_entry working_buf[CAM_CQ_BUF_NUM];
@@ -318,7 +321,7 @@ struct mtk_cam_img_working_buf_pool {
 	struct dma_buf *working_img_buf_dmabuf;
 	void *working_img_buf_va;
 	dma_addr_t working_img_buf_iova;
-	int working_img_buf_fd;
+	dma_addr_t working_img_buf_scp_addr;
 	int working_img_buf_size;
 	struct mtk_cam_img_working_buf_entry img_working_buf[CAM_IMG_BUF_NUM];
 	struct mtk_cam_working_buf_list cam_freeimglist;
@@ -412,9 +415,9 @@ struct mtk_cam_device {
 	struct v4l2_async_notifier notifier;
 	struct media_device media_dev;
 	void __iomem *base;
-	//TODO: for real SCP
-	//struct device *smem_dev;
-	//struct platform_device *scp_pdev; /* only for scp case? */
+
+	struct mtk_scp *scp;
+	struct device *smem_dev;
 	phandle rproc_phandle;
 	struct rproc *rproc_handle;
 

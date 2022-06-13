@@ -11,7 +11,6 @@
 #include <linux/platform_device.h>
 #include <linux/kernel.h>
 
-#include <linux/platform_data/mtk_ccd.h>
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
 #include <linux/types.h>

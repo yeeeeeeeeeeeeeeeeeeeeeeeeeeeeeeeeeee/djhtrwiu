@@ -8,11 +8,9 @@
 #include <linux/of_platform.h>
 #include <linux/platform_device.h>
 
-#include <linux/platform_data/mtk_ccd.h>
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
-#include <linux/rpmsg/mtk_ccd_rpmsg.h>
-#include <linux/mtk_ccd_controls.h>
+#include <linux/remoteproc/mtk_scp.h>
 
 #include <linux/types.h>
 #include <linux/videodev2.h>
@@ -28,7 +26,6 @@
 #include "mtk_cam-dvfs_qos.h"
 #include "mtk_cam-pool.h"
 #include "mtk_cam-regs.h"
-#include "mtk_cam-smem.h"
 #include "mtk_cam-tg-flash.h"
 #include "mtk_camera-v4l2-controls.h"
 #include "mtk_cam-hsf.h"
@@ -49,7 +46,7 @@ MODULE_PARM_DESC(debug_ae, "activates debug ae info");
 /* FIXME for CIO pad id */
 #define MTK_CAM_CIO_PAD_SRC		PAD_SRC_RAW0
 #define MTK_CAM_CIO_PAD_SINK		MTK_RAW_SINK
-
+#define MTK_CAM_IPI_SEND_TIMEOUT                1000
 /* Zero out the end of the struct pointed to by p.  Everything after, but
  * not including, the specified field is cleared.
  */
@@ -2610,7 +2607,7 @@ static int mtk_cam_config_raw_img_out_imgo(struct mtk_cam_request_stream_data *s
 	}
 	pixelformat = cfg_fmt->fmt.pix_mp.pixelformat;
 	img_out->buf[0][0].iova = buf->daddr;
-	img_out->buf[0][0].ccd_fd = vb->planes[0].m.fd;
+	img_out->buf[0][0].fd = vb->planes[0].m.fd;
 	if (is_raw_ufo(pixelformat))
 		mtk_cam_fill_img_buf(img_out, cfg_fmt, buf->daddr);
 
@@ -2688,7 +2685,7 @@ static int mtk_cam_config_raw_img_out(struct mtk_cam_request_stream_data *s_data
 		return -EINVAL;
 	}
 
-	img_out->buf[0][0].ccd_fd = vb->planes[0].m.fd;
+	img_out->buf[0][0].fd = vb->planes[0].m.fd;
 	mtk_cam_fill_img_buf(img_out, cfg_fmt, buf->daddr);
 	if (feature & MTK_CAM_FEATURE_SUBSAMPLE_MASK) {
 		comp_planes = 1;
@@ -3658,17 +3655,20 @@ static const struct media_device_ops mtk_cam_dev_ops = {
 	.req_queue = mtk_cam_req_queue,
 };
 
-static int mtk_cam_of_rproc(struct mtk_cam_device *cam)
+static int mtk_cam_of_rproc(struct mtk_cam_device *cam,
+			    struct platform_device *pdev)
 {
 	struct device *dev = cam->dev;
-	int ret;
 
-	ret = of_property_read_u32(dev->of_node, "mediatek,ccd",
-				   &cam->rproc_phandle);
-	if (ret) {
-		dev_dbg(dev, "fail to get rproc_phandle:%d\n", ret);
-		return -EINVAL;
+	cam->scp = scp_get(pdev);
+	if (!cam->scp) {
+		dev_err(dev, "failed to get scp device\n");
+		return -ENODEV;
 	}
+
+	cam->rproc_handle = scp_get_rproc(cam->scp);
+	dev_dbg(dev, "camsys rproc_phandle: 0x%pK\n", cam->rproc_handle);
+	cam->smem_dev = scp_get_device(cam->scp);
 
 	return 0;
 }
@@ -3771,7 +3771,7 @@ void mstream_seamless_buf_update(struct mtk_cam_ctx *ctx,
 	struct mtk_cam_video_device *vdev;
 	int main_stream_size;
 	__u64 iova;
-	__u32 ccd_fd;
+	__u32 fd;
 	__u8 imgo_path_sel;
 
 	vdev = &ctx->pipe->vdev_nodes[MTK_RAW_MAIN_STREAM_OUT - MTK_RAW_SINK_NUM];
@@ -3782,7 +3782,7 @@ void mstream_seamless_buf_update(struct mtk_cam_ctx *ctx,
 
 		/* backup first because main stream buffer is already assigned */
 	iova = frame_param->img_outs[desc_id].buf[0][0].iova;
-	ccd_fd = frame_param->img_outs[desc_id].buf[0][0].ccd_fd;
+	fd = frame_param->img_outs[desc_id].buf[0][0].fd;
 	imgo_path_sel = frame_param->raw_param.imgo_path_sel;
 
 	if (mtk_cam_feature_is_mstream(current_feature)) {
@@ -3798,7 +3798,7 @@ void mstream_seamless_buf_update(struct mtk_cam_ctx *ctx,
 		/* recover main stream buffer */
 		frame_param->img_outs[desc_id].buf[0][0].iova = iova;
 	frame_param->img_outs[desc_id].buf[0][0].size = main_stream_size;
-		frame_param->img_outs[desc_id].buf[0][0].ccd_fd = ccd_fd;
+		frame_param->img_outs[desc_id].buf[0][0].fd = fd;
 		frame_param->raw_param.imgo_path_sel = imgo_path_sel;
 
 	if (current_feature == MSTREAM_NE_SE) {
@@ -3993,13 +3993,10 @@ struct mtk_camsv_device *get_camsv_dev(struct mtk_cam_device *cam,
 	return dev_get_drvdata(dev);
 }
 #if CCD_READY
-static void isp_composer_uninit(struct mtk_cam_ctx *ctx)
+static void isp_composer_uninit(struct mtk_cam_device *cam)
 {
-	struct mtk_cam_device *cam = ctx->cam;
-	struct mtk_ccd *ccd = cam->rproc_handle->priv;
-
-	mtk_destroy_client_msgdevice(ccd->rpmsg_subdev, &ctx->rpmsg_channel);
-	ctx->rpmsg_dev = NULL;
+	scp_ipi_unregister(cam->scp, SCP_IPI_ISP_CMD);
+	scp_ipi_unregister(cam->scp, SCP_IPI_ISP_FRAME);
 }
 
 static int isp_composer_handle_ack(struct mtk_cam_device *cam,
@@ -4181,8 +4178,7 @@ static int isp_composer_handle_ack(struct mtk_cam_device *cam,
 	return 0;
 }
 
-static int isp_composer_handler(struct rpmsg_device *rpdev, void *data,
-				int len, void *priv, u32 src)
+static void isp_composer_handler(void *data, unsigned int len, void *priv)
 {
 	struct mtk_cam_device *cam = (struct mtk_cam_device *)priv;
 	struct device *dev = cam->dev;
@@ -4190,25 +4186,23 @@ static int isp_composer_handler(struct rpmsg_device *rpdev, void *data,
 	struct mtk_cam_ctx *ctx;
 
 	ipi_msg = (struct mtkcam_ipi_event *)data;
-	if (!ipi_msg)
-		return -EINVAL;
 
 	if (len < offsetofend(struct mtkcam_ipi_event, ack_data)) {
 		dev_dbg(dev, "wrong IPI len:%d\n", len);
-		return -EINVAL;
+		return;
 	}
 
 	if (ipi_msg->cmd_id != CAM_CMD_ACK ||
 	    (ipi_msg->ack_data.ack_cmd_id != CAM_CMD_FRAME &&
 	     ipi_msg->ack_data.ack_cmd_id != CAM_CMD_DESTROY_SESSION))
-		return -EINVAL;
+		return;
 
 	if (ipi_msg->ack_data.ack_cmd_id == CAM_CMD_FRAME) {
 		int ret;
 
 		ret = isp_composer_handle_ack(cam, ipi_msg);
 
-		return ret;
+		return;
 
 	} else if (ipi_msg->ack_data.ack_cmd_id == CAM_CMD_DESTROY_SESSION) {
 		ctx = &cam->ctxs[ipi_msg->cookie.session_id];
@@ -4216,8 +4210,6 @@ static int isp_composer_handler(struct rpmsg_device *rpdev, void *data,
 		dev_info(dev, "%s:ctx(%d): session destroyed",
 			 __func__, ctx->stream_id);
 	}
-
-	return 0;
 }
 
 #endif
@@ -4317,7 +4309,7 @@ static void isp_tx_frame_worker(struct work_struct *work)
 		frame_param = &req_stream_data->frame_params;
 		meta_1_out =
 			&frame_param->meta_outputs[MTK_RAW_META_OUT_1 - MTK_RAW_META_OUT_BEGIN];
-		meta_1_out->buf.ccd_fd = buf_entry->meta_buffer.fd;
+		meta_1_out->buf.fd = buf_entry->meta_buffer.fd;
 		meta_1_out->buf.size = buf_entry->meta_buffer.size;
 		meta_1_out->buf.iova = buf_entry->meta_buffer.iova;
 		meta_1_out->uid.id = MTKCAM_IPI_RAW_META_STATS_1;
@@ -4390,19 +4382,13 @@ static void isp_tx_frame_worker(struct work_struct *work)
 			frame_data->raw_param.bin_flag = ctx->pipe->res_config.bin_limit;
 	}
 
-	if (ctx->rpmsg_dev) {
-		rpmsg_send(ctx->rpmsg_dev->rpdev.ept, &event, sizeof(event));
-
-		dev_dbg(cam->dev,
-			 "%s: rpmsg_send id: %d, ctx:%d, seq:%d, bin:(0x%x)\n",
-			 req->req.debug_str, event.cmd_id, session->session_id,
-			 req_stream_data->frame_seq_no,
-			 frame_data->raw_param.bin_flag);
-	} else {
-		dev_dbg(cam->dev, "%s: rpmsg_dev not exist: %d, ctx:%d, req:%d\n",
-			__func__, event.cmd_id, session->session_id,
-			req_stream_data->frame_seq_no);
-	}
+	scp_ipi_send(cam->scp, SCP_IPI_ISP_FRAME, &event,
+		     sizeof(event), MTK_CAM_IPI_SEND_TIMEOUT);
+	dev_dbg(cam->dev,
+		 "%s: IPI send id: %d, ctx:%d, seq:%d, bin:(0x%x)\n",
+		 req->req.debug_str, event.cmd_id, session->session_id,
+		 req_stream_data->frame_seq_no,
+		 frame_data->raw_param.bin_flag);
 }
 
 bool mtk_cam_sv_req_enqueue(struct mtk_cam_ctx *ctx,
@@ -4778,27 +4764,24 @@ int isp_composer_create_session(struct mtk_cam_ctx *ctx)
 	struct mtkcam_ipi_event event;
 	struct mtkcam_ipi_session_cookie *session = &event.cookie;
 	struct mtkcam_ipi_session_param	*session_data = &event.session_data;
-	int ret;
 
 	memset(&event, 0, sizeof(event));
 	event.cmd_id = CAM_CMD_CREATE_SESSION;
 	session->session_id = ctx->stream_id;
 	session_data->workbuf.iova = ctx->buf_pool.working_buf_iova;
-	/* TODO: separated with SCP case */
-	session_data->workbuf.ccd_fd = ctx->buf_pool.working_buf_fd;
+	session_data->workbuf.scp_addr = ctx->buf_pool.working_buf_scp_addr;
 	session_data->workbuf.size = ctx->buf_pool.working_buf_size;
-	session_data->msg_buf.ccd_fd = ctx->buf_pool.msg_buf_fd;
+	session_data->msg_buf.scp_addr = ctx->buf_pool.msg_buf_scp_addr;
 	session_data->msg_buf.size = ctx->buf_pool.msg_buf_size;
 
-	ret = rpmsg_send(ctx->rpmsg_dev->rpdev.ept, &event, sizeof(event));
+	scp_ipi_send(cam->scp, SCP_IPI_ISP_CMD, &event,
+		     sizeof(event), MTK_CAM_IPI_SEND_TIMEOUT);
 	dev_dbg(cam->dev,
-		"%s: rpmsg_send id: %d, cq_buf(fd:%d,sz:%d, msg_buf(fd:%d,sz%d) ret(%d)\n",
-		__func__, event.cmd_id, session_data->workbuf.ccd_fd,
-		session_data->workbuf.size, session_data->msg_buf.ccd_fd,
-		session_data->msg_buf.size,
-		ret);
-
-	return ret;
+		"%s: IPI send id: %d, cq_buf(scp addr:%x,sz:%d, msg_buf(scp addr:%x,sz%d)\n",
+		__func__, event.cmd_id, session_data->workbuf.scp_addr,
+		session_data->workbuf.size, session_data->msg_buf.scp_addr,
+		session_data->msg_buf.size);
+	return 0;
 }
 
 void isp_composer_destroy_session(struct mtk_cam_ctx *ctx)
@@ -4810,8 +4793,9 @@ void isp_composer_destroy_session(struct mtk_cam_ctx *ctx)
 	memset(&event, 0, sizeof(event));
 	event.cmd_id = CAM_CMD_DESTROY_SESSION;
 	session->session_id = ctx->stream_id;
-	rpmsg_send(ctx->rpmsg_dev->rpdev.ept, &event, sizeof(event));
-	dev_info(cam->dev, "rpmsg_send id: %d\n", event.cmd_id);
+	scp_ipi_send(cam->scp, SCP_IPI_ISP_CMD, &event,
+		     sizeof(event), MTK_CAM_IPI_SEND_TIMEOUT);
+	dev_info(cam->dev, "IPI send id: %d\n", event.cmd_id);
 }
 #endif
 
@@ -4829,8 +4813,9 @@ isp_composer_hw_config(struct mtk_cam_device *cam,
 	session->session_id = ctx->stream_id;
 	memcpy(config, config_param, sizeof(*config_param));
 	dev_dbg(cam->dev, "%s sw_feature:%d\n", __func__, config->sw_feature);
-	rpmsg_send(ctx->rpmsg_dev->rpdev.ept, &event, sizeof(event));
-	dev_dbg(cam->dev, "rpmsg_send id: %d\n", event.cmd_id);
+	scp_ipi_send(cam->scp, SCP_IPI_ISP_CMD, &event,
+		     sizeof(event), MTK_CAM_IPI_SEND_TIMEOUT);
+	dev_dbg(cam->dev, "IPI send id: %d\n", event.cmd_id);
 
 	/* For debug dump file */
 	memcpy(&ctx->config_params, config_param, sizeof(*config_param));
@@ -5356,67 +5341,36 @@ int mtk_cam_dev_config(struct mtk_cam_ctx *ctx, bool streaming, bool config_pipe
 	return 0;
 }
 
-
-static int mtk_cam_ctx_get_ipi_id(struct mtk_cam_ctx *ctx, unsigned int pipe_id)
-{
-	unsigned int ipi_id = CCD_IPI_ISP_MAIN + pipe_id - MTKCAM_SUBDEV_RAW_START;
-
-	if (ipi_id < CCD_IPI_ISP_MAIN || ipi_id > CCD_IPI_ISP_TRICAM) {
-		dev_info(ctx->cam->dev,
-			"%s: mtk_raw_pipeline(%d), ipi_id(%d) invalid(min:%d,max:%d)\n",
-			__func__, pipe_id, ipi_id, CCD_IPI_ISP_MAIN,
-			CCD_IPI_ISP_TRICAM);
-		return -EINVAL;
-	}
-
-	dev_dbg(ctx->cam->dev, "%s: mtk_raw_pipeline(%d), ipi_id(%d)\n",
-		__func__, pipe_id, ipi_id);
-
-	return ipi_id;
-}
-
 #if CCD_READY
-static int isp_composer_init(struct mtk_cam_ctx *ctx, unsigned int pipe_id)
+static int isp_composer_init(struct mtk_cam_device *cam)
 {
-	struct mtk_cam_device *cam = ctx->cam;
 	struct device *dev = cam->dev;
-	struct mtk_ccd *ccd;
-	struct rproc_subdev *rpmsg_subdev;
-	struct rpmsg_channel_info *msg = &ctx->rpmsg_channel;
-	int ipi_id;
+	int ret;
 
-	/* Create message client */
-	ccd = (struct mtk_ccd *)cam->rproc_handle->priv;
-	rpmsg_subdev = ccd->rpmsg_subdev;
-
-	ipi_id = mtk_cam_ctx_get_ipi_id(ctx, pipe_id);
-	if (ipi_id < 0)
-		return -EINVAL;
-
-	snprintf(msg->name, RPMSG_NAME_SIZE, "mtk-camsys\%d", pipe_id);
-	msg->src = ipi_id;
-	ctx->rpmsg_dev = mtk_create_client_msgdevice(rpmsg_subdev, msg);
-	if (!ctx->rpmsg_dev)
-		return -EINVAL;
-
-	ctx->rpmsg_dev->rpdev.ept = rpmsg_create_ept(&ctx->rpmsg_dev->rpdev,
-						     isp_composer_handler,
-						     cam, *msg);
-	if (IS_ERR(ctx->rpmsg_dev->rpdev.ept)) {
-		dev_info(dev, "%s failed rpmsg_create_ept, ctx:%d\n",
-			 __func__, ctx->stream_id);
-		goto faile_release_msg_dev;
+	ret = rproc_boot(cam->rproc_handle);
+        if (ret) {
+		dev_err(dev, "failed to rproc_boot\n");
+		return ret;
 	}
 
-	dev_info(dev, "%s initialized composer of ctx:%d, ipi_id:%d\n",
-		 __func__, ctx->stream_id, ipi_id);
+	ret = scp_ipi_register(cam->scp, SCP_IPI_ISP_CMD,
+			       isp_composer_handler, cam);
+	if (ret) {
+		dev_err(dev, "failed to register IPI cmd\n");
+		return ret;
+	}
 
-	return 0;
+	ret = scp_ipi_register(cam->scp, SCP_IPI_ISP_FRAME,
+			       isp_composer_handler, cam);
+	if (ret) {
+		dev_err(dev, "failed to register IPI frame\n");
+		goto unreg_ipi_cmd;
+	}
 
-faile_release_msg_dev:
-	mtk_destroy_client_msgdevice(rpmsg_subdev, &ctx->rpmsg_channel);
-	ctx->rpmsg_dev = NULL;
-	return -EINVAL;
+unreg_ipi_cmd:
+	scp_ipi_unregister(cam->scp, SCP_IPI_ISP_CMD);
+
+	return ret;
 }
 #endif
 
@@ -5490,41 +5444,17 @@ struct mtk_cam_ctx *mtk_cam_start_ctx(struct mtk_cam_device *cam,
 	is_first_ctx = !cam->composer_cnt;
 	if (is_first_ctx) {
 		cam->running_job_count = 0;
-
 		dev_info(cam->dev, "%s: power on camsys\n", __func__);
 		pm_runtime_get_sync(cam->dev);
-
-		/* power on the remote proc device */
-		if (!cam->rproc_handle)  {
-			/* Get the remote proc device of composers */
-			cam->rproc_handle =
-				rproc_get_by_phandle(cam->rproc_phandle);
-			if (!cam->rproc_handle) {
-				dev_info(cam->dev,
-					"fail to get rproc_handle\n");
-				return NULL;
-			}
-			/* Power on remote proc device of composers*/
-			ret = rproc_boot(cam->rproc_handle);
-			if (ret) {
-				dev_info(cam->dev,
-					"failed to rproc_boot:%d\n", ret);
-				goto fail_rproc_put;
-			}
-		}
-
 		/* To catch camsys exception and trigger dump */
 		if (cam->debug_fs)
 			cam->debug_fs->ops->exp_reinit(cam->debug_fs);
 	}
 
 #if CCD_READY
-	if (node->uid.pipe_id >= MTKCAM_SUBDEV_RAW_START &&
-		node->uid.pipe_id < MTKCAM_SUBDEV_RAW_END) {
-		ret = isp_composer_init(ctx, node->uid.pipe_id);
-		if (ret)
-			goto fail_shutdown;
-	}
+	ret = isp_composer_init(cam);
+	if (ret)
+		goto fail_shutdown;
 #endif
 	cam->composer_cnt++;
 
@@ -5640,19 +5570,13 @@ fail_release_buffer_pool:
 	mtk_cam_working_buf_pool_release(ctx);
 fail_uninit_composer:
 #if CCD_READY
-	isp_composer_uninit(ctx);
+	isp_composer_uninit(cam);
 	cam->composer_cnt--;
 fail_shutdown:
 	if (is_first_ctx) {
 		pm_runtime_mark_last_busy(cam->dev);
 		pm_runtime_put_sync_autosuspend(cam->dev);
 		rproc_shutdown(cam->rproc_handle);
-	}
-fail_rproc_put:
-	if (is_first_ctx) {
-		rproc_put(cam->rproc_handle);
-		cam->rproc_handle = NULL;
-		cam->composer_cnt = 0;
 	}
 #endif
 	return NULL;
@@ -5761,7 +5685,7 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct media_entity *entity)
 		ctx->sv_pipe[i] = NULL;
 		ctx->used_sv_dev[i] = 0;
 	}
-	isp_composer_uninit(ctx);
+	isp_composer_uninit(cam);
 		cam->composer_cnt--;
 
 	dev_info(cam->dev, "%s: ctx-%d:  composer_cnt:%d\n",
@@ -7164,7 +7088,7 @@ static int mtk_cam_probe(struct platform_device *pdev)
 
 	pm_runtime_enable(dev);
 
-	ret = mtk_cam_of_rproc(cam_dev);
+	ret = mtk_cam_of_rproc(cam_dev, pdev);
 	if (ret)
 		goto fail_destroy_mutex;
 

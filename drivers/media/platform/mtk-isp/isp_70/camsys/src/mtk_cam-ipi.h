@@ -65,10 +65,8 @@ struct mtkcam_ipi_sw_buffer {
 #else
 	__u32 iova;
 #endif
-	union {
-		__u32 ccd_fd;
-		__u32 scp_addr;
-	};
+        __u32 fd;
+        __u32 scp_addr;
 	__u32 size;
 } __attribute__ ((__packed__));
 
