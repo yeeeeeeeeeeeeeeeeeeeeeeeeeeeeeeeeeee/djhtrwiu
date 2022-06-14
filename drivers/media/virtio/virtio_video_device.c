@@ -1026,6 +1026,8 @@ static void virtio_video_worker(struct work_struct *work)
 	}
 	mutex_unlock(src_vq->lock);
 
+	virtio_video_cmd_resource_queue_submit(vv);
+
 	v4l2_m2m_job_finish(vvd->m2m_dev, stream->fh.m2m_ctx);
 }
 

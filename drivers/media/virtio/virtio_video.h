@@ -207,6 +207,7 @@ struct virtio_video_stream {
 	struct work_struct work;
 	struct video_format_frame *current_frame;
 	struct mutex event_mutex;
+	uint32_t bufs;
 };
 
 struct virtio_video_buffer {
@@ -362,6 +363,8 @@ int virtio_video_cmd_set_control(struct virtio_video *vv,
 int virtio_video_cmd_get_control(struct virtio_video *vv,
 				 struct virtio_video_stream *stream,
 				 uint32_t ctrl);
+
+void virtio_video_cmd_resource_queue_submit(struct virtio_video *vv);
 
 void virtio_video_queue_res_chg_event(struct virtio_video_stream *stream);
 void virtio_video_queue_eos_event(struct virtio_video_stream *stream);
