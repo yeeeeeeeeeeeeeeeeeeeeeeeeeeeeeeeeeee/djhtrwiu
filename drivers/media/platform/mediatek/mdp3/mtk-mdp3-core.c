@@ -47,9 +47,58 @@ static const struct mtk_mdp_driver_data mt8183_mdp_driver_data = {
 	.mdp_mutex_table_idx = mt8183_mutex_idx,
 };
 
+static const enum mdp_comp_event mt8186_mdp_event[] = {
+	RDMA0_SOF,
+	RDMA0_DONE,
+	RSZ0_SOF,
+	RSZ1_SOF,
+	TDSHP0_SOF,
+	WROT0_SOF,
+	WROT0_DONE,
+	WROT1_SOF,
+	WROT1_DONE
+};
+
+static const struct mdp_platform_config mt8186_plat_cfg = {
+	.rdma_support_10bit		= true,
+	.rdma_rsz1_sram_sharing		= true,
+	.rdma_upsample_repeat_only	= true,
+	.rsz_disable_dcm_small_sample	= false,
+	.wrot_filter_constraint		= false,
+	.gce_event_offset		= 0,
+	.event				= mt8186_mdp_event,
+	.gce_event_len			= ARRAY_SIZE(mt8186_mdp_event),
+};
+
+static const struct of_device_id mt8186_mdp_probe_infra[MDP_INFRA_MAX] = {
+	[MDP_INFRA_MMSYS] = { .compatible = "mediatek,mt8186-mdpsys" },
+	[MDP_INFRA_MUTEX] = { .compatible = "mediatek,mt8186-mdp3-mutex" },
+	[MDP_INFRA_SCP] = { .compatible = "mediatek,mt8186-scp" }
+};
+
+static const u32 mt8186_mutex_idx[MDP_MAX_COMP_COUNT] = {
+	[MDP_COMP_RDMA0] = MUTEX_MOD_IDX_MDP_RDMA0,
+	[MDP_COMP_RSZ0] = MUTEX_MOD_IDX_MDP_RSZ0,
+	[MDP_COMP_RSZ1] = MUTEX_MOD_IDX_MDP_RSZ1,
+	[MDP_COMP_TDSHP0] = MUTEX_MOD_IDX_MDP_TDSHP0,
+	[MDP_COMP_WROT0] = MUTEX_MOD_IDX_MDP_WROT0,
+	[MDP_COMP_HDR0] = MUTEX_MOD_IDX_MDP_HDR0,
+	[MDP_COMP_AAL0] = MUTEX_MOD_IDX_MDP_AAL0,
+	[MDP_COMP_COLOR0] = MUTEX_MOD_IDX_MDP_COLOR0,
+};
+
+static const struct mtk_mdp_driver_data mt8186_mdp_driver_data = {
+	.mdp_probe_infra = mt8186_mdp_probe_infra,
+	.mdp_cfg = &mt8186_plat_cfg,
+	.mdp_mutex_table_idx = mt8186_mutex_idx,
+};
+
 static const struct of_device_id mdp_of_ids[] = {
 	{ .compatible = "mediatek,mt8183-mdp3-rdma",
 	  .data = &mt8183_mdp_driver_data,
+	},
+	{ .compatible = "mediatek,mt8186-mdp3-rdma",
+	  .data = &mt8186_mdp_driver_data,
 	},
 	{},
 };
@@ -218,7 +267,7 @@ static int mdp_probe(struct platform_device *pdev)
 		goto err_return;
 	}
 	event_ofst = mdp->mdp_data->mdp_cfg->gce_event_offset;
-	for (i = RDMA0_SOF; i < MDP_MAX_EVENT_COUNT; i++) {
+	for (i = RDMA0_SOF; i <  mdp->mdp_data->mdp_cfg->gce_event_len; i++) {
 		s32 event_id;
 
 		if (!dev)
@@ -281,6 +330,7 @@ static int mdp_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, mdp);
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+	dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
 
 	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
 	if (ret) {
