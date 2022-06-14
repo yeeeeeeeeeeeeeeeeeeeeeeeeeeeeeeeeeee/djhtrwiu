@@ -47,9 +47,44 @@ static const struct mtk_mdp_driver_data mt8183_mdp_driver_data = {
 	.mdp_mutex_table_idx = mt8183_mutex_idx,
 };
 
+static const struct mdp_platform_config mt8186_plat_cfg = {
+	.rdma_support_10bit		= true,
+	.rdma_rsz1_sram_sharing		= true,
+	.rdma_upsample_repeat_only	= true,
+	.rsz_disable_dcm_small_sample	= false,
+	.wrot_filter_constraint		= false,
+	.gce_event_offset		= 0,
+};
+
+static const struct of_device_id mt8186_mdp_probe_infra[MDP_INFRA_MAX] = {
+	[MDP_INFRA_MMSYS] = { .compatible = "mediatek,mt8186-mdpsys" },
+	[MDP_INFRA_MUTEX] = { .compatible = "mediatek,mt8186-mdp3-mutex0" },
+	[MDP_INFRA_SCP] = { .compatible = "mediatek,mt8186-scp" }
+};
+
+static const u32 mt8186_mutex_idx[MDP_MAX_COMP_COUNT] = {
+	[MDP_COMP_RDMA0] = MUTEX_MOD_IDX_MDP_RDMA0,
+	[MDP_COMP_RSZ0] = MUTEX_MOD_IDX_MDP_RSZ0,
+	[MDP_COMP_RSZ1] = MUTEX_MOD_IDX_MDP_RSZ1,
+	[MDP_COMP_TDSHP0] = MUTEX_MOD_IDX_MDP_TDSHP0,
+	[MDP_COMP_WROT0] = MUTEX_MOD_IDX_MDP_WROT0,
+	[MDP_COMP_HDR0] = MUTEX_MOD_IDX_MDP_HDR0,
+	[MDP_COMP_AAL0] = MUTEX_MOD_IDX_MDP_AAL0,
+	[MDP_COMP_COLOR0] = MUTEX_MOD_IDX_MDP_COLOR0,
+};
+
+static const struct mtk_mdp_driver_data mt8186_mdp_driver_data = {
+	.mdp_probe_infra = mt8186_mdp_probe_infra,
+	.mdp_cfg = &mt8186_plat_cfg,
+	.mdp_mutex_table_idx = mt8186_mutex_idx,
+};
+
 static const struct of_device_id mdp_of_ids[] = {
 	{ .compatible = "mediatek,mt8183-mdp3-rdma",
 	  .data = &mt8183_mdp_driver_data,
+	},
+	{ .compatible = "mediatek,mt8186-mdp3-rdma0",
+	  .data = &mt8186_mdp_driver_data,
 	},
 	{},
 };
@@ -65,6 +100,7 @@ static struct platform_device *__get_pdev_by_id(struct platform_device *pdev,
 
 	if (!pdev)
 		return NULL;
+	pr_err("start __get_pdev_by_id %d!\n",id);
 
 	if (id < MDP_INFRA_MMSYS || id >= MDP_INFRA_MAX) {
 		dev_err(&pdev->dev, "Illegal infra id %d\n", id);
@@ -76,7 +112,9 @@ static struct platform_device *__get_pdev_by_id(struct platform_device *pdev,
 		dev_err(&pdev->dev, "have no driver data to find node\n");
 		return NULL;
 	}
+	pr_err("start of_device_get_match_data %d!\n",id);
 	compat = mdp_data->mdp_probe_infra[id].compatible;
+	pr_err("after of_device_get_match_data %s!\n",compat);
 
 	node = of_find_compatible_node(NULL, NULL, compat);
 	if (WARN_ON(!node)) {
@@ -85,6 +123,7 @@ static struct platform_device *__get_pdev_by_id(struct platform_device *pdev,
 	}
 
 	mdp_pdev = of_find_device_by_node(node);
+	pr_err("after of_find_device_by_node name %s\n",mdp_pdev->name);
 	of_node_put(node);
 	if (WARN_ON(!mdp_pdev)) {
 		dev_err(&pdev->dev, "find pdev from id %d failed\n", id);
@@ -188,9 +227,11 @@ static int mdp_probe(struct platform_device *pdev)
 		ret = -ENOMEM;
 		goto err_return;
 	}
-
+	pr_err("start mdp_probe!\n");
 	mdp->pdev = pdev;
+	pr_err("before of_device_get_match_data!\n");
 	mdp->mdp_data = of_device_get_match_data(&pdev->dev);
+	pr_err("after of_device_get_match_data!\n");
 
 	mm_pdev = __get_pdev_by_id(pdev, MDP_INFRA_MMSYS);
 	if (!mm_pdev) {
@@ -198,13 +239,16 @@ static int mdp_probe(struct platform_device *pdev)
 		goto err_return;
 	}
 	mdp->mdp_mmsys = &mm_pdev->dev;
+	pr_err("after mdp_mmsys!\n");
 
 	mm_pdev = __get_pdev_by_id(pdev, MDP_INFRA_MUTEX);
 	if (WARN_ON(!mm_pdev)) {
 		ret = -ENODEV;
 		goto err_return;
 	}
+	pr_err("after MDP_INFRA_MUTEX!\n");
 	for (i = 0; i < MDP_PIPE_MAX; i++) {
+		pr_err("enter for MDP_INFRA_MUTEX i %d!\n",i);
 		mdp->mdp_mutex[i] = mtk_mutex_get(&mm_pdev->dev);
 		if (!mdp->mdp_mutex[i]) {
 			ret = -ENODEV;
@@ -218,8 +262,10 @@ static int mdp_probe(struct platform_device *pdev)
 		goto err_return;
 	}
 	event_ofst = mdp->mdp_data->mdp_cfg->gce_event_offset;
+		pr_err("after gce_event_offset event_ofst %d!\n",event_ofst);
 	for (i = RDMA0_SOF; i < MDP_MAX_EVENT_COUNT; i++) {
 		s32 event_id;
+		pr_err("enter gce_event_offset event_ofst %d!\n",event_ofst);
 
 		if (!dev)
 			return -EINVAL;
@@ -235,8 +281,12 @@ static int mdp_probe(struct platform_device *pdev)
 		dev_dbg(dev, "Get event id:%d\n", mdp->event[i]);
 	}
 	of_node_put(mdp_node);
+	pr_err("before  mdp_component_init\n");
 
 	ret = mdp_component_init(mdp);
+	
+	pr_err("after  mdp_component_init\n");
+	
 	if (ret) {
 		dev_err(dev, "Failed to initialize mdp components\n");
 		goto err_return;
@@ -281,6 +331,7 @@ static int mdp_probe(struct platform_device *pdev)
 	platform_set_drvdata(pdev, mdp);
 
 	vb2_dma_contig_set_max_seg_size(&pdev->dev, DMA_BIT_MASK(32));
+	dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34));
 
 	ret = v4l2_device_register(dev, &mdp->v4l2_dev);
 	if (ret) {

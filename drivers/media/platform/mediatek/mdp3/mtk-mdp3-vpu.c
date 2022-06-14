@@ -237,6 +237,7 @@ static struct img_config *mdp_config_get(struct mdp_vpu_dev *vpu,
 	vpu->pool->cfg_count[id]++;
 	config = &vpu->pool->configs[id];
 	*addr = vpu->work_addr + ((uintptr_t)config - (uintptr_t)vpu->work);
+
 	mutex_unlock(vpu->lock);
 
 	return config;
@@ -302,6 +303,7 @@ int mdp_vpu_process(struct mdp_vpu_ctx *ctx, struct img_ipi_frameparam *param)
 	memset(ctx->config, 0, sizeof(*ctx->config));
 	param->config_data.va = (unsigned long)ctx->config;
 	param->config_data.pa = ctx->inst_addr;
+
 	param->drv_data = (unsigned long)ctx;
 
 	memcpy((void *)ctx->vpu_dev->work, param, sizeof(*param));

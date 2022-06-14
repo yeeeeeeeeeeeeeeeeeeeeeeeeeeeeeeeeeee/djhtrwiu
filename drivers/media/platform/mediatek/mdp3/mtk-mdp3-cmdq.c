@@ -83,6 +83,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		if (is_output_disable(ctx->param, count))
 			continue;
 		id = ctx->comp->id;
+		//pr_err("before mtk_mutex_write_mod %d",index);
 		mtk_mutex_write_mod(mutex[mutex_id],
 				    data->mdp_mutex_table_idx[id], false);
 	}
@@ -107,7 +108,7 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		}
 	}
 	mtk_mutex_write_sof(mutex[mutex_id],
-			    MUTEX_SOF_IDX_SINGLE_MODE, false);
+			    MUTEX_SOF_IDX_SINGLE_MODE);
 
 	return 0;
 }
@@ -144,9 +145,11 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			case MDP_COMP_RSZ1:
 				MM_REG_CLEAR(cmd, RSZ1_SOF);
 				break;
+/*
 			case MDP_COMP_WDMA:
 				MM_REG_CLEAR(cmd, WDMA0_SOF);
 				break;
+*/
 			case MDP_COMP_WROT0:
 				MM_REG_CLEAR(cmd, WROT0_SOF);
 				break;
@@ -156,7 +159,7 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 		}
 
 		/* Enable the mutex */
-		mtk_mutex_enable_by_cmdq(mutex[mutex_id], (void *)cmd->pkt);
+		mtk_mutex_enable_by_cmdq(mutex[mutex_id], (void *)&cmd->pkt);
 
 		/* Wait SOF events and clear mutex modules (optional) */
 		for (index = 0; index < subfrm->num_sofs; index++) {
@@ -173,9 +176,11 @@ static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
 			case MDP_COMP_RSZ1:
 				MM_REG_WAIT(cmd, RSZ1_SOF);
 				break;
+/*
 			case MDP_COMP_WDMA:
 				MM_REG_WAIT(cmd, WDMA0_SOF);
 				break;
+*/
 			case MDP_COMP_WROT0:
 				MM_REG_WAIT(cmd, WROT0_SOF);
 				break;
@@ -216,6 +221,7 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 	struct mdp_comp_ctx *ctx;
 	int index, ret;
 
+
 	/* Acquire components */
 	ret = mdp_path_subfrm_require(&subfrm, path, cmd, count);
 	if (ret)
@@ -223,7 +229,11 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 	/* Enable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
-		cmdq_pkt_write_mask(cmd->pkt, set->subsys_id, set->reg,
+/*
+		pr_err("num_sets %d set->subsys_id %d set->reg %x set->value %x",
+			ctrl->num_sets,set->subsys_id, set->reg,set->value);
+			*/
+		cmdq_pkt_write_mask(&cmd->pkt, set->subsys_id, set->reg,
 				    set->value, 0xFFFFFFFF);
 	}
 	/* Config sub-frame information */
@@ -258,7 +268,7 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 	/* Disable mux settings */
 	for (index = 0; index < ctrl->num_sets; index++) {
 		set = &ctrl->sets[index];
-		cmdq_pkt_write_mask(cmd->pkt, set->subsys_id, set->reg,
+		cmdq_pkt_write_mask(&cmd->pkt, set->subsys_id, set->reg,
 				    0, 0xFFFFFFFF);
 	}
 
@@ -307,30 +317,72 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmdq_cmd *cmd,
 	return 0;
 }
 
+static int mdp_cmdq_pkt_create(struct cmdq_client *client, struct cmdq_pkt *pkt,
+			       size_t size)
+{
+	struct device *dev;
+	dma_addr_t dma_addr;
+
+	pkt->va_base = kzalloc(size, GFP_KERNEL);
+	if (!pkt->va_base) {
+		kfree(pkt);
+		return -ENOMEM;
+	}
+	pkt->buf_size = size;
+	pkt->cl = (void *)client;
+
+	dev = client->chan->mbox->dev;
+	dma_addr = dma_map_single(dev, pkt->va_base, pkt->buf_size,
+				  DMA_TO_DEVICE);
+	if (dma_mapping_error(dev, dma_addr)) {
+		dev_err(dev, "dma map failed, size=%u\n", (u32)(u64)size);
+		kfree(pkt->va_base);
+		return -ENOMEM;
+	}
+
+	pkt->pa_base = dma_addr;
+
+	return 0;
+}
+
+static void mdp_cmdq_pkt_destroy(struct cmdq_pkt *pkt)
+{
+	struct cmdq_client *client = (struct cmdq_client *)pkt->cl;
+
+	dma_unmap_single(client->chan->mbox->dev, pkt->pa_base, pkt->buf_size,
+			 DMA_TO_DEVICE);
+	kfree(pkt->va_base);
+}
+
 static void mdp_auto_release_work(struct work_struct *work)
 {
-	struct mdp_cmdq_cb_param *cb_param;
+	struct mdp_cmdq_cmd *cmd;
 	struct mdp_dev *mdp;
 
-	cb_param = container_of(work, struct mdp_cmdq_cb_param,
+	cmd = container_of(work, struct mdp_cmdq_cmd,
 				auto_release_work);
-	mdp = cb_param->mdp;
+	mdp = cmd->mdp;
 
 	mtk_mutex_unprepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
-	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-			    cb_param->num_comps);
+
+	mdp_comp_clocks_off(&mdp->pdev->dev, cmd->comps,
+			    cmd->num_comps);
 
 	atomic_dec(&mdp->job_count);
+
 	wake_up(&mdp->callback_wq);
 
-	cmdq_pkt_destroy(cb_param->pkt);
-	kfree(cb_param->comps);
-	kfree(cb_param);
+	return;
+	cmdq_pkt_destroy(&cmd->pkt);
+
+	kfree(cmd);
+
+	kfree(cmd->comps);
 }
 
 static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 {
-	struct mdp_cmdq_cb_param *cb_param;
+	struct mdp_cmdq_cmd *cmd;
 	struct cmdq_cb_data *data;
 	struct mdp_dev *mdp;
 	struct device *dev;
@@ -341,42 +393,41 @@ static void mdp_handle_cmdq_callback(struct mbox_client *cl, void *mssg)
 	}
 
 	data = (struct cmdq_cb_data *)mssg;
-	cb_param = (struct mdp_cmdq_cb_param *)data->data;
-	mdp = cb_param->mdp;
+	cmd = container_of(data->pkt,struct mdp_cmdq_cmd,pkt);
+	mdp = cmd->mdp;
 	dev = &mdp->pdev->dev;
 
-	if (cb_param->mdp_ctx)
-		mdp_m2m_job_finish(cb_param->mdp_ctx);
+	if (cmd->mdp_ctx)
+		mdp_m2m_job_finish(cmd->mdp_ctx);
 
-	if (cb_param->user_cmdq_cb) {
+	if (cmd->user_cmdq_cb) {
 		struct cmdq_cb_data user_cb_data;
 
 		user_cb_data.sta = data->sta;
-		user_cb_data.data = cb_param->user_cb_data;
-		cb_param->user_cmdq_cb(user_cb_data);
+		user_cb_data.pkt = data->pkt;
+		cmd->user_cmdq_cb(user_cb_data);
 	}
 
-	INIT_WORK(&cb_param->auto_release_work, mdp_auto_release_work);
-	if (!queue_work(mdp->clock_wq, &cb_param->auto_release_work)) {
+	INIT_WORK(&cmd->auto_release_work, mdp_auto_release_work);
+	if (!queue_work(mdp->clock_wq, &cmd->auto_release_work)) {
 		dev_err(dev, "%s:queue_work fail!\n", __func__);
 		mtk_mutex_unprepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
-		mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-				    cb_param->num_comps);
+		mdp_comp_clocks_off(&mdp->pdev->dev, cmd->comps,
+				    cmd->num_comps);
 
 		atomic_dec(&mdp->job_count);
 		wake_up(&mdp->callback_wq);
 
-		cmdq_pkt_destroy(cb_param->pkt);
-		kfree(cb_param->comps);
-		kfree(cb_param);
+		cmdq_pkt_destroy(&cmd->pkt);
+		kfree(cmd->comps);
+		kfree(cmd);
 	}
 }
 
 int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 {
-	struct mdp_cmdq_cmd cmd;
 	struct mdp_path *path = NULL;
-	struct mdp_cmdq_cb_param *cb_param = NULL;
+	struct mdp_cmdq_cmd *cmd = NULL;
 	struct mdp_comp *comps = NULL;
 	struct device *dev = &mdp->pdev->dev;
 	int i, ret;
@@ -387,15 +438,15 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		return -ECANCELED;
 	}
 
-	cb_param = kzalloc(sizeof(*cb_param), GFP_KERNEL);
-	if (!cb_param) {
+	cmd = kzalloc(sizeof(*cmd), GFP_KERNEL);
+
+	if (!cmd) {
 		ret = -ENOMEM;
 		goto err_cmdq_data;
 	}
 
-	cmd.pkt = cmdq_pkt_create(mdp->cmdq_clt, SZ_16K);
-	if (IS_ERR(cmd.pkt)) {
-		ret = PTR_ERR(cmd.pkt);
+	if (mdp_cmdq_pkt_create(mdp->cmdq_clt, &cmd->pkt, SZ_16K)) {
+		ret = -ENOMEM;
 		goto err_cmdq_data;
 	}
 
@@ -432,41 +483,43 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		goto err_cmdq_data;
 	}
 
-	cmd.event = &mdp->event[0];
-	ret = mdp_path_config(mdp, &cmd, path);
+	for (i = 0; i < param->config->num_components; i++) {
+		mdp_comp_clock_on(&mdp->pdev->dev, path->comps[i].comp);
+	}
+
+	mtk_mutex_prepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
+
+	cmd->event = &mdp->event[0];
+	ret = mdp_path_config(mdp, cmd, path);
 	if (ret) {
 		dev_err(dev, "mdp_path_config error\n");
 		goto err_cmdq_data;
 	}
-	cmdq_pkt_finalize(cmd.pkt);
+
+	cmdq_pkt_finalize(&cmd->pkt);
 
 	for (i = 0; i < param->config->num_components; i++)
 		memcpy(&comps[i], path->comps[i].comp,
 		       sizeof(struct mdp_comp));
 
-	cb_param->mdp = mdp;
-	cb_param->user_cmdq_cb = param->cmdq_cb;
-	cb_param->user_cb_data = param->cb_data;
-	cb_param->pkt = cmd.pkt;
-	cb_param->comps = comps;
-	cb_param->num_comps = param->config->num_components;
-	cb_param->mdp_ctx = param->mdp_ctx;
-
-	cmd.pkt->async_cb.data = (void *)cb_param;
 	mdp->cmdq_clt->client.rx_callback = mdp_handle_cmdq_callback;
-
-	mtk_mutex_prepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
-	for (i = 0; i < param->config->num_components; i++)
-		mdp_comp_clock_on(&mdp->pdev->dev, path->comps[i].comp);
+	cmd->mdp = mdp;
+	cmd->user_cmdq_cb = param->cmdq_cb;
+	cmd->user_cb_data = param->cb_data;
+	cmd->comps = comps;
+	cmd->num_comps = param->config->num_components;
+	cmd->mdp_ctx = param->mdp_ctx;
 
 	dma_sync_single_for_device(mdp->cmdq_clt->chan->mbox->dev,
-				   cmd.pkt->pa_base, cmd.pkt->cmd_buf_size,
+				   cmd->pkt.pa_base, cmd->pkt.cmd_buf_size,
 				   DMA_TO_DEVICE);
-	ret = mbox_send_message(mdp->cmdq_clt->chan, cmd.pkt);
+
+	ret = mbox_send_message(mdp->cmdq_clt->chan, &cmd->pkt);
 	if (ret < 0) {
 		dev_err(dev, "mbox send message fail %d!\n", ret);
 		goto err_clock_off;
 	}
+
 	mbox_client_txdone(mdp->cmdq_clt->chan, 0);
 
 	kfree(path);
@@ -474,15 +527,15 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 
 err_clock_off:
 	mtk_mutex_unprepare(mdp->mdp_mutex[MDP_PIPE_RDMA0]);
-	mdp_comp_clocks_off(&mdp->pdev->dev, cb_param->comps,
-			    cb_param->num_comps);
+	mdp_comp_clocks_off(&mdp->pdev->dev, cmd->comps,
+			    cmd->num_comps);
 err_cmdq_data:
 	kfree(path);
 	atomic_dec(&mdp->job_count);
 	wake_up(&mdp->callback_wq);
-	if (cmd.pkt)
-		cmdq_pkt_destroy(cmd.pkt);
+	if (cmd->pkt.buf_size > 0)
+		mdp_cmdq_pkt_destroy(&cmd->pkt);
 	kfree(comps);
-	kfree(cb_param);
+	kfree(cmd);
 	return ret;
 }
