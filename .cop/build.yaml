@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+steps:
+- name: 'gcr.io/${PROJECT_ID}/kernel-aarch64'
+  entrypoint: 'bash'
+  id: 'init'
+  args:
+  - '-c'
+  - |
+        set -ve
+        git checkout -b CUT #Cl under test
+        git format-patch -1
+- name: 'gcr.io/${PROJECT_ID}/kernel-aarch64'
+  timeout: "600s"
+  entrypoint: 'bash'
+  id: 'build_parent'
+  args:
+  - '-c'
+  - |
+        set -ve
+        git checkout CUT~1
+        CHROMEOS_KERNEL_FAMILY=chromeos ./chromeos/scripts/prepareconfig ${_CONFIG}
+        ./scripts/config -d CONFIG_WERROR -d LOCALVERSION_AUTO
+        CROSS_COMPILE=${_CROSS_COMPILE} ARCH=${_ARCH} make olddefconfig 2> /dev/null
+        CROSS_COMPILE=${_CROSS_COMPILE} ARCH=${_ARCH} make -j $(nproc) W=1 C=1 || true
+- name: 'gcr.io/${PROJECT_ID}/kernel-build'
+  timeout: "600s"
+  entrypoint: 'bash'
+  id: 'build_sparse'
+  args:
+  - '-c'
+  - |
+        set -ve
+        git checkout CUT
+        CHROMEOS_KERNEL_FAMILY=chromeos ./chromeos/scripts/prepareconfig ${_CONFIG}
+        ./scripts/config -d CONFIG_WERROR -d LOCALVERSION_AUTO
+        CROSS_COMPILE=${_CROSS_COMPILE} ARCH=${_ARCH} make olddefconfig 2> /dev/null
+        CROSS_COMPILE=${_CROSS_COMPILE} ARCH=${_ARCH} make -j $(nproc) W=1 C=1 2>&1 | tee build_sparse.txt
+        ! grep -i -q -e "error:" -e "warning:" build_sparse.txt
+- name: 'gcr.io/${PROJECT_ID}/kernel-aarch64'
+  timeout: "600s"
+  entrypoint: 'bash'
+  id: 'checkpatch'
+  args:
+  - '-c'
+  - |
+        set -v
+        scripts/checkpatch.pl --show-types --strict --ignore GERRIT_CHANGE_ID \
+                --ignore UNKNOWN_COMMIT_ID --ignore COMMIT_LOG_LONG_LINE \
+                --ignore FILE_PATH_CHANGES  *patch
+substitutions:
+  _CONFIG: "chromiumos-mediatek"
+  _ARCH: "arm64"
+  _CROSS_COMPILE: "aarch64-linux-gnu-"
+  _FETCH_DEPTH: "2"
+timeout: "1200s"
+options:
+ machineType: 'E2_HIGHCPU_32'
