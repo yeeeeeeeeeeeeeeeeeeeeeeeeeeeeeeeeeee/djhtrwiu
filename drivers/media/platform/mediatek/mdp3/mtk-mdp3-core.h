@@ -38,7 +38,10 @@ struct mdp_platform_config {
 	bool	rdma_upsample_repeat_only;
 	bool	rsz_disable_dcm_small_sample;
 	bool	wrot_filter_constraint;
+	u32	tdshp_dyn_contrast_version;
 	u32	gce_event_offset;
+	u32	gce_event_len;
+	const enum mdp_comp_event	*event;
 };
 
 /* indicate which mutex is used by each pipepline */
