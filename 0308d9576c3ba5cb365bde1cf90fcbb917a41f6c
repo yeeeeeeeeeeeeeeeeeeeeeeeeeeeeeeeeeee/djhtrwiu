@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2436da86_b63017f9",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8183_mali_kbase_runtime_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-06-15T11:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ced2731_ab531c26",
+      "revId": "0308d9576c3ba5cb365bde1cf90fcbb917a41f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "eaa5da96_029e3f1b",
         "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8183_mali_kbase_runtime_pm.c",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-15T08:54:01Z",
       "side": 1,
       "message": "Can you replace this with `#if IS_ENABLED(CONFIG_REGULATOR)`, which is the proper format, in another CL?\n\nSame for L83.",
+      "revId": "0308d9576c3ba5cb365bde1cf90fcbb917a41f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3042e1c0_d129f786",
+        "filename": "drivers/gpu/arm/bifrost/platform/mediatek/mt8183_mali_kbase_runtime_pm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2022-06-15T11:27:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaa5da96_029e3f1b",
       "revId": "0308d9576c3ba5cb365bde1cf90fcbb917a41f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
