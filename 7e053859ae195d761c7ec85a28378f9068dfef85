@@ -16,6 +16,24 @@
       "message": "see doc for notes; there are some optional things to consider (selftests? 0day build bot?), but probably not blocking\n\nCR+1, since you need to regenerate the merge now that you\u0027ve pulled a few more commits",
       "revId": "7e053859ae195d761c7ec85a28378f9068dfef85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abee88fe_00de9928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2022-06-15T11:34:13Z",
+      "side": 1,
+      "message": "Regenerated the merge, adding new commits and rebasing to current ToT.",
+      "parentUuid": "2c10e197_1ccfb2d0",
+      "revId": "7e053859ae195d761c7ec85a28378f9068dfef85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
