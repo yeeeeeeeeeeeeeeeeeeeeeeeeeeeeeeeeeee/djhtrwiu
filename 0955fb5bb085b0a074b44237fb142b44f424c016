@@ -52,6 +52,24 @@
       "parentUuid": "26b41c2b_96fca3a3",
       "revId": "0955fb5bb085b0a074b44237fb142b44f424c016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e5e54c_c43df705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-06-17T20:50:25Z",
+      "side": 1,
+      "message": "Still LGTM.",
+      "parentUuid": "7becb8bf_0eedfa37",
+      "revId": "0955fb5bb085b0a074b44237fb142b44f424c016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
