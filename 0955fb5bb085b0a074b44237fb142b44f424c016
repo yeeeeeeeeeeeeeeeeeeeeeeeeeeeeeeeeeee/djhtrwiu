@@ -16,6 +16,24 @@
       "message": "BUG\u003d? TEST\u003d?\n\nI still think it would be wise to run the selftests (I showed how on the doc) and possibly the built-in (i.e., run at boot/module-load time) tests.\n\nYou\u0027ll also need to actually enable the CONFIG in chromeos/config/* eventually.",
       "revId": "0955fb5bb085b0a074b44237fb142b44f424c016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b41c2b_96fca3a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2022-06-17T06:56:53Z",
+      "side": 1,
+      "message": "Yes I\u0027ve built the image with CONFIG_WIREGUARD and CONFIG_WIREGUARD_DEBUG and verified it on an eve. After your comment in the doc I\u0027ve successfully run selftests in the merged tree as well.\n\nUpdated BUG\u003d and TEST\u003d fields. Would you take a final look before I\u0027ll merge it?",
+      "parentUuid": "7a0d3902_e3a9598b",
+      "revId": "0955fb5bb085b0a074b44237fb142b44f424c016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
