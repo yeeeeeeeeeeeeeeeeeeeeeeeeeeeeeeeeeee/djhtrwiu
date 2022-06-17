@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ceec89_ae1067c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-06-17T00:20:57Z",
+      "side": 1,
+      "message": "Please also cherry-pick 71af6bae771a6 drm/i915/dg2: fix snps buf trans for uhbr, which Fixes this commit.",
+      "revId": "236722fe20956eb38cb77e34a931282605bffbaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
