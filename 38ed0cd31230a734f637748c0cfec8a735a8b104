@@ -16,6 +16,23 @@
       "message": "Thanks for the review!",
       "revId": "38ed0cd31230a734f637748c0cfec8a735a8b104",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e91b9e3_e478167e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356183
+      },
+      "writtenOn": "2022-06-19T10:42:08Z",
+      "side": 1,
+      "message": "Looks like there\u0027s some issue on non-x86 platforms. I\u0027ll take a look.",
+      "revId": "38ed0cd31230a734f637748c0cfec8a735a8b104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
