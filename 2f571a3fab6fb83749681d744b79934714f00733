@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0681ff1_02ac14bb",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-21T10:33:45Z",
+      "side": 1,
+      "message": "can we add if size \u003e sizeof(*roi)",
+      "revId": "2f571a3fab6fb83749681d744b79934714f00733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d20d23_d3167c87",
+        "filename": "drivers/media/usb/uvc/uvc_video.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-06-21T10:33:45Z",
+      "side": 1,
+      "message": "and here replace sizeof(roi) with size",
+      "revId": "2f571a3fab6fb83749681d744b79934714f00733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
