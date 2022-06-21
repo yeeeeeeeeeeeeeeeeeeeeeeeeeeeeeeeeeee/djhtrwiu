@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94d6b08d_0fd298bd",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-21T01:35:08Z",
+      "side": 1,
+      "message": "No, I think we don\u0027t know about v4l2_type in the caller. \"mapping\" is an output parameter in this function, usually NULL when called. We iterate through ctrl-\u003einfo.mappings to find it.",
+      "parentUuid": "98b5a610_fb2768d2",
+      "revId": "34f73d7fd5039efe5cb845ca49852b7e19e9ed67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "feeadefa_09fa538b",
         "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-06-20T09:29:42Z",
       "side": 1,
       "message": "I thing we ned to return error if master_map is compound, instead of using value 0",
+      "revId": "34f73d7fd5039efe5cb845ca49852b7e19e9ed67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "687bfedc_e67de870",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-21T01:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feeadefa_09fa538b",
       "revId": "34f73d7fd5039efe5cb845ca49852b7e19e9ed67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2022-06-20T09:29:42Z",
       "side": 1,
       "message": "you need to es this before you add it to the list",
+      "revId": "34f73d7fd5039efe5cb845ca49852b7e19e9ed67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e6f2a0_539eefc6",
+        "filename": "drivers/media/usb/uvc/uvc_ctrl.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2429,
+      "author": {
+        "id": 1540494
+      },
+      "writtenOn": "2022-06-21T01:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ea4516_9e759638",
       "revId": "34f73d7fd5039efe5cb845ca49852b7e19e9ed67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
