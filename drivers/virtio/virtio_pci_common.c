@@ -514,6 +514,7 @@ static int virtio_pci_probe(struct pci_dev *pci_dev,
 {
 	struct virtio_pci_device *vp_dev, *reg_dev = NULL;
 	int rc;
+	int msix_enabled;
 
 	/* allocate our structure and fill it out */
 	vp_dev = kzalloc(sizeof(struct virtio_pci_device), GFP_KERNEL);
@@ -527,8 +528,12 @@ static int virtio_pci_probe(struct pci_dev *pci_dev,
 	INIT_LIST_HEAD(&vp_dev->virtqueues);
 	spin_lock_init(&vp_dev->lock);
 
+	/* HACK: bypass legacy interrupt setup */
+	msix_enabled = pci_dev->msix_enabled;
+	pci_dev->msix_enabled = 1;
 	/* enable the device */
 	rc = pci_enable_device(pci_dev);
+	pci_dev->msix_enabled = msix_enabled;
 	if (rc)
 		goto err_enable_device;
 
