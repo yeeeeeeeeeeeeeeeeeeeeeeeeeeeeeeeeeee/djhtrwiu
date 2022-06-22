@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc8f56ea_a0d9994b",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2042,
+      "author": {
+        "id": 1524022
+      },
+      "writtenOn": "2022-06-22T22:04:31Z",
+      "side": 1,
+      "message": "replace with \"that\"",
+      "range": {
+        "startLine": 2042,
+        "startChar": 28,
+        "endLine": 2042,
+        "endChar": 30
+      },
+      "revId": "a9d83d264db1aa3dcc2b8ee8ec797bd4a784a484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74aa33df_325609d6",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2043,
+      "author": {
+        "id": 1524022
+      },
+      "writtenOn": "2022-06-22T22:04:31Z",
+      "side": 1,
+      "message": "remove the probably 😊",
+      "range": {
+        "startLine": 2043,
+        "startChar": 40,
+        "endLine": 2043,
+        "endChar": 48
+      },
+      "revId": "a9d83d264db1aa3dcc2b8ee8ec797bd4a784a484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9eb813b_e3e843b4",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2045,
+      "author": {
+        "id": 1524022
+      },
+      "writtenOn": "2022-06-22T22:04:31Z",
+      "side": 1,
+      "message": "My concern here, is that since you\u0027re jumping to the last word in the page, you\u0027re breaking cache prefetching. Would be interesting to compare this vs the \"dumb loop\" since that one is very cache prefetch friendly",
+      "revId": "a9d83d264db1aa3dcc2b8ee8ec797bd4a784a484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
