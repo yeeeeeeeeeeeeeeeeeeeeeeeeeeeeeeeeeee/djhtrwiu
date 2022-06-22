@@ -18,6 +18,8 @@
 #include <linux/io.h>
 #include <linux/mm.h>
 #include <linux/module.h>
+#include <linux/of_fdt.h>
+#include <linux/of_reserved_mem.h>
 #include <linux/scatterlist.h>
 #include <linux/slab.h>
 #include <linux/vmalloc.h>
@@ -390,6 +392,13 @@ static int __add_cma_heap(struct cma *cma, void *data)
 	return 0;
 }
 
+/* TODO, defined in cma.h after 5.10 */
+#ifndef CMA_MIN_ALIGNMENT_BYTES
+#define CMA_MIN_ALIGNMENT_BYTES 0x200000
+#endif
+
+static struct cma *dma_buf_cma;
+
 static int add_default_cma_heap(void)
 {
 	struct cma *default_cma = dev_get_cma_area(NULL);
@@ -398,8 +407,47 @@ static int add_default_cma_heap(void)
 	if (default_cma)
 		ret = __add_cma_heap(default_cma, NULL);
 
+	pr_info("dmabuf heaps add cma:%s heap ret%d.", cma_get_name(default_cma), ret);
+
+	if (dma_buf_cma) {
+		ret = __add_cma_heap(dma_buf_cma, NULL);
+		pr_info("dmabuf heaps add cma:%s heap ret%d.", cma_get_name(dma_buf_cma), ret);
+	}
 	return ret;
 }
 module_init(add_default_cma_heap);
+
+static int __init dma_buf_heap_cma_init(struct reserved_mem *rmem)
+{
+	unsigned long node = rmem->fdt_node;
+	struct cma *cma;
+	int err;
+
+	if (!of_get_flat_dt_prop(node, "reusable", NULL) ||
+	    of_get_flat_dt_prop(node, "no-map", NULL)) {
+		pr_err("Reserved memory: incorrect flag\n");
+		return -EINVAL;
+	}
+
+	if (!IS_ALIGNED(rmem->base | rmem->size, CMA_MIN_ALIGNMENT_BYTES)) {
+		pr_err("Reserved memory: incorrect alignment of CMA region %lx.\n",
+			CMA_MIN_ALIGNMENT_BYTES);
+		return -EINVAL;
+	}
+
+	err = cma_init_reserved_mem(rmem->base, rmem->size, 0, rmem->name, &cma);
+	if (err) {
+		pr_err("Reserved memory: unable to setup CMA region\n");
+		return err;
+	}
+
+	dma_buf_cma = cma;
+
+	pr_info("Reserved memory for Dmabuf: created CMA memory pool at %pa, size %ld MiB\n",
+		&rmem->base, (unsigned long)rmem->size / SZ_1M);
+	return 0;
+}
+RESERVEDMEM_OF_DECLARE(cma, "dma-buf-heap-cma", dma_buf_heap_cma_init);
+
 MODULE_DESCRIPTION("DMA-BUF CMA Heap");
 MODULE_LICENSE("GPL v2");
