@@ -16,6 +16,24 @@
       "message": "Is this change needed? If yes, please add CHROMIUM on the title and more contents in the commit msg. Thanks.",
       "revId": "72ab9986b2b12219abcd3dd07c8331834c6781eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9a1c05_62a01ed1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-06-22T02:44:01Z",
+      "side": 1,
+      "message": "This one i will upstream,for test purpose i pushed..this is for legcy patch.\n\nThe last two patches in the series are from legacy patches",
+      "parentUuid": "6f401aa2_087e714b",
+      "revId": "72ab9986b2b12219abcd3dd07c8331834c6781eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
