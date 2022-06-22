@@ -2021,6 +2021,37 @@ regular_page:
 	return 0;
 }
 
+/*
+ * page_zero_filled will return 0 if a page is composed entirely of
+ * zeros, otherwise it will return the number of loads required
+ * to determine the page was NOT zero filled.
+ */
+static int page_zero_filled(void *ptr)
+{
+	unsigned long val;
+	unsigned long *page;
+	unsigned int pos, last_pos = PAGE_SIZE / sizeof(*page) - 1;
+
+	page = (unsigned long *)ptr;
+	val = page[0];
+
+	if (likely(val != 0))
+		return 1;
+
+	/*
+	 * With a high probability if the first and last words
+	 * of a page are not zero, the page is probably not zero.
+	 */
+	if (likely(val != page[last_pos]))
+		return 2;
+
+	for (pos = 1; pos < last_pos; pos++) {
+		if (val != page[pos])
+			return pos + 2; /* we already two loads */
+	}
+
+	return 0;
+}
 
 static int reclaim_pte_range(pmd_t *pmd, unsigned long addr,
 				unsigned long end, struct mm_walk *walk)
@@ -2143,6 +2174,31 @@ regular_page:
 
 		isolated++;
 		data->nr_to_try--;
+
+		if (vma_is_anonymous(vma)) {
+			void *mem;
+			unsigned int comparisons = 0;
+
+			/* Now that the page is isolated, scan the contents */
+			mem = kmap_atomic(page);
+			comparisons = page_zero_filled(mem);
+			kunmap_atomic(mem);
+			if (unlikely(!comparisons)) {
+				/*
+				 * At this point, here is what we know:
+				 * - Page is an anonymous page.
+				 * - Page is a single 4K page.
+				 * - Page has a mapcount of 1.
+				 * - The contents of page are all zeros.
+				 * - The page has been isolated from the LRU.
+				 * - The page is currently locked.
+				 * - The pte is currently locked.
+				 */
+				zap_vma_ptes(vma, addr, PAGE_SIZE);
+				continue;
+			}
+		}
+
 		list_add(&page->lru, &page_list);
 		/* Clear all the references to make sure it gets reclaimed */
 		ptep_test_and_clear_young(vma, addr, pte);
