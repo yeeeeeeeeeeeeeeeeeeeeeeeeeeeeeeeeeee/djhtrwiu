@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4666de_e20065aa",
+        "filename": "fs/proc/task_mmu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2032,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-06-23T00:17:34Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t this be sizeof(unsigned long)?",
+      "range": {
+        "startLine": 2032,
+        "startChar": 42,
+        "endLine": 2032,
+        "endChar": 56
+      },
+      "revId": "1f43e1809b14b6b5f55a39f4678ed3f78b41e6d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
