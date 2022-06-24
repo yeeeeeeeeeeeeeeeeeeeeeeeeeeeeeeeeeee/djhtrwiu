@@ -16,6 +16,24 @@
       "message": "Please check if this patch needs to be backported to this patch set as per sean-bot comment.\n\ncaf23895ce96e platform/x86: intel_skl_int3472: Uninitialized variable in skl_int3472_handle_gpio_resources()",
       "revId": "22ea14597e4a857d84d4c8f49eb3bfcb95ad90a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc77c733_1ceaa9d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2022-06-24T00:28:10Z",
+      "side": 1,
+      "message": "sure. i cherry-picked it here\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3722746/1",
+      "parentUuid": "ce57e637_471763c0",
+      "revId": "22ea14597e4a857d84d4c8f49eb3bfcb95ad90a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
