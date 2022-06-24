@@ -360,6 +360,23 @@ camera: &i2c7 {
 &cros_ec {
 	interrupt-parent = <&gpio1>;
 	interrupts = <18 IRQ_TYPE_LEVEL_LOW>;
+
+	throttler-opps = <&cl0_opp03    /* little cores: 1.008 GHz */
+			  &cl1_opp05    /* big cores: 1.416 GHz */
+			  &gpu_opp03>;  /* GPU: 500 MHz */
+};
+
+/* add labels to OPPs used for throttling */
+&cluster0_opp {
+	cl0_opp03: opp03 {};
+};
+
+&cluster1_opp {
+	cl1_opp05: opp05 {};
+};
+
+&gpu_opp_table {
+	gpu_opp03: opp03 {};
 };
 
 &cru {
@@ -374,7 +391,8 @@ camera: &i2c7 {
 		<&cru ACLK_VIO>,
 		<&cru ACLK_GIC_PRE>,
 		<&cru PCLK_DDR>,
-		<&cru ACLK_HDCP>;
+		<&cru ACLK_HDCP>,
+		<&cru ACLK_VDU>;
 	assigned-clock-rates =
 		<600000000>, <1600000000>,
 		<1000000000>,
@@ -386,6 +404,7 @@ camera: &i2c7 {
 		<400000000>,
 		<200000000>,
 		<200000000>,
+		<400000000>,
 		<400000000>;
 };
 
