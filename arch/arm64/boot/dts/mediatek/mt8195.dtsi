@@ -790,7 +790,7 @@
 
 		scp: scp@10500000 {
 			compatible = "mediatek,mt8195-scp";
-			reg = <0 0x10500000 0 0x100000>,
+			reg = <0 0x10500000 0 0xc0000>,
 			      <0 0x10700000 0 0x8000>,
 			      <0 0x10720000 0 0xe0000>;
 			reg-names = "sram", "l1tcm", "cfg";
@@ -800,7 +800,7 @@
 
 		scp_dual: scp-dual@105af000 {
 			compatible = "mediatek,mt8195-scp-dual";
-			reg = <0 0x105af000 0 0x10000>,
+			reg = <0 0x105a0000 0 0x1f000>,
 			      <0 0x10720000 0 0xe0000>;
 			reg-names = "sram", "cfg";
 			interrupts = <GIC_SPI 463 IRQ_TYPE_LEVEL_HIGH 0>;
