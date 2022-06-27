@@ -377,7 +377,7 @@ mtk_cam_res_copy_fmt_to_user(struct mtk_raw_pipeline *pipeline,
 	return 0;
 }
 
-int mtk_cam_raw_res_store(struct mtk_raw_pipeline *pipeline,
+static int mtk_cam_raw_res_store(struct mtk_raw_pipeline *pipeline,
 			  struct mtk_cam_resource *res_user)
 {
 	struct device *dev = pipeline->raw->devs[pipeline->id];
@@ -1329,7 +1329,7 @@ RESET_FAILURE:
 
 static void reset_reg(struct mtk_raw_device *dev)
 {
-	int cq_en, sw_done, sw_sub_ctl;
+	int cq_en, sw_done;
 
 	dev_dbg(dev->dev,
 			 "[%s++] CQ_EN/SW_SUB_CTL/SW_DONE [in] 0x%x/0x%x/0x%x [out] 0x%x/0x%x/0x%x\n",
@@ -1343,7 +1343,6 @@ static void reset_reg(struct mtk_raw_device *dev)
 
 	cq_en = readl_relaxed(dev->base_inner + REG_CQ_EN);
 	sw_done = readl_relaxed(dev->base_inner + REG_CTL_SW_PASS1_DONE);
-	sw_sub_ctl = readl_relaxed(dev->base_inner + REG_CTL_SW_SUB_CTL);
 
 	cq_en = cq_en & (~SCQ_SUBSAMPLE_EN) & (~SCQ_STAGGER_MODE);
 	writel(cq_en, dev->base_inner + REG_CQ_EN);
@@ -1476,7 +1475,7 @@ static int push_msgfifo(struct mtk_raw_device *dev,
 	(((FIFO_SIZE * HEIGHT_RATIO) & 0xFFF) << 16 | \
 	((FIFO_SIZE * LOW_RATIO) & 0xFFF))
 
-void set_fifo_threshold(void __iomem *dma_base)
+static void set_fifo_threshold(void __iomem *dma_base)
 {
 	int fifo_size = 0;
 
@@ -1625,7 +1624,7 @@ static void init_dma_threshold(struct mtk_raw_device *dev)
 
 }
 
-int get_fps_ratio(struct mtk_raw_device *dev)
+static int get_fps_ratio(struct mtk_raw_device *dev)
 {
 	int fps, fps_ratio;
 
@@ -1787,6 +1786,10 @@ static void immediate_stream_off_log(struct mtk_raw_device *dev, char *reg_name,
 
 	read_val = readl_relaxed(base_inner + offset);
 	read_val_2 = readl_relaxed(base + offset);
+	dev_dbg(dev->dev,
+		"%s:%s: before: r(0x%x), w(0x%x), after:inner(0x%x),outer(0x%x)\n",
+		__func__, reg_name, cur_val, cfg_val,
+		read_val, read_val_2);
 }
 
 void immediate_stream_off(struct mtk_raw_device *dev)
@@ -2995,22 +2998,16 @@ int mtk_cam_s_data_raw_select(struct mtk_cam_request_stream_data *s_data,
 			    struct mtkcam_ipi_input_param *cfg_in_param)
 {
 	struct mtk_cam_ctx *ctx;
-	struct mtk_cam_device *cam;
-	struct mtk_cam_req_raw_pipe_data *s_raw_pipe_data;
 	struct mtk_raw_pipeline *pipe;
 	int raw_status = 0;
 #ifdef ISP7_1
+	struct mtk_cam_req_raw_pipe_data *s_raw_pipe_data;
 	bool selected = false;
+	s_raw_pipe_data = mtk_cam_s_data_get_raw_pipe_data(s_data);
 #endif
 
-	s_raw_pipe_data = mtk_cam_s_data_get_raw_pipe_data(s_data);
 	ctx = mtk_cam_s_data_get_ctx(s_data);
-	cam = ctx->cam;
 	pipe = ctx->pipe;
-
-	//for (int i = MTKCAM_SUBDEV_RAW_START; i < MTKCAM_SUBDEV_RAW_END; i++)
-	//	pipe_enable_raw |= pipe->enabled_raw & (1 << i);
-
 	raw_status = mtk_raw_available_resource(pipe->raw);
 	raw_status &= ~pipe->enabled_raw;
 
@@ -3281,7 +3278,7 @@ bool mtk_raw_fmt_get_res(struct v4l2_subdev *sd,
 	return res;
 }
 
-int mtk_raw_set_src_pad_selection_default(struct v4l2_subdev *sd,
+static int mtk_raw_set_src_pad_selection_default(struct v4l2_subdev *sd,
 				struct v4l2_subdev_pad_config *cfg,
 				struct v4l2_mbus_framefmt *sink_fmt,
 				struct mtk_cam_resource *res,
@@ -3305,7 +3302,7 @@ int mtk_raw_set_src_pad_selection_default(struct v4l2_subdev *sd,
 	return 0;
 }
 
-int mtk_raw_set_src_pad_selection_yuv(struct v4l2_subdev *sd,
+static int mtk_raw_set_src_pad_selection_yuv(struct v4l2_subdev *sd,
 				struct v4l2_subdev_pad_config *cfg,
 				struct v4l2_mbus_framefmt *sink_fmt,
 				struct mtk_cam_resource *res,
@@ -3346,7 +3343,7 @@ int mtk_raw_set_src_pad_selection_yuv(struct v4l2_subdev *sd,
 	return 0;
 }
 
-struct v4l2_mbus_framefmt*
+static struct v4l2_mbus_framefmt*
 mtk_raw_get_sink_pad_framefmt(struct v4l2_subdev *sd,
 				struct v4l2_subdev_pad_config *cfg, int which)
 {
@@ -3409,7 +3406,7 @@ static int mtk_raw_get_pad_selection(struct v4l2_subdev *sd,
 	return 0;
 }
 
-int mtk_raw_set_sink_pad_fmt(struct v4l2_subdev *sd,
+static int mtk_raw_set_sink_pad_fmt(struct v4l2_subdev *sd,
 				struct v4l2_subdev_pad_config *cfg,
 				struct v4l2_subdev_format *fmt)
 {
@@ -3509,7 +3506,7 @@ int mtk_raw_set_sink_pad_fmt(struct v4l2_subdev *sd,
 	return 0;
 }
 
-int mtk_raw_set_src_pad_fmt_default(struct v4l2_subdev *sd,
+static int mtk_raw_set_src_pad_fmt_default(struct v4l2_subdev *sd,
 				struct v4l2_subdev_pad_config *cfg,
 				struct v4l2_mbus_framefmt *sink_fmt,
 				struct mtk_cam_resource *res,
@@ -3554,7 +3551,7 @@ int mtk_raw_set_src_pad_fmt_default(struct v4l2_subdev *sd,
 	return 0;
 }
 
-int mtk_raw_set_src_pad_fmt_rzh1n2(struct v4l2_subdev *sd,
+static int mtk_raw_set_src_pad_fmt_rzh1n2(struct v4l2_subdev *sd,
 				struct v4l2_subdev_pad_config *cfg,
 				struct v4l2_mbus_framefmt *sink_fmt,
 				struct mtk_cam_resource *res,
@@ -3563,14 +3560,12 @@ int mtk_raw_set_src_pad_fmt_rzh1n2(struct v4l2_subdev *sd,
 	struct device *dev;
 	struct v4l2_mbus_framefmt *source_fmt;
 	struct v4l2_mbus_framefmt *tmp_fmt;
-	struct mtk_cam_video_device *node;
 	struct mtk_raw_pipeline *pipe =
 		container_of(sd, struct mtk_raw_pipeline, subdev);
 
 	dev = sd->v4l2_dev->dev;
 	mtk_raw_set_src_pad_fmt_default(sd, cfg, sink_fmt, res, pad, which);
 	source_fmt = mtk_raw_pipeline_get_fmt(pipe, cfg, pad, which);
-	node = &pipe->vdev_nodes[pad - MTK_RAW_SINK_NUM];
 
 	/* rzh1n2to_r1 and rzh1n2to_r3 size must be the same */
 	if (pad == MTK_RAW_RZH1N2TO_3_OUT) {
@@ -3590,14 +3585,13 @@ int mtk_raw_set_src_pad_fmt_rzh1n2(struct v4l2_subdev *sd,
 	return 0;
 }
 
-int mtk_raw_set_src_pad_fmt(struct v4l2_subdev *sd,
+static int mtk_raw_set_src_pad_fmt(struct v4l2_subdev *sd,
 	struct v4l2_subdev_pad_config *cfg,
 	struct v4l2_subdev_format *fmt)
 {
 	struct device *dev;
 	struct mtk_cam_resource res;
 	struct mtk_cam_video_device *node;
-	const struct mtk_cam_format_desc *fmt_desc;
 	struct mtk_raw_pipeline *pipe;
 	int ret = 0;
 	struct v4l2_mbus_framefmt *source_fmt, *sink_fmt = NULL;
@@ -3621,7 +3615,6 @@ int mtk_raw_set_src_pad_fmt(struct v4l2_subdev *sd,
 		return -EINVAL;
 	}
 
-	fmt_desc = &node->desc.fmts[node->desc.default_fmt_idx];
 	if (!mtk_raw_fmt_get_res(sd, fmt, &res)) {
 		dev_info(dev,
 			"%s(%d): Set fmt pad:%d(%s), no mtk_cam_resource found\n",
@@ -3652,7 +3645,7 @@ int mtk_raw_set_src_pad_fmt(struct v4l2_subdev *sd,
 	return 0;
 }
 
-int mtk_raw_try_pad_fmt(struct v4l2_subdev *sd,
+static int mtk_raw_try_pad_fmt(struct v4l2_subdev *sd,
 				struct v4l2_subdev_pad_config *cfg,
 				struct v4l2_subdev_format *fmt)
 {

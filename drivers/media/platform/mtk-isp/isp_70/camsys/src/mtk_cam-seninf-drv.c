@@ -1519,17 +1519,6 @@ static const struct v4l2_subdev_internal_ops seninf_internal_ops = {
 	.close = seninf_close,
 };
 
-static const char * const seninf_test_pattern_menu[] = {
-	"Disabled",
-	"generate_test_pattern",
-	"generate_test_pattern_stagger",
-	"generate_test_pattern_pd",
-#ifdef ISP7_1
-	"generate_test_pattern_5_src_pad",
-	"generate_test_pattern_raw_and_w",
-#endif
-};
-
 #ifdef SENINF_DEBUG
 static const struct v4l2_ctrl_config cfg_test_streamon = {
 	.ops = &seninf_ctrl_ops,
@@ -1555,18 +1544,12 @@ static const struct v4l2_ctrl_config cfg_s_stream = {
 static int seninf_initialize_controls(struct seninf_ctx *ctx)
 {
 	struct v4l2_ctrl_handler *handler;
-	struct v4l2_ctrl *test_pattern;
 	int ret;
 
 	handler = &ctx->ctrl_handler;
 	ret = v4l2_ctrl_handler_init(handler, 2);
 	if (ret)
 		return ret;
-	test_pattern =
-	v4l2_ctrl_new_std_menu_items(handler, &seninf_ctrl_ops,
-				     V4L2_CID_TEST_PATTERN,
-		ARRAY_SIZE(seninf_test_pattern_menu) - 1,
-		0, 0, seninf_test_pattern_menu);
 
 #ifdef SENINF_DEBUG
 	v4l2_ctrl_new_custom(handler, &cfg_test_streamon, NULL);

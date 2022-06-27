@@ -24,7 +24,7 @@
 #define CTRL_BLOCK_STATE_READY		2
 #define CTRL_BLOCK_STATE_READ		3
 
-int mtk_cam_debug_init_dump_param(struct mtk_cam_ctx *ctx,
+static int mtk_cam_debug_init_dump_param(struct mtk_cam_ctx *ctx,
 				   struct mtk_cam_dump_param *param,
 				   struct mtk_cam_request_stream_data *stream_data,
 				   char *desc)

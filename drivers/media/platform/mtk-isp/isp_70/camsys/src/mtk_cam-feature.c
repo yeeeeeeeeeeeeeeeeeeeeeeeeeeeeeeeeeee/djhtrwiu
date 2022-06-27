@@ -4,6 +4,8 @@
 
 #include "mtk_cam-feature.h"
 
+struct mtk_cam_ctx;
+
 /**
  * TODO: phase out mtk_cam_is_[feature] since it can't be
  * used when feature per-frame chages except mtk_cam_is_stagger(),

@@ -1161,15 +1161,11 @@ static int mtk_cam_seninf_set_test_model(struct seninf_ctx *ctx,
 	int intf;
 	void *pSeninf;
 	void *pSeninf_tg;
-	void *pSeninf_mux;
-	void *pSeninf_cam_mux;
 
 	intf = mux % 5; /* XXX: only a subset of seninf has a testmdl, by platform */
 
 	pSeninf = ctx->reg_if_ctrl[intf];
 	pSeninf_tg = ctx->reg_if_tg[intf];
-	pSeninf_mux = ctx->reg_if_mux[mux];
-	pSeninf_cam_mux = ctx->reg_if_cam_mux;
 
 	_seninf_ops->_reset(ctx, intf);
 	mtk_cam_seninf_mux(ctx, mux);
@@ -2643,7 +2639,6 @@ static ssize_t mtk_cam_seninf_show_err_status(struct device *dev,
 	struct seninf_core *core;
 	struct seninf_ctx *ctx;
 	struct seninf_vc *vc;
-	void *pmux;
 
 	core = dev_get_drvdata(dev);
 	len = 0;
@@ -2674,7 +2669,6 @@ static ssize_t mtk_cam_seninf_show_err_status(struct device *dev,
 
 		for (i = 0; i < ctx->vcinfo.cnt; i++) {
 			vc = &ctx->vcinfo.vc[i];
-			pmux = ctx->reg_if_mux[vc->mux];
 			SHOW(buf, len,
 			     "[%d] vc 0x%x dt 0x%x mux %d cam %d\n",
 				i, vc->vc, vc->dt, vc->mux, vc->cam);
@@ -3058,7 +3052,6 @@ struct mtk_cam_seninf_ops mtk_csi_phy_2_0 = {
 	._init_iomem = mtk_cam_seninf_init_iomem,
 	._init_port = mtk_cam_seninf_init_port,
 	._is_cammux_used = mtk_cam_seninf_is_cammux_used,
-	._cammux = mtk_cam_seninf_cammux,
 	._cammux = mtk_cam_seninf_cammux,
 	._disable_cammux = mtk_cam_seninf_disable_cammux,
 	._disable_all_cammux = mtk_cam_seninf_disable_all_cammux,

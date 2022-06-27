@@ -24,22 +24,6 @@
 #include <linux/soc/mediatek/mtk_sip_svc.h>
 #include <linux/arm-smccc.h>
 
-static struct device *mtk_cam_find_raw_dev_hsf(struct mtk_cam_device *cam,
-					   unsigned int raw_mask)
-{
-	struct mtk_cam_ctx *ctx;
-	unsigned int i;
-
-	for (i = 0; i < cam->num_raw_drivers; i++) {
-		if (raw_mask & (1 << i)) {
-			ctx = cam->ctxs + i;
-			/* FIXME: correct TWIN case */
-			return cam->raw.devs[i];
-		}
-	}
-	return NULL;
-}
-
 struct dma_buf *mtk_cam_dmabuf_alloc(struct mtk_cam_ctx *ctx, unsigned int size)
 {
 	struct mtk_cam_device *cam = ctx->cam;
@@ -233,7 +217,7 @@ void ccu_stream_on(struct mtk_raw_device *dev)
 		pr_info("%s success\n", __func__);
 }
 
-void ccu_hsf_config(struct mtk_cam_ctx *ctx, unsigned int En)
+static void ccu_hsf_config(struct mtk_cam_ctx *ctx, unsigned int En)
 {
 	int ret = 0;
 	struct raw_info pData;
@@ -438,8 +422,6 @@ int mtk_cam_hsf_config(struct mtk_cam_ctx *ctx, unsigned int raw_id)
 	struct mtk_cam_hsf_info *share_buf = NULL;
 	struct mtk_cam_dma_map *dma_map_cq = NULL;
 	struct mtk_cam_dma_map *dma_map_chk = NULL;
-	struct device *dev;
-	struct mtk_raw_device *raw_dev;
 	struct arm_smccc_res res;
 
 #ifdef PERFORMANCE_HSF
@@ -494,8 +476,6 @@ int mtk_cam_hsf_config(struct mtk_cam_ctx *ctx, unsigned int raw_id)
 	dma_map_chk = hsf_config->chk_buf;
 	//TEST: secure iova map to camsys device.
 	dma_map_cq->dbuf = mtk_cam_dmabuf_alloc(ctx, CQ_BUF_SIZE);
-	dev = mtk_cam_find_raw_dev_hsf(cam, ctx->pipe->enabled_raw);
-	raw_dev = dev_get_drvdata(dev);
 	dev_info(cam->dev, "mtk_cam_dmabuf_alloc Done\n");
 	if (mtk_cam_dmabuf_get_iova(ctx, &(hsf_config->ccu_pdev->dev), dma_map_cq) != 0) {
 		dev_info(cam->dev, "Get cq iova failed\n");

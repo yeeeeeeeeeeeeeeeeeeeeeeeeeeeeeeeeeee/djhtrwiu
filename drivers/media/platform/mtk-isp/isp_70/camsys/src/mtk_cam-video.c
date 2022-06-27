@@ -19,6 +19,7 @@
  *	differt dma(fmt) would have different bus_size
  *	align xsize(bytes per line) with [bus_size * pixel_mode]
  */
+static inline
 int mtk_cam_is_fullg(unsigned int ipi_fmt)
 {
 	return (ipi_fmt == MTKCAM_IPI_IMG_FMT_FG_BAYER8)
@@ -587,15 +588,12 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	struct mtkcam_ipi_meta_input *meta_in;
 	struct mtkcam_ipi_meta_output *meta_out;
 	struct mtk_camsv_frame_params *sv_frame_params;
-	struct mtk_raw_pipeline *raw_pipline;
-
 
 	dma_port = node->desc.dma_port;
 	pipe_id = node->uid.pipe_id;
 	req_stream_data = mtk_cam_req_get_s_data(req, pipe_id, 0);
 	frame_param = &req_stream_data->frame_params;
 	sv_frame_params = &req_stream_data->sv_frame_params;
-	raw_pipline = mtk_cam_dev_get_raw_pipeline(cam, pipe_id);
 	mtk_cam_s_data_set_vbuf(req_stream_data, buf, node->desc.id);
 
 	/* update buffer internal address */
@@ -1112,7 +1110,7 @@ int mtk_cam_get_fmt_size_factor(unsigned int ipi_fmt)
 	return -1;
 }
 
-int mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
+static int mtk_cam_fill_pixfmt_mp(struct v4l2_pix_format_mplane *pixfmt,
 			u32 pixelformat, u32 width, u32 height)
 {
 	struct v4l2_plane_pix_format *plane;

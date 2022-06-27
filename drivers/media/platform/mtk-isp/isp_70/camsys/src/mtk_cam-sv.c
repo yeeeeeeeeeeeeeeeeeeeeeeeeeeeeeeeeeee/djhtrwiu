@@ -2290,7 +2290,7 @@ void mtk_camsv_unregister_entities(struct mtk_camsv *sv)
 		mtk_camsv_pipeline_unregister(sv->pipelines + i);
 }
 
-void camsv_dump_dma_debug_data(struct mtk_camsv_device *camsv_dev)
+static void camsv_dump_dma_debug_data(struct mtk_camsv_device *camsv_dev)
 {
 
 	u32 checksum, line_pix_cnt, line_pix_cnt_temp, smi_debug_data;
@@ -2325,37 +2325,7 @@ void camsv_dump_dma_debug_data(struct mtk_camsv_device *camsv_dev)
 		smi_len_dle_cnt, smi_com_bvalid_cnt);
 }
 
-void camsv_irq_handle_tg_grab_err(
-	struct mtk_camsv_device *camsv_dev)
-{
-	int val, val2;
-
-	val = readl_relaxed(camsv_dev->base + REG_CAMSV_TG_PATH_CFG);
-	val = val|CAMSV_TG_PATH_TG_FULL_SEL;
-	writel_relaxed(val, camsv_dev->base + REG_CAMSV_TG_PATH_CFG);
-	wmb(); /* TBC */
-	val2 = readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
-	val2 = val2|CAMSV_TG_SEN_MODE_CMOS_RDY_SEL;
-	writel_relaxed(val2, camsv_dev->base + REG_CAMSV_TG_SEN_MODE);
-	wmb(); /* TBC */
-	dev_dbg_ratelimited(camsv_dev->dev,
-		"TG PATHCFG/SENMODE/FRMSIZE/RGRABPXL/LIN:%x/%x/%x/%x/%x/%x\n",
-		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_PATH_CFG),
-		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_MODE),
-		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_FRMSIZE_ST),
-		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_FRMSIZE_ST_R),
-		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_GRAB_PXL),
-		readl_relaxed(camsv_dev->base + REG_CAMSV_TG_SEN_GRAB_LIN));
-}
-
-void camsv_irq_handle_dma_err(struct mtk_camsv_device *camsv_dev)
-{
-	dev_dbg_ratelimited(camsv_dev->dev,
-		"IMGO:0x%x\n",
-		readl_relaxed(camsv_dev->base + REG_CAMSV_IMGO_ERR_STAT));
-}
-
-void camsv_irq_handle_err(
+static void camsv_irq_handle_err(
 	struct mtk_camsv_device *camsv_dev,
 	unsigned int dequeued_frame_seq_no)
 {
@@ -2416,7 +2386,7 @@ void camsv_irq_handle_err(
 	}
 }
 
-void camsv_handle_err(
+static void camsv_handle_err(
 	struct mtk_camsv_device *camsv_dev,
 	struct mtk_camsys_irq_info *data)
 {
@@ -2438,10 +2408,6 @@ static irqreturn_t mtk_irq_camsv(int irq, void *data)
 	struct device *dev = camsv_dev->dev;
 	struct mtk_camsys_irq_info irq_info;
 	unsigned int dequeued_imgo_seq_no, dequeued_imgo_seq_no_inner;
-#ifdef ISP7_1
-#else //mt8195
-	unsigned int tg_timestamp;
-#endif
 	unsigned int irq_status, err_status;
 	unsigned int drop_status, imgo_err_status, imgo_overr_status;
 	unsigned int fbc_imgo_status, imgo_addr;
@@ -2452,10 +2418,6 @@ static irqreturn_t mtk_irq_camsv(int irq, void *data)
 #endif
 
 	irq_status	= readl_relaxed(camsv_dev->base + REG_CAMSV_INT_STATUS);
-#ifdef ISP7_1
-#else //mt8195
-	tg_timestamp = readl_relaxed(camsv_dev->base + REG_CAMSV_TG_TIME_STAMP);
-#endif
 	dequeued_imgo_seq_no =
 		readl_relaxed(camsv_dev->base + REG_CAMSV_FRAME_SEQ_NO);
 	dequeued_imgo_seq_no_inner =
