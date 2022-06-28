@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4d7cbb_c0ce0023",
+        "filename": "drivers/usb/typec/retimer.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-28T22:22:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3e8266_ef8609ac",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "72458fe7996d5ce56eda2784c2a1e86b741c43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87d2c25c_9a8f77f1",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-06-10T20:01:01Z",
       "side": 1,
       "message": "Leave this out for now.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "72458fe7996d5ce56eda2784c2a1e86b741c43f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e794c608_4a737d9d",
+        "filename": "include/linux/usb/typec_retimer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-28T22:22:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87d2c25c_9a8f77f1",
       "range": {
         "startLine": 14,
         "startChar": 0,
