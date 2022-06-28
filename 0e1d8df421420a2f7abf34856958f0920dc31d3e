@@ -16,6 +16,24 @@
       "message": "period at the end.",
       "revId": "0e1d8df421420a2f7abf34856958f0920dc31d3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fdb9b6_f6ff935b",
+        "filename": "drivers/usb/typec/retimer.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-06-28T23:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba0a9d09_0d3ea684",
+      "revId": "0e1d8df421420a2f7abf34856958f0920dc31d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
