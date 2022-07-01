@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8027082f_e1396dc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526622
+      },
+      "writtenOn": "2022-07-01T13:48:29Z",
+      "side": 1,
+      "message": "This is going to have a merge conflict. This CL should be superceded by this one: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3703616\n\nNote that in upstream we don\u0027t include the extra |data_offset| validation. This is because the upstream driver is supposed to ignore |data_offset|, this is a chromium specific hack.",
+      "revId": "09d3a65b4f7da5016d430462f4149aa2cfc3f6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
