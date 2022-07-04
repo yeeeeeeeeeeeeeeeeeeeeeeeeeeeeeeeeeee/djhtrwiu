@@ -7,14 +7,13 @@
 #ifndef __MTK_MDP3_COMP_H__
 #define __MTK_MDP3_COMP_H__
 
-#include <linux/soc/mediatek/mtk-mmsys.h>
 #include "mtk-mdp3-cmdq.h"
 
-#define MM_REG_WRITE_MASK(cmd, id, base, ofst, val, mask, ...) \
-	cmdq_pkt_write_mask(&((cmd)->pkt), id, \
+#define MM_REG_WRITE_MASK(cmd, id, base, ofst, val, mask, ...)	\
+	cmdq_pkt_write_mask(&((cmd)->pkt), id,			\
 		(base) + (ofst), (val), (mask), ##__VA_ARGS__)
 
-#define MM_REG_WRITE(cmd, id, base, ofst, val, mask, ...) \
+#define MM_REG_WRITE(cmd, id, base, ofst, val, mask, ...)	\
 do {								\
 	typeof(mask) (m) = (mask);				\
 	MM_REG_WRITE_MASK(cmd, id, base, ofst, val,		\
@@ -25,25 +24,29 @@ do {								\
 #define MM_REG_WAIT(cmd, evt)					\
 do {								\
 	typeof(cmd) (c) = (cmd);				\
-	cmdq_pkt_wfe(&((c)->pkt), (c)->event[(evt)], true);	\
+	typeof(evt) (e) = (evt);				\
+	cmdq_pkt_wfe(&((c)->pkt), (e), true);			\
 } while (0)
 
 #define MM_REG_WAIT_NO_CLEAR(cmd, evt)				\
 do {								\
 	typeof(cmd) (c) = (cmd);				\
-	cmdq_pkt_wfe(&((c)->pkt), (c)->event[(evt)], false);	\
+	typeof(evt) (e) = (evt);				\
+	cmdq_pkt_wfe(&((c)->pkt), (e), false);			\
 } while (0)
 
 #define MM_REG_CLEAR(cmd, evt)					\
 do {								\
 	typeof(cmd) (c) = (cmd);				\
-	cmdq_pkt_clear_event(&((c)->pkt), (c)->event[(evt)]);	\
+	typeof(evt) (e) = (evt);				\
+	cmdq_pkt_clear_event(&((c)->pkt), (e));			\
 } while (0)
 
 #define MM_REG_SET_EVENT(cmd, evt)				\
 do {								\
 	typeof(cmd) (c) = (cmd);				\
-	cmdq_pkt_set_event(&((c)->pkt), (c)->event[(evt)]);	\
+	typeof(evt) (e) = (evt);				\
+	cmdq_pkt_set_event(&((c)->pkt), (e));			\
 } while (0)
 
 #define MM_REG_POLL_MASK(cmd, id, base, ofst, val, _mask, ...)	\
@@ -124,37 +127,11 @@ enum mdp_comp_type {
 	MDP_COMP_TYPE_COUNT	/* ALWAYS keep at the end */
 };
 
-enum mdp_comp_event {
-	RDMA0_SOF,
-	RDMA0_DONE,
-	RSZ0_SOF,
-	RSZ1_SOF,
-	TDSHP0_SOF,
-	WROT0_SOF,
-	WROT0_DONE,
-	WDMA0_SOF,
-	WDMA0_DONE,
-
-	ISP_P2_0_DONE,
-	ISP_P2_1_DONE,
-	ISP_P2_2_DONE,
-	ISP_P2_3_DONE,
-	ISP_P2_4_DONE,
-	ISP_P2_5_DONE,
-	ISP_P2_6_DONE,
-	ISP_P2_7_DONE,
-	ISP_P2_8_DONE,
-	ISP_P2_9_DONE,
-	ISP_P2_10_DONE,
-	ISP_P2_11_DONE,
-	ISP_P2_12_DONE,
-	ISP_P2_13_DONE,
-	ISP_P2_14_DONE,
-
-	WPE_DONE,
-	WPE_B_DONE,
-
-	MDP_MAX_EVENT_COUNT	/* ALWAYS keep at the end */
+#define MDP_GCE_NO_EVENT (-1)
+enum {
+	MDP_GCE_EVENT_SOF = 0,
+	MDP_GCE_EVENT_EOF = 1,
+	MDP_GCE_EVENT_MAX,
 };
 
 struct mdp_comp_ops;
@@ -169,6 +146,7 @@ struct mdp_comp {
 	enum mdp_comp_type		type;
 	enum mtk_mdp_comp_id		id;
 	u32				alias_id;
+	s32				gce_event[MDP_GCE_EVENT_MAX];
 	const struct mdp_comp_ops	*ops;
 };
 

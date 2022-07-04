@@ -27,7 +27,6 @@ static const struct mdp_platform_config mt8183_plat_cfg = {
 	.rdma_upsample_repeat_only	= true,
 	.rsz_disable_dcm_small_sample	= false,
 	.wrot_filter_constraint		= false,
-	.gce_event_offset		= 2,
 };
 
 static const struct of_device_id mt8183_mdp_probe_infra[MDP_INFRA_MAX] = {
@@ -192,9 +191,7 @@ static int mdp_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct mdp_dev *mdp;
-	struct device_node *mdp_node;
 	struct platform_device *mm_pdev;
-	u32 event_ofst;
 	int ret, i;
 
 	mdp = kzalloc(sizeof(*mdp), GFP_KERNEL);
@@ -225,30 +222,6 @@ static int mdp_probe(struct platform_device *pdev)
 			goto err_return;
 		}
 	}
-
-	mdp_node = dev_of_node(&mm_pdev->dev);
-	if (!mdp_node) {
-		ret = -ENODEV;
-		goto err_return;
-	}
-	event_ofst = mdp->mdp_data->mdp_cfg->gce_event_offset;
-	for (i = RDMA0_SOF; i < MDP_MAX_EVENT_COUNT; i++) {
-		s32 event_id;
-
-		if (!dev)
-			return -EINVAL;
-
-		if (of_property_read_u32_index(mdp_node,
-					       "mediatek,gce-events",
-					       i + event_ofst, &event_id)) {
-			dev_err(dev, "can't parse gce-events property");
-
-			return -ENODEV;
-		}
-		mdp->event[i] = (event_id < 0) ? -i : event_id;
-		dev_dbg(dev, "Get event id:%d\n", mdp->event[i]);
-	}
-	of_node_put(mdp_node);
 
 	ret = mdp_comp_config(mdp);
 	if (ret) {

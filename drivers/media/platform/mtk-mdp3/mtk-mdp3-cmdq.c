@@ -29,12 +29,6 @@ struct mdp_path {
  #define call_op(ctx, op, ...) \
 	(has_op(ctx, op) ? (ctx)->comp->ops->op(ctx, ##__VA_ARGS__) : 0)
 
-struct mdp_path_subfrm {
-	s32	mutex_id;
-	s32	sofs[MDP_PATH_MAX_COMPS];
-	u32	num_sofs;
-};
-
 static bool is_output_disabled(const struct img_compparam *param, u32 count)
 {
 	return (count < param->num_subfrms) ?
@@ -43,40 +37,35 @@ static bool is_output_disabled(const struct img_compparam *param, u32 count)
 		true;
 }
 
-static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
-				   const struct mdp_path *path,
-				   struct mdp_cmdq_cmd *cmd, u32 count)
+static int mdp_path_subfrm_require(const struct mdp_path *path,
+				   struct mdp_cmdq_cmd *cmd,
+				   s32 *mutex_id, u32 count)
 {
 	const struct img_config *config = path->config;
 	const struct mdp_comp_ctx *ctx;
 	const struct mtk_mdp_driver_data *data = path->mdp_dev->mdp_data;
 	struct device *dev = &path->mdp_dev->pdev->dev;
 	struct mtk_mutex **mutex = path->mdp_dev->mdp_mutex;
-	s32 mutex_id = -1;
-	int index, id;
-
-	/* Default value */
-	memset(subfrm, 0, sizeof(*subfrm));
+	int id, index;
 
 	/* Decide which mutex to use based on the current pipeline */
 	switch (path->comps[0].comp->id) {
 	case MDP_COMP_RDMA0:
-		mutex_id = MDP_PIPE_RDMA0;
+		*mutex_id = MDP_PIPE_RDMA0;
 		break;
 	case MDP_COMP_ISP_IMGI:
-		mutex_id = MDP_PIPE_IMGI;
+		*mutex_id = MDP_PIPE_IMGI;
 		break;
 	case MDP_COMP_WPEI:
-		mutex_id = MDP_PIPE_WPEI;
+		*mutex_id = MDP_PIPE_WPEI;
 		break;
 	case MDP_COMP_WPEI2:
-		mutex_id = MDP_PIPE_WPEI2;
+		*mutex_id = MDP_PIPE_WPEI2;
 		break;
 	default:
 		dev_err(dev, "Unknown pipeline and no mutex is assigned");
 		return -EINVAL;
 	}
-	subfrm->mutex_id = mutex_id;
 
 	/* Set mutex mod */
 	for (index = 0; index < config->num_components; index++) {
@@ -84,107 +73,56 @@ static int mdp_path_subfrm_require(struct mdp_path_subfrm *subfrm,
 		if (is_output_disabled(ctx->param, count))
 			continue;
 		id = ctx->comp->id;
-		mtk_mutex_write_mod(mutex[mutex_id],
+		mtk_mutex_write_mod(mutex[*mutex_id],
 				    data->mdp_mutex_table_idx[id], false);
 	}
 
-	/* Set SOF */
-	for (index = 0; index < config->num_components; index++) {
-		ctx = &path->comps[index];
-		if (is_output_disabled(ctx->param, count))
-			continue;
-		id = ctx->comp->id;
-		switch (id) {
-		case MDP_COMP_WDMA:
-		case MDP_COMP_WROT0:
-		case MDP_COMP_TDSHP0:
-		case MDP_COMP_RSZ1:
-		case MDP_COMP_RSZ0:
-		case MDP_COMP_RDMA0:
-			subfrm->sofs[subfrm->num_sofs++] = id;
-			break;
-		default:
-			break;
-		}
-	}
-	mtk_mutex_write_sof(mutex[mutex_id],
+	mtk_mutex_write_sof(mutex[*mutex_id],
 			    MUTEX_SOF_IDX_SINGLE_MODE);
 
 	return 0;
 }
 
-static int mdp_path_subfrm_run(const struct mdp_path_subfrm *subfrm,
-			       const struct mdp_path *path,
-			       struct mdp_cmdq_cmd *cmd)
+static int mdp_path_subfrm_run(const struct mdp_path *path,
+			       struct mdp_cmdq_cmd *cmd,
+			       s32 *mutex_id, u32 count)
 {
+	const struct img_config *config = path->config;
+	const struct mdp_comp_ctx *ctx;
 	struct device *dev = &path->mdp_dev->pdev->dev;
 	struct mtk_mutex **mutex = path->mdp_dev->mdp_mutex;
-	s32 mutex_id = subfrm->mutex_id;
+	int index;
+	s32 event;
 
-	if (-1 == mutex_id) {
+	if (-1 == *mutex_id) {
 		dev_err(dev, "Incorrect mutex id");
 		return -EINVAL;
 	}
 
-	if (subfrm->num_sofs) {
-		int index;
-
-		/* Wait WROT SRAM shared to DISP RDMA */
-		/* Clear SOF event for each engine */
-		for (index = 0; index < subfrm->num_sofs; index++) {
-			switch (subfrm->sofs[index]) {
-			case MDP_COMP_RDMA0:
-				MM_REG_CLEAR(cmd, RDMA0_SOF);
-				break;
-			case MDP_COMP_TDSHP0:
-				MM_REG_CLEAR(cmd, TDSHP0_SOF);
-				break;
-			case MDP_COMP_RSZ0:
-				MM_REG_CLEAR(cmd, RSZ0_SOF);
-				break;
-			case MDP_COMP_RSZ1:
-				MM_REG_CLEAR(cmd, RSZ1_SOF);
-				break;
-			case MDP_COMP_WDMA:
-				MM_REG_CLEAR(cmd, WDMA0_SOF);
-				break;
-			case MDP_COMP_WROT0:
-				MM_REG_CLEAR(cmd, WROT0_SOF);
-				break;
-			default:
-				break;
-			}
-		}
-
-		/* Enable the mutex */
-		mtk_mutex_enable_by_cmdq(mutex[mutex_id], (void *)&cmd->pkt);
-
-		/* Wait SOF events and clear mutex modules (optional) */
-		for (index = 0; index < subfrm->num_sofs; index++) {
-			switch (subfrm->sofs[index]) {
-			case MDP_COMP_RDMA0:
-				MM_REG_WAIT(cmd, RDMA0_SOF);
-				break;
-			case MDP_COMP_TDSHP0:
-				MM_REG_WAIT(cmd, TDSHP0_SOF);
-				break;
-			case MDP_COMP_RSZ0:
-				MM_REG_WAIT(cmd, RSZ0_SOF);
-				break;
-			case MDP_COMP_RSZ1:
-				MM_REG_WAIT(cmd, RSZ1_SOF);
-				break;
-			case MDP_COMP_WDMA:
-				MM_REG_WAIT(cmd, WDMA0_SOF);
-				break;
-			case MDP_COMP_WROT0:
-				MM_REG_WAIT(cmd, WROT0_SOF);
-				break;
-			default:
-				break;
-			}
-		}
+	/* Wait WROT SRAM shared to DISP RDMA */
+	/* Clear SOF event for each engine */
+	for (index = 0; index < config->num_components; index++) {
+		ctx = &path->comps[index];
+		if (is_output_disabled(ctx->param, count))
+			continue;
+		event = ctx->comp->gce_event[MDP_GCE_EVENT_SOF];
+		if (event != MDP_GCE_NO_EVENT)
+			MM_REG_CLEAR(cmd, event);
 	}
+
+	/* Enable the mutex */
+	mtk_mutex_enable_by_cmdq(mutex[*mutex_id], (void *)&cmd->pkt);
+
+	/* Wait SOF events and clear mutex modules (optional) */
+	for (index = 0; index < config->num_components; index++) {
+		ctx = &path->comps[index];
+		if (is_output_disabled(ctx->param, count))
+			continue;
+		event = ctx->comp->gce_event[MDP_GCE_EVENT_SOF];
+		if (event != MDP_GCE_NO_EVENT)
+			MM_REG_WAIT(cmd, event);
+	}
+
 	return 0;
 }
 
@@ -210,15 +148,15 @@ static int mdp_path_ctx_init(struct mdp_dev *mdp, struct mdp_path *path)
 static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 				  struct mdp_path *path, u32 count)
 {
-	struct mdp_path_subfrm subfrm;
 	const struct img_config *config = path->config;
 	const struct img_mmsys_ctrl *ctrl = &config->ctrls[count];
 	const struct img_mux *set;
 	struct mdp_comp_ctx *ctx;
+	s32 mutex_id;
 	int index, ret;
 
 	/* Acquire components */
-	ret = mdp_path_subfrm_require(&subfrm, path, cmd, count);
+	ret = mdp_path_subfrm_require(path, cmd, &mutex_id, count);
 	if (ret)
 		return ret;
 	/* Enable mux settings */
@@ -237,7 +175,7 @@ static int mdp_path_config_subfrm(struct mdp_cmdq_cmd *cmd,
 			return ret;
 	}
 	/* Run components */
-	ret = mdp_path_subfrm_run(&subfrm, path, cmd);
+	ret = mdp_path_subfrm_run(path, cmd, &mutex_id, count);
 	if (ret)
 		return ret;
 	/* Wait components done */
@@ -481,7 +419,6 @@ int mdp_cmdq_send(struct mdp_dev *mdp, struct mdp_cmdq_param *param)
 		goto err_cmdq_data;
 	}
 
-	cmd->event = &mdp->event[0];
 	ret = mdp_path_config(mdp, cmd, path);
 	if (ret) {
 		dev_err(dev, "mdp_path_config error\n");

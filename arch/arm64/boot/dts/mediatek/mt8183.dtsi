@@ -1747,6 +1747,8 @@
 			compatible = "mediatek,mt8183-mdp3-rdma";
 			reg = <0 0x14001000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x1000 0x1000>;
+			mediatek,gce-events = <CMDQ_EVENT_MDP_RDMA0_SOF>,
+					      <CMDQ_EVENT_MDP_RDMA0_EOF>;
 			power-domains = <&spm MT8183_POWER_DOMAIN_DISP>;
 			clocks = <&mmsys CLK_MM_MDP_RDMA0>,
 				 <&mmsys CLK_MM_MDP_RSZ1>;
@@ -1759,6 +1761,7 @@
 			compatible = "mediatek,mt8183-mdp3-rsz";
 			reg = <0 0x14003000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x3000 0x1000>;
+			mediatek,gce-events = <CMDQ_EVENT_MDP_RSZ0_SOF>;
 			clocks = <&mmsys CLK_MM_MDP_RSZ0>;
 		};
 
@@ -1766,6 +1769,7 @@
 			compatible = "mediatek,mt8183-mdp3-rsz";
 			reg = <0 0x14004000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x4000 0x1000>;
+			mediatek,gce-events = <CMDQ_EVENT_MDP_RSZ1_SOF>;
 			clocks = <&mmsys CLK_MM_MDP_RSZ1>;
 		};
 
@@ -1773,6 +1777,8 @@
 			compatible = "mediatek,mt8183-mdp3-wrot";
 			reg = <0 0x14005000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x5000 0x1000>;
+			mediatek,gce-events = <CMDQ_EVENT_MDP_WROT0_SOF>,
+					      <CMDQ_EVENT_MDP_WROT0_EOF>;
 			power-domains = <&spm MT8183_POWER_DOMAIN_DISP>;
 			clocks = <&mmsys CLK_MM_MDP_WROT0>;
 			iommus = <&iommu M4U_PORT_MDP_WROT0>;
@@ -1782,6 +1788,8 @@
 			compatible = "mediatek,mt8183-mdp3-wdma";
 			reg = <0 0x14006000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1400XXXX 0x6000 0x1000>;
+			mediatek,gce-events = <CMDQ_EVENT_MDP_WDMA0_SOF>,
+					      <CMDQ_EVENT_MDP_WDMA0_EOF>;
 			power-domains = <&spm MT8183_POWER_DOMAIN_DISP>;
 			clocks = <&mmsys CLK_MM_MDP_WDMA0>;
 			iommus = <&iommu M4U_PORT_MDP_WDMA0>;
@@ -1926,33 +1934,7 @@
 			interrupts = <GIC_SPI 217 IRQ_TYPE_LEVEL_LOW>;
 			power-domains = <&spm MT8183_POWER_DOMAIN_DISP>;
 			mediatek,gce-events = <CMDQ_EVENT_MUTEX_STREAM_DONE0>,
-					      <CMDQ_EVENT_MUTEX_STREAM_DONE1>,
-					      <CMDQ_EVENT_MDP_RDMA0_SOF>,
-					      <CMDQ_EVENT_MDP_RDMA0_EOF>,
-					      <CMDQ_EVENT_MDP_RSZ0_SOF>,
-					      <CMDQ_EVENT_MDP_RSZ1_SOF>,
-					      <CMDQ_EVENT_MDP_TDSHP_SOF>,
-					      <CMDQ_EVENT_MDP_WROT0_SOF>,
-					      <CMDQ_EVENT_MDP_WROT0_EOF>,
-					      <CMDQ_EVENT_MDP_WDMA0_SOF>,
-					      <CMDQ_EVENT_MDP_WDMA0_EOF>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_0>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_1>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_2>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_3>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_4>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_5>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_6>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_7>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_8>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_9>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_10>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_11>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_12>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_13>,
-					      <CMDQ_EVENT_ISP_FRAME_DONE_P2_14>,
-					      <CMDQ_EVENT_WPE_A_DONE>,
-					      <CMDQ_EVENT_SPE_B_DONE>;
+					      <CMDQ_EVENT_MUTEX_STREAM_DONE1>;
 		};
 
 		larb0: larb@14017000 {

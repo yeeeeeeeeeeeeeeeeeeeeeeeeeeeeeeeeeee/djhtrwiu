@@ -193,7 +193,7 @@ static int wait_rdma_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 	u8 subsys_id = ctx->comp->subsys_id;
 
 	if (ctx->comp->alias_id == 0)
-		MM_REG_WAIT(cmd, RDMA0_DONE);
+		MM_REG_WAIT(cmd, ctx->comp->gce_event[MDP_GCE_EVENT_EOF]);
 	else
 		dev_err(dev, "Do not support RDMA1_DONE event\n");
 
@@ -417,7 +417,7 @@ static int wait_wrot_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 	u8 subsys_id = ctx->comp->subsys_id;
 
 	if (ctx->comp->alias_id == 0)
-		MM_REG_WAIT(cmd, WROT0_DONE);
+		MM_REG_WAIT(cmd, ctx->comp->gce_event[MDP_GCE_EVENT_EOF]);
 	else
 		dev_err(dev, "Do not support WROT1_DONE event\n");
 
@@ -522,7 +522,7 @@ static int wait_wdma_event(struct mdp_comp_ctx *ctx, struct mdp_cmdq_cmd *cmd)
 	phys_addr_t base = ctx->comp->reg_base;
 	u8 subsys_id = ctx->comp->subsys_id;
 
-	MM_REG_WAIT(cmd, WDMA0_DONE);
+	MM_REG_WAIT(cmd, ctx->comp->gce_event[MDP_GCE_EVENT_EOF]);
 	/* Disable WDMA */
 	MM_REG_WRITE(cmd, subsys_id, base, WDMA_EN, 0x0, BIT(0));
 	return 0;
@@ -800,6 +800,16 @@ static int mdp_comp_init(struct mdp_dev *mdp, struct device_node *node,
 	}
 
 	mdp_get_subsys_id(dev, node, comp);
+
+	for (i = MDP_GCE_EVENT_SOF; i < MDP_GCE_EVENT_MAX; i++) {
+		if (of_property_read_u32_index(node, "mediatek,gce-events",
+					       i, &comp->gce_event[i]))
+			comp->gce_event[i] = MDP_GCE_NO_EVENT;
+
+		/* Subcomponent PATH has no GCE events and need to be cleared */
+		if (comp->type == MDP_COMP_TYPE_PATH)
+			comp->gce_event[i] = MDP_GCE_NO_EVENT;
+	}
 
 	return 0;
 }

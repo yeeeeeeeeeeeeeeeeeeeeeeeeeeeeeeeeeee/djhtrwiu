@@ -38,7 +38,6 @@ struct mdp_platform_config {
 	bool	rdma_upsample_repeat_only;
 	bool	rsz_disable_dcm_small_sample;
 	bool	wrot_filter_constraint;
-	u32	gce_event_offset;
 };
 
 /* indicate which mutex is used by each pipepline */
@@ -62,7 +61,6 @@ struct mdp_dev {
 	struct mtk_mutex			*mdp_mutex[MDP_PIPE_MAX];
 	struct mdp_comp				*comp[MDP_MAX_COMP_COUNT];
 	const struct mtk_mdp_driver_data	*mdp_data;
-	s32					event[MDP_MAX_EVENT_COUNT];
 
 	struct workqueue_struct			*job_wq;
 	struct workqueue_struct			*clock_wq;
