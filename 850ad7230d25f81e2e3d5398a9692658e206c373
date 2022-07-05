@@ -16,6 +16,24 @@
       "message": "Any followup on this patch?",
       "revId": "850ad7230d25f81e2e3d5398a9692658e206c373",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "175e8788_baa94278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 55
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502683
+      },
+      "writtenOn": "2022-07-05T05:08:25Z",
+      "side": 1,
+      "message": "Cause maintainer need a couple of \"Tested-by\" tags, I think it\u0027s better use a stable scp image to test.\n\nAfter CL:3713588 is picked into TOT, we will get a new scp.img.\n\nI will resend again. thanks",
+      "parentUuid": "eaeebb9c_2a6e4967",
+      "revId": "850ad7230d25f81e2e3d5398a9692658e206c373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
