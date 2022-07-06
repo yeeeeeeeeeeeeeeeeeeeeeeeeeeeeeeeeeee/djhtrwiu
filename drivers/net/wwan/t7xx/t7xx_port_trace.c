@@ -177,6 +177,7 @@ static int t7xx_trace_port_recv_skb(struct t7xx_port *port, struct sk_buff *skb)
 	if (!t7xx_trace->t7xx_rchan)
 		return -EINVAL;
 
+	skb_pull(skb, sizeof(struct ccci_header));
 	relay_write(t7xx_trace->t7xx_rchan, skb->data, skb->len);
 	dev_kfree_skb(skb);
 	return 0;
