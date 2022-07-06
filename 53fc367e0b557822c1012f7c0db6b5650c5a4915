@@ -22,6 +22,30 @@
       },
       "revId": "53fc367e0b557822c1012f7c0db6b5650c5a4915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ecbced_af482755",
+        "filename": "drivers/media/pci/intel/ipu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-07-06T10:50:42Z",
+      "side": 1,
+      "message": "ACK.",
+      "parentUuid": "02603723_37babd0a",
+      "range": {
+        "startLine": 443,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 34
+      },
+      "revId": "53fc367e0b557822c1012f7c0db6b5650c5a4915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
