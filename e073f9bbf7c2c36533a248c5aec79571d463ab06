@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bae33c_f09d1433",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-06T16:29:32Z",
+      "side": 1,
+      "message": "such terrible variable names...",
+      "range": {
+        "startLine": 1595,
+        "startChar": 2,
+        "endLine": 1595,
+        "endChar": 5
+      },
+      "revId": "e073f9bbf7c2c36533a248c5aec79571d463ab06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
