@@ -217,9 +217,14 @@ bool mt7921s_tx_status_data(struct mt76_dev *mdev, u8 *update)
 {
 	struct mt7921_dev *dev = container_of(mdev, struct mt7921_dev, mt76);
 
-	mt7921_mutex_acquire(dev);
+	if (test_bit(MT76_STATE_PM, &mdev->phy.state) || dev->pm.suspended) {
+		dev_info(mdev->dev, "[Debug] %s return when PS/suspend", __func__);
+		return 0;
+	}
+
+	mutex_lock(&mdev->mutex);
 	mt7921_mac_sta_poll(dev);
-	mt7921_mutex_release(dev);
+	mutex_unlock(&mdev->mutex);
 
 	return false;
 }
