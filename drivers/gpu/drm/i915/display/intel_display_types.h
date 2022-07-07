@@ -2023,7 +2023,8 @@ intel_wait_for_vblank_if_active(struct drm_i915_private *dev_priv, enum pipe pip
 
 static inline bool intel_modifier_uses_dpt(struct drm_i915_private *i915, u64 modifier)
 {
-	return DISPLAY_VER(i915) >= 13 && modifier != DRM_FORMAT_MOD_LINEAR;
+	return DISPLAY_VER(i915) >= 13 && i915->params.enable_dpt &&
+		modifier != DRM_FORMAT_MOD_LINEAR;
 }
 
 static inline bool intel_fb_uses_dpt(const struct drm_framebuffer *fb)
