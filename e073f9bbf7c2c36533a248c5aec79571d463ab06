@@ -46,6 +46,30 @@
       },
       "revId": "e073f9bbf7c2c36533a248c5aec79571d463ab06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f955bc77_f2d82ca8",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2022-07-07T16:13:57Z",
+      "side": 1,
+      "message": "nah, I was just griping.",
+      "parentUuid": "3012f47d_8175939a",
+      "range": {
+        "startLine": 1595,
+        "startChar": 2,
+        "endLine": 1595,
+        "endChar": 5
+      },
+      "revId": "e073f9bbf7c2c36533a248c5aec79571d463ab06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
