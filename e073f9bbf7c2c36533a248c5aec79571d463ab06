@@ -22,6 +22,30 @@
       },
       "revId": "e073f9bbf7c2c36533a248c5aec79571d463ab06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3012f47d_8175939a",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu_debugfs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1438843
+      },
+      "writtenOn": "2022-07-07T08:51:04Z",
+      "side": 1,
+      "message": "yeah, that\u0027s true.\nBoth \"new\" and \"tmp\" should have been given meaningful names.\nI haven\u0027t modified as it\u0027s directly from UPSTREAM. Shall I change it via \"BACKPORT\" ?",
+      "parentUuid": "48bae33c_f09d1433",
+      "range": {
+        "startLine": 1595,
+        "startChar": 2,
+        "endLine": 1595,
+        "endChar": 5
+      },
+      "revId": "e073f9bbf7c2c36533a248c5aec79571d463ab06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
