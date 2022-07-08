@@ -2096,15 +2096,6 @@
 			reg = <0 0x1b001000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x1000 0x1000>;
 			clocks = <&mdpsys CLK_MDP_MUTEX0>;
-			mediatek,gce-events = <CMDQ_EVENT_MDP_RDMA0_SOF>,
-					      <CMDQ_EVENT_MDP_RDMA0_FRAME_DONE>,
-					      <CMDQ_EVENT_MDP_RSZ0_SOF>,
-					      <CMDQ_EVENT_MDP_RSZ1_SOF>,
-					      <CMDQ_EVENT_MDP_TDSHP0_SOF>,
-					      <CMDQ_EVENT_MDP_WROT0_SOF>,
-					      <CMDQ_EVENT_MDP_WROT0_FRAME_DONE>,
-					      <CMDQ_EVENT_MDP_WROT1_SOF>,
-					      <CMDQ_EVENT_MDP_WROT1_FRAME_DONE>;
 		};
 
 		larb2: smi@1b002000 {
@@ -2180,27 +2171,7 @@
 				     <&gce 0x15020000 SUBSYS_1502XXXX>,
 				     <&gce 0x1b003000 SUBSYS_1B00XXXX>;
 			mediatek,gce-events = <CMDQ_EVENT_MDP_RDMA0_SOF>,
-					 <CMDQ_EVENT_MDP_RDMA0_FRAME_DONE>,
-					 <CMDQ_EVENT_MDP_RSZ0_SOF>,
-					 <CMDQ_EVENT_MDP_RSZ1_SOF>,
-					 <CMDQ_EVENT_MDP_TDSHP0_SOF>,
-					 <CMDQ_EVENT_MDP_WROT0_SOF>,
-					 <CMDQ_EVENT_MDP_WROT0_FRAME_DONE>,
-					 <CMDQ_EVENT_MDP_WROT1_SOF>,
-					 <CMDQ_EVENT_MDP_WROT1_FRAME_DONE>;
-			gce-event-names = "rdma0_sof",
-					  "rdma1_sof",
-					  "rsz0_sof",
-					  "rsz1_sof",
-					  "tdshp0_sof",
-					  "wrot0_sof",
-					  "wrot1_sof",
-					  "rdma0_done",
-					  "rdma1_done",
-					  "wrot0_done",
-					  "wrot1_done",
-					  "wrot0_sram_ready",
-					  "wrot1_sram_ready";
+					 <CMDQ_EVENT_MDP_RDMA0_FRAME_DONE>;
 		};
 
 		mdp3_aal0: mdp3-aal@1b005000 {
@@ -2210,7 +2181,6 @@
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x5000 0x1000>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 			clocks = <&mdpsys CLK_MDP_AAL0>;
-			clock-names = "MDP_AAL0";
 		};
 
 		mdp3_hdr0: mdp3-hdr@1b007000 {
@@ -2220,7 +2190,6 @@
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x7000 0x1000>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 			clocks = <&mdpsys CLK_MDP_HDR0>;
-			clock-names = "MDP_HDR0";
 		};
 
 		mdp3_rsz0: mdp3-rsz@1b008000 {
@@ -2229,7 +2198,8 @@
 			reg = <0 0x1b008000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x8000 0x1000>;
 			clocks = <&mdpsys CLK_MDP_RSZ0>;
-			clock-names = "MDP_RSZ0";
+			mediatek,gce-events = <CMDQ_EVENT_MDP_RSZ0_SOF>,
+					 <CMDQ_EVENT_MDP_RSZ0_FRAME_DONE>;
 		};
 
 		mdp3_rsz1: mdp3-rsz@1b009000 {
@@ -2238,7 +2208,8 @@
 			reg = <0 0x1b009000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0x9000 0x1000>;
 			clocks = <&mdpsys CLK_MDP_RSZ0>;
-			clock-names = "MDP_RSZ1";
+			mediatek,gce-events = <CMDQ_EVENT_MDP_RSZ1_SOF>,
+					 <CMDQ_EVENT_MDP_RSZ1_FRAME_DONE>;
 		};
 
 		mdp3_wrot0: mdp3-wrot@1b00a000 {
@@ -2248,7 +2219,8 @@
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0xa000 0x1000>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 			clocks = <&mdpsys CLK_MDP_WROT0>;
-			clock-names = "MDP_WROT0";
+			mediatek,gce-events = <CMDQ_EVENT_MDP_WROT0_SOF>,
+					 <CMDQ_EVENT_MDP_WROT0_FRAME_DONE>;
 			mediatek,larbs = <&larb2>;
 			iommus = <&iommu_mm IOMMU_PORT_L2_MDP_WROT0>;
 		};
@@ -2260,7 +2232,8 @@
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0xb000 0x1000>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 			clocks = <&mdpsys CLK_MDP_WROT1>;
-			clock-names = "MDP_WROT1";
+			mediatek,gce-events = <CMDQ_EVENT_MDP_WROT1_SOF>,
+					 <CMDQ_EVENT_MDP_WROT1_FRAME_DONE>;
 			mediatek,larbs = <&larb2>;
 			iommus = <&iommu_mm IOMMU_PORT_L2_MDP_WROT1>;
 		};
@@ -2271,10 +2244,6 @@
 			reg = <0 0x1b00b000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0xb000 0x1000>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
-			clocks = <&mdpsys CLK_MDP_WROT1>;
-			clock-names = "MDP_WROT1";
-			mediatek,larbs = <&larb2>;
-			iommus = <&iommu_mm IOMMU_PORT_L2_MDP_WROT1>;
 		};
 
 		mdp3_tdshp0: mdp3-tdshp@1b00c000 {
@@ -2283,7 +2252,7 @@
 			mediatek,mdp3-id = <0>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0xc000 0x1000>;
 			clocks = <&mdpsys CLK_MDP_TDSHP0>;
-			clock-names = "MDP_TDSHP0";
+			mediatek,gce-events = <CMDQ_EVENT_MDP_TDSHP0_SOF>;
 		};
 
 		mdp3_color0: mdp3-color@1b00e000 {
@@ -2293,7 +2262,6 @@
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0xe000 0x1000>;
 			power-domains = <&spm MT8186_POWER_DOMAIN_DIS>;
 			clocks = <&mdpsys CLK_MDP_COLOR>;
-			clock-names = "MDP_COLOR0";
 		};
 
 		ipesys: clock-controller@1c000000 {
