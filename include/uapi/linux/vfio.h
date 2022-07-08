@@ -1364,7 +1364,12 @@ struct vfio_iommu_spapr_tce_remove {
 	__u64 start_addr;
 };
 #define VFIO_IOMMU_SPAPR_TCE_REMOVE	_IO(VFIO_TYPE, VFIO_BASE + 20)
-
+#define VFIO_DEVICE_GET_GSI_INFO	_IO(VFIO_TYPE, VFIO_BASE + 21)
+struct vfio_region_info_ex {
+	__u32	index;		/* Region index */
+	__u64	hwaddr;
+};
+#define VFIO_DEVICE_GET_REGION_INFO_EX	_IO(VFIO_TYPE, VFIO_BASE + 22)
 /* ***************************************************************** */
 
 #endif /* _UAPIVFIO_H */

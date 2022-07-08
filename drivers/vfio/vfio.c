@@ -1357,14 +1357,14 @@ static int vfio_group_get_device_fd(struct vfio_group *group, char *buf)
 	struct vfio_device *device;
 	struct file *filep;
 	int ret;
-
+/**
 	if (0 == atomic_read(&group->container_users) ||
 	    !group->container->iommu_driver || !vfio_group_viable(group))
 		return -EINVAL;
 
 	if (group->noiommu && !capable(CAP_SYS_RAWIO))
 		return -EPERM;
-
+**/	
 	device = vfio_device_get_from_name(group, buf);
 	if (IS_ERR(device))
 		return PTR_ERR(device);

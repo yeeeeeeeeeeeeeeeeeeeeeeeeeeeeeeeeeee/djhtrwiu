@@ -399,6 +399,24 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 
 	} else if (cmd == VFIO_DEVICE_RESET) {
 		return vfio_platform_call_reset(vdev, NULL);
+
+	} else if (cmd == VFIO_DEVICE_GET_GSI_INFO) {
+		unsigned int gsi = 0;
+		struct vfio_platform_irq irq = vdev->irqs[0];
+		if (copy_from_user(&gsi, (void __user *)arg, 32))
+			return -EFAULT;
+		gsi = irq.hwirq;
+		return copy_to_user((void __user *)arg, &gsi, 32) ?
+			-EFAULT : 0;
+	} else if (cmd == VFIO_DEVICE_GET_REGION_INFO_EX) {
+		struct vfio_region_info_ex info;
+		if (copy_from_user(&info, (void __user *)arg, sizeof(info)))
+			return -EFAULT;
+		if (info.index >= vdev->num_regions)
+			return -EINVAL;
+		info.hwaddr = vdev->regions[info.index].addr;
+		return copy_to_user((void __user *)arg, &info, sizeof(info)) ?
+			-EFAULT : 0;
 	}
 
 	return -ENOTTY;
