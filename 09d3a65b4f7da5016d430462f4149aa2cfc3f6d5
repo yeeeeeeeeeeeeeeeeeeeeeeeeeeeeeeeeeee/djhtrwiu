@@ -34,6 +34,24 @@
       "parentUuid": "8027082f_e1396dc5",
       "revId": "09d3a65b4f7da5016d430462f4149aa2cfc3f6d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7f9224_373c801e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533072
+      },
+      "writtenOn": "2022-07-12T13:43:19Z",
+      "side": 1,
+      "message": "Not yet, but we may in the future. In either case, the above CL was already checked in, so there is a merge conflict.",
+      "parentUuid": "4ed71be9_b49be9da",
+      "revId": "09d3a65b4f7da5016d430462f4149aa2cfc3f6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
