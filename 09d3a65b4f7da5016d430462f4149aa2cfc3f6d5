@@ -52,6 +52,24 @@
       "parentUuid": "4ed71be9_b49be9da",
       "revId": "09d3a65b4f7da5016d430462f4149aa2cfc3f6d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d9a1c66_408c2e5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2022-07-13T07:16:04Z",
+      "side": 1,
+      "message": "Looks like this CL was dropped from the CL train after the rebase yesterday, and the changes from CL:3703616 were carried over. I\u0027ll mark this one as abandoned.",
+      "parentUuid": "4b7f9224_373c801e",
+      "revId": "09d3a65b4f7da5016d430462f4149aa2cfc3f6d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
