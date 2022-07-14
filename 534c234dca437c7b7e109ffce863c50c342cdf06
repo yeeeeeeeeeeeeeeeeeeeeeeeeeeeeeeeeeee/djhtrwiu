@@ -140,6 +140,24 @@
       "parentUuid": "3ac71bf1_9f50f3ae",
       "revId": "534c234dca437c7b7e109ffce863c50c342cdf06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4900a4de_498db862",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo-rev2-sku4-sku6.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-07-14T13:19:25Z",
+      "side": 1,
+      "message": "Hi Tommy,\n\nI mean you may leave original setup,\nJust simply add new one in case you\u0027re goint to increase the board id in the future.\n\nexample :\n```\n\tmodel \u003d \"MediaTek Dojo board\";\n\tcompatible \u003d \"google,dojo-rev1-sku1\", \"google,dojo-rev1-sku3\",\n\t             \"google,dojo-rev2-sku1\", \"google,dojo-rev2-sku3\",\n+\t             \"google,dojo-sku1\", \"google,dojo-sku3\",\n\t             \"google,dojo\", \"mediatek,mt8195\";\n```",
+      "parentUuid": "550af5cb_76a49969",
+      "revId": "534c234dca437c7b7e109ffce863c50c342cdf06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
