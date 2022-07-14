@@ -16,6 +16,40 @@
       "message": "LGTM on dts,\nbut we\u0027re have to wait for boxster configuration to see if sku matches with boxster.\nPlease check if all of these new skus are necessary.",
       "revId": "534c234dca437c7b7e109ffce863c50c342cdf06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56f6f1d_e6b902ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-07-14T04:28:40Z",
+      "side": 1,
+      "message": "Hi Tommy,\n\nThere\u0027",
+      "revId": "534c234dca437c7b7e109ffce863c50c342cdf06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40a9b3a_37fb8701",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo-rev2-sku4-sku6.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-07-14T04:28:40Z",
+      "side": 1,
+      "message": "Tommy, 1 question, I suppose this is for rev3.\nBut there\u0027s no rev3 for these.\nSame as sku 0/1/2/3.",
+      "revId": "534c234dca437c7b7e109ffce863c50c342cdf06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
