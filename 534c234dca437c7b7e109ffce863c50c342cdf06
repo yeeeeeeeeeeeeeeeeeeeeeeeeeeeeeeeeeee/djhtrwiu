@@ -50,6 +50,24 @@
       "message": "Tommy, 1 question, I suppose this is for rev3.\nBut there\u0027s no rev3 for these.\nSame as sku 0/1/2/3.",
       "revId": "534c234dca437c7b7e109ffce863c50c342cdf06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577a0cd8_ea2b98a5",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo-rev2-sku4-sku6.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1444467
+      },
+      "writtenOn": "2022-07-14T04:49:09Z",
+      "side": 1,
+      "message": "Yeah, I have tried to set board ID to 3 and it seems that kernel won\u0027t load the right dts. Maybe we have to add rev3 to each related sku dts.",
+      "parentUuid": "d40a9b3a_37fb8701",
+      "revId": "534c234dca437c7b7e109ffce863c50c342cdf06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
