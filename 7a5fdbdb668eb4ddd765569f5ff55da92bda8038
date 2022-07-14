@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c72bbfb_c1829dbd",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-14T15:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65494fd0_c250bf34",
+      "revId": "7a5fdbdb668eb4ddd765569f5ff55da92bda8038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f60b96f9_7e72d3f7",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-07-07T20:05:02Z",
       "side": 1,
       "message": "this is one of those times I am eager to see rust in the kernel as it can do switch cases on complex types",
+      "revId": "7a5fdbdb668eb4ddd765569f5ff55da92bda8038",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9746728_20e75d5a",
+        "filename": "sound/soc/intel/avs/path.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1400338
+      },
+      "writtenOn": "2022-07-14T15:55:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f60b96f9_7e72d3f7",
       "revId": "7a5fdbdb668eb4ddd765569f5ff55da92bda8038",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
