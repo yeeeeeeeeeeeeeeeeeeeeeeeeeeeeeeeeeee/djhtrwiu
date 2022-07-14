@@ -748,7 +748,7 @@ int cros_ec_get_next_event(struct cros_ec_device *ec_dev,
 	u8 event_type;
 	u32 host_event;
 	int ret;
-	u32 ver_mask;
+	u32 ver_mask = 0;
 
 	/*
 	 * Default value for wake_event.
