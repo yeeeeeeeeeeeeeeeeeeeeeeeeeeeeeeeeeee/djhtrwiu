@@ -104,6 +104,24 @@
       "parentUuid": "133909d5_abc32a24",
       "revId": "534c234dca437c7b7e109ffce863c50c342cdf06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac71bf1_9f50f3ae",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo-rev2-sku4-sku6.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-07-14T09:51:58Z",
+      "side": 1,
+      "message": "Yes, so those rev3 device will match to the sku directly.\nYou may have a verify and check logs via depthcharge.",
+      "parentUuid": "1ad3a211_2040b339",
+      "revId": "534c234dca437c7b7e109ffce863c50c342cdf06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
