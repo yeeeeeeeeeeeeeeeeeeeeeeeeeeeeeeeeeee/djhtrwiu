@@ -2484,7 +2484,7 @@ static irqreturn_t it6505_int_threaded_handler(int unused, void *data)
 	};
 	int int_status[3], i;
 
-	msleep(100);
+	msleep(200);
 	mutex_lock(&it6505->extcon_lock);
 
 	if (it6505->enable_drv_hold || !it6505->powered)
