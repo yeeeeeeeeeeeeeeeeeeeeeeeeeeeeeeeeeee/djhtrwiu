@@ -158,6 +158,24 @@
       "parentUuid": "550af5cb_76a49969",
       "revId": "534c234dca437c7b7e109ffce863c50c342cdf06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eac5228_ac2747d3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8195-dojo-rev2-sku4-sku6.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1444467
+      },
+      "writtenOn": "2022-07-15T02:18:23Z",
+      "side": 1,
+      "message": "Hi Knox,\n\nOK, got it. I have made the change based on your suggestion.\n\nThanks!",
+      "parentUuid": "4900a4de_498db862",
+      "revId": "534c234dca437c7b7e109ffce863c50c342cdf06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
