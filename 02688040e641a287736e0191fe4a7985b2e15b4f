@@ -16,6 +16,23 @@
       "message": "Hi, please review this CL, thanks!",
       "revId": "02688040e641a287736e0191fe4a7985b2e15b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dba1a81_cfb3116a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-07-15T06:23:08Z",
+      "side": 1,
+      "message": "Tested on Spherion by running AVL. Some LE tests fail but they also fail without this patch applied. Also test with AVLHCI.",
+      "revId": "02688040e641a287736e0191fe4a7985b2e15b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
