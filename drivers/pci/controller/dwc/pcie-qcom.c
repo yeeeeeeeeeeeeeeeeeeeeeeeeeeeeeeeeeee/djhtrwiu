@@ -1742,6 +1742,7 @@ static int __maybe_unused qcom_pcie_pm_suspend(struct device *dev)
 {
 	struct qcom_pcie *pcie = dev_get_drvdata(dev);
 	u32 val, retry_count=0;
+	static int max_retry_count = 0;
 
 	if (!pcie->cfg->supports_system_suspend)
 		return 0;
@@ -1752,11 +1753,17 @@ retry:
 	if (!(val & PCIE20_PARF_PM_STTS_LINKST_IN_L1SUB)) {
 		retry_count++;
 		usleep_range(1000, 1200);
-		if (retry_count < 100)
+		// if (retry_count < 100)
+		if (retry_count < 500)
 			goto retry;
 		dev_warn(dev, "Link is not in L1ss\n");
 		return 0;
 	}
+
+	if (retry_count > max_retry_count)
+		max_retry_count = retry_count;
+	dev_warn(dev, "DBG: retry count: %d (max: %d)\n", retry_count,
+		 max_retry_count);
 
 	if (pcie->cfg->ops->suspend)
 		pcie->cfg->ops->suspend(pcie);
