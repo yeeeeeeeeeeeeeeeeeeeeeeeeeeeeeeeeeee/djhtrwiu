@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82381ce9_58ed4481",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1269379
+      },
+      "writtenOn": "2022-07-19T08:09:41Z",
+      "side": 1,
+      "message": "Hi Shjith, has this change been upstreamed? If not, may I know why it hasn\u0027t? Thanks.",
+      "revId": "ecd0498d7dfad82e1b25d10dd71b76b5ea09248e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
