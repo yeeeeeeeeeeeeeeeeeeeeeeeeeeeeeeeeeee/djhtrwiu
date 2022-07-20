@@ -19,6 +19,9 @@
 #include <errno.h>
 #include <inttypes.h>
 #include <limits.h>
+#include <sys/capability.h>
+#include <sys/syscall.h>
+#include <sys/types.h>
 #include <linux/falloc.h>
 #include <fcntl.h>
 #include <linux/memfd.h>

@@ -5,6 +5,7 @@
 #include <errno.h>
 #include <inttypes.h>
 #include <limits.h>
+#include <sys/types.h>
 #include <linux/falloc.h>
 #include <fcntl.h>
 #include <linux/memfd.h>
@@ -27,6 +28,14 @@
 
 #define MFD_DEF_SIZE 8192
 #define STACK_SIZE 65536
+
+#ifndef F_SEAL_EXEC
+#define F_SEAL_EXEC	0x0020
+#endif
+
+#ifndef MFD_NOEXEC
+#define MFD_NOEXEC	0x0008U
+#endif
 
 /*
  * Default is not to test hugetlbfs
@@ -594,6 +603,48 @@ static void mfd_fail_grow_write(int fd)
 	}
 }
 
+static void mfd_assert_mode(int fd, int mode)
+{
+	struct stat st;
+
+	if (fstat(fd, &st) < 0) {
+		printf("fstat(%d) failed: %m\n", fd);
+		abort();
+	} else if ((st.st_mode & 07777) != mode) {
+		printf("wrong file mode 0%04o, but expected 0%04o\n",
+		       (int)st.st_mode & 07777, mode);
+		abort();
+	}
+}
+
+static void mfd_assert_chmod(int fd, int mode)
+{
+	if (fchmod(fd, mode) < 0) {
+		printf("fchmod(0%04o) failed: %m\n", mode);
+		abort();
+	}
+
+	mfd_assert_mode(fd, mode);
+}
+
+static void mfd_fail_chmod(int fd, int mode)
+{
+	struct stat st;
+
+	if (fstat(fd, &st) < 0) {
+		printf("fstat(%d) failed: %m\n", fd);
+		abort();
+	}
+
+	if (fchmod(fd, mode) == 0) {
+		printf("fchmod(0%04o) didn't fail as expected\n");
+		abort();
+	}
+
+	/* verify that file mode bits did not change */
+	mfd_assert_mode(fd, st.st_mode & 07777);
+}
+
 static int idle_thread_fn(void *arg)
 {
 	sigset_t set;
@@ -699,23 +750,27 @@ static void test_basic(void)
 			    MFD_CLOEXEC | MFD_ALLOW_SEALING);
 
 	/* add basic seals */
-	mfd_assert_has_seals(fd, 0);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
 	mfd_assert_add_seals(fd, F_SEAL_SHRINK |
 				 F_SEAL_WRITE);
 	mfd_assert_has_seals(fd, F_SEAL_SHRINK |
-				 F_SEAL_WRITE);
+				 F_SEAL_WRITE |
+				 F_SEAL_EXEC);
+
 
 	/* add them again */
 	mfd_assert_add_seals(fd, F_SEAL_SHRINK |
 				 F_SEAL_WRITE);
 	mfd_assert_has_seals(fd, F_SEAL_SHRINK |
-				 F_SEAL_WRITE);
+				 F_SEAL_WRITE |
+				 F_SEAL_EXEC);
 
 	/* add more seals and seal against sealing */
 	mfd_assert_add_seals(fd, F_SEAL_GROW | F_SEAL_SEAL);
 	mfd_assert_has_seals(fd, F_SEAL_SHRINK |
 				 F_SEAL_GROW |
 				 F_SEAL_WRITE |
+				 F_SEAL_EXEC  |
 				 F_SEAL_SEAL);
 
 	/* verify that sealing no longer works */
@@ -728,11 +783,11 @@ static void test_basic(void)
 	fd = mfd_assert_new("kern_memfd_basic",
 			    mfd_def_size,
 			    MFD_CLOEXEC);
-	mfd_assert_has_seals(fd, F_SEAL_SEAL);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_SEAL);
 	mfd_fail_add_seals(fd, F_SEAL_SHRINK |
 			       F_SEAL_GROW |
 			       F_SEAL_WRITE);
-	mfd_assert_has_seals(fd, F_SEAL_SEAL);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_SEAL);
 	close(fd);
 }
 
@@ -749,9 +804,9 @@ static void test_seal_write(void)
 	fd = mfd_assert_new("kern_memfd_seal_write",
 			    mfd_def_size,
 			    MFD_CLOEXEC | MFD_ALLOW_SEALING);
-	mfd_assert_has_seals(fd, 0);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
 	mfd_assert_add_seals(fd, F_SEAL_WRITE);
-	mfd_assert_has_seals(fd, F_SEAL_WRITE);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_WRITE);
 
 	mfd_assert_read(fd);
 	mfd_fail_write(fd);
@@ -779,10 +834,10 @@ static void test_seal_future_write(void)
 
 	p = mfd_assert_mmap_shared(fd);
 
-	mfd_assert_has_seals(fd, 0);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
 
 	mfd_assert_add_seals(fd, F_SEAL_FUTURE_WRITE);
-	mfd_assert_has_seals(fd, F_SEAL_FUTURE_WRITE);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_FUTURE_WRITE);
 
 	/* read should pass, writes should fail */
 	mfd_assert_read(fd);
@@ -815,9 +870,9 @@ static void test_seal_shrink(void)
 	fd = mfd_assert_new("kern_memfd_seal_shrink",
 			    mfd_def_size,
 			    MFD_CLOEXEC | MFD_ALLOW_SEALING);
-	mfd_assert_has_seals(fd, 0);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
 	mfd_assert_add_seals(fd, F_SEAL_SHRINK);
-	mfd_assert_has_seals(fd, F_SEAL_SHRINK);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_SHRINK);
 
 	mfd_assert_read(fd);
 	mfd_assert_write(fd);
@@ -841,9 +896,9 @@ static void test_seal_grow(void)
 	fd = mfd_assert_new("kern_memfd_seal_grow",
 			    mfd_def_size,
 			    MFD_CLOEXEC | MFD_ALLOW_SEALING);
-	mfd_assert_has_seals(fd, 0);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
 	mfd_assert_add_seals(fd, F_SEAL_GROW);
-	mfd_assert_has_seals(fd, F_SEAL_GROW);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_GROW);
 
 	mfd_assert_read(fd);
 	mfd_assert_write(fd);
@@ -867,9 +922,9 @@ static void test_seal_resize(void)
 	fd = mfd_assert_new("kern_memfd_seal_resize",
 			    mfd_def_size,
 			    MFD_CLOEXEC | MFD_ALLOW_SEALING);
-	mfd_assert_has_seals(fd, 0);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
 	mfd_assert_add_seals(fd, F_SEAL_SHRINK | F_SEAL_GROW);
-	mfd_assert_has_seals(fd, F_SEAL_SHRINK | F_SEAL_GROW);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_SHRINK | F_SEAL_GROW);
 
 	mfd_assert_read(fd);
 	mfd_assert_write(fd);
@@ -879,6 +934,89 @@ static void test_seal_resize(void)
 
 	close(fd);
 }
+
+/*
+ * Test SEAL_EXEC
+ * Test that chmod() cannot change x bits after sealing
+ */
+static void test_seal_exec(void)
+{
+	int fd;
+
+	printf("%s SEAL-EXEC\n", memfd_str);
+
+	fd = mfd_assert_new("kern_memfd_seal_exec",
+			    mfd_def_size,
+			    MFD_CLOEXEC | MFD_ALLOW_SEALING);
+
+	mfd_assert_mode(fd, 0666);
+
+	mfd_assert_chmod(fd, 0644);
+
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
+	mfd_assert_add_seals(fd, F_SEAL_EXEC);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
+
+	mfd_assert_chmod(fd, 0600);
+	mfd_fail_chmod(fd, 0777);
+	mfd_fail_chmod(fd, 0670);
+	mfd_fail_chmod(fd, 0605);
+	mfd_fail_chmod(fd, 0700);
+	mfd_fail_chmod(fd, 0100);
+	mfd_assert_chmod(fd, 0666);
+
+	close(fd);
+}
+
+/*
+ * Test memfd_create with MFD_NOEXEC flag
+ * Test that MFD_NOEXEC applies F_SEAL_EXEC and prevents change of exec bits
+ */
+static void test_noexec(void)
+{
+	int fd;
+
+	printf("%s NOEXEC\n", memfd_str);
+
+	/* Create with NOEXEC and ALLOW_SEALING */
+	fd = mfd_assert_new("kern_memfd_noexec",
+			    mfd_def_size,
+			    MFD_CLOEXEC | MFD_ALLOW_SEALING | MFD_NOEXEC);
+	mfd_assert_mode(fd, 0666);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
+	mfd_fail_chmod(fd, 0777);
+	close(fd);
+
+	/* Create with NOEXEC but without ALLOW_SEALING */
+	fd = mfd_assert_new("kern_memfd_noexec",
+			    mfd_def_size,
+			    MFD_CLOEXEC | MFD_NOEXEC);
+	mfd_assert_mode(fd, 0666);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_SEAL);
+	mfd_fail_chmod(fd, 0777);
+	close(fd);
+}
+
+/*
+ * Test memfd_create with MFD_NOEXEC flag
+ * Test that MFD_NOEXEC applies F_SEAL_EXEC and prevents change of exec bits
+ */
+static void test_noexec_default(void)
+{
+	int fd;
+
+	printf("%s NOEXEC default\n", memfd_str);
+
+	/* Create without MDF_NOEXEC, verify the default */
+	fd = mfd_assert_new("kern_memfd_noexec",
+			    mfd_def_size,
+			    MFD_CLOEXEC);
+	mfd_assert_mode(fd, 0666);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_SEAL);
+	mfd_fail_chmod(fd, 0777);
+	close(fd);
+}
+
 
 /*
  * Test sharing via dup()
@@ -893,22 +1031,21 @@ static void test_share_dup(char *banner, char *b_suffix)
 	fd = mfd_assert_new("kern_memfd_share_dup",
 			    mfd_def_size,
 			    MFD_CLOEXEC | MFD_ALLOW_SEALING);
-	mfd_assert_has_seals(fd, 0);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
 
 	fd2 = mfd_assert_dup(fd);
-	mfd_assert_has_seals(fd2, 0);
+	mfd_assert_has_seals(fd2, F_SEAL_EXEC);
 
 	mfd_assert_add_seals(fd, F_SEAL_WRITE);
-	mfd_assert_has_seals(fd, F_SEAL_WRITE);
-	mfd_assert_has_seals(fd2, F_SEAL_WRITE);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_WRITE);
 
 	mfd_assert_add_seals(fd2, F_SEAL_SHRINK);
-	mfd_assert_has_seals(fd, F_SEAL_WRITE | F_SEAL_SHRINK);
-	mfd_assert_has_seals(fd2, F_SEAL_WRITE | F_SEAL_SHRINK);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_WRITE | F_SEAL_SHRINK);
+	mfd_assert_has_seals(fd2, F_SEAL_EXEC | F_SEAL_WRITE | F_SEAL_SHRINK);
 
 	mfd_assert_add_seals(fd, F_SEAL_SEAL);
-	mfd_assert_has_seals(fd, F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_SEAL);
-	mfd_assert_has_seals(fd2, F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_SEAL);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_SEAL);
+	mfd_assert_has_seals(fd2, F_SEAL_EXEC | F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_SEAL);
 
 	mfd_fail_add_seals(fd, F_SEAL_GROW);
 	mfd_fail_add_seals(fd2, F_SEAL_GROW);
@@ -935,20 +1072,20 @@ static void test_share_mmap(char *banner, char *b_suffix)
 	fd = mfd_assert_new("kern_memfd_share_mmap",
 			    mfd_def_size,
 			    MFD_CLOEXEC | MFD_ALLOW_SEALING);
-	mfd_assert_has_seals(fd, 0);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
 
 	/* shared/writable ref prevents sealing WRITE, but allows others */
 	p = mfd_assert_mmap_shared(fd);
 	mfd_fail_add_seals(fd, F_SEAL_WRITE);
-	mfd_assert_has_seals(fd, 0);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
 	mfd_assert_add_seals(fd, F_SEAL_SHRINK);
-	mfd_assert_has_seals(fd, F_SEAL_SHRINK);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_SHRINK);
 	munmap(p, mfd_def_size);
 
 	/* readable ref allows sealing */
 	p = mfd_assert_mmap_private(fd);
 	mfd_assert_add_seals(fd, F_SEAL_WRITE);
-	mfd_assert_has_seals(fd, F_SEAL_WRITE | F_SEAL_SHRINK);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_WRITE | F_SEAL_SHRINK);
 	munmap(p, mfd_def_size);
 
 	close(fd);
@@ -969,30 +1106,30 @@ static void test_share_open(char *banner, char *b_suffix)
 	fd = mfd_assert_new("kern_memfd_share_open",
 			    mfd_def_size,
 			    MFD_CLOEXEC | MFD_ALLOW_SEALING);
-	mfd_assert_has_seals(fd, 0);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
 
 	fd2 = mfd_assert_open(fd, O_RDWR, 0);
 	mfd_assert_add_seals(fd, F_SEAL_WRITE);
-	mfd_assert_has_seals(fd, F_SEAL_WRITE);
-	mfd_assert_has_seals(fd2, F_SEAL_WRITE);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_WRITE);
+	mfd_assert_has_seals(fd2, F_SEAL_EXEC | F_SEAL_WRITE);
 
 	mfd_assert_add_seals(fd2, F_SEAL_SHRINK);
-	mfd_assert_has_seals(fd, F_SEAL_WRITE | F_SEAL_SHRINK);
-	mfd_assert_has_seals(fd2, F_SEAL_WRITE | F_SEAL_SHRINK);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_WRITE | F_SEAL_SHRINK);
+	mfd_assert_has_seals(fd2, F_SEAL_EXEC | F_SEAL_WRITE | F_SEAL_SHRINK);
 
 	close(fd);
 	fd = mfd_assert_open(fd2, O_RDONLY, 0);
 
 	mfd_fail_add_seals(fd, F_SEAL_SEAL);
-	mfd_assert_has_seals(fd, F_SEAL_WRITE | F_SEAL_SHRINK);
-	mfd_assert_has_seals(fd2, F_SEAL_WRITE | F_SEAL_SHRINK);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_WRITE | F_SEAL_SHRINK);
+	mfd_assert_has_seals(fd2, F_SEAL_EXEC | F_SEAL_WRITE | F_SEAL_SHRINK);
 
 	close(fd2);
 	fd2 = mfd_assert_open(fd, O_RDWR, 0);
 
 	mfd_assert_add_seals(fd2, F_SEAL_SEAL);
-	mfd_assert_has_seals(fd, F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_SEAL);
-	mfd_assert_has_seals(fd2, F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_SEAL);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_SEAL);
+	mfd_assert_has_seals(fd2, F_SEAL_EXEC | F_SEAL_WRITE | F_SEAL_SHRINK | F_SEAL_SEAL);
 
 	close(fd2);
 	close(fd);
@@ -1012,19 +1149,19 @@ static void test_share_fork(char *banner, char *b_suffix)
 	fd = mfd_assert_new("kern_memfd_share_fork",
 			    mfd_def_size,
 			    MFD_CLOEXEC | MFD_ALLOW_SEALING);
-	mfd_assert_has_seals(fd, 0);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC);
 
 	pid = spawn_idle_thread(0);
 	mfd_assert_add_seals(fd, F_SEAL_SEAL);
-	mfd_assert_has_seals(fd, F_SEAL_SEAL);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_SEAL);
 
 	mfd_fail_add_seals(fd, F_SEAL_WRITE);
-	mfd_assert_has_seals(fd, F_SEAL_SEAL);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_SEAL);
 
 	join_idle_thread(pid);
 
 	mfd_fail_add_seals(fd, F_SEAL_WRITE);
-	mfd_assert_has_seals(fd, F_SEAL_SEAL);
+	mfd_assert_has_seals(fd, F_SEAL_EXEC | F_SEAL_SEAL);
 
 	close(fd);
 }
@@ -1053,12 +1190,15 @@ int main(int argc, char **argv)
 
 	test_create();
 	test_basic();
+	test_noexec();
+	test_noexec_default();
 
 	test_seal_write();
 	test_seal_future_write();
 	test_seal_shrink();
 	test_seal_grow();
 	test_seal_resize();
+	test_seal_exec();
 
 	test_share_dup("SHARE-DUP", "");
 	test_share_mmap("SHARE-MMAP", "");

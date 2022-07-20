@@ -4,6 +4,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/types.h>
 #include <linux/fcntl.h>
 #include <linux/memfd.h>
 #include <unistd.h>
