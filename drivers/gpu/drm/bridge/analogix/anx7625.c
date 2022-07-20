@@ -1636,7 +1636,7 @@ static int anx7625_get_swing_setting(struct device *dev,
 static int anx7625_parse_dt(struct device *dev,
 			    struct anx7625_platform_data *pdata)
 {
-	struct device_node *np = dev->of_node, *ep0;
+	struct device_node *np = dev->of_node, *ep0, *sw;
 	struct drm_panel *panel;
 	int ret;
 	int bus_type, mipi_lanes;
@@ -1674,6 +1674,15 @@ static int anx7625_parse_dt(struct device *dev,
 
 	if (of_property_read_bool(np, "analogix,audio-enable"))
 		pdata->audio_en = 1;
+
+	/*
+	 * Don't bother finding a panel if a Type-C connector is on the other end
+	 * of an endpoint.
+	 */
+	for_each_typec_endpoint_of_node(np, sw) {
+		of_node_put(sw);
+		return 0;
+	}
 
 	ret = drm_of_find_panel_or_bridge(np, 1, 0, &panel, NULL);
 	if (ret < 0) {
