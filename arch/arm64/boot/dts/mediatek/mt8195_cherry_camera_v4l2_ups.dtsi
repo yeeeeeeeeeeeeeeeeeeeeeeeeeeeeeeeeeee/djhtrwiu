@@ -1,0 +1,69 @@
+// SPDX-License-Identifier: GPL-2.0
+/* Copyright (c) 2020 MediaTek Inc. */
+
+#include <dt-bindings/clock/mt8195-clk.h>
+
+&seninf_top {
+		seninf_csi_port_0: seninf_csi_port_0 {
+			compatible = "mediatek,seninf";
+			csi-port = "0";
+			port {
+				seninf_csi_port_0_in: endpoint {
+					data-lanes = <1 2>;
+					link-frequencies = /bits/ 64 <450000000>;				
+					remote-endpoint = <&sensor0_out>;
+				};
+			};
+		};
+};
+
+/*up stream*/
+&pio {
+	camera_pins_cam0: cam0@0 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO25__FUNC_CMMCLK3>;
+			drive-strength = <MTK_DRIVE_2mA>;
+		};
+		pins_pdn {
+			pinmux = <PINMUX_GPIO81__FUNC_GPIO81>;
+			output-high;
+		};
+		pins_reset {
+			pinmux = <PINMUX_GPIO90__FUNC_GPIO90>;
+			output-high;
+		};
+	};
+};	
+&i2c0 {
+	sensor0 {
+		status = "okay";
+		compatible = "ovti,ov5675";
+		reg = <0x36>;
+
+		clocks = <&topckgen CLK_TOP_CAMTG4>,
+			 <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		clock-names = "xvclk", "freq_mux";
+		clock-frequency = <24000000>;
+
+		assigned-clocks = <&topckgen CLK_TOP_CAMTG4>,
+				  <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		assigned-clock-rates = <0>, <24000000>;
+
+		reset-gpios = <&pio 90 GPIO_ACTIVE_HIGH>;
+		pdn-gpios = <&pio 81 GPIO_ACTIVE_HIGH>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pins_cam0>;
+
+		dovdd-supply = <&mt6359_vcamio_ldo_reg>;
+		avdd-supply = <&mt6359_vfe28_ldo_reg>;		
+
+		port {
+			sensor0_out: endpoint {
+				data-lanes = <1 2>;
+				link-frequencies = /bits/ 64 <450000000>;
+				remote-endpoint = <&seninf_csi_port_0_in>;
+			};
+		};
+	};
+};
