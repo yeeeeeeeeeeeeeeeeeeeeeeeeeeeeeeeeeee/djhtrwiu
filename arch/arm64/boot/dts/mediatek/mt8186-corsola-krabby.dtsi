@@ -139,6 +139,8 @@
 };
 
 &i2c1 {
+	i2c-scl-internal-delay-ns = <10000>;
+
 	touchscreen: touchscreen@10 {
 		compatible = "hid-over-i2c";
 		reg = <0x10>;
@@ -220,7 +222,7 @@
 };
 
 &i2c4 {
-        clock-frequency = <400000>;
+	clock-frequency = <400000>;
 
 	ap_sar_sensor: proximity@28 {
 		compatible = "semtech,sx9324";
@@ -236,6 +238,8 @@
 };
 
 &i2c5 {
+	clock-frequency = <400000>;
+
 	rt5682s: rt5682s@1a {
 		compatible = "realtek,rt5682s";
 		reg = <0x1a>;
