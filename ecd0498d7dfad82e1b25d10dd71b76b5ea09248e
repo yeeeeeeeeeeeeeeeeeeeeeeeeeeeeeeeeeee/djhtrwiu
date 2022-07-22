@@ -16,6 +16,24 @@
       "message": "Hi Shjith, has this change been upstreamed? If not, may I know why it hasn\u0027t? Thanks.",
       "revId": "ecd0498d7dfad82e1b25d10dd71b76b5ea09248e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72c42bb_2b864f33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-07-22T10:40:21Z",
+      "side": 1,
+      "message": "Hi Yu-hsuan,\n\nThis was pushed to SOF https://github.com/thesofproject/linux/pull/3749",
+      "parentUuid": "82381ce9_58ed4481",
+      "revId": "ecd0498d7dfad82e1b25d10dd71b76b5ea09248e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
