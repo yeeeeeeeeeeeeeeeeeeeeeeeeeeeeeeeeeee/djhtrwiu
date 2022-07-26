@@ -16,6 +16,24 @@
       "message": "wifi_matfunc?",
       "revId": "6e2f33db67f5fb4b185a4eed1f0c177f5ec5f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf7a3fc8_191d5e0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-07-26T02:46:32Z",
+      "side": 1,
+      "message": "This change does not affect normal behavior.\nPassing wifi_matfunc doesn\u0027t seem to make much sense.",
+      "parentUuid": "8d0b8c8d_64d4457a",
+      "revId": "6e2f33db67f5fb4b185a4eed1f0c177f5ec5f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
