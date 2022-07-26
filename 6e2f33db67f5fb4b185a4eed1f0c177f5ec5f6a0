@@ -52,6 +52,24 @@
       "parentUuid": "cf7a3fc8_191d5e0f",
       "revId": "6e2f33db67f5fb4b185a4eed1f0c177f5ec5f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b1c459_87abf94a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-07-26T07:08:30Z",
+      "side": 1,
+      "message": "No, this fixes the recovery flow when we get a crash.\n\nref (2) of bug#comment5\n\nFor the issue, there are 2 strange things need to be clarified.\n(1) Why the SER L1 happen\n(2)Why the SER L1 handshake timeout after (1).",
+      "parentUuid": "0742cb73_4be6f420",
+      "revId": "6e2f33db67f5fb4b185a4eed1f0c177f5ec5f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
