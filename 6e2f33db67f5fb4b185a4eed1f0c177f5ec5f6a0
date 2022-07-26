@@ -34,6 +34,24 @@
       "parentUuid": "8d0b8c8d_64d4457a",
       "revId": "6e2f33db67f5fb4b185a4eed1f0c177f5ec5f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0742cb73_4be6f420",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1243287
+      },
+      "writtenOn": "2022-07-26T06:24:46Z",
+      "side": 1,
+      "message": "This is supposed to resolve a crash that occurred during normal usage, right? Can you explain why this addresses that issue but doesn\u0027t affect normal behavior?",
+      "parentUuid": "cf7a3fc8_191d5e0f",
+      "revId": "6e2f33db67f5fb4b185a4eed1f0c177f5ec5f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
