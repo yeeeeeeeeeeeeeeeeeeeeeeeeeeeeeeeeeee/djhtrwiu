@@ -175,14 +175,13 @@
 
 &i2c1 {
 	touchscreen: touchscreen@5d {
-		compatible = "hid-over-i2c";
+		compatible = "goodix,gt7375p";
 		reg = <0x5d>;
 		interrupt-parent = <&pio>;
 		interrupts = <12 IRQ_TYPE_EDGE_RISING>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&touchscreen_pins>;
-		post-power-on-delay-ms = <10>;
-		hid-descr-addr = <0x0001>;
+		reset-gpios = <&pio 60 GPIO_ACTIVE_LOW>;
 		vdd-supply = <&pp3300_s3>;
 		status = "okay";
 	};
