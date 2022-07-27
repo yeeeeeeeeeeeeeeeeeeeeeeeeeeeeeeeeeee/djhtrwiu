@@ -44,6 +44,7 @@
 #include "squashfs_fs_sb.h"
 #include "squashfs.h"
 #include "page_actor.h"
+#include "linux/delay.h"
 
 /*
  * Look-up block in cache, and increment usage count.  If not in cache, read
@@ -321,6 +322,10 @@ int squashfs_copy_data(void *buffer, struct squashfs_cache_entry *entry,
 	return length - remaining;
 }
 
+uint64_t __get_rdtsc(void);
+
+static int cache_entry_cnt = 0;
+uint64_t cache_time = 0;
 
 /*
  * Read length bytes from metadata position <block, offset> (block is the
@@ -331,11 +336,10 @@ int squashfs_copy_data(void *buffer, struct squashfs_cache_entry *entry,
 int squashfs_read_metadata(struct super_block *sb, void *buffer,
 		u64 *block, int *offset, int length)
 {
+        //uint64_t start = __get_rdtsc();
 	struct squashfs_sb_info *msblk = sb->s_fs_info;
 	int bytes, res = length;
 	struct squashfs_cache_entry *entry;
-
-	TRACE("Entered squashfs_read_metadata [%llx:%x]\n", *block, *offset);
 
 	if (unlikely(length < 0))
 		return -EIO;
@@ -362,6 +366,12 @@ int squashfs_read_metadata(struct super_block *sb, void *buffer,
 		}
 
 		squashfs_cache_put(entry);
+	}
+	
+	//cache_time += (__get_rdtsc() - start);
+
+        if ((++cache_entry_cnt % 10000) == 0) {
+	  printk("#### squashfs_read_metadata %d\n", cache_entry_cnt);
 	}
 
 	return res;

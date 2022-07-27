@@ -1,0 +1,1 @@
+#define SQUASHFS_CACHED_BLKS 48

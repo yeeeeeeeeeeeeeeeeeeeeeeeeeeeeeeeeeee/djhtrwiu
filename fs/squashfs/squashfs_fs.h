@@ -202,7 +202,11 @@ static inline int squashfs_block_size(__le32 raw)
 #define SQUASHFS_XATTR_OFFSET(A)	((unsigned int) ((A) & 0xffff))
 
 /* cached data constants for filesystem */
+<<<<<<< PATCH SET (d7fc27 wip: squashfs_trace)
+#include "cached_blks.inc"
+=======
 unsigned int squashfs_cached_blks(void);
+>>>>>>> BASE      (2893da CHROMIUM: ARCVM: config: Enable percpu high priority kthread)
 
 /* meta index cache */
 #define SQUASHFS_META_INDEXES	(SQUASHFS_METADATA_SIZE / sizeof(unsigned int))

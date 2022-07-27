@@ -27,6 +27,23 @@
 #include "decompressor.h"
 #include "page_actor.h"
 
+
+uint64_t __get_rdtsc(void) {
+//  unsigned long lo, hi;
+//  __asm__ __volatile__ ("rdtsc" : "=a" (lo), "=d" (hi));
+//  return ((uint64_t)hi << 32) | lo;
+    return ktime_get_ns();
+}
+
+struct BlockInfo {
+  uint64_t read_ticks;
+  uint64_t decompress_ticks;
+  int cnt;
+};
+
+static struct BlockInfo db_block = {0, 0, 0};
+static struct BlockInfo mb_block = {0, 0, 0};
+
 /*
  * Returns the amount of bytes copied to the page actor.
  */
@@ -142,13 +159,21 @@ out_free_bio:
 int squashfs_read_data(struct super_block *sb, u64 index, int length,
 		       u64 *next_index, struct squashfs_page_actor *output)
 {
+        uint64_t start_time = __get_rdtsc();
 	struct squashfs_sb_info *msblk = sb->s_fs_info;
 	struct bio *bio = NULL;
 	int compressed;
 	int res;
 	int offset;
+        struct BlockInfo* info;
+        char type;
+        uint64_t temp_time;
+        u64 block_id;
+	
 
 	if (length) {
+             type = 'D';
+             info = &db_block;
 		/*
 		 * Datablock.
 		 */
@@ -156,6 +181,7 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
 		length = SQUASHFS_COMPRESSED_SIZE_BLOCK(length);
 		TRACE("Block @ 0x%llx, %scompressed size %d, src size %d\n",
 			index, compressed ? "" : "un", length, output->length);
+		block_id = index;
 	} else {
 		/*
 		 * Metadata block.
@@ -164,6 +190,9 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
 		struct bvec_iter_all iter_all = {};
 		struct bio_vec *bvec = bvec_init_iter_all(&iter_all);
 
+             type = 'M';
+             info = &mb_block;
+             
 		if (index + 2 > msblk->bytes_used) {
 			res = -EIO;
 			goto out;
@@ -198,6 +227,7 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
 
 		TRACE("Block @ 0x%llx, %scompressed size %d\n", index - 2,
 		      compressed ? "" : "un", length);
+		block_id = index - 2;
 	}
 	if (length < 0 || length > output->length ||
 			(index + length) > msblk->bytes_used) {
@@ -211,6 +241,11 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
 	res = squashfs_bio_read(sb, index, length, &bio, &offset);
 	if (res)
 		goto out;
+		
+		
+       temp_time =  __get_rdtsc();
+       info->read_ticks += (temp_time - start_time);
+       start_time = temp_time;
 
 	if (compressed) {
 		if (!msblk->stream) {
@@ -229,5 +264,11 @@ out:
 	if (res < 0)
 		ERROR("Failed to read block 0x%llx: %d\n", index, res);
 
-	return res;
+       temp_time =  __get_rdtsc();
+       info->decompress_ticks += (temp_time - start_time);
+
+       if ((++info->cnt % 10) == 0)
+         printk("#### 0x%p,%cB,%d,0x%llx,%d,%d,%d", sb, type, info->cnt, block_id, length, (info->read_ticks) / 1000000ULL, (info->decompress_ticks) / 1000000ULL);
+
+       return res;
 }
