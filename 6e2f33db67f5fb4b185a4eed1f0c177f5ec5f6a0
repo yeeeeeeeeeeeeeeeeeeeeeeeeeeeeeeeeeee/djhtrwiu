@@ -124,6 +124,24 @@
       "parentUuid": "7dda58b9_e3f8fecc",
       "revId": "6e2f33db67f5fb4b185a4eed1f0c177f5ec5f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d771051_e630d358",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-07-27T05:57:05Z",
+      "side": 1,
+      "message": "I will look at this thing from another angle. We know some runtime errors/crashes in HW/FW might be hard to get a reproducing method from reporters. So, we have introduced SER (system error recovery) mechanism to catch them as possible as we can and to silently recover them depending on the situation (L1/L2).\n\nFor other problems, such as behavioral problems, testing problems, operational problems..., I think each would have a specific/given phenomenon that can be reproduced and can be investigated with some debugging steps like b:219160195. Do you agree?",
+      "parentUuid": "04aa2282_9d3e8ee4",
+      "revId": "6e2f33db67f5fb4b185a4eed1f0c177f5ec5f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
