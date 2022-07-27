@@ -88,6 +88,24 @@
       "parentUuid": "44b1c459_87abf94a",
       "revId": "6e2f33db67f5fb4b185a4eed1f0c177f5ec5f6a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dda58b9_e3f8fecc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1468762
+      },
+      "writtenOn": "2022-07-27T03:39:18Z",
+      "side": 1,
+      "message": "Unfortunately, if we don\u0027t have a method to reproduce, it\u0027s hard to address the root cause of the L1 error on $BUG. However, after this fix, it should be possible to \"silently recover\" from kinds of L1 errors/crashes. So, even if the customer encounters the L1 error again, it may be recovered without him noticing.",
+      "parentUuid": "78779cc2_7f3eb9d9",
+      "revId": "6e2f33db67f5fb4b185a4eed1f0c177f5ec5f6a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
