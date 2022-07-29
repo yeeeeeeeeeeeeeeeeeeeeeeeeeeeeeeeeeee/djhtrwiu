@@ -42,6 +42,7 @@ static dev_t media_dev_t;
 /*
  *	Active devices
  */
+static struct media_devnode *media_devnodes[MEDIA_NUM_DEVICES];
 static DEFINE_MUTEX(media_devnode_lock);
 static DECLARE_BITMAP(media_devnode_nums, MEDIA_NUM_DEVICES);
 
@@ -52,6 +53,7 @@ static void media_devnode_release(struct device *cd)
 
 	mutex_lock(&media_devnode_lock);
 	/* Mark device node number as free */
+	media_devnodes[devnode->minor] = NULL;
 	clear_bit(devnode->minor, media_devnode_nums);
 	mutex_unlock(&media_devnode_lock);
 
@@ -162,8 +164,6 @@ static int media_open(struct inode *inode, struct file *filp)
 	get_device(&devnode->dev);
 	mutex_unlock(&media_devnode_lock);
 
-	filp->private_data = devnode;
-
 	if (devnode->fops->open) {
 		ret = devnode->fops->open(filp);
 		if (ret) {
@@ -225,6 +225,7 @@ int __must_check media_devnode_register(struct media_device *mdev,
 		return -ENFILE;
 	}
 
+	media_devnodes[minor] = devnode;
 	set_bit(minor, media_devnode_nums);
 	mutex_unlock(&media_devnode_lock);
 
@@ -259,6 +260,7 @@ int __must_check media_devnode_register(struct media_device *mdev,
 
 cdev_add_error:
 	mutex_lock(&media_devnode_lock);
+	media_devnodes[minor] = NULL;
 	clear_bit(devnode->minor, media_devnode_nums);
 	devnode->media_dev = NULL;
 	mutex_unlock(&media_devnode_lock);
@@ -288,6 +290,12 @@ void media_devnode_unregister(struct media_devnode *devnode)
 
 	put_device(&devnode->dev);
 }
+
+struct media_devnode *media_devnode_data(struct file *filp)
+{
+	return media_devnodes[iminor(file_inode(filp))];
+}
+EXPORT_SYMBOL(media_devnode_data);
 
 /*
  *	Initialise media for linux

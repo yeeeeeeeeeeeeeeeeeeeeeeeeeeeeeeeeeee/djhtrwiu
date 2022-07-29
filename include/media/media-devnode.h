@@ -144,10 +144,7 @@ void media_devnode_unregister(struct media_devnode *devnode);
  *
  * @filp: pointer to struct &file
  */
-static inline struct media_devnode *media_devnode_data(struct file *filp)
-{
-	return filp->private_data;
-}
+struct media_devnode *media_devnode_data(struct file *filp);
 
 /**
  * media_devnode_is_registered - returns true if &media_devnode is registered;
