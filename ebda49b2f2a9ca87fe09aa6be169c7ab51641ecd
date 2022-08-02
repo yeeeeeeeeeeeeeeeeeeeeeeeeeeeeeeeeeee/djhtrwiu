@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7033cd37_6e0acee9",
+        "filename": "drivers/mtd/spi-nor/gigadevice.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1314079
+      },
+      "writtenOn": "2022-08-02T04:31:56Z",
+      "side": 1,
+      "message": "It would be good to detail a little deeper here *how* this manages to ensure quad mode isn\u0027t enable and *why* it is needed to avoid it.\n\nThe current comment simply re-states the physical situation of the chip that is trivially known from the datasheet but not what is happening in the spi-nor driver that is causing the problem.\n\nI ask this because it was a bunch of work to trace down this regression and determine a fix so we should document precisely what happened here.",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "ebda49b2f2a9ca87fe09aa6be169c7ab51641ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
