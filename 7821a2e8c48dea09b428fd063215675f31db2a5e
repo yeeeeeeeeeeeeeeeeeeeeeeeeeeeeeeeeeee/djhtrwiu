@@ -16,6 +16,24 @@
       "message": "CHROMIUM?",
       "revId": "7821a2e8c48dea09b428fd063215675f31db2a5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5b5b140_56072ecd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-02T13:12:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87fd18bf_b32f4d24",
+      "revId": "7821a2e8c48dea09b428fd063215675f31db2a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
