@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87fd18bf_b32f4d24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-08-02T12:55:30Z",
+      "side": 1,
+      "message": "CHROMIUM?",
+      "revId": "7821a2e8c48dea09b428fd063215675f31db2a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
