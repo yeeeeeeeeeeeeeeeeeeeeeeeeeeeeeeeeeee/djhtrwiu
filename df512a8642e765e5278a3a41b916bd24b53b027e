@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d353fc_c6f6e755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-08-03T10:17:10Z",
+      "side": 1,
+      "message": "Hi, maybe CP to v5.15 as well? Thanks!",
+      "revId": "df512a8642e765e5278a3a41b916bd24b53b027e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985290e0_d5472567",
+        "filename": "net/bluetooth/hci_request.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-08-03T10:17:10Z",
+      "side": 1,
+      "message": "This change probably is wrong?",
+      "revId": "df512a8642e765e5278a3a41b916bd24b53b027e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
