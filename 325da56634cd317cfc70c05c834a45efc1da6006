@@ -22,6 +22,30 @@
       },
       "revId": "325da56634cd317cfc70c05c834a45efc1da6006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773a3bab_a1d2c310",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2022-08-03T12:40:41Z",
+      "side": 1,
+      "message": "It does, but then `backing_dev_store()` clears it [1].\n\n\t/*\n\t * With writeback feature, zram does asynchronous IO so it\u0027s no longer\n\t * synchronous device so let\u0027s remove synchronous io flag. Othewise,\n\t * upper layer(e.g., swap) could wait IO completion rather than\n\t * (submit and return), which will cause system sluggish.\n\t * Furthermore, when the IO function returns(e.g., swap_readpage),\n\t * upper layer expects IO was done so it could deallocate the page\n\t * freely but in fact, IO is going on so finally could cause\n\t * use-after-free when the IO is really done.\n\t */\n\tzram-\u003edisk-\u003equeue-\u003ebacking_dev_info-\u003ecapabilities \u0026\u003d\n\t\t\t~BDI_CAP_SYNCHRONOUS_IO;\n\n1. http://cs/chromeos_public/src/third_party/kernel/v5.4/drivers/block/zram/zram_drv.c?l\u003d560-561",
+      "parentUuid": "1651681f_135adece",
+      "range": {
+        "startLine": 1677,
+        "startChar": 0,
+        "endLine": 1679,
+        "endChar": 19
+      },
+      "revId": "325da56634cd317cfc70c05c834a45efc1da6006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
