@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6856d445_f26f2bd8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2022-08-03T19:22:06Z",
+      "side": 1,
+      "message": "Why not just backport the following?\n\ncommit 5115db10a8e0a525edf8a65b2ed4eac5c8253095\nAuthor: Christoph Hellwig \u003chch@lst.de\u003e\nDate:   Thu Sep 24 08:51:37 2020 +0200\n\n    mm: use SWP_SYNCHRONOUS_IO more intelligently\n    \n    There is no point in trying to call bdev_read_page if SWP_SYNCHRONOUS_IO\n    is not set, as the device won\u0027t support it.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "325da56634cd317cfc70c05c834a45efc1da6006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9dc412b_5fc40d9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2022-08-03T19:22:06Z",
+      "side": 1,
+      "message": "What are the side effects?\n\nAt least it\u0027s worth noting that this CL bypasses an optimization [1] when zram wb is enabled regardless of whether it\u0027s used.\n\n[1] https://lore.kernel.org/r/1505886205-9671-5-git-send-email-minchan@kernel.org/",
+      "range": {
+        "startLine": 11,
+        "startChar": 20,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "325da56634cd317cfc70c05c834a45efc1da6006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1651681f_135adece",
         "filename": "drivers/block/zram/zram_drv.c",
         "patchSetId": 6
