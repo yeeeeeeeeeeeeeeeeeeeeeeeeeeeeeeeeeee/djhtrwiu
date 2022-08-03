@@ -46,6 +46,30 @@
       },
       "revId": "325da56634cd317cfc70c05c834a45efc1da6006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7342a3d8_d8bcaa85",
+        "filename": "drivers/block/zram/zram_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-08-03T12:46:30Z",
+      "side": 1,
+      "message": "Oh, indeed. You are right.",
+      "parentUuid": "773a3bab_a1d2c310",
+      "range": {
+        "startLine": 1677,
+        "startChar": 0,
+        "endLine": 1679,
+        "endChar": 19
+      },
+      "revId": "325da56634cd317cfc70c05c834a45efc1da6006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
