@@ -1089,6 +1089,7 @@ static struct kvm *kvm_create_vm(unsigned long type)
 
 #ifdef CONFIG_HAVE_KVM_IRQFD
 	INIT_HLIST_HEAD(&kvm->irq_ack_notifier_list);
+	INIT_HLIST_HEAD(&kvm->irq_mask_notifier_list);
 #endif
 
 #ifdef CONFIG_KVM_VIRT_SUSPEND_TIMING
