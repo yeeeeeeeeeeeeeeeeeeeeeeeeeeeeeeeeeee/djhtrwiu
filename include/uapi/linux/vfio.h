@@ -1367,6 +1367,7 @@ struct vfio_iommu_spapr_tce_remove {
 #define VFIO_DEVICE_GET_GSI_INFO	_IO(VFIO_TYPE, VFIO_BASE + 21)
 struct vfio_region_info_ex {
 	__u32	index;		/* Region index */
+	__u32   iotype;
 	__u64	hwaddr;
 };
 #define VFIO_DEVICE_GET_REGION_INFO_EX	_IO(VFIO_TYPE, VFIO_BASE + 22)
