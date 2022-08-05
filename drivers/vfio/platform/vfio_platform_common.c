@@ -16,7 +16,7 @@
 #include <linux/types.h>
 #include <linux/uaccess.h>
 #include <linux/vfio.h>
-
+#include <asm/ptrace.h>
 #include "vfio_platform_private.h"
 
 #define DRIVER_VERSION  "0.10"
@@ -138,10 +138,27 @@ static void vfio_platform_put_reset(struct vfio_platform_device *vdev)
 static int vfio_platform_regions_init(struct vfio_platform_device *vdev)
 {
 	int cnt = 0, i;
-
+	printk("vfio_platform_regions_init, name is %s, num region is %d", vdev->name, vdev->num_regions);
 	while (vdev->get_resource(vdev, cnt))
 		cnt++;
+	
+	if (strcmp(vdev->name, "GOOG0007:00")==0)
+	{
+		vdev->regions = kcalloc(2, sizeof(struct vfio_platform_region),
+				GFP_KERNEL);
+		vdev->regions[0].addr = 0x60;
+		vdev->regions[0].size = 0x1;
+		vdev->regions[0].type = VFIO_PLATFORM_REGION_TYPE_PIO;
 
+		vdev->regions[1].addr = 0x64;
+		vdev->regions[1].size = 0x1;
+		vdev->regions[1].type = VFIO_PLATFORM_REGION_TYPE_PIO;
+
+		vdev->num_regions=2;
+		printk("vfio_platform_regions_init, IO ,name is %s, addr1 is %0x, addr2 is %0x, type is %d, num region is %d",vdev->name,vdev->regions[0].addr, vdev->regions[1].addr, vdev->regions[0].type, vdev->num_regions);
+		goto out;
+	}
+	
 	vdev->regions = kcalloc(cnt, sizeof(struct vfio_platform_region),
 				GFP_KERNEL);
 	if (!vdev->regions)
@@ -160,6 +177,7 @@ static int vfio_platform_regions_init(struct vfio_platform_device *vdev)
 
 		switch (resource_type(res)) {
 		case IORESOURCE_MEM:
+			printk("vfio_platform_regions_init, MEM ,name is %s, addr is %0x",vdev->name,res->start);
 			vdev->regions[i].type = VFIO_PLATFORM_REGION_TYPE_MMIO;
 			vdev->regions[i].flags |= VFIO_REGION_INFO_FLAG_READ;
 			if (!(res->flags & IORESOURCE_READONLY))
@@ -177,6 +195,7 @@ static int vfio_platform_regions_init(struct vfio_platform_device *vdev)
 
 			break;
 		case IORESOURCE_IO:
+			printk("vfio_platform_regions_init, IO ,name is %s, addr is %0x",vdev->name,res->start);
 			vdev->regions[i].type = VFIO_PLATFORM_REGION_TYPE_PIO;
 			break;
 		default:
@@ -185,7 +204,7 @@ static int vfio_platform_regions_init(struct vfio_platform_device *vdev)
 	}
 
 	vdev->num_regions = cnt;
-
+out:
 	return 0;
 err:
 	kfree(vdev->regions);
@@ -250,7 +269,7 @@ static int vfio_platform_open(struct vfio_device *core_vdev)
 	struct vfio_platform_device *vdev =
 		container_of(core_vdev, struct vfio_platform_device, vdev);
 	int ret;
-
+	printk("vfio_platform_open, name is %s, num region is %d", vdev->name, vdev->num_regions);
 	if (!try_module_get(vdev->parent_module))
 		return -ENODEV;
 
@@ -414,7 +433,10 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 			return -EFAULT;
 		if (info.index >= vdev->num_regions)
 			return -EINVAL;
+		printk("vfio_platform device name is %s, the type is %d. addr is %0x", vdev->name, info.iotype, info.hwaddr);
+		info.iotype = vdev->regions[info.index].type;
 		info.hwaddr = vdev->regions[info.index].addr;
+		printk("vfio_platform device name is %s, the type is %d. addr is %0x", vdev->name, info.iotype, info.hwaddr);
 		return copy_to_user((void __user *)arg, &info, sizeof(info)) ?
 			-EFAULT : 0;
 	}

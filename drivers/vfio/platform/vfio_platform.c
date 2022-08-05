@@ -63,6 +63,8 @@ static int vfio_platform_probe(struct platform_device *pdev)
 	vdev->get_irq = get_platform_irq;
 	vdev->parent_module = THIS_MODULE;
 	vdev->reset_required = reset_required;
+	
+	printk("vfio_platform_probe, name is %s, num_regions is %d", vdev->name, pdev->num_resources);
 
 	ret = vfio_platform_probe_common(vdev, &pdev->dev);
 	if (ret) {
@@ -70,6 +72,7 @@ static int vfio_platform_probe(struct platform_device *pdev)
 		return ret;
 	}
 	dev_set_drvdata(&pdev->dev, vdev);
+
 	return 0;
 }
 
