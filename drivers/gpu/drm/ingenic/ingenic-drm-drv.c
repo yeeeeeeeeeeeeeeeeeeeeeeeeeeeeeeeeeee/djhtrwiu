@@ -85,6 +85,25 @@ struct ingenic_drm {
 
 	bool panel_is_sharp;
 	bool no_vblank;
+<<<<<<< HEAD   (e5740b FROMGIT: drm/i915/dmc: Update DMC to v2.16 on ADL-P)
+=======
+
+	/*
+	 * clk_mutex is used to synchronize the pixel clock rate update with
+	 * the VBLANK. When the pixel clock's parent clock needs to be updated,
+	 * clock_nb's notifier function will lock the mutex, then wait until the
+	 * next VBLANK. At that point, the parent clock's rate can be updated,
+	 * and the mutex is then unlocked. If an atomic commit happens in the
+	 * meantime, it will lock on the mutex, effectively waiting until the
+	 * clock update process finishes. Finally, the pixel clock's rate will
+	 * be recomputed when the mutex has been released, in the pending atomic
+	 * commit, or a future one.
+	 */
+	struct mutex clk_mutex;
+	bool update_clk_rate;
+	struct notifier_block clock_nb;
+};
+>>>>>>> BRANCH (503493 Linux 5.10.133)
 
 	/*
 	 * clk_mutex is used to synchronize the pixel clock rate update with
@@ -337,15 +356,24 @@ static void ingenic_drm_crtc_atomic_flush(struct drm_crtc *crtc,
 									  crtc);
 	struct drm_pending_vblank_event *event = crtc_state->event;
 
+<<<<<<< HEAD   (e5740b FROMGIT: drm/i915/dmc: Update DMC to v2.16 on ADL-P)
 	if (drm_atomic_crtc_needs_modeset(crtc_state)) {
 		ingenic_drm_crtc_update_timings(priv, &crtc_state->adjusted_mode);
+=======
+	if (drm_atomic_crtc_needs_modeset(state)) {
+		ingenic_drm_crtc_update_timings(priv, &state->mode);
+>>>>>>> BRANCH (503493 Linux 5.10.133)
 		priv->update_clk_rate = true;
 	}
 
 	if (priv->update_clk_rate) {
 		mutex_lock(&priv->clk_mutex);
+<<<<<<< HEAD   (e5740b FROMGIT: drm/i915/dmc: Update DMC to v2.16 on ADL-P)
 		clk_set_rate(priv->pix_clk,
 			     crtc_state->adjusted_mode.crtc_clock * 1000);
+=======
+		clk_set_rate(priv->pix_clk, state->adjusted_mode.clock * 1000);
+>>>>>>> BRANCH (503493 Linux 5.10.133)
 		priv->update_clk_rate = false;
 		mutex_unlock(&priv->clk_mutex);
 	}

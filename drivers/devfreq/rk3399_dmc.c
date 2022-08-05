@@ -854,12 +854,22 @@ static int rk3399_dmcfreq_remove(struct platform_device *pdev)
 {
 	struct rk3399_dmcfreq *dmcfreq = dev_get_drvdata(&pdev->dev);
 
+<<<<<<< HEAD   (e5740b FROMGIT: drm/i915/dmc: Update DMC to v2.16 on ADL-P)
 	WARN_ON(cpufreq_unregister_notifier(&dmcfreq->cpufreq_trans_nb,
 					    CPUFREQ_TRANSITION_NOTIFIER));
 	WARN_ON(cpufreq_unregister_notifier(&dmcfreq->cpufreq_policy_nb,
 					    CPUFREQ_POLICY_NOTIFIER));
 	cancel_work_sync(&dmcfreq->boost_work);
 	WARN_ON(pd_unregister_dmc_nb(dmcfreq->devfreq));
+=======
+	devfreq_event_disable_edev(dmcfreq->edev);
+
+	/*
+	 * Before remove the opp table we need to unregister the opp notifier.
+	 */
+	devm_devfreq_unregister_opp_notifier(dmcfreq->dev, dmcfreq->devfreq);
+	dev_pm_opp_of_remove_table(dmcfreq->dev);
+>>>>>>> BRANCH (503493 Linux 5.10.133)
 
 	return devfreq_remove_governor(&rk3399_dfi_governor);
 }

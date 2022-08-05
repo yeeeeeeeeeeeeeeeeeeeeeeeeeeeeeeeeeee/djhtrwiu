@@ -35,6 +35,9 @@
 /* HCI priority */
 #define HCI_PRIO_MAX	7
 
+/* HCI maximum id value */
+#define HCI_MAX_ID 10000
+
 /* HCI Core structures */
 struct inquiry_data {
 	bdaddr_t	bdaddr;
@@ -409,7 +412,10 @@ struct hci_dev {
 	__u32		clock;
 	__u16		advmon_allowlist_duration;
 	__u16		advmon_no_filter_duration;
+<<<<<<< HEAD   (e5740b FROMGIT: drm/i915/dmc: Update DMC to v2.16 on ADL-P)
 	__u8		enable_advmon_interleave_scan;
+=======
+>>>>>>> BRANCH (503493 Linux 5.10.133)
 
 	__u16		devid_source;
 	__u16		devid_vendor;
@@ -604,9 +610,12 @@ struct hci_dev {
 
 	struct delayed_work	interleave_scan;
 
+<<<<<<< HEAD   (e5740b FROMGIT: drm/i915/dmc: Update DMC to v2.16 on ADL-P)
 	struct list_head	monitored_devices;
 	bool			advmon_pend_notify;
 
+=======
+>>>>>>> BRANCH (503493 Linux 5.10.133)
 #if IS_ENABLED(CONFIG_BT_LEDS)
 	struct led_trigger	*power_led;
 #endif

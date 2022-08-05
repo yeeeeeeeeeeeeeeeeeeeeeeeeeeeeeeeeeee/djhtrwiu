@@ -3131,10 +3131,14 @@ irqreturn_t xhci_irq(struct usb_hcd *hcd)
 		if (event_loop++ < TRBS_PER_SEGMENT / 2)
 			continue;
 		xhci_update_erst_dequeue(xhci, event_ring_deq);
+<<<<<<< HEAD   (e5740b FROMGIT: drm/i915/dmc: Update DMC to v2.16 on ADL-P)
 
 		/* ring is half-full, force isoc trbs to interrupt more often */
 		if (xhci->isoc_bei_interval > AVOID_BEI_INTERVAL_MIN)
 			xhci->isoc_bei_interval = xhci->isoc_bei_interval / 2;
+=======
+		event_ring_deq = xhci->event_ring->dequeue;
+>>>>>>> BRANCH (503493 Linux 5.10.133)
 
 		event_loop = 0;
 	}

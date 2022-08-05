@@ -999,7 +999,11 @@ crtc_needs_disable(struct drm_crtc_state *old_state,
 	 * self-refresh and changing CRTCs at the same time, because the
 	 * bridge tracks self-refresh status via CRTC state.
 	 */
+<<<<<<< HEAD   (e5740b FROMGIT: drm/i915/dmc: Update DMC to v2.16 on ADL-P)
 	if (old_state->self_refresh_active && new_state->enable &&
+=======
+	if (old_state->self_refresh_active &&
+>>>>>>> BRANCH (503493 Linux 5.10.133)
 	    old_state->crtc != new_state->crtc)
 		return true;
 
