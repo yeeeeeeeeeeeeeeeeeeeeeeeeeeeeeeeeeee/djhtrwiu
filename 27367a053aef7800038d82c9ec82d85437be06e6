@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7539d785_c7625cc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-08-05T19:26:09Z",
+      "side": 1,
+      "message": "Given that this is a PCIe issue, is it pertinent to the bringup of the SDIO part?",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "27367a053aef7800038d82c9ec82d85437be06e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0555e607_35ce3faa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-08-05T19:26:09Z",
+      "side": 1,
+      "message": "Is corsola the right board to test against?  I was under the impression that this issue affects only PCIe, and not SDIO.",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "27367a053aef7800038d82c9ec82d85437be06e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54bd0365_4c1a7939",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
