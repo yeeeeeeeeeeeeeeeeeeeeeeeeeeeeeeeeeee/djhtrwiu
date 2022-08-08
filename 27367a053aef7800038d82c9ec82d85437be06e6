@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77fdcd5c_00986766",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-08T14:48:53Z",
+      "side": 1,
+      "message": "there is the common function exported in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3791485/2/drivers/net/wireless/mediatek/mt76/mt7921/mac.c#1438 and sdio patch would rely on the patch",
+      "parentUuid": "7539d785_c7625cc7",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "27367a053aef7800038d82c9ec82d85437be06e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0555e607_35ce3faa",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-05T19:26:09Z",
       "side": 1,
       "message": "Is corsola the right board to test against?  I was under the impression that this issue affects only PCIe, and not SDIO.",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "27367a053aef7800038d82c9ec82d85437be06e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b3aa805_2666a34e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-08T14:48:53Z",
+      "side": 1,
+      "message": "The patch is the necessary patch for SDIO one because there is a common function exported in the patch. \n\nIn addition, we have verified the patch with the upstream kernel on the x86 laptop as there is no Chromebook project with the mt7921 PCIe on k5.15.",
+      "parentUuid": "0555e607_35ce3faa",
       "range": {
         "startLine": 28,
         "startChar": 5,
