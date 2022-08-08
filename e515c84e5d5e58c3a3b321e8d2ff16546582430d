@@ -16,6 +16,24 @@
       "message": "Is there a bug that describes this race condition?  This would be a good thing to be able to identify and track occurrences of.",
       "revId": "e515c84e5d5e58c3a3b321e8d2ff16546582430d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c51016_51d80bdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399671
+      },
+      "writtenOn": "2022-08-08T14:58:11Z",
+      "side": 1,
+      "message": "the issue was internally reported to us by the MTK platform team, as I knew there was no bug id to create to track this.",
+      "parentUuid": "144e4cf6_c1c405c0",
+      "revId": "e515c84e5d5e58c3a3b321e8d2ff16546582430d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
