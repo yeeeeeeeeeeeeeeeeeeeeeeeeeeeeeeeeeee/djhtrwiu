@@ -583,6 +583,8 @@ void __init mount_root(void)
  */
 void __init prepare_namespace(void)
 {
+	u64 start_ts, end_ts;
+	int kernel_timeout_sec = 60;
 	if (root_delay) {
 		printk(KERN_INFO "Waiting %d sec before mounting root device...\n",
 		       root_delay);
@@ -615,13 +617,18 @@ void __init prepare_namespace(void)
 	if (initrd_load())
 		goto out;
 
+	start_ts = ktime_get_seconds() * 1000;
 	/* wait for any asynchronous scanning to complete */
 	if ((ROOT_DEV == 0) && root_wait) {
 		printk(KERN_INFO "Waiting for root device %s...\n",
 			saved_root_name);
 		while (driver_probe_done() != 0 ||
-			(ROOT_DEV = name_to_dev_t(saved_root_name)) == 0)
-			msleep(5);
+			(ROOT_DEV = name_to_dev_t(saved_root_name)) == 0) {
+				end_ts = ktime_get_seconds() * 1000;
+				if (end_ts - start_ts > kernel_timeout_sec)
+					panic("Unable to find root device");
+				msleep(5);
+			}
 		async_synchronize_full();
 	}
 
