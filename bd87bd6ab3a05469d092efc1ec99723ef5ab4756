@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7574fc0e_1748ae30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1541210
+      },
+      "writtenOn": "2022-08-09T04:45:26Z",
+      "side": 1,
+      "message": "Done - thanks for the suggestion!",
+      "parentUuid": "1291aab4_03defb24",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "bd87bd6ab3a05469d092efc1ec99723ef5ab4756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fae744d_958e8e64",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-09T02:33:38Z",
       "side": 1,
       "message": "TEST\u003dbe mounted on the host. (this is how splitted TEST line is written).",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "bd87bd6ab3a05469d092efc1ec99723ef5ab4756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3efcc65_a9c4c559",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1541210
+      },
+      "writtenOn": "2022-08-09T04:45:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fae744d_958e8e64",
       "range": {
         "startLine": 14,
         "startChar": 0,
