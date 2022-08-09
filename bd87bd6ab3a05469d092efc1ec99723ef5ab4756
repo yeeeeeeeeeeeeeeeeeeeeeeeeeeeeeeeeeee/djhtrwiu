@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1291aab4_03defb24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1221932
+      },
+      "writtenOn": "2022-08-09T02:39:12Z",
+      "side": 1,
+      "message": "Could you briefly summarize it here? Especially, mention that the option is required to mount virtio-blk on the host sides to be accessed by the currently broken tast-tests (and explain why they are broken briefly).",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "bd87bd6ab3a05469d092efc1ec99723ef5ab4756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fae744d_958e8e64",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
