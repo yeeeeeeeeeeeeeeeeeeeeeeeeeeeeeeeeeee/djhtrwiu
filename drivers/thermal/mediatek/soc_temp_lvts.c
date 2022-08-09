@@ -49,13 +49,16 @@ static int soc_temp_lvts_read_temp(void *data, int *temperature)
 {
 	struct soc_temp_tz *lvts_tz = (struct soc_temp_tz *)data;
 	struct lvts_data *lvts_data = lvts_tz->lvts_data;
+	struct device *dev = lvts_data->dev;
 	unsigned int msr_raw;
 
 	msr_raw = readl(lvts_data->reg[lvts_tz->id]) & MRS_RAW_MASK;
-	if (msr_raw == 0)
-		return -EINVAL;
-
-	*temperature = lvts_raw_to_temp(&lvts_data->coeff, msr_raw);
+	if (msr_raw == 0) {
+		/* Prevents a false critical temperature trap */
+		*temperature = 0;
+		dev_dbg(dev, "LVTS not yet ready\n");
+	} else
+		*temperature = lvts_raw_to_temp(&lvts_data->coeff, msr_raw);
 
 	return 0;
 }
@@ -195,7 +198,11 @@ static void enable_all_sensing_points(struct lvts_data *lvts_data)
 			continue;
 		}
 
-		writel(ENABLE_SENSING_POINT(num), LVTSMONCTL0_0 + base);
+		if ((tc[i].ts_offset == 1) && (num == 1))
+			writel(LVTS_SINGLE_SENSE | (0x1 << tc[i].ts_offset),
+			       LVTSMONCTL0_0 + base);
+		else
+			writel(ENABLE_SENSING_POINT(num), LVTSMONCTL0_0 + base);
 	}
 }
 
@@ -274,8 +281,8 @@ static int get_dominator_index(struct lvts_data *lvts_data, int tc_id)
 
 	if (tc[tc_id].dominator_sensing_point == ALL_SENSING_POINTS) {
 		d_index = ALL_SENSING_POINTS;
-	} else if (tc[tc_id].dominator_sensing_point <
-		tc[tc_id].num_sensor){
+	} else if ((tc[tc_id].dominator_sensing_point <
+		tc[tc_id].num_sensor) || (tc[tc_id].ts_offset != 0)) {
 		d_index = tc[tc_id].dominator_sensing_point;
 	} else {
 		dev_err(dev,
@@ -525,7 +532,7 @@ static int get_calibration_data(struct lvts_data *lvts_data)
 static int lvts_init_tc_regs(struct device *dev, struct lvts_data *lvts_data)
 {
 	const struct lvts_tc_settings *tc = lvts_data->tc;
-	unsigned int i, j, s_index;
+	unsigned int i, j, s_index, x;
 	void __iomem *base;
 
 	lvts_data->reg = devm_kcalloc(dev, lvts_data->num_sensor,
@@ -537,7 +544,8 @@ static int lvts_init_tc_regs(struct device *dev, struct lvts_data *lvts_data)
 		base = GET_BASE_ADDR(lvts_data, i);
 		for (j = 0; j < tc[i].num_sensor; j++) {
 			s_index = tc[i].sensor_map[j];
-			lvts_data->reg[s_index] = LVTSMSR0_0 + base + 0x4 * j;
+			x = j + tc[i].ts_offset;
+			lvts_data->reg[s_index] = LVTSMSR0_0 + base + 0x4 * x;
 		}
 	}
 
@@ -712,6 +720,24 @@ static int lvts_register_thermal_zones(struct lvts_data *lvts_data)
 	return 0;
 }
 
+void lvts_device_enable_and_init_v5(struct lvts_data *lvts_data)
+{
+	unsigned int i;
+
+	for (i = 0; i < lvts_data->num_tc; i++) {
+		lvts_write_device(lvts_data, STOP_COUNTING_V4, i);
+		lvts_write_device(lvts_data, SET_RG_TSFM_LPDLY_V4, i);
+		lvts_write_device(lvts_data, SET_COUNTING_WINDOW_20US1_V4, i);
+		lvts_write_device(lvts_data, SET_COUNTING_WINDOW_20US2_V4, i);
+		lvts_write_device(lvts_data, TSV2F_CHOP_CKSEL_AND_TSV2F_EN_V5, i);
+		lvts_write_device(lvts_data, TSBG_DEM_CKSEL_X_TSBG_CHOP_EN_V5, i);
+		lvts_write_device(lvts_data, SET_TS_RSV_V4, i);
+		lvts_write_device(lvts_data, SET_TS_CHOP_V5, i);
+	}
+	lvts_data->counting_window_us = 20;
+}
+EXPORT_SYMBOL_GPL(lvts_device_enable_and_init_v5);
+
 void lvts_device_enable_and_init_v4(struct lvts_data *lvts_data)
 {
 	unsigned int i;
@@ -806,7 +832,7 @@ void lvts_set_calibration_data_v4(struct lvts_data *lvts_data)
 {
 	const struct lvts_tc_settings *tc = lvts_data->tc;
 	struct lvts_sensor_cal_data *cal_data = &lvts_data->cal_data;
-	unsigned int i, j, s_index, lvts_calib_data;
+	unsigned int i, j, s_index, lvts_calib_data, x;
 	void __iomem *base;
 
 	for (i = 0; i < lvts_data->num_tc; i++) {
@@ -814,6 +840,8 @@ void lvts_set_calibration_data_v4(struct lvts_data *lvts_data)
 
 		for (j = 0; j < tc[i].num_sensor; j++) {
 			s_index = tc[i].sensor_map[j];
+			x = j + tc[i].ts_offset;
+
 			if (HAS_FEATURE(lvts_data, FEATURE_DEVICE_AUTO_RCK))
 				lvts_calib_data = cal_data->count_r[s_index];
 			else
@@ -821,7 +849,7 @@ void lvts_set_calibration_data_v4(struct lvts_data *lvts_data)
 					cal_data->count_rc_now[s_index]) *
 					cal_data->count_r[s_index]) >> 14;
 
-			writel(lvts_calib_data, LVTSEDATA00_0 + base + 0x4 * j);
+			writel(lvts_calib_data, LVTSEDATA00_0 + base + 0x4 * x);
 		}
 	}
 }

@@ -15,6 +15,8 @@
 
 #define FEATURE_DEVICE_AUTO_RCK	BIT(0)
 #define NUM_EFUSE_ADDR			22
+#define NUM_EFUSE_ADDR_MT8188		16
+#define NUM_EFUSE_BLOCK_MT8188	1
 #define NUM_EFUSE_BLOCK_MT8192	1
 #define NUM_EFUSE_BLOCK_MT8195	2
 #define DEFAULT_GOLDEN_TEMP		50
@@ -175,6 +177,11 @@
 #define THERMAL_PROTECTION_STAGE_3			BIT(31)
 
 #define CFG_REGISTER(reg, value)	(reg << 8 | value)
+
+#define TSV2F_CHOP_CKSEL_AND_TSV2F_EN_V5	CFG_REGISTER(RG_TSV2F_CTRL_2, 0x8C)
+#define TSBG_DEM_CKSEL_X_TSBG_CHOP_EN_V5	CFG_REGISTER(RG_TSV2F_CTRL_4, 0xFC)
+#define SET_TS_CHOP_V5				CFG_REGISTER(RG_TSV2F_CTRL_0, 0xF1)
+
 #define STOP_COUNTING_V4					CFG_REGISTER(RG_TSFM_CTRL_0, 0x00)
 #define SET_RG_TSFM_LPDLY_V4				CFG_REGISTER(RG_TSFM_CTRL_4, 0xA6)
 #define SET_COUNTING_WINDOW_20US1_V4		CFG_REGISTER(RG_TSFM_CTRL_2, 0x00)
@@ -279,6 +286,7 @@ struct lvts_tc_settings {
 	unsigned int dev_id;
 	unsigned int addr_offset;
 	unsigned int num_sensor;
+	unsigned int ts_offset;
 	unsigned int sensor_map[ALL_SENSING_POINTS];	/* In sensor ID */
 	struct lvts_speed_settings *tc_speed;
 	/*
@@ -352,6 +360,7 @@ struct soc_temp_tz {
 	struct lvts_data *lvts_data;
 };
 
+extern void lvts_device_enable_and_init_v5(struct lvts_data *lvts_data);
 extern void lvts_device_enable_and_init_v4(struct lvts_data *lvts_data);
 extern void lvts_device_enable_auto_rck_v4(struct lvts_data *lvts_data);
 extern int lvts_device_read_count_rc_n_v4(struct lvts_data *lvts_data);
