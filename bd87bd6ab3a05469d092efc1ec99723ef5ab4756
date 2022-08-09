@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fae744d_958e8e64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1221932
+      },
+      "writtenOn": "2022-08-09T02:33:38Z",
+      "side": 1,
+      "message": "TEST\u003dbe mounted on the host. (this is how splitted TEST line is written).",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "bd87bd6ab3a05469d092efc1ec99723ef5ab4756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5f4b6b9d_63a040af",
@@ -31,6 +54,23 @@
       "writtenOn": "2022-08-09T02:03:20Z",
       "side": 1,
       "message": "I don\u0027t have enough context, \n\nadding risan from arc storage team",
+      "revId": "bd87bd6ab3a05469d092efc1ec99723ef5ab4756",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24086476_ff12b7de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221932
+      },
+      "writtenOn": "2022-08-09T02:33:38Z",
+      "side": 1,
+      "message": "+1 for adding this config since we need this to mount virtio-blk in the host side for tast tests (and later likely for migration).\n\nuekawa@ could you review whether this is a correct way to add a kernel config?",
       "revId": "bd87bd6ab3a05469d092efc1ec99723ef5ab4756",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
