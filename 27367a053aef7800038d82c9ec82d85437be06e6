@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e3da85_845ba656",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-08-09T15:13:39Z",
+      "side": 1,
+      "message": "Thanks for the explanation!",
+      "parentUuid": "77fdcd5c_00986766",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "27367a053aef7800038d82c9ec82d85437be06e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0555e607_35ce3faa",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3d9646_5e40af29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-08-09T15:13:39Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "9b3aa805_2666a34e",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "27367a053aef7800038d82c9ec82d85437be06e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bd0365_4c1a7939",
@@ -126,6 +174,24 @@
       "side": 1,
       "message": "the issue was internally reported to us by the MTK platform team, as I knew there was no bug id to create to track this.",
       "parentUuid": "54bd0365_4c1a7939",
+      "revId": "27367a053aef7800038d82c9ec82d85437be06e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3e7716_f743fd4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2022-08-09T15:13:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11796e80_9b70b651",
       "revId": "27367a053aef7800038d82c9ec82d85437be06e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
