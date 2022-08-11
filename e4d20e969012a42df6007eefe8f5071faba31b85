@@ -70,6 +70,24 @@
       "parentUuid": "f1e47989_4ac81d6c",
       "revId": "e4d20e969012a42df6007eefe8f5071faba31b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea02a512_3ed86d7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-11T10:36:27Z",
+      "side": 1,
+      "message": "Ack. If ps8640 eventually won\u0027t be used, I will suggest anx7625 be the default eDP bridge in steelix.dtsi, so you can drop mt8186-corsola-anx7625.dtsi. Then in mt8186-corsola-ps8640.dtsi, delete the anx_bridge node. This will make upstreaming more easier, as ps8640 needs to be removed when upstreaming.\n\nBut if there\u0027s a chance that 2nd source will be used on these projects, then currently code is fine.",
+      "parentUuid": "580e4e0c_1851c8c5",
+      "revId": "e4d20e969012a42df6007eefe8f5071faba31b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
