@@ -52,6 +52,24 @@
       "parentUuid": "3010764b_0cd9b558",
       "revId": "e4d20e969012a42df6007eefe8f5071faba31b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580e4e0c_1851c8c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-08-11T10:23:14Z",
+      "side": 1,
+      "message": "After the EVT2 phase is imported, the edp bridge ic will only use anx7625 later.",
+      "parentUuid": "f1e47989_4ac81d6c",
+      "revId": "e4d20e969012a42df6007eefe8f5071faba31b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
