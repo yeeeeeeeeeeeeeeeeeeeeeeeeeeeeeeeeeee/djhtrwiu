@@ -34,6 +34,24 @@
       "parentUuid": "87ef6b96_11710b6b",
       "revId": "e4d20e969012a42df6007eefe8f5071faba31b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e47989_4ac81d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-11T10:15:29Z",
+      "side": 1,
+      "message": "Ack. How about rev2 and non-rev2. So eventually we will use both source? Or just the rev2\u0027s?",
+      "parentUuid": "3010764b_0cd9b558",
+      "revId": "e4d20e969012a42df6007eefe8f5071faba31b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
