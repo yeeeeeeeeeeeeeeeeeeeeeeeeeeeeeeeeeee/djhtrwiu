@@ -16,6 +16,24 @@
       "message": "So for the boards using anx7625 eDP bridge, they\u0027re all using it6505 DP bridge? Or they will also use anx7625 DP bridge?",
       "revId": "e4d20e969012a42df6007eefe8f5071faba31b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3010764b_0cd9b558",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-08-11T10:12:13Z",
+      "side": 1,
+      "message": "DP bridge ic uses it6505，won\u0027t use anx7625",
+      "parentUuid": "87ef6b96_11710b6b",
+      "revId": "e4d20e969012a42df6007eefe8f5071faba31b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
