@@ -88,6 +88,24 @@
       "parentUuid": "580e4e0c_1851c8c5",
       "revId": "e4d20e969012a42df6007eefe8f5071faba31b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e88617_a94da77c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-08-12T01:54:32Z",
+      "side": 1,
+      "message": "Yes, we have try to write anx7625 to steelix.dtsi before, and then rewrite i2c0 to ps8640 in dts, just like our change now, but it will report that the endpoint will be occupied.\n\n/mnt/host/source/src/third_party/kernel/v5.15/arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix.dtsi:136.47-139.27: Warning (graph_endpoint): /soc/i2c@11007000/anx7625@58/port@0/endpoint: graph connection to node \u0027/soc/dsi@14013000/port/endpoint\u0027 is not bidirectional\n  DTC     arch/arm64/boot/dts/mediatek/mt8195-demo.dtb\n/mnt/host/source/src/third_party/kernel/v5.15/arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix.dtsi:136.47-139.27: Warning (graph_endpoint): /soc/i2c@11007000/anx7625@58/port@0/endpoint: graph connection to node \u0027/soc/dsi@14013000/port/endpoint\u0027 is not bidirectional",
+      "parentUuid": "ea02a512_3ed86d7a",
+      "revId": "e4d20e969012a42df6007eefe8f5071faba31b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
