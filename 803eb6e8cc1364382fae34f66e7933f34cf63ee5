@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67a5691_a41517cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-12T07:51:43Z",
+      "side": 1,
+      "message": "eDP part looks good now.\n\nPer offline discuss, there will be some modification on touchscreen/touchpad for interrupt sharing issue.",
+      "revId": "803eb6e8cc1364382fae34f66e7933f34cf63ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55807d1f_9fdfbfe3",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ps8640.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-12T07:51:43Z",
+      "side": 1,
+      "message": "don\u0027t need this, as steelix.dtsi already specified this in i2c0",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "803eb6e8cc1364382fae34f66e7933f34cf63ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390db588_d15ba762",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-ps8640.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-08-12T07:51:43Z",
+      "side": 1,
+      "message": "extra new line",
+      "revId": "803eb6e8cc1364382fae34f66e7933f34cf63ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
