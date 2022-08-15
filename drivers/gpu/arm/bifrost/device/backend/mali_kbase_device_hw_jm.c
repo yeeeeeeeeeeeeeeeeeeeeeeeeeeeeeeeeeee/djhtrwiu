@@ -56,14 +56,20 @@ static void kbase_report_gpu_fault(struct kbase_device *kbdev, int multiple)
 void kbase_gpu_interrupt(struct kbase_device *kbdev, u32 val)
 {
 	KBASE_KTRACE_ADD(kbdev, CORE_GPU_IRQ, NULL, val);
-	if (val & GPU_FAULT)
+	if (val & GPU_FAULT) {
+		dev_err(kbdev->dev, "GPU_FAULT");
 		kbase_report_gpu_fault(kbdev, val & MULTIPLE_GPU_FAULTS);
+	}
 
-	if (val & RESET_COMPLETED)
+	if (val & RESET_COMPLETED) {
+		dev_err(kbdev->dev, "RESET_COMPLETED");
 		kbase_pm_reset_done(kbdev);
+	}
 
-	if (val & PRFCNT_SAMPLE_COMPLETED)
+	if (val & PRFCNT_SAMPLE_COMPLETED) {
+		dev_err(kbdev->dev, "PRFCNT_SAMPLE_COMPLETED");
 		kbase_instr_hwcnt_sample_done(kbdev);
+	}
 
 	KBASE_KTRACE_ADD(kbdev, CORE_GPU_IRQ_CLEAR, NULL, val);
 	kbase_reg_write(kbdev, GPU_CONTROL_REG(GPU_IRQ_CLEAR), val);
@@ -77,10 +83,13 @@ void kbase_gpu_interrupt(struct kbase_device *kbdev, u32 val)
 	 * generate another interrupt which shouldn't be missed.
 	 */
 
-	if (val & CLEAN_CACHES_COMPLETED)
+	if (val & CLEAN_CACHES_COMPLETED) {
+		dev_err(kbdev->dev, "CLEAN_CACHES_COMPLETED");
 		kbase_clean_caches_done(kbdev);
+	}
 
 	if (val & POWER_CHANGED_ALL) {
+		dev_err(kbdev->dev, "POWER_CHANGED_ALL");
 		kbase_pm_power_changed(kbdev);
 	} else if (val & CLEAN_CACHES_COMPLETED) {
 		/* If cache line evict messages can be lost when shader cores
@@ -89,6 +98,7 @@ void kbase_gpu_interrupt(struct kbase_device *kbdev, u32 val)
 		 * machine needs to be re-invoked to proceed with powering down
 		 * cores.
 		 */
+		dev_err(kbdev->dev, "CLEAN_CACHES_COMPLETED");
 		if (kbdev->pm.backend.l2_always_on ||
 			kbase_hw_has_issue(kbdev, BASE_HW_ISSUE_TTRX_921))
 			kbase_pm_power_changed(kbdev);
