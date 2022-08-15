@@ -735,7 +735,11 @@ static int sco_sock_sendmsg(struct socket *sock, struct msghdr *msg,
 		return -EOPNOTSUPP;
 
 	skb = bt_skb_sendmsg(sk, msg, len, len, 0, 0);
+<<<<<<< HEAD   (ef4ee8 CHROMIUM: Merge 'v5.4.207' into release-R102-14695.B-chromeo)
 	if (IS_ERR_OR_NULL(skb))
+=======
+	if (IS_ERR(skb))
+>>>>>>> BRANCH (de0cd3 Linux 5.4.210)
 		return PTR_ERR(skb);
 
 	lock_sock(sk);

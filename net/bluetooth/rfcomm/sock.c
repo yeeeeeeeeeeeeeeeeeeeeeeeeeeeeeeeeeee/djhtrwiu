@@ -586,7 +586,11 @@ static int rfcomm_sock_sendmsg(struct socket *sock, struct msghdr *msg,
 
 	skb = bt_skb_sendmmsg(sk, msg, len, d->mtu, RFCOMM_SKB_HEAD_RESERVE,
 			      RFCOMM_SKB_TAIL_RESERVE);
+<<<<<<< HEAD   (ef4ee8 CHROMIUM: Merge 'v5.4.207' into release-R102-14695.B-chromeo)
 	if (IS_ERR_OR_NULL(skb))
+=======
+	if (IS_ERR(skb))
+>>>>>>> BRANCH (de0cd3 Linux 5.4.210)
 		return PTR_ERR(skb);
 
 	sent = rfcomm_dlc_send(d, skb);
