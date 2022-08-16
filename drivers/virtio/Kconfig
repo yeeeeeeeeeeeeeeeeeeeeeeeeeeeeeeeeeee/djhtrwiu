@@ -84,6 +84,12 @@ config VIRTIO_BALLOON
 
 	 If unsure, say M.
 
+config VIRTIO_BALLOON_HIGH_ORDER_ALLOCATION
+	bool "Virtio balloon high order allocation"
+	depends on VIRTIO_BALLOON
+	help
+	 This option enables high order allocation in the Virtio balloon driver.
+
 config VIRTIO_MEM
 	tristate "Virtio mem driver"
 	default m
