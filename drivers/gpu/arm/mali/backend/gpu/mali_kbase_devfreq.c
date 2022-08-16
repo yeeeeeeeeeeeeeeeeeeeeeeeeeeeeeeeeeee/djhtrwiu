@@ -32,6 +32,8 @@
 #include <linux/pm_opp.h>
 #include <linux/nvmem-consumer.h>
 
+#include <opp/opp.h>
+
 #include "mali_kbase_devfreq.h"
 
 /* number of max tables counts*/
@@ -451,6 +453,68 @@ static void kbasep_devfreq_read_suspend_clock(struct kbase_device *kbdev,
 		"suspend clock %llu by opp-mali-errata-1485982", freq);
 }
 
+static int dev_pm_opp_adjust_voltage_supply(struct device *dev, unsigned long freq,
+                              unsigned long u_volt, unsigned long u_volt_min,
+                              unsigned long u_volt_max, unsigned int index)
+
+{
+        struct opp_table *opp_table;
+        struct dev_pm_opp *tmp_opp, *opp = ERR_PTR(-ENODEV);
+        int r = 0;
+
+        /* Find the opp_table */
+        opp_table = _find_opp_table(dev);;
+        if (IS_ERR(opp_table)) {
+                r = PTR_ERR(opp_table);
+                dev_warn(dev, "%s: Device OPP not found (%d)\n", __func__, r);
+                return r;
+        }
+
+        mutex_lock(&opp_table->lock);
+
+        /* Do we have the frequency? */
+        list_for_each_entry(tmp_opp, &opp_table->opp_list, node) {
+                if (tmp_opp->rate == freq) {
+                        opp = tmp_opp;
+                        break;
+                }
+        }
+
+        if (IS_ERR(opp)) {
+                r = PTR_ERR(opp);
+                goto adjust_unlock;
+        }
+
+        if (index >= opp->opp_table->regulator_count) {
+                dev_err(dev, "%s: Invalid supply index: %u\n", __func__, index);
+                goto adjust_unlock;
+        }
+
+        /* Is update really needed? */
+        if (opp->supplies[index].u_volt == u_volt)
+                goto adjust_unlock;
+
+        opp->supplies[index].u_volt = u_volt;
+        opp->supplies[index].u_volt_min = u_volt_min;
+        opp->supplies[index].u_volt_max = u_volt_max;
+
+        dev_pm_opp_get(opp);
+        mutex_unlock(&opp_table->lock);
+
+	/* Notify the voltage change of the OPP */
+        blocking_notifier_call_chain(&opp_table->head, OPP_EVENT_ADJUST_VOLTAGE,
+                                     opp);
+
+        dev_pm_opp_put(opp);
+        goto adjust_put_table;
+
+adjust_unlock:
+        mutex_unlock(&opp_table->lock);
+adjust_put_table:
+        dev_pm_opp_put_opp_table(opp_table);
+        return r;
+}
+
 static int kbase_devfreq_init_core_mask_table(struct kbase_device *kbdev)
 {
 #ifndef CONFIG_OF
@@ -639,6 +703,12 @@ skip_volt_bin:
 
 		dev_info(kbdev->dev, "OPP %d : opp_freq=%llu core_mask=%llx\n",
 				i, opp_freq, core_mask);
+
+		for (idx = 0; idx < kbdev->nr_regulators; idx++)
+			dev_pm_opp_adjust_voltage_supply(kbdev->dev, opp_freq,
+							 opp_volts[idx],
+							 opp_volts[idx],
+							 opp_volts[idx], idx);
 
 		i++;
 	}

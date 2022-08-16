@@ -136,7 +136,8 @@ ccflags-y += \
     -I$(src)/include \
     -I$(src)/platform/$(MALI_PLATFORM_DIR) \
     -I$(src)/../../../base \
-    -I$(src)/../../../../include
+    -I$(src)/../../../../include \
+    -I$(srctree)/drivers
 
 subdir-ccflags-y += $(ccflags-y)
 
