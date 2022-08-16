@@ -54,16 +54,19 @@
 struct balloon_dev_info {
 	unsigned long isolated_pages;	/* # of isolated pages for migration */
 	spinlock_t pages_lock;		/* Protection to pages list */
-	struct list_head pages;		/* Pages enqueued & handled to Host */
+	struct list_head pages_lists[MAX_ORDER];	/* Pages enqueued & handled to Host */
 	int (*migratepage)(struct balloon_dev_info *, struct page *newpage,
 			struct page *page, enum migrate_mode mode);
 	struct inode *inode;
 };
 
 extern struct page *balloon_page_alloc(void);
+struct page *balloon_pages_alloc(unsigned int order);
 extern void balloon_page_enqueue(struct balloon_dev_info *b_dev_info,
-				 struct page *page);
+				 struct page *page, unsigned int order);
 extern struct page *balloon_page_dequeue(struct balloon_dev_info *b_dev_info);
+extern struct page *balloon_page_dequeue_by_order(struct balloon_dev_info *b_dev_info, unsigned int order);
+extern void balloon_split_high_order_page(struct balloon_dev_info *b_dev_info);
 extern size_t balloon_page_list_enqueue(struct balloon_dev_info *b_dev_info,
 				      struct list_head *pages);
 extern size_t balloon_page_list_dequeue(struct balloon_dev_info *b_dev_info,
@@ -71,9 +74,13 @@ extern size_t balloon_page_list_dequeue(struct balloon_dev_info *b_dev_info,
 
 static inline void balloon_devinfo_init(struct balloon_dev_info *balloon)
 {
+	int i;
+
 	balloon->isolated_pages = 0;
 	spin_lock_init(&balloon->pages_lock);
-	INIT_LIST_HEAD(&balloon->pages);
+	for (i = 0; i < MAX_ORDER; i++) {
+		INIT_LIST_HEAD(&balloon->pages_lists[i]);
+	}
 	balloon->migratepage = NULL;
 	balloon->inode = NULL;
 }
@@ -97,12 +104,12 @@ extern int balloon_page_migrate(struct address_space *mapping,
  * pages list is held before inserting a page into the balloon device.
  */
 static inline void balloon_page_insert(struct balloon_dev_info *balloon,
-				       struct page *page)
+				       struct page *page, unsigned int order)
 {
 	__SetPageOffline(page);
 	__SetPageMovable(page, balloon->inode->i_mapping);
 	set_page_private(page, (unsigned long)balloon);
-	list_add(&page->lru, &balloon->pages);
+	list_add(&page->lru, &balloon->pages_lists[order]);
 }
 
 /*
