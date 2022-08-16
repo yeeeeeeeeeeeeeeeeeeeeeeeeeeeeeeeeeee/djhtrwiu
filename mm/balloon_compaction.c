@@ -12,7 +12,7 @@
 #include <linux/balloon_compaction.h>
 
 static void balloon_page_enqueue_one(struct balloon_dev_info *b_dev_info,
-				     struct page *page)
+				     struct page *page, unsigned int order)
 {
 	/*
 	 * Block others from accessing the 'page' when we get around to
@@ -21,7 +21,7 @@ static void balloon_page_enqueue_one(struct balloon_dev_info *b_dev_info,
 	 * memory corruption is possible and we should stop execution.
 	 */
 	BUG_ON(!trylock_page(page));
-	balloon_page_insert(b_dev_info, page);
+	balloon_page_insert(b_dev_info, page, order);
 	unlock_page(page);
 	__count_vm_event(BALLOON_INFLATE);
 }
@@ -47,7 +47,7 @@ size_t balloon_page_list_enqueue(struct balloon_dev_info *b_dev_info,
 	spin_lock_irqsave(&b_dev_info->pages_lock, flags);
 	list_for_each_entry_safe(page, tmp, pages, lru) {
 		list_del(&page->lru);
-		balloon_page_enqueue_one(b_dev_info, page);
+		balloon_page_enqueue_one(b_dev_info, page, 0);
 		n_pages++;
 	}
 	spin_unlock_irqrestore(&b_dev_info->pages_lock, flags);
@@ -123,12 +123,18 @@ EXPORT_SYMBOL_GPL(balloon_page_list_dequeue);
  */
 struct page *balloon_page_alloc(void)
 {
-	struct page *page = alloc_page(balloon_mapping_gfp_mask() |
-				       __GFP_NOMEMALLOC | __GFP_NORETRY |
-				       __GFP_NOWARN);
-	return page;
+	return balloon_pages_alloc(0);
 }
 EXPORT_SYMBOL_GPL(balloon_page_alloc);
+
+struct page *balloon_pages_alloc(unsigned int order)
+{
+	struct page *page = alloc_pages(balloon_mapping_gfp_mask() |
+				       __GFP_NOMEMALLOC | __GFP_NORETRY |
+				       __GFP_NOWARN, order);
+	return page;
+}
+EXPORT_SYMBOL_GPL(balloon_pages_alloc);
 
 /*
  * balloon_page_enqueue - inserts a new page into the balloon page list.
@@ -144,12 +150,12 @@ EXPORT_SYMBOL_GPL(balloon_page_alloc);
  * enqueue a list of pages, use balloon_page_list_enqueue instead.
  */
 void balloon_page_enqueue(struct balloon_dev_info *b_dev_info,
-			  struct page *page)
+			  struct page *page, unsigned int order)
 {
 	unsigned long flags;
 
 	spin_lock_irqsave(&b_dev_info->pages_lock, flags);
-	balloon_page_enqueue_one(b_dev_info, page);
+	balloon_page_enqueue_one(b_dev_info, page, order);
 	spin_unlock_irqrestore(&b_dev_info->pages_lock, flags);
 }
 EXPORT_SYMBOL_GPL(balloon_page_enqueue);
@@ -174,15 +180,81 @@ EXPORT_SYMBOL_GPL(balloon_page_enqueue);
  *
  * Return: struct page for the dequeued page, or NULL if no page was dequeued.
  */
-struct page *balloon_page_dequeue(struct balloon_dev_info *b_dev_info)
+struct page *balloon_page_dequeue(struct balloon_dev_info *b_dev_info, unsigned int order)
 {
 	unsigned long flags;
-	LIST_HEAD(pages);
-	int n_pages;
+	struct page *page = NULL, *tmp;
 
-	n_pages = balloon_page_list_dequeue(b_dev_info, &pages, 1);
+	spin_lock_irqsave(&b_dev_info->pages_lock, flags);
+	if (list_empty(&b_dev_info->pages_lists[order])) {
+		spin_unlock_irqrestore(&b_dev_info->pages_lock, flags);
+		return NULL;
+	}
 
-	if (n_pages != 1) {
+	list_for_each_entry_safe(page, tmp, &b_dev_info->pages_lists[order], lru) {
+		/*
+		 * Block others from accessing the 'page' while we get around to
+		 * establishing additional references and preparing the 'page'
+		 * to be released by the balloon driver.
+		 */
+		if (!trylock_page(page)) {
+			page = NULL;
+			continue;
+		}
+		if (IS_ENABLED(CONFIG_BALLOON_COMPACTION) &&
+		    PageIsolated(page)) {
+			/* raced with isolation */
+			unlock_page(page);
+			page = NULL;
+			continue;
+		}
+		balloon_page_delete(page);
+		break;
+	}
+
+	unlock_page(page);
+	__count_vm_event(BALLOON_DEFLATE);
+	spin_unlock_irqrestore(&b_dev_info->pages_lock, flags);
+
+	return page;
+}
+EXPORT_SYMBOL_GPL(balloon_page_dequeue);
+
+struct page *balloon_page_dequeue_one(struct balloon_dev_info *b_dev_info)
+{
+	unsigned long flags;
+	struct page *page = NULL, *tmp;
+
+	spin_lock_irqsave(&b_dev_info->pages_lock, flags);
+
+	// If the balloon doesn't have order-0 pages, 
+	// it should split a high order page into order-0 pages.
+	if (list_empty(&b_dev_info->pages_lists[0])) {
+		balloon_split_high_order_page(b_dev_info);
+	}
+
+	list_for_each_entry_safe(page, tmp, &b_dev_info->pages_lists[0], lru) {
+		/*
+		 * Block others from accessing the 'page' while we get around to
+		 * establishing additional references and preparing the 'page'
+		 * to be released by the balloon driver.
+		 */
+		if (!trylock_page(page)) {
+			page = NULL;
+			continue;
+		}
+		if (IS_ENABLED(CONFIG_BALLOON_COMPACTION) &&
+		    PageIsolated(page)) {
+			/* raced with isolation */
+			unlock_page(page);
+			page = NULL;
+			continue;
+		}
+		balloon_page_delete(page);
+		break;
+	}
+
+	if (!page) {
 		/*
 		 * If we are unable to dequeue a balloon page because the page
 		 * list is empty and there are no isolated pages, then something
@@ -190,16 +262,64 @@ struct page *balloon_page_dequeue(struct balloon_dev_info *b_dev_info)
 		 * BUG() here, otherwise the balloon driver may get stuck in
 		 * an infinite loop while attempting to release all its pages.
 		 */
-		spin_lock_irqsave(&b_dev_info->pages_lock, flags);
 		if (unlikely(list_empty(&b_dev_info->pages) &&
 			     !b_dev_info->isolated_pages))
 			BUG();
-		spin_unlock_irqrestore(&b_dev_info->pages_lock, flags);
 		return NULL;
 	}
-	return list_first_entry(&pages, struct page, lru);
+
+	unlock_page(page);
+	__count_vm_event(BALLOON_DEFLATE);
+	spin_unlock_irqrestore(&b_dev_info->pages_lock, flags);
+
+	return page;
 }
 EXPORT_SYMBOL_GPL(balloon_page_dequeue);
+
+void balloon_split_high_order_page(struct balloon_dev_info *b_dev_info) {
+	struct page *page = NULL, *tmp;
+	unsigned int order, i;
+
+	for (order = 1; order < MAX_ORDER; order++) {
+		if (list_empty(&b_dev_info->pages_lists[order])) {
+			continue;
+		}
+		list_for_each_entry_safe(page, tmp, &b_dev_info->pages_lists[order], lru) {
+			/*
+			 * Block others from accessing the 'page' while we get around to
+			 * establishing additional references and preparing the 'page'
+			 * to be released by the balloon driver.
+			 */
+			if (!trylock_page(page)) {
+				page = NULL;
+				continue;
+			}
+
+			if (IS_ENABLED(CONFIG_BALLOON_COMPACTION) &&
+			    PageIsolated(page)) {
+				/* raced with isolation */
+				unlock_page(page);
+				page = NULL;
+				continue;
+			}
+			balloon_page_delete(page);
+			break;
+		}
+
+		if (page)
+			break;
+	}
+
+	if (!page)
+		return;
+
+	unlock_page(page);
+	split_page(page, order);
+	for (i = 0; i < (1<<order); i++) {
+		balloon_page_enqueue_one(b_dev_info, nth_page(page, i), 0);
+	}
+}
+EXPORT_SYMBOL_GPL(balloon_split_high_order_page);
 
 #ifdef CONFIG_BALLOON_COMPACTION
 
