@@ -3560,9 +3560,13 @@ cont_thread:
 			mutex_unlock(&eli->li_list_mtx);
 			goto exit_thread;
 		}
+		printk(KERN_ERR"ext4_lazyinit_thread checking list\n");
 		list_for_each_safe(pos, n, &eli->li_request_list) {
 			int err = 0;
 			int progress = 0;
+			printk(KERN_ERR"ext4_lazyinit_thread try_to_freeze() inside loop\n");
+			try_to_freeze();
+			printk(KERN_ERR"ext4_lazyinit_thread returned from try_to_freeze() inside loop\n");
 			elr = list_entry(pos, struct ext4_li_request,
 					 lr_request);
 
@@ -3600,9 +3604,12 @@ cont_thread:
 			if (time_before(elr->lr_next_sched, next_wakeup))
 				next_wakeup = elr->lr_next_sched;
 		}
+		printk(KERN_ERR"ext4_lazyinit_thread out of list loop\n");
 		mutex_unlock(&eli->li_list_mtx);
+		printk(KERN_ERR"ext4_lazyinit_thread calling try to freeze outside loop\n");
 
 		try_to_freeze();
+		printk(KERN_ERR"ext4_lazyinit_thread returned from try_to_freeze inside loop\n");
 
 		cur = jiffies;
 		if ((time_after_eq(cur, next_wakeup)) ||
