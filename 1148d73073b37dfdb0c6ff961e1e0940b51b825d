@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8958936a_0b132541",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-08-17T00:42:29Z",
+      "side": 1,
+      "message": "Ideally this is FROMGIT or FROMLIST. Can you send it to the mailing list, and Cc Judy as an FYI. It would be interesting to know if it really saves any power too. Does the pin on the codec become unpowered when the device is in suspend?",
+      "revId": "1148d73073b37dfdb0c6ff961e1e0940b51b825d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
