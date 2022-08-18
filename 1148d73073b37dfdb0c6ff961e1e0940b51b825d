@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "516ffb75_8ccbe7ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-08-18T17:12:45Z",
+      "side": 1,
+      "message": "Sorry for the delay.",
+      "revId": "1148d73073b37dfdb0c6ff961e1e0940b51b825d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c390ff4c_1060ac67",
@@ -66,6 +83,30 @@
       "writtenOn": "2022-08-17T17:55:01Z",
       "side": 1,
       "message": "amstan@ is my go-to for this type of stuff, but _probably_ `bias-pull-down` is correct here. When you turn power off the the other side will stop driving the line, but it\u0027s still an input to the AP. If nobody is driving the line it can float up and down and every time it passes the CMOS threshold it will kick off some CMOS logic and that drains power. Setting it as a pulldown will keep the line from floating.",
+      "range": {
+        "startLine": 1370,
+        "startChar": 3,
+        "endLine": 1370,
+        "endChar": 16
+      },
+      "revId": "1148d73073b37dfdb0c6ff961e1e0940b51b825d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25724121_0cbb0113",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2022-08-18T17:12:45Z",
+      "side": 1,
+      "message": "In theory both are fine.\n\nWith bias-disable the line should not be fiddling around, because on the off device you essentially have a diode (for ESD purposes) from your signal to the off supply rail (that looks like a load to ground). It\u0027s the same diode that would make it a bad idea to do pull-up instead to cause the current leak. This diode should prevent the voltage on the signal to go more than 0.7V (or whatever the drop is) above the off supply rail.\n\npull-down is fine too, might even look safer (since it\u0027ll be fully 0V with a lower impedance than the diode could do). But you have to be careful to not have it on while the the other side has a pull-up (let\u0027s say at resume time before kernel gets to handling this bias), since you\u0027ll definitelly create a voltage divider then (AP\u0027s pull-down, device\u0027s pull-up) which guarantees we have some kind of indereminate state for a little bit.\n\nPS: I know this is a shipped board, but in other cases we should look into moving this pull externally (hooked up to the device\u0027s supply rail).",
+      "parentUuid": "c390ff4c_1060ac67",
       "range": {
         "startLine": 1370,
         "startChar": 3,
