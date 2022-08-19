@@ -150,6 +150,30 @@
       },
       "revId": "1148d73073b37dfdb0c6ff961e1e0940b51b825d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a4b34c_e02ed066",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-08-19T18:14:51Z",
+      "side": 1,
+      "message": "So if the codec is in fact never powered off, is a pull-down fine or not? I\u0027m a little confused about the implications.",
+      "parentUuid": "25724121_0cbb0113",
+      "range": {
+        "startLine": 1370,
+        "startChar": 3,
+        "endLine": 1370,
+        "endChar": 16
+      },
+      "revId": "1148d73073b37dfdb0c6ff961e1e0940b51b825d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
