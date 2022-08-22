@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfc070a_69f3b0e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314961
+      },
+      "writtenOn": "2022-08-22T07:40:43Z",
+      "side": 1,
+      "message": "response to feedback 1\n\nBelow mentioned commit in feedback 1 exist in the patchset\n442302003bd2b ASoC: ops: Fix integer detection for when max possible values \u003e 1",
+      "revId": "ce8c95e77fc1ab0ecbd4f596f858806b19b68ab9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
