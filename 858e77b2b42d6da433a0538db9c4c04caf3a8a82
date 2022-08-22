@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08565c2_aa48d387",
+        "filename": "drivers/gpu/drm/i915/display/intel_pch_display.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2022-08-22T19:14:46Z",
+      "side": 1,
+      "message": "Remove this extra new line.",
+      "revId": "858e77b2b42d6da433a0538db9c4c04caf3a8a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
