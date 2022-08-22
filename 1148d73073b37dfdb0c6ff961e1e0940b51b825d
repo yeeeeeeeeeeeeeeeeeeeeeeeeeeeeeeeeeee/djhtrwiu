@@ -105,6 +105,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81814319_8b38cb50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-08-22T19:32:17Z",
+      "side": 1,
+      "message": "I copied Stephen\u0027s comment/objection from the upstream code review to here.",
+      "revId": "1148d73073b37dfdb0c6ff961e1e0940b51b825d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c390ff4c_1060ac67",
@@ -166,6 +183,30 @@
       "side": 1,
       "message": "So if the codec is in fact never powered off, is a pull-down fine or not? I\u0027m a little confused about the implications.",
       "parentUuid": "25724121_0cbb0113",
+      "range": {
+        "startLine": 1370,
+        "startChar": 3,
+        "endLine": 1370,
+        "endChar": 16
+      },
+      "revId": "1148d73073b37dfdb0c6ff961e1e0940b51b825d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0dd3dd4_f99655b1",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-08-22T19:32:17Z",
+      "side": 1,
+      "message": "This is a copy of Stephen\u0027s upstream comment:\n\n\"Does removing the bias cause an irq to trigger? I\u0027m worried that this\nchange may cause a spurious irq upon entering or exiting sleep, maybe\nboth actually. The irq is double edged so we really want it to stay\nstable at one level whenever the gpio interrupt hardware is sensing the\nline.\n\n\"From what I can tell the pin is powered by AVDD-supply and I can\u0027t tell\nif that is ever powered off while the driver is probed. Probably not? If\nthe power to the pin on the codec is never turned off then there isn\u0027t a\npower leak from what I can tell.\"",
+      "parentUuid": "f5a4b34c_e02ed066",
       "range": {
         "startLine": 1370,
         "startChar": 3,
