@@ -122,6 +122,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1834eee9_50d5ac49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-08-22T20:26:38Z",
+      "side": 1,
+      "message": "I think Doug and Stephen are right, the codec does not get powered off, so we need to keep the pull-up, so this change should not be submitted.",
+      "revId": "1148d73073b37dfdb0c6ff961e1e0940b51b825d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c390ff4c_1060ac67",
@@ -231,6 +248,30 @@
       "side": 1,
       "message": "If the codec is never powered off then you definitely want to keep the pull-up.",
       "parentUuid": "a0dd3dd4_f99655b1",
+      "range": {
+        "startLine": 1370,
+        "startChar": 3,
+        "endLine": 1370,
+        "endChar": 16
+      },
+      "revId": "1148d73073b37dfdb0c6ff961e1e0940b51b825d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84cba649_631094ed",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1533082
+      },
+      "writtenOn": "2022-08-22T20:26:38Z",
+      "side": 1,
+      "message": "... and looking at the pp3300_codec node in sc7180-trogdor.dtsi, where gpio83 has no sleep mode, it definitely looks like the codec is never powered off.\n\n        pp3300_codec: pp3300-codec-regulator {\n                compatible \u003d \"regulator-fixed\";\n                regulator-name \u003d \"pp3300_codec\";\n\n                regulator-min-microvolt \u003d \u003c3300000\u003e;\n                regulator-max-microvolt \u003d \u003c3300000\u003e;\n\n                gpio \u003d \u003c\u0026tlmm 83 GPIO_ACTIVE_HIGH\u003e;\n                enable-active-high;\n                pinctrl-names \u003d \"default\";\n                pinctrl-0 \u003d \u003c\u0026en_pp3300_codec\u003e;",
+      "parentUuid": "a0db74a2_8e03e78f",
       "range": {
         "startLine": 1370,
         "startChar": 3,
