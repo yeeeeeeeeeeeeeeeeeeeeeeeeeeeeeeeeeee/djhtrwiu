@@ -215,6 +215,30 @@
       },
       "revId": "1148d73073b37dfdb0c6ff961e1e0940b51b825d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0db74a2_8e03e78f",
+        "filename": "arch/arm64/boot/dts/qcom/sc7180-trogdor.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 1370,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-22T20:15:36Z",
+      "side": 1,
+      "message": "If the codec is never powered off then you definitely want to keep the pull-up.",
+      "parentUuid": "a0dd3dd4_f99655b1",
+      "range": {
+        "startLine": 1370,
+        "startChar": 3,
+        "endLine": 1370,
+        "endChar": 16
+      },
+      "revId": "1148d73073b37dfdb0c6ff961e1e0940b51b825d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
