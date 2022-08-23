@@ -235,8 +235,4 @@
 #define MATRIX_SEL_RGB_TO_JPEG		0
 #define MATRIX_SEL_RGB_TO_BT601		2
 
-#define DPI_FORMAT_MASK			0x1
-#define DPI_RGB888_DDR_CON		BIT(0)
-#define DPI_RGB565_SDR_CON		BIT(1)
-
 #endif /* __MTK_DPI_REGS_H */
