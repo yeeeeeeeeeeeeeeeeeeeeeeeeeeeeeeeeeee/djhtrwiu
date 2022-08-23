@@ -16,6 +16,7 @@
 #include <linux/dma-mapping.h>
 #include <linux/pci.h>
 #include <linux/platform_device.h>
+#include <linux/manatee.h>
 
 #include "internal.h"
 
@@ -105,7 +106,7 @@ struct platform_device *acpi_create_platform_device(struct acpi_device *adev,
 	int count;
 
 	/* If the ACPI node already has a physical device attached, skip it. */
-	if (adev->physical_node_count)
+	if (adev->physical_node_count && !manatee_hyp_domain())
 		return NULL;
 
 	if (!acpi_match_device_ids(adev, forbidden_id_list))

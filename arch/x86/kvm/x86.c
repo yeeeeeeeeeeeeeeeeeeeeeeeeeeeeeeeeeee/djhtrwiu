@@ -59,6 +59,7 @@
 #include <linux/entry-kvm.h>
 #include <linux/suspend.h>
 #include <linux/manatee.h>
+#include <linux/vfio.h>
 #include <linux/plat_irqfd.h>
 
 #include <trace/events/kvm.h>
@@ -8329,6 +8330,9 @@ int kvm_emulate_hypercall(struct kvm_vcpu *vcpu)
 		break;
 	case KVM_HC_SYSTEM_WAKE_IRQ:
 		if (manatee_hyp_domain()) {
+#ifdef CONFIG_VFIO
+			vfio_irq_set_wake(a0, a1);
+#endif
 #ifdef CONFIG_PLAT_IRQ_FORWARD
 			ret = plat_irq_forward_set_irq_wake(a0, a1);
 #endif

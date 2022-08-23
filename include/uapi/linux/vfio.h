@@ -262,6 +262,13 @@ struct vfio_region_info {
 };
 #define VFIO_DEVICE_GET_REGION_INFO	_IO(VFIO_TYPE, VFIO_BASE + 8)
 
+struct vfio_region_info_ex {
+	__u32	index;		/* Region index */
+	__u32	iotype;
+	__u64	hwaddr;
+};
+#define VFIO_DEVICE_GET_REGION_INFO_EX	_IO(VFIO_TYPE, VFIO_BASE + 22)
+
 /*
  * The sparse mmap capability allows finer granularity of specifying areas
  * within a region with mmap support.  When specified, the user should only
@@ -715,6 +722,12 @@ struct vfio_irq_info {
 	__u32	count;		/* Number of IRQs within this index */
 };
 #define VFIO_DEVICE_GET_IRQ_INFO	_IO(VFIO_TYPE, VFIO_BASE + 9)
+
+struct vfio_irq_info_ex {
+	__u32	index;		/* IRQ index */
+	__u32	hwirq;
+};
+#define VFIO_DEVICE_GET_IRQ_INFO_EX	_IO(VFIO_TYPE, VFIO_BASE + 23)
 
 /**
  * VFIO_DEVICE_SET_IRQS - _IOW(VFIO_TYPE, VFIO_BASE + 10, struct vfio_irq_set)

@@ -178,6 +178,10 @@ static int vfio_platform_regions_init(struct vfio_platform_device *vdev)
 			break;
 		case IORESOURCE_IO:
 			vdev->regions[i].type = VFIO_PLATFORM_REGION_TYPE_PIO;
+			vdev->regions[i].flags |= VFIO_REGION_INFO_FLAG_READ;
+			if (!(res->flags & IORESOURCE_READONLY))
+				vdev->regions[i].flags |=
+					VFIO_REGION_INFO_FLAG_WRITE;
 			break;
 		default:
 			goto err;
@@ -345,6 +349,21 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 		return copy_to_user((void __user *)arg, &info, minsz) ?
 			-EFAULT : 0;
 
+	} else if (cmd == VFIO_DEVICE_GET_REGION_INFO_EX) {
+		struct vfio_region_info_ex info;
+
+		if (copy_from_user(&info, (void __user *)arg, sizeof(info)))
+			return -EFAULT;
+
+		if (info.index >= vdev->num_regions)
+			return -EINVAL;
+
+		info.iotype = vdev->regions[info.index].type;
+		info.hwaddr = vdev->regions[info.index].addr;
+
+		return copy_to_user((void __user *)arg, &info, sizeof(info)) ?
+			-EFAULT : 0;
+
 	} else if (cmd == VFIO_DEVICE_GET_IRQ_INFO) {
 		struct vfio_irq_info info;
 
@@ -363,6 +382,20 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 		info.count = vdev->irqs[info.index].count;
 
 		return copy_to_user((void __user *)arg, &info, minsz) ?
+			-EFAULT : 0;
+
+	} else if (cmd == VFIO_DEVICE_GET_IRQ_INFO_EX) {
+		struct vfio_irq_info_ex info;
+
+		if (copy_from_user(&info, (void __user *)arg, sizeof(info)))
+			return -EFAULT;
+
+		if (info.index >= vdev->num_irqs)
+			return -EINVAL;
+
+		info.hwirq = vdev->irqs[info.index].hwirq;
+
+		return copy_to_user((void __user *)arg, &info, sizeof(info)) ?
 			-EFAULT : 0;
 
 	} else if (cmd == VFIO_DEVICE_SET_IRQS) {
@@ -404,14 +437,15 @@ static long vfio_platform_ioctl(struct vfio_device *core_vdev,
 	return -ENOTTY;
 }
 
-static ssize_t vfio_platform_read_mmio(struct vfio_platform_region *reg,
-				       char __user *buf, size_t count,
-				       loff_t off)
+static ssize_t vfio_platform_read_io(struct vfio_platform_region *reg,
+				     char __user *buf, size_t count,
+				     loff_t off, bool is_pio)
 {
 	unsigned int done = 0;
 
 	if (!reg->ioaddr) {
-		reg->ioaddr =
+		reg->ioaddr = is_pio ?
+			ioport_map(reg->addr, reg->size) :
 			ioremap(reg->addr, reg->size);
 
 		if (!reg->ioaddr)
@@ -474,22 +508,24 @@ static ssize_t vfio_platform_read(struct vfio_device *core_vdev,
 		return -EINVAL;
 
 	if (vdev->regions[index].type & VFIO_PLATFORM_REGION_TYPE_MMIO)
-		return vfio_platform_read_mmio(&vdev->regions[index],
-							buf, count, off);
+		return vfio_platform_read_io(&vdev->regions[index],
+					     buf, count, off, false);
 	else if (vdev->regions[index].type & VFIO_PLATFORM_REGION_TYPE_PIO)
-		return -EINVAL; /* not implemented */
+		return vfio_platform_read_io(&vdev->regions[index],
+					     buf, count, off, true);
 
 	return -EINVAL;
 }
 
-static ssize_t vfio_platform_write_mmio(struct vfio_platform_region *reg,
-					const char __user *buf, size_t count,
-					loff_t off)
+static ssize_t vfio_platform_write_io(struct vfio_platform_region *reg,
+				      const char __user *buf, size_t count,
+				      loff_t off, bool is_pio)
 {
 	unsigned int done = 0;
 
 	if (!reg->ioaddr) {
-		reg->ioaddr =
+		reg->ioaddr = is_pio ?
+			ioport_map(reg->addr, reg->size) :
 			ioremap(reg->addr, reg->size);
 
 		if (!reg->ioaddr)
@@ -551,10 +587,11 @@ static ssize_t vfio_platform_write(struct vfio_device *core_vdev, const char __u
 		return -EINVAL;
 
 	if (vdev->regions[index].type & VFIO_PLATFORM_REGION_TYPE_MMIO)
-		return vfio_platform_write_mmio(&vdev->regions[index],
-							buf, count, off);
+		return vfio_platform_write_io(&vdev->regions[index],
+					      buf, count, off, false);
 	else if (vdev->regions[index].type & VFIO_PLATFORM_REGION_TYPE_PIO)
-		return -EINVAL; /* not implemented */
+		return vfio_platform_write_io(&vdev->regions[index],
+					      buf, count, off, true);
 
 	return -EINVAL;
 }
@@ -620,6 +657,21 @@ static int vfio_platform_mmap(struct vfio_device *core_vdev, struct vm_area_stru
 	return -EINVAL;
 }
 
+
+static int vfio_platform_irq_set_wake(struct vfio_device *core_vdev, int hwirq, bool on)
+{
+	struct vfio_platform_device *vdev =
+		container_of(core_vdev, struct vfio_platform_device, vdev);
+	int i;
+
+	for (i = 0; i < vdev->num_irqs; i++) {
+		if (vdev->irqs[i].hwirq == hwirq)
+			return irq_set_irq_wake(hwirq, on);
+	}
+
+	return 0;
+}
+
 static const struct vfio_device_ops vfio_platform_ops = {
 	.name		= "vfio-platform",
 	.open		= vfio_platform_open,
@@ -628,6 +680,7 @@ static const struct vfio_device_ops vfio_platform_ops = {
 	.read		= vfio_platform_read,
 	.write		= vfio_platform_write,
 	.mmap		= vfio_platform_mmap,
+	.irq_set_wake	= vfio_platform_irq_set_wake,
 };
 
 static int vfio_platform_of_probe(struct vfio_platform_device *vdev,

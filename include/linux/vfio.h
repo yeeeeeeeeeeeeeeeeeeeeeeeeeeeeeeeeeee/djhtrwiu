@@ -54,6 +54,7 @@ struct vfio_device_ops {
 	int	(*mmap)(struct vfio_device *vdev, struct vm_area_struct *vma);
 	void	(*request)(struct vfio_device *vdev, unsigned int count);
 	int	(*match)(struct vfio_device *vdev, char *buf);
+	int	(*irq_set_wake)(struct vfio_device *vdev, int hwirq, bool on);
 };
 
 extern struct iommu_group *vfio_iommu_group_get(struct device *dev);
@@ -233,5 +234,7 @@ extern int vfio_virqfd_enable(void *opaque,
 			      void (*thread)(void *, void *),
 			      void *data, struct virqfd **pvirqfd, int fd);
 extern void vfio_virqfd_disable(struct virqfd **pvirqfd);
+
+extern void vfio_irq_set_wake(int hwirq, bool on);
 
 #endif /* VFIO_H */

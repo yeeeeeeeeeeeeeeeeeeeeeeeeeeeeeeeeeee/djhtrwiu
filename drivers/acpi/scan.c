@@ -2040,7 +2040,7 @@ static void acpi_default_enumeration(struct acpi_device *device)
 	 * Do not enumerate devices with enumeration_by_parent flag set as
 	 * they will be enumerated by their respective parents.
 	 */
-	if (!device->flags.enumeration_by_parent) {
+	if (!device->flags.enumeration_by_parent || manatee_hyp_domain()) {
 		acpi_create_platform_device(device, NULL);
 		acpi_device_set_enumerated(device);
 	} else {

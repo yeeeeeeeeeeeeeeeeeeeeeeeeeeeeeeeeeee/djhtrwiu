@@ -11,6 +11,7 @@
 #include <linux/pnp.h>
 #include <linux/slab.h>
 #include <linux/mod_devicetable.h>
+#include <linux/manatee.h>
 
 #include "../base.h"
 #include "pnpacpi.h"
@@ -277,6 +278,9 @@ static int __init pnpacpi_add_device(struct acpi_device *device)
 		put_device(&dev->dev);
 		return error;
 	}
+
+	if (manatee_hyp_domain())
+		acpi_create_platform_device(device, NULL);
 
 	num++;
 

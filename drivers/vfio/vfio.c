@@ -2269,6 +2269,25 @@ struct iommu_domain *vfio_group_iommu_domain(struct vfio_group *group)
 }
 EXPORT_SYMBOL_GPL(vfio_group_iommu_domain);
 
+void vfio_irq_set_wake(int hwirq, bool on)
+{
+	struct vfio_group *group;
+
+	mutex_lock(&vfio.group_lock);
+	list_for_each_entry(group, &vfio.group_list, vfio_next) {
+		struct vfio_device *device;
+
+		mutex_lock(&group->device_lock);
+		list_for_each_entry(device, &group->device_list, group_next) {
+			if (device->ops->irq_set_wake)
+				device->ops->irq_set_wake(device, hwirq, on);
+		}
+		mutex_unlock(&group->device_lock);
+	}
+	mutex_unlock(&vfio.group_lock);
+}
+EXPORT_SYMBOL_GPL(vfio_irq_set_wake);
+
 /**
  * Module/class support
  */
