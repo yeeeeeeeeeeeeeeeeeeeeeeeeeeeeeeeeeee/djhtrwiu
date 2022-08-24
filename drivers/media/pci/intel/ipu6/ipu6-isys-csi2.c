@@ -157,6 +157,8 @@ static int ipu6_csi2_dwc_phy_power_set(struct ipu_isys *isys,
 		return ret;
 	}
 
+	dev_info(&isys->adev->dev, "get link freq %lld.\n", link_freq);
+
 	do_div(link_freq, 1000000);
 	mbps = link_freq * 2;
 
