@@ -426,19 +426,24 @@ bool trylock_super(struct super_block *sb)
 }
 
 /**
- *	retire_super	-	prevernts superblock from being reused
+ *	retire_super	-	prevents superblock from being reused
  *	@sb: superblock to retire
  *
  *	The function marks superblock to be ignored in superblock test, which
- *	prevents it from being reused for any new mounts. If the superblock has
+ *	prevents it from being reused for any new mounts.  If the superblock has
  *	a private bdi, it also unregisters it, but doesn't reduce the refcount
- *	of the superblock to prevent potential races. The refcount is reduced
- *	by generic_shutdown_super(). The function can not be called concurrently
- *	with generic_shutdown_super(). It is safe to call the function multiple
- *	times, subsequent calls have no effect.
+ *	of the superblock to prevent potential races.  The refcount is reduced
+ *	by generic_shutdown_super().  The function can not be called
+ *	concurrently with generic_shutdown_super().  It is safe to call the
+ *	function multiple times, subsequent calls have no effect.
+ *
+ *	The marker will affect the re-use only for block-device-based
+ *	superblocks.  Other superblocks will still get marked if this function
+ *	is used, but that will not affect their reusability.
  */
 void retire_super(struct super_block *sb)
 {
+	WARN_ON(!sb->s_bdev);
 	down_write(&sb->s_umount);
 	if (sb->s_iflags & SB_I_PERSB_BDI) {
 		bdi_unregister(sb->s_bdi);
