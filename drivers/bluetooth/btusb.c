@@ -35,6 +35,8 @@ static bool enable_interval = IS_ENABLED(CONFIG_BT_HCIBTUSB_INTERVAL);
 static bool reset = true;
 
 static struct usb_driver btusb_driver;
+/* 20220825 export symbol for WLAN PCIe debugging */
+static struct hci_dev *g_hdev;
 
 #define BTUSB_IGNORE		0x01
 #define BTUSB_DIGIANSWER	0x02
@@ -2573,8 +2575,37 @@ err_free_buf:
 	return err;
 }
 
+/* 20220825 export symbol for WLAN PCIe debugging */
+static int btusb_mtk_reg_write(struct btusb_data *data, u32 reg, u32 val)
+{
+	struct hci_dev *hdev = data->hdev;
+	int pipe, err, size = sizeof(u32);
+	void *buf;
+
+	buf = kzalloc(size, GFP_KERNEL);
+	if (!buf)
+		return -ENOMEM;
+
+	put_unaligned_le32(val, buf);
+
+	bt_dev_info(hdev, "btusb_mtk_reg_write reg=%x, value=0x%08x", reg, val);
+	pipe = usb_sndctrlpipe(data->udev, 0);
+	err = usb_control_msg(data->udev, pipe, 0x66,
+			      0x40,
+			      reg >> 16, reg & 0xffff,
+			      buf, size, USB_CTRL_SET_TIMEOUT);
+	if (err < 0)
+		goto err_free_buf;
+
+err_free_buf:
+	kfree(buf);
+
+	return err;
+}
+
 static int btusb_mtk_reg_read(struct btusb_data *data, u32 reg, u32 *val)
 {
+	struct hci_dev *hdev = data->hdev;
 	int pipe, err, size = sizeof(u32);
 	void *buf;
 
@@ -2587,16 +2618,50 @@ static int btusb_mtk_reg_read(struct btusb_data *data, u32 reg, u32 *val)
 			      USB_TYPE_VENDOR | USB_DIR_IN,
 			      reg >> 16, reg & 0xffff,
 			      buf, size, USB_CTRL_SET_TIMEOUT);
-	if (err < 0)
+	if (err < 0) {
+		bt_dev_err(hdev, "usb_control_msg send error");
 		goto err_free_buf;
-
+	}
 	*val = get_unaligned_le32(buf);
 
+	bt_dev_info(hdev, "btusb_mtk_reg_read reg=%x, value=0x%08x", reg, *val);
 err_free_buf:
 	kfree(buf);
 
 	return err;
 }
+
+static void btusb_mtk_dump_cr_pcie(void)
+{
+	struct btusb_data *data = hci_get_drvdata(g_hdev);
+	u32 val;
+	int err;
+
+	err = usb_autopm_get_interface(data->intf);
+
+	btusb_stop_traffic(data);
+	usb_kill_anchored_urbs(&data->tx_anchor);
+
+	/* It's Device EndPoint Reset Option Register */
+	bt_dev_info(g_hdev, "btusb_mtk_dump_cr_pcie");
+	/* Reset the bluetooth chip via USB interface. */
+	btusb_mtk_reg_read(data, 0x74030150, &val);
+	btusb_mtk_reg_read(data, 0x74030154, &val);
+	btusb_mtk_reg_write(data, 0x74030150, 0x0003FFFF);
+
+	btusb_mtk_reg_read(data, 0x74030184, &val);
+	btusb_mtk_reg_read(data, 0x7403018C, &val);
+	btusb_mtk_reg_read(data, 0x74030018, &val);
+	btusb_mtk_reg_read(data, 0x74030098, &val);
+	btusb_mtk_reg_read(data, 0x7403019C, &val);
+	btusb_mtk_reg_read(data, 0x74030150, &val);
+	btusb_mtk_reg_read(data, 0x74031010, &val);
+	btusb_mtk_reg_read(data, 0x74031014, &val);
+	btusb_mtk_reg_read(data, 0x740310FC, &val);
+	btusb_mtk_reg_read(data, 0x74031090, &val);
+	btusb_mtk_reg_read(data, 0x74031118, &val);
+}
+EXPORT_SYMBOL(btusb_mtk_dump_cr_pcie);
 
 static int btusb_mtk_id_get(struct btusb_data *data, u32 reg, u32 *id)
 {
@@ -3636,6 +3701,11 @@ static int btusb_probe(struct usb_interface *intf,
 	if (!hdev)
 		return -ENOMEM;
 
+	/* 20220825 export symbol for WLAN PCIe debugging */
+	g_hdev = hci_alloc_dev_priv(priv_size);
+	if (!hdev)
+		return -ENOMEM;
+
 	hdev->bus = HCI_USB;
 	hci_set_drvdata(hdev, data);
 
@@ -3645,6 +3715,8 @@ static int btusb_probe(struct usb_interface *intf,
 		hdev->dev_type = HCI_PRIMARY;
 
 	data->hdev = hdev;
+	/* 20220825 export symbol for WLAN PCIe debugging */
+	g_hdev = hdev;
 
 	SET_HCIDEV_DEV(hdev, &intf->dev);
 
