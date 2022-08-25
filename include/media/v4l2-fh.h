@@ -56,6 +56,7 @@ struct v4l2_fh {
 
 	struct v4l2_m2m_ctx	*m2m_ctx;
 	struct media_ctx	*media_ctx;
+	struct v4l2_instance_ctx *instance_ctx;
 };
 
 /**
