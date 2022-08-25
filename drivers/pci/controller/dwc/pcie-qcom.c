@@ -1327,6 +1327,8 @@ static int qcom_pcie_resume_2_7_0(struct qcom_pcie *pcie)
 	struct qcom_pcie_resources_2_7_0 *res = &pcie->res.v2_7_0;
 	int ret;
 
+	return 0;
+
 	clk_prepare_enable(res->pipe_clk);
 
 	ret = clk_bulk_prepare_enable(res->num_clks, res->clks);
@@ -1339,6 +1341,8 @@ static int qcom_pcie_resume_2_7_0(struct qcom_pcie *pcie)
 static int qcom_pcie_suspend_2_7_0(struct qcom_pcie *pcie)
 {
 	struct qcom_pcie_resources_2_7_0 *res = &pcie->res.v2_7_0;
+
+	return 0;
 
 	phy_power_off(pcie->phy);
 
