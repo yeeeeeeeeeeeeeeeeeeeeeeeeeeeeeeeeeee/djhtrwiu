@@ -4425,6 +4425,28 @@ retry_remove_space:
 	return err;
 }
 
+#ifdef CONFIG_EXT4_PROVISION_ON_FALLOCATE
+int ext4_provision_support(struct inode *inode)
+{
+	char provision;
+	int ret =
+		ext4_xattr_get(inode, EXT4_XATTR_INDEX_SYSTEM,
+			       EXT4_XATTR_NAME_PROVISION_POLICY, &provision, 1);
+
+	if (ret < 0)
+		return ret;
+
+	switch (provision) {
+	case 'y':
+		return 1;
+	case 'n':
+		return 0;
+	default:
+		return -EINVAL;
+	}
+}
+#endif
+
 static int ext4_alloc_file_blocks(struct file *file, ext4_lblk_t offset,
 				  ext4_lblk_t len, loff_t new_size,
 				  int flags)
@@ -4439,11 +4461,24 @@ static int ext4_alloc_file_blocks(struct file *file, ext4_lblk_t offset,
 	loff_t epos;
 
 #ifdef CONFIG_EXT4_PROVISION_ON_FALLOCATE
+	bool provision = false;
+	int file_provision_override = -1;
+
 	/*
 	 * Attempt to provision file blocks if the mount is mounted with
 	 * provision.
 	 */
 	if (test_opt2(inode->i_sb, PROVISION))
+		provision = true;
+
+	/*
+	 * Use file-specific override, if available.
+	 */
+	file_provision_override = ext4_provision_support(inode);
+	if (file_provision_override >= 0)
+		provision &= file_provision_override;
+
+	if (provision)
 		flags |= EXT4_GET_BLOCKS_ZERO;
 #endif
 
