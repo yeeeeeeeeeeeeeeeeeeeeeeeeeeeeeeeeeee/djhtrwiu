@@ -201,6 +201,9 @@ static void regulator_unlock(struct regulator_dev *rdev)
 		ww_mutex_unlock(&rdev->mutex);
 	}
 
+	if(rdev->ref_cnt < 0)
+		dump_stack();
+
 	WARN_ON_ONCE(rdev->ref_cnt < 0);
 
 	mutex_unlock(&regulator_nesting_mutex);
