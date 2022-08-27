@@ -20,6 +20,19 @@
 #define MT7921_DLSTATUS 0x7c053c10
 #define BT_DL_STATE BIT(1)
 
+#define MTK_DRIVER_NAME_LEN	16
+
+/* It is for mt79xx dev coredump */
+struct mtk_dump {
+	struct hci_dev *hdev;
+	char driver_name[MTK_DRIVER_NAME_LEN];
+	u32 dev_id;
+	u32 fw_version;
+	int dump_cnt;
+	u8 reset_flag;
+	struct delayed_work reset_work;
+};
+
 enum {
 	BTMTK_WMT_PATCH_DWNLD = 0x1,
 	BTMTK_WMT_TEST = 0x2,
@@ -121,7 +134,17 @@ struct btmtk_hci_wmt_params {
 typedef int (*wmt_cmd_sync_func_t)(struct hci_dev *,
 				   struct btmtk_hci_wmt_params *);
 
+typedef void (*reset_worker_func_t)(struct work_struct *work);
+
+
 #if IS_ENABLED(CONFIG_BT_MTK)
+
+int btmtk_process_coredump_pkt(struct hci_dev *hdev, struct sk_buff *skb);
+
+void btmtk_cmd_timeout(struct hci_dev *hdev);
+
+void btmtk_register_coredump(struct hci_dev *hdev, u32 dev_id,
+					const char *name, u32 fw_version, reset_worker_func_t mtk_reset_work);
 
 int btmtk_set_bdaddr(struct hci_dev *hdev, const bdaddr_t *bdaddr);
 
@@ -131,6 +154,22 @@ int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
 int btmtk_setup_firmware(struct hci_dev *hdev, const char *fwname,
 			 wmt_cmd_sync_func_t wmt_cmd_sync);
 #else
+
+static int btmtk_process_coredump_pkt(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	return -EOPNOTSUPP;
+}
+
+static void btmtk_cmd_timeout(struct hci_dev *hdev)
+{
+	return -EOPNOTSUPP;
+}
+
+static void btmtk_register_coredump(struct hci_dev *hdev, u32 dev_id,
+					const char *name, u32 fw_version, reset_worker_func_t mtk_reset_work)
+{
+	return -EOPNOTSUPP;
+}
 
 static inline int btmtk_set_bdaddr(struct hci_dev *hdev,
 				   const bdaddr_t *bdaddr)

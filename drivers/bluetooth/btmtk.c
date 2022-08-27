@@ -12,6 +12,8 @@
 
 #define VERSION "0.1"
 
+static struct mtk_dump mtk_coredump_info;
+
 /* It is for mt79xx download rom patch*/
 #define MTK_FW_ROM_PATCH_HEADER_SIZE	32
 #define MTK_FW_ROM_PATCH_GD_SIZE	64
@@ -52,6 +54,123 @@ struct btmtk_section_map {
 		} bin_info_spec;
 	};
 } __packed;
+
+static void btmtk_coredump(struct hci_dev *hdev)
+{
+	int err;
+
+	err = __hci_cmd_send(hdev, 0xfd5b, 0, NULL);
+	if ( err < 0 )
+		bt_dev_err(hdev, "Coredump failed (%d)", err);
+}
+
+static int btmtk_dmp_hdr(struct hci_dev *hdev, char *buf, size_t size)
+{
+	char *ptr = buf;
+	size_t rem = size;
+	size_t read = 0;
+
+	read = snprintf(ptr, rem, "Controller Name: 0x%X\n",mtk_coredump_info.dev_id);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Firmware Version: 0x%X\n",mtk_coredump_info.fw_version);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Driver: %s\n",mtk_coredump_info.driver_name);
+	rem -= read;
+	ptr += read;
+
+	read = snprintf(ptr, rem, "Vendor: Mediatek\n");
+	rem -= read;
+	ptr += read;
+
+	return size - rem;
+}
+
+void btmtk_register_coredump(struct hci_dev *hdev, u32 dev_id,
+					const char *name, u32 fw_version, reset_worker_func_t mtk_reset_work)
+{
+	/* Used for mt79xx devcroedump */
+	mtk_coredump_info.reset_flag = 0;
+	mtk_coredump_info.hdev = hdev;
+	mtk_coredump_info.dev_id = dev_id;
+	mtk_coredump_info.fw_version = fw_version;
+
+	strncpy(mtk_coredump_info.driver_name, name, MTK_DRIVER_NAME_LEN - 1);
+	INIT_DELAYED_WORK(&mtk_coredump_info.reset_work, mtk_reset_work);
+	hci_devcoredump_register(hdev, btmtk_coredump, btmtk_dmp_hdr, NULL);
+}
+EXPORT_SYMBOL_GPL(btmtk_register_coredump);
+
+int btmtk_process_coredump_pkt(struct hci_dev *hdev, struct sk_buff *skb)
+{
+	struct sk_buff *skb_mtk_debug;
+
+	skb_mtk_debug = skb_clone(skb, GFP_ATOMIC);
+	/* Generate a copy skb for mtk fw debug log */
+	if (!skb_mtk_debug){
+		bt_dev_err(hdev, "Failed to generate skb_mtk_debug");
+		return hci_recv_diag(hdev, skb);
+	}
+	/* When the firmware hangs, the device can no longer
+	* suspend and thus disable auto-suspend.
+	*/
+	if (mtk_coredump_info.dump_cnt == 0){
+		bt_dev_info(hdev,"FW dump begin");
+		/* Generate devcoredump from exception */
+		if (!hci_devcoredump_init(hdev, skb->len)) {
+				hci_devcoredump_append(hdev, skb);
+				mtk_coredump_info.dump_cnt++;
+		} else {
+			bt_dev_err(hdev, "Failed to generate devcoredump");
+			kfree_skb(skb);
+		}
+		if (!mtk_coredump_info.reset_flag) {
+			schedule_delayed_work(&mtk_coredump_info.reset_work, HCI_CMD_TIMEOUT);
+			mtk_coredump_info.reset_flag = 1;
+		}
+		return hci_recv_diag(hdev, skb_mtk_debug);
+	}
+
+	if (mtk_coredump_info.dump_cnt){
+		hci_devcoredump_append(hdev, skb);
+		mtk_coredump_info.dump_cnt++;
+	}
+		/* When we receive last fw coredump pkt,the dump buf end of 'end'
+		* we will release wake lock and reset counter for next coredump.
+		* After coredump finish, driver should reset the controller.
+		* Reset controller should after exit the acl process function,
+		* so we use the delayed work.
+		*/
+	if (!strncmp((char*)(&skb->data[skb->len -4]), "end", 3) && mtk_coredump_info.dump_cnt){
+		bt_dev_info(hdev,"FW dump end, total_length=%d",mtk_coredump_info.dump_cnt);
+		mtk_coredump_info.dump_cnt = 0;
+		hci_devcoredump_complete(hdev);
+		if (!mtk_coredump_info.reset_flag) {
+			schedule_delayed_work(&mtk_coredump_info.reset_work, HCI_CMD_TIMEOUT);
+			mtk_coredump_info.reset_flag = 1;
+		}
+	}
+	return hci_recv_diag(hdev, skb_mtk_debug);
+}
+EXPORT_SYMBOL_GPL(btmtk_process_coredump_pkt);
+
+
+void btmtk_cmd_timeout(struct hci_dev *hdev)
+{
+	/* We will trigger coredump and reset controller */
+	if (!mtk_coredump_info.reset_flag) {
+		/* start 10s timer to reset bt controller */
+		schedule_delayed_work(&mtk_coredump_info.reset_work, HCI_INIT_TIMEOUT);
+		mtk_coredump_info.reset_flag = 1;
+	}
+
+	btmtk_coredump(hdev);
+}
+EXPORT_SYMBOL_GPL(btmtk_cmd_timeout);
+
 
 int btmtk_setup_firmware_79xx(struct hci_dev *hdev, const char *fwname,
 			      wmt_cmd_sync_func_t wmt_cmd_sync)
