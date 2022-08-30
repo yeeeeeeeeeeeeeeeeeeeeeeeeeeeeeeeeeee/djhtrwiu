@@ -1021,6 +1021,25 @@ static void handle_write_error(struct address_space *mapping,
 	unlock_page(page);
 }
 
+
+static bool unmap_one_anon_clean(struct page *page, struct vm_area_struct *vma,
+			unsigned long address, void *arg)
+{
+	struct mm_struct *const mm = vma->vm_mm;
+	pte_t *pte;
+	spinlock_t *ptl;
+	pte = get_locked_pte(mm, address, &ptl);
+	if (!pte)
+		goto out;
+	flush_cache_page(vma, address, pte_pfn(*pte));
+	ptep_clear_flush(vma, address, pte);
+	update_mmu_tlb(vma, address, pte);
+	page_remove_rmap(page, false);
+	pte_unmap_unlock(pte, ptl);
+out:
+	return true;
+}
+
 /* possible outcome of pageout() */
 typedef enum {
 	/* failed to write page out, page is locked */
@@ -1095,7 +1114,12 @@ static pageout_t pageout(struct page *page, struct address_space *mapping)
 			return PAGE_ACTIVATE;
 		}
 		if (res == AOP_WRITEPAGE_CLEAN) {
+			struct rmap_walk_control rwc = {
+				.rmap_one = unmap_one_anon_clean,
+				.anon_lock = page_lock_anon_vma_read,
+			};
 			ClearPageReclaim(page);
+			rmap_walk(page, &rwc);
 			return PAGE_CLEAN;
 		}
 
@@ -1110,6 +1134,7 @@ static pageout_t pageout(struct page *page, struct address_space *mapping)
 
 	return PAGE_CLEAN;
 }
+
 
 /*
  * Same as remove_mapping, but if the page is removed from the mapping, it
