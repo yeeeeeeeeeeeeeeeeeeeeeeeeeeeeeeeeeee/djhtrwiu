@@ -257,6 +257,30 @@
       },
       "revId": "be38c21244e31e766eb666dcd908f0581f487919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2d611c_ce867425",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-30T14:33:05Z",
+      "side": 1,
+      "message": "I guess we can see what upstream says.",
+      "parentUuid": "7150e343_23441ddb",
+      "range": {
+        "startLine": 1727,
+        "startChar": 50,
+        "endLine": 1727,
+        "endChar": 58
+      },
+      "revId": "be38c21244e31e766eb666dcd908f0581f487919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

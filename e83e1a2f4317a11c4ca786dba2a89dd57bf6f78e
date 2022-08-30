@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "159719de_85a5a7c2",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/elan,elants_i2c.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-30T14:33:05Z",
+      "side": 1,
+      "message": "This is still not right. There should be no property added here.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "e83e1a2f4317a11c4ca786dba2a89dd57bf6f78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b31778_014d2fa7",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-30T14:33:05Z",
+      "side": 1,
+      "message": "So if you\u0027re going to do this _without_ struct, it should just look something like this:\n\n```\nif (ts-\u003echip_id \u003d\u003d EKTH3915)\n  msleep(EKTH3915_RESET_DELAY_MSEC);\nelse\n  msleep(ELAN_DEFAULT_RESET_DELAY_MSEC);\n```\n  \nIn other words the delay is implied by the fact that we\u0027re EKTH3915. Upstream won\u0027t want an extra property.\n\nAlso:\n* Please don\u0027t add spammy `dev_info()`. You can do dev_dbg() if you insist, but generally we try not to pollute the log too much.\n* Your comment about the need to delay 300 ms should somehow be tied to EKTH3915 since we only do it there.",
+      "range": {
+        "startLine": 1367,
+        "startChar": 0,
+        "endLine": 1380,
+        "endChar": 2
+      },
+      "revId": "e83e1a2f4317a11c4ca786dba2a89dd57bf6f78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
