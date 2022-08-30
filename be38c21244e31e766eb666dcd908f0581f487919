@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e0972a_83aafd87",
+        "filename": "Documentation/devicetree/bindings/input/touchscreen/elan,elants_i2c.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-08-30T09:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e993bfa_dfd8b861",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "be38c21244e31e766eb666dcd908f0581f487919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0766d61f_75962bcc",
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e999ca9_fef4df29",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-08-30T09:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0766d61f_75962bcc",
+      "revId": "be38c21244e31e766eb666dcd908f0581f487919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b011f32_f4fa95e3",
@@ -89,6 +131,30 @@
       "writtenOn": "2022-08-29T14:16:08Z",
       "side": 1,
       "message": "Two things.\n1. The delay should be implied by the fact that we\u0027re 3915; don\u0027t add a separate property.\n2. Probably upstream would rather not have an \"if\" test but instead have this in the \"match data\". See, for instance, \"drivers/hid/i2c-hid/i2c-hid-of-elan.c\". ...more below...",
+      "range": {
+        "startLine": 1377,
+        "startChar": 1,
+        "endLine": 1384,
+        "endChar": 2
+      },
+      "revId": "be38c21244e31e766eb666dcd908f0581f487919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52f497c7_264b8310",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-08-30T09:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b011f32_f4fa95e3",
       "range": {
         "startLine": 1377,
         "startChar": 1,
@@ -122,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0e860b_e71fa155",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-08-30T09:29:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d63a170_e8919e83",
+      "range": {
+        "startLine": 1385,
+        "startChar": 8,
+        "endLine": 1385,
+        "endChar": 29
+      },
+      "revId": "be38c21244e31e766eb666dcd908f0581f487919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68ba1fd2_c1791544",
@@ -135,6 +225,30 @@
       "writtenOn": "2022-08-29T14:16:08Z",
       "side": 1,
       "message": "Probably you\u0027d want something like this at the top of the file:\n\n```\nstruct elan_model_info {\n  enum elants_chip_id chip_id;\n  unsigned int reset_delay_ms;\n}\n```\n\nThen you\u0027d include data for each chip here. 20 ms for the old chips and 300 for the new one. See i2c-hid-of-elan.c as an example.",
+      "range": {
+        "startLine": 1727,
+        "startChar": 50,
+        "endLine": 1727,
+        "endChar": 58
+      },
+      "revId": "be38c21244e31e766eb666dcd908f0581f487919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7150e343_23441ddb",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1510127
+      },
+      "writtenOn": "2022-08-30T09:29:15Z",
+      "side": 1,
+      "message": "I found that in the elants_i2c.c file, there are few structs.\nSo I went with the original style.",
+      "parentUuid": "68ba1fd2_c1791544",
       "range": {
         "startLine": 1727,
         "startChar": 50,
