@@ -34,6 +34,13 @@ static int subdev_fh_init(struct v4l2_subdev_fh *fh, struct v4l2_subdev *sd)
 		return PTR_ERR(state);
 
 	fh->state = state;
+
+	state = __v4l2_subdev_state_alloc(sd, "fh->instance_state->lock", &key);
+	if (IS_ERR(state))
+		return PTR_ERR(state);
+
+	fh->instance_state = state;
+
 	fh->subdev = sd;
 
 	return 0;
@@ -128,7 +135,8 @@ static int subdev_close(struct file *file)
 static inline int check_which(u32 which)
 {
 	if (which != V4L2_SUBDEV_FORMAT_TRY &&
-	    which != V4L2_SUBDEV_FORMAT_ACTIVE)
+	    which != V4L2_SUBDEV_FORMAT_ACTIVE &&
+	    which != V4L2_SUBDEV_FORMAT_INSTANCE)
 		return -EINVAL;
 
 	return 0;
@@ -151,7 +159,9 @@ static inline int check_pad(struct v4l2_subdev *sd, u32 pad)
 
 static int check_state_pads(u32 which, struct v4l2_subdev_state *state)
 {
-	if (which == V4L2_SUBDEV_FORMAT_TRY && (!state || !state->pads))
+	if ((which == V4L2_SUBDEV_FORMAT_TRY ||
+	     which == V4L2_SUBDEV_FORMAT_INSTANCE) &&
+	    (!state || !state->pads))
 		return -EINVAL;
 
 	return 0;
@@ -420,9 +430,14 @@ subdev_ioctl_get_state(struct v4l2_subdev *sd, struct v4l2_subdev_fh *subdev_fh,
 		break;
 	}
 
-	return which == V4L2_SUBDEV_FORMAT_TRY ?
-			     subdev_fh->state :
-			     v4l2_subdev_get_unlocked_active_state(sd);
+	switch (which) {
+	case V4L2_SUBDEV_FORMAT_TRY:
+		return subdev_fh->state;
+	case V4L2_SUBDEV_FORMAT_INSTANCE:
+		return subdev_fh->instance_state;
+	default:
+		return v4l2_subdev_get_unlocked_active_state(sd);
+	}
 }
 
 static long subdev_do_ioctl(struct file *file, unsigned int cmd, void *arg,
