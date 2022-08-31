@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ea5572f_13702c70",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2022-08-31T23:47:57Z",
+      "side": 1,
+      "message": "So we need 15x more time to reset this new chip?",
+      "revId": "4f35678bfa659bda7e523261c2f733f089faa35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3bd1b52_b9321602",
         "filename": "drivers/input/touchscreen/elants_i2c.c",
         "patchSetId": 5
