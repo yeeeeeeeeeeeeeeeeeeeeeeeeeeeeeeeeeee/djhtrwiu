@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd3be7f_75a0e28f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-31T14:27:30Z",
+      "side": 1,
+      "message": "This looks pretty good to me. Now I guess we figure out what upstream folks say. Here\u0027s the plan:\n* Break this into two patches. The first is just the bindings change. The second is the code changes.\n* Send them up to the upstream mailing lists / maintainers as a 2-patch series.\n* Ideally we\u0027d wait till they land upstream, but probably we are in a hurry for these to land. We can land these FROMLIST after a day or two on the mailing lists (assuming no comments) and file a tracking bug.\n\nSound good?\n",
+      "revId": "4f35678bfa659bda7e523261c2f733f089faa35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3bd1b52_b9321602",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1373,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-31T14:27:30Z",
+      "side": 1,
+      "message": "I would move this inside the \"if\" statement for `EKTH3915`",
+      "range": {
+        "startLine": 1367,
+        "startChar": 1,
+        "endLine": 1373,
+        "endChar": 4
+      },
+      "revId": "4f35678bfa659bda7e523261c2f733f089faa35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -93,6 +93,30 @@
       },
       "revId": "e83e1a2f4317a11c4ca786dba2a89dd57bf6f78e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ea25bc_5e08733f",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-08-31T14:27:30Z",
+      "side": 1,
+      "message": "\u003e In yesterday\u0027s meeting, Bob and Chaogui suggested that ekth3500 may disappear from AVL in the future.\n\u003e The newly added ekth3915 compatible string may be used as a replacement.\n\u003e So adding extra properties can facilitate the use of different models.\n\nWell, except that here we\u0027re talking about upstream Linux, not the AVL. Also, when we ship a Chromebook we support it for years. Thus even if ChromeOS drops support for ekth3500 from new devices the software needs to keep existing.\n\nIn any case, I\u0027m mostly just giving my advice here. I\u0027m not the decision maker and truly the people you need to convince about any patch are the upstream Linux community. That means you need to convince the device tree bindings maintainers about the DT bindings and the upstream Linux input maintainers (probably Dmitry) about the code. I\u0027ve submitted and landed a lot of patches and I have ideas about what upstream will probably say, but if they contradict me then you should do what they say.\n\nOfficially there\u0027s no need to get a \"pre-review\" from me or anyone on our team and you\u0027re free to send directly to upstream, but sometimes a pre-review can help if you haven\u0027t submitted many patches.",
+      "parentUuid": "40d11783_a755621c",
+      "range": {
+        "startLine": 1367,
+        "startChar": 0,
+        "endLine": 1380,
+        "endChar": 2
+      },
+      "revId": "e83e1a2f4317a11c4ca786dba2a89dd57bf6f78e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
