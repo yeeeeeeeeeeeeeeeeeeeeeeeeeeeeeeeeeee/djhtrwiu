@@ -69,6 +69,9 @@ static int mtk_ccifreq_set_voltage(struct mtk_ccifreq_drv *drv, int new_voltage)
 		if (pre_voltage <= new_voltage) {
 			vsram = clamp(pre_voltage + soc_data->max_volt_shift,
 				      soc_data->sram_min_volt, new_vsram);
+			dev_err(dev,
+				"### cci: vsram:%d->%d target:%d\n",
+				pre_vsram, vsram, new_vsram);
 			ret = regulator_set_voltage(drv->sram_reg, vsram,
 						    soc_data->sram_max_volt);
 			if (ret)
@@ -80,9 +83,15 @@ static int mtk_ccifreq_set_voltage(struct mtk_ccifreq_drv *drv, int new_voltage)
 			else
 				voltage = vsram - soc_data->min_volt_shift;
 
+			dev_err(dev,
+				"### cci: vproc:%d->%d target:%d\n",
+				pre_voltage, voltage, new_voltage);
 			ret = regulator_set_voltage(drv->proc_reg, voltage,
 						    soc_data->proc_max_volt);
 			if (ret) {
+				dev_err(dev,
+					"### cci: rec vsram:%d->%d\n",
+					vsram, pre_vsram);
 				regulator_set_voltage(drv->sram_reg, pre_vsram,
 						      soc_data->sram_max_volt);
 				return ret;
@@ -90,6 +99,9 @@ static int mtk_ccifreq_set_voltage(struct mtk_ccifreq_drv *drv, int new_voltage)
 		} else if (pre_voltage > new_voltage) {
 			voltage = max(new_voltage,
 				      pre_vsram - soc_data->max_volt_shift);
+			dev_err(dev,
+				"### cci: vproc:%d->%d target:%d\n",
+				pre_voltage, voltage, new_voltage);
 			ret = regulator_set_voltage(drv->proc_reg, voltage,
 						    soc_data->proc_max_volt);
 			if (ret)
@@ -101,9 +113,15 @@ static int mtk_ccifreq_set_voltage(struct mtk_ccifreq_drv *drv, int new_voltage)
 				vsram = max(new_vsram,
 					    voltage + soc_data->min_volt_shift);
 
+			dev_err(dev,
+				"### cci: vsram:%d->%d target:%d\n",
+				pre_vsram, vsram, new_vsram);
 			ret = regulator_set_voltage(drv->sram_reg, vsram,
 						    soc_data->sram_max_volt);
 			if (ret) {
+				dev_err(dev,
+					"### cci: rec vproc:%d->%d\n",
+					voltage, pre_voltage);
 				regulator_set_voltage(drv->proc_reg, pre_voltage,
 						      soc_data->proc_max_volt);
 				return ret;
@@ -165,6 +183,8 @@ static int mtk_ccifreq_target(struct device *dev, unsigned long *freq,
 
 	/* scale up: set voltage first then freq. */
 	target_voltage = max(inter_voltage, voltage);
+	dev_err(dev, "### cci: freq:%ld->%ld, volt:%d->%d\n",
+		drv->pre_freq, opp_rate, pre_voltage, target_voltage);
 	if (pre_voltage <= target_voltage) {
 		ret = mtk_ccifreq_set_voltage(drv, target_voltage);
 		if (ret) {

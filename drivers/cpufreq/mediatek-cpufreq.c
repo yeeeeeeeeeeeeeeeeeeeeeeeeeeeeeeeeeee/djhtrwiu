@@ -104,6 +104,9 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 		if (pre_vproc <= new_vproc) {
 			vsram = clamp(pre_vproc + soc_data->max_volt_shift,
 				      soc_data->sram_min_volt, new_vsram);
+			dev_err(info->cpu_dev,
+				"### cpufreq%d: vsram:%d->%d target:%d\n",
+				info->opp_cpu, pre_vsram, vsram, new_vsram);
 			ret = regulator_set_voltage(sram_reg, vsram,
 						    soc_data->sram_max_volt);
 
@@ -116,9 +119,15 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 			else
 				vproc = vsram - soc_data->min_volt_shift;
 
+			dev_err(info->cpu_dev,
+				"### cpufreq%d: vproc:%d->%d target:%d\n",
+				info->opp_cpu, pre_vproc, vproc, new_vproc);
 			ret = regulator_set_voltage(proc_reg, vproc,
 						    soc_data->proc_max_volt);
 			if (ret) {
+				dev_err(info->cpu_dev,
+					"### cpufreq%d: rec vsram:%d->%d\n",
+					info->opp_cpu, vsram, pre_vsram);
 				regulator_set_voltage(sram_reg, pre_vsram,
 						      soc_data->sram_max_volt);
 				return ret;
@@ -126,6 +135,9 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 		} else if (pre_vproc > new_vproc) {
 			vproc = max(new_vproc,
 				    pre_vsram - soc_data->max_volt_shift);
+			dev_err(info->cpu_dev,
+				"### cpufreq%d: vproc:%d->%d target:%d\n",
+				info->opp_cpu, pre_vproc, vproc, new_vproc);
 			ret = regulator_set_voltage(proc_reg, vproc,
 						    soc_data->proc_max_volt);
 			if (ret)
@@ -137,9 +149,15 @@ static int mtk_cpufreq_voltage_tracking(struct mtk_cpu_dvfs_info *info,
 				vsram = max(new_vsram,
 					    vproc + soc_data->min_volt_shift);
 
+			dev_err(info->cpu_dev,
+				"### cpufreq%d: vsram:%d->%d target:%d\n",
+				info->opp_cpu, pre_vsram, vsram, new_vsram);
 			ret = regulator_set_voltage(sram_reg, vsram,
 						    soc_data->sram_max_volt);
 			if (ret) {
+				dev_err(info->cpu_dev,
+					"### cpufreq%d: rec vproc:%d->%d\n",
+					info->opp_cpu, vproc, pre_vproc);
 				regulator_set_voltage(proc_reg, pre_vproc,
 						      soc_data->proc_max_volt);
 				return ret;
@@ -255,6 +273,8 @@ static int mtk_cpufreq_set_target(struct cpufreq_policy *policy,
 	 * current voltage, scale up voltage first.
 	 */
 	target_vproc = max(inter_vproc, vproc);
+	dev_err(cpu_dev, "### cpufreq%d: freq:%ld->%ld, volt:%d->%d, opp: %u\n",
+		info->opp_cpu, pre_freq_hz, freq_hz, pre_vproc, target_vproc, 15-index);
 	if (pre_vproc <= target_vproc) {
 		ret = mtk_cpufreq_set_voltage(info, target_vproc);
 		if (ret) {
