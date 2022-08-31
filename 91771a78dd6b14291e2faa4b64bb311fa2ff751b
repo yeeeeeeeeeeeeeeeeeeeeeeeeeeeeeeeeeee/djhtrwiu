@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fcf8ab4_9279c8c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-08-31T04:35:50Z",
+      "side": 1,
+      "message": "Just realized this is based on chromeos-5.10. Can you re-open this CL against v5.10-arcvm?",
+      "revId": "91771a78dd6b14291e2faa4b64bb311fa2ff751b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
