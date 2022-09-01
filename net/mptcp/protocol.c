@@ -1253,6 +1253,7 @@ static bool __mptcp_alloc_tx_skb(struct sock *sk, struct sock *ssk, gfp_t gfp)
 		ssk->sk_tx_skb_cache = skb;
 		return true;
 	}
+	tcp_skb_tsorted_anchor_cleanup(skb);
 	kfree_skb(skb);
 	return false;
 }
