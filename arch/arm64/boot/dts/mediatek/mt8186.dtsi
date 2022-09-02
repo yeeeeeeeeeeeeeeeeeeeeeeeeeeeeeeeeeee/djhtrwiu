@@ -1282,6 +1282,7 @@
 			nvmem-cell-names = "svs-calibration-data", "t-calibration-data";
 			resets = <&infracfg_ao MT8186_INFRA_PTP_CTRL_RST>;
 			reset-names = "svs_rst";
+			special-gpios = <&pio 34 0>;
 		};
 
 		pwm0: pwm@1100e000 {

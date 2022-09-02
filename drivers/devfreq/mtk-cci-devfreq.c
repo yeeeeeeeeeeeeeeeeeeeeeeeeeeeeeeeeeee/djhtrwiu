@@ -12,6 +12,13 @@
 #include <linux/platform_device.h>
 #include <linux/pm_opp.h>
 #include <linux/regulator/consumer.h>
+#include <linux/gpio/consumer.h>
+
+extern unsigned int engpio;
+extern struct gpio_desc *dvfs_gpio_spec;
+
+#define GPIO_SET_HIGH gpiod_set_value(dvfs_gpio_spec, 1);
+#define GPIO_SET_LOW  gpiod_set_value(dvfs_gpio_spec, 0);
 
 struct mtk_ccifreq_platform_data {
 	int min_volt_shift;
@@ -64,6 +71,12 @@ static int mtk_ccifreq_set_voltage(struct mtk_ccifreq_drv *drv, int new_voltage)
 
 	new_vsram = clamp(new_voltage + soc_data->min_volt_shift,
 			  soc_data->sram_min_volt, soc_data->sram_max_volt);
+
+	if (engpio) {
+		// configure gpio HIGH
+//		dev_err(dev, "HIGH\n");
+		GPIO_SET_HIGH;
+	}
 
 	do {
 		if (pre_voltage <= new_voltage) {
@@ -141,6 +154,12 @@ static int mtk_ccifreq_set_voltage(struct mtk_ccifreq_drv *drv, int new_voltage)
 			return -EINVAL;
 		}
 	} while (voltage != new_voltage || vsram != new_vsram);
+
+	if (engpio) {
+		// restore gpio LOW
+//		dev_err(dev, "LOW\n");
+		GPIO_SET_LOW;
+	}
 
 	return 0;
 }
