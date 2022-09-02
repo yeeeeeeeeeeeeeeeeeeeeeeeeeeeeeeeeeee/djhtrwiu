@@ -30,6 +30,8 @@
 #include <linux/spinlock.h>
 #include <linux/thermal.h>
 
+extern unsigned int engpio;
+
 /* svs bank 1-line software id */
 #define SVSB_CPU_LITTLE			BIT(0)
 #define SVSB_CPU_BIG			BIT(1)
@@ -724,6 +726,33 @@ static int svs_status_debug_show(struct seq_file *m, void *v)
 
 debug_fops_ro(status);
 
+static int svs_engpio_debug_show(struct seq_file *m, void *v)
+{
+	seq_printf(m, "engpio: %d\n", engpio);
+
+	return 0;
+}
+
+static ssize_t svs_engpio_debug_write(struct file *filp,
+				      const char __user *buffer,
+				      size_t count, loff_t *pos)
+{
+	char *buf = NULL;
+
+	if (count >= PAGE_SIZE)
+		return -EINVAL;
+
+	buf = (char *)memdup_user_nul(buffer, count);
+	if (IS_ERR(buf))
+		return PTR_ERR(buf);
+
+	engpio = !engpio;
+
+	return count;
+}
+
+debug_fops_rw(engpio);
+
 static int svs_create_debug_cmds(struct svs_platform *svsp)
 {
 	struct svs_bank *svsb;
@@ -738,6 +767,7 @@ static int svs_create_debug_cmds(struct svs_platform *svsp)
 
 	struct svs_dentry svs_entries[] = {
 		svs_dentry_data(dump),
+		svs_dentry_data(engpio),
 	};
 
 	struct svs_dentry svsb_entries[] = {

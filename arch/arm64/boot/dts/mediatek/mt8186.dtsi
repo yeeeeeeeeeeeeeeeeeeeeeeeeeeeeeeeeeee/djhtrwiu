@@ -83,6 +83,7 @@
 			next-level-cache = <&l2_0>;
 			#cooling-cells = <2>;
 			mediatek,cci = <&cci>;
+			special-gpios = <&pio 34 0>;
 		};
 
 		cpu1: cpu@100 {
@@ -101,6 +102,7 @@
 			next-level-cache = <&l2_0>;
 			#cooling-cells = <2>;
 			mediatek,cci = <&cci>;
+			special-gpios = <&pio 34 0>;
 		};
 
 		cpu2: cpu@200 {
@@ -119,6 +121,7 @@
 			next-level-cache = <&l2_0>;
 			#cooling-cells = <2>;
 			mediatek,cci = <&cci>;
+			special-gpios = <&pio 34 0>;
 		};
 
 		cpu3: cpu@300 {
@@ -137,6 +140,7 @@
 			next-level-cache = <&l2_0>;
 			#cooling-cells = <2>;
 			mediatek,cci = <&cci>;
+			special-gpios = <&pio 34 0>;
 		};
 
 		cpu4: cpu@400 {
@@ -155,6 +159,7 @@
 			next-level-cache = <&l2_0>;
 			#cooling-cells = <2>;
 			mediatek,cci = <&cci>;
+			special-gpios = <&pio 34 0>;
 		};
 
 		cpu5: cpu@500 {
@@ -173,6 +178,7 @@
 			next-level-cache = <&l2_0>;
 			#cooling-cells = <2>;
 			mediatek,cci = <&cci>;
+			special-gpios = <&pio 34 0>;
 		};
 
 		cpu6: cpu@600 {
@@ -191,6 +197,7 @@
 			next-level-cache = <&l2_1>;
 			#cooling-cells = <2>;
 			mediatek,cci = <&cci>;
+			special-gpios = <&pio 34 0>;
 		};
 
 		cpu7: cpu@700 {
@@ -209,6 +216,7 @@
 			next-level-cache = <&l2_1>;
 			#cooling-cells = <2>;
 			mediatek,cci = <&cci>;
+			special-gpios = <&pio 34 0>;
 		};
 
 		idle-states {
