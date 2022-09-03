@@ -873,7 +873,7 @@ struct hci_conn *hci_connect_le(struct hci_dev *hdev, bdaddr_t *dst,
 	/* Check if the destination address has been resolved by the controller
 	 * since if it did then the identity address shall be used.
 	 */
-	if (!dst_resolved) {
+	if (!use_ll_privacy(hdev) && !dst_resolved) {
 		/* When given an identity address with existing identity
 		 * resolving key, the connection needs to be established
 		 * to a resolvable random address.
