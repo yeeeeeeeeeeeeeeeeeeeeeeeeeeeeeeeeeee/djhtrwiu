@@ -24,6 +24,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6d67c9_ff18cc87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-09-06T22:31:38Z",
+      "side": 1,
+      "message": "This has been posted upstream. I just gave it a review there. See \u003chttps://lore.kernel.org/r/20220902082843.1.I7da6ff6c8e8700624d61e51ff7d09e151bd83dcb@changeid/\u003e\n\nSo now:\n* We should re-pick as FROMLIST.\n* We should file a bug to track landing this upstream.\n* Given that the upstream maintainer (Dmitry) is on our team and already commented on this patch, ideally we\u0027d get his +2 on the FROMLIST patch.",
+      "revId": "ed97147cc1683220f5f3cea33df2f5251122ed08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42ab01bb_0f964b6e",
