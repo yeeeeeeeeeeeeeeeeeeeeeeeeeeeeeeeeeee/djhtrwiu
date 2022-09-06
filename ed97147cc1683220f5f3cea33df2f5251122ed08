@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129bf18d_46f0b79f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2022-09-06T22:13:49Z",
+      "side": 1,
+      "message": "Please remove WIP: as Doug requested.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "ed97147cc1683220f5f3cea33df2f5251122ed08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ab01bb_0f964b6e",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1367,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2022-09-06T22:13:49Z",
+      "side": 1,
+      "message": "This would be better an array lookup, but OK for now.",
+      "revId": "ed97147cc1683220f5f3cea33df2f5251122ed08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3797618d_88739b83",
+        "filename": "drivers/input/touchscreen/elants_i2c.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1368,
+      "author": {
+        "id": 1273086
+      },
+      "writtenOn": "2022-09-06T22:13:49Z",
+      "side": 1,
+      "message": "I would move these comment lines to be with the setting of the values above (line 116)",
+      "revId": "ed97147cc1683220f5f3cea33df2f5251122ed08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
