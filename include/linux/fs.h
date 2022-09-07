@@ -261,6 +261,12 @@ struct iattr {
  * 			    the page if they get this return.  Returned by
  * 			    writepage(); 
  *
+ * @AOP_WRITEPAGE_KEEP: Informs the caller that the page should be kept.
+ * 			The page will still be locked.
+ *
+ * @AOP_WRITEPAGE_CLEAN: Informs the caller that the page is clean, the page
+ * 			 is still locked. The page may be immediately freed.
+ *
  * @AOP_TRUNCATED_PAGE: The AOP method that was handed a locked page has
  *  			unlocked it and the page might have been truncated.
  *  			The caller should back up to acquiring a new page and
@@ -278,6 +284,8 @@ struct iattr {
 enum positive_aop_returns {
 	AOP_WRITEPAGE_ACTIVATE	= 0x80000,
 	AOP_TRUNCATED_PAGE	= 0x80001,
+	AOP_WRITEPAGE_CLEAN 	= 0x80002,
+	AOP_WRITEPAGE_KEEP 	= 0x80003,
 };
 
 #define AOP_FLAG_CONT_EXPAND		0x0001 /* called from cont_expand */

@@ -276,6 +276,8 @@ int __frontswap_store(struct page *page)
 		ret = ops->store(type, offset, page);
 		if (!ret) /* successful store */
 			break;
+		if (ret > 0)
+			return ret;
 	}
 	if (ret == 0) {
 		__frontswap_set(sis, offset);

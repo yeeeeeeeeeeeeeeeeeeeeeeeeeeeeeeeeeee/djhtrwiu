@@ -1445,8 +1445,7 @@ static int shmem_writepage(struct page *page, struct writeback_control *wbc)
 
 		mutex_unlock(&shmem_swaplist_mutex);
 		BUG_ON(page_mapped(page));
-		swap_writepage(page, wbc);
-		return 0;
+		return swap_writepage(page, wbc);
 	}
 
 	mutex_unlock(&shmem_swaplist_mutex);
