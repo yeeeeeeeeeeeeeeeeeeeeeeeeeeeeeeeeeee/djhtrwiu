@@ -48,9 +48,10 @@ void __init destroy_keylocker_data(void)
 	valid_kl = true;
 }
 
-static void load_keylocker(void)
+static void __init load_keylocker(void)
 {
 	kernel_fpu_begin();
+printk("EVAN load_keylocker\n");
 	load_xmm_iwkey(&kl_setup.key);
 	kernel_fpu_end();
 }
@@ -70,6 +71,7 @@ static int copy_keylocker(void)
 	wrmsrl(MSR_IA32_COPY_IWKEY_TO_LOCAL, 1);
 
 	rdmsrl(MSR_IA32_IWKEY_COPY_STATUS, status);
+printk("EVAN copy_keylocker %llx\n", status);
 	if (status & BIT(0))
 		return 0;
 	else
@@ -94,6 +96,15 @@ void __ref setup_keylocker(struct cpuinfo_x86 *c)
 		bool backup_available;
 
 		cpuid_count(KEYLOCKER_CPUID, 0, &eax, &ebx, &ecx, &edx);
+{
+	u64 backup, copy;
+
+	printk("EVAN setup_keylocker boot before load_keylocker:");
+	rdmsrl(MSR_IA32_IWKEY_BACKUP_STATUS, backup);
+	rdmsrl(MSR_IA32_IWKEY_COPY_STATUS, copy);
+	printk("EVAN CPU%d backup 0x%llx copy 0x%llx\n", smp_processor_id(), backup, copy);
+}
+
 		/*
 		 * Check the feature readiness via CPUID. Note that the
 		 * CPUID AESKLE bit is conditionally set only when CR4.KL
@@ -119,12 +130,38 @@ void __ref setup_keylocker(struct cpuinfo_x86 *c)
 		generate_keylocker_data();
 		load_keylocker();
 
+{
+	u64 backup, copy;
+
+	printk("EVAN setup_keylocker boot after load_keylocker:");
+	rdmsrl(MSR_IA32_IWKEY_BACKUP_STATUS, backup);
+	rdmsrl(MSR_IA32_IWKEY_COPY_STATUS, copy);
+	printk("EVAN CPU%d backup 0x%llx copy 0x%llx\n", smp_processor_id(), backup, copy);
+}
 		/* Backup an internal wrapping key in non-volatile media. */
 		if (backup_available)
 			wrmsrl(MSR_IA32_BACKUP_IWKEY_TO_PLATFORM, 1);
+
+{
+	u64 backup, copy;
+
+	printk("EVAN setup_keylocker after save to platform:");
+	rdmsrl(MSR_IA32_IWKEY_BACKUP_STATUS, backup);
+	rdmsrl(MSR_IA32_IWKEY_COPY_STATUS, copy);
+	printk("EVAN CPU%d backup 0x%llx copy 0x%llx\n", smp_processor_id(), backup, copy);
+}
 	} else {
 		int rc;
 
+{
+	u64 backup, copy;
+
+	printk("EVAN setup_keylocker non-boot before load:");
+	rdmsrl(MSR_IA32_IWKEY_BACKUP_STATUS, backup);
+	rdmsrl(MSR_IA32_IWKEY_COPY_STATUS, copy);
+	printk("EVAN CPU%d backup 0x%llx copy 0x%llx\n", smp_processor_id(), backup, copy);
+	printk("EVAN kl_setup.initialized %d\n", kl_setup.initialized);
+}
 		/*
 		 * Load the internal wrapping key directly when available
 		 * in memory, which is only possible at boot-time.
@@ -147,6 +184,15 @@ void __ref setup_keylocker(struct cpuinfo_x86 *c)
 				pr_err_once("x86/keylocker: Invalid copy status (rc: %d).\n", rc);
 			}
 		}
+
+{
+	u64 backup, copy;
+
+	printk("EVAN setup_keylocker non-boot after load");
+	rdmsrl(MSR_IA32_IWKEY_BACKUP_STATUS, backup);
+	rdmsrl(MSR_IA32_IWKEY_COPY_STATUS, copy);
+	printk("EVAN CPU%d backup 0x%llx copy 0x%llx\n", smp_processor_id(), backup, copy);
+}
 	}
 
 	pr_info_once("x86/keylocker: Enabled.\n");
@@ -174,6 +220,14 @@ void restore_keylocker(void)
 	if (!cpu_feature_enabled(X86_FEATURE_KEYLOCKER) || !valid_kl)
 		return;
 
+{
+	u64 backup, copy;
+
+	printk("EVAN restore_keylocker:");
+	rdmsrl(MSR_IA32_IWKEY_BACKUP_STATUS, backup);
+	rdmsrl(MSR_IA32_IWKEY_COPY_STATUS, copy);
+	printk("EVAN CPU%d backup 0x%llx copy 0x%llx\n", smp_processor_id(), backup, copy);
+}
 	/*
 	 * The IA32_IWKEYBACKUP_STATUS MSR contains a bitmap that indicates
 	 * an invalid backup if bit 0 is set and a read (or write) error if
