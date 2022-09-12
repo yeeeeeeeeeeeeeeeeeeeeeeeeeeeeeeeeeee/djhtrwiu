@@ -16,6 +16,24 @@
       "message": "Hi Abhijeet, Please upload these to chromeos-5.15.\n\nLet\u0027s submit ",
       "revId": "79fda80d5805cb0385f046774faab8c13e47b23a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5d3b96_09b910aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393137
+      },
+      "writtenOn": "2022-09-12T16:51:50Z",
+      "side": 1,
+      "message": "Already submitted for 5.15",
+      "parentUuid": "6989b111_c59d1de9",
+      "revId": "79fda80d5805cb0385f046774faab8c13e47b23a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
