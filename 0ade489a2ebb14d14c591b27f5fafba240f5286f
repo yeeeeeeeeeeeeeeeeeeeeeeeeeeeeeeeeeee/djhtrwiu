@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58022ec_8787f40f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2022-09-13T09:40:45Z",
+      "side": 1,
+      "message": "build report: https://groups.google.com/d/msgid/cros-kernel-buildreports/202209131604.yU3xpkMo-lkp%40intel.com",
+      "revId": "0ade489a2ebb14d14c591b27f5fafba240f5286f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
