@@ -250,7 +250,7 @@ static inline void acp_set_i2s_clk(struct acp_dev_data *adata, int dai_id)
 	}
 
 	mclkgen.bits.i2stdm_master_mode = 0x1;
-	mclkgen.bits.i2stdm_format_mode = 0x00;
+	mclkgen.bits.i2stdm_format_mode = 0x01;
 
 	mclkgen.bits.i2stdm_bclk_div_val = adata->bclk_div;
 	mclkgen.bits.i2stdm_lrclk_div_val = adata->lrclk_div;
