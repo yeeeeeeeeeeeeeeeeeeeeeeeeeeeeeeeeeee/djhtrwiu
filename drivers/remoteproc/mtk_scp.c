@@ -955,10 +955,20 @@ static int scp_probe(struct platform_device *pdev)
 	ret = devm_request_threaded_irq(dev, platform_get_irq(pdev, 0), NULL,
 					scp_irq_handler, IRQF_ONESHOT,
 					pdev->name, scp);
-
 	if (ret) {
 		dev_err(dev, "failed to request irq\n");
 		goto remove_subdev;
+	}
+
+
+	if (scp->enable_optee) {
+		ret = devm_request_threaded_irq(dev, platform_get_irq(pdev, 1), NULL,
+						scp_irq_handler, IRQF_ONESHOT,
+						pdev->name, scp);
+		if (ret) {
+			dev_err(dev, "failed to request irq: %d\n", platform_get_irq(pdev, 1));
+			goto remove_subdev;
+		}
 	}
 
 	ret = rproc_add(rproc);
