@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d895a57_19fc2fbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-09-15T22:48:56Z",
+      "side": 1,
+      "message": "Needs to be approved by security team since it appears to be loosening security safeguards.",
+      "revId": "c009b1c5acb978101d1a7ca01fc1198a102a95d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
