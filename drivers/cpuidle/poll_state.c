@@ -7,6 +7,7 @@
 #include <linux/sched.h>
 #include <linux/sched/clock.h>
 #include <linux/sched/idle.h>
+#include <linux/kvm_host.h>
 
 #define POLL_IDLE_RELAX_COUNT	200
 
@@ -14,6 +15,7 @@ static int __cpuidle poll_idle(struct cpuidle_device *dev,
 			       struct cpuidle_driver *drv, int index)
 {
 	u64 time_start = local_clock();
+	u64 time_end;
 
 	dev->poll_time_limit = false;
 
@@ -21,11 +23,15 @@ static int __cpuidle poll_idle(struct cpuidle_device *dev,
 	if (!current_set_polling_and_test()) {
 		unsigned int loop_count = 0;
 		u64 limit;
+		u64 cur;
 
 		limit = cpuidle_poll_time(drv, dev);
+		time_end = time_start + limit;
 
 		while (!need_resched()) {
-			cpu_relax();
+			cur = local_clock();
+			if (likely(cur < time_end))
+				kvm_cpu_poll_pause(time_end - cur);
 			if (loop_count++ < POLL_IDLE_RELAX_COUNT)
 				continue;
 
