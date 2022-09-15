@@ -16,6 +16,24 @@
       "message": "Hi Madhulika, we can revert the whole thing as crrev/c/3778033 is re-apply the whole patch. This can also make the `UPSTREAM: ASoC: topology: Use correct device for prints` be clean.",
       "revId": "f567d2591f47ef0267665fb00a8db1fe92f10308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9604cbe7_27568294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2022-09-15T06:14:41Z",
+      "side": 1,
+      "message": "Is there any other concern on this revert patch causing conflicts before reapplying in crrev/c/3778033?",
+      "parentUuid": "879f1bfe_2535021f",
+      "revId": "f567d2591f47ef0267665fb00a8db1fe92f10308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
