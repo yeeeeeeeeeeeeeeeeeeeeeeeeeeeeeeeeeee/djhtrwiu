@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7336fc7c_80f4494a",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1522772
+      },
+      "writtenOn": "2022-09-16T02:20:47Z",
+      "side": 1,
+      "message": "This might need a wider scope, the JP SKU I have is marketed under a different model number and is also affected. Will send a follow-up patch once I test on my end.",
+      "revId": "e421b35c9d761925194421daa3dfe99cc0a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
