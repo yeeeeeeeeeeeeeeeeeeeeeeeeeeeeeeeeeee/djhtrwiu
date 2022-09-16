@@ -16,6 +16,24 @@
       "message": "This might need a wider scope, the JP SKU I have is marketed under a different model number and is also affected. Will send a follow-up patch once I test on my end.",
       "revId": "e421b35c9d761925194421daa3dfe99cc0a270d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bffe8ae_88f987f6",
+        "filename": "drivers/mmc/host/sdhci-pci-core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1548047
+      },
+      "writtenOn": "2022-09-16T15:17:26Z",
+      "side": 1,
+      "message": "Could you post / send me the output of `dmidecode` please?",
+      "parentUuid": "7336fc7c_80f4494a",
+      "revId": "e421b35c9d761925194421daa3dfe99cc0a270d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
