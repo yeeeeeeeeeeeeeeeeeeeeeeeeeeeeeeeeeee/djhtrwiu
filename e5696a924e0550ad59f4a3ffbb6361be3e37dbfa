@@ -50,6 +50,24 @@
       "message": "The content looks the same as SKU196609. What\u0027s the difference?",
       "revId": "e5696a924e0550ad59f4a3ffbb6361be3e37dbfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c81e4f4_ff0b407b",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-rusty-rev2-sku196610.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-09-19T15:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf5e1e0_89a01df9",
+      "revId": "e5696a924e0550ad59f4a3ffbb6361be3e37dbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
