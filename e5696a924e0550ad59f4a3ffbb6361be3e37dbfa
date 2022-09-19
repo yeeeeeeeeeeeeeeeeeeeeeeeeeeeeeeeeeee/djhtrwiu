@@ -16,6 +16,23 @@
       "message": "This will break EVT. As non rev2 is not added corresponding touchpad.",
       "revId": "e5696a924e0550ad59f4a3ffbb6361be3e37dbfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf5e1e0_89a01df9",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-rusty-rev2-sku196610.dts",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-19T14:03:56Z",
+      "side": 1,
+      "message": "The content looks the same as SKU196609. What\u0027s the difference?",
+      "revId": "e5696a924e0550ad59f4a3ffbb6361be3e37dbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
