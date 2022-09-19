@@ -7,9 +7,8 @@
 #include "mt8186-corsola-steelix.dtsi"
 
 / {
-	model = "Google Rusty sku196608/196609/196610/196611 board";
-	compatible = "google,steelix-sku196608", "google,steelix-sku196609",
-		     "google,steelix-sku196610", "google,steelix-sku196611",
+	model = "Google Rusty sku196608/196611 board";
+	compatible = "google,steelix-sku196608", "google,steelix-sku196611",
 		     "google,steelix", "mediatek,mt8186";
 };
 
@@ -19,4 +18,19 @@
 
 &touchscreen {
 	status = "disabled";
+};
+
+&i2c2 {
+	pinctrl-0 = <&i2c2_pins &trackpad_pins>;
+	pinctrl-names = "default";
+	i2c-scl-internal-delay-ns = <10000>;
+
+	touchpad@15 {
+		compatible = "elan,ekth3000";
+		reg = <0x15>;
+		interrupt-parent = <&pio>;
+		interrupts = <11 IRQ_TYPE_LEVEL_LOW>;
+		vcc-supply = <&pp3300_s3>;
+		wakeup-source;
+	};
 };

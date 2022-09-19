@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2022 Google LLC
+ */
+
+/dts-v1/;
+#include "mt8186-corsola-steelix.dtsi"
+#include "mt6315.dtsi"
+
+/ {
+	model = "Google Rusty sku196613/3196614 board";
+	compatible = "google,steelix-sku196613", "google,steelix-sku196614",
+		     "google,steelix", "mediatek,mt8186";
+};
+
+&cpu6 {
+	proc-supply = <&mt6315_6_vbuck1>;
+	sram-supply = <&mt6366_vsram_proc11_reg>;
+};
+
+&cpu7 {
+	proc-supply = <&mt6315_6_vbuck1>;
+	sram-supply = <&mt6366_vsram_proc11_reg>;
+};
+
+&gpio_keys {
+	status = "disabled";
+};
+
+&opp1_14 {
+	opp-hz = /bits/ 64 <2050000000>;
+	opp-microvolt = <1118750>;
+};
+
+&opp1_15 {
+	opp-hz = /bits/ 64 <2200000000>;
+};
+
+&touchscreen {
+	status = "disabled";
+};
+
+&i2c2 {
+	pinctrl-0 = <&i2c2_pins &trackpad_pins>;
+	pinctrl-names = "default";
+
+	touchpad@2c {
+		compatible = "hid-over-i2c";
+		reg = <0x2c>;
+		hid-descr-addr = <0x20>;
+		interrupts-extended = <&pio 11 IRQ_TYPE_LEVEL_LOW>;
+		vcc-supply = <&pp3300_s3>;
+		wakeup-source;
+	};
+};

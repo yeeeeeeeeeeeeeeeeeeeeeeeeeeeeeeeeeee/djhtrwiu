@@ -7,12 +7,26 @@
 #include "mt8186-corsola-steelix.dtsi"
 
 / {
-	model = "Google Steelix sku131072/131074/unprovisioned board";
-	compatible = "google,steelix-sku131072", "google,steelix-sku131074",
-		     "google,steelix-sku2147483647", "google,steelix",
-		     "mediatek,mt8186";
+	model = "Google Steelix sku131072/unprovisioned board";
+	compatible = "google,steelix-sku131072", "google,steelix-sku2147483647",
+		     "google,steelix", "mediatek,mt8186";
 };
 
 &mt6366codec {
 	mediatek,dmic-mode = <0>; /* two-wire */
+};
+
+&i2c2 {
+	pinctrl-0 = <&i2c2_pins &trackpad_pins>;
+	pinctrl-names = "default";
+	i2c-scl-internal-delay-ns = <10000>;
+
+	touchpad@15 {
+		compatible = "elan,ekth3000";
+		reg = <0x15>;
+		interrupt-parent = <&pio>;
+		interrupts = <11 IRQ_TYPE_LEVEL_LOW>;
+		vcc-supply = <&pp3300_s3>;
+		wakeup-source;
+	};
 };

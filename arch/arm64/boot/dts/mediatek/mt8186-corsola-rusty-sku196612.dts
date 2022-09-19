@@ -8,9 +8,8 @@
 #include "mt6315.dtsi"
 
 / {
-	model = "Google Rusty sku196612/196613/196614/196615 board";
-	compatible = "google,steelix-sku196612", "google,steelix-sku196613",
-		     "google,steelix-sku196614", "google,steelix-sku196615",
+	model = "Google Rusty sku196612/196615 board";
+	compatible = "google,steelix-sku196612", "google,steelix-sku196615",
 		     "google,steelix", "mediatek,mt8186";
 };
 
@@ -39,4 +38,19 @@
 
 &touchscreen {
 	status = "disabled";
+};
+
+&i2c2 {
+	pinctrl-0 = <&i2c2_pins &trackpad_pins>;
+	pinctrl-names = "default";
+	i2c-scl-internal-delay-ns = <10000>;
+
+	touchpad@15 {
+		compatible = "elan,ekth3000";
+		reg = <0x15>;
+		interrupt-parent = <&pio>;
+		interrupts = <11 IRQ_TYPE_LEVEL_LOW>;
+		vcc-supply = <&pp3300_s3>;
+		wakeup-source;
+	};
 };
