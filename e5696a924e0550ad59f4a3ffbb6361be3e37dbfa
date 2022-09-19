@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca101e68_000ab050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-19T14:17:33Z",
+      "side": 1,
+      "message": "EVT -\u003e no need to add more SKUs.\nDVT -\u003e no need to distinguish LTE w/ non LTE",
+      "revId": "e5696a924e0550ad59f4a3ffbb6361be3e37dbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbf5e1e0_89a01df9",
