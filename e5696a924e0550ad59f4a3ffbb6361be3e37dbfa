@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed1a196_3b731f08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-19T14:02:07Z",
+      "side": 1,
+      "message": "This will break EVT. As non rev2 is not added corresponding touchpad.",
+      "revId": "e5696a924e0550ad59f4a3ffbb6361be3e37dbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
