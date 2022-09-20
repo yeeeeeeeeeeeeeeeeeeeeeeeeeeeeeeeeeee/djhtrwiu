@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9075df14_e8d00fb8",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-20T03:53:45Z",
+      "side": 0,
+      "message": "removing touchpad here without adding back in EVT will break EVT.",
+      "revId": "9e5a3985cc8888c502b9b7cd081e746f0b98aa49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
