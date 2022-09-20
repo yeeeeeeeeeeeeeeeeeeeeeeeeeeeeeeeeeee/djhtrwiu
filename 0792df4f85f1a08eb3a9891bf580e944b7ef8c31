@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "560f3681_2a955489",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-20T07:38:25Z",
+      "side": 1,
+      "message": "No, I didn\u0027t saw it in BUG\u003db:237634409, b:244494928",
+      "parentUuid": "bcfbbe2c_ebeda866",
+      "revId": "0792df4f85f1a08eb3a9891bf580e944b7ef8c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "264f344c_8b1bef12",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-rusty-rev2-sku196609.dts",
         "patchSetId": 7
