@@ -46,6 +46,30 @@
       },
       "revId": "84478ef4c3c2358baa9f3640150bc92c18c9265f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fd249e_d1a544d4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-rusty-rev2-sku196608.dts",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-20T06:19:58Z",
+      "side": 1,
+      "message": "No.",
+      "parentUuid": "11b8eeeb_bad1b8ad",
+      "range": {
+        "startLine": 10,
+        "startChar": 79,
+        "endLine": 10,
+        "endChar": 80
+      },
+      "revId": "84478ef4c3c2358baa9f3640150bc92c18c9265f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "9075df14_e8d00fb8",
       "revId": "9e5a3985cc8888c502b9b7cd081e746f0b98aa49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45a310d_e5fbc349",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix.dtsi",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-09-20T06:19:58Z",
+      "side": 0,
+      "message": "No. Now steelix.dtsi has \n\n\u0026i2c2 {\n\tpinctrl-0 \u003d \u003c\u0026i2c2_pins \u0026trackpad_pins\u003e;\n\n\ttouchpad@15 {\n\t\tcompatible \u003d \"elan,ekth3000\";\n\t\treg \u003d \u003c0x15\u003e;\n\t\tinterrupt-parent \u003d \u003c\u0026pio\u003e;\n\t\tinterrupts \u003d \u003c11 IRQ_TYPE_LEVEL_LOW\u003e;\n\t\tpinctrl-names \u003d \"default\";\n\t\tvcc-supply \u003d \u003c\u0026pp3300_s3\u003e;\n\t\twakeup-source;\n\t};\n\n\ttouchpad@2c {\n\t\tcompatible \u003d \"hid-over-i2c\";\n\t\treg \u003d \u003c0x2c\u003e;\n\t\thid-descr-addr \u003d \u003c0x20\u003e;\n\t\tinterrupts-extended \u003d \u003c\u0026pio 11 IRQ_TYPE_LEVEL_LOW\u003e;\n\t\tpinctrl-names \u003d \"default\";\n\t\tvcc-supply \u003d \u003c\u0026pp3300_s3\u003e;\n\t\twakeup-source;\n\t};\n};\n\n\nAnd in the rev2s, you\u0027re adding them again. So you should remove the unused one in rev2. But it\u0027s better to remove then in steelix.dtsi, and add corresponding in rev2s and non-rev2s as well.",
+      "parentUuid": "6db20aae_d64dcbeb",
+      "revId": "9e5a3985cc8888c502b9b7cd081e746f0b98aa49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
