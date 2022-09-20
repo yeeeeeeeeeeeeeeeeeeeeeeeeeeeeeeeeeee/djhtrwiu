@@ -1365,6 +1365,30 @@ static void mtd_update_ecc_stats(struct mtd_info *mtd, struct mtd_info *master,
 	}
 }
 
+static u_char tmp_buf[4096];
+
+static int mtd_read_test(struct mtd_info *mtd, size_t *retlen)
+{
+	struct mtd_oob_ops ops = {
+		.len = 4096,
+		.datbuf = tmp_buf,
+	};
+	int ret;
+	int loop_count = 50, i;
+	loff_t offs, from;
+
+	from = 0x3f8000;
+	for (i = 0; i < loop_count; i++) {
+		for (offs = 0; offs < 0x8000; offs += 0x1000) {
+			ret = mtd_read_oob(mtd, from + offs, &ops);
+			*retlen = ops.retlen;
+		}
+	}
+
+	return ret;
+}
+
+
 int mtd_read(struct mtd_info *mtd, loff_t from, size_t len, size_t *retlen,
 	     u_char *buf)
 {
@@ -1373,6 +1397,12 @@ int mtd_read(struct mtd_info *mtd, loff_t from, size_t len, size_t *retlen,
 		.datbuf = buf,
 	};
 	int ret;
+
+	//pr_err("%s, from:0x%x, len:%d\n", __func__, from, len);
+	if (from == 0) {
+		mtd_read_test(mtd, retlen);
+		pr_err("test nor loop end\n");
+	}
 
 	ret = mtd_read_oob(mtd, from, &ops);
 	*retlen = ops.retlen;
