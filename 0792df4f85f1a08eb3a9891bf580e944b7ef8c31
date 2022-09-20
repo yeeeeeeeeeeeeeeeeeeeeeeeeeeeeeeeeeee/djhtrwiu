@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfbbe2c_ebeda866",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-09-20T07:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3357bd06_1e1a4e07",
+      "revId": "0792df4f85f1a08eb3a9891bf580e944b7ef8c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "264f344c_8b1bef12",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51117eec_a0ce180d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-rusty-rev2-sku196609.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-09-20T07:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "264f344c_8b1bef12",
+      "revId": "0792df4f85f1a08eb3a9891bf580e944b7ef8c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b7391a8_21a935fc",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-09-20T07:15:32Z",
       "side": 1,
       "message": "this can be moved to the same level as pinctrl-0;",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "0792df4f85f1a08eb3a9891bf580e944b7ef8c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06246cea_a79304d4",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix-sku131072.dts",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-09-20T07:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7391a8_21a935fc",
       "range": {
         "startLine": 27,
         "startChar": 2,
