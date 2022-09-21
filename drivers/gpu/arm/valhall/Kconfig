@@ -25,7 +25,6 @@ menuconfig MALI_VALHALL
 	select GPU_TRACEPOINTS if ANDROID
 	select DMA_SHARED_BUFFER
 	select PM_DEVFREQ
-	select DEVFREQ_THERMAL
 	depends on !MALI_MIDGARD && MALI_MIDGARD!=m
 	depends on !MALI_BIFROST && MALI_BIFROST!=m
 	default n
