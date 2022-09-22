@@ -87,6 +87,10 @@ static int mtk_reset_update_set_clr(struct reset_controller_dev *rcdev,
 	struct mtk_clk_rst_data *data = to_mtk_clk_rst_data(rcdev);
 	unsigned int deassert_ofs = deassert ? 0x4 : 0;
 
+	pr_err("AAARex: ofs = 0x%x, bit = %d\n",
+	       data->desc->rst_bank_ofs[id / RST_NR_PER_BANK] + deassert_ofs,
+	       BIT(id % RST_NR_PER_BANK));
+
 	return regmap_write(data->regmap,
 			    data->desc->rst_bank_ofs[id / RST_NR_PER_BANK] +
 			    deassert_ofs,
