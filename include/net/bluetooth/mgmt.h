@@ -815,6 +815,20 @@ struct mgmt_cp_notify_sco_connection_change {
 } __packed;
 #define MGMT_NOTIFY_SCO_CONNECTION_CHANGE_SIZE	0xB
 
+#define MGMT_OP_GET_VS_OPCODE			0x0059
+#define MGMT_VS_OPCODE_MSFT			0x0001
+
+struct mgmt_cp_get_vs_opcode {
+	__u16	hci_id;
+	__u16	vendor_specification;
+} __packed;
+#define MGMT_GET_VS_OPCODE_SIZE			0x4
+
+struct mgmt_rp_get_vs_opcode {
+	__u16	hci_id;
+	__u16	opcode;
+} __packed;
+
 #define MGMT_EV_CMD_COMPLETE		0x0001
 struct mgmt_ev_cmd_complete {
 	__le16	opcode;

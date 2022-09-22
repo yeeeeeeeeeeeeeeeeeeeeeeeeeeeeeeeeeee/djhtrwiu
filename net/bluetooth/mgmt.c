@@ -7821,6 +7821,25 @@ static int get_adv_size_info(struct sock *sk, struct hci_dev *hdev,
 	return err;
 }
 
+static struct hci_dev *get_hdev(u16 hci_id)
+{
+	struct hci_dev *hdev = NULL;
+	struct hci_dev *d;
+
+	read_lock(&hci_dev_list_lock);
+
+	// find the corresponding hci device.
+	list_for_each_entry(d, &hci_dev_list, list) {
+		if (d->id == hci_id) {
+			hdev = d;
+			break;
+		}
+	}
+	read_unlock(&hci_dev_list_lock);
+
+	return hdev;
+}
+
 static int get_sco_codec_capabilities(struct sock *sk, struct hci_dev *hdev,
 				      void *data, u16 data_len)
 {
@@ -7830,22 +7849,11 @@ static int get_sco_codec_capabilities(struct sock *sk, struct hci_dev *hdev,
 	int err;
 	size_t total_size = sizeof(struct mgmt_rp_get_codec_capabilities);
 	bool wbs_supported = false;
-	struct hci_dev *d;
 	u8 *ptr;
 
-	// First find the corresponding hci device.
-	read_lock(&hci_dev_list_lock);
-
-	list_for_each_entry(d, &hci_dev_list, list) {
-		if (d->id == cp->hci_id) {
-			hdev = d;
-			break;
-		}
-	}
-	read_unlock(&hci_dev_list_lock);
-
+	hdev = get_hdev(cp->hci_id);
 	// Make sure we have a valid hdev.
-	if (!hdev || hdev->id != cp->hci_id)
+	if (!hdev)
 		return -EINVAL;
 
 	wbs_supported =
@@ -7919,21 +7927,10 @@ static int notify_sco_connection_change(struct sock *sk, struct hci_dev *hdev,
 
 	struct hci_conn *conn;
 	int notify;
-	struct hci_dev *d;
 
-	// First find the corresponding hci device.
-	read_lock(&hci_dev_list_lock);
-
-	list_for_each_entry(d, &hci_dev_list, list) {
-		if (d->id == cp->hci_id) {
-			hdev = d;
-			break;
-		}
-	}
-	read_unlock(&hci_dev_list_lock);
-
+	hdev = get_hdev(cp->hci_id);
 	// Make sure we have a valid hdev.
-	if (!hdev || hdev->id != cp->hci_id)
+	if (!hdev)
 		return -EINVAL;
 
 	/* We only need to notify the driver if it listens for it. */
@@ -7959,6 +7956,48 @@ static int notify_sco_connection_change(struct sock *sk, struct hci_dev *hdev,
 	}
 
 	return 0;
+}
+
+/* The user space provides the value of vendor_specification. For example,
+ * the user space wants to query what the opcode for MSFT extension is,
+ * It provides MGMT_VS_OPCODE_MSFT as vendor_specification. For now,
+ * the only possible value of vendor_specification is MGMT_VS_OPCODE_MSFT.
+ */
+static int get_vs_opcode(struct sock *sk, struct hci_dev *hdev, void *data,
+			 u16 data_len)
+{
+	struct mgmt_cp_get_vs_opcode *cp = data;
+	struct mgmt_rp_get_vs_opcode rp;
+	u16 hci_id;
+	u16 vendor_specification;
+	int err;
+
+	hci_id = __le16_to_cpu(cp->hci_id);
+	vendor_specification = __le16_to_cpu(cp->vendor_specification);
+
+	hdev = get_hdev(hci_id);
+	// Make sure we have a valid hdev.
+	if (!hdev) {
+		BT_INFO("Cannot find hdev 0x%4.4x", hci_id);
+		return mgmt_cmd_status(sk, hci_id, MGMT_OP_GET_VS_OPCODE,
+				       MGMT_STATUS_INVALID_INDEX);
+	}
+	rp.hci_id = hdev->id;
+
+	switch (vendor_specification) {
+	case MGMT_VS_OPCODE_MSFT:
+		hci_dev_lock(hdev);
+		rp.opcode = hdev->msft_opcode;
+		hci_dev_unlock(hdev);
+		break;
+	default:
+		rp.opcode = HCI_OP_NOP;
+	}
+
+	err = mgmt_cmd_complete(sk, MGMT_INDEX_NONE,
+				MGMT_OP_GET_VS_OPCODE,
+				MGMT_STATUS_SUCCESS, &rp, sizeof(rp));
+	return err;
 }
 
 static const struct hci_mgmt_handler mgmt_handlers[] = {
@@ -8086,13 +8125,23 @@ static const struct hci_mgmt_handler mgmt_handlers[] = {
 	{ add_adv_patterns_monitor_rssi,
 				   MGMT_ADD_ADV_PATTERNS_MONITOR_RSSI_SIZE,
 						HCI_MGMT_VAR_LEN },
+
+	/* CHROMIUM specific floss handlers start here.
+	 *
+	 * TODO: Let the mgmt handler opcodes for floss start from 0x100
+	 * to avoid collision with the upstream new ones.
+	 * [0x100] =
+	 */
 	{ get_sco_codec_capabilities, MGMT_GET_SCO_CODEC_CAPABILITIES_SIZE,
 						HCI_MGMT_NO_HDEV |
 						HCI_MGMT_UNTRUSTED |
 						HCI_MGMT_VAR_LEN },
 	{ notify_sco_connection_change, MGMT_NOTIFY_SCO_CONNECTION_CHANGE_SIZE,
 						HCI_MGMT_NO_HDEV |
-						HCI_MGMT_UNTRUSTED }
+						HCI_MGMT_UNTRUSTED },
+	{ get_vs_opcode,           MGMT_GET_VS_OPCODE_SIZE,
+						HCI_MGMT_NO_HDEV |
+						HCI_MGMT_UNTRUSTED },
 };
 
 void mgmt_index_added(struct hci_dev *hdev)
