@@ -2022,6 +2022,7 @@
 		    mdp3-wrot0 = <&mdp3_wrot0>;
 		    mdp3-wrot1 = <&mdp3_wrot1>;
 		    mdp3-mutex0 = <&mdp3_mutex0>;
+		    mdp3-smi = <&mmsys>;
 		};
 
 		mdp3_aal0: mdp3-aal@1b005000 {
@@ -2089,7 +2090,8 @@
 			reg = <0 0x1b00c000 0 0x1000>;
 			mediatek,gce-client-reg = <&gce SUBSYS_1B00XXXX 0xc000 0x1000>;
 			clocks = <&mdpsys CLK_MDP_TDSHP0>;
-			mediatek,gce-events = <CMDQ_EVENT_MDP_TDSHP0_SOF>;
+			mediatek,gce-events = <CMDQ_EVENT_MDP_TDSHP0_SOF>,
+					      <CMDQ_EVENT_MDP_TDSHP0_FRAME_DONE>;
 		};
 
 		mdp3_color0: mdp3-color@1b00e000 {

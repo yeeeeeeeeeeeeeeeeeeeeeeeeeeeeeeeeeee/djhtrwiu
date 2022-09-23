@@ -43,7 +43,6 @@ static void mdp_m2m_process_done(void *priv, int vb_state)
 {
 	struct mdp_m2m_ctx *ctx = priv;
 	struct vb2_v4l2_buffer *src_vbuf, *dst_vbuf;
-	pr_err("<-----%s\n", __func__);
 
 	src_vbuf = (struct vb2_v4l2_buffer *)
 			v4l2_m2m_src_buf_remove(ctx->m2m_ctx);
@@ -57,7 +56,6 @@ static void mdp_m2m_process_done(void *priv, int vb_state)
 	v4l2_m2m_buf_done(src_vbuf, vb_state);
 	v4l2_m2m_buf_done(dst_vbuf, vb_state);
 	v4l2_m2m_job_finish(ctx->mdp_dev->m2m_dev, ctx->m2m_ctx);
-	pr_err("<-----%s\n", __func__);
 }
 
 static void mdp_m2m_device_run(void *priv)
@@ -721,8 +719,7 @@ void mdp_m2m_device_unregister(struct mdp_dev *mdp)
 void mdp_m2m_job_finish(struct mdp_m2m_ctx *ctx)
 {
 	enum vb2_buffer_state vb_state = VB2_BUF_STATE_DONE;
-	pr_err("----->%s\n", __func__);
 
 	mdp_m2m_process_done(ctx, vb_state);
-	pr_err("<-----%s\n", __func__);
+
 }

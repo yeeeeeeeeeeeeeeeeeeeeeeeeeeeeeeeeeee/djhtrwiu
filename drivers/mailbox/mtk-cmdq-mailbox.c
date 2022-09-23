@@ -62,7 +62,7 @@
  * 1 cycle = 6.41ns
  * instruction time out 2^22*2*6.41ns = 53ms
  */
-#define CMDQ_INSTN_TIMEOUT_CYCLES	22
+#define CMDQ_INSTN_TIMEOUT_CYCLES	20
 
 struct cmdq_thread {
 	struct mbox_chan	*chan;
@@ -137,8 +137,8 @@ static void cmdq_init(struct cmdq *cmdq)
 {
 	int i;
 
-	if (cmdq->control_by_sw)
-		writel((0x7 << 16) + 0x7, cmdq->base + GCE_GCTL_VALUE);
+//	if (cmdq->control_by_sw)
+//		writel((0x7 << 16) + 0x7, cmdq->base + GCE_GCTL_VALUE);
 	writel(CMDQ_THR_ACTIVE_SLOT_CYCLES, cmdq->base + CMDQ_THR_SLOT_CYCLES);
 	for (i = 0; i <= CMDQ_MAX_EVENT; i++)
 		writel(i, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
@@ -209,6 +209,29 @@ static void cmdq_task_exec_done(struct cmdq_task *task, int sta)
 	list_del(&task->list_entry);
 }
 
+static void cmdq_dump_ins(struct cmdq_task *task,bool timeout,u32 pa_curr)
+{
+	u32 *ins;
+	struct cmdq *cmdq = task->cmdq;
+	u32 i, *tmp;
+	dma_addr_t pa_base;
+
+	tmp = (u32*)task->pkt->va_base;
+	pa_base = task->pkt->pa_base;
+
+	ins = (u32*)(task->pkt->va_base + (pa_curr - task->pkt->pa_base));
+
+	dev_err(cmdq->mbox.dev,"CURR [GCE]ins 0x%x%x",task->pkt->cmd_buf_size,
+		*(ins+1),*ins);
+
+	for(i = 0;i<task->pkt->cmd_buf_size/8;i++)
+	{
+		pr_err("[cmdq] 0x%d 0x%08x 0x%08x%08x",
+			i,(pa_base + i),*(tmp+1),*tmp);
+		tmp+=2;
+	}
+}
+
 static void cmdq_task_handle_error(struct cmdq_task *task)
 {
 	struct cmdq_thread *thread = task->thread;
@@ -263,6 +286,10 @@ static void cmdq_thread_irq_handler(struct cmdq *cmdq,
 			cmdq_task_exec_done(task, 0);
 			kfree(task);
 		} else if (err) {
+			dev_err(cmdq->mbox.dev,"pa_base %d task_end_pa 0x%x\n",
+				(curr_pa - task->pa_base)/8,curr_pa,task_end_pa);
+			cmdq_dump_ins(task, false, curr_pa);
+
 			cmdq_task_exec_done(task, -ENOEXEC);
 			cmdq_task_handle_error(curr_task);
 			kfree(task);
@@ -316,10 +343,10 @@ static int cmdq_suspend(struct device *dev)
 
 	if (task_running)
 		dev_warn(dev, "exist running task(s) in suspend\n");
-
+/*
 	if (cmdq->control_by_sw)
 		writel(0x0, cmdq->base + GCE_GCTL_VALUE);
-
+*/
 	clk_bulk_disable_unprepare(cmdq->gce_num, cmdq->clocks);
 
 	return 0;
@@ -331,20 +358,20 @@ static int cmdq_resume(struct device *dev)
 
 	WARN_ON(clk_bulk_prepare_enable(cmdq->gce_num, cmdq->clocks));
 	cmdq->suspended = false;
-
+/*
 	if (cmdq->control_by_sw)
 		writel((0x7 << 16) + 0x7, cmdq->base + GCE_GCTL_VALUE);
-
+*/
 	return 0;
 }
 
 static int cmdq_remove(struct platform_device *pdev)
 {
 	struct cmdq *cmdq = platform_get_drvdata(pdev);
-
+/*
 	if (cmdq->control_by_sw)
 		writel(0x7, cmdq->base + GCE_GCTL_VALUE);
-
+*/
 	clk_bulk_disable_unprepare(cmdq->gce_num, cmdq->clocks);
 	return 0;
 }

@@ -340,10 +340,10 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 {
 	struct mdp_dev *mdp = dev_get_drvdata(dev);
 	int ret;
-	pr_err("---->%s\n", __func__);
+	pr_err("---->%s mdp->job_count %d\n", __func__,atomic_read(&mdp->job_count));
 
 	atomic_set(&mdp->suspended, 1);
-
+	mdp->frame_count = 0;
 	if (atomic_read(&mdp->job_count)) {
 		ret = wait_event_timeout(mdp->callback_wq,
 					 !atomic_read(&mdp->job_count),

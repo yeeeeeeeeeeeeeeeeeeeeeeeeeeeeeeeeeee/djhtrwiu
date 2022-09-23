@@ -84,6 +84,7 @@ struct mdp_dev {
 	struct mutex				m2m_lock;
 	atomic_t				suspended;
 	atomic_t				job_count;
+	u32 frame_count;
 };
 
 int mdp_vpu_get_locked(struct mdp_dev *mdp);

@@ -32,6 +32,7 @@ struct mdp_module_base_va {
 	void __iomem *MDP_WDMA;
 	void __iomem *SMI_LARB0;
 	void __iomem *MDP_MUTEX;
+	void __iomem *MDP_SMI;
 };
 struct RegDef {
 	int offset;
@@ -55,23 +56,31 @@ static struct mdp_debug_context g_mdp_debug;
 #define MDP_WROT0_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WROT0
 #define MDP_WDMA_BASE		g_mdp_debug.mdp_mod_base_va.MDP_WDMA
 #define MDP_MUTEX_BASE		g_mdp_debug.mdp_mod_base_va.MDP_MUTEX
+#define MDP_SMI_BASE		g_mdp_debug.mdp_mod_base_va.MDP_SMI
 
 #define MDP_REG_GET32(addr)	(readl((void *)addr) & 0xffffffff)
 #define MDP_REG_SET32(addr, val)	writel(val, addr)
 static const char *mdp_get_rsz_state(const uint32_t state);
 
-static void mdp_dump_reg(void __iomem *reg_va, u32 len, u32 offset)
+static void mdp_dump_reg(void __iomem *reg_va, u32 len, u32 offset,u32 val)
 {
 	u32 i = 0;
-
+//return;
 	for (i = 0; i < len; i += 0x10) {
-		pr_info("0x%08lX | 0x%08X 0x%08X 0x%08X 0x%08X\n",
-		    i + offset,
+		pr_info("0x%08X | 0x%08X 0x%08X 0x%08X 0x%08X\n",
+		    val + i + offset,
 		    readl(reg_va + offset + i),
 		    readl(reg_va + offset + i + 0x4),
 		    readl(reg_va + offset + i + 0x8),
 		    readl(reg_va + offset + i + 0xc));
 	}
+}
+
+
+void mdp_smi_reset(u32 offset,u32 val)
+{
+	MDP_REG_SET32(g_mdp_debug.mdp_mod_base_va.MDP_SMI + offset, val);
+
 }
 
 struct mdp_func_struct *mdp_get_func(void)
@@ -117,7 +126,7 @@ static void mdp_init_module_base_VA(void)
 	mod_base_va->MDP_COLOR = mdp_alloc_reference_VA_by_name("mdp3-color0");
 	mod_base_va->MDP_AAL = mdp_alloc_reference_VA_by_name("mdp3-aal0");
 	mod_base_va->MDP_CCORR = mdp_alloc_reference_VA_by_name("mdp3-ccorr0");
-	
+	mod_base_va->MDP_SMI = mdp_alloc_reference_VA_by_name("mdp3-smi");
 	mod_base_va->MDP_MUTEX = mdp_alloc_reference_VA_by_name("mdp3-mutex0");
 	mod_base_va->SMI_LARB0 =
 		mdp_alloc_reference_VA_by_name("mediatek,larb");
@@ -227,7 +236,7 @@ static void mdp_dump_mutex_common(void __iomem *base, const char *label)
 	pr_err("MUTEX MOD0: 0x%08x\n",
 		value[0]);
 
-	mdp_dump_reg(base, 0x100, 0x0);
+	mdp_dump_reg(base, 0x100, 0x0, 0x1b001000);
 }
 
 static void mdp_dump_tdshp_common(void __iomem *base, const char *label)
@@ -321,7 +330,7 @@ static void mdp_dump_mmsys_config(void)
 		pr_err("%s: 0x%08x\n", configRegisters[i].name, value);
 	}
 
-	mdp_dump_reg(MMSYS_CONFIG_BASE, 0x100, 0xf00);
+	mdp_dump_reg(MMSYS_CONFIG_BASE, 0x100, 0xf00, 0x1b00c000);
 }
 static const char *mdp_get_rdma_state(uint32_t state)
 {
@@ -451,10 +460,10 @@ static void mdp_dump_rdma_common(void __iomem *base, const char *label)
 		value[15] & 0xFFF, (value[15] >> 16) & 0xFFF);
 	pr_err("RDMA grep:%d => suggest to ask SMI help:%d\n", grep, grep);
 
-	mdp_dump_reg(base, 0x200, 0x0);
-	mdp_dump_reg(base, 0x10, 0x2a0);
-	mdp_dump_reg(base, 0x100, 0x400);
-	mdp_dump_reg(base, 0x100, 0xf00);
+	mdp_dump_reg(base, 0x200, 0x0, 0x1b003000);
+	mdp_dump_reg(base, 0x10, 0x2a0, 0x1b003000);
+	mdp_dump_reg(base, 0x100, 0x400, 0x1b003000);
+	mdp_dump_reg(base, 0x100, 0xf00, 0x1b003000);
 }
 static void mdp_dump_rot_common(void __iomem *base, const char *label)
 {
@@ -597,8 +606,8 @@ static void mdp_dump_rot_common(void __iomem *base, const char *label)
 	pr_err("VIDO_SOFT_RST: 0x%08x, VIDO_SOFT_RST_STAT: 0x%08x\n",
 		value[45], value[46]);
 
-	mdp_dump_reg(base, 0x100, 0x0);
-	mdp_dump_reg(base, 0x100, 0xf00);
+	mdp_dump_reg(base, 0x100, 0x0, 0x1b00a000);
+	mdp_dump_reg(base, 0x100, 0xf00, 0x1b00a000);
 }
 static void mdp_dump_color_common(void __iomem *base, const char *label)
 {
@@ -754,7 +763,7 @@ static void mdp_dump_rsz(void __iomem *base, const char *label)
 		request[3], request[2], request[1], request[0],
 		mdp_get_rsz_state(state));
 
-	mdp_dump_reg(base, 0x100, 0x0);
+	mdp_dump_reg(base, 0x100, 0x0, 0x1b008000);
 }
 static void mdp_dump_tdshp(void __iomem *base, const char *label)
 {
@@ -786,7 +795,7 @@ static void mdp_dump_tdshp(void __iomem *base, const char *label)
 	pr_err("TDSHP OUTPUT_OFFSET: 0x%08x, BLANK_WIDTH: 0x%08x\n",
 		value[7], value[9]);
 
-	mdp_dump_reg(base, 0x400, 0x0);
+	mdp_dump_reg(base, 0x400, 0x0, 0x1b00c000);
 }
 static void mdp_dump_aal(void __iomem *base, const char *label)
 {
