@@ -415,8 +415,12 @@ static int thermal_genl_cmd_tz_get_trip(struct param *p)
 
 	mutex_lock(&tz->lock);
 
-	for (i = 0; i < tz->trips; i++) {
+	if (!tz->ops) {
+		mutex_unlock(&tz->lock);
+		return -EINVAL;
+	}
 
+	for (i = 0; i < tz->trips; i++) {
 		enum thermal_trip_type type;
 		int temp, hyst = 0;
 

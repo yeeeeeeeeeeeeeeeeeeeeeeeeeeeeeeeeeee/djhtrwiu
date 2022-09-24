@@ -161,16 +161,15 @@ trip_point_temp_store(struct device *dev, struct device_attribute *attr,
 	}
 
 	ret = tz->ops->get_trip_type(tz, trip, &type);
-unlock:
-	mutex_unlock(&tz->lock);
 	if (ret)
-		return ret;
+		goto unlock;
 
 	thermal_notify_tz_trip_change(tz->id, trip, type, temperature, hyst);
+	__thermal_zone_device_update(tz, THERMAL_EVENT_UNSPECIFIED);
 
-	thermal_zone_device_update(tz, THERMAL_EVENT_UNSPECIFIED);
-
-	return count;
+unlock:
+	mutex_unlock(&tz->lock);
+	return ret ? ret : count;
 }
 
 static ssize_t
@@ -238,11 +237,10 @@ trip_point_hyst_store(struct device *dev, struct device_attribute *attr,
 	 * take care of this.
 	 */
 	ret = tz->ops->set_trip_hyst(tz, trip, temperature);
-unlock:
-	mutex_unlock(&tz->lock);
 	if (!ret)
 		thermal_zone_set_trips(tz);
-
+unlock:
+	mutex_unlock(&tz->lock);
 	return ret ? ret : count;
 }
 
@@ -332,11 +330,11 @@ emul_temp_store(struct device *dev, struct device_attribute *attr,
 		ret = tz->ops->set_emul_temp(tz, temperature);
 	}
 
+	if (!ret)
+		__thermal_zone_device_update(tz, THERMAL_EVENT_UNSPECIFIED);
+
 unlock:
 	mutex_unlock(&tz->lock);
-	if (!ret)
-		thermal_zone_device_update(tz, THERMAL_EVENT_UNSPECIFIED);
-
 	return ret ? ret : count;
 }
 static DEVICE_ATTR_WO(emul_temp);
