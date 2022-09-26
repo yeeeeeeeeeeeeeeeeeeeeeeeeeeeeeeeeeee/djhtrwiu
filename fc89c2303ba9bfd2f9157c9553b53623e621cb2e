@@ -33,6 +33,24 @@
       "message": "It is just normalization. I was working on another patch that enables a config,and when I saw the result of the normalization there were configs that I did not touch. So I tried running olddefconfig without any change, and this is the result.",
       "revId": "fc89c2303ba9bfd2f9157c9553b53623e621cb2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b769674_d07dd28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2022-09-26T21:33:31Z",
+      "side": 1,
+      "message": "I guess I could bisect to figure out when we added this... But do we really care?",
+      "parentUuid": "8e5211bb_682eff53",
+      "revId": "fc89c2303ba9bfd2f9157c9553b53623e621cb2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
