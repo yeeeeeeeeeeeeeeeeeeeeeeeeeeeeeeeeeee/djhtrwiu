@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998bd9f9_5fc7713c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-09-27T17:55:42Z",
+      "side": 1,
+      "message": "Please add a Buganizer/partner issue.",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "5eb7d20728d80664aa2d4dffc45894d6a5cd8d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb48e943_672cac85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-09-27T17:55:42Z",
+      "side": 1,
+      "message": "This needs some form of upstream review or Ack from the maintainers.\n\nI see there is feedback from GregKH and Heikki so please address those concerns and re-upload it, before we accept this (note: we strongly prefer patches which have been applied to maintainer git branches).\n\nAlso, please ensure you use fromupstream.py [1] for creating these patches (that ensures the right format).\n\n[1] https://source.chromium.org/chromium/chromiumos/platform/dev-util/+/main:contrib/fromupstream.py",
+      "revId": "5eb7d20728d80664aa2d4dffc45894d6a5cd8d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
