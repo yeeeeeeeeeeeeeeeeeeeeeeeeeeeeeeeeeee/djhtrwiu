@@ -335,6 +335,7 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 {
 	struct mdp_dev *mdp = dev_get_drvdata(dev);
 	int ret;
+	pr_err("[XD]--->%s",__func__);
 
 	atomic_set(&mdp->suspended, 1);
 
@@ -349,6 +350,7 @@ static int __maybe_unused mdp_suspend(struct device *dev)
 			return -EBUSY;
 		}
 	}
+	pr_err("[XD]<---%s",__func__);
 
 	return 0;
 }
@@ -357,7 +359,11 @@ static int __maybe_unused mdp_resume(struct device *dev)
 {
 	struct mdp_dev *mdp = dev_get_drvdata(dev);
 
+	pr_err("[XD]--->%s",__func__);
+
 	atomic_set(&mdp->suspended, 0);
+
+	pr_err("[XD]<---%s",__func__);
 
 	return 0;
 }

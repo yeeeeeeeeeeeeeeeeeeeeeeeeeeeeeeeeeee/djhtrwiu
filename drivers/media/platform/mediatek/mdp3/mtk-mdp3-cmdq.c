@@ -107,9 +107,11 @@ static int mdp_path_subfrm_run(const struct mdp_path *path,
 		event = ctx->comp->gce_event[MDP_GCE_EVENT_SOF];
 		if (event != MDP_GCE_NO_EVENT)
 			MM_REG_CLEAR(cmd, event);
+
 		event = ctx->comp->gce_event[MDP_GCE_EVENT_EOF];
 		if (event != MDP_GCE_NO_EVENT)
 			MM_REG_CLEAR(cmd, event);
+
 	}
 
 	/* Enable the mutex */

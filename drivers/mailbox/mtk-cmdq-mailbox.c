@@ -23,6 +23,10 @@
 
 #define CMDQ_CURR_IRQ_STATUS		0x10
 #define CMDQ_SYNC_TOKEN_UPDATE		0x68
+#define CMDQ_SYNC_TOKEN_ID		0x60
+#define CMDQ_SYNC_TOKEN_VAL		0x64
+
+
 #define CMDQ_THR_SLOT_CYCLES		0x30
 #define CMDQ_THR_BASE			0x100
 #define CMDQ_THR_SIZE			0x80
@@ -93,6 +97,7 @@ struct cmdq {
 	u32			gce_num;
 	atomic_t		usage;
 	spinlock_t		lock;
+	u32 count;
 };
 
 struct gce_plat {
@@ -101,6 +106,25 @@ struct gce_plat {
 	bool control_by_sw;
 	u32 gce_num;
 };
+
+static u32 cmdq_get_event(struct cmdq  *cmdq, u16 event_id)
+{
+	writel(0x3FF & event_id, cmdq->base
+		 + CMDQ_SYNC_TOKEN_ID);
+	return readl(cmdq->base + CMDQ_SYNC_TOKEN_VAL);
+
+}
+
+
+static void read_event(struct cmdq *cmdq,u32 count)
+{
+	pr_err("[CMDQ] read_event cmdq_get_event rdma %d line %d\n",
+		cmdq_get_event(cmdq,303),count);
+	
+	pr_err("[CMDQ] read_event cmdq_get_event wrot %d line %d\n",
+		cmdq_get_event(cmdq,291),count);
+
+}
 
 static s32 cmdq_clk_enable(struct cmdq *cmdq)
 {
@@ -135,8 +159,10 @@ static void cmdq_clk_disable(struct cmdq *cmdq)
 		dev_err(cmdq->mbox.dev, "ref count %d suspend %d\n",
 			usage, cmdq->suspended);
 	} else if (usage == 0) {
+		read_event(cmdq,__LINE__);
 		if (cmdq->control_by_sw)
 			writel(0x7, cmdq->base + GCE_GCTL_VALUE);
+		read_event(cmdq,__LINE__);
 	}
 
 	clk_bulk_disable(cmdq->gce_num, cmdq->clocks);
@@ -344,6 +370,7 @@ static irqreturn_t cmdq_irq_handler(int irq, void *dev)
 	return IRQ_HANDLED;
 }
 
+
 static int cmdq_suspend(struct device *dev)
 {
 	struct cmdq *cmdq = dev_get_drvdata(dev);
@@ -351,8 +378,10 @@ static int cmdq_suspend(struct device *dev)
 	int i;
 	bool task_running = false;
 
+	pr_err("[XD]--->%s",__func__);
 	cmdq->suspended = true;
-
+	//cmdq->count++;
+	cmdq->count = 0;
 	for (i = 0; i < cmdq->thread_nr; i++) {
 		thread = &cmdq->thread[i];
 		if (!list_empty(&thread->task_busy_list)) {
@@ -361,10 +390,25 @@ static int cmdq_suspend(struct device *dev)
 		}
 	}
 
+			pr_err("[CMDQ] cmdq_suspend cmdq_get_event rdma %d\n",
+			cmdq_get_event(cmdq,303));
+		
+		pr_err("[CMDQ]  cmdq_suspend cmdq_get_event wrot %d\n",
+			cmdq_get_event(cmdq,291));
+/*
+	writel(303, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+	pr_err("[CMDQ] suspend2 cmdq_get_event rdma %d\n",
+		readl(cmdq->base + CMDQ_SYNC_TOKEN_UPDATE));
+
+	writel(291, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+	pr_err("[CMDQ] suspend2 cmdq_get_event wrot %d\n",
+		readl(cmdq->base + CMDQ_SYNC_TOKEN_UPDATE));
+*/
 	if (task_running)
 		dev_warn(dev, "exist running task(s) in suspend\n");
 
 	clk_bulk_unprepare(cmdq->gce_num, cmdq->clocks);
+	pr_err("[XD]<---%s",__func__);
 
 	return 0;
 }
@@ -372,9 +416,27 @@ static int cmdq_suspend(struct device *dev)
 static int cmdq_resume(struct device *dev)
 {
 	struct cmdq *cmdq = dev_get_drvdata(dev);
+	pr_err("[XD]--->%s",__func__);
 
 	WARN_ON(clk_bulk_prepare(cmdq->gce_num, cmdq->clocks));
 	cmdq->suspended = false;
+/*
+	writel(303, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+	pr_err("[CMDQ] resume2 cmdq_get_event rdma %d\n",
+		readl(cmdq->base + CMDQ_SYNC_TOKEN_UPDATE));
+
+	writel(291, cmdq->base + CMDQ_SYNC_TOKEN_UPDATE);
+	pr_err("[CMDQ] resume2 cmdq_get_event wrot %d\n",
+		readl(cmdq->base + CMDQ_SYNC_TOKEN_UPDATE));
+*/
+		pr_err("[CMDQ] cmdq_resume cmdq_get_event rdma %d\n",
+		cmdq_get_event(cmdq,303));
+	
+	pr_err("[CMDQ] cmdq_resume cmdq_get_event wrot %d\n",
+		cmdq_get_event(cmdq,291));
+
+	pr_err("[XD]<---%s",__func__);
+
 	return 0;
 }
 
@@ -393,6 +455,7 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	struct cmdq *cmdq = dev_get_drvdata(chan->mbox->dev);
 	struct cmdq_task *task;
 	unsigned long curr_pa, end_pa;
+	u32 thread_id = 0;
 
 	/* Client should not flush new tasks if suspended. */
 	WARN_ON(cmdq->suspended);
@@ -407,8 +470,24 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 	task->thread = thread;
 	task->pkt = pkt;
 
+	
+	thread_id = (task->thread->base - cmdq->base - CMDQ_THR_BASE)/
+			CMDQ_THR_SIZE;
+
 	if (list_empty(&thread->task_busy_list)) {
 		WARN_ON(cmdq_clk_enable(cmdq) < 0);
+
+
+		if (1)
+			{
+			if (cmdq->count++ == 1) {
+		pr_err("[CMDQ] cmdq_mbox_send_data cmdq_get_event rdma %d\n",
+			cmdq_get_event(cmdq,303));
+		
+		pr_err("[CMDQ]  cmdq_mbox_send_data cmdq_get_event wrot %d\n",
+			cmdq_get_event(cmdq,291));
+				}
+		}
 		/*
 		 * The thread reset will clear thread related register to 0,
 		 * including pc, end, priority, irq, suspend and enable. Thus
@@ -427,6 +506,16 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		writel(CMDQ_THR_IRQ_EN, thread->base + CMDQ_THR_IRQ_ENABLE);
 		writel(CMDQ_THR_ENABLED, thread->base + CMDQ_THR_ENABLE_TASK);
 	} else {
+			if (1)
+			{
+			if (cmdq->count++ == 1) {
+		pr_err("[CMDQ] cmdq_mbox_send_data2 cmdq_get_event rdma %d\n",
+			cmdq_get_event(cmdq,303));
+		
+		pr_err("[CMDQ]  cmdq_mbox_send_data2 cmdq_get_event wrot %d\n",
+			cmdq_get_event(cmdq,291));
+				}
+		}
 		WARN_ON(cmdq_thread_suspend(cmdq, thread) < 0);
 		curr_pa = readl(thread->base + CMDQ_THR_CURR_ADDR) <<
 			cmdq->shift_pa;
@@ -446,6 +535,18 @@ static int cmdq_mbox_send_data(struct mbox_chan *chan, void *data)
 		       thread->base + CMDQ_THR_END_ADDR);
 		cmdq_thread_resume(thread);
 	}
+
+		if (thread_id == 20)
+		{
+		if (cmdq->count++ == 1) {
+	pr_err("[CMDQ] cmdq_mbox_send_data2 cmdq_get_event rdma %d\n",
+		cmdq_get_event(cmdq,303));
+	
+	pr_err("[CMDQ]	cmdq_mbox_send_data2 cmdq_get_event wrot %d\n",
+		cmdq_get_event(cmdq,291));
+			}
+	}
+
 	list_move_tail(&task->list_entry, &thread->task_busy_list);
 
 	return 0;
@@ -581,7 +682,7 @@ static int cmdq_probe(struct platform_device *pdev)
 	cmdq = devm_kzalloc(dev, sizeof(*cmdq), GFP_KERNEL);
 	if (!cmdq)
 		return -ENOMEM;
-
+	cmdq->count = 0;
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
 	cmdq->base = devm_ioremap_resource(dev, res);
 	if (IS_ERR(cmdq->base))
