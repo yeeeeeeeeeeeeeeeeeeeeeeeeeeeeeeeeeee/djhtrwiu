@@ -209,6 +209,15 @@ static int mdp_path_config(struct mdp_dev *mdp, struct mdp_cmdq_cmd *cmd,
 	const struct img_config *config = path->config;
 	struct mdp_comp_ctx *ctx;
 	int index, count, ret;
+	s32 event;
+
+	/* Init EOF event for each components to avoid uninitialized variables in SRAM*/
+	for (index = 0; index < config->num_components; index++) {
+		ctx = &path->comps[index];
+		event = ctx->comp->gce_event[MDP_GCE_EVENT_EOF];
+		if (event != MDP_GCE_NO_EVENT)
+			MM_REG_CLEAR(cmd, event);
+	}
 
 	/* Config path frame */
 	/* Reset components */
