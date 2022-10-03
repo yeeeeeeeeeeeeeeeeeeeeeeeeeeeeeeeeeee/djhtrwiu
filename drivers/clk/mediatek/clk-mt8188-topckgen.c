@@ -66,13 +66,13 @@ static const struct mtk_fixed_factor top_divs[] = {
 	FACTOR(CLK_TOP_UNIVPLL_192M_D16, "univpll_192m_d16", "univpll_192m", 1, 16),
 	FACTOR(CLK_TOP_UNIVPLL_192M_D32, "univpll_192m_d32", "univpll_192m", 1, 32),
 	FACTOR(CLK_TOP_IMGPLL, "imgpll_ck", "imgpll", 1, 1),
-	FACTOR(CLK_TOP_APLL1_D3, "apll1_d3", "apll1_ck", 1, 3),
-	FACTOR(CLK_TOP_APLL1_D4, "apll1_d4", "apll1_ck", 1, 4),
-	FACTOR(CLK_TOP_APLL2_D3, "apll2_d3", "apll2_ck", 1, 3),
-	FACTOR(CLK_TOP_APLL2_D4, "apll2_d4", "apll2_ck", 1, 4),
-	FACTOR(CLK_TOP_APLL3_D4, "apll3_d4", "apll3_ck", 1, 4),
-	FACTOR(CLK_TOP_APLL4_D4, "apll4_d4", "apll4_ck", 1, 4),
-	FACTOR(CLK_TOP_APLL5_D4, "apll5_d4", "apll5_ck", 1, 4),
+	FACTOR(CLK_TOP_APLL1_D3, "apll1_d3", "apll1", 1, 3),
+	FACTOR(CLK_TOP_APLL1_D4, "apll1_d4", "apll1", 1, 4),
+	FACTOR(CLK_TOP_APLL2_D3, "apll2_d3", "apll2", 1, 3),
+	FACTOR(CLK_TOP_APLL2_D4, "apll2_d4", "apll2", 1, 4),
+	FACTOR(CLK_TOP_APLL3_D4, "apll3_d4", "apll3", 1, 4),
+	FACTOR(CLK_TOP_APLL4_D4, "apll4_d4", "apll4", 1, 4),
+	FACTOR(CLK_TOP_APLL5_D4, "apll5_d4", "apll5", 1, 4),
 	FACTOR(CLK_TOP_MMPLL, "mmpll_ck", "mmpll", 1, 1),
 	FACTOR(CLK_TOP_MMPLL_D4, "mmpll_d4", "mmpll_ck", 1, 4),
 	FACTOR(CLK_TOP_MMPLL_D4_D2, "mmpll_d4_d2", "mmpll_d4", 1, 2),
@@ -454,8 +454,8 @@ static const char * const aud_intbus_parents[] = {
 static const char * const audio_h_parents[] = {
 	"clk26m",
 	"univpll_d7",
-	"apll1_ck",
-	"apll2_ck"
+	"apll1",
+	"apll2"
 };
 
 static const char * const pwrap_ulposc_parents[] = {
@@ -847,56 +847,56 @@ static const char * const apll5_parents[] = {
 
 static const char * const i2so1_parents[] = {
 	"clk26m",
-	"apll1_ck",
-	"apll2_ck",
-	"apll3_ck",
-	"apll4_ck",
-	"apll5_ck"
+	"apll1",
+	"apll2",
+	"apll3",
+	"apll4",
+	"apll5"
 };
 
 static const char * const i2so2_parents[] = {
 	"clk26m",
-	"apll1_ck",
-	"apll2_ck",
-	"apll3_ck",
-	"apll4_ck",
-	"apll5_ck"
+	"apll1",
+	"apll2",
+	"apll3",
+	"apll4",
+	"apll5"
 };
 
 static const char * const i2si1_parents[] = {
 	"clk26m",
-	"apll1_ck",
-	"apll2_ck",
-	"apll3_ck",
-	"apll4_ck",
-	"apll5_ck"
+	"apll1",
+	"apll2",
+	"apll3",
+	"apll4",
+	"apll5"
 };
 
 static const char * const i2si2_parents[] = {
 	"clk26m",
-	"apll1_ck",
-	"apll2_ck",
-	"apll3_ck",
-	"apll4_ck",
-	"apll5_ck"
+	"apll1",
+	"apll2",
+	"apll3",
+	"apll4",
+	"apll5"
 };
 
 static const char * const dptx_parents[] = {
 	"clk26m",
-	"apll1_ck",
-	"apll2_ck",
-	"apll3_ck",
-	"apll4_ck",
-	"apll5_ck"
+	"apll1",
+	"apll2",
+	"apll3",
+	"apll4",
+	"apll5"
 };
 
 static const char * const aud_iec_parents[] = {
 	"clk26m",
-	"apll1_ck",
-	"apll2_ck",
-	"apll3_ck",
-	"apll4_ck",
-	"apll5_ck"
+	"apll1",
+	"apll2",
+	"apll3",
+	"apll4",
+	"apll5"
 };
 
 static const char * const a1sys_hp_parents[] = {
