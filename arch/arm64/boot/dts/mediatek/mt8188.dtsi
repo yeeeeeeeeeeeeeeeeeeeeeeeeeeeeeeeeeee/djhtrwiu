@@ -854,8 +854,9 @@
 						audio@MT8188_POWER_DOMAIN_AUDIO {
 							reg = <MT8188_POWER_DOMAIN_AUDIO>;
 							clocks = <&topckgen CLK_TOP_A1SYS_HP>,
-								 <&topckgen CLK_TOP_AUD_INTBUS>;
-							clock-names = "audio0", "audio1";
+								 <&topckgen CLK_TOP_AUD_INTBUS>,
+								 <&adsp_audio26m CLK_AUDIODSP_AUDIO26M>;
+							clock-names = "audio0", "audio1", "audio2";
 							mediatek,infracfg = <&infracfg_ao>;
 							#power-domain-cells = <0>;
 						};
@@ -959,6 +960,12 @@
 			      <0 0x10720000 0 0xe0000>;
 			reg-names = "sram", "cfg";
 			interrupts = <GIC_SPI 462 IRQ_TYPE_LEVEL_HIGH 0>;
+		};
+
+		adsp_audio26m: clock-controller@10b91100 {
+			compatible = "mediatek,mt8188-adsp_audio26m";
+			reg = <0 0x10b91100 0 0x100>;
+			#clock-cells = <1>;
 		};
 
 		uart0: serial@11001100 {
