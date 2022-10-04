@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a194a827_a46a70d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2022-10-04T19:44:39Z",
+      "side": 1,
+      "message": "Verified on two different Celeron SKUs (b/244647858#comment32, b/244647858#comment33).",
+      "revId": "704a01a7ba552282f4a999baceb9fac28b59ab7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
