@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dab165df_3f500513",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-04T17:20:11Z",
+      "side": 1,
+      "message": "Good point, thanks",
+      "parentUuid": "c8c6a24f_e6237f4b",
+      "revId": "393540c4d54d31374f6265dfa09fbb58e7e78eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3252e043_2bdc6318",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-10-04T16:03:39Z",
       "side": 1,
       "message": "Can\u0027t access this bug. Can you add champs there and confirm it\u0027s correct?",
+      "revId": "393540c4d54d31374f6265dfa09fbb58e7e78eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359795c4_fa845c68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2022-10-04T17:20:11Z",
+      "side": 1,
+      "message": "Confirmed. Champs added.",
+      "parentUuid": "3252e043_2bdc6318",
       "revId": "393540c4d54d31374f6265dfa09fbb58e7e78eff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
