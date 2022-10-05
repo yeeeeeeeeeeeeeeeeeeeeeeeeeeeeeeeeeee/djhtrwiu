@@ -46,6 +46,30 @@
       },
       "revId": "e959b72bb63dc29ed2988599de3e937096b14da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3907a117_1a16432b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2022-10-05T03:52:47Z",
+      "side": 1,
+      "message": "Mine is a generic comment. Generally within wifi, we tend to perf sanity test for upstream patches rather than just build success. Specifically for this patch, it looks safe enough to be merged.",
+      "parentUuid": "2b19edc2_debde62c",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "e959b72bb63dc29ed2988599de3e937096b14da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
