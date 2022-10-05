@@ -22,6 +22,30 @@
       },
       "revId": "e959b72bb63dc29ed2988599de3e937096b14da9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b19edc2_debde62c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-10-05T00:49:56Z",
+      "side": 1,
+      "message": "This change is upstream. The change seems non-controversial to me. Upstream did not report any problems. I am not sure what additional feedback (other than passing CQ) you would expect to get.\n\nNote that the patch will be applied to chromeos-5.15 with the merge of v5.15.72. If you think it is problematic, please explain so we can raise the problem with the upstream community. This is important since Reven does enable the mentioned driver.",
+      "parentUuid": "1d3f150e_ef024b5a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 21
+      },
+      "revId": "e959b72bb63dc29ed2988599de3e937096b14da9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
