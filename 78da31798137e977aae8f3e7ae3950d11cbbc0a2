@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec94528_7a5274cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-10-05T15:53:54Z",
+      "side": 1,
+      "message": "Sure. I guess this is just step #1? We probably also want to transition other non-qualcomm platforms? ...and then we probably want to delete the downstream driver?\n\n+Sam and Victor to CC since they touched the downstream driver recently. See \u003chttps://crrev.com/c/3650154\u003e",
+      "revId": "78da31798137e977aae8f3e7ae3950d11cbbc0a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
