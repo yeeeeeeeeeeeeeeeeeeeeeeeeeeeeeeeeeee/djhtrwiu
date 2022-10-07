@@ -4,6 +4,7 @@
  * Author: Jie Qiu <jie.qiu@mediatek.com>
  */
 
+#include <drm/display/drm_hdcp_helper.h>
 #include <linux/clk.h>
 #include <linux/component.h>
 #include <linux/interrupt.h>
@@ -809,6 +810,13 @@ static int mtk_dpi_bind(struct device *dev, struct device *master, void *data)
 		ret = PTR_ERR(dpi->connector);
 		goto err_cleanup;
 	}
+
+	ret = drm_connector_attach_content_protection_property(dpi->connector, true);
+	if (ret) {
+		dev_err(dev, "attach content protection: %d\n", ret);
+		return ret;
+	}
+
 	drm_connector_attach_encoder(dpi->connector, &dpi->encoder);
 
 	return 0;
