@@ -341,9 +341,9 @@ enum link_train_status {
 };
 
 enum hdcp_state {
-	HDCP_AUTH_IDLE,
-	HDCP_AUTH_GOING,
-	HDCP_AUTH_DONE,
+	HDCP_AUTH_IDLE = DRM_MODE_CONTENT_PROTECTION_UNDESIRED,
+	HDCP_AUTH_GOING = DRM_MODE_CONTENT_PROTECTION_DESIRED,
+	HDCP_AUTH_DONE = DRM_MODE_CONTENT_PROTECTION_ENABLED,
 };
 
 struct it6505_platform_data {
@@ -430,6 +430,7 @@ struct it6505 {
 	struct extcon_dev *extcon;
 	struct work_struct extcon_wq;
 	int extcon_state;
+	struct drm_connector *connector;
 	enum drm_connector_status connector_status;
 	enum link_train_status link_state;
 	struct work_struct link_works;
@@ -1857,10 +1858,17 @@ static bool it6505_get_video_status(struct it6505 *it6505)
 
 static void it6505_reset_hdcp(struct it6505 *it6505)
 {
+	struct drm_device *drm_dev = it6505->connector->dev;
+
 	it6505->hdcp_status = HDCP_AUTH_IDLE;
 	/* Disable CP_Desired */
 	it6505_set_bits(it6505, REG_HDCP_CTRL1, HDCP_CP_ENABLE, 0x00);
 	it6505_set_bits(it6505, REG_RESET_CTRL, HDCP_RESET, HDCP_RESET);
+
+	drm_modeset_lock(&drm_dev->mode_config.connection_mutex, NULL);
+	drm_hdcp_update_content_protection(it6505->connector,
+					   it6505->hdcp_status);
+	drm_modeset_unlock(&drm_dev->mode_config.connection_mutex);
 }
 
 static void it6505_start_hdcp(struct it6505 *it6505)
@@ -2340,6 +2348,7 @@ static void it6505_irq_hpd(struct it6505 *it6505)
 	it6505->hpd_state = it6505_get_sink_hpd_status(it6505);
 	DRM_DEV_DEBUG_DRIVER(dev, "hpd change interrupt, change to %s",
 			     it6505->hpd_state ? "high" : "low");
+	it6505_video_disable(it6505);
 
 	if (it6505->bridge.dev)
 		drm_helper_hpd_irq_event(it6505->bridge.dev);
@@ -2362,8 +2371,8 @@ static void it6505_irq_hpd(struct it6505 *it6505)
 		if (it6505->branch_device && it6505->sink_count == 0)
 			schedule_work(&it6505->link_works);
 
-		if (!it6505_get_video_status(it6505))
-			it6505_video_reset(it6505);
+//		if (!it6505_get_video_status(it6505))
+//			it6505_video_reset(it6505);
 	} else {
 		memset(it6505->dpcd, 0, sizeof(it6505->dpcd));
 
@@ -2406,18 +2415,28 @@ static void it6505_irq_scdt(struct it6505 *it6505)
 static void it6505_irq_hdcp_done(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
+	struct drm_device *drm_dev = it6505->connector->dev;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "hdcp done interrupt");
 	it6505->hdcp_status = HDCP_AUTH_DONE;
+	drm_modeset_lock(&drm_dev->mode_config.connection_mutex, NULL);
+	drm_hdcp_update_content_protection(it6505->connector,
+					   it6505->hdcp_status);
+	drm_modeset_unlock(&drm_dev->mode_config.connection_mutex);
 	it6505_show_hdcp_info(it6505);
 }
 
 static void it6505_irq_hdcp_fail(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
+	struct drm_device *drm_dev = it6505->connector->dev;
 
 	DRM_DEV_DEBUG_DRIVER(dev, "hdcp fail interrupt");
 	it6505->hdcp_status = HDCP_AUTH_IDLE;
+	drm_modeset_lock(&drm_dev->mode_config.connection_mutex, NULL);
+	drm_hdcp_update_content_protection(it6505->connector,
+					   it6505->hdcp_status);
+	drm_modeset_unlock(&drm_dev->mode_config.connection_mutex);
 	it6505_show_hdcp_info(it6505);
 	it6505_start_hdcp(it6505);
 }
@@ -3017,6 +3036,7 @@ static void it6505_bridge_atomic_enable(struct drm_bridge *bridge,
 	if (WARN_ON(!connector))
 		return;
 
+	it6505->connector = connector;
 	conn_state = drm_atomic_get_new_connector_state(state, connector);
 
 	if (WARN_ON(!conn_state))
@@ -3114,6 +3134,55 @@ static struct edid *it6505_bridge_get_edid(struct drm_bridge *bridge,
 	return edid;
 }
 
+static int it6505_connector_atomic_check(struct it6505 *it6505,
+					 struct drm_connector_state *state)
+{
+	struct device *dev = &it6505->client->dev;
+	int cp = state->content_protection;
+
+	DRM_DEV_DEBUG_DRIVER(dev, "hdcp connector state:%d, curr hdcp state:%d",
+			     cp, it6505->hdcp_status);
+
+	if (!it6505->hdcp_desired) {
+		DRM_DEV_DEBUG_DRIVER(dev, "sink not support hdcp");
+		return -EINVAL;
+	}
+
+	if (it6505->hdcp_status == HDCP_AUTH_GOING)
+		return -EINVAL;
+
+	if (cp == it6505->hdcp_status)
+		return 0;
+
+	switch (cp) {
+	case DRM_MODE_CONTENT_PROTECTION_UNDESIRED:
+		it6505_reset_hdcp(it6505);
+		break;
+	case DRM_MODE_CONTENT_PROTECTION_DESIRED:
+		if (it6505->hdcp_status == DRM_MODE_CONTENT_PROTECTION_ENABLED)
+			return 0;
+		if (it6505->link_state == LINK_OK)
+			it6505_start_hdcp(it6505);
+
+		break;
+	case DRM_MODE_CONTENT_PROTECTION_ENABLED:
+		DRM_DEV_DEBUG_DRIVER(dev, "user can not set hdcp enabled");
+		return -EINVAL;
+	}
+
+	return 0;
+}
+
+static int it6505_bridge_atomic_check(struct drm_bridge *bridge,
+				      struct drm_bridge_state *bridge_state,
+				      struct drm_crtc_state *crtc_state,
+				      struct drm_connector_state *conn_state)
+{
+	struct it6505 *it6505 = bridge_to_it6505(bridge);
+
+	return it6505_connector_atomic_check(it6505, conn_state);
+}
+
 static const struct drm_bridge_funcs it6505_bridge_funcs = {
 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
@@ -3121,6 +3190,7 @@ static const struct drm_bridge_funcs it6505_bridge_funcs = {
 	.attach = it6505_bridge_attach,
 	.detach = it6505_bridge_detach,
 	.mode_valid = it6505_bridge_mode_valid,
+	.atomic_check = it6505_bridge_atomic_check,
 	.atomic_enable = it6505_bridge_atomic_enable,
 	.atomic_disable = it6505_bridge_atomic_disable,
 	.atomic_pre_enable = it6505_bridge_atomic_pre_enable,
