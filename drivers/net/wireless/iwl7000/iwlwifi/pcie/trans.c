@@ -2170,8 +2170,10 @@ bool __iwl_trans_pcie_grab_nic_access(struct iwl_trans *trans)
 	 * and do not save/restore SRAM when power cycling.
 	 */
 	ret = iwl_poll_bit(trans, CSR_GP_CNTRL, poll, mask, 15000);
-	if (unlikely(ret < 0)) {
+	if (unlikely(ret < 0) || true) {
 		u32 cntrl = iwl_read32(trans, CSR_GP_CNTRL);
+
+		udelay(15000);
 
 		WARN_ONCE(1,
 			  "Timeout waiting for hardware access (CSR_GP_CNTRL 0x%08x)\n",
