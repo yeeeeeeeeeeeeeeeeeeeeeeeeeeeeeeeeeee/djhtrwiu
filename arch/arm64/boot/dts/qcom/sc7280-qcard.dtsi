@@ -452,6 +452,7 @@ mos_bt_uart: &uart7 {
 		pinctrl-0 = <&mos_bt_en>;
 		enable-gpios = <&tlmm 85 GPIO_ACTIVE_HIGH>;
 		swctrl-gpios = <&tlmm 86 GPIO_ACTIVE_HIGH>;
+		wlan-gpio = <&tlmm 84 GPIO_ACTIVE_HIGH>;
 		vddaon-supply = <&vreg_s7b_0p952>;
 		vddbtcxmx-supply = <&vreg_s7b_0p952>;
 		vddrfacmn-supply = <&vreg_s7b_0p952>;
