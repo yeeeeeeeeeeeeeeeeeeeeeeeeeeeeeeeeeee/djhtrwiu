@@ -1006,10 +1006,11 @@
 			clocks = <&topckgen CLK_TOP_SPINOR>,
 				 <&infracfg_ao CLK_INFRA_AO_SPINOR>,
 				 <&infracfg_ao CLK_INFRA_AO_FLASHIF_133M>,
-				 <&infracfg_ao CLK_INFRA_AO_FLASHIF_66M>;
-			clock-names = "spi", "sf", "axi", "axi_s";
-			assigned-clocks = <&topckgen CLK_TOP_SPINOR>;
-			assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D3_D8>;
+				 <&infracfg_ao CLK_INFRA_AO_FLASHIF_66M>,
+				 <&topckgen CLK_TOP_AXI>;
+			clock-names = "spi", "sf", "axi", "axi_s", "faxi";
+			assigned-clocks = <&topckgen CLK_TOP_SPINOR>, <&topckgen CLK_TOP_AXI>;
+			assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_D3_D8>, <&topckgen CLK_TOP_MAINPLL_D2_D4>;
 			interrupts = <GIC_SPI 293 IRQ_TYPE_LEVEL_HIGH 0>;
 			status = "disabled";
 		};
