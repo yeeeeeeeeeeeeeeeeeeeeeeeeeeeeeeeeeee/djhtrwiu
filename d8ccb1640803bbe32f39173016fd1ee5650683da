@@ -22,6 +22,29 @@
       },
       "revId": "d8ccb1640803bbe32f39173016fd1ee5650683da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613f7d09_056f8717",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-10-12T06:53:14Z",
+      "side": 1,
+      "message": "Why unlocking -\u003emm before pin_user_pages() is safe here?",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 20
+      },
+      "revId": "d8ccb1640803bbe32f39173016fd1ee5650683da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
