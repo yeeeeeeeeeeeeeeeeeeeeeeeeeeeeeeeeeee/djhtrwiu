@@ -3248,6 +3248,10 @@ static int it6505_init_pdata(struct it6505 *it6505)
 static void it6505_parse_dt(struct it6505 *it6505)
 {
 	struct device *dev = &it6505->client->dev;
+	struct device_node *np = dev->of_node, *ep = NULL;
+	int len;
+	u64 link_frequencies;
+	u32 data_lanes[4];
 	u32 *afe_setting = &it6505->afe_setting;
 	u32 *max_lane_count = &it6505->max_lane_count;
 	u32 *max_dpi_pixel_clock = &it6505->max_dpi_pixel_clock;
@@ -3267,23 +3271,38 @@ static void it6505_parse_dt(struct it6505 *it6505)
 		*afe_setting = 0;
 	}
 
-	if (device_property_read_u32(dev, "data-lanes",
-				     max_lane_count) == 0) {
-		if (*max_lane_count > 4 || *max_lane_count == 3) {
-			dev_err(dev, "max lane count error, use default");
-			*max_lane_count = MAX_LANE_COUNT;
-		}
-	} else {
+	len = of_property_read_variable_u32_array(np, "data-lanes",
+						  data_lanes, 0,
+						  ARRAY_SIZE(data_lanes));
+	*max_lane_count = len;
+
+	if (len < 0 || *max_lane_count == 3 || *max_lane_count > 4) {
+		dev_err(dev, "error data-lanes, use default");
 		*max_lane_count = MAX_LANE_COUNT;
 	}
 
-	if (device_property_read_u32(dev, "max-pixel-clock-khz",
-				     max_dpi_pixel_clock) == 0) {
-		if (*max_dpi_pixel_clock > 297000) {
-			dev_err(dev, "max pixel clock error, use default");
+	ep = of_graph_get_endpoint_by_regs(np, 0, 0);
+
+	if (ep) {
+		len = of_property_read_variable_u64_array(ep,
+							  "link-frequencies",
+							  &link_frequencies, 0,
+							  1);
+		if (len >= 0) {
+			link_frequencies /= 1000;
+			if (link_frequencies > 297000) {
+				dev_err(dev,
+					"max pixel clock error, use default");
+				*max_dpi_pixel_clock = DPI_PIXEL_CLK_MAX;
+			} else {
+				*max_dpi_pixel_clock = link_frequencies;
+			}
+		} else {
+			dev_err(dev, "error link frequencies, use default");
 			*max_dpi_pixel_clock = DPI_PIXEL_CLK_MAX;
 		}
 	} else {
+		dev_err(dev, "error endpoint, use default");
 		*max_dpi_pixel_clock = DPI_PIXEL_CLK_MAX;
 	}
 
