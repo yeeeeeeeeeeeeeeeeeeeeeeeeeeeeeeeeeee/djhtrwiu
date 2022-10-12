@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caafd600_f14cd256",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-10-12T06:38:46Z",
+      "side": 1,
+      "message": "If we don\u0027t understand the root cause then what do we fix and how do we verify it? I really need more details on it. How this has been detected and debugged (given that there is no BUG), etc.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "d8ccb1640803bbe32f39173016fd1ee5650683da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
