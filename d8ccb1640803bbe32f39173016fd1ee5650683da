@@ -170,6 +170,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e33e9933_c0918d5b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-10-13T05:43:47Z",
+      "side": 1,
+      "message": "Not sure, the customer\u0027s non-camera software stack was not visible to us,  so I have no chance to debug further. I just saw that all the parameters are updated regularly both in HAL and driver, but the IPU hardware was still using old parameters.\n\nI only could try to understand and guess their software and make some experimental changes to let them try. \n\nAnd the issue only is related to the parameter buffer which allocated by HAL by call malloc(), no issue for frame buffers.",
+      "parentUuid": "ea82a121_082e7154",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "d8ccb1640803bbe32f39173016fd1ee5650683da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca01fe47_7fc1dbf5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -205,6 +229,30 @@
       "side": 1,
       "message": "Please more details here. Is this because we can write to some firmware pages and then corrupted firmware can, say, overheat IPU or do some physical damage with voltage etc.?",
       "parentUuid": "ca01fe47_7fc1dbf5",
+      "range": {
+        "startLine": 25,
+        "startChar": 22,
+        "endLine": 26,
+        "endChar": 9
+      },
+      "revId": "d8ccb1640803bbe32f39173016fd1ee5650683da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd51ad06_00539c6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-10-13T05:43:47Z",
+      "side": 1,
+      "message": "I think the commit message here is not accurate. Not break the hardware, just the imaging processing flow, it will cause the parameters will not be applied onto hardware.",
+      "parentUuid": "a419c57d_dddbf117",
       "range": {
         "startLine": 25,
         "startChar": 22,
