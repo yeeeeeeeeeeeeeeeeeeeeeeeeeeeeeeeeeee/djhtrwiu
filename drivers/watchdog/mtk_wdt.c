@@ -40,6 +40,8 @@
 #define WDT_RST_RELOAD		0x1971
 
 #define WDT_MODE		0x00
+#define WDT_INTERVAL		0x10
+#define WDT_LATCH_CTL		0x44
 #define WDT_MODE_EN		(1 << 0)
 #define WDT_MODE_EXT_POL_LOW	(0 << 1)
 #define WDT_MODE_EXT_POL_HIGH	(1 << 1)
@@ -270,6 +272,10 @@ static int mtk_wdt_start(struct watchdog_device *wdt_dev)
 		reg |= WDT_MODE_CNT_SEL;
 	reg |= (WDT_MODE_EN | WDT_MODE_KEY);
 	iowrite32(reg, wdt_base + WDT_MODE);
+
+	iowrite32(0x22000001, wdt_base);
+	iowrite32(0x66000FFF, wdt_base + WDT_INTERVAL);
+	iowrite32(0x95025E71, wdt_base + WDT_LATCH_CTL);
 
 	return 0;
 }

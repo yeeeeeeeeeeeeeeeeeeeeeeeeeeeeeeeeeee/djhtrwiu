@@ -274,6 +274,12 @@
 			reg = <0 0x50000000 0 0x10a0000>;
 			no-map;
 		};
+
+		dfd_buffer_reserved: dfd-buffer {
+			compatible = "mediatek, dfd-buffer";
+			reg = <0 0x6A000000 0 0x100000>;
+			no-map;
+		};
 	};
 
 	sound: sound {

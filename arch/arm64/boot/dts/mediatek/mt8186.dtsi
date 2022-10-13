@@ -689,6 +689,15 @@
 			#clock-cells = <1>;
 		};
 
+		dfd: dfd {
+			compatible = "mediatek,dfd";
+			mediatek,enabled = <1>;
+			mediatek,chain_length = <0xa7f8>;
+			mediatek,rg_dfd_timeout = <0xa0>;
+			dfd,base_addr = <0x6A000000>;
+			dfd,base_addr_msb = <0x6A000000>;
+		};
+
 		topckgen: syscon@10000000 {
 			compatible = "mediatek,mt8186-topckgen", "syscon";
 			reg = <0 0x10000000 0 0x1000>;
