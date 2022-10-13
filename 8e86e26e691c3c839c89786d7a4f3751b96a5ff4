@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5bf3b0_f544fc00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2022-10-13T20:49:50Z",
+      "side": 1,
+      "message": "Thank you Chen-Yu for preparing all UPSTREAM \u0026 BACKPORT CLs for 5.10 kernel!",
+      "revId": "8e86e26e691c3c839c89786d7a4f3751b96a5ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
