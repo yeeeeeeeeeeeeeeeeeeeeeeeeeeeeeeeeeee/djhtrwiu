@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fd699c9_03272dfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1216314
+      },
+      "writtenOn": "2022-10-13T03:10:07Z",
+      "side": 1,
+      "message": "This issue was reproduced on our Linux(kernel v5.15) platform not Chrome, and only was found on a customer board.  We did some debug on this issue, and also tried mlock(), but it did not work.\n\nThis change can be pending if we have no clear way to verify that, however the change itself make sense, as the vb2 buffer has been changed in a same way.",
+      "parentUuid": "b59c5f11_beb03385",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "d8ccb1640803bbe32f39173016fd1ee5650683da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca01fe47_7fc1dbf5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
