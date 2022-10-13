@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0de2210_d26aa8b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2022-10-13T00:37:41Z",
+      "side": 1,
+      "message": "Can we please try mlock-ing buffers in the user-space and see if this fixes the problem?",
+      "parentUuid": "b4e94170_10357124",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "d8ccb1640803bbe32f39173016fd1ee5650683da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca01fe47_7fc1dbf5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
