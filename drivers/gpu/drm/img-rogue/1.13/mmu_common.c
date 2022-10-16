@@ -1876,7 +1876,7 @@ e0:
 					PVR_ASSERT(psLevel->ui32RefCount <= psLevel->ui32NumOfEntries);
 				}
 
-				fallthrough;
+				__fallthrough;
 			case 2:
 				if (psLevel->apsNextLevel[i] != NULL  &&
 						psLevel->apsNextLevel[i]->ui32RefCount == 0)
@@ -1885,7 +1885,7 @@ e0:
 					           aeMMULevel[uiThisLevel]);
 				}
 
-				fallthrough;
+				__fallthrough;
 			case 1:
 				if (psLevel->apsNextLevel[i] != NULL  &&
 						psLevel->apsNextLevel[i]->ui32RefCount == 0)
@@ -1894,7 +1894,7 @@ e0:
 					psLevel->apsNextLevel[i] = NULL;
 				}
 
-				fallthrough;
+				__fallthrough;
 			case 0:
 				uiAllocState = 3;
 				break;
@@ -4152,7 +4152,7 @@ static IMG_UINT64 MMU_GetVDevAddrPTE(MMU_CONTEXT *psMMUContext,
 			if (psLevel == NULL)
 				break;
 
-			fallthrough;
+			__fallthrough;
 		case MMU_LEVEL_2:
 			uiIndex = _CalcPDEIdx(sDevVAddr, psDevVAddrConfig, IMG_FALSE);
 
@@ -4164,7 +4164,7 @@ static IMG_UINT64 MMU_GetVDevAddrPTE(MMU_CONTEXT *psMMUContext,
 			if (psLevel == NULL)
 				break;
 
-			fallthrough;
+			__fallthrough;
 		case MMU_LEVEL_1:
 			uiIndex = _CalcPTEIdx(sDevVAddr, psDevVAddrConfig, IMG_FALSE);
 
