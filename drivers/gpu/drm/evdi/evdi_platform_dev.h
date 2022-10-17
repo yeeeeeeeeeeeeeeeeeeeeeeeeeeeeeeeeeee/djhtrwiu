@@ -39,4 +39,3 @@ void evdi_platform_device_unlink_if_linked_with(struct platform_device *pdev,
 				struct device *parent);
 
 #endif
-
