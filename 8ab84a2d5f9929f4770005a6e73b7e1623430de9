@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30bff77f_ee63e303",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186t-corsola-steelix.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-17T12:48:53Z",
+      "side": 1,
+      "message": "Can\u0027t add this,if add compilation will build error.",
+      "parentUuid": "6e3bdb74_4f716316",
+      "revId": "8ab84a2d5f9929f4770005a6e73b7e1623430de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb5cebc7_41fa9844",
         "filename": "arch/arm64/boot/dts/mediatek/mt8186t-corsola-steelix.dtsi",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-17T10:00:16Z",
       "side": 1,
       "message": "new line between different nodes.",
+      "revId": "8ab84a2d5f9929f4770005a6e73b7e1623430de9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93663fe2_9010c2c7",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186t-corsola-steelix.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-17T12:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb5cebc7_41fa9844",
       "revId": "8ab84a2d5f9929f4770005a6e73b7e1623430de9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
