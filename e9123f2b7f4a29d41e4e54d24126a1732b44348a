@@ -16,6 +16,24 @@
       "message": "if there are boards other than steelix/rusty will use mt8186t, please consider naming this to mt8186t-corsola.dtsi.",
       "revId": "e9123f2b7f4a29d41e4e54d24126a1732b44348a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22e18a02_39522420",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186t-corsola-steelix.dtsi",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2022-10-17T13:47:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7d92bc3_e297914e",
+      "revId": "e9123f2b7f4a29d41e4e54d24126a1732b44348a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
