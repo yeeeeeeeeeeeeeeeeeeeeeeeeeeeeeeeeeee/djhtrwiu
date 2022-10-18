@@ -6,6 +6,7 @@
 /dts-v1/;
 #include "mt8186-corsola-steelix.dtsi"
 #include "mt8186-corsola-ps8640.dtsi"
+#include "mt6315.dtsi"
 
 / {
 	model = "Google Rusty rev0/rev1 sku196608/196609 board";
@@ -15,8 +16,25 @@
 		     "google,steelix", "mediatek,mt8186";
 };
 
+&cpu6 {
+	proc-supply = <&mt6315_6_vbuck1>;
+};
+
+&cpu7 {
+	proc-supply = <&mt6315_6_vbuck1>;
+};
+
 &gpio_keys {
 	status = "disabled";
+};
+
+&opp1_14 {
+	opp-hz = /bits/ 64 <2050000000>;
+	opp-microvolt = <1118750>;
+};
+
+&opp1_15 {
+	opp-hz = /bits/ 64 <2200000000>;
 };
 
 &touchscreen {
