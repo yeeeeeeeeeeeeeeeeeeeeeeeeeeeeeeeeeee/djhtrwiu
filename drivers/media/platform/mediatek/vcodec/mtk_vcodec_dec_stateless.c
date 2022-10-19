@@ -267,6 +267,9 @@ static void mtk_vdec_worker(struct work_struct *work)
 		return;
 	}
 
+	if (!bs_src->dma_addr)
+		mtk_v4l2_err("[%d] input dma addr is zero %d", ctx->id, vb2_src->index);
+	
 	mtk_v4l2_debug(3, "[%d] Bitstream VA=%p DMA=%pad Size=%zx vb=%p",
 		       ctx->id, bs_src->va, &bs_src->dma_addr, bs_src->size, vb2_src);
 	/* Apply request controls. */

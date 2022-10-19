@@ -256,6 +256,10 @@ static void *vb2_dc_alloc(struct vb2_buffer *vb,
 	else
 		ret = vb2_dc_alloc_coherent(buf);
 
+	if (!buf->dma_addr)
+		pr_err("%s %d vb2_alloc_coherent error %d\n", __FUNCTION__, __LINE__,
+		vb->index);
+
 	if (ret) {
 		dev_err(dev, "dma alloc of size %lu failed\n", size);
 		kfree(buf);

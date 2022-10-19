@@ -577,6 +577,8 @@ static int vdec_h264_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 	inst->vsi->dec.nal_info = buf[nal_start_idx];
 	inst->vsi->dec.bs_buf_addr = (u64)bs->dma_addr;
 	inst->vsi->dec.bs_buf_size = bs->size;
+	if (!bs->dma_addr)
+		mtk_vcodec_err(inst, "bs dam_addr is zero.");
 
 	lat_buf->src_buf_req = src_buf_info->m2m_buf.vb.vb2_buf.req_obj.req;
 	v4l2_m2m_buf_copy_metadata(&src_buf_info->m2m_buf.vb, &lat_buf->ts_info, true);
@@ -620,6 +622,8 @@ static int vdec_h264_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 			 inst->vsi->slice_bc_end_addr,
 			 inst->vsi->trans_start,
 			 inst->vsi->trans_end);
+	if (!inst->vsi->dec.bs_buf_addr)
+		mtk_vcodec_err(inst, "bs bs_buf_addr is zero.");
 	err = vpu_dec_start(vpu, data, 2);
 	if (err) {
 		mtk_vcodec_debug(inst, "lat decode err: %d", err);
@@ -666,6 +670,7 @@ static int vdec_h264_slice_lat_decode(void *h_vdec, struct mtk_vcodec_mem *bs,
 err_scp_decode:
 	if (!IS_VDEC_INNER_RACING(inst->ctx->dev->dec_capability))
 		vdec_msg_queue_qbuf(&inst->ctx->msg_queue.lat_ctx, lat_buf);
+	return err;
 err_free_fb_out:
 	vdec_msg_queue_qbuf(&inst->ctx->msg_queue.lat_ctx, lat_buf);
 	mtk_vcodec_err(inst, "slice dec number: %d err: %d", inst->slice_dec_num, err);
