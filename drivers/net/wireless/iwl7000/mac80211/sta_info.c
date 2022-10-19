@@ -28,6 +28,8 @@
 #include "mesh.h"
 #include "wme.h"
 
+int rhltable_init(struct rhltable *, const struct rhashtable_params *);
+
 /**
  * DOC: STA information lifetime rules
  *
