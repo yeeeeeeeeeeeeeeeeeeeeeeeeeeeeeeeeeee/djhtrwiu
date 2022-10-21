@@ -128,29 +128,29 @@
 			#cooling-cells = <2>;
 		};
 
-		cpu6: cpu@600 {
-			device_type = "cpu";
-			compatible = "arm,cortex-a78", "arm,armv8";
-			reg = <0x600>;
-			enable-method = "psci";
-			performance-domains = <&performance 1>;
-			clock-frequency = <2600000000>;
-			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
-			capacity-dmips-mhz = <1024>;
-			#cooling-cells = <2>;
-		};
-
-		cpu7: cpu@700 {
-			device_type = "cpu";
-			compatible = "arm,cortex-a78", "arm,armv8";
-			reg = <0x700>;
-			enable-method = "psci";
-			performance-domains = <&performance 1>;
-			clock-frequency = <2600000000>;
-			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
-			capacity-dmips-mhz = <1024>;
-			#cooling-cells = <2>;
-		};
+//		cpu6: cpu@600 {
+//			device_type = "cpu";
+//			compatible = "arm,cortex-a78", "arm,armv8";
+//			reg = <0x600>;
+//			enable-method = "psci";
+//			performance-domains = <&performance 1>;
+//			clock-frequency = <2600000000>;
+//			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
+//			capacity-dmips-mhz = <1024>;
+//			#cooling-cells = <2>;
+//		};
+//
+//		cpu7: cpu@700 {
+//			device_type = "cpu";
+//			compatible = "arm,cortex-a78", "arm,armv8";
+//			reg = <0x700>;
+//			enable-method = "psci";
+//			performance-domains = <&performance 1>;
+//			clock-frequency = <2600000000>;
+//			cpu-idle-states = <&cpuoff_b &clusteroff_b>;
+//			capacity-dmips-mhz = <1024>;
+//			#cooling-cells = <2>;
+//		};
 
 		cpu-map {
 			cluster0 {
@@ -178,15 +178,15 @@
 					cpu = <&cpu5>;
 				};
 			};
-			cluster1 {
-				core0 {
-					cpu = <&cpu6>;
-				};
-
-				core1 {
-					cpu = <&cpu7>;
-				};
-			};
+//			cluster1 {
+//				core0 {
+//					cpu = <&cpu6>;
+//				};
+//
+//				core1 {
+//					cpu = <&cpu7>;
+//				};
+//			};
 		};
 
 		idle-states {
@@ -526,7 +526,8 @@
 
 		performance: performance-controller@11bc10 {
 			compatible = "mediatek,cpufreq-hw";
-			reg = <0 0x0011bc10 0 0x120>, <0 0x0011bd30 0 0x120>;
+//			reg = <0 0x0011bc10 0 0x120>, <0 0x0011bd30 0 0x120>;
+			reg = <0 0x0011bc10 0 0x120>;
 			#performance-domain-cells = <1>;
 		};
 
@@ -547,9 +548,9 @@
 					affinity = <&cpu0 &cpu1 &cpu2 &cpu3 &cpu4 &cpu5>;
 				};
 
-				ppi_cluster1: interrupt-partition-1 {
-					affinity = <&cpu6 &cpu7>;
-				};
+//				ppi_cluster1: interrupt-partition-1 {
+//					affinity = <&cpu6 &cpu7>;
+//				};
 			};
 		};
 
