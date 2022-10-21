@@ -295,8 +295,21 @@ static int alarmtimer_suspend(struct device *dev)
 
 	/* Set alarm, if in the past reject suspend briefly to handle */
 	ret = rtc_timer_start(rtc, &rtctimer, now, 0);
-	if (ret < 0)
-		pm_wakeup_event(dev, MSEC_PER_SEC);
+	if (ret < 0) {
+		if (ret == -EDOM &&
+		    ktime_to_ns(min) >= 24 * 60 * 60 * NSEC_PER_SEC) {
+			/*
+			 * Try again with a smaller timeout if the time
+			 * was too far in the future for the RTC to handle.
+			 */
+			now = rtc_tm_to_ktime(tm);
+			now = ktime_add_ns(now,
+					   (24 * 60 * 60 - 1) * NSEC_PER_SEC);
+			ret = rtc_timer_start(rtc, &rtctimer, now, 0);
+		}
+		if (ret < 0)
+			pm_wakeup_event(dev, MSEC_PER_SEC);
+	}
 	return ret;
 }
 
