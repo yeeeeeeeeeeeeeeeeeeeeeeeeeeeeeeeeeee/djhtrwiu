@@ -91,7 +91,6 @@ static int cros_ec_rtc_read_time(struct device *dev, struct rtc_time *tm)
 
 	ret = cros_ec_rtc_get(cros_ec, EC_CMD_RTC_GET_VALUE, &time);
 	if (ret) {
-		dev_err(dev, "error getting time: %d\n", ret);
 		return ret;
 	}
 
@@ -171,7 +170,7 @@ static int cros_ec_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alrm)
 	alarm_time = rtc_tm_to_time64(&alrm->time);
 
 	if (alarm_time < 0 || alarm_time > U32_MAX)
-		return -EINVAL;
+		return -EDOM;
 
 	if (!alrm->enabled) {
 		/*
@@ -190,7 +189,13 @@ static int cros_ec_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alrm)
 
 	ret = cros_ec_rtc_set(cros_ec, EC_CMD_RTC_SET_ALARM, alarm_offset);
 	if (ret < 0) {
-		dev_err(dev, "error setting alarm: %d\n", ret);
+		/*
+		 * EC code returns -EINVAL if the alarm period is too large.
+		 * Convert to -EDOM to let the calling code know that
+		 * this is the case.
+		 */
+		if (ret == -EINVAL && alarm_offset >= 24 * 60 * 60)
+			ret = -EDOM;
 		return ret;
 	}
 
