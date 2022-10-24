@@ -4567,6 +4567,8 @@ void __init rcu_init(void)
 		qovld_calc = DEFAULT_RCU_QOVLD_MULT * qhimark;
 	else
 		qovld_calc = qovld;
+
+	pr_info("Joel: This is paul's cblazy test (WITHOUT opt), and nocb: %d\n", IS_ENABLED(CONFIG_RCU_NOCB_CPU));
 }
 
 #include "tree_stall.h"
