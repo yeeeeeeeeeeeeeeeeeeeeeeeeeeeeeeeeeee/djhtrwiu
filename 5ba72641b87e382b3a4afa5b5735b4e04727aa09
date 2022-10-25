@@ -22,6 +22,30 @@
       },
       "revId": "5ba72641b87e382b3a4afa5b5735b4e04727aa09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441e6f7c_e3bf3ee7",
+        "filename": "sound/soc/sof/ipc3-topology.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1509782
+      },
+      "writtenOn": "2022-10-25T11:05:09Z",
+      "side": 1,
+      "message": "Done, Thanks for finding",
+      "parentUuid": "31eb7c8d_a681735d",
+      "range": {
+        "startLine": 1216,
+        "startChar": 45,
+        "endLine": 1216,
+        "endChar": 50
+      },
+      "revId": "5ba72641b87e382b3a4afa5b5735b4e04727aa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
