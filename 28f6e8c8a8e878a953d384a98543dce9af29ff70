@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04474e9d_d6e29584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2022-10-25T16:19:37Z",
+      "side": 1,
+      "message": "Note that this is still missing UPSTREAM-TASK - is there reasonable confidence that this would be accepted upstream?",
+      "revId": "28f6e8c8a8e878a953d384a98543dce9af29ff70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
