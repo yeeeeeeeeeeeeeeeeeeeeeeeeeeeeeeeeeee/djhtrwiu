@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68b5937_c3b9a36e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2022-10-26T20:51:20Z",
+      "side": 1,
+      "message": "Sorry but I am going to block this until it is landed at least in the SOF tree. Given you are modifying global token values, if another team adds more tokens before you this could create a cross platform mess.",
+      "revId": "fe18d8de818c4cb8ec92ab1a99082e96aeddf6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
