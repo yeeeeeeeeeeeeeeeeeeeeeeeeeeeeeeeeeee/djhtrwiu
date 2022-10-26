@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7897d6_55362930",
+        "filename": "sound/soc/sof/ipc3-topology.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2022-10-26T09:25:53Z",
+      "side": 1,
+      "message": "\u0026config-\u003eacpsp",
+      "range": {
+        "startLine": 1216,
+        "startChar": 45,
+        "endLine": 1216,
+        "endChar": 50
+      },
+      "revId": "16f71b222c1e8119ade9f665f3d1dac6ca96d58b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
