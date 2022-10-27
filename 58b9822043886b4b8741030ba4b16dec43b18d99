@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e5989d_2d779aaa",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-10-27T01:24:53Z",
+      "side": 1,
+      "message": "What is `MAX_ORDER`? Since we can only allocate `ARRAY_SIZE(vb-\u003epfns)` pages at one time, we should probably have a `BALLOON_MAX_ORDER` defined in balloon_compaction.h that is equal to `log2(ARRAY_SIZE(vb-\u003epfns)) + 1`.\n\nThis would also allow you to easily enable/disable the high order allocation behind a kernel config. If high order allocation is disabled, just `#define BALLOON_MAX_ORDER 1`",
+      "range": {
+        "startLine": 217,
+        "startChar": 29,
+        "endLine": 217,
+        "endChar": 38
+      },
+      "revId": "58b9822043886b4b8741030ba4b16dec43b18d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17644934_ab7d99ad",
+        "filename": "include/linux/balloon_compaction.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-10-27T01:24:53Z",
+      "side": 1,
+      "message": "`balloon_split_high_order_page` is only used inside balloon_compaction.c right? I think you can remove this declaration.",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 41
+      },
+      "revId": "58b9822043886b4b8741030ba4b16dec43b18d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe63f32_0268a200",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-10-27T01:24:53Z",
+      "side": 1,
+      "message": "nit: remove whitespace",
+      "revId": "58b9822043886b4b8741030ba4b16dec43b18d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc7904a_ab799720",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-10-27T01:24:53Z",
+      "side": 1,
+      "message": "There\u0027s quite a bit of repeated logic here and in `balloon_page_dequeue_by_order` is it possible to DRY this out by using a helper function?",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 230,
+        "endChar": 26
+      },
+      "revId": "58b9822043886b4b8741030ba4b16dec43b18d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
