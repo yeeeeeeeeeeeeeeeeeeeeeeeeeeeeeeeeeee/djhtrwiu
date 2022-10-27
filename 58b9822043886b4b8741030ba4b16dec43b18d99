@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e73d712_4e4b05e4",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1546597
+      },
+      "writtenOn": "2022-10-27T02:36:38Z",
+      "side": 1,
+      "message": "The size of `vb-\u003epfns` is defined by `VIRTIO_BALLOON_ARRAY_PFNS_MAX`, but it is defined by virtio_balloon.c. So it cannot be accessed by balloon_compaction.h.\nWe have two options to define `BALLOON_MAX_ORDER`:\n\n- define it directly as `9`, which is equal to `log2(ARRAY_SIZE(vb-\u003epfns)) + 1`\n- move `VIRTIO_BALLOON_ARRAY_PFNS_MAX` to balloon_compaction.h and define it as `__ilog2_u32(VIRTIO_BALLOON_ARRAY_PFNS_MAX) + 1`.\n\nWhich do you think is better?",
+      "parentUuid": "04e5989d_2d779aaa",
+      "range": {
+        "startLine": 217,
+        "startChar": 29,
+        "endLine": 217,
+        "endChar": 38
+      },
+      "revId": "58b9822043886b4b8741030ba4b16dec43b18d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17644934_ab7d99ad",
         "filename": "include/linux/balloon_compaction.h",
         "patchSetId": 8
