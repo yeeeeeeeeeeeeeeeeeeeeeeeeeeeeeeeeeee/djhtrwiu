@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdee84c8_23e92d37",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-10-27T03:15:36Z",
+      "side": 1,
+      "message": "How about defining it in the other direction? Declare `BALLOON_MAX_ORDER` as 9 and then defining `VIRTIO_BALLOON_ARRAY_PFNS_MAX` as `(1 \u003c\u003c BALLOON_MAX_ORDER)`",
+      "parentUuid": "5e73d712_4e4b05e4",
+      "range": {
+        "startLine": 217,
+        "startChar": 29,
+        "endLine": 217,
+        "endChar": 38
+      },
+      "revId": "58b9822043886b4b8741030ba4b16dec43b18d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17644934_ab7d99ad",
         "filename": "include/linux/balloon_compaction.h",
         "patchSetId": 8
