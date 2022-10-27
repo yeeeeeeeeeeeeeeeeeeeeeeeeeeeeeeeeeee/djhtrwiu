@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec2cd48_dd35c3db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-10-27T02:06:01Z",
+      "side": 1,
+      "message": "Is relation chain follow by order of these change ?",
+      "revId": "caa3b2ad30294a1b4fc0d3f1b95866ec68ae958d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
