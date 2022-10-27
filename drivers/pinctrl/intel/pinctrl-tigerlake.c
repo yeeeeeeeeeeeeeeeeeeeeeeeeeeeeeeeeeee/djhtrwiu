@@ -761,6 +761,7 @@ static struct platform_driver tgl_pinctrl_driver = {
 		.name = "tigerlake-pinctrl",
 		.acpi_match_table = tgl_pinctrl_acpi_match,
 		.pm = &tgl_pinctrl_pm_ops,
+		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
 };
 
