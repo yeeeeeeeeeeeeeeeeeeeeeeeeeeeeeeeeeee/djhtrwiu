@@ -16,6 +16,24 @@
       "message": "Sorry but I am going to block this until it is landed at least in the SOF tree. Given you are modifying global token values, if another team adds more tokens before you this could create a cross platform mess.",
       "revId": "fe18d8de818c4cb8ec92ab1a99082e96aeddf6e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87e6c87_09d5596e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2022-10-28T02:21:08Z",
+      "side": 1,
+      "message": "The patches landed in SOF tree.\nhttps://github.com/thesofproject/linux/pull/3966",
+      "parentUuid": "e68b5937_c3b9a36e",
+      "revId": "fe18d8de818c4cb8ec92ab1a99082e96aeddf6e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
