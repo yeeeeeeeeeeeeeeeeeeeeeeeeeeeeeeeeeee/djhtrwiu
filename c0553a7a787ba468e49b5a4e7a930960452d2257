@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1c4a087_aaa6c553",
+        "filename": "include/linux/balloon_compaction.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-10-31T02:21:44Z",
+      "side": 1,
+      "message": "Can you also add a new kernel config to set this to 1 if high order allocation is disabled?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "c0553a7a787ba468e49b5a4e7a930960452d2257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baf16160_e0404682",
         "filename": "mm/balloon_compaction.c",
         "patchSetId": 10
