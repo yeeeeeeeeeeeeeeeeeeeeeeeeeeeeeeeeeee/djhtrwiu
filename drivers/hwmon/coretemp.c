@@ -536,11 +536,19 @@ static void coretemp_remove_core(struct platform_data *pdata, int index)
 	/* Remove the sysfs attributes */
 	sysfs_remove_group(&pdata->hwmon_dev->kobj, &tdata->attr_group);
 
+<<<<<<< HEAD   (f30a14 UPSTREAM: Revert "KVM: selftests: Fix nested SVM tests when )
 	kfree(pdata->core_data[index]);
 	pdata->core_data[index] = NULL;
 
 	if (index >= BASE_SYSFS_ATTR_NO)
 		ida_free(&pdata->ida, index - BASE_SYSFS_ATTR_NO);
+=======
+	kfree(pdata->core_data[indx]);
+	pdata->core_data[indx] = NULL;
+
+	if (indx >= BASE_SYSFS_ATTR_NO)
+		ida_free(&pdata->ida, indx - BASE_SYSFS_ATTR_NO);
+>>>>>>> BRANCH (4f5365 Linux 5.15.76)
 }
 
 static int coretemp_probe(struct platform_device *pdev)
@@ -666,7 +674,11 @@ static int coretemp_cpu_offline(unsigned int cpu)
 	struct platform_device *pdev = coretemp_get_pdev(cpu);
 	struct platform_data *pd;
 	struct temp_data *tdata;
+<<<<<<< HEAD   (f30a14 UPSTREAM: Revert "KVM: selftests: Fix nested SVM tests when )
 	int i, index = -1, target;
+=======
+	int i, indx = -1, target;
+>>>>>>> BRANCH (4f5365 Linux 5.15.76)
 
 	/*
 	 * Don't execute this on suspend as the device remove locks
@@ -683,6 +695,7 @@ static int coretemp_cpu_offline(unsigned int cpu)
 
 	for (i = 0; i < NUM_REAL_CORES; i++) {
 		if (pd->cpu_map[i] == topology_core_id(cpu)) {
+<<<<<<< HEAD   (f30a14 UPSTREAM: Revert "KVM: selftests: Fix nested SVM tests when )
 			index = i + BASE_SYSFS_ATTR_NO;
 			break;
 		}
@@ -690,9 +703,22 @@ static int coretemp_cpu_offline(unsigned int cpu)
 
 	/* Too many cores and this core is not populated, just return */
 	if (index < 0)
+=======
+			indx = i + BASE_SYSFS_ATTR_NO;
+			break;
+		}
+	}
+
+	/* Too many cores and this core is not populated, just return */
+	if (indx < 0)
+>>>>>>> BRANCH (4f5365 Linux 5.15.76)
 		return 0;
 
+<<<<<<< HEAD   (f30a14 UPSTREAM: Revert "KVM: selftests: Fix nested SVM tests when )
 	tdata = pd->core_data[index];
+=======
+	tdata = pd->core_data[indx];
+>>>>>>> BRANCH (4f5365 Linux 5.15.76)
 
 	cpumask_clear_cpu(cpu, &pd->cpumask);
 

@@ -116,7 +116,11 @@ int detect_extended_topology(struct cpuinfo_x86 *c)
 	c->initial_apicid = edx;
 	core_level_siblings = smp_num_siblings = LEVEL_MAX_SIBLINGS(eax);
 	core_plus_mask_width = ht_mask_width = BITS_SHIFT_NEXT_LEVEL(eax);
+<<<<<<< HEAD   (f30a14 UPSTREAM: Revert "KVM: selftests: Fix nested SVM tests when )
 	die_level_siblings = LEVEL_MAX_SIBLINGS(eax);
+=======
+	die_level_siblings = LEVEL_MAX_SIBLINGS(ebx);
+>>>>>>> BRANCH (4f5365 Linux 5.15.76)
 	pkg_mask_width = die_plus_mask_width = BITS_SHIFT_NEXT_LEVEL(eax);
 
 	sub_index = 1;
