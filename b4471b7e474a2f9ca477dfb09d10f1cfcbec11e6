@@ -16,6 +16,57 @@
       "message": "Hello! Soichiro\u0027s virtio-balloon improvements are ready for review. We\u0027d appreciate if you could take a look!",
       "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a082b6_14f45fe5",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-11-01T03:53:42Z",
+      "side": 1,
+      "message": "No need for braces when there\u0027s only a single statement.  Applies to other places in this CL too.",
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b713ac99_ec2eec6b",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-11-01T03:53:42Z",
+      "side": 1,
+      "message": "Would it make sense for this function to only split the page only as required to get one order-0 page instead of turning it into all order-0 pages? For example, an order-2 page could get split into an order-1 page and two order-0 pages.",
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5eb7070_d3822e28",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2022-11-01T03:53:42Z",
+      "side": 1,
+      "message": "Can this allocation cause compaction to run? If so, maybe it shouldn\u0027t.",
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
