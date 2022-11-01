@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e663966c_00512048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-11-01T10:02:36Z",
+      "side": 1,
+      "message": "This is basically the same commit from 4.19. I only added a few parentheses and fixed to make checkpatch.pl happy.",
+      "revId": "e7f976d20d596b5313cd5040d4f65da08dba990b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
