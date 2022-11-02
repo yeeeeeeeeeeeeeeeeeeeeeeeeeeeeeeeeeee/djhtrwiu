@@ -16,6 +16,23 @@
       "message": "Sample user-side polling program I made: ag/20120058",
       "revId": "d2c3feed8295799d215d4b76bfc34317b11f9dbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b3212f_b7033678",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-11-02T03:26:15Z",
+      "side": 1,
+      "message": "Prerequisite patch has been relanded:\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3965160\n\nThis can be merged now.",
+      "revId": "d2c3feed8295799d215d4b76bfc34317b11f9dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
