@@ -34,6 +34,24 @@
       "parentUuid": "ba788521_db2d0343",
       "revId": "e356d9546a830ca848156c23833faccab61d97c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "713001aa_e9ab9fba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2022-11-03T03:36:09Z",
+      "side": 1,
+      "message": "IIRC, the relation chain could break after some stages of CQ process (for merge commit only).  But let\u0027s see if it works.",
+      "parentUuid": "5d8ecb0b_3bed6ae0",
+      "revId": "e356d9546a830ca848156c23833faccab61d97c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
