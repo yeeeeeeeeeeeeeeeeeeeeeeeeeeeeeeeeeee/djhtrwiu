@@ -52,6 +52,24 @@
       "parentUuid": "5d8ecb0b_3bed6ae0",
       "revId": "e356d9546a830ca848156c23833faccab61d97c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2036b64_4674eacd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-03T03:53:55Z",
+      "side": 1,
+      "message": "CQ will only commit this CL after all previous CLs have been committed. There is a recent misunderstanding that this would not be the case. I have no idea where it is coming from. If it was, every CL in a sequence would need Cq-Depend on the previous CL. This would be out of control and unmanageable, especially for larger CL series (caveat: see below).\nIf Gerrit or our CQ managed to break that implied dependency, they should automatically add Cq-Depend tags into CL series since CLs in a series almost always depend on the previous CLs in the series.\nThe problem we have seen is that the explicit A-\u003eB dependency (where the first CL depends on the last one, ie both have to be tested and committed together) is broken even with an explicit Cq-Depend tag on the second CL (B) in the first CL (A).\nSide note: I could imagine that even the implict B-\u003eA dependency is now broken if A was updated with a manual edit. That would be a recently introduced CQ breakage, but at least for my part I have never seen it happen.",
+      "parentUuid": "713001aa_e9ab9fba",
+      "revId": "e356d9546a830ca848156c23833faccab61d97c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
