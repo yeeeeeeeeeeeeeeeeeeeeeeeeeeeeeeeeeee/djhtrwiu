@@ -16,6 +16,24 @@
       "message": "Could you put a \"Cq-Depend: chromium:4001280\" flag?",
       "revId": "e356d9546a830ca848156c23833faccab61d97c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8ecb0b_3bed6ae0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-03T03:28:06Z",
+      "side": 1,
+      "message": "That is unnecessary. A later CL always depends on previous CLs in the same series.",
+      "parentUuid": "ba788521_db2d0343",
+      "revId": "e356d9546a830ca848156c23833faccab61d97c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
