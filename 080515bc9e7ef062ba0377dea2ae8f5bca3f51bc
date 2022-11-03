@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9921edab_ead07157",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293547
+      },
+      "writtenOn": "2022-11-03T10:07:23Z",
+      "side": 1,
+      "message": "Chump reason:\n\nLooks like both CLs already passed the cros_test_platform and cq-orchestrator:\n\nhttps://ci.chromium.org/ui/p/chromeos/builders/testplatform/cros_test_platform/b8798535830035812641/overview\nhttps://ci.chromium.org/ui/p/chromeos/builders/cq/cq-orchestrator/b8798527633566607153/overview\n\nThose inputs are:\nPatch:    4001280 (ps #3)\nPatch:    4001281 (ps #3)",
+      "revId": "080515bc9e7ef062ba0377dea2ae8f5bca3f51bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
