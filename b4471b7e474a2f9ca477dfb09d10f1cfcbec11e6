@@ -106,6 +106,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60505a8d_a0c229a6",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1368712
+      },
+      "writtenOn": "2022-11-04T05:03:44Z",
+      "side": 1,
+      "message": "How do we make sure that we don\u0027t overflow the pfns array? I think it can\u0027t happen now because it\u0027s a power of 2, and we allocate in decreasing powers of 2.\n\nBut I don\u0027t see anywhere where we explicitly check that we don\u0027t run off the end of pfns.",
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a5fd92a_0111ffe4",
         "filename": "mm/balloon_compaction.c",
         "patchSetId": 14
