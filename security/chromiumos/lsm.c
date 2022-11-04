@@ -272,15 +272,19 @@ static int chromiumos_bprm_creds_for_exec(struct linux_binprm *bprm)
 			task_pid_nr(current));
 		kfree(cmdline);
 
+		pr_notice_ratelimited("memfd execution blocked");
 		return -EACCES;
 	}
 	return 0;
 }
 
+#ifdef CONFIG_BPF_SYSCALL
 static int chromiumos_bpf(int cmd, union bpf_attr *attr, unsigned int size)
 {
+	pr_notice_ratelimited("bpf syscall blocked");
 	return -EACCES;
 }
+#endif
 
 static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_mount, chromiumos_security_sb_mount),
