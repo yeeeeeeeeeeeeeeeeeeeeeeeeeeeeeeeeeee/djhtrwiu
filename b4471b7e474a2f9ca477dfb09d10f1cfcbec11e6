@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b20db248_4b2bb7cb",
+        "filename": "drivers/virtio/Kconfig",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1546597
+      },
+      "writtenOn": "2022-11-07T09:08:11Z",
+      "side": 1,
+      "message": "So is it okay if we make the config default on?",
+      "parentUuid": "53e125ad_c7172dfa",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 73
+      },
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86a082b6_14f45fe5",
         "filename": "drivers/virtio/virtio_balloon.c",
         "patchSetId": 14
@@ -524,6 +548,30 @@
       "side": 1,
       "message": "Right, that\u0027s why we are can do this. However, it doesn\u0027t really answer why we want to do this. If we\u0027re going to have a special case like this, it should be clear for what reason the special case was added.\n\nIn this CL, the only callers of `balloon_page_dequeue_by_order` are `leak_balloon` and `balloon_page_dequeue`. It doesn\u0027t look like `leak_balloon` needs this special case. We probably do want this behavior for `balloon_page_dequeue`. But rather than making the behavior of the `balloon_page_dequeue_by_order` API more complicated, it would be better to do the splitting directly in `balloon_page_dequeue`.",
       "parentUuid": "b949a969_9980ac0e",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 4
+      },
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd545eb2_5456ae75",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1546597
+      },
+      "writtenOn": "2022-11-07T09:08:11Z",
+      "side": 1,
+      "message": "\u003e It doesn\u0027t look like `leak_balloon` needs this special case.\n\n`leak_balloon` does need the special case. If `balloon_page_dequeue_by_order` doesn\u0027t do the splitting, in case the balloon only has high-order pages and is required to free one page, it cannot free it.\n\nBy the way, we implement `balloon_page_dequeue` as a special case of `balloon_page_dequeue_by_order` for backward compatibility. (ref: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3893455/comment/d3614102_907f35c4/)",
+      "parentUuid": "c2078d56_afb684b1",
       "range": {
         "startLine": 234,
         "startChar": 0,
