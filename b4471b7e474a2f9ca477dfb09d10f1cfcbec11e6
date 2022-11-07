@@ -123,6 +123,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f8a6276_f59c8158",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1546597
+      },
+      "writtenOn": "2022-11-07T04:53:56Z",
+      "side": 1,
+      "message": "The total number of pages allocated in one inflation is `num`. `num` is ensured to `ARRAY_SIZE(vb-\u003epfns)` or less. (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3893455/14/drivers/virtio/virtio_balloon.c#224)",
+      "parentUuid": "60505a8d_a0c229a6",
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a5fd92a_0111ffe4",
         "filename": "mm/balloon_compaction.c",
         "patchSetId": 14
