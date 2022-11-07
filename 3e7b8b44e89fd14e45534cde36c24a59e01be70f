@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee37e77_5d656025",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132414
+      },
+      "writtenOn": "2022-11-07T20:24:18Z",
+      "side": 1,
+      "message": "mind stamping this one (just sdhci-pci-core)? since you\u0027ve done this on many of the other MMC host drivers",
+      "revId": "3e7b8b44e89fd14e45534cde36c24a59e01be70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
