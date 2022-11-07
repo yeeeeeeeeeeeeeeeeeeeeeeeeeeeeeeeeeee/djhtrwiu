@@ -232,6 +232,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc03e037_89b3e9e6",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1546597
+      },
+      "writtenOn": "2022-11-07T04:44:55Z",
+      "side": 1,
+      "message": "We\u0027re using API of `split_page`, which split a high-order page into 0-order pages.\nIf there were an API of splitting a high-order page into any order pages, we would use it.",
+      "parentUuid": "b713ac99_ec2eec6b",
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5eb7070_d3822e28",
         "filename": "mm/balloon_compaction.c",
         "patchSetId": 14
@@ -260,6 +278,30 @@
       "writtenOn": "2022-11-01T04:16:04Z",
       "side": 1,
       "message": "Why do 0-order pages get special treatment? If it\u0027s to have `balloon_page_dequeue` be able to split pages, then the special case shouldn\u0027t apply to `balloon_page_dequeue_by_order(b_dev_info, 0)`.",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 4
+      },
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b949a969_9980ac0e",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1546597
+      },
+      "writtenOn": "2022-11-07T04:44:55Z",
+      "side": 1,
+      "message": "It\u0027s because when the balloon doesn\u0027t have a 0-order page it can dequeue it by splitting a high-order page, but it can\u0027t dequeue a high-order page when the balloon doesn\u0027t have it. The reason of it is `split_page` function split a high-order pages into 0-order pages, not any order pages.",
+      "parentUuid": "795909f0_8c8f4324",
       "range": {
         "startLine": 234,
         "startChar": 0,
