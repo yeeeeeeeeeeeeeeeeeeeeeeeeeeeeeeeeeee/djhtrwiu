@@ -16,6 +16,24 @@
       "message": "mind stamping this one (just sdhci-pci-core)? since you\u0027ve done this on many of the other MMC host drivers",
       "revId": "3e7b8b44e89fd14e45534cde36c24a59e01be70f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c9d4a2_7daabb0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-11-07T20:31:29Z",
+      "side": 1,
+      "message": "\u003e mind stamping this one (just sdhci-pci-core)? since you\u0027ve done this on many of the other MMC host drivers\n\nJust like Sean-bot, I had a mirthful time reviewing this patch!\n\n...funny that I transitioned over _all_ the MMC drivers, but that didn\u0027t stop someone adding a new one that didn\u0027t do this. :-P",
+      "parentUuid": "0ee37e77_5d656025",
+      "revId": "3e7b8b44e89fd14e45534cde36c24a59e01be70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
