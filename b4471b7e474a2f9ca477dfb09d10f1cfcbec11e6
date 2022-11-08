@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "548bf7af_060f8011",
+        "filename": "drivers/virtio/Kconfig",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1546597
+      },
+      "writtenOn": "2022-11-08T04:30:21Z",
+      "side": 1,
+      "message": "I see. So I\u0027ll remove the config.",
+      "parentUuid": "0203aa63_5219d017",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 73
+      },
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86a082b6_14f45fe5",
         "filename": "drivers/virtio/virtio_balloon.c",
         "patchSetId": 14
@@ -525,6 +549,24 @@
       "side": 1,
       "message": "Previously, allocations were always of order 0, so page_alloc.c would just skip compaction. Now that we\u0027re doing allocations of order \u003e0, we can trigger compaction. If we want to skip compaction completely, then I think we\u0027d need to mask out `__GFP_RECLAIM` when order is greater than 0.",
       "parentUuid": "15b220aa_5e481f9e",
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e870eca_6913b49d",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1546597
+      },
+      "writtenOn": "2022-11-08T04:30:21Z",
+      "side": 1,
+      "message": "I see, it makes sense. Shouldn\u0027t we mask out `__GFP_RECLAIM` when order is 0?",
+      "parentUuid": "fbe0125d_0929379f",
       "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
