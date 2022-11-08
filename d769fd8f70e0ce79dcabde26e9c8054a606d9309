@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6ee985_5e6fe334",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-11-08T02:28:16Z",
+      "side": 1,
+      "message": "If we fail to allocate a page of a particular order once, we\u0027ll probably continue to fail to allocate it on subsequent iterations of the loop. We can avoid the allocations that will very likely fail by initializing `order` outside the while loop, and making this for loop a do/while loop.",
+      "range": {
+        "startLine": 226,
+        "startChar": 7,
+        "endLine": 226,
+        "endChar": 59
+      },
+      "revId": "d769fd8f70e0ce79dcabde26e9c8054a606d9309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b716f8fb_8e35656d",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-11-08T02:28:16Z",
+      "side": 1,
+      "message": "Since `order` is unsigned, we won\u0027t actually break out of the loop here.",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 23
+      },
+      "revId": "d769fd8f70e0ce79dcabde26e9c8054a606d9309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67bc966f_8dabb574",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-11-08T02:28:16Z",
+      "side": 1,
+      "message": "Since we\u0027re holding the balloon lock over the while loop, we know that once we fail to allocate a page of order n, we\u0027ll continue to fail to allocate it on all subsequent iterations of the while loop. We can avoid the extra work by initializing `order` outside the while loop and making this for loop a do/while loop.",
+      "range": {
+        "startLine": 313,
+        "startChar": 12,
+        "endLine": 313,
+        "endChar": 59
+      },
+      "revId": "d769fd8f70e0ce79dcabde26e9c8054a606d9309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0203aa63_5219d017",
+        "filename": "drivers/virtio/Kconfig",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-11-08T02:28:16Z",
+      "side": 1,
+      "message": "I think we can just remove the config completely. It\u0027s possible that there\u0027s some situation where we would want to disable the functionality, but I can\u0027t think of one. We can deal with this based off of upstream feedback.",
+      "parentUuid": "b20db248_4b2bb7cb",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 73
+      },
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86a082b6_14f45fe5",
         "filename": "drivers/virtio/virtio_balloon.c",
         "patchSetId": 14
@@ -489,6 +513,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbe0125d_0929379f",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-11-08T02:28:16Z",
+      "side": 1,
+      "message": "Previously, allocations were always of order 0, so page_alloc.c would just skip compaction. Now that we\u0027re doing allocations of order \u003e0, we can trigger compaction. If we want to skip compaction completely, then I think we\u0027d need to mask out `__GFP_RECLAIM` when order is greater than 0.",
+      "parentUuid": "15b220aa_5e481f9e",
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "795909f0_8c8f4324",
         "filename": "mm/balloon_compaction.c",
         "patchSetId": 14
@@ -596,6 +638,30 @@
       "side": 1,
       "message": "Just chiming in here to hopefully help clarify. This function does the following: \"If possible, dequeue a page of order N from the balloon\". For pages greater than order 0, if there are none in the list, there is nothing to be done and the page can\u0027t be dequeued, return NULL. For an order 0 page, even if there are none in the list, we still have the option of splitting a high order page to create and return an order 0 page.\n\nThe special treatment isn\u0027t really a result of this function, it\u0027s a side effect of the fact that we can only split high order pages down to order 0 pages, and not splitting into arbitrary orders.",
       "parentUuid": "bd545eb2_5456ae75",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 4
+      },
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce01a9f_e076b508",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-11-08T02:28:16Z",
+      "side": 1,
+      "message": "That makes sense, then. Can you add a doc comment to this function, similar to the other exported functions?\n\nAlso, I would rewrite this comment slightly to be:\n\n```\nIf a 0-order page is specified, we can fulfill the request by splitting a higher\norder page into 0-order pages.\n```",
+      "parentUuid": "21b310dc_7dac8477",
       "range": {
         "startLine": 234,
         "startChar": 0,
