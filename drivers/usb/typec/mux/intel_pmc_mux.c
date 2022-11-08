@@ -205,7 +205,7 @@ static int pmc_usb_send_command(struct intel_scu_ipc_dev *ipc, u8 *msg, u32 len)
 
 static int pmc_usb_command(struct pmc_usb_port *port, u8 *msg, u32 len)
 {
-	int retry_count = 3;
+	int retry_count = 7;
 	int ret;
 
 	/*
@@ -213,7 +213,7 @@ static int pmc_usb_command(struct pmc_usb_port *port, u8 *msg, u32 len)
 	 */
 	while (retry_count--) {
 		ret = pmc_usb_send_command(port->pmc->ipc, msg, len);
-		if (ret != -EBUSY)
+		if ((ret != EBUSY) && (ret != EIO))
 			break;
 	}
 
