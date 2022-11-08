@@ -16,6 +16,24 @@
       "message": "Plan to wait for FROMGIT",
       "revId": "6207c027ed1f09f19e95990159365cb025f4ee8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02d4d54_dd59428a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2022-11-08T23:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f062fa_d8d83cec",
+      "revId": "6207c027ed1f09f19e95990159365cb025f4ee8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
