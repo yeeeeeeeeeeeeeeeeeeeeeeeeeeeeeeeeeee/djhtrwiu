@@ -580,6 +580,30 @@
       },
       "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b310dc_7dac8477",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-11-08T01:08:19Z",
+      "side": 1,
+      "message": "Just chiming in here to hopefully help clarify. This function does the following: \"If possible, dequeue a page of order N from the balloon\". For pages greater than order 0, if there are none in the list, there is nothing to be done and the page can\u0027t be dequeued, return NULL. For an order 0 page, even if there are none in the list, we still have the option of splitting a high order page to create and return an order 0 page.\n\nThe special treatment isn\u0027t really a result of this function, it\u0027s a side effect of the fact that we can only split high order pages down to order 0 pages, and not splitting into arbitrary orders.",
+      "parentUuid": "bd545eb2_5456ae75",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 4
+      },
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
