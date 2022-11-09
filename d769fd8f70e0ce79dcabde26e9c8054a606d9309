@@ -140,6 +140,30 @@
       },
       "revId": "d769fd8f70e0ce79dcabde26e9c8054a606d9309",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa0008e_f7fa2960",
+        "filename": "drivers/virtio/virtio_balloon.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1546597
+      },
+      "writtenOn": "2022-11-09T01:36:43Z",
+      "side": 1,
+      "message": "I think we should modify `order` before get into the inner loop, to avoid freeing too many pages.\nFor example, when the balloon has two 1-order pages and is required to dequeue 3 pages, it should free a 1-order page and then 0-order page. Without the modification, it would free 1-order page and then 1-order page again.\nSo I think we should modify `order` to ensure `(1\u003c\u003corder) \u003c\u003d num`.",
+      "parentUuid": "e492eae5_93c096ad",
+      "range": {
+        "startLine": 313,
+        "startChar": 12,
+        "endLine": 313,
+        "endChar": 59
+      },
+      "revId": "d769fd8f70e0ce79dcabde26e9c8054a606d9309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
