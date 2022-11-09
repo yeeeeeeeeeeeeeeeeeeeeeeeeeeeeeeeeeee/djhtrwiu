@@ -233,6 +233,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "455e4dfe_3e8eff67",
+        "filename": "drivers/virtio/Kconfig",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-11-09T01:59:45Z",
+      "side": 1,
+      "message": "Since this config isn\u0027t needed anymore, can you delete it?",
+      "parentUuid": "cca3f9df_c2c7d87a",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 73
+      },
+      "revId": "b4471b7e474a2f9ca477dfb09d10f1cfcbec11e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86a082b6_14f45fe5",
         "filename": "drivers/virtio/virtio_balloon.c",
         "patchSetId": 14

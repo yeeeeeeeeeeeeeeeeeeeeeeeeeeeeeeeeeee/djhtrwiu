@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b75ac64_3b81771f",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-11-09T01:59:45Z",
+      "side": 1,
+      "message": "nit: add a comment here as well.",
+      "range": {
+        "startLine": 162,
+        "startChar": 13,
+        "endLine": 162,
+        "endChar": 32
+      },
+      "revId": "25f6367e103c4029b85ca0577d5769f6f80c8d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b243aa_2e701f06",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-11-09T01:59:45Z",
+      "side": 1,
+      "message": "nit: add this to the doc comment",
+      "range": {
+        "startLine": 191,
+        "startChar": 24,
+        "endLine": 191,
+        "endChar": 42
+      },
+      "revId": "25f6367e103c4029b85ca0577d5769f6f80c8d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6832a1e0_94956727",
+        "filename": "mm/balloon_compaction.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1363051
+      },
+      "writtenOn": "2022-11-09T01:59:45Z",
+      "side": 1,
+      "message": "nit: I think you can shorten the description to\n\n```\n...\n@order ...\n\nLike balloon_page_dequeue, except the caller can specify an order to try to\ndequeue previously queued pages of that order. For orders greater than 0, this\nfunction may return NULL if there are no queued pages of the specified order. For\norder 0, if there are only pages with order greater than 0 queued, then this\nfunction will split one such page and return one of the resulting 0 order pages.\n\nReturn: ...\n```",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 35
+      },
+      "revId": "25f6367e103c4029b85ca0577d5769f6f80c8d9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
