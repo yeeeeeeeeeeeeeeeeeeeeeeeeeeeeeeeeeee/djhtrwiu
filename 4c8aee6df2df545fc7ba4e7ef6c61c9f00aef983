@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b236fb_a1a19518",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-magneton-sku393217.dts",
+        "patchSetId": 20
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1438397
+      },
+      "writtenOn": "2022-11-10T08:54:35Z",
+      "side": 1,
+      "message": "22000？",
+      "revId": "4c8aee6df2df545fc7ba4e7ef6c61c9f00aef983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
