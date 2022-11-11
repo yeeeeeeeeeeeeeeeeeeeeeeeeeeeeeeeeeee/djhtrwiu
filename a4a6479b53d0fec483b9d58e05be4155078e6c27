@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abb6011_561f7dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-11-11T06:34:27Z",
+      "side": 1,
+      "message": "Seems all dts matched with sku matrix table : \nhttps://docs.google.com/spreadsheets/d/1s1rziygCJE-anhckCvUjydnJArp4jKC_/edit?resourcekey\u003d0-yhUY6G1dhWcDKK3kkcw_Pg#gid\u003d355856586",
+      "revId": "a4a6479b53d0fec483b9d58e05be4155078e6c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a7e378_6b5df4fe",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-magneton-rev0-sku393216.dts",
+        "patchSetId": 21
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-11-11T06:34:27Z",
+      "side": 1,
+      "message": "Since magneton start from rev2, do we still need rev0/rev1 for magneton ?",
+      "revId": "a4a6479b53d0fec483b9d58e05be4155078e6c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
