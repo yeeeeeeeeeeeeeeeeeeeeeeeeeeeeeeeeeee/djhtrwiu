@@ -97,6 +97,8 @@ static const char irst_name[] = "INT3392";
 
 static const struct drm_driver driver;
 
+static void intel_shutdown_encoders(struct drm_i915_private *dev_priv);
+
 static int i915_get_bridge_dev(struct drm_i915_private *dev_priv)
 {
 	int domain = pci_domain_nr(to_pci_dev(dev_priv->drm.dev)->bus);
@@ -730,6 +732,8 @@ static void i915_driver_unregister(struct drm_i915_private *dev_priv)
 	intel_power_domains_disable(dev_priv);
 
 	intel_display_driver_unregister(dev_priv);
+
+	intel_shutdown_encoders(dev_priv);
 
 	intel_gt_driver_unregister(&dev_priv->gt);
 
