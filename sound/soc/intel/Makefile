@@ -1,3 +1,6 @@
+ccflags-y += -DDEBUG
+EXTRA_CFLAGS += -DDEBUG
+
 # SPDX-License-Identifier: GPL-2.0-only
 # Core support
 obj-$(CONFIG_SND_SOC) += common/
