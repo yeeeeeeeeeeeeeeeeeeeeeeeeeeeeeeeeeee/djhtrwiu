@@ -807,7 +807,11 @@ struct svm_range_list {
 	atomic_t			drain_pagefaults;
 	struct delayed_work		restore_work;
 	DECLARE_BITMAP(bitmap_supported, MAX_GPU_INSTANCE);
+<<<<<<< HEAD   (f1e94a FROMGIT: drm/edid: Dump the EDID when drm_edid_get_panel_id()
 	struct task_struct		*faulting_task;
+=======
+	struct task_struct 		*faulting_task;
+>>>>>>> BRANCH (b6ea7e Linux 5.15.79-rc1)
 };
 
 /* Process data */
