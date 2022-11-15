@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd3f3df_6410eb83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364981
+      },
+      "writtenOn": "2022-11-15T00:02:08Z",
+      "side": 1,
+      "message": "Merge request is approved b/245638157#comment135.",
+      "revId": "b7955732f94956f85318e01882d71f7074a540a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
