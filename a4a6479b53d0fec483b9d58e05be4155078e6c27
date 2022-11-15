@@ -33,6 +33,24 @@
       "message": "Since magneton start from rev2, do we still need rev0/rev1 for magneton ?",
       "revId": "a4a6479b53d0fec483b9d58e05be4155078e6c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45263cf_d772662e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-magneton-rev0-sku393216.dts",
+        "patchSetId": 21
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-11-15T02:53:50Z",
+      "side": 1,
+      "message": "Before rev2 we had ground test for Magneton.\nConfirmed with the QA team, there is no magneton DUT of rev0/rev1 currently under test, so we will delete it",
+      "parentUuid": "b4a7e378_6b5df4fe",
+      "revId": "a4a6479b53d0fec483b9d58e05be4155078e6c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
