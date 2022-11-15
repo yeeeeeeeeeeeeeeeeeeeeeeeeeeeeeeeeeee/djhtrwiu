@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53037cc3_ebb3618d",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-steelix.dtsi",
+        "patchSetId": 22
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-15T07:25:41Z",
+      "side": 0,
+      "message": "we\u0027re still checking why interrupt can\u0027t be shared. But in any case, you can still keep i2c with elan touchpad, and delete the node in the sku.dts that won\u0027t use it. eg.\n```\n\u0026i2c2 {\n   /delete-node/ touchpad@15;\n   touchpad@2c {\n      ...\n   };\n};\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "80811948ee494b122ecab18c6d844c66cf7ac889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
