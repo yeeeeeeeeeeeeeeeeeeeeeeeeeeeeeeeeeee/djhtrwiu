@@ -288,6 +288,7 @@ int ath11k_regd_update(struct ath11k *ar)
 		goto err;
 	}
 
+<<<<<<< HEAD   (f1e94a FROMGIT: drm/edid: Dump the EDID when drm_edid_get_panel_id()
 	before = jiffies;
 	while (true) {
 		acquired = rtnl_trylock();
@@ -307,6 +308,9 @@ int ath11k_regd_update(struct ath11k *ar)
 	ret = regulatory_set_wiphy_regd_sync(ar->hw->wiphy, regd_copy);
 	wiphy_unlock(ar->hw->wiphy);
 	rtnl_unlock();
+=======
+	ret = regulatory_set_wiphy_regd(ar->hw->wiphy, regd_copy);
+>>>>>>> BRANCH (b6ea7e Linux 5.15.79-rc1)
 
 	kfree(regd_copy);
 
