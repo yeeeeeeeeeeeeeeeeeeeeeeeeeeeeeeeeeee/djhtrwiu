@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59770ae_acf16a82",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 23
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-16T09:32:49Z",
+      "side": 0,
+      "message": "we still need EVT dts, as those devices were in our lab for testing.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 73
+      },
+      "revId": "f1e94a2e677b363af6dcf9c2c2e91d63b7570a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
