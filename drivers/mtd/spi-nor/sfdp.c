@@ -560,6 +560,7 @@ static int spi_nor_parse_bfpt(struct spi_nor *nor,
 	params->page_size = 1U << val;
 
 	/* Quad Enable Requirements. */
+	dev_err(nor->dev, "GD flash test:bfpt.15thdwords = 0x%x \n",bfpt.dwords[BFPT_DWORD(15)] & BFPT_DWORD15_QER_MASK);
 	switch (bfpt.dwords[BFPT_DWORD(15)] & BFPT_DWORD15_QER_MASK) {
 	case BFPT_DWORD15_QER_NONE:
 		params->quad_enable = NULL;
