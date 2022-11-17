@@ -103,6 +103,7 @@ extern int balloon_page_migrate(struct address_space *mapping,
  *			 the page->private assignment accordingly.
  * @balloon : pointer to balloon device
  * @page    : page to be assigned as a 'balloon page'
+ * @order   : order of page
  *
  * Caller must ensure the page is locked and the spin_lock protecting balloon
  * pages list is held before inserting a page into the balloon device.
@@ -154,10 +155,10 @@ static inline gfp_t balloon_mapping_gfp_mask(void)
 #else /* !CONFIG_BALLOON_COMPACTION */
 
 static inline void balloon_page_insert(struct balloon_dev_info *balloon,
-				       struct page *page)
+				       struct page *page, unsigned int order)
 {
 	__SetPageOffline(page);
-	list_add(&page->lru, &balloon->pages);
+	list_add(&page->lru, &balloon->pages_lists[order]);
 }
 
 static inline void balloon_page_delete(struct page *page)
