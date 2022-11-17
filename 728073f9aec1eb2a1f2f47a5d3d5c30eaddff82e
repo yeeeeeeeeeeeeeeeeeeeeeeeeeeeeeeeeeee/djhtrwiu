@@ -16,6 +16,23 @@
       "message": "Mark this as WIP before verification.",
       "revId": "728073f9aec1eb2a1f2f47a5d3d5c30eaddff82e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd840af4_781d4ba1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2022-11-17T01:00:25Z",
+      "side": 1,
+      "message": "+1 approved as CHROMIUM for chromeos-5.15.",
+      "revId": "728073f9aec1eb2a1f2f47a5d3d5c30eaddff82e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
