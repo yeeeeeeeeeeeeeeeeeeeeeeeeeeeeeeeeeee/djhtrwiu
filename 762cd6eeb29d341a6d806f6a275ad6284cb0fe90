@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05f9dd9_97bdd41e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381907
+      },
+      "writtenOn": "2022-11-17T10:59:37Z",
+      "side": 1,
+      "message": "Verified on craask and neried boards when system its low memory.",
+      "revId": "762cd6eeb29d341a6d806f6a275ad6284cb0fe90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
