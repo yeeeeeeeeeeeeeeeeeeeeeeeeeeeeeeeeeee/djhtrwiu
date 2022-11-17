@@ -628,6 +628,10 @@
 &sound {
 	compatible = "mediatek,mt8188_mt6359_evb";
 	//mediatek,hdmi-codec = <&hdmi0>;
+	mediatek,adsp = <&adsp>;
+	mediatek,dai-link = "ETDM1_IN_BE", "ETDM2_IN_BE",
+			"ETDM1_OUT_BE", "ETDM2_OUT_BE","ADDA_BE",
+			"AFE_SOF_DL2", "AFE_SOF_DL3", "AFE_SOF_UL4", "AFE_SOF_UL5";
 	pinctrl-names = "default";
 	pinctrl-0 = <&aud_pins_default>;
 	audio-routing =
