@@ -22,6 +22,30 @@
       },
       "revId": "f1e94a2e677b363af6dcf9c2c2e91d63b7570a9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f4d0e8_6b3c2203",
+        "filename": "arch/arm64/boot/dts/mediatek/Makefile",
+        "patchSetId": 23
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1465497
+      },
+      "writtenOn": "2022-11-17T04:15:05Z",
+      "side": 0,
+      "message": "Magneton is a no-touch project, so Google does not have rev0 and rev1 DUTs, and it is also confirmed internally that neither rev0 nor rev1 DUTs are in use.",
+      "parentUuid": "e59770ae_acf16a82",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 73
+      },
+      "revId": "f1e94a2e677b363af6dcf9c2c2e91d63b7570a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
