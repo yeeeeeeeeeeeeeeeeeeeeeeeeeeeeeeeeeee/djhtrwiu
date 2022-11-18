@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ce6f33_02473ab2",
+        "filename": "include/linux/balloon_compaction.h",
+        "patchSetId": 32
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1528219
+      },
+      "writtenOn": "2022-11-18T01:40:36Z",
+      "side": 1,
+      "message": "nit: Wrap this with \"( )\"",
+      "range": {
+        "startLine": 50,
+        "startChar": 26,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "eb28913d280ab094b94fef191e6b10d0976ab9e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
