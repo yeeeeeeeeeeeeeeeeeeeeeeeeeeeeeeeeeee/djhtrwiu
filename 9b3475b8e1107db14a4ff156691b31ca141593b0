@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94317d63_a417c657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1413162
+      },
+      "writtenOn": "2022-11-18T16:26:50Z",
+      "side": 1,
+      "message": "abandon this ...will resubmit with proper commit message",
+      "revId": "9b3475b8e1107db14a4ff156691b31ca141593b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
