@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8983d06a_52e360ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-18T14:11:51Z",
+      "side": 1,
+      "message": "FWIW, I am not sure if Tricium reports on FIXUP: patches adds any value.",
+      "revId": "6f16d1a101841c07588444f1b5ef39185a0b7ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
