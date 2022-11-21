@@ -821,8 +821,8 @@
 						 <&mmsys CLK_MM_SMI_COMMON>,
 						 <&mmsys CLK_MM_SMI_GALS>,
 						 <&mmsys CLK_MM_SMI_IOMMU>;
-					clock-names = "dis0", "dis1", "dis-0", "dis-1",
-						     "dis-2", "dis-3";
+					clock-names = "disp", "mdp", "smi_infra", "smi_common",
+						     "smi_gals", "smi_iommu";
 					mediatek,infracfg = <&infracfg_ao>;
 					#address-cells = <1>;
 					#size-cells = <0>;
@@ -832,7 +832,7 @@
 						reg = <MT8186_POWER_DOMAIN_VDEC>;
 						clocks = <&topckgen CLK_TOP_VDEC>,
 							 <&vdecsys CLK_VDEC_LARB1_CKEN>;
-						clock-names = "vdec0", "vdec-0";
+						clock-names = "vdec0", "larb";
 						mediatek,infracfg = <&infracfg_ao>;
 						#power-domain-cells = <0>;
 					};
@@ -846,8 +846,8 @@
 							 <&topckgen CLK_TOP_SENINF3>,
 							 <&topckgen CLK_TOP_CAMTM>,
 							 <&camsys CLK_CAM2MM_GALS>;
-						clock-names = "cam0", "cam1", "cam2", "cam3",
-							     "cam4", "cam5", "cam-0";
+						clock-names = "cam-top", "cam0", "cam1", "cam2",
+							     "cam3", "cam-tm", "gals";
 						mediatek,infracfg = <&infracfg_ao>;
 						#address-cells = <1>;
 						#size-cells = <0>;
@@ -868,7 +868,7 @@
 						reg = <MT8186_POWER_DOMAIN_IMG>;
 						clocks = <&topckgen CLK_TOP_IMG1>,
 							 <&imgsys1 CLK_IMG1_GALS_IMG1>;
-						clock-names = "img0", "img-0";
+						clock-names = "img-top", "gals";
 						mediatek,infracfg = <&infracfg_ao>;
 						#address-cells = <1>;
 						#size-cells = <0>;
@@ -887,8 +887,8 @@
 							 <&ipesys CLK_IPE_LARB20>,
 							 <&ipesys CLK_IPE_SMI_SUBCOM>,
 							 <&ipesys CLK_IPE_GALS_IPE>;
-						clock-names = "ipe0", "ipe-0", "ipe-1", "ipe-2",
-							     "ipe-3";
+						clock-names = "ipe-top", "ipe-larb0", "ipe-larb1", "ipe-smi",
+							     "ipe-gals";
 						mediatek,infracfg = <&infracfg_ao>;
 						#power-domain-cells = <0>;
 					};
@@ -897,7 +897,7 @@
 						reg = <MT8186_POWER_DOMAIN_VENC>;
 						clocks = <&topckgen CLK_TOP_VENC>,
 							 <&vencsys CLK_VENC_CKE1_VENC>;
-						clock-names = "venc0", "venc-0";
+						clock-names = "venc0", "larb";
 						mediatek,infracfg = <&infracfg_ao>;
 						#power-domain-cells = <0>;
 					};
@@ -907,7 +907,7 @@
 						clocks = <&topckgen CLK_TOP_WPE>,
 							 <&wpesys CLK_WPE_SMI_LARB8_CK_EN>,
 							 <&wpesys CLK_WPE_SMI_LARB8_PCLK_EN>;
-						clock-names = "wpe0", "wpe-0", "wpe-1";
+						clock-names = "wpe0", "larb-ck", "larb-pclk";
 						mediatek,infracfg = <&infracfg_ao>;
 						#power-domain-cells = <0>;
 					};
