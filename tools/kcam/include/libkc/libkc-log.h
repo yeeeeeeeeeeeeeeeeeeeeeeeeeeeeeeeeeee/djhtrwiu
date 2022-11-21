@@ -8,6 +8,7 @@
 #ifndef LIBKC_LOG_H_
 #define LIBKC_LOG_H_
 
+#include <unistd.h>
 #include <errno.h>
 #include <stdio.h>
 #include <stdarg.h>
