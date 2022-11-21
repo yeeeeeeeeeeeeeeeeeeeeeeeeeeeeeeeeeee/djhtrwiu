@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d9dfb6c_9de7a1b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-11-21T09:45:17Z",
+      "side": 1,
+      "message": "Please check the diffs between patchset 1 and patchset 4 about how the conflicts were resolved.\n\nThe major changes are:\n1. Use cpu_latency_qos_*() instead of pm_qos_*(). [1] is an upstream patch that does a similar modification.\n2. Removal of cpufreq_svs_notifier. The notifier only makes sure the adjustment is within the limits. But in the upstream version, the function already asks for min_uV and max_uV and seems to check the limit on adjustments[2].\n\n[1]: https://chromium.googlesource.com/chromiumos/third_party/kernel/+/4d4dda487a364e601a926443adf731b6fe64ae21%5E%21/\n[2]: https://elixir.bootlin.com/linux/latest/source/drivers/opp/core.c#L1729",
+      "revId": "2f125b58ef6ab8e5f74085d5742758743c6cbb8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
