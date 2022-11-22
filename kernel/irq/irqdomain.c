@@ -607,6 +607,21 @@ int irq_domain_associate(struct irq_domain *domain, unsigned int virq,
 
 	return 0;
 }
+<<<<<<< HEAD   (542eb5 FIXUP: FROMLIST: drm/bridge: it6505: handle HDCP request)
+=======
+
+int irq_domain_associate(struct irq_domain *domain, unsigned int virq,
+			 irq_hw_number_t hwirq)
+{
+	int ret;
+
+	mutex_lock(&domain->map_mutex);
+	ret = __irq_domain_associate(domain, virq, hwirq);
+	mutex_unlock(&domain->map_mutex);
+
+	return ret;
+}
+>>>>>>> CHANGE (a0a9cb FROMLIST: irqdomain: use per-domain mutex for associations)
 EXPORT_SYMBOL_GPL(irq_domain_associate);
 
 void irq_domain_associate_many(struct irq_domain *domain, unsigned int irq_base,
@@ -714,7 +729,7 @@ unsigned int irq_create_mapping_affinity(struct irq_domain *domain,
 		return 0;
 	}
 
-	if (irq_domain_associate(domain, virq, hwirq)) {
+	if (__irq_domain_associate(domain, virq, hwirq)) {
 		irq_free_desc(virq);
 		return 0;
 	}
