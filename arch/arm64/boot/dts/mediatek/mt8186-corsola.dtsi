@@ -2031,6 +2031,20 @@
 	};
 };
 
+&ssusb0 {
+	status = "okay";
+
+	dr_mode = "host";
+	vbus-supply = <&pp3300_s3>;
+};
+
+&ssusb1 {
+	status = "okay";
+
+	dr_mode = "host";
+	vbus-supply = <&usb_p1_vbus>;
+};
+
 &u3phy0 {
 	status = "okay";
 };
@@ -2044,17 +2058,15 @@
 	status = "okay";
 };
 
-&xhci0 {
+&usb_host0 {
 	status = "okay";
 
 	vbus-supply = <&pp3300_s3>;
 };
 
-&xhci1 {
+&usb_host1 {
 	status = "okay";
 
-	#address-cells = <2>;
-	#size-cells = <2>;
 	vbus-supply = <&usb_p1_vbus>;
 };
 
