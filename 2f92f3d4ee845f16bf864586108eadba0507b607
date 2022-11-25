@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a36d4ff_3a6653ef",
+        "filename": "drivers/gpu/drm/bridge/ite-it6505.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-11-25T07:15:07Z",
+      "side": 1,
+      "message": "since this is introduced by https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4054186/3.\nI wonder if you can help ITE to upstream this patch:\n1. send this patch first and without adding .trigger.\n2. FROMLIST: drm: bridge: it6505: bridge to hdmi-codec\n\nOr merge 1 \u0026 2 and name it as \"drm/bridge: it6505: Add audio support\"",
+      "range": {
+        "startLine": 2901,
+        "startChar": 1,
+        "endLine": 2901,
+        "endChar": 33
+      },
+      "revId": "2f92f3d4ee845f16bf864586108eadba0507b607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
