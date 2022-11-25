@@ -16,6 +16,24 @@
       "message": "A bit different with https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/3971798/4",
       "revId": "7901880f047d49c91d09ce9d1a6f775375248ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23359f31_24d15ea0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-11-25T15:55:56Z",
+      "side": 1,
+      "message": "Fixed. I didn\u0027t resolve the conflict correctly 😞\nI didn\u0027t verify the modified version (patchset 3), despite that the diff is small",
+      "parentUuid": "d06bae72_b27c4916",
+      "revId": "7901880f047d49c91d09ce9d1a6f775375248ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
