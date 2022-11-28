@@ -51,6 +51,24 @@
       "parentUuid": "9b33fa1f_3ad68cf7",
       "revId": "e1f26008fb6f0a9cf353e9b2bbcd5d063e0d9fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12510a8f_ca2f0260",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-28T18:49:29Z",
+      "side": 1,
+      "message": "Problem is that files were moved around, so the upstream changes don\u0027t match the changes in our tree. I just found the resolution suspicious and checked manually for the spi code changes between v5.15.79 and v5.15.80.",
+      "parentUuid": "2007da4c_a507609e",
+      "revId": "e1f26008fb6f0a9cf353e9b2bbcd5d063e0d9fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
