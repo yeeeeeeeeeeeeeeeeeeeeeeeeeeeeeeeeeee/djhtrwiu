@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf92658_78db46fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-28T08:40:12Z",
+      "side": 1,
+      "message": "Conflict(s):\ndrivers/spi/spi-intel-pci.c:\nThis file has been moved from drivers/mtd/spi-nor/controllers/intel-spi-pci.c since [e35284420cb64 BACKPORT: mtd: spi-nor: intel-spi: Convert to SPI MEM\n]. This is actually not a conflict, the git command handled it correctly without conflict.\n\ndrivers/spi/spi-intel.c:\nThis file has been moved from drivers/mtd/spi-nor/controllers/intel-spi.c since [e35284420cb64 BACKPORT: mtd: spi-nor: intel-spi: Convert to SPI MEM\n]. This is actually not a conflict, the git command handled it correctly without conflict.\n\ndrivers/usb/dwc3/host.c:\nThe commit [0f847462fea16 Revert \"usb: dwc3: disable USB core PHY management\"] in stable release conflicts with “81a004127ac02 UPSTREAM: usb: dwc3: Drop unneeded calls to platform_get_resource_byname()” in CrOS branch.\nResolution: The two commits are unrelated, apply both changes.",
+      "revId": "e1f26008fb6f0a9cf353e9b2bbcd5d063e0d9fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
