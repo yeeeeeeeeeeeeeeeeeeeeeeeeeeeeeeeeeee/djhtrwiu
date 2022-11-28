@@ -16,6 +16,23 @@
       "message": "Conflict(s):\ndrivers/spi/spi-intel-pci.c:\nThis file has been moved from drivers/mtd/spi-nor/controllers/intel-spi-pci.c since [e35284420cb64 BACKPORT: mtd: spi-nor: intel-spi: Convert to SPI MEM\n]. This is actually not a conflict, the git command handled it correctly without conflict.\n\ndrivers/spi/spi-intel.c:\nThis file has been moved from drivers/mtd/spi-nor/controllers/intel-spi.c since [e35284420cb64 BACKPORT: mtd: spi-nor: intel-spi: Convert to SPI MEM\n]. This is actually not a conflict, the git command handled it correctly without conflict.\n\ndrivers/usb/dwc3/host.c:\nThe commit [0f847462fea16 Revert \"usb: dwc3: disable USB core PHY management\"] in stable release conflicts with “81a004127ac02 UPSTREAM: usb: dwc3: Drop unneeded calls to platform_get_resource_byname()” in CrOS branch.\nResolution: The two commits are unrelated, apply both changes.",
       "revId": "e1f26008fb6f0a9cf353e9b2bbcd5d063e0d9fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b33fa1f_3ad68cf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2022-11-28T16:28:48Z",
+      "side": 1,
+      "message": "I think the conflict resolution may be missing some of the stable release changes.\n\na9b964ed7cf9 spi: intel: Use correct mask for flash and protected regions\nf4eb68642ed3 mtd: spi-nor: intel-spi: Disable write protection only if asked\n5e61dffb16dc spi: intel: Fix the offset to get the 64K erase opcode",
+      "revId": "e1f26008fb6f0a9cf353e9b2bbcd5d063e0d9fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
