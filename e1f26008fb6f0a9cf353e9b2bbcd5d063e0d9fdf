@@ -33,6 +33,24 @@
       "message": "I think the conflict resolution may be missing some of the stable release changes.\n\na9b964ed7cf9 spi: intel: Use correct mask for flash and protected regions\nf4eb68642ed3 mtd: spi-nor: intel-spi: Disable write protection only if asked\n5e61dffb16dc spi: intel: Fix the offset to get the 64K erase opcode",
       "revId": "e1f26008fb6f0a9cf353e9b2bbcd5d063e0d9fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2007da4c_a507609e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2022-11-28T16:36:11Z",
+      "side": 1,
+      "message": "When I run the merge, I see conflict markers. But I don\u0027t see which incoming patches made the changes, following the normal way I search for those. How to do that here?",
+      "parentUuid": "9b33fa1f_3ad68cf7",
+      "revId": "e1f26008fb6f0a9cf353e9b2bbcd5d063e0d9fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
