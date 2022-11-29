@@ -69,6 +69,24 @@
       "parentUuid": "2007da4c_a507609e",
       "revId": "e1f26008fb6f0a9cf353e9b2bbcd5d063e0d9fdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd18b2b5_c045e667",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2022-11-29T01:41:22Z",
+      "side": 1,
+      "message": "Thanks for the catching. One of the mentioned patches, [f4eb68642ed3 mtd: spi-nor: intel-spi: Disable write protection only if asked], is already in the CrOS branch as [d7470762d18a0 UPSTREAM: mtd: spi-nor: intel-spi: Disable write protection only if asked] before the file moves, we I merge the other two into CrOS.",
+      "parentUuid": "12510a8f_ca2f0260",
+      "revId": "e1f26008fb6f0a9cf353e9b2bbcd5d063e0d9fdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
