@@ -67,6 +67,8 @@ static DEFINE_PER_CPU_DECRYPTED(struct kvm_vcpu_pv_apf_data, apf_reason) __align
 DEFINE_PER_CPU_DECRYPTED(struct kvm_steal_time, steal_time) __aligned(64) __visible;
 static int has_steal_clock = 0;
 
+static DEFINE_PER_CPU_DECRYPTED(u64, boosted) __aligned(64);
+
 static int has_guest_poll = 0;
 /*
  * No need for any "IO delay" on KVM
@@ -333,6 +335,22 @@ static void kvm_register_steal_time(void)
 
 static DEFINE_PER_CPU_DECRYPTED(unsigned long, kvm_apic_eoi) = KVM_PV_EOI_DISABLED;
 
+void
+kvm_unboost_me(void)
+{
+	u64 b;
+
+	/*
+	 * XXX make sure we unboost if we return from irq, aren't RT and
+	 * didn't schedule.
+	 */
+	b = __this_cpu_xchg(boosted, 0);
+	if (b) {
+		trace_printk("unboosting\n");
+		kvm_hypercall0(KVM_HC_UNBOOST);
+	}
+}
+
 static notrace void kvm_guest_apic_eoi_write(u32 reg, u32 val)
 {
 	/**
@@ -381,6 +399,14 @@ static void kvm_guest_cpu_init(void)
 	if (has_steal_clock)
 		kvm_register_steal_time();
 
+	if (kvm_para_has_feature(KVM_FEATURE_BOOSTED)) {
+		unsigned long pa;
+
+		pa = slow_virt_to_phys(this_cpu_ptr(&boosted)) |
+		   KVM_MSR_ENABLED;
+		wrmsrl(MSR_KVM_BOOSTED, pa);
+		pr_alert("XXX enabling boosted\n");
+	}
 #ifdef CONFIG_KVM_PREEMPT_COUNT_REPORTING
 	if (kvm_para_has_feature(KVM_FEATURE_PREEMPT_COUNT)) {
 		unsigned long pa;

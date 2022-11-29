@@ -4693,6 +4693,9 @@ restart:
  *
  * WARNING: must be called with preemption disabled!
  */
+
+extern void kvm_unboost_me(void);
+
 static void __sched notrace __schedule(bool preempt)
 {
 	struct task_struct *prev, *next;
@@ -4782,6 +4785,10 @@ static void __sched notrace __schedule(bool preempt)
 	next = pick_next_task(rq, prev, &rf);
 	clear_tsk_need_resched(prev);
 	clear_preempt_need_resched();
+
+	/* XXX is there a better way? */
+	if (next->sched_class == &fair_sched_class)
+		kvm_unboost_me();
 
 	trace_android_rvh_schedule(prev, next, rq);
 	if (likely(prev != next)) {
