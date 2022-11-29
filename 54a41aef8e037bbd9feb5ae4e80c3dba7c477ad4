@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd5dc545_a9da3a75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559497
+      },
+      "writtenOn": "2022-11-29T08:01:23Z",
+      "side": 1,
+      "message": "connect to the external display via HDMI cable:\n\n1.re-plug 10 times pass\n2.S/R 10 times pass\n3.power off/on 10 times pass\n4.(Through type-c expansion dock) re-plug 10 times pass",
+      "revId": "54a41aef8e037bbd9feb5ae4e80c3dba7c477ad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
