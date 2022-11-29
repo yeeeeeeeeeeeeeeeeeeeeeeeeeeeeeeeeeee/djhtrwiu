@@ -10,7 +10,7 @@ static int chv3_ssm2603_hw_params(struct snd_pcm_substream *substream,
 	struct snd_soc_pcm_runtime *rtd = asoc_substream_to_rtd(substream);
 	struct snd_soc_dai *dai = asoc_rtd_to_codec(rtd, 0);
 
-	return snd_soc_dai_set_sysclk(dai, 0, 11289600, SND_SOC_CLOCK_IN);
+	return snd_soc_dai_set_sysclk(dai, 0, 22579200, SND_SOC_CLOCK_IN);
 }
 
 static const struct snd_soc_ops chv3_ssm2603_ops = {
