@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25dd8974_3776b04f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330130
+      },
+      "writtenOn": "2022-11-30T07:42:07Z",
+      "side": 1,
+      "message": "Flicker problem is tested: no flicker found.\nSuspend Stress test: pass over 250 cycles.",
+      "revId": "d03af2c72854c153c96c04fe6d13de170e097633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
