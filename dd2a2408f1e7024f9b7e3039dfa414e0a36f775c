@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2270bd9b_dfa66dda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314116
+      },
+      "writtenOn": "2022-11-30T03:45:33Z",
+      "side": 1,
+      "message": "Would be good if someone can change the bot settings to add cros-wifi-reviews@google.com as default reviewer",
+      "revId": "dd2a2408f1e7024f9b7e3039dfa414e0a36f775c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
