@@ -16,6 +16,23 @@
       "message": "Would be good if someone can change the bot settings to add cros-wifi-reviews@google.com as default reviewer",
       "revId": "dd2a2408f1e7024f9b7e3039dfa414e0a36f775c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "500148ac_dfff9150",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158184
+      },
+      "writtenOn": "2022-11-30T20:47:02Z",
+      "side": 1,
+      "message": "Patch lgtm, but it looks like it should also apply to other kernels. I spot-checked 4.19, 5.10 and 5.15 and afaict they could all use the fix. @Jun, would you be ok with cherry-picking to other kernels?",
+      "revId": "dd2a2408f1e7024f9b7e3039dfa414e0a36f775c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
