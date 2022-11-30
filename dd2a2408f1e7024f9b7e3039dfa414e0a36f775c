@@ -33,6 +33,24 @@
       "message": "Patch lgtm, but it looks like it should also apply to other kernels. I spot-checked 4.19, 5.10 and 5.15 and afaict they could all use the fix. @Jun, would you be ok with cherry-picking to other kernels?",
       "revId": "dd2a2408f1e7024f9b7e3039dfa414e0a36f775c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9a1454_a77f64fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2022-11-30T20:58:46Z",
+      "side": 1,
+      "message": "Sure, Nicolas. Will cherry-pick it to other kernels today.",
+      "parentUuid": "500148ac_dfff9150",
+      "revId": "dd2a2408f1e7024f9b7e3039dfa414e0a36f775c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
