@@ -33,6 +33,24 @@
       "message": "CQ is still building it: https://ci.chromium.org/p/chromeos/builders/cq/arm-generic-kernel-v4_19-cq/b8795985052611947025? (failed).\n\nMaybe, this code path should be disabled in kernel config?",
       "revId": "ec2aa07d786db44b3a391739d9027300ce8b30b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1680da0f_add3a18a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2022-12-02T00:52:14Z",
+      "side": 1,
+      "message": "Ah, I guess it\u0027s because it\u0027s building it as part of arm-generic kernel. I guess it\u0027s fine for now. If you want to disable the config for arm-generic I\u0027d +2 that. ...or we just wait for everyone to uprev off of 4.19 and then we stop caring.",
+      "parentUuid": "31b91388_460678b8",
+      "revId": "ec2aa07d786db44b3a391739d9027300ce8b30b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
