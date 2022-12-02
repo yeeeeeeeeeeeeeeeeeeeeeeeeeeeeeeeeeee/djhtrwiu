@@ -37,7 +37,7 @@ void rate_control_rate_init(struct sta_info *sta)
 	struct ieee80211_supported_band *sband;
 	struct ieee80211_chanctx_conf *chanctx_conf;
 
-	ieee80211_sta_set_rx_nss(&sta->deflink);
+	ieee80211_sta_set_rx_nss(sta, 0);
 
 	if (!ref)
 		return;
@@ -270,18 +270,17 @@ static void rate_control_free(struct ieee80211_local *local,
 	kfree(ctrl_ref);
 }
 
-void ieee80211_check_rate_mask(struct ieee80211_link_data *link)
+void ieee80211_check_rate_mask(struct ieee80211_sub_if_data *sdata)
 {
-	struct ieee80211_sub_if_data *sdata = link->sdata;
 	struct ieee80211_local *local = sdata->local;
 	struct ieee80211_supported_band *sband;
-	u32 user_mask, basic_rates = link->conf->basic_rates;
+	u32 user_mask, basic_rates = sdata->vif.bss_conf.basic_rates;
 	enum nl80211_band band;
 
-	if (WARN_ON(!link->conf->chandef.chan))
+	if (WARN_ON(!sdata->vif.bss_conf.chandef.chan))
 		return;
 
-	band = link->conf->chandef.chan->band;
+	band = sdata->vif.bss_conf.chandef.chan->band;
 	if (nl80211_is_s1ghz(band)) {
 		/* TODO */
 		return;
