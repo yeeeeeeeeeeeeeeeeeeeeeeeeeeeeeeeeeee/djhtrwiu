@@ -16,6 +16,23 @@
       "message": "b",
       "revId": "97053f72e3ec5797ec481fe438b168c8bf823aeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "202c14c9_3976315c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2022-12-02T22:07:28Z",
+      "side": 1,
+      "message": "Hi Benson, Can you please review this series? These patches are in Greg\u0027s USB next tree, so should be making it into Linux 6.2",
+      "revId": "97053f72e3ec5797ec481fe438b168c8bf823aeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
