@@ -963,8 +963,12 @@ static void mmio_invalidate_full(struct intel_gt *gt)
 			continue;
 
 		if (GRAPHICS_VER(i915) == 12 && (engine->class == VIDEO_DECODE_CLASS ||
+<<<<<<< HEAD   (9b46e1 FROMGIT: debugobjects: Print object pointer in debug_print_o)
 		    engine->class == VIDEO_ENHANCEMENT_CLASS ||
 		    engine->class == COMPUTE_CLASS))
+=======
+		    engine->class == VIDEO_ENHANCEMENT_CLASS))
+>>>>>>> BRANCH (e4a723 Linux 5.15.81)
 			rb.bit = _MASKED_BIT_ENABLE(rb.bit);
 
 		intel_uncore_write_fw(uncore, rb.reg, rb.bit);
