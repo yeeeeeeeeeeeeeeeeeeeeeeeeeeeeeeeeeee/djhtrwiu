@@ -16,6 +16,69 @@
       "message": "Flicker problem is tested: no flicker found.\nSuspend Stress test: pass over 250 cycles.",
       "revId": "d03af2c72854c153c96c04fe6d13de170e097633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0b5b51_ccec347c",
+        "filename": "drivers/gpu/drm/amd/display/dc/dce/dmub_psr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-12-07T17:14:20Z",
+      "side": 1,
+      "message": "Why does the commit title say \"Waiting for 1 frame\", but this is `2`?",
+      "range": {
+        "startLine": 313,
+        "startChar": 47,
+        "endLine": 313,
+        "endChar": 48
+      },
+      "revId": "d03af2c72854c153c96c04fe6d13de170e097633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e985f29_1a1320ba",
+        "filename": "drivers/gpu/drm/amd/display/dmub/inc/dmub_cmd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-12-07T17:14:20Z",
+      "side": 1,
+      "message": "Combine this to 1 padding/reserved entry, rather than 2.",
+      "range": {
+        "startLine": 1427,
+        "startChar": 0,
+        "endLine": 1439,
+        "endChar": 14
+      },
+      "revId": "d03af2c72854c153c96c04fe6d13de170e097633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e2de1b4_e8f9e46c",
+        "filename": "drivers/gpu/drm/amd/display/include/ddc_service_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2022-12-07T17:14:20Z",
+      "side": 1,
+      "message": "Which CL introduced this? Can it be backported also, rather than manually adding it here?",
+      "revId": "d03af2c72854c153c96c04fe6d13de170e097633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
