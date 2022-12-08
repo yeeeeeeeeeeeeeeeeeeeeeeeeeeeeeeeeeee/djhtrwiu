@@ -2260,10 +2260,28 @@ void vfio_pci_core_uninit_device(struct vfio_pci_core_device *vdev)
 }
 EXPORT_SYMBOL_GPL(vfio_pci_core_uninit_device);
 
+static void vfio_pci_core_acpi_notify(acpi_handle handle,
+				      u32 event,
+				      void *data)
+{
+	struct vfio_pci_core_device *vdev = (struct vfio_pci_core_device *)data;
+	struct pci_dev *pdev = vdev->pdev;
+	struct device *dev = &pdev->dev;
+	struct acpi_device *adev = ACPI_COMPANION(dev);
+
+	printk("DDD vfio_pci_core_acpi_notify %08X", event);
+	
+	acpi_bus_generate_netlink_event(adev->pnp.device_class,
+					dev_name(dev),
+					event,
+					0);
+}
+
 int vfio_pci_core_register_device(struct vfio_pci_core_device *vdev)
 {
 	struct pci_dev *pdev = vdev->pdev;
 	struct device *dev = &pdev->dev;
+	struct acpi_device *adev = ACPI_COMPANION(&pdev->dev);
 	int ret;
 
 	/* Drivers must set the vfio_pci_core_device to their drvdata */
@@ -2328,6 +2346,18 @@ int vfio_pci_core_register_device(struct vfio_pci_core_device *vdev)
 	ret = vfio_register_group_dev(&vdev->vdev);
 	if (ret)
 		goto out_power;
+
+	if (adev) {
+		if (ACPI_FAILURE(acpi_install_notify_handler(adev->handle,
+							     ACPI_DEVICE_NOTIFY,
+							     vfio_pci_core_acpi_notify,
+							     (void *)vdev))) {
+			printk("DDD install acpi notify handler failed!");
+			goto out_power;
+		}
+	} else {
+		printk("DDD no companion device!");
+	}
 	return 0;
 
 out_power:
@@ -2344,7 +2374,13 @@ EXPORT_SYMBOL_GPL(vfio_pci_core_register_device);
 void vfio_pci_core_unregister_device(struct vfio_pci_core_device *vdev)
 {
 	struct pci_dev *pdev = vdev->pdev;
+	struct acpi_device *adev = ACPI_COMPANION(&pdev->dev);
 
+	if (adev) {
+		acpi_remove_notify_handler(adev->handle,
+					   ACPI_DEVICE_NOTIFY,
+					   vfio_pci_core_acpi_notify);
+	}
 	vfio_pci_core_sriov_configure(pdev, 0);
 
 	vfio_unregister_group_dev(&vdev->vdev);
