@@ -22,6 +22,30 @@
       },
       "revId": "05b1b1396e4a7f30f65d7592965dee309a7e2644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55063fa1_9ae7cc52",
+        "filename": "arch/arm64/include/asm/pgtable.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2022-12-08T17:00:20Z",
+      "side": 1,
+      "message": "to keep the bot less unhappy:\n\n```\n- +#define arch_has_hw_pte_young        cpu_has_hw_af\n+ +#define arch_has_hw_pte_young cpu_has_hw_af\n```",
+      "parentUuid": "4feee0a0_56fce951",
+      "range": {
+        "startLine": 980,
+        "startChar": 29,
+        "endLine": 980,
+        "endChar": 30
+      },
+      "revId": "05b1b1396e4a7f30f65d7592965dee309a7e2644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
