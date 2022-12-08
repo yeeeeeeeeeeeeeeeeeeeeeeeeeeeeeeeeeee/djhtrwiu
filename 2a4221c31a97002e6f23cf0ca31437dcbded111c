@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c14b3a_261a04c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2022-12-08T07:03:13Z",
+      "side": 1,
+      "message": "Squashed CL:2215661 into this commit and modified the commit message accordingly.",
+      "revId": "2a4221c31a97002e6f23cf0ca31437dcbded111c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
