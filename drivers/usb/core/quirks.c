@@ -640,17 +640,94 @@ static int usb_amd_resume_quirk(struct usb_device *udev)
 	return 0;
 }
 
-static int usb_kinox_typec_lpm_quirk(struct usb_device *udev)
+static int chromeos_typec_lpm_quirks(struct usb_device *udev)
 {
-	/* Platform is Kinox Chromebox */
-	if (!(dmi_match(DMI_SYS_VENDOR, "Google")  &&
-		  dmi_match(DMI_PRODUCT_NAME, "Kinox")))
+	static const struct dmi_system_id cros_sysids[] = {
+		{
+			.ident = "Chromebox Kinox",
+			.matches = {
+				DMI_MATCH(DMI_PRODUCT_NAME, "Kinox"),
+			},
+		},
+		{
+			.ident = "Chromebook Volmar",
+			.matches = {
+				DMI_MATCH(DMI_PRODUCT_NAME, "Volmar"),
+			},
+		},
+		{
+			.ident = "Chromebook Osiris",
+			.matches = {
+				DMI_MATCH(DMI_PRODUCT_NAME, "Osiris"),
+			},
+		},
+		{
+			.ident = "Chromebook Mithrax",
+			.matches = {
+				DMI_MATCH(DMI_PRODUCT_NAME, "Mithrax"),
+			},
+		},
+		{
+			.ident = "Chromebook Felwinter",
+			.matches = {
+				DMI_MATCH(DMI_PRODUCT_NAME, "Felwinter"),
+			},
+		},
+		{
+			.ident = "Chromebook Taeko",
+			.matches = {
+				DMI_MATCH(DMI_PRODUCT_NAME, "Taeko"),
+			},
+		},
+		{
+			.ident = "Chromebook Gimble",
+			.matches = {
+				DMI_MATCH(DMI_PRODUCT_NAME, "Gimble"),
+			},
+		},
+		{
+			.ident = "Chromebook Taniks",
+			.matches = {
+				DMI_MATCH(DMI_PRODUCT_NAME, "Taniks"),
+			},
+		},
+		{
+			.ident = "Chromebook Marasov",
+			.matches = {
+				DMI_MATCH(DMI_PRODUCT_NAME, "Marasov"),
+			},
+		},
+		{
+			.ident = "Chromebox Gaelin",
+			.matches = {
+				DMI_MATCH(DMI_PRODUCT_NAME, "Gaelin"),
+			},
+		},
+		{
+			.ident = "Chromebook Zavala",
+			.matches = {
+				DMI_MATCH(DMI_PRODUCT_NAME, "Zavala"),
+			},
+		},
+
+		{ }   /* terminate list */
+	};
+
+	if (!dmi_match(DMI_SYS_VENDOR, "Google") ||
+		(!dmi_match(DMI_PRODUCT_FAMILY, "Google_Brask") &&
+		 !dmi_match(DMI_PRODUCT_FAMILY, "Google_Brya")))
 		return 0;
 
-	/* USB3.2 Gen2x1 device attached directly to Type-C port root hub*/
+	if (!dmi_check_system(cros_sysids))
+		return 0;
+
+	/* USB3 Gen2 device attached directly to Type-C port root hub*/
 	if (udev->bus->busnum == 2 && udev->level == 1 &&
-		udev->speed == USB_SPEED_SUPER_PLUS)
+		(udev->portnum == 1 || udev->portnum == 2) &&
+		udev->speed == USB_SPEED_SUPER_PLUS) {
+		dev_info(&udev->dev, "USB3 Gen2 device plug-in Type-C port with PS8815, disabling LPM\n");
 		return 1;
+	}
 
 	return 0;
 }
@@ -709,7 +786,7 @@ void usb_detect_quirks(struct usb_device *udev)
 		udev->quirks |= usb_detect_static_quirks(udev,
 				usb_amd_resume_quirk_list);
 
-	if (usb_kinox_typec_lpm_quirk(udev))
+	if (chromeos_typec_lpm_quirks(udev))
 		udev->quirks |= USB_QUIRK_NO_LPM;
 
 	udev->quirks ^= usb_detect_dynamic_quirks(udev);
