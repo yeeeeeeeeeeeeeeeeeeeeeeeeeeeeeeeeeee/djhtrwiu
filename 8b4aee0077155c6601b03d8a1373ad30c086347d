@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23c16d1_b80e8237",
+        "filename": "arch/arm64/include/asm/pgtable.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1293642
+      },
+      "writtenOn": "2022-12-09T00:00:34Z",
+      "side": 1,
+      "message": "Two tabs, according to the bot:\n\n```\n- +#define arch_has_hw_pte_young        cpu_has_hw_af\n+ +#define arch_has_hw_pte_young    cpu_has_hw_af\n```",
+      "range": {
+        "startLine": 980,
+        "startChar": 29,
+        "endLine": 980,
+        "endChar": 30
+      },
+      "revId": "8b4aee0077155c6601b03d8a1373ad30c086347d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
