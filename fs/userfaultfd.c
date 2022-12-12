@@ -1941,8 +1941,8 @@ static int userfaultfd_api(struct userfaultfd_ctx *ctx,
 	if (uffdio_api.api != UFFD_API || (features & ~UFFD_API_FEATURES))
 		goto err_out;
 	ret = -EPERM;
-	if ((features & UFFD_FEATURE_EVENT_FORK) && !capable(CAP_SYS_PTRACE))
-		goto err_out;
+	// if ((features & UFFD_FEATURE_EVENT_FORK) && !capable(CAP_SYS_PTRACE))
+	// 	goto err_out;
 	/* report all available features and ioctls to userland */
 	uffdio_api.features = UFFD_API_FEATURES;
 #ifndef CONFIG_HAVE_ARCH_USERFAULTFD_MINOR
@@ -2067,14 +2067,14 @@ SYSCALL_DEFINE1(userfaultfd, int, flags)
 	struct userfaultfd_ctx *ctx;
 	int fd;
 
-	if (!sysctl_unprivileged_userfaultfd &&
-	    (flags & UFFD_USER_MODE_ONLY) == 0 &&
-	    !capable(CAP_SYS_PTRACE)) {
-		printk_once(KERN_WARNING "uffd: Set unprivileged_userfaultfd "
-			"sysctl knob to 1 if kernel faults must be handled "
-			"without obtaining CAP_SYS_PTRACE capability\n");
-		return -EPERM;
-	}
+	// if (!sysctl_unprivileged_userfaultfd &&
+	//     (flags & UFFD_USER_MODE_ONLY) == 0 &&
+	//     !capable(CAP_SYS_PTRACE)) {
+	// 	printk_once(KERN_WARNING "uffd: Set unprivileged_userfaultfd "
+	// 		"sysctl knob to 1 if kernel faults must be handled "
+	// 		"without obtaining CAP_SYS_PTRACE capability\n");
+	// 	return -EPERM;
+	// }
 
 	BUG_ON(!current->mm);
 
