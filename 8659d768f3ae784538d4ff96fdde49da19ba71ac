@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5b8e06f_f0dd3d0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2022-12-13T20:00:52Z",
+      "side": 1,
+      "message": "I guess either a probe order/timing issue, or someone somewhere is hard coding a /dev/dri/* path?",
+      "parentUuid": "3d005c8e_3318e18c",
+      "revId": "8659d768f3ae784538d4ff96fdde49da19ba71ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6a020cc_f1fe0114",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-arm64.flavour.config",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "all of arm64 --\u003e do you mean common.config?\nI think this one is the generic arm64 board.\nBut okay we can disable this.",
       "parentUuid": "b6a020cc_f1fe0114",
+      "revId": "8659d768f3ae784538d4ff96fdde49da19ba71ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd16f217_55bdf085",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2022-12-13T20:00:52Z",
+      "side": 1,
+      "message": "right, changing it in chromiomos-arm64.flavour.config would enable it on non-mtk arm boards as well, which we don\u0027t want.",
+      "parentUuid": "f54b3829_2e38991f",
       "revId": "8659d768f3ae784538d4ff96fdde49da19ba71ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
