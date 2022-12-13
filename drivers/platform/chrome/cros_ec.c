@@ -14,6 +14,7 @@
 #include <linux/of_platform.h>
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
+#include <linux/pm_wakeirq.h>
 #include <linux/slab.h>
 #include <linux/suspend.h>
 
@@ -167,6 +168,29 @@ static int cros_ec_ready_event(struct notifier_block *nb,
 	return NOTIFY_DONE;
 }
 
+static int cros_ec_set_wakeirq(struct cros_ec_device *ec_dev)
+{
+	int err;
+	struct device *dev = ec_dev->dev;
+
+	/*
+	 * Do nothing if the device:
+	 * - Is not configured as a wake source
+	 * - Has a wakeirq aready set
+	 */
+	if (!ec_dev->irq_wake || dev->power.wakeirq)
+		return 0;
+
+	err = device_init_wakeup(dev, true);
+	if (err) {
+		dev_err_probe(dev, err, "Failed to init device for wakeup");
+		return err;
+	}
+
+	/* Assume valid irq */
+	return dev_pm_set_wake_irq(dev, ec_dev->irq);
+}
+
 /**
  * cros_ec_register() - Register a new ChromeOS EC, using the provided info.
  * @ec_dev: Device to register.
@@ -217,6 +241,9 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
 				ec_dev->irq, err);
 			return err;
 		}
+		err = cros_ec_set_wakeirq(ec_dev);
+		if (err)
+			return err;
 	}
 
 	/* Register a platform device for the main EC instance */
@@ -323,7 +350,6 @@ EXPORT_SYMBOL(cros_ec_unregister);
  */
 int cros_ec_suspend(struct cros_ec_device *ec_dev)
 {
-	struct device *dev = ec_dev->dev;
 	int ret;
 	u8 sleep_event;
 
@@ -335,11 +361,6 @@ int cros_ec_suspend(struct cros_ec_device *ec_dev)
 	if (ret < 0)
 		dev_dbg(ec_dev->dev, "Error %d sending suspend event to ec\n",
 			ret);
-
-	if (device_may_wakeup(dev))
-		ec_dev->wake_enabled = !enable_irq_wake(ec_dev->irq);
-	else
-		ec_dev->wake_enabled = false;
 
 	disable_irq(ec_dev->irq);
 	ec_dev->suspended = true;
@@ -387,15 +408,11 @@ int cros_ec_resume(struct cros_ec_device *ec_dev)
 		dev_dbg(ec_dev->dev, "Error %d sending resume event to ec\n",
 			ret);
 
-	if (ec_dev->wake_enabled)
-		disable_irq_wake(ec_dev->irq);
-
 	/*
 	 * Let the mfd devices know about events that occur during
 	 * suspend. This way the clients know what to do with them.
 	 */
 	cros_ec_report_events_during_suspend(ec_dev);
-
 
 	return 0;
 }
