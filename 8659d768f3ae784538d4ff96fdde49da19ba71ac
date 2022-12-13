@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d005c8e_3318e18c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-12-13T17:05:23Z",
+      "side": 1,
+      "message": "Not really looking into it yet.. since this is causing b/262312531 regression, enabling the config would be the fastest fix. We can drop the config later when other fixes are found.",
+      "parentUuid": "b06be1a7_373bd7aa",
+      "revId": "8659d768f3ae784538d4ff96fdde49da19ba71ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6a020cc_f1fe0114",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-arm64.flavour.config",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-13T16:45:08Z",
       "side": 1,
       "message": "we should definitely not enable it for all of arm64",
+      "revId": "8659d768f3ae784538d4ff96fdde49da19ba71ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54b3829_2e38991f",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-12-13T17:05:23Z",
+      "side": 1,
+      "message": "all of arm64 --\u003e do you mean common.config?\nI think this one is the generic arm64 board.\nBut okay we can disable this.",
+      "parentUuid": "b6a020cc_f1fe0114",
       "revId": "8659d768f3ae784538d4ff96fdde49da19ba71ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
