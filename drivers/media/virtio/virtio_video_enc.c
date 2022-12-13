@@ -329,6 +329,7 @@ static int virtio_video_encoder_cmd(struct file *file, void *fh,
 	struct virtio_video_stream *stream = file2stream(file);
 	struct virtio_video_device *vvd = video_drvdata(file);
 	struct virtio_video *vv = vvd->vv;
+	struct vb2_v4l2_buffer *src_vb;
 
 	mutex_lock(&stream->event_mutex);
 
@@ -360,6 +361,15 @@ static int virtio_video_encoder_cmd(struct file *file, void *fh,
 			goto unlock;
 		}
 
+		mutex_lock(src_vq->lock);
+		src_vb = v4l2_m2m_next_src_buf(stream->fh.m2m_ctx);
+		if (src_vb != NULL) {
+			vv->queue_empty = false;
+			mutex_unlock(src_vq->lock);
+			wait_event(vv->wq, vv->queue_empty);
+		} else {
+			mutex_unlock(src_vq->lock);
+		}
 		ret = virtio_video_cmd_stream_drain(vv, stream->stream_id);
 		if (ret) {
 			v4l2_err(&vv->v4l2_dev, "failed to drain stream\n");

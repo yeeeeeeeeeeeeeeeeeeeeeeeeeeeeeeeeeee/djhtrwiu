@@ -156,6 +156,7 @@ struct virtio_video {
 
 	int debug;
 	int use_dma_mem;
+	bool queue_empty;
 };
 
 struct virtio_video_device {
