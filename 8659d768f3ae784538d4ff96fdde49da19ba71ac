@@ -16,6 +16,23 @@
       "message": "Do we know why external display audio depends on vgem?  And can this be fixed to not depend on vgem?  I\u0027d prefer to avoid re-introducing vgem if possible.  It was disabled to address a security issue (which has since been fixed, but it would be better to not have it enabled to reduce potential attack surface area).",
       "revId": "8659d768f3ae784538d4ff96fdde49da19ba71ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a020cc_f1fe0114",
+        "filename": "chromeos/config/chromeos/arm64/chromiumos-arm64.flavour.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2022-12-13T16:45:08Z",
+      "side": 1,
+      "message": "we should definitely not enable it for all of arm64",
+      "revId": "8659d768f3ae784538d4ff96fdde49da19ba71ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
