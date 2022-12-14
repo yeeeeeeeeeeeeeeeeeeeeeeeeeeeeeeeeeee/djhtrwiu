@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60cf23ca_04f68c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526113
+      },
+      "writtenOn": "2022-12-14T01:50:03Z",
+      "side": 1,
+      "message": "Since these DTS changes haven\u0027t been submitted to upstream, could you please use the CHROMIUM tag?",
+      "revId": "138158302f1c09b646c0a9bc415b19e101f37e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
