@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b585cc2_801e1271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2022-12-14T14:01:35Z",
+      "side": 1,
+      "message": "HiFi config hard coded the card1 path (/sys/class/drm/card1). The regression is gone after correcting this.",
+      "parentUuid": "f5b8e06f_f0dd3d0a",
+      "revId": "8659d768f3ae784538d4ff96fdde49da19ba71ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6a020cc_f1fe0114",
         "filename": "chromeos/config/chromeos/arm64/chromiumos-arm64.flavour.config",
         "patchSetId": 1
