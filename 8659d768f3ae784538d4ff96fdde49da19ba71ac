@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd1ef84_f92d4173",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363554
+      },
+      "writtenOn": "2022-12-14T15:25:02Z",
+      "side": 1,
+      "message": "excellent, I\u0027m glad a proper fix was found, rather than bringing back vgem",
+      "parentUuid": "5b585cc2_801e1271",
+      "revId": "8659d768f3ae784538d4ff96fdde49da19ba71ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6a020cc_f1fe0114",
