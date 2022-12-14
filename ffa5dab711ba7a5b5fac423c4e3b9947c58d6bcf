@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a284cbd1_4fed40c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1514013
+      },
+      "writtenOn": "2022-12-14T04:17:33Z",
+      "side": 1,
+      "message": "boot up failure, let me check with kyire.",
+      "revId": "ffa5dab711ba7a5b5fac423c4e3b9947c58d6bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
