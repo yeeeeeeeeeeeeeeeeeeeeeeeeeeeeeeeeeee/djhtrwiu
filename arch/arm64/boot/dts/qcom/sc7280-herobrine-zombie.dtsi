@@ -56,6 +56,13 @@ ap_tp_i2c: &i2c0 {
 	status = "okay";
 };
 
+/*For Display port */
+&lpass_cpu {
+	dai-link@5 {
+		reg = <LPASS_DP_RX>;
+	};
+};
+
 &mdss_edp_phy {
 	status = "okay";
 };
@@ -72,7 +79,7 @@ ap_tp_i2c: &i2c0 {
 
 &pm8350c_pwm_backlight{
 	/* Set the PWM period to 200 microseconds (5kHz duty cycle) */
-	pwms = <&pm8350c_pwm 3 200000>;
+	pwms = <&pm8350c_pwm 3 300000>;
 };
 
 &pwmleds {
@@ -82,6 +89,22 @@ ap_tp_i2c: &i2c0 {
 /* For eMMC */
 &sdhc_1 {
 	status = "okay";
+};
+
+/*Add Display port audio node*/
+&sound {
+	dai-link@2 {
+			link-name = "DisplayPort";
+			reg = <2>;
+
+			cpu {
+				sound-dai = <&lpass_cpu LPASS_DP_RX>;
+			};
+
+			codec {
+				sound-dai = <&mdss_dp>;
+			};
+	};
 };
 
 /* PINCTRL - ADDITIONS TO NODES IN PARENT DEVICE TREE FILES */
