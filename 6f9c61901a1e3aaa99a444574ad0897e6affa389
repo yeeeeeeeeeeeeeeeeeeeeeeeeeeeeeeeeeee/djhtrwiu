@@ -16,6 +16,24 @@
       "message": "Hi Ruihai,\n\nPlease submit the patch to upstream for further review.\nWe\u0027ll ping the owner to check the patch.\n\nThanks.",
       "revId": "6f9c61901a1e3aaa99a444574ad0897e6affa389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f3e5839_f62082d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1436607
+      },
+      "writtenOn": "2022-12-20T06:11:28Z",
+      "side": 1,
+      "message": "Thank you. https://patchwork.kernel.org/project/chrome-platform/patch/20221220055954.11197-1-zhouruihai@huaqin.corp-partner.google.com/",
+      "parentUuid": "7874771a_160fc5a8",
+      "revId": "6f9c61901a1e3aaa99a444574ad0897e6affa389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
