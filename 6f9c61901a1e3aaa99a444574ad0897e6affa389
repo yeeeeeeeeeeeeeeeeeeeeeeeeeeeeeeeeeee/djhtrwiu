@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7874771a_160fc5a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1525237
+      },
+      "writtenOn": "2022-12-20T03:01:05Z",
+      "side": 1,
+      "message": "Hi Ruihai,\n\nPlease submit the patch to upstream for further review.\nWe\u0027ll ping the owner to check the patch.\n\nThanks.",
+      "revId": "6f9c61901a1e3aaa99a444574ad0897e6affa389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
