@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: GPL-2.0
+/* Copyright (c) 2020 MediaTek Inc. */
+
+//#include <dt-bindings/clock/mt8188-clk.h>
+#include <dt-bindings/gpio/gpio.h>
+
+&seninf_top {
+		seninf_csi_port_1: seninf_csi_port_1 {
+			compatible = "mediatek,seninf";
+			csi-port = "1";
+			port {
+				seninf_csi_port_1_in: endpoint {
+					data-lanes = <1 2 3 4>;
+					link-frequencies = /bits/ 64 <480000000>;
+					remote-endpoint = <&sensor0_out>;
+				};
+			};
+		};
+};
+
+/*up stream*/
+&pio {
+	camera_pins_cam0: cam0@0 {
+		pins_cmd_dat {
+			pinmux = <PINMUX_GPIO22__FUNC_O_CMMCLK0>;
+			drive-strength = <MTK_DRIVE_2mA>;
+		};
+		pins_pdn {
+			pinmux = <PINMUX_GPIO18__FUNC_B_GPIO18>;
+			output-high;
+		};
+		pins_reset {
+			pinmux = <PINMUX_GPIO19__FUNC_B_GPIO19>;
+			output-low;
+		};
+		pins_dvdd_en {
+			pinmux = <PINMUX_GPIO71__FUNC_B_GPIO71>;
+			output-high;
+		};
+		pins_avdd_en {
+			pinmux = <PINMUX_GPIO75__FUNC_B_GPIO75>;
+			output-high;
+		};
+		pins_dovdd_en {
+			pinmux = <PINMUX_GPIO74__FUNC_B_GPIO74>;
+			output-high;
+		};
+
+	};
+};
+&i2c5 {
+	sensor0 {
+		status = "okay";
+		compatible = "sony,imx214";
+		reg = <0x1a>;
+
+		clocks = <&topckgen CLK_TOP_CAMTG>,
+			 <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		clock-names = "xvclk", "freq_mux";
+		clock-frequency = <24000000>;
+
+		assigned-clocks = <&topckgen CLK_TOP_CAMTG>,
+				  <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		assigned-clock-parents = <&topckgen CLK_TOP_UNIVPLL_192M_D8>;
+		assigned-clock-rates = <0>, <24000000>;
+
+		enable-gpios = <&pio 19 GPIO_ACTIVE_HIGH>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&camera_pins_cam0>;
+
+		port {
+			sensor0_out: endpoint {
+				data-lanes = <1 2 3 4>;
+				link-frequencies = /bits/ 64 <480000000>;
+				remote-endpoint = <&seninf_csi_port_1_in>;
+			};
+		};
+	};
+};
