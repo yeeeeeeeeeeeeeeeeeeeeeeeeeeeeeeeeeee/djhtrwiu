@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd46cd1e_0ef467d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2022-12-28T00:10:52Z",
+      "side": 1,
+      "message": "ax88179_178a is not used by any HW in the test lab. So failure can not be due to this change.",
+      "revId": "1184b8a772f9ffca4ab1a9260f505f97c35a101b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
