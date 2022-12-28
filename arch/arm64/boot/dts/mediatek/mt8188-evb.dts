@@ -49,6 +49,13 @@
 		kaslr-seed = <0 0>;
 	};
 
+	dmic_codec: dmic-codec {
+		#sound-dai-cells = <0>;
+		compatible = "dmic-codec";
+		num-channels = <2>;
+		wakeup-delay-ms = <50>;
+	};
+
 	memory {
 		device_type = "memory";
 		reg = <0 0x40000000 0 0x80000000>;
@@ -601,6 +608,7 @@
 };
 
 &pmic {
+	#sound-dai-cells = <1>;
 	interrupt-parent = <&pio>;
 	interrupts = <222 IRQ_TYPE_LEVEL_HIGH>;
 
@@ -627,7 +635,6 @@
 
 &sound {
 	compatible = "mediatek,mt8188-mt6359-evb";
-	//mediatek,hdmi-codec = <&hdmi0>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&aud_pins_default>;
 	audio-routing =
@@ -635,6 +642,15 @@
 		"Headphone", "Headphone R",
 		"AIN1", "Headset Mic";
 	status = "okay";
+
+	dai-link-0 {
+		dai-link-name = "ADDA_BE";
+
+		codec {
+			sound-dai = <&pmic 0>,
+				    <&dmic_codec>;
+		};
+	};
 };
 
 &spi0 {
