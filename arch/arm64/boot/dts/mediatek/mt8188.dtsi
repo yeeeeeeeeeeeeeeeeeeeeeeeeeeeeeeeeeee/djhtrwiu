@@ -1079,8 +1079,8 @@
 			reset-names = "audiosys";
 			reg = <0 0x10b10000 0 0x10000>;
 			clocks = <&clk26m>,
-				 <&topckgen CLK_TOP_APLL1>,
-				 <&topckgen CLK_TOP_APLL2>,
+				 <&apmixedsys CLK_APMIXED_APLL1>,
+				 <&apmixedsys CLK_APMIXED_APLL2>,
 				 <&topckgen CLK_TOP_APLL12_CK_DIV0>,
 				 <&topckgen CLK_TOP_APLL12_CK_DIV1>,
 				 <&topckgen CLK_TOP_APLL12_CK_DIV2>,
@@ -1097,8 +1097,8 @@
 				 <&topckgen CLK_TOP_I2SI2>,
 				 <&adsp_audio26m CLK_AUDIODSP_AUDIO26M>;
 			clock-names = "clk26m",
-				      "apll1_ck",
-				      "apll2_ck",
+				      "apll1",
+				      "apll2",
 				      "apll12_div0",
 				      "apll12_div1",
 				      "apll12_div2",
