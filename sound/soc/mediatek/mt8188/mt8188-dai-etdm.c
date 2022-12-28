@@ -219,10 +219,22 @@ static int get_etdm_wlen(unsigned int bitwidth)
 
 static bool is_valid_etdm_dai(int dai_id)
 {
-	if (dai_id < MT8188_AFE_IO_ETDM_START || dai_id >= MT8188_AFE_IO_ETDM_END)
-		return false;
-	else
+	switch (dai_id) {
+	case MT8188_AFE_IO_ETDM1_IN:
+		fallthrough;
+	case MT8188_AFE_IO_ETDM2_IN:
+		fallthrough;
+	case MT8188_AFE_IO_ETDM1_OUT:
+		fallthrough;
+	case MT8188_AFE_IO_ETDM2_OUT:
+		fallthrough;
+	case MT8188_AFE_IO_DPTX:
+		fallthrough;
+	case MT8188_AFE_IO_ETDM3_OUT:
 		return true;
+	default:
+		return false;
+	}
 }
 
 static int is_cowork_mode(struct snd_soc_dai *dai)
@@ -700,7 +712,6 @@ static int mt8188_etdm_clk_src_sel_put(struct snd_kcontrol *kcontrol,
 	if (source >= e->items)
 		return -EINVAL;
 
-	reg = 0;
 	if (!strcmp(kcontrol->id.name, "ETDM_OUT1_Clock_Source")) {
 		reg = ETDM_OUT1_CON4;
 		mask = ETDM_OUT_CON4_CLOCK_MASK;
@@ -726,18 +737,18 @@ static int mt8188_etdm_clk_src_sel_put(struct snd_kcontrol *kcontrol,
 		mask = ETDM_IN_CON2_CLOCK_MASK;
 		shift = ETDM_IN_CON2_CLOCK_SHIFT;
 		val = FIELD_PREP(ETDM_IN_CON2_CLOCK_MASK, source);
+	} else {
+		return -EINVAL;
 	}
 
-	if (reg) {
-		regmap_read(afe->regmap, reg, &old_val);
-		old_val &= mask;
-		old_val >>= shift;
+	regmap_read(afe->regmap, reg, &old_val);
+	old_val &= mask;
+	old_val >>= shift;
 
-		if (old_val == val)
-			return 0;
+	if (old_val == val)
+		return 0;
 
-		regmap_update_bits(afe->regmap, reg, mask, val);
-	}
+	regmap_update_bits(afe->regmap, reg, mask, val);
 
 	return 1;
 }
@@ -748,10 +759,10 @@ static int mt8188_etdm_clk_src_sel_get(struct snd_kcontrol *kcontrol,
 	struct snd_soc_component *component =
 		snd_soc_kcontrol_component(kcontrol);
 	struct mtk_base_afe *afe = snd_soc_component_get_drvdata(component);
-	unsigned int value = 0;
-	unsigned int reg = 0;
-	unsigned int mask = 0;
-	unsigned int shift = 0;
+	unsigned int value;
+	unsigned int reg;
+	unsigned int mask;
+	unsigned int shift;
 
 	if (!strcmp(kcontrol->id.name, "ETDM_OUT1_Clock_Source")) {
 		reg = ETDM_OUT1_CON4;
@@ -773,10 +784,11 @@ static int mt8188_etdm_clk_src_sel_get(struct snd_kcontrol *kcontrol,
 		reg = ETDM_IN2_CON2;
 		mask = ETDM_IN_CON2_CLOCK_MASK;
 		shift = ETDM_IN_CON2_CLOCK_SHIFT;
+	} else {
+		return -EINVAL;
 	}
 
-	if (reg)
-		regmap_read(afe->regmap, reg, &value);
+	regmap_read(afe->regmap, reg, &value);
 
 	value &= mask;
 	value >>= shift;
@@ -1478,12 +1490,16 @@ static void mtk_dai_etdm_shutdown(struct snd_pcm_substream *substream,
 {
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8188_afe_private *afe_priv = afe->platform_priv;
-	struct mtk_dai_etdm_priv *mst_etdm_data = afe_priv->dai_priv[dai->id];
+	struct mtk_dai_etdm_priv *mst_etdm_data;
 	int cg_id;
 	int mst_dai_id;
 	int slv_dai_id;
 	int i;
 	int ret = 0;
+
+	if (!is_valid_etdm_dai(dai->id))
+		return;
+	mst_etdm_data = afe_priv->dai_priv[dai->id];
 
 	dev_dbg(afe->dev, "%s(), dai id %d, prepared %d\n", __func__, dai->id,
 		mst_etdm_data->is_prepared);
@@ -1574,15 +1590,22 @@ static int mtk_dai_etdm_in_configure(struct mtk_base_afe *afe,
 				     int dai_id)
 {
 	struct mt8188_afe_private *afe_priv = afe->platform_priv;
-	struct mtk_dai_etdm_priv *etdm_data = afe_priv->dai_priv[dai_id];
+	struct mtk_dai_etdm_priv *etdm_data;
 	struct etdm_con_reg etdm_reg;
-	bool slave_mode = etdm_data->slave_mode;
-	unsigned int data_mode = etdm_data->data_mode;
-	unsigned int lrck_width = etdm_data->lrck_width;
+	bool slave_mode;
+	unsigned int data_mode;
+	unsigned int lrck_width;
 	unsigned int val = 0;
 	unsigned int mask = 0;
 	int i;
 	int ret;
+
+	if (!is_valid_etdm_dai(dai_id))
+		return -EINVAL;
+	etdm_data = afe_priv->dai_priv[dai_id];
+	slave_mode = etdm_data->slave_mode;
+	data_mode = etdm_data->data_mode;
+	lrck_width = etdm_data->lrck_width;
 
 	dev_dbg(afe->dev, "%s rate %u channels %u, id %d\n",
 		__func__, rate, channels, dai_id);
@@ -1590,9 +1613,6 @@ static int mtk_dai_etdm_in_configure(struct mtk_base_afe *afe,
 	ret = get_etdm_reg(dai_id, &etdm_reg);
 	if (ret < 0)
 		return ret;
-
-	if (etdm_data->cowork_source_id != COWORK_ETDM_NONE)
-		slave_mode = true;
 
 	/* afifo */
 	if (slave_mode)
@@ -1688,14 +1708,20 @@ static int mtk_dai_etdm_out_configure(struct mtk_base_afe *afe,
 				      int dai_id)
 {
 	struct mt8188_afe_private *afe_priv = afe->platform_priv;
-	struct mtk_dai_etdm_priv *etdm_data = afe_priv->dai_priv[dai_id];
+	struct mtk_dai_etdm_priv *etdm_data;
 	struct etdm_con_reg etdm_reg;
-	bool slave_mode = etdm_data->slave_mode;
-	unsigned int lrck_width = etdm_data->lrck_width;
+	bool slave_mode;
+	unsigned int lrck_width;
 	unsigned int val = 0;
 	unsigned int mask = 0;
 	int ret;
 	int fs = 0;
+
+	if (!is_valid_etdm_dai(dai_id))
+		return -EINVAL;
+	etdm_data = afe_priv->dai_priv[dai_id];
+	slave_mode = etdm_data->slave_mode;
+	lrck_width = etdm_data->lrck_width;
 
 	dev_dbg(afe->dev, "%s rate %u channels %u, id %d\n",
 		__func__, rate, channels, dai_id);
@@ -1703,9 +1729,6 @@ static int mtk_dai_etdm_out_configure(struct mtk_base_afe *afe,
 	ret = get_etdm_reg(dai_id, &etdm_reg);
 	if (ret < 0)
 		return ret;
-
-	if (etdm_data->cowork_source_id != COWORK_ETDM_NONE)
-		slave_mode = true;
 
 	/* con0 */
 	mask = ETDM_OUT_CON0_RELATCH_DOMAIN_MASK;
@@ -1768,7 +1791,7 @@ static int mtk_dai_etdm_out_configure(struct mtk_base_afe *afe,
 static int mtk_dai_etdm_mclk_configure(struct mtk_base_afe *afe, int dai_id)
 {
 	struct mt8188_afe_private *afe_priv = afe->platform_priv;
-	struct mtk_dai_etdm_priv *etdm_data = afe_priv->dai_priv[dai_id];
+	struct mtk_dai_etdm_priv *etdm_data;
 	int clk_id = mtk_dai_etdm_get_clk_id_by_dai_id(dai_id);
 	int clkdiv_id = mtk_dai_etdm_get_clkdiv_id_by_dai_id(dai_id);
 	int apll;
@@ -1778,6 +1801,10 @@ static int mtk_dai_etdm_mclk_configure(struct mtk_base_afe *afe, int dai_id)
 
 	if (clk_id < 0 || clkdiv_id < 0)
 		return 0;
+
+	if (!is_valid_etdm_dai(dai_id))
+		return -EINVAL;
+	etdm_data = afe_priv->dai_priv[dai_id];
 
 	ret = get_etdm_reg(dai_id, &etdm_reg);
 	if (ret < 0)
@@ -1820,15 +1847,20 @@ static int mtk_dai_etdm_configure(struct mtk_base_afe *afe,
 				  int dai_id)
 {
 	struct mt8188_afe_private *afe_priv = afe->platform_priv;
-	struct mtk_dai_etdm_priv *etdm_data = afe_priv->dai_priv[dai_id];
+	struct mtk_dai_etdm_priv *etdm_data;
 	struct etdm_con_reg etdm_reg;
-	bool slave_mode = etdm_data->slave_mode;
+	bool slave_mode;
 	unsigned int etdm_channels;
 	unsigned int val = 0;
 	unsigned int mask = 0;
 	unsigned int bck;
 	unsigned int wlen = get_etdm_wlen(bit_width);
 	int ret;
+
+	if (!is_valid_etdm_dai(dai_id))
+		return -EINVAL;
+	etdm_data = afe_priv->dai_priv[dai_id];
+	slave_mode = etdm_data->slave_mode;
 
 	ret = get_etdm_reg(dai_id, &etdm_reg);
 	if (ret < 0)
@@ -1846,8 +1878,8 @@ static int mtk_dai_etdm_configure(struct mtk_base_afe *afe,
 
 	bck = rate * etdm_channels * wlen;
 	if (bck > MT8188_ETDM_NORMAL_MAX_BCK_RATE) {
-		dev_info(afe->dev, "%s bck rate %u not support\n",
-			 __func__, bck);
+		dev_err(afe->dev, "%s bck rate %u not support\n",
+			__func__, bck);
 		return -EINVAL;
 	}
 
@@ -1864,8 +1896,8 @@ static int mtk_dai_etdm_configure(struct mtk_base_afe *afe,
 	mask |= ETDM_CON0_SLAVE_MODE;
 	if (slave_mode) {
 		if (dai_id == MT8188_AFE_IO_ETDM1_OUT) {
-			dev_info(afe->dev, "%s id %d only support master mode\n",
-				 __func__, dai_id);
+			dev_err(afe->dev, "%s id %d only support master mode\n",
+				__func__, dai_id);
 			return -EINVAL;
 		}
 		val |= ETDM_CON0_SLAVE_MODE;
@@ -1901,6 +1933,8 @@ static int mtk_dai_etdm_hw_params(struct snd_pcm_substream *substream,
 
 	if (is_cowork_mode(dai)) {
 		mst_dai_id = get_etdm_cowork_master_id(dai);
+		if (!is_valid_etdm_dai(mst_dai_id))
+			return -EINVAL;
 
 		ret = mtk_dai_etdm_mclk_configure(afe, mst_dai_id);
 		if (ret)
@@ -1960,6 +1994,8 @@ static int mtk_dai_etdm_prepare(struct snd_pcm_substream *substream,
 
 	if (is_cowork_mode(dai)) {
 		mst_dai_id = get_etdm_cowork_master_id(dai);
+		if (!is_valid_etdm_dai(mst_dai_id))
+			return -EINVAL;
 		mst_etdm_data = afe_priv->dai_priv[mst_dai_id];
 
 		for (i = 0; i < mst_etdm_data->cowork_slv_count; i++) {
@@ -1999,12 +2035,12 @@ static int mtk_dai_etdm_cal_mclk(struct mtk_base_afe *afe, int freq, int dai_id)
 	apll_rate = mt8188_afe_get_mclk_source_rate(afe, apll);
 
 	if (freq > apll_rate) {
-		dev_info(afe->dev, "freq %d > apll rate %d\n", freq, apll_rate);
+		dev_err(afe->dev, "freq %d > apll rate %d\n", freq, apll_rate);
 		return -EINVAL;
 	}
 
 	if (apll_rate % freq != 0) {
-		dev_info(afe->dev, "APLL%d cannot generate freq Hz\n", apll);
+		dev_err(afe->dev, "APLL%d cannot generate freq Hz\n", apll);
 		return -EINVAL;
 	}
 
@@ -2030,6 +2066,8 @@ static int mtk_dai_etdm_set_sysclk(struct snd_soc_dai *dai,
 	else
 		dai_id = dai->id;
 
+	if (!is_valid_etdm_dai(dai_id))
+		return -EINVAL;
 	etdm_data = afe_priv->dai_priv[dai_id];
 	etdm_data->mclk_dir = dir;
 	return mtk_dai_etdm_cal_mclk(afe, freq, dai_id);
@@ -2207,7 +2245,7 @@ static int mtk_dai_hdmitx_dptx_hw_params(struct snd_pcm_substream *substream,
 	unsigned int channels = params_channels(params);
 	snd_pcm_format_t format = params_format(params);
 	int width = snd_pcm_format_physical_width(format);
-	int ret = 0;
+	int ret;
 
 	if (!is_valid_etdm_dai(dai->id))
 		return -EINVAL;
@@ -2250,7 +2288,7 @@ static int mtk_dai_hdmitx_dptx_prepare(struct snd_pcm_substream *substream,
 	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
 	struct mt8188_afe_private *afe_priv = afe->platform_priv;
 	struct mtk_dai_etdm_priv *etdm_data;
-	int ret = 0;
+	int ret;
 
 	if (!is_valid_etdm_dai(dai->id))
 		return -EINVAL;
@@ -2320,29 +2358,6 @@ static const struct snd_soc_dai_ops mtk_dai_hdmitx_dptx_ops = {
 			  SNDRV_PCM_FMTBIT_S24_LE |\
 			  SNDRV_PCM_FMTBIT_S32_LE)
 
-static int mtk_dai_etdm_probe(struct snd_soc_dai *dai)
-{
-	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-	struct mt8188_afe_private *afe_priv = afe->platform_priv;
-	struct mtk_dai_etdm_priv *etdm_data;
-
-	if (!is_valid_etdm_dai(dai->id))
-		return -EINVAL;
-	etdm_data = afe_priv->dai_priv[dai->id];
-
-	dev_dbg(dai->dev, "%s id %d\n", __func__, dai->id);
-
-	if (etdm_data->mclk_freq) {
-		dev_dbg(afe->dev, "MCLK always on, rate %d\n",
-			etdm_data->mclk_freq);
-		pm_runtime_get_sync(afe->dev);
-		mtk_dai_etdm_mclk_configure(afe, dai->id);
-		mtk_dai_etdm_enable_mclk(afe, dai->id);
-		pm_runtime_put_sync(afe->dev);
-	}
-	return 0;
-}
-
 static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 	{
 		.name = "DPTX",
@@ -2367,7 +2382,6 @@ static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 			.formats = MTK_ETDM_FORMATS,
 		},
 		.ops = &mtk_dai_etdm_ops,
-		.probe = mtk_dai_etdm_probe,
 	},
 	{
 		.name = "ETDM2_IN",
@@ -2380,7 +2394,6 @@ static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 			.formats = MTK_ETDM_FORMATS,
 		},
 		.ops = &mtk_dai_etdm_ops,
-		.probe = mtk_dai_etdm_probe,
 	},
 	{
 		.name = "ETDM1_OUT",
@@ -2393,7 +2406,6 @@ static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 			.formats = MTK_ETDM_FORMATS,
 		},
 		.ops = &mtk_dai_etdm_ops,
-		.probe = mtk_dai_etdm_probe,
 	},
 	{
 		.name = "ETDM2_OUT",
@@ -2406,7 +2418,6 @@ static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 			.formats = MTK_ETDM_FORMATS,
 		},
 		.ops = &mtk_dai_etdm_ops,
-		.probe = mtk_dai_etdm_probe,
 	},
 	{
 		.name = "ETDM3_OUT",
@@ -2419,7 +2430,6 @@ static struct snd_soc_dai_driver mtk_dai_etdm_driver[] = {
 			.formats = MTK_ETDM_FORMATS,
 		},
 		.ops = &mtk_dai_hdmitx_dptx_ops,
-		.probe = mtk_dai_etdm_probe,
 	},
 };
 
@@ -2437,8 +2447,8 @@ static void mt8188_etdm_update_sync_info(struct mtk_base_afe *afe)
 			mst_dai_id = etdm_data->cowork_source_id;
 			mst_data = afe_priv->dai_priv[mst_dai_id];
 			if (mst_data->cowork_source_id != COWORK_ETDM_NONE)
-				dev_info(afe->dev, "%s [%d] wrong sync source\n"
-					 , __func__, i);
+				dev_err(afe->dev, "%s [%d] wrong sync source\n",
+					__func__, i);
 			mst_data->cowork_slv_id[mst_data->cowork_slv_count] = i;
 			mst_data->cowork_slv_count++;
 		}
@@ -2474,27 +2484,11 @@ static void mt8188_dai_etdm_parse_of(struct mtk_base_afe *afe)
 		etdm_data = afe_priv->dai_priv[dai_id];
 
 		ret = snprintf(prop, sizeof(prop),
-			       "mediatek,%s-mclk-always-on-rate",
-			       of_afe_etdms[i].name);
-		if (ret < 0) {
-			dev_info(afe->dev, "%s snprintf err=%d\n",
-				 __func__, ret);
-			return;
-		}
-		ret = of_property_read_u32(of_node, prop, &sel);
-		if (ret == 0) {
-			etdm_data->mclk_dir = SND_SOC_CLOCK_OUT;
-			if (mtk_dai_etdm_cal_mclk(afe, sel, dai_id))
-				dev_info(afe->dev, "%s unsupported mclk %uHz\n",
-					 __func__, sel);
-		}
-
-		ret = snprintf(prop, sizeof(prop),
 			       "mediatek,%s-multi-pin-mode",
 			       of_afe_etdms[i].name);
 		if (ret < 0) {
-			dev_info(afe->dev, "%s snprintf err=%d\n",
-				 __func__, ret);
+			dev_err(afe->dev, "%s snprintf err=%d\n",
+				__func__, ret);
 			return;
 		}
 		etdm_data->data_mode = of_property_read_bool(of_node, prop);
@@ -2503,15 +2497,15 @@ static void mt8188_dai_etdm_parse_of(struct mtk_base_afe *afe)
 			       "mediatek,%s-cowork-source",
 			       of_afe_etdms[i].name);
 		if (ret < 0) {
-			dev_info(afe->dev, "%s snprintf err=%d\n",
-				 __func__, ret);
+			dev_err(afe->dev, "%s snprintf err=%d\n",
+				__func__, ret);
 			return;
 		}
 		ret = of_property_read_u32(of_node, prop, &sel);
 		if (ret == 0) {
 			if (sel >= MT8188_AFE_IO_ETDM_NUM) {
-				dev_info(afe->dev, "%s invalid id=%d\n",
-					 __func__, sel);
+				dev_err(afe->dev, "%s invalid id=%d\n",
+					__func__, sel);
 				etdm_data->cowork_source_id = COWORK_ETDM_NONE;
 			} else {
 				sync_id = of_afe_etdms[sel].sync_id;
@@ -2529,8 +2523,8 @@ static void mt8188_dai_etdm_parse_of(struct mtk_base_afe *afe)
 			       "mediatek,%s-chn-disabled",
 			       of_afe_etdms[i].name);
 		if (ret < 0) {
-			dev_info(afe->dev, "%s snprintf err=%d\n",
-				 __func__, ret);
+			dev_err(afe->dev, "%s snprintf err=%d\n",
+				__func__, ret);
 			return;
 		}
 		ret = of_property_read_variable_u8_array(of_node, prop,
@@ -2541,8 +2535,8 @@ static void mt8188_dai_etdm_parse_of(struct mtk_base_afe *afe)
 
 		for (j = 0; j < ret; j++) {
 			if (disable_chn[j] >= MT8188_ETDM_MAX_CHANNELS)
-				dev_info(afe->dev, "%s [%d] invalid chn %u\n",
-					 __func__, j, disable_chn[j]);
+				dev_err(afe->dev, "%s [%d] invalid chn %u\n",
+					__func__, j, disable_chn[j]);
 			else
 				etdm_data->in_disable_ch[disable_chn[j]] = true;
 		}

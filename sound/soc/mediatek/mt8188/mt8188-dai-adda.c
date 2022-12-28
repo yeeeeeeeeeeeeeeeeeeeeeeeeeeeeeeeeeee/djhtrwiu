@@ -85,7 +85,7 @@ static unsigned int afe_adda_dl_rate_transform(struct mtk_base_afe *afe,
 	case 192000:
 		return MTK_AFE_ADDA_DL_RATE_192K;
 	default:
-		dev_info(afe->dev, "%s(), rate %d invalid, use 48kHz!!!\n",
+		dev_info(afe->dev, "%s(), rate %u invalid, use 48kHz!!!\n",
 			 __func__, rate);
 		return MTK_AFE_ADDA_DL_RATE_48K;
 	}
@@ -108,7 +108,7 @@ static unsigned int afe_adda_ul_rate_transform(struct mtk_base_afe *afe,
 	case 192000:
 		return MTK_AFE_ADDA_UL_RATE_192K;
 	default:
-		dev_info(afe->dev, "%s(), rate %d invalid, use 48kHz!!!\n",
+		dev_info(afe->dev, "%s(), rate %u invalid, use 48kHz!!!\n",
 			 __func__, rate);
 		return MTK_AFE_ADDA_UL_RATE_48K;
 	}
@@ -257,7 +257,7 @@ static int mtk_audio_hires_event(struct snd_soc_dapm_widget *w,
 
 	switch (event) {
 	case SND_SOC_DAPM_PRE_PMU:
-		clk_parent = afe_priv->clk[MT8188_CLK_TOP_APLL1];
+		clk_parent = afe_priv->clk[MT8188_CLK_APMIXED_APLL1];
 		break;
 	case SND_SOC_DAPM_POST_PMD:
 		clk_parent = afe_priv->clk[MT8188_CLK_XTAL_26M];
@@ -537,7 +537,7 @@ static int mtk_dai_adda_hw_params(struct snd_pcm_substream *substream,
 	int id = dai->id;
 	int ret = 0;
 
-	dev_dbg(afe->dev, "%s(), id %d, stream %d, rate %d\n",
+	dev_dbg(afe->dev, "%s(), id %d, stream %d, rate %u\n",
 		__func__, id, substream->stream, rate);
 
 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {

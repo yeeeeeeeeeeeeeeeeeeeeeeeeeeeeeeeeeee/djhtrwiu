@@ -211,7 +211,6 @@ config SND_SOC_MT8188
 	depends on ARCH_MEDIATEK || COMPILE_TEST
 	depends on COMMON_CLK
 	select SND_SOC_MEDIATEK
-	select SND_SOC_MT6359
 	select MFD_SYSCON if SND_SOC_MT6359
 	help
 	  This adds ASoC platform driver support for Mediatek MT8188 chip
@@ -222,6 +221,7 @@ config SND_SOC_MT8188
 config SND_SOC_MT8188_MT6359
 	tristate "ASoC Audio driver for MT8188 with MT6359 and I2S codecs"
 	depends on SND_SOC_MT8188 && MTK_PMIC_WRAP
+	select SND_SOC_MT6359
 	select SND_SOC_HDMI_CODEC
 	help
 	  This adds support for ASoC machine driver for Mediatek MT8188

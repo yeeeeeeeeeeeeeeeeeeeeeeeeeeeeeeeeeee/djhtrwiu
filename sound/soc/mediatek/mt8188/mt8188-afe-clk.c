@@ -19,9 +19,11 @@ static const char *aud_clks[MT8188_CLK_NUM] = {
 	/* xtal */
 	[MT8188_CLK_XTAL_26M] = "clk26m",
 
+	/* pll */
+	[MT8188_CLK_APMIXED_APLL1] = "apll1",
+	[MT8188_CLK_APMIXED_APLL2] = "apll2",
+
 	/* divider */
-	[MT8188_CLK_TOP_APLL1] = "apll1_ck",
-	[MT8188_CLK_TOP_APLL2] = "apll2_ck",
 	[MT8188_CLK_TOP_APLL12_DIV0] = "apll12_div0",
 	[MT8188_CLK_TOP_APLL12_DIV1] = "apll12_div1",
 	[MT8188_CLK_TOP_APLL12_DIV2] = "apll12_div2",
@@ -349,9 +351,9 @@ int mt8188_afe_get_mclk_source_clk_id(int sel)
 	case MT8188_MCK_SEL_26M:
 		return MT8188_CLK_XTAL_26M;
 	case MT8188_MCK_SEL_APLL1:
-		return MT8188_CLK_TOP_APLL1;
+		return MT8188_CLK_APMIXED_APLL1;
 	case MT8188_MCK_SEL_APLL2:
-		return MT8188_CLK_TOP_APLL2;
+		return MT8188_CLK_APMIXED_APLL2;
 	default:
 		return -EINVAL;
 	}

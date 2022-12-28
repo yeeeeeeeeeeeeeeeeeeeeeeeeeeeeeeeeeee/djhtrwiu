@@ -15,6 +15,7 @@
 #include "mt8188-afe-common.h"
 #include "../../codecs/mt6359.h"
 #include "../common/mtk-afe-platform-driver.h"
+#include "../common/mtk-soundcard-driver.h"
 
 /* FE */
 SND_SOC_DAILINK_DEFS(playback2,
@@ -316,8 +317,6 @@ static int mt8188_mt6359_init(struct snd_soc_pcm_runtime *rtd)
 {
 	struct snd_soc_component *cmpnt_codec =
 		asoc_rtd_to_codec(rtd, 0)->component;
-	struct snd_soc_card *card = rtd->card;
-	struct snd_soc_dapm_context *dapm = &card->dapm;
 
 	/* set mtkaif protocol */
 	mt6359_set_mtkaif_protocol(cmpnt_codec,
@@ -325,14 +324,6 @@ static int mt8188_mt6359_init(struct snd_soc_pcm_runtime *rtd)
 
 	/* mtkaif calibration */
 	mt8188_mt6359_mtkaif_calibration(rtd);
-
-	/* disable widget at init, in case of unexpected completed path */
-	snd_soc_dapm_disable_pin(dapm, "Receiver");
-	snd_soc_dapm_disable_pin(dapm, "Headphone L");
-	snd_soc_dapm_disable_pin(dapm, "Headphone R");
-	snd_soc_dapm_disable_pin(dapm, "Headphone L Ext Spk Amp");
-	snd_soc_dapm_disable_pin(dapm, "Headphone R Ext Spk Amp");
-	snd_soc_dapm_disable_pin(dapm, "LINEOUT L");
 
 	return 0;
 }
@@ -385,7 +376,7 @@ static int mt8188_dptx_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
 {
 	/* fix BE i2s format to 32bit, clean param mask first */
 	snd_mask_reset_range(hw_param_mask(params, SNDRV_PCM_HW_PARAM_FORMAT),
-			     0, SNDRV_PCM_FORMAT_LAST);
+			     0, (__force unsigned int)SNDRV_PCM_FORMAT_LAST);
 
 	params_set_format(params, SNDRV_PCM_FORMAT_S32_LE);
 
@@ -700,7 +691,7 @@ static struct snd_soc_card mt8188_mt6359_soc_card = {
 static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 {
 	struct snd_soc_card *card = &mt8188_mt6359_soc_card;
-	struct device_node *platform_node, *dp_node, *hdmi_node;
+	struct device_node *platform_node;
 	struct mt8188_mt6359_priv *priv;
 	struct mt8188_card_data *card_data;
 	struct snd_soc_dai_link *dai_link;
@@ -734,32 +725,20 @@ static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 		return dev_err_probe(&pdev->dev, ret, "Property 'platform' missing or invalid\n");
 	}
 
-	dp_node = of_parse_phandle(pdev->dev.of_node, "mediatek,dptx-codec", 0);
-	hdmi_node = of_parse_phandle(pdev->dev.of_node,
-				     "mediatek,hdmi-codec", 0);
+	ret = parse_dai_link_info(card);
+	if (ret)
+		goto err;
+
 	for_each_card_prelinks(card, i, dai_link) {
-		if (dai_link->platforms->name)
-			continue;
-		dai_link->platforms->of_node = platform_node;
+		if (!dai_link->platforms->name)
+			dai_link->platforms->of_node = platform_node;
 
 		if (strcmp(dai_link->name, "DPTX_BE") == 0) {
-			if (!dp_node) {
-				dev_dbg(&pdev->dev, "No property 'dptx-codec'\n");
-			} else {
-				dai_link->codecs->of_node = dp_node;
-				dai_link->codecs->name = NULL;
-				dai_link->codecs->dai_name = "i2s-hifi";
+			if (strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai"))
 				dai_link->init = mt8188_dptx_codec_init;
-			}
 		} else if (strcmp(dai_link->name, "ETDM3_OUT_BE") == 0) {
-			if (!hdmi_node) {
-				dev_dbg(&pdev->dev, "No property 'hdmi-codec'\n");
-			} else {
-				dai_link->codecs->of_node = hdmi_node;
-				dai_link->codecs->name = NULL;
-				dai_link->codecs->dai_name = "i2s-hifi";
+			if (strcmp(dai_link->codecs->dai_name, "snd-soc-dummy-dai"))
 				dai_link->init = mt8188_hdmi_codec_init;
-			}
 		}
 	}
 
@@ -769,11 +748,9 @@ static int mt8188_mt6359_dev_probe(struct platform_device *pdev)
 	if (ret)
 		dev_err_probe(&pdev->dev, ret, "%s snd_soc_register_card fail\n",
 			      __func__);
-
-	of_node_put(dp_node);
-	of_node_put(hdmi_node);
+err:
 	of_node_put(platform_node);
-
+	clean_card_reference(card);
 	return ret;
 }
 
