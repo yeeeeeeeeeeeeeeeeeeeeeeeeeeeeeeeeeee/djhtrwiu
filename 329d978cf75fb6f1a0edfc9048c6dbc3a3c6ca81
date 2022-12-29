@@ -16,6 +16,24 @@
       "message": "Please creates a new bug in buganizer using https://buganizer.corp.google.com/issues/new?component\u003d167278\u0026template\u003d1411130\n\nAnd add a UPSTREAM-TASK here.",
       "revId": "329d978cf75fb6f1a0edfc9048c6dbc3a3c6ca81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3752b9a8_3d4a020e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2022-12-29T07:21:58Z",
+      "side": 1,
+      "message": "I think the proper issue links shoule be:\n\nBUG\u003db:261135924\nTEST\u003d...\nUPSTREAM-TASK\u003db:263914217",
+      "parentUuid": "6c2b0a73_7bf0b27c",
+      "revId": "329d978cf75fb6f1a0edfc9048c6dbc3a3c6ca81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
