@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2063d36_2d0466a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547337
+      },
+      "writtenOn": "2022-12-29T09:39:35Z",
+      "side": 1,
+      "message": "Please help add the following in the commit message:\n\nReason for revert: Merging patch from upstream\n\nBUG\u003db:237354782\nTEST\u003d\"Build firmware on skyrim and check that it works.\"",
+      "revId": "fe3d6e5c7d4bff939ab2702984a660e68313c219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
