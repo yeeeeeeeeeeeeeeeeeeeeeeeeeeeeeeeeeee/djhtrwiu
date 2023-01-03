@@ -34,6 +34,23 @@
       "parentUuid": "5595c583_a7e2f1fc",
       "revId": "267cb026f5a09e29c6cf43a063d59c3737d61fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b16865_e7281a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-01-03T19:27:02Z",
+      "side": 1,
+      "message": "is rebase done or is it still wip?",
+      "revId": "267cb026f5a09e29c6cf43a063d59c3737d61fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
