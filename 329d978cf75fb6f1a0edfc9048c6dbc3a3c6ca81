@@ -52,6 +52,24 @@
       "parentUuid": "3752b9a8_3d4a020e",
       "revId": "329d978cf75fb6f1a0edfc9048c6dbc3a3c6ca81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631622c7_18ce925d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381658
+      },
+      "writtenOn": "2023-01-04T02:53:12Z",
+      "side": 1,
+      "message": "please regenerate the commit message again.\nhttps://chromium.googlesource.com/chromiumos/docs/+/HEAD/kernel_development.md#fromgit\n\nAnd I think we can remove UPSTREAM-TASK for FROMGIT patches.",
+      "parentUuid": "edf8cc04_0469e562",
+      "revId": "329d978cf75fb6f1a0edfc9048c6dbc3a3c6ca81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
