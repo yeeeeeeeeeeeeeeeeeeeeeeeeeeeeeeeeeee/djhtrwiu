@@ -46,7 +46,7 @@ int parse_dai_link_info(struct snd_soc_card *card)
 
 	/* Loop over all the dai link sub nodes */
 	for_each_available_child_of_node(dev->of_node, sub_node) {
-		if (of_property_read_string(sub_node, "dai-link-name",
+		if (of_property_read_string(sub_node, "link-name",
 					    &dai_link_name))
 			return -EINVAL;
 
