@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991f00ef_0f49ae04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-01-05T04:25:46Z",
+      "side": 1,
+      "message": "CQ hasn\u0027t setup.  Let\u0027s chump.",
+      "revId": "1fa2d38b5857a8b91b7452d8a051ddeb043c3f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
