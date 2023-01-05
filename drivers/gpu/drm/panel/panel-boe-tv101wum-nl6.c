@@ -36,6 +36,7 @@ struct panel_desc {
 	const struct panel_init_cmd *init_cmds;
 	unsigned int lanes;
 	bool discharge_on_disable;
+	bool lp11_before_reset;
 };
 
 struct boe_panel {
@@ -1235,15 +1236,15 @@ static int boe_panel_prepare_power(struct drm_panel *panel)
 	if (ret < 0)
 		goto poweroffavdd;
 
-	usleep_range(10000, 11000);
-
-	gpiod_set_value(boe->enable_gpio, 1);
-	usleep_range(1000, 2000);
-	gpiod_set_value(boe->enable_gpio, 0);
-	usleep_range(1000, 2000);
-	gpiod_set_value(boe->enable_gpio, 1);
-	usleep_range(6000, 10000);
-
+	if (!boe->desc->lp11_before_reset) {
+		usleep_range(10000, 11000);
+		gpiod_set_value(boe->enable_gpio, 1);
+		usleep_range(1000, 2000);
+		gpiod_set_value(boe->enable_gpio, 0);
+		usleep_range(1000, 2000);
+		gpiod_set_value(boe->enable_gpio, 1);
+		usleep_range(6000, 10000);
+	}
 	boe->prepared_power = true;
 
 	return 0;
@@ -1265,6 +1266,18 @@ static int boe_panel_prepare(struct drm_panel *panel)
 
 	if (boe->prepared)
 		return 0;
+
+	if (boe->desc->lp11_before_reset) {
+		usleep_range(10000, 11000);
+		mipi_dsi_dcs_nop(inx->dsi);
+		usleep_range(1000, 2000);
+		gpiod_set_value(boe->enable_gpio, 1);
+		usleep_range(1000, 2000);
+		gpiod_set_value(boe->enable_gpio, 0);
+		usleep_range(1000, 2000);
+		gpiod_set_value(boe->enable_gpio, 1);
+		usleep_range(6000, 10000);
+	}
 
 	ret = boe_panel_init_dcs_cmd(boe);
 	if (ret < 0) {
@@ -1474,6 +1487,7 @@ static const struct panel_desc boe_tv105wum_nw0_desc = {
 	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = boe_init_cmd,
+	.lp11_before_reset = true;
 };
 
 static int boe_panel_get_modes(struct drm_panel *panel,
