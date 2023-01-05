@@ -1327,12 +1327,18 @@ static unsigned int count_data_pages(void)
  * This is needed, because copy_page and memcpy are not usable for copying
  * task structs.
  */
-static inline void do_copy_page(long *dst, long *src)
+static inline void do_copy_page(long *dst, long *src, unsigned long *zero_pages)
 {
 	int n;
+	long z = 0;
 
-	for (n = PAGE_SIZE / sizeof(long); n; n--)
+	for (n = PAGE_SIZE / sizeof(long); n; n--) {
+		z |= *src;
 		*dst++ = *src++;
+	}
+
+	if (!z && zero_pages)
+		(*zero_pages)++;
 }
 
 /**
@@ -1343,13 +1349,13 @@ static inline void do_copy_page(long *dst, long *src)
  * CONFIG_ARCH_HAS_SET_DIRECT_MAP is not set. In that case kernel_page_present()
  * always returns 'true'.
  */
-static void safe_copy_page(void *dst, struct page *s_page)
+static void safe_copy_page(void *dst, struct page *s_page, unsigned long *zero_pages)
 {
 	if (kernel_page_present(s_page)) {
-		do_copy_page(dst, page_address(s_page));
+		do_copy_page(dst, page_address(s_page), zero_pages);
 	} else {
 		kernel_map_pages(s_page, 1, 1);
-		do_copy_page(dst, page_address(s_page));
+		do_copy_page(dst, page_address(s_page), zero_pages);
 		kernel_map_pages(s_page, 1, 0);
 	}
 }
@@ -1361,7 +1367,7 @@ static inline struct page *page_is_saveable(struct zone *zone, unsigned long pfn
 		saveable_highmem_page(zone, pfn) : saveable_page(zone, pfn);
 }
 
-static void copy_data_page(unsigned long dst_pfn, unsigned long src_pfn)
+static void copy_data_page(unsigned long dst_pfn, unsigned long src_pfn, unsigned long *zero_pages)
 {
 	struct page *s_page, *d_page;
 	void *src, *dst;
@@ -1371,7 +1377,7 @@ static void copy_data_page(unsigned long dst_pfn, unsigned long src_pfn)
 	if (PageHighMem(s_page)) {
 		src = kmap_atomic(s_page);
 		dst = kmap_atomic(d_page);
-		do_copy_page(dst, src);
+		do_copy_page(dst, src, zero_pages);
 		kunmap_atomic(dst);
 		kunmap_atomic(src);
 	} else {
@@ -1380,27 +1386,27 @@ static void copy_data_page(unsigned long dst_pfn, unsigned long src_pfn)
 			 * The page pointed to by src may contain some kernel
 			 * data modified by kmap_atomic()
 			 */
-			safe_copy_page(buffer, s_page);
+			safe_copy_page(buffer, s_page, zero_pages);
 			dst = kmap_atomic(d_page);
 			copy_page(dst, buffer);
 			kunmap_atomic(dst);
 		} else {
-			safe_copy_page(page_address(d_page), s_page);
+			safe_copy_page(page_address(d_page), s_page, zero_pages);
 		}
 	}
 }
 #else
 #define page_is_saveable(zone, pfn)	saveable_page(zone, pfn)
 
-static inline void copy_data_page(unsigned long dst_pfn, unsigned long src_pfn)
+static inline void copy_data_page(unsigned long dst_pfn, unsigned long src_pfn, unsigned long *zero_pages)
 {
 	safe_copy_page(page_address(pfn_to_page(dst_pfn)),
-				pfn_to_page(src_pfn));
+				pfn_to_page(src_pfn), zero_pages);
 }
 #endif /* CONFIG_HIGHMEM */
 
 static void copy_data_pages(struct memory_bitmap *copy_bm,
-			    struct memory_bitmap *orig_bm)
+			    struct memory_bitmap *orig_bm, unsigned long *zero_pages)
 {
 	struct zone *zone;
 	unsigned long pfn;
@@ -1420,7 +1426,7 @@ static void copy_data_pages(struct memory_bitmap *copy_bm,
 		pfn = memory_bm_next_pfn(orig_bm);
 		if (unlikely(pfn == BM_END_OF_MAP))
 			break;
-		copy_data_page(memory_bm_next_pfn(copy_bm), pfn);
+		copy_data_page(memory_bm_next_pfn(copy_bm), pfn, zero_pages);
 	}
 }
 
@@ -1968,6 +1974,7 @@ static int swsusp_alloc(struct memory_bitmap *copy_bm,
 asmlinkage __visible int swsusp_save(void)
 {
 	unsigned int nr_pages, nr_highmem;
+	unsigned long zero_pages = 0;
 
 	pr_info("Creating image:\n");
 
@@ -1991,7 +1998,7 @@ asmlinkage __visible int swsusp_save(void)
 	 * Kill them.
 	 */
 	drain_local_pages(NULL);
-	copy_data_pages(&copy_bm, &orig_bm);
+	copy_data_pages(&copy_bm, &orig_bm, &zero_pages);
 
 	/*
 	 * End of critical section. From now on, we can write to memory,
@@ -2003,7 +2010,7 @@ asmlinkage __visible int swsusp_save(void)
 	nr_copy_pages = nr_pages;
 	nr_meta_pages = DIV_ROUND_UP(nr_pages * sizeof(long), PAGE_SIZE);
 
-	pr_info("Image created (%d pages copied)\n", nr_pages);
+	pr_info("Image created (%d pages copied of which %u were zero)\n", nr_pages, zero_pages);
 
 	return 0;
 }
