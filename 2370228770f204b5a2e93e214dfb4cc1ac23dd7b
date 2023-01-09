@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b789e9d3_0a83a9f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-09T21:04:44Z",
+      "side": 1,
+      "message": "I didn\u0027t review this myself, but giving +2 based on the fact that there are no important changes between v2 (which had a +2) and v5.",
+      "revId": "2370228770f204b5a2e93e214dfb4cc1ac23dd7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
