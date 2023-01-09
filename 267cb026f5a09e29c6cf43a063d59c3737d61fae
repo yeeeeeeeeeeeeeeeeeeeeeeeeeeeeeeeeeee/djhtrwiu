@@ -51,6 +51,24 @@
       "message": "is rebase done or is it still wip?",
       "revId": "267cb026f5a09e29c6cf43a063d59c3737d61fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b081f58b_6db8bb53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-01-09T01:26:13Z",
+      "side": 1,
+      "message": "Just hop back to my workstation and rebased.",
+      "parentUuid": "f8b16865_e7281a8d",
+      "revId": "267cb026f5a09e29c6cf43a063d59c3737d61fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
