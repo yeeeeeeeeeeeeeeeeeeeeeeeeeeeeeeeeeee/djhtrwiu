@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "00a807ec_63b886a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-01-11T02:33:29Z",
+      "side": 1,
+      "message": "I checked with the old merges and it looks like normal to have a commit like so. Proceed to merging.",
+      "parentUuid": "ab9da9ca_d812f13b",
+      "revId": "8ee3880a1681dcadf4f70bf935e25685edf36325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "356ef68d_5b41c7ec",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
