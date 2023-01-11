@@ -12,6 +12,8 @@
 #include <linux/kernel.h>
 #include <linux/ratelimit.h>
 #include <linux/pm_runtime.h>
+#include <linux/of_platform.h>
+#include <linux/mailbox_client.h>
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
 #include <linux/debugfs.h>
@@ -23,15 +25,19 @@
 
 #include "apu.h"
 #include "apu_config.h"
-#include "apu_mbox.h"
 #include "apu_ipi_config.h"
 #include "apu_excep.h"
 
+struct apu_mbox_hdr {
+	unsigned int id;
+	unsigned int len;
+	unsigned int serial_no;
+	unsigned int csum;
+};
 static struct lock_class_key ipi_lock_key[APU_IPI_MAX];
 
 static unsigned int tx_serial_no;
 static unsigned int rx_serial_no;
-unsigned int temp_buf[APU_SHARE_BUFFER_SIZE / 4];
 
 /* for IRQ affinity tuning */
 static struct mutex affin_lock;
@@ -115,8 +121,6 @@ extern int apu_deepidle_power_on_aputop(struct mtk_apu *apu);
 int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		 u32 wait_ms)
 {
-	struct mtk_apu_hw_ops *hw_ops;
-	struct apu_ipi_desc *ipi;
 	struct timespec64 ts, te;
 	struct device *dev;
 	struct apu_mbox_hdr hdr;
@@ -125,14 +129,15 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 
 	ktime_get_ts64(&ts);
 
-	if ((!apu) || (id <= APU_IPI_INIT) ||
-	    (id >= APU_IPI_MAX) || (id == APU_IPI_NS_SERVICE) ||
-	    (len > APU_SHARE_BUFFER_SIZE) || (!data))
+	if (!apu ||
+		id <= APU_IPI_INIT ||
+	    id >= APU_IPI_MAX ||
+		id == APU_IPI_NS_SERVICE ||
+	    len > APU_SHARE_BUFFER_SIZE ||
+		!data)
 		return -EINVAL;
 
 	dev = apu->dev;
-	ipi = &apu->ipi_desc[id];
-	hw_ops = &apu->platdata->ops;
 
 	if (!pm_runtime_enabled(dev)) {
 		dev_info(dev, "%s: rpm disabled, ipi=%d\n", __func__, id);
@@ -152,9 +157,6 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		return -EAGAIN;
 	}
 
-	/* re-init inbox mask everytime for aoc */
-	apu_mbox_inbox_init(apu);
-
 	ret = apu_deepidle_power_on_aputop(apu);
 	if (ret) {
 		dev_info(dev, "apu_deepidle_power_on_aputop failed\n");
@@ -162,13 +164,8 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		return -ESHUTDOWN;
 	}
 
-	ret = apu_mbox_wait_inbox(apu);
-	if (ret) {
-		dev_info(dev, "wait inbox fail, ret=%d\n", ret);
-		goto unlock_mutex;
-	}
-
-	/* copy message payload to share buffer, need to do cache flush if
+	/*
+	 * copy message payload to share buffer, need to do cache flush if
 	 * the buffer is cacheable. currently not
 	 */
 	memcpy_toio(apu->send_buf, data, len);
@@ -178,7 +175,13 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 	hdr.csum = calculate_csum(data, len);
 	hdr.serial_no = tx_serial_no++;
 
-	apu_mbox_write_inbox(apu, &hdr);
+	ret = mbox_send_message(apu->ch, &hdr);
+	if (ret < 0) {
+		dev_err(dev, "%s: failed to send msg, ret=%d\n", __func__,
+			ret);
+		goto unlock_mutex;
+	}
+	ret = 0;
 
 	apu->ipi_id = id;
 	apu->ipi_id_ack[id] = false;
@@ -203,11 +206,7 @@ int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 	ipi_usage_cnt_update(apu, id, 1);
 
 unlock_mutex:
-	if (hw_ops->ipi_send_post)
-		hw_ops->ipi_send_post(apu);
-
 	mutex_unlock(&apu->send_lock);
-
 	ktime_get_ts64(&te);
 	ts = timespec64_sub(te, ts);
 
@@ -258,7 +257,6 @@ int apu_ipi_lock(struct mtk_apu *apu)
 
 	apu->ipi_inbound_locked = IPI_LOCKED;
 	spin_unlock(&apu->usage_cnt_lock);
-
 	mutex_unlock(&apu->send_lock);
 
 	return 0;
@@ -279,10 +277,9 @@ void apu_ipi_unlock(struct mtk_apu *apu)
 }
 
 int apu_ipi_register(struct mtk_apu *apu, u32 id,
-		     ipi_top_handler_t top_handler, ipi_handler_t handler, void *priv)
+			 ipi_handler_t handler, void *priv)
 {
-	if (!apu || id >= APU_IPI_MAX ||
-		WARN_ON(!top_handler && !handler)) {
+	if (!apu || id >= APU_IPI_MAX || WARN_ON(!handler)) {
 		if (apu)
 			dev_info(apu->dev,
 				"%s failed. apu=%p, id=%d, handler=%p, priv=%p\n",
@@ -294,7 +291,6 @@ int apu_ipi_register(struct mtk_apu *apu, u32 id,
 		 __func__, apu, id, handler, priv);
 
 	mutex_lock(&apu->ipi_desc[id].lock);
-	apu->ipi_desc[id].top_handler = top_handler;
 	apu->ipi_desc[id].handler = handler;
 	apu->ipi_desc[id].priv = priv;
 	mutex_unlock(&apu->ipi_desc[id].lock);
@@ -311,13 +307,12 @@ void apu_ipi_unregister(struct mtk_apu *apu, u32 id)
 	}
 
 	mutex_lock(&apu->ipi_desc[id].lock);
-	apu->ipi_desc[id].top_handler = NULL;
 	apu->ipi_desc[id].handler = NULL;
 	apu->ipi_desc[id].priv = NULL;
 	mutex_unlock(&apu->ipi_desc[id].lock);
 }
 
-static int apu_init_ipi_top_handler(void *data, unsigned int len, void *priv)
+static void apu_init_ipi_handler(void *data, unsigned int len, void *priv)
 {
 	struct mtk_apu *apu = priv;
 
@@ -325,129 +320,59 @@ static int apu_init_ipi_top_handler(void *data, unsigned int len, void *priv)
 
 	apu->run.signaled = 1;
 	wake_up_interruptible(&apu->run.wq);
-
-	return IRQ_HANDLED;
 }
 
-static irqreturn_t apu_ipi_handler(int irq, void *priv)
+static void apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 {
-	struct timespec64 ts, te, tl;
-	struct mtk_apu *apu = priv;
-	struct device *dev = apu->dev;
-	ipi_handler_t handler;
-	u32 id, len;
+	struct mtk_apu *apu = container_of(cl, struct mtk_apu, cl);
+	struct mtk_share_obj *recv_obj = apu->recv_buf;
+	struct apu_mbox_hdr *hdr = mssg;
+	u8 temp_buf[sizeof(struct mtk_share_obj)];
+	u32 id, len, calc_csum;
 
-	id = apu->hdr.id;
-	len = apu->hdr.len;
+	if (hdr->serial_no != rx_serial_no) {
+		dev_info(apu->dev, "unmatched serial_no: curr=%u, recv=%u\n",
+			 rx_serial_no, hdr->serial_no);
+	}
+	rx_serial_no++;
 
-	/* get the latency of threaded irq */
-	ktime_get_ts64(&ts);
-	tl = timespec64_sub(ts, apu->intr_ts);
+	id = hdr->id;
+	len = hdr->len;
 
-	mutex_lock(&apu->ipi_desc[id].lock);
-
-	handler = apu->ipi_desc[id].handler;
-	if (!handler) {
-		dev_info(dev, "IPI id=%d is not registered", id);
-		mutex_unlock(&apu->ipi_desc[id].lock);
-		goto out;
+	if (hdr->len > APU_SHARE_BUFFER_SIZE) {
+		dev_info(apu->dev, "IPI message too long(len %d, max %d)",
+			 len, APU_SHARE_BUFFER_SIZE);
+		return;
 	}
 
-	handler(temp_buf, len, apu->ipi_desc[id].priv);
+	if (id >= APU_IPI_MAX) {
+		dev_info(apu->dev, "no such IPI id = %d", id);
+		return;
+	}
 
+	mutex_lock(&apu->ipi_desc[id].lock);
+	if (!apu->ipi_desc[id].handler) {
+		dev_info(apu->dev, "IPI id=%d is not registered", id);
+		mutex_unlock(&apu->ipi_desc[id].lock);
+		return;
+	}
+
+	memcpy_fromio(temp_buf, &recv_obj->share_buf, len);
+	calc_csum = calculate_csum(temp_buf, len);
+	if (calc_csum != hdr->csum) {
+		dev_info(apu->dev, "csum error: recv=0x%08x, calc=0x%08x\n",
+			 hdr->csum, calc_csum);
+#if IS_ENABLED(CONFIG_MTK_APU_DEBUG)
+		dump_msg_buf(apu, temp_buf, hdr->len);
+#endif
+	}
+
+	apu->ipi_desc[id].handler(temp_buf, len, apu->ipi_desc[id].priv);
 	ipi_usage_cnt_update(apu, id, -1);
-
 	mutex_unlock(&apu->ipi_desc[id].lock);
 
 	apu->ipi_id_ack[id] = true;
 	wake_up(&apu->ack_wq);
-
-out:
-	ktime_get_ts64(&te);
-	ts = timespec64_sub(te, ts);
-
-	apu_info_ratelimited(dev,
-		 "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d, latency=%lld, elapse=%lld\n",
-		 __func__, id, len, apu->hdr.csum, apu->hdr.serial_no,
-		 timespec64_to_ns(&tl),
-		 timespec64_to_ns(&ts));
-
-	return IRQ_HANDLED;
-}
-
-irqreturn_t apu_ipi_int_handler(int irq, void *priv)
-{
-	struct mtk_apu *apu = priv;
-	struct device *dev = apu->dev;
-	struct mtk_share_obj *recv_obj = apu->recv_buf;
-	u32 id, len, calc_csum;
-	bool finish = false;
-	uint32_t status;
-	ipi_top_handler_t top_handler;
-	int ret;
-
-	status = ioread32(apu->apu_mbox + 0xc4);
-	if (status != ((1 << APU_MBOX_HDR_SLOTS) - 1)) {
-		dev_info(dev, "abnormal isr call(0x%x), skip\n", status);
-		return IRQ_HANDLED;
-	}
-
-	apu_mbox_read_outbox(apu, &apu->hdr);
-	id = apu->hdr.id;
-	len = apu->hdr.len;
-
-	if (id >= APU_IPI_MAX) {
-		dev_info(dev, "no such IPI id = %d", id);
-		finish = true;
-	}
-
-	if (len > APU_SHARE_BUFFER_SIZE) {
-		dev_info(dev, "IPI message too long(len %d, max %d)",
-			len, APU_SHARE_BUFFER_SIZE);
-		finish = true;
-	}
-
-	if (apu->hdr.serial_no != rx_serial_no) {
-		dev_info(dev, "unmatched serial_no: curr=%u, recv=%u\n",
-			rx_serial_no, apu->hdr.serial_no);
-		/* correct the serial no. */
-		rx_serial_no = apu->hdr.serial_no;
-		apusys_rv_aee_warn("APUSYS_RV", "IPI rx_serial_no unmatch");
-	}
-	rx_serial_no++;
-
-	if (finish)
-		goto done;
-
-	memcpy_fromio(temp_buf, &recv_obj->share_buf, len);
-
-	/* ack after data copied */
-	apu_mbox_ack_outbox(apu);
-
-	calc_csum = calculate_csum(temp_buf, len);
-	if (calc_csum != apu->hdr.csum) {
-		dev_info(dev, "csum error: recv=0x%08x, calc=0x%08x\n",
-			apu->hdr.csum, calc_csum);
-		dump_msg_buf(apu, temp_buf, apu->hdr.len);
-		apusys_rv_aee_warn("APUSYS_RV", "IPI rx csum error");
-	}
-
-	/* excute top handler if exist */
-	top_handler = apu->ipi_desc[id].top_handler;
-	if (top_handler) {
-		ret = top_handler(temp_buf, len, apu->ipi_desc[id].priv);
-		if (ret == IRQ_HANDLED)
-			return IRQ_HANDLED;
-	}
-
-	ktime_get_ts64(&apu->intr_ts);
-
-	return IRQ_WAKE_THREAD;
-
-done:
-	apu_mbox_ack_outbox(apu);
-
-	return IRQ_HANDLED;
 }
 
 static int apu_send_ipi(struct platform_device *pdev, u32 id, void *buf,
@@ -463,7 +388,7 @@ static int apu_register_ipi(struct platform_device *pdev, u32 id,
 {
 	struct mtk_apu *apu = platform_get_drvdata(pdev);
 
-	return apu_ipi_register(apu, id, NULL, handler, priv);
+	return apu_ipi_register(apu, id, handler, priv);
 }
 
 static void apu_unregister_ipi(struct platform_device *pdev, u32 id)
@@ -497,6 +422,18 @@ static void apu_remove_rpmsg_subdev(struct mtk_apu *apu)
 		mtk_apu_rpmsg_destroy_rproc_subdev(apu->rpmsg_subdev);
 		apu->rpmsg_subdev = NULL;
 	}
+}
+
+static void apu_ipi_tx_done(struct mbox_client *cl, void *msg, int ret)
+{
+	struct mtk_apu *apu = container_of(cl, struct mtk_apu, cl);
+
+	if (ret < 0)
+		dev_err(apu->dev, "tx not complete: sent:0x%llx, ret:%d\n",
+			(u64)msg, ret);
+	else
+		dev_dbg(apu->dev, "tx completed. sent:0x%llx, ret:%d\n",
+			(u64)msg, ret);
 }
 
 void apu_ipi_config_remove(struct mtk_apu *apu)
@@ -704,7 +641,7 @@ int apu_ipi_affin_disable(void)
 void apu_ipi_remove(struct mtk_apu *apu)
 {
 	apu_ipi_dbg_exit();
-	apu_mbox_hw_exit(apu);
+	mbox_free_channel(apu->ch);
 	apu_remove_rpmsg_subdev(apu);
 	apu_ipi_unregister(apu, APU_IPI_INIT);
 }
@@ -713,6 +650,7 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 {
 	struct mtk_apu_hw_ops *hw_ops = &apu->platdata->ops;
 	struct device *dev = apu->dev;
+	struct mbox_client *cl;
 	int i, ret;
 
 	tx_serial_no = 0;
@@ -736,7 +674,7 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 	init_waitqueue_head(&apu->ack_wq);
 
 	/* APU initialization IPI register */
-	ret = apu_ipi_register(apu, APU_IPI_INIT, apu_init_ipi_top_handler, NULL, apu);
+	ret = apu_ipi_register(apu, APU_IPI_INIT, apu_init_ipi_handler, apu);
 	if (ret) {
 		dev_info(dev, "failed to register ipi for init, ret=%d\n",
 			ret);
@@ -746,23 +684,30 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 	/* add rpmsg subdev */
 	apu_add_rpmsg_subdev(apu);
 
-	/* register mailbox IRQ */
+	cl = &apu->cl;
+	cl->dev = dev;
+	cl->tx_block = true;
+	cl->tx_tout = 1000; /* timeout 1000ms */
+	cl->knows_txdone = false;
+	cl->rx_callback = apu_ipi_handle_rx;
+	cl->tx_done = apu_ipi_tx_done;
+
+	apu->ch = mbox_request_channel(cl, 0);
+
+	if (IS_ERR(apu->ch)) {
+		ret = PTR_ERR(apu->ch);
+		if (ret != -EPROBE_DEFER)
+			dev_err(dev, "Failed to request mbox chan, ret %d\n",
+				ret);
+
+		goto remove_rpmsg_subdev;
+	}
+
 	apu->mbox0_irq_number = platform_get_irq_byname(pdev, "mbox0_irq");
 	dev_info(&pdev->dev, "%s: mbox0_irq = %d\n", __func__,
 		 apu->mbox0_irq_number);
 
-	ret = devm_request_threaded_irq(&pdev->dev, apu->mbox0_irq_number,
-				apu_ipi_int_handler, apu_ipi_handler, IRQF_ONESHOT,
-				"apu_ipi", apu);
-	if (ret < 0) {
-		dev_info(&pdev->dev, "%s: failed to request irq %d, ret=%d\n",
-			__func__, apu->mbox0_irq_number, ret);
-		goto remove_rpmsg_subdev;
-	}
-
 	hw_ops->irq_affin_init(apu);
-
-	apu_mbox_hw_init(apu);
 
 	apu_ipi_dbg_init();
 

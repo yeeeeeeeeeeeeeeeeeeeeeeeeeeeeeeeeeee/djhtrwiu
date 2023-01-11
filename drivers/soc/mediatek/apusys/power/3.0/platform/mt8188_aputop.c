@@ -62,14 +62,14 @@ static struct timer_list apu_thermal_timer;
  * The following name of each clock struct
  * MUST mapping to clock-names @dts
  **********************************************/
-static struct clk *clk_top_dsp_sel;		/* CONN */
-static struct clk *clk_top_dsp1_sel;
-static struct clk *clk_top_dsp2_sel;
-static struct clk *clk_top_dsp3_sel;
-static struct clk *clk_top_dsp4_sel;
-static struct clk *clk_top_dsp5_sel;
-static struct clk *clk_top_dsp6_sel;
-static struct clk *clk_top_dsp7_sel;
+static struct clk *clk_top_dsp;		/* CONN */
+static struct clk *clk_top_dsp1;
+static struct clk *clk_top_dsp2;
+static struct clk *clk_top_dsp3;
+static struct clk *clk_top_dsp4;
+static struct clk *clk_top_dsp5;
+static struct clk *clk_top_dsp6;
+static struct clk *clk_top_dsp7;
 
 struct tiny_dvfs_opp_tbl *opp_tbl;
 
@@ -278,14 +278,14 @@ static int init_plat_pwr_res(struct platform_device *pdev)
 		pr_info("regulator_get vapu_reg_id failed\n");
 
 	/* devm_clk_get , not real prepare_clk */
-	PREPARE_CLK(clk_top_dsp_sel);
-	PREPARE_CLK(clk_top_dsp1_sel);
-	PREPARE_CLK(clk_top_dsp2_sel);
-	PREPARE_CLK(clk_top_dsp3_sel);
-	PREPARE_CLK(clk_top_dsp4_sel);
-	PREPARE_CLK(clk_top_dsp5_sel);
-	PREPARE_CLK(clk_top_dsp6_sel);
-	PREPARE_CLK(clk_top_dsp7_sel);
+	PREPARE_CLK(clk_top_dsp);
+	PREPARE_CLK(clk_top_dsp1);
+	PREPARE_CLK(clk_top_dsp2);
+	PREPARE_CLK(clk_top_dsp3);
+	PREPARE_CLK(clk_top_dsp4);
+	PREPARE_CLK(clk_top_dsp5);
+	PREPARE_CLK(clk_top_dsp6);
+	PREPARE_CLK(clk_top_dsp7);
 	if (ret_clk < 0)
 		return ret_clk;
 
@@ -295,14 +295,14 @@ static int init_plat_pwr_res(struct platform_device *pdev)
 
 static void destroy_plat_pwr_res(void)
 {
-	UNPREPARE_CLK(clk_top_dsp_sel);
-	UNPREPARE_CLK(clk_top_dsp1_sel);
-	UNPREPARE_CLK(clk_top_dsp2_sel);
-	UNPREPARE_CLK(clk_top_dsp3_sel);
-	UNPREPARE_CLK(clk_top_dsp4_sel);
-	UNPREPARE_CLK(clk_top_dsp5_sel);
-	UNPREPARE_CLK(clk_top_dsp6_sel);
-	UNPREPARE_CLK(clk_top_dsp7_sel);
+	UNPREPARE_CLK(clk_top_dsp);
+	UNPREPARE_CLK(clk_top_dsp1);
+	UNPREPARE_CLK(clk_top_dsp2);
+	UNPREPARE_CLK(clk_top_dsp3);
+	UNPREPARE_CLK(clk_top_dsp4);
+	UNPREPARE_CLK(clk_top_dsp5);
+	UNPREPARE_CLK(clk_top_dsp6);
+	UNPREPARE_CLK(clk_top_dsp7);
 
 	if (vapu_reg_id)
 		regulator_put(vapu_reg_id);
@@ -355,14 +355,14 @@ static void plt_pwr_res_ctl(int enable)
 
 #if ENABLE_SOC_CLK_MUX
 		/* clk_prepare_enable */
-		ENABLE_CLK(clk_top_dsp_sel);
-		ENABLE_CLK(clk_top_dsp1_sel);
-		ENABLE_CLK(clk_top_dsp2_sel);
-		ENABLE_CLK(clk_top_dsp3_sel);
-		ENABLE_CLK(clk_top_dsp4_sel);
-		ENABLE_CLK(clk_top_dsp5_sel);
-		ENABLE_CLK(clk_top_dsp6_sel);
-		ENABLE_CLK(clk_top_dsp7_sel);
+		ENABLE_CLK(clk_top_dsp);
+		ENABLE_CLK(clk_top_dsp1);
+		ENABLE_CLK(clk_top_dsp2);
+		ENABLE_CLK(clk_top_dsp3);
+		ENABLE_CLK(clk_top_dsp4);
+		ENABLE_CLK(clk_top_dsp5);
+		ENABLE_CLK(clk_top_dsp6);
+		ENABLE_CLK(clk_top_dsp7);
 		if (ret_clk < 0)
 			pr_info("%s fail enable clk : %d\n", __func__, ret_clk);
 #else
@@ -373,14 +373,14 @@ static void plt_pwr_res_ctl(int enable)
 
 #if ENABLE_SOC_CLK_MUX
 		/* clk_disable_unprepare */
-		DISABLE_CLK(clk_top_dsp7_sel);
-		DISABLE_CLK(clk_top_dsp6_sel);
-		DISABLE_CLK(clk_top_dsp5_sel);
-		DISABLE_CLK(clk_top_dsp4_sel);
-		DISABLE_CLK(clk_top_dsp3_sel);
-		DISABLE_CLK(clk_top_dsp2_sel);
-		DISABLE_CLK(clk_top_dsp1_sel);
-		DISABLE_CLK(clk_top_dsp_sel);
+		DISABLE_CLK(clk_top_dsp7);
+		DISABLE_CLK(clk_top_dsp6);
+		DISABLE_CLK(clk_top_dsp5);
+		DISABLE_CLK(clk_top_dsp4);
+		DISABLE_CLK(clk_top_dsp3);
+		DISABLE_CLK(clk_top_dsp2);
+		DISABLE_CLK(clk_top_dsp1);
+		DISABLE_CLK(clk_top_dsp);
 #else
 		LOG_DBG("%s skip disable soc PLL since HW auto\n", __func__);
 #endif
@@ -1506,27 +1506,27 @@ static int mt8188_apu_top_pb(struct platform_device *pdev)
 	}
 
 #if APU_POWER_INIT
-	ENABLE_CLK(clk_top_dsp_sel);
-	ENABLE_CLK(clk_top_dsp1_sel);
-	ENABLE_CLK(clk_top_dsp2_sel);
-	ENABLE_CLK(clk_top_dsp3_sel);
-	ENABLE_CLK(clk_top_dsp4_sel);
-	ENABLE_CLK(clk_top_dsp5_sel);
-	ENABLE_CLK(clk_top_dsp6_sel);
-	ENABLE_CLK(clk_top_dsp7_sel);
+	ENABLE_CLK(clk_top_dsp);
+	ENABLE_CLK(clk_top_dsp1);
+	ENABLE_CLK(clk_top_dsp2);
+	ENABLE_CLK(clk_top_dsp3);
+	ENABLE_CLK(clk_top_dsp4);
+	ENABLE_CLK(clk_top_dsp5);
+	ENABLE_CLK(clk_top_dsp6);
+	ENABLE_CLK(clk_top_dsp7);
 
 	/* before apu power init, ensure soc regulator/clk is ready */
 	init_hw_setting(&pdev->dev);
 
 #if !APU_POWER_BRING_UP
-	DISABLE_CLK(clk_top_dsp7_sel);
-	DISABLE_CLK(clk_top_dsp6_sel);
-	DISABLE_CLK(clk_top_dsp5_sel);
-	DISABLE_CLK(clk_top_dsp4_sel);
-	DISABLE_CLK(clk_top_dsp3_sel);
-	DISABLE_CLK(clk_top_dsp2_sel);
-	DISABLE_CLK(clk_top_dsp1_sel);
-	DISABLE_CLK(clk_top_dsp_sel);
+	DISABLE_CLK(clk_top_dsp7);
+	DISABLE_CLK(clk_top_dsp6);
+	DISABLE_CLK(clk_top_dsp5);
+	DISABLE_CLK(clk_top_dsp4);
+	DISABLE_CLK(clk_top_dsp3);
+	DISABLE_CLK(clk_top_dsp2);
+	DISABLE_CLK(clk_top_dsp1);
+	DISABLE_CLK(clk_top_dsp);
 #endif /* !APU_POWER_BRING_UP */
 #endif /* APU_POWER_INIT */
 
@@ -1655,14 +1655,14 @@ static void aputop_dump_pwr_res(void)
 
 	pr_info("%s d:%ld d1:%ld d2:%ld d3:%ld d4:%ld d5:%ld d6:%ld d7:%ld\n",
 			__func__,
-			clk_get_rate(clk_top_dsp_sel),
-			clk_get_rate(clk_top_dsp1_sel),
-			clk_get_rate(clk_top_dsp2_sel),
-			clk_get_rate(clk_top_dsp3_sel),
-			clk_get_rate(clk_top_dsp4_sel),
-			clk_get_rate(clk_top_dsp5_sel),
-			clk_get_rate(clk_top_dsp6_sel),
-			clk_get_rate(clk_top_dsp7_sel));
+			clk_get_rate(clk_top_dsp),
+			clk_get_rate(clk_top_dsp1),
+			clk_get_rate(clk_top_dsp2),
+			clk_get_rate(clk_top_dsp3),
+			clk_get_rate(clk_top_dsp4),
+			clk_get_rate(clk_top_dsp5),
+			clk_get_rate(clk_top_dsp6),
+			clk_get_rate(clk_top_dsp7));
 
 	/* mt8188_apu_dump_rpc_status(RCX, NULL); */
 

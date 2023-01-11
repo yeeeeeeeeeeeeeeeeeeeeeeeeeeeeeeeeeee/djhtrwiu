@@ -1,5 +1,10 @@
 config MTK_APUSYS_SUPPORT
-	tristate "APUSYS Power Driver"
+	tristate "MediaTek APUSYS Power Driver"
+	select REGMAP
+	select MAILBOX
+	select MTK_APU_MBOX
+	select MTK_APU_RPROC
+	select MTK_SCP
 	help
 	  Enable Mediatek APU_TOP mtcmos control.
 	  Support APU_TOP generic power domain multi-user use.

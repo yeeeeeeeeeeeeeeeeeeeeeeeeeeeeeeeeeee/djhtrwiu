@@ -7,11 +7,11 @@
 #define APU_H
 #include <linux/platform_device.h>
 #include <linux/spinlock.h>
+#include <linux/mailbox_client.h>
 
 #include "apu_debug.h"
 #include "apu_ipi.h"
 #include "apu_config.h"
-#include "apu_mbox.h"
 
 struct mtk_apu;
 
@@ -137,6 +137,10 @@ struct mtk_apu {
 	uint64_t apusys_aee_coredump_mem_start;
 	uint64_t apusys_aee_coredump_mem_size;
 
+	/* mailbox */
+	struct mbox_client cl;
+	struct mbox_chan *ch;
+
 	/* Buffer to place execution area */
 	void *code_buf;
 	dma_addr_t code_da;
@@ -157,8 +161,6 @@ struct mtk_apu {
 	bool ipi_inbound_locked;
 	bool bypass_pwr_off_chk;
 	wait_queue_head_t ack_wq; /* for waiting for ipi ack */
-	struct timespec64 intr_ts;
-	struct apu_mbox_hdr hdr;
 
 	/* ipi share buffer */
 	dma_addr_t recv_buf_da;
@@ -208,8 +210,8 @@ void apu_config_remove(struct mtk_apu *apu);
 
 void apu_ipi_remove(struct mtk_apu *apu);
 int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu);
-int apu_ipi_register(struct mtk_apu *apu, u32 id,
-		ipi_top_handler_t top_handler, ipi_handler_t handler, void *priv);
+int apu_ipi_register(struct mtk_apu *apu, u32 id, ipi_handler_t handler,
+					void *priv);
 void apu_ipi_unregister(struct mtk_apu *apu, u32 id);
 int apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 		 u32 wait_ms);

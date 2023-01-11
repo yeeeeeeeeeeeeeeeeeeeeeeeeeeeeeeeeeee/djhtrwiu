@@ -1,5 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
 config MTK_APUSYS_SUPPORT
-	tristate "APUSYS driver"
+	tristate "MediaTek APUSYS driver"
+	select REGMAP
+	select MAILBOX
+	select MTK_APU_MBOX
+	select MTK_APU_RPROC
+	select MTK_SCP
 	help
 	  Enable Mediatek APUSYS feature for centralize control.
 	  Middleware and APU scheduler will control memory,
@@ -8,7 +15,7 @@ config MTK_APUSYS_SUPPORT
 	  execution in low level driver.
 
 config MTK_APUSYS_DEBUG
-	bool "APUSYS debug"
+	bool "MediaTek APUSYS debug"
 	depends on MTK_APUSYS_SUPPORT
 	help
 	  Enable debug facilities of APUSYS, including
@@ -16,4 +23,4 @@ config MTK_APUSYS_DEBUG
 	  analysis resource issues, such as starvation.
 	  Disable, if you don't need them.
 
-source "drivers/soc/mediatek/apusys/power/Kconfig"
+# source "drivers/soc/mediatek/apusys/power/Kconfig"

@@ -33,7 +33,6 @@ apusys-objs += apusys_rv/apu_config.o
 apusys-objs += apusys_rv/apu_coredump.o
 apusys-objs += apusys_rv/apu_excep.o
 apusys-objs += apusys_rv/apu_ipi.o
-apusys-objs += apusys_rv/apu_mbox.o
 apusys-objs += apusys_rv/apu_mem.o
 apusys-objs += apusys_rv/apu_rproc.o
 apusys-objs += apusys_rv/apu_procfs.o

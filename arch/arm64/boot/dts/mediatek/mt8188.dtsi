@@ -2671,6 +2671,164 @@
 			#clock-cells = <1>;
 		};
 
+		apu_mailbox: apu_mailbox@190e1000 {
+			compatible = "mediatek,mtk-apu-mailbox";
+			reg = <0 0x190e1000 0 0x100>;
+			interrupts = <GIC_SPI 322 IRQ_TYPE_LEVEL_HIGH 0>;
+			#mbox-cells = <1>;
+		};
+
+		apusys_hw_logger:apusys_hw_logger {
+			compatible = "mediatek,apusys_hw_logger";
+			reg = <0 0x19024000 0 0x1000>,
+				<0 0x190e1000 0 0x1000>;
+			reg-names = "apu_logtop",
+					"apu_mbox";
+			interrupts = <GIC_SPI 424 IRQ_TYPE_LEVEL_HIGH 0>;
+			interrupt-names = "apu_logtop";
+			dma-ranges = <0x0 0x40000000 0x0 0x40000000 0x0 0xc0000000>;
+			// iommus = <&apu_iommu1 M4U_PORT_L1_APU_CODE>;
+			status = "disabled";
+		};
+
+		apu_top_3: apu_top_3 {
+			compatible = "mt8188,apu_top_3";
+			clocks = <&topckgen CLK_TOP_DSP>,
+				<&topckgen CLK_TOP_DSP1>,
+				<&topckgen CLK_TOP_DSP2>,
+				<&topckgen CLK_TOP_DSP3>,
+				<&topckgen CLK_TOP_DSP4>,
+				<&topckgen CLK_TOP_DSP5>,
+				<&topckgen CLK_TOP_DSP6>,
+				<&topckgen CLK_TOP_DSP7>;
+			clock-names = "clk_top_dsp",
+					"clk_top_dsp1",
+					"clk_top_dsp2",
+					"clk_top_dsp3",
+					"clk_top_dsp4",
+					"clk_top_dsp5",
+					"clk_top_dsp6",
+					"clk_top_dsp7";
+			reg = <0 0x10006000 0 0x1000>,		// sys_spm
+				<0 0x10276000 0 0x1000>,          // bcrm_fmem_pdn
+				<0 0x19020000 0 0x1000>,		// apu_rcx
+				<0 0x190e0000 0 0x1000>,		// apu_vcore
+				<0 0x190e1000 0 0x1000>,		// apu_md32_mbox
+				<0 0x190f0000 0 0x1000>,		// apu_rpc
+				<0 0x190f1000 0 0x1000>,		// apu_pcu
+				<0 0x190f2000 0 0x1000>,		// apu_ao_ctl
+				<0 0x190f3000 0 0x1000>,		// apu_pll
+				<0 0x190f4000 0 0x1000>,		// apu_acc
+				<0 0x190f6000 0 0x1000>,		// apu_are0
+				<0 0x190f7000 0 0x1000>,		// apu_are1
+				<0 0x190f8000 0 0x1000>,		// apu_are2
+				<0 0x19100000 0 0x40000>,		// apu_acx0
+				<0 0x19140000 0 0x1000>;		// apu_acx0_rpc_lite
+			reg-names =
+				"sys_spm",
+				"bcrm_fmem_pdn",
+				"apu_rcx",
+				"apu_vcore",
+				"apu_md32_mbox",
+				"apu_rpc",
+				"apu_pcu",
+				"apu_ao_ctl",
+				"apu_pll",
+				"apu_acc",
+				"apu_are0",
+				"apu_are1",
+				"apu_are2",
+				"apu_acx0",
+				"apu_acx0_rpc_lite";
+			// consumer = <&apu_iommu0>, <&apu_iommu1>;
+			apusys,thermal-zones = "apu";
+			status = "disabled";
+		};
+
+		apusys_rv: apusys_rv@19001000 {
+			compatible = "mediatek,mt8188-apusys_rv";
+
+			reg = <0 0x190e1000 0 0x1000>,
+				<0 0x19001000 0 0x1000>,
+				<0 0x19002000 0 0x10>,
+				<0 0x1903c000 0 0x8000>,
+				<0 0x19050000 0 0x10000>,
+				<0 0x190f2000 0 0x1000>,
+				<0 0x0d298000 0 0x10000>;
+
+			reg-names = "apu_mbox",
+					"md32_sysctrl",
+					"apu_wdt",
+					"apu_sctrl_reviser",
+					"md32_cache_dump",
+					"apu_ao_ctl",
+					"md32_debug_apb";
+
+			mediatek,apusys_power = <&apu_top_3>;
+			// apu_iommu0 = <&apu_iommu0>;
+			// apu_iommu1 = <&apu_iommu1>;
+
+			dma-ranges = <0x0 0x40000000 0x0 0x40000000 0x0 0xc0000000>;
+			// iommus = <&apu_iommu0 M4U_PORT_L0_APU_CODE>;
+
+			interrupts = <GIC_SPI 425 IRQ_TYPE_LEVEL_HIGH 0>,
+					<GIC_SPI 412 IRQ_TYPE_LEVEL_HIGH 0>;
+
+			interrupt-names = "apu_wdt",
+					"mbox0_irq";
+
+			mboxes = <&apu_mailbox 0>;
+
+			up_code_buf_sz = <0x100000>;
+			up_coredump_buf_sz = <0x180000>;
+			regdump_buf_sz = <0x10000>;
+			mdla_coredump_buf_sz = <0x0>;
+			mvpu_coredump_buf_sz = <0x0>;
+			mvpu_sec_coredump_buf_sz = <0x0>;
+
+			status = "disabled";
+
+			apu_ctrl {
+				compatible = "mediatek,apu-ctrl-rpmsg";
+				mtk,rpmsg-name = "apu-ctrl-rpmsg";
+			};
+
+			apu_top_rpmsg {
+				compatible = "mediatek,aputop-rpmsg";
+				mtk,rpmsg-name = "apu_top_3_rpmsg";
+			};
+
+			apu_mdw {
+				compatible = "mediatek,apu-mdw-rpmsg";
+				mtk,rpmsg-name = "apu-mdw-rpmsg";
+			};
+
+			apu_reviser {
+				compatible = "mediatek,apu-reviser-rpmsg";
+				mtk,rpmsg-name = "apu-reviser-rpmsg";
+			};
+
+			apu_edma {
+				compatible = "mediatek,apu-edma-rpmsg";
+				mtk,rpmsg-name = "apu-edma-rpmsg";
+			};
+
+			apu_mnoc {
+				compatible = "mediatek,apu-mnoc-rpmsg";
+				mtk,rpmsg-name = "apu-mnoc-rpmsg";
+			};
+
+			mdla_tx_rpmsg {
+				compatible = "mediatek,mdla-tx-rpmsg";
+				mtk,rpmsg-name = "mdla-tx-rpmsg";
+			};
+
+			mdla_rx_rpmsg {
+				compatible = "mediatek,mdla-rx-rpmsg";
+				mtk,rpmsg-name = "mdla-rx-rpmsg";
+			};
+		};
+
 		vencsys: syscon@1a000000 {
 			compatible = "mediatek,mt8188-vencsys", "syscon";
 			reg = <0 0x1a000000 0 0x1000>;
