@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ab9da9ca_d812f13b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-01-11T01:55:38Z",
+      "side": 1,
+      "message": "This looks strange. Looking at the tag `G9a1a644f3b12` it looks like it is the old version of this chain. I should just generate another one without this patch. Thanks for spotting.",
+      "parentUuid": "315914dd_cdae6740",
+      "revId": "8ee3880a1681dcadf4f70bf935e25685edf36325",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "356ef68d_5b41c7ec",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
