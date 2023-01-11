@@ -12,3 +12,12 @@ config DMABUF_HEAPS_CMA
 	  Choose this option to enable dma-buf CMA heap. This heap is backed
 	  by the Contiguous Memory Allocator (CMA). If your system has these
 	  regions, you should say Y here.
+
+config DMABUF_HEAPS_MTK_SECURE
+	tristate "DMA-BUF Mediatek Secure Heap"
+	depends on DMABUF_HEAPS && ((MTK_IN_HOUSE_TEE_SUPPORT) || (TEE))
+	help
+	  Choose this option to enable dma-buf Mediatek secure heap. This heap
+	  is used by Mediatek's multimedia users to allocate secure buffer and
+	  manage them with as dma-buf functions. You should say Y here if
+	  MTK_IN_HOUSE_TEE_SUPPORT is enabled.
