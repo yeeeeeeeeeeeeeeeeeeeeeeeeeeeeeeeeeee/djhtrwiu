@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac05f4bd_8da6b9fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-12T17:03:05Z",
+      "side": 1,
+      "message": "Rubber stamper is annoying and won\u0027t approve anything that has \"merge conflict\" (AKA any patch that depends on its parent). Any chance you could +2 the ones it skipped just to make the trip through the CQ easier?",
+      "revId": "563f1394ec485abec9d2a5a8d5bb8a812c11c881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
