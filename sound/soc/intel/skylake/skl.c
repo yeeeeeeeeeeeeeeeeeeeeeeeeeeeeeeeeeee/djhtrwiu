@@ -1096,7 +1096,14 @@ static void skl_shutdown(struct pci_dev *pci)
 	if (!skl->init_done)
 		return;
 
+<<<<<<< HEAD   (996959 FROMGIT: platform/chrome: cros_typec_vdm: Add VDM send suppo)
 	snd_hdac_stop_streams_and_chip(bus);
+=======
+	snd_hdac_stop_streams(bus);
+	snd_hdac_ext_bus_link_power_down_all(bus);
+	skl_dsp_sleep(skl->dsp);
+
+>>>>>>> BRANCH (19ff2d Linux 5.10.163)
 	list_for_each_entry(s, &bus->stream_list, list) {
 		stream = stream_to_hdac_ext_stream(s);
 		snd_hdac_ext_stream_decouple(bus, stream, false);
