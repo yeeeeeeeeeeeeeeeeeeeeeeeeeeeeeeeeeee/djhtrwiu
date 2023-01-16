@@ -12,13 +12,20 @@
 #include "mtk_vcodec_drv.h"
 #include "vdec_msg_queue.h"
 
-#define VDEC_MSG_QUEUE_TIMEOUT_MS 1500
+#define VDEC_MSG_QUEUE_TIMEOUT_MS 50000
 
 /* the size used to store lat slice header information */
 #define VDEC_LAT_SLICE_HEADER_SZ    (640 * SZ_1K)
 
 /* the size used to store avc error information */
 #define VDEC_ERR_MAP_SZ_AVC         (17 * SZ_1K)
+
+#define VDEC_RD_MV_BUFFER_SZ        (((SZ_4K * 2304 >> 4) + SZ_1K) << 1)
+
+/* the size used to store hevc wrap information */
+#define VDEC_HEVC_WRAP_SZ           (532 * SZ_1K)
+
+#define VDEC_LAT_TILE_SZ            (64 * SZ_4K)
 
 /* core will read the trans buffer which decoded by lat to decode again.
  * The trans buffer size of FHD and 4K bitstreams are different.
@@ -194,6 +201,14 @@ void vdec_msg_queue_deinit(struct vdec_msg_queue *msg_queue,
 		if (mem->va)
 			mtk_vcodec_mem_free(ctx, mem);
 
+		mem = &lat_buf->rd_mv_addr;
+		if (mem->va)
+			mtk_vcodec_mem_free(ctx, mem);
+
+		mem = &lat_buf->tile_addr;
+		if (mem->va)
+			mtk_vcodec_mem_free(ctx, mem);
+
 		kfree(lat_buf->private_data);
 	}
 }
@@ -221,7 +236,7 @@ static void vdec_msg_queue_core_work(struct work_struct *work)
 	mtk_vcodec_dec_disable_hardware(ctx, MTK_VDEC_CORE);
 	vdec_msg_queue_qbuf(&ctx->msg_queue.lat_ctx, lat_buf);
 
-	if (!list_empty(&ctx->msg_queue.lat_ctx.ready_queue)) {
+	if (!list_empty(&dev->msg_queue_core_ctx.ready_queue)) {
 		mtk_v4l2_debug(3, "re-schedule to decode for core: %d",
 			       dev->msg_queue_core_ctx.ready_num);
 		queue_work(dev->core_workqueue, &msg_queue->core_work);
@@ -252,6 +267,15 @@ int vdec_msg_queue_init(struct vdec_msg_queue *msg_queue,
 	}
 	msg_queue->wdma_rptr_addr = msg_queue->wdma_addr.dma_addr;
 	msg_queue->wdma_wptr_addr = msg_queue->wdma_addr.dma_addr;
+
+	if (ctx->current_codec == V4L2_PIX_FMT_HEVC_SLICE) {
+		msg_queue->wrap_addr.size = VDEC_HEVC_WRAP_SZ;
+		err = mtk_vcodec_mem_alloc(ctx, &msg_queue->wrap_addr);
+		if (err) {
+			mtk_v4l2_err("failed to allocate wrap_addr buf");
+			return -ENOMEM;
+		}
+	}
 
 	for (i = 0; i < NUM_BUFFER_COUNT; i++) {
 		lat_buf = &msg_queue->lat_buf[i];

@@ -69,7 +69,7 @@ EXPORT_SYMBOL_GPL(scp_put);
 static void scp_wdt_handler(struct mtk_scp *scp, u32 scp_to_host)
 {
 	dev_err(scp->dev, "SCP watchdog timeout! 0x%x", scp_to_host);
-	rproc_report_crash(scp->rproc, RPROC_WATCHDOG);
+	//rproc_report_crash(scp->rproc, RPROC_WATCHDOG);
 }
 
 static void scp_init_ipi_handler(void *data, unsigned int len, void *priv)
