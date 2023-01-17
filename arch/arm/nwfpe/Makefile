@@ -14,6 +14,10 @@ nwfpe-$(CONFIG_FPE_NWFPE_XP)	+= extended_cpdo.o
 
 # Try really hard to avoid generating calls to __aeabi_uldivmod() from
 # float64_rem() due to loop elision.
+<<<<<<< HEAD   (0884c8 FROMGIT: HID: Add Mapping for System Microphone Mute)
 ifeq ($(cc-name),clang)
+=======
+ifdef CONFIG_CC_IS_CLANG
+>>>>>>> BRANCH (558d1d Linux 4.14.303-rc1)
 CFLAGS_softfloat.o	+= -mllvm -replexitval=never
 endif
