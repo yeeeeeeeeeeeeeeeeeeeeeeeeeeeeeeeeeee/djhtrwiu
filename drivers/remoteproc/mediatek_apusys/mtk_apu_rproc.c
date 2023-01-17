@@ -25,12 +25,12 @@
 #include <mt-plat/aee.h>
 #endif
 
-#include "apu.h"
-#include "apu_debug.h"
-#include "apu_excep.h"
-#include "apu_config.h"
-#include "apusys_core.h"
-#include "apu_regdump.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_core.h>
 
 
 struct mtk_apu *g_apu_struct;
@@ -44,12 +44,12 @@ static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iome
 
 	if (da < DRAM_OFFSET + CODE_BUF_SIZE) {
 		ptr = apu->code_buf + (da - DRAM_OFFSET);
-		dev_info(apu->dev, "%s: (DRAM): da = 0x%llx, len = 0x%x\n",
+		dev_info(apu->dev, "%s: (DRAM): da = 0x%llx, len = 0x%lx\n",
 			__func__, da, len);
 	} else if (da >= TCM_OFFSET && da < TCM_OFFSET + TCM_SIZE) {
 		if (apu->md32_tcm)
 			ptr = apu->md32_tcm + (da - TCM_OFFSET);
-		dev_info(apu->dev, "%s: (TCM): da = 0x%llx, len = 0x%x\n",
+		dev_info(apu->dev, "%s: (TCM): da = 0x%llx, len = 0x%lx\n",
 			__func__, da, len);
 	}
 	return ptr;
@@ -277,8 +277,10 @@ static int apu_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
 	struct device_node *np = dev->of_node;
-	struct device_node *apusys_sec_mem_node,
-		*apusys_aee_coredump_mem_node;
+	// Comment by Karl
+	struct device_node *apusys_sec_mem_node;
+	// struct device_node *apusys_sec_mem_node,
+	// 	*apusys_aee_coredump_mem_node;
 	struct rproc *rproc;
 	struct mtk_apu *apu;
 	struct mtk_apu_platdata *data;
@@ -380,27 +382,28 @@ static int apu_probe(struct platform_device *pdev)
 				apu->apusys_sec_info->up_xfile_sz);
 		}
 
-		apusys_aee_coredump_mem_node = of_find_compatible_node(NULL, NULL,
-			"mediatek,apu_apusys-rv_aee-coredump");
-		if (!apusys_aee_coredump_mem_node) {
-			dev_info(dev, "DT,mediatek,apu_apusys-rv_aee-coredump not found\n");
-			ret = -EINVAL;
-			goto out_free_rproc;
-		}
-		of_property_read_u64_index(apusys_aee_coredump_mem_node, "reg", 0,
-			&(apu->apusys_aee_coredump_mem_start));
-		of_property_read_u64_index(apusys_aee_coredump_mem_node, "reg", 1,
-			&(apu->apusys_aee_coredump_mem_size));
-		apu_drv_debug("%s: start = 0x%llx, size = 0x%llx\n",
-			apusys_aee_coredump_mem_node->full_name,
-			apu->apusys_aee_coredump_mem_start,
-			apu->apusys_aee_coredump_mem_size);
-		apu->apu_aee_coredump_mem_base =
-			ioremap_cache(apu->apusys_aee_coredump_mem_start,
-				apu->apusys_aee_coredump_mem_size);
+		// // Comment by Karl
+		// apusys_aee_coredump_mem_node = of_find_compatible_node(NULL, NULL,
+		// 	"mediatek,apu_apusys-rv_aee-coredump");
+		// if (!apusys_aee_coredump_mem_node) {
+		// 	dev_info(dev, "DT,mediatek,apu_apusys-rv_aee-coredump not found\n");
+		// 	ret = -EINVAL;
+		// 	goto out_free_rproc;
+		// }
+		// of_property_read_u64_index(apusys_aee_coredump_mem_node, "reg", 0,
+		// 	&(apu->apusys_aee_coredump_mem_start));
+		// of_property_read_u64_index(apusys_aee_coredump_mem_node, "reg", 1,
+		// 	&(apu->apusys_aee_coredump_mem_size));
+		// apu_drv_debug("%s: start = 0x%llx, size = 0x%llx\n",
+		// 	apusys_aee_coredump_mem_node->full_name,
+		// 	apu->apusys_aee_coredump_mem_start,
+		// 	apu->apusys_aee_coredump_mem_size);
+		// apu->apu_aee_coredump_mem_base =
+		// 	ioremap_cache(apu->apusys_aee_coredump_mem_start,
+		// 		apu->apusys_aee_coredump_mem_size);
 
-		apu->apusys_aee_coredump_info = (struct apusys_aee_coredump_info_t *)
-			apu->apu_aee_coredump_mem_base;
+		// apu->apusys_aee_coredump_info = (struct apusys_aee_coredump_info_t *)
+		// 	apu->apu_aee_coredump_mem_base;
 	}
 
 	apu_drv_debug("before pm_runtime_enable\n");

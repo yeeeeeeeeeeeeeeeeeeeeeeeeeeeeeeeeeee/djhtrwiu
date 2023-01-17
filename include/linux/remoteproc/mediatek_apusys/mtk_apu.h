@@ -9,9 +9,9 @@
 #include <linux/spinlock.h>
 #include <linux/mailbox_client.h>
 
-#include "apu_debug.h"
-#include "apu_ipi.h"
-#include "apu_config.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 
 struct mtk_apu;
 

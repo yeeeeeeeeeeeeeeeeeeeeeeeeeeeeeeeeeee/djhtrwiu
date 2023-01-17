@@ -3,8 +3,8 @@
  * Copyright (c) 2020 MediaTek Inc.
  */
 
-#include "apu.h"
-#include "hw_logger.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw_logger.h>
 
 int apu_debug_init(struct mtk_apu *apu)
 {

@@ -16,14 +16,13 @@
 #include <mt-plat/aee.h>
 #endif
 
-#include "apu.h"
-#include "apu_config.h"
-#include "mtk_apu_rpmsg.h"
-#include "apu_excep.h"
-
-#include "apu_hw.h"
-#include "hw_logger.h"
-#include "apu_regdump.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
+#include <linux/rpmsg/mtk_rpmsg.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw_logger.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 
 #if IS_ENABLED(CONFIG_DEBUG_FS)
 int apu_keep_awake;

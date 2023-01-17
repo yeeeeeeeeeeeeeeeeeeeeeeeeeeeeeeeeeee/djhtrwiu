@@ -11,10 +11,10 @@
 #include <linux/delay.h>
 #include <linux/sched/clock.h>
 
-#include "apu.h"
-#include "apu_hw.h"
-#include "apu_config.h"
-#include "hw_logger.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw_logger.h>
 
 void apu_config_user_ptr_init(const struct mtk_apu *apu)
 {

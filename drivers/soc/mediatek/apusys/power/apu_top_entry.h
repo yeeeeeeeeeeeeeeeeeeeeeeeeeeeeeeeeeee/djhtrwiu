@@ -5,7 +5,7 @@
 #ifndef __APU_TOP_ENTRY_H__
 #define __APU_TOP_ENTRY_H__
 
-#include "apusys_core.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_core.h>
 
 extern int g_apupw_drv_ver;
 

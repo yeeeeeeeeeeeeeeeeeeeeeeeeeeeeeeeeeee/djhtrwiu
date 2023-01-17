@@ -14,7 +14,26 @@ obj-$(CONFIG_REMOTEPROC_CDEV)		+= remoteproc_cdev.o
 obj-$(CONFIG_IMX_REMOTEPROC)		+= imx_rproc.o
 obj-$(CONFIG_IMX_DSP_REMOTEPROC)	+= imx_dsp_rproc.o
 obj-$(CONFIG_INGENIC_VPU_RPROC)		+= ingenic_rproc.o
+obj-$(CONFIG_MTK_APU_RPROC)		+= apusys.o
+apusys-objs				+= mediatek_apusys/mtk_apu_core.o
+apusys-objs				+= mediatek_apusys/mtk_apu_config.o
+apusys-objs				+= mediatek_apusys/mtk_apu_coredump.o
+apusys-objs				+= mediatek_apusys/mtk_apu_debug.o
+apusys-objs				+= mediatek_apusys/mtk_apu_deepidle.o
+apusys-objs				+= mediatek_apusys/mtk_apu_excep.o
+apusys-objs				+= mediatek_apusys/mtk_apu_hw_logger.o
+apusys-objs				+= mediatek_apusys/mtk_apu_ipi.o
+apusys-objs				+= mediatek_apusys/mtk_apu_mem.o
+apusys-objs				+= mediatek_apusys/mtk_apu_procfs.o
+apusys-objs				+= mediatek_apusys/mtk_apu_regdump.o
+apusys-objs				+= mediatek_apusys/mtk_apu_rproc.o
+apusys-objs				+= mediatek_apusys/mtk_apu_timesync.o
+ifneq ($(wildcard $(srctree)/drivers/remoteproc/mediatek_apusys/plat/mt8188_plat.c),)
+subdir-ccflags-y += -DMT8188_APUSYS_RV_PLAT_DATA
+apusys-objs += mediatek_apusys/plat/mt8188_plat.o
+endif
 obj-$(CONFIG_MTK_SCP)			+= mtk_scp.o mtk_scp_ipi.o
+
 obj-$(CONFIG_OMAP_REMOTEPROC)		+= omap_remoteproc.o
 obj-$(CONFIG_WKUP_M3_RPROC)		+= wkup_m3_rproc.o
 obj-$(CONFIG_DA8XX_REMOTEPROC)		+= da8xx_remoteproc.o

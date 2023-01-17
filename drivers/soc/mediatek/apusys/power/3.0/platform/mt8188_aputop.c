@@ -22,7 +22,7 @@
 #include <linux/timer.h>
 #include <linux/jiffies.h>
 
-#include "apusys_secure.h"
+#include <linux/soc/mediatek/mtk_apu_secure.h>
 #include "aputop_rpmsg.h"
 #include "apu_top.h"
 #include "mt8188_apupwr.h"
@@ -72,6 +72,40 @@ static struct clk *clk_top_dsp6;
 static struct clk *clk_top_dsp7;
 
 struct tiny_dvfs_opp_tbl *opp_tbl;
+
+// Karl: porting just for development
+static inline void mmio_write_32(uintptr_t addr, uint32_t value)
+{
+	*(volatile uint32_t*)addr = value;
+}
+static inline uint32_t mmio_read_32(uintptr_t addr)
+{
+	return *(volatile uint32_t*)addr;
+}
+
+int apusys_kernel_apusys_pwr_rcx(struct device *dev, uint32_t op)
+{
+
+	switch (op) {
+	case SMC_RCX_PWR_AFC_EN:
+		mmio_write_32((uintptr_t)apupw.regs[apu_rpc] + APU_RPC_TOP_SEL_1,
+				(mmio_read_32((uintptr_t)apupw.regs[apu_rpc] + APU_RPC_TOP_SEL_1)
+								| (0x1 << 16)));
+		break;
+	case SMC_RCX_PWR_WAKEUP_RPC:
+		mmio_write_32((uintptr_t)apupw.regs[apu_rpc] + APU_RPC_TOP_CON, 0x00000100);
+		break;
+	case SMC_RCX_PWR_CG_EN:
+		mmio_write_32((uintptr_t)apupw.regs[apu_vcore] + APUSYS_VCORE_CG_CLR, 0xFFFFFFFF);
+		mmio_write_32((uintptr_t)apupw.regs[apu_rcx] + APU_RCX_CG_CLR, 0xFFFFFFFF);
+		break;
+	default:
+		dev_info(dev, "%s invalid op:%d\n", __func__, op);
+	}
+
+	return 0;
+}
+//
 
 static uint32_t apusys_pwr_smc_call(struct device *dev, uint32_t smc_id,
 		uint32_t a2)
@@ -990,14 +1024,18 @@ static int __apu_wake_rpc_rcx(struct device *dev)
 		(u32)(apupw.phy_addr[apu_rpc] + APU_RPC_INTF_PWR_RDY),
 		readl(apupw.regs[apu_rpc] + APU_RPC_INTF_PWR_RDY));
 
-	apusys_pwr_smc_call(dev,
-			MTK_APUSYS_KERNEL_OP_APUSYS_PWR_RCX,
-			SMC_RCX_PWR_AFC_EN);
+	apusys_kernel_apusys_pwr_rcx(dev, (uint32_t) SMC_RCX_PWR_AFC_EN);
+	// // Comment by Karl
+	// apusys_pwr_smc_call(dev,
+	// 		MTK_APUSYS_KERNEL_OP_APUSYS_PWR_RCX,
+	// 		SMC_RCX_PWR_AFC_EN);
 
 	/* wake up RPC */
-	apusys_pwr_smc_call(dev,
-			MTK_APUSYS_KERNEL_OP_APUSYS_PWR_RCX,
-			SMC_RCX_PWR_WAKEUP_RPC);
+	apusys_kernel_apusys_pwr_rcx(dev, (uint32_t) SMC_RCX_PWR_WAKEUP_RPC);
+	// // Comment by Karl
+	// apusys_pwr_smc_call(dev,
+	// 		MTK_APUSYS_KERNEL_OP_APUSYS_PWR_RCX,
+	// 		SMC_RCX_PWR_WAKEUP_RPC);
 	ret = readl_relaxed_poll_timeout_atomic(
 			(apupw.regs[apu_rpc] + APU_RPC_INTF_PWR_RDY),
 			val, (val & 0x1UL), 50, 10000);
@@ -1021,9 +1059,11 @@ static int __apu_wake_rpc_rcx(struct device *dev)
 	}
 
 	/* clear vcore/rcx cgs */
-	apusys_pwr_smc_call(dev,
-			MTK_APUSYS_KERNEL_OP_APUSYS_PWR_RCX,
-			SMC_RCX_PWR_CG_EN);
+	apusys_kernel_apusys_pwr_rcx(dev, (uint32_t) SMC_RCX_PWR_CG_EN);
+	// // Comment by Karl
+	// apusys_pwr_smc_call(dev,
+	// 		MTK_APUSYS_KERNEL_OP_APUSYS_PWR_RCX,
+	// 		SMC_RCX_PWR_CG_EN);
 out:
 	return ret;
 }

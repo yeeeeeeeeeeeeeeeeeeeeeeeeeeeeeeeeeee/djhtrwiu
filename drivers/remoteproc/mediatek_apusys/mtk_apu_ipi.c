@@ -23,10 +23,10 @@
 #include <mt-plat/aee.h>
 #endif
 
-#include "apu.h"
-#include "apu_config.h"
-#include "apu_ipi_config.h"
-#include "apu_excep.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi_config.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 
 struct apu_mbox_hdr {
 	unsigned int id;
@@ -398,7 +398,7 @@ static void apu_unregister_ipi(struct platform_device *pdev, u32 id)
 	apu_ipi_unregister(apu, id);
 }
 
-static struct mtk_apu_rpmsg_info mtk_apu_rpmsg_info = {
+static struct mtk_rpmsg_info mtk_rpmsg_info = {
 	.send_ipi = apu_send_ipi,
 	.register_ipi = apu_register_ipi,
 	.unregister_ipi = apu_unregister_ipi,
@@ -408,8 +408,8 @@ static struct mtk_apu_rpmsg_info mtk_apu_rpmsg_info = {
 static void apu_add_rpmsg_subdev(struct mtk_apu *apu)
 {
 	apu->rpmsg_subdev =
-		mtk_apu_rpmsg_create_rproc_subdev(to_platform_device(apu->dev),
-						  &mtk_apu_rpmsg_info);
+		mtk_rpmsg_create_rproc_subdev(to_platform_device(apu->dev),
+						  &mtk_rpmsg_info);
 
 	if (apu->rpmsg_subdev)
 		rproc_add_subdev(apu->rproc, apu->rpmsg_subdev);
@@ -419,7 +419,7 @@ static void apu_remove_rpmsg_subdev(struct mtk_apu *apu)
 {
 	if (apu->rpmsg_subdev) {
 		rproc_remove_subdev(apu->rproc, apu->rpmsg_subdev);
-		mtk_apu_rpmsg_destroy_rproc_subdev(apu->rpmsg_subdev);
+		mtk_rpmsg_destroy_rproc_subdev(apu->rpmsg_subdev);
 		apu->rpmsg_subdev = NULL;
 	}
 }

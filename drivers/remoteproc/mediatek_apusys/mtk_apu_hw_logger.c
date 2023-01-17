@@ -31,8 +31,8 @@
 #include <mt-plat/mrdump.h>
 #endif
 
-#include "apusys_core.h"
-#include "hw_logger.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_core.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw_logger.h>
 
 #include <linux/sched/signal.h>
 

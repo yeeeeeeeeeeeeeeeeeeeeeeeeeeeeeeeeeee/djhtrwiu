@@ -17,13 +17,12 @@
 #include "mt-plat/aee.h"
 #endif
 
-#include "apusys_secure.h"
-#include "../apu.h"
-#include "../apu_debug.h"
-#include "../apu_config.h"
-#include "../apu_hw.h"
-#include "../apu_excep.h"
-
+#include <linux/soc/mediatek/mtk_apu_secure.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_debug.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 
 /* for IPI IRQ affinity tuning*/
 static struct cpumask perf_cpus, normal_cpus;
@@ -328,56 +327,57 @@ static int mt8188_apu_power_init(struct mtk_apu *apu)
 	of_node_put(np);
 
 
-	/* apu iommu 0 */
-	np = of_parse_phandle(dev->of_node, "apu_iommu0", 0);
-	if (!np) {
-		dev_info(dev, "failed to parse apu_iommu0 node\n");
-		return -EINVAL;
-	}
+	// // Commented by Karl
+	// /* apu iommu 0 */
+	// np = of_parse_phandle(dev->of_node, "apu_iommu0", 0);
+	// if (!np) {
+	// 	dev_info(dev, "failed to parse apu_iommu0 node\n");
+	// 	return -EINVAL;
+	// }
 
-	if (!of_device_is_available(np)) {
-		dev_info(dev, "unable to find apu_iommu0 node\n");
-		of_node_put(np);
-		return -ENODEV;
-	}
+	// if (!of_device_is_available(np)) {
+	// 	dev_info(dev, "unable to find apu_iommu0 node\n");
+	// 	of_node_put(np);
+	// 	return -ENODEV;
+	// }
 
-	pdev = of_find_device_by_node(np);
-	if (!pdev) {
-		dev_info(dev, "apu_iommu0 is not ready yet\n");
-		of_node_put(np);
-		return -EPROBE_DEFER;
-	}
+	// pdev = of_find_device_by_node(np);
+	// if (!pdev) {
+	// 	dev_info(dev, "apu_iommu0 is not ready yet\n");
+	// 	of_node_put(np);
+	// 	return -EPROBE_DEFER;
+	// }
 
-	dev_info(dev, "%s: get apu_iommu0 device, name=%s\n", __func__, pdev->name);
+	// dev_info(dev, "%s: get apu_iommu0 device, name=%s\n", __func__, pdev->name);
 
-	apu->apu_iommu0 = &pdev->dev;
-	of_node_put(np);
+	// apu->apu_iommu0 = &pdev->dev;
+	// of_node_put(np);
 
 
-	/* apu iommu 1 */
-	np = of_parse_phandle(dev->of_node, "apu_iommu1", 0);
-	if (!np) {
-		dev_info(dev, "failed to parse apu_iommu1 node\n");
-		return -EINVAL;
-	}
+	// /* apu iommu 1 */
+	// np = of_parse_phandle(dev->of_node, "apu_iommu1", 0);
+	// if (!np) {
+	// 	dev_info(dev, "failed to parse apu_iommu1 node\n");
+	// 	return -EINVAL;
+	// }
 
-	if (!of_device_is_available(np)) {
-		dev_info(dev, "unable to find apu_iommu1 node\n");
-		of_node_put(np);
-		return -ENODEV;
-	}
+	// if (!of_device_is_available(np)) {
+	// 	dev_info(dev, "unable to find apu_iommu1 node\n");
+	// 	of_node_put(np);
+	// 	return -ENODEV;
+	// }
 
-	pdev = of_find_device_by_node(np);
-	if (!pdev) {
-		dev_info(dev, "apu_iommu1 is not ready yet\n");
-		of_node_put(np);
-		return -EPROBE_DEFER;
-	}
+	// pdev = of_find_device_by_node(np);
+	// if (!pdev) {
+	// 	dev_info(dev, "apu_iommu1 is not ready yet\n");
+	// 	of_node_put(np);
+	// 	return -EPROBE_DEFER;
+	// }
 
-	dev_info(dev, "%s: get apu_iommu1 device, name=%s\n", __func__, pdev->name);
+	// dev_info(dev, "%s: get apu_iommu1 device, name=%s\n", __func__, pdev->name);
 
-	apu->apu_iommu1 = &pdev->dev;
-	of_node_put(np);
+	// apu->apu_iommu1 = &pdev->dev;
+	// of_node_put(np);
 
 	return 0;
 }
@@ -385,7 +385,8 @@ static int mt8188_apu_power_init(struct mtk_apu *apu)
 static int mt8188_apu_power_on(struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
-	int ret, timeout, i;
+	int ret;
+	// int ret, timeout, i;
 
 	/* to force apu top power on synchronously */
 	ret = pm_runtime_get_sync(apu->power_dev);
@@ -397,66 +398,67 @@ static int mt8188_apu_power_on(struct mtk_apu *apu)
 		return ret;
 	}
 
-	/* to notify IOMMU power on */
-	/* workaround possible nested disable issue */
-	i = 0;
-	do {
-		ret = pm_runtime_get_sync(apu->apu_iommu0);
-		/*try atmost 7 times since disable_depth is 3-bit wide */
-		if (ret == -EACCES && i <= 7) {
-			pm_runtime_enable(apu->apu_iommu0);
-			pm_runtime_put_sync(apu->apu_iommu0);
-			i++;
-			dev_info(apu->dev,
-				 "%s: %s is disabled. Enable and retry(%d)\n",
-				 __func__,
-				 to_platform_device(apu->apu_iommu0)->name, i);
-		} else if (ret < 0)
-			goto iommu_get_error;
+	// Commented by Karl
+	// /* to notify IOMMU power on */
+	// /* workaround possible nested disable issue */
+	// i = 0;
+	// do {
+	// 	ret = pm_runtime_get_sync(apu->apu_iommu0);
+	// 	/*try atmost 7 times since disable_depth is 3-bit wide */
+	// 	if (ret == -EACCES && i <= 7) {
+	// 		pm_runtime_enable(apu->apu_iommu0);
+	// 		pm_runtime_put_sync(apu->apu_iommu0);
+	// 		i++;
+	// 		dev_info(apu->dev,
+	// 			 "%s: %s is disabled. Enable and retry(%d)\n",
+	// 			 __func__,
+	// 			 to_platform_device(apu->apu_iommu0)->name, i);
+	// 	} else if (ret < 0)
+	// 		goto iommu_get_error;
 
-	} while (ret < 0);
+	// } while (ret < 0);
 
-	i = 0;
-	/* workaround possible nested disable issue */
-	do {
-		ret = pm_runtime_get_sync(apu->apu_iommu1);
-		/*try atmost 7 times since disable_depth is 3-bit wide */
-		if (ret == -EACCES && i <= 7) {
-			pm_runtime_enable(apu->apu_iommu1);
-			pm_runtime_put_sync(apu->apu_iommu1);
-			i++;
-			dev_info(apu->dev,
-				 "%s: %s is disabled. Enable and retry(%d)\n",
-				 __func__,
-				 to_platform_device(apu->apu_iommu1)->name, i);
-			continue;
-		} else if (ret < 0)
-			pm_runtime_put_sync(apu->apu_iommu0);
+	// i = 0;
+	// /* workaround possible nested disable issue */
+	// do {
+	// 	ret = pm_runtime_get_sync(apu->apu_iommu1);
+	// 	/*try atmost 7 times since disable_depth is 3-bit wide */
+	// 	if (ret == -EACCES && i <= 7) {
+	// 		pm_runtime_enable(apu->apu_iommu1);
+	// 		pm_runtime_put_sync(apu->apu_iommu1);
+	// 		i++;
+	// 		dev_info(apu->dev,
+	// 			 "%s: %s is disabled. Enable and retry(%d)\n",
+	// 			 __func__,
+	// 			 to_platform_device(apu->apu_iommu1)->name, i);
+	// 		continue;
+	// 	} else if (ret < 0)
+	// 		pm_runtime_put_sync(apu->apu_iommu0);
 
-	} while (ret < 0);
+	// } while (ret < 0);
 
-iommu_get_error:
-	if (ret < 0) {
-		dev_info(apu->dev,
-			 "%s: call to get_sync(iommu) failed, ret=%d\n",
-			 __func__, ret);
-		apusys_rv_aee_warn("APUSYS_RV", "APUSYS_IOMMU_RPM_GET_ERROR");
-		goto error_put_power_dev;
-	}
+// iommu_get_error:
+	// if (ret < 0) {
+	// 	dev_info(apu->dev,
+	// 		 "%s: call to get_sync(iommu) failed, ret=%d\n",
+	// 		 __func__, ret);
+	// 	apusys_rv_aee_warn("APUSYS_RV", "APUSYS_IOMMU_RPM_GET_ERROR");
+	// 	goto error_put_power_dev;
+	// }
 
-	/* polling IOMMU rpm state till active */
-	timeout = 5000;
-	while ((!pm_runtime_active(apu->apu_iommu0) ||
-	       !pm_runtime_active(apu->apu_iommu1)) && timeout-- > 0)
-		msleep(20);
-	if (timeout <= 0) {
-		dev_info(apu->dev, "%s: polling iommu on timeout!!\n",
-			 __func__);
-		WARN_ON(0);
-		apusys_rv_aee_warn("APUSYS_RV", "APUSYS_RV_IOMMU_ON_TIMEOUT");
-		ret = -ETIMEDOUT;
-		goto error_put_iommu_dev;
-	}
+	// /* polling IOMMU rpm state till active */
+	// timeout = 5000;
+	// while ((!pm_runtime_active(apu->apu_iommu0) ||
+	//        !pm_runtime_active(apu->apu_iommu1)) && timeout-- > 0)
+	// 	msleep(20);
+	// if (timeout <= 0) {
+	// 	dev_info(apu->dev, "%s: polling iommu on timeout!!\n",
+	// 		 __func__);
+	// 	WARN_ON(0);
+	// 	apusys_rv_aee_warn("APUSYS_RV", "APUSYS_RV_IOMMU_ON_TIMEOUT");
+	// 	ret = -ETIMEDOUT;
+	// 	goto error_put_iommu_dev;
+	// }
 
 	ret = pm_runtime_get_sync(apu->dev);
 	if (ret < 0) {
@@ -469,11 +471,13 @@ iommu_get_error:
 
 	return 0;
 
-error_put_iommu_dev:
-	pm_runtime_put_sync(apu->apu_iommu1);
-	pm_runtime_put_sync(apu->apu_iommu0);
 
-error_put_power_dev:
+error_put_iommu_dev:
+// 	// Commented by Karl
+// 	pm_runtime_put_sync(apu->apu_iommu1);
+// 	pm_runtime_put_sync(apu->apu_iommu0);
+
+// error_put_power_dev:
 	pm_runtime_put_sync(apu->power_dev);
 
 	return ret;
@@ -482,7 +486,9 @@ error_put_power_dev:
 static int mt8188_apu_power_off(struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
-	int ret, timeout, i;
+	int ret, timeout;
+	// // Commented by Karl
+	// int ret, timeout, i;
 
 	ret = pm_runtime_put_sync(apu->dev);
 	if (ret) {
@@ -493,64 +499,66 @@ static int mt8188_apu_power_off(struct mtk_apu *apu)
 		return ret;
 	}
 
-	/* to notify IOMMU power off */
-	/* workaround possible nested disable issue */
-	i = 0;
-	do {
-		ret = pm_runtime_put_sync(apu->apu_iommu1);
-		/*try atmost 7 times since disable_depth is 3-bit wide */
-		if (ret == -EACCES && i <= 7) {
-			pm_runtime_enable(apu->apu_iommu1);
-			pm_runtime_get_sync(apu->apu_iommu1);
-			i++;
-			dev_info(apu->dev,
-				 "%s: %s is disabled. Enable and retry(%d)\n",
-				 __func__,
-				 to_platform_device(apu->apu_iommu1)->name, i);
-		} else if (ret < 0)
-			goto iommu_put_error;
+	// // Commented by Karl
+	// /* to notify IOMMU power off */
+	// /* workaround possible nested disable issue */
+	// i = 0;
+	// do {
+	// 	ret = pm_runtime_put_sync(apu->apu_iommu1);
+	// 	/*try atmost 7 times since disable_depth is 3-bit wide */
+	// 	if (ret == -EACCES && i <= 7) {
+	// 		pm_runtime_enable(apu->apu_iommu1);
+	// 		pm_runtime_get_sync(apu->apu_iommu1);
+	// 		i++;
+	// 		dev_info(apu->dev,
+	// 			 "%s: %s is disabled. Enable and retry(%d)\n",
+	// 			 __func__,
+	// 			 to_platform_device(apu->apu_iommu1)->name, i);
+	// 	} else if (ret < 0)
+	// 		goto iommu_put_error;
 
-	} while (ret < 0);
+	// } while (ret < 0);
 
-	i = 0;
-	do {
-		ret = pm_runtime_put_sync(apu->apu_iommu0);
-		/*try atmost 7 times since disable_depth is 3-bit wide */
-		if (ret == -EACCES && i <= 7) {
-			pm_runtime_enable(apu->apu_iommu0);
-			pm_runtime_get_sync(apu->apu_iommu0);
-			i++;
-			dev_info(apu->dev,
-				 "%s: %s is disabled. Enable and retry(%d)\n",
-				 __func__,
-				 to_platform_device(apu->apu_iommu0)->name, i);
-		} else if (ret < 0)
-			pm_runtime_get_sync(apu->apu_iommu1);
+	// i = 0;
+	// do {
+	// 	ret = pm_runtime_put_sync(apu->apu_iommu0);
+	// 	/*try atmost 7 times since disable_depth is 3-bit wide */
+	// 	if (ret == -EACCES && i <= 7) {
+	// 		pm_runtime_enable(apu->apu_iommu0);
+	// 		pm_runtime_get_sync(apu->apu_iommu0);
+	// 		i++;
+	// 		dev_info(apu->dev,
+	// 			 "%s: %s is disabled. Enable and retry(%d)\n",
+	// 			 __func__,
+	// 			 to_platform_device(apu->apu_iommu0)->name, i);
+	// 	} else if (ret < 0)
+	// 		pm_runtime_get_sync(apu->apu_iommu1);
 
-	} while (ret < 0);
+	// } while (ret < 0);
 
-iommu_put_error:
-	if (ret < 0) {
-		dev_info(apu->dev,
-			 "%s: call to put_sync(iommu) failed, ret=%d\n",
-			 __func__, ret);
-		apusys_rv_aee_warn("APUSYS_RV", "APUSYS_IOMMU_RPM_PUT_ERROR");
-		goto error_get_rv_dev;
-	}
+// iommu_put_error:
+	// // Commented by Karl
+	// if (ret < 0) {
+	// 	dev_info(apu->dev,
+	// 		 "%s: call to put_sync(iommu) failed, ret=%d\n",
+	// 		 __func__, ret);
+	// 	apusys_rv_aee_warn("APUSYS_RV", "APUSYS_IOMMU_RPM_PUT_ERROR");
+	// 	goto error_get_rv_dev;
+	// }
 
-	/* polling IOMMU rpm state till suspended */
-	timeout = 5000;
-	while ((!pm_runtime_suspended(apu->apu_iommu0) ||
-	       !pm_runtime_suspended(apu->apu_iommu1)) && timeout-- > 0)
-		msleep(20);
-	if (timeout <= 0) {
-		dev_info(apu->dev, "%s: polling iommu off timeout!!\n",
-			 __func__);
-		WARN_ON(0);
-		apusys_rv_aee_warn("APUSYS_RV", "APUSYS_RV_IOMMU_OFF_TIMEOUT");
-		ret = -ETIMEDOUT;
-		goto error_get_iommu_dev;
-	}
+	// /* polling IOMMU rpm state till suspended */
+	// timeout = 5000;
+	// while ((!pm_runtime_suspended(apu->apu_iommu0) ||
+	//        !pm_runtime_suspended(apu->apu_iommu1)) && timeout-- > 0)
+	// 	msleep(20);
+	// if (timeout <= 0) {
+	// 	dev_info(apu->dev, "%s: polling iommu off timeout!!\n",
+	// 		 __func__);
+	// 	WARN_ON(0);
+	// 	apusys_rv_aee_warn("APUSYS_RV", "APUSYS_RV_IOMMU_OFF_TIMEOUT");
+	// 	ret = -ETIMEDOUT;
+	// 	goto error_get_iommu_dev;
+	// }
 
 	/* to force apu top power off synchronously */
 	ret = pm_runtime_put_sync(apu->power_dev);
@@ -580,9 +588,10 @@ iommu_put_error:
 error_get_power_dev:
 	pm_runtime_get_sync(apu->power_dev);
 error_get_iommu_dev:
-	pm_runtime_get_sync(apu->apu_iommu0);
-	pm_runtime_get_sync(apu->apu_iommu1);
-error_get_rv_dev:
+// 	// Commented by Karl
+	// pm_runtime_get_sync(apu->apu_iommu0);
+	// pm_runtime_get_sync(apu->apu_iommu1);
+// error_get_rv_dev:
 	pm_runtime_get_sync(apu->dev);
 
 	return ret;

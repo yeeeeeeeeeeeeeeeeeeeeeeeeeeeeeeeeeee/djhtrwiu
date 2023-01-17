@@ -5,8 +5,8 @@
 
 #include <linux/platform_device.h>
 
-#include "apusys_secure.h"
-#include "apu_regdump.h"
+#include <linux/soc/mediatek/mtk_apu_secure.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 
 static struct platform_device *g_apu_pdev;
 static struct mutex regdump_lock;
@@ -21,7 +21,7 @@ static uint32_t apusys_rv_smc_call(struct device *dev, uint32_t smc_id,
 	if (((int) res.a0) < 0)
 		dev_info(dev, "%s: smc call %d return error(%d)\n",
 			__func__,
-			smc_id, res.a0);
+			smc_id, (int) res.a0);
 
 	return res.a0;
 }

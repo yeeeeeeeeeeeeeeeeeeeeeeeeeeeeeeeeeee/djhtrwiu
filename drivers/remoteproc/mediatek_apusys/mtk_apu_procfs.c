@@ -14,8 +14,8 @@
 #include <mt-plat/mrdump.h>
 #endif
 
-#include "apu.h"
-#include "apu_regdump.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 
 #define PT_MAGIC (0x58901690)
 

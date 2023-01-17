@@ -13,12 +13,12 @@
 #include <mt-plat/aee.h>
 #endif
 
-#include "apu.h"
-#include "apu_excep.h"
-#include "apu_config.h"
-#include "apusys_secure.h"
-#include "hw_logger.h"
-#include "apu_regdump.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
+#include <linux/soc/mediatek/mtk_apu_secure.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_hw_logger.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 
 static const uint32_t TaskContext[] = {
 	0x0, // GPR
@@ -287,10 +287,10 @@ static uint32_t apusys_rv_smc_call(struct device *dev, uint32_t smc_id,
 	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, smc_id,
 				a2, 0, 0, 0, 0, 0, &res);
 	if (smc_id == MTK_APUSYS_KERNEL_OP_APUSYS_RV_DBG_APB_ATTACH)
-		dev_info(dev, "%s: smc call return(0x%x)\n",
+		dev_info(dev, "%s: smc call return(0x%lx)\n",
 			__func__, res.a0);
 	else if (((int) res.a0) < 0)
-		dev_info(dev, "%s: smc call %d return error(%d)\n",
+		dev_info(dev, "%s: smc call %d return error(%lx)\n",
 			__func__, smc_id, res.a0);
 
 	return res.a0;

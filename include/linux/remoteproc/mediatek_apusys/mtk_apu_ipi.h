@@ -6,7 +6,7 @@
 #ifndef APU_IPI_H
 #define APU_IPI_H
 
-#include "mtk_apu_rpmsg.h"
+#include <linux/rpmsg/mtk_rpmsg.h>
 
 #define APU_FW_VER_LEN	       (250)
 #define APU_SHARE_BUFFER_SIZE  (256)

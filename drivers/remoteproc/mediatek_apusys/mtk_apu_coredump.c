@@ -4,8 +4,8 @@
  */
 
 #include <linux/dma-mapping.h>
-#include <apu.h>
-#include <apu_excep.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 
 
 void apu_setup_dump(struct mtk_apu *apu, dma_addr_t da)

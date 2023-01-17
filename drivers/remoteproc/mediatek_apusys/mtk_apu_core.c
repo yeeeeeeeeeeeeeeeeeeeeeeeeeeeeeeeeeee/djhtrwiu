@@ -12,7 +12,7 @@
 #include <linux/slab.h>
 #include <linux/debugfs.h>
 
-#include "apusys_core.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_core.h>
 
 /* define */
 #define APUSYS_DEV_NAME "apusys"

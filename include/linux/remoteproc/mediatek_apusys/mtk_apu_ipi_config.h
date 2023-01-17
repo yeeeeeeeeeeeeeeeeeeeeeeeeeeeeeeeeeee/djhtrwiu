@@ -6,7 +6,7 @@
 #ifndef APU_IPI_CONFIG_H
 #define APU_IPI_CONFIG_H
 
-#include "apu_ipi.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
 
 #define IPI_LOCKED		(1)
 #define IPI_UNLOCKED		(0)

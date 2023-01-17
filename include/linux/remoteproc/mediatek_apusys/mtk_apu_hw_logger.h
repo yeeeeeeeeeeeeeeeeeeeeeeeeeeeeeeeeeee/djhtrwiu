@@ -6,9 +6,8 @@
 #ifndef __HW_LOGGER_H__
 #define __HW_LOGGER_H__
 
-#include "apu.h"
-#include "apu_config.h"
-
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 
 #define APU_LOG_DATA         (apu_logd)
 

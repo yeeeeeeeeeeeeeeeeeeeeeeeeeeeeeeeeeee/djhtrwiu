@@ -8,8 +8,8 @@
 #include <linux/sched/clock.h>
 #include <linux/workqueue.h>
 
-#include "apu.h"
-#include "apu_ipi.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
 
 static struct workqueue_struct *apu_ts_workq;
 static u64 timesync_stamp;

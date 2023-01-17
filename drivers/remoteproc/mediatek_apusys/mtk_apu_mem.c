@@ -6,7 +6,7 @@
 #include <linux/of_device.h>
 #include <linux/dma-mapping.h>
 
-#include "apu.h"
+#include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 
 void apu_mem_remove(struct mtk_apu *apu)
 {
