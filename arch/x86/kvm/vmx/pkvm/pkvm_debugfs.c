@@ -5,7 +5,187 @@
 #include <linux/debugfs.h>
 #include <asm/vmx.h>
 #include <asm/kvm_para.h>
+#include <linux/mutex.h>
 #include <pkvm_trace.h>
+
+/*
+ * struct pkvm_debugfs_xbuf -- Like the simple_attr_* and simple_transaction_*
+ *				functions, but with extensible buffer.
+ */
+struct pkvm_debugfs_xbuf {
+	char *buffer;
+	size_t len;
+	size_t max_len;
+	int (*get)(struct pkvm_debugfs_xbuf *dp);
+	int (*set)(struct pkvm_debugfs_xbuf *dp);
+	struct file *file;
+	struct mutex mutex;
+};
+
+#define DEFINE_XBUFFER_ATTRIBUTE(__fops, __get, __set)			\
+static int __fops ## _open(struct inode *inode, struct file *file)	\
+{									\
+	return pkvm_debugfs_open(inode, file, __get, __set);		\
+}									\
+static const struct file_operations __fops = {				\
+	.owner	 = THIS_MODULE,						\
+	.open	 = __fops ## _open,					\
+	.release = pkvm_debugfs_release,				\
+	.read	 = pkvm_debugfs_read,					\
+	.write	 = pkvm_debugfs_write,					\
+	.llseek	 = generic_file_llseek,					\
+}
+
+static int pkvm_dbg_prt_realloc(struct pkvm_debugfs_xbuf *dp, size_t min_size)
+{
+	char *p;
+	size_t sz;
+
+	min_size = ALIGN(min_size, PAGE_SIZE);
+	p = dp->buffer;
+	if (!p) {
+		dp->len = 0;
+		dp->max_len = (min_size > PAGE_SIZE ? min_size : PAGE_SIZE);
+		p = alloc_pages_exact(dp->max_len, GFP_KERNEL_ACCOUNT | __GFP_ZERO);
+		if (unlikely(!p))
+			return -ENOMEM;
+		dp->buffer = p;
+		return 0;
+	}
+	sz = dp->max_len << 1;
+	if (sz < min_size)
+		sz = min_size;
+	p = alloc_pages_exact(sz, GFP_KERNEL_ACCOUNT | __GFP_ZERO);
+	if (unlikely(!p))
+		return -ENOMEM;
+	memcpy(p, dp->buffer, dp->len);
+	free_pages_exact(dp->buffer, dp->max_len);
+	dp->buffer = p;
+	dp->max_len = sz;
+	return 0;
+}
+
+static int pkvm_dbg_prt(struct pkvm_debugfs_xbuf *dp, const char *fmt, ...)
+{
+	char *p;
+	va_list args;
+	size_t sz;
+	int i;
+
+	va_start(args, fmt);
+	for (;;) {
+		p = &dp->buffer[dp->len];
+		sz = dp->max_len - dp->len;
+		i = vsnprintf(p, sz, fmt, args);
+		if (i < 0)
+			break;
+		if (i < sz) {
+			dp->len += i;
+			break;
+		}
+		i = pkvm_dbg_prt_realloc(dp, 0);	/* Used every byte, extend. */
+		if (unlikely(i))
+			break;
+	}
+	va_end(args);
+	return i;
+}
+
+static int pkvm_debugfs_open(struct inode *inode, struct file *file,
+			int (*__get)(struct pkvm_debugfs_xbuf *),
+			int (*__set)(struct pkvm_debugfs_xbuf *))
+{
+	struct pkvm_debugfs_xbuf *dp = kzalloc(sizeof(*dp), GFP_KERNEL);
+	int err;
+
+	if (IS_ERR_OR_NULL(dp))
+		return PTR_ERR(dp);
+	dp->get = __get;
+	dp->set = __set;
+	dp->file = file;
+	file->private_data = dp;
+	mutex_init(&dp->mutex);
+	err = pkvm_dbg_prt_realloc(dp, 0);
+	if (unlikely(err))
+		return err;
+	return generic_file_open(inode, file);
+}
+
+static int pkvm_debugfs_release(struct inode *inode, struct file *file)
+{
+	struct pkvm_debugfs_xbuf *dp = file->private_data;
+
+	if (likely(dp)) {
+		dp->get = NULL;
+		dp->set = NULL;
+		file->private_data = NULL;
+		if (dp->buffer)
+			free_pages_exact(dp->buffer, dp->max_len);
+		kfree(dp);
+	}
+	return 0;
+}
+
+static ssize_t pkvm_debugfs_read(struct file *file, char __user *buf, size_t len, loff_t *ppos)
+{
+	struct pkvm_debugfs_xbuf *dp = file->private_data;
+	ssize_t err;
+
+	if (unlikely(!dp))
+		return -ENODEV;
+	if (unlikely(mutex_lock_interruptible(&dp->mutex)))
+		return -ERESTARTSYS;
+	if (unlikely(!dp->get)) {
+		err = -EACCES;
+		goto err_exit;
+	}
+	if (!dp->len || *ppos >= dp->len) {
+		dp->len = 0;
+		err = dp->get(dp);
+		if (unlikely(err))
+			goto err_exit;
+	}
+	err = simple_read_from_buffer((void __user *)buf, len, ppos, dp->buffer,
+				      dp->len);
+err_exit:
+	mutex_unlock(&dp->mutex);
+	return err;
+}
+
+static ssize_t pkvm_debugfs_write(struct file *file, const char __user *buf, size_t len,
+				  loff_t *ppos)
+{
+	struct pkvm_debugfs_xbuf *dp = file->private_data;
+	size_t sz;
+	ssize_t ret;
+
+	if (unlikely(!dp))
+		return -ENODEV;
+	if (unlikely(mutex_lock_interruptible(&dp->mutex)))
+		return -ERESTARTSYS;
+	if (unlikely(!dp->set)) {
+		ret = -EACCES;
+		goto err_exit;
+	}
+	sz = len + 1;
+	if (dp->max_len < sz) {
+		ret = pkvm_dbg_prt_realloc(dp, sz);
+		if (unlikely(ret))
+			goto err_exit;
+	}
+	if (copy_from_user(dp->buffer, buf, len)) {
+		ret = -EFAULT;
+		goto err_exit;
+	}
+	dp->len = len;
+	dp->buffer[len] = '\0';
+	ret = dp->set(dp);
+	if (ret == 0)
+		ret = len;	/* on success, claim we got the whole input */
+err_exit:
+	mutex_unlock(&dp->mutex);
+	return ret;
+}
 
 static void set_vmexit_trace_func(void *data)
 {
@@ -18,16 +198,23 @@ static void set_vmexit_trace_func(void *data)
 	kvm_hypercall1(PKVM_HC_SET_VMEXIT_TRACE, val);
 }
 
-static int set_vmexit_trace(void *data, u64 val)
+static int set_vmexit_trace(struct pkvm_debugfs_xbuf *dp)
 {
 	int cpu;
+	u64 val;
+	ssize_t ret;
 
+	dp->buffer[dp->len] = '\0';
+	ret = kstrtoull(dp->buffer, 0, &val);
+	if (ret)
+		return ret;
+
+	dp->len = 0;		/* Ready for new output. */
 	for_each_possible_cpu(cpu)
 		smp_call_function_single(cpu, set_vmexit_trace_func, &val, true);
 
 	return 0;
 }
-DEFINE_SIMPLE_ATTRIBUTE(set_vmexit_trace_fops, NULL, set_vmexit_trace, "%llu\n");
 
 static struct trace_print_flags vmexit_reasons[] = { VMX_EXIT_REASONS, { -1, NULL }};
 
@@ -44,7 +231,8 @@ static const char *get_vmexit_reason(int index)
 	return NULL;
 }
 
-static void __pkvm_vmexit_perf_dump_percpu(struct vmexit_perf_dump *perf,
+static void __pkvm_vmexit_perf_dump_percpu(struct pkvm_debugfs_xbuf *dp,
+					   struct vmexit_perf_dump *perf,
 					   struct vmexit_perf_dump *count,
 					   bool dump_l2)
 {
@@ -64,10 +252,11 @@ static void __pkvm_vmexit_perf_dump_percpu(struct vmexit_perf_dump *perf,
 		if (!perf_data->data.reasons[i])
 			continue;
 
-		pr_info("CPU%d vmexit_from_%s reason %s %lld cycles %lld each-handler-cycle %lld\n",
-			  cpu, dump_l2 ? "l2" : "l1", get_vmexit_reason(i),
-			  perf_data->data.reasons[i], perf_data->data.cycles[i],
-			  perf_data->data.cycles[i] / perf_data->data.reasons[i]);
+		pkvm_dbg_prt(dp,
+			"CPU%d vmexit_from_%s reason %s %lld cycles %lld each-handler-cycle %lld\n",
+			cpu, dump_l2 ? "l2" : "l1", get_vmexit_reason(i),
+			perf_data->data.reasons[i], perf_data->data.cycles[i],
+			perf_data->data.cycles[i] / perf_data->data.reasons[i]);
 
 		if (count_perf_data) {
 			count_perf_data->data.reasons[i] += perf_data->data.reasons[i];
@@ -79,7 +268,7 @@ static void __pkvm_vmexit_perf_dump_percpu(struct vmexit_perf_dump *perf,
 	}
 
 	if (perf_data->data.total_count) {
-		pr_info("CPU%d total_vmexit_from_%s %lld total_cycles %lld\n",
+		pkvm_dbg_prt(dp, "CPU%d total_vmexit_from_%s %lld total_cycles %lld\n",
 			  cpu, dump_l2 ? "l2" : "l1",
 			  perf_data->data.total_count,
 			  perf_data->data.total_cycles);
@@ -87,7 +276,9 @@ static void __pkvm_vmexit_perf_dump_percpu(struct vmexit_perf_dump *perf,
 	}
 }
 
-static void __pkvm_vmexit_perf_dump_summary(struct vmexit_perf_dump *perf, bool dump_l2)
+static void __pkvm_vmexit_perf_dump_summary(struct pkvm_debugfs_xbuf *dp,
+					    struct vmexit_perf_dump *perf,
+					    bool dump_l2)
 {
 	struct perf_data *perf_data;
 	int i;
@@ -101,10 +292,11 @@ static void __pkvm_vmexit_perf_dump_summary(struct vmexit_perf_dump *perf, bool 
 		if (!perf_data->data.reasons[i])
 			continue;
 
-		pr_info("AllCPU: vmexit_from_%s reason %s %lld cycles %lld each-handler-cycle %lld\n",
-			  dump_l2 ? "l2" : "l1", get_vmexit_reason(i),
-			  perf_data->data.reasons[i], perf_data->data.cycles[i],
-			  perf_data->data.cycles[i] / perf_data->data.reasons[i]);
+		pkvm_dbg_prt(dp,
+		      "AllCPU: vmexit_from_%s reason %s %lld cycles %lld each-handler-cycle %lld\n",
+			dump_l2 ? "l2" : "l1", get_vmexit_reason(i),
+			perf_data->data.reasons[i], perf_data->data.cycles[i],
+			perf_data->data.cycles[i] / perf_data->data.reasons[i]);
 
 		perf_data->data.total_count += perf_data->data.reasons[i];
 		perf_data->data.total_cycles += perf_data->data.cycles[i];
@@ -113,14 +305,15 @@ static void __pkvm_vmexit_perf_dump_summary(struct vmexit_perf_dump *perf, bool 
 			cond_resched();
 	}
 
-	pr_info("AllCPU: total_vmexit_from_%s %lld total_cycles %lld\n",
+	pkvm_dbg_prt(dp, "AllCPU: total_vmexit_from_%s %lld total_cycles %lld\n",
 		  dump_l2 ? "l2" : "l1",
 		  perf_data->data.total_count,
 		  perf_data->data.total_cycles);
 }
 
 static struct vmexit_perf_dump pkvm_perf;
-static void pkvm_dump_vmexit_trace(struct vmexit_perf_dump *hvcpu_perf)
+static void pkvm_dump_vmexit_trace(struct pkvm_debugfs_xbuf *dp,
+				   struct vmexit_perf_dump *hvcpu_perf)
 {
 	struct vmexit_perf_dump *perf;
 	int cpu;
@@ -131,15 +324,15 @@ static void pkvm_dump_vmexit_trace(struct vmexit_perf_dump *hvcpu_perf)
 	for (cpu = 0; cpu < num_possible_cpus(); cpu++) {
 		perf = &hvcpu_perf[cpu];
 
-		__pkvm_vmexit_perf_dump_percpu(perf, &pkvm_perf, false);
-		__pkvm_vmexit_perf_dump_percpu(perf, &pkvm_perf, true);
+		__pkvm_vmexit_perf_dump_percpu(dp, perf, &pkvm_perf, false);
+		__pkvm_vmexit_perf_dump_percpu(dp, perf, &pkvm_perf, true);
 	}
 
-	__pkvm_vmexit_perf_dump_summary(&pkvm_perf, false);
-	__pkvm_vmexit_perf_dump_summary(&pkvm_perf, true);
+	__pkvm_vmexit_perf_dump_summary(dp, &pkvm_perf, false);
+	__pkvm_vmexit_perf_dump_summary(dp, &pkvm_perf, true);
 }
 
-static int dump_vmexit_trace(void *data, u64 *val)
+static int dump_vmexit_trace(struct pkvm_debugfs_xbuf *dp)
 {
 	struct vmexit_perf_dump *hvcpu_perf;
 	unsigned long size = sizeof(struct vmexit_perf_dump) * num_possible_cpus();
@@ -149,25 +342,34 @@ static int dump_vmexit_trace(void *data, u64 *val)
 	kvm_hypercall2(PKVM_HC_DUMP_VMEXIT_TRACE, __pa(hvcpu_perf), size);
 	barrier();
 
-	pkvm_dump_vmexit_trace(hvcpu_perf);
+	pkvm_dump_vmexit_trace(dp, hvcpu_perf);
 
 	free_pages_exact(hvcpu_perf, size);
 
-	*val = 0;
 	return 0;
 }
-DEFINE_SIMPLE_ATTRIBUTE(dump_vmexit_trace_fops, dump_vmexit_trace, NULL, "%llu\n");
+DEFINE_XBUFFER_ATTRIBUTE(dump_vmexit_trace_fops, dump_vmexit_trace, set_vmexit_trace);
 
-struct debugfs_item {
+struct pkvm_debugfs_item {
 	const char *name;
 	umode_t mode;
 	const  struct file_operations *fops;
 	struct dentry *dentry;
 };
 
-struct debugfs_item debugfs_files[] = {
-	{ "set_vmexit_trace", 0222, &set_vmexit_trace_fops},
-	{ "dump_vmexit_trace", 0444, &dump_vmexit_trace_fops},
+static struct pkvm_debugfs_item pkvm_debugfs_files[] = {
+	{ "dump_vmexit_trace", 0664, &dump_vmexit_trace_fops },
+	{ NULL }
+};
+
+struct pkvm_debugfs_symlink {
+	const char *to_name;
+	const char *from_name;
+	struct dentry *dentry;
+};
+
+static struct pkvm_debugfs_symlink pkvm_debugfs_symlinks[] = {
+	{ "set_vmexit_trace", "dump_vmexit_trace" },
 	{ NULL }
 };
 
@@ -175,7 +377,8 @@ static struct dentry *debugfs_dir;
 
 void pkvm_init_debugfs(void)
 {
-	struct debugfs_item *p;
+	struct pkvm_debugfs_item *p;
+	struct pkvm_debugfs_symlink *s;
 
 	debugfs_dir = debugfs_create_dir("pkvm", NULL);
 	if (IS_ERR_OR_NULL(debugfs_dir)) {
@@ -183,7 +386,7 @@ void pkvm_init_debugfs(void)
 		goto failed_dir;
 	}
 
-	for (p = debugfs_files; p->name; ++p) {
+	for (p = pkvm_debugfs_files; p->name; ++p) {
 		p->dentry = debugfs_create_file(p->name, p->mode,
 						debugfs_dir,
 						NULL, p->fops);
@@ -191,14 +394,24 @@ void pkvm_init_debugfs(void)
 			goto out_dir;
 	}
 
+	for (s = pkvm_debugfs_symlinks; s->to_name; ++s) {
+		s->dentry = debugfs_create_symlink(s->to_name, debugfs_dir, s->from_name);
+		if (IS_ERR_OR_NULL(s->dentry))
+			goto out_dir;
+	}
+
 	return;
 
 out_dir:
-	for (p = debugfs_files; p->dentry; ++p) {
+	for (s = pkvm_debugfs_symlinks; s->dentry; ++s) {
+		debugfs_remove(s->dentry);
+		s->dentry = NULL;
+	}
+	for (p = pkvm_debugfs_files; p->dentry; ++p) {
 		debugfs_remove(p->dentry);
 		p->dentry = NULL;
 	}
-	debugfs_remove(debugfs_dir);
+	debugfs_remove_recursive(debugfs_dir);
 failed_dir:
 	debugfs_dir = NULL;
 }
