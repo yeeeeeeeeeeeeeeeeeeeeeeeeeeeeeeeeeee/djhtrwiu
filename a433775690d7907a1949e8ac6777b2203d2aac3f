@@ -43,6 +43,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8d7c79b_1c8d7f15",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-01-18T18:55:03Z",
+      "side": 1,
+      "message": "I think it is time to give the function a better name. Maybe acpi_dev_get_gpio_irq_resource()?",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a4f5ea_c8491f5b",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-01-18T18:55:03Z",
+      "side": 1,
+      "message": "I think we should return 0 on success and negative on failure, and interrupt number will be available in resource structure.",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1e8dd5_565d2785",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-01-18T18:55:03Z",
+      "side": 1,
+      "message": "Please keep argument formatting/alignment.",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdc82240_392a58d4",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-01-18T18:55:03Z",
+      "side": 1,
+      "message": "I\u0027d prefer this argument were not optional.",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54517e00_625b24ed",
         "filename": "drivers/gpio/gpiolib-acpi.c",
         "patchSetId": 1
@@ -60,6 +128,57 @@
         "endLine": 1088,
         "endChar": 12
       },
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa644a5_b4138f9a",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-01-18T18:55:03Z",
+      "side": 1,
+      "message": "This leaves \"r\" not fully formed. Maybe we should write something like:\n\n*r \u003d (struct resource)DEFINE_RES_IRQ_NAMED(irq, desc-\u003ename);\n\nI also have concerns about lifetime of desc-\u003ename compared to the lifetime of resource. Maybe simplest way of sidestepping it to use DEFINE_RES_IRQ() and ignore the name.",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e401651a_f1a5c79f",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-01-18T18:55:03Z",
+      "side": 1,
+      "message": "I think this should be \"return 0\".",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a171539_b3a3215d",
+        "filename": "include/linux/acpi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-01-18T18:55:03Z",
+      "side": 1,
+      "message": "Given proposed change to the name and signature, this will be:\n```\nstruct resource r;\nint error;\n\nerror \u003d acpi_dev_get_gpio_irq_resource(adev, name, index, \u0026r);\nreturn error ?: r-\u003estart;\n```",
       "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
