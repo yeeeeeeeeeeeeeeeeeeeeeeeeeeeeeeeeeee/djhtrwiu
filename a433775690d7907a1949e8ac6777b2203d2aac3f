@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "469fab21_8d7d7af0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:37:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba957028_68defe2c",
+      "range": {
+        "startLine": 9,
+        "startChar": 69,
+        "endLine": 9,
+        "endChar": 73
+      },
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "626c0607_c2535400",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af92c7a_e9760fcf",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:37:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8d7c79b_1c8d7f15",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35a4f5ea_c8491f5b",
@@ -71,6 +113,24 @@
       "writtenOn": "2023-01-18T18:55:03Z",
       "side": 1,
       "message": "I think we should return 0 on success and negative on failure, and interrupt number will be available in resource structure.",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c665d56e_889e2c1e",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:37:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "35a4f5ea_c8491f5b",
       "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8126920c_0f332d2b",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:37:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "da1e8dd5_565d2785",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdc82240_392a58d4",
@@ -105,6 +183,24 @@
       "writtenOn": "2023-01-18T18:55:03Z",
       "side": 1,
       "message": "I\u0027d prefer this argument were not optional.",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e93b5cac_12db7dd7",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:37:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cdc82240_392a58d4",
       "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +245,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9f8700_63dcbced",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:37:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "efa644a5_b4138f9a",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9691119b_5c39f2d2",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:37:45Z",
+      "side": 1,
+      "message": "I\u0027m going to play it safe and skip populating the name field.",
+      "parentUuid": "54517e00_625b24ed",
+      "range": {
+        "startLine": 1088,
+        "startChar": 4,
+        "endLine": 1088,
+        "endChar": 12
+      },
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e401651a_f1a5c79f",
@@ -166,6 +304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f9b0ef_0270e945",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:37:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e401651a_f1a5c79f",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a171539_b3a3215d",
@@ -179,6 +335,24 @@
       "writtenOn": "2023-01-18T18:55:03Z",
       "side": 1,
       "message": "Given proposed change to the name and signature, this will be:\n```\nstruct resource r;\nint error;\n\nerror \u003d acpi_dev_get_gpio_irq_resource(adev, name, index, \u0026r);\nreturn error ?: r-\u003estart;\n```",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b06399_39d78dfa",
+        "filename": "include/linux/acpi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-01-18T22:37:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9a171539_b3a3215d",
       "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
