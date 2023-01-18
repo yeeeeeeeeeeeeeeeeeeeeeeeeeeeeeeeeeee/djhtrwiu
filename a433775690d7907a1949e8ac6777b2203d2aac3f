@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba957028_68defe2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-18T18:48:08Z",
+      "side": 1,
+      "message": "nit: New line",
+      "range": {
+        "startLine": 9,
+        "startChar": 69,
+        "endLine": 9,
+        "endChar": 73
+      },
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "626c0607_c2535400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-18T18:48:08Z",
+      "side": 1,
+      "message": "r",
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54517e00_625b24ed",
+        "filename": "drivers/gpio/gpiolib-acpi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-01-18T18:48:08Z",
+      "side": 1,
+      "message": "How do we ensure we don\u0027t leave a dangling pointer if desc-\u003ename is free\u0027d?",
+      "range": {
+        "startLine": 1088,
+        "startChar": 4,
+        "endLine": 1088,
+        "endChar": 12
+      },
+      "revId": "a433775690d7907a1949e8ac6777b2203d2aac3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
