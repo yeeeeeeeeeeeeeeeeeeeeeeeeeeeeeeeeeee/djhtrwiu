@@ -16,6 +16,24 @@
       "message": "If you don\u0027t also revert https://crrev.com/c/4166892, my understanding is that:\n- rndis_wlan will still be disabled\n- usbnet is disabled, which could break the build (see https://crrev.com/c/4119061)\n\nI might be wrong, kglund@ can you review the CLs?",
       "revId": "b78a638d587c5ceaf867cdfcaa5b7f6cb4aa51c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5073e950_c8f8c853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2023-01-19T23:49:58Z",
+      "side": 1,
+      "message": "Yes. It will break.\n\ncrrev.com/c/4167451 and crrev.com/c/4166892 should have come in one piece.\n\nI created a circular dependency between this reverting CL and a new reverting crrev.com/c/4182471 so that they can go through CQ atomically.\n\nKevin, please review them.",
+      "parentUuid": "753775c1_61c1ccef",
+      "revId": "b78a638d587c5ceaf867cdfcaa5b7f6cb4aa51c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
