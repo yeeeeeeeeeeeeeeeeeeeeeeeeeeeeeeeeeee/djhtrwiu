@@ -308,6 +308,7 @@ int32_t cam_context_config_dev_to_hw(
 	if ((len < sizeof(struct cam_packet)) ||
 		(cmd->offset >= (len - sizeof(struct cam_packet)))) {
 		CAM_ERR(CAM_CTXT, "Not enough buf");
+		rc = cam_mem_put_cpu_buf((int32_t) cmd->packet_handle);
 		return -EINVAL;
 
 	}
@@ -328,6 +329,8 @@ int32_t cam_context_config_dev_to_hw(
 			ctx->dev_name, ctx->ctx_id);
 		rc = -EFAULT;
 	}
+
+	rc = cam_mem_put_cpu_buf((int32_t) cmd->packet_handle);
 
 	return rc;
 }
