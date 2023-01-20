@@ -140,6 +140,20 @@ static unsigned long handle_vmcall(struct kvm_vcpu *vcpu)
 	case PKVM_HC_DBG_GET_SYSLOG:
 		ret = do_syslog(SYSLOG_ACTION_READ, pkvm_phys_to_virt(a0), a1, SYSLOG_FROM_READER);
 		break;
+	case PKVM_HC_DBG_FTRACE_OPEN:
+		ret = ftrace_pkvm_open(pkvm_phys_to_virt(a0), a1, a2);
+		break;
+	case PKVM_HC_DBG_FTRACE_RELEASE:
+		ret = ftrace_pkvm_release((struct file *)a0);
+		break;
+	case PKVM_HC_DBG_FTRACE_READ:
+		ret = ftrace_pkvm_read((struct file *)a0, pkvm_phys_to_virt(a1), a2,
+					(loff_t *)pkvm_phys_to_virt(a3));
+		break;
+	case PKVM_HC_DBG_FTRACE_WRITE:
+		ret = ftrace_pkvm_write((struct file *)a0, pkvm_phys_to_virt(a1), a2,
+					(loff_t *)pkvm_phys_to_virt(a3));
+		break;
 	default:
 		ret = -EINVAL;
 	}

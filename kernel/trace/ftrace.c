@@ -44,6 +44,9 @@
 #include "ftrace_internal.h"
 #include "trace_output.h"
 #include "trace_stat.h"
+//#include <fs/internal.h>
+#include <linux/fsnotify.h>
+#include <linux/sched/xacct.h>
 
 #define FTRACE_INVALID_FUNCTION		"__ftrace_invalid_address__"
 
@@ -8079,6 +8082,97 @@ int ftrace_lookup_symbols(const char **sorted_syms, size_t cnt, unsigned long *a
 	if (err < 0)
 		return err;
 	return args.found == args.cnt ? 0 : -ESRCH;
+}
+
+#define FTRACE_PKVM_OPEN_FLAGS	(O_RDONLY | O_WRONLY | O_RDWR | O_APPEND | O_NDELAY | O_NONBLOCK)
+
+ssize_t
+ftrace_pkvm_open(const char *path, int flags, ssize_t max_len)
+{
+	struct file *filp;
+	const char *p;
+	ssize_t ret, len;
+	static const char ftrace_root_path[] = "/sys/kernel/tracing/";
+
+	if (strstr(path, "/../"))
+		return -ECANCELED;		/* Trying to leave /sys/kernel/tracing */
+	ret = strlen(path);
+	len = ret + sizeof(ftrace_root_path);
+	if (unlikely(len >= max_len - ret))
+		return -ENAMETOOLONG;
+	ret = max_len - len;
+	p = &path[ret];
+	snprintf((char *)p, ret, "%s%s", ftrace_root_path, path);
+
+	filp = filp_open(p, flags & FTRACE_PKVM_OPEN_FLAGS, 0);
+	if (IS_ERR_OR_NULL(filp)) {
+		ret = PTR_ERR(filp);
+		if (!ret)
+			ret = -ENOMEM;
+		return ret;
+	}
+	/* FIXME: where to save a list of files in L0 so they can be freed if the VM crashes? */
+
+	return (ssize_t)filp;
+}
+
+ssize_t
+ftrace_pkvm_release(struct file *filp)
+{
+	return filp_close(filp, 0);
+}
+
+ssize_t
+ftrace_pkvm_write(struct file *filp, const char __user *ubuf, size_t cnt, loff_t *ppos)
+{
+	ssize_t ret;
+
+	if (!(filp->f_mode & FMODE_WRITE))
+		return -EBADF;
+	if (!(filp->f_mode & FMODE_CAN_WRITE))
+		return -EINVAL;
+
+	if (cnt > MAX_RW_COUNT)
+		cnt = MAX_RW_COUNT;
+	file_start_write(filp);
+	if (likely(filp->f_op->write))
+		ret = filp->f_op->write(filp, ubuf, cnt, ppos);
+	else
+		ret = -EINVAL;
+	if (ret > 0) {
+		fsnotify_modify(filp);
+		add_wchar(current, ret);
+	}
+	inc_syscw(current);
+	file_end_write(filp);
+	return ret;
+//	return vfs_write(filp, ubuf, cnt, ppos);
+}
+
+ssize_t
+ftrace_pkvm_read(struct file *filp, char __user *ubuf, size_t cnt, loff_t *ppos)
+{
+	ssize_t ret;
+
+	if (!(filp->f_mode & FMODE_READ))
+		return -EBADF;
+	if (!(filp->f_mode & FMODE_CAN_READ))
+		return -EINVAL;
+
+	if (cnt > MAX_RW_COUNT)
+		cnt = MAX_RW_COUNT;
+
+	if (likely(filp->f_op->read))
+		ret = filp->f_op->read(filp, ubuf, cnt, ppos);
+	else
+		ret = -EINVAL;
+	if (ret > 0) {
+		fsnotify_access(filp);
+		add_rchar(current, ret);
+	}
+	inc_syscr(current);
+	return ret;
+//	return vfs_read(filp, ubuf, cnt, ppos);
 }
 
 #ifdef CONFIG_SYSCTL

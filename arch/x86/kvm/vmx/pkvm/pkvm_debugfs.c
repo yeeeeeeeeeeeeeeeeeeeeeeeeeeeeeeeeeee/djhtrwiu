@@ -8,6 +8,15 @@
 #include <linux/mutex.h>
 #include <pkvm_trace.h>
 #include <asm/pkvm.h>
+#include <linux/bitmap.h>
+#include <linux/string.h>
+#include <asm/pkvm.h>
+
+#define NUM_POS_PER_PAGE	(PAGE_SIZE / sizeof(loff_t))
+
+static loff_t *pkvm_pos_page;
+static DECLARE_BITMAP(pkvm_pos_bitmap, NUM_POS_PER_PAGE);
+static DEFINE_SPINLOCK(pkvm_pos_lock);
 
 struct pkvm_debugfs_item {
 	const char *name;
@@ -27,6 +36,8 @@ struct pkvm_debugfs_xbuf {
 	ssize_t (*get)(struct pkvm_debugfs_xbuf *dp);
 	ssize_t (*set)(struct pkvm_debugfs_xbuf *dp);
 	struct file *file;
+	struct dentry *dentry;
+	void *l0_filep;
 	struct mutex mutex;
 };
 
@@ -99,6 +110,29 @@ static int pkvm_dbg_prt(struct pkvm_debugfs_xbuf *dp, const char *fmt, ...)
 	return i;
 }
 
+static long pkvm_debugfs_alloc_pos(void)
+{
+	long pos_idx;
+
+	spin_lock(&pkvm_pos_lock);
+	pos_idx = find_first_bit(pkvm_pos_bitmap, NUM_POS_PER_PAGE);
+	if (likely(pos_idx < NUM_POS_PER_PAGE))
+		bitmap_clear(pkvm_pos_bitmap, pos_idx, 1);
+	else
+		pos_idx = -EMFILE;
+	spin_unlock(&pkvm_pos_lock);
+	return pos_idx;
+}
+
+static void pkvm_debugfs_free_pos(long pos_idx)
+{
+	if (unlikely(pos_idx < 0 || pos_idx >= NUM_POS_PER_PAGE))
+		return;
+	spin_lock(&pkvm_pos_lock);
+	bitmap_set(pkvm_pos_bitmap, pos_idx, 1);
+	spin_unlock(&pkvm_pos_lock);
+}
+
 static int pkvm_debugfs_open(struct inode *inode, struct file *file,
 			     ssize_t (*__get)(struct pkvm_debugfs_xbuf *),
 			     ssize_t (*__set)(struct pkvm_debugfs_xbuf *))
@@ -111,6 +145,7 @@ static int pkvm_debugfs_open(struct inode *inode, struct file *file,
 	dp->get = __get;
 	dp->set = __set;
 	dp->file = file;
+	dp->dentry = ((struct pkvm_debugfs_item *)inode->i_private)->dentry;
 	file->private_data = dp;
 	mutex_init(&dp->mutex);
 	err = pkvm_dbg_prt_realloc(dp, 0);
@@ -390,9 +425,81 @@ static ssize_t pkvm_dbg_get_syslog(struct pkvm_debugfs_xbuf *dp)
 }
 DEFINE_XBUFFER_ATTRIBUTE(dump_get_syslog_fops, pkvm_dbg_get_syslog, NULL);
 
+static ssize_t pkvm_ftrace_read(struct pkvm_debugfs_xbuf *dp)
+{
+	long pos_idx;
+	ssize_t ret;
+
+	pos_idx = pkvm_debugfs_alloc_pos();
+	if (unlikely(pos_idx < 0))
+		return pos_idx;
+	pkvm_pos_page[pos_idx] = dp->file->f_pos;
+	ret = kvm_hypercall4(PKVM_HC_DBG_FTRACE_READ, (u64)dp->l0_filep, __pa(dp->buffer),
+			     dp->max_len, __pa(&pkvm_pos_page[pos_idx]));
+	barrier();
+	dp->file->f_pos = pkvm_pos_page[pos_idx];
+	dp->len = 0;
+	if (ret > 0 && ret < dp->max_len)
+		dp->len = ret;
+	pkvm_debugfs_free_pos(pos_idx);
+	return ret;
+}
+
+static ssize_t pkvm_ftrace_write(struct pkvm_debugfs_xbuf *dp)
+{
+	long pos_idx;
+	ssize_t ret;
+
+	pos_idx = pkvm_debugfs_alloc_pos();
+	if (unlikely(pos_idx < 0))
+		return pos_idx;
+	pkvm_pos_page[pos_idx] = dp->file->f_pos;
+	ret = kvm_hypercall4(PKVM_HC_DBG_FTRACE_WRITE, (u64)dp->l0_filep, __pa(dp->buffer),
+			     dp->len, __pa(&pkvm_pos_page[pos_idx]));
+	barrier();
+	dp->file->f_pos = pkvm_pos_page[pos_idx];
+	dp->len = 0;
+	pkvm_debugfs_free_pos(pos_idx);
+	return ret;
+}
+
+static int pkvm_ftrace_fops_open(struct inode *inode, struct file *file)
+{
+	struct pkvm_debugfs_xbuf *dp;
+	ssize_t ret;
+
+	ret = pkvm_debugfs_open(inode, file, pkvm_ftrace_read, pkvm_ftrace_write);
+	if (ret)
+		return ret;
+	dp = file->private_data;
+	strscpy(dp->buffer, dp->dentry->d_name.name, dp->max_len);
+	dp->len = strlen(dp->buffer);
+	ret = kvm_hypercall4(PKVM_HC_DBG_FTRACE_OPEN, __pa(dp->buffer),
+			     file->f_flags, dp->max_len, 0);
+	dp->l0_filep = (void *)ret;
+	dp->len = 0;
+	return 0;
+}
+
+static const struct file_operations pkvm_ftrace_fops = {
+	.owner	 = THIS_MODULE,
+	.open	 = pkvm_ftrace_fops_open,
+	.release = pkvm_debugfs_release,
+	.read	 = pkvm_debugfs_read,
+	.write	 = pkvm_debugfs_write,
+	.llseek	 = generic_file_llseek,
+};
+
 static struct pkvm_debugfs_item pkvm_debugfs_files[] = {
 	{ "dump_vmexit_trace", 0664, &dump_vmexit_trace_fops },
 	{ "l0_syslog",	       0444, &dump_get_syslog_fops },
+	{ NULL }
+};
+
+struct pkvm_debugfs_item pkvm_ftrace_files[] = {
+	{ "current_tracer", 0664, &pkvm_ftrace_fops },
+	{ "tracing_on",	    0664, &pkvm_ftrace_fops },
+	{ "trace",	    0664, &pkvm_ftrace_fops },
 	{ NULL }
 };
 
@@ -408,11 +515,19 @@ static struct pkvm_debugfs_symlink pkvm_debugfs_symlinks[] = {
 };
 
 static struct dentry *debugfs_dir;
+static struct dentry *pkvm_ftrace_dir;
 
 void pkvm_init_debugfs(void)
 {
 	struct pkvm_debugfs_item *p;
 	struct pkvm_debugfs_symlink *s;
+
+	pkvm_pos_page = alloc_pages_exact(PAGE_SIZE, GFP_KERNEL_ACCOUNT | __GFP_ZERO);
+	if (IS_ERR_OR_NULL(pkvm_pos_page)) {
+		pr_err("MCP_TEST: Can't alloc debugfs pos page. err=%ld\n", PTR_ERR(pkvm_pos_page));
+		goto failed_dir;
+	}
+	bitmap_fill(pkvm_pos_bitmap, NUM_POS_PER_PAGE);
 
 	debugfs_dir = debugfs_create_dir("pkvm", NULL);
 	if (IS_ERR_OR_NULL(debugfs_dir)) {
@@ -434,18 +549,38 @@ void pkvm_init_debugfs(void)
 			goto out_dir;
 	}
 
+	pkvm_ftrace_dir = debugfs_create_dir("ftrace", debugfs_dir);
+	if (IS_ERR_OR_NULL(pkvm_ftrace_dir)) {
+		pr_err("MCP_TEST: Can't create debugfs pkvm/ftrace subdir\n");
+		goto failed_dir;
+	}
+
+	for (p = pkvm_ftrace_files; p->name; ++p) {
+		p->dentry = debugfs_create_file(p->name, p->mode,
+						pkvm_ftrace_dir,
+						p, p->fops);
+		if (IS_ERR_OR_NULL(p->dentry))
+			goto out_dir;
+	}
+
 	return;
 
 out_dir:
-	for (s = pkvm_debugfs_symlinks; s->dentry; ++s) {
-		debugfs_remove(s->dentry);
-		s->dentry = NULL;
-	}
-	for (p = pkvm_debugfs_files; p->dentry; ++p) {
+	for (p = pkvm_ftrace_files; !IS_ERR_OR_NULL(p->dentry); ++p) {
 		debugfs_remove(p->dentry);
 		p->dentry = NULL;
 	}
+	for (s = pkvm_debugfs_symlinks; !IS_ERR_OR_NULL(s->dentry); ++s) {
+		debugfs_remove(s->dentry);
+		s->dentry = NULL;
+	}
+	for (p = pkvm_debugfs_files; !IS_ERR_OR_NULL(p->dentry); ++p) {
+		debugfs_remove(p->dentry);
+		p->dentry = NULL;
+	}
+	debugfs_remove_recursive(pkvm_ftrace_dir);
 	debugfs_remove_recursive(debugfs_dir);
 failed_dir:
+	pkvm_ftrace_dir = NULL;
 	debugfs_dir = NULL;
 }
