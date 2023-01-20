@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39792f5a_2faff3f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-20T17:05:36Z",
+      "side": 1,
+      "message": "error: Checking out local projects failed.\nFailing repos:\nsrc/aosp/external/uwb/upstream\n\nCompare that to the flak we got for trying to clean up the experimental repository :-(",
+      "revId": "1bc6fdbf38efab4d8ff8eab219fca021dc7ad323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
