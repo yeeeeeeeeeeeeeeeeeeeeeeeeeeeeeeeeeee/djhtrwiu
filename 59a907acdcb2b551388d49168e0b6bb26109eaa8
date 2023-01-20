@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb070bba_1bf3478f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-01-20T04:54:21Z",
+      "side": 1,
+      "message": "Reply to sean\u0027s script feedback2: \n!! 0da9493e841b9 drm/i915: restore stolen memory behaviour for DG2\nalready done here : https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4170743/2\n!! 49d1310a76dd6 drm/i915: add back GEN12_BDSM_MASK\nalready done here :https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4170742/2",
+      "revId": "59a907acdcb2b551388d49168e0b6bb26109eaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
