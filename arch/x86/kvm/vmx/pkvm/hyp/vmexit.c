@@ -16,6 +16,7 @@
 #include "iommu.h"
 #include "lapic.h"
 #include "debug.h"
+#include <linux/syslog.h>
 
 #define CR0	0
 #define CR3	3
@@ -135,6 +136,9 @@ static unsigned long handle_vmcall(struct kvm_vcpu *vcpu)
 		break;
 	case PKVM_HC_ADD_PTDEV:
 		ret = pkvm_add_ptdev(a0, a1, a2);
+		break;
+	case PKVM_HC_DBG_GET_SYSLOG:
+		ret = do_syslog(SYSLOG_ACTION_READ, pkvm_phys_to_virt(a0), a1, SYSLOG_FROM_READER);
 		break;
 	default:
 		ret = -EINVAL;

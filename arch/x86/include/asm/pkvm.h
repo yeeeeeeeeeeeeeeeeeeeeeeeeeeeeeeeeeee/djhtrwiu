@@ -19,6 +19,7 @@
 #define PKVM_HC_TLB_REMOTE_FLUSH_RANGE	8
 #define PKVM_HC_SET_MMIO_VE		9
 #define PKVM_HC_ADD_PTDEV		10
+#define PKVM_HC_DBG_GET_SYSLOG		11
 
 /*
  * 15bits for PASID, DO NOT change it, based on it,

@@ -7,6 +7,14 @@
 #include <asm/kvm_para.h>
 #include <linux/mutex.h>
 #include <pkvm_trace.h>
+#include <asm/pkvm.h>
+
+struct pkvm_debugfs_item {
+	const char *name;
+	umode_t mode;
+	const struct file_operations *fops;
+	struct dentry *dentry;
+};
 
 /*
  * struct pkvm_debugfs_xbuf -- Like the simple_attr_* and simple_transaction_*
@@ -149,6 +157,11 @@ static ssize_t pkvm_debugfs_read(struct file *file, char __user *buf, size_t len
 		goto err_exit;
 	}
 	if (!dp->len || *ppos >= dp->len) {
+		if (len > dp->max_len) {
+			err = pkvm_dbg_prt_realloc(dp, len);
+			if (unlikely(err))
+				goto err_exit;
+		}
 		dp->len = 0;
 		err = dp->get(dp);
 		if (unlikely(err))
@@ -359,15 +372,27 @@ static ssize_t dump_vmexit_trace(struct pkvm_debugfs_xbuf *dp)
 }
 DEFINE_XBUFFER_ATTRIBUTE(dump_vmexit_trace_fops, dump_vmexit_trace, set_vmexit_trace);
 
-struct pkvm_debugfs_item {
-	const char *name;
-	umode_t mode;
-	const  struct file_operations *fops;
-	struct dentry *dentry;
-};
+#define SYSLOG_BUF_SIZE	(4 * PAGE_SIZE)
+
+static ssize_t pkvm_dbg_get_syslog(struct pkvm_debugfs_xbuf *dp)
+{
+	ssize_t ret;
+
+	if (dp->max_len < SYSLOG_BUF_SIZE) {
+		ret = pkvm_dbg_prt_realloc(dp, SYSLOG_BUF_SIZE);
+		if (unlikely(ret))
+			return ret;
+	}
+	ret = kvm_hypercall4(PKVM_HC_DBG_GET_SYSLOG, __pa(dp->buffer), dp->max_len, 0, 0);
+	barrier();
+
+	return ret;
+}
+DEFINE_XBUFFER_ATTRIBUTE(dump_get_syslog_fops, pkvm_dbg_get_syslog, NULL);
 
 static struct pkvm_debugfs_item pkvm_debugfs_files[] = {
 	{ "dump_vmexit_trace", 0664, &dump_vmexit_trace_fops },
+	{ "l0_syslog",	       0444, &dump_get_syslog_fops },
 	{ NULL }
 };
 
@@ -398,7 +423,7 @@ void pkvm_init_debugfs(void)
 	for (p = pkvm_debugfs_files; p->name; ++p) {
 		p->dentry = debugfs_create_file(p->name, p->mode,
 						debugfs_dir,
-						NULL, p->fops);
+						p, p->fops);
 		if (IS_ERR_OR_NULL(p->dentry))
 			goto out_dir;
 	}
