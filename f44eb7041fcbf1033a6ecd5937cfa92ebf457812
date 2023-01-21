@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7403e34c_d8f0b067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-21T20:27:12Z",
+      "side": 1,
+      "message": "Applied to all other branches, so apply it here as well.",
+      "revId": "f44eb7041fcbf1033a6ecd5937cfa92ebf457812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
