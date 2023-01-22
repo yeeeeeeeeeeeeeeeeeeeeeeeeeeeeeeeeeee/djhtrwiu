@@ -16,6 +16,23 @@
       "message": "Applied to all other branches, so apply it here as well.",
       "revId": "f44eb7041fcbf1033a6ecd5937cfa92ebf457812",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8c851d_1402f503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-01-22T18:13:45Z",
+      "side": 1,
+      "message": "Persistent infra failure. Keep trying.",
+      "revId": "f44eb7041fcbf1033a6ecd5937cfa92ebf457812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
