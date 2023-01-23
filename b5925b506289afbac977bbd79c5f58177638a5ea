@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3be9e8_de421abc",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-23T05:49:25Z",
+      "side": 1,
+      "message": "This function should also validate handle type.",
+      "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346b5d79_5e38ece3",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-23T05:49:25Z",
+      "side": 1,
+      "message": "delete commented line.",
+      "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5dd836d_1b2b1e28",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-23T05:49:25Z",
+      "side": 1,
+      "message": "This check is not sufficient. It will not catch issue where session handle is passed in place of device handle. We need to enhance cam_handle_validate to check if provided handle belongs to correct type.",
+      "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94c95e3_789d6f86",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-23T05:49:25Z",
+      "side": 1,
+      "message": "This check is not sufficient. It will not catch issue where session handle is passed in place of device handle. We need to enhance cam_handle_validate to check if provided handle belongs to correct type.",
+      "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
