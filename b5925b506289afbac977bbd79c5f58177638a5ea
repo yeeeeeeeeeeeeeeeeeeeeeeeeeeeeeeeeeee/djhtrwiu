@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da357cd_f7287f5d",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-01-23T14:16:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd3be9e8_de421abc",
+      "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "346b5d79_5e38ece3",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-23T05:49:25Z",
       "side": 1,
       "message": "delete commented line.",
+      "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6879a9_493ab31f",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-01-23T14:16:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "346b5d79_5e38ece3",
       "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ecc1436_2e682e67",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-01-23T14:16:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5dd836d_1b2b1e28",
+      "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b94c95e3_789d6f86",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-01-23T05:49:25Z",
       "side": 1,
       "message": "This check is not sufficient. It will not catch issue where session handle is passed in place of device handle. We need to enhance cam_handle_validate to check if provided handle belongs to correct type.",
+      "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3cf69a_263bf979",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-01-23T14:16:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b94c95e3_789d6f86",
       "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
