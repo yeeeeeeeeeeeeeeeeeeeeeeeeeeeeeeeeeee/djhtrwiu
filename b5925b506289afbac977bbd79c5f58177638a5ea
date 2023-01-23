@@ -139,6 +139,24 @@
       "parentUuid": "b94c95e3_789d6f86",
       "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5991fe_087e8553",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-01-23T14:17:40Z",
+      "side": 1,
+      "message": "Added the logic in the validate function.",
+      "parentUuid": "fa3cf69a_263bf979",
+      "revId": "b5925b506289afbac977bbd79c5f58177638a5ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
