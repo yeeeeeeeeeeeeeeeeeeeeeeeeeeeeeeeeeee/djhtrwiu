@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4255e39d_cfb09bbe",
+        "filename": "drivers/media/platform/camx/cam_core/cam_node.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-23T14:19:56Z",
+      "side": 1,
+      "message": "Is check patch passing?",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f88102c_eaae6cab",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3260,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-23T14:19:56Z",
+      "side": 1,
+      "message": "We should log invalid handle value everywhere.",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46507ffa_b2348278",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-23T14:19:56Z",
+      "side": 1,
+      "message": "Log message have \", \" at end, we should remove it.",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d39142_e9dfe494",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-23T14:19:56Z",
+      "side": 1,
+      "message": "We should print for which handle this error is seen.",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb486542_1ef01cb6",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-23T14:19:56Z",
+      "side": 1,
+      "message": "Why do we need to print __func__? It should already be part of CAM_DBG macro.",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a1044b_85802faf",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-23T14:19:56Z",
+      "side": 1,
+      "message": "There is no need to print __func__. Please remove it.",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
