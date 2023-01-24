@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e6d837_edcccc26",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2665,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-24T11:13:17Z",
+      "side": 1,
+      "message": "Is check patch passing? This line seems too big.",
+      "revId": "d0ee9c375561299a1a53e0717d1d18d79ca1b6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f41cc2_f4624b6f",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-24T11:13:17Z",
+      "side": 1,
+      "message": "Is check patch passing? This line seems too big.",
+      "revId": "d0ee9c375561299a1a53e0717d1d18d79ca1b6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c652e88_09e27c7e",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-24T11:13:17Z",
+      "side": 1,
+      "message": "Is check patch passing? This line seems too big.",
+      "revId": "d0ee9c375561299a1a53e0717d1d18d79ca1b6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c04b8fe_b2e56abc",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3097,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-24T11:13:17Z",
+      "side": 1,
+      "message": "Is check patch passing? This line seems too big.",
+      "revId": "d0ee9c375561299a1a53e0717d1d18d79ca1b6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce423b6_8f90cf72",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3204,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-24T11:13:17Z",
+      "side": 1,
+      "message": "Is check patch passing? This line seems too big.",
+      "revId": "d0ee9c375561299a1a53e0717d1d18d79ca1b6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd068d59_5fee2f9f",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3219,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-24T11:13:17Z",
+      "side": 1,
+      "message": "Is check patch passing? This line seems too big.",
+      "revId": "d0ee9c375561299a1a53e0717d1d18d79ca1b6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df70a67_1c6b0be3",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_actuator/cam_actuator_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-24T11:13:17Z",
+      "side": 1,
+      "message": "Is check patch passing? This line seems too big.",
+      "revId": "d0ee9c375561299a1a53e0717d1d18d79ca1b6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c099983_405dab34",
+        "filename": "drivers/media/platform/camx/cam_sensor_module/cam_sensor/cam_sensor_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-01-24T11:13:17Z",
+      "side": 1,
+      "message": "Is check patch passing? This line seems too big.",
+      "revId": "d0ee9c375561299a1a53e0717d1d18d79ca1b6e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
