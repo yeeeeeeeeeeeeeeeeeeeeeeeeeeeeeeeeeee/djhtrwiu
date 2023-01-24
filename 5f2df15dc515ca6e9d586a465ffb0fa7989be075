@@ -52,6 +52,24 @@
       "parentUuid": "2fec44c0_87d47968",
       "revId": "5f2df15dc515ca6e9d586a465ffb0fa7989be075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b6d606_09a7745b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-01-24T17:47:24Z",
+      "side": 1,
+      "message": "\u003e I thought gerrit would be unhappy about a +2 if you are the original owner, but maybe that has changed.\n\nIt gives you a scary warning, but from what I can recall you can take a swig of whatever beverage is closest to you at the time and just ignore it. I believe that the CQ only cares that the _uploader_ and the +2er are different. It doesn\u0027t actually care about the owner. Since we\u0027re not in a hurry, we can use this series as a nice test case to see if my understanding is correct.",
+      "parentUuid": "5f727f4e_083cc5f0",
+      "revId": "5f2df15dc515ca6e9d586a465ffb0fa7989be075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
