@@ -34,6 +34,24 @@
       "parentUuid": "89940a19_4d41616e",
       "revId": "5f2df15dc515ca6e9d586a465ffb0fa7989be075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f727f4e_083cc5f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-01-24T17:44:42Z",
+      "side": 1,
+      "message": "I thought gerrit would be unhappy about a +2 if you are the original owner, but maybe that has changed.",
+      "parentUuid": "2fec44c0_87d47968",
+      "revId": "5f2df15dc515ca6e9d586a465ffb0fa7989be075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
