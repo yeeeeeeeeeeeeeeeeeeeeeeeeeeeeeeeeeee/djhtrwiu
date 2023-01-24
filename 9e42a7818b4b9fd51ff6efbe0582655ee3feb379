@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4414b380_91471008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-01-24T07:48:31Z",
+      "side": 1,
+      "message": "I thought we already decided not to go with guest haltpolling in arcvm?",
+      "revId": "9e42a7818b4b9fd51ff6efbe0582655ee3feb379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95f26329_8a3f1363",
