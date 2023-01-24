@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69c189d_f98a5c6d",
+        "filename": "drivers/media/platform/camx/cam_core/cam_node.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-01-24T00:04:56Z",
+      "side": 1,
+      "message": "Yes it passes.",
+      "parentUuid": "4255e39d_cfb09bbe",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f88102c_eaae6cab",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-23T14:19:56Z",
       "side": 1,
       "message": "We should log invalid handle value everywhere.",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80dc4b24_ea779506",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 3260,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-01-24T00:04:56Z",
+      "side": 1,
+      "message": "We are printing it in the validate function.",
+      "parentUuid": "5f88102c_eaae6cab",
       "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3615804e_088f10f5",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-01-24T00:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46507ffa_b2348278",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5bd14f8_c75d562f",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-01-24T00:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05d39142_e9dfe494",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb486542_1ef01cb6",
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9463588d_d070ddf1",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-01-24T00:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb486542_1ef01cb6",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09a1044b_85802faf",
@@ -99,6 +189,24 @@
       "writtenOn": "2023-01-23T14:19:56Z",
       "side": 1,
       "message": "There is no need to print __func__. Please remove it.",
+      "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb28d11_71bed4ec",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1540345
+      },
+      "writtenOn": "2023-01-24T00:04:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09a1044b_85802faf",
       "revId": "3075e6bdd27fa56e2513d1665b5e9542a84e0219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
