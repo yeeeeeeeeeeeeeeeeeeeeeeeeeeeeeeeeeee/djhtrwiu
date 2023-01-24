@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f26329_8a3f1363",
+        "filename": "drivers/cpuidle/cpuidle-haltpoll.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-01-24T07:44:21Z",
+      "side": 1,
+      "message": "why do we need this?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "9e42a7818b4b9fd51ff6efbe0582655ee3feb379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
