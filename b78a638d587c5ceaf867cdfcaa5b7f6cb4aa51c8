@@ -34,6 +34,24 @@
       "parentUuid": "753775c1_61c1ccef",
       "revId": "b78a638d587c5ceaf867cdfcaa5b7f6cb4aa51c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10cdeac7_840b3137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1521657
+      },
+      "writtenOn": "2023-01-26T21:41:48Z",
+      "side": 1,
+      "message": "Resolving this comment because I built image and netboot with this CL and the dependency.",
+      "parentUuid": "5073e950_c8f8c853",
+      "revId": "b78a638d587c5ceaf867cdfcaa5b7f6cb4aa51c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
