@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6716379c_ada39e03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-01-26T10:17:10Z",
+      "side": 1,
+      "message": "Please use BUG\u003d and TEST\u003d tags",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "4710313ab12c7b9a35aaa0669b1cb9715af6a611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16ac3e91_f442f8ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-01-26T10:17:10Z",
+      "side": 1,
+      "message": "Please use chromeos-5.15 and chromeos-5.4 branches",
+      "revId": "4710313ab12c7b9a35aaa0669b1cb9715af6a611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff73717_5d9dac86",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_util.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-01-26T10:17:10Z",
+      "side": 1,
+      "message": "Can we remove this function and replace it with:\n\ncam_get_link(handle, session_id)\ncam_get_session(handle, session_id)\ncam_get_device(handle, session_id)\n\n\nIf we can only get valid links, we do not have to keep validating them, which might result in missing a validation somewhere in the code",
+      "range": {
+        "startLine": 299,
+        "startChar": 1,
+        "endLine": 299,
+        "endChar": 29
+      },
+      "revId": "4710313ab12c7b9a35aaa0669b1cb9715af6a611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
