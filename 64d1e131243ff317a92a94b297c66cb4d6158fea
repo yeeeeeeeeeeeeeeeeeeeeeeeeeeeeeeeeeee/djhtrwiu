@@ -16,6 +16,23 @@
       "message": "Fixes are part of the relation chain:\n\nbdb41aad5428 BACKPORT: drm/i915: restore stolen memory behaviour for DG2 (https://chromium-review.googlesource.com/#/c/4170743)\n                f9e9a74ec4e8 UPSTREAM: drm/i915: add back GEN12_BDSM_MASK (https://chromium-review.googlesource.com/#/c/4170742)",
       "revId": "64d1e131243ff317a92a94b297c66cb4d6158fea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c078693_affcf3e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-01-31T21:49:45Z",
+      "side": 1,
+      "message": "If you bring in https://patchwork.freedesktop.org/patch/496503/, will this patch apply cleanly?",
+      "revId": "64d1e131243ff317a92a94b297c66cb4d6158fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
