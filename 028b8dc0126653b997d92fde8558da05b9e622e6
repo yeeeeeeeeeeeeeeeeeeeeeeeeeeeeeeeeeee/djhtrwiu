@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af56bd7e_ef7f1a54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360284
+      },
+      "writtenOn": "2023-01-31T20:43:33Z",
+      "side": 1,
+      "message": "These config changes were intended to mitigate a security risk, but now that we have the security patch we should just go straight to that patch (https://crrev.com/c/4176232) and skip these config changes.",
+      "revId": "028b8dc0126653b997d92fde8558da05b9e622e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
