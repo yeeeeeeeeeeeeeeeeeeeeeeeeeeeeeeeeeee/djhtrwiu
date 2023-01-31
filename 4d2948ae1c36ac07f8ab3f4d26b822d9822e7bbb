@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7dd938_f027a763",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-01-31T18:20:07Z",
+      "side": 1,
+      "message": "Fixes are part of the relation chain:\n\n12dc8cc8ff54 UPSTREAM: drm/i915/mtl: Add missing steering table terminators (https://chromium-review.googlesource.com/#/c/4170865)\n3f6e51d3ef6e UPSTREAM: drm/i915/xelpg: Fix write to MTL_MCR_SELECTOR (https://chromium-review.googlesource.com/#/c/4170795)",
+      "revId": "4d2948ae1c36ac07f8ab3f4d26b822d9822e7bbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
