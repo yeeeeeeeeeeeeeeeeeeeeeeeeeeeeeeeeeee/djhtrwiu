@@ -33,6 +33,24 @@
       "message": "If you bring in https://patchwork.freedesktop.org/patch/496503/, will this patch apply cleanly?",
       "revId": "64d1e131243ff317a92a94b297c66cb4d6158fea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35eeb8f7_342da8bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307440
+      },
+      "writtenOn": "2023-02-01T16:15:37Z",
+      "side": 1,
+      "message": "that patch is already part of tree\ncommit 6bba2b30d29cbba78ba0f935210108e74dbe7ab3\nAuthor: Piotr Piórkowski \u003cpiotr.piorkowski@intel.com\u003e\nDate:   Fri Aug 5 17:59:58 2022 +0200\n\n    drm/i915: Use of BARs names instead of numbers\n\n    At the moment, when we refer to some PCI BAR we use the number of",
+      "parentUuid": "2c078693_affcf3e2",
+      "revId": "64d1e131243ff317a92a94b297c66cb4d6158fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
