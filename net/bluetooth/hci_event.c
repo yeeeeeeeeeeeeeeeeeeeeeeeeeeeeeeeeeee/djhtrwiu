@@ -4723,7 +4723,11 @@ static void hci_sync_conn_complete_evt(struct hci_dev *hdev, void *data,
 		return;
 	}
 
+<<<<<<< HEAD   (5017e9 CHROMIUM: gpu: mali: Squashed security fixes)
 	bt_dev_dbg(hdev, "status 0x%2.2x", status);
+=======
+	BT_DBG("%s status 0x%2.2x", hdev->name, ev->status);
+>>>>>>> BRANCH (6278b8 Linux 5.10.167-rc1)
 
 	hci_dev_lock(hdev);
 
