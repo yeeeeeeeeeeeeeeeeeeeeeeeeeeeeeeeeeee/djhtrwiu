@@ -51,6 +51,29 @@
       "parentUuid": "2c078693_affcf3e2",
       "revId": "64d1e131243ff317a92a94b297c66cb4d6158fea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d574d68_988a71ce",
+        "filename": "drivers/gpu/drm/i915/gem/i915_gem_stolen.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-02-03T19:05:30Z",
+      "side": 1,
+      "message": "This is supposed to be `GEN12_LMEM_BAR`.\n\nFixing this will make https://crrev.com/c/4170743/3 apply cleanly, as well.",
+      "range": {
+        "startLine": 920,
+        "startChar": 28,
+        "endLine": 920,
+        "endChar": 29
+      },
+      "revId": "64d1e131243ff317a92a94b297c66cb4d6158fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
