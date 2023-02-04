@@ -4515,7 +4515,14 @@ static noinline void __schedule_bug(struct task_struct *prev)
 		print_ip_sym(preempt_disable_ip);
 		pr_cont("\n");
 	}
+<<<<<<< HEAD   (64f79d UPSTREAM: drm/panel: boe-tv101wum-nl6: Ensure DSI writes suc)
 	BUG();
+=======
+	check_panic_on_warn("scheduling while atomic");
+
+	dump_stack();
+	add_taint(TAINT_WARN, LOCKDEP_STILL_OK);
+>>>>>>> BRANCH (f094cc Linux 5.4.231-rc1)
 }
 
 /*

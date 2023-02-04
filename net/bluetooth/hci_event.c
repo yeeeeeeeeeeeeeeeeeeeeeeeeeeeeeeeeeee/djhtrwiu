@@ -4682,7 +4682,11 @@ static void hci_sync_conn_complete_evt(struct hci_dev *hdev, void *data,
 		return;
 	}
 
+<<<<<<< HEAD   (64f79d UPSTREAM: drm/panel: boe-tv101wum-nl6: Ensure DSI writes suc)
 	bt_dev_dbg(hdev, "status 0x%2.2x", status);
+=======
+	BT_DBG("%s status 0x%2.2x", hdev->name, ev->status);
+>>>>>>> BRANCH (f094cc Linux 5.4.231-rc1)
 
 	hci_dev_lock(hdev);
 
