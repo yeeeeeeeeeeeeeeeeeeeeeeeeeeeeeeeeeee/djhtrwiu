@@ -74,6 +74,30 @@
       },
       "revId": "64d1e131243ff317a92a94b297c66cb4d6158fea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bdca00d_a7ba5792",
+        "filename": "drivers/gpu/drm/i915/gem/i915_gem_stolen.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1314790
+      },
+      "writtenOn": "2023-02-06T17:15:49Z",
+      "side": 1,
+      "message": "Thanks Drew .  That is right . I will do the changes",
+      "parentUuid": "8d574d68_988a71ce",
+      "range": {
+        "startLine": 920,
+        "startChar": 28,
+        "endLine": 920,
+        "endChar": 29
+      },
+      "revId": "64d1e131243ff317a92a94b297c66cb4d6158fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
