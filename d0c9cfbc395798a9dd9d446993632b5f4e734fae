@@ -16,6 +16,24 @@
       "message": "verified on corsola 6.1.9-00867-g5efa1c9846b7\n\nThere\u0027s a probe defer warning but not significant:\n\n[    0.227735] mali 13040000.mali: recalculation of power model mali-simple-power-model returned error -517",
       "revId": "d0c9cfbc395798a9dd9d446993632b5f4e734fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c12e8fc_efac857b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-02-06T09:34:13Z",
+      "side": 1,
+      "message": "Thanks. Agree that the probe defer should have no impact (though not sure why this was not seen before)",
+      "parentUuid": "b37bae7a_ece94ad4",
+      "revId": "d0c9cfbc395798a9dd9d446993632b5f4e734fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
