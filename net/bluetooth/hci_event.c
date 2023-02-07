@@ -4743,7 +4743,11 @@ static void hci_sync_conn_complete_evt(struct hci_dev *hdev, void *data,
 		return;
 	}
 
+<<<<<<< HEAD   (f3a5ee FROMGIT: Bluetooth: Make sure LE create conn cancel is sent )
 	bt_dev_dbg(hdev, "status 0x%2.2x", status);
+=======
+	BT_DBG("%s status 0x%2.2x", hdev->name, ev->status);
+>>>>>>> BRANCH (d8296a Linux 5.15.92-rc1)
 
 	hci_dev_lock(hdev);
 
