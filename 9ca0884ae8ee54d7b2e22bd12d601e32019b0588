@@ -33,6 +33,23 @@
       "message": "Please review the changes and provide feedback if any.",
       "revId": "9ca0884ae8ee54d7b2e22bd12d601e32019b0588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e134ffe_18b314bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426296
+      },
+      "writtenOn": "2023-02-07T04:37:20Z",
+      "side": 1,
+      "message": "Hi Meghana,\n\nThis path is already present in bluetooth-next.\nhttps://patchwork.kernel.org/project/bluetooth/patch/20220819074815.22016-1-kiran.k@intel.com/\n\nPlease follow the commit message guideline of Chrome.\nhttps://chromium.googlesource.com/chromiumos/docs/+/refs/heads/stabilize-12441.B/kernel_faq.md?pli\u003d1#UPSTREAM_BACKPORT_FROMLIST_and-you",
+      "revId": "9ca0884ae8ee54d7b2e22bd12d601e32019b0588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
