@@ -33,6 +33,18 @@
 		reg = <0 0x40000000 0 0x80000000>;
 	};
 
+	panel: panel {
+		compatible = "lg,lp120up1";
+		status = "okay";
+		pinctrl-names = "default";
+		pinctrl-0 = <&panel_pin_default>;
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&edp_out>;
+			};
+		};
+	};
+
 	reserved_memory: reserved-memory {
 		#address-cells = <2>;
 		#size-cells = <2>;
@@ -52,6 +64,79 @@
 
 &cam_vcore {
 	domain-supply = <&mt6359_vproc1_buck_reg>;
+};
+
+&dp_intf0 {
+	status = "okay";
+
+	port {
+		dp_intf0_out: endpoint {
+			remote-endpoint = <&edp_in>;
+		};
+	};
+};
+
+&dp_intf1 {
+	status = "okay";
+
+	port {
+		dp_intf1_out: endpoint {
+			remote-endpoint = <&dptx_in>;
+		};
+	};
+};
+
+&dp_tx {
+	status = "okay";
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&dptx_pin>;
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			dptx_in: endpoint {
+				remote-endpoint = <&dp_intf1_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			dptx_out: endpoint {
+				data-lanes = <0 1 2 3>;
+			};
+		};
+	};
+};
+
+&edp_tx {
+	status = "okay";
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&edp_pins_default>;
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			edp_in: endpoint {
+				remote-endpoint = <&dp_intf0_out>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+			edp_out: endpoint {
+				remote-endpoint = <&panel_in>;
+				data-lanes = <0 1 2 3>;
+			};
+		};
+	};
 };
 
 &i2c0 {
@@ -143,6 +228,10 @@
 	regulator-always-on;
 };
 
+&mt6359_vio28_ldo_reg {
+	regulator-always-on;
+};
+
 &mt6359_vpu_buck_reg {
 	regulator-always-on;
 };
@@ -174,6 +263,20 @@
 		adsp_uart_pins {
 			pinmux = <PINMUX_GPIO35__FUNC_O_ADSP_UTXD0>,
 				 <PINMUX_GPIO36__FUNC_I1_ADSP_URXD0>;
+		};
+	};
+
+	dptx_pin: dptx-default-pins {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO46__FUNC_I0_DP_TX_HPD>;
+			bias-pull-up;
+		};
+	};
+
+	edp_pins_default: edp-default-pins {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO17__FUNC_I0_EDP_TX_HPD>;
+			bias-pull-up;
 		};
 	};
 
@@ -310,6 +413,14 @@
 				 <PINMUX_GPIO129__FUNC_B0_SPINOR_IO2>,
 				 <PINMUX_GPIO130__FUNC_B0_SPINOR_IO3>;
 			bias-pull-up;
+		};
+	};
+
+	panel_pin_default: panel-default-pins {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO30__FUNC_B_GPIO30>,
+				 <PINMUX_GPIO110__FUNC_B_GPIO110>;
+			output-high;
 		};
 	};
 
