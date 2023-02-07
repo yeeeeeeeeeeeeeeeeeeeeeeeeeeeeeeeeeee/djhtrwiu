@@ -68,6 +68,23 @@
       "parentUuid": "9e134ffe_18b314bd",
       "revId": "9ca0884ae8ee54d7b2e22bd12d601e32019b0588",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec65293_03469be9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2023-02-07T04:49:39Z",
+      "side": 1,
+      "message": "Please add the usb vid/pid details in the commit message while adding support to new controller.\n\nRef: https://git.kernel.org/pub/scm/linux/kernel/git/bluetooth/bluetooth-next.git/commit/drivers/bluetooth/btusb.c?id\u003df01bb2a368809a8bbb13a51a331d044b605317a8",
+      "revId": "9ca0884ae8ee54d7b2e22bd12d601e32019b0588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
