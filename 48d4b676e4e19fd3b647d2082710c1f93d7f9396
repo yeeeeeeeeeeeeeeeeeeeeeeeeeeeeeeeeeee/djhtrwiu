@@ -16,6 +16,23 @@
       "message": "Please review the changes and provide feedback if any.",
       "revId": "48d4b676e4e19fd3b647d2082710c1f93d7f9396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fa10b9_abeabd46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1391605
+      },
+      "writtenOn": "2023-02-07T09:50:48Z",
+      "side": 1,
+      "message": "Still don\u0027t see commit message updated as per the comment and guidelines followed for the driver patch",
+      "revId": "48d4b676e4e19fd3b647d2082710c1f93d7f9396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
