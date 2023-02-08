@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e6a7f5_c250c22d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-08T23:43:11Z",
+      "side": 1,
+      "message": "nit: make it one line\n\ns/v4l2 capability not correctly/incorrect v4l2 capability info/",
+      "range": {
+        "startLine": 7,
+        "startChar": 47,
+        "endLine": 7,
+        "endChar": 76
+      },
+      "revId": "aa08669216b5e141c6077195044b8e05b7a9fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c19ab45_e6c577b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-08T23:43:11Z",
+      "side": 1,
+      "message": "Chen-Yu mentioned some fixes for this is already there in upstream.  Then, is \"CHROMIUM\" tag still relevant here?",
+      "revId": "aa08669216b5e141c6077195044b8e05b7a9fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3421f28_c1378396",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-08T23:43:11Z",
+      "side": 1,
+      "message": "This overflowed.",
+      "range": {
+        "startLine": 9,
+        "startChar": 71,
+        "endLine": 9,
+        "endChar": 75
+      },
+      "revId": "aa08669216b5e141c6077195044b8e05b7a9fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bf9abbb9_a927deb7",

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f71f33_db76d225",
+        "filename": "drivers/media/platform/mtk-vcodec/mtk_vcodec_dec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1469347
+      },
+      "writtenOn": "2023-02-08T23:43:11Z",
+      "side": 0,
+      "message": "what does this number mean?\n\nI think I saw something like platform:1000000 before.",
+      "range": {
+        "startLine": 188,
+        "startChar": 9,
+        "endLine": 188,
+        "endChar": 22
+      },
+      "revId": "c7a46f67bb317a1a95da02f8d757af80f2f02327",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
