@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9abbb9_a927deb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-02-08T08:37:08Z",
+      "side": 1,
+      "message": "FTR this is a combination of\n```\n620a14e6724b media: mediatek: vcodec: Make decoder capability fields fit requirements\na8a7a278c56a media: mediatek: vcodec: Change decoder v4l2 capability value\ncce4de66ccca media: mediatek: vcodec: Fix decoder v4l2 bus_info not correctly\n```\nand bus_info hand edited in.\n\nFor bus_info, we could also try backporting the CLs. Some of the prerequisites are backported in the CL chain at CL:4230618.",
+      "revId": "aa08669216b5e141c6077195044b8e05b7a9fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
