@@ -83,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11c78ad_eaf3b88f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-02-09T02:39:21Z",
+      "side": 1,
+      "message": "Yeah, I think we discussed this awhile back. v5.4 has deviated from upstream too much. It was already a pain to backport everything for v5.10. For v5.4 we\u0027d prefer just patching it for what we need. Asurada is upreving this year (hopefully).",
+      "parentUuid": "05c941a0_43656bcd",
+      "revId": "aa08669216b5e141c6077195044b8e05b7a9fbfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3421f28_c1378396",
