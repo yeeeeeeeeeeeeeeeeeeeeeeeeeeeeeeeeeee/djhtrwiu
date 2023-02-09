@@ -558,8 +558,13 @@ static int snd_cht_mc_probe(struct platform_device *pdev)
 	}
 
 	/* override platform name, if required */
+<<<<<<< HEAD   (077074 FROMLIST: arm64: dts: qcom: sc7280: Power herobrine's 3.3 eD)
 	snd_soc_card_cht.dev = dev;
 	mach = dev->platform_data;
+=======
+	snd_soc_card_cht.dev = &pdev->dev;
+	mach = pdev->dev.platform_data;
+>>>>>>> BRANCH (85d778 Linux 5.15.93)
 	platform_name = mach->mach_params.platform;
 
 	ret_val = snd_soc_fixup_dai_links_platform_name(&snd_soc_card_cht,

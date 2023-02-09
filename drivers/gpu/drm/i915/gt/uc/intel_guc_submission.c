@@ -4597,7 +4597,13 @@ void intel_guc_find_hung_context(struct intel_engine_cs *engine)
 
 	xa_lock_irqsave(&guc->context_lookup, flags);
 	xa_for_each(&guc->context_lookup, index, ce) {
+<<<<<<< HEAD   (077074 FROMLIST: arm64: dts: qcom: sc7280: Power herobrine's 3.3 eD)
 		if (!kref_get_unless_zero(&ce->ref))
+=======
+		bool found;
+
+		if (!intel_context_is_pinned(ce))
+>>>>>>> BRANCH (85d778 Linux 5.15.93)
 			continue;
 
 		xa_unlock(&guc->context_lookup);
@@ -4613,10 +4619,22 @@ void intel_guc_find_hung_context(struct intel_engine_cs *engine)
 				goto next;
 		}
 
+<<<<<<< HEAD   (077074 FROMLIST: arm64: dts: qcom: sc7280: Power herobrine's 3.3 eD)
 		list_for_each_entry(rq, &ce->guc_state.requests, sched.link) {
+=======
+		found = false;
+		spin_lock(&ce->guc_state.lock);
+		list_for_each_entry(rq, &ce->guc_active.requests, sched.link) {
+>>>>>>> BRANCH (85d778 Linux 5.15.93)
 			if (i915_test_request_state(rq) != I915_REQUEST_ACTIVE)
 				continue;
 
+			found = true;
+			break;
+		}
+		spin_unlock(&ce->guc_state.lock);
+
+		if (found) {
 			intel_engine_set_hung_context(engine, ce);
 
 			/* Can only cope with one hang at a time... */
