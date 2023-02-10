@@ -16,6 +16,7 @@ int i915_getparam_ioctl(struct drm_device *dev, void *data,
 	struct drm_i915_private *i915 = to_i915(dev);
 	struct pci_dev *pdev = to_pci_dev(dev->dev);
 	const struct sseu_dev_info *sseu = &to_gt(i915)->info.sseu;
+	intel_wakeref_t wakeref;
 	drm_i915_getparam_t *param = data;
 	int value = 0;
 
@@ -98,7 +99,13 @@ int i915_getparam_ioctl(struct drm_device *dev, void *data,
 		value = sseu->min_eu_in_pool;
 		break;
 	case I915_PARAM_HUC_STATUS:
-		value = intel_huc_check_status(&to_gt(i915)->uc.huc);
+		 /* On platform with a media GT, the HuC is on that GT */
+      if (i915->media_gt)
+			with_intel_gt_pm(i915->media_gt, wakeref)
+				value = intel_huc_check_status(&i915->media_gt->uc.huc);
+		else
+         value = intel_huc_check_status(&to_gt(i915)->uc.huc);
+
 		if (value < 0)
 			return value;
 		break;

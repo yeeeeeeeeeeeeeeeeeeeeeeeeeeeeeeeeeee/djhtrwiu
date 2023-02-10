@@ -646,6 +646,7 @@ int intel_gt_init(struct intel_gt *gt)
 	if (err)
 		return err;
 
+	atomic_set(&gt->media_busy_sent, 0);
 	intel_gt_init_workarounds(gt);
 
 	/*
