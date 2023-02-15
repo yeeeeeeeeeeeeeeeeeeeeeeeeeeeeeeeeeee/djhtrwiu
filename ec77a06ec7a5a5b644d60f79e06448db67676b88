@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caaa2653_d54fd1a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T21:32:28Z",
+      "side": 1,
+      "message": "- 17-part cleanup / fixes series; we have the whole 17-part series",
+      "revId": "ec77a06ec7a5a5b644d60f79e06448db67676b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
