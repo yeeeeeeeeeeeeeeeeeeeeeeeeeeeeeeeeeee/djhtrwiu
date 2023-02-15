@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1986af_f186138c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T20:47:46Z",
+      "side": 1,
+      "message": "- We already got one patch from the series in https://crrev.com/c/3751292 and we have the other 2 qualcomm-related patches from the series; ti patches are unrelated cleanup\n- Take to make us matchy.",
+      "revId": "8bcaaf67a69c3bea3df7f8a162f8ce06b306bcfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
