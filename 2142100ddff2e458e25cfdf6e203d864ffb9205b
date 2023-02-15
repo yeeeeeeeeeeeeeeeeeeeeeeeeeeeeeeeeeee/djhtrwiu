@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc5224a_7841cb2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-02-15T21:35:29Z",
+      "side": 1,
+      "message": "- 3 patches in a 5 patch series.\n- Could take these too if we want, but looks like it\u0027s not really required.\n  a84ed1919fb3 PCI: qcom-ep: Setup PHY to work in EP mode\n  f90747d1b641 PCI: qcom: Setup PHY to work in RC mode",
+      "revId": "2142100ddff2e458e25cfdf6e203d864ffb9205b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
