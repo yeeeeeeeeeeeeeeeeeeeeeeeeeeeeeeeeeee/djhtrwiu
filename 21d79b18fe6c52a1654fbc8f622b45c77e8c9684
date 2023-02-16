@@ -16,6 +16,23 @@
       "message": "cp: cannot stat \u0027/mnt/host/source/src/build/images/amd64-generic/R112-15351.0.0-d2023_02_16_031006-a1/boot_images/vmlinuz\u0027: No such file or directory\n\nknown issue in cros-oncall.",
       "revId": "21d79b18fe6c52a1654fbc8f622b45c77e8c9684",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f461918_862f9f94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-02-16T16:14:04Z",
+      "side": 1,
+      "message": "Please keep using CQ+2 after CQ issues are observed. Otherwise such failures do not show up in CQ failure statistics.",
+      "revId": "21d79b18fe6c52a1654fbc8f622b45c77e8c9684",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
