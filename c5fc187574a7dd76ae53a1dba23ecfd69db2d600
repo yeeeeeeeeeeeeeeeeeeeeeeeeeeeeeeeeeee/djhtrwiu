@@ -16,6 +16,24 @@
       "message": "collapse this into the one below since its already backport",
       "revId": "c5fc187574a7dd76ae53a1dba23ecfd69db2d600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8995cf2d_cc921368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1360892
+      },
+      "writtenOn": "2023-02-17T23:46:56Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "c9eb2505_fef0bc72",
+      "revId": "c5fc187574a7dd76ae53a1dba23ecfd69db2d600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
