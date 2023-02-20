@@ -48,12 +48,13 @@ struct imgsys_cb_data {
 
 struct mtk_imgsys_cb_param {
 	struct work_struct cmdq_cb_work;
-	struct cmdq_pkt *pkt;
+	//struct cmdq_pkt *pkt;
+	struct cmdq_pkt pkt;
 	struct swfrm_info_t *frm_info;
 	struct mtk_imgsys_cmdq_timestamp cmdqTs;
 	struct mtk_imgsys_dev *imgsys_dev;
-	//struct cmdq_client *clt;
-	struct cmdq_client clt;
+	struct cmdq_client *clt;  //Bruce
+	//struct cmdq_client clt;
 	struct task_timestamp taskTs;
 	void (*user_cmdq_cb)(struct imgsys_cb_data data, uint32_t subfidx, bool isLastTaskInReq);
 	void (*user_cmdq_err_cb)(struct imgsys_cb_data data, uint32_t fail_subfidx, bool isHWhang);
