@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (0955ec Revert "CHROMIUM: mgmt: old floss MGMT opcodes and handlers )
 /*
  * Kernel-based Virtual Machine driver for Linux
  *
@@ -14784,3 +14785,5 @@ static int __init vmx_init(void)
 	return 0;
 }
 module_init(vmx_init);
+=======
+>>>>>>> BRANCH (7da75c Linux 4.19.273-rc1)
