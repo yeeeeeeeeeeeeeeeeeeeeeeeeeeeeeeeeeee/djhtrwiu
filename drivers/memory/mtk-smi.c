@@ -280,6 +280,12 @@ static int mtk_smi_larb_config_port_gen2_general(struct device *dev)
 		reg |= BANK_SEL(larb->bank[i]);
 		writel(reg, larb->base + SMI_LARB_NONSEC_CON(i));
 	}
+
+	for_each_set_bit(i, (unsigned long *)larb->mmu, 32) {
+		reg = readl_relaxed(larb->base + SMI_LARB_NONSEC_CON(i));
+		dev_err(dev, "%s: port %d bank %u reg 0x%x\n", __func__, i, larb->bank[i], reg);
+	}
+
 	return 0;
 }
 

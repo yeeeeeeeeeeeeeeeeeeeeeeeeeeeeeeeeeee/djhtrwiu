@@ -410,6 +410,8 @@ static void mtk_iommu_tlb_flush_range_sync(unsigned long iova, size_t size,
 	}
 }
 
+static void __iomem *larb_base;
+
 static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 {
 	struct mtk_iommu_bank_data *bank = dev_id;
@@ -421,6 +423,10 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 	void __iomem *base = bank->base;
 	u64 fault_iova, fault_pa;
 	bool layer, write;
+
+	if (larb_base)
+		dev_err_ratelimited(bank->parent_dev, "SMI 0x1800d000 reg 0x%x\n",
+			readl_relaxed(larb_base + 0x380 + fault_port * 4));
 
 	/* Read error info from registers */
 	int_state = readl_relaxed(base + REG_MMU_FAULT_ST1);
@@ -461,9 +467,9 @@ static irqreturn_t mtk_iommu_isr(int irq, void *dev_id)
 			       write ? IOMMU_FAULT_WRITE : IOMMU_FAULT_READ)) {
 		dev_err_ratelimited(
 			bank->parent_dev,
-			"fault type=0x%x iova=0x%llx pa=0x%llx master=0x%x(larb=%d port=%d) layer=%d %s\n",
+			"fault type=0x%x iova=0x%llx pa=0x%llx master=0x%x(larb=%d port=%d) layer=%d %s reg 0x%x\n",
 			int_state, fault_iova, fault_pa, regval, fault_larb, fault_port,
-			layer, write ? "write" : "read");
+			layer, write ? "write" : "read", readl_relaxed(larb_base + 0x380 + fault_port * 4));
 	}
 
 	/* Interrupt clear */
@@ -555,8 +561,9 @@ static int mtk_iommu_config(struct mtk_iommu_data *data, struct device *dev,
 		for_each_set_bit(portid, &portid_msk, 32)
 			larb_mmu->bank[portid] = upper_32_bits(region->iova_base);
 
-		dev_dbg(dev, "%s iommu for larb(%s) port 0x%lx region %d rgn-bank %d.\n",
-			enable ? "enable" : "disable", dev_name(larb_mmu->dev),					portid_msk, regionid, upper_32_bits(region->iova_base));
+		dev_err(dev, "%s iommu for larb(%s) port 0x%lx region %d rgn-bank %d.\n",
+			enable ? "enable" : "disable", dev_name(larb_mmu->dev),
+			portid_msk, regionid, upper_32_bits(region->iova_base));
 
 		if (enable)
 			larb_mmu->mmu |= portid_msk;
@@ -1143,6 +1150,11 @@ static int mtk_iommu_probe(struct platform_device *pdev)
 	char                    *p;
 	struct mtk_iommu_bank_data *bank;
 	void __iomem		*base;
+
+	if (!larb_base)
+		larb_base = ioremap(0x1800d000, 0x1000);
+	else
+		dev_err(dev, "%s ioremap 0x1800d000 to 0x%llx \n", __func__, larb_base);
 
 	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
 	if (!data)
