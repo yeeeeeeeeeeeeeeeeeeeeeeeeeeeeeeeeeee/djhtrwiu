@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38b4a2e_f224f6a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-02-21T07:30:03Z",
+      "side": 1,
+      "message": "Copied the comments from Sergey\u0027s version as I like them better",
+      "revId": "d76cd379b65f8e690eed24aa6820be8761645e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
