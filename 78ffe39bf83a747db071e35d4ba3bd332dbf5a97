@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9d756f_0da66a83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1426782
+      },
+      "writtenOn": "2023-02-23T17:27:15Z",
+      "side": 1,
+      "message": "Arowa, can you test this series and provide a +1 verified once done to this series.\n\nGregory, can you +1 verify this patch as well as this patch is fix owned by Intel and tested by Intel.",
+      "revId": "78ffe39bf83a747db071e35d4ba3bd332dbf5a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
