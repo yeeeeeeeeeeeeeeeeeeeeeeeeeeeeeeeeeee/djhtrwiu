@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4138f3a0_f2ef456e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146671
+      },
+      "writtenOn": "2023-02-24T08:25:04Z",
+      "side": 1,
+      "message": "@Paz ES0 fixes cant be upstream, its required for Rex+ES0 only",
+      "revId": "73178ccf8bc177dd16b5d7036d555cf1a2129990",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
