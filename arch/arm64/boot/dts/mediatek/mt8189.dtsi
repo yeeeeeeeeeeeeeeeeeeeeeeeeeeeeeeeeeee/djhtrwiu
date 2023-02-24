@@ -1769,6 +1769,7 @@
 			clock-names = "sys_ck";
 			#address-cells = <2>;
 			#size-cells = <2>;
+			mediatek,phy-regs = <0x11e80000>;
 			status = "disabled";
 		};
 
@@ -1785,6 +1786,7 @@
 			clock-names = "sys_ck";
 			#address-cells = <2>;
 			#size-cells = <2>;
+			mediatek,phy-regs = <0x11e90000>;
 			status = "disabled";
 		};
 
@@ -1801,6 +1803,7 @@
 			clock-names = "sys_ck";
 			#address-cells = <2>;
 			#size-cells = <2>;
+			mediatek,phy-regs = <0x11ef0000>;
 			status = "disabled";
 		};
 
@@ -1818,6 +1821,7 @@
 			clock-names = "sys_ck";
 			#address-cells = <2>;
 			#size-cells = <2>;
+			mediatek,phy-regs = <0x11b00000>;
 			status = "disabled";
 		};
 
@@ -1834,6 +1838,7 @@
 			clock-names = "sys_ck";
 			#address-cells = <2>;
 			#size-cells = <2>;
+			mediatek,phy-regs = <0x11b10000>;
 			status = "disabled";
 		};
 
