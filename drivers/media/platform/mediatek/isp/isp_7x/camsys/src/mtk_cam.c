@@ -5527,10 +5527,41 @@ fail_shutdown:
 
 void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node)
 {
+#if 1
 	struct mtk_cam_device *cam = ctx->cam;
 	struct media_entity *entity = &node->vdev.entity;
 	struct device *dev;
 	unsigned int i, j;
+#else
+	struct mtk_cam_device *cam = NULL;
+	struct media_entity *entity = NULL;
+	struct device *dev;
+	unsigned int i, j;
+
+	if(ctx == NULL)
+	{
+		return;
+	}
+
+	if(node == NULL)
+	{
+		return;
+	}
+
+	cam = ctx->cam;
+	if(cam == NULL)
+	{
+		dev_err(cam->dev, "%s(%d)cam is empty\n", __func__, __LINE__);
+		return;
+	}
+
+	entity = &node->vdev.entity;
+	if(entity == NULL)
+	{
+		dev_err(cam->dev, "%s(%d)entity is empty\n", __func__, __LINE__);
+		return;
+	}
+#endif
 
 	if (node->uid.pipe_id >= MTKCAM_SUBDEV_CAMSV_START &&
 		node->uid.pipe_id < MTKCAM_SUBDEV_CAMSV_END) {
@@ -5589,22 +5620,60 @@ void mtk_cam_stop_ctx(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *node
 
 	if (!cam->streaming_ctx) {
 		struct v4l2_subdev *sd;
+        dev_info(cam->dev, "%s(%d) check subdev for dev = %s\n", __func__, __LINE__, cam->v4l2_dev.name);
 
 		v4l2_device_for_each_subdev(sd, &cam->v4l2_dev) {
+			dev_info(cam->dev, "%s(%d) sd name = %s\n", __func__, __LINE__, sd->name);
 			if (sd->entity.function == MEDIA_ENT_F_VID_IF_BRIDGE) {
 				int ret;
 
+
+#if 1///debug
+                struct mtk_raw_pipeline *pipe;
+                struct mtk_raw *raw;
+                pipe = container_of(sd, struct mtk_raw_pipeline, subdev);
+                if(!pipe) {
+                    dev_err(cam->dev, "%s(%d), pipe is empty for sd name = %s, for dev name = %s\n", __func__, __LINE__, sd->name, cam->v4l2_dev.name);
+                }
+                else {
+                    raw = pipe->raw;
+                    if(!raw) {
+                        dev_err(cam->dev, "%s(%d), raw is empty for sd name = %s, for dev name = %s\n", __func__, __LINE__, sd->name, cam->v4l2_dev.name);
+                    }
+                }
+#endif
+
 				ret = v4l2_subdev_call(sd, video, s_stream, 0);
 				if (ret)
-					dev_info(cam->dev,
+					dev_err(cam->dev,
 						"failed to streamoff %s:%d\n",
 						sd->name, ret);
+#if 0///error handle
 				sd->entity.pipe->streaming_count = 0;
 				sd->entity.pipe = NULL;
+#else
+				if(!sd->entity.pipe) {
+					dev_err(cam->dev, "%s(%d) sd->entity.pipe is empty for vid IF bridge\n", __func__, __LINE__);
+				}
+				else {
+					sd->entity.pipe->streaming_count = 0;
+					sd->entity.pipe = NULL;
+				}
+#endif
 			} else if (sd->entity.function ==
 						MEDIA_ENT_F_CAM_SENSOR) {
+#if 0///error handle
 				sd->entity.pipe->streaming_count = 0;
 				sd->entity.pipe = NULL;
+#else
+				if(!sd->entity.pipe) {
+					dev_err(cam->dev, "%s(%d) sd->entity.pipe is empty for sensor\n", __func__, __LINE__);
+				}
+				else {
+					sd->entity.pipe->streaming_count = 0;
+					sd->entity.pipe = NULL;
+				}
+#endif
 			}
 		}
 	}
