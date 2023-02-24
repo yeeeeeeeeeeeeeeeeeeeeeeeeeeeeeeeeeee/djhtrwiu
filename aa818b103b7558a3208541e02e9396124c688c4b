@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c7cec1_1a596b58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547107
+      },
+      "writtenOn": "2023-02-24T14:02:14Z",
+      "side": 1,
+      "message": "Please remove the added \"executable flag\" changes. This is noise in this CL.",
+      "revId": "aa818b103b7558a3208541e02e9396124c688c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
