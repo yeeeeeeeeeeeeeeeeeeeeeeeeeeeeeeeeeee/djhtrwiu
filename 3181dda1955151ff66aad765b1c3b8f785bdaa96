@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a6cb09_75d25a1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-02-25T08:59:33Z",
+      "side": 1,
+      "message": "What\u0027s the conflict which is causing the BACKPORT? Can you pick the depedency as well, so that this patch applies cleanly? That would be preferable.",
+      "revId": "3181dda1955151ff66aad765b1c3b8f785bdaa96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
