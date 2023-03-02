@@ -4792,6 +4792,10 @@ struct wiphy_iftype_akm_suites {
  * @reg_notifier: the driver's regulatory notification callback,
  *	note that if your driver uses wiphy_apply_custom_regulatory()
  *	the reg_notifier's request can be passed as NULL
+ * @beacon_hint_notifier: the driver's beacon hint notification callback,
+ *	which will trigger when there is channel flag updates seen in
+ *	beacon hints. The beacon_hint_notifier's request can be passed
+ *	with chan context.
  * @regd: the driver's regulatory domain, if one was requested via
  *	the regulatory_hint() API. This can be used by the driver
  *	on the reg_notifier() if it chooses to ignore future
@@ -5067,6 +5071,9 @@ struct wiphy {
 
 	void (*reg_notifier)(struct wiphy *wiphy,
 			     struct regulatory_request *request);
+
+	void (*beacon_hint_notifier)(struct wiphy *wiphy,
+				     struct ieee80211_channel *chan);
 
 	/* fields below are read-only, assigned by cfg80211 */
 
