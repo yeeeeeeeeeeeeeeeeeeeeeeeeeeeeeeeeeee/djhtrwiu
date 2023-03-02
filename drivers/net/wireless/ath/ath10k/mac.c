@@ -3531,6 +3531,15 @@ static void ath10k_mac_update_channel_list(struct ath10k *ar,
 	}
 }
 
+static void ath10k_mac_beacon_notifier(struct wiphy *wiphy)
+{
+	struct ieee80211_hw *hw = wiphy_to_ieee80211_hw(wiphy);
+	struct ath10k *ar = hw->priv;
+
+	if (ath10k_update_channel_list(ar))
+		ath10k_warn(ar, "failed to update channel list\n");
+}
+
 static void ath10k_reg_notifier(struct wiphy *wiphy,
 				struct regulatory_request *request)
 {
@@ -10233,6 +10242,8 @@ int ath10k_mac_register(struct ath10k *ar)
 		if (ret)
 			goto err_unregister;
 	}
+
+	ar->hw->wiphy->beacon_hint_notifier = ath10k_mac_beacon_notifier;
 
 	return 0;
 
