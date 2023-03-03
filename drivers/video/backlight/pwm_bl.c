@@ -44,9 +44,13 @@ static void pwm_backlight_power_on(struct pwm_bl_data *pb)
 	struct pwm_state state;
 	int err;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	pwm_get_state(pb->pwm, &state);
-	if (pb->enabled)
+	if (pb->enabled) {
+		pr_notice("xinlei: %s enabled", __func__);
 		return;
+	}
 
 	err = regulator_enable(pb->power_supply);
 	if (err < 0)
@@ -111,10 +115,16 @@ static int pwm_backlight_update_status(struct backlight_device *bl)
 	int brightness = backlight_get_brightness(bl);
 	struct pwm_state state;
 
-	if (pb->notify)
+	dump_stack();
+
+	pr_notice("xinlei: %s enter", __func__);
+	if (pb->notify){
+		pr_notice("xinlei: %s notify", __func__);
 		brightness = pb->notify(pb->dev, brightness);
+	}
 
 	if (brightness > 0) {
+		pr_notice("xinlei: %s backlight > 0", __func__);
 		pwm_get_state(pb->pwm, &state);
 		state.duty_cycle = compute_duty_cycle(pb, brightness);
 		pwm_apply_state(pb->pwm, &state);
@@ -123,8 +133,10 @@ static int pwm_backlight_update_status(struct backlight_device *bl)
 		pwm_backlight_power_off(pb);
 	}
 
-	if (pb->notify_after)
+	if (pb->notify_after){
+		pr_notice("xinlei: %s notify_after", __func__);
 		pb->notify_after(pb->dev, brightness);
+	}
 
 	return 0;
 }
@@ -415,14 +427,20 @@ static int pwm_backlight_initial_power_state(const struct pwm_bl_data *pb)
 	 * If the enable GPIO is present, observable (either as input
 	 * or output) and off then the backlight is not currently active.
 	 * */
-	if (pb->enable_gpio && gpiod_get_value_cansleep(pb->enable_gpio) == 0)
+	if (pb->enable_gpio && gpiod_get_value_cansleep(pb->enable_gpio) == 0) {
+		pr_notice("xinlei: %s mid1", __func__);
 		active = false;
+	}
 
-	if (!regulator_is_enabled(pb->power_supply))
+	if (!regulator_is_enabled(pb->power_supply)) {
+		pr_notice("xinlei: %s mid2", __func__);
 		active = false;
+	}
 
-	if (!pwm_is_enabled(pb->pwm))
+	if (!pwm_is_enabled(pb->pwm)) {
+		pr_notice("xinlei: %s mid3", __func__);
 		active = false;
+	}
 
 	/*
 	 * Synchronize the enable_gpio with the observed state of the
@@ -438,8 +456,10 @@ static int pwm_backlight_initial_power_state(const struct pwm_bl_data *pb)
 	 */
 
 	/* Not booted with device tree or no phandle link to the node */
-	if (!node || !node->phandle)
+	if (!node || !node->phandle) {
+		pr_notice("xinlei: %s mid4", __func__);
 		return FB_BLANK_UNBLANK;
+	}
 
 	/*
 	 * If the driver is probed from the device tree and there is a

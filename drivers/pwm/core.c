@@ -92,6 +92,7 @@ static struct pwm_chip *pwmchip_find_by_name(const char *name)
 static int pwm_device_request(struct pwm_device *pwm, const char *label)
 {
 	int err;
+	pr_notice("xinlei: %s enter", __func__);
 
 	if (test_bit(PWMF_REQUESTED, &pwm->flags))
 		return -EBUSY;
@@ -110,7 +111,7 @@ static int pwm_device_request(struct pwm_device *pwm, const char *label)
 	if (pwm->chip->ops->get_state) {
 		pwm->chip->ops->get_state(pwm->chip, pwm, &pwm->state);
 		trace_pwm_get(pwm, &pwm->state);
-
+		pr_notice("xinlei: %s mid1", __func__);
 		if (IS_ENABLED(CONFIG_PWM_DEBUG))
 			pwm->last = pwm->state;
 	}
@@ -420,7 +421,7 @@ struct pwm_device *pwm_request_from_chip(struct pwm_chip *chip,
 {
 	struct pwm_device *pwm;
 	int err;
-
+	pr_notice("xinlei: %s enter", __func__);
 	if (!chip || index >= chip->npwm)
 		return ERR_PTR(-EINVAL);
 
@@ -428,8 +429,10 @@ struct pwm_device *pwm_request_from_chip(struct pwm_chip *chip,
 	pwm = &chip->pwms[index];
 
 	err = pwm_device_request(pwm, label);
-	if (err < 0)
+	if (err < 0) {
+		pr_notice("xinlei: %s error", __func__);
 		pwm = ERR_PTR(err);
+	}
 
 	mutex_unlock(&pwm_lock);
 	return pwm;
@@ -559,6 +562,8 @@ int pwm_apply_state(struct pwm_device *pwm, const struct pwm_state *state)
 	struct pwm_chip *chip;
 	int err;
 
+	pr_notice("xinlei: %s enter", __func__);
+
 	if (!pwm || !state || !state->period ||
 	    state->duty_cycle > state->period)
 		return -EINVAL;
@@ -636,6 +641,7 @@ int pwm_apply_state(struct pwm_device *pwm, const struct pwm_state *state)
 			pwm->state.enabled = state->enabled;
 		}
 	}
+	pr_notice("xinlei: %s exit", __func__);
 
 	return 0;
 }

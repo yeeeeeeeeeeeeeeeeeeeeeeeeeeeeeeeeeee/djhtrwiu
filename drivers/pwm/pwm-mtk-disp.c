@@ -15,12 +15,18 @@
 #include <linux/platform_device.h>
 #include <linux/pwm.h>
 #include <linux/slab.h>
+#include <linux/kernel.h>
+#include <linux/printk.h>
+
+
 
 #define DISP_PWM_EN		0x00
 
 #define PWM_CLKDIV_SHIFT	16
 #define PWM_CLKDIV_MAX		0x3ff
 #define PWM_CLKDIV_MASK		(PWM_CLKDIV_MAX << PWM_CLKDIV_SHIFT)
+
+#define PWM_POLARITY_MASK	(0x1 << 2)
 
 #define PWM_PERIOD_BIT_WIDTH	12
 #define PWM_PERIOD_MASK		((1 << PWM_PERIOD_BIT_WIDTH) - 1)
@@ -73,8 +79,22 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 {
 	struct mtk_disp_pwm *mdp = to_mtk_disp_pwm(chip);
 	u32 clk_div, period, high_width, value;
+	void *topck_gen_clk = ioremap(0x10000090,0x4);
+	void *infracfg_ao = ioremap(0x100010A4,0x4);
 	u64 div, rate;
 	int err;
+
+	pr_notice("xinlei: %s enter", __func__);
+
+	if(state->enabled)
+		pr_notice("xinlei: %s state enabled", __func__);
+	else
+		pr_notice("xinlei: %s state dsiabled", __func__);
+
+	if(mdp->enabled)
+		pr_notice("xinlei: %s mdp enabled", __func__);
+	else
+		pr_notice("xinlei: %s mdp dsiabled", __func__);
 
 	if (state->polarity != PWM_POLARITY_NORMAL)
 		return -EINVAL;
@@ -91,10 +111,14 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 		mdp->enabled = false;
 		return 0;
 	}
-
+/*
+	pr_notice("xinlei:0x10000090 0x%08x ", readl(topck_gen_clk));
+	pr_notice("xinlei:0x100010A4 0x%08x ", readl(infracfg_ao));
+*/
 	if (!mdp->enabled) {
 		err = clk_prepare_enable(mdp->clk_main);
 		if (err < 0) {
+			pr_notice("xinlei: enable clk_main error");
 			dev_err(chip->dev, "Can't enable mdp->clk_main: %pe\n",
 				ERR_PTR(err));
 			return err;
@@ -102,6 +126,7 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 
 		err = clk_prepare_enable(mdp->clk_mm);
 		if (err < 0) {
+			pr_notice("xinlei: enable clk_mm error");
 			dev_err(chip->dev, "Can't enable mdp->clk_mm: %pe\n",
 				ERR_PTR(err));
 			clk_disable_unprepare(mdp->clk_main);
@@ -138,9 +163,16 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 	high_width = mul_u64_u64_div_u64(state->duty_cycle, rate, div);
 	value = period | (high_width << PWM_HIGH_WIDTH_SHIFT);
 
+	pr_notice("xineli: rate = %u state->period = %u state->duty_cycle = %u",
+			rate, state->period, state->duty_cycle);
+	pr_notice("xineli: rate = %u clk_div = %u div = %u period = %u high_width = %u value = %u",
+			rate, clk_div, div, period, high_width, value);
+
 	mtk_disp_pwm_update_bits(mdp, mdp->data->con0,
 				 PWM_CLKDIV_MASK,
 				 clk_div << PWM_CLKDIV_SHIFT);
+	mtk_disp_pwm_update_bits(mdp, mdp->data->con0,
+				 PWM_POLARITY_MASK, 0x0 << 2);
 	mtk_disp_pwm_update_bits(mdp, mdp->data->con1,
 				 PWM_PERIOD_MASK | PWM_HIGH_WIDTH_MASK,
 				 value);
@@ -169,6 +201,22 @@ static int mtk_disp_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
 				 mdp->data->enable_mask);
 	mdp->enabled = true;
 
+	pr_notice("xinlei:0x1100e000 0x%08x ", readl(mdp->base));
+	pr_notice("xinlei:0x1100e004 0x%08x ", readl(mdp->base + 0x4));
+	pr_notice("xinlei:0x1100e008 0x%08x ", readl(mdp->base + 0x8));
+	pr_notice("xinlei:0x1100e00c 0x%08x ", readl(mdp->base + 0xc));
+	pr_notice("xinlei:0x1100e010 0x%08x ", readl(mdp->base + 0x10));
+	pr_notice("xinlei:0x1100e014 0x%08x ", readl(mdp->base + 0x14));
+	pr_notice("xinlei:0x1100e018 0x%08x ", readl(mdp->base + 0x18));
+	pr_notice("xinlei:0x1100e01c 0x%08x ", readl(mdp->base + 0x1c));
+	pr_notice("xinlei:0x1100e080 0x%08x ", readl(mdp->base + 0x80));
+	pr_notice("xinlei:0x1100e028 0x%08x ", readl(mdp->base + 0x28));
+	pr_notice("xinlei:0x1100e02c 0x%08x ", readl(mdp->base + 0x2c));
+	pr_notice("xinlei:0x1100e030 0x%08x ", readl(mdp->base + 0x30));
+	pr_notice("xinlei:0x1100e0c0 0x%08x ", readl(mdp->base + 0xc0));
+	pr_notice("xinlei:0x10000090 0x%08x ", readl(topck_gen_clk));
+	pr_notice("xinlei:0x100010A4 0x%08x ", readl(infracfg_ao));
+
 	return 0;
 }
 
@@ -178,8 +226,10 @@ static void mtk_disp_pwm_get_state(struct pwm_chip *chip,
 {
 	struct mtk_disp_pwm *mdp = to_mtk_disp_pwm(chip);
 	u64 rate, period, high_width;
-	u32 clk_div, con0, con1;
+	u32 clk_div, pwm_en, con0, con1;
 	int err;
+
+	dump_stack();
 
 	err = clk_prepare_enable(mdp->clk_main);
 	if (err < 0) {
@@ -197,7 +247,15 @@ static void mtk_disp_pwm_get_state(struct pwm_chip *chip,
 	rate = clk_get_rate(mdp->clk_main);
 	con0 = readl(mdp->base + mdp->data->con0);
 	con1 = readl(mdp->base + mdp->data->con1);
-	state->enabled = !!(con0 & BIT(0));
+	pwm_en = readl(mdp->base + DISP_PWM_EN);
+	pr_notice("xinlei: con0 = %u, enable_mask = %u, BIT = %u",con0, mdp->data->enable_mask, BIT(0));
+	pr_notice("xinlei: pwm_en = %u",pwm_en);
+	//state->enabled = !!(pwm_en & mdp->data->enable_mask);
+	state->enabled = !!(pwm_en & mdp->data->enable_mask);
+	if(state->enabled)
+		pr_notice("xinlei: %s enabled", __func__);
+	else
+		pr_notice("xinlei: %s dsiabled", __func__);
 	clk_div = FIELD_GET(PWM_CLKDIV_MASK, con0);
 	period = FIELD_GET(PWM_PERIOD_MASK, con1);
 	/*
@@ -211,6 +269,8 @@ static void mtk_disp_pwm_get_state(struct pwm_chip *chip,
 	state->polarity = PWM_POLARITY_NORMAL;
 	clk_disable_unprepare(mdp->clk_mm);
 	clk_disable_unprepare(mdp->clk_main);
+	pr_notice("xineli: rate = %u state->period = %u state->duty_cycle = %u",
+		rate, state->period, state->duty_cycle);
 }
 
 static const struct pwm_ops mtk_disp_pwm_ops = {

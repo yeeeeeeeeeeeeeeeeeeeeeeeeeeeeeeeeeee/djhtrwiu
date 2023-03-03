@@ -192,6 +192,7 @@ static ssize_t bl_power_store(struct device *dev, struct device_attribute *attr,
 	int rc;
 	struct backlight_device *bd = to_backlight_device(dev);
 	unsigned long power, old_power;
+	pr_notice("xinlei: %s enter", __func__);
 
 	rc = kstrtoul(buf, 0, &power);
 	if (rc)
@@ -205,8 +206,11 @@ static ssize_t bl_power_store(struct device *dev, struct device_attribute *attr,
 			old_power = bd->props.power;
 			bd->props.power = power;
 			rc = backlight_update_status(bd);
-			if (rc)
+			pr_notice("xinlei: %s rc = %d", __func__, rc);
+			if (rc) {
+				pr_notice("xinlei: %s mid2", __func__);
 				bd->props.power = old_power;
+			}
 			else
 				rc = count;
 		} else {
