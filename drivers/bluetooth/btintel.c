@@ -459,7 +459,10 @@ static int btintel_version_info_tlv(struct hci_dev *hdev,
 	case 0x17:	/* TyP */
 	case 0x18:	/* Slr */
 	case 0x19:	/* Slr-F */
+<<<<<<< HEAD   (596469 FROMGIT: arm64: dts: qcom: sc7180-lite: Fix SDRAM freq for m)
 	case 0x1b:      /* Mgr */
+=======
+>>>>>>> CHANGE (c3cfe4 CHROMIUM: Bluetooth: btintel: Add support for GalePeak contr)
 	case 0x1c:      /* GaP */
 		break;
 	default:
@@ -2659,7 +2662,10 @@ static int btintel_setup_combined(struct hci_dev *hdev)
 	case 0x17:
 	case 0x18:
 	case 0x19:
+<<<<<<< HEAD   (596469 FROMGIT: arm64: dts: qcom: sc7180-lite: Fix SDRAM freq for m)
 	case 0x1b:
+=======
+>>>>>>> CHANGE (c3cfe4 CHROMIUM: Bluetooth: btintel: Add support for GalePeak contr)
 	case 0x1c:
 		/* Display version information of TLV type */
 		btintel_version_info_tlv(hdev, &ver_tlv);
