@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe94780_2becc167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-03-03T15:23:11Z",
+      "side": 1,
+      "message": "looks like some transient error cherry picking the source. just restart CQ.",
+      "revId": "7ea0ed1353a43c2b2f6bdc51e7808d2fa001a797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
