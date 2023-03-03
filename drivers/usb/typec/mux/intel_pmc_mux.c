@@ -253,6 +253,7 @@ pmc_usb_mux_dp(struct pmc_usb_port *port, struct typec_mux_state *state)
 {
 	struct typec_displayport_data *data = state->data;
 	struct altmode_req req = { };
+	u8 cable_speed;
 	int ret;
 
 	if (IOM_PORT_ACTIVITY_IS(port->iom_status, DP) ||
@@ -274,6 +275,27 @@ pmc_usb_mux_dp(struct pmc_usb_port *port, struct typec_mux_state *state)
 
 	req.mode_data |= (state->mode - TYPEC_STATE_MODAL) <<
 			 PMC_USB_ALTMODE_DP_MODE_SHIFT;
+
+	if (data->conf & DP_CONF_DPAM_VERSION) {
+		switch ((data->conf & DP_CONF_CABLE_TYPE_MASK) >>
+			 DP_CONF_CABLE_TYPE_SHIFT) {
+		case DP_CONF_CABLE_TYPE_PASSIVE:
+			break;
+		case DP_CONF_CABLE_TYPE_OPTICAL:
+			req.mode_data |= PMC_USB_ALTMODE_CABLE_TYPE;
+			fallthrough;
+		case DP_CONF_CABLE_TYPE_RE_TIMER:
+			req.mode_data |= PMC_USB_ALTMODE_RETIMER_CABLE;
+			fallthrough;
+		default:
+			req.mode_data |= PMC_USB_ALTMODE_ACTIVE_CABLE;
+			break;
+		}
+
+		cable_speed = (data->conf & DP_CONF_SIGNALLING_MASK) >>
+			       DP_CONF_SIGNALLING_SHIFT;
+		req.mode_data |= PMC_USB_ALTMODE_CABLE_SPD(cable_speed);
+	}
 
 	ret = pmc_usb_command(port, (void *)&req, sizeof(req));
 	if (ret)
