@@ -38,6 +38,10 @@
 #include <linux/shmem_fs.h>
 #include <uapi/linux/mount.h>
 
+#ifdef CONFIG_SECURITY_CHROMIUMOS_NO_MKNOD_HIBERIMAGE
+#include <linux/device-mapper.h>
+#endif
+
 #include "inode_mark.h"
 #include "utils.h"
 
@@ -243,12 +247,66 @@ static int chromiumos_locked_down(enum lockdown_reason what)
 	return 0;
 }
 
+#ifdef CONFIG_SECURITY_CHROMIUMOS_NO_MKNOD_HIBERIMAGE
+static int chromiumos_security_dm_mknod(struct dentry *dentry, umode_t mode, dev_t dev)
+{
+	int ret = 0;
+	struct mapped_device *md = NULL;
+	char dm_name[DM_NAME_LEN];
+	if (!S_ISBLK(mode))
+		return 0;
+
+	md = dm_get_md(dev);
+	if (likely(!md))
+		return 0;
+
+	if (!dm_copy_name_and_uuid(md, dm_name, NULL)) {
+		if (strcmp(dm_name, "hiberimage") == 0 ||
+			strcmp(dm_name, "hiberintegrity") == 0 ||
+			strcmp(dm_name, "hiberimage_integrity") == 0)
+			ret = -EPERM;
+	}
+
+	dm_put(md);
+	return ret;
+
+}
+#endif
+
+static int chromiumos_security_path_mknod(const struct path *const dir,
+			   struct dentry *const dentry, const umode_t mode,
+			   const unsigned int dev)
+{
+	int ret = 0;
+#ifdef CONFIG_SECURITY_CHROMIUMOS_NO_MKNOD_HIBERIMAGE
+	ret = chromiumos_security_dm_mknod(dentry, mode, new_decode_dev(dev));
+	if (!ret)
+		return ret;
+#endif
+	return ret;
+}
+
+static int chromiumos_security_inode_mknod(struct inode *dir, struct dentry *dentry,
+		umode_t mode, dev_t dev)
+{
+	int ret = 0;
+#ifdef CONFIG_SECURITY_CHROMIUMOS_NO_MKNOD_HIBERIMAGE
+	ret = chromiumos_security_dm_mknod(dentry, mode, dev);
+	if (!ret)
+		return ret;
+#endif
+	return ret;
+}
+
+
 static struct security_hook_list chromiumos_security_hooks[] = {
 	LSM_HOOK_INIT(sb_mount, chromiumos_security_sb_mount),
 	LSM_HOOK_INIT(inode_follow_link, chromiumos_security_inode_follow_link),
 	LSM_HOOK_INIT(file_open, chromiumos_security_file_open),
 	LSM_HOOK_INIT(bprm_creds_for_exec, chromiumos_bprm_creds_for_exec),
 	LSM_HOOK_INIT(locked_down, chromiumos_locked_down),
+	LSM_HOOK_INIT(path_mknod, chromiumos_security_path_mknod),
+	LSM_HOOK_INIT(inode_mknod, chromiumos_security_inode_mknod),
 };
 
 static int __init chromiumos_security_init(void)

@@ -18,6 +18,14 @@ config SECURITY_CHROMIUMOS_NO_SYMLINK_MOUNT
 	  When enabled mount() syscall will return ELOOP whenever target path
 	  contains any symlinks.
 
+config SECURITY_CHROMIUMOS_NO_MKNOD_HIBERIMAGE
+	bool "Chromium OS Security: do not allow mknod of dm hiberimage device"
+	depends on SECURITY_CHROMIUMOS
+	default y
+	help
+	  When enabled mknod of a device mapper hiberimage device will
+	  denied.
+
 config SECURITY_CHROMIUMOS_NO_UNPRIVILEGED_UNSAFE_MOUNTS
 	bool "Chromium OS Security: prohibit unsafe mounts in unprivileged user namespaces"
 	depends on SECURITY_CHROMIUMOS
