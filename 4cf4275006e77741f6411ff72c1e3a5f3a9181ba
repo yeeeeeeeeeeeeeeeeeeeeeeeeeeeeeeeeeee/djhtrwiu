@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1284ddf_255222ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2023-03-08T15:33:56Z",
+      "side": 1,
+      "message": "What\u0027s the justification for this being included before it\u0027s accepted upstream?  In general, we should wait for patches to be accepted upstream before incorporating them into ChromeOS.\n\nAdditionally, this seems like it would have ramifications regarding power consumption.  Is there information regarding how this change affects power consumption of the part on existing units?",
+      "revId": "4cf4275006e77741f6411ff72c1e3a5f3a9181ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
