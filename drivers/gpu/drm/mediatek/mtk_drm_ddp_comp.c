@@ -407,6 +407,7 @@ static const struct mtk_ddp_comp_funcs ddp_ovl_adaptor = {
 	.unregister_vblank_cb = mtk_ovl_adaptor_unregister_vblank_cb,
 	.enable_vblank = mtk_ovl_adaptor_enable_vblank,
 	.disable_vblank = mtk_ovl_adaptor_disable_vblank,
+	.supported_rotations = mtk_ovl_adaptor_supported_rotations,
 	.dma_dev_get = mtk_ovl_adaptor_dma_dev_get,
 	.connect = mtk_ovl_adaptor_connect,
 	.disconnect = mtk_ovl_adaptor_disconnect,

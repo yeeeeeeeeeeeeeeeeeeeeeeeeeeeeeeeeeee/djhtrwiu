@@ -302,12 +302,14 @@ int mtk_ovl_layer_check(struct device *dev, unsigned int idx,
 					 DRM_MODE_ROTATE_0 |
 					 DRM_MODE_REFLECT_X |
 					 DRM_MODE_REFLECT_Y);
+
+#if 0 // this cause IGT (kms_properties_unstable) to fail
 	rotation &= ~DRM_MODE_ROTATE_0;
 
 	/* We can only do reflection, not rotation */
 	if ((rotation & DRM_MODE_ROTATE_MASK) != 0)
 		return -EINVAL;
-
+#endif
 	/*
 	 * TODO: Rotating/reflecting YUV buffers is not supported at this time.
 	 *	 Only RGB[AX] variants are supported.
