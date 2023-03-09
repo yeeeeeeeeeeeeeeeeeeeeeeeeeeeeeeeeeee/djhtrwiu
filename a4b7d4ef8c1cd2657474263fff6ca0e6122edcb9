@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2c3875_0241db45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1532847
+      },
+      "writtenOn": "2023-03-09T06:28:32Z",
+      "side": 1,
+      "message": "it\u0027s in the chain. Abandoning.",
+      "revId": "a4b7d4ef8c1cd2657474263fff6ca0e6122edcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
