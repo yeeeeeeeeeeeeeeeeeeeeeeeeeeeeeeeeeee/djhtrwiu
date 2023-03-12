@@ -891,6 +891,11 @@ void iwl_mvm_rx_session_protect_notif(struct iwl_mvm *mvm,
 				iwl_dbg_tlv_time_point(&mvm->fwrt,
 						       IWL_FW_INI_TIME_POINT_USER_TRIGGER,
 						       NULL);
+			} else {
+				static char *prop[] = {"EVENT=cannot_assoc", NULL};
+
+				kobject_uevent_env(&mvm->hw->wiphy->dev.kobj, KOBJ_CHANGE, prop);
+				session_prot_fail_dump_num = 3;
 			}
 #endif
 		}
