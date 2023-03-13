@@ -33,6 +33,24 @@
       "message": "This is now UPSTREAM right?",
       "revId": "82b30ad5b4c897e9ef2ffc2f97b797c9b67697f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fc798c_48246d5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463882
+      },
+      "writtenOn": "2023-03-13T05:56:21Z",
+      "side": 1,
+      "message": "It existed for a while on v6.1 but it was reverted on v6.2.\nPlease see the\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003dff209ecc376a2ea8dd106a1f594427a5d94b7dd3 .\n\nNotice, the patch has been merged on chromeos-5.15.\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4014654/4",
+      "parentUuid": "1ed49092_b05f9bb3",
+      "revId": "82b30ad5b4c897e9ef2ffc2f97b797c9b67697f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
