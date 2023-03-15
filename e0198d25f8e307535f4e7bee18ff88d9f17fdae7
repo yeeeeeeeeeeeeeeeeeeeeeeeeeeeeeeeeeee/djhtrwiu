@@ -16,6 +16,23 @@
       "message": "Looks good to me ;-)",
       "revId": "e0198d25f8e307535f4e7bee18ff88d9f17fdae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ff6d7f_314b2447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150560
+      },
+      "writtenOn": "2023-03-15T18:39:25Z",
+      "side": 1,
+      "message": "Lets unabandon it.\nI am about to try something stupid again which will involve importing i915/virtio-gpu buffers into amdgpu/radenon_si again.",
+      "revId": "e0198d25f8e307535f4e7bee18ff88d9f17fdae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
