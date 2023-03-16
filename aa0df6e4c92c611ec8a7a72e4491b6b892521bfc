@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f83ea7_ff85410c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-03-16T16:20:54Z",
+      "side": 1,
+      "message": "This cherry-pick applies cleanly, but (https://crrev.com/c/4170954) changed enough that the diff of diffs is off, resulting in seanbot detecting a backport.\n\nVerified the difference between:\n```\ngit diff a8a4f0467d706fc22d286dfa973946e5944b793c aa0df6e4c92c -- drivers/gpu/drm/i915/gt/intel_gt_sysfs_pm.c\n```\naligns with\n```\ngit show --oneline 78d0b4552c37c52139816ce967aedd981fb79a30 -- drivers/gpu/drm/i915/gt/intel_gt_sysfs_pm.c\n```",
+      "revId": "aa0df6e4c92c611ec8a7a72e4491b6b892521bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
