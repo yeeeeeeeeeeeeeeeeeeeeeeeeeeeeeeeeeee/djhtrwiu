@@ -1,7 +1,6 @@
 config VIDEO_MTK_AIE
 	tristate "Mediatek AI engine function"
 	select V4L2_MEM2MEM_DEV
-	depends on VIDEOBUF2_DMA_CONTIG
 	help
 		Support the AI engine (AIE) feature
 
