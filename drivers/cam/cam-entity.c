@@ -19,15 +19,13 @@
 
 #include <trace/events/cam.h>
 
-static int root_entity_read(struct cam_obj_entity *entity,
-			    struct cam_read_instruction *rw)
+static int root_entity_read(struct cam_read_instruction *rw)
 {
 	WARN_ON(1);
 	return -EINVAL;
 }
 
-static int root_entity_write(struct cam_obj_entity *entity,
-			     struct cam_write_instruction *rw)
+static int root_entity_write(struct cam_write_instruction *rw)
 {
 	WARN_ON(1);
 	return -EINVAL;

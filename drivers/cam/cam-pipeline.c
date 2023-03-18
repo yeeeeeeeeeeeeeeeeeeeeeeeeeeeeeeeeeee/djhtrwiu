@@ -688,7 +688,7 @@ static int cam_read_instruction(struct cam_pipeline *pipeline,
 		insn->dbuf = (u64)buffer;
 	}
 
-	ret = entity->ops->read(entity, insn);
+	ret = entity->ops->read(insn);
 
 	if (buffer)
 		cam_buffer_put(buffer);
@@ -710,7 +710,7 @@ static int cam_write_instruction(struct cam_pipeline *pipeline,
 		insn->dbuf = (u64)buffer;
 	}
 
-	ret = entity->ops->write(entity, insn);
+	ret = entity->ops->write(insn);
 
 	if (buffer)
 		cam_buffer_put(buffer);

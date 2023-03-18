@@ -24,13 +24,13 @@ struct cam_entity_ops {
 	 *
 	 * Return: 0 on success, or negative error code on failure
 	 */
-	int (*read)(struct cam_obj_entity *, struct cam_read_instruction *);
+	int (*read)(struct cam_read_instruction *);
 	/**
 	 * write(): the register write callback
 	 *
 	 * Return: 0 on success, or negative error code on failure
 	 */
-	int (*write)(struct cam_obj_entity *, struct cam_write_instruction *);
+	int (*write)(struct cam_write_instruction *);
 	/**
 	 * device(): pointer to device that this entity is attached to
 	 *

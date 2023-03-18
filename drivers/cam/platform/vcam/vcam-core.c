@@ -58,8 +58,7 @@ static struct device *entity_device(struct cam_obj_entity *entity)
 	return vcam->dev;
 }
 
-static int entity_read(struct cam_obj_entity *entity,
-		       struct cam_read_instruction *rw)
+static int entity_read(struct cam_read_instruction *rw)
 {
 	char dummy_buffer[32] = {};
 	u64 len;
@@ -81,8 +80,7 @@ static int entity_read(struct cam_obj_entity *entity,
 	return 0;
 }
 
-static int entity_write(struct cam_obj_entity *entity,
-			struct cam_write_instruction *rw)
+static int entity_write(struct cam_write_instruction *rw)
 {
 	char dummy_buffer[32] = {};
 
@@ -108,8 +106,7 @@ static struct cam_entity_ops entity_ops = {
 	.device		= entity_device,
 };
 
-static int dma_importer_read(struct cam_obj_entity *entity,
-			     struct cam_read_instruction *rw)
+static int dma_importer_read(struct cam_read_instruction *rw)
 {
 	struct cam_obj_buffer *buffer = (struct cam_obj_buffer *)rw->dbuf;
 
@@ -120,8 +117,7 @@ static int dma_importer_read(struct cam_obj_entity *entity,
 	return 0;
 }
 
-static int dma_importer_write(struct cam_obj_entity *entity,
-			      struct cam_write_instruction *rw)
+static int dma_importer_write(struct cam_write_instruction *rw)
 {
 	struct cam_obj_buffer *buffer = (struct cam_obj_buffer *)rw->dbuf;
 
