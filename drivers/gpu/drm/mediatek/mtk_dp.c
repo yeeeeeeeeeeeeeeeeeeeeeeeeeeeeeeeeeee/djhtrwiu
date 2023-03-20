@@ -33,6 +33,7 @@
 #include <sound/hdmi-codec.h>
 #include <video/videomode.h>
 
+#include "mtk_dp_autotest.h"
 #include "mtk_dp_reg.h"
 
 #define MTK_DP_SIP_CONTROL_AARCH32	MTK_SIP_SMC_CMD(0x523)
@@ -134,6 +135,7 @@ struct mtk_dp {
 	struct device *codec_dev;
 	/* protect the plugged_cb as it's used in both bridge ops and audio */
 	struct mutex update_plugged_status_lock;
+	struct dp_cts_auto_req cts_req;
 };
 
 struct mtk_dp_data {
@@ -484,6 +486,11 @@ static struct regmap_config mtk_dp_regmap_config = {
 	.max_register = SEC_OFFSET + 0x90,
 	.name = "mtk-dp-registers",
 };
+
+static bool mtk_dp_is_edp(struct mtk_dp *mtk_dp)
+{
+	return mtk_dp->next_bridge != NULL;
+}
 
 static struct mtk_dp *mtk_dp_from_bridge(struct drm_bridge *b)
 {
@@ -2037,6 +2044,7 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 	unsigned long flags;
 	u32 status;
 
+	pr_notice("xinlei: %s enter", __func__);
 	if (mtk_dp->need_debounce && mtk_dp->train_info.cable_plugged_in)
 		msleep(100);
 
@@ -2060,8 +2068,12 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 		}
 	}
 
-	if (status & MTK_DP_THREAD_HPD_EVENT)
+	if (status & MTK_DP_THREAD_HPD_EVENT) {
 		dev_dbg(mtk_dp->dev, "Receive IRQ from sink devices\n");
+		pr_notice("xinlei: Receive IRQ from sink devices");
+		status &= ~MTK_DP_HPD_INTERRUPT;
+		mtk_dp_checksinkesi(&mtk_dp->cts_req);
+	}
 
 	return IRQ_HANDLED;
 }
@@ -2874,6 +2886,10 @@ static int mtk_dp_probe(struct platform_device *pdev)
 		if (ret)
 			return dev_err_probe(dev, ret, "Failed to add bridge\n");
 	}
+
+	mtk_dp->cts_req.aux = &mtk_dp->aux;
+	mtk_dp->cts_req.regs = mtk_dp->regs;
+	mtk_dp->cts_req.is_edp = mtk_dp_is_edp(mtk_dp);
 
 	pm_runtime_enable(dev);
 	pm_runtime_get_sync(dev);
