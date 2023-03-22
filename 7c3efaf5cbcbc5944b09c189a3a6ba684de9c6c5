@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5dc88f80_c005e368",
+        "filename": "drivers/cam/cam-pipeline.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-03-22T04:27:07Z",
+      "side": 1,
+      "message": "Not sure how to report those errors. This is executed in deferred context, we have cam_completion where we can, in theory, keep error code, but what if a number of OP instructions hit various errors.",
+      "parentUuid": "e3909920_49c28d00",
+      "revId": "7c3efaf5cbcbc5944b09c189a3a6ba684de9c6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f45b6fe_df967912",
         "filename": "include/uapi/linux/cam.h",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-22T03:52:44Z",
       "side": 1,
       "message": "s/intsance/instance/\ns/DMABUF/INSTANCE/\n?",
+      "revId": "7c3efaf5cbcbc5944b09c189a3a6ba684de9c6c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f90ac83_0770f1a2",
+        "filename": "include/uapi/linux/cam.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-03-22T04:27:07Z",
+      "side": 1,
+      "message": "Oh, yeah",
+      "parentUuid": "4f45b6fe_df967912",
       "revId": "7c3efaf5cbcbc5944b09c189a3a6ba684de9c6c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
