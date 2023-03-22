@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e531fead_7fadbfc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-03-22T15:29:06Z",
+      "side": 1,
+      "message": "The i915 LLC patches in the deleted file need to be applied manually. I submitted CLs.",
+      "revId": "7b7cb1d7094d192e42a2dfc5ffee46930a553868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
