@@ -95,6 +95,7 @@ struct ipu_ipc_buttress_bulk_msg {
 
 int ipu_buttress_ipc_reset(struct ipu_device *isp,
 			   struct ipu_buttress_ipc *ipc);
+void ipu_buttress_alloc_temp_region(struct ipu_bus_device *sys);
 int ipu_buttress_map_fw_image(struct ipu_bus_device *sys,
 			      const struct firmware *fw, struct sg_table *sgt);
 int ipu_buttress_unmap_fw_image(struct ipu_bus_device *sys,

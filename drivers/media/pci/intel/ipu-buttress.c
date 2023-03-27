@@ -720,6 +720,27 @@ int ipu_buttress_reset_authentication(struct ipu_device *isp)
 	return ret;
 }
 
+#define TEMP_BUF_SIZE (512 * 1024)
+void ipu_buttress_alloc_temp_region(struct ipu_bus_device *sys)
+{
+	struct ipu_device *isp = sys->isp;
+	dma_addr_t dma;
+	void *temp;
+
+	temp = dma_alloc_attrs(&sys->dev, TEMP_BUF_SIZE, &dma,
+			       GFP_KERNEL | __GFP_ZERO, 0);
+	if (!temp) {
+		dev_err(&sys->dev, "failed to allocate dma buf\n");
+		return;
+	}
+
+	dev_info(&sys->dev, "temp DMA buf allocated at 0x%llu %pad\n",
+		 virt_to_phys(temp), &dma);
+
+	writel(lower_32_bits(dma), isp->base + IPU_BUTTRESS_REG_FPGA_SUPPORT_1);
+}
+EXPORT_SYMBOL_GPL(ipu_buttress_alloc_temp_region);
+
 int ipu_buttress_map_fw_image(struct ipu_bus_device *sys,
 			      const struct firmware *fw, struct sg_table *sgt)
 {

@@ -553,6 +553,7 @@ static int ipu_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
 		goto out_ipu_bus_del_devices;
 	}
 
+	ipu_buttress_alloc_temp_region(isp->psys);
 	isp->pkg_dir = ipu_cpd_create_pkg_dir(isp->psys,
 					      isp->cpd_fw->data,
 					      sg_dma_address(isp->fw_sgt.sgl),
