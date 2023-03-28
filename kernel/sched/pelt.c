@@ -384,6 +384,21 @@ int update_dl_rq_load_avg(u64 now, struct rq *rq, int running)
 	return 0;
 }
 
+int update_high_rq_load_avg(u64 now, struct rq *rq, int running)
+{
+	if (___update_load_sum(now, &rq->avg_high,
+				running,
+				running,
+				running)) {
+
+		___update_load_avg(&rq->avg_high, 1);
+		trace_pelt_high_tp(rq);
+		return 1;
+	}
+
+	return 0;
+}
+
 #ifdef CONFIG_SCHED_THERMAL_PRESSURE
 /*
  * thermal:

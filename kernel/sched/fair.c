@@ -8796,6 +8796,9 @@ static inline bool others_have_blocked(struct rq *rq)
 	if (READ_ONCE(rq->avg_dl.util_avg))
 		return true;
 
+	if (READ_ONCE(rq->avg_high.util_avg))
+		return true;
+
 	if (thermal_load_avg(rq))
 		return true;
 
@@ -9060,6 +9063,7 @@ static unsigned long scale_rt_capacity(int cpu)
 	 */
 	used = READ_ONCE(rq->avg_rt.util_avg);
 	used += READ_ONCE(rq->avg_dl.util_avg);
+	used += READ_ONCE(rq->avg_high.util_avg);
 	used += thermal_load_avg(rq);
 
 	if (unlikely(used >= max))

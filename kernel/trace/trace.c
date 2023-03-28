@@ -1834,7 +1834,7 @@ __update_max_tr(struct trace_array *tr, struct task_struct *tsk, int cpu)
 	else
 		max_data->uid = task_uid(tsk);
 
-	max_data->nice = tsk->static_prio - 20 - MAX_RT_PRIO;
+	max_data->nice = tsk->static_prio - 20 - NICE_PRIO_START;
 	max_data->policy = tsk->policy;
 	max_data->rt_priority = tsk->rt_priority;
 

@@ -162,7 +162,7 @@ extern int sched_rr_timeslice;
  * scale_load() and scale_load_down(w) to convert between them. The
  * following must be true:
  *
- *  scale_load(sched_prio_to_weight[NICE_TO_PRIO(0)-MAX_RT_PRIO]) == NICE_0_LOAD
+ *  scale_load(sched_prio_to_weight[NICE_TO_PRIO(0)-NICE_PRIO_START]) == NICE_0_LOAD
  *
  */
 #define NICE_0_LOAD		(1L << NICE_0_LOAD_SHIFT)
@@ -183,9 +183,15 @@ static inline int idle_policy(int policy)
 {
 	return policy == SCHED_IDLE;
 }
+
 static inline int fair_policy(int policy)
 {
 	return policy == SCHED_NORMAL || policy == SCHED_BATCH;
+}
+
+static inline int high_policy(int policy)
+{
+	return policy == SCHED_HIGH;
 }
 
 static inline int rt_policy(int policy)
@@ -197,15 +203,22 @@ static inline int dl_policy(int policy)
 {
 	return policy == SCHED_DEADLINE;
 }
+
 static inline bool valid_policy(int policy)
 {
 	return idle_policy(policy) || fair_policy(policy) ||
-		rt_policy(policy) || dl_policy(policy);
+		high_policy(policy) || rt_policy(policy) ||
+		dl_policy(policy);
 }
 
 static inline int task_has_idle_policy(struct task_struct *p)
 {
 	return idle_policy(p->policy);
+}
+
+static inline int task_has_high_policy(struct task_struct *p)
+{
+	return high_policy(p->policy);
 }
 
 static inline int task_has_rt_policy(struct task_struct *p)
@@ -490,6 +503,7 @@ extern void sched_move_task(struct task_struct *tsk);
 extern int sched_group_set_shares(struct task_group *tg, unsigned long shares);
 
 extern int sched_group_set_idle(struct task_group *tg, long idle);
+extern void init_high_entry(struct cfs_rq *cfs_rq);
 
 #ifdef CONFIG_SMP
 extern void set_task_rq_fair(struct sched_entity *se,
@@ -994,6 +1008,7 @@ struct rq {
 #endif
 
 	struct cfs_rq		cfs;
+	struct cfs_rq		high;
 	struct rt_rq		rt;
 	struct dl_rq		dl;
 
@@ -1065,9 +1080,11 @@ struct rq {
 	int			online;
 
 	struct list_head cfs_tasks;
+	struct list_head high_tasks;
 
 	struct sched_avg	avg_rt;
 	struct sched_avg	avg_dl;
+	struct sched_avg	avg_high;
 #ifdef CONFIG_HAVE_SCHED_AVG_IRQ
 	struct sched_avg	avg_irq;
 #endif
@@ -1460,6 +1477,19 @@ static inline struct cfs_rq *group_cfs_rq(struct sched_entity *grp)
 	return NULL;
 }
 #endif
+
+static inline struct cfs_rq *task_high_rq(const struct task_struct *p)
+{
+	return &task_rq(p)->high;
+}
+
+static inline struct cfs_rq *high_rq_of(const struct sched_entity *se)
+{
+	const struct task_struct *p = container_of(se, struct task_struct, se);
+	struct rq *rq = task_rq(p);
+
+	return &rq->high;
+}
 
 extern void update_rq_clock(struct rq *rq);
 
@@ -2271,6 +2301,7 @@ extern struct sched_class __sched_class_lowest[];
 extern const struct sched_class stop_sched_class;
 extern const struct sched_class dl_sched_class;
 extern const struct sched_class rt_sched_class;
+extern const struct sched_class high_sched_class;
 extern const struct sched_class fair_sched_class;
 extern const struct sched_class idle_sched_class;
 
@@ -2287,6 +2318,11 @@ static inline bool sched_dl_runnable(struct rq *rq)
 static inline bool sched_rt_runnable(struct rq *rq)
 {
 	return rq->rt.rt_queued > 0;
+}
+
+static inline bool sched_high_runnable(struct rq *rq)
+{
+	return rq->high.nr_running > 0;
 }
 
 static inline bool sched_fair_runnable(struct rq *rq)

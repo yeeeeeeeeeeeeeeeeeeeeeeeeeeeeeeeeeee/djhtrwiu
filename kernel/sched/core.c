@@ -164,9 +164,12 @@ static inline int __task_prio(const struct task_struct *p)
 		return p->prio; /* [-1, 99] */
 
 	if (p->sched_class == &idle_sched_class)
-		return MAX_RT_PRIO + NICE_WIDTH; /* 140 */
+		return NICE_PRIO_START + NICE_WIDTH; /* 10 */
 
-	return MAX_RT_PRIO + MAX_NICE; /* 120, squash fair */
+	if (p->sched_class == &high_sched_class)
+		return MAX_RT_PRIO + MAX_NICE;
+
+	return NICE_PRIO_START + MAX_NICE; /* 120, squash fair */
 }
 
 /*
@@ -192,7 +195,8 @@ static inline bool prio_less(const struct task_struct *a,
 	if (pa == -1) /* dl_prio() doesn't work because of stop_class above */
 		return !dl_time_before(a->dl.deadline, b->dl.deadline);
 
-	if (pa == MAX_RT_PRIO + MAX_NICE)	/* fair */
+	if (pa == NICE_PRIO_START + MAX_NICE ||
+	    pa == MAX_RT_PRIO + MAX_NICE)	/* high */
 		return cfs_prio_less(a, b, in_fi);
 
 	return false;
@@ -1269,7 +1273,7 @@ int tg_nop(struct task_group *tg, void *data)
 
 static void set_load_weight(struct task_struct *p, bool update_load)
 {
-	int prio = p->static_prio - MAX_RT_PRIO;
+	int prio = p->static_prio - NICE_PRIO_START;
 	struct load_weight *load = &p->se.load;
 
 	/*
@@ -1285,7 +1289,9 @@ static void set_load_weight(struct task_struct *p, bool update_load)
 	 * SCHED_OTHER tasks have to update their load when changing their
 	 * weight
 	 */
-	if (update_load && p->sched_class == &fair_sched_class) {
+	if (update_load &&
+	    (p->sched_class == &fair_sched_class ||
+	     p->sched_class == &high_sched_class)) {
 		reweight_task(p, prio);
 	} else {
 		load->weight = scale_load(sched_prio_to_weight[prio]);
@@ -2112,8 +2118,11 @@ static inline int __normal_prio(int policy, int rt_prio, int nice)
 		prio = MAX_DL_PRIO - 1;
 	else if (rt_policy(policy))
 		prio = MAX_RT_PRIO - 1 - rt_prio;
-	else
+	else {
 		prio = NICE_TO_PRIO(nice);
+		if (high_policy(policy))
+			prio -= NICE_WIDTH;
+	}
 
 	return prio;
 }
@@ -3168,7 +3177,8 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
 	 * time relying on p->on_rq.
 	 */
 	WARN_ON_ONCE(state == TASK_RUNNING &&
-		     p->sched_class == &fair_sched_class &&
+		     (p->sched_class == &fair_sched_class ||
+		      p->sched_class == &high_sched_class) &&
 		     (p->on_rq && !task_on_rq_migrating(p)));
 
 #ifdef CONFIG_LOCKDEP
@@ -4710,6 +4720,8 @@ int sched_fork(unsigned long clone_flags, struct task_struct *p)
 		return -EAGAIN;
 	else if (rt_prio(p->prio))
 		p->sched_class = &rt_sched_class;
+	else if (high_prio(p->prio))
+		p->sched_class = &high_sched_class;
 	else
 		p->sched_class = &fair_sched_class;
 
@@ -6968,6 +6980,8 @@ static void __setscheduler_prio(struct task_struct *p, int prio)
 		p->sched_class = &dl_sched_class;
 	else if (rt_prio(prio))
 		p->sched_class = &rt_sched_class;
+	else if (high_prio(prio))
+		p->sched_class = &high_sched_class;
 	else
 		p->sched_class = &fair_sched_class;
 
@@ -7255,6 +7269,8 @@ SYSCALL_DEFINE1(nice, int, increment)
  */
 int task_prio(const struct task_struct *p)
 {
+	if (p->prio > NICE_PRIO_START)
+		return p->prio - NICE_PRIO_START;
 	return p->prio - MAX_RT_PRIO;
 }
 
@@ -7498,6 +7514,16 @@ static int user_check_sched_setscheduler(struct task_struct *p,
 			goto req_priv;
 	}
 
+	if (high_policy(policy)) {
+
+		if (fair_policy(p->policy))
+			goto req_priv;
+
+		if (attr->sched_nice < task_nice(p) &&
+		    !is_nice_reduction(p, attr->sched_nice))
+			goto req_priv;
+	}
+
 	if (rt_policy(policy)) {
 		unsigned long rlim_rtprio = task_rlimit(p, RLIMIT_RTPRIO);
 
@@ -7634,6 +7660,8 @@ recheck:
 	 */
 	if (unlikely(policy == p->policy)) {
 		if (fair_policy(policy) && attr->sched_nice != task_nice(p))
+			goto change;
+		if (high_policy(policy) && attr->sched_nice != task_nice(p))
 			goto change;
 		if (rt_policy(policy) && attr->sched_priority != p->rt_priority)
 			goto change;
@@ -9799,7 +9827,8 @@ void __init sched_init(void)
 
 	/* Make sure the linker didn't screw up */
 	BUG_ON(&idle_sched_class != &fair_sched_class + 1 ||
-	       &fair_sched_class != &rt_sched_class + 1 ||
+	       &fair_sched_class != &high_sched_class + 1 ||
+	       &high_sched_class != &rt_sched_class + 1 ||
 	       &rt_sched_class   != &dl_sched_class + 1);
 #ifdef CONFIG_SMP
 	BUG_ON(&dl_sched_class != &stop_sched_class + 1);
@@ -9865,6 +9894,7 @@ void __init sched_init(void)
 		rq->calc_load_active = 0;
 		rq->calc_load_update = jiffies + LOAD_FREQ;
 		init_cfs_rq(&rq->cfs);
+		init_cfs_rq(&rq->high);
 		init_rt_rq(&rq->rt);
 		init_dl_rq(&rq->dl);
 #ifdef CONFIG_FAIR_GROUP_SCHED
@@ -9913,6 +9943,7 @@ void __init sched_init(void)
 		rq->max_idle_balance_cost = sysctl_sched_migration_cost;
 
 		INIT_LIST_HEAD(&rq->cfs_tasks);
+		INIT_LIST_HEAD(&rq->high_tasks);
 
 		rq_attach_root(rq, &def_root_domain);
 #ifdef CONFIG_NO_HZ_COMMON
@@ -11209,7 +11240,7 @@ static s64 cpu_weight_nice_read_s64(struct cgroup_subsys_state *css,
 		last_delta = delta;
 	}
 
-	return PRIO_TO_NICE(prio - 1 + MAX_RT_PRIO);
+	return PRIO_TO_NICE(prio - 1 + NICE_PRIO_START);
 }
 
 static int cpu_weight_nice_write_s64(struct cgroup_subsys_state *css,
@@ -11221,7 +11252,7 @@ static int cpu_weight_nice_write_s64(struct cgroup_subsys_state *css,
 	if (nice < MIN_NICE || nice > MAX_NICE)
 		return -ERANGE;
 
-	idx = NICE_TO_PRIO(nice) - MAX_RT_PRIO;
+	idx = NICE_TO_PRIO(nice) - NICE_PRIO_START;
 	idx = array_index_nospec(idx, 40);
 	weight = sched_prio_to_weight[idx];
 

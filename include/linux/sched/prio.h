@@ -14,9 +14,10 @@
  */
 
 #define MAX_RT_PRIO		100
+#define NICE_PRIO_START		(MAX_RT_PRIO + NICE_WIDTH)
 
-#define MAX_PRIO		(MAX_RT_PRIO + NICE_WIDTH)
-#define DEFAULT_PRIO		(MAX_RT_PRIO + NICE_WIDTH / 2)
+#define MAX_PRIO		(MAX_RT_PRIO + NICE_WIDTH  * 2)
+#define DEFAULT_PRIO		(MAX_RT_PRIO + NICE_WIDTH + NICE_WIDTH / 2)
 
 /*
  * Convert user-nice values [ -20 ... 0 ... 19 ]
@@ -25,6 +26,13 @@
  */
 #define NICE_TO_PRIO(nice)	((nice) + DEFAULT_PRIO)
 #define PRIO_TO_NICE(prio)	((prio) - DEFAULT_PRIO)
+
+static inline int high_prio(int prio)
+{
+	if (unlikely(prio >= MAX_RT_PRIO && prio < MAX_RT_PRIO + NICE_WIDTH))
+		return 1;
+	return 0;
+}
 
 /*
  * Convert nice value [19,-20] to rlimit style value [1,40].
