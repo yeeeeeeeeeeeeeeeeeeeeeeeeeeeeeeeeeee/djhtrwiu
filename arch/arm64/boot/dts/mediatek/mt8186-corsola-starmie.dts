@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
+/*
+ * Copyright 2023 Google LLC
+ */
+
+/dts-v1/;
+#include "mt8186-corsola-starmie.dtsi"
+
+/ {
+	model = "Google Starmie board";
+	compatible = "google,corsola", "google,starmie", "mediatek,mt8186";
+};
+
+&panel {
+	compatible = "starry,2082105hfh036009-53g";
+};
