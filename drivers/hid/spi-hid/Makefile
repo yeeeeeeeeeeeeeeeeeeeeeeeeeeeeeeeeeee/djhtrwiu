@@ -11,3 +11,4 @@
 obj-$(CONFIG_SPI_HID_CORE)	+= spi-hid.o
 spi-hid-objs 			= spi-hid-core.o
 obj-$(CONFIG_SPI_HID_OF)	+= spi-hid-of.o
+obj-$(CONFIG_SPI_HID_ACPI)	+= spi-hid-acpi.o
