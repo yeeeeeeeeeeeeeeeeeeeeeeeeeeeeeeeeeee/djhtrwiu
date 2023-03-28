@@ -16,6 +16,24 @@
       "message": "There were a couple bug fixes merged after this. Did you include those?",
       "revId": "9042bd5e4a692a55cc3a23bed1f08c2be54305c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51668631_a4b9c6fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-03-28T03:26:34Z",
+      "side": 1,
+      "message": "Yes, the commit message says which fixes are included.",
+      "parentUuid": "fd995bcb_f49c2c7f",
+      "revId": "9042bd5e4a692a55cc3a23bed1f08c2be54305c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
