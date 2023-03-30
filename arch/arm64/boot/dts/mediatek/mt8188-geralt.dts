@@ -102,8 +102,9 @@
 
 	panel: panel {
 		compatible = "samsung,atna33xc20";
-		status = "disabled";
-		enable-gpios = <&pio 30 0>;
+		status = "okay";
+		enable-gpios = <&pio 1 0>;
+		hpd-gpio = <&pio 17 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		power-supply = <&pp3300_dx_edp>;
 		pinctrl-0 = <&panel_pin_default>;
@@ -205,7 +206,7 @@
 &disp_dsi0 {
 	#address-cells = <1>;
 	#size-cells = <0>;
-	status = "okay";
+	status = "disabled";
 
 	panel1@0 {
 		compatible = "boe,tv110c9m-ll3";
@@ -217,7 +218,7 @@
 		pinctrl-0 = <&panel_pins_default>;
 		pp1800-supply = <&mt6359_vm18_ldo_reg>;
 		backlight = <&backlight_lcd1>;
-		status = "okay";
+		status = "disabled";
 
 		port {
 			panel1_in: endpoint {
@@ -248,7 +249,7 @@
 };
 
 &dp_intf0 {
-	status = "disabled";
+	status = "okay";
 
 	port {
 		dp_intf0_out: endpoint {
@@ -294,7 +295,7 @@
 };
 
 &edp_tx {
-	status = "disabled";
+	status = "okay";
 
 	pinctrl-names = "default";
 	pinctrl-0 = <&edp_pins_default>;
@@ -999,7 +1000,7 @@
 
 	panel_pin_default: panel-default-pins {
 		pins-cmd-dat {
-			pinmux = <PINMUX_GPIO30__FUNC_B_GPIO30>;
+			pinmux = <PINMUX_GPIO1__FUNC_B_GPIO1>;
 			output-low;
 		};
 	};
