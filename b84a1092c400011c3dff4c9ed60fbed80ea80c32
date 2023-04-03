@@ -16,6 +16,24 @@
       "message": "build failure: page_size not declared in 4.19.",
       "revId": "b84a1092c400011c3dff4c9ed60fbed80ea80c32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3630494f_b2d7a82c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404997
+      },
+      "writtenOn": "2023-04-03T00:20:22Z",
+      "side": 1,
+      "message": "yeah, somet things changed in between 4.x and 5.x I wonder if to ignore 4.x given that they are being upreved from.",
+      "parentUuid": "0183ad89_31e1132d",
+      "revId": "b84a1092c400011c3dff4c9ed60fbed80ea80c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
