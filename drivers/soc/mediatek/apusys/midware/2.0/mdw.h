@@ -348,12 +348,12 @@ struct mdw_dev_func {
 #define _mdw_exception(key, reason, args...) \
 	do { \
 		char info[150];\
-		mdw_drv_err(reason, args); \
+		pr_err(reason, args); \
 		if (snprintf(info, 150, "apu_mdw:" reason, args) > 0) { \
 			aee_kernel_exception(info, \
 				"\nCRDISPATCH_KEY:%s\n", key); \
 		} else { \
-			mdw_drv_err("apu_mdw: %s snprintf fail(%d)\n", __func__, __LINE__); \
+			pr_err("apu_mdw: %s snprintf fail(%d)\n", __func__, __LINE__); \
 		} \
 	} while (0)
 #define mdw_exception(reason, args...) _mdw_exception("APUSYS_MIDDLEWARE", reason, ##args)
@@ -395,7 +395,7 @@ void mdw_mem_deinit(struct mdw_device *mdev);
 int mdw_sysfs_init(struct mdw_device *mdev);
 void mdw_sysfs_deinit(struct mdw_device *mdev);
 
-int mdw_dbg_init(struct dentry *dbg_root);
+int mdw_dbg_init(struct mdw_device *mdev, struct dentry *dbg_root);
 void mdw_dbg_deinit(void);
 
 int mdw_dev_init(struct mdw_device *mdev);

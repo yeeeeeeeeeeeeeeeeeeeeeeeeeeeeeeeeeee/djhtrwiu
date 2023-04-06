@@ -34,14 +34,14 @@ static void mdw_cmd_cmdbuf_out(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 
 	/* flush cmdbufs and execinfos */
 	if (mdw_mem_invalidate(mpriv, c->cmdbufs))
-		mdw_drv_warn("s(0x%llx)c(0x%llx) invalidate cmdbufs(%u) fail\n",
-			(uint64_t)mpriv, c->kid, c->cmdbufs->size);
+		dev_info(mpriv->mdev->dev, "[warn] s(0x%llx)c(0x%llx) invalidate cmdbufs(%u) fail\n",
+				(uint64_t)mpriv, c->kid, c->cmdbufs->size);
 
 	for (i = 0; i < c->num_subcmds; i++) {
 		ksubcmd = &c->ksubcmds[i];
 		for (j = 0; j < ksubcmd->info->num_cmdbufs; j++) {
 			if (!ksubcmd->ori_cbs[j]) {
-				mdw_drv_warn("no ori mems(%d-%d)\n", i, j);
+				dev_info(mpriv->mdev->dev, "[warn] no ori mems(%d-%d)\n", i, j);
 				continue;
 			}
 
@@ -73,7 +73,7 @@ static void mdw_cmd_put_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 		ksubcmd = &c->ksubcmds[i];
 		for (j = 0; j < ksubcmd->info->num_cmdbufs; j++) {
 			if (!ksubcmd->ori_cbs[j]) {
-				mdw_drv_warn("no ori mems(%d-%d)\n", i, j);
+				dev_info(mpriv->mdev->dev, "[warn] no ori mems(%d-%d)\n", i, j);
 				continue;
 			}
 
@@ -106,8 +106,8 @@ static int mdw_cmd_get_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 	c->cmdbufs = mdw_mem_pool_alloc(&mpriv->cmd_buf_pool, c->size_cmdbufs,
 		MDW_DEFAULT_ALIGN);
 	if (!c->cmdbufs) {
-		mdw_drv_err("s(0x%llx)c(0x%llx) alloc buffer for duplicate fail\n",
-		(uint64_t) mpriv, c->kid);
+		dev_err(mpriv->mdev->dev, "[error] s(0x%llx)c(0x%llx) alloc buffer for duplicate fail\n",
+				(uint64_t) mpriv, c->kid);
 		ret = -ENOMEM;
 		goto out;
 	}
@@ -135,19 +135,16 @@ static int mdw_cmd_get_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 			/* get mem from handle */
 			m = mdw_mem_get(mpriv, ksubcmd->cmdbufs[j].handle);
 			if (!m) {
-				mdw_drv_err("sc(0x%llx-%u) cb#%u(%llu) get fail\n",
-					c->kid, i, j,
-					ksubcmd->cmdbufs[j].handle);
+				dev_err(mpriv->mdev->dev, "[error] sc(0x%llx-%u) cb#%u(%llu) get fail\n",
+						c->kid, i, j, ksubcmd->cmdbufs[j].handle);
 				ret = -EINVAL;
 				goto free_cmdbufs;
 			}
 			/* check mem boundary */
 			if (m->vaddr == NULL ||
 				ksubcmd->cmdbufs[j].size != m->size) {
-				mdw_drv_err("sc(0x%llx-%u) cb#%u invalid range(%p/%u/%u)\n",
-					c->kid, i, j, m->vaddr,
-					ksubcmd->cmdbufs[j].size,
-					m->size);
+				dev_err(mpriv->mdev->dev, "[error] sc(0x%llx-%u) cb#%u invalid range(%p/%u/%u)\n",
+						c->kid, i, j, m->vaddr, ksubcmd->cmdbufs[j].size, m->size);
 				ret = -EINVAL;
 				goto free_cmdbufs;
 			}
@@ -190,15 +187,15 @@ static int mdw_cmd_get_cmdbufs(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 		kfree(acbs);
 		acbs = NULL;
 		if (ret) {
-			mdw_drv_err("sc(0x%llx-%u) dev(%u) validate cb(%u) fail(%d)\n",
-				c->kid, i, ksubcmd->info->type, ksubcmd->info->num_cmdbufs, ret);
+			dev_err(mpriv->mdev->dev, "[error] sc(0x%llx-%u) dev(%u) validate cb(%u) fail(%d)\n",
+					c->kid, i, ksubcmd->info->type, ksubcmd->info->num_cmdbufs, ret);
 			goto free_cmdbufs;
 		}
 	}
 	/* flush cmdbufs */
 	if (mdw_mem_flush(mpriv, c->cmdbufs))
-		mdw_drv_warn("s(0x%llx) c(0x%llx) flush cmdbufs(%u) fail\n",
-			(uint64_t)mpriv, c->kid, c->cmdbufs->size);
+		dev_info(mpriv->mdev->dev, "[warn] s(0x%llx) c(0x%llx) flush cmdbufs(%u) fail\n",
+				(uint64_t)mpriv, c->kid, c->cmdbufs->size);
 
 	ret = 0;
 	goto out;
@@ -221,7 +218,7 @@ static unsigned int mdw_cmd_create_infos(struct mdw_fpriv *mpriv,
 
 	c->einfos = c->exec_infos->vaddr;
 	if (!c->einfos) {
-		mdw_drv_err("invalid exec info addr\n");
+		dev_err(mpriv->mdev->dev, "[error] invalid exec info addr\n");
 		return -EINVAL;
 	} else {
 		/* clear run infos for return */
@@ -283,9 +280,8 @@ static unsigned int mdw_cmd_create_infos(struct mdw_fpriv *mpriv,
 				tmp_size = MDW_ALIGN(total_size, MDW_DEFAULT_ALIGN);
 			}
 			if (tmp_size < total_size) {
-				mdw_drv_err("cmdbuf(%u,%u) size align overflow(%u/%u/%u)\n",
-					i, j, total_size,
-					c->ksubcmds[i].cmdbufs[j].align, tmp_size);
+				dev_err(mpriv->mdev->dev, "[error] cmdbuf(%u,%u) size align overflow(%u/%u/%u)\n",
+						i, j, total_size, c->ksubcmds[i].cmdbufs[j].align, tmp_size);
 				goto free_cmdbufs;
 			}
 			total_size = tmp_size;
@@ -293,9 +289,8 @@ static unsigned int mdw_cmd_create_infos(struct mdw_fpriv *mpriv,
 			/* accumulator */
 			tmp_size = total_size + c->ksubcmds[i].cmdbufs[j].size;
 			if (tmp_size < total_size) {
-				mdw_drv_err("cmdbuf(%u,%u) size overflow(%u/%u/%u)\n",
-					i, j, total_size,
-					c->ksubcmds[i].cmdbufs[j].size, tmp_size);
+				dev_err(mpriv->mdev->dev, "[error] cmdbuf(%u,%u) size overflow(%u/%u/%u)\n",
+						i, j, total_size, c->ksubcmds[i].cmdbufs[j].size, tmp_size);
 				goto free_cmdbufs;
 			}
 			total_size = tmp_size;
@@ -387,7 +382,7 @@ static uint64_t mdw_fence_ctx_alloc(struct mdw_device *mdev)
 	idx = find_first_zero_bit(mdev->fence_ctx_mask, mdev->num_fence_ctx);
 	if (idx >= mdev->num_fence_ctx) {
 		ctx = dma_fence_context_alloc(1);
-		mdw_drv_warn("no free fence ctx(%llu), alloc ctx(%llu)\n", idx, ctx);
+		dev_info(mdev->dev, "[warn] no free fence ctx(%llu), alloc ctx(%llu)\n", idx, ctx);
 	} else {
 		set_bit(idx, mdev->fence_ctx_mask);
 		ctx = mdev->base_fence_ctx + idx;
@@ -411,7 +406,7 @@ static void mdw_fence_ctx_free(struct mdw_device *mdev, uint64_t ctx)
 
 	mutex_lock(&mdev->f_mtx);
 	if (!test_bit(idx, mdev->fence_ctx_mask))
-		mdw_drv_warn("ctx state conflict(%d)\n", idx);
+		dev_info(mdev->dev, "[warn] ctx state conflict(%d)\n", idx);
 	else
 		clear_bit(idx, mdev->fence_ctx_mask);
 	mutex_unlock(&mdev->f_mtx);
@@ -465,7 +460,7 @@ static int mdw_fence_init(struct mdw_cmd *c, int fd)
 		return -ENOMEM;
 
 	if (snprintf(c->fence->name, sizeof(c->fence->name), "%d:%s", fd, c->comm) <= 0)
-		mdw_drv_warn("set fance name fail\n");
+		pr_info("[warn] %s: set fance name fail\n", __func__);
 	c->fence->mdev = c->mpriv->mdev;
 	spin_lock_init(&c->fence->lock);
 	dma_fence_init(&c->fence->base_fence, &mdw_fence_ops,
@@ -551,19 +546,19 @@ static int mdw_cmd_sanity_check(struct mdw_cmd *c)
 	if (c->priority >= MDW_PRIORITY_MAX ||
 		c->num_subcmds > MDW_SUBCMD_MAX ||
 		c->num_links > c->num_subcmds) {
-		mdw_drv_err("s(0x%llx)cmd invalid(0x%llx/0x%llx)(%u/%u/%u)\n",
-			(uint64_t)c->mpriv, c->uid, c->kid,
-			c->priority, c->num_subcmds, c->num_links);
+		pr_err("[error] %s: s(0x%llx)cmd invalid(0x%llx/0x%llx)(%u/%u/%u)\n",
+				__func__, (uint64_t)c->mpriv, c->uid, c->kid,
+				c->priority, c->num_subcmds, c->num_links);
 		return -EINVAL;
 	}
 
 	if (c->exec_infos->size != sizeof(struct mdw_cmd_exec_info) +
 		c->num_subcmds * sizeof(struct mdw_subcmd_exec_info)) {
-		mdw_drv_err("s(0x%llx)cmd invalid(0x%llx/0x%llx) einfo(%u/%lu)\n",
-			(uint64_t)c->mpriv, c->uid, c->kid,
-			c->exec_infos->size,
-			sizeof(struct mdw_cmd_exec_info) +
-			c->num_subcmds * sizeof(struct mdw_subcmd_exec_info));
+		pr_err("[error] %s: s(0x%llx)cmd invalid(0x%llx/0x%llx) einfo(%u/%lu)\n",
+				__func__, (uint64_t)c->mpriv, c->uid, c->kid,
+				c->exec_infos->size,
+				sizeof(struct mdw_cmd_exec_info) +
+				c->num_subcmds * sizeof(struct mdw_subcmd_exec_info));
 		return -EINVAL;
 	}
 
@@ -588,8 +583,8 @@ static int mdw_cmd_adj_check(struct mdw_cmd *c)
 				!c->adj_matrix[i + j * c->num_subcmds])
 				continue;
 
-			mdw_drv_err("s(0x%llx)c(0x%llx/0x%llx) adj matrix(%u/%u) fail\n",
-				(uint64_t)c->mpriv, c->uid, c->kid, i, j);
+			pr_err("[error] %s: s(0x%llx)c(0x%llx/0x%llx) adj matrix(%u/%u) fail\n",
+					__func__, (uint64_t)c->mpriv, c->uid, c->kid, i, j);
 			return -EINVAL;
 		}
 	}
@@ -606,13 +601,13 @@ static int mdw_cmd_link_check(struct mdw_cmd *c)
 			c->links[i].consumer_idx > c->num_subcmds ||
 			!c->links[i].x || !c->links[i].y ||
 			!c->links[i].va) {
-			mdw_drv_err("link(%u) invalid(%u/%u)(%llu/%llu)(0x%llx)\n",
-				i,
-				c->links[i].producer_idx,
-				c->links[i].consumer_idx,
-				c->links[i].x,
-				c->links[i].y,
-				c->links[i].va);
+			pr_err("[error] %s: link(%u) invalid(%u/%u)(%llu/%llu)(0x%llx)\n",
+					__func__, i,
+					c->links[i].producer_idx,
+					c->links[i].consumer_idx,
+					c->links[i].x,
+					c->links[i].y,
+					c->links[i].va);
 			return -EINVAL;
 		}
 	}
@@ -629,10 +624,10 @@ static int mdw_cmd_sc_sanity_check(struct mdw_cmd *c)
 			c->subcmds[i].vlm_ctx_id >= MDW_SUBCMD_MAX ||
 			c->subcmds[i].boost > MDW_BOOST_MAX ||
 			c->subcmds[i].pack_id >= MDW_SUBCMD_MAX) {
-			mdw_drv_err("subcmd(%u) invalid (%u/%u/%u)\n",
-				i, c->subcmds[i].type,
-				c->subcmds[i].boost,
-				c->subcmds[i].pack_id);
+			pr_err("[error] %s: subcmd(%u) invalid (%u/%u/%u)\n",
+					__func__, i, c->subcmds[i].type,
+					c->subcmds[i].boost,
+					c->subcmds[i].pack_id);
 			return -EINVAL;
 		}
 	}
@@ -651,14 +646,14 @@ static int mdw_cmd_run(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 	c->start_ts = sched_clock();
 	ret = mdev->dev_funcs->run_cmd(mpriv, c);
 	if (ret) {
-		mdw_drv_err("s(0x%llx) run cmd(0x%llx) fail(%d)\n",
-			(uint64_t) c->mpriv, c->kid, ret);
+		dev_err(mpriv->mdev->dev, "[error] s(0x%llx) run cmd(0x%llx) fail(%d)\n",
+				(uint64_t) c->mpriv, c->kid, ret);
 		dma_fence_set_error(f, ret);
 		if (dma_fence_signal(f)) {
-			mdw_drv_warn("c(0x%llx) signal fence fail\n", (uint64_t)c);
+			dev_info(mpriv->mdev->dev, "[warn] c(0x%llx) signal fence fail\n", (uint64_t)c);
 			if (f->ops->get_timeline_name && f->ops->get_driver_name) {
-				mdw_drv_warn(" fence name(%s-%s)\n",
-				f->ops->get_driver_name(f), f->ops->get_timeline_name(f));
+				dev_info(mpriv->mdev->dev, "[warn]  fence name(%s-%s)\n",
+						f->ops->get_driver_name(f), f->ops->get_timeline_name(f));
 			}
 		}
 		dma_fence_put(f);
@@ -683,9 +678,9 @@ static void mdw_cmd_check_rets(struct mdw_cmd *c, int ret)
 		if (idx >= c->num_subcmds)
 			break;
 
-		mdw_drv_warn("sc(0x%llx-#%u) type(%u) softlimit(%u) boost(%u) fail\n",
-			c->kid, idx, c->subcmds[idx].type,
-			c->softlimit, c->subcmds[idx].boost);
+		pr_info("[warn] %s: sc(0x%llx-#%u) type(%u) softlimit(%u) boost(%u) fail\n",
+				__func__, c->kid, idx, c->subcmds[idx].type,
+				c->softlimit, c->subcmds[idx].boost);
 		switch (c->subcmds[idx].type) {
 		case APUSYS_DEVICE_EDMA:
 			is_dma++;
@@ -738,10 +733,10 @@ static int mdw_cmd_complete(struct mdw_cmd *c, int ret)
 	c->einfos->c.ret = ret;
 
 	if (ret) {
-		mdw_drv_err("s(0x%llx) c(%s/0x%llx/0x%llx/0x%llx) ret(%d/0x%llx) time(%llu) pid(%d/%d)\n",
-			(uint64_t)mpriv, c->comm, c->uid, c->kid, c->rvid,
-			ret, c->einfos->c.sc_rets,
-			c->einfos->c.total_us, c->pid, c->tgid);
+		pr_err("[error] %s: s(0x%llx) c(%s/0x%llx/0x%llx/0x%llx) ret(%d/0x%llx) time(%llu) pid(%d/%d)\n",
+				__func__, (uint64_t)mpriv, c->comm, c->uid, c->kid, c->rvid,
+				ret, c->einfos->c.sc_rets,
+				c->einfos->c.total_us, c->pid, c->tgid);
 		dma_fence_set_error(f, ret);
 
 		if (mdw_debug_on(MDW_DBG_EXP))
@@ -760,10 +755,10 @@ static int mdw_cmd_complete(struct mdw_cmd *c, int ret)
 	c->fence = NULL;
 	atomic_dec(&c->is_running);
 	if (dma_fence_signal(f)) {
-		mdw_drv_warn("c(0x%llx) signal fence fail\n", (uint64_t)c);
+		pr_info("[warn] %s: c(0x%llx) signal fence fail\n", __func__, (uint64_t)c);
 		if (f->ops->get_timeline_name && f->ops->get_driver_name) {
-			mdw_drv_warn(" fence name(%s-%s)\n",
-			f->ops->get_driver_name(f), f->ops->get_timeline_name(f));
+			pr_info("[warn] %s:  fence name(%s-%s)\n",
+					__func__, f->ops->get_driver_name(f), f->ops->get_timeline_name(f));
 		}
 	}
 	dma_fence_put(f);
@@ -816,7 +811,7 @@ static struct mdw_cmd *mdw_cmd_create(struct mdw_fpriv *mpriv,
 
 	/* check num subcmds maximum */
 	if (in->exec.num_subcmds > MDW_SUBCMD_MAX) {
-		mdw_drv_err("too much subcmds(%u)\n", in->exec.num_subcmds);
+		dev_err(mpriv->mdev->dev, "[error] too much subcmds(%u)\n", in->exec.num_subcmds);
 		goto out;
 	}
 
@@ -848,13 +843,13 @@ static struct mdw_cmd *mdw_cmd_create(struct mdw_fpriv *mpriv,
 	c->num_links = in->exec.num_links;
 	c->exec_infos = mdw_mem_get(mpriv, in->exec.exec_infos);
 	if (!c->exec_infos) {
-		mdw_drv_err("get exec info fail\n");
+		dev_err(mpriv->mdev->dev, "[error] get exec info fail\n");
 		goto free_cmd;
 	}
 
 	/* check input params */
 	if (mdw_cmd_sanity_check(c)) {
-		mdw_drv_err("cmd sanity check fail\n");
+		dev_err(mpriv->mdev->dev, "[error] cmd sanity check fail\n");
 		goto put_execinfos;
 	}
 
@@ -864,11 +859,11 @@ static struct mdw_cmd *mdw_cmd_create(struct mdw_fpriv *mpriv,
 		goto put_execinfos;
 	if (copy_from_user(c->subcmds, (void __user *)in->exec.subcmd_infos,
 		c->num_subcmds * sizeof(*c->subcmds))) {
-		mdw_drv_err("copy subcmds fail\n");
+		dev_err(mpriv->mdev->dev, "[error] copy subcmds fail\n");
 		goto free_subcmds;
 	}
 	if (mdw_cmd_sc_sanity_check(c)) {
-		mdw_drv_err("sc sanity check fail\n");
+		dev_err(mpriv->mdev->dev, "[error] sc sanity check fail\n");
 		goto free_subcmds;
 	}
 
@@ -884,7 +879,7 @@ static struct mdw_cmd *mdw_cmd_create(struct mdw_fpriv *mpriv,
 		goto free_ksubcmds;
 	if (copy_from_user(c->adj_matrix, (void __user *)in->exec.adj_matrix,
 		(c->num_subcmds * c->num_subcmds * sizeof(uint8_t)))) {
-		mdw_drv_err("copy adj matrix fail\n");
+		dev_err(mpriv->mdev->dev, "[error] copy adj matrix fail\n");
 		goto free_adj;
 	}
 	if (g_mdw_klog & MDW_DBG_CMD) {
@@ -902,7 +897,7 @@ static struct mdw_cmd *mdw_cmd_create(struct mdw_fpriv *mpriv,
 			goto free_adj;
 		if (copy_from_user(c->links, (void __user *)in->exec.links,
 			c->num_links * sizeof(*c->links))) {
-			mdw_drv_err("copy links fail\n");
+			dev_err(mpriv->mdev->dev, "[error] copy links fail\n");
 			goto free_link;
 		}
 	}
@@ -911,7 +906,7 @@ static struct mdw_cmd *mdw_cmd_create(struct mdw_fpriv *mpriv,
 
 	/* create infos */
 	if (mdw_cmd_create_infos(mpriv, c)) {
-		mdw_drv_err("create cmd info fail\n");
+		dev_err(mpriv->mdev->dev, "[error] create cmd info fail\n");
 		goto free_link;
 	}
 
@@ -953,10 +948,10 @@ static int mdw_cmd_ioctl_del(struct mdw_fpriv *mpriv, union mdw_cmd_args *args)
 	c = (struct mdw_cmd *)idr_find(&mpriv->cmds, in->id);
 	if (!c) {
 		ret = -EINVAL;
-		mdw_drv_warn("can't find id(%lld)\n", in->id);
+		dev_info(mpriv->mdev->dev, "[warn] can't find id(%lld)\n", in->id);
 	} else {
 		if (c != idr_remove(&mpriv->cmds, c->id))
-			mdw_drv_warn("remove cmd idr conflict(0x%llx/%d)\n", c->kid, c->id);
+			dev_info(mpriv->mdev->dev, "[warn] remove cmd idr conflict(0x%llx/%d)\n", c->kid, c->id);
 		mdw_cmd_delete(c);
 	}
 	mutex_unlock(&mpriv->mtx);
@@ -987,8 +982,8 @@ static int mdw_cmd_ioctl_run(struct mdw_fpriv *mpriv, union mdw_cmd_args *args)
 	} else if (in->op == MDW_CMD_IOCTL_RUN_STALE) {
 		is_running = atomic_read(&c->is_running);
 		if (is_running) {
-			mdw_drv_err("s(0x%llx) c(0x%llx) is running(%d), can't execute again\n",
-				(uint64_t)mpriv, (uint64_t)c, is_running);
+			dev_err(mpriv->mdev->dev, "[error] s(0x%llx) c(0x%llx) is running(%d), can't execute again\n",
+					(uint64_t)mpriv, (uint64_t)c, is_running);
 			ret = -ETXTBSY;
 			goto out;
 		}
@@ -1003,15 +998,15 @@ static int mdw_cmd_ioctl_run(struct mdw_fpriv *mpriv, union mdw_cmd_args *args)
 		priv_c = c;
 		c = NULL;
 		if (priv_c != idr_remove(&mpriv->cmds, priv_c->id)) {
-			mdw_drv_warn("remove cmd idr conflict(0x%llx/%d)\n",
-				priv_c->kid, priv_c->id);
+			dev_info(mpriv->mdev->dev, "[warn] remove cmd idr conflict(0x%llx/%d)\n",
+					priv_c->kid, priv_c->id);
 		}
 	}
 
 	/* create cmd */
 	c = mdw_cmd_create(mpriv, args);
 	if (!c) {
-		mdw_drv_err("create cmd fail\n");
+		dev_err(mpriv->mdev->dev, "[error] create cmd fail\n");
 		ret = -EINVAL;
 		goto out;
 	}
@@ -1020,7 +1015,7 @@ static int mdw_cmd_ioctl_run(struct mdw_fpriv *mpriv, union mdw_cmd_args *args)
 	/* alloc idr */
 	c->id = idr_alloc(&mpriv->cmds, c, MDW_CMD_IDR_MIN, MDW_CMD_IDR_MAX, GFP_KERNEL);
 	if (c->id < MDW_CMD_IDR_MIN) {
-		mdw_drv_err("alloc idr fail(%d)\n", c->id);
+		dev_err(mpriv->mdev->dev, "[error] alloc idr fail(%d)\n", c->id);
 		goto delete_cmd;
 	}
 
@@ -1030,17 +1025,17 @@ exec:
 	/* get sync_file fd */
 	fd = get_unused_fd_flags(O_CLOEXEC);
 	if (fd < 0) {
-		mdw_drv_err("get unused fd fail\n");
+		dev_err(mpriv->mdev->dev, "[error] get unused fd fail\n");
 		ret = -EINVAL;
 		goto delete_idr;
 	}
 	if (mdw_fence_init(c, fd)) {
-		mdw_drv_err("cmd init fence fail\n");
+		dev_err(mpriv->mdev->dev, "[error] cmd init fence fail\n");
 		goto put_fd;
 	}
 	sync_file = sync_file_create(&c->fence->base_fence);
 	if (!sync_file) {
-		mdw_drv_err("create sync file fail\n");
+		dev_err(mpriv->mdev->dev, "[error] create sync file fail\n");
 		dma_fence_put(&c->fence->base_fence);
 		ret = -ENOMEM;
 		goto put_fd;
@@ -1089,7 +1084,7 @@ put_fd:
 	put_unused_fd(fd);
 delete_idr:
 	if (c != idr_remove(&mpriv->cmds, c->id))
-		mdw_drv_warn("remove cmd idr conflict(0x%llx/%d)\n", c->kid, c->id);
+		dev_info(mpriv->mdev->dev, "[warn] remove cmd idr conflict(0x%llx/%d)\n", c->kid, c->id);
 	mutex_unlock(&c->mtx);
 delete_cmd:
 	mdw_cmd_delete(c);

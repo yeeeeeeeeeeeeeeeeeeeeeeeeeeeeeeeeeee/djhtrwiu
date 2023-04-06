@@ -65,7 +65,7 @@ static int mdw_rv_dev_send_msg(struct mdw_rv_dev *mrdev, struct mdw_ipi_msg_sync
 		/* send busy, retry */
 		if (ret == -EBUSY || ret == -EAGAIN) {
 			if (!(i % 10))
-				mdw_drv_info("re-send ipi(%u/%u)\n", i, cnt);
+				dev_info(mrdev->mdev->dev, "re-send ipi(%u/%u)\n", i, cnt);
 			if (ret == -EAGAIN && i < 10)
 				usleep_range(200, 500);
 			else if (ret == -EAGAIN && i < 50)
@@ -79,16 +79,16 @@ static int mdw_rv_dev_send_msg(struct mdw_rv_dev *mrdev, struct mdw_ipi_msg_sync
 
 	/* send ipi fail, remove msg from list */
 	if (ret) {
-		mdw_drv_err("send ipi msg(0x%llx) fail(%d)\n",
-			s_msg->msg.sync_id, ret);
+		dev_err(mrdev->mdev->dev, "[error] send ipi msg(0x%llx) fail(%d)\n",
+				s_msg->msg.sync_id, ret);
 		mutex_lock(&mrdev->msg_mtx);
 		if (mdw_rv_dev_msg_find(mrdev, s_msg->msg.sync_id) == s_msg) {
-			mdw_drv_warn("remove ipi msg(0x%llx)\n",
-				s_msg->msg.sync_id);
+			dev_info(mrdev->mdev->dev, "[warn] remove ipi msg(0x%llx)\n",
+					s_msg->msg.sync_id);
 			mdw_rv_dev_msg_remove(mrdev, s_msg);
 		} else {
-			mdw_drv_err("can't find ipi msg(0x%llx)\n",
-				s_msg->msg.sync_id);
+			dev_err(mrdev->mdev->dev, "[error] can't find ipi msg(0x%llx)\n",
+					s_msg->msg.sync_id);
 		}
 		mutex_unlock(&mrdev->msg_mtx);
 	}
@@ -120,22 +120,22 @@ static int mdw_rv_dev_send_sync(struct mdw_rv_dev *mrdev, struct mdw_ipi_msg *ms
 	/* send */
 	ret = mdw_rv_dev_send_msg(mrdev, s_msg);
 	if (ret) {
-		mdw_drv_err("send msg fail\n");
+		dev_err(mrdev->mdev->dev, "[error] send msg fail\n");
 		goto fail_send_sync;
 	}
 	mutex_unlock(&mrdev->mtx);
 
 	/* wait for response */
 	if (!wait_for_completion_timeout(&s_msg->cmplt, timeout)) {
-		mdw_drv_err("ipi no response\n");
+		dev_err(mrdev->mdev->dev, "[error] ipi no response\n");
 		mutex_lock(&mrdev->msg_mtx);
 		if (mdw_rv_dev_msg_find(mrdev, s_msg->msg.sync_id) == s_msg) {
-			mdw_drv_warn("remove ipi msg(0x%llx)\n",
-				s_msg->msg.sync_id);
+			dev_info(mrdev->mdev->dev, "[warn] remove ipi msg(0x%llx)\n",
+					s_msg->msg.sync_id);
 			mdw_rv_dev_msg_remove(mrdev, s_msg);
 		} else {
-			mdw_drv_err("can't find ipi msg(0x%llx)\n",
-				s_msg->msg.sync_id);
+			dev_err(mrdev->mdev->dev, "[error] can't find ipi msg(0x%llx)\n",
+					s_msg->msg.sync_id);
 		}
 		mutex_unlock(&mrdev->msg_mtx);
 		ret = -ETIME;
@@ -143,7 +143,7 @@ static int mdw_rv_dev_send_sync(struct mdw_rv_dev *mrdev, struct mdw_ipi_msg *ms
 		memcpy(msg, &s_msg->msg, sizeof(*msg));
 		ret = msg->ret;
 		if (ret)
-			mdw_drv_warn("up return fail(%d)\n", ret);
+			dev_info(mrdev->mdev->dev, "[warn] up return fail(%d)\n", ret);
 	}
 
 	goto out;
@@ -182,9 +182,9 @@ static void mdw_rv_ipi_cmplt_cmd(struct mdw_ipi_msg_sync *s_msg)
 	}
 
 	if (ret)
-		mdw_drv_err("cmd(%p/0x%llx) ret(%d/0x%llx) time(%llu) pid(%d/%d)\n",
-			c->mpriv, c->kid, ret, c->einfos->c.sc_rets,
-			c->einfos->c.total_us, c->pid, c->tgid);
+		pr_err("[error] %s: cmd(%p/0x%llx) ret(%d/0x%llx) time(%llu) pid(%d/%d)\n",
+				__func__, c->mpriv, c->kid, ret, c->einfos->c.sc_rets,
+				c->einfos->c.total_us, c->pid, c->tgid);
 	// mdw_cmd_trace(rc->c, MDW_CMD_DONE); /* john tmp mark due to no build mdw_rv_tag.c */
 	mrdev->cmd_funcs->done(rc, ret);
 }
@@ -208,7 +208,7 @@ static int mdw_rv_dev_send_cmd(struct mdw_rv_dev *mrdev, struct mdw_rv_cmd *rc)
 	ret = mdw_rv_dev_send_msg(mrdev, &rc->s_msg);
 	if (ret) {
 		// mdw_cmd_trace(rc->c, MDW_CMD_DONE); /* john tmp mark due to no build mdw_rv_tag.c */
-		mdw_drv_err("pid(%d) send msg fail\n", task_pid_nr(current));
+		dev_err(mrdev->mdev->dev, "[error] pid(%d) send msg fail\n", task_pid_nr(current));
 	}
 
 	return ret;
@@ -356,9 +356,9 @@ static int mdw_rv_dev_handshake(struct mdw_rv_dev *mrdev)
 	memcpy(mrdev->dev_mask, &msg.h.basic.dev_bmp, sizeof(mrdev->dev_mask));
 	memcpy(mrdev->mem_mask, &msg.h.basic.mem_bmp, sizeof(mrdev->mem_mask));
 	mrdev->rv_version = msg.h.basic.version;
-	mdw_drv_warn("apusys: rv infos(%u)(0x%lx/0x%llx)(0x%lx/0x%llx)\n",
-		mrdev->rv_version, mrdev->dev_mask[0],
-		msg.h.basic.dev_bmp, mrdev->mem_mask[0], msg.h.basic.mem_bmp);
+	dev_info(mrdev->mdev->dev, "[warn] apusys: rv infos(%u)(0x%lx/0x%llx)(0x%lx/0x%llx)\n",
+			mrdev->rv_version, mrdev->dev_mask[0],
+			msg.h.basic.dev_bmp, mrdev->mem_mask[0], msg.h.basic.mem_bmp);
 
 	/* query device num */
 	type = 0;
@@ -431,7 +431,7 @@ static void mdw_rv_dev_init_func(struct work_struct *wk)
 
 	ret = mdw_rv_dev_handshake(mrdev);
 	if (ret) {
-		mdw_drv_err("handshake fail(%d)\n", ret);
+		pr_err("[error] %s: handshake fail(%d)\n", __func__, ret);
 		return;
 	}
 
@@ -442,7 +442,7 @@ static void mdw_rv_dev_init_func(struct work_struct *wk)
 
 	memcpy(mdev->dev_mask, mrdev->dev_mask, sizeof(mrdev->dev_mask));
 	mdev->inited = true;
-	mdw_drv_info("late init done\n");
+	pr_info("%s: late init done\n", __func__);
 }
 
 int mdw_rv_dev_init(struct mdw_device *mdev)
@@ -453,7 +453,7 @@ int mdw_rv_dev_init(struct mdw_device *mdev)
 	int ret = 0;
 
 	if (!mdev->rpdev || mdev->driver_type != MDW_DRIVER_TYPE_RPMSG) {
-		mdw_drv_err("invalid driver type(%d)\n", mdev->driver_type);
+		dev_err(mdev->dev, "[error] invalid driver type(%d)\n", mdev->driver_type);
 		ret = -EINVAL;
 		goto out;
 	}
@@ -472,7 +472,7 @@ int mdw_rv_dev_init(struct mdw_device *mdev)
 	mrdev->ept = rpmsg_create_ept(mrdev->rpdev,
 		mdw_rv_callback, mrdev, chinfo);
 	if (!mrdev->ept) {
-		mdw_drv_err("create ept fail\n");
+		dev_err(mdev->dev, "[error] create ept fail\n");
 		ret = -ENODEV;
 		goto free_mrdev;
 	}
@@ -481,7 +481,7 @@ int mdw_rv_dev_init(struct mdw_device *mdev)
 	dma_set_coherent_mask(dev, DMA_BIT_MASK(32));
 	mrdev->stat = dma_alloc_coherent(dev, sizeof(struct mdw_stat),
 			&mrdev->stat_iova, GFP_KERNEL);
-	mdw_drv_info("%llx\n", mrdev->stat_iova);
+	dev_info(mdev->dev, "%llx\n", mrdev->stat_iova);
 
 	if (!mrdev->stat) {
 		ret = -ENOMEM;

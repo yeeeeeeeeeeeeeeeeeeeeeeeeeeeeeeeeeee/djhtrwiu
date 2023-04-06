@@ -74,7 +74,7 @@ static int mdw_rv_late_init(struct mdw_device *mdev)
 	/* init rv device */
 	ret = mdw_rv_dev_init(mdev);
 	if (ret || !mdev->dev_specific) {
-		mdw_drv_err("init mdw rvdev fail(%d)\n", ret);
+		dev_err(mdev->dev, "[error] init mdw rvdev fail(%d)\n", ret);
 		goto dev_deinit;
 	}
 

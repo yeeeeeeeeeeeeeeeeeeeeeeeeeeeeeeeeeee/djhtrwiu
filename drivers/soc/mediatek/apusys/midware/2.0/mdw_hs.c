@@ -44,7 +44,7 @@ int mdw_hs_ioctl(struct mdw_fpriv *mpriv, void *data)
 		args->out.dev.type = type;
 		if (mdev->dinfos[type] == NULL) {
 			ret = -EINVAL;
-			mdw_drv_err("dev type(%u) not support\n", type);
+			dev_err(mpriv->mdev->dev, "[error] dev type(%u) not support\n", type);
 			break;
 		}
 
@@ -60,7 +60,7 @@ int mdw_hs_ioctl(struct mdw_fpriv *mpriv, void *data)
 		/* check type valid */
 		type = args->in.mem.type;
 		if (type >= MDW_MEM_TYPE_MAX) {
-			mdw_drv_err("unknown mem type(%u)\n", type);
+			dev_err(mpriv->mdev->dev, "[error] unknown mem type(%u)\n", type);
 			ret = -EINVAL;
 			break;
 		}
@@ -78,7 +78,7 @@ int mdw_hs_ioctl(struct mdw_fpriv *mpriv, void *data)
 		break;
 
 	default:
-		mdw_drv_err("invalid handshake op code(%d)\n", args->in.op);
+		dev_err(mpriv->mdev->dev, "[error] invalid handshake op code(%d)\n", args->in.op);
 		ret = -EINVAL;
 		break;
 	}

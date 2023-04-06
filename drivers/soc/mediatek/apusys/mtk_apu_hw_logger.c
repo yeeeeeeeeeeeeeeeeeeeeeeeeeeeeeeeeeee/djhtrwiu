@@ -87,9 +87,9 @@ static unsigned int __hw_log_r_ofs;
 static unsigned int g_dump_log_r_ofs;
 #endif
 
-uint32_t aov_log_buf_sz;
+static uint32_t aov_log_buf_sz;
 
-atomic_t apu_toplog_deep_idle;
+static atomic_t apu_toplog_deep_idle;
 
 struct hw_logger_seq_data {
 	unsigned int w_ptr;
@@ -595,7 +595,7 @@ static void apu_logtop_copy_buf_wq(struct work_struct *work)
 	HWLOGR_DBG("out\n");
 }
 
-int hw_logger_copy_buf(void)
+static int hw_logger_copy_buf(void)
 {
 	int ret = 0;
 
@@ -1347,7 +1347,7 @@ static ssize_t apusys_log_dump(struct file *filep,
 	return length;
 }
 
-struct bin_attribute bin_attr_apusys_hwlog = {
+static struct bin_attribute bin_attr_apusys_hwlog = {
 	.attr = {
 		.name = "apusys_hwlog.txt",
 		.mode = 0444,

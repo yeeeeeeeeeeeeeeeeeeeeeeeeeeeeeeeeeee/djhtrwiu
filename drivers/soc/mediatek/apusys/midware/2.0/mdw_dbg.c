@@ -53,7 +53,7 @@ static int min_dtime_get(void *data, u64 *val)
 DEFINE_DEBUGFS_ATTRIBUTE(fops_min_dtime, min_dtime_get, min_dtime_set, "%llu\n");
 DEFINE_DEBUGFS_ATTRIBUTE(fops_min_etime, min_etime_get, min_etime_set, "%llu\n");
 //----------------------------------------------
-int mdw_dbg_init(struct dentry *dbg_root)
+int mdw_dbg_init(struct mdw_device *mdev, struct dentry *dbg_root)
 {
 	g_mdw_klog = 0x0;
 
@@ -69,8 +69,8 @@ int mdw_dbg_init(struct dentry *dbg_root)
 	debugfs_create_u8("trace_en", 0644,
 		mdw_dbg_root, &cfg_apusys_trace);
 
-	debugfs_create_file("min_dtime", 0644, mdw_dbg_root, mdw_dev, &fops_min_dtime);
-	debugfs_create_file("min_etime", 0644, mdw_dbg_root, mdw_dev, &fops_min_etime);
+	debugfs_create_file("min_dtime", 0644, mdw_dbg_root, mdev, &fops_min_dtime);
+	debugfs_create_file("min_etime", 0644, mdw_dbg_root, mdev, &fops_min_etime);
 
 	mdw_dbg_device = debugfs_create_dir("device", mdw_dbg_root);
 

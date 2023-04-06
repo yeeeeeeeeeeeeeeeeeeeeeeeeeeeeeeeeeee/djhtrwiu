@@ -34,8 +34,8 @@ static int mdw_mem_pool_chunk_add(struct mdw_mem_pool *pool, uint32_t size)
 	m = mdw_mem_alloc(pool->mpriv, pool->type, size, pool->align,
 		pool->flags, false);
 	if (!m) {
-		mdw_drv_err("mem_pool(0x%llx) create allocate fail, size: %d\n",
-			(uint64_t) pool->mpriv, size);
+		pr_err("[error] %s: mem_pool(0x%llx) create allocate fail, size: %d\n",
+				__func__, (uint64_t) pool->mpriv, size);
 		ret = -ENOMEM;
 		goto out;
 	}
@@ -44,14 +44,14 @@ static int mdw_mem_pool_chunk_add(struct mdw_mem_pool *pool, uint32_t size)
 	snprintf(buf_name, sizeof(buf_name)-1, "APU_CMDBUF_POOL:%u/%u",
 		task_pid_nr(current), task_tgid_nr(current));
 	if (mdw_mem_set_name(m, buf_name)) {
-		mdw_drv_err("s(0x%llx) m(0x%llx) set name fail, size: %d\n",
-			(uint64_t)pool->mpriv, (uint64_t)m, size);
+		pr_err("[error] %s: s(0x%llx) m(0x%llx) set name fail, size: %d\n",
+				__func__, (uint64_t)pool->mpriv, (uint64_t)m, size);
 	}
 
 	ret = mdw_mem_map(pool->mpriv, m);
 	if (ret) {
-		mdw_drv_err("mem_pool(0x%llx) create map fail\n",
-			(uint64_t)pool->mpriv);
+		pr_err("[error] %s: mem_pool(0x%llx) create map fail\n",
+				__func__, (uint64_t)pool->mpriv);
 		ret = -ENOMEM;
 		goto err_map;
 	}
@@ -64,8 +64,8 @@ static int mdw_mem_pool_chunk_add(struct mdw_mem_pool *pool, uint32_t size)
 		(phys_addr_t)m->device_va, m->size, -1, m);
 
 	if (ret) {
-		mdw_drv_err("mem_pool(0x%llx) gen_pool add fail: %d\n",
-			(uint64_t) pool->mpriv, ret);
+		pr_err("[error] %s: mem_pool(0x%llx) gen_pool add fail: %d\n",
+				__func__, (uint64_t) pool->mpriv, ret);
 		goto err_add;
 	}
 	list_add_tail(&m->p_chunk, &pool->m_chunks);
@@ -112,8 +112,7 @@ int mdw_mem_pool_create(struct mdw_fpriv *mpriv, struct mdw_mem_pool *pool,
 
 	/* TODO: cacheable command buffer */
 	if (flags & F_MDW_MEM_CACHEABLE) {
-		mdw_drv_err("cacheable pool is unsupported: mpriv: 0x%llx",
-			(uint64_t)mpriv);
+		dev_err(mpriv->mdev->dev, "[error] cacheable pool is unsupported: mpriv: 0x%llx", (uint64_t)mpriv);
 		return -EINVAL;
 	}
 
@@ -132,8 +131,8 @@ int mdw_mem_pool_create(struct mdw_fpriv *mpriv, struct mdw_mem_pool *pool,
 
 	if (IS_ERR(pool->gp)) {
 		ret = PTR_ERR(pool->gp);
-		mdw_drv_err("mem_pool(0x%llx) gen_pool init fail: %d\n",
-			(uint64_t) mpriv, ret);
+		dev_err(mpriv->mdev->dev, "[error] mem_pool(0x%llx) gen_pool init fail: %d\n",
+				(uint64_t) mpriv, ret);
 		goto out;
 	}
 
@@ -280,8 +279,8 @@ retry:
 	mutex_unlock(&pool->m_mtx);
 
 	if (!m->vaddr) {
-		mdw_drv_err("alloc (%p,%d,%d,%d) fail\n",
-			pool, m->type, size, align);
+		pr_err("[error] %s: alloc (%p,%d,%d,%d) fail\n",
+				__func__, pool, m->type, size, align);
 		goto err_alloc;
 	}
 	m->mdev = NULL;
@@ -356,8 +355,8 @@ int mdw_mem_pool_flush(struct mdw_mem *m)
 
 	mdw_trace_begin("apumdw:pool_flush|size:%u", m->dva_size);
 	/* TODO: cacheable command buffer */
-	mdw_drv_err("cacheable buffer: pool: 0x%llx, mem: 0x%llx",
-		(uint64_t)m->pool, (uint64_t)m);
+	pr_err("[error] %s: cacheable buffer: pool: 0x%llx, mem: 0x%llx",
+			__func__, (uint64_t)m->pool, (uint64_t)m);
 	mdw_trace_end();
 
 	return -EINVAL;
@@ -374,8 +373,8 @@ int mdw_mem_pool_invalidate(struct mdw_mem *m)
 
 	mdw_trace_begin("apumdw:pool_invalidate|size:%u", m->dva_size);
 	/* TODO: cacheable command buffer */
-	mdw_drv_err("cacheable buffer: pool: 0x%llx, mem: 0x%llx",
-		(uint64_t)m->pool, (uint64_t)m);
+	pr_err("[error] %s: cacheable buffer: pool: 0x%llx, mem: 0x%llx",
+			__func__, (uint64_t)m->pool, (uint64_t)m);
 	mdw_trace_end();
 
 	return -EINVAL;

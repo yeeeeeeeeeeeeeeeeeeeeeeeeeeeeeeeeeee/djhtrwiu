@@ -28,8 +28,8 @@ int mdw_dev_init(struct mdw_device *mdev)
 {
 	int ret = -ENODEV;
 
-	mdw_drv_info("mdw dev init type(%d-%u)\n",
-		mdev->driver_type, mdev->mdw_ver);
+	dev_info(mdev->dev, "mdw dev init type(%d-%u)\n",
+			mdev->driver_type, mdev->mdw_ver);
 
 	INIT_LIST_HEAD(&mdev->d_cmds);
 	mutex_init(&mdev->c_mtx);
@@ -40,7 +40,7 @@ int mdw_dev_init(struct mdw_device *mdev)
 
 	switch (mdev->driver_type) {
 	case MDW_DRIVER_TYPE_PLATFORM:
-		mdw_drv_err("not support platform probe\n");
+		dev_err(mdev->dev, "[error] not support platform probe\n");
 		break;
 	case MDW_DRIVER_TYPE_RPMSG:
 		mdw_rv_set_func(mdev);

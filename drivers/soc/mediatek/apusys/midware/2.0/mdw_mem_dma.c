@@ -91,8 +91,8 @@ static int mdw_mem_dma_allocate_sgt(const char *buf,
 		(uint64_t)buf, len, nr_pages);
 
 	if (!pages) {
-		mdw_drv_err("No Page 0x%llx, len: 0x%lx, nr_pages: %d\n",
-				(uint64_t)buf, len, nr_pages);
+		pr_err("[error] %s: No Page 0x%llx, len: 0x%lx, nr_pages: %d\n",
+				__func__, (uint64_t)buf, len, nr_pages);
 		return -ENOMEM;
 	}
 
@@ -108,7 +108,7 @@ static int mdw_mem_dma_allocate_sgt(const char *buf,
 			pages[index] = kmap_to_page((void *)p);
 		if (!pages[index]) {
 			kvfree(pages);
-			mdw_drv_err("map failed\n");
+			pr_err("[error] %s: map failed\n", __func__);
 			return -EFAULT;
 		}
 		p += PAGE_SIZE;
@@ -123,7 +123,7 @@ static int mdw_mem_dma_allocate_sgt(const char *buf,
 		offset_in_page(buf), len, GFP_KERNEL);
 	kvfree(pages);
 	if (ret) {
-		mdw_drv_err("sg_alloc_table_from_pages: %d\n", ret);
+		pr_err("%s: sg_alloc_table_from_pages: %d\n", __func__, ret);
 		return ret;
 	}
 
@@ -259,7 +259,7 @@ static int mdw_dmabuf_invalidate(struct dma_buf *dbuf,
 	struct mdw_mem_dma *mdbuf = m->priv;
 
 	if (!mdbuf->vaddr) {
-		mdw_drv_err("mdbuf vaddr NULL\n");
+		pr_err("[error] %s: mdbuf vaddr NULL\n", __func__);
 		return -EINVAL;
 	}
 
@@ -280,7 +280,7 @@ static int mdw_dmabuf_flush(struct dma_buf *dbuf,
 	struct mdw_mem_dma *mdbuf = m->priv;
 
 	if (!mdbuf->vaddr) {
-		mdw_drv_err("mdbuf vaddr NULL\n");
+		pr_err("[error] %s: mdbuf vaddr NULL\n", __func__);
 		return -EINVAL;
 	}
 
@@ -399,7 +399,7 @@ int mdw_mem_dma_alloc(struct mdw_mem *mem)
 		uncached = true;
 
 	if (!dev) {
-		mdw_drv_err("dev invalid\n");
+		pr_err("[error] %s: dev invalid\n", __func__);
 		ret = -ENOMEM;
 		goto free_mdw_dbuf;
 	}
@@ -415,7 +415,7 @@ int mdw_mem_dma_alloc(struct mdw_mem *mem)
 	if (mdw_mem_dma_allocate_sgt(
 			kva, mdbuf->dma_size, &mdbuf->sgt,
 			uncached, &mdbuf->vaddr)) {
-		mdw_drv_err("get sgt: failed\n");
+		dev_err(dev, "[error] get sgt: failed\n");
 		ret = -ENOMEM;
 		goto free_buf;
 	}
@@ -428,7 +428,7 @@ int mdw_mem_dma_alloc(struct mdw_mem *mem)
 
 	mem->dbuf = dma_buf_export(&exp_info);
 	if (IS_ERR(mem->dbuf)) {
-		mdw_drv_err("dma_buf_export Fail\n");
+		dev_err(dev, "[error] dma_buf_export Fail\n");
 		ret = -ENOMEM;
 		goto free_sgt;
 	}

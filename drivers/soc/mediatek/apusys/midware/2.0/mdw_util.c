@@ -24,15 +24,15 @@ int mdw_util_ioctl(struct mdw_fpriv *mpriv, void *data)
 
 	case MDW_UTIL_IOCTL_UCMD:
 		if (!in->ucmd.size || !in->ucmd.handle) {
-			mdw_drv_err("invalid ucmd(%u/0x%llx) param\n",
-				in->ucmd.size, in->ucmd.handle);
+			dev_err(mpriv->mdev->dev, "[error] invalid ucmd(%u/0x%llx) param\n",
+					in->ucmd.size, in->ucmd.handle);
 			ret = -EINVAL;
 			break;
 		}
 
 		if (args->in.ucmd.size > MDW_UTIL_CMD_MAX_SIZE) {
-			mdw_drv_err("util cmd over size(%u/%u)\n",
-				args->in.ucmd.size, MDW_UTIL_CMD_MAX_SIZE);
+			dev_err(mpriv->mdev->dev, "[error] util cmd over size(%u/%u)\n",
+					args->in.ucmd.size, MDW_UTIL_CMD_MAX_SIZE);
 			ret = -EINVAL;
 			break;
 		}
@@ -52,7 +52,7 @@ int mdw_util_ioctl(struct mdw_fpriv *mpriv, void *data)
 		ret = mdev->dev_funcs->ucmd(mdev, in->ucmd.dev_type,
 			mem_ucmd, in->ucmd.size);
 		if (ret) {
-			mdw_drv_err("dev(%d) ucmd fail\n", in->ucmd.dev_type);
+			dev_err(mpriv->mdev->dev, "[error] dev(%d) ucmd fail\n", in->ucmd.dev_type);
 			goto free_ucmd;
 		}
 
@@ -65,7 +65,7 @@ free_ucmd:
 		break;
 
 	default:
-		mdw_drv_err("invalid util op code(%d)\n", args->in.op);
+		dev_err(mpriv->mdev->dev, "[error] invalid util op code(%d)\n", args->in.op);
 		ret = -EINVAL;
 		break;
 	}

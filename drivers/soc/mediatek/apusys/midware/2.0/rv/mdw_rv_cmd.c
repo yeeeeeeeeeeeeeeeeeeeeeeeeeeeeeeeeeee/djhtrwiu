@@ -105,7 +105,7 @@ static void mdw_rv_cmd_set_affinity(struct mdw_cmd *c, bool enable)
 			apu_ipi_affin_enable_ptr();
 		}
 		else{
-			mdw_drv_err("apu_ipi_affin_enable is not registered\n");
+			pr_err("[error] %s: apu_ipi_affin_enable is not registered\n", __func__);
 		}
 	} else {
 		if(apu_ipi_affin_disable_ptr){
@@ -113,7 +113,7 @@ static void mdw_rv_cmd_set_affinity(struct mdw_cmd *c, bool enable)
 			apu_ipi_affin_disable_ptr();
 		}
 		else{
-			mdw_drv_err("apu_ipi_affin_disable_ptr is not registered\n");
+			pr_err("[error] %s: apu_ipi_affin_disable_ptr is not registered\n", __func__);
 		}
 	}
 }
@@ -183,8 +183,8 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 	/* check mem address for rv */
 	if (MDW_IS_HIGHADDR(c->exec_infos->device_va) ||
 		MDW_IS_HIGHADDR(c->cmdbufs->device_va)) {
-		mdw_drv_err("rv dva high addr(0x%llx/0x%llx)\n",
-			c->cmdbufs->device_va, c->exec_infos->device_va);
+		dev_err(mpriv->mdev->dev, "[error] rv dva high addr(0x%llx/0x%llx)\n",
+				c->cmdbufs->device_va, c->exec_infos->device_va);
 		goto out;
 	}
 
@@ -208,15 +208,15 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 	cmdbuf_infos_ofs = cb_size;
 	cb_size += (c->num_cmdbufs * sizeof(struct mdw_rv_msg_cb));
 	if (cb_size < (c->num_cmdbufs * sizeof(struct mdw_rv_msg_cb))) {
-		mdw_drv_err("cb_size overflow(%u) cmdbufs(%u*%lu)\n",
-			cb_size, c->num_cmdbufs, sizeof(struct mdw_rv_msg_cb));
+		dev_err(mpriv->mdev->dev, "[error] cb_size overflow(%u) cmdbufs(%u*%lu)\n",
+				cb_size, c->num_cmdbufs, sizeof(struct mdw_rv_msg_cb));
 		goto free_rc;
 	}
 	exec_infos_ofs = cb_size;
 	cb_size += c->exec_infos->size;
 	if (cb_size < c->exec_infos->size) {
-		mdw_drv_err("cb_size overflow(%u) exec_infos size(%u)\n",
-			cb_size, c->exec_infos->size);
+		dev_err(mpriv->mdev->dev, "[error] cb_size overflow(%u) exec_infos size(%u)\n",
+				cb_size, c->exec_infos->size);
 		goto free_rc;
 	}
 
@@ -224,8 +224,7 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 	rc->cb = mdw_mem_pool_alloc(&mpriv->cmd_buf_pool, cb_size,
 		MDW_DEFAULT_ALIGN);
 	if (!rc->cb) {
-		mdw_drv_err("c(0x%llx) alloc cb size(%u) fail\n",
-			c->kid, cb_size);
+		dev_err(mpriv->mdev->dev, "[error] c(0x%llx) alloc cb size(%u) fail\n",c->kid, cb_size);
 		goto free_rc;
 	}
 
@@ -302,8 +301,8 @@ reuse:
 	c->einfos->c.sc_rets = 0;
 
 	if (mdw_mem_flush(mpriv, rc->cb))
-		mdw_drv_warn("s(0x%llx) c(0x%llx/0x%llx) flush rv cbs(%u) fail\n",
-			(uint64_t)c->mpriv, c->kid, c->rvid, rc->cb->size);
+		dev_info(mpriv->mdev->dev, "[warn] s(0x%llx) c(0x%llx/0x%llx) flush rv cbs(%u) fail\n",
+				(uint64_t)c->mpriv, c->kid, c->rvid, rc->cb->size);
 
 	mdw_rv_cmd_set_affinity(c, true);
 
@@ -324,17 +323,17 @@ static void mdw_rv_cmd_done(struct mdw_rv_cmd *rc, int ret)
 
 	/* invalidate */
 	if (mdw_mem_invalidate(c->mpriv, rc->cb))
-		mdw_drv_warn("s(0x%llx) c(0x%llx/0x%llx/0x%llx) invalidate rcbs(%u) fail\n",
-			(uint64_t)c->mpriv, c->uid, c->kid,
-			c->rvid, rc->cb->size);
+		pr_info("[warn] %s: s(0x%llx) c(0x%llx/0x%llx/0x%llx) invalidate rcbs(%u) fail\n",
+				__func__, (uint64_t)c->mpriv, c->uid, c->kid,
+				c->rvid, rc->cb->size);
 
 	/* copy exec infos */
 	rmc = (struct mdw_rv_msg_cmd *)rc->cb->vaddr;
 	if (rmc->exec_infos_offset + c->exec_infos->size != rc->cb->size) {
-		mdw_drv_warn("c(0x%llx/0x%llx/0x%llx) execinfos size(%u/%u) not matched\n",
-			c->uid, c->kid, c->rvid,
-			rmc->exec_infos_offset + c->exec_infos->size,
-			rc->cb->size);
+		pr_info("[warn] %s: c(0x%llx/0x%llx/0x%llx) execinfos size(%u/%u) not matched\n",
+				__func__, c->uid, c->kid, c->rvid,
+				rmc->exec_infos_offset + c->exec_infos->size,
+				rc->cb->size);
 	} else {
 		memcpy(c->exec_infos->vaddr,
 			rc->cb->vaddr + rmc->exec_infos_offset,

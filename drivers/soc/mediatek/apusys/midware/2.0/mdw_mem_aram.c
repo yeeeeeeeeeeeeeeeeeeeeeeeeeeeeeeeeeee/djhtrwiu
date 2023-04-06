@@ -43,7 +43,7 @@ static int mdw_mem_aram_attach(struct dma_buf *dbuf,
 	/* check type */
 	if (m->type >= MDW_MEM_TYPE_MAX ||
 		m->type == MDW_MEM_TYPE_MAIN) {
-		mdw_drv_err("invalid type(%u)\n", m->type);
+		pr_err("[error] %s: invalid type(%u)\n", __func__, m->type);
 		return -EINVAL;
 	}
 
@@ -67,8 +67,8 @@ static int mdw_mem_aram_attach(struct dma_buf *dbuf,
 	} else {
 		ret = mdw_rvs_mem_map((uint64_t)m->mpriv, am->sid, &am->dma_addr);
 		if (ret) {
-			mdw_drv_err("apumem(0x%llx/%u) map fail\n",
-				(uint64_t)m->mpriv, am->sid);
+			pr_err("[error] %s: apumem(0x%llx/%u) map fail\n",
+					__func__, (uint64_t)m->mpriv, am->sid);
 			goto free_table;
 		}
 	}
@@ -117,8 +117,8 @@ static void mdw_mem_aram_detach(struct dma_buf *dbuf,
 	} else {
 		ret = mdw_rvs_mem_unmap((uint64_t)m->mpriv, am->sid);
 		if (ret) {
-			mdw_drv_warn("s(0x%llx) unmap sid(%u) fail\n",
-				(uint64_t)m->mpriv, am->sid);
+			pr_info("[warn] %s: s(0x%llx) unmap sid(%u) fail\n",
+					__func__, (uint64_t)m->mpriv, am->sid);
 		}
 	}
 
@@ -160,8 +160,7 @@ static void mdw_mem_aram_unprepare(struct mdw_mem_aram *am)
 		break;
 
 	default:
-		mdw_drv_warn("not support apumem(%u)\n",
-			am->m->type);
+		pr_info("[warn] %s: not support apumem(%u)\n", __func__, am->m->type);
 		break;
 	}
 }
@@ -200,15 +199,15 @@ static int mdw_mem_aram_prepare(struct mdw_fpriv *mpriv,
 		ret = mdw_rvs_mem_alloc(am->m->type,
 			am->m->size, &am->addr, &am->sid);
 		if (ret) {
-			mdw_drv_err("alloc apuram(%u/%u) fail(%d)\n",
-				am->m->type, am->m->size, ret);
+			dev_err(mpriv->mdev->dev, "[error] alloc apuram(%u/%u) fail(%d)\n",
+					am->m->type, am->m->size, ret);
 		} else {
 			am->dma_size = am->m->size;
 		}
 		break;
 
 	default:
-		mdw_drv_warn("not support apumem(%u)\n", am->m->type);
+		dev_info(mpriv->mdev->dev, "[warn] not support apumem(%u)\n", am->m->type);
 		ret = -EINVAL;
 		break;
 	}
@@ -278,7 +277,7 @@ int mdw_mem_aram_alloc(struct mdw_mem *m)
 
 	ret = mdw_mem_aram_prepare(m->mpriv, am);
 	if (ret) {
-		mdw_drv_err("prepare apumem(%u) fail\n", m->type);
+		pr_err("[error] %s: prepare apumem(%u) fail\n", __func__, m->type);
 		goto free_aram;
 	}
 
@@ -289,7 +288,7 @@ int mdw_mem_aram_alloc(struct mdw_mem *m)
 	exp_info.priv = m;
 	m->dbuf = dma_buf_export(&exp_info);
 	if (IS_ERR(m->dbuf)) {
-		mdw_drv_err("dma_buf_export Fail\n");
+		pr_err("[error] %s: dma_buf_export Fail\n", __func__);
 		ret = -ENOMEM;
 		goto unprepare_aram;
 	}
