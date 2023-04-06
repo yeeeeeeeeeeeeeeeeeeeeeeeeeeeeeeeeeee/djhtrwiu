@@ -1153,13 +1153,12 @@ static void process_prepared_discard_passdown_pt1(struct dm_thin_new_mapping *m)
 	dm_block_t data_end = m->data_block + (m->virt_end - m->virt_begin);
 
 	/*
-	 * Only this thread allocates blocks, so we can be sure that the
-	 * newly unmapped blocks will not be allocated before the end of
-	 * the function.
+	 * Increment the unmapped blocks.  This prevents a race between the
+	 * passdown io and reallocation of freed blocks.
 	 */
-	r = dm_thin_remove_range(tc->td, m->virt_begin, m->virt_end);
+	r = dm_pool_inc_data_range(pool->pmd, m->data_block, data_end);
 	if (r) {
-		metadata_operation_failed(pool, "dm_thin_remove_range", r);
+		metadata_operation_failed(pool, "dm_pool_inc_data_range", r);
 		bio_io_error(m->bio);
 		cell_defer_no_holder(tc, m->cell);
 		mempool_free(m, &pool->mapping_pool);
@@ -1167,12 +1166,13 @@ static void process_prepared_discard_passdown_pt1(struct dm_thin_new_mapping *m)
 	}
 
 	/*
-	 * Increment the unmapped blocks.  This prevents a race between the
-	 * passdown io and reallocation of freed blocks.
+	 * Only this thread allocates blocks, so we can be sure that the
+	 * newly unmapped blocks will not be allocated before the end of
+	 * the function.
 	 */
-	r = dm_pool_inc_data_range(pool->pmd, m->data_block, data_end);
+	r = dm_thin_remove_range(tc->td, m->virt_begin, m->virt_end);
 	if (r) {
-		metadata_operation_failed(pool, "dm_pool_inc_data_range", r);
+		metadata_operation_failed(pool, "dm_thin_remove_range", r);
 		bio_io_error(m->bio);
 		cell_defer_no_holder(tc, m->cell);
 		mempool_free(m, &pool->mapping_pool);
