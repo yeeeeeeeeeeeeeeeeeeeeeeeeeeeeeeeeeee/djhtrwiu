@@ -16,6 +16,23 @@
       "message": "Raul,\n\nCan you pls review this patch, rest in the train are +2\u0027d.\n\nThanks.",
       "revId": "55231957d9dfd5c6178e4a763fc06462308f605d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "203bf299_84a6fc19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2023-04-10T15:17:19Z",
+      "side": 1,
+      "message": "LGTM. Part of the patch series has a merge conflict though.",
+      "revId": "55231957d9dfd5c6178e4a763fc06462308f605d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
