@@ -5,10 +5,8 @@
 
 #include <linux/rpmsg.h>
 #include "mdw_cmn.h"
-#include "mdw_trace.h"
 #include "mdw_rv.h"
 #include "mdw_rv_msg.h"
-#include "mdw_rv_tag.h"
 #define CREATE_TRACE_POINTS
 #include "mdw_rv_events.h"
 #include "mdw_mem_rsc.h"
@@ -58,9 +56,7 @@ static int mdw_rv_dev_send_msg(struct mdw_rv_dev *mrdev, struct mdw_ipi_msg_sync
 
 	/* send & retry */
 	for (i = 0; i < cnt; i++) {
-		mdw_trace_begin("apumdw:send_ipi|msg:0x%llx", s_msg->msg.sync_id);
 		ret = rpmsg_send(mrdev->ept, &s_msg->msg, sizeof(s_msg->msg));
-		mdw_trace_end();
 
 		/* send busy, retry */
 		if (ret == -EBUSY || ret == -EAGAIN) {
@@ -185,7 +181,6 @@ static void mdw_rv_ipi_cmplt_cmd(struct mdw_ipi_msg_sync *s_msg)
 		pr_err("[error] %s: cmd(%p/0x%llx) ret(%d/0x%llx) time(%llu) pid(%d/%d)\n",
 				__func__, c->mpriv, c->kid, ret, c->einfos->c.sc_rets,
 				c->einfos->c.total_us, c->pid, c->tgid);
-	mdw_cmd_trace(rc->c, MDW_CMD_DONE);
 	mrdev->cmd_funcs->done(rc, ret);
 }
 
@@ -202,12 +197,10 @@ static int mdw_rv_dev_send_cmd(struct mdw_rv_dev *mrdev, struct mdw_rv_cmd *rc)
 	rc->s_msg.msg.c.size = rc->cb->size;
 	rc->s_msg.msg.c.start_ts_ns = rc->start_ts_ns;
 	rc->s_msg.complete = mdw_rv_ipi_cmplt_cmd;
-	mdw_cmd_trace(rc->c, MDW_CMD_START);
 
 	/* send */
 	ret = mdw_rv_dev_send_msg(mrdev, &rc->s_msg);
 	if (ret) {
-		mdw_cmd_trace(rc->c, MDW_CMD_DONE);
 		dev_err(mrdev->mdev->dev, "[error] pid(%d) send msg fail\n", task_pid_nr(current));
 	}
 
@@ -219,9 +212,6 @@ int mdw_rv_dev_run_cmd(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 	struct mdw_rv_dev *mrdev = (struct mdw_rv_dev *)mpriv->mdev->dev_specific;
 	struct mdw_rv_cmd *rc = NULL;
 	int ret = 0;
-	uint64_t kid = c->kid, uid = c->uid;
-
-	mdw_trace_begin("apumdw:dev_run|cmd:0x%llx/0x%llx", uid, kid);
 
 	rc = mrdev->cmd_funcs->create(mpriv, c);
 	if (!rc) {
@@ -235,7 +225,6 @@ int mdw_rv_dev_run_cmd(struct mdw_fpriv *mpriv, struct mdw_cmd *c)
 	mutex_unlock(&mrdev->mtx);
 
 out:
-	mdw_trace_end();
 	return ret;
 }
 
@@ -309,8 +298,6 @@ int mdw_rv_dev_get_param(struct mdw_rv_dev *mrdev, enum mdw_info_type type, uint
 	case MDW_INFO_NORMAL_TASK_DMA:
 		*val = mrdev->stat->task_num[APUSYS_DEVICE_EDMA][MDW_QUEUE_NORMAL];
 		break;
-	case MDW_INFO_MIN_DTIME:
-	case MDW_INFO_MIN_ETIME:
 	case MDW_INFO_RESERV_TIME_REMAIN:
 		memset(&msg, 0, sizeof(msg));
 		msg.id = MDW_IPI_PARAM;

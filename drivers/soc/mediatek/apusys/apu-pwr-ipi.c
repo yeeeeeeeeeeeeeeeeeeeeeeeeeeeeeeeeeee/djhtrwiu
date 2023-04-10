@@ -25,19 +25,6 @@ struct apu_power_rpmsg {
 	int initialized;
 };
 
-enum apupwr_rpmsg_cmd get_curr_rpmsg_cmd(struct apu_power *apupwr)
-{
-	struct rpmsg_device *rpdev = apupwr->tx_rpmsg_device;
-	struct apu_power_rpmsg *power_rpmsg = dev_get_drvdata(&rpdev->dev);
-
-	if (!power_rpmsg || !power_rpmsg->initialized) {
-		dev_err(&rpdev->dev, "%s: rpmsg not valid\n", __func__);
-		return APUPWR_RPMSG_CMD_MAX;
-	}
-
-	return power_rpmsg->curr_rpmsg_cmd;
-}
-
 int apu_power_tx_send(struct apu_power *apupwr,
 		      struct apupwr_rpmsg_data *rpmsg_data,
 		      int timeout)
@@ -164,16 +151,6 @@ static int apu_power_tx_callback(struct rpmsg_device *rpdev, void *data,
 	complete(&power_rpmsg->comp);
 
 	return ret;
-}
-
-void apu_power_test_ipi_wakeup_apu(struct apu_power *apupwr)
-{
-	struct apupwr_rpmsg_data rpmsg_data;
-
-	memset(&rpmsg_data, 0, sizeof(struct apupwr_rpmsg_data));
-	rpmsg_data.cmd = APUPWR_CURR_STATUS;
-	rpmsg_data.data0 = 0x0; /* pseudo data */
-	apu_power_tx_send(apupwr, &rpmsg_data, 100);
 }
 
 static int apu_power_tx_probe(struct rpmsg_device *rpdev)

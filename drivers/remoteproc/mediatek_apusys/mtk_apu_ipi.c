@@ -477,132 +477,6 @@ int apu_ipi_config_init(struct mtk_apu *apu)
 	return 0;
 }
 
-#if IS_ENABLED(CONFIG_DEBUG_FS)
-
-extern int apu_keep_awake;
-
-#define APU_IPI_DNAME	"apu_ipi"
-#define APU_IPI_FNAME	"ipi_dbg"
-static struct dentry *ipi_dbg_root, *ipi_dbg_file;
-
-static int apu_ipi_dbg_show(struct seq_file *s, void *unused)
-{
-	seq_printf(s, "keep_awake = %d\n", apu_keep_awake);
-
-	return 0;
-}
-
-static int apu_ipi_dbg_open(struct inode *inode, struct file *file)
-{
-	return single_open(file, apu_ipi_dbg_show, inode->i_private);
-}
-
-enum {
-	CMD_KEEP_AWAKE = 0,
-};
-
-static void apu_ipi_dbg_set_params(int cmd, unsigned int *args,
-				   int cnt)
-{
-	switch (cmd) {
-	case CMD_KEEP_AWAKE:
-		apu_keep_awake = args[0];
-		break;
-	default:
-		pr_info("%s: unknown cmd %d\n", __func__, cmd);
-	}
-}
-
-#define IPI_DBG_MAX_ARGS	(1)
-static ssize_t apu_ipi_dbg_write(struct file *flip, const char __user *buffer,
-				 size_t count, loff_t *f_pos)
-{
-	char *tmp, *ptr, *token;
-	unsigned int args[IPI_DBG_MAX_ARGS];
-	int cmd;
-	int ret, i;
-
-	tmp = kzalloc(count + 1, GFP_KERNEL);
-	if (!tmp)
-		return -ENOMEM;
-
-	ret = copy_from_user(tmp, buffer, count);
-	if (ret) {
-		pr_info("%s: failed to copy user data, ret=%d\n",
-			__func__, ret);
-		goto out;
-	}
-
-	tmp[count] = '\0';
-	ptr = tmp;
-
-	token = strsep(&ptr, " ");
-	if (strcmp(token, "keep_awake") == 0) {
-		cmd = CMD_KEEP_AWAKE;
-	} else {
-		ret = -EINVAL;
-		pr_info("%s: unknown ipi dbg cmd: %s\n", __func__, token);
-		goto out;
-	}
-
-	for (i = 0; i < IPI_DBG_MAX_ARGS && (token = strsep(&ptr, " ")); i++) {
-		ret = kstrtoint(token, 10, &args[i]);
-		if (ret) {
-			pr_info("%s: invalid parameter i=%d, p=%s\n",
-				__func__, i, token);
-			goto out;
-		}
-	}
-
-	apu_ipi_dbg_set_params(cmd, args, i);
-	ret = count;
-
-out:
-	kfree(tmp);
-
-	return ret;
-}
-
-static const struct file_operations apu_ipi_dbg_fops = {
-	.open = apu_ipi_dbg_open,
-	.read = seq_read,
-	.llseek = seq_lseek,
-	.release = single_release,
-	.write = apu_ipi_dbg_write,
-};
-
-static int apu_ipi_dbg_init(void)
-{
-	ipi_dbg_root = debugfs_create_dir(APU_IPI_DNAME, NULL);
-	if (IS_ERR_OR_NULL(ipi_dbg_root)) {
-		pr_info("%s: failed to create debug dir %s\n",
-			__func__, APU_IPI_DNAME);
-		return -EINVAL;
-	}
-
-	ipi_dbg_file = debugfs_create_file(APU_IPI_FNAME, (0644), ipi_dbg_root,
-					   NULL, &apu_ipi_dbg_fops);
-	if (IS_ERR_OR_NULL(ipi_dbg_file)) {
-		pr_info("%s: failed to create debug file %s\n",
-			__func__, APU_IPI_FNAME);
-		debugfs_remove_recursive(ipi_dbg_root);
-		return -EINVAL;
-	}
-
-	return 0;
-}
-
-static void apu_ipi_dbg_exit(void)
-{
-	debugfs_remove(ipi_dbg_file);
-	debugfs_remove_recursive(ipi_dbg_root);
-}
-
-#else
-static int apu_ipi_dbg_init(void) { return 0; }
-static void apu_ipi_dbg_exit(void) { }
-#endif
-
 int apu_ipi_affin_enable(void)
 {
 	struct mtk_apu *apu = g_apu;
@@ -641,7 +515,6 @@ int apu_ipi_affin_disable(void)
 
 void apu_ipi_remove(struct mtk_apu *apu)
 {
-	apu_ipi_dbg_exit();
 	if (!IS_ERR(apu->ch))
 		mbox_free_channel(apu->ch);
 	apu_remove_rpmsg_subdev(apu);
@@ -712,8 +585,6 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 		 apu->mbox0_irq_number);
 
 	hw_ops->irq_affin_init(apu);
-
-	apu_ipi_dbg_init();
 
 	apu_hw_register_apu_ipi_send(&apu_ipi_send);
 	apu_mdw_register_ipi_affin_en_disable_v2(apu_ipi_affin_enable, apu_ipi_affin_disable);

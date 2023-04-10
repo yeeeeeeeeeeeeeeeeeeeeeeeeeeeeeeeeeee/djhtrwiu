@@ -5,7 +5,6 @@
 
 #include "mdw_cmn.h"
 #include "mdw_rv.h"
-#include "mdw_rv_tag.h"
 
 static int mdw_rv_sw_init(struct mdw_device *mdev)
 {
@@ -69,8 +68,6 @@ static int mdw_rv_late_init(struct mdw_device *mdev)
 {
 	int ret = 0;
 
-	mdw_rv_tag_init();
-
 	/* init rv device */
 	ret = mdw_rv_dev_init(mdev);
 	if (ret || !mdev->dev_specific) {
@@ -89,7 +86,6 @@ out:
 static void mdw_rv_late_deinit(struct mdw_device *mdev)
 {
 	mdw_rv_dev_deinit(mdev);
-	mdw_rv_tag_deinit();
 }
 
 static int mdw_rv_run_cmd(struct mdw_fpriv *mpriv, struct mdw_cmd *c)

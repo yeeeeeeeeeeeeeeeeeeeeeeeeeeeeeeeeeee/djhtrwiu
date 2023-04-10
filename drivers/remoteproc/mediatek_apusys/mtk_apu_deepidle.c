@@ -24,10 +24,6 @@
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 
-#if IS_ENABLED(CONFIG_DEBUG_FS)
-int apu_keep_awake;
-#endif
-
 /* cmd */
 enum {
 	DPIDLE_CMD_LOCK_IPI = 0x5a00,

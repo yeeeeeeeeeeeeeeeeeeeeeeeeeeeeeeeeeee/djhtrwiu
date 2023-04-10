@@ -142,20 +142,6 @@ struct apu_power_opp_lmt_info {
 	struct device_opp_limit dev_opp_lmt;
 };
 
-enum apu_power_func_id {
-	APUPWR_FUNC_PWR_OFF = 0,
-	APUPWR_FUNC_PWR_ON,
-	APUPWR_FUNC_OPP_LIMIT_HAL,
-	APUPWR_FUNC_OPP_LIMIT_DBG,
-	APUPWR_FUNC_DUMP_REG,
-	APUPWR_FUNC_DRV_CFG,	/* 5 */
-	APUPWR_FUNC_IPI_TEST,	/* test for wakeup apu through ipi flow */
-	APUPWR_FUNC_ARE_DUMP1,	/* 7 */
-	APUPWR_FUNC_ARE_DUMP2,
-	APUPWR_FUNC_BOOT_HOST,	/* to support multi-user */
-	APUPWR_FUNC_MAX_ID,
-};
-
 enum {
 	APUPWR_DBG_DEV_CTL = 0,
 	APUPWR_DBG_DEV_SET_OPP,
@@ -164,20 +150,6 @@ enum {
 	APUPWR_DBG_CURR_STATUS,
 	APUPWR_DBG_PROFILING,
 	APUPWR_DBG_DPIDLE_SKIP,
-};
-
-enum apu_opp_limit_type {
-	OPP_LIMIT_THERMAL = 0,	/* limit by power API */
-	OPP_LIMIT_HAL,		/* limit by i/o ctl */
-	OPP_LIMIT_DEBUG,	/* limit by i/o ctl */
-};
-
-struct aputop_func_param {
-	enum apu_power_func_id func_id;
-	int param1;
-	int param2;
-	int param3;
-	int param4;
 };
 
 struct apupwr_plat_data {
@@ -239,26 +211,13 @@ struct apupwr_rpmsg_data {
 
 void apu_power_dump_rpc_status(struct apu_power *apupwr,
 			       enum t_acx_id id, struct rpc_status_dump *dump);
-void apu_power_limit_opp(struct apu_power *apupwr,
-			 int vpu_max, int vpu_min, int dla_max, int dla_min,
-			 enum apu_opp_limit_type type);
 
 /* apu power ipi */
 int apu_power_tx_send(struct apu_power *apupwr,
 		      struct apupwr_rpmsg_data *rpmsg_data,
 		      int timeout);
 
-enum apupwr_rpmsg_cmd get_curr_rpmsg_cmd(struct apu_power *apupwr);
-void apu_power_test_ipi_wakeup_apu(struct apu_power *apupwr);
 int apu_power_ipi_init(struct device *dev);
 void apu_power_ipi_exit(struct device *dev);
 
-/* apu power dbgfs */
-#if IS_ENABLED(CONFIG_MTK_APUSYS_DEBUG)
-void apu_power_debugfs_init(struct device *dev);
-void apu_power_debugfs_exit(void);
-#else
-static inline void apu_power_debugfs_init(struct device *dev) { }
-static inline void apu_power_debugfs_exit(void) { }
-#endif
 #endif
