@@ -33,6 +33,29 @@
       "message": "LGTM. Part of the patch series has a merge conflict though.",
       "revId": "55231957d9dfd5c6178e4a763fc06462308f605d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18821017_41c4970d",
+        "filename": "drivers/gpu/drm/amd/amdgpu/amdgpu.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-04-10T17:33:50Z",
+      "side": 1,
+      "message": "Is there a CL to enable this?",
+      "range": {
+        "startLine": 1098,
+        "startChar": 7,
+        "endLine": 1098,
+        "endChar": 26
+      },
+      "revId": "55231957d9dfd5c6178e4a763fc06462308f605d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
