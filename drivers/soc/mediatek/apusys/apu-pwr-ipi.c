@@ -166,6 +166,16 @@ static int apu_power_tx_callback(struct rpmsg_device *rpdev, void *data,
 	return ret;
 }
 
+void apu_power_test_ipi_wakeup_apu(struct apu_power *apupwr)
+{
+	struct apupwr_rpmsg_data rpmsg_data;
+
+	memset(&rpmsg_data, 0, sizeof(struct apupwr_rpmsg_data));
+	rpmsg_data.cmd = APUPWR_CURR_STATUS;
+	rpmsg_data.data0 = 0x0; /* pseudo data */
+	apu_power_tx_send(apupwr, &rpmsg_data, 100);
+}
+
 static int apu_power_tx_probe(struct rpmsg_device *rpdev)
 {
 	struct device *dev = &rpdev->dev;

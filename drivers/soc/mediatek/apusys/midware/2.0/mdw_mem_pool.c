@@ -11,6 +11,7 @@
 #include "mdw_cmn.h"
 #include "mdw_mem_dma.h"
 #include "mdw_mem_pool.h"
+#include "mdw_trace.h"
 #include "mdw_mem_rsc.h"
 
 #define mdw_mem_pool_show(m) \
@@ -27,6 +28,8 @@ static int mdw_mem_pool_chunk_add(struct mdw_mem_pool *pool, uint32_t size)
 	int ret = 0;
 	struct mdw_mem *m;
 	char buf_name[DMA_BUF_NAME_LEN];
+
+	mdw_trace_begin("apumdw:pool_chunk_add|size:%u", size);
 
 	m = mdw_mem_alloc(pool->mpriv, pool->type, size, pool->align,
 		pool->flags, false);
@@ -79,17 +82,23 @@ err_map:
 	mdw_mem_free(pool->mpriv, m);
 
 out:
+	mdw_trace_end();
+
 	return ret;
 }
 
 /* removes a memory chunk from pool, and free it */
 static void mdw_mem_pool_chunk_del(struct mdw_mem *m)
 {
+	uint32_t size = m->size;
+
+	mdw_trace_begin("apumdw:pool_chunk_del|size:%u", size);
 	list_del(&m->p_chunk);
 	mdw_mem_debug("free chunk: pool: 0x%llx, mem: 0x%llx",
 		(uint64_t)m->pool, (uint64_t)m);
 	mdw_mem_unmap(m->mpriv, m);
 	mdw_mem_free(m->mpriv, m);
+	mdw_trace_end();
 }
 
 /* create memory pool */
@@ -106,6 +115,8 @@ int mdw_mem_pool_create(struct mdw_fpriv *mpriv, struct mdw_mem_pool *pool,
 		dev_err(mpriv->mdev->dev, "[error] cacheable pool is unsupported: mpriv: 0x%llx", (uint64_t)mpriv);
 		return -EINVAL;
 	}
+
+	mdw_trace_begin("apumdw:pool_create|size:%u align:%u", size, align);
 
 	pool->mpriv = mpriv;
 	pool->flags = flags;
@@ -139,6 +150,8 @@ err_add:
 		gen_pool_destroy(pool->gp);
 
 out:
+	mdw_trace_end();
+
 	return ret;
 }
 
@@ -152,6 +165,9 @@ static void mdw_mem_pool_release(struct kref *ref)
 	pool = container_of(ref, struct mdw_mem_pool, m_ref);
 	if (IS_ERR_OR_NULL(pool->mpriv))
 		return;
+
+	mdw_trace_begin("apumdw:pool_release|size:%u align:%u",
+		pool->chunk_size, pool->align);
 
 	mpriv = pool->mpriv;
 
@@ -172,6 +188,8 @@ static void mdw_mem_pool_release(struct kref *ref)
 	list_for_each_entry_safe(m, tmp, &pool->m_chunks, p_chunk) {
 		mdw_mem_pool_chunk_del(m);
 	}
+
+	mdw_trace_end();
 }
 
 /* destroy memory pool */
@@ -222,6 +240,9 @@ struct mdw_mem *mdw_mem_pool_alloc(struct mdw_mem_pool *pool, uint32_t size,
 
 	if (!pool || !size)
 		return NULL;
+
+	mdw_trace_begin("apumdw:pool_alloc|size:%u align:%u",
+		size, align);
 
 	/* create mem struct */
 	m = mdw_mem_pool_ent_create(pool);
@@ -283,6 +304,7 @@ out:
 			(uint64_t)m->vaddr, (uint64_t)m->device_va);
 	}
 
+	mdw_trace_end();
 	return m;
 }
 
@@ -303,6 +325,9 @@ void mdw_mem_pool_free(struct mdw_mem *m)
 	size = m->size;
 	align = m->align;
 
+	mdw_trace_begin("apumdw:pool_free|size:%u align:%u",
+		size, align);
+
 	mdw_mem_debug("pool: 0x%llx, mem: 0x%llx, size: %d, kva: 0x%llx, iova: 0x%llx",
 		(uint64_t)pool, (uint64_t)m, m->size,
 		(uint64_t)m->vaddr, (uint64_t)m->device_va);
@@ -315,6 +340,8 @@ void mdw_mem_pool_free(struct mdw_mem *m)
 	mutex_unlock(&pool->m_mtx);
 
 	m->release(m);
+
+	mdw_trace_end();
 }
 
 /* flush a memory, do nothing, if it's non-cacheable */
@@ -326,9 +353,11 @@ int mdw_mem_pool_flush(struct mdw_mem *m)
 	if (m->flags ^ F_MDW_MEM_CACHEABLE)
 		return 0;
 
+	mdw_trace_begin("apumdw:pool_flush|size:%u", m->dva_size);
 	/* TODO: cacheable command buffer */
 	pr_err("[error] %s: cacheable buffer: pool: 0x%llx, mem: 0x%llx",
 			__func__, (uint64_t)m->pool, (uint64_t)m);
+	mdw_trace_end();
 
 	return -EINVAL;
 }
@@ -342,9 +371,11 @@ int mdw_mem_pool_invalidate(struct mdw_mem *m)
 	if (m->flags ^ F_MDW_MEM_CACHEABLE)
 		return 0;
 
+	mdw_trace_begin("apumdw:pool_invalidate|size:%u", m->dva_size);
 	/* TODO: cacheable command buffer */
 	pr_err("[error] %s: cacheable buffer: pool: 0x%llx, mem: 0x%llx",
 			__func__, (uint64_t)m->pool, (uint64_t)m);
+	mdw_trace_end();
 
 	return -EINVAL;
 }

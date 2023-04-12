@@ -29,6 +29,12 @@ struct plat_cfg_data {
 	uint16_t freq[4];
 };
 
+struct drv_cfg_data {
+	int8_t log_level;
+	int8_t dvfs_debounce;    /* debounce unit: ms */
+	int8_t disable_hw_meter; /* 1: disable hw meter read volt/freq */
+};
+
 /* reg_name need to 1-1 mapping DTS's name */
 static const char * const reg_name[APUPW_MAX_REGS] = {
 	"sys_spm", "apu_rcx", "apu_vcore", "apu_md32_mbox",
@@ -37,6 +43,7 @@ static const char * const reg_name[APUPW_MAX_REGS] = {
 	"apu_acx0", "apu_acx0_rpc_lite",
 };
 static struct platform_device *this_pdev;
+static int apu_power_func_sel;
 
 static int check_pwr_data(struct apu_power *apupwr)
 {
@@ -45,6 +52,34 @@ static int check_pwr_data(struct apu_power *apupwr)
 		return -ENODEV;
 	}
 	return 0;
+}
+
+static uint32_t apusys_pwr_smc_call(struct device *dev, uint32_t smc_id,
+				    uint32_t a2)
+{
+	struct arm_smccc_res res;
+
+	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, smc_id,
+			a2, 0, 0, 0, 0, 0, &res);
+	if (((int) res.a0) < 0)
+		dev_info(dev, "%s: smc call %d return error(%ld)\n",
+				__func__,
+				smc_id, res.a0);
+	return res.a0;
+}
+
+static void apu_power_limit_opp_with_type(struct apu_power *apupwr,
+			     		  struct aputop_func_param aputop,
+			     		  enum apu_opp_limit_type type)
+{
+	int vpu_max, vpu_min, dla_max, dla_min;
+
+	vpu_max = aputop.param1;
+	vpu_min = aputop.param2;
+	dla_max = aputop.param3;
+	dla_min = aputop.param4;
+
+	apu_power_limit_opp(apupwr, vpu_max, vpu_min, dla_max, dla_min, type);
 }
 
 static void apu_power_dump_res(struct device *dev)
@@ -453,6 +488,111 @@ static int apu_power_remove(struct platform_device *pdev)
 
 	return 0;
 }
+
+static int set_apu_power_func_param(const char *buf,
+				    const struct kernel_param *kp)
+{
+	struct apu_power *apupwr = platform_get_drvdata(this_pdev);
+	struct device *dev = apupwr->dev;
+	struct aputop_func_param aputop;
+	struct drv_cfg_data cfg;
+	uint32_t reg_data = 0x0;
+	char dump_buf[32] = {0};
+	int arg_cnt = 0;
+	int ret = 0;
+
+	if (check_pwr_data(apupwr))
+		return -ENODEV;
+
+	mutex_lock(&apupwr->apu_power_cb_mtx);
+
+	memset(&aputop, 0, sizeof(struct aputop_func_param));
+	arg_cnt = sscanf(buf, "%d %d %d %d %d", &aputop.func_id,
+						&aputop.param1, &aputop.param2,
+						&aputop.param3, &aputop.param4);
+
+	if (arg_cnt > 5) {
+		dev_err(dev, "%s:  invalid input: %s, arg_cnt(%d)\n",
+			__func__, buf, arg_cnt);
+		return -EINVAL;
+	}
+
+	dev_info(dev, "%s: (%d,%d,%d,%d,%d)\n", __func__, aputop.func_id,
+					        aputop.param1, aputop.param2,
+						aputop.param3, aputop.param4);
+
+	switch (aputop.func_id) {
+	case APUPWR_FUNC_PWR_OFF:
+		pm_runtime_put_sync(apupwr->dev);
+		break;
+	case APUPWR_FUNC_PWR_ON:
+		pm_runtime_get_sync(apupwr->dev);
+		break;
+	case APUPWR_FUNC_OPP_LIMIT_HAL:
+		apu_power_limit_opp_with_type(apupwr, aputop, OPP_LIMIT_HAL);
+		break;
+	case APUPWR_FUNC_OPP_LIMIT_DBG:
+		apu_power_limit_opp_with_type(apupwr, aputop, OPP_LIMIT_DEBUG);
+		break;
+	case APUPWR_FUNC_DUMP_REG:
+		apu_power_dump_res(dev);
+
+		memset(dump_buf, 0, sizeof(dump_buf));
+		ret = snprintf(dump_buf, 32, "phys 0x%08x: ",
+				(u32)(apupwr->phy_addr[apu_rpc]));
+		if (ret <= 0)
+			dev_dbg(dev, "%s: snprintf fail\n", __func__);
+		print_hex_dump(KERN_ERR, dump_buf, DUMP_PREFIX_OFFSET, 16, 4,
+				apupwr->regs[apu_rpc], 0x300, true);
+
+		memset(dump_buf, 0, sizeof(dump_buf));
+		ret = snprintf(dump_buf, 32, "phys 0x%08x: ",
+				(u32)(apupwr->phy_addr[apu_pcu]));
+		if (ret <= 0)
+			dev_dbg(dev, "%s: snprintf fail\n", __func__);
+		print_hex_dump(KERN_ERR, dump_buf, DUMP_PREFIX_OFFSET, 16, 4,
+				apupwr->regs[apu_pcu], 0x100, true);
+
+		apusys_pwr_smc_call(dev,
+				    MTK_APUSYS_KERNEL_OP_APUSYS_PWR_DUMP, 0);
+		break;
+	case APUPWR_FUNC_DRV_CFG:
+		cfg.log_level = aputop.param1 & 0xf;
+		cfg.dvfs_debounce = aputop.param2 & 0xf;
+		cfg.disable_hw_meter = aputop.param3 & 0xf;
+
+		reg_data = cfg.log_level | (cfg.dvfs_debounce << 8) |
+			   (cfg.disable_hw_meter << 16);
+
+		writel(reg_data,
+		       apupwr->regs[apu_md32_mbox] + DRV_CFG_SYNC_REG);
+		break;
+	case APUPWR_FUNC_IPI_TEST:
+		apu_power_test_ipi_wakeup_apu(apupwr);
+		break;
+	default:
+		dev_err(dev, "%s invalid func_id : %d\n",
+			__func__, aputop.func_id);
+		return -EINVAL;
+	}
+	mutex_unlock(&apupwr->apu_power_cb_mtx);
+
+	return ret;
+}
+
+static int get_apu_power_func_param(char *buf, const struct kernel_param *kp)
+{
+	return snprintf(buf, 64, "apu_power_func_sel:%d\n", apu_power_func_sel);
+}
+
+static struct kernel_param_ops apu_power_func_ops = {
+	.set = set_apu_power_func_param,
+	.get = get_apu_power_func_param,
+};
+module_param_cb(apu_power_func_sel, &apu_power_func_ops,
+		&apu_power_func_sel, 0644);
+__MODULE_PARM_TYPE(apu_power_func_sel, "int");
+MODULE_PARM_DESC(apu_power_func_sel, "trigger apu top func by parameter");
 
 static const struct apupwr_plat_data mt8188_plat_data = {
 	.plat_name             = "mt8188_apupwr",

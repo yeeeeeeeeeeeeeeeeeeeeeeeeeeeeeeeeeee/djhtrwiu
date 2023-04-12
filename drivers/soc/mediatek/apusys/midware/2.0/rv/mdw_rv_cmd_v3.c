@@ -6,6 +6,7 @@
 #include "mdw_rv.h"
 #include "mdw_cmn.h"
 #include "mdw_mem_pool.h"
+#include "mdw_trace.h"
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
 
@@ -158,11 +159,13 @@ static int mdw_rv_cmd_delete(struct mdw_cmd *c)
 	if (!rc)
 		return -EINVAL;
 
+	mdw_trace_begin("apumdw:rv_cmd_delete");
 	mdw_rv_cmd_set_affinity(c, false);
 	mdw_mem_pool_free(rc->cb);
 	kfree(rc);
 	c->internal_cmd = NULL;
 	c->del_internal = NULL;
+	mdw_trace_end();
 
 	return 0;
 }
@@ -178,6 +181,8 @@ static struct mdw_rv_cmd *mdw_rv_cmd_create(struct mdw_fpriv *mpriv,
 	struct mdw_rv_msg_sc *rmsc = NULL;
 	struct mdw_rv_msg_cb *rmcb = NULL;
 	struct mdw_rv_sc_link *rl = NULL;
+
+	mdw_trace_begin("apumdw:rv_cmd_create");
 
 	/* reuse internal cmd if exist */
 	if (c->internal_cmd) {
@@ -343,6 +348,7 @@ free_rc:
 	kfree(rc);
 	rc = NULL;
 out:
+	mdw_trace_end();
 	return rc;
 }
 
