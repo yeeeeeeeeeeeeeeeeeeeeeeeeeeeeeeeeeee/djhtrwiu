@@ -2475,6 +2475,9 @@
 			iommus = <&vdo_iommu M4U_PORT_L0_DISP_OVL0_RDMA0>;
 			mediatek,gce-client-reg =
 				<&gce0 SUBSYS_1c00XXXX 0x0000 0x1000>;
+			mboxes = <&gce0 10 CMDQ_THR_PRIO_1>;
+			mediatek,gce-events =
+				<CMDQ_EVENT_VDO0_DISP_OVL0_O_FRAME_DONE>;
 		};
 
 		rdma0: rdma@1c002000 {
@@ -2598,8 +2601,6 @@
 			mboxes = <&gce0 0 CMDQ_THR_PRIO_4>;
 			#clock-cells = <1>;
 			#reset-cells = <1>;
-			mediatek,gce-events =
-				<CMDQ_EVENT_VDO0_DISP_STREAM_DONE_0>;
 		};
 
 		larb0: larb@1c022000 {
