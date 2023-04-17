@@ -363,6 +363,8 @@ static const struct mtk_ddp_comp_funcs ddp_ovl = {
 	.bgclr_in_off = mtk_ovl_bgclr_in_off,
 	.get_formats = mtk_ovl_get_formats,
 	.get_num_formats = mtk_ovl_get_num_formats,
+	.crc_cnt = mtk_ovl_crc_cnt,
+	.crc = mtk_ovl_crc,
 };
 
 static const struct mtk_ddp_comp_funcs ddp_postmask = {

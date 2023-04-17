@@ -24,6 +24,12 @@
 #define OVL_FME_CPL_INT					BIT(1)
 #define DISP_REG_OVL_INTSTA			0x0008
 #define DISP_REG_OVL_EN				0x000c
+#define OVL_EN						BIT(0)
+#define OVL_HG_FOVL_CK_ON				BIT(8)
+#define OVL_HF_FOVL_CK_ON				BIT(10)
+#define DISP_REG_OVL_TRIG			0x0010
+#define OVL_CRC_EN					BIT(8)
+#define OVL_CRC_CLR					BIT(9)
 #define DISP_REG_OVL_RST			0x0014
 #define DISP_REG_OVL_ROI_SIZE			0x0020
 #define DISP_REG_OVL_DATAPATH_CON		0x0024
@@ -41,6 +47,8 @@
 #define DISP_REG_OVL_RDMA_CTRL(n)		(0x00c0 + 0x20 * (n))
 #define DISP_REG_OVL_RDMA_GMC(n)		(0x00c8 + 0x20 * (n))
 #define DISP_REG_OVL_ADDR_MT2701		0x0040
+#define DISP_REG_OVL_CRC			0x0270
+#define OVL_CRC_OUT_MASK				GENMASK(30, 0)
 #define DISP_REG_OVL_CLRFMT_EXT			0x02D0
 #define DISP_REG_OVL_ADDR_MT8173		0x0f40
 #define DISP_REG_OVL_ADDR(ovl, n)		((ovl)->data->addr + 0x20 * (n))
@@ -101,6 +109,10 @@ static const u32 mt8195_formats[] = {
 	DRM_FORMAT_YUYV,
 };
 
+static const u32 mt8188_ovl_crcs[] = {
+	DISP_REG_OVL_CRC,
+};
+
 struct mtk_disp_ovl_data {
 	unsigned int addr;
 	unsigned int gmc_bits;
@@ -111,6 +123,8 @@ struct mtk_disp_ovl_data {
 	const u32 *formats;
 	size_t num_formats;
 	bool supports_clrfmt_ext;
+	const u32 *crcs;
+	size_t crc_cnt;
 };
 
 /*
@@ -127,6 +141,43 @@ struct mtk_disp_ovl {
 	void				(*vblank_cb)(void *data);
 	void				*vblank_cb_data;
 };
+
+u32 mtk_ovl_crc_cnt(struct device *dev)
+{
+	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+
+	return (u32) ovl->data->crc_cnt;
+}
+
+void mtk_ovl_crc(struct device *dev, struct cmdq_pkt *cmdq_pkt)
+{
+	int i;
+	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+	struct mtk_drm_crtc *mtk_crtc = container_of(cmdq_pkt, struct mtk_drm_crtc, cmdq_handle);
+
+	if (!mtk_crtc->crc.va)
+		return;
+
+	for (i = 0; i < ovl->data->crc_cnt; i++) {
+
+		// put crc to spr1 register
+		cmdq_pkt_read_s(cmdq_pkt, ovl->cmdq_reg.subsys,
+			ovl->data->crcs[i], CMDQ_THR_SPR_IDX1);
+
+		// copy spr1 register to crc.pa
+		cmdq_pkt_assign(cmdq_pkt, CMDQ_THR_SPR_IDX0,
+			CMDQ_ADDR_HIGH(mtk_crtc->crc.pa));
+		cmdq_pkt_write_s(cmdq_pkt, CMDQ_THR_SPR_IDX0,
+			CMDQ_ADDR_LOW(mtk_crtc->crc.pa), CMDQ_THR_SPR_IDX1);
+	}
+
+	// reset crc
+	mtk_ddp_write_mask(cmdq_pkt, ~0, &ovl->cmdq_reg, ovl->regs,
+				DISP_REG_OVL_TRIG, OVL_CRC_CLR);
+	// clear reset bit
+	mtk_ddp_write_mask(cmdq_pkt, 0, &ovl->cmdq_reg, ovl->regs,
+				DISP_REG_OVL_TRIG, OVL_CRC_CLR);
+}
 
 static irqreturn_t mtk_disp_ovl_irq_handler(int irq, void *dev_id)
 {
@@ -166,14 +217,14 @@ void mtk_ovl_enable_vblank(struct device *dev)
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
 	writel(0x0, ovl->regs + DISP_REG_OVL_INTSTA);
-	writel_relaxed(OVL_FME_CPL_INT, ovl->regs + DISP_REG_OVL_INTEN);
+	writel(OVL_FME_CPL_INT, ovl->regs + DISP_REG_OVL_INTEN);
 }
 
 void mtk_ovl_disable_vblank(struct device *dev)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
-	writel_relaxed(0x0, ovl->regs + DISP_REG_OVL_INTEN);
+	writel(0x0, ovl->regs + DISP_REG_OVL_INTEN);
 }
 
 const u32 *mtk_ovl_get_formats(struct device *dev)
@@ -207,28 +258,34 @@ void mtk_ovl_clk_disable(struct device *dev)
 void mtk_ovl_start(struct device *dev)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+	u32 val = OVL_EN;
 
 	if (ovl->data->smi_id_en) {
 		unsigned int reg;
 
 		reg = readl(ovl->regs + DISP_REG_OVL_DATAPATH_CON);
 		reg = reg | OVL_LAYER_SMI_ID_EN;
-		writel_relaxed(reg, ovl->regs + DISP_REG_OVL_DATAPATH_CON);
+		writel(reg, ovl->regs + DISP_REG_OVL_DATAPATH_CON);
 	}
-	writel_relaxed(0x1, ovl->regs + DISP_REG_OVL_EN);
+
+	if (ovl->data->crcs)
+		val |= OVL_HG_FOVL_CK_ON | OVL_HF_FOVL_CK_ON;
+
+	writel(val, ovl->regs + DISP_REG_OVL_EN);
+	writel(OVL_CRC_EN, ovl->regs + DISP_REG_OVL_TRIG);
 }
 
 void mtk_ovl_stop(struct device *dev)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
 
-	writel_relaxed(0x0, ovl->regs + DISP_REG_OVL_EN);
+	writel(0x0, ovl->regs + DISP_REG_OVL_EN);
 	if (ovl->data->smi_id_en) {
 		unsigned int reg;
 
 		reg = readl(ovl->regs + DISP_REG_OVL_DATAPATH_CON);
 		reg = reg & ~OVL_LAYER_SMI_ID_EN;
-		writel_relaxed(reg, ovl->regs + DISP_REG_OVL_DATAPATH_CON);
+		writel(reg, ovl->regs + DISP_REG_OVL_DATAPATH_CON);
 	}
 }
 
@@ -615,6 +672,8 @@ static const struct mtk_disp_ovl_data mt8192_ovl_driver_data = {
 	.smi_id_en = true,
 	.formats = mt8173_formats,
 	.num_formats = ARRAY_SIZE(mt8173_formats),
+	.crcs = mt8188_ovl_crcs,
+	.crc_cnt = ARRAY_SIZE(mt8188_ovl_crcs),
 };
 
 static const struct mtk_disp_ovl_data mt8192_ovl_2l_driver_data = {
