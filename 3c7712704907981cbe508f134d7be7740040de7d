@@ -16,6 +16,24 @@
       "message": "LG in principle if it fixes CTS. Also adding benedictwong@ for visibility.\n\nAlso, if this has been reverted \"upstream\" in android14, we might want to cherry pick that instead of making a new patch.",
       "revId": "3c7712704907981cbe508f134d7be7740040de7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3936e06_9bed4f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339075
+      },
+      "writtenOn": "2023-04-17T01:46:09Z",
+      "side": 1,
+      "message": "android14 isn\u0027t this branch\u0027s upstream, android12 is, so I think it\u0027s fine to do the revert ourselves.",
+      "parentUuid": "79e93135_a16e3c7e",
+      "revId": "3c7712704907981cbe508f134d7be7740040de7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
