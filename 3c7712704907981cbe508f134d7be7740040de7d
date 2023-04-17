@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e93135_a16e3c7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238096
+      },
+      "writtenOn": "2023-04-17T01:43:51Z",
+      "side": 1,
+      "message": "LG in principle if it fixes CTS. Also adding benedictwong@ for visibility.\n\nAlso, if this has been reverted \"upstream\" in android14, we might want to cherry pick that instead of making a new patch.",
+      "revId": "3c7712704907981cbe508f134d7be7740040de7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
