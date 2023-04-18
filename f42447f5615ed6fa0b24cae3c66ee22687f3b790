@@ -16,6 +16,24 @@
       "message": "LGTM. \n\nWere these UPSTREAM patches required for v7?\nOr just getting all the latest patches?",
       "revId": "f42447f5615ed6fa0b24cae3c66ee22687f3b790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4ebe0b_60c0ba3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511663
+      },
+      "writtenOn": "2023-04-18T03:13:14Z",
+      "side": 1,
+      "message": "All these are to make the backports cleaner. If things can stay `UPSTREAM` instead of `BACKPORT`, it makes adding additional fixes easier.",
+      "parentUuid": "0c1eab72_0f4301a7",
+      "revId": "f42447f5615ed6fa0b24cae3c66ee22687f3b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
