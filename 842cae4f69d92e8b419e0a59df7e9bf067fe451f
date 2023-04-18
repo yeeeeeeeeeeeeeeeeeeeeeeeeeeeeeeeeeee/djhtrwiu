@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3bc0f01_f255c94e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-04-18T18:00:43Z",
+      "side": 1,
+      "message": "I think here you might want to put down the actual issue that requires the addition of the tracepoint, not the upstream task (which it looks like shoudl be closed as won\u0027t fix - WAI).",
+      "revId": "842cae4f69d92e8b419e0a59df7e9bf067fe451f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
