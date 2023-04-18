@@ -34,6 +34,24 @@
       "parentUuid": "f3bc0f01_f255c94e",
       "revId": "842cae4f69d92e8b419e0a59df7e9bf067fe451f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0988e991_79b9863f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-04-18T18:13:22Z",
+      "side": 1,
+      "message": "You might have misread the process. It (go/kernel-upstream-tracking-process) says:\n\n\"Developer adds a UPSTREAM-TASK\u003d tag to the CL commit message, linking to the newly created upstream task tracking bug.\"\n\nIt does not say that the BUG\u003d... should point to the upstream task bug.",
+      "parentUuid": "23d50683_6feeb1d1",
+      "revId": "842cae4f69d92e8b419e0a59df7e9bf067fe451f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
