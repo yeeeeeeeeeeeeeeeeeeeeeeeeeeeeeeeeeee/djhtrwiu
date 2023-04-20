@@ -193,7 +193,7 @@ bool vdec_msg_queue_wait_lat_buf_full(struct vdec_msg_queue *msg_queue)
 	vdec_msg_queue_qbuf(&msg_queue->core_ctx, &msg_queue->empty_lat_buf);
 	wait_event(msg_queue->core_dec_done, msg_queue->flush_done);
 
-	mtk_v4l2_debug("flush done => ready_num:%d status:%d list(%d %d)",
+	mtk_v4l2_debug(3, "flush done => ready_num:%d status:%d list(%d %d)",
 		       msg_queue->lat_ctx.ready_num, msg_queue->status,
 		       atomic_read(&msg_queue->lat_list_cnt),
 		       atomic_read(&msg_queue->core_list_cnt));
