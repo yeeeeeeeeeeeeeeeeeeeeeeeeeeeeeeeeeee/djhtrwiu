@@ -58,32 +58,12 @@ static int mt8188_rproc_exit(struct mtk_apu *apu)
 	return 0;
 }
 
-// // Karl: temporarily comment
-// static void apu_setup_sec_mem(struct mtk_apu *apu)
-// {
-// 	int32_t ret;
-// 	struct device *dev = apu->dev;
-
-// 	if (!(apu->platdata->flags & F_SECURE_BOOT))
-// 		return;
-
-// 	ret = apusys_rv_smc_call(dev,
-// 		MTK_APUSYS_KERNEL_OP_APUSYS_SETUP_SECURE_MEM, 0);
-// 	dev_info(dev, "%s: %d\n", __func__, ret);
-// }
-
 static void apu_setup_reviser(struct mtk_apu *apu, int boundary, int ns, int domain)
 {
 	struct device *dev = apu->dev;
 	unsigned long flags;
-	int ret;
 
 	if (apu->platdata->flags & F_SECURE_BOOT) {
-		/*
-		 * john todo: integrate
-		 * MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_REVISER into
-		 * MTK_APUSYS_KERNEL_OP_APUSYS_RV_CTRL_REVISER smc call
-		 */
 		apusys_rv_smc_call(dev,
 			MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_REVISER, 0);
 	} else {
@@ -155,27 +135,18 @@ static void apu_setup_reviser(struct mtk_apu *apu, int boundary, int ns, int dom
 				ioread32(apu->apu_sctrl_reviser + UP_CORE0_MVABASE1));
 		}
 	}
-
-	/* init reviser setting */
-	ret = apusys_rv_smc_call(dev,
-				 MTK_APUSYS_KERNEL_OP_APUSYS_RV_CTRL_REVISER,
-				 REVISER_CTRL_INIT);
-	if (ret)
-		dev_err(dev, "%s: reviser init failed, ret=%d\n",
-			__func__, ret);
 }
 
-// // Karl: temporarily comment
-// static void apu_setup_devapc(struct mtk_apu *apu)
-// {
-// 	int32_t ret;
-// 	struct device *dev = apu->dev;
+static void apu_setup_devapc(struct mtk_apu *apu)
+{
+	int32_t ret;
+	struct device *dev = apu->dev;
 
-// 	ret = (int32_t)apusys_rv_smc_call(dev,
-// 		MTK_APUSYS_KERNEL_OP_DEVAPC_INIT_RCX, 0);
+	ret = (int32_t)apusys_rv_smc_call(dev,
+		MTK_APUSYS_KERNEL_OP_DEVAPC_INIT_RCX, 0);
 
-// 	dev_info(dev, "%s: %d\n", __func__, ret);
-// }
+	dev_info(dev, "%s: %d\n", __func__, ret);
+}
 
 static void apu_reset_mp(struct mtk_apu *apu)
 {
@@ -284,10 +255,7 @@ static int mt8188_rproc_start(struct mtk_apu *apu)
 	int domain = 0;
 	int boundary = (u32) upper_32_bits(apu->code_da);
 
-	// // Karl: temporarily comment
-	// apu_setup_sec_mem(apu);
-	// // Karl: temporarily comment
-	// apu_setup_devapc(apu);
+	apu_setup_devapc(apu);
 
 	apu_setup_reviser(apu, boundary, ns, domain);
 
@@ -327,13 +295,6 @@ static int mt8188_apu_power_on(struct mtk_apu *apu)
 		return ret;
 	}
 
-	/* restore reviser setting */
-	ret = apusys_rv_smc_call(dev,
-				 MTK_APUSYS_KERNEL_OP_APUSYS_RV_CTRL_REVISER,
-				 REVISER_CTRL_RESTORE);
-	if (ret)
-		dev_err(dev, "%s: reviser restore failed, ret=%d\n",
-			__func__, ret);
 	return 0;
 }
 
@@ -341,14 +302,6 @@ static int mt8188_apu_power_off(struct mtk_apu *apu)
 {
 	struct device *dev = apu->dev;
 	int ret, timeout;
-
-	/* backup reviser setting */
-	ret = apusys_rv_smc_call(dev,
-				 MTK_APUSYS_KERNEL_OP_APUSYS_RV_CTRL_REVISER,
-				 REVISER_CTRL_BACKUP);
-	if (ret)
-		dev_err(dev, "%s: reviser backup failed, ret=%d\n",
-			__func__, ret);
 
 	ret = pm_runtime_put_sync(dev);
 	if (ret) {
@@ -546,7 +499,7 @@ static void mt8188_rv_cachedump(struct mtk_apu *apu)
 
 const struct mtk_apu_platdata mt8188_platdata = {
 	.flags		= F_PRELOAD_FIRMWARE | F_AUTO_BOOT
-					| F_KERNALLOAD_IMAGE | F_MAP_IOVA,
+					| F_KERNALLOAD_IMAGE | F_MAP_IOVA | F_SECURE_BOOT,
 					// F_SECURE_BOOT & F_SECURE_COREDUMP is temporarily removed
 	.ops		= {
 		.init	= mt8188_rproc_init,

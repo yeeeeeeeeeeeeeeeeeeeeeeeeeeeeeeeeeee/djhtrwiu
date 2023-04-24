@@ -28,12 +28,31 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_regdump.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_loadimage.h>
+#include <linux/soc/mediatek/mtk_apu_secure.h>
 
 MODULE_IMPORT_NS(MTK_APU_MDW_RV);
 MODULE_IMPORT_NS(MTK_APU_HW_LOGGER);
 
 struct mtk_apu *g_apu_struct;
 uint32_t g_apu_log;
+
+static uint32_t apusys_rv_smc_call(struct device *dev, uint32_t smc_id,
+	uint32_t a2)
+{
+	struct arm_smccc_res res;
+
+	dev_info(dev, "%s: smc call %d\n",
+			__func__, smc_id);
+
+	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, smc_id,
+				a2, 0, 0, 0, 0, 0, &res);
+	if (((int) res.a0) < 0)
+		dev_info(dev, "%s: smc call %d return error(%ld)\n",
+			__func__,
+			smc_id, res.a0);
+
+	return res.a0;
+}
 
 static void *apu_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem)
 {
@@ -285,6 +304,19 @@ static int apu_power_genpd_notifier(struct notifier_block *nb,
 	return NOTIFY_OK;
 }
 
+static void apu_setup_sec_mem(struct mtk_apu *apu)
+{
+	int32_t ret;
+	struct device *dev = apu->dev;
+
+	if (!(apu->platdata->flags & F_SECURE_BOOT))
+		return;
+
+	ret = apusys_rv_smc_call(dev,
+		MTK_APUSYS_KERNEL_OP_APUSYS_RV_SETUP_SEC_MEM, 0);
+	dev_info(dev, "%s: %d\n", __func__, ret);
+}
+
 static struct notifier_block apu_genpd_nb = {
 	.notifier_call = apu_power_genpd_notifier,
 };
@@ -445,6 +477,8 @@ static int apu_probe(struct platform_device *pdev)
 	ret = apu_dram_boot_init(apu);
 	if (ret)
 		goto remove_apu_dram_boot;
+
+	apu_setup_sec_mem(apu);
 
 	ret = apu_ipi_init(pdev, apu);
 	if (ret)

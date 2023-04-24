@@ -45,23 +45,6 @@
  *
  */
 
-// // Comment until smc call is ready, by Karl
-// static uint32_t apusys_rv_loadimage_smc_call(struct device *dev,
-// 					     uint32_t smc_id, uint32_t a2,
-// 					     uint32_t a3, uint32_t a4)
-// {
-// 	struct arm_smccc_res res;
-
-// 	arm_smccc_smc(MTK_SIP_APUSYS_CONTROL, smc_id,
-// 				a2, a3, a4, 0, 0, 0, &res);
-// 	if (((int) res.a0) < 0)
-// 		dev_info(dev, "%s: smc call %d return error(%ld)\n",
-// 			__func__,
-// 			smc_id, res.a0);
-
-// 	return res.a0;
-// }
-
 static int apusys_rv_load_fw(struct apusys_secure_info_t *sec_info,
 			     void *sec_mem_addr_va, struct mtk_apu *apu)
 {
@@ -286,10 +269,8 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 				 struct platform_device *pdev)
 {
 	int ret = 0;
-	u64 resv_mem_pa, sec_mem_addr_pa, apu_img_base_pa;
-	u64 sec_info_pa;
+	u64 resv_mem_pa, sec_mem_addr_pa;
 	void *resv_mem_va, *sec_mem_addr_va;
-	void *apu_img_base_va, *sec_info_va;
 #if IMAGE_VERIFICATION_READY
 	static const char part_name[16] = "apusys.sig.img";
 #else
@@ -298,7 +279,6 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 	struct apusys_secure_info_t *sec_info = NULL;
 	unsigned int regdump_buf_sz = 0;
 	off_t sec_mem_size = 0;
-	off_t sec_info_mem_size = 0, sec_mem_addr_off;
 	off_t apusys_part_size = 0;
 	int out_value;
 	struct device *dev = &pdev->dev;
@@ -350,78 +330,35 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 		goto err_apusys_rv_get_buf_sz;
 	pr_info("%s: apusys_part_size is 0x%lx\n", __func__, apusys_part_size);
 
-	if (apu->platdata->flags & F_SECURE_BOOT) {
-		apu_img_base_pa = resv_mem_pa;
-		apu_img_base_va = resv_mem_va;
-		apusys_part_size = ROUNDUP(apusys_part_size, APUSYS_MEM_ALIGN);
+	sec_mem_addr_pa = resv_mem_pa;
+	sec_mem_addr_va = resv_mem_va;
 
-		sec_info_pa = apu_img_base_pa + apusys_part_size;
-		sec_info_va = apu_img_base_va + apusys_part_size;
-		sec_info_mem_size = ROUNDUP(sizeof(struct apusys_secure_info_t),
-						APUSYS_MEM_ALIGN);
-
-		sec_mem_addr_off = ROUNDUP(apusys_part_size + sec_info_mem_size,
-						APUSYS_MEM_IOVA_ALIGN);
-		sec_mem_addr_pa = apu_img_base_pa + sec_mem_addr_off;
-		sec_mem_addr_va = apu_img_base_va + sec_mem_addr_off;
-		pr_info("%s: apu_img_base_pa is 0x%llx, apu_img_base_va is 0x%llx\n",
-			__func__, apu_img_base_pa, (u64)apu_img_base_va);
-		pr_info("%s: sec_info_pa is 0x%llx, sec_info_va is 0x%llx\n",
-			__func__, sec_info_pa, (u64)sec_info_va);
-		pr_info("%s: apu->fw->data is 0x%llx\n",
-			__func__, (u64)(void *)apu->fw->data);
-
-		/* prepare apu secure boot in atf */
-		memcpy(apu_img_base_va, ((void *)apu->fw->data), apu->fw->size);
-
-		pr_info("copy fw to reserve memory\n");
-
-        pr_info("[Karl] Skip apusys_rv_loadimage_smc_call temporary for development\n");
-        // // Comment until smc call is ready, by Karl
-		// ret = apusys_rv_loadimage_smc_call(apu->dev,
-		// 	MTK_APUSYS_KERNEL_OP_APUSYS_RV_LOAD_IMAGE,
-		// 	resv_mem_pa, resource_size(&r), apu->fw->size);
-		// if (ret) {
-		// 	pr_info("%s: apu sec load img failed(%d)",
-		// 		__func__, ret);
-		// 	goto err_apu_sec_load_img;
-		// }
-        // //
-
-		/* get back the sec_info content updated by atf */
-		memcpy(((void *)sec_info), sec_info_va,
-			sizeof(struct apusys_secure_info_t));
-	} else {
-		sec_mem_addr_pa = resv_mem_pa;
-		sec_mem_addr_va = resv_mem_va;
-
-		/* fill in dts property sec_info */
-		ret = apusys_rv_fill_sec_info(&pdev->dev, apu->fw->size,
-						sec_info);
-		if (ret) {
-			pr_info("%s: apusys_rv_fill_sec_info failed(%d)\n",
-				__func__, ret);
-			goto err_apusys_fill_sec_info;
-		}
-
-		/* load apusys FWs to rv_secure mem */
-		ret = apusys_rv_load_fw(sec_info, sec_mem_addr_va, apu);
-		if (ret) {
-			pr_err("%s: apusys_rv_load_fw fail(%d)\n",
-				__func__, ret);
-			goto err_load_partition;
-		}
-
-		/* copy uP firmware to code buffer */
-		memcpy((void *)(sec_mem_addr_va + sec_info->up_code_buf_ofs),
-		       (void *)(sec_mem_addr_va + sec_info->up_fw_ofs),
-		       sec_info->up_fw_sz);
-
-		/* initialize apusys sec_info */
-		memcpy((void *)(sec_info->up_code_buf_ofs +
-				sec_info->up_code_buf_sz + sec_mem_addr_va),
-		       (void *)sec_info, sizeof(*sec_info));
+	/* fill in dts property sec_info */
+	ret = apusys_rv_fill_sec_info(&pdev->dev, apu->fw->size,
+					sec_info);
+	if (ret) {
+		pr_info("%s: apusys_rv_fill_sec_info failed(%d)\n",
+			__func__, ret);
+		goto err_apusys_fill_sec_info;
 	}
+
+	/* load apusys FWs to rv_secure mem */
+	ret = apusys_rv_load_fw(sec_info, sec_mem_addr_va, apu);
+	if (ret) {
+		pr_err("%s: apusys_rv_load_fw fail(%d)\n",
+			__func__, ret);
+		goto err_load_partition;
+	}
+
+	/* copy uP firmware to code buffer */
+	memcpy((void *)(sec_mem_addr_va + sec_info->up_code_buf_ofs),
+			(void *)(sec_mem_addr_va + sec_info->up_fw_ofs),
+			sec_info->up_fw_sz);
+
+	/* initialize apusys sec_info */
+	memcpy((void *)(sec_info->up_code_buf_ofs +
+			sec_info->up_code_buf_sz + sec_mem_addr_va),
+			(void *)sec_info, sizeof(*sec_info));
 
 	/* calc apu aee coredump mem info */
 	sec_mem_size = sec_info->total_sz;
@@ -446,8 +383,6 @@ int platform_load_apusys_rv(struct mtk_apu *apu,
 err_apusys_rv_get_regdump_buf_sz:
 err_load_partition:
 err_apusys_fill_sec_info:
-// // Comment until smc call is ready, by Karl
-// err_apu_sec_load_img:
 	release_firmware(apu->fw);
 
 err_apusys_rv_get_buf_sz:
