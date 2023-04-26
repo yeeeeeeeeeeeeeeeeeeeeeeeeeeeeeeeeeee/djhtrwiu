@@ -16,6 +16,24 @@
       "message": "This was supposed to be a temporary workaround, and the proper fix was supposed to be done by the vendor. What is the status of this?",
       "revId": "561f7e7e2acc7659da7d6cd582396a0db7c3221d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5558d6ed_a2a22502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2023-04-26T23:26:16Z",
+      "side": 1,
+      "message": "Unfortunately the vendor is yet to address the issue.",
+      "parentUuid": "81167445_df01d354",
+      "revId": "561f7e7e2acc7659da7d6cd582396a0db7c3221d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
