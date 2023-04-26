@@ -16,6 +16,24 @@
       "message": "Do you also need these?\n\n```\n+CONFIG_QTI_ACTUATOR\u003dy\n+CONFIG_QTI_JPEG\u003dy\n+CONFIG_QTI_LRME\u003dy\n```\n\nand please run `./chromeos/scripts/kernelconfig olddefconfig` to put the configs in the right place in the file.",
       "revId": "d5986219d2fa747d07cefcff369502e5c702fc9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "388d20f5_b9ce5ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-04-26T23:47:04Z",
+      "side": 1,
+      "message": "Unresolving",
+      "parentUuid": "380e0f86_589370ea",
+      "revId": "d5986219d2fa747d07cefcff369502e5c702fc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
