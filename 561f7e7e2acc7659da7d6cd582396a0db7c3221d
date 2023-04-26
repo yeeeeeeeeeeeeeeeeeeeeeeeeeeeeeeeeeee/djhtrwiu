@@ -52,6 +52,24 @@
       "parentUuid": "5558d6ed_a2a22502",
       "revId": "561f7e7e2acc7659da7d6cd582396a0db7c3221d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a692c7_b3572f22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-04-26T23:36:25Z",
+      "side": 1,
+      "message": "Right, I peeked at the bug and it was happily resolved as won\u0027t fix/obsolete. So why do we need to have this in the kernel?",
+      "parentUuid": "2d56f459_7869f858",
+      "revId": "561f7e7e2acc7659da7d6cd582396a0db7c3221d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
