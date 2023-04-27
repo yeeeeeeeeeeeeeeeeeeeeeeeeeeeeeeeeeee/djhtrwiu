@@ -16,6 +16,24 @@
       "message": "We should try fixing this in firmware first (b/199705375). Let\u0027s plan to cherry-pick this only to the CfM M103 branch 5.4 kernel for now.",
       "revId": "cda452f0fce8cc69a9f03e775de662bc321fff5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79534283_2102b309",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2023-04-27T13:11:52Z",
+      "side": 1,
+      "message": "We should also get this into CFM M108 branch just incase MIMO doesn\u0027t resolve the issue in time for M108 rollout dates.",
+      "parentUuid": "e4fef8eb_8621c8f0",
+      "revId": "cda452f0fce8cc69a9f03e775de662bc321fff5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

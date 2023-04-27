@@ -70,6 +70,24 @@
       "parentUuid": "2d56f459_7869f858",
       "revId": "561f7e7e2acc7659da7d6cd582396a0db7c3221d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b87cdb_7f7cc91e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550677
+      },
+      "writtenOn": "2023-04-27T13:11:52Z",
+      "side": 1,
+      "message": "Okay, Pablo has reopened the bug and will abandon this CL and only include the workaround in CFM M103 and CFM M108 branches due to time constraint.",
+      "parentUuid": "d7a692c7_b3572f22",
+      "revId": "561f7e7e2acc7659da7d6cd582396a0db7c3221d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
