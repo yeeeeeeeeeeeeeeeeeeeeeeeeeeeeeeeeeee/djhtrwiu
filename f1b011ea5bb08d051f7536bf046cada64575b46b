@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9950769c_654a5373",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1560487
+      },
+      "writtenOn": "2023-04-27T12:38:20Z",
+      "side": 1,
+      "message": "Note: I have temporarily set \u0027checkpatch_check: false\u0027 in PRESUBMIT.cfg when uploading this CL, as this is the patch that has been previously reviewed internally, and waived externally.\n\nThe points noted by checkpatch.pl were an overly wide commit message (because of the yavta logs), and the use of \u0027unsigned\u0027 instead of \u0027unsigned int\u0027, which I did to conform to the file\u0027s existing coding style.\n\nIf the above is an issue, I am happy to modify the patch accordingly. Please note that I will be OOO for a week, so please feel free to modify these points in my stead if necessary.",
+      "revId": "f1b011ea5bb08d051f7536bf046cada64575b46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
