@@ -105,8 +105,16 @@ enum {
 	__REALTEK_NUM_FLAGS,
 };
 
+struct rtl_dump_info {
+	const char *driver_name;
+	char *controller;
+	u32  fw_version;
+};
+
 struct btrealtek_data {
 	DECLARE_BITMAP(flags, __REALTEK_NUM_FLAGS);
+
+	struct rtl_dump_info rtl_dump;
 };
 
 #define btrealtek_set_flag(hdev, nr)					\
@@ -137,6 +145,7 @@ int btrtl_get_uart_settings(struct hci_dev *hdev,
 			    u32 *device_baudrate, bool *flow_control);
 int btrtl_usb_recv_isoc(u16 pos, u8 *data, u8 *buffer, int len,
 			u16 wMaxPacketSize);
+void btrtl_set_driver_name(struct hci_dev *hdev, const char *driver_name);
 
 #else
 
@@ -184,6 +193,9 @@ static inline int btrtl_usb_recv_isoc(u16 pos, u8 *data, u8 *buffer, int len,
 				      u16 wMaxPacketSize)
 {
 	return -EOPNOTSUPP;
+
+static inline void btrtl_set_driver_name(struct hci_dev *hdev, const char *driver_name)
+{
 }
 
 #endif
