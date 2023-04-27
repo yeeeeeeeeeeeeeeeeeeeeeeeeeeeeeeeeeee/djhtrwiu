@@ -61,6 +61,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af69f964_e7d05fc3",
+        "filename": "include/trace/events/cros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2023-04-27T17:31:46Z",
+      "side": 1,
+      "message": "rename this to events/cros_net.h so when we want to add, e.g a sched tracepoint, we\u0027re not including cros.h and net.h into sched.c.",
+      "parentUuid": "07419481_044a7b4d",
+      "revId": "7ce34e7bc5b53e1b0ac6cd170c40b5f7a702015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e82fade9_dec2a116",
         "filename": "include/trace/events/cros.h",
         "patchSetId": 4
@@ -96,6 +114,30 @@
       "side": 1,
       "message": "Not at the point where the tracepoint is used.\nI\u0027m also considering just removing the actual trace-point functionality (actually printing anything) to prevent anything outside of the BPF depending on the existence of this tracepoint.\n\nThe last thing I want is for a bunch of tests to start using this trace-point to verify some functionality and then the tracepoint disappears at some-point.",
       "parentUuid": "e82fade9_dec2a116",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "7ce34e7bc5b53e1b0ac6cd170c40b5f7a702015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02290dd_099ba886",
+        "filename": "include/trace/events/cros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2023-04-27T17:31:46Z",
+      "side": 1,
+      "message": "that sgtm",
+      "parentUuid": "729e0413_d7340b4a",
       "range": {
         "startLine": 31,
         "startChar": 28,
