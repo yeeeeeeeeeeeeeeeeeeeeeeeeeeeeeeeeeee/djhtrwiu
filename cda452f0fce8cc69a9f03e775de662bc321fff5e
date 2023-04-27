@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fef8eb_8621c8f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310243
+      },
+      "writtenOn": "2023-04-27T00:18:34Z",
+      "side": 1,
+      "message": "We should try fixing this in firmware first (b/199705375). Let\u0027s plan to cherry-pick this only to the CfM M103 branch 5.4 kernel for now.",
+      "revId": "cda452f0fce8cc69a9f03e775de662bc321fff5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
