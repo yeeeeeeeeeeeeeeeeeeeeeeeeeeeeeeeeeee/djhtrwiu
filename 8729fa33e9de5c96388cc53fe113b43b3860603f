@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7640f94_a30d429b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-04-28T13:59:06Z",
+      "side": 1,
+      "message": "We\u0027re not using this in 5.4 anymore, but doesn\u0027t hurt to land.",
+      "revId": "8729fa33e9de5c96388cc53fe113b43b3860603f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
