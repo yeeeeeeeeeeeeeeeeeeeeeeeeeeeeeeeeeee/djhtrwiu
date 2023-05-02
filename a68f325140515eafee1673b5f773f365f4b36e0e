@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baef2b04_75b2ba98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:43:00Z",
+      "side": 1,
+      "message": "Please add more description.\n\nEx: how come this driver is much smaller than DP?",
+      "revId": "a68f325140515eafee1673b5f773f365f4b36e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd4de6f_486ace72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:43:00Z",
+      "side": 1,
+      "message": "BUG\u003d\nTEST\u003d\nUPSTREAM-TASK\u003d",
+      "revId": "a68f325140515eafee1673b5f773f365f4b36e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d318b3a_bf510331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:43:00Z",
+      "side": 1,
+      "message": "It\u0027s a shame this is kind of wasted because if b/272281320 is wontfix, this driver will never get used either.",
+      "revId": "a68f325140515eafee1673b5f773f365f4b36e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9434a1d6_736526d3",
+        "filename": "drivers/media/platform/chv3/chv3-hdmi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1113904
+      },
+      "writtenOn": "2023-05-02T20:43:00Z",
+      "side": 1,
+      "message": "What EDID is this?\n\nFurthermore, this has totally different formatting from https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4488648/2/drivers/media/platform/chv3/chv3-dp.c#78",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "a68f325140515eafee1673b5f773f365f4b36e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
