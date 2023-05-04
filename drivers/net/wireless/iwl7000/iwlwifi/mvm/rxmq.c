@@ -372,8 +372,10 @@ static int iwl_mvm_rx_crypto(struct iwl_mvm *mvm, struct ieee80211_sta *sta,
 	 */
 	if (phy_info & IWL_RX_MPDU_PHY_AMPDU &&
 	    (status & IWL_RX_MPDU_STATUS_SEC_MASK) ==
-	    IWL_RX_MPDU_STATUS_SEC_UNKNOWN && !mvm->monitor_on)
+	    IWL_RX_MPDU_STATUS_SEC_UNKNOWN && !mvm->monitor_on) {
+		IWL_ERR(mvm, "bad enc status, dropping\n");
 		return -1;
+	}
 
 	if (unlikely(ieee80211_is_mgmt(hdr->frame_control) &&
 		     !ieee80211_has_protected(hdr->frame_control)))
@@ -699,9 +701,9 @@ void iwl_mvm_reorder_timer_expired(struct timer_list *t)
 		mvmsta = iwl_mvm_sta_from_mac80211(sta);
 
 		/* SN is set to the last expired frame + 1 */
-		IWL_DEBUG_HT(buf->mvm,
-			     "Releasing expired frames for sta %u, sn %d\n",
-			     sta_id, sn);
+		IWL_ERR(buf->mvm,
+			"Releasing expired frames for sta %u, sn %d\n",
+			sta_id, sn);
 		iwl_mvm_event_frame_timeout_callback(buf->mvm, mvmsta->vif,
 						     sta, baid_data->tid);
 		iwl_mvm_release_frames(buf->mvm, sta, NULL, baid_data,
@@ -2310,7 +2312,7 @@ void iwl_mvm_rx_mpdu_mq(struct iwl_mvm *mvm, struct napi_struct *napi,
 		desc_size = IWL_RX_DESC_SIZE_V1;
 
 	if (unlikely(pkt_len < desc_size)) {
-		IWL_DEBUG_DROP(mvm, "Bad REPLY_RX_MPDU_CMD size\n");
+		IWL_ERR(mvm, "Bad REPLY_RX_MPDU_CMD size\n");
 		return;
 	}
 
@@ -2352,7 +2354,7 @@ void iwl_mvm_rx_mpdu_mq(struct iwl_mvm *mvm, struct napi_struct *napi,
 	len = le16_to_cpu(desc->mpdu_len);
 
 	if (unlikely(len + desc_size > pkt_len)) {
-		IWL_DEBUG_DROP(mvm, "FW lied about packet len\n");
+		IWL_ERR(mvm, "FW lied about packet len\n");
 		return;
 	}
 
@@ -2544,6 +2546,8 @@ void iwl_mvm_rx_mpdu_mq(struct iwl_mvm *mvm, struct napi_struct *napi,
 #endif /* CPTCFG_IWLMVM_TDLS_PEER_CACHE */
 
 		if (iwl_mvm_is_dup(sta, queue, rx_status, hdr, desc)) {
+			IWL_ERR(mvm, "Dropping duplicate packet 0x%x\n",
+				       le16_to_cpu(hdr->seq_ctrl));
 			kfree_skb(skb);
 			goto out;
 		}
@@ -2638,10 +2642,10 @@ void iwl_mvm_rx_monitor_no_data(struct iwl_mvm *mvm, struct napi_struct *napi,
 
 	if (iwl_fw_lookup_notif_ver(mvm->fw, DATA_PATH_GROUP,
 				    RX_NO_DATA_NOTIF, 0) < 2) {
-		IWL_DEBUG_DROP(mvm, "Got an old rate format. Old rate: 0x%x\n",
+		IWL_ERR(mvm, "Got an old rate format. Old rate: 0x%x\n",
 			       phy_data.rate_n_flags);
 		phy_data.rate_n_flags = iwl_new_rate_from_v1(phy_data.rate_n_flags);
-		IWL_DEBUG_DROP(mvm, " Rate after conversion to the new format: 0x%x\n",
+		IWL_ERR(mvm, " Rate after conversion to the new format: 0x%x\n",
 			       phy_data.rate_n_flags);
 	}
 
@@ -2784,6 +2788,8 @@ void iwl_mvm_rx_bar_frame_release(struct iwl_mvm *mvm, struct napi_struct *napi,
 		 baid, baid_data->sta_mask, baid_data->tid, sta_id,
 		 tid))
 		goto out;
+
+	IWL_ERR(mvm, "Got a BAR to release frames out of order %d\n", nssn);
 
 	iwl_mvm_release_frames_from_notif(mvm, napi, baid, nssn, queue, 0);
 out:
