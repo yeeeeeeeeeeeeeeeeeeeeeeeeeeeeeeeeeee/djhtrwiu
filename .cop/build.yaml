@@ -2,7 +2,20 @@
 steps:
 - name: 'gcr.io/${PROJECT_ID}/kernel'
   entrypoint: 'bash'
+  id: 'verbose_seanbot'
+  waitFor: ['init']
+  args:
+  - '-c'
+  - |
+        set -v
+        /usr/share/review-o-matic/cop-o-matic.py \
+          --project chromiumos/third_party/kernel \
+          --config /usr/share/review-o-matic/config.sample.ini \
+          --ref HEAD
+- name: 'gcr.io/${PROJECT_ID}/kernel'
+  entrypoint: 'bash'
   id: 'checkpatch'
+  waitFor: ['init']
   args:
   - '-c'
   - |
