@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c6a497_3d01f39c",
+        "filename": "include/trace/events/cros_net.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2023-05-09T20:49:11Z",
+      "side": 1,
+      "message": "CROS_NET",
+      "range": {
+        "startLine": 6,
+        "startChar": 13,
+        "endLine": 6,
+        "endChar": 26
+      },
+      "revId": "588e9b0bfe05668ad1cbd94632339d1f0869e050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b62c596_0839cfe0",
+        "filename": "include/trace/events/cros_net.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1409791
+      },
+      "writtenOn": "2023-05-09T20:49:11Z",
+      "side": 1,
+      "message": "nit: cros_inet_listen?",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "588e9b0bfe05668ad1cbd94632339d1f0869e050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
