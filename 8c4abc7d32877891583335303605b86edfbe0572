@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad969e43_1e932bcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-05-09T19:29:53Z",
+      "side": 1,
+      "message": "https://lore.kernel.org/lkml/20230410225936.8940-11-chang.seok.bae@intel.com/ points out how the indirect calls can slow down AESNI. Could you please fold in the fix for that before we land this?",
+      "revId": "8c4abc7d32877891583335303605b86edfbe0572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
