@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3944dd3c_8d80c147",
+        "filename": "drivers/input/mouse/psmouse-base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-09T16:15:23Z",
+      "side": 1,
+      "message": "Is there an enum or some #defines we can use instead since we have 3 possible return cases.",
+      "range": {
+        "startLine": 362,
+        "startChar": 9,
+        "endLine": 362,
+        "endChar": 11
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "146b8192_0b00cac5",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-09T16:15:23Z",
+      "side": 1,
+      "message": "Would `ps2_handle_cmd_response` be more descriptive?",
+      "range": {
+        "startLine": 416,
+        "startChar": 12,
+        "endLine": 416,
+        "endChar": 31
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f76078ab_ebfbe7f6",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-09T16:15:23Z",
+      "side": 1,
+      "message": "We have the potential of calling wake_up twice. Can we restructure the code to update all the flags first, then call wake_up at the end?",
+      "range": {
+        "startLine": 429,
+        "startChar": 2,
+        "endLine": 429,
+        "endChar": 9
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd198d3d_cdec1a96",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-09T16:15:23Z",
+      "side": 1,
+      "message": "Since this can get called for regular data as well, how about naming it `ps2_aborted`?",
+      "range": {
+        "startLine": 499,
+        "startChar": 12,
+        "endLine": 499,
+        "endChar": 27
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da20058b_1adcacd0",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-09T16:15:23Z",
+      "side": 1,
+      "message": "We call wake_up above, and then change the flags. Isn\u0027t there a race condition if the woken task tries to read the flags?",
+      "range": {
+        "startLine": 508,
+        "startChar": 9,
+        "endLine": 508,
+        "endChar": 14
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3081c356_bcda1c71",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-09T16:15:23Z",
+      "side": 1,
+      "message": "`rc \u003e 0` means accept the byte?",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 1
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d050465_b21e54ec",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-09T16:15:23Z",
+      "side": 1,
+      "message": "Do we want to fall through and try handing `PS2_FLAG_CMD` if this fails?",
+      "range": {
+        "startLine": 524,
+        "startChar": 6,
+        "endLine": 524,
+        "endChar": 20
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052653ca_5e90eeb9",
+        "filename": "include/linux/libps2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-09T16:15:23Z",
+      "side": 1,
+      "message": "Maybe add a comment describing the parameters, and why we need a pre handler.",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
