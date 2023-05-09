@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "891713eb_e3566d12",
+        "filename": "drivers/input/mouse/psmouse-base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-05-09T23:49:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3944dd3c_8d80c147",
+      "range": {
+        "startLine": 362,
+        "startChar": 9,
+        "endLine": 362,
+        "endChar": 11
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "146b8192_0b00cac5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-09T16:15:23Z",
       "side": 1,
       "message": "Would `ps2_handle_cmd_response` be more descriptive?",
+      "range": {
+        "startLine": 416,
+        "startChar": 12,
+        "endLine": 416,
+        "endChar": 31
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa32cb4f_77d5b49c",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-05-09T23:49:38Z",
+      "side": 1,
+      "message": "I tried adding a bitmore info, PTAL.",
+      "parentUuid": "146b8192_0b00cac5",
       "range": {
         "startLine": 416,
         "startChar": 12,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccc00fda_d2618fd0",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-05-09T23:49:38Z",
+      "side": 1,
+      "message": "I do not think it can be called twice. The code boils down to:\n\nif (!ps2dev-\u003ecmdcnt || (old_flags \u0026 PS2_FLAG_CMD1))\n        wake_up(\u0026s2dev-\u003ewait);\n        \nbut it is written without temporaries.",
+      "parentUuid": "f76078ab_ebfbe7f6",
+      "range": {
+        "startLine": 429,
+        "startChar": 2,
+        "endLine": 429,
+        "endChar": 9
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd198d3d_cdec1a96",
         "filename": "drivers/input/serio/libps2.c",
         "patchSetId": 1
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-09T16:15:23Z",
       "side": 1,
       "message": "Since this can get called for regular data as well, how about naming it `ps2_aborted`?",
+      "range": {
+        "startLine": 499,
+        "startChar": 12,
+        "endLine": 499,
+        "endChar": 27
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c633878d_e0df6c81",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-05-09T23:49:38Z",
+      "side": 1,
+      "message": "renamed to ps2_cleanup().",
+      "parentUuid": "dd198d3d_cdec1a96",
       "range": {
         "startLine": 499,
         "startChar": 12,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99396507_8a498518",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-05-09T23:49:38Z",
+      "side": 1,
+      "message": "Yes, indeed, thanks for noticing. I made a separate patch addressing just that.",
+      "parentUuid": "da20058b_1adcacd0",
+      "range": {
+        "startLine": 508,
+        "startChar": 9,
+        "endLine": 508,
+        "endChar": 14
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3081c356_bcda1c71",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66817d62_32132c33",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-05-09T23:49:38Z",
+      "side": 1,
+      "message": "Changed to have descriptive enums.",
+      "parentUuid": "3081c356_bcda1c71",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 1
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d050465_b21e54ec",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-05-09T16:15:23Z",
       "side": 1,
       "message": "Do we want to fall through and try handing `PS2_FLAG_CMD` if this fails?",
+      "range": {
+        "startLine": 524,
+        "startChar": 6,
+        "endLine": 524,
+        "endChar": 20
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d49bc00_a664f382",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-05-09T23:49:38Z",
+      "side": 1,
+      "message": "Not really, I reworked it.",
+      "parentUuid": "4d050465_b21e54ec",
       "range": {
         "startLine": 524,
         "startChar": 6,
