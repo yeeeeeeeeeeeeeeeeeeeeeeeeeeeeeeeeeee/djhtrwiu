@@ -77,6 +77,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1faeb5c5_95d063cb",
+        "filename": "include/trace/events/cros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2023-05-09T19:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af69f964_e7d05fc3",
+      "revId": "7ce34e7bc5b53e1b0ac6cd170c40b5f7a702015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e82fade9_dec2a116",
@@ -138,6 +156,30 @@
       "side": 1,
       "message": "that sgtm",
       "parentUuid": "729e0413_d7340b4a",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "7ce34e7bc5b53e1b0ac6cd170c40b5f7a702015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e129c910_a824f1d9",
+        "filename": "include/trace/events/cros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2023-05-09T19:10:11Z",
+      "side": 1,
+      "message": "didn\u0027t actually remove the data and instead added a disclaimer that this tracepoint would eventually be removed.\nHad issues where specifying an empty tracepoint wouldn\u0027t compile.",
+      "parentUuid": "d02290dd_099ba886",
       "range": {
         "startLine": 31,
         "startChar": 28,
