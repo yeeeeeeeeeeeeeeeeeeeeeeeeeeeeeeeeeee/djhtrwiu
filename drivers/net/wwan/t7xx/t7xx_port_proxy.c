@@ -113,6 +113,19 @@ static const struct t7xx_port_conf t7xx_port_conf[] = {
 };
 
 static struct t7xx_port_conf t7xx_early_port_conf[] = {
+#ifdef CONFIG_BROM_SUPPORT
+	{
+		.tx_ch = PORT_CH_ID_UNIMPORTANT,
+		.rx_ch = PORT_CH_ID_UNIMPORTANT,
+		.txq_index = CLDMA_Q_IDX_BROM_DL,
+		.rxq_index = CLDMA_Q_IDX_BROM_DL,
+		.txq_exp_index = CLDMA_Q_IDX_BROM_DL,
+		.rxq_exp_index = CLDMA_Q_IDX_BROM_DL,
+		.path_id = CLDMA_ID_AP,
+		.ops = &brom_port_ops,
+		.name = "brom_download",
+	},
+#endif
 	{
 		.tx_ch = PORT_CH_ID_UNIMPORTANT,
 		.rx_ch = PORT_CH_ID_UNIMPORTANT,
@@ -174,7 +187,7 @@ void t7xx_port_proxy_reset(struct port_proxy *port_prox)
 	}
 }
 
-static int t7xx_port_get_queue_no(struct t7xx_port *port)
+int t7xx_port_get_queue_no(struct t7xx_port *port)
 {
 	const struct t7xx_port_conf *port_conf = port->port_conf;
 	struct t7xx_fsm_ctl *ctl = port->t7xx_dev->md->fsm_ctl;
@@ -391,12 +404,15 @@ int t7xx_port_proxy_recv_skb_from_dedicated_queue(struct cldma_queue *queue, str
 	struct t7xx_port *port;
 	int ret;
 
+#ifdef CONFIG_BROM_SUPPORT
+	port = &port_prox->ports[queue->index];
+#else
 	port = &port_prox->ports[0];
+#endif
 	if (WARN_ON(port->port_conf->rxq_index != queue->index)) {
 		dev_kfree_skb_any(skb);
 		return -EINVAL;
 	}
-
 	port_conf = port->port_conf;
 	ret = port_conf->ops->recv_skb(port, skb);
 	if (ret < 0 && ret != -ENOBUFS) {

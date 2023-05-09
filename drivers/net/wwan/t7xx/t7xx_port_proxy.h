@@ -31,6 +31,9 @@
 #define RX_QUEUE_MAXLEN		32
 #define CTRL_QUEUE_MAXLEN	16
 
+#define MAX_TX_BUDGET                   16
+#define MAX_RX_BUDGET                   16
+
 enum port_cfg_id {
 	PORT_CFG_ID_INVALID,
 	PORT_CFG_ID_NORMAL,
@@ -90,6 +93,10 @@ struct ctrl_msg_header {
 #define PORT_ENUM_TAIL_PATTERN	0xa5a5a5a5
 #define PORT_ENUM_VER_MISMATCH	0x00657272
 
+#ifdef CONFIG_BROM_SUPPORT
+extern bool brom_dl_mode;
+extern struct port_ops brom_port_ops;
+#endif
 /* Port operations mapping */
 extern struct port_ops wwan_sub_port_ops;
 extern struct port_ops ctl_port_ops;
@@ -112,5 +119,6 @@ int t7xx_port_proxy_recv_skb(struct cldma_queue *queue, struct sk_buff *skb);
 int t7xx_port_proxy_recv_skb_from_dedicated_queue(struct cldma_queue *queue, struct sk_buff *skb);
 int t7xx_port_enable_chl(struct t7xx_port *port);
 int t7xx_port_disable_chl(struct t7xx_port *port);
+int t7xx_port_get_queue_no(struct t7xx_port *port);
 
 #endif /* __T7XX_PORT_PROXY_H__ */

@@ -51,9 +51,6 @@
 #include "t7xx_reg.h"
 #include "t7xx_state_monitor.h"
 
-#define MAX_TX_BUDGET			16
-#define MAX_RX_BUDGET			16
-
 #define CHECK_Q_STOP_TIMEOUT_US		1000000
 #define CHECK_Q_STOP_STEP_US		10000
 
@@ -1010,6 +1007,13 @@ static void t7xx_cldma_adjust_config(struct cldma_ctrl *md_ctrl, enum cldma_cfg 
 		md_ctrl->rx_ring[CLDMA_Q_IDX_DUMP].pkt_size = CLDMA_DEDICATED_Q_BUFF_SZ;
 		t7xx_cldma_set_recv_skb(&md_ctrl->rxq[CLDMA_Q_IDX_DUMP],
 					t7xx_port_proxy_recv_skb_from_dedicated_queue);
+
+#ifdef CONFIG_BROM_SUPPORT
+		md_ctrl->tx_ring[CLDMA_Q_IDX_BROM_DL].pkt_size = CLDMA_DEDICATED_Q_BUFF_SZ;
+		md_ctrl->rx_ring[CLDMA_Q_IDX_BROM_DL].pkt_size = CLDMA_DEDICATED_Q_BUFF_SZ;
+		t7xx_cldma_set_recv_skb(&md_ctrl->rxq[CLDMA_Q_IDX_BROM_DL],
+					t7xx_port_proxy_recv_skb_from_dedicated_queue);
+#endif
 	}
 }
 

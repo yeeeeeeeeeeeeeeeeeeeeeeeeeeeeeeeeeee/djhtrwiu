@@ -37,6 +37,9 @@
 #include "t7xx_modem_ops.h"
 #include "t7xx_pci.h"
 #include "t7xx_pcie_mac.h"
+#ifdef CONFIG_BROM_SUPPORT
+#include "t7xx_port_brom.h"
+#endif
 #include "t7xx_port_devlink.h"
 #include "t7xx_port_proxy.h"
 #include "t7xx_reg.h"
@@ -218,6 +221,94 @@ static void t7xx_host_event_notify(struct t7xx_modem *md, unsigned int event_id)
 	iowrite32(value, IREG_BASE(md->t7xx_dev) + T7XX_PCIE_MISC_DEV_STATUS);
 }
 
+#ifdef CONFIG_BROM_SUPPORT
+void brom_event_monitor(struct timer_list *timer)
+{
+	struct t7xx_fsm_ctl *fsm_ctl = container_of(timer, struct t7xx_fsm_ctl,
+						    event_check_timer);
+	u32 device_status;
+
+	device_status = ioread32(IREG_BASE(fsm_ctl->md->t7xx_dev) + T7XX_PCIE_MISC_DEV_STATUS);
+	device_status = FIELD_GET(MISC_DEV_STATUS_MASK, device_status);
+
+	if (device_status != fsm_ctl->prev_status)
+		t7xx_fsm_append_cmd(fsm_ctl, FSM_CMD_START, 0);
+
+	mod_timer(timer, jiffies + HZ / 20);
+}
+
+static inline void start_brom_event_start_timer(struct t7xx_fsm_ctl *ctl)
+{
+	if (!ctl->event_check_timer.function) {
+		timer_setup(&(ctl->event_check_timer), brom_event_monitor, 0);
+		ctl->event_check_timer.expires = jiffies + (HZ / 20);
+		add_timer(&(ctl->event_check_timer));
+	} else {
+		mod_timer(&(ctl->event_check_timer), jiffies + HZ / 20);
+	}
+}
+
+static inline void stop_brom_event_start_timer(struct t7xx_fsm_ctl *ctl)
+{
+	if (ctl->event_check_timer.function) {
+		del_timer(&(ctl->event_check_timer));
+		ctl->event_check_timer.expires = 0;
+		ctl->event_check_timer.function = NULL;
+	}
+}
+
+static void t7xx_brom_stage_event_handling(struct t7xx_fsm_ctl *ctl, unsigned int status)
+{
+	struct t7xx_modem *md = ctl->md;
+	enum brom_event_id brom_event;
+	struct cldma_ctrl *md_ctrl;
+	struct t7xx_port *port;
+	struct device *dev;
+
+	dev = &md->t7xx_dev->pdev->dev;
+	brom_event = FIELD_GET(MISC_BROM_EVENT_MASK, status);
+	switch (brom_event) {
+	case BROM_EVENT_NORMAL:
+	case BROM_EVENT_JUMP_BL:
+	case BROM_EVENT_TIME_OUT:
+		dev_info(dev, "BROM_EVENT_TIME_OUT jump next stage\n");
+		port = ctl->md->t7xx_dev->brom->port;
+		if (WARN_ON(!port))
+			return;
+		port->port_conf->ops->disable_chl(port);
+		start_brom_event_start_timer(ctl);
+		break;
+	case BROM_EVENT_JUMP_DA:
+		dev_info(dev, "jump DA and wait reset signal\n");
+		t7xx_host_event_notify(md, BROM_DLPT_NOTY);
+		start_brom_event_start_timer(ctl);
+		break;
+	case BROM_EVENT_CREATE_DL_PORT:
+		dev_info(dev, "create DL port, brom_dl_mode:%d\n", brom_dl_mode);
+		md_ctrl = md->md_ctrl[CLDMA_ID_AP];
+		t7xx_cldma_hif_hw_init(md_ctrl);
+		t7xx_cldma_stop(md_ctrl);
+		t7xx_cldma_switch_cfg(md_ctrl, CLDMA_DEDICATED_Q_CFG);
+		port = ctl->md->t7xx_dev->brom->port;
+		if (WARN_ON(!port))
+			return;
+
+		if(brom_dl_mode) {
+			brom_dl_mode = false;
+			port->port_conf->ops->enable_chl(port);
+			t7xx_cldma_start(md_ctrl);
+		}
+		start_brom_event_start_timer(ctl);
+		break;
+	case BROM_EVENT_RESET:
+		break;
+	default:
+		dev_err(dev, "Invalid BROM event %d\n", brom_event);
+		break;
+	}
+}
+#endif
+
 static void t7xx_lk_stage_event_handling(struct t7xx_fsm_ctl *ctl, unsigned int status)
 {
 	struct t7xx_modem *md = ctl->md;
@@ -272,6 +363,11 @@ static int fsm_stopped_handler(struct t7xx_fsm_ctl *ctl)
 
 static void fsm_routine_stopped(struct t7xx_fsm_ctl *ctl, struct t7xx_fsm_command *cmd)
 {
+#ifdef CONFIG_BROM_SUPPORT
+	/*remove timer to avoid pre start again*/
+	stop_brom_event_start_timer(ctl);
+#endif
+
 	if (ctl->curr_state == FSM_STATE_STOPPED) {
 		fsm_finish_command(ctl, cmd, -EINVAL);
 		return;
@@ -297,6 +393,11 @@ static void fsm_routine_stopping(struct t7xx_fsm_ctl *ctl, struct t7xx_fsm_comma
 	ctl->curr_state = FSM_STATE_STOPPING;
 	t7xx_fsm_broadcast_state(ctl, MD_STATE_WAITING_TO_STOP);
 	t7xx_cldma_stop(md_ctrl);
+
+#ifdef CONFIG_BROM_SUPPORT
+	if (t7xx_devlink_param_get_brom(t7xx_dev->dl->ctx))
+		brom_dl_mode = true;
+#endif
 
 	if (!ctl->md->rgu_irq_asserted) {
 		if (t7xx_devlink_param_get_fastboot(t7xx_dev->dl->ctx))
@@ -398,6 +499,20 @@ static void fsm_routine_start(struct t7xx_fsm_ctl *ctl, struct t7xx_fsm_command 
 	}
 
 	dev = &md->t7xx_dev->pdev->dev;
+#ifdef CONFIG_BROM_SUPPORT
+	status = ioread32(IREG_BASE(md->t7xx_dev) + T7XX_PCIE_MISC_DEV_STATUS);
+	status &= MISC_DEV_STATUS_MASK;
+	dev_info(dev, "dev_status = %x modem state = %d\n", status, ctl->md_state);
+
+	if (status == MISC_DEV_STATUS_MASK) {
+		dev_err(dev, "invalid device status\n");
+		fsm_finish_command(ctl, cmd, -1);
+		ctl->prev_status = status;
+		return;
+	}
+	ctl->curr_state = FSM_STATE_PRE_START;
+	t7xx_md_event_notify(md, FSM_PRE_START);
+#else
 	ctl->curr_state = FSM_STATE_PRE_START;
 	t7xx_md_event_notify(md, FSM_PRE_START);
 
@@ -414,22 +529,38 @@ static void fsm_routine_start(struct t7xx_fsm_ctl *ctl, struct t7xx_fsm_command 
 	}
 
 	if (status != ctl->prev_status) {
+#endif
 		stage = FIELD_GET(MISC_STAGE_MASK, status);
 		switch (stage) {
 		case T7XX_DEV_STAGE_INIT:
+#ifdef CONFIG_BROM_SUPPORT
+		dev_info(dev, "INIT STAGE Entered\n");
+		ret = t7xx_fsm_append_cmd(ctl, FSM_CMD_START, 0);
+		break;
+#endif
 		case T7XX_DEV_STAGE_BROM_PRE:
 		case T7XX_DEV_STAGE_BROM_POST:
 			dev_info(dev, "BROM_STAGE Entered\n");
+#ifdef CONFIG_BROM_SUPPORT
+		t7xx_brom_stage_event_handling(ctl, status);
+#else
 			ret = t7xx_fsm_append_cmd(ctl, FSM_CMD_START, 0);
+#endif
 			break;
 
 		case T7XX_DEV_STAGE_LK:
 			dev_info(dev, "LK_STAGE Entered\n");
+#ifdef CONFIG_BROM_SUPPORT
+		stop_brom_event_start_timer(ctl);
+#endif
 			t7xx_lk_stage_event_handling(ctl, status);
 			break;
 
 		case T7XX_DEV_STAGE_LINUX:
 			dev_info(dev, "LINUX_STAGE Entered\n");
+#ifdef CONFIG_BROM_SUPPORT
+		stop_brom_event_start_timer(ctl);
+#endif
 			t7xx_cldma_hif_hw_init(md->md_ctrl[CLDMA_ID_AP]);
 			t7xx_cldma_hif_hw_init(md->md_ctrl[CLDMA_ID_MD]);
 			t7xx_mhccif_mask_clr(md->t7xx_dev, D2H_INT_PORT_ENUM |
@@ -440,11 +571,16 @@ static void fsm_routine_start(struct t7xx_fsm_ctl *ctl, struct t7xx_fsm_command 
 
 		default:
 			break;
+#ifdef CONFIG_BROM_SUPPORT
+	}
+	ctl->prev_status = status;
+#else
 		}
 		ctl->prev_status = status;
 	}
 
 finish_command:
+#endif
 	fsm_finish_command(ctl, cmd, ret);
 }
 
@@ -653,8 +789,12 @@ void t7xx_fsm_uninit(struct t7xx_modem *md)
 	if (!ctl)
 		return;
 
-	if (ctl->fsm_thread)
+	if (ctl->fsm_thread) {
+#ifdef CONFIG_BROM_SUPPORT
+		stop_brom_event_start_timer(ctl);
+#endif
 		kthread_stop(ctl->fsm_thread);
+	}
 
 	fsm_flush_event_cmd_qs(ctl);
 }

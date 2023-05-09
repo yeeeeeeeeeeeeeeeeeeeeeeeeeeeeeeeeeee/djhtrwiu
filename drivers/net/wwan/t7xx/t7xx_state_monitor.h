@@ -85,6 +85,9 @@ struct t7xx_fsm_ctl {
 	struct t7xx_modem	*md;
 	enum md_state		md_state;
 	unsigned int		curr_state;
+#ifdef CONFIG_BROM_SUPPORT
+	struct timer_list	event_check_timer;
+#endif
 	struct list_head	command_queue;
 	struct list_head	event_queue;
 	wait_queue_head_t	command_wq;

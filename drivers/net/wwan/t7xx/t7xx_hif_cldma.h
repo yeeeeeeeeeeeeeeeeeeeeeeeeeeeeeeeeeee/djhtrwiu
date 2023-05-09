@@ -113,6 +113,9 @@ struct cldma_ctrl {
 	bool is_late_init;
 };
 
+#ifdef CONFIG_BROM_SUPPORT
+#define CLDMA_Q_IDX_BROM_DL	0
+#endif
 #define CLDMA_Q_IDX_DUMP 1
 #define GPD_FLAGS_HWO		BIT(0)
 #define GPD_FLAGS_IOC		BIT(7)

@@ -83,6 +83,9 @@ struct t7xx_pci_dev {
 	struct dentry		*debugfs_dir;
 #endif
 	struct t7xx_devlink     *dl;
+#ifdef CONFIG_BROM_SUPPORT
+	struct t7xx_brom        *brom;
+#endif
 };
 
 enum t7xx_pm_id {

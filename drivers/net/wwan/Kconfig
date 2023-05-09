@@ -121,6 +121,17 @@ config MTK_T7XX
 
 	  If unsure, say N.
 
+if MTK_T7XX
+
+config BROM_SUPPORT
+	bool "Enable BROM Flashing Support for MTK_T7XX"
+	default y
+	help
+	  Enable Brom Flashing Supoprt for MediaTek PCIe based 5G WWAN modem
+	  (T7xx series) device.
+
+endif # MTK_T7XX
+
 endif # WWAN
 
 endmenu

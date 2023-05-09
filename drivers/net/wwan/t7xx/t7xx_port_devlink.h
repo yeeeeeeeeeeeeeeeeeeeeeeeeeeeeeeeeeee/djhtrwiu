@@ -80,6 +80,9 @@ struct t7xx_devlink {
 };
 
 bool t7xx_devlink_param_get_fastboot(struct devlink *devlink);
+#ifdef CONFIG_BROM_SUPPORT
+bool t7xx_devlink_param_get_brom(struct devlink *devlink);
+#endif
 int t7xx_devlink_register(struct t7xx_pci_dev *t7xx_dev);
 void t7xx_devlink_unregister(struct t7xx_pci_dev *t7xx_dev);
 

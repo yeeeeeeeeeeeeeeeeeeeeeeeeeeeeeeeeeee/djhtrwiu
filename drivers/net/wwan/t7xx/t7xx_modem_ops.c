@@ -40,6 +40,9 @@
 #include "t7xx_pci_rescan.h"
 #include "t7xx_pcie_mac.h"
 #include "t7xx_port.h"
+#ifdef CONFIG_BROM_SUPPORT
+#include "t7xx_port_brom.h"
+#endif
 #include "t7xx_port_proxy.h"
 #include "t7xx_reg.h"
 #include "t7xx_state_monitor.h"
@@ -718,9 +721,19 @@ int t7xx_md_init(struct t7xx_pci_dev *t7xx_dev)
 	if (ret)
 		goto err_uninit_fsm;
 
-	ret = t7xx_cldma_init(md->md_ctrl[CLDMA_ID_MD]);
+#ifdef CONFIG_BROM_SUPPORT
+	ret = t7xx_brom_init(t7xx_dev);
 	if (ret)
 		goto err_uninit_ccmni;
+#endif
+
+	ret = t7xx_cldma_init(md->md_ctrl[CLDMA_ID_MD]);
+	if (ret)
+#ifdef CONFIG_BROM_SUPPORT
+		goto err_uninit_brom;
+#else
+		goto err_uninit_ccmni;
+#endif
 
 	ret = t7xx_cldma_init(md->md_ctrl[CLDMA_ID_AP]);
 	if (ret)
@@ -747,6 +760,11 @@ err_uninit_ap_cldma:
 err_uninit_md_cldma:
 	t7xx_cldma_exit(md->md_ctrl[CLDMA_ID_MD]);
 
+#ifdef CONFIG_BROM_SUPPORT
+err_uninit_brom:
+	t7xx_brom_uninit(t7xx_dev);
+#endif
+
 err_uninit_ccmni:
 	t7xx_ccmni_exit(t7xx_dev);
 
@@ -772,6 +790,9 @@ void t7xx_md_exit(struct t7xx_pci_dev *t7xx_dev)
 	t7xx_port_proxy_uninit(md->port_prox);
 	t7xx_cldma_exit(md->md_ctrl[CLDMA_ID_AP]);
 	t7xx_cldma_exit(md->md_ctrl[CLDMA_ID_MD]);
+#ifdef CONFIG_BROM_SUPPORT
+	t7xx_brom_uninit(t7xx_dev);
+#endif
 	t7xx_ccmni_exit(t7xx_dev);
 	t7xx_fsm_uninit(md);
 	destroy_workqueue(md->handshake_wq);

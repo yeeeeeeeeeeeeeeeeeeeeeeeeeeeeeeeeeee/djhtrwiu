@@ -393,6 +393,9 @@ err_out:
 enum t7xx_devlink_param_id {
 	T7XX_DEVLINK_PARAM_ID_BASE = DEVLINK_PARAM_GENERIC_ID_MAX,
 	T7XX_DEVLINK_PARAM_ID_FASTBOOT,
+#ifdef CONFIG_BROM_SUPPORT
+	T7XX_DEVLINK_PARAM_ID_BROM,
+#endif
 };
 
 static const struct devlink_param t7xx_devlink_params[] = {
@@ -400,6 +403,12 @@ static const struct devlink_param t7xx_devlink_params[] = {
 			     "fastboot", DEVLINK_PARAM_TYPE_BOOL,
 			     BIT(DEVLINK_PARAM_CMODE_DRIVERINIT),
 			     NULL, NULL, NULL),
+#ifdef CONFIG_BROM_SUPPORT
+	DEVLINK_PARAM_DRIVER(T7XX_DEVLINK_PARAM_ID_BROM,
+			     "brom", DEVLINK_PARAM_TYPE_BOOL,
+			     BIT(DEVLINK_PARAM_CMODE_DRIVERINIT),
+			     NULL, NULL, NULL),
+#endif
 };
 
 bool t7xx_devlink_param_get_fastboot(struct devlink *devlink)
@@ -410,6 +419,17 @@ bool t7xx_devlink_param_get_fastboot(struct devlink *devlink)
 					   &saved_value);
 	return saved_value.vbool;
 }
+
+#ifdef CONFIG_BROM_SUPPORT
+bool t7xx_devlink_param_get_brom(struct devlink *devlink)
+{
+	union devlink_param_value saved_value;
+
+	devlink_param_driverinit_value_get(devlink, T7XX_DEVLINK_PARAM_ID_BROM,
+					   &saved_value);
+	return saved_value.vbool;
+}
+#endif
 
 static int t7xx_devlink_reload_down(struct devlink *devlink, bool netns_change,
 				    enum devlink_reload_action action,
@@ -614,6 +634,9 @@ int t7xx_devlink_register(struct t7xx_pci_dev *t7xx_dev)
 	devlink_params_register(dl_ctx, t7xx_devlink_params, ARRAY_SIZE(t7xx_devlink_params));
 	value.vbool = false;
 	devlink_param_driverinit_value_set(dl_ctx, T7XX_DEVLINK_PARAM_ID_FASTBOOT, value);
+#ifdef CONFIG_BROM_SUPPORT
+	devlink_param_driverinit_value_set(dl_ctx, T7XX_DEVLINK_PARAM_ID_BROM, value);
+#endif
 	devlink_set_features(dl_ctx, DEVLINK_F_RELOAD);
 	devlink_register(dl_ctx);
 
