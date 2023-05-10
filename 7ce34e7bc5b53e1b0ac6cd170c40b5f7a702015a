@@ -212,6 +212,30 @@
       },
       "revId": "7ce34e7bc5b53e1b0ac6cd170c40b5f7a702015a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a3239c_c6f1382a",
+        "filename": "include/trace/events/cros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2023-05-10T23:32:59Z",
+      "side": 1,
+      "message": "nope, checked the callsite and it should be safe.",
+      "parentUuid": "c752a1e0_8e25bd06",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "7ce34e7bc5b53e1b0ac6cd170c40b5f7a702015a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
