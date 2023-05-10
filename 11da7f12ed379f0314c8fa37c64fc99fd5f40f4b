@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1858f3b6_8347678f",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1113814
+      },
+      "writtenOn": "2023-05-10T20:02:27Z",
+      "side": 1,
+      "message": "Here I meant that in case of 8042 PS/2 commands sent to KBD and AUX (or MUX) ports are serialized WRT to each other. For others we serialize only signle port.",
+      "parentUuid": "77823e16_fcdbb624",
+      "range": {
+        "startLine": 372,
+        "startChar": 64,
+        "endLine": 373,
+        "endChar": 19
+      },
+      "revId": "11da7f12ed379f0314c8fa37c64fc99fd5f40f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e7e72b9_6755c794",
         "filename": "drivers/input/serio/libps2.c",
         "patchSetId": 2
