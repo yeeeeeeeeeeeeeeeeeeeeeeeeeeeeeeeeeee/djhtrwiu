@@ -16,6 +16,167 @@
       "message": "Thanks for the thorough review!",
       "revId": "11da7f12ed379f0314c8fa37c64fc99fd5f40f4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49b0ddf_fd073856",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-10T19:01:22Z",
+      "side": 1,
+      "message": "acknowledgement",
+      "range": {
+        "startLine": 92,
+        "startChar": 58,
+        "endLine": 92,
+        "endChar": 69
+      },
+      "revId": "11da7f12ed379f0314c8fa37c64fc99fd5f40f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d7549c_670bdfc9",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-10T19:01:22Z",
+      "side": 1,
+      "message": "should",
+      "range": {
+        "startLine": 147,
+        "startChar": 33,
+        "endLine": 147,
+        "endChar": 39
+      },
+      "revId": "11da7f12ed379f0314c8fa37c64fc99fd5f40f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77823e16_fcdbb624",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-10T19:01:22Z",
+      "side": 1,
+      "message": "Is this true? `do_sendbyte` is essentially calling `i8042_kbd_write` multiple times. `i8042_kbd_write` grabs and release the `i8042_lock` on each invocation. So in theory a `i8042_command` can sneak in during a `do_sendbyte` invocation. It looks like users should be calling `i8042_lock_chip`, but I only found a couple callers. The biggest offender is the i8042 code that doesn\u0027t take the lock before issuing commands.",
+      "range": {
+        "startLine": 372,
+        "startChar": 64,
+        "endLine": 373,
+        "endChar": 19
+      },
+      "revId": "11da7f12ed379f0314c8fa37c64fc99fd5f40f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7e72b9_6755c794",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-10T19:01:22Z",
+      "side": 1,
+      "message": "The `ps2_handle_response` call below also modifies flags and calls wakeup. Should this instead be:\n\n```\nif (!ps2dev-\u003enak \u0026\u0026 data !\u003d PS2_RET_ACK)\n\tps2_handle_response(ps2dev, data);\nelse\n\twake_up(\u0026ps2dev-\u003ewait);\n```",
+      "range": {
+        "startLine": 527,
+        "startChar": 1,
+        "endLine": 527,
+        "endChar": 8
+      },
+      "revId": "11da7f12ed379f0314c8fa37c64fc99fd5f40f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d113c7af_9aa1bb07",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-10T19:01:22Z",
+      "side": 1,
+      "message": "Could move this to the CL where you reworked `ps2_cmd_aborted`.",
+      "range": {
+        "startLine": 534,
+        "startChar": 3,
+        "endLine": 535,
+        "endChar": 42
+      },
+      "revId": "11da7f12ed379f0314c8fa37c64fc99fd5f40f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021edd08_7ed4b5ec",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-10T19:01:22Z",
+      "side": 1,
+      "message": "receive?",
+      "range": {
+        "startLine": 558,
+        "startChar": 31,
+        "endLine": 558,
+        "endChar": 38
+      },
+      "revId": "11da7f12ed379f0314c8fa37c64fc99fd5f40f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc5ee87e_6220e149",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-10T19:01:22Z",
+      "side": 1,
+      "message": "for",
+      "range": {
+        "startLine": 560,
+        "startChar": 32,
+        "endLine": 560,
+        "endChar": 36
+      },
+      "revId": "11da7f12ed379f0314c8fa37c64fc99fd5f40f4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

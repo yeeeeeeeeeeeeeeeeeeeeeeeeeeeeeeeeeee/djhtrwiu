@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed74bf6e_15428c1b",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-10T19:01:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa32cb4f_77d5b49c",
+      "range": {
+        "startLine": 416,
+        "startChar": 12,
+        "endLine": 416,
+        "endChar": 31
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f76078ab_ebfbe7f6",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I do not think it can be called twice. The code boils down to:\n\nif (!ps2dev-\u003ecmdcnt || (old_flags \u0026 PS2_FLAG_CMD1))\n        wake_up(\u0026s2dev-\u003ewait);\n        \nbut it is written without temporaries.",
       "parentUuid": "f76078ab_ebfbe7f6",
+      "range": {
+        "startLine": 429,
+        "startChar": 2,
+        "endLine": 429,
+        "endChar": 9
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe48756_02ca7b93",
+        "filename": "drivers/input/serio/libps2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-10T19:01:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ccc00fda_d2618fd0",
       "range": {
         "startLine": 429,
         "startChar": 2,
@@ -343,6 +391,30 @@
       "writtenOn": "2023-05-09T16:15:23Z",
       "side": 1,
       "message": "Maybe add a comment describing the parameters, and why we need a pre handler.",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "37ec41213babdd7dbad8d4ff99baf538d66a82e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f370cf7_16d0db8d",
+        "filename": "include/linux/libps2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2023-05-10T19:01:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "052653ca_5e90eeb9",
       "range": {
         "startLine": 18,
         "startChar": 14,
