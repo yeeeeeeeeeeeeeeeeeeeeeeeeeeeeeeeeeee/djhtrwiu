@@ -16,6 +16,23 @@
       "message": "Hi Shirish\n\nThis will fixed hdmi inject kms testing, could you help to review + 1",
       "revId": "3ef6d28a3362b20c3fd2c7f4476b1ff7e0b779e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b76817d2_50a32933",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2023-05-11T05:43:17Z",
+      "side": 1,
+      "message": "running tast run DUT graphics.IgtKms.kms_hdmi_inject get PASS",
+      "revId": "3ef6d28a3362b20c3fd2c7f4476b1ff7e0b779e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
