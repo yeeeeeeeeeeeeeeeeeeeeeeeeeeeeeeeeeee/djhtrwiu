@@ -90,6 +90,19 @@ config MTK_SVS
 	  chip process corner, temperatures and other factors. Then DVFS
 	  driver could apply SVS bank voltage to PMIC/Buck.
 
+config MTK_SOCINFO
+	tristate "MediaTek SOCINFO"
+	default y
+	help
+	  Say y here to enable mtk socinfo information.
+	  This enables a debug node which shows MTK SOC information.
+
+config MTK_SOCINFO_DEBUG
+	tristate "MediaTek SOCINFO debug"
+	default n
+	help
+	  Say y here to enables a debug node which shows MTK SOC information.
+
 source "drivers/soc/mediatek/systracker/Kconfig"
 
 endmenu
