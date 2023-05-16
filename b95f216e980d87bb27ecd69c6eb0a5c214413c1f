@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52cd73a0_a8704388",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2023-05-16T04:07:55Z",
+      "side": 1,
+      "message": "Can you pls add supporting data for why this WA is required only for zork and prev gen.",
+      "revId": "b95f216e980d87bb27ecd69c6eb0a5c214413c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6a77b3_1896a7bd",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9394,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2023-05-16T04:07:55Z",
+      "side": 1,
+      "message": "remove whitespace",
+      "revId": "b95f216e980d87bb27ecd69c6eb0a5c214413c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
