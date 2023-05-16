@@ -16,6 +16,24 @@
       "message": "You should either add a comment that says the `backlog` and `rv` are added to give access to BPF programs. Or at least add them to the output of the given trace event.",
       "revId": "a57dc32d205eab8d73ea022fc892a7bec34b044b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb9a04e_233f56ee",
+        "filename": "include/trace/events/cros_net.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2023-05-16T00:29:41Z",
+      "side": 1,
+      "message": "commit merged but I\u0027ll incorporate your suggestion in the next patch.",
+      "parentUuid": "a9fa71ef_66cc6d08",
+      "revId": "a57dc32d205eab8d73ea022fc892a7bec34b044b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
