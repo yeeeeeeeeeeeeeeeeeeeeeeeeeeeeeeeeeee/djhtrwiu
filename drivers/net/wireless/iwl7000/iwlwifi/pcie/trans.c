@@ -1903,6 +1903,14 @@ static int _iwl_trans_pcie_start_hw(struct iwl_trans *trans)
 			return err;
 	}
 
+	if (trans->trans_cfg->device_family == IWL_DEVICE_FAMILY_AX210) {
+		IWL_DEBUG_INFO(trans,
+			       "Writing 0x%x to CSR_GP to skip FW re-read\n",
+			       CSR_GP_DRIVER_REG_OTP_BURN_NO_RE_READ);
+		iwl_write32(trans, CSR_GP_DRIVER_REG,
+			    CSR_GP_DRIVER_REG_OTP_BURN_NO_RE_READ);
+	}
+
 	err = iwl_pcie_apm_init(trans);
 	if (err)
 		return err;
