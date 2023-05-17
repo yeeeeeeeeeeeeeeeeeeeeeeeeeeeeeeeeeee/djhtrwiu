@@ -88,6 +88,24 @@
       "parentUuid": "96a36163_9b5a7b67",
       "revId": "8c4abc7d32877891583335303605b86edfbe0572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bdf756c_c0339ff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2023-05-17T18:46:27Z",
+      "side": 1,
+      "message": "I believe this is from the comment section, of the patch correct?\n\nI just confirmed with the author that this change is not directly relevant to the performance fix and can be ignored. It was meant to address the question asked by the upstream reviewer.",
+      "parentUuid": "f61d21d8_59b984fb",
+      "revId": "8c4abc7d32877891583335303605b86edfbe0572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
