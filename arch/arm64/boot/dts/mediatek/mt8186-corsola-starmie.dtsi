@@ -177,6 +177,10 @@
 	};
 };
 
+&mipi_tx0 {
+	drive-strength-microamp = <5000>;
+};
+
 &mmc1_pins_default {
 	pins-clk {
 		drive-strength = <MTK_DRIVE_8mA>;
