@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d85be7e_dd644abf",
+        "filename": "drivers/media/platform/qcom/venus/helpers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "Keep CrOS version, as there is no unlock label in this function.",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc3cb48_d8087a1b",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "Stable has new changes from `a6aeba550c5904  media: venus: dec: Fix handling of the start cmd`",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8292e7d3_98711b17",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "CROS has the latest version, with the check `IS_V6(core)`",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2414e5cf_b53f5e84",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "Commit `3af869b1008c8d: BACKPORT: UPSTREAM: media: venus: Set buffer to FW based on FW min count requirement.` moved these lines above.",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7bd36ce_92035b5c",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "Commit `03bbe1748df FROMLIST: venus: helpers: Lock outside of buffer queue helper` moves `mutex_unlock(\u0026inst-\u003elock);` below the line `mutex_unlock(\u0026inst-\u003elock);`",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01fb634_5418c238",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "CROS has the latest change",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f04d70_b5695191",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "CROS has the latest changes",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cd3a00_97ca18cc",
+        "filename": "drivers/media/platform/qcom/venus/vdec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "CROS has the latest changes.",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb3c82c9_6b8e583d",
+        "filename": "drivers/pwm/pwm-mtk-disp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "These lines are moved above (77) with the latest stable changes `6d13804388d6eb`.",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6cff5a_32fab232",
+        "filename": "drivers/pwm/pwm-mtk-disp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "Latest stable changes from `45e4c00940beec`",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4aba713_f4d163a7",
+        "filename": "drivers/pwm/pwm-mtk-disp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "Keep latest stable changes with `dev_err` messages.",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "644be4d4_29250908",
+        "filename": "drivers/pwm/pwm-mtk-disp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "Keep latest stable changes (`060bd30bf70515b`).",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a845cf17_7a81c4f4",
+        "filename": "kernel/fork.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-17T15:08:19Z",
+      "side": 0,
+      "message": "Unrelated changes, keep both.",
+      "revId": "1966cb640a82f21a8734877fff46a5875a5ff23e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
