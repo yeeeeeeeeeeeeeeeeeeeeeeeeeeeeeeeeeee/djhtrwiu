@@ -70,6 +70,24 @@
       "parentUuid": "ff0d6cde_0482f56e",
       "revId": "8c4abc7d32877891583335303605b86edfbe0572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61d21d8_59b984fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1241666
+      },
+      "writtenOn": "2023-05-17T18:22:12Z",
+      "side": 1,
+      "message": "There\u0027s a chunk posted in the above link that applies on top of this patch:\n\n```\ndiff --git a/arch/x86/crypto/aes-intel_glue.h \nb/arch/x86/crypto/aes-intel_glue.h\nindex 5877d0988e36..b22de77594fe 100644\n--- a/arch/x86/crypto/aes-intel_glue.h\n+++ b/arch/x86/crypto/aes-intel_glue.h\n@@ -31,15 +31,15 @@ struct aes_xts_ctx {\n         struct crypto_aes_ctx crypt_ctx AES_ALIGN_ATTR;\n  };\n\n-static inline struct crypto_aes_ctx *aes_ctx(void *raw_ctx)\n+static inline struct aes_xts_ctx *aes_xts_ctx(struct crypto_skcipher *tfm)\n  {\n-       unsigned long addr \u003d (unsigned long)raw_ctx;\n+       unsigned long addr \u003d (unsigned long)crypto_skcipher_ctx(tfm);\n         unsigned long align \u003d AES_ALIGN;\n\n         if (align \u003c\u003d crypto_tfm_ctx_alignment())\n                 align \u003d 1;\n\n-       return (struct crypto_aes_ctx *)ALIGN(addr, align);\n+       return (struct aes_xts_ctx *)ALIGN(addr, align);\n  }\n\n  static inline int\n@@ -47,7 +47,7 @@ xts_setkey_common(struct crypto_skcipher *tfm, const \nu8 *key, unsigned int keyle\n                   int (*fn)(struct crypto_tfm *tfm, void *ctx, const u8 \n*in_key,\n                             unsigned int key_len))\n  {\n-       struct aes_xts_ctx *ctx \u003d crypto_skcipher_ctx(tfm);\n+       struct aes_xts_ctx *ctx \u003d aes_xts_ctx(tfm);\n         int err;\n\n         err \u003d xts_verify_key(tfm, key, keylen);\n@@ -72,7 +72,7 @@ xts_crypt_common(struct skcipher_request *req,\n                  int (*crypt1_fn)(const void *ctx, u8 *out, const u8 *in))\n  {\n         struct crypto_skcipher *tfm \u003d crypto_skcipher_reqtfm(req);\n-       struct aes_xts_ctx *ctx \u003d crypto_skcipher_ctx(tfm);\n+       struct aes_xts_ctx *ctx \u003d aes_xts_ctx(tfm);\n         int tail \u003d req-\u003ecryptlen % AES_BLOCK_SIZE;\n         struct skcipher_request subreq;\n         struct skcipher_walk walk;\n@@ -108,7 +108,7 @@ xts_crypt_common(struct skcipher_request *req,\n         kernel_fpu_begin();\n\n         /* calculate first value of T */\n-       err \u003d crypt1_fn(aes_ctx(\u0026ctx-\u003etweak_ctx), walk.iv, walk.iv);\n+       err \u003d crypt1_fn(\u0026ctx-\u003etweak_ctx, walk.iv, walk.iv);\n         if (err) {\n                 kernel_fpu_end();\n                 return err;\n@@ -120,7 +120,7 @@ xts_crypt_common(struct skcipher_request *req,\n                 if (nbytes \u003c walk.total)\n                         nbytes \u0026\u003d ~(AES_BLOCK_SIZE - 1);\n\n-               err \u003d crypt_fn(aes_ctx(\u0026ctx-\u003ecrypt_ctx), \nwalk.dst.virt.addr, walk.src.virt.addr,\n+               err \u003d crypt_fn(\u0026ctx-\u003ecrypt_ctx, walk.dst.virt.addr, \nwalk.src.virt.addr,\n                                nbytes, walk.iv);\n                 kernel_fpu_end();\n                 if (err)\n@@ -148,7 +148,7 @@ xts_crypt_common(struct skcipher_request *req,\n                         return err;\n\n                 kernel_fpu_begin();\n-               err \u003d crypt_fn(aes_ctx(\u0026ctx-\u003ecrypt_ctx), \nwalk.dst.virt.addr, walk.src.virt.addr,\n+               err \u003d crypt_fn(\u0026ctx-\u003ecrypt_ctx, walk.dst.virt.addr, \nwalk.src.virt.addr,\n                                walk.nbytes, walk.iv);\n                 kernel_fpu_end();\n                 if (err)\n```\n\nThat doesn\u0027t seem to be a part of this patch. Does it need to be?",
+      "parentUuid": "96a36163_9b5a7b67",
+      "revId": "8c4abc7d32877891583335303605b86edfbe0572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
