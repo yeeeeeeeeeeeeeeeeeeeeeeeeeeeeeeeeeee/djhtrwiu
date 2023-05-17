@@ -27,6 +27,7 @@
 #include <sound/soc-link.h>
 #include <sound/initval.h>
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 #define soc_pcm_ret(rtd, ret) _soc_pcm_ret(rtd, __func__, ret)
 static inline int _soc_pcm_ret(struct snd_soc_pcm_runtime *rtd,
 			       const char *func, int ret)
@@ -49,6 +50,8 @@ static inline int _soc_pcm_ret(struct snd_soc_pcm_runtime *rtd,
 	return ret;
 }
 
+=======
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 static inline void snd_soc_dpcm_mutex_lock(struct snd_soc_pcm_runtime *rtd)
 {
 	mutex_lock_nested(&rtd->card->pcm_mutex, rtd->card->pcm_subclass);
@@ -849,14 +852,35 @@ dynamic:
 	snd_soc_runtime_activate(rtd, substream->stream);
 	ret = 0;
 err:
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 	if (ret < 0)
 		soc_pcm_clean(rtd, substream, 1);
+=======
+	if (ret < 0) {
+		soc_pcm_clean(rtd, substream, 1);
+		dev_err(rtd->dev, "%s() failed (%d)", __func__, ret);
+	}
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 
 	return soc_pcm_ret(rtd, ret);
 }
 
 /* PCM open ops for non-DPCM streams */
 static int soc_pcm_open(struct snd_pcm_substream *substream)
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
+=======
+{
+	struct snd_soc_pcm_runtime *rtd = asoc_substream_to_rtd(substream);
+	int ret;
+
+	snd_soc_dpcm_mutex_lock(rtd);
+	ret = __soc_pcm_open(rtd, substream);
+	snd_soc_dpcm_mutex_unlock(rtd);
+	return ret;
+}
+
+static void codec2codec_close_delayed_work(struct snd_soc_pcm_runtime *rtd)
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 {
 	struct snd_soc_pcm_runtime *rtd = asoc_substream_to_rtd(substream);
 	int ret;
@@ -906,7 +930,24 @@ static int __soc_pcm_prepare(struct snd_soc_pcm_runtime *rtd,
 		snd_soc_dai_digital_mute(dai, 0, substream->stream);
 
 out:
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 	return soc_pcm_ret(rtd, ret);
+}
+
+/* PCM prepare ops for non-DPCM streams */
+static int soc_pcm_prepare(struct snd_pcm_substream *substream)
+{
+	struct snd_soc_pcm_runtime *rtd = asoc_substream_to_rtd(substream);
+	int ret;
+=======
+	if (ret < 0)
+		dev_err(rtd->dev, "ASoC: %s() failed (%d)\n", __func__, ret);
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
+
+	snd_soc_dpcm_mutex_lock(rtd);
+	ret = __soc_pcm_prepare(rtd, substream);
+	snd_soc_dpcm_mutex_unlock(rtd);
+	return ret;
 }
 
 /* PCM prepare ops for non-DPCM streams */
@@ -963,6 +1004,12 @@ static int soc_pcm_hw_clean(struct snd_soc_pcm_runtime *rtd,
 		if (snd_soc_dai_stream_valid(dai, substream->stream))
 			snd_soc_dai_hw_free(dai, substream, rollback);
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
+=======
+		snd_soc_dai_hw_free(dai, substream, rollback);
+	}
+
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 	return 0;
 }
 
@@ -1072,10 +1119,30 @@ static int __soc_pcm_hw_params(struct snd_soc_pcm_runtime *rtd,
 
 	ret = snd_soc_pcm_component_hw_params(substream, params);
 out:
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 	if (ret < 0)
 		soc_pcm_hw_clean(rtd, substream, 1);
 
 	return soc_pcm_ret(rtd, ret);
+}
+=======
+	if (ret < 0) {
+		soc_pcm_hw_clean(rtd, substream, 1);
+		dev_err(rtd->dev, "ASoC: %s() failed (%d)\n", __func__, ret);
+	}
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
+
+/* hw_params PCM ops for non-DPCM streams */
+static int soc_pcm_hw_params(struct snd_pcm_substream *substream,
+			     struct snd_pcm_hw_params *params)
+{
+	struct snd_soc_pcm_runtime *rtd = asoc_substream_to_rtd(substream);
+	int ret;
+
+	snd_soc_dpcm_mutex_lock(rtd);
+	ret = __soc_pcm_hw_params(rtd, substream, params);
+	snd_soc_dpcm_mutex_unlock(rtd);
+	return ret;
 }
 
 /* hw_params PCM ops for non-DPCM streams */
@@ -1203,6 +1270,7 @@ static int dpcm_be_connect(struct snd_soc_pcm_runtime *fe,
 	fe_substream = snd_soc_dpcm_get_substream(fe, stream);
 	be_substream = snd_soc_dpcm_get_substream(be, stream);
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 	if (be_substream && !fe_substream->pcm->nonatomic && be_substream->pcm->nonatomic) {
 		dev_err(be->dev, "%s: FE is atomic but BE is nonatomic, invalid configuration\n",
 			__func__);
@@ -1214,6 +1282,20 @@ static int dpcm_be_connect(struct snd_soc_pcm_runtime *fe,
 	}
 
 	dpcm = kzalloc(sizeof(struct snd_soc_dpcm), GFP_KERNEL);
+=======
+	if (!fe_substream->pcm->nonatomic && be_substream->pcm->nonatomic) {
+		dev_err(be->dev, "%s: FE is atomic but BE is nonatomic, invalid configuration\n",
+			__func__);
+		return -EINVAL;
+	}
+	if (fe_substream->pcm->nonatomic && !be_substream->pcm->nonatomic) {
+		dev_warn(be->dev, "%s: FE is nonatomic but BE is not, forcing BE as nonatomic\n",
+			 __func__);
+		be_substream->pcm->nonatomic = 1;
+	}
+
+	dpcm = kzalloc(sizeof(struct snd_soc_dpcm), GFP_ATOMIC);
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 	if (!dpcm)
 		return -ENOMEM;
 
@@ -1570,11 +1652,16 @@ void dpcm_be_dai_stop(struct snd_soc_pcm_runtime *fe, int stream,
 			}
 		}
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 		if (be_substream) {
 			__soc_pcm_close(be, be_substream);
 			be_substream->runtime = NULL;
 		}
 
+=======
+		__soc_pcm_close(be, be_substream);
+		be_substream->runtime = NULL;
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 		be->dpcm[stream].state = SND_SOC_DPCM_STATE_CLOSE;
 	}
 }
@@ -1946,8 +2033,12 @@ void dpcm_be_dai_hw_free(struct snd_soc_pcm_runtime *fe, int stream)
 		dev_dbg(be->dev, "ASoC: hw_free BE %s\n",
 			be->dai_link->name);
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 		if (be_substream)
 			__soc_pcm_hw_free(be, be_substream);
+=======
+		__soc_pcm_hw_free(be, be_substream);
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 
 		be->dpcm[stream].state = SND_SOC_DPCM_STATE_HW_FREE;
 	}
@@ -2050,9 +2141,12 @@ unwind:
 		   (be->dpcm[stream].state != SND_SOC_DPCM_STATE_STOP))
 			continue;
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 		if (!be_substream)
 			continue;
 
+=======
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 		__soc_pcm_hw_free(be, be_substream);
 	}
 
@@ -2107,9 +2201,12 @@ int dpcm_be_dai_trigger(struct snd_soc_pcm_runtime *fe, int stream,
 		be = dpcm->be;
 		be_substream = snd_soc_dpcm_get_substream(be, stream);
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 		if (!be_substream)
 			continue;
 
+=======
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 		snd_soc_dpcm_stream_lock_irqsave_nested(be, stream, flags);
 
 		/* is this op for this BE ? */
@@ -2126,7 +2223,15 @@ int dpcm_be_dai_trigger(struct snd_soc_pcm_runtime *fe, int stream,
 			    (be->dpcm[stream].state != SND_SOC_DPCM_STATE_STOP) &&
 			    (be->dpcm[stream].state != SND_SOC_DPCM_STATE_PAUSED))
 				goto next;
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
+=======
 
+			be->dpcm[stream].be_start++;
+			if (be->dpcm[stream].be_start != 1)
+				goto next;
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
+
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 			be->dpcm[stream].be_start++;
 			if (be->dpcm[stream].be_start != 1)
 				goto next;
@@ -2137,6 +2242,9 @@ int dpcm_be_dai_trigger(struct snd_soc_pcm_runtime *fe, int stream,
 			else
 				ret = soc_pcm_trigger(be_substream,
 						      SNDRV_PCM_TRIGGER_START);
+=======
+			ret = soc_pcm_trigger(be_substream, cmd);
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 			if (ret) {
 				be->dpcm[stream].be_start--;
 				goto next;
@@ -2163,11 +2271,17 @@ int dpcm_be_dai_trigger(struct snd_soc_pcm_runtime *fe, int stream,
 		case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
 			if (!be->dpcm[stream].be_start &&
 			    (be->dpcm[stream].state != SND_SOC_DPCM_STATE_START) &&
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 			    (be->dpcm[stream].state != SND_SOC_DPCM_STATE_PAUSED))
 				goto next;
 
 			fe->dpcm[stream].fe_pause = false;
 			be->dpcm[stream].be_pause--;
+=======
+			    (be->dpcm[stream].state != SND_SOC_DPCM_STATE_STOP) &&
+			    (be->dpcm[stream].state != SND_SOC_DPCM_STATE_PAUSED))
+				goto next;
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 
 			be->dpcm[stream].be_start++;
 			if (be->dpcm[stream].be_start != 1)
@@ -2188,9 +2302,24 @@ int dpcm_be_dai_trigger(struct snd_soc_pcm_runtime *fe, int stream,
 
 			if (be->dpcm[stream].state == SND_SOC_DPCM_STATE_START)
 				be->dpcm[stream].be_start--;
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
+=======
 
 			if (be->dpcm[stream].be_start != 0)
 				goto next;
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
+
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
+			if (be->dpcm[stream].be_start != 0)
+				goto next;
+=======
+			ret = soc_pcm_trigger(be_substream, cmd);
+			if (ret) {
+				if (be->dpcm[stream].state == SND_SOC_DPCM_STATE_START)
+					be->dpcm[stream].be_start++;
+				goto next;
+			}
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 
 			pause_stop_transition = false;
 			if (fe->dpcm[stream].fe_pause) {
@@ -2240,9 +2369,12 @@ int dpcm_be_dai_trigger(struct snd_soc_pcm_runtime *fe, int stream,
 			if (be->dpcm[stream].state != SND_SOC_DPCM_STATE_START)
 				goto next;
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 			fe->dpcm[stream].fe_pause = true;
 			be->dpcm[stream].be_pause++;
 
+=======
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 			be->dpcm[stream].be_start--;
 			if (be->dpcm[stream].be_start != 0)
 				goto next;
@@ -2261,7 +2393,14 @@ next:
 		if (ret)
 			break;
 	}
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 	return soc_pcm_ret(fe, ret);
+=======
+	if (ret < 0)
+		dev_err(fe->dev, "ASoC: %s() failed at %s (%d)\n",
+			__func__, be->dai_link->name, ret);
+	return ret;
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 }
 EXPORT_SYMBOL_GPL(dpcm_be_dai_trigger);
 
@@ -2425,9 +2564,12 @@ int dpcm_be_dai_prepare(struct snd_soc_pcm_runtime *fe, int stream)
 		dev_dbg(be->dev, "ASoC: prepare BE %s\n",
 			be->dai_link->name);
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 		if (!be_substream)
 			continue;
 
+=======
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 		ret = __soc_pcm_prepare(be, be_substream);
 		if (ret < 0)
 			break;

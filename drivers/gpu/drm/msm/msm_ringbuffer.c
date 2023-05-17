@@ -36,6 +36,11 @@ static struct dma_fence *msm_job_run(struct drm_sched_job *job)
 	msm_gpu_submit(gpu, submit);
 
 	mutex_unlock(&gpu->lock);
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
+=======
+
+	pm_runtime_put(&gpu->pdev->dev);
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 
 	return dma_fence_get(submit->hw_fence);
 }

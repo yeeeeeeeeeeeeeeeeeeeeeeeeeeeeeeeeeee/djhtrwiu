@@ -463,6 +463,17 @@ struct msm_gpu *adreno_load_gpu(struct drm_device *dev)
 #endif
 
 	return gpu;
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
+=======
+
+err_put_rpm:
+	pm_runtime_put_sync_suspend(&pdev->dev);
+err_disable_rpm:
+	pm_runtime_disable(&pdev->dev);
+
+	return NULL;
+}
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 
 err_put_rpm:
 	pm_runtime_put_sync_suspend(&pdev->dev);

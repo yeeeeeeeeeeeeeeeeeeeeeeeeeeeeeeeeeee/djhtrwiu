@@ -246,10 +246,12 @@ static int msm_drm_uninit(struct device *dev)
 		msm_fbdev_free(ddev);
 #endif
 
-	msm_disp_snapshot_destroy(ddev);
+	if (kms)
+		msm_disp_snapshot_destroy(ddev);
 
 	drm_mode_config_cleanup(ddev);
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 	for (i = 0; i < priv->num_bridges; i++)
 		drm_bridge_remove(priv->bridges[i]);
 	priv->num_bridges = 0;
@@ -257,6 +259,13 @@ static int msm_drm_uninit(struct device *dev)
 	pm_runtime_get_sync(dev);
 	msm_irq_uninstall(ddev);
 	pm_runtime_put_sync(dev);
+=======
+	if (kms) {
+		pm_runtime_get_sync(dev);
+		msm_irq_uninstall(ddev);
+		pm_runtime_put_sync(dev);
+	}
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 
 	if (kms && kms->funcs)
 		kms->funcs->destroy(kms);

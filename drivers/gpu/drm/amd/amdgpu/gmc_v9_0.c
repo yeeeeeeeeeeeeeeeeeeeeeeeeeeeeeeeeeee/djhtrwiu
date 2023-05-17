@@ -1890,6 +1890,7 @@ static int gmc_v9_0_hw_fini(void *handle)
 		return 0;
 	}
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 	/*
 	 * Pair the operations did in gmc_v9_0_hw_init and thus maintain
 	 * a correct cached state for GMC. Otherwise, the "gate" again
@@ -1899,6 +1900,8 @@ static int gmc_v9_0_hw_fini(void *handle)
 		adev->mmhub.funcs->update_power_gating(adev, false);
 
 	amdgpu_irq_put(adev, &adev->gmc.ecc_irq, 0);
+=======
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 	amdgpu_irq_put(adev, &adev->gmc.vm_fault, 0);
 
 	return 0;

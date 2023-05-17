@@ -596,8 +596,11 @@ static void recover_worker(struct kthread_work *work)
 		}
 	}
 
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 	pm_runtime_put(&gpu->pdev->dev);
 
+=======
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 	mutex_unlock(&gpu->lock);
 
 	msm_gpu_retire(gpu);
@@ -1027,8 +1030,11 @@ int msm_gpu_init(struct drm_device *drm, struct platform_device *pdev,
 
 	mutex_init(&gpu->active_lock);
 	mutex_init(&gpu->lock);
+<<<<<<< HEAD   (833049 Merge "CHROMIUM: Merge 'v5.15.111' into chromeos-5.15" into )
 	init_waitqueue_head(&gpu->retire_event);
 	kthread_init_work(&gpu->boost_work, boost_worker);
+=======
+>>>>>>> BRANCH (070cc2 Linux 5.15.112-rc1)
 	kthread_init_work(&gpu->retire_work, retire_worker);
 	kthread_init_work(&gpu->recover_work, recover_worker);
 	kthread_init_work(&gpu->fault_work, fault_worker);
