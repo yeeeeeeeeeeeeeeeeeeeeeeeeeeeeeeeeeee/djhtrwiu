@@ -803,7 +803,7 @@ static void mtk_dp_aux_set_cmd(struct mtk_dp *mtk_dp, u8 cmd, u32 addr)
 static void mtk_dp_aux_cmd_complete(struct mtk_dp *mtk_dp)
 {
 	mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3650,
-			   BIT(MCU_ACK_TRAN_COMPLETE_AUX_TX_P0_SHIFT),
+			   BIT(8) | BIT(9),
 			   MCU_ACK_TRAN_COMPLETE_AUX_TX_P0_MASK |
 				   PHY_FIFO_RST_AUX_TX_P0_MASK |
 				   MCU_REQ_DATA_NUM_AUX_TX_P0_MASK);
@@ -829,6 +829,9 @@ static void mtk_dp_aux_read_rx_fifo(struct mtk_dp *mtk_dp, u8 *buf,
 
 	mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3620, 0,
 			   AUX_RD_MODE_AUX_TX_P0_MASK);
+
+	for (read_pos = 0; read_pos < 8; read_pos++)
+		dev_info(mtk_dp->dev, "[0x%x] = 0x%x\n", 0x3780 + read_pos * 4, mtk_dp_read(mtk_dp, 0x3780 + read_pos * 4));
 
 	for (read_pos = 0; read_pos < length; read_pos++) {
 		mtk_dp_update_bits(mtk_dp, MTK_DP_AUX_P0_3620,
@@ -881,7 +884,8 @@ static int mtk_dp_aux_wait_for_completion(struct mtk_dp *mtk_dp, bool is_read)
 		}
 
 		aux_irq_status = mtk_dp_read(mtk_dp, MTK_DP_AUX_P0_3640);
-		if (aux_irq_status & AUX_RX_RECV_COMPLETE_IRQ_TX_P0_MASK)
+		dev_info(mtk_dp->dev, "aux_irq_status = 0x%x\n", aux_irq_status);
+		if ((aux_irq_status & AUX_RX_RECV_COMPLETE_IRQ_TX_P0_MASK))
 			return 0;
 
 		if (aux_irq_status & AUX_400US_TIMEOUT_IRQ_AUX_TX_P0_MASK)
@@ -2467,9 +2471,9 @@ static ssize_t mtk_dp_aux_transfer(struct drm_dp_aux *mtk_aux,
 					msg->address + accessed_bytes,
 					msg->buffer + accessed_bytes,
 					to_access);
+				usleep_range(5000, 6000);
 				if (ret == 0)
 					break;
-				usleep_range(500, 600);
 			}
 			if (!retry && ret) {
 				drm_info(mtk_dp->drm_dev,
