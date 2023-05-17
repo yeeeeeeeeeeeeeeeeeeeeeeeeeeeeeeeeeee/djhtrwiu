@@ -94,4 +94,11 @@ struct rt1318_sdw_priv {
 	bool first_hw_init;
 };
 
+<<<<<<< HEAD   (7f2d09 UPSTREAM: ASoC: fsl: Restore configuration of platform)
+=======
+struct sdw_stream_data {
+	struct sdw_stream_runtime *sdw_stream;
+};
+
+>>>>>>> BRANCH (b82733 Linux 6.1.29-rc1)
 #endif /* __RT1318_SDW_H__ */
