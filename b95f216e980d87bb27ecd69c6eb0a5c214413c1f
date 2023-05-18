@@ -51,6 +51,24 @@
       "message": "remove whitespace",
       "revId": "b95f216e980d87bb27ecd69c6eb0a5c214413c1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "511288c6_82ee20aa",
+        "filename": "drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9394,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2023-05-18T08:46:27Z",
+      "side": 1,
+      "message": "Remove whitespace",
+      "parentUuid": "8c6a77b3_1896a7bd",
+      "revId": "b95f216e980d87bb27ecd69c6eb0a5c214413c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
