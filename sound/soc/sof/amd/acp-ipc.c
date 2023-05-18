@@ -148,6 +148,8 @@ out:
 irqreturn_t acp_sof_ipc_irq_thread(int irq, void *context)
 {
 	struct snd_sof_dev *sdev = context;
+	const struct sof_amd_acp_desc *desc = get_chip_info(sdev->pdata);
+	struct acp_dev_data *adata = sdev->pdata->hw_pdata;
 	unsigned int dsp_msg_write = sdev->debug_box.offset +
 				     offsetof(struct scratch_ipc_conf, sof_dsp_msg_write);
 	unsigned int dsp_ack_write = sdev->debug_box.offset +
@@ -191,6 +193,21 @@ irqreturn_t acp_sof_ipc_irq_thread(int irq, void *context)
 	if ((status & SOF_IPC_PANIC_MAGIC_MASK) == SOF_IPC_PANIC_MAGIC) {
 		snd_sof_dsp_panic(sdev, sdev->dsp_oops_offset, true);
 		return IRQ_HANDLED;
+	}
+
+	if (desc->probe_reg_offset) {
+		u32 val;
+
+		val = snd_sof_dsp_read(sdev, ACP_DSP_BAR, desc->probe_reg_offset);
+		if (val & BIT(31)) {
+			val = val & ~BIT(31);
+			if (adata->probe_stream) {
+				adata->probe_stream->cstream_pos = val;
+				snd_compr_fragment_elapsed(adata->probe_stream->cstream);
+			}
+			snd_sof_dsp_write(sdev, ACP_DSP_BAR, desc->probe_reg_offset, 0);
+			ipc_irq = true;
+		}
 	}
 
 	if (!ipc_irq)
