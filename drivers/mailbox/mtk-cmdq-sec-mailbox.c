@@ -446,6 +446,7 @@ static int cmdq_sec_irq_notify_start(struct cmdq_sec *cmdq)
 		dev_err(&cmdq->dev, "clt mbox_create failed clt:%p", cmdq->clt);
 		return -EINVAL;
 	}
+	cmdq_mbox_set_thread_timeout(cmdq->clt->chan, ~0);
 	cmdq->clt->client.rx_callback = cmdq_sec_irq_notify_callback;
 
 	cmdq->clt_pkt.va_base = kzalloc(PAGE_SIZE, GFP_KERNEL);
