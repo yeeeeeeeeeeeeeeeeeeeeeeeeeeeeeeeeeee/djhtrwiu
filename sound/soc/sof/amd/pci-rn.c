@@ -55,6 +55,7 @@ static const struct sof_amd_acp_desc renoir_chip_info = {
 	.i2s_pin_config_offset = ACP3X_I2S_PIN_CONFIG,
 	.hw_semaphore_offset = ACP3X_AXI2DAGB_SEM_0,
 	.acp_clkmux_sel	= ACP3X_CLKMUX_SEL,
+	.probe_reg_offset = 0x1860,
 };
 
 static const struct sof_dev_desc renoir_desc = {
