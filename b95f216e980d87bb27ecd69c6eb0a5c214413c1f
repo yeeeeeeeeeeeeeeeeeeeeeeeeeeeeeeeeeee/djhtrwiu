@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc68f76_b15220d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541924
+      },
+      "writtenOn": "2023-05-18T02:05:44Z",
+      "side": 1,
+      "message": "We discuss this with Rodrigo, Here is response\nSimon Ser tried to keep my patch and added this specific workaround for ChromeOS:\n\n \n\nhttps://lore.kernel.org/all/20211006140558.254349-2-contact@emersion.fr/T/\n(search for is_chromeos)\n\n \n\nHowever, we decided that this type of workaround does not make sense in the upstream since this is a ChromeOS-specific issue (ChromeOS userpace mix legacy and atomic API, which creates a lot of problems for us), and we decided to not apply it and also revert my original change from amd-staging-drm-next. The idea was that a specific change like that should be in the downstream. Iirc, we talked about that with Sean Paul, and he said that ChromeOS userspace would not be updated to fully use Atomic API any time soon, which in my opinion, is a good reason to push the ChromeOS-specific workaround in the downstream.",
+      "parentUuid": "52cd73a0_a8704388",
+      "revId": "b95f216e980d87bb27ecd69c6eb0a5c214413c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c6a77b3_1896a7bd",
