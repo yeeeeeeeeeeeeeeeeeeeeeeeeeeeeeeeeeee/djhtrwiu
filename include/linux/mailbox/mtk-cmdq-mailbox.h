@@ -94,6 +94,11 @@ struct cmdq_thread {
 	struct list_head	task_busy_list;
 	u32			priority;
 	u32			idx;
+
+	struct timer_list	timeout;
+	u32			timeout_ms;
+	struct work_struct	timeout_work;
+	u64			timer_mod;
 };
 
 struct cmdq {
@@ -105,6 +110,9 @@ struct cmdq {
 	struct cmdq_thread	*thread;
 	struct clk_bulk_data	clocks[CMDQ_GCE_NUM_MAX];
 	bool			suspended;
+
+	struct workqueue_struct	*timeout_wq;
+	spinlock_t		event_lock;
 };
 
 struct cmdq_task {
@@ -116,5 +124,6 @@ struct cmdq_task {
 };
 
 u8 cmdq_get_shift_pa(struct mbox_chan *chan);
+void cmdq_mbox_set_thread_timeout(void *chan, u32 timeout);
 
 #endif /* __MTK_CMDQ_MAILBOX_H__ */

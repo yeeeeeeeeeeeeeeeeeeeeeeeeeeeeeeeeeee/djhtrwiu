@@ -1569,6 +1569,8 @@ void mtk_crtc_create_crc_cmdq(struct device *dev, struct mtk_crtc_crc *crc)
 		goto cleanup;
 	}
 
+	cmdq_mbox_set_thread_timeout(crc->cmdq_client.chan, ~0);
+
 	if (mtk_drm_cmdq_pkt_create(&crc->cmdq_client, &crc->cmdq_handle, PAGE_SIZE)) {
 		dev_warn(dev, "%s: failed to create cmdq packet\n", __func__);
 		goto cleanup;
