@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b52e4a80_cda13bc1",
+        "filename": "Documentation/virt/kvm/arm/get_cur_cpufreq.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-05-18T18:07:57Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 9,
+        "startChar": 52,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "fdedefdde979edf684af1aaaf2984c2a9d46bef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6802518f_2c78de2d",
+        "filename": "Documentation/virt/kvm/arm/get_cur_cpufreq.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-05-18T18:07:57Z",
+      "side": 1,
+      "message": "In 5.15 it says `0x86000041`, which matches the table we have too.",
+      "range": {
+        "startLine": 15,
+        "startChar": 34,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "fdedefdde979edf684af1aaaf2984c2a9d46bef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1f5ffb_7681fb78",
+        "filename": "arch/arm64/kvm/hypercalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-05-18T18:07:57Z",
+      "side": 1,
+      "message": "* In the previous 6.1 uclamp hypercall port, we added something here.\n* In the 5.15 port of kvm-cpufreq, we added something here.\n\nI guess something had change and it\u0027s OK to drop it? Specifically, in 5.15 we added:\n\n```\n\t\tval[ARM_SMCCC_KVM_FUNC_GET_CUR_CPUFREQ / 32] \u003d\n\t\t\tARM_SMCCC_KVM_FUNC_GET_CUR_CPUFREQ % 32;\n```",
+      "revId": "fdedefdde979edf684af1aaaf2984c2a9d46bef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
