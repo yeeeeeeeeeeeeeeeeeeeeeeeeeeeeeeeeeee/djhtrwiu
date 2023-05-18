@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87baf830_4a06621e",
+        "filename": "Documentation/virt/kvm/arm/get_freqtbl.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-05-18T18:08:09Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 9,
+        "startChar": 52,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "d209db716a97c08920ed7172c2a0c84d2b0a2a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b704f0ea_3e721908",
+        "filename": "Documentation/virt/kvm/arm/get_freqtbl.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-05-18T18:08:09Z",
+      "side": 1,
+      "message": "In 5.15 it says `0x86000043`, which matches the table we have too.",
+      "range": {
+        "startLine": 15,
+        "startChar": 34,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "d209db716a97c08920ed7172c2a0c84d2b0a2a5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
