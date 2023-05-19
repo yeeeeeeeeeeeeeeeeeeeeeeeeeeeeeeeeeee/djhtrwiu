@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806436c9_7edabe03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198589
+      },
+      "writtenOn": "2023-05-19T03:35:49Z",
+      "side": 1,
+      "message": "Praful,\n\nYou need to abandon this patch and unlink https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4403230 with this patch.",
+      "revId": "16544a7d718609e59cc90360bb7c63ed8d8c2381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
