@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8355043b_8b62958b",
+        "filename": "Documentation/virt/kvm/arm/get_cur_cpufreq.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-05-19T05:23:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b52e4a80_cda13bc1",
+      "range": {
+        "startLine": 9,
+        "startChar": 52,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "fdedefdde979edf684af1aaaf2984c2a9d46bef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6802518f_2c78de2d",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Good catch! It should be updated.",
       "parentUuid": "6802518f_2c78de2d",
+      "range": {
+        "startLine": 15,
+        "startChar": 34,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "fdedefdde979edf684af1aaaf2984c2a9d46bef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0437cb7b_423a348d",
+        "filename": "Documentation/virt/kvm/arm/get_cur_cpufreq.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-05-19T05:23:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48bf94a7_9a0e7137",
       "range": {
         "startLine": 15,
         "startChar": 34,
@@ -124,6 +172,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac9fa48_1a8d293e",
+        "filename": "arch/arm64/kvm/hypercalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-05-19T05:23:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c752073d_22547041",
+      "revId": "fdedefdde979edf684af1aaaf2984c2a9d46bef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b420a8c3_62e1e368",
@@ -137,6 +203,24 @@
       "writtenOn": "2023-05-19T03:47:31Z",
       "side": 1,
       "message": "This is also cause a problem. ARM_SMCCC_KVM_NUM_FUNCS is 128 but this allows only up to 64 because vendor_hyp_bmap is \u0027unsigned long\u0027. Moreover, ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID hypercall only uses lower 32bit of val[0] (for 32bit compatibility). Thus KVM_REG_ARM_VENDOR_HYP_BMAP_BIT_COUNT must be less than 32. Anyway, since the GET_CUR_CPUFREQ hypercall is used only inside the (guest/host) kernel, so I think we can remove those from uapi header.",
+      "revId": "fdedefdde979edf684af1aaaf2984c2a9d46bef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a282915_58b37acb",
+        "filename": "tools/arch/arm64/include/uapi/asm/kvm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-05-19T05:23:49Z",
+      "side": 1,
+      "message": "Finally, I removed this because it has to be 65 and that is out of range.",
+      "parentUuid": "b420a8c3_62e1e368",
       "revId": "fdedefdde979edf684af1aaaf2984c2a9d46bef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
