@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c752073d_22547041",
+        "filename": "arch/arm64/kvm/hypercalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-05-19T04:14:10Z",
+      "side": 1,
+      "message": "Oops, the v5.15 code is also wrong. it should be\n```\n        val[ARM_SMCCC_KVM_FUNC_GET_CUR_CPUFREQ / 32] |\u003d\n            BIT(ARM_SMCCC_KVM_FUNC_GET_CUR_CPUFREQ % 32);\n```\nisn\u0027t it? (Anyway, since the CPUFreq driver code doesn\u0027t check the feature flag, so we may not have to care about that)",
+      "parentUuid": "513ea8cd_deacb0f1",
+      "revId": "fdedefdde979edf684af1aaaf2984c2a9d46bef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b420a8c3_62e1e368",
         "filename": "tools/arch/arm64/include/uapi/asm/kvm.h",
         "patchSetId": 1
