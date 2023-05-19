@@ -1845,7 +1845,6 @@
 			reg = <0 0x16000000 0 0x1000>;		/* VDEC_SYS */
 			mediatek,scp = <&scp>;
 			iommus = <&iommu_mm IOMMU_PORT_L4_HW_VDEC_MC_EXT>;
-			dma-ranges = <0x1 0x0 0x0 0x40000000 0x0 0xfff00000>;
 			#address-cells = <2>;
 			#size-cells = <2>;
 			ranges;
@@ -1897,7 +1896,6 @@
 			clocks = <&vencsys CLK_VENC_CKE2_JPGENC>;
 			clock-names = "jpgenc";
 			power-domains = <&spm MT8186_POWER_DOMAIN_VENC>;
-			dma-ranges = <0x1 0x0 0x1 0x0 0x1 0x0>;
 			iommus = <&iommu_mm IOMMU_PORT_L7_JPGENC_Y_RDMA>,
 				 <&iommu_mm IOMMU_PORT_L7_JPGENC_C_RDMA>,
 				 <&iommu_mm IOMMU_PORT_L7_JPGENC_Q_TABLE>,
@@ -1919,7 +1917,6 @@
 				 <&iommu_mm IOMMU_PORT_L7_VENC_CUR_CHROMA>,
 				 <&iommu_mm IOMMU_PORT_L7_VENC_REF_LUMA>,
 				 <&iommu_mm IOMMU_PORT_L7_VENC_REF_CHROMA>;
-			dma-ranges = <0x1 0x0 0x1 0x0 0x1 0x0>;
 			mediatek,scp = <&scp>;
 			clocks = <&vencsys CLK_VENC_CKE1_VENC>;
 			clock-names = "MT_CG_VENC";
