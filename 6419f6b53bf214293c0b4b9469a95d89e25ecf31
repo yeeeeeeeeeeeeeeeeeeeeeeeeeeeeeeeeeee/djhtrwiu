@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf29d35_2f361ff2",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-21T15:07:51Z",
+      "side": 1,
+      "message": "This gives compilation error, when CONFIG_SMP is not set. se.avg is only defined when CONFIG_SMP is set, see (https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v5.10/include/linux/sched.h;l\u003d494?q\u003dinclude%2Flinux%2Fsched.h\u0026ss\u003dchromiumos%2Fchromiumos%2Fcodesearch:src%2Fthird_party%2Fkernel%2Fv5.10%2F)\n\nLink to the build error: https://groups.google.com/d/msgid/cros-kernel-buildreports/202305090559.gfOGVb5B-lkp%40intel.com",
+      "revId": "6419f6b53bf214293c0b4b9469a95d89e25ecf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "712e7749_ebbe6aef",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5678,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-21T15:07:51Z",
+      "side": 1,
+      "message": "Should be enclosed in `#ifdef CONFIG_SMP` block",
+      "revId": "6419f6b53bf214293c0b4b9469a95d89e25ecf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
