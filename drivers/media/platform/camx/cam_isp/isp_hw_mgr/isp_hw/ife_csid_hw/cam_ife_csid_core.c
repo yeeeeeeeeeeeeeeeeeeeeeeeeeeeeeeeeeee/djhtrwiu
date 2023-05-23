@@ -2415,6 +2415,7 @@ static int cam_ife_csid_poll_stop_status(
 	uint32_t csid_status_addr = 0, val = 0, res_id = 0;
 	const struct cam_ife_csid_reg_offset       *csid_reg;
 	struct cam_hw_soc_info                     *soc_info;
+	int j;
 
 	csid_reg = csid_hw->csid_info->csid_reg;
 	soc_info = &csid_hw->hw_info->soc_info;
@@ -2438,10 +2439,17 @@ static int cam_ife_csid_poll_stop_status(
 		CAM_DBG(CAM_ISP, "start polling CSID:%d res_id:%d",
 			csid_hw->hw_intf->hw_idx, res_id);
 
-		rc = readl_poll_timeout(soc_info->reg_map[0].mem_base +
-			csid_status_addr, val, (val & 0x1) == 0x1,
-			CAM_IFE_CSID_TIMEOUT_SLEEP_US,
-			CAM_IFE_CSID_TIMEOUT_ALL_US);
+		rc = -1;
+		for (j = 0; j < 20 && rc < 0; j++) {
+			rc = readl_poll_timeout(soc_info->reg_map[0].mem_base +
+					csid_status_addr, val, (val & 0x1) == 0x1,
+					CAM_IFE_CSID_TIMEOUT_SLEEP_US,
+					CAM_IFE_CSID_TIMEOUT_ALL_US);
+		}
+
+		if (j != 1)
+			pr_err("ribalda: tested %d times\n", j);
+
 		if (rc < 0) {
 			CAM_ERR(CAM_ISP, "CSID:%d res:%d halt failed rc %d",
 				csid_hw->hw_intf->hw_idx, res_id, rc);
