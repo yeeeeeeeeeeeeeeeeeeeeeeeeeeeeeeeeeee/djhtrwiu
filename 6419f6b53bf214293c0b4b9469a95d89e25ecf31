@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d10e21_ff295176",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-05-23T03:00:17Z",
+      "side": 1,
+      "message": "Fixed. I did a build test without CONFIG_SMP.",
+      "parentUuid": "782455c8_643346c7",
+      "revId": "6419f6b53bf214293c0b4b9469a95d89e25ecf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "712e7749_ebbe6aef",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-05-21T15:07:51Z",
       "side": 1,
       "message": "Should be enclosed in `#ifdef CONFIG_SMP` block",
+      "revId": "6419f6b53bf214293c0b4b9469a95d89e25ecf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ddd91e9_e80ede85",
+        "filename": "kernel/sched/fair.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 5678,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-05-23T03:00:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "712e7749_ebbe6aef",
       "revId": "6419f6b53bf214293c0b4b9469a95d89e25ecf31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
