@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "782455c8_643346c7",
+        "filename": "kernel/sched/core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1942,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-05-23T02:13:25Z",
+      "side": 1,
+      "message": "Thanks for finding the bug! This is a real bug in the upstream submitted patch. I will fix that.",
+      "parentUuid": "acf29d35_2f361ff2",
+      "revId": "6419f6b53bf214293c0b4b9469a95d89e25ecf31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "712e7749_ebbe6aef",
         "filename": "kernel/sched/fair.c",
         "patchSetId": 2
