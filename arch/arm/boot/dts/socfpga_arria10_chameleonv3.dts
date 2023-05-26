@@ -23,6 +23,41 @@
 			      <0xc0060f20 0x10>;
 			interrupts = <0 19 IRQ_TYPE_LEVEL_HIGH>;
 		};
+
+		video@c0060600 {
+			compatible = "google,chv3-fb";
+			reg = <0xc0060600 0x100>,
+			      <0xc0060f30 0x10>;
+			interrupts = <0 22 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
+		video@c0060700 {
+			compatible = "google,chv3-fb";
+			reg = <0xc0060700 0x100>,
+			      <0xc0060f40 0x10>;
+			interrupts = <0 23 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
+		video@c0060800 {
+			compatible = "google,chv3-fb";
+			reg = <0xc0060800 0x100>,
+			      <0xc0060f50 0x10>;
+			interrupts = <0 24 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
+		video@c0060900 {
+			compatible = "google,chv3-fb";
+			reg = <0xc0060900 0x100>,
+			      <0xc0060f60 0x10>;
+			interrupts = <0 25 IRQ_TYPE_LEVEL_HIGH>;
+		};
+
+		video@c0060a00 {
+			compatible = "google,chv3-fb";
+			reg = <0xc0060a00 0x100>,
+			      <0xc0060f70 0x10>;
+			interrupts = <0 26 IRQ_TYPE_LEVEL_HIGH>;
+		};
 	};
 };
 
