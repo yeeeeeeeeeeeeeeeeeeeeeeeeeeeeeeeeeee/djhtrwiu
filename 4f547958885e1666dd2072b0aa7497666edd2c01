@@ -16,6 +16,24 @@
       "message": "variable has incomplete type \u0027struct wired_cmd_initiate_hdcp2_session_in\u0027\n\nLooks like there are more context patches missing.",
       "revId": "4f547958885e1666dd2072b0aa7497666edd2c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50b6201_cc6a8958",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531958
+      },
+      "writtenOn": "2023-05-26T11:14:24Z",
+      "side": 1,
+      "message": "Added the missing patch: crrev/c/4570122",
+      "parentUuid": "be1f94d8_12109421",
+      "revId": "4f547958885e1666dd2072b0aa7497666edd2c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
