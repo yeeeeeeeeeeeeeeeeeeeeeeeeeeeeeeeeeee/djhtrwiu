@@ -103,6 +103,10 @@
 
 #define INTEL_FAM6_RAPTORLAKE		0xB7
 #define INTEL_FAM6_RAPTORLAKE_P		0xBA
+<<<<<<< HEAD   (9e88ea CHROMIUM: config: Disable CONFIG_HP_WMI for all platforms ex)
+=======
+#define INTEL_FAM6_RAPTORLAKE_S		0xBF
+>>>>>>> BRANCH (80ae45 Linux 5.10.181-rc1)
 
 /* "Small Core" Processors (Atom) */
 
