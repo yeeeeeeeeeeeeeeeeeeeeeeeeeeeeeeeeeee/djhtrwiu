@@ -581,6 +581,18 @@ static int do_mprotect_pkey(unsigned long start, size_t len,
 				goto out;
 		}
 	}
+
+	/*
+	 * arch_check_pkey_enforce_api checks if current thread
+	 * has the PKEY permission to modify the memory mapping.
+	 * Note: this should only apply to the cases that do_mprotect_pkey
+	 * is called from syscall entry. Ref. to munmap for other cases.
+	 */
+	if (arch_check_pkey_enforce_api(current->mm, start, end) < 0) {
+		error = -EACCES;
+		goto out;
+	}
+
 	if (start > vma->vm_start)
 		prev = vma;
 
@@ -675,15 +687,15 @@ SYSCALL_DEFINE2(pkey_alloc, unsigned long, flags, unsigned long, init_val)
 	int pkey;
 	int ret;
 
-	/* No flags supported yet. */
-	if (flags)
+	if (!arch_check_pkey_alloc_flags(flags))
 		return -EINVAL;
+
 	/* check for unsupported init values */
 	if (init_val & ~PKEY_ACCESS_MASK)
 		return -EINVAL;
 
 	mmap_write_lock(current->mm);
-	pkey = mm_pkey_alloc(current->mm);
+	pkey = mm_pkey_alloc(current->mm, flags);
 
 	ret = -ENOSPC;
 	if (pkey == -1)
@@ -691,7 +703,7 @@ SYSCALL_DEFINE2(pkey_alloc, unsigned long, flags, unsigned long, init_val)
 
 	ret = arch_set_user_pkey_access(current, pkey, init_val);
 	if (ret) {
-		mm_pkey_free(current->mm, pkey);
+		mm_pkey_free(current->mm, pkey, ON_BEHALF_OF_KERNEL);
 		goto out;
 	}
 	ret = pkey;
@@ -705,7 +717,7 @@ SYSCALL_DEFINE1(pkey_free, int, pkey)
 	int ret;
 
 	mmap_write_lock(current->mm);
-	ret = mm_pkey_free(current->mm, pkey);
+	ret = mm_pkey_free(current->mm, pkey, ON_BEHALF_OF_USERSPACE);
 	mmap_write_unlock(current->mm);
 
 	/*

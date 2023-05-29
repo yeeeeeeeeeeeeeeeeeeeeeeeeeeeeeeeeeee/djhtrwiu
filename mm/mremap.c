@@ -23,6 +23,7 @@
 #include <linux/mmu_notifier.h>
 #include <linux/uaccess.h>
 #include <linux/userfaultfd_k.h>
+#include <linux/pkeys.h>
 
 #include <asm/cacheflush.h>
 #include <asm/tlb.h>
@@ -785,7 +786,7 @@ static unsigned long mremap_to(unsigned long addr, unsigned long old_len,
 		unsigned long new_addr, unsigned long new_len, bool *locked,
 		unsigned long flags, struct vm_userfaultfd_ctx *uf,
 		struct list_head *uf_unmap_early,
-		struct list_head *uf_unmap)
+		struct list_head *uf_unmap, bool *accessfailed)
 {
 	struct mm_struct *mm = current->mm;
 	struct vm_area_struct *vma;
@@ -820,7 +821,27 @@ static unsigned long mremap_to(unsigned long addr, unsigned long old_len,
 	if ((mm->map_count + 2) >= sysctl_max_map_count - 3)
 		return -ENOMEM;
 
+	/*
+	 * mremap_to is called by syscall from userspace, check if the calling
+	 * thread has the PKEY permission to modify the original memory mapping.
+	 */
+	if (arch_check_pkey_enforce_api(mm, addr, addr + old_len) < 0) {
+		*accessfailed = true;
+		ret = -EACCES;
+		goto out;
+	}
+
 	if (flags & MREMAP_FIXED) {
+		/*
+		 * mremap_to is called by syscall from userspace, check if the calling
+		 * thread has the PKEY permission to the new memory mapping.
+		 */
+		if (arch_check_pkey_enforce_api(mm, new_addr, new_addr + new_len) < 0) {
+			*accessfailed = true;
+			ret = -EACCES;
+			goto out;
+		}
+
 		ret = do_munmap(mm, new_addr, new_len, uf_unmap_early);
 		if (ret)
 			goto out;
@@ -859,8 +880,19 @@ static unsigned long mremap_to(unsigned long addr, unsigned long old_len,
 		goto out1;
 
 	/* We got a new mapping */
-	if (!(flags & MREMAP_FIXED))
+	if (!(flags & MREMAP_FIXED)) {
 		new_addr = ret;
+
+		/*
+		 * mremap_to is called by syscall from userspace, check if the calling
+		 * thread has the PKEY permission to the new memory mapping.
+		 */
+		if (arch_check_pkey_enforce_api(mm, new_addr, new_addr + new_len) < 0) {
+			*accessfailed = true;
+			ret = -EACCES;
+			goto out;
+		}
+	}
 
 	ret = move_vma(vma, addr, old_len, new_len, new_addr, locked, flags, uf,
 		       uf_unmap);
@@ -905,6 +937,7 @@ SYSCALL_DEFINE5(mremap, unsigned long, addr, unsigned long, old_len,
 	unsigned long charged = 0;
 	bool locked = false;
 	bool downgraded = false;
+	bool accessfailed = false;
 	struct vm_userfaultfd_ctx uf = NULL_VM_UFFD_CTX;
 	LIST_HEAD(uf_unmap_early);
 	LIST_HEAD(uf_unmap);
@@ -956,9 +989,16 @@ SYSCALL_DEFINE5(mremap, unsigned long, addr, unsigned long, old_len,
 	if (flags & (MREMAP_FIXED | MREMAP_DONTUNMAP)) {
 		ret = mremap_to(addr, old_len, new_addr, new_len,
 				&locked, flags, &uf, &uf_unmap_early,
-				&uf_unmap);
+				&uf_unmap, &accessfailed);
 		goto out;
 	}
+
+	/*
+	 * check if the calling thread has the PKEY permission
+	 * to modify the original memory mapping.
+	 */
+	if (arch_check_pkey_enforce_api(mm, addr, addr + old_len) < 0)
+		return -EACCES;
 
 	/*
 	 * Always allow a shrinking remap: that just unmaps
@@ -969,8 +1009,8 @@ SYSCALL_DEFINE5(mremap, unsigned long, addr, unsigned long, old_len,
 	if (old_len >= new_len) {
 		int retval;
 
-		retval = __do_munmap(mm, addr+new_len, old_len - new_len,
-				  &uf_unmap, true);
+		retval = __do_munmap(mm, addr + new_len, old_len - new_len,
+				     &uf_unmap, true, ON_BEHALF_OF_KERNEL);
 		if (retval < 0 && old_len != new_len) {
 			ret = retval;
 			goto out;
@@ -1033,11 +1073,17 @@ SYSCALL_DEFINE5(mremap, unsigned long, addr, unsigned long, old_len,
 			goto out;
 		}
 
+		if (arch_check_pkey_enforce_api(mm, new_addr, new_addr + new_len) < 0) {
+			ret = new_addr;
+			accessfailed = true;
+			goto out;
+		}
+
 		ret = move_vma(vma, addr, old_len, new_len, new_addr,
 			       &locked, flags, &uf, &uf_unmap);
 	}
 out:
-	if (offset_in_page(ret)) {
+	if (offset_in_page(ret) && !accessfailed) {
 		vm_unacct_memory(charged);
 		locked = false;
 	}
@@ -1045,10 +1091,13 @@ out:
 		mmap_read_unlock(current->mm);
 	else
 		mmap_write_unlock(current->mm);
-	if (locked && new_len > old_len)
-		mm_populate(new_addr + old_len, new_len - old_len);
-	userfaultfd_unmap_complete(mm, &uf_unmap_early);
-	mremap_userfaultfd_complete(&uf, addr, ret, old_len);
-	userfaultfd_unmap_complete(mm, &uf_unmap);
+
+	if (!accessfailed) {
+		if (locked && new_len > old_len)
+			mm_populate(new_addr + old_len, new_len - old_len);
+		userfaultfd_unmap_complete(mm, &uf_unmap_early);
+		mremap_userfaultfd_complete(&uf, addr, ret, old_len);
+		userfaultfd_unmap_complete(mm, &uf_unmap);
+	}
 	return ret;
 }

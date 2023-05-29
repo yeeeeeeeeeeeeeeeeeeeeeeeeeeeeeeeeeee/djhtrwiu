@@ -82,7 +82,7 @@ static inline bool mm_pkey_is_allocated(struct mm_struct *mm, int pkey)
  * Relies on the mmap_lock to protect against concurrency in mm_pkey_alloc() and
  * mm_pkey_free().
  */
-static inline int mm_pkey_alloc(struct mm_struct *mm)
+static inline int mm_pkey_alloc(struct mm_struct *mm, unsigned long flags)
 {
 	/*
 	 * Note: this is the one and only place we make sure that the pkey is
@@ -107,7 +107,7 @@ static inline int mm_pkey_alloc(struct mm_struct *mm)
 	return ret;
 }
 
-static inline int mm_pkey_free(struct mm_struct *mm, int pkey)
+static inline int mm_pkey_free(struct mm_struct *mm, int pkey, enum caller_origin called)
 {
 	if (!mmu_has_feature(MMU_FTR_PKEY))
 		return -1;
@@ -166,6 +166,23 @@ static inline int arch_set_user_pkey_access(struct task_struct *tsk, int pkey,
 static inline bool arch_pkeys_enabled(void)
 {
 	return mmu_has_feature(MMU_FTR_PKEY);
+}
+
+static inline bool arch_check_pkey_alloc_flags(unsigned long flags)
+{
+	/* No flags supported yet. */
+	if (flags)
+		return false;
+
+	return true;
+}
+
+static inline int arch_check_pkey_enforce_api(struct mm_struct *mm,
+					      unsigned long start,
+					      unsigned long end)
+{
+	/* Allow by default */
+	return 0;
 }
 
 extern void pkey_mm_init(struct mm_struct *mm);
