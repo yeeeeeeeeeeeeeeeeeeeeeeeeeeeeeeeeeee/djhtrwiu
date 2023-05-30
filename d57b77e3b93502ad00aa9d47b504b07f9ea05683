@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c32d63_ce16425e",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-05-30T13:59:58Z",
+      "side": 1,
+      "message": "```\n  return -ENODEV;\n  \nif (swsusp_swap_in_use())\n\t\treturn -EPERM;\n```",
+      "range": {
+        "startLine": 293,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 9
+      },
+      "revId": "d57b77e3b93502ad00aa9d47b504b07f9ea05683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257a8748_ee1926f4",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-05-30T13:59:58Z",
+      "side": 1,
+      "message": "Please return an error from `snapshot_release_block_device`",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 31
+      },
+      "revId": "d57b77e3b93502ad00aa9d47b504b07f9ea05683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
