@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15045df0_13306bb3",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-05-30T17:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0796b3_c8ef8356",
+      "range": {
+        "startLine": 293,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 9
+      },
+      "revId": "d57b77e3b93502ad00aa9d47b504b07f9ea05683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "257a8748_ee1926f4",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-05-30T13:59:58Z",
       "side": 1,
       "message": "Please return an error from `snapshot_release_block_device`",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 31
+      },
+      "revId": "d57b77e3b93502ad00aa9d47b504b07f9ea05683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925592f6_4ebfc07d",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-05-30T17:38:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "257a8748_ee1926f4",
       "range": {
         "startLine": 559,
         "startChar": 2,
