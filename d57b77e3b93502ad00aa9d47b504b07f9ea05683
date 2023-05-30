@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c0796b3_c8ef8356",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-05-30T14:01:15Z",
+      "side": 1,
+      "message": "Sorry the order should be reversed you should check \n```\nif (swsusp_swap_in_use())\n        return -EPERM;\n```\n\nbefore checking the device",
+      "parentUuid": "a4c32d63_ce16425e",
+      "range": {
+        "startLine": 293,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 9
+      },
+      "revId": "d57b77e3b93502ad00aa9d47b504b07f9ea05683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "257a8748_ee1926f4",
         "filename": "kernel/power/user.c",
         "patchSetId": 2
