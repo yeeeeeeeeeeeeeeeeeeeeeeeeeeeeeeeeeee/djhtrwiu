@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dfd3159_6cc79df5",
+        "filename": "chromeos/config/kdump/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-05-31T08:46:06Z",
+      "side": 0,
+      "message": "do we need highres timer in 2nd kernel?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "0661a96ca84e059b9adf00e0ea434751fbd25105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
