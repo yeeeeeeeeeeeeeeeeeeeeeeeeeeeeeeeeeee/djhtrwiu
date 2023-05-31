@@ -7,6 +7,7 @@
  * Copyright © 2021-2022 Microsoft Corporation
  */
 
+#include <limits.h>
 #include <linux/atomic.h>
 #include <linux/bitops.h>
 #include <linux/bits.h>
@@ -28,7 +29,10 @@
 #include <linux/types.h>
 #include <linux/wait_bit.h>
 #include <linux/workqueue.h>
+// #include <sys/syslimits.h>
 #include <uapi/linux/landlock.h>
+// #include <unistd.h>
+//        #include <stdio.h>
 
 #include "common.h"
 #include "cred.h"
@@ -1162,14 +1166,83 @@ static inline access_mask_t get_file_access(const struct file *const file)
 	return access;
 }
 
+// int print_filename(struct file *const file)
+// {
+//     char buf[PATH_MAX];
+//     char fnmbuf[sizeof "/prof/self/fd/0123456789"];
+//     sprintf(fnmbuf,"/proc/self/fd/%d", fileno(f));
+//     ssize_t nr;
+//     if (0>(nr=readlink(fnmbuf, buf, sizeof(buf)))) {
+// 	return -1;
+//     }
+//     else buf[nr]='\0';
+//     return -1;
+// //     return puts(buf);
+// }
+
 static int hook_file_open(struct file *const file)
 {
 	const struct landlock_ruleset *const dom =
 		landlock_get_current_domain();
+ 	// printk("KAI Hook_file_open() \n");
+	// char *buf = (char *)kmalloc(GFP_KERNEL,100*sizeof(char));
+	// char *tmp = (char*)__get_free_page(GFP_TEMPORARY);
+	char *tmp = NULL;
+char *pathname = NULL;
+// struct file *tmp_file;
+// struct path *path = NULL;
+// char filePath[PATH_MAX];
+
+char *p= NULL;
+
+	// if (prefix)
+	// 	audit_log_format(ab, "%s", prefix);
+
+	// /* The process may be exiting. */
+	// if (!current->fs) {
+	// 	audit_log_format(ab, "<unknown>");
+	// 	return;
+	// }
+
+	// /* We will allow 11 spaces for ' (deleted)' to be appended */
+	pathname = kmalloc(PATH_MAX+11,GFP_KERNEL);
+	// if (!pathname) {
+	// 	audit_log_format(ab, "\"<no_memory>\"");
+	// 	return;
+	// }
+	p = d_path( &file->f_path, pathname, PATH_MAX+11);
+	// if (IS_ERR(p)) { /* Should never happen since we send PATH_MAX */
+	// 	/* FIXME: can we save some information here? */
+	// 	audit_log_format(ab, "\"<too_long>\"");
+	// } else
+	// 	audit_log_untrustedstring(ab, p);
+	//  kfree(pathname);
+if (tmp || p  ){
+
+}
+
+// spin_lock(&files->file_lock);
+// file = fcheck_files(files, fd);
+// if (!file) {
+//     spin_unlock(&files->file_lock);
+//     return -ENOENT;
+// }
 
 	if (!dom)
 		return 0;
-	/*
+        // printk("KAI Denied open based on Landlock policy: %s \n", &file->f_path);
+	// printk("Denied open based on Landlock policy: %s \n", &file->f_path.dentry->d_iname);
+printk("Denied open based on Landlock policy: %s \n", p);
+	if (tmp) {
+
+	}
+
+	// f_path.dentry->d_iname
+
+	// dentry_path_raw(filp->f_path.dentry,buf,buflen)
+
+// x
+/*
 	 * Because a file may be opened with O_PATH, get_file_access() may
 	 * return 0.  This case will be handled with a future Landlock
 	 * evolution.
