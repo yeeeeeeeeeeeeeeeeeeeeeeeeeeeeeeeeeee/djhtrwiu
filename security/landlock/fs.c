@@ -7,6 +7,7 @@
  * Copyright © 2021-2022 Microsoft Corporation
  */
 
+#include <limits.h>
 #include <linux/atomic.h>
 #include <linux/bitops.h>
 #include <linux/bits.h>
@@ -29,7 +30,11 @@
 #include <linux/wait_bit.h>
 #include <linux/workqueue.h>
 #include <uapi/linux/landlock.h>
+#include <linux/module.h>
+#include <linux/sched/mm.h>
+#include <linux/security.h>
 
+#include "audit_util.h"
 #include "common.h"
 #include "cred.h"
 #include "fs.h"
@@ -1166,7 +1171,13 @@ static int hook_file_open(struct file *const file)
 {
 	const struct landlock_ruleset *const dom =
 		landlock_get_current_domain();
+	int ret;
 
+	// // /* We will allow 11 spaces for ' (deleted)' to be appended */
+	// pathname = kmalloc(PATH_MAX+11,GFP_KERNEL);
+	// p = d_path( &file->f_path, pathname, PATH_MAX+11);
+	// // if (IS_ERR(p)) { /* Should never happen since we send PATH_MAX */
+	// // 	/* FIXME: can we save some information here? */
 	if (!dom)
 		return 0;
 	/*
@@ -1174,7 +1185,13 @@ static int hook_file_open(struct file *const file)
 	 * return 0.  This case will be handled with a future Landlock
 	 * evolution.
 	 */
-	return check_access_path(dom, &file->f_path, get_file_access(file));
+	ret = check_access_path(dom, &file->f_path, get_file_access(file));
+	if (ret) {
+		audit_hook(file);
+	}
+	
+	
+	return ret;
 }
 
 static struct security_hook_list landlock_hooks[] __lsm_ro_after_init = {
