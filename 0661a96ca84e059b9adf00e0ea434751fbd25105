@@ -22,6 +22,30 @@
       },
       "revId": "0661a96ca84e059b9adf00e0ea434751fbd25105",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d455776_fdd3bd7a",
+        "filename": "chromeos/config/kdump/base.config",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-06-01T05:22:59Z",
+      "side": 0,
+      "message": "No, we can drop it.  On a related note, it can further drop the result vmlinuz to 4.5 MB.",
+      "parentUuid": "8dfd3159_6cc79df5",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "0661a96ca84e059b9adf00e0ea434751fbd25105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
