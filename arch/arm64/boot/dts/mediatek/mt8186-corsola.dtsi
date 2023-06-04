@@ -1866,6 +1866,10 @@
 			};
 		};
 
+		mt63xx_debug {
+			compatible = "mediatek,mt63xx-debug";
+		};
+
 		mt6366rtc: mt6366rtc {
 			compatible = "mediatek,mt6366-rtc", "mediatek,mt6358-rtc";
 		};
