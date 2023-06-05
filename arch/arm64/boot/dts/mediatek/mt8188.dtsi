@@ -1922,6 +1922,20 @@
 				reg = <0x581 0x1>;
 				bits = <0 3>;
 			};
+
+			socinfo_data1: socinfo_data1 {
+				reg = <0x7a0 0x4>;
+			};
+
+			socinfo_data2: socinfo_data2 {
+				reg = <0x7e0 0x4>;
+			};
+		};
+
+		mtk_socinfo: mtk_socinfo {
+			compatible = "mediatek,mt8188-socinfo";
+			nvmem-cells = <&socinfo_data1 &socinfo_data2>;
+			nvmem-cell-names = "socinfo-data1", "socinfo-data2";
 		};
 
 		gpu: mali@13000000 {
