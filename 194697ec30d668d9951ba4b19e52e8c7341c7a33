@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8678fd23_4190f56e",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-06-06T05:20:20Z",
+      "side": 1,
+      "message": "do file systems need to do something special to forget the negative dentry cache when for example creating a file?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 65
+      },
+      "revId": "194697ec30d668d9951ba4b19e52e8c7341c7a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
