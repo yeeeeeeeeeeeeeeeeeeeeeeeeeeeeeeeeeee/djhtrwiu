@@ -2087,6 +2087,9 @@ void __init init_mm_internals(void)
 	proc_create_seq("pagetypeinfo", 0400, NULL, &pagetypeinfo_op);
 	proc_create_seq("vmstat", 0444, NULL, &vmstat_op);
 	proc_create_seq("zoneinfo", 0444, NULL, &zoneinfo_op);
+#ifdef CONFIG_PM_SLEEP
+	dpm_create_pagetypeinfo_seq(&pagetypeinfo_op);
+#endif
 #endif
 }
 

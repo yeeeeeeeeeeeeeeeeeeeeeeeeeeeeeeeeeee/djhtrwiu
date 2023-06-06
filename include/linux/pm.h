@@ -15,6 +15,7 @@
 #include <linux/timer.h>
 #include <linux/hrtimer.h>
 #include <linux/completion.h>
+#include <linux/seq_file.h>
 
 /*
  * Callbacks for platform drivers to implement.
@@ -776,6 +777,8 @@ extern void pm_generic_complete(struct device *dev);
 
 extern bool dev_pm_skip_resume(struct device *dev);
 extern bool dev_pm_skip_suspend(struct device *dev);
+
+extern void dpm_create_pagetypeinfo_seq(const struct seq_operations *pagetypeinfo_seq);
 
 #else /* !CONFIG_PM_SLEEP */
 

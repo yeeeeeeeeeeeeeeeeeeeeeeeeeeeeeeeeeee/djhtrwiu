@@ -36,6 +36,7 @@
 #include <linux/devfreq.h>
 #include <linux/timer.h>
 #include <linux/wakeup_reason.h>
+#include <linux/seq_file.h>
 
 #include "../base.h"
 #include "power.h"
@@ -67,6 +68,8 @@ static DEFINE_MUTEX(dpm_list_mtx);
 static pm_message_t pm_transition;
 
 static int async_error;
+
+static struct seq_file pagetypeinfo_seq_file;
 
 static const char *pm_verb(int event)
 {
@@ -501,6 +504,64 @@ struct dpm_watchdog {
 	struct timer_list	timer;
 };
 
+static void *seq_buf_alloc(unsigned long size)
+{
+	if (unlikely(size > MAX_RW_COUNT))
+		return NULL;
+
+	return kvmalloc(size, GFP_KERNEL_ACCOUNT);
+}
+
+static int traverse_seq_file(struct seq_file *m)
+{
+	int error = 0;
+	void *p;
+	int i, start_index = 0;
+
+	m->index = 0;
+	m->count = m->from = 0;
+
+	if (!m->buf) {
+		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
+		if (!m->buf)
+			return -ENOMEM;
+	}
+	p = m->op->start(m, &m->index);
+	while (p) {
+		error = PTR_ERR(p);
+		if (IS_ERR(p))
+			break;
+		error = m->op->show(m, p);
+		if (error < 0)
+			break;
+		if (unlikely(error)) {
+			error = 0;
+			m->count = 0;
+		}
+		if (seq_has_overflowed(m)) {
+			m->op->stop(m, p);
+			error = -EOVERFLOW;
+			goto Eoverflow;
+		}
+		p = m->op->next(m, p, &m->index);
+	}
+	m->op->stop(m, p);
+
+	for (i = 0; i < m->count; i++) {
+		if ((m->buf[i] == '\n') || (m->buf[i] == 0)) {
+			m->buf[i] = 0;
+			printk(KERN_EMERG "%s", &m->buf[start_index]);
+			start_index = i+1;
+		}
+	}
+
+Eoverflow:
+	kvfree(m->buf);
+	m->count = 0;
+	m->buf = 0;
+	return error;
+}
+
 #define DECLARE_DPM_WATCHDOG_ON_STACK(wd) \
 	struct dpm_watchdog wd
 
@@ -515,6 +576,13 @@ struct dpm_watchdog {
 static void dpm_watchdog_handler(struct timer_list *t)
 {
 	struct dpm_watchdog *wd = from_timer(wd, t, timer);
+	int error = 0;
+
+	if (pagetypeinfo_seq_file.op) {
+		error = traverse_seq_file(&pagetypeinfo_seq_file);
+		if (error)
+			dev_emerg(wd->dev, "traverse seq file returned %d\n", error);
+	}
 
 	dev_emerg(wd->dev, "**** DPM device timeout ****\n");
 	show_stack(wd->tsk, NULL, KERN_EMERG);
@@ -2019,6 +2087,12 @@ void dpm_for_each_dev(void *data, void (*fn)(struct device *, void *))
 	device_pm_unlock();
 }
 EXPORT_SYMBOL_GPL(dpm_for_each_dev);
+
+void dpm_create_pagetypeinfo_seq(const struct seq_operations *pagetypeinfo_seq)
+{
+	pagetypeinfo_seq_file.op = pagetypeinfo_seq;
+}
+EXPORT_SYMBOL_GPL(dpm_create_pagetypeinfo_seq);
 
 static bool pm_ops_is_empty(const struct dev_pm_ops *ops)
 {
