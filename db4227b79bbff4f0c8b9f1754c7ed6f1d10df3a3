@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bca2811_ec275158",
+        "filename": "drivers/soc/mediatek/mt8188-mmsys.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-07T03:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a675486_de385cfe",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 42
+      },
+      "revId": "db4227b79bbff4f0c8b9f1754c7ed6f1d10df3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ab531e8_9723a11f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-16T04:49:33Z",
       "side": 1,
       "message": "One less indentation? (and below)",
+      "range": {
+        "startLine": 78,
+        "startChar": 52,
+        "endLine": 78,
+        "endChar": 53
+      },
+      "revId": "db4227b79bbff4f0c8b9f1754c7ed6f1d10df3a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7779e989_f3b31b1f",
+        "filename": "drivers/soc/mediatek/mt8188-mmsys.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-07T03:00:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ab531e8_9723a11f",
       "range": {
         "startLine": 78,
         "startChar": 52,
