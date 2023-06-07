@@ -1032,15 +1032,15 @@ static struct platform_driver * const mtk_drm_drivers[] = {
 	&mtk_disp_ccorr_driver,
 	&mtk_disp_color_driver,
 	&mtk_disp_gamma_driver,
-	&mtk_disp_merge_driver,
-	&mtk_disp_ovl_adaptor_driver,
-	&mtk_disp_ovl_driver,
 	&mtk_disp_rdma_driver,
+	&mtk_mdp_rdma_driver,
+	&mtk_disp_merge_driver,
+	&mtk_ethdr_driver,
+	&mtk_disp_ovl_driver,
+	&mtk_disp_ovl_adaptor_driver,
+	&mtk_dsi_driver,
 	&mtk_dpi_driver,
 	&mtk_drm_platform_driver,
-	&mtk_dsi_driver,
-	&mtk_ethdr_driver,
-	&mtk_mdp_rdma_driver,
 };
 
 static int __init mtk_drm_init(void)
