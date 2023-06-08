@@ -638,21 +638,14 @@ static const struct mtk_disp_ovl_data mt8195_ovl_driver_data = {
 };
 
 static const struct of_device_id mtk_disp_ovl_driver_dt_match[] = {
-	{ .compatible = "mediatek,mt2701-disp-ovl",
-	  .data = &mt2701_ovl_driver_data},
-	{ .compatible = "mediatek,mt8173-disp-ovl",
-	  .data = &mt8173_ovl_driver_data},
-	{ .compatible = "mediatek,mt8183-disp-ovl",
-	  .data = &mt8183_ovl_driver_data},
-	{ .compatible = "mediatek,mt8183-disp-ovl-2l",
-	  .data = &mt8183_ovl_2l_driver_data},
-	{ .compatible = "mediatek,mt8192-disp-ovl",
-	  .data = &mt8192_ovl_driver_data},
-	{ .compatible = "mediatek,mt8192-disp-ovl-2l",
-	  .data = &mt8192_ovl_2l_driver_data},
-	{ .compatible = "mediatek,mt8195-disp-ovl",
-	  .data = &mt8195_ovl_driver_data},
-	{},
+	{ .compatible = "mediatek,mt2701-disp-ovl", .data = &mt2701_ovl_driver_data },
+	{ .compatible = "mediatek,mt8173-disp-ovl", .data = &mt8173_ovl_driver_data },
+	{ .compatible = "mediatek,mt8183-disp-ovl", .data = &mt8183_ovl_driver_data },
+	{ .compatible = "mediatek,mt8183-disp-ovl-2l", .data = &mt8183_ovl_2l_driver_data },
+	{ .compatible = "mediatek,mt8192-disp-ovl", .data = &mt8192_ovl_driver_data },
+	{ .compatible = "mediatek,mt8192-disp-ovl-2l", .data = &mt8192_ovl_2l_driver_data },
+	{ .compatible = "mediatek,mt8195-disp-ovl", .data = &mt8195_ovl_driver_data },
+	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, mtk_disp_ovl_driver_dt_match);
 
