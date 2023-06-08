@@ -152,12 +152,12 @@ static const struct mtk_disp_color_data mt8173_color_driver_data = {
 
 static const struct of_device_id mtk_disp_color_driver_dt_match[] = {
 	{ .compatible = "mediatek,mt2701-disp-color",
-	  .data = &mt2701_color_driver_data},
+	  .data = &mt2701_color_driver_data },
 	{ .compatible = "mediatek,mt8167-disp-color",
-	  .data = &mt8167_color_driver_data},
+	  .data = &mt8167_color_driver_data },
 	{ .compatible = "mediatek,mt8173-disp-color",
-	  .data = &mt8173_color_driver_data},
-	{},
+	  .data = &mt8173_color_driver_data },
+	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, mtk_disp_color_driver_dt_match);
 
