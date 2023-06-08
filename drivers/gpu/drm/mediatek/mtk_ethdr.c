@@ -353,8 +353,8 @@ static int mtk_ethdr_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mtk_ethdr_driver_dt_match[] = {
-	{ .compatible = "mediatek,mt8195-disp-ethdr"},
-	{},
+	{ .compatible = "mediatek,mt8195-disp-ethdr" },
+	{ /* sentinel */ }
 };
 
 MODULE_DEVICE_TABLE(of, mtk_ethdr_driver_dt_match);

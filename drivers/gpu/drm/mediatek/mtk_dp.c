@@ -2657,19 +2657,10 @@ static const struct mtk_dp_data mt8195_dp_data = {
 };
 
 static const struct of_device_id mtk_dp_of_match[] = {
-	{
-		.compatible = "mediatek,mt8188-dp-tx",
-		.data = &mt8188_dp_data,
-	},
-	{
-		.compatible = "mediatek,mt8195-edp-tx",
-		.data = &mt8195_edp_data,
-	},
-	{
-		.compatible = "mediatek,mt8195-dp-tx",
-		.data = &mt8195_dp_data,
-	},
-	{},
+	{ .compatible = "mediatek,mt8188-edp-tx", .data = &mt8188_dp_data },
+	{ .compatible = "mediatek,mt8195-edp-tx", .data = &mt8195_edp_data },
+	{ .compatible = "mediatek,mt8195-dp-tx", .data = &mt8195_dp_data },
+	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, mtk_dp_of_match);
 

@@ -198,11 +198,9 @@ static const struct mtk_disp_gamma_data mt8183_gamma_driver_data = {
 };
 
 static const struct of_device_id mtk_disp_gamma_driver_dt_match[] = {
-	{ .compatible = "mediatek,mt8173-disp-gamma",
-	  .data = &mt8173_gamma_driver_data},
-	{ .compatible = "mediatek,mt8183-disp-gamma",
-	  .data = &mt8183_gamma_driver_data},
-	{},
+	{ .compatible = "mediatek,mt8173-disp-gamma", .data = &mt8173_gamma_driver_data },
+	{ .compatible = "mediatek,mt8183-disp-gamma", .data = &mt8183_gamma_driver_data },
+	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, mtk_disp_gamma_driver_dt_match);
 

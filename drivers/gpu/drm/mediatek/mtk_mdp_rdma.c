@@ -299,8 +299,8 @@ static int mtk_mdp_rdma_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mtk_mdp_rdma_driver_dt_match[] = {
-	{ .compatible = "mediatek,mt8195-vdo1-rdma", },
-	{},
+	{ .compatible = "mediatek,mt8195-vdo1-rdma" },
+	{ /* sentinel */ },
 };
 MODULE_DEVICE_TABLE(of, mtk_mdp_rdma_driver_dt_match);
 
