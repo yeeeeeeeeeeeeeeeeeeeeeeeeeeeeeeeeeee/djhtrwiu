@@ -332,8 +332,8 @@ static int mtk_hdmi_ddc_remove(struct platform_device *pdev)
 }
 
 static const struct of_device_id mtk_hdmi_ddc_match[] = {
-	{ .compatible = "mediatek,mt8173-hdmi-ddc", },
-	{},
+	{ .compatible = "mediatek,mt8173-hdmi-ddc" },
+	{ /* sentinel */ }
 };
 MODULE_DEVICE_TABLE(of, mtk_hdmi_ddc_match);
 
