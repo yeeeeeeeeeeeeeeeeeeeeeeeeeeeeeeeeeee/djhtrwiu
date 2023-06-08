@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7237c11a_73b4ce96",
+        "filename": "drivers/soc/mediatek/mt8188-mmsys.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:12:06Z",
+      "side": 1,
+      "message": "Linux kernel uses 8-width tab. Align them properly.",
+      "range": {
+        "startLine": 79,
+        "startChar": 52,
+        "endLine": 79,
+        "endChar": 53
+      },
+      "revId": "61fa2aedcf3e2a766fc026dabc98ceabd44efccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db05bcd6_d23354b3",
+        "filename": "drivers/soc/mediatek/mtk-mmsys.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:12:06Z",
+      "side": 1,
+      "message": "Add a commit that adds doc comment for existing driver data fields before this commit: https://docs.kernel.org/doc-guide/kernel-doc.html.\n\nI don\u0027t know what\u0027s vsync_len and its default value, why it should be 1 when ETHDR is bypassed etc.",
+      "revId": "61fa2aedcf3e2a766fc026dabc98ceabd44efccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79808587_7bbf8ac0",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-08T10:12:06Z",
+      "side": 1,
+      "message": "noob question: is this expected to start from MERGE1?",
+      "range": {
+        "startLine": 425,
+        "startChar": 2,
+        "endLine": 425,
+        "endChar": 22
+      },
+      "revId": "61fa2aedcf3e2a766fc026dabc98ceabd44efccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
