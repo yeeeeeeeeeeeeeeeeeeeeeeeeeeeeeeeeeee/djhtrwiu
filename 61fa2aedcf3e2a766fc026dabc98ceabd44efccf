@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f72970e_7b2b6c94",
+        "filename": "drivers/soc/mediatek/mt8188-mmsys.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-09T06:10:52Z",
+      "side": 1,
+      "message": "Well, I checked again and indeed that\u0027s the convention in `soc/mediatek`, so feel free to ignore this comment.",
+      "parentUuid": "f66944d4_5d821656",
+      "range": {
+        "startLine": 79,
+        "startChar": 52,
+        "endLine": 79,
+        "endChar": 53
+      },
+      "revId": "61fa2aedcf3e2a766fc026dabc98ceabd44efccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db05bcd6_d23354b3",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "DDP_COMPONENT_MERGE0 is at line 412.\n\nThere are 5 MERGE modules, 1 in VDO0 and 4 are in VDO1.\n\nTo easily distinguish them, instead of indexing MERGE from 0 in each pipe, we named MERGE regardless of which pipe it is in.\n\nSo when it comes to MERGE0, we know that it is the only MERGE in VDO0, and MERGE1 is the first MERGE in VDO1.",
       "parentUuid": "79808587_7bbf8ac0",
+      "range": {
+        "startLine": 425,
+        "startChar": 2,
+        "endLine": 425,
+        "endChar": 22
+      },
+      "revId": "61fa2aedcf3e2a766fc026dabc98ceabd44efccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad8a867d_08e7f038",
+        "filename": "drivers/soc/mediatek/mtk-mutex.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-06-09T06:10:52Z",
+      "side": 1,
+      "message": "I see, I didn\u0027t check carefully and missed L412, thanks for the explaination.",
+      "parentUuid": "fb0c21d4_a240f851",
       "range": {
         "startLine": 425,
         "startChar": 2,
