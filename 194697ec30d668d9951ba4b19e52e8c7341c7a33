@@ -22,6 +22,30 @@
       },
       "revId": "194697ec30d668d9951ba4b19e52e8c7341c7a33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e2254f_36b9ef7a",
+        "filename": "fs/fuse/dir.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-06-12T12:38:21Z",
+      "side": 1,
+      "message": "Such situations are not specific to FUSE/virtiofs. So, the logic for file creation should be implemented in dentry and no special logic is needed for FUSE/virtiofs.\nActually, I could confirm that creating and opening a new file within negative cache timeout worked as long as I test in a command line.",
+      "parentUuid": "8678fd23_4190f56e",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 65
+      },
+      "revId": "194697ec30d668d9951ba4b19e52e8c7341c7a33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
