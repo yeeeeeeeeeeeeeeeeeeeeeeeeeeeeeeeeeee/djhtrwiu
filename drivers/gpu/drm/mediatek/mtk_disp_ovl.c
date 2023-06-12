@@ -107,11 +107,15 @@ void mtk_ovl_register_vblank_cb(struct device *dev,
 
 	ovl->vblank_cb = vblank_cb;
 	ovl->vblank_cb_data = vblank_cb_data;
+
+	DRM_INFO("%s %d 0x%px\n", __func__, __LINE__, vblank_cb_data);
 }
 
 void mtk_ovl_unregister_vblank_cb(struct device *dev)
 {
 	struct mtk_disp_ovl *ovl = dev_get_drvdata(dev);
+
+	DRM_INFO("%s %d\n", __func__, __LINE__);
 
 	ovl->vblank_cb = NULL;
 	ovl->vblank_cb_data = NULL;
