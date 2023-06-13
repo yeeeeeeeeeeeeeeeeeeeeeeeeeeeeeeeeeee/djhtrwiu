@@ -16,6 +16,24 @@
       "message": "does it make sense to pick this, given that the next change is a revert of it? (it\u0027s replaced by the subsequent changes.)",
       "revId": "69998c9720288a3be52a9992dc8196ef9fa95c4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4886275b_38202777",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307439
+      },
+      "writtenOn": "2023-06-13T10:22:15Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4601062 - the patch picked from UPSTREAM has the message revert of this patch, but the files are not same as this patch",
+      "parentUuid": "4dd3bec4_83488076",
+      "revId": "69998c9720288a3be52a9992dc8196ef9fa95c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
