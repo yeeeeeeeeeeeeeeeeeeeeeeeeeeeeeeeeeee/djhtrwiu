@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8dc7557_4948752b",
+        "filename": "Documentation/filesystems/virtiofs.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-06-13T04:55:30Z",
+      "side": 1,
+      "message": "this is strange, does FUSE already have exactly same flag?",
+      "range": {
+        "startLine": 52,
+        "startChar": 65,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "e555451a02eb91195c2583edb052ace8f3594435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

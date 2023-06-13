@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f7af22_77616194",
+        "filename": "Documentation/filesystems/virtiofs.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1108259
+      },
+      "writtenOn": "2023-06-13T04:55:30Z",
+      "side": 0,
+      "message": "it also still supports FUSE mount options.",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 46,
+        "endChar": 57
+      },
+      "revId": "f9a82aeec85153c033d157f3c47f41d4561ce359",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
