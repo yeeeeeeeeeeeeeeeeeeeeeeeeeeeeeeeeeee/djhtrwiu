@@ -46,6 +46,30 @@
       },
       "revId": "e555451a02eb91195c2583edb052ace8f3594435",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b56b3e_ee8fcfda",
+        "filename": "Documentation/filesystems/virtiofs.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1273836
+      },
+      "writtenOn": "2023-06-15T12:26:02Z",
+      "side": 1,
+      "message": "I didn\u0027t want to repeat the explanation.\nWith this sentence, readers can go to the FUSE\u0027s documentation to know the details.",
+      "parentUuid": "1b5e6f8b_f88c58ed",
+      "range": {
+        "startLine": 52,
+        "startChar": 65,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "e555451a02eb91195c2583edb052ace8f3594435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
