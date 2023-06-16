@@ -52,6 +52,24 @@
       "parentUuid": "4886275b_38202777",
       "revId": "69998c9720288a3be52a9992dc8196ef9fa95c4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76691947_6c4931ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528147
+      },
+      "writtenOn": "2023-06-16T09:40:56Z",
+      "side": 1,
+      "message": "right, it\u0027s only a partial revert. (facepalm)\none could instead squash the two changes, using only the last paragraph of the first commit message. but i guess this would be too messy for the purpose of picking from upstream.",
+      "parentUuid": "7c619ba4_908859e6",
+      "revId": "69998c9720288a3be52a9992dc8196ef9fa95c4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
