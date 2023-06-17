@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c4cd66_c0e782a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-17T14:48:27Z",
+      "side": 1,
+      "message": "I hope people realize that this won\u0027t fix the root cause of the problem, that upstream still has this code, and that therefore any uprev of affected platforms will observe the problem again during its next uprev. It seems to me that it would make much more sense to determine and fix the root casue instead of its symptom.",
+      "revId": "70085f05a255e9c939882debf43ebcc3b40629a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
