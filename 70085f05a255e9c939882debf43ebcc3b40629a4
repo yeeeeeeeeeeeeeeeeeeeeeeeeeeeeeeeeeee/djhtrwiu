@@ -34,6 +34,24 @@
       "parentUuid": "97c4cd66_c0e782a2",
       "revId": "70085f05a255e9c939882debf43ebcc3b40629a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df64c5d_03601036",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000172
+      },
+      "writtenOn": "2023-06-18T02:18:27Z",
+      "side": 1,
+      "message": "I believe b/287723244 is meant to be the tracking bug for the fix of the root cause. The revert is not intended to be the permanent fix, but at least we have to fix the issue on beta and unblock the stable release of m115.",
+      "parentUuid": "b46cfdd0_fd87b861",
+      "revId": "70085f05a255e9c939882debf43ebcc3b40629a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
