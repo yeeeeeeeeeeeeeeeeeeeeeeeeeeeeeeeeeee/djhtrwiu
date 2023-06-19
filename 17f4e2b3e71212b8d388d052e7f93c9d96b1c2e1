@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb3d9b4_d2afa386",
+        "filename": "drivers/soc/mediatek/mt8188-mmsys.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1507060
+      },
+      "writtenOn": "2023-06-19T13:43:47Z",
+      "side": 1,
+      "message": "Should this line move to #74?",
+      "range": {
+        "startLine": 118,
+        "startChar": 51,
+        "endLine": 119,
+        "endChar": 44
+      },
+      "revId": "17f4e2b3e71212b8d388d052e7f93c9d96b1c2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
