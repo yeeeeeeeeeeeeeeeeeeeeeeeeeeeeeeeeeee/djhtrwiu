@@ -52,6 +52,24 @@
       "parentUuid": "b46cfdd0_fd87b861",
       "revId": "70085f05a255e9c939882debf43ebcc3b40629a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9dde9f3_32c91ca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-06-19T05:11:57Z",
+      "side": 1,
+      "message": "Yes, b:287723244 is for tracking the root cause.",
+      "parentUuid": "9df64c5d_03601036",
+      "revId": "70085f05a255e9c939882debf43ebcc3b40629a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
