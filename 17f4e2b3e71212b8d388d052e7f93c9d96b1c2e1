@@ -22,6 +22,30 @@
       },
       "revId": "17f4e2b3e71212b8d388d052e7f93c9d96b1c2e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e45520_d60ec760",
+        "filename": "drivers/soc/mediatek/mt8188-mmsys.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-06-19T14:54:50Z",
+      "side": 1,
+      "message": "Yes, it\u0027s better to put it at line 74, but since this commit has been reviewed by the reviewer, I\u0027ll keep it first until there is any reviewer reject it.",
+      "parentUuid": "dbb3d9b4_d2afa386",
+      "range": {
+        "startLine": 118,
+        "startChar": 51,
+        "endLine": 119,
+        "endChar": 44
+      },
+      "revId": "17f4e2b3e71212b8d388d052e7f93c9d96b1c2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
