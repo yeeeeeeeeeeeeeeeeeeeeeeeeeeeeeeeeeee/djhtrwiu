@@ -1645,6 +1645,19 @@ config VIDEO_GC08A3
 	  To compile this driver as a module, choose M here: the
 	  module will be called gc08a3.	  
 
+config VIDEO_ADV_DEBUG
+        tristate "debug sensor support"
+        depends on I2C && VIDEO_DEV
+        select MEDIA_CONTROLLER
+        select VIDEO_V4L2_SUBDEV_API
+        select V4L2_FWNODE
+        help
+          This is a Video4Linux2 sensor driver for the debug camera.
+
+          To compile this driver as a module, choose M here: the
+          module will be called camera.	  
+	  
+	  
 endmenu
 
 endif # VIDEO_DEV
