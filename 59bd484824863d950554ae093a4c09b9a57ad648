@@ -16,6 +16,24 @@
       "message": "We should move away from chromeos-5.10 at this point, not add more platforms to it.",
       "revId": "59bd484824863d950554ae093a4c09b9a57ad648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a59939a_ef109947",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238150
+      },
+      "writtenOn": "2023-06-20T15:16:17Z",
+      "side": 1,
+      "message": "This platform is based on brya which iuc just recently switched to 5.15. We have a software release for DVT next week and I think that is at risk if we switch before the build.",
+      "parentUuid": "040dc57c_ce251a2f",
+      "revId": "59bd484824863d950554ae093a4c09b9a57ad648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
