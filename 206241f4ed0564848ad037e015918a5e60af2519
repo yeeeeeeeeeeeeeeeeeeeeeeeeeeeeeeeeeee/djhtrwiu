@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure who use imx",
       "revId": "206241f4ed0564848ad037e015918a5e60af2519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c53c2c_b4783cf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-06-20T15:21:25Z",
+      "side": 1,
+      "message": "We don\u0027t, but the patches robot doesn\u0027t know that.",
+      "parentUuid": "2793d324_67ede037",
+      "revId": "206241f4ed0564848ad037e015918a5e60af2519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
