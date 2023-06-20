@@ -52,6 +52,24 @@
       "parentUuid": "41e73dca_e1aaaa40",
       "revId": "52cc073487bd7879916c50beb31da61dac0a2100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ce4437_e16bdec0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-06-20T18:50:43Z",
+      "side": 1,
+      "message": "I meant to say fixing in a stable branch that does not apply to the mainline kernel.",
+      "parentUuid": "a3dd657e_733231d4",
+      "revId": "52cc073487bd7879916c50beb31da61dac0a2100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
