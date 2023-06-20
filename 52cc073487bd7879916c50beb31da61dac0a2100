@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6492a61d_85d796e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-06-20T18:14:16Z",
+      "side": 1,
+      "message": "I think the commit message could use some work before being mailed. Specifically, I think it needs a better explanation of how we got here.\n\nEg:\n```\nBefore commit X memalloc defaulted to __GFP_NORETRY this behavior worked well because\nthe higher level callers XXXXXX would try to back off the allocation size in the event of a failure. Because of this backoff rarely would problems be encountered except under very extreme memory pressure when a single page allocation might fail preventing the audio firmware from having memory allocated. We should really never be in a situation where we cannot allocate a single page but we didn\u0027t give the allocator the opportunity to retry.\n\nTo address this problem commit X was introduced which allowed the gfp code to retry; however, it would retry even for high order allocations. This meant the system would spend a large amount of time tracking down the memory rather than just allowing the caller to back off and try a smaller allocation. As a result, we could end up in a state where the system would hang for tens of seconds trying to locate memory for the firmware load.\n\nThis change addresses both issues ....\n```\n\nYou don\u0027t have to use this, but it gives you an idea how it\u0027s presenting more context and background.",
+      "revId": "52cc073487bd7879916c50beb31da61dac0a2100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
