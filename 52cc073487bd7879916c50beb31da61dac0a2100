@@ -34,6 +34,24 @@
       "parentUuid": "6492a61d_85d796e3",
       "revId": "52cc073487bd7879916c50beb31da61dac0a2100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3dd657e_733231d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-06-20T18:50:17Z",
+      "side": 1,
+      "message": "My comments aren\u0027t about landing this CHROMIUM, only the commit message you send upstream.\n\nWhen mailing a patch to stable@ it needs to be very clear why this change should be applied. Without the proper context in the commit message you\u0027re just going to end up explaining it over an email exchange. The bar to land things in stable is much higher than just upstreaming it. For that reason it\u0027s usually helpful to fully explain the problem.",
+      "parentUuid": "41e73dca_e1aaaa40",
+      "revId": "52cc073487bd7879916c50beb31da61dac0a2100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
