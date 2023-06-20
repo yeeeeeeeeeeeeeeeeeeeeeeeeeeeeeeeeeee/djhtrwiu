@@ -70,6 +70,24 @@
       "parentUuid": "a3dd657e_733231d4",
       "revId": "52cc073487bd7879916c50beb31da61dac0a2100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129521d7_51077e04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549847
+      },
+      "writtenOn": "2023-06-20T18:54:16Z",
+      "side": 1,
+      "message": "Thanks for the clarification, I believe you are right. I will adapt the commit msg.",
+      "parentUuid": "04ce4437_e16bdec0",
+      "revId": "52cc073487bd7879916c50beb31da61dac0a2100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
