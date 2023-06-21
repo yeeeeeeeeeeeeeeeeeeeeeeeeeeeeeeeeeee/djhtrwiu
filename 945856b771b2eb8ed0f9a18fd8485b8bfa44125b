@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a529ee60_3383dc86",
+        "filename": "include/linux/sched.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-06-21T08:44:52Z",
+      "side": 1,
+      "message": "Ugg. This makes sizeof(sched_avg) from 64byte to 128byte on arm64. (Note that cacheline size on arm64 is 64) And it makes the tast test failed!\n```\n\tu32\t\t\tutil_avg;\n\tu32\t\t\tutil_guest;\n```\nfixed the issue.",
+      "revId": "945856b771b2eb8ed0f9a18fd8485b8bfa44125b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fce4337e_29e8351a",
         "filename": "kernel/sched/core.c",
         "patchSetId": 5
