@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898bb650_a422a3de",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-06-21T14:48:52Z",
+      "side": 1,
+      "message": "I\u0027d suggest doing (PAGE_ALIGN(size) \u003e\u003e PAGE_SHIFT) \u003d\u003d 1, regardless you\u0027ll need to align on the page size, because a 512b allocation is still a 1 page allocation.",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "af2ded4cc92d41b3ec4b6b4feaa0145e9d946437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
