@@ -34,6 +34,24 @@
       "parentUuid": "040dc57c_ce251a2f",
       "revId": "59bd484824863d950554ae093a4c09b9a57ad648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ab2f94_8f1cefaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1467080
+      },
+      "writtenOn": "2023-06-21T18:50:47Z",
+      "side": 1,
+      "message": "Which platform is this? brya is 5.15 as of M116, so if you need a window where you stay on 5.10 you\u0027ll have to override it in your overlay. brask is on 5.10 for a little while longer (but will go to 5.15 soon).",
+      "parentUuid": "3a59939a_ef109947",
+      "revId": "59bd484824863d950554ae093a4c09b9a57ad648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
