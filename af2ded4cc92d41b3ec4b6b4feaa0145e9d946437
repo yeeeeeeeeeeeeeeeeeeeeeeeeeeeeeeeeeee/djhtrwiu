@@ -46,6 +46,30 @@
       },
       "revId": "af2ded4cc92d41b3ec4b6b4feaa0145e9d946437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc761e78_cbebbe16",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-06-21T15:12:43Z",
+      "side": 1,
+      "message": "Why? `get_order` will involve logarithms when it\u0027s simply not required. You only need to know how many pages you need. `PAGE_ALIGN(size) \u003e\u003e PAGE_SHIFT` will tell you the number of pages required and it\u0027s what is done throughout this file.",
+      "parentUuid": "78f113e4_1a3b12b0",
+      "range": {
+        "startLine": 40,
+        "startChar": 15,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "af2ded4cc92d41b3ec4b6b4feaa0145e9d946437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
