@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (26b588 UPSTREAM: Bluetooth: btintel: Fix incorrect out of memory ch)
 // SPDX-License-Identifier: GPL-2.0
 /*
  * DECnet       An implementation of the DECnet protocol suite for the LINUX
@@ -1433,3 +1434,5 @@ void __exit dn_dev_cleanup(void)
 
 	dn_dev_devices_off();
 }
+=======
+>>>>>>> BRANCH (ef0d5f Linux 5.10.185)

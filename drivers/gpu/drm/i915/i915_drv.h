@@ -758,7 +758,10 @@ struct drm_i915_private {
 			INTEL_DRAM_LPDDR5,
 		} type;
 		u8 num_qgv_points;
+<<<<<<< HEAD   (26b588 UPSTREAM: Bluetooth: btintel: Fix incorrect out of memory ch)
 		u8 num_psf_gv_points;
+=======
+>>>>>>> BRANCH (ef0d5f Linux 5.10.185)
 	} dram_info;
 
 	struct intel_bw_info {

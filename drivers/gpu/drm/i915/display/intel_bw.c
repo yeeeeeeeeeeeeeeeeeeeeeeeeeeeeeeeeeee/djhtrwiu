@@ -17,10 +17,18 @@ struct intel_qgv_point {
 	u16 dclk, t_rp, t_rdpre, t_rc, t_ras, t_rcd;
 };
 
+<<<<<<< HEAD   (26b588 UPSTREAM: Bluetooth: btintel: Fix incorrect out of memory ch)
 struct intel_psf_gv_point {
 	u8 clk; /* clock in multiples of 16.6666 MHz */
+=======
+struct intel_qgv_info {
+	struct intel_qgv_point points[I915_NUM_QGV_POINTS];
+	u8 num_points;
+	u8 t_bl;
+>>>>>>> BRANCH (ef0d5f Linux 5.10.185)
 };
 
+<<<<<<< HEAD   (26b588 UPSTREAM: Bluetooth: btintel: Fix incorrect out of memory ch)
 struct intel_qgv_info {
 	struct intel_qgv_point points[I915_NUM_QGV_POINTS];
 	struct intel_psf_gv_point psf_points[I915_NUM_PSF_GV_POINTS];
@@ -64,6 +72,8 @@ static int dg1_mchbar_read_qgv_point_info(struct drm_i915_private *dev_priv,
 	return 0;
 }
 
+=======
+>>>>>>> BRANCH (ef0d5f Linux 5.10.185)
 static int icl_pcode_read_qgv_point_info(struct drm_i915_private *dev_priv,
 					 struct intel_qgv_point *sp,
 					 int point)
@@ -136,6 +146,7 @@ static int icl_get_qgv_points(struct drm_i915_private *dev_priv,
 	int i, ret;
 
 	qi->num_points = dram_info->num_qgv_points;
+<<<<<<< HEAD   (26b588 UPSTREAM: Bluetooth: btintel: Fix incorrect out of memory ch)
 	qi->num_psf_points = dram_info->num_psf_gv_points;
 
 	if (DISPLAY_VER(dev_priv) == 12)
@@ -151,6 +162,12 @@ static int icl_get_qgv_points(struct drm_i915_private *dev_priv,
 			break;
 		}
 	else if (DISPLAY_VER(dev_priv) == 11)
+=======
+
+	if (IS_GEN(dev_priv, 12))
+		qi->t_bl = dev_priv->dram_info.type == INTEL_DRAM_DDR4 ? 4 : 16;
+	else if (IS_GEN(dev_priv, 11))
+>>>>>>> BRANCH (ef0d5f Linux 5.10.185)
 		qi->t_bl = dev_priv->dram_info.type == INTEL_DRAM_DDR4 ? 4 : 8;
 
 	if (drm_WARN_ON(&dev_priv->drm,
@@ -261,7 +278,11 @@ static int icl_get_bw_info(struct drm_i915_private *dev_priv, const struct intel
 {
 	struct intel_qgv_info qi = {};
 	bool is_y_tile = true; /* assume y tile may be used */
+<<<<<<< HEAD   (26b588 UPSTREAM: Bluetooth: btintel: Fix incorrect out of memory ch)
 	int num_channels = max_t(u8, 1, dev_priv->dram_info.num_channels);
+=======
+	int num_channels = dev_priv->dram_info.num_channels;
+>>>>>>> BRANCH (ef0d5f Linux 5.10.185)
 	int deinterleave;
 	int ipqdepth, ipqdepthpch;
 	int dclk_max;
