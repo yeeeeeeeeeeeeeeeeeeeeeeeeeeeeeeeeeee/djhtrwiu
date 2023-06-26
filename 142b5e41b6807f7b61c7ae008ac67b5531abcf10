@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962aba1a_6b374fed",
+        "filename": "sound/core/memalloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-06-26T17:03:59Z",
+      "side": 1,
+      "message": "I think we need to drop the \u003e 1.\n`gfp_flags |\u003d (PAGE_ALIGN(size) \u003e\u003e PAGE_SHIFT) ? __GFP_NORETRY : __GFP_RETRY_MAYFAIL;`",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 50
+      },
+      "revId": "142b5e41b6807f7b61c7ae008ac67b5531abcf10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
