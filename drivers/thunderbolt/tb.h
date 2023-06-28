@@ -14,6 +14,7 @@
 #include <linux/thunderbolt.h>
 #include <linux/uuid.h>
 #include <linux/bitfield.h>
+#include <linux/kern_levels.h>
 
 #include "tb_regs.h"
 #include "ctl.h"
@@ -663,11 +664,60 @@ static inline int tb_port_write(struct tb_port *port, const void *buffer,
 			    length);
 }
 
-#define tb_err(tb, fmt, arg...) dev_err(&(tb)->nhi->pdev->dev, fmt, ## arg)
-#define tb_WARN(tb, fmt, arg...) dev_WARN(&(tb)->nhi->pdev->dev, fmt, ## arg)
-#define tb_warn(tb, fmt, arg...) dev_warn(&(tb)->nhi->pdev->dev, fmt, ## arg)
-#define tb_info(tb, fmt, arg...) dev_info(&(tb)->nhi->pdev->dev, fmt, ## arg)
-#define tb_dbg(tb, fmt, arg...) dev_dbg(&(tb)->nhi->pdev->dev, fmt, ## arg)
+#ifdef CONFIG_TRACING
+extern unsigned int __tb_debug_trace;
+
+void tb_trace_init(void);
+__printf(2, 3)
+void tb_trace_printf(const struct device *dev, const char *format, ...);
+void tb_trace_cleanup(void);
+
+static inline bool tb_dbg_trace_enabled(unsigned int trace_level)
+{
+	return unlikely(__tb_debug_trace & trace_level);
+}
+
+#else
+static inline void tb_trace_init(void)
+{
+}
+
+__printf(2, 3)
+static inline void tb_trace_printf(const struct device *dev,
+				   const char *format, ...)
+{
+}
+
+static inline void tb_trace_cleanup(void)
+{
+}
+
+static inline bool tb_dbg_trace_enabled(unsigned int trace_level)
+{
+	return 0;
+}
+#endif
+
+#define __KLOG_TRACE_PRINT(klog_func, trace_level, tb, fmt, arg...)	\
+	do {								\
+		const struct device *dev = &(tb)->nhi->pdev->dev;	\
+									\
+		klog_func(dev, fmt,  ## arg);				\
+									\
+		if (tb_dbg_trace_enabled(trace_level))			\
+			tb_trace_printf(dev, fmt, ## arg); 		\
+	} while (0)
+
+#define tb_err(tb, fmt, arg...) \
+	__KLOG_TRACE_PRINT(dev_err, LOGLEVEL_ERR, tb, fmt, ## arg)
+#define tb_WARN(tb, fmt, arg...) \
+	__KLOG_TRACE_PRINT(dev_WARN, LOGLEVEL_WARNING, tb, fmt, ## arg)
+#define tb_warn(tb, fmt, arg...) \
+	__KLOG_TRACE_PRINT(dev_warn, LOGLEVEL_WARNING, tb, fmt, ## arg)
+#define tb_info(tb, fmt, arg...) \
+	__KLOG_TRACE_PRINT(dev_info, LOGLEVEL_INFO, tb, fmt, ## arg)
+#define tb_dbg(tb, fmt, arg...) \
+	__KLOG_TRACE_PRINT(dev_dbg, LOGLEVEL_DEBUG, tb, fmt, ## arg)
 
 #define __TB_SW_PRINT(level, sw, fmt, arg...)           \
 	do {                                            \
