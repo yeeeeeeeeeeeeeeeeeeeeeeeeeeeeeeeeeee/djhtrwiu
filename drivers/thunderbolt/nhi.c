@@ -18,6 +18,7 @@
 #include <linux/module.h>
 #include <linux/delay.h>
 #include <linux/property.h>
+#include <linux/trace.h>
 
 #include "nhi.h"
 #include "nhi_regs.h"
@@ -43,6 +44,16 @@
 /* Host interface quirks */
 #define QUIRK_AUTO_CLEAR_INT	BIT(0)
 #define QUIRK_E2E		BIT(1)
+
+unsigned int __tb_debug_trace;
+EXPORT_SYMBOL(__tb_debug_trace);
+
+MODULE_PARM_DESC(trace, DEBUG_PARM_DESC("tracefs"));
+module_param_named(trace, __tb_debug_trace, int, 0600);
+
+#ifdef CONFIG_TRACING
+struct trace_array *trace_arr;
+#endif
 
 static int ring_interrupt_index(const struct tb_ring *ring)
 {
@@ -1453,6 +1464,43 @@ static struct pci_driver nhi_driver = {
 	.shutdown = nhi_remove,
 	.driver.pm = &nhi_pm_ops,
 };
+
+#ifdef CONFIG_TRACING
+
+static void tb_trace_init(void)
+{
+        int ret;
+
+        trace_arr = trace_array_get_by_name("tb");
+        if (!trace_arr)
+                return;
+
+        ret = trace_array_init_printk(trace_arr);
+        if (ret)
+                drm_trace_cleanup();
+}
+
+void tb_trace_printf(const char *format, ...)
+{
+        struct va_format vaf;
+        va_list args;
+
+        va_start(args, format);
+        vaf.fmt = format;
+        vaf.va = &args;
+        trace_array_printk(trace_arr, _THIS_IP_, "%pV", &vaf);
+        va_end(args);
+}
+static void tb_trace_cleanup(void)
+{
+        if (trace_arr) {
+                trace_array_put(trace_arr);
+                trace_array_destroy(trace_arr);
+                trace_arr = NULL;
+        }
+}
+
+#endif
 
 static int __init nhi_init(void)
 {

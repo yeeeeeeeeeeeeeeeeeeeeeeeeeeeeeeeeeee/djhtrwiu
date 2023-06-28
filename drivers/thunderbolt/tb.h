@@ -1316,4 +1316,24 @@ static inline int tb_test_init(void) { return 0; }
 static inline void tb_test_exit(void) { }
 #endif
 
+#ifdef CONFIG_TRACING
+void tb_trace_init(void);
+__printf(1, 2)
+void tb_trace_printf(const char *format, ...);
+void tb_trace_cleanup(void);
+#else
+static inline void tb_trace_init(void)
+{
+}
+
+__printf(1, 2)
+static inline void drm_trace_printf(const char *format, ...)
+{
+}
+
+static inline void tb_trace_cleanup(void)
+{
+}
+#endif
+
 #endif
