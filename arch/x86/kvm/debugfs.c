@@ -54,12 +54,33 @@ static int vcpu_get_tsc_scaling_frac_bits(void *data, u64 *val)
 
 DEFINE_SIMPLE_ATTRIBUTE(vcpu_tsc_scaling_frac_fops, vcpu_get_tsc_scaling_frac_bits, NULL, "%llu\n");
 
+static int vcpu_get_hw_tsc_khz(void *data, u64 *val)
+{
+	struct kvm_vcpu *vcpu = (struct kvm_vcpu *) data;
+	*val = vcpu->arch.hw_tsc_khz;
+	return 0;
+}
+
+DEFINE_SIMPLE_ATTRIBUTE(vcpu_hw_tsc_khz_fops, vcpu_get_hw_tsc_khz, NULL, "%llu\n");
+
+static int vcpu_get_virtual_tsc_khz(void *data, u64 *val)
+{
+	struct kvm_vcpu *vcpu = (struct kvm_vcpu *) data;
+	*val = vcpu->arch.virtual_tsc_khz;
+	return 0;
+}
+
+DEFINE_SIMPLE_ATTRIBUTE(vcpu_virtual_tsc_khz_fops, vcpu_get_virtual_tsc_khz, NULL, "%llu\n");
+
 void kvm_arch_create_vcpu_debugfs(struct kvm_vcpu *vcpu, struct dentry *debugfs_dentry)
 {
 	debugfs_create_file("guest_mode", 0444, debugfs_dentry, vcpu,
 			    &vcpu_guest_mode_fops);
 	debugfs_create_file("tsc-offset", 0444, debugfs_dentry, vcpu,
 			    &vcpu_tsc_offset_fops);
+	debugfs_create_file("hw-tsc-khz", 0444,
+			    debugfs_dentry, vcpu,
+			    &vcpu_hw_tsc_khz_fops);
 
 	if (lapic_in_kernel(vcpu))
 		debugfs_create_file("lapic_timer_advance_ns", 0444,
@@ -73,6 +94,9 @@ void kvm_arch_create_vcpu_debugfs(struct kvm_vcpu *vcpu, struct dentry *debugfs_
 		debugfs_create_file("tsc-scaling-ratio-frac-bits", 0444,
 				    debugfs_dentry, vcpu,
 				    &vcpu_tsc_scaling_frac_fops);
+		debugfs_create_file("virtual-tsc-khz", 0444,
+				    debugfs_dentry, vcpu,
+				    &vcpu_virtual_tsc_khz_fops);
 	}
 }
 
