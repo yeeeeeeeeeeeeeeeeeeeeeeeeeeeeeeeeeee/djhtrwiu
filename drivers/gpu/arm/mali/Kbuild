@@ -147,6 +147,7 @@ obj-$(CONFIG_MALI) += mali_kbase.o
 # CHROMIUM: we don't port arbitration/ to production
 # obj-$(CONFIG_MALI_ARBITRATION) += ../arbitration/
 obj-$(CONFIG_MALI_KUTF)    += tests/
+obj-$(CONFIG_DMA_SHARED_BUFFER_TEST_EXPORTER) += dma_buf_test_exporter/
 
 mali_kbase-y := \
     mali_kbase_cache_policy.o \
