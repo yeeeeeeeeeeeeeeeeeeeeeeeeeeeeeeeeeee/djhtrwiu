@@ -1073,7 +1073,18 @@ enum v4l2_auto_focus_range {
 
 #define V4L2_CID_CAMERA_SENSOR_ROTATION		(V4L2_CID_CAMERA_CLASS_BASE+35)
 
+<<<<<<< HEAD   (368a24 FROMLIST:media: uvcvideo: support V4L2_CTRL_WHICH_MIN/MAX_VA)
 #define V4L2_CID_HDR_SENSOR_MODE		(V4L2_CID_CAMERA_CLASS_BASE+36)
+=======
+/* CAMERA-class private control IDs */
+
+/*
+ * The base for the uvc driver controls.
+ * See linux/uvcvideo.h for the list of controls.
+ * We reserve 64 controls for this driver.
+ */
+#define V4L2_CID_CAMERA_UVC_BASE		(V4L2_CID_CAMERA_CLASS_BASE + 0x1000)
+>>>>>>> CHANGE (35549c BACKPORT:FROMLIST:media: uvcvideo: implement UVC v1.5 ROI)
 
 /* FM Modulator class control IDs */
 
