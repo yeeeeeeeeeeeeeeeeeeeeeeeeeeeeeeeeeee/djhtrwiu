@@ -280,6 +280,12 @@ The uvcvideo driver implements the following UVC-specific controls:
 	the detailed behavior.
 
 
+``V4L2_CID_UVC_REGION_OF_INTEREST_RECT_RELATIVE (struct)``
+	This control determines the region of interest (ROI) similar to
+	V4L2_CID_UVC_REGION_OF_INTEREST_RECT. Unlike
+	V4L2_CID_UVC_REGION_OF_INTEREST_RECT, the rectangle is in relative
+	coordinates to the current resolution.
+
 ``V4L2_CID_UVC_REGION_OF_INTEREST_AUTO (bitmask)``
 	This determines which, if any, on board features should track to the
 	Region of Interest specified by the current value of
