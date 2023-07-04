@@ -261,6 +261,72 @@ DevmemIntPinValidate(DEVMEMINT_MAPPING *psDevmemMapping, PMR *psPMR)
 }
 
 /*************************************************************************/ /*!
+<<<<<<< HEAD   (8d569c FROMGIT: netfilter: nf_tables: prevent OOB access in nft_byt)
+=======
+@Function       DevmemIntReservationAcquire
+@Description    Acquire a reference to the provided device memory reservation.
+@Return         IMG_TRUE if referenced and IMG_FALSE in case of error
+*/ /**************************************************************************/
+IMG_BOOL DevmemIntReservationAcquire(DEVMEMINT_RESERVATION *psDevmemReservation)
+{
+	IMG_BOOL bSuccess;
+
+	OSLockAcquire(psDevmemReservation->hLock);
+
+	bSuccess = (psDevmemReservation->i32RefCount < DEVMEMRESERVATION_REFCOUNT_MAX);
+
+	if (!bSuccess)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s(): Failed to acquire the device memory "
+		         "reservation, reference count has overflowed.", __func__));
+	}
+	else
+	{
+		psDevmemReservation->i32RefCount++;
+	}
+
+	OSLockRelease(psDevmemReservation->hLock);
+	return bSuccess;
+}
+
+/*************************************************************************/ /*!
+@Function       DevmemIntReservationRelease
+@Description    Release the reference to the provided device memory reservation.
+                If this is the last reference which was taken then the
+                reservation will be freed.
+@Return         None.
+*/ /**************************************************************************/
+void DevmemIntReservationRelease(DEVMEMINT_RESERVATION *psDevmemReservation)
+{
+	OSLockAcquire(psDevmemReservation->hLock);
+
+	if (psDevmemReservation->i32RefCount == DEVMEMRESERVATION_REFCOUNT_MIN)
+	{
+		PVR_DPF((PVR_DBG_ERROR, "%s(): Failed to release the device memory "
+		         "reservation, reference count has underflowed.", __func__));
+	}
+	else
+	{
+		/* Decrement reservation reference count and free it
+		 * if this was the final reference
+		 */
+		if (--psDevmemReservation->i32RefCount == DEVMEMRESERVATION_REFCOUNT_MIN)
+		{
+			/* Destroy lock */
+			OSLockRelease(psDevmemReservation->hLock);
+			OSLockDestroy(psDevmemReservation->hLock);
+			OSFreeMem(psDevmemReservation);
+			goto exit_noderef;
+		}
+	}
+
+	OSLockRelease(psDevmemReservation->hLock);
+exit_noderef:
+	return;
+}
+
+/*************************************************************************/ /*!
+>>>>>>> CHANGE (a59e51 CHROMIUM: img-rogue/1.17: fix ref counting for ZS buffer res)
 @Function       DevmemServerGetImportHandle
 @Description    For given exportable memory descriptor returns PMR handle.
 @Return         Memory is exportable - Success
