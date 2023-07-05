@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df884113_439685f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2023-07-05T21:17:33Z",
+      "side": 1,
+      "message": "Looking at [fsnotify_add_inode_mark_locked](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/third_party/kernel/v6.1/include/linux/fsnotify_backend.h;l\u003d783-790;drc\u003d31a371e419c885e0f137ce70395356ba8639dc52), I can see why the fix works. I just have one comment about code clean up.",
+      "revId": "73da3c9e9ff559ae5d5045fec29d0da9077d6cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a13c75b_c9ae2c23",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2023-07-05T21:17:33Z",
+      "side": 1,
+      "message": "Am I reading this correctly, `inode_mark-\u003epolicies` are not being used despite being set.\n\nIf so, `type` is also not used and _could_ be removed from the `chromiumos_inode_mark_create` parameters. This could be done in a follow-up commit.",
+      "revId": "73da3c9e9ff559ae5d5045fec29d0da9077d6cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
