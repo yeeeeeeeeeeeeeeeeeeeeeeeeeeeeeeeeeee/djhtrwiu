@@ -511,6 +511,9 @@ mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
 				res_user->sensor_res.interval.denominator,
 				res_user->sensor_res.interval.numerator,
 				res_user->sensor_res.pixel_rate);
+
+	dev_info(dev, "raw_feature: %d +++++", res_cfg->raw_feature);
+
 	/*worst case throughput prepare for stagger dynamic switch exposure num*/
 	if (mtk_cam_feature_is_stagger(res_cfg->raw_feature)) {
 		if (mtk_cam_feature_is_2_exposure(res_cfg->raw_feature)) {
@@ -592,6 +595,7 @@ static int mtk_cam_raw_set_res_ctrl(struct v4l2_ctrl *ctrl)
 	dev = pipeline->raw->devs[pipeline->id];
 	res_user = (struct mtk_cam_resource *)ctrl->p_new.p;
 
+	dev_info(dev, "%s: pipeline: %p\n", __func__, pipeline);
 	ret = mtk_cam_raw_res_store(pipeline, res_user);
 	pipeline->user_res = *res_user;
 	if (media_entity_is_streaming(&pipeline->subdev.entity)) {
@@ -696,6 +700,7 @@ static int mtk_raw_try_ctrl(struct v4l2_ctrl *ctrl)
 	switch (ctrl->id) {
 	case V4L2_CID_MTK_CAM_RAW_RESOURCE_CALC:
 		res_user = (struct mtk_cam_resource *)ctrl->p_new.p;
+		dev_info(dev, "%s: pipeline: %p\n", __func__, pipeline);
 		ret = mtk_cam_raw_res_store(pipeline, res_user);
 		if (ret)
 			break;
@@ -721,6 +726,8 @@ static int mtk_raw_try_ctrl(struct v4l2_ctrl *ctrl)
 				"%s:pipe(%d):streaming(%d), feature_pending(0x%llx), feature_active(0x%llx)\n",
 				__func__, pipeline->id, media_entity_is_streaming(&pipeline->subdev.entity),
 				pipeline->feature_pending, pipeline->feature_active);
+
+		pipeline->user_res = *res_user;
 
 		dev_dbg(dev, "%s:pipe(%d): res ctrl end\n", __func__,
 			pipeline->id);
