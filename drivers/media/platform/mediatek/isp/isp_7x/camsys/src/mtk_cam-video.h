@@ -145,6 +145,8 @@ struct mtk_format_info {
 	u8 bit_r_den;
 };
 
+int mtk_cam_fmt_get_raw_feature(struct v4l2_pix_format_mplane *fmt_mp);
+void mtk_cam_fmt_set_raw_feature(struct v4l2_pix_format_mplane *fmt_mp, int raw_feature);
 int mtk_cam_video_register(struct mtk_cam_video_device *video,
 			   struct v4l2_device *v4l2_dev);
 void mtk_cam_video_unregister(struct mtk_cam_video_device *video);
