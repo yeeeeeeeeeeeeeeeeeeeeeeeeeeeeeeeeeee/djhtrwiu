@@ -18,6 +18,15 @@
 #include <linux/iopoll.h>
 #include <linux/module.h>
 #include <linux/of.h>
+<<<<<<< HEAD
+||||||| parent of 7c7e33b799ac (media: Explicitly include correct DT includes)
+#include <linux/of_device.h>
+#include <linux/platform_device.h>
+#include <linux/regmap.h>
+=======
+#include <linux/platform_device.h>
+#include <linux/regmap.h>
+>>>>>>> 7c7e33b799ac (media: Explicitly include correct DT includes)
 #include <linux/sched.h>
 #include <linux/slab.h>
 

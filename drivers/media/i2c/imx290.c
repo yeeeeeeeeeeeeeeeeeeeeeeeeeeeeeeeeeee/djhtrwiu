@@ -13,6 +13,12 @@
 #include <linux/gpio/consumer.h>
 #include <linux/i2c.h>
 #include <linux/module.h>
+<<<<<<< HEAD
+||||||| parent of 7c7e33b799ac (media: Explicitly include correct DT includes)
+#include <linux/of_device.h>
+=======
+#include <linux/of.h>
+>>>>>>> 7c7e33b799ac (media: Explicitly include correct DT includes)
 #include <linux/pm_runtime.h>
 #include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
