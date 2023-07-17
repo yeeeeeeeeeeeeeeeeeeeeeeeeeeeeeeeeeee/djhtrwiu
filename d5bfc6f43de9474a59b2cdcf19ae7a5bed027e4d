@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b254c030_b77a5e29",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ff1f962_60f32a55",
+      "range": {
+        "startLine": 366,
+        "startChar": 8,
+        "endLine": 366,
+        "endChar": 18
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3790a9d7_c76c4c22",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-17T17:03:19Z",
       "side": 1,
       "message": "not necessary, bio is always assigned below.",
+      "range": {
+        "startLine": 368,
+        "startChar": 16,
+        "endLine": 368,
+        "endChar": 23
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e9619c_be873e54",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3790a9d7_c76c4c22",
       "range": {
         "startLine": 368,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45edbf4_aa28c98e",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "469f7da7_5b6625dd",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 388,
+        "endChar": 39
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5da47d4b_9f0a4042",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-17T17:03:19Z",
       "side": 1,
       "message": "before, add",
+      "range": {
+        "startLine": 397,
+        "startChar": 29,
+        "endLine": 397,
+        "endChar": 40
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cb25ad_d75ae0f4",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da47d4b_9f0a4042",
       "range": {
         "startLine": 397,
         "startChar": 29,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72613d39_3ffaf27a",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec86b126_176045d9",
+      "range": {
+        "startLine": 421,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 9
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e015fa3a_64b87950",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-07-17T17:03:19Z",
       "side": 1,
       "message": "not needed if `prev_bio` is assigned above",
+      "range": {
+        "startLine": 434,
+        "startChar": 4,
+        "endLine": 434,
+        "endChar": 15
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5651413a_74322b21",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e015fa3a_64b87950",
       "range": {
         "startLine": 434,
         "startChar": 4,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d3c095_6e486040",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c8a9be9_9520c532",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 28
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab8ec206_9b0a6e3a",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-07-17T17:03:19Z",
       "side": 1,
       "message": "should also have curly braces according to kernel coding style",
+      "range": {
+        "startLine": 451,
+        "startChar": 7,
+        "endLine": 453,
+        "endChar": 0
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531cf64b_e4ef8349",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab8ec206_9b0a6e3a",
       "range": {
         "startLine": 451,
         "startChar": 7,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4633ae65_022edbca",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Not necessarily it has to do with the state of the snapshot handle, snapshot_write_next finds the next slot it\u0027s possible you fail and then call snapshot_write_next again and it says you\u0027re done.",
+      "parentUuid": "93daa838_8c1990b6",
+      "range": {
+        "startLine": 468,
+        "startChar": 1,
+        "endLine": 469,
+        "endChar": 69
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df539cc9_e2afac41",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-07-17T17:03:19Z",
       "side": 1,
       "message": "consider dropping this. At least drop the question mark, we know the image was loaded.",
+      "range": {
+        "startLine": 478,
+        "startChar": 18,
+        "endLine": 478,
+        "endChar": 48
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eef9efc_4749b6b9",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df539cc9_e2afac41",
       "range": {
         "startLine": 478,
         "startChar": 18,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfe9272_1b2fbf46",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe72a049_6059c0d1",
+      "range": {
+        "startLine": 535,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 23
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca411ee_5329236e",
@@ -267,6 +531,30 @@
       "writtenOn": "2023-07-17T17:03:19Z",
       "side": 1,
       "message": "restore. Image",
+      "range": {
+        "startLine": 563,
+        "startChar": 28,
+        "endLine": 563,
+        "endChar": 40
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d58c8d_4e0f8170",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T17:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca411ee_5329236e",
       "range": {
         "startLine": 563,
         "startChar": 28,
