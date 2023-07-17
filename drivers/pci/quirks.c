@@ -3753,6 +3753,117 @@ DECLARE_PCI_FIXUP_SUSPEND_LATE(PCI_VENDOR_ID_INTEL,
 #endif
 
 /*
+ * On some ThinkPad Carbons, JHL6540 Thunderbolt 3 bridges are set
+ * incorrectly as removable despite being built into the device.
+ * This happens because they're attached to a PCI Express Root Port
+ * with the ACPI label "ExternalFacingPort".
+ *
+ * As a result, the built-in usb-c ports on these devices do not
+ * enumerate when policies forbidding external pci devices are enforced.
+ *
+ * This fix ensures that the built-in usb-c ports enumerate properly
+ * and that all components of the JHL6540 and its root-port are labeled
+ * correctly.
+ *
+ * This function implements the first part of this fix by setting the root
+ * port as external-facing.
+ */
+static void carbon_X1_fixup_rootport_not_removable(struct pci_dev *dev)
+{
+	if (!dmi_match(DMI_PRODUCT_FAMILY, "ThinkPad X1 Carbon Gen 7") &&
+	    !dmi_match(DMI_PRODUCT_FAMILY, "ThinkPad X1 Carbon Gen 8"))
+		return;
+
+	dev->external_facing = false;
+}
+
+/*
+ * Based on where a bridge device is attached in the JHL6540 controller,
+ * we can infer if it is non-removable and/or external-facing,
+ * and set the properties accordingly.
+ *
+ * This function continues the fix from earlier and properly labels all
+ * bridge devices in the JHL6540 controller.
+ */
+static void carbon_X1_fixup_relabel_alpine_ridge_bridges(struct pci_dev *dev)
+{
+	struct pci_dev *parent = pci_upstream_bridge(dev);
+	struct pci_dev *rootport;
+
+	if (!dmi_match(DMI_PRODUCT_FAMILY, "ThinkPad X1 Carbon Gen 7") &&
+	    !dmi_match(DMI_PRODUCT_FAMILY, "ThinkPad X1 Carbon Gen 8"))
+		return;
+
+	// Check if this is the bridge right below the rootport
+	if (parent &&
+	    parent->vendor == PCI_VENDOR_ID_INTEL &&
+	    (parent->device == 0x02b4 | parent->device == 0x9db4)) {
+		dev_set_removable(&dev->dev, DEVICE_FIXED);
+		return;
+	}
+
+	// Check if this is one of 4 bridges on the 2nd level of the controller
+	if (!(parent &&
+	    parent->vendor == PCI_VENDOR_ID_INTEL &&
+	    parent->device == 0x15d3))
+		return;
+
+	rootport = pci_upstream_bridge(parent);
+	if (!(rootport &&
+	    (rootport->device == 0x02b4 | rootport->device == 0x9db4)))
+		return;
+
+	dev_set_removable(&dev->dev, DEVICE_FIXED);
+
+	// Bridges with these devfn values face the USB-C port
+	if (dev->devfn == 0x08 | dev->devfn == 0x20)
+		dev->external_facing = true;
+}
+
+/*
+ * This function implements the last part of the JHL6540 fix on the 3rd level of
+ * the JHL6540 controller, which has the Thunderbolt NHI and USB Controller.
+ */
+static void carbon_X1_fixup_relabel_alpine_ridge_level3(struct pci_dev *dev)
+{
+	struct pci_dev *parent = pci_upstream_bridge(dev);
+	struct pci_dev *grandparent;
+	struct pci_dev *rootport;
+
+	if (!dmi_match(DMI_PRODUCT_FAMILY, "ThinkPad X1 Carbon Gen 7") &&
+	    !dmi_match(DMI_PRODUCT_FAMILY, "ThinkPad X1 Carbon Gen 8"))
+		return;
+
+	if (!(parent &&
+	    parent->vendor == PCI_VENDOR_ID_INTEL &&
+	    parent->device == 0x15d3))
+		return;
+
+	if (parent->devfn != 0x00 && parent->devfn != 0x10)
+		return;
+
+	grandparent = pci_upstream_bridge(parent);
+	if (!(grandparent &&
+	    grandparent->vendor == PCI_VENDOR_ID_INTEL &&
+	    grandparent->device == 0x15d3))
+		return;
+
+	rootport = pci_upstream_bridge(grandparent);
+	if (!(rootport &&
+	    (rootport->device == 0x02b4 | rootport->device == 0x9db4)))
+		return;
+
+	dev_set_removable(&dev->dev, DEVICE_FIXED);
+	dev->external_facing = true;
+}
+
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x02b4, carbon_X1_fixup_rootport_not_removable);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x9db4, carbon_X1_fixup_rootport_not_removable);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x15d3, carbon_X1_fixup_relabel_alpine_ridge_bridges);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x15d2, carbon_X1_fixup_relabel_alpine_ridge_level3);
+DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_INTEL, 0x15d4, carbon_X1_fixup_relabel_alpine_ridge_level3);
+
+/*
  * Following are device-specific reset methods which can be used to
  * reset a single function if other methods (e.g. FLR, PM D0->D3) are
  * not available.
