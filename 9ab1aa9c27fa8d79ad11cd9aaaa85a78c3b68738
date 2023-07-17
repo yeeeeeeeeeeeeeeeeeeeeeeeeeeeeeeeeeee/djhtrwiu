@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef99d1ea_cee041b7",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T19:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a91f3db_dc4d56fa",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 74
+      },
+      "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a80f3158_7767976d",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-07-17T18:19:39Z",
       "side": 1,
       "message": "nit: add empty line",
+      "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ffabbc_5d6a547e",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T19:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a80f3158_7767976d",
       "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3fa81b2_ea78e5f7",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T19:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42082399_f2525d0f",
+      "range": {
+        "startLine": 406,
+        "startChar": 3,
+        "endLine": 406,
+        "endChar": 33
+      },
+      "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a46953ea_2615cf32",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e41a57ab_671ddbe3",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T19:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a46953ea_2615cf32",
+      "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e0d137e_25bff86f",
@@ -111,6 +195,24 @@
       "writtenOn": "2023-07-17T18:19:39Z",
       "side": 1,
       "message": "nit: add empty line",
+      "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a424fa_28338da9",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-07-17T19:34:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e0d137e_25bff86f",
       "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
