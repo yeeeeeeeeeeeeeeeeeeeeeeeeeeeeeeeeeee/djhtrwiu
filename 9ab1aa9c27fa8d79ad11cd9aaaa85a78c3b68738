@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9eab4da_5296e819",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T18:19:39Z",
+      "side": 1,
+      "message": "Overall looks good to me know, just a couple of minor nits.",
+      "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a91f3db_dc4d56fa",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T18:19:39Z",
+      "side": 1,
+      "message": "should be static",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 74
+      },
+      "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80f3158_7767976d",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T18:19:39Z",
+      "side": 1,
+      "message": "nit: add empty line",
+      "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42082399_f2525d0f",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T18:19:39Z",
+      "side": 1,
+      "message": "nit: The bio is full, submit it and create another one.",
+      "range": {
+        "startLine": 406,
+        "startChar": 3,
+        "endLine": 406,
+        "endChar": 33
+      },
+      "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46953ea_2615cf32",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T18:19:39Z",
+      "side": 1,
+      "message": "nit: add empty line",
+      "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0d137e_25bff86f",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T18:19:39Z",
+      "side": 1,
+      "message": "nit: add empty line",
+      "revId": "9ab1aa9c27fa8d79ad11cd9aaaa85a78c3b68738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
