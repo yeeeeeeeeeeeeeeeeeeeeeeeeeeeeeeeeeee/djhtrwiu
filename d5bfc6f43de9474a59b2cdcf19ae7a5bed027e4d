@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff1f962_60f32a55",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed, unless the compiler complains because it doesn\u0027t realize that it will always be assigned",
+      "range": {
+        "startLine": 366,
+        "startChar": 8,
+        "endLine": 366,
+        "endChar": 18
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3790a9d7_c76c4c22",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "not necessary, bio is always assigned below.",
+      "range": {
+        "startLine": 368,
+        "startChar": 16,
+        "endLine": 368,
+        "endChar": 23
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "469f7da7_5b6625dd",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "I think the code flow would be clearer without this outer loop.\n\nInstead there could be a helper to create and initialize the bio:\n\nstruct bio *new_snapshot_bio(struct snapshot_bdev *sbdev, sector_t sector)\n{\n   ...\n   return bio;\n}\n```\n\nThis function is called once before the (current) inner loop is entered.\n\nWhen the bio is full the (current) inner loop allocates a new bio and submits the previous one (more below).",
+      "range": {
+        "startLine": 377,
+        "startChar": 1,
+        "endLine": 388,
+        "endChar": 39
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da47d4b_9f0a4042",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "before, add",
+      "range": {
+        "startLine": 397,
+        "startChar": 29,
+        "endLine": 397,
+        "endChar": 40
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec86b126_176045d9",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "assigned `prev_bio` here, instead of doing it in the outer loop.\n\n  or (if we get rid of the outer loop):\n  \n```\nadd_page:\n  if (bio_add_page(bio, page, PAGE_SIZE, 0) !\u003d PAGE_SIZE) {\n    struct bio *next_bio \u003d new_snapshot_bio(sbdev, bio_end_sector(bio);\n    bio_chain(bio, next_bio);\n    submit_bio(bio);\n    bio \u003d next_bio;\n    goto add_page; \n  }\n  \n  \n```",
+      "range": {
+        "startLine": 421,
+        "startChar": 4,
+        "endLine": 421,
+        "endChar": 9
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e015fa3a_64b87950",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "not needed if `prev_bio` is assigned above",
+      "range": {
+        "startLine": 434,
+        "startChar": 4,
+        "endLine": 434,
+        "endChar": 15
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8a9be9_9520c532",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "IMO it would be clearer if there were separate success and error paths, something like this:\n\n```\ntransfer_completed:\n  if (bio) {\n    res \u003d submit_bio_wait(bio);\n    bio_put(bio);\n    if (res)\n      return res;\n  }\n  \n  stop \u003d ktime_get();\n  swsusp_show_speed(start, stop, sbdev-\u003enr_blocks_used, \"loaded image via ioctl\");\n  \n  return 0;\n\nerr:\n  if (bio)\n    bio_put(bio);\n    \n  return res;\n```",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 452,
+        "endChar": 28
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab8ec206_9b0a6e3a",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "should also have curly braces according to kernel coding style",
+      "range": {
+        "startLine": 451,
+        "startChar": 7,
+        "endLine": 453,
+        "endChar": 0
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93daa838_8c1990b6",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "Why is that neeeded?\n\nWouldn\u0027t a successive call just result in another read failure?",
+      "range": {
+        "startLine": 468,
+        "startChar": 1,
+        "endLine": 469,
+        "endChar": 69
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df539cc9_e2afac41",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "consider dropping this. At least drop the question mark, we know the image was loaded.",
+      "range": {
+        "startLine": 478,
+        "startChar": 18,
+        "endLine": 478,
+        "endChar": 48
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe72a049_6059c0d1",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "drop this",
+      "range": {
+        "startLine": 535,
+        "startChar": 2,
+        "endLine": 535,
+        "endChar": 23
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca411ee_5329236e",
+        "filename": "kernel/power/user.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-07-17T17:03:19Z",
+      "side": 1,
+      "message": "restore. Image",
+      "range": {
+        "startLine": 563,
+        "startChar": 28,
+        "endLine": 563,
+        "endChar": 40
+      },
+      "revId": "d5bfc6f43de9474a59b2cdcf19ae7a5bed027e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
