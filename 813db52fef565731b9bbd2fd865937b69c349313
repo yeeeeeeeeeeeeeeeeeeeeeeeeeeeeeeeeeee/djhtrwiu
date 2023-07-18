@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc7ece3_0e91759e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470152
+      },
+      "writtenOn": "2023-07-18T00:48:50Z",
+      "side": 1,
+      "message": "Hi Chen-Tsung,\nOwner approved for M116. Please refer to https://partnerissuetracker.corp.google.com/issues/268414715#comment32\nThank you.",
+      "revId": "813db52fef565731b9bbd2fd865937b69c349313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
