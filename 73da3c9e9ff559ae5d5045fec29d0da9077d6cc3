@@ -33,6 +33,24 @@
       "message": "Am I reading this correctly, `inode_mark-\u003epolicies` are not being used despite being set.\n\nIf so, `type` is also not used and _could_ be removed from the `chromiumos_inode_mark_create` parameters. This could be done in a follow-up commit.",
       "revId": "73da3c9e9ff559ae5d5045fec29d0da9077d6cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497cb8d6_e95bde7c",
+        "filename": "security/chromiumos/inode_mark.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1544408
+      },
+      "writtenOn": "2023-07-18T07:08:49Z",
+      "side": 1,
+      "message": "It seems that inode_mark-\u003epolicies are used for storing per-inode policy. So I think we can not remove that. Below fsnotify_add_inode_mark_locked() is setup a hook when inode is accessed.",
+      "parentUuid": "4a13c75b_c9ae2c23",
+      "revId": "73da3c9e9ff559ae5d5045fec29d0da9077d6cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
