@@ -722,20 +722,29 @@ static int mtk_cam_set_sensor_mstream_exposure(struct mtk_cam_ctx *ctx,
 		dev_info(cam->dev, "%s: ctx(%d): no sensor found\n",
 			 __func__, ctx->stream_id);
 	} else {
-		struct v4l2_ctrl *ae_ctrl;
-		struct mtk_hdr_ae ae;
-		u32 shutter, gain;
+		struct v4l2_ctrl *ae_shutter_ctrl;
+		struct v4l2_ctrl *ae_gain_ctrl;
+		int shutter, gain;
 
 		/* mstream mode on */
 		if (last_req_stream_data->frame_seq_no == 2 ||
 		    mtk_cam_feature_change_is_mstream(last_req_stream_data->feature.switch_feature_type))
 			mtk_cam_set_sensor_mstream_mode(ctx, 1);
 
-		ae_ctrl = v4l2_ctrl_find(ctx->sensor->ctrl_handler,
-					 V4L2_CID_MTK_STAGGER_AE_CTRL);
-		if (!ae_ctrl) {
+		ae_shutter_ctrl = v4l2_ctrl_find(ctx->sensor->ctrl_handler,
+					 V4L2_CID_EXPOSURE);
+		if (!ae_shutter_ctrl) {
 			dev_info(ctx->cam->dev,
-				"no stagger ae ctrl id in %s\n",
+				"no stagger ae shutter ctrl id in %s\n",
+				ctx->sensor->name);
+			return is_mstream_last_exposure;
+		}
+
+		ae_gain_ctrl = v4l2_ctrl_find(ctx->sensor->ctrl_handler,
+					 V4L2_CID_ANALOGUE_GAIN);
+		if (!ae_gain_ctrl) {
+			dev_info(ctx->cam->dev,
+				"no stagger ae gain ctrl id in %s\n",
 				ctx->sensor->name);
 			return is_mstream_last_exposure;
 		}
@@ -746,16 +755,12 @@ static int mtk_cam_set_sensor_mstream_exposure(struct mtk_cam_ctx *ctx,
 		dev_dbg(ctx->cam->dev,
 			"%s exposure:%d gain:%d\n", __func__, shutter, gain);
 
-		if (shutter > 0 && gain > 0) {
-			ae.exposure.le_exposure = shutter;
-			ae.gain.le_gain = gain;
-
-			if (!is_mstream_last_exposure)
-				ae.subsample_tags = 1;
-			else
-				ae.subsample_tags = 2;
-			v4l2_ctrl_s_ctrl_compound(ae_ctrl, V4L2_CTRL_TYPE_U32,
-						&ae);
+		/* The gain value is computed through hal3A and transformed by halSensor. A gain value of 0 is expected. */
+		if (shutter > 0) {
+			v4l2_ctrl_s_ctrl_compound(ae_shutter_ctrl, V4L2_CTRL_TYPE_INTEGER,
+						&shutter);
+			v4l2_ctrl_s_ctrl_compound(ae_gain_ctrl, V4L2_CTRL_TYPE_INTEGER,
+						&gain);
 			dev_dbg(ctx->cam->dev, "mstream sensor ae ctrl done\n");
 		}
 	}

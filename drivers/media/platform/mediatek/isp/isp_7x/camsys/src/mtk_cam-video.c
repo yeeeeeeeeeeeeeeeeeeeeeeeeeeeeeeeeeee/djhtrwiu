@@ -1565,8 +1565,8 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 	try_fmt.fmt.pix_mp.width = ALIGN(try_fmt.fmt.pix_mp.width, IMG_PIX_ALIGN);
 	try_fmt.fmt.pix_mp.num_planes = 1;
 
-	if (mtk_cam_feature_is_stagger(raw_feature)) {
-		if (mtk_cam_feature_is_stagger_m2m(raw_feature))
+	if (raw_feature & MTK_CAM_FEATURE_HDR_MASK) {
+		if (raw_feature & MTK_CAM_FEATURE_OFFLINE_M2M_MASK)
 			is_hdr_m2m = 1;
 		else
 			is_hdr = 1;
@@ -1658,15 +1658,11 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 int mtk_cam_vidioc_try_fmt(struct file *file, void *fh,
 			   struct v4l2_format *f)
 {
-	struct mtk_cam_device *cam = video_drvdata(file);
 	struct mtk_cam_video_device *node = file_to_mtk_cam_node(file);
-	struct mtk_raw_pipeline *raw_pipeline;
 	int raw_feature = 0;
 
-	raw_pipeline = mtk_cam_dev_get_raw_pipeline(cam, node->uid.pipe_id);
-
-	if (is_raw_subdev(node->uid.pipe_id) && raw_pipeline)
-		raw_feature = raw_pipeline->user_res.raw_res.feature;
+	if (is_raw_subdev(node->uid.pipe_id))
+		raw_feature = mtk_cam_fmt_get_raw_feature(&f->fmt.pix_mp);
 
 	mtk_cam_video_set_fmt(node, f, raw_feature);
 
@@ -1757,3 +1753,29 @@ int mtk_cam_vidioc_s_selection(struct file *file, void *fh,
 
 	return 0;
 }
+
+void mtk_cam_fmt_set_raw_feature(struct v4l2_pix_format_mplane *fmt_mp, int raw_feature)
+{
+	u8 *reserved = fmt_mp->reserved;
+
+	fmt_mp->flags = raw_feature & 0x000000FF;
+	reserved[4] = (raw_feature & 0x0000FF00) >> 8;
+	reserved[5] = (raw_feature & 0x00FF0000) >> 16;
+	reserved[6] = (raw_feature & 0xFF000000) >> 24;
+}
+
+int mtk_cam_fmt_get_raw_feature(struct v4l2_pix_format_mplane *fmt_mp)
+{
+	int raw_feature = fmt_mp->flags;
+
+	/**
+	 * Current 8 bits flag is not enough so we also use the reserved[4-6] to
+	 * save the feature flags.
+	 */
+	raw_feature |= ((unsigned int)fmt_mp->reserved[4]) << 8 & 0x0000FF00;
+	raw_feature |= ((unsigned int)fmt_mp->reserved[5]) << 16 & 0x00FF0000;
+	raw_feature |= ((unsigned int)fmt_mp->reserved[6]) << 24 & 0xFF000000;
+
+	return raw_feature;
+}
+

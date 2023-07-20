@@ -2138,7 +2138,7 @@ static void mtk_cam_mstream_buf_update(struct mtk_cam_request *req,
 	struct mtk_cam_video_device *node = mtk_cam_vbq_to_vdev(vb->vb2_queue);
 
 	if (i >= 2) {
-		pr_info("mstream buffer plane over 2\n");
+		pr_dbg("mstream buffer plane over 2\n");
 		return;
 	}
 
@@ -2568,7 +2568,8 @@ static int mtk_cam_config_raw_img_out_imgo(struct mtk_cam_request_stream_data *s
 	if (is_raw_ufo(pixelformat))
 		mtk_cam_fill_img_buf(img_out, cfg_fmt, buf->daddr);
 
-	if (mtk_cam_feature_is_stagger(feature)) {
+	if ((feature & MTK_CAM_FEATURE_HDR_MASK) &&
+		!(feature & MTK_CAM_FEATURE_OFFLINE_M2M_MASK)) {
 		hdr_feature = feature & MTK_CAM_FEATURE_HDR_MASK;
 		if (hdr_feature == MSTREAM_NE_SE ||
 		    hdr_feature == MSTREAM_SE_NE)
@@ -2809,7 +2810,8 @@ mtk_cam_config_raw_img_in_rawi2(struct mtk_cam_request_stream_data *s_data,
 		return -EINVAL;
 	}
 
-	if (mtk_cam_feature_is_stagger_m2m(feature)) {
+	if (feature & MTK_CAM_FEATURE_OFFLINE_M2M_MASK &&
+		feature & MTK_CAM_FEATURE_HDR_MASK) {
 		if (mtk_cam_feature_is_stagger_m2m(feature)) {
 			mtk_cam_hdr_buf_update(vb, STAGGER_M2M,
 						req, node->uid.pipe_id, feature, cfg_fmt);
