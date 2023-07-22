@@ -32,6 +32,67 @@ static bool can_do_mseal(unsigned int types, unsigned int flags)
 }
 
 /*
+ * Check if the vma is allowed to be modified.
+ */
+bool can_modify_vma(struct vm_area_struct *vma, enum mm_action action,
+		    enum caller_origin called)
+{
+	if (called == ON_BEHALF_OF_KERNEL)
+		return true;
+
+	switch (action) {
+	case MM_ACTION_MPROTECT:
+		if (vma->vm_seals & VM_SEAL_MPROTECT)
+			return false;
+		break;
+
+	case MM_ACTION_MUNMAP:
+		if (vma->vm_seals & VM_SEAL_MUNMAP)
+			return false;
+		break;
+
+	case MM_ACTION_MREMAP:
+		if (vma->vm_seals & VM_SEAL_MREMAP)
+			return false;
+		break;
+
+	case MM_ACTION_MMAP:
+		if (vma->vm_seals & VM_SEAL_MMAP)
+			return false;
+		break;
+	}
+
+	return true;
+}
+
+/*
+ * Check if the vmas of memory range are allowed to be modified.
+ */
+bool can_modify_mm(struct mm_struct *mm, unsigned long start, unsigned long end,
+		   enum mm_action action, enum caller_origin called)
+
+{
+	struct vm_area_struct *vma;
+
+	while (true) {
+		vma = find_vma_intersection(mm, start, end);
+		if (!vma)
+			break;
+
+		if (!can_modify_vma(vma, action, called))
+			return false;
+
+		if (end < vma->vm_end)
+			break;
+
+		start = vma->vm_end;
+	}
+
+	// Allow by default.
+	return true;
+}
+
+/*
  * Check if a seal type can be added to VMA.
  */
 static bool can_add_vma_seals(struct vm_area_struct *vma, unsigned int newSeals)
