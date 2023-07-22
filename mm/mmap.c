@@ -1050,6 +1050,8 @@ static inline int is_mergeable_vma(struct vm_area_struct *vma,
 		return 0;
 	if (vma_get_anon_name(vma) != anon_name)
 		return 0;
+	if (vma->vm_seals)
+		return 0;
 	return 1;
 }
 
