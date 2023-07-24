@@ -1183,15 +1183,13 @@ static inline int virtqueue_add_packed(struct virtqueue *_vq,
 
 			if ((unlikely(++i >= vq->packed.vring.num))) {
 				i = 0;
+				vq->packed.avail_wrap_counter ^= 1;
 				vq->packed.avail_used_flags ^=
 					1 << VRING_PACKED_DESC_F_AVAIL |
 					1 << VRING_PACKED_DESC_F_USED;
 			}
 		}
 	}
-
-	if (i < head)
-		vq->packed.avail_wrap_counter ^= 1;
 
 	/* We're using some buffers from the free list. */
 	vq->vq.num_free -= descs_used;
