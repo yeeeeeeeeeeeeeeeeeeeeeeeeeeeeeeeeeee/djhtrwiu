@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4adc23dc_02a95fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-07-24T06:41:31Z",
+      "side": 1,
+      "message": "Verified that there\u0027s no conflicts, build failures nor regressions with this merge on a MTK device running v6.1 kernel (Geralt).",
+      "revId": "392fa8000b50e01a6148d4962ff62aca666f1fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
