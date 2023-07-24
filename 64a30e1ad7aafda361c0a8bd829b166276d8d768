@@ -16,6 +16,24 @@
       "message": "Could you have an example results here?",
       "revId": "64a30e1ad7aafda361c0a8bd829b166276d8d768",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26d4aef_37093dc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1542263
+      },
+      "writtenOn": "2023-07-24T01:48:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3417e421_4e847ded",
+      "revId": "64a30e1ad7aafda361c0a8bd829b166276d8d768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
