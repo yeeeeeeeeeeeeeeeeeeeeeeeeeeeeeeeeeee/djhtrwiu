@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc934db3_45360896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1271167
+      },
+      "writtenOn": "2023-07-24T07:10:23Z",
+      "side": 1,
+      "message": "per offline discussion. could put this behind that CONFIG_SND_DEBUG or CONFIG_SND_PCM_XRUN_DEBUG to change only the guestVM kernel behavior when they enable those config.",
+      "revId": "02998fe855aeee78117d78dafc919b5eda173cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
