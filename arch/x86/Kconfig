@@ -839,6 +839,7 @@ config KVM_GUEST
 config KVM_VCPU_BOOST_GUEST
 	bool "VCPU dynamic [un]boost support for Guests"
 	depends on KVM_GUEST
+	select TRACE_PREEMPT_TOGGLE
 	help
 	  Dynamically boost the priority of vcpu threads based on the
 	  workload on running on the vcpu(interrupts, nmis, softirqs,

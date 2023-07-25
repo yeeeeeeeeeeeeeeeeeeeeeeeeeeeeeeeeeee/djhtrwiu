@@ -10676,28 +10676,34 @@ bool virt_suspend_time_enabled(struct kvm *kvm)
 }
 
 #ifdef CONFIG_KVM_VCPU_BOOST_HOST
+static inline int kvm_vcpu_guest_schedinfo(struct kvm_vcpu *vcpu,
+		union guest_schedinfo *schedinfo)
+{
+	return kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.vcpu_sched.data,
+		schedinfo, offsetof(struct vcpu_sched_data, schedinfo), sizeof(schedinfo));
+
+}
+
 static bool kvm_vcpu_needs_boost(struct kvm_vcpu *vcpu)
 {
-	u64 boost_req;
+	union guest_schedinfo schedinfo;
 
-	if (!kvm_arch_vcpu_sched_enabled(&vcpu->arch) || kvm_arch_vcpu_boosted(&vcpu->arch))
+	if (!kvm_arch_vcpu_sched_enabled(&vcpu->arch) || kvm_arch_vcpu_boosted(&vcpu->arch) ||
+			kvm_vcpu_guest_schedinfo(vcpu, &schedinfo))
 		return false;
 
-	kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.vcpu_sched.data,
-		&boost_req, offsetof(struct vcpu_sched_data, boost_request), sizeof(u64));
-	return (boost_req == VCPU_REQ_BOOST);
+	return (schedinfo.boost_req == VCPU_REQ_BOOST) || schedinfo.preempt_disabled;
 }
 
 static bool kvm_vcpu_needs_unboost(struct kvm_vcpu *vcpu)
 {
-	u64 boost_req;
+	union guest_schedinfo schedinfo;
 
-	if (!kvm_arch_vcpu_sched_enabled(&vcpu->arch) || !kvm_arch_vcpu_boosted(&vcpu->arch))
+	if (!kvm_arch_vcpu_sched_enabled(&vcpu->arch) || !kvm_arch_vcpu_boosted(&vcpu->arch) ||
+			kvm_vcpu_guest_schedinfo(vcpu, &schedinfo))
 		return false;
 
-	kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.vcpu_sched.data,
-		&boost_req, offsetof(struct vcpu_sched_data, boost_request), sizeof(u64));
-	return (boost_req == VCPU_REQ_UNBOOST);
+	return (schedinfo.boost_req == VCPU_REQ_UNBOOST) && !schedinfo.preempt_disabled;
 }
 #endif
 
