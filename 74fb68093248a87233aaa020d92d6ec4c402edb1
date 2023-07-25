@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9213bbf7_c888329a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-07-25T15:47:38Z",
+      "side": 1,
+      "message": "Thanks for the backport.\n\nIs this generated using fromupstream.py ? The kernel team does require all the backports are using this script. \n\n\nhttps://docs.google.com/document/d/1Z1eSFyNYt-ZCpxSb4dVsbQQ06anwtV3BlFbGF5wqSvU/edit#heading\u003dh.bkm6gxt9lxva",
+      "revId": "74fb68093248a87233aaa020d92d6ec4c402edb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
