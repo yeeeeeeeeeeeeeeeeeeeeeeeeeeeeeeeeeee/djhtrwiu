@@ -52,6 +52,24 @@
       "parentUuid": "2e7cc66f_1993508c",
       "revId": "74fb68093248a87233aaa020d92d6ec4c402edb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acdda6a0_3417a4a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530042
+      },
+      "writtenOn": "2023-07-25T16:36:14Z",
+      "side": 1,
+      "message": "I was thinking of achieving that via a seccomp policy for crosvm instead, but yeah, maybe it\u0027s better to keep all these global enforcements for io_uring in a single place i.e. in ChromeOS LSM.",
+      "parentUuid": "246da630_bb52e6c9",
+      "revId": "74fb68093248a87233aaa020d92d6ec4c402edb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
