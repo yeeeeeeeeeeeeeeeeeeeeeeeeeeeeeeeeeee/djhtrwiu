@@ -34,6 +34,24 @@
       "parentUuid": "9498c2d4_f44ca84d",
       "revId": "bd716fbef2bedad2b9b169b76f2915eca77202c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd59413_2058d231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-07-26T15:31:33Z",
+      "side": 1,
+      "message": "Great, thanks for the update. Sounds like a good plan.\n\nMinor nit, but it would be helpful in the future if the bug tracking the revert was tagged in the CL also, so it\u0027s easier to find (and ask these types of questions).",
+      "parentUuid": "44345e85_2dad180c",
+      "revId": "bd716fbef2bedad2b9b169b76f2915eca77202c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
