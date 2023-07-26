@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9498c2d4_f44ca84d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-07-26T15:20:53Z",
+      "side": 1,
+      "message": "Should we revert this CL in ToT and cherrypick the upstream CL instead?\n\nhttps://github.com/torvalds/linux/commit/522b1d69219d8f083173819fde04f994aa051a98",
+      "revId": "bd716fbef2bedad2b9b169b76f2915eca77202c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
