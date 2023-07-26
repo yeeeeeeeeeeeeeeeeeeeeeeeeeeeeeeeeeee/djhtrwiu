@@ -16,6 +16,24 @@
       "message": "Should we revert this CL in ToT and cherrypick the upstream CL instead?\n\nhttps://github.com/torvalds/linux/commit/522b1d69219d8f083173819fde04f994aa051a98",
       "revId": "bd716fbef2bedad2b9b169b76f2915eca77202c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44345e85_2dad180c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-26T15:27:02Z",
+      "side": 1,
+      "message": "The upstream CL is already in chromeos-5.15 with the merge of v5.15.122 (b/292566960). This CL will be reverted ToT before the R117 branch is created (in about a week, see b/292646006). In release branches we\u0027ll keep this CL for simplicity.",
+      "parentUuid": "9498c2d4_f44ca84d",
+      "revId": "bd716fbef2bedad2b9b169b76f2915eca77202c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
