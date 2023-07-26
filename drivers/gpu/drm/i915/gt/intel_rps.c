@@ -2581,7 +2581,7 @@ u8 intel_rps_get_up_threshold(struct intel_rps *rps)
 static int rps_set_threshold(struct intel_rps *rps, u8 *threshold, u8 val)
 {
 	int ret;
-
+	printk("setting rps value %d faaiz", val);
 	if (val > 100)
 		return -EINVAL;
 
@@ -2612,6 +2612,7 @@ out_unlock:
 
 int intel_rps_set_up_threshold(struct intel_rps *rps, u8 threshold)
 {
+	printk(KERN_WARNING "faaiz set up %d", threshold);
 	return rps_set_threshold(rps, &rps->power.up_threshold, threshold);
 }
 
@@ -2622,6 +2623,7 @@ u8 intel_rps_get_down_threshold(struct intel_rps *rps)
 
 int intel_rps_set_down_threshold(struct intel_rps *rps, u8 threshold)
 {
+	printk(KERN_WARNING "faaiz set down %d", threshold);
 	return rps_set_threshold(rps, &rps->power.down_threshold, threshold);
 }
 
