@@ -16,6 +16,24 @@
       "message": "I\u0027d suggest to add a WARN_ONCE instead; something like:\n\nWARN_ONCE(!(gfp \u0026 __GFP_DIRECT_RECLAIM), \"unexpected gfp value: 0x%x\\n\", gfp);\n\nand maybe:\n\nWARN_ONCE(!new, \"Unexpected bio_alloc() failure\\n\");\n\nbecause all callers will crash if this is ever observed.",
       "revId": "6dee965b5ef577924399939cf929c0c0b4e5861d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38f0223_fff1315b",
+        "filename": "block/blk-lib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-07-26T22:11:19Z",
+      "side": 1,
+      "message": "I agree some logging is good to indicate the bit is not set when it should be.\n\nHowever, we\u0027ll also continue crashing, since it\u0027s not always being set today (see b/260053722#comment13). It\u0027s (clearly) fragile to always assume the caller will enable the bit, even though deep under the covers people are relying on it being set to force success.\n\nAn alternative to always enabling `__GFP_DIRECT_RECLAIM` here is to update each call to `blk_next_bio()` to something like:\n\n```\n\t\tbio \u003d blk_next_bio(bio, 0, gfp_mask);\n\t\tif (!bio) {\n\t\t\tassert(gfp_mask \u0026 __GFP_DIRECT_RECLAIM);\n\t\t\treturn -ENOMEM;\n\t\t}\n\t\tbio-\u003ebi_iter.bi_sector \u003d sector;\n```\n\nThen, the caller can handle that error if they want, since they didn\u0027t force success (possibly intentionally). This feels riskier to me though, since it would be a new error code passed up to callers that have never needed to handle it.\n\nWe\u0027re also likely bailing out in the middle of a loop before finishing all of the work, and it\u0027s unclear what the overall system state would be, possibly leading to harder to debug issues (memory leaks, etc.).",
+      "parentUuid": "5e2e3d21_ba0de6d3",
+      "revId": "6dee965b5ef577924399939cf929c0c0b4e5861d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
