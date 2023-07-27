@@ -871,16 +871,16 @@ config VIDEO_DW9807_VCM
 	  capability. This is designed for linear control of
 	  voice coil motors, controlled via I2C serial interface.
 
-config VIDEO_GT9768
-	tristate "GT9768 lens voice coil support"
+config VIDEO_GT97XX
+	tristate "GT97xx lens voice coil support"
 	depends on I2C && VIDEO_DEV
 	select MEDIA_CONTROLLER
 	select VIDEO_V4L2_SUBDEV_API
 	select V4L2_FWNODE
 	help
-	  This is a driver for the GT9768 camera lens voice coil.
-	  GT9768 is a 10 bit DAC with 100mA output current sink
-	  capability. This is designed for linear control of
+	  This is a driver for the GT97xx camera lens voice coil.
+	  GT97xx is a 10 bit DAC with 100mA output current sink
+	  capability. It is designed for linear control of
 	  voice coil motors, controlled via I2C serial interface.	  
 	  
 endmenu

@@ -95,49 +95,11 @@
 #define HI1339_REG_FORMAT_Y			0x0F06
 //=========================================
 
+
+//=========================================
 #define sizeof_u32(__struct_name__) (sizeof(__struct_name__) / sizeof(u32))
 #define sizeof_u16(__struct_name__) (sizeof(__struct_name__) / sizeof(u16))
 
-#define USER_DESC_TO_IMGSENSOR_ENUM(DESC) \
-	((DESC) - VC_STAGGER_NE + \
-	IMGSENSOR_STAGGER_EXPOSURE_LE)
-#define IS_HDR_STAGGER(DESC) \
-	(((DESC) >= VC_STAGGER_NE) && \
-	((DESC) <= VC_STAGGER_SE))
-
-/**
- * MTK CID
- * The base for the mediatek sensor driver controls
- * We reserve 48 controls for this driver.
- */
-//#define V4L2_CID_USER_MTK_SENSOR_BASE		(V4L2_CID_USER_BASE + 0x11a0)
-#if 0
-#define V4L2_CID_MTK_ANTI_FLICKER \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 2)
-#define V4L2_CID_MTK_MAX_FPS \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 14)
-#define V4L2_CID_MTK_STAGGER_AE_CTRL \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 15)
-#define V4L2_CID_MTK_STAGGER_INFO \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 17)
-#define V4L2_CID_MTK_SENSOR_PIXEL_RATE \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 22)
-#define V4L2_CID_MTK_FRAME_DESC \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 23)
-#define V4L2_CID_MTK_SENSOR_STATIC_PARAM \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 24)
-#define V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 28)
-#define V4L2_CID_MTK_CSI_PARAM \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 29)
-#define V4L2_CID_MTK_SENSOR_TEST_PATTERN_DATA \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 30)
-#define V4L2_CID_MTK_SOF_TIMEOUT_VALUE \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 33)
-
-//#define V4L2_CID_VSYNC_NOTIFY \
-//	(V4L2_CID_CAMERA_CLASS_BASE + 37)
-#endif
 struct mtk_mbus_frame_desc_entry_csi2 {
 	u8 channel;
 	u8 data_type;
@@ -167,136 +129,7 @@ struct mtk_mbus_frame_desc {
 	struct mtk_mbus_frame_desc_entry entry[MTK_FRAME_DESC_ENTRY_MAX];
 	unsigned short num_entries;
 };
-
-struct mtk_csi_param {
-	__u8 dphy_trail;
-	__u8 dphy_data_settle;
-	__u8 dphy_clk_settle;
-	__u8 cphy_settle;
-};
-
-struct mtk_sensor_static_param {
-	__u32 scenario_id;
-	__u32 fps;
-	__u32 vblank;
-	__u32 hblank;
-	__u32 pixelrate;
-	__u32 cust_pixelrate;
-};
-
-enum IMGSENSOR_STAGGER_EXPOSURE {
-	IMGSENSOR_STAGGER_EXPOSURE_LE,
-	IMGSENSOR_STAGGER_EXPOSURE_ME,
-	IMGSENSOR_STAGGER_EXPOSURE_SE,
-	IMGSENSOR_STAGGER_EXPOSURE_SSE,
-	IMGSENSOR_STAGGER_EXPOSURE_SSSE,
-	IMGSENSOR_STAGGER_EXPOSURE_CNT,
-};
-
-struct mtk_hdr_exposure {
-	union {
-		struct {
-			__u32 le_exposure;
-			__u32 me_exposure;
-			__u32 se_exposure;
-			__u32 sse_exposure;
-			__u32 ssse_exposure;
-		};
-
-		__u32 arr[IMGSENSOR_STAGGER_EXPOSURE_CNT];
-	};
-
-};
-
-struct mtk_hdr_gain {
-	union {
-		struct {
-			__u32 le_gain;
-			__u32 me_gain;
-			__u32 se_gain;
-			__u32 sse_gain;
-			__u32 ssse_gain;
-		};
-
-		__u32 arr[IMGSENSOR_STAGGER_EXPOSURE_CNT];
-	};
-
-};
-
-struct mtk_hdr_ae {
-	struct mtk_hdr_exposure exposure;
-	struct mtk_hdr_gain gain;
-	__u32 actions;
-	__u32 subsample_tags;
-};
-
-struct mtk_stagger_info {
-	__u32 scenario_id;
-	__u32 count;
-	int order[IMGSENSOR_STAGGER_EXPOSURE_CNT];
-};
-
-enum VC_FEATURE {
-	VC_NONE = 0,
-	VC_MIN_NUM,
-	VC_RAW_DATA = VC_MIN_NUM,
-	VC_RAW_DATA_MAX,
-
-	VC_PDAF_MIN_NUM = VC_RAW_DATA_MAX,
-	VC_PDAF_STATS = VC_PDAF_MIN_NUM,
-	VC_PDAF_STATS_NE,
-	VC_PDAF_STATS_ME,
-	VC_PDAF_STATS_SE,
-	VC_PDAF_STATS_PIX_1,
-	VC_PDAF_STATS_PIX_2,
-	VC_PDAF_STATS_NE_PIX_1 = VC_PDAF_STATS_PIX_1,
-	VC_PDAF_STATS_NE_PIX_2 = VC_PDAF_STATS_PIX_2,
-	VC_PDAF_STATS_ME_PIX_1,
-	VC_PDAF_STATS_ME_PIX_2,
-	VC_PDAF_STATS_SE_PIX_1,
-	VC_PDAF_STATS_SE_PIX_2,
-	VC_PDAF_MAX_NUM,
-
-	VC_HDR_MIN_NUM = VC_PDAF_MAX_NUM,
-	VC_HDR_MVHDR = VC_HDR_MIN_NUM,
-	VC_HDR_MAX_NUM,
-
-	VC_3HDR_MIN_NUM = VC_HDR_MAX_NUM,
-	VC_3HDR_EMBEDDED = VC_3HDR_MIN_NUM,
-	VC_3HDR_FLICKER,
-	VC_3HDR_Y,
-	VC_3HDR_AE,
-	VC_3HDR_MAX_NUM,
-	VC_STAGGER_MIN_NUM = VC_3HDR_MAX_NUM,
-	VC_STAGGER_EMBEDDED = VC_STAGGER_MIN_NUM,
-	VC_STAGGER_NE,
-	VC_STAGGER_ME,
-	VC_STAGGER_SE,
-	VC_STAGGER_MAX_NUM,
-
-	VC_YUV_MIN_NUM = VC_STAGGER_MAX_NUM,
-	VC_YUV_Y = VC_YUV_MIN_NUM,
-	VC_YUV_UV,
-	VC_YUV_MAX_NUM,
-
-	VC_RAW_EXT_MIN_NUM = VC_YUV_MAX_NUM,
-	VC_RAW_W_DATA = VC_RAW_EXT_MIN_NUM,
-	VC_RAW_PROCESSED_DATA,
-	VC_RAW_EXT_MAX_NUM,
-
-	VC_GENERAL_DATA_MIN_NUM = VC_RAW_EXT_MAX_NUM,
-	VC_GENERAL_EMBEDDED = VC_GENERAL_DATA_MIN_NUM,
-	VC_GENERAL_DATA_MAX_NUM,
-
-	VC_MAX_NUM = VC_GENERAL_DATA_MAX_NUM,
-};
-
-struct mtk_test_pattern_data {
-	__u32 Channel_R;
-	__u32 Channel_Gr;
-	__u32 Channel_Gb;
-	__u32 Channel_B;
-};
+//=========================================
 
 
 static const char *const hi1339_test_pattern_menu[] = {
@@ -326,25 +159,26 @@ static const char *const hi1339_supply_name[] = {
 
 struct hi1339 {
 	struct device *dev;
-	struct clk *xclk;
-	struct regmap *regmap;
-
+	struct i2c_client *client;
 	struct v4l2_subdev sd;
 	struct media_pad pad;
 	struct v4l2_mbus_framefmt fmt;
 	struct v4l2_rect crop;
 
+	struct regulator_bulk_data	supplies[HI1339_NUM_SUPPLIES];
+	struct gpio_desc *enable_gpio;
+	struct clk *xclk;
+	struct regmap *regmap;
+
 	struct v4l2_ctrl_handler ctrl_handler;
 	struct v4l2_ctrl *pixel_rate;
 	struct v4l2_ctrl *link_freq;
 	struct v4l2_ctrl *exposure;
-
 	struct v4l2_ctrl *vflip;
 	struct v4l2_ctrl *hflip;
+	struct v4l2_ctrl *vblank;
+	struct v4l2_ctrl *hblank;
 
-	struct regulator_bulk_data	supplies[HI1339_NUM_SUPPLIES];
-
-	struct gpio_desc *enable_gpio;
 
 	/*
 	 * Serialize control access, get/set format, get selection
@@ -354,9 +188,6 @@ struct hi1339 {
 
 	bool streaming;
 
-	struct i2c_client *client;
-	struct v4l2_ctrl *vblank;
-	struct v4l2_ctrl *hblank;
 	/* Current mode */
 	const struct hi1339_mode *cur_mode;
 };
@@ -4645,7 +4476,6 @@ static const struct hi1339_mode {
 		.hts = HI1339_HTS_30FPS,
 		.vts_def = HI1339_FLL_30FPS,
 		.vts_min = HI1339_FLL_30FPS_MIN,
-		//		.mipi_pixel_rate = HI1339_DEFAULT_PIXEL_RATE,
 		.max_framerate = 300,
 	},
 	{
@@ -4661,7 +4491,6 @@ static const struct hi1339_mode {
 		.hts = HI1339_HTS_60FPS,
 		.vts_def = HI1339_FLL_60FPS,
 		.vts_min = HI1339_FLL_60FPS_MIN,
-		//		.mipi_pixel_rate = HI1339_DEFAULT_PIXEL_RATE,
 		.max_framerate = 600,
 	},
 };
@@ -4697,7 +4526,7 @@ static u64 to_pixel_rate(u32 f_index)
 	return pixel_rate;
 }
 
-static u64 to_pixels_per_line(u32 hts, u32 f_index)
+static u64 __maybe_unused to_pixels_per_line(u32 hts, u32 f_index)
 {
 	u64 ppl = hts * to_pixel_rate(f_index);
 
@@ -4731,78 +4560,14 @@ static int get_frame_desc(int scenario_id, struct mtk_mbus_frame_desc *fd)
 	return 0;
 }
 
-static int get_static_params(struct hi1339 *hi1339, int scenario_id,
-                             struct mtk_sensor_static_param *info)
-{
-	info->scenario_id = scenario_id;
-	info->fps = hi1339->cur_mode->max_framerate / 10;
-	info->vblank = hi1339->cur_mode->vts_def - hi1339->cur_mode->height;
-	info->hblank = to_pixels_per_line(hi1339->cur_mode->hts,
-	                                  hi1339->cur_mode->link_freq_index)
-	               - hi1339->cur_mode->width;
+//static void __maybe_unused hi1339_show_stack(struct v4l2_ctrl *ctrl)
+//{
+//	struct hi1339 *hi1339 = container_of(ctrl->handler,
+//										 struct hi1339, ctrl_handler);
 
-	if (info->hblank < 1)
-		info->hblank = 1;
-
-	//  info->pixelrate = hi1339->cur_mode->mipi_pixel_rate;
-	switch (hi1339->cur_mode->mode_id) {
-	case HI1339_PREV:
-		info->pixelrate = to_pixel_rate(HI1339_LINK_FREQ_1440MBPS);
-		info->cust_pixelrate = to_pixel_rate(HI1339_LINK_FREQ_1440MBPS);
-		break;
-
-	case HI1339_HS:
-		info->pixelrate = to_pixel_rate(HI1339_LINK_FREQ_624MBPS);
-		info->cust_pixelrate = to_pixel_rate(HI1339_LINK_FREQ_624MBPS);
-		break;
-
-	default:
-		info->pixelrate = to_pixel_rate(HI1339_LINK_FREQ_1440MBPS);
-		info->cust_pixelrate = to_pixel_rate(HI1339_LINK_FREQ_1440MBPS);
-		break;
-	};
-
-
-	return 0;
-}
-
-static int g_stagger_info(int scenario, struct mtk_stagger_info *info)
-{
-	int ret = 0;
-	struct mtk_mbus_frame_desc fd;
-	int hdr_cnt = 0;
-	unsigned int i = 0;
-
-	if (!info)
-		return 0;
-
-	ret = get_frame_desc(scenario, &fd);
-
-	if (!ret) {
-		for (i = 0; i < fd.num_entries; ++i) {
-			u16 udd =
-			    fd.entry[i].bus.csi2.user_data_desc;
-
-			if (IS_HDR_STAGGER(udd)) {
-				hdr_cnt++;
-				info->order[i] = USER_DESC_TO_IMGSENSOR_ENUM(udd);
-			}
-		}
-	}
-
-	info->count = hdr_cnt;
-	return ret;
-}
-
-
-static void __maybe_unused hi1339_show_stack(struct v4l2_ctrl *ctrl)
-{
-	struct hi1339 *hi1339 = container_of(ctrl->handler,
-										 struct hi1339, ctrl_handler);
-
-	dev_info(hi1339->dev, "----stack trace...\n");
-	dump_stack();
-}
+//	dev_info(hi1339->dev, "----stack trace...\n");
+//	dump_stack();
+//}
 
 static int hi1339_read_reg(struct hi1339 *hi1339, u16 reg, u16 len, u32 *val)
 {
@@ -5339,31 +5104,12 @@ static int hi1339_entity_init_cfg(struct v4l2_subdev *subdev,
 static int set_ext_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
-	struct hi1339 *hi1339 = container_of(ctrl->handler, struct hi1339, ctrl_handler);
-	struct i2c_client *client = v4l2_get_subdevdata(&hi1339->sd);
+//	struct hi1339 *hi1339 = container_of(ctrl->handler, struct hi1339, ctrl_handler);
+//	struct i2c_client *client = v4l2_get_subdevdata(&hi1339->sd);
 
 	switch (ctrl->id) {
-	/*
-	 * The MTK_CID_xxx below are not necessary to implement, but they should return 0
-	 * to avoid middle-ware execute error flow.
-	 */
-	case V4L2_CID_MTK_SENSOR_TEST_PATTERN_DATA:
-	case V4L2_CID_MTK_ANTI_FLICKER:
-	case V4L2_CID_MTK_MAX_FPS:
-	case V4L2_CID_MTK_STAGGER_AE_CTRL:
-	case V4L2_CID_MTK_STAGGER_INFO:
-	case V4L2_CID_MTK_SENSOR_STATIC_PARAM:
-	case V4L2_CID_VSYNC_NOTIFY:
-		dev_dbg(&client->dev, "[hi1339] set ext_ctrl CMD: 0x%x (%s : %d)\n",
-		        ctrl->id, __func__, __LINE__);
-		ret = 0;
-		break;
+    // TODO: add extension CMD
 
-	default:
-		dev_dbg(&client->dev, "[hi1339] un-handle CMD: 0x%x (%s : %d)\n",
-		        ctrl->id, __func__, __LINE__);
-		ret = -EINVAL;
-		break;
 	}
 
 	return ret;
@@ -5442,7 +5188,7 @@ static int hi1339_set_ctrl(struct v4l2_ctrl *ctrl)
 }
 
 
-static int get_ext_ctrl(struct v4l2_ctrl *ctrl)
+static int get_volatile_ext_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
 	struct hi1339 *hi1339 = container_of(ctrl->handler, struct hi1339, ctrl_handler);
@@ -5450,36 +5196,6 @@ static int get_ext_ctrl(struct v4l2_ctrl *ctrl)
 
 	dev_dbg(&client->dev, "---- %s, CMD:0x%x\n", __func__, ctrl->id);
 	switch (ctrl->id) {
-
-	case V4L2_CID_VBLANK:
-		ctrl->val = hi1339->cur_mode->vts_def - hi1339->cur_mode->height;
-		dev_dbg(&client->dev, "-- V4L2_CID_VBLANK:VB %d(VTS:%d, H:%d)\n",
-            ctrl->val, hi1339->cur_mode->vts_def, hi1339->cur_mode->height);
-		break;
-
-	case V4L2_CID_HBLANK:
-		dev_dbg(&client->dev, "---- V4L2_CID_HBLANK:0x%x\n", V4L2_CID_HBLANK);
-		ctrl->val = to_pixels_per_line(hi1339->cur_mode->hts,
-		                               hi1339->cur_mode->link_freq_index)
-		            - hi1339->cur_mode->width;
-		if (ctrl->val < 1)
-			ctrl->val = 1;
-		break;
-	case V4L2_CID_MTK_SOF_TIMEOUT_VALUE:
-		if (ctrl->val < (10000000 / hi1339->cur_mode->max_framerate))
-			ctrl->val = 10000000 / hi1339->cur_mode->max_framerate;
-
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_SOF_TIMEOUT_VALUE:%d\n", ctrl->val);
-		break;
-
-	case V4L2_CID_MTK_STAGGER_INFO: {
-		struct mtk_stagger_info *info = ctrl->p_new.p;
-		u32 scenario_id = 0;
-		scenario_id = hi1339->cur_mode->mode_id;
-		g_stagger_info(scenario_id, info);
-	}
-	break;
-
 	case V4L2_CID_MTK_FRAME_DESC: {
 		struct mtk_mbus_frame_desc *fd = ctrl->p_new.p;
 		u32 scenario_id = 0;
@@ -5491,61 +5207,8 @@ static int get_ext_ctrl(struct v4l2_ctrl *ctrl)
 	}
 	break;
 
-	case V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE:0x%x\n",
-		         V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE);
-		ctrl->val = hi1339->cur_mode->mipi_pixel_rate;
-		break;
-
-	case V4L2_CID_MTK_SENSOR_PIXEL_RATE:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_SENSOR_PIXEL_RATE:0x%x\n",
-		         V4L2_CID_MTK_SENSOR_PIXEL_RATE);
-		dev_dbg(&client->dev, "----mipi_pixel_rate: %d\n",
-		        hi1339->cur_mode->mipi_pixel_rate);
-		ctrl->val = hi1339->cur_mode->mipi_pixel_rate;
-		break;
-
-	case V4L2_CID_MTK_SENSOR_STATIC_PARAM: {
-		struct mtk_sensor_static_param *info = ctrl->p_new.p;
-		u32 scenario_id = 0;
-
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_SENSOR_STATIC_PARAM:0x%x\n",
-		         V4L2_CID_MTK_SENSOR_STATIC_PARAM);
-		get_static_params(hi1339, scenario_id, info);
-		dev_dbg(&client->dev,
-		         "[scenario %d]:fps: %d vb: %d hb: %d pixelrate: %d cust_pixel_rate: %d\n",
-		         info->scenario_id, info->fps, info->vblank,
-		         info->hblank, info->pixelrate, info->cust_pixelrate);
-	}
-	break;
-
-	/*
-	 * The MTK_CID_xxx below are not necessary to implement, but they should return 0
-	 * to avoid middle-ware execute error flow.
-	 */
-	case V4L2_CID_MTK_CSI_PARAM:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_CSI_PARAM\n");
-		break;
-
-	case V4L2_CID_MTK_MAX_FPS:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_MAX_FPS\n");
-		break;
-
-	case V4L2_CID_MTK_ANTI_FLICKER:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_ANTI_FLICKER\n");
-		break;
-
-	case V4L2_CID_VSYNC_NOTIFY:
-		dev_dbg(&client->dev, "---- V4L2_CID_VSYNC_NOTIFY\n");
-		break;
-
-	case V4L2_CID_MTK_STAGGER_AE_CTRL:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_STAGGER_AE_CTRL\n");
-		break;
-
 	default:
 		dev_dbg(&client->dev, "[hi1339] %s, un-support CMD: 0x%x\n", __func__, ctrl->id);
-		ret = -EINVAL;
 		break;
 	}
 
@@ -5557,9 +5220,9 @@ static int hi1339_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
 	int ret = 0;
 
 	switch (ctrl->id) {
-	default:
-		ret = get_ext_ctrl(ctrl);
-		break;
+    default:
+        ret = get_volatile_ext_ctrl(ctrl);
+        break;
 	}
 
 	return ret;
@@ -5572,33 +5235,9 @@ static int try_ext_ctrl(struct v4l2_ctrl *ctrl)
 	struct i2c_client *client = v4l2_get_subdevdata(&hi1339->sd);
 
 	switch (ctrl->id) {
-	/*
-	 * The MTK_CID_xxx below are not necessary to implement, but they should return 0
-	 * to avoid middle-ware execute error flow.
-	 */
-	case V4L2_CID_TEST_PATTERN:
-	case V4L2_CID_MTK_SENSOR_TEST_PATTERN_DATA:
-	case V4L2_CID_MTK_ANTI_FLICKER:
-	case V4L2_CID_MTK_MAX_FPS:
-	case V4L2_CID_MTK_STAGGER_AE_CTRL:
-	case V4L2_CID_MTK_STAGGER_INFO:
-	case V4L2_CID_VSYNC_NOTIFY:
-		dev_dbg(&client->dev, "[hi1339] try ext_ctrl CMD: 0x%x (%s : %d)\n",
-		         ctrl->id, __func__, __LINE__);
-		ret = 0;
-		break;
-
-	case V4L2_CID_MTK_SENSOR_STATIC_PARAM:
-		dev_dbg(&client->dev, "[hi1339] try ext_ctrl CMD: 0x%x (%s : %d)\n",
-		         ctrl->id, __func__, __LINE__);
-		get_ext_ctrl(ctrl);
-		ret = 0;
-		break;
-
 	default:
 		dev_dbg(&client->dev, "[hi1339] un-handle CMD: 0x%x (%s : %d)\n",
 		        ctrl->id, __func__, __LINE__);
-		ret = -EINVAL;
 		break;
 	}
 
@@ -5633,26 +5272,6 @@ const struct v4l2_ctrl_ops hi1339_ctrl_ops = {
 	.s_ctrl = hi1339_set_ctrl,
 };
 
-static const struct v4l2_ctrl_config cfg_mtkcam_pixel_rate = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_MTK_SENSOR_PIXEL_RATE,
-	.name = "pixel rate",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0x7fffffff,
-	.step = 1,
-};
-
-static const struct v4l2_ctrl_config cfg_mtkcam_cust_pixel_rate = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE,
-	.name = "customized pixel rate",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0x7fffffff,
-	.step = 1,
-};
-
 static struct v4l2_ctrl_config cfg_fd_ctrl = {
 	.ops = &hi1339_ctrl_ops,
 	.id = V4L2_CID_MTK_FRAME_DESC,
@@ -5664,120 +5283,26 @@ static struct v4l2_ctrl_config cfg_fd_ctrl = {
 	.dims = {sizeof_u32(struct mtk_mbus_frame_desc)},
 };
 
-static struct v4l2_ctrl_config cfg_csi_param_ctrl = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_MTK_CSI_PARAM,
-	.name = "mtk_csi_param",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0xffffffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_csi_param)},
-};
-
-static const struct v4l2_ctrl_config cfg_static_param = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_MTK_SENSOR_STATIC_PARAM,
-	.name = "static param by scenario",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0xffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_sensor_static_param)},
-};
-
-static struct v4l2_ctrl_config cfg_ae_ctrl = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_MTK_STAGGER_AE_CTRL,
-	.name = "ae_ctrl",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
-	.max = 0xffffffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_hdr_ae)},
-};
-
-static const struct v4l2_ctrl_config cfg_mtkcam_sof_timeout_value = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_MTK_SOF_TIMEOUT_VALUE,
-	.name = "sof timeout value",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0x7fffffff,
-	.step = 1,
-};
-
-static const struct v4l2_ctrl_config cfg_stagger_info = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_MTK_STAGGER_INFO,
-	.name = "stagger info",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0xffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_stagger_info)},
-};
-
-static const struct v4l2_ctrl_config cfg_max_fps = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_MTK_MAX_FPS,
-	.name = "max_fps",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
-	.max = 0xffff,
-	.step = 1,
-};
-
-static const struct v4l2_ctrl_config cfg_anti_flicker = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_MTK_ANTI_FLICKER,
-	.name = "anti_flicker",
-	.type = V4L2_CTRL_TYPE_BOOLEAN,
-	.max = 1,
-	.step = 1,
-};
-
-
-static const struct v4l2_ctrl_config cfg_vsync_notify = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_VSYNC_NOTIFY,
-	.name = "vsync_notify",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
-	.max = 0xffff,
-	.step = 1,
-};
-
-static const struct v4l2_ctrl_config cfg_test_pattern_data = {
-	.ops = &hi1339_ctrl_ops,
-	.id = V4L2_CID_MTK_SENSOR_TEST_PATTERN_DATA,
-	.name = "test_pattern_data",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
-	.max = 0xffffffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_test_pattern_data)},
-};
 
 static int hi1339_init_ext_controls(struct v4l2_ctrl_handler *ctrl_hdlr)
 {
 	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_fd_ctrl, NULL);
 
-	/* pixel rate for try control*/
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_pixel_rate, NULL);
+//	/* pixel rate for try control*/
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_pixel_rate, NULL);
 
-	/* pixel rate for special output timing*/
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_cust_pixel_rate, NULL);
+//	/* pixel rate for special output timing*/
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_cust_pixel_rate, NULL);
 
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_csi_param_ctrl, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_static_param, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_max_fps, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_test_pattern_data, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_vsync_notify, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_anti_flicker, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_stagger_info, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_sof_timeout_value, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_ae_ctrl, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_csi_param_ctrl, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_static_param, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_max_fps, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_test_pattern_data, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_vsync_notify, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_anti_flicker, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_stagger_info, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_sof_timeout_value, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_ae_ctrl, NULL);
 	return 0;
 }
 
