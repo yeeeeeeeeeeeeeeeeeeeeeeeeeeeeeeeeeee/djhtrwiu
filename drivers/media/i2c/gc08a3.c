@@ -98,44 +98,6 @@
 
 //============================================================
 //============================================================
-#define USER_DESC_TO_IMGSENSOR_ENUM(DESC) \
-	((DESC) - VC_STAGGER_NE + \
-	IMGSENSOR_STAGGER_EXPOSURE_LE)
-#define IS_HDR_STAGGER(DESC) \
-	(((DESC) >= VC_STAGGER_NE) && \
-	((DESC) <= VC_STAGGER_SE))
-
-/**
- * MTK CID
- * The base for the mediatek sensor driver controls
- * We reserve 48 controls for this driver.
- */
-//#define V4L2_CID_USER_MTK_SENSOR_BASE		(V4L2_CID_USER_BASE + 0x11a0)
-
-#if 0
-#define V4L2_CID_MTK_ANTI_FLICKER \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 2)
-#define V4L2_CID_MTK_MAX_FPS \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 14)
-#define V4L2_CID_MTK_STAGGER_AE_CTRL \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 15)
-#define V4L2_CID_MTK_STAGGER_INFO \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 17)
-#define V4L2_CID_MTK_SENSOR_PIXEL_RATE \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 22)
-#define V4L2_CID_MTK_FRAME_DESC \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 23)
-#define V4L2_CID_MTK_SENSOR_STATIC_PARAM \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 24)
-#define V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 28)
-#define V4L2_CID_MTK_CSI_PARAM \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 29)
-#define V4L2_CID_MTK_SENSOR_TEST_PATTERN_DATA \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 30)
-#define V4L2_CID_MTK_SOF_TIMEOUT_VALUE \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 33)
-#endif
 
 struct mtk_mbus_frame_desc_entry_csi2 {
 	u8 channel;
@@ -167,135 +129,6 @@ struct mtk_mbus_frame_desc {
 	unsigned short num_entries;
 };
 
-struct mtk_csi_param {
-	__u8 dphy_trail;
-	__u8 dphy_data_settle;
-	__u8 dphy_clk_settle;
-	__u8 cphy_settle;
-};
-
-struct mtk_sensor_static_param {
-	__u32 scenario_id;
-	__u32 fps;
-	__u32 vblank;
-	__u32 hblank;
-	__u32 pixelrate;
-	__u32 cust_pixelrate;
-};
-
-enum IMGSENSOR_STAGGER_EXPOSURE {
-	IMGSENSOR_STAGGER_EXPOSURE_LE,
-	IMGSENSOR_STAGGER_EXPOSURE_ME,
-	IMGSENSOR_STAGGER_EXPOSURE_SE,
-	IMGSENSOR_STAGGER_EXPOSURE_SSE,
-	IMGSENSOR_STAGGER_EXPOSURE_SSSE,
-	IMGSENSOR_STAGGER_EXPOSURE_CNT,
-};
-
-struct mtk_hdr_exposure {
-	union {
-		struct {
-			__u32 le_exposure;
-			__u32 me_exposure;
-			__u32 se_exposure;
-			__u32 sse_exposure;
-			__u32 ssse_exposure;
-		};
-
-		__u32 arr[IMGSENSOR_STAGGER_EXPOSURE_CNT];
-	};
-
-};
-
-struct mtk_hdr_gain {
-	union {
-		struct {
-			__u32 le_gain;
-			__u32 me_gain;
-			__u32 se_gain;
-			__u32 sse_gain;
-			__u32 ssse_gain;
-		};
-
-		__u32 arr[IMGSENSOR_STAGGER_EXPOSURE_CNT];
-	};
-
-};
-
-struct mtk_hdr_ae {
-	struct mtk_hdr_exposure exposure;
-	struct mtk_hdr_gain gain;
-	__u32 actions;
-	__u32 subsample_tags;
-};
-
-struct mtk_stagger_info {
-	__u32 scenario_id;
-	__u32 count;
-	int order[IMGSENSOR_STAGGER_EXPOSURE_CNT];
-};
-
-enum VC_FEATURE {
-	VC_NONE = 0,
-	VC_MIN_NUM,
-	VC_RAW_DATA = VC_MIN_NUM,
-	VC_RAW_DATA_MAX,
-
-	VC_PDAF_MIN_NUM = VC_RAW_DATA_MAX,
-	VC_PDAF_STATS = VC_PDAF_MIN_NUM,
-	VC_PDAF_STATS_NE,
-	VC_PDAF_STATS_ME,
-	VC_PDAF_STATS_SE,
-	VC_PDAF_STATS_PIX_1,
-	VC_PDAF_STATS_PIX_2,
-	VC_PDAF_STATS_NE_PIX_1 = VC_PDAF_STATS_PIX_1,
-	VC_PDAF_STATS_NE_PIX_2 = VC_PDAF_STATS_PIX_2,
-	VC_PDAF_STATS_ME_PIX_1,
-	VC_PDAF_STATS_ME_PIX_2,
-	VC_PDAF_STATS_SE_PIX_1,
-	VC_PDAF_STATS_SE_PIX_2,
-	VC_PDAF_MAX_NUM,
-
-	VC_HDR_MIN_NUM = VC_PDAF_MAX_NUM,
-	VC_HDR_MVHDR = VC_HDR_MIN_NUM,
-	VC_HDR_MAX_NUM,
-
-	VC_3HDR_MIN_NUM = VC_HDR_MAX_NUM,
-	VC_3HDR_EMBEDDED = VC_3HDR_MIN_NUM,
-	VC_3HDR_FLICKER,
-	VC_3HDR_Y,
-	VC_3HDR_AE,
-	VC_3HDR_MAX_NUM,
-	VC_STAGGER_MIN_NUM = VC_3HDR_MAX_NUM,
-	VC_STAGGER_EMBEDDED = VC_STAGGER_MIN_NUM,
-	VC_STAGGER_NE,
-	VC_STAGGER_ME,
-	VC_STAGGER_SE,
-	VC_STAGGER_MAX_NUM,
-
-	VC_YUV_MIN_NUM = VC_STAGGER_MAX_NUM,
-	VC_YUV_Y = VC_YUV_MIN_NUM,
-	VC_YUV_UV,
-	VC_YUV_MAX_NUM,
-
-	VC_RAW_EXT_MIN_NUM = VC_YUV_MAX_NUM,
-	VC_RAW_W_DATA = VC_RAW_EXT_MIN_NUM,
-	VC_RAW_PROCESSED_DATA,
-	VC_RAW_EXT_MAX_NUM,
-
-	VC_GENERAL_DATA_MIN_NUM = VC_RAW_EXT_MAX_NUM,
-	VC_GENERAL_EMBEDDED = VC_GENERAL_DATA_MIN_NUM,
-	VC_GENERAL_DATA_MAX_NUM,
-
-	VC_MAX_NUM = VC_GENERAL_DATA_MAX_NUM,
-};
-
-struct mtk_test_pattern_data {
-	__u32 Channel_R;
-	__u32 Channel_Gr;
-	__u32 Channel_Gb;
-	__u32 Channel_B;
-};
 //============================================================
 //============================================================
 static const char *const gc08a3_test_pattern_menu[] = {
@@ -329,22 +162,25 @@ static const char *const gc08a3_supply_name[] = {
 
 struct gc08a3 {
 	struct device *dev;
-	struct clk *xclk;
-	struct regmap *regmap;
-
 	struct v4l2_subdev sd;
 	struct media_pad pad;
 	struct v4l2_mbus_framefmt fmt;
+	struct i2c_client *client;
+
 	struct v4l2_rect crop;
+
+	struct clk *xclk;
+	struct regulator_bulk_data	supplies[GC08A3_NUM_SUPPLIES];
+	struct gpio_desc *enable_gpio;
+
+	struct regmap *regmap;
 
 	struct v4l2_ctrl_handler ctrls;
 	struct v4l2_ctrl *pixel_rate;
 	struct v4l2_ctrl *link_freq;
 	struct v4l2_ctrl *exposure;
-
-	struct regulator_bulk_data	supplies[GC08A3_NUM_SUPPLIES];
-
-	struct gpio_desc *enable_gpio;
+	struct v4l2_ctrl *vblank;
+	struct v4l2_ctrl *hblank;
 
 	/*
 	 * Serialize control access, get/set format, get selection
@@ -354,9 +190,6 @@ struct gc08a3 {
 
 	bool streaming;
 
-	struct i2c_client *client;
-	struct v4l2_ctrl *vblank;
-	struct v4l2_ctrl *hblank;
 	/* Current mode */
 	const struct gc08a3_mode *cur_mode;
 };
@@ -806,10 +639,7 @@ static const struct reg_8 mode_table_common[] = {
 	{0x034b, 0x9c}, //2460
 	{0x0202, 0x09},
 	{0x0203, 0x04}, //Exp
-	//	{0x0340, 0x09},
-	//	{0x0341, 0xf4}, //FL
-	//	{0x0342, 0x07},
-	//	{0x0343, 0x1c}, //LineLength
+
 	{0x0219, 0x05}, //[4]FL_depend_exp
 	{0x0226, 0x00}, //min vb[15:8]
 	{0x0227, 0x28}, //min vb[7:0]
@@ -1147,7 +977,7 @@ static u64 to_pixel_rate(u32 f_index)
 	return pixel_rate;
 }
 
-static u64 to_pixels_per_line(u32 hts, u32 f_index)
+static u64 __maybe_unused to_pixels_per_line(u32 hts, u32 f_index)
 {
 	u64 ppl = hts * to_pixel_rate(f_index);
 
@@ -1179,69 +1009,6 @@ static int get_frame_desc(int scenario_id, struct mtk_mbus_frame_desc *fd)
 	};
 
 	return 0;
-}
-
-static int get_static_params(struct gc08a3 *gc08a3, int scenario_id,
-                             struct mtk_sensor_static_param *info)
-{
-	info->scenario_id = scenario_id;
-	info->fps = gc08a3->cur_mode->max_framerate / 10;
-	info->vblank = gc08a3->cur_mode->vts_def - gc08a3->cur_mode->height;
-	info->hblank = to_pixels_per_line(gc08a3->cur_mode->hts,
-	                                  gc08a3->cur_mode->link_freq_index)
-	               - gc08a3->cur_mode->width;
-
-	if (info->hblank < 1)
-		info->hblank = 1;
-
-	//	info->pixelrate = gc08a3->cur_mode->mipi_pixel_rate;
-
-	switch (gc08a3->cur_mode->mode_id) {
-	case GC08A3_PREV:
-		info->pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG);
-		info->cust_pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG);
-		break;
-
-	case GC08A3_HS:
-		info->pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_207MHZ_CFG);
-		info->cust_pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_207MHZ_CFG);
-		break;
-
-	default:
-		info->pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG);
-		info->cust_pixelrate = to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_CFG);
-		break;
-	};
-
-	return 0;
-}
-
-static int g_stagger_info(int scenario, struct mtk_stagger_info *info)
-{
-	int ret = 0;
-	struct mtk_mbus_frame_desc fd;
-	int hdr_cnt = 0;
-	unsigned int i = 0;
-
-	if (!info)
-		return 0;
-
-	ret = get_frame_desc(scenario, &fd);
-
-	if (!ret) {
-		for (i = 0; i < fd.num_entries; ++i) {
-			u16 udd =
-			    fd.entry[i].bus.csi2.user_data_desc;
-
-			if (IS_HDR_STAGGER(udd)) {
-				hdr_cnt++;
-				info->order[i] = USER_DESC_TO_IMGSENSOR_ENUM(udd);
-			}
-		}
-	}
-
-	info->count = hdr_cnt;
-	return ret;
 }
 
 static int gc08a3_read_reg(struct gc08a3 *gc08a3, u16 reg, u16 len, u32 *val)
@@ -1631,39 +1398,6 @@ static int gc08a3_entity_init_cfg(struct v4l2_subdev *subdev,
 	return 0;
 }
 
-static int set_ext_ctrl(struct v4l2_ctrl *ctrl)
-{
-	int ret = 0;
-	struct gc08a3 *gc08a3 = container_of(ctrl->handler, struct gc08a3, ctrls);
-	struct i2c_client *client = v4l2_get_subdevdata(&gc08a3->sd);
-
-	switch (ctrl->id) {
-	/*
-	 * The MTK_CID_xxx below are not necessary to implement, but they should return 0
-	 * to avoid middle-ware execute error flow.
-	 */
-	case V4L2_CID_MTK_SENSOR_TEST_PATTERN_DATA:
-	case V4L2_CID_MTK_ANTI_FLICKER:
-	case V4L2_CID_MTK_MAX_FPS:
-	case V4L2_CID_MTK_STAGGER_AE_CTRL:
-	case V4L2_CID_MTK_STAGGER_INFO:
-	case V4L2_CID_MTK_SENSOR_STATIC_PARAM:
-	case V4L2_CID_VSYNC_NOTIFY:
-		dev_dbg(&client->dev, "[gc08a3] set ext_ctrl CMD: 0x%x (%s : %d)\n",
-		        ctrl->id, __func__, __LINE__);
-		ret = 0;
-		break;
-
-	default:
-		dev_dbg(&client->dev, "[gc08a3] un-handle CMD: 0x%x (%s : %d)\n",
-		        ctrl->id, __func__, __LINE__);
-		ret = -EINVAL;
-		break;
-	}
-
-	return ret;
-}
-
 static int gc08a3_set_ctrl_hflip(struct gc08a3 *gc08a3, u32 ctrl_val)
 {
 	int ret;
@@ -1748,6 +1482,19 @@ static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
 	return ret;
 }
 
+static int set_ext_ctrl(struct v4l2_ctrl *ctrl)
+{
+	int ret = 0;
+//	struct gc08a3 *gc08a3 = container_of(ctrl->handler, struct gc08a3, ctrls);
+//	struct i2c_client *client = v4l2_get_subdevdata(&gc08a3->sd);
+
+	switch (ctrl->id) {
+    // TODO: add extension CMD
+
+	}
+
+	return ret;
+}
 
 static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 {
@@ -1777,26 +1524,17 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 		//dev_info(gc08a3->dev, "V4L2_CID_EXPOSURE:0x%x\n", ctrl->val);
 		ret = gc08a3_write_reg(gc08a3, GC08A3_EXP_REG,
 		                       GC08A3_REG_VALUE_16BIT, ctrl->val);
-		if (ret < 0)
-			dev_err(gc08a3->dev, "Error %d\n", ret);
-		ret = 0;
 		break;
 
 	case V4L2_CID_ANALOGUE_GAIN:
 		//dev_info(gc08a3->dev, "V4L2_CID_ANALOGUE_GAIN:0x%x\n", ctrl->val);
 		ret = gc08a3_write_reg(gc08a3, GC08A3_AGAIN_REG,
 		                       GC08A3_REG_VALUE_16BIT, ctrl->val);
-		if (ret < 0)
-			dev_err(gc08a3->dev, "Error %d\n", ret);
-		ret = 0;
 		break;
 
 	case V4L2_CID_DIGITAL_GAIN:
 		ret = gc08a3_write_reg(gc08a3, GC08A3_DGAIN_REG,
 		                       GC08A3_REG_VALUE_16BIT, ctrl->val);
-		if (ret < 0)
-			dev_err(gc08a3->dev, "Error %d\n", ret);
-		ret = 0;
 		break;
 
 	case V4L2_CID_VBLANK:
@@ -1805,9 +1543,6 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 		ret = gc08a3_write_reg(gc08a3, GC08A3_FL_REG,
 		                       GC08A3_REG_VALUE_16BIT,
 		                       gc08a3->cur_mode->height + ctrl->val);
-		if (ret < 0)
-			dev_err(gc08a3->dev, "Error %d\n", ret);
-		ret = 0;
 		break;
 
 	case V4L2_CID_HFLIP:
@@ -1832,7 +1567,7 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 	return ret;
 }
 
-static int get_ext_ctrl(struct v4l2_ctrl *ctrl)
+static int get_volatile_ext_ctrl(struct v4l2_ctrl *ctrl)
 {
 	int ret = 0;
 	struct gc08a3 *gc08a3 = container_of(ctrl->handler, struct gc08a3, ctrls);
@@ -1840,37 +1575,6 @@ static int get_ext_ctrl(struct v4l2_ctrl *ctrl)
 
 	dev_dbg(&client->dev, "---- %s, CMD:0x%x\n", __func__, ctrl->id);
 	switch (ctrl->id) {
-	case V4L2_CID_VBLANK:
-		dev_dbg(&client->dev, "---- V4L2_CID_VBLANK:0x%x\n", V4L2_CID_VBLANK);
-		ctrl->val = gc08a3->cur_mode->vts_def - gc08a3->cur_mode->height;
-		break;
-
-	case V4L2_CID_HBLANK:
-		dev_dbg(&client->dev, "---- V4L2_CID_HBLANK:0x%x\n", V4L2_CID_HBLANK);
-		ctrl->val = to_pixels_per_line(gc08a3->cur_mode->hts,
-		                               gc08a3->cur_mode->link_freq_index)
-		            - gc08a3->cur_mode->width;
-		if (ctrl->val < 1)
-			ctrl->val = 1;
-		break;
-
-	case V4L2_CID_MTK_SOF_TIMEOUT_VALUE:
-		if (ctrl->val < (10000000 / gc08a3->cur_mode->max_framerate))
-			ctrl->val = 10000000 / gc08a3->cur_mode->max_framerate;
-
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_SOF_TIMEOUT_VALUE:%d\n", ctrl->val);
-		break;
-
-	case V4L2_CID_MTK_STAGGER_INFO: {
-		struct mtk_stagger_info *info = ctrl->p_new.p;
-		u32 scenario_id = 0;
-		scenario_id = gc08a3->cur_mode->mode_id;
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_STAGGER_INFO:0x%x, scenario_id:%d\n",
-		         V4L2_CID_MTK_STAGGER_INFO, scenario_id);
-		g_stagger_info(scenario_id, info);
-	}
-	break;
-
 	case V4L2_CID_MTK_FRAME_DESC: {
 		struct mtk_mbus_frame_desc *fd = ctrl->p_new.p;
 		u32 scenario_id = 0;
@@ -1882,61 +1586,8 @@ static int get_ext_ctrl(struct v4l2_ctrl *ctrl)
 	}
 	break;
 
-	case V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE:0x%x\n",
-		         V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE);
-		ctrl->val = gc08a3->cur_mode->mipi_pixel_rate;
-		break;
-
-	case V4L2_CID_MTK_SENSOR_PIXEL_RATE:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_SENSOR_PIXEL_RATE:0x%x\n",
-		         V4L2_CID_MTK_SENSOR_PIXEL_RATE);
-		dev_dbg(&client->dev, "----mipi_pixel_rate: %d\n",
-		         gc08a3->cur_mode->mipi_pixel_rate);
-		ctrl->val = gc08a3->cur_mode->mipi_pixel_rate;
-		break;
-
-	case V4L2_CID_MTK_SENSOR_STATIC_PARAM: {
-		struct mtk_sensor_static_param *info = ctrl->p_new.p;
-		u32 scenario_id = 0;
-
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_SENSOR_STATIC_PARAM:0x%x\n",
-		         V4L2_CID_MTK_SENSOR_STATIC_PARAM);
-		get_static_params(gc08a3, scenario_id, info);
-		dev_dbg(&client->dev,
-		         "[scenario %d]:fps: %d vb: %d hb: %d pixelrate: %d cust_pixel_rate: %d\n",
-		         info->scenario_id, info->fps, info->vblank,
-		         info->hblank, info->pixelrate, info->cust_pixelrate);
-	}
-	break;
-
-	/*
-	 * The MTK_CID_xxx below are not necessary to implement, but they should return 0
-	 * to avoid middle-ware execute error flow.
-	 */
-	case V4L2_CID_MTK_CSI_PARAM:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_CSI_PARAM\n");
-		break;
-
-	case V4L2_CID_MTK_MAX_FPS:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_MAX_FPS\n");
-		break;
-
-	case V4L2_CID_MTK_ANTI_FLICKER:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_ANTI_FLICKER\n");
-		break;
-
-	case V4L2_CID_VSYNC_NOTIFY:
-		dev_dbg(&client->dev, "---- V4L2_CID_VSYNC_NOTIFY\n");
-		break;
-
-	case V4L2_CID_MTK_STAGGER_AE_CTRL:
-		dev_dbg(&client->dev, "---- V4L2_CID_MTK_STAGGER_AE_CTRL\n");
-		break;
-
 	default:
-		dev_dbg(&client->dev, "[gc08a3] %s, un-support CMD: 0x%x\n", __func__, ctrl->id);
-		ret = -EINVAL;
+		dev_info(&client->dev, "[gc08a3] %s, un-support CMD: 0x%x\n", __func__, ctrl->id);
 		break;
 	}
 
@@ -1949,7 +1600,7 @@ static int gc08a3_g_volatile_ctrl(struct v4l2_ctrl *ctrl)
 
 	switch (ctrl->id) {
 	default:
-		ret = get_ext_ctrl(ctrl);
+		ret = get_volatile_ext_ctrl(ctrl);
 		break;
 	}
 
@@ -1963,33 +1614,9 @@ static int try_ext_ctrl(struct v4l2_ctrl *ctrl)
 	struct i2c_client *client = v4l2_get_subdevdata(&gc08a3->sd);
 
 	switch (ctrl->id) {
-	/*
-	 * The MTK_CID_xxx below are not necessary to implement, but they should return 0
-	 * to avoid middle-ware execute error flow.
-	 */
-	case V4L2_CID_TEST_PATTERN:
-	case V4L2_CID_MTK_SENSOR_TEST_PATTERN_DATA:
-	case V4L2_CID_MTK_ANTI_FLICKER:
-	case V4L2_CID_MTK_MAX_FPS:
-	case V4L2_CID_MTK_STAGGER_AE_CTRL:
-	case V4L2_CID_MTK_STAGGER_INFO:
-	case V4L2_CID_VSYNC_NOTIFY:
-		dev_dbg(&client->dev, "[gc08a3] try ext_ctrl CMD: 0x%x (%s : %d)\n",
-		         ctrl->id, __func__, __LINE__);
-		ret = 0;
-		break;
-
-	case V4L2_CID_MTK_SENSOR_STATIC_PARAM:
-		dev_dbg(&client->dev, "[gc08a3] try ext_ctrl CMD: 0x%x (%s : %d)\n",
-		         ctrl->id, __func__, __LINE__);
-		get_ext_ctrl(ctrl);
-		ret = 0;
-		break;
-
 	default:
 		dev_dbg(&client->dev, "[gc08a3] un-handle CMD: 0x%x (%s : %d)\n",
 		        ctrl->id, __func__, __LINE__);
-		ret = -EINVAL;
 		break;
 	}
 
@@ -2027,26 +1654,6 @@ const struct v4l2_ctrl_ops gc08a3_ctrl_ops = {
 
 //============================================================
 //============================================================
-static const struct v4l2_ctrl_config cfg_mtkcam_pixel_rate = {
-	.ops = &gc08a3_ctrl_ops,
-	.id = V4L2_CID_MTK_SENSOR_PIXEL_RATE,
-	.name = "pixel rate",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0x7fffffff,
-	.step = 1,
-};
-
-static const struct v4l2_ctrl_config cfg_mtkcam_cust_pixel_rate = {
-	.ops = &gc08a3_ctrl_ops,
-	.id = V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE,
-	.name = "customized pixel rate",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0x7fffffff,
-	.step = 1,
-};
-
 static struct v4l2_ctrl_config cfg_fd_ctrl = {
 	.ops = &gc08a3_ctrl_ops,
 	.id = V4L2_CID_MTK_FRAME_DESC,
@@ -2058,144 +1665,47 @@ static struct v4l2_ctrl_config cfg_fd_ctrl = {
 	.dims = {sizeof_u32(struct mtk_mbus_frame_desc)},
 };
 
-static struct v4l2_ctrl_config cfg_csi_param_ctrl = {
-	.ops = &gc08a3_ctrl_ops,
-	.id = V4L2_CID_MTK_CSI_PARAM,
-	.name = "mtk_csi_param",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0xffffffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_csi_param)},
-};
+//static const struct v4l2_ctrl_config cfg_static_param = {
+//	.ops = &gc08a3_ctrl_ops,
+//	.id = V4L2_CID_MTK_SENSOR_STATIC_PARAM,
+//	.name = "static param by scenario",
+//	.type = V4L2_CTRL_TYPE_U32,
+//	.flags = V4L2_CTRL_FLAG_VOLATILE,
+//	.max = 0xffff,
+//	.step = 1,
+//	.dims = {sizeof_u32(struct mtk_sensor_static_param)},
+//};
 
-static const struct v4l2_ctrl_config cfg_static_param = {
-	.ops = &gc08a3_ctrl_ops,
-	.id = V4L2_CID_MTK_SENSOR_STATIC_PARAM,
-	.name = "static param by scenario",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0xffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_sensor_static_param)},
-};
-
-static struct v4l2_ctrl_config cfg_ae_ctrl = {
-	.ops = &gc08a3_ctrl_ops,
-	.id = V4L2_CID_MTK_STAGGER_AE_CTRL,
-	.name = "ae_ctrl",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
-	.max = 0xffffffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_hdr_ae)},
-};
-
-static const struct v4l2_ctrl_config cfg_mtkcam_sof_timeout_value = {
-	.ops = &gc08a3_ctrl_ops,
-	.id = V4L2_CID_MTK_SOF_TIMEOUT_VALUE,
-	.name = "sof timeout value",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.flags = V4L2_CTRL_FLAG_READ_ONLY | V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0x7fffffff,
-	.step = 1,
-};
-
-static const struct v4l2_ctrl_config cfg_stagger_info = {
-	.ops = &gc08a3_ctrl_ops,
-	.id = V4L2_CID_MTK_STAGGER_INFO,
-	.name = "stagger info",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_VOLATILE,
-	.max = 0xffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_stagger_info)},
-};
-
-static const struct v4l2_ctrl_config cfg_max_fps = {
-	.ops = &gc08a3_ctrl_ops,
-	.id = V4L2_CID_MTK_MAX_FPS,
-	.name = "max_fps",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
-	.max = 0xffff,
-	.step = 1,
-};
-
-static const struct v4l2_ctrl_config cfg_anti_flicker = {
-	.ops = &gc08a3_ctrl_ops,
-	.id = V4L2_CID_MTK_ANTI_FLICKER,
-	.name = "anti_flicker",
-	.type = V4L2_CTRL_TYPE_BOOLEAN,
-	.max = 1,
-	.step = 1,
-};
-
-
-static const struct v4l2_ctrl_config cfg_vsync_notify = {
-	.ops = &gc08a3_ctrl_ops,
-	.id = V4L2_CID_VSYNC_NOTIFY,
-	.name = "vsync_notify",
-	.type = V4L2_CTRL_TYPE_INTEGER,
-	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
-	.max = 0xffff,
-	.step = 1,
-};
-
-static const struct v4l2_ctrl_config cfg_test_pattern_data = {
-	.ops = &gc08a3_ctrl_ops,
-	.id = V4L2_CID_MTK_SENSOR_TEST_PATTERN_DATA,
-	.name = "test_pattern_data",
-	.type = V4L2_CTRL_TYPE_U32,
-	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
-	.max = 0xffffffff,
-	.step = 1,
-	.dims = {sizeof_u32(struct mtk_test_pattern_data)},
-};
+//static const struct v4l2_ctrl_config cfg_vsync_notify = {
+//	.ops = &gc08a3_ctrl_ops,
+//	.id = V4L2_CID_VSYNC_NOTIFY,
+//	.name = "vsync_notify",
+//	.type = V4L2_CTRL_TYPE_INTEGER,
+//	.flags = V4L2_CTRL_FLAG_EXECUTE_ON_WRITE,
+//	.max = 0xffff,
+//	.step = 1,
+//};
 
 static int gc08a3_init_ext_controls(struct v4l2_ctrl_handler *ctrl_hdlr)
 {
 	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_fd_ctrl, NULL);
 
-	/* pixel rate for try control*/
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_pixel_rate, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_static_param, NULL); // can not be remove
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_vsync_notify, NULL); // can be remove
 
-	/* pixel rate for special output timing*/
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_cust_pixel_rate, NULL);
-
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_csi_param_ctrl, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_static_param, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_max_fps, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_test_pattern_data, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_vsync_notify, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_anti_flicker, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_stagger_info, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_sof_timeout_value, NULL);
-	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_ae_ctrl, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_pixel_rate, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_stagger_info, NULL); //  can not be remove, fix pipemgr
+//    v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_cust_pixel_rate, NULL);
+//    v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_max_fps, NULL);
+//    v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_test_pattern_data, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_csi_param_ctrl, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_anti_flicker, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_mtkcam_sof_timeout_value, NULL);
+//	v4l2_ctrl_new_custom(ctrl_hdlr, &cfg_ae_ctrl, NULL);
 	return 0;
 }
 //============================================================
 //============================================================
-
-static int gc08a3_dump_regs(struct gc08a3 *gc08a3)
-{
-	int ret = 0;
-#if 0
-	u32 i;
-	u32 val;
-
-	for (i = 0x0010; i < 0x0eff; i++) {
-		ret = gc08a3_read_reg(gc08a3, i,
-		                      GC08A3_REG_VALUE_08BIT, &val);
-		if (ret) {
-			dev_err(gc08a3->dev, "read hflip register failed: %d\n", ret);
-			return ret;
-		}
-		dev_info(gc08a3->dev, "REG[0x%x]: 0x%x\n", i, val);
-	}
-#endif
-	return ret;
-}
 
 static int gc08a3_start_streaming(struct gc08a3 *gc08a3)
 {
@@ -2203,14 +1713,12 @@ static int gc08a3_start_streaming(struct gc08a3 *gc08a3)
 	const struct gc08a3_reg_list *reg_list;
 	int link_freq_index;
 	int ret;
-//	u32 vals = 0;
 
 	dev_info(gc08a3->dev, "%s ++\n", __func__);
 
 	mutex_lock(&gc08a3->mutex);
 
 	link_freq_index = gc08a3->cur_mode->link_freq_index;
-	//	  link_freq_index = GC08A3_LINK_FREQ_672MBPS;
 	dev_info(gc08a3->dev, "----link_freq_index = %d ",
 	         link_freq_index);
 
@@ -2245,15 +1753,6 @@ static int gc08a3_start_streaming(struct gc08a3 *gc08a3)
 		goto error;
 	}
 
-//	ret = gc08a3_read_reg(gc08a3, GC08A3_STRAEMING_REG,
-//	                      GC08A3_REG_VALUE_08BIT, &vals);
-//	if (ret) {
-//		dev_err(gc08a3->dev, "read STRAEMING_REG failed: %d\n", ret);
-//	}
-//	dev_info(gc08a3->dev, "---- stream: 0x%x --\n", vals);
-
-	//usleep_range(2000, 7000);
-	gc08a3_dump_regs(gc08a3);
 
 	mutex_unlock(&gc08a3->mutex);
 
@@ -2269,7 +1768,6 @@ error:
 static int gc08a3_stop_streaming(struct gc08a3 *gc08a3)
 {
 	int ret;
-//	u32 vals = 0;
 
 	dev_info(gc08a3->dev, "%s ++\n", __func__);
 
@@ -2277,13 +1775,6 @@ static int gc08a3_stop_streaming(struct gc08a3 *gc08a3)
 	                       GC08A3_REG_VALUE_08BIT, 0);
 	if (ret < 0)
 		dev_err(gc08a3->dev, "could not sent stop streaming %d\n", ret);
-
-//	ret = gc08a3_read_reg(gc08a3, GC08A3_STRAEMING_REG,
-//	                      GC08A3_REG_VALUE_08BIT, &vals);
-//	if (ret) {
-//		dev_err(gc08a3->dev, "read STRAEMING_REG register failed: %d\n", ret);
-//	}
-//	dev_info(gc08a3->dev, "---- stream: %d --\n", vals);
 
 	dev_info(gc08a3->dev, "%s --\n", __func__);
 

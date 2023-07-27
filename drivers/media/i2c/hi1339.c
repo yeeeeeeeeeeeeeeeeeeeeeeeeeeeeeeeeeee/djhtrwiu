@@ -105,39 +105,6 @@
 	(((DESC) >= VC_STAGGER_NE) && \
 	((DESC) <= VC_STAGGER_SE))
 
-/**
- * MTK CID
- * The base for the mediatek sensor driver controls
- * We reserve 48 controls for this driver.
- */
-//#define V4L2_CID_USER_MTK_SENSOR_BASE		(V4L2_CID_USER_BASE + 0x11a0)
-#if 0
-#define V4L2_CID_MTK_ANTI_FLICKER \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 2)
-#define V4L2_CID_MTK_MAX_FPS \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 14)
-#define V4L2_CID_MTK_STAGGER_AE_CTRL \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 15)
-#define V4L2_CID_MTK_STAGGER_INFO \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 17)
-#define V4L2_CID_MTK_SENSOR_PIXEL_RATE \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 22)
-#define V4L2_CID_MTK_FRAME_DESC \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 23)
-#define V4L2_CID_MTK_SENSOR_STATIC_PARAM \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 24)
-#define V4L2_CID_MTK_CUST_SENSOR_PIXEL_RATE \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 28)
-#define V4L2_CID_MTK_CSI_PARAM \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 29)
-#define V4L2_CID_MTK_SENSOR_TEST_PATTERN_DATA \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 30)
-#define V4L2_CID_MTK_SOF_TIMEOUT_VALUE \
-	(V4L2_CID_USER_MTK_SENSOR_BASE + 33)
-
-//#define V4L2_CID_VSYNC_NOTIFY \
-//	(V4L2_CID_CAMERA_CLASS_BASE + 37)
-#endif
 struct mtk_mbus_frame_desc_entry_csi2 {
 	u8 channel;
 	u8 data_type;
@@ -326,25 +293,26 @@ static const char *const hi1339_supply_name[] = {
 
 struct hi1339 {
 	struct device *dev;
-	struct clk *xclk;
-	struct regmap *regmap;
-
+	struct i2c_client *client;
 	struct v4l2_subdev sd;
 	struct media_pad pad;
 	struct v4l2_mbus_framefmt fmt;
 	struct v4l2_rect crop;
 
+	struct regulator_bulk_data	supplies[HI1339_NUM_SUPPLIES];
+	struct gpio_desc *enable_gpio;
+	struct clk *xclk;
+	struct regmap *regmap;
+
 	struct v4l2_ctrl_handler ctrl_handler;
 	struct v4l2_ctrl *pixel_rate;
 	struct v4l2_ctrl *link_freq;
 	struct v4l2_ctrl *exposure;
-
 	struct v4l2_ctrl *vflip;
 	struct v4l2_ctrl *hflip;
+	struct v4l2_ctrl *vblank;
+	struct v4l2_ctrl *hblank;
 
-	struct regulator_bulk_data	supplies[HI1339_NUM_SUPPLIES];
-
-	struct gpio_desc *enable_gpio;
 
 	/*
 	 * Serialize control access, get/set format, get selection
@@ -354,9 +322,6 @@ struct hi1339 {
 
 	bool streaming;
 
-	struct i2c_client *client;
-	struct v4l2_ctrl *vblank;
-	struct v4l2_ctrl *hblank;
 	/* Current mode */
 	const struct hi1339_mode *cur_mode;
 };
@@ -4795,14 +4760,14 @@ static int g_stagger_info(int scenario, struct mtk_stagger_info *info)
 }
 
 
-static void __maybe_unused hi1339_show_stack(struct v4l2_ctrl *ctrl)
-{
-	struct hi1339 *hi1339 = container_of(ctrl->handler,
-										 struct hi1339, ctrl_handler);
+//static void __maybe_unused hi1339_show_stack(struct v4l2_ctrl *ctrl)
+//{
+//	struct hi1339 *hi1339 = container_of(ctrl->handler,
+//										 struct hi1339, ctrl_handler);
 
-	dev_info(hi1339->dev, "----stack trace...\n");
-	dump_stack();
-}
+//	dev_info(hi1339->dev, "----stack trace...\n");
+//	dump_stack();
+//}
 
 static int hi1339_read_reg(struct hi1339 *hi1339, u16 reg, u16 len, u32 *val)
 {
