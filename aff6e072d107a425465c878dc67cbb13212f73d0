@@ -92,6 +92,24 @@
       "parentUuid": "5342688f_43e256a6",
       "revId": "aff6e072d107a425465c878dc67cbb13212f73d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "174a0c77_035e1979",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-28T16:28:37Z",
+      "side": 1,
+      "message": "That doesn\u0027t really explain anything. \"fexit/fentry BPF hooks for ARM aren\u0027t fully supported in 5.10, 5.15 kernels\" would suggest that such hooks _are_ available in later kernels. If so, why not backport the respective patches instead ? Also, if that is not the case, why not submit patch(es) upstream which add what is actually needed (i.e., the fexit/fentry hooks) and backport those patches ?",
+      "parentUuid": "ed55bf85_a1ea7d14",
+      "revId": "aff6e072d107a425465c878dc67cbb13212f73d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
