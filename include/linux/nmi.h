@@ -208,7 +208,11 @@ u64 hw_nmi_get_sample_period(int watchdog_thresh);
 #endif
 
 #if defined(CONFIG_HARDLOCKUP_CHECK_TIMESTAMP) && \
+<<<<<<< HEAD   (f64fcb BACKPORT: dm thin: fix issue_discard to pass GFP_NOIO to __b)
     defined(CONFIG_HARDLOCKUP_DETECTOR_CORE)
+=======
+    defined(CONFIG_HARDLOCKUP_DETECTOR_PERF)
+>>>>>>> BRANCH (3602db Linux 5.10.188)
 void watchdog_update_hrtimer_threshold(u64 period);
 #else
 static inline void watchdog_update_hrtimer_threshold(u64 period) { }
