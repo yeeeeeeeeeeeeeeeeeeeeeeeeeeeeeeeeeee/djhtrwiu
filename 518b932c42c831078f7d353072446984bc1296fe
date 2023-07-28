@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16202ac5_9ab511e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-07-28T18:18:41Z",
+      "side": 1,
+      "message": "It\u0027s been too long since this one landed, so no Rubber Stamper. :(",
+      "revId": "518b932c42c831078f7d353072446984bc1296fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
