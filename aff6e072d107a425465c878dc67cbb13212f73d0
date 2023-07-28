@@ -110,6 +110,24 @@
       "parentUuid": "ed55bf85_a1ea7d14",
       "revId": "aff6e072d107a425465c878dc67cbb13212f73d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79761683_4ab425e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2023-07-28T17:48:06Z",
+      "side": 1,
+      "message": "\u003e If so, why not backport the respective patches instead ?\n\nI tried going down that route, it was a rabbit hole where I\u0027d end up backporting almost the entire BPF subsystem. The change was substantial and some of the changes reached outside the bpf subsystem. I spoke with you about this and your response was that I could go ahead and backport the entire BPF subsystem if I signed up to be the maintainer of it. I didn\u0027t want to do that so I decided to just add a few tracepoints with the intent of dropping the patches once we\u0027ve moved onto newer kernels.\n\nThis seems much more preferable than the wide spread kernel changes associated with backporting an entire sub-system.",
+      "parentUuid": "174a0c77_035e1979",
+      "revId": "aff6e072d107a425465c878dc67cbb13212f73d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
