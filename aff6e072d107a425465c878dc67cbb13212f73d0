@@ -128,6 +128,24 @@
       "parentUuid": "174a0c77_035e1979",
       "revId": "aff6e072d107a425465c878dc67cbb13212f73d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9566a136_ad48033a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-07-28T18:11:52Z",
+      "side": 1,
+      "message": "It would be desirable to mention that in the commit message.",
+      "parentUuid": "79761683_4ab425e9",
+      "revId": "aff6e072d107a425465c878dc67cbb13212f73d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
