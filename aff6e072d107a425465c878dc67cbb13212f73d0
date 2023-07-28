@@ -74,6 +74,24 @@
       "parentUuid": "bc8d2082_1495885a",
       "revId": "aff6e072d107a425465c878dc67cbb13212f73d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed55bf85_a1ea7d14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2023-07-28T16:16:37Z",
+      "side": 1,
+      "message": "I\u0027ll also revise the commit body to clarify why this isn\u0027t suitable for upstream.",
+      "parentUuid": "5342688f_43e256a6",
+      "revId": "aff6e072d107a425465c878dc67cbb13212f73d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
