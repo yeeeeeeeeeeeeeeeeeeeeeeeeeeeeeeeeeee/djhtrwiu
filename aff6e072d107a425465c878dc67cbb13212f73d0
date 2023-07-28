@@ -56,6 +56,24 @@
       "message": "What\u0027s the reason that we can\u0027t get these upstream?",
       "revId": "aff6e072d107a425465c878dc67cbb13212f73d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5342688f_43e256a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2023-07-28T16:16:06Z",
+      "side": 1,
+      "message": "They are to work around the fact that fexit/fentry BPF hooks for ARM aren\u0027t fully supported in 5.10, 5.15 kernels.\nOnce we can show that all ARM machines have a kernel that support fexit/fentry hooks then we can revert these patches completely.\n\nEssentially these trace-points are a way for BPF programs on ARM platforms using 5.10, 5.15 kernels to hook into areas where we\u0027d normally just use a fentry/fexit hook.",
+      "parentUuid": "bc8d2082_1495885a",
+      "revId": "aff6e072d107a425465c878dc67cbb13212f73d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
