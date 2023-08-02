@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98268a5c_83ead4be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541577
+      },
+      "writtenOn": "2023-08-02T21:39:18Z",
+      "side": 1,
+      "message": "can I please get another +2? \nCQ caught a build problem I could not reproduce locally.\nWhen CQ built, it complained that my tracepoints were undefined symbols. This looks like it is because ipv6 (at least in CQ) is a loadable kernel module.\n\nexporting the tracepoints resolved this issue.\nRetested again on Brya and amd64-generic",
+      "revId": "f76988fa5f0dc7b9e8bc1c4b7a42889521cca3fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
