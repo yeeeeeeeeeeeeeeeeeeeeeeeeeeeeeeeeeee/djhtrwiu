@@ -305,12 +305,12 @@ static void mtk_vdec_worker(struct work_struct *work)
 	pfb = &dst_buf_info->frame_buffer;
 	pfb->base_y.va = vb2_plane_vaddr(&dst_buf->vb2_buf, 0);
 	pfb->base_y.dma_addr =
-		vb2_dma_contig_plane_dma_addr(&dst_buf->vb2_buf, 0);
+		vb2_dma_contig_plane_dma_addr(&dst_buf->vb2_buf, 0) + dst_buf->planes[0].data_offset;
 	pfb->base_y.size = ctx->picinfo.fb_sz[0];
 
 	pfb->base_c.va = vb2_plane_vaddr(&dst_buf->vb2_buf, 1);
 	pfb->base_c.dma_addr =
-		vb2_dma_contig_plane_dma_addr(&dst_buf->vb2_buf, 1);
+		vb2_dma_contig_plane_dma_addr(&dst_buf->vb2_buf, 1) + dst_buf->planes[1].data_offset;
 	pfb->base_c.size = ctx->picinfo.fb_sz[1];
 	pfb->status = 0;
 	mtk_v4l2_debug(3, "===>[%d] vdec_if_decode() ===>", ctx->id);
