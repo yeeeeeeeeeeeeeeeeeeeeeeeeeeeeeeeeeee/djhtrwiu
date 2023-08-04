@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393be781_59ba06b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547927
+      },
+      "writtenOn": "2023-08-04T13:46:20Z",
+      "side": 1,
+      "message": "Checked in skyrim-factory branch, no build issues with\n```\ncros-workon-skyrim start chromeos-kernel-5_15\nemerge-skyrim chromeos-kernel-5_15\n```",
+      "revId": "8250e43faba2c47d65cc8c4630ea372f2ec6bd68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
