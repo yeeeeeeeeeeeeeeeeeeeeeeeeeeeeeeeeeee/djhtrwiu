@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b967cbba_a70bd174",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3757,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2023-08-04T20:08:34Z",
+      "side": 1,
+      "message": "Who is setting this incorrectly? Windows firmware? Chromeos firmware?",
+      "range": {
+        "startLine": 3756,
+        "startChar": 63,
+        "endLine": 3757,
+        "endChar": 15
+      },
+      "revId": "d2b83ad617fcdc27207a3e6a8ae214d74e72dd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760b671c_f87e9ec7",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3766,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2023-08-04T20:08:34Z",
+      "side": 1,
+      "message": "Rename to something like\n\ncarbon_X1_fixup_rootport_not_removable().",
+      "range": {
+        "startLine": 3766,
+        "startChar": 12,
+        "endLine": 3766,
+        "endChar": 43
+      },
+      "revId": "d2b83ad617fcdc27207a3e6a8ae214d74e72dd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d16a94_86dfebbf",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2023-08-04T20:08:34Z",
+      "side": 1,
+      "message": "In general:\n\n```\nif (!condition)\n    return;\nbig logic spanning the function \n```\n\nis better than below\n\n```\nif (condition) {\n    big logic spanning the function\n}\n```\nbecause it saves indentation.",
+      "range": {
+        "startLine": 3775,
+        "startChar": 1,
+        "endLine": 3776,
+        "endChar": 65
+      },
+      "revId": "d2b83ad617fcdc27207a3e6a8ae214d74e72dd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

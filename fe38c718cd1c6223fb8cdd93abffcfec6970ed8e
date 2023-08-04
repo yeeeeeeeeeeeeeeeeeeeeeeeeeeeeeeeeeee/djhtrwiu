@@ -16,6 +16,24 @@
       "message": "This might *in theory* seem to allow Alphine Ridge docking stations be considered as fixed. However, I noticed when attaching a docking station to the device, it attached to 15d3 as its parent.\n\n15d2 and 15d4 become the parents of regular usb-c devices, not docking stations.\n\n(There are 2 usb-c ports total, which correspond to 15d2 \u0026 15d3 or 15d4 \u0026 15d3.)\n\nHowever, to be extra safe, I could add a conditional like:\n```\nparent-\u003edevice !\u003d 0x15d2 \u0026\u0026\nparent-\u003edevice !\u003d 0x15d4\n```\n\nWould you recommend doing that?",
       "revId": "fe38c718cd1c6223fb8cdd93abffcfec6970ed8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "831b1f11_e925a7c6",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3785,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2023-08-04T20:08:34Z",
+      "side": 1,
+      "message": "You lot me. Can you please write a 1 pager to explain the hierarchy and what is the problem and how is this solving it?",
+      "parentUuid": "09b8cfcf_a2f9c8df",
+      "revId": "fe38c718cd1c6223fb8cdd93abffcfec6970ed8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

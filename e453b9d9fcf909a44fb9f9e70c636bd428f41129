@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97c7ebac_939f0b90",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3771,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2023-08-04T20:08:34Z",
+      "side": 1,
+      "message": "The \"JHL6540\" is an onboard chip present on all Carbons? Or some of them? Can the connections differ based on model?",
+      "parentUuid": "20cce5af_b6328806",
+      "revId": "e453b9d9fcf909a44fb9f9e70c636bd428f41129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efcf7a65_ce25a63b",
         "filename": "drivers/pci/quirks.c",
         "patchSetId": 1
@@ -83,6 +101,24 @@
       "writtenOn": "2023-07-17T22:04:49Z",
       "side": 1,
       "message": "This section corresponds to the 4 identical thunderbolt bridges. I first label all of them as external-facing. Two of them are then later relabeled as NOT external-facing. (in `parent-\u003eexternal_facing \u003d false;`)\n\nIs that OK? I know labeling all 4 as external-facing is technically inaccurate but that is fixed very fast in the next if statement. And I don\u0027t know of a different way to do this.",
+      "revId": "e453b9d9fcf909a44fb9f9e70c636bd428f41129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257bca4d_29c955f4",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3779,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2023-08-04T20:08:34Z",
+      "side": 1,
+      "message": "Not acceptable",
+      "parentUuid": "efcf7a65_ce25a63b",
       "revId": "e453b9d9fcf909a44fb9f9e70c636bd428f41129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

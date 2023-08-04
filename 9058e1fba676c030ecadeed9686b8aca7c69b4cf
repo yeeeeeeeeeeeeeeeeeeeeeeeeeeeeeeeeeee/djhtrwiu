@@ -16,6 +16,24 @@
       "message": "I don\u0027t set `parent-\u003eexternal_facing \u003d false;` here, even though I believe that would make the ACPI setting more accurate. Mostly because I can\u0027t think of a reason why that is necessary. Should I include it anyways?",
       "revId": "9058e1fba676c030ecadeed9686b8aca7c69b4cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c06036_ed5ed2ac",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2023-08-04T20:08:34Z",
+      "side": 1,
+      "message": "I\u0027m trying to understand why did you organize this whole thing as a quirk to the JH4560 device. Would it be better to organize this as a quirk to the root port?",
+      "parentUuid": "a01eda34_458b3887",
+      "revId": "9058e1fba676c030ecadeed9686b8aca7c69b4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
