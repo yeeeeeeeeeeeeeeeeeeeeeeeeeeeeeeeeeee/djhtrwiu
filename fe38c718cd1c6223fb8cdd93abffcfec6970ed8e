@@ -34,6 +34,24 @@
       "parentUuid": "09b8cfcf_a2f9c8df",
       "revId": "fe38c718cd1c6223fb8cdd93abffcfec6970ed8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3edd5627_310a81d6",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3785,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-07T19:20:17Z",
+      "side": 1,
+      "message": "I was referring to the case that a docking station like [this](https://www.bizlinktech.com/products/detail/1242) was attached to the computer. This can cause a case where an external usb-c connected docking station has a JHL650 bridge, and could cause a security vulnerability by exploiting logic that manipulates settings on JHL650 bridges.\n\nI was explaining why I don\u0027t think that would happen here, with the code I wrote so far. But I think that I could add extra logic to be extra careful, if you think that\u0027s a good idea.\n\nI could write a one pager on this. I\u0027ll link it here when I\u0027m done.",
+      "parentUuid": "831b1f11_e925a7c6",
+      "revId": "fe38c718cd1c6223fb8cdd93abffcfec6970ed8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

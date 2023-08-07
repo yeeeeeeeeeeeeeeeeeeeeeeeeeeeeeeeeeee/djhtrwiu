@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "891c8b40_0b7f62c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-07T19:20:17Z",
+      "side": 1,
+      "message": "Just adding more context:\n\nBefore I apply this quirk, the usb-c ports flat out don\u0027t recognize usb-c devices attached to it (flash drive, ethernet convertor). After I apply the quirk, the usb-c ports work as intended.\n\nThis ticket is important because the devices in question are the devices the ChromeOS Flex team intends to use for our fleet in the lab. This will make attaching usb-c servos possible.",
+      "revId": "d2b83ad617fcdc27207a3e6a8ae214d74e72dd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b967cbba_a70bd174",
         "filename": "drivers/pci/quirks.c",
         "patchSetId": 9
@@ -14,6 +31,30 @@
       "writtenOn": "2023-08-04T20:08:34Z",
       "side": 1,
       "message": "Who is setting this incorrectly? Windows firmware? Chromeos firmware?",
+      "range": {
+        "startLine": 3756,
+        "startChar": 63,
+        "endLine": 3757,
+        "endChar": 15
+      },
+      "revId": "d2b83ad617fcdc27207a3e6a8ae214d74e72dd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1089631_99cbbd31",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3757,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-07T19:20:17Z",
+      "side": 1,
+      "message": "The lenovo devices are windows devices. So whoever writes the firmware for the windows devices set this incorrectly. \n\nThese non-chromebooks are certified as ChromeOS Flex devices.",
+      "parentUuid": "b967cbba_a70bd174",
       "range": {
         "startLine": 3756,
         "startChar": 63,
@@ -47,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86c2826_498329d5",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3766,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-07T19:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "760b671c_f87e9ec7",
+      "range": {
+        "startLine": 3766,
+        "startChar": 12,
+        "endLine": 3766,
+        "endChar": 43
+      },
+      "revId": "d2b83ad617fcdc27207a3e6a8ae214d74e72dd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86d16a94_86dfebbf",
@@ -60,6 +125,30 @@
       "writtenOn": "2023-08-04T20:08:34Z",
       "side": 1,
       "message": "In general:\n\n```\nif (!condition)\n    return;\nbig logic spanning the function \n```\n\nis better than below\n\n```\nif (condition) {\n    big logic spanning the function\n}\n```\nbecause it saves indentation.",
+      "range": {
+        "startLine": 3775,
+        "startChar": 1,
+        "endLine": 3776,
+        "endChar": 65
+      },
+      "revId": "d2b83ad617fcdc27207a3e6a8ae214d74e72dd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "962df04b_ad2e9ed0",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-07T19:20:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86d16a94_86dfebbf",
       "range": {
         "startLine": 3775,
         "startChar": 1,

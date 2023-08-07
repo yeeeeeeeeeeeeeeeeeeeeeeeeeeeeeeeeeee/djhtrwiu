@@ -34,6 +34,24 @@
       "parentUuid": "a01eda34_458b3887",
       "revId": "9058e1fba676c030ecadeed9686b8aca7c69b4cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c016b5e_5c14b2db",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-07T19:20:17Z",
+      "side": 1,
+      "message": "The devices that need this quirk all have the JHL6450 bridge, but all the ones I saw have different root ports. \n\nFiltering by root port seems to be a bad idea for this reason.\n\nI have so far tried two different Gen 8s, and one Gen 7.",
+      "parentUuid": "e8c06036_ed5ed2ac",
+      "revId": "9058e1fba676c030ecadeed9686b8aca7c69b4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

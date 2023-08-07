@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50a6b052_d565d8d6",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3771,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-07T19:20:17Z",
+      "side": 1,
+      "message": "This bridge is on all the X1 Carbon Gen 7s and Gen 8s I\u0027ve tried thus far. (not Gen 9 or Gen 6)\nThe bug exhibits on all the devices with JHL6540.\n\nThis patch as it is, fixes all of them.",
+      "parentUuid": "97c7ebac_939f0b90",
+      "revId": "e453b9d9fcf909a44fb9f9e70c636bd428f41129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efcf7a65_ce25a63b",
         "filename": "drivers/pci/quirks.c",
         "patchSetId": 1
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Not acceptable",
       "parentUuid": "efcf7a65_ce25a63b",
+      "revId": "e453b9d9fcf909a44fb9f9e70c636bd428f41129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793f39cf_25e6ab99",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3779,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-07T19:20:17Z",
+      "side": 1,
+      "message": "I would then need something equivalent to pci_downstream_bridge, because otherwise there is no way to distinguish which two of the four 0x15d3s at this level is external facing.\n\nYou are familiar with pci-- would you know if there\u0027s a way I could query if a device has a children named 0x15d2 or 0x15d4, given that I have \"dev\"?",
+      "parentUuid": "257bca4d_29c955f4",
       "revId": "e453b9d9fcf909a44fb9f9e70c636bd428f41129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
