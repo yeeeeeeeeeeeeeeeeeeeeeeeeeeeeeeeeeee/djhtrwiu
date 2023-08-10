@@ -504,6 +504,59 @@ TRACE_EVENT(kvm_test_age_hva,
 	TP_printk("mmu notifier test age hva: %#016lx", __entry->hva)
 );
 
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+TRACE_EVENT(kvm_update_boost_status,
+	TP_PROTO(int boosted),
+	TP_ARGS(boosted),
+
+	TP_STRUCT__entry(
+		__field(	int,	boosted		)
+	),
+
+	TP_fast_assign(
+		__entry->boosted		= boosted;
+	),
+
+	TP_printk("updating boost status: %d", __entry->boosted)
+);
+
+TRACE_EVENT(kvm_vcpu_needs_boost,
+	TP_PROTO(int boost_req, int preempt_disabled),
+	TP_ARGS(boost_req, preempt_disabled),
+
+	TP_STRUCT__entry(
+		__field(	int,	boost_req		)
+		__field(	int,	preempt_disabled	)
+	),
+
+	TP_fast_assign(
+		__entry->boost_req		= boost_req;
+		__entry->preempt_disabled	= preempt_disabled;
+	),
+
+	TP_printk("Needs boost?: boost_req=%d, preempt_disabled=%d",
+		__entry->boost_req, __entry->preempt_disabled)
+);
+
+TRACE_EVENT(kvm_vcpu_needs_unboost,
+	TP_PROTO(int boost_req, int preempt_disabled),
+	TP_ARGS(boost_req, preempt_disabled),
+
+	TP_STRUCT__entry(
+		__field(	int,	boost_req		)
+		__field(	int,	preempt_disabled	)
+	),
+
+	TP_fast_assign(
+		__entry->boost_req		= boost_req;
+		__entry->preempt_disabled	= preempt_disabled;
+	),
+
+	TP_printk("Needs unboost?: boost_req=%d, preempt_disabled=%d",
+		__entry->boost_req, __entry->preempt_disabled)
+);
+#endif
+
 #endif /* _TRACE_KVM_MAIN_H */
 
 /* This part must be outside protection */

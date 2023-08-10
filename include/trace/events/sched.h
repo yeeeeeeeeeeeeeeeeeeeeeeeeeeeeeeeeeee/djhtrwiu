@@ -709,6 +709,28 @@ TRACE_EVENT(sched_wake_idle_without_ipi,
 	TP_printk("cpu=%d", __entry->cpu)
 );
 
+#ifdef CONFIG_KVM_VCPU_BOOST_GUEST
+TRACE_EVENT(sched_kvm_vcpu_boost,
+
+	TP_PROTO(int boost, int lazy),
+
+	TP_ARGS(boost, lazy),
+
+	TP_STRUCT__entry(
+		__field(	int,	boost	)
+		__field(	int,	lazy	)
+	),
+
+	TP_fast_assign(
+		__entry->boost	= boost;
+		__entry->lazy	= lazy;
+	),
+
+	TP_printk("vcpu boost request: boost=%d, lazy=%d",
+			__entry->boost, __entry->lazy)
+);
+#endif
+
 /*
  * Following tracepoints are not exported in tracefs and provide hooking
  * mechanisms only for testing and debugging purposes.
