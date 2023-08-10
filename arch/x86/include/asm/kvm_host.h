@@ -919,6 +919,10 @@ struct kvm_vcpu_arch {
 		int boost_prio;
 		u64 msr_val;
 		struct gfn_to_hva_cache data;
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST_PC
+		u64 preempt_count_pa;
+		struct gfn_to_hva_cache pc_data;
+#endif
 	} vcpu_sched;
 #endif
 
@@ -1966,6 +1970,14 @@ static inline void kvm_arch_vcpu_block_finish(struct kvm_vcpu *vcpu) {}
 static inline bool kvm_arch_vcpu_sched_enabled(struct kvm_vcpu_arch *arch)
 {
 	return arch->vcpu_sched.enabled;
+}
+
+/*
+ * Guest vcpu preempt_counter's physical address available?
+ */
+static inline bool kvm_arch_vcpu_pc_pa(struct kvm_vcpu_arch *arch)
+{
+	return arch->vcpu_sched.preempt_count_pa;
 }
 
 static inline void kvm_arch_vcpu_set_boosted(struct kvm_vcpu_arch *arch, bool boosted)
