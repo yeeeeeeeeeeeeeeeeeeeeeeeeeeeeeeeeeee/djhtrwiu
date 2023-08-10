@@ -2357,5 +2357,7 @@ static inline void sched_enable_kvm_vcpu_sched(void) {
 
 extern void sched_kvm_boost_vcpu(void);
 extern void sched_kvm_unboost_vcpu(void);
+extern void sched_kvm_boost_vcpu_lazy(void);
+extern void sched_kvm_unboost_vcpu_lazy(void);
 #endif
 #endif

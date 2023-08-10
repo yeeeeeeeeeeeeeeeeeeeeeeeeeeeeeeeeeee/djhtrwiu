@@ -103,8 +103,25 @@ unsigned long sched_kvm_vsd_pa(void)
 }
 EXPORT_SYMBOL(sched_kvm_vsd_pa);
 
+void sched_kvm_boost_vcpu_lazy(void)
+{
+	this_cpu_write(vsd.boost_request, VCPU_REQ_BOOST);
+}
+EXPORT_SYMBOL(sched_kvm_boost_vcpu_lazy);
+
+void sched_kvm_unboost_vcpu_lazy(void)
+{
+	this_cpu_write(vsd.boost_request, VCPU_REQ_UNBOOST);
+}
+EXPORT_SYMBOL(sched_kvm_unboost_vcpu_lazy);
+
 void sched_kvm_boost_vcpu(void)
 {
+	sched_kvm_boost_vcpu_lazy();
+	/*
+	 * XXX: there could be a race between the boost_status check
+	 *      and hypercall.
+	 */
 	if (this_cpu_read(vsd.boost_status) == VCPU_BOOST_NORMAL)
 		WARN_ON(kvm_hypercall1(KVM_HC_VCPU_SCHED, KVM_VCPU_SCHED_BOOST));
 }
@@ -112,6 +129,11 @@ EXPORT_SYMBOL(sched_kvm_boost_vcpu);
 
 void sched_kvm_unboost_vcpu(void)
 {
+	sched_kvm_unboost_vcpu_lazy();
+	/*
+	 * XXX: there could be a race between the boost_status check
+	 *      and hypercall.
+	 */
 	if (this_cpu_read(vsd.boost_status) == VCPU_BOOST_BOOSTED)
 		WARN_ON(kvm_hypercall1(KVM_HC_VCPU_SCHED, KVM_VCPU_SCHED_UNBOOST));
 }
@@ -2041,7 +2063,7 @@ static inline void enqueue_task(struct rq *rq, struct task_struct *p, int flags)
 	 */
 	if (sched_kvm_vcpu_sched_enabled() && this_rq() == rq &&
 			p->sched_class <= &rt_sched_class)
-		sched_kvm_boost_vcpu();
+		sched_kvm_boost_vcpu_lazy();
 #endif
 
 	if (sched_core_enabled(rq))
@@ -6419,7 +6441,7 @@ static void __sched notrace __schedule(unsigned int sched_mode)
 #ifdef CONFIG_KVM_VCPU_BOOST_GUEST
 	if (sched_kvm_vcpu_sched_enabled()) {
 	       if (next->sched_class <= &rt_sched_class) {
-			sched_kvm_boost_vcpu();
+			sched_kvm_boost_vcpu_lazy();
 	       } else if (next->sched_class == &fair_sched_class) {
 			sched_kvm_unboost_vcpu();
 	       }

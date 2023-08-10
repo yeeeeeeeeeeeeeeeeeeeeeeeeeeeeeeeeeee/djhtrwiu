@@ -537,7 +537,7 @@ asmlinkage __visible void __softirq_entry __do_softirq(void)
 
 #ifdef CONFIG_KVM_VCPU_BOOST_GUEST
 	if (sched_kvm_vcpu_sched_enabled())
-		sched_kvm_boost_vcpu();
+		sched_kvm_boost_vcpu_lazy();
 #endif
 
 restart:
