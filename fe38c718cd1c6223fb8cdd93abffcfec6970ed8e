@@ -52,6 +52,24 @@
       "parentUuid": "831b1f11_e925a7c6",
       "revId": "fe38c718cd1c6223fb8cdd93abffcfec6970ed8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f54cda_d93d904a",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3785,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-08-10T00:19:14Z",
+      "side": 1,
+      "message": "Hmm so I think linking google docs here is an issue as they won\u0027t be accessible to everyone who sees this ticket. I\u0027ll link a pdf of the doc as is on the upstreaming bug, so that at least it\u0027s visible by partners.",
+      "parentUuid": "3edd5627_310a81d6",
+      "revId": "fe38c718cd1c6223fb8cdd93abffcfec6970ed8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
