@@ -9916,6 +9916,25 @@ static void kvm_adjust_suspend_time(struct kvm_vcpu *vcpu)
 #endif
 
 #ifdef CONFIG_KVM_VCPU_BOOST_HOST
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST_PC
+static bool kvm_vcpu_preempt_disabled(struct kvm_vcpu *vcpu)
+{
+	int pc;
+
+	if (!kvm_arch_vcpu_pc_pa(&vcpu->arch))
+		return false;
+
+	kvm_read_guest_cached(vcpu->kvm, &vcpu->arch.vcpu_sched.pc_data,
+		&pc, sizeof(int));
+	return (pc & ~PREEMPT_NEED_RESCHED);
+}
+#else
+static inline bool kvm_vcpu_preempt_disabled(struct kvm_vcpu *vcpu)
+{
+	return false;
+}
+#endif
+
 static bool kvm_vcpu_needs_boost(struct kvm_vcpu *vcpu)
 {
 	u64 boost_req;
@@ -9925,7 +9944,7 @@ static bool kvm_vcpu_needs_boost(struct kvm_vcpu *vcpu)
 
 	kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.vcpu_sched.data,
 		&boost_req, offsetof(struct vcpu_sched_data, boost_request), sizeof(u64));
-	return (boost_req == VCPU_REQ_BOOST);
+	return (boost_req == VCPU_REQ_BOOST) || kvm_vcpu_preempt_disabled(vcpu);
 }
 
 static bool kvm_vcpu_needs_unboost(struct kvm_vcpu *vcpu)
@@ -9937,7 +9956,7 @@ static bool kvm_vcpu_needs_unboost(struct kvm_vcpu *vcpu)
 
 	kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.vcpu_sched.data,
 		&boost_req, offsetof(struct vcpu_sched_data, boost_request), sizeof(u64));
-	return (boost_req == VCPU_REQ_UNBOOST);
+	return (boost_req == VCPU_REQ_UNBOOST) && !kvm_vcpu_preempt_disabled(vcpu);
 }
 #endif
 
