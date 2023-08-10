@@ -10818,6 +10818,49 @@ static bool kvm_vcpu_needs_unboost(struct kvm_vcpu *vcpu)
 		&boost_req, offsetof(struct vcpu_sched_data, boost_request), sizeof(u64));
 	return (boost_req == VCPU_REQ_UNBOOST) && !kvm_vcpu_preempt_disabled(vcpu);
 }
+
+/*
+ * vcpu boost time accounting
+ */
+struct vbta {
+	u64 start_time;
+	bool start_boosted;
+};
+
+void vcpu_boost_timing_enter(struct kvm_vcpu *vcpu, struct vbta *vbta)
+{
+	vbta->start_time = ktime_get();
+	vbta->start_boosted = kvm_arch_vcpu_boosted(&vcpu->arch);
+}
+
+void vcpu_boost_timing_exit(struct kvm_vcpu *vcpu, struct vbta *vbta)
+{
+	ktime_t delta;
+
+	delta = ktime_to_ns(ktime_sub(ktime_get(), vbta->start_time));
+	if (vbta->start_boosted)
+		vcpu->stat.running_time_boosted += delta;
+	else
+		vcpu->stat.running_time_unboosted += delta;
+}
+
+static inline fastpath_t __kvm_x86_vcpu_run(struct kvm_vcpu *vcpu)
+{
+	fastpath_t exit_fastpath;
+	struct vbta vbta = { 0 };
+
+	vcpu_boost_timing_enter(vcpu, &vbta);
+	exit_fastpath = static_call(kvm_x86_vcpu_run)(vcpu);
+	vcpu_boost_timing_exit(vcpu, &vbta);
+
+	return exit_fastpath;
+}
+
+#else
+static inline fastpath_t __kvm_x86_vcpu_run(struct kvm_vcpu *vcpu)
+{
+	return static_call(kvm_x86_vcpu_run)(vcpu);
+}
 #endif
 
 /*
@@ -11095,7 +11138,7 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 		WARN_ON_ONCE((kvm_vcpu_apicv_activated(vcpu) != kvm_vcpu_apicv_active(vcpu)) &&
 			     (kvm_get_apic_mode(vcpu) != LAPIC_MODE_DISABLED));
 
-		exit_fastpath = static_call(kvm_x86_vcpu_run)(vcpu);
+		exit_fastpath = __kvm_x86_vcpu_run(vcpu);
 		if (likely(exit_fastpath != EXIT_FASTPATH_REENTER_GUEST))
 			break;
 
