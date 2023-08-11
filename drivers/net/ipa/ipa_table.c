@@ -273,15 +273,27 @@ static int ipa_filter_reset(struct ipa *ipa, bool modem)
 	if (ret)
 		return ret;
 
+<<<<<<< HEAD   (52bfe2 Merge "CHROMIUM: Merge 'v6.1.44' into chromeos-6.1" into chr)
 	ret = ipa_filter_reset_table(ipa, false, true, modem);
 	if (ret || !ipa_table_hash_support(ipa))
 		return ret;
 
 	ret = ipa_filter_reset_table(ipa, true, false, modem);
+=======
+	ret = ipa_filter_reset_table(ipa, IPA_MEM_V6_FILTER, modem);
+	if (ret || !ipa_table_hash_support(ipa))
+		return ret;
+
+	ret = ipa_filter_reset_table(ipa, IPA_MEM_V4_FILTER_HASHED, modem);
+>>>>>>> BRANCH (1321ab Linux 6.1.45)
 	if (ret)
 		return ret;
 
+<<<<<<< HEAD   (52bfe2 Merge "CHROMIUM: Merge 'v6.1.44' into chromeos-6.1" into chr)
 	return ipa_filter_reset_table(ipa, true, true, modem);
+=======
+	return ipa_filter_reset_table(ipa, IPA_MEM_V6_FILTER_HASHED, modem);
+>>>>>>> BRANCH (1321ab Linux 6.1.45)
 }
 
 /* The AP routes and modem routes are each contiguous within the
@@ -291,7 +303,10 @@ static int ipa_filter_reset(struct ipa *ipa, bool modem)
 static int ipa_route_reset(struct ipa *ipa, bool modem)
 {
 	bool hash_support = ipa_table_hash_support(ipa);
+<<<<<<< HEAD   (52bfe2 Merge "CHROMIUM: Merge 'v6.1.44' into chromeos-6.1" into chr)
 	u32 modem_route_count = ipa->modem_route_count;
+=======
+>>>>>>> BRANCH (1321ab Linux 6.1.45)
 	struct gsi_trans *trans;
 	u16 first;
 	u16 count;
@@ -312,12 +327,23 @@ static int ipa_route_reset(struct ipa *ipa, bool modem)
 		count = ipa->route_count - modem_route_count;
 	}
 
+<<<<<<< HEAD   (52bfe2 Merge "CHROMIUM: Merge 'v6.1.44' into chromeos-6.1" into chr)
 	ipa_table_reset_add(trans, false, false, false, first, count);
 	ipa_table_reset_add(trans, false, false, true, first, count);
 
 	if (hash_support) {
 		ipa_table_reset_add(trans, false, true, false, first, count);
 		ipa_table_reset_add(trans, false, true, true, first, count);
+=======
+	ipa_table_reset_add(trans, false, first, count, IPA_MEM_V4_ROUTE);
+	ipa_table_reset_add(trans, false, first, count, IPA_MEM_V6_ROUTE);
+
+	if (hash_support) {
+		ipa_table_reset_add(trans, false, first, count,
+				    IPA_MEM_V4_ROUTE_HASHED);
+		ipa_table_reset_add(trans, false, first, count,
+				    IPA_MEM_V6_ROUTE_HASHED);
+>>>>>>> BRANCH (1321ab Linux 6.1.45)
 	}
 
 	gsi_trans_commit_wait(trans);
