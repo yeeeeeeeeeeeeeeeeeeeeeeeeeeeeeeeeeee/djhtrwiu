@@ -206,7 +206,11 @@ u64 hw_nmi_get_sample_period(int watchdog_thresh);
 #endif
 
 #if defined(CONFIG_HARDLOCKUP_CHECK_TIMESTAMP) && \
+<<<<<<< HEAD   (e636f3 CHROMIUM: Merge 'v4.19.290' into chromeos-4.19)
     defined(CONFIG_HARDLOCKUP_DETECTOR_CORE)
+=======
+    defined(CONFIG_HARDLOCKUP_DETECTOR_PERF)
+>>>>>>> BRANCH (fbbeed Linux 4.19.291)
 void watchdog_update_hrtimer_threshold(u64 period);
 #else
 static inline void watchdog_update_hrtimer_threshold(u64 period) { }
