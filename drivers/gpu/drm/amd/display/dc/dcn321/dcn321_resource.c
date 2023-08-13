@@ -1622,8 +1622,11 @@ static struct resource_funcs dcn321_res_pool_funcs = {
 	.add_phantom_pipes = dcn32_add_phantom_pipes,
 	.remove_phantom_pipes = dcn32_remove_phantom_pipes,
 	.retain_phantom_pipes = dcn32_retain_phantom_pipes,
+<<<<<<< HEAD   (6689b5 CHROMIUM: config: Enable PS2 trackpoint)
 	.save_mall_state = dcn32_save_mall_state,
 	.restore_mall_state = dcn32_restore_mall_state,
+=======
+>>>>>>> BRANCH (dbb92b Linux 6.1.46-rc1)
 };
 
 static uint32_t read_pipe_fuses(struct dc_context *ctx)

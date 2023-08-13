@@ -240,7 +240,11 @@ struct resource_funcs {
 			unsigned int pipe_cnt,
             unsigned int index);
 
+<<<<<<< HEAD   (6689b5 CHROMIUM: config: Enable PS2 trackpoint)
 	bool (*remove_phantom_pipes)(struct dc *dc, struct dc_state *context, bool fast_update);
+=======
+	bool (*remove_phantom_pipes)(struct dc *dc, struct dc_state *context);
+>>>>>>> BRANCH (dbb92b Linux 6.1.46-rc1)
 	void (*retain_phantom_pipes)(struct dc *dc, struct dc_state *context);
 	void (*get_panel_config_defaults)(struct dc_panel_config *panel_config);
 	void (*save_mall_state)(struct dc *dc, struct dc_state *context, struct mall_temp_config *temp_config);
