@@ -16,6 +16,23 @@
       "message": "unrelated cq failure.",
       "revId": "fb5a949e1bda2c808e6ab4e5d5ebac461056bde3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7383618b_f4821463",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-08-15T14:13:10Z",
+      "side": 1,
+      "message": "I plan to apply this patch if CQ+1 passes unless there are objections.",
+      "revId": "fb5a949e1bda2c808e6ab4e5d5ebac461056bde3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
