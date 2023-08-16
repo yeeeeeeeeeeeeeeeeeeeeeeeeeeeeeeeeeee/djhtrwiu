@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e44bdd_2163efb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2023-08-16T14:59:16Z",
+      "side": 1,
+      "message": "At this stage this should be consider a upstream debt.\nThis is a very old patch that need some care in upstream.",
+      "revId": "cff7bbc7952e5a9425df5e045d9dbbf90dc37a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
