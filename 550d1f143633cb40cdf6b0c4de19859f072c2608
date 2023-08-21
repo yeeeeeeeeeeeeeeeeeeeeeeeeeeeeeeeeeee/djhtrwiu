@@ -16,6 +16,23 @@
       "message": "I am a bit confused. This is already in chromeos-6.1. When I try to download and apply it, git tells me that it was already applied.",
       "revId": "550d1f143633cb40cdf6b0c4de19859f072c2608",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93560e02_d85c0d04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2023-08-21T20:55:24Z",
+      "side": 1,
+      "message": "Looks like this fix already came in as a part of the stable merge in https://crrev.com/c/4776836. I hadn\u0027t synced to that change locally yet. I expect the CQ dry run would have failed.",
+      "revId": "550d1f143633cb40cdf6b0c4de19859f072c2608",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
