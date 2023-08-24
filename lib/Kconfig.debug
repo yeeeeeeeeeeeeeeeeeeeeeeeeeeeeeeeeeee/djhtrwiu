@@ -188,7 +188,48 @@ config DYNAMIC_DEBUG_CORE
 	  the case of embedded system where the kernel image size is
 	  sensitive for people.
 
+config DYNAMIC_DEBUG_DST
+	bool "Enable selection of dynamic debug logs destination"
+	depends on DYNAMIC_DEBUG_CORE
+	help
+	  Enable selection of dynamic debug logs destination. When enabled
+	  it allows to configure destination of each callsite individually.
+          The option adds a framework (struct ddebug_dst_ops) which provides
+          flexible means to add new destination and on top of the framework
+	  it adds trace instance destination. By default destination of debug
+	  logs is syslog. Syslog can be set explicitly by using dst keyword
+	  or is set by default when dst keyword is omitted, for example:
+
+		localhost ~ # echo -n "module usbcore dst syslog =p" >
+						<debugfs>/dynamic_debug/control
+	  or
+		localhost ~ # echo -n "module usbcore =p" >
+						<debugfs>/dynamic_debug/control
+
+	  To enable a trace instance as a destination of debug logs a user can
+	  for example issue the command:
+
+		localhost ~ # echo -n "module usbcore dst trace:usb =p" >
+                                                <debugfs>/dynamic_debug/control
+
+	  The command will write debug logs to the trace "usb" instance and
+	  the captured logs can be read later with the command:
+
+	        localhost ~ # cat <debugfs>/tracing/instances/usb/trace
+
+	  When trace instance name is omitted the debug logs will be written to
+	  ddebug_default instance:
+
+		localhost ~ # cat <debugfs>/tracing/instances/ddebug_default/trace
+
+	  The option adds destination information in the dynamic debug control:
+
+		localhost ~ # cat  <debugfs>/dynamic_debug/control
+
+	  The option increases each callsite size by the size of two pointers.
+
 config SYMBOLIC_ERRNAME
+
 	bool "Support symbolic error names in printf"
 	default y if PRINTK
 	help

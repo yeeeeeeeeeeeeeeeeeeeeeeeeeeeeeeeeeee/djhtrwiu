@@ -38,6 +38,28 @@ struct _ddebug {
 #define _DPRINTK_FLAGS_INCL_LINENO	(1<<3)
 #define _DPRINTK_FLAGS_INCL_TID		(1<<4)
 
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	/*
+	 * The 5th and 6th bits of the flags are used to determine
+	 * destination of debug logs, currently supported destinations
+	 * are defined in ddebug_dst_type enumeration
+	 */
+#define _DPRINTK_FLAGS_DST_SHIFT	5
+#define _DPRINTK_FLAGS_DST_MASK		(3<<_DPRINTK_FLAGS_DST_SHIFT)
+
+	/*
+	 * The 7th bit is used to indicate which of two pointers
+	 * struct ddebug_dst *dst[DDEBUG_DST_PTRS_NUM];
+	 * is the current destination pointer holding valid
+	 * destination descritpion:
+	 * current_ptr_index = flags & _DPRINTK_FLAGS_DST_PTR_CUR;
+	 * next_ptr_index = ((flags & _DPRINTK_FLAGS_DST_PTR_CUR) + 1) mod 2;
+	 */
+#define _DPRINTK_FLAGS_DST_PTR_SHIFT    7
+#define _DPRINTK_FLAGS_DST_PTR_CUR	(1<<_DPRINTK_FLAGS_DST_PTR_SHIFT)
+
+#endif
+
 #define _DPRINTK_FLAGS_INCL_ANY		\
 	(_DPRINTK_FLAGS_INCL_MODNAME | _DPRINTK_FLAGS_INCL_FUNCNAME |\
 	 _DPRINTK_FLAGS_INCL_LINENO  | _DPRINTK_FLAGS_INCL_TID)
@@ -48,11 +70,28 @@ struct _ddebug {
 #define _DPRINTK_FLAGS_DEFAULT 0
 #endif
 	unsigned int flags:8;
+
 #ifdef CONFIG_JUMP_LABEL
 	union {
 		struct static_key_true dd_key_true;
 		struct static_key_false dd_key_false;
 	} key;
+#endif
+
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	/*
+	 * There are two pointers which describe destination to which
+	 * debug logs will be written, the current one is the one pointed
+	 * by the _DPRINTK_FLAGS_DST_PTR_CUR flag and it is the pointer
+	 * used for current logging, the next one is the one pointed
+	 * by (_DPRINTK_FLAGS_DST_PTR_CUR + 1) modulo 2 and it is used
+	 * to prepare new/updated description of destination, when
+	 * new/updated destination is pending then the next pointer
+	 * will become the current one and the current pointer will
+	 * become the next one, it is similar to poing and pong buffer
+	 */
+#define DDEBUG_DST_PTRS_NUM	2
+	struct ddebug_dst *dst[DDEBUG_DST_PTRS_NUM];
 #endif
 } __attribute__((aligned(8)));
 
@@ -158,6 +197,7 @@ extern __printf(3, 4)
 void __dynamic_ibdev_dbg(struct _ddebug *descriptor,
 			 const struct ib_device *ibdev,
 			 const char *fmt, ...);
+
 
 #define DEFINE_DYNAMIC_DEBUG_METADATA_CLS(name, cls, fmt)	\
 	static struct _ddebug  __aligned(8)			\

@@ -44,6 +44,36 @@ extern struct _ddebug __stop___dyndbg[];
 extern struct ddebug_class_map __start___dyndbg_classes[];
 extern struct ddebug_class_map __stop___dyndbg_classes[];
 
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+#include <linux/trace.h>
+
+enum ddebug_dst_type {
+	DDEBUG_DST_SYSLOG,	/* destination syslog */
+	DDEBUG_DST_TRACE,	/* destination trace instance */
+	/* DDEBUG_DST_NOT_USED_1 */
+	/* DDEBUG_DST_NOT_USED_2 */
+	DDEBUG_DST_MAX,
+};
+
+/*
+ * The structure holds information related to debug logs output
+ * destination other than syslog. Currently only trace instance
+ * is supported.
+ */
+struct ddebug_dst {
+	unsigned int use_count;
+	enum ddebug_dst_type type;
+	struct ddebug_dst_ops *ops;
+	union {
+		struct {
+			const char *instance;
+			struct trace_array *arr;
+		} trace;
+	};
+};
+
+#endif
+
 struct ddebug_table {
 	struct list_head link, maps;
 	const char *mod_name;
@@ -58,6 +88,7 @@ struct ddebug_query {
 	const char *format;
 	const char *class_string;
 	unsigned int first_lineno, last_lineno;
+	struct ddebug_dst *dst;
 };
 
 struct ddebug_iter {
@@ -126,8 +157,405 @@ do {								\
 #define v3pr_info(fmt, ...)	vnpr_info(3, fmt, ##__VA_ARGS__)
 #define v4pr_info(fmt, ...)	vnpr_info(4, fmt, ##__VA_ARGS__)
 
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+
+enum ddebug_ptr_type {
+	DDEBUG_DST_PTR_CUR,
+	DDEBUG_DST_PTR_NEXT,
+};
+
+static void set_dst_type(unsigned int *newflags,
+			 enum ddebug_dst_type type)
+{
+	*newflags &= ~_DPRINTK_FLAGS_DST_MASK;
+	*newflags |= (type << _DPRINTK_FLAGS_DST_SHIFT);
+}
+
+static inline struct ddebug_dst *get_dst_ptr(const struct _ddebug *dp,
+					     enum ddebug_ptr_type type)
+{
+	int idx = (dp->flags & _DPRINTK_FLAGS_DST_PTR_CUR) >>
+		   _DPRINTK_FLAGS_DST_PTR_SHIFT;
+
+	if (type == DDEBUG_DST_PTR_NEXT)
+		idx = (idx + 1) & 0x1;
+
+	return dp->dst[idx];
+}
+
+static inline struct ddebug_dst *get_dst_ptr_cur(const struct _ddebug *dp)
+{
+	return get_dst_ptr(dp, DDEBUG_DST_PTR_CUR);
+}
+
+static inline struct ddebug_dst *get_dst_ptr_next(const struct _ddebug *dp)
+{
+	return get_dst_ptr(dp, DDEBUG_DST_PTR_NEXT);
+}
+
+static void set_dst_ptr(struct _ddebug *dp, struct ddebug_dst *dst,
+			enum ddebug_ptr_type type)
+{
+	int idx = (dp->flags & _DPRINTK_FLAGS_DST_PTR_CUR) >>
+		   _DPRINTK_FLAGS_DST_PTR_SHIFT;
+
+	if (type == DDEBUG_DST_PTR_NEXT)
+		idx = (idx + 1) & 0x1;
+
+	dp->dst[idx] = dst;
+}
+
+static void switch_dst_ptr_next_to_cur(unsigned int *newflags,
+				       struct _ddebug *dp)
+{
+	if (dp->flags & _DPRINTK_FLAGS_DST_PTR_CUR)
+		*newflags &= ~_DPRINTK_FLAGS_DST_PTR_CUR;
+	else
+		*newflags |= _DPRINTK_FLAGS_DST_PTR_CUR;
+}
+
+#define DST_SYSLOG_STR	"syslog"
+#define DST_TRACE_STR	"trace"
+#define DST_INVALID_STR	"invalid"
+#define DST_DST_STR	"destination"
+
+struct dstbuf {
+#define DST_DESC_MAX_SIZE 32
+	char buf[DST_DESC_MAX_SIZE];
+};
+
+static char *describe_dst_type(const enum ddebug_dst_type type)
+{
+	switch (type) {
+	case DDEBUG_DST_SYSLOG:
+		return DST_SYSLOG_STR;
+	case DDEBUG_DST_TRACE:
+		return DST_TRACE_STR;
+	default:
+		return DST_INVALID_STR;
+	}
+}
+
+static char *ddebug_describe_dst(const struct ddebug_dst *dst,
+				 struct dstbuf *dstb)
+{
+	if (!dst)
+		return DST_SYSLOG_STR;
+
+	switch (dst->type) {
+	case DDEBUG_DST_SYSLOG:
+		return DST_SYSLOG_STR;
+	case DDEBUG_DST_TRACE:
+		snprintf(dstb->buf, DST_DESC_MAX_SIZE, "%s:%s",
+			 DST_TRACE_STR, dst->trace.instance);
+		break;
+	default:
+		return DST_INVALID_STR;
+	}
+
+	return dstb->buf;
+}
+
+/*
+ * struct ddebug_dst_ops - dynamic debug logs destination operations
+ *
+ * @parse_and_init - parses and initializes destination
+ * @has_changed - checks whether destination has changed for a callsite
+ * @apply_change - applies desitination change to callsite
+ * @print - prints message for a callsite
+ * @dev_print - prints device message for a callsite
+ * @free - frees memory associated with a destination
+ */
+struct ddebug_dst_ops {
+	int (*parse_and_init)(struct ddebug_query *query, const char *arg);
+	bool (*has_changed)(const struct ddebug_query *query,
+			    const struct _ddebug *dp);
+	void (*apply_change)(const struct ddebug_query *query,
+			     struct _ddebug *dp);
+	void (*print)(const struct ddebug_dst *dst, const char *fmt, ...);
+	void (*dev_print)(const struct ddebug_dst *dst,
+			  const struct device *dev, const char *fmt, ...);
+	void (*free)(struct ddebug_dst *dst);
+};
+
+static int trace_dst_parse_and_init(struct ddebug_query *query,
+				    const char *arg)
+{
+	char *instance = strchr(arg, ':');
+	struct trace_array *arr;
+	int ret = -EINVAL;
+
+	if (instance)
+		*instance++ = '\0';
+	else
+		instance = "ddebug_default";
+
+	arr = trace_array_get_by_name(instance);
+	if (!arr)
+		goto err;
+
+	ret = trace_array_init_printk(arr);
+	if (ret)
+		goto err_trace;
+
+	query->dst->trace.instance = kstrdup(instance, GFP_KERNEL);
+	if (!query->dst->trace.instance)
+		goto err_trace;
+
+	query->dst->trace.arr = arr;
+
+	v2pr_info("parsed trace dst: instance name=%s, arrray=%p\n",
+		  query->dst->trace.instance, arr);
+	return 0;
+err_trace:
+	trace_array_put(arr);
+	trace_array_destroy(arr);
+err:
+	return ret;
+}
+
+bool trace_dst_has_changed(const struct ddebug_query *query,
+			   const struct _ddebug *dp)
+{
+	struct ddebug_dst *cur = get_dst_ptr_cur(dp);
+
+	if (!cur)
+		return true;
+	else
+		return query->dst->trace.arr != cur->trace.arr;
+}
+
+__printf(2, 3)
+static void syslog_dst_print(const struct ddebug_dst *dst, const char *fmt, ...)
+{
+	va_list args;
+	struct va_format vaf;
+
+	va_start(args, fmt);
+	vaf.fmt = fmt;
+	vaf.va = &args;
+
+	/*
+	 * Define is to remove checkpatch warning WARNING: Prefer [subsystem eg:
+	 * netdev]_dbg([subsystem]dev, ... then dev_dbg(dev, ... then
+	 * pr_debug(...  to printk(KERN_DEBUG ...
+	 */
+#define KLOG printk
+	KLOG(KERN_DEBUG "%pV", &vaf);
+
+	va_end(args);
+}
+
+__printf(2, 3)
+static void trace_dst_print(const struct ddebug_dst *dst, const char *fmt, ...)
+{
+	va_list args;
+	struct va_format vaf;
+
+	va_start(args, fmt);
+	vaf.fmt = fmt;
+	vaf.va = &args;
+
+	trace_array_printk(dst->trace.arr, _THIS_IP_, "%pV", &vaf);
+
+	va_end(args);
+}
+
+__printf(3, 4)
+static void syslog_dst_dev_print(const struct ddebug_dst *dst,
+		const struct device *dev, const char *fmt, ...)
+{
+	va_list args;
+	struct va_format vaf;
+
+	va_start(args, fmt);
+	vaf.fmt = fmt;
+	vaf.va = &args;
+
+	dev_printk_emit(LOGLEVEL_DEBUG, dev, "%pV", &vaf);
+
+	va_end(args);
+}
+
+__printf(3, 4)
+static void trace_dst_dev_print(const struct ddebug_dst *dst,
+		const struct device *dev, const char *fmt, ...)
+{
+	va_list args;
+	struct va_format vaf;
+
+	va_start(args, fmt);
+	vaf.fmt = fmt;
+	vaf.va = &args;
+
+	trace_array_printk(dst->trace.arr, _THIS_IP_, "%pV", &vaf);
+	va_end(args);
+}
+
+static void trace_dst_free(struct ddebug_dst *dst)
+{
+	WARN_ON(!dst);
+
+	v2pr_info("freed dst: type=trace, instance=%s\n", dst->trace.instance);
+
+	kfree(dst->trace.instance);
+	dst->trace.instance = NULL;
+
+	trace_array_put(dst->trace.arr);
+	/*
+	 * do not explicitly destroy trace instance because
+	 * it will be removed from sysfs together with
+	 * captured debug logs, let a user to delete
+	 * it manually later at convenient moment
+	 *
+	 * trace_array_destroy(arr);
+	 */
+	dst->trace.arr = NULL;
+
+	kfree(dst);
+}
+
+static struct ddebug_dst_ops dst_ops[] = {
+	// syslog destination ops
+	{
+		.parse_and_init = NULL,
+		.has_changed = NULL,
+		.apply_change = NULL,
+		.print = syslog_dst_print,
+		.dev_print = syslog_dst_dev_print,
+		.free = NULL,
+	},
+	// trace destination ops
+	{
+		.parse_and_init = trace_dst_parse_and_init,
+		.has_changed = trace_dst_has_changed,
+		.apply_change = NULL,
+		.print = trace_dst_print,
+		.dev_print = trace_dst_dev_print,
+		.free = trace_dst_free,
+	},
+};
+
+static int dst_parse_and_init(struct ddebug_query *query, const char *arg)
+{
+	int ret = -EINVAL;
+
+	if (!arg)
+		goto err;
+
+	if (query->dst)
+		goto err;
+
+	query->dst = kzalloc(sizeof(struct ddebug_dst), GFP_KERNEL);
+	if (!query->dst) {
+		ret = -ENOMEM;
+		goto err;
+	}
+
+	if (!strcmp(arg, "syslog")) {
+		query->dst->type = DDEBUG_DST_SYSLOG;
+		query->dst->ops = &dst_ops[DDEBUG_DST_SYSLOG];
+	} else if (!strcmp(arg, "trace") ||
+		   !strncmp(arg, "trace:", 6)) {
+		query->dst->type = DDEBUG_DST_TRACE;
+		query->dst->ops = &dst_ops[DDEBUG_DST_TRACE];
+	} else
+		goto err_mem;
+
+	if (query->dst->ops->parse_and_init) {
+		ret = query->dst->ops->parse_and_init(query, arg);
+		if (ret)
+			goto err_mem;
+	}
+
+	v2pr_info("parsed dst: type=%s\n", describe_dst_type(query->dst->type));
+	return 0;
+err_mem:
+	kfree(query->dst);
+err:
+	return ret;
+}
+
+static void dst_apply_change(const struct ddebug_query *query,
+		struct _ddebug *dp, unsigned int *newflags)
+{
+	/*
+	 * if next pointer is not null it means we might have
+	 * not released memory pointed by the next pointer
+	 */
+	WARN_ON(get_dst_ptr_next(dp));
+
+	if (query->dst->ops->apply_change)
+		query->dst->ops->apply_change(query, dp);
+
+	/* set next pointer to the new destination */
+	set_dst_ptr(dp, query->dst, DDEBUG_DST_PTR_NEXT);
+
+	/*
+	 * update newflags to switch using next destination pointer
+	 * as the current destination pointer, the switch to next
+	 * destination pointer will commence after dp->flags are
+	 * updated with newflags value in ddebug_change() function
+	 */
+	switch_dst_ptr_next_to_cur(newflags, dp);
+
+	/* increase use count */
+	query->dst->use_count++;
+}
+
+static void dst_try_free_next(struct _ddebug *dp)
+{
+	struct ddebug_dst *dst = get_dst_ptr_next(dp);
+
+	if (!dst)
+		return;
+
+	/* decrease use count */
+	dst->use_count--;
+
+	if (!dst->use_count) {
+		/*
+		 * no other callsite uses this destination then we
+		 * can free any memory associated with it
+		 */
+		dst->ops->free(dst);
+
+		/* set next destination pointer value to NULL */
+		set_dst_ptr(dp, NULL, DDEBUG_DST_PTR_NEXT);
+	}
+}
+
+#else
+
+struct ddebug_dst {
+};
+
+struct dstbuf {
+};
+
+static char *ddebug_describe_dst(const struct ddebug_dst *dst,
+				 struct dstbuf *dstb)
+{
+	return "";
+}
+
+static struct ddebug_dst *get_dst_ptr_cur(const struct _ddebug *dp)
+{
+	return NULL;
+}
+
+static struct ddebug_dst *get_dst_ptr_next(const struct _ddebug *dp)
+{
+	return NULL;
+}
+
+#define DST_DST_STR	""
+
+#endif
+
 static void vpr_info_dq(const struct ddebug_query *query, const char *msg)
 {
+	struct dstbuf dstb;
 	/* trim any trailing newlines */
 	int fmtlen = 0;
 
@@ -137,13 +565,14 @@ static void vpr_info_dq(const struct ddebug_query *query, const char *msg)
 			fmtlen--;
 	}
 
-	v3pr_info("%s: func=\"%s\" file=\"%s\" module=\"%s\" format=\"%.*s\" lineno=%u-%u class=%s\n",
+	v3pr_info("%s: func=\"%s\" file=\"%s\" module=\"%s\" format=\"%.*s\" lineno=%u-%u class=%s %s=%s\n",
 		  msg,
 		  query->function ?: "",
 		  query->filename ?: "",
 		  query->module ?: "",
 		  fmtlen, query->format ?: "",
-		  query->first_lineno, query->last_lineno, query->class_string);
+		  query->first_lineno, query->last_lineno, query->class_string,
+		  DST_DST_STR, ddebug_describe_dst(query->dst, &dstb));
 }
 
 static struct ddebug_class_map *ddebug_find_valid_class(struct ddebug_table const *dt,
@@ -178,8 +607,12 @@ static int ddebug_change(const struct ddebug_query *query,
 	unsigned int newflags;
 	unsigned int nfound = 0;
 	struct flagsbuf fbuf, nbuf;
+	struct dstbuf dstbc, dstbn;
 	struct ddebug_class_map *map = NULL;
 	int __outvar valid_class;
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	struct ddebug_dst_ops *dst_ops = query->dst->ops;
+#endif
 
 	/* search for matching ddebugs */
 	mutex_lock(&ddebug_lock);
@@ -243,8 +676,24 @@ static int ddebug_change(const struct ddebug_query *query,
 			nfound++;
 
 			newflags = (dp->flags & modifiers->mask) | modifiers->flags;
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+			/* set destination type in newflags */
+			set_dst_type(&newflags, query->dst->type);
+			if (newflags == dp->flags &&
+			    (!dst_ops->has_changed ||
+			     !dst_ops->has_changed(query, dp)))
+				/* nothing changed */
+				continue;
+
+			if (dst_ops->has_changed &&
+			    dst_ops->has_changed(query, dp))
+				/* destination changed */
+				dst_apply_change(query, dp, &newflags);
+#else
 			if (newflags == dp->flags)
 				continue;
+#endif
+
 #ifdef CONFIG_JUMP_LABEL
 			if (dp->flags & _DPRINTK_FLAGS_PRINT) {
 				if (!(newflags & _DPRINTK_FLAGS_PRINT))
@@ -253,14 +702,35 @@ static int ddebug_change(const struct ddebug_query *query,
 				static_branch_enable(&dp->key.dd_key_true);
 			}
 #endif
-			v4pr_info("changed %s:%d [%s]%s %s => %s\n",
-				  trim_prefix(dp->filename), dp->lineno,
+
+			v4pr_info("changed %s:%d [%s]%s %s %s => %s %s\n",
+			trim_prefix(dp->filename), dp->lineno,
 				  dt->mod_name, dp->function,
 				  ddebug_describe_flags(dp->flags, &fbuf),
-				  ddebug_describe_flags(newflags, &nbuf));
+				  ddebug_describe_dst(get_dst_ptr_cur(dp),
+						      &dstbc),
+				  ddebug_describe_flags(newflags, &nbuf),
+				  ddebug_describe_dst(get_dst_ptr_next(dp),
+						      &dstbn));
 			dp->flags = newflags;
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+			/*
+			 * if destination changed then after newflags were
+			 * written to dp->flags above, the next destination
+			 * pointer will become current destination pointer
+			 * and current destination pointer will become next
+			 * destination pointer
+			 */
+
+			/*
+			 * try to free next destination description, it will
+			 * be possible if it is not used by any callsite anymore
+			 */
+			dst_try_free_next(dp);
+#endif
 		}
 	}
+
 	mutex_unlock(&ddebug_lock);
 
 	if (!nfound && verbose)
@@ -456,6 +926,12 @@ static int ddebug_parse_query(char *words[], int nwords,
 				return -EINVAL;
 		} else if (!strcmp(keyword, "class")) {
 			rc = check_set(&query->class_string, arg, "class");
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+		} else if (!strcmp(keyword, "dst")) {
+			rc = dst_parse_and_init(query, arg);
+			if (rc)
+				return rc;
+#endif
 		} else {
 			pr_err("unknown keyword \"%s\"\n", keyword);
 			return -EINVAL;
@@ -463,6 +939,16 @@ static int ddebug_parse_query(char *words[], int nwords,
 		if (rc)
 			return rc;
 	}
+
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	/* if destination was not explicitly set then set it to syslog */
+	if (!query->dst) {
+		rc = dst_parse_and_init(query, "syslog");
+		if (rc)
+			return rc;
+	}
+#endif
+
 	if (!query->module && modname)
 		/*
 		 * support $modname.dyndbg=<multiple queries>, when
@@ -551,10 +1037,19 @@ static int ddebug_exec_query(char *query_string, const char *modname)
 		pr_err("query parse failed\n");
 		return -EINVAL;
 	}
+
 	/* actually go and implement the change */
 	nfound = ddebug_change(&query, &modifiers);
 	vpr_info_dq(&query, nfound ? "applied" : "no-match");
 
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	/* free destination if it was not applied to any of the callsites */
+	if (!query.dst->use_count) {
+		query.dst->ops->free(query.dst);
+		query.dst = NULL;
+		v2pr_info("freed dst: didn't match any of the callsites\n");
+	}
+#endif
 	return nfound;
 }
 
@@ -856,10 +1351,12 @@ static inline char *dynamic_emit_prefix(struct _ddebug *desc, char *buf)
 
 void __dynamic_pr_debug(struct _ddebug *descriptor, const char *fmt, ...)
 {
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	struct ddebug_dst *dst;
+#endif
 	va_list args;
 	struct va_format vaf;
 	char buf[PREFIX_SIZE] = "";
-
 	BUG_ON(!descriptor);
 	BUG_ON(!fmt);
 
@@ -868,8 +1365,14 @@ void __dynamic_pr_debug(struct _ddebug *descriptor, const char *fmt, ...)
 	vaf.fmt = fmt;
 	vaf.va = &args;
 
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	dst = get_dst_ptr_cur(descriptor);
+	WARN_ON(!dst);
+	dst->ops->print(dst, "%s%pV", dynamic_emit_prefix(descriptor, buf),
+			&vaf);
+#else
 	printk(KERN_DEBUG "%s%pV", dynamic_emit_prefix(descriptor, buf), &vaf);
-
+#endif
 	va_end(args);
 }
 EXPORT_SYMBOL(__dynamic_pr_debug);
@@ -877,6 +1380,9 @@ EXPORT_SYMBOL(__dynamic_pr_debug);
 void __dynamic_dev_dbg(struct _ddebug *descriptor,
 		      const struct device *dev, const char *fmt, ...)
 {
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	struct ddebug_dst *dst;
+#endif
 	struct va_format vaf;
 	va_list args;
 
@@ -888,6 +1394,20 @@ void __dynamic_dev_dbg(struct _ddebug *descriptor,
 	vaf.fmt = fmt;
 	vaf.va = &args;
 
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	dst = get_dst_ptr_cur(descriptor);
+	WARN_ON(!dst);
+	if (!dev) {
+		dst->ops->print(dst, "(NULL device *): %pV", &vaf);
+	} else {
+		char buf[PREFIX_SIZE] = "";
+
+		dst->ops->dev_print(dst, dev, "%s%s %s: %pV",
+				    dynamic_emit_prefix(descriptor, buf),
+				    dev_driver_string(dev), dev_name(dev),
+				    &vaf);
+	}
+#else
 	if (!dev) {
 		printk(KERN_DEBUG "(NULL device *): %pV", &vaf);
 	} else {
@@ -898,7 +1418,7 @@ void __dynamic_dev_dbg(struct _ddebug *descriptor,
 				dev_driver_string(dev), dev_name(dev),
 				&vaf);
 	}
-
+#endif
 	va_end(args);
 }
 EXPORT_SYMBOL(__dynamic_dev_dbg);
@@ -908,6 +1428,9 @@ EXPORT_SYMBOL(__dynamic_dev_dbg);
 void __dynamic_netdev_dbg(struct _ddebug *descriptor,
 			  const struct net_device *dev, const char *fmt, ...)
 {
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	struct ddebug_dst *dst;
+#endif
 	struct va_format vaf;
 	va_list args;
 
@@ -919,6 +1442,27 @@ void __dynamic_netdev_dbg(struct _ddebug *descriptor,
 	vaf.fmt = fmt;
 	vaf.va = &args;
 
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	dst = get_dst_ptr_cur(descriptor);
+	WARN_ON(!dst);
+
+	if (dev && dev->dev.parent) {
+		char buf[PREFIX_SIZE] = "";
+
+		dst->ops->dev_print(dst, dev->dev.parent,
+				    "%s%s %s %s%s: %pV",
+				    dynamic_emit_prefix(descriptor, buf),
+				    dev_driver_string(dev->dev.parent),
+				    dev_name(dev->dev.parent),
+				    netdev_name(dev), netdev_reg_state(dev),
+				    &vaf);
+	} else if (dev) {
+		dst->ops->print(dst, "%s%s: %pV", netdev_name(dev),
+				netdev_reg_state(dev), &vaf);
+	} else {
+		dst->ops->print(dst, "(NULL net_device *): %pV", &vaf);
+	}
+#else
 	if (dev && dev->dev.parent) {
 		char buf[PREFIX_SIZE] = "";
 
@@ -935,6 +1479,7 @@ void __dynamic_netdev_dbg(struct _ddebug *descriptor,
 	} else {
 		printk(KERN_DEBUG "(NULL net_device): %pV", &vaf);
 	}
+#endif
 
 	va_end(args);
 }
@@ -947,6 +1492,9 @@ EXPORT_SYMBOL(__dynamic_netdev_dbg);
 void __dynamic_ibdev_dbg(struct _ddebug *descriptor,
 			 const struct ib_device *ibdev, const char *fmt, ...)
 {
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	struct ddebug_dst *dst;
+#endif
 	struct va_format vaf;
 	va_list args;
 
@@ -955,6 +1503,26 @@ void __dynamic_ibdev_dbg(struct _ddebug *descriptor,
 	vaf.fmt = fmt;
 	vaf.va = &args;
 
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+	dst = get_dst_ptr_cur(descriptor);
+	WARN_ON(!dst);
+
+	if (ibdev && ibdev->dev.parent) {
+		char buf[PREFIX_SIZE] = "";
+
+		dst->ops->dev_print(dst, ibdev->dev.parent,
+				    "%s%s %s %s: %pV",
+				    dynamic_emit_prefix(descriptor, buf),
+				    dev_driver_string(ibdev->dev.parent),
+				    dev_name(ibdev->dev.parent),
+				    dev_name(&ibdev->dev),
+				    &vaf);
+	} else if (ibdev) {
+		dst->ops->print(dst, "%s: %pV", dev_name(&ibdev->dev), &vaf);
+	} else {
+		dst->ops->print(dst, "(NULL ib_device): %pV", &vaf);
+	}
+#else
 	if (ibdev && ibdev->dev.parent) {
 		char buf[PREFIX_SIZE] = "";
 
@@ -970,6 +1538,7 @@ void __dynamic_ibdev_dbg(struct _ddebug *descriptor,
 	} else {
 		printk(KERN_DEBUG "(NULL ib_device): %pV", &vaf);
 	}
+#endif
 
 	va_end(args);
 }
@@ -1127,11 +1696,16 @@ static int ddebug_proc_show(struct seq_file *m, void *p)
 	struct ddebug_iter *iter = m->private;
 	struct _ddebug *dp = p;
 	struct flagsbuf flags;
+	struct dstbuf dstb;
 	char const *class;
 
 	if (p == SEQ_START_TOKEN) {
-		seq_puts(m,
-			 "# filename:lineno [module]function flags format\n");
+		seq_puts(m, "# filename:lineno [module]function flags format");
+#if defined CONFIG_DYNAMIC_DEBUG_DST
+		seq_puts(m, " destination\n");
+#else
+		seq_puts(m, "\n");
+#endif
 		return 0;
 	}
 
@@ -1149,6 +1723,8 @@ static int ddebug_proc_show(struct seq_file *m, void *p)
 		else
 			seq_printf(m, " class unknown, _id:%d", dp->class_id);
 	}
+
+	seq_printf(m, " %s", ddebug_describe_dst(get_dst_ptr_cur(dp), &dstb));
 	seq_puts(m, "\n");
 
 	return 0;
@@ -1416,6 +1992,8 @@ static int __init dynamic_debug_init(void)
 			modname = iter->modname;
 			iter_mod_start = iter;
 		}
+
+
 	}
 	di.num_descs = mod_sites;
 	di.descs = iter_mod_start;
