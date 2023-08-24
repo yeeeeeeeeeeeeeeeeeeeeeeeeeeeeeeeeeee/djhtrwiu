@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b6bbe9_fa2cd84e",
+        "filename": "mm/zsmalloc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1334957
+      },
+      "writtenOn": "2023-08-24T13:16:26Z",
+      "side": 1,
+      "message": "Question: when the page is isolated should we be clearing zspage-\u003epool (or the equivalent zspage-\u003eclass)?",
+      "revId": "671e535ca01dcfbb3cec00dd2e97aae9f52ba139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
