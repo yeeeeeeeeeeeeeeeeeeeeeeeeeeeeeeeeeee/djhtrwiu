@@ -34,6 +34,24 @@
       "parentUuid": "e93f124b_489ac96a",
       "revId": "640d42ebdf109a177cd50f306e0132da4a355179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30575d1_ec102196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549507
+      },
+      "writtenOn": "2023-08-24T01:29:02Z",
+      "side": 1,
+      "message": "Thanks for the information. Since we have a similar patch for fixing errors when running IGT kms_addfb_basic test, and conflicts with this one, I pulled this patch to check if it can pass IGT test as well and it did. So I concatenate this patch to our IGT TOT https://crrev.com/c/4719688 as a record in case we miss it.",
+      "parentUuid": "51610f0b_ab02f7a4",
+      "revId": "640d42ebdf109a177cd50f306e0132da4a355179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
