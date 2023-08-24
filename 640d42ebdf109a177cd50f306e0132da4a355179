@@ -52,6 +52,24 @@
       "parentUuid": "51610f0b_ab02f7a4",
       "revId": "640d42ebdf109a177cd50f306e0132da4a355179",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa5f41c_3dceff13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-08-24T03:03:39Z",
+      "side": 1,
+      "message": "Got it. Anyway just a note that we won\u0027t proceed with this in neither upstream or downstream, but it\u0027s totally fine for testing purpose.",
+      "parentUuid": "f30575d1_ec102196",
+      "revId": "640d42ebdf109a177cd50f306e0132da4a355179",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
