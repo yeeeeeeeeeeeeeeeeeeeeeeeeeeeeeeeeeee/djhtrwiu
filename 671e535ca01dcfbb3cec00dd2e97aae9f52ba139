@@ -34,6 +34,24 @@
       "parentUuid": "11b6bbe9_fa2cd84e",
       "revId": "671e535ca01dcfbb3cec00dd2e97aae9f52ba139",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183d3800_374f1bee",
+        "filename": "mm/zsmalloc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1827,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-25T01:04:05Z",
+      "side": 1,
+      "message": "We also don\u0027t clear it in the upstream code. Once zspage is initialized zspage-\u003epool stays unchanged.",
+      "parentUuid": "1ba15516_ccdaa46d",
+      "revId": "671e535ca01dcfbb3cec00dd2e97aae9f52ba139",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
