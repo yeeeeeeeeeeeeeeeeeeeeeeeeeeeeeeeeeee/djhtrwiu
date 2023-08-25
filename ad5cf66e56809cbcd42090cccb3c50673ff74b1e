@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a756e46a_477e8b21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-25T08:59:34Z",
+      "side": 1,
+      "message": "```\nStep #8 - \"checkpatch\": #234: FILE: drivers/isp/isp-fence.c:166:\nStep #8 - \"checkpatch\":  }\nStep #8 - \"checkpatch\": +ALLOW_ERROR_INJECTION(isp_in_fence_register, NULL);\nStep #8 - \"checkpatch\": \nStep #8 - \"checkpatch\": CHECK:LINE_SPACING: Please use a blank line after function/struct/union/enum declarations\nStep #8 - \"checkpatch\": #357: FILE: drivers/isp/isp-fence.c:330:\nStep #8 - \"checkpatch\":  }\nStep #8 - \"checkpatch\": +ALLOW_ERROR_INJECTION(isp_out_fence_register, NULL);\n```\n\nIrrelevant",
+      "revId": "ad5cf66e56809cbcd42090cccb3c50673ff74b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
