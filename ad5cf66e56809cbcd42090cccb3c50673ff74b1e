@@ -69,6 +69,24 @@
       "parentUuid": "806e5a16_fea18fcf",
       "revId": "ad5cf66e56809cbcd42090cccb3c50673ff74b1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d24b1f_bec17035",
+        "filename": "drivers/isp/isp-pipeline.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-08-28T04:13:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "01b34f25_472c0f3b",
+      "revId": "ad5cf66e56809cbcd42090cccb3c50673ff74b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
