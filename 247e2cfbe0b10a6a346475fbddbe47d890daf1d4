@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc81c93b_f7779f71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-08-28T22:04:28Z",
+      "side": 1,
+      "message": "Is this a backport comment?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "247e2cfbe0b10a6a346475fbddbe47d890daf1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5f337c_7f918a49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-08-28T22:04:28Z",
+      "side": 1,
+      "message": "Why can\u0027t we pick 8d0cf150d299 (\"sound: make all \u0027class\u0027 structures const\") before?",
+      "revId": "247e2cfbe0b10a6a346475fbddbe47d890daf1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
