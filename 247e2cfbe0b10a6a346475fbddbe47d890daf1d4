@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61b96af0_68d9a280",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-08-28T22:45:21Z",
+      "side": 1,
+      "message": "Can you follow the normal method? i.e.\n\n```\nConflicts:\n   sound/core/init.c\n   \nWe don\u0027t have commit 8d0cf150d299 (\"sound: make all \u0027class\u0027 structures const\")\nand getting that commit entails picking a couple other commits, one of which is\ntree-wide and causes many more conflicts. Simply adjust the one line for the\nsound class being a pointer in chromeos-5.15 tree instead.\n```",
+      "parentUuid": "829bb7d5_689029c2",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "247e2cfbe0b10a6a346475fbddbe47d890daf1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb5f337c_7f918a49",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "I will check, I won\u0027t deny i got frustrated with the backport for rawmidi and didnt check to see if that was solvable as i found this issue after",
       "parentUuid": "cb5f337c_7f918a49",
+      "revId": "247e2cfbe0b10a6a346475fbddbe47d890daf1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8247cce4_8db037c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2023-08-28T22:45:21Z",
+      "side": 1,
+      "message": "It seems to require a couple other picks and one is basically tree-wide 😞",
+      "parentUuid": "288bb391_f59c601f",
       "revId": "247e2cfbe0b10a6a346475fbddbe47d890daf1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
