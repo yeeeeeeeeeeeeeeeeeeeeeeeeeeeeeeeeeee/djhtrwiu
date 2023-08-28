@@ -16,6 +16,24 @@
       "message": "The same comment as the first CL in this chain should be here as well.",
       "revId": "8cf34330d7a69dbf39b3c8029ab9179df20a8504",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18db0fec_6480c3d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-08-28T23:03:46Z",
+      "side": 1,
+      "message": "Thanks, I should have done it here, not sure why i missed it.",
+      "parentUuid": "17ac0521_3f08b429",
+      "revId": "8cf34330d7a69dbf39b3c8029ab9179df20a8504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
