@@ -140,6 +140,24 @@
       "message": "LGTM once commit text nit is fixed.",
       "revId": "247e2cfbe0b10a6a346475fbddbe47d890daf1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9683d744_70b641e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-08-28T22:57:19Z",
+      "side": 1,
+      "message": "It looks like there were changes to the class API before this was done and I rather not go down that rabbit hole.\n\nerror: passing \u0027typeof (sound_class) *\u0027 (aka \u0027const struct class *\u0027) to parameter of type \u0027struct class *\u0027 discards qualifiers",
+      "parentUuid": "288bb391_f59c601f",
+      "revId": "247e2cfbe0b10a6a346475fbddbe47d890daf1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
