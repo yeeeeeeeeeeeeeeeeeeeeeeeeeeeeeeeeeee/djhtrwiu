@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e859d548_fefa24da",
+        "filename": "drivers/platform/chrome/cros_ec_typec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-08-29T16:18:46Z",
+      "side": 1,
+      "message": "I think this comment of mine was not resolved, before the patch got applied (I think I forgot about it).\n\nI\u0027ll fix it up later...",
+      "range": {
+        "startLine": 480,
+        "startChar": 7,
+        "endLine": 480,
+        "endChar": 10
+      },
+      "revId": "63f039886f5797e02cccb0d1b207c48b0eeae5f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
