@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac5528b_a05b454b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-08-29T06:38:36Z",
+      "side": 1,
+      "message": "Just in case we have to roll back the kernel uprev, let\u0027s still land this on v4.19 kernel for M118.",
+      "revId": "80283f83cf24036a35fcc7b33bfb44f40766fea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
