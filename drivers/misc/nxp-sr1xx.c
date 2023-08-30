@@ -550,6 +550,9 @@ static int sr1xx_probe(struct spi_device *spi)
 	int ret;
 	struct sr1xx_dev *sr1xx_dev = NULL;
 	unsigned int irq_flags;
+	struct gpio_desc *gpiod_irq;
+	struct gpio_desc *gpiod_ce;
+	struct gpio_desc *gpiod_ri;
 
 	dev_info(&spi->dev, "%s chip select : %d , bus number = %d\n", __func__,
 		 spi->chip_select, spi->master->bus_num);
@@ -574,12 +577,33 @@ static int sr1xx_probe(struct spi_device *spi)
 	sr1xx_dev->sr1xx_device.name = "sr1xx";
 	sr1xx_dev->sr1xx_device.fops = &sr1xx_dev_fops;
 	sr1xx_dev->sr1xx_device.parent = &spi->dev;
-	sr1xx_dev->irq_gpio = desc_to_gpio(
-		devm_gpiod_get(&spi->dev, "nxp,sr1xx-irq", GPIOD_IN));
-	sr1xx_dev->ce_gpio = desc_to_gpio(
-		devm_gpiod_get(&spi->dev, "nxp,sr1xx-ce", GPIOD_OUT_LOW));
-	sr1xx_dev->spi_handshake_gpio = desc_to_gpio(
-		devm_gpiod_get(&spi->dev, "nxp,sr1xx-ri", GPIOD_OUT_LOW));
+
+	gpiod_irq = devm_gpiod_get(&spi->dev, "nxp,sr1xx-irq", GPIOD_IN);
+	if (IS_ERR(gpiod_irq)) {
+		dev_err(&spi->dev, "failed to do fetch irq gpio desc\n");
+		ret = gpiod_irq;
+		goto err_setup;
+	} else {
+		sr1xx_dev->irq_gpio = desc_to_gpio(gpiod_irq);
+	}
+
+	gpiod_ce = devm_gpiod_get(&spi->dev, "nxp,sr1xx-ce", GPIOD_OUT_LOW);
+	if (IS_ERR(gpiod_ce)) {
+		dev_err(&spi->dev, "failed to do fetch ce gpio desc\n");
+		ret = gpiod_ce;
+		goto err_setup;
+	} else {
+		sr1xx_dev->ce_gpio = desc_to_gpio(gpiod_ce);
+	}
+
+	gpiod_ri = devm_gpiod_get(&spi->dev, "nxp,sr1xx-ri", GPIOD_OUT_LOW);
+	if (IS_ERR(gpiod_ri)) {
+		dev_err(&spi->dev, "failed to do fetch ri gpio desc\n");
+		ret = gpiod_ri;
+		goto err_setup;
+	} else {
+		sr1xx_dev->spi_handshake_gpio = desc_to_gpio(gpiod_ri);
+	}
 
 	dev_set_drvdata(&spi->dev, sr1xx_dev);
 
