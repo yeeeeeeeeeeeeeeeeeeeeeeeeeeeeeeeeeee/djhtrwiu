@@ -16,6 +16,24 @@
       "message": "Hi Ajye, could you help to resolve the merge conflict ?",
       "revId": "4f97c9ee563d58817157b1ffb84e0ce34709e285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b4e841_d73e7458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363898
+      },
+      "writtenOn": "2023-08-30T09:05:51Z",
+      "side": 1,
+      "message": "NO, it does not have conflict after I re-patch again with latest repo sync.",
+      "parentUuid": "4a68be41_77dd95e2",
+      "revId": "4f97c9ee563d58817157b1ffb84e0ce34709e285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
