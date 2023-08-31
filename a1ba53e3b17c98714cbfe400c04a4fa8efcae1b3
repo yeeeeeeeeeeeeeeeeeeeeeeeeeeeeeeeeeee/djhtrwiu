@@ -34,6 +34,24 @@
       "parentUuid": "38f10356_9a632ac1",
       "revId": "a1ba53e3b17c98714cbfe400c04a4fa8efcae1b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1060a5_5a76f6db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1543263
+      },
+      "writtenOn": "2023-08-31T05:08:29Z",
+      "side": 1,
+      "message": "Actually, I\u0027m not sure what to do. Should we\n\n- Do nothing, because this CL is exactly the same as the patch in the stable tree. It shouldn\u0027t affect the 5.15.129 merge CL (https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4819507) and shouldn\u0027t cause any conflict in the future. \n\n\n- Revert this and then cherry-pick the patch from the stable tree\n\n\n- Revert this and fix 5.15.129 merge to pick up the change from the stable tree",
+      "parentUuid": "f61393e9_bdbdbe39",
+      "revId": "a1ba53e3b17c98714cbfe400c04a4fa8efcae1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
