@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a6313b9_10ebaa15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2023-08-31T14:47:00Z",
+      "side": 1,
+      "message": "It\u0027s an upstream patch that we don\u0027t have any testing for.  Logically, it\u0027s a NOP for anything that isn\u0027t identified by the kernel as 6GHz.  I\u0027ll happily run those tests, but I\u0027m confident they aren\u0027t exercising this path (if they were, they would\u0027ve failed on the change that introduced this problem).",
+      "parentUuid": "a138be8d_506b029d",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "2a8fe09976903042f01e584f7867abec47385662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6c9c7c21_6924f806",
