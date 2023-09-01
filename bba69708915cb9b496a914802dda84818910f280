@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d05c02_dd18885e",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3785,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-09-01T19:40:56Z",
+      "side": 1,
+      "message": "Oops I forgot to relabel the parent bridge of the 4 bridges as fixed. Leaving this as a possible TODO, based on how the other comment I\u0027m adding resolves.",
+      "revId": "bba69708915cb9b496a914802dda84818910f280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9c6e41_a317417f",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 3807,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-09-01T19:40:56Z",
+      "side": 1,
+      "message": "It seems like I have to label all the bridges as both fixed (and sometimes also external-facing).\nI initially thought that I just had to label the root-port as external-facing, and that would result in everything else being labeled properly. But it seems like DECLARE_PCI_FIXUP_FINAL runs all the quirks in order of enumeration after is_dev_removable is called for all the devices.\n\nWhen I tried to use DECLARE_PCI_FIXUP_EARLY, that didn\u0027t fix anything either as the value of external-facing would reset after anything I put there.",
+      "revId": "bba69708915cb9b496a914802dda84818910f280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
