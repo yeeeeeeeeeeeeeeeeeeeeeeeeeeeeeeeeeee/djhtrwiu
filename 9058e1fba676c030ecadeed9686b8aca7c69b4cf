@@ -52,6 +52,24 @@
       "parentUuid": "e8c06036_ed5ed2ac",
       "revId": "9058e1fba676c030ecadeed9686b8aca7c69b4cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d7d442_9d45874c",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 3776,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-09-01T19:35:51Z",
+      "side": 1,
+      "message": "I ended up adding this as per Rajat Jain\u0027s elaboration of his feedback in a call.",
+      "parentUuid": "6c016b5e_5c14b2db",
+      "revId": "9058e1fba676c030ecadeed9686b8aca7c69b4cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

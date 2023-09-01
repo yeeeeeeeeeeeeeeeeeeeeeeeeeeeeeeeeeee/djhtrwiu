@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48580d46_b4b61549",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 3757,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-09-01T19:35:51Z",
+      "side": 1,
+      "message": "it is lenovo that writes this firmware, as I detailed in a comment on the one-pager.",
+      "parentUuid": "b1089631_99cbbd31",
+      "range": {
+        "startLine": 3756,
+        "startChar": 63,
+        "endLine": 3757,
+        "endChar": 15
+      },
+      "revId": "d2b83ad617fcdc27207a3e6a8ae214d74e72dd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "760b671c_f87e9ec7",

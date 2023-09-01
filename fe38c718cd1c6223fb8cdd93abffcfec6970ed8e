@@ -70,6 +70,24 @@
       "parentUuid": "3edd5627_310a81d6",
       "revId": "fe38c718cd1c6223fb8cdd93abffcfec6970ed8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bdfda9e_15d19f08",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 3785,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-09-01T19:35:51Z",
+      "side": 1,
+      "message": "In my new implementation in the latest patch, I circumvent this whole question by specifying the possible names of the rootport.",
+      "parentUuid": "42f54cda_d93d904a",
+      "revId": "fe38c718cd1c6223fb8cdd93abffcfec6970ed8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

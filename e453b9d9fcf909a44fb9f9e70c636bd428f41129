@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd00b9aa_12a2fcf9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-09-01T19:35:51Z",
+      "side": 1,
+      "message": "Waiting on lenovo\u0027s response to my question about hardware. Also looked up datasheets in depth and there doesn\u0027t seem to be more info. I am also in process of testing this on multiple lenovo X1 carbons so that should cover any possible variations.",
+      "parentUuid": "e9a8d490_ac58a406",
+      "revId": "e453b9d9fcf909a44fb9f9e70c636bd428f41129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1345f7bd_8014eedb",
@@ -155,6 +173,24 @@
       "side": 1,
       "message": "I would then need something equivalent to pci_downstream_bridge, because otherwise there is no way to distinguish which two of the four 0x15d3s at this level is external facing.\n\nYou are familiar with pci-- would you know if there\u0027s a way I could query if a device has a children named 0x15d2 or 0x15d4, given that I have \"dev\"?",
       "parentUuid": "257bca4d_29c955f4",
+      "revId": "e453b9d9fcf909a44fb9f9e70c636bd428f41129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbe3ab7_6e782094",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3779,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-09-01T19:35:51Z",
+      "side": 1,
+      "message": "I implemented this feedback by splitting the quirk into multiple functions, and using devfn as an additional identifier as per Rajat Jain\u0027s suggestion in a call.",
+      "parentUuid": "793f39cf_25e6ab99",
       "revId": "e453b9d9fcf909a44fb9f9e70c636bd428f41129",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
