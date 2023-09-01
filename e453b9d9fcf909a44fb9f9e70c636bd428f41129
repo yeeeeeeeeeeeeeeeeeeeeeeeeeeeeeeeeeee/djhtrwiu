@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e328808e_756ccb76",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3764,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-09-01T19:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1345f7bd_8014eedb",
+      "revId": "e453b9d9fcf909a44fb9f9e70c636bd428f41129",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3175d5c9_8f61cc40",
