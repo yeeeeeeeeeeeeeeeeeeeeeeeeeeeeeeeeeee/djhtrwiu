@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a709961e_d2853838",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1451703
+      },
+      "writtenOn": "2023-09-04T04:24:31Z",
+      "side": 1,
+      "message": "I think need to check number of IFE devices in link structure should not exceed dev_sof_evt array. could you please check once?",
+      "revId": "ea1d8674e562885f1f69d1a6263c67aca6f3f66a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
