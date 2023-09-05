@@ -56,14 +56,26 @@ An application wanting to use the block will first obtain an instance
 and then post some requests with its ID. The ISP framework will resolve
 the ID into the instance and pass its pointer to the callback.
 
+The callbacks for read or write instructions have two modes of
+processing: direct or deferred. In the direct mode, the instruction is
+completed when the callback returns. The ISP framework immediately makes
+the completion visible to the user-space. In the deferred mode, the
+instruction is not completed yet when the callback returns. The ISP
+framework waits for the driver to signal an event object for the
+corresponding instance. The framework only makes the completion visible
+to the user-space when it has received the waiting signal.
+
 Event
 -----
 
 An event is an object that acts as a point of synchronization. A driver
-typically sends a signal to this object on a hardware interrupt. This
-can be used for synchronization of the user-space with the completion of
-a request at the hardware level.
-
+that supports deferred mode of execution registers an entity. This event
+object is only internally used by the driver, but it is still visible to
+the user-space. A driver can also register an event object for the
+user-space to explicitly synchronize with the kernel/hardware. In that
+case, a user operation can depend on that entity and the driver can
+signal the event on a synchronization point. This allows the operation
+to be executed only after a certain event has happened.
 
 Object Lifetime Management
 ==========================
