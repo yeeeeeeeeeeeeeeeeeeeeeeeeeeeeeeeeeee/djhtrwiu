@@ -56,12 +56,18 @@ struct elan_tp_data {
 	struct input_dev	*input;
 	struct input_dev	*tp_input; /* trackpoint input node */
 	struct regulator	*vcc;
+	struct list_head list;	/* for list of devices needing input handler */
 
 	const struct elan_transport_ops *ops;
 
 	/* for fw update */
 	struct completion	fw_completion;
 	bool			in_fw_update;
+
+	struct work_struct	lid_work;
+	bool			lid_switch;
+	int			lid_value;
+	bool			in_lid_close;
 
 	struct mutex		sysfs_mutex;
 
@@ -95,6 +101,9 @@ struct elan_tp_data {
 
 	u32			quirks;		/* Various quirks */
 };
+
+static struct workqueue_struct *elan_mode_wq;
+static LIST_HEAD(elan_devices_with_lid_handler);
 
 static u32 elan_i2c_lookup_quirks(u16 ic_type, u16 product_id)
 {
@@ -327,6 +336,78 @@ static int elan_initialize(struct elan_tp_data *data, bool skip_reset)
 	} while (--repeat > 0);
 
 	return error;
+}
+
+static int elan_reactivate(struct elan_tp_data *data)
+{
+	struct device *dev = &data->client->dev;
+	int ret;
+
+	ret = elan_set_power(data, true);
+	if (ret)
+		dev_err(dev, "failed to restore power: %d\n", ret);
+
+	ret = data->ops->sleep_control(data->client, false);
+		if (ret) {
+			dev_err(dev,
+				"failed to wake device up: %d\n", ret);
+			return ret;
+		}
+
+	return ret;
+}
+
+static int elan_lid_close(struct input_dev *input_dev)
+{
+	struct elan_tp_data *data = input_get_drvdata(input_dev);
+	struct i2c_client *client = data->client;
+	int ret;
+
+	if (data->in_lid_close)
+		return 0;
+
+	/*
+	 * We are taking the mutex to make sure sysfs operations are
+	 * complete before we attempt to bring the device into low[er]
+	 * power mode.
+	 */
+	ret = mutex_lock_interruptible(&data->sysfs_mutex);
+	if (ret)
+		return ret;
+
+	disable_irq(client->irq);
+
+	ret = elan_set_power(data, false);
+	if (ret)
+		enable_irq(client->irq);
+
+	data->in_lid_close = true;
+	mutex_unlock(&data->sysfs_mutex);
+
+	return 0;
+}
+
+static int elan_lid_open(struct input_dev *input_dev)
+{
+	struct elan_tp_data *data = input_get_drvdata(input_dev);
+	struct i2c_client *client = data->client;
+	int ret;
+
+	if (!data->in_lid_close)
+		return 0;
+
+	ret = mutex_lock_interruptible(&data->sysfs_mutex);
+	if (ret)
+		return ret;
+
+	ret = elan_reactivate(data);
+	if (ret == 0)
+		enable_irq(client->irq);
+
+	data->in_lid_close = false;
+	mutex_unlock(&data->sysfs_mutex);
+
+	return ret;
 }
 
 static int elan_query_device_info(struct elan_tp_data *data)
@@ -1187,6 +1268,137 @@ static void elan_disable_regulator(void *_data)
 	regulator_disable(data->vcc);
 }
 
+static void lid_work_handler(struct work_struct *work)
+{
+	struct elan_tp_data *data = container_of(work, struct elan_tp_data,
+					    lid_work);
+
+	if (data->lid_value)
+		elan_lid_close(data->input);
+	else
+		elan_lid_open(data->input);
+
+}
+
+static void elan_input_lid_event(struct input_handle *handle, unsigned int type,
+			     unsigned int code, int value)
+{
+	struct elan_tp_data *data;
+
+	if (type == EV_SW && code == SW_LID) {
+		list_for_each_entry(data, &elan_devices_with_lid_handler, list) {
+			data->lid_value = value;
+			queue_work(elan_mode_wq, &data->lid_work);
+		}
+	}
+
+}
+
+struct elan_input_lid {
+	struct input_handle handle;
+};
+
+static int elan_input_lid_connect(struct input_handler *handler,
+				struct input_dev *dev,
+				const struct input_device_id *id)
+{
+	struct elan_input_lid *lid;
+	char *name;
+	int error;
+
+	lid = kzalloc(sizeof(*lid), GFP_KERNEL);
+	if (!lid)
+		return -ENOMEM;
+
+	name = kasprintf(GFP_KERNEL, "elan-i2c-lid-%s", dev_name(&dev->dev));
+	if (!name) {
+		error = -ENOMEM;
+		goto err_free_lid;
+	}
+
+	lid->handle.dev = dev;
+	lid->handle.handler = handler;
+	lid->handle.name = name;
+	lid->handle.private = lid;
+
+	error = input_register_handle(&lid->handle);
+	if (error)
+		goto err_free_name;
+
+
+	error = input_open_device(&lid->handle);
+	if (error)
+		goto err_unregister_handle;
+
+	return 0;
+
+err_unregister_handle:
+	input_unregister_handle(&lid->handle);
+
+err_free_name:
+	kfree(name);
+
+err_free_lid:
+	kfree(lid);
+
+	return error;
+}
+
+static void elan_input_lid_disconnect(struct input_handle *handle)
+{
+	struct elan_input_lid *lid = handle->private;
+
+	input_close_device(handle);
+	input_unregister_handle(handle);
+
+	kfree(handle->name);
+	kfree(lid);
+}
+
+static const struct input_device_id elan_input_lid_ids[] = {
+	{
+		.flags = INPUT_DEVICE_ID_MATCH_EVBIT | INPUT_DEVICE_ID_MATCH_SWBIT,
+		.evbit = { BIT_MASK(EV_SW) },
+		.swbit = { [BIT_WORD(SW_LID)] = BIT_MASK(SW_LID) },
+	},
+	{ },
+};
+
+static struct input_handler elan_input_lid_handler = {
+	.event =	elan_input_lid_event,
+	.connect =	elan_input_lid_connect,
+	.disconnect =	elan_input_lid_disconnect,
+	.name =		"elan-i2c-lid",
+	.id_table =	elan_input_lid_ids,
+};
+
+static int elan_create_lid_handler(void)
+{
+	int error = 0;
+
+	elan_mode_wq = create_singlethread_workqueue("elan-i2c-lid");
+	if (elan_mode_wq == NULL)
+		return -ENOMEM;
+
+	error = input_register_handler(&elan_input_lid_handler);
+	if (error)
+		goto remove_wq;
+
+	return 0;
+
+remove_wq:
+	destroy_workqueue(elan_mode_wq);
+	elan_mode_wq = NULL;
+
+	return error;
+}
+
+static void elan_destroy_lid_handler(void)
+{
+	input_unregister_handler(&elan_input_lid_handler);
+	destroy_workqueue(elan_mode_wq);
+}
+
 static int elan_probe(struct i2c_client *client,
 		      const struct i2c_device_id *dev_id)
 {
@@ -1332,6 +1544,21 @@ static int elan_probe(struct i2c_client *client,
 		}
 	}
 
+	if (elan_mode_wq) {
+		data->lid_switch = true;
+		INIT_WORK(&data->lid_work, lid_work_handler);
+		INIT_LIST_HEAD(&data->list);
+		list_add_tail(&data->list, &elan_devices_with_lid_handler);
+	}
+	return 0;
+}
+
+static int elan_remove(struct i2c_client *client)
+{
+	struct elan_tp_data *data = i2c_get_clientdata(client);
+
+	list_del(&data->list);
+
 	return 0;
 }
 
@@ -1340,6 +1567,10 @@ static int __maybe_unused elan_suspend(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct elan_tp_data *data = i2c_get_clientdata(client);
 	int ret;
+
+	/* Wait for switch on completion */
+	if (data->lid_switch)
+		flush_workqueue(elan_mode_wq);
 
 	/*
 	 * We are taking the mutex to make sure sysfs operations are
@@ -1377,6 +1608,10 @@ static int __maybe_unused elan_resume(struct device *dev)
 	struct i2c_client *client = to_i2c_client(dev);
 	struct elan_tp_data *data = i2c_get_clientdata(client);
 	int error;
+
+	/* Wait for switch on completion */
+	if (data->lid_switch)
+		flush_workqueue(elan_mode_wq);
 
 	if (!device_may_wakeup(dev)) {
 		error = regulator_enable(data->vcc);
@@ -1431,10 +1666,26 @@ static struct i2c_driver elan_driver = {
 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
 	},
 	.probe		= elan_probe,
+	.remove		= elan_remove,
 	.id_table	= elan_id,
 };
 
 module_i2c_driver(elan_driver);
+
+static int __init elan_i2c_init(void)
+{
+	return elan_create_lid_handler();
+}
+
+module_init(elan_i2c_init);
+
+static void __exit elan_i2c_exit(void)
+{
+	if (elan_mode_wq)
+		elan_destroy_lid_handler();
+}
+
+module_exit(elan_i2c_exit);
 
 MODULE_AUTHOR("Duson Lin <dusonlin@emc.com.tw>");
 MODULE_DESCRIPTION("Elan I2C/SMBus Touchpad driver");
