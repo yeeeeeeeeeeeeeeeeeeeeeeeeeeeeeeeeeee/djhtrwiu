@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe63226_6ca797d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-09-05T20:03:32Z",
+      "side": 1,
+      "message": "Guenter pointed out that the fixup patch was not landed for 5.10 either:\n\nhttps://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4110001/comments/d5c2044b_682371a7\n\u003e The fixup patch mentioned in Seanbot\u0027s feedback is not part of the series.\n\u003e\u003e It\u0027s because of\n\u003e\u003e 54a96af06ae6 (\"CHROMIUM: platform/x86: amd-pmc: Disable RTC workaround\")\n\nWhat does that mean exactly? Why isn\u0027t (or can\u0027t) the fixup patch be included in these patches?",
+      "revId": "b704e9ba15a976de18e3cb7a7191e1ee60fff945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
