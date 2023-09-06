@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48eafc5_b1366882",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 2726,
+      "author": {
+        "id": 1451732
+      },
+      "writtenOn": "2023-09-06T03:59:12Z",
+      "side": 1,
+      "message": "link state check should be at entry of this syscall.",
+      "revId": "f24463670bd245302a27ea87b7b672dfe28ea4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
