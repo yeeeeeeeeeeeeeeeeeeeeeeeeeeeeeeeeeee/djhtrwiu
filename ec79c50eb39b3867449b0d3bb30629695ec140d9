@@ -22,6 +22,52 @@
       },
       "revId": "ec79c50eb39b3867449b0d3bb30629695ec140d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0239c64_21ad7e23",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-07T07:13:32Z",
+      "side": 1,
+      "message": "is there any reason to change the lock\u0027s critical section?",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 150,
+        "endChar": 11
+      },
+      "revId": "ec79c50eb39b3867449b0d3bb30629695ec140d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3e1685_9bdd799e",
+        "filename": "drivers/devfreq/mtk-cci-devfreq.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-07T07:13:32Z",
+      "side": 1,
+      "message": "this callback is called by passive governor. So this solution still relies on cpufreq change and use another calculation to get min level. Can you fix in passive governor instead?",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 43
+      },
+      "revId": "ec79c50eb39b3867449b0d3bb30629695ec140d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
