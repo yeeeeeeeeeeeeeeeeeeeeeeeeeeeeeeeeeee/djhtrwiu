@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2640efb0_4f1ccf71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2023-09-07T07:03:57Z",
+      "side": 1,
+      "message": "How is this related to frequency too low? In b/297135426#comment29, an upstream patch adds lock to prevent race condition but still couldn\u0027t fix the issue.",
+      "range": {
+        "startLine": 11,
+        "startChar": 37,
+        "endLine": 12,
+        "endChar": 58
+      },
+      "revId": "ec79c50eb39b3867449b0d3bb30629695ec140d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
