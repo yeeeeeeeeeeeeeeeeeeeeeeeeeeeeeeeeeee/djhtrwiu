@@ -186,14 +186,11 @@ returned in each query data structure, so the user can use this
 information to parse the output buffer from the top.
 
 If the size of the buffer happens to be insufficient to hold all the
-result, only the ones that fit in the given buffer are returned. The
-user also gets the size of output buffer needed to store all the
-matching objects. This information can be used to check whether the
-buffer was sufficient to hold all the entries. It can also be used to
-allocate a buffer large enough to get all the results in the next
-request. It is also possible to not attach any buffer to a query
-command. In that case, the details are not returned but the user still
-gets the size of an output buffer required to store the results.
+result, the query returns with an error. If the user needs to figure out
+the number of output entries, it can make a request without attaching a
+buffer. The kernel returns the number of entries for each query in this
+case. Then, the user can use the first result to callculate the size of
+buffer needed in total and make another request with the buffer.
 
 ``ISP_IOC_OPERATION(size)``
 ---------------------------
