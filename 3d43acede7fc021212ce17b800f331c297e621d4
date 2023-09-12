@@ -22,6 +22,29 @@
       },
       "revId": "3d43acede7fc021212ce17b800f331c297e621d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0dcb3b_e54d8639",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2780,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-12T06:40:12Z",
+      "side": 1,
+      "message": "I suspect this can overflow the bitmask. `num_devices` is limited by `CAM_REQ_MGR_MAX_HANDLES_V2` which is 128.",
+      "range": {
+        "startLine": 2778,
+        "startChar": 0,
+        "endLine": 2780,
+        "endChar": 42
+      },
+      "revId": "3d43acede7fc021212ce17b800f331c297e621d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
