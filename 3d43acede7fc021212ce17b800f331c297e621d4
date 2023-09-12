@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c8fdbd_7fde34c1",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2727,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-12T06:35:15Z",
+      "side": 1,
+      "message": "If this is easy to trigger to a user-space process then it better not be pr_err().",
+      "range": {
+        "startLine": 2726,
+        "startChar": 0,
+        "endLine": 2727,
+        "endChar": 24
+      },
+      "revId": "3d43acede7fc021212ce17b800f331c297e621d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
