@@ -34,6 +34,24 @@
       "parentUuid": "3ce07adf_cf9ec603",
       "revId": "5b9daac3c003d86e1043265cd3f545d35604e9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180ac978_90254b21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1353177
+      },
+      "writtenOn": "2023-09-13T13:53:00Z",
+      "side": 1,
+      "message": "Thanks pazz,\njust updated the config file after running that slight movement of configs from previous change.",
+      "parentUuid": "73937e9f_9fc6d544",
+      "revId": "5b9daac3c003d86e1043265cd3f545d35604e9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
