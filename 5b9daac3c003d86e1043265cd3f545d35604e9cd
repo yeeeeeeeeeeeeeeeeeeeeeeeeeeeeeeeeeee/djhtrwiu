@@ -16,6 +16,24 @@
       "message": "Hi Juston,Pazz,Drew.\n\nSeems to be a kernel config related failures. Though i checked locally for rex its passing build. May be other sanity failed.\nCould you please help here to check the build failures here?\nI am not able to get the reason for errors. \nif you could suggest any changes for failures would be helpful.\n\nThanks.",
       "revId": "5b9daac3c003d86e1043265cd3f545d35604e9cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73937e9f_9fc6d544",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552403
+      },
+      "writtenOn": "2023-09-13T13:40:49Z",
+      "side": 1,
+      "message": "Try running `\u003cREPO\u003e/chromeos/scripts/kernelconfig olddefconfig`",
+      "parentUuid": "3ce07adf_cf9ec603",
+      "revId": "5b9daac3c003d86e1043265cd3f545d35604e9cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
