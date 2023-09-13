@@ -887,7 +887,7 @@ int isp_enum_events(struct isp_device *isp,
 
 	entity = isp_entity_lookup(isp, query->id);
 	if (!entity)
-		return -ENOENT;
+		return -EINVAL;
 
 	ctl.output	= output;
 	ctl.cb		= enum_event;
