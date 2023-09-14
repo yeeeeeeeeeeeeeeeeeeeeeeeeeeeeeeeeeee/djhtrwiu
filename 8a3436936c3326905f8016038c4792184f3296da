@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fe3837e_d18a1a4a",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2778,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-14T11:06:27Z",
+      "side": 1,
+      "message": "This is still probably buggy. (1 \u003c\u003c dev_bit) is likely a 4-byte integer",
+      "range": {
+        "startLine": 2776,
+        "startChar": 0,
+        "endLine": 2778,
+        "endChar": 42
+      },
+      "revId": "8a3436936c3326905f8016038c4792184f3296da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d2cf2a9_2fb8a804",
         "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.h",
         "patchSetId": 7
