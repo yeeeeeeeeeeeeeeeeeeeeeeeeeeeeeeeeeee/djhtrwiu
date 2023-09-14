@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2cf2a9_2fb8a804",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-14T10:58:12Z",
+      "side": 1,
+      "message": "I would prefer to use a bitmap data-type here, which is available in the kernel, please refer to `include/linux/bitmap.h`",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 38
+      },
+      "revId": "8a3436936c3326905f8016038c4792184f3296da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
