@@ -199,6 +199,9 @@ void mtk_ovl_adaptor_layer_config(struct device *dev, unsigned int idx,
 	rdma_config.source_size = (pending->height - 1) * pending->pitch +
 				  pending->width * fmt_info->cpp[0];
 	rdma_config.is_sec = state->pending.is_sec;
+	/* for svp testing */
+	if (rdma_config.is_sec)
+		rdma_config.source_size = 1200 * 2000 * 4;
 	mtk_mdp_rdma_config(rdma_l, &rdma_config, cmdq_pkt);
 
 	if (padding_l)

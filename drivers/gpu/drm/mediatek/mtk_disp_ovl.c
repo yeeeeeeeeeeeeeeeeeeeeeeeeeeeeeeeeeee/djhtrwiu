@@ -466,6 +466,9 @@ void mtk_ovl_layer_config(struct device *dev, unsigned int idx,
 		const struct drm_format_info *fmt_info = drm_format_info(fmt);
 		unsigned int buf_size = (pending->height - 1) * pending->pitch +
 					pending->width * fmt_info->cpp[0];
+		/* for svp testing */
+		buf_size = 1200 * 2000 * 4;
+		//pr_err("[%s %d]addr=0x%x,p=%d,w=%d,h=%d,buf_size=%d\n", __func__, __LINE__, pending->addr, pending->pitch, pending->width, pending->height, buf_size);
 
 		mtk_ddp_write_mask(cmdq_pkt, BIT(idx), &ovl->cmdq_reg, ovl->regs,
 				   DISP_REG_OVL_SECURE, BIT(idx));
