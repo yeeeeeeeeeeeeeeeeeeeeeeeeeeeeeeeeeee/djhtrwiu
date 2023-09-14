@@ -50,8 +50,7 @@ struct v4l2_subdev_format {
 	__u32 which;
 	__u32 pad;
 	struct v4l2_mbus_framefmt format;
-	__s32 request_fd;
-	__u32 reserved[7];
+	__u32 reserved[8];
 };
 
 /**

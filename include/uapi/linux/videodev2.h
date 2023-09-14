@@ -1380,7 +1380,6 @@ struct v4l2_crop {
  *		defined in v4l2-common.h; V4L2_SEL_TGT_* .
  * @flags:	constraints flags, defined in v4l2-common.h; V4L2_SEL_FLAG_*.
  * @r:		coordinates of selection window
- * @request_fd: fd of the request that trigger the set selection operation
  * @reserved:	for future use, rounds structure size to 64 bytes, set to zero
  *
  * Hardware may use multiple helper windows to process a video stream.
@@ -1391,9 +1390,8 @@ struct v4l2_selection {
 	__u32			type;
 	__u32			target;
 	__u32                   flags;
-	__s32                   request_fd;
 	struct v4l2_rect        r;
-	__u32                   reserved[8];
+	__u32                   reserved[9];
 };
 
 
@@ -2455,8 +2453,7 @@ struct v4l2_pix_format_mplane {
 	};
 	__u8				quantization;
 	__u8				xfer_func;
-	__s32				request_fd;
-	__u8				reserved[6];
+	__u8				reserved[7];
 } __attribute__ ((packed));
 
 /**
