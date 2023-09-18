@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a2f9fa_a4c84c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1181774
+      },
+      "writtenOn": "2023-09-18T22:00:48Z",
+      "side": 1,
+      "message": "Please pull to chromeos-6.1 too. Thanks!",
+      "revId": "a0185893ea331e77b1d68db6761d59845cdbf398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
