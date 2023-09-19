@@ -289,15 +289,20 @@ static int ipc4_wait_tx_done(struct snd_sof_ipc *ipc, void *reply_data)
 	struct snd_sof_dev *sdev = ipc->sdev;
 	int ret;
 
+	dev_err(sdev->dev, "ipc wait_event_timeout start, %x ms\n", sdev->ipc_timeout);
+
 	/* wait for DSP IPC completion */
 	ret = wait_event_timeout(msg->waitq, msg->ipc_complete,
 				 msecs_to_jiffies(sdev->ipc_timeout));
+
 	if (ret == 0) {
 		dev_err(sdev->dev, "ipc timed out for %#x|%#x\n",
 			ipc4_msg->primary, ipc4_msg->extension);
 		snd_sof_handle_fw_exception(ipc->sdev, "IPC timeout");
 		return -ETIMEDOUT;
 	}
+
+	dev_err(sdev->dev, "ipc wait_event_timeout success\n");
 
 	if (msg->reply_error) {
 		dev_err(sdev->dev, "ipc error for msg %#x|%#x\n",
