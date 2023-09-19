@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91a3e161_ca715927",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2719,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-19T05:49:36Z",
+      "side": 1,
+      "message": "Does `p_delay` value come from user-space?",
+      "range": {
+        "startLine": 2719,
+        "startChar": 21,
+        "endLine": 2719,
+        "endChar": 28
+      },
+      "revId": "8a3436936c3326905f8016038c4792184f3296da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fe3837e_d18a1a4a",
         "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
         "patchSetId": 7
