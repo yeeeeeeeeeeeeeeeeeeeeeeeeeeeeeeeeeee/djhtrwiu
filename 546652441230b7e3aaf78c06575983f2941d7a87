@@ -16,6 +16,23 @@
       "message": "For Craaskano.",
       "revId": "546652441230b7e3aaf78c06575983f2941d7a87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f3ffed_f1af786d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-09-19T18:23:49Z",
+      "side": 1,
+      "message": "diff is on a jsl board which is being upreved to 6.1 so its fine to ignore here",
+      "revId": "546652441230b7e3aaf78c06575983f2941d7a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
