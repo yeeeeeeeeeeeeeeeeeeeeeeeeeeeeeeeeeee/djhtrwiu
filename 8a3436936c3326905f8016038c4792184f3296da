@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32065214_95a510ad",
+        "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2023-09-19T05:45:52Z",
+      "side": 1,
+      "message": "This also overflows u32 `req_ready_map` when `-\u003edev_bit` value is higher than 31.\n\n\nWhy do we even use bit masks? Can `req_ready_map` and `dev_mask` simply be equal to `-\u003edev_count`?",
+      "range": {
+        "startLine": 2110,
+        "startChar": 0,
+        "endLine": 2110,
+        "endChar": 47
+      },
+      "revId": "8a3436936c3326905f8016038c4792184f3296da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fe3837e_d18a1a4a",
         "filename": "drivers/media/platform/camx/cam_req_mgr/cam_req_mgr_core.c",
         "patchSetId": 7
