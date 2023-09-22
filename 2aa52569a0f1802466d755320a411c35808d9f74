@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4574dc9_548e1ee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1103880
+      },
+      "writtenOn": "2023-09-22T16:18:18Z",
+      "side": 1,
+      "message": "The dry run failed because of missing patch \"ASoC: soc-utils: Export snd_soc_dai_is_dummy() symbol\". I don\u0027t think we have any tegra device except nyan which has already passed AUE.",
+      "revId": "2aa52569a0f1802466d755320a411c35808d9f74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
