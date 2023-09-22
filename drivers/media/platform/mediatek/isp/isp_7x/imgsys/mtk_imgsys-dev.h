@@ -110,6 +110,9 @@ struct mtk_imgsys_dma_buf_iova_get_info {
 	struct sg_table *sgt;
 	struct list_head list_entry;
 	struct hlist_node hnode;
+#if defined(IMGSYS_SCP_SUPPORT)
+	phys_addr_t phyaddr;
+#endif
 };
 // } desc added
 
@@ -667,6 +670,7 @@ bool is_batch_mode(struct mtk_imgsys_request *req);
 void mtk_imgsys_put_dma_buf(struct dma_buf *dma_buf,
 				struct dma_buf_attachment *attach,
 				struct sg_table *sgt);
+void flush_kva(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_mod_get(struct mtk_imgsys_dev *imgsys_dev);
 void mtk_imgsys_mod_put(struct mtk_imgsys_dev *imgsys_dev);
 
@@ -747,7 +751,12 @@ struct swfrm_info_t {
 	struct timeval eqtime;
 	int chan_id;
 	char *hw_ts_log;
+#if defined(IMGSYS_SCP_SUPPORT)
+} __attribute__ ((__packed__));
+#else
 };
+#endif
+
 #define HWTOKEN_MAX 100
 struct cleartoken_info_t {
 	int clearnum;

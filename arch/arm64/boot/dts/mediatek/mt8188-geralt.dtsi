@@ -183,13 +183,13 @@
 
 		scp_dual_mem_reserved: scp-dual-mem-region {
 			compatible = "shared-dma-pool";
-			reg = <0 0x70000000 0 0xa000000>;
+			reg = <0 0x70000000 0 0x0C000000>;
 			no-map;
 		};
 
 		scp_isp_cma_reserved: cma@7A000000 {
 			compatible = "shared-dma-pool";
-			reg = <0 0x7a000000 0 0x03000000>;
+			reg = <0 0x7C000000 0 0x05000000>;
 			reusable;
 		};
 	};

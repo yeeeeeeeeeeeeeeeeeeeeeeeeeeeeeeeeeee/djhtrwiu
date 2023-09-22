@@ -82,7 +82,7 @@
 #define SCP_SRAM_REMAP_SIZE			3
 
 #define SCP_FW_VER_LEN			32
-#define SCP_SHARE_BUFFER_SIZE		288
+#define SCP_SHARE_BUFFER_SIZE		600 /*288*/
 
 struct scp_run {
 	u32 signaled;

@@ -1347,7 +1347,7 @@
 
 		scp_dual: scp-dual@105af000 {
 			compatible = "mediatek,mt8195-scp-dual";
-			reg = <0 0x105e0000 0 0x1f000>,
+			reg = <0 0x105d0000 0 0x2f000>,
 			      <0 0x10720000 0 0xe0000>;
 			reg-names = "sram", "cfg";
 			interrupts = <GIC_SPI 463 IRQ_TYPE_LEVEL_HIGH 0>;
@@ -2311,6 +2311,7 @@
 		hcp: hcp@0 {
 			compatible = "mediatek,hcp";
 			dma-ranges = <0x2 0x0 0x0 0x40000000 0x1 0x0>;
+			mediatek,scp = <&scp_dual>;
 			iommus = <&vpp_iommu M4U_PORT_L11B_WPE_RDMA_0>,
 				 <&vpp_iommu M4U_PORT_L11B_WPE_RDMA_1>,
 				 <&vpp_iommu M4U_PORT_L11B_WPE_RDMA_4P_0>,

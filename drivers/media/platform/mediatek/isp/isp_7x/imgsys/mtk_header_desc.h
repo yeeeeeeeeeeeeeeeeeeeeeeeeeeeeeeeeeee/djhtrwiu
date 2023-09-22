@@ -44,6 +44,9 @@ struct v4l2_ext_plane {
 		struct {
 			__s32		fd;
 			__u32		offset;
+#if defined(IMGSYS_SCP_SUPPORT)
+			__u64		phyaddr;
+#endif
 		} dma_buf;
 	} m;
 #ifndef COMPACT_USE

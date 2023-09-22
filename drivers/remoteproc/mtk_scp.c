@@ -1308,7 +1308,7 @@ static const struct mtk_scp_of_data mt8195_scp_dual_of_data = {
 	.scp_da_to_va = mt8192_scp_da_to_va,
 	.host_to_scp_reg = MT8192_GIPC_IN_SET,
 	.host_to_scp_int_bit = MT8195_CORE1_HOST_IPC_INT_BIT,
-	.max_code_size = 0x400000,
+	.max_code_size = 0xA00000,
 };
 
 static const struct of_device_id mtk_scp_of_match[] = {
