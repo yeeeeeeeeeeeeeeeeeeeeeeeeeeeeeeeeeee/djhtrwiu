@@ -2209,6 +2209,7 @@
 		hcp: hcp@0 {
 			compatible = "mediatek,hcp";
 			dma-ranges = <0x2 0x0 0x0 0x40000000 0x1 0x0>;
+			mediatek,scp = <&scp_dual>;
 			iommus = <&vpp_iommu M4U_PORT_L11B_WPE_RDMA_0>,
 				 <&vpp_iommu M4U_PORT_L11B_WPE_RDMA_1>,
 				 <&vpp_iommu M4U_PORT_L11B_WPE_RDMA_4P_0>,
