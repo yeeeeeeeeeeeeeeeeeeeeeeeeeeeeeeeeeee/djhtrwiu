@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5058bd36_0a970fae",
+        "filename": "arch/arm64/kernel/smp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-09-26T00:32:28Z",
+      "side": 1,
+      "message": "This fails to compile without more backports.",
+      "range": {
+        "startLine": 968,
+        "startChar": 0,
+        "endLine": 977,
+        "endChar": 6
+      },
+      "revId": "22a0876e2a4140d269731f985b6134901d81e591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
