@@ -139,6 +139,8 @@ struct btmtksdio_dev {
 	const struct btmtksdio_data *data;
 
 	struct gpio_desc *reset;
+
+	bool expect_bt_wake;
 };
 
 static int mtk_hci_wmt_sync(struct hci_dev *hdev,
@@ -619,6 +621,13 @@ static void btmtksdio_txrx_work(struct work_struct *work)
 static void btmtksdio_interrupt(struct sdio_func *func)
 {
 	struct btmtksdio_dev *bdev = sdio_get_drvdata(func);
+
+	if (bdev->expect_bt_wake && bdev->hdev->suspended) {
+		bt_dev_dbg(bdev->hdev, "wakeup by BT");
+		pm_wakeup_event(bdev->dev, 0);
+	}
+	if (bdev->expect_bt_wake)
+		bdev->expect_bt_wake = false;
 
 	/* Disable interrupt */
 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, 0);
@@ -1462,6 +1471,24 @@ static int btmtksdio_runtime_suspend(struct device *dev)
 	return err;
 }
 
+static int btmtksdio_system_suspend(struct device *dev)
+{
+	struct sdio_func *func = dev_to_sdio_func(dev);
+	struct btmtksdio_dev *bdev;
+
+	bdev = sdio_get_drvdata(func);
+	if (!bdev)
+		return 0;
+
+	if (!test_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state))
+		return 0;
+
+	bt_dev_dbg(bdev->hdev, "");
+	bdev->expect_bt_wake = true;
+
+	return btmtksdio_runtime_suspend(dev);
+}
+
 static int btmtksdio_runtime_resume(struct device *dev)
 {
 	struct sdio_func *func = dev_to_sdio_func(dev);
@@ -1482,8 +1509,11 @@ static int btmtksdio_runtime_resume(struct device *dev)
 	return err;
 }
 
-static UNIVERSAL_DEV_PM_OPS(btmtksdio_pm_ops, btmtksdio_runtime_suspend,
-			    btmtksdio_runtime_resume, NULL);
+const struct dev_pm_ops __maybe_unused btmtksdio_pm_ops = {
+	SET_SYSTEM_SLEEP_PM_OPS(btmtksdio_system_suspend, btmtksdio_runtime_resume)
+	SET_RUNTIME_PM_OPS(btmtksdio_runtime_suspend, btmtksdio_runtime_resume, NULL)
+};
+
 #define BTMTKSDIO_PM_OPS (&btmtksdio_pm_ops)
 #else	/* CONFIG_PM */
 #define BTMTKSDIO_PM_OPS NULL
