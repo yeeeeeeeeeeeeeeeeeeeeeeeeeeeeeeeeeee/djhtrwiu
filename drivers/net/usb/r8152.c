@@ -27,6 +27,9 @@
 #include <linux/firmware.h>
 #include <crypto/hash.h>
 #include <linux/usb/r8152.h>
+#include <linux/prandom.h>
+
+static int doug_test = -1;
 
 /* Information for net-next */
 #define NETNEXT_VERSION		"12"
@@ -1227,14 +1230,24 @@ int r8152_control_msg(struct r8152 *tp, unsigned int pipe, __u8 request,
 		      __u16 size, const char *msg_tag)
 {
 	struct usb_device *udev = tp->udev;
-	int ret;
+	int ret = 0;
 
 	if (test_bit(RTL8152_INACCESSIBLE, &tp->flags))
 		return -ENODEV;
 
-	ret = usb_control_msg(udev, pipe, request, requesttype,
-			      value, index, data, size,
-			      USB_CTRL_GET_TIMEOUT);
+	if (doug_test > 0) {
+		doug_test--;
+		if (doug_test == 0) {
+			dev_info(&udev->dev, "DOUG: %s Faking a failure!\n", __func__);
+			ret = -EIO;
+		}
+	}
+
+	if (!ret) {
+		ret = usb_control_msg(udev, pipe, request, requesttype,
+				      value, index, data, size,
+				      USB_CTRL_GET_TIMEOUT);
+	}
 
 	/* No need to issue a reset to report an error if the USB device got
 	 * unplugged; just return immediately.
@@ -6915,6 +6928,14 @@ static int rtl8152_open(struct net_device *netdev)
 {
 	struct r8152 *tp = netdev_priv(netdev);
 	int res = 0;
+	static bool once;
+
+	pr_info("DOUG: %s: rtnl_is_locked=%d\n", __func__, rtnl_is_locked());
+
+	if (doug_test == -1) {
+		doug_test = prandom_u32_max(50);
+		pr_info("DOUG: Will fake a failure after %d accesses\n", doug_test);
+	}
 
 	if (work_busy(&tp->hw_phy_work.work) & WORK_BUSY_PENDING) {
 		cancel_delayed_work_sync(&tp->hw_phy_work);
@@ -6937,7 +6958,14 @@ static int rtl8152_open(struct net_device *netdev)
 	netif_start_queue(netdev);
 	set_bit(WORK_ENABLE, &tp->flags);
 
-	res = usb_submit_urb(tp->intr_urb, GFP_KERNEL);
+	if (!once) {
+		once = true;
+		pr_info("DOUG: hack r8152 -ENODEV\n");
+		res = -ENODEV;
+	} else {
+		res = usb_submit_urb(tp->intr_urb, GFP_KERNEL);
+	}
+
 	if (res) {
 		if (res == -ENODEV)
 			netif_device_detach(tp->netdev);
@@ -6955,6 +6983,10 @@ static int rtl8152_open(struct net_device *netdev)
 	tp->pm_notifier.notifier_call = rtl_notifier;
 	register_pm_notifier(&tp->pm_notifier);
 #endif
+	if (doug_test) {
+		pr_info("DOUG: Didn't fake failures; %d left\n", doug_test);
+		doug_test = 0;
+	}
 	return 0;
 
 out_unlock:
@@ -6963,6 +6995,10 @@ out_unlock:
 out_free:
 	free_all_mem(tp);
 out:
+	if (doug_test) {
+		pr_info("DOUG: Didn't fake failures; %d left\n", doug_test);
+		doug_test = 0;
+	}
 	return res;
 }
 
@@ -6970,6 +7006,8 @@ static int rtl8152_close(struct net_device *netdev)
 {
 	struct r8152 *tp = netdev_priv(netdev);
 	int res = 0;
+
+	pr_info("DOUG: %s: rtnl_is_locked=%d\n", __func__, rtnl_is_locked());
 
 #ifdef CONFIG_PM_SLEEP
 	unregister_pm_notifier(&tp->pm_notifier);
@@ -8386,10 +8424,14 @@ static int rtl8152_pre_reset(struct usb_interface *intf)
 	struct r8152 *tp = usb_get_intfdata(intf);
 	struct net_device *netdev;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
+
 	rtnl_lock();
 
 	if (!tp || !test_bit(PROBED_WITH_NO_ERRORS, &tp->flags))
 		return 0;
+
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 
 	netdev = tp->netdev;
 	if (!netif_running(netdev))
@@ -8421,6 +8463,7 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 	if (!tp || !test_bit(PROBED_WITH_NO_ERRORS, &tp->flags))
 		goto exit;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	rtl_set_accessible(tp);
 
 	/* reset the MAC address in case of policy change */
@@ -8431,6 +8474,7 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 	if (!netif_running(netdev))
 		goto exit;
 
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	set_bit(WORK_ENABLE, &tp->flags);
 	if (netif_carrier_ok(netdev)) {
 		mutex_lock(&tp->control);
@@ -8449,6 +8493,7 @@ static int rtl8152_post_reset(struct usb_interface *intf)
 		napi_schedule(&tp->napi);
 
 exit:
+	pr_info("DOUG: %s %d\n", __func__, __LINE__);
 	rtnl_unlock();
 	return 0;
 }
