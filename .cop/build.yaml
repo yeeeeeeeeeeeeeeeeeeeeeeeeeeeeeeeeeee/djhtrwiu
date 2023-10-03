@@ -7,12 +7,12 @@ steps:
   - '-c'
   - |
         set -ve
+        git config advice.detachedHead false
         git checkout -b CUT # CL under test.
         git format-patch -1
 - name: 'gcr.io/${PROJECT_ID}/kernel-aarch64'
   entrypoint: 'bash'
   id: 'build_parent'
-  allowFailure: true
   args:
   - '-c'
   - |
@@ -21,7 +21,7 @@ steps:
         CHROMEOS_KERNEL_FAMILY=chromeos ./chromeos/scripts/prepareconfig ${_CONFIG}
         ./scripts/config -d CONFIG_WERROR -d LOCALVERSION_AUTO
         CROSS_COMPILE=${_CROSS_COMPILE} ARCH=${_ARCH} make olddefconfig
-        CROSS_COMPILE=${_CROSS_COMPILE} ARCH=${_ARCH} make -j $(nproc) W=1 C=1
+        CROSS_COMPILE=${_CROSS_COMPILE} ARCH=${_ARCH} make -j $(nproc) W=1 C=1 || ( echo Unable to build the parent CL, please fix that one first. && false )
 - name: 'gcr.io/${PROJECT_ID}/kernel-aarch64'
   entrypoint: 'bash'
   id: 'build_sparse'
@@ -53,3 +53,4 @@ substitutions:
 options:
  machineType: 'E2_HIGHCPU_32'
 
+CoP_hide_full_logs: true
