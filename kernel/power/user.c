@@ -389,10 +389,47 @@ out_err:
 
 static void reinit_bio(struct bio* bio, struct bio_vec* bio_vec, unsigned short max_vecs,
 		unsigned long sector, struct block_device* bdev, unsigned long op) {
+	memset(bio, 0, sizeof(struct bio));
+	memset(bio_vec, 0, sizeof(struct bio_vec) * max_vecs);
 	bio_init(bio, bio_vec, max_vecs);
 	bio_set_dev(bio, bdev);
 	bio->bi_iter.bi_sector = sector;
 	bio->bi_opf = op | REQ_IDLE;
+}
+
+static void flush_icache_for_bio(struct bio *bio) {
+	struct bio_vec *bv;
+	struct bvec_iter_all iter_all;
+
+	if (!bio_has_data(bio))
+		return;
+
+	bio_for_each_segment_all(bv, bio, iter_all)
+		flush_icache_range((unsigned long)page_address(bv->bv_page),
+			(unsigned long)page_address(bv->bv_page) + bv->bv_len);
+}
+
+static void snapshot_wait_endio(struct bio *bio)
+{
+	complete(bio->bi_private);
+}
+
+int snapshot_submit_bio(struct bio *bio)
+{
+	DECLARE_COMPLETION_ONSTACK_MAP(done,
+			bio->bi_bdev->bd_disk->lockdep_map);
+
+	bio->bi_private = &done;
+	bio->bi_end_io = snapshot_wait_endio;
+	bio->bi_opf |= REQ_SYNC;
+	submit_bio(bio);
+
+	wait_for_completion_io(&done);
+
+	/* This might be a no-op on some architectures. */
+	flush_icache_for_bio(bio);
+
+	return blk_status_to_errno(bio->bi_status);
 }
 
 /*
@@ -432,7 +469,7 @@ static int snapshot_read_block_device(struct snapshot_data *data) {
 add_page:
 		is_full = !bio_add_page(&bio, virt_to_page(data_of(data->handle)), PAGE_SIZE, 0);
 		if (is_full || data->handle.sync_read) {
-			res = submit_bio_wait(&bio);
+			res = snapshot_submit_bio(&bio);
 			if (res)
 				goto out_err;
 
@@ -448,7 +485,7 @@ add_page:
 	}
 
 transfer_complete_wait:
-	res = submit_bio_wait(&bio);
+	res = snapshot_submit_bio(&bio);
 	bio_uninit(&bio);
 	if (res) {
 		data->read_failure = true;
