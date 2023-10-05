@@ -8392,6 +8392,7 @@ static void record_vcpu_boost_status(struct kvm_vcpu *vcpu)
 	kvm_write_guest_offset_cached(vcpu->kvm, &vcpu->arch.vcpu_sched.data,
 		&val, offsetof(struct vcpu_sched_data, boost_status), sizeof(u64));
 	pagefault_enable();
+	trace_kvm_update_boost_status((int)val);
 }
 
 void kvm_set_vcpu_boosted(struct kvm_vcpu *vcpu, bool boosted)
@@ -9158,6 +9159,8 @@ static bool kvm_vcpu_needs_boost(struct kvm_vcpu *vcpu)
 			kvm_vcpu_guest_schedinfo(vcpu, &schedinfo))
 		return false;
 
+	trace_kvm_vcpu_needs_boost(schedinfo.boost_req == VCPU_REQ_BOOST,
+			schedinfo.preempt_disabled);
 	return (schedinfo.boost_req == VCPU_REQ_BOOST) || schedinfo.preempt_disabled;
 }
 
@@ -9169,6 +9172,8 @@ static bool kvm_vcpu_needs_unboost(struct kvm_vcpu *vcpu)
 			kvm_vcpu_guest_schedinfo(vcpu, &schedinfo))
 		return false;
 
+	trace_kvm_vcpu_needs_unboost(schedinfo.boost_req == VCPU_REQ_UNBOOST,
+			schedinfo.preempt_disabled);
 	return (schedinfo.boost_req == VCPU_REQ_UNBOOST) && !schedinfo.preempt_disabled;
 }
 
