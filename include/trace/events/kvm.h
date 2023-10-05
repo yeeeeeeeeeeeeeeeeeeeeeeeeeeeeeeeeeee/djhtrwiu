@@ -504,6 +504,43 @@ TRACE_EVENT(kvm_test_age_hva,
 	TP_printk("mmu notifier test age hva: %#016lx", __entry->hva)
 );
 
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+TRACE_EVENT(kvm_update_boost_status,
+	TP_PROTO(int boosted),
+	TP_ARGS(boosted),
+
+	TP_STRUCT__entry(
+		__field(int,	boosted)
+	),
+
+	TP_fast_assign(
+		__entry->boosted = boosted;
+	),
+
+	TP_printk("updating boost status: %d", __entry->boosted)
+);
+
+TRACE_EVENT(kvm_vcpu_do_pv_sched,
+	TP_PROTO(int boost_req, int preempt_disabled, int boost_status),
+	TP_ARGS(boost_req, preempt_disabled, boost_status),
+
+	TP_STRUCT__entry(
+		__field(int,	boost_req)
+		__field(int,	preempt_disabled)
+		__field(int,	boost_status)
+	),
+
+	TP_fast_assign(
+		__entry->boost_req		= boost_req;
+		__entry->preempt_disabled	= preempt_disabled;
+		__entry->boost_status		= boost_status;
+	),
+
+	TP_printk("current_boost_status=%d, boost_req=%d, preempt_disabled=%d",
+		__entry->boost_status, __entry->boost_req, __entry->preempt_disabled)
+);
+#endif
+
 #endif /* _TRACE_KVM_MAIN_H */
 
 /* This part must be outside protection */
