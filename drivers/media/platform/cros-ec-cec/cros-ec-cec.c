@@ -294,20 +294,30 @@ struct cec_dmi_match {
 	const char *const *conns;
 };
 
+<<<<<<< HEAD   (c70468 CHROMIUM: drm/i915: disable software rc6 control on JSL plat)
 static const char *const fizz_conns[] = { "Port B", NULL };
 static const char *const dibbi_conns[] = { "Port D", "Port B", NULL };
 static const char *const boxy_conns[] = { "Port D", NULL };
 static const char *const taranza_conns[] = { "Port D", "Port B", NULL };
+=======
+static const char *const port_b_conns[] = { "Port B", NULL };
+static const char *const port_db_conns[] = { "Port D", "Port B", NULL };
+static const char *const port_d_conns[] = { "Port D", NULL };
+>>>>>>> CHANGE (9aab04 BACKPORT: FROMGIT: media: platform: cros-ec: Rename conns ar)
 
 static const struct cec_dmi_match cec_dmi_match_table[] = {
 	/* Google Fizz */
-	{ "Google", "Fizz", "0000:00:02.0", fizz_conns },
+	{ "Google", "Fizz", "0000:00:02.0", port_b_conns },
 	/* Google Dibbi */
-	{ "Google", "Dibbi", "0000:00:02.0", dibbi_conns },
+	{ "Google", "Dibbi", "0000:00:02.0", port_db_conns },
 	/* Google Boxy */
+<<<<<<< HEAD   (c70468 CHROMIUM: drm/i915: disable software rc6 control on JSL plat)
 	{ "Google", "Boxy", "0000:00:02.0", boxy_conns },
 	/* Google Taranza */
 	{ "Google", "Taranza", "0000:00:02.0", taranza_conns },
+=======
+	{ "Google", "Boxy", "0000:00:02.0", port_d_conns },
+>>>>>>> CHANGE (9aab04 BACKPORT: FROMGIT: media: platform: cros-ec: Rename conns ar)
 };
 
 static struct device *cros_ec_cec_find_hdmi_dev(struct device *dev,
