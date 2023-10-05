@@ -548,6 +548,11 @@ asmlinkage __visible void __softirq_entry __do_softirq(void)
 	in_hardirq = lockdep_softirq_start();
 	account_softirq_enter(current);
 
+#ifdef CONFIG_KVM_VCPU_BOOST_GUEST
+	if (sched_kvm_vcpu_sched_enabled())
+		sched_kvm_boost_vcpu_lazy();
+#endif
+
 restart:
 	/* Reset the pending bitmask before enabling irqs */
 	set_softirq_pending(0);
@@ -594,6 +599,12 @@ restart:
 
 		wakeup_softirqd();
 	}
+
+#ifdef CONFIG_KVM_VCPU_BOOST_GUEST
+	if (sched_kvm_vcpu_sched_enabled() && !need_resched() &&
+			!task_is_realtime(current))
+		sched_kvm_unboost_vcpu();
+#endif
 
 	account_softirq_exit(current);
 	lockdep_softirq_end(in_hardirq);
