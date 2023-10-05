@@ -99,12 +99,14 @@ EXPORT_SYMBOL(pv_sched_vcpu_boosted);
 
 void pv_sched_boost_vcpu_lazy(void)
 {
+	trace_sched_kvm_vcpu_boost(1, 1);
 	this_cpu_write(pv_sched.schedinfo.boost_req, VCPU_REQ_BOOST);
 }
 EXPORT_SYMBOL(pv_sched_boost_vcpu_lazy);
 
 void pv_sched_unboost_vcpu_lazy(void)
 {
+	trace_sched_kvm_vcpu_boost(0, 1);
 	this_cpu_write(pv_sched.schedinfo.boost_req, VCPU_REQ_UNBOOST);
 }
 EXPORT_SYMBOL(pv_sched_unboost_vcpu_lazy);
@@ -116,8 +118,10 @@ void pv_sched_boost_vcpu(void)
 	 * XXX: there could be a race between the boost_status check
 	 *      and hypercall.
 	 */
-	if (this_cpu_read(pv_sched.boost_status) == VCPU_BOOST_NORMAL)
+	if (this_cpu_read(pv_sched.boost_status) == VCPU_BOOST_NORMAL) {
+		trace_sched_kvm_vcpu_boost(1, 0);
 		WARN_ON(kvm_hypercall1(KVM_HC_PV_SCHED, KVM_PV_SCHED_VCPU_BOOST));
+	}
 }
 EXPORT_SYMBOL(pv_sched_boost_vcpu);
 
@@ -128,8 +132,10 @@ void pv_sched_unboost_vcpu(void)
 	 * XXX: there could be a race between the boost_status check
 	 *      and hypercall.
 	 */
-	if (this_cpu_read(pv_sched.boost_status) == VCPU_BOOST_BOOSTED)
+	if (this_cpu_read(pv_sched.boost_status) == VCPU_BOOST_BOOSTED) {
+		trace_sched_kvm_vcpu_boost(0, 0);
 		WARN_ON(kvm_hypercall1(KVM_HC_PV_SCHED, KVM_PV_SCHED_VCPU_UNBOOST));
+	}
 }
 EXPORT_SYMBOL(pv_sched_unboost_vcpu);
 

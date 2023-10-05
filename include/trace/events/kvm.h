@@ -399,6 +399,46 @@ TRACE_EVENT(kvm_halt_poll_ns,
 #define trace_kvm_halt_poll_ns_shrink(vcpu_id, new, old) \
 	trace_kvm_halt_poll_ns(false, vcpu_id, new, old)
 
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+TRACE_EVENT(kvm_update_boost_status,
+	TP_PROTO(int boosted),
+	TP_ARGS(boosted),
+
+	TP_STRUCT__entry(
+		__field(int,	boosted)
+	),
+
+	TP_fast_assign(
+		__entry->boosted = boosted;
+	),
+
+	TP_printk("updating boost status: %d", __entry->boosted)
+);
+
+TRACE_EVENT(kvm_vcpu_do_pv_sched,
+	TP_PROTO(int boost_req, int preempt_disabled, int boost_status, int exceeds_duration),
+	TP_ARGS(boost_req, preempt_disabled, boost_status, exceeds_duration),
+
+	TP_STRUCT__entry(
+		__field(int,	boost_req)
+		__field(int,	preempt_disabled)
+		__field(int,	boost_status)
+		__field(int,	exceeds_duration)
+	),
+
+	TP_fast_assign(
+		__entry->boost_req		= boost_req;
+		__entry->preempt_disabled	= preempt_disabled;
+		__entry->boost_status		= boost_status;
+		__entry->exceeds_duration	= exceeds_duration;
+	),
+
+	TP_printk("current_boost_status=%d, boost_req=%d, preempt_disabled=%d, exceeds_duration=%d",
+		__entry->boost_status, __entry->boost_req, __entry->preempt_disabled,
+		__entry->exceeds_duration)
+);
+#endif
+
 #endif /* _TRACE_KVM_MAIN_H */
 
 /* This part must be outside protection */
