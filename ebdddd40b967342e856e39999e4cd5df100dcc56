@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766597d0_194bc9b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2023-10-06T08:03:32Z",
+      "side": 1,
+      "message": "Probably this is not even needed because this seemed to fix the patch: \"Bluetooth: hci_conn: Consolidate code for aborting connections\" but it is not in any of our branches.\n\nWe merged it before in 5.15 or older but got reverted because of regression. Although the regression seems to be fixed in this CL, I don\u0027t want to merge the original CL since I just merged a CHROMIUM fix[1] for the same bug which IMO is more promising to solve the bug. Merge both will make us unable to know which one solves the issue but more likely to cause more regression.\n\nthe chromeium fix: https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/4911374",
+      "revId": "ebdddd40b967342e856e39999e4cd5df100dcc56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
