@@ -16,6 +16,23 @@
       "message": "Hi I think this is also applicable for v6.1.",
       "revId": "1abcd2f6d5ddb38e69a67fe9c07b2e25557fa9db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d853798b_9b770ba0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1341559
+      },
+      "writtenOn": "2023-10-06T03:14:09Z",
+      "side": 1,
+      "message": "Sure, LGTM",
+      "revId": "1abcd2f6d5ddb38e69a67fe9c07b2e25557fa9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
