@@ -15,7 +15,7 @@ import sys
 
 
 TECH_DEBT_MSG = 'This patch is not fully upstream. Please open a tracking bug here: go/cros-kernel-technical-debt-bug and add a label UPSTREAM-TASK=b:XXXX referencing it. A member of the review committee will review the CL. Thank you.'
-
+TECH_DEBT_DUP_BUG_MSG = 'UPSTREAM-TASK bugs cannot be the same as those present in the BUG tag.'
 
 def is_chromium_only(files):
     """Check if the CL modifies files that only belong to ChromiumOS"""
@@ -43,8 +43,20 @@ def check_tech_debt(commit):
         return True
 
     buganizer = r'b:[0-9]{7,}'
-    tag_line = r'\nUPSTREAM-TASK=%s([, ]+%s)*[ \t]*\n' % (buganizer, buganizer)
-    if re.search(tag_line, commit_message):
+    tag_line = rf'\nUPSTREAM-TASK={buganizer}([, ]+{buganizer})*[ \t]*\n'
+    upstream_task_line = re.search(tag_line, commit_message)
+
+    if upstream_task_line:
+        upstream_task_bugs = re.findall(buganizer, upstream_task_line.group(0))
+
+        tag_line = rf'\nBUG={buganizer}([, ]+{buganizer})*[ \t]*\n'
+        bugs_line = re.search(tag_line, commit_message)
+        bugs = re.findall(buganizer, bugs_line.group(0))
+
+        if len(set(upstream_task_bugs).intersection(set(bugs))) > 0:
+            print(TECH_DEBT_DUP_BUG_MSG, file=sys.stderr)
+            return False
+
         return True
 
     print(TECH_DEBT_MSG, file=sys.stderr)
