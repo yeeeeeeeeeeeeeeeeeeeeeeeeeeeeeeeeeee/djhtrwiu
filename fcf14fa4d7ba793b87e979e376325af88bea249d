@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a834bb34_3d786ecd",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-09T13:50:16Z",
+      "side": 1,
+      "message": "Is this supposed to be printed even if ctx_data-\u003estate \u003d\u003d CAM_ICP_CTX_STATE_FREE ? Just wondering, since the message suggests an error.",
+      "revId": "fcf14fa4d7ba793b87e979e376325af88bea249d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
