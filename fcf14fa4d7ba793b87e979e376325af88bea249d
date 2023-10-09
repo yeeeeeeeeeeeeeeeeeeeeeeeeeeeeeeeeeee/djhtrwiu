@@ -34,6 +34,24 @@
       "parentUuid": "a834bb34_3d786ecd",
       "revId": "fcf14fa4d7ba793b87e979e376325af88bea249d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f583be_9f60e009",
+        "filename": "drivers/media/platform/camx/cam_icp/icp_hw/icp_hw_mgr/cam_icp_hw_mgr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-09T19:11:23Z",
+      "side": 1,
+      "message": "My question was related to \"failed with err_no, which is always printed, suggesting that this code _always_ fails. But, sure, no problem with me if that is what you want.",
+      "parentUuid": "15c95b50_09fd4ac3",
+      "revId": "fcf14fa4d7ba793b87e979e376325af88bea249d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
