@@ -2774,9 +2774,6 @@ static struct swap_info_struct *alloc_swap_info(void)
 	return p;
 }
 
-/* This sysctl is only exposed when CONFIG_DISK_BASED_SWAP is enabled. */
-int sysctl_disk_based_swap;
-
 static int claim_swapfile(struct swap_info_struct *p, struct inode *inode)
 {
 	int error;
