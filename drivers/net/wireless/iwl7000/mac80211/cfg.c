@@ -2940,6 +2940,50 @@ static int ieee80211_resume(struct wiphy *wiphy)
 #define ieee80211_resume NULL
 #endif
 
+static void dump_scan_request(struct cfg80211_scan_request *req) 
+{
+	int i=0;
+	static char ssid_buf[IEEE80211_MAX_SSID_LEN+1];
+	static char ies_buf[500]; 
+	static u8 mac_addr_buf[ETH_ALEN+1];
+	pr_info("=====cfg80211_scan_request dump begin=====");	
+	for (i = 0; i < req->n_ssids; i++) {
+		memcpy(ssid_buf, req->ssids->ssid, IEEE80211_MAX_SSID_LEN);
+		ssid_buf[req->ssids->ssid_len] = '\0';
+		ssid_buf[IEEE80211_MAX_SSID_LEN] = '\0';
+		pr_info("Scan SSID: %s", ssid_buf);
+	}
+	for (i = 0; i < req->n_channels; i++) {		
+		pr_info("Scan channel: %u", req->channels[i]->center_freq);
+	}
+	pr_info("scan_width: %u", req->scan_width);
+	for (int i=0; i< req->ie_len; i++){
+		sprintf(ies_buf + i, "%x", req->ie[i]);
+	}
+	ies_buf[req->ie_len-1] = '\0';
+	pr_info("ie: %s", ies_buf);
+	pr_info("flags: %u", req->flags);
+	pr_info("duration: %d", req->duration);
+	pr_info("duration_mandatory: %d", req->duration_mandatory);
+	for (int i=0; i< NUM_NL80211_BANDS; i++){
+		pr_info("Scan rate: %u", req->rates[i]);
+	}
+	mac_addr_buf[ETH_ALEN]='\0';
+	for (int i=0; i< ETH_ALEN; i++){
+		sprintf(mac_addr_buf + i, "%x", req->mac_addr[i]);
+	}
+	pr_info("mac_addr: %s", mac_addr_buf);
+	for (int i=0; i< ETH_ALEN; i++){
+		sprintf(mac_addr_buf + i, "%x", req->mac_addr_mask[i]);
+	}
+	pr_info("mac_addr_mask: %s", mac_addr_buf);
+	for (int i=0; i< ETH_ALEN; i++){
+		sprintf(mac_addr_buf + i, "%x", req->bssid[i]);
+	}
+	pr_info("bssid: %s", mac_addr_buf);
+	pr_info("=====cfg80211_scan_request dump end=====");
+}
+
 static int ieee80211_scan(struct wiphy *wiphy,
 			  struct cfg80211_scan_request *req)
 {
@@ -2980,7 +3024,7 @@ static int ieee80211_scan(struct wiphy *wiphy,
 	default:
 		return -EOPNOTSUPP;
 	}
-
+	dump_scan_request(req);
 	return ieee80211_request_scan(sdata, req);
 }
 
