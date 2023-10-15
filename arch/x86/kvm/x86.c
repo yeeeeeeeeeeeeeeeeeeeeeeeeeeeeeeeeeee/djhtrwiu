@@ -9171,6 +9171,48 @@ static bool kvm_vcpu_needs_unboost(struct kvm_vcpu *vcpu)
 
 	return (schedinfo.boost_req == VCPU_REQ_UNBOOST) && !schedinfo.preempt_disabled;
 }
+
+/*
+ * vcpu boost time accounting
+ */
+struct vbta {
+	u64 start_time;
+	bool start_boosted;
+};
+
+void vcpu_boost_timing_enter(struct kvm_vcpu *vcpu, struct vbta *vbta)
+{
+	vbta->start_time = ktime_get();
+	vbta->start_boosted = kvm_arch_vcpu_boosted(&vcpu->arch);
+}
+
+void vcpu_boost_timing_exit(struct kvm_vcpu *vcpu, struct vbta *vbta)
+{
+	ktime_t delta;
+
+	delta = ktime_to_ns(ktime_sub(ktime_get(), vbta->start_time));
+	if (vbta->start_boosted)
+		vcpu->stat.running_time_boosted += delta;
+	else
+		vcpu->stat.running_time_unboosted += delta;
+}
+
+static inline fastpath_t __kvm_x86_vcpu_run(struct kvm_vcpu *vcpu)
+{
+	fastpath_t exit_fastpath;
+	struct vbta vbta = { 0 };
+
+	vcpu_boost_timing_enter(vcpu, &vbta);
+	exit_fastpath = kvm_x86_ops.run(vcpu);
+	vcpu_boost_timing_exit(vcpu, &vbta);
+
+	return exit_fastpath;
+}
+#else
+static inline fastpath_t __kvm_x86_vcpu_run(struct kvm_vcpu *vcpu)
+{
+	return kvm_x86_ops.run(vcpu);
+}
 #endif
 
 /*
@@ -9398,7 +9440,7 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
 		set_debugreg(0, 7);
 	}
 
-	exit_fastpath = kvm_x86_ops.run(vcpu);
+	exit_fastpath = __kvm_x86_vcpu_run(vcpu);
 
 	/*
 	 * Do this here before restoring debug registers on the host.  And

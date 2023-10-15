@@ -1080,6 +1080,10 @@ struct kvm_vcpu_stat {
 	u64 halt_poll_fail_ns;
 	u64 preemption_reported;
 	u64 preemption_other;
+#ifdef CONFIG_KVM_VCPU_BOOST_HOST
+	u64 running_time_unboosted;
+	u64 running_time_boosted;
+#endif
 };
 
 struct x86_instruction_info;
