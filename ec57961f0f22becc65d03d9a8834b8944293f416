@@ -16,6 +16,24 @@
       "message": "probably cq depend this to the fix",
       "revId": "ec57961f0f22becc65d03d9a8834b8944293f416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e85a46b6_5a3d20c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381907
+      },
+      "writtenOn": "2023-10-17T09:09:02Z",
+      "side": 1,
+      "message": "cq depend is not helping, since we have taken the patch what it recommends can we just ignore ?",
+      "parentUuid": "463c7a60_1e65d990",
+      "revId": "ec57961f0f22becc65d03d9a8834b8944293f416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
