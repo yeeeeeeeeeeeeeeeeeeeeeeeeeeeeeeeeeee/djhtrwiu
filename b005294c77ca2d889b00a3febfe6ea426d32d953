@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "262b0264_c773618e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416787
+      },
+      "writtenOn": "2023-10-17T09:34:58Z",
+      "side": 1,
+      "message": "cherry pick those CLs in my local R118 branch.\n\nbuild and verify, without any error.",
+      "revId": "b005294c77ca2d889b00a3febfe6ea426d32d953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
