@@ -34,6 +34,24 @@
       "parentUuid": "463c7a60_1e65d990",
       "revId": "ec57961f0f22becc65d03d9a8834b8944293f416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30c38e5_ed0c2a29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308772
+      },
+      "writtenOn": "2023-10-17T23:10:19Z",
+      "side": 1,
+      "message": "cq depend should be on this patch pointing to the fix. Patches are landed in order. So putting it on the other one makes no difference since it already has to wait for this one to land. Putting it on this one makes sure both land together.",
+      "parentUuid": "e85a46b6_5a3d20c7",
+      "revId": "ec57961f0f22becc65d03d9a8834b8944293f416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
