@@ -204,6 +204,15 @@ static void exit_to_user_mode_prepare(struct pt_regs *regs)
 	addr_limit_user_check();
 	lockdep_assert_irqs_disabled();
 	lockdep_sys_exit();
+#ifdef CONFIG_KVM_VCPU_BOOST_GUEST
+	/*
+	 * We do not unboost on preempt_disable and there is a chance that we
+	 * are boosted here. Unboost before switching to user mode if less than
+	 * RT priority.
+	 */
+	if (sched_kvm_vcpu_sched_enabled() && !task_is_realtime(current))
+		sched_kvm_unboost_vcpu();
+#endif
 }
 
 #ifndef _TIF_SINGLESTEP
