@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4c35e2_1f5b6012",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2023-10-17T17:47:26Z",
+      "side": 1,
+      "message": "Is there a reason this can\u0027t be posted to the mailing lists BEFORE landing it in our tree? Then you could at least land it FROMLIST.",
+      "revId": "1f5580529caad39e50e1f7f1bb6ea456e40c1931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
