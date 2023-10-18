@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb83740_647d37b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-10-18T00:23:44Z",
+      "side": 1,
+      "message": "Sean Paul comments are addressed in \n\ncrrev.com/c/4932986\ncrrev.com/c/4933030",
+      "revId": "92b28a43dc8b675cb3a448855d4d5a9de64e978f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
