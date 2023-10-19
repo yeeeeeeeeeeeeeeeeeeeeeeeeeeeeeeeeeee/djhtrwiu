@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71eed0c5_d5d51a06",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 3756,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-10-19T17:45:03Z",
+      "side": 1,
+      "message": "really helpful comment, thanks! I added one",
+      "parentUuid": "1cb0a665_1c974614",
+      "range": {
+        "startLine": 3756,
+        "startChar": 3,
+        "endLine": 3756,
+        "endChar": 66
+      },
+      "revId": "1afa0e305b369395b57d0805802c08dda490327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e941e20_67f9fcff",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-08T01:01:29Z",
       "side": 1,
       "message": "MOve this up (just after the function definition)",
+      "range": {
+        "startLine": 3860,
+        "startChar": 0,
+        "endLine": 3861,
+        "endChar": 93
+      },
+      "revId": "1afa0e305b369395b57d0805802c08dda490327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b2da4c_89fead73",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 3861,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-10-19T17:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e941e20_67f9fcff",
       "range": {
         "startLine": 3860,
         "startChar": 0,
