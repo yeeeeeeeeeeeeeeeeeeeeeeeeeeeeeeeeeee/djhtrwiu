@@ -17,6 +17,29 @@
       "parentUuid": "c39e35ea_8284e952",
       "revId": "804f98725bedbd0f5a2cc8f6915a30abb7eac01b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a92d86_d133e3d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-10-19T00:02:06Z",
+      "side": 1,
+      "message": "You probably want to use the original change-id\n\nI8384913c16d2ff1a2b2eab17d6ed7062e3d2631f\n\nThat way gerrit with know about the CL relationship",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "804f98725bedbd0f5a2cc8f6915a30abb7eac01b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
