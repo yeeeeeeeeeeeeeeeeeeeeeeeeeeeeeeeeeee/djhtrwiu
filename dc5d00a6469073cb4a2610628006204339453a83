@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb527c9_c5e31b6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2023-10-19T19:19:20Z",
+      "side": 1,
+      "message": "Thanks and sorry I haven\u0027t been able to respond as I have been busy. The CL LGTM. I have 1 comment that I posted here: https://buganizer.corp.google.com/issues/228096618#comment50\n\nOther than that I think this CL is good to be posted upstream...",
+      "revId": "dc5d00a6469073cb4a2610628006204339453a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
