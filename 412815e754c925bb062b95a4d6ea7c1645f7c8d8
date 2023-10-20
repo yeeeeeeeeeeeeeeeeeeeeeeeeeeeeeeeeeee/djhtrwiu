@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e725a49f_f72791c3",
+        "filename": "include/linux/kvm_host.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1245231
+      },
+      "writtenOn": "2023-10-20T17:06:08Z",
+      "side": 1,
+      "message": "This naming doesn\u0027t explain the feature well IMO. Maybe vcpu_boost_enabled ?",
+      "range": {
+        "startLine": 529,
+        "startChar": 6,
+        "endLine": 529,
+        "endChar": 24
+      },
+      "revId": "412815e754c925bb062b95a4d6ea7c1645f7c8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
