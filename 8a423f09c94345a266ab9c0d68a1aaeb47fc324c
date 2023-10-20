@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0ace500_ea142309",
+        "filename": "drivers/media/platform/cros-ec-cec/cros-ec-cec.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1487622
+      },
+      "writtenOn": "2023-10-20T04:13:17Z",
+      "side": 1,
+      "message": "Please remove this blank line",
+      "revId": "8a423f09c94345a266ab9c0d68a1aaeb47fc324c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
