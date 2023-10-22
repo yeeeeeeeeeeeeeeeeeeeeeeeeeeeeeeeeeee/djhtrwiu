@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114def10_bdb67822",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1487622
+      },
+      "writtenOn": "2023-10-22T22:55:09Z",
+      "side": 1,
+      "message": "The commit hash somehow changed upstream. Can you change this to beeefd75fa35bc037bff10fc4f65434eb4429750",
+      "range": {
+        "startLine": 15,
+        "startChar": 27,
+        "endLine": 15,
+        "endChar": 67
+      },
+      "revId": "adad9f25896aa5e6a9ee106df7816e342569901e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
