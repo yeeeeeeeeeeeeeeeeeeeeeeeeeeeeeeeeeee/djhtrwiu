@@ -1025,6 +1025,12 @@ static void disable_vbios_mode_if_required(
 		if (stream == NULL)
 			continue;
 
+<<<<<<< HEAD   (31067a FROMGIT: drm/dp_mst: Fix NULL deref in get_mst_branch_device)
+=======
+		if (stream->apply_seamless_boot_optimization)
+			continue;
+
+>>>>>>> BRANCH (7c6373 Linux 5.10.199-rc1)
 		// only looking for first odm pipe
 		if (pipe->prev_odm_pipe)
 			continue;

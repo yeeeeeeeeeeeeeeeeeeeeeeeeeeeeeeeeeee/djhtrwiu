@@ -1154,6 +1154,7 @@ struct drm_connector_funcs {
 	 * has been received from a source outside the display driver / device.
 	 */
 	void (*oob_hotplug_event)(struct drm_connector *connector);
+<<<<<<< HEAD   (31067a FROMGIT: drm/dp_mst: Fix NULL deref in get_mst_branch_device)
 
 	/**
 	 * @debugfs_init:
@@ -1161,6 +1162,8 @@ struct drm_connector_funcs {
 	 * Allows connectors to create connector-specific debugfs files.
 	 */
 	void (*debugfs_init)(struct drm_connector *connector, struct dentry *root);
+=======
+>>>>>>> BRANCH (7c6373 Linux 5.10.199-rc1)
 };
 
 /**
