@@ -33,6 +33,23 @@
       "message": "nit: Brige",
       "revId": "dc5d00a6469073cb4a2610628006204339453a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f61c61b_e2cea869",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3821,
+      "author": {
+        "id": 1490127
+      },
+      "writtenOn": "2023-10-23T21:04:20Z",
+      "side": 1,
+      "message": "nit: There are no other uses of c++ style (//) comments in this file. I\u0027m not sure if upstream will care or not here just something of note",
+      "revId": "dc5d00a6469073cb4a2610628006204339453a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
