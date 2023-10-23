@@ -16,6 +16,23 @@
       "message": "Merge approved in b/275493611#comment58",
       "revId": "ee5e778924c010e48abf757bdbcc2d189f6a8781",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d100dc_cb2ac68b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416787
+      },
+      "writtenOn": "2023-10-23T02:42:29Z",
+      "side": 1,
+      "message": "@Reka, Derek,\n\nCould you help to submit CQ, thanks.",
+      "revId": "ee5e778924c010e48abf757bdbcc2d189f6a8781",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
