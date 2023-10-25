@@ -16,6 +16,23 @@
       "message": "@",
       "revId": "1ada8c9491ba3f976177441bd58286c2d3107b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4108d7_1c97a26a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2023-10-25T22:26:59Z",
+      "side": 1,
+      "message": "+Matthew, based on the bug b/307414299 and the regression point, it looks like we broke hwsim mac80211 for other tests.",
+      "revId": "1ada8c9491ba3f976177441bd58286c2d3107b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
