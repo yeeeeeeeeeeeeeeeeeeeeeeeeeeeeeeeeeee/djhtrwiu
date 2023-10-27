@@ -34,6 +34,24 @@
       "parentUuid": "64f25a14_1fef25f8",
       "revId": "c746415212a408fbfceba0aca63141baa6e54496",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ebf03f_47b179c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-10-27T15:14:39Z",
+      "side": 1,
+      "message": "Hi,\n\nThe merge request is being performed in b/302988708, while the bug listed in the commit message is b/295134100.\n\nIn the future, please perform the merge request in the original bug. For now, please update the commit message to also include b/302988708.",
+      "parentUuid": "0e73f903_05e18ac3",
+      "revId": "c746415212a408fbfceba0aca63141baa6e54496",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
