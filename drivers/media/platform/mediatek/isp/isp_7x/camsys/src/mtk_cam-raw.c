@@ -418,7 +418,6 @@ static int mtk_cam_raw_res_store(struct mtk_raw_pipeline *pipeline,
 		pipeline->res_config.raw_feature = res_user->raw_res.feature;
 		pipeline->feature_pending = res_user->raw_res.feature;
 		pipeline->feature_active = res_user->raw_res.feature;
-		return 0;
 	}
 
 	/* check user value of raw input parameters */
@@ -1853,10 +1852,16 @@ void stream_on(struct mtk_raw_device *dev, int on)
 	struct mtk_raw_pipeline *pipe;
 	u32 fps_ratio = 1;
 	int feature;
+	struct mtk_cam_ctx *ctx;
 
 	dev_info(dev->dev, "raw %d %s %d\n", dev->id, __func__, on);
 	pipe = dev->pipeline;
 	feature = pipe->feature_active;
+	ctx = mtk_cam_find_ctx(dev->cam, &dev->pipeline->subdev.entity);
+	if (!ctx) {
+		dev_info(dev->dev, "%s: cannot find ctx\n", __func__);
+		return;
+	}
 
 	if (on) {
 #if USINGSCQ
@@ -1883,7 +1888,7 @@ void stream_on(struct mtk_raw_device *dev, int on)
 					     TG_OVERRUN);
 		dev->overrun_debug_dump_cnt = 0;
 		if (mtk_cam_feature_is_time_shared(feature) ||
-			mtk_cam_feature_is_m2m(feature)) {
+			mtk_cam_is_m2m(ctx)) {
 			dev_info(dev->dev, "[%s] M2M view finder disable\n", __func__);
 		} else {
 			val = readl_relaxed(dev->base + REG_TG_VF_CON);
