@@ -6196,7 +6196,7 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *
 				mtk_cam_seninf_set_camtg(ctx->seninf, seninf_pad,
 							PipeIDtoTGIDX(raw_dev->id));
 			}
-		} else if (!mtk_cam_feature_is_m2m(feature_active) &&
+		} else if (!mtk_cam_is_m2m(ctx) &&
 					!mtk_cam_feature_is_time_shared(feature_active)) {
 			mtk_cam_call_seninf_set_pixelmode(ctx, ctx->seninf,
 							  PAD_SRC_RAW0,
@@ -6206,7 +6206,7 @@ int mtk_cam_ctx_stream_on(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device *
 		}
 	}
 
-	if (!mtk_cam_feature_is_m2m(feature_active)) {
+	if (!mtk_cam_is_m2m(ctx)) {
 		for (i = 0 ; i < ctx->used_sv_num ; i++) {
 			/* use 8-pixel mode as default */
 			mtk_cam_call_seninf_set_pixelmode(ctx,
@@ -6403,7 +6403,7 @@ int mtk_cam_ctx_stream_off(struct mtk_cam_ctx *ctx, struct mtk_cam_video_device 
 		ctx->synced = 0;
 	}
 
-	if (!mtk_cam_feature_is_m2m(feature)) {
+	if (!mtk_cam_is_m2m(ctx)) {
 		ret = v4l2_subdev_call(ctx->seninf, video, s_stream, 0);
 		if (ret) {
 			dev_info(cam->dev, "failed to stream off %s:%d\n",
