@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2cc2b3_120a6196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-10-28T02:28:01Z",
+      "side": 1,
+      "message": "Usual CQ nonsense. Grunt kernel is chromeos-5.10. What a waste of resources. Oh well :-(",
+      "revId": "3e342f8c93a3f12ff6f84290cc75d2a1242b9f56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
