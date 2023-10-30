@@ -16,6 +16,24 @@
       "message": "Why are we doing a FROMLIST? This should be a FROMGIT atleast. If we want to do a FROMLIST, we need a bug with steps to recreation and validatios including suspend_stress_test.",
       "revId": "c53486a9e7739e9add26590bcbd3ac7091c9c46c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a900e45a_504f9ec8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2023-10-30T15:53:38Z",
+      "side": 1,
+      "message": "@Lalith, these patches are inflight and we anticipate they will be merged into mainatiners tree soon. I will fix the FROMLIST then but for now i just wanted to make sure we have sufficient time to review.\n\nWe will create a partner bug also.",
+      "parentUuid": "fef7ca0e_445d0b4b",
+      "revId": "c53486a9e7739e9add26590bcbd3ac7091c9c46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
