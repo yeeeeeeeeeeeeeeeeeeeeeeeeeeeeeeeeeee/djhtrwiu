@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef7ca0e_445d0b4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2023-10-30T15:20:31Z",
+      "side": 1,
+      "message": "Why are we doing a FROMLIST? This should be a FROMGIT atleast. If we want to do a FROMLIST, we need a bug with steps to recreation and validatios including suspend_stress_test.",
+      "revId": "c53486a9e7739e9add26590bcbd3ac7091c9c46c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
