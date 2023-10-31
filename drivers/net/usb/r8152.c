@@ -1304,10 +1304,16 @@ int get_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 	if (!tmp)
 		return -ENOMEM;
 
+<<<<<<< HEAD   (6ca32d UPSTREAM: rtc: cmos: Report supported alarm limit to rtc inf)
 	ret = r8152_control_msg(tp, tp->pipe_ctrl_in,
 				RTL8152_REQ_GET_REGS, RTL8152_REQT_READ,
 				value, index, tmp, size, "read");
 
+=======
+	ret = usb_control_msg(tp->udev, tp->pipe_ctrl_in,
+			      RTL8152_REQ_GET_REGS, RTL8152_REQT_READ,
+			      value, index, tmp, size, USB_CTRL_GET_TIMEOUT);
+>>>>>>> BRANCH (d87fdf Linux 6.1.61-rc1)
 	if (ret < 0)
 		memset(data, 0xff, size);
 	else
@@ -1328,9 +1334,15 @@ int set_registers(struct r8152 *tp, u16 value, u16 index, u16 size, void *data)
 	if (!tmp)
 		return -ENOMEM;
 
+<<<<<<< HEAD   (6ca32d UPSTREAM: rtc: cmos: Report supported alarm limit to rtc inf)
 	ret = r8152_control_msg(tp, tp->pipe_ctrl_out,
 				RTL8152_REQ_SET_REGS, RTL8152_REQT_WRITE,
 				value, index, tmp, size, "write");
+=======
+	ret = usb_control_msg(tp->udev, tp->pipe_ctrl_out,
+			      RTL8152_REQ_SET_REGS, RTL8152_REQT_WRITE,
+			      value, index, tmp, size, USB_CTRL_SET_TIMEOUT);
+>>>>>>> BRANCH (d87fdf Linux 6.1.61-rc1)
 
 	kfree(tmp);
 
@@ -9615,6 +9627,7 @@ static u8 __rtl_get_hw_ver(struct usb_device *udev)
 	if (!tmp)
 		return 0;
 
+<<<<<<< HEAD   (6ca32d UPSTREAM: rtc: cmos: Report supported alarm limit to rtc inf)
 	/* Retry up to 3 times in case there is a transitory error. We do this
 	 * since retrying a read of the version is always safe and this
 	 * function doesn't take advantage of r8152_control_msg().
@@ -9632,6 +9645,14 @@ static u8 __rtl_get_hw_ver(struct usb_device *udev)
 
 	if (i != 0 && ret > 0)
 		dev_warn(&udev->dev, "Needed %d retries to read version\n", i);
+=======
+	ret = usb_control_msg(udev, usb_rcvctrlpipe(udev, 0),
+			      RTL8152_REQ_GET_REGS, RTL8152_REQT_READ,
+			      PLA_TCR0, MCU_TYPE_PLA, tmp, sizeof(*tmp),
+			      USB_CTRL_GET_TIMEOUT);
+	if (ret > 0)
+		ocp_data = (__le32_to_cpu(*tmp) >> 16) & VERSION_MASK;
+>>>>>>> BRANCH (d87fdf Linux 6.1.61-rc1)
 
 	kfree(tmp);
 
