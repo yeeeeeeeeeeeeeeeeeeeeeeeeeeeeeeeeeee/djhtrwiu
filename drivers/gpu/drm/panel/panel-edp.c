@@ -266,6 +266,9 @@ static unsigned int panel_edp_get_timings_modes(struct panel_edp *panel,
 		if (panel->desc->num_timings == 1)
 			mode->type |= DRM_MODE_TYPE_PREFERRED;
 
+		// hardcoded mode presents, unset preferred modes read from edid.
+		drm_mode_unset_preferred_modes(connector);
+
 		drm_mode_probed_add(connector, mode);
 		num++;
 	}
@@ -296,6 +299,9 @@ static unsigned int panel_edp_get_display_modes(struct panel_edp *panel,
 			mode->type |= DRM_MODE_TYPE_PREFERRED;
 
 		drm_mode_set_name(mode);
+
+		// hardcoded mode presents, unset preferred modes read from edid.
+		drm_mode_unset_preferred_modes(connector);
 
 		drm_mode_probed_add(connector, mode);
 		num++;
@@ -338,6 +344,7 @@ static int panel_edp_get_non_edid_modes(struct panel_edp *panel,
 		mode = drm_mode_duplicate(connector->dev,
 					  &panel->override_mode);
 		if (mode) {
+			drm_mode_unset_preferred_modes(connector);
 			drm_mode_probed_add(connector, mode);
 			num = 1;
 		} else {
