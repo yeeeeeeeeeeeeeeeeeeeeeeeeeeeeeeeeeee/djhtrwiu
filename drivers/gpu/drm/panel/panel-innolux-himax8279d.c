@@ -36,6 +36,7 @@ struct panel_desc {
 	const struct panel_init_cmd *init_cmds;
 	unsigned int lanes;
 	bool discharge_on_disable;
+	bool lp11_before_reset;
 };
 
 struct inx_panel {
@@ -296,6 +297,11 @@ static int inx_panel_prepare(struct drm_panel *panel)
 
 	usleep_range(5000, 10000);
 
+	if (inx->desc->lp11_before_reset) {
+		mipi_dsi_dcs_nop(inx->dsi);
+		usleep_range(1000, 2000);
+	}
+
 	gpiod_set_value(inx->enable_gpio, 1);
 	usleep_range(1000, 2000);
 	gpiod_set_value(inx->enable_gpio, 0);
@@ -356,6 +362,7 @@ static const struct panel_desc starry_qfh032011_53g_desc = {
 		      MIPI_DSI_MODE_LPM,
 	.init_cmds = starry_qfh032011_53g_init_cmd,
 	.discharge_on_disable = false,
+	.lp11_before_reset = true,
 };
 
 static int inx_panel_get_modes(struct drm_panel *panel,
