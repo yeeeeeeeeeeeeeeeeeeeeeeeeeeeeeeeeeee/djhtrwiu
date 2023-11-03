@@ -58,9 +58,12 @@ struct apu_ipi_desc {
 };
 
 struct mtk_share_obj {
-	//u32 id;
-	//u32 len;
 	u8 share_buf[APU_SHARE_BUFFER_SIZE];
+};
+
+struct mtk_ipi_task {
+	int id;
+	int len;
 };
 
 void apu_ipi_remove(struct mtk_apu *apu);

@@ -143,6 +143,7 @@ struct mtk_apu {
 	struct mtk_share_obj *recv_buf;
 	dma_addr_t send_buf_da;
 	struct mtk_share_obj *send_buf;
+	struct mtk_ipi_task ipi_task;
 
 	struct work_struct timesync_work;
 

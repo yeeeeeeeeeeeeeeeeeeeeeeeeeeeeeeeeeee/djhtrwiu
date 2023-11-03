@@ -23,7 +23,9 @@ struct mtk_apu_mailbox {
 	u32 msgs[MSG_MBOX_SLOTS];
 };
 
-static irqreturn_t mtk_apu_mailbox_threaded_irq(int irq, void *dev_id)
+static void (*apu_bottom_half_handler)(void);
+
+static irqreturn_t mtk_apu_mailbox_irq_top_half(int irq, void *dev_id)
 {
 	struct mtk_apu_mailbox *mbox = dev_id;
 	struct mbox_chan *link = &mbox->controller.chans[0];
@@ -35,8 +37,27 @@ static irqreturn_t mtk_apu_mailbox_threaded_irq(int irq, void *dev_id)
 	mbox_chan_received_data(link, &mbox->msgs);
 	writel(readl(mbox->regs + OUTBOX_IRQ), mbox->regs + OUTBOX_IRQ);
 
+	return IRQ_WAKE_THREAD;
+}
+
+static irqreturn_t mtk_apu_mailbox_irq_btm_half(int irq, void *dev_id)
+{
+	if (apu_bottom_half_handler != NULL)
+		apu_bottom_half_handler();
+	else
+		pr_err("MTK APU mailbox: bottom half handler is not registered\n");
+
 	return IRQ_HANDLED;
 }
+
+void register_mtk_mbox_bottom_half_handler(void (*handler)(void))
+{
+	if (apu_bottom_half_handler == NULL)
+		apu_bottom_half_handler = handler;
+	else
+		pr_err("MTK APU mailbox: bottom half handler already registered\n");
+}
+EXPORT_SYMBOL_NS(register_mtk_mbox_bottom_half_handler, MTK_APU_MBOX);
 
 static int mtk_apu_mailbox_send_data(struct mbox_chan *chan, void *data)
 {
@@ -111,7 +132,8 @@ static int mtk_apu_mailbox_probe(struct platform_device *pdev)
 		return irq;
 	}
 
-	ret = devm_request_threaded_irq(dev, irq, NULL, mtk_apu_mailbox_threaded_irq, IRQF_ONESHOT,
+	ret = devm_request_threaded_irq(dev, irq, mtk_apu_mailbox_irq_top_half,
+					mtk_apu_mailbox_irq_btm_half, IRQF_ONESHOT,
 					dev_name(dev), mbox);
 	if (ret) {
 		dev_err(dev, "Failed to register mtk apu mailbox IRQ: %d\n", ret);

@@ -25,6 +25,9 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
+MODULE_IMPORT_NS(MTK_APU_MBOX);
+void register_mtk_mbox_bottom_half_handler(void (*handler)(void));
+
 struct apu_mbox_hdr {
 	unsigned int id;
 	unsigned int len;
@@ -40,6 +43,8 @@ static unsigned int rx_serial_no;
 static struct mutex affin_lock;
 static unsigned int affin_depth;
 static struct mtk_apu *g_apu;
+
+u8 temp_buf[sizeof(struct mtk_share_obj)];
 
 static inline void dump_msg_buf(struct mtk_apu *apu, void *data, uint32_t len)
 {
@@ -319,33 +324,15 @@ static void apu_init_ipi_handler(void *data, unsigned int len, void *priv)
 	wake_up_interruptible(&apu->run.wq);
 }
 
-static void apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
+static void apu_ipi_bottom_handle(void)
 {
-	struct mtk_apu *apu = container_of(cl, struct mtk_apu, cl);
-	struct mtk_share_obj *recv_obj = apu->recv_buf;
-	struct apu_mbox_hdr *hdr = mssg;
-	u8 temp_buf[sizeof(struct mtk_share_obj)];
-	u32 id, len, calc_csum;
+	struct mtk_apu *apu = g_apu;
+	u32 id, len;
+	id = apu->ipi_task.id;
+	len = apu->ipi_task.len;
 
-	if (hdr->serial_no != rx_serial_no) {
-		dev_info(apu->dev, "unmatched serial_no: curr=%u, recv=%u\n",
-			 rx_serial_no, hdr->serial_no);
-	}
-	rx_serial_no++;
-
-	id = hdr->id;
-	len = hdr->len;
-
-	if (hdr->len > APU_SHARE_BUFFER_SIZE) {
-		dev_info(apu->dev, "IPI message too long(len %d, max %d)",
-			 len, APU_SHARE_BUFFER_SIZE);
+	if (id < 0)
 		return;
-	}
-
-	if (id >= APU_IPI_MAX) {
-		dev_info(apu->dev, "no such IPI id = %d", id);
-		return;
-	}
 
 	mutex_lock(&apu->ipi_desc[id].lock);
 	if (!apu->ipi_desc[id].handler) {
@@ -354,8 +341,42 @@ static void apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 		return;
 	}
 
-	memcpy_fromio(temp_buf, &recv_obj->share_buf, len);
-	calc_csum = calculate_csum(temp_buf, len);
+	apu->ipi_desc[id].handler(temp_buf, len, apu->ipi_desc[id].priv);
+	ipi_usage_cnt_update(apu, id, -1);
+	mutex_unlock(&apu->ipi_desc[id].lock);
+
+	apu->ipi_id_ack[id] = true;
+	wake_up(&apu->ack_wq);
+}
+
+static void apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
+{
+	struct mtk_apu *apu = container_of(cl, struct mtk_apu, cl);
+	struct mtk_share_obj *recv_obj = apu->recv_buf;
+	struct apu_mbox_hdr *hdr = mssg;
+	u32 calc_csum;
+
+	if (hdr->len > APU_SHARE_BUFFER_SIZE) {
+		dev_info(apu->dev, "IPI message too long(len %d, max %d)",
+			 hdr->len, APU_SHARE_BUFFER_SIZE);
+		apu->ipi_task.id = -1;
+		return;
+	}
+
+	if (hdr->id >= APU_IPI_MAX) {
+		dev_info(apu->dev, "no such IPI id = %d", hdr->id);
+		apu->ipi_task.id = -1;
+		return;
+	}
+
+	if (hdr->serial_no != rx_serial_no) {
+		dev_info(apu->dev, "unmatched serial_no: curr=%u, recv=%u\n",
+			 rx_serial_no, hdr->serial_no);
+	}
+	rx_serial_no++;
+
+	memcpy_fromio(temp_buf, &recv_obj->share_buf, hdr->len);
+	calc_csum = calculate_csum(temp_buf, hdr->len);
 	if (calc_csum != hdr->csum) {
 		dev_info(apu->dev, "csum error: recv=0x%08x, calc=0x%08x\n",
 			 hdr->csum, calc_csum);
@@ -364,12 +385,8 @@ static void apu_ipi_handle_rx(struct mbox_client *cl, void *mssg)
 #endif
 	}
 
-	apu->ipi_desc[id].handler(temp_buf, len, apu->ipi_desc[id].priv);
-	ipi_usage_cnt_update(apu, id, -1);
-	mutex_unlock(&apu->ipi_desc[id].lock);
-
-	apu->ipi_id_ack[id] = true;
-	wake_up(&apu->ack_wq);
+	apu->ipi_task.id = hdr->id;
+	apu->ipi_task.len = hdr->len;
 }
 
 static int apu_send_ipi(struct platform_device *pdev, u32 id, void *buf,
@@ -553,6 +570,8 @@ int apu_ipi_init(struct platform_device *pdev, struct mtk_apu *apu)
 			ret);
 		return ret;
 	}
+
+	register_mtk_mbox_bottom_half_handler(apu_ipi_bottom_handle);
 
 	/* add rpmsg subdev */
 	apu_add_rpmsg_subdev(apu);
