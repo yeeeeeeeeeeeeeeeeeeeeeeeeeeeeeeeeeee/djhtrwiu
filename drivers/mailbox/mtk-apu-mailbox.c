@@ -7,12 +7,14 @@
 #include <linux/interrupt.h>
 #include <linux/mailbox_controller.h>
 #include <linux/platform_device.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
 
 #define INBOX		(0x0)
 #define OUTBOX		(0x20)
 #define INBOX_IRQ	(0xc0)
 #define OUTBOX_IRQ	(0xc4)
 #define INBOX_IRQ_MASK	(0xd0)
+#define THERMAL_SYNC (0x444)
 
 #define MSG_MBOX_SLOTS	(4)
 
@@ -67,15 +69,26 @@ static int mtk_apu_mailbox_send_data(struct mbox_chan *chan, void *data)
 	struct mtk_apu_mailbox *mbox = container_of(chan->mbox,
 						    struct mtk_apu_mailbox,
 						    controller);
-	int i;
+	int i, temp;
+	unsigned int ipi_id = ((u32 *)data)[0];
 
-	/*
-	 *	Set lowest MSG_MBOX_SLOTS-1 bits to 1, trigger the mtk_apu_mailbox
-	 *	to send data after write MSG_MBOX_SLOT message.
-	 */
-	writel(GENMASK(MSG_MBOX_SLOTS-2, 0), mbox->regs + INBOX_IRQ_MASK);
-	for (i = 0; i < MSG_MBOX_SLOTS; i++)
-		writel(((u32 *)data)[i], mbox->regs + INBOX + i * sizeof(u32));
+	if (ipi_id < APU_IPI_MAX) {
+		/*
+		 *	Set lowest MSG_MBOX_SLOTS-1 bits to 1, trigger the mtk_apu_mailbox
+		 *	to send data after write MSG_MBOX_SLOT message.
+		 */
+		writel(GENMASK(MSG_MBOX_SLOTS-2, 0), mbox->regs + INBOX_IRQ_MASK);
+		for (i = 0; i < MSG_MBOX_SLOTS; i++)
+			writel(((u32 *)data)[i], mbox->regs + INBOX + i * sizeof(u32));
+	}
+	else if (ipi_id == APU_TEMP_SYNC) {
+		temp = ((u32 *)data)[1];
+		pr_info("[Karl] temp = %d\n", temp);
+		writel(temp, mbox->regs + THERMAL_SYNC);
+	}
+	else {
+		pr_err("%s: Invalid ipi_id = %d\n", __func__, ipi_id);
+	}
 
 	return 0;
 }
@@ -116,7 +129,7 @@ static int mtk_apu_mailbox_probe(struct platform_device *pdev)
 	mbox->controller.txpoll_period = 1;
 	mbox->controller.ops = &mtk_apu_mailbox_ops;
 	mbox->controller.dev = dev;
-	mbox->controller.num_chans = 1;
+	mbox->controller.num_chans = 8;
 	mbox->controller.chans = devm_kcalloc(dev, mbox->controller.num_chans,
 					      sizeof(*mbox->controller.chans),
 					      GFP_KERNEL);

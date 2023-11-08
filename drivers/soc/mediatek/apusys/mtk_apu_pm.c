@@ -3,11 +3,13 @@
  * Copyright (c) 2023 MediaTek Inc.
  */
 
+#include <linux/mailbox_client.h>
 #include <linux/mfd/syscon.h>
 #include <linux/of_device.h>
 #include <linux/pm_domain.h>
 #include <linux/regmap.h>
 #include <linux/regulator/consumer.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
 #include <linux/soc/mediatek/mtk_apu_secure.h>
 #include <linux/thermal.h>
 
@@ -19,14 +21,6 @@
 
 #define to_mtk_apu_domain(gpd) container_of(gpd, struct mtk_apu_domain, genpd)
 
-struct mtk_apu_top_domain {
-	u32 mbox_thermal_sync_temp;
-};
-
-static struct mtk_apu_top_domain mt8188_top_reg = {
-	.mbox_thermal_sync_temp = 0x444,
-};
-
 struct apusys {
 	struct device *dev;
 	struct regmap *mbox;
@@ -37,6 +31,8 @@ struct apusys {
 	struct timer_list thermal_timer;
 	const struct mtk_apu_pm_data *data;
 	struct genpd_onecell_data pd_data;
+	struct mbox_client cl;
+	struct mbox_chan *ch;
 	struct generic_pm_domain *domains[];
 };
 
@@ -50,7 +46,6 @@ struct mtk_apu_domain {
 struct mtk_apu_domain_data {
 	int domain_idx;
 	char *name;
-	struct mtk_apu_top_domain *topd;
 	unsigned caps: 8;
 };
 
@@ -64,7 +59,6 @@ static const struct mtk_apu_domain_data mtk_apu_domain_data_mt8188[] = {
 		.domain_idx = MTK_APU_TOP_DOMAIN_ID,
 		.name       = "mtk-apu-top",
 		.caps       = MTK_APU_PD_THERMAL_TIMER,
-		.topd       = &mt8188_top_reg,
 	}
 };
 
@@ -75,9 +69,8 @@ static const struct mtk_apu_pm_data mt8188_apu_pm_data = {
 
 static void apu_temperature_remote_sync(struct apusys *apusys)
 {
-	struct generic_pm_domain *genpd = apusys->domains[MTK_APU_TOP_DOMAIN_ID];
 	struct device *dev = apusys->dev;
-	struct mtk_apu_domain *pd = to_mtk_apu_domain(genpd);
+	struct apu_mbox_hdr hdr;
 	struct thermal_zone_device *apu_tz;
 	int temp = 0;
 	int ret;
@@ -96,17 +89,25 @@ static void apu_temperature_remote_sync(struct apusys *apusys)
 	if (ret)
 		goto out;
 
-	if (regmap_write(apusys->mbox,
-			 pd->data->topd->mbox_thermal_sync_temp, temp))
-		dev_info(dev, "%s: update mtk apu temperature failed\n", __func__);
+	hdr.id = APU_TEMP_SYNC;
+	hdr.len = temp;
+	hdr.csum = 0;
+	hdr.serial_no = 0;
+	ret = mbox_send_message(apusys->ch, &hdr);
+	if (ret < 0)
+		dev_err(dev, "%s: failed to send msg, ret=%d\n", __func__, ret);
 
 	return;
 out:
 	temp = THERMAL_TEMP_INVALID;
 
-	if (regmap_write(apusys->mbox,
-			 pd->data->topd->mbox_thermal_sync_temp, temp))
-		dev_info(dev, "%s: update mtk apu temperature failed\n", __func__);
+	hdr.id = APU_TEMP_SYNC;
+	hdr.len = temp;
+	hdr.csum = 0;
+	hdr.serial_no = 0;
+	ret = mbox_send_message(apusys->ch, &hdr);
+	if (ret < 0)
+		dev_err(dev, "%s: failed to send msg, ret=%d\n", __func__, ret);
 }
 
 static void mtk_apu_update_temperature_work(struct work_struct *work)
@@ -354,6 +355,7 @@ static int mtk_apu_pm_probe(struct platform_device *pdev)
 	const struct mtk_apu_pm_data *data;
 	struct device_node *node;
 	struct apusys *apusys;
+	struct mbox_client *cl;
 	int ret;
 
 	data = of_device_get_match_data(&pdev->dev);
@@ -381,11 +383,20 @@ static int mtk_apu_pm_probe(struct platform_device *pdev)
 		apusys->vsram_supply = NULL;
 	}
 
-	/* apusys mbox */
-	apusys->mbox = syscon_regmap_lookup_by_phandle_optional(
-						np, "mediatek,apu-mbox");
-	if (IS_ERR(apusys->mbox))
-		dev_dbg(dev, "No optional phandle mediatek apu-mbox\n");
+	/* register mtk apusys mbox channel */
+	cl = &apusys->cl;
+	cl->dev = dev;
+	cl->tx_block = false;
+	cl->knows_txdone = false;
+
+	apusys->ch = mbox_request_channel(cl, 0);
+
+	if (IS_ERR(apusys->ch)) {
+		ret = PTR_ERR(apusys->ch);
+		if (ret != -EPROBE_DEFER)
+			dev_err(dev, "Failed to request mbox chan, ret %d\n", ret);
+		return ret;
+	}
 
 	/* thermal timer */
 	mtk_apu_thermal_timer_init(dev);

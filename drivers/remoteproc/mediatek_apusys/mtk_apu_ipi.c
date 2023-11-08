@@ -21,6 +21,7 @@
 
 #include <linux/remoteproc/mediatek_apusys/mtk_apu.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_config.h>
+#include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi_config.h>
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_excep.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
@@ -28,12 +29,6 @@
 MODULE_IMPORT_NS(MTK_APU_MBOX);
 void register_mtk_mbox_bottom_half_handler(void (*handler)(void));
 
-struct apu_mbox_hdr {
-	unsigned int id;
-	unsigned int len;
-	unsigned int serial_no;
-	unsigned int csum;
-};
 static struct lock_class_key ipi_lock_key[APU_IPI_MAX];
 
 static unsigned int tx_serial_no;

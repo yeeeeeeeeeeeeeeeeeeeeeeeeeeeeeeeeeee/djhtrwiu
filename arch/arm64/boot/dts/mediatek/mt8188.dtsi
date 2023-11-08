@@ -4315,7 +4315,7 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 			#power-domain-cells = <1>;
-			mediatek,apu-mbox = <&apu_mailbox>;
+			mboxes = <&apu_mailbox 1>;
 			apu_top: power-domain@0 {
 				reg = <0>;
 				#power-domain-cells = <0>;

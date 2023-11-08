@@ -39,6 +39,15 @@ enum {
 	APU_IPI_MAX,
 };
 
+#define APU_TEMP_SYNC (APU_IPI_MAX + 1)
+
+struct apu_mbox_hdr {
+	unsigned int id;
+	unsigned int len;
+	unsigned int serial_no;
+	unsigned int csum;
+};
+
 struct apu_run {
 	s8 fw_ver[APU_FW_VER_LEN];
 	u32 signaled;
