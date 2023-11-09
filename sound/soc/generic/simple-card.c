@@ -292,6 +292,7 @@ static int simple_dai_link_of(struct asoc_simple_priv *priv,
 	char prop[128];
 	char *prefix = "";
 	int ret, single_cpu = 0;
+	static unsigned cnt = 0;
 
 	cpu  = np;
 	node = of_get_parent(np);
@@ -318,7 +319,7 @@ static int simple_dai_link_of(struct asoc_simple_priv *priv,
 		goto dai_link_of_err;
 
 	snprintf(dai_name, sizeof(dai_name),
-		 "%s-%s", cpus->dai_name, codecs->dai_name);
+		 "%s-%s-%u", cpus->dai_name, codecs->dai_name, cnt++);
 
 	asoc_simple_canonicalize_cpu(cpus, single_cpu);
 	asoc_simple_canonicalize_platform(platforms, cpus);
