@@ -715,30 +715,44 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
 
 	field->hidinput = hidinput;
 
-	if (field->flags & HID_MAIN_ITEM_CONSTANT)
+	if (field->flags & HID_MAIN_ITEM_CONSTANT) {
+		printk("1hello whale! usage: %x code: %x, same to telephony %x, %d", usage->hid & HID_USAGE_PAGE, usage->hid & HID_USAGE, HID_UP_TELEPHONY, HID_UP_TELEPHONY == (usage->hid & HID_USAGE_PAGE));
 		goto ignore;
 
+	}
+		
 	/* Ignore if report count is out of bounds. */
-	if (field->report_count < 1)
+	if (field->report_count < 1) {
+		printk("2hello whale! usage: %x code: %x, same to telephony %x, %d", usage->hid & HID_USAGE_PAGE, usage->hid & HID_USAGE, HID_UP_TELEPHONY, HID_UP_TELEPHONY == (usage->hid & HID_USAGE_PAGE));
 		goto ignore;
+	}
+		
 
 	/* only LED and HAPTIC usages are supported in output fields */
 	if (field->report_type == HID_OUTPUT_REPORT &&
 	    (usage->hid & HID_USAGE_PAGE) != HID_UP_LED &&
 	    (usage->hid & HID_USAGE_PAGE) != HID_UP_HAPTIC) {
+		printk("3hello whale! usage: %x code: %x, same to telephony %x, %d", usage->hid & HID_USAGE_PAGE, usage->hid & HID_USAGE, HID_UP_TELEPHONY, HID_UP_TELEPHONY == (usage->hid & HID_USAGE_PAGE));
 		goto ignore;
 	}
 
 	if (device->driver->input_mapping) {
 		int ret = device->driver->input_mapping(device, hidinput, field,
 				usage, &bit, &max);
-		if (ret > 0)
+		if (ret > 0) {
+			printk("4hello whale! usage: %x code: %x, same to telephony %x, %d ret=%d func:%pF",
+				usage->hid & HID_USAGE_PAGE, usage->hid & HID_USAGE, HID_UP_TELEPHONY, HID_UP_TELEPHONY == (usage->hid & HID_USAGE_PAGE), ret, device->driver->input_mapping);
 			goto mapped;
-		if (ret < 0)
+		}
+		if (ret < 0) {
+			printk("4hello whale! usage: %x code: %x, same to telephony %x, %d ret=%d func:%pF",
+				usage->hid & HID_USAGE_PAGE, usage->hid & HID_USAGE, HID_UP_TELEPHONY, HID_UP_TELEPHONY == (usage->hid & HID_USAGE_PAGE), ret, device->driver->input_mapping);
 			goto ignore;
+		}
 	}
 
 	switch (usage->hid & HID_USAGE_PAGE) {
+	printk("5hello whale! usage: %x code: %x, same to telephony %x, %d", usage->hid & HID_USAGE_PAGE, usage->hid & HID_USAGE, HID_UP_TELEPHONY, HID_UP_TELEPHONY == (usage->hid & HID_USAGE_PAGE));
 	case HID_UP_UNDEFINED:
 		goto ignore;
 
@@ -1025,7 +1039,10 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
 
 	case HID_UP_TELEPHONY:
 		switch (usage->hid & HID_USAGE) {
-		case 0x2f: map_key_clear(KEY_MICMUTE);		break;
+		case 0x2f: {
+			map_key_clear(KEY_MICMUTE);		
+			break;
+		}
 		case 0xb0: map_key_clear(KEY_NUMERIC_0);	break;
 		case 0xb1: map_key_clear(KEY_NUMERIC_1);	break;
 		case 0xb2: map_key_clear(KEY_NUMERIC_2);	break;

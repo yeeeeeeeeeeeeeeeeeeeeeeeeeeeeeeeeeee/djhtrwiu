@@ -103,14 +103,17 @@ static int plantronics_input_mapping(struct hid_device *hdev,
  */
 
 ignored:
+	printk("plantronics ignored.");
 	return -1;
 
 defaulted:
+	printk("plantronics defaulted.");
 	hid_dbg(hdev, "usage: %08x (appl: %08x) - defaulted\n",
 		usage->hid, field->application);
 	return 0;
 
 mapped:
+	printk("plantronics mapped.");
 	hid_map_usage_clear(hi, usage, bit, max, EV_KEY, mapped_key);
 	hid_dbg(hdev, "usage: %08x (appl: %08x) - mapped to key %d\n",
 		usage->hid, field->application, mapped_key);
