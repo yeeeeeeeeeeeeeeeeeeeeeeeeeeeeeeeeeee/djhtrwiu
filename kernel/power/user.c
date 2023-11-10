@@ -300,15 +300,17 @@ struct snapshot_bio_batch {
 	atomic_t 		error;
 	sector_t 		sector;
 	struct blk_plug		plug;
+	struct block_device    *bdev;
 };
 
-static void snapshot_bio_batch_init(struct snapshot_bio_batch *batch)
+static void snapshot_bio_batch_init(struct snapshot_bio_batch *batch, struct block_device *bdev)
 {
 	atomic_set(&batch->count, 0);
 	init_waitqueue_head(&batch->wait);
 	atomic_set(&batch->error, BLK_STS_OK);
 	batch->sector = 0;
 	blk_start_plug(&batch->plug);
+	batch->bdev = bdev;
 }
 
 static void snapshot_bio_batch_finish(struct snapshot_bio_batch *batch)
@@ -342,35 +344,30 @@ static int snapshot_bio_batch_wait(struct snapshot_bio_batch *batch)
 	return blk_status_to_errno(atomic_read(&batch->error));
 }
 
-static int snapshot_submit_io(int op, int op_flags, struct snapshot_bio_batch *batch,
-		struct snapshot_data *data)
+static int snapshot_submit_io(int op, int op_flags, struct snapshot_bio_batch *batch, void *data)
 {
 	struct bio *bio = bio_alloc(GFP_NOIO | __GFP_HIGH, 1);
 	if (!bio)
 		return -ENOMEM;
 
-	if (bio_add_page(bio, virt_to_page(data_of(data->handle)), PAGE_SIZE, 0) < PAGE_SIZE) {
+	if (data && !bio_add_page(bio, virt_to_page(data), PAGE_SIZE, 0)) {
 		pr_err("Adding page to bio failed at %llu\n",
 		       (unsigned long long)bio->bi_iter.bi_sector);
 		bio_put(bio);
 		return -EFAULT;
 	}
 
-	bio_set_dev(bio, data->bdev);
+	bio_set_dev(bio, batch->bdev);
 	bio->bi_iter.bi_sector = batch->sector;
 	bio->bi_opf = op | op_flags;
 	bio->bi_end_io = snapshot_bio_end_io;
 	bio->bi_private = batch;
-	if (op == REQ_OP_WRITE || data->handle.sync_read)
-		bio->bi_opf |= REQ_SYNC;
-	if (op == REQ_OP_WRITE)
-		bio->bi_opf |= REQ_FUA;
-
-	batch->sector += PAGE_SECTORS;
+	if (bio_has_data(bio))
+		batch->sector += PAGE_SECTORS;
 	atomic_inc(&batch->count);
 	submit_bio(bio);
 
-	if (data->handle.sync_read)
+	if (bio->bi_opf & REQ_SYNC)
 		return snapshot_bio_batch_wait(batch);
 
 	return 0;
@@ -382,7 +379,7 @@ static int snapshot_rw_block_device(int direction, struct snapshot_data *data) {
 	int res;
 
 	BUG_ON(direction != WRITE && direction != READ);
-	snapshot_bio_batch_init(&batch);
+	snapshot_bio_batch_init(&batch, data->bdev);
 
 	while (atomic_read(&batch.error) == BLK_STS_OK) {
 		/* When writing we're reading from the snapshot, vice-versa. */
@@ -395,7 +392,8 @@ static int snapshot_rw_block_device(int direction, struct snapshot_data *data) {
 			break;
 
 		res = snapshot_submit_io(direction == WRITE ? REQ_OP_WRITE : REQ_OP_READ,
-				REQ_IDLE, &batch, data);
+				REQ_IDLE | (data->handle.sync_read ? REQ_SYNC : 0),
+				&batch, data_of(data->handle));
 		if (res)
 			break;
 	}
@@ -405,6 +403,10 @@ static int snapshot_rw_block_device(int direction, struct snapshot_data *data) {
 
 	if (!res)
 		res = blk_status_to_errno(atomic_read(&batch.error));
+
+	/* Issue a final flush to make sure everything is commited to disk */
+	if (!res && direction == WRITE)
+		res = snapshot_submit_io(REQ_OP_WRITE, REQ_FUA | REQ_SYNC | REQ_PREFLUSH, &batch, NULL);
 
 	if (!res)
 		swsusp_show_speed(start, ktime_get(), batch.sector >> PAGE_SECTORS_SHIFT, "transferred image via ioctl");
