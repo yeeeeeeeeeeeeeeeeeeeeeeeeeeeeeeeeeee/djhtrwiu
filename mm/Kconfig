@@ -1287,16 +1287,14 @@ config LOCK_MM_AND_FIND_VMA
 	bool
 	depends on !STACK_GROWSUP
 
-config LOW_MEM_NOTIFY
-	bool "Create device that lets processes detect low-memory conditions"
+config MSEAL
 	default n
+	bool "Enable mseal() system call"
+	depends on MMU
 	help
-	  A process can poll the /dev/low_mem device to be notified of
-	  low-memory conditions.  The process can then attempt to free memory
-	  before a OOM condition develops and the OOM killer takes over.  This
-	  is meant to be used in systems with no or very little swap space.  In
-	  the presence of large swap space, the system is likely to become
-	  unusable before the OOM killer is triggered.
+	  Enable the virtual memory sealing.
+	  This feature allows sealing each virtual memory area separately with
+          multiple sealing types.
 
 source "mm/damon/Kconfig"
 
