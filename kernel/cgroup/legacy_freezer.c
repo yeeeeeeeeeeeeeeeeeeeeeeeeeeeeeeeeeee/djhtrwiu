@@ -68,7 +68,12 @@ bool cgroup_freezing(struct task_struct *task)
 	bool ret;
 
 	rcu_read_lock();
+	/* Check if the cgroup is still FREEZING, but not FROZEN. The extra
+	 * !FROZEN check is required, because the FREEZING bit is not cleared
+	 * when FROZEN is reached.
+	 */
 	ret = task_freezer(task)->state & CGROUP_FREEZING;
+	ret = ret && !(task_freezer(task)->state & CGROUP_FROZEN);
 	rcu_read_unlock();
 
 	return ret;
