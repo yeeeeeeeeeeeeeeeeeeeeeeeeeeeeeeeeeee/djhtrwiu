@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929ced41_8e196d34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2023-11-21T23:12:00Z",
+      "side": 1,
+      "message": "Regarding seanpaulbot\u0027s comment:\n\n```\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n!! NOTE: This patch has been referenced in the Fixes: tag of another commit. As\n!!       such, manual review of this patch is required. If you haven\u0027t already,\n!!       consider backporting the following patch[es]:\n!!  532f0482fc577 wifi: mt76: remove redundent MCU_UNI_CMD_* definitions\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n```\n\nWe don\u0027t want that CL, since it removes a required definition that\u0027s not actually redundant.",
+      "revId": "6d3e7d9ea0542c7e8c0473ac50abec3f417fa863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
