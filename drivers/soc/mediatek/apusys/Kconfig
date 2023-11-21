@@ -25,4 +25,13 @@ config MTK_APUSYS_PM
 	  APU RPC HW for power on/off flow control and
 	  execution in low level driver.
 
+config MTK_APUSYS_DEBUG
+	tristate "MediaTek APUSYS debug"
+	depends on MTK_APUSYS_SUPPORT && DEBUG_FS
+	help
+	  Enable debug facilities of APUSYS, including
+	  trace points and trace tags. Recommended for
+	  analysis resource issues, such as starvation.
+	  Disable, if you don't need them.
+
 endif # MTK_APUSYS

@@ -2576,6 +2576,51 @@
 
 		apusys_power: apusys-power@0x19020000 {
 			compatible = "mediatek,mt8188-apu-power";
+			clocks = <&topckgen CLK_TOP_DSP>,
+				<&topckgen CLK_TOP_DSP1>,
+				<&topckgen CLK_TOP_DSP2>,
+				<&topckgen CLK_TOP_DSP3>,
+				<&topckgen CLK_TOP_DSP4>,
+				<&topckgen CLK_TOP_DSP5>,
+				<&topckgen CLK_TOP_DSP6>,
+				<&topckgen CLK_TOP_DSP7>;
+			clock-names = "clk_top_dsp",
+					"clk_top_dsp1",
+					"clk_top_dsp2",
+					"clk_top_dsp3",
+					"clk_top_dsp4",
+					"clk_top_dsp5",
+					"clk_top_dsp6",
+					"clk_top_dsp7";
+			reg = <0 0x10006000 0 0x1000>,		// sys_spm
+				<0 0x19020000 0 0x1000>,		// apu_rcx
+				<0 0x190e0000 0 0x1000>,		// apu_vcore
+				<0 0x190e1000 0 0x1000>,		// apu_md32_mbox
+				<0 0x190f0000 0 0x1000>,		// apu_rpc
+				<0 0x190f1000 0 0x1000>,		// apu_pcu
+				<0 0x190f2000 0 0x1000>,		// apu_ao_ctl
+				<0 0x190f3000 0 0x1000>,		// apu_pll
+				<0 0x190f4000 0 0x1000>,		// apu_acc
+				<0 0x190f6000 0 0x1000>,		// apu_are0
+				<0 0x190f7000 0 0x1000>,		// apu_are1
+				<0 0x190f8000 0 0x1000>,		// apu_are2
+				<0 0x19100000 0 0x40000>,		// apu_acx0
+				<0 0x19140000 0 0x1000>;		// apu_acx0_rpc_lite
+			reg-names =
+				"sys_spm",
+				"apu_rcx",
+				"apu_vcore",
+				"apu_md32_mbox",
+				"apu_rpc",
+				"apu_pcu",
+				"apu_ao_ctl",
+				"apu_pll",
+				"apu_acc",
+				"apu_are0",
+				"apu_are1",
+				"apu_are2",
+				"apu_acx0",
+				"apu_acx0_rpc_lite";
 			power-domains = <&apuspm 0>;
 			apusys,thermal-zones = "apu";
 			status = "disabled";
