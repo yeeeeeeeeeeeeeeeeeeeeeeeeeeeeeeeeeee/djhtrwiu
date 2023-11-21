@@ -16,6 +16,23 @@
       "message": "You proably want to",
       "revId": "f195009ecae918bf2c76eb0dd473ec394d43ccd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecedb47_fab2c3db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-11-21T11:50:13Z",
+      "side": 1,
+      "message": "if this was a normal CL you probably would like to take it form upstream:\n\nhttps://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id\u003d5a4e1b5aed2a36a10d6a3b30fafb6b3bf41c3186\n\nBut the CLs are identical here AFAIK",
+      "revId": "f195009ecae918bf2c76eb0dd473ec394d43ccd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
