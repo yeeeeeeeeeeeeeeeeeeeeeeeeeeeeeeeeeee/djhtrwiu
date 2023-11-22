@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a543420_25d2e24e",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 1
+      },
+      "lineNbr": 4185,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-11-22T11:32:33Z",
+      "side": 1,
+      "message": "maybe reg \u003d \u003c0 0x19001000 0 0x1000\u003e, \u003c0 0x19002000 0 0x10\u003e; ?",
+      "range": {
+        "startLine": 4185,
+        "startChar": 9,
+        "endLine": 4185,
+        "endChar": 30
+      },
+      "revId": "2c24a3a402394988dd184c5eb9ec7704844eac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0f60d5_aa9053ce",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-11-22T11:32:33Z",
+      "side": 1,
+      "message": "I don\u0027t think DUMMY is a good name. Maybe SPARE or something.",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "2c24a3a402394988dd184c5eb9ec7704844eac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "860bbeaa_8c048811",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-11-22T11:32:33Z",
+      "side": 1,
+      "message": "How about mtk_apu_mbox_write or something？",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "2c24a3a402394988dd184c5eb9ec7704844eac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05aaa47b_86df1991",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-11-22T11:32:33Z",
+      "side": 1,
+      "message": "please check g_mbox before use",
+      "range": {
+        "startLine": 96,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 19
+      },
+      "revId": "2c24a3a402394988dd184c5eb9ec7704844eac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b727f6_cc736935",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-11-22T11:32:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 31
+      },
+      "revId": "2c24a3a402394988dd184c5eb9ec7704844eac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4940a2b4_c478c14a",
+        "filename": "drivers/mailbox/mtk-apu-mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1561012
+      },
+      "writtenOn": "2023-11-22T11:32:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 20
+      },
+      "revId": "2c24a3a402394988dd184c5eb9ec7704844eac80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
