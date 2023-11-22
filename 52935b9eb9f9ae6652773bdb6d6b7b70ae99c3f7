@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a71d9bd_e0c8ed9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2023-11-22T06:30:10Z",
+      "side": 1,
+      "message": "Hi Steve, Mingjia and I think we\u0027re all set here, just want to make sure if you have any concerns landing this series. \n\nI\u0027ll do CQ+2 tomorrow if you are okay with this, thanks!",
+      "revId": "52935b9eb9f9ae6652773bdb6d6b7b70ae99c3f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
