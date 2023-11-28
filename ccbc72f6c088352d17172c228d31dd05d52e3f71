@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a70e03_e91eac1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523383
+      },
+      "writtenOn": "2023-11-28T22:08:23Z",
+      "side": 1,
+      "message": "imageloader failing on multiple CLs. Just restart for now.",
+      "revId": "ccbc72f6c088352d17172c228d31dd05d52e3f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
