@@ -17,8 +17,7 @@
 #define SPARE_OFF_START	(0x40)
 #define SPARE_OFF_END	(0xB0)
 
-/* We only use 4 slots to do the communication. */
-#define MSG_MBOX_SLOTS	(4)
+#define MSG_MBOX_SLOTS	(8)
 
 struct mtk_apu_mailbox {
 	struct device *dev;
@@ -59,15 +58,21 @@ static int mtk_apu_mailbox_send_data(struct mbox_chan *chan, void *data)
 	struct mtk_apu_mailbox *mbox = container_of(chan->mbox,
 						    struct mtk_apu_mailbox,
 						    controller);
+	int send_cnt = ((int*)data)[0];
 	int i;
 
+	if (send_cnt <= 0 || send_cnt > MSG_MBOX_SLOTS) {
+		pr_err("mtk_apu_mailbox_send_data: invalid send_cnt %d\n", send_cnt);
+		return -EINVAL;
+	}
+
 	/*
-	 *	Set lowest MSG_MBOX_SLOTS-1 bits to 1, trigger the mtk_apu_mailbox
-	 *	to send data after write MSG_MBOX_SLOT message.
+	 *	Set lowest "send_cnt-1" bits to 1, trigger the mtk_apu_mailbox
+	 *	to send data after write "send_cnt" message.
 	 */
-	writel(GENMASK(MSG_MBOX_SLOTS-2, 0), mbox->regs + INBOX_IRQ_MASK);
-	for (i = 0; i < MSG_MBOX_SLOTS; i++)
-		writel(((u32 *)data)[i], mbox->regs + INBOX + i * sizeof(u32));
+	writel(GENMASK(send_cnt-2, 0), mbox->regs + INBOX_IRQ_MASK);
+	for (i = 0; i < send_cnt; i++)
+		writel(((u32 *)data)[i+1], mbox->regs + INBOX + i * sizeof(u32));
 
 	return 0;
 }

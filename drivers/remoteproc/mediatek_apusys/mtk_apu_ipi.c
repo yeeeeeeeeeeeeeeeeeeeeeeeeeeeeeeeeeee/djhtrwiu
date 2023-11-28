@@ -13,11 +13,17 @@
 #include <linux/remoteproc/mediatek_apusys/mtk_apu_ipi_config.h>
 #include <linux/soc/mediatek/mtk_apu_hw_logger.h>
 
+#define APU_MBOX_SEND_CNT 4
+
 struct mtk_apu_mbox_hdr {
 	unsigned int id;
 	unsigned int len;
 	unsigned int serial_no;
 	unsigned int csum;
+};
+struct mtk_apu_mbox_send_hdr {
+	unsigned int send_cnt;
+	struct mtk_apu_mbox_hdr hdr;
 };
 static struct lock_class_key ipi_lock_key[MTK_APU_IPI_MAX];
 
@@ -109,7 +115,7 @@ int mtk_apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 {
 	struct timespec64 ts, te;
 	struct device *dev;
-	struct mtk_apu_mbox_hdr hdr;
+	struct mtk_apu_mbox_send_hdr send_hdr;
 	unsigned long timeout;
 	int ret = 0;
 
@@ -147,12 +153,13 @@ int mtk_apu_ipi_send(struct mtk_apu *apu, u32 id, void *data, u32 len,
 	 */
 	memcpy_toio(apu->send_buf, data, len);
 
-	hdr.id = id;
-	hdr.len = len;
-	hdr.csum = calculate_csum(data, len);
-	hdr.serial_no = tx_serial_no++;
+	send_hdr.send_cnt = APU_MBOX_SEND_CNT;
+	send_hdr.hdr.id = id;
+	send_hdr.hdr.len = len;
+	send_hdr.hdr.csum = calculate_csum(data, len);
+	send_hdr.hdr.serial_no = tx_serial_no++;
 
-	ret = mbox_send_message(apu->ch, &hdr);
+	ret = mbox_send_message(apu->ch, &send_hdr);
 	if (ret < 0) {
 		dev_err(dev, "%s: failed to send msg, ret=%d\n", __func__, ret);
 		goto unlock_mutex;
@@ -185,7 +192,7 @@ unlock_mutex:
 	ts = timespec64_sub(te, ts);
 
 	dev_dbg(dev, "%s: ipi_id=%d, len=%d, csum=%x, serial_no=%d, elapse=%lld\n",
-		__func__, id, len, hdr.csum, hdr.serial_no, timespec64_to_ns(&ts));
+		__func__, id, len, send_hdr.hdr.csum, send_hdr.hdr.serial_no, timespec64_to_ns(&ts));
 
 	return ret;
 }
