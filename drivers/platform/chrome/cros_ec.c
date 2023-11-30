@@ -9,6 +9,7 @@
  * battery charging and regulator control, firmware update.
  */
 
+#include <linux/dmi.h>
 #include <linux/interrupt.h>
 #include <linux/module.h>
 #include <linux/of_platform.h>
@@ -167,6 +168,31 @@ static int cros_ec_ready_event(struct notifier_block *nb,
 
 	return NOTIFY_DONE;
 }
+
+static const struct dmi_system_id untrusted_fw_irq_wake_capable[] = {
+	{
+		.ident = "Brya",
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Brya")
+		}
+	},
+	{
+		.ident = "Brask",
+		.matches = {
+			DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Brask")
+		}
+	}
+}
+MODULE_DEVICE_TABLE(dmi, untrusted_fw_irq_wake_capable);
+
+bool cros_ec_should_force_irq_wake_capable(const struct cros_ec_device *ec_dev)
+{
+	const struct device *dev = ec_dev->dev;
+	if (dev->of_node)
+		return true;
+	return dmi_first_match(untrusted_fw_irq_wake_capable) != NULL;
+}
+EXPORT_SYMBOL(cros_ec_should_force_irq_wake_capable);
 
 /**
  * cros_ec_register() - Register a new ChromeOS EC, using the provided info.
@@ -353,12 +379,6 @@ EXPORT_SYMBOL(cros_ec_suspend_prepare);
 
 static void cros_ec_disable_irq(struct cros_ec_device *ec_dev)
 {
-	struct device *dev = ec_dev->dev;
-	if (device_may_wakeup(dev))
-		ec_dev->wake_enabled = !enable_irq_wake(ec_dev->irq);
-	else
-		ec_dev->wake_enabled = false;
-
 	disable_irq(ec_dev->irq);
 	ec_dev->suspended = true;
 }
@@ -439,9 +459,6 @@ static void cros_ec_enable_irq(struct cros_ec_device *ec_dev)
 {
 	ec_dev->suspended = false;
 	enable_irq(ec_dev->irq);
-
-	if (ec_dev->wake_enabled)
-		disable_irq_wake(ec_dev->irq);
 
 	/*
 	 * Let the mfd devices know about events that occur during

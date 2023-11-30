@@ -12,6 +12,7 @@
 #include <linux/platform_data/cros_ec_commands.h>
 #include <linux/platform_data/cros_ec_proto.h>
 #include <linux/platform_device.h>
+#include <linux/pm_wakeirq.h>
 #include <linux/slab.h>
 
 #include "cros_ec.h"
@@ -309,17 +310,32 @@ static int cros_ec_i2c_probe(struct i2c_client *client)
 
 	err = cros_ec_register(ec_dev);
 	if (err) {
-		dev_err(dev, "cannot register EC\n");
+		dev_err_probe(dev, err, "cannot register EC\n");
 		return err;
 	}
 
-	return 0;
+	// Default to enabling the irq for wake if the I2C subsytem hasn't
+	// already enabled it, and the firmware's advertised irq wake
+	// capability is incorreclty set to false.
+	if (!(client->flags & I2C_CLIENT_WAKE) && cros_ec_should_force_irq_wake_capable(ec_dev)) {
+		err = device_init_wakeup(dev, true);
+		if (err) {
+			dev_err_probe(dev, err, "Failed to init device for wakeup");
+			return err;
+		}
+		err = dev_pm_set_wake_irq(dev, ec_dev->irq);
+	}
+
+	return err;
 }
 
 static void cros_ec_i2c_remove(struct i2c_client *client)
 {
 	struct cros_ec_device *ec_dev = i2c_get_clientdata(client);
+	struct device *dev = ec_dev->dev;
 
+	dev_pm_clear_wake_irq(dev);
+	device_init_wakeup(dev, false);
 	cros_ec_unregister(ec_dev);
 }
 
