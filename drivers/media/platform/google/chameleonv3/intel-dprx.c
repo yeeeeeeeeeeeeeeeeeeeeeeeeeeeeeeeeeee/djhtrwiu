@@ -301,6 +301,8 @@ int intel_dprx_g_edid(void *priv, int index, struct v4l2_edid *edid)
 	return 0;
 }
 
+void chv3_video_reset_fbs(struct chv3_video *video, struct intel_dprx *dprx);
+
 int intel_dprx_s_edid(void *priv, int index, struct v4l2_edid *edid)
 {
 	struct intel_dprx *dprx = priv;
@@ -343,6 +345,7 @@ int intel_dprx_s_edid(void *priv, int index, struct v4l2_edid *edid)
 		 */
 		dprx_set_hpd(dprx, 0);
 		usleep_range(2500, 5000);
+		chv3_video_reset_fbs(dprx->chv3_video, dprx);
 		dp_sink_device_reset(&dprx->sink_dev);
 		dprx_set_hpd(dprx, 1);
 	}

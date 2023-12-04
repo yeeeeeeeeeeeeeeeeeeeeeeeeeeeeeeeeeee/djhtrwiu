@@ -56,4 +56,6 @@ int chv3_fb_register(struct chv3_fb *fb,
 
 void chv3_fb_unregister(struct chv3_fb *fb);
 
+void chv3_fb_runtime_reset(struct chv3_fb *fb);
+
 #endif

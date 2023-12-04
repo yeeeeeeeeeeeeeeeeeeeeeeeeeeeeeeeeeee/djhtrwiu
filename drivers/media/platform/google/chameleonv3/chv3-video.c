@@ -100,10 +100,12 @@ static int chv3_video_register_dprxs(struct chv3_video *video,
 {
 	int res;
 
+	video->dprx_mst.chv3_video = video;
 	res = intel_dprx_register(&video->dprx_mst, &dprx_mst_config, pdev);
 	if (res)
 		return res;
 
+	video->dprx_sst.chv3_video = video;
 	res = intel_dprx_register(&video->dprx_sst, &dprx_sst_config, pdev);
 	if (res)
 		return res;
@@ -170,6 +172,18 @@ static int chv3_video_probe(struct platform_device *pdev)
 		return res;
 
 	return 0;
+}
+
+void chv3_video_reset_fbs(struct chv3_video *video, struct intel_dprx *dprx)
+{
+	int i;
+
+	if (dprx == &video->dprx_mst) {
+		for (i = 0; i < 4; i++)
+			chv3_fb_runtime_reset(&video->fb_mst[i]);
+	} else {
+		chv3_fb_runtime_reset(&video->fb_sst);
+	}
 }
 
 static int chv3_video_remove(struct platform_device *pdev)

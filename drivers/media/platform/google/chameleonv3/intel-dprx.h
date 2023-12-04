@@ -14,6 +14,7 @@ struct intel_dprx {
 	void __iomem *iobase;
 	void __iomem *iobase_irq;
 	struct dp_sink_device sink_dev;
+	struct chv3_video *chv3_video;
 };
 
 struct intel_dprx_config {
