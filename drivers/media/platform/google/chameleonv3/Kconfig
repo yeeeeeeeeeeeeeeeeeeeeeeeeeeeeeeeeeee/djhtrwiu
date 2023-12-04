@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config VIDEO_CHAMELEONV3
+	tristate "Google Chameleon v3 video system driver"
+	depends on V4L_PLATFORM_DRIVERS
+	depends on VIDEO_DEV
+	select VIDEOBUF2_DMA_CONTIG
+	help
+	  Enable support for the Google Chameleon v3 video system.
+	  The video system is mostly implemented inside the Arria 10's
+	  FPGA and consists of:
+	    * Six video interfaces, called "framebuffers".
+	    * Two Intel DisplayPort IP cores, one MST x4, one SST
+	    * IT68051 HDMI receiver chip, handled by EC firmware
