@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea00828f_4e6ae8ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1112825
+      },
+      "writtenOn": "2023-12-05T15:59:38Z",
+      "side": 1,
+      "message": "Should be based on https://crrev.com/c/5086048 to send the kernel CLs together.",
+      "revId": "a46fcbb31e2b9800756a2907cf5c277894b2c5ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
