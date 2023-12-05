@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1fb163_7641cfe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-12-05T00:50:34Z",
+      "side": 1,
+      "message": "Merge approved https://partnerissuetracker.corp.google.com/issues/277309876#comment13",
+      "revId": "a5f54b5640dc4a8da4ebd8438b4c71492b4cacd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
