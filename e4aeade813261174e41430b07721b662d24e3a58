@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f57259b_3e0fa363",
+        "filename": "include/linux/mm_types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-12-06T22:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "806de752_4ac27441",
+      "range": {
+        "startLine": 666,
+        "startChar": 36,
+        "endLine": 666,
+        "endChar": 37
+      },
+      "revId": "e4aeade813261174e41430b07721b662d24e3a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89763eea_f3142fb8",
@@ -575,6 +599,30 @@
       "writtenOn": "2023-12-06T05:23:33Z",
       "side": 1,
       "message": "remove this comment",
+      "range": {
+        "startLine": 165,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 54
+      },
+      "revId": "e4aeade813261174e41430b07721b662d24e3a58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984056fa_ca3dc1df",
+        "filename": "mm/mseal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1544064
+      },
+      "writtenOn": "2023-12-06T22:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd6d833_fb19a92d",
       "range": {
         "startLine": 165,
         "startChar": 2,
