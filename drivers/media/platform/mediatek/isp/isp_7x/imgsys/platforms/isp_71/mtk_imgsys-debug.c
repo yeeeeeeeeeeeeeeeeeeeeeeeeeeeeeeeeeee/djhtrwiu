@@ -11,6 +11,7 @@
 #include <dma-iommu.h>
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
+#include <soc/mediatek/smi.h>
 #include "mtk_imgsys-engine.h"
 #include "mtk_imgsys-debug.h"
 
@@ -131,32 +132,36 @@ void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev)
 
 void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 {
-	void __iomem *WpeRegBA = 0L;
 	void __iomem *ADLRegBA = 0L;
-	void __iomem *pWpeCtrl = 0L;
 	unsigned int HwIdx = 0;
 	uint32_t count;
 	uint32_t value;
+	int i, num;
 
 	pr_debug("%s: +.\n", __func__);
 
 	iowrite32(0xFFFFFFFF, (void *)(dipRegBA + SW_RST));
 	iowrite32(0xFFFFFFFF, (void *)(dip1RegBA + SW_RST));
 
-	for (HwIdx = 0; HwIdx < WPE_HW_SET; HwIdx++) {
-		if (HwIdx == 0)
-			WpeRegBA = wpedip1RegBA;
-		else if (HwIdx == 1)
-			WpeRegBA = wpedip2RegBA;
-		else
-			WpeRegBA = wpedip3RegBA;
+	num = imgsys_dev->larbs_num;
+	for (i = 0; i < num; i++)
+		mtk_smi_larb_clamp(imgsys_dev->larbs[i], 1);
 
-		/* Wpe Macro HW Reset */
-		pWpeCtrl = (void *)(WpeRegBA + SW_RST);
-		iowrite32(0xFFFFFFFF, pWpeCtrl);
-		/* Clear HW Reset */
-		iowrite32(0x0, pWpeCtrl);
-	}
+	/* 1. dip_top_sw_rst = 0xffffffff */
+	iowrite32(0xFFFFFFFF, (void *)(dipRegBA + SW_RST));
+	/* 2. dip_nr_sw_rst = 0xffffffff */
+	iowrite32(0xFFFFFFFF, (void *)(dip1RegBA + SW_RST));
+
+	/* 3. wpe0_sw_rst on/off */
+	iowrite32(0xFFFFFFFF, (void *)(wpedip1RegBA + SW_RST));
+	iowrite32(0x0, (void *)(wpedip1RegBA + SW_RST));
+	/*4. wpe1_sw_rst on/off */
+	iowrite32(0xFFFFFFFF, (void *)(wpedip2RegBA + SW_RST));
+	iowrite32(0x0, (void *)(wpedip2RegBA + SW_RST));
+	/*5. wpe3_sw_rst on/off */
+	iowrite32(0xFFFFFFFF, (void *)(wpedip3RegBA + SW_RST));
+	iowrite32(0x0, (void *)(wpedip3RegBA + SW_RST));
+
 
 	if (adlARegBA || adlBRegBA) {
 		/* Reset ADL A */
@@ -186,30 +191,28 @@ void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 			iowrite32(value, (ADLRegBA + 0x300));
 		}
 	}
-
+    /* 7. traw_sw_rst on/off */
 	iowrite32(0x00CF00FF, (void *)(imgsysmainRegBA + SW_RST));
 	iowrite32(0x0, (void *)(imgsysmainRegBA + SW_RST));
-
+	/* 8. dip_top_sw_rst = 0x0 */
 	iowrite32(0x0, (void *)(dipRegBA + SW_RST));
+	/* 9. dip_nr_sw_rst = 0x0 */
 	iowrite32(0x0, (void *)(dip1RegBA + SW_RST));
-
-	for (HwIdx = 0; HwIdx < WPE_HW_SET; HwIdx++) {
-		if (HwIdx == 0)
-			WpeRegBA = wpedip1RegBA;
-		else if (HwIdx == 1)
-			WpeRegBA = wpedip2RegBA;
-		else
-			WpeRegBA = wpedip3RegBA;
-
-		/* Wpe Macro HW Reset */
-		pWpeCtrl = (void *)(WpeRegBA + SW_RST);
-		iowrite32(0xFFFFFFFF, pWpeCtrl);
-		/* Clear HW Reset */
-		iowrite32(0x0, pWpeCtrl);
-	}
-
+	/*10. wpe0_sw_rst on/off */
+	iowrite32(0xFFFFFFFF, (void *)(wpedip1RegBA + SW_RST));
+	iowrite32(0x0, (void *)(wpedip1RegBA + SW_RST));
+	/*11. wpe1_sw_rst on/off */
+	iowrite32(0xFFFFFFFF, (void *)(wpedip2RegBA + SW_RST));
+	iowrite32(0x0, (void *)(wpedip2RegBA + SW_RST));
+	/*12. wpe3_sw_rst on/off */
+	iowrite32(0xFFFFFFFF, (void *)(wpedip3RegBA + SW_RST));
+	iowrite32(0x0, (void *)(wpedip3RegBA + SW_RST));
+	/*13. traw_sw_rst on/off */
 	iowrite32(0x00CF00FF, (void *)(imgsysmainRegBA + SW_RST));
 	iowrite32(0x0, (void *)(imgsysmainRegBA + SW_RST));
+
+	for (i = 0; i < num; i++)
+		mtk_smi_larb_clamp(imgsys_dev->larbs[i], 0);
 
 	pr_debug("%s: -.\n", __func__);
 }

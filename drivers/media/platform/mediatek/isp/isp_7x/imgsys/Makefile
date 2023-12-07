@@ -8,7 +8,10 @@ ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x/imgsys/plat
 ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x/imgsys/platforms/isp_71
 ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x/mtk-ipesys-me/
 ccflags-y += -I$(srctree)/drivers/iommu
+ccflags-y += -I$(srctree)/include/soc/mediatek
+
 subdir-ccflags-y += -DIMGSYS_VER_ISP71
+
 mtk_imgsys_util-objs := \
 mtk_imgsys-dev.o \
 mtk_imgsys-sys.o \

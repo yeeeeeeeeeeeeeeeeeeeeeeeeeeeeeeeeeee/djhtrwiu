@@ -11,6 +11,7 @@
 #include <dma-iommu.h>
 #include <linux/pm_runtime.h>
 #include <linux/remoteproc.h>
+#include <soc/mediatek/smi.h>
 #include "mtk_imgsys-engine.h"
 #include "mtk_imgsys-debug.h"
 
@@ -78,10 +79,17 @@ void imgsys_main_init(struct mtk_imgsys_dev *imgsys_dev)
 void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 {
 	void __iomem *pWpeCtrl = 0L;
+	int i, num;
 
 	pr_debug("%s: +.\n", __func__);
 
+	num = imgsys_dev->larbs_num;
+	for (i = 0; i < num; i++)
+		mtk_smi_larb_clamp(imgsys_dev->larbs[i], 1);
+
+	/* 1. dip_top_sw_rst = 0xffffffff */
 	iowrite32(0xFFFFFFFC, (void *)(dipRegBA + SW_RST));
+	/* 2. dip_nr_sw_rst = 0xffffffff */
 	iowrite32(0xFFFFFFFF, (void *)(dip1RegBA + SW_RST));
 
 	/* Wpe Macro HW Reset */
@@ -104,6 +112,8 @@ void imgsys_main_set_init(struct mtk_imgsys_dev *imgsys_dev)
 
 	iowrite32(0x00CF00FC, (void *)(imgsysmainRegBA + SW_RST));
 	iowrite32(0x0, (void *)(imgsysmainRegBA + SW_RST));
+	for (i = 0; i < num; i++)
+		mtk_smi_larb_clamp(imgsys_dev->larbs[i], 0);
 
 	pr_debug("%s: -.\n", __func__);
 }

@@ -2762,6 +2762,7 @@ static struct notifier_block imgsys_notifier_block = {
 static int mtk_imgsys_probe(struct platform_device *pdev)
 {
 	struct mtk_imgsys_dev *imgsys_dev;
+	struct device **larb_devs;
 	const struct cust_data *data;
 #if MTK_CM4_SUPPORT
 	phandle rproc_phandle;
@@ -2796,6 +2797,7 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 	if (ret) {
 		dev_info(&pdev->dev, "Failed to get clks:%d\n",
 			ret);
+		goto err_free_dev_alloc;
 	}
 #endif
 	if (dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(34)))
@@ -2817,7 +2819,8 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 		dev_info(imgsys_dev->dev,
 			"%s: failed to get scp device\n",
 			__func__);
-		return -EINVAL;
+		ret = -EINVAL;
+		goto err_free_dev_alloc;
 	}
 
 	if (of_property_read_u32(imgsys_dev->dev->of_node, "mediatek,scp",
@@ -2825,7 +2828,8 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 		dev_info(imgsys_dev->dev,
 			"%s: could not get scp device\n",
 			__func__);
-		return -EINVAL;
+		ret = -EINVAL;
+		goto err_free_dev_alloc;
 	}
 
 	imgsys_dev->rproc_handle = rproc_get_by_phandle(rproc_phandle);
@@ -2833,7 +2837,8 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 		dev_info(imgsys_dev->dev,
 			"%s: could not get DIP's rproc_handle\n",
 			__func__);
-		return -EINVAL;
+		ret = -EINVAL;
+		goto err_free_dev_alloc;
 	}
 #else
 	imgsys_dev->scp_pdev = mtk_hcp_get_plat_device(pdev);
@@ -2841,13 +2846,20 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 		dev_info(imgsys_dev->dev,
 			"%s: failed to get hcp device\n",
 			__func__);
-		return -EINVAL;
+		ret = -EINVAL;
+		goto err_free_dev_alloc;
 	}
 #endif
 
 	larbs_num = of_count_phandle_with_args(pdev->dev.of_node,
 						"mediatek,larbs", NULL);
 	dev_info(imgsys_dev->dev, "%d larbs to be added", larbs_num);
+	larb_devs = devm_kzalloc(&pdev->dev, sizeof(larb_devs) * larbs_num, GFP_KERNEL);
+	if (!larb_devs) {
+		ret = -ENOMEM;
+		goto err_free_dev_alloc;
+	}
+
 	for (i = 0; i < larbs_num; i++) {
 		struct device_node *larb_node;
 		struct platform_device *larb_pdev;
@@ -2872,8 +2884,13 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 				DL_FLAG_PM_RUNTIME | DL_FLAG_STATELESS);
 		if (!link)
 			dev_info(imgsys_dev->dev, "unable to link SMI LARB idx %d\n", i);
+		else
+			dev_info(imgsys_dev->dev, "ok : to link SMI LARB idx %d\n", i);
 
+		larb_devs[i] = &larb_pdev->dev;
 	}
+	imgsys_dev->larbs = larb_devs;
+	imgsys_dev->larbs_num = larbs_num;
 
 	atomic_set(&imgsys_dev->imgsys_enqueue_cnt, 0);
 	atomic_set(&imgsys_dev->imgsys_user_cnt, 0);
@@ -2885,7 +2902,7 @@ static int mtk_imgsys_probe(struct platform_device *pdev)
 	ret = mtk_imgsys_hw_working_buf_pool_init(imgsys_dev);
 	if (ret) {
 		dev_info(&pdev->dev, "working buffer init failed(%d)\n", ret);
-		return ret;
+		goto err_free_larb_alloc;
 	}
 
 	ret = mtk_imgsys_dev_v4l2_init(imgsys_dev);
@@ -2936,6 +2953,10 @@ err_release_deinit_v4l2:
 	mtk_imgsys_dev_v4l2_release(imgsys_dev);
 err_release_working_buf_pool:
 	mtk_imgsys_hw_working_buf_pool_release(imgsys_dev);
+err_free_larb_alloc:
+	devm_kfree(&pdev->dev, imgsys_dev->larbs);
+err_free_dev_alloc:
+	devm_kfree(&pdev->dev, imgsys_dev);
 	return ret;
 }
 
@@ -2955,6 +2976,8 @@ static int mtk_imgsys_remove(struct platform_device *pdev)
 	#endif
 	imgsys_cmdq_release(imgsys_dev);
 
+	devm_kfree(&pdev->dev, imgsys_dev->larbs);
+	devm_kfree(&pdev->dev, imgsys_dev);
 	return 0;
 }
 
