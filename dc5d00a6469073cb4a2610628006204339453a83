@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0815f41c_7dd6e4e2",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3798,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-12-13T18:31:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42150360_7da84b95",
+      "revId": "dc5d00a6469073cb4a2610628006204339453a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f61c61b_e2cea869",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-10-23T21:04:20Z",
       "side": 1,
       "message": "nit: There are no other uses of c++ style (//) comments in this file. I\u0027m not sure if upstream will care or not here just something of note",
+      "revId": "dc5d00a6469073cb4a2610628006204339453a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2d41df_208c6e73",
+        "filename": "drivers/pci/quirks.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 3821,
+      "author": {
+        "id": 1477897
+      },
+      "writtenOn": "2023-12-13T18:31:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f61c61b_e2cea869",
       "revId": "dc5d00a6469073cb4a2610628006204339453a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
