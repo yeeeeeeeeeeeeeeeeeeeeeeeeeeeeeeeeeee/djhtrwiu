@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fefa53e_27c6a15c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2023-12-13T01:32:12Z",
+      "side": 1,
+      "message": "Hi Vidya,\n\nI think this will work when there is only 1 MST connector. Here you mark he bigjoiner pipe as pipe+1 , so if MST conn is using Pipe B, it will now use Pipe C for bigjoiner. But what happens if there are 2 MST connectors, then Pipe C will be in use and bigjoiner will not work. Could you please refine the bigjoiner pipe assignment logic so that it works with a multiple MSt connector scenario. Also just to confirm this, can you verify by plugging in another MST connector to the same dock on that port and see if 6K works as expected?",
+      "revId": "591cb4de9a6d2fb0ace745e2dfd940e8f193b568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
