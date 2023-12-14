@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78b4e4a_c134e334",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8183.dtsi",
+        "patchSetId": 3
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2023-12-14T16:24:53Z",
+      "side": 0,
+      "message": "I don\u0027t think removing those configurations is correct. After all, we are running that board in CrOS.",
+      "revId": "b830247863c3c68714f62efab4fa3e9fa573d060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
