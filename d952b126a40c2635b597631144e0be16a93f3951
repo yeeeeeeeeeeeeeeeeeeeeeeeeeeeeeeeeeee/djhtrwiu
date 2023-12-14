@@ -33,6 +33,23 @@
       "message": "This seems to be a boot up failure.",
       "revId": "d952b126a40c2635b597631144e0be16a93f3951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639c69c1_21e955ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-12-14T10:49:22Z",
+      "side": 1,
+      "message": "Tried with a crosfleet hana board which could boot when ran kernel image with this CL.",
+      "revId": "d952b126a40c2635b597631144e0be16a93f3951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
