@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0690db4a_0fe5027e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-12-15T01:19:19Z",
+      "side": 1,
+      "message": "Three changes were removed in patch set 4:\n6276d125aa75 arm64: dts: mediatek: mt8183: Move thermal-zones to the root node\na6b7222bbd3f arm64: dts: mediatek: align thermal zone node names with dtschema\n4aed524081cf arm64: dts: mt8183: kukui: Fix underscores in node names",
+      "revId": "30cc5000a427939f3d58cc8ddbae2c526fa1e506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
