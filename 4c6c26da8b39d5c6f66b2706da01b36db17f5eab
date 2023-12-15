@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a832d4_ec30f4a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1485243
+      },
+      "writtenOn": "2023-12-15T02:08:24Z",
+      "side": 1,
+      "message": "Hi,Fei Shao:\n  Please help squash to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5029075/13 ,thanks.",
+      "revId": "4c6c26da8b39d5c6f66b2706da01b36db17f5eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
