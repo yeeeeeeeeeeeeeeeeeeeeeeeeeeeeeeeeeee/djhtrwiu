@@ -67,6 +67,24 @@
       "message": "It might make sense to revert the mediatek changes from the merge and try again.",
       "revId": "d952b126a40c2635b597631144e0be16a93f3951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "524e0744_6ca5c537",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-12-15T00:30:27Z",
+      "side": 1,
+      "message": "From the testing CL crrev.com/c/5118692, it seems like the commit [a6b7222bbd3f arm64: dts: mediatek: align thermal zone node names with dtschema] in stable release is the culprit. By reverting the commit, the CL passed CQ.",
+      "parentUuid": "4ecf312d_a5cf3cdc",
+      "revId": "d952b126a40c2635b597631144e0be16a93f3951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
