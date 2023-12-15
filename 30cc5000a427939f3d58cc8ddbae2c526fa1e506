@@ -16,6 +16,23 @@
       "message": "Three changes were removed in patch set 4:\n6276d125aa75 arm64: dts: mediatek: mt8183: Move thermal-zones to the root node\na6b7222bbd3f arm64: dts: mediatek: align thermal zone node names with dtschema\n4aed524081cf arm64: dts: mt8183: kukui: Fix underscores in node names",
       "revId": "30cc5000a427939f3d58cc8ddbae2c526fa1e506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26f9429_84c5fc67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498782
+      },
+      "writtenOn": "2023-12-15T01:33:49Z",
+      "side": 1,
+      "message": "Conflicts:\ndrivers/net/usb/r8152.c:\nThe stable release patch [00beca907a7be r8152: Rename RTL8152_UNPLUG to RTL8152_INACCESSIBLE] is already in the CrOS branch as [e0d1fec95dfb1 FROMGIT: r8152: Rename RTL8152_UNPLUG to RTL8152_INACCESSIBLE].\nThe stable release patch [a637801347e89 r8152: Add RTL8152_INACCESSIBLE checks to more loops] is already in the CrOS branch as [be42abcd4a7c0 FROMGIT: r8152: Add RTL8152_INACCESSIBLE checks to more loops].\nThe stable release patch [0a53ed0b00682 r8152: Add RTL8152_INACCESSIBLE to r8156b_wait_loading_flash()] is already in the CrOS branch as [d87b4c54a9071 FROMGIT: r8152: Add RTL8152_INACCESSIBLE to r8156b_wait_loading_flash()].\nThe stable release patch [5b9bf02f1c008 r8152: Add RTL8152_INACCESSIBLE to r8153_pre_firmware_1()] is already in the CrOS branch as [cdfb2d8d93015 FROMGIT: r8152: Add RTL8152_INACCESSIBLE to r8153_pre_firmware_1()].\nThe stable release patch [401d9bab51083 r8152: Add RTL8152_INACCESSIBLE to r8153_aldps_en()] is already in the CrOS branch as [8e79ffdec43c8 FROMGIT: r8152: Add RTL8152_INACCESSIBLE to r8153_aldps_en()].\nSo keep using the CrOS version.",
+      "revId": "30cc5000a427939f3d58cc8ddbae2c526fa1e506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
