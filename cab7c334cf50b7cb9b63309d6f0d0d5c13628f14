@@ -34,6 +34,24 @@
       "parentUuid": "baa09f4a_fe94634a",
       "revId": "cab7c334cf50b7cb9b63309d6f0d0d5c13628f14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ecd97b_d9a8e1a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-12-19T09:55:26Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Let\u0027s CQ+2 this CL as well so we can re-enable the CQ on `(elm|hana)-kernelnxt`, and I\u0027ll prepare the change `chromeos-6.6`.",
+      "parentUuid": "02f5de8a_ab19f507",
+      "revId": "cab7c334cf50b7cb9b63309d6f0d0d5c13628f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
