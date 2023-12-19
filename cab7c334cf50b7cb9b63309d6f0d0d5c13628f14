@@ -16,6 +16,24 @@
       "message": "Hi Tzung-bi,\nThis is a conflict between the existing FROMLIST patch and an upstream patch, and I found this on the continuous rebase kernel for elm/hana. Is this the right way to update the continuous rebase kernel?",
       "revId": "cab7c334cf50b7cb9b63309d6f0d0d5c13628f14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f5de8a_ab19f507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-12-19T09:35:10Z",
+      "side": 1,
+      "message": "Not exactly correct: please also submit to chromeos-6.6 too (so that current continuous rebase process picks them into next continuous rebase kernels automatically).\n\nIf you really want to see what would happen (i.e. the test result in hana-kernelnext), you can CQ+2 the CL for your early testing.",
+      "parentUuid": "baa09f4a_fe94634a",
+      "revId": "cab7c334cf50b7cb9b63309d6f0d0d5c13628f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
