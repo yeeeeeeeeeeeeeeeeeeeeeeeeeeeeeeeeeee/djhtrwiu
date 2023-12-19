@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa09f4a_fe94634a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2023-12-19T09:14:40Z",
+      "side": 1,
+      "message": "Hi Tzung-bi,\nThis is a conflict between the existing FROMLIST patch and an upstream patch, and I found this on the continuous rebase kernel for elm/hana. Is this the right way to update the continuous rebase kernel?",
+      "revId": "cab7c334cf50b7cb9b63309d6f0d0d5c13628f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
