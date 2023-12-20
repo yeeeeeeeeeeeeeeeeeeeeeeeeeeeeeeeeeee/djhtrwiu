@@ -16,6 +16,24 @@
       "message": "Bart,\n\nPlease help to make sure the patch will be included in the next continuous rebase kernel (while Pin-Yen is still working on land it to chromeos-6.6).  Otherwise, the CQ of {elm|hana}-kernelnext will break again.",
       "revId": "64b50fcb03649ca7f0d762a50e7a3484cfc1d586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6927744b_3fbe82bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2023-12-20T01:08:55Z",
+      "side": 1,
+      "message": "FWIW, it landed in chromeos-6.6 (https://crrev.com/c/5133322).",
+      "parentUuid": "4d182556_f11b0c35",
+      "revId": "64b50fcb03649ca7f0d762a50e7a3484cfc1d586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
