@@ -1256,6 +1256,9 @@
 				reg = <0x189 0x2>;
 				bits = <7 5>;
 			};
+			socinfo-data1@7a0 {
+				reg = <0x7a0 0x4>;
+			};
 		};
 
 		u3phy2: t-phy@11c40000 {
