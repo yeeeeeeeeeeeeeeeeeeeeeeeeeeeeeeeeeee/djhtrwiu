@@ -755,6 +755,11 @@ static int gc05a2_power_off(struct device *dev)
 
 	clk_disable_unprepare(gc05a2->xclk);
 
+	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
+
+	gpiod_set_value_cansleep(gc05a2->reset_gpio, 0);
+	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
+
 	regulator_bulk_disable(GC05A2_NUM_SUPPLIES, gc05a2->supplies);
 	usleep_range(GC05A2_MIN_SLEEP_US, GC05A2_MAX_SLEEP_US);
 

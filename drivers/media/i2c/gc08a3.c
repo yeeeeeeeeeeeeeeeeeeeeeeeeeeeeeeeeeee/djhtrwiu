@@ -708,6 +708,11 @@ static int gc08a3_power_off(struct device *dev)
 
 	clk_disable_unprepare(gc08a3->xclk);
 
+	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
+
+	gpiod_set_value_cansleep(gc08a3->reset_gpio, 0);
+	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
+
 	regulator_bulk_disable(GC08A3_NUM_SUPPLIES, gc08a3->supplies);
 	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
 
