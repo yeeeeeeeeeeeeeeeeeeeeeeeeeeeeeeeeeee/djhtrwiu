@@ -645,6 +645,7 @@ static u32 *mtk_dpi_bridge_atomic_get_output_bus_fmts(struct drm_bridge *bridge,
 
 	memcpy(output_fmts, dpi->conf->output_fmts,
 	       sizeof(*output_fmts) * dpi->conf->num_output_fmts);
+	pr_notice("[shuijing]++++num_output_fmts=%d %s \n", *num_output_fmts, __func__);
 
 	return output_fmts;
 }
@@ -667,6 +668,8 @@ static u32 *mtk_dpi_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
 
 	*num_input_fmts = 1;
 	input_fmts[0] = MEDIA_BUS_FMT_RGB888_1X24;
+
+	pr_notice("[shuijing]++++input_fmts=0x%d %s \n", input_fmts[0], __func__);
 
 	return input_fmts;
 }
@@ -715,6 +718,11 @@ static void mtk_dpi_bridge_mode_set(struct drm_bridge *bridge,
 				const struct drm_display_mode *adjusted_mode)
 {
 	struct mtk_dpi *dpi = bridge_to_dpi(bridge);
+
+	pr_notice("[shuijing]clock=%d hdisplay=%d hsync_start=%d %s \n", adjusted_mode->clock, adjusted_mode->hdisplay, adjusted_mode->hsync_start, __func__);
+	pr_notice("[shuijing]hsync_end=%d htotal=%d hskew=%d %s \n", adjusted_mode->hsync_end, adjusted_mode->htotal, adjusted_mode->hskew, __func__);
+	pr_notice("[shuijing]vdisplay=%d vsync_start=%d vsync_end=%d %s \n", adjusted_mode->vdisplay, adjusted_mode->vsync_start, adjusted_mode->vsync_end, __func__);
+	pr_notice("[shuijing]vtotal=%d vscan=%d  %s \n", adjusted_mode->vtotal, adjusted_mode->vscan, __func__);
 
 	drm_mode_copy(&dpi->mode, adjusted_mode);
 }
