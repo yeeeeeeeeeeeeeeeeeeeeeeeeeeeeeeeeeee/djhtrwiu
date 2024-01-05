@@ -16,6 +16,24 @@
       "message": "Hi,Fei:  \nUpdate Boe panel name and inital code,please help squash to https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5029075/15 and https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5029074/17. Thank you.",
       "revId": "cedfe0cea2044950c4e13be5fefbf75879b439ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1db714_8483a63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-05T04:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9cc9b01_0e5276b5",
+      "revId": "cedfe0cea2044950c4e13be5fefbf75879b439ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
