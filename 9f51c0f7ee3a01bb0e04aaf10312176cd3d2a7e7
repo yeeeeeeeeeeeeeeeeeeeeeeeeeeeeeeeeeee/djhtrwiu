@@ -16,6 +16,23 @@
       "message": "The previous build (https://cr-buildbucket.appspot.com/build/8760434204688061361) is being automatically retried for the following reasons:\n- Some child builders are now retryable:reven-slim-cq\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
       "revId": "9f51c0f7ee3a01bb0e04aaf10312176cd3d2a7e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88425f82_a8ba11e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549582
+      },
+      "writtenOn": "2024-01-05T16:50:38Z",
+      "side": 1,
+      "message": "Hi all. PTAL.",
+      "revId": "9f51c0f7ee3a01bb0e04aaf10312176cd3d2a7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
