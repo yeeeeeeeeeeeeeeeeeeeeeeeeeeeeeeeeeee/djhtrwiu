@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b851b807_7cadf1b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1536410
+      },
+      "writtenOn": "2024-01-05T17:23:30Z",
+      "side": 1,
+      "message": "Can you please document what was backported?\nPlease also explain why this backport is not a functional change.",
+      "revId": "d3f9059203864f91c5fc1048413c8d5f44cc8b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
