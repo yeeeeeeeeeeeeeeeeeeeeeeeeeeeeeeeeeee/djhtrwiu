@@ -33,6 +33,23 @@
       "message": "Hi all. PTAL.",
       "revId": "9f51c0f7ee3a01bb0e04aaf10312176cd3d2a7e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b33363d_8f1f1737",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-01-06T13:19:07Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8759673116342717921) is being automatically retried for the following reasons:\n- Some tests are now retryable:volteer-cq.hw.cq-medium\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "9f51c0f7ee3a01bb0e04aaf10312176cd3d2a7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
