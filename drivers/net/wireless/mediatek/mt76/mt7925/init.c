@@ -94,8 +94,10 @@ mt7925_regd_notifier(struct wiphy *wiphy,
 	mdev->region = req->dfs_region;
 	dev->country_ie_env = req->country_ie_env;
 
-	if (pm->suspended)
+	if (pm->suspended) {
+		dev->regd_modify_in_suspend = true;
 		return;
+	}
 
 	dev->regd_in_progress = true;
 	mt792x_mutex_acquire(dev);

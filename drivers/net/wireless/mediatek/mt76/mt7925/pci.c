@@ -577,7 +577,10 @@ static int mt7925_pci_resume(struct device *device)
 	if (!pm->ds_enable)
 		mt7925_mcu_set_deep_sleep(dev, false);
 
-	mt7925_regd_update(dev);
+	if (dev->regd_modify_in_suspend) {
+		mt7925_regd_update(dev);
+		dev->regd_modify_in_suspend = false;
+	}
 failed:
 	pm->suspended = false;
 
