@@ -4753,6 +4753,7 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw)
 	int young = 0;
 	pte_t *pte = pvmw->pte;
 	unsigned long addr = pvmw->address;
+	struct vm_area_struct *vma = pvmw->vma;
 	struct folio *folio = pfn_folio(pvmw->pfn);
 	bool can_swap = !folio_is_file_lru(folio);
 	struct mem_cgroup *memcg = folio_memcg(folio);
@@ -4770,11 +4771,15 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw)
 	if (spin_is_contended(pvmw->ptl))
 		return young;
 
+	/* exclude special VMAs containing anon pages from COW */
+	if (vma->vm_flags & VM_SPECIAL)
+		return;
+
 	/* avoid taking the LRU lock under the PTL when possible */
 	walk = current->reclaim_state ? current->reclaim_state->mm_walk : NULL;
 
-	start = max(addr & PMD_MASK, pvmw->vma->vm_start);
-	end = min(addr | ~PMD_MASK, pvmw->vma->vm_end - 1) + 1;
+	start = max(addr & PMD_MASK, vma->vm_start);
+	end = min(addr | ~PMD_MASK, vma->vm_end - 1) + 1;
 
 	if (end - start == PAGE_SIZE)
 		return young;
@@ -4803,9 +4808,14 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw)
 		unsigned long pfn;
 		pte_t ptent = ptep_get(pte + i);
 
+<<<<<<< HEAD   (d95303 CHROMIUM: config: add missing configs back to reven)
 		pfn = get_pte_pfn(ptent, pvmw->vma, addr);
 		if (pfn == -1) {
 			skip_spte_young(pvmw->vma->vm_mm, addr, bitmap, &last);
+=======
+		pfn = get_pte_pfn(ptent, vma, addr);
+		if (pfn == -1)
+>>>>>>> BRANCH (c52463 Linux 6.6.11-rc1)
 			continue;
 		}
 
@@ -4821,9 +4831,14 @@ bool lru_gen_look_around(struct page_vma_mapped_walk *pvmw)
 			continue;
 		}
 
+<<<<<<< HEAD   (d95303 CHROMIUM: config: add missing configs back to reven)
 		clear_spte_young(pvmw->vma->vm_mm, addr, bitmap, &last);
 		if (pte_young(ptent))
 			ptep_test_and_clear_young(pvmw->vma, addr, pte + i);
+=======
+		if (!ptep_test_and_clear_young(vma, addr, pte + i))
+			VM_WARN_ON_ONCE(true);
+>>>>>>> BRANCH (c52463 Linux 6.6.11-rc1)
 
 		young++;
 
