@@ -20,6 +20,7 @@
 #include <media/v4l2-fwnode.h>
 #include <media/v4l2-subdev.h>
 #include <media/v4l2-cci.h>
+#include <media/v4l2-event.h>
 
 #define GC08A3_REG_CHIP_ID CCI_REG16(0x03f0)
 #define GC08A3_CHIP_ID 0x08a3
@@ -869,17 +870,20 @@ static int gc08a3_get_selection(struct v4l2_subdev *sd,
 	return 0;
 }
 
-static int gc08a3_entity_init_cfg(struct v4l2_subdev *subdev,
-				  struct v4l2_subdev_state *sd_state)
+static int gc08a3_init_state(struct v4l2_subdev *sd,
+			     struct v4l2_subdev_state *state)
 {
-	struct v4l2_subdev_format fmt = {};
+	struct v4l2_subdev_format fmt = {
+		.which = V4L2_SUBDEV_FORMAT_TRY,
+		.pad = 0,
+		.format = {
+			.code = GC08A3_MBUS_CODE,
+			.width = gc08a3_modes[0].width,
+			.height = gc08a3_modes[0].height,
+		},
+	};
 
-	fmt.which = sd_state ? V4L2_SUBDEV_FORMAT_TRY :
-			       V4L2_SUBDEV_FORMAT_ACTIVE;
-	fmt.format.width = gc08a3_modes[0].width;
-	fmt.format.height = gc08a3_modes[0].height;
-
-	gc08a3_set_format(subdev, sd_state, &fmt);
+	gc08a3_set_format(sd, state, &fmt);
 
 	return 0;
 }
@@ -1165,11 +1169,17 @@ static const struct v4l2_subdev_pad_ops gc08a3_subdev_pad_ops = {
 	.get_fmt = gc08a3_get_format,
 	.set_fmt = gc08a3_set_format,
 	.get_selection = gc08a3_get_selection,
-	.init_cfg = gc08a3_entity_init_cfg,
+	.init_cfg = gc08a3_init_state,
 	.get_mbus_config = gc08a3_g_mbus_config,
 };
 
+static const struct v4l2_subdev_core_ops gc08a3_core_ops = {
+	.subscribe_event = v4l2_ctrl_subdev_subscribe_event,
+	.unsubscribe_event = v4l2_event_subdev_unsubscribe,
+};
+
 static const struct v4l2_subdev_ops gc08a3_subdev_ops = {
+	.core = &gc08a3_core_ops,
 	.video = &gc08a3_video_ops,
 	.pad = &gc08a3_subdev_pad_ops,
 };
