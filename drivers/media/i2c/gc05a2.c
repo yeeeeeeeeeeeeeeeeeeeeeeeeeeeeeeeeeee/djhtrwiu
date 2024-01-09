@@ -20,6 +20,7 @@
 #include <media/v4l2-fwnode.h>
 #include <media/v4l2-subdev.h>
 #include <media/v4l2-cci.h>
+#include <media/v4l2-event.h>
 
 #define GC05A2_REG_CHIP_ID CCI_REG16(0x03f0)
 #define GC05A2_CHIP_ID 0x05a2
@@ -701,7 +702,8 @@ static int gc05a2_identify_module(struct gc05a2 *gc05a2)
 
 	ret = cci_read(gc05a2->regmap, GC05A2_REG_CHIP_ID, &val, NULL);
 	if (ret) {
-		dev_err(&client->dev, "failed to read chip id: 0x%x", GC05A2_CHIP_ID);
+		dev_err(&client->dev,
+			"failed to read chip id: 0x%x", GC05A2_CHIP_ID);
 		return ret;
 	}
 
@@ -805,7 +807,8 @@ static int gc05a2_get_format(struct v4l2_subdev *sd,
 	return 0;
 }
 
-static int gc05a2_update_cur_mode_controls(struct gc05a2 *gc05a2, const struct gc05a2_mode *mode)
+static int gc05a2_update_cur_mode_controls(struct gc05a2 *gc05a2,
+					   const struct gc05a2_mode *mode)
 {
 	s64 exposure_max, h_blank;
 	int ret = 0;
@@ -844,7 +847,9 @@ static void gc05a2_update_pad_format(struct gc05a2 *gc08a3,
 	fmt->colorspace = V4L2_COLORSPACE_SRGB;
 	fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(fmt->colorspace);
 	fmt->quantization =
-		V4L2_MAP_QUANTIZATION_DEFAULT(true, fmt->colorspace, fmt->ycbcr_enc);
+		V4L2_MAP_QUANTIZATION_DEFAULT(true,
+					      fmt->colorspace,
+					      fmt->ycbcr_enc);
 	fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(fmt->colorspace);
 }
 
@@ -915,17 +920,20 @@ static int gc05a2_get_selection(struct v4l2_subdev *sd,
 	return 0;
 }
 
-static int gc05a2_entity_init_cfg(struct v4l2_subdev *subdev,
-				  struct v4l2_subdev_state *sd_state)
+static int gc05a2_init_state(struct v4l2_subdev *sd,
+			     struct v4l2_subdev_state *state)
 {
-	struct v4l2_subdev_format fmt = {};
+	struct v4l2_subdev_format fmt = {
+		.which = V4L2_SUBDEV_FORMAT_TRY,
+		.pad = 0,
+		.format = {
+			.code = GC05A2_MBUS_CODE,
+			.width = gc05a2_modes[0].width,
+			.height = gc05a2_modes[0].height,
+		},
+	};
 
-	fmt.which = sd_state ? V4L2_SUBDEV_FORMAT_TRY :
-			       V4L2_SUBDEV_FORMAT_ACTIVE;
-	fmt.format.width = gc05a2_modes[0].width;
-	fmt.format.height = gc05a2_modes[0].height;
-
-	gc05a2_set_format(subdev, sd_state, &fmt);
+	gc05a2_set_format(sd, state, &fmt);
 
 	return 0;
 }
@@ -999,7 +1007,8 @@ static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 		ret = cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_EN,
 				GC05A2_TEST_PATTERN_EN, NULL);
 		if (ret) {
-			dev_err(gc05a2->dev, "test pattern enable failed: %d\n", ret);
+			dev_err(gc05a2->dev,
+				"test pattern enable failed: %d\n", ret);
 			return ret;
 		}
 
@@ -1012,7 +1021,8 @@ static int gc05a2_test_pattern(struct gc05a2 *gc05a2, u32 pattern_menu)
 		ret = cci_write(gc05a2->regmap, GC05A2_REG_TEST_PATTERN_EN,
 				0x00, NULL);
 		if (ret < 0)
-			dev_err(gc05a2->dev, "test pattern disable failed: %d\n", ret);
+			dev_err(gc05a2->dev,
+				"test pattern disable failed: %d\n", ret);
 	}
 
 	return ret;
@@ -1044,11 +1054,13 @@ static int gc05a2_set_ctrl(struct v4l2_ctrl *ctrl)
 
 	switch (ctrl->id) {
 	case V4L2_CID_EXPOSURE:
-		ret = cci_write(gc05a2->regmap, GC05A2_EXP_REG, ctrl->val, NULL);
+		ret = cci_write(gc05a2->regmap, GC05A2_EXP_REG,
+				ctrl->val, NULL);
 		break;
 
 	case V4L2_CID_ANALOGUE_GAIN:
-		ret = cci_write(gc05a2->regmap, GC05A2_AGAIN_REG, ctrl->val, NULL);
+		ret = cci_write(gc05a2->regmap, GC05A2_AGAIN_REG,
+				ctrl->val, NULL);
 		break;
 
 	case V4L2_CID_VBLANK:
@@ -1181,9 +1193,10 @@ static int gc05a2_g_frame_interval(struct v4l2_subdev *subdev,
 	return 0;
 }
 
-static int gc05a2_enum_frame_interval(struct v4l2_subdev *subdev,
-				      struct v4l2_subdev_state *sd_state,
-				      struct v4l2_subdev_frame_interval_enum *fie)
+static int
+gc05a2_enum_frame_interval(struct v4l2_subdev *subdev,
+			   struct v4l2_subdev_state *sd_state,
+			   struct v4l2_subdev_frame_interval_enum *fie)
 {
 	unsigned int index = fie->index;
 	unsigned int i;
@@ -1195,7 +1208,8 @@ static int gc05a2_enum_frame_interval(struct v4l2_subdev *subdev,
 
 		if (index-- == 0) {
 			fie->interval.numerator = 1;
-			fie->interval.denominator = gc05a2_modes[i].max_framerate / 10;
+			fie->interval.denominator =
+				gc05a2_modes[i].max_framerate / 10;
 			return 0;
 		}
 	}
@@ -1215,11 +1229,17 @@ static const struct v4l2_subdev_pad_ops gc05a2_subdev_pad_ops = {
 	.get_fmt = gc05a2_get_format,
 	.set_fmt = gc05a2_set_format,
 	.get_selection = gc05a2_get_selection,
-	.init_cfg = gc05a2_entity_init_cfg,
+	.init_cfg = gc05a2_init_state,
 	.get_mbus_config = gc05a2_g_mbus_config,
 };
 
+static const struct v4l2_subdev_core_ops gc05a2_core_ops = {
+	.subscribe_event = v4l2_ctrl_subdev_subscribe_event,
+	.unsubscribe_event = v4l2_event_subdev_unsubscribe,
+};
+
 static const struct v4l2_subdev_ops gc05a2_subdev_ops = {
+	.core = &gc05a2_core_ops,
 	.video = &gc05a2_video_ops,
 	.pad = &gc05a2_subdev_pad_ops,
 };
@@ -1312,7 +1332,8 @@ static int gc05a2_init_controls(struct gc05a2 *gc05a2)
 		v4l2_ctrl_new_std(ctrl_hdlr,
 				  &gc05a2_ctrl_ops,
 				  V4L2_CID_PIXEL_RATE, 0,
-				  to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_INDEX), 1,
+				  to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_INDEX),
+				  1,
 				  to_pixel_rate(GC05A2_LINK_FREQ_448MHZ_INDEX));
 
 	gc05a2->vblank =
@@ -1436,7 +1457,8 @@ static int gc05a2_probe(struct i2c_client *client)
 		goto err_power_off;
 	}
 
-	gc05a2->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE | V4L2_SUBDEV_FL_HAS_EVENTS;
+	gc05a2->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE |
+						V4L2_SUBDEV_FL_HAS_EVENTS;
 	gc05a2->pad.flags = MEDIA_PAD_FL_SOURCE;
 	gc05a2->sd.dev = &client->dev;
 	gc05a2->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;

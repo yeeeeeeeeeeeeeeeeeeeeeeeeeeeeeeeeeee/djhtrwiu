@@ -90,8 +90,8 @@ static const char *const hi1339_test_pattern_menu[] = {
 };
 
 enum {
-	HI1339_LINK_FREQ_1440MBPS_INDEX,
-	HI1339_LINK_FREQ_624MBPS_INDEX,
+	HI1339_LINK_FREQ_1440M_INDEX,
+	HI1339_LINK_FREQ_624M_INDEX,
 };
 
 static const s64 link_freq_menu_items[] = {
@@ -2354,13 +2354,13 @@ static const struct cci_reg_sequence mode_table_common[] = {
 };
 
 static const struct hi1339_link_freq_config link_freq_configs[] = {
-	[HI1339_LINK_FREQ_1440MBPS_INDEX] = {
+	[HI1339_LINK_FREQ_1440M_INDEX] = {
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_table_common),
 			.regs = mode_table_common,
 		}
 	},
-	[HI1339_LINK_FREQ_624MBPS_INDEX] = {
+	[HI1339_LINK_FREQ_624M_INDEX] = {
 		.reg_list = {
 			.num_of_regs = ARRAY_SIZE(mode_table_common),
 			.regs = mode_table_common,
@@ -2392,7 +2392,7 @@ static const struct hi1339_mode hi1339_modes[] = {
 			.num_of_regs = ARRAY_SIZE(mode_4208x3120),
 			.regs = mode_4208x3120,
 		},
-		.link_freq_index = HI1339_LINK_FREQ_1440MBPS_INDEX,
+		.link_freq_index = HI1339_LINK_FREQ_1440M_INDEX,
 
 		.hts = HI1339_HTS_30FPS,
 		.vts_def = HI1339_VTS_30FPS,
@@ -2406,7 +2406,7 @@ static const struct hi1339_mode hi1339_modes[] = {
 			.num_of_regs = ARRAY_SIZE(mode_1920x1080),
 			.regs = mode_1920x1080,
 		},
-		.link_freq_index = HI1339_LINK_FREQ_624MBPS_INDEX,
+		.link_freq_index = HI1339_LINK_FREQ_624M_INDEX,
 
 		.hts = HI1339_HTS_60FPS,
 		.vts_def = HI1339_VTS_60FPS,
@@ -2563,7 +2563,8 @@ static int hi1339_identify_module(struct hi1339 *hi1339)
 
 	ret = cci_read(hi1339->regmap, HI1339_REG_CHIP_ID, &val, NULL);
 	if (ret) {
-		dev_err(&client->dev, "failed to read chip id: 0x%x", HI1339_CHIP_ID);
+		dev_err(&client->dev,
+			"failed to read chip id: 0x%x", HI1339_CHIP_ID);
 		return ret;
 	}
 
@@ -2660,7 +2661,8 @@ static int hi1339_get_format(struct v4l2_subdev *sd,
 	return 0;
 }
 
-static int hi1339_update_cur_mode_controls(struct hi1339 *hi1339, const struct hi1339_mode *mode)
+static int hi1339_update_cur_mode_controls(struct hi1339 *hi1339,
+					   const struct hi1339_mode *mode)
 {
 	s64 exposure_max, h_blank;
 	int ret = 0;
@@ -2699,7 +2701,9 @@ static void hi1339_update_pad_format(struct hi1339 *hi1339,
 	fmt->colorspace = V4L2_COLORSPACE_SRGB;
 	fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(fmt->colorspace);
 	fmt->quantization =
-		V4L2_MAP_QUANTIZATION_DEFAULT(true, fmt->colorspace, fmt->ycbcr_enc);
+		V4L2_MAP_QUANTIZATION_DEFAULT(true,
+					      fmt->colorspace,
+					      fmt->ycbcr_enc);
 	fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(fmt->colorspace);
 }
 
@@ -2953,9 +2957,10 @@ static int hi1339_g_frame_interval(struct v4l2_subdev *subdev,
 	return 0;
 }
 
-static int hi1339_enum_frame_interval(struct v4l2_subdev *subdev,
-				      struct v4l2_subdev_state *sd_state,
-				      struct v4l2_subdev_frame_interval_enum *fie)
+static int
+hi1339_enum_frame_interval(struct v4l2_subdev *subdev,
+			   struct v4l2_subdev_state *sd_state,
+			   struct v4l2_subdev_frame_interval_enum *fie)
 {
 	unsigned int index = fie->index;
 	unsigned int i;
@@ -2967,7 +2972,8 @@ static int hi1339_enum_frame_interval(struct v4l2_subdev *subdev,
 
 		if (index-- == 0) {
 			fie->interval.numerator = 1;
-			fie->interval.denominator = hi1339_modes[i].max_framerate / 10;
+			fie->interval.denominator =
+				hi1339_modes[i].max_framerate / 10;
 			return 0;
 		}
 	}
@@ -3071,19 +3077,22 @@ static int hi1339_init_controls(struct hi1339 *hi1339)
 	if (ret)
 		return ret;
 
-	hi1339->link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr,
-						   &hi1339_ctrl_ops,
-						   V4L2_CID_LINK_FREQ,
-						   ARRAY_SIZE(link_freq_menu_items) - 1,
-						   0, link_freq_menu_items);
+	hi1339->link_freq =
+		v4l2_ctrl_new_int_menu(ctrl_hdlr,
+				       &hi1339_ctrl_ops,
+				       V4L2_CID_LINK_FREQ,
+				       ARRAY_SIZE(link_freq_menu_items) - 1,
+				       0, link_freq_menu_items);
 	if (hi1339->link_freq)
 		hi1339->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 
-	hi1339->pixel_rate = v4l2_ctrl_new_std(ctrl_hdlr,
-					       &hi1339_ctrl_ops,
-					       V4L2_CID_PIXEL_RATE, 0,
-					       to_pixel_rate(HI1339_LINK_FREQ_1440MBPS_INDEX), 1,
-					       to_pixel_rate(HI1339_LINK_FREQ_1440MBPS_INDEX));
+	hi1339->pixel_rate =
+		v4l2_ctrl_new_std(ctrl_hdlr,
+				  &hi1339_ctrl_ops,
+				  V4L2_CID_PIXEL_RATE, 0,
+				  to_pixel_rate(HI1339_LINK_FREQ_1440M_INDEX),
+				  1,
+				  to_pixel_rate(HI1339_LINK_FREQ_1440M_INDEX));
 
 	hi1339->vblank = v4l2_ctrl_new_std(ctrl_hdlr,
 					   &hi1339_ctrl_ops,
@@ -3205,7 +3214,8 @@ static int hi1339_probe(struct i2c_client *client)
 		goto err_power_off;
 	}
 
-	hi1339->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE | V4L2_SUBDEV_FL_HAS_EVENTS;
+	hi1339->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE |
+			    V4L2_SUBDEV_FL_HAS_EVENTS;
 	hi1339->pad.flags = MEDIA_PAD_FL_SOURCE;
 	hi1339->sd.dev = &client->dev;
 	hi1339->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;

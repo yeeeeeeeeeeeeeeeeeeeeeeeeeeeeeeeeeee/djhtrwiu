@@ -20,6 +20,7 @@
 #include <media/v4l2-fwnode.h>
 #include <media/v4l2-subdev.h>
 #include <media/v4l2-cci.h>
+#include <media/v4l2-event.h>
 
 #define GC08A3_REG_CHIP_ID CCI_REG16(0x03f0)
 #define GC08A3_CHIP_ID 0x08a3
@@ -92,8 +93,6 @@ static const char *const gc08a3_supply_name[] = {
 	"dovdd",
 };
 
-#define GC08A3_NUM_SUPPLIES ARRAY_SIZE(gc08a3_supply_name)
-
 struct gc08a3 {
 	struct device *dev;
 	struct v4l2_subdev sd;
@@ -101,7 +100,7 @@ struct gc08a3 {
 	struct i2c_client *client;
 
 	struct clk *xclk;
-	struct regulator_bulk_data supplies[GC08A3_NUM_SUPPLIES];
+	struct regulator_bulk_data supplies[ARRAY_SIZE(gc08a3_supply_name)];
 	struct gpio_desc *reset_gpio;
 
 	struct v4l2_ctrl_handler ctrls;
@@ -654,7 +653,8 @@ static int gc08a3_identify_module(struct gc08a3 *gc08a3)
 
 	ret = cci_read(gc08a3->regmap, GC08A3_REG_CHIP_ID, &val, NULL);
 	if (ret) {
-		dev_err(&client->dev, "failed to read chip id: 0x%x", GC08A3_CHIP_ID);
+		dev_err(&client->dev,
+			"failed to read chip id: 0x%x", GC08A3_CHIP_ID);
 		return ret;
 	}
 
@@ -679,7 +679,8 @@ static int gc08a3_power_on(struct device *dev)
 	struct gc08a3 *gc08a3 = to_gc08a3(sd);
 	int ret;
 
-	ret = regulator_bulk_enable(GC08A3_NUM_SUPPLIES, gc08a3->supplies);
+	ret = regulator_bulk_enable(ARRAY_SIZE(gc08a3_supply_name),
+				    gc08a3->supplies);
 	if (ret < 0) {
 		dev_err(gc08a3->dev, "failed to enable regulators: %d\n", ret);
 		return ret;
@@ -687,7 +688,8 @@ static int gc08a3_power_on(struct device *dev)
 
 	ret = clk_prepare_enable(gc08a3->xclk);
 	if (ret < 0) {
-		regulator_bulk_disable(GC08A3_NUM_SUPPLIES, gc08a3->supplies);
+		regulator_bulk_disable(ARRAY_SIZE(gc08a3_supply_name),
+				       gc08a3->supplies);
 		dev_err(gc08a3->dev, "clk prepare enable failed\n");
 		return ret;
 	}
@@ -713,7 +715,8 @@ static int gc08a3_power_off(struct device *dev)
 	gpiod_set_value_cansleep(gc08a3->reset_gpio, 0);
 	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
 
-	regulator_bulk_disable(GC08A3_NUM_SUPPLIES, gc08a3->supplies);
+	regulator_bulk_disable(ARRAY_SIZE(gc08a3_supply_name),
+			       gc08a3->supplies);
 	usleep_range(GC08A3_MIN_SLEEP_US, GC08A3_MAX_SLEEP_US);
 
 	return 0;
@@ -758,7 +761,8 @@ static int gc08a3_get_format(struct v4l2_subdev *sd,
 	return 0;
 }
 
-static int gc08a3_update_cur_mode_controls(struct gc08a3 *gc08a3, const struct gc08a3_mode *mode)
+static int gc08a3_update_cur_mode_controls(struct gc08a3 *gc08a3,
+					   const struct gc08a3_mode *mode)
 {
 	s64 exposure_max, h_blank;
 	int ret = 0;
@@ -797,7 +801,9 @@ static void gc08a3_update_pad_format(struct gc08a3 *gc08a3,
 	fmt->colorspace = V4L2_COLORSPACE_SRGB;
 	fmt->ycbcr_enc = V4L2_MAP_YCBCR_ENC_DEFAULT(fmt->colorspace);
 	fmt->quantization =
-		V4L2_MAP_QUANTIZATION_DEFAULT(true, fmt->colorspace, fmt->ycbcr_enc);
+		V4L2_MAP_QUANTIZATION_DEFAULT(true,
+					      fmt->colorspace,
+					      fmt->ycbcr_enc);
 	fmt->xfer_func = V4L2_MAP_XFER_FUNC_DEFAULT(fmt->colorspace);
 }
 
@@ -869,17 +875,20 @@ static int gc08a3_get_selection(struct v4l2_subdev *sd,
 	return 0;
 }
 
-static int gc08a3_entity_init_cfg(struct v4l2_subdev *subdev,
-				  struct v4l2_subdev_state *sd_state)
+static int gc08a3_init_state(struct v4l2_subdev *sd,
+			     struct v4l2_subdev_state *state)
 {
-	struct v4l2_subdev_format fmt = {};
+	struct v4l2_subdev_format fmt = {
+		.which = V4L2_SUBDEV_FORMAT_TRY,
+		.pad = 0,
+		.format = {
+			.code = GC08A3_MBUS_CODE,
+			.width = gc08a3_modes[0].width,
+			.height = gc08a3_modes[0].height,
+		},
+	};
 
-	fmt.which = sd_state ? V4L2_SUBDEV_FORMAT_TRY :
-			       V4L2_SUBDEV_FORMAT_ACTIVE;
-	fmt.format.width = gc08a3_modes[0].width;
-	fmt.format.height = gc08a3_modes[0].height;
-
-	gc08a3_set_format(subdev, sd_state, &fmt);
+	gc08a3_set_format(sd, state, &fmt);
 
 	return 0;
 }
@@ -926,8 +935,8 @@ static int gc08a3_set_ctrl_vflip(struct gc08a3 *gc08a3, u32 ctrl_val)
 
 static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
 {
-	int ret = 0;
 	u32 pattern = 0;
+	int ret;
 
 	if (pattern_menu) {
 		switch (pattern_menu) {
@@ -948,21 +957,15 @@ static int gc08a3_test_pattern(struct gc08a3 *gc08a3, u32 pattern_menu)
 
 		ret = cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_EN,
 				GC08A3_TEST_PATTERN_EN, NULL);
-		if (ret) {
-			dev_err(gc08a3->dev, "test pattern enable failed: %d\n", ret);
+		if (ret)
 			return ret;
-		}
 
 		ret = cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_IDX,
 				pattern, NULL);
-		if (ret < 0)
-			dev_err(gc08a3->dev, "Error %d\n", ret);
 
 	} else {
 		ret = cci_write(gc08a3->regmap, GC08A3_REG_TEST_PATTERN_EN,
 				0x00, NULL);
-		if (ret < 0)
-			dev_err(gc08a3->dev, "test pattern disable failed: %d\n", ret);
 	}
 
 	return ret;
@@ -994,11 +997,13 @@ static int gc08a3_set_ctrl(struct v4l2_ctrl *ctrl)
 
 	switch (ctrl->id) {
 	case V4L2_CID_EXPOSURE:
-		ret = cci_write(gc08a3->regmap, GC08A3_EXP_REG, ctrl->val, NULL);
+		ret = cci_write(gc08a3->regmap, GC08A3_EXP_REG,
+				ctrl->val, NULL);
 		break;
 
 	case V4L2_CID_ANALOGUE_GAIN:
-		ret = cci_write(gc08a3->regmap, GC08A3_AGAIN_REG, ctrl->val, NULL);
+		ret = cci_write(gc08a3->regmap, GC08A3_AGAIN_REG,
+				ctrl->val, NULL);
 		break;
 
 	case V4L2_CID_VBLANK:
@@ -1131,9 +1136,10 @@ static int gc08a3_g_frame_interval(struct v4l2_subdev *subdev,
 	return 0;
 }
 
-static int gc08a3_enum_frame_interval(struct v4l2_subdev *subdev,
-				      struct v4l2_subdev_state *sd_state,
-				      struct v4l2_subdev_frame_interval_enum *fie)
+static int
+gc08a3_enum_frame_interval(struct v4l2_subdev *subdev,
+			   struct v4l2_subdev_state *sd_state,
+			   struct v4l2_subdev_frame_interval_enum *fie)
 {
 	unsigned int index = fie->index;
 	unsigned int i;
@@ -1145,7 +1151,8 @@ static int gc08a3_enum_frame_interval(struct v4l2_subdev *subdev,
 
 		if (index-- == 0) {
 			fie->interval.numerator = 1;
-			fie->interval.denominator = gc08a3_modes[i].max_framerate / 10;
+			fie->interval.denominator =
+				gc08a3_modes[i].max_framerate / 10;
 			return 0;
 		}
 	}
@@ -1165,11 +1172,17 @@ static const struct v4l2_subdev_pad_ops gc08a3_subdev_pad_ops = {
 	.get_fmt = gc08a3_get_format,
 	.set_fmt = gc08a3_set_format,
 	.get_selection = gc08a3_get_selection,
-	.init_cfg = gc08a3_entity_init_cfg,
+	.init_cfg = gc08a3_init_state,
 	.get_mbus_config = gc08a3_g_mbus_config,
 };
 
+static const struct v4l2_subdev_core_ops gc08a3_core_ops = {
+	.subscribe_event = v4l2_ctrl_subdev_subscribe_event,
+	.unsubscribe_event = v4l2_event_subdev_unsubscribe,
+};
+
 static const struct v4l2_subdev_ops gc08a3_subdev_ops = {
+	.core = &gc08a3_core_ops,
 	.video = &gc08a3_video_ops,
 	.pad = &gc08a3_subdev_pad_ops,
 };
@@ -1178,10 +1191,10 @@ static int gc08a3_get_regulators(struct device *dev, struct gc08a3 *gc08a3)
 {
 	unsigned int i;
 
-	for (i = 0; i < GC08A3_NUM_SUPPLIES; i++)
+	for (i = 0; i < ARRAY_SIZE(gc08a3_supply_name); i++)
 		gc08a3->supplies[i].supply = gc08a3_supply_name[i];
 
-	return devm_regulator_bulk_get(dev, GC08A3_NUM_SUPPLIES,
+	return devm_regulator_bulk_get(dev, ARRAY_SIZE(gc08a3_supply_name),
 				       gc08a3->supplies);
 }
 
@@ -1262,7 +1275,8 @@ static int gc08a3_init_controls(struct gc08a3 *gc08a3)
 		v4l2_ctrl_new_std(ctrl_hdlr,
 				  &gc08a3_ctrl_ops,
 				  V4L2_CID_PIXEL_RATE, 0,
-				  to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_INDEX), 1,
+				  to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_INDEX),
+				  1,
 				  to_pixel_rate(GC08A3_LINK_FREQ_336MHZ_INDEX));
 
 	gc08a3->vblank =
@@ -1387,7 +1401,8 @@ static int gc08a3_probe(struct i2c_client *client)
 		goto err_power_off;
 	}
 
-	gc08a3->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE | V4L2_SUBDEV_FL_HAS_EVENTS;
+	gc08a3->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE |
+						V4L2_SUBDEV_FL_HAS_EVENTS;
 	gc08a3->pad.flags = MEDIA_PAD_FL_SOURCE;
 	gc08a3->sd.dev = &client->dev;
 	gc08a3->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
@@ -1405,19 +1420,20 @@ static int gc08a3_probe(struct i2c_client *client)
 		goto err_media_entity_cleanup;
 	}
 
-	ret = v4l2_async_register_subdev_sensor(&gc08a3->sd);
-	if (ret < 0) {
-		dev_err(dev, "could not register v4l2 device\n");
-		goto err_subdev_cleanup;
-	}
-
 	pm_runtime_set_active(gc08a3->dev);
 	pm_runtime_enable(gc08a3->dev);
 	pm_runtime_idle(gc08a3->dev);
 
+	ret = v4l2_async_register_subdev_sensor(&gc08a3->sd);
+	if (ret < 0) {
+		dev_err(dev, "could not register v4l2 device\n");
+		goto err_rpm;
+	}
+
 	return 0;
 
-err_subdev_cleanup:
+err_rpm:
+	pm_runtime_disable(gc08a3->dev);
 	v4l2_subdev_cleanup(&gc08a3->sd);
 
 err_media_entity_cleanup:
