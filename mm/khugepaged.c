@@ -1900,8 +1900,13 @@ static int collapse_file(struct mm_struct *mm, unsigned long addr,
 	} while (1);
 
 	for (index = start; index < end; index++) {
+<<<<<<< HEAD   (6f40a0 FROMGIT: soc: mediatek: mmsys: Add support for MT8188 VPPSYS)
 		xas_set(&xas, index);
 		page = xas_load(&xas);
+=======
+		struct page *page = xas_next(&xas);
+		struct folio *folio;
+>>>>>>> BRANCH (28e6ce Linux 6.1.72-rc1)
 
 		VM_BUG_ON(index != xas.xa_index);
 		if (is_shmem) {
@@ -2038,8 +2043,12 @@ static int collapse_file(struct mm_struct *mm, unsigned long addr,
 			goto out_unlock;
 		}
 
+<<<<<<< HEAD   (6f40a0 FROMGIT: soc: mediatek: mmsys: Add support for MT8188 VPPSYS)
 		if (folio_has_private(folio) &&
 		    !filemap_release_folio(folio, GFP_KERNEL)) {
+=======
+		if (!filemap_release_folio(folio, GFP_KERNEL)) {
+>>>>>>> BRANCH (28e6ce Linux 6.1.72-rc1)
 			result = SCAN_PAGE_HAS_PRIVATE;
 			folio_putback_lru(folio);
 			goto out_unlock;
