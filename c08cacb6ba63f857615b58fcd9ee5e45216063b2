@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6459497f_113bbca9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468912
+      },
+      "writtenOn": "2024-01-09T06:19:00Z",
+      "side": 1,
+      "message": "Verified this patch on MTL Rex for Content Protection session (with Shaka Player) and this is solving the issue described in - /318780360.",
+      "revId": "c08cacb6ba63f857615b58fcd9ee5e45216063b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
