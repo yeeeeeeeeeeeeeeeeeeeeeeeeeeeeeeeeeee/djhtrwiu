@@ -16,6 +16,24 @@
       "message": "This is part of a 4 commit patch series. Need to see if the other patches should be included.",
       "revId": "556869ae3e591f9d3f4344f94099e2bbb94b82e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93de6ecd_19e78b6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390635
+      },
+      "writtenOn": "2024-01-09T17:42:58Z",
+      "side": 1,
+      "message": "This change merged in https://chromium-review.googlesource.com/c/chromiumos/third_party/kernel/+/5178369/2",
+      "parentUuid": "1f13063b_bc90d937",
+      "revId": "556869ae3e591f9d3f4344f94099e2bbb94b82e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
