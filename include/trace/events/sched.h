@@ -759,6 +759,33 @@ DECLARE_TRACE(sched_update_nr_running_tp,
 	TP_PROTO(struct rq *rq, int change),
 	TP_ARGS(rq, change));
 
+#ifdef CONFIG_PARAVIRT_SCHED
+TRACE_EVENT(sched_pvsched_vcpu_update,
+	TP_PROTO(int call_loc, int policy, int rt_prio, int nice, int kerncs),
+	TP_ARGS(call_loc, policy, rt_prio, nice, kerncs),
+
+	TP_STRUCT__entry(
+		__field(int,	call_loc)
+		__field(int,	policy)
+		__field(int,	rt_prio)
+		__field(int,	nice)
+		__field(int,	kerncs)
+	),
+
+	TP_fast_assign(
+		__entry->call_loc = call_loc;
+		__entry->policy = policy;
+		__entry->rt_prio = rt_prio;
+		__entry->nice = nice;
+		__entry->kerncs = kerncs;
+	),
+
+	TP_printk("call_loc: %d, policy: %d, rt_prio: %d, nice: %d, kerncs=%x",
+		__entry->call_loc, __entry->policy,
+		__entry->rt_prio, __entry->nice, __entry->kerncs)
+);
+#endif /* CONFIG_PARAVIRT_SCHED */
+
 #endif /* _TRACE_SCHED_H */
 
 /* This part must be outside protection */

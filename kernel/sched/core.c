@@ -170,6 +170,8 @@ void pv_sched_vcpu_update(int policy, int prio, int nice, bool lazy)
 		.sched_nice = nice
 	};
 	attr.kern_cs = this_cpu_read(pv_sched.attr[0].kern_cs);
+	trace_sched_pvsched_vcpu_update(0, attr.sched_policy,
+			attr.rt_priority, attr.sched_nice, attr.kern_cs);
 	this_cpu_write(pv_sched.attr[0].pad, attr.pad);
 
 	if (!lazy)
@@ -182,6 +184,8 @@ void pv_sched_vcpu_kerncs_boost_lazy(int boost_type)
 
 	attr.pad = this_cpu_read(pv_sched.attr[0].pad);
 	attr.kern_cs |= boost_type;
+	trace_sched_pvsched_vcpu_update(1, attr.sched_policy,
+			attr.rt_priority, attr.sched_nice, attr.kern_cs);
 	this_cpu_write(pv_sched.attr[0].pad, attr.pad);
 }
 
@@ -191,6 +195,8 @@ void pv_sched_vcpu_kerncs_unboost(int boost_type, bool lazy)
 
 	attr.pad = this_cpu_read(pv_sched.attr[0].pad);
 	attr.kern_cs &= ~boost_type;
+	trace_sched_pvsched_vcpu_update(2, attr.sched_policy,
+			attr.rt_priority, attr.sched_nice, attr.kern_cs);
 	this_cpu_write(pv_sched.attr[0].pad, attr.pad);
 
 	if (!lazy)

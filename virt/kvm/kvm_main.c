@@ -4027,6 +4027,7 @@ retry_disable:
 			.sched_priority = rt_prio,
 		};
 		ret = sched_setattr_pi_nocheck(vcpu_task, &sattr, false);
+		trace_kvm_pvsched_schedattr(ret, policy, rt_prio, nice, attr.kern_cs);
 	}
 
 	/*
@@ -4058,6 +4059,8 @@ retry_disable:
 	__sched_priority_update(&attr);
 	kvm_arch_vcpu_set_sched_attr(&vcpu->arch, attr);
 	kvm_make_request(KVM_REQ_VCPU_BOOST_UPDATE, vcpu);
+	trace_kvm_pvsched_vcpu_state(kvm_arch_vcpu_is_boosted(&vcpu->arch),
+			kvm_arch_vcpu_is_throttled(&vcpu->arch));
 
 	return ret;
 }

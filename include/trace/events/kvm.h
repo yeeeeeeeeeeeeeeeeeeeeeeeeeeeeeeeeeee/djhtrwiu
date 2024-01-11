@@ -504,6 +504,126 @@ TRACE_EVENT(kvm_test_age_hva,
 	TP_printk("mmu notifier test age hva: %#016lx", __entry->hva)
 );
 
+#ifdef CONFIG_PARAVIRT_SCHED_KVM
+TRACE_EVENT(kvm_pvsched_hrtimer_start,
+	TP_PROTO(unsigned long long expire, int boosted, int throttled),
+	TP_ARGS(expire, boosted, throttled),
+
+	TP_STRUCT__entry(
+		__field(unsigned long long,	expire)
+		__field(int,	boosted)
+		__field(int,	throttled)
+	),
+
+	TP_fast_assign(
+		__entry->expire = expire;
+		__entry->boosted = boosted;
+		__entry->throttled = throttled;
+	),
+
+	TP_printk("expire: %llu, boosted: %x, throttled: %x",
+		__entry->expire, __entry->boosted, __entry->throttled)
+);
+
+TRACE_EVENT(kvm_pvsched_hrtimer_expire,
+	TP_PROTO(int boosted, int throttled),
+	TP_ARGS(boosted, throttled),
+
+	TP_STRUCT__entry(
+		__field(int,	boosted)
+		__field(int,	throttled)
+	),
+
+	TP_fast_assign(
+		__entry->boosted = boosted;
+		__entry->throttled = throttled;
+	),
+
+	TP_printk("boosted: %x, throttled: %x", __entry->boosted, __entry->throttled)
+);
+
+TRACE_EVENT(kvm_pvsched_throttled,
+	TP_PROTO(int boosted, unsigned long long elapsed_ns, unsigned long long max_ns),
+	TP_ARGS(boosted, elapsed_ns, max_ns),
+
+	TP_STRUCT__entry(
+		__field(int,	boosted)
+		__field(unsigned long long,	elapsed_ns)
+		__field(unsigned long long,	max_ns)
+	),
+
+	TP_fast_assign(
+		__entry->boosted = boosted;
+		__entry->elapsed_ns = elapsed_ns;
+		__entry->max_ns = max_ns;
+	),
+
+	TP_printk("boosted: %x, boosted_ns: %llu, max_boost_ns: %llu",
+		__entry->boosted, __entry->elapsed_ns, __entry->max_ns)
+);
+
+TRACE_EVENT(kvm_pvsched_unthrottled,
+	TP_PROTO(int throttled, unsigned long long elapsed_ns, unsigned long long max_ns),
+	TP_ARGS(throttled, elapsed_ns, max_ns),
+
+	TP_STRUCT__entry(
+		__field(int,	throttled)
+		__field(unsigned long long,	elapsed_ns)
+		__field(unsigned long long,	max_ns)
+	),
+
+	TP_fast_assign(
+		__entry->throttled = throttled;
+		__entry->elapsed_ns = elapsed_ns;
+		__entry->max_ns = max_ns;
+	),
+
+	TP_printk("throttled: %x, throttled_ns: %llu, max_boost_ns: %llu",
+		__entry->throttled, __entry->elapsed_ns, __entry->max_ns)
+);
+
+TRACE_EVENT(kvm_pvsched_vcpu_state,
+	TP_PROTO(int boosted, int throttled),
+	TP_ARGS(boosted, throttled),
+
+	TP_STRUCT__entry(
+		__field(int,	boosted)
+		__field(int,	throttled)
+	),
+
+	TP_fast_assign(
+		__entry->boosted = boosted;
+		__entry->throttled = throttled;
+	),
+
+	TP_printk("boosted: %x, throttled: %x", __entry->boosted, __entry->throttled)
+);
+
+TRACE_EVENT(kvm_pvsched_schedattr,
+	TP_PROTO(int call_loc, int policy, int rt_prio, int nice, int kerncs),
+	TP_ARGS(call_loc, policy, rt_prio, nice, kerncs),
+
+	TP_STRUCT__entry(
+		__field(int,	call_loc)
+		__field(int,	policy)
+		__field(int,	rt_prio)
+		__field(int,	nice)
+		__field(int,	kerncs)
+	),
+
+	TP_fast_assign(
+		__entry->call_loc = call_loc;
+		__entry->policy = policy;
+		__entry->rt_prio = rt_prio;
+		__entry->nice = nice;
+		__entry->kerncs = kerncs;
+	),
+
+	TP_printk("call_loc: %d, policy: %d, rt_prio: %d, nice: %d, kerncs=%x",
+		__entry->call_loc, __entry->policy,
+		__entry->rt_prio, __entry->nice, __entry->kerncs)
+);
+#endif
 #endif /* _TRACE_KVM_MAIN_H */
 
 /* This part must be outside protection */

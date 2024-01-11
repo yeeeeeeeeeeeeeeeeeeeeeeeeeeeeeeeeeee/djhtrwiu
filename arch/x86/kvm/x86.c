@@ -211,6 +211,9 @@ module_param(pvsched_max_taskprio_ms, uint, 0644);
 
 static enum hrtimer_restart boost_throttle_timer_fn(struct hrtimer *data)
 {
+	struct pv_sched_t *pv_sched = container_of(data, struct pv_sched_t, boost_thr_timer);
+
+	trace_kvm_pvsched_hrtimer_expire(pv_sched->boosted, pv_sched->throttled);
 	return HRTIMER_NORESTART;
 }
 #endif
@@ -9794,9 +9797,12 @@ static int complete_hypercall_exit(struct kvm_vcpu *vcpu)
 #ifdef CONFIG_PARAVIRT_SCHED_KVM
 static void record_vcpu_boost_status(struct kvm_vcpu *vcpu)
 {
+	union vcpu_sched_attr *attr = &vcpu->arch.pv_sched.attr;
 	if (!kvm_arch_vcpu_pv_sched_enabled(&vcpu->arch))
 		return;
 
+	trace_kvm_pvsched_schedattr(1, attr->sched_policy, attr->rt_priority,
+			attr->sched_nice, attr->kern_cs);
 	pagefault_disable();
 	kvm_write_guest_offset_cached(vcpu->kvm, &vcpu->arch.pv_sched.data,
 		&vcpu->arch.pv_sched.attr, PV_SCHEDATTR_HOST_OFFSET, sizeof(union vcpu_sched_attr));
@@ -10796,6 +10802,7 @@ static inline void kvm_vcpu_pvsched_update_vmenter(struct kvm_vcpu_arch *arch)
 	WARN_ON(max_ns <= elapsed_ns);
 	expire = ktime_add_ns(arch->pv_sched.vmentry_ts, max_ns - elapsed_ns);
 	hrtimer_start(&arch->pv_sched.boost_thr_timer, expire, HRTIMER_MODE_ABS_HARD);
+	trace_kvm_pvsched_hrtimer_start(expire, arch->pv_sched.boosted, arch->pv_sched.throttled);
 }
 
 static inline void kvm_vcpu_pvsched_update_vmexit(struct kvm_vcpu_arch *arch)
@@ -10824,6 +10831,7 @@ static inline void kvm_vcpu_pvsched_update_vmexit(struct kvm_vcpu_arch *arch)
 			thr_type = KVM_PVSCHED_BOOST_TASKPRIO;
 		}
 		if (elapsed_ns >= max_ns) {
+			trace_kvm_pvsched_throttled(arch->pv_sched.boosted, elapsed_ns, max_ns);
 			arch->pv_sched.throttled = thr_type;
 			arch->pv_sched.boosted = 0;
 			arch->pv_sched.kerncs_ns = arch->pv_sched.taskprio_ns = 0;
@@ -10838,6 +10846,7 @@ static inline void kvm_vcpu_pvsched_update_vmexit(struct kvm_vcpu_arch *arch)
 		}
 
 		if (elapsed_ns >= max_ns) {
+			trace_kvm_pvsched_unthrottled(arch->pv_sched.throttled, elapsed_ns, max_ns);
 			arch->pv_sched.throttled = 0;
 			arch->pv_sched.kerncs_ns = arch->pv_sched.taskprio_ns = 0;
 		}
@@ -10859,6 +10868,8 @@ static inline void kvm_vcpu_do_pv_sched(struct kvm_vcpu *vcpu)
 		if (kvm_read_guest_offset_cached(vcpu->kvm, &vcpu->arch.pv_sched.data,
 					&attr, PV_SCHEDATTR_GUEST_OFFSET, sizeof(attr)))
 			return;
+		trace_kvm_pvsched_schedattr(2, attr.sched_policy, attr.rt_priority,
+				attr.sched_nice, attr.kern_cs);
 		kvm_vcpu_set_sched(vcpu, attr);
 	}
 }
