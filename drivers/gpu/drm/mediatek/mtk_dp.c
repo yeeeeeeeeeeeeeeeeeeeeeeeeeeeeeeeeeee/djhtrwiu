@@ -2042,8 +2042,10 @@ static void mtk_dp_init_port(struct mtk_dp *mtk_dp)
 static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 {
 	struct mtk_dp *mtk_dp = dev;
+	bool enabled = mtk_dp->enabled;
 	unsigned long flags;
 	u32 status;
+	int ret;
 
 	pr_notice("[shuijing]++++ %s \n",  __func__);
 
@@ -2067,6 +2069,22 @@ static irqreturn_t mtk_dp_hpd_event_thread(int hpd, void *dev)
 			mtk_dp->need_debounce = false;
 			mod_timer(&mtk_dp->debounce_timer,
 				  jiffies + msecs_to_jiffies(100) - 1);
+		} else {
+			if (!enabled)
+				mtk_dp_aux_panel_poweron(mtk_dp, true);
+
+			ret = mtk_dp_parse_capabilities(mtk_dp);
+			if (ret) {
+				drm_err(mtk_dp->drm_dev, "Can't parse capabilities\n");
+			}
+
+			/* Training */
+			ret = mtk_dp_training(mtk_dp);
+			if (ret)
+				drm_err(mtk_dp->drm_dev, "Training failed, %d\n", ret);
+
+			if (!enabled)
+				mtk_dp_aux_panel_poweron(mtk_dp, false);
 		}
 	}
 
@@ -2239,17 +2257,6 @@ static struct edid *mtk_dp_get_edid(struct drm_bridge *bridge,
 	}
 
 	new_edid = drm_get_edid(connector, &mtk_dp->aux.ddc);
-
-	/*
-	 * Parse capability here to let atomic_get_input_bus_fmts and
-	 * mode_valid use the capability to calculate sink bitrates.
-	 */
-	if (mtk_dp_parse_capabilities(mtk_dp)) {
-		drm_err(mtk_dp->drm_dev, "Can't parse capabilities\n");
-		pr_notice("[shuijing]++++ %s Can't parse capabilities\n",  __func__);
-		kfree(new_edid);
-		new_edid = NULL;
-	}
 
 	if (new_edid) {
 		struct cea_sad *sads;
@@ -2435,13 +2442,6 @@ static void mtk_dp_bridge_atomic_enable(struct drm_bridge *bridge,
 
 	mtk_dp_aux_panel_poweron(mtk_dp, true);
 
-	/* Training */
-	ret = mtk_dp_training(mtk_dp);
-	if (ret) {
-		drm_err(mtk_dp->drm_dev, "Training failed, %d\n", ret);
-		goto power_off_aux;
-	}
-
 	ret = mtk_dp_video_config(mtk_dp);
 	if (ret)
 		goto power_off_aux;
@@ -2502,12 +2502,9 @@ mtk_dp_bridge_mode_valid(struct drm_bridge *bridge,
 {
 	struct mtk_dp *mtk_dp = mtk_dp_from_bridge(bridge);
 	u32 bpp = info->color_formats & DRM_COLOR_FORMAT_YCBCR422 ? 16 : 24;
-	u32 lane_count_min = min_t(u32, drm_dp_max_lane_count(mtk_dp->rx_cap),
-		mtk_dp->max_lanes);
-	u32 rate = min_t(u32, drm_dp_max_link_rate(mtk_dp->rx_cap) *
-			      lane_count_min,
-			 drm_dp_bw_code_to_link_rate(mtk_dp->max_linkrate) *
-			 lane_count_min);
+	u32 lane_count_min = mtk_dp->train_info.lane_count;
+	u32 rate = drm_dp_bw_code_to_link_rate(mtk_dp->train_info.link_rate) *
+			 lane_count_min;
 
 	pr_notice("[macshen] %s,lanes[%d, %d], rate[%d, %d]\n", 
 			__func__, drm_dp_max_lane_count(mtk_dp->rx_cap), mtk_dp->max_lanes,
