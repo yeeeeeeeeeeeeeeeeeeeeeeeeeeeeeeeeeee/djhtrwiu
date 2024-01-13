@@ -153,7 +153,7 @@ struct mtk_gem_obj *mtk_gem_create_from_heap(struct drm_device *dev,
 	mtk_gem->sg = sgt;
 	mtk_gem->size = dma_buf->size;
 
-	if (!strcmp(heap, "mtk_svp") || !strcmp(heap, "mtk_svp_cma")) {
+	if (!strcmp(heap, "restricted_mtk_cm") || !strcmp(heap, "restricted_mtk_cma")) {
 		/* secure buffer can not be mapped */
 		mtk_gem->secure = true;
 	} else {
@@ -381,7 +381,7 @@ int mtk_gem_create_ioctl(struct drm_device *dev, void *data,
 	int ret;
 
 	if (args->flags & DRM_MTK_GEM_CREATE_ENCRYPTED)
-		mtk_gem = mtk_gem_create_from_heap(dev, "mtk_svp_cma", args->size);
+		mtk_gem = mtk_gem_create_from_heap(dev, "restricted_mtk_cma", args->size);
 	else
 		mtk_gem = mtk_gem_create(dev, args->size, false);
 
