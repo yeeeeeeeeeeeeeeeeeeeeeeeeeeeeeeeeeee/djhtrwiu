@@ -227,3 +227,4 @@ obj-$(CONFIG_STPMIC1_WATCHDOG) += stpmic1_wdt.o
 
 # Cros EC watchdog
 obj-$(CONFIG_CROS_EC_WATCHDOG) += cros_ec_wdt.o
+
