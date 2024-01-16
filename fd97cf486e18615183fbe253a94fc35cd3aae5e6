@@ -34,6 +34,24 @@
       "parentUuid": "21fb7788_9e7777b2",
       "revId": "fd97cf486e18615183fbe253a94fc35cd3aae5e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccb08d6_440993d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-01-16T10:12:02Z",
+      "side": 1,
+      "message": "I prefer to land to v6.7 first so we can see if this fixes the elm-kernelnext builder. Currently it fails at provisioning the DUT because the UI fails to come up.",
+      "parentUuid": "4673761f_1b3ffc26",
+      "revId": "fd97cf486e18615183fbe253a94fc35cd3aae5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
