@@ -16,6 +16,24 @@
       "message": "Hi Tzungbi,\nI\u0027m requesting review for both this chain and the cherry-picks at v6.6 kernel (the chain ofCL:5200084). This chain is needed to bring up elm-kernelnext builder on the continuous rebase kernel. I\u0027m only assigning you as the reviewer for the first change to prevent spamming your inbox (for now).\n\nThe top 3 patches are either config change or fixes to the existing downstream patches, while the rest of them are direct dumps from the v5.15 kernel.\n\nWould it be better if I squash all the IMG driver changes to one single patch?",
       "revId": "fd97cf486e18615183fbe253a94fc35cd3aae5e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4673761f_1b3ffc26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-01-16T10:06:13Z",
+      "side": 1,
+      "message": "\u003e Would it be better if I squash all the IMG driver changes to one single patch?\n\nEither way works.  Up to you.\n\n\nDoes the stack want to land into continuous rebase kernel v6.7?  Or could we wait for v6.8-rc1 (~ 1 week later for official release, and ~ 3~4 weeks later for continuous rebase kernel v6.8-rc1)?",
+      "parentUuid": "21fb7788_9e7777b2",
+      "revId": "fd97cf486e18615183fbe253a94fc35cd3aae5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
