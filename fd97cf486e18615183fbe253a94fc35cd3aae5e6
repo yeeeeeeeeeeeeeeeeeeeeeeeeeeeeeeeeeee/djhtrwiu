@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21fb7788_9e7777b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381738
+      },
+      "writtenOn": "2024-01-16T09:33:27Z",
+      "side": 1,
+      "message": "Hi Tzungbi,\nI\u0027m requesting review for both this chain and the cherry-picks at v6.6 kernel (the chain ofCL:5200084). This chain is needed to bring up elm-kernelnext builder on the continuous rebase kernel. I\u0027m only assigning you as the reviewer for the first change to prevent spamming your inbox (for now).\n\nThe top 3 patches are either config change or fixes to the existing downstream patches, while the rest of them are direct dumps from the v5.15 kernel.\n\nWould it be better if I squash all the IMG driver changes to one single patch?",
+      "revId": "fd97cf486e18615183fbe253a94fc35cd3aae5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
