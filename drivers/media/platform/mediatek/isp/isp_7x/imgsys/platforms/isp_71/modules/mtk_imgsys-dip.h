@@ -12,6 +12,8 @@
 #include "mtk_imgsys-dev.h"
 #include "mtk_imgsys-cmdq.h"
 #include "mtk_imgsys-engine.h"
+#include "mtk_imgsys-debug.h"
+
 /* DIP */
 #define TOP_CTL_OFFSET	0x0000
 #define TOP_CTL_RANGE	0x0334
@@ -25,9 +27,9 @@
 #define NR3D_CTL_RANGE	0x484
 #define TNR_CTL_OFFSET	0x6000
 #define TNR_CTL_RANGE	0x0234
-#define DIPCTL_DBG_SEL 0x1A8
-#define DIPCTL_DBG_OUT 0x1AC
-#define NR3D_DBG_SEL 0x500C
+#define DIPCTL_DBG_SEL 	0x1A8
+#define DIPCTL_DBG_OUT 	0x1AC
+#define NR3D_DBG_SEL 	0x500C
 
 /* DIP NR */
 #define MCRP_OFFSET	0xB240
@@ -39,12 +41,14 @@
 #define N_WDMA_OFFSET	0x2000
 #define N_WDMA_RANGE	0x0DEC
 
+#define DIP_REG_RANGE 	0x17000
 
 void imgsys_dip_set_initial_value(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_dip_set_hw_initial_value(struct mtk_imgsys_dev *imgsys_dev);
-void imgsys_dip_debug_dump(struct mtk_imgsys_dev *imgsys_dev,
-							unsigned int engine);
-
+void imgsys_dip_debug_dump(struct mtk_imgsys_dev *imgsys_dev, unsigned int engine);
+#if defined(IMGSYS_SCP_SUPPORT)
+void imgsys_dip_ndd_dump(struct mtk_imgsys_dev *imgsys_dev, struct imgsys_ndd_frm_dump_info *frm_dump_info);
+#endif
 void imgsys_dip_uninit(struct mtk_imgsys_dev *imgsys_dev);
 #endif /* _MTK_DIP_DIP_H_ */
 

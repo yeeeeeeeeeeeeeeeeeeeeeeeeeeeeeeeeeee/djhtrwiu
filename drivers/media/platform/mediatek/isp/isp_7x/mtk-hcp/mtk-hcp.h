@@ -199,6 +199,8 @@ int mtk_hcp_get_init_info(struct platform_device *pdev, struct img_init_info *in
 int mtk_hcp_get_gce_buffer(struct platform_device *pdev);
 int mtk_hcp_put_gce_buffer(struct platform_device *pdev);
 
+void *mtk_hcp_get_reserve_mem_virt(struct platform_device *pdev, unsigned int id);
+
 /**
  * mtk_hcp_purge_msg - purge messages
  *
@@ -345,6 +347,7 @@ struct mtk_hcp_data {
 	int (*put_gce)(void);
 	void* (*get_hwid_virt)(void);
 	phys_addr_t (*get_gce_mem_size)(void);
+	void* (*get_reserve_mem_virt)(unsigned int id);
 };
 
 #define HCP_RESERVED_MEM  (1)
@@ -391,7 +394,7 @@ int mtk_hcp_set_apu_dc(struct platform_device *pdev,
 
 extern phys_addr_t mtk_hcp_get_reserve_mem_phys(
 					unsigned int id);
-extern void *mtk_hcp_get_reserve_mem_virt(unsigned int id);
+//extern void *mtk_hcp_get_reserve_mem_virt(unsigned int id);
 extern void mtk_hcp_set_reserve_mem_virt(unsigned int id,
 	void *virmem);
 extern phys_addr_t mtk_hcp_get_reserve_mem_dma(

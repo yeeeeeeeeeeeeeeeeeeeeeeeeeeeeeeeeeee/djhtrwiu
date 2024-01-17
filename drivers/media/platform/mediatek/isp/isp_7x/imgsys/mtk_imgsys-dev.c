@@ -1723,7 +1723,7 @@ void mtk_imgsys_singledevice_ipi_params_config(struct mtk_imgsys_request *req)
 	//if (((struct header_desc_norm *)ctrl_meta)->common.is_timeshared)
 		//for (int i = 0; i < ((struct header_desc_norm *)ctrl_meta)->fparams_tnum; i++)
 			//pr_err("[%d/%d] tuning_meta pa(0x%llx) offset(0x%x) fd(%d)", i, ((struct header_desc_norm *)ctrl_meta)->fparams_tnum, ((struct header_desc_norm *)tuning_meta)->fparams[i][0].bufs[0].buf.planes[0].m.dma_buf.phyaddr, ((struct header_desc_norm *)tuning_meta)->fparams[i][0].bufs[0].buf.planes[0].m.dma_buf.offset, ((struct header_desc_norm *)tuning_meta)->fparams[i][0].bufs[0].buf.planes[0].m.dma_buf.fd);
-	//pr_err("ctrl_meta pa(0x%llx) offset(0x%x) fd(%d)", ((struct header_desc_norm *)ctrl_meta)->fparams[0][0].bufs[0].buf.planes[0].m.dma_buf.phyaddr, ((struct header_desc_norm *)ctrl_meta)->fparams[0][0].bufs[0].buf.planes[0].m.dma_buf.offset, ((struct header_desc_norm *)ctrl_meta)->fparams[0][0].bufs[0].buf.planes[0].m.dma_buf.fd);	
+	//pr_err("ctrl_meta pa(0x%llx) offset(0x%x) fd(%d)", ((struct header_desc_norm *)ctrl_meta)->fparams[0][0].bufs[0].buf.planes[0].m.dma_buf.phyaddr, ((struct header_desc_norm *)ctrl_meta)->fparams[0][0].bufs[0].buf.planes[0].m.dma_buf.offset, ((struct header_desc_norm *)ctrl_meta)->fparams[0][0].bufs[0].buf.planes[0].m.dma_buf.fd);
 
 	for (i = 0; i < IMG_MAX_HW_DMAS; i++) {
 

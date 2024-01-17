@@ -28,7 +28,7 @@ const struct cust_data imgsys_data[] = {
 		.mod_num = ARRAY_SIZE(module_pipe_isp7),
 		.pipe_settings = pipe_settings_isp7,
 		.pipe_num = ARRAY_SIZE(pipe_settings_isp7),
-	.imgsys_modules = imgsys_isp7_modules,
+		.imgsys_modules = imgsys_isp7_modules,
 		.dump = imgsys_debug_dump_routine,
 	},
 	/* ISP 7.1 */

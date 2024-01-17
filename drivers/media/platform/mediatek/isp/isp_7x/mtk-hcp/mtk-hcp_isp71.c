@@ -955,5 +955,6 @@ struct mtk_hcp_data isp71_hcp_data = {
 	.put_gce = isp71_put_gce,
 	.get_hwid_virt = isp71_get_hwid_virt,
 	.get_gce_mem_size = isp71_get_gce_mem_size,
+	.get_reserve_mem_virt = isp71_get_reserve_mem_virt,
 };
 

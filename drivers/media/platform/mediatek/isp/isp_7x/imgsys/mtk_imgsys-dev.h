@@ -29,6 +29,7 @@
 #include "mtkdip.h"
 //#include "mtk-interconnect.h"
 #include "mtk_imgsys-worker.h"
+#include "mtk-hcp_isp71.h"
 
 #define MTK_IMGSYS_PIPE_ID_PREVIEW				0
 #define MTK_IMGSYS_PIPE_ID_CAPTURE				1
@@ -305,6 +306,9 @@ struct mtk_imgsys_dev {
 	atomic_t num_composing;	/* increase after ipi */
 	/*MDP/GCE callback workqueue */
 	struct workqueue_struct *mdpcb_wq;
+#if defined(IMGSYS_SCP_SUPPORT) && defined(IMGSYS_NDD_FROM_KERNEL)
+	struct workqueue_struct *ndd_wq;
+#endif
 	/* for MDP driver  */
 	struct platform_device *mdp_pdev;
 	/* for SCP driver  */
@@ -752,6 +756,10 @@ struct swfrm_info_t {
 	int chan_id;
 	char *hw_ts_log;
 #if defined(IMGSYS_SCP_SUPPORT)
+	struct completion *ndd_user_complete;
+    #if defined(IMGSYS_NDD_FROM_KERNEL)
+	struct completion *ndd_kernel_complete;
+    #endif
 } __attribute__ ((__packed__));
 #else
 };

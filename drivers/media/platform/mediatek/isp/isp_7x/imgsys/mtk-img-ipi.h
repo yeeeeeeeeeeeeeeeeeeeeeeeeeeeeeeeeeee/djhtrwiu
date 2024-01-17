@@ -50,6 +50,11 @@ typedef int64_t s64;
 #define IMG_IPI_FRAME   3
 #define IMG_IPI_DEBUG   4
 
+#if defined(IMGSYS_SCP_SUPPORT)
+#define IMG_MAX_HW	12
+#define WPE_ENG_NUM	3
+#endif
+
 struct module_init_info {
 	uint64_t	c_wbuf;
 	uint64_t	c_wbuf_dma;
@@ -101,6 +106,12 @@ struct img_swfrm_info {
 	void *g_swbuf;
 	void *bw_swbuf;
 	uint64_t pixel_bw;
+#if defined(IMGSYS_SCP_SUPPORT)
+	uint64_t ndd_cq_ofst[IMG_MAX_HW];
+	uint64_t ndd_wpe_psp_ofst[WPE_ENG_NUM];
+	char ndd_wpe_fp[64];
+	char ndd_fp[256];
+#endif
 } __attribute__ ((__packed__));
 
 struct img_addr {
@@ -265,7 +276,7 @@ struct dip_config_data {
 };
 #define SHARED_BUFFER
 #ifdef SHARED_BUFFER
-#define TIME_MAX (192)
+#define TIME_MAX (12)
 struct img_ipi_frameparam {
 	u8		dmas_enable[IMG_MAX_HW_DMAS][TIME_MAX];
 	struct header_desc	dmas[IMG_MAX_HW_DMAS];

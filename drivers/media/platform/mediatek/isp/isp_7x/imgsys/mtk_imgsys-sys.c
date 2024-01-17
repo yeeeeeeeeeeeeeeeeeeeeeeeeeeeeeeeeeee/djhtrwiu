@@ -24,10 +24,12 @@
 #include "mtk_imgsys-cmdq.h"
 #include "mtk_imgsys-module.h"
 #include "mtk_imgsys-trace.h"
+#include "mtk_imgsys-debug.h"
 
 #if MTK_CM4_SUPPORT
 #include <linux/remoteproc/mtk_scp.h>
 #endif
+
 
 int imgsys_quick_onoff_en;
 module_param(imgsys_quick_onoff_en, int, 0644);
@@ -725,14 +727,17 @@ static void imgsys_cmdq_timeout_cb_func(struct imgsys_cb_data data,
 		imgsys_timeout_idx);
 }
 
+
 static void cmdq_cb_done_worker(struct work_struct *work)
 {
 	struct mtk_imgsys_pipe *pipe;
 	struct swfrm_info_t *gwfrm_info = NULL;
 	struct gce_cb_work *gwork = NULL;
-	struct img_sw_buffer swbuf_data;
+	struct img_sw_buffer swbuf_data = {0};
+
 
 	gwork = container_of(work, struct gce_cb_work, work);
+	gwfrm_info = (struct swfrm_info_t *)gwork->req_sbuf_kva;
 
 	pipe = (struct mtk_imgsys_pipe *)gwork->pipe;
 	if (!pipe->streaming) {
@@ -740,8 +745,19 @@ static void cmdq_cb_done_worker(struct work_struct *work)
 		goto release_work;
 	}
 
+#if defined(IMGSYS_SCP_SUPPORT)
+    #if defined(IMGSYS_NDD_FROM_KERNEL)
+	if( (gwfrm_info->user_info[0].ndd_fp[0] != '\0') && (gwfrm_info->ndd_kernel_complete != NULL) ) {
+		wait_for_completion(gwfrm_info->ndd_kernel_complete);
+        }
+    #endif
+
+	if( (gwfrm_info->user_info[0].ndd_fp[0] != '\0') && (gwfrm_info->ndd_user_complete != NULL) ) {
+
+		wait_for_completion(gwfrm_info->ndd_user_complete);
+        }
+#endif
 	/* send to HCP after frame done & del node from list */
-	gwfrm_info = (struct swfrm_info_t *)gwork->req_sbuf_kva;
 	swbuf_data.offset = gwfrm_info->req_sbuf_goft;
 	imgsys_send(pipe->imgsys_dev->scp_pdev, HCP_IMGSYS_DEQUE_DONE_ID,
 		&swbuf_data, sizeof(struct img_sw_buffer),
@@ -750,6 +766,16 @@ static void cmdq_cb_done_worker(struct work_struct *work)
 	wake_up_interruptible(&frm_info_waitq);
 
 release_work:
+#if defined(IMGSYS_SCP_SUPPORT)
+    #if defined(IMGSYS_NDD_FROM_KERNEL)
+	if( (gwfrm_info->user_info[0].ndd_fp[0] != '\0') && (gwfrm_info->ndd_kernel_complete != NULL) )
+		kfree(gwfrm_info->ndd_kernel_complete);
+    #endif
+	if( (gwfrm_info->user_info[0].ndd_fp[0] != '\0') && (gwfrm_info->ndd_user_complete != NULL) ) {
+		kfree(gwfrm_info->ndd_user_complete);
+	}
+#endif
+	kfree(gwork);
 	return;
 }
 
@@ -763,7 +789,8 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 	//struct swfrm_info_t *frm_info_cb;
 	struct swfrm_info_t *swfrminfo_cb;
 	struct imgsys_event_status ev;
-	struct gce_cb_work gwork;
+	//struct gce_cb_work gwork;
+	struct gce_cb_work *gwork = NULL;
 	bool need_notify_daemon = false;
 	bool lastfrmInMWReq = false;
 	bool lastin_errcase = false;
@@ -776,15 +803,17 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 	int cur_cnt = 0;
 
 	if (!data.data) {
-		pr_info("%s: data->data is NULL\n",
+		pr_err("%s: data->data is NULL\n",
 		       __func__);
 		return;
 	}
 
 	swfrminfo_cb = data.data;
 	pipe = (struct mtk_imgsys_pipe *)swfrminfo_cb->pipe;
-	if (!pipe->streaming)
+	if (!pipe->streaming) {
 		pr_info("%s pipe already streamoff\n", __func__);
+		return;
+	}
 
 	req = (struct mtk_imgsys_request *)(swfrminfo_cb->req);
 	if (!req) {
@@ -820,13 +849,13 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 					       list_entry);
 
 		if (IS_ERR(working_buf)) {
-			dev_info(imgsys_dev->dev,
+			dev_err(imgsys_dev->dev,
 				"fail to get working buffer:%p\n", working_buf);
 			return;
 		}
 
 		if (list_empty(&req->runner_done_list.list)) {
-			dev_info(imgsys_dev->dev, "%s:list is empty!\n",
+			dev_err(imgsys_dev->dev, "%s:list is empty!\n",
 								__func__);
 			return;
 		}
@@ -837,7 +866,7 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 					       list_entry);
 
 		if (IS_ERR(working_buf)) {
-			dev_info(imgsys_dev->dev,
+			dev_err(imgsys_dev->dev,
 				"fail to get working buffer:%p\n", working_buf);
 			return;
 		}
@@ -864,7 +893,7 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 			 frame->num_outputs);
 
 		if (data.sta != CMDQ_CB_NORMAL) {
-			dev_info(imgsys_dev->dev, "%s: frame no(%d) HW timeout\n",
+			dev_err(imgsys_dev->dev, "%s: frame no(%d) HW timeout\n",
 				__func__, req->img_fparam.frameparam.frame_no);
 			req->img_fparam.frameparam.state =
 							FRAME_STATE_HW_TIMEOUT;
@@ -1038,12 +1067,29 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 			mtk_imgsys_notify(req, swfrminfo_cb->frm_owner);
 
 		if (need_notify_daemon) {
+			#if 0
 			gwork.reqfd = swfrminfo_cb->request_fd;
 			//memcpy((void *)(&(gwork->user_info)), (void *)(&(frm_info_cb->user_info)),
 			//	sizeof(struct img_swfrm_info));
 			gwork.req_sbuf_kva = swfrminfo_cb->req_sbuf_kva;
 			gwork.pipe = swfrminfo_cb->pipe;
-			cmdq_cb_done_worker(&gwork.work);
+			#endif
+
+			gwork = kzalloc(sizeof(struct gce_cb_work), GFP_KERNEL);
+			gwork->reqfd = swfrminfo_cb->request_fd;
+			gwork->req_sbuf_kva = swfrminfo_cb->req_sbuf_kva;
+			gwork->pipe = swfrminfo_cb->pipe;
+
+			// Bruce
+			if(swfrminfo_cb->user_info[subfidx].ndd_fp[0] != '\0') {
+				INIT_WORK(&gwork->work, cmdq_cb_done_worker);
+				queue_work(req->imgsys_pipe->imgsys_dev->mdpcb_wq, &gwork->work);
+				//pr_info("[Bruce] fd:%d subfidx:%u ndd_fp:%s \n", gwork->reqfd, subfidx, swfrminfo_cb->user_info[subfidx].ndd_fp);
+			} else {
+				//cmdq_cb_done_worker(&gwork.work);
+				cmdq_cb_done_worker(&(gwork->work));
+			}
+
 			/*grouping, paired with scp_handler*/
 			mtk_hcp_put_gce_buffer(imgsys_dev->scp_pdev);
 		}
@@ -1052,6 +1098,7 @@ static void imgsys_mdp_cb_func(struct imgsys_cb_data data,
 	IMGSYS_SYSTRACE_END();
 
 }
+
 #else
 
 #ifdef BATCH_MODE_V3
@@ -1327,6 +1374,79 @@ static void put_gce_work(struct gce_work *gwork)
 
 }
 
+#if defined(IMGSYS_SCP_SUPPORT) && defined(IMGSYS_NDD_FROM_KERNEL)
+static void imgsys_ndd_worker(struct work_struct *work)
+{
+	struct mtk_imgsys_request *req = NULL;
+	struct swfrm_info_t *gwfrm_info = NULL;
+	struct scp_work *gwork = NULL;
+	struct img_swfrm_info *subfrm_info = NULL;
+	struct imgsys_ndd_frm_dump_info frm_dump_info = { 0 };
+	int frm = 0;
+
+	gwork = container_of(work, struct scp_work, work);
+	gwfrm_info = (struct swfrm_info_t *)gwork->req_sbuf_kva;
+	req = gwork->req;
+
+	if (!req) {
+		pr_info("%s NULL request Address\n", __func__);
+		goto release_work;
+	}
+
+	#if 0
+	pr_info("[Bruce][imgsys_ndd_worker] frame_no %d reqfd %d |owner %s  total_frmnum:%d\n",
+			      gwfrm_info->frame_no,
+			      req->tstate.req_fd,
+			      (char *)(&(gwfrm_info->frm_owner)),
+			      gwfrm_info->total_frmnum);
+	#endif
+
+	for (frm = 0 ; frm < gwfrm_info->total_frmnum ; frm++) {
+		subfrm_info = &(gwfrm_info->user_info[frm]);
+		if (subfrm_info->ndd_fp[0] != '\0') {
+			const struct module_ops *imgsys_modules;
+
+			IMGSYS_SYSTRACE_BEGIN(
+				  "ndd_dump_routine frame_no %d reqfd %d |owner %s hw_comb 0x%x\n",
+			      gwfrm_info->frame_no,
+			      req->tstate.req_fd,
+			      (char *)(&(gwfrm_info->frm_owner)),
+			      subfrm_info->hw_comb);
+
+	#if 0
+	pr_info("[Bruce][ndd_dump_routine] frame_no %d reqfd %d |owner %s hw_comb 0x%x frm:%d total_frmnum:%d\n",
+			      gwfrm_info->frame_no,
+			      req->tstate.req_fd,
+			      (char *)(&(gwfrm_info->frm_owner)),
+			      subfrm_info->hw_comb,
+			      frm,
+			      gwfrm_info->total_frmnum);
+	#endif
+			/* dump module ndd */
+			imgsys_modules = req->imgsys_pipe->imgsys_dev->modules;
+		#if 1
+			frm_dump_info.user_buffer = NULL;
+			frm_dump_info.hw_comb = subfrm_info->hw_comb;
+			frm_dump_info.cq_ofst = subfrm_info->ndd_cq_ofst;
+			frm_dump_info.wpe_psp_ofst = subfrm_info->ndd_wpe_psp_ofst;
+			frm_dump_info.wpe_fp = subfrm_info->ndd_wpe_fp;
+			frm_dump_info.fp = subfrm_info->ndd_fp;
+		#endif
+			mutex_lock(&ndd_mutex);
+			imgsys_ndd_dump_routine(req->imgsys_pipe->imgsys_dev, &frm_dump_info);
+			mutex_unlock(&ndd_mutex);
+
+			IMGSYS_SYSTRACE_END();
+		}
+	}
+
+	complete(gwfrm_info->ndd_kernel_complete);
+
+release_work:
+	kfree(gwork);
+}
+#endif
+
 static void imgsys_runner_func(void *data)
 {
 	struct imgsys_work *iwork = (struct imgsys_work *) data;
@@ -1336,7 +1456,9 @@ static void imgsys_runner_func(void *data)
 	struct swfrm_info_t *frm_info;
 	int stime;
 	int ret;
-
+#if defined(IMGSYS_SCP_SUPPORT) && defined(IMGSYS_NDD_FROM_KERNEL)
+	struct scp_work *nddwork = NULL;
+#endif
 	req->tstate.time_runnerStart = ktime_get_boottime_ns()/1000;
 	atomic_read(&req->swfrm_cnt);
 	/* get corresponding setting, adopt is_sent to judge different frames
@@ -1372,8 +1494,21 @@ static void imgsys_runner_func(void *data)
 		dev_info(imgsys_dev->dev,
 			"%s: imgsys_cmdq_sendtask fail(%d)\n", __func__, ret);
 	}
+
 	put_gce_work(work);
 	mtk_hcp_put_gce_buffer(imgsys_dev->scp_pdev);
+
+#if defined(IMGSYS_SCP_SUPPORT) && defined(IMGSYS_NDD_FROM_KERNEL)
+	if (frm_info->user_info[0].ndd_fp[0] != '\0') {
+		nddwork = kzalloc(sizeof(struct scp_work), GFP_KERNEL);
+		nddwork->req = req;
+		nddwork->req_sbuf_kva = frm_info->req_sbuf_kva;
+
+		INIT_WORK(&nddwork->work, imgsys_ndd_worker);
+		queue_work(req->imgsys_pipe->imgsys_dev->ndd_wq,
+			&nddwork->work);
+	}
+#endif
 }
 
 static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
@@ -1608,6 +1743,18 @@ static void imgsys_scp_handler(void *data, unsigned int len, void *priv)
 		GCE_WORK_NR);
 		return;
 	}
+#if defined(IMGSYS_SCP_SUPPORT)
+	if (swfrm_info->user_info[0].ndd_fp[0] != '\0') {
+
+		swfrm_info->ndd_user_complete = kzalloc(sizeof(struct completion), GFP_KERNEL);
+		init_completion(swfrm_info->ndd_user_complete);
+		imgsys_ndd_swfrm_list_write(imgsys_dev, swfrm_info);
+	#if defined(IMGSYS_NDD_FROM_KERNEL)
+		swfrm_info->ndd_kernel_complete = kzalloc(sizeof(struct completion), GFP_KERNEL);
+		init_completion(swfrm_info->ndd_kernel_complete);
+	#endif
+	}
+#endif
 	mtk_hcp_get_gce_buffer(imgsys_dev->scp_pdev);
 	gwork->req = req;
 	gwork->req_sbuf_kva = (void *)swfrm_info;
