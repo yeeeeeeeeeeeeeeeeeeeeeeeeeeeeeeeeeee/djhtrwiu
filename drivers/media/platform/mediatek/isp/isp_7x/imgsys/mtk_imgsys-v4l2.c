@@ -1622,21 +1622,37 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 					WQ_FREEZABLE,
 					"imgsys_mdp_callback");
 	if (!imgsys_dev->mdpcb_wq) {
-		dev_info(imgsys_dev->dev,
-			 "%s: unable to alloc mdpcb workqueue\n", __func__);
+		dev_err(imgsys_dev->dev,
+			"%s: unable to alloc mdpcb workqueue\n", __func__);
 		return -ENOMEM;
 	}
-
+#if defined(IMGSYS_NDD_FROM_KERNEL)
+	imgsys_dev->ndd_wq =
+		alloc_ordered_workqueue("%s",
+					__WQ_LEGACY | WQ_MEM_RECLAIM |
+					WQ_FREEZABLE,
+					"imgsys_ndd_callback");
+	if (!imgsys_dev->ndd_wq) {
+		dev_err(imgsys_dev->dev,
+			"%s: unable to alloc ndd workqueue\n", __func__);
+		ret = -ENOMEM;
+		goto destroy_mdpcb_wq;
+	}
+#endif
 	imgsys_dev->composer_wq =
 		alloc_ordered_workqueue("%s",
 					__WQ_LEGACY | WQ_MEM_RECLAIM |
 					WQ_FREEZABLE | WQ_HIGHPRI,
 					"imgsys_composer");
 	if (!imgsys_dev->composer_wq) {
-		dev_info(imgsys_dev->dev,
-			 "%s: unable to alloc composer workqueue\n", __func__);
+		dev_err(imgsys_dev->dev,
+			"%s: unable to alloc composer workqueue\n", __func__);
 		ret = -ENOMEM;
+#if defined(IMGSYS_NDD_FROM_KERNEL)
+		goto destroy_ndd_wq;
+#else
 		goto destroy_mdpcb_wq;
+#endif
 	}
 
 	imgsys_dev->runner_wq =
@@ -1645,7 +1661,7 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 					WQ_FREEZABLE | WQ_HIGHPRI,
 					"imgsys_runner");
 	if (!imgsys_dev->runner_wq) {
-		dev_info(imgsys_dev->dev,
+		dev_err(imgsys_dev->dev,
 			 "%s: unable to alloc runner workqueue\n", __func__);
 		ret = -ENOMEM;
 		goto destroy_composer_wq;
@@ -1657,6 +1673,11 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 
 destroy_composer_wq:
 	destroy_workqueue(imgsys_dev->composer_wq);
+
+#if defined(IMGSYS_NDD_FROM_KERNEL)
+destroy_ndd_wq:
+	destroy_workqueue(imgsys_dev->ndd_wq);
+#endif
 
 destroy_mdpcb_wq:
 	destroy_workqueue(imgsys_dev->mdpcb_wq);
@@ -1699,7 +1720,6 @@ static int __maybe_unused mtk_imgsys_pm_suspend(struct device *dev)
 		return -EBUSY;
 	}
 #ifdef NEED_PM
-
 	if (pm_runtime_suspended(dev)) {
 		dev_info(dev, "%s: pm_runtime_suspended is true, no action\n",
 			 __func__);

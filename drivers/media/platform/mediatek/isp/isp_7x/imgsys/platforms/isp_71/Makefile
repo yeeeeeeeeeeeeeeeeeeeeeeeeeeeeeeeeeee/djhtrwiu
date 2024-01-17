@@ -3,7 +3,7 @@
 # Copyright (C) 2018 MediaTek Inc.
 #
 ccflags-$(CONFIG_MTK_AEE_FEATURE) += -I$(srctree)/drivers/misc/mediatek/include/mt-plat
-ccflags-y += -I$(srctree)/drivers/media/platform/mtk-isp/mtk-hcp/
+ccflags-y += -I$(srctree)/drivers/media/platform/mediatek/isp/isp_7x/mtk-hcp/
 ccflags-y += -I$(srctree)/drivers/media/platform/mtk-isp/mtk-ipesys-me/
 ccflags-y += -I$(srctree)/drivers/media/platform/mtk-isp/imgsys/
 ccflags-y += -I$(srctree)/drivers/misc/mediatek/mtk-interconnect/
