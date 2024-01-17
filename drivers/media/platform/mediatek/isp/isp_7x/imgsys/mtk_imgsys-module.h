@@ -16,6 +16,8 @@ struct module_ops {
 	void (*init)(struct mtk_imgsys_dev *imgsys_dev);
 	void (*set)(struct mtk_imgsys_dev *imgsys_dev);
 	void (*dump)(struct mtk_imgsys_dev *imgsys_dev, unsigned int engine);
+	void (*ndddump)(struct mtk_imgsys_dev *imgsys_dev, int hw, uint64_t cq_va,
+					uint64_t psp, char *filename);
 	void (*uninit)(struct mtk_imgsys_dev *imgsys_dev);
 };
 

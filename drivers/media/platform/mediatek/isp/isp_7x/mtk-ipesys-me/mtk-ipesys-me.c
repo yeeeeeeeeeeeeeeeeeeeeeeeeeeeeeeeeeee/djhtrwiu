@@ -143,6 +143,46 @@ void ipesys_me_debug_dump(struct mtk_imgsys_dev *imgsys_dev,
 }
 EXPORT_SYMBOL(ipesys_me_debug_dump);
 
+void ipesys_me_ndd_dump(struct mtk_imgsys_dev *imgsys_dev, int hw,
+						uint64_t ofst, uint64_t psp_ofst, char *filename)
+{
+	char *me_name = "REG_ME_me.reg";
+	char file_name[256] = "\0";
+	struct file *cfile;
+	loff_t pos = 0;
+	int ret = 0;
+	uint32_t *reg_va = NULL;
+
+	reg_va = (uint32_t *)ioremap(ofst, ME_REG_RANGE);
+
+	if (reg_va == NULL) {
+		dev_err(imgsys_dev->dev, "%s da to va failed, ofst 0x%llx\n", __func__, ofst);
+		return;
+	}
+
+	ret = snprintf(file_name, sizeof(file_name), "%s%s", filename, me_name);
+	if ((ret < 0) || (ret >= sizeof(file_name))) {
+		dev_err(imgsys_dev->dev, "wrong me ndd file name %s\n", file_name);
+		return;
+	}
+	dev_dbg(imgsys_dev->dev, "%s: ME ndd dump from 0x%llx to %s +\n", __func__,
+			(uint64_t)reg_va, file_name);
+
+	cfile = filp_open(file_name, O_CREAT | O_RDWR, 0666);
+	if (IS_ERR(cfile)) {
+		dev_err(imgsys_dev->dev, "%s open file %s failed\n", __func__, file_name);
+	} else {
+		kernel_write(cfile, reg_va, ME_REG_RANGE, &pos);
+		filp_close(cfile, NULL);
+	}
+
+	iounmap(reg_va);
+
+	dev_dbg(imgsys_dev->dev, "%s: -\n", __func__);
+}
+EXPORT_SYMBOL(ipesys_me_ndd_dump);
+
+
 void ipesys_me_debug_dump_local(void)
 {
 	void __iomem *meRegBA = 0L;

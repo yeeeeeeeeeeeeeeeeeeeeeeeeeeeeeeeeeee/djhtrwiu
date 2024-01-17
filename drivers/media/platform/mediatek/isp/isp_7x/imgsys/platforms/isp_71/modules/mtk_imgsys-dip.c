@@ -291,6 +291,46 @@ void imgsys_dip_debug_dump(struct mtk_imgsys_dev *imgsys_dev,
 }
 EXPORT_SYMBOL(imgsys_dip_debug_dump);
 
+void imgsys_dip_ndd_dump(struct mtk_imgsys_dev *imgsys_dev, int hw,
+						 uint64_t ofst, uint64_t psp_ofst, char *filename)
+{
+	char *dip_name = "REG_DIP_dip.reg";
+	char file_name[256] = "\0";
+	struct file *cfile;
+	loff_t pos = 0;
+	int ret = 0;
+	uint32_t *cq_va = NULL;
+
+	cq_va = (uint32_t *)((uint64_t)mtk_hcp_get_reserve_mem_virt(DIP_MEM_C_ID) + ofst);
+	if (cq_va == NULL) {
+		dev_err(imgsys_dev->dev, "%s get null dip cq_va with ofst 0x%llx\n",
+				__func__, ofst);
+		return;
+	}
+
+	ret = snprintf(file_name, sizeof(file_name), "%s%s", filename, dip_name);
+	if ((ret < 0) || (ret >= sizeof(file_name))) {
+		dev_err(imgsys_dev->dev, "wrong dip ndd file name %s\n", file_name);
+		return;
+	}
+	dev_dbg(imgsys_dev->dev, "%s: dip ndd dump from 0x%llx to file %s +\n",
+				__func__, (uint64_t)cq_va, file_name);
+
+	cfile = filp_open(file_name, O_CREAT | O_RDWR, 0666);
+	if (IS_ERR(cfile)) {
+		dev_err(imgsys_dev->dev, "%s open file %s failed\n", __func__, file_name);
+	} else {
+		kernel_write(cfile, cq_va, 0x9000, &pos);
+		pos = pos + 0x48000;    /* DIP REG OFFSET */
+		kernel_write(cfile, (void *)(cq_va + (0x9000/4)), (DIP_REG_RANGE - 0x9000), &pos);
+
+		filp_close(cfile, NULL);
+	}
+
+	dev_dbg(imgsys_dev->dev, "%s: -\n", __func__);
+}
+EXPORT_SYMBOL(imgsys_dip_ndd_dump);
+
 void imgsys_dip_uninit(struct mtk_imgsys_dev *imgsys_dev)
 {
 	unsigned int i;

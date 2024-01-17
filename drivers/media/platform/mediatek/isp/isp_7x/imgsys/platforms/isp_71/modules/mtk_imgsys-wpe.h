@@ -17,5 +17,8 @@ void imgsys_wpe_set_initial_value(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_wpe_set_hw_initial_value(struct mtk_imgsys_dev *imgsys_dev);
 void imgsys_wpe_debug_dump(struct mtk_imgsys_dev *imgsys_dev,
 							unsigned int engine);
+void imgsys_wpe_ndd_dump(struct mtk_imgsys_dev *imgsys_dev,
+							int hw,	uint64_t offset,
+							uint64_t psp_ofst, char *filename);
 void imgsys_wpe_uninit(struct mtk_imgsys_dev *imgsys_dev);
 #endif /* _MTK_IMGSYS_WPE_H_ */

@@ -26,10 +26,15 @@ struct ipesys_me_device {
 #define ME_CTL_RANGE       0xA10
 #define ME_CTL_RANGE_TF    0x120
 
+#define ME_REG_RANGE       0xA20  // Bruce
+
 
 void ipesys_me_set_initial_value(struct mtk_imgsys_dev *imgsys_dev);
 void ipesys_me_debug_dump(struct mtk_imgsys_dev *imgsys_dev,
 							unsigned int engine);
+void ipesys_me_ndd_dump(struct mtk_imgsys_dev *imgsys_dev,
+							int hw,	uint64_t offset,
+							uint64_t psp_ofst, char *filename);
 void ipesys_me_uninit(struct mtk_imgsys_dev *imgsys_dev);
 struct device *ipesys_me_getdev(void);
 

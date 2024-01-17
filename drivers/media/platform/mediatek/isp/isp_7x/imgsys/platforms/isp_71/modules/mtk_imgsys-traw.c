@@ -36,6 +36,8 @@
 #define TRAW_DATA_ADDR_OFST		0x8000
 #define TRAW_MAX_ADDR_OFST		0xBD00
 
+#define TRAW_REG_RANGE		 	0xC000  // Bruce
+
 
 #define TRAW_HW_SET		3
 #define WPE_HW_SET		3
@@ -911,6 +913,45 @@ void imgsys_traw_debug_dump(struct mtk_imgsys_dev *imgsys_dev,
 
 err_debug_dump:
 	pr_info("%s: -\n", __func__);
+}
+
+void imgsys_traw_ndd_dump(struct mtk_imgsys_dev *imgsys_dev, int hw,
+						  uint64_t ofst, uint64_t psp_ofst, char *filename)
+{
+	char *traw_name = "traw.reg";
+	char file_name[256] = "\0";
+	struct file *cfile;
+	loff_t pos = 0;
+	int ret = 0;
+	uint32_t *cq_va = NULL;
+
+	if (hw == IMGSYS_ENG_TRAW)
+		traw_name = "REG_TRAW_traw.reg";
+	else if (hw == IMGSYS_ENG_LTR)
+		traw_name = "REG_LTRAW_ltraw.reg";
+
+	cq_va = (uint32_t *)((uint64_t)mtk_hcp_get_reserve_mem_virt(TRAW_MEM_C_ID) + ofst);
+	if (cq_va == NULL) {
+		dev_err(imgsys_dev->dev, "%s get null cq_va with ofst 0x%llx\n", __func__, ofst);
+		return;
+	}
+	ret = snprintf(file_name, sizeof(file_name), "%s%s", filename, traw_name);
+	if ((ret < 0) || (ret >= sizeof(file_name))) {
+		dev_err(imgsys_dev->dev, "wrong traw ndd file name %s\n", file_name);
+		return;
+	}
+	dev_dbg(imgsys_dev->dev, "%s: traw ndd dump from 0x%llx tp file %s +\n", __func__,
+			(uint64_t)cq_va, file_name);
+
+	cfile = filp_open(file_name, O_CREAT | O_RDWR, 0666);
+	if (IS_ERR(cfile)) {
+		dev_err(imgsys_dev->dev, "%s open file %s failed\n", __func__, file_name);
+	} else {
+		kernel_write(cfile, cq_va, TRAW_REG_RANGE, &pos);
+		filp_close(cfile, NULL);
+	}
+
+	dev_dbg(imgsys_dev->dev, "%s: -\n", __func__);
 }
 
 void imgsys_traw_uninit(struct mtk_imgsys_dev *imgsys_dev)

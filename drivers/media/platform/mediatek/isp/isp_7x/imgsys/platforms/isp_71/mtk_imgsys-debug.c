@@ -301,6 +301,58 @@ void imgsys_debug_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
 }
 EXPORT_SYMBOL(imgsys_debug_dump_routine);
 
+
+void imgsys_ndd_dump_routine(struct mtk_imgsys_dev *imgsys_dev,
+	const struct module_ops *imgsys_modules,
+	unsigned int hw_comb, uint64_t *nddofst, uint64_t *pspofst, char *filename)
+{
+	int i = 0;
+	int mid = 0;
+	unsigned int hw_num = 0x1;
+	uint64_t wpe_psp = 0;
+
+	dev_dbg(imgsys_dev->dev,
+			"%s: hw comb set: 0x%x\n", __func__, hw_comb);
+
+	for (i = 0; hw_num < IMGSYS_ENG_MAX; i++, hw_num = (0x1 << i)) {
+
+		if (!(hw_comb & hw_num))
+			continue;
+
+		switch (hw_num) {
+		case IMGSYS_ENG_WPE_EIS:
+		case IMGSYS_ENG_WPE_TNR:
+		case IMGSYS_ENG_WPE_LITE:
+			mid = IMGSYS_MOD_WPE;
+			wpe_psp = pspofst[i];
+			break;
+		case IMGSYS_ENG_TRAW:
+		case IMGSYS_ENG_LTR:
+			mid = IMGSYS_MOD_TRAW;
+			break;
+		case IMGSYS_ENG_DIP:
+			mid = IMGSYS_MOD_DIP;
+			break;
+		case IMGSYS_ENG_PQDIP_A:
+		case IMGSYS_ENG_PQDIP_B:
+			mid = IMGSYS_MOD_PQDIP;
+			break;
+		case IMGSYS_ENG_ME:
+			mid = IMGSYS_MOD_ME;
+			break;
+		default:
+			dev_err(imgsys_dev->dev, "%s get wrong hw id %d\n", __func__, hw_num);
+			break;
+		}
+		imgsys_modules[mid].ndddump(imgsys_dev, hw_num, nddofst[i], wpe_psp, filename);
+
+		/* reduce unnecessary loop */
+		if ((hw_comb >> i) == 0)
+			return;
+	}
+}
+EXPORT_SYMBOL(imgsys_ndd_dump_routine);
+
 void imgsys_cg_debug_dump(struct mtk_imgsys_dev *imgsys_dev)
 {
 	unsigned int i = 0;

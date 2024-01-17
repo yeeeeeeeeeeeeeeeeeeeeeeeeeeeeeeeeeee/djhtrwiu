@@ -2601,8 +2601,20 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 					WQ_FREEZABLE,
 					"imgsys_mdp_callback");
 	if (!imgsys_dev->mdpcb_wq) {
-		dev_info(imgsys_dev->dev,
+		dev_err(imgsys_dev->dev,
 			"%s: unable to alloc mdpcb workqueue\n", __func__);
+		ret = -ENOMEM;
+		goto fail_mdpcb_wq;
+	}
+
+	imgsys_dev->ndd_wq =
+		alloc_ordered_workqueue("%s",
+					__WQ_LEGACY | WQ_MEM_RECLAIM |
+					WQ_FREEZABLE,
+					"imgsys_ndd_callback");
+	if (!imgsys_dev->ndd_wq) {
+		dev_err(imgsys_dev->dev,
+			"%s: unable to alloc ndd workqueue\n", __func__);
 		ret = -ENOMEM;
 		goto destroy_mdpcb_wq;
 	}
@@ -2616,9 +2628,8 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 		dev_info(imgsys_dev->dev,
 			"%s: unable to alloc enqueue workqueue\n", __func__);
 		ret = -ENOMEM;
-		goto destroy_enqueue_wq;
+		goto destroy_ndd_wq;
 	}
-
 
 	imgsys_dev->composer_wq =
 		alloc_ordered_workqueue("%s",
@@ -2626,23 +2637,25 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 					WQ_FREEZABLE,
 					"imgsys_composer");
 	if (!imgsys_dev->composer_wq) {
-		dev_info(imgsys_dev->dev,
+		dev_err(imgsys_dev->dev,
 			"%s: unable to alloc composer workqueue\n", __func__);
 		ret = -ENOMEM;
-		goto destroy_dip_composer_wq;
+		goto destroy_enqueue_wq;
 	}
 
 	for (i = 0; i < RUNNER_WQ_NR; i++) {
 		imgsys_dev->mdp_wq[i] =
 			alloc_ordered_workqueue("imgsys_runner_%d",
 					__WQ_LEGACY | WQ_MEM_RECLAIM |
-					WQ_FREEZABLE,
-					i);
+					WQ_FREEZABLE, i);
 		if (!imgsys_dev->mdp_wq[i]) {
 			dev_info(imgsys_dev->dev,
 				"%s: unable to alloc imgsys_runner\n", __func__);
 			ret = -ENOMEM;
-			goto destroy_dip_runner_wq;
+			if (i == 0)
+				goto destroy_dip_composer_wq;
+			else
+				goto destroy_dip_runner_wq;
 		}
 	}
 
@@ -2652,19 +2665,25 @@ static int mtk_imgsys_res_init(struct platform_device *pdev,
 
 destroy_dip_runner_wq:
 	for (i = 0; i < RUNNER_WQ_NR; i++)
-		destroy_workqueue(imgsys_dev->mdp_wq[i]);
+		if (imgsys_dev->mdp_wq[i])
+			destroy_workqueue(imgsys_dev->mdp_wq[i]);
 
 destroy_dip_composer_wq:
 	destroy_workqueue(imgsys_dev->composer_wq);
 
-destroy_mdpcb_wq:
-	destroy_workqueue(imgsys_dev->mdpcb_wq);
-
 destroy_enqueue_wq:
 	destroy_workqueue(imgsys_dev->enqueue_wq);
 
+destroy_ndd_wq:
+	destroy_workqueue(imgsys_dev->ndd_wq);
+
+destroy_mdpcb_wq:
+	destroy_workqueue(imgsys_dev->mdpcb_wq);
+
+fail_mdpcb_wq:
 	return ret;
 }
+
 
 static void mtk_imgsys_res_release(struct mtk_imgsys_dev *imgsys_dev)
 {

@@ -50,6 +50,9 @@ typedef int64_t s64;
 #define IMG_IPI_FRAME   3
 #define IMG_IPI_DEBUG   4
 
+#define IMG_MAX_HW  12
+
+
 struct module_init_info {
 	uint64_t	c_wbuf;
 	uint64_t	c_wbuf_dma;
@@ -101,6 +104,9 @@ struct img_swfrm_info {
 	void *g_swbuf;
 	void *bw_swbuf;
 	uint64_t pixel_bw;
+	uint64_t ndd_ofst[IMG_MAX_HW];
+	uint64_t ndd_psp_ofst[3];
+	char nddfp[512];
 } __attribute__ ((__packed__));
 
 struct img_addr {
