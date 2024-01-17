@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edbdfdf9_f4b5af36",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8188.dtsi",
+        "patchSetId": 58
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-01-17T05:11:54Z",
+      "side": 1,
+      "message": "Just a note that I\u0027ll fix these naming style issues that haven\u0027t been upstreamed in a separate CHROMIUM patch.",
+      "range": {
+        "startLine": 1282,
+        "startChar": 23,
+        "endLine": 1282,
+        "endChar": 33
+      },
+      "revId": "d3a162212c75367a6f09110f9fd790127dee00c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
