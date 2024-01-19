@@ -52,6 +52,23 @@
       "parentUuid": "4673761f_1b3ffc26",
       "revId": "fd97cf486e18615183fbe253a94fc35cd3aae5e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb002ea_253aa0a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275795
+      },
+      "writtenOn": "2024-01-19T01:23:08Z",
+      "side": 1,
+      "message": "It is fine but I would prefer the commit message to be updated for the links (see comments in CL:5200084).",
+      "revId": "fd97cf486e18615183fbe253a94fc35cd3aae5e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
