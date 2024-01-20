@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea22c56e_26300513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-01-20T15:47:45Z",
+      "side": 1,
+      "message": "Ah, the usual: dedede kernel branch is 6.1, so any \"failure\" on 6.6 is a false positive. On top of that, it suggests a failure with the test bed or with already submitted code changes, not with the CL.",
+      "revId": "1af58030b5c8ea6cf1d18ea62aa4a6a57db3c8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
