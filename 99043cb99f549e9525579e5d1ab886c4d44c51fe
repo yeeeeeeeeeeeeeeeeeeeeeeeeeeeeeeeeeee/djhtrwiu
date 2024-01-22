@@ -16,6 +16,40 @@
       "message": "Hey Abhishek, can you take a look at this update? It will block identity discovery when the UCSI version is less than 2.0.\n\nEventually, we may want to add support for this. We could still register an identity with UCSI v1.2, it would just take 2 GET_PD_MESSAGE commands to the PPM. But, I assume we are working towards a UCSI v2.0+ implementation initially, and I think it is simpler/safer to just bail out here. Let me know if you have any questions.",
       "revId": "99043cb99f549e9525579e5d1ab886c4d44c51fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af5b742_3c01b9aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-22T23:18:29Z",
+      "side": 1,
+      "message": "I\u0027d merge this down into the `Enable partner identity registration` CL",
+      "revId": "99043cb99f549e9525579e5d1ab886c4d44c51fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "577cfea9_93297999",
+        "filename": "drivers/usb/typec/ucsi/ucsi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1365249
+      },
+      "writtenOn": "2024-01-22T23:18:29Z",
+      "side": 1,
+      "message": "I\u0027d use the `IS_MIN_VERSION_2_0(ucsi)` macro for consistency. I\u0027ll try to send that series upstream to Heikki asap so you can build on top of it.",
+      "revId": "99043cb99f549e9525579e5d1ab886c4d44c51fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
