@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd3209b_e0f8928a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527433
+      },
+      "writtenOn": "2024-01-22T20:55:20Z",
+      "side": 1,
+      "message": "Hey Abhishek, can you take a look at this update? It will block identity discovery when the UCSI version is less than 2.0.\n\nEventually, we may want to add support for this. We could still register an identity with UCSI v1.2, it would just take 2 GET_PD_MESSAGE commands to the PPM. But, I assume we are working towards a UCSI v2.0+ implementation initially, and I think it is simpler/safer to just bail out here. Let me know if you have any questions.",
+      "revId": "99043cb99f549e9525579e5d1ab886c4d44c51fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
