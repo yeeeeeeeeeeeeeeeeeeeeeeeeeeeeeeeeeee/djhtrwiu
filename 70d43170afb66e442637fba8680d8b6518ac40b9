@@ -16,6 +16,24 @@
       "message": "Please cherrypick these to 6.1 and 6.6 kernels.",
       "revId": "70d43170afb66e442637fba8680d8b6518ac40b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f81812_658f99ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1352314
+      },
+      "writtenOn": "2024-01-23T18:08:50Z",
+      "side": 1,
+      "message": "@Lalith, Since this is a bug fix that i am not sure is needed for 6.1 and 6.6, i will coordinate with our team that handles those kernels. hope that\u0027s okay. Thanks",
+      "parentUuid": "e1fe2c13_0c3dfb51",
+      "revId": "70d43170afb66e442637fba8680d8b6518ac40b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
