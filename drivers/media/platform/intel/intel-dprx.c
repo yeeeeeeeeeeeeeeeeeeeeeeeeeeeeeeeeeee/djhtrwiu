@@ -15,6 +15,7 @@
 #include <media/v4l2-subdev.h>
 #include <drm/display/drm_dp.h>
 #include <drm/display/drm_dp_mst.h>
+#include "intel-dprx-nl.h"
 
 #define DPRX_RX_CONTROL		0x000
 #define DPRX_RX_STATUS		0x001
@@ -1904,6 +1905,8 @@ static irqreturn_t intel_dprx_isr(int irq, void *data)
 	if (!intel_dprx_read_aux(dprx, &request)) {
 		intel_dprx_handle_aux(dprx, &request, &reply);
 		intel_dprx_write_aux(dprx, &reply);
+		intel_dprx_nl_send(request.data, request.len, 1);
+		intel_dprx_nl_send(reply.data, reply.len, 0);
 	}
 
 	writel(reg, dprx->iobase_irq + DPRX_IRQ_CLR);
@@ -2206,6 +2209,7 @@ int intel_dprx_probe(struct platform_device *pdev)
 		return res;
 
 	intel_dprx_init(dprx);
+	intel_dprx_nl_init();
 
 	writel(DPRX_IRQ_AUX, dprx->iobase_irq + DPRX_IRQ_MASK);
 
