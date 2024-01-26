@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe85aa7_d1b74687",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146659
+      },
+      "writtenOn": "2024-01-26T15:44:57Z",
+      "side": 1,
+      "message": "Build failure is due to newly integrated functionality from upstream (a new cipher algorithm). The same build failure is also seen when building the upstream kernel with clang. Not really sure how to resolve this problem other than by reverting all related patches from the merge.",
+      "revId": "36867d4bde42c5026f1da5ca8e541ae9c1c71c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
