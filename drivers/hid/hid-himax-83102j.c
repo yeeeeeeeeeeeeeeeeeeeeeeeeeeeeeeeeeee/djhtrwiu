@@ -1002,6 +1002,33 @@ static u8 himax_mcu_tp_info_check(struct himax_ts_data *ts)
 	return 0;
 }
 
+static int himax_mcu_ic_excp_recovery
+		(struct himax_ts_data *ts,
+		 u32 himax_excp_event,
+		 u32 himax_zero_event,
+		 u32 length)
+{
+	int ret_val = 0;
+
+	if (himax_excp_event == length) {
+		ts->excp_zero_event_count = 0;
+		ret_val = HIMAX_EXCP_EVENT;
+	} else if (himax_zero_event == length) {
+		if (ts->excp_zero_event_count > 5) {
+			ts->excp_zero_event_count = 0;
+			dev_info(ts->dev, "EXCEPTION event checked - ALL Zero");
+			ret_val = HIMAX_EXCP_EVENT;
+		} else {
+			ts->excp_zero_event_count++;
+			dev_info(ts->dev, "ALL Zero event is %d times",
+			  ts->excp_zero_event_count);
+			ret_val = HIMAX_ZERO_EVENT_COUNT;
+		}
+	}
+
+	return ret_val;
+}
+
 static void himax_disable_fw_reload(struct himax_ts_data *ts, int disable)
 {
 	union {
@@ -1247,6 +1274,32 @@ load_firmware_error:
 	return ret;
 }
 
+/* start error_control*/
+static int himax_checksum_cal(struct himax_ts_data *ts, u8 *buf)
+{
+	s32	i = 0;
+	int length = 0;
+	int zero_cnt = 0;
+	int ret_val = HIMAX_TS_NORMAL_END;
+
+	/* Normal */
+	length = ts->touch_all_size;
+
+	for (i = 0; i < length; i++) {
+		if (buf[i] == 0x00)
+			zero_cnt++;
+	}
+
+	if (zero_cnt == length) {
+		dev_info(ts->dev, "[HIMAX TP MSG] All Zero event");
+		ret_val = HIMAX_CHKSUM_FAIL;
+	} else {
+		ret_val = HIMAX_REPORT_DATA;
+	}
+
+	return ret_val;
+}
+
 static int himax_hid_parse(struct hid_device *hid)
 {
 	struct himax_ts_data *ts = NULL;
@@ -1403,6 +1456,116 @@ out:
 	mutex_unlock(&ts->hid_ioctl_lock);
 }
 
+static void himax_excp_hw_reset(struct himax_ts_data *ts)
+{
+	int result = 0;
+
+	dev_info(ts->dev, "START EXCEPTION Reset");
+
+	himax_hid_remove(ts);
+	result = himax_0f_op_file_dirly(ts->firmware_name, ts);
+	if (result) {
+		dev_err(ts->dev, "update FW fail, error: %d", result);
+	} else {
+		dev_info(ts->dev, "update FW success");
+		himax_hid_probe(ts);
+	}
+	dev_info(ts->dev, "END EXCEPTION Reset");
+}
+
+static int himax_ts_event_check(struct himax_ts_data *ts,
+				const u8 *buf)
+{
+	u32 himax_EB_event = 0;
+	u32 himax_EC_event = 0;
+	u32 himax_ED_event = 0;
+	u32 himax_excp_event = 0;
+	u32 himax_zero_event = 0;
+	int shaking_ret = 0;
+	u32 i = 0;
+	u32 length = 0;
+	int ret_val = 0;
+
+	/* Normal */
+	length = ts->touch_all_size;
+
+	for (i = 0; i < length; i++) {
+		/* case 1 EXCEEPTION recovery flow */
+		if (buf[i] == 0xEB) {
+			himax_EB_event++;
+		} else if (buf[i] == 0xEC) {
+			himax_EC_event++;
+		} else if (buf[i] == 0xED) {
+			himax_ED_event++;
+		/* case 2 EXCEPTION recovery flow-Disable */
+		} else if (buf[i] == 0x00) {
+			himax_zero_event++;
+		} else {
+			ts->excp_zero_event_count = 0;
+			break;
+		}
+	}
+
+	if (himax_EB_event == length) {
+		himax_excp_event = length;
+		ts->excp_eb_event_flag++;
+		dev_info(ts->dev, "[HIMAX TP MSG]: EXCEPTION event checked - ALL 0xEB");
+	} else if (himax_EC_event == length) {
+		himax_excp_event = length;
+		ts->excp_ec_event_flag++;
+		dev_info(ts->dev, "[HIMAX TP MSG]: EXCEPTION event checked - ALL 0xEC");
+	} else if (himax_ED_event == length) {
+		himax_excp_event = length;
+		ts->excp_ed_event_flag++;
+		dev_info(ts->dev, "[HIMAX TP MSG]: EXCEPTION event checked - ALL 0xED");
+	}
+
+	if ((himax_excp_event == length || himax_zero_event == length) &&
+	    ts->excp_reset_active == 0) {
+		shaking_ret = himax_mcu_ic_excp_recovery(ts,
+			himax_excp_event, himax_zero_event, length);
+
+		if (shaking_ret == HIMAX_EXCP_EVENT) {
+			himax_mcu_read_FW_status(ts);
+			himax_excp_hw_reset(ts);
+			ret_val = HIMAX_EXCP_EVENT;
+		} else if (shaking_ret == HIMAX_ZERO_EVENT_COUNT) {
+			himax_mcu_read_FW_status(ts);
+			ret_val = HIMAX_ZERO_EVENT_COUNT;
+		} else {
+			dev_info(ts->dev, "IC is running. Nothing to be done!");
+			ret_val = HIMAX_IC_RUNNING;
+		}
+
+	/* drop 1st interrupts after chip reset */
+	} else if (ts->excp_reset_active) {
+		ts->excp_reset_active = 0;
+		dev_info(ts->dev, "Skip 1st interrupt after reset");
+		ret_val = HIMAX_EXCP_REC_OK;
+	}
+
+	return ret_val;
+}
+
+static int himax_err_ctrl(struct himax_ts_data *ts, u8 *buf)
+{
+	int ts_status = HIMAX_CHKSUM_FAIL;
+
+	ts_status = himax_checksum_cal(ts, buf);
+	if (ts_status == HIMAX_CHKSUM_FAIL) {
+		goto check_failed;
+	} else {
+		/* continuous N times record, not total N times. */
+		ts->excp_zero_event_count = 0;
+		goto end_function;
+	}
+
+check_failed:
+	ts_status = himax_ts_event_check(ts, buf);
+end_function:
+	return ts_status;
+}
+
 static int himax_ts_operation(struct himax_ts_data *ts)
 {
 	int ret = 0;
@@ -1412,6 +1575,9 @@ static int himax_ts_operation(struct himax_ts_data *ts)
 	       0x00, ts->touch_all_size * sizeof(u8));
 	ret = himax_touch_get(ts, ts->xfer_buff);
 	if (ret == HIMAX_TS_GET_DATA_FAIL)
+		return ret;
+	ret = himax_err_ctrl(ts, ts->xfer_buff);
+	if (!(ret == HIMAX_REPORT_DATA || ret == HIMAX_TS_NORMAL_END))
 		return ret;
 	if (ts->hid_probe) {
 		offset += ts->hid_desc.max_input_length;

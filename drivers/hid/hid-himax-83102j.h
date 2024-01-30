@@ -190,7 +190,14 @@ struct himax_ic_data {
 
 enum HX_TS_STATUS {
 	HIMAX_TS_GET_DATA_FAIL = -4,
+	HIMAX_EXCP_EVENT,
+	HIMAX_CHKSUM_FAIL,
+	HIMAX_PATH_FAIL,
 	HIMAX_TS_NORMAL_END = 0,
+	HIMAX_EXCP_REC_OK,
+	HIMAX_REPORT_DATA,
+	HIMAX_IC_RUNNING,
+	HIMAX_ZERO_EVENT_COUNT,
 };
 
 struct himax_bin_desc_t {
@@ -280,6 +287,11 @@ struct himax_ts_data {
 	struct himax_hid_rd_data_t hid_rd_data;
 	bool hid_probe;
 	bool resume_success;
+	s32 excp_reset_active;
+	s32 excp_eb_event_flag;
+	s32 excp_ec_event_flag;
+	s32 excp_ed_event_flag;
+	s32 excp_zero_event_count;
 	struct workqueue_struct *himax_boot_upgrade_wq;
 	struct delayed_work work_boot_upgrade;
 };
