@@ -9,6 +9,7 @@
 static int himax_platform_init(struct himax_ts_data *ts);
 static void himax_ts_work(struct himax_ts_data *ts);
 static int himax_chip_init(struct himax_ts_data *ts);
+static void himax_cable_detect_func(struct himax_ts_data *ts, bool force_renew);
 
 static int himax_spi_read(struct himax_ts_data *ts, u8 *cmd,
 			  u8 cmd_len, u8 *buf, u32 len)
@@ -587,6 +588,48 @@ static int himax_ts_register_interrupt(struct himax_ts_data *ts)
 }
 
 
+static void himax_check_power_status(struct work_struct *work)
+{
+	struct himax_ts_data *ts = container_of(work, struct himax_ts_data,
+			work_pwr.work);
+
+	ts->latest_power_status = power_supply_is_system_supplied();
+
+	dev_info(ts->dev, "Update ts->latest_power_status = %X", ts->latest_power_status);
+
+	himax_cable_detect_func(ts, true);
+}
+
+static int pwr_notifier_callback(struct notifier_block *self,
+			  unsigned long event, void *data)
+{
+	struct himax_ts_data *ts = container_of(self, struct himax_ts_data,
+		power_notif);
+
+	cancel_delayed_work_sync(&ts->work_pwr);
+	queue_delayed_work(ts->himax_pwr_wq, &ts->work_pwr,
+			   msecs_to_jiffies(1100));
+
+	return 0;
+}
+
+static void himax_pwr_register(struct work_struct *work)
+{
+	int ret = 0;
+	struct himax_ts_data *ts = container_of(work, struct himax_ts_data,
+			work_pwr.work);
+
+	ts->power_notif.notifier_call = pwr_notifier_callback;
+	ret = power_supply_reg_notifier(&ts->power_notif);
+	if (ret) {
+		dev_err(ts->dev, "Unable to register power_notif: %d", ret);
+	} else {
+		INIT_DELAYED_WORK(&ts->work_pwr, himax_check_power_status);
+		queue_delayed_work(ts->himax_pwr_wq, &ts->work_pwr,
+				   msecs_to_jiffies(3000));
+	}
+}
+
 /* Read directly from IC AHB output buffer */
 static bool hx83102j_read_event_stack(struct himax_ts_data *ts,
 				      u8 *buf, u32 length)
@@ -793,6 +836,38 @@ static int himax_mcu_check_crc(struct himax_ts_data *ts,
 	} while (cnt++ < 100);
 got_crc:
 	return ret;
+}
+
+static void himax_mcu_usb_detect_set(struct himax_ts_data *ts,
+				     const u8 *cable_config)
+{
+	union {
+		u8 byte[4];
+		u16 half[2];
+		u32 word;
+	} tmp_reg, back_reg;
+	u8 retry_cnt = 0;
+
+	do {
+		if (cable_config[1] == 0x01) {
+			tmp_reg.word = cpu_to_le32(HIMAX_FW_FUNC_HANDSHAKING_PWD);
+			himax_mcu_register_write(ts, HIMAX_FW_USB_DETECT_ADDR,
+				tmp_reg.byte, 4);
+			back_reg.word = tmp_reg.word;
+			dev_info(ts->dev, "USB detect status IN!");
+		} else {
+			tmp_reg.word = cpu_to_le32(HIMAX_FW_DATA_SAFE_MODE_RELEASE_PW_RESET);
+			himax_mcu_register_write(ts, HIMAX_FW_USB_DETECT_ADDR,
+				tmp_reg.byte, 4);
+			back_reg.word = tmp_reg.word;
+			dev_info(ts->dev, "USB detect status OUT!");
+		}
+
+		himax_mcu_register_read(ts, HIMAX_FW_USB_DETECT_ADDR,
+			tmp_reg.byte, 4);
+		retry_cnt++;
+	} while (tmp_reg.word != back_reg.word &&
+		retry_cnt < HIMAX_MAX_RETRY_TIMES);
 }
 
 /* Please call this function after FW finish reload done */
@@ -1029,6 +1104,11 @@ static int himax_mcu_ic_excp_recovery
 	return ret_val;
 }
 
+static void himax_mcu_resend_cmd_func(struct himax_ts_data *ts)
+{
+	himax_cable_detect_func(ts, true);
+}
+
 static void himax_disable_fw_reload(struct himax_ts_data *ts, int disable)
 {
 	union {
@@ -1202,6 +1282,8 @@ static int himax_zf_part_info(const struct firmware *fw, struct himax_ts_data *t
 	if (retry > 3)
 		goto burn_sram_failed;
 
+	/*write back system config*/
+	himax_mcu_resend_cmd_func(ts);
 
 burn_sram_failed:
 alloc_cfg_buffer_failed:
@@ -1595,8 +1677,33 @@ static int himax_ts_operation(struct himax_ts_data *ts)
 	return HIMAX_TS_NORMAL_END;
 }
 
+static void himax_cable_detect_func(struct himax_ts_data *ts, bool force_renew)
+{
+	/*u32 connect_status = 0;*/
+	u8 connect_status = 0;
+
+	connect_status = ts->latest_power_status;
+
+	/* I("Touch: cable status=%d, cable_config=%p, usb_connected=%d\n",*/
+	/*		connect_status, ts->pdata.cable_config, ts->usb_connected); */
+	if (connect_status != ts->usb_connected || force_renew) {
+		if (connect_status) {
+			ts->pdata.cable_config[1] = 0x01;
+			ts->usb_connected = 0x01;
+		} else {
+			ts->pdata.cable_config[1] = 0x00;
+			ts->usb_connected = 0x00;
+		}
+
+		himax_mcu_usb_detect_set(ts, ts->pdata.cable_config);
+		dev_info(ts->dev, "Cable status change: 0x%2.2X",
+		  ts->usb_connected);
+	}
+}
+
 static void himax_ts_work(struct himax_ts_data *ts)
 {
+	himax_cable_detect_func(ts, false);
 	if (himax_ts_operation(ts) == HIMAX_TS_GET_DATA_FAIL) {
 		dev_info(ts->dev, "Now reset the Touch chip");
 		himax_mcu_ic_reset(ts, false, true);
@@ -1951,6 +2058,11 @@ static int himax_chip_init(struct himax_ts_data *ts)
 	INIT_DELAYED_WORK(&ts->work_boot_upgrade, himax_boot_upgrade);
 	queue_delayed_work(ts->himax_boot_upgrade_wq, &ts->work_boot_upgrade,
 					   msecs_to_jiffies(HIMAX_DELAY_BOOT_UPDATE));
+	#if defined(CONFIG_OF)
+	ts->pdata.cable_config[0]             = 0xF0;
+	ts->pdata.cable_config[1]             = 0x00;
+	#endif
+	ts->usb_connected = 0x00;
 	ts->initialized = true;
 
 	return 0;
@@ -2033,9 +2145,24 @@ static int __himax_initial_power_up(struct himax_ts_data *ts)
 		dev_err(ts->dev, "chip init failed");
 		return ret;
 	}
+
+	ts->himax_pwr_wq = create_singlethread_workqueue("HMX_PWR_request");
+	if (!ts->himax_pwr_wq) {
+		dev_err(ts->dev, " allocate himax_pwr_wq failed");
+		ret = -ENOMEM;
+		goto err_create_pwr_wq_failed;
+	}
+
+	INIT_DELAYED_WORK(&ts->work_pwr, himax_pwr_register);
+	queue_delayed_work(ts->himax_pwr_wq, &ts->work_pwr,
+			   msecs_to_jiffies(0));
 	ts->probe_finish = true;
 
 	return 0;
+
+err_create_pwr_wq_failed:
+	himax_chip_deinit(ts);
+	return ret;
 }
 
 static int himax_panel_prepared(struct drm_panel_follower *follower)

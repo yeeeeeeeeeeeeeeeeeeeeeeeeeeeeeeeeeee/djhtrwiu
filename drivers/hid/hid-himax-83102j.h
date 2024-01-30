@@ -80,6 +80,9 @@ enum HID_ID_FUNCT {
 
 #define HIMAX_FW_ADDR_CTRL_FW                     0x9000005c
 #define HIMAX_FW_ADDR_FLAG_RESET_EVENT            0x900000e4
+#define HIMAX_FW_USB_DETECT_ADDR                  0x10007F38
+#define HIMAX_FW_DATA_SAFE_MODE_RELEASE_PW_RESET  0x00000000
+#define HIMAX_FW_FUNC_HANDSHAKING_PWD             0xA55AA55A
 #define HIMAX_FW_ADDR_RAW_OUT_SEL                 0x800204b4
 #define HIMAX_FW_ADDR_RELOAD_STATUS               0x80050000
 #define HIMAX_FW_ADDR_RELOAD_CRC32_RESULT         0x80050018
@@ -244,6 +247,7 @@ struct himax_hid_info_t {
 } __packed;
 
 struct himax_platform_data {
+	u8 cable_config[2];
 	u16 pid;
 	struct drm_panel_follower panel_follower;
 	bool is_panel_follower;
@@ -292,7 +296,12 @@ struct himax_ts_data {
 	s32 excp_ec_event_flag;
 	s32 excp_ed_event_flag;
 	s32 excp_zero_event_count;
+	struct notifier_block power_notif;
+	struct workqueue_struct *himax_pwr_wq;
+	struct delayed_work work_pwr;
 	struct workqueue_struct *himax_boot_upgrade_wq;
 	struct delayed_work work_boot_upgrade;
+	u8 usb_connected;
+	u8 latest_power_status;
 };
 #endif
