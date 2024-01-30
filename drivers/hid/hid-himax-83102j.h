@@ -51,6 +51,7 @@ enum HID_ID_FUNCT {
 	ID_FW_UPDATE = 0x0A,
 	ID_FW_UPDATE_HANDSHAKING = 0x0B,
 	ID_INPUT_RD_DE = 0x31,
+	ID_WINDOWS_BLOB_VALID = 0x44,
 };
 
 enum HID_FW_UPDATE_STATUS_CODE {
@@ -408,6 +409,7 @@ union host_ext_rd_t {
 		struct rd_feature_unit_t fw_update;// ID_FW_UPDATE
 		struct rd_feature_unit_t fw_update_handshaking;// ID_FW_UPDATE_HANDSHAKING
 		struct rd_feature_unit_t input_rd_en;// ID_INPUT_RD_DE
+		struct rd_feature_unit_t windows_blob;// ID_WINDOWS_BLOB_VALIDATION
 		u8 end_collection;
 	} rd_struct;
 	u8 host_report_descriptor[sizeof(struct rd_struct_t)];
