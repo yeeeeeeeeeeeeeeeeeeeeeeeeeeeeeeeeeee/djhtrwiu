@@ -120,6 +120,10 @@ enum HID_ID_FUNCT {
 #define HIMAX_ZF_DATA_SYSTEM_RESET     0x00000055
 
 #define HIMAX_HID_REPORT_HDR_SZ (2)
+#define HIMAX_HEAT_MAP_HEADER_SZ (3)
+#define HIMAX_HEAT_MAP_HID_HDR_SZ (12)
+#define HIMAX_HEAT_MAP_DATA_HDR_SZ (8)
+#define HIMAX_HEAT_MAP_INFO_SZ (HIMAX_HEAT_MAP_HID_HDR_SZ + HIMAX_HEAT_MAP_DATA_HDR_SZ)
 #define HIMAX_HX83102J_ID		"HX83102J"
 
 struct zf_info {
@@ -189,6 +193,7 @@ struct himax_ic_data {
 	u8 HX_STYLUS_ID_V2;
 	u8 HX_STYLUS_RATIO;
 	u32 icid;
+	bool enc16bits;
 };
 
 enum HX_TS_STATUS {
@@ -265,6 +270,8 @@ struct himax_ts_data {
 
 	int touch_all_size;
 	char firmware_name[64];
+	u8 *heatmap_buf;
+	u32 heatmap_data_size;
 	const struct firmware *himax_fw;
 	bool zf_update_flag;
 	u8 *zf_update_cfg_buffer;
@@ -303,5 +310,18 @@ struct himax_ts_data {
 	struct delayed_work work_boot_upgrade;
 	u8 usb_connected;
 	u8 latest_power_status;
+};
+
+union heatmap_rd_t {
+	struct __packed heatmap_struct_t {
+		u8 header[17];
+		u8 heatmap_info_desc[29];
+		u8 heatmap_data_hdr[9];
+		u8 heatmap_data_cnt_tag;
+		u16 heatmap_data_cnt;
+		u8 heatmap_input_desc[2];
+		u8 end_collection;
+	} heatmap_struct;
+	u8 host_report_descriptor[sizeof(struct heatmap_struct_t)];
 };
 #endif

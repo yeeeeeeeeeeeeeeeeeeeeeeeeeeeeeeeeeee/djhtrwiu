@@ -7,9 +7,45 @@
 #include "hid-himax-83102j.h"
 
 static int himax_platform_init(struct himax_ts_data *ts);
+static int himax_heatmap_data_init(struct himax_ts_data *ts);
 static void himax_ts_work(struct himax_ts_data *ts);
 static int himax_chip_init(struct himax_ts_data *ts);
 static void himax_cable_detect_func(struct himax_ts_data *ts, bool force_renew);
+
+static union heatmap_rd_t g_heatmap_rd = {
+	.host_report_descriptor = {
+		0x05, 0x0D,// Usage Page (Digitizers)
+		0x09, 0x0F,// Usage (0xF)
+		0xA1, 0x01,// Collection (Application)
+		0x85, 0x61,// Report ID (97)
+		0x05, 0x0D,// Usage Page (Digitizers)
+		0x15, 0x00,// Logical Minimum (0)
+		0x27, 0xFF, 0xFF, 0x00, 0x00,// Logical Maximum (65535)
+		0x75, 0x10,// Report Size (16)
+		0x95, 0x01,// Report Count (1)
+		0x09, 0x6A,// Usage (0x6A)
+		0x81, 0x02,// Input (ID: 97, sz: 16 bits(2 bytes))
+		0x09, 0x6B,// Usage (0x6B)
+		0x81, 0x02,// Input (ID: 97, sz: 16 bits(2 bytes))
+		0x27, 0xFF, 0xFF, 0xFF, 0xFF,// Logical Maximum (-1)
+		0x75, 0x20,// Report Size (32)
+		0x09, 0x56,// Usage (0x56)
+		0x81, 0x02,// Input (ID: 97, sz: 32 bits(4 bytes))
+		0x05, 0x01,// Usage Page (Generic Desktop)
+		0x09, 0x3B,// Usage (0x3B)
+		0x81, 0x02,// Input (ID: 97, sz: 32 bits(4 bytes))
+		0x05, 0x0D,// Usage Page (Digitizers)
+		0x26, 0xFF, 0x00,// Logical Maximum (255)
+		0x09, 0x6C,// Usage (0x6C)
+		0x75, 0x08,// Report Size (8)
+		0x96, 0x00, 0x0C,// Report Count (3072)
+		0x81, 0x02,// Input (ID: 97, sz: 24576 bits(3072 bytes))
+		0xC0,// End Collection
+	},
+};
+
+static const unsigned int g_host_heatmap_report_desc_sz =
+	sizeof(g_heatmap_rd.host_report_descriptor);
 
 static int himax_spi_read(struct himax_ts_data *ts, u8 *cmd,
 			  u8 cmd_len, u8 *buf, u32 len)
@@ -644,6 +680,7 @@ static bool hx83102j_read_event_stack(struct himax_ts_data *ts,
 static void hx83102j_chip_init(struct himax_ts_data *ts)
 {
 	ts->chip_max_dsram_size = 73728;
+	ts->ic_data.enc16bits = false;
 }
 
 static int himax_touch_get(struct himax_ts_data *ts, u8 *buf)
@@ -1648,6 +1685,24 @@ end_function:
 	return ts_status;
 }
 
+static void heatmap_decompress_12BITS(struct himax_ts_data *ts,
+				      u8 *in_buf, u8 *target)
+{
+	int i = 0, in_offset = 0;
+	u8 *in_ptr = NULL;
+	u16 *target_ptr = NULL;
+
+	target[0] = in_buf[0];
+	memcpy(&target[1], &in_buf[1], HIMAX_HEAT_MAP_INFO_SZ);
+	for (i = 0, in_offset = HIMAX_HEAT_MAP_INFO_SZ + 1;
+		i < ts->ic_data.HX_RX_NUM * ts->ic_data.HX_TX_NUM; i += 2) {
+		in_ptr = &in_buf[in_offset + i * 3 / 2];
+		target_ptr = (u16 *)&target[HIMAX_HEAT_MAP_INFO_SZ + 1 + i * 2];
+		*target_ptr = (u16)in_ptr[0] | ((u16)(in_ptr[2] & 0xF0) << 4);
+		*(target_ptr + 1) = (u16)(in_ptr[2] & 0x0F) << 8 | (u16)in_ptr[1];
+	}
+}
+
 static int himax_ts_operation(struct himax_ts_data *ts)
 {
 	int ret = 0;
@@ -1669,6 +1724,18 @@ static int himax_ts_operation(struct himax_ts_data *ts)
 				ts->hid_desc.max_input_length - HIMAX_HID_REPORT_HDR_SZ);
 			offset += ts->hid_desc.max_input_length;
 		}
+		if (!ts->ic_data.enc16bits)
+			heatmap_decompress_12BITS(ts,
+						  ts->xfer_buff + offset + HIMAX_HID_REPORT_HDR_SZ,
+						  ts->heatmap_buf);
+		else
+			memcpy(ts->heatmap_buf,
+			       ts->xfer_buff + offset + HIMAX_HID_REPORT_HDR_SZ,
+			       ts->heatmap_data_size + HIMAX_HEAT_MAP_INFO_SZ + 1);
+
+		ret += himax_hid_report(ts, ts->heatmap_buf,
+			(ts->ic_data.HX_RX_NUM * ts->ic_data.HX_TX_NUM * 2) +
+			HIMAX_HEAT_MAP_INFO_SZ + 1);
 	}
 
 	if (ret != 0)
@@ -1768,6 +1835,11 @@ static int himax_hid_rd_init(struct himax_ts_data *ts)
 		}
 
 		memcpy((void *)ts->hid_rd_data.rd_data,
+		       g_heatmap_rd.host_report_descriptor,
+		       g_host_heatmap_report_desc_sz);
+		ts->hid_rd_data.rd_length = g_host_heatmap_report_desc_sz;
+
+		memcpy((void *)ts->hid_rd_data.rd_data,
 		       &ts->himax_fw->data[ts->flash_ver_info.addr_hid_rd_desc],
 		       ts->hid_desc.report_desc_length);
 		ts->hid_rd_data.rd_length = ts->hid_desc.report_desc_length;
@@ -1797,6 +1869,19 @@ static int himax_hid_report_data_init(struct himax_ts_data *ts)
 	ts->touch_all_size = ts->hid_desc.max_input_length;
 	if (ts->ic_data.HX_STYLUS_FUNC)
 		ts->touch_all_size += ts->hid_desc.max_input_length;
+	ts->touch_all_size += HIMAX_HEAT_MAP_HEADER_SZ;
+	ts->touch_all_size += HIMAX_HEAT_MAP_INFO_SZ;
+	if (!ts->ic_data.enc16bits)
+		ts->heatmap_data_size =
+			(ts->ic_data.HX_RX_NUM * ts->ic_data.HX_TX_NUM * 3) / 2;
+	else
+		ts->heatmap_data_size =
+			(ts->ic_data.HX_RX_NUM * ts->ic_data.HX_TX_NUM * 2);
+	ts->touch_all_size += ts->heatmap_data_size;
+	if (himax_heatmap_data_init(ts) != 0) {
+		dev_err(ts->dev, "report data init fail");
+		return -ENOMEM;
+	}
 
 	return 0;
 }
@@ -1904,6 +1989,25 @@ err_update_fw_failed:
 	if (fw_sts == 0)
 		release_firmware(ts->himax_fw);
 	ts->himax_fw = NULL;
+}
+
+static int himax_heatmap_data_init(struct himax_ts_data *ts)
+{
+	ts->heatmap_buf = kzalloc
+		((ts->ic_data.HX_RX_NUM * ts->ic_data.HX_TX_NUM) * 2 +
+		HIMAX_HEAT_MAP_INFO_SZ + 1, GFP_KERNEL);
+	if (!ts->heatmap_buf) {
+		dev_err(ts->dev, "ts->heatmap_buf kzalloc failed!");
+		return -ENOMEM;
+	}
+
+	return 0;
+}
+
+void himax_heatmap_data_deinit(struct himax_ts_data *ts)
+{
+	kfree(ts->heatmap_buf);
+	ts->heatmap_buf = NULL;
 }
 
 /* Notify FW that AP suspend status */
@@ -2077,6 +2181,7 @@ err_update_cfg_buf_adlled:
 
 void himax_chip_deinit(struct himax_ts_data *ts)
 {
+	himax_heatmap_data_deinit(ts);
 	cancel_delayed_work_sync(&ts->work_boot_upgrade);
 	destroy_workqueue(ts->himax_boot_upgrade_wq);
 }
