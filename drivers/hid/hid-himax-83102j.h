@@ -71,6 +71,9 @@ enum HID_ID_FUNCT {
 
 #define HIMAX_FW_ADDR_CTRL_FW                     0x9000005c
 #define HIMAX_FW_DATA_FW_STOP                     0x000000A5
+#define HIMAX_FW_ADDR_AP_NOTIFY_FW_SUS            0x10007FD0
+#define HIMAX_FW_DATA_AP_NOTIFY_FW_SUS_EN         0xA55AA55A
+#define HIMAX_FW_DATA_AP_NOTIFY_FW_SUS_DIS        0x00000000
 #define HIMAX_FW_ADDR_EVENT_ADDR                  0x30
 
 #define HIMAX_FLASH_ADDR_CTRL_BASE           0x80000000
@@ -149,6 +152,8 @@ struct himax_hid_desc_t {
 } __packed;
 
 struct himax_platform_data {
+	struct drm_panel_follower panel_follower;
+	bool is_panel_follower;
 	struct gpio_desc *gpiod_rst;
 };
 
