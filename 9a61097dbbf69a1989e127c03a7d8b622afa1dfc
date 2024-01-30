@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe2ea13_13358c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1432127
+      },
+      "writtenOn": "2024-01-30T22:03:00Z",
+      "side": 1,
+      "message": "Validated against 2 bryas. One with the patch and one without the patch against a known bad AP. Brya with the patch was able to stay connected during beacon loss period (data was still being sent) while vanilla dut got disconnected.",
+      "revId": "9a61097dbbf69a1989e127c03a7d8b622afa1dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
