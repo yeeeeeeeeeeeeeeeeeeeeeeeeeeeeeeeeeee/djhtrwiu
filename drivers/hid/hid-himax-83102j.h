@@ -41,18 +41,26 @@
 #define HIMAX_BUS_W_DLEN \
 	((HIMAX_BUS_RW_MAX_LEN - HIMAX_BUS_W_HLEN) -\
 	((HIMAX_BUS_RW_MAX_LEN - HIMAX_BUS_W_HLEN) % 4))
+#define HIMAX_DELAY_BOOT_UPDATE			(2000)
 
 enum HID_ID_FUNCT {
 	ID_CONTACT_COUNT = 0x03,
 };
 
+#define HIMAX_BOOT_UPGRADE_FWNAME "himax_i2chid"
+
 #define HIMAX_REG_DATA_LEN			4
 #define HIMAX_REG_ADDR_LEN			4
+#define HIMAX_MAX_TRANS_SZ			128
+#define HIMAX_MAX_RETRY_TIMES			5
 
 #define HIMAX_HX83102J_STACK_SIZE			128
 #define HIMAX_HX83102J_PAGE_SIZE			128
+#define HIMAX_HX83102J_FW_ADDR_RAW_OUT_SEL 0x100072EC
 #define HIMAX_HX83102J_IC_ADR_TCON_RST     0x80020004
 #define HIMAX_HX83102J_FLASH_SIZE        261120UL
+#define HIMAX_HX83102J_IC_ADDR_HW_CRC 0x80010000
+#define HIMAX_HX83102J_DATA_HW_CRC 0x0000ECCE
 #define HIMAX_HX83102J_SAFE_MODE_PASSWORD			0x9527
 #define HIMAX_HX83102J_ICID_ADDR					0x900000D0
 #define HIMAX_HX83102J_ICID_DATA					0x83102900
@@ -64,13 +72,31 @@ enum HID_ID_FUNCT {
 #define HIMAX_IC_ADR_AHB_ACCESS_DIRECTION      0x0c
 #define HIMAX_IC_ADR_CONTI                     0x13
 #define HIMAX_IC_ADR_INCR4                     0x0D
+#define HIMAX_IC_ADR_I2C_PSW_LB                0x31
 #define HIMAX_IC_CMD_AHB_ACCESS_DIRECTION_READ 0x00
 #define HIMAX_IC_CMD_CONTI                     0x31
 #define HIMAX_IC_CMD_INCR4                     0x10
 #define HIMAX_IC_ADR_CS_CENTRAL_STATE          0x900000A8
 
 #define HIMAX_FW_ADDR_CTRL_FW                     0x9000005c
+#define HIMAX_FW_ADDR_FLAG_RESET_EVENT            0x900000e4
+#define HIMAX_FW_ADDR_RAW_OUT_SEL                 0x800204b4
+#define HIMAX_FW_ADDR_RELOAD_STATUS               0x80050000
+#define HIMAX_FW_ADDR_RELOAD_CRC32_RESULT         0x80050018
+#define HIMAX_FW_ADDR_RELOAD_ADDR_FROM            0x80050020
+#define HIMAX_FW_ADDR_RELOAD_ADDR_CMD_BEAT        0x80050028
+#define HIMAX_FW_DATA_CLEAR                       0x00000000
 #define HIMAX_FW_DATA_FW_STOP                     0x000000A5
+#define HIMAX_FW_ADDR_SET_FRAME_ADDR              0x10007294
+#define HIMAX_FW_ADDR_SORTING_MODE_EN             0x10007f04
+#define HIMAX_FW_ADDR_FW_VER_ADDR                 0x10007004
+#define HIMAX_FW_ADDR_FW_CFG_ADDR                 0x10007084
+#define HIMAX_FW_ADDR_FW_VENDOR_ADDR              0x10007000
+#define HIMAX_FW_ADDR_CUS_INFO                    0x10007008
+#define HIMAX_FW_ADDR_PROJ_INFO                   0x10007014
+#define HIMAX_FW_ADDR_FW_DBG_MSG_ADDR             0x10007f40
+#define HIMAX_FW_ADDR_CHK_FW_STATUS               0x900000a8
+#define HIMAX_FW_ADDR_CHK_DD_STATUS               0x900000E8
 #define HIMAX_FW_ADDR_AP_NOTIFY_FW_SUS            0x10007FD0
 #define HIMAX_FW_DATA_AP_NOTIFY_FW_SUS_EN         0xA55AA55A
 #define HIMAX_FW_DATA_AP_NOTIFY_FW_SUS_DIS        0x00000000
@@ -79,8 +105,26 @@ enum HID_ID_FUNCT {
 #define HIMAX_FLASH_ADDR_CTRL_BASE           0x80000000
 #define HIMAX_FLASH_ADDR_SPI200_DATA         (HIMAX_FLASH_ADDR_CTRL_BASE + 0x2c)
 
+#define HIMAX_SRAM_ADR_MKEY         0x100070E8
+#define HIMAX_DRIVER_ADDR_FW_DEFINE_FLASH_RELOAD              0x10007f00
+#define HIMAX_DRIVER_ADDR_FW_DEFINE_2ND_FLASH_RELOAD          0x100072c0
+#define HIMAX_DRIVER_ADDR_FW_DEFINE_INT_IS_EDGE               0x10007088
+#define HIMAX_DRIVER_ADDR_FW_DEFINE_RXNUM_TXNUM               0x100070f4
+#define HIMAX_DRIVER_ADDR_FW_DEFINE_MAXPT_XYRVS               0x100070f8
+#define HIMAX_DRIVER_ADDR_FW_DEFINE_X_Y_RES                   0x100070fc
+#define HIMAX_ZF_DATA_DIS_FLASH_RELOAD 0x00009AA9
+#define HIMAX_ZF_ADDR_SYSTEM_RESET     0x90000018
+#define HIMAX_ZF_DATA_SYSTEM_RESET     0x00000055
+
 #define HIMAX_HID_REPORT_HDR_SZ (2)
 #define HIMAX_HX83102J_ID		"HX83102J"
+
+struct zf_info {
+	u8 sram_addr[4];
+	int write_size;
+	u32 fw_addr;
+	u32 cfg_addr;
+};
 
 enum bin_desc_map_table {
 	TP_CONFIG_TABLE = 0x00000A00,
@@ -121,9 +165,21 @@ union himax_dword_data_t {
 	 HIMAX_HX83102J_MAX_TX_NUM + HIMAX_HX83102J_MAX_RX_NUM)	* 2)
 
 struct himax_ic_data {
+	int vendor_fw_ver;
+	int vendor_config_ver;
+	int vendor_touch_cfg_ver;
+	int vendor_display_cfg_ver;
+	int vendor_cid_maj_ver;
+	int vendor_cid_min_ver;
+	int vendor_panel_ver;
+	int vendor_sensor_id;
+	u8 vendor_cus_info[12];
+	u8 vendor_proj_info[12];
 	u32 HX_RX_NUM;
 	u32 HX_TX_NUM;
 	u32 HX_BT_NUM;
+	u32 HX_X_RES;
+	u32 HX_Y_RES;
 	u32 HX_MAX_PT;
 	u8 HX_INT_IS_EDGE;
 	u8 HX_STYLUS_FUNC;
@@ -136,6 +192,20 @@ enum HX_TS_STATUS {
 	HIMAX_TS_GET_DATA_FAIL = -4,
 	HIMAX_TS_NORMAL_END = 0,
 };
+
+struct himax_bin_desc_t {
+	u16 passwd;
+	u16 cid;
+	u8 panel_ver;
+	u16 fw_ver;
+	u8 ic_sign;
+	char customer[12];
+	char project[12];
+	char fw_major[12];
+	char fw_minor[12];
+	char date[12];
+	char ic_sign_2[12];
+} __packed;
 
 struct himax_hid_desc_t {
 	u16 desc_length;
@@ -151,7 +221,23 @@ struct himax_hid_desc_t {
 	u32 reserved;
 } __packed;
 
+struct himax_hid_info_t {
+	u16 vid;
+	u16 pid;
+	u8 cfg_info[32];
+	u8 cfg_version;
+	u8 disp_version;
+	u8 rx;
+	u8 tx;
+	u16 yres;
+	u16 xres;
+	u8 pt_num;
+	u8 mkey_num;
+	u8 debug_info[78];
+} __packed;
+
 struct himax_platform_data {
+	u16 pid;
 	struct drm_panel_follower panel_follower;
 	bool is_panel_follower;
 	struct gpio_desc *gpiod_rst;
@@ -161,12 +247,16 @@ struct himax_ts_data {
 	bool initialized;
 	bool probe_finish;
 
+	u32 chip_max_dsram_size;
 	bool ic_boot_done;
 	u8 *xfer_data;
 	struct himax_ic_data ic_data;
 
 	int touch_all_size;
-	u8 *himax_fw_data;
+	char firmware_name[64];
+	const struct firmware *himax_fw;
+	bool zf_update_flag;
+	u8 *zf_update_cfg_buffer;
 	struct flash_version_info flash_ver_info;
 
 	struct device *dev;
@@ -189,5 +279,8 @@ struct himax_ts_data {
 	struct himax_hid_desc_t hid_desc;
 	struct himax_hid_rd_data_t hid_rd_data;
 	bool hid_probe;
+	bool resume_success;
+	struct workqueue_struct *himax_boot_upgrade_wq;
+	struct delayed_work work_boot_upgrade;
 };
 #endif
