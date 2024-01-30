@@ -12,6 +12,54 @@ static void himax_ts_work(struct himax_ts_data *ts);
 static int himax_chip_init(struct himax_ts_data *ts);
 static void himax_cable_detect_func(struct himax_ts_data *ts, bool force_renew);
 
+static union host_ext_rd_t g_host_ext_rd = {
+	.host_report_descriptor = {
+		0x06, 0x00, 0xFF,// Usage Page (Vendor-defined)
+		0x09, 0x01,// Usage (0x1)
+		0xA1, 0x01,// Collection (Application)
+		0x75, 0x08,// Report Size (8)
+		0x15, 0x00,// Logical Minimum (0)
+		0x26, 0xFF, 0x00,// Logical Maximum (255)
+		0x85, ID_CFG,// Report ID (5)
+		0x09, 0x02,// Usage (0x2)
+		0x96, 0xFF, 0x00,// Report Count (255)
+		0xB1, 0x02,// Feature (ID: 5, sz: 2040 bits(255 bytes))
+		0x85, ID_REG_RW,// Report ID (6)
+		0x09, 0x02,// Usage (0x2)
+		0x96, (HIMAX_HID_REG_SZ_MAX & 0xFF), (HIMAX_HID_REG_SZ_MAX >> 8),
+		0xB1, 0x02,// Feature (ID: 6, sz: 72 bits(9 bytes))
+		0x85, ID_FW_UPDATE,// Report ID (10)
+		0x09, 0x02,// Usage (0x2)
+		0x96, 0x00, 0x04,// Report Count (1024)
+		0x91, 0x02,// Output (ID: 10, sz: 8192 bits(1024 bytes))
+		0x85, ID_FW_UPDATE_HANDSHAKING,// Report ID (11)
+		0x09, 0x02,// Usage (0x2)
+		0x96, 0x01, 0x00,// Report Count (1)
+		0xB1, 0x02,// Feature (ID: 11, sz: 8 bits(1 bytes))
+		0x85, ID_INPUT_RD_DE,// Report ID (49)
+		0x09, 0x02,// Usage (0x2)
+		0x96, 0x01, 0x00,// Report Count (1)
+		0xB1, 0x02,// Feature (ID: 49, sz: 8 bits(1 bytes))
+		0xC0,// End Collection
+	},
+};
+
+static const unsigned int g_host_ext_report_desc_sz =
+	sizeof(g_host_ext_rd.host_report_descriptor);
+
+static const struct himax_hid_fw_unit_t g_default_main_121A[9] = {
+	{
+		.cmd = 0xA1,
+		.bin_start_offset = 0,
+		.unit_sz = 127,
+	},
+	{
+		.cmd = 0xA2,
+		.bin_start_offset = 129,
+		.unit_sz = 111,
+	},
+};
+
 static union heatmap_rd_t g_heatmap_rd = {
 	.host_report_descriptor = {
 		0x05, 0x0D,// Usage Page (Digitizers)
@@ -473,6 +521,7 @@ static int hx83102j_chip_detect(struct himax_ts_data *ts)
 		}
 
 		if ((data.word & 0xFFFFFF00) == HIMAX_HX83102J_ICID_DATA) {
+			ts->ic_data.bl_size = HIMAX_HX83102J_FLASH_SIZE;
 			ts->ic_data.icid = data.word;
 			dev_info(ts->dev, "Detect IC HX83102J successfully");
 			break;
@@ -907,6 +956,25 @@ static void himax_mcu_usb_detect_set(struct himax_ts_data *ts,
 		retry_cnt < HIMAX_MAX_RETRY_TIMES);
 }
 
+static void himax_hid_update_info(struct himax_ts_data *ts)
+{
+	memcpy(&ts->hid_info.fw_bin_desc, &ts->fw_bin_desc, sizeof(struct himax_bin_desc_t));
+	ts->hid_info.vid = cpu_to_be16(ts->hid_desc.vendor_id);
+	ts->hid_info.pid = cpu_to_be16(ts->hid_desc.product_id);
+	ts->hid_info.cfg_version = ts->ic_data.vendor_touch_cfg_ver;
+	ts->hid_info.disp_version = ts->ic_data.vendor_display_cfg_ver;
+	ts->hid_info.rx = ts->ic_data.HX_RX_NUM;
+	ts->hid_info.tx = ts->ic_data.HX_TX_NUM;
+	ts->hid_info.yres = cpu_to_be16(ts->ic_data.HX_Y_RES);
+	ts->hid_info.xres = cpu_to_be16(ts->ic_data.HX_X_RES);
+	ts->hid_info.pt_num = ts->ic_data.HX_MAX_PT;
+	ts->hid_info.mkey_num = ts->ic_data.HX_BT_NUM;
+	// firmware table parameters, use only bl part.
+	ts->hid_info.bl_mapping.cmd = HIMAX_HID_FW_UPDATE_BL_CMD;
+	ts->hid_info.bl_mapping.bin_start_offset = 0;
+	ts->hid_info.bl_mapping.unit_sz = ts->ic_data.bl_size / 1024;
+}
+
 /* Please call this function after FW finish reload done */
 static void himax_mcu_read_FW_ver(struct himax_ts_data *ts)
 {
@@ -938,6 +1006,7 @@ static void himax_mcu_read_FW_ver(struct himax_ts_data *ts)
 	himax_mcu_register_read(ts, HIMAX_FW_ADDR_PROJ_INFO, data, 12);
 	memcpy(ts->ic_data.vendor_proj_info, data, 12);
 	dev_info(ts->dev, "Project ID = %s", ts->ic_data.vendor_proj_info);
+	himax_hid_update_info(ts);
 }
 
 static bool himax_bin_desc_data_get(struct himax_ts_data *ts,
@@ -977,6 +1046,9 @@ static bool himax_bin_desc_data_get(struct himax_ts_data *ts,
 			case FW_CID:
 				ts->flash_ver_info.addr_cid_ver_major =	flash_addr;
 				ts->flash_ver_info.addr_cid_ver_minor =	flash_addr + 1;
+				memcpy(&ts->fw_bin_desc, &fw_all_data
+					   [flash_addr - sizeof(ts->hid_info.fw_bin_desc.passwd)],
+				       sizeof(struct himax_bin_desc_t));
 				break;
 			/* FW version */
 			case FW_VER:
@@ -1463,11 +1535,56 @@ static void himax_hid_close(struct hid_device *hid)
 {
 }
 
+static void free_firmware(struct firmware *fw)
+{
+	if (fw) {
+		kfree(fw->data);
+		kfree(fw->priv);
+		kfree(fw);
+	}
+}
+
+static int himax_hid_load_user_firmware(struct himax_ts_data *ts,
+				     u8 *fwdata, size_t sz)
+{
+	if (ts->hid_req_cfg.fw) {
+		if (ts->hid_req_cfg.fw->size == ts->ic_data.bl_size) {
+			dev_info(ts->dev, "free old fw");
+			free_firmware(ts->hid_req_cfg.fw);
+			ts->hid_req_cfg.fw = NULL;
+		}
+	}
+
+	if (!ts->hid_req_cfg.fw) {
+		ts->hid_req_cfg.fw = kzalloc(sizeof(*ts->hid_req_cfg.fw), GFP_KERNEL);
+		if (!ts->hid_req_cfg.fw)
+			return -ENOMEM;
+
+		ts->hid_req_cfg.fw->data = kzalloc(ts->ic_data.bl_size, GFP_KERNEL);
+		if (!ts->hid_req_cfg.fw->data) {
+			kfree(ts->hid_req_cfg.fw);
+			ts->hid_req_cfg.fw = NULL;
+			return -ENOMEM;
+		}
+	}
+
+	memcpy((u8 *)ts->hid_req_cfg.fw->data + ts->hid_req_cfg.fw->size,
+	       (u8 *)fwdata + 1, sz - 1);
+	ts->hid_req_cfg.fw->size += sz - 1;
+	if (ts->hid_req_cfg.fw->size == ts->ic_data.bl_size) {
+		dev_info(ts->dev, "load firmware done");
+		return LOAD_FIRMWARE_DONE;
+	}
+
+	return LOAD_FIRMWARE_ONGOING;
+}
+
 static int himax_hid_get_raw_report(const struct hid_device *hid, unsigned char reportnum,
 				 __u8 *buf, size_t len, unsigned char report_type)
 {
 	struct himax_ts_data *ts = NULL;
 	int ret = 0;
+	union himax_dword_data_t *tmp = NULL;
 
 	ts = hid->driver_data;
 	if (!ts) {
@@ -1480,10 +1597,240 @@ static int himax_hid_get_raw_report(const struct hid_device *hid, unsigned char 
 		buf[1] = ts->ic_data.HX_MAX_PT;
 		ret = len;
 		break;
+	case ID_CFG:
+		memcpy(buf + 1, &ts->hid_info, sizeof(struct himax_hid_info_t));
+		ret = len;
+		break;
+	case ID_FW_UPDATE_HANDSHAKING:
+		if (ts->hid_req_cfg.processing_id == ID_FW_UPDATE_HANDSHAKING) {
+			if (ts->hid_req_cfg.handshake_set == ts->hid_info.bl_mapping.cmd) {
+				ts->hid_req_cfg.handshake_get = ts->hid_req_cfg.handshake_set;
+			} else if (ts->hid_req_cfg.handshake_set == HIMAX_HID_FW_UPDATE_MAIN_CMD) {
+				ts->hid_req_cfg.handshake_get = g_default_main_121A[0].cmd;
+				ts->hid_req_cfg.current_size = 0;
+			} else if (ts->hid_req_cfg.handshake_set == g_default_main_121A[0].cmd) {
+				if (ts->hid_req_cfg.current_size >= g_default_main_121A[0].unit_sz) {
+					ts->hid_req_cfg.handshake_get = g_default_main_121A[1].cmd;
+					ts->hid_req_cfg.current_size = 0;
+				}
+			} else if (ts->hid_req_cfg.handshake_set == g_default_main_121A[1].cmd) {
+				if (ts->hid_req_cfg.current_size >= g_default_main_121A[1].unit_sz) {
+					ts->hid_req_cfg.handshake_get = FWUP_ERROR_BL_COMPLETE;
+					ts->hid_req_cfg.current_size = 0;
+				}
+			} else {
+				ts->hid_req_cfg.handshake_get = FWUP_ERROR_NO_ERROR;
+			}
+			buf[1] = ts->hid_req_cfg.handshake_get;
+		} else if (ts->hid_req_cfg.processing_id == ID_FW_UPDATE) {
+			mutex_lock(&ts->hid_ioctl_lock);
+			buf[1] = ts->hid_req_cfg.handshake_get;
+			mutex_unlock(&ts->hid_ioctl_lock);
+		} else {
+			buf[1] = FWUP_ERROR_NO_ERROR;
+		}
+		ret = len;
+		break;
+	case ID_REG_RW:
+		if (len == 10 &&
+		    le32_to_cpup((u32 *)&buf[2]) != REG_TYPE_EXT_TYPE) {
+			// standard REG RW
+			ts->hid_req_cfg.reg_addr_sz = 4;
+			ts->hid_req_cfg.reg_data_sz = 4;
+			ts->hid_req_cfg.reg_addr.dword =
+				le32_to_cpup((u32 *)&buf[2]);
+			ret = himax_mcu_register_read(ts,
+				ts->hid_req_cfg.reg_addr.dword,
+				ts->hid_req_cfg.reg_data,
+				ts->hid_req_cfg.reg_data_sz);
+			if (ret == 0) {
+				tmp = (union himax_dword_data_t *)ts->hid_req_cfg.reg_data;
+				tmp->dword = le32_to_cpu(tmp->dword);
+				memcpy(&buf[6], ts->hid_req_cfg.reg_data,
+				       ts->hid_req_cfg.reg_data_sz);
+				ret = len;
+			} else {
+				ret = 0;
+			}
+		} else if ((len >= 9) && (len <= (1 + HIMAX_HID_REG_SZ_MAX)) &&
+			(((union himax_dword_data_t *)&buf[2])->dword == REG_TYPE_EXT_TYPE)) {
+			// ext type REG RW
+			switch (buf[6]) {
+			case REG_TYPE_EXT_AHB:
+				ts->hid_req_cfg.reg_addr_sz = 1;
+				ts->hid_req_cfg.reg_data_sz = len - 1 - 1 - 4 - 1 - 1;
+				ts->hid_req_cfg.reg_addr.dword = buf[7];
+				ret = himax_bus_read(ts, ts->hid_req_cfg.reg_addr.dword,
+						     ts->hid_req_cfg.reg_data,
+						     ts->hid_req_cfg.reg_data_sz);
+				if (ret == 0) {
+					memcpy(&buf[8], ts->hid_req_cfg.reg_data,
+					       ts->hid_req_cfg.reg_data_sz);
+					ret = len;
+				}
+				break;
+			case REG_TYPE_EXT_SRAM:
+				ts->hid_req_cfg.reg_addr_sz = 4;
+				ts->hid_req_cfg.reg_data_sz = len - 1 - 1 - 4 - 1 - 4;
+				ts->hid_req_cfg.reg_addr.dword =
+					((union himax_dword_data_t *)&buf[7])->dword;
+				ret = himax_mcu_register_read(ts,
+					ts->hid_req_cfg.reg_addr.dword,
+					ts->hid_req_cfg.reg_data,
+					ts->hid_req_cfg.reg_data_sz);
+				if (ret == 0) {
+					memcpy(&buf[11], ts->hid_req_cfg.reg_data,
+					       ts->hid_req_cfg.reg_data_sz);
+					ret = len;
+				} else {
+					ret = 0;
+				}
+				break;
+			default:
+				dev_err(ts->dev, "Invalid ext type");
+				return -EINVAL;
+			}
+		} else {
+			dev_err(ts->dev, "Invalid reg format!");
+			return -EINVAL;
+		}
+		break;
+	case ID_INPUT_RD_DE:
+		buf[1] = ts->hid_req_cfg.input_RD_de;
+	    ret = len;
+		break;
+	case ID_FW_UPDATE:
+	    ret = 0;
+		break;
 	default:
 		ret = -EINVAL;
 	};
 
+	return ret;
+}
+
+static int himax_hid_set_raw_report(const struct hid_device *hid, unsigned char reportnum,
+				 __u8 *buf, size_t len,	unsigned char report_type)
+{
+	int ret = 0;
+	struct himax_ts_data *ts = NULL;
+	union himax_dword_data_t *tmp_data = NULL;
+
+	ts = hid->driver_data;
+	if (!ts) {
+		dev_err(ts->dev, "hid->driver_data is NULL");
+		return -EINVAL;
+	}
+
+	switch (reportnum) {
+	case ID_FW_UPDATE:
+		if (ts->hid_req_cfg.processing_id == ID_FW_UPDATE_HANDSHAKING) {
+			if (ts->hid_req_cfg.handshake_get == g_default_main_121A[0].cmd) {
+				ts->hid_req_cfg.handshake_set = g_default_main_121A[0].cmd;
+				ts->hid_req_cfg.current_size += len - 1;
+				return 0;
+			} else if (ts->hid_req_cfg.handshake_get == g_default_main_121A[1].cmd) {
+				ts->hid_req_cfg.handshake_set = g_default_main_121A[1].cmd;
+				ts->hid_req_cfg.current_size += len - 1;
+				return 0;
+			}
+		}
+		ret = himax_hid_load_user_firmware(ts, buf, len);
+		if (ret < 0) {
+			dev_err(ts->dev, "load user firmware failed");
+			goto end_report;
+		} else if (ret == LOAD_FIRMWARE_ONGOING) {
+			ret = 0;
+			goto end_report;
+		} else {
+			dev_info(ts->dev, "load user firmware succeeded");
+		}
+
+		ts->hid_req_cfg.processing_id = ID_FW_UPDATE;
+		ts->hid_req_cfg.handshake_get = FWUP_ERROR_FLASH_PROGRAMMING;
+		himax_int_enable(ts, 0);
+		hx83102j_sense_off(ts, false);
+		mutex_lock(&ts->hid_ioctl_lock);
+		queue_delayed_work(ts->himax_boot_upgrade_wq, &ts->work_boot_upgrade,
+				   msecs_to_jiffies(0));
+		break;
+	case ID_FW_UPDATE_HANDSHAKING:
+		ts->hid_req_cfg.processing_id = ID_FW_UPDATE_HANDSHAKING;
+		ts->hid_req_cfg.handshake_set = buf[1];
+		break;
+	case ID_REG_RW:
+		if (len == 10 &&
+		    ((union himax_dword_data_t *)&buf[2])->dword != REG_TYPE_EXT_TYPE) {
+			// standard REG RW
+			if (buf[1] == REG_READ)
+				return 0;
+			ts->hid_req_cfg.reg_addr_sz = 4;
+			ts->hid_req_cfg.reg_data_sz = 4;
+			ts->hid_req_cfg.reg_addr.dword =
+				((union himax_dword_data_t *)&buf[2])->dword;
+			memcpy(ts->hid_req_cfg.reg_data, &buf[6], 4);
+			tmp_data = (union himax_dword_data_t *)(ts->hid_req_cfg.reg_data);
+			tmp_data->dword = cpu_to_le32(tmp_data->dword);
+			ret = himax_mcu_register_write(ts,
+				ts->hid_req_cfg.reg_addr.dword,
+				ts->hid_req_cfg.reg_data, 4);
+		} else if ((len >= 9) && (len <= (1 + HIMAX_HID_REG_SZ_MAX)) &&
+			(((union himax_dword_data_t *)&buf[2])->dword == REG_TYPE_EXT_TYPE)) {
+			// ext type REG RW
+			if (buf[1] == REG_READ)
+				return 0;
+			switch (buf[6]) {
+			case REG_TYPE_EXT_AHB:
+				ts->hid_req_cfg.reg_addr_sz = 1;
+				ts->hid_req_cfg.reg_data_sz = len - 1 - 1 - 4 - 1 - 1;
+				ts->hid_req_cfg.reg_addr.dword = buf[7];
+				memcpy(ts->hid_req_cfg.reg_data, &buf[8],
+				       ts->hid_req_cfg.reg_data_sz);
+				ret = himax_bus_write(ts, ts->hid_req_cfg.reg_addr.dword, NULL,
+						      ts->hid_req_cfg.reg_data,
+						      ts->hid_req_cfg.reg_data_sz);
+				break;
+			case REG_TYPE_EXT_SRAM:
+				ts->hid_req_cfg.reg_addr_sz = 4;
+				ts->hid_req_cfg.reg_data_sz = len - 1 - 1 - 4 - 1 - 4;
+				ts->hid_req_cfg.reg_addr.dword =
+					((union himax_dword_data_t *)&buf[7])->dword;
+				memcpy(ts->hid_req_cfg.reg_data, &buf[11],
+				       ts->hid_req_cfg.reg_data_sz);
+				ret = himax_mcu_register_write(ts,
+					ts->hid_req_cfg.reg_addr.dword,
+					ts->hid_req_cfg.reg_data,
+					ts->hid_req_cfg.reg_data_sz);
+				break;
+			default:
+				dev_err(ts->dev, "Invalid ext type");
+				return -EINVAL;
+			}
+		} else {
+			dev_err(ts->dev, "Invalid reg format!");
+			return -EINVAL;
+		}
+		ts->hid_req_cfg.processing_id = ID_REG_RW;
+		ts->hid_req_cfg.handshake_set = ts->hid_req_cfg.reg_addr.dword;
+		break;
+	case ID_INPUT_RD_DE:
+		ts->hid_req_cfg.processing_id = ID_INPUT_RD_DE;
+		ts->hid_req_cfg.handshake_set = !!buf[1];
+		if (ts->hid_req_cfg.input_RD_de != (!!buf[1])) {
+			ts->hid_req_cfg.input_RD_de = !!buf[1];
+			queue_delayed_work(ts->himax_hidraw_wq, &ts->work_hid_update,
+					   msecs_to_jiffies(0));
+		}
+		break;
+	case ID_CONTACT_COUNT:
+	case ID_CFG:
+		ret = 0;
+		break;
+	default:
+		ret = -EINVAL;
+	};
+
+end_report:
 	return ret;
 }
 
@@ -1493,6 +1840,10 @@ static int himax_raw_request(struct hid_device *hid, unsigned char reportnum,
 	switch (reqtype) {
 	case HID_REQ_GET_REPORT:
 		return himax_hid_get_raw_report(hid, reportnum, buf, len, rtype);
+	case HID_REQ_SET_REPORT:
+		if (buf[0] != reportnum)
+			return -EINVAL;
+		return himax_hid_set_raw_report(hid, reportnum, buf, len, rtype);
 	default:
 		return -EIO;
 	}
@@ -1571,6 +1922,13 @@ static void himax_hid_remove(struct himax_ts_data *ts)
 		goto out;
 
 	ts->hid = NULL;
+	if (ts->hid_req_cfg.fw) {
+		dev_info(ts->dev, "free fw");
+		kfree(ts->hid_req_cfg.fw->data);
+		kfree(ts->hid_req_cfg.fw->priv);
+		kfree(ts->hid_req_cfg.fw);
+		ts->hid_req_cfg.fw = NULL;
+	}
 out:
 	mutex_unlock(&ts->hid_ioctl_lock);
 }
@@ -1717,11 +2075,19 @@ static int himax_ts_operation(struct himax_ts_data *ts)
 	if (!(ret == HIMAX_REPORT_DATA || ret == HIMAX_TS_NORMAL_END))
 		return ret;
 	if (ts->hid_probe) {
+		offset = 0;
+		if (!ts->hid_req_cfg.input_RD_de) {
+			ret = himax_hid_report(ts, ts->xfer_buff + offset + HIMAX_HID_REPORT_HDR_SZ,
+					    ts->hid_desc.max_input_length - HIMAX_HID_REPORT_HDR_SZ);
+		}
 		offset += ts->hid_desc.max_input_length;
 		if (ts->ic_data.HX_STYLUS_FUNC) {
-			ret += himax_hid_report(ts,
-				ts->xfer_buff + offset + HIMAX_HID_REPORT_HDR_SZ,
-				ts->hid_desc.max_input_length - HIMAX_HID_REPORT_HDR_SZ);
+			if (!ts->hid_req_cfg.input_RD_de) {
+				ret += himax_hid_report(ts,
+					ts->xfer_buff + offset + HIMAX_HID_REPORT_HDR_SZ,
+					ts->hid_desc.max_input_length - HIMAX_HID_REPORT_HDR_SZ);
+
+			}
 			offset += ts->hid_desc.max_input_length;
 		}
 		if (!ts->ic_data.enc16bits)
@@ -1783,12 +2149,20 @@ static int i_get_FW(struct himax_ts_data *ts)
 	int ret = -1;
 	int result = 0;
 
+	if (ts->hid_req_cfg.fw) {
+		ts->himax_fw = ts->hid_req_cfg.fw;
+		dev_info(ts->dev, "get fw from hid_req_cfg");
+		goto end_function;
+	}
+
 	dev_info(ts->dev, "request file %s", ts->firmware_name);
 	ret = request_firmware(&ts->himax_fw, ts->firmware_name, ts->dev);
 	if (ret < 0) {
 		dev_err(ts->dev, "%d: error code = %d", __LINE__, ret);
 		result = -ENOENT;
 	}
+
+end_function:
 	return result;
 }
 
@@ -1820,7 +2194,10 @@ static int himax_hid_rd_init(struct himax_ts_data *ts)
 {
 	u32 rd_sz = 0;
 
-	rd_sz = ts->hid_desc.report_desc_length;
+	if (ts->hid_req_cfg.input_RD_de == 0)
+		rd_sz = ts->hid_desc.report_desc_length + g_host_ext_report_desc_sz;
+	else
+		rd_sz = g_host_heatmap_report_desc_sz + g_host_ext_report_desc_sz;
 	if (ts->flash_ver_info.addr_hid_rd_desc != 0) {
 		if (ts->hid_rd_data.rd_data &&
 		    rd_sz != ts->hid_rd_data.rd_length) {
@@ -1834,15 +2211,20 @@ static int himax_hid_rd_init(struct himax_ts_data *ts)
 				return -ENOMEM;
 		}
 
-		memcpy((void *)ts->hid_rd_data.rd_data,
-		       g_heatmap_rd.host_report_descriptor,
-		       g_host_heatmap_report_desc_sz);
-		ts->hid_rd_data.rd_length = g_host_heatmap_report_desc_sz;
-
-		memcpy((void *)ts->hid_rd_data.rd_data,
-		       &ts->himax_fw->data[ts->flash_ver_info.addr_hid_rd_desc],
-		       ts->hid_desc.report_desc_length);
-		ts->hid_rd_data.rd_length = ts->hid_desc.report_desc_length;
+		if (ts->hid_req_cfg.input_RD_de == 0) {
+			memcpy((void *)ts->hid_rd_data.rd_data,
+			       &ts->himax_fw->data[ts->flash_ver_info.addr_hid_rd_desc],
+			       ts->hid_desc.report_desc_length);
+			ts->hid_rd_data.rd_length = ts->hid_desc.report_desc_length;
+		} else {
+			memcpy((void *)ts->hid_rd_data.rd_data,
+			       g_heatmap_rd.host_report_descriptor,
+			       g_host_heatmap_report_desc_sz);
+			ts->hid_rd_data.rd_length = g_host_heatmap_report_desc_sz;
+		}
+		memcpy((void *)(ts->hid_rd_data.rd_data + ts->hid_rd_data.rd_length),
+		       &g_host_ext_rd.host_report_descriptor, g_host_ext_report_desc_sz);
+		ts->hid_rd_data.rd_length += g_host_ext_report_desc_sz;
 	}
 
 	return 0;
@@ -1958,6 +2340,8 @@ static void himax_boot_upgrade(struct work_struct *work)
 	}
 
 	if (upgrade_result) {
+		ts->hid_req_cfg.handshake_get = FWUP_ERROR_BL_COMPLETE;
+		mutex_unlock(&ts->hid_ioctl_lock);
 		usleep_range(1000 * 1000, 1000 * 1000);
 		himax_hid_register(ts);
 		if (!ts->hid_probe) {
@@ -1968,9 +2352,13 @@ static void himax_boot_upgrade(struct work_struct *work)
 				goto err_report_data_init_failed;
 			}
 		}
+	} else {
+		ts->hid_req_cfg.handshake_get = FWUP_ERROR_FLASH_PROGRAMMING;
+		mutex_unlock(&ts->hid_ioctl_lock);
 	}
 
-	if (fw_sts == 0)
+
+	if (fw_sts == 0 && !ts->hid_req_cfg.fw)
 		release_firmware(ts->himax_fw);
 	ts->himax_fw = NULL;
 
@@ -1986,13 +2374,36 @@ err_hid_probe_failed:
 err_hid_rd_init_failed:
 err_pid_match_failed:
 err_update_fw_failed:
-	if (fw_sts == 0)
+	if (fw_sts == 0 && !ts->hid_req_cfg.fw)
 		release_firmware(ts->himax_fw);
 	ts->himax_fw = NULL;
+	mutex_unlock(&ts->hid_ioctl_lock);
+}
+
+static void himax_hid_update(struct work_struct *work)
+{
+	struct himax_ts_data *ts = container_of(work, struct himax_ts_data,
+			work_hid_update.work);
+
+	himax_int_enable(ts, false);
+	if (ts->hid_req_cfg.input_RD_de == 0) {
+		himax_boot_upgrade(&ts->work_boot_upgrade.work);
+	} else {
+		if (himax_hid_rd_init(ts) == 0) {
+			dev_info(ts->dev, "hid rd init success");
+			himax_hid_register(ts);
+			if (ts->hid_probe)
+				himax_hid_report_data_init(ts);
+		}
+		himax_int_enable(ts, true);
+	}
 }
 
 static int himax_heatmap_data_init(struct himax_ts_data *ts)
 {
+	kfree(ts->heatmap_buf);
+	ts->heatmap_buf = NULL;
+
 	ts->heatmap_buf = kzalloc
 		((ts->ic_data.HX_RX_NUM * ts->ic_data.HX_TX_NUM) * 2 +
 		HIMAX_HEAT_MAP_INFO_SZ + 1, GFP_KERNEL);
@@ -2069,6 +2480,7 @@ static int himax_chip_resume(struct himax_ts_data *ts)
 	int ret = 0;
 
 	ts->resume_success = false;
+	ts->excp_zero_event_count = 0;
 	if (ts->pdata.gpiod_rst)
 		gpiod_set_value(ts->pdata.gpiod_rst, 0);
 	himax_resume_proc(ts);
@@ -2162,6 +2574,14 @@ static int himax_chip_init(struct himax_ts_data *ts)
 	INIT_DELAYED_WORK(&ts->work_boot_upgrade, himax_boot_upgrade);
 	queue_delayed_work(ts->himax_boot_upgrade_wq, &ts->work_boot_upgrade,
 					   msecs_to_jiffies(HIMAX_DELAY_BOOT_UPDATE));
+	ts->himax_hidraw_wq =
+		create_singlethread_workqueue("himax_hidraw_wq");
+	if (!ts->himax_hidraw_wq) {
+		dev_err(ts->dev, "allocate himax_hidraw_wq failed");
+		err = -ENOMEM;
+		goto err_hidraw_wq_failed;
+	}
+	INIT_DELAYED_WORK(&ts->work_hid_update, himax_hid_update);
 	#if defined(CONFIG_OF)
 	ts->pdata.cable_config[0]             = 0xF0;
 	ts->pdata.cable_config[1]             = 0x00;
@@ -2170,6 +2590,7 @@ static int himax_chip_init(struct himax_ts_data *ts)
 	ts->initialized = true;
 
 	return 0;
+err_hidraw_wq_failed:
 
 	cancel_delayed_work_sync(&ts->work_boot_upgrade);
 	destroy_workqueue(ts->himax_boot_upgrade_wq);
@@ -2182,6 +2603,7 @@ err_update_cfg_buf_adlled:
 void himax_chip_deinit(struct himax_ts_data *ts)
 {
 	himax_heatmap_data_deinit(ts);
+	destroy_workqueue(ts->himax_hidraw_wq);
 	cancel_delayed_work_sync(&ts->work_boot_upgrade);
 	destroy_workqueue(ts->himax_boot_upgrade_wq);
 }
@@ -2409,6 +2831,10 @@ static void himax_spi_drv_remove(struct spi_device *spi)
 			if (ts->hid_probe)
 				himax_hid_remove(ts);
 		}
+		power_supply_unreg_notifier(&ts->power_notif);
+		cancel_delayed_work_sync(&ts->work_pwr);
+		destroy_workqueue(ts->himax_pwr_wq);
+
 		himax_chip_deinit(ts);
 	}
 }

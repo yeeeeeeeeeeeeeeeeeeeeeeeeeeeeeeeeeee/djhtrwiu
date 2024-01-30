@@ -42,10 +42,46 @@
 	((HIMAX_BUS_RW_MAX_LEN - HIMAX_BUS_W_HLEN) -\
 	((HIMAX_BUS_RW_MAX_LEN - HIMAX_BUS_W_HLEN) % 4))
 #define HIMAX_DELAY_BOOT_UPDATE			(2000)
+#define HIMAX_HID_REG_SZ_MAX					(1 + 4 + 1 + 4 + 256)
 
 enum HID_ID_FUNCT {
 	ID_CONTACT_COUNT = 0x03,
+	ID_CFG = 0x05,
+	ID_REG_RW = 0x06,
+	ID_FW_UPDATE = 0x0A,
+	ID_FW_UPDATE_HANDSHAKING = 0x0B,
+	ID_INPUT_RD_DE = 0x31,
 };
+
+enum HID_FW_UPDATE_STATUS_CODE {
+	FWUP_ERROR_NO_ERROR = 0x77,
+	FWUP_ERROR_NO_MAIN = 0xC2,
+	FWUP_ERROR_BL_COMPLETE = 0xB1,
+	FWUP_ERROR_BL = 0xB2,
+	FWUP_ERROR_FLASH_PROGRAMMING = 0xB5,
+};
+
+enum hid_reg_action {
+	REG_READ = 0,
+	REG_WRITE = 1
+};
+
+enum hid_reg_types {
+	REG_TYPE_EXT_AHB,
+	REG_TYPE_EXT_SRAM,
+	REG_TYPE_EXT_TYPE = 0xFFFFFFFF
+};
+
+enum hid_load_user_fw_status {
+	LOAD_FIRMWARE_ONGOING = 1,
+	LOAD_FIRMWARE_DONE,
+};
+
+union host_ext_rd_t;
+union heatmap_rd_t;
+
+#define HIMAX_HID_FW_UPDATE_BL_CMD    (0x77)
+#define HIMAX_HID_FW_UPDATE_MAIN_CMD  (0x55)
 
 #define HIMAX_BOOT_UPGRADE_FWNAME "himax_i2chid"
 
@@ -124,6 +160,10 @@ enum HID_ID_FUNCT {
 #define HIMAX_HEAT_MAP_HID_HDR_SZ (12)
 #define HIMAX_HEAT_MAP_DATA_HDR_SZ (8)
 #define HIMAX_HEAT_MAP_INFO_SZ (HIMAX_HEAT_MAP_HID_HDR_SZ + HIMAX_HEAT_MAP_DATA_HDR_SZ)
+#define HIMAX_TIME_VAR timespec64
+#define HIMAX_TIME_VAR_FINE tv_nsec
+#define HIMAX_TIME_VAR_FINE_UNIT (1000 * 1000)
+#define HIMAX_TIME_FUNC ktime_get_ts64
 #define HIMAX_HX83102J_ID		"HX83102J"
 
 struct zf_info {
@@ -166,6 +206,36 @@ union himax_dword_data_t {
 	u8 byte[4];
 };
 
+struct rd_feature_unit_t {
+	u8 id_tag;
+	u8 id;
+	u8 usage_tag;
+	u8 usage;
+	u8 report_cnt_tag;
+	u16 report_cnt;
+	u8 feature_tag[2];
+} __packed;
+
+struct himax_hid_req_cfg_t {
+	u32 processing_id;
+	u32 handshake_set;
+	u32 handshake_get;
+	struct firmware *fw;
+	u32 current_size;
+	// HID REG READ/WRITE format:
+	// STANDARD TYPE
+	// [ID:1][READ/WRITE:1][REG_ADDR:4][REG_DATA:4] : 10 bytes
+	//  0     1             2~5         6~9
+	// EXT TYPE
+	// [ID:1][READ/WRITE:1][0xFFFFFFFF][REG_TYPE:1][REG_ADDR:1|4][REG_DATA:1~256]
+	//  0	  1             2~5         6           7|7~10        8~263|11~266
+	union himax_dword_data_t reg_addr;
+	u32 reg_addr_sz;
+	u8 reg_data[HIMAX_HID_REG_SZ_MAX - 1 - 4];
+	u32 reg_data_sz;
+	u32 input_RD_de;
+};
+
 #define HIMAX_FULL_STACK_SIZE \
 	(HIMAX_HX83102J_STACK_SIZE +\
 	(2 + HIMAX_HX83102J_MAX_RX_NUM * HIMAX_HX83102J_MAX_TX_NUM +\
@@ -182,6 +252,7 @@ struct himax_ic_data {
 	int vendor_sensor_id;
 	u8 vendor_cus_info[12];
 	u8 vendor_proj_info[12];
+	u32 bl_size;
 	u32 HX_RX_NUM;
 	u32 HX_TX_NUM;
 	u32 HX_BT_NUM;
@@ -207,6 +278,12 @@ enum HX_TS_STATUS {
 	HIMAX_IC_RUNNING,
 	HIMAX_ZERO_EVENT_COUNT,
 };
+
+struct himax_hid_fw_unit_t {
+	u8 cmd;
+	u16 bin_start_offset;
+	u16 unit_sz;
+} __packed;
 
 struct himax_bin_desc_t {
 	u16 passwd;
@@ -237,6 +314,9 @@ struct himax_hid_desc_t {
 } __packed;
 
 struct himax_hid_info_t {
+	struct himax_hid_fw_unit_t main_mapping[9];
+	struct himax_hid_fw_unit_t bl_mapping;
+	struct himax_bin_desc_t fw_bin_desc;
 	u16 vid;
 	u16 pid;
 	u8 cfg_info[32];
@@ -264,6 +344,7 @@ struct himax_ts_data {
 	bool probe_finish;
 
 	u32 chip_max_dsram_size;
+	u32 ic_checksum_type;
 	bool ic_boot_done;
 	u8 *xfer_data;
 	struct himax_ic_data ic_data;
@@ -275,6 +356,8 @@ struct himax_ts_data {
 	const struct firmware *himax_fw;
 	bool zf_update_flag;
 	u8 *zf_update_cfg_buffer;
+	struct HIMAX_TIME_VAR deferred_start;
+	unsigned int ic_det_delay;
 	struct flash_version_info flash_ver_info;
 
 	struct device *dev;
@@ -296,6 +379,9 @@ struct himax_ts_data {
 	struct hid_device *hid;
 	struct himax_hid_desc_t hid_desc;
 	struct himax_hid_rd_data_t hid_rd_data;
+	struct himax_hid_info_t hid_info;
+	struct himax_hid_req_cfg_t hid_req_cfg;
+	struct himax_bin_desc_t fw_bin_desc;
 	bool hid_probe;
 	bool resume_success;
 	s32 excp_reset_active;
@@ -308,8 +394,23 @@ struct himax_ts_data {
 	struct delayed_work work_pwr;
 	struct workqueue_struct *himax_boot_upgrade_wq;
 	struct delayed_work work_boot_upgrade;
+	struct workqueue_struct *himax_hidraw_wq;
+	struct delayed_work work_hid_update;
 	u8 usb_connected;
 	u8 latest_power_status;
+};
+
+union host_ext_rd_t {
+	struct __packed rd_struct_t {
+		u8 header[14];
+		struct rd_feature_unit_t cfg;// ID_CFG
+		struct rd_feature_unit_t reg_rw;// ID_REG_RW
+		struct rd_feature_unit_t fw_update;// ID_FW_UPDATE
+		struct rd_feature_unit_t fw_update_handshaking;// ID_FW_UPDATE_HANDSHAKING
+		struct rd_feature_unit_t input_rd_en;// ID_INPUT_RD_DE
+		u8 end_collection;
+	} rd_struct;
+	u8 host_report_descriptor[sizeof(struct rd_struct_t)];
 };
 
 union heatmap_rd_t {
