@@ -1,5 +1,7 @@
 #!/usr/bin/sh
 
+exec_path=$1
+
 init () {
 	modprobe visp
 	if [ $? -ne 0 ]; then
@@ -32,7 +34,7 @@ run_visptest () {
 
 	echo "=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-="
 
-	visptest $arg0 $arg1
+	${exec_path}/visptest ${arg0} ${arg1}
 
 	dmesg | grep -qz "BUG: " && exit 1
 	dmesg | grep -qz "WARNING: " && exit 1
