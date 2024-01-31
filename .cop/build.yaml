@@ -79,10 +79,8 @@ steps:
         #        rmmod visp
         #        modprobe visp
         cat /sys/devices/platform/visp.0/modalias
-        /workspace/tools/isp/visp-test/visptest --exit_at test_add_valid_operations
-        /workspace/tools/isp/visp-test/visptest --exit_at test_add_valid_rw_operations
-        /workspace/tools/isp/visp-test/visptest --exit_at test_dma_fence
-        /workspace/tools/isp/visp-test/visptest
+        export PATH=/workspace/tools/isp/visp-test/:/workspace/tools/isp/error-injection/:$PATH
+        visptest-error-injection.sh
         dmesg
         EOF
         chmod a+x test.sh
