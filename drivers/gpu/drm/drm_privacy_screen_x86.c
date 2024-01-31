@@ -8,6 +8,8 @@
 
 #include <linux/acpi.h>
 #include <drm/drm_privacy_screen_machine.h>
+#include <drm/drm_privacy_screen_driver.h>
+#include <linux/dmi.h>
 
 #ifdef CONFIG_X86
 static struct drm_privacy_screen_lookup arch_lookup;
@@ -50,13 +52,162 @@ static bool __init detect_thinkpad_privacy_screen(void)
 }
 #endif
 
+//DRALLION FUNCTIONS START HERE
+static const guid_t chromeos_privacy_screen_dsm_guid =
+	GUID_INIT(0xc7033113, 0x8720, 0x4ceb, 0x90, 0x90, 0x9d, 0x52, 0xb3,
+		  0xe5, 0x2d, 0x73);
+
+static void chromeos_privacy_screen_get_hw_state(
+	struct drm_privacy_screen *drm_privacy_screen)
+{
+	union acpi_object *obj;
+	acpi_handle handle;
+	struct device *privacy_screen =
+		drm_privacy_screen_get_drvdata(drm_privacy_screen);
+
+	handle = acpi_device_handle(to_acpi_device(privacy_screen));
+	obj = acpi_evaluate_dsm(handle, &chromeos_privacy_screen_dsm_guid, 1, 1,
+				NULL);
+	if (!obj) {
+		dev_err(privacy_screen,
+			"_DSM failed to get privacy-screen state\n");
+		return;
+	}
+
+	if (obj->type != ACPI_TYPE_INTEGER)
+		dev_err(privacy_screen,
+			"Bad _DSM to get privacy-screen state\n");
+	else if (obj->integer.value == 1) {
+		drm_privacy_screen->hw_state = drm_privacy_screen->sw_state =
+			PRIVACY_SCREEN_ENABLED;
+	} else {
+		drm_privacy_screen->hw_state = drm_privacy_screen->sw_state =
+			PRIVACY_SCREEN_DISABLED;
+	}
+	ACPI_FREE(obj);
+}
+
+static int chromeos_privacy_screen_set_sw_state(
+	struct drm_privacy_screen *drm_privacy_screen,
+	enum drm_privacy_screen_status state)
+{
+	union acpi_object *obj = NULL;
+	acpi_handle handle;
+	struct device *privacy_screen =
+		drm_privacy_screen_get_drvdata(drm_privacy_screen);
+
+	handle = acpi_device_handle(to_acpi_device(privacy_screen));
+
+	if (state == PRIVACY_SCREEN_DISABLED) {
+		obj = acpi_evaluate_dsm(
+			handle, &chromeos_privacy_screen_dsm_guid, 1, 3, NULL);
+	} else if (state == PRIVACY_SCREEN_ENABLED) {
+		obj = acpi_evaluate_dsm(
+			handle, &chromeos_privacy_screen_dsm_guid, 1, 2, NULL);
+	} else {
+		dev_err(privacy_screen,
+			"Bad attempt to set privacy-screen status to %u\n",
+			state);
+		return -EINVAL;
+	}
+
+	if (!obj) {
+		dev_err(privacy_screen,
+			"_DSM failed to set privacy-screen state\n");
+		return -EIO;
+	}
+
+	drm_privacy_screen->hw_state = drm_privacy_screen->sw_state = state;
+	ACPI_FREE(obj);
+	return 0;
+}
+
+static const struct drm_privacy_screen_ops chromeos_privacy_screen_ops = {
+	.get_hw_state = chromeos_privacy_screen_get_hw_state,
+	.set_sw_state = chromeos_privacy_screen_set_sw_state,
+};
+
+static int match_privacy_screen(struct device *dev, const void *data)
+{
+	struct acpi_device *adev = to_acpi_device(dev);
+	u64 priv_addr = 0x80010400;
+
+	u64 addr = acpi_device_adr(adev);
+
+	return addr == priv_addr;
+}
+
+bool privacy_screen_present(struct device *privacy_screen)
+{
+	acpi_handle handle = acpi_device_handle(to_acpi_device(privacy_screen));
+
+	if (!handle)
+		return false;
+
+	if (!acpi_check_dsm(handle, &chromeos_privacy_screen_dsm_guid, 1,
+			    1 << 1 | 1 << 2 | 1 << 3))
+		return false;
+
+	return true;
+}
+
+static int drm_drallion_privacy_screen_register(void)
+{
+	struct device *dev = bus_find_device(&acpi_bus_type, NULL, NULL,
+					     match_privacy_screen);
+	struct acpi_device *adev = to_acpi_device(dev);
+
+	struct drm_privacy_screen *drm_privacy_screen;
+
+	//dev_name(&adev->dev) should == "device:05"
+	pr_info("Registering drallion privacy screen: %s",
+		dev_name(&adev->dev));
+
+	drm_privacy_screen = drm_privacy_screen_register(
+		&adev->dev, &chromeos_privacy_screen_ops, &adev->dev);
+
+	if (IS_ERR(drm_privacy_screen)) {
+		dev_err(&adev->dev, "Error registering privacy-screen\n");
+		return PTR_ERR(drm_privacy_screen);
+	}
+
+	adev->driver_data = drm_privacy_screen;
+	dev_info(&adev->dev, "registered privacy-screen '%s'\n",
+		 dev_name(&drm_privacy_screen->dev));
+
+	return 0;
+}
+
+static bool __init detect_drallion_privacy_screen(void)
+{
+	struct device *dev;
+
+	if (!dmi_match(DMI_PRODUCT_NAME, "Drallion"))
+		return false;
+
+	if (acpi_dev_present("GOOG0010", NULL, -1))
+		return false;
+
+	//For drallion device GOOG0010 will not find privacy screen
+	dev = bus_find_device(&acpi_bus_type, NULL, NULL, match_privacy_screen);
+
+	if (!dev)
+		return false;
+
+	if (!privacy_screen_present(dev))
+		return false;
+
+	return drm_drallion_privacy_screen_register() == 0;
+}
+//DRALLION FUNCTIONS END HERE
+
 #if IS_ENABLED(CONFIG_CHROMEOS_PRIVACY_SCREEN)
 static bool __init detect_chromeos_privacy_screen(void)
 {
 	return acpi_dev_present("GOOG0010", NULL, -1);
 }
-#endif
 
+#endif
 static const struct arch_init_data arch_init_data[] __initconst = {
 #if IS_ENABLED(CONFIG_THINKPAD_ACPI)
 	{
@@ -76,6 +227,14 @@ static const struct arch_init_data arch_init_data[] __initconst = {
 			.provider = "privacy_screen-GOOG0010:00",
 		},
 		.detect = detect_chromeos_privacy_screen,
+	},
+		{
+		.lookup = {
+			.dev_id = NULL,
+			.con_id = NULL,
+			.provider = "privacy_screen-device:05",
+		},
+		.detect = detect_drallion_privacy_screen,
 	},
 #endif
 };
