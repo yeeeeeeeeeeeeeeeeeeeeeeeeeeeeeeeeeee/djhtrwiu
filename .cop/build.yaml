@@ -75,9 +75,8 @@ steps:
         cat > test.sh <<EOF
         set -ve
         dmesg -C
-        #        modprobe visp
-        #        rmmod visp
-        #        modprobe visp
+        modprobe visp
+        rmmod visp
         cat /sys/devices/platform/visp.0/modalias
         /workspace/tools/isp/error-injection/visptest-error-injection.sh /workspace/tools/isp/visp-test/
         dmesg
