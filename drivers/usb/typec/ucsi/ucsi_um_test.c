@@ -31,6 +31,13 @@ struct um_message_list_entry {
 	struct um_message_skeleton message;
 } __packed;
 
+struct comp_entry {
+	struct list_head list;
+	struct um_message_list_entry *msg;
+	struct completion comp;
+	uint32_t offset;
+};
+
 #define MAX_DATA_SIZE 256
 #define MAX_MESSAGE_DATA_SIZE                                                  \
 	(MAX_DATA_SIZE + sizeof(struct um_message_skeleton))
@@ -54,9 +61,10 @@ struct ucsi_um_test_data {
 	struct wait_queue_head read_q;
 	struct list_head read_list;
 
-	// Data waiting to be written (from userspace).
-	struct completion wait_rsp;
-	struct um_message_list_entry *rsp;
+	// Data waiting to be written (from userspace)
+	// Completion vars used to notify waiting ucsi
+	// readers and pass responses
+	struct list_head comp_list;
 
 	struct work_struct work;
 	uint8_t work_type;
@@ -71,13 +79,18 @@ struct ucsi_um_test_data {
 
 #define CHARDEV_NAME "ucsi_um_test"
 
+// Completion timeout in milliseconds
+#define COMPLETION_TMO_MS 500
+
 // Forward declare.
 static int ucsi_um_test_read(struct ucsi *ucsi, unsigned int offset, void *val,
 			     size_t val_len)
 {
 	struct ucsi_um_test_data *udata = ucsi_get_drvdata(ucsi);
+	unsigned long tmo = msecs_to_jiffies(COMPLETION_TMO_MS);
 	struct um_message_list_entry *msg;
-	int ret = 0;
+	struct comp_entry *comp;
+	int len, ret = 0;
 
 	if (!udata->fd)
 		return -EINVAL;
@@ -87,36 +100,54 @@ static int ucsi_um_test_read(struct ucsi *ucsi, unsigned int offset, void *val,
 	if (!msg)
 		return -ENOMEM;
 
+	comp = devm_kzalloc(udata->dev, sizeof(struct comp_entry), GFP_KERNEL);
+	if (!comp) {
+		devm_kfree(udata->dev, msg);
+		return -ENOMEM;
+	}
+
 	msg->message_length = sizeof(struct um_message_skeleton);
 	msg->message.type = UM_TEST_MESSAGE_READ;
 	msg->message.offset = offset;
 	msg->message.data_length = val_len;
 
-	// Send message to userspace and wait for response.
+	init_completion(&comp->comp);
+	comp->offset = offset;
+	comp->msg = NULL;
+
+	/*
+	 *  Send message to userspace and wait for response. Send also
+	 *  comp_entry for signalling this thread and passing the response.
+	 */
 	mutex_lock(&udata->lock);
 	list_add_tail(&msg->list, &udata->read_list);
+	list_add_tail(&comp->list, &udata->comp_list);
 	mutex_unlock(&udata->lock);
 	wake_up_interruptible(&udata->read_q);
 
-	if (!wait_for_completion_timeout(&udata->wait_rsp, 60 * HZ))
-		return -ETIMEDOUT;
-
-	// If we got a response, validate it.
-	mutex_lock(&udata->lock);
-	msg = udata->rsp;
-	udata->rsp = NULL;
-	mutex_unlock(&udata->lock);
-
-	if (msg && msg->message.type == UM_TEST_MESSAGE_READ_RSP &&
-	    msg->message.offset == offset) {
-		memcpy(val, msg->message.data, msg->message.data_length);
-	} else {
-		pr_err("Read response but with invalid data\n");
-		ret = -EFAULT;
+	if (!wait_for_completion_timeout(&comp->comp, tmo)) {
+		ret = -ETIMEDOUT;
+		goto end;
 	}
 
-	devm_kfree(udata->dev, msg);
+	/* We received the response */
+	msg = comp->msg;
+	if (!msg) {
+		pr_err("Rcv msg is NULL. Expected offset=0x%x", comp->offset);
+		goto end;
+	}
 
+	len = msg->message.data_length;
+	if (len > val_len) {
+		pr_err("Received msg is too big. Msg length=0x%x, buffer length=0x%lx",
+		       len, val_len);
+		len = val_len;
+	}
+
+	memcpy(val, msg->message.data, len);
+	devm_kfree(udata->dev, msg);
+end:
+	devm_kfree(udata->dev, comp);
 	return ret;
 }
 
@@ -160,6 +191,7 @@ static int ucsi_um_test_sync_write(struct ucsi *ucsi, unsigned int offset,
 				   const void *val, size_t val_len)
 {
 	struct ucsi_um_test_data *udata = ucsi_get_drvdata(ucsi);
+	unsigned long tmo = msecs_to_jiffies(COMPLETION_TMO_MS);
 	int ret;
 
 	if (!udata->fd)
@@ -171,7 +203,7 @@ static int ucsi_um_test_sync_write(struct ucsi *ucsi, unsigned int offset,
 	if (ret)
 		goto out;
 
-	if (!wait_for_completion_timeout(&udata->complete, 60 * HZ))
+	if (!wait_for_completion_timeout(&udata->complete, tmo))
 		ret = -ETIMEDOUT;
 
 out:
@@ -264,8 +296,10 @@ ssize_t ucsi_um_test_device_write(struct file *fd, const char __user *ubuf,
 				  size_t buf_len, loff_t *offset)
 {
 	struct ucsi_um_test_data *udata = fd->private_data;
-	ssize_t bytes_written;
 	struct um_message_list_entry *msg;
+	bool comp_found = false;
+	struct comp_entry *comp;
+	ssize_t bytes_written;
 
 	if (udata == NULL)
 		return -ENOENT;
@@ -318,10 +352,24 @@ ssize_t ucsi_um_test_device_write(struct file *fd, const char __user *ubuf,
 		break;
 	case UM_TEST_MESSAGE_READ_RSP:
 		mutex_lock(&udata->lock);
-		udata->rsp = msg;
+
+		list_for_each_entry(comp, &udata->comp_list, list)
+			if (msg->message.offset == comp->offset) {
+				comp_found = true;
+				break;
+			}
+
+		if (!comp_found) {
+			pr_err("Didn't find the completion to signal the waiter.");
+			devm_kfree(udata->dev, msg);
+			return -ENOENT;
+		}
+
+		list_del(&comp->list);
+		comp->msg = msg;
 		mutex_unlock(&udata->lock);
 
-		complete(&udata->wait_rsp);
+		complete(&comp->comp);
 		break;
 	case UM_TEST_MESSAGE_USERSPACE_READY:
 		mutex_lock(&udata->lock);
@@ -483,10 +531,10 @@ static int ucsi_um_test_probe(struct platform_device *pdev)
 		return -ENOMEM;
 
 	init_completion(&udata->complete);
-	init_completion(&udata->wait_rsp);
 	init_waitqueue_head(&udata->read_q);
 	INIT_WORK(&udata->work, ucsi_um_test_work);
 	INIT_LIST_HEAD(&udata->read_list);
+	INIT_LIST_HEAD(&udata->comp_list);
 	mutex_init(&udata->lock);
 
 	udata->dev = &pdev->dev;
