@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a2916d_5b73ee0d",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2024-02-02T00:02:13Z",
+      "side": 1,
+      "message": "Put all your changes under the same #ifdef CONFIG_CHROMEOS_PRIVACY_SCREEN (already present in this file)",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "d68630c1c7dc9f91591b8e69082a4e7f554af977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa24f41f_522deee0",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1150214
+      },
+      "writtenOn": "2024-02-02T00:02:13Z",
+      "side": 1,
+      "message": "You don\u0027t have to search for this again. You can get the device as a parameter now that you have done the search once in detect_drallion_privacy_screen()?",
+      "range": {
+        "startLine": 156,
+        "startChar": 21,
+        "endLine": 157,
+        "endChar": 32
+      },
+      "revId": "d68630c1c7dc9f91591b8e69082a4e7f554af977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
