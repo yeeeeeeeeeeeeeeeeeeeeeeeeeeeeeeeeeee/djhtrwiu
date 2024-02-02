@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fcd20cb_e8ef896d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2024-02-02T21:35:29Z",
+      "side": 1,
+      "message": "Functionally I think everything is in place, I do have a number of readability nits.",
+      "revId": "25d3617d0baf21eade6e2d8fc41275853f564832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d653a3c7_c2e2f242",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2024-02-02T21:35:29Z",
+      "side": 1,
+      "message": "Use /* comment */\n\nApplies here and elsewhere",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 2
+      },
+      "revId": "25d3617d0baf21eade6e2d8fc41275853f564832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5f871e_352ba8eb",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2024-02-02T21:35:29Z",
+      "side": 1,
+      "message": "#define for the rev",
+      "range": {
+        "startLine": 104,
+        "startChar": 46,
+        "endLine": 104,
+        "endChar": 47
+      },
+      "revId": "25d3617d0baf21eade6e2d8fc41275853f564832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "029f428f_a0ab5ae5",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2024-02-02T21:35:29Z",
+      "side": 1,
+      "message": "Split into 2 lines",
+      "revId": "25d3617d0baf21eade6e2d8fc41275853f564832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24980fd0_116307f9",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2024-02-02T21:35:29Z",
+      "side": 1,
+      "message": "Pull this value out into an appropriately named #define",
+      "revId": "25d3617d0baf21eade6e2d8fc41275853f564832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ab589a_9983c6bf",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2024-02-02T21:35:29Z",
+      "side": 1,
+      "message": "I think each of the acpi funcs should have their own #define, then you can use GENMASK to combine them",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 31
+      },
+      "revId": "25d3617d0baf21eade6e2d8fc41275853f564832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e14e9418_38b88cfc",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2024-02-02T21:35:29Z",
+      "side": 1,
+      "message": "I don\u0027t think this log adds value since all other code paths print the dev name and final status. I think you can remove this.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 24
+      },
+      "revId": "25d3617d0baf21eade6e2d8fc41275853f564832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
