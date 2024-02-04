@@ -679,6 +679,21 @@ config CRYPTO_BLAKE2B
 
 	  See https://blake2.net for further information.
 
+config CRYPTO_BLAKE2B_X86_64
+	bool "BLAKE2b digest algorithm (x86_64 accelerated versions)"
+	depends on X86 && 64BIT
+	select CRYPTO_BLAKE2B
+	help
+	  Enables glue code for SIMD accelerated implementations of BLAKE2b for
+	  x86_64 platforms.
+
+config CRYPTO_BLAKE2B_AVX2_X86_64
+	bool "BLAKE2b digest algorithm (x86_64 AVX2)"
+	depends on X86 && 64BIT
+	select CRYPTO_BLAKE2B_X86_64
+	help
+	  Enables AVX2 implementation of BLAKE2b for x86_64 platforms.
+
 config CRYPTO_BLAKE2S
 	tristate "BLAKE2s digest algorithm"
 	select CRYPTO_LIB_BLAKE2S_GENERIC
