@@ -4,6 +4,7 @@
 #define __DRIVER_USB_TYPEC_UCSI_H
 
 #include <linux/bitops.h>
+#include <linux/build_bug.h>
 #include <linux/device.h>
 #include <linux/power_supply.h>
 #include <linux/types.h>
@@ -80,6 +81,202 @@ void *ucsi_get_drvdata(struct ucsi *ucsi);
 void ucsi_set_drvdata(struct ucsi *ucsi, void *data);
 
 void ucsi_connector_change(struct ucsi *ucsi, u8 num);
+
+/* -------------------------------------------------------------------------- */
+
+/* Bitfield helper macros. */
+
+/*
+ * UCSI structs are defined in spec with bit sizes and offsets. Use this to
+ * define structs that use bit offset + size field definitions for access.
+ *
+ * These fields are packed and are stored in little endian format.
+ *
+ * Example:
+ *
+ * DECLARE_BITFIELD_REGION_STRUCT(ucsi_get_capability, 128);
+ */
+#define DECLARE_BITFIELD_REGION_STRUCT(_name, _bitsize) \
+	struct _name                                   \
+	{                                               \
+		u8 data[((_bitsize)-1) / 8 + 1];        \
+	}                                               \
+	__packed
+
+/*
+ * Field definition within a UCSI bitfield struct.
+ * Use the UCSI_FIELD macro below to define a field as bit offset + size and
+ * this struct defines the necessary byte offset, mask and shift operations.
+ */
+struct __ucsi_field_def {
+	u8 byte_offset;
+	u8 shift;
+	u16 bit_size;
+	u64 mask;
+};
+
+/*
+ * byte_offset, shift and bit_size are fairly obvious here as it's simply
+ * aligning bits to bytes. GENMASK has an off-by-1 quirk where the start-bit is
+ * (1 << BIT) so the bit size must be decremented by 1.
+ */
+#define __UCSI_FIELD_DEFINE(_bit_offset, _size)                              \
+	({                                                                   \
+		struct __ucsi_field_def def = {                              \
+			.byte_offset = ((_bit_offset) / 8),                  \
+			.shift = ((_bit_offset) % 8),                        \
+			.bit_size = (_size),                                 \
+			.mask = GENMASK(((_size) - 1) + ((_bit_offset % 8)), \
+					((_bit_offset) % 8)),                \
+		};                                                           \
+		def;                                                         \
+	})
+
+/*
+ * Define a UCSI field that starts at a specific bit offset and continues for
+ * some number of bits. The given bitfield struct is used for doing bounds
+ * checking on the defined fields to make sure they are within bounds.
+ *
+ * Example:
+ *
+ * DECLARE_BITFIELD_REGION_STRUCT(ucsi_get_connector_status, 145);
+ *
+ * #define UCSI_CONSTAT_PARTNER_FLAGS	\
+ * 	UCSI_FIELD_FOR(ucsi_get_connector_status, 21, 8)
+ *
+ */
+#define UCSI_FIELD_FOR(_bfstruct_type, _bit_offset, _size)                              \
+	({                                                                              \
+		BUILD_BUG_ON_MSG(                                                       \
+			sizeof(struct _bfstruct_type) * 8 <=                            \
+				((_bit_offset) + (_size)),                              \
+			"Field extends past end of bitfield struct: " #_bfstruct_type); \
+		BUILD_BUG_ON_MSG((_size) == 0, "Invalid field size.");                  \
+		__UCSI_FIELD_DEFINE(_bit_offset, _size);                                \
+	})
+
+/*
+ * Caller is responsible for making sure the passed bitfield structure and
+ * fields match. The underlying bounds checking will WARN() as this is
+ * a developer error and return 0.
+ *
+ * Example:
+ *
+ * DECLARE_BITFIELD_REGION_STRUCT(ucsi_get_connector_status, 145);
+ * #define UCSI_CONSTAT_PARTNER_FLAGS	\
+ * 	UCSI_FIELD_FOR(ucsi_get_connector_status, 21, 8)
+ *
+ * u8 flags = UCSI_GET_FIELD(&con->status, UCSI_CONSTAT_PARTNER_FLAGS, u8);
+ *
+ * Note: This isn't really realistic but how you would use SET_FIELD:
+ *
+ * flags |= UCSI_CONSTAT_PARTNER_FLAGS_ALTMODE;
+ * UCSI_SET_FIELD(&con->status, UCSI_CONSTAT_PARTNER_FLAGS, flags);
+ */
+#define UCSI_GET_FIELD(_bfstructptr, _fielddef, _type)     \
+	(_type) __get_raw_ucsi_field((_bfstructptr)->data, \
+				     sizeof(*(_bfstructptr)), _fielddef)
+
+#define UCSI_SET_FIELD(_bfstructptr, _fielddef, _value)                     \
+	__set_raw_ucsi_field((_bfstructptr)->data, sizeof(*(_bfstructptr)), \
+			     _fielddef, _value)
+
+static u64 __maybe_unused __get_raw_ucsi_field(const u8 *data, size_t data_len,
+				const struct __ucsi_field_def field_def)
+{
+	int msb_byte;
+	const u8 *start_at;
+	u64 value;
+
+	bool cond = field_def.byte_offset >= data_len ||
+		    field_def.bit_size >= (data_len * 8);
+
+	if (cond) {
+		WARN_ON_ONCE(cond);
+		return 0;
+	}
+
+	msb_byte = (64 - __builtin_clzll(field_def.mask)) / 8;
+	start_at = &data[field_def.byte_offset];
+
+	switch (msb_byte) {
+	case 8:
+	case 7:
+	case 6:
+	case 5:
+	case 4:
+		value = get_unaligned_le64(start_at);
+		break;
+	case 3:
+		value = get_unaligned_le32(start_at);
+		break;
+	case 2:
+		value = get_unaligned_le24(start_at);
+		break;
+	case 1:
+		value = get_unaligned_le16(start_at);
+		break;
+	case 0:
+	default:
+		value = *start_at;
+		break;
+	}
+
+	return (value & field_def.mask) >> field_def.shift;
+}
+
+static void __maybe_unused __set_raw_ucsi_field(u8 *data, size_t data_len,
+				 const struct __ucsi_field_def field_def,
+				 u64 value)
+{
+	u64 prev_value;
+	int msb_byte;
+	u8 *start_at;
+
+	bool cond = field_def.byte_offset >= data_len ||
+		    field_def.bit_size >= (data_len * 8);
+
+	if (cond) {
+		WARN_ON_ONCE(cond);
+		return;
+	}
+
+	msb_byte = (64 - __builtin_clzll(field_def.mask)) / 8;
+	start_at = &data[field_def.byte_offset];
+	value = (value << field_def.shift) & field_def.mask;
+
+	switch (msb_byte) {
+	case 8:
+	case 7:
+	case 6:
+	case 5:
+	case 4:
+		prev_value = get_unaligned_le64(start_at);
+		put_unaligned_le64((prev_value & field_def.mask) | value,
+				   start_at);
+		break;
+	case 3:
+		prev_value = get_unaligned_le32(start_at);
+		put_unaligned_le32((prev_value & field_def.mask) | value,
+				   start_at);
+		break;
+	case 2:
+		prev_value = get_unaligned_le24(start_at);
+		put_unaligned_le24((prev_value & field_def.mask) | value,
+				   start_at);
+		break;
+	case 1:
+		prev_value = get_unaligned_le16(start_at);
+		put_unaligned_le16((prev_value & field_def.mask) | value,
+				   start_at);
+		break;
+	case 0:
+	default:
+		prev_value = *start_at;
+		*start_at = (prev_value & field_def.mask) | value;
+		break;
+	}
+}
 
 /* -------------------------------------------------------------------------- */
 
