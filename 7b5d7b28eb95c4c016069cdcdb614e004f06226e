@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191aee40_3fad94c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594262
+      },
+      "writtenOn": "2024-02-05T12:10:18Z",
+      "side": 1,
+      "message": "The previous build (https://cr-buildbucket.appspot.com/build/8756963311774113169) is being automatically retried for the following reasons:\n- Some child builders are now retryable:amd64-generic-cq, asurada-cq, atlas-cq, betty-arc-r-cq, betty-pi-arc-cq,...\n\nDid you notice a bug or UX issue with this retry? Please provide feedback: go/cros-auto-retry-bug.\n",
+      "revId": "7b5d7b28eb95c4c016069cdcdb614e004f06226e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
