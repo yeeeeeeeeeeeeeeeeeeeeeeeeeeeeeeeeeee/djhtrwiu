@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4649f8c_b3ac25dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2024-02-05T19:54:42Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "daf1871d1a130ca3f9c4fb03bfca8a25ac9bbe2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ac37da_9d3e7afe",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2024-02-05T19:54:42Z",
+      "side": 1,
+      "message": "Please insert spaces after/before the `*`.\n\nApplies to other comments as well",
+      "revId": "daf1871d1a130ca3f9c4fb03bfca8a25ac9bbe2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f346d00_d421d92c",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2024-02-05T19:54:42Z",
+      "side": 1,
+      "message": "I meant:\n\n```\ndrm_privacy_screen-\u003ehw_state \u003d state;\ndrm_privacy_screen-\u003esw_state \u003d state;\n```",
+      "revId": "daf1871d1a130ca3f9c4fb03bfca8a25ac9bbe2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f444697_4c63356c",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2024-02-05T19:54:42Z",
+      "side": 1,
+      "message": "Can you print the value of `PTR_ERR(drm_privacy_screen)` here",
+      "revId": "daf1871d1a130ca3f9c4fb03bfca8a25ac9bbe2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
