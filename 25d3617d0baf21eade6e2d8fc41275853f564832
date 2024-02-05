@@ -229,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "695708c3_ed6650eb",
+        "filename": "drivers/gpu/drm/drm_privacy_screen_x86.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1608752
+      },
+      "writtenOn": "2024-02-05T21:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8858aa58_cb5f580e",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 31
+      },
+      "revId": "25d3617d0baf21eade6e2d8fc41275853f564832",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e14e9418_38b88cfc",
