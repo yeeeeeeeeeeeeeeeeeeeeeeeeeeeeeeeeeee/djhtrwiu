@@ -845,9 +845,11 @@ static int _fuse_atomic_open(struct inode *dir, struct dentry *entry,
 
 	if (!err && !outentry.nodeid) {
 		if (outentry.entry_valid) {
-			inode = NULL;
-			d_splice_alias(inode, entry);
-			fuse_change_entry_timeout(entry, &outentry);
+			if (d_in_lookup(entry)) {
+				inode = NULL;
+				d_splice_alias(inode, entry);
+				fuse_change_entry_timeout(entry, &outentry);
+			}
 			goto free_and_no_open;
 		}
 		err = -ENOENT;
