@@ -1,0 +1,11 @@
+#
+# Input device configuration
+#
+
+menu "Intel SoCWatch"
+
+config INTEL_SOCWATCH
+   tristate "Intel SoCWatch Telemetry Driver"
+   depends on X86_64
+   default m
+endmenu

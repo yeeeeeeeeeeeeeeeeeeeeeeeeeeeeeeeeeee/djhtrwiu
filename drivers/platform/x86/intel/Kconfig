@@ -13,6 +13,8 @@ source "drivers/platform/x86/intel/speed_select_if/Kconfig"
 source "drivers/platform/x86/intel/telemetry/Kconfig"
 source "drivers/platform/x86/intel/wmi/Kconfig"
 source "drivers/platform/x86/intel/uncore-frequency/Kconfig"
+source "drivers/platform/x86/intel/socwatch/Kconfig"
+
 
 
 config INTEL_HID_EVENT
