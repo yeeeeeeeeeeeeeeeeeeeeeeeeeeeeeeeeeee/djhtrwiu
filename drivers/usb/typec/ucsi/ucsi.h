@@ -462,6 +462,32 @@ struct ucsi_cable_property {
 	u8 latency;
 } __packed;
 
+DECLARE_BITFIELD_REGION_STRUCT(ucsi_connector_status_bf, 145);
+#define UCSI_CONSTAT_F_CHANGE		UCSI_FIELD_FOR(ucsi_connector_status_bf, 0, 16)
+#define UCSI_CONSTAT_F_PWR_OPMODE	UCSI_FIELD_FOR(ucsi_connector_status_bf, 16, 3)
+#define UCSI_CONSTAT_F_CONNECTED	UCSI_FIELD_FOR(ucsi_connector_status_bf, 19, 1)
+#define UCSI_CONSTAT_F_PWR_DIR		UCSI_FIELD_FOR(ucsi_connector_status_bf, 20, 1)
+#define UCSI_CONSTAT_F_PARTNER_FLAGS	UCSI_FIELD_FOR(ucsi_connector_status_bf, 21, 8)
+#define UCSI_CONSTAT_F_PARTNER_TYPE	UCSI_FIELD_FOR(ucsi_connector_status_bf, 29, 3)
+#define UCSI_CONSTAT_F_RDO		UCSI_FIELD_FOR(ucsi_connector_status_bf, 32, 32)
+#define UCSI_CONSTAT_F_BC_STATUS	UCSI_FIELD_FOR(ucsi_connector_status_bf, 64, 2)
+#define UCSI_CONSTAT_F_PROVIDER_CAP_LIMIT	\
+					UCSI_FIELD_FOR(ucsi_connector_status_bf, 66, 4)
+#define UCSI_CONSTAT_F_PD_VERSION_OPER_MODE	\
+					UCSI_FIELD_FOR(ucsi_connector_status_bf, 70, 16)
+#define UCSI_CONSTAT_F_ORIENTATION	UCSI_FIELD_FOR(ucsi_connector_status_bf, 86, 1)
+#define UCSI_CONSTAT_F_SINK_PATH_STATUS		\
+					UCSI_FIELD_FOR(ucsi_connector_status_bf, 87, 1)
+#define UCSI_CONSTAT_F_REV_CURR_PROT_STATUS	\
+					UCSI_FIELD_FOR(ucsi_connector_status_bf, 88, 1)
+#define UCSI_CONSTAT_F_PWR_READING_VALID	\
+					UCSI_FIELD_FOR(ucsi_connector_status_bf, 89, 1)
+#define UCSI_CONSTAT_F_CURRENT_SCALE	UCSI_FIELD_FOR(ucsi_connector_status_bf, 90, 3)
+#define UCSI_CONSTAT_F_PEAK_CURRENT	UCSI_FIELD_FOR(ucsi_connector_status_bf, 93, 16)
+#define UCSI_CONSTAT_F_AVG_CURRENT	UCSI_FIELD_FOR(ucsi_connector_status_bf, 109, 16)
+#define UCSI_CONSTAT_F_VOLTAGE_SCALE	UCSI_FIELD_FOR(ucsi_connector_status_bf, 125, 4)
+#define UCSI_CONSTAT_F_VOLTAGE_READING	UCSI_FIELD_FOR(ucsi_connector_status_bf, 129, 16)
+
 /* Data structure filled by PPM in response to GET_CONNECTOR_STATUS command. */
 struct ucsi_connector_status {
 	u16 change;
