@@ -34,6 +34,24 @@
       "parentUuid": "abcdd325_8dcdf8d7",
       "revId": "1e35ac2e0cad39d30875b8b3f321bca9f02b2917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf7f7fe_36fbba6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-07T23:13:23Z",
+      "side": 1,
+      "message": "Stephen ended up having to track this down separately for 6.6 and then fixed it in \u003chttps://crrev.com/c/5275208\u003e. For 6.6 we had b/323320275 which we originally wrongly marked as a duplicate.",
+      "parentUuid": "5fa78952_4a96fc71",
+      "revId": "1e35ac2e0cad39d30875b8b3f321bca9f02b2917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
