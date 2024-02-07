@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "520cdaae_855b40de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-02-07T19:04:57Z",
+      "side": 1,
+      "message": "This doesn\u0027t fix suspend on trogdor but it at least matches the fallback config.",
+      "revId": "2f833b2551293eefaa6e32f890b6d5e6786f4bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
