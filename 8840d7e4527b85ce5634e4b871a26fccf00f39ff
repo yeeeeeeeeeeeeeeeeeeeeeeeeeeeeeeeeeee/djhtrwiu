@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a79d5b9_8de42dae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-02-13T00:53:33Z",
+      "side": 1,
+      "message": "Was this reverted because its pulled from upstream now or is there a different patch that has the implementation of RPS sysfs or is it no longer needed?",
+      "revId": "8840d7e4527b85ce5634e4b871a26fccf00f39ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
