@@ -33,6 +33,24 @@
       "message": "Just spotted that.\nTim can you please fix the commit message 5.15 -\u003e 6.6\n\nTEST\u003dcros build-packages --board\u003dnissa chromeos-kernel-5_15\nTEST\u003dcros build-packages --board\u003dguybrush chromeos-kernel-5_10\nTEST\u003dcros build-packages --board\u003dskyrim chromeos-kernel-5_15",
       "revId": "c32270bee947d7032b61dcd0fed8d0c1c833fc2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef7f4bd_bc477e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-02-14T19:40:23Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a486f0d5_a666666d",
+      "revId": "c32270bee947d7032b61dcd0fed8d0c1c833fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
