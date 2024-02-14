@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab292e8_f95f0ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2024-02-14T18:53:21Z",
+      "side": 1,
+      "message": "I\u0027m OK to merge this to 6.6 as it is mainly used by kernelnext.\n+Matt for awareness and opinion",
+      "revId": "c32270bee947d7032b61dcd0fed8d0c1c833fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
