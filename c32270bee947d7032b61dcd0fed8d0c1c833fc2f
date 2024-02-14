@@ -16,6 +16,23 @@
       "message": "I\u0027m OK to merge this to 6.6 as it is mainly used by kernelnext.\n+Matt for awareness and opinion",
       "revId": "c32270bee947d7032b61dcd0fed8d0c1c833fc2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a486f0d5_a666666d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395927
+      },
+      "writtenOn": "2024-02-14T18:59:23Z",
+      "side": 1,
+      "message": "Just spotted that.\nTim can you please fix the commit message 5.15 -\u003e 6.6\n\nTEST\u003dcros build-packages --board\u003dnissa chromeos-kernel-5_15\nTEST\u003dcros build-packages --board\u003dguybrush chromeos-kernel-5_10\nTEST\u003dcros build-packages --board\u003dskyrim chromeos-kernel-5_15",
+      "revId": "c32270bee947d7032b61dcd0fed8d0c1c833fc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
