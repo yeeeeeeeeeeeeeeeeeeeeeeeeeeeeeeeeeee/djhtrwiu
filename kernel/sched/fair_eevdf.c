@@ -8805,7 +8805,7 @@ static int detach_tasks(struct lb_env *env)
 {
 	struct list_head *tasks = &env->src_rq->cfs_tasks;
 	unsigned long util, load;
-	struct task_struct *p;
+	struct task_struct *p, *q;
 	int detached = 0;
 
 	lockdep_assert_rq_held(env->src_rq);
@@ -8830,11 +8830,24 @@ static int detach_tasks(struct lb_env *env)
 		if (env->idle != CPU_NOT_IDLE && env->src_rq->nr_running <= 1)
 			break;
 
-		p = list_last_entry(tasks, struct task_struct, se.group_node);
+		if (sysctl_sched_use_eevdf) {
+			// For this advanced load balancing pick the task with the
+			// soonest deadline.
+			p = NULL;
+			list_for_each_entry(q, tasks, se.group_node) {
+				if (q == env->src_rq->curr)
+					continue;
+
+				if (!p || q->se.deadline < p->se.deadline)
+					p = q;
+			}
+		} else {
+			p = list_last_entry(tasks, struct task_struct, se.group_node);
+		}
 
 		env->loop++;
 		/* We've more or less seen every task there is, call it quits */
-		if (env->loop > env->loop_max)
+		if (env->loop > env->loop_max || !p)
 			break;
 
 		/* take a breather every nr_migrate tasks */
