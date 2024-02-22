@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fbc0b68_7977b312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 70
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-02-22T03:04:30Z",
+      "side": 1,
+      "message": "giver can you review the 6 reverts here? I\u0027m currently the uploader so my CR doesn\u0027t count.",
+      "revId": "4e5483fafdbaa005ca0cd9b9dd479f36b270f659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
