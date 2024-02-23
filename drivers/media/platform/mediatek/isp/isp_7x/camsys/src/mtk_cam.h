@@ -15,8 +15,8 @@
 #include <media/v4l2-device.h>
 
 #include "mtk_cam-raw.h"
-#include "mtk_cam-sv.h"
-#include "mtk_cam_pm.h"
+//#include "mtk_cam-sv.h"
+//#include "mtk_cam_pm.h"
 #include "mtk_cam-ipi.h"
 #include "imgsensor-user.h"
 #include "mtk_cam-seninf-def.h"
@@ -38,7 +38,6 @@
 #define CAM_CQ_BUF_NUM 16
 #define CAMSV_WORKING_BUF_NUM 64
 #define IPI_FRAME_BUF_SIZE ALIGN(sizeof(struct mtkcam_ipi_frame_param), SZ_1K)
-/* for time-sharing camsv working buffer, (1inner+2backendprogramming+3backup)*/
 #define CAM_IMG_BUF_NUM (6)
 #define MAX_STAGGER_EXP_AMOUNT 3
 #define MAX_PIPES_PER_STREAM 5
@@ -199,7 +198,6 @@ struct mtk_cam_request_stream_data {
 	struct v4l2_format vdev_fmt[MTK_RAW_TOTAL_NODES];
 	struct v4l2_selection vdev_selection[MTK_RAW_TOTAL_NODES];
 	struct mtkcam_ipi_frame_param frame_params;
-	struct mtk_camsv_frame_params sv_frame_params;
 	struct mtk_cam_sensor_work sensor_work;
 	struct mtk_cam_req_work seninf_s_fmt_work;
 	struct mtk_cam_req_work frame_work;
@@ -258,7 +256,6 @@ struct mtk_cam_frame_sync {
 
 struct mtk_cam_req_raw_pipe_data {
 	struct mtk_cam_resource res;
-	struct mtk_raw_stagger_select stagger_select;
 	int enabled_raw;
 };
 
@@ -348,7 +345,6 @@ struct mtk_cam_ctx {
 	unsigned int synced;
 	struct media_pipeline pipeline;
 	struct mtk_raw_pipeline *pipe;
-	struct mtk_camsv_pipeline *sv_pipe[MAX_SV_PIPES_PER_STREAM];
 	unsigned int enabled_node_cnt;
 	unsigned int streaming_pipe;
 	unsigned int streaming_node_cnt;
@@ -363,13 +359,10 @@ struct mtk_cam_ctx {
 	unsigned int used_raw_num;
 	unsigned int used_raw_dev;
 
-	unsigned int used_sv_num;
-	unsigned int used_sv_dev[MAX_SV_PIPES_PER_STREAM];
 	struct task_struct *sensor_worker_task;
 	struct kthread_worker sensor_worker;
 	struct workqueue_struct *composer_wq;
 	struct workqueue_struct *frame_done_wq;
-	struct workqueue_struct *sv_wq;
 
 	struct completion session_complete;
 	struct completion m2m_complete;
@@ -382,9 +375,6 @@ struct mtk_cam_ctx {
 	struct mtk_cam_working_buf_list using_buffer_list;
 	struct mtk_cam_working_buf_list composed_buffer_list;
 	struct mtk_cam_working_buf_list processing_buffer_list;
-
-	struct mtk_camsv_working_buf_list sv_using_buffer_list[MAX_SV_PIPES_PER_STREAM];
-	struct mtk_camsv_working_buf_list sv_processing_buffer_list[MAX_SV_PIPES_PER_STREAM];
 
 	/* sensor image buffer pool handling from kernel */
 	struct mtk_cam_img_working_buf_pool img_buf_pool;
@@ -434,12 +424,8 @@ struct mtk_cam_device {
 	unsigned int num_seninf_devices;
 	unsigned int num_raw_devices;
 	unsigned int num_larb_devices;
-	unsigned int num_camsv_devices;
 
 	struct mtk_raw raw;
-	struct mtk_larb larb;
-	struct mtk_camsv sv;
-
 	struct mutex queue_lock;
 
 	unsigned int max_stream_num;
@@ -585,9 +571,6 @@ mtk_cam_s_data_get_vbuf_idx(struct mtk_cam_request_stream_data *s_data, int node
 		s_data->pipe_id < MTKCAM_SUBDEV_RAW_END)
 		return node_id - MTK_RAW_SINK_NUM;
 
-	if (s_data->pipe_id >= MTKCAM_SUBDEV_CAMSV_START &&
-		s_data->pipe_id < MTKCAM_SUBDEV_CAMSV_END)
-		return  node_id - MTK_CAMSV_SINK_NUM;
 	return -1;
 }
 
@@ -811,8 +794,6 @@ struct mtk_raw_device *get_sub_raw_dev(struct mtk_cam_device *cam,
 					 struct mtk_raw_pipeline *pipe);
 struct mtk_raw_device *get_sub2_raw_dev(struct mtk_cam_device *cam,
 					  struct mtk_raw_pipeline *pipe);
-struct mtk_camsv_device *get_camsv_dev(struct mtk_cam_device *cam,
-					struct mtk_camsv_pipeline *pipe);
 int isp_composer_create_session(struct mtk_cam_ctx *ctx);
 void isp_composer_destroy_session(struct mtk_cam_ctx *ctx);
 int PipeIDtoTGIDX(int pipe_id);

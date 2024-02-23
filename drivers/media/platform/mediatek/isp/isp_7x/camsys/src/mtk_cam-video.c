@@ -121,10 +121,8 @@ static int mtk_cam_vb2_queue_setup(struct vb2_queue *vq,
 				*num_planes = 1;
 				sizes[0] = size;
 			}
-		} else if (is_camsv_subdev(node->uid.pipe_id)) {
-			*num_planes = 1;
-			sizes[0] = size;
-		} else {
+		}
+	else {
 			*num_planes = 1;
 			sizes[0] = size;
 		}
@@ -578,19 +576,16 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 	struct device *dev = cam->dev;
 	unsigned int desc_id;
 	unsigned int dma_port = node->desc.dma_port;
-	unsigned int width, height, stride;
 	void *vaddr;
 	struct mtkcam_ipi_frame_param *frame_param;
 	struct mtkcam_ipi_meta_input *meta_in;
 	struct mtkcam_ipi_meta_output *meta_out;
-	struct mtk_camsv_frame_params *sv_frame_params;
 	struct mtk_raw_pipeline *raw_pipline;
 
 	dma_port = node->desc.dma_port;
 	pipe_id = node->uid.pipe_id;
 	req_stream_data = mtk_cam_req_get_s_data(req, pipe_id, 0);
 	frame_param = &req_stream_data->frame_params;
-	sv_frame_params = &req_stream_data->sv_frame_params;
 	raw_pipline = mtk_cam_dev_get_raw_pipeline(cam, pipe_id);
 	mtk_cam_s_data_set_vbuf(req_stream_data, buf, node->desc.id);
 
@@ -617,21 +612,6 @@ static void mtk_cam_vb2_buf_queue(struct vb2_buffer *vb)
 		meta_out->buf.scp_addr = buf->scp_addr;
 		meta_out->uid.id = dma_port;
 		camsys_set_meta_stats_info(dma_port, vb, pde_cfg);
-		break;
-	case MTKCAM_IPI_CAMSV_MAIN_OUT:
-		if (node->desc.id == MTK_RAW_MAIN_STREAM_SV_1_OUT) {
-			sv_frame_params->img_out.buf[0][0].iova = buf->daddr;
-		} else {
-			sv_frame_params->img_out.buf[0][0].iova = buf->daddr +
-				camsys_get_meta_size(dma_port);
-			width = node->active_fmt.fmt.pix_mp.width;
-			height = node->active_fmt.fmt.pix_mp.height;
-			stride = node->active_fmt.fmt.pix_mp.plane_fmt[0].bytesperline;
-			vaddr = vb2_plane_vaddr(vb, 0);
-			camsys_sv_set_meta_stats_info(node->desc.dma_port,
-						      vaddr, width,
-						      height, stride);
-		}
 		break;
 	default:
 		dev_dbg(dev, "%s:pipe(%d):buffer with invalid port(%d)\n",
@@ -1306,28 +1286,13 @@ int mtk_cam_video_register(struct mtk_cam_video_device *video,
 	if (video->desc.smem_alloc)
 		q->bidirectional = 1;
 
-	if (video->uid.pipe_id >= MTKCAM_SUBDEV_CAMSV_START &&
-	    video->uid.pipe_id < MTKCAM_SUBDEV_CAMSV_START + cam->num_camsv_devices) {
-		switch (video->uid.pipe_id) {
-		case MTKCAM_SUBDEV_CAMSV_0:
-		case MTKCAM_SUBDEV_CAMSV_1:
-		case MTKCAM_SUBDEV_CAMSV_4:
-		case MTKCAM_SUBDEV_CAMSV_5:
-			q->dev = find_larb(&cam->larb, 13);
-			break;
-		default:
-			q->dev = find_larb(&cam->larb, 14);
-			break;
-		}
-	} else {
-		if (video->desc.smem_alloc)
-			/* reserved memory */
-			q->dev = cam->dev;
-		else if (is_yuv_node(video->desc.id))
-			q->dev = cam->raw.yuvs[0];
-		else
-			q->dev = cam->raw.devs[0];
-	}
+	if (video->desc.smem_alloc)
+		/* reserved memory */
+		q->dev = cam->dev;
+	else if (is_yuv_node(video->desc.id))
+		q->dev = cam->raw.yuvs[0];
+	else
+		q->dev = cam->raw.devs[0];
 
 	q->supports_requests = true;
 	q->lock = &video->q_lock;
@@ -1556,15 +1521,9 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 		(node->desc.id == MTK_RAW_RAWI_2_IN && is_hdr_m2m)) {
 
 		switch (raw_feature & MTK_CAM_FEATURE_HDR_MASK) {
-		case STAGGER_2_EXPOSURE_LE_SE:
-		case STAGGER_2_EXPOSURE_SE_LE:
 		case MSTREAM_NE_SE:
 		case MSTREAM_SE_NE:
 			try_fmt.fmt.pix_mp.num_planes = 2;
-			break;
-		case STAGGER_3_EXPOSURE_LE_NE_SE:
-		case STAGGER_3_EXPOSURE_SE_NE_LE:
-			try_fmt.fmt.pix_mp.num_planes = 3;
 			break;
 		default:
 			try_fmt.fmt.pix_mp.num_planes = 1;
@@ -1576,10 +1535,7 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 				f->fmt.pix_mp.plane_fmt[i].bytesperline;
 
 	/* bytesperline & sizeimage calculation */
-	if (node->desc.dma_port == MTKCAM_IPI_CAMSV_MAIN_OUT)
-		cal_image_pix_mp(node->desc.id, &try_fmt.fmt.pix_mp, 3);
-	else
-		cal_image_pix_mp(node->desc.id, &try_fmt.fmt.pix_mp, 0);
+	cal_image_pix_mp(node->desc.id, &try_fmt.fmt.pix_mp, 0);
 
 	/* subsample */
 	if (node->desc.id >= MTK_RAW_MAIN_STREAM_OUT &&
@@ -1614,11 +1570,7 @@ int mtk_cam_video_set_fmt(struct mtk_cam_video_device *node, struct v4l2_format 
 			__func__, node->desc.id, raw_feature,
 			bytesperline, sizeimage);
 	}
-	/* add header size for vc channel */
-	if (node->desc.dma_port == MTKCAM_IPI_CAMSV_MAIN_OUT &&
-		node->desc.id == MTK_CAMSV_MAIN_STREAM_OUT)
-		try_fmt.fmt.pix_mp.plane_fmt[0].sizeimage +=
-		camsys_get_meta_size(MTKCAM_IPI_CAMSV_MAIN_OUT);
+
 	/* Constant format fields */
 	try_fmt.fmt.pix_mp.colorspace = V4L2_COLORSPACE_SRGB;
 	try_fmt.fmt.pix_mp.field = V4L2_FIELD_NONE;

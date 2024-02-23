@@ -42,22 +42,6 @@ bool mtk_cam_is_m2m(struct mtk_cam_ctx *ctx)
 		return mtk_cam_feature_is_m2m(ctx->pipe->feature_pending);
 }
 
-bool mtk_cam_is_stagger_m2m(struct mtk_cam_ctx *ctx)
-{
-	if (!ctx->used_raw_num)
-		return false;
-
-	return mtk_cam_feature_is_stagger_m2m(ctx->pipe->feature_pending);
-}
-
-bool mtk_cam_is_stagger(struct mtk_cam_ctx *ctx)
-{
-	if (!ctx->used_raw_num)
-		return false;
-
-	return mtk_cam_feature_is_stagger(ctx->pipe->feature_active);
-}
-
 bool mtk_cam_is_mstream_m2m(struct mtk_cam_ctx *ctx)
 {
 	if (!ctx->used_raw_num)
@@ -92,35 +76,6 @@ bool mtk_cam_is_2_exposure(struct mtk_cam_ctx *ctx)
 	return mtk_cam_feature_is_2_exposure(ctx->pipe->feature_pending);
 }
 
-bool mtk_cam_is_3_exposure(struct mtk_cam_ctx *ctx)
-{
-	if (!ctx->used_raw_num)
-		return false;
-
-	return mtk_cam_feature_is_3_exposure(ctx->pipe->feature_pending);
-}
-
-int mtk_cam_get_sensor_exposure_num(u32 raw_feature)
-{
-	int result = 1;
-
-	raw_feature &= MTK_CAM_FEATURE_HDR_MASK;
-	switch (raw_feature) {
-	case STAGGER_3_EXPOSURE_LE_NE_SE:
-	case STAGGER_3_EXPOSURE_SE_NE_LE:
-		result = 3;
-		break;
-	case STAGGER_2_EXPOSURE_LE_SE:
-	case STAGGER_2_EXPOSURE_SE_LE:
-		result = 2;
-		break;
-	default:
-		result = 1;
-		break;
-	}
-	return result;
-}
-
 int mtk_cam_get_feature_switch(struct mtk_raw_pipeline *raw_pipe,
 			       int prev)
 {
@@ -137,34 +92,6 @@ int mtk_cam_get_feature_switch(struct mtk_raw_pipeline *raw_pipe,
 			else if (cur == 0 && mtk_cam_feature_is_mstream(prev))
 				res = EXPOSURE_CHANGE_2_to_1 |
 						MSTREAM_EXPOSURE_CHANGE;
-		} else {
-			cur &= MTK_CAM_FEATURE_HDR_MASK;
-			prev &= MTK_CAM_FEATURE_HDR_MASK;
-			if ((cur == STAGGER_2_EXPOSURE_LE_SE || cur == STAGGER_2_EXPOSURE_LE_SE) &&
-			    (prev == STAGGER_3_EXPOSURE_LE_NE_SE ||
-			     prev == STAGGER_3_EXPOSURE_SE_NE_LE))
-				res = EXPOSURE_CHANGE_3_to_2;
-			else if ((prev == STAGGER_2_EXPOSURE_LE_SE ||
-				  prev == STAGGER_2_EXPOSURE_SE_LE) &&
-				 (cur == STAGGER_3_EXPOSURE_LE_NE_SE ||
-				  cur == STAGGER_3_EXPOSURE_SE_NE_LE))
-				res = EXPOSURE_CHANGE_2_to_3;
-			else if (prev == 0 &&
-				 (cur == STAGGER_3_EXPOSURE_LE_NE_SE ||
-				  cur == STAGGER_3_EXPOSURE_SE_NE_LE))
-				res = EXPOSURE_CHANGE_1_to_3;
-			else if (cur == 0 &&
-				 (prev == STAGGER_3_EXPOSURE_LE_NE_SE ||
-				  prev == STAGGER_3_EXPOSURE_SE_NE_LE))
-				res = EXPOSURE_CHANGE_3_to_1;
-			else if (prev == 0 &&
-				 (cur == STAGGER_2_EXPOSURE_LE_SE ||
-				  cur == STAGGER_2_EXPOSURE_SE_LE))
-				res = EXPOSURE_CHANGE_1_to_2;
-			else if (cur == 0 &&
-				 (prev == STAGGER_2_EXPOSURE_LE_SE ||
-				  prev == STAGGER_2_EXPOSURE_SE_LE))
-				res = EXPOSURE_CHANGE_2_to_1;
 		}
 	}
 	dev_dbg(raw_pipe->subdev.dev, "[%s] res:%d\n", __func__, res);

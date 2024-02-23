@@ -1393,7 +1393,6 @@ int mtk_cam_sv_apply_all_buffers(struct mtk_cam_ctx *ctx, u64 ts_ns)
 				mtk_cam_sv_enquehwbuf(camsv_dev, base_addr, seq_no);
 				/* initial request readout will be delayed 1 frame */
 				if (ctx->used_raw_num && !mtk_cam_is_subsample(ctx) &&
-					!mtk_cam_is_stagger(ctx) && !mtk_cam_is_stagger_m2m(ctx) &&
 					!mtk_cam_is_mstream(ctx))
 					mtk_cam_sv_write_rcnt(ctx, ctx->sv_pipe[i]->id);
 			} else {
@@ -1460,8 +1459,6 @@ int mtk_cam_sv_apply_next_buffer(struct mtk_cam_ctx *ctx,
 					mtk_cam_sv_enquehwbuf(camsv_dev, base_addr, seq_no);
 					/* initial request readout will be delayed 1 frame */
 					if (ctx->used_raw_num && !mtk_cam_is_subsample(ctx) &&
-						!mtk_cam_is_stagger(ctx) &&
-						!mtk_cam_is_stagger_m2m(ctx) &&
 						!mtk_cam_is_mstream(ctx))
 						mtk_cam_sv_write_rcnt(ctx, ctx->sv_pipe[i]->id);
 				} else {

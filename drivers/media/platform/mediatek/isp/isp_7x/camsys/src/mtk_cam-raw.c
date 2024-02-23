@@ -147,67 +147,6 @@ static const struct cam_resource_plan raw_resource_strategy_plan[] = {
 			E_RES_HWN1, E_RES_HWN2, E_RES_FRZ1, E_RES_BIN1} },
 };
 
-/* stagger raw select and mode decision preference */
-#define STAGGER_MAX_STREAM_NUM 4
-
-struct cam_stagger_select {
-	int raw_select;
-	int mode_decision;
-};
-
-struct cam_stagger_order {
-	struct cam_stagger_select stagger_select[STAGGER_MAX_STREAM_NUM];
-};
-
-enum cam_stagger_stream_mode_plan {
-	STAGGER_STREAM_PLAN_OTF_ALL = 0,
-	STAGGER_STREAM_PLAN_OFF_ALL,
-	STAGGER_STREAM_PLAN_OTF_DCIF_OFF_2EXP,
-	STAGGER_STREAM_PLAN_OTF_DCIF_OFF_3EXP,
-	STAGGER_STREAM_PLAN_NUM_MAX
-};
-
-enum cam_stagger_raw_select {
-	RAW_SELECTION_A = 1 << MTKCAM_PIPE_RAW_A,
-	RAW_SELECTION_B = 1 << MTKCAM_PIPE_RAW_B,
-	RAW_SELECTION_C = 1 << MTKCAM_PIPE_RAW_C,
-	RAW_SELECTION_AB_AUTO =
-	(1 << MTKCAM_PIPE_RAW_A | 1 << MTKCAM_PIPE_RAW_B),
-	RAW_SELECTION_AUTO =
-	(1 << MTKCAM_PIPE_RAW_A | 1 << MTKCAM_PIPE_RAW_B | 1 << MTKCAM_PIPE_RAW_C),
-};
-
-static const struct cam_stagger_order stagger_mode_plan[] = {
-	[STAGGER_STREAM_PLAN_OTF_ALL] = {
-		.stagger_select = {
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_ON_THE_FLY},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_ON_THE_FLY},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_ON_THE_FLY},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_ON_THE_FLY}
-			} },
-	[STAGGER_STREAM_PLAN_OFF_ALL] = {
-		.stagger_select = {
-			{.raw_select = RAW_SELECTION_C, .mode_decision = STAGGER_OFFLINE},
-			{.raw_select = RAW_SELECTION_C, .mode_decision = STAGGER_OFFLINE},
-			{.raw_select = RAW_SELECTION_C, .mode_decision = STAGGER_OFFLINE},
-			{.raw_select = RAW_SELECTION_C, .mode_decision = STAGGER_OFFLINE}
-			} },
-	[STAGGER_STREAM_PLAN_OTF_DCIF_OFF_2EXP] = {
-		.stagger_select = {
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_ON_THE_FLY},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_DCIF},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_OFFLINE},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_OFFLINE}
-			} },
-	[STAGGER_STREAM_PLAN_OTF_DCIF_OFF_3EXP] = {
-		.stagger_select = {
-			{.raw_select = RAW_SELECTION_AB_AUTO, .mode_decision = STAGGER_ON_THE_FLY},
-			{.raw_select = RAW_SELECTION_C, .mode_decision = STAGGER_DCIF},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_OFFLINE},
-			{.raw_select = RAW_SELECTION_AUTO, .mode_decision = STAGGER_OFFLINE}
-			} },
-};
-
 static const struct v4l2_mbus_framefmt mfmt_default = {
 	.code = MEDIA_BUS_FMT_SBGGR10_1X10,
 	.width = DEFAULT_WIDTH,
@@ -309,20 +248,6 @@ static int mtk_raw_get_ctrl(struct v4l2_ctrl *ctrl)
 	dev_dbg(dev, "%s:pipe(%d):id(%s) val(%d)\n",
 		__func__, pipeline->id, ctrl->name, ctrl->val);
 	return ret;
-}
-
-static s64 mtk_cam_get_stagger_path(s64 hw_mode)
-{
-	switch (hw_mode) {
-	case ON_THE_FLY:
-		return STAGGER_ON_THE_FLY;
-	case DCIF:
-		return STAGGER_DCIF;
-	default:
-		break;
-	}
-
-	return STAGGER_ON_THE_FLY;
 }
 
 int
@@ -501,22 +426,7 @@ mtk_cam_raw_try_res_ctrl(struct mtk_raw_pipeline *pipeline,
 				res_user->sensor_res.interval.denominator,
 				res_user->sensor_res.interval.numerator,
 				res_user->sensor_res.pixel_rate);
-	/*worst case throughput prepare for stagger dynamic switch exposure num*/
-	if (mtk_cam_feature_is_stagger(res_cfg->raw_feature)) {
-		if (mtk_cam_feature_is_2_exposure(res_cfg->raw_feature)) {
-			dev_info(dev,
-			 "%s:pipe(%d): worst case stagger 2exp prate (0x%x):%lld->%lld\n",
-			 __func__, pipeline->id, res_cfg->raw_feature,
-			 prate, prate * 3);
-			prate = 2 * prate;
-		} else if (mtk_cam_feature_is_3_exposure(res_cfg->raw_feature)) {
-			dev_info(dev,
-			 "%s:pipe(%d): worst case stagger 3exp prate (0x%x):%lld->%lld\n",
-			 __func__, pipeline->id, res_cfg->raw_feature,
-			 prate, prate * 3);
-			prate = 3 * prate;
-		}
-	}
+
 	mtk_raw_resource_calc(dev_get_drvdata(pipeline->raw->cam_dev),
 		res_cfg, prate,
 		res_cfg->res_plan, sink_fmt->width,
@@ -1098,9 +1008,7 @@ void trigger_rawi(struct mtk_raw_device *dev, struct mtk_cam_ctx *ctx,
 
 	u32 cmd = 0;
 
-	if (mtk_cam_is_stagger_m2m(ctx)) {
-		cmd = TRIGGER_RAWI_R6;
-	} else if (mtk_cam_is_mstream_m2m(ctx)) {
+	if (mtk_cam_is_mstream_m2m(ctx)) {
 		if (hw_scene == MTKCAM_IPI_HW_PATH_OFFLINE_M2M)
 			cmd = TRIGGER_RAWI_R2;
 		else if (hw_scene == MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER)
@@ -1605,38 +1513,6 @@ int mtk_cam_get_subsample_ratio(int raw_feature)
 	}
 }
 
-void stagger_enable(struct mtk_raw_device *dev)
-{
-	u32 val;
-
-	val = readl_relaxed(dev->base + REG_CQ_EN);
-	writel_relaxed(val | SCQ_STAGGER_MODE, dev->base + REG_CQ_EN);
-	wmb(); /* TBC */
-	dev->stagger_en = 1;
-	dev_dbg(dev->dev, "%s - CQ_EN:0x%x->0x%x, TG_PATH_CFG:0x%x, TG_DCIF:0x%x, TG_SEN:0x%x\n",
-		__func__, val,
-		readl_relaxed(dev->base + REG_CQ_EN),
-		readl_relaxed(dev->base + REG_TG_PATH_CFG),
-		readl_relaxed(dev->base + REG_TG_DCIF_CTL),
-		readl_relaxed(dev->base + REG_TG_SEN_MODE));
-}
-
-void stagger_disable(struct mtk_raw_device *dev)
-{
-	u32 val = readl_relaxed(dev->base + REG_CQ_EN);
-
-	writel_relaxed(val & (~SCQ_STAGGER_MODE), dev->base + REG_CQ_EN);
-	wmb(); /* TBC */
-	dev->stagger_en = 0;
-	dev_dbg(dev->dev, "%s - CQ_EN:0x%x->0x%x, TG_PATH_CFG:0x%x, TG_DCIF:0x%x, TG_SEN:0x%x\n",
-		__func__,
-			val,
-		readl_relaxed(dev->base + REG_CQ_EN),
-		readl_relaxed(dev->base + REG_TG_PATH_CFG),
-		readl_relaxed(dev->base + REG_TG_DCIF_CTL),
-		readl_relaxed(dev->base + REG_TG_SEN_MODE));
-}
-
 static void subsample_set_sensor_time(struct mtk_raw_device *dev)
 {
 	dev->sub_sensor_ctrl_en = true;
@@ -1689,7 +1565,6 @@ void initialize(struct mtk_raw_device *dev, int is_sub)
 	dev->vsync_count = 0;
 	dev->sub_sensor_ctrl_en = false;
 	atomic_set(&dev->vf_en, 0);
-	dev->stagger_en = 0;
 	reset_msgfifo(dev);
 
 	init_dma_threshold(dev);
@@ -1833,10 +1708,6 @@ void stream_on(struct mtk_raw_device *dev, int on)
 		fps_ratio = get_fps_ratio(dev);
 		dev_info(dev->dev, "VF on - REG_TG_TIME_STAMP_CNT val:%d fps(30x):%d\n",
 			val, fps_ratio);
-		if (dev->stagger_en)
-			writel_relaxed(SCQ_DEADLINE_MS * 3 * 1000 * SCQ_DEFAULT_CLK_RATE /
-				(val * 2) / fps_ratio, dev->base + REG_SCQ_START_PERIOD);
-		else
 			writel_relaxed(SCQ_DEADLINE_MS * 1000 * SCQ_DEFAULT_CLK_RATE /
 				(val * 2) / fps_ratio, dev->base + REG_SCQ_START_PERIOD);
 #else
@@ -2769,123 +2640,6 @@ static int mtk_raw_available_resource(struct mtk_raw *raw)
 	return res_status;
 }
 
-static int raw_stagger_select(struct mtk_cam_ctx *ctx,
-			int raw_status,
-			int pipe_hw_mode,
-			struct mtk_raw_stagger_select *result)
-{
-	struct mtk_cam_device *cam = ctx->cam;
-	struct cam_stagger_order stagger_order;
-	struct cam_stagger_select stagger_select;
-	struct mtk_cam_ctx *ctx_chk;
-	int i, m;
-	int stagger_ctx_num = 0, mode = 0;
-	int stagger_plan = STAGGER_STREAM_PLAN_OTF_ALL;
-	int stagger_order_mask[STAGGER_MAX_STREAM_NUM] = {0};
-	int mask = 0x0;
-	bool selected = false;
-
-	stagger_order = stagger_mode_plan[stagger_plan];
-	/* check how many stagger sensors are running, */
-	/* this will affect the decision of which mode */
-	/* to run for following stagger sensor         */
-	for (i = 0;  i < cam->max_stream_num; i++) {
-		ctx_chk = &cam->ctxs[i];
-		if (ctx_chk != ctx && ctx_chk->streaming && mtk_cam_is_stagger(ctx_chk)) {
-			for (m = 0; m < STAGGER_MAX_STREAM_NUM; m++) {
-				mode = (pipe_hw_mode) ?
-					mtk_cam_get_stagger_path(pipe_hw_mode) :
-					stagger_order.stagger_select[m].mode_decision;
-				dev_info(cam->dev, "[%s:stagger check] i:%d/m:%d; mode:%d\n",
-				__func__, i, m, mode);
-				if (mode == ctx_chk->pipe->stagger_path) {
-					stagger_order_mask[m] = 1;
-					break;
-				}
-			}
-			stagger_ctx_num++;
-		}
-	}
-	dev_info(cam->dev, "[%s:counter] num:%d; this ctx order is :%d (%d/%d/%d/%d)\n",
-		__func__, stagger_ctx_num, stagger_ctx_num + 1,
-		stagger_order_mask[0], stagger_order_mask[1],
-		stagger_order_mask[2], stagger_order_mask[3]);
-
-	/* check this ctx should use which raw_select_mask and mode */
-	for (i = 0; i < stagger_ctx_num + 1; i++) {
-		if (stagger_order_mask[i] == 0) {
-			stagger_select = stagger_order.stagger_select[i];
-			result->stagger_path = (pipe_hw_mode) ?
-				mtk_cam_get_stagger_path(pipe_hw_mode) :
-				stagger_select.mode_decision;
-			dev_info(cam->dev, "[%s:plan:%d] raw_status 0x%x, stagger_select_raw_mask:0x%x mode:0x%x\n",
-				__func__, i, raw_status, stagger_select.raw_select,
-				result->stagger_path);
-		}
-	}
-
-	result->enabled_raw = 0;
-	for (m = MTKCAM_SUBDEV_RAW_0; m < RAW_PIPELINE_NUM; m++) {
-		mask = 1 << m;
-		if (stagger_select.raw_select & mask) { /*check stagger raw select mask*/
-			if (!(raw_status & mask)) { /*check available raw select mask*/
-				result->enabled_raw |= mask;
-				selected = true;
-				break;
-			}
-		} else {
-			dev_info(cam->dev, "[%s:select] traversed current raw %d/0x%x, stagger_select_raw_mask:0x%x\n",
-				__func__, m, mask, stagger_select.raw_select);
-		}
-	}
-
-	return selected;
-}
-
-static int mtk_cam_raw_stagger_select(struct mtk_cam_ctx *ctx,
-				      struct mtk_raw_pipeline *pipe,
-				      int raw_status)
-{
-	bool selected;
-	struct mtk_raw_stagger_select result;
-
-	selected = raw_stagger_select(ctx, raw_status,
-				      pipe->hw_mode, &result);
-
-	ctx->pipe->stagger_path_pending = result.stagger_path;
-	ctx->pipe->stagger_path = ctx->pipe->stagger_path_pending;
-	pipe->enabled_raw |= result.enabled_raw;
-
-	return selected;
-}
-
-static int mtk_cam_s_data_raw_stagger_select(struct mtk_cam_request_stream_data *s_data,
-			    int raw_status)
-{
-	struct mtk_cam_ctx *ctx;
-	struct mtk_raw_pipeline *pipe;
-	bool selected;
-	struct mtk_raw_stagger_select *result;
-	struct mtk_cam_req_raw_pipe_data *s_raw_pipe_data;
-
-
-	s_raw_pipe_data = mtk_cam_s_data_get_raw_pipe_data(s_data);
-	result = &s_raw_pipe_data->stagger_select;
-	ctx = mtk_cam_s_data_get_ctx(s_data);
-	pipe = ctx->pipe;
-
-	selected = raw_stagger_select(ctx,
-				raw_status,
-				pipe->hw_mode,
-				result);
-
-	ctx->pipe->stagger_path_pending = result->stagger_path;
-	s_raw_pipe_data->enabled_raw |= result->enabled_raw;
-
-	return selected;
-
-}
-
 int mtk_cam_s_data_raw_select(struct mtk_cam_request_stream_data *s_data,
 			    struct mtkcam_ipi_input_param *cfg_in_param)
 {
@@ -2902,9 +2656,6 @@ int mtk_cam_s_data_raw_select(struct mtk_cam_request_stream_data *s_data,
 	pipe = ctx->pipe;
 	raw_status = mtk_raw_available_resource(pipe->raw);
 	raw_status &= ~pipe->enabled_raw;
-
-	if (mtk_cam_feature_is_stagger(s_raw_pipe_data->res.raw_res.feature))
-		selected = mtk_cam_s_data_raw_stagger_select(s_data, raw_status);
 
 	mtk_raw_available_resource(pipe->raw);
 
@@ -2926,10 +2677,7 @@ int mtk_cam_raw_select(struct mtk_cam_ctx *ctx,
 
 	pipe->enabled_raw = 0;
 	raw_status = mtk_raw_available_resource(pipe->raw);
-
-	if (mtk_cam_is_stagger(ctx)) {
-		selected = mtk_cam_raw_stagger_select(ctx, pipe, raw_status);
-	} else if (pipe->res_config.raw_num_used == 3) {
+	if (pipe->res_config.raw_num_used == 3) {
 		mask = 1 << MTKCAM_SUBDEV_RAW_0
 			| 1 << MTKCAM_SUBDEV_RAW_1 | 1 << MTKCAM_SUBDEV_RAW_2;
 		if (!(raw_status & mask)) {
@@ -3637,22 +3385,6 @@ struct v4l2_subdev *mtk_cam_find_sensor(struct mtk_cam_ctx *ctx,
 	}
 
 	return sensor;
-}
-
-unsigned int mtk_raw_get_hdr_scen_id(
-	struct mtk_cam_ctx *ctx)
-{
-	unsigned int hw_scen =
-		(1 << MTKCAM_IPI_HW_PATH_ON_THE_FLY_DCIF_STAGGER);
-
-	if (ctx->pipe->stagger_path == STAGGER_ON_THE_FLY)
-		hw_scen = (1 << MTKCAM_IPI_HW_PATH_ON_THE_FLY_DCIF_STAGGER);
-	else if (ctx->pipe->stagger_path == STAGGER_DCIF)
-		hw_scen = (1 << MTKCAM_IPI_HW_PATH_OFFLINE_SRT_DCIF_STAGGER);
-	else if (ctx->pipe->stagger_path == STAGGER_OFFLINE)
-		hw_scen = (1 << MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER);
-
-	return hw_scen;
 }
 
 static int mtk_cam_media_link_setup(struct media_entity *entity,
@@ -4790,7 +4522,7 @@ struct mtk_cam_pad_ops source_pad_ops_rzh1n2 = {
 	.set_pad_selection = mtk_raw_set_src_pad_selection_default,
 };
 
-#define MTK_RAW_TOTAL_CAPTURE_QUEUES 20
+#define MTK_RAW_TOTAL_CAPTURE_QUEUES 15
 static const struct
 mtk_cam_dev_node_desc capture_queues[] = {
 	{
@@ -5118,60 +4850,6 @@ mtk_cam_dev_node_desc capture_queues[] = {
 		},
 	},
 	{
-		.id = MTK_RAW_MAIN_STREAM_SV_1_OUT,
-		.name = "sv imgo 1",
-		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE,
-		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
-		.link_flags = MEDIA_LNK_FL_ENABLED |  MEDIA_LNK_FL_IMMUTABLE,
-		.image = true,
-		.smem_alloc = false,
-		.dma_port = MTKCAM_IPI_CAMSV_MAIN_OUT,
-		.fmts = stream_out_fmts,
-		.num_fmts = ARRAY_SIZE(stream_out_fmts),
-		.default_fmt_idx = 0,
-		.pad_ops = &source_pad_ops_default,
-		.ioctl_ops = &mtk_cam_v4l2_vcap_ioctl_ops,
-		.frmsizes = &(struct v4l2_frmsizeenum) {
-			.index = 0,
-			.type = V4L2_FRMSIZE_TYPE_CONTINUOUS,
-			.stepwise = {
-				.max_width = IMG_MAX_WIDTH,
-				.min_width = IMG_MIN_WIDTH,
-				.max_height = IMG_MAX_HEIGHT,
-				.min_height = IMG_MIN_HEIGHT,
-				.step_height = 1,
-				.step_width = 1,
-			},
-		},
-	},
-	{
-		.id = MTK_RAW_MAIN_STREAM_SV_2_OUT,
-		.name = "sv imgo 2",
-		.cap = V4L2_CAP_VIDEO_CAPTURE_MPLANE,
-		.buf_type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
-		.link_flags = MEDIA_LNK_FL_ENABLED |  MEDIA_LNK_FL_IMMUTABLE,
-		.image = true,
-		.smem_alloc = false,
-		.dma_port = MTKCAM_IPI_CAMSV_MAIN_OUT,
-		.fmts = stream_out_fmts,
-		.num_fmts = ARRAY_SIZE(stream_out_fmts),
-		.default_fmt_idx = 0,
-		.pad_ops = &source_pad_ops_default,
-		.ioctl_ops = &mtk_cam_v4l2_vcap_ioctl_ops,
-		.frmsizes = &(struct v4l2_frmsizeenum) {
-			.index = 0,
-			.type = V4L2_FRMSIZE_TYPE_CONTINUOUS,
-			.stepwise = {
-				.max_width = IMG_MAX_WIDTH,
-				.min_width = IMG_MIN_WIDTH,
-				.max_height = IMG_MAX_HEIGHT,
-				.min_height = IMG_MIN_HEIGHT,
-				.step_height = 1,
-				.step_width = 1,
-			},
-		},
-	},
-	{
 		.id = MTK_RAW_META_OUT_0,
 		.name = "partial meta 0",
 		.cap = V4L2_CAP_META_CAPTURE,
@@ -5212,48 +4890,6 @@ mtk_cam_dev_node_desc capture_queues[] = {
 		.max_buf_count = 16,
 		.ioctl_ops = &mtk_cam_v4l2_meta_cap_ioctl_ops,
 	},
-	{
-		.id = MTK_RAW_META_SV_OUT_0,
-		.name = "external meta 0",
-		.cap = V4L2_CAP_META_CAPTURE,
-		.buf_type = V4L2_BUF_TYPE_META_CAPTURE,
-		.link_flags = MEDIA_LNK_FL_ENABLED |  MEDIA_LNK_FL_IMMUTABLE,
-		.image = false,
-		.smem_alloc = false,
-		.dma_port = MTKCAM_IPI_CAMSV_MAIN_OUT,
-		.fmts = stream_out_fmts,
-		.default_fmt_idx = 0,
-		.max_buf_count = 16,
-		.ioctl_ops = &mtk_cam_v4l2_meta_cap_ioctl_ops,
-	},
-	{
-		.id = MTK_RAW_META_SV_OUT_1,
-		.name = "external meta 1",
-		.cap = V4L2_CAP_META_CAPTURE,
-		.buf_type = V4L2_BUF_TYPE_META_CAPTURE,
-		.link_flags = MEDIA_LNK_FL_ENABLED |  MEDIA_LNK_FL_IMMUTABLE,
-		.image = false,
-		.smem_alloc = false,
-		.dma_port = MTKCAM_IPI_CAMSV_MAIN_OUT,
-		.fmts = stream_out_fmts,
-		.default_fmt_idx = 0,
-		.max_buf_count = 16,
-		.ioctl_ops = &mtk_cam_v4l2_meta_cap_ioctl_ops,
-	},
-	{
-		.id = MTK_RAW_META_SV_OUT_2,
-		.name = "external meta 2",
-		.cap = V4L2_CAP_META_CAPTURE,
-		.buf_type = V4L2_BUF_TYPE_META_CAPTURE,
-		.link_flags = MEDIA_LNK_FL_ENABLED |  MEDIA_LNK_FL_IMMUTABLE,
-		.image = false,
-		.smem_alloc = false,
-		.dma_port = MTKCAM_IPI_CAMSV_MAIN_OUT,
-		.fmts = stream_out_fmts,
-		.default_fmt_idx = 0,
-		.max_buf_count = 16,
-		.ioctl_ops = &mtk_cam_v4l2_meta_cap_ioctl_ops,
-	},
 };
 
 static const char *capture_queue_names[RAW_PIPELINE_NUM][MTK_RAW_TOTAL_CAPTURE_QUEUES] = {
@@ -5263,23 +4899,18 @@ static const char *capture_queue_names[RAW_PIPELINE_NUM][MTK_RAW_TOTAL_CAPTURE_Q
 	 "mtk-cam raw-0 yuvo-5",
 	 "mtk-cam raw-0 drzs4no-1", "mtk-cam raw-0 drzs4no-2", "mtk-cam raw-0 drzs4no-3",
 	 "mtk-cam raw-0 rzh1n2to-1", "mtk-cam raw-0 rzh1n2to-2", "mtk-cam raw-0 rzh1n2to-3",
-	 "mtk-cam raw-0 sv-imgo-1", "mtk-cam raw-0 sv-imgo-2",
 	 "mtk-cam raw-0 partial-meta-0", "mtk-cam raw-0 partial-meta-1",
 	 "mtk-cam raw-0 partial-meta-2",
-	 "mtk-cam raw-0 ext-meta-0", "mtk-cam raw-0 ext-meta-1",
-	 "mtk-cam raw-0 ext-meta-2"},
-
+	 },
 	{"mtk-cam raw-1 main-stream",
 	 "mtk-cam raw-1 yuvo-1", "mtk-cam raw-1 yuvo-2",
 	 "mtk-cam raw-1 yuvo-3", "mtk-cam raw-1 yuvo-4",
 	 "mtk-cam raw-1 yuvo-5",
 	 "mtk-cam raw-1 drzs4no-1", "mtk-cam raw-1 drzs4no-2", "mtk-cam raw-1 drzs4no-3",
 	 "mtk-cam raw-1 rzh1n2to-1", "mtk-cam raw-1 rzh1n2to-2", "mtk-cam raw-1 rzh1n2to-3",
-	 "mtk-cam raw-1 sv-imgo-1", "mtk-cam raw-1 sv-imgo-2",
 	 "mtk-cam raw-1 partial-meta-0", "mtk-cam raw-1 partial-meta-1",
 	 "mtk-cam raw-1 partial-meta-2",
-	 "mtk-cam raw-1 ext-meta-0", "mtk-cam raw-1 ext-meta-1",
-	 "mtk-cam raw-1 ext-meta-2"},
+	 },
 
 	{"mtk-cam raw-2 main-stream",
 	 "mtk-cam raw-2 yuvo-1", "mtk-cam raw-2 yuvo-2",
@@ -5287,11 +4918,9 @@ static const char *capture_queue_names[RAW_PIPELINE_NUM][MTK_RAW_TOTAL_CAPTURE_Q
 	 "mtk-cam raw-2 yuvo-5",
 	 "mtk-cam raw-2 drzs4no-1", "mtk-cam raw-2 drzs4no-2", "mtk-cam raw-2 drzs4no-3",
 	 "mtk-cam raw-2 rzh1n2to-1", "mtk-cam raw-2 rzh1n2to-2", "mtk-cam raw-2 rzh1n2to-3",
-	 "mtk-cam raw-2 sv-imgo-1", "mtk-cam raw-2 sv-imgo-2",
 	 "mtk-cam raw-2 partial-meta-0", "mtk-cam raw-2 partial-meta-1",
 	 "mtk-cam raw-2 partial-meta-2",
-	 "mtk-cam raw-2 ext-meta-0", "mtk-cam raw-2 ext-meta-1",
-	 "mtk-cam raw-2 ext-meta-2"},
+	 },
 };
 
 /* The helper to configure the device context */
@@ -5324,10 +4953,6 @@ static void mtk_raw_pipeline_queue_setup(struct mtk_raw_pipeline *pipe)
 		if (pipe->vdev_nodes[node_idx].desc.id >= MTK_RAW_META_OUT_BEGIN &&
 			pipe->vdev_nodes[node_idx].desc.id <= MTK_RAW_META_OUT_2)
 			pipe->vdev_nodes[node_idx].desc.fmts = camsys_get_meta_fmts();
-		else if (pipe->vdev_nodes[node_idx].desc.id >= MTK_RAW_META_EXT_OUT_BEGIN &&
-			pipe->vdev_nodes[node_idx].desc.id <= MTK_RAW_META_SV_OUT_2)
-			pipe->vdev_nodes[node_idx].desc.fmts = camsys_get_meta_fmts();
-
 		pipe->vdev_nodes[node_idx++].desc.name =
 			capture_queue_names[pipe->id][i];
 	}

@@ -225,12 +225,6 @@ struct mtk_camsv_frame_params {
 	struct mtkcam_ipi_img_output img_out;
 };
 
-static inline bool mtk_camsv_is_sv_pipe(int pipe_id)
-{
-	return (pipe_id >= MTKCAM_SUBDEV_CAMSV_START) &&
-		(pipe_id < MTKCAM_SUBDEV_CAMSV_END);
-}
-
 static inline bool mtk_camsv_is_yuv_format(unsigned int fmt)
 {
 	bool ret = false;

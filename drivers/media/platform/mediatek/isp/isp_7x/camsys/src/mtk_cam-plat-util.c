@@ -168,32 +168,6 @@ void camsys_set_meta_stats_info(u32 dma_port, struct vb2_buffer *vb,
 }
 EXPORT_SYMBOL(camsys_set_meta_stats_info);
 
-void camsys_sv_set_meta_stats_info(
-	u32 dma_port, void *vaddr, unsigned int width,
-	unsigned int height, unsigned int stride)
-{
-	struct mtk_cam_uapi_meta_camsv_stats_0 *sv_stats0;
-	unsigned long offset;
-	unsigned int size;
-
-	switch (dma_port) {
-	case MTKCAM_IPI_CAMSV_MAIN_OUT:
-		size = stride * height;
-		sv_stats0 = (struct mtk_cam_uapi_meta_camsv_stats_0 *)vaddr;
-		offset = sizeof(*sv_stats0);
-		set_payload(&sv_stats0->pd_stats.pdo_buf, size, &offset);
-		sv_stats0->pd_stats_enabled = 1;
-		sv_stats0->pd_stats.stats_src.width = width;
-		sv_stats0->pd_stats.stats_src.height = height;
-		sv_stats0->pd_stats.stride = stride;
-		break;
-	default:
-		pr_debug("%s: dma_port err\n", __func__);
-		break;
-	}
-}
-EXPORT_SYMBOL(camsys_sv_set_meta_stats_info);
-
 int camsys_get_meta_version(bool major)
 {
 	if (major)
@@ -214,8 +188,6 @@ int camsys_get_meta_size(u32 video_id)
 		return RAW_STATS_1_SIZE;
 	case MTKCAM_IPI_RAW_META_STATS_2:
 		return RAW_STATS_2_SIZE;
-	case MTKCAM_IPI_CAMSV_MAIN_OUT:
-		return SV_STATS_0_SIZE;
 	default:
 		pr_debug("%s: no support stats(%d)\n", __func__, video_id);
 	}

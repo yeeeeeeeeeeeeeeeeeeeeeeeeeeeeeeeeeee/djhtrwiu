@@ -126,16 +126,10 @@ enum {
 	MTK_RAW_RZH1N2TO_1_OUT,
 	MTK_RAW_RZH1N2TO_2_OUT,
 	MTK_RAW_RZH1N2TO_3_OUT,
-	MTK_RAW_MAIN_STREAM_SV_1_OUT,
-	MTK_RAW_MAIN_STREAM_SV_2_OUT,
 	MTK_RAW_META_OUT_BEGIN,
 	MTK_RAW_META_OUT_0 = MTK_RAW_META_OUT_BEGIN,
 	MTK_RAW_META_OUT_1,
 	MTK_RAW_META_OUT_2,
-	MTK_RAW_META_EXT_OUT_BEGIN,
-	MTK_RAW_META_SV_OUT_0 = MTK_RAW_META_EXT_OUT_BEGIN,
-	MTK_RAW_META_SV_OUT_1,
-	MTK_RAW_META_SV_OUT_2,
 	MTK_RAW_PIPELINE_PADS_NUM,
 };
 
@@ -239,9 +233,6 @@ struct mtk_raw_pipeline {
 	s64 sync_id;
 	/* mstream */
 	struct mtk_cam_mstream_exposure mstream_exposure;
-	/* stagger */
-	enum hdr_scenario_id stagger_path;
-	enum hdr_scenario_id stagger_path_pending;
 	/* pde module */
 	struct mtk_raw_pde_config pde_config;
 	s64 hw_mode;
@@ -279,7 +270,6 @@ struct mtk_raw_device {
 	int cur_vsync_idx;
 
 	atomic_t vf_en;
-	u32 stagger_en;
 	int overrun_debug_dump_cnt;
 };
 
@@ -315,11 +305,6 @@ struct mtk_raw {
 	struct mtk_raw_pipeline pipelines[RAW_PIPELINE_NUM];
 };
 
-struct mtk_raw_stagger_select {
-	int stagger_path;
-	int enabled_raw;
-};
-
 static inline struct mtk_raw_pipeline*
 mtk_cam_ctrl_handler_to_raw_pipeline(struct v4l2_ctrl_handler *handler)
 {
@@ -338,10 +323,6 @@ int mtk_cam_raw_select(struct mtk_cam_ctx *ctx,
 int mtk_cam_get_subsample_ratio(int raw_feature);
 
 void subsample_enable(struct mtk_raw_device *dev);
-
-void stagger_enable(struct mtk_raw_device *dev);
-
-void stagger_disable(struct mtk_raw_device *dev);
 
 void toggle_db(struct mtk_raw_device *dev);
 

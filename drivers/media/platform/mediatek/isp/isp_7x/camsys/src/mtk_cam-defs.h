@@ -5,7 +5,6 @@
 
 #ifndef __MTKCAM_DEFS_H
 #define __MTKCAM_DEFS_H
-
 /**
  *  This definition is for the following version:
  *
@@ -30,17 +29,7 @@ enum mtkcam_pipe_subdev {
 	MTKCAM_SUBDEV_RAW_1,
 	MTKCAM_SUBDEV_RAW_2,
 	MTKCAM_SUBDEV_RAW_END,
-	MTKCAM_SUBDEV_CAMSV_START = MTKCAM_SUBDEV_RAW_END,
-	MTKCAM_SUBDEV_CAMSV_0 = MTKCAM_SUBDEV_CAMSV_START,
-	MTKCAM_SUBDEV_CAMSV_1,
-	MTKCAM_SUBDEV_CAMSV_2,
-	MTKCAM_SUBDEV_CAMSV_3,
-	MTKCAM_SUBDEV_CAMSV_4,
-	MTKCAM_SUBDEV_CAMSV_5,
-	MTKCAM_SUBDEV_CAMSV_6,
-	MTKCAM_SUBDEV_CAMSV_7,
-	MTKCAM_SUBDEV_CAMSV_END,
-	MTKCAM_SUBDEV_MAX = MTKCAM_SUBDEV_CAMSV_END,
+	MTKCAM_SUBDEV_MAX = MTKCAM_SUBDEV_RAW_END,
 };
 
 #define MTKCAM_MSTREAM_MAX 2
@@ -55,33 +44,10 @@ static inline int is_raw_subdev(unsigned char subdev_id)
 		subdev_id == MTKCAM_SUBDEV_RAW_2);
 }
 
-static inline int is_camsv_subdev(unsigned char subdev_id)
-{
-	return (subdev_id >= MTKCAM_SUBDEV_CAMSV_START &&
-		subdev_id < MTKCAM_SUBDEV_CAMSV_END);
-}
-
-
 enum mtkcam_pipe_dev {
 	MTKCAM_PIPE_RAW_A	= 0,
 	MTKCAM_PIPE_RAW_B,
 	MTKCAM_PIPE_RAW_C,
-	MTKCAM_PIPE_CAMSV_0,
-	MTKCAM_PIPE_CAMSV_1,
-	MTKCAM_PIPE_CAMSV_2,
-	MTKCAM_PIPE_CAMSV_3,
-	MTKCAM_PIPE_CAMSV_4,
-	MTKCAM_PIPE_CAMSV_5,
-	MTKCAM_PIPE_CAMSV_6,
-	MTKCAM_PIPE_CAMSV_7,
-	MTKCAM_PIPE_CAMSV_8,
-	MTKCAM_PIPE_CAMSV_9,
-	MTKCAM_PIPE_CAMSV_10,
-	MTKCAM_PIPE_CAMSV_11,
-	MTKCAM_PIPE_CAMSV_12,
-	MTKCAM_PIPE_CAMSV_13,
-	MTKCAM_PIPE_CAMSV_14,
-	MTKCAM_PIPE_CAMSV_15,
 	MTKCAM_PIPE_MAX
 };
 
@@ -184,16 +150,10 @@ enum mtkcam_ipi_hw_path_control {
 	/* Mstream */
 	MTKCAM_IPI_HW_PATH_ON_THE_FLY_MSTREAM_NE_SE	= 3,
 	/* Mstream */
-	MTKCAM_IPI_HW_PATH_ON_THE_FLY_DCIF_STAGGER	= 4,
-	/* on the fly stagger */
 	MTKCAM_IPI_HW_PATH_OFFLINE_STAGGER		= 5,
 	/* offline stagger */
-	MTKCAM_IPI_HW_PATH_OFFLINE_SRT_DCIF_STAGGER	= 6,
-	/* sw real time direct couple */
 	MTKCAM_IPI_HW_PATH_OFFLINE_M2M			= 7,
 	/* SW trigger rawi */
-	MTKCAM_IPI_HW_PATH_ON_THE_FLY_RAWB		= 8,
-	/* TG direct link, for RAW_BC or single B */
 };
 
 enum mtkcam_ipi_meta_valid_num_control {
