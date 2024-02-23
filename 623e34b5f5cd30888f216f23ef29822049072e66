@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8309063a_93511f9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146485
+      },
+      "writtenOn": "2024-02-23T18:49:37Z",
+      "side": 1,
+      "message": "Now that we have test coverage, it would be great to know which boards are fixed by these upstream fixes.\n\nNote that these only affect `zork-kernelnext`.",
+      "revId": "623e34b5f5cd30888f216f23ef29822049072e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
