@@ -50,6 +50,24 @@
       "message": "Assuming this patch is necessary, please cherrypick to kernel v6.6 as well since we are currently uprev\u0027ing boards to that kernel.",
       "revId": "f491c059adcaa792bd82f2b8c718b96ed439db93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "904df712_fd89f08f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447149
+      },
+      "writtenOn": "2024-02-26T21:15:36Z",
+      "side": 1,
+      "message": "The patch is in 6.6.",
+      "parentUuid": "87702ad8_9ee5b007",
+      "revId": "f491c059adcaa792bd82f2b8c718b96ed439db93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
