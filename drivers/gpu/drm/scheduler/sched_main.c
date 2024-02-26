@@ -841,10 +841,14 @@ drm_sched_get_cleanup_job(struct drm_gpu_scheduler *sched)
 
 		if (next) {
 			next->s_fence->scheduled.timestamp =
+<<<<<<< HEAD   (d7ab44 BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 				job->s_fence->finished.timestamp;
 			/* start TO timer for next job */
 			drm_sched_start_timeout(sched);
 		}
+=======
+				dma_fence_timestamp(&job->s_fence->finished);
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 	} else {
 		job = NULL;
 	}

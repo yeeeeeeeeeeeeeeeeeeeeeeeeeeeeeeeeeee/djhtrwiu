@@ -438,7 +438,12 @@ static void synthvid_deferred_io(struct fb_info *p, struct list_head *pagereflis
 	 * value to yres.
 	 */
 	list_for_each_entry(pageref, pagereflist, list) {
+<<<<<<< HEAD   (d7ab44 BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 		start = pageref->offset;
+=======
+		struct page *page = pageref->page;
+		start = page->index << PAGE_SHIFT;
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 		end = start + PAGE_SIZE - 1;
 		y1 = start / p->fix.line_length;
 		y2 = end / p->fix.line_length;

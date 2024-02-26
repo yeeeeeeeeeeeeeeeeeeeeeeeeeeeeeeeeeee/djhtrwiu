@@ -191,7 +191,12 @@ static void xenfb_deferred_io(struct fb_info *fb_info, struct list_head *pageref
 	miny = INT_MAX;
 	maxy = 0;
 	list_for_each_entry(pageref, pagereflist, list) {
+<<<<<<< HEAD   (d7ab44 BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 		beg = pageref->offset;
+=======
+		struct page *page = pageref->page;
+		beg = page->index << PAGE_SHIFT;
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 		end = beg + PAGE_SIZE - 1;
 		y1 = beg / fb_info->fix.line_length;
 		y2 = end / fb_info->fix.line_length;

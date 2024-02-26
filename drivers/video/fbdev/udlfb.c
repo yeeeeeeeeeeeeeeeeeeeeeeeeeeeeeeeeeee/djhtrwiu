@@ -812,6 +812,11 @@ static void dlfb_dpy_deferred_io(struct fb_info *info, struct list_head *pageref
 
 	/* walk the written page list and render each to device */
 	list_for_each_entry(pageref, pagereflist, list) {
+<<<<<<< HEAD   (d7ab44 BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
+=======
+		struct page *cur = pageref->page;
+
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 		if (dlfb_render_hline(dlfb, &urb, (char *) info->fix.smem_start,
 				      &cmd, pageref->offset, PAGE_SIZE,
 				      &bytes_identical, &bytes_sent))

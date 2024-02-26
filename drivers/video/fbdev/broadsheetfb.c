@@ -932,7 +932,11 @@ static void broadsheetfb_dpy_update(struct broadsheetfb_par *par)
 static void broadsheetfb_dpy_deferred_io(struct fb_info *info, struct list_head *pagereflist)
 {
 	u16 y1 = 0, h = 0;
+<<<<<<< HEAD   (d7ab44 BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 	unsigned long prev_offset = ULONG_MAX;
+=======
+	int prev_index = -1;
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 	struct fb_deferred_io_pageref *pageref;
 	int h_inc;
 	u16 yres = info->var.yres;
@@ -943,7 +947,12 @@ static void broadsheetfb_dpy_deferred_io(struct fb_info *info, struct list_head 
 
 	/* walk the written page list and swizzle the data */
 	list_for_each_entry(pageref, pagereflist, list) {
+<<<<<<< HEAD   (d7ab44 BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 		if (prev_offset == ULONG_MAX) {
+=======
+		struct page *cur = pageref->page;
+		if (prev_index < 0) {
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 			/* just starting so assign first page */
 			y1 = pageref->offset / xres;
 			h = h_inc;

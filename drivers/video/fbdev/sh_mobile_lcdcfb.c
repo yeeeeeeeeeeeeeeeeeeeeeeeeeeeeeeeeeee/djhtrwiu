@@ -445,7 +445,12 @@ static int sh_mobile_lcdc_sginit(struct fb_info *info, struct list_head *pageref
 	sg_init_table(ch->sglist, nr_pages_max);
 
 	list_for_each_entry(pageref, pagereflist, list) {
+<<<<<<< HEAD   (d7ab44 BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 		sg_set_page(&ch->sglist[nr_pages++], pageref->page, PAGE_SIZE, 0);
+=======
+		struct page *page = pageref->page;
+		sg_set_page(&ch->sglist[nr_pages++], page, PAGE_SIZE, 0);
+>>>>>>> BRANCH (458ce5 Linux 5.15.149)
 	}
 
 	return nr_pages;
