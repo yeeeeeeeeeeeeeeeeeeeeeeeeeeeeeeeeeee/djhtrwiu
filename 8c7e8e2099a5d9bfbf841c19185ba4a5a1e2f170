@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffc71fb_0c84e2ac",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-chinchou.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-02-26T19:35:27Z",
+      "side": 1,
+      "message": "this means that it will starts throttle at 50C. Can you run some real benchmark such as webGL aquarium or some game app and see if it will results in throttling too soon?",
+      "range": {
+        "startLine": 335,
+        "startChar": 19,
+        "endLine": 335,
+        "endChar": 24
+      },
+      "revId": "8c7e8e2099a5d9bfbf841c19185ba4a5a1e2f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
