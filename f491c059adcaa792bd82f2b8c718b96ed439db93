@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c6df5dd_32b20959",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-02-26T16:33:03Z",
+      "side": 1,
+      "message": "The 5.10 kernel is fairly old at this point, so it\u0027s a bit surprising to see patches to add support for new chipsets.\n\nDoes this also help with the scheduler latency somehow?",
+      "revId": "f491c059adcaa792bd82f2b8c718b96ed439db93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0621e56_08168acd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-02-26T16:33:03Z",
+      "side": 1,
+      "message": "Have you run this CL on any board with a MTK wifi chip, for a quick smoke test that it didn\u0027t introduce any regressions?",
+      "revId": "f491c059adcaa792bd82f2b8c718b96ed439db93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87702ad8_9ee5b007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297197
+      },
+      "writtenOn": "2024-02-26T16:33:03Z",
+      "side": 1,
+      "message": "Assuming this patch is necessary, please cherrypick to kernel v6.6 as well since we are currently uprev\u0027ing boards to that kernel.",
+      "revId": "f491c059adcaa792bd82f2b8c718b96ed439db93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
