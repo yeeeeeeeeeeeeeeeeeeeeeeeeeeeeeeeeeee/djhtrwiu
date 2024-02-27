@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d63fd4_1679b5c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-02-27T14:42:59Z",
+      "side": 1,
+      "message": "UPSTREAM-TASK\u003db:202518760",
+      "revId": "b736e4c21c1dff00c8e4331e94a5c1fc7b6be772",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
