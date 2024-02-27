@@ -18,6 +18,15 @@
 
 #include "ucsi.h"
 
+#define IOCTL_TRANSFER _IOW('U', 1, struct transfer_data)
+
+// Structure for transferring data between user space and kernel space
+struct transfer_data {
+    int num_bytes;
+    int done;
+	int data_index;
+    char data[255];
+};
 struct um_message_skeleton {
 	uint8_t type;
 	uint32_t offset;
@@ -80,7 +89,7 @@ struct ucsi_um_test_data {
 #define CHARDEV_NAME "ucsi_um_test"
 
 // Completion timeout in milliseconds
-#define COMPLETION_TMO_MS 500
+#define COMPLETION_TMO_MS 2500
 
 // Forward declare.
 static int ucsi_um_test_read(struct ucsi *ucsi, unsigned int offset, void *val,
@@ -209,6 +218,45 @@ static int ucsi_um_test_sync_write(struct ucsi *ucsi, unsigned int offset,
 out:
 	clear_bit(COMMAND_PENDING, &udata->flags);
 	return ret;
+}
+
+static long device_ioctl(struct file *fd, unsigned int ioctl_num, unsigned long ioctl_param) {
+    struct transfer_data data;
+	int ret;
+
+    switch (ioctl_num) {
+        case IOCTL_TRANSFER:
+            if (copy_from_user(&data, (struct transfer_data *)ioctl_param, sizeof(struct transfer_data))) {
+                return -EFAULT;
+            }
+
+            // Your code to handle the data, in this example, just printing it
+            printk(KERN_INFO "index: %d done: %d Received %d bytes: %.*s\n", data.data_index, data.done,data.num_bytes, data.num_bytes, data.data);
+
+			struct ucsi_um_test_data *udata = fd->private_data;			
+			ret = ucsi_um_test_async_write(udata->ucsi, UCSIv2_MESSAGE_OUT, &data.data, data.num_bytes);
+			if (ret) {
+            	printk(KERN_ERR "message out write failed");
+				return -EFAULT; // TODO: change
+			}
+			u64 ctrl=0;
+			ctrl|=0x19;
+			ctrl|=data.num_bytes<<8;
+			if (data.done) {
+				ctrl|=(u64)1<<40;
+			}
+			ctrl|=(u64)(data.data_index%256)<<33;
+			ret = ucsi_um_test_sync_write(udata->ucsi, UCSI_CONTROL, &ctrl, sizeof(ctrl));
+			if (ret) {
+            	printk(KERN_ERR "ctrl write failed");
+				return -EFAULT;
+			}
+			break;
+        default:
+            return -ENOTTY;
+    }
+
+    return 0;
 }
 
 static void ucsi_um_test_notify(struct ucsi_um_test_data *udata)
@@ -423,8 +471,9 @@ static int ucsi_um_test_device_open(struct inode *inode, struct file *fd)
 	}
 
 	if (udata->ucsi) {
-		pr_err("Tried to re-register UCSI without disconnecting\n");
-		return -EALREADY;
+		fd->private_data = udata;
+		return 0;
+		//return -EALREADY;
 	}
 
 	// Save file + assign private data.
@@ -472,12 +521,13 @@ static int ucsi_um_test_device_release(struct inode *inode, struct file *fd)
 		return -EINVAL;
 	}
 
+	/*
 	// Clear fd first since it's no longer valid for traffic.
 	udata->fd = NULL;
 
 	if (udata->ucsi)
 		ucsi_um_test_device_closing(udata);
-
+	*/
 	return 0;
 }
 
@@ -487,6 +537,7 @@ const struct file_operations ucsi_um_test_fops = {
 	.poll = ucsi_um_test_device_poll,
 	.open = ucsi_um_test_device_open,
 	.release = ucsi_um_test_device_release,
+	.unlocked_ioctl = device_ioctl,
 };
 
 static void ucsi_um_test_work(struct work_struct *work)
@@ -523,7 +574,7 @@ static int ucsi_um_test_probe(struct platform_device *pdev)
 	dev_t dev_num;
 	int ret;
 
-	pr_info("Probed ucsi_um_test");
+	pr_info("Probed ucsi_um_test.Compiled:20:40: ");
 
 	// Allocate and init our data.
 	udata = devm_kzalloc(&pdev->dev, sizeof(*udata), GFP_KERNEL);
