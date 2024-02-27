@@ -22,6 +22,29 @@
       },
       "revId": "8c7e8e2099a5d9bfbf841c19185ba4a5a1e2f170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1da1dd5_1b6b9673",
+        "filename": "arch/arm64/boot/dts/mediatek/mt8186-corsola-chinchou.dtsi",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1141149
+      },
+      "writtenOn": "2024-02-27T03:06:40Z",
+      "side": 1,
+      "message": "pmic-ntc-crit",
+      "range": {
+        "startLine": 346,
+        "startChar": 18,
+        "endLine": 346,
+        "endChar": 31
+      },
+      "revId": "8c7e8e2099a5d9bfbf841c19185ba4a5a1e2f170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
