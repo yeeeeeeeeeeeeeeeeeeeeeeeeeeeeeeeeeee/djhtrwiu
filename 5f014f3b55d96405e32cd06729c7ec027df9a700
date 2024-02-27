@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1918fa78_661b9ec8",
+        "filename": "drivers/gpu/drm/evdi/dkms.conf",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1267126
+      },
+      "writtenOn": "2024-02-27T21:47:40Z",
+      "side": 1,
+      "message": "This isn\u0027t needed.",
+      "revId": "5f014f3b55d96405e32cd06729c7ec027df9a700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
