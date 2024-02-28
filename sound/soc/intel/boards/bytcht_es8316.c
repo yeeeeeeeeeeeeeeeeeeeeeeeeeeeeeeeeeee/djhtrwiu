@@ -570,13 +570,34 @@ static int snd_byt_cht_es8316_mc_probe(struct platform_device *pdev)
 
 	devm_acpi_dev_add_driver_gpios(codec_dev, byt_cht_es8316_gpios);
 	priv->speaker_en_gpio =
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 		gpiod_get_optional(codec_dev, "speaker-enable",
 				   /* see comment in byt_cht_es8316_resume() */
 				   GPIOD_OUT_LOW | GPIOD_FLAGS_BIT_NONEXCLUSIVE);
+=======
+		gpiod_get_index(codec_dev, "speaker-enable", 0,
+				/* see comment in byt_cht_es8316_resume */
+				GPIOD_OUT_LOW | GPIOD_FLAGS_BIT_NONEXCLUSIVE);
+
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 	if (IS_ERR(priv->speaker_en_gpio)) {
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 		ret = dev_err_probe(dev, PTR_ERR(priv->speaker_en_gpio),
 				    "get speaker GPIO failed\n");
 		goto err_put_codec;
+=======
+		ret = PTR_ERR(priv->speaker_en_gpio);
+		switch (ret) {
+		case -ENOENT:
+			priv->speaker_en_gpio = NULL;
+			break;
+		default:
+			dev_err(dev, "get speaker GPIO failed: %d\n", ret);
+			fallthrough;
+		case -EPROBE_DEFER:
+			goto err_put_codec;
+		}
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 	}
 
 	snprintf(components_string, sizeof(components_string),
@@ -619,7 +640,10 @@ static int snd_byt_cht_es8316_mc_probe(struct platform_device *pdev)
 	return 0;
 
 err_put_codec:
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 	device_remove_software_node(priv->codec_dev);
+=======
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 	put_device(priv->codec_dev);
 	return ret;
 }
@@ -630,7 +654,10 @@ static int snd_byt_cht_es8316_mc_remove(struct platform_device *pdev)
 	struct byt_cht_es8316_private *priv = snd_soc_card_get_drvdata(card);
 
 	gpiod_put(priv->speaker_en_gpio);
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 	device_remove_software_node(priv->codec_dev);
+=======
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 	put_device(priv->codec_dev);
 	return 0;
 }

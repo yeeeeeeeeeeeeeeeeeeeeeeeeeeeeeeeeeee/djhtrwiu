@@ -1021,9 +1021,13 @@ static int byt_rt5640_add_codec_device_props(struct device *i2c_dev,
 					     struct byt_rt5640_private *priv)
 {
 	struct property_entry props[MAX_NO_PROPS] = {};
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 	struct fwnode_handle *fwnode;
 	int cnt = 0;
 	int ret;
+=======
+	int cnt = 0;
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 
 	switch (BYT_RT5640_MAP(byt_rt5640_quirk)) {
 	case BYT_RT5640_DMIC1_MAP:
@@ -1063,6 +1067,7 @@ static int byt_rt5640_add_codec_device_props(struct device *i2c_dev,
 	if (byt_rt5640_quirk & BYT_RT5640_JD_NOT_INV)
 		props[cnt++] = PROPERTY_ENTRY_BOOL("realtek,jack-detect-not-inverted");
 
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 	fwnode = fwnode_create_software_node(props, NULL);
 	if (IS_ERR(fwnode)) {
 		/* put_device() is handled in caller */
@@ -1074,6 +1079,9 @@ static int byt_rt5640_add_codec_device_props(struct device *i2c_dev,
 	fwnode_handle_put(fwnode);
 
 	return ret;
+=======
+	return device_add_properties(i2c_dev, props);
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 }
 
 static int byt_rt5640_init(struct snd_soc_pcm_runtime *runtime)
@@ -1421,7 +1429,10 @@ static int snd_byt_rt5640_mc_probe(struct platform_device *pdev)
 	const char *platform_name;
 	struct acpi_device *adev;
 	struct device *codec_dev;
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 	bool sof_parent;
+=======
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 	int ret_val = 0;
 	int dai_index = 0;
 	int i, cfg_spk;
@@ -1539,7 +1550,11 @@ static int snd_byt_rt5640_mc_probe(struct platform_device *pdev)
 	/* Must be called before register_card, also see declaration comment. */
 	ret_val = byt_rt5640_add_codec_device_props(codec_dev, priv);
 	if (ret_val)
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 		goto err_device;
+=======
+		goto err;
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 
 	log_quirks(&pdev->dev);
 
@@ -1615,6 +1630,7 @@ static int snd_byt_rt5640_mc_probe(struct platform_device *pdev)
 							platform_name);
 	if (ret_val)
 		goto err;
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 
 	sof_parent = snd_soc_acpi_sof_parent(&pdev->dev);
 
@@ -1630,6 +1646,8 @@ static int snd_byt_rt5640_mc_probe(struct platform_device *pdev)
 	/* set pm ops */
 	if (sof_parent)
 		dev->driver->pm = &snd_soc_pm_ops;
+=======
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 
 	ret_val = devm_snd_soc_register_card(&pdev->dev, &byt_rt5640_card);
 
@@ -1642,6 +1660,7 @@ static int snd_byt_rt5640_mc_probe(struct platform_device *pdev)
 	return ret_val;
 
 err:
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 	device_remove_software_node(priv->codec_dev);
 err_device:
 	put_device(priv->codec_dev);
@@ -1654,6 +1673,17 @@ static int snd_byt_rt5640_mc_remove(struct platform_device *pdev)
 	struct byt_rt5640_private *priv = snd_soc_card_get_drvdata(card);
 
 	device_remove_software_node(priv->codec_dev);
+=======
+	put_device(priv->codec_dev);
+	return ret_val;
+}
+
+static int snd_byt_rt5640_mc_remove(struct platform_device *pdev)
+{
+	struct snd_soc_card *card = platform_get_drvdata(pdev);
+	struct byt_rt5640_private *priv = snd_soc_card_get_drvdata(card);
+
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 	put_device(priv->codec_dev);
 	return 0;
 }

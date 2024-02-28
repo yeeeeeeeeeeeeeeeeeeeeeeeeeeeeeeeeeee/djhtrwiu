@@ -921,7 +921,6 @@ static int snd_byt_rt5651_mc_probe(struct platform_device *pdev)
 	if (adev) {
 		snprintf(byt_rt5651_codec_name, sizeof(byt_rt5651_codec_name),
 			 "i2c-%s", acpi_dev_name(adev));
-		put_device(&adev->dev);
 		byt_rt5651_dais[dai_index].codecs->name = byt_rt5651_codec_name;
 	} else {
 		dev_err(dev, "Error cannot find '%s' dev\n", mach->id);
@@ -929,6 +928,10 @@ static int snd_byt_rt5651_mc_probe(struct platform_device *pdev)
 	}
 
 	codec_dev = acpi_get_first_physical_node(adev);
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
+=======
+	acpi_dev_put(adev);
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 	if (!codec_dev)
 		return -EPROBE_DEFER;
 	priv->codec_dev = get_device(codec_dev);
@@ -999,9 +1002,15 @@ static int snd_byt_rt5651_mc_probe(struct platform_device *pdev)
 	}
 
 	/* Must be called before register_card, also see declaration comment. */
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 	ret_val = byt_rt5651_add_codec_device_props(codec_dev, priv);
 	if (ret_val)
 		goto err_device;
+=======
+	ret_val = byt_rt5651_add_codec_device_props(codec_dev);
+	if (ret_val)
+		goto err;
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 
 	/* Cherry Trail devices use an external amplifier enable gpio */
 	if (soc_intel_is_cht() && !byt_rt5651_gpios)
@@ -1045,7 +1054,11 @@ static int snd_byt_rt5651_mc_probe(struct platform_device *pdev)
 		}
 	}
 
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 	log_quirks(dev);
+=======
+	log_quirks(&pdev->dev);
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 
 	if ((byt_rt5651_quirk & BYT_RT5651_SSP2_AIF2) ||
 	    (byt_rt5651_quirk & BYT_RT5651_SSP0_AIF2))
@@ -1058,9 +1071,24 @@ static int snd_byt_rt5651_mc_probe(struct platform_device *pdev)
 	if (byt_rt5651_quirk & BYT_RT5651_MCLK_EN) {
 		priv->mclk = devm_clk_get_optional(dev, "pmc_plt_clk_3");
 		if (IS_ERR(priv->mclk)) {
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 			ret_val = dev_err_probe(dev, PTR_ERR(priv->mclk),
 						"Failed to get MCLK from pmc_plt_clk_3\n");
 			goto err;
+=======
+			ret_val = PTR_ERR(priv->mclk);
+			dev_err(&pdev->dev,
+				"Failed to get MCLK from pmc_plt_clk_3: %d\n",
+				ret_val);
+			/*
+			 * Fall back to bit clock usage for -ENOENT (clock not
+			 * available likely due to missing dependencies), bail
+			 * for all other errors, including -EPROBE_DEFER
+			 */
+			if (ret_val != -ENOENT)
+				goto err;
+			byt_rt5651_quirk &= ~BYT_RT5651_MCLK_EN;
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 		}
 		/*
 		 * Fall back to bit clock usage when clock is not
@@ -1113,13 +1141,19 @@ static int snd_byt_rt5651_mc_probe(struct platform_device *pdev)
 
 	ret_val = devm_snd_soc_register_card(dev, &byt_rt5651_card);
 	if (ret_val) {
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 		dev_err(dev, "devm_snd_soc_register_card failed %d\n", ret_val);
+=======
+		dev_err(&pdev->dev, "devm_snd_soc_register_card failed %d\n",
+			ret_val);
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 		goto err;
 	}
 	platform_set_drvdata(pdev, &byt_rt5651_card);
 	return ret_val;
 
 err:
+<<<<<<< HEAD   (1ae91c BACKPORT: wifi: mt76: mt7921: reduce the size of MCU firmwar)
 	device_remove_software_node(priv->codec_dev);
 err_device:
 	put_device(priv->codec_dev);
@@ -1132,6 +1166,17 @@ static int snd_byt_rt5651_mc_remove(struct platform_device *pdev)
 	struct byt_rt5651_private *priv = snd_soc_card_get_drvdata(card);
 
 	device_remove_software_node(priv->codec_dev);
+=======
+	put_device(priv->codec_dev);
+	return ret_val;
+}
+
+static int snd_byt_rt5651_mc_remove(struct platform_device *pdev)
+{
+	struct snd_soc_card *card = platform_get_drvdata(pdev);
+	struct byt_rt5651_private *priv = snd_soc_card_get_drvdata(card);
+
+>>>>>>> BRANCH (5d69d6 Linux 5.10.211-rc1)
 	put_device(priv->codec_dev);
 	return 0;
 }
