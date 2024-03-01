@@ -14,6 +14,15 @@
 	chosen: chosen {
 		stdout-path = "serial0:115200n8";
 	};
+
+	usb_p0_vbus: regulator@0 {
+		compatible = "regulator-fixed";
+		regulator-name = "vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&pio 20 0>;
+		enable-active-high;
+	};
 };
 
 &nor_flash {
@@ -55,6 +64,28 @@
 			drive-strength = <MTK_DRIVE_14mA>;
 		};
 	};
+
+	xhci0_pins_default: xhci0-default-pins {
+		pins-cmd-dat {
+			pinmux = <PINMUX_GPIO72__FUNC_GPIO72>;
+			output-high;
+		};
+	};
+};
+
+&xhci0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&ptn3222_p0_default>;
+	vbus-supply = <&usb_p0_vbus>;
+	status = "okay";
+};
+
+&u2phy0 {
+	status = "okay";
+};
+
+&u3phy0 {
+	status = "okay";
 };
 
 &uart0 {
