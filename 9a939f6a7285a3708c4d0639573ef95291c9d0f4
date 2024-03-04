@@ -16,6 +16,24 @@
       "message": "+2 from me for this to be a downstream patch until we have a complete bigjoiner refactored solution. @Drew do we need a technical debt tracking bug for this?\n\nManasi",
       "revId": "9a939f6a7285a3708c4d0639573ef95291c9d0f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7eab7e_2a697f23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1196554
+      },
+      "writtenOn": "2024-03-04T21:11:04Z",
+      "side": 1,
+      "message": "Yes, we should have a bug to track the progress of the upstream work, and to track bringing the upstream changes to ChromeOS once ready. This bug should be referenced in the `UPSTREAM-TASK\u003db:XXXX` tag.",
+      "parentUuid": "97a59b8f_085dd39d",
+      "revId": "9a939f6a7285a3708c4d0639573ef95291c9d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
