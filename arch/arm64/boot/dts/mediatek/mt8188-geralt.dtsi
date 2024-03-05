@@ -297,7 +297,9 @@
 
 	pinctrl-names = "default";
 	pinctrl-0 = <&dptx_pin>;
-
+	dp-ssc-setting {
+		ssc-delta-hbr = <0x01fe>;
+	};
 	ports {
 		#address-cells = <1>;
 		#size-cells = <0>;
