@@ -47,6 +47,8 @@ enum {
 					 BIT(DP_PIN_ASSIGN_D) | \
 					 BIT(DP_PIN_ASSIGN_F))
 
+extern int gpio_toggle(int val);
+
 enum dp_state {
 	DP_STATE_IDLE,
 	DP_STATE_ENTER,
@@ -80,7 +82,7 @@ static int dp_altmode_notify(struct dp_altmode *dp)
 	} else {
 		conf = TYPEC_STATE_USB;
 	}
-
+	gpio_toggle(15);
 	return typec_altmode_notify(dp->alt, conf, &dp->data);
 }
 
@@ -212,6 +214,7 @@ static void dp_altmode_work(struct work_struct *work)
 	u32 vdo;
 	int ret;
 
+	gpio_toggle();	
 	mutex_lock(&dp->lock);
 
 	switch (dp->state) {

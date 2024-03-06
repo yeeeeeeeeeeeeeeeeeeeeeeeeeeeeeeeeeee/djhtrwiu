@@ -117,7 +117,7 @@ enum {
 	((((_status_) & IOM_PORT_STATUS_DHPD_HPD_STATUS_MASK) >>	\
 	  IOM_PORT_STATUS_DHPD_HPD_STATUS_SHIFT) &			\
 	 IOM_PORT_STATUS_DHPD_HPD_STATUS_ASSERT)
-
+extern int gpio_toggle(int val);
 struct pmc_usb;
 
 struct pmc_usb_port {
@@ -215,6 +215,8 @@ static int pmc_usb_command(struct pmc_usb_port *port, u8 *msg, u32 len)
 	int retry_count = 3;
 	int ret;
 
+	printk(KERN_ERR "\n In pmc usb command\n");
+	gpio_toggle(10);
 	/*
 	 * If PMC is busy then retry the command once again
 	 */

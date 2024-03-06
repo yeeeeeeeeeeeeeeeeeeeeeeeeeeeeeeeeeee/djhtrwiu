@@ -16,6 +16,8 @@
 #include "tb_regs.h"
 #include "tunnel.h"
 
+extern int gpio_toggle(int val);
+
 #define TB_TIMEOUT	100 /* ms */
 
 /**
@@ -1400,6 +1402,7 @@ static void tb_handle_event(struct tb *tb, enum tb_cfg_pkg_type type,
 			pkg->port);
 	}
 
+	gpio_toggle(15);
 	tb_queue_hotplug(tb, route, pkg->port, pkg->unplug);
 }
 
