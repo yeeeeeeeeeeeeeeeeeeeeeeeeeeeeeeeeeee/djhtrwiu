@@ -51,6 +51,24 @@
       "message": "Hi Vidya,\n\nThe bug referenced in this looks incorrect, it should reference the 6k monitor bug (b/305140421)\nAlso we need to create a bug that tracks upstream work and add that here as mentioned by Drew in his comment. \n\nCould you please address these both?",
       "revId": "9a939f6a7285a3708c4d0639573ef95291c9d0f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "553254ef_5ef858f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1574762
+      },
+      "writtenOn": "2024-03-06T18:00:09Z",
+      "side": 1,
+      "message": "@Vidya : It should be this bug instead: b/298042667",
+      "parentUuid": "437de04a_9bc42750",
+      "revId": "9a939f6a7285a3708c4d0639573ef95291c9d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
