@@ -563,8 +563,25 @@ static int ipu_psys_unmapbuf_locked(int fd, struct ipu_psys_fh *fh,
 				    struct ipu_psys_kbuffer *kbuf)
 {
 	struct ipu_psys *psys = fh->psys;
+	bool found;
 
-	if (!kbuf || fd != kbuf->fd) {
+	if (WARN_ON_ONCE(!kbuf))
+		return -EINVAL;
+
+	if (kbuf->dbuf) {
+		struct dma_buf *dma_buf;
+
+		dma_buf = dma_buf_get(fd);
+		if (IS_ERR(dma_buf))
+			return NULL;
+
+		found = (kbuf->dbuf == dma_buf);
+		dma_buf_put(dma_buf);
+	} else {
+		found = (kbuf->fd == fd);
+	}
+
+	if (!found) {
 		dev_err(&psys->adev->dev, "invalid kbuffer\n");
 		return -EINVAL;
 	}
