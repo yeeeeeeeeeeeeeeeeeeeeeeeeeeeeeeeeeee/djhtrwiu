@@ -200,13 +200,15 @@ struct ipu_psys_kbuffer *ipu_psys_lookup_kbuffer(struct ipu_psys_fh *fh, int fd)
 	struct dma_buf *dma_buf;
 	bool found = false;
 
+	/*
+	 * On release we may not be able to get DMA-buffer and need to
+	 * fallback to fd lookup. Ignore dma_buf_get() return result here
+	 * and check it later on.
+	 */
 	dma_buf = dma_buf_get(fd);
-	if (IS_ERR(dma_buf))
-		return NULL;
-
 	list_for_each_entry(kbuf, &fh->active_bufs, active) {
 		/* Our priority is to lookup by dma_buf, not by fd. */
-		if (kbuf->dbuf == dma_buf) {
+		if (!IS_ERR(dma_buf) && kbuf->dbuf == dma_buf) {
 			found = true;
 			break;
 		}
@@ -219,7 +221,8 @@ struct ipu_psys_kbuffer *ipu_psys_lookup_kbuffer(struct ipu_psys_fh *fh, int fd)
 			fd_kbuf = kbuf;
 	}
 
-	dma_buf_put(dma_buf);
+	if (!IS_ERR(dma_buf))
+		dma_buf_put(dma_buf);
 
 	if (found)
 		return kbuf;
@@ -563,23 +566,26 @@ static int ipu_psys_unmapbuf_locked(int fd, struct ipu_psys_fh *fh,
 				    struct ipu_psys_kbuffer *kbuf)
 {
 	struct ipu_psys *psys = fh->psys;
+	struct dma_buf *dma_buf;
 	bool found;
 
 	if (WARN_ON_ONCE(!kbuf))
 		return -EINVAL;
 
-	if (kbuf->dbuf) {
-		struct dma_buf *dma_buf;
-
-		dma_buf = dma_buf_get(fd);
-		if (IS_ERR(dma_buf))
-			return NULL;
-
+	/*
+	 * On release we may not be able to get DMA-buffer and need to
+	 * fallback to fd comparison. Ignore dma_buf_get() return result
+	 * here and check it later on.
+	 */
+	dma_buf = dma_buf_get(fd);
+	if (!IS_ERR(dma_buf) && kbuf->dbuf) {
 		found = (kbuf->dbuf == dma_buf);
-		dma_buf_put(dma_buf);
 	} else {
 		found = (kbuf->fd == fd);
 	}
+
+	if (!IS_ERR(dma_buf))
+		dma_buf_put(dma_buf);
 
 	if (!found) {
 		dev_err(&psys->adev->dev, "invalid kbuffer\n");
