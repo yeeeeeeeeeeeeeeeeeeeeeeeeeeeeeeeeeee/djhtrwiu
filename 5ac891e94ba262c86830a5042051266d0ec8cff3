@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f6edf27_6eb93e6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-11T04:57:48Z",
+      "side": 1,
+      "message": "nit: \"validate\" would be more inclusive.",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "5ac891e94ba262c86830a5042051266d0ec8cff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2d81da_ba2e5228",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-11T04:57:48Z",
+      "side": 1,
+      "message": "This function seems to be only called by ipu_psys_unmapbuf(), which itself does a kbuf look-up by fd and fails if the look-up fails. Are any of these invalid cases actually possible?",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 2
+      },
+      "revId": "5ac891e94ba262c86830a5042051266d0ec8cff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
