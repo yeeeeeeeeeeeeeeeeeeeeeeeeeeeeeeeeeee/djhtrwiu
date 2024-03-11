@@ -45,6 +45,30 @@
       },
       "revId": "5ac891e94ba262c86830a5042051266d0ec8cff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab149a04_a4258639",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-11T05:02:25Z",
+      "side": 1,
+      "message": "The original code checks kbuf-\u003efd, which is not what we want. So I simply extended the checks.",
+      "parentUuid": "df2d81da_ba2e5228",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 2
+      },
+      "revId": "5ac891e94ba262c86830a5042051266d0ec8cff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
