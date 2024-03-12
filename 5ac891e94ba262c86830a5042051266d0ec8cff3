@@ -141,6 +141,30 @@
       },
       "revId": "5ac891e94ba262c86830a5042051266d0ec8cff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf19196_16593465",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-12T10:17:35Z",
+      "side": 1,
+      "message": "So we have buffers that have NULL `kbuf-\u003edbuf`, for instance, those that are created by `ipu_psys_getbuf()`. \n\n`dma_buf_put(kbuf-\u003edbuf)` which `__ipu_psys_unmapbuf_locked()` calls handles situations of NULL `dbuf`. But the fact that we don\u0027t see `WARN_ON()` probably suggests that we can relax checks here.\n\n\n\u003e In other words, wouldn\u0027t it be enough to just bail out totally if (!kbuf || !kbuf-\u003edbuf)?\n\nThe original code has that `kbuf \u0026\u0026 kbuf-\u003efd \u003d\u003d fd` check, for some reason... maybe we can do something like what you suggested. Kinda dunno.",
+      "parentUuid": "e7b9635c_12346ca7",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 2
+      },
+      "revId": "5ac891e94ba262c86830a5042051266d0ec8cff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
