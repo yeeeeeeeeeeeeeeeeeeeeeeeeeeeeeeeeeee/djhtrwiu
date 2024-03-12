@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d44d74_0b6f89a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-12T15:40:35Z",
+      "side": 1,
+      "message": "Do we need to update the message after recent changes?",
+      "revId": "2451c9b85c1c6075373eb0af33f65e2c9edd1dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf857cf_10ead487",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-12T15:40:35Z",
+      "side": 1,
+      "message": "I suppose we can completely remove the fd argument from this function, since it\u0027s unused now.",
+      "range": {
+        "startLine": 572,
+        "startChar": 40,
+        "endLine": 572,
+        "endChar": 42
+      },
+      "revId": "2451c9b85c1c6075373eb0af33f65e2c9edd1dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
