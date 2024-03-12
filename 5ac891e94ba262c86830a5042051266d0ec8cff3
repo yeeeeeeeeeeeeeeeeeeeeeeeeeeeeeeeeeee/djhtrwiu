@@ -165,6 +165,30 @@
       },
       "revId": "5ac891e94ba262c86830a5042051266d0ec8cff3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a348def0_b72d8531",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1119929
+      },
+      "writtenOn": "2024-03-12T10:31:13Z",
+      "side": 1,
+      "message": "Hmm, good point. I see ipu_psys_getbuf() creates kbufs which have an fd attached, but not a dbuf... But then I see ipu_psys_mapbuf_locked() would actually assign the dma_buf pointer to dbuf, so theoretically we should never have a situation where unmap is called on a buffer that doesn\u0027t have a dmabuf. (Or in other words, probably safe to make it an error, since the buffer was never mapped first of all.)",
+      "parentUuid": "8bf19196_16593465",
+      "range": {
+        "startLine": 568,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 2
+      },
+      "revId": "5ac891e94ba262c86830a5042051266d0ec8cff3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
