@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "959f27db_9caaea66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-13T01:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1301690e_447cec4a",
+      "revId": "2451c9b85c1c6075373eb0af33f65e2c9edd1dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cf857cf_10ead487",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Yeah, I guess.",
       "parentUuid": "5cf857cf_10ead487",
+      "range": {
+        "startLine": 572,
+        "startChar": 40,
+        "endLine": 572,
+        "endChar": 42
+      },
+      "revId": "2451c9b85c1c6075373eb0af33f65e2c9edd1dc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced5c9a4_e0c5534b",
+        "filename": "drivers/media/pci/intel/ipu-psys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1379789
+      },
+      "writtenOn": "2024-03-13T01:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2985da08_55360768",
       "range": {
         "startLine": 572,
         "startChar": 40,
