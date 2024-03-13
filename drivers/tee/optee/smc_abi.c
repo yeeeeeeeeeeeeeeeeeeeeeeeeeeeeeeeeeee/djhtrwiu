@@ -32,7 +32,7 @@
 #include <linux/kmemleak.h>
 #define CREATE_TRACE_POINTS
 #include "optee_trace.h"
-
+#include <linux/delay.h>
 /*
  * This file implement the SMC ABI used when communicating with secure world
  * OP-TEE OS via raw SMCs.
@@ -1418,7 +1418,11 @@ static int optee_load_fw(struct platform_device *pdev,
 		 * that point.
 		 */
 		if (system_state < SYSTEM_RUNNING)
+		{
+			pr_warn("temp dealy for SYSTEM_RUNNING state\n");
+			msleep(1000);
 			return -EPROBE_DEFER;
+		}
 		goto fw_err;
 	}
 
