@@ -91,6 +91,10 @@ static const struct mfd_cell cros_usbpd_notify_cells[] = {
 	{ .name = "cros-usbpd-notify", },
 };
 
+static const struct mfd_cell cros_ec_ucsi_cells[] = {
+	{ .name = "cros-ec-ucsi", },
+};
+
 static const struct cros_feature_to_cells cros_subdevices[] = {
 	{
 		.id		= EC_FEATURE_CEC,
@@ -101,6 +105,11 @@ static const struct cros_feature_to_cells cros_subdevices[] = {
 		.id		= EC_FEATURE_RTC,
 		.mfd_cells	= cros_ec_rtc_cells,
 		.num_cells	= ARRAY_SIZE(cros_ec_rtc_cells),
+	},
+	{
+	 	.id		= EC_FEATURE_USB_PD,
+	 	.mfd_cells	= cros_ec_ucsi_cells,
+	 	.num_cells	= ARRAY_SIZE(cros_ec_ucsi_cells),
 	},
 	{
 		.id		= EC_FEATURE_USB_PD,
@@ -259,6 +268,31 @@ static int ec_device_probe(struct platform_device *pdev)
 			dev_warn(ec->dev, "failed to add pchg: %d\n",
 				 retval);
 	}
+
+	/*
+	 * The UCSI PDC device cannot be detected by sending EC_FEATURE_GET_CMD, but
+	 * it can be detected by querying if the UCSI GET command is supported.
+	 */
+	 /* EC feature flag is still under discussion
+	 req_v1.cmd = EC_CMD_UCSI_PPM_GET;
+	 retval = cros_ec_cmd(ec->ec_dev, 1, EC_CMD_GET_CMD_VERSIONS,
+	 		  &req_v1, sizeof(req_v1), &resp, sizeof(resp));
+	 dev_info(ec->dev, "phdbg ucsi retval: %d, version: %d", retval, resp.version_mask);
+	 if (retval<0) {
+	 	dev_warn(ec->dev,
+	 		 "failed to check for UCSI PDC : %d\n",
+	 		 retval);
+	 }
+	 else if (resp.version_mask & 0xff) {
+	 dev_info(ec->dev, "phdbg ucsi adding device");
+	 	retval =
+	 		mfd_add_hotplug_devices(ec->dev, cros_ec_ucsi_cells,
+	 					ARRAY_SIZE(cros_ec_ucsi_cells));
+	 	if (retval)
+	 		dev_warn(ec->dev,
+	 			 "failed to add cros-ec UCSI device: %d\n",
+	 			 retval);
+	 }*/
 
 	/*
 	 * The following subdevices cannot be detected by sending the
