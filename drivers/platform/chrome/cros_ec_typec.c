@@ -1176,7 +1176,7 @@ static int cros_ec_typec_event(struct notifier_block *nb,
 
 #ifdef CONFIG_ACPI
 static const struct acpi_device_id cros_typec_acpi_id[] = {
-	{ "GOOG0014", 0 },
+	{ "ROOR0014", 0 },
 	{}
 };
 MODULE_DEVICE_TABLE(acpi, cros_typec_acpi_id);
