@@ -968,6 +968,22 @@ static int sched_rt_runtime_exceeded(struct rt_rq *rt_rq)
 	if (runtime == RUNTIME_INF)
 		return 0;
 
+#ifdef CONFIG_ARM64
+	/*
+	 * XXX Temporary workaround for b/307775867.
+	 * We think we ran for this long because the host suspended while we
+	 * were running, so just pretend we didn't run instead of throttling
+	 * for a long time.
+	 * It is unlikely that we'd run for so long over the limit in
+	 * normal operation.
+	 */
+	if (runtime > 0 && rt_rq->rt_time >= 5 * runtime) {
+		printk_deferred_once("detected suspend. cpu %d rt_time (%ld)",
+		    rq_of_rt_rq(rt_rq)->cpu, rt_rq->rt_time);
+		rt_rq->rt_time = 0;
+	}
+#endif
+
 	if (rt_rq->rt_time > runtime) {
 		struct rt_bandwidth *rt_b = sched_rt_bandwidth(rt_rq);
 
