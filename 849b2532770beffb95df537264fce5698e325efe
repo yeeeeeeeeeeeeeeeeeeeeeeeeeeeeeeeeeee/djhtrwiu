@@ -370,6 +370,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "044ed74e_1f799d26",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-19T03:47:46Z",
+      "side": 1,
+      "message": "Uh sorry please disregard this one - I thought this a debug level thing in the beginning but in the later review I found it should be fine to keep it as INFO given its usage, however I forgot to delete the comment.\n\nJust leave it as is.",
+      "parentUuid": "e88a7c6b_d9a9ae9b",
+      "range": {
+        "startLine": 1042,
+        "startChar": 2,
+        "endLine": 1042,
+        "endChar": 10
+      },
+      "revId": "849b2532770beffb95df537264fce5698e325efe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30ee4a74_d47b52cb",
