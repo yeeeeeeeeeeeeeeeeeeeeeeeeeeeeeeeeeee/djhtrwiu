@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45a0923_6e22a720",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-20T02:03:20Z",
+      "side": 1,
+      "message": "One reminder on upstreaming:\n\nYou **MUST** remove Change-Id, BUG and TEST when sending the final patch to mailing list, otherwise the maintainers will likely just reject your patch without reading it.\n\nFor the WIP patches on Gerrit, we need them.\nBut for upstream, these are just noise that they don\u0027t want to see.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "41b625b6e9a2c93e0290bf449e109aafcdaed043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
