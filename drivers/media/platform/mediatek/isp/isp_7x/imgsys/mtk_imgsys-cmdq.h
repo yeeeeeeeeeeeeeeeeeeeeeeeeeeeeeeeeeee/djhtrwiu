@@ -21,7 +21,7 @@ struct imgsys_cb_data {
 
 struct mtk_imgsys_cb_param {
 	struct work_struct cmdq_cb_work;
-	//struct cmdq_pkt *pkt;
+	struct completion *cmdq_cb_complete;
 	struct cmdq_pkt pkt;
 	struct swfrm_info_t *frm_info;
 	struct mtk_imgsys_dev *imgsys_dev;

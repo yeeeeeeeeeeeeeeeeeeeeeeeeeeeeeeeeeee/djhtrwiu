@@ -278,7 +278,81 @@ static void imgsys_cmdq_cb_work(struct work_struct *work)
 	}
 
 	imgsys_destroy_pkt(&cb_param->pkt);
+	kfree(cb_param->cmdq_cb_complete);
 	vfree(cb_param);
+}
+
+static void imgsys_cmdq_cb_timeout_work(struct work_struct *work)
+{
+	struct mtk_imgsys_cb_param *cb_param = NULL;
+	struct mtk_imgsys_pipe *pipe;
+	size_t err_ofst;
+	u32 idx = 0, err_idx = 0, real_frm_idx = 0;
+
+	cb_param = container_of(work, struct mtk_imgsys_cb_param, cmdq_cb_work);
+
+	err_ofst = 0;//cb_param->pkt->err_data.offset;
+	err_idx = 0;
+	for (idx = 0; idx < cb_param->task_cnt; idx++)
+		if (err_ofst > cb_param->pkt_ofst[idx])
+			err_idx++;
+		else
+			break;
+	if (err_idx >= cb_param->task_cnt) {
+		pr_info("%s: [ERROR] can't find task in task list! cb(%p) error(%d) gid(%d) for frm(%d/%d) blk(%d/%d) erridx(%d/%d) task(%d/%d/%d) ofst(%lx/%lx/%lx/%lx/%lx)",
+			__func__, cb_param, cb_param->err, cb_param->group_id,
+			cb_param->frm_idx, cb_param->frm_num,
+			cb_param->blk_idx, cb_param->blk_num,
+			err_idx, real_frm_idx,
+			cb_param->task_id, cb_param->task_num, cb_param->task_cnt,
+			cb_param->pkt_ofst[0], cb_param->pkt_ofst[1], cb_param->pkt_ofst[2],
+			cb_param->pkt_ofst[3], cb_param->pkt_ofst[4]);
+		err_idx = cb_param->task_cnt - 1;
+	}
+	real_frm_idx = cb_param->frm_idx - (cb_param->task_cnt - 1) + err_idx;
+	pr_info("%s: [ERROR] cb(%p) error(%d) gid(%d) for frm(%d/%d) blk(%d/%d) lst(%d/%d/%d) earlycb(%d) erridx(%d/%d) task(%d/%d/%d) ofst(%lx/%lx/%lx/%lx/%lx)",
+		__func__, cb_param, cb_param->err, cb_param->group_id,
+		cb_param->frm_idx, cb_param->frm_num,
+		cb_param->blk_idx, cb_param->blk_num,
+		cb_param->is_blk_last, cb_param->is_frm_last, cb_param->is_task_last,
+		cb_param->is_earlycb,
+		err_idx, real_frm_idx,
+		cb_param->task_id, cb_param->task_num, cb_param->task_cnt,
+		cb_param->pkt_ofst[0], cb_param->pkt_ofst[1], cb_param->pkt_ofst[2],
+		cb_param->pkt_ofst[3], cb_param->pkt_ofst[4]);
+	if (is_stream_off == 1)
+		pr_info("%s: [ERROR] cb(%p) pipe had been turned off(%d)!\n",
+			__func__, cb_param, is_stream_off);
+	pipe = (struct mtk_imgsys_pipe *)cb_param->frm_info->pipe;
+	if (!pipe->streaming) {
+		/* is_stream_off = 1; */
+		pr_info("%s: [ERROR] cb(%p) pipe already streamoff(%d)\n",
+			__func__, cb_param, is_stream_off);
+	}
+
+	imgsys_cmdq_cmd_dump(cb_param->frm_info, real_frm_idx);
+
+	if (cb_param->user_cmdq_err_cb) {
+		struct imgsys_cb_data user_cb_data;
+
+		user_cb_data.cmdq_data.sta = cb_param->err;
+		user_cb_data.data = (void *)cb_param->frm_info;
+		cb_param->user_cmdq_err_cb(user_cb_data, real_frm_idx, 1);
+	}
+}
+
+static void imgsys_cmdq_cb_dispatch_work(struct work_struct *work)
+{
+	struct mtk_imgsys_cb_param *cb_param = NULL;
+	u64 ret;
+
+	cb_param = container_of(work, struct mtk_imgsys_cb_param, cmdq_cb_work);
+	ret = wait_for_completion_timeout(cb_param->cmdq_cb_complete, msecs_to_jiffies(1000)); // 1000 ms timeout
+	if (ret == 0) { // timeout
+		imgsys_cmdq_cb_timeout_work(work);
+	}
+	// completion
+	imgsys_cmdq_cb_work(work);
 }
 
 static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
@@ -299,62 +373,10 @@ static void imgsys_cmdq_task_cb(struct mbox_client *cl, void *mssg)
 		//return;
 	}
 
-	pr_debug("%s: Receive cb(%p) with sta(%d) for frm(%d/%d)\n",
-		 __func__, cb_param, data->sta, cb_param->frm_idx, cb_param->frm_num);
-
-	if (cb_param->err != 0) {
-		err_ofst = 0;//cb_param->pkt->err_data.offset;
-		err_idx = 0;
-		for (idx = 0; idx < cb_param->task_cnt; idx++)
-			if (err_ofst > cb_param->pkt_ofst[idx])
-				err_idx++;
-			else
-				break;
-		if (err_idx >= cb_param->task_cnt) {
-			pr_info("%s: [ERROR] can't find task in task list! cb(%p) error(%d) gid(%d) for frm(%d/%d) blk(%d/%d) erridx(%d/%d) task(%d/%d/%d) ofst(%lx/%lx/%lx/%lx/%lx)",
-				__func__, cb_param, cb_param->err, cb_param->group_id,
-				cb_param->frm_idx, cb_param->frm_num,
-				cb_param->blk_idx, cb_param->blk_num,
-				err_idx, real_frm_idx,
-				cb_param->task_id, cb_param->task_num, cb_param->task_cnt,
-				cb_param->pkt_ofst[0], cb_param->pkt_ofst[1], cb_param->pkt_ofst[2],
-				cb_param->pkt_ofst[3], cb_param->pkt_ofst[4]);
-			err_idx = cb_param->task_cnt - 1;
-		}
-		real_frm_idx = cb_param->frm_idx - (cb_param->task_cnt - 1) + err_idx;
-		pr_info("%s: [ERROR] cb(%p) error(%d) gid(%d) for frm(%d/%d) blk(%d/%d) lst(%d/%d/%d) earlycb(%d) erridx(%d/%d) task(%d/%d/%d) ofst(%lx/%lx/%lx/%lx/%lx)",
-			__func__, cb_param, cb_param->err, cb_param->group_id,
-			cb_param->frm_idx, cb_param->frm_num,
-			cb_param->blk_idx, cb_param->blk_num,
-			cb_param->is_blk_last, cb_param->is_frm_last, cb_param->is_task_last,
-			cb_param->is_earlycb,
-			err_idx, real_frm_idx,
-			cb_param->task_id, cb_param->task_num, cb_param->task_cnt,
-			cb_param->pkt_ofst[0], cb_param->pkt_ofst[1], cb_param->pkt_ofst[2],
-			cb_param->pkt_ofst[3], cb_param->pkt_ofst[4]);
-		if (is_stream_off == 1)
-			pr_info("%s: [ERROR] cb(%p) pipe had been turned off(%d)!\n",
-				__func__, cb_param, is_stream_off);
-		pipe = (struct mtk_imgsys_pipe *)cb_param->frm_info->pipe;
-		if (!pipe->streaming) {
-			/* is_stream_off = 1; */
-			pr_info("%s: [ERROR] cb(%p) pipe already streamoff(%d)\n",
-				__func__, cb_param, is_stream_off);
-		}
-
-		imgsys_cmdq_cmd_dump(cb_param->frm_info, real_frm_idx);
-
-		if (cb_param->user_cmdq_err_cb) {
-			struct imgsys_cb_data user_cb_data;
-
-			user_cb_data.cmdq_data.sta = cb_param->err;
-			user_cb_data.data = (void *)cb_param->frm_info;
-			cb_param->user_cmdq_err_cb(user_cb_data, real_frm_idx, 1);
-		}
+	if(cb_param->err == 0) {
+		complete(cb_param->cmdq_cb_complete);
+        return;
 	}
-
-	INIT_WORK(&cb_param->cmdq_cb_work, imgsys_cmdq_cb_work);
-	queue_work(imgsys_cmdq_wq, &cb_param->cmdq_cb_work);
 }
 
 static int imgsys_cmdq_parser(struct swfrm_info_t *frm_info, struct cmdq_pkt *pkt,
@@ -691,6 +713,9 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 					cb_param->pkt_ofst[2], cb_param->pkt_ofst[3],
 					cb_param->pkt_ofst[4]);
 
+				cb_param->cmdq_cb_complete = kzalloc(sizeof(struct completion), GFP_KERNEL);
+				init_completion(cb_param->cmdq_cb_complete);
+
 				/* flush synchronized, block API */
 				cmdq_pkt_finalize(&cb_param->pkt);
 				dma_sync_single_for_device(clt->chan->mbox->dev,
@@ -700,6 +725,10 @@ int imgsys_cmdq_sendtask(struct mtk_imgsys_dev *imgsys_dev,
 
 				mbox_send_message(clt->chan, &cb_param->pkt);
 				mbox_client_txdone(clt->chan, 0);
+
+				INIT_WORK(&cb_param->cmdq_cb_work, imgsys_cmdq_cb_dispatch_work);
+				queue_work(imgsys_cmdq_wq, &cb_param->cmdq_cb_work);
+
 				if (ret_flush < 0)
 					pr_info("%s: [ERROR] cmdq_pkt_flush_async fail(%d) for frm(%d/%d)!\n",
 						__func__, ret_flush, frm_idx, frm_num);
