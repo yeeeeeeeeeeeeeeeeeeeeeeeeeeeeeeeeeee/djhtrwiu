@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5fd9422_ae455acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498402
+      },
+      "writtenOn": "2024-03-21T20:50:16Z",
+      "side": 1,
+      "message": "I am hoping to land this upstream commit in order to improve our crash reporting. As noted in the linked upstream task, the maintainer does know about the patch and it should be included in the next Qualcomm Venus driver pull request.\n\nI know that Trogdor/Strongbad are on 6.6, but I\u0027m including the 5.15-targeted CL for completeness.",
+      "revId": "cb7c486a961ba08929458a9a2d8a4103bb56ee81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
