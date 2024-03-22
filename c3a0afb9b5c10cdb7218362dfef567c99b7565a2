@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6ef09d_3cd8e428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-22T11:30:11Z",
+      "side": 1,
+      "message": "Please rebase onto chromeos-6.1 and refetch this series again. I don\u0027t think there should be that many conflicts and some of the patches shouldn\u0027t be `BACKPORT: FROMLIST` at all.",
+      "revId": "c3a0afb9b5c10cdb7218362dfef567c99b7565a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
