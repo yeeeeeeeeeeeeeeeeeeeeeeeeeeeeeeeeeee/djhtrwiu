@@ -313,6 +313,35 @@ static void mtk_restricted_memory_cma_free(struct restricted_heap *heap,
 	mutex_unlock(&data->lock);
 }
 
+static struct sg_table
+*mtk_restricted_map_dma_buf(struct sg_table *table, struct restricted_buffer *buf,
+			   enum dma_data_direction direct)
+{
+	if (!buf->restricted_addr)
+		return NULL;
+
+	/*
+	 * Technically dma_address refers to the address used by HW, But for restricted buffer
+	 * we don't know its dma_address in kernel, Instead, we may know its restricted address
+	 * which refers to the real buffer in the trusted or secure world. Here use this property
+	 * to save the restricted address, and the user will use it to obtain the real address in
+	 * trusted or secure world.
+	 *
+	 * Note: CONFIG_DMA_API_DEBUG requires this to be aligned with PAGE_SIZE.
+	 */
+	sg_restricted_address(table->sgl) = buf->restricted_addr;
+	sg_dma_len(table->sgl) = buf->size;
+	return table;
+}
+
+static void
+mtk_restricted_unmap_dma_buf(struct sg_table *table, struct restricted_buffer *buf,
+			     enum dma_data_direction direct)
+{
+	sg_restricted_address(table->sgl) = 0;
+	sg_dma_len(table->sgl) = 0;
+}
+
 static int mtk_restricted_heap_init(struct restricted_heap *heap)
 {
 	struct mtk_restricted_heap_data *data = heap->priv_data;
@@ -328,6 +357,8 @@ static const struct restricted_heap_ops mtk_restricted_heap_ops = {
 	.memory_free		= mtk_restricted_memory_free,
 	.memory_restrict	= mtk_tee_restrict_memory,
 	.memory_unrestrict	= mtk_tee_unrestrict_memory,
+	.map_dma_buf		= mtk_restricted_map_dma_buf,
+	.unmap_dma_buf		= mtk_restricted_unmap_dma_buf,
 };
 
 static struct mtk_restricted_heap_data mtk_restricted_heap_data = {
@@ -340,6 +371,8 @@ static const struct restricted_heap_ops mtk_restricted_heap_ops_cma = {
 	.memory_free		= mtk_restricted_memory_cma_free,
 	.memory_restrict	= mtk_tee_restrict_memory,
 	.memory_unrestrict	= mtk_tee_unrestrict_memory,
+	.map_dma_buf		= mtk_restricted_map_dma_buf,
+	.unmap_dma_buf		= mtk_restricted_unmap_dma_buf,
 };
 
 static struct mtk_restricted_heap_data mtk_restricted_heap_data_cma = {
