@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b218b0_9a2b198f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000107
+      },
+      "writtenOn": "2024-03-25T18:12:17Z",
+      "side": 1,
+      "message": "Seems fine from a debt perspective, so +1 from that side with the assumption that folks will continue to followup . Will let others review the code / backport. Added a nag to the bug.",
+      "revId": "e322aab8049a2871847d55960a81b974636cfa38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
