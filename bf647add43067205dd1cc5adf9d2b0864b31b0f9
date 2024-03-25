@@ -1,0 +1,307 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d840713f_00110284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "rning",
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936a307b_d08ea6fc",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "threshold",
+      "range": {
+        "startLine": 1583,
+        "startChar": 57,
+        "endLine": 1583,
+        "endChar": 66
+      },
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc6c14f_7124cfe9",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "I guess you also want to clear `excp_zero_event_count` here.\n\nThink thoroughly on how to joint this with `himax_ts_event_check()`, remove the redundant part and drop no edge cases.",
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180e3ab6_eb2febc0",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1973,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "Well you can just check with `buf[i-1]`",
+      "range": {
+        "startLine": 1973,
+        "startChar": 16,
+        "endLine": 1973,
+        "endChar": 25
+      },
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6e54ed_49402520",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "The message is unclear. maybe `Detected abnormal input pattern`",
+      "range": {
+        "startLine": 1982,
+        "startChar": 40,
+        "endLine": 1982,
+        "endChar": 53
+      },
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bbf178_2df2d774",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "You actually increase `excp_zero_event_count` twice in one round - once here, and another in `himax_mcu_ic_excp_check()`.",
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c2f210_a2ae3313",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2333,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "You don\u0027t need to do all this if `ts-\u003eexcp_reset_active` is set, is a waste of time. Move it into himax_mcu_ic_excp_check()",
+      "range": {
+        "startLine": 2294,
+        "startChar": 0,
+        "endLine": 2333,
+        "endChar": 2
+      },
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedeab4f_6f8da1ee",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "... and with that, you can just pass `ts` and `buf` to it.\n\nexcp_count is really redundant here because it will be either 0 or length. That makes it essentially a boolean flag. And the similar to zero_count.",
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8bc9984_8492b75b",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2349,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "Use `break;` and let the `return ret;` down below to handle it",
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58899cb_902be9ee",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "Always add a `break;` for every `case` unless you explicitly want a fallthrough, otherwise it may trigger `implicit-fallthrough` warning.",
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab09fe25_30fb6b26",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "I\u0027d rewrite it as something like\n`The first data read out right after chip reset is invalid. Drop it.`",
+      "range": {
+        "startLine": 2358,
+        "startChar": 4,
+        "endLine": 2358,
+        "endChar": 75
+      },
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3408ec7_160aea7c",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "It\u0027s more like a personal preference, but I tend to put the shorter side into the if branch to reduce indentation on the side of more lengthy code, which makes the overall code easier to read.\n\n```\nif (ts-\u003eexcp_reset_active) {\n\tts-\u003eexcp_reset_active \u003d false;\n\tdev_info(ts-\u003edev, \"%s: Skip data after reset\\n\", __func__);\n\n\treturn HIMAX_TS_EXCP_REC_OK;\n}\n\nret \u003d himax_mcu_ic_excp_check(ts, excp_count, zero_count, length);\n...\n```",
+      "range": {
+        "startLine": 2359,
+        "startChar": 0,
+        "endLine": 2362,
+        "endChar": 29
+      },
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095b36dc_4e4a5f0b",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "Use bullet point for each return type, that\u0027s easier to read\n\n```\n- HIMAX_TS_REPORT_DATA   : ...\n- HIMAX_TS_EXCP_EVENT    : ...\n- HIMAX_TS_ZERO_EVENT_CNT: ...\n...\n```",
+      "range": {
+        "startLine": 2376,
+        "startChar": 11,
+        "endLine": 2376,
+        "endChar": 31
+      },
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0e7ce3_4725c2ac",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2390,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "`false`",
+      "range": {
+        "startLine": 2390,
+        "startChar": 25,
+        "endLine": 2390,
+        "endChar": 26
+      },
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d03371_967a9670",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2886,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-25T15:11:14Z",
+      "side": 1,
+      "message": "and excp_reset_active to false?",
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
