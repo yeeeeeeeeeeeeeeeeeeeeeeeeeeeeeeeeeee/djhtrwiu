@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df656bd9_7597f4eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1251287
+      },
+      "writtenOn": "2024-03-25T09:25:57Z",
+      "side": 1,
+      "message": "Hi Google and Intel,\n\nCan you help us review the results after applying this patch? Please help us review +2 when the result is positive\n\nhttps://partnerissuetracker.corp.google.com/issues/328505934#comment11\n\nthanks a million",
+      "revId": "2c54d5e4fece4acdb57c1e65ec8836276e10179a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
