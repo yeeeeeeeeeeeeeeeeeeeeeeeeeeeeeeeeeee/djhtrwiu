@@ -51,9 +51,37 @@ static bool __init detect_thinkpad_privacy_screen(void)
 #endif
 
 #if IS_ENABLED(CONFIG_CHROMEOS_PRIVACY_SCREEN)
+
+#define PRIV_SCRN_DSM_REVID		1	/* DSM version */
+#define PRIV_SCRN_DSM_FN_GET_STATUS	1	/* Get privacy screen status */
+
+static const guid_t chromeos_privacy_screen_dsm_guid =
+	GUID_INIT(0xc7033113, 0x8720, 0x4ceb, 0x90, 0x90, 0x9d, 0x52, 0xb3,
+		  0xe5, 0x2d, 0x73);
+
+static bool privacy_screen_present(struct acpi_device *ps_device)
+{
+	acpi_handle handle = acpi_device_handle(ps_device);
+
+	if (!handle)
+		return false;
+
+	if (!acpi_check_dsm(handle, &chromeos_privacy_screen_dsm_guid,
+				PRIV_SCRN_DSM_REVID,
+				BIT(PRIV_SCRN_DSM_FN_GET_STATUS)))
+		return false;
+
+	return true;
+}
+
 static bool __init detect_chromeos_privacy_screen(void)
 {
-	return acpi_dev_present("GOOG0010", NULL, -1);
+	struct acpi_device *dev = acpi_dev_get_first_match_dev("GOOG0010", NULL, -1);
+
+	if (!dev)
+		return false;
+
+	return privacy_screen_present(dev);
 }
 #endif
 
