@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a31283_4c4caaf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1566639
+      },
+      "writtenOn": "2024-03-26T08:13:24Z",
+      "side": 1,
+      "message": "In the latest PS one unrelated bug from the commit msg was removed.",
+      "revId": "98998353bd4cce1d3c835a5b3032a745379fc1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
