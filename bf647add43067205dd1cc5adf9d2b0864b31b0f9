@@ -375,6 +375,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b353a5a_ed2d62b1",
+        "filename": "drivers/hid/hid-himax-83102j.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1302705
+      },
+      "writtenOn": "2024-03-26T06:34:18Z",
+      "side": 1,
+      "message": "Sounds good to me.",
+      "parentUuid": "d17fa1f7_72fba712",
+      "range": {
+        "startLine": 2359,
+        "startChar": 0,
+        "endLine": 2362,
+        "endChar": 29
+      },
+      "revId": "bf647add43067205dd1cc5adf9d2b0864b31b0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "095b36dc_4e4a5f0b",
         "filename": "drivers/hid/hid-himax-83102j.c",
         "patchSetId": 9
